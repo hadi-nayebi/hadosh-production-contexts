@@ -28,7 +28,12 @@ PLANS = os.path.normpath(os.path.join(HERE, "..", ".."))
 REQUIRED = ("pipeline_errs", "workclaim_errs", "note_action_errs",
             "expiry_errs", "registry_errs", "consumer_errs",
             "pin_landed_errs", "side_review_errs",
-            "ledger_quote_errs")  # rule 34 sprint0619; rule 35 n-3141
+            "ledger_quote_errs", "estimated_errs",
+            "dead_end_errs", "new_mint_errs", "deadline_errs",
+            "kind_errs", "list_mark_errs", "context_pack_errs",
+            "evidence_panel_errs", "note_claim_errs")
+# rule 34 sprint0619; rule 35 n-3141; rules 27/28/29/30/32/33/36/38/39
+# wired + classified sprint1532 (mirror_check was RED unclassified)
 # Validate rules covered on the jobcommit route by its bg.validate(...)
 # call rather than an explicit bg.<fn>(...) mirror with shaped inputs.
 # watchdog0103: REQUIRED was hand-enumerated, so a NEW validate rule

@@ -1,0 +1,188 @@
+[
+ {
+  "job_id": "TLDR-1542",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261219-1542.md",
+   "hq/lane_wakeup/Context/20261219-1542.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup 1542 REG47 submitted",
+  "enqueued_at": 1797713223.20121
+ },
+ {
+  "job_id": "TLDR-1544",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-1543-resp.md",
+   "hq/lane_wakeup/TestB/20261219-1543-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1543 accept",
+  "enqueued_at": 1797713230.4998622
+ },
+ {
+  "job_id": "TLDR-P1540",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261219-1540.md",
+   "hq/lane_wakeup/Production/20261219-1540.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 71,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 1540 REG20 draft submitted",
+  "enqueued_at": 1797713263.1187859
+ },
+ {
+  "job_id": "TLDR-1532b",
+  "author": "ravi",
+  "files": [
+   "context/jobcommit.py",
+   "core/jobs/mirror_check.py",
+   "hq/_workclaims/batch-gate.lock",
+   "hq/_workclaims/jobcommit.lock"
+  ],
+  "deletes": [],
+  "lines_added": 81,
+  "lines_removed": 62,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "batch_gate rules 38+39: evidence-panel scope (n-3191 re-land, n-3197 plant) + note lifecycle claim (n-3197); jobcommit mirrors both, deletes local rule38 copy, wires rules 27/28/30/32/33/36; mirror_check parity green",
+  "enqueued_at": 1797713282.6049047
+ },
+ {
+  "job_id": "GAPS-1536b",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-2540.lock",
+   "hq/inbox_ravi/r-2540.md"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C124/C110 routing-contract gap row73 + glossary C124 PARTIAL + note r-2540 (jobs.py gate selftest 1184/1184 refused singleton work-claim, copy scratch/gaps/jobs.py.gaps1536, ask A-1469)",
+  "enqueued_at": 1797713283.3206356
+ },
+ {
+  "job_id": "LIAISON-1543",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/team_ravi/liaison-20261219-1547-2__liaison__1547.md",
+   "hq/team_ravi/liaison-20261219-1547__liaison__1547.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "liaison 1543 brief n-3200/n-3201 ask A-1470",
+  "enqueued_at": 1797713292.112011
+ },
+ {
+  "job_id": "TLDR-1542b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-1542-resp.md",
+   "hq/lane_wakeup/Context/20261219-1542-resp.session.log",
+   "hq/lane_wakeup/Context/20261219-1542.md",
+   "hq/lane_wakeup/Context/20261219-1542.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1542 resp REG47",
+  "enqueued_at": 1797713357.6150784
+ },
+ {
+  "job_id": "TLDR-B1547",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-1547.md",
+   "hq/lane_wakeup/TestB/20261219-1547.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup 1547 picked none exit4",
+  "enqueued_at": 1797713382.0981412
+ },
+ {
+  "job_id": "TLDR-1548",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-1548.md",
+   "hq/lane_wakeup/Context/20261219-1548.session.log",
+   "hq/lane_wakeup/TestB/20261219-1547-resp.md",
+   "hq/lane_wakeup/TestB/20261219-1547-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 53,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context 1548 picked none exit4, A-1472 mint ask"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1547 accept",
+  "enqueued_at": 1797713452.6969004
+ },
+ {
+  "job_id": "SWEEP-1554",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-1540-resp.md",
+   "hq/team_ravi/context-20261219-1548__context__1548.md",
+   "hq/team_ravi/production-20261219-1550__production__1550.md",
+   "hq/team_ravi/testb-20261219-1547__testb__1547.md",
+   "hq/team_ravi/testb-20261219-1550__testb__1550.md"
+  ],
+  "deletes": [],
+  "lines_added": 64,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]

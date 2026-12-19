@@ -1,0 +1,14 @@
+session_id: ctx-worker-20261219-1548-s1547
+15:48:03 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; ls Context lane files; cat OPS-LANE-WAKEUP.md
+15:48:03 step 1 EXIT 0 fetch ok, FETCH_HEAD 25e2670357b batch 15:46; prev wake 20261219-1542.md no -resp yet in listing
+15:48:34 step 2 RUN python3 plans/hq/asks.py seen/open/lens --job sz-ctx-lane-tldr
+15:48:34 step 2 EXIT 0 seen ok, 202 open asks oldest A-53 REPEATED, lens allocation
+15:48:40 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1548 --side ravi --claim
+15:49:20 step 3 EXIT 4 NONE claimable; SKIPPED noema REG47+REG20 side, ravi REG47 IN_REVIEW, ravi REG20 own-side SUBMITTED
+15:49:39 step 4 RUN census lifecycles + CLAIMABLE/IN_REVIEW ids + prev resp check
+15:49:39 step 4 EXIT 0 DONE 877 CLAIMABLE 2 both noema IN_REVIEW 2 both ravi PENDING 0 HELD 40; 1542-resp present accept/pass; no owed ravi review/pass2
+15:49:58 step 5 RUN python3 plans/hq/asks.py add --job sz-ctx-lane-tldr --kind MINT --resp production --concept C149 (mint Context/ravi claimable work)
+15:49:58 step 5 EXIT 0 A-1472
+15:50:10 step 6 DECIDE picked none is real: no ravi-claimable, no owed own review/cross-review/pass2 this wake; agent confirms mint fault
+15:50:20 step 6 RUN write TLDR 20261219-1548.md + jobcommit TLDR-1548
+15:50:52 step 6 EXIT 0 QUEUED TLDR-1548 (3 files, depth 21)

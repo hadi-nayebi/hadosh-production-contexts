@@ -1709,58 +1709,6 @@ def _receipt_head():
     except Exception:
         return None
 
-def _evidence_panel_fm(text):
-    try:
-        import yaml
-        fm = yaml.safe_load(re.split(r'(?m)^---\s*$', text or '', maxsplit=2)[1]) or {}
-        return fm if isinstance(fm, dict) else {}
-    except Exception:
-        return {}
-
-def evidence_panel_errs(rels, cmap, existing_contents):
-    """Rule 38 mirror (Noema n-3191 batch_gate, n-3192 gh_batch; sprint1452):
-    a CHANGED side_review/review evidence string on an instance carrying
-    panel_ids refuses when it names P<n> tokens or P<a>-P<b> ranges outside
-    that fill -- REG19-ravi claimed sampled (1)P6..(5)P10 over panel_ids
-    [P6]. Legacy unchanged evidence exempt; no panel_ids untouched.
-    cmap/existing_contents are plans/-relative {rel: text}; an instance
-    with no provable landed text counts its evidence as changed."""
-    errs = []
-    for r in rels:
-        text = (cmap or {}).get(r)
-        if text is None:
-            continue
-        fm = _evidence_panel_fm(text)
-        pids = fm.get('panel_ids')
-        if not isinstance(pids, list) or not pids:
-            continue
-        allowed = {str(x).strip() for x in pids}
-        old_text = (existing_contents or {}).get(r)
-        ofm = _evidence_panel_fm(old_text) if old_text is not None else {}
-        for field in ('side_review', 'review'):
-            blk = fm.get(field)
-            ev = str(blk.get('evidence') or '') if isinstance(blk, dict) else ''
-            if not ev:
-                continue
-            oblk = ofm.get(field)
-            oev = str(oblk.get('evidence') or '') if isinstance(oblk, dict) else ''
-            if old_text is not None and ev == oev:
-                continue  # legacy unchanged evidence exempt
-            named = set()
-            for a, b in re.findall(r'\bP(\d+)\s*-\s*P?(\d+)\b', ev):
-                lo, hi = int(a), int(b)
-                if lo <= hi <= lo + 50:
-                    named |= {f'P{i}' for i in range(lo, hi + 1)}
-            named |= {f'P{i}' for i in re.findall(r'\bP(\d+)\b', ev)}
-            outside = sorted(named - allowed,
-                             key=lambda x: int(x[1:]))
-            if outside:
-                errs.append(
-                    f"evidence-panel gate: {field} evidence names "
-                    f"{outside} outside panel_ids {sorted(allowed)} "
-                    f"(sampled panels must exist in the fill, rule 38): {r}")
-    return errs
-
 def inbox_batch_gate_errors(rels, existing=None, local_rels=None, contents=None,
                             existing_contents=None, head=None):
     """[refusal] for plans/-relative rels in one commit set, [] when clean.
@@ -1897,14 +1845,60 @@ def inbox_batch_gate_errors(rels, existing=None, local_rels=None, contents=None,
                         _iec[PRE + r] = _old
             mirror_errs += bg.side_review_errs(manifest, set(existing),
                                                _cmap, _iec)
-            # Rule 38 evidence-panel mirror (sprint1452, n-3191/n-3192):
-            # changed side_review/review evidence naming panels outside
-            # panel_ids refuses at enqueue on Ravi's route too; shared
-            # batch_gate carries it at landing, gh_batch on Noema's.
-            mirror_errs += evidence_panel_errs(
-                _instances,
-                {r: _cmap[PRE + r] for r in _instances if PRE + r in _cmap},
-                {r: _iec[PRE + r] for r in _instances if PRE + r in _iec})
+            # Rule 38 evidence-panel (n-3191/n-3197, sprint1532): shared
+            # batch_gate.evidence_panel_errs at enqueue too -- the local
+            # copy sprint1452 carried alone is deleted, one implementation.
+            mirror_errs += bg.evidence_panel_errs(
+                manifest, set(existing), _cmap, _iec)
+            # Rules 27/28/30/32/33/36 (sprint1532 mirror_check parity):
+            # validate() carried these while this route never called
+            # them and mirror_check refused unclassified -- same shared
+            # checks at enqueue, sparse-existing safe by construction.
+            mirror_errs += bg.dead_end_errs(manifest, set(existing), _cmap, _iec)
+            mirror_errs += bg.new_mint_errs(manifest, set(existing), _cmap)
+            mirror_errs += bg.deadline_errs(manifest, set(existing), _cmap)
+            mirror_errs += bg.kind_errs(manifest, set(existing), _cmap, _iec)
+            mirror_errs += bg.list_mark_errs(manifest, set(existing), _cmap, _iec)
+            mirror_errs += bg.context_pack_errs(manifest, set(existing), _cmap, _iec)
+        # Rule 39 note lifecycle claim (n-3197, sprint1532): a NEW inbox
+        # note asserting DONE/CLAIMABLE/SEALED binds to the instance
+        # lifecycle; supply note + claimed-instance contents (manifest,
+        # local tree, landed mirror, test existing_contents) so the
+        # shared gate can prove or refuse at enqueue on Ravi's route.
+        _notes39 = [r for r in rels if bg.NOTE_RX.search(PRE + r)]
+        if _notes39:
+            _ncmap = dict(_cmap); _nec = {}
+            if existing_contents:
+                for _r, _t in existing_contents.items():
+                    _nec[PRE + _r] = _t
+            _known_rels = {q[len(PRE):] for q in _existing()
+                           if bg.INSTANCE_RX.search(q)}
+            try:
+                _known_rels |= {"job_instances/" + n for n in
+                                os.listdir(os.path.join(L, "job_instances"))
+                                if n.endswith(".md")}
+            except OSError:
+                pass
+            if existing_contents:
+                _known_rels |= {r for r in existing_contents
+                                if bg.INSTANCE_RX.search(PRE + r)}
+            for _r in _notes39:
+                for _tok, _lc in bg._note_claims(_cmap.get(PRE + _r, "")):
+                    _sh = re.fullmatch(r"REG(\d+)-(ravi|noema)", _tok)
+                    _suf = (f"-{_sh.group(2)}-REG{_sh.group(1)}.md" if _sh
+                            else f"-{_tok}.md")
+                    _cands = [f"job_instances/{_tok}.md"] + sorted(
+                        q for q in _known_rels if q.endswith(_suf))
+                    for _ir in dict.fromkeys(_cands):
+                        if PRE + _ir in _ncmap or PRE + _ir in _nec:
+                            continue
+                        _t = _content(_ir)
+                        if _t is None and existing_contents is None:
+                            _t = _landed_content(_ir)
+                        if _t is not None:
+                            _nec[PRE + _ir] = _t
+            mirror_errs += bg.note_claim_errs(
+                manifest, _existing(), _ncmap, _nec)
         # Rule 35 ledger-quote mirror (n-3141): note/dashboard quoting
         # star-ledger numbers must cite the queue-receipt head (mirror
         # FETCH_HEAD on the real path, injected head in tests) or label
@@ -2467,6 +2461,26 @@ def test_inbox_batch_gate():
                 "  evidence: 'cross sampled P6-P10 0/5 cites abc1234'\n"
                 "  at: '2026-12-19T19:00:00+00:00'\nhistory:\n")},
             existing_contents={_r38: _r38_old})))
+    # Rule 39 note lifecycle claim mirror (n-3197, sprint1532): note
+    # asserting DONE over IN_REVIEW refuses at enqueue; true claim and
+    # quoted claim pass.
+    _r39_note = 'hq/inbox_ravi/r-9003.md'; _r39_lock = 'hq/inbox_ravi/_alloc/r-9003.lock'
+    _r39_inst = 'job_instances/PDF-SEG-CONTEXT-U8S3-noema-REG46.md'
+    def _r39(text, lc):
+        return inbox_batch_gate_errors(
+            [_r39_note, _r39_lock], {PRE + _r39_inst}, [],
+            {_r39_note: text},
+            existing_contents={_r39_inst: f'---\nlifecycle: {lc}\n---\n'})
+    case('rule39: note DONE over IN_REVIEW refused', any(
+        'rule 39' in e for e in _r39(
+            'PDF-SEG-CONTEXT-U8S3-noema-REG46 is DONE\n', 'IN_REVIEW')))
+    case('rule39: true DONE claim ok', _r39(
+        'PDF-SEG-CONTEXT-U8S3-noema-REG46 is DONE\n', 'DONE') == [])
+    case('rule39: shorthand DONE over IN_REVIEW refused', any(
+        'rule 39' in e for e in _r39('REG46-noema DONE.\n', 'IN_REVIEW')))
+    case('rule39: quoted claim ok', _r39(
+        'r-2532 claimed REG46-noema DONE in prose, withdrawn\n',
+        'IN_REVIEW') == [])
     # Rule 23 role-claim mirror: reviewer lane claiming a builder instance
     # refuses; seal of a landed claim with the same lane prefix exempts.
     _rc_inst = 'job_instances/ZZPLANT-R1.md'

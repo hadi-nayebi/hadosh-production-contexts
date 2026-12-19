@@ -1,0 +1,13 @@
+session_id: ctx-1542-1797712934-23849
+15:42:14 step 1 RUN git fetch + asks seen/open/lens + lane_wake claim
+15:42:39 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1542 --side ravi --claim
+15:44:05 step 2 EXIT 0 CLAIMED PDF-SEG-CONTEXT-U8S4-ravi-REG47
+15:44:24 step 3 RUN read instance+segments+transcript+history files
+15:44:38 step 4 RUN history files + git head + census
+15:45:09 step 5 RUN write context_pack + submit, run deliverable checks
+15:46:02 step 5 EXIT 0 checks 2/2 PASS
+15:46:02 step 6 RUN jobs.py seal PDF-SEG-CONTEXT-U8S4-ravi-REG47
+15:46:59 step 6 EXIT 0 sealed SUBMITTED ENG-seal-15460316 queued
+DECIDE mirror DONE REG46 pack shape for S4, exact locked words, silent beats no balloon, cites at fresh FETCH_HEAD 7942a4e2
+15:46:59 step 7 RUN write TLDR + jobcommit TLDR-1542
+15:46:59 step 7 EXIT 0 TLDR written, jobcommit next

@@ -1,0 +1,14 @@
+session_id: testb-worker-20261219-1547-585033ba
+15:47:33 step 1 RUN git fetch muse/sz-jobs + read prev wake/resp
+15:47:41 step 1 EXIT 0 fresh git fetched, prev pair exists
+15:47:50 step 2 RUN asks.py seen/open/lens --job sz-testb-lane-tldr
+15:47:52 step 2 EXIT 0 asks seen/open/lens read
+15:48:01 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1547 --side ravi --claim
+15:48:42 step 3 EXIT 4 lane_wake claim result in scratch
+15:48:58 step 4 RUN census lifecycles + prev session log tail
+15:49:00 step 4 EXIT 0 census read
+DECIDE picked none exit4: only noema CLAIMABLE, ravi pair SUBMITTED/IN_REVIEW awaiting other-side xrev, 0 TestB reviews/xrev/pass2; repeat A-37 not reworded
+15:49:27 step 5 RUN write TLDR 20261219-1547.md
+15:49:27 step 5 EXIT 0 TLDR written
+15:49:38 step 6 RUN python3 plans/context/jobcommit.py TLDR-B1547 wakeup --files TLDR session asks --author ravi
+15:49:42 step 6 EXIT 0 jobcommit queued TLDR-B1547

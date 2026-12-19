@@ -1,0 +1,53 @@
+session_id: prod1540-8c41d7a2f609
+15:40:31 step 1 RUN cd polish && date && ls OPS-LANE-WAKEUP.md ASK_CONTRACT.md && cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+15:40:31 step 1 EXIT 0 type v15 read
+15:40:45 step 2 RUN ls -t plans/hq/lane_wakeup/Production/ | head -20; cat MULTITASKING.md | head -120
+15:40:45 step 2 EXIT 0 previous 1536, multitasking read
+15:40:55 step 3 RUN cat 20261219-1536.md; cat 20261219-1528-resp.md
+15:40:55 step 3 EXIT 0 prev picked none caught up, REG landing/pass2 owed
+15:41:05 step 4 RUN cd repo && git fetch -q --depth 1500 origin muse/sz-jobs; git rev-parse FETCH_HEAD
+15:41:10 step 4 EXIT 0 head f9d00d389e5844e88fed94ad1d2f60f13f27e3ca
+15:41:10 step 5 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+15:41:11 step 5 EXIT 0 seen; lens growth
+15:41:15 step 6 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr > scratch/prod1540-asks-open.txt; wc/head/tail/grep REPEATED
+15:41:16 step 6 EXIT 0 215 open, 215 REPEATED, A-123..A-1464
+15:41:20 step 7 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1540 --side ravi --run-kind production --claim
+15:42:26 step 7 EXIT 0 CLAIMED PDF-SEG-DRAFT-U6S4-ravi-REG20 kill 21:01:56Z, resp-debt 6 oldest 20261218-0110, skipped REG47/REG20 noema
+15:42:30 step 8 RUN read scratch/claims/Production-1540-PDF-SEG-DRAFT-U6S4-ravi-REG20.md (603 lines)
+15:42:30 step 8 EXIT 0 objective/targets/history/standards/skill/style/type v20 read
+15:42:40 step 9 RUN sed instance 1-120; cat REG40 context_pack.md; python3 segments.json
+15:42:40 step 9 EXIT 0 S4 P7-P10 B062-B065, pack purpose/exact words read
+15:42:50 step 10 RUN sed instance 120-260; git hash-object 4 sources; grep B062-B065 transcript
+15:42:50 step 10 EXIT 0 claimed_by Production-1540, run_kind test, all 4 source shas match pins
+15:42:55 step 11 RUN ls/cat REG19 draft.json; cat _later/PDF-SEG-DRAFT.md
+15:42:55 step 11 EXIT 0 prior draft shape + later findings read
+15:43:05 step 12 RUN grep history 5 files; ls REG18 briefs; cat REG19 P6 brief+prompt
+15:43:05 step 12 EXIT 0 REG18/19 DONE, brief/prompt form confirmed
+15:43:30 step 13 RUN cat REG19.files/submit.md; date
+15:43:30 step 13 EXIT 0 submit form confirmed
+15:43:41 step 14 RUN mkdir -p REG20/briefs REG20.files lane_wakeup/Production; read plans/AGENTS.md
+15:43:41 step 14 EXIT 0 dirs ready, house rules read
+15:43:55 step 15 RUN write REG20/draft.json (4 panels, verbatim balloons, pack purpose, axis_labels [])
+15:43:55 step 15 EXIT 0 4728 bytes
+15:44:05 step 16 RUN python3 generate briefs/prompts/submit from draft with purpose/trigger asserts
+15:44:05 step 16 EXIT 0 wrote 4 panels briefs prompts submit
+15:44:25 step 17 RUN python3 plans/core/jobs/jobs.py --help; run-checks --help; seal --help
+15:44:32 step 17 EXIT 0 usage read
+15:44:46 step 18 RUN python3 plans/core/jobs/jobs.py run-checks --live PDF-SEG-DRAFT-U6S4-ravi-REG20
+15:44:51 step 18 EXIT 0 checks 5/5 CHECKS GREEN
+15:45:10 step 19 RUN census script (first parse) + git show FETCH_HEAD REG18/19/46/47/20 lifecycle
+15:45:10 step 19 EXIT 0 git REG18/19/46 IN_REVIEW, REG47/20-noema CLAIMABLE; census parse flawed (front matter >4000 chars)
+15:45:26 step 20 RUN census script corrected (whole front matter)
+15:45:26 step 20 EXIT 0 production 325 DONE267 HELD37 open0; REG47-ravi CLAIMED Context-1542, REG20-ravi CLAIMED Production-1540
+15:45:35 step 21 RUN grep local lifecycle REG18/19/46; grep A-1461/63/64 asks
+15:45:35 step 21 EXIT 0 local DONE x3 vs git IN_REVIEW
+15:45:45 step 22 RUN grep pass2 REG47-ravi
+15:45:45 step 22 EXIT 0 pass2 noema-wake1533 20:38Z clean, A-1463/A-1464 stale
+15:45:55 step 23 RUN grep prior seal commands in session logs
+15:45:58 step 23 EXIT 0 seal form confirmed
+15:46:08 step 24 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-DRAFT-U6S4-ravi-REG20 --output draft.json --by Production-1540
+15:46:13 step 24 EXIT 0 SUBMITTED own_minutes 4.2, ENG-seal-15460985 queued 11 files
+15:46:40 step 25 RUN write TLDR 20261219-1540.md + session log
+15:46:40 step 25 EXIT 0 written
+DECIDE draft critiqued twice before seal: (1) one visual idea per panel, drawable actions, only step-arrow bright P7, no axes named so axis_labels [], no balloon/lettering wording in brief/effect, no balloon text in prompts; (2) rechecked balloons verbatim B062-B065, purpose pack-verbatim in every brief, P7-P10/B062-B065 exact, no S3 repeat, no U7 invention
+DECIDE no new ask: resp-debt, test-on-production-lane A-135, landing A-1461, stale A-1463/A-1464 all already open; production caught up so no MINT ask

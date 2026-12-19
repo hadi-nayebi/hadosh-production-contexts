@@ -9392,3 +9392,8 @@
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T20:49:11Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-19T20:49:12Z"}
 {"ev": "add", "id": "A-1472", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint/pass2 Context/ravi claimable work ahead; ravi REG47+REG20 IN_REVIEW awaiting noema cross-review, only noema copies CLAIMABLE, nothing ravi-claimable", "evidence": "Context 1548 lane_wake exit 4 SKIPPED 4 (2 noema side, 2 own-side IN_REVIEW/SUBMITTED), census DONE 877 CLAIMABLE 2 noema IN_REVIEW 2 ravi PENDING 0 HELD 40, fresh 25e2670357b", "concept": "C149", "ts": "2026-12-19T20:49:58Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T20:51:24Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-19T20:51:26Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T20:52:46Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-19T20:52:48Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T20:54:22Z"}
