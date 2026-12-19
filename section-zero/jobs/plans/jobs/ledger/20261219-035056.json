@@ -1,0 +1,59 @@
+[
+ {
+  "job_id": "TLDR-0347",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2437.lock",
+   "hq/inbox_ravi/r-2437.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 9,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "sprint 0347 note r-2437 answering n-3080",
+  "enqueued_at": 1797670142.6078856
+ },
+ {
+  "job_id": "TLDR-0348",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-0348-resp.md",
+   "hq/lane_wakeup/Context/20261219-0348-resp.session.log",
+   "hq/lane_wakeup/Context/20261219-0348.md",
+   "hq/lane_wakeup/Context/20261219-0348.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 59,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context wakeup 0348 picked none exit4"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 0348",
+  "enqueued_at": 1797670147.838083
+ },
+ {
+  "job_id": "SWEEP-0350",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261219-0348__context__0348.md",
+   "hq/team_ravi/testb-20261219-0348__testb__0348.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
