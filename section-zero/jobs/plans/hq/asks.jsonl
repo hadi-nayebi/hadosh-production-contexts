@@ -6966,3 +6966,8 @@
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T04:32:17Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-19T04:32:18Z"}
 {"ev": "add", "id": "A-1107", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint claimable ravi test work for TestB or fix mint-on-empty silence: lane_wake exit3 NONE claimable again at 2330 after 2328, no mint-on-empty line, resp-debt 5", "evidence": "TestB 2330 lane_wake exit3 NONE claimable, running own none, blocked own none, ESCALATION resp-debt debt=5 oldest 20261218-1603, census 0 SUBMITTED/IN_REVIEW/CLAIMABLE in 1155; repeats A-1106", "concept": "C149", "ts": "2026-12-19T04:32:41Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T04:33:23Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-19T04:33:24Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T04:33:55Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-19T04:33:56Z"}
+{"ev": "add", "id": "A-1108", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint claimable ravi test work for TestB or fix mint-on-empty silence: lane_wake exit3 NONE claimable again at 2333 after 2330, no mint-on-empty line, resp-debt 5", "evidence": "TestB 2333 lane_wake exit3 NONE claimable, running own none, blocked own none, ESCALATION resp-debt debt=5 oldest 20261218-1603, census 0 SUBMITTED/IN_REVIEW/CLAIMABLE in 1155; repeats A-1107", "concept": "C149", "ts": "2026-12-19T04:35:00Z"}

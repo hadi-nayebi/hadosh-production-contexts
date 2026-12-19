@@ -1,0 +1,11 @@
+session_id: testb-worker-2330-1797654663
+23:31:03 step 1 RUN git fetch muse/sz-jobs
+23:31:08 step 1 EXIT 0 fetch attempted
+23:31:45 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2330 --side ravi --claim
+23:32:08 step 2 EXIT 3 picker output in scratch
+23:32:23 step 3 RUN census lifecycle + asks seen/open/lens
+23:32:24 step 3 EXIT 0 census done; asks seen/open exit0 lens truth
+23:32:39 step 4 RUN asks.py add MINT
+23:32:41 step 4 EXIT 0 ask added
+23:33:01 step 5 RUN jobcommit TLDR-B2330
+23:33:01 DECIDE picked none exit3, no hand-pick, mint ask A-1107

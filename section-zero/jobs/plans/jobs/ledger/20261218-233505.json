@@ -1,0 +1,35 @@
+[
+ {
+  "job_id": "TLDR-B2330",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-2330.md",
+   "hq/lane_wakeup/TestB/20261218-2330.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 35,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 2330 picked none exit3 resp-debt5",
+  "enqueued_at": 1797654784.9169393
+ },
+ {
+  "job_id": "SWEEP-2335",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261218-2331__context__2331.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
