@@ -1,0 +1,35 @@
+session_id: TestB-0237-dc3fe9c0
+02:38:26 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+02:38:31 step 1 EXIT 0 (no output)
+02:38:31 step 2 RUN git -C /home/hatch/workspace/section-zero/repo rev-parse --short=10 FETCH_HEAD
+02:38:31 step 2 EXIT 128 fatal: Needed a single revision
+02:38:31 step 3 RUN cat plans/hq/lane_wakeup/TestB/20261219-0234-resp.md
+02:38:31 step 3 EXIT 0 🎯 A-1156 MINT · Mint claimable ravi test work for TestB or fix mint-on-empty silence: lane_wake exit3 NONE claimable at 0234, 0 ready both sides, 40 HELD · evidence TestB 0234 lane_wake exit3 NONE cla
+02:38:36 step 4 RUN git -C /home/hatch/workspace/section-zero/repo log -1 --oneline FETCH_HEAD
+02:38:37 step 4 EXIT 0 106a079a67 batch 02:37:26: 3 jobs (+144 -8 lines, 11 files)
+02:38:42 step 5 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+02:38:42 step 5 EXIT 0 seen
+02:38:42 step 6 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+02:38:43 step 6 EXIT 0 communication
+02:38:47 step 7 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+02:38:47 step 7 EXIT 0 A-1156 MINT · Mint claimable ravi test work for TestB or fix mint-on-empty silence: lane_wake exit3 NONE claimable at 0234, 0 ready both sides, 40 HELD · evidence: TestB 0234 lane_wake exit3 NONE clai
+02:38:52 step 8 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0237 --side ravi --claim
+02:39:12 step 8 EXIT 3 NONE claimable.
+02:39:17 step 9 RUN python3 plans/core/jobs/demand_stat.py
+02:39:20 step 9 EXIT 1 subprocess.CalledProcessError: Command '['git', '-C', '/home/hatch/workspace/section-zero/repo', 'rev-parse', 'FETCH_HEAD']' returned non-zero exit status 128.
+02:39:26 step 10 RUN python3 plans/core/jobs/demand_stat.py
+02:39:40 step 10 EXIT 0 audit: demand_stat fresh git c9370ff800 07:38; test instances minted since 17:48Z; approved = mint_critique.critique_ok (the picker gate, file order); duplicates (type+unit+input+aspect) minted once, 
+02:39:46 step 11 RUN python3 -c 
+import glob,re,collections
+c=collections.Counter(); n=0
+for f in glob.glob('plans/job_instances/*.md'):
+    t=open(f,errors='ignore').read(2000); m=re.search(r'^lifecycle: (\S+)',t,re.M)
+    if m: c[m.group(1)]+=1; n+=1
+print(n, dict(c.most_common()))
+
+02:39:46 step 11 EXIT 0 5 {'DONE': 5}
+02:39:56 step 12 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind MINT --resp production --concept C149 --what Mint claimable ravi test work for TestB or fix mint-on-empty silence: lane_wake exit3 NONE claimable at 0237, 0 ready both sides --evidence TestB 0237 lane_wake exit3 NONE claimable, fresh head 106a079a67, demand_stat c9370ff800 0 ready/0 waiting review both sides, resp-debt 6 oldest 20261218-1603; repeats A-1156/A-37
+02:39:56 step 12 EXIT 0 A-1158
+02:40:06 DECIDE picked none exit3 is mint fault, register A-1158 and route resp-debt to agent/main
+02:40:23 step 13 RUN python3 plans/context/jobcommit.py TLDR-B0237 TestB wakeup 0237 picked none exit3 mint fault A-1158 --files plans/hq/lane_wakeup/TestB/20261219-0237.md plans/hq/lane_wakeup/TestB/20261219-0237.session.log plans/hq/asks.jsonl --author ravi
+02:40:26 step 13 EXIT 0 2026-12-19 02:40:26 QUEUED TLDR-B0237 catalog/done (rowless): TestB wakeup 0237 picked none exit3 mint fault A-1158 (3 files, depth 2)

@@ -7443,3 +7443,6 @@
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T07:39:20Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-19T07:39:21Z"}
 {"ev": "add", "id": "A-1158", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint claimable ravi test work for TestB or fix mint-on-empty silence: lane_wake exit3 NONE claimable at 0237, 0 ready both sides", "evidence": "TestB 0237 lane_wake exit3 NONE claimable, fresh head 106a079a67, demand_stat c9370ff800 0 ready/0 waiting review both sides, resp-debt 6 oldest 20261218-1603; repeats A-1156/A-37", "concept": "C149", "ts": "2026-12-19T07:39:56Z"}
+{"ev": "add", "id": "A-1159", "job": "sz-spec-gap-audit", "kind": "WORKER", "resp": "truth", "what": "close C102: refuse absent kind/children on non-adopted writes or record adopted exemption list, and get Noema writer confirm (A-1137) so atomic-job gate is complete", "evidence": "fresh git de4a9a98f8 core/jobs/jobs.py:461 GAPS-0136 gate landed planted 6/6; absent kind still allowed; C102 IMPLEMENTED->PARTIAL 01:43, deviation 312->313", "concept": "C102", "ts": "2026-12-19T07:41:08Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T07:41:21Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-19T07:41:22Z"}
