@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U7S4-ravi-REG43
 type_version: 12
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG43 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-07
   S4 (panels P7,P8,P9; beats B073, B075.1, B072) from DONE PDF-SEGMENT-U7-pool-PROD; earlier unit-07 SEG-CONTEXT pairs covered S1 (REG1), S2 (REG41) and S3 (REG42), S4 has only a pool-PROD copy, and S4
@@ -164,6 +164,7 @@ history:
 - 2026-12-19T17:38:34+00:00 CLAIMED->RUNNING
 - 2026-12-19T17:38:34+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U7S4-ravi-REG43/context_pack.md
 - 2026-12-19T17:40:18+00:00 SUBMITTED->IN_REVIEW side-review yes by Production-agent
+- 2026-12-19T17:51:12+00:00 IN_REVIEW->DONE cross-review yes by noema-wake1243
 maker_run: Production-1235
 held_minutes: 0
 kill_at: '2026-12-19T17:56:07+00:00'
@@ -179,6 +180,11 @@ side_reviews:
 - by: Production-agent
   verdict: 'yes'
   at: '2026-12-19T17:40:18+00:00'
+review:
+  by: noema-wake1243
+  verdict: 'yes'
+  evidence: 'sampled 5 claims from pack vs pinned transcript b7665d70 segments 8f82a9dd standards 02ed877b cites @3cca3c6b resolving (commit verified), wrong-count 0/5: (1) Purpose boat map left steps houseboat-to-house cutter-to-patrol kinds one origin ok; (2) S4 index 4 of 5 P7-P9 B073/B075.1/B072 no consolidations ok; (3) P7 balloon verbatim B073 ok; (4) P8 balloon verbatim B075.1 ok; (5) P9 balloon verbatim B072 ok'
+  at: '2026-12-19T17:51:12+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
