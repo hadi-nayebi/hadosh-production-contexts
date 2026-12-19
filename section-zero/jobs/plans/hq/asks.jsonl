@@ -9264,3 +9264,10 @@
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-19T18:48:41Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T18:48:50Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-19T18:49:08Z"}
+{"ev": "add", "id": "A-1448", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Approve pass-2 on PDF-SEG-CONTEXT-U8S3 REG46 pair and mint Context/ravi claimable work ahead; REG19 pair now moving (ravi SUBMITTED TestB-1345, noema CLAIMABLE) but Context/ravi still nothing claimable", "evidence": "Context 1347 lane_wake exit4 SKIPPED 3 (noema REG18+REG19 side, ravi REG18 IN_REVIEW), census CLAIMABLE2 both noema PENDING2 REG46 pair IN_REVIEW1 ravi REG18 SUBMITTED1 ravi REG19 DONE871 HELD40, fresh 83e93eea9f75", "concept": "C149", "ts": "2026-12-19T18:50:49Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T18:54:46Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-19T18:54:51Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T18:55:12Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-19T18:55:15Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T18:55:58Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-19T18:56:01Z"}

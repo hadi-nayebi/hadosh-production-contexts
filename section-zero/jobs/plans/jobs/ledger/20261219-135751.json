@@ -1,0 +1,73 @@
+[
+ {
+  "job_id": "TLDR-1344",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-1344-resp.md",
+   "hq/lane_wakeup/Context/20261219-1344-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1344",
+  "enqueued_at": 1797706092.6966255
+ },
+ {
+  "job_id": "GAPS-1336b",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-2524.lock",
+   "hq/inbox_ravi/r-2524.md"
+  ],
+  "deletes": [],
+  "lines_added": 5,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C112/C191/C110 write() refuses garbage redo/attempt trail marks; row71; selftest 1154/1154",
+  "enqueued_at": 1797706194.6925793
+ },
+ {
+  "job_id": "ENG-seal-13495554",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U6S3-ravi-REG19.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-SEG-DRAFT-U6S3-ravi-REG19, draft.j, P6.prompt., P6., submit",
+  "enqueued_at": 1797706201.277663
+ },
+ {
+  "job_id": "SWEEP-1357",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-2525.md",
+   "hq/lane_wakeup/Production/20261219-1347-resp.md",
+   "hq/team_ravi/context-20261219-1347__context__1347.md",
+   "hq/team_ravi/context-20261219-1353__context__1353.md",
+   "hq/team_ravi/production-20261219-1353__production__1353.md",
+   "hq/team_ravi/testb-20261219-1354__testb__1354.md"
+  ],
+  "deletes": [],
+  "lines_added": 93,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]

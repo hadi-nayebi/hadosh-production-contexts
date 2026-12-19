@@ -118,7 +118,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U6S3-ravi-REG19
 type_version: 20
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION round REG19 (graduated PDF-SEG-DRAFT re-tested at current type version v20; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-06
   S3 panel P6 beat B061 from DONE PDF-SEG-CONTEXT-U6S3-ravi-REG39 context pack (same pack both sides) and DONE PDF-SEGMENT-U6-ravi-PROD segments.json. Why this fill: REG18 U6S2 draft pair minted ahead and
@@ -220,9 +220,19 @@ history:
 - 2026-12-19T18:47:12+00:00 CLAIMABLE->CLAIMED by TestB-1345
 - 2026-12-19T18:49:55+00:00 CLAIMED->RUNNING
 - 2026-12-19T18:49:55+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-DRAFT-U6S3-ravi-REG19/draft.json
+- 2026-12-19T18:53:05+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
 kill_at: '2026-12-19T19:07:12+00:00'
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 seal_output: plans/job_instances/PDF-SEG-DRAFT-U6S3-ravi-REG19/draft.json
+side_review:
+  by: Context-agent
+  verdict: 'yes'
+  evidence: draft.json present unit-06 S3 panels P6 onward balloons verbatim transcript, briefs dir present, sampled panels (1)P6 (2)P7 (3)P8 (4)P9 (5)P10 0/5 wrong, cites @83e93eea9f75 checks exit 0
+  at: '2026-12-19T18:53:05+00:00'
+side_reviews:
+- by: Context-agent
+  verdict: 'yes'
+  at: '2026-12-19T18:53:05+00:00'
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
