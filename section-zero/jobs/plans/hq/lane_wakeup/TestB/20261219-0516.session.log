@@ -1,0 +1,18 @@
+session_id: c6607c8d-2fb2-4118-983c-8ad08aaa40f3
+05:17:04 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+05:17:08 step 1 EXIT 0 fresh git fetch
+05:17:13 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; open; lens --next
+05:17:13 step 2 EXIT 0 asks seen/open/lens
+05:17:22 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr > scratch count
+05:17:22 step 3 EXIT 0 open asks counted
+05:17:22 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0516 --side ravi --claim
+05:17:48 step 4 EXIT 4 NONE claimable 2 noema CLAIMABLE 2 ravi IN_REVIEW resp-debt 6
+05:17:48 step 5 RUN grep lifecycle candidate instances + PENDING count
+05:17:48 step 5 EXIT 0 lifecycles verified
+05:18:00 step 6 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind MINT --resp production --concept C149 --what ... --evidence ...
+05:18:00 step 6 EXIT 0 ask added
+05:18:13 DECIDE picked none MINIMAL exit4, no ravi CLAIMABLE, mint ask A-1229
+05:18:13 step 7 RUN write TLDR 20261219-0516.md
+05:18:13 step 7 EXIT 0 TLDR written
+05:18:23 step 8 RUN python3 plans/context/jobcommit.py TLDR-B0516 ... --files TLDR session asks.jsonl --author ravi
+05:18:38 step 8 EXIT 0 queued TLDR-B0516

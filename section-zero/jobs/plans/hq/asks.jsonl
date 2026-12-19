@@ -7886,3 +7886,25 @@
 {"ev": "add", "id": "A-1225", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint ravi-side TestB-claimable test work: lane_wake exit4 NONE claimable at 0510, only candidates 2 noema CLAIMABLE and 2 ravi IN_REVIEW, 1 PENDING awaiting pass2", "evidence": "TestB 0510 lane_wake exit4 SKIPPED PDF-FRESH-CHECK-U8-noema-R40 + PDF-LEGIBILITY-U8-noema-R53 side noema, PDF-SEG-CONTEXT-U11S2-ravi-REG19 + PDF-SEG-DRAFT-U11S1-ravi-REG11 IN_REVIEW labelled own-side SUBMITTED; resp-debt 6 oldest 20261218-1603; fresh head 37074f5d5208; repeats A-37/A-1224", "concept": "C149", "ts": "2026-12-19T10:12:21Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T10:14:04Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-19T10:14:05Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-19T10:14:22Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "production", "ts": "2026-12-19T10:14:23Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T10:14:42Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-19T10:14:43Z"}
+{"ev": "add", "id": "A-1226", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint ravi-side TestB-claimable test work: lane_wake exit4 NONE claimable at 0513, only candidates 2 noema CLAIMABLE and 2 ravi IN_REVIEW, 1 PENDING awaiting pass2", "evidence": "TestB 0513 lane_wake exit4 SKIPPED PDF-LEGIBILITY-U8-noema-R53 + PDF-FRESH-CHECK-U8-noema-R40 side noema, PDF-SEG-CONTEXT-U11S2-ravi-REG19 + PDF-SEG-DRAFT-U11S1-ravi-REG11 IN_REVIEW labelled own-side SUBMITTED; resp-debt 6 oldest 20261218-1603; fresh head e575140530af; repeats A-37/A-1225", "concept": "C149", "ts": "2026-12-19T10:15:02Z"}
+{"ev": "add", "id": "A-1227", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "main cite post-delivery r-note naming DASHBOARD 05:04/U8v15 decision; answer n-3094 REG11 check2/R53-fallback/input_space by name", "evidence": "dashboard delivery 05:04 U8v15=79 no response block seen; r-2446..r-2450 sent, none names dashboard; n-3094 05:08 unanswered, REG11 check2 exit2 both copies, R53 fallback passed, input_space grep0; queue0 05:14", "concept": "C266", "ts": "2026-12-19T10:15:14Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T10:15:21Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-19T10:15:22Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T10:17:13Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-19T10:17:13Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T10:17:48Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-19T10:17:48Z"}
+{"ev": "add", "id": "A-1228", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "production", "what": "jobs.py critique --fix must apply the field it records (or audit must refuse fixed verdict while C54 persists): REG20 pair pass1 verdict fixed standards_sha=02ed877b but no standards_sha field in either copy, audit still p1 C54 both", "evidence": "Production 0514 lane_wake exit5 critique REG20; mint_critique audit p1 C54 standards_sha None both copies after sprint0502 pass1 fixed 10:16Z; grep standards_sha only in critique note/fixes", "concept": "C430", "ts": "2026-12-19T10:17:59Z"}
+{"ev": "add", "id": "A-1229", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint ravi-side TestB-claimable test work: lane_wake exit4 NONE claimable at 0516, only candidates 2 noema CLAIMABLE and 2 ravi IN_REVIEW, 3 PENDING awaiting pass2", "evidence": "TestB 0516 lane_wake exit4 SKIPPED PDF-LEGIBILITY-U8-noema-R53 + PDF-FRESH-CHECK-U8-noema-R40 side noema, PDF-SEG-CONTEXT-U11S2-ravi-REG19 + PDF-SEG-DRAFT-U11S1-ravi-REG11 IN_REVIEW labelled own-side SUBMITTED; resp-debt 6 oldest 20261218-1603; fresh head 460b49644edf; repeats A-37/A-1226", "concept": "C149", "ts": "2026-12-19T10:18:00Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T10:19:19Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-19T10:19:19Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-19T10:20:25Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "truth", "ts": "2026-12-19T10:20:25Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T10:20:28Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-19T10:20:28Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T10:20:50Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-19T10:20:51Z"}

@@ -1,0 +1,12 @@
+session_id: ctx-worker-20261219-0517-a1
+05:17:48 step 1 RUN git fetch origin muse/sz-jobs
+05:17:48 step 1 EXIT 0 head 460b49644edf
+05:17:48 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+05:17:48 step 2 EXIT 0 asks seen
+05:17:48 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+05:17:48 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+05:18:03 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0517 --side ravi --claim
+05:18:21 step 5 EXIT 4 lane_wake
+05:18:39 DECIDE picked none exit4; route starved queue under existing A-1217, no duplicate ask
+05:18:39 step 6 RUN write TLDR 20261219-0517.md and jobcommit TLDR-0517
+05:18:39 step 6 EXIT 0 TLDR written

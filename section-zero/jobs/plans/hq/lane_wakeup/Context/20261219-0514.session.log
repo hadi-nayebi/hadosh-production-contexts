@@ -1,0 +1,8 @@
+session_id: ctx-worker-20261219-0514-a1
+05:14:28 step 1 RUN git fetch origin muse/sz-jobs; read OPS-LANE-WAKEUP/RESPOND type files
+05:14:31 step 1 EXIT 0 fresh head e575140530
+05:14:40 step 2 RUN asks.py seen/open/lens --job sz-ctx-lane-tldr
+05:14:45 step 2 EXIT 0 149 open all REPEATED oldest A-53; lens allocation
+05:14:50 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0514 --side ravi --claim
+05:15:05 step 3 EXIT 4 NONE claimable; SKIPPED noema R53 side, REG19+REG11 own IN_REVIEW awaiting other-side cross-review
+05:15:10 step 4 DECIDE picked none MINIMAL; no review/xrev/pass2 offered to ravi Context; route mint starvation under existing A-1217, do not duplicate ask

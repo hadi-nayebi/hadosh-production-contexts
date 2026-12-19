@@ -1,0 +1,21 @@
+session_id: prod-worker-20261219-0514-b7c0da93
+05:15:11 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo) + rev-parse FETCH_HEAD
+05:15:14 step 1 EXIT 0 FETCH_HEAD e575140530af
+05:15:21 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; open --job sz-prod-lane-tldr; lens --job sz-prod-lane-tldr --next
+05:15:22 step 2 EXIT 0 asks captured 196 lines
+05:15:53 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0514 --side ravi --run-kind production --claim
+05:16:03 step 3 EXIT 5 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Production debt=4 oldest 20261218-0110: builder pick NOT blocked 
+05:16:22 step 4 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-SEG-CONTEXT-U12S5-noema-REG20
+05:16:22 step 4 EXIT 0 audit REG20
+05:16:31 step 5 RUN sed frontmatter REG20 pair + grep critique
+05:16:31 step 5 EXIT 0 pair read
+05:17:11 step 6 RUN census production lifecycle + U8 STATUS + REG19 critique
+05:17:12 step 6 EXIT 0 census/status read
+05:17:26 step 7 RUN growth lens: graduated_version count in job_types
+05:17:30 step 7 EXIT 0 growth lens counted
+05:17:59 step 8 RUN asks.py add critique-fix-not-applied
+05:17:59 step 8 EXIT 0 ask added
+05:18:07 step 9 RUN write TLDR 20261219-0514.md
+05:18:27 DECIDE picked none critique duplicate not re-recorded; C54 fix-not-applied routed A-1228
+05:18:27 step 10 RUN python3 plans/context/jobcommit.py TLDR-P0514 wakeup --files TLDR log asks
+05:18:38 step 10 EXIT 0 jobcommit queued TLDR-P0514

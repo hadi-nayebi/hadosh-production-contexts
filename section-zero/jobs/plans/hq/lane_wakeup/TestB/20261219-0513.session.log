@@ -1,0 +1,18 @@
+session_id: c8bb5442-a02f-44ba-816c-f3cd975c3ed1
+05:14:01 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+05:14:04 step 1 EXIT 0 fresh git fetch
+05:14:19 step 2 RUN python3 plans/hq/asks.py seen/open/lens --job sz-testb-lane-tldr
+05:14:19 step 2 EXIT 0 asks seen/open (228+ open, repeated A-37) lens truth
+05:14:19 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0513 --side ravi --claim
+05:14:33 step 3 EXIT 4 lane_wake claim
+05:14:40 step 4 RUN grep lifecycle/claimed_by for 4 skipped + pending pass2 scan + fresh head
+05:14:42 step 4 EXIT 0 verified skipped lifecycles
+05:15:02 step 5 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind MINT --resp production --concept C149 --what "Mint ravi-side TestB-claimable test work: lane_wake exit4 NONE claimable at 0513, only candidates 2 noema CLAIMABLE and 2 ravi IN_REVIEW, 1 PENDING awaiting pass2" --evidence "TestB 0513 lane_wake exit4 SKIPPED PDF-LEGIBILITY-U8-noema-R53 + PDF-FRESH-CHECK-U8-noema-R40 side noema, PDF-SEG-CONTEXT-U11S2-ravi-REG19 + PDF-SEG-DRAFT-U11S1-ravi-REG11 IN_REVIEW labelled own-side SUBMITTED; resp-debt 6 oldest 20261218-1603; fresh head e575140530af; repeats A-37/A-1225"
+05:15:02 step 5 EXIT 0 ask added
+05:15:51 DECIDE picked none MINIMAL, exit4 verified, no hand claim
+05:15:51 step 6 RUN write plans/hq/lane_wakeup/TestB/20261219-0513.md
+05:15:51 step 6 EXIT 0 TLDR written
+05:15:15:51 step 7 RUN grep bound lines TLDR
+05:15:51 step 7 EXIT 0 bound lines present
+05:15:51 step 8 RUN python3 plans/context/jobcommit.py TLDR-B0513 "TestB 0513 picked none exit4" --files plans/hq/lane_wakeup/TestB/20261219-0513.md plans/hq/lane_wakeup/TestB/20261219-0513.session.log plans/hq/asks.jsonl --author ravi
+05:16:00 step 8 EXIT 0 jobcommit queued TLDR-B0513
