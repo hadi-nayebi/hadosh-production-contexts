@@ -1,0 +1,40 @@
+[
+ {
+  "job_id": "ENG-seal-12094861",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U7S2-ravi-REG41.files/submit.md",
+   "job_instances/PDF-SEG-CONTEXT-U7S2-ravi-REG41.md",
+   "job_instances/PDF-SEG-CONTEXT-U7S2-ravi-REG41/context_pack.md"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-SEG-CONTEXT-U7S2-ravi-REG41, context_pack, submit",
+  "enqueued_at": 1797700189.224988
+ },
+ {
+  "job_id": "TLDR-1204",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261219-1204.md",
+   "hq/lane_wakeup/Context/20261219-1204.session.log",
+   "job_instances/PDF-SEG-CONTEXT-U7S2-ravi-REG41.files/submit.md",
+   "job_instances/PDF-SEG-CONTEXT-U7S2-ravi-REG41.md",
+   "job_instances/PDF-SEG-CONTEXT-U7S2-ravi-REG41/context_pack.md"
+  ],
+  "deletes": [],
+  "lines_added": 45,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context 1204 REG41 context pack SUBMITTED",
+  "enqueued_at": 1797700229.7281177
+ }
+]
