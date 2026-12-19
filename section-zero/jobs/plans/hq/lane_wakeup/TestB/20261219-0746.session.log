@@ -1,0 +1,12 @@
+session_id: testb-20261219-0746-worker
+07:46:55 step 1 RUN git fetch + asks seen/open/lens
+07:47:03 step 1 EXIT 0 fresh head 0136e86746, asks seen, lens truth
+07:47:03 step 2 RUN lane_wake.py --lane TestB --worker TestB-0746 --side ravi --claim
+07:47:14 step 2 EXIT 4 NONE claimable, resp-debt 7 oldest 20261218-1603, 2 SKIPPED REG13
+07:47:14 step 3 RUN scan lifecycles + previous resp check
+07:47:21 step 3 EXIT 0 CLAIMABLE 0 PENDING 1 SUBMITTED 1 IN_REVIEW 1, 0744 resp exists
+07:47:21 step 4 RUN asks.py add MINT C149 picked-none
+07:47:38 step 4 EXIT 0 A-1294
+DECIDE picked none exit4; agent confirms mint/lane fault, no stamp eligible here
+07:47:38 step 5 RUN write TLDR + jobcommit TLDR-B0746
+07:47:38 step 5 EXIT 0 TLDR written
