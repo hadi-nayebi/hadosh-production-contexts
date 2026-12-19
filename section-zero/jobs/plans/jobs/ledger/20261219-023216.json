@@ -1,0 +1,57 @@
+[
+ {
+  "job_id": "TLDR-0227a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2425.lock",
+   "hq/inbox_ravi/r-2425.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 0227 answer n-3072 D97 rule32 U8 inputs",
+  "enqueued_at": 1797665473.3244803
+ },
+ {
+  "job_id": "TLDR-P0229",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261219-0229.md",
+   "hq/lane_wakeup/Production/20261219-0229.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 43,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0229 wakeup picked none caught up",
+  "enqueued_at": 1797665493.5390525
+ },
+ {
+  "job_id": "TLDR-0229",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-0229-resp.md",
+   "hq/lane_wakeup/Context/20261219-0229-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 0229",
+  "enqueued_at": 1797665512.9506955
+ }
+]

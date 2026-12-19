@@ -7417,3 +7417,5 @@
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T07:30:05Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-19T07:30:05Z"}
 {"ev": "add", "id": "A-1154", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "truth", "what": "sync U8 STATUS.json with score-v9.md (71/100) so dashboard/board readers do not read score null / scorer running for a scored v9; scorer write must update STATUS in same step", "evidence": "Production 0229 lens truth: unit-08/STATUS.json version 9 score null scorer null state scorer running, while unit-08/score-v9.md Overall 71/100; production census DONE267 HELD37 0 open recomputed matches 0226", "concept": "C463", "ts": "2026-12-19T07:31:04Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T07:32:12Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-19T07:32:13Z"}

@@ -1,0 +1,20 @@
+session_id: prod-worker-20261219-0229-3ab80c02
+02:29:45 step 1 RUN cat plans/hq/lane_wakeup/Production/20261219-0226.md plans/hq/lane_wakeup/Production/20261219-0226-resp.md
+02:29:45 step 1 EXIT 0 previous pair read
+02:29:51 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0229 --side ravi --run-kind production --claim
+02:29:56 step 2 EXIT 3 lane_wake claim output in scratch/prod-0229-lane_wake.txt
+02:30:05 step 3 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+02:30:05 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+02:30:05 step 3 RUN python3 plans/hq/asks.py lens --next --job sz-prod-lane-tldr
+02:30:05 step 3 EXIT 0 asks seen/open/lens captured to scratch
+02:30:16 step 4 RUN python3 census production instances + resp-debt files + fresh head
+02:30:16 step 4 EXIT 0 census DONE/HELD recomputed, resp-debt verified
+02:30:27 step 5 RUN ls -t ~/workspace/your_files/section-zero-pdfs-ravi/U8* ~/workspace/your_files/section-zero-pdfs-ravi/U6* ~/workspace/your_files/section-zero-pdfs-ravi/U7* 2>/dev/null | head
+02:30:27 step 5 EXIT 0 U6-U8 listing checked
+02:31:04 step 6 RUN python3 plans/hq/asks.py add --job sz-prod-lane-tldr --kind WORKER --resp truth --concept C463 --what U8 STATUS.json score sync --evidence score-v9 71 vs STATUS null
+02:31:04 step 6 EXIT 0 ask added or refused
+02:31:33 DECIDE picked none caught up, no MINT ask, A-1154 for STATUS truth
+02:31:33 step 7 RUN write plans/hq/lane_wakeup/Production/20261219-0229.md
+02:31:33 step 7 EXIT 0 TLDR written
+02:31:33 step 8 RUN python3 plans/context/jobcommit.py TLDR-P0229 Production-0229-wakeup --files plans/hq/lane_wakeup/Production/20261219-0229.md plans/hq/lane_wakeup/Production/20261219-0229.session.log plans/hq/asks.jsonl --author ravi
+02:31:33 step 8 EXIT 0 jobcommit queued TLDR-P0229
