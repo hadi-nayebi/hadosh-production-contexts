@@ -1,0 +1,6 @@
+session_id: ctx-20261219-0051-agent
+00:53:06 step 1 RUN verify census + team_post + hq + voice
+00:53:29 step 1 EXIT 0 team_post context-20261219-0053 hq ctx-lane-20261219-0051-resp voice ok
+00:53:29 step 2 RUN lane_pair_check lesson_exit_check side_review check
+00:53:36 step 2 EXIT 0 all gates pass
+00:53:36 step 3 RUN jobcommit TLDR-0051r
