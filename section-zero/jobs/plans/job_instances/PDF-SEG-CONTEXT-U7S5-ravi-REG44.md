@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U7S5-ravi-REG44
 type_version: 12
-lifecycle: PENDING
+lifecycle: CLAIMED
 held_on: ''
 objective: 'REGRESSION round REG44 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-07
   S5 (panels P10,P11,P12,P13; beats B078, B081, B082, B079) from DONE PDF-SEGMENT-U7-pool-PROD; earlier unit-07 SEG-CONTEXT pairs covered S1 (REG1), S2 (REG41), S3 (REG42) and S4 (REG43), S5 has no prior
@@ -107,8 +107,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Context-1246
+claimed_at: '2026-12-19T17:46:43+00:00'
 done_at: ''
 own_minutes: ''
 attempts: 0
@@ -143,18 +143,29 @@ critique:
   by: ravi-sprint1234
   at: '2026-12-19T17:39:12+00:00'
   verdict: clean
-  note: 'pass1 checked twice before record (create-criticize-update x2): (1) REG44 input unit-07 S5 panels P10-P13 beats B078/B081/B082/B079 index5 of 5 last segment prev S4 per DONE PDF-SEGMENT-U7-pool-PROD segments.json at FETCH_HEAD, prev S4 context DONE (pool-PROD), no prior U7S5 context pair or pool-PROD copy, next unpaired segment after REG43 U7S4, priority9 held_on empty, objective aspect matches locked B078 size/age/speed join B081 directions regroup nature/make/describe B082 patrol/sport/transport things people do B079 concept space room for many more, no S4 repeat, no beyond-S5/Unit8 sphere material. (2) recheck: pair diff side tokens+mint second only, input_sha 6c5cf46d skill_sha 80910dfc identical, type_version12 both, 3 source pins segments 8f82a9dd transcript b7665d70 standards 02ed877b blob-exact at FETCH_HEAD b12cac96, standards_ids WHOLE T1-T4 V1-V45, deliverable check binds --unit unit-07 --segment S5 --segment-index 5 --prev-segment S4, target context_pack absent both sides, mint_critique audit p0 clean both exit0; pass2 owed noema (minted_by ravi both), leave PENDING'
+  note: 'pass1 checked twice before record (create-criticize-update x2): (1) REG44 input unit-07 S5 panels P10-P13 beats B078/B081/B082/B079 index5 of 5 last segment prev S4 per DONE PDF-SEGMENT-U7-pool-PROD
+    segments.json at FETCH_HEAD, prev S4 context DONE (pool-PROD), no prior U7S5 context pair or pool-PROD copy, next unpaired segment after REG43 U7S4, priority9 held_on empty, objective aspect matches
+    locked B078 size/age/speed join B081 directions regroup nature/make/describe B082 patrol/sport/transport things people do B079 concept space room for many more, no S4 repeat, no beyond-S5/Unit8 sphere
+    material. (2) recheck: pair diff side tokens+mint second only, input_sha 6c5cf46d skill_sha 80910dfc identical, type_version12 both, 3 source pins segments 8f82a9dd transcript b7665d70 standards 02ed877b
+    blob-exact at FETCH_HEAD b12cac96, standards_ids WHOLE T1-T4 V1-V45, deliverable check binds --unit unit-07 --segment S5 --segment-index 5 --prev-segment S4, target context_pack absent both sides, mint_critique
+    audit p0 clean both exit0; pass2 owed noema (minted_by ravi both), leave PENDING'
   side: ravi
 - pass: 2
   by: noema
   at: '2026-12-19T17:41:54+00:00'
   verdict: clean
-  note: 'pass2 n-3174 non-minting side answering r-2509: U7 S5 P10-P13 B078/B081/B082/B079 index5of5 prev S4 verified vs segments 8f82a9dd (S5 beats/panels exact, no consolidations) + transcript b7665d70 B078 size/age/speed join B081 regroup nature/make/describe B082 patrol/sport/transport things people do B079 concept space room for many more objective matches locked lines no S4 repeat no Unit8 sphere invent pair diff side-tokens+mint second only input_sha 6c5cf46d skill_sha 80910dfc type v12 standards whole T1-T4 V1-V45 3 source pins blob-exact at head context_pack field equals deliverable path target absent 404 both held_on empty pass1 clean'
+  note: 'pass2 n-3174 non-minting side answering r-2509: U7 S5 P10-P13 B078/B081/B082/B079 index5of5 prev S4 verified vs segments 8f82a9dd (S5 beats/panels exact, no consolidations) + transcript b7665d70
+    B078 size/age/speed join B081 regroup nature/make/describe B082 patrol/sport/transport things people do B079 concept space room for many more objective matches locked lines no S4 repeat no Unit8 sphere
+    invent pair diff side-tokens+mint second only input_sha 6c5cf46d skill_sha 80910dfc type v12 standards whole T1-T4 V1-V45 3 source pins blob-exact at head context_pack field equals deliverable path
+    target absent 404 both held_on empty pass1 clean'
   side: noema
 minted_by: ravi
 history:
 - 2026-12-19T17:38:39+00:00 PLANNED->PENDING minted
+- 2026-12-19T17:46:41+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-19T17:46:43+00:00 CLAIMABLE->CLAIMED by Context-1246
 maker_run: ''
+kill_at: '2026-12-19T18:06:43+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

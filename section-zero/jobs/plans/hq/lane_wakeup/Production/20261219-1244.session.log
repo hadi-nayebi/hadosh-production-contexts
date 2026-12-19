@@ -1,0 +1,20 @@
+session_id: prod-worker-20261219-1244-a1
+12:44:10 step 0 RUN date; ls OPS-LANE-WAKEUP.md lane_wake.py; mkdir -p lane dir scratch
+12:44:10 step 0 EXIT 0 stamp 20261219-1244
+12:44:24 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+12:44:24 step 1 EXIT 0 v15 read
+12:44:24 step 2 RUN cd repo && git fetch -q --depth 1500 origin muse/sz-jobs
+12:44:28 step 2 EXIT 0 fresh head read
+12:44:35 step 3 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; open; lens --next
+12:44:36 step 3 EXIT 0 asks+lens read
+12:44:46 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1244 --side ravi --run-kind production --claim
+12:44:52 step 4 EXIT 4 NONE claimable, claim output in scratch/prod1244-claim.txt
+12:45:03 step 5 RUN grep lifecycle/claimed_by PDF-SEG-CONTEXT REG41/42/43 + counts CLAIMABLE/SUBMITTED/IN_REVIEW/PENDING production
+12:45:04 step 5 EXIT 0 states read
+12:45:47 step 6 RUN asks.py add NOEMA pass2 REG44 pair concept C312
+12:45:47 step 6 EXIT 0 ask registered
+12:45:47 DECIDE picked none exit4; no own review owed (REG41 DONE, 4 IN_REVIEW wait other lead); caught up on production, capacity to graduation support
+12:46:12 step 7 RUN verify REG41 DONE cross-review + IN_REVIEW claimed_by + REG44 critique; write TLDR 20261219-1244.md
+12:46:12 step 7 EXIT 0 TLDR written
+12:46:18 step 8 RUN python3 plans/context/jobcommit.py TLDR-P1244 "Production 1244 picked none exit4 caught up" --files plans/hq/lane_wakeup/Production/20261219-1244.md plans/hq/lane_wakeup/Production/20261219-1244.session.log plans/hq/asks.jsonl --author ravi
+12:46:23 step 8 EXIT 0 jobcommit queued/landed as printed
