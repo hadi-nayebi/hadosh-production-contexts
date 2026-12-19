@@ -1,0 +1,13 @@
+session_id: testb-20261219-0805-0e0b378d
+08:05:34 step 1 RUN ls TestB lane + read OPS-LANE-WAKEUP.md v15 + prev 0803 TLDR/resp + plans AGENTS
+08:05:34 step 1 EXIT 0 type v15 read; prev 0803 picked none exit4 reservoir empty, resp present
+08:05:51 step 2 RUN git fetch repo muse/sz-jobs; asks seen/open/lens --job sz-testb-lane-tldr
+08:06:02 step 2 EXIT 0 fresh head 84140ce142 asks seen lens=production open lines 268
+08:06:02 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0805 --side ravi --claim
+08:06:17 step 3 EXIT 4 NONE claimable resp-debt7 SKIPPED both REG17 copies
+08:06:17 step 4 RUN scan job_instances lifecycle counts + SUBMITTED/IN_REVIEW/CLAIMABLE/PENDING
+08:06:34 step 4 EXIT 0 CLAIMABLE0 IN_REVIEW1 ravi-REG17 SUBMITTED1 noema-REG17 PENDING1 REG29; xrev owed us 0
+08:06:34 step 5 RUN asks.py add MINT picked-none reservoir
+08:07:00 step 5 EXIT 0 ask A-1305 added
+08:07:00 step 6 RUN write TLDR 20261219-0805.md + bound-line check + jobcommit TLDR-B0805
+08:07:06 step 6 EXIT 0 TLDR written bound-line check exit 0; queueing jobcommit TLDR-B0805

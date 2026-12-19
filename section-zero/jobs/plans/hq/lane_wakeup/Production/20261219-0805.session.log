@@ -1,0 +1,9 @@
+session_id: prod-0805-1797685533
+08:05:33 step 1 RUN git fetch + asks seen/open/lens + lane_wake claim
+08:06:21 step 1 EXIT 0 fetch 0cedbd1255, prev 0802 picked-none resp exists, asks seen/open 196 lens communication
+08:06:21 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0805 --side ravi --run-kind production --claim
+08:06:21 step 2 EXIT 3 NONE claimable, ESCALATION resp-debt debt=5 oldest 20261218-0110
+08:06:21 step 3 RUN production census + REG17-21 scan
+08:06:21 step 3 EXIT 0 production DONE267 HELD37 0 CLAIMABLE/CLAIMED/SUBMITTED/IN_REVIEW; REG17 ravi IN_REVIEW noema SUBMITTED (test)
+08:06:21 DECIDE caught up, no MINT ask, capacity to graduation; resp-debt already A-949 not reworded
+08:06:41 step 4 RUN python3 plans/context/jobcommit.py TLDR-P0805 "Production 0805 picked none caught up" --files plans/hq/lane_wakeup/Production/20261219-0805.md plans/hq/lane_wakeup/Production/20261219-0805.session.log --author ravi

@@ -1,0 +1,12 @@
+session_id: ctx-worker-202612190804-7b95abf7
+08:04:25 step 1 RUN git fetch + read prev 0759 + asks seen/open/lens
+08:04:27 step 1 EXIT 0 fetched, prev pair read, asks/lens printed
+08:04:33 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0804 --side ravi --claim
+08:04:40 step 2 EXIT 0 claim output saved scratch/ctx-claim.txt
+08:04:49 step 3 RUN census instances + asks count + growth lens check
+08:04:49 step 3 EXIT 0 census done
+08:04:57 step 4 RUN asks.py add MINT picked-none 0804
+08:04:57 step 4 EXIT 0 ask added
+08:05:24 step 5 RUN write TLDR 20261219-0804.md + jobcommit TLDR-0804
+08:05:24 DECIDE picked none exit4, mint ask A-1304, no hand pick
+08:05:24 step 5 EXIT 0 TLDR written and jobcommit queued TLDR-0804

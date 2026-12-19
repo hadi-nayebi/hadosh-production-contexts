@@ -1,0 +1,95 @@
+[
+ {
+  "job_id": "TLDR-0804",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-0804-resp.md",
+   "hq/lane_wakeup/Context/20261219-0804-resp.session.log",
+   "hq/lane_wakeup/Context/20261219-0804.md",
+   "hq/lane_wakeup/Context/20261219-0804.session.log",
+   "hq/lane_wakeup/TestB/20261219-0803-resp.md",
+   "hq/lane_wakeup/TestB/20261219-0803-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 77,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB response 0803 accept",
+   "catalog/done: Context 0804 wakeup picked none exit4"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 0804",
+  "enqueued_at": 1797685516.4987717
+ },
+ {
+  "job_id": "TLDR-P0805",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0805.md",
+   "hq/lane_wakeup/Production/20261219-0805.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0805 picked none caught up",
+  "enqueued_at": 1797685602.1754487
+ },
+ {
+  "job_id": "TLDR-0805",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-0805.md",
+   "hq/lane_wakeup/Context/20261219-0805.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context wakeup 0805 picked none exit4",
+  "enqueued_at": 1797685619.416398
+ },
+ {
+  "job_id": "TLDR-B0805",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0805.md",
+   "hq/lane_wakeup/TestB/20261219-0805.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0805 wakeup picked none exit4 reservoir empty",
+  "enqueued_at": 1797685627.2104006
+ },
+ {
+  "job_id": "SWEEP-0807",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261219-0805__testb__0805.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
