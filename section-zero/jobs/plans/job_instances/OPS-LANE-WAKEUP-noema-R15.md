@@ -85,7 +85,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: OPS-LANE-WAKEUP-noema-R15
 type_version: 15
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'Test round R15 OPS-LANE-WAKEUP v15 skill-injected (accept_output false): the next real wake of the named lane runs as this test instance with the owner-accepted convention skill injected; report
   judged against git. Aspect this round: mint-starvation recovery pick - after the 0259 picked-none census (zero CLAIMABLE, repeat A-1069/A-1105) this reservoir refill is the first claimable work, so the
@@ -150,10 +150,20 @@ critique:
   by: noema-antistall0318
   at: '2026-12-19T08:26:24+00:00'
   verdict: clean
-  note: 'pass1 noema: paired copy of OPS-LANE-WAKEUP-ravi-R15 same objective/source pins/scope/input_sha/skill_sha/priority, pins oid exact fresh head, targets absent side-disjoint, held_on empty; pass2 owed non-minting ravi, never self-pass'
+  note: 'pass1 noema: paired copy of OPS-LANE-WAKEUP-ravi-R15 same objective/source pins/scope/input_sha/skill_sha/priority, pins oid exact fresh head, targets absent side-disjoint, held_on empty; pass2
+    owed non-minting ravi, never self-pass'
   side: noema
+- pass: 2
+  by: sprint0324-pass2
+  at: '2026-12-19T08:31:02+00:00'
+  verdict: clean
+  note: 'pass2 sprint0324: (1) mint_critique audit PENDING findings [] exit0; (2) manual: input_sha+skill_sha identical to ravi pair copy, held_on empty, priority order WAKEUP before RESPOND, targets side-disjoint
+    per n-3078 + worker pin check; clean'
+  side: ravi
 history:
 - 2026-12-19T08:26:24+00:00 PLANNED->PENDING minted
+- 2026-12-19T08:31:32+00:00 PENDING->CLAIMABLE inputs ready
+kill_at: ''
 ---
 
 # OPS-LANE-WAKEUP — Side-chat wakeup job: pick one pending job, run it, drop a wakeup report with actions

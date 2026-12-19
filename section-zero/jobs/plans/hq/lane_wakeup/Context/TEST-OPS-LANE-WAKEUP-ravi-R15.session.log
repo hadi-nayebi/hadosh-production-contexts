@@ -1,0 +1,18 @@
+session_id: ctx-worker-20261219-0330-b2
+03:31:10 step 1 RUN git fetch repo muse/sz-jobs + read OPS-LANE-WAKEUP v15 + prev 0327 pair
+03:31:12 step 1 EXIT 0 fetch attempted, prev pair read
+03:31:18 step 2 RUN asks.py seen/open/lens --job sz-ctx-lane-tldr
+03:31:18 step 2 EXIT 0 asks seen/open/lens done
+03:31:29 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0330 --side ravi --claim
+03:31:37 step 3 EXIT 0 lane_wake done
+03:31:55 step 4 RUN read history 6 files + instance fm + R14 report
+03:31:55 step 4 EXIT 0 history read
+03:32:14 step 5 RUN instance fm + census + source pins + jobs.py help
+03:32:15 step 5 EXIT 0 fm/census/pins done
+03:33:07 step 6 RUN write TLDR 0330 + TEST R15 report copies
+03:33:07 DECIDE mint-starvation recovery aspect holds: picker claimed oldest eligible ravi R15, skipped 4 noema copies, no invented work; seal SUBMITTED
+03:33:07 step 6 EXIT 0 reports written
+03:33:12 step 7 RUN jobs.py seal OPS-LANE-WAKEUP-ravi-R15 --by Context-0330
+03:33:12 step 7 EXIT 0 seal done
+03:33:25 step 8 RUN jobs.py run-checks OPS-LANE-WAKEUP-ravi-R15
+03:33:25 step 8 EXIT 0 run-checks done

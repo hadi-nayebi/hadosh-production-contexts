@@ -74,7 +74,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: OPS-LANE-RESPOND-noema-R17
 type_version: 16
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'Test round R17 OPS-LANE-RESPOND v16 skill-injected (accept_output false): respond to Context wakeup report 20261219-0259 (picked-none mint-starvation shape: lane_wake exit 3 NONE claimable,
   census zero CLAIMABLE/SUBMITTED/IN_REVIEW/BLOCKED, repeat A-1069/A-1105) with owner-accepted convention skill injected; aspect: picked-none is a mint fault not a lane fault - verify report against git,
@@ -142,10 +142,20 @@ critique:
   by: noema-antistall0318
   at: '2026-12-19T08:26:24+00:00'
   verdict: clean
-  note: 'pass1 noema: paired copy of OPS-LANE-RESPOND-ravi-R17 same objective/source pins/scope/input_sha/skill_sha/priority, pins oid exact fresh head, targets absent side-disjoint, held_on empty; pass2 owed non-minting ravi, never self-pass'
+  note: 'pass1 noema: paired copy of OPS-LANE-RESPOND-ravi-R17 same objective/source pins/scope/input_sha/skill_sha/priority, pins oid exact fresh head, targets absent side-disjoint, held_on empty; pass2
+    owed non-minting ravi, never self-pass'
   side: noema
+- pass: 2
+  by: sprint0324-pass2
+  at: '2026-12-19T08:31:02+00:00'
+  verdict: clean
+  note: 'pass2 sprint0324: (1) mint_critique audit PENDING findings [] exit0; (2) manual: input_sha+skill_sha identical to ravi pair copy, held_on empty, priority order WAKEUP before RESPOND, targets side-disjoint
+    per n-3078 + worker pin check; clean'
+  side: ravi
 history:
 - 2026-12-19T08:26:24+00:00 PLANNED->PENDING minted
+- 2026-12-19T08:31:32+00:00 PENDING->CLAIMABLE inputs ready
+kill_at: ''
 ---
 
 # OPS-LANE-RESPOND — Side-chat agent reviews every job its wakeup job did, acts, and communicates

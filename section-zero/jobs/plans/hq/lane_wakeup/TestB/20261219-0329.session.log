@@ -1,0 +1,20 @@
+session_id: testb-worker-20261219-0329-36645
+03:29:46 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+03:29:50 step 1 EXIT 0 fetched
+03:29:50 step 2 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+03:29:50 step 2 EXIT 0 type read
+03:29:59 step 3 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+03:29:59 step 3 EXIT 0 asks
+03:29:59 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+03:30:00 step 3 EXIT 0 asks
+03:30:00 step 3 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+03:30:00 step 3 EXIT 0 asks
+03:30:06 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0329 --side ravi --claim
+03:30:28 step 4 EXIT 5 claim
+03:30:38 step 5 RUN python3 plans/core/jobs/mint_critique.py audit --ids OPS-LANE-WAKEUP-noema-R15
+03:30:38 step 5 EXIT 0 audit
+03:31:10 step 6 RUN jobs.py critique OPS-LANE-WAKEUP-noema-R15 --pass 2 --by TestB --side ravi --verdict clean
+03:31:11 step 6 EXIT 1 critique recorded
+03:31:52 DECIDE critique pass2 already recorded by sprint0324-pass2, do not re-record; TLDR picked none with critique finding
+03:32:28 step 7 RUN jobcommit TLDR-B0329
+03:32:28 step 7 EXIT 0 jobcommit queued

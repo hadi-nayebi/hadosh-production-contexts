@@ -54,6 +54,13 @@ Two defect classes, both seen 2026-12-15, both refused before any GitHub call:
    same manifest — Context 0508 sealed locally, its TLDR carried only
    TLDR + session log, and the seal never landed while resp0508 marked
    landing verified. Existing TLDR exempt; content required.
+   Historical-wake exception (n-3077 + r-2433, 2026-12-19): a wake stamped
+   before 20261219 whose picked instance is already in the existing tree
+   may land without carrying it — the seal already landed by another
+   route, only the wake pair is missing (17 seal-held pairs). An instance
+   absent from the tree (Forward 20261217-1409 / PDF-LEGIBILITY-U6-noema-R18)
+   stays refused, and wakes stamped 20261219+ get no exception: a fresh
+   seal must still ride its own manifest.
 9. HQ.json integrity (queueR196): a manifest carrying plans/hq/HQ.json
    must carry content that parses as JSON with a messages list
    (duplicate-id refusal deliberately not gated: legacy dup
@@ -1502,7 +1509,12 @@ def validate(paths, existing=None, contents=None, existing_contents=None, now=No
         stamps = re.findall(r"(?m)^stamps: (.+)$", text)
         if picked and picked[0] != "none" and stamps and re.search(r"submitted (?!none\b)\S", stamps[0]):
             inst = f"{m.group(1)}plans/job_instances/{picked[0]}.md"
-            if inst not in pathset:
+            # historical-wake exception (n-3077/r-2433): pre-20261219 wake
+            # whose instance is already in tree lands without carrying it
+            _stamp = re.search(r"/(\d{8})-\d{4}\.md$", p)
+            _hist = bool(_stamp and _stamp.group(1) < "20261219"
+                         and existing is not None and inst in existing)
+            if inst not in pathset and not _hist:
                 errs.append(f"seal-files: lane TLDR claims submitted for {picked[0]} without instance file in same manifest: {p} needs {inst}")
     # alloc pairing: new note <-> its lock, same manifest
     for p in pathset:
@@ -1625,6 +1637,15 @@ def selftest():
     assert validate([tldr8], set(), {tldr8: "picked: none \u2014 exit 3\nstamps: handoff-free; claimed none \u00b7 submitted none\n"}) == []; ok += 1
     assert validate([tldr8], {tldr8}, {tldr8: seal8}) == []; ok += 1  # existing TLDR exempt
     assert validate([tldr8], set()); ok += 1                          # no content unproven
+    # historical-wake exception (n-3077/r-2433): pre-20261219 wake + instance in tree lands
+    assert validate([tldr8], {inst8}, {tldr8: seal8}) == []; ok += 1
+    # instance absent from tree (Forward 20261217-1409 / R18 shape) stays refused
+    assert validate([tldr8], {"section-zero/jobs/plans/job_instances/OTHER.md"}, {tldr8: seal8}); ok += 1
+    # fresh wake (20261219+) gets no exception even with instance in tree
+    tldr9 = tldr8.replace("20261216-0508", "20261219-0508")
+    assert validate([tldr9], {inst8}, {tldr9: seal8}); ok += 1
+    # no tree given = unproven, exception never applies
+    assert validate([tldr8], None, {tldr8: seal8}); ok += 1
     cp = "section-zero/jobs/plans/job_types/_claims/locks/PDF-SEG-IMAGE.review.v11.lock"
     cnow = dt.datetime(2026, 12, 16, 10, 45, tzinfo=dt.timezone.utc)
     def CL(lead, stream, at): return json.dumps({"type": "PDF-SEG-IMAGE", "kind": "review", "version": 11, "lead": lead, "stream": stream, "at": at})

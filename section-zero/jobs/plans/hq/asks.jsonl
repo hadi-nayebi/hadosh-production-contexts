@@ -7585,3 +7585,8 @@
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-19T08:29:51Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T08:29:59Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-19T08:30:00Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T08:31:18Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-19T08:31:18Z"}
+{"ev": "add", "id": "A-1182", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "communication", "what": "lane_wake offered critique pass2 on OPS-LANE-WAKEUP-noema-R15 already recorded by sprint0324-pass2 at 03:31; picker critique list races concurrent pass2 recorders, worker audit wasted", "evidence": "TestB 0329 lane_wake exit5 CRITIQUE JOB pass2 noema-R15; jobs.py critique refused already recorded pass3 owed; instance critique pass2 by sprint0324-pass2 2026-12-19T08:31:02Z verdict clean", "concept": "C188", "ts": "2026-12-19T08:31:48Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T08:33:32Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-19T08:33:33Z"}
