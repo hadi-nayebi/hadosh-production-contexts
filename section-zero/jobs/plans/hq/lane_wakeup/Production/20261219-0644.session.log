@@ -1,0 +1,17 @@
+session_id: prod-worker-20261219-0644-3d0e
+06:44:34 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=10 FETCH_HEAD
+06:44:43 DECIDE step1 fetch exit0 FETCH_HEAD 7c5d017f87; steps2-5 failed cwd fault in wrapper (relative LOG + cd persisted into repo), no claim made; rerunning as steps6-9 with absolute LOG
+06:44:49 step 6 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+06:44:49 step 6 EXIT 0 seen 
+06:44:49 step 7 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr > ~/workspace/scratch/prod0644/asks_open.txt; echo open_lines=$(wc -l < ~/workspace/scratch/prod0644/asks_open.txt); head -3 ~/workspace/scratch/prod0644/asks_open.txt; tail -3 ~/workspace/scratch/prod0644/asks_open.txt
+06:44:49 step 7 EXIT 0 open_lines=195 🔴 REPEATED A-123 WORKER · apply Hadi 23:28 PDF focus to testing slots: ASSET-ADOPT waits, only PDF-chain types in testing; regenerate PIPELINE so slots show it · evidence: Producti
+06:44:49 step 8 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+06:44:49 step 8 EXIT 0 production 
+06:44:49 step 9 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0644 --side ravi --run-kind production --claim
+06:44:54 step 9 EXIT 3 kill-scan undecided PDF-SEG-CONTEXT-U13S5-noema-REG26: side=noema scanner side=ravi past kill_at 2026-12-19T11:42:05+00:00 — owner side kills its own (r-1294) [lane Production] killed now: none · u
+06:45:04 step 10 RUN python3 ~/workspace/scratch/prod0644/scan.py
+06:45:04 step 10 EXIT 0 production counts + IN_REVIEW + resp exit/debt scan printed
+06:45:09 step 11 RUN grep -H -E '^(lifecycle|side|claimed_by|run_kind):' plans/job_instances/PDF-SEG-CONTEXT-U13S5-ravi-REG26.md plans/job_instances/PDF-SEG-DRAFT-U13S6-ravi-REG15.md plans/job_instances/PDF-SEG-CONTEXT-U13S5-noema-REG26.md
+06:45:09 step 11 EXIT 0 REG26/REG15 lifecycle lines printed
+06:45:25 step 12 RUN python3 plans/context/jobcommit.py TLDR-P0644 "Production wake 0644 picked none caught up" --files plans/hq/lane_wakeup/Production/20261219-0644.md plans/hq/lane_wakeup/Production/20261219-0644.session.log plans/hq/asks.jsonl --author ravi
+06:45:26 step 12 EXIT 0 jobcommit queued TLDR-P0644 (see stdout)

@@ -8147,3 +8147,8 @@
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T11:44:49Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-19T11:44:49Z"}
 {"ev": "add", "id": "A-1274", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "main cite post-delivery r-note for DASHBOARD 06:32 (no block); answer n-3112 by name (REG15/REG26 DONE credit, A-1269/D100/REG19/HQ.json owners)", "evidence": "dashboard06:32 assistant delivery no response block; r-2458..r-2463 sent, n-3107..n-3111 answered, n-3112 landed 06:42 unanswered; demand256 ready0/0 running0/1 review0/1 stars58 queue0; db anchor timed out", "concept": "C266", "ts": "2026-12-19T11:44:57Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-19T11:46:24Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "production", "ts": "2026-12-19T11:46:25Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T11:46:57Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-19T11:46:57Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "growth", "ts": "2026-12-19T11:47:00Z"}
