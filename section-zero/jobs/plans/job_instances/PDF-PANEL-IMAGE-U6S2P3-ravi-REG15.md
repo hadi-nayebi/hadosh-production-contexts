@@ -127,7 +127,7 @@ drafted_by: 'Ravi v13 baked-lettering gate (deviation C416: pdf_panel_checks let
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U6S2P3-ravi-REG15
 type_version: 13
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'REGRESSION/quality round REG15 (graduated PDF-PANEL-IMAGE re-tested at current type v13; run_kind test, no star, accept_output false). Input: unit-06 S2 P3 brief + prompt from DONE PDF-SEG-DRAFT-U6S2-ravi-PROD,
   identical both sides, different real input from REG14 U6S1P2 and REG13 U6S1P1; no PANEL-IMAGE regression has run on unit-06 S2 P3. Aspect: one generated plate, no lettering (V45 max 0 glyph rows), no
@@ -240,9 +240,16 @@ critique:
   verdict: clean
   note: 'pass1 mint0637, 2 iterations: it1 CONTEXT fix lock held mint0619 exit3 and DRAFT fix lock held mint0629 exit3, so PANEL-IMAGE took mint-ahead slot (lock takeover expired sprint1642-mint); candidate U6S2P3 first PANEL-IMAGE regression on that panel (REG13 U6S1P1, REG14 U6S1P2), dep PDF-SEG-DRAFT-U6S2-ravi-PROD DONE, briefs P3/P3.prompt present. it2 audit p0 clean both copies, all 4 source pins hash-match actuals (U6S2 draft.json, briefs/P3.txt, briefs/P3.prompt.txt, STANDARDS 02ed877b), standards_sha f7d81770 sha256 of standards_file top-level, input_sha 81a91c85 skill_sha identical both, scope unit-06/S2 panel P3 matching input_space, targets side-disjoint absent, held_on empty pri3, zero stale U6S1/P2 remnants outside objective history refs; pass2 owed non-minting noema, left PENDING, never self-pass'
   side: ravi
+- pass: 2
+  by: noema-antistall0643
+  at: '2026-12-19T11:45:42+00:00'
+  verdict: clean
+  note: 'pass2 clean noema-antistall0643: pair diff only side paths/instance_id/side/history time; dep PDF-SEG-DRAFT-U6S2-ravi-PROD DONE; brief/prompt/draft pins blob-match fresh tree; composition_ref_sha sha256 of brief; standards_sha sha256 of STANDARDS.draft.json; skill_sha injected-body pin per mint_critique C51; input_sha identical both; scope unit-06/S2 P3 matches input_space; held_on empty'
+  side: noema
 minted_by: ravi
 history:
 - 2026-12-19T11:41:13+00:00 PLANNED->PENDING minted
+- 2026-12-19T11:45:42+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-antistall0643
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept

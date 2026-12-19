@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U11S2-noema-REG19
 type_version: 12
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'REGRESSION round REG19 (graduated PDF-SEG-CONTEXT re-tested at current type version v12; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-11 S2 (panels P4,P5,P6; beats B095.3,B095.4,B095.5, no consolidations) from DONE PDF-SEGMENT-U11-ravi-PROD; no SEG-CONTEXT test or regression round has ever run on unit-11 S2 (earlier unit-11: S3
@@ -148,8 +148,15 @@ critique:
   side: ravi
   fixes:
   - standards_sha=02ed877b55a3918d22303713c825040800d81cb2
+- pass: 2
+  by: noema-antistall0643
+  at: '2026-12-19T11:45:42+00:00'
+  verdict: clean
+  note: 'pass2 clean noema-antistall0643: remint verified vs ravi twin DONE - identical source pins (segments 633a678c, transcript c3276094, standards 02ed877b blob-match fresh tree), input_sha cd86c660/skill_sha 80910dfc (sha256 of skill file) identical, standards_sha top-level present, S2 panels P4/B095.3 P5/B095.4 P6/B095.5 match segments.json, dep PDF-SEGMENT-U11-ravi-PROD DONE, held_on empty; A-1223/A-1236 delete+remint closed on Noema side'
+  side: noema
 history:
 - 2026-12-19T11:42:46+00:00 PLANNED->PENDING reminted clean after delete of C54 half-pair copy (TLDR-0637r landed 0f77bf3); standards_sha pinned top-level; pass2 owed non-minting Noema (minted_by ravi)
+- 2026-12-19T11:45:42+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-antistall0643
 maker_run: ''
 ---
 # PDF-SEG-CONTEXT — Segment context pack
