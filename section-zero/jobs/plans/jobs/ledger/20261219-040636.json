@@ -1,0 +1,36 @@
+[
+ {
+  "job_id": "TLDR-0402",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/lane_wakeup/Context/20261219-0402.md",
+   "hq/lane_wakeup/Context/20261219-0402.session.log",
+   "hq/team_ravi/context-20261219-0403__context__0403.md"
+  ],
+  "deletes": [],
+  "lines_added": 47,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context 0402 OPS-LANE-RESPOND-noema-R18 blocked resp sealed",
+  "enqueued_at": 1797671102.612099
+ },
+ {
+  "job_id": "SWEEP-0406",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261219-0404__context__0404.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
