@@ -1,0 +1,55 @@
+[
+ {
+  "job_id": "TLDR-B1107",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-1107.md",
+   "hq/lane_wakeup/TestB/20261219-1107.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 43,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup 1107 picked none exit3 starved, A-1389",
+  "enqueued_at": 1797696608.6094656
+ },
+ {
+  "job_id": "MINT-PDF-SEG-CONTEXT-U6S3-ravi-REG39",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U6S3-ravi-REG39.md"
+  ],
+  "deletes": [],
+  "lines_added": 161,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-SEG-CONTEXT-U6S3-ravi-REG39",
+  "enqueued_at": 1797696618.2842872
+ },
+ {
+  "job_id": "SWEEP-1110",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-1105-resp.md",
+   "hq/team_ravi/context-20261219-1107__context__1107.md",
+   "hq/team_ravi/production-20261219-1108__production__1108.md",
+   "hq/team_ravi/testb-20261219-1107__testb__1107.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 56,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]
