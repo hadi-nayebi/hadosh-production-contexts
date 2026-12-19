@@ -1,0 +1,37 @@
+[
+ {
+  "job_id": "TLDR-B2207r",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-2207-resp.md",
+   "hq/lane_wakeup/TestB/20261218-2207-resp.session.log",
+   "jobs/ctx/TLDR-B2207r.md"
+  ],
+  "deletes": [],
+  "lines_added": 49,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB response 2207 accept picked none",
+  "enqueued_at": 1797649889.825835
+ },
+ {
+  "job_id": "SWEEP-2213",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-2209.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
