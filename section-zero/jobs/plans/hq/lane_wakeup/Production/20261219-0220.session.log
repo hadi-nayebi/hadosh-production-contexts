@@ -1,0 +1,16 @@
+session_id: prod-20261219-0220-ravi-worker
+02:20:42 step 1 RUN ls -t plans/hq/lane_wakeup/Production/ | head -20; cat 20261219-0219.md and -resp.md
+02:20:42 step 1 EXIT 0 previous wake picked none exit3, resp exit: none, resp-debt 4
+02:21:12 step 2 RUN git fetch origin muse/sz-jobs (repo)
+02:21:12 step 2 EXIT 0 fresh head ea1b4bc794 batch 02:20:18 after one shallow.lock retry
+02:21:26 step 3 RUN python3 plans/hq/asks.py seen/open/lens --job sz-prod-lane-tldr
+02:21:26 step 3 EXIT 0 seen ok, open 191 lines, lens growth
+02:21:26 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0220 --side ravi --run-kind production --claim
+02:21:43 step 4 EXIT 3 NONE claimable, resp-debt 4 oldest 20261218-0110
+02:22:21 step 5 RUN python3 raw production counts + ls resp-debt files + cat U6/U7/U8 STATUS.json
+02:22:21 step 5 EXIT 0 DONE 267 HELD 37 all C173, 0 CLAIMABLE/CLAIMED/SUBMITTED/IN_REVIEW/PENDING; 4 resp files absent
+02:22:21 step 6 RUN ls -lt unit-08; head score-v9.md
+02:22:21 step 6 EXIT 0 score-v9.md landed 02:21, U8 v9 non-maker 71/100 up from v8 69, flight dot scale still fails
+02:22:21 DECIDE picked none is caught up not mint fault: HELD all C173 calibration, no owed production unminted; no new ask, A-949/A-707/A-1007 already open
+02:22:21 step 7 RUN write plans/hq/lane_wakeup/Production/20261219-0220.md + jobcommit TLDR-P0220
+02:22:21 step 7 EXIT 0 TLDR written, jobcommit next

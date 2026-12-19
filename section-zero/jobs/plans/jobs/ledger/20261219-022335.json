@@ -1,0 +1,72 @@
+[
+ {
+  "job_id": "TLDR-P0220",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0220.md",
+   "hq/lane_wakeup/Production/20261219-0220.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 38,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 0220 picked none caught up U8 v9 71",
+  "enqueued_at": 1797664942.0377522
+ },
+ {
+  "job_id": "TLDR-0220",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-0220-resp.md",
+   "hq/lane_wakeup/Context/20261219-0220-resp.session.log",
+   "hq/lane_wakeup/Context/20261219-0220.md"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 0220",
+  "enqueued_at": 1797664973.74895
+ },
+ {
+  "job_id": "TLDR-0214s",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json"
+  ],
+  "deletes": [],
+  "lines_added": 365,
+  "lines_removed": 339,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "star ledger refresh",
+  "enqueued_at": 1797664978.3710825
+ },
+ {
+  "job_id": "SWEEP-0223",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0219-resp.md",
+   "hq/team_ravi/production-20261219-0220__production__0220.md",
+   "hq/team_ravi/testb-20261219-0221__testb__0221.md"
+  ],
+  "deletes": [],
+  "lines_added": 43,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
