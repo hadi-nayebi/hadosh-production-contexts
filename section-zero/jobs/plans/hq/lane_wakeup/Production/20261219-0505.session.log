@@ -1,0 +1,12 @@
+session_id: prod-worker-0505-1797674755
+05:05:55 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15 + previous 0502 wake/resp
+05:05:55 step 1 EXIT 0 fetch 4669ec503b, previous picked none caught up resp-debt 4
+05:06:00 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0505 --side ravi --run-kind production --claim
+05:06:08 step 2 EXIT 4 lane_wake claim result above
+05:06:18 step 3 RUN census production instances + REG19 + U8 STATUS
+05:06:20 step 3 EXIT 0 census above
+05:06:41 step 4 RUN python3 plans/hq/asks.py seen/open/lens --job sz-prod-lane-tldr
+05:07:10 step 4 EXIT 0 asks seen/open 194 open lens allocation
+05:07:10 DECIDE caught up, no new MINT ask; existing A-949/A-707/A-1007 cover findings
+05:07:10 step 5 RUN python3 plans/context/jobcommit.py TLDR-P0505 wakeup --files TLDR session-log asks.jsonl --author ravi
+05:07:16 step 5 EXIT 0 jobcommit TLDR-P0505 queued
