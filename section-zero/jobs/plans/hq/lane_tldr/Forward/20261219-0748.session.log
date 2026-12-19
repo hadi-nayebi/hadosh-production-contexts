@@ -1,0 +1,12 @@
+session_id: fwd0748-20261219-reg15r-submitted
+RUN sync0748.py exit 0 head b2f7fc2f61b4 quota 4747 compare ahead 3 files 32 tree 58584 not truncated
+RUN fetch.py exit 0 r-2475 n-3124 REG15-R CLAIMABLE REG16 DONE REG13-noema IN_REVIEW REG13-ravi DONE REG28 DONE
+RUN claim0748.py+gh_batch exit 0 claim commit 7f6558d4de9a claimed 2026-12-19T12:50:26Z kill 13:10:26Z
+RUN fetch_inputs.py exit 0 4 source pins blob-match, standards sha256 = minted standards_sha
+RUN image_gen exit 0 plate 1920x1080 viewed: 3 large warm blank dials, small dials blank no icons/text
+RUN seal0748.py exit 0 dims/std 43.6/identical-sha/provenance checks pass
+DECIDE claim+run REG15-R the wake it promoted CLAIMABLE, before Execute
+DECIDE blank-tile line in generation prompt against prior readable-icon reject cause, recorded in provenance
+DECIDE seal direct via gh_batch pickup fix; queued wakes remain main-batcher
+BLOCKED resp-debt 283 unclosed escalation-only; side-review REG15-R + Ravi cross REG13-noema owed
+SKIP lane_wake.py/repo check scripts execution (synced-repo execution-risk), own equivalents; no mint, never side:ravi
