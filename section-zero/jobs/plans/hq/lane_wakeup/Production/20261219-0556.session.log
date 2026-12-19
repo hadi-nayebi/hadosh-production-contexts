@@ -1,0 +1,17 @@
+session_id: prod-worker-20261219-0556-a1
+05:56:20 step 1 RUN sed OPS-LANE-WAKEUP.md (read fresh type v15)
+05:56:20 step 1 EXIT 0 type read
+05:56:27 step 2 RUN git fetch muse/sz-jobs
+05:56:28 step 2 EXIT 0 fresh git fetched
+05:56:31 step 3 RUN read previous wakeup 0553 + resp 0550
+05:56:31 step 3 EXIT 0 previous read; 0553 resp missing at read time
+05:56:35 step 4 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+05:56:35 step 4 EXIT 0 asks read
+05:56:38 step 5 RUN lane_wake.py --lane Production --worker Production-0556 --side ravi --run-kind production --claim
+05:56:45 step 5 EXIT 3 lane_wake result above
+05:56:52 step 6 RUN recompute production counts + IN_REVIEW/SUBMITTED + critique pending
+05:56:53 step 6 EXIT 0 counts recomputed
+05:57:22 step 7 RUN write TLDR 20261219-0556.md
+05:57:22 step 7 EXIT 0 TLDR written
+05:57:22 step 8 RUN jobcommit TLDR-P0556
+05:57:23 step 8 EXIT 0 jobcommit queued/landed as printed
