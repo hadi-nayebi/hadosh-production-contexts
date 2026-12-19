@@ -51,7 +51,8 @@ def _finite(v):
 def pulses(obj):
     """Yield every TARGET pulse dict under obj."""
     if isinstance(obj, dict):
-        if obj.get("kind") == "TARGET":
+        kind = obj.get("kind")
+        if isinstance(kind, str) and kind.strip().upper() == "TARGET":
             yield obj
         for v in obj.values():
             yield from pulses(v)
@@ -74,7 +75,16 @@ def check(plans, lo, hi, tol):
         with open(path) as fh:
             unit = json.load(fh)["unit"]
         counts[uid] = 0
-        for beat in unit["beats"]:
+        beats = unit.get("beats") if isinstance(unit, dict) else None
+        if (not isinstance(unit, dict) or unit.get("id") != uid
+                or not isinstance(beats, list) or not beats
+                or any(not isinstance(b, dict) or not isinstance(b.get("id"), str)
+                       or not b["id"].strip() for b in beats)):
+            findings.append({"unit": uid, "check": "T9 unit-shape-bad",
+                             "value": "unit.id/beats malformed",
+                             "expected": "unit.id == %s, beats non-empty dicts with id" % uid})
+            continue
+        for beat in beats:
             found = list(pulses(beat))
             counts[uid] += len(found)
             if not found:
@@ -196,6 +206,12 @@ def selftest():
         b["audio"]["words"]["items"].insert(0, {"id": "B001.w01", "t0": 9.9})
         _write_unit(r, 1, [b])
     run("planted T8 duplicate word id", dup_word, ["T8"])
+    run("planted T1+T2 kind lowercase typo still counted",
+        lambda r: _write_unit(r, 1, [_beat(0.57, {"kind": "target", "at": 0.15,
+                                                  "word": "B001.w01"})]),
+        ["T1", "T2"])
+    run("planted T9 beats empty",
+        lambda r: _write_unit(r, 1, []), ["T9"])
     def outside_visual(r):
         b = _beat(0.57, {"kind": "TARGET", "at": 0.72, "word": "B001.w01"})
         b["pulse"] = b["visual"]["layers"][0].pop("pulse")
@@ -222,6 +238,10 @@ def main(argv=None):
         return selftest()
     try:
         lo, hi = (int(x) for x in args.units.split("-"))
+        if lo < 1 or hi < lo:
+            raise ValueError("units range %s checks no units" % args.units)
+        if not _finite(args.tol) or args.tol < 0:
+            raise ValueError("tol %r is not a finite non-negative number" % args.tol)
         findings, counts = check(args.plans, lo, hi, args.tol)
     except (ValueError, KeyError, TypeError, IndexError, AttributeError, json.JSONDecodeError) as exc:
         print("target_lead_check: unreadable data: %s" % exc, file=sys.stderr)

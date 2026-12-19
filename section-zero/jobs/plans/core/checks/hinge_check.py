@@ -76,9 +76,16 @@ def check(plans, lo, hi):
                              "expected": "both neighbouring compartment files present"})
             continue
         beats = a.get("beats")
-        if (not isinstance(beats, list) or not beats
-                or not isinstance(beats[-1], dict)
-                or not isinstance(beats[-1].get("id"), str) or not beats[-1]["id"]):
+        def beats_bad(u):
+            bs = u.get("beats")
+            return (not isinstance(bs, list) or not bs
+                    or any(not isinstance(x, dict)
+                           or not isinstance(x.get("id"), str)
+                           or x["id"] != x["id"].strip() or not x["id"]
+                           for x in bs)
+                    or len({x["id"] for x in bs}) != len(bs))
+        if (a.get("id") != "unit-%02d" % n or b.get("id") != "unit-%02d" % (n + 1)
+                or beats_bad(a) or beats_bad(b)):
             findings.append({"seam": seam, "check": "H5 seam-uncheckable",
                              "value": "unit-%02d beats empty/malformed" % n,
                              "expected": "non-empty beats list of dicts with id"})
@@ -95,22 +102,23 @@ def check(plans, lo, hi):
             findings.append({**base, "check": "H2 seam-owner-one-side",
                              "value": {"unit-%02d" % n: oa, "unit-%02d" % (n + 1): ob},
                              "expected": "both files name same owner for %s" % beat})
-        if oa and ob and set(oa) == set(ob) and len(set(oa)) == 1:
+        if oa and ob and len(oa) == 1 and len(ob) == 1 and oa == ob:
             owner = next(iter(set(oa)))
             if owner not in ("unit-%02d" % n, "unit-%02d" % (n + 1)):
                 findings.append({**base, "check": "H6 seam-owner-invalid",
                                  "value": {"unit-%02d" % n: oa, "unit-%02d" % (n + 1): ob},
                                  "expected": "owner is one of the two neighbour unit ids"})
-        elif oa and ob and (set(oa) != set(ob) or len(set(oa)) != 1):
+        elif oa and ob:
             findings.append({**base, "check": "H3 seam-owner-disagree",
                              "value": {"unit-%02d" % n: oa, "unit-%02d" % (n + 1): ob},
                              "expected": "one identical owner in both files"})
         # Absent key and [] both say "nothing crosses"; only real disagreement fires.
         va = a.get("visual") if isinstance(a.get("visual"), dict) else {}
         vb = b.get("visual") if isinstance(b.get("visual"), dict) else {}
-        ca = va.get("carry_out") or []
-        cb = vb.get("carry_in") or []
-        if not isinstance(ca, list) or not isinstance(cb, list) or ca != cb:
+        ca = va.get("carry_out", [])
+        cb = vb.get("carry_in", [])
+        if (not isinstance(ca, list) or not isinstance(cb, list) or ca != cb
+                or any(not isinstance(x, dict) for x in ca)):
             findings.append({**base, "check": "H4 carry-pair-mismatch",
                              "value": {"carry_out": ca, "carry_in": cb},
                              "expected": "carry_out == carry_in across the seam"})
@@ -196,6 +204,30 @@ def selftest():
         _write_unit(root, 1, ["B009"], "oops")
         _write_unit(root, 2, ["B010"], {"carry_in": carry, "seam_owner": so})
     run("planted H2+H4 visual string no crash", visual_string, ["H2", "H4"])
+    def carry_empty_string(root):
+        so = [{"beat": "B009", "owner": "unit-02"}]
+        _write_unit(root, 1, ["B009"], {"carry_out": "", "seam_owner": so})
+        _write_unit(root, 2, ["B010"], {"carry_in": [], "seam_owner": so})
+    run("planted H4 carry empty-string vs []", carry_empty_string, ["H4"])
+    def wrong_unit_id(root):
+        so = [{"beat": "B009", "owner": "unit-01"}]
+        _write_unit(root, 1, ["B009"], {"carry_out": carry, "seam_owner": so})
+        _write_unit(root, 2, ["B010"], {"carry_in": carry, "seam_owner": so})
+        p = os.path.join(root, "context", "compartments", "unit-01.json")
+        doc = json.load(open(p)); doc["unit"]["id"] = "unit-99"
+        json.dump(doc, open(p, "w"))
+    run("planted H5 wrong unit.id in file", wrong_unit_id, ["H5"])
+    def next_beats_empty(root):
+        so = [{"beat": "B009", "owner": "unit-01"}]
+        _write_unit(root, 1, ["B009"], {"carry_out": carry, "seam_owner": so})
+        _write_unit(root, 2, [], {"carry_in": carry, "seam_owner": so})
+    run("planted H5 next-unit beats empty", next_beats_empty, ["H5"])
+    def dup_owner_entries(root):
+        _write_unit(root, 1, ["B009"], {"carry_out": carry, "seam_owner":
+                    [{"beat": "B009", "owner": "unit-01"}] * 3})
+        _write_unit(root, 2, ["B010"], {"carry_in": carry, "seam_owner":
+                    [{"beat": "B009", "owner": "unit-01"}] * 2})
+    run("planted H3 duplicate seam_owner entries", dup_owner_entries, ["H3"])
     def missing(root):
         _write_unit(root, 1, ["B009"], {"carry_out": carry})
     run("planted H5 missing neighbour", missing, ["H5"])
@@ -218,6 +250,8 @@ def main(argv=None):
         return selftest()
     try:
         lo, hi = (int(x) for x in args.units.split("-"))
+        if lo < 1 or hi <= lo:
+            raise ValueError("units range %s checks no seams" % args.units)
         findings, seams = check(args.plans, lo, hi)
     except (ValueError, KeyError, TypeError, IndexError, AttributeError, json.JSONDecodeError) as exc:
         print("hinge_check: unreadable data: %s" % exc, file=sys.stderr)

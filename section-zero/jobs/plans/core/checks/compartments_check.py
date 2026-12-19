@@ -51,7 +51,7 @@ def locked_transcript(plans, n):
             # Canonical name is not proof: an explicit NOT LOCKED/UNLOCKED
             # head inside TRANSCRIPT_LOCKED.md is a draft wearing the name.
             if text.strip() and not re.search(
-                    r"\bNOT\s+LOCKED\b|\bUNLOCKED\b", head):
+                    r"\bNOT[-\s]+LOCKED\b|\bUNLOCKED\b|\bNEVER\s+LOCKED\b|\bTO\s+BE\s+LOCKED\b", head, re.I):
                 return canonical, True
         except OSError:
             pass
@@ -62,7 +62,7 @@ def locked_transcript(plans, n):
         except OSError:
             continue
         if (re.search(r"\bLOCKED\b", head)
-                and not re.search(r"\bNOT\s+LOCKED\b|\bUNLOCKED\b", head)):
+                and not re.search(r"\bNOT[-\s]+LOCKED\b|\bUNLOCKED\b|\bNEVER\s+LOCKED\b|\bTO\s+BE\s+LOCKED\b", head, re.I)):
             return path, False
     return None, False
 
@@ -85,13 +85,13 @@ def check(plans, lo, hi):
                         or not isinstance(beats, list) or not beats
                         or any(not isinstance(b, dict)
                                or not isinstance(b.get("id"), str)
-                               or not b["id"] for b in beats)
+                               or b["id"] != b["id"].strip() or not b["id"] for b in beats)
                         or len({b["id"] for b in beats
                                 if isinstance(b, dict)}) != len(beats)):
                     raise ValueError("unit.id=%r beats-shape=%s"
                                      % (unit.get("id") if isinstance(unit, dict) else None,
                                         type(beats).__name__))
-            except (ValueError, KeyError, TypeError, AttributeError, json.JSONDecodeError) as exc:
+            except (ValueError, KeyError, TypeError, AttributeError, OSError, json.JSONDecodeError) as exc:
                 findings.append({"unit": uid, "check": "C2 compartment-bad",
                                  "value": str(exc),
                                  "expected": "parses, unit.id == %s, beats non-empty" % uid})
@@ -191,6 +191,25 @@ def selftest():
         doc = json.load(open(path)); doc["unit"]["beats"] = [{"id": 123}, {"id": 123}]
         json.dump(doc, open(path, "w"))
     run("planted C2 beat id int/duplicate", beatid_int_dup, ["C2"])
+    def canonical_lower_not_locked(r):
+        _plant(r, 1, transcript=None)
+        d = os.path.join(r, "context", "units", "unit-01")
+        os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, "TRANSCRIPT_LOCKED.md"), "w").write(
+            "# not locked - draft\nwords\n")
+    run("planted C3 canonical lowercase not locked", canonical_lower_not_locked, ["C3"])
+    def beatid_whitespace(r):
+        _plant(r, 1)
+        path = os.path.join(r, "context", "compartments", "unit-01.json")
+        doc = json.load(open(path)); doc["unit"]["beats"] = [{"id": " "}]
+        json.dump(doc, open(path, "w"))
+    run("planted C2 beat id whitespace", beatid_whitespace, ["C2"])
+    def not_locked_hyphen(r):
+        _plant(r, 1, transcript=None)
+        d = os.path.join(r, "context", "units", "unit-01")
+        os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, "TRANSCRIPT_v9.md"), "w").write("# status: NOT-LOCKED draft\n")
+    run("planted C3 NOT-LOCKED hyphen head", not_locked_hyphen, ["C3"])
     run("planted C1+C3 both missing",
         lambda r: _plant(r, 1, compartment=False, transcript=None), ["C1", "C3"])
 
@@ -212,6 +231,8 @@ def main(argv=None):
         return selftest()
     try:
         lo, hi = (int(x) for x in args.units.split("-"))
+        if lo < 1 or hi < lo:
+            raise ValueError("units range %s checks no units" % args.units)
     except ValueError:
         print("compartments_check: bad --units %r" % args.units, file=sys.stderr)
         return 2
