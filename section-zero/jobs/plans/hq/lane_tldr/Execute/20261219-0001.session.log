@@ -1,0 +1,5 @@
+session_id: worker-execute-20261219-0001-90ada5ac
+RUN sync.py exit 0 head 90ada5acf55a quota 4692/5000 todo 2 fetched 2 syncset 5/5 versions TLDR v12 RESPOND v16
+RUN census grep lifecycle CLAIMABLE 0 SUBMITTED 0 CLAIMED 0 DONE 791 HELD 40 INVALIDATED 242
+SKIP lane_wake.py execution: synced-content execution-risk hold this wake; census is pick evidence
+DECIDE picked none: queue genuinely empty, builders stopped, no mint by lane

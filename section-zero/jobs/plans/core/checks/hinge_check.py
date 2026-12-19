@@ -57,15 +57,25 @@ def _reject_constant(name):
     raise ValueError("non-strict JSON constant: %s" % name)
 
 
+def _reject_float(text):
+    # 1e999 overflows to inf in Python json, bypassing parse_constant
+    # (round-7 planted hole): non-finite numbers are not strict JSON.
+    import math
+    value = float(text)
+    if not math.isfinite(value):
+        raise ValueError("non-finite JSON number: %s" % text)
+    return value
+
+
 def _strict_load(fh):
     return json.load(fh, object_pairs_hook=_no_dup_keys,
-                     parse_constant=_reject_constant)
+                     parse_constant=_reject_constant, parse_float=_reject_float)
 
 
 
 def load_unit(plans, n):
     path = os.path.join(plans, "context", "compartments", "unit-%02d.json" % n)
-    if not os.path.exists(path):
+    if not os.path.isfile(path):
         return None, path
     with open(path) as fh:
         return _strict_load(fh)["unit"], path
@@ -85,7 +95,7 @@ def _strict_eq(x, y):
 
 def _stub(v):
     # Deep stub: {"node": {"x": None}} carries nothing, same as [{}].
-    if v is None or v == "":
+    if v is None or (isinstance(v, str) and not v.strip()):
         return True
     if isinstance(v, dict):
         return not v or all(_stub(x) for x in v.values())

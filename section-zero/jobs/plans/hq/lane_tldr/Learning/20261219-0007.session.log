@@ -1,0 +1,7 @@
+session_id: learning-0007-worker-2e95b175
+RUN sync.py exit 0 head 2e95b1756d5048615a8432e40fcd9ba32774ba52 quota 4657 compare ahead 9 changed 58
+RUN audit.py exit 0 unclosed 42 resp_window 8 noema_wakes 0 condenser [] instances 1591 paths 54484 closure_gate 3/3
+DECIDE picked none: no CLAIMABLE side:noema condenser; PIPELINE claimable 0 stale 21:01Z; bounded audit instead
+DECIDE missing resp does not block per PICKUP FIX; noted debt 42 in git / 44 effective (2357 queued + 0007)
+DECIDE commit queued TLDR-0007 local only per BATCHER RULE; no push, no approval card
+SKIP minting (lanes pick, leads mint); SKIP side:ravi

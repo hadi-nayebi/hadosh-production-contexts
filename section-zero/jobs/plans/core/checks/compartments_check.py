@@ -54,9 +54,19 @@ def _reject_constant(name):
     raise ValueError("non-strict JSON constant: %s" % name)
 
 
+def _reject_float(text):
+    # 1e999 overflows to inf in Python json, bypassing parse_constant
+    # (round-7 planted hole): non-finite numbers are not strict JSON.
+    import math
+    value = float(text)
+    if not math.isfinite(value):
+        raise ValueError("non-finite JSON number: %s" % text)
+    return value
+
+
 def _strict_load(fh):
     return json.load(fh, object_pairs_hook=_no_dup_keys,
-                     parse_constant=_reject_constant)
+                     parse_constant=_reject_constant, parse_float=_reject_float)
 
 
 
@@ -65,6 +75,25 @@ _NEG_LOCKED = re.compile(
     r"|\bNEVER[-_\s]+(?:BEEN[-_\s]+)?LOCKED\b|\bTO[-_\s]+BE[-_\s]+LOCKED\b"
     r"|\bNO[-_\s]+LONGER[-_\s]+LOCKED\b|\bISN'?T[-_\s]+LOCKED\b"
     r"|\bNOT[-_\s]+\w+[-_\s]+LOCKED\b", re.I)
+
+# Affirmative gate (round-8, major L3xI4=12): negation regex alone was
+# evadable 10 ways (DRAFT head, LOCKED: no, superseded, previously/was
+# LOCKED, NOT.LOCKED, NOT LOCKED past line 20, LOCKED in dialogue).
+# The first non-empty line must affirm LOCKED (real shape: "# Unit 3
+# transcript \u2014 LOCKED by Hadi ...") and carry no draft/negation marker.
+_DRAFT_MARKER = re.compile(
+    r"\bDRAFT\b|\bSUPERSEDED\b|\bPREVIOUSLY\b|\bWAS\s+LOCKED\b"
+    r"|\bLOCK\s+REMOVED\b|\bLOCKED\s*:\s*NO\b|\bNOW\s+(?:A\s+)?(?:DRAFT|OPEN)\b"
+    r"|\bNOT\W{0,3}LOCKED\b", re.I)
+
+
+def _affirms_locked(text):
+    for line in text.splitlines():
+        if line.strip():
+            return (bool(re.search(r"(?<![-\w])LOCKED(?![-\w])", line, re.I))
+                    and not _NEG_LOCKED.search(line)
+                    and not _DRAFT_MARKER.search(line))
+    return False
 
 
 def locked_transcript(plans, n):
@@ -75,10 +104,8 @@ def locked_transcript(plans, n):
         try:
             with open(canonical, errors="replace") as fh:
                 text = fh.read()
-            head = "\n".join(text.splitlines()[:20])
-            # Canonical name is not proof: an explicit NOT LOCKED/UNLOCKED
-            # head inside TRANSCRIPT_LOCKED.md is a draft wearing the name.
-            if text.strip() and not _NEG_LOCKED.search(head):
+            # Canonical name is not proof: first line must affirm LOCKED.
+            if _affirms_locked(text):
                 return canonical, True
         except OSError:
             pass
@@ -87,11 +114,10 @@ def locked_transcript(plans, n):
             continue
         try:
             with open(path, errors="replace") as fh:
-                head = "".join(fh.readline() for _ in range(20))
+                text = fh.read()
         except OSError:
             continue
-        if (re.search(r"(?<![-\w])LOCKED(?![-\w])", head)
-                and not _NEG_LOCKED.search(head)):
+        if _affirms_locked(text):
             return path, False
     return None, False
 
@@ -214,6 +240,19 @@ def selftest():
         open(os.path.join(d, "TRANSCRIPT_LOCKED.md"), "w").write(
             "# status: NOT LOCKED - draft, do not use\nwords\n")
     run("planted C3 canonical NOT LOCKED head", canonical_not_locked, ["C3"])
+    def canonical_draft_word(r):
+        _plant(r, 1, transcript=None)
+        d = os.path.join(r, "context", "units", "unit-01")
+        os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, "TRANSCRIPT_LOCKED.md"), "w").write(
+            "# DRAFT - do not use\nwords\n")
+    run("planted C3 canonical DRAFT head (round-8 major)", canonical_draft_word, ["C3"])
+    def overflow_junk(r):
+        _plant(r, 1)
+        path = os.path.join(r, "context", "compartments", "unit-01.json")
+        text = open(path).read().replace('"beats"', '"junk": 1e999, "beats"', 1)
+        open(path, "w").write(text)
+    run("planted C2 overflow 1e999 (round-8)", overflow_junk, ["C2"])
     def beatid_int_dup(r):
         _plant(r, 1)
         path = os.path.join(r, "context", "compartments", "unit-01.json")

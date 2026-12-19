@@ -1,0 +1,6 @@
+session_id: worker-execute-20261218-2355-47f90bb9
+RUN sync.py exit 0 head 47f90bb94d49 quota 4729/5000 todo 122 fetched 122 syncset 5/5 versions TLDR v12 RESPOND v16
+RUN census grep lifecycle exit 1 CLAIMABLE 0 SUBMITTED 0 DONE 791 HELD 40
+RUN lane_wake.py --lane Execute --worker Execute-2355 --side noema --claim exit 3 NONE claimable resp-debt 109
+DECIDE picked none: queue genuinely empty, builders stopped, no mint by lane
+RUN deliverable check on WAKEUP file exit 0

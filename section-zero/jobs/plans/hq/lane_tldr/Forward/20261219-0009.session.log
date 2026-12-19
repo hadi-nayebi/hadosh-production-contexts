@@ -1,0 +1,6 @@
+session_id: fwd0009-20261219-picked-none-drained
+RUN sync.py exit 0 head 2e95b1756d5048615a8432e40fcd9ba32774ba52 quota 4649/5000 compare ahead1 files1 (r-2385 only) zero job_instances count5126 unchanged
+RUN read r-2385.md full: U7 v7 version claim, blind cold score ask main work, no builder mint/release/reactivate
+DECIDE picked none: CLAIMABLE 0 stands r-2383/r-2385/n-3059, lane_wake.py not executed synced-repo execution-risk
+DECIDE queued TLDR-0009 local only per batcher rule, owner main-batcher, no remote push
+SKIP claim/seal: nothing claimable

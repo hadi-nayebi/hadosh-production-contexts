@@ -1,0 +1,6 @@
+session_id: fwd0003-20261219-picked-none-drained
+RUN sync.py exit 0 head 90ada5acf55a4d00e5e00deb7cffd0381cc48273 quota 4692/5000 compare ahead1 files3 zero job_instances
+RUN read n-3059.md full: builders stopped, mint_queue drained, blind/O1 main work, no builder mint/release/reactivate
+DECIDE picked none: job_instances 5126 unchanged, CLAIMABLE 0 stands n-3059/r-2381/r-2382, lane_wake.py not executed synced-repo execution-risk
+DECIDE queued TLDR-0003 local only per batcher rule, owner main-batcher, no remote push
+SKIP claim/seal: nothing claimable

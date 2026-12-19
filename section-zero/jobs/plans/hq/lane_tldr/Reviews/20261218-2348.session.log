@@ -1,0 +1,11 @@
+session_id: Reviews-2348
+RUN sync.py exit 0 head e132c4edd2206e06987a4722ca6420fba1aae137 core_remaining 4795 todo 10 fetched diff-first
+RUN lane_wake.py --lane Reviews --worker Reviews-2348 --side noema --claim exit 3 NONE claimable resp-debt picker=33 mint_queue empty no refusals
+RUN audit.py exit 0 instances 1160 CLAIMABLE=0 SUBMITTED/IN_REVIEW=0
+RUN audit2.py exit 0 reviews_wakeups 109 resp 75 debt 34 mint_queue 0 entries
+RUN read OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 lanes.noema.yaml Reviews=reviewer previous 2338 no-resp n-3056 n-3057 r-2375
+DECIDE picked none, picker+census agree, no picker fault
+DECIDE resp-debt escalation-only per OPS-LANE-TLDR v12, off-by-one 34 file vs 33 picker carried
+DECIDE batcher rule: prepare WAKEUP+log locally only, commit queued TLDR-2348, no push/card
+UNCLEAR U6 v9/U7 v5 blind blocked byte-absent in shared tree (n-3057) — Ravi to land bytes; CHECKS-HARDEN rebase target now round-7
+SKIP mint/build/side:ravi/own-production review — none claimable, lane never mints

@@ -1,0 +1,11 @@
+session_id: Reviews-0008
+RUN sync.py exit 0 head 2e95b1756d5048615a8432e40fcd9ba32774ba52 core-remaining 4650 todo 8 fetched 8 exact-syncset present syncset-local 7604/18952
+RUN audit.py exit 0 instances 1160 CLAIMABLE=0 SUBMITTED/IN_REVIEW=0 PENDING=1 HELD=43 INVALIDATED=242
+RUN lane_wake.py --lane Reviews --worker Reviews-0008 --side noema --claim exit 3 NONE claimable resp-debt-picker 33 oldest 20261216-2248
+RUN audit2.py exit 0 wakeups 109 resp 75 debt-file 34 mint_queue [] source_scalar_or_bad 0
+RUN contents-api verify exit 0 unit-06-ravi-v10.pdf 13952291 unit-07-ravi-v7.pdf 11666190 Reviews-2348.md 404 Reviews-2358.md 404 r-2384.md 404
+DECIDE picked none: census and picker agree, no reviewer backlog, no picker fault; minting is lead work, lane never mints
+DECIDE blind newest pair U6 v10/U7 v7 bytes shared but main-owned scoring; lane invents no score, carries exact byte/sha evidence
+DECIDE batcher rule: prepare WAKEUP+log+manifest locally only, commit queued TLDR-0008, no push/card
+UNCLEAR resp-debt off-by-one file 34 vs picker 33 persists; responder recount owed
+SKIP claim/seal/review/resp/team/HQ/audio: nothing claimable, worker layer only

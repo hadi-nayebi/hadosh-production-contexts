@@ -1,0 +1,6 @@
+session_id: fwd0015-20261219-picked-none-drained
+RUN sync.py exit 0 head e769b74f94cc68a27e4a958e768f3977040757b9 quota 4626/5000 compare ahead1 files1 unit-08-ravi-v6.pdf zero job_instances count5126 unchanged
+RUN fetch r-2385.md exit 0 read full: U7 v7 blind ask only, no builder mint/release/reactivate
+DECIDE picked none: CLAIMABLE 0 stands r-2384/n-3060/r-2385, lane_wake.py not executed synced-repo execution-risk
+DECIDE queued TLDR-0015 local only per batcher rule, owner main-batcher, no remote push
+SKIP claim/seal: nothing claimable

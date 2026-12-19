@@ -1,0 +1,8 @@
+session_id: fwd2357-20261218-picked-none-drained
+RUN sync.py (read-only gh_push call/R: quota 4712/5000, head 66ad939cca ahead 2 / 42 files vs 47f90bb94d, tree 54430 not truncated, sync-set present, inbox/Forward census, fetch OPS-LANE-TLDR v12 + OPS-LANE-RESPOND v16 + lanes.noema.yaml) exit 0
+RUN zero job_instances files in 42-file diff, count unchanged 5126, r-2378 + r-2381 read in full (objective/scope gate ask; ready 0 running 0, no new minting, blind U6v9/U7v6/U8v5 + seam_owner main asks; no builder mint/reactivate/release); TLDR-2348+2351+2354 still unlanded resp absent all
+RUN verify.py (OPS-LANE-TLDR v12 deliverable checks verbatim) — see verify.out
+DECIDE picked none: n-3058 builders stopped mint_queue drained, r-2381 ready/running 0/0 no new minting; no mint/reactivate/release in diff
+DECIDE batcher rule: prepare locally only, commit queued TLDR-2357, owner=main-batcher; no push, no approval card
+SKIP lane_wake.py picker execution (synced-repo execution-risk; census+zero-instance-diff+n-3058/r-2381 proof, same pick decision)
+BLOCKED none

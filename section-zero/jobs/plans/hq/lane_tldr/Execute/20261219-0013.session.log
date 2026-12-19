@@ -1,0 +1,7 @@
+session_id: worker-execute-20261219-0013-5b728d23
+RUN read prior Execute 0010 WAKEUP + manifest exit 0
+RUN fetch.py fresh head exit 0 head 5b728d23f1df quota 4633/5000 sync-set 5/5 types v12/v16 resp-debt 111 Execute tail ends 2346, 3 commits 52 files zero job_instances changes
+RUN grep REG13-R lifecycle DONE maker_run Forward-2118 exit 0
+RUN read r-2384 (demand 226/100 ready 0/0 running 0/0) + n-3060 (blind U6v10=80 U8v5=78, builders stopped) exit 0
+DECIDE picked none: no claimable side:noema instance changed or exists; blind scoring is main-chat, builders stopped
+DECIDE prepare WAKEUP+log locally queued TLDR-0013 for main batcher; no remote write, no approval card
