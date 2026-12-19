@@ -118,7 +118,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U13S4-ravi-REG17
 type_version: 20
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'REGRESSION round REG17 (graduated PDF-SEG-DRAFT re-tested at current type version v20; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-13
   S4 panels P9,P10 (beats B103.8,B103.9, no consolidations) from DONE PDF-SEG-CONTEXT-U13S4-ravi-PROD and DONE PDF-SEGMENT-U13-ravi-PROD; no SEG-DRAFT test or regression round has ever run on unit-13 S4
@@ -160,8 +160,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: TestB-0758
+claimed_at: '2026-12-19T12:59:48+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
@@ -205,18 +205,28 @@ critique:
   by: sprint0746mint
   at: '2026-12-19T12:52:22+00:00'
   verdict: clean
-  note: 'pass1 sprint0746mint, 2 iterations: it1 dry-run clone from REG16 pair caught stale scope.segment/segment/objective/input_space S7 - fixed via explicit --set before apply, never minted flawed. it2 candidate U13S4 first-ever SEG-DRAFT regression (earlier U13 S5 REG4 S8 REG10 S6 REG15 S7 REG16; duplicate check type+unit+input+aspect: no U13S4 REG existed), panels P9,P10 beats B103.8,B103.9 no consolidations vs segments.json S4, deps PDF-SEG-CONTEXT-U13S4-ravi-PROD + PDF-SEGMENT-U13-ravi-PROD both DONE, mint_critique audit p0 clean both copies, all 4 source pins hash-match (context e29a12f8, segments 5f9da1b0, transcript 488d3f02, standards 02ed877b), input_sha 3405b55d skill_sha ebec009f identical both, scope unit-13/S4, held_on empty pri3, pair identical except side/id/lead_inbox; PDF-APPLY/STAMP80/FINAL100 zero DONE stamp input so ready regression takes slot; pass2 owed non-minting noema, left PENDING, never self-pass'
+  note: 'pass1 sprint0746mint, 2 iterations: it1 dry-run clone from REG16 pair caught stale scope.segment/segment/objective/input_space S7 - fixed via explicit --set before apply, never minted flawed. it2
+    candidate U13S4 first-ever SEG-DRAFT regression (earlier U13 S5 REG4 S8 REG10 S6 REG15 S7 REG16; duplicate check type+unit+input+aspect: no U13S4 REG existed), panels P9,P10 beats B103.8,B103.9 no consolidations
+    vs segments.json S4, deps PDF-SEG-CONTEXT-U13S4-ravi-PROD + PDF-SEGMENT-U13-ravi-PROD both DONE, mint_critique audit p0 clean both copies, all 4 source pins hash-match (context e29a12f8, segments 5f9da1b0,
+    transcript 488d3f02, standards 02ed877b), input_sha 3405b55d skill_sha ebec009f identical both, scope unit-13/S4, held_on empty pri3, pair identical except side/id/lead_inbox; PDF-APPLY/STAMP80/FINAL100
+    zero DONE stamp input so ready regression takes slot; pass2 owed non-minting noema, left PENDING, never self-pass'
   side: ravi
 - pass: 2
   by: noema-antistall0753
   at: '2026-12-19T12:57:50+00:00'
   verdict: clean
-  note: 'pass2 clean noema-antistall0753 head 59ad6a4b: pair identical except side/id/target paths (diff checked), input_sha 3405b55d skill_sha ebec009f identical both, all 4 source pins blob-match fresh tree (context e29a12f8, segments 5f9da1b0, transcript 488d3f02, standards 02ed877b), scope unit-13/S4 panels P9,P10 beats B103.8,B103.9, held_on empty pri3, deps DONE per pass1/TestB pass2 on noema copy; first-ever U13S4 SEG-DRAFT regression, no duplicate. Wording flag from TestB stands: objective says pass2 owed by non-minting Noema, minted_by=noema sprint - this stamp is the non-minting Noema pass2, engine wording fix owed Ravi/mint side.'
+  note: 'pass2 clean noema-antistall0753 head 59ad6a4b: pair identical except side/id/target paths (diff checked), input_sha 3405b55d skill_sha ebec009f identical both, all 4 source pins blob-match fresh
+    tree (context e29a12f8, segments 5f9da1b0, transcript 488d3f02, standards 02ed877b), scope unit-13/S4 panels P9,P10 beats B103.8,B103.9, held_on empty pri3, deps DONE per pass1/TestB pass2 on noema
+    copy; first-ever U13S4 SEG-DRAFT regression, no duplicate. Wording flag from TestB stands: objective says pass2 owed by non-minting Noema, minted_by=noema sprint - this stamp is the non-minting Noema
+    pass2, engine wording fix owed Ravi/mint side.'
   side: noema
 minted_by: ravi
 history:
 - 2026-12-19T12:51:34+00:00 PLANNED->PENDING minted
 - 2026-12-19T12:57:50+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-antistall0753
+- 2026-12-19T12:59:48+00:00 CLAIMABLE->CLAIMED by TestB-0758
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+kill_at: '2026-12-19T13:19:48+00:00'
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
