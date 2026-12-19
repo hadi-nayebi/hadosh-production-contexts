@@ -1,0 +1,14 @@
+session_id: prod1549-7f3a91c2e840
+15:48:56 step 1 RUN sed OPS-LANE-WAKEUP.md (fresh type v15)
+15:48:56 step 1 EXIT 0 type read
+15:49:00 step 2 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+15:49:05 step 2 EXIT 0 seen; open huge repeated list; lens communication
+15:49:26 step 3 RUN git fetch muse/sz-jobs (repo)
+15:49:26 step 3 EXIT 128 shallow file changed; retried
+15:49:43 step 3 EXIT 0 head 14314139459c noema REG20 CLAIMED Forward-1545
+15:49:50 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1549 --side ravi --run-kind production --claim
+15:50:41 step 4 EXIT 4 NONE claimable; skipped noema REG47/REG20 side!=ravi; resp-debt 6 oldest 20261218-0110
+15:51:08 step 5 RUN production census + REG20/REG47 lifecycle grep
+15:51:59 step 5 EXIT 0 production DONE267 HELD37 REJECTED5 INVALIDATED11 CANCELLED5, 0 CLAIMABLE; REG20-ravi IN_REVIEW, REG47-ravi IN_REVIEW; 1540-resp exists; asks open 215 all REPEATED
+15:52:00 DECIDE picked none is caught-up, not mint fault; capacity to graduation support
+15:52:00 step 6 RUN write TLDR 20261219-1549.md + jobcommit TLDR-P1549

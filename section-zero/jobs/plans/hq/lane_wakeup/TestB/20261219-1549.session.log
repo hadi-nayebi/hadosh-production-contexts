@@ -1,0 +1,13 @@
+session_id: testb-worker-20261219-1549-bad1f81c
+15:50:58 step 1 RUN git fetch muse/sz-jobs + read prev wake/resp
+15:51:24 step 1 EXIT 0 fresh head 8d8229c2dff5 fetched, prev 1547 pair exists
+15:51:24 step 2 RUN asks.py seen/open/lens --job sz-testb-lane-tldr
+15:51:38 step 2 EXIT 0 asks seen/open/lens read, lens allocation
+15:51:38 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1549 --side ravi --claim
+15:52:48 step 3 EXIT 4 NONE claimable, 2 noema CLAIMABLE skipped side, 2 ravi IN_REVIEW own-side, resp-debt 11 oldest 20261218-1603
+15:52:48 step 4 RUN census lifecycles CLAIMABLE/SUBMITTED/IN_REVIEW/PENDING
+15:52:48 step 4 EXIT 0 census CLAIMABLE 2 noema, IN_REVIEW 2 ravi, 0 SUBMITTED/PENDING
+DECIDE picked none exit4: mint-ahead starvation, 0 TestB-eligible review/xrev/pass2 (ravi IN_REVIEW needs other side, noema CLAIMABLE not yet run); repeat A-37 not reworded
+15:52:48 step 5 RUN write TLDR 20261219-1549.md
+15:52:48 step 5 EXIT 0 TLDR written
+15:52:48 step 6 RUN python3 plans/context/jobcommit.py TLDR-B1549 wakeup --files TLDR session asks --author ravi
