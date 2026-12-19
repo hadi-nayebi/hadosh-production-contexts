@@ -1,0 +1,32 @@
+session_id: 38e55a36-9b5f-430f-9d78-6e6c1aaa539b
+17:57:41 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+17:57:50 step 1 EXIT 0 fresh git fetch muse/sz-jobs
+17:57:50 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+17:57:50 step 2 EXIT 0 asks seen
+17:57:50 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+17:57:51 step 3 EXIT 0 asks open
+17:57:51 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+17:57:51 step 4 EXIT 0 asks lens
+17:58:05 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1757 --side ravi --claim
+17:59:22 step 5 EXIT 0 lane_wake claim
+17:59:45 step 6 RUN read instructions file Context-1757 claim in full
+17:59:45 step 6 EXIT 0 instructions read REG52 P11-P15 B082.4-B082.8
+17:59:45 step 7 RUN read history files + instance + context pack + segments + transcript beats
+18:00:36 step 7 EXIT 0 sources sha match; scope.segment S2 stale vs segment S4 finding; history read
+18:00:36 DECIDE run S4 draft per objective/pack/segment fill, record scope flaw, never hand-edit instance
+18:00:36 step 8 RUN census lifecycles + owed reviews scan
+18:00:37 step 8 EXIT 0 census
+18:01:19 step 9 RUN write draft.json + briefs P11-P15 + submit.md via python
+18:01:20 step 9 EXIT 0 draft+briefs written
+18:01:34 step 10 RUN python3 plans/core/jobs/jobs.py run-checks PDF-SEG-DRAFT-U8S4-ravi-REG52
+18:01:37 step 10 EXIT 0 run-checks REG52
+18:02:27 step 11 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-DRAFT-U8S4-ravi-REG52 --output plans/job_instances/PDF-SEG-DRAFT-U8S4-ravi-REG52/draft.json --by Context-1757
+18:02:53 step 11 EXIT 0 seal REG52
+18:03:49 step 12 RUN python3 plans/context/jobcommit.py TLDR-1757 Context 1757 REG52 draft sealed --files TLDR log asks --author ravi
+18:04:04 step 12 EXIT 20 jobcommit TLDR-1757
+18:04:19 DECIDE TLDR-1757 id collision A-810 exit20, suffix TLDR-1757a
+18:04:19 step 13 RUN python3 plans/context/jobcommit.py TLDR-1757a Context 1757 REG52 draft sealed --files TLDR log asks --author ravi
+18:04:26 step 13 EXIT 35 jobcommit TLDR-1757a
+18:04:42 DECIDE jobcommit exit35 needs instance+deliverables in files
+18:04:42 step 14 RUN jobcommit TLDR-1757a with instance draft briefs submit TLDR log asks
+18:04:49 step 14 EXIT 0 jobcommit TLDR-1757a full files

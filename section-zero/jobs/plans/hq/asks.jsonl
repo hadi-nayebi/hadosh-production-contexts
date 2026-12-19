@@ -10697,3 +10697,8 @@
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-19T23:04:54Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T23:05:42Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-19T23:05:45Z"}
+{"ev": "add", "id": "A-1506", "job": "sz-prod-lane-tldr", "kind": "MINT", "resp": "production", "what": "fix REG52 pair scope.segment S2 vs segment fill S4 (A-1502 class on a fresh mint); mint audit compares scope.segment to segment fill", "evidence": "Production 1803 PDF-SEG-DRAFT-U8S4-noema-REG52 front matter scope segment S2, segment S4, pack S4, checks 5/5 sealed SUBMITTED ENG-seal-18094146", "concept": "C313", "ts": "2026-12-19T23:10:19Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "production", "ts": "2026-12-19T23:10:51Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T23:10:55Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-19T23:10:57Z"}
+{"ev": "close", "id": "A-55", "evidence": "r-2552 context/video.json core/jobs/build_gate.py core/jobs/live_verify.py plan/glossary.json C050 IMPLEMENTED deviation 334->333", "ts": "2026-12-19T23:10:59Z"}

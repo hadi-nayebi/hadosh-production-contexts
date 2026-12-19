@@ -118,7 +118,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U8S4-noema-REG52
 type_version: 21
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'REGRESSION round REG52 (graduated PDF-SEG-DRAFT re-tested at current type version v21; run_kind test, no star, accept_output false; a FAIL reopens the type). Input: unit-08 S4 panels P11,P12,P13,P14,P15
   beats B082.4,B082.5,B082.6,B082.7,B082.8 from DONE PDF-SEG-CONTEXT-U8S4-ravi-REG47 context pack (same pack both copies) and its DONE segments producer PDF-SEGMENT-U8-ravi-REG13. Why this fill: REG51 covers
@@ -172,13 +172,13 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-maker_run: ''
+claimed_by: Production-1803
+claimed_at: '2026-12-19T23:06:14+00:00'
+maker_run: Production-1803
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-19T23:09:41+00:00'
+own_minutes: 3.5
 attempts: 0
 side: noema
 run_kind: test
@@ -238,7 +238,16 @@ minted_by: ravi
 history:
 - 2026-12-19T22:51:03+00:00 PLANNED->PENDING minted
 - 2026-12-19T22:55:17+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-19T23:06:14+00:00 CLAIMABLE->CLAIMED by Production-1803
+- 2026-12-19T23:09:41+00:00 CLAIMED->RUNNING
+- 2026-12-19T23:09:41+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-DRAFT-U8S4-noema-REG52/draft.json
+kill_at: '2026-12-19T23:26:14+00:00'
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+run_by_other_side: ravi-Production Ravi-only second copy (Hadi 2026-12-19 16:42), claimable 10m
+paired_makers:
+- Production
+- Context
+seal_output: plans/job_instances/PDF-SEG-DRAFT-U8S4-noema-REG52/draft.json
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects

@@ -642,15 +642,15 @@
    "term": "video.json",
    "level": "FILM DATA",
    "group": "compartments",
-   "definition": "Root file: ordered pointers to unit files plus grouped standards.",
+   "definition": "Video-level root: the muse-scene/2 scene root section-zero-b001-035.final.json IS the video level (Ravi ruling 2026-12-19); context/video.json (schema video-root/1) is its ordered pointer index — live scene root, U1-U14 beats, staging compartments/fragments, live pointers, grouped standards. No player compiles from video.json; the repo's other video.json files belong to older films.",
    "source": "decided 2026-12-15 01:08",
-   "where": "context/video.json",
-   "status": "DESCRIBED-ONLY",
-   "evidence": "2026-12-19 16:36 fresh git 4925b26897d: ls-tree 0 video.json; A-55 REPEATED; stays DESCRIBED-ONLY",
+   "where": "context/video.json -> muse/section-zero-polish:section-zero/muse-polish/system/scenes/section-zero-b001-035.final.json",
+   "status": "IMPLEMENTED",
+   "evidence": "context/video.json:2 schema video-root/1, :15 live root, :57 units U1-U14; core/jobs/build_gate.py:238 check_video --video real run PASS 75 pointers exist on branches, selftest 18/18; core/jobs/live_verify.py:129 load_video_root resolves live root from context/video.json, CONFIG must match, selftest 12/12; muse-scene/2 root is the video level per Ravi ruling 2026-12-19",
    "aliases": "",
    "id": "C050",
-   "last_checked": "2026-12-19T16:40",
-   "last_checked_by": "ravi r-1481"
+   "last_checked": "2026-12-19T18:08",
+   "last_checked_by": "ravi r-2552"
   },
   {
    "term": "Unit file (unit-NN.json)",

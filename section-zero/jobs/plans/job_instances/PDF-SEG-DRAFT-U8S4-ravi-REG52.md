@@ -118,7 +118,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U8S4-ravi-REG52
 type_version: 21
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG52 (graduated PDF-SEG-DRAFT re-tested at current type version v21; run_kind test, no star, accept_output false; a FAIL reopens the type). Input: unit-08 S4 panels P11,P12,P13,P14,P15
   beats B082.4,B082.5,B082.6,B082.7,B082.8 from DONE PDF-SEG-CONTEXT-U8S4-ravi-REG47 context pack (same pack both copies) and its DONE segments producer PDF-SEGMENT-U8-ravi-REG13. Why this fill: REG51 covers
@@ -242,6 +242,7 @@ history:
 - 2026-12-19T23:02:29+00:00 CLAIMED->RUNNING
 - 2026-12-19T23:02:29+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-DRAFT-U8S4-ravi-REG52/draft.json
 - 2026-12-19T23:06:10+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
+- 2026-12-19T23:11:05+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-19T23:18:52+00:00'
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 seal_output: plans/job_instances/PDF-SEG-DRAFT-U8S4-ravi-REG52/draft.json
@@ -256,6 +257,14 @@ side_reviews:
 - by: Context-agent
   verdict: 'yes'
   at: '2026-12-19T23:06:10+00:00'
+reviewed_at: '2026-12-19T23:11:05+00:00'
+review_wait_minutes: 8.6
+review:
+  by: ravi-TestB-agent
+  verdict: 'yes'
+  evidence: 'sampled claims: (1) P12 B082.5 balloon concepts verbatim (2) P13 B082.6 balloon boats verbatim (3) P15 B082.8 balloon English verbatim (4) axis_labels [] (5) briefs match beats, wrong-count
+    0/5, cite transcript blob sha checked, checks 5/5'
+  at: '2026-12-19T23:11:05+00:00'
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects

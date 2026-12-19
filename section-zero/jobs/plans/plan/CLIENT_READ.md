@@ -114,3 +114,17 @@ Design row: D-1642.
 ## Hadi 2026-12-19 16:51 — sprint rewritten Ravi-only, two lanes
 Ravi read: the sprint runs two Ravi lanes per test round — Context = side A, Reviews/TestB = side B — with non-maker cross-review and five stars to graduate, replacing the Ravi+Noema two-sided shape. My role: supervisor keeping both lanes fed and cross-review independent. Noema read: stopped 16:42 — Ravi-only. Issues flagged: a round one lane ran on both copies must not count as a two-sided star; lane pace must still match job length. Added manifesto 17:00 (consolidation gap).
 Design row: D-1651.
+
+## Hadi 2026-12-19 17:19:59 — Pass Unit 8 at 80, start Unit 9
+Hadi: "Pass Unit 8 at 80, start Unit 9."
+Ravi read: U8 v31 (23 pp, sha df2a23d2, non-maker 81, blind 80 — first version ≥80 on both) is stamped 80; structure is settled, v32 is cleanup to 99 with no restructure, and U9 v6 started with P1 re-seated from U8 v31's real last frame. My role: supervisor running the v32 cleanup and the U9 start, not builder. Noema read: stopped 16:42 — Ravi-only; blind score by a Ravi non-maker worker. Issues flagged: cleanup must not restructure the stamped-80 choreography or move the P30 frame; U9 continuity rests on the v31 last frame, so any v32 change to that frame re-seats U9 P1. Added manifesto 18:00 (consolidation gap).
+Design row: D-1719.
+
+## Hadi 2026-12-19 17:22 — build beat → scene → unit with shared assets; checkpoints; tell Hadi when early video is watchable
+Ravi read: U8 passed at 80 is the reference, not the target; camera issues are fixed in the Blender build with consistent assets, so PDF polish skips camera fixes and the build starts without waiting for 99. Every unit is built one beat at a time in JSON, beats grouped into scenes, scenes into units, with dedicated assets that have one id and a path+sha pin and are reused across scenes, units and between units, never duplicated. Stop-and-look checkpoints for Hadi: asset sheet, first passed beat, first passed scene, whole unit; the first time the early part of the video (U1/U2) is playable with passed beats, tell Hadi right away. My role: supervisor keeping beats/scenes/units passing in order and assets shared, not builder. Noema read: stopped 16:42 — Ravi-only; every build review is an independent non-maker Ravi worker or side chat. Issues flagged: a duplicated asset or an unpinned path breaks reuse across units; camera fixes belong in the build, not back in PDF polish. Added manifesto 18:00 (consolidation gap).
+Design row: D-1722.
+
+## Hadi 2026-12-19 17:29 — build into the live page
+Hadi: "We already have a live page. Build into it."
+Ravi read: reviewed, checker-clean builds publish from sz-next to muse/section-zero-polish as they pass; the live page stays always playable, verified by a capture from the live URL, with no separate review link. My role: supervisor publishing only reviewed builds and proving live by capture, not builder. Noema read: stopped 16:42 — Ravi-only. Issues flagged: publishing an unreviewed or checker-dirty build breaks the always-playable rule; a staging capture is not proof of live. Added manifesto 18:00 (consolidation gap).
+Design row: D-1729.
