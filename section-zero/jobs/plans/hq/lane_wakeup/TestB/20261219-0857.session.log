@@ -1,0 +1,10 @@
+session_id: testb-worker-20261219-0857-158781-22126
+08:57:53 step 1 RUN git fetch muse/sz-jobs
+08:57:53 step 1 EXIT 0 head e867092b55
+08:57:53 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; open; lens --next
+08:58:16 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0857 --side ravi --claim
+08:59:25 step 2 EXIT 0 asks seen/open 280 open oldest A-37, lens growth
+08:59:25 step 3 EXIT 4 NONE claimable, 2 SKIPPED IN_REVIEW labelled SUBMITTED, resp-debt 7 oldest 20261218-1603
+08:59:25 DECIDE picked none exit4; no owed side/cross/pass2 review in scan (SUBMITTED 0 CLAIMABLE 0 IN_REVIEW 2 ravi)
+08:59:25 step 4 RUN write TLDR 20261219-0857.md and jobcommit TLDR-B0857
+08:59:25 step 4 EXIT 0 TLDR written

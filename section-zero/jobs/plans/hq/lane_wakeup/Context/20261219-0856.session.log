@@ -1,0 +1,20 @@
+session_id: ctx-worker-20261219-0856-bf19fe33
+08:57:58 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15 + prev 0853 pair
+08:57:58 step 1 EXIT 0 fetch 2bf152900e; prev resp present, no resp-debt
+08:57:58 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+08:57:58 step 2 EXIT 0 asks seen
+08:57:58 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+08:57:58 step 3 EXIT 0 open asks saved scratch
+08:57:58 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+08:57:59 step 4 EXIT 0 lens printed
+08:58:17 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0856 --side ravi --claim
+08:58:26 step 5 EXIT 4 lane_wake output saved scratch
+08:58:38 step 6 RUN census REG31/REG32 both sides + fresh fetch
+08:58:42 step 6 EXIT 0 census done
+08:58:42 DECIDE picked none exit4; both ravi copies SUBMITTED awaiting noema cross-review, no ravi review/xrev/pass2 owed; mint ask required
+08:59:07 step 7 RUN asks.py add MINT picked-none
+08:59:08 step 7 EXIT 0 mint ask added
+08:59:25 step 8 RUN write TLDR 20261219-0856.md + shape grep
+08:59:25 step 8 EXIT 0 TLDR written, 9 bound lines
+08:59:25 step 9 RUN jobcommit TLDR-0856
+08:59:30 step 9 EXIT 0 pending jobcommit result below

@@ -8506,3 +8506,13 @@
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-19T13:56:23Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T13:57:53Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-19T13:57:53Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T13:57:58Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-19T13:57:59Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-19T13:58:16Z"}
+{"ev": "seen", "job": "sz-manifesto-hourly", "ts": "2026-12-19T13:59:07Z"}
+{"ev": "lens", "job": "sz-manifesto-hourly", "resp": "truth", "ts": "2026-12-19T13:59:07Z"}
+{"ev": "add", "id": "A-1336", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint next Context/ravi claimable work beyond REG31/REG32: Context 0856 picker exit 4 NONE claimable, ravi REG31+REG32 IN_REVIEW awaiting noema cross-review, noema REG31+REG32 DONE, no own-side/cross-review/pass2 owed by ravi Context", "evidence": "Context 0856 lane_wake exit4 SKIPPED ravi REG31+REG32 own-side, census ravi IN_REVIEW x2 noema DONE x2, fresh fetch d8120bf935, prev 0853 resp present", "concept": "C149", "ts": "2026-12-19T13:59:08Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T14:00:11Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-19T14:00:12Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T14:00:24Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-19T14:00:24Z"}

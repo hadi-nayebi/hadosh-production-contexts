@@ -1,0 +1,55 @@
+[
+ {
+  "job_id": "TLDR-0856",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-0856.md",
+   "hq/lane_wakeup/Context/20261219-0856.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 48,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0856 wakeup picked none mint starved",
+  "enqueued_at": 1797688772.4759476
+ },
+ {
+  "job_id": "TLDR-B0857",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261219-0857.md",
+   "hq/lane_wakeup/TestB/20261219-0857.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0857 picked none exit4",
+  "enqueued_at": 1797688772.485895
+ },
+ {
+  "job_id": "TLDR-0858",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0857-resp.md",
+   "hq/lane_wakeup/TestB/20261219-0857-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0857 accept",
+  "enqueued_at": 1797688814.007194
+ }
+]
