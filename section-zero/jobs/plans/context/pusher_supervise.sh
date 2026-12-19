@@ -70,10 +70,24 @@ ensure_watcher() { # single detached --watch loop; flock inside it is the real g
   setsid nohup bash "$SELF" --watch >> "$HID/watch.log" 2>&1 < /dev/null &
   echo "pusher watchdog started (launcher pid $!, poll ${WATCH_POLL}s)"
 }
+# A-1131: external liveness proof on every wake (independent of the watchdog):
+# pusher pid+heartbeat and watchdog pid+watch.heartbeat, stamp HID/liveness.json.
+liveness_check() {
+  python3 ~/workspace/section-zero/polish/plans/context/pusher_liveness.py --check --hid "$HID" \
+    || echo "LIVENESS FAIL: pusher/watchdog not both proven alive (see $HID/liveness.json)"
+}
 if [ "$1" = "--watch" ]; then
   exec 9>"$HID/watch.lock"; flock -n 9 || { wlog "watch: another watcher holds the lock; exiting"; exit 0; }
   echo $$ > "$HID/watch.pid"; wlog "watch: up pid $$ poll ${WATCH_POLL}s"
-  while true; do check_once; sleep "$WATCH_POLL"; done
+  # A-1131 joint-death root cause: pusher + watchdog are both detached
+  # setsid/nohup processes, no external supervisor (systemd cannot reach
+  # GitHub without forbidden credential copies), so when both died together
+  # (A-954; again 2026-12-19 00:54-01:04) nothing noticed until a human-paced
+  # wake restarted them. The watchdog now stamps watch.heartbeat every poll;
+  # context/pusher_liveness.py (independent path, run on every wake below)
+  # proves pusher pid+heartbeat AND watchdog pid+stamp alive and writes
+  # HID/liveness.json for any cron/wake to read. Full note in that file.
+  while true; do echo "$(date +%s) $$" > "$HID/watch.heartbeat"; check_once; sleep "$WATCH_POLL"; done
 fi
 if [ "$1" = "--selftest-watch" ]; then
   # Planted test (A-446): fake pusher in a scratch HID; kill it; the watchdog
@@ -162,7 +176,7 @@ restart_if_stale "$HID/pusher.pid" ~/workspace/section-zero/polish/plans/context
 if [ -f "$HID/pusher.pid" ] && kill -0 "$(cat "$HID/pusher.pid")" 2>/dev/null; then
   age=$(( $(date +%s) - $(stat -c %Y "$HID/heartbeat" 2>/dev/null || echo 0) ))
   # paused cycles sleep up to 15 min, so a live pid with an old heartbeat is only stale past 20 min
-  if [ "$age" -lt 1200 ]; then echo "pusher alive pid $(cat "$HID/pusher.pid") heartbeat ${age}s"; ensure_watcher; exit 0; fi
+  if [ "$age" -lt 1200 ]; then echo "pusher alive pid $(cat "$HID/pusher.pid") heartbeat ${age}s"; ensure_watcher; sleep 1; liveness_check; exit 0; fi
   kill "$(cat "$HID/pusher.pid")" 2>/dev/null; sleep 1
 fi
 [ -f "$HID/STOP" ] && { echo "pusher stopped by STOP file; not starting"; exit 0; }
@@ -179,3 +193,4 @@ GH_CALLER=pusher TMPDIR="$HID/tmp" setsid nohup bash -c "$PUSHER_CMD" >> "$HID/p
 sleep 3
 echo "pusher started pid $(cat "$HID/pusher.pid" 2>/dev/null)"
 ensure_watcher
+sleep 1; liveness_check   # A-1131 external proof + stamp

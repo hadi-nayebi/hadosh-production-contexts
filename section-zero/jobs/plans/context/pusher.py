@@ -18,6 +18,8 @@ limit is never hit). Nobody else commits to this branch: jobcommit.py only enque
   pusher.py --selftest-noema-pull   planted-fixture test of the Noema row pull (no GitHub)
   pusher.py --selftest-eof-retry    planted A-528 replay: bounded retry on transient URLError/SSL EOF (no GitHub)
   pusher.py --selftest-blob-size    planted A-973 replay: >512k blob whole, truncated refused, small unchanged (no GitHub)
+  pusher.py --selftest-unit-pdf-pull planted A-666: context/units/**/*.pdf pull-down only, size+sweep guards (no GitHub)
+  pusher.py --selftest-admit-after-conflict planted A-1427: conflict-held group never takes first slot, oversize admitted alone (no GitHub)
 
 Each cycle:
   1. GET /rate_limit (free). core.remaining < 800 -> pause until reset. Own spend capped at
@@ -78,6 +80,22 @@ EXT = {'.md', '.json', '.csv', '.py', '.txt', '.yaml', '.yml'}
 # hourly_rates printed side quests UNINSTRUMENTED. Named list, not the extension:
 # local-only *.jsonl logs must not sweep. branchsync line-unions these on conflict.
 SHARED_JSONL = {'hq/gap_stamps.jsonl', 'hq/blind_scores.jsonl', 'hq/asks.jsonl'}  # A-1172 manifesto04: blind ledger was in git, missing locally
+# A-666 (2026-12-18): unit PDFs under context/units/ are pull-down scope, like
+# sealed job_instances binaries. A DONE instance whose target_files named a
+# context/units/**/*.pdf already in git but missing locally was seal-atomic
+# held forever, because EXT excludes .pdf and branchsync never created it.
+# Pull-down ONLY: sweepable() refuses them and drift() skips them, so a local
+# unit PDF is never swept up by sync (queued entries still land it normally).
+# Size guard: branchsync refuses to materialize one over the cap (largest
+# real unit PDF 2026-12-19: 20.8 MB; cap leaves headroom, blocks absurd blobs).
+# Keep equal to branchsync.UNIT_PDF_PULL_MAX_BYTES (selftest asserts it).
+UNIT_PDF_PULL_MAX_BYTES = 32_000_000
+UNIT_PDF_RE = re.compile(r'^context/units/.+\.pdf$', re.I)
+
+
+def unit_pdf_pull_ok(rel, size):
+    """A-666 size guard: a context/units PDF may pull down only at/under cap."""
+    return not UNIT_PDF_RE.match(rel) or size <= UNIT_PDF_PULL_MAX_BYTES
 NY = ZoneInfo('America/New_York')
 SWEEP_NAME = ('Muse (Ravi)', 'ravi@muse.section-zero')
 
@@ -674,11 +692,16 @@ def in_scope(rel):
     # FOLDERS (no job_instances), so this never sweeps a local binary up.
     if rel.startswith('job_instances/') and os.path.splitext(base)[1].lower() in ('.png', '.pdf'):
         return True
+    # A-666: context/units/**/*.pdf pull down (seal targets); size guard in
+    # branchsync materialization, sweep guard in sweepable()/drift().
+    if UNIT_PDF_RE.match(rel): return True
     return os.path.splitext(base)[1].lower() in EXT
 
 
 def sweepable(rel):
-    """House rule (context/AGENTS.md): sync never commits job, report or beat files."""
+    """House rule (context/AGENTS.md): sync never commits job, report or beat files.
+    A-666: unit PDFs are pull-down only, never swept up."""
+    if UNIT_PDF_RE.match(rel): return False
     if rel.startswith('jobs/') or rel.startswith('context/reports/'): return False
     if re.match(r'context/B\d{3}', rel): return False
     return True
@@ -700,6 +723,7 @@ def drift(rem, skip):
     for p in paths:
         if not os.path.isfile(p) or os.path.getsize(p) > 1_000_000: continue
         rel = os.path.relpath(p, L)
+        if UNIT_PDF_RE.match(rel): continue   # A-666 pull-down only: never sweep, never unowned noise
         if not in_scope(rel) or rel in skip: continue
         if rem.get(PRE + rel) == blob_sha(open(p, 'rb').read()): continue
         if nowt - os.path.getmtime(p) < 120: continue
@@ -962,6 +986,78 @@ def selftest_shared_jsonl():
     ok = not why
     print('pusher shared-jsonl selftest', 'PASS 11/11' if ok else 'FAIL ' + '; '.join(why)); return 0 if ok else 1
 
+
+def selftest_unit_pdf_pull():
+    """Planted A-666: context/units/**/*.pdf pulls down (seal target in git,
+    missing locally), never sweeps up, size guard caps materialization;
+    binaries elsewhere stay out of scope."""
+    global L
+    import branchsync
+    why = []
+    if not in_scope('context/units/unit-10/unit-10-APPROVED-v1.pdf'): why.append('unit pdf out of scope')
+    if not in_scope('context/units/unit-05/v7work/cand_v7.pdf'): why.append('nested unit pdf out of scope')
+    if in_scope('context/units/unit-12/render-1.png'): why.append('unit png swept')
+    if in_scope('hq/blob.pdf'): why.append('non-unit pdf swept')
+    if sweepable('context/units/unit-10/unit-10-APPROVED-v1.pdf'): why.append('unit pdf sweepable')
+    if not unit_pdf_pull_ok('context/units/unit-10/x.pdf', UNIT_PDF_PULL_MAX_BYTES): why.append('at-cap pdf refused')
+    if unit_pdf_pull_ok('context/units/unit-10/x.pdf', UNIT_PDF_PULL_MAX_BYTES + 1): why.append('over-cap pdf allowed')
+    if not unit_pdf_pull_ok('hq/HQ.json', UNIT_PDF_PULL_MAX_BYTES + 1): why.append('size guard hit non-unit file')
+    if branchsync.UNIT_PDF_PULL_MAX_BYTES != UNIT_PDF_PULL_MAX_BYTES: why.append('branchsync cap != pusher cap')
+    # drift plant: a small local unit PDF differing from branch is neither
+    # swept nor counted unowned (pull-down only)
+    with tempfile.TemporaryDirectory(dir=os.path.expanduser('~/workspace/scratch')) as d:
+        oldL = L; L = d + '/'
+        try:
+            os.makedirs(L + 'context/units/unit-01')
+            p = L + 'context/units/unit-01/small.pdf'; open(p, 'wb').write(b'%PDF-plant')
+            old = time.time() - 3600; os.utime(p, (old, old))
+            out, unowned = drift({}, set())
+            if out or unowned: why.append(f'drift swept/counted unit pdf out={out} unowned={unowned}')
+        finally:
+            L = oldL
+    ok = not why
+    print('pusher unit-pdf-pull selftest', 'PASS 9/9' if ok else 'FAIL ' + '; '.join(why)); return 0 if ok else 1
+
+
+def selftest_admit_after_conflict():
+    """Planted A-1427 replay: oldest group conflict-held, next group oversize
+    (HQ.json 2.54 MB > TREE_TEXT_CAP), third small. OLD order (admit, then
+    split) gives the held group the first-progress slot and defers the
+    oversize group forever; admit_after_split admits the oversize group
+    ALONE and defers the small one behind it, held entry stays held."""
+    global L
+    why = []
+    now = time.time()
+    with tempfile.TemporaryDirectory(dir=os.path.expanduser('~/workspace/scratch')) as d:
+        oldL = L; L = d + '/'
+        try:
+            def w(rel, data):
+                os.makedirs(os.path.dirname(L + rel), exist_ok=True); open(L + rel, 'wb').write(data)
+            w('core/jobs/jobs.py', b'x\n'); w('hq/HQ.json', b'h' * 2_540_000); w('hq/small.md', b's\n')
+            E = lambda j, files, age: {'job_id': j, 'files': files, 'ts': now - age, 'key': j}
+            G = lambda e: (e['job_id'], {'msgs': ['x'], 'author': 'ravi', 'files': set(e['files']),
+                                         'deletes': set(), 'entries': [e]}, sorted(e['files']))
+            eh = E('TLDR-1105g', ['core/jobs/jobs.py'], 7200)       # conflict-held, oldest
+            eo = E('TLDR-OVERSIZE', ['hq/HQ.json'], 3600)           # oversize alone
+            es = E('TLDR-SMALL', ['hq/small.md'], 60)
+            groups_in = [G(eh), G(eo), G(es)]
+            # old order plant: admit first -> held group takes slot, oversize defers
+            gd = {j: g for j, g, _ in groups_in}
+            og, olater, _ = admit_groups(gd, {}, now=now)
+            if [j for j, _, _ in og] != ['TLDR-1105g', 'TLDR-SMALL'] or [e['job_id'] for e in olater] != ['TLDR-OVERSIZE']:
+                why.append(f'plant: old order did not starve oversize {[j for j, _, _ in og]} later {[e["job_id"] for e in olater]}')
+            groups, later, alarms, held, dropped, notes = admit_after_split(
+                groups_in, {'core/jobs/jobs.py'}, {}, now=now)
+            if [j for j, _, _ in groups] != ['TLDR-OVERSIZE']:
+                why.append(f'oversize not admitted alone {[j for j, _, _ in groups]}')
+            if [e['job_id'] for e in later] != ['TLDR-SMALL']: why.append(f'later {[e["job_id"] for e in later]}')
+            if [e['job_id'] for e in held] != ['TLDR-1105g'] or dropped: why.append(f'held/dropped {held} {dropped}')
+            if not any('CONFLICT-HOLD TLDR-1105g' in n for n in notes): why.append('no hold note')
+        finally:
+            L = oldL
+    ok = not why
+    print('pusher admit-after-conflict selftest', 'PASS 5/5' if ok else 'FAIL ' + '; '.join(why)); return 0 if ok else 1
+
 def selftest_moved_merge():
     """Planted A-27 replay: local SUBMITTED vs remote KILLED (moved head) on an instance."""
     def inst(lc, hist):
@@ -1095,6 +1191,25 @@ def admit_groups(groups_d, rem_hint, now=None):
             continue
         groups.append((j, g, sorted(g['files']))); tsz += t; bsz += b; seen.update(g['files'])
     return groups, later, alarms
+
+
+def admit_after_split(groups, skip, rem_hint, now=None):
+    """A-1427: split conflict-held groups out BEFORE payload admission.
+
+    admit_groups always admits its first group (the progress slot). When
+    admission ran before split_conflicted, a permanently conflict-held group
+    (TLDR-1105g) took that slot every cycle and every oversize group behind
+    it (HQ.json 2.54 MB > TREE_TEXT_CAP) deferred forever: it could never be
+    first, and never fit beside the held group. Splitting first means the
+    oldest LANDABLE group takes the slot; an oversize group admitted first
+    lands alone (everything after it defers on the cap). Returns
+    (groups, later_entries, defer_alarms, held_entries, dropped_entries, notes);
+    later entries already held for conflict are not duplicated."""
+    groups, held, dropped, notes = split_conflicted(groups, skip, now=now)
+    groups_d = {j: {**g, 'files': set(rels)} for j, g, rels in groups}
+    groups, later, alarms = admit_groups(groups_d, rem_hint, now=now)
+    later = [e for e in later if e not in held]
+    return groups, later, alarms, held, dropped, notes
 
 
 def verify_landed(tree_map, expected, batch_entries):
@@ -2142,17 +2257,23 @@ def cycle(dry=False):
     # payload cap (LANDED-VERIFY-1410): inline text that differs from the last known branch map
     # <= ~2.4 MB per create-tree, binaries on their own blob budget, oldest job first; a job deferred
     # longer than DEFER_ALARM_S is an alarm (it used to wait silently forever behind held entries).
+    # A-1427: admission runs AFTER split_conflicted (below, once reconcile names the
+    # conflict paths), so a conflict-held group never takes the first-progress slot
+    # and an oversize landable group can be admitted alone. Until then every group
+    # rides along for the pull-down priority + reconcile.
     rem_hint = BRC.get('rem')
     if rem_hint is None:
         try: rem_hint = json.load(open(HID + 'remote_map.json'))
         except Exception: rem_hint = {}
-    groups, later, defer_alarms = admit_groups(groups_d, rem_hint)
+    groups = [(j, g, sorted(g['files'])) for j, g in groups_d.items()]
+    later, defer_alarms = [], []
     notes, landed, ledger, sha = [], 0, [], None
-    if defer_alarms:
+    def note_defer(alarms):
+        if not alarms: return
         notes.append('ALARM DEFERRED by payload cap > %ds: ' % DEFER_ALARM_S
-                     + ', '.join(f'{j} {a // 60}m (text {t // 1024} KB, bin {b // 1024} KB)' for j, a, t, b in defer_alarms)[:400])
+                     + ', '.join(f'{j} {a // 60}m (text {t // 1024} KB, bin {b // 1024} KB)' for j, a, t, b in alarms)[:400])
         if not dry:
-            for j, a, t, b in defer_alarms:
+            for j, a, t, b in alarms:
                 write_alarm('deferred', {'job_id': j, 'age_s': a, 'text_bytes': t, 'bin_bytes': b})
     sweep, unowned = [], 0
     behind = set()          # A-628: unpulled paths this cycle (partial sync)
@@ -2164,6 +2285,8 @@ def cycle(dry=False):
                 rem = json.load(open(HID + 'remote_map.json'))
             except Exception: pass
             head, tree = 'DRYRUN', 'DRYRUN'
+            groups, later, defer_alarms = admit_groups(groups_d, rem)   # dry: no reconcile, no split
+            note_defer(defer_alarms)
         else:
             head, tree, rem = read_branch(api)
             # SYNC-0231 (DIAGNOSIS-0226): merge-before-push + pull-down. Never upload a stale local
@@ -2203,8 +2326,12 @@ def cycle(dry=False):
                     held_behind_del += [e for e in _g.get('entries', [])
                                         if set(e.get('deletes', [])) & behind_deletes]
                     _g['deletes'] = [d for d in _g.get('deletes', []) if d not in behind_deletes]
-            groups, held_conf, dropped_conf, cnotes = split_conflicted(
-                groups, sy['skip'] | (behind & queued_rels))
+            # A-1427: split first, then admit, so the conflict-held group never
+            # takes the first-progress slot (see admit_after_split). Admission
+            # payloads are measured against the fresh branch map, not the hint.
+            groups, later, defer_alarms, held_conf, dropped_conf, cnotes = admit_after_split(
+                groups, sy['skip'] | (behind & queued_rels), rem)
+            note_defer(defer_alarms)
             held_conf += [e for e in held_behind_del if e not in held_conf]
             notes += cnotes
             log_dropped(dropped_conf, 'conflict-held > %dh, path never reconciled' % (HOLD_MAX_S // 3600))
@@ -2587,6 +2714,8 @@ def main(a):
     if '--selftest-rest-block' in a: return selftest_rest_block()
     if '--selftest-eof-retry' in a: return selftest_eof_retry()
     if '--selftest-blob-size' in a: return selftest_blob_size()
+    if '--selftest-unit-pdf-pull' in a: return selftest_unit_pdf_pull()
+    if '--selftest-admit-after-conflict' in a: return selftest_admit_after_conflict()
     if '--dry-run' in a: print(cycle(dry=True)); return 0
     print(cycle()); return 0
 

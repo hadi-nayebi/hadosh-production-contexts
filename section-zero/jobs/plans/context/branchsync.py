@@ -38,6 +38,15 @@ REPO = '/repos/hadi-nayebi/hadosh-production-contexts'
 API_BUDGET = 30                 # PUSHER-API-SNAP-1500: blob GETs per cycle (shared 5,000/h pool with Noema)
 LAST = {}                       # stats of the last snapshot, logged by pusher
 TAR_URL = 'https://codeload.github.com/hadi-nayebi/hadosh-production-contexts/tar.gz/{}'
+# A-666: context/units/**/*.pdf is pull-down scope (pusher.in_scope) so a seal
+# target in git materializes locally; this cap refuses materializing an absurd
+# blob. Keep equal to pusher.UNIT_PDF_PULL_MAX_BYTES (pusher selftest asserts).
+UNIT_PDF_PULL_MAX_BYTES = 32_000_000
+UNIT_PDF_RE = re.compile(r'^context/units/.+\.pdf$', re.I)
+
+
+def _unit_pdf_oversize(rel, data):
+    return bool(UNIT_PDF_RE.match(rel)) and len(data) > UNIT_PDF_PULL_MAX_BYTES
 
 
 def blob_sha(d): return hashlib.sha1(b'blob %d\0' % len(d) + d).hexdigest()
@@ -482,6 +491,11 @@ def reconcile(rem, queued, get_blob, in_scope=lambda rel: True, deletes=frozense
             if _retired(rel): res['kept'] += 0; continue        # BEAT-IDS-2308: renamed letter-alias beat file, never resurrect
             d = get_blob(rs)
             if d is None: continue
+            if _unit_pdf_oversize(rel, d):   # A-666 size guard: named skip, never materialize
+                conflict(rel, f'unit PDF {len(d)}B over pull cap {UNIT_PDF_PULL_MAX_BYTES}B -> skipped (A-666)',
+                         remote=rs)
+                res['conflicts'] += 1; res['skip'].add(rel)
+                res['why'][rel] = f'unit PDF over pull cap {len(d)}B (A-666)'; continue
             os.makedirs(os.path.dirname(p), exist_ok=True); open(p, 'wb').write(d)
             base[rp] = rs; res['created'] += 1; continue
         local = open(p, 'rb').read(); ls = blob_sha(local)
@@ -509,6 +523,11 @@ def reconcile(rem, queued, get_blob, in_scope=lambda rel: True, deletes=frozense
                 open(p, 'wb').write(out); base[rp] = rs
                 if out != theirs: res['push'].add(rel)
                 res['pulled'] += 1; continue
+            if _unit_pdf_oversize(rel, theirs):   # A-666 size guard on overwrite-pull too
+                conflict(rel, f'unit PDF {len(theirs)}B over pull cap {UNIT_PDF_PULL_MAX_BYTES}B -> skipped (A-666)',
+                         base=b, local=ls, remote=rs)
+                res['conflicts'] += 1; res['skip'].add(rel)
+                res['why'][rel] = f'unit PDF over pull cap {len(theirs)}B (A-666)'; continue
             open(p, 'wb').write(theirs); base[rp] = rs; res['pulled'] += 1; continue
         # both changed (or base unknown)
         if is_job:   # STAMP-LOSS-ROOT: field-wise merge, both sides' body lines kept
