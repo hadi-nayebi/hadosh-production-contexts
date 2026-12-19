@@ -1,0 +1,33 @@
+[
+ {
+  "job_id": "MINT-PDF-SEG-CONTEXT-U14S3-noema-REG29",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U14S3-noema-REG29.md"
+  ],
+  "deletes": [],
+  "lines_added": 166,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-SEG-CONTEXT-U14S3-noema-REG29",
+  "enqueued_at": 1797685777.5357106
+ },
+ {
+  "job_id": "SWEEP-0810",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261219-0807__testb__0807.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
