@@ -1,0 +1,26 @@
+session_id: prod-worker-20261219-0402-s1
+04:02:32 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=10 FETCH_HEAD
+04:02:38 step 1 EXIT 0 fc4e7616af 
+04:02:38 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+04:02:38 step 2 EXIT 0 seen 
+04:02:38 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+04:02:39 step 3 EXIT 0 🔴 REPEATED A-123 WORKER · apply Hadi 23:28 PDF focus to testing slots: ASSET-ADOPT waits, only PDF-chain types in testing; regenerate PIPELINE so slots show it · evidence: Production 2329 lane_wa
+04:02:39 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+04:02:39 step 4 EXIT 0 growth 
+04:02:44 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0402 --side ravi --run-kind production --claim
+04:03:12 step 5 EXIT 0 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Production debt=4 oldest 20261218-0110: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the missing resps OTHER-SIDE: nothing 
+04:03:32 step 6 RUN bash -c for p in plans/job_types/ops/OPS-LANE-RESPOND.md plans/job_types/lanes/lanes.ravi.yaml plans/job_types/lanes/lanes.noema.yaml plans/context/STANDARDS.draft.json plans/hq/lane_wakeup/Context/20261219-0259.md plans/job_types/_skills/OPS-LANE-RESPOND.skill.md; do echo "$p $(git -C ~/workspace/section-zero/repo hash-object $p 2>/dev/null || git hash-object $p)"; done; cd ~/workspace/section-zero/repo && git ls-tree FETCH_HEAD plans/hq/lane_wakeup/Context/20261219-0259.md plans/hq/lane_wakeup/Context/20261219-0259.session.log; head -1 ~/workspace/section-zero/polish/plans/hq/lane_wakeup/Context/20261219-0259.session.log
+04:03:34 step 6 EXIT 0 plans/job_types/ops/OPS-LANE-RESPOND.md 7da79b35b9f533e7499188a8b92d5b66f476c5ab plans/job_types/lanes/lanes.ravi.yaml 88d53d2ddde951bbec53bf2f27ad3e03eaf8489e plans/job_types/lanes/lanes.noema.yaml 167ebc3f3d3fdc4801509340681847960effa3c5 plans/cont
+04:03:34 step 7 RUN bash -c grep -c "\"id\": \"A-1069\"\|A-1069" plans/hq/asks.jsonl; grep -o "A-1069\|A-1105" plans/hq/asks.jsonl | sort | uniq -c; head -5 plans/job_types/_later/OPS-LANE-RESPOND.md; grep -m2 -E "^(lifecycle|claimed_by|side_review|review):" plans/job_instances/OPS-LANE-RESPOND-ravi-R17.md plans/job_instances/OPS-LANE-RESPOND-ravi-R18.md
+04:03:34 step 7 EXIT 0 1       1 A-1069       1 A-1105 # OPS-LANE-RESPOND — parked lines  - [L2×I3=6] OWNER-REQUEST tighten batch_gate + lane_pair_check mirrors to refuse v10 bare done forms (done queued / done <sha>) and require team_post/hq_pointer/voice_note lines at
+04:04:12 step 8 RUN team_post --from Context --kind end-of-run --re 20261219-0259 (OPS-LANE-RESPOND step6 bound comms for claimed test instance)
+04:04:18 step 9 RUN hq_append append prod0402-hq.json
+04:04:42 step 10 RUN write TEST resp + resp session log
+04:04:42 step 10 EXIT 0 resp written
+04:05:07 step 11 RUN jobs.py run-checks --live OPS-LANE-RESPOND-noema-R17
+04:05:08 step 11 EXIT 0 mode live: checks read the working tree, not the pins check response exit 0 CHECKS GREEN 
+04:05:12 step 12 RUN jobs.py seal OPS-LANE-RESPOND-noema-R17 --by Production-0402 --output resp path
+04:05:15 step 12 EXIT 0 ide>-R17. Pass2 owed by non-minting Ravi before CLAIMABLE.  Job-Type: OPS-LANE-RESPOND@v16 Lifecycle: SUBMITTED Film-Delta: <none|what> System-Delta: <none|what> Seal-Output: plans/hq/lane_wakeup/Context/TEST-OPS-LANE-RESPOND-noema-R17-resp.md Seal-Review: pending Own-Minutes: 2.3 Schema-Version: 1 
+04:05:34 step 13 RUN write TLDR 20261219-0402.md
+04:05:34 step 13 EXIT 0 TLDR written
+04:06:07 DECIDE jobcommit gate refuses TEST- resp pairing (derived stem); partner ravi-R17 resp landed via SWEEP drift, seal via ENG-seal; commit TLDR+log only, resp/team/HQ drift for sweep

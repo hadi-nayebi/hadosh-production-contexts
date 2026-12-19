@@ -18,3 +18,4 @@ HQ resp derivation | L×I=4
 resp_bind HQ resp field must be stem-derived path not TEST resp path (1347) | L×I=6
 - a picked-none wake still needs a real PASS/FAIL exit with lesson line, never exit none with verification routed (1453/1456 resps, Production 1459) | L×I=6
 HQ resp-field TEST-resp refusal corrected r17b A-453 | L×I=6
+HQ TEST-path resp_bind refusal corrected r18b A-453 | L×I=6

@@ -7684,3 +7684,7 @@
 {"ev": "add", "id": "A-1198", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint ravi-side TestB-claimable test work: lane_wake exit4 NONE claimable, 4 candidates SKIPPED (WAKEUP-ravi-R15-R bound to Context, WAKEUP-noema R15/R16 awaiting own-side stamp, RAISE10-U8-ravi-R30 IN_REVIEW awaiting other-side xrev)", "evidence": "TestB 0402 lane_wake --lane TestB --worker TestB-0402 --side ravi --claim exit4 NONE claimable; resp-debt 6 oldest 20261218-1603; repeats A-37/A-1196", "concept": "C149", "ts": "2026-12-19T09:04:12Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T09:05:11Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-19T09:05:11Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T09:05:37Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-19T09:05:38Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T09:07:13Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-19T09:07:13Z"}

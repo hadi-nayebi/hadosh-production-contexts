@@ -1,0 +1,11 @@
+session_id: testb-20261219-0404-worker
+04:05:00 step 1 RUN read OPS-LANE-WAKEUP v15 + plans AGENTS
+04:05:00 step 1 EXIT 0 type read
+04:05:20 step 2 RUN git fetch repo muse/sz-jobs; asks seen/open/lens
+04:06:30 step 2 EXIT 0 asks 213 open A-37 repeated; lane_wake REVIEW OPS-LANE-RESPOND-noema-R18 cross-review fallback, 5 SKIPPED, resp-debt 6
+04:06:40 step 3 RUN read instance + deliverable + partner + type v16
+04:07:00 step 3 EXIT 0 deliverable check exit0 (lane-pair/lesson-exit/resp-bind OK), pins match, partner ravi-R18 DONE same decision/flow, no divergence
+04:07:10 DECIDE recommend agent stamp yes; worker never stamps cross-review
+04:07:20 step 4 RUN write TLDR + jobcommit TLDR-B0404
+04:08:00 step 4 EXIT 35 jobcommit refused review-as-submitted; stamps submitted none, F3 [L:engine]
+04:08:20 step 5 RUN jobcommit TLDR-B0404 retry

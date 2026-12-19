@@ -85,7 +85,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-WAKEUP-ravi-R15-R
 type_version: 15
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'Test round R15 OPS-LANE-WAKEUP v15 skill-injected (accept_output false): the next real wake of the named lane runs as this test instance with the owner-accepted convention skill injected; report
   judged against git. Aspect this round: mint-starvation recovery pick - after the 0259 picked-none census (zero CLAIMABLE, repeat A-1069/A-1105) this reservoir refill is the first claimable work, so the
@@ -121,11 +121,11 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-maker_run: ''
+maker_run: Context-0405
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-19T09:06:58+00:00'
+own_minutes: 1.0
 attempts: 1
 not_by:
 - Context-0330
@@ -163,7 +163,10 @@ history:
 - 2026-12-19T08:56:51+00:00 CLAIMABLE->CLAIMED by Context-0356
 - '2026-12-19T09:03:13+00:00 CLAIMED->BLOCKED A-1194: Context-0356 claim instructions safety-flagged, instance not run, no deliverable; clearing for reactivate'
 - '2026-12-19T09:03:23+00:00 BLOCKED->CLAIMABLE attempt 1: A-1194 clearance: 0356 claim blocked by safety flag before execution, no deliverable; fresh lane wake re-picks same instance, claim re-pins skill'
-seal_output: ''
+- 2026-12-19T09:05:59+00:00 CLAIMABLE->CLAIMED by Context-0405
+- 2026-12-19T09:06:58+00:00 CLAIMED->RUNNING
+- 2026-12-19T09:06:58+00:00 RUNNING->SUBMITTED output plans/hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R15-R.md
+seal_output: plans/hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R15-R.md
 attempt_history:
 - id: OPS-LANE-WAKEUP-ravi-R15-R
   by: Context-0356
@@ -172,10 +175,13 @@ attempt_history:
   cause: 'A-1194 clearance: 0356 claim blocked by safety flag before execution, no deliverable; fresh lane wake re-picks same instance, claim re-pins skill'
 changes:
 - 'A-1194 clearance: 0356 claim blocked by safety flag before execution, no deliverable; fresh lane wake re-picks same instance, claim re-pins skill'
-claimed_by: ''
-claimed_at: ''
-kill_at: ''
+claimed_by: Context-0405
+claimed_at: '2026-12-19T09:05:59+00:00'
+kill_at: '2026-12-19T09:25:59+00:00'
 chain_strikes: 0
+skill_path: plans/job_types/_skills/OPS-LANE-WAKEUP.skill.md
+skill_sha: 8e9c752a333c8967f7eddbfadb672f06e6155c7858d887808b25da492ee62ecd
+step_stamps_missing: true
 ---
 
 # OPS-LANE-WAKEUP — Side-chat wakeup job: pick one pending job, run it, drop a wakeup report with actions
