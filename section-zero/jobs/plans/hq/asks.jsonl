@@ -10722,3 +10722,19 @@
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-19T23:26:58Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T23:27:34Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-19T23:27:38Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T23:29:21Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-19T23:29:24Z"}
+{"ev": "close", "id": "A-468", "evidence": "plan/DESIGN_LOG.md:90-92 D76/D77/D78 + plan/CLIENT_READ.md:64,70,76 sections, in git 33b55ca", "ts": "2026-12-19T23:30:09Z"}
+{"ev": "close", "id": "A-528", "evidence": "context/pusher.py:309 gh_call_retry bounded URLError/SSL-EOF retry + --selftest-eof-retry plant, in git 33b55ca", "ts": "2026-12-19T23:30:12Z"}
+{"ev": "close", "id": "A-628", "evidence": "context/pusher.py:2158-2254 chunk-sync partial pull (behind paths hold, never stale sweep), in git 33b55ca", "ts": "2026-12-19T23:30:17Z"}
+{"ev": "close", "id": "A-785", "evidence": "core/jobs/lane_wake.py:526 pickable_state refuses held_on set for listing/pick/claim, in git 33b55ca", "ts": "2026-12-19T23:30:19Z"}
+{"ev": "close", "id": "A-856", "evidence": "core/jobs/lane_wake.py:539 pickable_state critique gate refuses flagged CLAIMABLE, plant :1871, in git 33b55ca", "ts": "2026-12-19T23:30:24Z"}
+{"ev": "close", "id": "A-973", "evidence": "context/gh.py:351-406 >512k via blob API byteSize+sha assert, truncated refused; pusher --selftest-blob-size, in git 33b55ca", "ts": "2026-12-19T23:30:28Z"}
+{"ev": "close", "id": "A-986", "evidence": "context/pusher_supervise.sh:28-33 local restart bypasses REST_BLOCK + plant :105, in git 33b55ca", "ts": "2026-12-19T23:30:31Z"}
+{"ev": "close", "id": "A-987", "evidence": "core/jobs/mint_critique.py:188 own_passes drops inherited redo stamps + plants :2468, in git 33b55ca", "ts": "2026-12-19T23:30:33Z"}
+{"ev": "close", "id": "A-1017", "evidence": "core/jobs/mint_critique.py:1976 C54 standards/composition_ref pairs + 40-hex refuse plants :4345, in git 33b55ca", "ts": "2026-12-19T23:30:38Z"}
+{"ev": "close", "id": "A-1172", "evidence": "context/pusher.py:80 SHARED_JSONL incl hq/blind_scores.jsonl, in_scope :667, plant :949, in git 33b55ca", "ts": "2026-12-19T23:30:41Z"}
+{"ev": "close", "id": "A-1460", "evidence": "33b55cae5a6353fd9229f4df0c1994dfe0aaf06f conflict markers 0 in batch_gate.py jobs.py side_review.py, 36 queued files landed", "ts": "2026-12-19T23:31:32Z"}
+{"ev": "close", "id": "A-1473", "evidence": "9a67bcea U1 seals landed; video_build STATUS 18:20 passed 41/83 built 79", "ts": "2026-12-19T23:31:36Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T23:32:39Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-19T23:32:40Z"}
