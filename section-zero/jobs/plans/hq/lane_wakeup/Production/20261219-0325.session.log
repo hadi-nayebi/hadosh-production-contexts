@@ -1,0 +1,42 @@
+session_id: prod-worker-20261219-0325-a93885ed
+03:26:10 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=10 FETCH_HEAD && git log -1 --format='%h %ci %s' FETCH_HEAD
+03:26:14 step 1 EXIT 0 6b39cfabfe
+03:26:14 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+03:26:14 step 2 EXIT 0 seen
+03:26:14 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr | head -30; echo OPEN_COUNT=$(python3 plans/hq/asks.py open --job sz-prod-lane-tldr | grep -c '^A-')
+03:26:15 step 3 EXIT 0 🔴 REPEATED A-123 WORKER · apply Hadi 23:28 PDF focus to testing slots: ASSET-ADOPT waits, only PDF-chain types in testing; regenerate PIPELINE so slots show it 
+03:26:15 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+03:26:15 step 4 EXIT 0 production
+03:26:15 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0325 --side ravi --run-kind production --claim
+03:26:24 step 5 EXIT 3 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+03:26:44 step 6 RUN python3 - <<'PY2'
+import glob,re,collections
+c=collections.Counter(); held=[]
+for f in glob.glob('plans/job_instances/*.md'):
+    t=open(f,errors='ignore').read()
+    if not t.startswith('---'): continue
+    fm=t.split('---',2)[1] if t.count('---')>=2 else ''
+    rk=re.search(r'^run_kind:\s*(\S+)',fm,re.M)
+    lc=re.search(r'^lifecycle:\s*(\S+)',fm,re.M)
+    if rk and rk.group(1)=='production' and lc:
+        c[lc.group(1)]+=1
+        if lc.group(1)=='HELD':
+            h=re.search(r'^held_on:\s*(.*)$',fm,re.M)
+            held.append((f,h.group(1)[:80] if h else ''))
+print(dict(c))
+print('HELD sample',held[:3])
+print('HELD C173 count',sum(1 for _,h in held if 'C173' in h or 'calibr' in h.lower()))
+PY2
+03:26:45 step 6 EXIT 0 {'DONE': 267, 'REJECTED': 5, 'INVALIDATED': 11, 'HELD': 37, 'CANCELLED': 5}
+03:26:45 step 7 RUN ls plans/hq/lane_wakeup/Production/20261218-0110-resp.md plans/hq/lane_wakeup/Production/20261218-0223-resp.md plans/hq/lane_wakeup/Production/20261218-0446-resp.md plans/hq/lane_wakeup/Production/20261219-0150-resp.md 2>&1; ls -t plans/hq/lane_wakeup/Production/*-resp.md | head -3
+03:26:45 step 7 EXIT 0 ls: cannot access 'plans/hq/lane_wakeup/Production/20261218-0110-resp.md': No such file or directory
+03:26:45 step 8 RUN for u in 06 07 08; do echo unit-$u; cat ~/workspace/your_files/section-zero-pdfs-ravi/unit-$u/STATUS.json 2>/dev/null | head -c 600; echo; ls -t ~/workspace/your_files/section-zero-pdfs-ravi/unit-$u/*.pdf 2>/dev/null | head -2; done
+03:26:45 step 8 EXIT 0 unit-06
+03:26:45 step 9 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr | wc -l; python3 plans/hq/asks.py open --job sz-prod-lane-tldr | tail -5
+03:26:46 step 9 EXIT 0 193
+03:26:59 step 10 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr | grep A-707/A-949/A-1007/A-1154/A-1179
+03:26:59 step 10 EXIT 0 all five asks still open
+03:27:00 DECIDE picked none is caught-up not mint fault: DONE 267 HELD 37 all C173, 0 open production, no review offered
+03:27:00 DECIDE no new ask: lens production clean/caught-up, resp-debt/U8/reallocation already A-949/A-1154/A-1007
+03:27:40 step 11 RUN python3 plans/context/jobcommit.py TLDR-P0325 "Production wakeup 0325 picked none caught up" --files plans/hq/lane_wakeup/Production/20261219-0325.md plans/hq/lane_wakeup/Production/20261219-0325.session.log plans/hq/asks.jsonl --author ravi
+03:27:45 step 11 EXIT 0 jobcommit queued TLDR-P0325

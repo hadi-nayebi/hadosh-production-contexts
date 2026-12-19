@@ -1,0 +1,89 @@
+[
+ {
+  "job_id": "TLDR-0318",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-0318-resp.md",
+   "hq/lane_wakeup/Context/20261219-0318-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 0318",
+  "enqueued_at": 1797668834.73086
+ },
+ {
+  "job_id": "TLDR-0321",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-0321-resp.md",
+   "hq/lane_wakeup/Context/20261219-0321-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 0321",
+  "enqueued_at": 1797668854.7272227
+ },
+ {
+  "job_id": "TLDR-P0325",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261219-0325.md",
+   "hq/lane_wakeup/Production/20261219-0325.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 66,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 0325 picked none caught up",
+  "enqueued_at": 1797668869.853709
+ },
+ {
+  "job_id": "TLDR-0324",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-0324-resp.md",
+   "hq/lane_wakeup/Context/20261219-0324-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 0324",
+  "enqueued_at": 1797668877.3187966
+ },
+ {
+  "job_id": "SWEEP-0328",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261219-0326__testb__0326.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
