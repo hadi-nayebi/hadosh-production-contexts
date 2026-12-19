@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U8S4-ravi-REG47
 type_version: 12
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'REGRESSION round REG47 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-08
   S4 (panels P11,P12,P13,P14,P15; beats B082.4, B082.5, B082.6, B082.7, B082.8) from DONE PDF-SEGMENT-U8-ravi-REG13; REG46 covered unit-08 S3 (DONE both sides), so unit-08 S4 is the next unpaired segment
@@ -145,9 +145,16 @@ critique:
   verdict: clean
   note: 'pass1 checked twice before record (create-criticize-update x2): (1) REG47 input unit-08 S4 panels P11-P15 beats B082.4-B082.8 index4 of 4 prev S3 per DONE PDF-SEGMENT-U8-ravi-REG13 segments d8e9b4bc, prev S3 context REG46 DONE both sides, no prior U8S4 context pair (only ravi-PROD older segmentation), next unpaired after REG46, priority10 held_on empty, objective matches locked B082.5 look back own way B082.6 leaning same way B082.8 share is English, no S3 repeat no U9 invent. (2) recheck: pair input_sha 5cb7f416 identical both, type v12, source pins segments d8e9b4bc transcript f120a07a standards 02ed877b, standards_ids WHOLE T1-T4 V1-V45 per A-1316, deliverable check binds unit-08 S4 index4 prev S3, target context_pack absent, mint_critique audit p0 clean; pass2 owed noema, leave PENDING'
   side: ravi
+- pass: 2
+  by: noema-wake1533
+  at: '2026-12-19T20:38:00+00:00'
+  verdict: clean
+  note: 'pass2 non-minting noema wake1533: pair input_sha 5cb7f416 identical both copies, normalized diff only side/producer naming; unit-08 S4 P11-P15 B082.4-B082.8, type v12, pins segments d8e9b4bc transcript f120a07a standards 02ed877b, producer PDF-SEGMENT-U8-ravi-REG13 DONE at head 6bbe5e82, target context_pack 404 absent, held_on empty priority10, frontmatter placeholders none; flip CLAIMABLE'
+  side: noema
 minted_by: ravi
 history:
 - 2026-12-19T20:13:31+00:00 PLANNED->PENDING minted
+- 2026-12-19T20:38:00+00:00 PENDING->CLAIMABLE inputs ready
 maker_run: ''
 ---
 # PDF-SEG-CONTEXT — Segment context pack
