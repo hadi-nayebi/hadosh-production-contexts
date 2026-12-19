@@ -9279,3 +9279,27 @@
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-19T19:04:39Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T19:07:05Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-19T19:07:12Z"}
+{"ev": "add", "id": "A-1449", "job": "sz-manifesto-hourly", "kind": "WORKER", "resp": "production", "what": "resolve 3-way conflicts core/jobs/jobs.py (6 hunks) + side_review.py (2 hunks) local vs git, land + reset base, releasing 4 conflict-held jobs; then apply wrong-side guard A-1428 rebased", "evidence": "manifesto14 landing: queue 7->18 stuck core 7->10, TLDR-1105g 130 cycles since 11:34, local side_review 08a9c43e/405 lines vs git 0f823191, 42 batches landed around it", "concept": "C201", "ts": "2026-12-19T19:14:37Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T19:16:27Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-19T19:16:33Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T19:16:48Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-19T19:16:51Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-19T19:16:55Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "growth", "ts": "2026-12-19T19:16:56Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "communication", "ts": "2026-12-19T19:17:46Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-19T19:20:01Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "communication", "ts": "2026-12-19T19:20:04Z"}
+{"ev": "seen", "job": "sz-deviation-top10", "ts": "2026-12-19T19:21:14Z"}
+{"ev": "lens", "job": "sz-deviation-top10", "resp": "production", "ts": "2026-12-19T19:21:20Z"}
+{"ev": "add", "id": "A-1450", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "main answer n-3185 by name in post-delivery r-note also citing 13:57 workers + 14:07 two-boards decisions; side-stamp REG19-ravi, name O8 carry_in owner", "evidence": "r-2522..r-2529 sent, none names n-3185; Hadi 13:54/13:55/14:03 shared r-2526/r-2527/r-2529; REG46 both IN_REVIEW REG18 ravi DONE/noema IN_REVIEW REG19 both IN_REVIEW queue18", "concept": "C266", "ts": "2026-12-19T19:29:24Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T19:31:27Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-19T19:31:33Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T19:32:17Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-19T19:32:24Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T19:37:44Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-19T19:37:50Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T19:43:10Z"}
+{"ev": "add", "id": "A-1451", "job": "sz-tldr-5min", "kind": "WORKER", "resp": "truth", "what": "batch_gate: side/cross evidence panel ids must exist in sealed draft.json; REG19-ravi false P7-P10 stamp blocks re-stamp", "evidence": "n-3186; side_review stamp refused 14:37 gate-invalid check cannot see invented panels", "concept": "NEW:evidence-panel-gate", "ts": "2026-12-19T19:44:03Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-19T19:44:34Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-19T19:46:15Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "allocation", "ts": "2026-12-19T19:46:18Z"}

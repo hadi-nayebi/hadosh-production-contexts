@@ -1,0 +1,11 @@
+session_id: 6f0757e5-dae9-44af-9532-0fc74af68572
+14:16:32 step 1 RUN git fetch muse/sz-jobs; asks seen/open/lens
+14:17:30 step 1 EXIT 0 fetched head 5eb8ae68a6; asks seen, oldest A-37 age948, lens growth
+14:18:04 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1414 --side ravi --claim
+14:22:49 step 2 EXIT 4 NONE claimable, resp-debt10, 4 candidates skipped side/own-review
+14:22:49 step 3 RUN grep lifecycle/claimed_by REG19/REG46 both sides
+14:23:32 step 3 EXIT 0 verified ravi REG19+REG46 IN_REVIEW, noema REG19 CLAIMED Production-1416, noema REG46 CLAIMABLE; no TestB-owed review
+14:23:32 DECIDE picked-none legitimate exit4, reuse A-37 not reword
+14:23:32 step 4 RUN write TLDR 20261219-1414.md
+14:23:33 step 4 EXIT 0 TLDR written
+14:24:25 step 5 RUN jobcommit TLDR-B1414 with TLDR+session log+asks.jsonl

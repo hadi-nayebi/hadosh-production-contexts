@@ -1,0 +1,25 @@
+session_id: ctx-worker-20261219-1353-a7f3
+13:54:46 step 1 RUN git fetch muse/sz-jobs (repo)
+13:54:46 step 1 EXIT 128 shallow.lock exists, another git process; not removing, will verify via lane_wake/census
+13:54:46 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+13:54:46 step 2 EXIT 0 asks seen
+13:54:46 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+13:54:49 step 3 EXIT 0 asks open saved
+13:54:49 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+13:54:51 step 4 EXIT 0 lens printed
+13:55:04 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1353 --side ravi --claim
+13:57:48 step 5 EXIT 0 lane_wake claim output saved scratch
+13:58:10 step 6 RUN read instance + sources + history files
+13:59:03 step 6 EXIT 0 instance S3 P7-P10 B080/B080.1/B082.1/B082.2 index3 prevS2; sources hash match pins; history 6 files read heads
+13:59:03 DECIDE cite sha = FETCH_HEAD 69118dec if cat-file resolves all 3 sources, else older REG45 sha
+14:00:08 step 7 RUN write context_pack.md + submit.md for REG46
+14:00:08 step 7 EXIT 0 pack+submit written
+14:00:31 step 8 RUN deliverable check 1 pdf_checks context verbatim
+14:01:45 step 8 EXIT 0 check1
+14:01:45 step 9 RUN deliverable check 2 container_checks note verbatim
+14:01:46 step 9 EXIT 0 check2
+14:02:37 step 10 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-CONTEXT-U8S3-ravi-REG46 --help then seal
+14:03:51 step 11 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-CONTEXT-U8S3-ravi-REG46 --output plans/job_instances/PDF-SEG-CONTEXT-U8S3-ravi-REG46/context_pack.md --by Context-1353
+14:04:46 step 11 EXIT 0 seal
+14:06:41 step 12 RUN write TLDR 20261219-1353.md then jobcommit TLDR-1353
+14:07:07 step 12 EXIT 0 TLDR written, jobcommit next

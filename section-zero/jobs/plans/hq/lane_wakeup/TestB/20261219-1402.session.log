@@ -1,0 +1,11 @@
+session_id: d705c813-22b0-4f06-8b6c-378ffdc69037
+14:03:20 step 1 RUN git fetch muse/sz-jobs; asks seen/open/lens; lane_wake claim TestB-1402
+14:05:44 step 1 EXIT 0 fetched head 9a4e648c8a; asks seen, open 315 oldest A-37 age947, lens production
+14:05:44 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1402 --side ravi --claim
+14:09:28 step 2 EXIT 4 NONE claimable, resp-debt10, 4 candidates skipped side/own-review
+14:09:28 step 3 RUN grep lifecycle/claimed_by REG19/REG46 both sides
+14:10:02 step 3 EXIT 0 verified REG46 ravi SUBMITTED Context-1353, REG19 ravi IN_REVIEW, noema copies CLAIMABLE; no TestB-owed review
+14:10:02 DECIDE picked-none legitimate exit4, reuse A-37 not reword
+14:10:02 step 4 RUN write TLDR 20261219-1402.md
+14:10:02 step 4 EXIT 0 TLDR written
+14:10:02 step 5 RUN jobcommit TLDR-B1402 with TLDR+session log+asks.jsonl

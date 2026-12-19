@@ -1,0 +1,14 @@
+session_id: 799d145f-8912-4da6-89fd-3ce0bae3ab1f
+13:55:43 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15 + previous 1347 TLDR/resp
+13:55:43 step 1 EXIT 0 fetch ok, previous picked none caught up, resp exit none
+13:55:58 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py open --job sz-prod-lane-tldr; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+13:56:18 step 2 EXIT 0 asks seen/open 212 repeated, lens allocation
+13:56:18 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1355 --side ravi --run-kind production --claim
+13:58:08 step 3 EXIT 4 NONE claimable, 3 noema-side skips REG18 REG46 REG19, resp-debt 6 oldest 20261218-0110
+13:58:08 step 4 RUN python census production lifecycle + candidate front matter + git head
+13:59:20 step 4 EXIT 0 production 325 DONE267 HELD37 open0, candidates test/noema CLAIMABLE, head e84b57d5f2
+13:59:20 DECIDE picked none caught up, no MINT ask (coverage complete), capacity to graduation/U9-U14 structure support, no duplicate ask for A-1443/resp-debt
+14:00:00 step 5 RUN write TLDR 20261219-1355.md + jobcommit TLDR-P1355
+14:01:25 step 5 EXIT 0 QUEUED TLDR-P1355 (2 files, depth 2)
+14:01:25 step 6 RUN verify TLDR file present
+14:01:25 step 6 EXIT 0 TLDR present, queued not landed
