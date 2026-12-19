@@ -19,3 +19,4 @@ Format: `- [L×I=score] class · why · source` then the finding text.
 Context 1830 blind cover p1 points to record_file score_source and pinned record.txt carries maker score, blindness leak new A-512 | L×I=6
 - blind gate exits 1 on unreadable registry producer refusing sweep, seal still SUBMITTED (Context 2223 FRESH U9 R28) | L×I=6
 - partner standards divergence 10 verdicts N/A vs PASS/FAIL done 0.568 vs 0.625 | L×I=6 (Context 0508)
+V8 film-entry scope unclear for assembled PDF embedded images L×I=6

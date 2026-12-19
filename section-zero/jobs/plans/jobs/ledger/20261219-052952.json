@@ -1,0 +1,85 @@
+[
+ {
+  "job_id": "TLDR-B0522",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 0522 picked none critique fallback flagged",
+  "enqueued_at": 1797675895.0504084
+ },
+ {
+  "job_id": "TLDR-0520b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-0520-resp.md",
+   "hq/lane_wakeup/Context/20261219-0520-resp.session.log",
+   "job_instances/PDF-FRESH-CHECK-U8-noema-R40.md",
+   "job_types/_later/PDF-FRESH-CHECK.md"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0520 resp experience minor + side stamp",
+  "enqueued_at": 1797676152.355744
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-0243-1219",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/75848.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-19 05:59 EST (62028)",
+  "enqueued_at": 1797676186.2732522
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-0343-1219",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/75895.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-19 05:59 EST (62028)",
+  "enqueued_at": 1797676187.054829
+ },
+ {
+  "job_id": "SWEEP-0529",
+  "author": "ravi",
+  "files": [
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 15,
+  "lines_removed": 15,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

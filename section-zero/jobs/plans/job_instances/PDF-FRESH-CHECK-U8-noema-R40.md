@@ -85,7 +85,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U8-noema-R40
 type_version: 13
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'PDF-FRESH-CHECK round R40 v13, unit-08: independently score blind third-raise PDF plans/context/units/unit-08/unit-08-raise10-ravi-r30.pdf sha256 4f73984b859658050d33b2c160e97fd18ceaeabf9744d8ee92b590d113d3e8e9
   (DONE PDF-RAISE10-U8-ravi-R30, cap 79) against transcript and standards. aspect: whole-unit fresh score of raised sha, distinct R39 pre-raise assemble sha. Same input both sides. accept_output false.'
@@ -185,6 +185,7 @@ history:
 - 2026-12-19T10:21:12+00:00 CLAIMABLE->CLAIMED by Context-0520
 - 2026-12-19T10:26:14+00:00 CLAIMED->RUNNING
 - 2026-12-19T10:26:14+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-FRESH-CHECK-U8-noema-R40/fresh_check_4f73984b859658050d33b2c160e97fd18ceaeabf9744d8ee92b590d113d3e8e9.md
+- 2026-12-19T10:28:46+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 kill_at: '2026-12-19T10:41:12+00:00'
 run_by_other_side: ravi-Context after 30m claim deadline
@@ -192,6 +193,15 @@ paired_makers:
 - Context
 - TestB
 seal_output: plans/job_instances/PDF-FRESH-CHECK-U8-noema-R40/fresh_check_4f73984b859658050d33b2c160e97fd18ceaeabf9744d8ee92b590d113d3e8e9.md
+side_review:
+  by: Context-agent
+  verdict: 'yes'
+  evidence: blind fresh_check 4/4 exit 0, done 0.485 findings routed, sealed SUBMITTED wake 0520
+  at: '2026-12-19T10:28:46+00:00'
+side_reviews:
+- by: Context-agent
+  verdict: 'yes'
+  at: '2026-12-19T10:28:46+00:00'
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards

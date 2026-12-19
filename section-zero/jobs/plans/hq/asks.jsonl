@@ -7921,3 +7921,9 @@
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-19T10:26:09Z"}
 {"ev": "add", "id": "A-1232", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Fix Unit 8 raised PDF 4f73984b panels P1 P3 P5 P7 P8 P12 P15 and V5 typed captions/no balloons, truncated P3/P8 narration (fresh done 0.485)", "evidence": "Context 0520 PDF-FRESH-CHECK-U8-noema-R40 done 0.485 std 8P/10F panels 8P/7F checks 4/4", "concept": "C319", "ts": "2026-12-19T10:26:43Z"}
 {"ev": "add", "id": "A-1233", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint ravi-side TestB-claimable test work: lane_wake exit4 NONE claimable at 0525, candidates only noema-side / claim-deadline-barred / own-side IN_REVIEW", "evidence": "TestB 0525 lane_wake exit4 SKIPPED PDF-LEGIBILITY-U8-noema-R53 side noema, PDF-FRESH-CHECK-U8-noema-R40 claim-deadline barred (lane ran a copy), PDF-SEG-DRAFT-U11S1-ravi-REG11 own-side SUBMITTED label; REVIEW-DEADLINE PDF-SEG-CONTEXT-U11S2-ravi-REG19 check-reviewed RD-TestB-10264182; resp-debt 6 oldest 20261218-1603; fresh head bb94c986cfde; repeats A-37/A-1231", "concept": "C149", "ts": "2026-12-19T10:27:19Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T10:29:12Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T10:29:13Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-19T10:29:13Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-19T10:29:19Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T10:29:20Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-19T10:29:21Z"}
