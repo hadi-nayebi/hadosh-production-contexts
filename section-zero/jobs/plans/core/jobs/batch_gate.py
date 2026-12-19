@@ -256,6 +256,17 @@ Two defect classes, both seen 2026-12-15, both refused before any GitHub call:
    without content supplied refuses unproven. No pair / both unpinned
    passes (production and skill-less types stay legal). Ravi mirrors
    in jobcommit + commit_check.
+42. Right first time (C446/A-483, Hadi 2026-12-17 16:56/14:52/01:30):
+   an instance ENTERING CLAIMABLE (flip or mint) must prove all four:
+   source inputs exist (manifest union tree) and supplied bytes hash to
+   their pins, every deliverable carries a proof check; exactly one
+   owner and one default_lane; critique record >=2 passes (production
+   exempt, critique_ok scope); flaw_checks carries the named check for
+   the condition that deleted the type's last flawed batch
+   (core/jobs/_flaw_conditions.json, explicit none-recorded when none).
+   jobs.mint stamps flaw_checks; jobs.readiness/reactivate refuse the
+   flip locally; this binds hand/batch flips. Same-state legacy edits
+   not re-gated; empty-tree pre-flight binds owner/critique/flaw only.
 Usage:
   batch_gate.py --manifest manifest.json [--tree-file tree.json] [--head <sha>]
   batch_gate.py --selftest
@@ -2026,6 +2037,68 @@ def skill_pin_errs(paths, existing, contents, existing_contents=None):
                         f"unpinned copy can never earn the pair star)")
     return errs
 
+def right_first_time_errs(paths, existing, contents, existing_contents=None):
+    """Rule 42 (C446/A-483): entering CLAIMABLE, right first time.
+
+    Hadi 2026-12-17 16:56 (do it right the first time) + 14:52 (flawed
+    batch deleted whole, condition added as a gate) + 01:30 (criticize
+    twice) was prose: pieces existed (critique rule 28, landed pins
+    rule 21) but nothing bound all four at the flip and the deleted
+    batch's flaw condition lived only in INVALIDATED history. An instance
+    ENTERING CLAIMABLE (flip or mint) with instance_id+type_id (a real
+    mint; shape plants without identity stay with their own rules) must
+    pass right_first_time.errors: (1) every source input exists in
+    manifest union tree and supplied bytes hash to its pin, every
+    deliverable carries a proof check; (2) exactly one owner and one
+    default_lane; (3) critique >=2 passes (production exempt, as
+    critique_ok); (4) flaw_checks carries the named check for the
+    condition that deleted the type's last flawed batch
+    (core/jobs/_flaw_conditions.json; explicit none-recorded when none).
+    jobs.mint stamps flaw_checks, jobs.readiness/reactivate refuse the
+    flip locally; this binds hand/batch flips that bypass jobs.py.
+    Pre-flight shape (empty tree, queueR373): input existence is
+    unprovable there and binds at push time with the real tree; owner,
+    critique and flaw checks still bind."""
+    errs = []
+    mod = _load_sibling("right_first_time")
+    pathset = {p for p in paths if isinstance(p, str)}
+    registry = None
+    for q in pathset:
+        if q.endswith("core/jobs/_flaw_conditions.json") \
+                and (contents or {}).get(q) is not None and mod is not None:
+            registry = mod.load_registry(contents[q])
+    preflight = existing is not None and not existing
+    for p in paths:
+        if not isinstance(p, str) or not INSTANCE_RX.search(p):
+            continue
+        fm, entering = _entering(p, existing, contents,
+                                 existing_contents, ("CLAIMABLE",))
+        if not entering or not fm.get("instance_id") or not fm.get("type_id"):
+            continue
+        if mod is None:
+            errs.append(f"right-first-time unproven (rule 42): {p} "
+                        f"right_first_time module unloadable")
+            continue
+        prefix = p.split("plans/job_instances/")[0]
+        def _full(src):
+            if src.startswith("section-zero/"):
+                return src
+            return prefix + src if src.startswith("plans/") \
+                else prefix + "plans/" + src
+        pool = pathset | set(existing or ())
+        in_contents = {}
+        for s in fm.get("source") or []:
+            if isinstance(s, dict) and s.get("path"):
+                ride = (contents or {}).get(_full(str(s["path"])))
+                if ride is not None:
+                    in_contents[str(s["path"])] = ride
+        for e in mod.errors(
+                fm,
+                lambda src: True if preflight else _full(src) in pool,
+                in_contents, registry):
+            errs.append(e + f" (rule 42): {p}")
+    return errs
+
 def validate(paths, existing=None, contents=None, existing_contents=None, now=None, existing_shas=None, head=None):
     errs = []
     for p in paths:
@@ -2177,6 +2250,7 @@ def validate(paths, existing=None, contents=None, existing_contents=None, now=No
     errs += note_claim_errs(paths, existing, contents, existing_contents)
     errs += target_existence_errs(paths, existing, contents, existing_contents)
     errs += skill_pin_errs(paths, existing, contents, existing_contents)
+    errs += right_first_time_errs(paths, existing, contents, existing_contents)
     # split seal: new instance output/submit note must carry its instance
     pathset = {p for p in paths if isinstance(p, str)}
     for p in pathset:
@@ -3019,6 +3093,50 @@ def selftest():
     assert any("unproven" in e and "rule 41" in e for e in skill_pin_errs(
         [_sp_n], {_sp_r}, {_sp_n: _sp_inst(f"skill_sha: {_sp_pin}\n")},
         {})); ok += 1  # pinned, pair content unsupplied: equality unproven
+
+    # Rule 42 right-first-time plants (C446/A-483): clean CLAIMABLE mint
+    # passes; missing input / two owners / one critique pass / missing
+    # flaw-condition each refuse. Registry rides the manifest.
+    _rft_p = ("section-zero/jobs/plans/job_instances/"
+              "PDF-SEG-DRAFT-U99-ravi-R1.md")
+    _rft_reg = "section-zero/jobs/plans/core/jobs/_flaw_conditions.json"
+    _rft_reg_text = json.dumps({"types": {"PDF-SEG-DRAFT": [
+        {"name": "segments-sha-matches-panel-list",
+         "condition": "segments_sha of another unit",
+         "check": "segments_sha == blob(panel_list)"}]}})
+    _rft_src = "section-zero/jobs/plans/context/in.md"
+    _rft_pin = _pin_blob("input bytes\n")
+    def _rft_inst(owner="lane", crit=2, flaw=True, src="plans/context/in.md"):
+        passes = "".join(
+            f"- pass: {i}\n  by: {'ravi-mint' if i == 1 else 'ravi-critic9'}\n"
+            f"  verdict: clean\n  note: p{i}\n  side: ravi\n"
+            for i in range(1, crit + 1))
+        return ("---\ninstance_id: PDF-SEG-DRAFT-U99-ravi-R1\n"
+                "type_id: PDF-SEG-DRAFT\nlifecycle: CLAIMABLE\n"
+                "run_kind: test\nminted_by: ravi\n"
+                f"owner: {owner}\ndefault_lane: builder\n"
+                f"source:\n- path: {src}\n  sha: {_rft_pin}\n"
+                "deliverables:\n- kind: draft\n  path: plans/x.json\n"
+                "  check: test -f plans/x.json\n"
+                + ("flaw_checks:\n- name: segments-sha-matches-panel-list\n"
+                   "  check: segments_sha == blob(panel_list)\n" if flaw else "")
+                + "critique:\n" + passes + "---\n")
+    def _rft_val(inst):
+        return validate([_rft_p, _rft_reg], {_rft_src},
+                        {_rft_p: inst, _rft_reg: _rft_reg_text,
+                         _rft_src: "input bytes\n"})
+    assert not any("rule 42" in e for e in _rft_val(_rft_inst())); ok += 1  # clean passes
+    assert any("does not exist" in e and "rule 42" in e for e in
+               _rft_val(_rft_inst(src="plans/context/gone.md"))); ok += 1  # missing input refused
+    assert any("exactly one" in e and "rule 42" in e for e in
+               _rft_val(_rft_inst(owner="[ravi, noema]"))); ok += 1  # two owners refused
+    assert any("critique" in e and "rule 42" in e for e in
+               _rft_val(_rft_inst(crit=1))); ok += 1  # one critique pass refused
+    assert any("flaw_checks" in e and "rule 42" in e for e in
+               _rft_val(_rft_inst(flaw=False))); ok += 1  # missing flaw-condition refused
+    assert right_first_time_errs(
+        [_rft_p], {_rft_p}, {_rft_p: _rft_inst(flaw=False)},
+        {_rft_p: _rft_inst(flaw=False)}) == []; ok += 1  # same-state legacy not re-gated
 
     print(f"batch_gate selftest {ok}/{ok} PASS"); return 0
 

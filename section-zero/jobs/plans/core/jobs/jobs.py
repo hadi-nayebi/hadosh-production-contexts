@@ -1933,6 +1933,15 @@ def mint(tid, fill):
             fm[_k] = _v
     fm["type_version"] = tfm.get("version", 1)
     fm["input_sha"] = input_sha_of(fm)  # C143: round input identity, checked at next round mint
+    # C446/A-483 right-first-time (Hadi 2026-12-17 16:56 + 14:52): stamp the
+    # flaw condition that deleted this type's last flawed batch as named
+    # flaw_checks (explicit none-recorded when none); readiness/reactivate
+    # and batch_gate rule 42 refuse CLAIMABLE while right_first_time.errors
+    # is non-empty (inputs exist+pin-pass, one owner/lane, critique >=2,
+    # flaw check carried).
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import right_first_time as _rft
+    _rft.stamp(fm)
     # TLDR-2016b (Noema pass2 FLAGGED x4 pairs, D19): skill pin landed only
     # at claim, so a PENDING pair carried no equal non-empty skill_sha and
     # pass 2 refused it; delete+remint reproduced the flaw (clone_mint
@@ -2348,6 +2357,16 @@ def readiness(root="."):
             # MINTCRIT gate (Hadi 01:30): inputs ready but <2 critique passes -> stays PENDING/HELD;
             # lane_wake offers it as a CRITIQUE job to an idle non-minting lane (Hadi 01:31).
             continue
+        if "flaw_checks" not in fm:
+            # Pre-gate mint: stamp deterministically from the registry, as
+            # mint now does; the check below still binds every condition.
+            sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+            import right_first_time as _rft
+            _rft.stamp(fm)
+        if right_first_time_errs(fm, root):
+            # C446/A-483: inputs/one-owner/critique/flaw-check not all proven
+            # -> stays PENDING/HELD, never CLAIMABLE garbage to fix later.
+            continue
         fm["held_on"] = ""; move(fm, "CLAIMABLE", "inputs ready", via_readiness=True); write(p, fm, body); out.append(fm["instance_id"])
     return out
 
@@ -2362,6 +2381,34 @@ def critique_gate_ok(fm):
         # failed (LEGIBILITY-U3 duplicate pass 2 read ok by count alone).
         return str(fm.get("run_kind") or "").strip() != "test"
     return mint_critique.critique_ok(fm)
+
+def right_first_time_errs(fm, root="."):
+    """C446/A-483 gate errors for the CLAIMABLE flip ([] = may flip).
+
+    Local-tree adapter for right_first_time.errors: source paths resolve
+    under root (polish root, as readiness) or as-is; input bytes are read
+    so a pinned input must hash to its pin."""
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import right_first_time
+    except Exception:
+        return [f"right-first-time: {fm.get('instance_id')} gate module "
+                f"unavailable (fail closed)"]
+    contents = {}
+    for s in fm.get("source") or []:
+        if isinstance(s, dict) and s.get("path"):
+            for base in (root, "."):
+                fp = os.path.join(base, s["path"])
+                if os.path.isfile(fp):
+                    try:
+                        contents[s["path"]] = open(fp, "rb").read()
+                    except OSError:
+                        pass
+                    break
+    return right_first_time.errors(
+        fm,
+        lambda p: os.path.exists(os.path.join(root, p)) or os.path.exists(p),
+        contents)
 
 def critique(iid, n, by, note, verdict="clean", fixes=None, side=""):
     """Append critique pass n to a round (jobs.py critique). Refusals come from mint_critique.may_record."""
@@ -3512,8 +3559,19 @@ def reactivate(iid, change):
             # queueR229: source pins are git blob sha1 (40 hex) tree-wide;
             # a sha256 re-pin can never match the tree blob it names.
             s["sha"] = _hl.sha1(b"blob %d\0" % len(_data) + _data).hexdigest()
+    if "flaw_checks" not in fm:  # pre-gate mint: stamp as mint now does
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import right_first_time as _rft_mod
+        _rft_mod.stamp(fm)
+    _rft = [] if (miss or srcs) else right_first_time_errs(fm)
     if miss or srcs:
         move(fm, "HELD", "waiting " + ",".join(miss + srcs), held_on=",".join(miss + srcs))
+    elif _rft:
+        # C446/A-483: a reactivated job re-enters CLAIMABLE only right
+        # first time (inputs pin-pass, one owner/lane, critique >=2,
+        # flaw check carried); otherwise HELD on the named fault.
+        move(fm, "HELD", "right-first-time: " + "; ".join(_rft),
+             held_on="right-first-time")
     else:
         fm["held_on"] = ""
     write(p, fm, body)
