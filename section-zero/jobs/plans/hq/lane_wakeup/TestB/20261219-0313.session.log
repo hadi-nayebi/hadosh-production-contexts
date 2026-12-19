@@ -1,0 +1,12 @@
+session_id: testb-0313-6a988a72
+03:13:41 step 1 RUN git fetch + asks seen/open/lens
+03:13:49 step 1 EXIT 0 fetch 61cef8aacb asks open 196 lines lens allocation
+03:13:49 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0313 --side ravi --claim
+03:14:36 step 2 EXIT 3 NONE claimable resp-debt 6 oldest 20261218-1603
+03:14:36 step 3 RUN demand_stat / queue counts fresh git
+03:15:23 step 3 EXIT 0 demand 226/100 ravi 0 ready noema 0 ready stars 55 graduated 9/101 fresh 61cef8aacb
+03:15:23 DECIDE picked none is mint fault repeats A-37/A-1173, allocation lens: no ready work allocated to TestB
+03:15:23 step 4 RUN asks.py add MINT picked-none
+03:15:41 step 4 EXIT 0 ask A-1175
+03:15:41 step 5 RUN write TLDR + jobcommit TLDR-B0313
+03:15:41 step 5 EXIT 0 TLDR written

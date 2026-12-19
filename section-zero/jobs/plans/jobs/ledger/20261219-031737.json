@@ -1,0 +1,53 @@
+[
+ {
+  "job_id": "TLDR-0314",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-0314.md",
+   "hq/lane_wakeup/Context/20261219-0314.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 41,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0314 picked none",
+  "enqueued_at": 1797668144.4105697
+ },
+ {
+  "job_id": "TLDR-B0313",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0313.md",
+   "hq/lane_wakeup/TestB/20261219-0313.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0313 picked none exit3 mint fault A-1175",
+  "enqueued_at": 1797668156.4388123
+ },
+ {
+  "job_id": "SWEEP-0317",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261219-0314__context__0314.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
