@@ -1,0 +1,8 @@
+session_id: prod-20261219-1228-w1
+12:28:37 step 1 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+12:28:37 step 1 EXIT 0 205 open, lens allocation
+12:28:40 step 2 RUN lane_wake.py --lane Production --worker Production-1228 --side ravi --run-kind production --claim
+12:28:44 step 2 EXIT 4 NONE claimable, skipped noema REG40+REG41 side mismatch, resp-debt 5
+12:30:00 step 3 RUN verify REG40/REG41 lifecycle + production census
+12:30:00 step 3 EXIT 0 ravi REG40 IN_REVIEW, ravi REG41 DONE (new since 1224)
+DECIDE picked none, production caught up, no review/xrev/pass2 owed ravi-side
