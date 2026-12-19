@@ -118,7 +118,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U13S4-noema-REG17
 type_version: 20
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'REGRESSION round REG17 (graduated PDF-SEG-DRAFT re-tested at current type version v20; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-13
   S4 panels P9,P10 (beats B103.8,B103.9, no consolidations) from DONE PDF-SEG-CONTEXT-U13S4-ravi-PROD and DONE PDF-SEGMENT-U13-ravi-PROD; no SEG-DRAFT test or regression round has ever run on unit-13 S4
@@ -205,11 +205,26 @@ critique:
   by: sprint0746mint
   at: '2026-12-19T12:52:23+00:00'
   verdict: clean
-  note: 'pass1 sprint0746mint, 2 iterations: it1 dry-run clone from REG16 pair caught stale scope.segment/segment/objective/input_space S7 - fixed via explicit --set before apply, never minted flawed. it2 candidate U13S4 first-ever SEG-DRAFT regression (earlier U13 S5 REG4 S8 REG10 S6 REG15 S7 REG16; duplicate check type+unit+input+aspect: no U13S4 REG existed), panels P9,P10 beats B103.8,B103.9 no consolidations vs segments.json S4, deps PDF-SEG-CONTEXT-U13S4-ravi-PROD + PDF-SEGMENT-U13-ravi-PROD both DONE, mint_critique audit p0 clean both copies, all 4 source pins hash-match (context e29a12f8, segments 5f9da1b0, transcript 488d3f02, standards 02ed877b), input_sha 3405b55d skill_sha ebec009f identical both, scope unit-13/S4, held_on empty pri3, pair identical except side/id/lead_inbox; PDF-APPLY/STAMP80/FINAL100 zero DONE stamp input so ready regression takes slot; pass2 owed non-minting noema, left PENDING, never self-pass'
+  note: 'pass1 sprint0746mint, 2 iterations: it1 dry-run clone from REG16 pair caught stale scope.segment/segment/objective/input_space S7 - fixed via explicit --set before apply, never minted flawed. it2
+    candidate U13S4 first-ever SEG-DRAFT regression (earlier U13 S5 REG4 S8 REG10 S6 REG15 S7 REG16; duplicate check type+unit+input+aspect: no U13S4 REG existed), panels P9,P10 beats B103.8,B103.9 no consolidations
+    vs segments.json S4, deps PDF-SEG-CONTEXT-U13S4-ravi-PROD + PDF-SEGMENT-U13-ravi-PROD both DONE, mint_critique audit p0 clean both copies, all 4 source pins hash-match (context e29a12f8, segments 5f9da1b0,
+    transcript 488d3f02, standards 02ed877b), input_sha 3405b55d skill_sha ebec009f identical both, scope unit-13/S4, held_on empty pri3, pair identical except side/id/lead_inbox; PDF-APPLY/STAMP80/FINAL100
+    zero DONE stamp input so ready regression takes slot; pass2 owed non-minting noema, left PENDING, never self-pass'
+  side: ravi
+- pass: 2
+  by: TestB
+  at: '2026-12-19T12:53:38+00:00'
+  verdict: clean
+  note: 'pass2 TestB-0752 independent: mint_critique audit PENDING p1 clean exit0; read objective/sources/depends_on/held_on empty pri3; 4 source pins hash-match (context e29a12f8 segments 5f9da1b0 transcript
+    488d3f02 standards 02ed877b); deps PDF-SEG-CONTEXT-U13S4-ravi-PROD + PDF-SEGMENT-U13-ravi-PROD DONE; segments S4 panels exactly P9,P10 beats B103.8,B103.9, context header unit-13/S4; distinct aspect
+    first-ever U13S4 SEG-DRAFT regression v20, teaches ghost-pages/pull vs hold panel distinction; can run as minted. Note objective says pass2 owed by non-minting Noema while minted_by=noema and picker
+    offered ravi pass2 - wording routed in TLDR finding, engine accepted/refused decides.'
   side: ravi
 minted_by: noema
 history:
 - 2026-12-19T12:51:41+00:00 PLANNED->PENDING minted
+- 2026-12-19T12:53:42+00:00 PENDING->CLAIMABLE inputs ready
+kill_at: ''
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects

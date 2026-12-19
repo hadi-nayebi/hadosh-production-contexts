@@ -8330,3 +8330,9 @@
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-19T12:50:52Z"}
 {"ev": "add", "id": "A-1295", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint ravi-side TestB-claimable test work ahead: 0749 wake filled only by cross-review, 0 ravi CLAIMABLE builds, 1 CLAIMABLE is noema REG15-R skipped side", "evidence": "TestB 0749 lane_wake REVIEW PDF-SEG-IMAGE-U13S7-noema-REG13, SKIPPED PDF-PANEL-IMAGE-U6S2P3-noema-REG15-R side noema, scan CLAIMABLE1 IN_REVIEW1, fresh head 0eb9dfa100, repeats A-37", "concept": "C149", "ts": "2026-12-19T12:51:28Z"}
 {"ev": "add", "id": "A-1296", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "truth", "what": "Pin PDF-SEG-IMAGE overlay placement record: noema REG13 pages.json registers balloons by panel_id/text+submit sha but no placement, partner ravi REG13 records placement per balloon, arrangement axis unverifiable from pages alone", "evidence": "TestB 0749 cross-review PDF-SEG-IMAGE-U13S7-noema-REG13 checks 4/4, pages balloons no overlay field vs partner PDF-SEG-IMAGE-U13S7-ravi-REG13 DONE overlay placement each balloon, same plates/input", "concept": "C315", "ts": "2026-12-19T12:51:28Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T12:53:01Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-19T12:53:01Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T12:53:26Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T12:53:33Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-19T12:53:33Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-19T12:53:44Z"}
