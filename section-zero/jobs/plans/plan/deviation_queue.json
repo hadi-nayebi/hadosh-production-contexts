@@ -1,6 +1,6 @@
 {
- "t": "2026-12-19T09:41-05:00",
- "source": "round34 re-rank; round33 DONE 0/10, Noema round-4 keep-order confirms 10/10, deviation 314/466 landed flat (local C208 regression pending 315)",
+ "t": "2026-12-19T12:00-05:00",
+ "source": "round35 re-rank; round34 DONE 0/10, Noema round-4 keep-order confirms 10/10, deviation 316/466 up 2 (C208+C121 regressions, 0 closures)",
  "hadi_gated_excluded": [
   "C223",
   "C018"

@@ -1,0 +1,43 @@
+[
+ {
+  "job_id": "TLDR-1156",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-1155-resp.md",
+   "hq/lane_wakeup/TestB/20261219-1155-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB response 1155 blocked",
+  "enqueued_at": 1797699602.5592654
+ },
+ {
+  "job_id": "DEV-1200",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2504.lock",
+   "hq/inbox_ravi/r-2504.md",
+   "plan/DESIGN_LOG.md",
+   "plan/DEVIATION_TOP10.md",
+   "plan/DEVIATION_TOP10_ravi.md",
+   "plan/GLOSSARY.md",
+   "plan/deviation_queue.json"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 15,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Deviation round 35: round34 DONE 0/10, deviation 316/466 up 2 (C208+C121), 10 agreed keep-order, D105, r-2504",
+  "enqueued_at": 1797699638.6624641
+ }
+]

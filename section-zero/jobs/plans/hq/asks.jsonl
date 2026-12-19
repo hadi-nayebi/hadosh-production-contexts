@@ -8979,3 +8979,8 @@
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-19T16:57:48Z"}
 {"ev": "seen", "job": "sz-deviation-top10", "ts": "2026-12-19T16:58:24Z"}
 {"ev": "lens", "job": "sz-deviation-top10", "resp": "truth", "ts": "2026-12-19T16:58:24Z"}
+{"ev": "seen", "job": "sz-manifesto-hourly", "ts": "2026-12-19T16:59:33Z"}
+{"ev": "lens", "job": "sz-manifesto-hourly", "resp": "communication", "ts": "2026-12-19T16:59:33Z"}
+{"ev": "add", "id": "A-1408", "job": "sz-tldr-5min", "kind": "WORKER", "resp": "truth", "what": "Merge TLDR-1105g conflict-hold jobs.py+side_review.py: take remote stricter hex-only sample5 conjunction, graft local GAPS-1136b write gate + chain_makers reorder + T-IMG evidence, selftests, land, base reset", "evidence": "sprint1152 stream7: held since 11:34, 4+2 conflict hunks, both sides implemented n-3161 in same hunks", "concept": "C110", "ts": "2026-12-19T16:59:50Z"}
+{"ev": "add", "id": "A-1409", "job": "sz-tldr-5min", "kind": "NOEMA", "resp": "truth", "what": "Rule on REG19 DONE now failing whole-group claim check (checker drift after stamp) and Ravi cross-reviews of Noema instances on Ravi-produced inputs: pinned-version exemption or contest", "evidence": "sprint1152 review worker: PDF-SEG-CONTEXT-U11S2-noema-REG19 run-checks exit1 apply-groups-whole missing, content sampled correct", "concept": "C278", "ts": "2026-12-19T16:59:50Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T17:00:51Z"}
