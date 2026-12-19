@@ -1,0 +1,14 @@
+session_id: ctx-worker-20261219-0611-119f0360
+06:11:30 step 1 RUN git -C ~/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+06:11:31 step 1 EXIT 0 fetch muse/sz-jobs
+06:11:31 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+06:11:32 step 2 EXIT 0 seen 
+06:11:32 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+06:11:32 step 3 EXIT 0 open asks 151 lines
+06:11:32 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+06:11:32 step 4 EXIT 0 communication
+06:11:35 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0611 --side ravi --claim
+06:11:42 step 5 EXIT 4 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none SKIPPED PDF-SEG-DRAFT-U11S1-ravi-REG13: own-side SUBMITTED: its single review must be the other side's cross-review (a lane stamp would close it to DONE with no star) SKIPPED PDF-SEG-CONTEXT-U12S5-ravi-REG23: own-side SUBMITTED: its single review must be the other side's cross-review (a lane stamp would close it to DONE with no star) SKIPPED PDF-SEG-CONTEXT-U12S5-noema-REG23: awaiting own-side side_review yes (A-732): cross-review stamp would refuse DONE without it; own side stamps fi
+06:11:48 DECIDE picked none exit4; no eligible review/xrev/pass2 here (3 ravi SUBMITTED await noema cross-review, 1 noema REG23 awaits own-side stamp); reprint A-1217, no duplicate ask
+06:11:52 step 6 RUN python3 plans/context/jobcommit.py TLDR-0611 Context 0611 picked none exit4 --files plans/hq/lane_wakeup/Context/20261219-0611.md plans/hq/lane_wakeup/Context/20261219-0611.session.log plans/hq/asks.jsonl --author ravi
+06:11:52 step 6 EXIT 0 2026-12-19 06:11:52 QUEUED TLDR-0611 catalog/done (rowless): Context 0611 picked none exit4 (3 files, depth 2) 

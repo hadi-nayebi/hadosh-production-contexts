@@ -1,0 +1,12 @@
+session_id: prod-worker-20261219-0611-a1
+06:11:15 step 1 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+06:11:15 step 1 EXIT 0 195 open asks, lens truth
+06:11:20 step 2 RUN git fetch --depth 1500 origin muse/sz-jobs (repo)
+06:11:20 step 2 EXIT 128 shallow.lock held by concurrent process [L:check]
+06:11:25 step 3 RUN lane_wake.py --lane Production --worker Production-0611 --side ravi --run-kind production --claim
+06:11:25 step 3 EXIT 3 NONE claimable, resp-debt 4 oldest 20261218-0110
+06:11:40 step 4 RUN production census + IN_REVIEW scan
+06:11:40 step 4 EXIT 0 DONE267 HELD37 INVALIDATED11 REJECTED5 CANCELLED5 total325; IN_REVIEW ravi REG22/REG13/REG23 only, noema REG22/REG13 DONE, noema REG23 SUBMITTED
+06:11:46 step 5 RUN git fetch retry after lock cleared
+06:11:46 step 5 EXIT 0 FETCH_HEAD c18072a9af
+DECIDE picked none caught up, no MINT ask; xrev owed by ravi now 0

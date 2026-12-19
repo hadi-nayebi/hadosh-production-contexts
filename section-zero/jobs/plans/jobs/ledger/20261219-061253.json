@@ -1,0 +1,78 @@
+[
+ {
+  "job_id": "TLDR-B0610",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261219-0610.md",
+   "hq/lane_wakeup/TestB/20261219-0610.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 53,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB-0610-picked-none-exit4",
+  "enqueued_at": 1797678708.341793
+ },
+ {
+  "job_id": "TLDR-0611",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261219-0611-resp.md",
+   "hq/lane_wakeup/Context/20261219-0611-resp.session.log",
+   "hq/lane_wakeup/Context/20261219-0611.md",
+   "hq/lane_wakeup/Context/20261219-0611.session.log",
+   "hq/lane_wakeup/TestB/20261219-0610-resp.md",
+   "hq/lane_wakeup/TestB/20261219-0610-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 76,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context 0611 picked none exit4",
+   "catalog/done: TestB response 0610 accept"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 0611",
+  "enqueued_at": 1797678712.7610493
+ },
+ {
+  "job_id": "TLDR-P0611",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0611.md",
+   "hq/lane_wakeup/Production/20261219-0611.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 34,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0611 picked none caught up",
+  "enqueued_at": 1797678718.8276517
+ },
+ {
+  "job_id": "TLDR-0611a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-2457.lock",
+   "hq/inbox_ravi/r-2457.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 14,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint0611 noema note r-2457 + hourly rates",
+  "enqueued_at": 1797678723.437597
+ }
+]
