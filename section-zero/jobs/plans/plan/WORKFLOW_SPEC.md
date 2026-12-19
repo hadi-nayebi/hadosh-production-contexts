@@ -554,3 +554,9 @@ Loop: MINT → PICK → RUN → TLDR → REVIEW (side-chat) → CROSS (leads) �
   - Hadi: "both working on the same missing PDFs using the approved one as resources... whichever I like I will pick" 17:06 (r-2303/r-2305); "the dashboards are about this competition" 17:06 (r-2306); "Whoever wins the more number of approvals from me for the remaining PDFs it's going to become the supervisor" 17:06 (r-2307)
   - where: section-zero-pdfs-ravi/ + plans/hq/competition/noema.json + shared/direct_noema/; sz-dashboard-30min competition scoreboard; verdicts.jsonl
   - prove: `both sides U6-U14 PDFs landed and scored, Hadi verdict per unit recorded, approvals-per-side scoreboard every dashboard run, supervisor follows approval count`
+
+## FLAT SCHEMATIC CAP (2026-12-18 17:46)
+- **R-119** Flat icon/schematic panels cap a unit PDF below 50 however clean the layout; rich illustrated panels in approved U1-U5 manner required; pre-calibration flat-panel scores invalid, withdrawn, illustrated rebuild + non-maker rescore owed
+  - Hadi: U6 v3 verdict "rejected 2026-12-18 17:46 EST still garbage, flat schematic cap <50" (plans/hq/competition/noema.json, fresh git c7aaf174df)
+  - where: competition PDFs both sides; cold scorer calibration; dashboard scoreboard calibrated scores only
+  - prove: `scorer refuses/caps flat-schematic panels <50 with planted test; both sides U6-U14 illustrated, non-maker rescored, no pre-calibration score shown`

@@ -1,0 +1,53 @@
+[
+ {
+  "job_id": "TLDR-1843",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-1842-resp.md",
+   "hq/lane_wakeup/TestB/20261218-1842-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1842 accept",
+  "enqueued_at": 1797637951.3947444
+ },
+ {
+  "job_id": "RD-TestB-23574717",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "review deadline reassign 2 (REVFALLBACK-0034)",
+  "enqueued_at": 1797638278.9937136
+ },
+ {
+  "job_id": "SWEEP-1902",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-1841-resp.md",
+   "hq/team_ravi/production-20261218-1853__production__1853.md",
+   "plan/WORKFLOW_SPEC.md"
+  ],
+  "deletes": [],
+  "lines_added": 38,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

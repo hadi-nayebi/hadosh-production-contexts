@@ -127,7 +127,7 @@ drafted_by: 'Ravi v13 baked-lettering gate (deviation C416: pdf_panel_checks let
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U6S1P1-ravi-REG13
 type_version: 13
-lifecycle: IN_REVIEW
+lifecycle: REJECTED
 held_on: ''
 objective: 'REGRESSION/quality round REG13 (graduated PDF-PANEL-IMAGE re-tested at current type v13, first v13 round; run_kind test, no star, accept_output false). Input: unit-06 S1 P1 brief + prompt from
   DONE PDF-SEG-DRAFT-U6S1-ravi-PROD (beat B057), identical both sides. Why now: PDF-FRESH-CHECK-U6 R49 pair DONE on raised PDF sha 10ad5e30f6e6 (done 0.462 ravi / 0.452 noema-R) fails P1 on both sides with
@@ -256,6 +256,11 @@ history:
 - 2026-12-18T23:27:21+00:00 CLAIMED->RUNNING
 - 2026-12-18T23:27:21+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13/P1.png
 - 2026-12-18T23:29:15+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
+- '2026-12-18T23:57:47+00:00 IN_REVIEW->IN_REVIEW review reassigned noema-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-18T23:27:21+00:00, age 30m, no cross-review stamp
+  (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+- '2026-12-19T00:02:58+00:00 IN_REVIEW->REJECTED cross-review sprint1837: P1-plate.png and P1.png are 0 bytes locally (empty blob e69de29 in git per n-3010); reran asset_checks dims exit 3 REFUSED unreadable
+  size, provenance plate_sha e2d85f3b cannot match empty file; maker_run empty, claimed_by Context-1809 vs submit maker Execute-1816, side_review yes evidence claims plate 1920x1080 checks 5/5 which is
+  false on current bytes. Reject; redo must re-land real plate+image with maker_run stamped at seal.'
 held_since: ''
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 kill_at: '2026-12-18T23:34:07+00:00'
@@ -269,6 +274,20 @@ side_reviews:
 - by: Context-agent
   verdict: 'yes'
   at: '2026-12-18T23:29:15+00:00'
+reassigned_from: noema-cross-review
+reassigned_to: fallback-lane
+reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-18T23:27:21+00:00, age 30m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+reassigned_at: '2026-12-18T23:57:47+00:00'
+reviewed_at: '2026-12-19T00:02:58+00:00'
+reviewed_by_fallback: sprint1837 after ?m deadline
+review_wait_minutes: 35.6
+review:
+  by: ravi-sprint1837-xrev
+  verdict: 'no'
+  evidence: 'cross-review sprint1837: P1-plate.png and P1.png are 0 bytes locally (empty blob e69de29 in git per n-3010); reran asset_checks dims exit 3 REFUSED unreadable size, provenance plate_sha e2d85f3b
+    cannot match empty file; maker_run empty, claimed_by Context-1809 vs submit maker Execute-1816, side_review yes evidence claims plate 1920x1080 checks 5/5 which is false on current bytes. Reject; redo
+    must re-land real plate+image with maker_run stamped at seal.'
+  at: '2026-12-19T00:02:58+00:00'
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept
