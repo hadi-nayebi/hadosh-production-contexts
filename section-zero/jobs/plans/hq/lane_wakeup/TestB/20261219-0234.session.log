@@ -1,0 +1,24 @@
+session_id: TestB-0234-df853d75
+02:35:24 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+02:35:28 step 1 EXIT 0 fresh head above
+02:35:33 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+02:35:34 step 2 EXIT 0 seen
+02:35:34 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr | head -3; ... | wc -l
+02:35:34 step 3 EXIT 0 open list saved scratch
+02:35:34 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+02:35:34 step 4 EXIT 0 lens above
+02:35:40 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0234 --side ravi --claim
+02:35:47 step 5 EXIT 3 lane_wake output saved scratch
+02:35:53 step 6 RUN grep -h '^lifecycle:' plans/job_instances/*.md | sort | uniq -c | sort -rn; ls plans/job_instances/*.md | wc -l
+02:35:53 step 6 EXIT 0 census above
+02:35:53 step 7 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+02:35:55 step 7 EXIT 0 fresh head above
+02:36:01 step 8 RUN ls plans/core/jobs/demand_stat.py && timeout 60 python3 plans/core/jobs/demand_stat.py 2>&1 | head -40
+02:36:07 step 8 EXIT 0 demand_stat head above
+02:36:14 DECIDE picked-none shape follows 0231; open asks summarized count/oldest, full list in ledger; lens growth checked via demand_stat
+02:36:14 step 9 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind MINT --resp production --concept C149 --what 'Mint claimable ravi test work for TestB or fix mint-on-empty silence: lane_wake exit3 NONE claimable at 0234, 0 ready both sides, 40 HELD' --evidence 'TestB 0234 lane_wake exit3 NONE claimable, fresh head de4a9a98f8, resp-debt 6 oldest 20261218-1603; repeats A-1155/A-37'
+02:36:14 step 9 EXIT 0 ask id above
+02:36:35 step 10 RUN python3 shape check on 20261219-0234.md (bound lines once, picked-none stamps, queued TLDR-B0234)
+02:36:35 step 10 EXIT 0 TLDR shape OK
+02:36:40 step 11 RUN python3 plans/context/jobcommit.py TLDR-B0234 'TestB 0234 picked none lane_wake exit3' --files plans/hq/lane_wakeup/TestB/20261219-0234.md plans/hq/lane_wakeup/TestB/20261219-0234.session.log plans/hq/asks.jsonl --author ravi
+02:36:41 step 11 EXIT 0 jobcommit above

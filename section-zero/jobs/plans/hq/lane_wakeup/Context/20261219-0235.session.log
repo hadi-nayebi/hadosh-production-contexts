@@ -1,0 +1,14 @@
+session_id: ctx-worker-20261219-0235-ec887749
+02:35:49 step 1 RUN cat previous 0232 TLDR+resp; head OPS-LANE-WAKEUP.md
+02:35:49 step 1 EXIT 0 previous pair present, type v15 read
+02:35:49 step 2 RUN git fetch repo muse/sz-jobs; asks seen/open/lens
+02:35:54 step 2 EXIT 0 fetch ok, asks seen/open, lens truth
+02:35:59 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0235 --side ravi --claim
+02:36:11 step 3 EXIT 3 lane_wake NONE claimable, killed/running/blocked none
+02:36:11 step 4 RUN census lifecycle in plans/job_instances; check owed SUBMITTED/IN_REVIEW/CLAIMABLE
+02:36:23 step 4 EXIT 0 census DONE792 INVALIDATED243 HELD40 REJECTED34 CANCELLED27 KILLED21 zero CLAIMABLE/SUBMITTED/IN_REVIEW/BLOCKED
+02:36:23 DECIDE picked none exit 3, census unchanged from 0232, no owed reviews; reuse A-1069/A-1105, no duplicate ask
+02:36:31 step 5 RUN write TLDR 20261219-0235.md + bound-line check
+02:36:38 step 5 EXIT 0 TLDR written, bound-line check pass
+02:36:38 step 6 RUN python3 plans/context/jobcommit.py TLDR-0235 Context-0235-picked-none --files plans/hq/lane_wakeup/Context/20261219-0235.md plans/hq/lane_wakeup/Context/20261219-0235.session.log plans/hq/asks.jsonl --author ravi
+02:36:47 step 6 EXIT 0 jobcommit queued TLDR-0235
