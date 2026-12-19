@@ -631,12 +631,20 @@ def write(path, fm, body):
     # Repair = stamp the record via the engine, or clear the mark.
     if isinstance(fm, dict) and "lifecycle" in fm:
         def _iso_ok(_v):
-            if isinstance(_v, dt.datetime): return True
+            # n-3139: tz-aware datetime only -- date-only "2026-12-19"
+            # and naive "2026-12-19T13:00:00" parse via fromisoformat
+            # but carry no instant, so review ordering/wait math on
+            # them is undefined. Census 2026-12-19: 876 review + 297
+            # side_review at, 297 side_reviews entries, 1 review_claim
+            # -- 0 non-tz-aware, so no landed instance breaks.
+            if isinstance(_v, dt.datetime):
+                return _v.tzinfo is not None and _v.utcoffset() is not None
             if not isinstance(_v, str): return False
             try:
-                dt.datetime.fromisoformat(_v.strip().replace("Z", "+00:00")); return True
+                _d = dt.datetime.fromisoformat(_v.strip().replace("Z", "+00:00"))
             except ValueError:
                 return False
+            return _d.tzinfo is not None and _d.utcoffset() is not None
         _rcv = fm.get("review_claim")
         if _rcv is not None and (not isinstance(_rcv, dict)
                 or not isinstance(_rcv.get("by"), str) or not _rcv.get("by").strip()
@@ -647,7 +655,7 @@ def write(path, fm, body):
                 not isinstance(_e, dict)
                 or not isinstance(_e.get("by"), str) or not _e.get("by").strip()
                 or str(_e.get("verdict")).strip().lower() not in ("yes", "no", "true", "false")
-                or (_e.get("at") is not None and not _iso_ok(_e.get("at")))
+                or not _iso_ok(_e.get("at"))  # n-3139: at required, tz-aware
                 for _e in _srv)):
             raise SystemExit(f"{fm.get('instance_id')}: side_reviews {_srv!r} is not a list of {{by,verdict,at}} records — the side-chat trail proves graduation review is real, so a garbage entry fakes it; stamp via side_review so the trail mark is readable")
         _ssv = fm.get("step_stamps")
@@ -4128,6 +4136,9 @@ def selftest():
                  {"side_reviews": "yes"}, {"side_reviews": [123]},
                  {"side_reviews": [{"by": 123, "verdict": "yes", "at": "2026-12-19T07:00:00+00:00"}]},
                  {"side_reviews": [{"by": "a", "verdict": "maybe", "at": "2026-12-19T07:00:00+00:00"}]},
+                 {"side_reviews": [{"by": "a", "verdict": "yes"}]},  # n-3139 missing at
+                 {"side_reviews": [{"by": "a", "verdict": "yes", "at": "2026-12-19"}]},  # n-3139 date-only
+                 {"side_reviews": [{"by": "a", "verdict": "yes", "at": "2026-12-19T13:00:00"}]},  # n-3139 naive
                  {"step_stamps": "x"}, {"step_stamps": [123]},
                  {"step_stamps": [{"step": 123, "at": "2026-12-19T07:00:00+00:00"}]},
                  {"step_stamps": [{"step": "read", "at": "soon"}]}):
@@ -4145,6 +4156,10 @@ def selftest():
                  {"side_review": dict(_good_stamp, by={"x": 1})},
                  {"side_review": dict(_good_stamp, evidence=123)},
                  {"side_review": dict(_good_stamp, at="garbage")},
+                 {"review": dict(_good_stamp, at="2026-12-19")},  # n-3139 date-only
+                 {"review": dict(_good_stamp, at="2026-12-19T13:00:00")},  # n-3139 naive
+                 {"side_review": dict(_good_stamp, at="2026-12-19")},  # n-3139 date-only
+                 {"side_review": dict(_good_stamp, at="2026-12-19T13:00:00")},  # n-3139 naive
                  {"review": dict(_good_stamp, second_at="soon", second_evidence="y")}):
         ok += expect_fail(write, _wp30, dict(_own, side="ravi", run_kind="test", **_bad), "body")  # garbage verdict stamp refused
     assert not os.path.exists(_wp30); ok += 1  # refusals wrote nothing

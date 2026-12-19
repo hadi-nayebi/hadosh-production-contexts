@@ -1,0 +1,75 @@
+[
+ {
+  "job_id": "TLDR-B0916",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0916.md",
+   "hq/lane_wakeup/TestB/20261219-0916.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 51,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB 0916 picked none exit5 critique pass1 already recorded"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0916 picked none exit5 critique pass1 already recorded",
+  "enqueued_at": 1797689967.4661455
+ },
+ {
+  "job_id": "TLDR-0916",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-0916.md",
+   "hq/lane_wakeup/Context/20261219-0916.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 45,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context wakeup 0916 critique REG34 pass1 verified clean",
+  "enqueued_at": 1797689973.2565167
+ },
+ {
+  "job_id": "TLDR-0917",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0916-resp.md",
+   "hq/lane_wakeup/TestB/20261219-0916-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0916 blocked",
+  "enqueued_at": 1797690001.9166362
+ },
+ {
+  "job_id": "TLDR-0916a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/jobs.py",
+   "hq/_workclaims/jobs-engine.lock"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "at tz-aware + side_reviews at (n-3139): _iso_ok requires tz-aware datetime, side_reviews entry at required; 7 planted refusals, census 0 breakage",
+  "enqueued_at": 1797690015.1278987
+ }
+]

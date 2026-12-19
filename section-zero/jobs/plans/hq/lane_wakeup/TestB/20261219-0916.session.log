@@ -1,0 +1,27 @@
+session_id: 1d43e7ee-0afe-4d2a-a612-225eaf92066f
+09:16:05 step 1 RUN date; ls OPS-LANE-WAKEUP.md lane_wake.py; mkdir -p plans/hq/lane_wakeup/TestB ~/workspace/scratch; ls recent TestB; cat 20261219-0911 TLDR/log/resp
+09:16:05 step 1 EXIT 0 stamp 0916, prev 0911 picked none exit4 REG33 pair IN_REVIEW fresh, resp exists
+09:16:40 step 2 RUN git -C ~/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs; asks seen/open/lens
+09:17:02 step 2 EXIT 0 fetch 5f7712f399, asks open 285 lines oldest A-37 age 862 runs/3727m, lens communication
+09:17:02 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0916 --side ravi --claim
+09:17:07 step 3 EXIT 5 lane_wake output scratch/testb-lane_wake-0916.txt
+09:17:24 DECIDE exit5 critique job, not own live job: do critique pass1 on REG34-noema per picker, no claim
+09:17:24 step 4 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-SEG-CONTEXT-U10S3-noema-REG34
+09:17:25 step 4 EXIT 0 audit REG34-noema
+09:17:35 step 5 RUN read REG34 pair front matter/objective/sources/held_on + type version
+09:17:35 step 5 EXIT 0 REG34 pair read
+09:17:46 step 6 RUN sed instance fields 80-180 REG34 pair; grep lifecycle REG33 pair local+fresh
+09:17:47 step 6 EXIT 0 fields+REG33 read
+09:17:57 step 7 RUN jobs.py critique --help; mint_critique audit both REG34; grep critique REG34 pair
+09:17:57 step 7 EXIT 0 critique state checked
+09:18:23 step 8 RUN scan lifecycle counts; dependency+source existence; REG33 fresh lifecycles
+09:18:24 step 8 EXIT 0 scan+fresh REG33/REG34 read
+09:18:43 step 9 RUN asks add MINT CLAIMABLE0 + LANE critique-pass allocation duplicate
+09:18:43 step 9 EXIT 0 asks added (see TLDR A-numbers)
+09:19:02 DECIDE picked none exit5 critique-only; pass1 already recorded clean, pass2 owed Noema, do not duplicate-record; audit clean sources exist dependency DONE
+09:19:02 step 10 RUN write TLDR plans/hq/lane_wakeup/TestB/20261219-0916.md
+09:19:26 step 10 EXIT 0 TLDR written
+09:19:26 step 11 RUN python3 plans/context/jobcommit.py TLDR-B0916 "TestB 0916 picked none exit5 critique pass1 already recorded" --files plans/hq/lane_wakeup/TestB/20261219-0916.md plans/hq/lane_wakeup/TestB/20261219-0916.session.log plans/hq/asks.jsonl --author ravi
+09:19:27 step 11 EXIT 0 jobcommit TLDR-B0916 queued
+09:19:41 step 12 RUN verify TLDR bound lines once each + requeue TLDR-B0916 with final session log
+09:19:41 step 12 EXIT 0 bound lines verified, requeue follows in same step

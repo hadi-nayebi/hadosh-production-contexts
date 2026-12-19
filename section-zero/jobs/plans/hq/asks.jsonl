@@ -8560,3 +8560,7 @@
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-19T14:16:45Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T14:17:45Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-19T14:17:46Z"}
+{"ev": "add", "id": "A-1346", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint/approve ravi-side TestB-claimable test work ahead, CLAIMABLE 0 at 0916, REG34 pair PENDING pass1 only pass2 owed Noema, REG33 ravi IN_REVIEW awaiting noema cross", "evidence": "TestB 0916 lane_wake exit5 critique-only, scan CLAIMABLE0 IN_REVIEW1 PENDING2, fresh head 5f7712f399 REG34 not in fresh, resp-debt 7 oldest 20261218-1603, repeats A-37/A-1343", "concept": "C149", "ts": "2026-12-19T14:18:43Z"}
+{"ev": "add", "id": "A-1347", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "allocation", "what": "Picker critique allocation: do not offer pass1 already recorded by minter; offer pass2 to non-minting side or claimable work", "evidence": "TestB 0916 lane_wake exit5 offered CRITIQUE pass1 PDF-SEG-CONTEXT-U10S3-noema-REG34 already recorded ravi-mint0914 14:17:19Z clean, audit p1 clean, pass2 owed Noema; same shape 0828 REG31", "concept": "C191", "ts": "2026-12-19T14:18:43Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T14:20:25Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-19T14:20:25Z"}

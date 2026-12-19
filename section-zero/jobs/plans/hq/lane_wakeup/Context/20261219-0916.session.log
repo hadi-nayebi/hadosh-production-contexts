@@ -1,0 +1,28 @@
+session_id: ctx-worker-20261219-091618-7f3972ca
+09:16:33 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=10 FETCH_HEAD
+09:16:35 step 1 EXIT 0 5f7712f399 
+09:16:35 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+09:16:35 step 2 EXIT 0 seen 
+09:16:35 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+09:16:35 step 3 EXIT 0 🔴 REPEATED A-53 LANE · Review fallback cannot rerun diff_scope deliverable check: needs seal-time BEFORE_DIR/AFTER_DIR not present at review · evidence: Context 1923 ASSET-ADOPT-U6T-ravi-R5 check
+09:16:35 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+09:16:36 step 4 EXIT 0 truth 
+09:16:36 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0916 --side ravi --claim
+09:16:49 step 5 EXIT 5 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none CRITIQUE: own role(s) had nothing pickable; 1 test round(s) owe a critique pass this lane
+09:17:23 step 6 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-SEG-CONTEXT-U10S3-ravi-REG34
+09:17:24 step 6 EXIT 0 PDF-SEG-CONTEXT-U10S3-ravi-REG34              PENDING    p1 clean 
+09:17:24 step 7 RUN bash -c sed -n "1,80p" plans/job_instances/PDF-SEG-CONTEXT-U10S3-ravi-REG34.md; echo ===NOEMA===; ls plans/job_instances/PDF-SEG-CONTEXT-U10S3-noema-REG34.md 2>&1; sed -n "1,60p" plans/job_instances/PDF-SEG-CONTEXT-U10S3-noema-REG34.md 2>/dev/null
+09:17:24 step 7 EXIT 0 --- type_id: PDF-SEG-CONTEXT title: Segment context pack group: pdf subgroup: production version: 12 status: draft-for-review graduated_version: 12 graduated_at: '2026-12-16T11:08:01+00:00' kind: atom
+09:17:35 step 8 RUN python3 parse REG34 pair objective/source/depends_on/held_on/lifecycle/priority
+09:17:35 step 8 EXIT 0 == ravi instance_id : PDF-SEG-CONTEXT-U10S3-ravi-REG34 type_version : 12 lifecycle : PENDING held_on : '' objective : 'REGRESSION round REG34 (graduated PDF-SEG
+09:17:54 step 9 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-SEG-CONTEXT-U10S3-ravi-REG34 PDF-SEG-CONTEXT-U10S3-noema-REG34
+09:17:54 step 9 EXIT 2 usage: mint_critique.py [-h] {audit,record,ok,selftest} ... mint_critique.py: error: unrecognized arguments: PDF-SEG-CONTEXT-U10S3-noema-REG34 
+09:17:54 step 10 RUN bash -c grep -n -A6 "^critique:" plans/job_instances/PDF-SEG-CONTEXT-U10S3-ravi-REG34.md plans/job_instances/PDF-SEG-CONTEXT-U10S3-noema-REG34.md; grep -rn "REG33" plans/job_instances/PDF-SEG-CONTEXT-U10S2-ravi-REG33.md | head -3; grep -E "^(lifecycle|claimed_by):" plans/job_instances/PDF-SEG-CONTEXT-U10S2-ravi-REG33.md plans/job_instances/PDF-SEG-CONTEXT-U10S2-noema-REG33.md
+09:17:54 step 10 EXIT 0 plans/job_instances/PDF-SEG-CONTEXT-U10S3-ravi-REG34.md:142:critique: plans/job_instances/PDF-SEG-CONTEXT-U10S3-ravi-REG34.md-143-- pass: 1 plans/job_instances/PDF-SEG-CONTEXT-U10S3-ravi-REG34.md-144-
+09:19:01 step 11 RUN verify REG34 source pins + dependency/prev lifecycle + REG33 census + 0911 resp
+09:19:01 step 11 EXIT 0 plans/job_instances/PDF-SEGMENT-U10-ravi-PROD/segments.json exists 18763a1999;plans/context/units/unit-10/TRANSCRIPT_LOCKED.md exists 42c28f3347;plans/context/STANDARDS.draft.json exists 02ed877b55;PD
+09:19:31 DECIDE critique pass1 clean already recorded by ravi-mint0914 14:17Z during wake; duplicate pass1 refused by mint_critique.may_record, so verify independently and record no second stamp; pass2 owed noema (non-minter)
+09:19:31 step 12 RUN write TLDR plans/hq/lane_wakeup/Context/20261219-0916.md
+09:19:31 step 12 EXIT 0 TLDR written
+09:19:31 step 13 RUN python3 plans/context/jobcommit.py TLDR-0916 'Context wakeup 0916 critique REG34 pass1 verified clean' --files plans/hq/lane_wakeup/Context/20261219-0916.md plans/hq/lane_wakeup/Context/20261219-0916.session.log plans/hq/asks.jsonl --author ravi
+09:19:33 step 13 EXIT 0 jobcommit TLDR-0916
