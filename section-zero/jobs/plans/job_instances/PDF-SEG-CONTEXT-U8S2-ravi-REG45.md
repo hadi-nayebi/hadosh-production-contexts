@@ -71,7 +71,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U8S2-ravi-REG45
 type_version: 12
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION round REG45 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-08
   S2 (panels P4,P5,P6; beats B079.4, B079.5, B079.6) from DONE PDF-SEGMENT-U8-ravi-REG13; unit-08 S1 already has a context pair (R5) and REG44 covered unit-07 S5, so unit-08 S2 is the next unpaired segment
@@ -159,11 +159,22 @@ history:
 - 2026-12-19T18:11:40+00:00 CLAIMABLE->CLAIMED by TestB-1310
 - 2026-12-19T18:13:42+00:00 CLAIMED->RUNNING
 - 2026-12-19T18:13:42+00:00 RUNNING->SUBMITTED output context_pack.md
+- 2026-12-19T18:15:37+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
 maker_run: TestB-1310
 held_minutes: 0
 kill_at: '2026-12-19T18:31:40+00:00'
 step_stamps_missing: true
 seal_output: context_pack.md
+side_review:
+  by: TestB-agent
+  verdict: 'yes'
+  evidence: 'checks pass; sampled 5 claims: (1) Purpose arrow point surface hidden path (2) S2 index2 P4 B079.4 P5 B079.5 P6 B079.6 (3) P4 balloon verbatim (4) P6 balloon verbatim (5) 13 arrows local space;
+    wrong 0/5; cites blobs resolved at 25eea28b001c'
+  at: '2026-12-19T18:15:37+00:00'
+side_reviews:
+- by: TestB-agent
+  verdict: 'yes'
+  at: '2026-12-19T18:15:37+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
