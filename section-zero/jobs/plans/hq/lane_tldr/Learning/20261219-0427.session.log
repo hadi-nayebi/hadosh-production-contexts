@@ -1,0 +1,8 @@
+session_id: learning-0427-worker-081549c22779
+RUN sync.py exit 0 head 081549c22779 quota 4344/5000 tree 57054 truncated False condenser [] instances 1608
+RUN fetch.py exit 0 contracts TLDR v12 RESPOND v16 lanes v1 r-2441 fetched 200
+RUN audit.py exit 0 lanes 756 delta +13 learning effective 117
+DECIDE picked none, no CLAIMABLE condenser instance, bounded audit instead, never mint
+DECIDE commit queued TLDR-0427 for main batcher per BATCHER RULE, resp direct route named for agent per PICKUP FIX
+DECIDE findings: gate list 3->2 (R15 DONE via Context; RESPOND R17 + RAISE10 R30 stamps owed), resp debt +13 wakes 0 resps, park-or-genesis unexecuted
+SKIP lane_wake claim: no condenser instance exists to claim, census proves picker would exit 3
