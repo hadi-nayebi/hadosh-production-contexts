@@ -96,7 +96,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: UNIT-PDF-U9-ravi-R4
 type_version: 12
-lifecycle: PENDING
+lifecycle: INVALIDATED
 held_on: ''
 objective: 'UNIT-PDF v12 composite graduation round 4, ravi side, same input both sides: grow unit-09 storyboard PDF from locked transcript to Hadi 100; transcript lock predates catalog (TRANSCRIPT_LOCKED.md
   pinned at blob sha c0e02195), video_json plans/context/STANDARDS.draft.json pinned at sha 02ed877b, neighbours: unit-08 assembled R5, unit-10 assembled R4. Side-named target per v11/v12: this side writes
@@ -165,11 +165,14 @@ critique:
   by: TestB
   at: '2026-12-19T02:42:26+00:00'
   verdict: flagged
-  note: audit C3 no paired UNIT-PDF-U9-noema-R4; C62 deliverable plans/shared/approved_units/unit-09.pdf not in target_files; held_on empty though objective names missing PDF-RAISE10/STAMP80/APPLY/FINAL100 U9 children; also Hadi 21:32 paused U9-U14 until U6-U8 reach 80-90, mint-on-empty still minting U9. Delete+remint whole under gate when U9 reopens, never hand-repair, do not make CLAIMABLE as-is
+  note: audit C3 no paired UNIT-PDF-U9-noema-R4; C62 deliverable plans/shared/approved_units/unit-09.pdf not in target_files; held_on empty though objective names missing PDF-RAISE10/STAMP80/APPLY/FINAL100
+    U9 children; also Hadi 21:32 paused U9-U14 until U6-U8 reach 80-90, mint-on-empty still minting U9. Delete+remint whole under gate when U9 reopens, never hand-repair, do not make CLAIMABLE as-is
   side: ravi
 minted_by: ravi
 history:
 - 2026-12-19T02:41:45+00:00 PLANNED->PENDING minted
+- '2026-12-19T02:58:45+00:00 PENDING->INVALIDATED A-1060 flawed batch deleted whole, never hand-repaired: pass1 flagged C3 no paired noema copy + C62 final_pdf not in target_files; conflicts Hadi 21:32
+  stabilize U6-U8 before other units; no replacement minted (demand drained)'
 ---
 
 # UNIT-PDF — Grow one unit's storyboard PDF from locked transcript to Hadi's 100

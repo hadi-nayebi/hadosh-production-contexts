@@ -1,0 +1,105 @@
+[
+ {
+  "job_id": "TLDR-B2155",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-2155.md",
+   "hq/lane_wakeup/TestB/20261218-2155.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 42,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB wakeup 2155 picked none exit3 resp-debt5 A-1067",
+  "enqueued_at": 1797649035.5526688
+ },
+ {
+  "job_id": "TLDR-P2155",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-2155.md",
+   "hq/lane_wakeup/Production/20261218-2155.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 56,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 2155 wakeup",
+  "enqueued_at": 1797649062.6320305
+ },
+ {
+  "job_id": "TLDR-2156",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-2155-resp.md",
+   "hq/lane_wakeup/TestB/20261218-2155-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 2155 accept",
+  "enqueued_at": 1797649075.7288184
+ },
+ {
+  "job_id": "ENG-invalidate-02581008",
+  "author": "ravi",
+  "files": [
+   "job_instances/UNIT-PDF-U8-ravi-R3.md"
+  ],
+  "deletes": [],
+  "lines_added": 5,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine invalidate: UNIT-PDF-U8-ravi-R3",
+  "enqueued_at": 1797649093.8765872
+ },
+ {
+  "job_id": "ENG-invalidate-02584713",
+  "author": "ravi",
+  "files": [
+   "job_instances/UNIT-PDF-U9-ravi-R4.md"
+  ],
+  "deletes": [],
+  "lines_added": 5,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine invalidate: UNIT-PDF-U9-ravi-R4",
+  "enqueued_at": 1797649129.7542417
+ },
+ {
+  "job_id": "TLDR-2155a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-2155.md",
+   "hq/lane_wakeup/Context/20261218-2155.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 46,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup picked none",
+  "enqueued_at": 1797649141.2661562
+ }
+]

@@ -1,0 +1,34 @@
+session_id: prod2155-7e8f0f20
+21:55:42 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=10 FETCH_HEAD
+21:55:46 step 1 EXIT 0 07b39c7740 
+21:55:51 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+21:55:51 step 2 EXIT 0 seen 
+21:55:51 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+21:55:52 step 3 EXIT 0 🔴 REPEATED A-123 WORKER · apply Hadi 23:28 PDF focus to testing slots: ASSET-ADOPT waits, only PDF-chain types in testing; regenerate PIPELINE so slots show it · evidence: Production 2329 lane_wake exit 4 NONE claimable (3 Noema-side test skips); PIPELINE.md generated 2026-12-17T03:59:26Z preda
+21:55:52 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+21:55:52 step 4 EXIT 0 allocation 
+21:56:17 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2155 --side ravi --run-kind production --claim
+21:56:26 step 5 EXIT 3 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Production debt=3 oldest 20261218-0110: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the missing resps NONE claimable. 
+21:56:38 step 6 RUN python3 -c 
+import glob,re,collections
+c=collections.Counter(); held=collections.Counter()
+for f in glob.glob('plans/job_instances/*.md'):
+ t=open(f,errors='ignore').read()
+ if 'run_kind: production' not in t.split('---')[1] if t.startswith('---') and len(t.split('---'))>1 else True: continue
+ m=re.search(r'^lifecycle: (\S+)',t,re.M); lc=m.group(1) if m else '?'; c[lc]+=1
+ if lc=='HELD':
+  h=re.search(r'^held_on: (.*)',t,re.M); held[(h.group(1)[:80] if h else '')]+=1
+print(dict(c)); print('HELD',dict(held))
+
+21:56:38 step 6 EXIT 0 {'DONE': 266, 'REJECTED': 5, 'INVALIDATED': 10, 'HELD': 37, 'CANCELLED': 5} HELD {"'C173 calibration hold (production_holds.json, re-held 00:07 r-1447) + pinned ty": 2, "'C173 production hold on PDF-ASSEMBLE (calibration vs approved U1-U5; release: c": 7, "'C173 production hold on PDF-PANEL-IMAGE (c
+21:56:38 step 7 RUN bash -c cd ~/workspace/section-zero/repo && git ls-tree -r --name-only FETCH_HEAD -- section-zero/jobs/plans/hq/lane_wakeup/Production/ | tail -8
+21:56:38 step 7 EXIT 0 section-zero/jobs/plans/hq/lane_wakeup/Production/TEST-OPS-LANE-RESPOND-noema-R14-R2-resp.md section-zero/jobs/plans/hq/lane_wakeup/Production/TEST-OPS-LANE-RESPOND-noema-R14-R2-resp.session.log section-zero/jobs/plans/hq/lane_wakeup/Production/TEST-OPS-LANE-RESPOND-noema-R14-resp.md section-zero/jo
+21:56:38 step 8 RUN bash -c for u in 06 07 08; do echo unit-$u; cat ~/workspace/your_files/section-zero-pdfs-ravi/unit-$u/STATUS.json 2>/dev/null | head -c 600; echo; done
+21:56:38 step 8 EXIT 0 unit-06 {  "unit": 6,  "version": 4,  "pdf": "unit-06-ravi-v4.pdf",  "score": null,  "scorer": "pending (fresh non-maker critic)",  "structural_diffs": null,  "prev": {   "version": "v1",   "score": 77,   "structural_diffs": 0  },  "updated": "2026-12-19T02:54:51.435283+00:00",  "hadi": {   "v1": 75
+21:56:44 step 9 RUN git ls-tree FETCH_HEAD specific 2146/2150 Production files
+21:56:44 step 9 EXIT 128 fatal: Not a valid object name FETCH_HEAD 
+21:56:56 step 10 RUN bash -c fetch+ls-tree 2146/2150
+21:57:03 step 10 EXIT 0 31abf34195 100644 blob e1db61c00a250b3fbba157a5feaf9aa8839e2754	section-zero/jobs/plans/hq/lane_wakeup/Production/20261218-2146-resp.md 100644 blob 7296499aaf4e97ff8acc393dc42954df26458cd0	section-zero/jobs/plans/hq/lane_wakeup/Production/20261218-2146.md 100644 blob d5af93bd7913aae0d2ad1fb80e4671ae
+21:57:38 DECIDE picked none exit3 caught up, no MINT ask, route resp-debt/exit-none/reallocation under existing A-949/A-707/A-1007
+21:57:38 step 11 RUN python3 plans/context/jobcommit.py TLDR-P2155 Production-2155-wakeup --files plans/hq/lane_wakeup/Production/20261218-2155.md plans/hq/lane_wakeup/Production/20261218-2155.session.log --author ravi
+21:57:42 step 11 EXIT 0 2026-12-18 21:57:42 QUEUED TLDR-P2155 catalog/done (rowless): Production 2155 wakeup (2 files, depth 2) 

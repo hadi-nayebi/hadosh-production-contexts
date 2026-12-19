@@ -1,0 +1,27 @@
+session_id: ctx-worker-20261218-2155-75bfe01a
+21:55:25 step 1 RUN date; ls OPS-LANE-WAKEUP/RESPOND; ls lane_wakeup/Context tail
+21:55:25 step 1 EXIT 0 stamp 2155, type files present
+21:55:40 step 2 RUN read OPS-LANE-WAKEUP.md v15; git fetch -q --depth 1500 origin muse/sz-jobs in repo
+21:55:47 step 2 EXIT 0 fetch_exit 0 head 07b39c7740 batch 21:53:42
+21:56:00 step 3 RUN read plans/AGENTS.md and plans/job_types/AGENTS.md
+21:56:00 step 3 EXIT 0 house rules read
+21:56:10 step 4 RUN cat 20261218-2152 TLDR+resp+session.log head
+21:56:10 step 4 EXIT 0 previous pair exists, picked none exit3, resp-debt 6, A-1060/A-852
+21:56:26 step 5 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; open --job sz-ctx-lane-tldr; lens --job sz-ctx-lane-tldr --next
+21:56:27 step 5 EXIT 0 asks seen/open/lens in scratch/ctx-2155-asks.txt
+21:56:52 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2155 --side ravi --claim
+21:57:12 step 6 EXIT 3 lane_wake output scratch/ctx-2155-lane_wake.txt
+21:57:19 step 7 RUN census lifecycle plans/job_instances/*.md; UNIT-PDF recent lifecycle/critique
+21:57:20 step 7 EXIT 0 census scratch/ctx-2155-census.txt
+21:57:25 step 8 RUN grep critique/flagged UNIT-PDF U8-R3 U9-R4 U10-R5 U11-R6
+21:57:25 step 8 EXIT 0 critique grep done
+21:57:43 step 9 RUN write TLDR 20261218-2155.md via python (ask ids from scratch)
+DECIDE picked-none mint fault repeat A-1060, no duplicate ask; lens allocation = Context lane starved while flagged PENDING batch holds only work, resp-debt A-852 repeat
+21:57:44 step 9 EXIT 0 TLDR written
+21:58:11 step 10 RUN python3 plans/context/jobcommit.py TLDR-2155 Context wakeup picked none --files TLDR session.log asks.jsonl --author ravi
+21:58:16 step 10 EXIT 20 jobcommit TLDR-2155
+21:58:50 step 11 RUN grep TLDR-2155 ctx row 9845; jobcommit --dry-run
+21:58:50 step 11 EXIT 0 collision old row 9845 done 2026-12-12, use TLDR-2155a
+DECIDE queue as TLDR-2155a (suffix allowed by TLDR check), F3 [L:engine] in TLDR
+21:58:59 step 12 RUN python3 plans/context/jobcommit.py TLDR-2155a Context wakeup picked none --files TLDR session.log asks.jsonl --author ravi
+21:59:01 step 12 EXIT 0 jobcommit TLDR-2155a

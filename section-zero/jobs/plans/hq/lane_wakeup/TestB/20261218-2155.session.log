@@ -1,0 +1,18 @@
+session_id: d8d4d13a-24d3-495f-837b-f45ef12a939d
+21:55:34 step 1 RUN cat plans/hq/lane_wakeup/TestB/20261218-2152.md; cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+21:55:34 step 1 EXIT 0 read prior TLDR and wakeup type
+21:55:44 step 2 RUN git fetch repo muse/sz-jobs
+21:55:49 step 2 EXIT 0 fetched
+21:55:49 step 3 RUN asks.py seen/open/lens sz-testb-lane-tldr
+21:55:49 step 3 EXIT 0 asks checked
+21:56:06 step 4 RUN asks.py open count; lane_wake TestB claim
+21:56:15 step 4 EXIT 3 lane_wake
+21:56:29 step 5 RUN asks.py add MINT picked-none; DECIDE picked none exit3
+21:56:29 DECIDE picked none: lane_wake exit3 NONE claimable, no reviews offered
+21:56:30 step 5 EXIT 0 ask added
+21:57:10 step 6 RUN write TLDR 20261218-2155.md
+21:57:10 step 6 EXIT 0 TLDR written
+21:57:10 step 7 RUN validate TLDR picked-none shape
+21:57:10 step 7 EXIT 0 TLDR shape
+21:57:10 step 8 RUN jobcommit TLDR-B2155
+21:57:15 step 8 EXIT 0 jobcommit queued
