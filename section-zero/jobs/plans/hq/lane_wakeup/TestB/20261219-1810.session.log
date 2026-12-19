@@ -1,0 +1,21 @@
+session_id: sz-testb-20261219-1810-d9f8825bae7b
+18:11:40 step 0 RUN read OPS-LANE-WAKEUP.md + git fetch muse/sz-jobs + asks seen/open/lens
+18:12:14 step 0 EXIT 0 OPS-LANE-WAKEUP v15 read; fresh head 3b778ac67ca
+18:12:14 step 1 RUN asks.py seen/open/lens --job sz-testb-lane-tldr; ls previous TestB wakeup files
+18:12:53 step 1 EXIT 0 asks seen/open 31 repeated, lens communication; prev 1804 paired resp present
+18:12:53 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1810 --side ravi --claim
+18:15:04 step 2 EXIT 0 REVIEW PDF-SEG-DRAFT-U8S4-noema-REG52 PDF-SEG-DRAFT@v21 maker Production-1803; resp-debt 12
+18:15:04 step 3 RUN read instance fm + type v21 + draft.json + submit.md + partner fm
+18:15:24 step 3 EXIT 0 draft P11-P15 read; partner ravi-REG52 DONE scope S2; submit present
+18:15:24 step 4 RUN rerun 5 deliverable checks verbatim + source sha pins + fm lifecycle/scope + transcript beats B082.4-8 + pack readout scan
+18:15:46 step 4 EXIT 0 checks 5/5, pins match, sampled balloons verbatim silent P11/P14, no readout in pack; local lifecycle DONE vs lane_wake IN_REVIEW
+18:15:47 step 5 RUN fresh git fetch + instance lifecycle/reviewed_by at FETCH_HEAD + partner draft diff summary + owed reviews census
+18:16:34 step 5 RUN git show FETCH_HEAD:section-zero/jobs/plans/job_instances/PDF-SEG-DRAFT-U8S4-{noema,ravi}-REG52.md lifecycle
+18:17:17 step 5 EXIT 0 fresh bf4a1aa26ff noema SUBMITTED ravi DONE; local noema DONE unlanded; purpose diff legitimate pack claims
+18:17:17 DECIDE cross-review evidence supports yes; worker does not stamp, agent stamps
+18:17:17 step 6 RUN write TLDR 20261219-1810.md + count session lines
+18:18:08 step 6 EXIT 0 TLDR written
+18:18:08 step 7 RUN python3 plans/context/jobcommit.py TLDR-B1810 --files TLDR session.log asks.jsonl --author ravi
+18:18:27 step 7 EXIT 0 QUEUED TLDR-B1810 depth 18
+18:18:27 step 8 RUN verify TLDR bound lines + session counts
+18:18:27 step 8 EXIT 0 bound lines present once; queued not landed

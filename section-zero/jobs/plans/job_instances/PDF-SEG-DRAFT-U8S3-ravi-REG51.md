@@ -118,7 +118,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U8S3-ravi-REG51
 type_version: 21
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG51 (graduated PDF-SEG-DRAFT re-tested at current type version v21; run_kind test, no star, accept_output false; a FAIL reopens the type). Input: unit-08 S3 panels P7,P8,P9,P10
   beats B080,B080.1,B082.1,B082.2 from DONE PDF-SEG-CONTEXT-U8S3-ravi-REG46 context pack (same pack both copies) and its DONE segments producer PDF-SEGMENT-U8-ravi-REG13. Why this fill: REG50 covered unit-08
@@ -233,6 +233,7 @@ history:
 - 2026-12-19T22:58:30+00:00 CLAIMED->RUNNING
 - 2026-12-19T22:58:30+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-DRAFT-U8S3-ravi-REG51/draft.json
 - 2026-12-19T23:03:21+00:00 SUBMITTED->IN_REVIEW side-review yes by Production-agent
+- 2026-12-19T23:15:14+00:00 IN_REVIEW->DONE
 flaw_checks:
 - name: segments-sha-matches-panel-list
   check: segments_sha equals the git blob sha of the panel_list file and panel_list is present whenever segments_sha is
@@ -248,6 +249,15 @@ side_reviews:
 - by: Production-agent
   verdict: 'yes'
   at: '2026-12-19T23:03:21+00:00'
+reviewed_at: '2026-12-19T23:15:14+00:00'
+review_wait_minutes: 16.7
+review:
+  by: ravi-sprint1812x
+  verdict: 'yes'
+  evidence: 'cross-review non-maker: run-checks 5/5 GREEN (panel_beat_map,balloons_effects_briefs,balloons_verbatim,brief_files,hq_note); sampled 5: P7/B080 balloon verbatim, P8/B080.1 balloons verbatim,
+    P9/B082.1 verbatim, P10/B082.2 verbatim, axis_labels []+no readout named in pack+prompt no-text/no-axis lines; wrong 0/5; purposes verbatim in REG46 pack and in panel_brief; pinned blobs verified context
+    22d49ae6 segments d8e9b4bc transcript f120a07a standards 02ed877b; finding not maker fault: scope.segment S2 vs segment/pack S3 (A-1501/A-1504); session UNCLEAR/BLOCKED/SKIP 0'
+  at: '2026-12-19T23:15:14+00:00'
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects

@@ -1,0 +1,19 @@
+session_id: prod-983fc00ff64b
+18:04:44 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+18:04:52 step 1 EXIT 0 fetch 3f1635a12989
+18:04:52 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; open; lens --next
+18:04:54 step 2 EXIT 0 asks captured
+18:05:07 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1803 --side ravi --run-kind production --claim
+18:07:07 step 3 EXIT 0 lane_wake claim
+18:07:21 DECIDE claimed PDF-SEG-DRAFT-U8S4-noema-REG52 other-side test via Production picker; run exactly, route run-kind mismatch F [L:picker]
+18:07:49 step 4 RUN read instance+context_pack+segments+history files
+18:09:07 step 5 RUN write draft.json+briefs P11-P15 (python heredoc); sources at pins, scope S2 vs S4 finding
+18:09:07 step 5 EXIT 0 draft written
+18:09:26 step 6 RUN python3 plans/core/jobs/jobs.py run-checks PDF-SEG-DRAFT-U8S4-noema-REG52
+18:09:30 step 6 EXIT 0 run-checks
+18:09:40 step 7 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-DRAFT-U8S4-noema-REG52 --output plans/job_instances/PDF-SEG-DRAFT-U8S4-noema-REG52/draft.json --by Production-1803
+18:09:54 step 7 EXIT 0 seal
+18:10:19 step 8 RUN asks.py add scope mismatch REG52
+18:10:20 step 8 EXIT 0 ask add
+18:10:30 step 9 RUN write TLDR 20261219-1803.md + jobcommit TLDR-P1803
+18:10:57 step 9 EXIT 0 TLDR written, jobcommit next

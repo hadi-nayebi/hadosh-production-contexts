@@ -1,0 +1,15 @@
+session_id: ctx-20261219-1757-agent
+18:05:26 step 1 RUN git fetch muse/sz-jobs + verify instance lifecycle/claimed_by + rerun checks REG52
+18:05:36 step 1 EXIT 0 verify+checks rerun
+18:05:54 step 2 RUN python3 plans/core/jobs/side_review.py stamp PDF-SEG-DRAFT-U8S4-ravi-REG52 --by Context-agent --verdict yes
+18:05:54 step 2 EXIT 1 side_review stamp yes
+18:06:10 step 3 RUN side_review stamp yes with sampled claims wrong-count cite sha
+18:06:10 step 3 EXIT 0 side_review stamp yes
+18:06:47 step 4 RUN lane_pair_check + lesson_exit_check + side_review check 1757 pair
+18:06:48 step 4 EXIT 0 gates run
+18:07:12 step 5 RUN gates rerun after experience line
+18:07:14 step 5 EXIT 0 gates PASS
+18:07:32 step 6 RUN team_post end-of-run + hq_append pointer + voice note
+18:07:47 step 6 EXIT 0 team hq voice
+18:07:59 step 7 RUN jobcommit TLDR-1757b resp log instance team HQ
+18:08:27 step 7 EXIT 0 jobcommit resp

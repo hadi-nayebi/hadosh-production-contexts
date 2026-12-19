@@ -1,0 +1,22 @@
+[
+ {
+  "job_id": "VB-LAND-A-U2",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "vbuild/VB-LAND-A-U2: U2 reviewed 12/12 b011-015 b016-020 b021-025 unit-02 unit-03 + twice lib",
+  "files": [
+   "system/scenes/section-zero/b011-015.json",
+   "system/scenes/section-zero/b016-020.json",
+   "system/scenes/section-zero/b021-025.json",
+   "system/scenes/section-zero/unit-02.json",
+   "system/scenes/section-zero/unit-03.json",
+   "system/scenes/assets/unit-02/lib/u02-twice-token.png",
+   "system/scenes/assets/unit-02/lib/u02-twice-pulse-overlay.png",
+   "system/scenes/assets/unit-02/lib/u02-twice-link-overlay.png"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "c49da5fafb8c3e6ea45aea6c3842e3786b8958af"
+ }
+]

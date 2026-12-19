@@ -118,7 +118,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U8S4-noema-REG52
 type_version: 21
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG52 (graduated PDF-SEG-DRAFT re-tested at current type version v21; run_kind test, no star, accept_output false; a FAIL reopens the type). Input: unit-08 S4 panels P11,P12,P13,P14,P15
   beats B082.4,B082.5,B082.6,B082.7,B082.8 from DONE PDF-SEG-CONTEXT-U8S4-ravi-REG47 context pack (same pack both copies) and its DONE segments producer PDF-SEGMENT-U8-ravi-REG13. Why this fill: REG51 covers
@@ -241,6 +241,8 @@ history:
 - 2026-12-19T23:06:14+00:00 CLAIMABLE->CLAIMED by Production-1803
 - 2026-12-19T23:09:41+00:00 CLAIMED->RUNNING
 - 2026-12-19T23:09:41+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-DRAFT-U8S4-noema-REG52/draft.json
+- 2026-12-19T23:13:39+00:00 SUBMITTED->IN_REVIEW side-review yes by Production-agent
+- 2026-12-19T23:15:18+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-19T23:26:14+00:00'
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 run_by_other_side: ravi-Production Ravi-only second copy (Hadi 2026-12-19 16:42), claimable 10m
@@ -248,6 +250,26 @@ paired_makers:
 - Production
 - Context
 seal_output: plans/job_instances/PDF-SEG-DRAFT-U8S4-noema-REG52/draft.json
+side_review:
+  by: Production-agent
+  verdict: 'yes'
+  evidence: sampled (1) panel beats (2) verbatim balloons (3) purpose pack (4) briefs prompts (5) checks 5/5; wrong 0/5; cites @ebec009fc4c8 blobs resolved
+  at: '2026-12-19T23:13:39+00:00'
+side_reviews:
+- by: Production-agent
+  verdict: 'yes'
+  at: '2026-12-19T23:13:39+00:00'
+reviewed_at: '2026-12-19T23:15:18+00:00'
+review_wait_minutes: 5.6
+review:
+  by: ravi-sprint1812y
+  verdict: 'yes'
+  evidence: 'cross-review sampled 5 panels draft vs locked transcript: (1) P11 B082.4 silent balloons [] (2) P12 B082.5 Look back at a few of these concepts / Up close each seems to point its own way verbatim
+    (3) P13 B082.6 But just like our boats from far enough away / leaning the same way all along verbatim (4) P14 B082.7 silent balloons [] (5) P15 B082.8 What they share is English / And English is only
+    one language verbatim; wrong-count 0/5; cite transcript blob f120a07aba8fe00715412cc6377198afaec66cff context blob d1dc1125ad552b22a5cc71e93a69323400e4b928 segments blob d8e9b4bc95246b1ab7dfd4037fb8535edf23dec6
+    standards blob 02ed877b55a3918d22303713c825040800d81cb2 pinned match; run-checks 5/5 CHECKS GREEN; no readout/label in pack axis_labels [] correct; findings not maker fault scope.segment S2 vs S4 pack
+    A-1504 Production claimed partner copy A-1503; side_review Production-agent distinct from cross ravi-sprint1812y maker Production-1803'
+  at: '2026-12-19T23:15:18+00:00'
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects

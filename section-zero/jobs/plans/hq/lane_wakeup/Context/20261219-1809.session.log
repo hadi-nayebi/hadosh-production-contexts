@@ -1,0 +1,28 @@
+session_id: 775788ef-ccdb-42e8-8e0d-ac777cbbabae
+18:09:45 step 1 RUN cd ~/workspace/section-zero/polish && date && ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/job_types/ops/OPS-LANE-RESPOND.md
+18:09:45 step 1 EXIT 0 stamp 20261219-1809, type files present
+18:10:00 step 2 RUN read OPS-LANE-WAKEUP.md v15 + previous TLDR 20261219-1757.md and its session log
+18:10:25 step 2 EXIT 0 wakeup type and previous pair shape read
+18:10:39 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+18:10:48 step 3 EXIT 0 fresh 3b778ac67c U8 v33
+18:10:54 step 4 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+18:10:57 step 4 EXIT 0 35 open asks all REPEATED, lens communication
+18:11:10 step 5 RUN timeout 280 python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1809 --side ravi --claim
+18:12:37 step 5 EXIT 0 REVIEW PDF-SEG-DRAFT-U8S3-noema-REG51 cross-review fallback, maker TestB-1752, worker must not stamp; SKIPPED ravi REG51 input-producer lane, REG52 noema ran-copy lane
+18:12:37 DECIDE cross-review evidence only, no stamp, no rebuild; verdict is agent layer
+18:13:00 step 6 RUN read REG51 noema instance+draft+submit, partner ravi REG51 draft, transcript B080-B082.2, previous review TLDR shape
+18:13:30 step 6 EXIT 0 P7-P10 beats/balloons identical both copies; scope.segment S2 stale vs segment S3
+18:13:45 step 7 RUN read REG46 context_pack.md + all 8 noema brief/prompt files
+18:14:00 step 7 EXIT 0 purpose verbatim pack claim, no readout named, axis_labels [] correct, briefs single-image dark-void guards present, no thirteen/13-arrows wording
+18:14:00 step 8 RUN grep thirteen/13 arrows both drafts; python3 plans/core/jobs/jobs.py run-checks PDF-SEG-DRAFT-U8S3-noema-REG51; lifecycle census
+18:14:04 step 8 EXIT 0 checks 5/5 CHECKS GREEN; census DONE 892 IN_REVIEW 3 HELD 40 CLAIMABLE/CLAIMED/SUBMITTED/PENDING 0
+18:14:10 step 9 RUN git fetch muse/sz-jobs; ls-tree instance paths; partner/REG52 lifecycle grep
+18:14:39 step 9 EXIT 0 fresh bf4a1aa26f; FETCH_HEAD vanished before ls-tree (A-502 repeat); ravi REG51 IN_REVIEW Production-1753, noema REG52 IN_REVIEW Production-1803, ravi REG52 DONE
+18:15:00 step 10 RUN git ls-tree -r bf4a1aa26f | grep REG51 + 1757 TLDR
+18:15:20 step 10 EXIT 0 REG51 instance/draft/briefs/submit and 1757 pair landed in fresh git
+18:15:40 step 11 RUN grep prior cross-review TLDR picked shape
+18:16:19 step 11 EXIT 0 picked review shape confirmed
+18:16:30 step 12 RUN write TLDR 20261219-1809.md + session log
+18:16:30 step 12 EXIT 0 TLDR written
+18:16:45 step 13 RUN python3 plans/context/jobcommit.py TLDR-1809 Context 1809 REG51 noema cross-review evidence --files TLDR session-log asks.jsonl --author ravi
+18:17:26 step 13 EXIT 0 QUEUED TLDR-1809 rowless 3 files depth 16
