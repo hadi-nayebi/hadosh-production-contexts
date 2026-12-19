@@ -85,7 +85,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-WAKEUP-ravi-R15-R
 type_version: 15
-lifecycle: PENDING
+lifecycle: CLAIMED
 held_on: ''
 objective: 'Test round R15 OPS-LANE-WAKEUP v15 skill-injected (accept_output false): the next real wake of the named lane runs as this test instance with the owner-accepted convention skill injected; report
   judged against git. Aspect this round: mint-starvation recovery pick - after the 0259 picked-none census (zero CLAIMABLE, repeat A-1069/A-1105) this reservoir refill is the first claimable work, so the
@@ -121,8 +121,8 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Context-0356
+claimed_at: '2026-12-19T08:56:51+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
@@ -164,7 +164,9 @@ critique:
   side: noema
 history:
 - 2026-12-19T08:51:36+00:00 PLANNED->PENDING minted redo of OPS-LANE-WAKEUP-ravi-R15 rejected stamp falsity, not_by Context-0330
-kill_at: ''
+- 2026-12-19T08:56:15+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-19T08:56:51+00:00 CLAIMABLE->CLAIMED by Context-0356
+kill_at: '2026-12-19T09:16:51+00:00'
 seal_output: ''
 ---
 

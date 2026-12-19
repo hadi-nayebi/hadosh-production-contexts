@@ -1,0 +1,52 @@
+[
+ {
+  "job_id": "CLAIM-TestB-0355",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-RAISE10-U8-ravi-R30.md"
+  ],
+  "deletes": [],
+  "lines_added": 13,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-RAISE10-U8-ravi-R30 by TestB-0355 before work",
+  "enqueued_at": 1797670577.5112438
+ },
+ {
+  "job_id": "CLAIM-Context-0356",
+  "author": "ravi",
+  "files": [
+   "job_instances/OPS-LANE-WAKEUP-ravi-R15-R.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim OPS-LANE-WAKEUP-ravi-R15-R by Context-0356 before work",
+  "enqueued_at": 1797670612.4428074
+ },
+ {
+  "job_id": "SWEEP-0357",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0353-resp.md",
+   "hq/team_ravi/context-20261219-0354__context__0354.md",
+   "hq/team_ravi/production-20261219-0354__production__0354.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 57,
+  "lines_removed": 13,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
