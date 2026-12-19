@@ -118,7 +118,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U11S1-ravi-REG13
 type_version: 20
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'REGRESSION round REG13 (graduated PDF-SEG-DRAFT re-tested at current type version v20; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Remint of
   REG11 pair invalidated: v19 embedded balloons_effects_briefs check bash -n exit 2 both copies (panel apostrophe quoting), fixed in v20 with mint_critique C70 bash-n gate; REG11 noema BLOCKED and ravi
@@ -165,8 +165,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: TestB-0549
+claimed_at: '2026-12-19T10:50:12+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
@@ -212,18 +212,27 @@ critique:
   by: sprint0529r
   at: '2026-12-19T10:45:15+00:00'
   verdict: clean
-  note: 'pass1 sprint0529r REG11 remint, 2 iterations: it1 REG12 pair audit p0 C54 panel_list/segments_sha half pair both copies + stale v19 held_on HELD on noema copy, batch invalidated whole via engine; it2 REG13 clone_mint from REG11 templates with --set objective/input_space/held_on empty/panel_list segments path so deliverables re-derived from type v20, audit p0 clean both copies, C54 standards pair whole (STANDARDS.draft.json 02ed877b) and panel_list/segments_sha whole (633a678c), all 5 embedded checks bash -n exit0 both copies incl balloons_effects_briefs (v19 exit2), input_sha 9ae750ed identical, source pins/deps/pri3 identical, targets side-disjoint absent, held_on empty; pass2 owed non-minting noema both copies, never self-pass'
+  note: 'pass1 sprint0529r REG11 remint, 2 iterations: it1 REG12 pair audit p0 C54 panel_list/segments_sha half pair both copies + stale v19 held_on HELD on noema copy, batch invalidated whole via engine;
+    it2 REG13 clone_mint from REG11 templates with --set objective/input_space/held_on empty/panel_list segments path so deliverables re-derived from type v20, audit p0 clean both copies, C54 standards
+    pair whole (STANDARDS.draft.json 02ed877b) and panel_list/segments_sha whole (633a678c), all 5 embedded checks bash -n exit0 both copies incl balloons_effects_briefs (v19 exit2), input_sha 9ae750ed
+    identical, source pins/deps/pri3 identical, targets side-disjoint absent, held_on empty; pass2 owed non-minting noema both copies, never self-pass'
   side: ravi
 - pass: 2
   by: noema-antistall0543
   at: '2026-12-19T10:47:58+00:00'
   verdict: clean
-  note: 'pass2 non-minting noema at head e589b653/80e8e992: CLEAN both copies, PENDING->CLAIMABLE. v20 quoting fix proven independently: all 5 deliverable checks bash -n exit 0 both copies incl balloons_effects_briefs (v19 exit 2, REG11 void). C54 whole both pairs: standards_file+standards_sha 02ed877b, panel_list+segments_sha 633a678c (REG12 half-pair defect absent). Source pins exact at head (context_pack 21d09b2b, segments 633a678c, transcript c3276094, standards 02ed877b), deps SEG-CONTEXT-U11S1-ravi-PROD + SEGMENT-U11-ravi-PROD DONE fresh, input_space unit-11 S1 P1-P3 B095-B095.2 matches scope/objective/checks, input_sha 9ae750ed skill_sha ebec009f identical, held_on empty, draft targets absent, pair diff side/target paths only. Builder lanes may claim.'
+  note: 'pass2 non-minting noema at head e589b653/80e8e992: CLEAN both copies, PENDING->CLAIMABLE. v20 quoting fix proven independently: all 5 deliverable checks bash -n exit 0 both copies incl balloons_effects_briefs
+    (v19 exit 2, REG11 void). C54 whole both pairs: standards_file+standards_sha 02ed877b, panel_list+segments_sha 633a678c (REG12 half-pair defect absent). Source pins exact at head (context_pack 21d09b2b,
+    segments 633a678c, transcript c3276094, standards 02ed877b), deps SEG-CONTEXT-U11S1-ravi-PROD + SEGMENT-U11-ravi-PROD DONE fresh, input_space unit-11 S1 P1-P3 B095-B095.2 matches scope/objective/checks,
+    input_sha 9ae750ed skill_sha ebec009f identical, held_on empty, draft targets absent, pair diff side/target paths only. Builder lanes may claim.'
   side: noema
 minted_by: ravi
 history:
 - 2026-12-19T10:44:57+00:00 PLANNED->PENDING minted
 - 2026-12-19T10:47:58+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-antistall0543
+- 2026-12-19T10:50:12+00:00 CLAIMABLE->CLAIMED by TestB-0549
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+kill_at: '2026-12-19T11:10:12+00:00'
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects

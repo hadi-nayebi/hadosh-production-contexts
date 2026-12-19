@@ -1,0 +1,16 @@
+session_id: prod-worker-20261219-0547-4248e2e0
+05:48:26 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+05:48:28 step 1 EXIT 0 fresh fetch muse/sz-jobs
+05:48:37 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py open --job sz-prod-lane-tldr; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+05:48:37 step 2 EXIT 0 asks seen/open/lens captured to scratch
+05:48:42 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0547 --side ravi --run-kind production --claim
+05:48:49 step 3 EXIT 3 lane_wake claim output in scratch/prod0547-lane_wake.txt
+05:49:03 step 4 RUN grep lifecycle/claimed_by/run_kind/type PDF-LEGIBILITY-U8-noema-R53; production census from plans/job_instances
+05:49:03 step 4 EXIT 0 census + R53 front matter read
+05:49:36 step 5 RUN list open test SUBMITTED/IN_REVIEW/CLAIMABLE/PENDING + U8 STATUS truth lens
+05:49:36 step 5 EXIT 0 open instances + U8 status listed
+05:49:50 step 6 RUN python3 plans/core/jobs/jobs.py run-checks PDF-LEGIBILITY-U8-noema-R53; read checklist.json verdicts
+05:49:52 step 6 EXIT 0 R53 run-checks + checklist sampled
+05:50:19 DECIDE picked none exit3 is caught-up not mint fault; xrev R53 evidence prepared for agent stamp, worker does not stamp
+05:50:19 step 7 RUN python3 plans/context/jobcommit.py TLDR-P0547 "Production wakeup 0547 picked none caught up xrev R53 evidence" --files plans/hq/lane_wakeup/Production/20261219-0547.md plans/hq/lane_wakeup/Production/20261219-0547.session.log --author ravi
+05:50:19 step 7 EXIT 0 jobcommit TLDR-P0547 queued
