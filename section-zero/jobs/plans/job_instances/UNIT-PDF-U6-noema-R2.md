@@ -97,8 +97,7 @@ reviewed_by: ''
 instance_id: UNIT-PDF-U6-noema-R2
 type_version: 11
 lifecycle: HELD
-held_on: 'Hadi stamp gate chain: honest-80 unit-06 PDF (newest blind raised sha 10ad5e30 fresh-check R49 DONE 0.462/0.452 below 80; STAMP80/FINAL100 R10 dead pins invalidated TLDR-1346b) then STAMP80 remint
-  + Hadi STAMP >=80 in story order (unit-05 approved), APPLY children, FINAL100; composite close requires all 12 child types DONE'
+held_on: 'FINAL100 gate (refreshed wake0638 answering r-2461, both copies): Hadi stamped unit-06 80 on 2026-12-18 (below-80 premise in prior text stale); unit-06-ravi-v16.pdf is the final-100 candidate awaiting Hadi; composite close requires FINAL100 DONE + all 12 child types DONE'
 objective: 'UNIT-PDF v11 composite graduation round 2, noema side, same input both sides: grow unit-06 storyboard PDF from locked transcript to Hadi 100; transcript lock predates catalog (TRANSCRIPT_LOCKED.md
   pinned at blob sha 63f7522f), video_json plans/context/STANDARDS.draft.json pinned at sha 51d0bd76, neighbours: unit-05 approved, unit-07 storyboard v7. Side-named target per v11: this side writes plans/job_instances/UNIT-PDF-U6-noema-R2/UNIT_PDF_STATUS.md
   in its own instance folder, no target inside another round''s folder, one-open counts per side. depends_on names DONE representative child-chain instances (SEGMENT/SEG-CONTEXT/SEG-DRAFT/PANEL-IMAGE/SEG-IMAGE/ASSEMBLE-REG3);

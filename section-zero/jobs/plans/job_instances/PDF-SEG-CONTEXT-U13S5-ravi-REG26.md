@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U13S5-ravi-REG26
 type_version: 12
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG26 (graduated PDF-SEG-CONTEXT re-tested at current type version v12; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-13 S5 (panels P11,P12; beats B104,B104.1, no consolidations) from DONE PDF-SEGMENT-U13-ravi-PROD; no SEG-CONTEXT test or regression round has ever run on unit-13 S5 (earlier unit-13: S1 REG10, S8
@@ -163,6 +163,7 @@ history:
 - 2026-12-19T11:33:31+00:00 CLAIMED->RUNNING
 - 2026-12-19T11:33:31+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U13S5-ravi-REG26/context_pack.md
 - 2026-12-19T11:34:10+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
+- 2026-12-19T11:40:31+00:00 IN_REVIEW->DONE cross-review yes noema-antistall0638
 maker_run: Context-0632
 kill_at: '2026-12-19T11:52:38+00:00'
 seal_output: plans/job_instances/PDF-SEG-CONTEXT-U13S5-ravi-REG26/context_pack.md
@@ -175,6 +176,13 @@ side_reviews:
 - by: Context-agent
   verdict: 'yes'
   at: '2026-12-19T11:34:10+00:00'
+reviewed_at: '2026-12-19T11:40:31+00:00'
+review_wait_minutes: 6.3
+review:
+  by: noema-antistall0638
+  verdict: 'yes'
+  evidence: 'cross-review wake0638 answering r-2461: side_review stamp verified fresh head 073ba8ee (Context-agent yes 11:34:10Z, by != claimed_by Context-0632); pack sampled fresh: exactly one Purpose, carry_in unit-13/S4, S5 panels P11/B104 P12/B104.1 no consolidations match segments.json pin 5f9da1b0, 3 narration quotes verbatim in locked transcript pin 488d3f02 (B103.9 carry-in, B104, B104.1), cites resolve in tree, 0/5 sampled wrong'
+  at: '2026-12-19T11:40:31+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
