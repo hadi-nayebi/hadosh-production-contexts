@@ -1,0 +1,86 @@
+[
+ {
+  "job_id": "MINTONCLAIM-TestB-2137",
+  "author": "ravi",
+  "files": [
+   "job_instances/UNIT-PDF-U8-ravi-R3.md"
+  ],
+  "deletes": [],
+  "lines_added": 215,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint-on-claim top-up UNIT-PDF-U8-ravi-R3",
+  "enqueued_at": 1797647926.555266
+ },
+ {
+  "job_id": "TLDR-2135",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-2135.md",
+   "hq/lane_wakeup/Context/20261218-2135.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 2135 wakeup critique UNIT-PDF-U6-ravi-R1 pass1 flagged",
+  "enqueued_at": 1797647940.5347445
+ },
+ {
+  "job_id": "ENG-critique-21393086",
+  "author": "ravi",
+  "files": [
+   "job_instances/UNIT-PDF-U8-ravi-R3.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: UNIT-PDF-U8-ravi-R3",
+  "enqueued_at": 1797647974.4238577
+ },
+ {
+  "job_id": "TLDR-B2137",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-2137.md",
+   "hq/lane_wakeup/TestB/20261218-2137.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 41,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 2137 critique UNIT-PDF-U8-ravi-R3 pass1 flagged",
+  "enqueued_at": 1797648035.5519183
+ },
+ {
+  "job_id": "SWEEP-2141",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-2135-resp.md",
+   "hq/team_ravi/production-20261218-2138__production__2138.md"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

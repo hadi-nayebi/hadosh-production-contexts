@@ -1,0 +1,22 @@
+session_id: testb-2137-8bfda0c0022a
+21:38:07 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+21:38:11 step 1 EXIT 0 fetch done
+21:38:18 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2137 --side ravi --claim
+21:38:50 step 2 EXIT 5 lane_wake claim
+21:39:03 step 3 RUN python3 plans/core/jobs/mint_critique.py audit --ids UNIT-PDF-U8-ravi-R3
+21:39:06 step 3 EXIT 0 audit
+21:39:16 step 4 RUN sed -n 1,120p plans/job_instances/UNIT-PDF-U8-ravi-R3.md
+21:39:16 step 4 EXIT 0 read instance
+21:39:28 step 5 RUN python3 plans/core/jobs/jobs.py critique UNIT-PDF-U8-ravi-R3 --pass 1 --by TestB --side ravi --verdict flagged --note ...
+21:39:34 step 5 EXIT 0 critique flagged
+21:39:43 step 6 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+21:39:44 step 6 EXIT 0 asks seen --job sz-testb-lane-tldr
+21:39:44 step 6 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+21:39:45 step 6 EXIT 0 asks open --job sz-testb-lane-tldr
+21:39:45 step 6 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+21:39:47 step 6 EXIT 0 asks lens --job sz-testb-lane-tldr --next
+21:39:57 step 7 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind MINT --resp production --concept C441 --what delete+remint UNIT-PDF-U8-ravi-R3 ...
+21:39:58 step 7 EXIT 0 asks add
+21:40:25 DECIDE critique verdict flagged: C3/C62 audit + empty held_on vs missing children; no hand-repair, ask A-1058
+21:40:32 step 8 RUN python3 plans/context/jobcommit.py TLDR-B2137 "TestB 2137 critique UNIT-PDF-U8-ravi-R3 pass1 flagged" --files plans/hq/lane_wakeup/TestB/20261218-2137.md plans/hq/lane_wakeup/TestB/20261218-2137.session.log plans/hq/asks.jsonl --author ravi
+21:40:35 step 8 EXIT 0 jobcommit queued TLDR-B2137
