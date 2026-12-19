@@ -85,7 +85,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-WAKEUP-ravi-R15-R
 type_version: 15
-lifecycle: CLAIMED
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'Test round R15 OPS-LANE-WAKEUP v15 skill-injected (accept_output false): the next real wake of the named lane runs as this test instance with the owner-accepted convention skill injected; report
   judged against git. Aspect this round: mint-starvation recovery pick - after the 0259 picked-none census (zero CLAIMABLE, repeat A-1069/A-1105) this reservoir refill is the first claimable work, so the
@@ -121,14 +121,12 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: Context-0356
-claimed_at: '2026-12-19T08:56:51+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
 done_at: ''
 own_minutes: ''
-attempts: 0
+attempts: 1
 not_by:
 - Context-0330
 report_file: plans/hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R15-R.md
@@ -143,10 +141,7 @@ lead_inbox: inbox_ravi
 input_space: OPS-LANE-WAKEUP v15 wake, round R15 aspect wake-pair-15-mint-recovery
 completes_star_pair: true
 hadi_exception: 'Hadi 2026-12-17 12:48 + 13:06 EST: Ravi + Noema together mint 100 PDF-chain test instances incl lane pair, minting never stops; A-974 dashboard mint owed copies both sides'
-skill_path: plans/job_types/_skills/OPS-LANE-WAKEUP.skill.md
-step_stamps_missing: true
 input_sha: f6870c8aedc5a00b14ec9287f03f108fcc9fe1ba
-skill_sha: 8e9c752a333c8967f7eddbfadb672f06e6155c7858d887808b25da492ee62ecd
 critique:
 - pass: 1
   by: sprint0300-mint
@@ -166,8 +161,21 @@ history:
 - 2026-12-19T08:51:36+00:00 PLANNED->PENDING minted redo of OPS-LANE-WAKEUP-ravi-R15 rejected stamp falsity, not_by Context-0330
 - 2026-12-19T08:56:15+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-19T08:56:51+00:00 CLAIMABLE->CLAIMED by Context-0356
-kill_at: '2026-12-19T09:16:51+00:00'
+- '2026-12-19T09:03:13+00:00 CLAIMED->BLOCKED A-1194: Context-0356 claim instructions safety-flagged, instance not run, no deliverable; clearing for reactivate'
+- '2026-12-19T09:03:23+00:00 BLOCKED->CLAIMABLE attempt 1: A-1194 clearance: 0356 claim blocked by safety flag before execution, no deliverable; fresh lane wake re-picks same instance, claim re-pins skill'
 seal_output: ''
+attempt_history:
+- id: OPS-LANE-WAKEUP-ravi-R15-R
+  by: Context-0356
+  at: '2026-12-19T09:03:23+00:00'
+  verdict: killed/reactivated
+  cause: 'A-1194 clearance: 0356 claim blocked by safety flag before execution, no deliverable; fresh lane wake re-picks same instance, claim re-pins skill'
+changes:
+- 'A-1194 clearance: 0356 claim blocked by safety flag before execution, no deliverable; fresh lane wake re-picks same instance, claim re-pins skill'
+claimed_by: ''
+claimed_at: ''
+kill_at: ''
+chain_strikes: 0
 ---
 
 # OPS-LANE-WAKEUP — Side-chat wakeup job: pick one pending job, run it, drop a wakeup report with actions

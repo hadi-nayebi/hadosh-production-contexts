@@ -74,7 +74,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: OPS-LANE-RESPOND-noema-R18
 type_version: 16
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'Test round R18 OPS-LANE-RESPOND v16 skill-injected (accept_output false): respond to Context wakeup report 20261219-0116 (picked PDF-LEGIBILITY-U7-ravi-PROD, submitted none BLOCKED shape: checks
   5/6, mint panel_ids.txt 37 ids vs 22-page PDF, checklist fail_count 1) with owner-accepted convention skill injected; aspect: BLOCKED is neither PASS nor FAIL - verify report and blocked instance against
@@ -111,13 +111,13 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-maker_run: ''
+claimed_by: Context-0402
+claimed_at: '2026-12-19T09:03:08+00:00'
+maker_run: Context-0402
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-19T09:04:42+00:00'
+own_minutes: 1.6
 attempts: 0
 lane: Context
 side: noema
@@ -155,7 +155,14 @@ critique:
 history:
 - 2026-12-19T08:26:24+00:00 PLANNED->PENDING minted
 - 2026-12-19T08:31:32+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-19T09:03:08+00:00 CLAIMABLE->CLAIMED by Context-0402
+- 2026-12-19T09:04:42+00:00 CLAIMED->RUNNING
+- 2026-12-19T09:04:42+00:00 RUNNING->SUBMITTED output plans/hq/lane_wakeup/Context/TEST-OPS-LANE-RESPOND-noema-R18-resp.md
+kill_at: '2026-12-19T09:23:08+00:00'
+run_by_other_side: ravi-Context after 31m claim deadline
+paired_makers:
+- Context
+seal_output: plans/hq/lane_wakeup/Context/TEST-OPS-LANE-RESPOND-noema-R18-resp.md
 ---
 
 # OPS-LANE-RESPOND — Side-chat agent reviews every job its wakeup job did, acts, and communicates

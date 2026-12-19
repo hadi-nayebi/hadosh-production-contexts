@@ -1,0 +1,133 @@
+[
+ {
+  "job_id": "CLAIM-Production-0402",
+  "author": "ravi",
+  "files": [
+   "job_instances/OPS-LANE-RESPOND-noema-R17.md"
+  ],
+  "deletes": [],
+  "lines_added": 9,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim OPS-LANE-RESPOND-noema-R17 by Production-0402 before work",
+  "enqueued_at": 1797670981.3131382
+ },
+ {
+  "job_id": "TLDR-0401",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0400 accept",
+  "enqueued_at": 1797670984.4135036
+ },
+ {
+  "job_id": "CLAIM-Context-0402",
+  "author": "ravi",
+  "files": [
+   "job_instances/OPS-LANE-RESPOND-noema-R18.md",
+   "hq/lane_wakeup/Context/TEST-OPS-LANE-RESPOND-noema-R18-resp.md",
+   "hq/lane_wakeup/Context/TEST-OPS-LANE-RESPOND-noema-R18-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 38,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim OPS-LANE-RESPOND-noema-R18 by Context-0402 before work",
+  "enqueued_at": 1797670993.93595
+ },
+ {
+  "job_id": "ENG-state-09031335",
+  "author": "ravi",
+  "files": [
+   "job_instances/OPS-LANE-WAKEUP-ravi-R15-R.md"
+  ],
+  "deletes": [],
+  "lines_added": 16,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine state: OPS-LANE-WAKEUP-ravi-R15-R",
+  "enqueued_at": 1797670998.0113764
+ },
+ {
+  "job_id": "ENG-reactivate-09033323",
+  "author": "ravi",
+  "files": [
+   "job_instances/OPS-LANE-WAKEUP-ravi-R15-R.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine reactivate: OPS-LANE-WAKEUP-ravi-R15-R",
+  "enqueued_at": 1797671016.0069025
+ },
+ {
+  "job_id": "TLDR-0400a",
+  "author": "ravi",
+  "files": [
+   "job_instances/OPS-LANE-WAKEUP-ravi-R15-R.md",
+   "job_types/_claims/locks/OPS-LANE-WAKEUP.fix.v15.lock"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "A-1194 clear blocked OPS-LANE-WAKEUP-ravi-R15-R CLAIMED->BLOCKED->CLAIMABLE via engine",
+  "enqueued_at": 1797671023.817688
+ },
+ {
+  "job_id": "MANIFESTO-0406",
+  "author": "ravi",
+  "files": [
+   "core/jobs/jobs.py",
+   "hq/_workclaims/jobs-engine.lock"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "land GAPS-0336 size/kill write() gate: local jobs.py was remote+gate only, conflict-skipped 03:14/03:15, selftest 935/935",
+  "enqueued_at": 1797671043.129745
+ },
+ {
+  "job_id": "SWEEP-0404",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261219-0401__context__0401.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

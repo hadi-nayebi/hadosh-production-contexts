@@ -503,6 +503,32 @@ def write(path, fm, body):
             if _lv is not None and (not isinstance(_lv, list) or any(
                     not isinstance(_e, str) or not _e.strip() for _e in _lv)):
                 raise SystemExit(f"{fm.get('instance_id')}: {_lk} {_lv!r} is not a list of non-empty names \u2014 picker tag-fit and skill loading read it raw, so a string iterates characters and a garbage entry matches/loads nothing; stamp {_lk} as a list of names from the type file so the mark is readable (r-2427 row60)")
+    # GAPS-0336 C109/C193/C110: the size/kill marks (size_bucket,
+    # kill_at_minutes), when present, must be a real bucket and its
+    # double at write(). Census 2026-12-19 03:36: 1136 readable
+    # instances, both marks on 1131 (bucket 5x216/10x873/20x42,
+    # kill always 2x bucket), absent 5 adopted -- clean by
+    # convention only. Planted write() size_bucket='10'/7/0/True/
+    # 10.0, kill_at_minutes='20'/0/-20/True, and mismatched pairs
+    # 10+15 / 10+60 all landed 11/11: claim() does
+    # timedelta(minutes=kill_at_minutes) raw, so a string crashes
+    # pickup (stream 3), 0/negative kills at claim, and a mismatched
+    # pair silently unbinds the kill clock from the size bucket
+    # (C109). types_lint/mint_critique C21 check type files and
+    # test rounds only; write() is the door every instance passes.
+    # Absent/None/empty stays allowed (adopted/legacy fixtures).
+    # Repair = stamp size_bucket from BUCKETS and kill_at_minutes
+    # as twice it, as mint() does.
+    if isinstance(fm, dict) and "lifecycle" in fm:
+        _sb, _km = fm.get("size_bucket"), fm.get("kill_at_minutes")
+        if _sb is not None and _sb != "" and (isinstance(_sb, bool)
+                or not isinstance(_sb, int) or _sb not in BUCKETS):
+            raise SystemExit(f"{fm.get('instance_id')}: size_bucket {_sb!r} is not a sizing bucket {BUCKETS} — the kill clock binds to the bucket, so a garbage bucket unbinds it; stamp the bucket for the estimate so the size mark is readable")
+        if _km is not None and _km != "" and (isinstance(_km, bool)
+                or not isinstance(_km, int) or _km not in tuple(2 * _b for _b in BUCKETS)
+                or (isinstance(_sb, int) and not isinstance(_sb, bool)
+                    and _sb in BUCKETS and _km != 2 * _sb)):
+            raise SystemExit(f"{fm.get('instance_id')}: kill_at_minutes {_km!r} is not twice size_bucket {_sb!r} — claim() sets kill_at from it raw, so a garbage or mismatched value crashes pickup or kills at claim; stamp kill_at_minutes as 2x the size bucket so the kill mark is readable")
     # GAPS-0036 C110: unknown lifecycle never lands through the engine.
     # Census 2026-12-18 00:36: 1021 instances, 1 PUSH80-BUILT
     # (PDF-ASSEMBLE-U11-ravi-PUSH80, hand-written) -- no OK_NEXT exit, so
@@ -3763,6 +3789,20 @@ def selftest():
     assert not os.path.exists(_wp25); ok += 1  # refusals wrote nothing
     write(_wp25, dict(_own, side="ravi", run_kind="test", filter_tags=["pdf", "forward"], skills_to_load=[]), "body"); ok += 1  # list marks land
     write(_wp25, dict(_own, side="ravi", run_kind="test", filter_tags=None, skills_to_load=None), "body"); ok += 1  # absent/None lands
+    # GAPS-0336 C109/C193/C110: size/kill marks readable at write()
+    _wp26 = os.path.join(_tf.mkdtemp(), "SIZEMARK.md")
+    for _bad in ({"size_bucket": "10"}, {"size_bucket": 7},
+                 {"size_bucket": 0}, {"size_bucket": True},
+                 {"size_bucket": 10.0},
+                 {"kill_at_minutes": "20"}, {"kill_at_minutes": 0},
+                 {"kill_at_minutes": -20}, {"kill_at_minutes": True},
+                 {"size_bucket": 10, "kill_at_minutes": 15},
+                 {"size_bucket": 10, "kill_at_minutes": 60}):
+        ok += expect_fail(write, _wp26, dict(_own, side="ravi", run_kind="test", **_bad), "body")  # garbage size/kill mark refused
+    assert not os.path.exists(_wp26); ok += 1  # refusals wrote nothing
+    write(_wp26, dict(_own, side="ravi", run_kind="test", size_bucket=10, kill_at_minutes=20), "body"); ok += 1  # bucket pair lands
+    write(_wp26, dict(_own, side="ravi", run_kind="test", kill_at_minutes=20), "body"); ok += 1  # kill-only legacy lands
+    write(_wp26, dict(_own, side="ravi", run_kind="test", size_bucket=None, kill_at_minutes=None), "body"); ok += 1  # absent/None lands (adopted)
     # BACKLOG-W2: ESCALATED exits — rehold to HELD (exact held_on note, strikes reset)
     # and kill to INVALIDATED with reason; reasonless both refused, nothing mutated.
     _er = {"type_id": "T-FIXTURE", "instance_id": "ESCREHOLD", "lifecycle": "ESCALATED", "history": [], "held_on": "PDF-STAMP80-U6-ravi-R10 DONE (Hadi U6 stamp, story order)", "chain_strikes": 2}

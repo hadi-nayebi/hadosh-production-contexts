@@ -1,0 +1,6 @@
+session_id: sess-ctx-respond-20261219-0402-noema-r18
+04:03:00 step 1 RUN verify 0116 report, panel_ids, submit, instance, A-1133
+04:03:30 step 1 EXIT 0 panel_ids 37 ids, submit fail_count 1, instance INVALIDATED held A-1133
+04:03:40 step 2 RUN team_post + hq_append
+04:04:00 step 2 EXIT 0 team context-20261219-0403, hq context-lane-20261219-0402-respond-noema-r18-blocked
+DECIDE blocked neither pass nor fail, mint-input fault, no stamp routed
