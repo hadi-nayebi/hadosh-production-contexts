@@ -1,0 +1,64 @@
+{
+  "instance_id": "PDF-SEG-DRAFT-U11S1-noema-REG13",
+  "unit": "unit-11",
+  "segment": "S1",
+  "panels": [
+    {
+      "panel_id": "P1",
+      "beat_ids": [
+        "B095"
+      ],
+      "balloons": [],
+      "effect": "Camera zooms out from the ness arrow to reveal the whole exploded token space around it; the established view slides left and open space opens on the right, nothing new labelled.",
+      "purpose": "bridge from boat and ness adding up to boatness to whole words adding up the same way, so a phrase's words each carry a direction and together point toward boat",
+      "panel_brief": "Single full-frame scene inside a dark three-dimensional token space: one glowing arrow for ness pulls back as the view widens to show the whole exploded field of arrows around it, the dense cluster sliding left while clear open space opens on the right. Purpose: bridge from boat and ness adding up to boatness to whole words adding up the same way, so a phrase's words each carry a direction and together point toward boat.",
+      "axis_labels": [],
+      "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U11S1-noema-REG13/briefs/P1.txt",
+      "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U11S1-noema-REG13/briefs/P1.prompt.txt"
+    },
+    {
+      "panel_id": "P2",
+      "beat_ids": [
+        "B095.1"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P2",
+          "text": "Boat and ness added up to boatness: two pieces, one new direction."
+        },
+        {
+          "panel_id": "P2",
+          "text": "A vessel made to travel on water."
+        }
+      ],
+      "effect": "On the right side of the space the phrase words appear one after another, each word with its own arrow drawn beneath it pointing in its own direction; the boat and ness arrows on the left join into one new arrow.",
+      "purpose": "bridge from boat and ness adding up to boatness to whole words adding up the same way, so a phrase's words each carry a direction and together point toward boat",
+      "panel_brief": "Single full-frame scene inside a dark three-dimensional token space: on the left two arrows join head to tail into one longer arrow, and on the right a short row of plain glowing word-shapes appears, each with its own arrow beneath it pointing a different way. Purpose: bridge from boat and ness adding up to boatness to whole words adding up the same way, so a phrase's words each carry a direction and together point toward boat.",
+      "axis_labels": [],
+      "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U11S1-noema-REG13/briefs/P2.txt",
+      "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U11S1-noema-REG13/briefs/P2.prompt.txt"
+    },
+    {
+      "panel_id": "P3",
+      "beat_ids": [
+        "B095.2"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P3",
+          "text": "Each word has its own direction."
+        },
+        {
+          "panel_id": "P3",
+          "text": "Added together, they point toward boat."
+        }
+      ],
+      "effect": "The separate word arrows stack head to tail into one total arrow; where the total lands, the boat family of nearby arrows lights up in the space.",
+      "purpose": "bridge from boat and ness adding up to boatness to whole words adding up the same way, so a phrase's words each carry a direction and together point toward boat",
+      "panel_brief": "Single full-frame scene inside a dark three-dimensional token space: several arrows stack head to tail into one long total arrow, and at the point where the total lands a family of nearby arrows lights up warmly around a small boat shape. Purpose: bridge from boat and ness adding up to boatness to whole words adding up the same way, so a phrase's words each carry a direction and together point toward boat.",
+      "axis_labels": [],
+      "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U11S1-noema-REG13/briefs/P3.txt",
+      "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U11S1-noema-REG13/briefs/P3.prompt.txt"
+    }
+  ]
+}
