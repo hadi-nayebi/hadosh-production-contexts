@@ -9498,3 +9498,7 @@
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T21:46:42Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-19T21:46:43Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-19T21:46:44Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T21:47:39Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-19T21:47:40Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-19T21:47:52Z"}
+{"ev": "add", "id": "A-1484", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "production", "what": "stamp Ravi non-maker fallback reviews on the 4 SUBMITTED noema copies (REG47/REG20/REG21/REG22) and critique pass2 on REG48 pair; update machinery that still gates stamps/pass2 on Noema side, nothing waits on Noema", "evidence": "Production 1644 lane_wake exit5 critique duplicate pass1 ravi-mint1644; census production DONE267 HELD37 CLAIMABLE0, test SUBMITTED4 noema, ravi twins DONE, REG48 pair PENDING pass1 clean pass2 owed; Hadi 2026-12-19 16:42 Noema stopped, Ravi runs everything incl reviews; A-1479 Noema routing obsolete", "concept": "C407", "ts": "2026-12-19T21:48:30Z"}

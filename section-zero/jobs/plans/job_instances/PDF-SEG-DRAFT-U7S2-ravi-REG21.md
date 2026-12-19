@@ -118,7 +118,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U7S2-ravi-REG21
 type_version: 20
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG21 (graduated PDF-SEG-DRAFT re-tested at current type version v20; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-07
   S2 panels P3,P4 beats B068,B068.1 from DONE PDF-SEG-CONTEXT-U7S2-ravi-REG41 context pack (same pack both sides) and DONE PDF-SEGMENT-U7-pool-PROD segments.json. Why this fill: REG20 covered unit-06 S4
@@ -224,18 +224,41 @@ history:
 - 2026-12-19T21:25:46+00:00 CLAIMED->RUNNING
 - 2026-12-19T21:25:46+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-DRAFT-U7S2-ravi-REG21/draft.json
 - 2026-12-19T21:27:44+00:00 SUBMITTED->IN_REVIEW side-review yes by Production-agent
+- 2026-12-19T21:46:53+00:00 IN_REVIEW->IN_REVIEW side-review re-stamp yes by Reviews-agent over gate-invalid evidence
+- 2026-12-19T21:47:02+00:00 IN_REVIEW->DONE
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 kill_at: '2026-12-19T21:43:08+00:00'
 seal_output: plans/job_instances/PDF-SEG-DRAFT-U7S2-ravi-REG21/draft.json
 side_review:
-  by: Production-agent
+  by: Reviews-agent
   verdict: 'yes'
-  evidence: 'sampled 5: (1) P3 B068 verbatim; (2) P4 B068.1 verbatim; (3) purpose verbatim; (4) axis floor area/age/material; (5) checks 5/5; wrong 0/5, cites resolved'
-  at: '2026-12-19T21:27:44+00:00'
+  evidence: 'side-review re-stamp over gate-invalid evidence (rule34 hex token, n-3181 route; original Production-agent yes kept in trail): sampled 5 claims: (1) P3/B068 balloons 2/2 verbatim in locked
+    transcript blob b7665d70ee2bad3d31558c253ffbe3f121569a40; (2) P4/B068.1 balloons 2/2 verbatim same sha pin; (3) purpose verbatim in REG41 context pack; (4) axis_labels floor area/age/what it is built
+    from identical both panels verbatim pack/transcript; (5) deliverable checks rerun live 5/5 exit 0; wrong-count 0/5, cites/blobs resolved'
+  at: '2026-12-19T21:46:53+00:00'
 side_reviews:
 - by: Production-agent
   verdict: 'yes'
   at: '2026-12-19T21:27:44+00:00'
+- by: Production-agent
+  verdict: 'yes'
+  evidence: 'sampled 5: (1) P3 B068 verbatim; (2) P4 B068.1 verbatim; (3) purpose verbatim; (4) axis floor area/age/material; (5) checks 5/5; wrong 0/5, cites resolved'
+  at: '2026-12-19T21:27:44+00:00'
+  superseded_at: '2026-12-19T21:46:53+00:00'
+  superseded_reason: evidence failed sample-5 gate, unlandable (n-3181)
+- by: Reviews-agent
+  verdict: 'yes'
+  at: '2026-12-19T21:46:53+00:00'
+reviewed_at: '2026-12-19T21:47:02+00:00'
+review_wait_minutes: 21.3
+review:
+  by: noema-n3211
+  verdict: 'yes'
+  evidence: 'cross-review PASS n-3211 (Noema non-maker panel-by-panel, DONE stamp landed by ravi per n-3211; deliverable checks rerun live 5/5 exit 0): sampled 5 claims: (1) P3/B068 balloons 2/2 verbatim
+    in locked transcript blob b7665d70ee2bad3d31558c253ffbe3f121569a40; (2) P4/B068.1 balloons 2/2 verbatim same transcript sha pin; (3) purpose verbatim in REG41 context pack; (4) axis_labels floor area/age/what
+    it is built from identical both panels, verbatim in pack/transcript and brief files; (5) brief+prompt files present per panel carrying panel_id, prompt exact no-text and no-axis-labels lines; wrong-count
+    0/5, 0/4 panels wrong across REG21+REG22, skill_sha ebec009f, cites/blobs resolved'
+  at: '2026-12-19T21:47:02+00:00'
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects

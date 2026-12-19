@@ -118,7 +118,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U6S4-noema-REG20
 type_version: 20
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG20 (graduated PDF-SEG-DRAFT re-tested at current type version v20; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-06
   S4 panels P7,P8,P9,P10 beats B062,B063,B064,B065 from DONE PDF-SEG-CONTEXT-U6S4-ravi-REG40 context pack (same pack both sides) and DONE PDF-SEGMENT-U6-ravi-PROD segments.json. Why this fill: REG19 covered
@@ -236,7 +236,29 @@ history:
 - 2026-12-19T20:29:22+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-19T20:48:39+00:00 CLAIMABLE->CLAIMED by Forward-1545
 - 2026-12-19T20:50:47+00:00 CLAIMED->SUBMITTED Forward-1545
+- 2026-12-19T21:49:16+00:00 SUBMITTED->IN_REVIEW side-review yes by Reviews-agent
+- 2026-12-19T21:49:17+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-19T21:08:39+00:00'
+side_review:
+  by: Reviews-agent
+  verdict: 'yes'
+  evidence: 'side-review yes (Hadi 2026-12-19 16:42 Noema stopped, Ravi non-maker review; maker/input-producer not reviewer; checks rerun live 5/5 exit 0): sampled 5 claims: (1) P7/B062 balloons 2/2 verbatim
+    transcript blob 63f7522fd7cef2b69067ade0ec4d5b542379b90c; (2) P8/B063 balloons 2/2 verbatim; (3) P9/B064 balloons 2/2 verbatim; (4) P10/B065 balloons 2/2 verbatim axis_labels []; (5) purpose verbatim
+    in REG40 pack blob c7a3148cb79ccbac19d23487dfb4903c7e028254; wrong-count 0/5, cites/blobs resolved'
+  at: '2026-12-19T21:49:16+00:00'
+side_reviews:
+- by: Reviews-agent
+  verdict: 'yes'
+  at: '2026-12-19T21:49:16+00:00'
+reviewed_at: '2026-12-19T21:49:17+00:00'
+review_wait_minutes: 58.5
+review:
+  by: ravi-reviews1644
+  verdict: 'yes'
+  evidence: 'cross-review yes (Hadi 2026-12-19 16:42 Noema stopped, Ravi non-maker review; maker/input-producer not reviewer; checks rerun live 5/5 exit 0): sampled 5 claims: (1) P7/B062 balloons verbatim
+    transcript sha 63f7522fd7cef2b69067ade0ec4d5b542379b90c; (2) P8/B063 verbatim; (3) P9/B064 verbatim; (4) P10/B065 verbatim axis []; (5) purpose pack-verbatim REG40 c7a3148cb79c, skill_sha ebec009f;
+    wrong-count 0/5, cites/blobs resolved'
+  at: '2026-12-19T21:49:17+00:00'
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects

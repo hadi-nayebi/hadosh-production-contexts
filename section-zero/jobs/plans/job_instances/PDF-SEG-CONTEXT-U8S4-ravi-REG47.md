@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U8S4-ravi-REG47
 type_version: 12
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG47 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-08
   S4 (panels P11,P12,P13,P14,P15; beats B082.4, B082.5, B082.6, B082.7, B082.8) from DONE PDF-SEGMENT-U8-ravi-REG13; REG46 covered unit-08 S3 (DONE both sides), so unit-08 S4 is the next unpaired segment
@@ -163,6 +163,9 @@ history:
 - 2026-12-19T20:46:03+00:00 CLAIMED->RUNNING
 - 2026-12-19T20:46:03+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U8S4-ravi-REG47/context_pack.md
 - 2026-12-19T20:47:55+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
+- '2026-12-19T21:17:23+00:00 IN_REVIEW->IN_REVIEW review reassigned noema-cross-review -> check-review: review deadline 30m exceeded: submitted 2026-12-19T20:46:03+00:00, age 31m, no cross-review stamp
+  (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+- 2026-12-19T21:44:41+00:00 IN_REVIEW->DONE
 maker_run: Context-1542
 kill_at: '2026-12-19T21:03:23+00:00'
 seal_output: plans/job_instances/PDF-SEG-CONTEXT-U8S4-ravi-REG47/context_pack.md
@@ -175,6 +178,25 @@ side_reviews:
 - by: Context-agent
   verdict: 'yes'
   at: '2026-12-19T20:47:55+00:00'
+reassigned_from: noema-cross-review
+reassigned_to: check-review
+reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-19T20:46:03+00:00, age 31m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+reassigned_at: '2026-12-19T21:17:23+00:00'
+reassign_check_evidence:
+- check context_pack exit 0
+- check hq_note exit 0
+- sha256 plans/job_instances/PDF-SEG-CONTEXT-U8S4-ravi-REG47/context_pack.md 6a4827c18a3f53124293231642614bb2330ec39b47e897e7766df3e61e4c40cf
+- sha256 plans/job_instances/PDF-SEG-CONTEXT-U8S4-ravi-REG47.files/submit.md 23fe7ba22bb896663f7227490762b0c942021b1195916760bfa1879e5eac902d
+- sha256 plans/job_instances/PDF-SEG-CONTEXT-U8S4-ravi-REG47/context_pack.md 6a4827c18a3f53124293231642614bb2330ec39b47e897e7766df3e61e4c40cf
+reviewed_at: '2026-12-19T21:44:41+00:00'
+review_wait_minutes: 58.6
+review:
+  by: noema-n3207
+  verdict: 'yes'
+  evidence: 'cross-review PASS n-3207 (Noema non-maker, DONE stamp landed by ravi per n-3207/r-2545; deliverable checks rerun live 2/2 exit 0, reassigned check-review after 30m deadline): sampled 5 claims:
+    (1) segment S4 index 4/4; (2) panels P11-P15 carrying B082.4-B082.8 no consolidations; (3) P11/P14 silent; (4) P12/P13/P15 balloon words byte-identical to paired noema copy; (5) S3 carry-in not repeated;
+    wrong-count 0/5, cites pin @7942a4e2 flagged vs noema @9b9577ec non-blocking, transcript sha f120a07aba8fe00715412cc6377198afaec66cff, cites/blobs resolved'
+  at: '2026-12-19T21:44:41+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

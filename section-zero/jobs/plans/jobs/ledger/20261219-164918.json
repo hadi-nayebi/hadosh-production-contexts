@@ -1,0 +1,199 @@
+[
+ {
+  "job_id": "GAPS-1236a",
+  "author": "ravi",
+  "files": [
+   "plan/GLOSSARY.md",
+   "plan/LIFECYCLE_GAPS.md",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 12,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C059/C110 pause/count mark gate row70",
+  "enqueued_at": 1797702199.22685
+ },
+ {
+  "job_id": "GAPS-1336b",
+  "author": "ravi",
+  "files": [
+   "plan/GLOSSARY.md",
+   "plan/LIFECYCLE_GAPS.md",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C112/C191/C110 write() refuses garbage redo/attempt trail marks; row71; selftest 1154/1154",
+  "enqueued_at": 1797706194.6925793
+ },
+ {
+  "job_id": "TLDR-B1642",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-1642.md",
+   "hq/lane_wakeup/TestB/20261219-1642.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 42,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1642 picked none exit4",
+  "enqueued_at": 1797716736.0391002
+ },
+ {
+  "job_id": "SPEC-1644a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "plan/GLOSSARY.md",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "glossary refresh: deviation 329",
+  "enqueued_at": 1797716745.5914302
+ },
+ {
+  "job_id": "TLDR-1644b",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U8S4-ravi-REG47.md",
+   "job_instances/PDF-SEG-DRAFT-U7S3-ravi-REG22.md"
+  ],
+  "deletes": [],
+  "lines_added": 35,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "DONE stamps REG22-ravi (n-3211 cross-PASS) + REG47-ravi (n-3207 cross-PASS), checks rerun green; REG21 held by rule34 side-evidence gate",
+  "enqueued_at": 1797716758.8225927
+ },
+ {
+  "job_id": "TLDR-1641",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-1641-resp.md",
+   "hq/lane_wakeup/Context/20261219-1641-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1641",
+  "enqueued_at": 1797716769.606186
+ },
+ {
+  "job_id": "TLDR-1643",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-1642-resp.md",
+   "hq/lane_wakeup/TestB/20261219-1642-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1642 accept",
+  "enqueued_at": 1797716779.2899806
+ },
+ {
+  "job_id": "TLDR-1644c",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U7S2-ravi-REG21.md"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "DONE stamp REG21-ravi (n-3211 cross-PASS) after side-review re-stamp over gate-invalid evidence; checks rerun green",
+  "enqueued_at": 1797716833.6390004
+ },
+ {
+  "job_id": "RD-Context-21471834",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U6S4-noema-REG20.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "review deadline reassign 2 (REVFALLBACK-0034)",
+  "enqueued_at": 1797716843.2090049
+ },
+ {
+  "job_id": "LIAISON-1643",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/team_ravi/liaison-20261219-1646-2__liaison__1646.md",
+   "hq/team_ravi/liaison-20261219-1646__liaison__1646.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "liaison 16:43 n-3212 takeover A-1483",
+  "enqueued_at": 1797716844.1115942
+ },
+ {
+  "job_id": "SWEEP-1649",
+  "author": "ravi",
+  "files": [
+   "context/assets/RECON_U6_U7_EVIDENCE.md",
+   "hq/team_ravi/context-20261219-1645__context__1645.md",
+   "hq/team_ravi/testb-20261219-1646__testb__1646.md"
+  ],
+  "deletes": [],
+  "lines_added": 234,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "RECON_U6_U7_EVIDENCE.md": [
+    0,
+    31531
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

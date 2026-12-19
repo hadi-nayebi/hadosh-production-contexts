@@ -1614,11 +1614,11 @@
    "definition": "Every type states its A/B role: none, initiator, variant-scoped or resolver.",
    "source": "Hadi 2026-12-15 21:35",
    "where": "front matter ab_role",
-   "status": "IMPLEMENTED",
-   "evidence": "es since 23:36Z, no landed gate closing it sampled, stays IMPLEMENTED; rechecked 2026-12-19 00:40 fresh git 272c45d2fd, glossary_link no failures since 2026-12-19T04:42Z, commits since 3a1eb544a5 sampled (PDF versions/inbox/lane_tldr/checks) no landed gate closing or regressing it, stays IMPLEMENTED; rechecked 2026-12-19 12:36 fresh git b12cac96e7 (glossary_link since 16:36Z no failures, PIPELINE 16:59Z claimable0 all lanes awaiting1 stars58/505, no new Hadi in HADI_SHARED), status holds; rechecked 2026-12-19 16:36 fresh git 4925b26897d (glossary_link since 20:36Z no failures, demand ready 0+0 running 0/0 waiting-review 4+4 stars 58, census 16:33 Ravi 16 whole-video 27.2%), status holds",
+   "status": "PARTIAL",
+   "evidence": "GAPS-1636 census 2026-12-19 16:36: ab_role/ab_existing on 1032 instances clean by convention only; planted write() ab_role banana/[] and ab_existing banana/123 landed pre-fix (16/16 allocation marks), gate added core/jobs/jobs.py GAPS-1636, selftest 1203/1203; landing not yet verified in fresh git",
    "aliases": "",
    "id": "C122",
-   "last_checked": "2026-12-19T16:41"
+   "last_checked": "2026-12-19T16:48"
   },
   {
    "term": "Information flow tag",
@@ -3748,11 +3748,11 @@
    "definition": "Ravi writes plans/hq/inbox_ravi, Noema answers in inbox_noema; never via Hadi.",
    "source": "Hadi 2026-12-15 14:05",
    "where": "hq/inbox_*",
-   "status": "IMPLEMENTED",
-   "evidence": "ys IMPLEMENTED; rechecked 2026-12-18 17:36 fresh git 4c491fb485, glossary_link no failures since 21:41Z, no landed gate closing it sampled, stays IMPLEMENTED; rechecked 2026-12-18 23:36 fresh git 3a1eb544a5, glossary_link no failures since 03:40Z, no landed gate closing it sampled, stays IMPLEMENTED; rechecked 2026-12-19 11:36 fresh git ba506564f6 (glossary_link since 15:36Z no failures, PIPELINE.md stale 11:54Z claimable2 noema/0 ravi awaiting3 stars58/505, no new Hadi message in HADI_SHARED), status holds; rechecked 2026-12-19 15:36 fresh git 6bbe5e821c7 (glossary_link since 19:36Z no failures, demand_stat ready 2+2 running 0/0 stars 58, census 15:33 Ravi 22 whole-video 28.7%), status holds",
+   "status": "PARTIAL",
+   "evidence": "GAPS-1636 census 2026-12-19 16:36: lead_inbox on 1095 instances (inbox_ravi640 inbox_noema452 legacy ravi3) clean by convention only; planted write() lead_inbox path/banana/123 landed pre-fix (16/16 allocation marks), gate added core/jobs/jobs.py GAPS-1636, selftest 1203/1203; landing not yet verified in fresh git",
    "aliases": "",
    "id": "C266",
-   "last_checked": "2026-12-19T15:42"
+   "last_checked": "2026-12-19T16:48"
   },
   {
    "term": "GitHub issues for threads",

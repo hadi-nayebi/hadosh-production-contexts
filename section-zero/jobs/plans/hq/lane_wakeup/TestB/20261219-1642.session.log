@@ -1,0 +1,19 @@
+session_id: a5ddcf81-b81b-438d-87fe-c41b1795201c
+16:43:28 step 1 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+16:43:28 step 1 EXIT 0 seen 
+16:43:28 step 2 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+16:43:28 step 2 EXIT 0 🔴 REPEATED A-37 MINT · Mint or unstick ravi-side claimable work for TestB (picked none: 8 noema candidates skipped, only 2 ravi candidates both claim-refused) · evidence: TestB 1907 lane_wake exi
+16:43:28 step 3 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+16:43:29 step 3 EXIT 0 growth 
+16:43:29 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1642 --side ravi --claim
+16:44:14 step 4 EXIT 4 REVIEW-DEADLINE PDF-SEG-DRAFT-U6S4-noema-REG20: side-review-owed -> - REVIEW-DEADLINE PDF-SEG-CONTEXT-U8S4-noema-REG47: side-review-owed -> - REVIEW-DEADLINE commit: RD-TestB-21435463 exit 0 [lane Tes
+16:44:29 DECIDE picked none exit4; Noema stopped 16:42 ruling noted, reviews route to Ravi non-maker not noema
+16:44:51 step 5 RUN python3 plans/hq/asks.py add --help
+16:44:51 step 5 EXIT 0 help read
+16:45:00 step 6 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind LANE --resp picker --concept C188 --what 'Picker still blocks all 7 candidates on noema side-review/cross-review after Hadi 16:42 Noema stopped, Ravi runs all reviews: allow Ravi non-maker fallback stamps' --evidence 'TestB 1642 lane_wake exit4, 4 noema SUBMITTED awaiting own-side, 3 ravi IN_REVIEW awaiting other side'
+16:45:01 step 6 EXIT 0 ask add attempted, see TLDR
+16:45:08 step 7 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind LANE --resp allocation --concept C188 --what picker-noema-stopped-fallback --evidence TestB1642-exit4
+16:45:08 step 7 EXIT 0 ask registered
+16:45:29 DECIDE TLDR critique pass1 shapes/none-stamps pass2 counts vs lane_wake exit4 and queue census
+16:45:29 step 8 RUN python3 plans/context/jobcommit.py TLDR-B1642 TestB-1642-picked-none --files plans/hq/lane_wakeup/TestB/20261219-1642.md plans/hq/lane_wakeup/TestB/20261219-1642.session.log plans/hq/asks.jsonl --author ravi
+16:45:36 step 8 EXIT 0 queued TLDR-B1642

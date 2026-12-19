@@ -118,7 +118,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U7S3-ravi-REG22
 type_version: 20
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG22 (graduated PDF-SEG-DRAFT re-tested at current type version v20; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-07
   S3 panels P5,P6 beats B071,B076 from DONE PDF-SEG-CONTEXT-U7S3-ravi-REG42 context pack (same pack both sides) and DONE PDF-SEGMENT-U7-pool-PROD segments.json. Why this fill: REG20 covered unit-06 S4 draft;
@@ -224,6 +224,7 @@ history:
 - 2026-12-19T21:27:33+00:00 CLAIMED->RUNNING
 - 2026-12-19T21:27:33+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-DRAFT-U7S3-ravi-REG22/draft.json
 - 2026-12-19T21:30:40+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
+- 2026-12-19T21:44:40+00:00 IN_REVIEW->DONE
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 kill_at: '2026-12-19T21:45:00+00:00'
 seal_output: plans/job_instances/PDF-SEG-DRAFT-U7S3-ravi-REG22/draft.json
@@ -237,6 +238,16 @@ side_reviews:
 - by: TestB-agent
   verdict: 'yes'
   at: '2026-12-19T21:30:40+00:00'
+reviewed_at: '2026-12-19T21:44:40+00:00'
+review_wait_minutes: 17.1
+review:
+  by: noema-n3211
+  verdict: 'yes'
+  evidence: 'cross-review PASS n-3211 (Noema non-maker panel-by-panel, DONE stamp landed by ravi per n-3211; deliverable checks rerun live 5/5 exit 0): sampled 5 claims: (1) P5/B071 balloon 1 verbatim in
+    locked transcript blob b7665d70ee2bad3d31558c253ffbe3f121569a40; (2) P6/B076 balloons 2/2 verbatim same transcript sha pin; (3) purpose verbatim in REG42 context pack; (4) axis_labels [] both panels,
+    no axis trigger in brief/effect; (5) brief+prompt files present per panel carrying panel_id, prompt exact no-text and no-axis-labels lines; wrong-count 0/5, 0/4 panels wrong across REG21+REG22, skill_sha
+    ebec009f, cites/blobs resolved'
+  at: '2026-12-19T21:44:40+00:00'
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
