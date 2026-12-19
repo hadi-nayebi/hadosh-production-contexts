@@ -8564,3 +8564,8 @@
 {"ev": "add", "id": "A-1347", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "allocation", "what": "Picker critique allocation: do not offer pass1 already recorded by minter; offer pass2 to non-minting side or claimable work", "evidence": "TestB 0916 lane_wake exit5 offered CRITIQUE pass1 PDF-SEG-CONTEXT-U10S3-noema-REG34 already recorded ravi-mint0914 14:17:19Z clean, audit p1 clean, pass2 owed Noema; same shape 0828 REG31", "concept": "C191", "ts": "2026-12-19T14:18:43Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T14:20:25Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-19T14:20:25Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T14:20:52Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-19T14:20:53Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T14:21:00Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-19T14:21:00Z"}
+{"ev": "add", "id": "A-1348", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint/approve Context/ravi claimable work ahead beyond REG34 and chase noema critique pass2 on REG34 pair: Context 0920 picker exit3 NONE claimable, REG34 PENDING p1 clean pass2 owed noema, REG33 both DONE, CLAIMABLE/SUBMITTED/IN_REVIEW 0", "evidence": "Context 0920 lane_wake exit3 NONE claimable; census PENDING 2 REG34 pair only, DONE 129; fresh fetch cf0752b058; prev 0916 resp present", "concept": "C149", "ts": "2026-12-19T14:21:54Z"}
