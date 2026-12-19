@@ -1,6 +1,6 @@
 {
   "side": "noema",
-  "updated_est": "2026-12-18 20:18",
+  "updated_est": "2026-12-18 21:41",
   "commit": "2801b67b4597c65f3f36cdf1b14f1dce8bd143bd",
   "units": {
     "6": {
@@ -123,5 +123,13 @@
     }
   },
   "approvals": 0,
-  "calibration_note": "Hadi 2026-12-18 17:46 EST rejected U6 v3 (cold 67) still garbage: flat schematic/diagram panels cap below 50 on his scale; approved kind is rich illustrated panels, actually illustrated, not PIL diagrams asserting concept with labels. All U6-U14 cold scores in this file are pre-calibration and must not be read as Hadi-scale; illustrated rebuild required before any >50 claim."
+  "calibration_note": "Hadi 2026-12-18 17:46 EST rejected U6 v3 (cold 67) still garbage: flat schematic/diagram panels cap below 50 on his scale; approved kind is rich illustrated panels, actually illustrated, not PIL diagrams asserting concept with labels. All U6-U14 cold scores in this file are pre-calibration and must not be read as Hadi-scale; illustrated rebuild required before any >50 claim.",
+  "role": "U1-U5 review",
+  "assignment": "Hadi 21:37 via r-2351/r-2352: stop U6-U14 PDF builders; review U1-U5 PDF vs video/JSON/audio/assets/camera, 5-pass self-review per flag, ~12 verified flags, never pad, no fixes applied",
+  "review_u1_u5": {
+    "candidates": 0,
+    "verified": 0,
+    "rejected": 0,
+    "coverage": "not started at assignment; first unit next wake/main action"
+  }
 }
