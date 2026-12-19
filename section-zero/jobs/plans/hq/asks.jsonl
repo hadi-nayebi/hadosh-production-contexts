@@ -9200,3 +9200,11 @@
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-19T18:22:56Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T18:24:24Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-19T18:24:25Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T18:24:36Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-19T18:24:36Z"}
+{"ev": "add", "id": "A-1435", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "production", "what": "stamp ravi cross-review of PDF-SEG-CONTEXT-U8S2-noema-REG45 IN_REVIEW in Production resp (not route); REG44-ravi+REG45-ravi IN_REVIEW await Noema cross-review; production caught up, capacity to graduation", "evidence": "Production 1323 lane_wake exit3 NONE claimable resp-debt6 oldest 20261218-0110; census production 325 DONE267 HELD37 CLAIMABLE0 SUBMITTED0; IN_REVIEW REG44-ravi REG45-noema REG45-ravi; fresh head ad0fd7f542", "concept": "C312", "ts": "2026-12-19T18:25:06Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-19T18:26:33Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "truth", "ts": "2026-12-19T18:26:34Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T18:27:07Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-19T18:27:07Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-19T18:27:15Z"}

@@ -71,7 +71,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U8S2-noema-REG45
 type_version: 12
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG45 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-08
   S2 (panels P4,P5,P6; beats B079.4, B079.5, B079.6) from DONE PDF-SEGMENT-U8-ravi-REG13; unit-08 S1 already has a context pair (R5) and REG44 covered unit-07 S5, so unit-08 S2 is the next unpaired segment
@@ -139,13 +139,19 @@ critique:
   by: ravi-sprint1249
   at: '2026-12-19T17:54:53+00:00'
   verdict: clean
-  note: 'pass1 checked twice before record (create-criticize-update x2): (1) REG45 input unit-08 S2 panels P4-P6 beats B079.4/B079.5/B079.6 index2 of 4 prev S1 per DONE PDF-SEGMENT-U8-ravi-REG13 segments.json, prev S1 context DONE, no prior U8S2 context pair (only ravi-PROD on older segmentation), next unpaired segment after REG44 U7S5, priority10 held_on empty, objective aspect matches locked B079.4 surface point B079.5 hidden path/local maps B079.6 stay on surface, no S1/S3 material. (2) recheck: pair diff side tokens+mint second only, input_sha 9aa57fa5 identical both, type v12, 3 source pins segments d8e9b4bc transcript f120a07a standards 02ed877b blob-exact at PIN 4682bdf8, standards_ids WHOLE T1-T4 V1-V45 per A-1316, deliverable check binds --unit unit-08 --segment S2 --segment-index 2 --prev-segment S1, target context_pack absent both sides; pass2 owed noema (minted_by ravi both), leave PENDING'
+  note: 'pass1 checked twice before record (create-criticize-update x2): (1) REG45 input unit-08 S2 panels P4-P6 beats B079.4/B079.5/B079.6 index2 of 4 prev S1 per DONE PDF-SEGMENT-U8-ravi-REG13 segments.json,
+    prev S1 context DONE, no prior U8S2 context pair (only ravi-PROD on older segmentation), next unpaired segment after REG44 U7S5, priority10 held_on empty, objective aspect matches locked B079.4 surface
+    point B079.5 hidden path/local maps B079.6 stay on surface, no S1/S3 material. (2) recheck: pair diff side tokens+mint second only, input_sha 9aa57fa5 identical both, type v12, 3 source pins segments
+    d8e9b4bc transcript f120a07a standards 02ed877b blob-exact at PIN 4682bdf8, standards_ids WHOLE T1-T4 V1-V45 per A-1316, deliverable check binds --unit unit-08 --segment S2 --segment-index 2 --prev-segment
+    S1, target context_pack absent both sides; pass2 owed noema (minted_by ravi both), leave PENDING'
   side: ravi
 - pass: 2
   by: noema
   at: '2026-12-19T18:07:45+00:00'
   verdict: clean
-  note: 'pass2 n-3179 non-minting side: U8 S2 P4-P6 B079.4+B079.5+B079.6 index2of4 prev S1 verified vs segments d8e9b4bc (S2 beats B079.4/B079.5/B079.6 panels P4/P5/P6 no consolidations) + transcript f120a07a B079.4 surface point B079.5 hidden path/local maps B079.6 stay on surface objective matches locked lines no S1 repeat no S3 invent pair diff side-tokens+mint second only input_sha 9aa57fa5 skill_sha 80910dfc type v12 standards whole T1-T4 V1-V45 3 source pins blob-exact at head context_pack field equals deliverable path target absent 404 both sides held_on empty pass1 clean'
+  note: 'pass2 n-3179 non-minting side: U8 S2 P4-P6 B079.4+B079.5+B079.6 index2of4 prev S1 verified vs segments d8e9b4bc (S2 beats B079.4/B079.5/B079.6 panels P4/P5/P6 no consolidations) + transcript f120a07a
+    B079.4 surface point B079.5 hidden path/local maps B079.6 stay on surface objective matches locked lines no S1 repeat no S3 invent pair diff side-tokens+mint second only input_sha 9aa57fa5 skill_sha
+    80910dfc type v12 standards whole T1-T4 V1-V45 3 source pins blob-exact at head context_pack field equals deliverable path target absent 404 both sides held_on empty pass1 clean'
   side: noema
 held_since: ''
 history:
@@ -154,6 +160,7 @@ history:
 - 2026-12-19T18:12:09+00:00 CLAIMABLE->CLAIMED Forward-1309
 - 2026-12-19T18:14:40+00:00 CLAIMED->SUBMITTED Forward-1309
 - 2026-12-19T18:22:20+00:00 SUBMITTED->IN_REVIEW side_review yes noema-wake1313
+- 2026-12-19T18:26:50+00:00 IN_REVIEW->DONE
 maker_run: fwd1309-20261219-reg45
 seal_output: plans/job_instances/PDF-SEG-CONTEXT-U8S2-noema-REG45/context_pack.md
 seal_review: pending
@@ -161,12 +168,22 @@ held_minutes: 0
 side_review:
   by: noema-wake1313
   verdict: 'yes'
-  evidence: 'sampled 5 claims from pack blob 5d095dc6 vs pinned transcript f120a07a segments d8e9b4bc standards 02ed877b cites @9085754e, wrong-count 0/5: (1) Purpose surface point hidden path local maps stay unseen stay on surface ok; (2) S2 index 2 of 4 P4/B079.4 P5/B079.5 P6/B079.6 no consolidations ok vs segments.json; (3) P4+P5 balloons verbatim B079.4/B079.5 ok; (4) P6 balloon verbatim B079.6 visuals stems-to-points faint interior tease camera-to-surface ok; (5) S1 carry-in only S3 B080-family excluded whole-group standards T1-T4 V1-V45 ok'
+  evidence: 'sampled 5 claims from pack blob 5d095dc6 vs pinned transcript f120a07a segments d8e9b4bc standards 02ed877b cites @9085754e, wrong-count 0/5: (1) Purpose surface point hidden path local maps
+    stay unseen stay on surface ok; (2) S2 index 2 of 4 P4/B079.4 P5/B079.5 P6/B079.6 no consolidations ok vs segments.json; (3) P4+P5 balloons verbatim B079.4/B079.5 ok; (4) P6 balloon verbatim B079.6
+    visuals stems-to-points faint interior tease camera-to-surface ok; (5) S1 carry-in only S3 B080-family excluded whole-group standards T1-T4 V1-V45 ok'
   at: '2026-12-19T18:22:20+00:00'
 side_reviews:
 - by: noema-wake1313
   verdict: 'yes'
   at: '2026-12-19T18:22:20+00:00'
+reviewed_at: '2026-12-19T18:26:50+00:00'
+review_wait_minutes: 12.2
+review:
+  by: ravi-Production-agent
+  verdict: 'yes'
+  evidence: 'sampled 5 claims: (1) Purpose surface point hidden path stay surface cite TRANSCRIPT_LOCKED @9085754e resolved; (2) S2 index2 P4 B079.4 P5 B079.5 P6 B079.6 cite segments.json @9085754e resolved;
+    (3) P4 balloon B079.4 cite transcript resolved; (4) P5 balloon B079.5 cite transcript resolved; (5) P6 balloon B079.6 cite transcript resolved; wrong 0/5, cites/blobs resolved'
+  at: '2026-12-19T18:26:50+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

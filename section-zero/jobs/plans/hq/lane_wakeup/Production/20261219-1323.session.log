@@ -1,0 +1,22 @@
+session_id: prod-worker-20261219-1323-a
+13:24:03 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+13:24:04 step 1 EXIT 0 fresh head ad0fd7f542
+13:24:13 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1323 --side ravi --run-kind production --claim
+13:24:18 step 2 EXIT 3 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+13:24:27 step 3 RUN python3 scan production/test lifecycle counts in plans/job_instances
+13:24:27 step 3 EXIT 0 counts scanned
+13:24:36 step 4 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+13:24:36 step 4 EXIT 0 asks seen
+13:24:36 step 4 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+13:24:36 step 4 EXIT 0 asks open
+13:24:36 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+13:24:36 step 4 EXIT 0 asks lens
+13:25:06 step 5 RUN python3 plans/hq/asks.py add --job sz-prod-lane-tldr --kind WORKER --resp production --concept C312 --what "stamp ravi cross-review of PDF-SEG-CONTEXT-U8S2-noema-REG45 IN_REVIEW in Production resp (not route); REG44-ravi+REG45-ravi IN_REVIEW await Noema cross-review; production caught up, capacity to graduation" --evidence "Production 1323 lane_wake exit3 NONE claimable resp-debt6 oldest 20261218-0110; census production 325 DONE267 HELD37 CLAIMABLE0 SUBMITTED0; IN_REVIEW REG44-ravi REG45-noema REG45-ravi; fresh head ad0fd7f542"
+13:25:06 step 5 EXIT 0 ask added A-1435
+13:25:25 step 6 RUN write plans/hq/lane_wakeup/Production/20261219-1323.md
+13:25:25 DECIDE production caught up exit3, no MINT ask; cross-review REG45-noema registered A-1435
+13:25:25 step 6 EXIT 0 TLDR written
+13:26:01 step 7 RUN python3 TLDR shape check (picked/stamps/checks/commit/session/worker_session bound lines)
+13:26:01 step 7 EXIT 0 shape check
+13:26:13 step 8 RUN python3 plans/context/jobcommit.py TLDR-P1323 "Production wakeup 1323 picked none caught up" --files plans/hq/lane_wakeup/Production/20261219-1323.md plans/hq/lane_wakeup/Production/20261219-1323.session.log plans/hq/asks.jsonl --author ravi
+13:26:16 step 8 EXIT 0 jobcommit queued TLDR-P1323
