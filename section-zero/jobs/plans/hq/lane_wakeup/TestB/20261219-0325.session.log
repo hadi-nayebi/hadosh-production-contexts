@@ -1,0 +1,11 @@
+session_id: testb-0325-91894569
+03:26:36 step 1 RUN git fetch repo + asks seen/open/lens --job sz-testb-lane-tldr + read prev 0323 (resp absent) + OPS-LANE-WAKEUP v15
+03:27:16 step 1 EXIT 0 fetch 6b39cfabfe asks open 200 oldest A-37 age 751 runs/3377m lens communication prev 0323 resp absent
+03:27:16 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0325 --side ravi --claim
+03:27:42 step 2 EXIT 3 NONE claimable resp-debt 6 oldest 20261218-1603 running own none blocked own none
+03:27:42 step 3 RUN python3 plans/core/jobs/demand_stat.py
+03:28:09 step 3 EXIT 0 demand 230/100 ravi 0 ready/0 running/0 waiting review noema 0/0/0 stars 55 graduated 9/101 fresh dce40b66a6
+03:28:09 DECIDE picked none is mint fault repeats A-1180/A-37; communication lens: resp-debt 6 and 200 open asks mean TLDRs land but resps/asks do not close
+03:28:09 step 4 RUN asks.py add MINT picked-none
+03:28:43 step 4 EXIT 0 ask A-1181
+03:28:43 step 5 RUN write TLDR + jobcommit TLDR-B0325
