@@ -1,0 +1,2 @@
+instance: PDF-SEG-CONTEXT-U10S5-noema-REG36
+result: context pack built for unit-10 S5 (P19-P22, B088.2/B088.3/B088.4/B088.5) from locked transcript and DONE segments; one Purpose claim, carry_in unit-10/S4, standards T1-T4 V1-V45 whole groups, all claims cited at 4934b74f859d; only three dimensions pictured at a time so the origin moves, phantom origins like boats and houses spread each family apart, about fifty dimensions in one picture, no S4 step-back/path/boat-direction repeat and no S6 boat-through-every-one/token-space/whole-words material
