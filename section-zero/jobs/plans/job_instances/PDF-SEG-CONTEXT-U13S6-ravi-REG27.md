@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U13S6-ravi-REG27
 type_version: 12
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION round REG27 (graduated PDF-SEG-CONTEXT re-tested at current type version v12; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-13 S6 (panels P13,P14; beats B104.2,B104.3, no consolidations) from DONE PDF-SEGMENT-U13-ravi-PROD; no SEG-CONTEXT test or regression round has ever run on unit-13 S6 (earlier unit-13: S1 REG10,
@@ -163,9 +163,19 @@ history:
 - 2026-12-19T12:05:27+00:00 CLAIMABLE->CLAIMED by TestB-0704
 - 2026-12-19T12:06:58+00:00 CLAIMED->RUNNING
 - 2026-12-19T12:06:58+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U13S6-ravi-REG27/context_pack.md
+- 2026-12-19T12:15:46+00:00 SUBMITTED->IN_REVIEW side-review yes by sprint0711-agent
 maker_run: TestB-0704
 kill_at: '2026-12-19T12:25:27+00:00'
 seal_output: plans/job_instances/PDF-SEG-CONTEXT-U13S6-ravi-REG27/context_pack.md
+side_review:
+  by: sprint0711-agent
+  verdict: 'yes'
+  evidence: '0711 side-review: run-checks exit0 CHECKS GREEN; B104.2/B104.3 verbatim, P13/P14 no consolidations, carry_in unit-13/S5, one Purpose, reviewer != maker TestB-0704, 0/5 wrong'
+  at: '2026-12-19T12:15:46+00:00'
+side_reviews:
+- by: sprint0711-agent
+  verdict: 'yes'
+  at: '2026-12-19T12:15:46+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
