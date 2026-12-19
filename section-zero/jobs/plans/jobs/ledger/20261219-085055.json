@@ -1,0 +1,69 @@
+[
+ {
+  "job_id": "TLDR-B0847",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261219-0847.md",
+   "hq/lane_wakeup/TestB/20261219-0847.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 51,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0847 picked none CLAIMABLE 0",
+  "enqueued_at": 1797688184.7900102
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-0813-N3126",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/76130.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-19 09:19 EST",
+  "enqueued_at": 1797688194.1270099
+ },
+ {
+  "job_id": "TLDR-0848",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261219-0847-resp.md",
+   "hq/lane_wakeup/TestB/20261219-0847-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0847 accept",
+  "enqueued_at": 1797688213.15636
+ },
+ {
+  "job_id": "SWEEP-0850",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0845-resp.md",
+   "hq/team_ravi/context-20261219-0848__context__0848.md",
+   "hq/team_ravi/production-20261219-0848__production__0848.md"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
