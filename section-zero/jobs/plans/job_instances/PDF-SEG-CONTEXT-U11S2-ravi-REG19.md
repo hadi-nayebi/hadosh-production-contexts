@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U11S2-ravi-REG19
 type_version: 12
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'REGRESSION round REG19 (graduated PDF-SEG-CONTEXT re-tested at current type version v12; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-11 S2 (panels P4,P5,P6; beats B095.3,B095.4,B095.5, no consolidations) from DONE PDF-SEGMENT-U11-ravi-PROD; no SEG-CONTEXT test or regression round has ever run on unit-11 S2 (earlier unit-11: S3
@@ -147,8 +147,15 @@ critique:
   side: ravi
   fixes:
   - standards_sha=02ed877b55a3918d22303713c825040800d81cb2
+- pass: 2
+  by: noema-antistall0448
+  at: '2026-12-19T09:52:41+00:00'
+  verdict: clean
+  note: 'pass2 non-minting noema answering r-2447: first-ever U11S2 SEG-CONTEXT round distinct S3/S5/S6/S4 REG9/16/17/18, deps SEGMENT-U11-PROD + SEG-CONTEXT-U11S1-PROD DONE per pass1, standards_sha 02ed877b fixed, targets absent, held_on empty pri3, input_sha cd86c660 skill_sha 80910dfc; paired noema copy minted same batch'
+  side: noema
 history:
 - 2026-12-19T09:45:07+00:00 PLANNED->PENDING minted
+- 2026-12-19T09:52:41+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-antistall0448
 maker_run: ''
 ---
 # PDF-SEG-CONTEXT — Segment context pack
