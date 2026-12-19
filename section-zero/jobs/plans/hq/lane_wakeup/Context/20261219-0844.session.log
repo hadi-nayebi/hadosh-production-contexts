@@ -1,0 +1,9 @@
+session_id: ctx-worker-20261219-0844-8584
+08:46:19 step 1 RUN git fetch muse/sz-jobs + asks seen/open/lens + lane_wake claim
+08:46:44 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0844 --side ravi --claim
+08:47:03 step 2 EXIT 4 NONE claimable, 3 SKIPPED own/other SUBMITTED
+08:47:03 step 3 RUN census jobs.py list + grep lifecycles
+08:47:30 step 3 EXIT 0 CLAIMABLE 0 PENDING 2 REG32 pair SUBMITTED 1 noema REG31 IN_REVIEW 2 ravi REG31+P15
+08:47:30 step 4 RUN asks.py add MINT picked-none
+08:47:47 step 4 EXIT 0 ask A-1330, TLDR written
+08:47:47 step 5 RUN jobcommit TLDR-0844

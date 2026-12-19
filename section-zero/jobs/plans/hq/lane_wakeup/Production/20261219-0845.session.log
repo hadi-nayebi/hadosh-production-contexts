@@ -1,0 +1,17 @@
+session_id: prod-20261219-0845-b1d4a219
+08:45:04 step 0 RUN date/mkdir/ls lane files
+08:45:04 step 0 EXIT 0 stamp 20261219-0845 files exist
+08:45:24 step 1 RUN git fetch fresh muse/sz-jobs + read OPS-LANE-WAKEUP
+08:45:38 step 2 RUN git branch -a / log origin muse/sz-jobs in repo
+08:45:39 step 2 EXIT 0 checked remote ref
+08:46:03 step 3 RUN asks seen/open/lens + read prev 0841 wakeup/resp
+08:46:03 step 3 EXIT 0 asks checked prev read
+08:46:11 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0845 --side ravi --run-kind production --claim
+08:46:17 step 4 EXIT 3 lane_wake production claim
+08:46:32 step 5 RUN census production instances + IN_REVIEW/SUBMITTED
+08:46:32 step 5 EXIT 0 census done
+08:47:11 DECIDE picked none caught up: 0 claimable/submitted production, 37 HELD all C173 calibration, no MINT ask per ASK CONTRACT; capacity to graduation
+08:47:32 step 6 RUN write TLDR 20261219-0845.md
+08:47:32 step 6 EXIT 0 TLDR written
+08:47:40 step 7 RUN jobcommit TLDR-P0845
+08:47:40 step 7 EXIT 0 jobcommit TLDR-P0845
