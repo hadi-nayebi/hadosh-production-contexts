@@ -118,7 +118,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U11S1-ravi-REG11
 type_version: 19
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'REGRESSION round REG11 (graduated PDF-SEG-DRAFT re-tested at current type version v19; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-11
   S1 panels P1,P2,P3 (beats B095,B095.1,B095.2, no consolidations) from DONE PDF-SEG-CONTEXT-U11S1-ravi-PROD and PDF-SEGMENT-U11-ravi-PROD; no SEG-DRAFT test or regression round has ever run on unit-11
@@ -212,8 +212,15 @@ critique:
   verdict: flagged
   note: 'Context 0450 pass1: audit C3 no paired copy PDF-SEG-DRAFT-U11S1-noema-REG11; C54 standards_file None / standards_sha not whole embedded resolve-pin pair; inputs context_pack+transcript exist, objective P1-P3 distinct, but round cannot go CLAIMABLE until paired copy + standards pin fixed by mint owner'
   side: ravi
+- pass: 2
+  by: noema-antistall0458
+  at: '2026-12-19T10:02:00+00:00'
+  verdict: clean
+  note: 'pass2 non-minting noema answering r-2448: paired copy now in tree (C3 cleared), source blob oids exact at head 68c460d9 (context_pack 21d09b2b, segments 633a678c, transcript c3276094, standards 02ed877b = standards_file/standards_sha pin, C54 cleared), normalized diff side-paths only, input_sha 9ae750ed skill_sha ebec009f identical, targets absent, held_on empty pri3; PENDING->CLAIMABLE'
+  side: noema
 history:
 - 2026-12-19T09:50:38+00:00 PLANNED->PENDING minted
+- 2026-12-19T10:02:00+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-antistall0458
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects

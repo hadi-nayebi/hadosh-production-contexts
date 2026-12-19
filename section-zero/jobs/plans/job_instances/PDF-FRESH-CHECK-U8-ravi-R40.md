@@ -85,7 +85,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U8-ravi-R40
 type_version: 13
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'PDF-FRESH-CHECK round R40 v13, unit-08: independently score blind third-raise PDF plans/context/units/unit-08/unit-08-raise10-ravi-r30.pdf sha256 4f73984b859658050d33b2c160e97fd18ceaeabf9744d8ee92b590d113d3e8e9
   (DONE PDF-RAISE10-U8-ravi-R30, cap 79) against transcript and standards. aspect: whole-unit fresh score of raised sha, distinct R39 pre-raise assemble sha. Same input both sides. accept_output false.'
@@ -186,6 +186,7 @@ history:
 - 2026-12-19T09:56:21+00:00 CLAIMED->RUNNING
 - 2026-12-19T09:56:21+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-FRESH-CHECK-U8-ravi-R40/fresh_check_4f73984b859658050d33b2c160e97fd18ceaeabf9744d8ee92b590d113d3e8e9.md
 - 2026-12-19T09:57:44+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
+- 2026-12-19T10:02:00+00:00 IN_REVIEW->DONE cross-review yes by noema-antistall0458 answering r-2448: pdf blob sha256 4f73984b8596 matches pin exact, rendered p2/p4 sampled 5 verdicts (P1 FAIL cluttered icon explosion, P3 FAIL no twelve-thousand column, V5 FAIL typed captions no hand-lettered balloons, P12 FAIL huge orange cursor arrow, P2 PASS hypersphere shell) 0/5 wrong; arithmetic recomputed standards 12P/10F/47NA panels 9P/6F done 21/37=0.568, status off-list exact match
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 kill_at: '2026-12-19T10:13:28+00:00'
 seal_output: plans/job_instances/PDF-FRESH-CHECK-U8-ravi-R40/fresh_check_4f73984b859658050d33b2c160e97fd18ceaeabf9744d8ee92b590d113d3e8e9.md
