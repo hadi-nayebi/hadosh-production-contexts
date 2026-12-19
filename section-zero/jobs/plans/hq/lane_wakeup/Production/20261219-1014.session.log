@@ -1,0 +1,10 @@
+session_id: prod-worker-20261219-1014-sz
+10:14:50 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP.md
+10:14:52 step 1 EXIT 0 fetch 0fb66dd89f type v15 read
+10:15:00 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+10:16:12 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1014 --side ravi --run-kind production --claim
+10:15:20 step 2 EXIT 0 asks seen/open: 198 open, 198 REPEATED, A-123..A-1350; lens communication
+10:15:30 step 3 EXIT 3 lane_wake NONE claimable, resp-debt 5 oldest 20261218-0110
+10:16:00 step 4 RUN production census grep run_kind/lifecycle
+10:16:10 step 4 EXIT 0 DONE 267 HELD 37 REJECTED 5 INVALIDATED 11 CANCELLED 5, 0 open production
+10:16:20 DECIDE picked none caught up, graduation bottleneck, no new MINT ask per ASK CONTRACT caught-up rule
