@@ -1,0 +1,55 @@
+[
+ {
+  "job_id": "TLDR-2127",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-2126-resp.md",
+   "hq/lane_wakeup/TestB/20261218-2126-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 2126 accept",
+  "enqueued_at": 1797647377.557083
+ },
+ {
+  "job_id": "TLDR-2127c",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2348.lock",
+   "hq/inbox_ravi/r-2348.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 14,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint2127 answer n3033-3035 Hadi U8 bridge",
+  "enqueued_at": 1797647438.2561576
+ },
+ {
+  "job_id": "SWEEP-2131",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261218-2122-resp.md",
+   "hq/team_ravi/context-20261218-2128__context__2128.md"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
