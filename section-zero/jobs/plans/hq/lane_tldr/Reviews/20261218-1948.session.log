@@ -1,0 +1,11 @@
+session_id: Reviews-1948
+RUN sync.py exit 0 head 8b1e8ea2adac7b1bd2e8c385d510114b3a882aba core_remaining 4763 todo 13 fetched diff-first
+RUN read OPS-LANE-TLDR v12 + OPS-LANE-RESPOND v16 + lanes.noema.yaml Reviews=reviewer exit 0
+RUN read previous WAKEUP 20261218-1938 in git resp missing debt=14, n-3018/n-3019 exit 0
+RUN lane_wake.py --lane Reviews --worker Reviews-1948 --side noema --claim exit 0 cross-review REG14-ravi, killed REG14-noema past kill_at
+RUN fetch REG14-ravi deliverables+brief/prompt/draft targeted exit 0 (plate via blob >1MB)
+RUN 5/5 deliverable checks verbatim exit 0 seam 0.261 inset 0.198 lettering 0
+RUN sha256 plate=image 576b4cd2c0d8 1497673B, provenance sample 5/5, source pins 4/4 exact exit 0
+RUN plate viewed exit 0 houseboat warm chimney, cutter searchlight, single glowing marker, 3 unlabelled axes, dark void, no lettering
+DECIDE PASS recommended cross-review yes, minor faint marker arcs not reject D41
+SKIP stamp/push: worker does not stamp, batcher rule prepare locally only, commit queued TLDR-1948

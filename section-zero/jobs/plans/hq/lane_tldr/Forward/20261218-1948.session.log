@@ -1,0 +1,10 @@
+session_id: fwd1948-20261218-lane-occupied-expired
+RUN quota+head sync exit 0 head 1e5bca88bf189f8b01be085163881c4de93288a0 quota 4764
+RUN targeted fetch OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 lanes.noema.yaml Forward-1939 lane_wake/jobs exit 0
+RUN compare 07bef79f...1e5bca88 exit 0 2 commits 30 files 0 new job_instances
+RUN fetch REG14-noema + PIPELINE + n-3019 exit 0
+DECIDE picked none: Forward max_claimed 1 occupied by REG14-noema CLAIMED Forward-1912 kill_at 2026-12-19T00:42:58Z passed unsealed, claimable 0 noema-builder ahead 0
+DECIDE no double-claim, no mint, no side:ravi; seal-or-kill routed to main per n-3019 (worker does not kill another session's claim)
+RUN coherence check.py exit 0
+SKIP full sync set / lane_wake --claim: targeted sync shows 0 new instances and lane occupied expired; claim would double-claim
+BLOCKED none (resp-debt 55 escalation-only)

@@ -127,7 +127,7 @@ drafted_by: 'Ravi v13 baked-lettering gate (deviation C416: pdf_panel_checks let
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U6S1P2-noema-REG14
 type_version: 13
-lifecycle: CLAIMED
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'REGRESSION/quality round REG14 (graduated PDF-PANEL-IMAGE re-tested at current type v13; run_kind test, no star, accept_output false). Input: unit-06 S1 P2 brief + prompt from DONE PDF-SEG-DRAFT-U6S1-ravi-PROD,
   identical both sides, different real input from REG13 P1. Aspect: one generated plate, no lettering (V45 max 0 glyph rows), no seam/inset collage (V40/V42), dark-void COMPUTER SPACE style: same workshop
@@ -166,13 +166,11 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: Forward-1912
-claimed_at: '2026-12-19T00:22:58+00:00'
 maker_run: ''
 held_minutes: 0
 done_at: ''
 own_minutes: ''
-attempts: 0
+attempts: 1
 side: noema
 run_kind: test
 accept_output: false
@@ -225,9 +223,7 @@ overlay_spec_file: plans/job_instances/PDF-PANEL-IMAGE-U6S1P2-noema-REG14/overla
 overlay_record_file: plans/job_instances/PDF-PANEL-IMAGE-U6S1P2-noema-REG14/overlay-record.json
 standards_file: plans/context/STANDARDS.draft.json
 standards_sha: f7d817700202098d0ee408c0d717dc0a9a46651acc3a1a2204db740f7111db29
-skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 input_sha: a5946f49d518da5fa27701101843b36bbd161d1c
-skill_sha: 47434c0c59c689508494bd523cf3cb65ea9ca699fda64c1c6dd537f29755b777
 critique:
 - pass: 1
   by: sprint1837-mint
@@ -248,9 +244,24 @@ history:
 - 2026-12-19T00:02:52+00:00 PLANNED->PENDING minted
 - 2026-12-19T00:20:41+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-19T00:22:58+00:00 CLAIMABLE->CLAIMED by Forward-1912
-kill_at: '2026-12-19T00:42:58+00:00'
-style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
-claimed_head: d0166d90726d2fb2f1f5e98763015c07531df31d
+- 2026-12-19T00:49:39+00:00 CLAIMED->KILLED passed kill_at 2026-12-19T00:42:58+00:00 (20 min)
+- '2026-12-19T00:57:32+00:00 KILLED->CLAIMABLE attempt 1: different worker than Forward-1912 (no seal by kill_at); prompt carries REG14-ravi negative line verbatim: no floor grid, no dotted projections,
+  exactly three plain unlabelled axes from one origin, no lettering; seal or BLOCKED naming artifact before kill_at, never silent expiry'
+killed_count: 1
+attempt_history:
+- id: PDF-PANEL-IMAGE-U6S1P2-noema-REG14
+  by: Forward-1912
+  at: '2026-12-19T00:57:32+00:00'
+  verdict: killed/reactivated
+  cause: 'different worker than Forward-1912 (no seal by kill_at); prompt carries REG14-ravi negative line verbatim: no floor grid, no dotted projections, exactly three plain unlabelled axes from one origin,
+    no lettering; seal or BLOCKED naming artifact before kill_at, never silent expiry'
+changes:
+- 'different worker than Forward-1912 (no seal by kill_at); prompt carries REG14-ravi negative line verbatim: no floor grid, no dotted projections, exactly three plain unlabelled axes from one origin, no
+  lettering; seal or BLOCKED naming artifact before kill_at, never silent expiry'
+claimed_by: ''
+claimed_at: ''
+kill_at: ''
+chain_strikes: 0
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept
