@@ -1,0 +1,15 @@
+session_id: 89440634-7953-4878-bd9c-f5d14bc08ab8
+05:55:55 step 1 RUN read OPS-LANE-WAKEUP.md v15 + previous TLDR/resp 0553
+05:55:58 step 1 EXIT 0 OPS-LANE-WAKEUP v15 read; prev 0553 picked none, resp present
+05:55:58 step 2 RUN git fetch repo muse/sz-jobs; asks seen/open/lens
+05:56:08 step 2 EXIT 0 fetch a8891726aa; asks seen/open exit0 241 open oldest A-37 800 runs; lens allocation
+05:56:08 step 3 RUN lane_wake --lane TestB --worker TestB-0555 --side ravi --claim
+05:56:17 step 3 EXIT 4 NONE claimable, 4 SKIPPED REG13/REG22, resp-debt 6 oldest 20261218-1603
+05:56:17 step 4 RUN scan instance lifecycles for CLAIMABLE/PENDING/SUBMITTED/IN_REVIEW
+05:56:22 step 4 EXIT 0 CLAIMABLE 0 PENDING 5 SUBMITTED 1 noema REG13 IN_REVIEW 3
+05:56:22 step 5 RUN asks.py add MINT picked-none
+05:56:33 step 5 EXIT 0 ask A-1246 added
+05:56:33 step 6 RUN write TLDR 20261219-0555.md
+DECIDE picked none exit4 is mint fault, no hand-pick; reviews owed listed for agent
+05:56:33 step 6 EXIT 0 TLDR written
+05:56:37 step 7 RUN jobcommit TLDR-B0555
