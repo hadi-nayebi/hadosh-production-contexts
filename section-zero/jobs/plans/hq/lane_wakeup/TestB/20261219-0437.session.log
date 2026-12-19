@@ -1,0 +1,28 @@
+session_id: 7ca2736e-faa4-4bc3-8480-b368282ebefe
+04:37:58 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=10 FETCH_HEAD
+04:38:07 step 1 EXIT 0 f64b5eb5bc
+04:38:07 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+04:38:07 step 2 EXIT 0 seen
+04:38:07 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+04:38:08 step 3 EXIT 0 🔴 REPEATED A-37 MINT · Mint or unstick ravi-side claimable work for TestB (picked none: 8 noema candidates skipped, only 2 ravi candidates both claim-refused) · evidence: TestB 1907 lane_wake exit4 NO
+04:38:08 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+04:38:09 step 4 EXIT 0 growth
+04:38:09 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0437 --side ravi --claim
+04:39:07 step 5 EXIT 0 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+04:39:07 DECIDE worker PART A only; PART B agent reviews after TLDR lands
+04:39:10 step 6 RUN read claim instructions 599 lines + instance fm + 6 HISTORY files (U7-PROD-R, U8-noema-R52, TestB 1325 log, 0127 TLDR/resp, _later/PDF-LEGIBILITY)
+04:39:20 step 6 EXIT 0 history read; prior kills were timeout/no-seal, CAL7 renders missing
+04:39:25 step 7 RUN pdffonts/pdfinfo/sha256sum + pdftotext -bbox heights on unit-08-raise10-ravi-r30.pdf
+04:39:30 step 7 EXIT 0 PatrickHand-Regular only, 5pp, sha 4f73984b matches, caption bbox 16.248pt uniform = 12pt em
+04:39:35 step 8 RUN pdftoppm -png -scale-to-x 400 render-1..5 + view render-2/render-3
+04:39:40 step 8 EXIT 0 5 renders 400px; p3 clock P5/P6 captions legible dark-on-light
+04:39:45 step 9 RUN write checklist.json 13 panels pass caption_px 8.06 + submit.md fail_count 0 verdict pass; queue lifecycle census
+04:39:50 step 9 EXIT 0 checklist+submit written; 0 SUBMITTED/IN_REVIEW/CLAIMABLE other, 3 PENDING
+04:39:55 step 10 RUN python3 plans/core/jobs/jobs.py run-checks --live PDF-LEGIBILITY-U8-ravi-R53
+04:39:59 step 10 EXIT 0 CHECKS GREEN 6/6
+04:40:10 step 11 RUN python3 plans/core/jobs/jobs.py seal PDF-LEGIBILITY-U8-ravi-R53 --by TestB-0437 --output checklist.json
+04:40:22 step 11 EXIT 0 SUBMITTED, ENG-seal-04401879 queued 8 files
+04:40:40 step 12 RUN python3 plans/context/jobcommit.py TLDR-B0437 'TestB wakeup 0437 PDF-LEGIBILITY-U8-ravi-R53 submitted pass' --files plans/job_instances/PDF-LEGIBILITY-U8-ravi-R53.md plans/job_instances/PDF-LEGIBILITY-U8-ravi-R53/checklist.json plans/job_instances/PDF-LEGIBILITY-U8-ravi-R53/render-1.png plans/job_instances/PDF-LEGIBILITY-U8-ravi-R53/render-2.png plans/job_instances/PDF-LEGIBILITY-U8-ravi-R53/render-3.png plans/job_instances/PDF-LEGIBILITY-U8-ravi-R53/render-4.png plans/job_instances/PDF-LEGIBILITY-U8-ravi-R53/render-5.png plans/job_instances/PDF-LEGIBILITY-U8-ravi-R53.files/submit.md plans/hq/lane_wakeup/TestB/20261219-0437.md plans/hq/lane_wakeup/TestB/20261219-0437.session.log --author ravi
+04:40:43 step 12 EXIT 0 queued TLDR-B0437 10 files
+04:40:50 step 13 RUN verify TLDR bound lines + SUBMITTED lifecycle + requeue TLDR-B0437 with completed log
+04:40:55 step 13 EXIT 0 TLDR verified, SUBMITTED, requeued TLDR-B0437

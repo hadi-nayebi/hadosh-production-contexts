@@ -106,7 +106,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U8-ravi-R53
 type_version: 17
-lifecycle: CLAIMED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'LEGIBILITY test round 53 unit-08 at v17: judge third-and-final-raise PDF plans/context/units/unit-08/unit-08-raise10-ravi-r30.pdf sha256 4f73984b859658050d33b2c160e97fd18ceaeabf9744d8ee92b590d113d3e8e9,
   produced by DONE PDF-RAISE10-U8-ravi-R30 (cap 79 reached, pair both DONE cross-reviewed); per-panel v17 V43 pin min_caption_px 9 plus banned default-sans; 13 lettered panels, silent S6:P11/S6:P14 excluded,
@@ -168,8 +168,8 @@ redo_of: ''
 deadline: ''
 claimed_by: TestB-0437
 claimed_at: '2026-12-19T09:38:50+00:00'
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-19T09:40:18+00:00'
+own_minutes: 1.5
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -199,7 +199,7 @@ panel_ids:
 - S6:P12
 - S6:P13
 - S6:P15
-maker_run: Context-0524
+maker_run: TestB-0437
 chain_makers:
 - TestB-0407
 - TestB-0819
@@ -268,8 +268,21 @@ history:
 - 2026-12-19T09:27:13+00:00 PLANNED->PENDING minted
 - 2026-12-19T09:36:45+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-antistall0433
 - 2026-12-19T09:38:50+00:00 CLAIMABLE->CLAIMED by TestB-0437
+- 2026-12-19T09:40:18+00:00 CLAIMED->RUNNING
+- 2026-12-19T09:40:18+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U8-ravi-R53/checklist.json
+- 2026-12-19T09:41:10+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 kill_at: '2026-12-19T09:58:50+00:00'
+seal_output: plans/job_instances/PDF-LEGIBILITY-U8-ravi-R53/checklist.json
+side_review:
+  by: TestB-agent
+  verdict: 'yes'
+  evidence: worker checks 6/6, render-3 viewed P5-P8 sphere panels notes legible
+  at: '2026-12-19T09:41:10+00:00'
+side_reviews:
+- by: TestB-agent
+  verdict: 'yes'
+  at: '2026-12-19T09:41:10+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
