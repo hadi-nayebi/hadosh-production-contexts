@@ -1,0 +1,77 @@
+{
+  "instance_id": "PDF-SEG-DRAFT-U6S2-noema-REG18",
+  "unit": "unit-06",
+  "segment": "S2",
+  "panels": [
+    {
+      "panel_id": "P3",
+      "beat_ids": [
+        "B059"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P3",
+          "text": "We could describe these boats with many more properties."
+        },
+        {
+          "panel_id": "P3",
+          "text": "We chose three because we can picture three dimensions at once."
+        }
+      ],
+      "purpose": "swap the three pictured boat properties for a different three, so price, carrying capacity and time on board together turn boats with similar uses toward similar directions",
+      "panel_brief": "One full-frame scene inside the established arrow space: the houseboat and the cutter sit close together on the three pictured axes while many more unchosen boat properties wait beyond those axes as faint extra directions not yet picked. Purpose: swap the three pictured boat properties for a different three, so price, carrying capacity and time on board together turn boats with similar uses toward similar directions.",
+      "effect": "The houseboat and cutter stay placed on the three chosen axes while the many other possible properties remain visible beyond them, unchosen.",
+      "axis_labels": [
+        "size",
+        "age",
+        "speed"
+      ],
+      "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U6S2-noema-REG18/briefs/P3.txt",
+      "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U6S2-noema-REG18/briefs/P3.prompt.txt"
+    },
+    {
+      "panel_id": "P4",
+      "beat_ids": [
+        "B059.1"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P4",
+          "text": "So let's choose a different three."
+        }
+      ],
+      "purpose": "swap the three pictured boat properties for a different three, so price, carrying capacity and time on board together turn boats with similar uses toward similar directions",
+      "panel_brief": "One full-frame scene: a slot machine with three dials rolling through other boat properties, the houseboat and cutter waiting beside it while the dials spin and settle toward a different three properties. Purpose: swap the three pictured boat properties for a different three, so price, carrying capacity and time on board together turn boats with similar uses toward similar directions.",
+      "effect": "The three slot-machine dials roll through other properties for about two seconds with no narration, then begin to settle on a different three.",
+      "axis_labels": [],
+      "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U6S2-noema-REG18/briefs/P4.txt",
+      "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U6S2-noema-REG18/briefs/P4.prompt.txt"
+    },
+    {
+      "panel_id": "P5",
+      "beat_ids": [
+        "B060"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P5",
+          "text": "Try price, how much a boat can carry, and the time people spend on board."
+        },
+        {
+          "panel_id": "P5",
+          "text": "Together, they turn boats with similar uses toward similar directions."
+        }
+      ],
+      "purpose": "swap the three pictured boat properties for a different three, so price, carrying capacity and time on board together turn boats with similar uses toward similar directions",
+      "panel_brief": "One full-frame scene inside the arrow space: the three new axes stand in place of the old three and the boats turn so that boats with similar uses point toward similar directions. Purpose: swap the three pictured boat properties for a different three, so price, carrying capacity and time on board together turn boats with similar uses toward similar directions.",
+      "effect": "Price, carrying capacity and time on board replace the old three axes and turn boats with similar uses toward similar directions.",
+      "axis_labels": [
+        "price",
+        "carrying capacity",
+        "time on board"
+      ],
+      "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U6S2-noema-REG18/briefs/P5.txt",
+      "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U6S2-noema-REG18/briefs/P5.prompt.txt"
+    }
+  ]
+}
