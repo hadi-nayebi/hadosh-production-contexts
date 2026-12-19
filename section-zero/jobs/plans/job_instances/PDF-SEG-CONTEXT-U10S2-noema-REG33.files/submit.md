@@ -1,0 +1,2 @@
+instance: PDF-SEG-CONTEXT-U10S2-noema-REG33
+result: context pack built for unit-10 S2 (P6-P10, B090/B090.1/B091/B091.1/B091.2) from locked transcript and DONE segments; one Purpose claim, carry_in unit-10/S1, standards T1-T4 V1-V45 whole groups, all claims cited at 6b3760a15901; ness on its own, follow boat home through bigger families to the center, boat and house as inventions, boatness/houseness same kind of idea, no S3 every-invention/newness material
