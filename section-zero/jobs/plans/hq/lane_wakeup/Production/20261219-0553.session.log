@@ -1,0 +1,20 @@
+session_id: prod-worker-20261219-0553-a1
+05:53:46 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+05:53:49 step 1 EXIT 0 fetch_exit:0 8431a3a43a30 
+05:53:53 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0553 --side ravi --run-kind production --claim
+05:54:01 step 2 EXIT 5 lane_wake claim exit 5
+05:54:09 step 3 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-SEG-CONTEXT-U12S5-noema-REG23
+05:54:09 step 3 EXIT 0 audit exit 0
+05:54:17 step 4 RUN grep lifecycle paired+depends REG23
+05:54:17 step 4 EXIT 0 paired+depends checked
+05:54:21 step 5 RUN python3 plans/core/jobs/jobs.py critique PDF-SEG-CONTEXT-U12S5-noema-REG23 --pass 1 --by Production --side ravi --verdict clean --note audit-clean-p0 paired-ravi-REG23-present depends-DONE inputs-exist distinct-U12S5-objective held_on-empty priority3 PDF-focus v12-current
+05:54:22 step 5 EXIT 1 critique recorded exit 1
+05:54:31 step 6 RUN census production lifecycle + asks seen/open/lens
+05:54:31 step 6 EXIT 0 census done
+05:54:37 step 7 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+05:54:37 step 7 EXIT 0 asks+lens read
+05:54:43 step 8 RUN ls U8 pdf versions + PIPELINE head
+05:54:43 step 8 EXIT 0 U8/pipeline checked
+05:54:54 DECIDE critique REG23 pass1 already recorded mint0553 10:54:19Z, duplicate refused exit1, not re-recorded; pass2 owed Noema
+05:55:12 step 9 RUN python3 plans/context/jobcommit.py TLDR-P0553 "Production wakeup 0553 picked none critique duplicate REG23" --files plans/hq/lane_wakeup/Production/20261219-0553.md plans/hq/lane_wakeup/Production/20261219-0553.session.log plans/hq/asks.jsonl --author ravi
+05:55:12 step 9 EXIT 0 jobcommit exit 0

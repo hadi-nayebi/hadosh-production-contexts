@@ -1,0 +1,37 @@
+[
+ {
+  "job_id": "TLDR-P0553",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0553.md",
+   "hq/lane_wakeup/Production/20261219-0553.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 45,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 0553 picked none critique duplicate REG23",
+  "enqueued_at": 1797677712.46242
+ },
+ {
+  "job_id": "SWEEP-0555",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0550-resp.md",
+   "hq/team_ravi/context-20261219-0552__context__0552.md",
+   "hq/team_ravi/production-20261219-0553__production__0553.md",
+   "hq/team_ravi/testb-20261219-0553__testb__0553.md"
+  ],
+  "deletes": [],
+  "lines_added": 56,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
