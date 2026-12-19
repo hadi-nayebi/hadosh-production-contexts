@@ -106,7 +106,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U8-noema-R53
 type_version: 17
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'LEGIBILITY test round 53 unit-08 at v17: judge third-and-final-raise PDF plans/context/units/unit-08/unit-08-raise10-ravi-r30.pdf sha256 4f73984b859658050d33b2c160e97fd18ceaeabf9744d8ee92b590d113d3e8e9,
   produced by DONE PDF-RAISE10-U8-ravi-R30 (cap 79 reached, pair both DONE cross-reviewed); per-panel v17 V43 pin min_caption_px 9 plus banned default-sans; 13 lettered panels, silent S6:P11/S6:P14 excluded,
@@ -166,8 +166,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: TestB-0540
+claimed_at: '2026-12-19T10:41:07+00:00'
 done_at: ''
 own_minutes: ''
 attempts: 0
@@ -262,7 +262,12 @@ critique:
 history:
 - 2026-12-19T09:36:45+00:00 PLANNED->PENDING minted paired copy answering r-2442
 - 2026-12-19T09:40:20+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-19T10:41:07+00:00 CLAIMABLE->CLAIMED by TestB-0540
+kill_at: '2026-12-19T11:01:07+00:00'
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+run_by_other_side: ravi-TestB after 60m claim deadline
+paired_makers:
+- TestB
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

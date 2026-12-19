@@ -1,0 +1,50 @@
+[
+ {
+  "job_id": "SPEC-0540a",
+  "author": "ravi",
+  "files": [
+   "plan/GLOSSARY.md",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 661,
+  "lines_removed": 661,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "glossary refresh: deviation 314",
+  "enqueued_at": 1797676849.2326655
+ },
+ {
+  "job_id": "CLAIM-TestB-0540",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U8-noema-R53.md"
+  ],
+  "deletes": [],
+  "lines_added": 9,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-LEGIBILITY-U8-noema-R53 by TestB-0540 before work",
+  "enqueued_at": 1797676868.7377317
+ },
+ {
+  "job_id": "SWEEP-0542",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261219-0539__context__0539.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
