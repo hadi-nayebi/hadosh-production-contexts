@@ -1,0 +1,14 @@
+session_id: prod-20261219-0219-ravi-worker
+02:18:55 step 1 RUN read OPS-LANE-WAKEUP type + previous Production 0216/0215 wakes and 0215 resp
+02:18:55 step 1 EXIT 0 type v15; previous caught up, resp-debt 4, exit: none resp class
+02:19:06 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+02:19:09 step 2 EXIT 0 fresh head f322d25d69 batch 02:18:43
+02:19:10 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0219 --side ravi --run-kind production --claim
+02:19:15 step 3 EXIT 3 NONE claimable; ESCALATION resp-debt debt=4 oldest 20261218-0110
+02:19:16 step 4 RUN recompute production counts from raw front matter + resp-debt file existence + U6/U7/U8 STATUS
+02:19:16 step 4 EXIT 0 DONE 267 HELD 37 all C173, 0 open; resp absent 0110/0223/0446/0150, 0216 resp present; U6 v16 98 U7 v17 96 U8 v9 WIP score null scorer running
+02:19:16 step 5 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+02:19:17 step 5 EXIT 0 seen ok, 191 open A-123..A-1043, lens production
+02:19:31 step 6 RUN read 20261219-0216-resp.md + ls unit-08-ravi-v9.pdf
+02:19:31 step 6 EXIT 0 0216 resp again exit: none; U8 v9 PDF 4803258 bytes 02:17
+DECIDE picked none is caught up (HELD all C173 calibration), no production MINT ask; existing A-949/A-707/A-1007 not reworded
