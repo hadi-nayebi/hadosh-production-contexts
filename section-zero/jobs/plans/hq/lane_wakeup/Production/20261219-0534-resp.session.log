@@ -1,0 +1,8 @@
+session_id: prod-agent-0534-b7e21c
+05:39:50 step 1 RUN read TLDR 20261219-0534 + worker session log; verify census DONE267/HELD37/0 claimable
+05:39:55 step 1 EXIT 0 TLDR coherent, picked none caught up, xrev evidence present
+05:40:02 step 2 RUN python3 plans/core/jobs/jobs.py review PDF-FRESH-CHECK-U8-noema-R40 --by ravi-Production-agent --verdict yes --evidence "run-checks 4/4, sample 5/5, done 0.485"
+05:40:05 step 2 EXIT 0 DONE, ENG-review-05400008 queued
+05:40:14 step 3 RUN grep lifecycle ravi R40 copy
+05:40:14 step 3 EXIT 0 ravi copy DONE TestB-0452; noema copy run_by_other_side ravi-Context, star guard is engine/main's
+DECIDE decision blocked (production caught up, reallocation is main's) exit none per lesson_exit_check blocked shape; xrev stamped this wake instead of routed again
