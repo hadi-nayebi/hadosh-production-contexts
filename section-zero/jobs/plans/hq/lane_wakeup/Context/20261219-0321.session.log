@@ -1,0 +1,22 @@
+session_id: ctx-worker-20261219-0321-3997541d
+03:22:11 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+03:22:13 step 1 EXIT 0 
+03:22:13 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+03:22:13 step 2 EXIT 0 seen 
+03:22:13 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+03:22:13 step 3 EXIT 0 🔴 REPEATED A-53 LANE · Review fallback cannot rerun diff_scope deliverable check: needs seal-time BEFORE_DIR/AFTER_DIR not present at review · evidence: Context 1923 ASSET-ADOPT-U6T-ravi-R5 check
+03:22:13 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+03:22:13 step 4 EXIT 0 truth 
+03:22:13 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0321 --side ravi --claim
+03:22:21 step 5 EXIT 3 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none NONE claimable. 
+03:22:37 step 6 RUN python3 census lifecycles + pending list + resp-debt
+03:22:37 step 6 EXIT 0 census done
+03:22:37 step 7 RUN git -C repo log -1 FETCH_HEAD + ls-tree 0318 TLDR
+03:22:38 step 7 EXIT 0 head checked
+03:23:37 DECIDE picked none exit3; census zero claimable/submitted/in_review/blocked, resp-debt 0318 only; repeat existing A-1069/A-1105, no duplicate ask
+03:23:37 step 8 RUN write TLDR 20261219-0321.md
+03:23:37 step 8 EXIT 0 TLDR written
+03:23:37 step 9 RUN python3 validate TLDR picked-none shape
+03:23:37 step 9 EXIT 0 tldr shape check
+03:23:46 step 10 RUN python3 plans/context/jobcommit.py TLDR-0321 Context 0321 picked none --files plans/hq/lane_wakeup/Context/20261219-0321.md plans/hq/lane_wakeup/Context/20261219-0321.session.log plans/hq/asks.jsonl --author ravi
+03:23:47 step 10 EXIT 0 jobcommit done

@@ -1,0 +1,14 @@
+session_id: prod-worker-20261219-0322-a7f55a31
+03:22:12 step 1 RUN read OPS-LANE-WAKEUP.md + plans AGENTS + previous 0318 wake/resp
+03:22:12 step 1 EXIT 0 previous caught up, resp-debt 4, exit:none in resp
+03:22:41 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0322 --side ravi --run-kind production --claim
+03:22:49 step 2 EXIT 3 lane_wake claim result above
+03:22:57 step 3 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+03:22:57 step 3 EXIT 0 asks seen/open/lens captured
+03:23:20 step 4 RUN production census from instance front matter + resp-debt ls + U6-U8 STATUS
+03:23:20 step 4 EXIT 0 census/resp-debt/status captured
+03:24:07 step 5 RUN asks.py add U7 STATUS score_file pointer drift
+03:24:08 step 5 EXIT 0 ask add
+03:24:30 DECIDE caught up, no production MINT ask; truth lens U7 pointer drift -> A-1179
+03:24:30 step 6 RUN jobcommit TLDR-P0322 wake+log+asks
+03:24:31 step 6 EXIT 0 jobcommit TLDR-P0322
