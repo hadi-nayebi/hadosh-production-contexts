@@ -8716,3 +8716,10 @@
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T15:17:51Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-19T15:17:51Z"}
 {"ev": "lens", "job": "sz-noema-liaison", "resp": "production", "ts": "2026-12-19T15:18:11Z"}
+{"ev": "add", "id": "A-1371", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "main answer n-3147+n-3148+n-3149+n-3150 by name in one post-delivery r-note also carrying DASHBOARD 10:04 + MANIFESTO 10:05; route C208 empty-chain bind + ledger regen", "evidence": "r-2489..r-2491 sent, none names n-3147+; dashboard10:04 assistant no response block; REG36 ravi IN_REVIEW noema SUBMITTED; queue0", "concept": "C266", "ts": "2026-12-19T15:18:34Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T15:18:52Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-19T15:18:53Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-19T15:19:06Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "production", "ts": "2026-12-19T15:19:06Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T15:19:13Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-19T15:19:14Z"}

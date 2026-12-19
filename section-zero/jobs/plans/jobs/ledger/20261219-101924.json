@@ -1,0 +1,57 @@
+[
+ {
+  "job_id": "TLDR-1016",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-1016-resp.md",
+   "hq/lane_wakeup/Context/20261219-1016-resp.session.log",
+   "hq/lane_wakeup/Context/20261219-1016.md",
+   "hq/lane_wakeup/Context/20261219-1016.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 64,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "report/done: Context wakeup 1016 picked none exit4"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 1016",
+  "enqueued_at": 1797693482.744288
+ },
+ {
+  "job_id": "TLDR-1017",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-1016-resp.md",
+   "hq/lane_wakeup/TestB/20261219-1016-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1016 accept",
+  "enqueued_at": 1797693492.3573368
+ },
+ {
+  "job_id": "SWEEP-1019",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261219-1016__testb__1016.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

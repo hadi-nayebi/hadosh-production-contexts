@@ -1,0 +1,16 @@
+session_id: ctx-worker-20261219-1016-56e386a6
+10:16:42 step 1 RUN read OPS-LANE-WAKEUP v15 + OPS-LANE-RESPOND v16; git fetch fresh muse/sz-jobs
+10:16:42 step 1 EXIT 0 fresh FETCH_HEAD 5f5f208bf5; previous wake 1011 + resp present (resp_bind_check exit1, agent still finishing)
+10:16:42 step 2 DECIDE stamp 1016 (1011 slot already run by another worker session); worker layer only, never write resp
+10:16:49 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; open --job sz-ctx-lane-tldr; lens --job sz-ctx-lane-tldr --next
+10:16:49 step 3 EXIT 0 asks seen/open/lens captured scratch ctx1016-asks.txt
+10:16:55 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1016 --side ravi --claim
+10:16:59 step 4 EXIT 4 lane_wake output scratch ctx1016-lane_wake.txt
+10:17:13 step 5 RUN grep lifecycle/claimed_by REG36 pair; census lifecycle in plans/job_instances
+10:17:13 step 5 EXIT 0 census captured
+10:17:24 step 6 RUN python3 plans/hq/asks.py add --job sz-ctx-lane-tldr --kind MINT --resp production --concept C149 --what mint-ahead beyond REG36 (picked none 1016)
+10:17:25 step 6 EXIT 0 ask added (see scratch)
+10:17:50 step 7 RUN write plans/hq/lane_wakeup/Context/20261219-1016.md TLDR picked-none
+10:17:50 step 7 EXIT 0 TLDR written picked-none checks 1/1
+10:17:59 step 8 RUN python3 plans/context/jobcommit.py TLDR-1016 Context wakeup 1016 picked none exit4 --files TLDR session-log asks.jsonl --author ravi
+10:18:02 step 8 EXIT 0 jobcommit TLDR-1016 queued (see output)
