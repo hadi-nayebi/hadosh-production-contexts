@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U9S2-ravi-REG32
 type_version: 12
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'REGRESSION round REG32 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-09
   S2 (panels P5,P6,P7; beats B085.1 | B086 | B086.1) from DONE PDF-SEGMENT-U9-pool-PROD; earlier unit-09 SEG-CONTEXT pairs are S1 CONF, S3 REG8, S4 REG31, S5 REG12, never S2 (only ravi PROD). Aspect: segment_index
@@ -105,8 +105,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: TestB-0850
+claimed_at: '2026-12-19T13:51:43+00:00'
 done_at: ''
 own_minutes: ''
 attempts: 0
@@ -142,19 +142,27 @@ critique:
   by: ravi-mint0832
   at: '2026-12-19T13:45:02+00:00'
   verdict: clean
-  note: 'pass1 checked twice before record (create-criticize-update x2): (1) inputs exist+pass pdf_checks segments U9 PASS exit0, S2 P5-P7 B085.1/B086/B086.1 index2 prev S1, dependency PDF-SEGMENT-U9-pool-PROD DONE, prev PDF-SEG-CONTEXT-U9S1-pool-PROD DONE, priority4, no prior U9S2 context pair (only ravi PROD; U9 pairs S1 CONF S3 REG8 S4 REG31 S5 REG12), mint_queue empty, NEXT-TO-TEST has no PDF-chain type ahead of this gap; (2) recheck: same input both sides diff=side tokens only (ravi-PROD wording + minted_by), all 3 source pins blob-match fresh tree (segments 58959399, transcript c0e02195, standards 02ed877b), standards_ids WHOLE transcript+visual groups T1-T4 V1-V45 verified id-by-id against pinned STANDARDS.draft.json (C72/A-1316), deliverable check binds --segment S2 --segment-index 2 --prev-segment S1 + V45, mint_critique audit p0 clean both, target outputs absent; pass2 owed noema (minted_by ravi both), leave PENDING'
+  note: 'pass1 checked twice before record (create-criticize-update x2): (1) inputs exist+pass pdf_checks segments U9 PASS exit0, S2 P5-P7 B085.1/B086/B086.1 index2 prev S1, dependency PDF-SEGMENT-U9-pool-PROD
+    DONE, prev PDF-SEG-CONTEXT-U9S1-pool-PROD DONE, priority4, no prior U9S2 context pair (only ravi PROD; U9 pairs S1 CONF S3 REG8 S4 REG31 S5 REG12), mint_queue empty, NEXT-TO-TEST has no PDF-chain type
+    ahead of this gap; (2) recheck: same input both sides diff=side tokens only (ravi-PROD wording + minted_by), all 3 source pins blob-match fresh tree (segments 58959399, transcript c0e02195, standards
+    02ed877b), standards_ids WHOLE transcript+visual groups T1-T4 V1-V45 verified id-by-id against pinned STANDARDS.draft.json (C72/A-1316), deliverable check binds --segment S2 --segment-index 2 --prev-segment
+    S1 + V45, mint_critique audit p0 clean both, target outputs absent; pass2 owed noema (minted_by ravi both), leave PENDING'
   side: ravi
 - pass: 2
   by: noema-antistall0843
   at: '2026-12-19T13:47:16+00:00'
   verdict: clean
-  note: 'pass2 clean noema-antistall0843 head f9ae6668: pair identical except side tokens/writer/mint seconds (diff checked), input_sha 5691a9bc skill_sha 80910dfc identical, all 3 source pins blob-match fresh tree (segments 58959399, transcript c0e02195, standards 02ed877b), segments.json S2 panels P5/P6/P7 beats B085.1/B086/B086.1 exact, standards_ids whole T1-T4 V1-V45 (A-1316), minted_by ravi both so this is non-minting Noema pass2'
+  note: 'pass2 clean noema-antistall0843 head f9ae6668: pair identical except side tokens/writer/mint seconds (diff checked), input_sha 5691a9bc skill_sha 80910dfc identical, all 3 source pins blob-match
+    fresh tree (segments 58959399, transcript c0e02195, standards 02ed877b), segments.json S2 panels P5/P6/P7 beats B085.1/B086/B086.1 exact, standards_ids whole T1-T4 V1-V45 (A-1316), minted_by ravi both
+    so this is non-minting Noema pass2'
   side: noema
 minted_by: ravi
 history:
 - 2026-12-19T13:44:04+00:00 PLANNED->PENDING minted
 - 2026-12-19T13:47:16+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-antistall0843
+- 2026-12-19T13:51:43+00:00 CLAIMABLE->CLAIMED by TestB-0850
 maker_run: ''
+kill_at: '2026-12-19T14:11:43+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
