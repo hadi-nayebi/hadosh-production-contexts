@@ -7604,3 +7604,7 @@
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "communication", "ts": "2026-12-19T08:37:47Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T08:38:11Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-19T08:38:12Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T08:38:34Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-19T08:38:35Z"}
+{"ev": "add", "id": "A-1185", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint a TestB-bound ravi test round or rebind one R17/R18 round to TestB: lane_wake exit4 at 0337, all 5 CLAIMABLE bound Context or noema side, TestB idle; repeats A-1184/A-1183/A-37", "evidence": "TestB 0337 lane_wake exit4 NONE claimable; SKIPPED noema-R16/R17/R18 side, ravi-R17/R18 named lane Context, ravi-R15/R16 own-side IN_REVIEW awaiting other-side cross-review, noema-R15 awaiting own-side side_review; CLAIMABLE 5 IN_REVIEW 2 SUBMITTED 1; resp-debt 6 oldest 20261218-1603; fresh head 2a411a2d03", "concept": "C149", "ts": "2026-12-19T08:38:47Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T08:38:53Z"}

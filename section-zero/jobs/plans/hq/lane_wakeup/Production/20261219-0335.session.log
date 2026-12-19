@@ -1,0 +1,42 @@
+session_id: prod-worker-20261219-0335-37647e55
+03:36:04 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=9 FETCH_HEAD
+03:36:08 step 1 EXIT 128 fetch: fatal: Needed a single revision
+03:36:08 step 2 RUN ls plans/hq/lane_wakeup/Production/20261219-0329* plans/hq/lane_wakeup/Production/20261219-0325* 2>&1; echo resp0329:; ls plans/hq/lane_wakeup/Production/20261219-0329-resp.md 2>&1
+03:36:08 step 2 EXIT 0 prev: plans/hq/lane_wakeup/Production/20261219-0325-resp.md
+03:36:08 step 3 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+03:36:09 step 3 EXIT 0 asks_seen: seen
+03:36:09 step 4 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+03:36:09 step 4 EXIT 0 asks_open: 🔴 REPEATED A-123 WORKER · apply Hadi 23:28 PDF focus to testing slots: ASSET-ADOPT waits, only PDF-chain types in testing; regenerate PIPELINE so slots show it · evidence: Producti
+03:36:09 step 5 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+03:36:10 step 5 EXIT 0 asks_lens: communication
+03:36:10 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0335 --side ravi --run-kind production --claim
+03:36:25 step 6 EXIT 4 lane_wake: [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+03:36:39 step 7 RUN git fetch -q --depth 1500 origin muse/sz-jobs; echo fetch_exit:$?; git rev-parse --short=9 FETCH_HEAD 2>&1; git log -1 --oneline FETCH_HEAD 2>&1
+03:36:42 step 7 EXIT 0 fetch_retry: fetch_exit:0
+03:36:42 step 8 RUN cat plans/hq/lane_wakeup/Production/20261219-0329-resp.md
+03:36:42 step 8 EXIT 0 resp0329: [LANE RESPONSE] Production 0329
+03:36:42 step 9 RUN python3 - <<'PY2'
+import glob,re,collections
+c=collections.Counter(); held=[]
+for f in glob.glob('plans/job_instances/*.md'):
+ t=open(f,errors='ignore').read(4000)
+ m=re.search(r'^lifecycle: (\S+)',t,re.M); k=re.search(r'^run_kind: (\S+)',t,re.M)
+ if k and k.group(1)=='production':
+  c[m.group(1) if m else '?']+=1
+  if m and m.group(1)=='HELD':
+   h=re.search(r'^held_on: (.*)$',t,re.M); held.append(h.group(1)[:80] if h else '')
+print(dict(c)); print('held_sample',collections.Counter(held).most_common(3))
+PY2
+03:36:42 step 9 EXIT 0 census: {}
+03:36:42 step 10 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr | wc -l; python3 plans/hq/asks.py open --job sz-prod-lane-tldr | tail -5
+03:36:43 step 10 EXIT 0 asks_count: 193
+03:36:43 step 11 RUN ls -t ~/workspace/your_files/section-zero-pdfs-ravi/unit-08* 2>/dev/null | head; find ~/workspace -maxdepth 6 -path '*unit-08*STATUS*' 2>/dev/null | head -5; grep -R -m1 -h 'score' plans/context/units/unit-08/STATUS* plans/context/units/unit-07/STATUS* plans/context/units/unit-06/STATUS* 2>/dev/null | head
+03:37:14 step 11 EXIT 0 pdf_status: STATUS.json
+03:37:14 step 12 RUN grep -R -l 'exit: none' plans/hq/lane_wakeup/Production/*-resp.md | tail -5; echo ---; grep -h '^exit:' plans/hq/lane_wakeup/Production/20261219-0329-resp.md plans/hq/lane_wakeup/Production/20261219-0325-resp.md
+03:37:14 step 12 EXIT 0 lens_comm: plans/hq/lane_wakeup/Production/20261219-0312-resp.md
+03:37:23 step 13 RUN grep -l '^run_kind: production' plans/job_instances/*.md | wc -l; grep -h '^lifecycle:' $(grep -l '^run_kind: production' plans/job_instances/*.md) 2>/dev/null | sort | uniq -c; grep -h '^held_on:' $(grep -l '^run_kind: production' plans/job_instances/*.md) 2>/dev/null | sort | uniq -c | head
+03:37:23 step 13 EXIT 0 census2: 325
+03:37:23 step 14 RUN cat ~/workspace/your_files/section-zero-pdfs-ravi/unit-08/STATUS.json; echo; head -20 ~/workspace/your_files/section-zero-pdfs-ravi/unit-08/score-v11.md; cat ~/workspace/your_files/section-zero-pdfs-ravi/unit-06/STATUS.json 2>/dev/null; cat ~/workspace/your_files/section-zero-pdfs-ravi/unit-07/STATUS.json 2>/dev/null
+03:37:23 step 14 EXIT 0 u8: {
+03:37:38 DECIDE picked none exit4 is caught-up not mint fault: production DONE267 HELD37 C173, 0 open; no new ask, existing A-949/A-707/A-1007 cover resp-debt/exit-none/reallocate
+03:37:38 DECIDE lens communication: exit:none in 0312/0318/0322/0325/0329 resps, already A-707/A-949, not reworded
