@@ -1,0 +1,14 @@
+unit: unit-06
+segment: S2
+segment_index: 2
+standards: T1 T2 T3 T4 V1 V2 V3 V4 V5 V6 V7 V8 V9 V10 V11 V12 V13 V14 V15 V16 V17 V18 V19 V20 V21 V22 V23 V24 V25 V26 V27 V28 V29 V30 V31 V32 V33 V34 V35 V36 V37 V38 V39 V40 V41 V42 V43 V44 V45
+carry_in: unit-06/S1 workshop map had a limit, houseboat and cutter came close on size age and speed though one was designed to be a home and the other built to patrol, with nowhere on the three axes to put that difference
+- Purpose: escape the size-age-speed limit by choosing a different three properties, so boats with similar uses turn toward similar directions cite: section-zero/jobs/plans/context/units/unit-06/TRANSCRIPT_LOCKED.md @6e29a2b9c2ddda0a9ab7050df1c2012c0859c656
+- S2 is segment index 2 of 4 in unit-06, panels P3, P4 and P5 carrying beats B059, B059.1 and B060 one panel per beat, no consolidations cite: section-zero/jobs/plans/job_instances/PDF-SEGMENT-U6-ravi-PROD/segments.json @6e29a2b9c2ddda0a9ab7050df1c2012c0859c656
+- Carry-in from S1: houseboat and cutter came close on size, age and speed, one designed to be a home and the other built to patrol, and that difference had nowhere to go on the three axes cite: section-zero/jobs/plans/context/units/unit-06/TRANSCRIPT_LOCKED.md @6e29a2b9c2ddda0a9ab7050df1c2012c0859c656
+- P3 balloon exact words B059: "We could describe these boats with many more properties. We chose three because we can picture three dimensions at once." cite: section-zero/jobs/plans/context/units/unit-06/TRANSCRIPT_LOCKED.md @6e29a2b9c2ddda0a9ab7050df1c2012c0859c656
+- P4 balloon exact words B059.1: "So let's choose a different three." cite: section-zero/jobs/plans/context/units/unit-06/TRANSCRIPT_LOCKED.md @6e29a2b9c2ddda0a9ab7050df1c2012c0859c656
+- P4 visual: slot-machine dials roll about two seconds through other properties, no narration while they roll cite: section-zero/jobs/plans/context/units/unit-06/TRANSCRIPT_LOCKED.md @6e29a2b9c2ddda0a9ab7050df1c2012c0859c656
+- P5 balloon exact words B060: "Try price, how much a boat can carry, and the time people spend on board. Together, they turn boats with similar uses toward similar directions." cite: section-zero/jobs/plans/context/units/unit-06/TRANSCRIPT_LOCKED.md @6e29a2b9c2ddda0a9ab7050df1c2012c0859c656
+- The three new axes are price, carrying capacity and time on board together, not a single purpose axis cite: section-zero/jobs/plans/context/units/unit-06/TRANSCRIPT_LOCKED.md @6e29a2b9c2ddda0a9ab7050df1c2012c0859c656
+- S2 ends on similar uses turning toward similar directions; no S1 size-age-speed material is repeated as new and no S3 B061 goods, sport, patrol, cruise ship or houseboat material is drawn or lettered in P3-P5 cite: section-zero/jobs/plans/context/units/unit-06/TRANSCRIPT_LOCKED.md @6e29a2b9c2ddda0a9ab7050df1c2012c0859c656
