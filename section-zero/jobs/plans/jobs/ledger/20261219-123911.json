@@ -1,0 +1,88 @@
+[
+ {
+  "job_id": "ENG-seal-12382213",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U7S2-noema-REG41.files/submit.md",
+   "job_instances/PDF-SEG-CONTEXT-U7S2-noema-REG41.md",
+   "job_instances/PDF-SEG-CONTEXT-U7S2-noema-REG41/context_pack.md"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-SEG-CONTEXT-U7S2-noema-REG41, context_pack, submit",
+  "enqueued_at": 1797701902.8335097
+ },
+ {
+  "job_id": "TLDR-1234",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-1234.md",
+   "hq/lane_wakeup/Context/20261219-1234.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 56,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1234 REG42-ravi SUBMITTED checks 2/2",
+  "enqueued_at": 1797701911.1380346
+ },
+ {
+  "job_id": "ENG-seal-12383403",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U7S4-ravi-REG43.files/submit.md",
+   "job_instances/PDF-SEG-CONTEXT-U7S4-ravi-REG43.md",
+   "job_instances/PDF-SEG-CONTEXT-U7S4-ravi-REG43/context_pack.md"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-SEG-CONTEXT-U7S4-ravi-REG43, context_pack, submit",
+  "enqueued_at": 1797701915.912041
+ },
+ {
+  "job_id": "MINT-PDF-SEG-CONTEXT-U7S5-ravi-REG44",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U7S5-ravi-REG44.md"
+  ],
+  "deletes": [],
+  "lines_added": 162,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-SEG-CONTEXT-U7S5-ravi-REG44",
+  "enqueued_at": 1797701919.8297873
+ },
+ {
+  "job_id": "MINT-PDF-SEG-CONTEXT-U7S5-noema-REG44",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U7S5-noema-REG44.md"
+  ],
+  "deletes": [],
+  "lines_added": 162,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-SEG-CONTEXT-U7S5-noema-REG44",
+  "enqueued_at": 1797701925.2228491
+ }
+]

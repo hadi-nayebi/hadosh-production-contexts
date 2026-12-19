@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U7S4-ravi-REG43
 type_version: 12
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'REGRESSION round REG43 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-07
   S4 (panels P7,P8,P9; beats B073, B075.1, B072) from DONE PDF-SEGMENT-U7-pool-PROD; earlier unit-07 SEG-CONTEXT pairs covered S1 (REG1), S2 (REG41) and S3 (REG42), S4 has only a pool-PROD copy, and S4
@@ -108,8 +108,8 @@ redo_of: ''
 deadline: ''
 claimed_by: Production-1235
 claimed_at: '2026-12-19T17:36:07+00:00'
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-19T17:38:34+00:00'
+own_minutes: 2.5
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -161,9 +161,13 @@ history:
 - 2026-12-19T17:27:34+00:00 PLANNED->PENDING minted
 - 2026-12-19T17:35:19+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-19T17:36:07+00:00 CLAIMABLE->CLAIMED by Production-1235
-maker_run: ''
+- 2026-12-19T17:38:34+00:00 CLAIMED->RUNNING
+- 2026-12-19T17:38:34+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U7S4-ravi-REG43/context_pack.md
+maker_run: Production-1235
 held_minutes: 0
 kill_at: '2026-12-19T17:56:07+00:00'
+step_stamps_missing: true
+seal_output: plans/job_instances/PDF-SEG-CONTEXT-U7S4-ravi-REG43/context_pack.md
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

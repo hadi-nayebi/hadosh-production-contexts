@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U7S2-noema-REG41
 type_version: 12
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'REGRESSION round REG41 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-07
   S2 (panels P3,P4; beats B068, B068.1) from DONE PDF-SEGMENT-U7-pool-PROD; earlier unit-07 SEG-CONTEXT pairs covered only S1 (REG1), S2 has only a ravi PROD copy, and S2 is the next unpaired segment in
@@ -108,8 +108,8 @@ redo_of: ''
 deadline: ''
 claimed_by: TestB-1236
 claimed_at: '2026-12-19T17:36:36+00:00'
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-19T17:38:22+00:00'
+own_minutes: 1.8
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -160,13 +160,17 @@ history:
 - 2026-12-19T16:56:36+00:00 PLANNED->PENDING minted
 - 2026-12-19T17:06:09+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-19T17:36:36+00:00 CLAIMABLE->CLAIMED by TestB-1236
-maker_run: ''
+- 2026-12-19T17:38:22+00:00 CLAIMED->RUNNING
+- 2026-12-19T17:38:22+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U7S2-noema-REG41/context_pack.md
+maker_run: TestB-1236
 held_minutes: 0
 kill_at: '2026-12-19T17:56:36+00:00'
 run_by_other_side: ravi-TestB after 30m claim deadline
 paired_makers:
 - TestB
 - Context
+step_stamps_missing: true
+seal_output: plans/job_instances/PDF-SEG-CONTEXT-U7S2-noema-REG41/context_pack.md
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
