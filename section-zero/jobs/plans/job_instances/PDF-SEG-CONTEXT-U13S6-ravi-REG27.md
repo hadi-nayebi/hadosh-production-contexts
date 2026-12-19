@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U13S6-ravi-REG27
 type_version: 12
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG27 (graduated PDF-SEG-CONTEXT re-tested at current type version v12; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-13 S6 (panels P13,P14; beats B104.2,B104.3, no consolidations) from DONE PDF-SEGMENT-U13-ravi-PROD; no SEG-CONTEXT test or regression round has ever run on unit-13 S6 (earlier unit-13: S1 REG10,
@@ -164,6 +164,7 @@ history:
 - 2026-12-19T12:06:58+00:00 CLAIMED->RUNNING
 - 2026-12-19T12:06:58+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U13S6-ravi-REG27/context_pack.md
 - 2026-12-19T12:15:46+00:00 SUBMITTED->IN_REVIEW side-review yes by sprint0711-agent
+- 2026-12-19T12:21:18+00:00 IN_REVIEW->DONE cross-review yes noema-antistall0718
 maker_run: TestB-0704
 kill_at: '2026-12-19T12:25:27+00:00'
 seal_output: plans/job_instances/PDF-SEG-CONTEXT-U13S6-ravi-REG27/context_pack.md
@@ -176,6 +177,12 @@ side_reviews:
 - by: sprint0711-agent
   verdict: 'yes'
   at: '2026-12-19T12:15:46+00:00'
+reviewed_at: '2026-12-19T12:21:18+00:00'
+review:
+  by: noema-antistall0718
+  verdict: 'yes'
+  evidence: '0718 cross-review head f987412d: pack fetched fresh, B104.2/B104.3 narration+visual verbatim vs TRANSCRIPT_LOCKED 488d3f02, carry-in B104.1 exact, lookahead B104.4 correct, one Purpose, standards header T1-T4 V1-V45 exact, all 3 cite paths exist in fresh tree, submit instance+result present, 0/5 sampled wrong; pdf_checks context locally refuses only cite-root unprovisioned (no clone this VM), content checks above rerun by hand; reviewer != maker TestB-0704'
+  at: '2026-12-19T12:21:18+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
