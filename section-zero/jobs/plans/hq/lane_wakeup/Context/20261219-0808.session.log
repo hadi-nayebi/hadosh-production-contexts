@@ -1,0 +1,16 @@
+session_id: ctx-worker-202612190808-6f9aa644
+08:09:06 step 1 RUN git fetch repo muse/sz-jobs + asks seen/open/lens sz-ctx-lane-tldr
+08:09:18 step 1 EXIT 0 fetched cc32981dc6, lens allocation, prev 0805 resp present
+08:09:23 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0808 --side ravi --claim
+08:09:31 step 2 EXIT 0 lane_wake output in scratch ctx0808-lane.txt
+08:09:49 step 3 RUN read instance+partner+draft+submit+briefs PDF-SEG-DRAFT-U13S4-noema-REG17
+08:10:24 step 4 RUN python3 plans/core/jobs/jobs.py run-checks PDF-SEG-DRAFT-U13S4-noema-REG17
+08:10:24 step 4 EXIT 0 deliverable checks rerun
+08:11:08 step 5 RUN census REG17 pair + REG29 lifecycle
+08:11:09 step 5 EXIT 0 census done
+08:11:48 step 6 RUN asks.py add LANE C008 V1 thirteen-arrow divergence REG17
+08:11:48 step 6 EXIT 0 ask added
+08:10:10 step 3 EXIT 0 draft+partner+pack+transcript read, V1 divergence noted
+08:12:32 step 7 RUN write TLDR 20261219-0808.md + jobcommit TLDR-0808
+08:12:32 DECIDE review evidence supports yes, V1 divergence routed A-1308, DONE stamp by Production not repeated
+08:12:32 step 7 EXIT 0 TLDR written, jobcommit TLDR-0808

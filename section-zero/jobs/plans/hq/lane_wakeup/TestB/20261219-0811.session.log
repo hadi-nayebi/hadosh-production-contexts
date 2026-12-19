@@ -1,0 +1,17 @@
+session_id: worker-TestB-20261219-0811-a
+08:11:25 step 1 RUN date + ls TestB + read OPS-LANE-WAKEUP.md
+08:11:25 step 1 EXIT 0 stamp 20261219-0811; type v15 read; prev 0808 has no -resp
+08:11:40 step 2 RUN git fetch muse/sz-jobs (repo)
+08:11:42 step 2 EXIT 0 head 8a773e968a0e batch 08:10:30
+08:12:00 step 3 RUN asks seen+open+lens
+08:12:01 step 3 EXIT 0 open asks many REPEATED (A-37..A-1307); lens communication
+08:12:05 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0811 --side ravi --claim
+08:12:10 step 4 EXIT 4 NONE claimable; SKIPPED ravi REG17 own-side; resp-debt 7 oldest 20261218-1603
+08:12:15 step 5 RUN scan instances lifecycles + REG17/REG29 fm + prev TLDR 0808
+08:13:00 step 5 EXIT 0 CLAIMABLE 0 IN_REVIEW 1 (ravi REG17 waits Noema xrev) PENDING 4 (REG29+REG30 minted_by ravi, pass2 owed Noema); prev 0808 cross-review, no resp yet
+DECIDE picked none is honest: no claimable, no ravi-owed review/pass2
+08:13:10 step 6 RUN asks open count + asks add MINT
+08:13:20 step 6 EXIT 0 open asks 270 before add; added A-1309 MINT
+08:13:30 step 7 RUN write TLDR 20261219-0811.md
+08:13:35 step 7 EXIT 0 TLDR written
+08:13:40 step 8 RUN jobcommit TLDR-B0811
