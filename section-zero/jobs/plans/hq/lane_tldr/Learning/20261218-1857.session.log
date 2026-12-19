@@ -1,0 +1,8 @@
+session_id: learning-1857-worker-1c9782c0
+RUN sync.py exit 0 head 1c9782c0c5360faec3fa5b794c68e77a18be7327 quota remaining 4854 compare ahead 3 changed 38
+RUN contracts OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 lanes.noema.yaml v1 Learning=condenser
+RUN instance_changed none; condenser_named none; picked none
+RUN fetch2.py exit 0 n-3011 mint_critique HOURLY_RATES Execute1847
+RUN audit.py exit 0 resp_gap 14/92 resp_rate_60m noema 0/21 ravi 10/10 resp_gate 3/3 pipeline_age 176m
+DECIDE resp gate in scheduler, trigger-side defect; DECIDE PIPELINE stale do not cite; DECIDE genesis mint-or-park lead
+SKIP minting (lane never mints); SKIP side:ravi pick; SKIP direct push of WAKEUP pair (batcher rule, queued TLDR-1857)

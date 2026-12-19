@@ -1,0 +1,8 @@
+session_id: worker-forward-20261218-1848-16587c89
+RUN sync: copied 1839 repo (nested-copy bug killed a 3856-file fetch before quota burn; quota 4885->4878), targeted fetch 21 changed files c7aaf174df72 vs prev 0694520ab764, head then a80118aad499 +1 commit 14 files zero instance changes (compare API)
+RUN contracts: OPS-LANE-TLDR v12, OPS-LANE-RESPOND v16, lanes.noema.yaml Forward builder max_claimed 1, sync-set files present
+RUN lane_wake.py --lane Forward --worker Forward-1848 --side noema --claim exit 0: REVIEW PDF-PANEL-IMAGE-U6S1P1-ravi-REG13 cross-review fallback, resp-debt escalation debt=22 oldest 20261218-1351, UNIT-PDF U6-U11 lead-lane left, own REG13 SUBMITTED skipped
+RUN deliverable checks verbatim 5: exits 3/0/3/3/1 (empty plate/image 0 bytes sha256 e3b0c44298fc, duplicate provenance key prompt, duplicate result lines); partner noema plate 1114167 bytes sha256 0fea07a6f5eb
+DECIDE verdict REJECT, worker does not stamp; responder stamps NO via direct review route
+DECIDE WAKEUP queued TLDR-1848 for main-batcher (outside lane direct claim/seal/review/resp route); no direct push, no approval card
+SKIP minting (leads mint), side:ravi picks, hand-repair of plate/provenance

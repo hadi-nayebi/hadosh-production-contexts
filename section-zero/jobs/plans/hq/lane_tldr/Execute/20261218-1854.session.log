@@ -1,0 +1,8 @@
+session_id: worker-execute-20261218-1854-1a3c8175
+RUN quota+ref+tree sync muse/sz-jobs head a80118aad49948054b3a1d0ec71190f3671ea56a exit 0 quota 4878/5000
+RUN tree diff vs execute-20261218-1846-run tree (head 87fbac972a3a) exit 0 changed 24 deleted 0 job_instances changed 0
+RUN sync-set presence in tree exit 0 5/5
+RUN resp-debt census from tree exit 0 wakes 193 resp 162 missing 33 oldest 20261216-0341-xreview-noema
+DECIDE picked none: zero instance changes since 1844 census CLAIMABLE 0; lane_wake.py not executed, picker exit unproven
+BLOCKED no CLAIMABLE side:noema builder instance; owner lead/main mint
+SKIP remote push: WAKEUP+log queued TLDR-1854 for main batcher (pickup fix allows only claim/seal/review/resp direct; none here)
