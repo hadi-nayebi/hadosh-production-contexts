@@ -1,0 +1,10 @@
+session_id: 63fee6d2-749a-40fd-855b-b05fdf238a47
+16:20:40 step 1 RUN git fetch repo muse/sz-jobs + rev-parse FETCH_HEAD; asks seen/open/lens
+16:20:57 step 1 EXIT 0 FETCH_HEAD caa86bfe228d, asks seen, lens truth, open pipe broken rerun to file
+16:20:57 step 2 RUN asks open to scratch count; lane_wake claim Context-1620
+16:21:40 step 2 EXIT 4 NONE claimable SKIPPED 3
+16:21:40 step 3 RUN census lifecycle + REG21/22/47/20 state
+16:22:28 step 3 EXIT 0 census DONE 878 PENDING 4 SUBMITTED 2 IN_REVIEW 1 HELD 40, ravi REG20 DONE
+DECIDE picked none exit4 SKIPPED 3, reuse A-1476 (same pass2 ask, no reword), no review owed this lane
+16:22:46 step 4 RUN write TLDR 20261219-1620.md + jobcommit TLDR-1620
+16:23:05 step 4 EXIT 0 TLDR written

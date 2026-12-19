@@ -1,0 +1,57 @@
+{
+  "instance_id": "PDF-SEG-DRAFT-U7S2-ravi-REG21",
+  "panels": [
+    {
+      "axis_labels": [
+        "floor area",
+        "age",
+        "what it's built from"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P3",
+          "text": "Give each home a third number: what it's built from."
+        },
+        {
+          "panel_id": "P3",
+          "text": "Wood, brick, or stone changes its price and how long it lasts."
+        }
+      ],
+      "beat_ids": [
+        "B068"
+      ],
+      "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U7S2-ravi-REG21/briefs/P3.txt",
+      "effect": "Only the rising third axis is bright; the grid floor and the homes stay dimmer, so the new height each home gains from its material is the one element the eye follows.",
+      "panel_brief": "One full-frame scene in a dark computer-space void: small homes rest on a fading grey grid floor, a timber cabin and a stone cottage close together among them, and one straight third axis rises perpendicular to the floor through the homes; wood homes, brick homes and stone homes lift off the floor to three distinct heights along that rising axis, one height for each material, while their places on the floor stay put. Purpose: give each home a third number for what it is built from, so the cabin and cottage pull apart and homes of the same material point together.",
+      "panel_id": "P3",
+      "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U7S2-ravi-REG21/briefs/P3.prompt.txt",
+      "purpose": "give each home a third number for what it is built from, so the cabin and cottage pull apart and homes of the same material point together"
+    },
+    {
+      "axis_labels": [
+        "floor area",
+        "age",
+        "what it's built from"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P4",
+          "text": "Now the cabin and the cottage pull apart."
+        },
+        {
+          "panel_id": "P4",
+          "text": "And homes built from the same material start to point together."
+        }
+      ],
+      "beat_ids": [
+        "B068.1"
+      ],
+      "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U7S2-ravi-REG21/briefs/P4.txt",
+      "effect": "The cabin and cottage move away from each other while each material cluster turns to point in one shared direction, so separation by material and pointing together read as one re-sorting motion.",
+      "panel_brief": "One full-frame scene in a dark computer-space void: the homes now float re-sorted in three-dimensional space above the fading grey grid floor, the timber cabin and the stone cottage far apart from each other, wood homes gathered in one cluster, brick homes in another and stone homes in a third, each cluster aligned so its homes point in one shared direction, with thirteen arrows fanning from the glowing local origin below them. Purpose: give each home a third number for what it is built from, so the cabin and cottage pull apart and homes of the same material point together.",
+      "panel_id": "P4",
+      "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U7S2-ravi-REG21/briefs/P4.prompt.txt",
+      "purpose": "give each home a third number for what it is built from, so the cabin and cottage pull apart and homes of the same material point together"
+    }
+  ]
+}

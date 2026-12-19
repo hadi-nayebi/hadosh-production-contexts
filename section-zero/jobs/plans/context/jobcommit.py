@@ -1845,6 +1845,10 @@ def inbox_batch_gate_errors(rels, existing=None, local_rels=None, contents=None,
                         _iec[PRE + r] = _old
             mirror_errs += bg.side_review_errs(manifest, set(existing),
                                                _cmap, _iec)
+            # Rule 37 cross-review sample-5 (n-3168, landed remote
+            # batch_gate; merged TLDR-1554c): same inputs as rule 34.
+            mirror_errs += bg.cross_review_errs(manifest, set(existing),
+                                                _cmap, _iec)
             # Rule 38 evidence-panel (n-3191/n-3197, sprint1532): shared
             # batch_gate.evidence_panel_errs at enqueue too -- the local
             # copy sprint1452 carried alone is deleted, one implementation.

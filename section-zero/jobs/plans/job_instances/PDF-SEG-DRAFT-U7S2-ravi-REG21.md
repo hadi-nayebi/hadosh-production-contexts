@@ -118,7 +118,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U7S2-ravi-REG21
 type_version: 20
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'REGRESSION round REG21 (graduated PDF-SEG-DRAFT re-tested at current type version v20; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-07
   S2 panels P3,P4 beats B068,B068.1 from DONE PDF-SEG-CONTEXT-U7S2-ravi-REG41 context pack (same pack both sides) and DONE PDF-SEGMENT-U7-pool-PROD segments.json. Why this fill: REG20 covered unit-06 S4
@@ -160,13 +160,13 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-maker_run: ''
+claimed_by: Production-1621
+claimed_at: '2026-12-19T21:23:08+00:00'
+maker_run: Production-1621
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-19T21:25:46+00:00'
+own_minutes: 2.6
 attempts: 0
 side: ravi
 run_kind: test
@@ -205,18 +205,27 @@ critique:
   by: Context
   at: '2026-12-19T21:11:08+00:00'
   verdict: clean
-  note: C1-C11 audit clean after pair landed 16:08:58 (first audit C3 no paired copy, pair minted during wake); sources exist pins match 054972ce context pack REG41 DONE, 8f82a9dd segments pool-PROD DONE, b7665d70 transcript; same ravi REG41 pack both sides per objective; distinct objective unit-07 S2 P3/P4 B068/B068.1 third-number/material, first U7S2 draft pair at v20; held_on empty exact, priority 10, PDF focus, type v20 current
+  note: C1-C11 audit clean after pair landed 16:08:58 (first audit C3 no paired copy, pair minted during wake); sources exist pins match 054972ce context pack REG41 DONE, 8f82a9dd segments pool-PROD DONE,
+    b7665d70 transcript; same ravi REG41 pack both sides per objective; distinct objective unit-07 S2 P3/P4 B068/B068.1 third-number/material, first U7S2 draft pair at v20; held_on empty exact, priority
+    10, PDF focus, type v20 current
   side: ravi
 - pass: 2
   by: Noema-main-wake1613
   at: '2026-12-19T21:19:48+00:00'
   verdict: clean
-  note: 'pass2 noema clean: sources pin-match tree (REG41 pack 054972ce DONE, segments 8f82a9dd, transcript b7665d70, standards 02ed877b), pair input_sha 06568a95 + skill_sha ebec009f identical, panels P3/P4 beats B068/B068.1, held_on empty, targets side-disjoint; flip CLAIMABLE'
+  note: 'pass2 noema clean: sources pin-match tree (REG41 pack 054972ce DONE, segments 8f82a9dd, transcript b7665d70, standards 02ed877b), pair input_sha 06568a95 + skill_sha ebec009f identical, panels
+    P3/P4 beats B068/B068.1, held_on empty, targets side-disjoint; flip CLAIMABLE'
   side: noema
 minted_by: ravi
 history:
 - 2026-12-19T21:07:14+00:00 PLANNED->PENDING minted
 - 2026-12-19T21:19:48+00:00 PENDING->CLAIMABLE inputs ready pass2 clean (Noema wake1613, n-3209)
+- 2026-12-19T21:23:08+00:00 CLAIMABLE->CLAIMED by Production-1621
+- 2026-12-19T21:25:46+00:00 CLAIMED->RUNNING
+- 2026-12-19T21:25:46+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-DRAFT-U7S2-ravi-REG21/draft.json
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+kill_at: '2026-12-19T21:43:08+00:00'
+seal_output: plans/job_instances/PDF-SEG-DRAFT-U7S2-ravi-REG21/draft.json
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
