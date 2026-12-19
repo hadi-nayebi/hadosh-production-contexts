@@ -1,0 +1,15 @@
+session_id: testb-1852-c53b4bcd
+18:55:28 step 1 RUN git fetch fresh muse/sz-jobs; read OPS-LANE-WAKEUP v15 + OPS-LANE-RESPOND v16 + previous TestB 1842 pair
+18:55:28 step 1 EXIT 0 fresh head a80118aad4; previous pair read
+18:55:28 step 2 RUN python3 plans/hq/asks.py seen/open/lens --job sz-testb-lane-tldr
+18:55:28 step 2 EXIT 0 asks captured, lens allocation
+18:56:01 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1852 --side ravi --claim
+18:59:07 step 3 EXIT 0 REVIEW pick PDF-PANEL-IMAGE-U6S1P1-ravi-REG13 fallback, INJECTED review+type v13
+19:00:32 step 4 RUN rerun 5 deliverable checks verbatim from instance fm; ls remote tree plate sizes
+19:02:47 step 4 EXIT 1 checks 1/5: image3 overlay3 provenance3 submit1 composition0; remote plate/P1 0-byte
+19:02:47 DECIDE recommend verdict no, empty landed plate cannot pass composition/text review; worker does not stamp
+19:03:10 step 5 RUN write TLDR 20261218-1852.md via python (asks line from asks capture, A-1029 added)
+19:03:10 step 5 EXIT 0 TLDR written
+19:03:32 step 6 RUN bound-line uniqueness check on TLDR
+19:03:32 step 6 EXIT 0 TLDR shape ok
+19:03:32 step 7 RUN python3 plans/context/jobcommit.py TLDR-B1852 "TestB wakeup 1852 fallback review REG13-ravi checks 1/5 empty plate" --files plans/hq/lane_wakeup/TestB/20261218-1852.md plans/hq/lane_wakeup/TestB/20261218-1852.session.log plans/hq/asks.jsonl --author ravi

@@ -1,0 +1,149 @@
+[
+ {
+  "job_id": "TLDR-B1852",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-1852.md",
+   "hq/lane_wakeup/TestB/20261218-1852.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 50,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB wakeup 1852 fallback review REG13-ravi checks 1/5 empty plate",
+  "enqueued_at": 1797638658.688132
+ },
+ {
+  "job_id": "TLDR-1837x",
+  "author": "ravi",
+  "files": [
+   "core/jobs/jobs.py",
+   "hq/_workclaims/jobs-engine.lock",
+   "job_types/_claims/locks/PDF-PANEL-IMAGE.review.v13.lock"
+  ],
+  "deletes": [],
+  "lines_added": 210,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "REG13 xrev: ravi copy rejected empty plate; maker_run gate refuse IN_REVIEW empty + seal stamps maker_run",
+  "enqueued_at": 1797638670.1959703
+ },
+ {
+  "job_id": "TLDR-1837m",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U6S1P2-noema-REG14.md",
+   "job_instances/PDF-PANEL-IMAGE-U6S1P2-ravi-REG14.md"
+  ],
+  "deletes": [],
+  "lines_added": 16,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint REG14 pair PDF-PANEL-IMAGE U6S1P2 both sides PENDING pri2 pass1 clean, pass2 owed noema",
+  "enqueued_at": 1797638677.8777254
+ },
+ {
+  "job_id": "TLDR-B1909",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-1909.md",
+   "hq/lane_wakeup/TestB/20261218-1909.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB 1909 wakeup picked none exit4"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1909 wakeup picked none exit4 (ask count corrected)",
+  "enqueued_at": 1797639308.7009594
+ },
+ {
+  "job_id": "TLDR-P1902",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-1902.md",
+   "hq/lane_wakeup/Production/20261218-1902.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1902 wakeup: no production claimable open0, critique pass1 REG13-R flagged",
+  "enqueued_at": 1797639321.8215568
+ },
+ {
+  "job_id": "TLDR-1909",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-1909.md",
+   "hq/lane_wakeup/Context/20261218-1909.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1909 picked none exit4",
+  "enqueued_at": 1797639411.513249
+ },
+ {
+  "job_id": "LIAISON-1913",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/team_ravi/liaison-20261218-1916-2__liaison__1916.md",
+   "hq/team_ravi/liaison-20261218-1916__liaison__1916.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "liaison 19:13 n-3012 brief A-1034",
+  "enqueued_at": 1797639454.8096216
+ },
+ {
+  "job_id": "SWEEP-1922",
+  "author": "ravi",
+  "files": [
+   "hq/TIME_LEDGER.md",
+   "hq/inbox_ravi/r-2317.md",
+   "hq/lane_wakeup/Context/20261218-1847-resp.md",
+   "hq/lane_wakeup/Production/20261218-1902-resp.md",
+   "hq/team_ravi/context-20261218-1907__context__1907.md",
+   "hq/team_ravi/context-20261218-1918__context__1918.md",
+   "hq/team_ravi/production-20261218-1917__production__1917.md"
+  ],
+  "deletes": [],
+  "lines_added": 123,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 7 drifted text files"
+ }
+]

@@ -38,7 +38,7 @@ used to seal picked-none on a full queue (queueR112/R138 cwd trap); now main() c
 to the script's jobs root when the cwd-relative defaults are missing, or refuses exit 2.
 """
 import time
-import sys, os, re, json, glob, argparse, subprocess, shlex, datetime as dt, tempfile, shutil, copy
+import sys, os, re, json, glob, argparse, subprocess, shlex, hashlib, datetime as dt, tempfile, shutil, copy
 import yaml
 
 TYPES = os.environ.get("JOBS_TYPES_DIR", "plans/job_types")
@@ -294,6 +294,52 @@ def write(path, fm, body):
                 continue
             if isinstance(_cv, bool) or not isinstance(_cv, int) or _cv < 0:
                 raise SystemExit(f"{fm.get('instance_id')}: {_ck} {_cv!r} is not a non-negative integer — move/readiness/kill-scan increment it and compare it to the escalation threshold, so one garbage counter crashes or silently delays escalation; stamp the integer count or clear it so the counter mark is readable")
+    # GAPS-1736 C112/C110: the attempt/duration marks, when present,
+    # must be readable numbers at write(). Census 2026-12-18 17:36:
+    # attempts on 1146 (all non-negative int), held_minutes 672 (all
+    # 0), own_minutes 1138 (empty or non-negative number),
+    # review_wait_minutes 664 (non-negative number) -- clean by
+    # convention only. Planted write() attempts=two/1.5/True/-1 and
+    # held/own/review_wait = soon/True/-1 each all landed:
+    # reactivate does attempts+1 (batch_gate reads attempts as the
+    # reactivate mark), commit_check float(held_minutes) for the
+    # held-pause audit, mint_critique audits own_minutes as the round
+    # clock -- a string crashes those streams, a negative fakes a
+    # shorter round / earlier attempt. Absent/empty stays allowed
+    # (fresh mint shapes). Repair = stamp the measured number or clear.
+    if isinstance(fm, dict) and "lifecycle" in fm:
+        _av = fm.get("attempts")
+        if _av is not None and _av != "":
+            if isinstance(_av, bool) or not isinstance(_av, int) or _av < 0:
+                raise SystemExit(f"{fm.get('instance_id')}: attempts {_av!r} is not a non-negative integer — reactivate increments it and batch_gate reads it as the attempt mark, so one garbage value crashes or fakes the attempt count; stamp the integer count or clear it so the attempt mark is readable")
+        for _dk in ("held_minutes", "own_minutes", "review_wait_minutes"):
+            _dv = fm.get(_dk)
+            if _dv is None or _dv == "":
+                continue
+            if isinstance(_dv, bool) or not isinstance(_dv, (int, float)) or _dv < 0:
+                raise SystemExit(f"{fm.get('instance_id')}: {_dk} {_dv!r} is not a non-negative number — commit_check and mint_critique read it as a measured duration, so one garbage value crashes the audit or fakes a shorter round; stamp the measured minutes or clear it so the duration mark is readable")
+    # GAPS-1836 C230/C191/C110: the list marks (history,
+    # depends_on_instances), when present, must be lists of strings
+    # at write(). Census 2026-12-18 18:36: 1146 instances, history on
+    # 1141, depends_on_instances on 1146 (873 list + 273 []) -- clean
+    # by convention only. Planted write() history=garbage/{}/[123] and
+    # depends_on_instances=one-id/{}/[123]/[""] all landed: every
+    # hand-off gate reads history only `if isinstance(..., list)`
+    # else [], so a string history silently erases the hand-off
+    # trail the gates check, and readiness/deps iterate
+    # depends_on_instances raw -- a string iterates characters, so
+    # no dep is ever DONE and the job waits forever (or a dict fakes
+    # deps). Absent/None stays allowed (fresh/legacy shapes).
+    # Repair = stamp the list of history lines / dep instance ids.
+    if isinstance(fm, dict) and "lifecycle" in fm:
+        _hv = fm.get("history")
+        if _hv is not None and (not isinstance(_hv, list)
+                                or any(not isinstance(_e, str) for _e in _hv)):
+            raise SystemExit(f"{fm.get('instance_id')}: history {_hv!r} is not a list of history lines — every hand-off gate reads a non-list history as empty, erasing the mark trail; stamp the list of '<iso> OLD->NEW note' lines so the hand-offs stay readable")
+        _depv = fm.get("depends_on_instances")
+        if _depv is not None and (not isinstance(_depv, list)
+                                  or any(not isinstance(_e, str) or not _e.strip() for _e in _depv)):
+            raise SystemExit(f"{fm.get('instance_id')}: depends_on_instances {_depv!r} is not a list of instance ids — readiness iterates it raw, so a string waits on its own characters forever; stamp the list of dep instance ids (or []) so dependencies decide holds")
     # GAPS-0036 C110: unknown lifecycle never lands through the engine.
     # Census 2026-12-18 00:36: 1021 instances, 1 PUSH80-BUILT
     # (PDF-ASSEMBLE-U11-ravi-PUSH80, hand-written) -- no OK_NEXT exit, so
@@ -393,6 +439,15 @@ def write(path, fm, body):
                     if not str(fm.get(k) or "").strip()]
         if _missing:
             raise SystemExit(f"{fm.get('instance_id')}: lifecycle SUBMITTED with no {'/'.join(_missing)} seal mark — a submitted job must name its maker, seal time and output; use seal so the hand-off to review leaves its mark on the instance")
+    # REG13 (n-3007/n-3010): IN_REVIEW landed with maker_run '' (ravi copy,
+    # claimed_by overwritten Context-1809, maker Execute-1816) — the
+    # maker-as-reviewer check keys on maker_run, so an empty maker makes
+    # non-maker proof void. seal() now stamps maker_run=claimed_by; refuse
+    # IN_REVIEW without it at write(), the one engine door. Repair for a
+    # legacy SUBMITTED: stamp maker_run from the seal/claim record, then
+    # side_review stamp. REJECTED/DONE writes stay open (reject is safe).
+    if isinstance(fm, dict) and fm.get("lifecycle") == "IN_REVIEW" and not str(fm.get("maker_run") or "").strip():
+        raise SystemExit(f"{fm.get('instance_id')}: lifecycle IN_REVIEW with empty maker_run — cross-review cannot prove non-maker; stamp maker_run from the seal/claim record (seal stamps it) before side_review")
     # GAPS-0636 C110: a dead-end state must carry its reason mark at
     # write(), not only via move(). Census 2026-12-18 06:36: 1077
     # instances, INVALIDATED 202/202 + CANCELLED 24/24 history-reasoned,
@@ -2149,6 +2204,93 @@ def stamp_step(iid, label):
     write(p, fm, body)
     return stamps[-1]
 
+def _record_kv(path):
+    """key: value record (provenance/submit note) -> (first-wins vals, dup keys).
+    Column-0 keys only, mirroring asset_checks.provenance/note parsing."""
+    vals, dup = {}, []
+    try: lines = open(path, encoding="utf-8-sig", errors="replace").readlines()
+    except OSError: return vals, dup
+    for line in lines:
+        m = re.match(r"^([A-Za-z_][\w-]*):\s*(.*?)\s*$", line)
+        if not m: continue
+        if m.group(1) in vals and m.group(1) not in dup: dup.append(m.group(1))
+        vals.setdefault(m.group(1), m.group(2).strip().strip("\"'"))
+    return vals, dup
+
+def _sha256_file(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""): h.update(chunk)
+    return h.hexdigest()
+
+def seal_content_errs(fm, output):
+    """n-3011 / Learning 1847 seal-gate audit: REG13-ravi sealed SUBMITTED
+    with zero-byte plate/image (empty blob e69de29), provenance plate_sha/
+    image_sha matching neither file, and duplicate provenance/submit keys;
+    seal refused none of the three (deliverable presence alone was checked,
+    and a dir/prefix deliverable or a post-seal emptying slips past it).
+    Refuse at seal: (a) any named deliverable/output/own *_file that exists
+    as a zero-byte file, (b) a provenance *_sha that is not the sha256 of
+    the file it names (record-sha-full triples minted in deliverable
+    checks, plus *_sha -> fm <x>_file/<x>), (c) duplicate keys in the
+    provenance/submit records (instance front-matter duplicates already
+    refuse in read()). Absent deliverables stay the _missing check's job;
+    a submit note not yet written is exempt (hq_note is written from the
+    seal stamp)."""
+    errs = []
+    dels = [d for d in fm.get("deliverables") or [] if isinstance(d, dict) and d.get("path")]
+    own = f"plans/job_instances/{fm.get('instance_id')}/"
+    named = [str(d["path"]) for d in dels if not _is_submit_note(d["path"])]
+    if output: named.append(str(output))
+    named += [v for k, v in fm.items() if k.endswith("_file") and isinstance(v, str)
+              and (v.startswith(own) or v in named)]
+    for path in dict.fromkeys(named):
+        if os.path.isfile(path) and os.path.getsize(path) == 0:
+            errs.append(f"zero-byte deliverable {path}")
+    records = [str(d["path"]) for d in dels
+               if d.get("kind") == "provenance" or str(d["path"]).endswith(".provenance.txt")
+               or _is_submit_note(d["path"])]
+    if isinstance(fm.get("provenance_file"), str): records.append(fm["provenance_file"])
+    kv = {}
+    for p in dict.fromkeys(records):
+        if not os.path.isfile(p): continue
+        kv[p], dup = _record_kv(p)
+        if dup: errs.append(f"duplicate keys {dup} in {p}")
+    def bind(rec, key, target):
+        if rec not in kv:
+            if not os.path.isfile(rec):
+                errs.append(f"provenance record absent {rec} ({key})"); return
+            kv[rec], dup = _record_kv(rec)
+            if dup: errs.append(f"duplicate keys {dup} in {rec}")
+        claimed = (kv[rec].get(key) or "").strip().lower()
+        if not re.fullmatch(r"[0-9a-f]{64}", claimed):
+            errs.append(f"{rec} {key} {claimed!r} is not a full sha256"); return
+        if not os.path.isfile(target):
+            errs.append(f"{rec} {key} target absent {target}"); return
+        actual = _sha256_file(target)
+        if claimed != actual:
+            errs.append(f"{rec} {key} {claimed[:12]} != sha256({target}) {actual[:12]}")
+    bound = set()
+    for d in dels:
+        # Only unconditional triples bind at seal: a `test ... || record-sha-full`
+        # segment is a conditional branch (e.g. overlay_record_sha when
+        # counted_overlays is empty, prompt_sha for approved_panel) whose
+        # guard seal cannot evaluate; the *_sha fallback below still binds
+        # any such key actually present in the record against fm fields.
+        for seg in str(d.get("check") or "").split("&&"):
+            if "||" in seg: continue
+            for rec, key, target in re.findall(
+                    r"record-sha-full\s+([^\s'\"]+)\s+([A-Za-z_][\w-]*)\s+([^\s'\")]+)", seg):
+                if (rec, key) in bound: continue
+                bound.add((rec, key)); bind(rec, key, target)
+    for rec, vals in list(kv.items()):
+        if _is_submit_note(rec): continue
+        for key in vals:
+            if not key.endswith("_sha") or (rec, key) in bound: continue
+            target = fm.get(key[:-4] + "_file") or fm.get(key[:-4])
+            if isinstance(target, str) and target: bind(rec, key, target)
+    return errs
+
 def seal(iid, output, by=None):
     output = jobs_rel(output)
     p = inst_path(iid); fm, body = read(p)
@@ -2186,12 +2328,15 @@ def seal(iid, output, by=None):
                 if isinstance(d, dict) and d.get("path") and not _is_submit_note(d["path"])
                 and not _deliverable_present(d["path"])]
     if _missing: raise SystemExit(f"seal {iid} refused: deliverable(s) absent from tree {_missing} — land outputs before sealing")
+    _cerrs = seal_content_errs(fm, output)  # n-3011: zero-byte / provenance-sha / duplicate-key gate
+    if _cerrs: raise SystemExit(f"seal {iid} refused: {_cerrs} — fix the deliverable/provenance before sealing (n-3011)")
     _serrs = step_stamp_errs(fm, at=now())
     if _serrs: raise SystemExit(f"seal {iid} refused: step stamps invalid {_serrs} — C410 timeline must be real")
     if not fm.get("step_stamps"): fm["step_stamps_missing"] = True  # GAPS-0836: absence leaves a mark too
     if fm.get("lifecycle") == "CLAIMED": move(fm, "RUNNING", via_running=True)
     t = now(); fm["done_at"] = iso(t)
     fm["own_minutes"] = round((t - parse_t(fm["claimed_at"])).total_seconds() / 60, 1)
+    fm["maker_run"] = fm.get("claimed_by") or _actor  # REG13-ravi: maker_run was never engine-stamped, so maker-as-reviewer checks keyed on an empty field; seal is the maker hand-off, stamp it here
     move(fm, "SUBMITTED", f"output {output}", via_seal=True); fm["seal_output"] = output; write(p, fm, body)
     return (f"{iid} {fm.get('objective','')}\n\nJob-Type: {fm['type_id']}@v{fm.get('type_version',1)}\nLifecycle: SUBMITTED\n"
             f"Film-Delta: <none|what>\nSystem-Delta: <none|what>\nSeal-Output: {output}\nSeal-Review: pending\n"
@@ -3172,7 +3317,7 @@ def selftest():
     write(_wp, {"type_id": "T-FIXTURE", "instance_id": "UNKNOWNMARK", "lifecycle": "SUBMITTED", "claimed_by": "Forward-0001", "done_at": "2026-12-18T05:00:00Z", "seal_output": "x"}, "body")  # GAPS-0536 fixture completed: SUBMITTED now needs its seal mark
     assert read(_wp)[0]["lifecycle"] == "SUBMITTED"; ok += 1  # repair to a real state lands
     # GAPS-0136 C110: lifecycle change via write() needs the move() mark
-    _wm = {"type_id": "T-FIXTURE", "instance_id": "WRITEMARK", "lifecycle": "IN_REVIEW", "history": ["t SUBMITTED->IN_REVIEW"], "side_review": {"by": "Context-agent", "verdict": "yes", "evidence": "ok", "at": "t"}}
+    _wm = {"type_id": "T-FIXTURE", "instance_id": "WRITEMARK", "lifecycle": "IN_REVIEW", "maker_run": "Context-0001", "history": ["t SUBMITTED->IN_REVIEW"], "side_review": {"by": "Context-agent", "verdict": "yes", "evidence": "ok", "at": "t"}}
     write(_wp, _wm, "body"); ok += 1  # same-state rewrite lands
     ok += expect_fail(write, _wp, dict(_wm, lifecycle="DONE"), "body")  # hand-set verdict refused
     ok += expect_fail(write, _wp, dict(_wm, lifecycle="DONE", history=_wm["history"] + ["t SUBMITTED->DONE"]), "body")  # wrong-origin mark refused
@@ -3192,10 +3337,11 @@ def selftest():
                     review=dict(_vm["review"], verdict="no"),
                     side_review={"by": "Context-agent", "verdict": "yes", "evidence": "ok", "at": "t"}), "body"); ok += 1  # REJECTED + review no + side yes (cross no) lands
     ok += expect_fail(write, _wp, dict(_vm, lifecycle="REJECTED", history=_vm["history"] + ["t DONE->REJECTED"]), "body")  # REJECTED + review yes refused
-    _vm2 = {"type_id": "T-FIXTURE", "instance_id": "VERDICTSTAMP", "lifecycle": "IN_REVIEW", "history": ["t SUBMITTED->IN_REVIEW"],
+    _vm2 = {"type_id": "T-FIXTURE", "instance_id": "VERDICTSTAMP", "lifecycle": "IN_REVIEW", "maker_run": "Context-0001", "history": ["t SUBMITTED->IN_REVIEW"],
             "side_review": {"by": "Context-agent", "verdict": "yes", "evidence": "ok", "at": "t"}}
     _wp2 = os.path.join(_tf.mkdtemp(), "VERDICTSTAMP2.md")
     write(_wp2, _vm2, "body"); ok += 1  # IN_REVIEW + side yes lands
+    ok += expect_fail(write, _wp2, dict(_vm2, maker_run=""), "body")  # REG13: IN_REVIEW + empty maker_run refused
     ok += expect_fail(write, _wp2, dict(_vm2, side_review=dict(_vm2["side_review"], verdict="no")), "body")  # IN_REVIEW + side no refused (same-state stamp flip)
     # GAPS-0336 C110/C407: verdict state must carry its complete stamp
     _wp3 = os.path.join(_tf.mkdtemp(), "STAMPMARK.md")
@@ -3317,6 +3463,25 @@ def selftest():
     assert not os.path.exists(_wp16); ok += 1  # refusals wrote nothing
     write(_wp16, dict(_own, side="ravi", run_kind="test", held_count=0, chain_strikes=2, killed_count=1), "body"); ok += 1  # integer counters land
     write(_wp16, dict(_own, side="ravi", run_kind="test"), "body"); ok += 1  # absent counters land
+    # GAPS-1736 C112/C110: attempt/duration marks readable at write()
+    _wp17 = os.path.join(_tf.mkdtemp(), "DURMARK.md")
+    for _bad in ("two", 1.5, True, -1):
+        ok += expect_fail(write, _wp17, dict(_own, side="ravi", run_kind="test", attempts=_bad), "body")  # garbage attempts refused
+    for _dk in ("held_minutes", "own_minutes", "review_wait_minutes"):
+        for _bad in ("soon", True, -1):
+            ok += expect_fail(write, _wp17, dict(_own, side="ravi", run_kind="test", **{_dk: _bad}), "body")  # garbage duration refused
+    assert not os.path.exists(_wp17); ok += 1  # refusals wrote nothing
+    write(_wp17, dict(_own, side="ravi", run_kind="test", attempts=1, held_minutes=0, own_minutes=1.4, review_wait_minutes=""), "body"); ok += 1  # measured marks land
+    write(_wp17, dict(_own, side="ravi", run_kind="test"), "body"); ok += 1  # absent marks land
+    # GAPS-1836 C230/C191/C110: list marks readable at write()
+    _wp18 = os.path.join(_tf.mkdtemp(), "LISTMARK.md")
+    for _bad in ("garbage", {"a": 1}, [123]):
+        ok += expect_fail(write, _wp18, dict(_own, side="ravi", run_kind="test", history=_bad), "body")  # garbage history refused
+    for _bad in ("PDF-X-ravi-R1", {"a": 1}, [123], [""]):
+        ok += expect_fail(write, _wp18, dict(_own, side="ravi", run_kind="test", depends_on_instances=_bad), "body")  # garbage deps refused
+    assert not os.path.exists(_wp18); ok += 1  # refusals wrote nothing
+    write(_wp18, dict(_own, side="ravi", run_kind="test", depends_on_instances=["PDF-X-ravi-R1"]), "body"); ok += 1  # list marks land
+    write(_wp18, dict(_own, side="ravi", run_kind="test", depends_on_instances=None), "body"); ok += 1  # None deps land (history=None on PENDING still refused by mint-mark gate above)
     # BACKLOG-W2: ESCALATED exits — rehold to HELD (exact held_on note, strikes reset)
     # and kill to INVALIDATED with reason; reasonless both refused, nothing mutated.
     _er = {"type_id": "T-FIXTURE", "instance_id": "ESCREHOLD", "lifecycle": "ESCALATED", "history": [], "held_on": "PDF-STAMP80-U6-ravi-R10 DONE (Hadi U6 stamp, story order)", "chain_strikes": 2}
@@ -3533,6 +3698,45 @@ def selftest():
     open("plans/job_instances/SEALDIR/briefs/P3.txt", "w").write("brief\n")
     seal("SEALDIR", "plans/job_instances/SEALDIR/briefs")
     assert read(inst_path("SEALDIR"))[0]["lifecycle"] == "SUBMITTED"; ok += 1  # non-empty dir seals
+    # n-3011 seal-content gate: zero-byte named deliverable, provenance-sha
+    # mismatch and duplicate provenance/submit keys each refuse seal (REG13
+    # sealed all three); the clean fixture seals.
+    _sd = "plans/job_instances/SEALCT"; os.makedirs(_sd, exist_ok=True); os.makedirs(_sd + ".files", exist_ok=True)
+    mint("T-FILL", {"instance_id": "SEALCT", "objective": "s", "source": [{"path": os.path.join(d, "src", "t.md")}],
+                    "target_files": [_sd + "/P1-plate.png", _sd + "/overlay-record.txt"],
+                    "deliverables": [
+                        {"kind": "image", "path": _sd + "/P1-plate.png", "check": "true"},
+                        {"kind": "provenance", "path": _sd + "/P1.provenance.txt",
+                         "check": f"python3 plans/core/jobs/asset_checks.py record-sha-full {_sd}/P1.provenance.txt plate_sha {_sd}/P1-plate.png && ( test [] = [] || python3 plans/core/jobs/asset_checks.py record-sha-full {_sd}/P1.provenance.txt overlay_record_sha {_sd}/overlay-record.txt )"},
+                        {"kind": "hq_note", "path": _sd + ".files/submit.md", "check": "true"}],
+                    "scope": {"unit": "sealct"}})
+    readiness("/"); claim("SEALCT", "w1")
+    _fm, _b = read(inst_path("SEALCT"))
+    _fm["plate_file"] = _sd + "/P1-plate.png"; _fm["provenance_file"] = _sd + "/P1.provenance.txt"
+    write(inst_path("SEALCT"), _fm, _b)
+    open(_sd + ".files/submit.md", "w").write("instance: SEALCT\nresult: done\n")
+    open(_sd + "/P1-plate.png", "wb").close()  # zero-byte plate, sha of empty recorded honestly
+    open(_sd + "/P1.provenance.txt", "w").write("prompt: p\nplate_sha: " + hashlib.sha256(b"").hexdigest() + "\n")
+    assert any("zero-byte" in e for e in seal_content_errs(read(inst_path("SEALCT"))[0], _sd + "/P1-plate.png")); ok += 1  # (a) zero-byte named
+    ok += expect_fail(seal, "SEALCT", _sd + "/P1-plate.png")  # (a) seal refuses zero-byte
+    open(_sd + "/P1-plate.png", "wb").write(b"plate-bytes")
+    open(_sd + "/P1.provenance.txt", "w").write("prompt: p\nplate_sha: " + "0" * 64 + "\n")
+    assert any("!= sha256" in e for e in seal_content_errs(read(inst_path("SEALCT"))[0], _sd + "/P1-plate.png")); ok += 1  # (b) sha mismatch named
+    ok += expect_fail(seal, "SEALCT", _sd + "/P1-plate.png")  # (b) seal refuses provenance-sha mismatch
+    _good_sha = hashlib.sha256(b"plate-bytes").hexdigest()
+    open(_sd + "/P1.provenance.txt", "w").write(f"prompt: p\nprompt: p2\nplate_sha: {_good_sha}\n")
+    assert any("duplicate keys" in e for e in seal_content_errs(read(inst_path("SEALCT"))[0], _sd + "/P1-plate.png")); ok += 1  # (c) dup provenance key named
+    ok += expect_fail(seal, "SEALCT", _sd + "/P1-plate.png")  # (c) seal refuses duplicate provenance keys
+    open(_sd + "/P1.provenance.txt", "w").write(f"prompt: p\nplate_sha: {_good_sha}\n")
+    open(_sd + ".files/submit.md", "w").write("instance: SEALCT\nresult: done\nresult: done again\n")
+    ok += expect_fail(seal, "SEALCT", _sd + "/P1-plate.png")  # (c) seal refuses duplicate submit keys
+    assert read(inst_path("SEALCT"))[0]["lifecycle"] == "CLAIMED"; ok += 1  # refused seals leave CLAIMED
+    open(_sd + ".files/submit.md", "w").write("instance: SEALCT\nresult: done\n")
+    assert seal_content_errs(read(inst_path("SEALCT"))[0], _sd + "/P1-plate.png") == []; ok += 1  # clean fixture passes gate
+    seal("SEALCT", _sd + "/P1-plate.png", by="w1")
+    assert read(inst_path("SEALCT"))[0]["lifecycle"] == "SUBMITTED"; ok += 1  # clean fixture seals
+    open(_sd + "/dup.md", "w").write("---\ninstance_id: DUP\nlifecycle: CLAIMED\nlifecycle: RUNNING\n---\n")
+    ok += expect_fail(read, _sd + "/dup.md")  # (c) instance front-matter duplicates already refuse in read()
     # queueR222: BLOCKED -> CLAIMABLE only via reactivate with a named change;
     # held_on cleared and source pins refreshed to the fixed upstream files.
     mint("T-FILL", {"instance_id": "BLK1", "objective": "b", "source": [{"path": os.path.join(d, "src", "t.md"), "sha": "stale-pin"}],
@@ -3647,7 +3851,7 @@ def selftest():
     assert mint("T-STD", dict(_bf, instance_id="BF-R1", side="ravi")) == "BF-R1"; ok += 1
     # MAIN-2021p: an IN_REVIEW copy (own side chat reviewed, cross-review owed) is not a star yet:
     # it still counts toward the freeze, same in-flight set as pipeline depth (C110/C147)
-    _fm, _b = read(inst_path("BF-R1")); _fm.setdefault("history", []).append("t " + str(_fm.get("lifecycle")) + "->IN_REVIEW fixture"); _fm["lifecycle"] = "IN_REVIEW"; _fm["side_review"] = {"by": "Context-agent", "verdict": "yes", "evidence": "fixture", "at": "t"}; write(inst_path("BF-R1"), _fm, _b)
+    _fm, _b = read(inst_path("BF-R1")); _fm.setdefault("history", []).append("t " + str(_fm.get("lifecycle")) + "->IN_REVIEW fixture"); _fm["lifecycle"] = "IN_REVIEW"; _fm["side_review"] = {"by": "Context-agent", "verdict": "yes", "evidence": "fixture", "at": "t"}; _fm["maker_run"] = _fm.get("maker_run") or "Context-0001"; write(inst_path("BF-R1"), _fm, _b)
     assert mint("T-STD", dict(_bf, instance_id="BF-IRA", side="ravi")) == "BF-IRA"; ok += 1
     ok += expect_fail(mint, "T-STD", dict(_bf, instance_id="BF-IRB", side="ravi"))
     os.environ["SZ_MINT_CAP"] = "999"

@@ -1,0 +1,17 @@
+session_id: prod-worker-20261218-1902-b5270f6a
+19:02:40 step 1 RUN date; ls OPS-LANE-WAKEUP.md; git fetch muse/sz-jobs
+19:03:26 step 1 EXIT 0 fresh FETCH_HEAD 38722edf3d, previous 1853 wake+resp present
+19:04:14 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1902 --side ravi --run-kind production --claim
+19:05:11 step 2 EXIT 5 lane_wake NONE claimable production, resp-debt 3, CRITIQUE pass1 offered PDF-PANEL-IMAGE-U6S1P1-ravi-REG13-R
+19:06:02 step 3 DECIDE do critique pass (multitasking approve stream) instead of idle picked-none; shape per Context 0857 precedent
+19:06:46 step 4 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-PANEL-IMAGE-U6S1P1-ravi-REG13-R
+19:09:14 step 5 RUN python3 plans/core/jobs/jobs.py critique PDF-PANEL-IMAGE-U6S1P1-ravi-REG13-R --pass 1 --by Production --side ravi --verdict flagged
+19:08:56 step 4 EXIT 0 audit flagged C3/C17/C43/C51/C63/C65, instance PENDING held_on empty objective REG13 v13
+19:09:52 step 5 EXIT 0 critique pass1 flagged recorded, ENG-critique-19092819 queued
+19:11:00 step 6 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+19:11:41 step 6 EXIT 0 seen ok, open 188 all REPEATED, lens production
+19:12:30 step 7 RUN production census from front matter; git fetch muse/sz-jobs; ls-tree 1853/1841-resp
+19:12:45 step 7 EXIT 0 census DONE266 HELD37 REJECTED5 INVALIDATED10 CANCELLED5 open0, FETCH_HEAD 8855a36d44 carries 1853 wake+resp and 1841-resp
+19:13:19 step 8 RUN asks.py add MINT C314 REG13-R delete+remint
+19:13:19 step 8 EXIT 0 A-1033
+19:14:00 step 9 RUN write 20261218-1902.md TLDR + session log, jobcommit TLDR-P1902

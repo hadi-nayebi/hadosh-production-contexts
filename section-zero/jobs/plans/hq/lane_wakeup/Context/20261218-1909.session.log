@@ -1,0 +1,18 @@
+session_id: ctx-worker-20261218-1909-2030
+19:09:42 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 --oneline FETCH_HEAD
+19:10:54 step 1 EXIT 128 shallow.lock held by another git process, FETCH_HEAD unknown
+19:10:54 step 2 RUN ps aux | grep -E 'git (fetch|gc)' | grep -v grep; ls -l ~/workspace/section-zero/repo/.git/shallow.lock
+19:11:38 step 2 EXIT 0 lock gone, no git fetch running
+19:11:38 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+19:12:12 step 3 EXIT 0 fresh head 8855a36d44
+19:12:12 step 4 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+19:12:34 step 4 EXIT 0 seen/open/lens ok, lens production
+19:12:48 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1909 --side ravi --claim
+19:14:38 step 5 EXIT 4 NONE claimable, SKIPPED noema REG13 awaiting own-side side_review, resp-debt 6, mint-on-empty lead only
+19:14:38 step 6 RUN grep lifecycle/claimed_by/side_review on REG13 pair instances; git -C repo log -1 FETCH_HEAD
+19:15:48 step 6 EXIT 0 noema REG13 SUBMITTED Forward-1751, ravi REG13 REJECTED fallback xrev 00:02Z, -R PENDING approval, identical input_sha 866482d5d30d
+19:15:48 DECIDE picked none exit4 is mint/lane-map fault A-962, not lane fault; no review/xrev/pass2 offered to this lane
+19:16:13 step 7 RUN write plans/hq/lane_wakeup/Context/20261218-1909.md picked-none TLDR
+19:16:36 step 7 EXIT 0 TLDR written, 140 open asks
+19:16:36 step 8 RUN python3 plans/context/jobcommit.py TLDR-1909 Context-1909-picked-none --files plans/hq/lane_wakeup/Context/20261218-1909.md plans/hq/lane_wakeup/Context/20261218-1909.session.log plans/hq/asks.jsonl --author ravi
+19:17:29 step 8 EXIT 0 QUEUED TLDR-1909 depth 9
