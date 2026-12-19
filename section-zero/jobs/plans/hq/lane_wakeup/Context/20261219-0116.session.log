@@ -1,0 +1,12 @@
+session_id: ctx-worker-20261219-0116-b2
+01:16:46 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs; read OPS-LANE-WAKEUP v15 + prev 0113 pair
+01:16:46 step 1 EXIT 0 head 64ec5f7324, prev 0113 paired
+01:16:50 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0116 --side ravi --claim
+01:17:08 step 2 EXIT 0 CLAIMED PDF-LEGIBILITY-U7-ravi-PROD kill 06:37Z, INJECTED history 6 files
+01:18:00 step 3 RUN read instructions+history files; pdfinfo/pdffonts/sha256; pdftoppm 400px 22 renders
+01:18:30 step 3 EXIT 0 sha ee323a08 matches, 22 pages, pdffonts empty raster; panel_ids.txt 37 ids vs front-matter 22
+01:20:00 step 4 RUN view contact sheet + P7/P11 pages; write checklist 22 + submit; jobs.py run-checks
+01:20:30 step 4 EXIT 1 checks 5/6 checklist exit1 ids mismatch; P7 pass, P11 anchor-p10 fail V23
+01:21:00 DECIDE seal BLOCKED mint flaw, never hand-edit panel_ids.txt; asks add A-1133
+01:21:45 step 5 RUN jobs.py state BLOCKED; asks seen/open/lens production
+01:21:45 step 5 EXIT 0 BLOCKED queued ENG-state-01214242

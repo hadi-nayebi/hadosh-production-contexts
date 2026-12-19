@@ -1,0 +1,19 @@
+session_id: prod-20261219-0120-5aabef2c
+01:21:49 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+01:21:51 step 1 EXIT 0 
+01:21:51 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+01:21:52 step 2 EXIT 0 seen 
+01:21:52 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0120 --side ravi --run-kind production --claim
+01:22:00 step 3 EXIT 3 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Production debt=3 oldest 20261218-0110: builder pick NOT blocked 
+01:22:07 step 4 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+01:22:07 step 4 EXIT 0 🔴 REPEATED A-123 WORKER · apply Hadi 23:28 PDF focus to testing slots: ASSET-ADOPT waits, only PDF-chain types in testing; regenerate PIPELINE so slots show it · evidence: Production 2329 lane_wa
+01:22:07 step 5 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+01:22:08 step 5 EXIT 0 communication 
+01:22:08 step 6 RUN git -C /home/hatch/workspace/section-zero/repo log -1 --format=%H %ci %s FETCH_HEAD
+01:22:08 step 6 EXIT 0 321092878a43be1234a1e73bf25417c5a821c761 2026-12-19 01:21:36 -0500 n-3067 wakeup0113 checker15 schema/encoding pins, mint+D100 audit 
+01:22:25 step 7 RUN python3 production-counts+unit-status+resp-debt
+01:22:28 step 7 EXIT 0 production {} held [] open [] 6 ['unit-06-ravi-v4.pdf', 'unit-06-ravi-v5.pdf', 'unit-06-ravi-v6.pdf', 'unit-06-ravi-v7.pdf', 'unit-06-ravi-v8.pdf', 'unit-06-ravi-v9.pdf']  STATUS {  "unit": 6,  "versi
+01:22:54 step 8 RUN python3 production-counts-full-read
+01:22:54 step 8 EXIT 0 production {'DONE': 266, 'REJECTED': 5, 'INVALIDATED': 10, 'HELD': 37, 'CANCELLED': 5, 'BLOCKED': 1} held [("'C173 production hold on PDF-PANEL-IMAGE (calibration vs approved U1-U", 18), ("'C173 produ
+01:23:53 DECIDE picked none exit3 caught-up; no new ask, A-707/A-949/A-1007 already open
+01:23:53 step 9 RUN jobcommit TLDR-P0120

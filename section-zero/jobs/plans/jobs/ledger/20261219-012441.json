@@ -1,0 +1,80 @@
+[
+ {
+  "job_id": "TLDR-0116",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-0116-resp.md",
+   "hq/lane_wakeup/Context/20261219-0116-resp.session.log",
+   "hq/lane_wakeup/Context/20261219-0116.md",
+   "hq/lane_wakeup/Context/20261219-0116.session.log",
+   "job_instances/PDF-LEGIBILITY-U7-ravi-PROD.files/submit.md",
+   "job_instances/PDF-LEGIBILITY-U7-ravi-PROD/checklist.json",
+   "job_instances/PDF-LEGIBILITY-U7-ravi-PROD/render-1.png",
+   "job_instances/PDF-LEGIBILITY-U7-ravi-PROD/render-10.png",
+   "job_instances/PDF-LEGIBILITY-U7-ravi-PROD/render-11.png",
+   "job_instances/PDF-LEGIBILITY-U7-ravi-PROD/render-12.png",
+   "job_instances/PDF-LEGIBILITY-U7-ravi-PROD/render-13.png",
+   "job_instances/PDF-LEGIBILITY-U7-ravi-PROD/render-14.png",
+   "job_instances/PDF-LEGIBILITY-U7-ravi-PROD/render-15.png",
+   "job_instances/PDF-LEGIBILITY-U7-ravi-PROD/render-16.png",
+   "job_instances/PDF-LEGIBILITY-U7-ravi-PROD/render-17.png",
+   "job_instances/PDF-LEGIBILITY-U7-ravi-PROD/render-18.png",
+   "job_instances/PDF-LEGIBILITY-U7-ravi-PROD/render-19.png",
+   "job_instances/PDF-LEGIBILITY-U7-ravi-PROD/render-2.png",
+   "job_instances/PDF-LEGIBILITY-U7-ravi-PROD/render-20.png",
+   "job_instances/PDF-LEGIBILITY-U7-ravi-PROD/render-21.png",
+   "job_instances/PDF-LEGIBILITY-U7-ravi-PROD/render-22.png",
+   "job_instances/PDF-LEGIBILITY-U7-ravi-PROD/render-3.png",
+   "job_instances/PDF-LEGIBILITY-U7-ravi-PROD/render-4.png",
+   "job_instances/PDF-LEGIBILITY-U7-ravi-PROD/render-5.png",
+   "job_instances/PDF-LEGIBILITY-U7-ravi-PROD/render-6.png",
+   "job_instances/PDF-LEGIBILITY-U7-ravi-PROD/render-7.png",
+   "job_instances/PDF-LEGIBILITY-U7-ravi-PROD/render-8.png",
+   "job_instances/PDF-LEGIBILITY-U7-ravi-PROD/render-9.png"
+  ],
+  "deletes": [],
+  "lines_added": 222,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0116 PDF-LEGIBILITY-U7 BLOCKED mint panel_ids",
+  "enqueued_at": 1797661369.4302845
+ },
+ {
+  "job_id": "TLDR-P0120",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0120.md",
+   "hq/lane_wakeup/Production/20261219-0120.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 41,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 0120 picked none caught up",
+  "enqueued_at": 1797661434.0585136
+ },
+ {
+  "job_id": "SWEEP-0124",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261219-0122__context__0122.md",
+   "hq/team_ravi/testb-20261219-0122__testb__0122.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
