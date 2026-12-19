@@ -1,0 +1,24 @@
+session_id: prod-worker-20261219-1017-100439
+10:17:40 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+10:17:40 step 1 EXIT 0 type read
+10:17:49 step 2 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+10:17:51 step 2 EXIT 0
+10:17:51 step 3 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+10:17:51 step 3 EXIT 0
+10:17:51 step 4 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+10:17:51 step 4 EXIT 0
+10:17:51 step 5 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+10:17:51 step 5 EXIT 0
+10:18:21 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1017 --side ravi --run-kind production --claim
+10:18:25 step 6 EXIT 3 lane_wake
+10:18:42 step 7 RUN census+asks-count+resp-debt+fresh-head
+10:18:43 step 7 EXIT 0 census done
+10:19:00 step 8 RUN production census v2
+10:19:01 step 8 EXIT 0
+10:19:29 step 9 RUN asks.py add graduated-no-production mint-or-hold
+10:19:29 step 9 EXIT 0 asks add
+10:20:08 DECIDE caught up, no owed review/xrev/pass2 offered; allocation lens + A-1372
+10:20:08 step 10 RUN write TLDR 20261219-1017.md
+10:20:08 step 10 EXIT 0
+10:20:08 step 11 RUN python3 plans/context/jobcommit.py TLDR-P1017 "Production wakeup 1017 picked none caught up" --files plans/hq/lane_wakeup/Production/20261219-1017.md plans/hq/lane_wakeup/Production/20261219-1017.session.log plans/hq/asks.jsonl --author ravi
+10:20:12 step 11 EXIT 0 jobcommit

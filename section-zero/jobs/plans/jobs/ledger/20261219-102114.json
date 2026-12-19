@@ -1,0 +1,55 @@
+[
+ {
+  "job_id": "TLDR-P1017",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261219-1017.md",
+   "hq/lane_wakeup/Production/20261219-1017.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 46,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 1017 picked none caught up",
+  "enqueued_at": 1797693612.8580587
+ },
+ {
+  "job_id": "TLDR-B1018",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-1018.md",
+   "hq/lane_wakeup/TestB/20261219-1018.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 45,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup 1018 picked none exit4 REG36 stamp-bound",
+  "enqueued_at": 1797693632.2849133
+ },
+ {
+  "job_id": "SWEEP-1021",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261219-1018__context__1018.md",
+   "hq/team_ravi/testb-20261219-1018__testb__1018.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 35,
+  "lines_removed": 13,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

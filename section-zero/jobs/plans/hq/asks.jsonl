@@ -8725,3 +8725,5 @@
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-19T15:19:14Z"}
 {"ev": "add", "id": "A-1372", "job": "sz-prod-lane-tldr", "kind": "MINT", "resp": "production", "what": "mint production pool or record production hold for graduated OPS-LANE-WAKEUP and PDF-RAISE10 (PIPELINE RED GRADUATED NO PRODUCTION, 0 production instances, no active hold)", "evidence": "Production 1017 lane_wake exit3 NONE claimable, production census DONE267 HELD37 0 open; PIPELINE gen 2026-12-19T11:54:47Z RED GRADUATED NO PRODUCTION OPS-LANE-WAKEUP + PDF-RAISE10", "concept": "C318", "ts": "2026-12-19T15:19:29Z"}
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "growth", "ts": "2026-12-19T15:19:47Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T15:20:54Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-19T15:20:55Z"}
