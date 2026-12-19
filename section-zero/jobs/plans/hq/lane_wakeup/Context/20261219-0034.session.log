@@ -13,3 +13,6 @@ session_id: 5fa7c9c8-e04d-4f26-9039-fa210a828678
 00:36:20 step 6 RUN write TLDR plans/hq/lane_wakeup/Context/20261219-0034.md; git status --short plans/hq/lane_wakeup/Context/20261219-0034.md plans/hq/lane_wakeup/Context/20261219-0034.session.log plans/hq/asks.jsonl
 00:36:27 step 6 EXIT 0 TLDR written; git status n/a in polish (not a repo), jobcommit queue is the landing path
 00:36:27 step 7 RUN python3 plans/context/jobcommit.py TLDR-0034 'Context wakeup 0034 picked none mint-starved' --files plans/hq/lane_wakeup/Context/20261219-0034.md plans/hq/lane_wakeup/Context/20261219-0034.session.log --author ravi
+00:36:50 step 7 EXIT 0 QUEUED TLDR-0034 (2 files, depth 4); asks.jsonl changed by seen, queue it too
+00:36:50 step 8 RUN python3 plans/context/jobcommit.py TLDR-0034 'Context wakeup 0034 asks ledger' --files plans/hq/asks.jsonl plans/hq/lane_wakeup/Context/20261219-0034.session.log --author ravi
+00:36:51 step 8 EXIT 0 asks ledger queued under TLDR-0034
