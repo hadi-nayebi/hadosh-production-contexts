@@ -1,0 +1,11 @@
+session_id: prod-worker-20261219-1653-a1
+16:53:53 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP
+16:53:53 step 1 EXIT 0 fetched, type v15 read
+16:54:06 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1653 --side ravi --run-kind production --claim
+16:54:38 step 2 EXIT 3 NONE claimable resp-debt6 oldest 20261218-0110
+16:54:38 step 3 RUN census production instances + open anywhere + REG48 pair
+16:54:57 step 3 EXIT 0 production325 DONE267 HELD37 CLAIMABLE0 SUBMITTED0; only PENDING REG48 pair pass1
+16:54:57 DECIDE picked none caught up, no MINT ask, capacity to graduation; A-1484 remainder pass2
+16:54:57 step 4 RUN write TLDR 20261219-1653.md
+16:54:57 step 4 EXIT 0 TLDR written
+16:54:57 step 5 RUN python3 plans/context/jobcommit.py TLDR-P1653 "Production wakeup 1653 picked none caught up" --files plans/hq/lane_wakeup/Production/20261219-1653.md plans/hq/lane_wakeup/Production/20261219-1653.session.log --author ravi

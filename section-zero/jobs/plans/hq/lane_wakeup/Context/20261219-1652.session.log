@@ -1,0 +1,12 @@
+session_id: ctx-worker-20261219-1652-552d5d
+16:52:56 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git rev-parse --short=10 FETCH_HEAD; python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+16:53:15 step 1 EXIT 0 fresh ab969c8a9a, asks seen/open 206 open oldest A-53, lens truth
+16:53:15 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1652 --side ravi --claim
+16:54:00 step 2 EXIT 3 NONE claimable, killed none, running own none, blocked own none
+16:54:00 step 3 RUN census job_instances lifecycle/side + PENDING/SUBMITTED/IN_REVIEW detail + prev pair check
+16:54:42 step 3 EXIT 0 census grep lifecycle DONE 885 PENDING 2 REG48 pair SUBMITTED 0 IN_REVIEW 0 HELD 40; REG48 critique pass1 clean, pass2 owed non-maker Ravi
+16:54:42 DECIDE picked none exit3; empty queue is mint/approve fault not lane fault; reuse open A-1486 (never reword a repeated ask into a new one); reviews/xrev owed 0, pass2 owed 2
+16:55:27 step 4 RUN write TLDR plans/hq/lane_wakeup/Context/20261219-1652.md
+16:55:27 step 4 EXIT 0 TLDR written picked none checks 1/1
+16:55:27 step 5 RUN python3 plans/context/jobcommit.py TLDR-1652 "Context 1652 wakeup picked none" --files plans/hq/lane_wakeup/Context/20261219-1652.md plans/hq/lane_wakeup/Context/20261219-1652.session.log plans/hq/asks.jsonl --author ravi
+16:55:40 step 5 EXIT 0 QUEUED TLDR-1652 (3 files, depth 3)

@@ -1,0 +1,86 @@
+[
+ {
+  "job_id": "GAPS-1636a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C122/C266 allocation-contract marks gated at write(); lifecycle row74; glossary PARTIAL",
+  "enqueued_at": 1797717062.7024825
+ },
+ {
+  "job_id": "TLDR-B1652",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261219-1652.md",
+   "hq/lane_wakeup/TestB/20261219-1652.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 44,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup 1652 picked none",
+  "enqueued_at": 1797717271.118038
+ },
+ {
+  "job_id": "TLDR-P1653",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-1653.md",
+   "hq/lane_wakeup/Production/20261219-1653.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 1653 picked none caught up",
+  "enqueued_at": 1797717299.7263372
+ },
+ {
+  "job_id": "TLDR-1652",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-1652.md",
+   "hq/lane_wakeup/Context/20261219-1652.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1652 wakeup picked none",
+  "enqueued_at": 1797717333.0072045
+ },
+ {
+  "job_id": "SWEEP-1656",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-1650-resp.md",
+   "hq/team_ravi/production-20261219-1653__production__1653.md"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

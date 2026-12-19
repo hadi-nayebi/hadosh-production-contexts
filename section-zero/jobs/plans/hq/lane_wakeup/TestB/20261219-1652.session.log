@@ -1,0 +1,26 @@
+session_id: testb-20261219-1652-3c4de77e
+16:52:22 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs
+16:52:29 step 1 EXIT 0 
+16:52:30 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+16:52:30 step 2 EXIT 0 seen
+16:52:31 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+16:52:31 step 3 EXIT 0 🔴 REPEATED A-1482 LANE · Picker still blocks all 7 candidates on noema side-review/cross-review after Hadi 16:42 Noema stopped, Ravi runs all reviews: allow Rav
+16:52:32 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+16:52:32 step 4 EXIT 0 production
+16:52:47 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1652 --side ravi --claim
+16:53:21 step 5 EXIT 3 NONE claimable.
+16:53:42 step 6 RUN python3 -c 
+import glob,re,collections
+c=collections.Counter(); pend=[]
+for f in glob.glob('plans/job_instances/*.md'):
+ t=open(f,errors='ignore').read()
+ m=re.search(r'^lifecycle: (\S+)',t,re.M)
+ if m:
+  c[m.group(1)]+=1
+  if m.group(1) in ('PENDING','CLAIMABLE','SUBMITTED','IN_REVIEW'): pend.append((m.group(1),f))
+print(dict(c))
+for x in sorted(pend): print(x)
+
+16:53:43 step 6 EXIT 0 ('PENDING', 'plans/job_instances/PDF-SEG-DRAFT-U7S5-ravi-REG48.md')
+16:54:11 DECIDE picked none exit3; owed reviews 0/0, pass2 REG48 pair listed for agent; A-37 repeated not reworded
+16:54:11 step 7 RUN python3 plans/context/jobcommit.py TLDR-B1652 --files plans/hq/lane_wakeup/TestB/20261219-1652.md plans/hq/lane_wakeup/TestB/20261219-1652.session.log --author ravi
