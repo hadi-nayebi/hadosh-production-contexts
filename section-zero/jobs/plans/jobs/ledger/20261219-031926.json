@@ -1,0 +1,51 @@
+[
+ {
+  "job_id": "LIAISON-0313",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/team_ravi/liaison-20261219-0318__liaison__0318.md"
+  ],
+  "deletes": [],
+  "lines_added": 13,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "liaison 03:13 sent5 missing4 unanswered0 ask A-1176",
+  "enqueued_at": 1797668307.9358213
+ },
+ {
+  "job_id": "TLDR-0318s",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json"
+  ],
+  "deletes": [],
+  "lines_added": 379,
+  "lines_removed": 335,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "star ledger rerun at fefcc02: stars 55 graduated 9 held 5 unchanged, runs 1113 (+4 pending WAKEUP R15/R16 RESPOND R17/R18)",
+  "enqueued_at": 1797668326.625653
+ },
+ {
+  "job_id": "SWEEP-0319",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261219-0317__testb__0317.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
