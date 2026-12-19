@@ -1,0 +1,10 @@
+session_id: sz-ctx-20261219-0047-worker
+00:47:54 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15 + OPS-LANE-RESPOND v16 + previous 0044 pair
+00:47:54 step 1 EXIT 0 fetch head 21ff3ebeac, previous pair read picked none
+00:48:06 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0047 --side ravi --claim
+00:48:19 step 2 EXIT 3 NONE claimable resp-debt debt=6 oldest 20261216-0944 killed none running own none blocked own none
+00:48:20 step 3 RUN asks seen/open/lens + census lifecycle counts
+00:48:41 step 3 EXIT 0 asks 145 open all REPEATED lens growth census DONE791 INVALIDATED242 HELD40 REJECTED34 CANCELLED27 KILLED21 zero CLAIMABLE/SUBMITTED/IN_REVIEW
+00:48:41 DECIDE picked none is mint fault repeat A-1069/A-1105, resp-debt repeat A-852, no duplicate asks, growth stalled with zero claimable
+00:48:57 step 4 RUN write TLDR 20261219-0047.md + jobcommit TLDR-0047
+00:49:06 step 4 EXIT 0 queued TLDR-0047 depth 2

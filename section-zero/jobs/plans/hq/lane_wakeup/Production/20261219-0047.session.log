@@ -1,0 +1,9 @@
+session_id: prod-0047-1797659267
+00:47:52 step 1 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; open; lens --next
+00:48:10 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0047 --side ravi --run-kind production --claim
+00:48:41 step 2 EXIT 3 NONE claimable resp-debt3
+00:48:41 step 3 RUN production counts raw front matter + U6v13 mtime + asks count
+00:49:02 step 3 EXIT 0 production DONE266 HELD37 all C173 claimable0; U6 v13 pdf 00:48 STATUS still v12/93; asks 191 open A-123..A-1043
+00:49:02 DECIDE picked none caught up, no MINT ask (coverage held calibration), capacity to graduation/direct PDF
+00:49:02 step 4 RUN write TLDR + jobcommit TLDR-P0047
+00:49:02 step 4 EXIT 0 TLDR written

@@ -1,0 +1,90 @@
+[
+ {
+  "job_id": "TLDR-B0043r",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/lane_wakeup/TestB/20261219-0043-resp.session.log",
+   "jobs/ctx/TLDR-B0043r.md"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 0043 resp accept pass lesson none",
+  "enqueued_at": 1797659195.424043
+ },
+ {
+  "job_id": "TLDR-0044",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261219-0044-resp.session.log",
+   "hq/lane_wakeup/TestB/20261219-0043-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB response 0043 accept"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 0044",
+  "enqueued_at": 1797659220.5017178
+ },
+ {
+  "job_id": "TLDR-P0047",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0047.md",
+   "hq/lane_wakeup/Production/20261219-0047.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 0047 picked none caught up U6v13",
+  "enqueued_at": 1797659343.5235822
+ },
+ {
+  "job_id": "TLDR-0047",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261219-0047.md",
+   "hq/lane_wakeup/Context/20261219-0047.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context 0047 wakeup picked none mint fault",
+  "enqueued_at": 1797659346.6390545
+ },
+ {
+  "job_id": "TLDR-B0047",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261219-0047.md",
+   "hq/lane_wakeup/TestB/20261219-0047.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 35,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup 0047 picked none",
+  "enqueued_at": 1797659388.4096398
+ }
+]

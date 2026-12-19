@@ -1,0 +1,15 @@
+session_id: 88406d1d-cb33-48ef-a138-c00595838e26
+00:47:02 step 1 RUN date; ls lane files; env session
+00:47:02 step 1 EXIT 0 stamp 20261219-0047 session found
+00:47:10 step 2 RUN git fetch muse/sz-jobs; asks seen/open/lens; ls latest TestB
+00:47:20 step 2 EXIT 0 asks seen/open exit0 lens=growth; fetch exit128 shallow changed
+00:47:20 step 3 RUN git fetch retry; head 0043 pair
+00:47:30 step 3 EXIT 0 fetch retry exit0 head 21ff3ebeac; prev 0043 picked none resp exists; open asks 169
+00:47:30 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0047 --side ravi --claim
+00:47:45 step 4 EXIT 3 NONE claimable resp-debt5 oldest 20261218-1603 running/blocked own none
+00:47:45 step 5 RUN git status asks; date
+00:48:59 step 5 EXIT 0 polish not a git repo; asks unchanged by worker
+00:49:00 DECIDE picked none: re-print A-1125/A-1126, never reword repeated asks into new ones
+00:49:00 step 6 RUN write TLDR 20261219-0047.md; bound-line check
+00:49:10 step 6 EXIT 0 TLDR bound-line check PASS
+00:49:10 step 7 RUN python3 plans/context/jobcommit.py TLDR-B0047 "TestB wakeup 0047 picked none" --files plans/hq/lane_wakeup/TestB/20261219-0047.md plans/hq/lane_wakeup/TestB/20261219-0047.session.log --author ravi
