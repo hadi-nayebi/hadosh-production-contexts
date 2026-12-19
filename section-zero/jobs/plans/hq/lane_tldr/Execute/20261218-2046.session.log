@@ -1,0 +1,9 @@
+session_id: worker-execute-20261218-2046-5de5761d
+RUN sync muse/sz-jobs head 5de5761d3f18 quota 4938/5000 todo 6 fetched 6 sync-set 5/5 exit 0
+RUN read OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 lanes.noema Execute=builder, prior 2034 landed + queued 2043 review exit 0
+RUN lane_wake.py --lane Execute --worker Execute-2046 --side noema --claim exit 0 REVIEW REG14 fallback injected, no builder claim offered
+RUN reran 5 REG14 deliverable checks verbatim exit 0 all; census CLAIMABLE1 IN_REVIEW1 DONE788 exit 0
+RUN looked at P2-plate.png vs brief composition kept no forbidden traits exit 0
+DECIDE verdict recommendation YES, worker does not stamp; duplicate of queued 2043 named
+DECIDE REG13-R CLAIMABLE critique-fixed but picker starved builder claim, routed to responder action 1
+SKIP resp-debt 53 escalation-only agent closes

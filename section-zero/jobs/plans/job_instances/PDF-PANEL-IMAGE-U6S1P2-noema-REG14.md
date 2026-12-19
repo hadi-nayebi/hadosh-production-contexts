@@ -127,7 +127,7 @@ drafted_by: 'Ravi v13 baked-lettering gate (deviation C416: pdf_panel_checks let
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U6S1P2-noema-REG14
 type_version: 13
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION/quality round REG14 (graduated PDF-PANEL-IMAGE re-tested at current type v13; run_kind test, no star, accept_output false). Input: unit-06 S1 P2 brief + prompt from DONE PDF-SEG-DRAFT-U6S1-ravi-PROD,
   identical both sides, different real input from REG13 P1. Aspect: one generated plate, no lettering (V45 max 0 glyph rows), no seam/inset collage (V40/V42), dark-void COMPUTER SPACE style: same workshop
@@ -251,6 +251,9 @@ history:
 - 2026-12-19T01:11:29+00:00 CLAIMED->RUNNING
 - 2026-12-19T01:11:29+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-PANEL-IMAGE-U6S1P2-noema-REG14/P2.png
 - 2026-12-19T01:30:48+00:00 SUBMITTED->IN_REVIEW side-review yes by noema-antistall2023
+- '2026-12-19T01:49:46+00:00 IN_REVIEW->IN_REVIEW review reassigned ravi-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-19T01:11:29+00:00, age 38m, no cross-review stamp
+  (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+- 2026-12-19T01:53:08+00:00 IN_REVIEW->DONE
 killed_count: 1
 attempt_history:
 - id: PDF-PANEL-IMAGE-U6S1P2-noema-REG14
@@ -282,6 +285,18 @@ side_reviews:
 - by: noema-antistall2023
   verdict: 'yes'
   at: '2026-12-19T01:30:48+00:00'
+reassigned_from: ravi-cross-review
+reassigned_to: fallback-lane
+reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-19T01:11:29+00:00, age 38m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+reassigned_at: '2026-12-19T01:49:46+00:00'
+reviewed_at: '2026-12-19T01:53:08+00:00'
+reviewed_by_fallback: antistall2048 after ?m deadline
+review_wait_minutes: 41.6
+review:
+  by: noema-antistall2048
+  verdict: 'yes'
+  evidence: Execute-2046 fallback review reran 5/5 deliverable checks exit0 seam0.144 inset0.224 lettering0, plate viewed composition kept provenance shas match; Reviews-2028 same PASS
+  at: '2026-12-19T01:53:08+00:00'
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept

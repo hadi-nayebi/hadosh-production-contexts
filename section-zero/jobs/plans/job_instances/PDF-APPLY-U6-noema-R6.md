@@ -90,7 +90,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-APPLY-U6-noema-R6
 type_version: 7
-lifecycle: HELD
+lifecycle: INVALIDATED
 held_on: 'reservoir round R6 (spare beyond 5 stars) waits Hadi U6 stamp in story order: PDF-STAMP80-U6-noema-R10 DONE carrying the Hadi U6 feedback item this round applies; deps PDF-STAMP80-U6-noema-R1
   CANCELLED and PDF-APPLY-U6-noema-R5 INVALIDATED, so release needs re-pin to the R10 stamp, never run on dead deps'
 objective: 'Test round R6 PDF-APPLY v7 (accept_output false): apply Hadi U6 feedback 2026-12-14 19:20 item 1 (slot camera attempt 1): "ARROWS: colours weird, directions odd; fix with the Unit 6 grammar
@@ -164,39 +164,52 @@ critique:
   by: Production
   at: '2026-12-17T23:28:58+00:00'
   verdict: flagged
-  note: audit HELD p1 C2 deps PDF-STAMP80-U6-noema-R1 CANCELLED + PDF-APPLY-U6-noema-R5 INVALIDATED can never arrive, held_on names PDF-STAMP80-U6-noema-R10 DONE not in depends_on_instances; C32 hadi_verdict None C38 held_minutes None C43 maker_run None; v7 current, ravi R6 pair same objective/sources HELD same stale deps; remint/repair deps to R10 chain or invalidate reservoir R6
+  note: audit HELD p1 C2 deps PDF-STAMP80-U6-noema-R1 CANCELLED + PDF-APPLY-U6-noema-R5 INVALIDATED can never arrive, held_on names PDF-STAMP80-U6-noema-R10 DONE not in depends_on_instances; C32 hadi_verdict
+    None C38 held_minutes None C43 maker_run None; v7 current, ravi R6 pair same objective/sources HELD same stale deps; remint/repair deps to R10 chain or invalidate reservoir R6
   side: ravi
 - pass: 3
   by: Context
   at: '2026-12-18T05:35:19+00:00'
   verdict: flagged
-  note: 'Context 0033 critique fallback pass3: audit HELD p2 C2 depends_on PDF-STAMP80-U6-noema-R1 CANCELLED and PDF-APPLY-U6-noema-R5 INVALIDATED (inputs can never arrive), C32 hadi_verdict None, C38 held_minutes None, C43 maker_run None; held_on itself says release needs re-pin to PDF-STAMP80-U6-noema-R10 DONE carrying Hadi U6 feedback item1, never run on dead deps; objective distinct (arrows item U6-20261214-1920-item1) but round cannot run as minted until repin/remint'
+  note: 'Context 0033 critique fallback pass3: audit HELD p2 C2 depends_on PDF-STAMP80-U6-noema-R1 CANCELLED and PDF-APPLY-U6-noema-R5 INVALIDATED (inputs can never arrive), C32 hadi_verdict None, C38 held_minutes
+    None, C43 maker_run None; held_on itself says release needs re-pin to PDF-STAMP80-U6-noema-R10 DONE carrying Hadi U6 feedback item1, never run on dead deps; objective distinct (arrows item U6-20261214-1920-item1)
+    but round cannot run as minted until repin/remint'
   side: ravi
   pass2_by_fallback: true
 - pass: 4
   by: TestB
   at: '2026-12-18T06:08:37+00:00'
   verdict: flagged
-  note: 'TestB 0107 pass4 fallback: audit HELD p3 C2 depends_on PDF-STAMP80-U6-noema-R1 CANCELLED + PDF-APPLY-U6-noema-R5 INVALIDATED can never arrive, C32 hadi_verdict None C38 held_minutes None C43 maker_run None; held_on says re-pin to PDF-STAMP80-U6-noema-R10 DONE but R10 itself HELD (raised U6 PDF + fresh>=80 + Hadi stamp) and not in depends_on; before storyboard-v4 scene-lines exit1 no scene lines vs SEGMENT-U6-ravi-PROD, allowed_pages all; objective item U6-20261214-1920-item1 distinct, pair ravi-R6 HELD same chain; remint/repin when stamp chain live on raised sha, never run on dead deps'
+  note: 'TestB 0107 pass4 fallback: audit HELD p3 C2 depends_on PDF-STAMP80-U6-noema-R1 CANCELLED + PDF-APPLY-U6-noema-R5 INVALIDATED can never arrive, C32 hadi_verdict None C38 held_minutes None C43 maker_run
+    None; held_on says re-pin to PDF-STAMP80-U6-noema-R10 DONE but R10 itself HELD (raised U6 PDF + fresh>=80 + Hadi stamp) and not in depends_on; before storyboard-v4 scene-lines exit1 no scene lines vs
+    SEGMENT-U6-ravi-PROD, allowed_pages all; objective item U6-20261214-1920-item1 distinct, pair ravi-R6 HELD same chain; remint/repin when stamp chain live on raised sha, never run on dead deps'
   side: ravi
   pass2_by_fallback: true
 - pass: 5
   by: Execute
   at: '2026-12-18T19:04:28+00:00'
   verdict: flagged
-  note: 'Execute 1352 pass5: audit HELD p4 C1 source missing HADI_FEEDBACK_20261214-1920.md locally, C2 deps PDF-STAMP80-U6-noema-R1 CANCELLED + PDF-APPLY-U6-noema-R5 INVALIDATED can never arrive, C4 segment plan unreadable vs SEGMENT-U6-ravi-PROD, C32 hadi_verdict None C38 held_minutes None C43 maker_run None; held_on re-pin target PDF-STAMP80-U6-noema-R10 is now INVALIDATED at head 63c5538b, so held_on itself stale; pair ravi-R6 HELD same dead chain, objective arrows item1 distinct but round cannot run as minted; leads remint/repin APPLY U6 pair to live stamp chain once raised U6 PDF+fresh>=80+Hadi stamp, never unhold on dead deps'
+  note: 'Execute 1352 pass5: audit HELD p4 C1 source missing HADI_FEEDBACK_20261214-1920.md locally, C2 deps PDF-STAMP80-U6-noema-R1 CANCELLED + PDF-APPLY-U6-noema-R5 INVALIDATED can never arrive, C4 segment
+    plan unreadable vs SEGMENT-U6-ravi-PROD, C32 hadi_verdict None C38 held_minutes None C43 maker_run None; held_on re-pin target PDF-STAMP80-U6-noema-R10 is now INVALIDATED at head 63c5538b, so held_on
+    itself stale; pair ravi-R6 HELD same dead chain, objective arrows item1 distinct but round cannot run as minted; leads remint/repin APPLY U6 pair to live stamp chain once raised U6 PDF+fresh>=80+Hadi
+    stamp, never unhold on dead deps'
   side: noema
 - pass: 6
   by: Reviews
   at: '2026-12-18T23:30:27+00:00'
   verdict: flagged
-  note: 'Reviews 1828 pass6: audit exit0 HELD p5 C2 deps PDF-STAMP80-U6-noema-R1 CANCELLED + PDF-APPLY-U6-noema-R5 INVALIDATED can never arrive, C32 hadi_verdict None C38 held_minutes None C43 maker_run None; held_on re-pin target PDF-STAMP80-U6-noema-R10 is INVALIDATED at head d21ff294 so held_on stale; pair ravi-R6 HELD same dead chain; objective arrows item U6-20261214-1920-item1 distinct but round cannot run as minted; leads remint/repin APPLY U6 pair to live stamp chain once raised U6 PDF+fresh>=80+Hadi stamp, never unhold on dead deps'
+  note: 'Reviews 1828 pass6: audit exit0 HELD p5 C2 deps PDF-STAMP80-U6-noema-R1 CANCELLED + PDF-APPLY-U6-noema-R5 INVALIDATED can never arrive, C32 hadi_verdict None C38 held_minutes None C43 maker_run
+    None; held_on re-pin target PDF-STAMP80-U6-noema-R10 is INVALIDATED at head d21ff294 so held_on stale; pair ravi-R6 HELD same dead chain; objective arrows item U6-20261214-1920-item1 distinct but round
+    cannot run as minted; leads remint/repin APPLY U6 pair to live stamp chain once raised U6 PDF+fresh>=80+Hadi stamp, never unhold on dead deps'
   side: noema
 - pass: 7
   by: Forward
   at: '2026-12-19T01:33:37+00:00'
   verdict: flagged
-  note: 'Forward 2030 pass7 flagged at head f6adae71: audit HELD p6 C2 deps PDF-STAMP80-U6-noema-R1 CANCELLED + PDF-APPLY-U6-noema-R5 INVALIDATED can never arrive, C32 hadi_verdict None C38 held_minutes None C43 maker_run None; held_on re-pin target PDF-STAMP80-U6-noema-R10 is INVALIDATED, held_on stale, no live release path as minted (unchanged since pass6 Reviews 1828); pair ravi-R6 HELD same dead chain, pass6 flagged this wake; objective arrows item U6-20261214-1920-item1 distinct but round cannot run; leads remint/repin APPLY U6 pair to live stamp chain once raised U6 PDF + fresh>=80 + Hadi stamp, never unhold on dead deps, never hand-edit'
+  note: 'Forward 2030 pass7 flagged at head f6adae71: audit HELD p6 C2 deps PDF-STAMP80-U6-noema-R1 CANCELLED + PDF-APPLY-U6-noema-R5 INVALIDATED can never arrive, C32 hadi_verdict None C38 held_minutes
+    None C43 maker_run None; held_on re-pin target PDF-STAMP80-U6-noema-R10 is INVALIDATED, held_on stale, no live release path as minted (unchanged since pass6 Reviews 1828); pair ravi-R6 HELD same dead
+    chain, pass6 flagged this wake; objective arrows item U6-20261214-1920-item1 distinct but round cannot run; leads remint/repin APPLY U6 pair to live stamp chain once raised U6 PDF + fresh>=80 + Hadi
+    stamp, never unhold on dead deps, never hand-edit'
   side: noema
 minted_by: ravi
 held_since: '2026-12-17T21:09:53+00:00'
@@ -206,6 +219,8 @@ history:
 - '2026-12-17T07:56:34+00:00 HELD->ESCALATED producer held twice: PDF-APPLY-U6-noema-R5'
 - '2026-12-17T21:09:53+00:00 ESCALATED->HELD reservoir round R6 (spare beyond 5 stars) waits Hadi U6 stamp in story order: PDF-STAMP80-U6-noema-R10 DONE carrying the Hadi U6 feedback item this round applies;
   deps PDF-STAMP80-U6-noema-R1 CANCELLED and PDF-APPLY-U6-noema-R5 INVALIDATED, so release needs re-pin to the R10 stamp, never run on dead deps'
+- '2026-12-19T01:53:23+00:00 HELD->INVALIDATED dead deps: PDF-STAMP80-U6-noema-R1 CANCELLED + PDF-APPLY-U6-noema-R5 INVALIDATED, held_on re-pin PDF-STAMP80-U6-noema-R10 INVALIDATED; critique pass7 flagged
+  same, no pass8; remint to live stamp chain when raised U6 PDF + fresh>=80 + Hadi stamp (n-3028/n-3029/n-3030)'
 chain_strikes: 0
 ---
 # PDF-APPLY — Apply one feedback item
