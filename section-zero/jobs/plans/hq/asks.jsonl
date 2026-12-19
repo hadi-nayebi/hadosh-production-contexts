@@ -7884,3 +7884,5 @@
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T10:12:07Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-19T10:12:08Z"}
 {"ev": "add", "id": "A-1225", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint ravi-side TestB-claimable test work: lane_wake exit4 NONE claimable at 0510, only candidates 2 noema CLAIMABLE and 2 ravi IN_REVIEW, 1 PENDING awaiting pass2", "evidence": "TestB 0510 lane_wake exit4 SKIPPED PDF-FRESH-CHECK-U8-noema-R40 + PDF-LEGIBILITY-U8-noema-R53 side noema, PDF-SEG-CONTEXT-U11S2-ravi-REG19 + PDF-SEG-DRAFT-U11S1-ravi-REG11 IN_REVIEW labelled own-side SUBMITTED; resp-debt 6 oldest 20261218-1603; fresh head 37074f5d5208; repeats A-37/A-1224", "concept": "C149", "ts": "2026-12-19T10:12:21Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T10:14:04Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-19T10:14:05Z"}

@@ -1,0 +1,17 @@
+session_id: sz-testb-20261219-0510-bea032ad
+05:11:10 step 1 RUN cat plans/hq/lane_wakeup/TestB/20261219-0507.md plans/hq/lane_wakeup/TestB/20261219-0507-resp.md
+05:11:15 step 1 EXIT 0 previous 0507 paired resp read
+05:11:15 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=12 FETCH_HEAD
+05:11:26 step 2 EXIT 0 fresh head 37074f5d5208
+05:11:26 step 3 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr | head -c 3000; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+05:11:33 step 3 EXIT 0 asks seen/open 228 lines oldest A-37 786 runs lens allocation
+05:11:33 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0510 --side ravi --claim
+05:12:01 step 4 EXIT 4 NONE claimable 2 noema CLAIMABLE 2 ravi skipped resp-debt 6 oldest 20261218-1603
+05:12:01 step 5 RUN grep lifecycle/claimed_by for 4 skipped instances; grep -l lifecycle PENDING plans/job_instances/*.md
+05:12:20 step 5 EXIT 0 2 noema CLAIMABLE 2 ravi IN_REVIEW 1 noema PENDING 0 SUBMITTED
+05:12:20 step 6 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind MINT --resp production --concept C149 --what ... --evidence ...
+05:12:33 step 6 EXIT 0 ask A-1225 added
+05:12:33 DECIDE picked none is mint fault not lane fault: 0 ravi CLAIMABLE, 2 ravi IN_REVIEW awaiting noema xrev, 1 noema PENDING pass2
+05:12:33 step 7 RUN write plans/hq/lane_wakeup/TestB/20261219-0510.md and run OPS-LANE-WAKEUP deliverable-1 check
+05:13:02 step 7 EXIT 0 TLDR written deliverable-1 check exit 0
+05:13:02 step 8 RUN python3 plans/context/jobcommit.py TLDR-B0510 "TestB 0510 picked none exit4" --files plans/hq/lane_wakeup/TestB/20261219-0510.md plans/hq/lane_wakeup/TestB/20261219-0510.session.log plans/hq/asks.jsonl --author ravi

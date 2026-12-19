@@ -1,0 +1,22 @@
+session_id: prod-worker-20261219-0511-b6cba741
+05:11:18 step 1 RUN date; ls OPS-LANE-WAKEUP.md MULTITASKING.md; mkdir -p lane_wakeup/Production scratch
+05:11:18 step 1 EXIT 0 stamp 20261219-0511 EST, both files present
+05:11:30 step 2 RUN read OPS-LANE-WAKEUP.md v15 and MULTITASKING.md
+05:11:30 step 2 EXIT 0 wakeup type v15 graduated, seven streams
+05:11:40 step 3 RUN read plans/AGENTS.md and plans/job_types/AGENTS.md
+05:11:40 step 3 EXIT 0 house rules read
+05:11:50 step 4 RUN ls -t plans/hq/lane_wakeup/Production/ | head -20
+05:11:50 step 4 EXIT 0 previous wake 0508 with resp present, no 0511 files yet
+05:12:00 step 5 RUN cat 20261219-0508.md and 20261219-0508-resp.md
+05:12:00 step 5 EXIT 0 0508 picked none caught up DONE267/HELD37 resp-debt 4 U8 v16 unscored REG19 pass2 owed; resp exit: none all routed
+05:12:10 step 6 RUN cd repo && git fetch -q --depth 1500 origin muse/sz-jobs; git rev-parse FETCH_HEAD
+05:12:15 step 6 EXIT 0 fetch exit 0 FETCH_HEAD 65a8aaf687 batch 05:11:18
+05:12:20 step 7 RUN asks.py seen --job sz-prod-lane-tldr; asks.py lens --job sz-prod-lane-tldr --next
+05:12:22 step 7 EXIT 0 seen; lens production
+05:12:25 step 8 RUN asks.py open --job sz-prod-lane-tldr
+05:12:26 step 8 EXIT 0 194 open all REPEATED A-123..A-1216
+05:12:30 step 9 RUN lane_wake.py --lane Production --worker Production-0511 --side ravi --run-kind production --claim
+05:12:48 step 9 EXIT 4 NONE claimable, SKIPPED PDF-LEGIBILITY-U8-noema-R53 side noema != ravi, resp-debt 4 oldest 20261218-0110
+DECIDE picked none is caught up not mint fault: census next step, no MINT ask, capacity to graduation/direct PDF per A-1007
+05:13:00 step 10 RUN production census from instance front matter; ls unit-08; cat STATUS.json; REG19 front matter
+05:13:05 step 10 EXIT 0 production DONE267 HELD37 REJECTED5 INVALIDATED11 CANCELLED5, 0 CLAIMABLE/CLAIMED/SUBMITTED/IN_REVIEW; U8 v16 scored 79 05:09 score-v16.md STATUS 05:10 v17 rendering; REG19 noema PENDING pass1 noema clean pass2 owed ravi
