@@ -1,14 +1,14 @@
-prompt: plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-PROD/briefs/P1.prompt.txt verbatim plus style line: COMPUTER SPACE dark void, one shared light, no inset boxes, no collage split, no seam, no labels
+prompt: plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-PROD/briefs/P1.prompt.txt verbatim plus attempt2 strike: no grid floor, no gridlines, no floor grid, no dotted/dashed projections, no extra verticals; dark void, three plain unlabelled axes one origin, no text/labels
 model: media.image_gen
-seed_or_id: 25b4166b-6e9d-4d0b-8f63-f0b0285e3d99
-plan_row: PDF-PANEL-IMAGE-U6S1P1-noema-REG13-R
+seed_or_id: d4357a2c-a5bf-466f-8e44-f5cb23d8bd73
+plan_row: PDF-PANEL-IMAGE-U6S1P1-noema-REG13-R unit-06 S1 P1
 cite: PDF-SEG-DRAFT-U6S1-ravi-PROD briefs/P1.txt + P1.prompt.txt
 ref_kind: draft_brief
 composition_ref: plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-PROD/briefs/P1.txt
 composition_ref_sha: a2e3b6094c6b991d4c7b931e76afc7fbe0112b92447255879327b9b4f5ff4908
 prompt_sha: e0f7283736eb97e88db545e8b4e850e78d7965bf4efa3fa294cde2fc09669a07
-plate_sha: 9e78d375a2074de55d6ce3adde55624085ab7563f115c4ff89518579bb491e6a
-image_sha: 9e78d375a2074de55d6ce3adde55624085ab7563f115c4ff89518579bb491e6a
+plate_sha: acce2052e1e8d0a3464b330c117e3974368aa4f96529b83b1b979f3fda101fa2
+image_sha: acce2052e1e8d0a3464b330c117e3974368aa4f96529b83b1b979f3fda101fa2
 counted_overlays: []
 count_key: rig_arrow_count
 prompt_strike: []

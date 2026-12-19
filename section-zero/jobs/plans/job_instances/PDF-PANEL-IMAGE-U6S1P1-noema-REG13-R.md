@@ -127,7 +127,7 @@ drafted_by: 'Ravi v13 baked-lettering gate (deviation C416: pdf_panel_checks let
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U6S1P1-noema-REG13-R
 type_version: 13
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 seal_output: plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-REG13-R/P1.png
 seal_review: pending
 held_on: ''
@@ -171,10 +171,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: PDF-PANEL-IMAGE-U6S1P1-noema-REG13
 deadline: ''
-maker_run: ''
+maker_run: Forward-2118
 held_minutes: 0
-done_at: ''
-own_minutes: 8
+done_at: '2026-12-19T02:23:55+00:00'
+own_minutes: 3.0
 attempts: 2
 ref_kind: draft_brief
 composition_ref: plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-PROD/briefs/P1.txt
@@ -266,6 +266,8 @@ history:
   strike grid floor / gridlines / floor grid (brief is dark void + three plain unlabelled axes only); maker MUST run every deliverable check verbatim before sealing and paste each exit code in submit.md
   (seam<=0.45 is the failing gate, last plate 0.494); not_by Execute-2052 (maker of rejected plate) in addition to Forward-1751/Forward-2012; identical pinned inputs, no other change'
 - 2026-12-19T02:20:52+00:00 CLAIMABLE->CLAIMED by Forward-2118
+- 2026-12-19T02:23:55+00:00 CLAIMED->RUNNING
+- 2026-12-19T02:23:55+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-REG13-R/P1.png
 attempt_history:
 - id: PDF-PANEL-IMAGE-U6S1P1-noema-REG13-R
   by: Forward-2012
@@ -297,6 +299,7 @@ review:
     maker submit admits checkers not executed. Redo: regenerate without grid floor, seam<=0.45, run all deliverable checks before submit.'
   at: '2026-12-19T02:08:49+00:00'
 claimed_head: 311c0fe9b09b2fcbfcec1e4bdadc69480773c35c
+step_stamps_missing: true
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept
