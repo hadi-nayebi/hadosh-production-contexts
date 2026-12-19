@@ -1,0 +1,65 @@
+{
+ "segment": "S7",
+ "panel_ids": [
+  "P15",
+  "P16"
+ ],
+ "panel_count": 2,
+ "panel_images": [
+  {
+   "panel_id": "P15",
+   "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U13S7P15-noema-PROD/P15.png",
+   "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U13S7P15-noema-PROD/P15.provenance.txt",
+   "prompt_sha": "a7fbfff203d84dad5455ba79e8dd3a4202ee805ef8e8f13a277d91044d59da85",
+   "image_sha": "75bc2e447449eea1228e4055e324fbaf66af285e44c0826b75f435dd561b9464"
+  },
+  {
+   "panel_id": "P16",
+   "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U13S7P16-noema-PROD/P16.png",
+   "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U13S7P16-noema-PROD/P16.provenance.txt",
+   "prompt_sha": "3f37581823239203e5ec1143e818f230afb8c552b5aacda3020c863db0cb9683",
+   "image_sha": "b116322c725dbe235277de8d63ae683e73a94a250ac0d85313c567000efeb480"
+  }
+ ],
+ "silent_panel_ids": [],
+ "pages": [
+  {
+   "panel_ids": [
+    "P15",
+    "P16"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P15",
+     "lettering": "**Guessing** the next word sounds like a **small** job.",
+     "overlay": "registered overlay asset over plate, top-left dark sky above the horizon, clear of the glowing sentence ribbon, sea of tiles and foreground books; PatrickHand lettering, not baked into plate, no halo"
+    },
+    {
+     "panel_id": "P15",
+     "lettering": "But to do it well, a model has to **learn** how we use every word, and what we **write** about.",
+     "overlay": "registered overlay asset over plate, top-right dark sky above the horizon, clear of the glowing sentence ribbon, sea of tiles and foreground books; PatrickHand lettering, not baked into plate, no halo"
+    },
+    {
+     "panel_id": "P16",
+     "lettering": "**Five thousand years** of **writing**.",
+     "overlay": "registered overlay asset over plate, top-left dark corner outside the concept sphere, clear of sphere surface points, papers and threads; PatrickHand lettering, not baked into plate, no halo"
+    },
+    {
+     "panel_id": "P16",
+     "lettering": "**Twelve thousand dimensions** leave **room** for all of it.",
+     "overlay": "registered overlay asset over plate, lower-left dark sphere interior, clear of the bright open book, paper clusters and dense thread knots; PatrickHand lettering, not baked into plate, no halo"
+    }
+   ],
+   "axis_labels": [
+    {
+     "panel_id": "P15",
+     "labels": []
+    },
+    {
+     "panel_id": "P16",
+     "labels": []
+    }
+   ]
+  }
+ ]
+}
