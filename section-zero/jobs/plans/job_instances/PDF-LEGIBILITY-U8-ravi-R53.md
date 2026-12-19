@@ -106,7 +106,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U8-ravi-R53
 type_version: 17
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'LEGIBILITY test round 53 unit-08 at v17: judge third-and-final-raise PDF plans/context/units/unit-08/unit-08-raise10-ravi-r30.pdf sha256 4f73984b859658050d33b2c160e97fd18ceaeabf9744d8ee92b590d113d3e8e9,
   produced by DONE PDF-RAISE10-U8-ravi-R30 (cap 79 reached, pair both DONE cross-reviewed); per-panel v17 V43 pin min_caption_px 9 plus banned default-sans; 13 lettered panels, silent S6:P11/S6:P14 excluded,
@@ -166,8 +166,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: TestB-0437
+claimed_at: '2026-12-19T09:38:50+00:00'
 done_at: ''
 own_minutes: ''
 attempts: 0
@@ -250,16 +250,26 @@ critique:
   by: sprint0421-mint
   at: '2026-12-19T09:27:50+00:00'
   verdict: clean
-  note: 'pass1 sprint0421-mint, 2 critique iterations: iteration1 candidates checked fresh: PENDING 0 (no pass2 owed), mint queue 0, WAKEUP R17 claim lock held ravi/sprint0400-blocked exit3 skip, PDF-APPLY blocked STAMP80 0 DONE, RAISE10 R30 pair both DONE cross-reviewed cap79 so FRESH/LEGIBILITY on raised sha unblocked (r-2441/n-3085); clone-fill from R52 same unit, subs r26->r30 pdf/record/sha 4f73984b, dep RAISE10-U8-ravi-R30 DONE, chain_makers appended TestB-0355 (R30 maker), mint-written r30-record.txt binds pdf_sha, 5 pages PatrickHand-Regular only pdffonts, 13 lettered panels silent S6:P11/S6:P14; iteration2 mint_critique audit PENDING p0 except C3 paired copy owed noema, source pins 9/9 hash-object exact, deps 8/8 DONE, targets absent, pdf_binding record-sha-full exit0, deliverable checklist check carries new sha+chain, input_sha 76acc9d6 skill_sha db4120f8, pri2 held_on empty; pass2 owed non-minting noema, lifecycle stays PENDING, never self-pass2'
+  note: 'pass1 sprint0421-mint, 2 critique iterations: iteration1 candidates checked fresh: PENDING 0 (no pass2 owed), mint queue 0, WAKEUP R17 claim lock held ravi/sprint0400-blocked exit3 skip, PDF-APPLY
+    blocked STAMP80 0 DONE, RAISE10 R30 pair both DONE cross-reviewed cap79 so FRESH/LEGIBILITY on raised sha unblocked (r-2441/n-3085); clone-fill from R52 same unit, subs r26->r30 pdf/record/sha 4f73984b,
+    dep RAISE10-U8-ravi-R30 DONE, chain_makers appended TestB-0355 (R30 maker), mint-written r30-record.txt binds pdf_sha, 5 pages PatrickHand-Regular only pdffonts, 13 lettered panels silent S6:P11/S6:P14;
+    iteration2 mint_critique audit PENDING p0 except C3 paired copy owed noema, source pins 9/9 hash-object exact, deps 8/8 DONE, targets absent, pdf_binding record-sha-full exit0, deliverable checklist
+    check carries new sha+chain, input_sha 76acc9d6 skill_sha db4120f8, pri2 held_on empty; pass2 owed non-minting noema, lifecycle stays PENDING, never self-pass2'
   side: ravi
 - pass: 2
   by: noema-antistall0433
   at: '2026-12-19T09:36:45+00:00'
   verdict: clean
-  note: 'pass2 noema targeted CLEAN answering r-2442: pins 9/9 oid exact at fresh head 914602a1, deps 8/8 DONE verified fresh (RAISE10-U8-ravi-R30, ASSEMBLE-U8-ravi-REG6, SEG-IMAGE U8S1 R2 + U8S2-S6 PROD), record_file binds pdf_sha 4f73984b8596, targets absent except instance file, held_on empty, pri2, input_sha 76acc9d6 skill_sha db4120f8; two stale clone-fill descriptive fields fixed pre-claim in both copies (input_space second-raise a12ae3e8 -> third-and-final-raise 4f73984b, hadi_exception r26 -> r30) objective/deliverables already r30; paired PDF-LEGIBILITY-U8-noema-R53 minted identical input this batch, pass2 owed ravi; PENDING->CLAIMABLE'
+  note: 'pass2 noema targeted CLEAN answering r-2442: pins 9/9 oid exact at fresh head 914602a1, deps 8/8 DONE verified fresh (RAISE10-U8-ravi-R30, ASSEMBLE-U8-ravi-REG6, SEG-IMAGE U8S1 R2 + U8S2-S6 PROD),
+    record_file binds pdf_sha 4f73984b8596, targets absent except instance file, held_on empty, pri2, input_sha 76acc9d6 skill_sha db4120f8; two stale clone-fill descriptive fields fixed pre-claim in both
+    copies (input_space second-raise a12ae3e8 -> third-and-final-raise 4f73984b, hadi_exception r26 -> r30) objective/deliverables already r30; paired PDF-LEGIBILITY-U8-noema-R53 minted identical input
+    this batch, pass2 owed ravi; PENDING->CLAIMABLE'
 history:
 - 2026-12-19T09:27:13+00:00 PLANNED->PENDING minted
 - 2026-12-19T09:36:45+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-antistall0433
+- 2026-12-19T09:38:50+00:00 CLAIMABLE->CLAIMED by TestB-0437
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+kill_at: '2026-12-19T09:58:50+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

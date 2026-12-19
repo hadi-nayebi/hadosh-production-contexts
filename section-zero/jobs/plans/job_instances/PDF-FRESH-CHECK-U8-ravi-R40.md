@@ -87,7 +87,7 @@ instance_id: PDF-FRESH-CHECK-U8-ravi-R40
 type_version: 13
 lifecycle: PENDING
 held_on: ''
-objective: 'PDF-FRESH-CHECK round R40 v13, ravi side, unit-08: independently score blind third-raise PDF plans/context/units/unit-08/unit-08-raise10-ravi-r30.pdf sha256 4f73984b859658050d33b2c160e97fd18ceaeabf9744d8ee92b590d113d3e8e9
+objective: 'PDF-FRESH-CHECK round R40 v13, unit-08: independently score blind third-raise PDF plans/context/units/unit-08/unit-08-raise10-ravi-r30.pdf sha256 4f73984b859658050d33b2c160e97fd18ceaeabf9744d8ee92b590d113d3e8e9
   (DONE PDF-RAISE10-U8-ravi-R30, cap 79) against transcript and standards. aspect: whole-unit fresh score of raised sha, distinct R39 pre-raise assemble sha. Same input both sides. accept_output false.'
 source:
 - plans/context/units/unit-08/unit-08-raise10-ravi-r30.pdf @4f73984b859658050d33b2c160e97fd18ceaeabf9744d8ee92b590d113d3e8e9
@@ -100,6 +100,7 @@ scope:
   scene: ''
   beat: ''
 target_files:
+- plans/job_instances/PDF-FRESH-CHECK-U8-ravi-R40.md
 - plans/job_instances/PDF-FRESH-CHECK-U8-ravi-R40/fresh_check_4f73984b859658050d33b2c160e97fd18ceaeabf9744d8ee92b590d113d3e8e9.md
 - plans/job_instances/PDF-FRESH-CHECK-U8-ravi-R40/fresh_status_4f73984b859658050d33b2c160e97fd18ceaeabf9744d8ee92b590d113d3e8e9.json
 - plans/job_instances/PDF-FRESH-CHECK-U8-ravi-R40.files/submit.md
@@ -159,7 +160,16 @@ step_stamps_missing: true
 same_input_reason: new raised pdf sha 4f73984b distinct from R39 assemble sha 477f9acc; input_identity carries no pdf/sha field so hash repeats
 input_sha: 00dbb592b2c280a72f942684282f1a518e35cf39
 skill_sha: f8e7dc10af7a1ca6a202a7848781f45e7765e6d7fd3d435d6be9afd4f962dbfc
-critique: []
+critique:
+- pass: 1
+  by: sprint0434-mint
+  at: '2026-12-19T09:38:37+00:00'
+  verdict: fixed
+  note: 'pass1 sprint0434: iteration1 audit flagged C62+C66 inherited R39 shape, fixed both; iteration2 audit clean p0 both, source pins current (pdf 4f73984b r30 DONE, transcript e82e5292, standards f7d81770), chain_makers incl Execute-0352+TestB-0355 per n-3087, mint-written fresh-record binds pdf_sha panel_count15 expected_pages5; pass2 owed non-minting noema, never self-pass'
+  side: ravi
+  fixes:
+  - 'C62: instance md added to target_files'
+  - 'C66: objective made identical both copies'
 history:
 - 2026-12-19T09:36:43+00:00 PLANNED->PENDING minted
 ---

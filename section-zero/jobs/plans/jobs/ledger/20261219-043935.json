@@ -1,0 +1,66 @@
+[
+ {
+  "job_id": "ENG-critique-04383704",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U8-ravi-R40.md"
+  ],
+  "deletes": [],
+  "lines_added": 12,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-FRESH-CHECK-U8-ravi-R40",
+  "enqueued_at": 1797673123.0325994
+ },
+ {
+  "job_id": "ENG-critique-04384479",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U8-noema-R40.md"
+  ],
+  "deletes": [],
+  "lines_added": 12,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-FRESH-CHECK-U8-noema-R40",
+  "enqueued_at": 1797673128.4400988
+ },
+ {
+  "job_id": "CLAIM-TestB-0437",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U8-ravi-R53.md"
+  ],
+  "deletes": [],
+  "lines_added": 15,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-LEGIBILITY-U8-ravi-R53 by TestB-0437 before work",
+  "enqueued_at": 1797673135.825492
+ },
+ {
+  "job_id": "TLDR-0439a",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/TLDR-0439a.md"
+  ],
+  "deletes": [],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "fresh-record for FRESH-CHECK U8 R40 raised sha",
+  "enqueued_at": 1797673138.8084657
+ }
+]
