@@ -1,0 +1,72 @@
+[
+ {
+  "job_id": "TLDR-1152b",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/PDF-PANEL-IMAGE.review.v13.lock",
+   "job_types/_claims/locks/PDF-SEG-CONTEXT.review.v12.lock",
+   "job_types/_claims/locks/PDF-SEG-DRAFT.review.v20.lock",
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json"
+  ],
+  "deletes": [],
+  "lines_added": 401,
+  "lines_removed": 337,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint1152rev cross-review audit + star ledger rerun stars 58 graduated 11/101",
+  "enqueued_at": 1797699404.5236897
+ },
+ {
+  "job_id": "TLDR-1152a",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U7S2-noema-REG41.md",
+   "job_instances/PDF-SEG-CONTEXT-U7S2-ravi-REG41.md",
+   "job_types/_claims/locks/PDF-SEG-CONTEXT.fix.v12.lock"
+  ],
+  "deletes": [],
+  "lines_added": 15,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint PDF-SEG-CONTEXT REG41 pair unit-07 S2 pass1 clean, pass2 owed noema",
+  "enqueued_at": 1797699432.705328
+ },
+ {
+  "job_id": "TLDR-1152c",
+  "author": "ravi",
+  "files": [
+   "core/jobs/batch_gate.py",
+   "hq/_workclaims/batch-gate.lock"
+  ],
+  "deletes": [],
+  "lines_added": 56,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "batch_gate rule36 context_pack field==deliverable mirror n-3167 + rule34 plant YAML colon fix; selftest 333/333, jobcommit --test PASS",
+  "enqueued_at": 1797699437.2227206
+ },
+ {
+  "job_id": "SWEEP-1157",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261219-1154__testb__1154.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

@@ -192,6 +192,16 @@ Two defect classes, both seen 2026-12-15, both refused before any GitHub call:
    must name the ledger head it read on the quote line (ledger@<hex>);
    that head must be the queue-receipt head (--head), else the quote
    must be labelled stale-as-of <hex>. Ravi mirrors in jobcommit.
+36. Context-pack field binding (n-3167 mirror of Noema gh_batch
+   context_pack_errs): an instance carrying BOTH a top-level
+   context_pack: field and a context_pack deliverable must have them
+   name the same path -- REG39-R was minted by copying the rejected
+   instance, deliverable retargeted to the redo pack but the field
+   still pointing at the rejected pack, so a builder brief reading
+   the field would seal the rejected pack. Narrow: input-only
+   carriers (field, no context_pack deliverable -- downstream jobs
+   consuming the pack) and deliverable-only instances are untouched.
+   Census 2026-12-19: 133 both-carriers, 0 mismatched, 46 field-only.
 Usage:
   batch_gate.py --manifest manifest.json [--tree-file tree.json] [--head <sha>]
   batch_gate.py --selftest
@@ -1596,6 +1606,34 @@ def ledger_quote_errs(paths, existing, contents, existing_contents=None,
                     f"rule 35): {p}: {line.strip()[:100]}")
     return errs
 
+def context_pack_errs(paths, existing, contents, existing_contents=None):
+    """Rule 36 (n-3167): context_pack field == context_pack deliverable
+    path when an instance carries both. Input-only carriers (field
+    only) untouched. Content absent is validate()'s duplicate-key
+    unproven refusal, not double-counted here."""
+    errs = []
+    for p in paths:
+        if not isinstance(p, str) or not INSTANCE_RX.search(p):
+            continue
+        text = (contents or {}).get(p)
+        if text is None:
+            continue
+        fm = _fm(text)
+        m = re.search(r"(?m)^context_pack:\s*(\S+)\s*$", fm)
+        if not m:
+            continue
+        field = m.group(1).strip("'\"")
+        delivs = [d.strip("'\"") for d in re.findall(
+            r"(?m)^- kind: context_pack\s*\n\s+path:\s*(\S+)\s*$", fm)]
+        for d in delivs:
+            if d != field:
+                errs.append(
+                    f"context_pack field {field!r} != context_pack "
+                    f"deliverable path {d!r} (redo copy-paste seals the "
+                    f"wrong pack; retarget the field to the deliverable, "
+                    f"rule 36): {p}")
+    return errs
+
 def validate(paths, existing=None, contents=None, existing_contents=None, now=None, existing_shas=None, head=None):
     errs = []
     for p in paths:
@@ -1741,6 +1779,7 @@ def validate(paths, existing=None, contents=None, existing_contents=None, now=No
     errs += list_mark_errs(paths, existing, contents, existing_contents)
     errs += side_review_errs(paths, existing, contents, existing_contents)
     errs += ledger_quote_errs(paths, existing, contents, existing_contents, head)
+    errs += context_pack_errs(paths, existing, contents, existing_contents)
     # split seal: new instance output/submit note must carry its instance
     pathset = {p for p in paths if isinstance(p, str)}
     for p in pathset:
@@ -2336,7 +2375,7 @@ def selftest():
                 "checks 2/2 sampled exact", _thin)))); ok += 1
     assert _sval(_sinst("IN_REVIEW", _s5m + _stamp.replace(
         "checks 2/2 sampled exact",
-        "sampled 5: (1) Purpose, (2) panels, (3) balloon, (4) carry_in, "
+        "sampled 5 - (1) Purpose, (2) panels, (3) balloon, (4) carry_in, "  # no ": " in unquoted YAML evidence (plant bug: field parsed absent)
         "(5) axes; cites 63f7522f 3a7e1415, wrong-count 0/5"))) == []; ok += 1
 
     # Rule 35 ledger-quote plants (n-3141): quote 58/11 citing fca153c6
@@ -2379,6 +2418,22 @@ def selftest():
         "58 stars, stale-as-of fca153c6, stale-as-of 5867ef11\n")); ok += 1  # two stale labels refuse
     assert _lqe("58 stars (ledger@fca153c6), "
                 "stale-as-of fca153c6aabb\n") == []; ok += 1  # prefix-compatible cite+label passes
+
+    # Rule 36 context-pack binding plants (n-3167): REG39-R pre-fix
+    # shape refused, fixed shape passes, input-only carrier passes.
+    _cp = "section-zero/jobs/plans/job_instances/PDF-SEG-CONTEXT-U6S3-noema-REG39-R.md"
+    def _cpinst(field, deliv=None):
+        d = (f"deliverables:\n- kind: context_pack\n  path: {deliv}\n"
+             if deliv else "deliverables: []\n")
+        return f"---\ninstance_id: X\n{d}context_pack: {field}\n---\n"
+    _redo = "plans/job_instances/PDF-SEG-CONTEXT-U6S3-noema-REG39-R/context_pack.md"
+    _rej = "plans/job_instances/PDF-SEG-CONTEXT-U6S3-noema-REG39/context_pack.md"
+    assert any("rule 36" in e for e in context_pack_errs(
+        [_cp], set(), {_cp: _cpinst(_rej, _redo)})); ok += 1  # pre-fix refused
+    assert context_pack_errs([_cp], set(), {_cp: _cpinst(_redo, _redo)}) == []; ok += 1  # fixed passes
+    assert context_pack_errs([_cp], set(), {_cp: _cpinst(_rej)}) == []; ok += 1  # input-only passes
+    assert any("rule 36" in e for e in validate(
+        [_cp], set(), {_cp: _cpinst(_rej, _redo)})); ok += 1  # validate wires it
 
     print(f"batch_gate selftest {ok}/{ok} PASS"); return 0
 
