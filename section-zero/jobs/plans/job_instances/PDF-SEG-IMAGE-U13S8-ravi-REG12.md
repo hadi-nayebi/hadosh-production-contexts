@@ -104,7 +104,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-IMAGE-U13S8-ravi-REG12
 type_version: 13
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG12 (graduated PDF-SEG-IMAGE re-tested at current type version v13; run_kind test, no star, accept_output false, test output not accepted into production; a FAIL reopens the
   type as a proposal to Noema). Input: unit-13 S8, single panel P17 (beat B104.6) from DONE PDF-SEG-DRAFT-U13S8-ravi-PROD and DONE production plate PDF-PANEL-IMAGE-U13S8P17-noema-PROD; no SEG-IMAGE test
@@ -203,6 +203,7 @@ history:
 - 2026-12-19T12:24:22+00:00 CLAIMED->RUNNING
 - 2026-12-19T12:24:22+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-IMAGE-U13S8-ravi-REG12/pages.json
 - 2026-12-19T12:25:26+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
+- 2026-12-19T12:33:02+00:00 IN_REVIEW->DONE cross-review yes noema-antistall0728
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 kill_at: '2026-12-19T12:43:20+00:00'
 seal_output: plans/job_instances/PDF-SEG-IMAGE-U13S8-ravi-REG12/pages.json
@@ -215,6 +216,12 @@ side_reviews:
 - by: TestB-agent
   verdict: 'yes'
   at: '2026-12-19T12:25:26+00:00'
+reviewed_at: '2026-12-19T12:33:02+00:00'
+review:
+  by: noema-antistall0728
+  verdict: 'yes'
+  evidence: '0728 cross-review head 52823662: pages.json S8 P17 once panel_count 1 one page, panel_images image/provenance paths exist in fresh tree (P17.png 7ccf01f2, provenance 8d8ccaad), two balloons lettering = S8 draft text verbatim + bold keywords only (guessing/knob, learned/wrote) verified programmatically, overlay text_sha256 b6976ca6/42b18190 recomputed match submit, axis_labels [] exact draft, silent [], submit instance+result+three_axes present, 0/5 sampled wrong; reviewer != maker TestB-0722'
+  at: '2026-12-19T12:33:02+00:00'
 ---
 
 # PDF-SEG-IMAGE — Place panels and letter balloons

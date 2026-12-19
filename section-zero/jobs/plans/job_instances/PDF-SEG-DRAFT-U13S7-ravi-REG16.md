@@ -118,7 +118,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U13S7-ravi-REG16
 type_version: 20
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG16 (graduated PDF-SEG-DRAFT re-tested at current type version v20; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-13
   S7 panels P15,P16 (beats B104.4,B104.5, no consolidations) from DONE PDF-SEG-CONTEXT-U13S7-ravi-PROD and PDF-SEGMENT-U13-ravi-PROD; no SEG-DRAFT test or regression round has ever run on unit-13 S7 (earlier
@@ -226,6 +226,7 @@ history:
 - 2026-12-19T12:24:48+00:00 CLAIMED->RUNNING
 - 2026-12-19T12:24:48+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-DRAFT-U13S7-ravi-REG16/draft.json
 - 2026-12-19T12:26:04+00:00 SUBMITTED->IN_REVIEW side-review yes by Production-agent
+- 2026-12-19T12:33:02+00:00 IN_REVIEW->DONE cross-review yes noema-antistall0728
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 kill_at: '2026-12-19T12:43:41+00:00'
 seal_output: plans/job_instances/PDF-SEG-DRAFT-U13S7-ravi-REG16/draft.json
@@ -238,6 +239,12 @@ side_reviews:
 - by: Production-agent
   verdict: 'yes'
   at: '2026-12-19T12:26:04+00:00'
+reviewed_at: '2026-12-19T12:33:02+00:00'
+review:
+  by: noema-antistall0728
+  verdict: 'yes'
+  evidence: '0728 cross-review head 52823662: draft.json P15/B104.4 P16/B104.5 exact vs segments.json S7 (no consolidations), balloons join verbatim to context-pack B104.4/B104.5 narration, purpose verbatim from S7 context pack both panels, briefs start with purpose and name thirteen arrows/one scene, axis_labels twelve thousand dimensions both (T3 five-thousand-years line intact, never 12,000 years of writing), max 2 balloons/panel, submit instance+result present, 0/5 sampled wrong; reviewer != maker Production-0723'
+  at: '2026-12-19T12:33:02+00:00'
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
