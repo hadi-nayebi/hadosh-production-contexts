@@ -326,24 +326,21 @@ kids.append(ppin("trans", "base", (0, 0), [
   "@named.They-0.3", "S23: S19's sentence, now written in German and French (amber ink: the model writes them) as each is named; the paper's two scores in plain words, 'translation score' (arXiv 1706.03762 abstract: 28.4 BLEU English-German, 41.8 English-French single model) on 'set new records'; each score on two short lines under its sentence"))
 
 # ---------------- attention motes ----------------
-ATT_N = 1200
-# the Transformer: two towers (encoder and decoder), six layers each, the paper's base model (N = 6); the motes that did the attending become it
+ATT_N = 144
+# the Transformer: two towers (encoder and decoder), six layers each, the paper's base model (N = 6); the motes that did the attending become it.
+# Round 15 (Hadi, Dec 19: the number and density of dots were not right in places; r14 frames 115-126 s: 1,200 jittered motes made each layer a
+# fuzzy block, twelve dotted bricks that read as texture): each layer is now one clean row of 12 tokens, evenly spaced, no jitter, 144 in all,
+# drawn larger (size 0.6), so the eye counts two towers of six layers, which is what the caption says
 def towers(n):
-    pts = []; per = n//12; wd, th, dp, gap = 1.2, 0.28, 1.0, 0.24
+    pts = []; per = n//12; wd, th, gap = 1.2, 0.28, 0.24
     for tower, cx in enumerate([STACK_C[0] - 0.8, STACK_C[0] + 0.8]):
         for layer in range(6):
             cy = STACK_C[1] - 2.5*(th + gap) + layer*(th + gap)
-            nx, ny, nz = 15, 2, 5
-            k = 0
-            for ix in range(nx):
-                for iy in range(ny):
-                    for iz in range(nz):
-                        h = ((ix*73856093) ^ (iy*19349663) ^ (iz*83492791) ^ ((tower*6 + layer)*2654435761)) & 0xffffffff
-                        jx, jy, jz = ((h & 1023)/1023 - 0.5)*0.8, (((h >> 10) & 1023)/1023 - 0.5)*0.8, (((h >> 20) & 1023)/1023 - 0.5)*0.8
-                        pts.append([round(cx - wd/2 + wd*(ix + 0.5 + jx)/nx, 3), round(cy - th/2 + th*(iy + 0.5 + jy)/ny, 3), round(STACK_C[2] - dp/2 + dp*(iz + 0.5 + jz)/nz, 3)])
+            for ix in range(per):
+                pts.append([round(cx - wd/2 + wd*(ix + 0.5)/per, 3), round(cy, 3), round(STACK_C[2], 3)])
     return pts
 TW = towers(ATT_N)
-attn = {"id": "attn", "count": ATT_N, "color": "#f2a64a", "hot": "#ffcf7a", "size": 0.32, "streak": 0.05, "maxStreak": 0.6, "gain": 0.9, "t0": round(s('lookback', 'Before') - 1.0, 2),
+attn = {"id": "attn", "count": ATT_N, "color": "#f2a64a", "hot": "#ffcf7a", "size": 0.6, "streak": 0.05, "maxStreak": 0.6, "gain": 0.9, "t0": round(s('lookback', 'Before') - 1.0, 2),
   "near": [[0, [0.8, 1.6]]], "near_why": "the camera is 6-11 m away; only a mote that passes within 1.6 m of the lens fades",
   "start": {"kind": "ball", "center": r3([PX + 1.6, YT + 0.9, PL_Z + 0.1]), "radius": 0.6, "alpha": 0},
   "phases": [
