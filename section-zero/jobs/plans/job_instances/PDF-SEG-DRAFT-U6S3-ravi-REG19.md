@@ -195,7 +195,13 @@ panel_list: plans/job_instances/PDF-SEGMENT-U6-ravi-PROD/segments.json
 segments_sha: 3a7e141575a744ed378ad021ef4f18e38bd8f312
 input_sha: 35e2b8997773e5da4a6985fde152d0682cdfcbed
 skill_sha: ebec009fc4c8e327b0a89a83cf8d1375aaaa4c6a2c2b6f26f26bbead920c33f2
-critique: []
+critique:
+- pass: 1
+  by: Context
+  at: '2026-12-19T18:33:13+00:00'
+  verdict: clean
+  note: 'Context 1329 pass1: audit p0 clean; objective U6S3 P6 B061 boats-by-use distinct aspect, same context pack REG39 (DONE) + segments PROD (DONE) both sides, diff vs noema partner only draft path; sources pinned context 1632cbce segments 3a7e1415 transcript 63f7522f standards 02ed877b exist, held_on empty depends REG39 exact, priority 10, type v20 current, PDF-chain regression accept_output false'
+  side: ravi
 minted_by: ravi
 history:
 - 2026-12-19T18:30:58+00:00 PLANNED->PENDING minted
