@@ -367,22 +367,31 @@ def test_dup_fm_gate():
     print('DUP-FM-GATE-TEST', 'PASS' if ok else 'FAIL', dup_fm_keys(bad), dup_fm_keys(bad2), dup_fm_keys(good))
     return ok
 
-def seal_without_instance(rels_texts):
+def seal_without_instance(rels_texts, existing=None):
     """SEAL-FILES GATE (2026-12-16 Context 0508/0511): a lane TLDR claiming
     `stamps: ... submitted` for a picked instance, committed WITHOUT
     job_instances/<id>.md in the same --files set, loses the seal: the TLDR
     lands, the instance stays CLAIMED, lane_wake FINISH-OWN-FIRST blocks the
     lane and the cross-review waits on a SUBMITTED that never happened.
-    rels_texts = [(relpath, text)]; returns [(instance_id, tldr_rel)]."""
+    rels_texts = [(relpath, text)]; returns [(instance_id, tldr_rel)].
+    Historical-wake exception (n-3077/r-2433, mirror of batch_gate rule 10):
+    a wake stamped before 20261219 whose instance is already in the tree
+    (existing = plans-relative rels landed) may queue without carrying it;
+    instance absent (Forward 20261217-1409 / PDF-LEGIBILITY-U6-noema-R18)
+    and fresh 20261219+ wakes stay refused. existing=None = no exception."""
     rels = {r for r, _ in rels_texts}
     out = []
     for rel, text in rels_texts:
-        if not re.match(r'^hq/lane_(?:tldr|wakeup)/[^/]+/\d{8}-\d{4}\.md$', rel): continue
+        _wm = re.match(r'^hq/lane_(?:tldr|wakeup)/[^/]+/(\d{8})-\d{4}\.md$', rel)
+        if not _wm: continue
         m = re.search(r'^picked: ([A-Z][A-Za-z0-9-]+) \(', text, re.M)
         # A-444: 'submitted none (BLOCKED)' / 'submitted none' is NOT a seal;
         # only a submitted clock time claims the instance was sealed.
         s = re.search(r'^stamps:.*\bsubmitted\s+\d{1,2}:\d{2}\b', text, re.M)
         if m and s and f'job_instances/{m.group(1)}.md' not in rels:
+            if (_wm.group(1) < '20261219' and existing is not None
+                    and f'job_instances/{m.group(1)}.md' in existing):
+                continue
             out.append((m.group(1), rel))
     return out
 
@@ -397,7 +406,16 @@ def test_seal_files_gate():
           and seal_without_instance([('hq/lane_tldr/Context/20261216-0508-resp.md', tldr)]) == []
           and seal_without_instance([('hq/lane_wakeup/TestB/20261217-1600.md', blocked)]) == []
           and seal_without_instance([('hq/lane_wakeup/TestB/20261217-1601.md',
-              blocked.replace('submitted none (BLOCKED)', 'submitted none'))]) == [])
+              blocked.replace('submitted none (BLOCKED)', 'submitted none'))]) == []
+          # historical-wake exception (n-3077/r-2433): pre-20261219 + instance in tree queues
+          and seal_without_instance([('hq/lane_tldr/Context/20261216-0508.md', tldr)],
+              existing={'job_instances/PDF-SEG-IMAGE-U6S1-ravi-R4-R.md'}) == []
+          # instance absent from tree (1409/R18 shape) stays refused
+          and seal_without_instance([('hq/lane_tldr/Context/20261216-0508.md', tldr)],
+              existing={'job_instances/OTHER.md'}) != []
+          # fresh 20261219+ wake gets no exception
+          and seal_without_instance([('hq/lane_tldr/Context/20261219-0508.md', tldr)],
+              existing={'job_instances/PDF-SEG-IMAGE-U6S1-ravi-R4-R.md'}) != [])
     print('SEAL-FILES-GATE-TEST', 'PASS' if ok else 'FAIL')
     return ok
 
@@ -2525,8 +2543,14 @@ def main(argv):
         # PAPER-2015: catalog work commits without minting/writing a ctx row.
         _files = list(extra_present)
         _drels = [os.path.relpath(p, os.path.realpath(L)) for p in extra_deletes]
+        try:  # historical-wake exception needs landed rels (n-3077/r-2433)
+            _landed = {k[len(PRE):] for k in json.load(open(REMOTE_MAP))
+                       if k.startswith(PRE)}
+        except Exception:
+            _landed = None
         _swi = seal_without_instance([(os.path.relpath(_f, os.path.realpath(L)),
-                                       open(_f, errors='ignore').read()) for _f in _files])
+                                       open(_f, errors='ignore').read()) for _f in _files],
+                                      existing=_landed)
         if _swi:
             for _iid, _tr in _swi:
                 print(f'jobcommit: REFUSED {job_id} - {_tr} claims submitted for {_iid} but job_instances/{_iid}.md is not in --files; the seal would not land (Context 0508). Add the instance + deliverables + submit note and commit again')
