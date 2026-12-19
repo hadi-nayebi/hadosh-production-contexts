@@ -1,0 +1,12 @@
+session_id: prod-worker-20261219-1135-f0bc1fe1
+11:36:08 step 1 RUN git fetch fresh muse/sz-jobs + asks seen/open/lens + lane_wake claim
+11:36:11 step 1 EXIT 0 fresh head read
+11:36:16 step 2 RUN python3 plans/hq/asks.py seen/open/lens --job sz-prod-lane-tldr
+11:36:16 step 2 EXIT 0 asks read
+11:36:24 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1135 --side ravi --run-kind production --claim
+11:36:29 step 3 EXIT 3 NONE claimable, review offered REG39-noema
+11:36:41 step 4 RUN census production + REG39 pair + gap_reviews
+11:36:42 step 4 EXIT 0 census done
+11:37:14 DECIDE picked none exit3; production caught up except A-1372; REG39 xrev to agent action1
+11:37:14 step 5 RUN write TLDR + jobcommit TLDR-P1135
+11:37:32 step 5 EXIT 0 TLDR written

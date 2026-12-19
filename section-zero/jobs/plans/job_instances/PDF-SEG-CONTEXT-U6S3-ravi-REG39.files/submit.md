@@ -1,0 +1,2 @@
+instance: PDF-SEG-CONTEXT-U6S3-ravi-REG39
+result: submitted unit-06 S3 context pack (panel P6, beat B061, segment_index 3 of 4, carry_in unit-06/S2) at plans/job_instances/PDF-SEG-CONTEXT-U6S3-ravi-REG39/context_pack.md; 11 cited claims, exactly one Purpose claim, standards T1-T4 V1-V45 whole groups, cites at fresh head c7b5c10abcf4 where transcript 63f7522f, segments 3a7e1415 and standards 02ed877b blobs match the instance pins
