@@ -1,0 +1,12 @@
+session_id: prod-worker-20261219-0050-126355
+00:50:44 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15
+00:50:44 step 1 EXIT 0 FETCH_HEAD 3978d753e9
+00:50:45 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0050 --side ravi --run-kind production --claim
+00:51:12 step 2 EXIT 3 NONE claimable; resp-debt=3 oldest 20261218-0110
+00:51:12 step 3 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+00:52:43 step 3 EXIT 0 asks seen/open 191 REPEATED A-123..A-1043 lens allocation
+00:52:43 step 4 RUN recompute production counts + U6/U7/U8 STATUS/mtimes + resp-debt disk check
+00:52:43 step 4 EXIT 0 DONE266 HELD37 C173 open0; U7v10 00:49 U6v13 00:48 STATUS stale; U8v7 unscored
+00:52:43 DECIDE caught up not mint fault; no new MINT ask; existing A-949/A-707/A-1007 cover findings
+00:52:43 step 5 RUN write TLDR 20261219-0050.md + jobcommit TLDR-P0050
+00:52:47 step 5 EXIT 0 queued TLDR-P0050
