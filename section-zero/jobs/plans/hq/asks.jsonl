@@ -8917,3 +8917,11 @@
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-19T16:35:22Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T16:36:16Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-19T16:36:16Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-19T16:37:21Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "truth", "ts": "2026-12-19T16:37:21Z"}
+{"ev": "add", "id": "A-1399", "job": "sz-ctx-lane-tldr", "kind": "LANE", "resp": "allocation", "what": "Side-review stamped yes on PDF-SEG-CONTEXT-U6S3-noema-REG39 while deliverable check1 pdf_checks context exits 1 (three whole-group standards claims missing, bind in checker since 11:11 before 11:17 claim); side_review stamp must rerun deliverable checks and refuse yes on exit nonzero", "evidence": "Context 1132 step10 check1 exit 1 whole-group missing x3, check2 exit 0; instance IN_REVIEW claimed Execute-1116 sealed 11:18 EST, own side review noema-antistall1123 yes; pdf_checks.py mtime 11:11:54", "concept": "C422", "ts": "2026-12-19T16:38:06Z"}
+{"ev": "add", "id": "A-1400", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Approve PDF-SEG-CONTEXT-U6S3-noema-REG39-R PENDING to CLAIMABLE so REG39 pair completes (ravi copy SUBMITTED TestB 1134, noema copy REJECTED whole-group standards claims missing)", "evidence": "TestB 1134 queue: 1 PENDING PDF-SEG-CONTEXT-U6S3-noema-REG39-R, 1 SUBMITTED ravi REG39, 0 CLAIMABLE/IN_REVIEW, resp-debt 10 oldest 20261218-1603", "concept": "C149", "ts": "2026-12-19T16:38:53Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T16:38:55Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-19T16:38:56Z"}
+{"ev": "seen", "job": "sz-spec-gap-audit", "ts": "2026-12-19T16:39:33Z"}
+{"ev": "lens", "job": "sz-spec-gap-audit", "resp": "truth", "ts": "2026-12-19T16:39:34Z"}

@@ -1,0 +1,39 @@
+session_id: ctx-worker-20261219-1132-a
+11:32:43 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format=%H\ %ci FETCH_HEAD
+11:32:46 step 1 EXIT 0 fresh head aafa60ce0d
+11:32:59 step 2 RUN fresh-vs-local REG39 + local census + pusher heartbeat/process + prev resp
+11:33:31 step 2 EXIT 0 fresh/local/pusher state in scratch ctx1132-state.txt
+11:33:50 step 3 RUN fresh ravi-REG39 lifecycle + heartbeat content + pusher supervise script locate
+11:33:57 step 3 RUN fresh ravi-REG39 lifecycle + heartbeat + pusher script locate (rerun, log path fixed)
+11:33:57 step 3 EXIT 0 ravi-REG39 CLAIMABLE fresh, heartbeat 11:14:45, pusher script check done
+11:34:10 DECIDE pusher dead 19min heartbeat 11:14:45 no process; supervise script says run from any agent turn; restart it to clear stream-7 block before picking, worker still does not review/route
+11:34:10 step 4 RUN bash plans/context/pusher_supervise.sh
+11:34:14 step 4 EXIT 0 supervise output in scratch ctx1132-supervise.txt
+11:34:21 step 5 RUN asks seen/open/lens sz-ctx-lane-tldr
+11:34:23 step 5 EXIT 0 asks seen/open/lens in scratch ctx1132-asks.txt
+11:34:30 step 6 RUN heartbeat+process+local REG39 recheck after pusher restart
+11:34:33 step 6 EXIT 0 post-restart sync state in scratch ctx1132-sync.txt
+11:34:45 step 7 RUN sleep 75 then heartbeat+local REG39 recheck (pusher first cycle)
+11:36:00 step 7 EXIT 0 sync recheck in scratch ctx1132-sync2.txt
+11:36:13 step 8 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1132 --side ravi --claim
+11:36:18 step 8 EXIT 0 lane_wake result in scratch ctx1132-wake.txt
+11:36:38 step 9 RUN read instance front matter + context_pack + submit + type file locate
+11:36:38 step 9 EXIT 0 review inputs in scratch ctx1132-review-input.txt
+11:36:48 step 10 RUN deliverable check1 pdf_checks context + purpose grep
+11:36:50 step 10 EXIT 1 pdf_checks context + purpose-count
+11:36:50 step 11 RUN deliverable check2 container_checks note submit
+11:36:50 step 11 EXIT 0 container_checks note
+11:37:02 step 12 RUN sample5 claims at cited sha aaf062a7 + n-3161 checker provenance
+11:37:17 step 12 EXIT 1 sample5 verified (B061/S3/carry-in exact at cited sha); pdf_checks history failed FETCH_HEAD + log path, rerun step13
+11:37:17 step 13 RUN n-3161 provenance: grep checker + inbox + git log pdf_checks
+11:37:17 step 13 EXIT 0 n-3161 provenance in scratch ctx1132-n3161.txt
+11:37:24 step 14 RUN pdf_checks mtime + whole-group bind code read
+11:37:24 step 14 EXIT 0 bind code/mtime in scratch ctx1132-bind.txt
+11:37:39 step 15 RUN search open asks whole-group/side-review-check + owed census
+11:37:40 step 15 EXIT 0 asks search + owed census in scratch ctx1132-owed.txt
+11:38:06 step 16 RUN asks.py add side-review-yes-despite-check-fail C422
+11:38:06 step 16 EXIT 0 ask add result in scratch ctx1132-askadd.txt
+11:39:21 step 17 RUN write TLDR 20261219-1132.md
+11:39:21 step 17 EXIT 0 TLDR written checks 1/2
+11:39:21 step 18 RUN python3 plans/context/jobcommit.py TLDR-1132 Context wakeup 1132 REG39 cross-review evidence check1-fail pusher-restarted --files plans/hq/lane_wakeup/Context/20261219-1132.md plans/hq/lane_wakeup/Context/20261219-1132.session.log plans/hq/asks.jsonl --author ravi
+11:39:23 step 18 EXIT 0 jobcommit TLDR-1132 result in scratch ctx1132-commit.txt
