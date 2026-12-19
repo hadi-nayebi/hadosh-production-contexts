@@ -1,0 +1,47 @@
+{
+ "instance_id": "PDF-SEG-DRAFT-U7S3-noema-REG22",
+ "unit": "unit-07",
+ "segment": "S3",
+ "panels": [
+  {
+   "panel_id": "P5",
+   "beat_ids": [
+    "B071"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P5",
+     "text": "Pulling back from the house local space, the arrows draw together into the shared direction for house."
+    }
+   ],
+   "effect": "House arrows converge into one shared house direction as the view pulls back; cabin and cottage arrows remain distinct subjects within the converging shafts.",
+   "purpose": "pull back from the house local space so the arrows draw together into the shared direction for house, while the material differences seen up close remain as a small step of their own for wood, for brick and for stone",
+   "panel_brief": "pull back from the house local space so the arrows draw together into the shared direction for house, while the material differences seen up close remain as a small step of their own for wood, for brick and for stone. Wide view inside computer space: many house arrows from cabin, cottage and other homes converging as long shafts toward one shared house direction, camera pulled back, material groupings still faintly distinct, rich illustrated panels in the approved kind.",
+   "axis_labels": [],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U7S3-noema-REG22/briefs/P5.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U7S3-noema-REG22/briefs/P5.prompt.txt"
+  },
+  {
+   "panel_id": "P6",
+   "beat_ids": [
+    "B076"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P6",
+     "text": "But the differences we saw up close don't vanish. Each material leaves a small step of its own: a direction for wood, for brick, for stone."
+    }
+   ],
+   "effect": "Wood, brick and stone each leave a small step direction branching from the shared house direction; the material differences remain visible as copies are carried toward the origin.",
+   "purpose": "pull back from the house local space so the arrows draw together into the shared direction for house, while the material differences seen up close remain as a small step of their own for wood, for brick and for stone",
+   "panel_brief": "pull back from the house local space so the arrows draw together into the shared direction for house, while the material differences seen up close remain as a small step of their own for wood, for brick and for stone. Closer view of the shared house direction with three small material steps branching off it, one step each for wood, brick and stone, copies carried toward the origin, warm illustrated house forms in the approved kind.",
+   "axis_labels": [
+    "wood",
+    "brick",
+    "stone"
+   ],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U7S3-noema-REG22/briefs/P6.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U7S3-noema-REG22/briefs/P6.prompt.txt"
+  }
+ ]
+}

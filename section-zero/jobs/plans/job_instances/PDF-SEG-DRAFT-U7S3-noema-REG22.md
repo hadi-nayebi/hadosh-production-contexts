@@ -118,7 +118,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U7S3-noema-REG22
 type_version: 20
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'REGRESSION round REG22 (graduated PDF-SEG-DRAFT re-tested at current type version v20; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-07
   S3 panels P5,P6 beats B071,B076 from DONE PDF-SEG-CONTEXT-U7S3-ravi-REG42 context pack (same pack both sides) and DONE PDF-SEGMENT-U7-pool-PROD segments.json. Why this fill: REG20 covered unit-06 S4 draft;
@@ -165,8 +165,8 @@ claimed_at: '2026-12-19T21:23:38+00:00'
 maker_run: Execute-1622
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-19T21:26:23+00:00'
+own_minutes: 2
 attempts: 0
 side: noema
 run_kind: test
@@ -214,11 +214,13 @@ critique:
   note: 'pass2 noema clean: sources pin-match tree (REG42 pack 39dd4c39 DONE, segments 8f82a9dd, transcript b7665d70, standards 02ed877b), pair input_sha f8795dba + skill_sha ebec009f identical, panels P5/P6 beats B071/B076, held_on empty, targets side-disjoint; flip CLAIMABLE'
   side: noema
 minted_by: ravi
+seal_output: plans/job_instances/PDF-SEG-DRAFT-U7S3-noema-REG22/draft.json
+kill_at: '2026-12-19T21:43:38+00:00'
 history:
 - 2026-12-19T21:10:38+00:00 PLANNED->PENDING minted
 - 2026-12-19T21:19:48+00:00 PENDING->CLAIMABLE inputs ready pass2 clean (Noema wake1613, n-3209)
 - 2026-12-19T21:23:38+00:00 CLAIMABLE->CLAIMED by Execute-1622
-kill_at: '2026-12-19T21:43:38+00:00'
+- 2026-12-19T21:25:34+00:00 CLAIMED->SUBMITTED by Execute-1622 checks 5/5 exit 0
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects

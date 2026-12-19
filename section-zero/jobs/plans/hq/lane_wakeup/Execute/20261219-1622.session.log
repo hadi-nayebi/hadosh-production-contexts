@@ -1,0 +1,10 @@
+session_id: execute-1622-6bfa4e06a898
+RUN read skill + Execute 1619 wake exit 0
+RUN delta.py quota 4556 head 6bfa4e06a898 compare ahead 4 files 24 REG21/REG22 modified exit 0
+RUN fetch REG21/REG22 x4 + n-3209 + r-2544 exit 0 CLAIMABLE both noema copies
+DECIDE Forward-1621 claimed REG21 locally; Execute takes REG22-noema distinct scope
+RUN claim gh_batch exit 0 commit f97c57a87624; fetch2 readback CLAIMED Execute-1622 sources pin-match exit 0
+RUN build draft P5/P6 briefs prompts submit exit 0
+RUN deliverable checks verbatim 5/5 exit 0
+SKIP mint, side:ravi, census/resp audit (pickup fix fast-pick)
+RUN seal SUBMITTED + WAKEUP shape exit 0
