@@ -6,7 +6,8 @@
   "UPDF-APPLY-U04-B047 (row 11191, 2026-12-13): B047 skeleton caption removed, stamped P17 picture - home houseboat + three teal axes + right-angle marks held from B046 at corner (800,645), bracket back to [ size, history, speed ] (held b045-coords), three dashed orange trial arrows lean between the axes on 'Where could its arrow go?' and fade on 'perpendicular to all three'; local window 307.650-313.224 = screen 315.383-320.957.",
   "UPDF-APPLY-U04-B048 (row 11201, 2026-12-13): stamped P18 picture - one spline camera move on the P18 plate (computer-table.jpg) from tray-close right along the table to the cream retro computer (exact P18 composition +1.9 s), then push into its dark screen until it fills the frame (computer-void + pale dot to centre), hinge into Unit 5; local window 313.224-317.263 = screen 320.957-324.997; skeleton caption removed.",
   "LAYER-B047-4 (row 3160, 2026-12-14): B047 pulse layer declared in the compartment - visual.pulses word-anchored (direction -> trial arrows, all three -> three held axes, peak onset-20ms, >=0.5 s apart; arrow/perpendicular cues are the trial arrivals and corner draw themselves, room has no single object, so pulse none for those three). Declaration only on staging, AUDIO-BASE-100 pending, no signal node, timing or picture change; wire word-anchored signals at final audio lock after re-measuring onsets.",
-  "ATOM-B049-2-X (row 32524, 2026-12-14): B049 space/background compartment node b049-void (shared computer-void asset, beat-local [@B049,0] to beat_end incl. hold, static, caption above, no dot node in B049); skel-black shrunk to B049.1-B050 so no skeleton black intersects B049."
+  "ATOM-B049-2-X (row 32524, 2026-12-14): B049 space/background compartment node b049-void (shared computer-void asset, beat-local [@B049,0] to beat_end incl. hold, static, caption above, no dot node in B049); skel-black shrunk to B049.1-B050 so no skeleton black intersects B049.",
+  "VBUILD W1 2026-12-19 W1 VIDEO BUILD: B046/B047 beat containers from U4 v7 P16/P17 art (panels_v7), FIX-V1 ? lands on \"fourth\" (film take 2.60); B048 adds the leave-the-tray hand-over over the legacy P18 move; B049/B049.1/B050 built from U5 v7 TARGET panels P100/P104/P101/P102/P103/P107/P108/P120 (renders, no banner/band); skel-cap nodes removed."
  ],
  "beats": [
   {
@@ -63,14 +64,18 @@
       "layer": "b046-coords-q",
       "why": "P16 bracket opens fourth slot '[ size, history, speed, ? ]', orange '?', on 'fourth number'"
      }
-    ]
+    ],
+    "nodes": [],
+    "keep_legacy_picture": true,
+    "keep_reason": "W12 ASSET REUSE (Hadi 2026-12-19 15:22 reuse ruling): P16 is drawn by the existing film layers of this beat - b036-world 3D room/tray, b039-map flower + chips, b046-houseboat (assets/unit-04/asset-u04-houseboat-home/houseboat_home18.png), the three teal axis paths + right-angle marks + corner glow, and b046-coords-q (assets/cut-parity/b041-045/coords_ink_q.png) whose '?' crossfade +2.45..+2.85 s lands on 'fourth' (film-take onset 2.60). The W1 flattened P16 stills (w1-u4-b046-k0.jpg, w1-u4-b046-q.jpg) remade those pixels and are retired; asset line AB6 15:10: 'B046: all pieces exist'."
    },
    "skeleton": {
     "job": "UPDF-APPLY-U04-B046 row 11181",
     "context": "plans/context/units/unit-04 panels_v5 p16 (Hadi stamp 2026-12-13 02:46 v4, art unchanged v5) + desc_v5.json",
     "plan_ready": "yes",
-    "maturity": "apply-picture",
-    "next": "VERIFY by a different worker vs P16; B047 trial arrows row 11191"
+    "maturity": "built",
+    "next": "Noema review of the W1 build (review_queue)",
+    "built": "2026-12-19 W1 VIDEO BUILD: beat container from plans/context/units/unit-04-APPROVED-v7.pdf; see visual.nodes why/src"
    },
    "timing": {
     "src": [
@@ -197,7 +202,10 @@
        "why": "'perpendicular to all three': the three held teal axes pulse once together as the set a fourth direction would have to be perpendicular to, peak 20 ms before 'three'; verify >=0.5 s from the corner-draw cue on the locked take, else drop"
       }
      ]
-    }
+    },
+    "nodes": [],
+    "keep_legacy_picture": true,
+    "keep_reason": "W12 ASSET REUSE (Hadi 2026-12-19 15:22): P17 is drawn by the existing film layers - b036-world room/tray, b039-map, b047-houseboat (houseboat_home18.png), teal axis paths, right-angle marks, three dashed orange trial paths, b047-corner space3d, bracket b045-coords (coords_ink.png, held from B045). The W1 flattened P17 still (w1-u4-b047-k1.jpg) and the u4-b046-k0/-q hand-over copies remade those pixels and are retired. b047-trial-3 tip moved to the unit-04 compartment P17 geometry (688,612), above the subtitle band (REVIEW-11191)."
    },
    "built": {
     "job": "UPDF-APPLY-U04-B047 row 11191",
@@ -211,7 +219,12 @@
      320.957463
     ]
    },
-   "src": "plans/context/units/unit-04/TRANSCRIPT_LOCKED.md#B047"
+   "src": "plans/context/units/unit-04/TRANSCRIPT_LOCKED.md#B047",
+   "skeleton": {
+    "maturity": "built",
+    "built": "2026-12-19 W1 VIDEO BUILD: beat container from plans/context/units/unit-04-APPROVED-v7.pdf; see visual.nodes why/src",
+    "next": "Noema review of the W1 build (review_queue)"
+   }
   },
   {
    "id": "B048",
@@ -410,8 +423,9 @@
     "job": "SKEL-B048",
     "context": "plans/context/B048.md",
     "plan_ready": "yes",
-    "maturity": "updf-apply-u04",
-    "next": "VERIFY by a different worker vs P18; LAYER-B048-2/4/5 follow this anchor"
+    "maturity": "built",
+    "next": "Noema review of the W1 build (review_queue)",
+    "built": "2026-12-19 W1 VIDEO BUILD: beat container from plans/context/units/unit-04-APPROVED-v7.pdf; see visual.nodes why/src"
    },
    "timing": {
     "src": [
@@ -430,12 +444,7 @@
     "caption": "Remember this photograph? We gave each boat word two numbers, one for size and one for history. Together they gave each word a direction."
    },
    "visual": {
-    "layers": [
-     {
-      "layer": "skel-cap-b049",
-      "why": "skeleton caption card on black (placeholder)"
-     }
-    ],
+    "layers": [],
     "nodes": [
      {
       "id": "b049-void",
@@ -459,6 +468,271 @@
       ],
       "why": "ATOM-B049-2-X: B049 space/background = inside-computer dark 3D void whole beat incl. hold, static, no opacity/scale keys, caption above it; single-frame switch to the darker void base at beat start, never a fade from B048's brighter void; the void dot belongs to B048's entry hold and is not rebuilt in B049; void base plate Computer-void-start.png with centre dot inpainted out (shared computer-void asset).",
       "src": "plans/context/B049.md:94 + plans/context/B049.md:118 + plans/context/units/unit-05/TRANSCRIPT_LOCKED.md:48"
+     },
+     {
+      "id": "b049-dot",
+      "type": "path",
+      "box": [
+       634,
+       354,
+       12,
+       12
+      ],
+      "time": [
+       0,
+       0.6
+      ],
+      "path": {
+       "d": "M 6 0 A 6 6 0 1 1 5.9 0 Z",
+       "strokes": [],
+       "fill": {
+        "color": "rgb(240,238,220)",
+        "opacity": 0.95
+       }
+      },
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         1
+        ],
+        [
+         0.25,
+         1
+        ],
+        [
+         0.55,
+         0
+        ]
+       ],
+       "scale": [
+        [
+         0,
+         5.0
+        ],
+        [
+         0.55,
+         9.0
+        ]
+       ]
+      },
+      "why": "P100: the pale dot B048 ends on (legacy b048-dot, same fill) is still there at B049 start and opens into the print",
+      "src": "plans/context/units/unit-05-APPROVED-v7.pdf P100"
+     },
+     {
+      "id": "b049-k0",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0.0,
+       2.6
+      ],
+      "origin": [
+       0.41,
+       0.56
+      ],
+      "tracks": {
+       "scale": [
+        [
+         0,
+         0.03
+        ],
+        [
+         1.3,
+         1.0,
+         "smooth"
+        ],
+        [
+         2.5,
+         2.15,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         0,
+         0
+        ],
+        [
+         0.3,
+         1
+        ],
+        [
+         2.0,
+         1
+        ],
+        [
+         2.5,
+         0
+        ]
+       ]
+      },
+      "why": "P100 + P104: the dot B048 ends on opens, on the camera ease (no hold, no pop), into both kept prints in the void (first print forward, speed print dimmed behind); lands near full on \"photograph\" (0.65-1.3), then the camera pushes into the first print toward the P101 framing on \"We gave each boat word\"",
+      "src": "plans/context/units/unit-05-APPROVED-v7.pdf P100, P104, P2",
+      "children": [
+       {
+        "id": "b049-k0--u05-p104-plate",
+        "type": "image",
+        "asset": "u05-p104-plate",
+        "box": [
+         0.0,
+         0.0,
+         1280.0,
+         720.0
+        ],
+        "src": "plans/context/units/unit-05-APPROVED-v7.pdf :: U5 v7 P104 (page 5) :: asset line u05-p104-plate (REUSED, review-pass)"
+       }
+      ],
+      "w27_swap": {
+       "was_asset": "u5-b049-k0",
+       "layers": [
+        "u05-p104-plate"
+       ],
+       "fit": "identity",
+       "composite_mean_vs_old": 0.8,
+       "by": "W27 2026-12-19 (asset-line swap; timing/tracks/origin/box unchanged)"
+      }
+     },
+     {
+      "id": "b049-k1",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       1.9,
+       8.894833
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         1.9,
+         0
+        ],
+        [
+         2.5,
+         1
+        ]
+       ],
+       "scale": [
+        [
+         1.9,
+         0.97
+        ],
+        [
+         2.5,
+         1.0
+        ],
+        [
+         8.894833,
+         1.04,
+         "linear"
+        ]
+       ]
+      },
+      "why": "P101 keyframe: print close and square, its arrows lifted as lit tubes in the one colour map, cream tags on top; held through \"two numbers, one for size and one for history\" with a slow push",
+      "src": "plans/context/units/unit-05-APPROVED-v7.pdf P101",
+      "children": [
+       {
+        "id": "b049-k1--u05-p101-plate",
+        "type": "image",
+        "asset": "u05-p101-plate",
+        "box": [
+         0.0,
+         0.0,
+         1280.0,
+         720.0
+        ],
+        "src": "plans/context/units/unit-05-APPROVED-v7.pdf :: U5 v7 P101 (page 6) :: asset line u05-p101-plate (REUSED, review-pass)"
+       }
+      ],
+      "w27_swap": {
+       "was_asset": "u5-b049-k1",
+       "layers": [
+        "u05-p101-plate"
+       ],
+       "fit": "identity",
+       "composite_mean_vs_old": 1.38,
+       "by": "W27 2026-12-19 (asset-line swap; timing/tracks/origin/box unchanged)"
+      }
+     },
+     {
+      "id": "b049-k2",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       6.55,
+       8.894833
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         6.55,
+         0
+        ],
+        [
+         7.35,
+         1
+        ]
+       ],
+       "scale": [
+        [
+         6.55,
+         1.03
+        ],
+        [
+         8.894833,
+         1.04,
+         "linear"
+        ]
+       ]
+      },
+      "why": "P102 keyframe: on \"Together they gave each word a direction\" (6.69) the paper fades to a quarter and the arrows stay registered (no flip)",
+      "src": "plans/context/units/unit-05-APPROVED-v7.pdf P102",
+      "children": [
+       {
+        "id": "b049-k2--u05-p102-plate",
+        "type": "image",
+        "asset": "u05-p102-plate",
+        "box": [
+         0.0,
+         0.0,
+         1280.0,
+         720.0
+        ],
+        "src": "plans/context/units/unit-05-APPROVED-v7.pdf :: U5 v7 P102 (page 7) :: asset line u05-p102-plate (REUSED, review-pass)"
+       }
+      ],
+      "w27_swap": {
+       "was_asset": "u5-b049-k2",
+       "layers": [
+        "u05-p102-plate"
+       ],
+       "fit": "identity",
+       "composite_mean_vs_old": 0.92,
+       "by": "W27 2026-12-19 (asset-line swap; timing/tracks/origin/box unchanged)"
+      }
      }
     ],
     "camera": {
@@ -480,8 +754,9 @@
     "job": "SKEL-B049",
     "context": "plans/context/B049.md",
     "plan_ready": "no",
-    "maturity": "skeleton",
-    "next": "LAYER-B049-1..5 (background/space, main assets, camera, pulses, pace check)"
+    "maturity": "built",
+    "next": "Noema review of the W1 build (review_queue)",
+    "built": "2026-12-19 W1 VIDEO BUILD: beat container from plans/context/units/unit-05-APPROVED-v7.pdf; see visual.nodes why/src"
    },
    "timing": {
     "src": [
@@ -499,10 +774,215 @@
     "narration": "(no narration: the arrows lift out of the photo in the picture only)"
    },
    "visual": {
-    "layers": [
+    "layers": [],
+    "nodes": [
      {
-      "layer": "skel-cap-b049.1",
-      "why": "skeleton caption card on black (placeholder); silent beat: arrows lift out of the photo in the picture only (locked transcript), picture is a later LAYER job"
+      "id": "b0491-k0",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       0.8
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "tracks": {
+       "scale": [
+        [
+         0,
+         1.04
+        ]
+       ]
+      },
+      "why": "hand-over: B049 ends on P102",
+      "src": "plans/context/units/unit-05-APPROVED-v7.pdf P102",
+      "children": [
+       {
+        "id": "b0491-k0--u05-p102-plate",
+        "type": "image",
+        "asset": "u05-p102-plate",
+        "box": [
+         0.0,
+         0.0,
+         1280.0,
+         720.0
+        ],
+        "src": "plans/context/units/unit-05-APPROVED-v7.pdf :: U5 v7 P102 (page 7) :: asset line u05-p102-plate (REUSED, review-pass)"
+       }
+      ],
+      "w27_swap": {
+       "was_asset": "u5-b049-k2",
+       "layers": [
+        "u05-p102-plate"
+       ],
+       "fit": "identity",
+       "composite_mean_vs_old": 0.92,
+       "by": "W27 2026-12-19 (asset-line swap; timing/tracks/origin/box unchanged)"
+      }
+     },
+     {
+      "id": "b0491-k1",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       1.7
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         0
+        ],
+        [
+         0.6,
+         1
+        ],
+        [
+         1.0,
+         1
+        ],
+        [
+         1.7,
+         0
+        ]
+       ],
+       "scale": [
+        [
+         0,
+         1.0
+        ],
+        [
+         1.7,
+         1.02,
+         "linear"
+        ]
+       ]
+      },
+      "why": "P103 keyframe: the print is gone, only its thirteen arrows remain where it drew them (top-down camera)",
+      "src": "plans/context/units/unit-05-APPROVED-v7.pdf P103",
+      "children": [
+       {
+        "id": "b0491-k1--u05-p103-plate",
+        "type": "image",
+        "asset": "u05-p103-plate",
+        "box": [
+         0.0,
+         0.0,
+         1280.0,
+         720.0
+        ],
+        "src": "plans/context/units/unit-05-APPROVED-v7.pdf :: U5 v7 P103 (page 8) :: asset line u05-p103-plate (REUSED, review-pass)"
+       }
+      ],
+      "w27_swap": {
+       "was_asset": "u5-b0491-k1",
+       "layers": [
+        "u05-p103-plate"
+       ],
+       "fit": "identity",
+       "composite_mean_vs_old": 0.7,
+       "by": "W27 2026-12-19 (asset-line swap; timing/tracks/origin/box unchanged)"
+      }
+     },
+     {
+      "id": "b0491-k2",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0.9,
+       2.5
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         0.9,
+         0
+        ],
+        [
+         1.8,
+         1
+        ]
+       ],
+       "scale": [
+        [
+         0.9,
+         0.96
+        ],
+        [
+         1.8,
+         1.0
+        ],
+        [
+         2.5,
+         1.01,
+         "linear"
+        ]
+       ]
+      },
+      "why": "P107 keyframe: during the silence the camera eases from top-down to a low oblique angle; the arrows stand in space, the print's 12 tags ride their tips dimmed, cutter untagged",
+      "src": "plans/context/units/unit-05-APPROVED-v7.pdf P107",
+      "children": [
+       {
+        "id": "b0491-k2--u05-p107-plate",
+        "type": "image",
+        "asset": "u05-p107-plate",
+        "box": [
+         0.0,
+         0.0,
+         1280.0,
+         720.0
+        ],
+        "src": "plans/context/units/unit-05-APPROVED-v7.pdf :: U5 v7 P107 (page 8) — P107 :: asset line u05-p107-plate (REUSED, review-pass)"
+       },
+       {
+        "id": "b0491-k2--u05-p107-overlay",
+        "type": "image",
+        "asset": "u05-p107-overlay",
+        "box": [
+         0.0,
+         0.0,
+         1280.0,
+         720.0
+        ],
+        "src": "plans/context/units/unit-05-APPROVED-v7.pdf :: U5 v7 P107 (page 8) — P107 :: asset line u05-p107-overlay (NEW, review-pass)"
+       }
+      ],
+      "w27_swap": {
+       "was_asset": "u5-b0491-k2",
+       "layers": [
+        "u05-p107-plate",
+        "u05-p107-overlay"
+       ],
+       "fit": "identity",
+       "composite_mean_vs_old": 0.96,
+       "by": "W27 2026-12-19 (asset-line swap; timing/tracks/origin/box unchanged)"
+      }
      }
     ]
    },
@@ -510,8 +990,9 @@
     "job": "TX-U05-LOCK",
     "context": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md",
     "plan_ready": "no",
-    "maturity": "skeleton",
-    "next": "LAYER arrow-lift picture"
+    "maturity": "built",
+    "next": "Noema review of the W1 build (review_queue)",
+    "built": "2026-12-19 W1 VIDEO BUILD: beat container from plans/context/units/unit-05-APPROVED-v7.pdf; see visual.nodes why/src"
    },
    "timing": {
     "src": [
@@ -531,10 +1012,6 @@
    "visual": {
     "layers": [
      {
-      "layer": "skel-cap-b050",
-      "why": "skeleton caption card on black (placeholder)"
-     },
-     {
       "layer": "b050-void",
       "why": "computer void background (ATOM-B050-2)"
      },
@@ -542,14 +1019,507 @@
       "layer": "b050-arrows",
       "why": "13-arrow bundle turning about the fixed junction, names hidden (ATOM-B050-1-X-R row 12023, camera_turn.turn consumed by generic player space3d layer)"
      }
+    ],
+    "nodes": [
+     {
+      "id": "b050-k-prev",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       0.6
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "tracks": {
+       "scale": [
+        [
+         0,
+         1.01
+        ]
+       ]
+      },
+      "why": "hand-over: B049.1 ends on P107",
+      "src": "plans/context/units/unit-05-APPROVED-v7.pdf P107",
+      "children": [
+       {
+        "id": "b050-k-prev--u05-p107-plate",
+        "type": "image",
+        "asset": "u05-p107-plate",
+        "box": [
+         0.0,
+         0.0,
+         1280.0,
+         720.0
+        ],
+        "src": "plans/context/units/unit-05-APPROVED-v7.pdf :: U5 v7 P107 (page 8) — P107 :: asset line u05-p107-plate (REUSED, review-pass)"
+       },
+       {
+        "id": "b050-k-prev--u05-p107-overlay",
+        "type": "image",
+        "asset": "u05-p107-overlay",
+        "box": [
+         0.0,
+         0.0,
+         1280.0,
+         720.0
+        ],
+        "src": "plans/context/units/unit-05-APPROVED-v7.pdf :: U5 v7 P107 (page 8) — P107 :: asset line u05-p107-overlay (NEW, review-pass)"
+       }
+      ],
+      "w27_swap": {
+       "was_asset": "u5-b0491-k2",
+       "layers": [
+        "u05-p107-plate",
+        "u05-p107-overlay"
+       ],
+       "fit": "identity",
+       "composite_mean_vs_old": 0.96,
+       "by": "W27 2026-12-19 (asset-line swap; timing/tracks/origin/box unchanged)"
+      }
+     },
+     {
+      "id": "b050-k0",
+      "type": "image",
+      "asset": "u5-b050-k0",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       3.6
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         0
+        ],
+        [
+         0.5,
+         1
+        ]
+       ]
+      },
+      "why": "P108 frame 1: low level side camera beside the flat arrows (dissolve from the oblique P107 view), speed axis not yet there",
+      "src": "plans/context/units/unit-05-APPROVED-v7.pdf P108 f1"
+     },
+     {
+      "id": "b050-axis",
+      "type": "image",
+      "asset": "u5-b050-axis",
+      "box": [
+       649,
+       206,
+       216,
+       192
+      ],
+      "time": [
+       0.55,
+       3.6
+      ],
+      "tracks": {
+       "revealUp": [
+        [
+         0.55,
+         0
+        ],
+        [
+         1.45,
+         1
+        ]
+       ]
+      },
+      "why": "P108 frame 1: on \"Then we gave speed its own axis\" (speed 0.65 - axis 1.39) a thin lit axis grows straight up out of the origin, its handwritten \"speed\" label arriving last",
+      "src": "plans/context/units/unit-05-APPROVED-v7.pdf P108 f1"
+     },
+     {
+      "id": "b050-k2",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       2.85,
+       5.6
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         2.85,
+         0
+        ],
+        [
+         3.5,
+         1
+        ]
+       ]
+      },
+      "why": "P108 frame 2: on \"That third number lifted some arrows\" (lifted 2.95) the arrows start to rise and sink",
+      "src": "plans/context/units/unit-05-APPROVED-v7.pdf P108 f2",
+      "children": [
+       {
+        "id": "b050-k2--u05-p108-f2-plate",
+        "type": "image",
+        "asset": "u05-p108-f2-plate",
+        "box": [
+         0.0,
+         0.0,
+         1280.0,
+         720.0
+        ],
+        "src": "plans/context/units/unit-05-APPROVED-v7.pdf :: U5 v7 P108 (page 10) — P108 frame 2 :: asset line u05-p108-f2-plate (REUSED, review-pass)"
+       },
+       {
+        "id": "b050-k2--u05-p108-f2-overlay",
+        "type": "image",
+        "asset": "u05-p108-f2-overlay",
+        "box": [
+         0.0,
+         0.0,
+         1280.0,
+         720.0
+        ],
+        "src": "plans/context/units/unit-05-APPROVED-v7.pdf :: U5 v7 P108 (page 10) — P108 frame 2 :: asset line u05-p108-f2-overlay (NEW, review-pass)"
+       }
+      ],
+      "w27_swap": {
+       "was_asset": "u5-b050-k2",
+       "layers": [
+        "u05-p108-f2-plate",
+        "u05-p108-f2-overlay"
+       ],
+       "fit": "identity",
+       "composite_mean_vs_old": 0.73,
+       "by": "W27 2026-12-19 (asset-line swap; timing/tracks/origin/box unchanged)"
+      }
+     },
+     {
+      "id": "b050-k3",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       4.75,
+       6.05
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         4.75,
+         0
+        ],
+        [
+         5.25,
+         1
+        ]
+       ],
+       "y": [
+        [
+         5.3,
+         0
+        ],
+        [
+         6.0,
+         70,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "P108 frame 3: by \"and sent others below it\" (sent 5.17) the lift is complete; ghosts + drop lines on the three fastest and three slowest; then the camera starts to rise (picture drifts down)",
+      "src": "plans/context/units/unit-05-APPROVED-v7.pdf P108 f3",
+      "children": [
+       {
+        "id": "b050-k3--u05-p108-f3-plate",
+        "type": "image",
+        "asset": "u05-p108-f3-plate",
+        "box": [
+         0.0,
+         0.0,
+         1280.0,
+         720.0
+        ],
+        "src": "plans/context/units/unit-05-APPROVED-v7.pdf :: U5 v7 P108 (page 10) — P108 frame 3 :: asset line u05-p108-f3-plate (REUSED, review-pass)"
+       },
+       {
+        "id": "b050-k3--u05-p108-f3-overlay",
+        "type": "image",
+        "asset": "u05-p108-f3-overlay",
+        "box": [
+         0.0,
+         0.0,
+         1280.0,
+         720.0
+        ],
+        "src": "plans/context/units/unit-05-APPROVED-v7.pdf :: U5 v7 P108 (page 10) — P108 frame 3 :: asset line u05-p108-f3-overlay (NEW, review-pass)"
+       }
+      ],
+      "w27_swap": {
+       "was_asset": "u5-b050-k3",
+       "layers": [
+        "u05-p108-f3-plate",
+        "u05-p108-f3-overlay"
+       ],
+       "fit": "identity",
+       "composite_mean_vs_old": 0.85,
+       "by": "W27 2026-12-19 (asset-line swap; timing/tracks/origin/box unchanged)"
+      }
+     },
+     {
+      "id": "b050-k4",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       5.6,
+       6.35
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         5.6,
+         0
+        ],
+        [
+         6.0,
+         1
+        ]
+       ]
+      },
+      "why": "P120 step 2: the camera arrives at the speed print view, the print with our lit arrows lying on its arrows (one fitted camera, fit_p120)",
+      "src": "plans/context/units/unit-05-APPROVED-v7.pdf P120",
+      "children": [
+       {
+        "id": "b050-k4--computer-void",
+        "type": "image",
+        "asset": "computer-void",
+        "box": [
+         0.0,
+         0.0,
+         1280.0,
+         720.0
+        ],
+        "src": "plans/context/units/unit-05-APPROVED-v7.pdf :: void colour of the approved U5 renders (computer-void under the P120 print/arrow layers, as compose_v6e.p120)"
+       },
+       {
+        "id": "b050-k4--u05-print-speed",
+        "type": "image",
+        "asset": "u05-print-speed",
+        "box": [
+         0.0,
+         3.33,
+         1280.0,
+         713.33
+        ],
+        "src": "plans/context/units/unit-05-APPROVED-v7.pdf :: U5 v7 P104 (page 5), U5 v7 P120 (page 11), U5 v7 P141 (page 30) :: asset line u05-print-speed (NEW, review-pass)"
+       },
+       {
+        "id": "b050-k4--u05-p120-arrows",
+        "type": "image",
+        "asset": "u05-p120-arrows",
+        "box": [
+         0.0,
+         3.33,
+         1280.0,
+         713.33
+        ],
+        "src": "plans/context/units/unit-05-APPROVED-v7.pdf :: U5 v7 P120 (page 11) — P120 frames 2-4 :: asset line u05-p120-arrows (NEW, review-pass)"
+       }
+      ],
+      "w27_swap": {
+       "was_asset": "u5-b050-k4",
+       "layers": [
+        "computer-void",
+        "u05-print-speed",
+        "u05-p120-arrows"
+       ],
+       "fit": "identity",
+       "composite_mean_vs_old": 0.92,
+       "by": "W27 2026-12-19 (asset-line swap; timing/tracks/origin/box unchanged)"
+      }
+     },
+     {
+      "id": "b050-k5",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       6.0,
+       6.638833
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         6.0,
+         0
+        ],
+        [
+         6.2,
+         1
+        ],
+        [
+         6.35,
+         1
+        ],
+        [
+         6.55,
+         0
+        ]
+       ]
+      },
+      "why": "P120 step 3: the print fades to ~28%, arrows stay put",
+      "src": "plans/context/units/unit-05-APPROVED-v7.pdf P120",
+      "children": [
+       {
+        "id": "b050-k5--computer-void",
+        "type": "image",
+        "asset": "computer-void",
+        "box": [
+         0.0,
+         0.0,
+         1280.0,
+         720.0
+        ],
+        "src": "plans/context/units/unit-05-APPROVED-v7.pdf :: void colour of the approved U5 renders (computer-void under the P120 print/arrow layers, as compose_v6e.p120)"
+       },
+       {
+        "id": "b050-k5--u05-print-speed",
+        "type": "image",
+        "asset": "u05-print-speed",
+        "box": [
+         0.0,
+         3.33,
+         1280.0,
+         713.33
+        ],
+        "tracks": {
+         "opacity": 0.28
+        },
+        "src": "plans/context/units/unit-05-APPROVED-v7.pdf :: U5 v7 P104 (page 5), U5 v7 P120 (page 11), U5 v7 P141 (page 30) :: asset line u05-print-speed (NEW, review-pass)"
+       },
+       {
+        "id": "b050-k5--u05-p120-arrows",
+        "type": "image",
+        "asset": "u05-p120-arrows",
+        "box": [
+         0.0,
+         3.33,
+         1280.0,
+         713.33
+        ],
+        "src": "plans/context/units/unit-05-APPROVED-v7.pdf :: U5 v7 P120 (page 11) — P120 frames 2-4 :: asset line u05-p120-arrows (NEW, review-pass)"
+       }
+      ],
+      "w27_swap": {
+       "was_asset": "u5-b050-k5",
+       "layers": [
+        "computer-void",
+        "u05-print-speed",
+        "u05-p120-arrows"
+       ],
+       "fit": "identity",
+       "composite_mean_vs_old": 2.47,
+       "by": "W27 2026-12-19 (asset-line swap; timing/tracks/origin/box unchanged)"
+      }
+     },
+     {
+      "id": "b050-k6",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       6.3,
+       6.638833
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         6.3,
+         0
+        ],
+        [
+         6.55,
+         1
+        ]
+       ]
+      },
+      "why": "P120 step 4: print gone, only its arrows; hands to B051 (P121 frame 1 = this view)",
+      "src": "plans/context/units/unit-05-APPROVED-v7.pdf P120",
+      "children": [
+       {
+        "id": "b050-k6--computer-void",
+        "type": "image",
+        "asset": "computer-void",
+        "box": [
+         0.0,
+         0.0,
+         1280.0,
+         720.0
+        ],
+        "src": "plans/context/units/unit-05-APPROVED-v7.pdf :: void colour of the approved U5 renders (computer-void under the P120 print/arrow layers, as compose_v6e.p120)"
+       },
+       {
+        "id": "b050-k6--u05-p120-arrows",
+        "type": "image",
+        "asset": "u05-p120-arrows",
+        "box": [
+         0.0,
+         3.33,
+         1280.0,
+         713.33
+        ],
+        "src": "plans/context/units/unit-05-APPROVED-v7.pdf :: U5 v7 P120 (page 11) — P120 frames 2-4 :: asset line u05-p120-arrows (NEW, review-pass)"
+       }
+      ],
+      "w27_swap": {
+       "was_asset": "u5-b050-k6",
+       "layers": [
+        "computer-void",
+        "u05-p120-arrows"
+       ],
+       "fit": "identity",
+       "composite_mean_vs_old": 3.96,
+       "by": "W27 2026-12-19 (asset-line swap; timing/tracks/origin/box unchanged)"
+      }
+     }
     ]
    },
    "skeleton": {
     "job": "SKEL-B050",
     "context": "plans/context/B050.md",
     "plan_ready": "no",
-    "maturity": "skeleton",
-    "next": "LAYER-B050-1..5 (background/space, main assets, camera, pulses, pace check)"
+    "maturity": "built",
+    "next": "Noema review of the W1 build (review_queue)",
+    "built": "2026-12-19 W1 VIDEO BUILD: beat container from plans/context/units/unit-05-APPROVED-v7.pdf; see visual.nodes why/src"
    },
    "timing": {
     "src": [
@@ -1703,11 +2673,11 @@
        0
       ],
       [
-       308.200047,
+       307.850047,
        0
       ],
       [
-       308.650047,
+       308.300047,
        1,
        "smoothstep"
       ],
@@ -1726,7 +2696,7 @@
       ]
      ]
     },
-    "why": "UPDF-APPLY-U04-B047 P17: first dashed orange trial arrow leans between the size and history axes on 'Where could its arrow go?', then fades on 'perpendicular to all three' = that direction fails the test."
+    "why": "UPDF-APPLY-U04-B047 P17: first dashed orange trial arrow leans between the size and history axes on 'Where could its arrow go?', then fades on 'perpendicular to all three' = that direction fails the test. W20 2026-12-19 retime to the playing take (ravi-b047 sha aa1a4db0, clip at beat+0.51; energy-measured beat-local Where 0.59/could 0.93/its 1.17/arrow 1.29/go 1.63): fade-in beat-local 0.50-0.95 (was 0.85-1.30); fade-out unchanged."
    },
    {
     "id": "b047-trial-2",
@@ -1754,11 +2724,11 @@
        0
       ],
       [
-       308.800047,
+       308.250047,
        0
       ],
       [
-       309.250047,
+       308.700047,
        1,
        "smoothstep"
       ],
@@ -1777,7 +2747,7 @@
       ]
      ]
     },
-    "why": "UPDF-APPLY-U04-B047 P17: second dashed orange trial arrow leans between the history and speed axes, fades with the others on 'perpendicular to all three'."
+    "why": "UPDF-APPLY-U04-B047 P17: second dashed orange trial arrow leans between the history and speed axes, fades with the others on 'perpendicular to all three'. W20 2026-12-19 retime (playing take, see b047-trial-1): fade-in beat-local 0.90-1.35 (was 1.45-1.90); fade-out unchanged."
    },
    {
     "id": "b047-trial-3",
@@ -1787,7 +2757,7 @@
      313.22413
     ],
     "path": {
-     "d": "M 800 645 L 648 708 M 648 708 L 684 702 M 648 708 L 664 678",
+     "d": "M 800 645 L 688 612 M 688 612 L 704 627 M 688 612 L 710 608",
      "strokes": [
       {
        "color": "#e06e20",
@@ -1805,11 +2775,11 @@
        0
       ],
       [
-       309.400047,
+       308.650047,
        0
       ],
       [
-       309.850047,
+       309.100047,
        1,
        "smoothstep"
       ],
@@ -1828,7 +2798,7 @@
       ]
      ]
     },
-    "why": "UPDF-APPLY-U04-B047 P17: third dashed orange trial arrow leans away across the tray between speed and size, fades with the others on 'perpendicular to all three' = no direction left in this room."
+    "why": "UPDF-APPLY-U04-B047 P17: third dashed orange trial arrow leans away across the tray between speed and size, fades with the others on 'perpendicular to all three' = no direction left in this room. W12 2026-12-19: tip moved from legacy (648,708) - under the subtitle band - to (688,612) per unit-04.json P17 trial-lines geometry (REVIEW-11191 caveat fix, approved P17); wings kept above y=628. W20 2026-12-19 retime (playing take, see b047-trial-1): fade-in beat-local 1.30-1.75 (was 2.05-2.50, i.e. full only during 'no direction'); all three trial lines now land across 'Where could its arrow go?' and are full by the end of 'go?' (beat-local ~1.81); fade-out unchanged."
    },
    {
     "id": "b047-corner",
@@ -2296,54 +3266,6 @@
      }
     },
     "why": "UPDF-APPLY-U04-B048 row 11201, P18: the one tiny pale dot on the dark screen, riding the camera move to frame centre and growing only slightly as the screen becomes the void (the seed Unit 5 grows from). FILM-U04-B048-DOT-LEGIBLE-R row 58398 (dot-64496): end scale 2.2->5.2 with x/y end keys shifted -18.2 so centre trajectory is unchanged; rendered dot was 23px master / 7px at 412px width at frame 09800 (measured 2026-12-14), now ~2.36x = >=50px master / >=16px at 412 at screen-fill."
-   },
-   {
-    "id": "skel-cap-b049",
-    "type": "image",
-    "asset": "skel-cap-b049",
-    "box": [
-     0,
-     0,
-     1280,
-     720
-    ],
-    "time": [
-     317.513255,
-     326.158088
-    ],
-    "why": "SKEL-B049: caption card = the approved words, on black, until picture layers land."
-   },
-   {
-    "id": "skel-cap-b050",
-    "type": "image",
-    "asset": "skel-cap-b050",
-    "box": [
-     0,
-     0,
-     1280,
-     720
-    ],
-    "time": [
-     328.908088,
-     335.546921
-    ],
-    "why": "SKEL-B050: caption card = the approved words, on black, until picture layers land."
-   },
-   {
-    "id": "skel-cap-b049.1",
-    "type": "image",
-    "asset": "skel-cap-b049.1",
-    "box": [
-     0,
-     0,
-     1280,
-     720
-    ],
-    "time": [
-     326.158088,
-     328.908088
-    ],
-    "why": "skeleton caption card B049.1 (TX-U05-LOCK row 9946)"
    }
   ]
  },
@@ -2436,6 +3358,76 @@
    "src": "assets/cut-parity/b046-050/computer-table.jpg",
    "sha256": "64d52ef94f789f36281a8c27b2876ef71dcbf0bc2531dfa811dbb5372c6934b1",
    "note": "UPDF-APPLY-U04-B048 row 11201: stamped Unit 4 P18 plate (2048x1152 source comic_v4 media-generation-u04-n18-v4-0-223618a8, re-encoded jpg q90) - tray corner left, galleon/carrack tags drifting out upper left, small cream retro computer right on the table, one pale dot on its dark screen (plate coords dot ~(922,382)/1280x720, screen rect ~(825,300,193,165))."
+  },
+  "u5-b050-k0": {
+   "src": "assets/unit-05/w1-u5-b050-k0.jpg",
+   "sha256": "a12f310ac66095d67a44ee992085b60a83e1cdc54776b5734d15bb7062abec8f",
+   "note": "U5 v7 P108 frame 1 with the speed axis + label painted out (void), so the axis can grow up out of the origin [W1 VIDEO BUILD 2026-12-19]"
+  },
+  "u5-b050-axis": {
+   "src": "assets/unit-05/w1-u5-b050-axis.png",
+   "sha256": "24632a14f8da839609c32ee3cbbdc67bd50398e9a8f26d21b81aa00f79bd5f12",
+   "note": "U5 v7 P108 frame 1 crop of the speed axis + label, box (649, 206, 865, 398) [W1 VIDEO BUILD 2026-12-19]"
+  },
+  "u05-p101-plate": {
+   "src": "assets/unit-05/lib/u05-p101-plate.png",
+   "sha256": "14c55cd94d64ca5b6974c930a0eebf48deb179cf1b2ca29fb260390bc378dcf2",
+   "note": "asset line REUSED u05-p101-plate (U5 v7 P101 (page 6)); out/unit-05 reviewed file (REUSED pin v7work/render/p101.png lacks the accepted print-tag patches; out/ = render + v6c p191 tag patches, composite vs old crop mean 1.12, pin 1.38 with tag errors max 199); review-pass RV1 [W27 swap 2026-12-19]"
+  },
+  "u05-p102-plate": {
+   "src": "assets/unit-05/lib/u05-p102-plate.png",
+   "sha256": "bde4d5626619ea8ba2fb1436a992e8e9a4f36c0fe2271b1939dee8a50fca2198",
+   "note": "asset line REUSED u05-p102-plate (U5 v7 P102 (page 7)); pinned polish/plans/context/units/unit-05/v7work/render/p102.png; review-pass AR4 [W27 swap 2026-12-19]"
+  },
+  "u05-p103-plate": {
+   "src": "assets/unit-05/lib/u05-p103-plate.png",
+   "sha256": "0e41fb52c53be3866041f2665349c46a88434d11713221beb9160e98b115cd7d",
+   "note": "asset line REUSED u05-p103-plate (U5 v7 P103 (page 8)); pinned polish/plans/context/units/unit-05/v7work/render/p103.png; review-pass AR4 [W27 swap 2026-12-19]"
+  },
+  "u05-p104-plate": {
+   "src": "assets/unit-05/lib/u05-p104-plate.png",
+   "sha256": "7d2037fecab69c7850526f23da65bffe122e062c451eb81afd563c68f630f044",
+   "note": "asset line REUSED u05-p104-plate (U5 v7 P104 (page 5)); pinned polish/plans/context/units/unit-05/v7work/render/p1040.png; review-pass AR4 [W27 swap 2026-12-19]"
+  },
+  "u05-p107-overlay": {
+   "src": "assets/unit-05/lib/u05-p107-overlay.png",
+   "sha256": "1b4216bdae71243f17ce7f62be13388c3a110ae67d6e14699081306c5f5ee0c0",
+   "note": "asset line NEW u05-p107-overlay (U5 v7 P107 (page 8) — P107); out/unit-05 file; review-pass AR5 [W27 swap 2026-12-19]"
+  },
+  "u05-p107-plate": {
+   "src": "assets/unit-05/lib/u05-p107-plate.png",
+   "sha256": "f5fa165b5d4f22381020f2743fb6a80b164024b49c504e16e3b1335980a66017",
+   "note": "asset line REUSED u05-p107-plate (U5 v7 P107 (page 8) — P107); pinned polish/plans/context/units/unit-05/v7work/render/p107.png; review-pass RV2 [W27 swap 2026-12-19]"
+  },
+  "u05-p108-f2-overlay": {
+   "src": "assets/unit-05/lib/u05-p108-f2-overlay.png",
+   "sha256": "c5a58d52bd6914c192313a7d8df158c54b760bf685e542ddcfe751d30d0ac117",
+   "note": "asset line NEW u05-p108-f2-overlay (U5 v7 P108 (page 10) — P108 frame 2); out/unit-05 file; review-pass AR5 [W27 swap 2026-12-19]"
+  },
+  "u05-p108-f2-plate": {
+   "src": "assets/unit-05/lib/u05-p108-f2-plate.png",
+   "sha256": "5916d8dfdfb942b4dd5ec59e40de2a313e30575d8ac97964a3b0142032eed072",
+   "note": "asset line REUSED u05-p108-f2-plate (U5 v7 P108 (page 10) — P108 frame 2); pinned polish/plans/context/units/unit-05/v7work/render/p1082.png; review-pass RV1 [W27 swap 2026-12-19]"
+  },
+  "u05-p108-f3-overlay": {
+   "src": "assets/unit-05/lib/u05-p108-f3-overlay.png",
+   "sha256": "c5a58d52bd6914c192313a7d8df158c54b760bf685e542ddcfe751d30d0ac117",
+   "note": "asset line NEW u05-p108-f3-overlay (U5 v7 P108 (page 10) — P108 frame 3); out/unit-05 file; review-pass AR5 [W27 swap 2026-12-19]"
+  },
+  "u05-p108-f3-plate": {
+   "src": "assets/unit-05/lib/u05-p108-f3-plate.png",
+   "sha256": "adf46e6a64c2ff896b9ac03ff35d19dc5e2afd1d7f2e094bf9180a44d9076ba5",
+   "note": "asset line REUSED u05-p108-f3-plate (U5 v7 P108 (page 10) — P108 frame 3); pinned polish/plans/context/units/unit-05/v7work/render/p1083.png; review-pass RV2 [W27 swap 2026-12-19]"
+  },
+  "u05-p120-arrows": {
+   "src": "assets/unit-05/lib/u05-p120-arrows.png",
+   "sha256": "da65abe75e7362ec0bbeb4117d9bdde46f088839f4a9db964df4092d13cefd44",
+   "note": "asset line NEW u05-p120-arrows (U5 v7 P120 (page 11) — P120 frames 2-4); out/unit-05 file; review-pass RV2 [W27 swap 2026-12-19]"
+  },
+  "u05-print-speed": {
+   "src": "assets/unit-05/lib/u05-print-speed.png",
+   "sha256": "f7ac4ccf5c907c55ced4c1b326bf9060aacf8668150aa71b4564d545f2e77f22",
+   "note": "asset line NEW u05-print-speed (U5 v7 P104 (page 5), U5 v7 P120 (page 11), U5 v7 P141 (page 30)); out/unit-05 file; review-pass AR1 [W27 swap 2026-12-19]"
   }
  },
  "audio_runs": {
