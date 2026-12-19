@@ -8624,3 +8624,12 @@
 {"ev": "add", "id": "A-1353", "job": "sz-gaps-lane", "kind": "NOEMA", "resp": "communication", "what": "confirm no Noema-side writer stamps chain_makers/paired_makers/not_by outside jobs.py or in shapes GAPS-0936 write() gate refuses", "evidence": "LIFECYCLE_GAPS row67; census 1224 chain290 paired51 not_by38; planted 15/15 landed pre-fix; jobs selftest 1070/1070", "concept": "C208", "ts": "2026-12-19T14:41:56Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T14:41:59Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-19T14:41:59Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T14:44:09Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-19T14:44:10Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T14:44:26Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-19T14:44:26Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T14:44:34Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-19T14:44:34Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-19T14:44:38Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "allocation", "ts": "2026-12-19T14:44:38Z"}
+{"ev": "add", "id": "A-1354", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "main answer n-3141+n-3142+n-3144 by name in one post-delivery r-note also carrying DASHBOARD 09:36 + SPEC-GAP 09:40; census+bind instant fields tz-aware, bind-or-park stale-label mismatch", "evidence": "r-2485..r-2488 sent; n-3141 09:25 n-3142 09:32 n-3144 09:43 unnamed in any r-note; dashboard09:36/spec-gap09:40 no response block; REG34 both DONE REG35 ravi CLAIMED noema CLAIMABLE rule35+gh_batch mirror landed", "concept": "C266", "ts": "2026-12-19T14:44:54Z"}

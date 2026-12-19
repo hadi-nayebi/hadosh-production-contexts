@@ -1,0 +1,78 @@
+[
+ {
+  "job_id": "DEV-0941",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2488.lock",
+   "hq/inbox_ravi/r-2488.md",
+   "plan/DESIGN_LOG.md",
+   "plan/DEVIATION_TOP10.md",
+   "plan/DEVIATION_TOP10_ravi.md",
+   "plan/deviation_queue.json"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 14,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Deviation round 34: round33 DONE 0/10, 314/466 landed flat, 10 agreed keep-order",
+  "enqueued_at": 1797691448.852484
+ },
+ {
+  "job_id": "CLAIM-TestB-0943",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U10S4-ravi-REG35.md",
+   "job_instances/PDF-SEG-CONTEXT-U10S4-ravi-REG35/context_pack.md",
+   "job_instances/PDF-SEG-CONTEXT-U10S4-ravi-REG35.files/submit.md"
+  ],
+  "deletes": [],
+  "lines_added": 41,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-SEG-CONTEXT-U10S4-ravi-REG35 by TestB-0943 before work",
+  "enqueued_at": 1797691462.132749
+ },
+ {
+  "job_id": "TLDR-0944",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-0944.md",
+   "hq/lane_wakeup/Context/20261219-0944.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup 0944 picked none REG35 in flight",
+  "enqueued_at": 1797691521.4489074
+ },
+ {
+  "job_id": "SWEEP-0945",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0941-resp.md",
+   "hq/team_ravi/production-20261219-0943__production__0943.md",
+   "hq/team_ravi/testb-20261219-0942__testb__0942.md",
+   "plan/GLOSSARY.md"
+  ],
+  "deletes": [],
+  "lines_added": 44,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

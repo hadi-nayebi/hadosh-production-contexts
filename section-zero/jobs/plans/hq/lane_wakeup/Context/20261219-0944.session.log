@@ -1,0 +1,12 @@
+session_id: ctx-worker-20261219-0944-5b2bff68
+09:44:32 step 1 RUN git fetch + read prev 0941 pair + asks seen/open/lens
+09:44:34 step 1 EXIT 0 fetch+prev+asks read
+09:44:41 step 2 RUN asks open count + lane_wake --lane Context --worker Context-0944 --side ravi --claim
+09:44:47 step 2 EXIT see lane_exit above claim attempt
+09:44:56 step 3 RUN census REG35 + lifecycle counts
+09:44:58 step 3 EXIT 0 census done
+09:45:16 DECIDE picked none: lane_wake exit4, ravi REG35 CLAIMED by TestB-0943, noema REG35 CLAIMABLE side-skipped, no reviews/pass2 owed ravi; reuse A-1352 no duplicate ask
+09:45:16 step 4 RUN write TLDR 20261219-0944.md + jobcommit TLDR-0944
+09:45:20 step 4 EXIT 0 TLDR written, critique x2 shape/stamps/commit ok
+09:45:20 step 5 RUN python3 plans/context/jobcommit.py TLDR-0944 Context wakeup picked none REG35 in flight --files TLDR sessionlog asks.jsonl --author ravi
+09:45:21 step 5 EXIT see jobcommit_exit above
