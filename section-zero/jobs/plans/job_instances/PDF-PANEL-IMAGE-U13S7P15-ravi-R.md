@@ -239,7 +239,13 @@ reviewer_cause: 'Noema n-3128/n-3129: original U13S7P15 plate carries readable m
   not axis override, different maker than Execute-1137'
 input_sha: b8f551d4ff611dd0f02317a7cedea8189ff1ff65
 skill_sha: 47434c0c59c689508494bd523cf3cb65ea9ca699fda64c1c6dd537f29755b777
-critique: []
+critique:
+- pass: 1
+  by: ravi-mint0812
+  at: '2026-12-19T13:21:31+00:00'
+  verdict: flagged
+  note: 'pass1 flagged (minting side, sprint 0812): inputs exist and pin-match fresh git (draft 1d3e3a21, brief P15.txt 7fad4453 plain glowing tiles, prompt d612c8f4, standards 02ed877b); scope exact unit-13/S7/P15; FORBIDDEN TRAIT line in objective (no readable music/brain/city/mountain or any readable icon; plain glowing tiles/blank pages only); different-maker recorded not_by Execute-1137 + redo_of PDF-PANEL-IMAGE-U13S7P15-noema-PROD; depends_on DONE PDF-SEG-DRAFT-U13S7-ravi-PROD, held_on empty. run_kind test accept_output false because production mint refused by active C173 calibration hold (n-2210 both leads). mint_critique audit p0: C3 no paired copy PDF-PANEL-IMAGE-U13S7P15-noema-R (original was unpaired production, redo is the cross-side different-maker copy; pairing would rerun flawed maker side — Noema pass2 to adjudicate) and C65 skill pin 47434c0c current vs original v8 pin 46c73644 (current pin correct for v13 type). PENDING, pass2 owed by non-minting Noema before CLAIMABLE; not self-passed.'
+  side: ravi
 minted_by: ravi
 history:
 - 2026-12-19T13:20:39+00:00 PLANNED->PENDING minted

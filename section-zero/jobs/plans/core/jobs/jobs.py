@@ -2807,7 +2807,7 @@ def paired_maker_refusal(fm, by):
                 f"from a lane that ran neither copy (D64)")
     return None
 
-def _review_gate(fm, by, verdict):
+def _review_gate(fm, by, verdict, evidence=None):
     """MAIN-1950r (Hadi 2026-12-16 19:47: review is the side chat's responsibility).
     `review` is the instance's single closing stamp. Two rules:
     (1) a lane WORKER claim id (Context-1828, ravi-TestB-1919) never stamps a review:
@@ -2842,6 +2842,24 @@ def _review_gate(fm, by, verdict):
             raise SystemExit(f"review refused: test run {fm.get('instance_id')} has no side_review yes stamp — "
                              f"DONE needs both reviews; own side stamps first: python3 plans/core/jobs/side_review.py stamp "
                              f"{fm.get('instance_id')} --by <Lane>-agent --verdict yes --evidence ... (A-732)")
+    # A-1301 (r-2476/n-3125/n-3128/n-3129): cross-review yes on an image
+    # type must carry the forbidden-trait evidence line, same set and
+    # wording as the side-review gate (side_review.py n-3120): PDF-PANEL-
+    # IMAGE / PDF-SEG-IMAGE. Evidence REG15-R DONE cross evidence only
+    # "output sampled vs input", no trait line; U13S7P15 side trait line
+    # was present but wrong, so the cross stamp is the second trait look
+    # and cannot be evidence-free. Scoped to test instances (the cross-
+    # review closing stamp, incl. deadline fallback/check-review and
+    # premature-rejection adjudication, all through review()); verdict
+    # no stays open, production seal unchanged. evidence=None (legacy
+    # gate-only callers/plants) does not trigger: review() always passes it.
+    if (verdict == "yes" and evidence is not None
+            and str(fm.get("run_kind") or "test").strip().lower() not in ("production", "adopted")
+            and re.search(r"(PANEL|SEG)-IMAGE", str(fm.get("type_id") or ""))
+            and "forbidden" not in str(evidence).lower()):
+        raise SystemExit(f"review refused: cross-review yes on image type {fm.get('type_id')} "
+                         f"({fm.get('instance_id')}) evidence must name the brief forbidden traits checked "
+                         f"(forbidden: <trait> absent/present) (A-1301)")
     # A-747: DONE flip requires every binding target_file present locally;
     # evidence ASSEMBLE-U11-PUSH80 DONE with .files/submit.md absent, seal
     # unlandable. A-474/A-977 conditional targets bind only when their
@@ -3125,7 +3143,7 @@ def review(iid, by, verdict, evidence, hold=""):
             raise SystemExit(f"review {iid} refused: lifecycle DONE (only verdict no adjudication of a fallback stamp restamps a DONE)")
         if hold:
             raise SystemExit(f"review {iid} refused: adjudication mints no redo, --hold has nothing to hold")
-        _review_gate(fm, by, verdict)
+        _review_gate(fm, by, verdict, evidence)
         _rc = _live_review_claim(fm)
         if _rc and _rc.get("by") != by:
             raise SystemExit(f"review refused: {iid} review-claimed by {_rc.get('by')} until {_rc.get('expires')} "
@@ -3136,7 +3154,7 @@ def review(iid, by, verdict, evidence, hold=""):
             raise SystemExit(f"review {iid} refused: lifecycle REJECTED (only verdict yes adjudication of a premature queued-citation rejection restamps it)")
         if hold:
             raise SystemExit(f"review {iid} refused: adjudication mints no redo, --hold has nothing to hold")
-        _review_gate(fm, by, verdict)
+        _review_gate(fm, by, verdict, evidence)
         return _adjudicate_premature_rejection(iid, p, fm, body, by, evidence)
     if fm.get("lifecycle") not in ("SUBMITTED", "SEALED", "IN_REVIEW"):
         raise SystemExit(f"review {iid} refused: lifecycle {fm.get('lifecycle')} "
@@ -3144,7 +3162,7 @@ def review(iid, by, verdict, evidence, hold=""):
     if verdict == "no":
         _qr = _queued_citation_refusal(evidence)
         if _qr: raise SystemExit(_qr)
-    _review_gate(fm, by, verdict)
+    _review_gate(fm, by, verdict, evidence)
     _rc = _live_review_claim(fm)
     if _rc and _rc.get("by") != by:
         raise SystemExit(f"review refused: {iid} review-claimed by {_rc.get('by')} until {_rc.get('expires')} "
@@ -4698,6 +4716,18 @@ def selftest():
     assert not _rg(dict(_tn, target_files=["plans/job_instances/NOPE-A747/submit.md"]), "ravi-Context-agent", "yes"); ok += 1  # A-747 missing target refuses DONE
     assert _rg(dict(_tn, target_files=[__file__]), "ravi-Context-agent", "yes"); ok += 1  # A-747 present targets pass
     assert _rg(dict(_tn, target_files=["plans/job_instances/NOPE-A747/submit.md"]), "ravi-Context-agent", "no"); ok += 1  # A-747 rejection stays open
+    # A-1301 plants: cross-yes on image types needs the forbidden-trait line (REG15-R shape)
+    def _rge(fm, by, v, ev):
+        try: _review_gate(fm, by, v, ev); return True
+        except SystemExit: return False
+    _img = dict(_tn, type_id="PDF-SEG-IMAGE")
+    assert not _rge(_img, "ravi-Context-agent", "yes", "output sampled vs input"); ok += 1  # REG15-R evidence refused
+    assert not _rge(dict(_tn, type_id="PDF-PANEL-IMAGE"), "ravi-Context-agent", "yes", "checks rerun, composition kept"); ok += 1
+    assert _rge(_img, "ravi-Context-agent", "yes", "sampled 0/5 wrong; forbidden: readable-icon tiles absent, plain dials kept"); ok += 1  # trait line accepted
+    assert _rge(_tn, "ravi-Context-agent", "yes", "output sampled vs input"); ok += 1  # non-image yes unaffected
+    assert _rge(_img, "ravi-Context-agent", "no", "readable icons present on plate"); ok += 1  # rejection stays open
+    assert not _rge(dict(_img, reassigned_from="ravi-cross-review", reassigned_to="any-non-maker"), "ravi-Reviews-agent", "yes", "checks rerun ok"); ok += 1  # fallback cross-yes gated too
+    assert _rge(dict(_img, run_kind="production"), "Production-agent", "yes", "output sampled vs input"); ok += 1  # production seal out of A-1301 scope
     # A-474/A-977 conditional overlay targets: bind only when condition applies
     _spec, _rec, _mask = ("plans/job_instances/NOPE-A977/overlay-spec.json",
                           "plans/job_instances/NOPE-A977/overlay-record.json",

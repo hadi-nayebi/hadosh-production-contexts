@@ -1,0 +1,18 @@
+session_id: prod-worker-20261219-0819
+08:19:16 step 0 RUN mkdir -p plans/hq/lane_wakeup/Production && date && ls type/picker/asks
+08:19:16 step 0 EXIT 0 stamp 20261219-0819 files exist
+08:19:30 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+08:19:30 step 1 EXIT 0 v15 graduated_version 15 read
+08:19:40 step 2 RUN cd ../repo && git fetch -q --depth 1500 origin muse/sz-jobs
+08:19:44 step 2 EXIT 0 FETCH_HEAD a54669adc2d3 batch 08:18:28
+08:19:50 step 3 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+08:19:51 step 3 EXIT 0 seen ok; open 196 lines A-123..A-1287 all REPEATED; lens growth
+08:20:00 step 4 RUN read 20261219-0814.md + 0814-resp.md
+08:20:00 step 4 EXIT 0 previous wake REG29 SUBMITTED then resp accept; resp-debt 5 carried
+08:20:10 step 5 RUN lane_wake.py --lane Production --worker Production-0819 --side ravi --run-kind production --claim
+08:20:14 step 5 EXIT 4 NONE claimable; SKIPPED PDF-SEG-CONTEXT-U11S1-noema-REG30 side noema != ravi; ESCALATION resp-debt debt=5 oldest 20261218-0110
+08:20:30 step 6 RUN census plans/job_instances front matter (lifecycle/run_kind/side)
+08:20:31 step 6 EXIT 0 claimable 0; submitted 1 noema REG29; in_review 2 ravi; pending 1 ravi test; production open 37 all HELD C173 calibration
+08:20:50 step 7 RUN grep held_on *-PROD.md; grep PIPELINE.md growth lines
+08:20:51 step 7 EXIT 0 PROD holds are C173 calibration vs approved U1-U5; PIPELINE gen 2026-12-19T11:54:47Z PDF-APPLY 0/5 depth 0/2 ravi-builder+ravi-reviewer, graduated=11 gap review due
+08:21:24 step 8 DECIDE picked none is caught up (production calibration-held, no claimable, no review/xrev/pass2 owed to this lane); no new MINT ask; capacity to graduation per Hadi 19:00
