@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U13S5-noema-REG26
 type_version: 12
-lifecycle: CLAIMED
+lifecycle: KILLED
 held_on: ''
 objective: 'REGRESSION round REG26 (graduated PDF-SEG-CONTEXT re-tested at current type version v12; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-13 S5 (panels P11,P12; beats B104,B104.1, no consolidations) from DONE PDF-SEGMENT-U13-ravi-PROD; no SEG-CONTEXT test or regression round has ever run on unit-13 S5 (earlier unit-13: S1 REG10, S8
@@ -148,6 +148,7 @@ critique:
 minted_by: ravi
 history:
 - 2026-12-19T11:23:02+00:00 PLANNED->PENDING minted
+- 2026-12-19T11:50:51+00:00 CLAIMED->KILLED past kill_at 2026-12-19T11:42:05+00:00, claimed 11:22:05 before mint stamp and before pass2, no output landed; partial never merged (r-2465 action 2, owner kill)
 maker_run: ''
 kill_at: '2026-12-19T11:42:05+00:00'
 ---
