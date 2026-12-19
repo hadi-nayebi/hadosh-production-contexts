@@ -1,0 +1,12 @@
+session_id: testb-worker-20261219-1633-a1
+16:34:41 step 1 RUN git fetch muse/sz-jobs; read OPS-LANE-WAKEUP v15; asks seen/open/lens; read prev 1631 pair
+16:34:42 step 1 EXIT 0 fresh head e14dfe275cc; prev picked-none resp exists; 316 open asks; lens allocation
+16:34:42 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1633 --side ravi --claim
+16:34:20 step 2 EXIT 4 NONE claimable, 7 SKIPPED (4 noema SUBMITTED awaiting own-side, 3 ravi IN_REVIEW awaiting noema cross-review); resp-debt 11 oldest 20261218-1603; RD-TestB-21345970 queued exit 0
+16:35:23 step 3 RUN lifecycle census plans/job_instances/*.md
+16:35:23 step 3 EXIT 0 CLAIMABLE 0 PENDING 0 SUBMITTED 4 IN_REVIEW 3; fresh head e14dfe275cc
+DECIDE picked none repeats A-37 MINT, no new ask (never reword repeated); lens allocation checked
+16:36:00 step 4 RUN write TLDR 20261219-1633.md and shape-check bound lines
+16:36:10 step 4 EXIT 0 TLDR written, bound lines single
+16:36:20 step 5 RUN python3 plans/context/jobcommit.py TLDR-B1633 "TestB 1633 picked none" --files plans/hq/lane_wakeup/TestB/20261219-1633.md plans/hq/lane_wakeup/TestB/20261219-1633.session.log --author ravi
+16:35:52 step 5 EXIT 0 QUEUED TLDR-B1633 depth 11

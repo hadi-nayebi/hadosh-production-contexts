@@ -9469,3 +9469,12 @@
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T21:34:09Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-19T21:34:11Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T21:35:58Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-19T21:36:00Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T21:36:23Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-19T21:36:42Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T21:37:15Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-19T21:37:16Z"}
+{"ev": "seen", "job": "sz-spec-gap-audit", "ts": "2026-12-19T21:38:16Z"}
+{"ev": "lens", "job": "sz-spec-gap-audit", "resp": "truth", "ts": "2026-12-19T21:38:17Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T21:38:24Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-19T21:38:25Z"}

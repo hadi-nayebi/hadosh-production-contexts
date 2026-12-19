@@ -1,0 +1,18 @@
+session_id: prod-20261219-1631-2ea93e20
+16:31:29 DECIDE stamp 20261219-1631; previous wake 1627 resp present; worker PART A only, no voice note, no review of own output
+16:31:52 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+16:31:57 step 1 EXIT 0 70dd932fa77 batch 16:30:51: 6 jobs (+524 -1 lines, 13 files) 
+16:31:57 step 2 RUN python3 /home/hatch/workspace/section-zero/polish/plans/hq/asks.py seen --job sz-prod-lane-tldr
+16:31:57 step 2 EXIT 0 seen 
+16:31:57 step 3 RUN python3 /home/hatch/workspace/section-zero/polish/plans/hq/asks.py open --job sz-prod-lane-tldr
+16:31:57 step 3 EXIT 0 🔴 REPEATED A-123 WORKER · apply Hadi 23:28 PDF focus to testing slots: ASSET-ADOPT waits, only PDF-chain types in testing; regenerate PIPELINE so slots show it · evidence: Production 2329 lane_wa
+16:31:57 step 4 RUN python3 /home/hatch/workspace/section-zero/polish/plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+16:31:57 step 4 EXIT 0 communication 
+16:32:15 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1631 --side ravi --run-kind production --claim
+16:32:49 step 5 EXIT 3 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Production debt=6 oldest 20261218-0110: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the missing resps NONE claimable. 
+16:33:04 step 6 RUN python3 census plans/job_instances lifecycle/run_kind/claimed_by
+16:33:09 step 6 EXIT 0 production {'CANCELLED': 5, 'HELD': 37, 'INVALIDATED': 11, 'DONE': 267, 'REJECTED': 5} all {('', ''): 29, ('', 'DONE'): 65, ('', 'INVALIDATED'): 15, ('adopted', 'DONE'): 5, ('production', 'CANCELLED'): 5, ('production', 'DONE'): 267, ('production', 'HELD'): 37, ('production', 'INVALIDATED'): 11, ('p
+16:33:53 step 7 RUN python3 plans/hq/asks.py add --job sz-prod-lane-tldr --kind NOEMA --resp production --concept C407 --what stamp side reviews REG47/REG20/REG21/REG22 noema SUBMITTED --evidence Production1631 census
+16:33:56 step 7 EXIT 0 A-1479 
+16:34:41 step 8 RUN python3 plans/context/jobcommit.py TLDR-P1631 wakeup-1631 --files plans/hq/lane_wakeup/Production/20261219-1631.md plans/hq/lane_wakeup/Production/20261219-1631.session.log plans/hq/asks.jsonl --author ravi
+16:34:45 step 8 EXIT 0 2026-12-19 16:34:45 QUEUED TLDR-P1631 catalog/done (rowless): wakeup-1631 (3 files, depth 4) 
