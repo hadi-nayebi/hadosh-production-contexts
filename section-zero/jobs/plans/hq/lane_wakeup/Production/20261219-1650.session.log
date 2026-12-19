@@ -1,0 +1,29 @@
+session_id: prod-20261219-1650-worker-a1
+16:50:33 step 1 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+16:50:34 step 1 EXIT 0 seen 
+16:50:34 step 2 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+16:50:35 step 2 EXIT 0 🔴 REPEATED A-123 WORKER · apply Hadi 23:28 PDF focus to testing slots: ASSET-ADOPT waits, only PDF-chain types in testing; regenerate PIPELINE so slots show it · evidence: Production 2329 lane_wa
+16:50:35 step 3 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+16:50:35 step 3 EXIT 0 growth 
+16:50:35 step 4 RUN ls -t plans/hq/lane_wakeup/Production/ | head -20
+16:50:36 step 4 EXIT 0 20261219-1650.session.log 20261219-1644-resp.session.log 20261219-1644-resp.md 20261219-1644.session.log 20261219-1644.md 20261219-1640-resp.session.log 20261219-1640-resp.md 20261219-1640.session.log
+16:51:06 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1650 --side ravi --run-kind production --claim
+16:51:28 step 5 EXIT 3 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Production debt=6 oldest 20261218-0110: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the missing resps NONE claimable. 
+16:51:28 step 6 RUN python3 - <<'PY'
+import glob,re,collections
+c=collections.Counter(); sub=[]; pend=[]
+for f in glob.glob('plans/job_instances/*.md'):
+ t=open(f,errors='ignore').read(); fm=t.split('---')[1] if t.startswith('---') else ''
+ g=lambda k:(re.search(rf'^{k}: (.+)$',fm,re.M) or [None,''])[1].strip().strip('"')
+ if g('run_kind')=='production': c[g('lifecycle')]+=1
+ if g('lifecycle') in ('SUBMITTED','IN_REVIEW','CLAIMABLE','PENDING','CLAIMED'): sub.append((g('lifecycle'),f.split('/')[-1],g('run_kind'),g('claimed_by')))
+print('production',dict(c),'total',sum(c.values()))
+for x in sorted(sub): print(x)
+PY
+16:51:31 step 6 EXIT 0 production {'DONE': 267, 'REJECTED': 5, 'INVALIDATED': 11, 'HELD': 37, 'CANCELLED': 5} total 325 ('PENDING', 'PDF-SEG-DRAFT-U7S5-noema-REG48.md', 'test', "''") ('PENDING', 'PDF-SEG-DRAFT-U7S5-ravi-REG48.md', 'test', "''") 
+16:51:46 step 7 RUN grep -H -E '^(lifecycle|claimed_by|critique|minted_by):' plans/job_instances/PDF-SEG-DRAFT-U7S5-ravi-REG48.md plans/job_instances/PDF-SEG-DRAFT-U7S5-noema-REG48.md plans/job_instances/PDF-SEG-CONTEXT-U8S4-noema-REG47.md plans/job_instances/PDF-SEG-DRAFT-U6S4-noema-REG20.md plans/job_instances/PDF-SEG-DRAFT-U7S2-noema-REG21.md plans/job_instances/PDF-SEG-DRAFT-U7S3-noema-REG22.md; grep -i -A3 critique plans/job_instances/PDF-SEG-DRAFT-U7S5-ravi-REG48.md | head -40
+16:51:47 step 7 EXIT 0 plans/job_instances/PDF-SEG-DRAFT-U7S5-ravi-REG48.md:lifecycle: PENDING plans/job_instances/PDF-SEG-DRAFT-U7S5-ravi-REG48.md:claimed_by: '' plans/job_instances/PDF-SEG-DRAFT-U7S5-ravi-REG48.md:critique: plans/job_instances/PDF-SEG-DRAFT-U7S5-ravi-REG48.md:minted_by: ravi plans/job_instances/PDF-SEG-
+16:51:47 step 8 RUN ls plans/job_types/*/*.md plans/job_types/*.md 2>/dev/null | wc -l; grep -rl '^graduated_version: [0-9]' plans/job_types --include='*.md' | wc -l; grep -rh '^graduated_version:' plans/job_types --include='*.md' | sort | uniq -c | head
+16:51:50 step 8 EXIT 0 1290 11       1 graduated_version: 10       1 graduated_version: 11       2 graduated_version: 12       1 graduated_version: 13       1 graduated_version: 15       2 graduated_version: 16       1 graduated_version: 17       1 graduated_version: 18       1 graduated_version: 20 
+16:51:50 DECIDE picked none caught up; REG48 pass2 is only owed stream, route as existing A-1484 remainder, no duplicate ask
+16:52:11 step 9 RUN python3 plans/context/jobcommit.py TLDR-P1650 "Production 1650 picked none caught up" --files plans/hq/lane_wakeup/Production/20261219-1650.md plans/hq/lane_wakeup/Production/20261219-1650.session.log --author ravi
