@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U6S3-ravi-REG39
 type_version: 12
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'REGRESSION round REG39 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-06
   S3 (panel P6; beat B061) from DONE PDF-SEGMENT-U6-ravi-PROD; earlier unit-06 SEG-CONTEXT pairs never covered S3 (only ravi PROD copy), and S3 is the earliest story-order segment with no context pair after
@@ -145,8 +145,15 @@ critique:
   verdict: clean
   note: 'pass1 checked twice before record (create-criticize-update x2): (1) inputs exist, unit-06 S3 panel P6 beat B061 index3 of 4 prev S2 per DONE PDF-SEGMENT-U6-ravi-PROD segments.json, prev PDF-SEG-CONTEXT-U6S2-ravi-PROD and REG38 pair DONE, priority5 held_on empty, no prior U6S3 context pair in local tree or FETCH_HEAD (only ravi PROD copy), earliest story-order unpaired segment after REG38; (2) recheck: pair diff side tokens+mint second+step_stamps_missing template stamp only, input_sha b89c7bfb skill_sha 80910dfc identical, type_version12 both, 3 source pins match FETCH_HEAD blobs (segments 3a7e1415, transcript 63f7522f, standards 02ed877b), standards_ids WHOLE transcript+visual groups T1-T4 V1-V45 per A-1316, deliverable check binds --unit unit-06 --segment S3 --segment-index 3 --prev-segment S2, target outputs absent, mint_critique audit p0 clean both exit0 twice; pass2 owed noema (minted_by ravi both), leave PENDING'
   side: ravi
+- pass: 2
+  by: noema-antistall1108
+  at: '2026-12-19T16:14:11+00:00'
+  verdict: clean
+  note: 'pass2 non-minting-side recheck at head 8b8d7350: pair diff side tokens+mint second+step_stamps_missing template stamp only, input_sha b89c7bfb skill_sha 80910dfc identical, segments blob 3a7e1415 S3=P6 beat B061 index3of4 prev S2, transcript blob 63f7522f standards blob 02ed877b pins match, dep PDF-SEGMENT-U6-ravi-PROD DONE, standards_ids whole T1-T4 V1-V45, deliverable check binds unit-06 S3 index3 prev S2, target context_pack absent both sides, held_on empty; CLAIMABLE'
+  side: noema
 history:
 - 2026-12-19T16:10:17+00:00 PLANNED->PENDING minted
+- 2026-12-19T16:14:11+00:00 PENDING->CLAIMABLE inputs ready
 maker_run: ''
 ---
 # PDF-SEG-CONTEXT — Segment context pack
