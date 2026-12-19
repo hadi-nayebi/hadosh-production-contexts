@@ -9502,3 +9502,12 @@
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-19T21:47:40Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-19T21:47:52Z"}
 {"ev": "add", "id": "A-1484", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "production", "what": "stamp Ravi non-maker fallback reviews on the 4 SUBMITTED noema copies (REG47/REG20/REG21/REG22) and critique pass2 on REG48 pair; update machinery that still gates stamps/pass2 on Noema side, nothing waits on Noema", "evidence": "Production 1644 lane_wake exit5 critique duplicate pass1 ravi-mint1644; census production DONE267 HELD37 CLAIMABLE0, test SUBMITTED4 noema, ravi twins DONE, REG48 pair PENDING pass1 clean pass2 owed; Hadi 2026-12-19 16:42 Noema stopped, Ravi runs everything incl reviews; A-1479 Noema routing obsolete", "concept": "C407", "ts": "2026-12-19T21:48:30Z"}
+{"ev": "add", "id": "A-1485", "job": "sz-gaps-lane", "kind": "WORKER", "resp": "truth", "what": "verify GAPS-1636 jobs.py allocation-contract gate landed in fresh git and fires on a real instance; close LIFECYCLE_GAPS row74 only then", "evidence": "LIFECYCLE_GAPS row74; planted 16/16 landed pre-fix, 16 refuse + 2 land post-fix; jobs selftest 1203/1203; GAPS-1536 row landed fresh git 4925b26897d but jobs.py gate absent there", "concept": "C122", "ts": "2026-12-19T21:49:28Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T21:49:38Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-19T21:49:39Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T21:49:41Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-19T21:49:42Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-19T21:50:33Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T21:50:34Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-19T21:50:35Z"}
+{"ev": "add", "id": "A-1486", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint/approve Context/ravi claimable work ahead (REG48 pair still PENDING unapproved; SUBMITTED/IN_REVIEW now 0); lane_wake exit 3 nothing claimable", "evidence": "Context 1649 lane_wake exit3 NONE claimable, DONE 885 SUBMITTED 0 IN_REVIEW 0 PENDING 2 HELD 40, fresh d5c493d5da", "concept": "C425", "ts": "2026-12-19T21:51:03Z"}

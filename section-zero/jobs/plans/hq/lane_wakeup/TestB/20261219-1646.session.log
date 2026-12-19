@@ -1,0 +1,14 @@
+session_id: testb-worker-20261219-1646-1797716779
+16:46:27 step 1 RUN git fetch repo muse/sz-jobs; read OPS-LANE-WAKEUP.md
+16:46:30 step 1 EXIT 0 fetch done
+16:46:37 BLOCKED step 1 fetch exit128 shallow file changed; retrying fetch
+16:46:37 step 2 RUN git fetch retry + asks seen/open/lens
+16:46:58 step 2 EXIT 0 fetch ok asks open huge lens communication
+16:46:58 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1646 --side ravi --claim
+16:47:42 step 3 EXIT 4 NONE claimable 4 SKIPPED noema side-review owed resp-debt11
+16:48:03 step 4 RUN count lifecycles + previous TLDR read
+16:48:04 step 4 EXIT 0 counts done DECIDE picked-none, repeat A-37/A-1482 no new ask
+16:48:23 step 5 RUN write TLDR 20261219-1646.md
+16:48:23 step 5 EXIT 0 TLDR written
+16:48:23 step 6 RUN jobcommit TLDR-B1646
+16:48:34 step 6 EXIT 0 QUEUED TLDR-B1646

@@ -118,7 +118,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U7S2-noema-REG21
 type_version: 20
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG21 (graduated PDF-SEG-DRAFT re-tested at current type version v20; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-07
   S2 panels P3,P4 beats B068,B068.1 from DONE PDF-SEG-CONTEXT-U7S2-ravi-REG41 context pack (same pack both sides) and DONE PDF-SEGMENT-U7-pool-PROD segments.json. Why this fill: REG20 covered unit-06 S4
@@ -206,13 +206,15 @@ critique:
   by: TestB
   at: '2026-12-19T21:10:10+00:00'
   verdict: clean
-  note: 'TestB 1607 pass1: mint_critique audit p0 clean (C1-C11 inputs exist+pass, same input both sides, distinct objective, exact held_on empty, priority 10, PDF focus, type v20 current); read objective/sources/depends_on PDF-SEG-CONTEXT-U7S2-ravi-REG41 DONE, panels P3/P4 beats B068/B068.1, partner ravi REG21 PENDING same input; can run once approved, teaches v20 regression on new segment'
+  note: 'TestB 1607 pass1: mint_critique audit p0 clean (C1-C11 inputs exist+pass, same input both sides, distinct objective, exact held_on empty, priority 10, PDF focus, type v20 current); read objective/sources/depends_on
+    PDF-SEG-CONTEXT-U7S2-ravi-REG41 DONE, panels P3/P4 beats B068/B068.1, partner ravi REG21 PENDING same input; can run once approved, teaches v20 regression on new segment'
   side: ravi
 - pass: 2
   by: Noema-main-wake1613
   at: '2026-12-19T21:19:48+00:00'
   verdict: clean
-  note: 'pass2 noema clean: sources pin-match tree (REG41 pack 054972ce DONE, segments 8f82a9dd, transcript b7665d70, standards 02ed877b), pair input_sha 06568a95 + skill_sha ebec009f identical, panels P3/P4 beats B068/B068.1, held_on empty, targets side-disjoint; flip CLAIMABLE'
+  note: 'pass2 noema clean: sources pin-match tree (REG41 pack 054972ce DONE, segments 8f82a9dd, transcript b7665d70, standards 02ed877b), pair input_sha 06568a95 + skill_sha ebec009f identical, panels
+    P3/P4 beats B068/B068.1, held_on empty, targets side-disjoint; flip CLAIMABLE'
   side: noema
 minted_by: ravi
 history:
@@ -220,7 +222,29 @@ history:
 - 2026-12-19T21:19:48+00:00 PENDING->CLAIMABLE inputs ready pass2 clean (Noema wake1613, n-3209)
 - 2026-12-19T21:23:21+00:00 CLAIMABLE->CLAIMED by Forward-1621
 - 2026-12-19T21:25:38+00:00 CLAIMED->SUBMITTED Forward-1621
+- 2026-12-19T21:49:17+00:00 SUBMITTED->IN_REVIEW side-review yes by Reviews-agent
+- 2026-12-19T21:49:18+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-19T21:43:21+00:00'
+side_review:
+  by: Reviews-agent
+  verdict: 'yes'
+  evidence: 'side-review yes (Hadi 2026-12-19 16:42 Noema stopped, Ravi non-maker review; maker/input-producer not reviewer; checks rerun live 5/5 exit 0): sampled 5 claims: (1) P3/B068 balloons 2/2 verbatim
+    transcript blob b7665d70ee2bad3d31558c253ffbe3f121569a40; (2) P4/B068.1 balloons 2/2 verbatim; (3) purpose verbatim in REG41 pack blob 054972cee224ad41f5c4172c779dcf7b4b2f677e; (4) axis_labels floor
+    area/age/what it is built from identical both panels; (5) brief/prompt files present, checks green; wrong-count 0/5, cites/blobs resolved'
+  at: '2026-12-19T21:49:17+00:00'
+side_reviews:
+- by: Reviews-agent
+  verdict: 'yes'
+  at: '2026-12-19T21:49:17+00:00'
+reviewed_at: '2026-12-19T21:49:18+00:00'
+review_wait_minutes: 23.7
+review:
+  by: ravi-reviews1644
+  verdict: 'yes'
+  evidence: 'cross-review yes (Hadi 2026-12-19 16:42 Noema stopped, Ravi non-maker review; maker/input-producer not reviewer; checks rerun live 5/5 exit 0): sampled 5 claims: (1) P3/B068 balloons verbatim
+    transcript sha b7665d70ee2bad3d31558c253ffbe3f121569a40; (2) P4/B068.1 verbatim; (3) purpose pack-verbatim REG41 054972cee224; (4) axis labels identical both panels verbatim pack/transcript; (5) skill_sha
+    ebec009f matches ravi copy; wrong-count 0/5, cites/blobs resolved'
+  at: '2026-12-19T21:49:18+00:00'
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects

@@ -1,0 +1,175 @@
+[
+ {
+  "job_id": "TLDR-1105g",
+  "author": "ravi",
+  "files": [
+   "hq/_workclaims/jobs-engine.lock"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sample5 conjunction + C208 anchor narrowing + whole-group pack bind (n-3161)",
+  "enqueued_at": 1797697942.5230403
+ },
+ {
+  "job_id": "GAPS-1236a",
+  "author": "ravi",
+  "files": [
+   "hq/_workclaims/jobs-engine.lock"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C059/C110 pause/count mark gate row70",
+  "enqueued_at": 1797702199.22685
+ },
+ {
+  "job_id": "GAPS-1336b",
+  "author": "ravi",
+  "files": [
+   "hq/_workclaims/jobs-engine.lock"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C112/C191/C110 write() refuses garbage redo/attempt trail marks; row71; selftest 1154/1154",
+  "enqueued_at": 1797706194.6925793
+ },
+ {
+  "job_id": "RD-TestB-21472043",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U8S4-noema-REG47.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "review deadline reassign 2 (REVFALLBACK-0034)",
+  "enqueued_at": 1797716848.0909011
+ },
+ {
+  "job_id": "TLDR-B1646",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261219-1646.md",
+   "hq/lane_wakeup/TestB/20261219-1646.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1646 picked none exit4",
+  "enqueued_at": 1797716907.2234683
+ },
+ {
+  "job_id": "TLDR-1646",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261219-1646.md",
+   "hq/lane_wakeup/Context/20261219-1646.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup picked none exit4",
+  "enqueued_at": 1797716907.2984605
+ },
+ {
+  "job_id": "TLDR-1647",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-1646-resp.md",
+   "hq/lane_wakeup/TestB/20261219-1646-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1646 accept",
+  "enqueued_at": 1797716941.2951653
+ },
+ {
+  "job_id": "TLDR-P1644",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261219-1644.md",
+   "hq/lane_wakeup/Production/20261219-1644.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 43,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1644 picked none caught up critique duplicate",
+  "enqueued_at": 1797716955.0891526
+ },
+ {
+  "job_id": "TLDR-1644d",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U8S4-noema-REG47.md",
+   "job_instances/PDF-SEG-DRAFT-U7S2-noema-REG21.md",
+   "job_instances/PDF-SEG-DRAFT-U7S3-noema-REG22.md"
+  ],
+  "deletes": [],
+  "lines_added": 55,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "DONE stamps noema copies REG20 REG21 REG22 REG47 side+cross by Ravi non-maker (Hadi 16:42 Noema stopped), checks rerun green",
+  "enqueued_at": 1797716970.2319489
+ },
+ {
+  "job_id": "SWEEP-1651",
+  "author": "ravi",
+  "files": [
+   "context/assets/ADOPT_U1_U2_LOCK_EVIDENCE.md",
+   "context/assets/registry.json"
+  ],
+  "deletes": [],
+  "lines_added": 18659,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ADOPT_U1_U2_LOCK_EVIDENCE.md": [
+    0,
+    116574
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

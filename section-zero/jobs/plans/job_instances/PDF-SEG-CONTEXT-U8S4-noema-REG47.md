@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U8S4-noema-REG47
 type_version: 12
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG47 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-08
   S4 (panels P11,P12,P13,P14,P15; beats B082.4, B082.5, B082.6, B082.7, B082.8) from DONE PDF-SEGMENT-U8-ravi-REG13; REG46 covered unit-08 S3 (DONE both sides), so unit-08 S4 is the next unpaired segment
@@ -158,9 +158,31 @@ history:
 - 2026-12-19T20:47:24+00:00 CLAIMABLE->CLAIMED by Execute-1543
 - 2026-12-19T20:50:51+00:00 CLAIMED->RUNNING
 - 2026-12-19T20:50:51+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U8S4-noema-REG47/context_pack.md
+- 2026-12-19T21:49:19+00:00 SUBMITTED->IN_REVIEW side-review yes by Reviews-agent
+- 2026-12-19T21:49:20+00:00 IN_REVIEW->DONE
 maker_run: Execute-1543
 kill_at: '2026-12-19T21:07:24+00:00'
 seal_output: plans/job_instances/PDF-SEG-CONTEXT-U8S4-noema-REG47/context_pack.md
+side_review:
+  by: Reviews-agent
+  verdict: 'yes'
+  evidence: 'side-review yes (Hadi 2026-12-19 16:42 Noema stopped, Ravi non-maker review; maker/input-producer not reviewer; checks rerun live 2/2 exit 0): sampled 5 claims: (1) header unit-08 S4 segment_index
+    4; (2) panels P11-P15 beats B082.4-B082.8 no consolidations, segments source sha d8e9b4bc95246b1ab7dfd4037fb8535edf23dec6; (3) P11/P14 silent; (4) P12/P13/P15 balloon words verbatim vs transcript sha
+    f120a07aba8fe00715412cc6377198afaec66cff; (5) exactly one Purpose, carry_in unit-08/S3, cites @9b9577ec5259c22c8d9a492eb3489c41eedfb597; wrong-count 0/5, cites/blobs resolved'
+  at: '2026-12-19T21:49:19+00:00'
+side_reviews:
+- by: Reviews-agent
+  verdict: 'yes'
+  at: '2026-12-19T21:49:19+00:00'
+reviewed_at: '2026-12-19T21:49:20+00:00'
+review_wait_minutes: 58.5
+review:
+  by: ravi-reviews1644
+  verdict: 'yes'
+  evidence: 'cross-review yes (Hadi 2026-12-19 16:42 Noema stopped, Ravi non-maker review; maker/input-producer not reviewer; checks rerun live 2/2 exit 0): sampled 5 claims: (1) S4 index 4/4; (2) P11-P15
+    B082.4-B082.8 no consolidations; (3) P11/P14 silent; (4) P12/P13/P15 balloon words byte-identical to ravi copy, transcript sha f120a07aba8fe00715412cc6377198afaec66cff; (5) carry_in S3, one Purpose,
+    cites @9b9577ec5259; wrong-count 0/5, cites/blobs resolved'
+  at: '2026-12-19T21:49:20+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

@@ -1,0 +1,23 @@
+session_id: prod-20261219-1644-e30b3c46
+16:44:31 step 1 RUN read OPS-LANE-WAKEUP v15 + plans/AGENTS.md + plans/job_types/AGENTS.md; previous wake 1640 + resp
+16:44:31 step 1 EXIT 0 read; prev picked none caught up DONE267 HELD37 CLAIMABLE0, resp blocked on Noema stamps (superseded 16:42 Noema stopped, Ravi reviews everything)
+16:44:31 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=11 FETCH_HEAD
+16:44:43 step 2 EXIT 0 FETCH_HEAD 5c0b6a17e3e
+16:44:43 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1644 --side ravi --run-kind production --claim
+16:45:34 step 3 EXIT 5 no production claimable; CRITIQUE pass1 offered PDF-SEG-DRAFT-U7S5-noema-REG48, 2 rounds owe critique; resp-debt 6 oldest 20261218-0110
+16:45:34 DECIDE multitasking stream2: do offered critique pass instead of idle picked-none; Noema stopped 16:42 so noema-minted round is critiqued by Ravi non-maker
+16:45:34 step 4 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-SEG-DRAFT-U7S5-noema-REG48
+16:46:23 step 4 EXIT 0 audit PENDING p1 clean
+16:46:23 step 5 RUN verify REG48 twin source shas identical, producer REG44 lifecycle, PDF-SEG-DRAFT current version, source files exist
+16:46:37 step 5 EXIT 0 all 4 source blob shas match, producer REG44 DONE, type PDF-SEG-DRAFT v20 current (graduated 18), twins identical sources
+16:46:37 step 6 RUN python3 plans/core/jobs/jobs.py critique PDF-SEG-DRAFT-U7S5-noema-REG48 --pass 1 --by Production --side ravi --verdict clean --note ...
+16:47:38 step 6 EXIT 1 pass1 already recorded by ravi-mint1644 16:45 clean, pass2 owed non-minting side; duplicate picker offer, not re-recorded
+16:47:38 step 7 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py open --job sz-prod-lane-tldr; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+16:47:53 step 7 EXIT 0 asks seen/open 217 open all repeated, lens production
+16:47:53 step 8 RUN census plans/job_instances front matter run_kind/lifecycle/side
+16:48:30 step 8 EXIT 0 production 325 DONE267 HELD37 CLAIMABLE0 SUBMITTED0; test SUBMITTED4 noema REG47/REG20/REG21/REG22, ravi twins DONE, REG48 pair PENDING pass2 owed
+16:48:30 step 9 RUN python3 plans/hq/asks.py add --job sz-prod-lane-tldr --kind WORKER --resp production --concept C407 --what Ravi-fallback-review-stamps --evidence Production-1644
+16:49:00 step 9 EXIT 0 ask A-1484 added
+16:49:00 step 10 RUN write plans/hq/lane_wakeup/Production/20261219-1644.md
+16:49:00 step 10 EXIT 0 TLDR written, critique pass1 shapes/stamps/commit/session, pass2 census+streams vs raw instances and 16:42 ruling
+16:49:11 step 11 RUN python3 plans/context/jobcommit.py TLDR-P1644 "Production 1644 picked none caught up critique duplicate" --files plans/hq/lane_wakeup/Production/20261219-1644.md plans/hq/lane_wakeup/Production/20261219-1644.session.log plans/hq/asks.jsonl --author ravi

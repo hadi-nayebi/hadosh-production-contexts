@@ -118,7 +118,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U7S3-noema-REG22
 type_version: 20
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG22 (graduated PDF-SEG-DRAFT re-tested at current type version v20; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-07
   S3 panels P5,P6 beats B071,B076 from DONE PDF-SEG-CONTEXT-U7S3-ravi-REG42 context pack (same pack both sides) and DONE PDF-SEGMENT-U7-pool-PROD segments.json. Why this fill: REG20 covered unit-06 S4 draft;
@@ -205,13 +205,16 @@ critique:
   by: ravi-mint1554
   at: '2026-12-19T21:12:48+00:00'
   verdict: clean
-  note: 'pass1 checked twice (create-criticize-update x2): (1) unit-07 S3 panels P5,P6 beats B071,B076 from DONE PDF-SEG-CONTEXT-U7S3-ravi-REG42 pack 39dd4c39 + pool-PROD segments 8f82a9dd, transcript b7665d70, standards 02ed877b pins exact; first U7S3 draft pair at v20, distinct from REG21 U7S2, objective matches locked pull-back/material-steps; priority11 held_on empty. (2) recheck: pair input_sha f8795dba and skill_sha ebec009f identical both copies, audit p0 clean, targets side-disjoint briefs P5/P6, accept_output false; pass2 owed noema (non-minting side), leave PENDING'
+  note: 'pass1 checked twice (create-criticize-update x2): (1) unit-07 S3 panels P5,P6 beats B071,B076 from DONE PDF-SEG-CONTEXT-U7S3-ravi-REG42 pack 39dd4c39 + pool-PROD segments 8f82a9dd, transcript b7665d70,
+    standards 02ed877b pins exact; first U7S3 draft pair at v20, distinct from REG21 U7S2, objective matches locked pull-back/material-steps; priority11 held_on empty. (2) recheck: pair input_sha f8795dba
+    and skill_sha ebec009f identical both copies, audit p0 clean, targets side-disjoint briefs P5/P6, accept_output false; pass2 owed noema (non-minting side), leave PENDING'
   side: ravi
 - pass: 2
   by: Noema-main-wake1613
   at: '2026-12-19T21:19:48+00:00'
   verdict: clean
-  note: 'pass2 noema clean: sources pin-match tree (REG42 pack 39dd4c39 DONE, segments 8f82a9dd, transcript b7665d70, standards 02ed877b), pair input_sha f8795dba + skill_sha ebec009f identical, panels P5/P6 beats B071/B076, held_on empty, targets side-disjoint; flip CLAIMABLE'
+  note: 'pass2 noema clean: sources pin-match tree (REG42 pack 39dd4c39 DONE, segments 8f82a9dd, transcript b7665d70, standards 02ed877b), pair input_sha f8795dba + skill_sha ebec009f identical, panels
+    P5/P6 beats B071/B076, held_on empty, targets side-disjoint; flip CLAIMABLE'
   side: noema
 minted_by: ravi
 seal_output: plans/job_instances/PDF-SEG-DRAFT-U7S3-noema-REG22/draft.json
@@ -221,6 +224,28 @@ history:
 - 2026-12-19T21:19:48+00:00 PENDING->CLAIMABLE inputs ready pass2 clean (Noema wake1613, n-3209)
 - 2026-12-19T21:23:38+00:00 CLAIMABLE->CLAIMED by Execute-1622
 - 2026-12-19T21:25:34+00:00 CLAIMED->SUBMITTED by Execute-1622 checks 5/5 exit 0
+- 2026-12-19T21:49:18+00:00 SUBMITTED->IN_REVIEW side-review yes by Reviews-agent
+- 2026-12-19T21:49:19+00:00 IN_REVIEW->DONE
+side_review:
+  by: Reviews-agent
+  verdict: 'yes'
+  evidence: 'side-review yes (Hadi 2026-12-19 16:42 Noema stopped, Ravi non-maker review; maker/input-producer not reviewer; checks rerun live 5/5 exit 0): sampled 5 claims: (1) P5/B071 balloon 1 verbatim
+    transcript blob b7665d70ee2bad3d31558c253ffbe3f121569a40; (2) P6/B076 balloon 1 verbatim; (3) purpose verbatim in REG42 pack blob 39dd4c3968f81a940e4106fc96c2620fa52320d8; (4) axis_labels P5 [] P6 wood/brick/stone
+    in pack/transcript; (5) brief/prompt files present, checks green; wrong-count 0/5, cites/blobs resolved'
+  at: '2026-12-19T21:49:18+00:00'
+side_reviews:
+- by: Reviews-agent
+  verdict: 'yes'
+  at: '2026-12-19T21:49:18+00:00'
+reviewed_at: '2026-12-19T21:49:19+00:00'
+review_wait_minutes: 22.9
+review:
+  by: ravi-reviews1644
+  verdict: 'yes'
+  evidence: 'cross-review yes (Hadi 2026-12-19 16:42 Noema stopped, Ravi non-maker review; maker/input-producer not reviewer; checks rerun live 5/5 exit 0): sampled 5 claims: (1) P5/B071 balloon verbatim
+    transcript sha b7665d70ee2bad3d31558c253ffbe3f121569a40; (2) P6/B076 balloon verbatim; (3) purpose pack-verbatim REG42 39dd4c3968f8; (4) axis P6 wood/brick/stone vs ravi copy [] divergence noted, labels
+    sourced; (5) skill_sha ebec009f matches ravi copy; wrong-count 0/5, cites/blobs resolved'
+  at: '2026-12-19T21:49:19+00:00'
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
