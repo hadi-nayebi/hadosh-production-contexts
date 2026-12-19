@@ -1,0 +1,12 @@
+session_id: Execute-1701-worker
+RUN read skill + Execute 1655 wake exit 0
+RUN fetch.py delta 26b8364e4c5b..1e1851ebe5a0 quota 4800 REG48-noema CLAIMABLE exit 0
+DECIDE claim REG48-noema now, breaker condition cleared by real claimable input
+RUN claim direct gh_batch 5c914a1009fa exit 0
+RUN fetch2 inputs pins blob-exact exit 0
+RUN build draft P10-P13 briefs prompts exit 0
+RUN deliverable checks 4/5, check2 exit 1 purpose banned word
+DECIDE fix purpose wording once, rerun checks 5/5 exit 0
+RUN seal gh_batch refused missing seal_output exit 3, added mark, seal 54a95f89bc16 exit 0
+RUN readback 11/11 byte-identical exit 0
+SKIP census/resp audit: claim-first pickup rule

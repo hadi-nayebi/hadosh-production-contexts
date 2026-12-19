@@ -1,0 +1,5 @@
+session_id: Reviews-1708-worker
+sync.py exit 0 head ca4250e9d099db39900b077acf1a3d5002bb409f quota 4729 todo 37 fetched 37
+lane_wake.py --lane Reviews --worker Reviews-1708 --side noema --claim exit 0 picked REG20-ravi fallback age 83m resp-debt 140
+run_checks.py REG20-ravi exit 0 checks 5/5; REG48-ravi exit 0 checks 5/5 (extra, not picked)
+DECIDE verdict yes REG20 unchanged; BLOCKED responder stamp + main batcher; SKIP own-side REG48-noema per picker
