@@ -1,0 +1,59 @@
+[
+ {
+  "job_id": "TLDR-B0625",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0625.md",
+   "hq/lane_wakeup/TestB/20261219-0625.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 43,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 0625 picked none exit4 reservoir empty",
+  "enqueued_at": 1797679588.8432624
+ },
+ {
+  "job_id": "TLDR-0626",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-0626.md",
+   "hq/lane_wakeup/Context/20261219-0626.session.log",
+   "hq/lane_wakeup/TestB/20261219-0625-resp.md",
+   "hq/lane_wakeup/TestB/20261219-0625-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 53,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB response 0625 accept"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0626 wakeup picked none exit4 REG24/25 reviews other-side",
+  "enqueued_at": 1797679605.1925688
+ },
+ {
+  "job_id": "SWEEP-0627",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261219-0623-resp.md",
+   "hq/lane_wakeup/Production/20261219-0623-resp.md",
+   "hq/team_ravi/production-20261219-0624__production__0624.md"
+  ],
+  "deletes": [],
+  "lines_added": 56,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

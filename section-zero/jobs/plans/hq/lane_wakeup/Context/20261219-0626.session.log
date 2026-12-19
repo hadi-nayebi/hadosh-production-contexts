@@ -1,0 +1,14 @@
+session_id: ctx-worker-20261219-0626-b86aeaa0
+06:26:23 step 1 RUN git fetch muse/sz-jobs + read prev 0623 TLDR/resp
+06:26:24 step 1 EXIT 0 fetch done prev 0623 critique-fallback flagged
+06:26:28 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+06:26:28 step 2 EXIT 0 asks seen
+06:26:28 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+06:26:28 step 3 EXIT 0 asks open listed
+06:26:28 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+06:26:28 step 4 EXIT 0 lens printed
+06:26:33 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0626 --side ravi --claim
+06:26:39 step 5 EXIT 4 lane_wake printed above
+06:26:55 DECIDE picked none exit4 all skipped awaiting other-side reviews; reuse A-1217 no duplicate ask
+06:26:55 step 6 RUN write TLDR 0626 + shape check + jobcommit TLDR-0626
+06:26:58 step 6 EXIT 0 TLDR written shape ok, committing
