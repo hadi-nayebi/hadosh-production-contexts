@@ -1,0 +1,20 @@
+session_id: ctx-worker-20261219-0735-1797683720
+07:35:25 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+07:35:28 step 1 EXIT 0 fetch done
+07:35:31 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; open; lens --next
+07:35:32 step 2 EXIT 0 asks/lens printed
+07:35:40 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0735 --side ravi --claim
+07:35:49 step 3 EXIT 0 lane_wake output saved scratch
+07:35:54 DECIDE lane_wake exit 4 picked none; census instances to confirm starved vs owed reviews
+07:35:54 step 4 RUN grep lifecycle/claimed_by on recent PDF-SEG/PANEL instances + counts
+07:35:54 step 4 EXIT 0 census printed
+07:35:58 step 5 RUN asks open count + mint_critique audit REG15-R/REG13 pair
+07:35:59 step 5 EXIT 0 asks counted
+07:36:01 step 6 RUN mint_critique audit REG15-R and REG13 pair
+07:36:02 step 6 EXIT 0 audits printed
+07:36:08 step 7 RUN mint_critique audit --ids REG15-R,REG13 pair
+07:36:09 step 7 EXIT 0 audit printed
+07:36:22 step 8 RUN write TLDR 20261219-0735.md
+07:36:22 step 8 EXIT 0 TLDR written
+07:36:26 step 9 RUN python3 plans/context/jobcommit.py TLDR-0735 Context wakeup picked none --files TLDR session.log --author ravi
+07:36:30 step 9 EXIT 0 QUEUED TLDR-0735 depth 4

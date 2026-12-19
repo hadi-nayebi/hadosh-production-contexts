@@ -1,0 +1,14 @@
+session_id: testb-worker-20261219073449-38530-20220
+07:34:52 step 1 RUN git fetch fresh muse/sz-jobs + read previous wakeup/resp
+07:34:56 step 1 EXIT 0 previous pair present 0731
+07:35:01 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; open; lens --next
+07:35:01 step 2 EXIT 0 asks seen/open/lens read
+07:35:07 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0734 --side ravi --claim
+07:35:14 step 3 EXIT 4 lane_wake output in scratch/testb-lane-wake.txt
+07:35:19 step 4 RUN scan job_instances lifecycle/side for streams 4/5/2
+07:35:20 step 4 EXIT 0 scan printed
+07:35:46 DECIDE picked none exit4, no hand-pick; owed reviews listed for agent, pass2 owed non-minting noema not TestB-eligible
+07:35:46 step 5 RUN write TLDR 20261219-0734.md
+07:35:46 step 5 EXIT 0 TLDR written
+07:35:50 step 6 RUN python3 plans/context/jobcommit.py TLDR-B0734 wakeup --files TLDR session-log asks --author ravi
+07:35:50 step 6 EXIT 0 jobcommit queued TLDR-B0734 (see output)
