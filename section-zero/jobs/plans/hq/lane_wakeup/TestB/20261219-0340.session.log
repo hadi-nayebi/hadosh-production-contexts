@@ -1,0 +1,11 @@
+session_id: testb-worker-20261219-0340-e7581868
+03:41:07 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git rev-parse --short=10 FETCH_HEAD; ls -t plans/hq/lane_wakeup/TestB/*.md | head -4; asks seen/open/lens
+03:41:21 step 1 EXIT 0 fresh head d81a4e26f6 prev 0337 resp present asks seen open=205 oldest A-37 age 756 runs/3391m lens=communication
+03:41:21 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0340 --side ravi --claim
+03:41:44 step 2 EXIT 4 NONE claimable 7 skipped resp-debt 6 oldest 20261218-1603
+03:41:44 step 3 RUN grep lifecycle counts plans/job_instances/*.md; inspect skipped instances lifecycle/claimed_by/lane
+03:42:00 step 3 EXIT 0 CLAIMABLE 3 SUBMITTED 2 IN_REVIEW 2 CLAIMED 1; ravi-R15/R16 IN_REVIEW awaiting other-side, noema-R15 SUBMITTED awaiting own-side, RESPOND-ravi-R17 SUBMITTED own-side; reviews owed by TestB 0/0/0
+03:42:00 step 4 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind MINT --resp production --concept C149 --what ... --evidence ...
+03:42:16 step 4 EXIT 0 ask A-1186 added
+03:42:16 DECIDE picked none MINIMAL exit4 all candidates other lane/side or awaiting other-side review, reviews owed 0
+03:42:16 step 5 RUN write TLDR 20261219-0340.md then jobcommit TLDR-B0340 --files TLDR session-log hq/asks.jsonl

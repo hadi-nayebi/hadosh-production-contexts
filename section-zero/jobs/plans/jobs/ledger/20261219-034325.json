@@ -1,0 +1,72 @@
+[
+ {
+  "job_id": "ENG-seal-03411184",
+  "author": "ravi",
+  "files": [
+   "job_instances/OPS-LANE-RESPOND-ravi-R17.md",
+   "hq/lane_wakeup/Context/TEST-OPS-LANE-RESPOND-ravi-R17-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: OPS-LANE-RESPOND-ravi-R17",
+  "enqueued_at": 1797669679.407522
+ },
+ {
+  "job_id": "SPEC-0341a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "plan/GLOSSARY.md",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 668,
+  "lines_removed": 661,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "glossary refresh: deviation 313",
+  "enqueued_at": 1797669679.5102599
+ },
+ {
+  "job_id": "TLDR-B0340",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0340.md",
+   "hq/lane_wakeup/TestB/20261219-0340.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup 0340 picked none exit4",
+  "enqueued_at": 1797669741.2221062
+ },
+ {
+  "job_id": "SWEEP-0343",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/TEST-OPS-LANE-RESPOND-ravi-R17-resp.md",
+   "hq/lane_wakeup/Production/20261219-0338-resp.md",
+   "hq/team_ravi/production-20261219-0340__production__0340.md"
+  ],
+  "deletes": [],
+  "lines_added": 51,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
