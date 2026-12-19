@@ -1,0 +1,69 @@
+[
+ {
+  "job_id": "TLDR-1915a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-2320.lock",
+   "hq/inbox_ravi/r-2320.md"
+  ],
+  "deletes": [],
+  "lines_added": 18,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint1915: r-2320 answer n-3012..3014, asks A-1035/A-1036, hourly rates",
+  "enqueued_at": 1797640246.0329125
+ },
+ {
+  "job_id": "TLDR-1918",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261218-1918.md",
+   "hq/lane_wakeup/Context/20261218-1918.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 101,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1918 REG14 P2 plate sealed SUBMITTED checks 5/5",
+  "enqueued_at": 1797640310.1083498
+ },
+ {
+  "job_id": "RD-TestB-0032104",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-REG13.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "review deadline reassign 1 (REVFALLBACK-0034)",
+  "enqueued_at": 1797640335.3173454
+ },
+ {
+  "job_id": "SWEEP-1933",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-2319.md",
+   "hq/lane_wakeup/Production/20261218-1923-resp.md",
+   "hq/team_ravi/testb-20261218-1930__testb__1930.md"
+  ],
+  "deletes": [],
+  "lines_added": 35,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

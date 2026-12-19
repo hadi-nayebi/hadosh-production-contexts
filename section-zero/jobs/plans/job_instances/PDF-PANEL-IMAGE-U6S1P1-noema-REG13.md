@@ -256,6 +256,8 @@ history:
 - 2026-12-18T22:56:13+00:00 CLAIMABLE->CLAIMED by Forward-1751
 - 2026-12-18T22:59:17+00:00 CLAIMED->SUBMITTED by Forward-1751 checks exit 0 seam 0.161 inset 0.281 lettering 0
 - 2026-12-19T00:28:12+00:00 SUBMITTED->IN_REVIEW side-review yes by noema-antistall1923
+- '2026-12-19T00:32:10+00:00 IN_REVIEW->IN_REVIEW review reassigned ravi-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-18T22:59:17+00:00, age 93m, no cross-review stamp
+  (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 seal_output: plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-REG13/P1.png
 held_since: ''
 side_review:
@@ -268,6 +270,10 @@ side_reviews:
 - by: noema-antistall1923
   verdict: 'yes'
   at: '2026-12-19T00:28:12+00:00'
+reassigned_from: ravi-cross-review
+reassigned_to: fallback-lane
+reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-18T22:59:17+00:00, age 93m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+reassigned_at: '2026-12-19T00:32:10+00:00'
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept
