@@ -127,7 +127,7 @@ drafted_by: 'Ravi v13 baked-lettering gate (deviation C416: pdf_panel_checks let
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U6S1P1-noema-REG13-R
 type_version: 13
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'REGRESSION/quality round REG13 (graduated PDF-PANEL-IMAGE re-tested at current type v13, first v13 round; run_kind test, no star, accept_output false). Input: unit-06 S1 P1 brief + prompt from
   DONE PDF-SEG-DRAFT-U6S1-ravi-PROD (beat B057), identical both sides. Why now: PDF-FRESH-CHECK-U6 R49 pair DONE on raised PDF sha 10ad5e30f6e6 (done 0.462 ravi / 0.452 noema-R) fails P1 on both sides with
@@ -236,10 +236,20 @@ critique:
   by: Context
   at: '2026-12-19T00:54:26+00:00'
   verdict: clean
-  note: 'audit C1-C11 clean p0; read objective/sources/depends_on/held_on: U6 S1 P1 brief+prompt from DONE PDF-SEG-DRAFT-U6S1-ravi-PROD exist, identical both sides, distinct REG13 v13 regression objective (P1 collage/daylight flaw), held_on empty, priority 3, PDF focus, type v13 current, deliverable paths name REG13-R folder'
+  note: 'audit C1-C11 clean p0; read objective/sources/depends_on/held_on: U6 S1 P1 brief+prompt from DONE PDF-SEG-DRAFT-U6S1-ravi-PROD exist, identical both sides, distinct REG13 v13 regression objective
+    (P1 collage/daylight flaw), held_on empty, priority 3, PDF focus, type v13 current, deliverable paths name REG13-R folder'
   side: ravi
+- pass: 2
+  by: noema-antistall2003
+  at: '2026-12-19T01:11:06+00:00'
+  verdict: clean
+  note: 'pass2 non-minting side: audit p1 clean exit 0 at head d89232af; identical input_sha 866482d5d30d both REG13-R copies, standards_sha f7d81770 = STANDARDS.draft.json bytes recomputed, dep PDF-SEG-DRAFT-U6S1-ravi-PROD
+    DONE, counted_overlays [], held_on empty, deliverable paths name noema REG13-R folder; pair diff only side/id/path/critique lines'
+  side: noema
 history:
 - 2026-12-19T00:51:09+00:00 PLANNED->PENDING minted
+- 2026-12-19T01:11:06+00:00 PENDING->CLAIMABLE inputs ready
+kill_at: ''
 held_since: ''
 ---
 

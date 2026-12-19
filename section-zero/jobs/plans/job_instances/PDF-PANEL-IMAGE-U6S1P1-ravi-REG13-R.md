@@ -255,6 +255,7 @@ history:
 - 2026-12-19T00:33:28+00:00 PLANNED->PENDING minted
 - 2026-12-19T01:04:34+00:00 PENDING->CLAIMABLE inputs ready
 kill_at: ''
+held_since: ''
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept

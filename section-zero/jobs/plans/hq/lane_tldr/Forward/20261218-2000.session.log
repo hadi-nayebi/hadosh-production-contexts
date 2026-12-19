@@ -1,0 +1,9 @@
+session_id: fwd2000-20261218-reg14-reviews-claimed
+RUN quota+targeted sync exit 0 head 388e5f0e quota 4711; n-3021 REG14 kill+reactivate CLAIMABLE, Forward 1948/1951 landed, 1957/1957-resp 404
+RUN diff sync to head ad77f31a82347e5815169ea780bd174bc3dad0b5 exit 0 quota 4690 fetched 179 changed sync-set files bad 0; REG14 CLAIMABLE claimed_by '' at head, REG13-R PENDING
+RUN lane_wake.py --lane Forward --worker Forward-2000 --side noema --claim exit 4 NONE claimable: REG14 CLAIM REFUSED claimed by Reviews-1958 3m ago local claim ledger; resp-debt 38 escalation-only
+DECIDE picked none: no double-claim against Reviews-1958 (kill 2026-12-19T01:21:18+00:00), no PENDING REG13-R pick, no mint, no side:ravi
+DECIDE role mismatch (Reviews reviewer lane holding builder REG14) routed to main-batcher in actions, claim respected meanwhile
+RUN coherence check.py exit 0
+SKIP generation/seal: no instance claimed by Forward-2000
+BLOCKED none (resp-debt escalation-only)
