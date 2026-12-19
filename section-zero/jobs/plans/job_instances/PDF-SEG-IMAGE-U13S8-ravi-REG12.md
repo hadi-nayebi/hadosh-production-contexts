@@ -104,7 +104,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-IMAGE-U13S8-ravi-REG12
 type_version: 13
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'REGRESSION round REG12 (graduated PDF-SEG-IMAGE re-tested at current type version v13; run_kind test, no star, accept_output false, test output not accepted into production; a FAIL reopens the
   type as a proposal to Noema). Input: unit-13 S8, single panel P17 (beat B104.6) from DONE PDF-SEG-DRAFT-U13S8-ravi-PROD and DONE production plate PDF-PANEL-IMAGE-U13S8P17-noema-PROD; no SEG-IMAGE test
@@ -140,8 +140,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: TestB-0722
+claimed_at: '2026-12-19T12:23:20+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
@@ -175,24 +175,33 @@ standards_file: plans/context/STANDARDS.draft.json
 standards_sha: 02ed877b55a3918d22303713c825040800d81cb2
 draft_sha: 60be78ad24fb7dd93f3d2e4d692629298dfa9312
 input_sha: 57f4a2029ab99011aa4263d7bba037dd34e008b8
-skill_sha: 7f3ade5e9dd6d752f467460637fb8f76f7856a1786b9d8943ccb446ddaf258f9
+skill_sha: b624e724e3f6a9b111f650b5183742c5e3de0d0d730adcd5f789d931a8288360
 critique:
 - pass: 1
   by: sprint0646-mint
   at: '2026-12-19T11:49:56+00:00'
   verdict: clean
-  note: 'pass1 sprint0646-mint, 2 iterations: it1 CONTEXT/DRAFT/PANEL-IMAGE fix locks held (mint0619/mint0629/mint0637 exit3), so SEG-IMAGE took mint-ahead slot (expired-lock takeover); candidate U13S8 P17 first-ever SEG-IMAGE regression on that segment (earlier unit-13 S3 REG8), deps PDF-SEG-DRAFT-U13S8-ravi-PROD + PDF-PANEL-IMAGE-U13S8P17-noema-PROD both DONE, draft panels [P17] beat B104.6 two balloons. it2 dry-run fill checked zero stale U9/unit-09/P12, standards_file/sha pair added explicit (template lacked top-level pair); audit p0 clean both copies, all 5 source pins hash-match git hash-object actuals (draft 60be78ad, P17.png 7ccf01f2, provenance 8d8ccaad, transcript 488d3f02, standards 02ed877b), input_sha 57f4a202 skill_sha 7f3ade5e identical both, scope unit-13/S8 panel P17 matching input_space, held_on empty pri3 PENDING; pass2 owed non-minting noema, never self-pass'
+  note: 'pass1 sprint0646-mint, 2 iterations: it1 CONTEXT/DRAFT/PANEL-IMAGE fix locks held (mint0619/mint0629/mint0637 exit3), so SEG-IMAGE took mint-ahead slot (expired-lock takeover); candidate U13S8
+    P17 first-ever SEG-IMAGE regression on that segment (earlier unit-13 S3 REG8), deps PDF-SEG-DRAFT-U13S8-ravi-PROD + PDF-PANEL-IMAGE-U13S8P17-noema-PROD both DONE, draft panels [P17] beat B104.6 two
+    balloons. it2 dry-run fill checked zero stale U9/unit-09/P12, standards_file/sha pair added explicit (template lacked top-level pair); audit p0 clean both copies, all 5 source pins hash-match git hash-object
+    actuals (draft 60be78ad, P17.png 7ccf01f2, provenance 8d8ccaad, transcript 488d3f02, standards 02ed877b), input_sha 57f4a202 skill_sha 7f3ade5e identical both, scope unit-13/S8 panel P17 matching input_space,
+    held_on empty pri3 PENDING; pass2 owed non-minting noema, never self-pass'
   side: ravi
 - pass: 2
   by: noema-antistall0703
   at: '2026-12-19T12:07:58+00:00'
   verdict: clean
-  note: 'pass2 clean noema-antistall0703: pair diff only side paths/instance_id/side/lead_inbox/history time/step_stamps_missing; all 5 source pins blob-match fresh tree (draft 60be78ad, P17.png 7ccf01f2, provenance 8d8ccaad, transcript 488d3f02, standards 02ed877b); deps PDF-SEG-DRAFT-U13S8-ravi-PROD + PDF-PANEL-IMAGE-U13S8P17-noema-PROD both DONE at head; draft panels [P17] 2 balloons axis_labels []; input_sha 57f4a202 skill_sha 7f3ade5e identical both; held_on empty pri3; targets absent both sides'
+  note: 'pass2 clean noema-antistall0703: pair diff only side paths/instance_id/side/lead_inbox/history time/step_stamps_missing; all 5 source pins blob-match fresh tree (draft 60be78ad, P17.png 7ccf01f2,
+    provenance 8d8ccaad, transcript 488d3f02, standards 02ed877b); deps PDF-SEG-DRAFT-U13S8-ravi-PROD + PDF-PANEL-IMAGE-U13S8P17-noema-PROD both DONE at head; draft panels [P17] 2 balloons axis_labels [];
+    input_sha 57f4a202 skill_sha 7f3ade5e identical both; held_on empty pri3; targets absent both sides'
   side: noema
 minted_by: ravi
 history:
 - 2026-12-19T11:49:42+00:00 PLANNED->PENDING minted
 - 2026-12-19T12:07:58+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-antistall0703
+- 2026-12-19T12:23:20+00:00 CLAIMABLE->CLAIMED by TestB-0722
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+kill_at: '2026-12-19T12:43:20+00:00'
 ---
 
 # PDF-SEG-IMAGE — Place panels and letter balloons

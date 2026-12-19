@@ -1,0 +1,36 @@
+[
+ {
+  "job_id": "CLAIM-TestB-0722",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-IMAGE-U13S8-ravi-REG12.md"
+  ],
+  "deletes": [],
+  "lines_added": 15,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-SEG-IMAGE-U13S8-ravi-REG12 by TestB-0722 before work",
+  "enqueued_at": 1797683001.3825178
+ },
+ {
+  "job_id": "SWEEP-0724",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0720-resp.md",
+   "hq/team_ravi/context-20261219-0721__context__0721.md",
+   "hq/team_ravi/production-20261219-0721__production__0721.md",
+   "hq/team_ravi/testb-20261219-0721__testb__0721.md"
+  ],
+  "deletes": [],
+  "lines_added": 55,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
