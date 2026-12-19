@@ -1,0 +1,35 @@
+[
+ {
+  "job_id": "CLAIM-Production-1205",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U6S4-ravi-REG40.md"
+  ],
+  "deletes": [],
+  "lines_added": 13,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-SEG-CONTEXT-U6S4-ravi-REG40 by Production-1205 before work",
+  "enqueued_at": 1797699970.8595684
+ },
+ {
+  "job_id": "TLDR-1202c",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-2505.lock",
+   "hq/inbox_ravi/r-2505.md"
+  ],
+  "deletes": [],
+  "lines_added": 10,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 1202: r-2505 funnel stamps ask + asks",
+  "enqueued_at": 1797699990.4477153
+ }
+]
