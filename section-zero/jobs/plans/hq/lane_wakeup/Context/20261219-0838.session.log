@@ -1,0 +1,22 @@
+session_id: ctx-worker-20261219-0838-7719
+08:39:57 step 1 RUN git fetch in repo + asks seen/open/lens + read previous TLDR/resp state
+08:40:35 step 1 EXIT 0 fresh fetch 5393573f42, asks seen, lens production, 171 open asks, previous 0830 resp present accept
+08:40:35 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0838 --side ravi --claim
+08:40:52 step 2 EXIT 1 lane_wake SyntaxError jobs.py:3825 GAPS-0836 fixture
+08:40:52 step 3 RUN verify jobs.py syntax + fresh remote blob + census instances by lifecycle grep
+08:41:05 step 3 EXIT 0 py_compile exit0, jobs.py line3825 fixed in shared tree
+08:41:10 DECIDE jobs.py now py_compile exit0, line3825 fixed in shared tree since crash, retry picker once unchanged
+08:41:10 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0838 --side ravi --claim retry
+08:41:31 step 4 EXIT 0 REVIEW deadline-reassigned PDF-SEG-DRAFT-U13S4-ravi-REG17, SKIPPED 3
+08:41:31 step 5 RUN read instance front matter + type PDF-SEG-DRAFT v20 + deliverables list
+08:42:40 step 5 EXIT 0 instance IN_REVIEW maker TestB-0758 side_review yes, draft P9/P10 read vs pack/transcript, thirteen arrows both, readout labels in briefs
+08:42:40 step 6 RUN rerun 5 deliverable checks verbatim from instance front matter + source pin hash-objects
+08:42:50 step 6 EXIT 0 checks 5/5 exit0, 4/4 source pins match
+08:42:50 step 7 RUN census job_instances lifecycle counts + open SUBMITTED/IN_REVIEW/PENDING/CLAIMABLE ids
+08:43:15 step 7 EXIT 0 census CLAIMABLE0 SUBMITTED1 noema REG31 IN_REVIEW3 P15+REG31-ravi+REG17 PENDING0
+08:43:15 step 8 RUN asks.py add MINT C149 + LANE C192 engine syntax crash
+08:44:11 step 8 EXIT 0 A-1324 MINT, A-1325 LANE engine
+08:44:11 step 9 RUN write plans/hq/lane_wakeup/Context/20261219-0838.md TLDR STANDARD review REG17
+08:44:36 step 9 EXIT 0 TLDR written
+08:44:36 step 10 RUN python3 plans/context/jobcommit.py TLDR-0838 Context-0838-review-PDF-SEG-DRAFT-U13S4-ravi-REG17 --files plans/hq/lane_wakeup/Context/20261219-0838.md plans/hq/lane_wakeup/Context/20261219-0838.session.log plans/hq/asks.jsonl --author ravi
+08:45:05 step 10 EXIT 0 queued TLDR-0838 3 files; bound lines verified once each in same step

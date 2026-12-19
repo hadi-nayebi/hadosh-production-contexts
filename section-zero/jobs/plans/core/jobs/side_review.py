@@ -227,13 +227,13 @@ def selftest():
         mk("T-C-ravi-R1", lifecycle="CLAIMED")
         try: stamp("T-C-ravi-R1", "Context-agent", "yes", "reran checks ok"); raise AssertionError("claimed")
         except SystemExit: ok += 1  # not SUBMITTED refused
-        mk("T-D-ravi-R1", lifecycle="DONE", review={"by": "Context-agent", "verdict": "yes", "evidence": "e", "at": "t"}, reviewed_at="t")
+        mk("T-D-ravi-R1", lifecycle="DONE", review={"by": "Context-agent", "verdict": "yes", "evidence": "e", "at": "2026-12-19T08:00:00+00:00"}, reviewed_at="2026-12-19T08:00:00+00:00")
         revert("T-D-ravi-R1", "own-side stamp"); fm, _ = jobs.read(jobs.inst_path("T-D-ravi-R1"))
         assert fm["lifecycle"] == "IN_REVIEW" and "review" not in fm and fm["side_review"]["by"] == "Context-agent" and fm["reverted_reviews"]; ok += 1  # revert frees cross slot
-        mk("T-E-ravi-R1", lifecycle="DONE", review={"by": "noema-tldr1900", "verdict": "yes", "evidence": "e", "at": "t"})
+        mk("T-E-ravi-R1", lifecycle="DONE", review={"by": "noema-tldr1900", "verdict": "yes", "evidence": "e", "at": "2026-12-19T08:00:00+00:00"})
         try: revert("T-E-ravi-R1", "x"); raise AssertionError("cross")
         except SystemExit: ok += 1  # real cross-review never reverted
-        mk("T-F-noema-R1", lifecycle="DONE", review={"by": "ravi-Context-agent", "verdict": "yes", "evidence": "e", "at": "t"})
+        mk("T-F-noema-R1", lifecycle="DONE", review={"by": "ravi-Context-agent", "verdict": "yes", "evidence": "e", "at": "2026-12-19T08:00:00+00:00"})
         try: revert("T-F-noema-R1", "x"); raise AssertionError("cross2")
         except SystemExit: ok += 1  # ravi lane on noema run is cross
         # check(): resp accept without side_review flagged; with it passes
@@ -248,7 +248,7 @@ def selftest():
         open(rs, "w").write("[LANE RESPONSE] Context 1900\ndecision: blocked — input missing, producer\n")
         mk("T-G-ravi-R1")
         assert check(tl, rs) == []; ok += 1  # non-accept decisions not bound here
-        mk("T-H-ravi-R1", lifecycle="DONE", review={"by": "Context-agent", "verdict": "yes", "evidence": "e", "at": "t"})
+        mk("T-H-ravi-R1", lifecycle="DONE", review={"by": "Context-agent", "verdict": "yes", "evidence": "e", "at": "2026-12-19T08:00:00+00:00"})
         open(tl, "w").write("[LANE TLDR] Context 1900\npicked: T-H-ravi-R1 review fallback\n")
         open(rs, "w").write("[LANE RESPONSE] Context 1900\ndecision: accept\n")
         assert any("own-side" in e for e in check(tl, rs)); ok += 1  # own-side DONE flagged
@@ -310,7 +310,7 @@ def selftest():
         assert check(tl, rs); ok += 1  # lane name as substring of another lane is not this lane
         mk("T-W2-ravi-R1", lifecycle=" submitted ", run_kind="Test", side_review="yes")
         w = waiting(); assert "T-W2-ravi-R1" in w["not_side_reviewed"]; ok += 1  # case variants counted, string side_review no crash
-        mk("T-N2-ravi-R1", lifecycle="DONE", review={"by": "Context-agent", "verdict": "no", "evidence": "e", "at": "t"})
+        mk("T-N2-ravi-R1", lifecycle="DONE", review={"by": "Context-agent", "verdict": "no", "evidence": "e", "at": "2026-12-19T08:00:00+00:00"})
         try: revert("T-N2-ravi-R1", "x"); raise AssertionError("revert-no")
         except SystemExit: ok += 1  # rejected review never reverts to waiting cross-review
         mk("T-R2-ravi-R1", lifecycle="DONE", review="yes")

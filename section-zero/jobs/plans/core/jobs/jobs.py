@@ -657,6 +657,29 @@ def write(path, fm, body):
                 or not _iso_ok(_e.get("at"))
                 for _e in _ssv)):
             raise SystemExit(f"{fm.get('instance_id')}: step_stamps {_ssv!r} is not a list of {{step,at}} records — the step timeline proves the run happened in order; stamp via step so the timeline mark is readable")
+        # GAPS-0836 C278/C407/C110: the verdict stamps themselves
+        # (review, side_review) must be readable records at write().
+        # Census 2026-12-19 08:36: 1216 instances, review 869 dicts
+        # {at,by,evidence,verdict} (+1 second_at/second_evidence),
+        # side_review 290 same shape -- clean by convention only.
+        # GAPS-0236/0336 check verdict value + str(by/evidence)
+        # non-empty, so planted write() review by=123, evidence={},
+        # at=soon/123, side_review by={}, evidence=123, at=garbage,
+        # review second_at=soon all landed 8/8: a dict/number poses
+        # as the reviewer (non-maker proof, streams 4/5, star
+        # ledger stream 6 reads by raw) and a garbage at breaks
+        # review-wait ordering. Engine writers stamp strings + ISO
+        # at (review(), side_review stamp()); absent/None allowed,
+        # at/second_at optional but ISO when present.
+        for _vk in ("review", "side_review"):
+            _vv = fm.get(_vk)
+            if _vv is not None and (not isinstance(_vv, dict)
+                    or not isinstance(_vv.get("by"), str) or not _vv.get("by").strip()
+                    or not isinstance(_vv.get("evidence"), str) or not _vv.get("evidence").strip()
+                    or (_vv.get("at") is not None and not _iso_ok(_vv.get("at")))
+                    or (_vv.get("second_at") is not None and not _iso_ok(_vv.get("second_at")))
+                    or (_vv.get("second_evidence") is not None and (not isinstance(_vv.get("second_evidence"), str) or not _vv.get("second_evidence").strip()))):
+                raise SystemExit(f"{fm.get('instance_id')}: {_vk} {_vv!r} is not a {{by,verdict,evidence,at}} record — a garbage reviewer/evidence poses as the verdict and a garbage at breaks review ordering; stamp via {'side_review stamp' if _vk == 'side_review' else 'review'} so the verdict mark is readable")
     # GAPS-0036 C110: unknown lifecycle never lands through the engine.
     # Census 2026-12-18 00:36: 1021 instances, 1 PUSH80-BUILT
     # (PDF-ASSEMBLE-U11-ravi-PUSH80, hand-written) -- no OK_NEXT exit, so
@@ -3799,28 +3822,28 @@ def selftest():
     write(_wp, {"type_id": "T-FIXTURE", "instance_id": "UNKNOWNMARK", "lifecycle": "SUBMITTED", "claimed_by": "Forward-0001", "done_at": "2026-12-18T05:00:00Z", "seal_output": "x"}, "body")  # GAPS-0536 fixture completed: SUBMITTED now needs its seal mark
     assert read(_wp)[0]["lifecycle"] == "SUBMITTED"; ok += 1  # repair to a real state lands
     # GAPS-0136 C110: lifecycle change via write() needs the move() mark
-    _wm = {"type_id": "T-FIXTURE", "instance_id": "WRITEMARK", "lifecycle": "IN_REVIEW", "maker_run": "Context-0001", "history": ["t SUBMITTED->IN_REVIEW"], "side_review": {"by": "Context-agent", "verdict": "yes", "evidence": "ok", "at": "t"}}
+    _wm = {"type_id": "T-FIXTURE", "instance_id": "WRITEMARK", "lifecycle": "IN_REVIEW", "maker_run": "Context-0001", "history": ["t SUBMITTED->IN_REVIEW"], "side_review": {"by": "Context-agent", "verdict": "yes", "evidence": "ok", "at": "2026-12-19T08:00:00+00:00"}}
     write(_wp, _wm, "body"); ok += 1  # same-state rewrite lands
     ok += expect_fail(write, _wp, dict(_wm, lifecycle="DONE"), "body")  # hand-set verdict refused
     ok += expect_fail(write, _wp, dict(_wm, lifecycle="DONE", history=_wm["history"] + ["t SUBMITTED->DONE"]), "body")  # wrong-origin mark refused
     assert read(_wp)[0]["lifecycle"] == "IN_REVIEW"; ok += 1  # refusals wrote nothing
-    _wm2 = dict(_wm, history=list(_wm["history"]), review={"by": "TestB-agent", "verdict": "yes", "evidence": "ok", "at": "t"}); move(_wm2, "DONE", "evidence", via_review=True)
+    _wm2 = dict(_wm, history=list(_wm["history"]), review={"by": "TestB-agent", "verdict": "yes", "evidence": "ok", "at": "2026-12-19T08:00:00+00:00"}); move(_wm2, "DONE", "evidence", via_review=True)
     write(_wp, _wm2, "body"); assert read(_wp)[0]["lifecycle"] == "DONE"; ok += 1  # engine move + write lands
     ok += expect_fail(write, _wp, {"type_id": "T-FIXTURE", "instance_id": "WRITEMARK", "history": _wm2["history"]}, "body")  # dropping lifecycle refused
     # GAPS-0236 C110/C407: verdict stamp must agree with lifecycle at write()
     _vm = {"type_id": "T-FIXTURE", "instance_id": "VERDICTSTAMP", "lifecycle": "DONE", "history": ["t IN_REVIEW->DONE"],
-           "review": {"by": "TestB-agent", "verdict": "yes", "evidence": "ok", "at": "t"}}
+           "review": {"by": "TestB-agent", "verdict": "yes", "evidence": "ok", "at": "2026-12-19T08:00:00+00:00"}}
     write(_wp, _vm, "body"); ok += 1  # DONE + review yes lands
     ok += expect_fail(write, _wp, dict(_vm, review=dict(_vm["review"], verdict="no")), "body")  # DONE + review no refused
     ok += expect_fail(write, _wp, dict(_vm, review=dict(_vm["review"], verdict="maybe")), "body")  # garbage verdict refused
-    ok += expect_fail(write, _wp, dict(_vm, side_review={"by": "Context-agent", "verdict": "no", "evidence": "bad", "at": "t"}), "body")  # DONE + side no refused
+    ok += expect_fail(write, _wp, dict(_vm, side_review={"by": "Context-agent", "verdict": "no", "evidence": "bad", "at": "2026-12-19T08:00:00+00:00"}), "body")  # DONE + side no refused
     assert read(_wp)[0]["review"]["verdict"] == "yes"; ok += 1  # refusals wrote nothing
     write(_wp, dict(_vm, lifecycle="REJECTED", history=_vm["history"] + ["t DONE->REJECTED"],
                     review=dict(_vm["review"], verdict="no"),
-                    side_review={"by": "Context-agent", "verdict": "yes", "evidence": "ok", "at": "t"}), "body"); ok += 1  # REJECTED + review no + side yes (cross no) lands
+                    side_review={"by": "Context-agent", "verdict": "yes", "evidence": "ok", "at": "2026-12-19T08:00:00+00:00"}), "body"); ok += 1  # REJECTED + review no + side yes (cross no) lands
     ok += expect_fail(write, _wp, dict(_vm, lifecycle="REJECTED", history=_vm["history"] + ["t DONE->REJECTED"]), "body")  # REJECTED + review yes refused
     _vm2 = {"type_id": "T-FIXTURE", "instance_id": "VERDICTSTAMP", "lifecycle": "IN_REVIEW", "maker_run": "Context-0001", "history": ["t SUBMITTED->IN_REVIEW"],
-            "side_review": {"by": "Context-agent", "verdict": "yes", "evidence": "ok", "at": "t"}}
+            "side_review": {"by": "Context-agent", "verdict": "yes", "evidence": "ok", "at": "2026-12-19T08:00:00+00:00"}}
     _wp2 = os.path.join(_tf.mkdtemp(), "VERDICTSTAMP2.md")
     write(_wp2, _vm2, "body"); ok += 1  # IN_REVIEW + side yes lands
     ok += expect_fail(write, _wp2, dict(_vm2, maker_run=""), "body")  # REG13: IN_REVIEW + empty maker_run refused
@@ -4104,6 +4127,21 @@ def selftest():
     assert not os.path.exists(_wp29); ok += 1  # refusals wrote nothing
     write(_wp29, dict(_own, side="ravi", run_kind="test", review_claim={"by": "a", "at": "2026-12-19T07:00:00+00:00", "expires": "2026-12-19T07:30:00+00:00"}, side_reviews=[{"by": "a", "verdict": "yes", "at": "2026-12-19T07:00:00+00:00"}], step_stamps=[{"step": "read", "at": "2026-12-19T07:00:00+00:00"}]), "body"); ok += 1  # review records land
     write(_wp29, dict(_own, side="ravi", run_kind="test", review_claim=None, side_reviews=[], step_stamps=[]), "body"); ok += 1  # absent/None/empty lands
+    # GAPS-0836 C278/C407/C110: verdict stamps readable at write()
+    _wp30 = os.path.join(_tf.mkdtemp(), "VERDICTREC.md")
+    _good_stamp = {"by": "noema", "verdict": "yes", "evidence": "reran checks exit 0", "at": "2026-12-19T08:00:00+00:00"}
+    for _bad in ({"review": dict(_good_stamp, by=123)},
+                 {"review": dict(_good_stamp, evidence={"x": 1})},
+                 {"review": dict(_good_stamp, at="soon")},
+                 {"review": dict(_good_stamp, at=123)},
+                 {"side_review": dict(_good_stamp, by={"x": 1})},
+                 {"side_review": dict(_good_stamp, evidence=123)},
+                 {"side_review": dict(_good_stamp, at="garbage")},
+                 {"review": dict(_good_stamp, second_at="soon", second_evidence="y")}):
+        ok += expect_fail(write, _wp30, dict(_own, side="ravi", run_kind="test", **_bad), "body")  # garbage verdict stamp refused
+    assert not os.path.exists(_wp30); ok += 1  # refusals wrote nothing
+    write(_wp30, dict(_own, side="ravi", run_kind="test", review=_good_stamp, side_review=dict(_good_stamp, by="Context-agent")), "body"); ok += 1  # verdict stamps land
+    write(_wp30, dict(_own, side="ravi", run_kind="test", review=None, side_review=None), "body"); ok += 1  # absent/None lands
     # BACKLOG-W2: ESCALATED exits — rehold to HELD (exact held_on note, strikes reset)
     # and kill to INVALIDATED with reason; reasonless both refused, nothing mutated.
     _er = {"type_id": "T-FIXTURE", "instance_id": "ESCREHOLD", "lifecycle": "ESCALATED", "history": [], "held_on": "PDF-STAMP80-U6-ravi-R10 DONE (Hadi U6 stamp, story order)", "chain_strikes": 2}
@@ -4406,7 +4444,7 @@ def selftest():
                         "target_files": ["cap4.json"], "target_paths": ["/x"], "scope": {"unit": "u11"},
                         "depends_on_instances": ["CAP1"]})
     _p, _fm, _b = inst_path("CAP4"), *read(inst_path("CAP4")); _fm.setdefault("history", []).append("t " + str(_fm.get("lifecycle")) + "->HELD fixture"); _fm["lifecycle"] = "HELD"; _fm["held_on"] = "CAP1, " + os.path.join(d, "src", "t.md"); write(_p, _fm, _b)
-    _p, _fm, _b = inst_path("CAP1"), *read(inst_path("CAP1")); _fm.setdefault("history", []).append("t " + str(_fm.get("lifecycle")) + "->DONE fixture"); _fm["lifecycle"] = "DONE"; _fm["held_on"] = ""; _fm["review"] = {"by": "TestB-agent", "verdict": "yes", "evidence": "fixture", "at": "t"}; write(_p, _fm, _b)
+    _p, _fm, _b = inst_path("CAP1"), *read(inst_path("CAP1")); _fm.setdefault("history", []).append("t " + str(_fm.get("lifecycle")) + "->DONE fixture"); _fm["lifecycle"] = "DONE"; _fm["held_on"] = ""; _fm["review"] = {"by": "TestB-agent", "verdict": "yes", "evidence": "fixture", "at": "2026-12-19T08:00:00+00:00"}; write(_p, _fm, _b)
     assert "CAP4" in readiness("/") and read(inst_path("CAP4"))[0]["lifecycle"] == "CLAIMABLE"; ok += 1  # queueR111 spaced comma parts unlock
     write(os.path.join(TYPES, "json", "T-PH.md"), {"type_id": "T-PH", "kind": "atomic", "version": 1, "estimated_minutes": 5,
           "deliverables": [{"kind": "json_path", "path": "<unit file>#/x", "check": "python3 c.py --config <video config> --i <instance_id> $BEFORE_DIR"}],
@@ -4473,7 +4511,7 @@ def selftest():
     assert mint("T-STD", dict(_bf, instance_id="BF-R1", side="ravi")) == "BF-R1"; ok += 1
     # MAIN-2021p: an IN_REVIEW copy (own side chat reviewed, cross-review owed) is not a star yet:
     # it still counts toward the freeze, same in-flight set as pipeline depth (C110/C147)
-    _fm, _b = read(inst_path("BF-R1")); _fm.setdefault("history", []).append("t " + str(_fm.get("lifecycle")) + "->IN_REVIEW fixture"); _fm["lifecycle"] = "IN_REVIEW"; _fm["side_review"] = {"by": "Context-agent", "verdict": "yes", "evidence": "fixture", "at": "t"}; _fm["maker_run"] = _fm.get("maker_run") or "Context-0001"; write(inst_path("BF-R1"), _fm, _b)
+    _fm, _b = read(inst_path("BF-R1")); _fm.setdefault("history", []).append("t " + str(_fm.get("lifecycle")) + "->IN_REVIEW fixture"); _fm["lifecycle"] = "IN_REVIEW"; _fm["side_review"] = {"by": "Context-agent", "verdict": "yes", "evidence": "fixture", "at": "2026-12-19T08:00:00+00:00"}; _fm["maker_run"] = _fm.get("maker_run") or "Context-0001"; write(inst_path("BF-R1"), _fm, _b)
     assert mint("T-STD", dict(_bf, instance_id="BF-IRA", side="ravi")) == "BF-IRA"; ok += 1
     ok += expect_fail(mint, "T-STD", dict(_bf, instance_id="BF-IRB", side="ravi"))
     os.environ["SZ_MINT_CAP"] = "999"
@@ -4703,7 +4741,7 @@ def selftest():
     def _rg(fm, by, v):
         try: _review_gate(fm, by, v); return True
         except SystemExit: return False
-    _sr_yes = {"by": "Context-agent", "verdict": "yes", "evidence": "checks rerun ok", "at": "t"}
+    _sr_yes = {"by": "Context-agent", "verdict": "yes", "evidence": "checks rerun ok", "at": "2026-12-19T08:00:00+00:00"}
     _tr = {"type_id": "T-FIXTURE", "instance_id": "X-ravi-R1", "run_kind": "test", "side_review": _sr_yes}; _tn = {"instance_id": "X-noema-R1", "run_kind": "test", "side_review": _sr_yes}
     # A-732 plants: cross-review DONE without side_review yes refused every route
     assert not _rg({"instance_id": "X-noema-R13", "run_kind": "test", "side": "noema"}, "ravi-Production-agent", "yes"); ok += 1  # evidence shape: SUBMITTED, no side stamp

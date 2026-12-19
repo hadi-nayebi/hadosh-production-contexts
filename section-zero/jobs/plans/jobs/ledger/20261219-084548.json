@@ -1,0 +1,125 @@
+[
+ {
+  "job_id": "TLDR-P0841",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0841.md",
+   "hq/lane_wakeup/Production/20261219-0841.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 42,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 0841 picked none caught up",
+  "enqueued_at": 1797687872.9079354
+ },
+ {
+  "job_id": "TLDR-0838",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-0838.md",
+   "hq/lane_wakeup/Context/20261219-0838.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 46,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context-0838-review-PDF-SEG-DRAFT-U13S4-ravi-REG17",
+  "enqueued_at": 1797687885.2486687
+ },
+ {
+  "job_id": "TLDR-0842",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0841-resp.md",
+   "hq/lane_wakeup/TestB/20261219-0841-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "end",
+  "status": "review-failed",
+  "what": "TestB response 0841 accept",
+  "enqueued_at": 1797687901.4948442
+ },
+ {
+  "job_id": "ENG-critique-13450269",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U9S2-ravi-REG32.md"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-SEG-CONTEXT-U9S2-ravi-REG32",
+  "enqueued_at": 1797687903.488693
+ },
+ {
+  "job_id": "ENG-critique-13450348",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U9S2-noema-REG32.md"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-SEG-CONTEXT-U9S2-noema-REG32",
+  "enqueued_at": 1797687904.1893594
+ },
+ {
+  "job_id": "GAPS-0836a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/jobs.py",
+   "core/jobs/side_review.py",
+   "hq/inbox_ravi/_alloc/r-2481.lock",
+   "hq/inbox_ravi/r-2481.md",
+   "plan/LIFECYCLE_GAPS.md"
+  ],
+  "deletes": [],
+  "lines_added": 55,
+  "lines_removed": 14,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C278/C407/C110 verdict-stamp record gate in write() row66; jobs 1015/1015 side_review 37/37; note r-2481 ask A-1327",
+  "enqueued_at": 1797687904.9022028
+ },
+ {
+  "job_id": "TLDR-0832b",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U9S2-noema-REG32.md",
+   "job_instances/PDF-SEG-CONTEXT-U9S2-ravi-REG32.md",
+   "job_types/_claims/locks/PDF-SEG-CONTEXT.fix.v12.lock"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint REG32 PDF-SEG-CONTEXT U9S2 pair PENDING pass1 clean ravi-mint0832 pass2 owed noema",
+  "enqueued_at": 1797687918.0251777
+ }
+]
