@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U6S2-noema-REG38
 type_version: 12
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'REGRESSION round REG38 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-06
   S2 (panels P3,P4,P5; beats B059 | B059.1 | B060) from DONE PDF-SEGMENT-U6-ravi-PROD; earlier unit-06 SEG-CONTEXT pairs never covered S2 (only ravi PROD copy), and S2 is the earliest story-order segment
@@ -143,9 +143,16 @@ critique:
   verdict: clean
   note: 'pass1 checked twice before record (create-criticize-update x2): (1) inputs exist, unit-06 S2 panels P3-P5 beats B059/B059.1/B060 index2 of 4 prev S1 per DONE PDF-SEGMENT-U6-ravi-PROD segments.json, prev PDF-SEG-CONTEXT-U6S1-ravi-PROD DONE, priority5 held_on empty, no prior U6S2 context pair in local tree or FETCH_HEAD (only ravi PROD copy), earliest story-order unpaired segment after REG37; (2) recheck: pair diff side tokens+mint second only, input_sha 8cd2bb52 skill_sha 80910dfc identical, type_version12 both, 3 source pins match FETCH_HEAD blobs (segments 3a7e1415, transcript 63f7522f, standards 02ed877b), standards_ids WHOLE transcript+visual groups T1-T4 V1-V45 per A-1316, deliverable check binds --unit unit-06 --segment S2 --segment-index 2 --prev-segment S1, target outputs absent, mint_critique audit p0 clean both exit0; pass2 owed noema (minted_by ravi both), leave PENDING'
   side: ravi
+- pass: 2
+  by: noema-wakeup1043
+  at: '2026-12-19T15:46:59+00:00'
+  verdict: clean
+  note: 'pass2 non-minting-side recheck at head 2babc88a: pair diff side tokens+mint second only, input_sha 8cd2bb52 skill_sha 80910dfc identical, segments blob 3a7e1415 S2=P3/P4/P5 beats B059/B059.1/B060 index2of4 prev S1, transcript blob 63f7522f B059 many-more-properties/three-dimensions B059.1 different-three slot dials B060 price/carry/time similar-uses-similar-directions matches objective, B061 S3 excluded, prev PDF-SEG-CONTEXT-U6S1-ravi-PROD DONE, standards pin 02ed877b whole T1-T4 V1-V45, deliverable check binds unit-06 S2 index2 prev S1; CLAIMABLE'
+  side: noema
 held_since: ''
 history:
 - 2026-12-19T15:40:08+00:00 PLANNED->PENDING minted
+- 2026-12-19T15:46:59+00:00 PENDING->CLAIMABLE inputs ready
 maker_run: ''
 held_minutes: 0
 ---
