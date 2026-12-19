@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U13S7-noema-REG28
 type_version: 12
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION round REG28 (graduated PDF-SEG-CONTEXT re-tested at current type version v12; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-13 S7 (panels P15,P16; beats B104.4,B104.5, no consolidations) from DONE PDF-SEGMENT-U13-ravi-PROD; no SEG-CONTEXT test or regression round has ever run on unit-13 S7 (earlier unit-13: S1 REG10,
@@ -161,9 +161,19 @@ history:
 - 2026-12-19T12:30:22+00:00 CLAIMABLE->CLAIMED by Execute-0719
 - 2026-12-19T12:32:07+00:00 CLAIMED->RUNNING
 - 2026-12-19T12:32:07+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U13S7-noema-REG28/context_pack.md
+- 2026-12-19T12:36:50+00:00 SUBMITTED->IN_REVIEW side-review yes noema-antistall0733
 maker_run: Execute-0719
 kill_at: '2026-12-19T12:50:22+00:00'
 seal_output: plans/job_instances/PDF-SEG-CONTEXT-U13S7-noema-REG28/context_pack.md
+side_review:
+  by: noema-antistall0733
+  verdict: 'yes'
+  evidence: '0733 side-review head 34310bb3: context_pack header unit-13/S7/index7, carry_in unit-13/S6, one Purpose claim, P15/B104.4 + P16/B104.5 one beat per panel no consolidations exact vs segments.json S7, both balloon quotes verbatim in locked transcript 488d3f02 (all 4 sentences checked), five-thousand-years/twelve-thousand-dimensions never swapped, standards line T1-T4+V1-V45 whole groups, submit+context_pack present, 0/5 sampled wrong; reviewer != maker Execute-0719'
+  at: '2026-12-19T12:36:50+00:00'
+side_reviews:
+- by: noema-antistall0733
+  verdict: 'yes'
+  at: '2026-12-19T12:36:50+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
