@@ -127,7 +127,7 @@ drafted_by: 'Ravi v13 baked-lettering gate (deviation C416: pdf_panel_checks let
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U6S2P3-noema-REG15
 type_version: 13
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION/quality round REG15 (graduated PDF-PANEL-IMAGE re-tested at current type v13; run_kind test, no star, accept_output false). Input: unit-06 S2 P3 brief + prompt from DONE PDF-SEG-DRAFT-U6S2-ravi-PROD,
   identical both sides, different real input from REG14 U6S1P2 and REG13 U6S1P1; no PANEL-IMAGE regression has run on unit-06 S2 P3. Aspect: one generated plate, no lettering (V45 max 0 glyph rows), no
@@ -250,12 +250,22 @@ critique:
   verdict: clean
   note: 'pass2 clean noema-antistall0643: pair diff only side paths/instance_id/side/history time; dep PDF-SEG-DRAFT-U6S2-ravi-PROD DONE; brief/prompt/draft pins blob-match fresh tree; composition_ref_sha sha256 of brief; standards_sha sha256 of STANDARDS.draft.json; skill_sha injected-body pin per mint_critique C51; input_sha identical both; scope unit-06/S2 P3 matches input_space; held_on empty'
   side: noema
+side_review:
+  by: noema-antistall0709
+  verdict: 'yes'
+  evidence: 'side-review wake0709: plate viewed fresh at head 319ed464 - houseboat and patrol cutter side by side centre dark void, three large warm dials (price tag, cargo, time/hourglass), many small dim plain dials/tiles ringed, no lettering; checks rerun exit 0 dims 1920x1080, content, single seam 0.147<=0.45 inset 0.352<=0.75, lettering 0 rows; P3.png byte-identical plate (counted_overlays []), plate_sha/image_sha 4cbc25bd match provenance, submit instance+result present, 0/5 sampled wrong; by != claimed_by Execute-0652'
+  at: '2026-12-19T12:12:14+00:00'
+side_reviews:
+- by: noema-antistall0709
+  verdict: 'yes'
+  at: '2026-12-19T12:12:14+00:00'
 minted_by: ravi
 history:
 - 2026-12-19T11:41:17+00:00 PLANNED->PENDING minted
 - 2026-12-19T11:45:42+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-antistall0643
 - 2026-12-19T11:53:47+00:00 CLAIMABLE->CLAIMED by Execute-0652
 - 2026-12-19T11:55:12+00:00 CLAIMED->SUBMITTED by Execute-0652
+- 2026-12-19T12:12:14+00:00 SUBMITTED->IN_REVIEW side_review yes noema-antistall0709
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept
