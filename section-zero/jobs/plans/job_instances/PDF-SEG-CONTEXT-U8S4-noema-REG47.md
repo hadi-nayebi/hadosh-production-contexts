@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U8S4-noema-REG47
 type_version: 12
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'REGRESSION round REG47 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-08
   S4 (panels P11,P12,P13,P14,P15; beats B082.4, B082.5, B082.6, B082.7, B082.8) from DONE PDF-SEGMENT-U8-ravi-REG13; REG46 covered unit-08 S3 (DONE both sides), so unit-08 S4 is the next unpaired segment
@@ -106,8 +106,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Execute-1543
+claimed_at: '2026-12-19T20:47:24+00:00'
 done_at: ''
 own_minutes: ''
 attempts: 0
@@ -132,12 +132,10 @@ standards_sha: 02ed877b55a3918d22303713c825040800d81cb2
 side: noema
 lead_inbox: inbox_noema
 context_pack: plans/job_instances/PDF-SEG-CONTEXT-U8S4-noema-REG47/context_pack.md
-skill_path: plans/job_types/_skills/PDF-SEG-CONTEXT.skill.md
 step_stamps_missing: true
 held_minutes: 0
 held_since: ''
 input_sha: 5cb7f416c72f50f20963d6cd8ed71a03e05acd6e
-skill_sha: 80910dfcd2826c70596db078712f972491688512dbac0b13790d2f31828c1bd4
 critique:
 - pass: 1
   by: TestB
@@ -157,8 +155,9 @@ minted_by: noema
 history:
 - 2026-12-19T20:15:16+00:00 PLANNED->PENDING minted
 - 2026-12-19T20:26:36+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-19T20:47:24+00:00 CLAIMABLE->CLAIMED by Execute-1543
 maker_run: ''
-kill_at: ''
+kill_at: '2026-12-19T21:07:24+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
