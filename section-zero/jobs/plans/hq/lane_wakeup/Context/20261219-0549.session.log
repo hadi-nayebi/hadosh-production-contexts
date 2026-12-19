@@ -1,0 +1,10 @@
+session_id: ctx-worker-20261219-0549-f3652f7e
+05:50:24 step 1 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0549 --side ravi --claim
+05:50:29 step 1 EXIT 4 lane_wake claim
+05:50:35 step 2 RUN grep lifecycle SUBMITTED/IN_REVIEW instances
+05:50:35 step 2 EXIT 0 listed owed
+05:50:53 step 3 RUN write TLDR picked-none exit4
+05:50:53 DECIDE picked none: lane_wake exit 4, REG22 ravi IN_REVIEW awaits other side, noema REG22 awaits own-side stamp, no xrev/pass2 eligible for Context ravi this wake
+05:50:53 step 3 EXIT 0 TLDR written
+05:50:57 step 4 RUN python3 plans/context/jobcommit.py TLDR-0549 Context wakeup picked none --files plans/hq/lane_wakeup/Context/20261219-0549.md plans/hq/lane_wakeup/Context/20261219-0549.session.log --author ravi
+05:50:58 step 4 EXIT 0 jobcommit queued

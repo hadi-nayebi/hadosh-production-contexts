@@ -7978,3 +7978,10 @@
 {"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-19T10:50:17Z"}
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "growth", "ts": "2026-12-19T10:50:18Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-19T10:50:40Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "communication", "ts": "2026-12-19T10:50:59Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T10:51:08Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-19T10:51:10Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-19T10:51:38Z"}
+{"ev": "add", "id": "A-1244", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Pass2 the 5 PENDING SEG-CONTEXT REG19-REG21 copies and mint next ravi-side TestB reservoir: after claiming REG13 ravi copy CLAIMABLE is 0, partner noema REG13 also CLAIMED", "evidence": "TestB 0549 claimed PDF-SEG-DRAFT-U11S1-ravi-REG13 sealed SUBMITTED checks 5/5; local scan CLAIMABLE 0 PENDING 5 SUBMITTED 1 noema IN_REVIEW 1 ravi CLAIMED 2 REG13 pair; resp-debt 6 oldest 20261218-1603; fresh head 78ff5a455026; repeats A-37/A-1243", "concept": "C149", "ts": "2026-12-19T10:51:52Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T10:52:00Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-19T10:52:00Z"}

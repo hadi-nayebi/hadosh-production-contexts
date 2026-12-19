@@ -1,0 +1,101 @@
+[
+ {
+  "job_id": "TLDR-B0522",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 0522 picked none critique fallback flagged",
+  "enqueued_at": 1797675895.0504084
+ },
+ {
+  "job_id": "TLDR-0547b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-0547-resp.md",
+   "hq/lane_wakeup/Context/20261219-0547-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0547 resp experience none + R53 DONE",
+  "enqueued_at": 1797677453.3237748
+ },
+ {
+  "job_id": "TLDR-0549",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2453.lock",
+   "hq/inbox_ravi/r-2453.md",
+   "hq/lane_wakeup/Context/20261219-0549-resp.md",
+   "hq/lane_wakeup/Context/20261219-0549-resp.session.log",
+   "hq/lane_wakeup/Context/20261219-0549.md",
+   "hq/lane_wakeup/Context/20261219-0549.session.log",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 72,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: sprint 0549: answer n-3098..n-3101, REG20/21 delete-remint + cross-review workers launched",
+   "catalog/done: Context wakeup 0549 picked none exit4"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 0549",
+  "enqueued_at": 1797677455.0413206
+ },
+ {
+  "job_id": "ENG-seal-05514355",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U11S1-ravi-REG13.files/submit.md",
+   "job_instances/PDF-SEG-DRAFT-U11S1-ravi-REG13.md",
+   "job_instances/PDF-SEG-DRAFT-U11S1-ravi-REG13/briefs/P1.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U11S1-ravi-REG13/briefs/P1.txt",
+   "job_instances/PDF-SEG-DRAFT-U11S1-ravi-REG13/briefs/P2.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U11S1-ravi-REG13/briefs/P2.txt",
+   "job_instances/PDF-SEG-DRAFT-U11S1-ravi-REG13/briefs/P3.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U11S1-ravi-REG13/briefs/P3.txt",
+   "job_instances/PDF-SEG-DRAFT-U11S1-ravi-REG13/draft.json"
+  ],
+  "deletes": [],
+  "lines_added": 100,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-SEG-DRAFT-U11S1-ravi-REG13, draft.j, P1.prompt., P1., P2.prompt., P2. +3 more",
+  "enqueued_at": 1797677504.5398526
+ },
+ {
+  "job_id": "SWEEP-0552",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261219-0549__testb__0549.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

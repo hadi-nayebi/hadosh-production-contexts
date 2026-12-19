@@ -1,0 +1,64 @@
+{
+ "instance_id": "PDF-SEG-DRAFT-U11S1-ravi-REG13",
+ "unit": "unit-11",
+ "segment": "S1",
+ "panels": [
+  {
+   "panel_id": "P1",
+   "beat_ids": [
+    "B095"
+   ],
+   "balloons": [],
+   "effect": "Camera zooms out from the ness token chip to the whole exploded token space; the token map slides left and dark open space opens on the right around one glowing origin with thirteen arrows.",
+   "purpose": "bridge from boat and ness adding up to boatness to whole words adding up the same way, so a phrase's words each carry a direction and together point toward boat",
+   "panel_brief": "bridge from boat and ness adding up to boatness to whole words adding up the same way, so a phrase's words each carry a direction and together point toward boat. One full-frame scene in a dark computer-space void: a single cream ness token chip close at left pulls back as the camera zooms out, the token map slides left, and the whole exploded token space opens on the right, many small cream chips scattered in depth around one glowing origin with thirteen arrows pointing outward; quiet opening frame, one continuous set, no sub-panels.",
+   "axis_labels": [],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U11S1-ravi-REG13/briefs/P1.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U11S1-ravi-REG13/briefs/P1.prompt.txt"
+  },
+  {
+   "panel_id": "P2",
+   "beat_ids": [
+    "B095.1"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P2",
+     "text": "Boat and ness added up to boatness: two pieces, one new direction."
+    },
+    {
+     "panel_id": "P2",
+     "text": "Whole words add up the same way. Take a phrase. A vessel made to travel on water."
+    }
+   ],
+   "effect": "Cream word chips appear in a row on the right of the token map, each chip with its own arrow beneath it, the arrows pointing in clearly different directions.",
+   "purpose": "bridge from boat and ness adding up to boatness to whole words adding up the same way, so a phrase's words each carry a direction and together point toward boat",
+   "panel_brief": "bridge from boat and ness adding up to boatness to whole words adding up the same way, so a phrase's words each carry a direction and together point toward boat. One full-frame scene in the same dark computer-space void, token map held at left: on the right a row of blank cream word chips appears one after another in depth, each chip carried by its own single arrow beneath it, every arrow pointing a different way, so the phrase is shown as separate directions waiting to be added; one continuous set, no sub-panels.",
+   "axis_labels": [],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U11S1-ravi-REG13/briefs/P2.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U11S1-ravi-REG13/briefs/P2.prompt.txt"
+  },
+  {
+   "panel_id": "P3",
+   "beat_ids": [
+    "B095.2"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P3",
+     "text": "Each word has its own direction."
+    },
+    {
+     "panel_id": "P3",
+     "text": "Added together, they point toward boat."
+    }
+   ],
+   "effect": "The separate arrows under the word chips slide together head-to-tail into one longer total arrow pointing toward the boat token, and the boat family of chips lights up on the token map at left.",
+   "purpose": "bridge from boat and ness adding up to boatness to whole words adding up the same way, so a phrase's words each carry a direction and together point toward boat",
+   "panel_brief": "bridge from boat and ness adding up to boatness to whole words adding up the same way, so a phrase's words each carry a direction and together point toward boat. One full-frame scene in the same dark computer-space void: the arrows beneath the cream word chips on the right slide together head-to-tail and join into one longer glowing total arrow, its tip pointing toward a boat token chip, while the boat family of chips lights up warm on the token map at left; one continuous set, no sub-panels.",
+   "axis_labels": [],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U11S1-ravi-REG13/briefs/P3.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U11S1-ravi-REG13/briefs/P3.prompt.txt"
+  }
+ ]
+}
