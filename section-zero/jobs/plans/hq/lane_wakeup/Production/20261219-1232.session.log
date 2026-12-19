@@ -1,0 +1,16 @@
+session_id: prod-1232-7867e38a
+12:33:48 step 1 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+12:33:48 step 1 EXIT 0 seen 
+12:33:48 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1232 --side ravi --run-kind production --claim
+12:33:53 step 2 EXIT 4 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Production debt=5 oldest 20261218-0110: builder pick NOT blocked 
+12:34:02 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+12:34:02 step 3 EXIT 0 🔴 REPEATED A-123 WORKER · apply Hadi 23:28 PDF focus to testing slots: ASSET-ADOPT waits, only PDF-chain types in testing; regenerate PIPELINE so slots show it · evidence: Production 2329 lane_wa
+12:34:02 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+12:34:02 step 4 EXIT 0 production 
+12:34:12 step 5 RUN python3 scan production+REG40-43
+12:34:12 step 5 EXIT 0 production scan
+12:34:27 step 6 RUN python3 full production scan
+12:34:27 step 6 EXIT 0 full scan
+12:34:49 DECIDE picked none exit4; production caught up, no ravi review/xrev/pass2 owed; route A-1414/A-699/A-1372
+12:34:54 step 7 RUN python3 plans/context/jobcommit.py TLDR-P1232 Production-1232-picked-none --files plans/hq/lane_wakeup/Production/20261219-1232.md plans/hq/lane_wakeup/Production/20261219-1232.session.log --author ravi
+12:34:54 step 7 EXIT 0 jobcommit
