@@ -1,0 +1,38 @@
+[
+ {
+  "job_id": "TLDR-B1616",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-1616.md",
+   "hq/lane_wakeup/TestB/20261219-1616.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 57,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1616 fallback review REG20 ravi",
+  "enqueued_at": 1797715188.189609
+ },
+ {
+  "job_id": "SWEEP-1621",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261219-1614-resp.md",
+   "hq/lane_wakeup/Production/20261219-1617-resp.md",
+   "hq/team_ravi/context-20261219-1618__context__1618.md",
+   "hq/team_ravi/production-20261219-1619__production__1619.md"
+  ],
+  "deletes": [],
+  "lines_added": 58,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

@@ -9443,3 +9443,7 @@
 {"ev": "add", "id": "A-1478", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "allocation", "what": "Fix REVIEW-DEADLINE fallback evidence for PDF-SEG-CONTEXT-U8S4-ravi-REG47: fallback stamp refused missing wrong-count and cite/blob/sha, overdue cross-review stuck (same class A-1417/A-1434)", "evidence": "TestB 1616 lane_wake REVIEW-DEADLINE apply failed sample-5 PDF-SEG-CONTEXT-U8S4-ravi-REG47 evidence missing wrong-count + cite/blob/sha (n-3153/n-3161); REG47 ravi IN_REVIEW, noema REG47+REG20 SUBMITTED awaiting own-side, REG21+REG22 pairs PENDING", "concept": "C188", "ts": "2026-12-19T21:19:11Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T21:19:39Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-19T21:19:39Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T21:20:46Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-19T21:20:47Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T21:20:54Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-19T21:20:55Z"}
