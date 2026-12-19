@@ -1,0 +1,12 @@
+session_id: ctx-worker-20261219-1309-24e0
+13:09:52 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo) + read OPS-LANE-WAKEUP v15 + prev 1305 TLDR/resp
+13:10:06 step 1 EXIT 0 fresh head 78af60b85b; OPS-LANE-WAKEUP v15 + prev 1305 TLDR/resp read, paired
+13:10:06 step 2 RUN python3 plans/hq/asks.py seen/open/lens --job sz-ctx-lane-tldr
+13:10:12 step 2 EXIT 0 asks seen ok, open 198 oldest A-53 REPEATED, lens growth
+13:10:12 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1309 --side ravi --claim
+13:10:28 step 3 EXIT 4 NONE claimable, 4 SKIPPED (ravi REG40/42/44 own-side, noema REG44 awaiting own side_review)
+13:10:28 step 4 RUN verify SKIPPED lifecycles + REG45 pair + noema REG43 DONE in local/fresh git
+13:10:55 step 4 EXIT 0 ravi REG40/42/44 IN_REVIEW, noema REG44 SUBMITTED awaiting own side_review, noema REG43 DONE, REG45 pair PENDING, fresh head 78af60b85b
+DECIDE picked none exit4 is correct for ravi/Context; route F1 A-89 F2 A-1425, no new ask (repeats)
+13:11:26 step 5 RUN write TLDR 20261219-1309.md + jobcommit TLDR-1309
+13:11:37 step 5 EXIT 0 QUEUED TLDR-1309 depth 8

@@ -71,7 +71,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U8S2-ravi-REG45
 type_version: 12
-lifecycle: PENDING
+lifecycle: CLAIMED
 held_on: ''
 objective: 'REGRESSION round REG45 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-08
   S2 (panels P4,P5,P6; beats B079.4, B079.5, B079.6) from DONE PDF-SEGMENT-U8-ravi-REG13; unit-08 S1 already has a context pair (R5) and REG44 covered unit-07 S5, so unit-08 S2 is the next unpaired segment
@@ -103,8 +103,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: TestB-1310
+claimed_at: '2026-12-19T18:11:40+00:00'
 done_at: ''
 own_minutes: ''
 attempts: 0
@@ -138,19 +138,28 @@ critique:
   by: ravi-sprint1249
   at: '2026-12-19T17:54:52+00:00'
   verdict: clean
-  note: 'pass1 checked twice before record (create-criticize-update x2): (1) REG45 input unit-08 S2 panels P4-P6 beats B079.4/B079.5/B079.6 index2 of 4 prev S1 per DONE PDF-SEGMENT-U8-ravi-REG13 segments.json, prev S1 context DONE, no prior U8S2 context pair (only ravi-PROD on older segmentation), next unpaired segment after REG44 U7S5, priority10 held_on empty, objective aspect matches locked B079.4 surface point B079.5 hidden path/local maps B079.6 stay on surface, no S1/S3 material. (2) recheck: pair diff side tokens+mint second only, input_sha 9aa57fa5 identical both, type v12, 3 source pins segments d8e9b4bc transcript f120a07a standards 02ed877b blob-exact at PIN 4682bdf8, standards_ids WHOLE T1-T4 V1-V45 per A-1316, deliverable check binds --unit unit-08 --segment S2 --segment-index 2 --prev-segment S1, target context_pack absent both sides; pass2 owed noema (minted_by ravi both), leave PENDING'
+  note: 'pass1 checked twice before record (create-criticize-update x2): (1) REG45 input unit-08 S2 panels P4-P6 beats B079.4/B079.5/B079.6 index2 of 4 prev S1 per DONE PDF-SEGMENT-U8-ravi-REG13 segments.json,
+    prev S1 context DONE, no prior U8S2 context pair (only ravi-PROD on older segmentation), next unpaired segment after REG44 U7S5, priority10 held_on empty, objective aspect matches locked B079.4 surface
+    point B079.5 hidden path/local maps B079.6 stay on surface, no S1/S3 material. (2) recheck: pair diff side tokens+mint second only, input_sha 9aa57fa5 identical both, type v12, 3 source pins segments
+    d8e9b4bc transcript f120a07a standards 02ed877b blob-exact at PIN 4682bdf8, standards_ids WHOLE T1-T4 V1-V45 per A-1316, deliverable check binds --unit unit-08 --segment S2 --segment-index 2 --prev-segment
+    S1, target context_pack absent both sides; pass2 owed noema (minted_by ravi both), leave PENDING'
   side: ravi
 - pass: 2
   by: noema
   at: '2026-12-19T18:07:45+00:00'
   verdict: clean
-  note: 'pass2 n-3179 non-minting side: U8 S2 P4-P6 B079.4+B079.5+B079.6 index2of4 prev S1 verified vs segments d8e9b4bc (S2 beats B079.4/B079.5/B079.6 panels P4/P5/P6 no consolidations) + transcript f120a07a B079.4 surface point B079.5 hidden path/local maps B079.6 stay on surface objective matches locked lines no S1 repeat no S3 invent pair diff side-tokens+mint second only input_sha 9aa57fa5 skill_sha 80910dfc type v12 standards whole T1-T4 V1-V45 3 source pins blob-exact at head context_pack field equals deliverable path target absent 404 both sides held_on empty pass1 clean'
+  note: 'pass2 n-3179 non-minting side: U8 S2 P4-P6 B079.4+B079.5+B079.6 index2of4 prev S1 verified vs segments d8e9b4bc (S2 beats B079.4/B079.5/B079.6 panels P4/P5/P6 no consolidations) + transcript f120a07a
+    B079.4 surface point B079.5 hidden path/local maps B079.6 stay on surface objective matches locked lines no S1 repeat no S3 invent pair diff side-tokens+mint second only input_sha 9aa57fa5 skill_sha
+    80910dfc type v12 standards whole T1-T4 V1-V45 3 source pins blob-exact at head context_pack field equals deliverable path target absent 404 both sides held_on empty pass1 clean'
   side: noema
 held_since: ''
 history:
 - 2026-12-19T17:54:31+00:00 PLANNED->PENDING minted
+- 2026-12-19T18:11:39+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-19T18:11:40+00:00 CLAIMABLE->CLAIMED by TestB-1310
 maker_run: ''
 held_minutes: 0
+kill_at: '2026-12-19T18:31:40+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

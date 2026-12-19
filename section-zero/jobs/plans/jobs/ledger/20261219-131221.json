@@ -1,0 +1,51 @@
+[
+ {
+  "job_id": "TLDR-1309",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-1309.md",
+   "hq/lane_wakeup/Context/20261219-1309.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 35,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1309 picked none exit 4",
+  "enqueued_at": 1797703888.6214743
+ },
+ {
+  "job_id": "CLAIM-TestB-1310",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U8S2-ravi-REG45.md"
+  ],
+  "deletes": [],
+  "lines_added": 14,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-SEG-CONTEXT-U8S2-ravi-REG45 by TestB-1310 before work",
+  "enqueued_at": 1797703901.230005
+ },
+ {
+  "job_id": "SWEEP-1312",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261219-1309__context__1309.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

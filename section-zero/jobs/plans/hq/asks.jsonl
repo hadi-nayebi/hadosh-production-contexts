@@ -9169,3 +9169,7 @@
 {"ev": "add", "id": "A-1432", "job": "sz-prod-lane-tldr", "kind": "NOEMA", "resp": "production", "what": "side-review PDF-SEG-CONTEXT-U7S5-noema-REG44 (SUBMITTED Forward-1300, no side_review in git) so pair can cross-review/star; REG43-noema now DONE in git so A-1424 run remainder is closed", "evidence": "Production 1308 lane_wake exit3 NONE claimable; fresh git 376b41c9b2 REG44-noema SUBMITTED claimed Forward-1300 no side_review, REG44-ravi SUBMITTED git / IN_REVIEW local, REG42-ravi IN_REVIEW git awaiting other side, REG43-noema DONE git; production 325 DONE267 HELD37 open0", "concept": "C312", "ts": "2026-12-19T18:10:01Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T18:10:06Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-19T18:10:06Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T18:11:24Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-19T18:11:25Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T18:11:56Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-19T18:11:56Z"}
