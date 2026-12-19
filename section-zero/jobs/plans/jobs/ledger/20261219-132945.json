@@ -1,0 +1,69 @@
+[
+ {
+  "job_id": "TLDR-1324",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261219-1324.md",
+   "hq/lane_wakeup/Context/20261219-1324.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 43,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1324 review noema REG45",
+  "enqueued_at": 1797704902.467059
+ },
+ {
+  "job_id": "TLDR-P1326",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-1326.md",
+   "hq/lane_wakeup/Production/20261219-1326.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 1326 picked none caught up",
+  "enqueued_at": 1797704940.3411682
+ },
+ {
+  "job_id": "TLDR-B1320",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261219-1320.md",
+   "hq/lane_wakeup/TestB/20261219-1320.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 65,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1320 cross-review noema REG45 0/5 wrong",
+  "enqueued_at": 1797704943.800078
+ },
+ {
+  "job_id": "SWEEP-1329",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-1323-resp.md",
+   "hq/team_ravi/production-20261219-1327__production__1327.md"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

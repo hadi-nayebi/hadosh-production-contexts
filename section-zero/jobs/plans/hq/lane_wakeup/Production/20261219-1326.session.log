@@ -1,0 +1,12 @@
+session_id: prod-worker-20261219-1326-a
+13:26:46 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+13:26:47 step 1 EXIT 0 fetch_ok aa5d9ec9df
+13:27:00 step 2 RUN read OPS-LANE-WAKEUP v15 + plans/AGENTS.md + job_types/AGENTS.md + prev 1323 TLDR + 1320 resp
+13:27:00 step 2 EXIT 0 prev picked none caught up, resp-debt 6, REG45-noema IN_REVIEW
+13:27:30 step 3 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; open; lens --next
+13:27:31 step 3 EXIT 0 seen; open 211 (210 REPEATED); lens production
+13:27:23 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1326 --side ravi --run-kind production --claim
+13:27:27 step 4 EXIT 3 NONE claimable; ESCALATION resp-debt debt=6 oldest 20261218-0110; running own none
+13:27:50 step 5 RUN census production + IN_REVIEW/SUBMITTED + REG44/REG45 lifecycle; git fetch muse/sz-jobs
+13:28:28 step 5 EXIT 0 production 325 DONE267 HELD37 REJECTED5 INVALIDATED11 CANCELLED5 CLAIMABLE0 SUBMITTED0; IN_REVIEW REG44-ravi+REG45-ravi only; REG45-noema DONE 18:26:50Z, REG44-noema DONE 18:13:54Z; SUBMITTED none; fresh head aa5d9ec9df
+13:28:28 step 6 DECIDE caught up, no MINT ask (coverage complete/held); A-1435 xrev now DONE, main to close; no duplicate ask

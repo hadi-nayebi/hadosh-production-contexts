@@ -1,0 +1,24 @@
+session_id: Context-1324-worker-1797704646
+13:24:15 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=10 FETCH_HEAD
+13:24:17 step 1 EXIT 0 fresh head ad0fd7f542
+13:24:24 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+13:24:25 step 2 EXIT 0 asks seen/open/lens read
+13:24:33 step 3 RUN python3 count open asks in ctx1324-asks.txt; tail lens
+13:24:33 step 3 EXIT 0 open 198 oldest A-53 lens ['production'] 
+13:24:38 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1324 --side ravi --claim
+13:24:42 step 4 EXIT 0 lane_wake claim result in scratch
+13:25:15 step 5 RUN read instance PDF-SEG-CONTEXT-U8S2-noema-REG45 front matter + partner + type deliverables
+13:25:15 step 5 EXIT 0 instance+partner read
+13:26:14 step 6 RUN deliverable check pdf_checks context noema-REG45 + Purpose count
+13:26:18 step 6 EXIT 0 deliverable check 1/1
+13:26:34 step 7 RUN sample 5 claims vs transcript B079.4-6, segments.json S2, standards 13-arrows; cite sha resolve in repo
+13:26:52 step 7 EXIT 0 sampled 5 claims wrong 0/5 cites @9085754e blobs match pins f120a07a/d8e9b4bc/02ed877b (exit line re-appended after cd in step7 subshell)
+13:26:52 step 8 RUN lifecycle recheck local+fresh FETCH_HEAD for REG44/45 both sides; census CLAIMABLE/PENDING/SUBMITTED/IN_REVIEW
+13:26:53 step 8 EXIT 0 lifecycles rechecked
+13:27:52 DECIDE cross-review evidence yes wrong 0/5, but local DONE 13:26:50 ravi-Production-agent during wake so agent must not stamp again; reuse A-244/A-89 no duplicate asks
+13:27:52 step 9 RUN write TLDR 20261219-1324.md
+13:27:52 step 9 EXIT 0 TLDR written
+13:28:06 step 10 RUN TLDR shape check bound lines once, stamps, checks, commit, actions, worker_session matches log
+13:28:06 step 10 EXIT 0 TLDR shape ok
+13:28:21 step 11 RUN python3 plans/context/jobcommit.py TLDR-1324 "Context 1324 review noema REG45" --files plans/hq/lane_wakeup/Context/20261219-1324.md plans/hq/lane_wakeup/Context/20261219-1324.session.log plans/hq/asks.jsonl --author ravi
+13:28:22 step 11 EXIT 0 queued TLDR-1324

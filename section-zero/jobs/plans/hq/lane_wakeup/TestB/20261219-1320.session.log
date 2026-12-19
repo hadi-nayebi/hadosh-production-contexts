@@ -1,0 +1,45 @@
+session_id: testb-20261219-1320-worker-a7f3
+13:20:54 DECIDE stamp 20261219-1320 from scheduled_for 13:19:40 EST, worker TestB-1320, jobcommit TLDR-B1320; read bounded_agent_jobs skill, OPS-LANE-WAKEUP v15, plans/AGENTS.md, plans/job_types/AGENTS.md before first command
+13:22:08 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format="%H %ci %s" FETCH_HEAD
+13:22:10 step 1 EXIT 0 fresh fetch muse/sz-jobs
+13:22:25 step 2 RUN ls -t plans/hq/lane_wakeup/TestB/*.md | head -20; TZ=America/New_York date "+%F %T %Z"
+13:22:25 step 2 EXIT 0 latest TestB reports listed
+13:22:41 step 3 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+13:22:41 step 3 EXIT 0 asks seen recorded
+13:22:50 step 4 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+13:22:50 step 4 EXIT 0 open asks saved to scratch/testb-1320-asks-open.txt
+13:22:56 step 5 RUN tail -5 ~/workspace/scratch/testb-1320-asks-open.txt; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+13:22:56 step 5 EXIT 0 lens printed
+13:23:16 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1320 --side ravi --claim
+13:23:27 step 6 EXIT 4 lane_wake claim exit 4, output scratch/testb-1320-lane-wake.txt
+13:23:37 step 7 RUN tail -3 plans/hq/lane_wakeup/TestB/20261219-1320.session.log
+13:23:37 step 7 EXIT 0 lane_wake exit code read from log
+13:23:59 step 8 RUN python3 census: REG44/REG45 lifecycles + CLAIMABLE/PENDING/SUBMITTED/IN_REVIEW counts in plans/job_instances
+13:23:59 step 8 EXIT 0 queue census done
+13:24:14 step 9 RUN grep front matter PDF-SEG-DRAFT-U6S2-ravi/noema-REG18 lifecycle/type/deadline/held
+13:24:14 step 9 EXIT 0 PENDING REG18 pair inspected
+13:24:25 step 10 RUN grep REG18 in asks-open; ls -l REG18 instances; grep critique/approved/minted in REG18 ravi
+13:24:25 step 10 EXIT 0 REG18 staleness checked
+13:24:37 step 11 RUN grep submitted/review/fallback lines REG44 ravi + REG45 ravi/noema instances
+13:24:37 step 11 EXIT 0 review ages checked
+13:24:52 DECIDE noema REG45 moved SUBMITTED->IN_REVIEW 18:22:20Z during wake; re-run picker, picked-none not allowed while cross-review ready
+13:24:52 step 12 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1320 --side ravi --claim (second, state changed)
+13:24:56 step 12 EXIT 0 second lane_wake exit 0
+13:25:14 step 13 RUN ls instance dirs REG45 both sides; grep deliverables/checks in noema REG45 instance
+13:25:14 step 13 EXIT 0 deliverable paths listed
+13:26:03 step 14 RUN deliverable check verbatim: pdf_checks context noema REG45 pack + purpose count =1
+13:26:05 step 14 EXIT 0 deliverable check verbatim
+13:26:20 step 15 RUN git show 9085754e transcript B079 lines + segments.json S2 + standards 13-arrows in repo
+13:26:20 step 15 EXIT 0 sample cites resolved at 9085754e
+13:26:36 step 16 RUN diff ravi vs noema REG45 context_pack.md (cite shas normalised)
+13:26:36 step 16 EXIT 1 pack diff done (1=differences found)
+13:26:59 step 17 RUN grep -h ^picked: recent TestB TLDRs review examples
+13:26:59 step 17 EXIT 0 review picked-line shape checked
+13:27:09 step 18 RUN grep picked review (non-none) in TestB TLDRs + stamps line
+13:27:10 step 18 EXIT 0 review TLDR example read
+13:27:33 step 19 RUN ls -l plans/hq/asks.jsonl; TZ=America/New_York date
+13:27:33 step 19 EXIT 0 asks ledger mtime + clock
+13:28:25 step 20 RUN TLDR bound-line counts + first line + picker step times from session log
+13:28:25 step 20 EXIT 0 TLDR shape critique pass
+13:29:00 step 21 RUN python3 plans/context/jobcommit.py TLDR-B1320 "TestB 1320 cross-review noema REG45 0/5 wrong" --files plans/hq/lane_wakeup/TestB/20261219-1320.md plans/hq/lane_wakeup/TestB/20261219-1320.session.log plans/hq/asks.jsonl --author ravi
+13:29:03 step 21 EXIT 0 jobcommit TLDR-B1320
