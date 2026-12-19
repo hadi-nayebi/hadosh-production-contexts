@@ -1,0 +1,10 @@
+session_id: Reviews-2238
+sync.py exit 0 head 17986c7fc1b21c12a3e10f2eb7ee5bf36cd22ded todo 13 core_remaining 4893
+audit.py exit 0 instances 1160 CLAIMABLE=0 SUBMITTED/IN_REVIEW=0 PENDING=1 HELD=43
+lane_wake.py --lane Reviews --worker Reviews-2238 --side noema --claim exit 3 NONE claimable; resp-debt escalation 26 picker / 27 file count; 6 mint-on-empty UNIT-PDF builder entries refused role mismatch
+mint_queue audit exit 0: 6 entries all UNIT-PDF U6-U11 noema builder vs r-2360 builders stopped; ravi R1 CANCELLED, noema R2 HELD; gate fail-closed no local tree
+DECIDE picked none, no mint (reviewer lane, builders stopped)
+DECIDE stale mint reservoir named as finding, lead drain/hold owed
+DECIDE batcher rule local-only, commit queued TLDR-2238
+UNCLEAR resp debt 26 vs 27 delta recount owed responder
+SKIP push/claim/seal remote (batcher rule, owner=main-batcher)

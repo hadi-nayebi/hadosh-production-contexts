@@ -1,0 +1,7 @@
+session_id: worker-execute-20261218-2240-919e3583
+RUN fetch.py compare f1b936d8bddd...919e3583d4e7 exit 0 (3 commits, 15 files, quota 4884/5000)
+RUN grep changed job_instances exit 0 (zero job_instances changes)
+RUN read r-2363 exit 0 (Hadi stamped Ravi U6 v6 at 80, v7 cleanup to 99, blind cold score ask)
+RUN sync-set/types/resp-debt scan exit 0 (5/5 present; OPS-LANE-TLDR@v12 OPS-LANE-RESPOND@v16; debt 85 oldest 20261216-0341-xreview-noema; Execute tail ends 2231)
+DECIDE picked none: no CLAIMABLE side:noema builder instance; r-2363 blind-score ask has no minted lane instance
+DECIDE prepare locally only, commit queued TLDR-2240 for main batcher; no remote write, no approval card

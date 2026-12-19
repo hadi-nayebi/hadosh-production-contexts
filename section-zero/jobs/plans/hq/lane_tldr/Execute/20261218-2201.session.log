@@ -1,0 +1,7 @@
+session_id: worker-execute-20261218-2201-9e16c78a
+RUN fetch.py compare fa5c9c8d4781...9e16c78a1094 exit 0 (16 commits, 99 files, quota 4785/5000)
+RUN grep lifecycle/claimed_by/side on changed job_instances exit 0 (REG13-R DONE Forward-2118; UNIT-PDF-U6-ravi-R1 CANCELLED; U8/U9/U10/U11-ravi INVALIDATED)
+RUN sync-set check exit 0 (5/5 present at head); types OPS-LANE-TLDR@v12 OPS-LANE-RESPOND@v16
+RUN resp-debt/tail scan exit 0 (debt 75 oldest 20261216-0341-xreview-noema; Execute tail ends 2137)
+DECIDE picked none: no CLAIMABLE side:noema builder instance in changed set and prior sole candidate REG13-R now DONE; U1-U5 review has no minted lane instance
+DECIDE prepare locally only, commit queued TLDR-2201 for main batcher; no remote write, no approval card

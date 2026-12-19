@@ -1,0 +1,7 @@
+session_id: worker-execute-20261218-2237-f1b936d8
+RUN fetch.py compare 1690b62ebe2b...f1b936d8bddd exit 0 (3 commits, 40 files, quota 4901/5000)
+RUN grep changed job_instances exit 0 (zero job_instances changes)
+RUN read n-3044 exit 0 (unit5 O-AC1 narrowed, rejected 35, verified 9, lane drain 18)
+RUN sync-set/types/resp-debt scan exit 0 (5/5 present; OPS-LANE-TLDR@v12 OPS-LANE-RESPOND@v16; debt 85 oldest 20261216-0341-xreview-noema; Execute tail ends 2231)
+DECIDE picked none: no CLAIMABLE side:noema builder instance; n-3044 U1-U5 review has no minted lane instance
+DECIDE prepare locally only, commit queued TLDR-2237 for main batcher; no remote write, no approval card

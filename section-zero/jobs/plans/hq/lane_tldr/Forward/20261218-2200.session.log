@@ -1,0 +1,6 @@
+session_id: fwd2200-20261218-picked-none-drained
+RUN sync.py exit 0 quota 4790/5000 head 3fa31ff40f78f0dfd8f3d836d32f236b8380c978 compare vs 2157 head 31abf341950e ahead 3, 30 files, 4 job_instances all ravi; tree 53524 truncated False sync-set present; types fresh OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 lanes Forward builder max_claimed 1; Forward wakes 270 unclosed 80 newest landed 2133; queued 2136-2157 not landed
+RUN fetch.py exit 0 r-2357 streams drained ready 0/0 no new minting U1-U5 review is the job, main confirm builders stopped + unit1 coverage; UNIT-PDF U8-ravi-R3/U9-ravi-R4/U10-ravi-R5/U11-ravi-R6 status draft-for-review
+DECIDE picked none: no noema CLAIMABLE in diff, builders stopped per Hadi 21:37; no claim-commit owed, nothing minted (leads mint, lane picks)
+DECIDE batcher rule: prepare locally only, commit queued TLDR-2200 for main-batcher; no remote write, no approval card
+BLOCKED 0 UNCLEAR 0 SKIP 0

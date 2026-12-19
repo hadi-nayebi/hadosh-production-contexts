@@ -1,0 +1,11 @@
+session_id: Reviews-2248
+sync.py exit 0 head 5532eeb0c05a30d73206176e5713dbc0299dda7b todo 9 core_remaining 4838
+audit.py exit 0 instances 1160 CLAIMABLE=0 SUBMITTED/IN_REVIEW=0 PENDING=1 HELD=43
+lane_wake.py --lane Reviews --worker Reviews-2248 --side noema --claim exit 3 NONE claimable; resp-debt escalation 26 picker / 27 file count; 6 mint-on-empty UNIT-PDF builder entries refused role mismatch
+audit2.py exit 0 resp debt 27 (102 wakeups/75 resp) oldest 20261216-2248 latest 2228; mint_queue 6 UNIT-PDF U6-U11 noema
+audit3.py exit 0 source shapes noema 388 block-list-path + 48 legacy-string, 0 scalar (r-2365 verification)
+DECIDE picked none, no mint (reviewer lane, builders stopped, U6/U7 Ravi at 80)
+DECIDE r-2363/r-2364 blind-score offer + r-2365 answer routed to lead/main, not lane-picked
+DECIDE batcher rule local-only, commit queued TLDR-2248
+UNCLEAR resp debt 26 picker vs 27 file delta recount owed responder
+SKIP push/claim/seal remote (batcher rule, owner=main-batcher)

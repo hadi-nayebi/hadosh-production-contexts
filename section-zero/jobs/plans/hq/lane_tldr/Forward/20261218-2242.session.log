@@ -1,0 +1,9 @@
+session_id: fwd2242-20261218-picked-none-drained
+RUN quota+head+compare+tree sync.py exit 0 (head 8a4b0bf3f26b, quota 4870/5000, 15-file diff from 17986c7fc1b2, zero job_instances files)
+RUN sync-set presence check exit 0 (all present, TRANSCRIPT_LOCKED x13, STANDARDS.draft.json present)
+RUN fresh type read OPS-LANE-TLDR v12 / OPS-LANE-RESPOND v16 / lanes.noema.yaml Forward builder max_claimed 1 exit 0
+RUN fetch r-2363 + r-2364 exit 0 (Hadi passed Ravi U6 v6 / U7 v4 at 80; no builder reopen, no mint)
+DECIDE picked none: 2206 census 0 CLAIMABLE + zero instance files in diff = no mint/reactivate/release; builders stopped r-2351/n-3039/r-2358
+DECIDE prepare pair locally only, commit queued TLDR-2242, owner=main-batcher; no remote write, no approval card
+SKIP lane_wake.py execution (synced-repo execution-risk; census+diff proof, same pick decision)
+RUN deliverable check 1 (TLDR shape) + check 2 (picked-none reason) — see verify.out

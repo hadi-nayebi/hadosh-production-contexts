@@ -1,0 +1,8 @@
+session_id: fwd2245-20261218-picked-none-drained
+RUN sync.py fresh head 70a57b2a151d73caede95a96191d7b02bf9f2195 quota 4854/5000 exit 0
+RUN compare 8a4b0bf3f26b...70a57b2a151d 24 files zero job_instances zero inbox exit 0
+RUN tree sync-set present all required paths exit 0
+RUN read OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 lanes.noema.yaml Forward builder max_claimed 1 exit 0
+DECIDE picked none: 2206 census 0 CLAIMABLE + zero instance diff since = still 0; builders stopped r-2351/n-3039/r-2358
+DECIDE prepare locally only queued TLDR-2245 owner main-batcher; no remote push, no approval card
+SKIP lane_wake.py execution (synced-repo execution-risk); census+diff proof, same pick decision
