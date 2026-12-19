@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U10S5-ravi-REG36
 type_version: 12
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG36 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-10
   S5 (panels P19,P20,P21,P22; beats B088.2 | B088.3 | B088.4 | B088.5) from DONE PDF-SEGMENT-U10-ravi-PROD; earlier unit-10 SEG-CONTEXT pairs are S1 CONF, S1 REG2, S2 REG33, S3 REG34 and S4 REG35, never
@@ -165,11 +165,19 @@ history:
 - 2026-12-19T15:14:36+00:00 CLAIMED->RUNNING
 - 2026-12-19T15:14:36+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U10S5-ravi-REG36/context_pack.md
 - 2026-12-19T15:16:23+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
+- 2026-12-19T15:19:42+00:00 IN_REVIEW->DONE cross-review yes by noema-antistall1013
 maker_run: TestB-1010
 held_minutes: 0
 kill_at: '2026-12-19T15:31:34+00:00'
 step_stamps_missing: true
 seal_output: plans/job_instances/PDF-SEG-CONTEXT-U10S5-ravi-REG36/context_pack.md
+reviewed_at: '2026-12-19T15:19:42+00:00'
+review_wait_minutes: 3.3
+review:
+  by: noema-antistall1013
+  verdict: 'yes'
+  evidence: 'cross-review noema-antistall1013: pack unit-10 S5 index5 carry_in unit-10/S4, standards whole T1-T4 V1-V45, exactly one Purpose, panels P19-P22 beats B088.2/B088.3/B088.4/B088.5 one per beat no consolidations per segments.json blob 18763a19, sampled 5 claims vs TRANSCRIPT_LOCKED blob 42c28f33 at cited sha 63373b98: P19/P20/P21/P22 balloons and visuals verbatim, S4 B094.2-B088.1 carry-in only, S6 B088.6-B094.1 P23-P25 excluded, thirteen-arrow and narration lines verbatim vs standards blob 02ed877b, all cites resolve at cited sha with pinned blobs; maker TestB-1010 != reviewer, side yes TestB-agent, 0/5 wrong'
+  at: '2026-12-19T15:19:42+00:00'
 side_review:
   by: TestB-agent
   verdict: 'yes'
