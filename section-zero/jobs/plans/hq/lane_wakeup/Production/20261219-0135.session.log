@@ -1,0 +1,17 @@
+session_id: prod-20261219-0135-c41d9e02
+01:35:20 step 1 RUN date; ls lane_wakeup/Production; cat OPS-LANE-WAKEUP.md
+01:35:20 step 1 EXIT 0 type v15 read; latest wake 0133
+01:35:21 step 2 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+01:35:21 step 2 EXIT 0 seen ok; 191 open asks; lens growth
+01:35:45 step 3 RUN cat 20261219-0133.md + 0133-resp.md; ls resp-debt stamps
+01:35:45 step 3 EXIT 0 0133 caught up; resp absent for 0110/0223/0446; 0133 resp exit: none
+01:35:45 step 4 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo, read-only)
+01:35:47 step 4 EXIT 0 FETCH_HEAD 30ddf872d1
+01:35:47 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0135 --side ravi --run-kind production --claim
+01:36:04 step 5 EXIT 3 NONE claimable; ESCALATION resp-debt debt=3 oldest 20261218-0110; killed none, unlocked 0, running own none
+01:36:04 step 6 DECIDE picked none is caught-up, not mint fault: verify by raw recount before reporting
+01:36:38 step 6 RUN raw front-matter recount of run_kind production + unit STATUS U6/U7/U8
+01:36:38 step 6 EXIT 0 DONE 267 REJECTED 5 INVALIDATED 11 HELD 37 all C173 CANCELLED 5; 0 SUBMITTED/CLAIMABLE/CLAIMED/IN_REVIEW; U6 v15 97, U7 v14 94, U8 v7 66 v8 rendering
+01:36:48 step 7 RUN grep lifecycle PDF-LEGIBILITY-U7-ravi-PROD-R.md
+01:36:48 step 7 EXIT 0 DONE, claimed_by TestB-0127, type_version 17 (was SUBMITTED at 0133; DONE 266->267)
+01:37:00 step 8 RUN write TLDR + session log; jobcommit TLDR-P0135
