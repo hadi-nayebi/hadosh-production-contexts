@@ -1,0 +1,16 @@
+session_id: prod-worker-20261219-0602-a1
+06:02:18 step 1 RUN date; ls OPS-LANE-WAKEUP.md OPS-LANE-RESPOND.md; git fetch -q --depth 1500 origin muse/sz-jobs
+06:02:18 step 1 EXIT 0 FETCH_HEAD e2526ce8de0d batch 06:02:03
+06:02:30 step 2 RUN read OPS-LANE-WAKEUP/RESPOND types + previous 0559 wake/resp
+06:02:30 step 2 EXIT 0 previous picked none exit3 DONE267/HELD37 U8 v21 80 xrev REG22+REG13 resp-debt 4, resp exit none (A-707 class)
+06:02:40 step 3 RUN python3 plans/hq/asks.py seen/open/lens --job sz-prod-lane-tldr
+06:02:40 step 3 EXIT 0 seen ok, 195 open A-123..A-1228, lens production
+06:02:50 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0602 --side ravi --run-kind production --claim
+06:02:55 step 4 EXIT 3 NONE claimable; ESCALATION resp-debt debt=4 oldest 20261218-0110
+06:03:00 step 5 RUN production census truncated-read + find workspace STATUS
+06:03:10 step 5 EXIT 143 truncated census undercounted (172) and find slow, killed; recomputed step 6, SKIP 0
+06:03:10 step 6 RUN full front-matter census plans/job_instances/*.md
+06:03:10 step 6 EXIT 0 production 325 DONE267 HELD37 REJECTED5 INVALIDATED11 CANCELLED5 CLAIMABLE0 SUBMITTED0; IN_REVIEW 4 (REG22 pair, REG13 pair)
+06:03:20 step 7 RUN cat unit-08 STATUS.json; sha256sum unit-08-ravi-v21.pdf
+06:03:20 step 7 EXIT 0 STATUS v21 score80 sha 32f919a2a558 matches recomputed pdf sha
+06:03:25 DECIDE picked none is caught up not mint fault; no new ask, A-949/A-707/A-1007 already carry resp-debt/exit-none/reallocation; cross-reviews listed for agent stamp, worker never stamps

@@ -1,0 +1,16 @@
+session_id: ctx-worker-20261219-0602-224b1eb8
+06:02:28 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+06:02:29 step 1 EXIT 0 fresh muse/sz-jobs fetched
+06:02:32 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; open; lens --next
+06:02:32 step 2 EXIT 0 asks seen/open/lens read
+06:02:37 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0602 --side ravi --claim
+06:02:42 step 3 EXIT see pick file lane_wake done
+06:02:45 step 4 DECIDE picked none exit4 same 4 skipped as 0559, repeat A-1217 no duplicate ask
+06:02:56 step 5 RUN write plans/hq/lane_wakeup/Context/20261219-0602.md
+06:02:56 step 5 EXIT 0 TLDR written
+06:02:59 step 6 RUN python3 plans/context/jobcommit.py TLDR-0602 Context-0602-wakeup-picked-none --files plans/hq/lane_wakeup/Context/20261219-0602.md plans/hq/lane_wakeup/Context/20261219-0602.session.log plans/hq/asks.jsonl --author ravi
+06:03:00 step 6 EXIT 14 refused review-block gate on asks.jsonl, omit ledger (sprint commits it)
+06:03:23 step 7 RUN python3 plans/context/jobcommit.py TLDR-0602 Context-0602-wakeup-picked-none --files plans/hq/lane_wakeup/Context/20261219-0602.md plans/hq/lane_wakeup/Context/20261219-0602.session.log --author ravi
+06:03:23 step 7 EXIT 14 refused: TLDR-0602 collides old GAPCLOSE job row 6202 review block; use TLDR-0602a
+06:03:32 step 8 RUN python3 plans/context/jobcommit.py TLDR-0602a Context-0602-wakeup-picked-none --files plans/hq/lane_wakeup/Context/20261219-0602.md plans/hq/lane_wakeup/Context/20261219-0602.session.log --author ravi
+06:03:32 step 8 EXIT 0 queued TLDR-0602a
