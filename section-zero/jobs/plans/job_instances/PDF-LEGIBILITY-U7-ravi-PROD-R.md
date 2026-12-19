@@ -105,7 +105,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U7-ravi-PROD-R
 type_version: 17
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'Production PDF-LEGIBILITY v17 (graduated, cleanup-to-99 gate, n-3065 agreed mint shape): judge unit-07 Ravi v11 PDF plans/context/units/unit-07/unit-07-ravi-v11.pdf (sha256 ee323a087a6052d1bc04c6564192debf860d1b53e4446c09a9726598dc7a695e,
   22 pages, landed 898d37e, claim r-2402, non-maker 91, Hadi stamp 80 on v4 structure) at phone size, every page anchor-p1..p22 pass/fail with rule and fix type; known v12 candidates P7 caption shaft crossing
@@ -165,8 +165,8 @@ redo_of: PDF-LEGIBILITY-U7-ravi-PROD
 deadline: ''
 claimed_by: TestB-0127
 claimed_at: '2026-12-19T06:28:42+00:00'
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-19T06:32:07+00:00'
+own_minutes: 3.4
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -197,7 +197,7 @@ panel_ids:
 - anchor-p20
 - anchor-p21
 - anchor-p22
-maker_run: ravi-u7v11-builder
+maker_run: TestB-0127
 chain_makers: []
 rule_ids:
 - V5
@@ -231,7 +231,7 @@ minted_by: ravi
 skill_path: plans/job_types/_skills/PDF-LEGIBILITY.skill.md
 accept_output: true
 hadi_verdict: false
-step_stamps_missing: false
+step_stamps_missing: true
 held_minutes: 0
 held_since: ''
 input_sha: 4855224918720b9cc4dbe7f34a9bfd9fca74a4a3
@@ -240,6 +240,8 @@ history:
 - 2026-12-19T06:27:50+00:00 PLANNED->PENDING minted
 - 2026-12-19T06:28:20+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-19T06:28:42+00:00 CLAIMABLE->CLAIMED by TestB-0127
+- 2026-12-19T06:32:07+00:00 CLAIMED->RUNNING
+- 2026-12-19T06:32:07+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U7-ravi-PROD-R/checklist.json
 critique:
 - pass: 1
   by: ravi-0120m
@@ -253,6 +255,7 @@ critique:
   - cleared carried held_on/step_stamps_missing/hadi_exception from clone fill before mint
 kill_at: '2026-12-19T06:48:42+00:00'
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+seal_output: plans/job_instances/PDF-LEGIBILITY-U7-ravi-PROD-R/checklist.json
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
