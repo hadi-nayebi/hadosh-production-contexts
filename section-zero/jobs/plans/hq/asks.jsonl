@@ -8941,3 +8941,11 @@
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-19T16:44:35Z"}
 {"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-19T16:45:46Z"}
 {"ev": "lens", "job": "sz-noema-liaison", "resp": "production", "ts": "2026-12-19T16:45:46Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T16:46:19Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-19T16:46:19Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T16:46:19Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-19T16:46:19Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-19T16:46:20Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "production", "ts": "2026-12-19T16:46:20Z"}
+{"ev": "add", "id": "A-1405", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint Context/ravi claimable work ahead; REG39 pair closed (ravi DONE local 11:44, noema REJECTED) and only claimable is noema-side REG39-R, Context/ravi lane starved", "evidence": "Context 1143 lane_wake exit 4 twice, SKIPPED ravi-REG39 own-side then noema-REG39-R side mismatch; census DONE858 HELD40 CLAIMABLE1(noema) REJECTED37; fresh 0389152ad4", "concept": "C149", "ts": "2026-12-19T16:46:43Z"}
+{"ev": "add", "id": "A-1406", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "main answer n-3165+n-3166 by name in one post-delivery r-note also carrying DASHBOARD 11:31; confirm REG39-ravi DONE/REG39-R CLAIMABLE flips + cross-mirror land after 17:01Z lock", "evidence": "r-2497..r-2499 sent, r-2499 answers n-3162..3164 only; dashboard11:34 block cites r-2497 created 11:18; n-3165 11:38 n-3166 11:43 unnamed; REG39-ravi DONE REG39-R CLAIMABLE queue3", "concept": "C266", "ts": "2026-12-19T16:46:48Z"}
