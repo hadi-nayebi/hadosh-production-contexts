@@ -1,0 +1,9 @@
+session_id: fwd1300-20261219-reg44
+2026-12-19T18:01Z RUN sync.py head 85172f143980 quota 4609/5000 tree 58833 truncated exit 0
+RUN fetch.py OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 lanes Forward builder max_claimed 1, prev wake 1254 REG43 submitted, r-2513, n-3177, REG44-noema CLAIMABLE REG45 PENDING, code search CLAIMABLE total 0 exit 0
+RUN fetch2.py 3 pins blob-exact, skill sha256 80910dfc matches skill_sha exit 0
+DECIDE REG44-noema CLAIMABLE front matter wins over search lag; claim before generation
+RUN claim.py recheck head b901ee2e6031 CLAIMABLE exit 0; gh_batch claim refused missing kill_at exit 3; added kill_at claimed+20m, claim landed 263b6ec2467a exit 0
+RUN build.py pack 13 claims + submit, mirror checks pdf_checks PASS Purpose count 1 container note PASS exit 0
+SKIP lane_wake.py not executed on synced code (execution-risk); fresh front-matter eligibility instead
+RUN seal.py SUBMITTED own 2 min, WAKEUP+log+instance+pack+submit one batch TLDR-1300 exit 0
