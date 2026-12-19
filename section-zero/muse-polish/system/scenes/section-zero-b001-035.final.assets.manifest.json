@@ -6324,14 +6324,14 @@
   },
   "assets/opening/muse/final/upright-language-models.webp": {
    "asset": "upright-language-models",
-   "sha256": "3440884b0ecf7d29916521f7a736c9b7fa28e554379be93b61758a3627c3aa13",
-   "bytes": 90778,
+   "sha256": "0ab4d775baff79e9e5646194e5de9881a502c0613b52d7edfffc088586824b98",
+   "bytes": 91988,
    "note": "Muse final round 2026-12-10 (remade asset, replaces assets/opening/assets/tabletop-polish/rear-title.webp). scratch-final/assets/scripts/sign_blender.py -- \"LANGUAGE MODELS\" ... (text is a parameter; materials/bevel/camera of the original sign, yaw 3, pitch -1.5, 300%, 48 samples) then scratch-final/assets/scripts/sign_finish.py (same crop as the original sign render, colour fitted to rear-title.webp); sources: oned/Transformer.blend (rendered only, --disable-autoexec, own script); font: DejaVu Serif Bold (matches the TRANSFORMER mesh). Final wording LANGUAGE MODELS (Hadi approved 2026-12-10)."
   },
   "assets/opening/muse/final/upright-language-models-warm.webp": {
    "asset": "upright-language-models-warm",
-   "sha256": "87cb86d536c9b00033575f72085aeb6278f3a79fee26bc1e3930091ebaef1837",
-   "bytes": 16020,
+   "sha256": "3fc4e45f469beb740ded8c274fdeaf93797553392c382d2a7b9f3651f6a92df9",
+   "bytes": 40642,
    "note": "Muse final round 2026-12-10 (remade asset, replaces assets/opening/muse-derived/upright-transformer-warm.webp). scratch-final/assets/scripts/sign_finish.py: same per-channel mapping as rear-title -> upright-transformer-warm (fit err 0.0)"
   },
   "assets/opening/assets/voice-01.wav": {

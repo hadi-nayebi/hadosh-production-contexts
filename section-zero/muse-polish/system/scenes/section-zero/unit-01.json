@@ -1,6 +1,6 @@
 {
  "schema": "compartments/3",
- "_readme": "compartments/3 unit file (plans/context/COMPARTMENT_HIERARCHY.md): unit level + its beats; each beat = speech audio block with words inline + SFX + visual layers. Music lives at video level (root). Anchors resolve only inside this file. B009 SPLIT (U1/U2 doneness audit 2026-12-17): B009 lives whole in this file, but sentence 1 (\"Let\u2019s try the simplest thing.\") is governed by the Unit 1 approved PDF (plans/context/units/unit-01/unit-01-APPROVED-v9.pdf) and sentences 2-3 (\"One number for every word. Say canoe is two, yacht is four, and galleon is eight.\") by the Unit 2 approved PDF (plans/context/units/unit-02-APPROVED-v5.pdf); the per-unit alignment check compares each sentence against its own PDF.",
+ "_readme": "compartments/3 unit file (plans/context/COMPARTMENT_HIERARCHY.md): unit level + its beats; each beat = speech audio block with words inline + SFX + visual layers. Music lives at video level (root). Anchors resolve only inside this file. B009 SPLIT (U1/U2 doneness audit 2026-12-17): B009 lives whole in this file, but sentence 1 (\"Let’s try the simplest thing.\") is governed by the Unit 1 approved PDF (plans/context/units/unit-01/unit-01-APPROVED-v9.pdf) and sentences 2-3 (\"One number for every word. Say canoe is two, yacht is four, and galleon is eight.\") by the Unit 2 approved PDF (plans/context/units/unit-02-APPROVED-v5.pdf); the per-unit alignment check compares each sentence against its own PDF.",
  "unit": {
   "id": "unit-01",
   "visual": {
@@ -2407,7 +2407,8 @@
         "at": 1.51,
         "pose": "overhead tray, book upper left, CRT right edge"
        }
-      ]
+      ],
+      "hinge_note": "D97 V5: U1 approved v9 P14 owns sentence 1 (push, settled overhead ~+1.5 in staging vs U2 P1 settle ~+2.5); sentences 2-3 landings are U2 v5 P2-P3, recorded here because B009 lives wholly in unit-01 (split-governance hinge)."
      },
      "choreography": {
       "idea": "let's try the simplest thing",
@@ -2472,6 +2473,162 @@
        "exit": {
         "kind": "carry"
        }
+      },
+      {
+       "id": "number-line@B009",
+       "role": "element",
+       "time": [
+        2.597,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "land"
+       },
+       "why": "'One number for every word': thin dark-green number line with ticks appears across the lower tray (U2 P2); measured in window +2.41..+3.31, anchored to 'every' (w09) inside that window",
+       "src": "unit-02 approved v5 PDF P2-P3 + unit-02/VISUAL_NARRATION_v5.md B009 (P2 frame beat +3.92, P3 frame beat +6.72)",
+       "pulse": {
+        "at": 2.597,
+        "word": "B009.w09",
+        "kind": "TARGET"
+       },
+       "exit": {
+        "kind": "carry"
+       },
+       "film": "evidence/B009/extra (L1 2026-12-19 ~17:00 EST): +2.41 empty tray; +3.31 line; +3.74 line only; +3.84 canoe in; +4.91 2; +5.51 yacht+4; +6.61 galleon; +7.21 8",
+       "gap": "D97 V5"
+      },
+      {
+       "id": "canoe@B009",
+       "role": "element",
+       "time": [
+        3.8,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "land"
+       },
+       "why": "'Say canoe': wooden canoe sticker lands above the line's left part with cream 'canoe' label (U2 P2 frame +3.92); measured landing between +3.74 and +3.84 = w12 'canoe' 3.800",
+       "src": "unit-02 approved v5 PDF P2-P3 + unit-02/VISUAL_NARRATION_v5.md B009 (P2 frame beat +3.92, P3 frame beat +6.72)",
+       "pulse": {
+        "at": 3.8,
+        "word": "B009.w12",
+        "kind": "TARGET"
+       },
+       "exit": {
+        "kind": "carry"
+       },
+       "film": "evidence/B009/extra (L1 2026-12-19 ~17:00 EST): +2.41 empty tray; +3.31 line; +3.74 line only; +3.84 canoe in; +4.91 2; +5.51 yacht+4; +6.61 galleon; +7.21 8",
+       "gap": "D97 V5"
+      },
+      {
+       "id": "numeral-2@B009",
+       "role": "element",
+       "time": [
+        4.539,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "fade"
+       },
+       "why": "'Say canoe is two': green numeral 2 prints under the line below canoe (U2 P3)",
+       "src": "unit-02 approved v5 PDF P2-P3 + unit-02/VISUAL_NARRATION_v5.md B009 (P2 frame beat +3.92, P3 frame beat +6.72)",
+       "pulse": {
+        "at": 4.539,
+        "word": "B009.w14",
+        "kind": "TARGET"
+       },
+       "exit": {
+        "kind": "carry"
+       },
+       "film": "evidence/B009/extra (L1 2026-12-19 ~17:00 EST): +2.41 empty tray; +3.31 line; +3.74 line only; +3.84 canoe in; +4.91 2; +5.51 yacht+4; +6.61 galleon; +7.21 8",
+       "gap": "D97 V5"
+      },
+      {
+       "id": "yacht+numeral-4@B009",
+       "role": "element",
+       "time": [
+        5.426,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "land"
+       },
+       "why": "'yacht is four': white motor-yacht sticker lands right of canoe with cream label; numeral 4 prints under it on 'four' (U2 P3); numeral 4 is on screen at +5.51, before 'four' (w17 5.637), so it lands with the yacht at w15, not on w17",
+       "src": "unit-02 approved v5 PDF P2-P3 + unit-02/VISUAL_NARRATION_v5.md B009 (P2 frame beat +3.92, P3 frame beat +6.72)",
+       "pulse": {
+        "at": 5.426,
+        "word": "B009.w15",
+        "kind": "TARGET"
+       },
+       "exit": {
+        "kind": "carry"
+       },
+       "film": "evidence/B009/extra (L1 2026-12-19 ~17:00 EST): +2.41 empty tray; +3.31 line; +3.74 line only; +3.84 canoe in; +4.91 2; +5.51 yacht+4; +6.61 galleon; +7.21 8",
+       "gap": "D97 V5"
+      },
+      {
+       "id": "galleon@B009",
+       "role": "element",
+       "time": [
+        6.397,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "land"
+       },
+       "why": "'and galleon is eight': tall-masted galleon sticker lands at the right with cream label (U2 P3)",
+       "src": "unit-02 approved v5 PDF P2-P3 + unit-02/VISUAL_NARRATION_v5.md B009 (P2 frame beat +3.92, P3 frame beat +6.72)",
+       "pulse": {
+        "at": 6.397,
+        "word": "B009.w19",
+        "kind": "TARGET"
+       },
+       "exit": {
+        "kind": "carry"
+       },
+       "film": "evidence/B009/extra (L1 2026-12-19 ~17:00 EST): +2.41 empty tray; +3.31 line; +3.74 line only; +3.84 canoe in; +4.91 2; +5.51 yacht+4; +6.61 galleon; +7.21 8",
+       "gap": "D97 V5"
+      },
+      {
+       "id": "numeral-8@B009",
+       "role": "element",
+       "time": [
+        7.072,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "fade"
+       },
+       "why": "'eight': numeral 8 fades in under the galleon, still fading at P3's frame +6.72 (approved as is, U2 P3 'late against galleon is eight')",
+       "src": "unit-02 approved v5 PDF P2-P3 + unit-02/VISUAL_NARRATION_v5.md B009 (P2 frame beat +3.92, P3 frame beat +6.72)",
+       "pulse": {
+        "at": 7.072,
+        "word": "B009.w21",
+        "kind": "TARGET"
+       },
+       "exit": {
+        "kind": "carry"
+       },
+       "film": "evidence/B009/extra (L1 2026-12-19 ~17:00 EST): +2.41 empty tray; +3.31 line; +3.74 line only; +3.84 canoe in; +4.91 2; +5.51 yacht+4; +6.61 galleon; +7.21 8",
+       "gap": "D97 V5"
       }
      ]
     }

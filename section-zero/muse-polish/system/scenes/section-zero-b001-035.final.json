@@ -2110,6 +2110,498 @@
    "src_complete": true
   }
  ],
+ "scenes": [
+  {
+   "id": "U1-S1",
+   "unit": "U01",
+   "pdf_unit": "U1",
+   "beats": [
+    "B001",
+    "B004"
+   ],
+   "title": "The question: words into numbers (wide workshop, WORDS / ENGLISH / NUMBERS, the card)",
+   "src": "U1 APPROVED v9 p2-p3 P1-P6",
+   "visual": {
+    "nodes": []
+   }
+  },
+  {
+   "id": "U1-S2",
+   "unit": "U01",
+   "pdf_unit": "U1",
+   "beats": [
+    "B005",
+    "B006"
+   ],
+   "title": "The contract: the route forks, the next move (card fork, CRT diagram)",
+   "src": "U1 APPROVED v9 p3-p4 P7-P8",
+   "visual": {
+    "nodes": []
+   }
+  },
+  {
+   "id": "U1-S3",
+   "unit": "U01",
+   "pdf_unit": "U1",
+   "beats": [
+    "B007",
+    "B008"
+   ],
+   "title": "The model Google built; the table clears and the tray arrives",
+   "src": "U1 APPROVED v9 p4-p5 P9-P13",
+   "visual": {
+    "nodes": []
+   }
+  },
+  {
+   "id": "U1-S4",
+   "unit": "U02",
+   "pdf_unit": "U1",
+   "beats": [
+    "B009",
+    "B009"
+   ],
+   "title": "Hinge: the camera pushes down onto the tray, one number per word",
+   "src": "U1 APPROVED v9 p5 P14 + U2 APPROVED v5 p2 P1-P3",
+   "visual": {
+    "nodes": []
+   }
+  },
+  {
+   "id": "U2-S1",
+   "unit": "U02",
+   "pdf_unit": "U2",
+   "beats": [
+    "B010",
+    "B011"
+   ],
+   "title": "A number as a name tag (the lookup, the green label)",
+   "src": "U2 APPROVED v5 p2 P4-P5",
+   "visual": {
+    "nodes": []
+   }
+  },
+  {
+   "id": "U2-S2",
+   "unit": "U02",
+   "pdf_unit": "U2",
+   "beats": [
+    "B012",
+    "B015"
+   ],
+   "title": "Only the numbers: \"twice\" belongs to the numbers, not the words",
+   "src": "U2 APPROVED v5 p3-p4 P6-P14",
+   "visual": {
+    "nodes": []
+   }
+  },
+  {
+   "id": "U2-S3",
+   "unit": "U02",
+   "pdf_unit": "U2",
+   "beats": [
+    "B016",
+    "B018"
+   ],
+   "title": "The size line and the galleon's era: every move is a size move",
+   "src": "U2 APPROVED v5 p4-p5 P15-P21",
+   "visual": {
+    "nodes": []
+   }
+  },
+  {
+   "id": "U2-S4",
+   "unit": "U02",
+   "pdf_unit": "U2",
+   "beats": [
+    "B019",
+    "B020"
+   ],
+   "title": "Recap and the open question (register, leaf and key cards)",
+   "src": "U2 APPROVED v5 p6 P22-P25",
+   "visual": {
+    "nodes": []
+   }
+  },
+  {
+   "id": "U2-S5",
+   "unit": "U03",
+   "pdf_unit": "U2",
+   "beats": [
+    "B021",
+    "B021"
+   ],
+   "title": "Hinge: \"You guessed it right\" - a second number, the plane",
+   "src": "U2 APPROVED v5 p6 P26 + U3 APPROVED v5 p2 P1-P3",
+   "visual": {
+    "nodes": []
+   }
+  },
+  {
+   "id": "U3-S1",
+   "unit": "U03",
+   "pdf_unit": "U3",
+   "beats": [
+    "B022",
+    "B023"
+   ],
+   "title": "The galleon climbs: history gets the vertical axis",
+   "src": "U3 APPROVED v5 p2 P4-P6",
+   "visual": {
+    "nodes": []
+   }
+  },
+  {
+   "id": "U3-S2",
+   "unit": "U03",
+   "pdf_unit": "U3",
+   "beats": [
+    "B024",
+    "B026"
+   ],
+   "title": "Yacht and runabout find their places; line against plane",
+   "src": "U3 APPROVED v5 p3 P7-P10",
+   "visual": {
+    "nodes": []
+   }
+  },
+  {
+   "id": "U3-S3",
+   "unit": "U03",
+   "pdf_unit": "U3",
+   "beats": [
+    "B027",
+    "B030"
+   ],
+   "title": "Arrows from the centre: direction says more than one number",
+   "src": "U3 APPROVED v5 p4-p5 P11-P19",
+   "visual": {
+    "nodes": []
+   }
+  },
+  {
+   "id": "U3-S4",
+   "unit": "U03",
+   "pdf_unit": "U3",
+   "beats": [
+    "B031",
+    "B033"
+   ],
+   "title": "The fan of vessel words; keep that picture",
+   "src": "U3 APPROVED v5 p5-p6 P20-P25",
+   "visual": {
+    "nodes": []
+   }
+  },
+  {
+   "id": "U3-S5",
+   "unit": "U04",
+   "pdf_unit": "U3",
+   "beats": [
+    "B034",
+    "B035.1"
+   ],
+   "title": "Speedboat vs houseboat: speed needs its own direction",
+   "src": "U3 APPROVED v5 p7 P26-P30",
+   "visual": {
+    "nodes": []
+   }
+  },
+  {
+   "id": "U3-S6",
+   "unit": "U04",
+   "pdf_unit": "U3",
+   "beats": [
+    "B036",
+    "B036"
+   ],
+   "title": "Hinge: the camera drops to the low view, a third number straight up",
+   "src": "U3 APPROVED v5 p7 P31 + U4 APPROVED v7 p2 P1-P2",
+   "visual": {
+    "nodes": []
+   }
+  },
+  {
+   "id": "U4-S1",
+   "unit": "U04",
+   "pdf_unit": "U4",
+   "beats": [
+    "B037",
+    "B038"
+   ],
+   "title": "A reference speed; the speedboat rises, its mark stays put",
+   "src": "U4 APPROVED v7 p2-p3 P3-P6",
+   "visual": {
+    "nodes": []
+   }
+  },
+  {
+   "id": "U4-S2",
+   "unit": "U04",
+   "pdf_unit": "U4",
+   "beats": [
+    "B039",
+    "B041"
+   ],
+   "title": "The speed map: the 13-ray flower, the kept picture, the search",
+   "src": "U4 APPROVED v7 p3-p4 P7-P9",
+   "visual": {
+    "nodes": []
+   }
+  },
+  {
+   "id": "U4-S3",
+   "unit": "U04",
+   "pdf_unit": "U4",
+   "beats": [
+    "B042",
+    "B045"
+   ],
+   "title": "Houseboat and cutter: where does purpose show up?",
+   "src": "U4 APPROVED v7 p4-p5 P10-P15",
+   "visual": {
+    "nodes": []
+   }
+  },
+  {
+   "id": "U4-S4",
+   "unit": "U04",
+   "pdf_unit": "U4",
+   "beats": [
+    "B046",
+    "B047"
+   ],
+   "title": "A fourth number: no direction left in the room",
+   "src": "U4 APPROVED v7 p5-p6 P16-P17",
+   "visual": {
+    "nodes": []
+   }
+  },
+  {
+   "id": "U4-S5",
+   "unit": "U04",
+   "pdf_unit": "U4",
+   "beats": [
+    "B048",
+    "B048"
+   ],
+   "title": "Step inside the computer (camera travels to the screen)",
+   "src": "U4 APPROVED v7 p6 P18 + U5 APPROVED v7 p4 P1",
+   "visual": {
+    "nodes": []
+   }
+  },
+  {
+   "id": "U5-S1",
+   "unit": "U05",
+   "pdf_unit": "U5",
+   "beats": [
+    "B049",
+    "B049.1"
+   ],
+   "title": "The first photograph: its arrows lift out, background stripped",
+   "src": "U5 APPROVED v7 p4-p9 P100 P104 P2 P3 P101 P102 P4 P103 P107 P5",
+   "visual": {
+    "nodes": []
+   }
+  },
+  {
+   "id": "U5-S2",
+   "unit": "U05",
+   "pdf_unit": "U5",
+   "beats": [
+    "B050",
+    "B050"
+   ],
+   "title": "The speed print: speed gets its own axis, rise and sink",
+   "src": "U5 APPROVED v7 p9-p11 P6 P108 P7 P120",
+   "visual": {
+    "nodes": []
+   }
+  },
+  {
+   "id": "U5-S3",
+   "unit": "U05",
+   "pdf_unit": "U5",
+   "beats": [
+    "B051",
+    "B052"
+   ],
+   "title": "One orbit, one swing head-on: one more direction, room in here",
+   "src": "U5 APPROVED v7 p11-p14 P8 P121 P9 P122 P10 P124 P11",
+   "visual": {
+    "nodes": []
+   }
+  },
+  {
+   "id": "U5-S4",
+   "unit": "U05",
+   "pdf_unit": "U5",
+   "beats": [
+    "B052.1",
+    "B053.1"
+   ],
+   "title": "The far origin: pull back along the shafts, two ways to draw",
+   "src": "U5 APPROVED v7 p15-p21 P12 P13 P123 P14 P105 P15 P106 P16 P110 P111 P17 P112 P18 P113",
+   "visual": {
+    "nodes": []
+   }
+  },
+  {
+   "id": "U5-S5",
+   "unit": "U05",
+   "pdf_unit": "U5",
+   "beats": [
+    "B054",
+    "B055"
+   ],
+   "title": "Pointing the same way all along; the average named boatness",
+   "src": "U5 APPROVED v7 p22-p28 P19 P126 P20 P21 P134 P131 P22 P132 P23 P24 P133 P25 P135",
+   "visual": {
+    "nodes": []
+   }
+  },
+  {
+   "id": "U5-S6",
+   "unit": "U05",
+   "pdf_unit": "U5",
+   "beats": [
+    "B056",
+    "B056"
+   ],
+   "title": "Back to the local origin: the second photograph returns",
+   "src": "U5 APPROVED v7 p28-p30 P26 P114 P27 P141",
+   "visual": {
+    "nodes": []
+   }
+  },
+  {
+   "id": "U6-S1",
+   "unit": "U05",
+   "pdf_unit": "U6",
+   "beats": [
+    "B057",
+    "B059"
+   ],
+   "title": "The workshop map's limit, held at the local view (houseboat, cutter, three axes)",
+   "src": "U6 ravi v16 (accepted 2026-12-19) p3-p6 P1-P8",
+   "visual": {
+    "nodes": []
+   }
+  },
+  {
+   "id": "U6-S2",
+   "unit": "U05",
+   "pdf_unit": "U6",
+   "beats": [
+    "B059.1",
+    "B061"
+   ],
+   "title": "A different three: the slot machine, arrows swing into bundles by use",
+   "src": "U6 ravi v16 (accepted 2026-12-19) p7-p10 P9-P16",
+   "visual": {
+    "nodes": []
+   }
+  },
+  {
+   "id": "U6-S3",
+   "unit": "U05",
+   "pdf_unit": "U6",
+   "beats": [
+    "B062",
+    "B064"
+   ],
+   "title": "The little step and its copy: it points toward house",
+   "src": "U6 ravi v16 (accepted 2026-12-19) p11-p13 P17-P22",
+   "visual": {
+    "nodes": []
+   }
+  },
+  {
+   "id": "U6-S4",
+   "unit": "U05",
+   "pdf_unit": "U6",
+   "beats": [
+    "B065",
+    "B065"
+   ],
+   "title": "Closer: the house arrow resolves into a cluster, its average",
+   "src": "U6 ravi v16 (accepted 2026-12-19) p14 P23-P24",
+   "visual": {
+    "nodes": []
+   }
+  },
+  {
+   "id": "U7-S1",
+   "unit": "U05",
+   "pdf_unit": "U7",
+   "beats": [
+    "B066",
+    "B067"
+   ],
+   "title": "House local map: floor area and age, two look-alikes",
+   "src": "U7 ravi v17 (accepted 2026-12-19) p3-p5 P100 P1-P4",
+   "visual": {
+    "nodes": []
+   }
+  },
+  {
+   "id": "U7-S2",
+   "unit": "U05",
+   "pdf_unit": "U7",
+   "beats": [
+    "B068",
+    "B068.1"
+   ],
+   "title": "A third number: material pulls the cabin and cottage apart",
+   "src": "U7 ravi v17 (accepted 2026-12-19) p5-p8 P103 P5 P6 P102 P7 P8",
+   "visual": {
+    "nodes": []
+   }
+  },
+  {
+   "id": "U7-S3",
+   "unit": "U05",
+   "pdf_unit": "U7",
+   "beats": [
+    "B071",
+    "B076"
+   ],
+   "title": "Pull back: the shared direction for house, the material steps",
+   "src": "U7 ravi v17 (accepted 2026-12-19) p8-p10 P104 P9-P12",
+   "visual": {
+    "nodes": []
+   }
+  },
+  {
+   "id": "U7-S4",
+   "unit": "U05",
+   "pdf_unit": "U7",
+   "beats": [
+    "B073",
+    "B072"
+   ],
+   "title": "The boat steps sort kinds; boats and houses trace back to one origin",
+   "src": "U7 ravi v17 (accepted 2026-12-19) p11-p13 P105 P13-P16",
+   "visual": {
+    "nodes": []
+   }
+  },
+  {
+   "id": "U7-S5",
+   "unit": "U06",
+   "pdf_unit": "U7",
+   "beats": [
+    "B078",
+    "B079"
+   ],
+   "title": "Concept space: the directions regroup into families, room for many more",
+   "src": "U7 ravi v17 (accepted 2026-12-19) p13-p18 P107 P17-P23 P106 P108",
+   "visual": {
+    "nodes": []
+   }
+  }
+ ],
  "beats": [
   {
    "$include": "section-zero/b001-005.json#/beats"
@@ -7593,12 +8085,12 @@
   },
   "upright-language-models": {
    "src": "assets/opening/muse/final/upright-language-models.webp",
-   "sha256": "3440884b0ecf7d29916521f7a736c9b7fa28e554379be93b61758a3627c3aa13",
+   "sha256": "0ab4d775baff79e9e5646194e5de9881a502c0613b52d7edfffc088586824b98",
    "note": "Muse final round 2026-12-10 (remade asset, replaces assets/opening/assets/tabletop-polish/rear-title.webp). scratch-final/assets/scripts/sign_blender.py -- \"LANGUAGE MODELS\" ... (text is a parameter; materials/bevel/camera of the original sign, yaw 3, pitch -1.5, 300%, 48 samples) then scratch-final/assets/scripts/sign_finish.py (same crop as the original sign render, colour fitted to rear-title.webp); sources: oned/Transformer.blend (rendered only, --disable-autoexec, own script); font: DejaVu Serif Bold (matches the TRANSFORMER mesh). Final wording LANGUAGE MODELS (Hadi approved 2026-12-10)."
   },
   "upright-language-models-warm": {
    "src": "assets/opening/muse/final/upright-language-models-warm.webp",
-   "sha256": "87cb86d536c9b00033575f72085aeb6278f3a79fee26bc1e3930091ebaef1837",
+   "sha256": "3fc4e45f469beb740ded8c274fdeaf93797553392c382d2a7b9f3651f6a92df9",
    "note": "Muse final round 2026-12-10 (remade asset, replaces assets/opening/muse-derived/upright-transformer-warm.webp). scratch-final/assets/scripts/sign_finish.py: same per-channel mapping as rear-title -> upright-transformer-warm (fit err 0.0)"
   },
   "label-size": {

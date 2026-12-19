@@ -100,7 +100,10 @@
       "layer": "count",
       "why": "held - draft: needs Hadi"
      }
-    ]
+    ],
+    "keep_legacy_picture": true,
+    "keep_reason": "Legacy picture compared with U1 v9 P8 (approved PDF panels are frames of our own player, VISUAL_NARRATION appendix): junction ring glows at the fork, the CRT trades LLM for the same fork diagram and a next-step dot appears; card with forked route + pencil stays front right; camera wide and still. Kept: no TARGET item for this beat in the approved panel text; G6 frames in hidden_files/video_build/evidence/B006/ (G6 start+0.3 / mid / end-0.3) checked by eye against the panel by W7 before landing.",
+    "keep_panels": "U1 v9 P8"
    },
    "audio": {
     "voice": "clean voice-only file(s), one per line: assets/voice/lines/B006_find-the-next-move.wav, assets/voice/lines/B007_voice_language-models.wav",
@@ -306,7 +309,10 @@
       "layer": "book",
       "why": "held - draft: needs Hadi"
      }
-    ]
+    ],
+    "keep_legacy_picture": true,
+    "keep_reason": "Legacy picture compared with U1 v9 P9-P11 (approved PDF panels are frames of our own player, VISUAL_NARRATION appendix): WORDS pulse on \"words\", \"1, 2, 3...\" brightens on \"numbers\", fork fades from the CRT, bulb on the CRT lights, LANGUAGE MODELS sign settles on the back bench, Google wipes onto the screen after it is spoken; camera wide and still. Kept: no TARGET item for this beat in the approved panel text; G6 frames in hidden_files/video_build/evidence/B007/ (G6 start+0.3 / mid / end-0.3) checked by eye against the panel by W7 before landing.",
+    "keep_panels": "U1 v9 P9-P11"
    },
    "audio": {
     "voice": "clean voice-only file(s), one per line: assets/voice/lines/B007_voice_language-models.wav",
@@ -467,7 +473,10 @@
       "layer": "computer",
       "why": "stays on the table, as in the cut - draft: needs Hadi"
      }
-    ]
+    ],
+    "keep_legacy_picture": true,
+    "keep_reason": "Legacy picture compared with U1 v9 P12-P13 (approved PDF panels are frames of our own player, VISUAL_NARRATION appendix): table front clears (words, card, pencil gone, dictionary closes), sign leaves the bench, screen goes dark, pale ceramic tray with teal rim drops onto the table centre; camera wide and still. Kept: no TARGET item for this beat in the approved panel text; G6 frames in hidden_files/video_build/evidence/B008/ (G6 start+0.3 / mid / end-0.3) checked by eye against the panel by W7 before landing.",
+    "keep_panels": "U1 v9 P12-P13"
    },
    "audio": {
     "voice": "clean voice-only file(s), one per line: assets/opening/assets/voice-08.wav, assets/opening/assets/one-number/voice-09.wav",
@@ -529,7 +538,54 @@
       "layer": "teaching",
       "why": "the rule draws in; canoe, yacht and galleon land with plaques; 2, 4 and 8 appear under them - draft: needs Hadi"
      }
-    ]
+    ],
+    "keep_legacy_picture": true,
+    "keep_reason": "D97 V5 (FIX-V5). Checked against U1 v9 P14 (sentence 1 push onto the tray) and U2 v5 P1-P3 (sentences 2-3: number line + canoe on 'One number for every word', yacht/galleon stickers + numerals 2/4/8 as each is spoken, 8 still fading at +6.72). Staging legacy picture captured 2026-12-19 (W7): +1.42 push nearly settled over the empty tray, +3.92 line + canoe, +5.50 yacht + 2 + 4, +6.72 galleon (8 not yet), +7.40 8 in. All landings happen inside B009 on their words, so the picture matches the approved panels and is kept; the missing piece was the record: the landings now live as word-anchored layers below and in unit-01.json B009 (split-governance hinge).",
+    "landings": [
+     {
+      "id": "number-line",
+      "word": "B009.w09",
+      "at": 2.597,
+      "panel": "U2 v5 P2",
+      "what": "number line with ticks (measured +2.41..+3.31)"
+     },
+     {
+      "id": "canoe",
+      "word": "B009.w12",
+      "at": 3.8,
+      "panel": "U2 v5 P2",
+      "what": "canoe sticker + cream 'canoe' label (measured +3.74..+3.84)"
+     },
+     {
+      "id": "numeral-2",
+      "word": "B009.w14",
+      "at": 4.539,
+      "panel": "U2 v5 P3",
+      "what": "green 2 under canoe"
+     },
+     {
+      "id": "yacht+numeral-4",
+      "word": "B009.w15",
+      "at": 5.426,
+      "panel": "U2 v5 P3",
+      "what": "yacht sticker + label with 4 under it (4 on screen at +5.51, before 'four' w17 5.637)"
+     },
+     {
+      "id": "galleon",
+      "word": "B009.w19",
+      "at": 6.397,
+      "panel": "U2 v5 P3",
+      "what": "galleon sticker + label"
+     },
+     {
+      "id": "numeral-8",
+      "word": "B009.w21",
+      "at": 7.072,
+      "panel": "U2 v5 P3",
+      "what": "8 fades in under galleon (approved late)"
+     }
+    ],
+    "landings_note": "at = beat-local seconds = word t0 from unit-01.json B009 audio.words (lead_s 0.0). Rendering stays with the legacy teaching layer; these entries are the beat container's record of what the approved PDFs require at each word, checked by capture."
    },
    "audio": {
     "voice": "clean voice-only file(s), one per line: assets/opening/assets/one-number/voice-09.wav",
@@ -653,7 +709,10 @@
       "layer": "teaching",
       "why": "a counter carrying \"4\" arrives, the 4 swells, a stroke runs from the 4 up the list, and yacht lights up - draft: needs Hadi"
      }
-    ]
+    ],
+    "keep_legacy_picture": true,
+    "keep_reason": "Legacy picture compared with U2 v5 P4 (approved PDF panels are frames of our own player, VISUAL_NARRATION appendix): camera locked overhead; only the lookup moves: dark-green \"4\" counter arrives under the printed 4 and a thin brass stroke runs up to the yacht label; boats, labels, line and 2/4/8 hold. Kept: no TARGET item for this beat in the approved panel text; G6 frames in hidden_files/video_build/evidence/B010/ (G6 start+0.3 / mid / end-0.3) checked by eye against the panel by W7 before landing.",
+    "keep_panels": "U2 v5 P4"
    },
    "audio": {
     "voice": "clean voice-only file(s), one per line: assets/opening/review-source/voice-10-revised.wav",
