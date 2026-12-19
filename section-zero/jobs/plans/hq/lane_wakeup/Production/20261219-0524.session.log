@@ -1,0 +1,14 @@
+session_id: prod-worker-20261219-0524-7b1e04d2
+05:23:54 step 1 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+05:23:54 step 1 EXIT 0 seen; open 195 lines all REPEATED; lens truth
+05:24:00 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+05:24:02 step 2 EXIT 0 FETCH_HEAD 8e94aa3d6400 batch 05:23:05
+05:24:14 step 3 RUN read OPS-LANE-WAKEUP.md + plans AGENTS + previous 0521 wake/resp
+05:24:14 step 3 EXIT 0 previous picked none exit4, resp exit: none
+05:24:30 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0524 --side ravi --run-kind production --claim
+05:24:48 step 4 EXIT 4 NONE claimable; SKIPPED PDF-LEGIBILITY-U8-noema-R53 side noema != ravi; ESCALATION resp-debt debt=4 oldest 20261218-0110
+DECIDE picked none is caught-up, not mint fault: census next
+05:27:09 step 5 RUN grep production census plans/job_instances
+05:27:09 step 5 EXIT 0 DONE 267 HELD 37 CANCELLED 5 INVALIDATED 11 REJECTED 5, 0 CLAIMABLE/SUBMITTED
+05:27:20 step 6 RUN truth lens: unit-08 STATUS.json vs score-v17.md; asks open recount
+05:27:34 step 6 EXIT 0 STATUS v17 score 79 state v18 rendering, sha in score file matches; open asks 195 all REPEATED
