@@ -1,0 +1,56 @@
+[
+ {
+  "job_id": "TLDR-B2221",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-2221.md",
+   "hq/lane_wakeup/TestB/20261218-2221.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 2221 picked none exit3 tenth starved wake A-1079",
+  "enqueued_at": 1797650598.0636961
+ },
+ {
+  "job_id": "TLDR-2219",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-2219-resp.md",
+   "hq/lane_wakeup/Context/20261218-2219-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 2219",
+  "enqueued_at": 1797650602.0312786
+ },
+ {
+  "job_id": "TLDR-2222",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-2221-resp.md",
+   "hq/lane_wakeup/TestB/20261218-2221-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 2221 accept",
+  "enqueued_at": 1797650634.0223653
+ }
+]

@@ -1,0 +1,15 @@
+session_id: ad8063d1-fc10-4587-b8d8-4d159821e858
+22:21:10 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+22:21:17 step 1 EXIT 0 FETCH_HEAD f50cbbca68 batch 22:20:21
+22:21:20 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md and previous TestB 20261218-2218 pair
+22:21:20 step 2 EXIT 0 OPS-LANE-WAKEUP v15; previous picked none exit3 ninth wake, resp present
+22:21:25 step 3 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; open; lens --next
+22:21:27 step 3 EXIT 0 seen ok, 137 open oldest A-37 age 664 runs/3071m, lens truth
+22:21:39 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2221 --side ravi --claim
+22:22:13 step 4 EXIT 3 NONE claimable, running own none, blocked own none, ESCALATION resp-debt debt=5 oldest 20261218-1603, no mint-on-empty line
+22:22:20 step 5 RUN census plans/job_instances/*.md lifecycle counts
+22:22:21 step 5 EXIT 0 1155 instances, 0 SUBMITTED/IN_REVIEW/CLAIMABLE, so 0 owed review/cross-review/pass-2
+22:22:20 DECIDE picked none is true empty queue, not picker hiding work; mint ask required
+22:22:42 step 6 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind MINT --resp production --concept C149
+22:22:42 step 6 EXIT 0 A-1079
+22:22:50 step 7 RUN write TLDR 20261218-2221.md and jobcommit TLDR-B2221
