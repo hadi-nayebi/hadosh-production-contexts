@@ -1,0 +1,26 @@
+session_id: testb-worker-20261219-0704-4fee2795
+07:05:09 step 1 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md; git fetch; asks seen/open/lens; lane_wake claim
+07:05:37 step 1 EXIT 0 claimed PDF-SEG-CONTEXT-U13S6-ravi-REG27, resp-debt 6 oldest 20261218-1603, fresh 6356389220, asks 254 open oldest A-37 821 runs, lens truth
+07:05:37 step 2 RUN read instructions file ~/workspace/scratch/claims/TestB-0704-PDF-SEG-CONTEXT-U13S6-ravi-REG27.md
+07:06:08 step 2 EXIT 0 history files read (REG19/REG26 instances, 0622 log, 0628 pair, _later); killed REG18/REG7 = timeout/wrong-index, verify index vs segments
+07:06:08 step 3 RUN cat REG26 context_pack; segments S5/S6/S7; transcript B104 lines; lifecycle scan
+07:06:25 step 3 EXIT 0 S6=P13/B104.2 P14/B104.3 no consolidations, index6 prev S5 verified; fresh head 6714fc5f19 all 3 source blobs match pins; scan PENDING4 SUBMITTED1 IN_REVIEW3 CLAIMED2
+07:06:25 DECIDE cite fresh head 6714fc5f194c3f8bdff4321129c8b18a28c5b1e2; Purpose first, exact B104.2/B104.3 lines, S5 carry-in B104.1, no added spatial/causal words beyond cited text (_later embellishment)
+07:06:25 step 4 RUN write context_pack.md + submit.md for PDF-SEG-CONTEXT-U13S6-ravi-REG27
+07:06:40 step 4 EXIT 0 context_pack.md and submit.md written
+07:06:45 step 5 RUN pdf_checks context deliverable check verbatim + Purpose count
+07:06:54 step 5 EXIT 0 pdf_checks PASS, Purpose count 1
+07:06:54 step 6 RUN container_checks note deliverable check verbatim
+07:06:58 step 6 EXIT 0 note PASS
+07:06:58 step 7 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-CONTEXT-U13S6-ravi-REG27 --output plans/job_instances/PDF-SEG-CONTEXT-U13S6-ravi-REG27/context_pack.md --by TestB-0704
+07:07:05 step 7 EXIT 0 seal SUBMITTED ENG-seal-07065890 queued
+07:07:05 step 8 RUN grep open asks for REG26/REG27/REG28/resp-debt to avoid duplicate ask
+07:07:11 step 8 EXIT 0 no open ask names REG27/REG28 cross-review/pass2 set
+07:07:11 step 9 RUN asks.py add MINT pass2 REG28+REG12, cross-review REG26/DRAFT-REG15, noema own-side PANEL-REG15
+07:07:32 step 9 EXIT 0 A-1280 added
+07:07:32 step 10 RUN write TLDR plans/hq/lane_wakeup/TestB/20261219-0704.md
+07:07:32 step 10 EXIT 0 TLDR written
+07:07:32 step 11 RUN python3 plans/context/jobcommit.py TLDR-B0704 TestB-0704-REG27 --files plans/hq/lane_wakeup/TestB/20261219-0704.md plans/hq/lane_wakeup/TestB/20261219-0704.session.log plans/hq/asks.jsonl --author ravi
+07:07:38 step 11 EXIT 0 queued TLDR-B0704
+07:07:44 step 11 EXIT 35 jobcommit REFUSED instance not in --files (Context 0508 gate); TLDR session corrected RUN 12
+07:07:44 step 12 RUN python3 plans/context/jobcommit.py TLDR-B0704 --files instance+pack+submit+TLDR+session+asks --author ravi

@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U13S5-noema-REG26
 type_version: 12
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG26 (graduated PDF-SEG-CONTEXT re-tested at current type version v12; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-13 S5 (panels P11,P12; beats B104,B104.1, no consolidations) from DONE PDF-SEGMENT-U13-ravi-PROD; no SEG-CONTEXT test or regression round has ever run on unit-13 S5 (earlier unit-13: S1 REG10, S8
@@ -143,13 +143,17 @@ critique:
   by: mint0619
   at: '2026-12-19T11:23:02+00:00'
   verdict: clean
-  note: 'pass1 mint0619, 2 iterations: it1 candidate U13S5 first-ever SEG-CONTEXT regression (earlier S1 REG10 S8 REG8 S3 REG22 S2 REG24 S4 REG25), panels P11,P12 beats B104,B104.1 from segments.json, deps PDF-SEGMENT-U13-ravi-PROD + PDF-SEG-CONTEXT-U13S4-ravi-PROD both DONE, PDF-APPLY still blocked zero PDF-STAMP80 DONE. it2 audit p0 clean both copies, standards_sha 02ed877b top-level, input_sha 1997fe7f skill_sha 80910dfc identical both, pair diff only side paths/id, held_on empty pri3, input_space names unit-13 S5 prev S4 matching scope; pass2 owed non-minting noema, left PENDING, never self-pass'
+  note: 'pass1 mint0619, 2 iterations: it1 candidate U13S5 first-ever SEG-CONTEXT regression (earlier S1 REG10 S8 REG8 S3 REG22 S2 REG24 S4 REG25), panels P11,P12 beats B104,B104.1 from segments.json, deps
+    PDF-SEGMENT-U13-ravi-PROD + PDF-SEG-CONTEXT-U13S4-ravi-PROD both DONE, PDF-APPLY still blocked zero PDF-STAMP80 DONE. it2 audit p0 clean both copies, standards_sha 02ed877b top-level, input_sha 1997fe7f
+    skill_sha 80910dfc identical both, pair diff only side paths/id, held_on empty pri3, input_space names unit-13 S5 prev S4 matching scope; pass2 owed non-minting noema, left PENDING, never self-pass'
   side: ravi
 - pass: 2
   by: noema-antistall0648
   at: '2026-12-19T11:50:51+00:00'
   verdict: clean
-  note: 'pass2 non-minting noema at reactivate: source pins blob-match fresh tree (segments 5f9da1b0, transcript 488d3f02, standards 02ed877b), deps PDF-SEGMENT-U13-ravi-PROD + PDF-SEG-CONTEXT-U13S4-ravi-PROD both DONE, S5 panels P11/B104 P12/B104.1 match segments.json, input_sha 1997fe7f skill_sha 80910dfc identical to DONE ravi twin, held_on empty; change vs killed attempt: pass2 now landed before CLAIMABLE so picker cannot claim a PENDING copy again'
+  note: 'pass2 non-minting noema at reactivate: source pins blob-match fresh tree (segments 5f9da1b0, transcript 488d3f02, standards 02ed877b), deps PDF-SEGMENT-U13-ravi-PROD + PDF-SEG-CONTEXT-U13S4-ravi-PROD
+    both DONE, S5 panels P11/B104 P12/B104.1 match segments.json, input_sha 1997fe7f skill_sha 80910dfc identical to DONE ravi twin, held_on empty; change vs killed attempt: pass2 now landed before CLAIMABLE
+    so picker cannot claim a PENDING copy again'
   side: noema
 minted_by: ravi
 history:
@@ -160,18 +164,27 @@ history:
 - 2026-12-19T11:52:58+00:00 CLAIMED->RUNNING Forward-0651 pack built P11-P12
 - 2026-12-19T11:52:58+00:00 RUNNING->SUBMITTED Forward-0651 sealed local queued TLDR-0651
 - 2026-12-19T12:01:53+00:00 SUBMITTED->IN_REVIEW side-review yes by noema-antistall0658
+- 2026-12-19T12:07:59+00:00 IN_REVIEW->DONE
 maker_run: fwd0651-20261219-reg26-context
 kill_at: '2026-12-19T12:12:58+00:00'
 seal_output: plans/job_instances/PDF-SEG-CONTEXT-U13S5-noema-REG26/context_pack.md
 side_review:
   by: noema-antistall0658
   verdict: 'yes'
-  evidence: 'side-review wake0658: pack sampled fresh vs locked transcript - B104/B104.1 balloons verbatim, visual notes chosen-word-joins/threads-redraw and loop-runs-3-4-times match transcript rows, exactly one Purpose, carry_in unit-13/S4, standards T1-T4 V1-V45 whole, panels P11/B104 P12/B104.1 no consolidations, submit note instance+result present, 0/5 sampled wrong; by != claimed_by Forward-0651'
+  evidence: 'side-review wake0658: pack sampled fresh vs locked transcript - B104/B104.1 balloons verbatim, visual notes chosen-word-joins/threads-redraw and loop-runs-3-4-times match transcript rows, exactly
+    one Purpose, carry_in unit-13/S4, standards T1-T4 V1-V45 whole, panels P11/B104 P12/B104.1 no consolidations, submit note instance+result present, 0/5 sampled wrong; by != claimed_by Forward-0651'
   at: '2026-12-19T12:01:53+00:00'
 side_reviews:
 - by: noema-antistall0658
   verdict: 'yes'
   at: '2026-12-19T12:01:53+00:00'
+reviewed_at: '2026-12-19T12:07:59+00:00'
+review_wait_minutes: 15.0
+review:
+  by: ravi-Production-agent
+  verdict: 'yes'
+  evidence: output sampled vs input cited exact
+  at: '2026-12-19T12:07:59+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

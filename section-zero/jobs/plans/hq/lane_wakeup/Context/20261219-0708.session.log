@@ -1,0 +1,13 @@
+session_id: ctx-worker-69dbf32360ec
+07:09:01 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+07:09:03 step 1 EXIT 0 fresh git fetch
+07:09:03 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; open; lens --next
+07:09:04 step 2 EXIT 0 asks seen/open/lens done
+07:09:12 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0708 --side ravi --claim
+07:09:18 step 3 EXIT 4 lane_wake claim done
+07:09:27 step 4 RUN grep lifecycle/claimed_by on 4 SKIPPED instances + census
+07:09:28 step 4 EXIT 0 SKIPPED lifecycles verified SUBMITTED
+07:09:28 DECIDE picked none exit4, no eligible review/xrev/pass2 here; all 4 await other-side stamp
+07:09:53 DECIDE reuse repeated starvation ask A-1279, no duplicate ask minted
+07:09:53 step 5 RUN write TLDR 20261219-0708.md and jobcommit TLDR-0708
+07:09:53 step 5 EXIT 0 TLDR written

@@ -1,0 +1,11 @@
+session_id: testb-worker-20261219-0707-ee82a04e
+07:08:57 step 1 RUN git fetch muse/sz-jobs; asks seen/open/lens; lane_wake --lane TestB --worker TestB-0707 --side ravi --claim
+07:09:23 step 1 EXIT 4 NONE claimable, 4 SKIPPED, resp-debt 6 oldest 20261218-1603, fresh 319ed4643b, asks 255 open oldest A-37 822 runs, lens production
+07:09:23 step 2 RUN lifecycle scan PENDING/SUBMITTED/IN_REVIEW/CLAIMED + previous resp check
+07:09:34 step 2 EXIT 0 scan PENDING4 SUBMITTED3 IN_REVIEW1 CLAIMED0 CLAIMABLE0; 0704 resp missing (resp-debt includes it)
+07:09:34 DECIDE picked none exit4 is mint/pass2 fault not lane idleness: 4 PENDING await pass2, noema SUBMITTED await own-side stamp, ravi SUBMITTED/IN_REVIEW await other-side cross-review
+07:09:34 step 3 RUN asks.py add MINT picked-none pass2/stamps
+07:09:47 step 3 EXIT 0 A-1281 added
+07:09:47 step 4 RUN write TLDR plans/hq/lane_wakeup/TestB/20261219-0707.md
+07:10:01 step 4 EXIT 0 TLDR written
+07:10:01 step 5 RUN python3 plans/context/jobcommit.py TLDR-B0707 TestB-0707-picked-none --files plans/hq/lane_wakeup/TestB/20261219-0707.md plans/hq/lane_wakeup/TestB/20261219-0707.session.log plans/hq/asks.jsonl --author ravi

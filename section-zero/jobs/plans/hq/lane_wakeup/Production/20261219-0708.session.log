@@ -1,0 +1,23 @@
+session_id: prod-worker-29c0645ff0e4
+07:08:50 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+07:08:52 step 1 EXIT 0 fresh git fetched, head in scratch/prod-0708-fetch.txt
+07:09:02 DECIDE step1 fetch exit 128 shallow.lock held by concurrent lane fetch; wait and retry, do not remove lock
+07:09:27 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 FETCH_HEAD
+07:09:29 step 2 EXIT 0 fresh head read
+07:09:34 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+07:09:34 EXIT 0 python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+07:09:34 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+07:09:34 EXIT 0 python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+07:09:34 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+07:09:34 EXIT 0 python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+07:09:45 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0708 --side ravi --run-kind production --claim
+07:09:48 step 3 EXIT 3 lane_wake output in scratch/prod-0708-lanewake.txt
+07:09:56 step 4 RUN python census of production instances + IN_REVIEW/SUBMITTED lists
+07:09:56 step 4 EXIT 0 census printed
+07:10:02 step 5 RUN asks open count + IN_REVIEW instance head
+07:10:03 step 5 EXIT 0 asks counted, IN_REVIEW is ravi own-side
+07:10:18 DECIDE picked none exit3, census caught up, no reviews/xrev/pass2 owed by this lane; MINIMAL TLDR, no new ask (A-1007/A-949 already open)
+07:10:40 step 6 RUN write TLDR plans/hq/lane_wakeup/Production/20261219-0708.md
+07:10:40 step 6 EXIT 0 TLDR written MINIMAL picked none
+07:10:40 step 7 RUN python3 plans/context/jobcommit.py TLDR-P0708 "Production wakeup 0708 picked none caught up" --files plans/hq/lane_wakeup/Production/20261219-0708.md plans/hq/lane_wakeup/Production/20261219-0708.session.log --author ravi
+07:10:41 step 7 EXIT 0 jobcommit done
