@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U9S2-noema-REG32
 type_version: 12
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'REGRESSION round REG32 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-09
   S2 (panels P5,P6,P7; beats B085.1 | B086 | B086.1) from DONE PDF-SEGMENT-U9-pool-PROD; earlier unit-09 SEG-CONTEXT pairs are S1 CONF, S3 REG8, S4 REG31, S5 REG12, never S2 (only ravi PROD). Aspect: segment_index
@@ -105,8 +105,9 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Forward-0848
+claimed_at: '2026-12-19T13:50:07+00:00'
+kill_at: '2026-12-19T14:10:07+00:00'
 done_at: ''
 own_minutes: ''
 attempts: 0
@@ -150,17 +151,12 @@ critique:
   verdict: clean
   note: 'pass2 clean noema-antistall0843 head f9ae6668: pair identical except side tokens/writer/mint seconds (diff checked), input_sha 5691a9bc skill_sha 80910dfc identical, all 3 source pins blob-match fresh tree (segments 58959399, transcript c0e02195, standards 02ed877b), segments.json S2 panels P5/P6/P7 beats B085.1/B086/B086.1 exact, standards_ids whole T1-T4 V1-V45 (A-1316), minted_by ravi both so this is non-minting Noema pass2'
   side: noema
-- pass: 1
-  by: Production
-  at: '2026-12-19T13:49:47+00:00'
-  verdict: clean
-  note: 'pass1 clean Production-0848: mint_critique audit exit0 p1 clean; twin ravi/noema REG32 identical input_sha 5691a9bc skill_sha 80910dfc transcript c0e02195 standards 02ed877b, both CLAIMABLE test; producer PDF-SEGMENT-U9-pool-PROD DONE, 3 sources present; objective distinct unit-09 S2 P5-P7 carry_in S1 language-space reveal, no S3 material; held_on empty exact (inputs ready), priority 4, PDF-chain regression at type v12 graduated version'
-  side: ravi
 minted_by: ravi
 history:
 - 2026-12-19T13:44:08+00:00 PLANNED->PENDING minted
 - 2026-12-19T13:47:16+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-antistall0843
-maker_run: ''
+- 2026-12-19T13:50:07+00:00 CLAIMABLE->CLAIMED Forward-0848
+maker_run: fwd0848-20261219-reg32
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
