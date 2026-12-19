@@ -1,0 +1,26 @@
+session_id: testb-worker-20261219-0452-150448
+04:52:57 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+04:52:59 step 1 EXIT 0 fetch
+04:53:05 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; open; lens --next
+04:53:05 step 2 EXIT 0 asks seen/open/lens in scratch
+04:53:10 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0452 --side ravi --claim
+04:53:38 step 3 EXIT 0 lane_wake result in scratch
+04:53:41 step 4 RUN read instructions file + history files listed
+04:53:50 step 4 EXIT 0 instructions read 780 lines
+04:53:50 step 5 RUN read history files + instance fm + source shas
+04:53:57 step 5 EXIT 0 history+instance+shas verified
+04:53:57 step 6 RUN pdftoppm -r 100 render + pdftotext + pdffonts + panel_map/segments
+04:54:29 step 6 EXIT 0 rendered 5 pages viewed, PatrickHand only
+04:54:48 step 7 RUN write fresh_check report + fresh_status + submit.md
+04:54:48 step 7 EXIT 0 report/status/submit written
+04:54:58 step 8 RUN pdf_fresh_check blind/report/status/note checks
+04:56:15 step 8 EXIT 0 checks 4/4
+04:56:21 step 9 RUN jobs.py seal PDF-FRESH-CHECK-U8-ravi-R40 --by TestB-0452
+04:56:27 step 9 EXIT 0 sealed SUBMITTED own 2.9
+04:56:27 step 10 RUN queue census reviews/xrev/pass2
+04:57:00 step 10 EXIT 0 census: SUBMITTED ravi2 CLAIMABLE noema2 PENDING2
+04:57:00 DECIDE judged blind from renders+transcript+standards only; N/A for inapplicable standards per v12 A-137
+04:57:00 step 11 RUN write TLDR 20261219-0452.md
+04:57:00 step 11 EXIT 0 TLDR written
+04:57:08 step 12 RUN jobcommit TLDR-B0452
+04:57:09 step 12 EXIT 0 jobcommit TLDR-B0452 queued
