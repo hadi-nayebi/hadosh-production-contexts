@@ -38,6 +38,17 @@ FIELDS = {"unit", "version", "pdf_path", "pdf_sha256", "head", "score",
 SHA256_RE = re.compile(r"[0-9a-f]{64}")
 HEAD_RE = re.compile(r"[0-9a-f]{7,40}")
 DATE_RE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
+# Canonical identity spellings only: planted v08 (alias of v8),
+# unit-8 / unit-008 (aliases of unit-08), v0, fullwidth-digit and
+# whitespace-padded unit/version all appended exit 0, each bypassing
+# the duplicate unit+version gate under a second spelling.
+UNIT_RE = re.compile(r"unit-(?!00)[0-9]{2}")
+VERSION_RE = re.compile(r"v[1-9][0-9]*")
+# Basename must itself carry the unit and version it claims: planted
+# foo/bar.pdf labelled unit-99, a .txt, and unit-08 filename without a
+# version token under a unit-09 label all appended exit 0 because the
+# label check only fired when the old pattern happened to match.
+PDF_NAME_RE = re.compile(r"(unit-[0-9]{2})(?:-.+)?-(v[1-9][0-9]*)\.pdf")
 
 
 def _no_dup_keys(pairs):
@@ -83,26 +94,49 @@ def row_errors(row):
         errs.append("date is not YYYY-MM-DD: %r" % (date,))
     else:
         try:
-            datetime.date.fromisoformat(date)
+            parsed = datetime.date.fromisoformat(date)
         except ValueError:
             errs.append("date is not a real calendar date: %r" % (date,))
+        else:
+            # Planted 2999-01-01 appended exit 0. One day of grace
+            # covers a scorer a timezone ahead of the checker.
+            if parsed > datetime.date.today() + datetime.timedelta(days=1):
+                errs.append("date is in the future: %r" % (date,))
     for f in ("unit", "version", "pdf_path", "scorer", "review_file"):
         if not isinstance(row.get(f), str) or not row[f].strip():
             errs.append("%s is not a non-empty string: %r" % (f, row.get(f)))
+    if isinstance(row.get("unit"), str) and not UNIT_RE.fullmatch(row["unit"]):
+        errs.append("unit is not canonical unit-NN: %r" % (row["unit"],))
+    if isinstance(row.get("version"), str) and not VERSION_RE.fullmatch(
+            row["version"]):
+        errs.append("version is not canonical vN (no leading zero): %r"
+                    % (row["version"],))
+    scorer = row.get("scorer")
+    if isinstance(scorer, str) and scorer.strip() and (
+            scorer != scorer.strip()
+            or any(ord(c) < 32 or ord(c) == 127 for c in scorer)):
+        errs.append("scorer has padding/control characters: %r" % (scorer,))
+    def path_bad(p):
+        # Repo-relative per the r-2406 row shape. Planted exit 0
+        # before: Windows drive/UNC paths (isabs is POSIX-only),
+        # backslashes, NUL/trailing-space, "." and empty segments.
+        return (os.path.isabs(p) or "\\" in p or re.match(r"[A-Za-z]:", p)
+                or any(ord(c) <= 32 or ord(c) == 127 for c in p)
+                or any(seg in ("", ".", "..") for seg in p.split("/")))
     pdf_path = row.get("pdf_path")
     if isinstance(pdf_path, str) and pdf_path.strip():
-        # Repo-relative per the r-2406 row shape: an absolute path or a
-        # ".." component escapes --root (os.path.join drops root for
-        # absolute paths; planted both, exit 0 before).
-        if os.path.isabs(pdf_path) or ".." in pdf_path.replace("\\", "/").split("/"):
+        if path_bad(pdf_path):
             errs.append("pdf_path is not repo-relative: %r" % (pdf_path,))
     # Unit/version must agree with the pdf_path they claim to score:
     # planted unit-06 row pointing at unit-08 v8 bytes (and v99 label
     # on v8 bytes) appended exit 0, corrupting calibration truth.
     if isinstance(pdf_path, str) and pdf_path.strip():
         base_name = pdf_path.replace("\\", "/").rsplit("/", 1)[-1]
-        m = re.fullmatch(r"(unit-\d+)-.*-(v\d+)\.pdf", base_name)
-        if m:
+        m = PDF_NAME_RE.fullmatch(base_name)
+        if not m:
+            errs.append("pdf_path basename does not carry unit+version "
+                        "as unit-NN-...-vN.pdf: %r" % (pdf_path,))
+        else:
             if row.get("unit") != m.group(1):
                 errs.append("unit %r does not match pdf_path %r"
                             % (row.get("unit"), pdf_path))
@@ -110,14 +144,13 @@ def row_errors(row):
                 errs.append("version %r does not match pdf_path %r"
                             % (row.get("version"), pdf_path))
         seg = [x for x in pdf_path.replace("\\", "/").split("/")
-               if re.fullmatch(r"unit-\d+", x)]
+               if UNIT_RE.fullmatch(x)]
         if seg and row.get("unit") not in seg:
             errs.append("unit %r not in pdf_path segments %r"
                         % (row.get("unit"), pdf_path))
     review_file = row.get("review_file")
     if isinstance(review_file, str) and review_file.strip():
-        if os.path.isabs(review_file) or ".." in review_file.replace(
-                "\\", "/").split("/"):
+        if path_bad(review_file):
             errs.append("review_file is not repo-relative: %r"
                         % (review_file,))
     if "grandfathered" in row and row["grandfathered"] is not True:
@@ -276,6 +309,15 @@ def append_row(path, row):
         if load_errs:
             return ["ledger invalid, refusing to append: %s" % e
                     for e in load_errs]
+        size = os.fstat(fh.fileno()).st_size
+        if size > 0:
+            # Planted: appending onto a ledger whose last line lacks
+            # a trailing newline glued the rows together — append
+            # exit 0, the ledger then failed check.
+            fh.seek(size - 1)
+            if fh.read(1) != "\n":
+                fh.seek(0, os.SEEK_END)
+                fh.write("\n")
         fh.seek(0, os.SEEK_END)
         fh.write(json.dumps(row, sort_keys=True) + "\n")
         fh.flush()
@@ -294,7 +336,7 @@ def _selftest():
         cases.append((name, ok, detail))
 
     base = {"unit": "unit-06", "version": "v99",
-            "pdf_path": "section-zero/jobs/plans/context/units/unit-06/x.pdf",
+            "pdf_path": "section-zero/jobs/plans/context/units/unit-06/unit-06-ravi-v99.pdf",
             "pdf_sha256": "a" * 64, "head": "20429a3360d2fa864edecaef780b14d72e0e4c1c",
             "score": 50, "scorer": "noema", "date": "2026-12-19",
             "review_file": "plans/hq/review_u1_u5/NOEMA-U1U5-REVIEW-9999.md"}
@@ -310,7 +352,8 @@ def _selftest():
         run("clean append + check passes (exit 0)", clean_append)
 
         def dup_append():
-            row = dict(base, version="v100", score=99)  # same sha, new claim
+            row = dict(base, version="v100", score=99,  # same sha, new claim
+                       pdf_path=base["pdf_path"].replace("v99", "v100"))
             errs = append_row(ledger, row)
             return bool(errs) and "same-sha refusal" in errs[0], "errs=%s" % errs
         run("planted same-sha append refuses (nonzero)", dup_append)
@@ -371,7 +414,9 @@ def _selftest():
             with open(bad, "w", encoding="utf-8") as fh:
                 fh.write(json.dumps(dict(base, header=True)) + "\n")
             errs = check_ledger(bad)
-            dup = append_row(bad, dict(base, version="v100"))
+            dup = append_row(bad, dict(
+                base, version="v100",
+                pdf_path=base["pdf_path"].replace("v99", "v100")))
             return bool(errs) and bool(dup), "errs=%s dup=%s" % (errs, dup)
         run("planted header hiding scored row refuses", header_hides_row)
 
@@ -463,6 +508,37 @@ def _selftest():
                                         review_file="../../etc/passwd"))
             return bool(errs), "errs=%s" % errs
         run("planted review_file escape refuses", review_escape)
+
+        # Plants 2026-12-19 wake0233 (all exit 0 before the fix).
+        def alias_and_label_bypasses():
+            bad_rows = [
+                dict(base, unit="unit-08", version="v08", pdf_sha256="f" * 64,
+                     pdf_path="section-zero/jobs/plans/context/units/"
+                              "unit-08/unit-08-ravi-v08.pdf"),
+                dict(base, unit="unit-8", pdf_sha256="f" * 64),
+                dict(base, unit="unit-99", version="v1",
+                     pdf_sha256="f" * 64, pdf_path="foo/bar.pdf"),
+                dict(base, pdf_sha256="f" * 64,
+                     pdf_path="C:\\repo\\unit-06-ravi-v99.pdf"),
+                dict(base, pdf_sha256="f" * 64, date="2999-01-01"),
+                dict(base, version="v\uff19\uff19", pdf_sha256="f" * 64),
+            ]
+            errs = [append_row(ledger, r) for r in bad_rows]
+            return all(errs), "errs=%s" % errs
+        run("planted alias/label/future-date bypasses refuse",
+            alias_and_label_bypasses)
+
+        def append_no_trailing_newline():
+            led = os.path.join(td, "nonl.jsonl")
+            with open(led, "w", encoding="utf-8") as fh:
+                fh.write(json.dumps(base))  # no trailing newline
+            errs = append_row(led, dict(
+                base, unit="unit-07", version="v1", pdf_sha256="1" * 64,
+                pdf_path="section-zero/jobs/plans/context/units/unit-07/"
+                         "unit-07-ravi-v1.pdf"))
+            return not errs and not check_ledger(led), "errs=%s" % errs
+        run("append onto no-trailing-newline ledger stays valid",
+            append_no_trailing_newline)
 
     failed = 0
     for name, ok, detail in cases:
