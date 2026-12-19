@@ -1,0 +1,46 @@
+[
+ {
+  "job_id": "LIAISON-2113",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/asks.jsonl",
+   "hq/team_ravi/liaison-20261218-2120-2__liaison__2120.md"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "liaison 21:13 n-3027..3033 brief A-1051",
+  "enqueued_at": 1797646855.4509013
+ },
+ {
+  "job_id": "SWEEP-2126",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-2342.md",
+   "hq/inbox_ravi/r-2343.md",
+   "hq/inbox_ravi/r-2344.md",
+   "hq/lane_wakeup/Context/20261218-2116-resp.md",
+   "hq/lane_wakeup/Context/20261218-2116.md",
+   "hq/lane_wakeup/Production/20261218-2117-resp.md",
+   "hq/lane_wakeup/Production/20261218-2117.md",
+   "hq/lane_wakeup/TestB/20261218-2118-resp.md",
+   "hq/lane_wakeup/TestB/20261218-2118.md",
+   "hq/team_ravi/context-20261218-2122__context__2122.md",
+   "hq/team_ravi/production-20261218-2123__production__2123.md",
+   "hq/team_ravi/testb-20261218-2122__testb__2122.md"
+  ],
+  "deletes": [],
+  "lines_added": 179,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 12 drifted text files"
+ }
+]
