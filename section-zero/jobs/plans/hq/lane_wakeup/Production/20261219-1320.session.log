@@ -1,0 +1,11 @@
+session_id: prod-worker-20261219-1320-c918ec82
+13:20:56 step 1 RUN git -C ~/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs; git -C ~/workspace/section-zero/repo rev-parse --short=10 FETCH_HEAD
+13:20:58 step 1 EXIT 0 fresh head 84d4c7abe7
+13:21:07 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1320 --side ravi --run-kind production --claim
+13:21:13 step 2 EXIT 3 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Production debt=6 oldest 20261218-0110: builder pick NOT blocked 
+13:21:24 step 3 RUN production census from plans/job_instances front matter + SUBMITTED/IN_REVIEW list
+13:21:26 step 3 EXIT 0 census done
+13:21:35 step 4 RUN python3 plans/hq/asks.py seen/open/lens --job sz-prod-lane-tldr
+13:21:46 step 4 EXIT 0 asks seen/open 210 open lens communication
+13:21:46 DECIDE picked none caught up, no MINT ask, capacity to graduation
+13:22:17 step 5 RUN python3 plans/context/jobcommit.py TLDR-P1320 "Production 1320 wakeup picked none caught up" --files plans/hq/lane_wakeup/Production/20261219-1320.md plans/hq/lane_wakeup/Production/20261219-1320.session.log plans/hq/asks.jsonl --author ravi

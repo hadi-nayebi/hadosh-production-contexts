@@ -1,0 +1,18 @@
+session_id: Context-1319-worker-1797704360
+13:20:25 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=10 FETCH_HEAD
+13:20:27 step 1 EXIT 0 fresh head fetched
+13:20:35 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+13:20:36 step 2 EXIT 0 asks seen/open/lens read
+13:20:44 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr > ~/workspace/scratch/ctx1319-open.txt; wc -l ~/workspace/scratch/ctx1319-open.txt; tail -5 ~/workspace/scratch/ctx1319-open.txt
+13:20:44 step 3 EXIT 0 open asks counted
+13:20:50 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1319 --side ravi --claim
+13:20:57 step 4 EXIT 4 lane_wake claim result in scratch
+13:21:08 step 5 RUN grep lifecycle/claimed_by/side_review for REG44 ravi, REG45 ravi+noema
+13:21:08 step 5 EXIT 0 lifecycles verified
+13:21:30 DECIDE picked none exit4; ravi REG44/REG45 IN_REVIEW await noema cross-review, noema REG45 SUBMITTED Forward-1309 awaits noema side_review; no owed review/cross-review/pass2 for ravi/Context; reuse A-1425/A-89, no reworded duplicate asks
+13:22:05 step 6 RUN python3 TLDR shape check on 20261219-1319.md (picked-none stamps, checks, commit, actions, worker_session)
+13:22:05 step 6 EXIT 0 TLDR shape ok
+13:22:25 step 7 RUN git status asks/TLDR/log + jobcommit --help
+13:22:25 step 7 EXIT 0 polish not a git repo locally; jobcommit queues via pusher
+13:22:42 step 8 RUN python3 plans/context/jobcommit.py TLDR-1319 "Context 1319 picked none exit4" --files plans/hq/lane_wakeup/Context/20261219-1319.md plans/hq/lane_wakeup/Context/20261219-1319.session.log plans/hq/asks.jsonl --author ravi
+13:22:43 step 8 EXIT 0 queued TLDR-1319
