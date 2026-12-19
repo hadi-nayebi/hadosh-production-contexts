@@ -1,0 +1,19 @@
+session_id: prod-worker-20261219-0531-8f3d2a91
+05:31:03 step 1 RUN cd ~/workspace/section-zero/polish && ls plans/job_types/ops/OPS-LANE-WAKEUP.md && sed -n '1,220p' plans/job_types/ops/OPS-LANE-WAKEUP.md
+05:31:03 step 1 EXIT 0 OPS-LANE-WAKEUP v15 read
+05:31:10 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+05:31:12 step 2 EXIT 0 FETCH_HEAD f9388a6b0bdf batch 05:30:51
+05:31:10 step 3 RUN python3 plans/hq/asks.py seen/open/lens --job sz-prod-lane-tldr
+05:31:11 step 3 EXIT 0 open asks listed, lens growth
+05:31:10 step 4 RUN ls -t plans/hq/lane_wakeup/Production | head -20
+05:31:10 step 4 EXIT 0 previous 0528 wake+resp present
+05:31:20 step 5 RUN cat plans/hq/lane_wakeup/Production/20261219-0528.md and -resp.md
+05:31:20 step 5 EXIT 0 0528 picked none caught up, resp exit: none
+05:31:25 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0531 --side ravi --run-kind production --claim
+05:31:45 step 6 EXIT 4 NONE claimable, PDF-LEGIBILITY-U8-noema-R53 side skip, resp-debt 4, xrev PDF-FRESH-CHECK-U8-noema-R40 offered
+05:32:00 step 7 RUN production census grep lifecycle over run_kind production instances + IN_REVIEW list + U8 STATUS.json
+05:32:05 step 7 EXIT 0 DONE267 HELD37 CLAIMABLE0 SUBMITTED0; U8 v18 scored 79 v19 rendering
+05:32:43 step 8 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr | wc -l
+05:32:43 step 8 EXIT 0 195 open, 195 REPEATED A-123..A-1228
+DECIDE picked none is caught up not mint fault; no new ask, existing A-949/A-707/A-1007/A-1228 carry findings
+DECIDE U8 v18 79 is new since 0528, added as F3/action 4

@@ -1,0 +1,53 @@
+[
+ {
+  "job_id": "TLDR-B0522",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 0522 picked none critique fallback flagged",
+  "enqueued_at": 1797675895.0504084
+ },
+ {
+  "job_id": "TLDR-0529a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2452.lock",
+   "hq/inbox_ravi/r-2452.md"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 0529 note r-2452 answering n-3096 n-3097",
+  "enqueued_at": 1797676384.7202852
+ },
+ {
+  "job_id": "TLDR-P0531",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0531.md",
+   "hq/lane_wakeup/Production/20261219-0531.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 44,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 0531 picked none caught up",
+  "enqueued_at": 1797676387.6430683
+ }
+]
