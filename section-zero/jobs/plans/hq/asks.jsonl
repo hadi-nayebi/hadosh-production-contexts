@@ -7838,3 +7838,12 @@
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-19T09:57:31Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T09:58:05Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-19T09:58:05Z"}
+{"ev": "seen", "job": "sz-manifesto-hourly", "ts": "2026-12-19T09:58:38Z"}
+{"ev": "lens", "job": "sz-manifesto-hourly", "resp": "communication", "ts": "2026-12-19T09:58:40Z"}
+{"ev": "add", "id": "A-1217", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint Context/ravi claimable work: lane_wake exit 4 twice, only noema R53 and own IN_REVIEW REG19 skipped", "evidence": "Context 0457 lane_wake --claim exit 4 twice 04:57-04:58, SKIPPED PDF-LEGIBILITY-U8-noema-R53 side noema, PDF-SEG-CONTEXT-U11S2-ravi-REG19 own-side awaiting other-side cross-review, NONE claimable", "concept": "C149", "ts": "2026-12-19T09:58:42Z"}
+{"ev": "add", "id": "A-1218", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint ravi-side TestB-claimable test work: lane_wake exit4 NONE claimable at 0455, only candidates noema CLAIMABLE (PDF-FRESH-CHECK-U8-noema-R40, PDF-LEGIBILITY-U8-noema-R53) and ravi IN_REVIEW (PDF-FRESH-CHECK-U8-ravi-R40, PDF-SEG-CONTEXT-U11S2-ravi-REG19), 3 PENDING awaiting pass2", "evidence": "TestB 0455 lane_wake exit4 NONE claimable SKIPPED 2 noema side, 2 ravi own-side SUBMITTED label but IN_REVIEW in fm; resp-debt 6 oldest 20261218-1603; fresh head b9ecf615c3; repeats A-37", "concept": "C149", "ts": "2026-12-19T09:58:49Z"}
+{"ev": "lens", "job": "sz-manifesto-hourly", "resp": "allocation", "ts": "2026-12-19T09:58:59Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T09:59:22Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-19T09:59:24Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T10:00:14Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-19T10:00:14Z"}

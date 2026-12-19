@@ -1,0 +1,18 @@
+session_id: testb-worker-20261219-0455-045757
+04:58:03 step 1 RUN git fetch repo muse/sz-jobs
+04:58:05 step 1 EXIT 0 fetch done
+04:58:05 step 2 RUN asks seen/open/lens sz-testb-lane-tldr
+04:58:05 step 2 EXIT 0 asks checked
+04:58:11 step 3 RUN lane_wake TestB claim
+04:58:19 step 3 EXIT 0 lane_wake done see pick file
+04:58:26 step 4 RUN check lifecycles skipped + owed reviews
+04:58:26 step 4 EXIT 0 lifecycles checked
+04:58:32 step 5 RUN scan SUBMITTED/IN_REVIEW both sides
+04:58:32 step 5 EXIT 0 scan done
+04:58:49 step 6 RUN asks add MINT picked-none
+04:58:49 step 6 EXIT 0 ask added
+04:59:00 step 7 RUN write TLDR 20261219-0455.md
+04:59:00 DECIDE picked-none MINIMAL, no second claim: no ravi CLAIMABLE and no owed own/xrev stamp for this lane
+04:59:00 step 7 EXIT 0 TLDR written
+04:59:05 step 8 RUN jobcommit TLDR-B0455
+04:59:06 step 8 EXIT 0 jobcommit queued/landed as printed

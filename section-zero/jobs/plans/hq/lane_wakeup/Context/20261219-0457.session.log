@@ -1,0 +1,20 @@
+session_id: ctx-worker-20261219-0457-0e33542a
+04:57:26 step 1 RUN git fetch fresh muse/sz-jobs + read prev 0453 pair + OPS-LANE-WAKEUP v15
+04:57:28 step 1 EXIT 0 prev pair read, fetch done
+04:57:31 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; open; lens --next
+04:57:31 step 2 EXIT 0 asks seen/open/lens done
+04:57:37 step 3 RUN asks open count to scratch
+04:57:37 step 3 EXIT 0 asks counted
+04:57:44 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0457 --side ravi --claim
+04:57:52 step 4 EXIT 4 lane_wake claim done
+04:57:59 step 5 RUN census lifecycles + fresh CLAIMABLE check
+04:57:59 step 5 EXIT 0 census done
+04:58:18 step 6 RUN lane_wake re-claim guard sync lag A-731
+04:58:30 step 6 EXIT 4 re-claim done
+04:58:41 step 7 RUN asks.py add MINT picked-none
+04:58:42 step 7 EXIT 0 mint ask added
+04:58:57 DECIDE picked none after two exit4 claims, no eligible review/xrev/pass2 offered, mint ask A-1217
+04:58:57 step 8 RUN write TLDR 20261219-0457.md
+04:58:57 step 8 EXIT 0 TLDR written
+04:59:02 step 9 RUN python3 plans/context/jobcommit.py TLDR-0457 Context-0457-picked-none --files TLDR session-log asks.jsonl --author ravi
+04:59:03 step 9 EXIT 0 jobcommit queued TLDR-0457
