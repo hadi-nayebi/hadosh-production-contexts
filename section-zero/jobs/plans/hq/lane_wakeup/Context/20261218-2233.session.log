@@ -1,0 +1,16 @@
+session_id: 4b9ac756-32a7-485e-bcc5-2b36518f7e3c
+22:33:13 step 0 RUN mkdir/date/uuid + ls OPS-LANE-WAKEUP
+22:33:13 step 0 EXIT 0 stamp 20261218-2233 files exist
+22:33:50 step 1 RUN git fetch repo muse/sz-jobs; ls previous Context wakeups; asks seen/open/lens
+22:34:05 step 1 EXIT 0 fetch 1690b62ebe asks open huge lens truth prev 2230 no resp listed
+22:34:14 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2233 --side ravi --claim
+22:34:39 step 2 EXIT 3 lane_wake output in scratch ctx-2233
+22:34:47 step 3 RUN census lifecycle counts in plans/job_instances; asks open to scratch count
+22:34:50 step 3 EXIT 0 census+asks counted
+22:35:00 step 4 RUN recursive lifecycle census
+22:35:02 step 4 EXIT 0 recursive census done
+22:35:15 DECIDE picked none exit3 is mint fault repeat A-1069, no duplicate ask; lens truth checked against lane_wake output
+22:35:45 step 5 RUN write TLDR 20261218-2233.md; python shape check picked-none coherence
+22:35:45 step 5 EXIT 0 TLDR shape ok
+22:35:53 step 6 RUN python3 plans/context/jobcommit.py TLDR-2233 Context wakeup picked none --files TLDR sessionlog --author ravi
+22:35:54 step 6 EXIT 0 queued TLDR-2233

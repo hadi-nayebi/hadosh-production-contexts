@@ -1,0 +1,22 @@
+session_id: cbc939fb-41b0-482e-b5a1-47c9c4f7f2bf
+22:34:29 step 1 RUN ls plans/hq/lane_wakeup/TestB/20261218-223*.md; cat plans/job_types/ops/OPS-LANE-WAKEUP.md; cat 20261218-2230.md and 20261218-2230-resp.md
+22:34:29 step 1 EXIT 0 OPS-LANE-WAKEUP v15 read; 2230 picked none exit3 and resp present
+22:34:38 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=10 FETCH_HEAD
+22:34:43 step 2 EXIT 0 fresh git fetch
+22:34:49 step 3 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+22:34:50 step 3 EXIT 0 seen recorded
+22:34:57 step 4 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+22:34:57 step 4 EXIT 0 open asks listed to scratch
+22:35:04 step 5 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+22:35:05 step 5 EXIT 0 lens printed
+22:35:14 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2234 --side ravi --claim
+22:35:38 step 6 EXIT 3 lane_wake claim result above
+22:35:51 step 7 RUN census lifecycle counts in plans/job_instances/*.md front matter
+22:35:53 step 7 EXIT 0 census printed
+22:35:53 DECIDE picked none is real: picker exit3; check census for owed review/xrev/pass2 before mint ask
+22:36:02 step 8 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind MINT --resp production --concept C149 --what <mint claimable...> --evidence <TestB 2234...>
+22:36:03 step 8 EXIT 0 ask added above
+22:36:45 step 9 RUN write plans/hq/lane_wakeup/TestB/20261218-2234.md TLDR
+22:36:45 step 9 EXIT 0 TLDR written
+22:36:45 step 10 RUN python3 plans/context/jobcommit.py TLDR-B2234 TestB-2234-picked-none --files plans/hq/lane_wakeup/TestB/20261218-2234.md plans/hq/lane_wakeup/TestB/20261218-2234.session.log plans/hq/asks.jsonl --author ravi
+22:36:46 step 10 EXIT 0 jobcommit result above
