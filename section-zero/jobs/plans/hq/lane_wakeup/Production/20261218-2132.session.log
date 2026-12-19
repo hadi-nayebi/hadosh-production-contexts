@@ -1,0 +1,20 @@
+session_id: prod2132-5d7221f9f27f
+21:33:04 step 1 RUN cat plans/hq/lane_wakeup/Production/20261218-2129.md + 2129-resp.md + OPS-LANE-WAKEUP.md
+21:33:04 step 1 EXIT 0 previous wake caught up, resp exit: none no lesson/diagnosis
+21:33:04 step 2 RUN git -C ~/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+21:33:06 step 2 EXIT 0 FETCH_HEAD ba71c63e85
+21:33:20 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2132 --side ravi --run-kind production --claim
+21:33:33 step 3 EXIT 3 NONE claimable resp-debt=3 oldest 20261218-0110
+21:33:33 step 4 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+21:33:33 step 4 EXIT 0 seen
+21:33:33 step 5 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+21:33:34 step 5 EXIT 0 open asks listed
+21:33:34 step 6 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+21:33:34 step 6 EXIT 0 lens printed
+21:33:48 step 7 RUN census production instances + fresh-head 2129 check
+21:33:52 step 7 EXIT 0 census+fresh-head checked
+21:34:02 step 8 RUN grep open asks A-949 A-1007 A-380 + resp exit lines
+21:34:02 step 8 EXIT 0 communication lens evidence gathered
+21:34:02 DECIDE picked none exit3, production caught up, no MINT ask, capacity to graduation/direct PDF bridge U6/U7/U8
+21:34:28 step 9 RUN python3 plans/context/jobcommit.py TLDR-P2132 Production-2132-wakeup-picked-none-caught-up --files plans/hq/lane_wakeup/Production/20261218-2132.md plans/hq/lane_wakeup/Production/20261218-2132.session.log --author ravi
+21:34:28 step 9 EXIT 0 jobcommit TLDR-P2132 queued
