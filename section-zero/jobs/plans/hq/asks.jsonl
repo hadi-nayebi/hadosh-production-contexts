@@ -8462,3 +8462,8 @@
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-19T13:40:17Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T13:40:38Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-19T13:40:38Z"}
+{"ev": "add", "id": "A-1323", "job": "sz-tldr-5min", "kind": "WORKER", "resp": "truth", "what": "asks.py add has no dedup: Context wakes mint a near-identical starvation MINT ask every wake (A-1313/A-1317/A-1319/A-1322 within ~15 min, same CLAIMABLE 0 census), inflating open/repeated counts; dedup on job+kind+normalized what or refuse pointing at the open twin, planted test", "evidence": "sprint0832 session review Context 0827 A-1319 duplicates 0824 A-1317 (same exit4 SKIPPED4 census CLAIMABLE0 IN_REVIEW3 SUBMITTED1 PENDING1); 0830 A-1322 repeats starvation; 170 open 169 REPEATED at 0830 wake start", "concept": "C418", "ts": "2026-12-19T13:41:26Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T13:42:26Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-19T13:42:27Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T13:42:31Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-19T13:42:32Z"}
