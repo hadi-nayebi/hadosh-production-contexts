@@ -1,0 +1,18 @@
+session_id: ctx-worker-20261219-0738-1797683917
+07:38:39 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+07:38:43 step 1 EXIT 0 fetch done
+07:38:47 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+07:38:48 step 2 EXIT 0 asks/lens printed to scratch
+07:38:55 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0738 --side ravi --claim
+07:39:05 step 3 EXIT 4 lane_wake output saved scratch
+07:39:11 DECIDE lane_wake exit 4 picked none; census instances to confirm starved vs owed reviews
+07:39:11 step 4 RUN grep lifecycle/claimed_by on REG28/REG16/REG13 pair/REG15-R + lifecycle counts
+07:39:11 step 4 EXIT 0 census printed
+07:39:17 step 5 RUN python census lifecycle full front-matter + claimable/submitted/pending/in_review list
+07:39:18 step 5 EXIT 0 census printed
+07:39:24 step 6 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-PANEL-IMAGE-U6S2P3-noema-REG15-R,PDF-SEG-IMAGE-U13S7-ravi-REG13,PDF-SEG-IMAGE-U13S7-noema-REG13
+07:39:25 step 6 EXIT 0 audit printed
+07:39:46 step 7 RUN write TLDR 20261219-0738.md
+07:39:46 step 7 EXIT 0 TLDR written
+07:39:51 step 8 RUN python3 plans/context/jobcommit.py TLDR-0738 Context wakeup picked none --files plans/hq/lane_wakeup/Context/20261219-0738.md plans/hq/lane_wakeup/Context/20261219-0738.session.log plans/hq/asks.jsonl --author ravi
+07:39:51 step 8 EXIT 0 jobcommit done

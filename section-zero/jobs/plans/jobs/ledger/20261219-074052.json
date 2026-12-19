@@ -1,0 +1,39 @@
+[
+ {
+  "job_id": "TLDR-0738",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261219-0738-resp.md",
+   "hq/lane_wakeup/Context/20261219-0738-resp.session.log",
+   "hq/lane_wakeup/Context/20261219-0738.md",
+   "hq/lane_wakeup/Context/20261219-0738.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 61,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context wakeup picked none"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 0738",
+  "enqueued_at": 1797683991.6936023
+ },
+ {
+  "job_id": "MINT-PDF-PANEL-IMAGE-U6S2P3-noema-REG15-R",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U6S2P3-noema-REG15-R.md"
+  ],
+  "deletes": [],
+  "lines_added": 55,
+  "lines_removed": 47,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-PANEL-IMAGE-U6S2P3-noema-REG15-R",
+  "enqueued_at": 1797684020.28838
+ }
+]
