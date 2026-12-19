@@ -1,0 +1,23 @@
+session_id: prod-20261219-0306-28271ef1
+03:06:29 step 1 RUN date; ls OPS-LANE-WAKEUP.md lane_wake.py asks.py; cat OPS-LANE-WAKEUP.md
+03:06:29 step 1 EXIT 0 type v15 read
+03:06:40 step 2 RUN ls -t plans/hq/lane_wakeup/Production/ | head -20
+03:06:40 step 2 EXIT 0 previous 0302 wake+resp present
+03:06:40 step 3 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo); git log -1 FETCH_HEAD
+03:06:43 step 3 EXIT 0 head d49ccca71555 batch 03:02:58
+03:07:00 step 4 RUN cat 20261219-0302.md and 20261219-0302-resp.md
+03:07:00 step 4 EXIT 0 picked none exit3, resp exit:none, resp-debt 4
+03:07:15 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0306 --side ravi --run-kind production --claim
+03:07:30 step 5 EXIT 3 NONE claimable, ESCALATION resp-debt debt=4 oldest 20261218-0110
+03:07:35 step 6 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py open --job sz-prod-lane-tldr | tail -30; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+03:08:00 step 6 EXIT 0 asks seen ok, open 192 all REPEATED A-123..A-1154, lens growth
+03:08:05 step 7 RUN python3 census production front matter + resp-debt files
+03:10:30 step 7 EXIT 0 DONE 267 HELD 37 all C173, open 0, resp-debt 4 verified absent
+DECIDE caught up not mint fault: HELD all C173 calibration, 0 owed-unminted, no MINT ask
+03:10:43 step 8 RUN cat unit-06/07/08 STATUS.json
+03:10:43 step 8 EXIT 0 U6 v16 98, U7 v17 96, U8 v10 interim 72 v11 rendering
+03:11:00 step 9 RUN ls Production wake dir; grep asks counts
+03:11:00 step 9 EXIT 0 no newer wake, 192 REPEATED
+DECIDE no new ask: resp-debt/exit-none/reallocate/U8 covered A-949/A-707/A-1007/A-1154
+03:11:10 step 10 RUN write 20261219-0306.md TLDR; jobcommit TLDR-P0306
+03:11:20 step 10 EXIT 0 TLDR written, bound lines once, picked-none shape ok

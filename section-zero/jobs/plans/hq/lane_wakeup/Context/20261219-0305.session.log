@@ -1,0 +1,18 @@
+session_id: ctx-worker-20261219-0305-4089-1797667569
+03:06:30 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+03:06:32 step 1 EXIT 0 
+03:06:33 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+03:06:33 step 2 EXIT 0 seen 
+03:06:33 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+03:06:33 step 3 EXIT 0 🔴 REPEATED A-53 LANE · Review fallback cannot rerun diff_scope deliverable check: needs seal-time BEFORE_DIR/AFTER_DIR not present at review · evidence: Context 1923 ASSET-ADOPT-U6T-ravi-R5 check
+03:06:33 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+03:06:33 step 4 EXIT 0 truth 
+03:07:09 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0305 --side ravi --claim
+03:07:36 step 5 EXIT 3 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none NONE claimable. 
+03:07:52 step 6 RUN census lifecycle counts in plans/job_instances
+03:07:52 step 6 EXIT 0 {'DONE': 792, 'INVALIDATED': 243, 'REJECTED': 34, 'KILLED': 21, 'HELD': 40, 'CANCELLED': 27}
+03:08:08 DECIDE picked none exit3, census zero CLAIMABLE/SUBMITTED/IN_REVIEW/BLOCKED so no owed reviews/cross-reviews/pass2; repeat A-1069/A-1105, no duplicate ask
+03:08:08 step 7 RUN write TLDR 20261219-0305.md
+03:08:08 step 7 EXIT 0 TLDR written
+03:08:21 step 8 RUN python3 plans/context/jobcommit.py TLDR-0305 "Context 0305 picked none" --files plans/hq/lane_wakeup/Context/20261219-0305.md plans/hq/lane_wakeup/Context/20261219-0305.session.log plans/hq/asks.jsonl --author ravi
+03:08:22 step 8 EXIT 0 2026-12-19 03:08:22 QUEUED TLDR-0305 catalog/done (rowless): Context 0305 picked none (3 files, depth 11) 

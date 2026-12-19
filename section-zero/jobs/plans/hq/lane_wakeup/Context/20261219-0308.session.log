@@ -1,0 +1,20 @@
+session_id: ctx-worker-20261219-0308-1513-1797667785
+03:09:45 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+03:09:46 step 1 EXIT 0 
+03:09:46 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+03:09:46 step 2 EXIT 0 seen
+03:09:46 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+03:09:46 step 3 EXIT 0 🔴 REPEATED A-53 LANE · Review fallback cannot rerun diff_scope deliverable check: needs seal-time BEFORE_DIR/AFTER_DIR not present at review · evidence: Context 1923 ASSET-ADOPT-U6T-ravi-R5 checks 0,2
+03:09:46 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+03:09:47 step 4 EXIT 0 production
+03:09:47 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0308 --side ravi --claim
+03:09:57 step 5 EXIT 3 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+03:09:57 step 6 RUN census lifecycle counts in plans/job_instances
+03:09:57 step 6 EXIT 0 {'INVALIDATED': 8, 'DONE': 103, 'KILLED': 2, 'CANCELLED': 4}
+03:10:55 step 7 RUN grep -h '^lifecycle:' plans/job_instances/*.md | sort | uniq -c
+03:10:55 step 7 EXIT 0 DONE792 INVALIDATED243 HELD40 REJECTED34 CANCELLED27 KILLED21 PENDING4 zero CLAIMABLE/SUBMITTED/IN_REVIEW/BLOCKED (step6 census truncated, superseded)
+03:10:55 DECIDE picked none exit3, census zero CLAIMABLE/SUBMITTED/IN_REVIEW/BLOCKED so no owed reviews/cross-reviews/pass2; repeat A-1069/A-1105, no duplicate ask
+03:10:55 step 8 RUN write TLDR 20261219-0308.md
+03:10:55 step 8 EXIT 0 TLDR written
+03:10:55 step 9 RUN python3 plans/context/jobcommit.py TLDR-0308 Context 0308 picked none --files plans/hq/lane_wakeup/Context/20261219-0308.md plans/hq/lane_wakeup/Context/20261219-0308.session.log plans/hq/asks.jsonl --author ravi
+03:11:00 step 9 EXIT 0 2026-12-19 03:11:00 QUEUED TLDR-0308 catalog/done (rowless): Context 0308 picked none (3 files, depth 21)

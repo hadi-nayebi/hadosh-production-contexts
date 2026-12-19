@@ -1,0 +1,21 @@
+session_id: prod-20261219-0302-47ddcc51
+03:02:31 step 1 RUN date + ls OPS-LANE-WAKEUP.md lane_wake.py asks.py + ls Production lane dir
+03:02:31 step 1 EXIT 0 stamp 20261219-0302, previous wake 0259 present
+03:02:45 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md (v15) + cat 20261219-0259.md and 0259-resp.md
+03:02:45 step 2 EXIT 0 previous caught up, resp-debt 4, 0259 resp exit: none
+03:03:06 step 3 RUN mkdir -p lane dir + scratch, mint worker session id
+03:03:06 step 3 EXIT 0 prod-20261219-0302-47ddcc51
+03:03:20 step 4 RUN cd repo && git fetch -q --depth 1500 origin muse/sz-jobs; git rev-parse FETCH_HEAD
+03:03:36 step 4 EXIT 0 fresh head d49ccca715
+03:03:36 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0302 --side ravi --run-kind production --claim
+03:03:36 step 5 EXIT 3 NONE claimable; ESCALATION resp-debt debt=4 oldest 20261218-0110; running own none, blocked own none
+03:04:00 step 6 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+03:04:00 step 6 EXIT 0 192 open asks, lens production
+03:04:20 step 7 RUN python3 raw front-matter count of run_kind production instances + resp-debt file existence
+03:04:27 step 7 EXIT 0 DONE 267 HELD 37 (all C173) REJECTED 5 INVALIDATED 11 CANCELLED 5, open 0; 4 resp files absent
+03:04:40 step 8 RUN cat unit-08/STATUS.json + ls unit-06/07/08 pdfs
+03:04:40 step 8 EXIT 0 U8 v10 interim scored 72, panels rendering, v11 planned; U6 v16/U7 v17 unchanged
+03:05:20 step 9 RUN grep A-707/A-949/A-1007/A-1154 in open asks
+03:05:20 step 9 EXIT 0 all four still open REPEATED, not reworded
+DECIDE picked none is caught-up not mint fault: 0 open production, HELD 37 all C173 calibration holds
+DECIDE no new ask: every finding already covered by A-949/A-707/A-1007/A-1154

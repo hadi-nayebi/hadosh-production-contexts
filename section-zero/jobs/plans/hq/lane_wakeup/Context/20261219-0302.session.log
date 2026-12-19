@@ -1,0 +1,20 @@
+session_id: ctx-worker-20261219-0302-145109-1797667390
+03:03:10 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs
+03:03:13 step 1 EXIT 0 git done
+03:03:13 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+03:03:13 step 2 EXIT 0 python3 done
+03:03:13 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+03:03:13 step 3 EXIT 0 python3 done
+03:03:13 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+03:03:13 step 4 EXIT 0 python3 done
+03:03:13 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0302 --side ravi --claim
+03:03:28 step 5 EXIT 3 python3 done
+03:03:28 step 6 RUN census lifecycle counts in plans/job_instances
+03:03:28 step 6 EXIT 0 census {'DONE': 792, 'INVALIDATED': 243, 'REJECTED': 34, 'KILLED': 21, 'HELD': 40, 'CANCELLED': 27}
+03:03:30 step 7 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr (count)
+03:03:30 step 7 EXIT 0 146 open, 146 REPEATED, oldest A-53
+03:03:30 DECIDE picked none exit3, census zero CLAIMABLE/SUBMITTED/IN_REVIEW/BLOCKED so no owed reviews; repeat A-1069/A-1105, no duplicate ask
+03:04:32 step 8 RUN write TLDR 20261219-0302.md
+03:04:32 step 8 EXIT 0 TLDR written
+03:04:32 step 9 RUN python3 plans/context/jobcommit.py TLDR-0302 "Context 0302 picked none" --files plans/hq/lane_wakeup/Context/20261219-0302.md plans/hq/lane_wakeup/Context/20261219-0302.session.log plans/hq/asks.jsonl --author ravi
+03:04:53 step 9 EXIT 0 jobcommit queued TLDR-0302

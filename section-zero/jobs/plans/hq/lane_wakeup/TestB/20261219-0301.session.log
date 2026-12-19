@@ -1,0 +1,20 @@
+session_id: testb-worker-20261219-0301-538091584
+03:02:32 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=10 FETCH_HEAD
+03:02:36 step 1 EXIT 0 282452b4f5 
+03:02:36 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+03:02:37 step 2 EXIT 0 seen 
+03:02:37 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+03:02:37 step 3 EXIT 0 🔴 REPEATED A-37 MINT · Mint or unstick ravi-side claimable work for TestB (picked none: 8 noema candidates skipped, only 2 ravi candidates both claim-refused) · evidence: TestB 1907 lane_wake exit4 NONE claimable ·
+03:02:37 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+03:02:37 step 4 EXIT 0 production 
+03:02:37 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0301 --side ravi --claim
+03:02:50 step 5 EXIT 3 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt TestB debt=6 oldest 20261218-1603: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-
+03:02:50 step 6 RUN python3 plans/core/jobs/demand_stat.py
+03:02:58 step 6 EXIT 0 🎯 100 PDF jobs: 226/100 minted (101 pairs + 24 one-sided)    Ravi  115 minted · 114 approved · 0 ready to pick · 0 running · 0 waiting review · 111 done · 1 held · 0 not ready yet · 0 bad-font input · 13 dupl
+03:03:19 DECIDE picked none exit3; no job to run, mint fault finding, register MINT ask per ask contract
+03:03:19 step 7 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind MINT --resp production --concept C149 --what 'Mint claimable ravi test work for TestB or fix mint-on-empty silence: lane_wake exit3 NONE claimable at 0301, 0 ready both sides' --evidence 'TestB 0301 lane_wake exit3 NONE claimable, fresh head 282452b4f5, demand_stat 226/100 minted 0 ready/0 running/0 waiting review both sides, resp-debt 6 oldest 20261218-1603; repeats A-1170/A-37'
+03:04:06 step 7 EXIT 0 A-1171
+03:04:06 step 8 RUN write TLDR plans/hq/lane_wakeup/TestB/20261219-0301.md
+03:04:06 step 8 EXIT 0 TLDR written
+03:04:25 step 9 RUN python3 plans/context/jobcommit.py TLDR-B0301 'TestB wakeup 0301 picked none' --files plans/hq/lane_wakeup/TestB/20261219-0301.md plans/hq/lane_wakeup/TestB/20261219-0301.session.log plans/hq/asks.jsonl --author ravi
+03:04:53 step 9 EXIT 0 jobcommit TLDR-B0301

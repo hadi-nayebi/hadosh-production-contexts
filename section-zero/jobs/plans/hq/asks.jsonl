@@ -7519,3 +7519,29 @@
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "truth", "ts": "2026-12-19T08:01:51Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T08:02:36Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-19T08:02:37Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T08:03:13Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-19T08:03:13Z"}
+{"ev": "add", "id": "A-1171", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint claimable ravi test work for TestB or fix mint-on-empty silence: lane_wake exit3 NONE claimable at 0301, 0 ready both sides", "evidence": "TestB 0301 lane_wake exit3 NONE claimable, fresh head 282452b4f5, demand_stat 226/100 minted 0 ready/0 running/0 waiting review both sides, resp-debt 6 oldest 20261218-1603; repeats A-1170/A-37", "concept": "C149", "ts": "2026-12-19T08:03:19Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T08:03:58Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-19T08:03:58Z"}
+{"ev": "add", "id": "A-1172", "job": "sz-manifesto-hourly", "kind": "WORKER", "resp": "allocation", "what": "pusher pull-down misses hq/blind_scores.jsonl: in fresh git 17 lines, missing locally until manifesto materialized it 03:05 EST; extend pull-down scope to hq/*.jsonl with planted test (sibling of A-666)", "evidence": "manifesto 03:00 worker A + main verify: ls local absent, git blob 92c3576534dc 17 lines, blind_ledger_check OK after restore", "concept": "C201", "ts": "2026-12-19T08:05:42Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T08:06:17Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-19T08:06:18Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T08:06:33Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-19T08:06:33Z"}
+{"ev": "add", "id": "A-1173", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint claimable ravi test work for TestB or fix mint-on-empty silence: lane_wake exit3 NONE claimable at 0305, 0 ready both sides", "evidence": "TestB 0305 lane_wake exit3 NONE claimable, fresh head d49ccca715, demand_stat 226/100 minted 0 ready/0 running/0 waiting review both sides, resp-debt 6 oldest 20261218-1603; repeats A-1171/A-37", "concept": "C149", "ts": "2026-12-19T08:07:10Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T08:07:54Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-19T08:07:54Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T08:08:06Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-19T08:08:07Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T08:09:46Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-19T08:09:47Z"}
+{"ev": "add", "id": "A-1174", "job": "sz-testb-lane-tldr", "kind": "NOEMA", "resp": "production", "what": "Record critique pass 2 (non-minting side) on OPS-LANE-WAKEUP-ravi-R15 and mint OPS-LANE-WAKEUP-noema-R15 partner its objective claims, or correct objective; picker offered pass1 to TestB after sprint0300 recorded it 03:09", "evidence": "TestB 0307 lane_wake exit5 critique pass1; audit clean p0; jobs.py critique pass1 refused already recorded by sprint0300-mint, pass2 refused ravi minting side; no noema-R15 file", "concept": "C188", "ts": "2026-12-19T08:11:10Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T08:13:20Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-19T08:13:20Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T08:13:43Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-19T08:13:43Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T08:13:51Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-19T08:13:51Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-19T08:14:22Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "production", "ts": "2026-12-19T08:14:22Z"}

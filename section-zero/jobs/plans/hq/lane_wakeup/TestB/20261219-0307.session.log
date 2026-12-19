@@ -1,0 +1,16 @@
+session_id: testb-0307-bf9abcc0
+03:08:04 step 1 RUN git fetch + asks seen/open/lens
+03:08:26 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0307 --side ravi --claim
+03:08:51 step 2 EXIT 5 critique job OPS-LANE-WAKEUP-ravi-R15 pass1, resp-debt 6
+03:08:51 step 3 RUN mint_critique audit + read instance
+03:10:14 step 3 EXIT 0 audit clean p0; no noema-R15 partner though objective claims both sides
+03:10:14 DECIDE flagged per 2146 C3 precedent, audit does not check partner existence
+03:10:14 step 4 RUN jobs.py critique pass1 flagged
+03:10:35 step 4 EXIT 1 pass1 already recorded, pass2 owed
+03:10:35 DECIDE record pass2 second look same evidence
+03:10:35 step 5 RUN jobs.py critique pass2 flagged
+03:11:10 step 5 EXIT 1 pass2 refused minting side, owed noema
+03:11:10 step 6 RUN asks.py add partner/pass2
+03:11:30 step 6 EXIT 0 ask A-1174
+03:11:30 step 7 RUN write TLDR + jobcommit TLDR-B0307
+03:11:30 step 7 EXIT 0 TLDR written
