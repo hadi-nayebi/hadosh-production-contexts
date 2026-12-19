@@ -1,0 +1,12 @@
+session_id: fwd0733-20261219-reg16-draft-sealed
+RUN gh sync head f08effa2f867 ahead5/25 quota4977 tree58453 exit 0
+RUN front-matter OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 lanes Forward builder max_claimed1 exit 0
+RUN REG28 SUBMITTED Execute-0719, REG16-noema CLAIMABLE held_on empty, pins blob-match, skill sha256 match exit 0
+RUN claim gh_batch commit 797bf954650ffd3932e21bf7e13d76c41d8b4c28 readback byte-identical exit 0
+RUN draft build P15/P16 + briefs/prompts/submit exit 0
+RUN deliverable checks verbatim 5/5 exit 0
+DECIDE pick REG16-noema per n-3121 after REG28 submitted in git
+DECIDE queued TLDR-0712 REG28 copy duplicate, must not land
+DECIDE lane direct claim/seal via gh_batch per pickup fix, no approval card
+BLOCKED resp-debt 278 unclosed, owner responding agent/main-batcher
+SKIP lane_wake.py execution (synced-repo execution-risk), n-3121 + front-matter proof instead
