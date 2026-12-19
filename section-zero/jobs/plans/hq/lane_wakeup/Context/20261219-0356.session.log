@@ -1,0 +1,19 @@
+session_id: ctx-worker-20261219-0356-1797670590
+03:56:30 DECIDE read OPS-LANE-WAKEUP v15 and previous 0353 TLDR+resp before claim; stamp 0356
+03:56:35 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+03:56:39 step 1 EXIT 0 0 lines
+03:56:40 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+03:56:40 step 2 EXIT 0 1 lines
+03:56:40 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+03:56:41 step 3 EXIT 0 146 lines
+03:56:41 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+03:56:41 step 4 EXIT 0 1 lines
+03:56:41 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0356 --side ravi --claim
+03:57:01 step 5 EXIT 0 13 lines
+03:57:32 BLOCKED step 6 claim instructions output flagged by safety check; instance not run, history not read
+03:57:32 step 6 RUN python3 plans/hq/asks.py add --job sz-ctx-lane-tldr --kind LANE --resp allocation --concept C425 --what clear-flagged-claim-0356 --evidence Context-0356-claimed-R15-R-not-run
+03:57:33 step 6 EXIT 0 A-1194
+03:57:42 step 7 RUN write TLDR 20261219-0356.md blocked claim
+03:57:42 step 7 EXIT 0 TLDR written
+03:57:42 step 8 RUN python3 plans/context/jobcommit.py TLDR-0356 Context-wakeup-0356-blocked --files plans/hq/lane_wakeup/Context/20261219-0356.md plans/hq/lane_wakeup/Context/20261219-0356.session.log plans/hq/asks.jsonl --author ravi
+03:57:44 step 8 EXIT 0 2026-12-19 03:57:44 QUEUED TLDR-0356 report/done: Context wakeup 0356 blocked claim (4 files, depth 2)

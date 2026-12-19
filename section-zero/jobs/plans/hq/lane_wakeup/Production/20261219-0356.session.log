@@ -1,0 +1,11 @@
+session_id: prod-worker-20261219-0356-9e6e8153
+03:56:19 step 1 RUN date + read OPS-LANE-WAKEUP v15 + previous 0353 wake/resp
+03:56:19 step 1 EXIT 0 previous caught up, resp-debt 4, exit:none resp
+DECIDE run Part A worker only; Part B is side-chat agent response
+03:56:30 step 2 RUN git fetch muse/sz-jobs; asks seen/open/lens --job sz-prod-lane-tldr
+03:57:00 step 2 EXIT 0 fresh head 18884b7ac9; 193 open asks A-123..A-1179; lens truth
+03:56:40 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0356 --side ravi --run-kind production --claim
+03:57:00 step 3 EXIT 4 NONE claimable; SKIPPED OPS-LANE-RESPOND-noema-R17/R18 side; ESCALATION resp-debt debt=4 oldest 20261218-0110
+03:57:05 step 4 RUN production census + U6/U7/U8 STATUS read
+03:57:14 step 4 EXIT 0 DONE 267 HELD 37 claimable 0; U6 v16 98 U7 v17 96 (STATUS pointers still v16) U8 v11 73 v12 rendering no PDF yet
+DECIDE picked none caught up, no MINT ask; existing A-949/A-707/A-1007/A-1179 cover findings, no reworded duplicates
