@@ -1,0 +1,69 @@
+[
+ {
+  "job_id": "TLDR-P0029",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0029.md",
+   "hq/lane_wakeup/Production/20261219-0029.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 38,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 0029 picked none caught up",
+  "enqueued_at": 1797658263.7343445
+ },
+ {
+  "job_id": "TLDR-0026",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0025 accept",
+  "enqueued_at": 1797658291.1018977
+ },
+ {
+  "job_id": "TLDR-0030",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-0030.md",
+   "hq/lane_wakeup/Context/20261219-0030.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context wakeup 0030 picked none",
+  "enqueued_at": 1797658374.003959
+ },
+ {
+  "job_id": "SWEEP-0033",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261219-0030__context__0030.md",
+   "hq/team_ravi/testb-20261219-0031__testb__0031.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

@@ -1,0 +1,16 @@
+session_id: prod-worker-20261219-0029-c41d
+00:29:22 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+00:29:24 step 1 EXIT 0 514cac4d0f n-3062 WAKEUP0018 blind U6v11=81 U8v6=75 checker round10 lanedrain10
+00:29:30 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py open --job sz-prod-lane-tldr; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+00:29:31 step 2 EXIT 0 seen; 191 open A-123..A-1043 REPEATED; lens growth
+00:29:40 step 3 RUN cat plans/hq/lane_wakeup/Production/20261219-0027.md and session log
+00:29:40 step 3 EXIT 0 previous wake caught up, resp-debt 3, U7 v8=87, U8 v7 unscored
+00:30:14 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0029 --side ravi --run-kind production --claim
+00:30:18 step 4 EXIT 3 NONE claimable; ESCALATION resp-debt debt=3 oldest 20261218-0110; no review/xrev/pass2 offered
+00:30:18 step 5 RUN grep -l '^lifecycle: SUBMITTED' plans/job_instances/*.md | wc -l; ls resp-debt resp files; asks open count; cat unit-06/07/08 STATUS.json; cat 20261219-0027-resp.md
+00:30:19 step 5 EXIT 0 0 SUBMITTED; 0110/0223/0446 resp absent; 191 asks; U6 v11/92 U7 v8/87 U8 v7 unscored unchanged; 0027-resp exit: none again
+00:30:24 DECIDE picked none exit3 caught up, no MINT ask (A-1007 reallocation, A-949 resp-debt, A-707 exit:none gate already open, not reworded)
+00:30:50 step 6 RUN write plans/hq/lane_wakeup/Production/20261219-0029.md + session log, critique twice (bound lines once, picked-none stamps none/none, checks 1/1, streams line, asks/lens lines)
+00:30:50 step 6 EXIT 0 TLDR written
+00:31:00 step 7 RUN python3 plans/context/jobcommit.py TLDR-P0029 "Production wakeup 0029 picked none caught up" --files hq/lane_wakeup/Production/20261219-0029.md hq/lane_wakeup/Production/20261219-0029.session.log --author ravi
+00:31:00 step 7 EXIT 0 queued TLDR-P0029 (verify output below in TLDR commit line; queued is not landed)
