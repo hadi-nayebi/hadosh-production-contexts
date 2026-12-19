@@ -211,6 +211,15 @@ Two defect classes, both seen 2026-12-15, both refused before any GitHub call:
    a sample-5 test type with verdict yes must carry wrong-count +
    cite/blob hex + enumerated sampled claims. Legacy unchanged review
    exempt; verdict no and production/adopted exempt (jobs.py scope).
+38. Evidence panel existence (n-3186 unit 1, accepted r-2531): a changed
+   side_review/review evidence string on an instance carrying panel_ids
+   must name only panels in that fill -- REG19-ravi side stamp sampled
+   (1)P6 (2)P7 (3)P8 (4)P9 (5)P10 on a P6-only draft and passed because
+   rules 34/37 check enumeration shape, not that named panels exist.
+   P<n> tokens and P<a>-P<b> ranges in changed evidence refuse when any
+   named panel is outside panel_ids. Legacy unchanged evidence exempt;
+   instances without a panel_ids fill untouched (context packs name
+   segment panels they do not own).
 Usage:
   batch_gate.py --manifest manifest.json [--tree-file tree.json] [--head <sha>]
   batch_gate.py --selftest
@@ -1513,7 +1522,13 @@ def side_review_errs(paths, existing, contents, existing_contents=None):
         # wake1213 on e1efd256 (context_pack rule 36 already in; this
         # hunk was the remaining piece, lock-held to 17:27Z).
         if rv_changed and isinstance(rv, dict) and rv and \
+                (rv.get("verdict") is True or
+                 str(rv.get("verdict") or "").strip().lower() == "yes") and \
                 re.search(r"sample[- ]?5", str(fm.get("review_method") or ""), re.I):
+            # n-3191: verdict-no exempt here too -- rule 37 cross door had
+            # the verdict guard, this n-3165 mirror did not, so an honest
+            # cross REJECT with thin evidence refused at landing (selftest
+            # verdict-no plant was red at head bcd682fc).
             ev = str(rv.get("evidence") or "")
             _missing = []
             if not re.search(r"\b[01]\s*(?:/\s*5|of\s+5)\b", ev):
@@ -1577,6 +1592,47 @@ def cross_review_errs(paths, existing, contents, existing_contents=None):
                         + " + ".join(_missing)
                         + " (n-3161 conjunction, batch cross mirror, rule 37; "
                         + f"stamp via jobs.py review): {p}")
+    return errs
+
+# n-3191 rule 38: evidence panel existence (n-3186/r-2531 plant).
+def evidence_panel_errs(paths, existing, contents, existing_contents=None):
+    errs = []
+    for p in paths:
+        if not isinstance(p, str) or not INSTANCE_RX.search(p):
+            continue
+        new = (contents or {}).get(p)
+        if new is None:
+            continue
+        fm = _sr_fm(new)
+        pids = fm.get("panel_ids")
+        if not isinstance(pids, list) or not pids:
+            continue
+        allowed = {str(x).strip().upper() for x in pids}
+        in_tree = existing is not None and p in existing
+        old = (existing_contents or {}).get(p) if in_tree else None
+        ofm = _sr_fm(old) if old is not None else {}
+        for field in ("side_review", "review"):
+            blk = fm.get(field)
+            if not isinstance(blk, dict) or not blk:
+                continue
+            if old is not None and ofm.get(field) == blk:
+                continue  # legacy unchanged evidence exempt
+            ev = str(blk.get("evidence") or "")
+            named = set()
+            for a, b in re.findall(r"\bP(\d+)\s*[-\u2013]\s*P?(\d+)\b", ev, re.I):
+                lo, hi = int(a), int(b)
+                if 0 <= hi - lo <= 64:
+                    named |= {f"P{n}" for n in range(lo, hi + 1)}
+                else:
+                    named |= {f"P{lo}", f"P{hi}"}
+            named |= {f"P{n}" for n in re.findall(r"\bP(\d+)\b", ev, re.I)}
+            outside = sorted(named - allowed, key=lambda s: int(s[1:]))
+            if outside:
+                errs.append(
+                    f"evidence panel existence (rule 38): {field} evidence "
+                    f"names panels outside panel_ids {sorted(allowed)}: "
+                    f"{outside} -- sampled panels must exist in the sealed "
+                    f"instance (n-3186 REG19-ravi plant): {p}")
     return errs
 
 # n-3141 rule 35: ledger-quote gate. A note/dashboard quoting star-ledger
@@ -1856,6 +1912,7 @@ def validate(paths, existing=None, contents=None, existing_contents=None, now=No
     errs += list_mark_errs(paths, existing, contents, existing_contents)
     errs += side_review_errs(paths, existing, contents, existing_contents)
     errs += cross_review_errs(paths, existing, contents, existing_contents)
+    errs += evidence_panel_errs(paths, existing, contents, existing_contents)
     errs += ledger_quote_errs(paths, existing, contents, existing_contents, head)
     errs += context_pack_errs(paths, existing, contents, existing_contents)
     # split seal: new instance output/submit note must carry its instance
@@ -2550,6 +2607,28 @@ def selftest():
     assert context_pack_errs([_cp], set(), {_cp: _cpinst(_rej)}) == []; ok += 1  # input-only passes
     assert any("rule 36" in e for e in validate(
         [_cp], set(), {_cp: _cpinst(_rej, _redo)})); ok += 1  # validate wires it
+
+    # Rule 38 evidence-panel plants (n-3186 REG19-ravi): P6-only draft,
+    # stamp sampling P6-P10 refuses naming P7-P10; true P6-only passes;
+    # legacy unchanged passes; range form refuses; no panel_ids untouched.
+    _p38 = "section-zero/jobs/plans/job_instances/PDF-SEG-DRAFT-U6S3-ravi-REG19.md"
+    def _pinst(ev, pids="- P6\n"):
+        return ("---\ninstance_id: X\nlifecycle: IN_REVIEW\npanel_ids:\n" + pids
+                + "side_review:\n  by: Context-agent\n  verdict: yes\n"
+                + "  evidence: '" + ev + "'\n  at: '2026-12-19T18:53:05+00:00'\n---\n")
+    _false_ev = ("sampled panels (1)P6 (2)P7 (3)P8 (4)P9 (5)P10 0/5 wrong, "
+                 "cites @83e93eea9f75")
+    _e38 = evidence_panel_errs([_p38], set(), {_p38: _pinst(_false_ev)})
+    assert any("rule 38" in e and "P7" in e and "P10" in e for e in _e38); ok += 1
+    assert evidence_panel_errs([_p38], set(), {_p38: _pinst(
+        "sampled (1)P6 balloons verbatim (2)P6 purpose (3)P6 axes 0/5 cites 1632cbce")}) == []; ok += 1
+    assert evidence_panel_errs([_p38], {_p38}, {_p38: _pinst(_false_ev)},
+                               {_p38: _pinst(_false_ev)}) == []; ok += 1  # legacy unchanged
+    assert any("rule 38" in e for e in evidence_panel_errs(
+        [_p38], set(), {_p38: _pinst("panels P6-P10 sampled 0/5 cites 1632cbce")})); ok += 1
+    assert evidence_panel_errs([_p38], set(), {_p38: _pinst(_false_ev, pids="")}) == []; ok += 1
+    assert any("rule 38" in e for e in validate(
+        [_p38], set(), {_p38: _pinst(_false_ev)})); ok += 1  # validate wires it
 
     print(f"batch_gate selftest {ok}/{ok} PASS"); return 0
 
