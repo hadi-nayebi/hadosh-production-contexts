@@ -8602,3 +8602,9 @@
 {"ev": "add", "id": "A-1352", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint/approve Context/ravi claimable work ahead beyond REG35 and chase noema critique pass2 on REG35 pair plus noema side-stamp on noema-REG34 (ravi-REG34 now DONE)", "evidence": "Context 0932 lane_wake exit4 NONE claimable SKIPPED noema-REG34 awaiting own side_review; census CLAIMABLE 0 SUBMITTED 1 PENDING 2 REG35 pass1 clean pass2 owed noema; fresh fetch 71888e432d; prev 0929 resp present", "concept": "C149", "ts": "2026-12-19T14:33:26Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T14:35:07Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-19T14:35:07Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T14:35:42Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-19T14:35:42Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T14:35:44Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-19T14:35:45Z"}
+{"ev": "seen", "job": "sz-spec-gap-audit", "ts": "2026-12-19T14:37:22Z"}
+{"ev": "lens", "job": "sz-spec-gap-audit", "resp": "communication", "ts": "2026-12-19T14:37:22Z"}

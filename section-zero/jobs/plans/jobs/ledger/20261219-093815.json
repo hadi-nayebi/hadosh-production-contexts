@@ -1,0 +1,24 @@
+[
+ {
+  "job_id": "TLDR-0935",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-0935.md",
+   "hq/lane_wakeup/Context/20261219-0935.session.log",
+   "hq/lane_wakeup/TestB/20261219-0934-resp.md",
+   "hq/lane_wakeup/TestB/20261219-0934-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 75,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "report/done: TestB response 0934 blocked"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "Context 0935 cross-review PDF-SEG-CONTEXT-U10S3-noema-REG34",
+  "enqueued_at": 1797691012.8378525
+ }
+]

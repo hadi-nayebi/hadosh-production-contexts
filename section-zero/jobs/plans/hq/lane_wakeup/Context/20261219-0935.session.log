@@ -1,0 +1,30 @@
+session_id: e5161f03-58fd-426a-a9aa-14c0e0e85416
+09:35:33 step 1 RUN read OPS-LANE-WAKEUP.md v15 and previous 0932 pair
+09:35:33 step 1 EXIT 0 prev resp present
+09:35:40 step 2 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=10 FETCH_HEAD
+09:35:42 step 2 EXIT 0
+09:35:42 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+09:35:42 step 3 EXIT 0
+09:35:42 step 4 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+09:35:42 step 4 EXIT 120
+09:35:42 step 5 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+09:35:42 step 5 EXIT 0
+09:35:49 step 6 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr | wc / repeated count
+09:35:50 step 6 EXIT 0 counted open asks
+09:35:50 step 7 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0935 --side ravi --claim
+09:35:58 step 7 EXIT 0 lane_wake claim
+09:36:05 step 8 RUN inspect instance front matter + deliverables + partner
+09:36:05 step 8 EXIT 0 inspected
+09:36:21 step 9 RUN deliverable check1 pdf_checks context noema-REG34
+09:36:25 step 9 EXIT 0 deliverable check1 pdf_checks context noema-REG34
+09:36:25 step 10 RUN deliverable check2 container note
+09:36:25 step 10 EXIT 0 deliverable check2 container note
+09:36:25 step 11 RUN sample 5 claims grep transcript+segments
+09:36:25 step 11 EXIT 0 sampled claims
+09:36:31 step 12 RUN census lifecycle REG34/REG35 + Context claimable
+09:36:31 step 12 EXIT 0 census
+09:36:39 DECIDE cross-review evidence supports yes: checks 2/2, sample 0/5 wrong, partner diff wording only; worker does not stamp, agent stamps
+09:36:39 step 13 RUN write TLDR 0935
+09:37:01 step 13 EXIT 0 TLDR written, critique pass bound lines/session counts
+09:37:01 step 14 RUN python3 plans/context/jobcommit.py TLDR-0935 Context cross-review noema-REG34 --files TLDR session-log asks.jsonl --author ravi
+09:37:04 step 14 EXIT 0 jobcommit queued TLDR-0935
