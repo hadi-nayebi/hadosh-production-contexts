@@ -17,3 +17,6 @@ session_id: ctx-worker-20261219-0405-0e7bd16c
 04:07:05 step 8 RUN sed stamps to claimed 04:05 submitted 04:06 own 1 wall 2 (done_at 09:06:58Z own_minutes 1.0); jobs.py run-checks OPS-LANE-WAKEUP-ravi-R15-R --live
 04:07:06 step 8 EXIT 0 stamps corrected, run-checks done
 04:07:17 step 9 RUN tail R16 session log precedent; cp log to TEST session log; jobcommit.py TLDR-0405 --files instance TEST report TEST log 0405.md 0405 log --author ravi
+04:07:19 step 9 EXIT 0 jobcommit TLDR-0405 queued (see output), not claimed landed
+04:07:24 step 10 RUN verify session counts, diff TEST vs 0405 report, lifecycle
+04:07:24 step 10 EXIT 0 counts RUN10 DECIDE2, reports identical, SUBMITTED Context-0405

@@ -85,7 +85,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-WAKEUP-ravi-R15-R
 type_version: 15
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'Test round R15 OPS-LANE-WAKEUP v15 skill-injected (accept_output false): the next real wake of the named lane runs as this test instance with the owner-accepted convention skill injected; report
   judged against git. Aspect this round: mint-starvation recovery pick - after the 0259 picked-none census (zero CLAIMABLE, repeat A-1069/A-1105) this reservoir refill is the first claimable work, so the
@@ -166,6 +166,7 @@ history:
 - 2026-12-19T09:05:59+00:00 CLAIMABLE->CLAIMED by Context-0405
 - 2026-12-19T09:06:58+00:00 CLAIMED->RUNNING
 - 2026-12-19T09:06:58+00:00 RUNNING->SUBMITTED output plans/hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R15-R.md
+- 2026-12-19T09:07:57+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
 seal_output: plans/hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R15-R.md
 attempt_history:
 - id: OPS-LANE-WAKEUP-ravi-R15-R
@@ -182,6 +183,15 @@ chain_strikes: 0
 skill_path: plans/job_types/_skills/OPS-LANE-WAKEUP.skill.md
 skill_sha: 8e9c752a333c8967f7eddbfadb672f06e6155c7858d887808b25da492ee62ecd
 step_stamps_missing: true
+side_review:
+  by: Context-agent
+  verdict: 'yes'
+  evidence: Context 0405 WAKEUP R15-R SUBMITTED checks 2/2; resp accept
+  at: '2026-12-19T09:07:57+00:00'
+side_reviews:
+- by: Context-agent
+  verdict: 'yes'
+  at: '2026-12-19T09:07:57+00:00'
 ---
 
 # OPS-LANE-WAKEUP — Side-chat wakeup job: pick one pending job, run it, drop a wakeup report with actions

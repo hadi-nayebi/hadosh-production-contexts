@@ -1,0 +1,22 @@
+session_id: ctx-worker-20261219-0405-0e7bd16c
+04:05:32 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md; git fetch repo; asks seen/open/lens
+04:05:38 step 1 EXIT 0 type read, fetch+asks done
+04:05:43 step 2 RUN asks open to scratch; ls recent Context tldrs; lane_wake claim
+04:05:49 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0405 --side ravi --claim
+04:06:05 step 3 EXIT 0 claim output in scratch ctx-0405-claim.txt
+04:06:15 step 4 RUN read instance front matter + history files heads
+04:06:16 step 4 EXIT 0 instance+history read
+04:06:23 step 5 RUN jobs.py help; check TEST R16/R8 vs lane files; source shas
+04:06:23 step 5 EXIT 0 seal help + shas read
+04:06:37 step 6 RUN python3 plans/core/jobs/jobs.py seal --help; run-checks --help
+04:06:37 DECIDE seal SUBMITTED after report write; submitted stamp set to seal minute to avoid R15 stamp mismatch
+04:06:37 step 6 EXIT 0 seal syntax read
+04:06:58 step 7 RUN cp TEST report to 20261219-0405.md; jobs.py seal OPS-LANE-WAKEUP-ravi-R15-R --output TEST report --by Context-0405
+04:06:58 DECIDE report identical in TEST deliverable and cron TLDR file; worker posts nothing to team/HQ
+04:06:59 step 7 EXIT 0 sealed, lifecycle read back
+04:07:05 step 8 RUN sed stamps to claimed 04:05 submitted 04:06 own 1 wall 2 (done_at 09:06:58Z own_minutes 1.0); jobs.py run-checks OPS-LANE-WAKEUP-ravi-R15-R --live
+04:07:06 step 8 EXIT 0 stamps corrected, run-checks done
+04:07:17 step 9 RUN tail R16 session log precedent; cp log to TEST session log; jobcommit.py TLDR-0405 --files instance TEST report TEST log 0405.md 0405 log --author ravi
+04:07:19 step 9 EXIT 0 jobcommit TLDR-0405 queued (see output), not claimed landed
+04:07:24 step 10 RUN verify session counts, diff TEST vs 0405 report, lifecycle
+04:07:24 step 10 EXIT 0 counts RUN10 DECIDE2, reports identical, SUBMITTED Context-0405

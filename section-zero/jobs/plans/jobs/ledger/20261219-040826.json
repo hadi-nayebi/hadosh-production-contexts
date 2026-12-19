@@ -1,0 +1,41 @@
+[
+ {
+  "job_id": "TLDR-0405",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-0405.md",
+   "hq/lane_wakeup/Context/20261219-0405.session.log",
+   "hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R15-R.session.log",
+   "hq/lane_wakeup/TestB/20261219-0404-resp.md",
+   "hq/lane_wakeup/TestB/20261219-0404-resp.session.log",
+   "job_instances/OPS-LANE-WAKEUP-ravi-R15-R.md"
+  ],
+  "deletes": [],
+  "lines_added": 76,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [
+   "report/done: TestB response 0404 blocked"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "Context wakeup R15-R mint-starvation recovery pick",
+  "enqueued_at": 1797671236.0454826
+ },
+ {
+  "job_id": "SWEEP-0408",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261219-0405__context__0405.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
