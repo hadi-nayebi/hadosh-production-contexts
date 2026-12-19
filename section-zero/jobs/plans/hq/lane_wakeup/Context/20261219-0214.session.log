@@ -1,0 +1,12 @@
+session_id: worker-20261219-0214-ctx-a1
+02:14:30 step 1 RUN git fetch repo muse/sz-jobs
+02:14:35 step 1 EXIT 0 fetch done
+02:14:36 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0214 --side ravi --claim
+02:15:00 step 2 EXIT 3 NONE claimable, killed none running own none blocked own none
+02:15:01 step 3 RUN asks.py seen/open/lens --job sz-ctx-lane-tldr
+02:15:05 step 3 EXIT 0 seen ok open 146 repeated lens communication
+02:15:10 step 4 RUN census grep lifecycle plans/job_instances
+02:15:12 step 4 EXIT 0 DONE792 INVALIDATED243 HELD40 REJECTED34 CANCELLED27 KILLED21 zero claimable
+02:15:20 step 5 RUN write TLDR 20261219-0214.md
+02:15:21 step 5 EXIT 0 written
+02:15:22 step 6 RUN python3 plans/context/jobcommit.py TLDR-0214 Context-0214-picked-none --files plans/hq/lane_wakeup/Context/20261219-0214.md plans/hq/lane_wakeup/Context/20261219-0214.session.log --author ravi

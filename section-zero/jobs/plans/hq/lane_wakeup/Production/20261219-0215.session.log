@@ -1,0 +1,15 @@
+session_id: prod-20261219-0215-ravi-worker
+02:14:13 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo) + ls OPS-LANE-WAKEUP.md
+02:14:13 step 1 EXIT 0 fresh head bcf8f2c50d n-3071 blind U7v17=85 U8v8=64
+02:14:30 step 2 RUN read OPS-LANE-WAKEUP.md v15 + plans/AGENTS.md + job_types/AGENTS.md + previous 0210 wake/resp
+02:14:30 step 2 EXIT 0 previous paired, 0210 resp exit: none again
+02:14:49 step 3 RUN python3 plans/hq/asks.py seen/open/lens --job sz-prod-lane-tldr
+02:14:49 step 3 EXIT 0 seen ok, open 191 REPEATED, lens allocation
+02:14:55 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0215 --side ravi --run-kind production --claim
+02:15:05 step 4 EXIT 3 NONE claimable, ESCALATION resp-debt debt=4 oldest 20261218-0110, running own none
+02:15:10 step 5 RUN python3 production front-matter census + ls resp-debt files + git log FETCH_HEAD + U6/U7/U8 STATUS
+02:15:10 step 5 EXIT 0 DONE 267 HELD 37 all C173, open 0, resp-debt 4 absent, head e81037c9f5 r-2422, U6 v16 98 U7 v17 96 U8 v8 69
+02:15:23 step 6 RUN grep A-707/A-949/A-1007 open asks + STATUS versions
+02:15:23 step 6 EXIT 0 all three still open REPEATED
+DECIDE picked none is caught up not mint fault: 0 open production, HELD all C173 calibration; no MINT ask, capacity to graduation/direct PDF per A-1007
+02:16:00 step 7 RUN write TLDR 20261219-0215.md + session log, jobcommit TLDR-P0215
