@@ -1,0 +1,35 @@
+[
+ {
+  "job_id": "CLAIM-Context-1234",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U7S3-ravi-REG42.md"
+  ],
+  "deletes": [],
+  "lines_added": 15,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-SEG-CONTEXT-U7S3-ravi-REG42 by Context-1234 before work",
+  "enqueued_at": 1797701721.5580094
+ },
+ {
+  "job_id": "SWEEP-1236",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-1230-resp.md",
+   "hq/team_ravi/context-20261219-1233__context__1233.md",
+   "hq/team_ravi/production-20261219-1233__production__1233.md"
+  ],
+  "deletes": [],
+  "lines_added": 41,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
