@@ -1,0 +1,10 @@
+session_id: prod-worker-20261219-0550-a1
+05:51:02 step 1 RUN git fetch repo muse/sz-jobs
+05:51:08 step 1 EXIT 0 fresh git fetched
+05:51:08 step 2 RUN asks seen/open/lens
+05:51:22 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0550 --side ravi --run-kind production --claim
+05:51:40 step 3 EXIT 0 lane_wake output saved scratch
+05:51:49 step 4 RUN census production + IN_REVIEW/SUBMITTED + REG pending + U8 status
+05:53:03 step 5 RUN write TLDR + jobcommit TLDR-P0550
+05:53:03 DECIDE picked none exit3, production caught up, no new ask (existing A-949/A-707/A-1007/A-1228 cover findings)
+05:53:03 step 5 EXIT 0 TLDR written
