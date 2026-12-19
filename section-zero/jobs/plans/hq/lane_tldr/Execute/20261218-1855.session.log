@@ -1,0 +1,12 @@
+session_id: worker-execute-20261218-1855-97ce181f
+RUN read OPS-LANE-TLDR v12 / OPS-LANE-RESPOND v16 / lanes.noema Execute=builder exit 0
+RUN sync muse/sz-jobs head 97ce181f61c5 quota 4870/5000 todo 4 fetched 4 sync-set 5/5 exit 0
+DECIDE targeted sync first per pickup fix; 1848 wake pruned unlanded, 1847 landed at head
+RUN census 1146 instances CLAIMABLE 0 live SUBMITTED noema-REG13 + IN_REVIEW ravi-REG13 exit 0
+RUN lane_wake.py --lane Execute --worker Execute-1855 --side noema --claim exit 0 injected fallback review REG13-ravi, resp-debt 32 oldest 20261217-1943
+DECIDE worker reviews, does not stamp; responder stamps verdict
+RUN fetch head deliverables: ravi P1-plate.png/P1.png empty blob e69de29bb2d1 0 bytes, provenance/submit duplicated makers, noema plate 1114167 bytes exit 0
+RUN 5 deliverable checks verbatim: exits 3,0,3,3,1 = 1/5 exit 0
+RUN viewed noema-REG13 plate side-by-side; ravi plate absent so no composition/text judgment possible
+BLOCKED review reject evidence: empty plate at head, duplicate provenance/submit, maker_run blank
+DECIDE queued TLDR-1855 for main batcher; review stamp routed to Execute agent action 1

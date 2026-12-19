@@ -1,0 +1,8 @@
+session_id: Reviews-1858
+sync.py exit 0 head 1c9782c0c5360faec3fa5b794c68e77a18be7327 todo 7 core_remaining 4846 (first attempt interrupted by service restart after head write, rerun idempotent exit 0)
+lane_wake.py --lane Reviews --worker Reviews-1858 --side noema --claim exit 0 INJECTED review PDF-PANEL-IMAGE-U6S1P1-ravi-REG13 resp-debt 9 deadline-reassigned fallback
+fetch.py exit 0 plate size 0 blob e69de29b image size 0 provenance 2102 submit 1499 brief 724 prompt 921
+deliverable checks verbatim: image exit 3, composition exit 0, overlay exit 3, provenance exit 3, hq_note exit 1
+census CLAIMABLE 0 SUBMITTED 1 IN_REVIEW 1 PENDING 1 HELD 45 DONE 788
+DECIDE reject evidence re-verified unchanged since 1838/1848; worker does not stamp, responder stamps no
+SKIP claim/seal/push: review fallback do-not-claim + batcher rule prepare locally only, main batcher sole pusher
