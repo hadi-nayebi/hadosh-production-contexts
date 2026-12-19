@@ -1,0 +1,10 @@
+session_id: prod-20261219-0259-a04a3083
+02:59:41 step 1 RUN git fetch muse/sz-jobs + asks seen/open/lens + lane_wake claim
+02:59:49 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0259 --side ravi --run-kind production --claim
+03:00:03 step 3 RUN production counts from raw front matter + resp-debt ls + U6/U7/U8 status check
+03:00:37 step 1 EXIT 0 fetch c167cd880e, asks 192 open all REPEATED, lens truth
+03:00:37 step 2 EXIT 3 NONE claimable, resp-debt 4 oldest 20261218-0110
+03:00:37 step 3 EXIT 0 DONE 267 HELD 37 all C173, 0 open; resp-debt files absent; U8 STATUS v10 score null scorer running updated 02:57
+03:00:37 DECIDE picked none caught up, no MINT ask, capacity to graduation/direct PDF
+03:00:37 step 4 RUN write TLDR + jobcommit TLDR-P0259
+03:00:37 step 4 EXIT 0 TLDR written
