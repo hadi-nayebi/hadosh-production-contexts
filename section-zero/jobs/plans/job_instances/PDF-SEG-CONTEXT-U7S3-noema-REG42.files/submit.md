@@ -1,0 +1,2 @@
+instance: PDF-SEG-CONTEXT-U7S3-noema-REG42
+result: submitted unit-07 S3 context pack (panels P5-P6, beats B071 B076, segment_index 3 of 5, carry_in unit-07/S2) at plans/job_instances/PDF-SEG-CONTEXT-U7S3-noema-REG42/context_pack.md; 11 cited claims, exactly one Purpose claim, standards T1-T4 V1-V45 whole groups, cites at fresh head cd2d8c72514372778df51f155993663df28c407f where segments 8f82a9dd, transcript b7665d70 and standards 02ed877b blobs match the instance pins; deliverable checks exit 0

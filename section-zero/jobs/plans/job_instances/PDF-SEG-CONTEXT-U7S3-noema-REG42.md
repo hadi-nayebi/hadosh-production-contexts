@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U7S3-noema-REG42
 type_version: 12
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'REGRESSION round REG42 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-07
   S3 (panels P5,P6; beats B071, B076) from DONE PDF-SEGMENT-U7-pool-PROD; earlier unit-07 SEG-CONTEXT pairs covered S1 (REG1) and S2 (REG41), S3 has only a ravi PROD copy, and S3 is the next unpaired segment
@@ -108,8 +108,8 @@ redo_of: ''
 deadline: ''
 claimed_by: Execute-1231
 claimed_at: '2026-12-19T17:36:04+00:00'
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-19T17:37:24+00:00'
+own_minutes: 1.3
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -155,8 +155,12 @@ history:
 - 2026-12-19T17:18:24+00:00 PLANNED->PENDING minted
 - 2026-12-19T17:36:03+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-19T17:36:04+00:00 CLAIMABLE->CLAIMED by Execute-1231
+- 2026-12-19T17:37:24+00:00 CLAIMED->RUNNING
+- 2026-12-19T17:37:24+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U7S3-noema-REG42/context_pack.md
 kill_at: '2026-12-19T17:56:04+00:00'
-maker_run: ''
+step_stamps_missing: true
+seal_output: plans/job_instances/PDF-SEG-CONTEXT-U7S3-noema-REG42/context_pack.md
+maker_run: Execute-1231
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
