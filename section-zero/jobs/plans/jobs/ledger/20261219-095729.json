@@ -1,0 +1,36 @@
+[
+ {
+  "job_id": "ENG-review-09561523",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U10S4-noema-REG35.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-SEG-CONTEXT-U10S4-noema-REG35",
+  "enqueued_at": 1797692175.9869125
+ },
+ {
+  "job_id": "SWEEP-0957",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0953-resp.md",
+   "hq/team_ravi/production-20261219-0955__production__0955.md",
+   "hq/team_ravi/testb-20261219-0954__testb__0954.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 53,
+  "lines_removed": 13,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

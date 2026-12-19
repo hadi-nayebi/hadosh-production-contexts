@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U10S4-noema-REG35
 type_version: 12
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG35 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-10
   S4 (panels P16,P17,P18; beats B094.2 | B088 | B088.1) from DONE PDF-SEGMENT-U10-ravi-PROD; earlier unit-10 SEG-CONTEXT pairs are S1 CONF, S1 REG2, S2 REG33 and S3 REG34, never S4 (only ravi PROD copy).
@@ -142,13 +142,20 @@ critique:
   by: ravi-mint0927
   at: '2026-12-19T14:29:58+00:00'
   verdict: clean
-  note: 'pass1 checked twice before record (create-criticize-update x2): (1) inputs exist, S4 P16-P18 B094.2/B088/B088.1 index4 of 6 prev S3, dependency PDF-SEGMENT-U10-ravi-PROD DONE, prev PDF-SEG-CONTEXT-U10S3-ravi-PROD DONE, priority5 held_on empty, no prior U10S4 context pair (only ravi PROD copy; unit-10 pairs S1 CONF, S1 REG2, S2 REG33, S3 REG34); (2) recheck: same input both sides diff=side tokens+mint second only, input_sha 625758c5 skill_sha 80910dfc identical, all 3 source pins match git hash-object (segments 18763a19, transcript 42c28f33, standards 02ed877b), standards_ids WHOLE transcript+visual groups T1-T4 V1-V45 49 ids verified against pinned STANDARDS.draft.json (A-1316), deliverable check binds --unit unit-10 --segment S4 --segment-index 4 --prev-segment S3, target outputs absent, mint_critique audit p0 clean both; pass2 owed noema (minted_by ravi both), leave PENDING'
+  note: 'pass1 checked twice before record (create-criticize-update x2): (1) inputs exist, S4 P16-P18 B094.2/B088/B088.1 index4 of 6 prev S3, dependency PDF-SEGMENT-U10-ravi-PROD DONE, prev PDF-SEG-CONTEXT-U10S3-ravi-PROD
+    DONE, priority5 held_on empty, no prior U10S4 context pair (only ravi PROD copy; unit-10 pairs S1 CONF, S1 REG2, S2 REG33, S3 REG34); (2) recheck: same input both sides diff=side tokens+mint second
+    only, input_sha 625758c5 skill_sha 80910dfc identical, all 3 source pins match git hash-object (segments 18763a19, transcript 42c28f33, standards 02ed877b), standards_ids WHOLE transcript+visual groups
+    T1-T4 V1-V45 49 ids verified against pinned STANDARDS.draft.json (A-1316), deliverable check binds --unit unit-10 --segment S4 --segment-index 4 --prev-segment S3, target outputs absent, mint_critique
+    audit p0 clean both; pass2 owed noema (minted_by ravi both), leave PENDING'
   side: ravi
 - pass: 2
   by: noema-antistall0933
   at: '2026-12-19T14:41:44+00:00'
   verdict: clean
-  note: 'pass2 noema-antistall0933 head 518efb94: pair diff side tokens only (instance_id/side/lead_inbox/target+check paths/context_pack/mint second), same input_sha 625758c5 skill_sha 80910dfc both, 3 source pins exact in fresh tree (segments 18763a19 transcript 42c28f33 standards 02ed877b), standards_ids whole T1-T4 V1-V45 =49, depends PDF-SEGMENT-U10-ravi-PROD DONE and prev PDF-SEG-CONTEXT-U10S3-ravi-PROD DONE re-fetched, scope unit-10 S4 index4 prev S3 panels P16-P18 beats B094.2/B088/B088.1 per segments.json blob 18763a19, deliverable check binds --unit unit-10 --segment S4 --segment-index 4 --prev-segment S3, target context_pack/submit absent both sides, held_on empty, minted_by ravi so pass2 noema is non-minter; clean -> CLAIMABLE'
+  note: 'pass2 noema-antistall0933 head 518efb94: pair diff side tokens only (instance_id/side/lead_inbox/target+check paths/context_pack/mint second), same input_sha 625758c5 skill_sha 80910dfc both, 3
+    source pins exact in fresh tree (segments 18763a19 transcript 42c28f33 standards 02ed877b), standards_ids whole T1-T4 V1-V45 =49, depends PDF-SEGMENT-U10-ravi-PROD DONE and prev PDF-SEG-CONTEXT-U10S3-ravi-PROD
+    DONE re-fetched, scope unit-10 S4 index4 prev S3 panels P16-P18 beats B094.2/B088/B088.1 per segments.json blob 18763a19, deliverable check binds --unit unit-10 --segment S4 --segment-index 4 --prev-segment
+    S3, target context_pack/submit absent both sides, held_on empty, minted_by ravi so pass2 noema is non-minter; clean -> CLAIMABLE'
   side: noema
 held_since: ''
 history:
@@ -157,17 +164,29 @@ history:
 - 2026-12-19T14:46:27+00:00 CLAIMABLE->CLAIMED Forward-0945
 - 2026-12-19T14:47:30+00:00 CLAIMED->SUBMITTED Forward-0945
 - 2026-12-19T14:54:17+00:00 SUBMITTED->IN_REVIEW side-review yes by noema-antistall0948
+- 2026-12-19T14:56:15+00:00 IN_REVIEW->DONE
 maker_run: fwd0945-20261219-reg35
 held_minutes: 0
 side_review:
   by: noema-antistall0948
   verdict: 'yes'
-  evidence: 'side-review noema-antistall0948: pack unit-10 S4 index4 carry_in unit-10/S3, standards whole T1-T4 V1-V45, exactly one Purpose, panels P16-P18 beats B094.2/B088/B088.1 per segments.json blob 18763a19, sampled 5 claims vs TRANSCRIPT_LOCKED blob 42c28f33: carry-in B094.3 ness-steps/boat-borrowed line, P16 silent slow pull-back, P17/P18 balloons and visuals verbatim, S5 B088.2-B088.5 excluded from P16-P18; maker Forward-0945 != reviewer, 0/5 wrong'
+  evidence: 'side-review noema-antistall0948: pack unit-10 S4 index4 carry_in unit-10/S3, standards whole T1-T4 V1-V45, exactly one Purpose, panels P16-P18 beats B094.2/B088/B088.1 per segments.json blob
+    18763a19, sampled 5 claims vs TRANSCRIPT_LOCKED blob 42c28f33: carry-in B094.3 ness-steps/boat-borrowed line, P16 silent slow pull-back, P17/P18 balloons and visuals verbatim, S5 B088.2-B088.5 excluded
+    from P16-P18; maker Forward-0945 != reviewer, 0/5 wrong'
   at: '2026-12-19T14:54:17+00:00'
 side_reviews:
 - by: noema-antistall0948
   verdict: 'yes'
   at: '2026-12-19T14:54:17+00:00'
+reviewed_at: '2026-12-19T14:56:15+00:00'
+review_wait_minutes: 8.8
+review:
+  by: ravi-sprint0954
+  verdict: 'yes'
+  evidence: 'cross-review ravi-sprint0954: pdf_checks context PASS exit0 rerun; sampled 5 claims vs TRANSCRIPT_LOCKED + segments.json: Purpose step-back/path/boat-direction matches B088+B088.1, S4 index4
+    P16-P18 beats B094.2/B088/B088.1 one-per-panel no consolidations, carry-in B094.3 ness-steps/boat-borrowed verbatim, P17 balloon verbatim, S5 B088.2-B088.5 exclusion correct; maker Forward-0945 side
+    noema-antistall0948 reviewer ravi-sprint0954 all distinct, 0/5 wrong'
+  at: '2026-12-19T14:56:15+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
