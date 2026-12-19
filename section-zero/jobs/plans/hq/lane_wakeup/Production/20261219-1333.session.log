@@ -1,0 +1,20 @@
+session_id: prod-worker-20261219-1333-a7f3
+13:33:27 step 1 RUN read OPS-LANE-WAKEUP.md v15
+13:33:27 step 1 EXIT 0 type read
+13:33:40 step 2 RUN git fetch muse/sz-jobs + prev 1329 TLDR/resp read
+13:33:42 step 2 EXIT 0 head 99a57641a1, prev resp present
+13:33:50 step 3 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+13:34:02 step 3 EXIT 0 211 open all REPEATED A-123..A-1435, lens communication
+13:34:02 step 4 RUN lane_wake.py --lane Production --worker Production-1333 --side ravi --run-kind production --claim
+13:34:16 step 4 EXIT 0 CLAIMED PDF-SEG-DRAFT-U6S2-ravi-REG18, resp-debt 6 oldest 20261218-0110, unlocked REG18 pair, SKIPPED noema copy side!=ravi
+DECIDE picker gave run_kind test regression to Production lane; run it as graduation support, flag in findings, never idle
+13:34:30 step 5 RUN read instructions file + instance + REG38 pack + segments + transcript + 6 history files, verify 4 source shas
+13:35:00 step 5 EXIT 0 shas blob-exact, P3/B059 P4/B059.1 P5/B060
+13:35:14 step 6 RUN write draft.json + briefs/P3-P5.txt + briefs/P3-P5.prompt.txt + submit.md
+13:35:40 step 6 EXIT 0 written P3 P4 P5
+13:35:45 step 7 RUN jobs.py run-checks PDF-SEG-DRAFT-U6S2-ravi-REG18
+13:35:46 step 7 EXIT 0 5/5 CHECKS GREEN
+13:36:03 step 8 RUN census SUBMITTED/IN_REVIEW
+13:36:03 step 8 EXIT 0 SUBMITTED none, IN_REVIEW REG44-ravi REG45-ravi await Noema
+13:36:10 step 9 RUN jobs.py seal PDF-SEG-DRAFT-U6S2-ravi-REG18 --by Production-1333
+13:36:18 step 9 EXIT 0 SUBMITTED, ENG-seal queued 9 files

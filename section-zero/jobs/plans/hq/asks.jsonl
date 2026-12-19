@@ -9220,3 +9220,7 @@
 {"ev": "add", "id": "A-1437", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Approve pass-2 on PDF-SEG-DRAFT-U6S3 REG19 pair (pass1 clean both copies Context 1329) and mint Context/ravi claimable work ahead; lane_wake exit 5 critique-only, nothing claimable", "evidence": "Context 1329 lane_wake exit5 CRITIQUE noema-REG19 pass1, audit p0 clean both REG19 copies, critique pass1 clean recorded ENG-critique-13324557/13331316 queued, census CLAIMABLE 0 PENDING 4 REG18+REG19 pairs IN_REVIEW 2 ravi REG44/REG45, fresh 50ba91051e", "concept": "C149", "ts": "2026-12-19T18:33:54Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T18:36:04Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-19T18:36:04Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T18:36:57Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-19T18:36:57Z"}
+{"ev": "seen", "job": "sz-spec-gap-audit", "ts": "2026-12-19T18:37:25Z"}
+{"ev": "lens", "job": "sz-spec-gap-audit", "resp": "growth", "ts": "2026-12-19T18:37:25Z"}

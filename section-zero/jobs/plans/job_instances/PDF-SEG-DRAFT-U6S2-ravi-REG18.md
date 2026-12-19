@@ -118,7 +118,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U6S2-ravi-REG18
 type_version: 20
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'REGRESSION round REG18 (graduated PDF-SEG-DRAFT re-tested at current type version v20; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-06
   S2 panels P3,P4,P5 beats B059,B059.1,B060 from DONE PDF-SEG-CONTEXT-U6S2-ravi-REG38 context pack (same pack both sides) and DONE PDF-SEGMENT-U6-ravi-PROD segments.json. Why this fill: mint_queue empty,
@@ -167,11 +167,11 @@ redo_of: ''
 deadline: ''
 claimed_by: Production-1333
 claimed_at: '2026-12-19T18:34:06+00:00'
-maker_run: ''
+maker_run: Production-1333
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-19T18:36:17+00:00'
+own_minutes: 2.2
 attempts: 0
 side: ravi
 run_kind: test
@@ -233,8 +233,11 @@ history:
 - 2026-12-19T18:12:54+00:00 PLANNED->PENDING minted
 - 2026-12-19T18:34:05+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-19T18:34:06+00:00 CLAIMABLE->CLAIMED by Production-1333
+- 2026-12-19T18:36:17+00:00 CLAIMED->RUNNING
+- 2026-12-19T18:36:17+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-DRAFT-U6S2-ravi-REG18/draft.json
 kill_at: '2026-12-19T18:54:06+00:00'
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+seal_output: plans/job_instances/PDF-SEG-DRAFT-U6S2-ravi-REG18/draft.json
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
