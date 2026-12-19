@@ -1,0 +1,74 @@
+[
+ {
+  "job_id": "TLDR-B0719",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261219-0719.md",
+   "hq/lane_wakeup/TestB/20261219-0719.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0719 picked none floor-lint",
+  "enqueued_at": 1797682847.447049
+ },
+ {
+  "job_id": "TLDR-0719a",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/PDF-SEG-IMAGE.fix.v13.lock",
+   "job_types/_skills/PDF-SEG-IMAGE.skill.md"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "fix PDF-SEG-IMAGE skill line20 floor lint source tag A-1285 unblocks REG12-ravi claim",
+  "enqueued_at": 1797682856.369656
+ },
+ {
+  "job_id": "TLDR-0720",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0719-resp.md",
+   "hq/lane_wakeup/TestB/20261219-0719-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB response 0719 accept",
+  "enqueued_at": 1797682867.4614422
+ },
+ {
+  "job_id": "SWEEP-0721",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0714-resp.md",
+   "hq/lane_wakeup/Production/20261219-0717-resp.md",
+   "hq/team_ravi/context-20261219-0719__context__0719.md",
+   "hq/team_ravi/production-20261219-0717__production__0717.md",
+   "hq/team_ravi/production-20261219-0719__production__0719.md",
+   "hq/team_ravi/testb-20261219-0718__testb__0718.md"
+  ],
+  "deletes": [],
+  "lines_added": 86,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]
