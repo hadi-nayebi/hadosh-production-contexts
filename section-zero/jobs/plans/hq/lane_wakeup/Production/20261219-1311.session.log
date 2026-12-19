@@ -1,0 +1,17 @@
+session_id: prod-worker-20261219-1311-q8d4
+13:11:34 step 1 RUN date; ls type/picker/asks; mkdir lane/scratch
+13:11:34 step 1 EXIT 0 stamp 20261219-1311
+13:12:00 step 2 RUN read OPS-LANE-WAKEUP.md; git fetch repo muse/sz-jobs
+13:12:00 step 2 EXIT 0 fresh head 25eea28b00
+13:12:20 step 3 RUN read plans/AGENTS.md plans/job_types/AGENTS.md; ls lane; asks seen/open/lens
+13:12:20 step 3 EXIT 0 prev 1308 pair exists; asks open huge; lens allocation
+13:12:40 step 4 RUN cat 1308 TLDR+resp
+13:12:40 step 4 EXIT 0 caught up prior, resp-debt 6, REG44-noema side review owed A-1432
+13:12:17 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1311 --side ravi --run-kind production --claim
+13:12:22 step 5 EXIT 4 NONE claimable; SKIPPED REG45 side noema; review offered REG44-noema; resp-debt 6 oldest 20261218-0110
+13:12:30 step 6 RUN production counts local; instance states; git fetch repo; git show REG44/45/42 at FETCH_HEAD
+13:12:34 step 6 EXIT 0 production 325 DONE267 HELD37 open0; fresh head 604fa8b1b7; REG44-noema IN_REVIEW git; REG44-ravi SUBMITTED git/IN_REVIEW local; REG42-ravi DONE git
+DECIDE picked none caught up, cross-review REG44-noema owed by agent layer (worker never stamps), no new ask (A-1432 done in git)
+13:12:51 step 7 RUN asks.py open count to scratch
+13:12:51 step 7 EXIT 0 210 open, 209 repeated
+13:13:00 step 8 RUN write TLDR 20261219-1311.md; jobcommit TLDR-P1311

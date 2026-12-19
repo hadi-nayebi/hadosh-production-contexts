@@ -71,7 +71,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U8S2-ravi-REG45
 type_version: 12
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'REGRESSION round REG45 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-08
   S2 (panels P4,P5,P6; beats B079.4, B079.5, B079.6) from DONE PDF-SEGMENT-U8-ravi-REG13; unit-08 S1 already has a context pair (R5) and REG44 covered unit-07 S5, so unit-08 S2 is the next unpaired segment
@@ -105,8 +105,8 @@ redo_of: ''
 deadline: ''
 claimed_by: TestB-1310
 claimed_at: '2026-12-19T18:11:40+00:00'
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-19T18:13:42+00:00'
+own_minutes: 2.0
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -157,9 +157,13 @@ history:
 - 2026-12-19T17:54:31+00:00 PLANNED->PENDING minted
 - 2026-12-19T18:11:39+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-19T18:11:40+00:00 CLAIMABLE->CLAIMED by TestB-1310
-maker_run: ''
+- 2026-12-19T18:13:42+00:00 CLAIMED->RUNNING
+- 2026-12-19T18:13:42+00:00 RUNNING->SUBMITTED output context_pack.md
+maker_run: TestB-1310
 held_minutes: 0
 kill_at: '2026-12-19T18:31:40+00:00'
+step_stamps_missing: true
+seal_output: context_pack.md
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

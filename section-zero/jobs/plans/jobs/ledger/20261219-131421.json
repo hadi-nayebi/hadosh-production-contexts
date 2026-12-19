@@ -1,0 +1,70 @@
+[
+ {
+  "job_id": "TLDR-P1311",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-1311.md",
+   "hq/lane_wakeup/Production/20261219-1311.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 34,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1311 wakeup: picked none caught up, REG44-noema cross-review owed",
+  "enqueued_at": 1797704000.6317465
+ },
+ {
+  "job_id": "ENG-seal-13134236",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U8S2-ravi-REG45.files/submit.md",
+   "job_instances/PDF-SEG-CONTEXT-U8S2-ravi-REG45.md",
+   "job_instances/PDF-SEG-CONTEXT-U8S2-ravi-REG45/context_pack.md"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-SEG-CONTEXT-U8S2-ravi-REG45, context_pack, submit",
+  "enqueued_at": 1797704023.3519893
+ },
+ {
+  "job_id": "ENG-review-18135473",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U7S5-noema-REG44.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-SEG-CONTEXT-U7S5-noema-REG44",
+  "enqueued_at": 1797704035.459993
+ },
+ {
+  "job_id": "SWEEP-1314",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-1308-resp.md",
+   "hq/team_ravi/context-20261219-1312__context__1312.md",
+   "hq/team_ravi/production-20261219-1311__production__1311.md"
+  ],
+  "deletes": [],
+  "lines_added": 39,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
