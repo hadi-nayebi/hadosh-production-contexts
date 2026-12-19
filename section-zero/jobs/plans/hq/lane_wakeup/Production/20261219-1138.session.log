@@ -1,0 +1,20 @@
+session_id: prod-worker-20261219-1138-c7f5e0df
+11:38:55 step 1 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+11:38:55 step 1 EXIT 0 seen
+11:38:55 step 2 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+11:38:56 step 2 EXIT 0 🔴 REPEATED A-123 WORKER · apply Hadi 23:28 PDF focus to testing slots: ASSET-ADOPT waits, only PDF-chain types in testing; regenerate PIPELINE so slots show
+11:38:56 step 3 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+11:38:56 step 3 EXIT 0 communication
+11:39:04 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1138 --side ravi --run-kind production --claim
+11:39:10 step 4 EXIT 5 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+11:39:32 step 5 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-SEG-CONTEXT-U6S3-noema-REG39-R
+11:39:32 step 5 EXIT 0 PDF-SEG-CONTEXT-U6S3-noema-REG39-R            PENDING    p0 clean
+11:40:19 step 6 DECIDE critique pass1 clean: audit p0 clean, sources exist at same shas as ravi REG39, held_on empty, priority 5, type v12=graduated, distinct S3 aspect
+11:40:19 step 6 RUN python3 plans/core/jobs/jobs.py critique PDF-SEG-CONTEXT-U6S3-noema-REG39-R --pass 1 --by Production --side ravi --verdict clean --note ...
+11:40:22 step 6 EXIT 0 ENG-COMMIT QUEUED ENG-critique-11402137 1 file(s) 2026-12-19 11:40:22 QUEUED ENG-critique-11402137 catalog/done (rowless): engine critique: PDF-SEG-CONTEXT-U6S3
+11:40:45 step 7 RUN python3 plans/hq/asks.py add --job sz-prod-lane-tldr --kind NOEMA --resp production --concept C312 --what record critique pass2 REG39-R ...
+11:40:45 step 7 EXIT 0 A-1401
+11:41:24 step 8 RUN write plans/hq/lane_wakeup/Production/20261219-1138.md
+11:41:24 step 8 EXIT 0 TLDR written, bound lines once, picked-none coherence checks 1/1 queued TLDR-P1138
+11:41:24 step 9 RUN python3 plans/context/jobcommit.py TLDR-P1138 Production-1138-picked-none-critique-REG39-R-pass1-clean --files plans/hq/lane_wakeup/Production/20261219-1138.md plans/hq/lane_wakeup/Production/20261219-1138.session.log plans/hq/asks.jsonl --author ravi
+11:41:24 step 9 EXIT 0 2026-12-19 11:41:24 QUEUED TLDR-P1138 catalog/done (rowless): Production 1138 picked none, critique REG39-R pass1 clean (3 files, depth 3)

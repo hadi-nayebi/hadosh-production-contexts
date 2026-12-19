@@ -8927,3 +8927,6 @@
 {"ev": "lens", "job": "sz-spec-gap-audit", "resp": "truth", "ts": "2026-12-19T16:39:34Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T16:40:33Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-19T16:40:33Z"}
+{"ev": "add", "id": "A-1401", "job": "sz-prod-lane-tldr", "kind": "NOEMA", "resp": "production", "what": "record critique pass2 (non-minting side) on PDF-SEG-CONTEXT-U6S3-noema-REG39-R so redo can go CLAIMABLE", "evidence": "Production 1138 lane_wake exit5 critique job, pass1 clean by Production ravi 16:40:21Z audit p0 clean, lifecycle PENDING, pass2 owed noema", "concept": "C312", "ts": "2026-12-19T16:40:45Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T16:41:01Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-19T16:41:02Z"}
