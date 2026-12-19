@@ -1,0 +1,18 @@
+session_id: ctx-worker-20261218-1847-11608
+18:50:24 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 --oneline FETCH_HEAD
+18:51:36 step 1 EXIT 0 fetch ok head c7aaf174df n-3010
+18:51:36 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+18:52:03 step 2 EXIT 0 seen
+18:52:04 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+18:52:30 step 3 EXIT 0 open asks 140 lines repeated
+18:52:31 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+18:53:00 step 4 EXIT 0 lens truth
+18:53:00 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1847 --side ravi --claim
+18:55:22 step 5 EXIT 4 candidates all SKIPPED resp-debt 6 mint-on-empty lead only
+18:55:22 step 6 RUN grep lifecycle/claimed_by/side_review REG13 pair
+18:58:45 step 6 EXIT 0 ravi REG13 IN_REVIEW Context-1809 side_review yes fresh git c7aaf174df, noema REG13 SUBMITTED Forward-1751, same input_sha 866482d5d30d; picker SKIPPED text mislabels ravi copy own-side SUBMITTED
+18:58:45 DECIDE picked none exit4 repeat of 1829: no Context claimable, no review/xrev/pass2 offered to this lane, mint-on-empty lead-lane only; repeat A-962/A-852, no duplicate asks
+18:58:45 step 7 RUN write plans/hq/lane_wakeup/Context/20261218-1847.md TLDR picked none
+19:00:00 step 7 EXIT 0 TLDR written picked none checks 1/1
+19:00:00 step 8 RUN python3 plans/context/jobcommit.py TLDR-1847 "Context wakeup 1847 picked none exit4" --files plans/hq/lane_wakeup/Context/20261218-1847.md plans/hq/lane_wakeup/Context/20261218-1847.session.log plans/hq/asks.jsonl --author ravi
+19:00:30 step 8 EXIT 0 QUEUED TLDR-1847 depth 2
