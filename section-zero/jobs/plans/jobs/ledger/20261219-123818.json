@@ -1,0 +1,55 @@
+[
+ {
+  "job_id": "TLDR-1234b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2509.lock",
+   "hq/inbox_ravi/r-2509.md"
+  ],
+  "deletes": [],
+  "lines_added": 15,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "wake1234 note r-2509 + asks + hourly",
+  "enqueued_at": 1797701833.0328195
+ },
+ {
+  "job_id": "ENG-seal-12371539",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U7S3-ravi-REG42.files/submit.md",
+   "job_instances/PDF-SEG-CONTEXT-U7S3-ravi-REG42.md",
+   "job_instances/PDF-SEG-CONTEXT-U7S3-ravi-REG42/context_pack.md"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-SEG-CONTEXT-U7S3-ravi-REG42, context_pack, submit",
+  "enqueued_at": 1797701835.8277209
+ },
+ {
+  "job_id": "SWEEP-1238",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-1232-resp.md",
+   "hq/team_ravi/production-20261219-1235__production__1235.md",
+   "hq/team_ravi/testb-20261219-1236__testb__1236.md"
+  ],
+  "deletes": [],
+  "lines_added": 41,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
