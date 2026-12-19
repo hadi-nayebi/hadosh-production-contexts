@@ -1,0 +1,87 @@
+[
+ {
+  "job_id": "TLDR-B0937",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261219-0937.md",
+   "hq/lane_wakeup/TestB/20261219-0937.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 41,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "report/done: TestB 0937 picked none exit3"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 0937 picked none exit3",
+  "enqueued_at": 1797691174.9648597
+ },
+ {
+  "job_id": "TLDR-P0938",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0938.md",
+   "hq/lane_wakeup/Production/20261219-0938.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 0938 picked none caught up",
+  "enqueued_at": 1797691176.1536489
+ },
+ {
+  "job_id": "SPEC-0939a",
+  "author": "ravi",
+  "files": [
+   "plan/GLOSSARY.md",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 661,
+  "lines_removed": 661,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "glossary refresh: deviation 314",
+  "enqueued_at": 1797691176.6521783
+ },
+ {
+  "job_id": "TLDR-0938",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261219-0938.md",
+   "hq/lane_wakeup/Context/20261219-0938.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 38,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context 0938 picked none REG35 pass2 owed",
+  "enqueued_at": 1797691186.458465
+ },
+ {
+  "job_id": "SWEEP-0940",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261219-0937__context__0937.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

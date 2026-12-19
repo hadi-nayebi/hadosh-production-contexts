@@ -1,0 +1,10 @@
+session_id: prod-worker-20261219-0938-a1
+09:38:33 step 1 RUN git fetch + asks seen/open/lens + lane_wake claim
+09:38:42 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0938 --side ravi --run-kind production --claim
+09:38:57 step 2 EXIT 0 lane_wake output in scratch/prod0938_wake.txt
+09:38:40 step 1 EXIT 0 fetch exit 0; asks seen/open exit 0 (198 open, all REPEATED); lens truth
+09:39:00 step 2 EXIT 3 lane_wake NONE claimable; ESCALATION resp-debt debt=5 oldest 20261218-0110
+09:39:10 step 3 RUN census job_instances lifecycle/run_kind + PIPELINE read
+09:39:15 step 3 EXIT 0 census: 0 CLAIMABLE/SUBMITTED/IN_REVIEW; production DONE 267 HELD 37; 2 PENDING test REG35 pair
+09:39:20 DECIDE picked none caught up, graduation bottleneck; no MINT ask per Hadi 19:00; reviews owed 0, xrev 0 (REG34 stamped in 0935 resp), pass2 0 offered
+09:39:25 step 4 RUN write TLDR 20261219-0938.md + jobcommit TLDR-P0938
