@@ -1,0 +1,12 @@
+session_id: b3593ac7-9603-4016-995b-b99dcefe01d0
+16:15:22 step 1 RUN git fetch repo muse/sz-jobs + rev-parse FETCH_HEAD; asks seen/open/lens
+16:15:37 step 1 EXIT 0 FETCH_HEAD 51103c504c62, asks seen, lens allocation
+16:15:37 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1614 --side ravi --claim
+16:16:06 step 2 EXIT 4 NONE claimable, 4 SKIPPED (ravi REG47/REG20 IN_REVIEW own-side, noema REG47/REG20 awaiting own-side stamp)
+16:16:06 step 3 RUN census lifecycle counts + REG21 pair state
+16:16:40 step 3 EXIT 0 census + REG21 pass1 clean both, pass2 owed, REG47/REG20 states as picker said
+16:17:17 step 4 RUN asks.py add MINT pass2 REG21+REG22 / mint ahead
+16:17:39 step 4 EXIT 0 ask A-1476 added
+DECIDE picked none exit4, no critique offered (REG21/REG22 pass1 already clean, pass2 owed noema), no review owed this lane
+16:17:39 step 5 RUN write TLDR 20261219-1614.md + jobcommit TLDR-1614
+16:17:39 step 5 EXIT 0 TLDR written

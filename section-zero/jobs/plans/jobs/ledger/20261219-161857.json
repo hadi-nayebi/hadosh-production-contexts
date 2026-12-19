@@ -1,0 +1,70 @@
+[
+ {
+  "job_id": "TLDR-1532b",
+  "author": "ravi",
+  "files": [
+   "hq/_workclaims/batch-gate.lock",
+   "hq/_workclaims/jobcommit.lock"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "batch_gate rules 38+39: evidence-panel scope (n-3191 re-land, n-3197 plant) + note lifecycle claim (n-3197); jobcommit mirrors both, deletes local rule38 copy, wires rules 27/28/30/32/33/36; mirror_check parity green",
+  "enqueued_at": 1797713282.6049047
+ },
+ {
+  "job_id": "TLDR-1613",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-1612-resp.md",
+   "hq/lane_wakeup/TestB/20261219-1612-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1612 accept",
+  "enqueued_at": 1797714992.5117037
+ },
+ {
+  "job_id": "TLDR-1614",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-1614.md",
+   "hq/lane_wakeup/Context/20261219-1614.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1614 wakeup picked none exit4",
+  "enqueued_at": 1797715066.898941
+ },
+ {
+  "job_id": "SWEEP-1618",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261219-1616__testb__1616.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
