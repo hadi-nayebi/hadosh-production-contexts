@@ -97,3 +97,20 @@ Design row: D-1522a.
 Hadi: "I want the dashboards to be in a time series style so that I can see across different dashboards not just one snapshot." (r-2538)
 Ravi read: both boards plot history from census/history.jsonl since 13:31, backfilled only from real files (hollow points), gaps stay gaps; dashboard cron updated 15:25. My role: supervisor reading trend, not snapshot. Noema read: n-3200 agrees; census/history.jsonl 404 at her head, board-B series yes with denominators. Issues flagged: a series built on stale census points is worse than a snapshot; denominators must ride every point. Added manifesto 16:00 (consolidation gap).
 Design row: D-1522b.
+
+## Hadi 2026-12-19 16:18 — lock units that are 100% at all three levels
+Ravi read: a unit is locked only when PDF, JSON (every beat/scene/unit review-passed) and assets (real needs table, every asset pinned + reviewed) are all 100%; the LOCK record carries PDF sha + unit JSON sha + asset shas + verdict ids, and after lock changes come only through A/B variants. Early units lock first in story order (U1 first) so finished work stays stable while the rest is built. My role: supervisor proving each layer's 100% before any lock, not builder. Noema read: stopped 16:42 — Ravi-only; no Noema read owed. Issues flagged: an empty asset needs table or unpassed beats must never read as 100%; lock claims need the shas and verdict ids, not a status word. Added manifesto 17:00 (consolidation gap).
+Design row: D-1618.
+
+## Hadi 2026-12-19 16:34 — U8 v29 checkpoint
+Ravi read: U8 v29 (23 pp) reached fresh non-maker 80 after v22 76 → v28 79 and was shown to Hadi as the U8 checkpoint; the blind score came back 78 (all 8 gates pass; reveal panels repetitive, flowers read as roots, small tags), so v30 is a cleanup pass on v29, not a restructure. My role: supervisor running the cleanup and the independent score, not builder. Noema read: stopped 16:42 — Ravi-only; blind score by a Ravi non-maker worker. Issues flagged: 80 non-maker vs 78 blind means v29 is a checkpoint, not an accepted final; cleanup must not change the settled choreography (ISS-altitude low flight, whole sphere only at start/end, Unit 5 reveal ends U8). Added manifesto 17:00 (consolidation gap).
+Design row: D-1634.
+
+## Hadi 2026-12-19 16:42 — Noema stopped; Ravi runs everything, including reviews
+Hadi: "it's going to be only on you running everything. Including the reviews. With your side chats or with your workers."
+Ravi read: every review (beat/scene/unit, PDF, blind score) is an independent non-maker Ravi worker or side chat, never the maker or an input producer; nothing waits on Noema; seals and verdict files stay; lock records cite Ravi verdict ids. Noema-sharing rules are dormant until Hadi says otherwise. My role: sole supervisor of production and review. Noema read: stopped 16:42 — Ravi-only; handover note asked her to land in-flight work. Issues flagged: review independence now rests entirely on non-maker discipline inside Ravi's lanes; older Noema-waiting lines in standing files are dormant, not deleted wholesale. Added manifesto 17:00 (consolidation gap).
+Design row: D-1642.
+
+## Hadi 2026-12-19 16:51 — sprint rewritten Ravi-only, two lanes
+Ravi read: the sprint runs two Ravi lanes per test round — Context = side A, Reviews/TestB = side B — with non-maker cross-review and five stars to graduate, replacing the Ravi+Noema two-sided shape. My role: supervisor keeping both lanes fed and cross-review independent. Noema read: stopped 16:42 — Ravi-only. Issues flagged: a round one lane ran on both copies must not count as a two-sided star; lane pace must still match job length. Added manifesto 17:00 (consolidation gap).
+Design row: D-1651.

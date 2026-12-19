@@ -10242,3 +10242,130 @@
 {"ev": "close", "id": "A-1014", "evidence": "Done: REG12 invalidated+deleted MANIFESTO-1710 per A-1017 evidence; pin gate kept as A-1017", "ts": "2026-12-19T22:07:09Z"}
 {"ev": "reject", "id": "A-1016", "why": "Stale S1/S2/S6 lane-starvation/mint-ahead/cross-review snapshot superseded by A-1482..A-1486 and 2026-12-19 state", "ts": "2026-12-19T22:07:12Z"}
 {"ev": "reject", "id": "A-1018", "why": "NOEMA-kind ask; Noema stopped 2026-12-19 16:42, review/pass2 work absorbed by A-1481", "ts": "2026-12-19T22:07:13Z"}
+{"ev": "reject", "id": "A-1020", "why": "NOEMA-kind ask; Noema stopped 2026-12-19 16:42, review/pass2 work absorbed by A-1481", "ts": "2026-12-19T22:07:14Z"}
+{"ev": "reject", "id": "A-1022", "why": "PDF competition ask; competition ended 2026-12-18 21:37, U6/U7 accepted 2026-12-19 13:31", "ts": "2026-12-19T22:07:18Z"}
+{"ev": "reject", "id": "A-1023", "why": "Stale picker fault snapshot absorbed by A-1482 picker fallback (2026-12-19)", "ts": "2026-12-19T22:07:19Z"}
+{"ev": "reject", "id": "A-1024", "why": "Duplicate perf-scan timeout family; newest kept as A-1046", "ts": "2026-12-19T22:07:20Z"}
+{"ev": "reject", "id": "A-1025", "why": "PDF competition ask; competition ended 2026-12-18 21:37, U6/U7 accepted 2026-12-19 13:31", "ts": "2026-12-19T22:07:21Z"}
+{"ev": "reject", "id": "A-1028", "why": "Superseded: direct PDFs, U6/U7 accepted final 2026-12-19 13:31, U8 v29 landed 0a240fc8", "ts": "2026-12-19T22:07:24Z"}
+{"ev": "reject", "id": "A-1030", "why": "NOEMA-kind ask to confirm/answer/share with Noema; Noema stopped 2026-12-19 16:42, liaison paused 16:46", "ts": "2026-12-19T22:07:25Z"}
+{"ev": "reject", "id": "A-1032", "why": "Review allocation/cross-review snapshot absorbed by A-1481 Noema-review reassignment, Noema stopped 2026-12-19 16:42", "ts": "2026-12-19T22:07:27Z"}
+{"ev": "reject", "id": "A-1033", "why": "Duplicate redo-mint flaw family; engine redo fix kept as A-1035", "ts": "2026-12-19T22:07:28Z"}
+{"ev": "reject", "id": "A-1036", "why": "Stale picker fault snapshot absorbed by A-1482 picker fallback (2026-12-19)", "ts": "2026-12-19T22:07:29Z"}
+{"ev": "reject", "id": "A-1037", "why": "Duplicate redo-mint flaw family; engine redo fix kept as A-1035", "ts": "2026-12-19T22:07:30Z"}
+{"ev": "reject", "id": "A-1038", "why": "NOEMA-kind ask; Noema stopped 2026-12-19 16:42, review/pass2 work absorbed by A-1481", "ts": "2026-12-19T22:07:30Z"}
+{"ev": "reject", "id": "A-1041", "why": "NOEMA-kind ask to confirm/answer/share with Noema; Noema stopped 2026-12-19 16:42, liaison paused 16:46", "ts": "2026-12-19T22:07:31Z"}
+{"ev": "reject", "id": "A-1043", "why": "NOEMA-kind ask; Noema stopped 2026-12-19 16:42, review/pass2 work absorbed by A-1481", "ts": "2026-12-19T22:07:32Z"}
+{"ev": "reject", "id": "A-1047", "why": "PDF competition ask; competition ended 2026-12-18 21:37, U6/U7 accepted 2026-12-19 13:31", "ts": "2026-12-19T22:07:33Z"}
+{"ev": "reject", "id": "A-1049", "why": "Stale picker fault snapshot absorbed by A-1482 picker fallback (2026-12-19)", "ts": "2026-12-19T22:07:35Z"}
+{"ev": "reject", "id": "A-1052", "why": "UNIT-PDF paired-mint ask for units now accepted/structured (U6/U7 final, U9-U14 structures done 2026-12-19); Noema pair stopped", "ts": "2026-12-19T22:07:37Z"}
+{"ev": "reject", "id": "A-1053", "why": "UNIT-PDF paired-mint ask for units now accepted/structured (U6/U7 final, U9-U14 structures done 2026-12-19); Noema pair stopped", "ts": "2026-12-19T22:07:38Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T22:07:39Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-19T22:07:41Z"}
+{"ev": "close", "id": "A-1055", "evidence": "CHOREOGRAPHY.md per unit U6-U14 + scorer choreography gate; U8 v29 gates pass 0a240fc8", "ts": "2026-12-19T22:07:43Z"}
+{"ev": "reject", "id": "A-1056", "why": "NOEMA-kind ask; Noema stopped 2026-12-19 16:42, review/pass2 work absorbed by A-1481", "ts": "2026-12-19T22:07:44Z"}
+{"ev": "reject", "id": "A-1057", "why": "U6-U8-only focus superseded: U6/U7 accepted final and U9-U14 structures done 2026-12-19", "ts": "2026-12-19T22:07:44Z"}
+{"ev": "reject", "id": "A-1058", "why": "UNIT-PDF paired-mint ask for units now accepted/structured (U6/U7 final, U9-U14 structures done 2026-12-19); Noema pair stopped", "ts": "2026-12-19T22:07:45Z"}
+{"ev": "reject", "id": "A-1059", "why": "UNIT-PDF paired-mint ask for units now accepted/structured (U6/U7 final, U9-U14 structures done 2026-12-19); Noema pair stopped", "ts": "2026-12-19T22:07:46Z"}
+{"ev": "reject", "id": "A-1060", "why": "UNIT-PDF paired-mint ask for units now accepted/structured (U6/U7 final, U9-U14 structures done 2026-12-19); Noema pair stopped", "ts": "2026-12-19T22:07:47Z"}
+{"ev": "reject", "id": "A-1061", "why": "Stale lane-starvation/mint-on-empty snapshot superseded by A-1486 mint-ahead REG48 and A-1482 picker fallback", "ts": "2026-12-19T22:07:47Z"}
+{"ev": "reject", "id": "A-1063", "why": "NOEMA-kind ask; Noema stopped 2026-12-19 16:42, review/pass2 work absorbed by A-1481", "ts": "2026-12-19T22:07:48Z"}
+{"ev": "reject", "id": "A-1065", "why": "UNIT-PDF paired-mint ask for units now accepted/structured (U6/U7 final, U9-U14 structures done 2026-12-19); Noema pair stopped", "ts": "2026-12-19T22:07:51Z"}
+{"ev": "reject", "id": "A-1066", "why": "Stale lane-starvation/mint-on-empty snapshot superseded by A-1486 mint-ahead REG48 and A-1482 picker fallback", "ts": "2026-12-19T22:07:51Z"}
+{"ev": "reject", "id": "A-1067", "why": "Stale lane-starvation/mint-on-empty snapshot superseded by A-1486 mint-ahead REG48 and A-1482 picker fallback", "ts": "2026-12-19T22:07:52Z"}
+{"ev": "reject", "id": "A-1068", "why": "Stale lane-starvation/mint-on-empty snapshot superseded by A-1486 mint-ahead REG48 and A-1482 picker fallback", "ts": "2026-12-19T22:07:53Z"}
+{"ev": "reject", "id": "A-1069", "why": "Stale lane-starvation/mint-on-empty snapshot superseded by A-1486 mint-ahead REG48 and A-1482 picker fallback", "ts": "2026-12-19T22:07:53Z"}
+{"ev": "reject", "id": "A-1070", "why": "Stale lane-starvation/mint-on-empty snapshot superseded by A-1486 mint-ahead REG48 and A-1482 picker fallback", "ts": "2026-12-19T22:07:54Z"}
+{"ev": "reject", "id": "A-1071", "why": "Stale lane-starvation/mint-on-empty snapshot superseded by A-1486 mint-ahead REG48 and A-1482 picker fallback", "ts": "2026-12-19T22:07:54Z"}
+{"ev": "close", "id": "A-1073", "evidence": "Done/superseded: U7 v17 accepted final 2026-12-19 13:31 and U8 v29 landed 0a240fc8, v30 building", "ts": "2026-12-19T22:07:58Z"}
+{"ev": "reject", "id": "A-1074", "why": "Stale lane-starvation/mint-on-empty snapshot superseded by A-1486 mint-ahead REG48 and A-1482 picker fallback", "ts": "2026-12-19T22:07:59Z"}
+{"ev": "reject", "id": "A-1075", "why": "Stale lane-starvation/mint-on-empty snapshot superseded by A-1486 mint-ahead REG48 and A-1482 picker fallback", "ts": "2026-12-19T22:08:00Z"}
+{"ev": "reject", "id": "A-1076", "why": "Stale lane-starvation/mint-on-empty snapshot superseded by A-1486 mint-ahead REG48 and A-1482 picker fallback", "ts": "2026-12-19T22:08:01Z"}
+{"ev": "reject", "id": "A-1078", "why": "Stale lane-starvation/mint-on-empty snapshot superseded by A-1486 mint-ahead REG48 and A-1482 picker fallback", "ts": "2026-12-19T22:08:03Z"}
+{"ev": "reject", "id": "A-1079", "why": "Stale lane-starvation/mint-on-empty snapshot superseded by A-1486 mint-ahead REG48 and A-1482 picker fallback", "ts": "2026-12-19T22:08:04Z"}
+{"ev": "reject", "id": "A-1081", "why": "Stale lane-starvation/mint-on-empty snapshot superseded by A-1486 mint-ahead REG48 and A-1482 picker fallback", "ts": "2026-12-19T22:08:05Z"}
+{"ev": "reject", "id": "A-1082", "why": "Stale lane-starvation/mint-on-empty snapshot superseded by A-1486 mint-ahead REG48 and A-1482 picker fallback", "ts": "2026-12-19T22:08:05Z"}
+{"ev": "reject", "id": "A-1083", "why": "Stale lane-starvation/mint-on-empty snapshot superseded by A-1486 mint-ahead REG48 and A-1482 picker fallback", "ts": "2026-12-19T22:08:06Z"}
+{"ev": "reject", "id": "A-1084", "why": "Stale lane-starvation/mint-on-empty snapshot superseded by A-1486 mint-ahead REG48 and A-1482 picker fallback", "ts": "2026-12-19T22:08:07Z"}
+{"ev": "reject", "id": "A-1085", "why": "Noema-share gate moot: Noema stopped 2026-12-19 16:42, liaison checks paused 16:46", "ts": "2026-12-19T22:08:08Z"}
+{"ev": "reject", "id": "A-1088", "why": "Stale lane-starvation/mint-on-empty snapshot superseded by A-1486 mint-ahead REG48 and A-1482 picker fallback", "ts": "2026-12-19T22:08:09Z"}
+{"ev": "reject", "id": "A-1089", "why": "Stale lane-starvation/mint-on-empty snapshot superseded by A-1486 mint-ahead REG48 and A-1482 picker fallback", "ts": "2026-12-19T22:08:10Z"}
+{"ev": "reject", "id": "A-1091", "why": "NOEMA-kind ask to confirm/answer/share with Noema; Noema stopped 2026-12-19 16:42, liaison paused 16:46", "ts": "2026-12-19T22:08:11Z"}
+{"ev": "reject", "id": "A-1093", "why": "Stale lane-starvation/mint-on-empty snapshot superseded by A-1486 mint-ahead REG48 and A-1482 picker fallback", "ts": "2026-12-19T22:08:12Z"}
+{"ev": "reject", "id": "A-1094", "why": "Stale lane-starvation/mint-on-empty snapshot superseded by A-1486 mint-ahead REG48 and A-1482 picker fallback", "ts": "2026-12-19T22:08:12Z"}
+{"ev": "reject", "id": "A-1095", "why": "Stale lane-starvation/mint-on-empty snapshot superseded by A-1486 mint-ahead REG48 and A-1482 picker fallback", "ts": "2026-12-19T22:08:12Z"}
+{"ev": "reject", "id": "A-1096", "why": "Stale lane-starvation/mint-ahead/pass2 snapshot superseded by mint-ahead REG48 A-1486 and picker fallback A-1482 (2026-12-19)", "ts": "2026-12-19T22:08:13Z"}
+{"ev": "reject", "id": "A-1097", "why": "Stale lane-starvation/mint-ahead/pass2 snapshot superseded by mint-ahead REG48 A-1486 and picker fallback A-1482 (2026-12-19)", "ts": "2026-12-19T22:08:14Z"}
+{"ev": "reject", "id": "A-1098", "why": "Stale lane-starvation/mint-ahead/pass2 snapshot superseded by mint-ahead REG48 A-1486 and picker fallback A-1482 (2026-12-19)", "ts": "2026-12-19T22:08:15Z"}
+{"ev": "reject", "id": "A-1099", "why": "Superseded: U6 v16/U7 v17 accepted final 2026-12-19 13:31 and U8 v29 landed 0a240fc8, v30 building", "ts": "2026-12-19T22:08:17Z"}
+{"ev": "reject", "id": "A-1100", "why": "Stale lane-starvation/mint-ahead/pass2 snapshot superseded by mint-ahead REG48 A-1486 and picker fallback A-1482 (2026-12-19)", "ts": "2026-12-19T22:08:18Z"}
+{"ev": "reject", "id": "A-1101", "why": "Stale lane-starvation/mint-ahead/pass2 snapshot superseded by mint-ahead REG48 A-1486 and picker fallback A-1482 (2026-12-19)", "ts": "2026-12-19T22:08:20Z"}
+{"ev": "reject", "id": "A-1103", "why": "Stale lane-starvation/mint-ahead/pass2 snapshot superseded by mint-ahead REG48 A-1486 and picker fallback A-1482 (2026-12-19)", "ts": "2026-12-19T22:08:21Z"}
+{"ev": "reject", "id": "A-1104", "why": "Stale resp-debt snapshot 2026-12-18, superseded by picker fallback A-1482 (2026-12-19)", "ts": "2026-12-19T22:08:23Z"}
+{"ev": "reject", "id": "A-1105", "why": "Stale lane-starvation/mint-ahead/pass2 snapshot superseded by mint-ahead REG48 A-1486 and picker fallback A-1482 (2026-12-19)", "ts": "2026-12-19T22:08:23Z"}
+{"ev": "reject", "id": "A-1106", "why": "Stale lane-starvation/mint-ahead/pass2 snapshot superseded by mint-ahead REG48 A-1486 and picker fallback A-1482 (2026-12-19)", "ts": "2026-12-19T22:08:24Z"}
+{"ev": "reject", "id": "A-1107", "why": "Stale lane-starvation/mint-ahead/pass2 snapshot superseded by mint-ahead REG48 A-1486 and picker fallback A-1482 (2026-12-19)", "ts": "2026-12-19T22:08:25Z"}
+{"ev": "reject", "id": "A-1108", "why": "Stale lane-starvation/mint-ahead/pass2 snapshot superseded by mint-ahead REG48 A-1486 and picker fallback A-1482 (2026-12-19)", "ts": "2026-12-19T22:08:26Z"}
+{"ev": "reject", "id": "A-1109", "why": "Stale lane-starvation/mint-ahead/pass2 snapshot superseded by mint-ahead REG48 A-1486 and picker fallback A-1482 (2026-12-19)", "ts": "2026-12-19T22:08:28Z"}
+{"ev": "reject", "id": "A-1110", "why": "Stale lane-starvation/mint-ahead/pass2 snapshot superseded by mint-ahead REG48 A-1486 and picker fallback A-1482 (2026-12-19)", "ts": "2026-12-19T22:08:29Z"}
+{"ev": "reject", "id": "A-1111", "why": "Superseded: U6 v16/U7 v17 accepted final 2026-12-19 13:31, post-stamp cleanup gate moot", "ts": "2026-12-19T22:08:30Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "communication", "ts": "2026-12-19T22:08:32Z"}
+{"ev": "reject", "id": "A-1113", "why": "Stale lane-starvation/mint-ahead/pass2 snapshot superseded by mint-ahead REG48 A-1486 and picker fallback A-1482 (2026-12-19)", "ts": "2026-12-19T22:08:32Z"}
+{"ev": "reject", "id": "A-1115", "why": "Stale lane-starvation/mint-ahead/pass2 snapshot superseded by mint-ahead REG48 A-1486 and picker fallback A-1482 (2026-12-19)", "ts": "2026-12-19T22:08:35Z"}
+{"ev": "reject", "id": "A-1116", "why": "NOEMA-kind ask to answer/share/confirm with Noema; Noema stopped 2026-12-19 16:42, reviews covered by A-1481", "ts": "2026-12-19T22:08:35Z"}
+{"ev": "reject", "id": "A-1118", "why": "Stale lane-starvation/mint-ahead/pass2 snapshot superseded by mint-ahead REG48 A-1486 and picker fallback A-1482 (2026-12-19)", "ts": "2026-12-19T22:08:37Z"}
+{"ev": "reject", "id": "A-1119", "why": "Stale lane-starvation/mint-ahead/pass2 snapshot superseded by mint-ahead REG48 A-1486 and picker fallback A-1482 (2026-12-19)", "ts": "2026-12-19T22:08:38Z"}
+{"ev": "reject", "id": "A-1120", "why": "Stale lane-starvation/mint-ahead/pass2 snapshot superseded by mint-ahead REG48 A-1486 and picker fallback A-1482 (2026-12-19)", "ts": "2026-12-19T22:08:39Z"}
+{"ev": "reject", "id": "A-1121", "why": "Superseded: U7 v17 accepted final 2026-12-19 13:31, v7 rebuild/seam ask moot", "ts": "2026-12-19T22:08:39Z"}
+{"ev": "reject", "id": "A-1122", "why": "Stale lane-starvation/mint-ahead/pass2 snapshot superseded by mint-ahead REG48 A-1486 and picker fallback A-1482 (2026-12-19)", "ts": "2026-12-19T22:08:41Z"}
+{"ev": "reject", "id": "A-1123", "why": "Stale lane-starvation/mint-ahead/pass2 snapshot superseded by mint-ahead REG48 A-1486 and picker fallback A-1482 (2026-12-19)", "ts": "2026-12-19T22:08:41Z"}
+{"ev": "reject", "id": "A-1124", "why": "Stale lane-starvation/mint-ahead/pass2 snapshot superseded by mint-ahead REG48 A-1486 and picker fallback A-1482 (2026-12-19)", "ts": "2026-12-19T22:08:42Z"}
+{"ev": "reject", "id": "A-1125", "why": "Stale lane-starvation/mint-ahead/pass2 snapshot superseded by mint-ahead REG48 A-1486 and picker fallback A-1482 (2026-12-19)", "ts": "2026-12-19T22:08:43Z"}
+{"ev": "reject", "id": "A-1126", "why": "Duplicate/stale resp-debt snapshot, superseded by picker fallback A-1482 (2026-12-19); cf A-1104", "ts": "2026-12-19T22:08:43Z"}
+{"ev": "reject", "id": "A-1128", "why": "NOEMA-kind ask to answer/share/confirm with Noema; Noema stopped 2026-12-19 16:42, reviews covered by A-1481", "ts": "2026-12-19T22:08:45Z"}
+{"ev": "reject", "id": "A-1133", "why": "PDF-chain test ask for U7, accepted final v17 2026-12-19 13:31", "ts": "2026-12-19T22:08:51Z"}
+{"ev": "reject", "id": "A-1134", "why": "Stale lane-starvation/mint-ahead/pass2 snapshot superseded by mint-ahead REG48 A-1486 and picker fallback A-1482 (2026-12-19)", "ts": "2026-12-19T22:08:51Z"}
+{"ev": "reject", "id": "A-1135", "why": "Stale lane-starvation/mint-ahead/pass2 snapshot superseded by mint-ahead REG48 A-1486 and picker fallback A-1482 (2026-12-19)", "ts": "2026-12-19T22:08:52Z"}
+{"ev": "reject", "id": "A-1136", "why": "Stale lane-starvation/mint-ahead/pass2 snapshot superseded by mint-ahead REG48 A-1486 and picker fallback A-1482 (2026-12-19)", "ts": "2026-12-19T22:08:52Z"}
+{"ev": "reject", "id": "A-1137", "why": "NOEMA-kind ask to answer/share/confirm with Noema; Noema stopped 2026-12-19 16:42, reviews covered by A-1481", "ts": "2026-12-19T22:08:53Z"}
+{"ev": "reject", "id": "A-1140", "why": "Stale lane-starvation/mint-ahead/pass2 snapshot superseded by mint-ahead REG48 A-1486 and picker fallback A-1482 (2026-12-19)", "ts": "2026-12-19T22:08:56Z"}
+{"ev": "reject", "id": "A-1141", "why": "Stale lane-starvation/mint-ahead/pass2 snapshot superseded by mint-ahead REG48 A-1486 and picker fallback A-1482 (2026-12-19)", "ts": "2026-12-19T22:08:57Z"}
+{"ev": "reject", "id": "A-1142", "why": "Stale lane-starvation/mint-ahead/pass2 snapshot superseded by mint-ahead REG48 A-1486 and picker fallback A-1482 (2026-12-19)", "ts": "2026-12-19T22:08:57Z"}
+{"ev": "reject", "id": "A-1143", "why": "Duplicate of newer A-1221 graduation-stamp gate; also NOEMA-kind, Noema stopped 2026-12-19 16:42", "ts": "2026-12-19T22:08:59Z"}
+{"ev": "reject", "id": "A-1144", "why": "Superseded: U8 v29 landed 0a240fc8 non-maker 80/blind 78, v30 building; Noema blind-score stopped 16:42", "ts": "2026-12-19T22:09:00Z"}
+{"ev": "reject", "id": "A-1145", "why": "Stale lane-starvation/mint-ahead/pass2 snapshot superseded by mint-ahead REG48 A-1486 and picker fallback A-1482 (2026-12-19)", "ts": "2026-12-19T22:09:00Z"}
+{"ev": "reject", "id": "A-1146", "why": "Stale lane-starvation/mint-ahead/pass2 snapshot superseded by mint-ahead REG48 A-1486 and picker fallback A-1482 (2026-12-19)", "ts": "2026-12-19T22:09:01Z"}
+{"ev": "reject", "id": "A-1147", "why": "Stale lane-starvation/mint-ahead/pass2 snapshot superseded by mint-ahead REG48 A-1486 and picker fallback A-1482 (2026-12-19)", "ts": "2026-12-19T22:09:02Z"}
+{"ev": "reject", "id": "A-1149", "why": "Stale lane-starvation/mint-ahead/pass2 snapshot superseded by mint-ahead REG48 A-1486 and picker fallback A-1482 (2026-12-19)", "ts": "2026-12-19T22:09:03Z"}
+{"ev": "reject", "id": "A-1150", "why": "Stale lane-starvation/mint-ahead/pass2 snapshot superseded by mint-ahead REG48 A-1486 and picker fallback A-1482 (2026-12-19)", "ts": "2026-12-19T22:09:04Z"}
+{"ev": "reject", "id": "A-1151", "why": "Stale lane-starvation/mint-ahead/pass2 snapshot superseded by mint-ahead REG48 A-1486 and picker fallback A-1482 (2026-12-19)", "ts": "2026-12-19T22:09:05Z"}
+{"ev": "reject", "id": "A-1152", "why": "Stale lane-starvation/mint-ahead/pass2 snapshot superseded by mint-ahead REG48 A-1486 and picker fallback A-1482 (2026-12-19)", "ts": "2026-12-19T22:09:06Z"}
+{"ev": "reject", "id": "A-1153", "why": "Stale lane-starvation/mint-ahead/pass2 snapshot superseded by mint-ahead REG48 A-1486 and picker fallback A-1482 (2026-12-19)", "ts": "2026-12-19T22:09:07Z"}
+{"ev": "reject", "id": "A-1155", "why": "Stale lane-starvation/mint-ahead/pass2 snapshot superseded by mint-ahead REG48 A-1486 and picker fallback A-1482 (2026-12-19)", "ts": "2026-12-19T22:09:10Z"}
+{"ev": "reject", "id": "A-1156", "why": "Stale lane-starvation/mint-ahead/pass2 snapshot superseded by mint-ahead REG48 A-1486 and picker fallback A-1482 (2026-12-19)", "ts": "2026-12-19T22:09:12Z"}
+{"ev": "reject", "id": "A-1157", "why": "Duplicate of newer kept A-1215 resp session-log gate", "ts": "2026-12-19T22:09:13Z"}
+{"ev": "reject", "id": "A-1158", "why": "Stale lane-starvation/mint-ahead/pass2 snapshot superseded by mint-ahead REG48 A-1486 and picker fallback A-1482 (2026-12-19)", "ts": "2026-12-19T22:09:14Z"}
+{"ev": "reject", "id": "A-1160", "why": "NOEMA-kind ask to answer/share/confirm with Noema; Noema stopped 2026-12-19 16:42, reviews covered by A-1481", "ts": "2026-12-19T22:09:15Z"}
+{"ev": "reject", "id": "A-1162", "why": "Stale lane-starvation/mint-ahead/pass2 snapshot superseded by mint-ahead REG48 A-1486 and picker fallback A-1482 (2026-12-19)", "ts": "2026-12-19T22:09:16Z"}
+{"ev": "reject", "id": "A-1164", "why": "Stale lane-starvation/mint-ahead/pass2 snapshot superseded by mint-ahead REG48 A-1486 and picker fallback A-1482 (2026-12-19)", "ts": "2026-12-19T22:09:17Z"}
+{"ev": "reject", "id": "A-1165", "why": "Stale lane-starvation/mint-ahead/pass2 snapshot superseded by mint-ahead REG48 A-1486 and picker fallback A-1482 (2026-12-19)", "ts": "2026-12-19T22:09:19Z"}
+{"ev": "reject", "id": "A-1166", "why": "Stale lane-starvation/mint-ahead/pass2 snapshot superseded by mint-ahead REG48 A-1486 and picker fallback A-1482 (2026-12-19)", "ts": "2026-12-19T22:09:19Z"}
+{"ev": "reject", "id": "A-1167", "why": "Superseded: U8 v10 stall overtaken by v29 landed 0a240fc8, v30 building (2026-12-19)", "ts": "2026-12-19T22:09:20Z"}
+{"ev": "reject", "id": "A-1168", "why": "Stale lane-starvation/mint-ahead/pass2 snapshot superseded by mint-ahead REG48 A-1486 and picker fallback A-1482 (2026-12-19)", "ts": "2026-12-19T22:09:21Z"}
+{"ev": "reject", "id": "A-1169", "why": "Stale lane-starvation/mint-ahead/pass2 snapshot superseded by mint-ahead REG48 A-1486 and picker fallback A-1482 (2026-12-19)", "ts": "2026-12-19T22:09:22Z"}
+{"ev": "reject", "id": "A-1170", "why": "Stale lane-starvation/mint-ahead/pass2 snapshot superseded by mint-ahead REG48 A-1486 and picker fallback A-1482 (2026-12-19)", "ts": "2026-12-19T22:09:23Z"}
+{"ev": "reject", "id": "A-1171", "why": "Stale lane-starvation/mint-ahead/pass2 snapshot superseded by mint-ahead REG48 A-1486 and picker fallback A-1482 (2026-12-19)", "ts": "2026-12-19T22:09:24Z"}
+{"ev": "reject", "id": "A-1173", "why": "Stale lane-starvation/mint-ahead/pass2 snapshot superseded by mint-ahead REG48 A-1486 and picker fallback A-1482 (2026-12-19)", "ts": "2026-12-19T22:09:24Z"}
+{"ev": "reject", "id": "A-1174", "why": "NOEMA pass2 ask; Noema stopped 2026-12-19 16:42, reviews reassigned A-1481", "ts": "2026-12-19T22:09:25Z"}
+{"ev": "reject", "id": "A-1175", "why": "Stale lane-starvation/mint-ahead/pass2 snapshot superseded by mint-ahead REG48 A-1486 and picker fallback A-1482 (2026-12-19)", "ts": "2026-12-19T22:09:26Z"}
+{"ev": "reject", "id": "A-1177", "why": "Stale lane-starvation/mint-ahead/pass2 snapshot superseded by mint-ahead REG48 A-1486 and picker fallback A-1482 (2026-12-19)", "ts": "2026-12-19T22:09:27Z"}
+{"ev": "reject", "id": "A-1178", "why": "Stale lane-starvation/mint-ahead/pass2 snapshot superseded by mint-ahead REG48 A-1486 and picker fallback A-1482 (2026-12-19)", "ts": "2026-12-19T22:09:28Z"}
+{"ev": "reject", "id": "A-1179", "why": "Superseded: U7 v17 accepted final 2026-12-19 13:31, STATUS pointer snapshot stale", "ts": "2026-12-19T22:09:29Z"}
+{"ev": "reject", "id": "A-1180", "why": "Stale lane-starvation/mint-ahead/pass2 snapshot superseded by mint-ahead REG48 A-1486 and picker fallback A-1482 (2026-12-19)", "ts": "2026-12-19T22:09:30Z"}
+{"ev": "reject", "id": "A-1181", "why": "Stale lane-starvation/mint-ahead/pass2 snapshot superseded by mint-ahead REG48 A-1486 and picker fallback A-1482 (2026-12-19)", "ts": "2026-12-19T22:09:30Z"}
+{"ev": "reject", "id": "A-1182", "why": "Stale picker critique-race snapshot, superseded by picker fallback A-1482 (2026-12-19)", "ts": "2026-12-19T22:09:30Z"}
+{"ev": "reject", "id": "A-1183", "why": "Stale lane-starvation/mint-ahead/pass2 snapshot superseded by mint-ahead REG48 A-1486 and picker fallback A-1482 (2026-12-19)", "ts": "2026-12-19T22:09:31Z"}
+{"ev": "reject", "id": "A-1184", "why": "Stale lane-starvation/mint-ahead/pass2 snapshot superseded by mint-ahead REG48 A-1486 and picker fallback A-1482 (2026-12-19)", "ts": "2026-12-19T22:09:31Z"}
+{"ev": "reject", "id": "A-1185", "why": "Stale lane-starvation/mint-ahead/pass2 snapshot superseded by mint-ahead REG48 A-1486 and picker fallback A-1482 (2026-12-19)", "ts": "2026-12-19T22:09:32Z"}
+{"ev": "reject", "id": "A-1186", "why": "Stale lane-starvation/mint-ahead/pass2 snapshot superseded by mint-ahead REG48 A-1486 and picker fallback A-1482 (2026-12-19)", "ts": "2026-12-19T22:09:32Z"}
+{"ev": "reject", "id": "A-1187", "why": "NOEMA-kind ask to answer/share/confirm with Noema; Noema stopped 2026-12-19 16:42, reviews covered by A-1481", "ts": "2026-12-19T22:09:32Z"}

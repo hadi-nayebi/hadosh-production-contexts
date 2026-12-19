@@ -1,0 +1,13 @@
+session_id: testb-worker-20261219-1701-155836
+17:02:55 step 1 RUN asks seen/open/lens redirected
+17:03:30 step 2 RUN lane_wake --lane TestB --worker TestB-1701 --side ravi --claim
+17:04:01 step 2 EXIT 0 claim output in scratch
+17:03:00 step 1 EXIT 0 asks seen/open/lens ok, 266 REPEATED open, lens allocation
+17:03:30 step 2 EXIT 4 lane_wake NONE claimable, both REG48 copies SKIPPED, resp-debt 12
+17:04:00 step 3 RUN grep REG48 lifecycles + previous resp
+17:04:10 step 3 EXIT 0 noema CLAIMABLE, ravi IN_REVIEW
+17:04:30 step 4 RUN asks add MINT C149
+17:04:40 step 4 EXIT 0 A-1491
+17:05:00 DECIDE picked none TLDR MINIMAL, no hand pick, route mint + A-1482 picker fallback to agent/main
+17:05:10 step 5 RUN write TLDR + jobcommit TLDR-B1701
+17:04:51 step 5 EXIT 0 TLDR written
