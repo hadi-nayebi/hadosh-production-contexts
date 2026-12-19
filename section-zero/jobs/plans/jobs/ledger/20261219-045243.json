@@ -1,0 +1,36 @@
+[
+ {
+  "job_id": "TLDR-P0450",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0450.md",
+   "hq/lane_wakeup/Production/20261219-0450.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 46,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0450 wakeup: production caught up, critique REG11 duplicate flagged already recorded",
+  "enqueued_at": 1797673901.412196
+ },
+ {
+  "job_id": "TLDR-0450",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261219-0450-resp.md",
+   "hq/lane_wakeup/Context/20261219-0450-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 0450",
+  "enqueued_at": 1797673913.6030614
+ }
+]

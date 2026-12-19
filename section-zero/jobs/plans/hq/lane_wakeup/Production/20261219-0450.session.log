@@ -1,0 +1,22 @@
+session_id: prod-worker-20261219-0450-a1
+04:50:22 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; ls -t plans/hq/lane_wakeup/Production/ | head -20
+04:50:25 step 1 EXIT 0 fetch done, previous listed
+04:50:30 step 2 RUN git fetch retry + read previous 0447 pair
+04:50:33 step 2 EXIT 0 previous pair read, fetch result above
+04:50:37 step 3 RUN python3 plans/hq/asks.py seen/open/lens --job sz-prod-lane-tldr
+04:50:39 step 3 EXIT 0 asks seen/open/lens captured
+04:50:43 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0450 --side ravi --run-kind production --claim
+04:50:55 step 4 EXIT 0 lane_wake output captured
+04:50:59 step 5 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-SEG-DRAFT-U11S1-ravi-REG11; read instance
+04:50:59 step 5 EXIT 0 audit+instance read
+04:51:06 step 6 RUN check pins/deps/critique fields/census U8
+04:51:07 step 6 EXIT 0 pins/deps/census checked
+04:51:14 DECIDE critique pass1 already recorded by Context 0450, do not duplicate; verify census/reviews/U8
+04:51:14 step 7 RUN census grep + IN_REVIEW/SUBMITTED + U8 status
+04:51:14 step 7 EXIT 0 census/reviews/U8 checked
+04:51:18 step 8 RUN tail render15.log; grep asks A-380/A-707/A-949/A-1007
+04:51:18 step 8 EXIT 0 render/asks checked
+04:51:34 step 9 RUN write TLDR 20261219-0450.md
+04:51:34 step 9 EXIT 0 TLDR written
+04:51:39 step 10 RUN python3 plans/context/jobcommit.py TLDR-P0450 ... --files TLDR log --author ravi
+04:51:41 step 10 EXIT 0 jobcommit queued/landed as printed
