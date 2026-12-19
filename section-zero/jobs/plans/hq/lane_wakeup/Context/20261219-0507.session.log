@@ -1,0 +1,10 @@
+session_id: ctx-worker-20261219-0507-1797674826
+05:07:06 step 1 RUN read OPS-LANE-WAKEUP v15 + prev 0502 TLDR/log + plans AGENTS; git fetch; asks seen/open/lens
+05:07:18 step 1 EXIT 0 prev resp read, fetch+asks done (scratch ctx-0507-pre.txt)
+05:07:28 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0507 --side ravi --claim
+05:07:39 step 2 EXIT 4 lane_wake output in scratch ctx-0507-lane.txt
+05:08:00 step 3 RUN verify skipped instances lifecycle/claimed_by; grep A-1217 in asks; count repeated
+05:08:00 step 3 EXIT 0 skipped verified, asks counted
+05:08:24 DECIDE picked none exit4, A-1217 already open repeated so cite not re-add; no ravi review/xrev/pass2 offered
+05:08:24 step 4 RUN write TLDR 20261219-0507.md then jobcommit TLDR-0507
+05:08:34 step 4 EXIT 0 jobcommit TLDR-0507 queued (see output)
