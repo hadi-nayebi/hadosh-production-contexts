@@ -118,7 +118,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U8S3-noema-REG51
 type_version: 21
-lifecycle: CLAIMED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION round REG51 (graduated PDF-SEG-DRAFT re-tested at current type version v21; run_kind test, no star, accept_output false; a FAIL reopens the type). Input: unit-08 S3 panels P7,P8,P9,P10
   beats B080,B080.1,B082.1,B082.2 from DONE PDF-SEG-CONTEXT-U8S3-ravi-REG46 context pack (same pack both copies) and its DONE segments producer PDF-SEGMENT-U8-ravi-REG13. Why this fill: REG50 covered unit-08
@@ -170,11 +170,11 @@ redo_of: ''
 deadline: ''
 claimed_by: TestB-1752
 claimed_at: '2026-12-19T22:58:21+00:00'
-maker_run: ''
+maker_run: TestB-1752
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-19T23:01:30+00:00'
+own_minutes: 3.1
 attempts: 0
 side: noema
 run_kind: test
@@ -230,6 +230,9 @@ history:
 - 2026-12-19T22:50:00+00:00 PLANNED->PENDING minted
 - 2026-12-19T22:55:22+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-19T22:58:21+00:00 CLAIMABLE->CLAIMED by TestB-1752
+- 2026-12-19T23:01:30+00:00 CLAIMED->RUNNING
+- 2026-12-19T23:01:30+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-DRAFT-U8S3-noema-REG51/draft.json
+- 2026-12-19T23:05:10+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
 flaw_checks:
 - name: segments-sha-matches-panel-list
   check: segments_sha equals the git blob sha of the panel_list file and panel_list is present whenever segments_sha is
@@ -239,6 +242,17 @@ run_by_other_side: ravi-TestB Ravi-only second copy (Hadi 2026-12-19 16:42), cla
 paired_makers:
 - TestB
 - Production
+seal_output: plans/job_instances/PDF-SEG-DRAFT-U8S3-noema-REG51/draft.json
+side_review:
+  by: TestB-agent
+  verdict: 'yes'
+  evidence: 'sampled claims: (1) P7 B080 balloon neighborhoods verbatim (2) P8 B080.1 balloon man to woman verbatim (3) P9 B082.1 balloon same step verbatim (4) P10 B082.2 balloon plurality verbatim (5)
+    axis_labels [] all panels, wrong-count 0/5, cite transcript blob sha checked, checks 5/5'
+  at: '2026-12-19T23:05:10+00:00'
+side_reviews:
+- by: TestB-agent
+  verdict: 'yes'
+  at: '2026-12-19T23:05:10+00:00'
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects

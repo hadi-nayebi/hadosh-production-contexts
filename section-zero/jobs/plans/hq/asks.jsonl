@@ -10692,3 +10692,8 @@
 {"ev": "seen", "job": "sz-manifesto-hourly", "ts": "2026-12-19T23:00:20Z"}
 {"ev": "lens", "job": "sz-manifesto-hourly", "resp": "growth", "ts": "2026-12-19T23:00:21Z"}
 {"ev": "add", "id": "A-1502", "job": "sz-prod-lane-tldr", "kind": "MINT", "resp": "production", "what": "fix REG51 pair scope.segment S2 vs segment fill S3 (and mint audit must compare scope.segment to segment fill) before cross-review reads scope", "evidence": "Production 1753 PDF-SEG-DRAFT-U8S3-ravi-REG51 front matter scope segment S2, segment S3, context pack segment S3, checks 5/5 sealed SUBMITTED", "concept": "C313", "ts": "2026-12-19T23:00:28Z"}
+{"ev": "add", "id": "A-1503", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "allocation", "what": "Ravi-only REG51 pair objective names Context=A TestB=B but ravi copy was claimed/run by Production-1753; picker must route second copies only to the named Ravi test lanes or objective must name Production", "evidence": "TestB 1752 PDF-SEG-DRAFT-U8S3-ravi-REG51 SUBMITTED claimed_by Production-1753, noema copy TestB-1752 SUBMITTED checks 5/5", "concept": "C188", "ts": "2026-12-19T23:02:21Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T23:04:53Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-19T23:04:54Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T23:05:42Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-19T23:05:45Z"}

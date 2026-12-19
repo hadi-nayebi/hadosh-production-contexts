@@ -1,0 +1,29 @@
+session_id: prod-1753-8c41d7a2
+17:53:53 step 1 RUN date; ls OPS-LANE-WAKEUP + Production lane dir
+17:53:53 step 1 EXIT 0 stamp 20261219-1753
+17:54:00 step 2 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md; cat latest Production TLDR 1746
+17:54:00 step 2 EXIT 0 wakeup v15; previous picked none, REG50 xrev owed
+17:54:10 step 3 RUN cat 20261219-1746-resp.md; asks.py seen/open/lens --job sz-prod-lane-tldr
+17:54:14 step 3 EXIT 0 resp REG50 stamped; 24 asks open all REPEATED oldest A-135; lens growth
+17:54:20 step 4 RUN git fetch --depth 1500 origin muse/sz-jobs (repo); lane_wake.py --lane Production --worker Production-1753 --side ravi --run-kind production --claim
+17:56:20 step 4 EXIT 0 FETCH_HEAD fefccebf67f9; CLAIMED PDF-SEG-DRAFT-U8S3-ravi-REG51 kill 23:15:29Z; resp-debt 6
+17:56:30 step 5 DECIDE claimed instance is run_kind test regression despite production-only lane body (A-135 repeat); take what lane_wake gives, flag in findings, do not hand-swap
+17:56:40 step 6 RUN read claim instructions file Production-1753-PDF-SEG-DRAFT-U8S3-ravi-REG51.md in full
+17:56:40 step 6 EXIT 0 objective P7-P10 B080/B080.1/B082.1/B082.2, history, skill, type v21 read
+17:57:00 step 7 RUN sed instance front matter; cat REG46 context_pack; segments.json S3
+17:57:00 step 7 EXIT 0 panels/beats exact; scope.segment S2 vs segment S3 mismatch noted
+17:57:20 step 8 RUN git hash-object 4 sources; grep transcript B080-B082.2; cat REG50 draft; head _later/PDF-SEG-DRAFT.md
+17:57:21 step 8 EXIT 0 all 4 source shas match pins; balloons verbatim from pack/transcript
+17:57:40 step 9 RUN cat REG50 submit.md + brief/prompt shape; jobs.py run-checks/seal --help
+17:57:43 step 9 EXIT 0 submit/brief/prompt shapes confirmed
+17:58:00 step 10 RUN python3 write draft.json + briefs/P7-P10.txt/.prompt.txt + submit.md
+17:58:00 step 10 EXIT 0 written P7 P8 P9 P10; purpose pack-verbatim, no balloon wording in briefs, single full-frame scenes
+17:58:20 step 11 RUN jobs.py run-checks --live PDF-SEG-DRAFT-U8S3-ravi-REG51
+17:58:25 step 11 EXIT 0 checks 5/5 CHECKS GREEN
+17:58:30 step 12 RUN jobs.py seal PDF-SEG-DRAFT-U8S3-ravi-REG51 --by Production-1753 --output draft.json
+17:58:59 step 12 EXIT 0 SUBMITTED; ENG-COMMIT QUEUED ENG-seal-17583050
+17:59:10 step 13 RUN census open instances (grep lifecycle SUBMITTED/IN_REVIEW/CLAIMED/CLAIMABLE/PENDING); asks open count
+17:59:20 step 13 EXIT 0 REG51 ravi SUBMITTED, REG51 noema CLAIMED TestB-1752, REG52 ravi CLAIMED Context-1757, REG52 noema CLAIMABLE; 24 asks before new ask
+18:00:19 step 14 RUN asks.py add MINT scope.segment mismatch (resp mint refused exit 1, retried resp production)
+18:00:25 step 14 EXIT 0 A-1502 registered
+18:00:40 step 15 DECIDE TLDR STANDARD; reviews owed: own REG51 side review by agent; cross-review after other copy; no pass2 owed this lane

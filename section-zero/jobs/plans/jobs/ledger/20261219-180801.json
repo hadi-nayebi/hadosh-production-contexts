@@ -1,0 +1,186 @@
+[
+ {
+  "job_id": "GAPS-1636a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 5,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C122/C266 allocation-contract marks gated at write(); lifecycle row74; glossary PARTIAL",
+  "enqueued_at": 1797717062.7024825
+ },
+ {
+  "job_id": "CLAIM-TestB-1752",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U8S3-noema-REG51.md"
+  ],
+  "deletes": [],
+  "lines_added": 18,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-SEG-DRAFT-U8S3-noema-REG51 by TestB-1752 before work",
+  "enqueued_at": 1797721117.37658
+ },
+ {
+  "job_id": "CLAIM-Context-1757",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U8S4-ravi-REG52.md"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-SEG-DRAFT-U8S4-ravi-REG52 by Context-1757 before work",
+  "enqueued_at": 1797721138.7957156
+ },
+ {
+  "job_id": "ENG-seal-17583050",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U8S3-ravi-REG51.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-SEG-DRAFT-U8S3-ravi-REG51, draft.j, P10.prompt., P10., P7.prompt., P7. +5 more",
+  "enqueued_at": 1797721138.873893
+ },
+ {
+  "job_id": "TLDR-P1753",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261219-1753.md",
+   "hq/lane_wakeup/Production/20261219-1753.session.log",
+   "job_instances/PDF-SEG-DRAFT-U8S3-ravi-REG51.md"
+  ],
+  "deletes": [],
+  "lines_added": 47,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 1753 REG51 draft sealed",
+  "enqueued_at": 1797721270.1731098
+ },
+ {
+  "job_id": "ENG-seal-18013051",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U8S3-noema-REG51.files/submit.md",
+   "job_instances/PDF-SEG-DRAFT-U8S3-noema-REG51.md",
+   "job_instances/PDF-SEG-DRAFT-U8S3-noema-REG51/briefs/P10.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U8S3-noema-REG51/briefs/P10.txt",
+   "job_instances/PDF-SEG-DRAFT-U8S3-noema-REG51/briefs/P7.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U8S3-noema-REG51/briefs/P7.txt",
+   "job_instances/PDF-SEG-DRAFT-U8S3-noema-REG51/briefs/P8.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U8S3-noema-REG51/briefs/P8.txt",
+   "job_instances/PDF-SEG-DRAFT-U8S3-noema-REG51/briefs/P9.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U8S3-noema-REG51/briefs/P9.txt",
+   "job_instances/PDF-SEG-DRAFT-U8S3-noema-REG51/draft.json"
+  ],
+  "deletes": [],
+  "lines_added": 121,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-SEG-DRAFT-U8S3-noema-REG51, draft.j, P10.prompt., P10., P7.prompt., P7. +5 more",
+  "enqueued_at": 1797721301.4663255
+ },
+ {
+  "job_id": "ENG-seal-18022970",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U8S4-ravi-REG52.files/submit.md",
+   "job_instances/PDF-SEG-DRAFT-U8S4-ravi-REG52.md",
+   "job_instances/PDF-SEG-DRAFT-U8S4-ravi-REG52/briefs/P11.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U8S4-ravi-REG52/briefs/P11.txt",
+   "job_instances/PDF-SEG-DRAFT-U8S4-ravi-REG52/briefs/P12.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U8S4-ravi-REG52/briefs/P12.txt",
+   "job_instances/PDF-SEG-DRAFT-U8S4-ravi-REG52/briefs/P13.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U8S4-ravi-REG52/briefs/P13.txt",
+   "job_instances/PDF-SEG-DRAFT-U8S4-ravi-REG52/briefs/P14.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U8S4-ravi-REG52/briefs/P14.txt",
+   "job_instances/PDF-SEG-DRAFT-U8S4-ravi-REG52/briefs/P15.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U8S4-ravi-REG52/briefs/P15.txt",
+   "job_instances/PDF-SEG-DRAFT-U8S4-ravi-REG52/draft.json"
+  ],
+  "deletes": [],
+  "lines_added": 141,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-SEG-DRAFT-U8S4-ravi-REG52, draft.j, P11.prompt., P11., P12.prompt., P12. +7 more",
+  "enqueued_at": 1797721372.6937573
+ },
+ {
+  "job_id": "TLDR-B1752",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-1752.md",
+   "hq/lane_wakeup/TestB/20261219-1752.session.log",
+   "job_instances/PDF-SEG-DRAFT-U8S3-noema-REG51.files/submit.md",
+   "job_instances/PDF-SEG-DRAFT-U8S3-noema-REG51.md",
+   "job_instances/PDF-SEG-DRAFT-U8S3-noema-REG51/briefs/P10.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U8S3-noema-REG51/briefs/P10.txt",
+   "job_instances/PDF-SEG-DRAFT-U8S3-noema-REG51/briefs/P7.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U8S3-noema-REG51/briefs/P7.txt",
+   "job_instances/PDF-SEG-DRAFT-U8S3-noema-REG51/briefs/P8.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U8S3-noema-REG51/briefs/P8.txt",
+   "job_instances/PDF-SEG-DRAFT-U8S3-noema-REG51/briefs/P9.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U8S3-noema-REG51/briefs/P9.txt",
+   "job_instances/PDF-SEG-DRAFT-U8S3-noema-REG51/draft.json"
+  ],
+  "deletes": [],
+  "lines_added": 61,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1752 PDF-SEG-DRAFT-U8S3-noema-REG51 SUBMITTED checks 5/5",
+  "enqueued_at": 1797721438.390444
+ },
+ {
+  "job_id": "SWEEP-1808",
+  "author": "ravi",
+  "files": [
+   "context/video.json",
+   "hq/lane_wakeup/Production/20261219-1753-resp.md",
+   "hq/team_ravi/production-20261219-1803__production__1803.md",
+   "plan/first-run-campaign-draft.md"
+  ],
+  "deletes": [],
+  "lines_added": 831,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

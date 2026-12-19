@@ -1,0 +1,88 @@
+{
+ "panels": [
+  {
+   "panel_id": "P7",
+   "beat_ids": [
+    "B080"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P7",
+     "text": "Some neighborhoods up here, we can already read."
+    }
+   ],
+   "effect": "Camera descends toward the sphere surface; the nearest local maps resolve from points into arrow clusters, one neighborhood lit as the single highlighted element.",
+   "purpose": "show that some neighborhoods on the surface can already be read, and that the same small step repeats in different places, pointing toward gender and toward plurality",
+   "panel_brief": "show that some neighborhoods on the surface can already be read, and that the same small step repeats in different places, pointing toward gender and toward plurality. Low flight descending toward the curved surface of a vast sphere dotted with small glowing points; a few nearby neighborhoods resolve into familiar local maps, each a small cluster of arrows from one origin on a fading grid, while distant neighborhoods stay as plain points. Single full-frame generated image, one continuous scene, no sub-panels, no collage, flat-ink comic style in a dark computer-space void, real 3D geometry, no words in the image.",
+   "axis_labels": [],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U8S3-noema-REG51/briefs/P7.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U8S3-noema-REG51/briefs/P7.prompt.txt"
+  },
+  {
+   "panel_id": "P8",
+   "beat_ids": [
+    "B080.1"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P8",
+     "text": "In one, a small step takes man to woman."
+    },
+    {
+     "panel_id": "P8",
+     "text": "Far across the sphere, brother to sister. Somewhere else, king to queen."
+    }
+   ],
+   "effect": "Fly-over passes three neighborhoods in turn; each short step arrow lights as its neighborhood is reached, no other element highlighted.",
+   "purpose": "show that some neighborhoods on the surface can already be read, and that the same small step repeats in different places, pointing toward gender and toward plurality",
+   "panel_brief": "show that some neighborhoods on the surface can already be read, and that the same small step repeats in different places, pointing toward gender and toward plurality. Low fly-over across the sphere surface past three separated local-map neighborhoods; in each neighborhood one short bright step arrow connects a pair of plain markers, the three step arrows visibly the same length and pointing the same way relative to their maps. Single full-frame generated image, one continuous scene, no sub-panels, no collage, flat-ink comic style in a dark computer-space void, real 3D geometry, no words in the image.",
+   "axis_labels": [],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U8S3-noema-REG51/briefs/P8.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U8S3-noema-REG51/briefs/P8.prompt.txt"
+  },
+  {
+   "panel_id": "P9",
+   "beat_ids": [
+    "B082.1"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P9",
+     "text": "Different places, the same step."
+    },
+    {
+     "panel_id": "P9",
+     "text": "Each one points toward the idea of gender."
+    }
+   ],
+   "effect": "The three step arrows rise from their maps and align parallel; the aligned trio is the single highlighted element.",
+   "purpose": "show that some neighborhoods on the surface can already be read, and that the same small step repeats in different places, pointing toward gender and toward plurality",
+   "panel_brief": "show that some neighborhoods on the surface can already be read, and that the same small step repeats in different places, pointing toward gender and toward plurality. Three short bright step arrows lift off three separated local maps on the sphere surface and line up parallel above it, equal in length and pointing in one shared direction, the maps below left plain and dim. Single full-frame generated image, one continuous scene, no sub-panels, no collage, flat-ink comic style in a dark computer-space void, real 3D geometry, no words in the image.",
+   "axis_labels": [],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U8S3-noema-REG51/briefs/P9.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U8S3-noema-REG51/briefs/P9.prompt.txt"
+  },
+  {
+   "panel_id": "P10",
+   "beat_ids": [
+    "B082.2"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P10",
+     "text": "Other steps repeat too."
+    },
+    {
+     "panel_id": "P10",
+     "text": "Boat to boats, house to houses: one direction, toward plurality."
+    }
+   ],
+   "effect": "Camera glides from the boat neighborhood to the house neighborhood; the short step arrow lights in each, one at a time.",
+   "purpose": "show that some neighborhoods on the surface can already be read, and that the same small step repeats in different places, pointing toward gender and toward plurality",
+   "panel_brief": "show that some neighborhoods on the surface can already be read, and that the same small step repeats in different places, pointing toward gender and toward plurality. Glide across the sphere surface from one local-map neighborhood holding a single small boat shape beside a cluster of the same boat shape, to a second neighborhood holding a single small house shape beside a cluster of the same house shape; one short bright step arrow in each neighborhood, both arrows the same length and pointing the same way. Single full-frame generated image, one continuous scene, no sub-panels, no collage, flat-ink comic style in a dark computer-space void, real 3D geometry, no words in the image.",
+   "axis_labels": [],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U8S3-noema-REG51/briefs/P10.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U8S3-noema-REG51/briefs/P10.prompt.txt"
+  }
+ ]
+}

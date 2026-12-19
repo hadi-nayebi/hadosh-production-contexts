@@ -1,0 +1,42 @@
+session_id: testb-worker-202612191752-3ed923cf
+17:56:47 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=12 FETCH_HEAD
+17:56:53 step 1 EXIT 128 fatal: Unable to create '/home/hatch/workspace/section-zero/repo/.git/shallow.lock': File exists.
+17:56:53 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+17:56:54 step 2 EXIT 0 seen
+17:56:54 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+17:56:55 step 3 EXIT 0 🔴 REPEATED A-51 LANE · Trim HISTORY injection to relevant files (34 files, mostly picked-none lane TLDRs, for one fresh-check) · evidence: TestB 1919 INJECTED h
+17:56:55 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+17:56:56 step 4 EXIT 0 production
+17:57:15 step 5 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=12 FETCH_HEAD
+17:57:26 step 5 EXIT 0 8acd0882367a
+17:57:26 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1752 --side ravi --claim
+17:59:24 step 6 EXIT 0 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+17:59:42 step 7 RUN sed -n '1,120p' plans/job_instances/PDF-SEG-DRAFT-U8S3-noema-REG51.md
+17:59:42 step 7 EXIT 0 ---
+17:59:42 step 8 RUN cat plans/job_instances/PDF-SEG-CONTEXT-U8S3-ravi-REG46/context_pack.md
+17:59:42 step 8 EXIT 0 unit: unit-08
+17:59:42 step 9 RUN grep -n -A3 -E 'B080|B082' plans/context/units/unit-08/TRANSCRIPT_LOCKED.md | head -80
+17:59:42 step 9 EXIT 0 4:Hadi 02:10: v9 'not bad'; only the 'surface has local maps' line is not useful — replace/adjust it, then this is the final version. v10 changes only B080: 'So
+17:59:54 step 10 RUN grep -E '^(lifecycle|claimed_by|claimed_at|instance_id):' plans/job_instances/PDF-SEG-DRAFT-U8S3-noema-REG51.md plans/job_instances/PDF-SEG-DRAFT-U8S3-ravi-REG51.md plans/job_instances/PDF-SEG-DRAFT-U8S2-noema-REG50.md; ls plans/hq/lane_wakeup/TestB/20261219-1747-resp.md 2>&1; head -5 plans/hq/lane_wakeup/TestB/20261219-1747.md plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R2.md plans/job_types/_later/PDF-SEG-DRAFT.md
+17:59:54 step 10 EXIT 0 plans/job_instances/PDF-SEG-DRAFT-U8S3-noema-REG51.md:instance_id: PDF-SEG-DRAFT-U8S3-noema-REG51
+17:59:54 step 11 RUN git hash-object plans/job_instances/PDF-SEG-CONTEXT-U8S3-ravi-REG46/context_pack.md plans/job_instances/PDF-SEGMENT-U8-ravi-REG13/segments.json plans/context/units/unit-08/TRANSCRIPT_LOCKED.md plans/context/STANDARDS.draft.json
+17:59:54 step 11 EXIT 0 22d49ae6d11f3a2893649289eb698e6b38bb398d
+18:00:27 step 12 RUN python3 ~/workspace/scratch/build1752.py
+18:00:27 step 12 EXIT 0 built 4
+18:00:44 step 13 RUN python3 plans/core/jobs/jobs.py run-checks PDF-SEG-DRAFT-U8S3-noema-REG51
+18:00:49 step 13 EXIT 0 check panel_beat_map exit 0
+18:01:09 step 14 RUN python3 plans/core/jobs/jobs.py seal --help
+18:01:13 step 14 EXIT 0 usage: jobs.py seal [-h] --output OUTPUT [--by BY] [--no-commit] instance
+18:01:28 step 15 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-DRAFT-U8S3-noema-REG51 --by TestB-1752 --output plans/job_instances/PDF-SEG-DRAFT-U8S3-noema-REG51/draft.json
+18:01:41 step 15 EXIT 0 PDF-SEG-DRAFT-U8S3-noema-REG51 REGRESSION round REG51 (graduated PDF-SEG-DRAFT re-tested at current type version v21; run_kind test, no star, accept_output fals
+18:01:41 step 16 RUN grep -E '^(lifecycle|claimed_by):' plans/job_instances/PDF-SEG-DRAFT-U8S3-noema-REG51.md; date '+%H:%M'
+18:01:41 step 16 EXIT 0 lifecycle: SUBMITTED
+18:01:58 step 17 RUN grep -l '^lifecycle: SUBMITTED' plans/job_instances/PDF-SEG-DRAFT-U8S*-REG5*.md; grep -H -E '^(lifecycle|claimed_by):' plans/job_instances/PDF-SEG-DRAFT-U8S3-ravi-REG51.md plans/job_instances/PDF-SEG-DRAFT-U8S4-noema-REG52.md plans/job_instances/PDF-SEG-DRAFT-U8S4-ravi-REG52.md 2>/dev/null
+18:01:58 step 17 EXIT 0 plans/job_instances/PDF-SEG-DRAFT-U8S3-noema-REG51.md
+18:02:19 step 18 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind LANE --resp allocation --concept C188 --what 'Ravi-only REG51 pair objective names Context=A TestB=B but ravi copy was claimed/run by Production-1753; picker must route second copies only to the named Ravi test lanes or objective must name Production' --evidence 'TestB 1752 PDF-SEG-DRAFT-U8S3-ravi-REG51 SUBMITTED claimed_by Production-1753, noema copy TestB-1752 SUBMITTED checks 5/5'
+18:02:21 step 18 EXIT 0 A-1503
+18:02:52 DECIDE flat-ink style line in every panel_brief (1747 F2 divergence), axis_labels [] no readout named, balloons split max2 verbatim
+18:03:05 step 19 RUN python3 plans/context/jobcommit.py TLDR-B1752 'TestB 1752 PDF-SEG-DRAFT-U8S3-noema-REG51 SUBMITTED checks 5/5' --files plans/hq/lane_wakeup/TestB/20261219-1752.md plans/hq/lane_wakeup/TestB/20261219-1752.session.log plans/hq/asks.jsonl --author ravi
+18:03:17 step 19 EXIT 35 jobcommit: REFUSED TLDR-B1752 - hq/lane_wakeup/TestB/20261219-1752.md claims submitted for PDF-SEG-DRAFT-U8S3-noema-REG51 but job_instances/PDF-SEG-DRAFT-U8S3-n
+18:03:39 step 20 RUN python3 plans/context/jobcommit.py TLDR-B1752 'TestB 1752 PDF-SEG-DRAFT-U8S3-noema-REG51 SUBMITTED checks 5/5' --files plans/job_instances/PDF-SEG-DRAFT-U8S3-noema-REG51.md plans/job_instances/PDF-SEG-DRAFT-U8S3-noema-REG51/draft.json plans/job_instances/PDF-SEG-DRAFT-U8S3-noema-REG51/briefs/P7.txt plans/job_instances/PDF-SEG-DRAFT-U8S3-noema-REG51/briefs/P7.prompt.txt plans/job_instances/PDF-SEG-DRAFT-U8S3-noema-REG51/briefs/P8.txt plans/job_instances/PDF-SEG-DRAFT-U8S3-noema-REG51/briefs/P8.prompt.txt plans/job_instances/PDF-SEG-DRAFT-U8S3-noema-REG51/briefs/P9.txt plans/job_instances/PDF-SEG-DRAFT-U8S3-noema-REG51/briefs/P9.prompt.txt plans/job_instances/PDF-SEG-DRAFT-U8S3-noema-REG51/briefs/P10.txt plans/job_instances/PDF-SEG-DRAFT-U8S3-noema-REG51/briefs/P10.prompt.txt plans/job_instances/PDF-SEG-DRAFT-U8S3-noema-REG51.files/submit.md plans/hq/lane_wakeup/TestB/20261219-1752.md plans/hq/lane_wakeup/TestB/20261219-1752.session.log plans/hq/asks.jsonl --author ravi
+18:03:58 step 20 EXIT 0 2026-12-19 18:03:58 QUEUED TLDR-B1752 catalog/done (rowless): TestB 1752 PDF-SEG-DRAFT-U8S3-noema-REG51 SUBMITTED checks 5/5 (14 files, depth 13)

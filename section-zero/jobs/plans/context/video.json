@@ -1,0 +1,789 @@
+{
+ "schema": "video-root/1",
+ "title": "Section Zero",
+ "_readme": [
+  "C050 video-level root (Ravi ruling 2026-12-19): the muse-scene/2",
+  "root section-zero-b001-035.final.json IS the video level; this file",
+  "is the ordered pointer index to it and to every unit's reviewed",
+  "content. No player compiles from this file and no video.json is in",
+  "the live path (the repo's three video.json files belong to older",
+  "films). Gates read this file: live_verify.py resolves the expected",
+  "live root from here; build_gate.py --video checks every pointer",
+  "exists on its branch. Evidence: hidden_files/video_build/",
+  "LIVE_COMPILE_PATH.md (goal workspace)."
+ ],
+ "live": {
+  "url": "https://hadi-nayebi.github.io/section-zero/",
+  "repo": "hadi-nayebi/hadosh-production-contexts",
+  "branch": "muse/section-zero-polish",
+  "root": "section-zero/muse-polish/system",
+  "scene": "section-zero-b001-035.final.json",
+  "scene_pointer": {
+   "branch": "muse/section-zero-polish",
+   "path": "section-zero/muse-polish/system/scenes/section-zero-b001-035.final.json",
+   "format": "muse-scene/2"
+  },
+  "player_pointer": {
+   "branch": "muse/section-zero-polish",
+   "path": "section-zero/muse-polish/system/compiler/v2/player.js"
+  }
+ },
+ "staging": {
+  "branch": "muse/sz-next",
+  "scene_pointer": {
+   "branch": "muse/sz-next",
+   "path": "section-zero/muse-polish/system/scenes/section-zero-b001-035.final.json",
+   "note": "staging root: stretch-fragment includes + scenes[]; does not include unit-NN.json"
+  }
+ },
+ "standards": [
+  {
+   "branch": "muse/sz-jobs",
+   "path": "section-zero/jobs/plans/context/units/LETTERING_STANDARD.md"
+  },
+  {
+   "branch": "muse/sz-jobs",
+   "path": "section-zero/jobs/plans/context/units/VISUAL_GRAMMAR_STANDARD.md"
+  },
+  {
+   "branch": "muse/sz-jobs",
+   "path": "section-zero/jobs/plans/context/units/VISUAL_NARRATION_STANDARD.md"
+  },
+  {
+   "branch": "muse/sz-jobs",
+   "path": "section-zero/jobs/plans/context/units/UNIT_CONCEPT.md"
+  }
+ ],
+ "units": [
+  {
+   "id": "U1",
+   "unit_id": "unit-01",
+   "beats": [
+    "B001",
+    "B002",
+    "B003",
+    "B004",
+    "B005",
+    "B006",
+    "B007",
+    "B008",
+    "B009"
+   ],
+   "beat_range": "B001-B009",
+   "staging": {
+    "compartment": {
+     "branch": "muse/sz-next",
+     "path": "section-zero/muse-polish/system/scenes/section-zero/unit-01.json",
+     "schema": "compartments/3",
+     "note": "build-line compartments/3 unit file; no player reads it directly"
+    },
+    "fragments": [
+     {
+      "branch": "muse/sz-next",
+      "path": "section-zero/muse-polish/system/scenes/section-zero/b001-005.json"
+     },
+     {
+      "branch": "muse/sz-next",
+      "path": "section-zero/muse-polish/system/scenes/section-zero/b006-010.json"
+     }
+    ]
+   },
+   "live": {
+    "pointers": [
+     {
+      "branch": "muse/section-zero-polish",
+      "path": "section-zero/muse-polish/system/scenes/section-zero/b001-005.json"
+     },
+     {
+      "branch": "muse/section-zero-polish",
+      "path": "section-zero/muse-polish/system/scenes/section-zero/b006-010.json"
+     }
+    ],
+    "note": "live root carries U01-U03 inline; picture in the stretch fragments listed"
+   }
+  },
+  {
+   "id": "U2",
+   "unit_id": "unit-02",
+   "beats": [
+    "B010",
+    "B011",
+    "B012",
+    "B013",
+    "B014",
+    "B015",
+    "B016",
+    "B017",
+    "B018",
+    "B019",
+    "B020",
+    "B021"
+   ],
+   "beat_range": "B010-B021",
+   "staging": {
+    "compartment": {
+     "branch": "muse/sz-next",
+     "path": "section-zero/muse-polish/system/scenes/section-zero/unit-02.json",
+     "schema": "compartments/3",
+     "note": "build-line compartments/3 unit file; no player reads it directly"
+    },
+    "fragments": [
+     {
+      "branch": "muse/sz-next",
+      "path": "section-zero/muse-polish/system/scenes/section-zero/b006-010.json"
+     },
+     {
+      "branch": "muse/sz-next",
+      "path": "section-zero/muse-polish/system/scenes/section-zero/b011-015.json"
+     },
+     {
+      "branch": "muse/sz-next",
+      "path": "section-zero/muse-polish/system/scenes/section-zero/b016-020.json"
+     },
+     {
+      "branch": "muse/sz-next",
+      "path": "section-zero/muse-polish/system/scenes/section-zero/b021-025.json"
+     }
+    ]
+   },
+   "live": {
+    "pointers": [
+     {
+      "branch": "muse/section-zero-polish",
+      "path": "section-zero/muse-polish/system/scenes/section-zero/b006-010.json"
+     },
+     {
+      "branch": "muse/section-zero-polish",
+      "path": "section-zero/muse-polish/system/scenes/section-zero/b011-015.json"
+     },
+     {
+      "branch": "muse/section-zero-polish",
+      "path": "section-zero/muse-polish/system/scenes/section-zero/b016-020.json"
+     },
+     {
+      "branch": "muse/section-zero-polish",
+      "path": "section-zero/muse-polish/system/scenes/section-zero/b021-025.json"
+     }
+    ],
+    "note": "live root carries U01-U03 inline; picture in the stretch fragments listed"
+   }
+  },
+  {
+   "id": "U3",
+   "unit_id": "unit-03",
+   "beats": [
+    "B022",
+    "B023",
+    "B024",
+    "B025",
+    "B026",
+    "B027",
+    "B028",
+    "B029",
+    "B030",
+    "B031",
+    "B032",
+    "B033",
+    "B034",
+    "B035",
+    "B035.1",
+    "B036"
+   ],
+   "beat_range": "B022-B036",
+   "staging": {
+    "compartment": {
+     "branch": "muse/sz-next",
+     "path": "section-zero/muse-polish/system/scenes/section-zero/unit-03.json",
+     "schema": "compartments/3",
+     "note": "build-line compartments/3 unit file; no player reads it directly"
+    },
+    "fragments": [
+     {
+      "branch": "muse/sz-next",
+      "path": "section-zero/muse-polish/system/scenes/section-zero/b021-025.json"
+     },
+     {
+      "branch": "muse/sz-next",
+      "path": "section-zero/muse-polish/system/scenes/section-zero/b026-030.json"
+     },
+     {
+      "branch": "muse/sz-next",
+      "path": "section-zero/muse-polish/system/scenes/section-zero/b031-035.json"
+     },
+     {
+      "branch": "muse/sz-next",
+      "path": "section-zero/muse-polish/system/scenes/section-zero/b036-040.json"
+     }
+    ]
+   },
+   "live": {
+    "pointers": [
+     {
+      "branch": "muse/section-zero-polish",
+      "path": "section-zero/muse-polish/system/scenes/section-zero/b021-025.json"
+     },
+     {
+      "branch": "muse/section-zero-polish",
+      "path": "section-zero/muse-polish/system/scenes/section-zero/b026-030.json"
+     },
+     {
+      "branch": "muse/section-zero-polish",
+      "path": "section-zero/muse-polish/system/scenes/section-zero/b031-035.json"
+     },
+     {
+      "branch": "muse/section-zero-polish",
+      "path": "section-zero/muse-polish/system/scenes/section-zero/b036-040.json"
+     }
+    ],
+    "note": "live root carries U01-U03 inline; picture in the stretch fragments listed"
+   }
+  },
+  {
+   "id": "U4",
+   "unit_id": "unit-04",
+   "beats": [
+    "B037",
+    "B038",
+    "B039",
+    "B040",
+    "B041",
+    "B042",
+    "B043",
+    "B044",
+    "B045",
+    "B046",
+    "B047",
+    "B048"
+   ],
+   "beat_range": "B037-B048",
+   "staging": {
+    "compartment": {
+     "branch": "muse/sz-next",
+     "path": "section-zero/muse-polish/system/scenes/section-zero/unit-04.json",
+     "schema": "compartments/3",
+     "note": "build-line compartments/3 unit file; no player reads it directly"
+    },
+    "fragments": [
+     {
+      "branch": "muse/sz-next",
+      "path": "section-zero/muse-polish/system/scenes/section-zero/b036-040.json"
+     },
+     {
+      "branch": "muse/sz-next",
+      "path": "section-zero/muse-polish/system/scenes/section-zero/b040-045.json"
+     },
+     {
+      "branch": "muse/sz-next",
+      "path": "section-zero/muse-polish/system/scenes/section-zero/b046-050.json"
+     }
+    ]
+   },
+   "live": {
+    "pointers": [
+     {
+      "branch": "muse/section-zero-polish",
+      "path": "section-zero/muse-polish/system/scenes/section-zero/b036-040.json"
+     },
+     {
+      "branch": "muse/section-zero-polish",
+      "path": "section-zero/muse-polish/system/scenes/section-zero/unit-04.json",
+      "note": "live audio-layer unit file included by root via #/units; NOT the staging compartments/3 file of the same name \u2014 never copy staging over it, publish beat visual.nodes into it"
+     }
+    ],
+    "note": "live root inline U04 + b036-040 fragment + unit-04 audio layer"
+   }
+  },
+  {
+   "id": "U5",
+   "unit_id": "unit-05",
+   "beats": [
+    "B049",
+    "B049.1",
+    "B050",
+    "B051",
+    "B052",
+    "B052.1",
+    "B053",
+    "B053.1",
+    "B054",
+    "B055",
+    "B056"
+   ],
+   "beat_range": "B049-B056",
+   "staging": {
+    "compartment": {
+     "branch": "muse/sz-next",
+     "path": "section-zero/muse-polish/system/scenes/section-zero/unit-05.json",
+     "schema": "compartments/3",
+     "note": "build-line compartments/3 unit file; no player reads it directly"
+    },
+    "fragments": [
+     {
+      "branch": "muse/sz-next",
+      "path": "section-zero/muse-polish/system/scenes/section-zero/b046-050.json"
+     },
+     {
+      "branch": "muse/sz-next",
+      "path": "section-zero/muse-polish/system/scenes/section-zero/b051-055.json"
+     },
+     {
+      "branch": "muse/sz-next",
+      "path": "section-zero/muse-polish/system/scenes/section-zero/b056-060.json"
+     }
+    ]
+   },
+   "live": {
+    "pointers": [
+     {
+      "branch": "muse/section-zero-polish",
+      "path": "section-zero/muse-polish/system/scenes/section-zero/unit-05.json",
+      "note": "live audio-layer unit file included by root via #/units; NOT the staging compartments/3 file of the same name \u2014 never copy staging over it, publish beat visual.nodes into it"
+     }
+    ],
+    "note": "live unit file is audio-layer only until reviewed beats publish into it"
+   }
+  },
+  {
+   "id": "U6",
+   "unit_id": "unit-06",
+   "beats": [
+    "B057",
+    "B058",
+    "B059",
+    "B059.1",
+    "B060",
+    "B061",
+    "B062",
+    "B063",
+    "B064",
+    "B065"
+   ],
+   "beat_range": "B057-B065",
+   "staging": {
+    "compartment": {
+     "branch": "muse/sz-next",
+     "path": "section-zero/muse-polish/system/scenes/section-zero/unit-06.json",
+     "schema": "compartments/3",
+     "note": "build-line compartments/3 unit file; no player reads it directly"
+    },
+    "fragments": [
+     {
+      "branch": "muse/sz-next",
+      "path": "section-zero/muse-polish/system/scenes/section-zero/b056-060.json"
+     },
+     {
+      "branch": "muse/sz-next",
+      "path": "section-zero/muse-polish/system/scenes/section-zero/b061-065.json"
+     }
+    ]
+   },
+   "live": {
+    "pointers": [
+     {
+      "branch": "muse/section-zero-polish",
+      "path": "section-zero/muse-polish/system/scenes/section-zero/unit-06.json",
+      "note": "live audio-layer unit file included by root via #/units; NOT the staging compartments/3 file of the same name \u2014 never copy staging over it, publish beat visual.nodes into it"
+     }
+    ],
+    "note": "live unit file is audio-layer only until reviewed beats publish into it"
+   }
+  },
+  {
+   "id": "U7",
+   "unit_id": "unit-07",
+   "beats": [
+    "B066",
+    "B067",
+    "B068",
+    "B068.1",
+    "B071",
+    "B076",
+    "B073",
+    "B075.1",
+    "B072",
+    "B078",
+    "B081",
+    "B082",
+    "B079"
+   ],
+   "beat_range": "B066-B082",
+   "staging": {
+    "compartment": {
+     "branch": "muse/sz-next",
+     "path": "section-zero/muse-polish/system/scenes/section-zero/unit-07.json",
+     "schema": "compartments/3",
+     "note": "build-line compartments/3 unit file; no player reads it directly"
+    },
+    "fragments": [
+     {
+      "branch": "muse/sz-next",
+      "path": "section-zero/muse-polish/system/scenes/section-zero/b066-071.json"
+     },
+     {
+      "branch": "muse/sz-next",
+      "path": "section-zero/muse-polish/system/scenes/section-zero/b072-075a.json"
+     },
+     {
+      "branch": "muse/sz-next",
+      "path": "section-zero/muse-polish/system/scenes/section-zero/b076-080.json"
+     },
+     {
+      "branch": "muse/sz-next",
+      "path": "section-zero/muse-polish/system/scenes/section-zero/b081-082d.json"
+     }
+    ]
+   },
+   "live": {
+    "pointers": [
+     {
+      "branch": "muse/section-zero-polish",
+      "path": "section-zero/muse-polish/system/scenes/section-zero/unit-07.json",
+      "note": "live audio-layer unit file included by root via #/units; NOT the staging compartments/3 file of the same name \u2014 never copy staging over it, publish beat visual.nodes into it"
+     }
+    ],
+    "note": "live unit file is audio-layer only until reviewed beats publish into it"
+   }
+  },
+  {
+   "id": "U8",
+   "unit_id": "unit-08",
+   "beats": [
+    "B079.1",
+    "B079.2",
+    "B079.3",
+    "B079.4",
+    "B079.5",
+    "B079.6",
+    "B080",
+    "B080.1",
+    "B082.1",
+    "B082.2",
+    "B082.4",
+    "B082.5",
+    "B082.6",
+    "B082.7",
+    "B082.8"
+   ],
+   "beat_range": "B079-B082",
+   "staging": {
+    "compartment": {
+     "branch": "muse/sz-next",
+     "path": "section-zero/muse-polish/system/scenes/section-zero/unit-08.json",
+     "schema": "compartments/3",
+     "note": "build-line compartments/3 unit file; no player reads it directly"
+    },
+    "fragments": [
+     {
+      "branch": "muse/sz-next",
+      "path": "section-zero/muse-polish/system/scenes/section-zero/b076-080.json"
+     },
+     {
+      "branch": "muse/sz-next",
+      "path": "section-zero/muse-polish/system/scenes/section-zero/b081-082d.json"
+     }
+    ]
+   },
+   "live": {
+    "pointers": [
+     {
+      "branch": "muse/section-zero-polish",
+      "path": "section-zero/muse-polish/system/scenes/section-zero/unit-08.json",
+      "note": "live audio-layer unit file included by root via #/units; NOT the staging compartments/3 file of the same name \u2014 never copy staging over it, publish beat visual.nodes into it"
+     }
+    ],
+    "note": "live unit file is audio-layer only until reviewed beats publish into it"
+   }
+  },
+  {
+   "id": "U9",
+   "unit_id": "unit-09",
+   "beats": [
+    "B083",
+    "B083.1",
+    "B084",
+    "B085",
+    "B085.1",
+    "B086",
+    "B086.1",
+    "B086.2",
+    "B086.3",
+    "B086.4",
+    "B086.5",
+    "B086.6"
+   ],
+   "beat_range": "B083-B086",
+   "staging": {
+    "compartment": {
+     "branch": "muse/sz-next",
+     "path": "section-zero/muse-polish/system/scenes/section-zero/unit-09.json",
+     "schema": "compartments/3",
+     "note": "build-line compartments/3 unit file; no player reads it directly"
+    },
+    "fragments": [
+     {
+      "branch": "muse/sz-next",
+      "path": "section-zero/muse-polish/system/scenes/section-zero/b083-086a.json"
+     }
+    ]
+   },
+   "live": {
+    "pointers": [
+     {
+      "branch": "muse/section-zero-polish",
+      "path": "section-zero/muse-polish/system/scenes/section-zero/unit-09.json",
+      "note": "live audio-layer unit file included by root via #/units; NOT the staging compartments/3 file of the same name \u2014 never copy staging over it, publish beat visual.nodes into it"
+     }
+    ],
+    "note": "live unit file is audio-layer only until reviewed beats publish into it"
+   }
+  },
+  {
+   "id": "U10",
+   "unit_id": "unit-10",
+   "beats": [
+    "B087",
+    "B087.1",
+    "B087.2",
+    "B087.3",
+    "B087.4",
+    "B090",
+    "B090.1",
+    "B091",
+    "B091.1",
+    "B091.2",
+    "B091.3",
+    "B091.4",
+    "B091.5",
+    "B094",
+    "B094.3",
+    "B094.2",
+    "B088",
+    "B088.1",
+    "B088.2",
+    "B088.3",
+    "B088.4",
+    "B088.5",
+    "B088.6",
+    "B088.7",
+    "B094.1"
+   ],
+   "beat_range": "B087-B094",
+   "staging": {
+    "compartment": {
+     "branch": "muse/sz-next",
+     "path": "section-zero/muse-polish/system/scenes/section-zero/unit-10.json",
+     "schema": "compartments/3",
+     "note": "build-line compartments/3 unit file; no player reads it directly"
+    },
+    "fragments": [
+     {
+      "branch": "muse/sz-next",
+      "path": "section-zero/muse-polish/system/scenes/section-zero/b088-092b.json"
+     },
+     {
+      "branch": "muse/sz-next",
+      "path": "section-zero/muse-polish/system/scenes/section-zero/b093-094d.json"
+     }
+    ]
+   },
+   "live": {
+    "pointers": [
+     {
+      "branch": "muse/section-zero-polish",
+      "path": "section-zero/muse-polish/system/scenes/section-zero/unit-10.json",
+      "note": "live audio-layer unit file included by root via #/units; NOT the staging compartments/3 file of the same name \u2014 never copy staging over it, publish beat visual.nodes into it"
+     }
+    ],
+    "note": "live unit file is audio-layer only until reviewed beats publish into it"
+   }
+  },
+  {
+   "id": "U11",
+   "unit_id": "unit-11",
+   "beats": [
+    "B095",
+    "B095.1",
+    "B095.2",
+    "B095.3",
+    "B095.4",
+    "B095.5",
+    "B096",
+    "B096.1",
+    "B097",
+    "B097.1",
+    "B097.2",
+    "B097.3",
+    "B098",
+    "B098.1",
+    "B098.2",
+    "B098.3"
+   ],
+   "beat_range": "B095-B098",
+   "staging": {
+    "compartment": {
+     "branch": "muse/sz-next",
+     "path": "section-zero/muse-polish/system/scenes/section-zero/unit-11.json",
+     "schema": "compartments/3",
+     "note": "build-line compartments/3 unit file; no player reads it directly"
+    },
+    "fragments": [
+     {
+      "branch": "muse/sz-next",
+      "path": "section-zero/muse-polish/system/scenes/section-zero/b095-099.json"
+     }
+    ]
+   },
+   "live": {
+    "pointers": [
+     {
+      "branch": "muse/section-zero-polish",
+      "path": "section-zero/muse-polish/system/scenes/section-zero/unit-11.json",
+      "note": "live audio-layer unit file included by root via #/units; NOT the staging compartments/3 file of the same name \u2014 never copy staging over it, publish beat visual.nodes into it"
+     }
+    ],
+    "note": "live unit file is audio-layer only until reviewed beats publish into it"
+   }
+  },
+  {
+   "id": "U12",
+   "unit_id": "unit-12",
+   "beats": [
+    "B099",
+    "B099.1",
+    "B099.2",
+    "B099.3",
+    "B100",
+    "B100.1",
+    "B100.2",
+    "B100.3",
+    "B100.4",
+    "B101",
+    "B101.1",
+    "B101.2",
+    "B102",
+    "B102.1",
+    "B102.2",
+    "B102.3"
+   ],
+   "beat_range": "B099-B102",
+   "staging": {
+    "compartment": {
+     "branch": "muse/sz-next",
+     "path": "section-zero/muse-polish/system/scenes/section-zero/unit-12.json",
+     "schema": "compartments/3",
+     "note": "build-line compartments/3 unit file; no player reads it directly"
+    },
+    "fragments": [
+     {
+      "branch": "muse/sz-next",
+      "path": "section-zero/muse-polish/system/scenes/section-zero/b095-099.json"
+     },
+     {
+      "branch": "muse/sz-next",
+      "path": "section-zero/muse-polish/system/scenes/section-zero/b102-109.json"
+     }
+    ]
+   },
+   "live": {
+    "pointers": [
+     {
+      "branch": "muse/section-zero-polish",
+      "path": "section-zero/muse-polish/system/scenes/section-zero/unit-12.json",
+      "note": "live audio-layer unit file included by root via #/units; NOT the staging compartments/3 file of the same name \u2014 never copy staging over it, publish beat visual.nodes into it"
+     }
+    ],
+    "note": "live unit file is audio-layer only until reviewed beats publish into it"
+   }
+  },
+  {
+   "id": "U13",
+   "unit_id": "unit-13",
+   "beats": [
+    "B103",
+    "B103.1",
+    "B103.2",
+    "B103.3",
+    "B103.4",
+    "B103.5",
+    "B103.6",
+    "B103.7",
+    "B103.8",
+    "B103.9",
+    "B104",
+    "B104.1",
+    "B104.2",
+    "B104.3",
+    "B104.4",
+    "B104.5",
+    "B104.6"
+   ],
+   "beat_range": "B103-B104",
+   "staging": {
+    "compartment": {
+     "branch": "muse/sz-next",
+     "path": "section-zero/muse-polish/system/scenes/section-zero/unit-13.json",
+     "schema": "compartments/3",
+     "note": "build-line compartments/3 unit file; no player reads it directly"
+    },
+    "fragments": [
+     {
+      "branch": "muse/sz-next",
+      "path": "section-zero/muse-polish/system/scenes/section-zero/b102-109.json"
+     }
+    ]
+   },
+   "live": {
+    "pointers": [
+     {
+      "branch": "muse/section-zero-polish",
+      "path": "section-zero/muse-polish/system/scenes/section-zero/unit-13.json",
+      "note": "live audio-layer unit file included by root via #/units; NOT the staging compartments/3 file of the same name \u2014 never copy staging over it, publish beat visual.nodes into it"
+     }
+    ],
+    "note": "live unit file is audio-layer only until reviewed beats publish into it"
+   }
+  },
+  {
+   "id": "U14",
+   "unit_id": "unit-14",
+   "beats": [
+    "B106",
+    "B106.1",
+    "B106.2",
+    "B106.3",
+    "B106.4",
+    "B106.5",
+    "B107",
+    "B107.1",
+    "B107.2",
+    "B107.3",
+    "B107.4"
+   ],
+   "beat_range": "B106-B107",
+   "staging": {
+    "compartment": {
+     "branch": "muse/sz-next",
+     "path": "section-zero/muse-polish/system/scenes/section-zero/unit-14.json",
+     "schema": "compartments/3",
+     "note": "build-line compartments/3 unit file; no player reads it directly"
+    },
+    "fragments": [
+     {
+      "branch": "muse/sz-next",
+      "path": "section-zero/muse-polish/system/scenes/section-zero/b102-109.json"
+     }
+    ]
+   },
+   "live": {
+    "pointers": [
+     {
+      "branch": "muse/section-zero-polish",
+      "path": "section-zero/muse-polish/system/scenes/section-zero/unit-14.json",
+      "note": "live audio-layer unit file included by root via #/units; NOT the staging compartments/3 file of the same name \u2014 never copy staging over it, publish beat visual.nodes into it"
+     }
+    ],
+    "note": "live unit file is audio-layer only until reviewed beats publish into it"
+   }
+  }
+ ]
+}

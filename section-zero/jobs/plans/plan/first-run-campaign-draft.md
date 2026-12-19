@@ -1098,3 +1098,15 @@ Picker now injects HISTORY like standards (`core/jobs/history.py`, selftest 7/7;
 - Pairs vs ravi R1-V11 / R2-V11 (v11/v11, same PDF sha): U8 0.750 vs 0.776, 20/76 verdicts differ; U10 0.837 vs 0.860, 16/86 differ. Lead sample 5 each: U8 1 wrong (P7), U10 0 wrong -> both pass review_method.
 - Major finding [L:type-body] L5xI4=20: standards whose layer is not the PDF (S1-S3, S5, S6, S9, V3, V6, V17, V21, V22, V25-V27) have no N/A verdict; sides split PASS/FAIL in opposite directions (11/20 U8, 13/16 U10 disagreements). done score not comparable across sides. Owner bump v12 (applies_to/N-A token or PDF-only standard set) before R3/R4 mint.
 - Stars count when stamps land in git (ledger reads git): FRESH-CHECK expected 0/5 -> 2/5.
+
+### Status 2026-12-19 17:59 — PDF-SEG-DRAFT REG48 star recorded (TLDR-1703b)
+- REG48 (v20, unit-07 S5 P10-P13, same input both copies): ravi copy
+  TestB-1655 own 3.5 min, noema-labelled copy Execute-1701 own 3.0 min
+  (measured avg 3.25 min; type estimate stays 9), both DONE, both
+  cross-reviewed yes by ravi-Production-agent (0/5 wrong), side reviews
+  yes (ravi copy re-stamped ravi-sprint1725 with hex evidence over the
+  gate-invalid TestB-agent stamp, DONE + cross-review preserved).
+- star_ledger rerun 2026-12-19 22:59Z from git 9a67bcea: REG48 round
+  result star, same_input true, same_version true; totals stars 63,
+  graduated 11/101, held 6. PDF-SEG-DRAFT already graduated (5/5), so
+  REG48 is a regression star beyond the cap, not a graduation change.

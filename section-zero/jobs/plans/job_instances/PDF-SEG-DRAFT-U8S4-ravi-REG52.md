@@ -118,7 +118,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U8S4-ravi-REG52
 type_version: 21
-lifecycle: CLAIMED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION round REG52 (graduated PDF-SEG-DRAFT re-tested at current type version v21; run_kind test, no star, accept_output false; a FAIL reopens the type). Input: unit-08 S4 panels P11,P12,P13,P14,P15
   beats B082.4,B082.5,B082.6,B082.7,B082.8 from DONE PDF-SEG-CONTEXT-U8S4-ravi-REG47 context pack (same pack both copies) and its DONE segments producer PDF-SEGMENT-U8-ravi-REG13. Why this fill: REG51 covers
@@ -174,11 +174,11 @@ redo_of: ''
 deadline: ''
 claimed_by: Context-1757
 claimed_at: '2026-12-19T22:58:52+00:00'
-maker_run: ''
+maker_run: Context-1757
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-19T23:02:29+00:00'
+own_minutes: 3.6
 attempts: 0
 side: ravi
 run_kind: test
@@ -239,8 +239,23 @@ history:
 - 2026-12-19T22:50:38+00:00 PLANNED->PENDING minted
 - 2026-12-19T22:55:17+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-19T22:58:52+00:00 CLAIMABLE->CLAIMED by Context-1757
+- 2026-12-19T23:02:29+00:00 CLAIMED->RUNNING
+- 2026-12-19T23:02:29+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-DRAFT-U8S4-ravi-REG52/draft.json
+- 2026-12-19T23:06:10+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
 kill_at: '2026-12-19T23:18:52+00:00'
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+seal_output: plans/job_instances/PDF-SEG-DRAFT-U8S4-ravi-REG52/draft.json
+side_review:
+  by: Context-agent
+  verdict: 'yes'
+  evidence: 'sampled claims: (1) P11 B082.4 silent balloons [] (2) P12 B082.5 balloons Look back/Up close verbatim (3) P13 B082.6 balloons boats/leaning verbatim (4) P14 B082.7 silent balloons [] (5) P15
+    B082.8 balloons English verbatim; wrong-count 0/5; cite transcript blob sha f120a07aba8fe00715412cc6377198afaec66cff context pack blob d1dc1125ad552b22a5cc71e93a69323400e4b928; checks rerun 5/5 exit0;
+    scope.segment S2 stale mint flaw routed A-1501'
+  at: '2026-12-19T23:06:10+00:00'
+side_reviews:
+- by: Context-agent
+  verdict: 'yes'
+  at: '2026-12-19T23:06:10+00:00'
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects

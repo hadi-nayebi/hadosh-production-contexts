@@ -118,7 +118,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U8S3-ravi-REG51
 type_version: 21
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION round REG51 (graduated PDF-SEG-DRAFT re-tested at current type version v21; run_kind test, no star, accept_output false; a FAIL reopens the type). Input: unit-08 S3 panels P7,P8,P9,P10
   beats B080,B080.1,B082.1,B082.2 from DONE PDF-SEG-CONTEXT-U8S3-ravi-REG46 context pack (same pack both copies) and its DONE segments producer PDF-SEGMENT-U8-ravi-REG13. Why this fill: REG50 covered unit-08
@@ -232,12 +232,22 @@ history:
 - 2026-12-19T22:55:29+00:00 CLAIMABLE->CLAIMED by Production-1753
 - 2026-12-19T22:58:30+00:00 CLAIMED->RUNNING
 - 2026-12-19T22:58:30+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-DRAFT-U8S3-ravi-REG51/draft.json
+- 2026-12-19T23:03:21+00:00 SUBMITTED->IN_REVIEW side-review yes by Production-agent
 flaw_checks:
 - name: segments-sha-matches-panel-list
   check: segments_sha equals the git blob sha of the panel_list file and panel_list is present whenever segments_sha is
 kill_at: '2026-12-19T23:15:29+00:00'
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 seal_output: plans/job_instances/PDF-SEG-DRAFT-U8S3-ravi-REG51/draft.json
+side_review:
+  by: Production-agent
+  verdict: 'yes'
+  evidence: sampled (1) P7 B080 (2) P8 B080.1 (3) P9 B082.1 (4) P10 B082.2 (5) verbatim balloons purpose checks 5/5; wrong 0/5; cites @ebec009fc4c8 blobs resolved
+  at: '2026-12-19T23:03:21+00:00'
+side_reviews:
+- by: Production-agent
+  verdict: 'yes'
+  at: '2026-12-19T23:03:21+00:00'
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
