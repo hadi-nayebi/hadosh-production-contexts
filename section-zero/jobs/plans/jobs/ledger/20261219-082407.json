@@ -1,0 +1,39 @@
+[
+ {
+  "job_id": "TLDR-0812d",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2479.lock",
+   "hq/inbox_ravi/r-2479.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 12,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 0812 note r-2479 + asks + hourly",
+  "enqueued_at": 1797686600.7803836
+ },
+ {
+  "job_id": "TLDR-0819",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-0819.md",
+   "hq/lane_wakeup/Context/20261219-0819.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 58,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context-0819 REG30 submitted",
+  "enqueued_at": 1797686623.3651192
+ }
+]
