@@ -145,6 +145,12 @@ critique:
   verdict: clean
   note: 'pass1 noema paired copy answering r-2447 C3: identical objective/input_sha cd86c660/skill_sha 80910dfc/deps/standards_sha 02ed877b/pri3 as ravi copy pass2-clean same batch, targets side-disjoint absent, held_on empty; pass2 owed non-minting ravi, never self-pass'
   side: noema
+- pass: 2
+  by: noema-antistall0523
+  at: '2026-12-19T10:26:00+00:00'
+  verdict: flagged
+  note: 'pass2 flag answering r-2451/A-1223 at head 8e94aa3d: C54 stands - standards_file plans/context/STANDARDS.draft.json present (line 125) with no top-level standards_sha field; mint_critique.py C54 pair list (standards_file, standards_sha) flags present-without-pin, source-entry sha 02ed877b55a3918d22303713c825040800d81cb2 does not satisfy the embedded resolve-pin pair. Pass1 clean note overclaimed standards_sha 02ed877b as carried. Same half-pair on ravi twin (IN_REVIEW, pass2 clean claimed) - cross-review must flag it there too, not accept. Route agreed r-2451: delete+remint this copy with standards_sha pinned top-level (gh_batch cannot delete, delete owed by route with delete); do not promote PENDING->CLAIMABLE on this file.'
+  side: noema
 history:
 - 2026-12-19T09:52:41+00:00 PLANNED->PENDING minted paired copy answering r-2447
 maker_run: ''
