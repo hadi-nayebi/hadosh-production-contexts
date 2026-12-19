@@ -1,0 +1,14 @@
+session_id: prod-worker-20261219-1343-43459
+13:43:25 step 1 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1343 --side ravi --run-kind production --claim
+13:43:42 step 1 EXIT 4 claim
+13:43:52 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+13:43:52 step 2 EXIT 0 asks seen --job sz-prod-lane-tldr
+13:43:52 step 2 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+13:43:52 step 2 EXIT 0 asks open --job sz-prod-lane-tldr
+13:43:52 step 2 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+13:43:53 step 2 EXIT 0 asks lens --job sz-prod-lane-tldr --next
+13:44:17 step 3 RUN census production + git head
+13:44:18 step 3 EXIT 0 census
+13:44:44 DECIDE picked none caught up; no new ask (A-1443 repeat in 1339-resp exit none)
+13:44:44 step 4 RUN jobcommit TLDR-P1343
+13:44:45 step 4 EXIT 0 jobcommit

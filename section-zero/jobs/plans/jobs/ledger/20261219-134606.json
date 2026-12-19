@@ -1,0 +1,69 @@
+[
+ {
+  "job_id": "TLDR-1340s",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json"
+  ],
+  "deletes": [],
+  "lines_added": 395,
+  "lines_removed": 350,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "star ledger rerun REG44/45 DONE",
+  "enqueued_at": 1797705814.8060927
+ },
+ {
+  "job_id": "TLDR-1341",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261219-1341.md",
+   "hq/lane_wakeup/Context/20261219-1341.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context 1341 picked none exit4, REG19 pass2 owed noema A-1437",
+  "enqueued_at": 1797705860.2068596
+ },
+ {
+  "job_id": "TLDR-P1343",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-1343.md",
+   "hq/lane_wakeup/Production/20261219-1343.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 1343 picked none caught up",
+  "enqueued_at": 1797705885.9162047
+ },
+ {
+  "job_id": "SWEEP-1346",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-1339-resp.md",
+   "hq/team_ravi/production-20261219-1343__production__1343.md"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
