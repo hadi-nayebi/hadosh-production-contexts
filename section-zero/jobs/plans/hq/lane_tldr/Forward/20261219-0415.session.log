@@ -1,0 +1,7 @@
+session_id: fwd0415-20261219-picked-none-instances-in-review-done
+RUN sync.py fresh head b8f5b3125f1db1c0d50f217450e8a559fd9aa923 exit 0 quota 4454/5000 compare bed1857f7f74...b8f5b3125f1d ahead 3, 29 files, 3 job_instances changed fetched at head
+RUN read OPS-LANE-TLDR v12/RESPOND v16/lanes.noema.yaml + r-2440 + n-3084 fresh at head exit 0
+RUN deliverable checks verbatim exit 0 (see verify.out)
+DECIDE picked none: R15/R16 IN_REVIEW claimed Execute, ravi-R15-R DONE side:ravi; zero CLAIMABLE side:noema builder stands
+DECIDE queued TLDR-0415 for main batcher per batcher rule; no remote write, no approval card
+SKIP lane_wake.py picker: synced-repo execution-risk; diff census + fetched-instance proof instead, basis named in findings

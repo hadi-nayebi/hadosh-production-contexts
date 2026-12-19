@@ -1,0 +1,12 @@
+session_id: Reviews-0418
+sync.py exit 0 head 0ac49ae3c2828e787774046a2698ef5c4e1436ed todo 8 core_remaining 4420 exact sync-set present syncset 7908/20084 partial named Reviews tail 0358 (0408 queued not at head)
+RUN read OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 lanes.noema.yaml Reviews=reviewer previous 0408 queued no resp n-3084 r-2440
+lane_wake.py --lane Reviews --worker Reviews-0418 --side noema --top 10 exit 4 NONE claimable debt=132 oldest 20261216-2248 SKIPPED R16/R17 own-side
+RUN census job_instances exit 0 CLAIMABLE 0 IN_REVIEW 1 (WAKEUP-noema-R16) SUBMITTED 2 (RESPOND-noema-R17, RAISE10-noema-R30) R15 DONE
+lane_wake.py --lane Reviews --worker Reviews-0418 --side noema --claim exit 0 REVIEW-DEADLINE R16 reassigned fallback-lane RD-Reviews-09192966 INJECTED review R16 maker Execute-0337
+RUN targeted fetch TEST-OPS-LANE-WAKEUP-noema-R16.md oid 7b54fa5a + session.log oid 8ddf23b8 exit 0 (lane_wakeup absent from sync set, mirror fault)
+RUN jobs.py run-checks OPS-LANE-WAKEUP-noema-R16 --live exit 0 CHECKS GREEN tldr+instance
+RUN sample 5 claims: stamps 08:39:27Z/08:40:04Z own3 bucket-rounded minor, pins 5/5 blob-exact, pair ravi R16 DONE input 8d9a53cc skill 8e9c752a identical, continuity 0334/R15 resp-debt 220 escalation F1/F2/F3 routed, session log first line matches worker_session critique pass1+pass2 clean
+DECIDE worker evidence supports fallback review yes, stamp is responder's, prepare STANDARD locally batcher rule commit queued TLDR-0418 owner=main-batcher
+DECIDE R17/R30 not stampable by Reviews worker: Ravi side stamp R17, own side_review R30 owed per r-2440
+SKIP mint/build/claim/stamp/push/audio (worker layer + batcher rule)

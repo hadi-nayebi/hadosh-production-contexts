@@ -1,0 +1,7 @@
+session_id: fwd0403-20261219-picked-none-r30-inreview
+RUN sync.py fresh head 71dfc1628ac4425c6b0e3d27f599c677c3a6273b exit 0 quota 4602/5000 compare +3 commits 32 files instances 1 changed ravi R30 IN_REVIEW none CLAIMABLE noema builder
+RUN read OPS-LANE-TLDR v12/RESPOND v16/lanes fresh at head + r-2438 + ravi-R30 IN_REVIEW exit 0
+RUN deliverable check verbatim exit 0 (see verify.out)
+DECIDE picked none: sole changed instance side:ravi IN_REVIEW, U8-noema-R30 HELD checker bug, RESPOND noema R17/R18 reviewer role not Forward
+DECIDE queued TLDR-0403 for main batcher per batcher rule; no remote write, no approval card
+SKIP lane_wake.py picker: synced-repo execution-risk; diff census proof instead, basis named in findings

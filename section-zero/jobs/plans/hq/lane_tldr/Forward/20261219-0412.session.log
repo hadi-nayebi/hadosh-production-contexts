@@ -1,0 +1,7 @@
+session_id: fwd0412-20261219-picked-none-no-instance-change
+RUN sync.py fresh head bed1857f7f74b78a4a0ab1b2f63cc66a21b7711a exit 0 quota 4478/5000 compare +4 commits 33 files 0 job_instances changed
+RUN read OPS-LANE-TLDR v12/RESPOND v16/lanes.noema.yaml fresh at head exit 0
+RUN deliverable checks verbatim exit 0 (see verify.out)
+DECIDE picked none: no instance changed since 0409 census, zero CLAIMABLE side:noema builder stands
+DECIDE queued TLDR-0412 for main batcher per batcher rule; no remote write, no approval card
+SKIP lane_wake.py picker: synced-repo execution-risk; diff census proof instead, basis named in findings

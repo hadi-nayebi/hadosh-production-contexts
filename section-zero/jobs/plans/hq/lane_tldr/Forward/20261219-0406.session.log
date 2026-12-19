@@ -1,0 +1,7 @@
+session_id: fwd0406-20261219-picked-none-respond-claimed
+RUN sync.py fresh head a2202f8cd1d34a752c8b084377180f4780ba6240 exit 0 quota 4559/5000 compare +3 commits 26 files instances 3 changed none CLAIMABLE noema builder
+RUN read OPS-LANE-TLDR v12/RESPOND v16/lanes fresh at head + changed instances R17/R18/WAKEUP-ravi-R15-R exit 0
+RUN deliverable check verbatim exit 0 (see verify.out)
+DECIDE picked none: changed instances reviewer CLAIMED/IN_REVIEW and side:ravi CLAIMABLE, U8-noema-R30 HELD checker bug
+DECIDE queued TLDR-0406 for main batcher per batcher rule; no remote write, no approval card
+SKIP lane_wake.py picker: synced-repo execution-risk; diff census proof instead, basis named in findings

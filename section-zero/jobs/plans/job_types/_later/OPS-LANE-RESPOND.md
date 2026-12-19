@@ -19,3 +19,4 @@ resp_bind HQ resp field must be stem-derived path not TEST resp path (1347) | L�
 - a picked-none wake still needs a real PASS/FAIL exit with lesson line, never exit none with verification routed (1453/1456 resps, Production 1459) | L×I=6
 HQ resp-field TEST-resp refusal corrected r17b A-453 | L×I=6
 HQ TEST-path resp_bind refusal corrected r18b A-453 | L×I=6
+- OWNER-REQUEST resp verified/review lines must bind git evidence (head sha or cited commit/path), shape-only one-liners refuse: Context 20261219-0414-resp verified 'worker evidence in wakeup report, checks as reported' + review 'evidence supports accept' sealed accept/pass (r-2441 finding, confirmed fresh at 295ad8ee) | LxI=12 | run_evidence: OPS-LANE-WAKEUP-noema-R15

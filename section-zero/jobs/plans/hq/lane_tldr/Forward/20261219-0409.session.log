@@ -1,0 +1,7 @@
+session_id: fwd0409-20261219-picked-none-u8-submitted
+RUN sync.py fresh head edd9baacfe1a66e19168cdbe10afccf435baf853 exit 0 quota 4515/5000 compare +4 commits 101 files instances 5 changed none CLAIMABLE noema builder
+RUN read OPS-LANE-TLDR v12/RESPOND v16/lanes fresh at head + changed instances R17/R18/WAKEUP-ravi-R15-R/U8-noema-R30/U8-ravi-R30 + r-2439/n-3083 exit 0
+RUN deliverable check verbatim exit 0 (see verify.out)
+DECIDE picked none: changed instances reviewer SUBMITTED/DONE, side:ravi IN_REVIEW/DONE, U8-noema-R30 SUBMITTED Execute-0352 after checker fix
+DECIDE queued TLDR-0409 for main batcher per batcher rule; no remote write, no approval card
+SKIP lane_wake.py picker: synced-repo execution-risk; diff census proof instead, basis named in findings

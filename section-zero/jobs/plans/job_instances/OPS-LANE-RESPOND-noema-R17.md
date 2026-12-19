@@ -74,7 +74,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: OPS-LANE-RESPOND-noema-R17
 type_version: 16
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'Test round R17 OPS-LANE-RESPOND v16 skill-injected (accept_output false): respond to Context wakeup report 20261219-0259 (picked-none mint-starvation shape: lane_wake exit 3 NONE claimable,
   census zero CLAIMABLE/SUBMITTED/IN_REVIEW/BLOCKED, repeat A-1069/A-1105) with owner-accepted convention skill injected; aspect: picked-none is a mint fault not a lane fault - verify report against git,
@@ -158,12 +158,22 @@ history:
 - 2026-12-19T09:02:56+00:00 CLAIMABLE->CLAIMED by Production-0402
 - 2026-12-19T09:05:13+00:00 CLAIMED->RUNNING
 - 2026-12-19T09:05:13+00:00 RUNNING->SUBMITTED output plans/hq/lane_wakeup/Context/TEST-OPS-LANE-RESPOND-noema-R17-resp.md
+- 2026-12-19T09:23:58+00:00 SUBMITTED->IN_REVIEW side-review yes by Reviews-agent
 kill_at: '2026-12-19T09:22:56+00:00'
 run_by_other_side: ravi-Production after 31m claim deadline
 paired_makers:
 - Production
 - Context
 seal_output: plans/hq/lane_wakeup/Context/TEST-OPS-LANE-RESPOND-noema-R17-resp.md
+side_review:
+  by: Reviews-agent
+  verdict: 'yes'
+  evidence: Production-0402 sealed SUBMITTED 09:05:13Z decision accept flow none a1/a2 done queued TLDR-P0402; targets 3/3 present and source pins 6/6 tree-exact at 295ad8ee, resp re 20261219-0259 picked/tldr_commit match report exactly, r-2441 Ravi reran checks green exit 0 resp pins 6/6 refused only own-side stamp A-732; D64 fallback round, no star claimed
+  at: '2026-12-19T09:23:58+00:00'
+side_reviews:
+- by: Reviews-agent
+  verdict: 'yes'
+  at: '2026-12-19T09:23:58+00:00'
 ---
 
 # OPS-LANE-RESPOND — Side-chat agent reviews every job its wakeup job did, acts, and communicates

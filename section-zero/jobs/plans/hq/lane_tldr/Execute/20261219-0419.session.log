@@ -1,0 +1,8 @@
+session_id: worker-execute-20261219-0419-25484541
+RUN sync.py fresh head 25484541e2d7 quota 4411/5000 exit 0
+RUN compare d4244f5b7c0c...25484541e2d7 +3, job_instances changed: OPS-LANE-WAKEUP-noema-R15 only, count 1608 unchanged exit 0
+RUN candidate front matter R15 DONE, R16 IN_REVIEW, R30 SUBMITTED, types TLDR@v12 RESPOND@v16, sync-set 5/5 exit 0
+DECIDE picked none: no new noema builder claimable in compare; r-2440 lead asks (R30 side stamps, U6 REG6 mint/cap) routed, not lane work
+SKIP lane_wake.py picker: no repo clone on this VM, picked-none from fresh-head compare + front matter
+DECIDE prepare wake+log locally only, commit queued TLDR-0419 for main batcher; no remote write, no approval card
+RUN shape check wake file exit 0

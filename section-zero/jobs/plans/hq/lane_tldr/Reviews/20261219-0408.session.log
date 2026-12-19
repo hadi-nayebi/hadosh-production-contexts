@@ -1,0 +1,10 @@
+session_id: Reviews-0408
+sync.py exit 0 head 514983168232542a9fe7d8a95096a49e2c88f996 todo 26 core_remaining 4520 exact sync-set present syncset 7906/20072 partial named Reviews tail 0358 landed
+RUN read OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 lanes.noema.yaml Reviews=reviewer previous 0358 no resp n-3083 r-2439
+lane_wake.py --lane Reviews --worker Reviews-0408 --side noema --top 10 exit 4 NONE claimable debt=132 oldest 20261216-2248
+lane_wake.py --lane Reviews --worker Reviews-0408 --side noema --claim exit 4 NONE claimable SKIPPED WAKEUP-noema-R15/R16 RESPOND-noema-R17 own-side, WAKEUP-ravi-R15-R awaiting side_review; queued RD-Reviews-09092596 local gitq
+RUN census job_instances exit 0 CLAIMABLE 0 IN_REVIEW 0 SUBMITTED 5 (noema R15/R16/R17/RAISE10-R30, ravi R15-R) picker verified no fault
+RUN blob check R15 local 648f71ee == head 648f71ee RD reassign byte-identical no-op
+DECIDE picked none honest, exit4 is none-claimable not standards-missing, prepare MINIMAL locally batcher rule commit queued TLDR-0408 owner=main-batcher
+DECIDE r-2439 pass2 R15-R moot already SUBMITTED; side stamps R15/R16 are Execute RESPOND not Reviews worker
+SKIP mint/build/claim/stamp/push/audio (worker layer + batcher rule + nothing claimable)
