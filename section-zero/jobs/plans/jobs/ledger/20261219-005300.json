@@ -1,0 +1,51 @@
+[
+ {
+  "job_id": "TLDR-B0050",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261219-0050.md",
+   "hq/lane_wakeup/TestB/20261219-0050.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 52,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup 0050 picked none exit3",
+  "enqueued_at": 1797659545.3239279
+ },
+ {
+  "job_id": "TLDR-0051",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261219-0051.md",
+   "hq/lane_wakeup/Context/20261219-0051.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context 0051 picked none mint starved",
+  "enqueued_at": 1797659559.6255076
+ },
+ {
+  "job_id": "SWEEP-0053",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261219-0050__testb__0050.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

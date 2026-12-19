@@ -1,0 +1,9 @@
+session_id: worker-ctx-20261219-0051-a
+00:51:54 step 1 RUN git fetch + asks seen/open/lens + lane_wake claim
+00:52:04 step 1 EXIT 0 fetch ok asks open many lens communication
+00:52:04 step 2 RUN lane_wake --lane Context --worker Context-0051 --side ravi --claim
+00:52:20 step 2 EXIT 3 NONE claimable resp-debt debt=6
+00:52:20 step 3 RUN census lifecycle counts + asks count
+00:52:36 step 3 EXIT 0 census DONE791 etc zero claimable asks145
+DECIDE picked none mint fault repeat asks no duplicates
+00:52:36 step 4 RUN jobcommit TLDR-0051
