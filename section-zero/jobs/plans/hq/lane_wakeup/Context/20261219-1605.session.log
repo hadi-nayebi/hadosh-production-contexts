@@ -1,0 +1,30 @@
+session_id: 02b78d09-be8f-4b1a-af97-d039d3c5b995
+16:04:56 step 1 RUN ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/core/jobs/lane_wake.py
+16:04:56 step 1 EXIT 0 both present
+16:05:00 step 2 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+16:05:00 step 2 EXIT 0 v15 read
+16:05:18 step 3 RUN ls -t plans/hq/lane_wakeup/Context/ | head -20
+16:05:18 step 3 EXIT 0 previous 1601 paired resp present
+16:05:30 step 4 RUN cat plans/hq/lane_wakeup/Context/20261219-1601.md and -resp.md
+16:05:30 step 4 EXIT 0 previous picked none exit 4, resp accept
+DECIDE stamp 1605 for this wake, worker Context-1605
+16:05:44 step 5 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo) + rev-parse FETCH_HEAD
+16:06:39 step 5 EXIT 128 shallow.lock concurrent git, cleared
+16:06:39 step 6 RUN git fetch -q --depth 1500 origin muse/sz-jobs
+16:06:39 step 6 EXIT 0 FETCH_HEAD 39df7c6f6c50
+16:06:39 step 7 RUN asks.py seen/open/lens --job sz-ctx-lane-tldr
+16:07:04 step 7 EXIT 0 seen ok, open 203 oldest A-53 REPEATED, lens communication
+16:07:04 step 8 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1605 --side ravi --claim
+16:08:47 step 8 EXIT 5 nothing pickable, CRITIQUE pass1 PDF-SEG-DRAFT-U7S2-ravi-REG21 offered
+DECIDE run critique pass1, it is eligible stream-2 work, not idle picked-none
+16:08:47 step 9 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-SEG-DRAFT-U7S2-ravi-REG21
+16:11:05 step 9 EXIT 0 audit first C3 no paired copy (pair minted 16:08:58 during wake), re-audit clean both copies
+16:11:05 step 10 RUN read REG21 pair front matter + source sha pins
+16:11:05 step 10 EXIT 0 pins 054972ce/8f82a9dd/b7665d70 match, producers DONE, P3/P4 B068/B068.1, held_on empty, priority 10, v20
+16:11:05 step 11 RUN jobs.py critique PDF-SEG-DRAFT-U7S2-ravi-REG21 --pass 1 --by Context --side ravi --verdict clean
+16:12:16 step 11 EXIT 0 critique pass1 clean recorded ENG-critique-16110957 queued; noema copy pass1 clean TestB 1607
+16:12:16 step 12 RUN asks.py add MINT pass2 REG21 + mint ahead
+16:12:36 step 12 EXIT 0 ask A-1474 added
+DECIDE TLDR picked CRITIQUE shape per lane_wake report line, stamps none/none, checks 1/1
+16:12:36 step 13 RUN write TLDR 20261219-1605.md + jobcommit TLDR-1605
+16:13:08 step 13 EXIT 0 TLDR written, committing

@@ -1,0 +1,24 @@
+session_id: 93457b91-28f9-4575-a470-bb3b5d068494
+16:07:15 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+16:07:25 step 1 EXIT 0 git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+16:07:25 step 2 RUN git -C /home/hatch/workspace/section-zero/repo rev-parse --short=12 FETCH_HEAD
+16:07:28 step 2 EXIT 0 git -C /home/hatch/workspace/section-zero/repo rev-parse --short=12 FETCH_HEAD
+16:07:28 step 3 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+16:07:29 step 3 EXIT 0 python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+16:07:29 step 4 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+16:07:31 step 4 EXIT 0 python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+16:07:31 step 5 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+16:07:32 step 5 EXIT 0 python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+16:07:46 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1607 --side ravi --claim
+16:09:10 step 6 EXIT 5 lane_wake claim
+16:09:22 step 7 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-SEG-DRAFT-U7S2-noema-REG21
+16:09:24 step 7 EXIT 0 python3 plans/core/jobs/mint_critique.py audit --ids PDF-SEG-DRAFT-U7S2-noema-REG21
+16:09:24 step 8 RUN sed -n 1,120p plans/job_instances/PDF-SEG-DRAFT-U7S2-noema-REG21.md
+16:09:24 step 8 EXIT 0 sed -n 1,120p plans/job_instances/PDF-SEG-DRAFT-U7S2-noema-REG21.md
+16:09:48 step 9 RUN grep instance fields PDF-SEG-DRAFT-U7S2-noema-REG21 + partner + census
+16:09:49 step 9 EXIT 0 instance fields + partner + census
+16:10:09 DECIDE critique verdict clean: audit p0 clean, objective distinct REG21 unit-07 S2 P3/P4, partner ravi REG21 PENDING same input, depends REG41 DONE
+16:10:09 step 10 RUN python3 plans/core/jobs/jobs.py critique PDF-SEG-DRAFT-U7S2-noema-REG21 --pass 1 --by TestB --side ravi --verdict clean --note ...
+16:10:16 step 10 EXIT 0 jobs.py critique pass1
+16:11:42 step 11 RUN python3 plans/context/jobcommit.py TLDR-B1607 TestB-1607-critique-REG21 --files plans/hq/lane_wakeup/TestB/20261219-1607.md plans/hq/lane_wakeup/TestB/20261219-1607.session.log --author ravi
+16:11:49 step 11 EXIT 0 jobcommit queued

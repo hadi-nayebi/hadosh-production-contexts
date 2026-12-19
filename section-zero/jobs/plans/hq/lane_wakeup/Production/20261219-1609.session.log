@@ -1,0 +1,16 @@
+session_id: prod-worker-20261219-1609-a
+16:09:15 step 1 RUN git fetch muse/sz-jobs + ls lane files
+16:09:15 step 1 EXIT 0 FETCH_HEAD 39df7c6f6c5
+16:09:56 step 2 RUN asks seen/open/lens + ls previous wakeup
+16:10:01 step 2 EXIT 0 asks+prev listed
+16:10:27 step 3 RUN lane_wake --lane Production --worker Production-1609 --side ravi --run-kind production --claim
+16:11:04 step 3 EXIT 0 lane_wake done
+16:11:17 step 4 RUN mint_critique audit REG21 + read instance
+16:11:21 step 4 EXIT 0 audit+instance read
+16:11:45 step 5 RUN jobs.py critique REG21 pass1 clean + census
+16:11:48 step 5 EXIT 0 critique recorded census done
+16:12:43 step 6 RUN asks add REG21 pass2
+16:12:45 step 6 EXIT 0 ask added
+16:13:07 step 7 RUN write TLDR + jobcommit TLDR-P1609
+DECIDE duplicate critique not re-recorded; production caught up, no MINT ask
+16:13:11 step 7 EXIT 0 jobcommit returned

@@ -1,0 +1,122 @@
+[
+ {
+  "job_id": "TLDR-B1607",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261219-1607.md",
+   "hq/lane_wakeup/TestB/20261219-1607.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 42,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB-1607-critique-REG21",
+  "enqueued_at": 1797714709.5050347
+ },
+ {
+  "job_id": "TLDR-1608",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-1607-resp.md",
+   "hq/lane_wakeup/TestB/20261219-1607-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1607 blocked",
+  "enqueued_at": 1797714761.927063
+ },
+ {
+  "job_id": "TLDR-1554a",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/PDF-SEG-DRAFT.review.v20.lock"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "mint PDF-SEG-DRAFT REG21 U7S2 + REG22 U7S3 pairs, pass1 clean, pass2 owed noema",
+  "enqueued_at": 1797714783.6283627
+ },
+ {
+  "job_id": "TLDR-P1609",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261219-1609.md",
+   "hq/lane_wakeup/Production/20261219-1609.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 35,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1609 wakeup: critique REG21 pass1 already recorded, production caught up",
+  "enqueued_at": 1797714791.101179
+ },
+ {
+  "job_id": "TLDR-1605",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-1605.md",
+   "hq/lane_wakeup/Context/20261219-1605.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 48,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup 1605 critique REG21 pass1 clean",
+  "enqueued_at": 1797714792.3181162
+ },
+ {
+  "job_id": "TLDR-1554b",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/PDF-SEG-CONTEXT.review.v12.lock",
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json"
+  ],
+  "deletes": [],
+  "lines_added": 467,
+  "lines_removed": 356,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "star ledger rerun @11320af3: stars 58 graduated 11 held 5; REG46/REG18/REG19 DONE rows in; REG47-noema cross-review verdict yes production-valid, engine DONE stamp refused A-732 own-side side_review owed Noema, no star skill_sha mismatch",
+  "enqueued_at": 1797714792.4105814
+ },
+ {
+  "job_id": "SWEEP-1615",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261219-1612__testb__1612.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
