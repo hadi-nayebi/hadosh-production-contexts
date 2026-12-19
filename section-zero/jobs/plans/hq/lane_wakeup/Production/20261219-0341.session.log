@@ -1,0 +1,32 @@
+session_id: prod-worker-20261219-0341-e331e396
+03:41:42 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=9 FETCH_HEAD
+03:41:45 step 1 EXIT 0 13e1175c5
+03:41:49 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+03:41:49 step 2 EXIT 0 seen
+03:41:49 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr > ~/workspace/scratch/prod0341-asks.txt; wc -l ~/workspace/scratch/prod0341-asks.txt; head -5 ~/workspace/scratch/prod0341-asks.txt; tail -5 ~/workspace/scratch/prod0341-asks.txt
+03:41:49 step 3 EXIT 0 🔴 REPEATED A-1179 WORKER · sync unit-07 STATUS.json score_file/compare pointers to v17 (score 96) so board readers do not follow v16 files for the current versi
+03:41:50 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+03:41:50 step 4 EXIT 0 truth
+03:41:53 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0341 --side ravi --run-kind production --claim
+03:42:07 step 5 EXIT 4 NONE claimable. Every candidate was skipped (see SKIPPED).
+03:42:13 step 6 RUN python3 - <<'PY'
+import pathlib,re,collections
+c=collections.Counter(); held=[]
+for p in pathlib.Path('plans/job_instances').glob('*.md'):
+ t=p.read_text(errors='ignore'); fm=t.split('---')[1] if t.startswith('---') and t.count('---')>=2 else ''
+ if re.search(r'^run_kind: production',fm,re.M):
+  lc=re.search(r'^lifecycle: (\S+)',fm,re.M); lc=lc.group(1) if lc else '?'; c[lc]+=1
+  if lc=='HELD':
+   h=re.search(r'^held_on: (.*)',fm,re.M); held.append(h.group(1)[:80] if h else '')
+print('production census',dict(c))
+print('held sample',collections.Counter(held).most_common(3))
+PY
+03:42:14 step 6 EXIT 0 held sample [("'C173 production hold on PDF-PANEL-IMAGE (calibration vs approved U1-U5; release", 18), ("'C173 production hold on PDF-ASSEMBLE (calibration vs a
+03:42:14 step 7 RUN find ~/workspace/your_files/section-zero-pdfs-ravi -maxdepth 2 -name 'STATUS.json' -o -maxdepth 1 -name '*score*' | head -30; ls -t ~/workspace/your_files/section-zero-pdfs-ravi/unit-08/ 2>/dev/null | head -20; ls -t ~/workspace/your_files/section-zero-pdfs-ravi/ 2>/dev/null | head -20
+03:42:14 step 7 EXIT 0 unit-12
+03:42:17 step 8 RUN for u in 06 07 08; do echo unit-$u; cat ~/workspace/your_files/section-zero-pdfs-ravi/unit-$u/STATUS.json 2>/dev/null; echo; ls -t ~/workspace/your_files/section-zero-pdfs-ravi/unit-$u/*score*.md ~/workspace/your_files/section-zero-pdfs-ravi/unit-$u/*.pdf 2>/dev/null | head -4; done
+03:42:17 step 8 EXIT 0 /home/hatch/workspace/your_files/section-zero-pdfs-ravi/unit-08/score-v10.md
+03:42:34 DECIDE picked none exit4, production caught up not mint fault, no new ask (A-707/A-949/A-1007/A-1179 cover)
+03:42:34 DECIDE truth lens: U6 v16 98 and U8 v11 73 STATUS consistent; U7 v17 96 score_file/compare still v16 = A-1179
+03:42:37 step 9 RUN python3 plans/context/jobcommit.py TLDR-P0341 'Production wakeup 0341 picked none caught up' --files plans/hq/lane_wakeup/Production/20261219-0341.md plans/hq/lane_wakeup/Production/20261219-0341.session.log plans/hq/asks.jsonl --author ravi
+03:42:38 step 9 EXIT 0 2026-12-19 03:42:38 QUEUED TLDR-P0341 catalog/done (rowless): Production wakeup 0341 picked none caught up (3 files, depth 1)

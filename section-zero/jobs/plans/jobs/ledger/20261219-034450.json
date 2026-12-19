@@ -1,0 +1,178 @@
+[
+ {
+  "job_id": "TLDR-P0341",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261219-0341.md",
+   "hq/lane_wakeup/Production/20261219-0341.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 63,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 0341 picked none caught up",
+  "enqueued_at": 1797669758.9091094
+ },
+ {
+  "job_id": "TLDR-0341",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0340-resp.md",
+   "hq/lane_wakeup/TestB/20261219-0340-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0340 accept",
+  "enqueued_at": 1797669768.416077
+ },
+ {
+  "job_id": "GAPS-0336b",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-2436.lock",
+   "hq/inbox_ravi/r-2436.md",
+   "plan/LIFECYCLE_GAPS.md"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "row61 C109 size/kill gate record + r-2436 (jobs.py gate local, singleton refused, A-1188)",
+  "enqueued_at": 1797669790.136413
+ },
+ {
+  "job_id": "MINT-PDF-RAISE10-U8-ravi-R30",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-RAISE10-U8-ravi-R30.files/neighbours.txt",
+   "job_instances/PDF-RAISE10-U8-ravi-R30.md"
+  ],
+  "deletes": [],
+  "lines_added": 248,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-RAISE10-U8-ravi-R30",
+  "enqueued_at": 1797669804.4317975
+ },
+ {
+  "job_id": "MINT-PDF-RAISE10-U8-noema-R30",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-RAISE10-U8-noema-R30.files/neighbours.txt",
+   "job_instances/PDF-RAISE10-U8-noema-R30.md"
+  ],
+  "deletes": [],
+  "lines_added": 249,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-RAISE10-U8-noema-R30",
+  "enqueued_at": 1797669812.3102684
+ },
+ {
+  "job_id": "CLAIM-Context-0343",
+  "author": "ravi",
+  "files": [
+   "job_instances/OPS-LANE-RESPOND-ravi-R18.md"
+  ],
+  "deletes": [],
+  "lines_added": 9,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim OPS-LANE-RESPOND-ravi-R18 by Context-0343 before work",
+  "enqueued_at": 1797669819.8451645
+ },
+ {
+  "job_id": "TLDR-0338b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-0338-resp.md",
+   "hq/lane_wakeup/Context/20261219-0338-resp.session.log",
+   "job_types/_later/OPS-LANE-RESPOND.md"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0338 resp RESPOND R17 IN_REVIEW",
+  "enqueued_at": 1797669821.9347148
+ },
+ {
+  "job_id": "TLDR-0335m",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-RAISE10-U8-noema-R30.files/neighbours.txt",
+   "job_instances/PDF-RAISE10-U8-noema-R30.md",
+   "job_instances/PDF-RAISE10-U8-ravi-R30.files/neighbours.txt",
+   "job_instances/PDF-RAISE10-U8-ravi-R30.md",
+   "job_types/_claims/locks/PDF-RAISE10.fix.v10.lock"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint PDF-RAISE10 paired round R30 unit-08 final raise, pass1 clean, pass2 owed noema",
+  "enqueued_at": 1797669842.2403848
+ },
+ {
+  "job_id": "TLDR-B0343",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0343.md",
+   "hq/lane_wakeup/TestB/20261219-0343.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 38,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup 0343 picked none exit4",
+  "enqueued_at": 1797669878.6056528
+ },
+ {
+  "job_id": "SWEEP-0344",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261219-0342__testb__0342.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
