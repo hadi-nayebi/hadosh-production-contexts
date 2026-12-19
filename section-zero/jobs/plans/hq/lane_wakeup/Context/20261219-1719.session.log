@@ -1,0 +1,23 @@
+session_id: ctx1719-cc482dd4cbe4
+17:19:41 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format='%H %ci %s' FETCH_HEAD
+17:19:46 step 1 EXIT 0 fresh head above
+17:19:51 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+17:19:51 step 2 EXIT 0 asks seen/open/lens above
+17:19:58 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1719 --side ravi --claim
+17:20:10 step 3 EXIT 1 lane_wake output above
+17:20:17 step 4 RUN sed -n '2760,2830p' plans/core/jobs/lane_wake.py; git -C ~/workspace/section-zero/repo log -1 --format='%H %s' FETCH_HEAD
+17:20:17 step 4 EXIT 0 picker crash site above
+17:20:32 step 5 RUN python3 census front matter lifecycle counts + live instances
+17:20:33 step 5 EXIT 0 census above
+17:20:42 step 6 RUN git ls-tree/show FETCH_HEAD plans/core/jobs/lane_wake.py return-c context; md5sum local vs remote
+17:20:42 step 6 EXIT 0 remote picker comparison above
+17:21:01 step 7 RUN git show FETCH_HEAD:section-zero/jobs/plans/core/jobs/lane_wake.py grep return c; md5 compare
+17:21:01 step 7 EXIT 0 remote picker bug check above
+17:21:07 step 8 RUN git show 61b8f78df438:section-zero/jobs/plans/core/jobs/lane_wake.py grep return c; md5 compare
+17:21:08 step 8 EXIT 0 remote picker bug check above
+17:21:33 step 9 RUN python3 plans/hq/asks.py add --job sz-ctx-lane-tldr --kind LANE --resp allocation --concept C188 --what picker crash --evidence Context1719
+17:21:33 step 9 EXIT 0 ask registered above
+17:22:03 DECIDE picked none is picker crash plus empty reservoir, not lane fault: lane_wake exit1 NameError c line2809 stray return c in main from 17:18 RAVI-ONLY edit; census DONE887 HELD40 live0, no review/xrev/pass2 owed
+17:22:03 DECIDE worker does not hand-patch picker (Part A layer rule): registered A-1496 LANE C188 for picker owner, A-1488 mint ask already open, no duplicate
+17:22:11 step 10 RUN python3 plans/context/jobcommit.py TLDR-1719 "Context 1719 wakeup picked none picker crash A-1496 queue drained" --files plans/hq/lane_wakeup/Context/20261219-1719.md plans/hq/lane_wakeup/Context/20261219-1719.session.log plans/hq/asks.jsonl --author ravi
+17:22:14 step 10 EXIT 0 jobcommit output above

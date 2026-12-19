@@ -2,7 +2,7 @@
  "schema": "unit-lock/1",
  "unit": "unit-01",
  "status": "draft-awaiting-ravi-verdicts+hadi",
- "drafted_est": "2026-12-19 22:13",
+ "drafted_est": "2026-12-19 22:20",
  "drafted_by": "L1 (UNIT 1 LOCK-FIRST)",
  "rule": "Hadi 2026-12-19 16:18: locked only when PDF, JSON (every beat/scene/unit review-passed) and assets (real needs table, pinned + reviewed) are all 100%; after lock changes only via A/B variant.",
  "pdf": {
@@ -181,7 +181,6 @@
    "pin_matches_file_now": 608,
    "review_pass": 597,
    "json_pin_stale": [
-    "upright-language-models",
     "upright-language-models-warm"
    ]
   }
@@ -8227,7 +8226,7 @@
    "id": "B007",
    "gate": {
     "cmd": "~/workspace/tools/venv-capture/bin/python ~/workspace/section-zero/video_build/vb_gate.py B007",
-    "pass": false,
+    "pass": true,
     "checks": {
      "G1": true,
      "G2": true,
@@ -8235,7 +8234,7 @@
      "G4": true,
      "G5": true,
      "G7": true,
-     "G6": false
+     "G6": true
     },
     "window_s": [
      24.815,
@@ -8258,7 +8257,7 @@
    ],
    "frame_verdict_L1": {
     "verdict": "match",
-    "text": "+0.3: fork diagram on CRT, WORDS + '1, 2, 3...', card = P9 (fork still on screen); mid: bulb standing on the CRT about to light, fork fading = P10 lead-in; end-0.3: LANGUAGE MODELS sign on back bench, Google on the CRT, bulb already out = P11 (P11 text: bulb dimming at panel moment, out by 33.15). Sign rendered from file sha 0ab4d775 (looks = P10/P11 sign) while its declared pin says 3440884b -> pin stale, see asset table. Camera still. No skeleton.",
+    "text": "Recapture after root sign-sha fix (16:49) and after a concurrent u1signfix gate run had overwritten gate.json with G6 false: same picture as before \u2014 fork on CRT (P9), bulb on CRT (P10 lead-in), LANGUAGE MODELS sign + Google (P11). No skeleton.",
     "panels": "U1 v9 P9-P11"
    }
   },
@@ -8266,7 +8265,7 @@
    "id": "B008",
    "gate": {
     "cmd": "~/workspace/tools/venv-capture/bin/python ~/workspace/section-zero/video_build/vb_gate.py B008",
-    "pass": false,
+    "pass": true,
     "checks": {
      "G1": true,
      "G2": true,
@@ -8274,7 +8273,7 @@
      "G4": true,
      "G5": true,
      "G7": true,
-     "G6": false
+     "G6": true
     },
     "window_s": [
      34.728,
@@ -8297,7 +8296,7 @@
    ],
    "frame_verdict_L1": {
     "verdict": "match",
-    "text": "+0.3: sign on bench, Google on CRT, WORDS/'1, 2, 3...'/card still in = P12 start; mid: table front cleared, dictionary closed (red book), sign gone, screen dark; end-0.3: pale ceramic tray with teal rim on table centre = P13. Camera still. No skeleton.",
+    "text": "Recapture (same reason as B007): sign+Google+WORDS (P12 start), cleared table, ceramic tray (P13). Identical picture.",
     "panels": "U1 v9 P12-P13"
    }
   },
@@ -8381,6 +8380,21 @@
    "id": "U1-B008",
    "path": "plans/context/video_build/verdicts/U1-B008.md",
    "sha256": "15f978fdeafe0b76acc809684675a6bd095da5d644e935eac7656d7aac61772a"
+  },
+  {
+   "id": "U1-B009",
+   "path": "plans/context/video_build/verdicts/U1-B009.md",
+   "sha256": "53f637a225a642d978459778a5ddbbb5e1b7bff04b58a8ee117e56247a226c6b"
+  },
+  {
+   "id": "U1-scene",
+   "path": "plans/context/video_build/verdicts/U1-scene.md",
+   "sha256": "d0153695e1acea1a7b62b8fe07072a525158bd7e7e9cad491940a303f4e57222"
+  },
+  {
+   "id": "U1-unit",
+   "path": "plans/context/video_build/verdicts/U1-unit.md",
+   "sha256": "692eb8147ca332f5ce46a8dd4b90aef468baa94d6ac0f2178db0152b5608b0f2"
   }
  ],
  "verdicts_note": "Ravi-side non-maker verdict ids (plans/context/video_build/verdicts/U1-*.md); Noema stopped (Hadi 2026-12-19 16:42)",

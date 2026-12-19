@@ -1,0 +1,19 @@
+[
+ {
+  "job_id": "VB-U1-BEATS",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "video-build/U1: B001\u2013B009 beats (9/9 gate G1\u2013G7 pass, non-maker PASS R1/R2), V5 B009 landings, U1 sign sha pins (plain+warm)",
+  "files": [
+   "system/scenes/section-zero/b001-005.json",
+   "system/scenes/section-zero/b006-010.json",
+   "system/scenes/section-zero/unit-01.json",
+   "system/scenes/section-zero-b001-035.final.json",
+   "system/scenes/section-zero-b001-035.final.assets.manifest.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "2db0ed500f6779a6185013110589060aaf0affa6"
+ }
+]

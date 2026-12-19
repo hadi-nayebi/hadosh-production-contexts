@@ -1,0 +1,422 @@
+[
+ {
+  "job_id": "TLDR-1105g",
+  "author": "ravi",
+  "files": [
+   "hq/_workclaims/jobs-engine.lock"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sample5 conjunction + C208 anchor narrowing + whole-group pack bind (n-3161)",
+  "enqueued_at": 1797697942.5230403
+ },
+ {
+  "job_id": "GAPS-1236a",
+  "author": "ravi",
+  "files": [
+   "hq/_workclaims/jobs-engine.lock"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C059/C110 pause/count mark gate row70",
+  "enqueued_at": 1797702199.22685
+ },
+ {
+  "job_id": "GAPS-1336b",
+  "author": "ravi",
+  "files": [
+   "hq/_workclaims/jobs-engine.lock"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C112/C191/C110 write() refuses garbage redo/attempt trail marks; row71; selftest 1154/1154",
+  "enqueued_at": 1797706194.6925793
+ },
+ {
+  "job_id": "GAPS-1636a",
+  "author": "ravi",
+  "files": [
+   "hq/_workclaims/jobs-engine.lock",
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 15,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C122/C266 allocation-contract marks gated at write(); lifecycle row74; glossary PARTIAL",
+  "enqueued_at": 1797717062.7024825
+ },
+ {
+  "job_id": "TLDR-P1720",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261219-1720.md",
+   "hq/lane_wakeup/Production/20261219-1720.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 1720 picked none picker crash A-1495",
+  "enqueued_at": 1797718931.7952938
+ },
+ {
+  "job_id": "TLDR-1719",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-1719-resp.md",
+   "hq/lane_wakeup/Context/20261219-1719-resp.session.log",
+   "hq/lane_wakeup/Context/20261219-1719.md",
+   "hq/lane_wakeup/Context/20261219-1719.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 66,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context 1719 wakeup picked none picker crash A-1496 queue drained"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1719",
+  "enqueued_at": 1797718934.3200622
+ },
+ {
+  "job_id": "TLDR-B1720",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-1720.md",
+   "hq/lane_wakeup/TestB/20261219-1720.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 38,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup 1720 picked none picker crash",
+  "enqueued_at": 1797719021.3285162
+ },
+ {
+  "job_id": "MINT-PDF-SEG-DRAFT-U7S4-ravi-REG49",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U7S4-ravi-REG49.md"
+  ],
+  "deletes": [],
+  "lines_added": 259,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-SEG-DRAFT-U7S4-ravi-REG49",
+  "enqueued_at": 1797719063.1142008
+ },
+ {
+  "job_id": "TLDR-1721",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-1720-resp.md",
+   "hq/lane_wakeup/TestB/20261219-1720-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1720 accept",
+  "enqueued_at": 1797719069.400596
+ },
+ {
+  "job_id": "MINT-PDF-SEG-DRAFT-U7S4-noema-REG49",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U7S4-noema-REG49.md"
+  ],
+  "deletes": [],
+  "lines_added": 259,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-SEG-DRAFT-U7S4-noema-REG49",
+  "enqueued_at": 1797719087.1264772
+ },
+ {
+  "job_id": "TLDR-1723",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-1723-resp.md",
+   "hq/lane_wakeup/Context/20261219-1723-resp.session.log",
+   "hq/lane_wakeup/Context/20261219-1723.md",
+   "hq/lane_wakeup/Context/20261219-1723.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 62,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context 1723 wakeup picked none picker crash"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1723",
+  "enqueued_at": 1797719186.5676997
+ },
+ {
+  "job_id": "TLDR-P1723",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261219-1723.md",
+   "hq/lane_wakeup/Production/20261219-1723.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wake 1723 picked none picker crash A-1495 production caught up",
+  "enqueued_at": 1797719186.8948586
+ },
+ {
+  "job_id": "MINT-PDF-SEG-DRAFT-U8S2-ravi-REG50",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U8S2-ravi-REG50.md"
+  ],
+  "deletes": [],
+  "lines_added": 259,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-SEG-DRAFT-U8S2-ravi-REG50",
+  "enqueued_at": 1797719187.081298
+ },
+ {
+  "job_id": "TLDR-B1725",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261219-1725.md",
+   "hq/lane_wakeup/TestB/20261219-1725.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1725 picked none picker crash",
+  "enqueued_at": 1797719213.760978
+ },
+ {
+  "job_id": "MINT-PDF-SEG-DRAFT-U8S2-noema-REG50",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U8S2-noema-REG50.md"
+  ],
+  "deletes": [],
+  "lines_added": 259,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-SEG-DRAFT-U8S2-noema-REG50",
+  "enqueued_at": 1797719213.76393
+ },
+ {
+  "job_id": "ENG-critique-22271473",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U7S4-ravi-REG49.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-SEG-DRAFT-U7S4-ravi-REG49",
+  "enqueued_at": 1797719247.472814
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261219-172737.json"
+  ],
+  "deletes": [],
+  "lines_added": 18,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 2db0ed5 ledger (1 jobs)",
+  "enqueued_at": 1797719257.3684149
+ },
+ {
+  "job_id": "ENG-critique-22273886",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U7S4-noema-REG49.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-SEG-DRAFT-U7S4-noema-REG49",
+  "enqueued_at": 1797719263.771452
+ },
+ {
+  "job_id": "TLDR-1726",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-1725-resp.md",
+   "hq/lane_wakeup/TestB/20261219-1725-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1725 accept",
+  "enqueued_at": 1797719263.8872411
+ },
+ {
+  "job_id": "ENG-critique-22280359",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U8S2-ravi-REG50.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-SEG-DRAFT-U8S2-ravi-REG50",
+  "enqueued_at": 1797719289.2612953
+ },
+ {
+  "job_id": "ENG-critique-22281837",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U8S2-noema-REG50.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-SEG-DRAFT-U8S2-noema-REG50",
+  "enqueued_at": 1797719320.3898342
+ },
+ {
+  "job_id": "SWEEP-1731",
+  "author": "ravi",
+  "files": [
+   "context/locks/unit-01.LOCK.json",
+   "context/video_build/verdicts/U2-B018.md",
+   "context/video_build/verdicts/U2-B019.md",
+   "context/video_build/verdicts/U3-B036.md",
+   "context/video_build/verdicts/U4-B038.md",
+   "context/video_build/verdicts/U4-B039.md",
+   "context/video_build/verdicts/U4-B041.md",
+   "context/video_build/verdicts/U4-B044.md",
+   "hq/lane_wakeup/Production/20261219-1720-resp.md",
+   "hq/lane_wakeup/Production/20261219-1723-resp.md",
+   "hq/team_ravi/context-20261219-1723__context__1723.md",
+   "hq/team_ravi/context-20261219-1727__context__1727.md",
+   "hq/team_ravi/production-20261219-1722__production__1722.md",
+   "hq/team_ravi/production-20261219-1727__production__1727.md",
+   "hq/team_ravi/testb-20261219-1720__testb__1720.md",
+   "hq/team_ravi/testb-20261219-1724__testb__1724.md",
+   "hq/team_ravi/testb-20261219-1727__testb__1727.md"
+  ],
+  "deletes": [],
+  "lines_added": 327,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "U2-B018.md": [
+    0,
+    2215
+   ],
+   "U2-B019.md": [
+    0,
+    2609
+   ],
+   "U3-B036.md": [
+    0,
+    2395
+   ],
+   "U4-B038.md": [
+    0,
+    2456
+   ],
+   "U4-B039.md": [
+    0,
+    2578
+   ],
+   "U4-B041.md": [
+    0,
+    2822
+   ],
+   "U4-B044.md": [
+    0,
+    2882
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 17 drifted text files"
+ }
+]

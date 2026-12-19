@@ -1,0 +1,17 @@
+session_id: prod-worker-20261219-1720-a1
+17:20:02 step 1 RUN head plans/job_types/ops/OPS-LANE-WAKEUP.md (fresh type v15)
+17:20:02 step 1 EXIT 0 type read
+17:20:10 step 2 RUN python3 plans/hq/asks.py seen/open/lens --job sz-prod-lane-tldr
+17:20:12 step 2 EXIT 0 23 open asks all REPEATED; lens truth
+17:20:12 step 3 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo mirror)
+17:20:20 step 3 EXIT 0 FETCH_HEAD 61b8f78df43
+17:20:25 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1720 --side ravi --run-kind production --claim
+17:20:37 step 4 EXIT 1 TypeError overdue_first(None) line 763, caller line 2810
+DECIDE picker crash is a finding, not picked-none exit 3; census before sealing
+17:20:50 step 5 RUN census of plans/job_instances front matter by run_kind/lifecycle
+17:20:52 step 5 EXIT 0 production DONE267 HELD37 CLAIMABLE0 SUBMITTED0; no open instance any run_kind
+17:21:00 step 6 RUN sed lane_wake.py _cands/overdue_first region + read 1715 TLDR
+17:21:00 step 6 EXIT 0 _cands early-returns only for ravi non-production; production path gets None; 1715 same command exit 3
+17:21:10 step 7 RUN python3 plans/hq/asks.py add --job sz-prod-lane-tldr --kind WORKER --concept C188 (picker production crash)
+17:21:10 step 7 EXIT 0 A-1495
+17:21:28 step 8 RUN write TLDR + session log, jobcommit TLDR-P1720

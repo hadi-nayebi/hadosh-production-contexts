@@ -1,0 +1,10 @@
+session_id: testb-worker-20261219172518-0b08c977
+17:25:18 step 1 RUN git fetch + read OPS-LANE-WAKEUP + asks seen/open/lens
+17:25:18 step 1 EXIT 0 fresh head b18345c26c1, 30 open asks, lens production
+17:25:18 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1725 --side ravi --claim
+17:26:47 step 2 EXIT 1 NameError c lane_wake.py:2809, killed none running own none
+17:26:47 step 3 RUN count instance lifecycles + pending list
+17:26:47 step 3 EXIT 0 0 CLAIMABLE 0 SUBMITTED 0 IN_REVIEW, 3 PENDING (REG49 pair, REG50 ravi)
+17:26:47 DECIDE picked none, picker crash blocks claim, repeat A-1494/A-1491, no new ask
+17:26:47 step 4 RUN write TLDR 20261219-1725.md + jobcommit TLDR-B1725
+17:26:47 step 4 EXIT 0 TLDR written

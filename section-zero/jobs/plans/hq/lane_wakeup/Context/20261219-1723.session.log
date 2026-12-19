@@ -1,0 +1,19 @@
+session_id: ctx-worker-20261219-1723-657b6a74
+17:23:13 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md; cat plans/hq/lane_wakeup/Context/20261219-1719.md
+17:23:13 step 1 EXIT 0 read type and last TLDR
+17:23:25 step 2 RUN git fetch repo muse/sz-jobs; asks seen/open/lens
+17:23:37 step 2 EXIT 0 fetch+asks done (see output)
+17:23:44 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1723 --side ravi --claim
+17:24:15 step 3 EXIT 1 lane_wake claim (output scratch/ctx-1723-lane_wake.out)
+17:24:34 step 4 RUN census lifecycles; remote lane_wake return c check; local mtime
+17:24:45 step 4 EXIT 0 census+remote check done
+17:25:13 step 5 RUN head REG49 instance; asks open count
+17:25:14 step 5 EXIT 0 REG49+ask count read
+17:25:21 step 6 RUN grep REG49 lifecycle/critique fields
+17:25:21 step 6 EXIT 0 REG49 fields read
+17:25:34 DECIDE picked none: lane_wake exit1 NameError c (A-1496 repeat) and census CLAIMABLE 0, only PENDING REG49 critique []
+17:25:34 DECIDE worker does not patch picker (layer rule); route via actions/A-1496
+17:25:59 step 7 RUN write TLDR plans/hq/lane_wakeup/Context/20261219-1723.md
+17:25:59 step 7 EXIT 0 TLDR written
+17:26:06 step 8 RUN python3 plans/context/jobcommit.py TLDR-1723 "Context 1723 wakeup picked none picker crash" --files plans/hq/lane_wakeup/Context/20261219-1723.md plans/hq/lane_wakeup/Context/20261219-1723.session.log plans/hq/asks.jsonl --author ravi
+17:26:26 step 8 EXIT 0 jobcommit TLDR-1723

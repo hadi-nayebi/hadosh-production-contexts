@@ -1,0 +1,19 @@
+session_id: testb-worker-20261219172110-fd6116a2
+17:21:32 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP.md v15 + plans AGENTS files
+17:21:32 step 1 EXIT 0 fresh head 61b8f78df43 batch 17:19:51
+17:21:38 step 2 RUN cat previous 20261219-1718.md + resp head
+17:21:38 step 2 EXIT 0 prev pair present
+17:21:46 step 3 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; open; lens --next
+17:21:47 step 3 EXIT 0 asks seen/open/lens printed
+17:21:59 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1720 --side ravi --claim
+17:22:14 step 4 EXIT 1 lane_wake claim result in scratch/testb-1720-lane_wake.out
+17:22:24 step 5 RUN count CLAIMABLE/SUBMITTED/IN_REVIEW in plans/job_instances + fresh head
+17:22:26 step 5 EXIT 0 queue counts printed
+17:22:40 DECIDE picked none, picker crash A-1494 repeats, do not hand-pick or hand-patch lane_wake (worker layer), route in actions
+17:22:40 step 6 RUN check asks ledger changed + date for own/wall
+17:22:40 step 6 EXIT 0 asks ledger listed
+17:23:11 BLOCKED step 4 picker crash NameError c lane_wake.py:2809, no claim possible
+17:23:11 step 7 RUN validate TLDR bound lines picked-none shape
+17:23:11 step 7 EXIT 0 TLDR shape check
+17:23:25 step 8 RUN python3 plans/context/jobcommit.py TLDR-B1720 TestB wakeup picked none picker crash --files TLDR session.log asks.jsonl --author ravi
+17:23:41 step 8 EXIT 0 jobcommit TLDR-B1720
