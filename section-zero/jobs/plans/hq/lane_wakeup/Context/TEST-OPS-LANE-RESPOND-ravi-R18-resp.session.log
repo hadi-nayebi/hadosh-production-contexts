@@ -1,0 +1,6 @@
+session_id: sess-ctx-respond-20261219-0343-r18
+03:44:00 step 1 RUN verify source pins 6/6, panel_ids 37 ids, submit fail_count 1, instance INVALIDATED held_on mint fault, A-1133 in asks.jsonl
+03:44:00 step 1 EXIT 0 pins match, BLOCKED shape checks 5/6 confirmed from report+submit
+03:44:30 DECIDE decision blocked exit none flow escalated A-1133; BLOCKED is neither pass nor fail, no stamp, no lesson, no diagnosis, no experience line
+03:45:00 step 2 RUN team_post re 20261219-0116 blocked-first; hq_append structured tldr/decision/resp bound; voice note made
+03:45:00 step 2 EXIT 0 team context-20261219-0344, HQ context-lane-20261219-0343-respond-ravi-r18-blocked

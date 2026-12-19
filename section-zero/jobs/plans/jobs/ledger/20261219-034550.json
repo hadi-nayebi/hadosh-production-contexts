@@ -1,0 +1,90 @@
+[
+ {
+  "job_id": "TLDR-0344",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0343-resp.md",
+   "hq/lane_wakeup/TestB/20261219-0343-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0343 accept",
+  "enqueued_at": 1797669895.019649
+ },
+ {
+  "job_id": "LIAISON-0343",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/team_ravi/liaison-20261219-0344__liaison__0344.md",
+   "hq/team_ravi/liaison-20261219-0345__liaison__0345.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "liaison 03:43 n-3080 brief ask A-1190",
+  "enqueued_at": 1797669905.603053
+ },
+ {
+  "job_id": "TLDR-P0344",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0344.md",
+   "hq/lane_wakeup/Production/20261219-0344.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 42,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 0344 picked none caught up",
+  "enqueued_at": 1797669917.4135857
+ },
+ {
+  "job_id": "ENG-seal-03453688",
+  "author": "ravi",
+  "files": [
+   "job_instances/OPS-LANE-RESPOND-ravi-R18.md",
+   "hq/lane_wakeup/Context/TEST-OPS-LANE-RESPOND-ravi-R18-resp.md",
+   "hq/lane_wakeup/Context/TEST-OPS-LANE-RESPOND-ravi-R18-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: OPS-LANE-RESPOND-ravi-R18",
+  "enqueued_at": 1797669936.9072218
+ },
+ {
+  "job_id": "SWEEP-0345",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0341-resp.md",
+   "hq/team_ravi/context-20261219-0343__context__0343.md",
+   "hq/team_ravi/production-20261219-0343__production__0343.md"
+  ],
+  "deletes": [],
+  "lines_added": 44,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

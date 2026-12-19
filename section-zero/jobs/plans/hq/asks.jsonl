@@ -7624,3 +7624,5 @@
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T08:44:32Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-19T08:44:33Z"}
 {"ev": "add", "id": "A-1190", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "main cite post-delivery r-note naming DASHBOARD 03:34/U8v11-shown decision; answer n-3080 by name", "evidence": "dashboard delivery 03:34 no response block seen; r-2433..r-2436 sent, none names dashboard; n-3080 03:42 unanswered; xrev ravi IN_REVIEW x3 noema SUBMITTED x2; RAISE10 R30 pair PENDING pass2", "concept": "C266", "ts": "2026-12-19T08:44:45Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T08:45:23Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-19T08:45:24Z"}

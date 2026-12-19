@@ -74,7 +74,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-RESPOND-ravi-R18
 type_version: 16
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'Test round R18 OPS-LANE-RESPOND v16 skill-injected (accept_output false): respond to Context wakeup report 20261219-0116 (picked PDF-LEGIBILITY-U7-ravi-PROD, submitted none BLOCKED shape: checks
   5/6, mint panel_ids.txt 37 ids vs 22-page PDF, checklist fail_count 1) with owner-accepted convention skill injected; aspect: BLOCKED is neither PASS nor FAIL - verify report and blocked instance against
@@ -113,11 +113,11 @@ redo_of: ''
 deadline: ''
 claimed_by: Context-0343
 claimed_at: '2026-12-19T08:43:39+00:00'
-maker_run: ''
+maker_run: Context-0343
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-19T08:45:36+00:00'
+own_minutes: 1.9
 attempts: 0
 lane: Context
 side: ravi
@@ -156,7 +156,10 @@ history:
 - 2026-12-19T08:08:46+00:00 PLANNED->PENDING minted
 - 2026-12-19T08:26:24+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-antistall0318
 - 2026-12-19T08:43:39+00:00 CLAIMABLE->CLAIMED by Context-0343
+- 2026-12-19T08:45:36+00:00 CLAIMED->RUNNING
+- 2026-12-19T08:45:36+00:00 RUNNING->SUBMITTED output TEST resp to 20261219-0116 blocked exit none escalated A-1133, pins 6/6, checks GREEN
 kill_at: '2026-12-19T09:03:39+00:00'
+seal_output: TEST resp to 20261219-0116 blocked exit none escalated A-1133, pins 6/6, checks GREEN
 ---
 
 # OPS-LANE-RESPOND — Side-chat agent reviews every job its wakeup job did, acts, and communicates

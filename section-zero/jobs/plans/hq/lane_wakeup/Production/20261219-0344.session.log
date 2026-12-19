@@ -1,0 +1,19 @@
+session_id: prod-worker-20261219-0344-53f5e496
+03:44:17 step 1 RUN ls plans/job_types/ops/OPS-LANE-WAKEUP.md + mkdir lane dir
+03:44:17 step 1 EXIT 0 type present
+03:44:20 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+03:44:22 step 2 EXIT 128 shallow file changed; FETCH_HEAD 9af8e8648 batch 03:43:51 read instead
+03:44:25 step 3 RUN read OPS-LANE-WAKEUP v15 + plans/AGENTS.md + job_types/AGENTS.md + previous 0341 wake/resp
+03:44:25 step 3 EXIT 0 previous paired, resp exit: none again
+03:44:30 step 4 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+03:44:30 step 4 EXIT 0 seen
+03:44:31 step 5 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr > scratch file
+03:44:31 step 5 EXIT 0 193 open, all REPEATED
+03:44:32 step 6 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+03:44:32 step 6 EXIT 0 lens production
+03:44:39 step 7 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0344 --side ravi --run-kind production --claim
+03:44:45 step 7 EXIT 4 NONE claimable; resp-debt 4 oldest 20261218-0110; skips noema R17/R18 side
+03:44:50 step 8 RUN production census from job_instances front matter + FETCH_HEAD + U6/U7/U8 STATUS.json
+03:44:57 step 8 EXIT 0 DONE 267 HELD 37 0 open; U6 v16 98 U7 v17 96 U8 v11 73 v12 rendering, no v12 pdf
+DECIDE picked none is caught up, not mint fault; no new ask, A-949/A-707/A-1007/A-1179 already open
+03:45:00 step 9 RUN write TLDR 20261219-0344.md + jobcommit TLDR-P0344
