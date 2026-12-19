@@ -1,0 +1,38 @@
+session_id: testb-20261219-1330-worker-c41d
+13:30:26 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md (v15) + ls TestB lane files
+13:30:26 step 1 EXIT 0 v15 read, latest prior 1320
+13:30:40 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+13:30:44 step 2 EXIT 0 FETCH_HEAD 50ba91051e
+13:31:06 step 3 RUN asks.py seen/open/lens --job sz-testb-lane-tldr
+13:31:06 step 3 EXIT 0 seen ok, open 315 oldest A-37 age 941 runs/3981m, lens truth
+13:31:20 step 4 RUN asks.py open > scratch/testb-1330-open.txt; wc -l
+13:31:20 step 4 EXIT 0 315 open
+13:32:01 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1330 --side ravi --claim
+13:32:21 step 5 EXIT 5 CRITIQUE pass1 PDF-SEG-DRAFT-U6S3-noema-REG19, resp-debt 10 oldest 20261218-1603, nothing pickable own roles
+13:32:21 step 6 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-SEG-DRAFT-U6S3-noema-REG19
+13:32:38 step 6 EXIT 0 audit PENDING p0 clean
+13:32:38 step 7 RUN read instance PDF-SEG-DRAFT-U6S3-noema-REG19 + ravi partner + type version
+13:32:48 step 7 EXIT 2 noema REG19 instance file missing locally, ravi partner present v20
+13:32:48 step 8 RUN git ls-tree FETCH_HEAD instance paths + grep fills ravi REG19
+13:33:01 step 8 EXIT 0 fresh head 916e937288 only ravi REG19 in git, noema absent; ravi PENDING v20 p10 held_on empty
+13:33:01 step 9 RUN grep -r REG19 plans/hq plans/job_instances --include=*.json --include=*.md -l | head; sed ravi fills 119-195
+13:33:56 step 9 EXIT 143 grep plans/ too broad killed, targeted read instead
+13:33:56 step 10 RUN sed ravi REG19 fills 119-195; ls context_pack segments; grep mint_queue REG19
+13:34:10 step 10 EXIT 0 ravi REG19 objective/sources/panel P6 beat B061 read, inputs exist; mint_queue grep no hit
+13:34:10 step 11 RUN grep mint_critique audit source + jobs.py critique help
+13:34:18 step 11 EXIT 0 audit reads job_instances/*.md, critique CLI confirmed
+13:34:18 step 12 RUN ls noema REG19 again + sha256 inputs vs pins + context producer lifecycle
+13:34:26 step 12 EXIT 0 noema REG19 synced 13:32, context producer DONE, pins are git shas audit-covered
+13:34:26 step 13 RUN diff ravi vs noema REG19 fills; grep owed reviews IN_REVIEW/SUBMITTED ravi+noema REG44/45/18
+13:34:36 step 13 EXIT 0 pair diff side/paths only; noema REG45 DONE, ravi REG45 IN_REVIEW, REG18 ravi CLAIMED noema CLAIMABLE
+13:34:36 DECIDE critique verdict clean: audit PENDING p0 clean, same input both sides, distinct U6S3 P6/B061 aspect, held_on empty exact, p10, PDF-chain, v20 current
+13:34:36 step 14 RUN python3 plans/core/jobs/jobs.py critique PDF-SEG-DRAFT-U6S3-noema-REG19 --pass 1 --by TestB --side ravi --verdict clean --note ...
+13:34:45 step 14 EXIT 1 pass1 refused already recorded, pass2 owed next (parallel lane beat picker offer)
+13:34:45 step 15 RUN grep critique history noema REG19; lane_wake second pass check owed reviews
+13:34:56 step 15 EXIT 0 Context 1329 recorded pass1 both REG19 copies ENG-critique-13324557/13331316, pass2 owed noema
+13:34:56 step 16 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1330 --side ravi --claim (second pass, any other work)
+13:35:25 step 16 EXIT 4 NONE claimable: REG18 noema side, ravi REG44/REG45 own-side IN_REVIEW await noema cross-review
+13:35:46 step 17 RUN write TLDR plans/hq/lane_wakeup/TestB/20261219-1330.md
+13:35:46 step 17 EXIT 0 TLDR written picked-none shape
+13:35:58 step 18 RUN python3 plans/context/jobcommit.py TLDR-B1330 TestB wakeup 1330 picked none critique duplicate --files TLDR sessionlog asks --author ravi
+13:35:59 step 18 EXIT 0 jobcommit TLDR-B1330 queued (see output)
