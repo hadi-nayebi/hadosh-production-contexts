@@ -1,0 +1,88 @@
+[
+ {
+  "job_id": "TLDR-B1208",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-1208.md",
+   "hq/lane_wakeup/TestB/20261219-1208.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 38,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1208 wakeup picked none exit4 queue 2 CLAIMABLE noema 3 SUBMITTED",
+  "enqueued_at": 1797700323.7403462
+ },
+ {
+  "job_id": "TLDR-1201",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-1201-resp.md",
+   "hq/lane_wakeup/Context/20261219-1201-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 1201",
+  "enqueued_at": 1797700324.6737216
+ },
+ {
+  "job_id": "TLDR-P1210",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-1210.md",
+   "hq/lane_wakeup/Production/20261219-1210.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 1210 picked none xrev owed",
+  "enqueued_at": 1797700338.1328995
+ },
+ {
+  "job_id": "TLDR-1209",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-1208-resp.md",
+   "hq/lane_wakeup/TestB/20261219-1208-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB response 1208 accept",
+  "enqueued_at": 1797700357.4263089
+ },
+ {
+  "job_id": "SWEEP-1212",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/production-20261219-1210__production__1210.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

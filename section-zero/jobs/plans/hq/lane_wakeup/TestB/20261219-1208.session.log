@@ -1,0 +1,14 @@
+session_id: testb-worker-20261219120859-66196
+12:08:59 step 1 RUN read OPS-LANE-WAKEUP v15 + prev 1205 TLDR/resp + git fetch muse/sz-jobs
+12:08:59 step 1 EXIT 0 fresh head ba0617a8a77c, prev 1205 picked none resp present
+12:09:14 step 2 RUN asks.py seen/open/lens --job sz-testb-lane-tldr
+12:09:31 step 2 EXIT 0 lens allocation, asks open captured
+12:09:41 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1208 --side ravi --claim
+12:09:47 step 3 EXIT 4 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt TestB debt=10 oldest 20261218-1603: builder pick NOT blocked (OPS-LANE
+12:10:03 step 4 RUN queue lifecycle census + REG39/40/41 instance states
+12:10:03 step 4 EXIT 0 census captured
+12:11:45 DECIDE picked none is mint/allocation fault not lane-map: picker correctly skipped noema CLAIMABLE pair and own-side SUBMITTED REG40; owed reviews (REG41 own-side, REG39-R cross) listed for Part B agent, worker never stamps
+12:11:45 step 5 RUN write TLDR 20261219-1208.md + shape check
+12:11:45 step 5 EXIT 0 TLDR written
+12:12:00 step 6 RUN jobcommit TLDR-B1208 --files TLDR session-log asks.jsonl --author ravi
+12:12:03 step 6 EXIT 0 queued TLDR-B1208

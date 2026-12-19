@@ -1,0 +1,9 @@
+session_id: prod-worker-20261219-1210-67769
+12:11:03 step 1 RUN python3 plans/hq/asks.py seen/open/lens --job sz-prod-lane-tldr
+12:11:03 step 1 EXIT 0 205 open asks, lens communication
+12:11:03 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1210 --side ravi --run-kind production --claim
+12:12:17 step 2 EXIT 4 NONE claimable, 2 noema-side skips, resp-debt 5, review instead REG39-R
+12:12:17 step 3 RUN grep lifecycle REG40/REG39-R/REG41 + cat 1205-resp
+12:12:17 step 3 EXIT 0 REG40 IN_REVIEW stamped, REG39-R IN_REVIEW xrev owed ravi side, REG41 SUBMITTED Context
+DECIDE picked none is production caught-up, not idle: cross-review REG39-R routed to agent in actions
+12:12:17 step 4 RUN python3 plans/context/jobcommit.py TLDR-P1210 wakeup --files TLDR+log --author ravi
