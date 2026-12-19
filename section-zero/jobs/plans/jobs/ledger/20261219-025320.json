@@ -1,0 +1,60 @@
+[
+ {
+  "job_id": "TLDR-0250",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261219-0250-resp.md",
+   "hq/lane_wakeup/Context/20261219-0250-resp.session.log",
+   "hq/lane_wakeup/Context/20261219-0250.md",
+   "hq/lane_wakeup/Context/20261219-0250.session.log",
+   "hq/lane_wakeup/TestB/20261219-0249-resp.md",
+   "hq/lane_wakeup/TestB/20261219-0249-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 80,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "report/done: Context wakeup 0250 picked none",
+   "report/done: TestB response 0249 accept"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 0250",
+  "enqueued_at": 1797666710.8256726
+ },
+ {
+  "job_id": "TLDR-0250a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-2429.lock",
+   "hq/inbox_ravi/r-2429.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 0250: r-2429 U8 v10 stall A-1167, Context 0247 review",
+  "enqueued_at": 1797666744.983803
+ },
+ {
+  "job_id": "SWEEP-0253",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0247-resp.md",
+   "hq/team_ravi/production-20261219-0250__production__0250.md"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
