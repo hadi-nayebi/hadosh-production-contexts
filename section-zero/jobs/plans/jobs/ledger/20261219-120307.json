@@ -1,0 +1,38 @@
+[
+ {
+  "job_id": "SYNC-MERGE-1202",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/76130.md",
+   "jobs/ctx/76224.md",
+   "jobs/ctx/76318.md",
+   "jobs/ctx/76365.md"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 14,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1203",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261219-1157-resp.md",
+   "hq/lane_wakeup/Production/20261219-1156-resp.md",
+   "hq/team_ravi/production-20261219-1200__production__1200.md",
+   "hq/team_ravi/testb-20261219-1159__testb__1159.md"
+  ],
+  "deletes": [],
+  "lines_added": 63,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
