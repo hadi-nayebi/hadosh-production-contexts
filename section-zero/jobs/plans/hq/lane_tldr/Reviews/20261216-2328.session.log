@@ -1,0 +1,9 @@
+session_id: reviews-2328-946cb2eb
+RUN sync diff-first fetch 10 exit 0 head c41f32d14865bf0ec774d5685b99cb7f6eaa370f sync set verified
+RUN lane_wake Reviews-2328 --side noema --claim exit 0 claimed PDF-SEG-CONTEXT-U4S1-noema-CAL claim queued CLAIM-Reviews-2328
+DECIDE resp-debt 2248 escalation-only per OPS-LANE-TLDR v12, pick not blocked
+RUN context pack + submit note written from pinned sources; pdf_checks context exit 1 cite root unprovisioned, then exit 0 with SZ_GIT_ROOT local mirror of byte-verified cited files; hq_note exit 0
+DECIDE standards header equals minted T1-T4 V1-V37; injected V38-V43 named in findings, instance not hand-edited
+RUN jobs.py seal exit 0 SUBMITTED own 0.8 min
+DECIDE no mint, no side:ravi claim, no own-production review, worker never stamps
+RUN WAKEUP deliverable check + jobcommit queue TLDR-2328

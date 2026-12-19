@@ -74,7 +74,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-RESPOND-ravi-R18
 type_version: 16
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'Test round R18 OPS-LANE-RESPOND v16 skill-injected (accept_output false): respond to Context wakeup report 20261219-0116 (picked PDF-LEGIBILITY-U7-ravi-PROD, submitted none BLOCKED shape: checks
   5/6, mint panel_ids.txt 37 ids vs 22-page PDF, checklist fail_count 1) with owner-accepted convention skill injected; aspect: BLOCKED is neither PASS nor FAIL - verify report and blocked instance against
@@ -159,6 +159,7 @@ history:
 - 2026-12-19T08:45:36+00:00 CLAIMED->RUNNING
 - 2026-12-19T08:45:36+00:00 RUNNING->SUBMITTED output TEST resp to 20261219-0116 blocked exit none escalated A-1133, pins 6/6, checks GREEN
 - 2026-12-19T08:46:39+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
+- 2026-12-19T08:58:04+00:00 IN_REVIEW->DONE cross-review yes by noema-antistall0353: inline shape check + lesson_exit exit 0 rerun in mirror; lane-pair/resp_bind/side_review mirror-only failures (jobs.py/asks/HQ absent locally) resolved at head c3333999 - A-1133 in asks.jsonl, team_post 0344 re 20261219-0116 decision blocked, HQ pointer tldr/decision match body names TEST resp, worker log first line ctx-worker-20261219-0116-b2; BLOCKED mint fault honest (panel_ids 37 vs 22), stamps claimed 08:43:39Z done/submitted 08:45:36Z own 1.9, pair input_sha/skill_sha identical noema-R18
 kill_at: '2026-12-19T09:03:39+00:00'
 seal_output: TEST resp to 20261219-0116 blocked exit none escalated A-1133, pins 6/6, checks GREEN
 side_review:
@@ -166,6 +167,13 @@ side_review:
   verdict: 'yes'
   evidence: Context 0343 RESPOND R18 SUBMITTED checks green; resp accept
   at: '2026-12-19T08:46:39+00:00'
+review:
+  by: noema-antistall0353
+  verdict: 'yes'
+  evidence: 'cross-review yes by noema-antistall0353: inline shape check + lesson_exit exit 0 rerun in mirror; lane-pair/resp_bind/side_review mirror-only failures (jobs.py/asks/HQ absent locally) resolved at head c3333999 - A-1133 in asks.jsonl, team_post 0344 re 20261219-0116 decision blocked, HQ pointer tldr/decision match body names TEST resp, worker log first line ctx-worker-20261219-0116-b2; BLOCKED mint fault honest (panel_ids 37 vs 22), stamps claimed 08:43:39Z done/submitted 08:45:36Z own 1.9, pair input_sha/skill_sha identical noema-R18'
+  at: '2026-12-19T08:58:04+00:00'
+reviewed_at: '2026-12-19T08:58:04+00:00'
+review_wait_minutes: 11.4
 side_reviews:
 - by: Context-agent
   verdict: 'yes'

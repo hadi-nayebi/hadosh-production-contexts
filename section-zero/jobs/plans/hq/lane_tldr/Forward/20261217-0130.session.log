@@ -1,0 +1,13 @@
+session_id: fwd0130-e10c827224d5462bae14f91b51fe6804
+RUN read custom skill multi_agent_video_studio exit 0; copied forward-20261217-0121 repo base into forward-20261217-0130, broke hardlinks on plans text files exit 0
+RUN python3 forward-20261217-0130/sync.py exit 0: head 742f001d7a629db741c1ff8b9b3adec44ad37ff4, fetch 29 under fetch_gate <50 exit 0, deferred 0, unclosed_remote ancient xreview x3 only (0121 resp landed)
+RUN sync-set verify exit 0: sync_missing [], TRANSCRIPT_LOCKED.md x12, OPS-LANE-TLDR v12 / OPS-LANE-RESPOND v14 / lanes.noema.yaml Forward builder max_claimed 1 at head
+RUN SZ_HEAD_SHA=742f001d7a629db741c1ff8b9b3adec44ad37ff4 python3 plans/core/jobs/lane_wake.py --lane Forward --worker Forward-0130 --side noema --claim exit 0: claimed PDF-SEG-DRAFT-U7S1-noema-REG1 claimed_at 2026-12-17T06:33:52+00:00 kill_at 2026-12-17T06:53:52+00:00; REVIEW-DEADLINE apply failed (review_deadline.apply_due missing); claim-commit queued CLAIM-Forward-0130
+RUN manual claim push via gh_batch gate errs [] then REFUSED pace guard 200 writes/rolling hour cap exit 3; DECIDE proceed, claim flip rides seal commit, named in TLDR for agent verification, no retry-loop
+RUN read injection file scratch/claims/Forward-0130-PDF-SEG-DRAFT-U7S1-noema-REG1.md exit 0 (A-175 file path, not stdout); source sha verify exit 0: context_pack, segments, transcript, STANDARDS.draft.json all hash to pinned shas
+RUN history files read exit 0: Forward 0121 pair, U13S5-REG4, U8S3-REG2, TestB 1322/1330/1330-resp, _later/PDF-SEG-DRAFT.md
+DECIDE draft P1 B066 local map floor area/age, P2 B067 cabin+cottage glow rest dims, axis_labels [floor area, age] both panels, purpose verbatim in brief, balloons verbatim 2/panel, briefs+prompts with exact no-text/no-axis lines
+RUN jobs.py check PDF-SEG-DRAFT-U7S1-noema-REG1 --changed <7 target files> exit 0 CHECK PASS (5 deliverables); OPS-LANE-TLDR v12 shape + instance checks exit 0
+RUN jobs.py seal PDF-SEG-DRAFT-U7S1-noema-REG1 --output draft.json exit 0: SUBMITTED done_at 2026-12-17T06:38:43+00:00 Own-Minutes 4.8, ENG-COMMIT QUEUED ENG-seal-06384357
+DECIDE write STANDARD TLDR + this log, land instance+draft+briefs+prompts+submit note+TLDR+log in one gh_batch commit force=False, read back byte-identical; if pace guard refuses, queued TLDR-0130 naming stands and agent verifies landing
+SKIP team/HQ/inbox/dashboard post, voice note, resp writing, minting — worker layer only, agent actions listed

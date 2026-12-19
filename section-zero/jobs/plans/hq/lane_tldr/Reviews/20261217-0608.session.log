@@ -1,0 +1,13 @@
+session_id: reviews-0608-07fc215b
+RUN sync diff-first fetch 49 exit 0 head 07fc215bb37b9e0a288fd1d6fbbdf80775b8c8ee
+RUN read OPS-LANE-TLDR v12 OPS-LANE-WAKEUP v15 OPS-LANE-RESPOND v15 lanes.noema.yaml prev 0548 WAKEUP+resp exit 0
+RUN lane_wake --lane Reviews --worker Reviews-0608 --side noema --claim exit 0 CLAIMED PDF-LEGIBILITY-U2-noema-CAL8
+RUN read injected instructions + history files (U3-CAL8, U8-R10, TestB logs, _later) exit 0
+RUN verify source blob shas exit 0; fetch anchor-record blob 000a7b09 exit 0
+RUN pdfinfo 16 pages pdffonts empty sha256 b07e4a91 exit 0
+RUN pdftoppm 400px 16 renders exit 0; contact sheet + balloon zooms read; cap row-run measure 5px@400
+DECIDE balloon p2-p6 pass V43 13.5>=9; 11 null pages fail by construction, expected PASS falsified type fault, no invented numbers
+SKIP OPS-LANE-WAKEUP-noema-R4 named Forward; OPS-LANE-RESPOND-noema-R5 own-side cross-review
+RUN write checklist.json + submit.md fail_count 11 verdict fail exit 0
+RUN jobs.py run-checks PDF-LEGIBILITY-U2-noema-CAL8 --live exit 0 CHECKS GREEN 6/6
+RUN jobs.py seal exit 0 ENG-seal-11401803 queued 19 files own 12.5
