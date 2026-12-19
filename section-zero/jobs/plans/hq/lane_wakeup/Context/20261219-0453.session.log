@@ -1,0 +1,36 @@
+session_id: ctx-worker-20261219-0453-009c625b
+04:53:35 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo) && git log -1 --oneline FETCH_HEAD
+04:53:37 step 1 EXIT 0 fresh head fetched
+04:53:37 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+04:53:37 step 2 EXIT 0 seen
+04:53:37 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+04:53:38 step 3 EXIT 0 open asks listed
+04:53:38 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+04:53:38 step 4 EXIT 0 lens
+04:53:40 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0453 --side ravi --claim
+04:53:47 step 5 EXIT 4 lane_wake claim
+04:53:51 step 6 RUN lifecycle census grep plans/job_instances/*.md
+04:53:52 step 6 EXIT 0 census
+04:53:55 step 7 RUN inspect CLAIMED/PENDING/CLAIMABLE front matter
+04:53:55 step 7 EXIT 0 inspected
+04:54:00 step 8 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-SEG-CONTEXT-U11S2-ravi-REG19 PDF-SEG-DRAFT-U11S1-ravi-REG11
+04:54:00 step 8 EXIT 0 audit
+04:54:03 step 9 RUN mint_critique audit REG19 then REG11 separately
+04:54:03 step 9 EXIT 0 audits
+04:54:22 DECIDE REG19 lifecycle flipped PENDING->CLAIMABLE in local sync during wake; re-claim instead of picked-none
+04:54:22 step 10 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0453 --side ravi --claim
+04:54:52 step 10 EXIT 0 lane_wake re-claim
+04:55:01 step 11 RUN read instance deliverables + segments S2 + history files
+04:55:01 step 11 EXIT 0 read
+04:55:38 step 12 RUN write context_pack.md + submit.md for REG19
+04:55:38 step 12 EXIT 0 pack+submit written
+04:55:43 step 13 RUN deliverable checks pdf_checks context + container_checks note
+04:55:50 step 13 EXIT 0 checks
+04:56:01 step 14 RUN jobs.py seal REG19 --by Context-0453
+04:56:02 step 14 EXIT 0 seal
+04:56:29 step 15 RUN write TLDR 0453
+04:56:29 step 15 EXIT 0 TLDR written
+04:56:33 step 16 RUN jobcommit TLDR-0453 --files TLDR session.log asks.jsonl
+04:56:33 step 16 EXIT 0 jobcommit queued
+04:56:39 step 17 RUN jobcommit TLDR-0453 with instance+deliverables (refusal fix)
+04:56:39 step 17 EXIT 0 jobcommit

@@ -1,0 +1,60 @@
+[
+ {
+  "job_id": "ENG-seal-04560115",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U11S2-ravi-REG19.files/submit.md",
+   "job_instances/PDF-SEG-CONTEXT-U11S2-ravi-REG19.md",
+   "job_instances/PDF-SEG-CONTEXT-U11S2-ravi-REG19/context_pack.md"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-SEG-CONTEXT-U11S2-ravi-REG19, context_pack, submit",
+  "enqueued_at": 1797674162.304054
+ },
+ {
+  "job_id": "ENG-seal-04562162",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U8-ravi-R40.files/submit.md",
+   "job_instances/PDF-FRESH-CHECK-U8-ravi-R40.md",
+   "job_instances/PDF-FRESH-CHECK-U8-ravi-R40/fresh_check_4f73984b859658050d33b2c160e97fd18ceaeabf9744d8ee92b590d113d3e8e9.md",
+   "job_instances/PDF-FRESH-CHECK-U8-ravi-R40/fresh_status_4f73984b859658050d33b2c160e97fd18ceaeabf9744d8ee92b590d113d3e8e9.json"
+  ],
+  "deletes": [],
+  "lines_added": 120,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-FRESH-CHECK-U8-ravi-R40, fresh_check_4f73984b859658050d33b2c160e97fd18ceaeabf9744d8ee92b590d113d3e8e9, fresh_status_4f73984b859658050d33b2c160e97fd18ceaeabf9744d8ee92b590d113d3e8e9.j, submit",
+  "enqueued_at": 1797674182.4402554
+ },
+ {
+  "job_id": "TLDR-0453",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-0453.md",
+   "hq/lane_wakeup/Context/20261219-0453.session.log",
+   "job_instances/PDF-SEG-CONTEXT-U11S2-ravi-REG19.files/submit.md",
+   "job_instances/PDF-SEG-CONTEXT-U11S2-ravi-REG19.md",
+   "job_instances/PDF-SEG-CONTEXT-U11S2-ravi-REG19/context_pack.md"
+  ],
+  "deletes": [],
+  "lines_added": 55,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0453 wakeup REG19 submitted",
+  "enqueued_at": 1797674199.9807723
+ }
+]
