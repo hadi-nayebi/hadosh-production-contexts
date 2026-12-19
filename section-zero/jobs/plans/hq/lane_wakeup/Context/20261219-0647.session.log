@@ -1,0 +1,13 @@
+session_id: ctx-worker-20261219-0647-428b
+06:47:28 step 1 RUN read OPS-LANE-WAKEUP v15 + plans AGENTS + prev 0644 TLDR/resp
+06:47:28 step 1 EXIT 0 prev picked none exit3, resp paired
+06:47:31 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs in repo; asks seen/open/lens
+06:47:39 step 2 EXIT 0 fetch bf2573475d; asks seen; lens production; open head truncated brokenpipe noted
+06:47:39 step 3 RUN asks open to scratch count; lane_wake claim Context-0647
+06:47:47 step 3 EXIT 4 NONE claimable SKIPPED 3 noema; kill-scan REG26-noema past kill_at; asks 155 REPEATED
+06:47:47 step 4 RUN census lifecycles plans/job_instances
+06:48:03 step 4 EXIT 0 census DONE819 CLAIMABLE2(noema) CLAIMED2 SUBMITTED1(noema draft) IN_REVIEW0 PENDING0
+06:48:03 DECIDE picked none exit4 truthful; cite existing A-1271 mint ask no duplicate; SUBMITTED noema awaits own side_review so no xrev owed
+06:48:03 step 5 RUN critique TLDR twice shape/stamps/actions/asks
+06:48:03 step 5 EXIT 0 bound lines once, none/none stamps, actions non-empty, A-1271 cited not duplicated
+06:48:03 step 6 RUN python3 plans/context/jobcommit.py TLDR-0647 wakeup-0647 --files plans/hq/lane_wakeup/Context/20261219-0647.md plans/hq/lane_wakeup/Context/20261219-0647.session.log --author ravi
