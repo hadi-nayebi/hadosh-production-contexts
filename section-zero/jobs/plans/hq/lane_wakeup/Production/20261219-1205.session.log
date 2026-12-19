@@ -1,0 +1,38 @@
+session_id: prod1205-28ac1e8630ba
+12:05:37 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+12:05:39 step 1 EXIT 0 
+12:05:39 step 2 RUN cat plans/hq/lane_wakeup/Production/20261219-1203.md
+12:05:39 step 2 EXIT 0 [WAKEUP · Production · MINIMAL] 1203 picked: none — lane_wake exit 3 NONE claimable (production pool empty DONE267 HELD37, 0 open/claimable production); caught up → graduation is the bottleneck,
+12:05:39 step 3 RUN cat plans/hq/lane_wakeup/Production/20261219-1203-resp.md
+12:05:39 step 3 EXIT 0 [LANE RESPONSE] Production 1203 re: 20261219-1203 picked: none — lane_wake exit 3 NONE claimable (production pool empty DONE267 HELD37, 0 open/claimable production); caught up → graduation is the 
+12:05:47 step 4 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+12:05:47 step 4 EXIT 0 seen 
+12:05:47 step 5 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+12:05:47 step 5 EXIT 0 🔴 REPEATED A-123 WORKER · apply Hadi 23:28 PDF focus to testing slots: ASSET-ADOPT waits, only PDF-chain types in testing; regenerate PIPELINE so slots show it · evidence: Production 2329 lane_wake exit 4 NONE claimable (3 Noema-side test skips); PIPELINE.md generated 2026-12-17T03:59:26Z preda
+12:05:47 step 6 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+12:05:48 step 6 EXIT 0 growth 
+12:06:04 step 7 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr | wc -l; tail asks
+12:06:04 step 7 EXIT 0 open count above
+12:06:04 step 8 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1205 --side ravi --run-kind production --claim
+12:06:12 step 8 EXIT 0 [lane Production] killed now: none · unlocked: 4 ['PDF-SEG-CONTEXT-U6S4-noema-REG40', 'PDF-SEG-CONTEXT-U6S4-ravi-REG40', 'PDF-SEG-CONTEXT-U7S2-noema-REG41', 'PDF-SEG-CONTEXT-U7S2-ravi-REG41'] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Production debt=5 oldest 
+12:06:32 step 9 RUN read history+instance+sources
+12:06:32 step 9 EXIT 0 history read
+12:06:43 step 10 RUN cat segments transcript REG39pack; verify source shas
+12:06:43 step 10 EXIT 0 sources read
+12:07:23 step 11 RUN verify cite sha c7b5c10 blobs vs pins; jobs.py seal help
+12:07:23 step 11 EXIT 0 cite check above
+12:07:49 step 12 RUN write context_pack.md + submit.md
+12:07:49 step 12 EXIT 0 pack+submit written
+12:08:02 step 13 RUN pdf_checks context REG40 + purpose count
+12:08:04 step 13 EXIT 0 pdf_checks
+12:08:04 step 14 RUN container_checks note REG40
+12:08:04 step 14 EXIT 0 note check
+12:08:10 step 15 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-CONTEXT-U6S4-ravi-REG40 --by Production-1205 --output <pack>
+12:08:11 step 15 EXIT 0 seal
+12:08:23 step 16 RUN census open instances + production
+12:08:24 step 16 EXIT 0 census
+12:09:11 DECIDE took picker claim REG40 test regression despite production filter, known A-135, body take-what-it-gives; pack purpose-first exact balloons whole standards
+12:09:11 step 17 RUN write TLDR 20261219-1205.md
+12:09:11 step 17 EXIT 0 TLDR written
+12:09:32 step 18 RUN python3 plans/context/jobcommit.py TLDR-P1205 Production-1205-REG40 --files instance pack submit TLDR log asks --author ravi
+12:09:33 step 18 EXIT 0 jobcommit queued/landed above
