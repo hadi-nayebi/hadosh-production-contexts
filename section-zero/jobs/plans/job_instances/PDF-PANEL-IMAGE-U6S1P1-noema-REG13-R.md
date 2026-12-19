@@ -127,7 +127,7 @@ drafted_by: 'Ravi v13 baked-lettering gate (deviation C416: pdf_panel_checks let
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U6S1P1-noema-REG13-R
 type_version: 13
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 seal_output: plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-REG13-R/P1.png
 seal_review: pending
 held_on: ''
@@ -263,6 +263,7 @@ history:
   viewed plate composition kept (houseboat+cutter hulls nearly touching, three unlabelled axes one origin, dark void, no lettering) BUT pdf_panel_checks single FAIL seam 0.494 > max 0.45 (inset 0.204 ok)
   - grid floor not in brief; maker submit admits checkers not executed. Redo: regenerate without grid floor, seam<=0.45, run all deliverable checks before submit.'
 - '2026-12-19T02:16:49+00:00 REJECTED->CLAIMABLE attempt 2: attempt 2 change (n-3033 diagnosis, maker-process fault not type/input; REG13-ravi same input DONE seam 0.244): generation prompt MUST explicitly strike grid floor / gridlines / floor grid (brief is dark void + three plain unlabelled axes only); maker MUST run every deliverable check verbatim before sealing and paste each exit code in submit.md (seam<=0.45 is the failing gate, last plate 0.494); not_by Execute-2052 (maker of rejected plate) in addition to Forward-1751/Forward-2012; identical pinned inputs, no other change'
+- 2026-12-19T02:21:01+00:00 CLAIMABLE->CLAIMED by Execute-2119
 attempt_history:
 - id: PDF-PANEL-IMAGE-U6S1P1-noema-REG13-R
   by: Forward-2012
@@ -274,9 +275,9 @@ changes:
 - 'generation_failed was transient media failure, no plate produced; change: fresh generation by a different worker (not Forward-2012), prompt negative line kept verbatim (no text/labels/inset collage,
   dark-void COMPUTER SPACE, three plain unlabelled axes), identical pinned inputs; if generation fails again seal BLOCKED with exact error, do not hand-draw substitute'
 - 'attempt 2 change (n-3033 diagnosis, maker-process fault not type/input; REG13-ravi same input DONE seam 0.244): generation prompt MUST explicitly strike grid floor / gridlines / floor grid (brief is dark void + three plain unlabelled axes only); maker MUST run every deliverable check verbatim before sealing and paste each exit code in submit.md (seam<=0.45 is the failing gate, last plate 0.494); not_by Execute-2052 (maker of rejected plate) in addition to Forward-1751/Forward-2012; identical pinned inputs, no other change'
-claimed_by: ''
-claimed_at: ''
-kill_at: ''
+claimed_by: Execute-2119
+claimed_at: '2026-12-19T02:21:01+00:00'
+kill_at: '2026-12-19T02:41:01+00:00'
 held_since: ''
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 skill_sha: 47434c0c59c689508494bd523cf3cb65ea9ca699fda64c1c6dd537f29755b777
