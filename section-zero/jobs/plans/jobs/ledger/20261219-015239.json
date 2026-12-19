@@ -1,0 +1,36 @@
+[
+ {
+  "job_id": "TLDR-0144",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261219-0138-resp.session.log",
+   "hq/lane_wakeup/Context/20261219-0144-resp.session.log",
+   "jobs/ctx/TLDR-0144.md"
+  ],
+  "deletes": [],
+  "lines_added": 34,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context resp 0144 accept pass picked none, close resp-debt 0138",
+  "enqueued_at": 1797663009.2304044
+ },
+ {
+  "job_id": "TLDR-0141",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0140 accept",
+  "enqueued_at": 1797663065.0415347
+ }
+]
