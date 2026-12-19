@@ -1,0 +1,9 @@
+session_id: Reviews-2038
+RUN sync.py diff-first exit 0 head acb5990c3235c0262d3285e5dea7890115226af7 core_remaining 4975 todo 7 exact sync-set present syncset 7464/18504 partial named
+RUN lane_wake.py --lane Reviews --worker Reviews-2038 --side noema --top 5 exit 5 (critique REG13-noema-R pass1, resp-debt 15, REG13-ravi-R past kill owner-side)
+RUN mint_critique audit REG13-noema-R p2 clean exit 0; read objective/sources/depends_on/held_on/history/critique
+DECIDE defect: redo_created_at=min attempt_history.at=reactivate 01:28:22Z so own_passes=[] critique_ok=False needed=1 despite pass1+pass2 on file; GATE4 would refuse builder claim on CLAIMABLE job; not_by omits Forward-2012
+RUN jobs.py critique REG13-noema-R --pass 1 --by Reviews --side noema --verdict flagged: recorded locally, eng-commit exit 34 local-only batcher rule; diff vs fresh = critique block only; own=[(1,Reviews)] needed=2
+RUN lane_wake --top 5 again exit 5: APPLY-U6-ravi-R6 pass6; audit p5 exit 0 dead deps unchanged; 2028 prepared diff vs fresh = pass6 block only
+SKIP re-recording APPLY pass6 / remote push per batcher rule + n-3028 no-ceremony; prepared locally for main
+DECIDE flagged pass1 stands; pass2 owed different noema lane; root fix redo_created_at + not_by owed main/Ravi

@@ -171,6 +171,16 @@ def self_pass_reason(earlier, p, now=None):
 def redo_created_at(fm):
     if not str(fm.get("redo_of") or "").strip():
         return None
+    # Reviews-2038 plant (REG13-R shape): redo_of stamped at mint, then a
+    # BLOCKED->CLAIMABLE reactivate appends attempt_history AFTER the fresh
+    # critique passes; taking min(attempt_history) as creation moved t0 past
+    # pass1/pass2, own_passes=[] and the picker re-owed pass 1 on a CLAIMABLE
+    # job. A "minted" history stamp is this instance's own creation and wins
+    # over any later attempt entry; inherited stamps predate it and drop.
+    for h in fm.get("history") or []:
+        m = re.match(r"-?\s*'?(\S+?)'?\s+PLANNED->PENDING minted\b", str(h))
+        if m and _at(m.group(1)):
+            return _at(m.group(1))
     ts = []
     for h in fm.get("history") or []:
         m = re.match(r"-?\s*'?(\S+?)'?\s+.*\bredo of\b", str(h))  # history lines may carry the YAML "- " item prefix
@@ -2259,6 +2269,16 @@ def selftest():
         critique_ok(_mint987) and critique_needed(_mint987) == 0)
     chk("Reviews-1748 mint-stamped redo_of inherited-only owes pass 1",
         critique_needed(dict(_mint987, critique=_mint987["critique"][:1])) == 1)
+    # Reviews-2038 plant: reactivate attempt_history after fresh passes must
+    # not move creation past them (REG13-R BLOCKED->CLAIMABLE 01:28Z shape).
+    _react987 = dict(_mint987, attempt_history=[
+        {"id": "X-noema-REG13-R", "by": "Forward-2012",
+         "at": "2026-12-18T23:30:00+00:00", "verdict": "killed/reactivated",
+         "cause": "generation_failed transient; fresh generation by different worker"}])
+    chk("Reviews-2038 reactivate attempt_history keeps fresh critique ok",
+        critique_ok(_react987) and critique_needed(_react987) == 0)
+    chk("Reviews-2038 reactivate inherited-only still owes pass 1",
+        critique_needed(dict(_react987, critique=_mint987["critique"][:1])) == 1)
     # audit plants
     tv = {"PDF-ASSEMBLE": 13, "PDF-RAISE10": 9}
     a = audit("A-ravi-R1", {"type_id": "PDF-ASSEMBLE", "lifecycle": "CLAIMABLE", "run_kind": "test", "caption_font": "DejaVuSans",

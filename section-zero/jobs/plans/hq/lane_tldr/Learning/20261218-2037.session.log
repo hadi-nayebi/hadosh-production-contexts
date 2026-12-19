@@ -1,0 +1,7 @@
+session_id: learning-2037-worker-acb5990c
+RUN sync.py exit 0 head acb5990c3235 quota 4983/5000 compare ahead3 changed36 contracts TLDR v12 RESPOND v16 lanes v1
+RUN audit.py exit 0 tree53078 truncatedFalse condenser_full0 unclosed23 today23 resps_window2 ravi-only learning0 census_gate4/4 debt110
+DECIDE picked none: no condenser instance in full-tree census; bounded audit instead; never mint/side:ravi
+DECIDE condense census-integrity: capped 1000 listing vs 1143 instances + stale PIPELINE = false-empty risk; full tree closes condenser absence
+DECIDE queue TLDR-2037 for main batcher; lane pushes only claim/seal/review/resp direct
+SKIP lane_wake --claim: no local tree/picker inputs synced, condenser census empty full-tree at head

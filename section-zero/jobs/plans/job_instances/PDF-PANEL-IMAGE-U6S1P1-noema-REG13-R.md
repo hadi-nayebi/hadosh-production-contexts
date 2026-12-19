@@ -225,6 +225,7 @@ hadi_exception: 'Hadi 2026-12-17 12:48/13:19 EST: 100 shared PDF-chain test jobs
   every blocked object'
 not_by:
 - Forward-1751
+- Forward-2012
 same_input_reason: redo of rejected REG13, same P1 input
 input_sha: 866482d5d30d81d131cb07b0e307b1a62c323adb
 critique:
@@ -251,6 +252,7 @@ history:
 - '2026-12-19T01:28:22+00:00 BLOCKED->CLAIMABLE attempt 1: generation_failed was transient media failure, no plate produced; change: fresh generation by a different worker (not Forward-2012), prompt negative
   line kept verbatim (no text/labels/inset collage, dark-void COMPUTER SPACE, three plain unlabelled axes), identical pinned inputs; if generation fails again seal BLOCKED with exact error, do not hand-draw
   substitute'
+- '2026-12-19T01:47:43+00:00 CLAIMABLE->CLAIMABLE not_by += Forward-2012 (failed generation worker named in reactivate change; Reviews-2038 flagged missing exclusion, n-3030)'
 attempt_history:
 - id: PDF-PANEL-IMAGE-U6S1P1-noema-REG13-R
   by: Forward-2012

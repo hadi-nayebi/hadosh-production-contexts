@@ -1,0 +1,12 @@
+session_id: fwd2036-20261218-reg13r-critique1-applyu6r6
+RUN sync quota 4986 head acb5990c3235c0262d3285e5dea7890115226af7 entries 53078 instances 1150 fetch 2+117 bad 0 exit 0; sync set present, OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 Forward builder max_claimed 1
+RUN census: 1 CLAIMABLE noema REG13-R, 1 CLAIMED ravi REG13-R past kill_at, IN_REVIEW REG14
+RUN lane_wake Forward-2036 --claim exit 5 critique pass1 REG13-R (resp-debt 3 oldest 2000 escalation-only)
+DECIDE picker refusal diagnosed: reactivation attempt_history 01:28Z resets own_passes, critique gate re-owes pass1 despite CLAIMABLE census
+RUN mint_critique audit REG13-R exit 0 p2 clean
+RUN jobs.py critique REG13-R pass1 Forward noema clean record written, eng-commit exit 2 missing jobcommit.py partial sync, queued TLDR-2036
+RUN lane_wake second pick exit 5 critique pass6 APPLY-U6-ravi-R6
+SKIP ravi REG13-R kill: owner side kills r-1294
+RUN mint_critique audit APPLY-U6-ravi-R6 exit 0 HELD C2 dead deps C32 C38 C43 (C1 partial-sync artifact, sources in remote tree)
+DECIDE flagged: R1 CANCELLED R5 INVALIDATED R10 re-pin INVALIDATED tree-verified, unchanged
+RUN jobs.py critique APPLY-U6-ravi-R6 pass6 flagged record written, eng-commit exit 2 same cause, queued; duplicate of queued TLDR-2030 pass6 named for main dedupe
