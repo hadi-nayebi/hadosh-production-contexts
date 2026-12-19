@@ -1,0 +1,35 @@
+[
+ {
+  "job_id": "LIAISON-1113",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 13,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "liaison 11:13 n-3157..3161 brief ask A-1395",
+  "enqueued_at": 1797697029.6061697
+ },
+ {
+  "job_id": "SWEEP-1135",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261219-1133__testb__1133.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 13,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
