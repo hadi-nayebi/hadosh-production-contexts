@@ -1,0 +1,14 @@
+session_id: testb-20261219-0749-worker
+07:50:01 step 1 RUN git fetch + asks seen/open/lens
+07:50:10 step 1 EXIT 0 fresh head 0eb9dfa100, asks seen, 261 open lines, lens production
+07:50:10 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0749 --side ravi --claim
+07:50:23 step 2 EXIT 0 REVIEW PDF-SEG-IMAGE-U13S7-noema-REG13 cross-review fallback, resp-debt 7
+07:50:23 step 3 RUN read instance+partner+type, scan lifecycles
+07:50:41 step 3 EXIT 0 IN_REVIEW noema REG13, partner ravi DONE, scan CLAIMABLE1 IN_REVIEW1, bold/overlay differ
+07:50:41 step 4 RUN read PDF-SEG-IMAGE type body + rerun deliverable checks
+07:51:21 step 4 EXIT 0 checks 4/4, plates viewed P15 ribbon/tiles P16 sphere, overlay placement unrecorded vs partner
+07:51:21 step 5 RUN asks.py add MINT C149 + LANE C315
+07:51:46 step 5 EXIT 0 A-1295 MINT, A-1296 LANE
+DECIDE cross-review evidence supports yes; overlay placement gap is finding F3 not wrong panel, agent stamps
+07:51:46 step 6 RUN write TLDR + jobcommit TLDR-B0749
+07:52:03 step 6 EXIT 0 TLDR written, jobcommit queued next

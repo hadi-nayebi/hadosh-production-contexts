@@ -1,0 +1,26 @@
+session_id: 2c0e25c2-7a1b-4d8b-ab4c-ec30afffe6af
+07:50:38 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md; cat plans/hq/lane_wakeup/Context/20261219-0747.md; cat plans/hq/lane_wakeup/Context/20261219-0747-resp.md
+07:50:42 step 1 EXIT 0 OPS-LANE-WAKEUP v15 read; 0747 pair picked-none exit4
+07:50:42 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 --format='%h %ci %s' FETCH_HEAD
+07:50:51 step 2 EXIT 0 FETCH_HEAD 0eb9dfa100 batch 07:49:49
+07:50:51 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+07:50:59 step 3 EXIT 0 seen ok; open head shown (BrokenPipe from head, lens=communication)
+07:50:59 step 4 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr > ~/workspace/scratch/ctx0750-asks.txt; wc -l; grep -E 'A-1279|A-1288' 
+07:51:04 step 4 EXIT 0 open 162 all REPEATED oldest A-53; A-1279/A-1288 still open
+07:51:04 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0750 --side ravi --claim
+07:51:18 step 5 EXIT 0 REVIEW cross-review fallback PDF-SEG-IMAGE-U13S7-noema-REG13, do not stamp
+07:51:18 DECIDE worker reviews deliverables vs type+partner, responder stamps
+07:51:18 step 6 RUN sed instance front matter + pages.json + submit + partner
+07:51:27 step 6 EXIT 0 noema IN_REVIEW side yes, ravi DONE 12:47Z; bold placement differs sides
+07:51:27 step 7 RUN grep deliverables/source/objective instance; find draft S7 balloons
+07:51:39 step 7 EXIT 0 source draft 1d3e3a21, checks in instance deliverables
+07:51:39 step 8 RUN python3 plans/core/jobs/jobs.py run-checks PDF-SEG-IMAGE-U13S7-noema-REG13
+07:51:52 step 8 EXIT 0 checks 4/4 GREEN panels_placed page_count lettering hq_note
+07:51:52 step 9 RUN python compare draft balloons vs both pages.json stripped bold; census lifecycles
+07:52:00 step 9 EXIT 0 balloons verbatim stripped both sides; census CLAIMABLE REG15-R(noema) PENDING REG17 pair IN_REVIEW noema REG13
+07:52:00 step 10 RUN grep overlay/bold in PDF-SEG-IMAGE type
+07:52:22 step 10 EXIT 0 overlay sha in submit satisfies type; bold keyword is maker variation
+07:52:22 step 11 RUN write plans/hq/lane_wakeup/Context/20261219-0750.md
+07:52:22 step 11 EXIT 0 TLDR written
+07:52:28 step 12 RUN python3 plans/context/jobcommit.py TLDR-0750 Context-0750-cross-review-noema-REG13 --files plans/hq/lane_wakeup/Context/20261219-0750.md plans/hq/lane_wakeup/Context/20261219-0750.session.log --author ravi
+07:52:36 step 12 EXIT 0 queued TLDR-0750

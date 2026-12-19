@@ -1,0 +1,13 @@
+session_id: prod-worker-20261219-0750-4609a530
+07:50:46 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo) ; read OPS-LANE-WAKEUP v15 ; asks seen/open/lens
+07:50:46 step 1 EXIT 0 fetch 0eb9dfa100; asks open truncated in tool, lens communication
+07:50:46 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0750 --side ravi --run-kind production --claim
+07:51:04 step 2 EXIT 4 NONE claimable, SKIPPED noema REG15-R side mismatch, Review instead PDF-SEG-IMAGE-U13S7-noema-REG13, resp-debt 5
+07:51:04 step 3 RUN grep instance frontmatter REG13 pair + census production/test
+07:51:30 step 3 EXIT 0 census prod CLAIMABLE/SUBMITTED/IN_REVIEW 0 HELD37; open test CLAIMABLE1 noema IN_REVIEW1 noema REG13; ravi REG13 DONE
+07:51:30 step 4 RUN communication lens: ls inbox dirs + latest resp + PIPELINE head
+07:51:53 step 4 EXIT 0 communication: resp 0747 paired, inbox r-2475/n-3124 latest, resp-debt 5 oldest 20261218-0110 persists
+07:51:53 DECIDE picked none exit4 is caught-up not mint fault; xrev REG13 owed by ravi goes to PART B actions, worker does not stamp
+07:51:53 step 5 RUN write TLDR 20261219-0750.md
+07:51:53 step 5 EXIT 0 TLDR written
+07:52:00 step 6 RUN python3 plans/context/jobcommit.py TLDR-P0750 Production-0750-picked-none-xrev-REG13 --files plans/hq/lane_wakeup/Production/20261219-0750.md plans/hq/lane_wakeup/Production/20261219-0750.session.log plans/hq/asks.jsonl --author ravi
