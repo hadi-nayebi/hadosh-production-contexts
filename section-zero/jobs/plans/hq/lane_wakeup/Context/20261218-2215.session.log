@@ -1,0 +1,28 @@
+session_id: ctx2215-1797650170-worker
+22:16:26 step 1 RUN git -C ~/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+22:16:34 step 1 EXIT 0 
+22:16:34 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+22:16:35 step 2 EXIT 0 seen
+22:16:35 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+22:16:36 step 3 EXIT 0 🔴 REPEATED A-53 LANE · Review fallback cannot rerun diff_scope deliverable check: needs seal-time BEFORE_DIR/AFTER_DIR not present at review · evidence: Context 1923 ASSET-ADOPT-U6T-ravi-R5 checks 0,2 exit 0, check1 diff_scope unrerunnable · flaw: truth · concept: C278 Cross-lead review [PARTIAL] · age 646 runs / 3042m 🔴 REPEATED A-89 LANE · Picker review-instead fallback lists own-side SUBMITTED runs ravi side cannot cross-review · evidence: Context 2130 and 2133 lane_wake exit 4 review-instead
+22:16:36 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+22:16:36 step 4 EXIT 0 truth
+22:16:36 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2215 --side ravi --claim
+22:17:10 step 5 EXIT 3 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Context debt=6 oldest 20261216-0944: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the missing resps NONE claimable.
+22:17:10 step 6 RUN grep -h '^lifecycle:' plans/job_instances/*.md | sort | uniq -c
+22:17:11 step 6 EXIT 0 27 lifecycle: CANCELLED     791 lifecycle: DONE      40 lifecycle: HELD     242 lifecycle: INVALIDATED      21 lifecycle: KILLED      34 lifecycle: REJECTED
+22:17:35 DECIDE picked none exit3; census 0 CLAIMABLE/SUBMITTED/IN_REVIEW/PENDING so no review/xrev/pass2 owed; mint fault repeats A-1069, resp-debt A-852; no duplicate asks
+22:17:50 step 7 RUN python3 yaml-parse OPS-LANE-WAKEUP deliverable1 check on 20261218-2215.md
+22:17:51 step 7 EXIT 0 deliverable1 exit0
+22:18:00 step 8 RUN python3 plans/context/jobcommit.py TLDR-2215 'Context 2215 wakeup picked none' --files plans/hq/lane_wakeup/Context/20261218-2215.md plans/hq/lane_wakeup/Context/20261218-2215.session.log --author ravi
+22:18:11 step 8 EXIT 20 jobcommit TLDR-2215
+22:18:22 DECIDE jobcommit TLDR-2215 refused exit20 id collision A-810; suffix TLDR-2215a, update TLDR commit/stream/action lines, RUN 8 to 9
+22:18:33 step 9 RUN python3 yaml-parse OPS-LANE-WAKEUP deliverable1 check on 20261218-2215.md after suffix
+22:18:34 step 9 EXIT 0 deliverable1 exit0
+22:18:34 step 10 RUN python3 plans/context/jobcommit.py TLDR-2215a 'Context 2215 wakeup picked none' --files plans/hq/lane_wakeup/Context/20261218-2215.md plans/hq/lane_wakeup/Context/20261218-2215.session.log --author ravi
+22:18:37 step 10 EXIT 0 jobcommit TLDR-2215a
+22:18:58 DECIDE add F3 jobcommit collision A-810 to findings before final queue; RUN 10 to 12
+22:18:59 step 11 RUN python3 yaml-parse OPS-LANE-WAKEUP deliverable1 check on 20261218-2215.md final
+22:18:59 step 11 EXIT 0 deliverable1 exit0
+22:18:59 step 12 RUN python3 plans/context/jobcommit.py TLDR-2215a 'Context 2215 wakeup picked none' --files plans/hq/lane_wakeup/Context/20261218-2215.md plans/hq/lane_wakeup/Context/20261218-2215.session.log --author ravi
+22:19:01 step 12 EXIT 0 jobcommit TLDR-2215a final

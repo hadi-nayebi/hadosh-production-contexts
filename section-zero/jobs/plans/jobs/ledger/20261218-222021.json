@@ -1,0 +1,38 @@
+[
+ {
+  "job_id": "TLDR-2215a",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261218-2215.md",
+   "hq/lane_wakeup/Context/20261218-2215.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 47,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context 2215 wakeup picked none"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 2215 wakeup picked none",
+  "enqueued_at": 1797650317.6702597
+ },
+ {
+  "job_id": "SWEEP-2220",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/liaison-20261218-2217__liaison__2217.md",
+   "hq/team_ravi/testb-20261218-2217__testb__2217.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
