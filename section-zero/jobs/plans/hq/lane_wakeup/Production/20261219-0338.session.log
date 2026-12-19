@@ -1,0 +1,19 @@
+session_id: prod-worker-20261219-0338-195a6eb9
+03:38:19 step 1 RUN ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/core/jobs/lane_wake.py plans/hq/asks.py; date
+03:38:19 step 1 EXIT 0 paths present, 20261219-0338 EST
+03:38:20 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo) ; read OPS-LANE-WAKEUP.md v15
+03:38:23 step 2 EXIT 0 fetch_exit:0 head 2a411a2d03
+03:38:30 step 3 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; open --job sz-prod-lane-tldr; lens --job sz-prod-lane-tldr --next
+03:38:31 step 3 EXIT 0 seen; open 193 asks A-123..A-1179 REPEATED; lens allocation
+03:38:40 step 4 RUN cat plans/hq/lane_wakeup/Production/20261219-0335.md and 0335-resp.md and 0335.session.log
+03:38:40 step 4 EXIT 0 prev caught up, resp-debt 4, resp exit: none
+03:38:46 step 5 RUN python3 -c uuid hex8; date
+03:38:46 step 5 EXIT 0 195a6eb9
+03:38:51 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0338 --side ravi --run-kind production --claim
+03:39:05 step 6 EXIT 4 NONE claimable; ESCALATION resp-debt debt=4 oldest 20261218-0110; skips noema R16/R17/R18 side, ravi R18 Context-bound
+03:39:10 step 7 RUN asks open | wc -l; production census grep lifecycle/held_on; cat unit-06/07/08 STATUS.json
+03:39:11 step 7 EXIT 0 asks 193; production 325 DONE267 HELD37 C173 0 open; U6 v16 98 U7 v17 96 U8 v11 73 v12 rendering
+03:39:17 step 8 RUN git fetch fresh head; grep exit: 0335-resp.md
+03:39:23 step 8 EXIT 0 head eb3cffd2a; 0335 resp exit: none (6th in row 0312-0335)
+03:39:30 DECIDE picked none exit4 is caught-up not mint fault: DONE267 HELD37 calibration, 0 open; no new MINT ask
+03:39:30 DECIDE lens allocation: lane idle while skips are noema/Context-bound and U8 bridge below 80; already A-1007/A-949/A-707, not reworded
