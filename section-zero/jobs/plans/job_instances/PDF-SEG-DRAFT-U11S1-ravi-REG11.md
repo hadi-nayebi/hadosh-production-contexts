@@ -118,7 +118,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U11S1-ravi-REG11
 type_version: 19
-lifecycle: DONE
+lifecycle: INVALIDATED
 held_on: ''
 objective: 'REGRESSION round REG11 (graduated PDF-SEG-DRAFT re-tested at current type version v19; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-11
   S1 panels P1,P2,P3 (beats B095,B095.1,B095.2, no consolidations) from DONE PDF-SEG-CONTEXT-U11S1-ravi-PROD and PDF-SEGMENT-U11-ravi-PROD; no SEG-DRAFT test or regression round has ever run on unit-11
@@ -230,6 +230,8 @@ history:
 - '2026-12-19T10:36:14+00:00 IN_REVIEW->IN_REVIEW review reassigned noema-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-19T10:05:27+00:00, age 31m, no cross-review stamp
   (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 - 2026-12-19T10:40:16+00:00 IN_REVIEW->DONE
+- '2026-12-19T10:42:49+00:00 DONE->INVALIDATED void v19 mint: embedded balloons_effects_briefs check bash -n exit2 both copies (panel apostrophe quoting, fixed type v20+C70 cd53352089); DONE stamp rests
+  on void side/fallback review; superseded by REG12 remint at v20 same input'
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 kill_at: '2026-12-19T10:23:48+00:00'
 seal_output: plans/job_instances/PDF-SEG-DRAFT-U11S1-ravi-REG11/draft.json
