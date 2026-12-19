@@ -1,0 +1,25 @@
+session_id: prod-worker-20261219-0908-a1
+09:08:23 step 1 RUN date + read OPS-LANE-WAKEUP.md
+09:08:23 step 1 EXIT 0 type v15 read
+09:08:30 step 2 RUN git fetch muse/sz-jobs (repo)
+09:08:30 step 2 EXIT 128 shallow.lock concurrent; retry after sleep exit 0 head fca153c6c8
+09:08:40 step 3 RUN cat 20261219-0905.md + resp
+09:08:40 step 3 EXIT 0 picked none caught up, resp-debt 5, exit none in resp
+09:09:03 step 4 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+09:09:03 step 4 EXIT 0 197 open repeated, lens allocation
+09:09:03 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0908 --side ravi --run-kind production --claim
+09:09:36 step 5 EXIT 0 CLAIMED PDF-SEG-CONTEXT-U10S2-ravi-REG33 kill 14:29Z
+09:09:36 step 6 RUN read instructions file full
+09:09:36 step 6 EXIT 0 objective U10 S2 P6-P10 B090-B091.2 standards T1-T4 V1-V45
+09:10:18 step 7 RUN read instance+segments+_later+transcript beats+example packs U9S2-REG32/U10S1-pool
+09:10:18 step 7 EXIT 0 S2 index2 prev S1 P6-P10 B090-B091.2 verified; blobs match pins at 809d2995
+09:10:18 step 8 RUN write context_pack.md + submit.md
+09:10:18 step 8 EXIT 0 pack+submit written
+09:10:26 step 9 RUN deliverable checks pdf_checks context + purpose grep + container_checks note
+09:10:35 step 9 EXIT 0 checks 2/2 PASS
+09:10:48 step 10 RUN jobs.py seal PDF-SEG-CONTEXT-U10S2-ravi-REG33 --by Production-0908
+09:10:48 step 10 EXIT 0 SUBMITTED own 1.6 ENG-seal-09104882 queued
+09:11:02 step 11 RUN partner/state census + asks range
+09:11:02 step 11 EXIT 0 partner noema REG33 SUBMITTED Forward-0906; asks 197 A-123..A-1333
+DECIDE seal as regression test run per picker (A-135 known), agent stamps own-side + cross-review
+09:11:18 step 12 RUN write TLDR + jobcommit TLDR-P0908
