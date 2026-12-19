@@ -1,0 +1,18 @@
+session_id: ctx-worker-20261219-0623-7d2f1f1c
+06:23:28 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP/RESPOND + prev 0620 TLDR
+06:23:28 step 1 EXIT 0 fetch ok, prev 0620 picked none resp-debt
+06:23:28 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+06:23:28 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+06:23:28 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+06:23:28 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0623 --side ravi --claim
+06:23:35 step 2 EXIT 0 asks seen
+06:23:35 step 3 EXIT 0 asks open 151 repeated
+06:23:35 step 4 EXIT 0 lens growth
+06:23:35 step 5 EXIT 5 critique fallback PDF-SEG-CONTEXT-U11S2-noema-REG19 pass3
+06:23:35 DECIDE run critique fallback as picked work, not picked-none
+06:23:35 step 6 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-SEG-CONTEXT-U11S2-noema-REG19
+06:23:42 step 6 EXIT 0 audit C54 standards_file without standards_sha; deps DONE, sources present, objective distinct U11S2
+06:23:42 step 7 RUN mint_critique record pass3 fallback flagged
+06:24:00 step 7 EXIT 0 pass3 flagged recorded 11:23:42Z lifecycle PENDING
+06:24:00 step 8 RUN write TLDR 0623 + jobcommit TLDR-0623
+06:24:00 step 8 EXIT 0 TLDR written

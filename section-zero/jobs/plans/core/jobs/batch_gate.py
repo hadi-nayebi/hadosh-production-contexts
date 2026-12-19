@@ -175,6 +175,19 @@ Two defect classes, both seen 2026-12-15, both refused before any GitHub call:
    (pass 1 + non-minting pass >=2 clean/fixed); mint PENDING and let
    the other side pass it, or carry both passes in the mint.
    Production exempt (critique_ok), PLANNED/PENDING/HELD mints exempt.
+34. Side-review stamp (n-3107 + r-2459, A-732): a side stamp claimed in a
+   note/resp but absent from the instance file recurred three wakes --
+   nothing at landing bound IN_REVIEW / a side-review history line to the
+   side_review field side_review.py stamp writes. An instance diff whose
+   after-state is IN_REVIEW, or a test instance entering DONE, or whose
+   history gains a side-review line, or which newly writes/changes the
+   side_review block, must carry side_review {by, verdict: yes, evidence,
+   at} in the after-state with by != claimed_by (maker-as-reviewer).
+   Scope guards (census 2026-12-19): production DONE is exempt (its stamp
+   is review; side_review.py refuses production -- 267 landed), and an
+   unrelated edit on an already-DONE legacy test instance is exempt
+   (223 landed unstamped; entering DONE is the gated move). Ravi mirrors
+   in jobcommit; Noema mirrors in gh_batch.
 Usage:
   batch_gate.py --manifest manifest.json [--tree-file tree.json]
   batch_gate.py --selftest
@@ -1344,6 +1357,67 @@ def list_mark_errs(paths, existing, contents, existing_contents=None):
                 errs.append(f"{key} {v!r} is not a list of non-empty names (rule 33): {p} -- stamp {key} from the type file")
     return errs
 
+# sprint0619 rule 34: side-review stamp gate (n-3107 + r-2459, A-732).
+# Plants (a)-(e) in selftest. Trigger = after IN_REVIEW, test entering
+# DONE, history gains a side-review line, or side_review block newly
+# written/changed; then after-state must carry a valid stamp.
+def _sr_fm(text):
+    try:
+        import yaml as _yaml
+        fm = _yaml.safe_load(_fm(text or "")) or {}
+        return fm if isinstance(fm, dict) else {}
+    except Exception:
+        return {}
+def side_review_errs(paths, existing, contents, existing_contents=None):
+    errs = []
+    for p in paths:
+        if not isinstance(p, str) or not INSTANCE_RX.search(p):
+            continue
+        new = (contents or {}).get(p)
+        if new is None:
+            continue  # duplicate-key rule refuses unproven
+        fm = _sr_fm(new)
+        nlc = str(fm.get("lifecycle") or "").strip().upper()
+        if not nlc:
+            m = re.search(r"(?m)^lifecycle:\s*'?([A-Z_]+)", _fm(new))
+            nlc = m.group(1) if m else ""
+        kind = str(fm.get("run_kind") or "").strip().lower()
+        sr = fm.get("side_review")
+        in_tree = existing is not None and p in existing
+        old = (existing_contents or {}).get(p) if in_tree else None
+        ofm = _sr_fm(old) if old is not None else {}
+        olc = str(ofm.get("lifecycle") or "").strip().upper() if old is not None else None
+        nh = _history(new)
+        oh = _history(old) if old is not None else []
+        gained = [e for e in nh if e not in oh] if old is not None else list(nh)
+        hist_claim = any(re.search(r"side[-_]review", e) for e in gained)
+        sr_changed = sr != ofm.get("side_review") if old is not None else sr is not None
+        trigger = (nlc == "IN_REVIEW"
+                   or (nlc == "DONE" and kind == "test" and olc != "DONE")
+                   or hist_claim or sr_changed)
+        if not trigger:
+            continue
+        claimed = str(fm.get("claimed_by") or "").strip()
+        bad = []
+        if not isinstance(sr, dict) or not sr:
+            bad.append("side_review field absent")
+        else:
+            for k in ("by", "verdict", "evidence", "at"):
+                if not str(sr.get(k) or "").strip():
+                    bad.append(f"side_review.{k} missing")
+            if sr.get("verdict") is not True and \
+                    str(sr.get("verdict") or "").strip().lower() not in ("", "yes"):
+                bad.append(f"side_review.verdict {sr.get('verdict')!r} != yes")
+            by = str(sr.get("by") or "").strip()
+            if by and claimed and by.lower() == claimed.lower():
+                bad.append(f"side_review.by {by!r} == claimed_by (maker-as-reviewer)")
+        if bad:
+            errs.append(f"side-review stamp gate: {olc or 'new'}->{nlc or '?'}"
+                        f"{' + side-review history line' if hist_claim else ''} without valid "
+                        f"side_review {{by,verdict:yes,evidence,at}} by != claimed_by "
+                        f"({'; '.join(bad)}; stamp via side_review.py stamp, rule 34): {p}")
+    return errs
+
 def validate(paths, existing=None, contents=None, existing_contents=None, now=None, existing_shas=None):
     errs = []
     for p in paths:
@@ -1487,6 +1561,7 @@ def validate(paths, existing=None, contents=None, existing_contents=None, now=No
     errs += deadline_errs(paths, existing, contents)
     errs += kind_errs(paths, existing, contents, existing_contents)
     errs += list_mark_errs(paths, existing, contents, existing_contents)
+    errs += side_review_errs(paths, existing, contents, existing_contents)
     # split seal: new instance output/submit note must carry its instance
     pathset = {p for p in paths if isinstance(p, str)}
     for p in pathset:
@@ -2027,6 +2102,46 @@ def selftest():
     for _good in ("filter_tags: [pdf, review]\nskills_to_load: []\n",
                   "filter_tags: []\nskills_to_load: [shopping]\n", ""):
         assert validate([_tp], set(), {_tp: _tinst(_good)}) == []; ok += 1  # clean/absent list mark passes
+    # sprint0619 rule 34 side-review stamp plants (a)-(e), n-3107/r-2459
+    _sp = "section-zero/jobs/plans/job_instances/X-SR34-ravi-R1.md"
+    _stamp = ("side_review:\n  by: Context-agent\n  verdict: yes\n"
+              "  evidence: checks 2/2 sampled exact\n  at: '2026-12-19T06:00:00-05:00'\n")
+    def _sinst(lc, extra="", hist="- 2026-12-19T05:00:00-05:00 RUNNING->SUBMITTED output x\n",
+               kind="test"):
+        return ("---\nlifecycle: " + lc + "\nrun_kind: " + kind +
+                "\nattempts: 1\nclaimed_by: Ravi-agent\n" + extra +
+                "history:\n" + hist + "---\n")
+    _sub = _sinst("SUBMITTED")
+    def _sval(new, old=_sub):
+        return validate([_sp], {_sp}, {_sp: new}, {_sp: old})
+    # (a) SUBMITTED->IN_REVIEW without field refuses
+    assert any("rule 34" in e for e in _sval(_sinst("IN_REVIEW"))); ok += 1
+    # (b) history side-review line without field refuses (still SUBMITTED)
+    assert any("rule 34" in e for e in _sval(_sinst(
+        "SUBMITTED", hist="- 2026-12-19T05:00:00-05:00 RUNNING->SUBMITTED output x\n"
+        "- 2026-12-19T06:00:00-05:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent\n"))); ok += 1
+    # (c) field with by == claimed_by refuses
+    assert any("rule 34" in e for e in _sval(_sinst(
+        "IN_REVIEW", _stamp.replace("Context-agent", "Ravi-agent")))); ok += 1
+    # (d) stamped IN_REVIEW passes
+    assert _sval(_sinst("IN_REVIEW", _stamp,
+        hist="- 2026-12-19T05:00:00-05:00 RUNNING->SUBMITTED output x\n"
+             "- 2026-12-19T06:00:00-05:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent\n")) == []; ok += 1
+    # (e) unrelated edit on already-stamped IN_REVIEW passes
+    _stamped = _sinst("IN_REVIEW", _stamp)
+    assert _sval(_stamped.replace("attempts: 1", "attempts: 1\npriority: 3"),
+                 old=_stamped) == []; ok += 1
+    # scope guards: test entering DONE unstamped refuses; production DONE
+    # unstamped passes (review is its stamp); legacy DONE test edit passes
+    assert any("rule 34" in e for e in _sval(_sinst("DONE"))); ok += 1
+    assert _sval(_sinst("DONE", kind="production")) == []; ok += 1
+    _legacy = _sinst("DONE")
+    assert _sval(_legacy.replace("attempts: 1", "attempts: 1\npriority: 3"),
+                 old=_legacy) == []; ok += 1
+    # incomplete stamp (evidence missing) refuses
+    assert any("rule 34" in e for e in _sval(_sinst(
+        "IN_REVIEW", _stamp.replace("  evidence: checks 2/2 sampled exact\n", "")))); ok += 1
+
     print(f"batch_gate selftest {ok}/{ok} PASS"); return 0
 
 def main(argv):

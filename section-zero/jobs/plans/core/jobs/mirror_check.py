@@ -27,7 +27,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PLANS = os.path.normpath(os.path.join(HERE, "..", ".."))
 REQUIRED = ("pipeline_errs", "workclaim_errs", "note_action_errs",
             "expiry_errs", "registry_errs", "consumer_errs",
-            "pin_landed_errs")
+            "pin_landed_errs", "side_review_errs")  # rule 34 sprint0619
 # Validate rules covered on the jobcommit route by its bg.validate(...)
 # call rather than an explicit bg.<fn>(...) mirror with shaped inputs.
 # watchdog0103: REQUIRED was hand-enumerated, so a NEW validate rule

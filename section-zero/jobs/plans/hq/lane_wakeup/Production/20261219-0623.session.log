@@ -1,0 +1,15 @@
+session_id: prod-worker-20261219-0623-7c41a
+06:23:16 step 1 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md (v15)
+06:23:16 step 1 EXIT 0 type read
+06:23:20 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+06:23:22 step 2 EXIT 0 fetch ok; FETCH_HEAD later 3dfbe0e93e
+06:23:25 step 3 RUN cat 20261219-0620.md + 20261219-0617-resp.md
+06:23:25 step 3 EXIT 0 previous picked none exit3, resp exit none
+06:23:30 step 4 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+06:23:30 step 4 EXIT 0 195 open A-123..A-1228, lens allocation
+06:23:35 step 5 RUN lane_wake.py --lane Production --worker Production-0623 --side ravi --run-kind production --claim
+06:23:39 step 5 EXIT 3 NONE claimable, ESCALATION resp-debt debt=4 oldest 20261218-0110
+06:23:42 step 6 RUN production census + REG23/REG24 lifecycle + resp exit count
+06:23:48 step 6 EXIT 0 DONE267/HELD37/REJECTED5/INVALIDATED11/CANCELLED5 total325, 0 CLAIMABLE/SUBMITTED; noema REG24 SUBMITTED Execute-0613, ravi REG24 IN_REVIEW, ravi REG23 DONE; resps today 118, exit none 117
+DECIDE picked none is caught up, not a mint fault; no MINT ask, capacity to graduation/direct PDF under A-1007
+06:23:51 step 7 RUN write TLDR + session log, jobcommit TLDR-P0623

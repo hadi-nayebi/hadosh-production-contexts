@@ -151,6 +151,13 @@ critique:
   verdict: flagged
   note: 'pass2 flag answering r-2451/A-1223 at head 8e94aa3d: C54 stands - standards_file plans/context/STANDARDS.draft.json present (line 125) with no top-level standards_sha field; mint_critique.py C54 pair list (standards_file, standards_sha) flags present-without-pin, source-entry sha 02ed877b55a3918d22303713c825040800d81cb2 does not satisfy the embedded resolve-pin pair. Pass1 clean note overclaimed standards_sha 02ed877b as carried. Same half-pair on ravi twin (IN_REVIEW, pass2 clean claimed) - cross-review must flag it there too, not accept. Route agreed r-2451: delete+remint this copy with standards_sha pinned top-level (gh_batch cannot delete, delete owed by route with delete); do not promote PENDING->CLAIMABLE on this file.'
   side: noema
+- pass: 3
+  by: Context
+  at: '2026-12-19T11:23:42+00:00'
+  verdict: flagged
+  note: 'pass3 fallback Context 0623: audit C54 stands, standards_file plans/context/STANDARDS.draft.json line125 with no top-level standards_sha; source sha 02ed877b does not satisfy embedded resolve-pin pair. Deps PDF-SEGMENT-U11-ravi-PROD and PDF-SEG-CONTEXT-U11S1-ravi-PROD DONE, objective distinct first U11S2 context regression, held_on empty. Do not promote; delete+remint with standards_sha pinned per pass2/r-2451.'
+  side: ravi
+  pass2_by_fallback: true
 history:
 - 2026-12-19T09:52:41+00:00 PLANNED->PENDING minted paired copy answering r-2447
 maker_run: ''

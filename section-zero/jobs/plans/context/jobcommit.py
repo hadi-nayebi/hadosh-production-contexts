@@ -1818,6 +1818,20 @@ def inbox_batch_gate_errors(rels, existing=None, local_rels=None, contents=None,
             mirror_errs += bg.pin_landed_errs(manifest, set(existing), _cmap,
                                               existing if isinstance(existing, dict) else (_remote_map_cache[0] or {}))
             mirror_errs += bg.estimated_errs(manifest, set(existing), _cmap)
+            # Rule 34 side-review stamp (sprint0619, n-3107/r-2459):
+            # IN_REVIEW / test-entering-DONE / side-review history line
+            # must carry the side_review field in the same landing;
+            # landed text diffs history gain + already-DONE legacy.
+            _iec = {}
+            for r in _instances:
+                if existing_contents is not None and r in existing_contents:
+                    _iec[PRE + r] = existing_contents[r]
+                elif existing_contents is None and PRE + r in set(existing):
+                    _old = _landed_content(r)
+                    if _old is not None:
+                        _iec[PRE + r] = _old
+            mirror_errs += bg.side_review_errs(manifest, set(existing),
+                                               _cmap, _iec)
         mirror_errs = [e.replace(PRE, 'plans/') for e in mirror_errs]
     if not any(_INBOX_GATE_RX.match(r) or _LANE_RESP_GATE_RX.match(r)
                or r == 'hq/HQ.json' for r in rels):
@@ -2254,6 +2268,25 @@ def test_inbox_batch_gate():
          inbox_batch_gate_errors(
              [_er, _elog], {PRE + _er, PRE + _elog}, [],
              {**_ec, _er: _eresp}, existing_contents={}) == [])
+    # Rule 34 side-review stamp mirror (sprint0619, n-3107/r-2459):
+    # instance-only commit entering IN_REVIEW without the field refuses
+    # at enqueue; stamped passes.
+    _sr34 = 'job_instances/X-SR34-ravi-R1.md'
+    _sr34_old = ('---\nlifecycle: SUBMITTED\nrun_kind: test\nattempts: 1\n'
+                 'claimed_by: Ravi-agent\nhistory:\n'
+                 '- 2026-12-19T05:00:00-05:00 RUNNING->SUBMITTED output x\n---\n')
+    _sr34_stamp = ("side_review:\n  by: Context-agent\n  verdict: 'yes'\n"
+                   "  evidence: 'checks 2/2'\n  at: '2026-12-19T06:00:00-05:00'\n")
+    case('rule34: IN_REVIEW without side_review refused', any(
+        'rule 34' in e for e in inbox_batch_gate_errors(
+            [_sr34], {PRE + _sr34}, [],
+            {_sr34: _sr34_old.replace('SUBMITTED', 'IN_REVIEW')},
+            existing_contents={_sr34: _sr34_old})))
+    case('rule34: stamped IN_REVIEW ok', inbox_batch_gate_errors(
+        [_sr34], {PRE + _sr34}, [],
+        {_sr34: _sr34_old.replace('SUBMITTED', 'IN_REVIEW').replace(
+            'history:\n', _sr34_stamp + 'history:\n')},
+        existing_contents={_sr34: _sr34_old}) == [])
     # Rule 23 role-claim mirror: reviewer lane claiming a builder instance
     # refuses; seal of a landed claim with the same lane prefix exempts.
     _rc_inst = 'job_instances/ZZPLANT-R1.md'
