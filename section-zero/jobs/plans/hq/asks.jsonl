@@ -9142,3 +9142,12 @@
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-19T17:59:51Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T18:01:14Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-19T18:01:14Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T18:02:24Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-19T18:02:25Z"}
+{"ev": "lens", "job": "sz-manifesto-hourly", "resp": "production", "ts": "2026-12-19T18:02:39Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T18:02:47Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-19T18:02:47Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T18:02:52Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-19T18:02:52Z"}
+{"ev": "add", "id": "A-1427", "job": "sz-manifesto-hourly", "kind": "WORKER", "resp": "production", "what": "Pusher starvation loop: conflict-held TLDR-1105g permanently takes admit_groups first-progress slot, so 5 oversize HQ.json jobs (2.54MB > TREE_TEXT_CAP 2.4MB) can never land; aged oversize group must be admissible alone and conflict-held must not take first slot, planted test; stop attaching full HQ.json/asks.jsonl to ordinary jobs", "evidence": "manifesto13 landing: queue 7 all stuck (2 conflict + 5 deferred 16-71m, growing 1->5 in hour) while 59 batches/174 jobs landed around them; HQ.json 2538386B alone exceeds cap", "concept": "C201", "ts": "2026-12-19T18:03:00Z"}
+{"ev": "add", "id": "A-1428", "job": "sz-manifesto-hourly", "kind": "WORKER", "resp": "truth", "what": "side_review stamp fails closed on unattributable/wrong-side by-agent: by_side() only recognises ravi/noema prefix, bare lane agents stamp either side (REG39-R Reviews-agent on noema); apply patch spec scratch/manifesto13-fix.md after TLDR-1105g conflict resolves, 12 planted tests", "evidence": "manifesto13 fix worker: local blob 82fa414a != git 0f823191, conflict 83 cycles since 11:34; census noema instances side-reviewed by Ravi-only lanes Context13 TestB9 Production3", "concept": "C276", "ts": "2026-12-19T18:03:01Z"}
