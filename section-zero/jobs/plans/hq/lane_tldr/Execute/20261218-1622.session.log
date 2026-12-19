@@ -1,0 +1,5 @@
+session_id: exec1622-19d4ec2ca6ae
+RUN sync fresh head 19d4ec2ca6ae57c195a4b5adc8acfc9270790f36 quota remaining 4440 fetched 14 exit 0
+BLOCKED execution-risk check failed on sync result; repo code not run, no claim/seal/push attempted
+DECIDE picked none BLOCKED, local WAKEUP draft only queued TLDR-1622 for main/Hadi clearance
+SKIP lane_wake pick and deliverable check reproduction from flagged content

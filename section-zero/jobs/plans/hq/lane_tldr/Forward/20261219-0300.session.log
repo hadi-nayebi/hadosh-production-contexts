@@ -1,0 +1,7 @@
+session_id: fwd0300-20261219-picked-none-parked
+RUN sync.py fresh head d0bdefec39a7 exit 0 quota 4818/5000 compare +3 commits 31 files job_instances []
+RUN read r-2430 + r-2431 + OPS-LANE-TLDR v12/RESPOND v16/lanes exit 0
+RUN deliverable checks verbatim exit 0 (see verify.out)
+DECIDE picked none: zero job_instances/lanes changes + r-2430/r-2431 ready/running/waiting 0/0/0, demand 226/100, builders parked, U8 v10 inputs owed
+DECIDE queued TLDR-0300 for main batcher per batcher rule; no remote write, no approval card
+SKIP lane_wake.py picker: synced-repo execution-risk; diff census proof instead, basis named in findings

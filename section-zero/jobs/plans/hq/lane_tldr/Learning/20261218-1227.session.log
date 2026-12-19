@@ -1,0 +1,6 @@
+session_id: Learning-1227
+targeted sync head 36e1b8cd1a04851602422d63fb853227af3f8652 quota 4829 diff9 fetched9 exit0
+lane_wake --lane Learning --worker Learning-1227 --side noema --claim exit4 FALLBACK PDF-LEGIBILITY-U7-noema-R50 CLAIM REFUSED missing unit-05-APPROVED-v7.pdf
+audit: condenser instances 0/1118; sole CLAIMABLE side:noema = PDF-LEGIBILITY-U7-noema-R50 reviewer; critique scan suppressed when ordered non-empty (lane_wake.py ~2683), exit4 overloaded (:2768)
+DECIDE BLOCKED per exit4 stop rule; no out-of-role claim, no 20MB fetch to steal reviewer pair
+SKIP direct push: WAKEUP not claim/seal/review/resp class; prepared locally for main batcher

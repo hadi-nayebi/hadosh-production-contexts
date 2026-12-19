@@ -1,0 +1,6 @@
+session_id: fwd0239-20261219-picked-none-parked
+RUN sync.py prev=de4a9a98f84f head=c9370ff80098 exit 0 quota 4945/5000 compare ahead 2 files 18 job_instances 0 inbox 0 sync-set present TLDR@v12 RESPOND@v16 resp-debt 170 forward_tail 0230 queued_0233_0236_not_landed
+SKIP lane_wake.py picker not executed: synced-repo execution-risk; picked-none from zero job_instances/lanes/inbox changes + r-2425 zero-ready census
+DECIDE picked none: +2 commits/18 Ravi lane/team/ledger files since 0236, no CLAIMABLE side:noema, demand 226/100 ready/running/waiting 0, builders parked
+DECIDE resp-debt 170 escalation-only, not blocking pick; park/cron-stop and r-2425 routed to leads/main-batcher
+RUN deliverable checks verbatim from OPS-LANE-TLDR v12 (see verify.out)

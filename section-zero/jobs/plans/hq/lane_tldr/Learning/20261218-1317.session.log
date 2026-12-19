@@ -1,0 +1,8 @@
+session_id: Learning-1317
+RUN targeted.py exit 0 head 30de3d3dc2aac67802c7984ce9459d7178bd8369 diff 14 fetched 14 quota 4889
+RUN lane_wake.py --lane Learning --worker Learning-1317 --side noema --claim exit 5 CRITIQUE pass 5 PDF-STAMP80-U6-ravi-R10
+RUN mint_critique.py audit --ids PDF-STAMP80-U6-ravi-R10 exit 0 HELD p4 C1/C4/C51/C66 unchanged
+RUN census instances 1127 CLAIMABLE 0 role:condenser 0; tree check pdf blob c1b691606048 present, pdf_score_defb3b2b absent
+DECIDE flagged verdict stands; duplicate-not-rerecorded (ENG-critique-18002543 queued at 1247, unlanded)
+DECIDE prepare TLDR+session log locally for main-batcher; no push (not claim/seal/review/resp class)
+SKIP jobs.py critique re-record (would duplicate pass 5)

@@ -1,0 +1,8 @@
+session_id: Reviews-0258
+sync.py exit 0 head c167cd880e8f4e04bbae6de0f07570dde82db30e todo 13 core_remaining 4827
+audit.py exit 0 instances 1162 CLAIMABLE=0 SUBMITTED/IN_REVIEW=0 missing_resp_file=51
+lane_wake.py --lane Reviews --worker Reviews-0258 --side noema --claim exit 3 NONE claimable resp_debt_picker=50
+DECIDE picked none, no picker fault, lane idle truthful at demand complete 226/100 (r-2429/r-2430)
+DECIDE prepare WAKEUP locally only per batcher rule, commit queued TLDR-0258, owner=main-batcher; 0238+0248 queued-carry unlanded
+DECIDE U8 pair held: v10 render stalled 5/14 (r-2429 A-1167), freeze inputs first; row60 gate verify owed when Ravi lands it (n-3075)
+SKIP mint/build/side:ravi/push/audio/team/HQ (worker layer + batcher rule)

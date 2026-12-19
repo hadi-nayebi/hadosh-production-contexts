@@ -1,0 +1,11 @@
+session_id: Learning-1537
+RUN sync.py targeted diff 1457 base -> head 5e6c9180fcdbfc31505ae150bdfa055a0674da8f, 26 commits 247 files, quota 4836, exit 0
+RUN lane_wake.py --lane Learning --worker Learning-1537 --side noema --top 5 -> exit 5, own role nothing pickable, CRITIQUE pass2 PDF-RAISE10-U6-noema-R28-R, resp-debt debt=1 oldest 20261218-1237
+RUN mint_critique.py audit --ids PDF-RAISE10-U6-noema-R28-R -> exit 0 C1x9+C4; ravi twin same C1/C4 but CLAIMABLE vs noema HELD
+RUN head existence check 4 held_on paths -> HTTP 200 all (C1 false, sync artifact)
+DECIDE critique verdict flagged: pair asymmetry stale HELD is real defect; C1/C4 not proven from partial tree
+RUN jobs.py critique pass2 flagged -> recorded locally, ENG-COMMIT exit 33 path refusal, queued main-batcher
+DECIDE picked none shape, [LANE TLDR first line per v12 deliverable check
+BLOCKED condenser work: genesis condenser unminted; resp-debt 1237+1427 in git, 1437+1457 queued
+SKIP claim/seal/push: WAKEUP+critique edit main-batcher only
+RUN deliverable check 1 OPS-LANE-TLDR v12 -> exit recorded in manifest

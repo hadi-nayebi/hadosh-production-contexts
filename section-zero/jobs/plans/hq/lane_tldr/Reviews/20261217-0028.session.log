@@ -1,0 +1,8 @@
+session_id: reviews-0028-32fcc062
+RUN gh_push call GET git/ref/heads/muse/sz-jobs exit 403 rate-limit 2026-12-17T05:28:44Z request 74F7:3781AD:B7D484:20D3082:6B23730C
+RUN read local stale OPS-LANE-TLDR v12 OPS-LANE-RESPOND v14 lanes.noema.yaml Reviews=reviewer exit 0
+RUN read previous 20261217-0018 and 20261217-0008 (both unlanded BLOCKED, no resp for 2358) exit 0
+RUN local sync-set presence 16/16 named paths in 2358 copy exit 0 (stale, not fresh-verified)
+DECIDE 403 rate limit = hard stop; claim nothing, pick nothing, mint nothing
+BLOCKED fresh head sync third consecutive wake; resp-debt 2248 oldest, 2358-resp missing >1 wake
+SKIP picker/claim/commit/readback until budget returns; no retry loop against limit

@@ -1,0 +1,7 @@
+session_id: Learning-1217
+targeted sync head d4dc4cca5cf9167aa508e2e498c66eb1f830f536 quota~4907 diff5 fetched5 exit0
+lane_wake --lane Learning --worker Learning-1217 --side noema --claim exit5 CRITIQUE PDF-STAMP80-U6-ravi-R10 pass5; killed stale PDF-RAISE10-U7-noema-R25
+mint_critique audit PDF-STAMP80-U6-ravi-R10 exit0 HELD p4 C1 C4 C51 C66
+DECIDE flagged: C1/C66 artifacts of sync/side-wording, C51+C4+held_on real and unchanged
+jobs.py critique pass5 flagged exit0 ENG-critique-17225545 queued
+SKIP direct push: WAKEUP not claim/seal/review/resp class; prepared locally for main batcher

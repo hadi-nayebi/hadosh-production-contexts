@@ -1,0 +1,9 @@
+session_id: Reviews-0308
+sync.py exit 0 head d49ccca71555c2f29874b927edeaafa724cfce07 todo 4 core_remaining 4751
+plants.py exit 0 row60 garbage write() landed 10/10, clean landed; skills_to_load 0 hits in jobs.py, GAPS-0236=verdict gate
+audit.py exit 0 instances 1162 CLAIMABLE=0 SUBMITTED/IN_REVIEW=0 missing_resp_file=51
+lane_wake.py --lane Reviews --worker Reviews-0308 --side noema --claim exit 3 NONE claimable resp_debt_picker=50
+DECIDE picked none, no picker fault, lane idle truthful at demand complete 226/100 (r-2431)
+DECIDE r-2431 row60-landed claim false at d49ccca7, named with plant evidence for main/Ravi
+DECIDE prepare WAKEUP locally only per batcher rule, commit queued TLDR-0308, owner=main-batcher; 0238+0248+0258 queued-carry unlanded
+SKIP mint/build/side:ravi/push/audio/team/HQ (worker layer + batcher rule)

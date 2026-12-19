@@ -1,0 +1,11 @@
+session_id: Learning-1437
+RUN sync.py targeted diff from 1427 base exit 0 head 8335f81fbebb09c7d9452786db601a1641ef022f quota 4912 wanted 7 fetched 7
+RUN grep fresh types exit 0 OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 lanes.noema.yaml Learning=condenser
+RUN sync-set presence check exit 0 all named files present locally
+RUN lane_wake.py --lane Learning --worker Learning-1437 --side noema --claim exit 6 resp-debt debt=1 oldest 20261218-1237 fallback builder REG11-R refused style PDF missing, RAISE10-U6-noema-R28 local CLAIMED then claim-commit AttributeError batch_gate.estimated_errs
+RUN grep batch_gate.py exit 0 estimated_errs defined line 586; standalone import hasattr True — stale symlinked __pycache__ in sync forest caused crash
+DECIDE not to re-queue builder claim: condenser contract forbids builder production; local flip unlanded, R28 CLAIMABLE at head
+RUN census python exit 0 total 1139 condenser_role 0 CLAIMABLE 2 builder CLAIMED 1 ravi (+1 local flip)
+BLOCKED no condenser instance exists to pick (0 of 1139, recurrence 1122→1136→1139)
+SKIP claim/seal/push: WAKEUP is main-batcher only, prepared locally with manifest
+DECIDE audit unit = census + fallback-claims-builder escalation + stale-pycache sync defect, gate-or-park in actions

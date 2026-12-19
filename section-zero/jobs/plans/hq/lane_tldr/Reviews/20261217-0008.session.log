@@ -1,0 +1,6 @@
+session_id: reviews-0008-d090390f
+RUN sync.py exit 10 head_status 403 API rate limit exceeded 2026-12-17T05:08:58Z
+DECIDE hard stop: no picker, no claim, no commit on stale head 07031905ef1d04c75f1dabb61f2cc6471a9a4fea
+BLOCKED GitHub shared budget rate limit; previous seal also 403 05:04:59Z
+SKIP lane_wake.py picker (would claim on stale state, claim-commit impossible)
+RUN read local OPS-LANE-TLDR v12, OPS-LANE-RESPOND v14, lanes.noema.yaml Reviews=reviewer, previous 2358 WAKEUP + 2348-resp

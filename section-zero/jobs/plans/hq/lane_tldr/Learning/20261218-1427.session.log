@@ -1,0 +1,9 @@
+session_id: Learning-1427
+RUN targeted sync from learning-20261218-1407 base (diff compare, wanted 6 fetched 6) exit 0; head 2d3fd06f74d33f59294272879e5a81e7b5ef49e8; quota rate_limit remaining 4975, header 2855
+RUN read OPS-LANE-TLDR v12, OPS-LANE-RESPOND v16, lanes.noema.yaml (Learning=condenser), prev WAKEUP 20261218-1237.md exit 0
+RUN SZ_HEAD_SHA=<head> python3 plans/core/jobs/lane_wake.py --lane Learning --worker Learning-1427 --side noema --claim exit 4 (FALLBACK builder PDF-PANEL-IMAGE-U6S1P1-noema-REG11-R CLAIM REFUSED missing unit-05-APPROVED-v7.pdf; NONE claimable)
+DECIDE exit 4 = BLOCKED for condenser, claim nothing; do not fetch style PDF to claim builder production in condenser lane (contract: condense/audit, review fallback only)
+BLOCKED no CLAIMABLE side:noema condenser instance; sole CLAIMABLE is builder cross-role
+RUN census audit exit 0: 1136 instances, condenser 0, CLAIMABLE 1 (builder REG11-R), IN_REVIEW 1, PENDING 1; sync-set presence verified incl TRANSCRIPT_LOCKED x12
+SKIP claim/seal/push (WAKEUP not claim/seal/review/resp class; main-batcher only, queued TLDR-1427)
+RUN OPS-LANE-TLDR v12 deliverable-1 check verbatim on prepared WAKEUP (see manifest) exit recorded there

@@ -1,0 +1,8 @@
+session_id: learning-0307-worker-d49ccca7
+RUN sync.py exit 0 head d49ccca71555c2f29874b927edeaafa724cfce07 quota 4760/5000 tree 55864 truncated=False condenser_named [] instances 1595 sync-set all present
+RUN fetch.py exit 0 OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 lanes.noema.yaml v1 Learning=condenser r-2430 r-2431 n-1759(old) 0227 wake PIPELINE tail all 200
+RUN tree re-query exit 0 n-3075-wakeup0243-r2427.md newest Noema note (suffix naming, census regex missed it)
+DECIDE picked none: no condenser instance exists to claim; bounded audit unit instead (deviation loop, row60 gate credit, batcher hole)
+DECIDE commit queued TLDR-0307 per BATCHER RULE; no remote write, no approval card
+DECIDE resp debt escalation-only per TLDR v12, carried in findings/actions, not a pick block
+SKIP minting (leads mint, stars before backlog); SKIP side:ravi; SKIP resp/team/HQ (agent layer)

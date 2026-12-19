@@ -1,0 +1,9 @@
+session_id: Learning-1457
+RUN sync.py targeted diff from 1427 base -> head f199bab704e6c6a48643cfba1da9f27ac0e8d851, 32 commits, 211 files, wanted 15 fetched 15, exit 0
+RUN census job_instances -> 1141 total, CLAIMABLE 3 (side:noema reviewer RESPOND-R16 + builder RAISE10-R28; ravi WAKEUP-R14), condenser-lane 0, exit 0
+RUN lane_wake.py --lane Learning --worker Learning-1457 --side noema --top 5 -> exit 0, NEXT OPS-LANE-RESPOND-noema-R16, ESCALATION resp-debt debt=1 oldest 20261218-1237
+DECIDE no --claim: 0 condenser claimable; NEXT is reviewer agent-layer work, worker claiming it breaks worker/agent separation and condenser contract (1427/1437 fallback accidents)
+DECIDE first line [LANE TLDR per fresh v12 deliverable check exit 0, over body [LANE WAKEUP wording; conflict named in findings
+BLOCKED condenser work: no genesis condenser instance minted (leads) or Learning cron parked; action rate 0/3 prior wakes
+SKIP claim/seal/push: WAKEUP+log main-batcher only per batcher rule
+RUN deliverable check 1 (OPS-LANE-TLDR v12) on prepared WAKEUP -> exit recorded in manifest

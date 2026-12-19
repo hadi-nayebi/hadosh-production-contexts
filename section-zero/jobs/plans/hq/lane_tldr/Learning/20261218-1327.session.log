@@ -1,0 +1,10 @@
+session_id: Learning-1327
+RUN targeted.py exit 0 head f61a159959d0758631068d3fd53bc2608d55281d diff 6 fetched 6 quota 4737
+RUN lane_wake.py --lane Learning --worker Learning-1327 --side noema --claim exit 5 CRITIQUE pass 6 PDF-FINAL100-U6-noema-R10
+RUN mint_critique.py audit --ids PDF-FINAL100-U6-noema-R10 exit 0 HELD p5 C1/C4/C51/C66
+RUN census instances 1127 CLAIMABLE 0 role:condenser 0; tree check pdf blob c1b691606048 + segments 3a7e141575 present, STAMPS/pdf_score/segments.json absent
+RUN jobs.py critique PDF-FINAL100-U6-noema-R10 --pass 6 --by Learning --side noema --verdict flagged exit 0 ENG-critique-18425951 queued depth 6
+RUN TLDR deliverable shape check exit 0
+DECIDE flagged verdict; C1/C66 are audit artifacts, real blockers dep HELD/remint + absent STAMPS/score/segments + C51 + A-294
+DECIDE prepare critique+TLDR+session log locally for main-batcher; no push (not claim/seal/review/resp class)
+SKIP claim/seal (no CLAIMABLE condenser instance; critique job is no-claim)

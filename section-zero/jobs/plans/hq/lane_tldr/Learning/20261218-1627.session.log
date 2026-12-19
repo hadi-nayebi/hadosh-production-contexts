@@ -1,0 +1,8 @@
+session_id: learning-1627-worker-0aa3c659
+sync.py exit 0 head 0aa3c6597adef148bb79f50cda3e6092d5caa9d1 rate_remaining 4410 todo 5 fetched 5 fetch_gate exit 0
+lane_wake.py --lane Learning --worker Learning-1627 --side noema --claim exit 0 (duplicate fallback review PDF-PANEL-IMAGE-U6S1P1-noema-REG11-R third wake, resp-debt escalation debt=2, mint-on-empty UNIT-PDF U6-U11 left)
+DECIDE duplicate review not re-run; 1613 evidence stands, stamp owed by responder
+RUN audit exit 0: tree census lane_wakeup/Learning 14/14 missing [] lane_tldr/Learning 78/78 missing []; condenser instances 0; landed Learning 20261218 0; local dirs today 9
+RUN audit exit 0: target IN_REVIEW claimed_by TestB-1501 reassigned_to fallback-lane 20:38:17Z true age 84m at 21:29Z, frozen reassign_reason age 33m
+SKIP condenser pick: 0 condenser instances, none claimable
+BLOCKED none

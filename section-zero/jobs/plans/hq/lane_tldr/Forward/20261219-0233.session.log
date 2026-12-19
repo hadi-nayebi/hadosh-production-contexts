@@ -1,0 +1,8 @@
+session_id: fwd0233-20261219-picked-none-drained
+RUN sync.py quota 4980/5000 head db43cd9548fa314e2fca88f67b1d195314e28c72 prev ec9384ef0acf compare ahead 3 files 97 exit 0
+RUN tree recursive 55684 not truncated; sync set present; job_instances 5184, zero instance/lane files in diff; queued Forward 0048-0230 landed resp absent; unclosed 170
+RUN read previous Forward 0230 TLDR; read r-2425 + n-3073 fresh; demand 226/100 ready/running/waiting 0, park stands
+DECIDE zero instance/lane change -> CLAIMABLE side:noema builder 0 stands, picked none, no claim-commit owed
+DECIDE r-2425/n-3073 owed items lead/main, routed in actions, not lane picks
+SKIP lane_wake.py picker not executed (synced-repo execution-risk); diff census proof, same pick decision
+BLOCKED none; TLDR-0233 queued owner=main-batcher; unclosed landed 170

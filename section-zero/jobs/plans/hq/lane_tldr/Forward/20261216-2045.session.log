@@ -1,0 +1,6 @@
+session_id: fwd2045-badcb1a9d3a84c9b902ad56183146c76
+RUN session/start stamped; local verify from 2039 tree: OPS-LANE-TLDR v11 OPS-LANE-RESPOND v13 lanes.noema.yaml Forward builder max_claimed 1, full sync set present locally, 2024+2030 TLDRs no -resp at last known head b54a20cdd1aa
+BLOCKED sync fresh muse/sz-jobs head: gh_push call/R GET ref 403 API rate limit exceeded 2026-12-17 01:45:58 UTC request FED6:1E7E5E:3F49F6:B500CA:6B233ED6, first request, third consecutive wake (2039,2042,2045); hard stop, no retry, no further GitHub calls
+DECIDE claim nothing, picker not run (no fresh head / SZ_HEAD_SHA), no duplicate work on stale state; MINIMAL TLDR naming resp debt >1 wake (2024, 2030, plus unlanded local 2039,2042)
+DECIDE TLDR+log local only, unlanded; commit none until budget returns
+SKIP minting, side:ravi pick, team/HQ/inbox/dashboard, voice note, resp pre-write, review stamp (worker layer)

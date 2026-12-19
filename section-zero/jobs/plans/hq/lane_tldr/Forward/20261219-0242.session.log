@@ -1,0 +1,7 @@
+session_id: fwd0242-20261219-picked-none-parked
+RUN sync.py prev=c9370ff80098 head=d57a8e91cbd0 exit 0 quota 4925/5000 compare ahead 4 files 25 job_instances 0 lanes 0 sync-set present TLDR@v12 RESPOND@v16 resp-debt-forward 170 total 444 forward_tail 0230 queued_0233_0236_0239_not_landed
+RUN read r-2426 + n-3074 exit 0 demand 226/100 ready/running/waiting 0 U8 v9 inputs owed builders parked
+SKIP lane_wake.py picker not executed: synced-repo execution-risk; picked-none from zero job_instances/lanes changes + r-2426 zero-ready census
+DECIDE picked none: +4 commits/25 ledger-gate/note/Ravi-lane/team/glossary files since 0239, no CLAIMABLE side:noema, demand complete, builders parked
+DECIDE resp-debt 170 Forward / 444 total escalation-only, not blocking pick; park/cron-stop and U8 inputs routed to leads/main-batcher
+RUN deliverable checks verbatim from OPS-LANE-TLDR v12 (see verify.out)

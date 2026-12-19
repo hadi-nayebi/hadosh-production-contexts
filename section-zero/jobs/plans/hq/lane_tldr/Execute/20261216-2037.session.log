@@ -1,0 +1,11 @@
+session_id: exec2037-663f39c8e7b20fa4
+RUN ls recent execute/queue dirs + gh bin exit 0; read previous 2034 TLDR+log exit 0 (blocked, queued)
+RUN cp -al queueR323 repo to fresh execute-20261216-2037/repo exit 1 ownership-preserve errors only, 10474 files present
+DECIDE changed-files-only sync from queueR323 base, narrowed context/ to sync-set + STANDARDS after first fetch count 5033 refused exit 3
+RUN sync.py exit 0 head read 0dfcfac2308994a14d2d5533f8c91aa448d76505 Execute 2034 TLDR+resp blocked v13, fetch-too-large refused before any blob fetch
+RUN sync.py narrowed exit 1 head 790d131e89398a401230c8b6c578d98fcb14592a batch 20:37:57, tree fetch assert failed
+RUN sync.py retry exit 1 ref fetch 403 API rate limit exceeded shared pool
+BLOCKED GitHub rate limit hard stop: no further GitHub calls, no lane_wake --claim on stale state, claimed nothing
+RUN local type/lanes/sync-set check exit 0 OPS-LANE-TLDR v11, OPS-LANE-RESPOND v13, Execute=builder, five sync-set files present, team_post PLANS relative
+SKIP commit/readback (rate limit); TLDR queued locally TLDR-2037
+DECIDE MINIMAL picked-none TLDR checks 1/1, actions route landing + pacing gap + v13 resp to Execute agent

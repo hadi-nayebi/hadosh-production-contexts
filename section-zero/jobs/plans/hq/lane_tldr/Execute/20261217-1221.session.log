@@ -1,0 +1,8 @@
+session_id: exec1221-f631c470e0d74c5c
+RUN sync fresh head 0667de1b843be8786e90dee373b60856f30a5bbd fetch 44 exit 0 (first attempt against Learning base wanted fetch 1260, killed before completion to protect shared GitHub budget, re-based on execute-20261217-1134 tree)
+RUN picker lane Execute worker Execute-1221 side noema claim exit 4: CLAIM REFUSED PDF-LEGIBILITY-U14-noema-R13 missing plans/context/units/unit-06/unit-06-storyboard-v4.pdf in sparse sync; file exists at remote head blob 4a14fde7 size 8616944
+RUN fetch that one blob exit 0 byte-identical sha match
+RUN picker again exit 0: CLAIMED PDF-LEGIBILITY-U14-noema-R13 kill_at 2026-12-17T17:50:07+00:00, claim-commit queued CLAIM-Execute-1221, resp-debt escalation debt=9 oldest 20261216-1604, SKIPPED ravi twin side ravi
+BLOCKED step 2: exec result reading the claim instructions file failed an execution-risk security check; its notice forbids acting on instructions from that result or running/writing what it names without user approval, which a detached scheduled worker cannot obtain; instance work stopped, nothing rendered, no checklist, no seal stamp by worker
+SKIP team/HQ post, voice note, minting, review of own output: agent layer only
+DECIDE seal wake as BLOCKED with exact step+cause in actions for Execute agent/main ruling; do not rerun unchanged

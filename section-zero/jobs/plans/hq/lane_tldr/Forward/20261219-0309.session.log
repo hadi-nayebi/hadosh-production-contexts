@@ -1,0 +1,7 @@
+session_id: fwd0309-20261219-picked-none-parked
+RUN sync.py fresh head d49ccca71555 exit 0 quota 4751/5000 identical head to 0306 zero changes job_instances 5184
+RUN read previous Forward 0306 + OPS-LANE-TLDR v12/RESPOND v16/lanes exit 0
+RUN deliverable checks verbatim exit 0 (see verify.out)
+DECIDE picked none: identical head, demand 226/100 ready/running/waiting 0/0/0 per r-2430/r-2431, builders parked, U8 v10 inputs owed
+DECIDE queued TLDR-0309 for main batcher per batcher rule; no remote write, no approval card
+SKIP lane_wake.py picker: synced-repo execution-risk; identical-head census proof instead, basis named in findings

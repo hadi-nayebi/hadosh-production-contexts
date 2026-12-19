@@ -1,0 +1,11 @@
+session_id: fwd0006-183b926ad5894b0aa1aee0caafef7007
+RUN read custom skill multi_agent_video_studio + custom.github-actions connector doc exit 0
+RUN inspected prior forward-20261217-0003 sync.log: 403 GitHub API rate limit 2026-12-17T05:04:32Z exit 0
+RUN inspected forward-20261216-2339 WAKEUP + picker.out: picked none exit 5 FINISH OWN FIRST PDF-SEG-CONTEXT-U4S1-noema-CAL exit 0
+DECIDE copy 2339 repo as diff-first base into forward-20261217-0006, break hardlinks on job_instances/lane_tldr/HQ.json exit 0
+RUN python3 forward-20261217-0006/sync.py (GET git/ref/heads/muse/sz-jobs via gh_push call/R) exit 1: 403 API rate limit exceeded user 22618520 request 6DDE:EFC2D:635222:119896D:6B236DFA 2026-12-17T05:07:06Z
+BLOCKED fresh head unknown; 403 rate limit = hard stop, no retry, no alternate endpoint, picker not run on stale state, claim nothing
+RUN local sync-set + OPS version check on last-known head 7690ab1c copy: OPS-LANE-TLDR v12, OPS-LANE-RESPOND v14, Forward builder max_claimed 1, sync_missing [] exit 0
+SKIP claim-commit, generation, seal, git commit, readback — all require GitHub, refused by rate limit
+DECIDE write MINIMAL blocked WAKEUP + this log locally only, queued TLDR-0006 for responding agent to land when budget returns
+RUN OPS-LANE-TLDR v12 deliverable checks extracted verbatim, report_file 20261217-0006.md: tldr exit 0, instance exit 0

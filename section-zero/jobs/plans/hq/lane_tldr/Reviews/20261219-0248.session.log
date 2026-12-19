@@ -1,0 +1,8 @@
+session_id: Reviews-0248
+sync.py exit 0 head 1e53f7e0fbffb182504c5de15c9b7c28620d2036 todo 10 core_remaining 4885
+audit.py exit 0 instances 1162 CLAIMABLE=0 SUBMITTED/IN_REVIEW=0 missing_resp_file=51
+lane_wake.py --lane Reviews --worker Reviews-0248 --side noema --claim exit 3 NONE claimable resp_debt_picker=50
+DECIDE picked none, no picker fault, lane idle truthful at demand complete 226/100 (r-2428)
+DECIDE prepare WAKEUP locally only per batcher rule, commit queued TLDR-0248, owner=main-batcher; 0238 queued-carry unlanded
+DECIDE U8 pair held to frozen version inputs (r-2428 v10 rendering), D97/park/388-sweep routed main
+SKIP mint/build/side:ravi/push/audio/team/HQ (worker layer + batcher rule)

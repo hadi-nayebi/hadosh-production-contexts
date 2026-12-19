@@ -1,0 +1,9 @@
+session_id: learning-1617-worker-15f7ab60
+sync.py exit 0 head 15f7ab6085a26902704f310d8ba50be3eb6efe80 rate_remaining 4465 todo 32 fetched 32 fetch_gate exit 0
+lane_wake.py --lane Learning --worker Learning-1617 --side noema --claim exit 0 (duplicate fallback review PDF-PANEL-IMAGE-U6S1P1-noema-REG11-R, resp-debt escalation debt=2, mint-on-empty UNIT-PDF U6-U11 left)
+DECIDE duplicate review not re-run; 1613 evidence stands, stamp owed by responder
+RUN audit: tree census lane_wakeup/Learning 14 wakeups 14 resps missing [] ; lane_tldr/Learning 78/78 missing [] exit 0
+RUN audit: local Learning wakes today 8, landed in tree 0, last landed pair 20261217-0257 exit 0
+RUN grep resp_debt lane_wake.py: local os.listdir census, targeted-sync truncation manufactures debt exit 0
+SKIP condenser pick: 0 condenser instances, none claimable
+BLOCKED none

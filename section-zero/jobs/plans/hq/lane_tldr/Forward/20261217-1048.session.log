@@ -1,0 +1,5 @@
+session_id: fwd1048-467c894a0180436c
+RUN sync.py head call GET git/ref/heads/muse/sz-jobs exit 2 HTTP 403 API rate limit exceeded 2026-12-17T15:49:43Z
+BLOCKED fresh sync / sync-set verification / picker / claim / commit: shared GitHub budget exhausted, hard stop, no retry
+DECIDE claim nothing, mint nothing; stale local snapshots named as stale, not fresh head
+SKIP lane_wake picker (no fresh state; running it on stale mirror would risk duplicate/false claim)

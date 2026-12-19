@@ -1,0 +1,9 @@
+session_id: Reviews-0238
+sync.py exit 0 head c9370ff80098c690776fa9548a93750800e4aeb9 todo 16 core_remaining 4945
+audit.py exit 0 instances 1162 CLAIMABLE=0 SUBMITTED/IN_REVIEW=0 missing_resp_file=51
+lane_wake.py --lane Reviews --worker Reviews-0238 --side noema --claim exit 3 NONE claimable resp_debt_picker=50
+grep resp_debt lane_wake.py exit 0 lines 898-906 wakes[:-1] newest pending not debt, off-by-one resolved
+DECIDE picked none, no picker fault, lane idle truthful at demand complete
+DECIDE prepare WAKEUP locally only per batcher rule, commit queued TLDR-0238, owner=main-batcher
+DECIDE queued-carry 0118/0208/0218/0228 closed landed; U8 pair/D97/park routed main per n-3073/r-2425
+SKIP mint/build/side:ravi/push/audio/team/HQ (worker layer + batcher rule)

@@ -1,0 +1,11 @@
+session_id: Learning-1247
+targeted sync head 7bbecab5623ed1aba5a204d685503527d9583566 quota 4775->4615 diff10 fetched10 exit0
+lane_wake --lane Learning --worker Learning-1247 --side noema --claim exit5 CRITIQUE pass5 PDF-STAMP80-U6-ravi-R10, no claim
+RUN mint_critique audit ravi-R10 exit0 HELD p4 C1/C4/C51/C66; partner noema-R10 audit exit0 identical p5
+RUN tree check exit0 pdf blob c1b691606048=pin at head, pdf_score_defb3b2b + unit-06 STAMPS.md absent at head
+RUN deps check exit0 RAISE10-R5 DONE, LEGIBILITY-R21 DONE, FRESH R20 REJECTED/R20-R KILLED, ASSEMBLE REG6 noema REJECTED
+DECIDE verdict flagged, held_on unmet, remint pair on blind-safe sha with skill pin
+RUN jobs.py critique PDF-STAMP80-U6-ravi-R10 --pass 5 --by Learning --side noema --verdict flagged exit0 ENG-critique-18002543 queued locally depth5
+audit condenser-role 0/1122, CLAIMABLE side:noema 0
+SKIP direct push: critique+TLDR not claim/seal/review/resp class; prepared locally for main batcher
+RUN OPS-LANE-TLDR v12 deliverable1 check on prepared TLDR (see wake report checks line)

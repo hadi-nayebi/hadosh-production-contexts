@@ -1,0 +1,14 @@
+session_id: learning-0117-worker-141139cb
+RUN quota check GET /rate_limit exit 0 remaining 4959/5000
+RUN sync.py targeted diff-first fetch 46 exit 0 head cd0b97b5 (copy truncated, repaired hardlink copy)
+RUN sync.py second targeted fetch 46 exit 0 head 141139cb4ba2dbcde495cf84a8b611e93ef9f6f3 sync-set sha-ok job_instances_top 1027/1027 learning_tldr 312/312 core_jobs 78/78
+RUN read OPS-LANE-TLDR v12 + OPS-LANE-RESPOND v15 + lanes.noema.yaml Learning=condenser
+RUN lane_wake.py --lane Learning --worker Learning-0117 --side noema --claim exit 5 critique PDF-FRESH-CHECK-U10-noema-R13 pass 2, killed PDF-SEG-DRAFT-U4S1-noema-CAL2, resp-debt debt=2 oldest 20261217-1257
+RUN mint_critique.py audit --ids PDF-FRESH-CHECK-U10-noema-R13 exit 0 C51 skill_sha mismatch
+RUN sha256sum 6 pinned inputs exit 0 all match minted pins
+RUN jobs.py critique PDF-FRESH-CHECK-U10-noema-R13 --pass 2 --by Learning --side noema --verdict flagged --no-commit exit 0
+DECIDE verdict flagged: stale skill_sha pin only defect, other pins/type/pair verified
+DECIDE prepare locally for main-batcher, no gh_batch push, no approval card
+DECIDE kill-flip in manifest for main dedupe vs fresh head
+SKIP minting (lanes never mint, 0 condenser instances ever)
+SKIP audio/inbox/team/HQ post (worker layer)

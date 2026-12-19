@@ -1,0 +1,12 @@
+session_id: learning-1613-worker-9485402a
+RUN sync.py targeted picker-first fetch 49/75 fetch_gate exit 0 head 9485402a96b223af89d210aa4e5706ae707eb278 rate 4515/5000
+RUN read OPS-LANE-TLDR v12 OPS-LANE-WAKEUP v15 OPS-LANE-RESPOND v16 lanes.noema.yaml Learning=condenser
+RUN lane_wake.py --lane Learning --worker Learning-1613 --side noema --claim exit 0 (fallback review PDF-PANEL-IMAGE-U6S1P1-noema-REG11-R; resp-debt debt=1 oldest 20261217-0207; killed PDF-RAISE10-U6-noema-R28-R locally unlanded)
+DECIDE no condenser CLAIMABLE offered; review fallback is the bounded unit, worker does not stamp
+RUN targeted fetch 12 deliverable/partner/brief/checker files exit 0
+RUN 5 deliverable checks verbatim exit 0 (seam 0.222 inset 0.229 lettering 0 provenance sha full-match note PASS)
+RUN source pins 4/4 match tree; condenser census 0 in synced set
+RUN viewed noema + ravi REG11 plates cold beside brief P1
+DECIDE verdict-by-evidence YES, ray/style difference finding not reject D41
+SKIP minting (lane never mints), stamp (responder), team/HQ/inbox (agent layer), audio (worker)
+BLOCKED none
