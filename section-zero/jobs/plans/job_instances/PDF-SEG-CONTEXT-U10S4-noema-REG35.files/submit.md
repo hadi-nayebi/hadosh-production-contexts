@@ -1,0 +1,2 @@
+instance: PDF-SEG-CONTEXT-U10S4-noema-REG35
+result: context pack built for unit-10 S4 (P16-P18, B094.2/B088/B088.1) from locked transcript and DONE segments; one Purpose claim, carry_in unit-10/S3, standards T1-T4 V1-V45 whole groups, all claims cited at 863c8a204b18; silent slow pull back from the center, path just traveled comes into view, every step of that ride was boat's direction, no S3 invention/idea/ness-itself repeat and no S5 origin/dimension material
