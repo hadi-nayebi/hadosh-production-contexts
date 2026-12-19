@@ -1,0 +1,18 @@
+[
+ {
+  "job_id": "TLDR-0442a",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/PDF-SEG-CONTEXT.fix.v12.lock"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint PDF-SEG-CONTEXT-U11S2-ravi-REG19 pass1 fixed, Context-builder regression first S2",
+  "enqueued_at": 1797673554.6366744
+ }
+]
