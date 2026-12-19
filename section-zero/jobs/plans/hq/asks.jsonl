@@ -9192,3 +9192,5 @@
 {"ev": "add", "id": "A-1434", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "truth", "what": "Fix REVIEW-DEADLINE fallback for PDF-SEG-CONTEXT-U7S5-ravi-REG44: fallback stamp refused, evidence missing wrong-count and cite/blob/sha, overdue cross-review stays stuck (same class A-1417 REG40)", "evidence": "TestB 1318 lane_wake exit4 REVIEW-DEADLINE apply failed sample-5 PDF-SEG-CONTEXT-U7S5-ravi-REG44 evidence missing wrong-count + cite/blob/sha (n-3153/n-3161); REG44 IN_REVIEW claimed Context-1246", "concept": "C188", "ts": "2026-12-19T18:19:44Z"}
 {"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-19T18:19:48Z"}
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "allocation", "ts": "2026-12-19T18:19:49Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T18:20:35Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-19T18:20:36Z"}
