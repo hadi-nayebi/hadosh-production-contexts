@@ -1,0 +1,24 @@
+session_id: ctx-worker-20261219-1229-c29f8fa3
+12:29:04 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=12 FETCH_HEAD && git log -1 --oneline FETCH_HEAD
+12:29:07 step 1 EXIT 0 5228b0084802
+12:29:07 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+12:29:07 step 2 EXIT 0 seen
+12:29:07 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+12:29:07 step 3 EXIT 0 🔴 REPEATED A-53 LANE · Review fallback cannot rerun diff_scope deliverable check: needs seal-time BEFORE_DIR/AFTER_DIR not present at review · evidence: Context 1923 ASSET-ADOPT-U6T-ravi-R5 checks 0,2 exit 0, check1 diff
+12:29:07 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+12:29:07 step 4 EXIT 0 truth
+12:29:07 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1229 --side ravi --claim
+12:29:12 step 5 EXIT 4 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+12:29:28 step 6 RUN census plans/job_instances/*.md lifecycle/side + REG40-43 front matter + prev 1223 resp presence
+12:29:29 step 6 EXIT 0 counts={('HELD', 'noema'): 2, ('HELD', 'pool'): 35, ('HELD', 'ravi'): 3, ('CLAIMABLE', 'noema'): 2, ('IN_REVIEW', 'ravi'): 1, ('PENDING', 'noema'): 2, ('PENDING', 'ravi'): 2}
+12:29:29 step 7 RUN grep -H -E '^(lifecycle|claimed_by|side):' plans/job_instances/PDF-SEG-CONTEXT-U6S4-*-REG40.md plans/job_instances/PDF-SEG-CONTEXT-U7S2-*-REG41.md plans/job_instances/PDF-SEG-CONTEXT-U7S3-*-REG42.md plans/job_instances/PDF-SEG-CONTEXT-U7S4-*-REG43.md
+12:29:29 step 7 EXIT 0 plans/job_instances/PDF-SEG-CONTEXT-U6S4-noema-REG40.md:lifecycle: CLAIMABLE
+12:29:29 step 8 RUN cd ~/workspace/section-zero/repo && git log -3 --oneline FETCH_HEAD && git show FETCH_HEAD:section-zero/jobs/plans/job_instances/PDF-SEG-CONTEXT-U7S2-ravi-REG41.md 2>/dev/null | grep -E '^(lifecycle|claimed_by|side):' || git ls-tree -r --name-only FETCH_HEAD | grep REG41 | head
+12:29:29 step 8 EXIT 0 5228b00848 batch 12:28:17: 3 jobs (+734 -341 lines, 5 files)
+12:29:29 step 9 RUN pgrep -af pusher.py | head -5; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr | wc -l; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr | grep -E 'A-1405|A-53 ' | head -5
+12:29:30 step 9 EXIT 0 92553 /bin/sh -c pgrep -af pusher.py | head -5; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr | wc -l; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr | grep -E 'A-1405|A-53 ' | head -5
+12:30:11 DECIDE picked none exit4; REG41-ravi now DONE (noema cross), REG40-ravi IN_REVIEW awaits noema cross, noema REG40+REG41 CLAIMABLE unpicked, REG42 PENDING pass2 owed noema; no owed review/cross/pass2 this lane; A-1405 already carries starvation, no duplicate ask
+12:30:23 step 10 RUN OPS-LANE-WAKEUP deliverable1 check on 20261219-1229.md
+12:30:23 step 10 EXIT 0 deliverable1 check 
+12:30:23 step 11 RUN python3 plans/context/jobcommit.py TLDR-1229 "Context 1229 picked none exit4 REG41-ravi DONE" --files plans/hq/lane_wakeup/Context/20261219-1229.md plans/hq/lane_wakeup/Context/20261219-1229.session.log plans/hq/asks.jsonl --author ravi
+12:30:27 step 11 EXIT 0 2026-12-19 12:30:27 QUEUED TLDR-1229 catalog/done (rowless): Context 1229 picked none exit4 REG41-ravi DONE (3 files, depth 2)
