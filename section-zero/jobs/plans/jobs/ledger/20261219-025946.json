@@ -1,0 +1,39 @@
+[
+ {
+  "job_id": "TLDR-0256",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-0256-resp.md",
+   "hq/lane_wakeup/Context/20261219-0256-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 0256",
+  "enqueued_at": 1797667104.2577689
+ },
+ {
+  "job_id": "TLDR-0255",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2431.lock",
+   "hq/inbox_ravi/r-2431.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 14,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 0255: answer n-3075 row60 landed + batch_gate 281/281, hourly rates, asks",
+  "enqueued_at": 1797667109.9311502
+ }
+]
