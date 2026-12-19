@@ -1,0 +1,17 @@
+session_id: worker-TestB-20261219-1101-ab4b644b
+11:02:38 step 0 DECIDE stamp 20261219-1101; fresh fetch exit 0 head 7c15744604; read OPS-LANE-WAKEUP v15 + prev TLDR 1058 (resp-debt 8)
+11:02:38 step 1 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1101 --side ravi --claim
+11:02:45 step 1 EXIT 4
+11:02:55 step 2 RUN grep -H -E ^(lifecycle|claimed_by|side_review|reviewed_by) plans/job_instances/PDF-SEG-CONTEXT-U10S6-ravi-REG37.md plans/job_instances/PDF-SEG-CONTEXT-U6S2-ravi-REG38.md plans/job_instances/PDF-SEG-CONTEXT-U6S2-noema-REG38.md
+11:02:55 step 2 EXIT 0
+11:02:55 step 3 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+11:02:55 step 3 EXIT 0
+11:03:01 step 4 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+11:03:01 step 4 EXIT 0
+11:03:01 step 5 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+11:03:02 step 5 EXIT 0
+11:03:15 step 6 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind MINT --resp production --concept C149 --what Mint claimable ravi-side test work for TestB: lane_wake exit4 NONE claimable 1101, ravi REG37/REG38 IN_REVIEW awaiting noema cross-review, noema REG38 DONE, 0 eligible for TestB --evidence TestB 1101 lane_wake exit4 NONE claimable, resp-debt 8 oldest 20261218-1603, fresh head 7c15744604
+11:03:16 step 6 EXIT 0
+11:03:47 step 7 DECIDE picked none exit4 is mint fault not lane-map: both candidates own-side IN_REVIEW bound to noema xrev; TLDR critiqued twice (bound lines once, none/none stamps, 1/1, queued id)
+11:03:47 step 7 RUN python3 plans/context/jobcommit.py TLDR-B1101 TestB wakeup 1101 picked none exit4 starved, A-1385 --files plans/hq/lane_wakeup/TestB/20261219-1101.md plans/hq/lane_wakeup/TestB/20261219-1101.session.log plans/hq/asks.jsonl --author ravi
+11:03:49 step 7 EXIT 0

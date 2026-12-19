@@ -8819,3 +8819,21 @@
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-19T15:56:33Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T15:56:35Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-19T15:56:35Z"}
+{"ev": "seen", "job": "sz-manifesto-hourly", "ts": "2026-12-19T15:59:11Z"}
+{"ev": "lens", "job": "sz-manifesto-hourly", "resp": "growth", "ts": "2026-12-19T15:59:11Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T15:59:12Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-19T15:59:12Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T15:59:29Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-19T15:59:29Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T15:59:51Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-19T15:59:51Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T15:59:51Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-19T15:59:51Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T16:02:43Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-19T16:02:44Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T16:02:55Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-19T16:03:02Z"}
+{"ev": "add", "id": "A-1385", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint claimable ravi-side test work for TestB: lane_wake exit4 NONE claimable 1101, ravi REG37/REG38 IN_REVIEW awaiting noema cross-review, noema REG38 DONE, 0 eligible for TestB", "evidence": "TestB 1101 lane_wake exit4 NONE claimable, resp-debt 8 oldest 20261218-1603, fresh head 7c15744604", "concept": "C149", "ts": "2026-12-19T16:03:16Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T16:03:59Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-19T16:03:59Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-19T16:04:08Z"}

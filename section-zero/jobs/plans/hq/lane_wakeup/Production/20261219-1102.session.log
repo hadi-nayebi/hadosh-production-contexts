@@ -1,0 +1,20 @@
+session_id: prod-worker-20261219110226-155044
+11:02:40 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log --oneline -1 FETCH_HEAD
+11:02:43 step 1 EXIT 0 4dd60e4af4 batch 11:02:34: 6 jobs (+275 -11 lines, 12 files) 
+11:02:43 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+11:02:43 step 2 EXIT 0 seen 
+11:02:43 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+11:02:44 step 3 EXIT 0 🔴 REPEATED A-123 WORKER · apply Hadi 23:28 PDF focus to testing slots: ASSET-ADOPT waits, only PDF-chain types in testing; regenerate PIPELINE so slots show it · evidence: Production 2329 lane_wa
+11:02:44 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+11:02:44 step 4 EXIT 0 production 
+11:02:56 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1102 --side ravi --run-kind production --claim
+11:03:00 step 5 EXIT 3 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Production debt=5 oldest 20261218-0110: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the missing resps NONE claimable. 
+11:03:17 step 6 RUN bash -c grep -h "^lifecycle:" plans/job_instances/*.md | sort | uniq -c; echo ---prod---; grep -l "^run_kind: production" plans/job_instances/*.md | wc -l; grep -A0 -h "^lifecycle:" $(grep -l "^run_kind: production" plans/job_instances/*.md) | sort | uniq -c
+11:03:17 step 6 EXIT 0      27 lifecycle: CANCELLED     855 lifecycle: DONE      40 lifecycle: HELD     249 lifecycle: INVALIDATED       2 lifecycle: IN_REVIEW      21 lifecycle: KILLED      36 lifecycle: REJECTED ---prod--
+11:03:17 step 7 RUN bash -c for id in PDF-SEG-CONTEXT-U10S6-noema-REG37 PDF-SEG-CONTEXT-U6S2-noema-REG38 PDF-SEG-CONTEXT-U10S6-ravi-REG37 PDF-SEG-CONTEXT-U6S2-ravi-REG38; do echo $id; grep -E "^(lifecycle|claimed_by|run_kind):" plans/job_instances/$id.md 2>&1; done
+11:03:17 step 7 EXIT 0 PDF-SEG-CONTEXT-U10S6-noema-REG37 lifecycle: DONE claimed_by: Forward-1033 run_kind: test PDF-SEG-CONTEXT-U6S2-noema-REG38 lifecycle: DONE claimed_by: Forward-1048 run_kind: test PDF-SEG-CONTEXT-U10S6
+11:03:17 step 8 RUN bash -c grep -m1 -i generated plans/plan/PIPELINE.md 2>/dev/null || find plans -name PIPELINE.md | head; grep -i -m5 "GRADUATED NO PRODUCTION\|PRODUCTION CAUGHT UP\|claimable" plans/plan/PIPELINE.md 2>/dev/null | head -20
+11:03:17 step 8 EXIT 0 # PIPELINE — testing / graduated / next (generated 2026-12-19T11:54:47Z by core/jobs/pipeline.py; do not hand-edit) Instances 1198: CANCELLED 27, CLAIMABLE 2, DONE 819, HELD 40, INVALIDATED 249, IN_
+11:03:35 DECIDE picked none exit3; production 0 open (DONE267 HELD37), noema REG37/38 DONE since 1059 so xrev owed 0; caught up, A-1372 mint owed
+11:03:35 step 9 RUN python3 plans/context/jobcommit.py TLDR-P1102 wakeup --files TLDR+log --author ravi
+11:03:36 step 9 EXIT 0 queued TLDR-P1102
