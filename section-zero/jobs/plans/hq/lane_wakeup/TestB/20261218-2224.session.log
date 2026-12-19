@@ -1,0 +1,28 @@
+session_id: a92c26a8-cfd6-4579-a535-b9061c764204
+22:24:28 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+22:24:32 step 1 EXIT 0 no output
+22:24:32 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+22:24:33 step 2 EXIT 0 seen
+22:24:49 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+22:24:50 step 3 EXIT 0 A-1079 MINT · Mint claimable ravi test work for TestB or fix mint-on-empty silence: lane_wake exit3 NONE claimable tenth consecutive wake (2152/2155/2157/2200/2204/2207/2212/2215/2
+22:24:50 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+22:24:50 step 4 EXIT 0 production
+22:24:57 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2224 --side ravi --claim
+22:25:11 step 5 EXIT 3 NONE claimable.
+22:25:22 step 6 RUN python3 -c 
+import glob,re,collections
+c=collections.Counter(); total=0
+for f in glob.glob('plans/job_instances/*.md'):
+ total+=1; t=open(f,errors='ignore').read(4000)
+ m=re.search(r'^lifecycle: (\S+)',t,re.M)
+ if m: c[m.group(1)]+=1
+print('total',total,dict(c))
+print('SUBMITTED',c['SUBMITTED'],'IN_REVIEW',c['IN_REVIEW'],'CLAIMABLE',c['CLAIMABLE'])
+
+22:25:23 step 6 EXIT 0 SUBMITTED 0 IN_REVIEW 0 CLAIMABLE 0
+22:25:36 step 7 RUN bash -c grep -h '^lifecycle:' plans/job_instances/*.md | sort | uniq -c
+22:25:36 step 7 EXIT 0      34 lifecycle: REJECTED
+22:25:36 DECIDE picked none exit3; census 0 SUBMITTED/IN_REVIEW/CLAIMABLE so no owed review/xrev/pass2; file MINT ask per ask contract
+22:25:45 step 8 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind MINT --resp production --concept C149 --what Mint claimable ravi test work for TestB or fix mint-on-empty silence: lane_wake exit3 NONE claimable eleventh consecutive wake (2152/2155/2157/2200/2204/2207/2212/2215/2218/2221/2224), no mint-on-empty line, resp-debt 5 --evidence TestB 2224 lane_wake exit3 NONE claimable, running own none, blocked own none, ESCALATION resp-debt debt=5 oldest 20261218-1603, census 0 SUBMITTED/IN_REVIEW/CLAIMABLE in 1155; repeats A-1066/A-1067/A-1068/A-1070/A-1071/A-1074/A-1075/A-1076/A-1078/A-1079
+22:25:46 step 8 EXIT 0 A-1081
+22:26:14 step 9 RUN write TLDR 20261218-2224.md and jobcommit TLDR-B2224

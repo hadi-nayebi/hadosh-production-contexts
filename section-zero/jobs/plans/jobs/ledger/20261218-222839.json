@@ -1,0 +1,107 @@
+[
+ {
+  "job_id": "TLDR-2223",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-2223-resp.md",
+   "hq/lane_wakeup/Context/20261218-2223-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 35,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 2223",
+  "enqueued_at": 1797650758.924532
+ },
+ {
+  "job_id": "TLDR-P2223",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-2223.md",
+   "hq/lane_wakeup/Production/20261218-2223.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 35,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 2223 picked none caught up",
+  "enqueued_at": 1797650761.2468216
+ },
+ {
+  "job_id": "TLDR-B2224",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-2224.md",
+   "hq/lane_wakeup/TestB/20261218-2224.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 47,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup 2224 picked none exit3 eleventh starved wake",
+  "enqueued_at": 1797650783.5273976
+ },
+ {
+  "job_id": "TLDR-2225",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-2224-resp.md",
+   "hq/lane_wakeup/TestB/20261218-2224-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 2224 accept",
+  "enqueued_at": 1797650825.528751
+ },
+ {
+  "job_id": "DEV-2224",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2362.lock",
+   "hq/inbox_ravi/r-2362.md"
+  ],
+  "deletes": [],
+  "lines_added": 8,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "deviation round29: DONE 0/10, deviation 305/461, 10 agreed, D98, r-2362",
+  "enqueued_at": 1797650828.3454232
+ },
+ {
+  "job_id": "SWEEP-2228",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261218-2225__context__2225.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

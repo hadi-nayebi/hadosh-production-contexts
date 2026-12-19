@@ -1,0 +1,13 @@
+session_id: prod-worker-2223-20261218-b91c
+22:23:20 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+22:23:25 step 1 EXIT 0 head e9b65f7b93 batch 22:22:08
+22:23:40 step 2 RUN python3 plans/hq/asks.py seen/open/lens --job sz-prod-lane-tldr
+22:24:10 step 2 EXIT 0 open 191 all REPEATED A-123..A-1043; lens allocation
+22:24:31 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2223 --side ravi --run-kind production --claim
+22:24:44 step 3 EXIT 3 NONE claimable; ESCALATION resp-debt debt=3 oldest 20261218-0110; running own none
+22:25:10 step 4 RUN production census over plans/job_instances (run_kind production, last lifecycle)
+22:25:12 step 4 EXIT 0 DONE266 HELD37 REJECTED5 INVALIDATED10 CANCELLED5 claimable0 submitted0 live0; HELD C173 calibration
+22:25:20 step 5 RUN read U6/U7/U8 STATUS.json
+22:25:21 step 5 EXIT 0 U6 v6 pending; U7 v3 71; U8 v4 81 no hadi vs Hadi 30
+22:26:00 step 6 RUN write 20261218-2223.md + session log, jobcommit TLDR-P2223
+DECIDE caught up not mint fault: HELD37 are C173 calibration holds, no owed-unminted graduated production; no MINT ask, capacity to graduation/U6-U8 under A-1007
