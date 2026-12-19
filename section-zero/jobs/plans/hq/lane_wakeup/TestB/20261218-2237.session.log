@@ -1,0 +1,8 @@
+session_id: sz-testb-20261218-2237-worker
+22:37:30 step 1 RUN git fetch repo + asks seen/open/lens + lane_wake claim
+22:38:12 step 1 EXIT done picker+asks above
+22:39:03 step 2 RUN census + asks add fifteenth
+22:39:04 step 2 EXIT ask added
+22:40:00 step 3 DECIDE picked none exit3; no owed reviews (census 0 SUBMITTED/IN_REVIEW/CLAIMABLE in 1155); write TLDR MINIMAL, queue jobcommit
+22:40:00 step 3 RUN write TLDR + jobcommit TLDR-B2237
+22:39:37 step 3 EXIT jobcommit queued

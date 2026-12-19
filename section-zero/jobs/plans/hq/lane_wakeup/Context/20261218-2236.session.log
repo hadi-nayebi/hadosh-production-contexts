@@ -1,0 +1,16 @@
+session_id: e2e20be3-3b50-4328-b678-ffc73ad12ec2
+22:36:49 step 0 RUN mkdir/date/uuid; read OPS-LANE-WAKEUP v15; read prev 2233 TLDR+log
+22:36:49 step 0 EXIT 0 stamp 20261218-2236 prev picked-none exit3
+22:36:59 step 1 RUN git fetch repo muse/sz-jobs; asks.py seen/open/lens --job sz-ctx-lane-tldr
+22:37:21 step 1 EXIT 128 fetch shallow.lock held by concurrent lane; asks seen/open exit0 144 lines lens production; retrying fetch
+22:37:21 step 2 RUN git fetch repo muse/sz-jobs retry
+22:37:50 step 2 EXIT 0 fetch retry ok FETCH_HEAD f1b936d8bd
+22:37:50 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2236 --side ravi --claim
+22:38:16 step 3 EXIT 3 NONE claimable resp-debt 6 oldest 20261216-0944
+22:38:16 step 4 RUN lifecycle census plans/job_instances recursive
+22:39:03 step 4 EXIT 0 census DONE791 INVALIDATED242 HELD40 REJECTED34 CANCELLED27 KILLED21 zero CLAIMABLE/SUBMITTED/IN_REVIEW
+22:39:03 DECIDE picked none exit3 is mint fault repeat A-1069, no duplicate ask; lens production checked against census
+22:39:03 step 5 RUN write TLDR 20261218-2236.md; python shape check picked-none coherence
+22:39:04 step 5 EXIT 0 TLDR shape ok
+22:39:04 step 6 RUN python3 plans/context/jobcommit.py TLDR-2236 Context wakeup picked none --files TLDR sessionlog --author ravi
+22:39:14 step 6 EXIT 0 queued TLDR-2236 depth 1
