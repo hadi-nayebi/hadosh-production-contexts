@@ -1408,6 +1408,28 @@ def check_objective_round_label(tid, fill):
         raise SystemExit(f"mint {tid}: objective round label {got} != instance_id {iid} round {want} — stale copy-mint objective; fix the label to {want} before minting (A-275)")
     return want
 
+def chain_makers_required(fm):
+    """C208 (n-3148/n-3149/n-3150, agreed two doors): a round whose type
+    contract excludes its makers by name must carry chain_makers, or the
+    exclusion excludes nobody and a maker can review its own chain.
+    The contract is read from the type/instance fields, never the role
+    alone: do_not_pick_when naming chain_makers (PDF-FRESH-CHECK,
+    JSON-REVIEW, PDF-RAISE10), or a reviewer-role type declaring
+    chain_makers in instance_fill (PDF-LEGIBILITY). Reviewer-role types
+    with no chain contract (OPS-LANE-RESPOND, REV-*) name no makers to
+    exclude and stay mintable/pickable without the mark; the approved-
+    anchor calibration shape (maker_run approved-anchor, LEGIBILITY
+    anchor mode) has no producer by design and chain_makers=[] there."""
+    if str(fm.get("maker_run") or "") == "approved-anchor": return False
+    if "chain_makers" in str(fm.get("do_not_pick_when") or ""): return True
+    return fm.get("default_lane") == "reviewer" and \
+        "chain_makers" in declared_fill_keys(fm.get("instance_fill") or [])
+
+def chain_makers_present(fm):
+    _cm = fm.get("chain_makers")
+    return isinstance(_cm, list) and bool(_cm) and all(
+        isinstance(_e, str) and _e.strip() for _e in _cm)
+
 def mint(tid, fill):
     tfm, body = read(type_path(tid))
     for k in ("objective", "source", "target_files"):
@@ -1455,6 +1477,18 @@ def mint(tid, fill):
         raise SystemExit(f"mint {tid}: declared instance_fill missing/null/empty {missing} — refill from producer instances, never mint unsealable (r-1025)")
     if fill.get("run_kind") and not str(fill.get("side") or "").strip():
         raise SystemExit(f"mint {tid}: run_kind {fill.get('run_kind')!r} without side — side-less instance is pickable by neither team (r-1025)")
+    # C208 mint bind (n-3148: mint is the primary door, makers are known
+    # there): a reviewer-role round whose type contract names chain_makers
+    # (chain_makers_required) refuses at birth with the mark missing/
+    # empty/garbage — the declared-fill gate above lets [] through, and
+    # an empty list excludes nobody at pick time (lane_wake read it as
+    # `or []`), so a maker could be handed its own chain to judge.
+    # Read the contract from the TYPE file, never the fill, so a fill
+    # stamping default_lane/do_not_pick_when cannot evade it; only the
+    # fill's maker_run may claim the approved-anchor shape.
+    if chain_makers_required(dict(tfm, maker_run=fill.get("maker_run"))) \
+            and not chain_makers_present(fill):
+        raise SystemExit(f"mint {tid}: chain_makers missing/empty — this reviewer-role round's type contract excludes its makers by name (do_not_pick_when/instance_fill), so the mark must name every maker_run of the chain at mint; an empty chain_makers excludes nobody and a maker could judge its own work (C208)")
     # MAIN-1743a (r-1230/n-2251/n-2262, both leads agreed): ASSET-ADOPT
     # test rounds write a per-side registry copy so same-input rounds on
     # both sides do not collide on duplicate-adoption refusal. The copy
@@ -4230,6 +4264,30 @@ def selftest():
     assert not os.path.exists(_wp31); ok += 1  # refusals wrote nothing
     write(_wp31, dict(_own, side="ravi", run_kind="test", chain_makers=["Context-1132"], paired_makers=["Production"], not_by=["Context-0330"]), "body"); ok += 1  # maker marks land
     write(_wp31, dict(_own, side="ravi", run_kind="test", chain_makers=None, paired_makers=[], not_by=[]), "body"); ok += 1  # absent/None/empty lands
+    # C208 mint bind plants: reviewer-role round naming chain_makers in
+    # do_not_pick_when refuses empty/absent at mint, passes with makers;
+    # reviewer type declaring it in instance_fill (LEGIBILITY shape)
+    # refuses empty unless approved-anchor; reviewer type with no chain
+    # contract (RESPOND shape) mints without the mark.
+    write(os.path.join(TYPES, "json", "T-CHAINREV.md"), {"type_id": "T-CHAINREV", "version": 1, "kind": "atomic",
+          "default_lane": "reviewer", "side_chats": ["reviewer"], "estimated_minutes": 8,
+          "do_not_pick_when": "the worker is in chain_makers",
+          "instance_fill": ["objective", "source", "target_files", "chain_makers"]}, "# body\n")
+    _cr = {"objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"],
+           "run_kind": "test", "side": "ravi"}
+    ok += expect_fail(mint, "T-CHAINREV", dict(_cr, instance_id="CHAINEMPTY", chain_makers=[]))  # C208 empty refuses at birth
+    ok += expect_fail(mint, "T-CHAINREV", dict(_cr, instance_id="CHAINABSENT"))  # C208 absent refuses
+    ok += expect_fail(mint, "T-CHAINREV", dict(_cr, instance_id="CHAINGARBAGE", chain_makers="Context-0001"))  # C208 garbage refuses
+    assert mint("T-CHAINREV", dict(_cr, instance_id="CHAINOK", chain_makers=["Context-0001"])) == "CHAINOK"; ok += 1  # C208 makers named mints
+    write(os.path.join(TYPES, "json", "T-CHAINLEG.md"), {"type_id": "T-CHAINLEG", "version": 1, "kind": "atomic",
+          "default_lane": "reviewer", "side_chats": ["builder", "reviewer"], "estimated_minutes": 8,
+          "do_not_pick_when": "maker would review own work",
+          "instance_fill": ["objective", "source", "target_files", "maker_run", "chain_makers"]}, "# body\n")
+    ok += expect_fail(mint, "T-CHAINLEG", dict(_cr, instance_id="LEGEMPTY", maker_run="TestB-0001", chain_makers=[]))  # C208 declared-fill reviewer empty refuses
+    assert mint("T-CHAINLEG", dict(_cr, instance_id="LEGANCHOR", maker_run="approved-anchor", chain_makers=[])) == "LEGANCHOR"; ok += 1  # C208 anchor calibration: no producer by design
+    write(os.path.join(TYPES, "json", "T-REVPLAIN.md"), {"type_id": "T-REVPLAIN", "version": 1, "kind": "atomic",
+          "default_lane": "reviewer", "side_chats": ["reviewer"], "estimated_minutes": 8}, "# body\n")
+    assert mint("T-REVPLAIN", dict(_cr, instance_id="REVPLAINOK")) == "REVPLAINOK"; ok += 1  # C208 no chain contract: no mark owed
     # BACKLOG-W2: ESCALATED exits — rehold to HELD (exact held_on note, strikes reset)
     # and kill to INVALIDATED with reason; reasonless both refused, nothing mutated.
     _er = {"type_id": "T-FIXTURE", "instance_id": "ESCREHOLD", "lifecycle": "ESCALATED", "history": [], "held_on": "PDF-STAMP80-U6-ravi-R10 DONE (Hadi U6 stamp, story order)", "chain_strikes": 2}

@@ -1,0 +1,57 @@
+[
+ {
+  "job_id": "TLDR-B1028",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-1028.md",
+   "hq/lane_wakeup/TestB/20261219-1028.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 42,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1028 picked none lane_wake exit3",
+  "enqueued_at": 1797694236.679282
+ },
+ {
+  "job_id": "TLDR-1029",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-1028-resp.md",
+   "hq/lane_wakeup/TestB/20261219-1028-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1028 accept",
+  "enqueued_at": 1797694264.2899656
+ },
+ {
+  "job_id": "TLDR-1018c",
+  "author": "ravi",
+  "files": [
+   "core/jobs/jobs.py",
+   "core/jobs/lane_wake.py",
+   "hq/_workclaims/jobs-engine.lock",
+   "hq/_workclaims/lane-wake.lock"
+  ],
+  "deletes": [],
+  "lines_added": 91,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C208 mint bind + picker legacy guard: reviewer-role rounds naming chain_makers refuse empty at mint and are never offered CLAIMABLE without the mark, planted tests both doors",
+  "enqueued_at": 1797694281.5566983
+ }
+]

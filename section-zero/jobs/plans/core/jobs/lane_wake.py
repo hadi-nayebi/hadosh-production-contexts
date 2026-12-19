@@ -485,6 +485,15 @@ def pickable_state(fm, run_kind=None, grads=None, holds=None):
     if fm.get("lifecycle") != "CLAIMABLE": return f"lifecycle {fm.get('lifecycle')}"
     if fm.get("held_on"): return "held_on set"
     if fm.get("claimed_by"): return "already claimed"
+    # C208 picker second door (n-3148): mint now refuses a reviewer-role
+    # round whose type contract names chain_makers with the mark empty,
+    # but a legacy CLAIMABLE minted before the bind would still be
+    # offered — chain_makers `or []` excludes nobody, so its own maker
+    # could be handed the check. Refuse to offer it, naming the missing
+    # mark; one rule here covers pick_all, idle fallback, other-side
+    # and --top (all judge through pickable_state).
+    if jobs.chain_makers_required(fm) and not jobs.chain_makers_present(fm):
+        return "chain_makers missing/empty: reviewer-role round names no makers (C208) — stamp chain_makers with every maker_run of the chain before pickup"
     try:   # GATE4-1415: a self-passed test round is not pickable (CLAIMABLE needs a real non-minting pass)
         import jobs as _jobs
         if "critique" in fm and not _jobs.critique_gate_ok(fm): return "critique gate (no genuine non-minting pass)"   # pre-MINTCRIT rounds (no critique key) unchanged
@@ -2171,6 +2180,28 @@ def selftest():
     _cm2 = _fi("FC-ravi-R13", "reviewer"); _cm2[1]["chain_makers"] = ["TestB-1042", "Forward-1048"]
     _fb4, _ = idle_fallback_cands([_cm2], "Context", {"Context", "builder"}, "ravi")
     assert [c[2] for c in _fb4] == ["FC-ravi-R13"]; ok += 1                        # 198 non-maker lane still offered it
+    # C208 picker legacy guard plants: reviewer-role CLAIMABLE naming
+    # chain_makers in do_not_pick_when with the mark empty/absent is
+    # never offered (fallback or pick_all, reason names the mark);
+    # with makers it is offered to a non-maker; anchor calibration
+    # (maker_run approved-anchor, declared fill) stays offered.
+    _leg = _fi("FC-ravi-R20", "reviewer")
+    _leg[1].update(do_not_pick_when="the worker is in chain_makers", chain_makers=[])
+    _fb5, _ = idle_fallback_cands([_leg], "Context", {"Context", "builder"}, "ravi")
+    assert _fb5 == [] and "chain_makers" in pickable_state(_leg[1]); ok += 1        # C208 legacy empty never offered, mark named
+    _leg2 = _fi("FC-ravi-R21", "reviewer"); _leg2[1]["do_not_pick_when"] = "the worker is in chain_makers"
+    _o_leg, _s_leg = pick_all([C("FC-ravi-R21", run_kind="test", lifecycle="CLAIMABLE", default_lane="reviewer",
+                                  do_not_pick_when="the worker is in chain_makers")],
+                              "ravi", gate=lambda fm: None, grads={}, holds={}, lane="Reviews")
+    assert not _o_leg and "chain_makers" in _s_leg[0][1]; ok += 1                  # C208 legacy absent skipped in pick_all, mark named
+    _leg3 = _fi("FC-ravi-R22", "reviewer")
+    _leg3[1].update(do_not_pick_when="the worker is in chain_makers", chain_makers=["TestB-1042"])
+    _fb6, _ = idle_fallback_cands([_leg3], "Context", {"Context", "builder"}, "ravi")
+    assert [c[2] for c in _fb6] == ["FC-ravi-R22"]; ok += 1                         # C208 makers named: offered to non-maker
+    _anch = _fi("LEG-ravi-CAL1", "reviewer")
+    _anch[1].update(instance_fill=["objective", "maker_run", "chain_makers"],
+                    maker_run="approved-anchor", chain_makers=[])
+    assert pickable_state(_anch[1]) is None; ok += 1                               # C208 anchor calibration stays pickable
     _tl = top_listing([C("SP-ravi-R1", run_kind="test", lifecycle="CLAIMABLE", writer="Ravi", critique=[]),
                        C("CL-ravi-R1", run_kind="test", lifecycle="CLAIMABLE", claimed_by="Context-1500"),
                        C("OK-ravi-R1", run_kind="test", lifecycle="CLAIMABLE")], [], 3)

@@ -1,0 +1,18 @@
+session_id: testb-20261219-1028-deda53db
+10:28:42 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format='%H %s' FETCH_HEAD
+10:28:44 step 1 EXIT 0 fresh head b1a57e759b73
+10:28:52 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+10:28:52 step 2 EXIT 0 asks seen/open/lens in scratch/testb-1028-asks.txt
+10:29:09 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1028 --side ravi --claim
+10:29:23 step 3 EXIT 3 pick output in scratch/testb-1028-pick.txt
+10:29:35 step 4 RUN grep -l '^lifecycle: (CLAIMABLE|SUBMITTED|IN_REVIEW|PENDING|CLAIMED|RUNNING)' plans/job_instances/*.md with front-matter fields
+10:29:36 step 4 EXIT 0 queue scan in scratch/testb-1028-scan.txt
+10:29:43 step 5 RUN grep -A6 '^critique:' plans/job_instances/PDF-SEG-CONTEXT-U10S6-ravi-REG37.md plans/job_instances/PDF-SEG-CONTEXT-U10S6-noema-REG37.md
+10:29:43 step 5 EXIT 0 critique pass state above
+10:29:52 step 6 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind MINT --resp production --concept C149 --what 'Approve/mint claimable ravi-side test work for TestB: lane_wake exit3 NONE claimable 1028, only REG37 pair PENDING pass2 owed noema, 0 SUBMITTED/IN_REVIEW' --evidence 'TestB 1028 lane_wake exit3 NONE claimable, resp-debt 7 oldest 20261218-1603, fresh head b1a57e759b73'
+10:29:52 step 6 EXIT 0 ask added above
+10:30:06 DECIDE picked none: lane_wake exit3, 0 CLAIMABLE/SUBMITTED/IN_REVIEW owed, REG37 pair PENDING pass2 owed noema not TestB-eligible
+10:30:06 step 7 RUN write plans/hq/lane_wakeup/TestB/20261219-1028.md
+10:30:33 step 7 EXIT 0 TLDR written 2274 bytes
+10:30:33 step 8 RUN python3 plans/context/jobcommit.py TLDR-B1028 'TestB 1028 picked none lane_wake exit3' --files plans/hq/lane_wakeup/TestB/20261219-1028.md plans/hq/lane_wakeup/TestB/20261219-1028.session.log plans/hq/asks.jsonl --author ravi
+10:30:36 step 8 EXIT 0 jobcommit above
