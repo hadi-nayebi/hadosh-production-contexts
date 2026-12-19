@@ -1,0 +1,15 @@
+session_id: ctx-worker-202612190133-fd7285c0
+01:33:10 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15 + plans AGENTS
+01:33:20 step 1 EXIT 0 fetch ok, type read
+01:33:25 step 2 RUN asks.py seen/open/lens --job sz-ctx-lane-tldr
+01:33:30 step 2 EXIT 0 seen ok, open many repeated, lens allocation
+01:33:35 step 3 RUN cat previous 0128 wakeup+resp
+01:33:35 step 3 EXIT 0 picked none mint fault, resp paired
+01:34:03 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0133 --side ravi --claim
+01:34:17 step 4 EXIT 4 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none SKIPPED PDF-LEGIBILITY-U7-ravi-PROD-R: own-side SUBMITTED: its single review must be the 
+01:34:34 step 5 RUN census instances + asks open count + instance state PDF-LEGIBILITY-U7-ravi-PROD-R
+01:34:34 step 5 EXIT 0 census done
+01:34:59 step 6 RUN write TLDR 0133 picked none exit4
+01:34:59 step 6 EXIT 0 TLDR written
+DECIDE picked none mint fault, no duplicate ask, reuse A-1069
+01:35:10 step 7 RUN python3 plans/context/jobcommit.py TLDR-0133 Context wakeup picked none --files TLDR+session log --author ravi

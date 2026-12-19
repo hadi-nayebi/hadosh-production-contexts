@@ -1,0 +1,87 @@
+[
+ {
+  "job_id": "TLDR-0133",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-0133-resp.md",
+   "hq/lane_wakeup/Context/20261219-0133-resp.session.log",
+   "hq/lane_wakeup/Context/20261219-0133.md",
+   "hq/lane_wakeup/Context/20261219-0133.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 61,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context wakeup 0133 picked none mint fault"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 0133",
+  "enqueued_at": 1797662110.631081
+ },
+ {
+  "job_id": "ESC-ALARM-TESTB-LANE-20261219-0043-RESP",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/75801.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-19 02:05 EST",
+  "enqueued_at": 1797662151.7548525
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-2243-1218",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/75660.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-19 02:05 EST (62028)",
+  "enqueued_at": 1797662154.540577
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-2343-1218",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/75754.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-19 02:05 EST (62028)",
+  "enqueued_at": 1797662156.5266502
+ },
+ {
+  "job_id": "SWEEP-0136",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261219-0134__testb__0134.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
