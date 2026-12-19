@@ -8032,3 +8032,10 @@
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-19T11:05:33Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-19T11:05:38Z"}
 {"ev": "add", "id": "A-1253", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Delete+remint flawed REG21 pair (input_space S5 on S2, flagged in REG23 pass2) and refill TestB reservoir: after REG23 claim CLAIMABLE 0, PENDING 3 (REG21 ravi/noema, REG19 noema), REG13/REG22 IN_REVIEW blocked on other-side stamps/side_review", "evidence": "TestB 0604 claimed REG23 ravi, scan CLAIMABLE 0 PENDING 3 IN_REVIEW 4 SUBMITTED 0 pre-seal, resp-debt 6 oldest 20261218-1603, fresh head 023312279f8a, repeats A-37/A-1249", "concept": "C149", "ts": "2026-12-19T11:06:23Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T11:08:03Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-19T11:08:03Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T11:08:26Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-19T11:08:26Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T11:08:26Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-19T11:08:27Z"}
+{"ev": "add", "id": "A-1254", "job": "sz-testb-lane-tldr", "kind": "NOEMA", "resp": "production", "what": "Record critique pass 2 (non-minting side) on PDF-SEG-CONTEXT-U13S2-ravi-REG24 and -noema-REG24 so pair goes CLAIMABLE; picker offered TestB ravi already-recorded pass1 instead of naming pass2 owner", "evidence": "TestB 0607 lane_wake exit5 CRITIQUE pass1 noema-REG24, audit p1 clean both copies, jobs.py critique pass1 exit1 already recorded pass2 owed, minted_by ravi pass1 mint0604 clean, scan CLAIMABLE 0 PENDING 3 IN_REVIEW 3 SUBMITTED 1, resp-debt 6 oldest 20261218-1603, fresh head c1fdae3a52e5, repeats A-37/A-1253", "concept": "C434", "ts": "2026-12-19T11:08:50Z"}

@@ -2248,6 +2248,30 @@ def audit(iid, fm, cache, tv):
             if _err70:
                 f.append(("C70", f"deliverable {_d70.get('kind')} check does not shell-parse ({_err70})",
                           "delete both copies; fix the type check quoting, bump version, remint -- never hand-repair the instance check"))
+    # C71 input_space identity bind (n-3099/n-3104 REG21, r-2453 Ravi
+    # owns plant): clone-fill left input_space "unit-13 S5 ... first S5
+    # context regression" on an S2 round (scope/objective/check all S2)
+    # and audit passed it -- C69 binds descriptive sha tokens, nothing
+    # bound descriptive unit/segment tokens to scope. If input_space
+    # names any unit-NN / S<n> token, the scope unit/segment must be
+    # among them (contrast mentions like "distinct from S5" stay clean
+    # when the scope segment is also named). Open rounds only. Planted
+    # with the exact REG21 string; live sweep flags exactly that pair.
+    if lc in OPEN:
+        _is71 = str(fm.get("input_space") or "")
+        _sc71 = fm.get("scope") if isinstance(fm.get("scope"), dict) else {}
+        _un71 = re.fullmatch(r"unit-(\d{1,2})", str(_sc71.get("unit") or ""))
+        _sg71 = re.fullmatch(r"S(\d{1,2})", str(_sc71.get("segment") or ""))
+        _units71 = {u.lstrip("0") for u in re.findall(r"unit-(\d{1,2})\b", _is71)}
+        _segs71 = {s.lstrip("0") for s in re.findall(r"\bS(\d{1,2})\b", _is71)}
+        _bad71 = []
+        if _un71 and _units71 and _un71.group(1).lstrip("0") not in _units71:
+            _bad71.append(f"unit tokens {sorted(_units71)} vs scope {_sc71.get('unit')}")
+        if _sg71 and _segs71 and _sg71.group(1).lstrip("0") not in _segs71:
+            _bad71.append(f"segment tokens S{sorted(_segs71)} vs scope {_sc71.get('segment')}")
+        if _bad71:
+            f.append(("C71", f"input_space identity contradicts scope ({'; '.join(_bad71)}): {_is71[:110]!r} (stale clone-fill descriptive identity)",
+                      "delete both copies; remint with input_space naming the scope unit/segment, never hand-repair"))
     out = []
     for x in f:
         if x not in out:
@@ -4282,6 +4306,22 @@ def selftest():
     chk("C70 closed round exempt", not _c70(_old70, lifecycle="DONE"))
     chk("C70 in-review sealed-past-it copy flagged", _c70(_old70, lifecycle="IN_REVIEW"))
     chk("C70 unfilled placeholder check flagged", _c70("test $(git hash-object <transcript>) = <transcript_sha>"))
+    # C71 plants (n-3099 REG21 exact string): input_space S5 on S2 scope
+    def _c71(ispace, **over):
+        _fm = {"type_id": "PDF-SEG-CONTEXT", "lifecycle": "PENDING", "run_kind": "test",
+               "scope": {"unit": "unit-13", "segment": "S2"}, "input_space": ispace}
+        _fm.update(over)
+        return any(c == "C71" for c, *_ in audit("PDF-SEG-CONTEXT-U13S2-ravi-REG21", _fm, {}, {}))
+    chk("C71 exact REG21 input_space S5 on S2 flagged",
+        _c71("unit-13 S5 plain one-beat-per-panel segment (PDF-SEGMENT-U13-ravi-PROD); first S5 context regression"))
+    chk("C71 reminted S2 input_space clean",
+        not _c71("unit-13 S2 early segment, prev S1 (PDF-SEGMENT-U13-ravi-PROD); first S2 context regression"))
+    chk("C71 wrong unit flagged", _c71("unit-12 S2 segment"))
+    chk("C71 contrast mention with scope named clean",
+        not _c71("unit-13 S2 segment, distinct from S5 regression"))
+    chk("C71 no identity tokens clean", not _c71("plain one-beat-per-panel segment"))
+    chk("C71 closed round exempt",
+        not _c71("unit-13 S5 segment", lifecycle="DONE"))
     print(f"mint_critique selftest {ok}/{ok + bad}")
     return 0 if bad == 0 else 1
 
