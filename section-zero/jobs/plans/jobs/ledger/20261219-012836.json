@@ -1,0 +1,39 @@
+[
+ {
+  "job_id": "TLDR-B0122r",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0122-resp.md",
+   "hq/lane_wakeup/TestB/20261219-0122-resp.session.log",
+   "hq/team_ravi/testb-20261219-0125__testb__0125.md",
+   "jobs/ctx/TLDR-B0122r.md"
+  ],
+  "deletes": [],
+  "lines_added": 56,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 0122 resp accept picked none",
+  "enqueued_at": 1797661604.1578634
+ },
+ {
+  "job_id": "SWEEP-0128",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0120-resp.md",
+   "hq/team_ravi/production-20261219-0124__production__0124.md"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
