@@ -85,7 +85,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: OPS-LANE-WAKEUP-noema-R15
 type_version: 15
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'Test round R15 OPS-LANE-WAKEUP v15 skill-injected (accept_output false): the next real wake of the named lane runs as this test instance with the owner-accepted convention skill injected; report
   judged against git. Aspect this round: mint-starvation recovery pick - after the 0259 picked-none census (zero CLAIMABLE, repeat A-1069/A-1105) this reservoir refill is the first claimable work, so the
@@ -121,9 +121,9 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-maker_run: ''
+claimed_by: Execute-0334
+claimed_at: '2026-12-19T08:35:52+00:00'
+maker_run: Execute-0334
 held_since: ''
 held_minutes: 0
 done_at: ''
@@ -163,7 +163,8 @@ critique:
 history:
 - 2026-12-19T08:26:24+00:00 PLANNED->PENDING minted
 - 2026-12-19T08:31:32+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-19T08:35:52+00:00 CLAIMABLE->CLAIMED by Execute-0334
+kill_at: '2026-12-19T08:55:52+00:00'
 ---
 
 # OPS-LANE-WAKEUP — Side-chat wakeup job: pick one pending job, run it, drop a wakeup report with actions
