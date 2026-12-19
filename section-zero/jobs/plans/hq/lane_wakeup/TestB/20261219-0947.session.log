@@ -1,0 +1,14 @@
+session_id: testb-worker-20261219-0947-508810269
+09:47:15 step 1 RUN git fetch repo muse/sz-jobs + asks seen/open/lens
+09:47:16 step 1 EXIT 0 fetch+asks done
+09:47:21 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0947 --side ravi --claim
+09:47:26 step 2 EXIT 0 lane_wake output saved scratch
+09:47:36 step 3 RUN lane_wake --help + owed review scan
+09:47:37 step 3 EXIT 0 owed scan done
+09:48:07 step 4 RUN asks.py add MINT picked-none 0947
+09:48:07 step 4 EXIT 0 ask added
+09:48:21 DECIDE picked none exit4 legitimate: REG35 ravi IN_REVIEW awaiting noema xrev, noema CLAIMED Forward-0945, no owed review for TestB; mint ask A-1356
+09:48:21 step 5 RUN write TLDR 20261219-0947.md
+09:48:21 step 5 EXIT 0 TLDR written
+09:48:21 step 6 RUN python3 plans/context/jobcommit.py TLDR-B0947 --files TLDR+session+asks --author ravi
+09:48:22 step 6 EXIT 0 jobcommit queued TLDR-B0947

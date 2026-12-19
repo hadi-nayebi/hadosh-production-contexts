@@ -8640,3 +8640,4 @@
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-19T14:47:21Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T14:47:36Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-19T14:47:37Z"}
+{"ev": "add", "id": "A-1356", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint claimable ravi-side test work for TestB: lane_wake exit4 NONE claimable 0947, only REG35 pair (ravi IN_REVIEW awaiting noema xrev, noema CLAIMED Forward-0945)", "evidence": "TestB 0947 lane_wake exit4 SKIPPED both REG35 copies, resp-debt 7 oldest 20261218-1603", "concept": "C149", "ts": "2026-12-19T14:48:07Z"}

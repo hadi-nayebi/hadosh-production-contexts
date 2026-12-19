@@ -1,0 +1,16 @@
+session_id: ctx-worker-20261219-0947-691f973b
+09:47:44 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15 + prev 0944 pair
+09:47:44 step 1 EXIT 0 fresh 14db3966e7 prev resp present
+09:47:44 step 2 RUN python3 plans/hq/asks.py seen/open/lens --job sz-ctx-lane-tldr
+09:47:45 step 2 EXIT 0 lens truth open counted in scratch
+09:47:45 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0947 --side ravi --claim
+09:48:02 step 3 EXIT 4 NONE claimable SKIPPED ravi-REG35 own-side SUBMITTED awaiting other-side cross-review
+09:48:02 step 4 RUN census job_instances lifecycle + REG35 pair front matter
+09:48:13 step 4 EXIT 0 census CLAIMED 1 IN_REVIEW 1 CLAIMABLE 0 SUBMITTED 0 local; fresh 51cfa71026 noema-REG35 seal SUBMITTED
+09:48:13 DECIDE re-run picker once: noema-REG35 submitted during claim, multitasking forbids picked-none while xrev ready
+09:48:13 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0947 --side ravi --claim
+09:48:48 step 5 EXIT 4 NONE claimable again SKIPPED ravi-REG35 own-side; local noema-REG35 still CLAIMED Forward-0945 (sync lag vs fresh SUBMITTED)
+09:48:48 step 6 RUN write TLDR 20261219-0947.md picked-none shape
+09:48:48 step 6 EXIT 0 TLDR written
+09:48:48 step 7 RUN python3 plans/context/jobcommit.py TLDR-0947 "Context wakeup 0947 picked none REG35 xrev owed" --files plans/hq/lane_wakeup/Context/20261219-0947.md plans/hq/lane_wakeup/Context/20261219-0947.session.log --author ravi
+09:48:50 step 7 EXIT 0 queued TLDR-0947 (see jobcommit output)
