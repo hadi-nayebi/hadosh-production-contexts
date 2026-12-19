@@ -1467,6 +1467,24 @@ def side_review_errs(paths, existing, contents, existing_contents=None):
             by = str(sr.get("by") or "").strip()
             if by and claimed and by.lower() == claimed.lower():
                 bad.append(f"side_review.by {by!r} == claimed_by (maker-as-reviewer)")
+            # n-3164 mirror of n-3161/n-3162 sample-5 conjunction: a direct
+            # batch stamp bypassed jobs.py sample5_evidence_refusal because
+            # this gate checked evidence presence only (planted: "cites
+            # resolved", "0/5", "sha checked" and the REG38 thin cross
+            # sentence all passed). Sample-5 types now need wrong-count AND
+            # cite/blob hex AND enumerated sampled claims here too.
+            if re.search(r"sample[- ]?5", str(fm.get("review_method") or ""), re.I):
+                ev = str(sr.get("evidence") or "")
+                _missing = []
+                if not re.search(r"\b[01]\s*(?:/\s*5|of\s+5)\b", ev):
+                    _missing.append("wrong-count (0/5 or 1/5)")
+                if not re.search(r"\b(?=[0-9a-f]*\d)(?=[0-9a-f]*[a-f])[0-9a-f]{7,40}\b", ev, re.I):
+                    _missing.append("cite/blob hex token (bare cite/blob/sha words do not count)")
+                if len(re.findall(r"\(\d+\)", ev)) < 3 and ev.count(",") + ev.count(";") < 3:
+                    _missing.append("enumerated sampled claims ((1)..(5) or a claim list)")
+                if _missing:
+                    bad.append("sample-5 evidence missing " + " + ".join(_missing)
+                               + " (n-3161 conjunction, batch mirror)")
         if bad:
             errs.append(f"side-review stamp gate: {olc or 'new'}->{nlc or '?'}"
                         f"{' + side-review history line' if hist_claim else ''} without valid "
@@ -2308,6 +2326,18 @@ def selftest():
     # incomplete stamp (evidence missing) refuses
     assert any("rule 34" in e for e in _sval(_sinst(
         "IN_REVIEW", _stamp.replace("  evidence: checks 2/2 sampled exact\n", "")))); ok += 1
+    # n-3164 sample-5 conjunction mirror plants: thin evidence refuses on a
+    # sample-5 type, enumerated + hex + wrong-count passes
+    _s5m = "review_method: sample 5 claims, resolve each cite\n"
+    for _thin in ("cites resolved", "0/5", "sha checked",
+                  "sample-5 claims checked, wrong-count 0/5, cites resolved"):
+        assert any("conjunction" in e for e in _sval(_sinst(
+            "IN_REVIEW", _s5m + _stamp.replace(
+                "checks 2/2 sampled exact", _thin)))); ok += 1
+    assert _sval(_sinst("IN_REVIEW", _s5m + _stamp.replace(
+        "checks 2/2 sampled exact",
+        "sampled 5: (1) Purpose, (2) panels, (3) balloon, (4) carry_in, "
+        "(5) axes; cites 63f7522f 3a7e1415, wrong-count 0/5"))) == []; ok += 1
 
     # Rule 35 ledger-quote plants (n-3141): quote 58/11 citing fca153c6
     # at a later head without the stale label refuses; labelled passes.

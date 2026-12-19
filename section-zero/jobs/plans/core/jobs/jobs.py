@@ -2944,11 +2944,16 @@ def sample5_evidence_refusal(fm, evidence):
     REG36-noema cross DONE evidence was the single sentence "Sampled context
     pack correct" -- no sampled claims, no wrong-count, no cite/blob -- and
     the gate only checked evidence non-empty, unlike the n-3151 detailed
-    stamp (sampled claims, cites at pinned blobs, 0/5 wrong). Refuse a yes
-    stamp whose evidence carries NEITHER a wrong-count (0/5 or 1/5, incl.
-    the "1 of 5" wording some types use) NOR a cite/blob reference (the
-    words cite/blob/sha, or a 7-40 char hex sha/blob token with a digit and
-    a letter, so dates and plain numbers never count). Method is read from
+    stamp (sampled claims, cites at pinned blobs, 0/5 wrong). n-3161
+    planted the first cut OR-weak: "cites resolved", "0/5" or "sha checked"
+    alone passed, and the REG38-noema cross stamp wore exactly those tokens
+    with no sampled claim named. Refuse a yes stamp unless ALL THREE hold:
+    a wrong-count (0/5 or 1/5, incl. the "1 of 5" wording some types use)
+    AND a cite/blob reference as an actual 7-40 char hex sha/blob token
+    with a digit and a letter (the bare words cite/blob/sha never count,
+    dates and plain numbers never count) AND an enumerated sampled-claim
+    list (>=3 numbered "(n)" markers, or >=3 comma/semicolon claim-list
+    separators). Method is read from
     the instance front matter (mint copies it from the type); a legacy
     instance without it falls back to the type file's review_method line.
     evidence=None (legacy gate-only callers/plants) does not trigger:
@@ -2974,12 +2979,17 @@ def sample5_evidence_refusal(fm, evidence):
                 method = ""
     if not re.search(r"\bsampl\w*[\s-]+5\b", method, re.I): return None
     ev = str(evidence)
-    if re.search(r"\b[01]\s*(?:/\s*5|of\s+5)\b", ev): return None
-    if re.search(r"\b(cite[sd]?|blob|sha)\b", ev, re.I): return None
-    if re.search(r"\b(?=[0-9a-f]*\d)(?=[0-9a-f]*[a-f])[0-9a-f]{7,40}\b", ev, re.I): return None
+    _missing = []
+    if not re.search(r"\b[01]\s*(?:/\s*5|of\s+5)\b", ev):
+        _missing.append("wrong-count (0/5 or 1/5)")
+    if not re.search(r"\b(?=[0-9a-f]*\d)(?=[0-9a-f]*[a-f])[0-9a-f]{7,40}\b", ev, re.I):
+        _missing.append("cite/blob hex token (bare cite/blob/sha words do not count)")
+    if len(re.findall(r"\(\d+\)", ev)) < 3 and ev.count(",") + ev.count(";") < 3:
+        _missing.append("enumerated sampled claims ((1)..(5) or a claim list)")
+    if not _missing: return None
     return (f"sample-5 type {fm.get('type_id')} ({fm.get('instance_id')}) review evidence "
-            f"carries no wrong-count (0/5 or 1/5) and no cite/blob reference — name the "
-            f"sampled claims, the wrong-count and the cites/blobs resolved (n-3153)")
+            f"missing {' + '.join(_missing)} — name the enumerated sampled claims, "
+            f"the wrong-count and the cites/blobs resolved (n-3153/n-3161 conjunction)")
 
 def _review_gate(fm, by, verdict, evidence=None):
     """MAIN-1950r (Hadi 2026-12-16 19:47: review is the side chat's responsibility).
@@ -5005,14 +5015,21 @@ def selftest():
     assert _rge(_img, "ravi-Context-agent", "no", "readable icons present on plate"); ok += 1  # rejection stays open
     assert not _rge(dict(_img, reassigned_from="ravi-cross-review", reassigned_to="any-non-maker"), "ravi-Reviews-agent", "yes", "checks rerun ok"); ok += 1  # fallback cross-yes gated too
     assert _rge(dict(_img, run_kind="production"), "Production-agent", "yes", "output sampled vs input"); ok += 1  # production seal out of A-1301 scope
-    # n-3153 plants: sample-5 cross-yes needs wrong-count and/or cite/blob
+    # n-3153/n-3161 plants: sample-5 cross-yes needs wrong-count AND cite/blob hex AND enumerated claims
     _s5fm = dict(_tn, type_id="PDF-SEG-CONTEXT",
                  review_method="sample 5 claims from the pack, resolve each cite at its sha; pass only if <=1/5 wrong, with evidence")
     assert not _rge(_s5fm, "ravi-Production-agent", "yes", "Sampled context pack correct"); ok += 1  # REG36-noema thin stamp refused
     assert _rge(_s5fm, "ravi-Production-agent", "yes",
                 "sampled 5 claims vs TRANSCRIPT_LOCKED blob 42c28f33 at cited sha 63373b98: P19-P22 balloons verbatim, S6 excluded, standards blob 02ed877b; 0/5 wrong"); ok += 1  # n-3151 detailed stamp passes
-    assert _rge(_s5fm, "ravi-Production-agent", "yes", "sampled 5 claims, 1/5 wrong"); ok += 1  # wrong-count alone passes (conjunction gate)
-    assert _rge(_s5fm, "ravi-Production-agent", "yes", "sampled claims vs segments.json blob 18763a19"); ok += 1  # cite/blob alone passes
+    assert not _rge(_s5fm, "ravi-Production-agent", "yes", "sampled 5 claims, 1/5 wrong"); ok += 1  # n-3161: wrong-count alone refused (conjunction)
+    assert not _rge(_s5fm, "ravi-Production-agent", "yes", "sampled claims vs segments.json blob 18763a19"); ok += 1  # n-3161: cite/blob alone refused
+    assert not _rge(_s5fm, "ravi-Production-agent", "yes", "cites resolved"); ok += 1  # n-3161 plant: bare cite word refused
+    assert not _rge(_s5fm, "ravi-Production-agent", "yes", "0/5"); ok += 1  # n-3161 plant: bare wrong-count refused
+    assert not _rge(_s5fm, "ravi-Production-agent", "yes", "sha checked"); ok += 1  # n-3161 plant: bare sha word refused
+    assert not _rge(_s5fm, "ravi-Production-agent", "yes",
+                    "sample-5 claims checked against cited transcript/visual standards, wrong-count 0/5, cites resolved in context_pack.md"); ok += 1  # REG38-noema thin cross stamp refused
+    assert _rge(_s5fm, "ravi-Production-agent", "yes",
+                "sample-5: (1) Purpose claim, (2) panels/beats, (3) balloon verbatim, (4) carry_in, (5) no repeat; cites TRANSCRIPT_LOCKED.md @20fb631f5996 segments.json @20fb631f5996, wrong-count 0/5"); ok += 1  # enumerated + hex + wrong-count passes
     assert not _rge(_s5fm, "ravi-Production-agent", "yes", "checked 20261219, pack correct"); ok += 1  # bare date/number is no cite
     assert _rge(_s5fm, "ravi-Production-agent", "no", "pack wrong"); ok += 1  # rejection stays open
     assert _rge(dict(_s5fm, run_kind="production"), "Production-agent", "yes", "Sampled context pack correct"); ok += 1  # production seal out of scope (A-1301 precedent)

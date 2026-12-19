@@ -228,13 +228,16 @@ def selftest():
         except SystemExit: ok += 1  # image yes without forbidden-trait line refused (n-3120)
         stamp("T-IMG-noema-R1", "Context-agent", "yes", "reran checks; forbidden: readable-icon tiles absent, plain dials kept; sampled 5 provenance claims 0/5 wrong")
         fm, _ = jobs.read(jobs.inst_path("T-IMG-noema-R1")); assert fm["lifecycle"] == "IN_REVIEW"; ok += 1  # with trait line passes
-        # n-3153 plants: sample-5 side yes needs wrong-count and/or cite/blob
+        # n-3153/n-3161 plants: sample-5 side yes needs wrong-count AND cite/blob hex AND enumerated claims
         mk("T-S5-ravi-R1", type_id="PDF-SEG-CONTEXT",
            review_method="sample 5 claims from the pack, resolve each cite at its sha; pass only if <=1/5 wrong, with evidence")
         try: stamp("T-S5-ravi-R1", "Context-agent", "yes", "Sampled context pack correct"); raise AssertionError("sample5-thin")
         except SystemExit: ok += 1  # REG36 thin evidence refused at side stamp too
+        try: stamp("T-S5-ravi-R1", "Context-agent", "yes",
+                   "sample-5 claims checked against cited standards, wrong-count 0/5, cites resolved in context_pack.md"); raise AssertionError("sample5-token")
+        except SystemExit: ok += 1  # n-3161 REG38 thin token stamp refused at side stamp too
         stamp("T-S5-ravi-R1", "Context-agent", "yes",
-              "sampled 5 claims vs TRANSCRIPT_LOCKED blob 42c28f33 at cited sha 4934b74f, P19-P22 verbatim; 0/5 wrong")
+              "sampled 5 claims vs TRANSCRIPT_LOCKED blob 42c28f33 at cited sha 4934b74f: (1) Purpose, (2) panels/beats, (3) P19-P22 verbatim, (4) carry_in, (5) no repeat; 0/5 wrong")
         fm, _ = jobs.read(jobs.inst_path("T-S5-ravi-R1")); assert fm["lifecycle"] == "IN_REVIEW"; ok += 1  # n-3151 detailed stamp passes
         mk("T-P-pool-PROD", run_kind="production")
         try: stamp("T-P-pool-PROD", "Production-agent", "yes", "reran checks ok"); raise AssertionError("prod")

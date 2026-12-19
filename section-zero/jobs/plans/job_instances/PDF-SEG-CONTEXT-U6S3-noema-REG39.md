@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U6S3-noema-REG39
 type_version: 12
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION round REG39 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-06
   S3 (panel P6; beat B061) from DONE PDF-SEGMENT-U6-ravi-PROD; earlier unit-06 SEG-CONTEXT pairs never covered S3 (only ravi PROD copy), and S3 is the earliest story-order segment with no context pair after
@@ -157,7 +157,17 @@ history:
 - 2026-12-19T16:14:11+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-19T16:17:16+00:00 CLAIMABLE->CLAIMED Execute-1116
 - 2026-12-19T16:18:20+00:00 CLAIMED->SUBMITTED Execute-1116
+- 2026-12-19T16:26:22+00:00 SUBMITTED->IN_REVIEW side-review yes by noema-antistall1123
 maker_run: exec1116-20261219-reg39
+side_review:
+  by: noema-antistall1123
+  verdict: 'yes'
+  evidence: 'sampled 5 claims from pack (7 claims) vs pinned transcript 63f7522f segments 3a7e1415 standards 02ed877b, wrong-count 0/5: (1) Purpose chosen-three-properties grouping boats by use similar directions = B060+B061; (2) S3 index3of4 P6=B061 alone no consolidations per segments.json 3a7e1415; (3) carry_in unit-06/S2 price carrying-capacity time-on-board together = B060 verbatim axes; (4) P6 balloon verbatim B061 some boats carry goods sport patrol cruise ship houseboat stay aboard transcript 63f7522f; (5) time-on-board pulls houseboat+cruise together carrying-capacity pulls cargo away = transcript axes note line21. Cites @aaf062a78fc1 resolve to exactly pinned blobs transcript 63f7522f segments 3a7e1415 (checked contents at cited commit), not off-pin. Divergence recorded: pack carries no whole-group standards claims (header standards T1-T4 V1-V45 whole) - same omission as REG38, pack check still unbound; not clean-star evidence until bound or re-evidenced'
+  at: '2026-12-19T16:26:22+00:00'
+side_reviews:
+- by: noema-antistall1123
+  verdict: 'yes'
+  at: '2026-12-19T16:26:22+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
