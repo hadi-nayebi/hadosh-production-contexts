@@ -85,7 +85,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: OPS-LANE-WAKEUP-noema-R16
 type_version: 15
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'Test round R16 OPS-LANE-WAKEUP v15 skill-injected (accept_output false): the next real wake of the named lane runs as this test instance with the owner-accepted convention skill injected; report
   judged against git. Aspect this round: second-wake continuity - the wake reads the previous wakeup report and its paired response, names any resp-debt as escalation without letting it block the pick,
@@ -126,8 +126,9 @@ claimed_at: '2026-12-19T08:39:27+00:00'
 maker_run: Execute-0337
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-19T08:40:04+00:00'
+own_minutes: 3
+seal_output: plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R16.md
 attempts: 0
 report_file: plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R16.md
 lane: Execute
@@ -164,6 +165,8 @@ history:
 - 2026-12-19T08:26:24+00:00 PLANNED->PENDING minted
 - 2026-12-19T08:31:32+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-19T08:39:27+00:00 CLAIMABLE->CLAIMED by Execute-0337
+- 2026-12-19T08:40:04+00:00 CLAIMED->RUNNING
+- 2026-12-19T08:40:04+00:00 RUNNING->SUBMITTED output plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R16.md
 kill_at: '2026-12-19T08:59:27+00:00'
 ---
 
