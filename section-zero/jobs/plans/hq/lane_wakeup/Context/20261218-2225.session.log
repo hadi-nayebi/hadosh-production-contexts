@@ -1,0 +1,21 @@
+session_id: ctx-worker-20261218-2225-160687
+22:25:58 step 1 RUN git fetch + read OPS-LANE-WAKEUP + asks seen/open/lens
+22:26:16 step 1 EXIT 0 fetch ok, type v15 read head, asks seen/open/lens ran (lens=communication)
+22:26:16 step 2 RUN asks seen/open to scratch files + count
+22:26:26 step 2 EXIT 0 asks open=144 lines, lens communication
+22:26:26 step 3 RUN ls recent Context wakeup files + tail latest TLDR
+22:26:36 step 3 EXIT 0 latest pair 2223 picked none exit3 census DONE791
+22:26:36 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2225 --side ravi --claim
+22:27:06 step 5 RUN lens communication check: HQ tail + git head + resp-debt files
+22:27:27 step 4 EXIT 3 NONE claimable, resp-debt 6 oldest 20261216-0944
+22:27:27 step 5 EXIT 0 HQ shows 2223 resp at 22:25, git head ff129c7568, 20261216-0944 file absent local
+22:27:27 step 6 RUN census lifecycle counts from plans/job_instances
+22:27:38 step 6 EXIT 0 local subset only DONE103 etc, not full census, not used
+22:27:38 step 7 RUN jobs.py --help / census search
+22:27:58 step 7 EXIT 0 jobs.py subcommands listed
+22:27:58 step 8 RUN jobs.py list --help then list states SUBMITTED IN_REVIEW CLAIMABLE PENDING
+22:29:35 step 8 EXIT 0 jobs.py list CLAIMABLE/SUBMITTED/IN_REVIEW/PENDING/CLAIMED all empty
+22:29:35 DECIDE picked none MINIMAL, mint fault repeat A-1069/A-1060, resp-debt repeat A-852, no duplicate asks
+22:29:35 step 9 RUN write TLDR plans/hq/lane_wakeup/Context/20261218-2225.md
+22:29:35 step 9 EXIT 0 TLDR written 2200 bytes
+22:29:35 step 10 RUN python3 plans/context/jobcommit.py TLDR-2225 Context wakeup 2225 picked none --files TLDR session.log asks.jsonl --author ravi
