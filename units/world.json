@@ -53196,8 +53196,13 @@
    ],
    [
     "@minds:end+0.851",
-    1,
+    1.35,
     "hold"
+   ],
+   [
+    "@begin.begin:end",
+    1,
+    "sine"
    ],
    [
     "@along:end+0.75",
@@ -53210,7 +53215,7 @@
     "sine"
    ]
   ],
-  "exposure_why": "round 12 (r11 review B2: the wide frame over the honey city ends 26% brighter than the 2026 street it cuts to, 91.6 against 68): it dims to 0.6 linear gain (about 20% on screen) over the last 0.55 s, after both captions have left, so the cut lands within about 7%, and the street opens at full exposure; round 11 (r10 review B4; r11 stills: the sky shot opened 15% brighter than the river shot it cuts from, 74 against 64.5, and a deeper vignette moved it by 1%): the sky shot opens at 0.84 linear gain (about 7% darker on screen) and comes up to the film's own exposure as the camera comes in to the token",
+  "exposure_why": "round 15 (r14 review B2: brightness still dropped 20% across the cut, 83 to 67 on the r15 stills at 71.55 and 71.70 s): the street opens at 1.35 and settles to 1 over 'How did it begin?', so the step is under 10%; round 12 (r11 review B2: the wide frame over the honey city ends 26% brighter than the 2026 street it cuts to, 91.6 against 68): it dims to 0.6 linear gain (about 20% on screen) over the last 0.55 s, after both captions have left, so the cut lands within about 7%, and the street opens at full exposure; round 11 (r10 review B4; r11 stills: the sky shot opened 15% brighter than the river shot it cuts from, 74 against 64.5, and a deeper vignette moved it by 1%): the sky shot opens at 0.84 linear gain (about 7% darker on screen) and comes up to the film's own exposure as the camera comes in to the token",
   "vignette_why": "round 11 (r10 review B4: the cut into the last sky rose 15% in brightness): 0.28 at that cut, easing back as the camera comes in; 0.16 everywhere but the start of act 3 (round 7, review B4: no act change may jump in brightness by more than 10%): act 3 opens facing the sunset end of the avenue, so a quarter of its first frame is the brightest sky of the film (mean 78 against act 2's last frame, 69); a deeper vignette at the cut holds that sky down, and it eases back to the film's own by 'the trail', as the camera comes down out of the sky",
   "why": "the soft grade over every frame: highlights roll off before white (knee 0.55), the darkest value is lifted to a warm grey-violet (about 9%), a slight warmth, and a gentle vignette that keeps the eye in the middle of the frame"
  },
