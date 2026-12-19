@@ -20221,6 +20221,738 @@
     "reviewer": "RV3",
     "reviewed_est": "2026-12-19 16:56"
    }
+  },
+  {
+   "id": "b036-world",
+   "status": "registered",
+   "origin": "scene-merge-20261219",
+   "medium": "pdf",
+   "kind": "other",
+   "role": "background",
+   "unit": "unit-04",
+   "asset_path": "plans/context/units/unit-04-APPROVED-v7.pdf",
+   "asset_sha256": "f9f8d28dd1d788b00c9641c1e940ccb118d544d31b97c6a2aadde23155c18044",
+   "used_in": [
+    "U4"
+   ],
+   "provenance": {
+    "prior_use": "unit-04.json visual.assets pin; registered by scene/unit merge so build_gate C477 passes (file+sha verified on disk)"
+   }
+  },
+  {
+   "id": "bracket-three-names",
+   "status": "registered",
+   "origin": "scene-merge-20261219",
+   "medium": "image",
+   "kind": "image",
+   "role": "image",
+   "unit": "unit-04",
+   "asset_path": "section-zero/muse-polish/system/scenes/assets/unit-04/bracket-three-names.png",
+   "asset_sha256": "51518a035fed05d01ecd4db9ed145f96c9e66162fb29987cc4e1e09439ee49dc",
+   "used_in": [
+    "U4"
+   ],
+   "provenance": {
+    "prior_use": "unit-04.json visual.assets pin; registered by scene/unit merge so build_gate C477 passes (file+sha verified on disk)"
+   }
+  },
+  {
+   "id": "camera-shutter",
+   "status": "registered",
+   "origin": "scene-merge-20261219",
+   "medium": "audio",
+   "kind": "other",
+   "role": "sfx",
+   "unit": "unit-04",
+   "asset_path": "section-zero/muse-polish/system/scenes/assets/audio/sfx/camera-shutter.wav",
+   "asset_sha256": "fda7927e4c50b47c0ef3a500c7bcb40034687333980f4c6a7a6e37d7ccfa5aff",
+   "used_in": [
+    "U4"
+   ],
+   "provenance": {
+    "prior_use": "unit-04.json visual.assets pin; registered by scene/unit merge so build_gate C477 passes (file+sha verified on disk)"
+   }
+  },
+  {
+   "id": "computer-void",
+   "status": "registered",
+   "origin": "scene-merge-20261219",
+   "medium": "image",
+   "kind": "image",
+   "role": "image",
+   "unit": "unit-06",
+   "asset_path": "section-zero/muse-polish/system/scenes/assets/computer/void.png",
+   "asset_sha256": "afc5c7a8a1a63ab3cedccf2c85ad266f529cb99475e588e247da0b6d53046d77",
+   "used_in": [
+    "U6",
+    "U7"
+   ],
+   "provenance": {
+    "prior_use": "unit-06.json visual.assets pin; registered by scene/unit merge so build_gate C477 passes (file+sha verified on disk)"
+   }
+  },
+  {
+   "id": "ravi-b049",
+   "status": "registered",
+   "origin": "scene-merge-20261219",
+   "medium": "audio",
+   "kind": "other",
+   "role": "placeholder-voice",
+   "unit": "unit-05",
+   "asset_path": "section-zero/muse-polish/system/scenes/assets/audio/voice/placeholder-ravi/B049_ravi.wav",
+   "asset_sha256": "0c9a8ebde6931aa2fcd8d65f1a3b7724de696909d6361991e56f54dc1049156a",
+   "used_in": [
+    "U5"
+   ],
+   "provenance": {
+    "prior_use": "unit-05.json visual.assets pin; registered by scene/unit merge so build_gate C477 passes (file+sha verified on disk)"
+   }
+  },
+  {
+   "id": "ravi-b050",
+   "status": "registered",
+   "origin": "scene-merge-20261219",
+   "medium": "audio",
+   "kind": "other",
+   "role": "placeholder-voice",
+   "unit": "unit-05",
+   "asset_path": "section-zero/muse-polish/system/scenes/assets/audio/voice/placeholder-ravi/B050_ravi.wav",
+   "asset_sha256": "cffba5000b0309ab4165b6c4d905385938edab8634eacdf6bb3d3617006cd3c4",
+   "used_in": [
+    "U5"
+   ],
+   "provenance": {
+    "prior_use": "unit-05.json visual.assets pin; registered by scene/unit merge so build_gate C477 passes (file+sha verified on disk)"
+   }
+  },
+  {
+   "id": "ravi-b051",
+   "status": "registered",
+   "origin": "scene-merge-20261219",
+   "medium": "audio",
+   "kind": "other",
+   "role": "placeholder-voice",
+   "unit": "unit-05",
+   "asset_path": "section-zero/muse-polish/system/scenes/assets/audio/voice/placeholder-ravi/B051_ravi.wav",
+   "asset_sha256": "e245fc7f6be2ed61c518a3cd74f503534cca64145c0195640ca27b31c3c2f4f3",
+   "used_in": [
+    "U5"
+   ],
+   "provenance": {
+    "prior_use": "unit-05.json visual.assets pin; registered by scene/unit merge so build_gate C477 passes (file+sha verified on disk)"
+   }
+  },
+  {
+   "id": "ravi-b052",
+   "status": "registered",
+   "origin": "scene-merge-20261219",
+   "medium": "audio",
+   "kind": "other",
+   "role": "placeholder-voice",
+   "unit": "unit-05",
+   "asset_path": "section-zero/muse-polish/system/scenes/assets/audio/voice/placeholder-ravi/B052_ravi.wav",
+   "asset_sha256": "4059f03b0952d4b33f70983b0b5ace0a43f743d2a2963213378639f0ea7bddd2",
+   "used_in": [
+    "U5"
+   ],
+   "provenance": {
+    "prior_use": "unit-05.json visual.assets pin; registered by scene/unit merge so build_gate C477 passes (file+sha verified on disk)"
+   }
+  },
+  {
+   "id": "ravi-b052.1",
+   "status": "registered",
+   "origin": "scene-merge-20261219",
+   "medium": "audio",
+   "kind": "other",
+   "role": "placeholder-voice",
+   "unit": "unit-05",
+   "asset_path": "section-zero/muse-polish/system/scenes/assets/audio/voice/placeholder-ravi/B052.1_ravi.wav",
+   "asset_sha256": "6514b5a3cd2ef8610bdfb30ec5322bb6a2b74041251165122aaee73cf325b5bb",
+   "used_in": [
+    "U5"
+   ],
+   "provenance": {
+    "prior_use": "unit-05.json visual.assets pin; registered by scene/unit merge so build_gate C477 passes (file+sha verified on disk)"
+   }
+  },
+  {
+   "id": "ravi-b053",
+   "status": "registered",
+   "origin": "scene-merge-20261219",
+   "medium": "audio",
+   "kind": "other",
+   "role": "placeholder-voice",
+   "unit": "unit-05",
+   "asset_path": "section-zero/muse-polish/system/scenes/assets/audio/voice/placeholder-ravi/B053_ravi.wav",
+   "asset_sha256": "1af1f3950a942bffaf6ad33dd462b8db627a0748452598eb0cf50ef1570a2685",
+   "used_in": [
+    "U5"
+   ],
+   "provenance": {
+    "prior_use": "unit-05.json visual.assets pin; registered by scene/unit merge so build_gate C477 passes (file+sha verified on disk)"
+   }
+  },
+  {
+   "id": "ravi-b053.1",
+   "status": "registered",
+   "origin": "scene-merge-20261219",
+   "medium": "audio",
+   "kind": "other",
+   "role": "placeholder-voice",
+   "unit": "unit-05",
+   "asset_path": "section-zero/muse-polish/system/scenes/assets/audio/voice/placeholder-ravi/B053.1_ravi.wav",
+   "asset_sha256": "bd30c1ff92ff280b8d7f12fead6a1e3b32b415278a59850f2486a8d3637979a6",
+   "used_in": [
+    "U5"
+   ],
+   "provenance": {
+    "prior_use": "unit-05.json visual.assets pin; registered by scene/unit merge so build_gate C477 passes (file+sha verified on disk)"
+   }
+  },
+  {
+   "id": "ravi-b054",
+   "status": "registered",
+   "origin": "scene-merge-20261219",
+   "medium": "audio",
+   "kind": "other",
+   "role": "placeholder-voice",
+   "unit": "unit-05",
+   "asset_path": "section-zero/muse-polish/system/scenes/assets/audio/voice/placeholder-ravi/B054_ravi.wav",
+   "asset_sha256": "39ee15b48c55293929880d98270d3b6df1b93656983c2b0a41833e8362a2a2ba",
+   "used_in": [
+    "U5"
+   ],
+   "provenance": {
+    "prior_use": "unit-05.json visual.assets pin; registered by scene/unit merge so build_gate C477 passes (file+sha verified on disk)"
+   }
+  },
+  {
+   "id": "ravi-b055",
+   "status": "registered",
+   "origin": "scene-merge-20261219",
+   "medium": "audio",
+   "kind": "other",
+   "role": "placeholder-voice",
+   "unit": "unit-05",
+   "asset_path": "section-zero/muse-polish/system/scenes/assets/audio/voice/placeholder-ravi/B055_ravi.wav",
+   "asset_sha256": "7ef544154c881e4d591b541a1c6c925e306e4d266947477cd48d93a18606e99a",
+   "used_in": [
+    "U5"
+   ],
+   "provenance": {
+    "prior_use": "unit-05.json visual.assets pin; registered by scene/unit merge so build_gate C477 passes (file+sha verified on disk)"
+   }
+  },
+  {
+   "id": "ravi-b056",
+   "status": "registered",
+   "origin": "scene-merge-20261219",
+   "medium": "audio",
+   "kind": "other",
+   "role": "placeholder-voice",
+   "unit": "unit-05",
+   "asset_path": "section-zero/muse-polish/system/scenes/assets/audio/voice/placeholder-ravi/B056_ravi.wav",
+   "asset_sha256": "1c3f987a044366c5c0d30f7c92e3a13144b291fe9519c617130fc77acaf22167",
+   "used_in": [
+    "U5"
+   ],
+   "provenance": {
+    "prior_use": "unit-05.json visual.assets pin; registered by scene/unit merge so build_gate C477 passes (file+sha verified on disk)"
+   }
+  },
+  {
+   "id": "ravi-b057",
+   "status": "registered",
+   "origin": "scene-merge-20261219",
+   "medium": "audio",
+   "kind": "other",
+   "role": "placeholder-voice",
+   "unit": "unit-06",
+   "asset_path": "section-zero/muse-polish/system/scenes/assets/audio/voice/placeholder-ravi/B057_ravi.wav",
+   "asset_sha256": "c773f10a9314c9efe2a2451e4b812c0a9b917fb86c8cf90d1aa6d2141673333d",
+   "used_in": [
+    "U6"
+   ],
+   "provenance": {
+    "prior_use": "unit-06.json visual.assets pin; registered by scene/unit merge so build_gate C477 passes (file+sha verified on disk)"
+   }
+  },
+  {
+   "id": "ravi-b058",
+   "status": "registered",
+   "origin": "scene-merge-20261219",
+   "medium": "audio",
+   "kind": "other",
+   "role": "placeholder-voice",
+   "unit": "unit-06",
+   "asset_path": "section-zero/muse-polish/system/scenes/assets/audio/voice/placeholder-ravi/B058_ravi.wav",
+   "asset_sha256": "4ce664b19dd21f648ffff750ddadbe11370283b38c375a5594e903178fb6fc89",
+   "used_in": [
+    "U6"
+   ],
+   "provenance": {
+    "prior_use": "unit-06.json visual.assets pin; registered by scene/unit merge so build_gate C477 passes (file+sha verified on disk)"
+   }
+  },
+  {
+   "id": "ravi-b059",
+   "status": "registered",
+   "origin": "scene-merge-20261219",
+   "medium": "audio",
+   "kind": "other",
+   "role": "placeholder-voice",
+   "unit": "unit-06",
+   "asset_path": "section-zero/muse-polish/system/scenes/assets/audio/voice/placeholder-ravi/B059_ravi.wav",
+   "asset_sha256": "e738f28bd649c40463e47e0e13e2978f8516d7e1a66d98cae57d514eb8dbc3b4",
+   "used_in": [
+    "U6"
+   ],
+   "provenance": {
+    "prior_use": "unit-06.json visual.assets pin; registered by scene/unit merge so build_gate C477 passes (file+sha verified on disk)"
+   }
+  },
+  {
+   "id": "ravi-b059.1",
+   "status": "registered",
+   "origin": "scene-merge-20261219",
+   "medium": "audio",
+   "kind": "other",
+   "role": "placeholder-voice",
+   "unit": "unit-06",
+   "asset_path": "section-zero/muse-polish/system/scenes/assets/audio/voice/placeholder-ravi/B059.1_ravi.wav",
+   "asset_sha256": "5d94c9988b092a5a9e9b45d48a2991731cc7e608efc7d19f6201ea8ef4dd5866",
+   "used_in": [
+    "U6"
+   ],
+   "provenance": {
+    "prior_use": "unit-06.json visual.assets pin; registered by scene/unit merge so build_gate C477 passes (file+sha verified on disk)"
+   }
+  },
+  {
+   "id": "ravi-b060",
+   "status": "registered",
+   "origin": "scene-merge-20261219",
+   "medium": "audio",
+   "kind": "other",
+   "role": "placeholder-voice",
+   "unit": "unit-06",
+   "asset_path": "section-zero/muse-polish/system/scenes/assets/audio/voice/placeholder-ravi/B060_ravi.wav",
+   "asset_sha256": "6992142e4a8682221bb3546d081dd65cda9cd5b66cd6433a666cf32f46db440b",
+   "used_in": [
+    "U6"
+   ],
+   "provenance": {
+    "prior_use": "unit-06.json visual.assets pin; registered by scene/unit merge so build_gate C477 passes (file+sha verified on disk)"
+   }
+  },
+  {
+   "id": "ravi-b061",
+   "status": "registered",
+   "origin": "scene-merge-20261219",
+   "medium": "audio",
+   "kind": "other",
+   "role": "placeholder-voice",
+   "unit": "unit-06",
+   "asset_path": "section-zero/muse-polish/system/scenes/assets/audio/voice/placeholder-ravi/B061_ravi.wav",
+   "asset_sha256": "9921a94be700cf3fcc62afba03d5ef1cb0226dfa7151c501421e53ba49ecfa8f",
+   "used_in": [
+    "U6"
+   ],
+   "provenance": {
+    "prior_use": "unit-06.json visual.assets pin; registered by scene/unit merge so build_gate C477 passes (file+sha verified on disk)"
+   }
+  },
+  {
+   "id": "ravi-b062",
+   "status": "registered",
+   "origin": "scene-merge-20261219",
+   "medium": "audio",
+   "kind": "other",
+   "role": "placeholder-voice",
+   "unit": "unit-06",
+   "asset_path": "section-zero/muse-polish/system/scenes/assets/audio/voice/placeholder-ravi/B062_ravi.wav",
+   "asset_sha256": "d2894b36a5f6d36f1b3065252fe9ae38e18eb544521f304da087496bf1ae7e42",
+   "used_in": [
+    "U6"
+   ],
+   "provenance": {
+    "prior_use": "unit-06.json visual.assets pin; registered by scene/unit merge so build_gate C477 passes (file+sha verified on disk)"
+   }
+  },
+  {
+   "id": "ravi-b063",
+   "status": "registered",
+   "origin": "scene-merge-20261219",
+   "medium": "audio",
+   "kind": "other",
+   "role": "placeholder-voice",
+   "unit": "unit-06",
+   "asset_path": "section-zero/muse-polish/system/scenes/assets/audio/voice/placeholder-ravi/B063_ravi.wav",
+   "asset_sha256": "ff0679ef3afda559dbbec520acb77bd1717562157ddb3f10b30f061aa8ff6479",
+   "used_in": [
+    "U6"
+   ],
+   "provenance": {
+    "prior_use": "unit-06.json visual.assets pin; registered by scene/unit merge so build_gate C477 passes (file+sha verified on disk)"
+   }
+  },
+  {
+   "id": "ravi-b064",
+   "status": "registered",
+   "origin": "scene-merge-20261219",
+   "medium": "audio",
+   "kind": "other",
+   "role": "placeholder-voice",
+   "unit": "unit-06",
+   "asset_path": "section-zero/muse-polish/system/scenes/assets/audio/voice/placeholder-ravi/B064_ravi.wav",
+   "asset_sha256": "d10b034f4abc3e15dc4029730e6e7f03b42dd8bf8fd7b5759c7311d959730409",
+   "used_in": [
+    "U6"
+   ],
+   "provenance": {
+    "prior_use": "unit-06.json visual.assets pin; registered by scene/unit merge so build_gate C477 passes (file+sha verified on disk)"
+   }
+  },
+  {
+   "id": "ravi-b065",
+   "status": "registered",
+   "origin": "scene-merge-20261219",
+   "medium": "audio",
+   "kind": "other",
+   "role": "placeholder-voice",
+   "unit": "unit-06",
+   "asset_path": "section-zero/muse-polish/system/scenes/assets/audio/voice/placeholder-ravi/B065_ravi.wav",
+   "asset_sha256": "b67e8c033c6fbec95d19c931b540fecb5f8812a2c4393703165dc318c7e80710",
+   "used_in": [
+    "U6"
+   ],
+   "provenance": {
+    "prior_use": "unit-06.json visual.assets pin; registered by scene/unit merge so build_gate C477 passes (file+sha verified on disk)"
+   }
+  },
+  {
+   "id": "ravi-b066",
+   "status": "registered",
+   "origin": "scene-merge-20261219",
+   "medium": "audio",
+   "kind": "other",
+   "role": "placeholder-voice",
+   "unit": "unit-07",
+   "asset_path": "section-zero/muse-polish/system/scenes/assets/audio/voice/placeholder-ravi/B066_ravi.wav",
+   "asset_sha256": "cc0f13dadcd7af1c0c423d4e008e0dc1d05ee653fe8be6238233d90e202562bb",
+   "used_in": [
+    "U7"
+   ],
+   "provenance": {
+    "prior_use": "unit-07.json visual.assets pin; registered by scene/unit merge so build_gate C477 passes (file+sha verified on disk)"
+   }
+  },
+  {
+   "id": "ravi-b067",
+   "status": "registered",
+   "origin": "scene-merge-20261219",
+   "medium": "audio",
+   "kind": "other",
+   "role": "placeholder-voice",
+   "unit": "unit-07",
+   "asset_path": "section-zero/muse-polish/system/scenes/assets/audio/voice/placeholder-ravi/B067_ravi.wav",
+   "asset_sha256": "baf661eea1ff6f031389e0e04046129e767cd4423085c8b8464f99728452b7dc",
+   "used_in": [
+    "U7"
+   ],
+   "provenance": {
+    "prior_use": "unit-07.json visual.assets pin; registered by scene/unit merge so build_gate C477 passes (file+sha verified on disk)"
+   }
+  },
+  {
+   "id": "ravi-b068",
+   "status": "registered",
+   "origin": "scene-merge-20261219",
+   "medium": "audio",
+   "kind": "other",
+   "role": "placeholder-voice",
+   "unit": "unit-07",
+   "asset_path": "section-zero/muse-polish/system/scenes/assets/audio/voice/placeholder-ravi/B068_ravi.wav",
+   "asset_sha256": "1f6bedfdf3af6510a06d10e8e173aaad5a0a0c3e24b30b18ff56c408e6ed4ad7",
+   "used_in": [
+    "U7"
+   ],
+   "provenance": {
+    "prior_use": "unit-07.json visual.assets pin; registered by scene/unit merge so build_gate C477 passes (file+sha verified on disk)"
+   }
+  },
+  {
+   "id": "ravi-b068.1",
+   "status": "registered",
+   "origin": "scene-merge-20261219",
+   "medium": "audio",
+   "kind": "other",
+   "role": "placeholder-voice",
+   "unit": "unit-07",
+   "asset_path": "section-zero/muse-polish/system/scenes/assets/audio/voice/placeholder-ravi/B068.1_ravi.wav",
+   "asset_sha256": "928ed5e09c13424647036406d3c0d0177d2a5e0a3d467b3bbd157050dca2744b",
+   "used_in": [
+    "U7"
+   ],
+   "provenance": {
+    "prior_use": "unit-07.json visual.assets pin; registered by scene/unit merge so build_gate C477 passes (file+sha verified on disk)"
+   }
+  },
+  {
+   "id": "ravi-b071",
+   "status": "registered",
+   "origin": "scene-merge-20261219",
+   "medium": "audio",
+   "kind": "other",
+   "role": "placeholder-voice",
+   "unit": "unit-07",
+   "asset_path": "section-zero/muse-polish/system/scenes/assets/audio/voice/placeholder-ravi/B071_ravi.wav",
+   "asset_sha256": "c7b0367930c4b6e1b98a18e81646af5e6480b8794d2b2ba5c3577d5034508330",
+   "used_in": [
+    "U7"
+   ],
+   "provenance": {
+    "prior_use": "unit-07.json visual.assets pin; registered by scene/unit merge so build_gate C477 passes (file+sha verified on disk)"
+   }
+  },
+  {
+   "id": "ravi-b072",
+   "status": "registered",
+   "origin": "scene-merge-20261219",
+   "medium": "audio",
+   "kind": "other",
+   "role": "placeholder-voice",
+   "unit": "unit-07",
+   "asset_path": "section-zero/muse-polish/system/scenes/assets/audio/voice/placeholder-ravi/B072_ravi.wav",
+   "asset_sha256": "ab660a7a7d22eea46c99013f792ada503d981b4166a86d1682863e743220dd6a",
+   "used_in": [
+    "U7"
+   ],
+   "provenance": {
+    "prior_use": "unit-07.json visual.assets pin; registered by scene/unit merge so build_gate C477 passes (file+sha verified on disk)"
+   }
+  },
+  {
+   "id": "ravi-b073",
+   "status": "registered",
+   "origin": "scene-merge-20261219",
+   "medium": "audio",
+   "kind": "other",
+   "role": "placeholder-voice",
+   "unit": "unit-07",
+   "asset_path": "section-zero/muse-polish/system/scenes/assets/audio/voice/placeholder-ravi/B073_ravi.wav",
+   "asset_sha256": "09eb80a1f080a614c5f99e2bc4c4c0f44c5b091c3b135faf904761e828c52ae5",
+   "used_in": [
+    "U7"
+   ],
+   "provenance": {
+    "prior_use": "unit-07.json visual.assets pin; registered by scene/unit merge so build_gate C477 passes (file+sha verified on disk)"
+   }
+  },
+  {
+   "id": "ravi-b075.1",
+   "status": "registered",
+   "origin": "scene-merge-20261219",
+   "medium": "audio",
+   "kind": "other",
+   "role": "placeholder-voice",
+   "unit": "unit-07",
+   "asset_path": "section-zero/muse-polish/system/scenes/assets/audio/voice/placeholder-ravi/B075.1_ravi.wav",
+   "asset_sha256": "a577e2f6136fe565dc576d0c7e4a0e6ce88ce21ac1d1271378ccc1e1e3c7b3d1",
+   "used_in": [
+    "U7"
+   ],
+   "provenance": {
+    "prior_use": "unit-07.json visual.assets pin; registered by scene/unit merge so build_gate C477 passes (file+sha verified on disk)"
+   }
+  },
+  {
+   "id": "ravi-b076",
+   "status": "registered",
+   "origin": "scene-merge-20261219",
+   "medium": "audio",
+   "kind": "other",
+   "role": "placeholder-voice",
+   "unit": "unit-07",
+   "asset_path": "section-zero/muse-polish/system/scenes/assets/audio/voice/placeholder-ravi/B076_ravi.wav",
+   "asset_sha256": "b7aea8abaa6dc1806ff0db38514e875081435c1f1761e0aeb727027a6e4b3153",
+   "used_in": [
+    "U7"
+   ],
+   "provenance": {
+    "prior_use": "unit-07.json visual.assets pin; registered by scene/unit merge so build_gate C477 passes (file+sha verified on disk)"
+   }
+  },
+  {
+   "id": "ravi-b078",
+   "status": "registered",
+   "origin": "scene-merge-20261219",
+   "medium": "audio",
+   "kind": "other",
+   "role": "placeholder-voice",
+   "unit": "unit-07",
+   "asset_path": "section-zero/muse-polish/system/scenes/assets/audio/voice/placeholder-ravi/B078_ravi.wav",
+   "asset_sha256": "629a1362020ca974ec974f896cfca672e236f3b7ada502f4cdb0d3335d83d2ae",
+   "used_in": [
+    "U7"
+   ],
+   "provenance": {
+    "prior_use": "unit-07.json visual.assets pin; registered by scene/unit merge so build_gate C477 passes (file+sha verified on disk)"
+   }
+  },
+  {
+   "id": "ravi-b079",
+   "status": "registered",
+   "origin": "scene-merge-20261219",
+   "medium": "audio",
+   "kind": "other",
+   "role": "placeholder-voice",
+   "unit": "unit-07",
+   "asset_path": "section-zero/muse-polish/system/scenes/assets/audio/voice/placeholder-ravi/B079_ravi.wav",
+   "asset_sha256": "700fb54fba630aa17a3bdc2ed160fc9f28cfcabb990349ee3a3206e7aae680b7",
+   "used_in": [
+    "U7"
+   ],
+   "provenance": {
+    "prior_use": "unit-07.json visual.assets pin; registered by scene/unit merge so build_gate C477 passes (file+sha verified on disk)"
+   }
+  },
+  {
+   "id": "ravi-b081",
+   "status": "registered",
+   "origin": "scene-merge-20261219",
+   "medium": "audio",
+   "kind": "other",
+   "role": "placeholder-voice",
+   "unit": "unit-07",
+   "asset_path": "section-zero/muse-polish/system/scenes/assets/audio/voice/placeholder-ravi/B081_ravi.wav",
+   "asset_sha256": "75eb3dd2eab68e17ec052803a4d2d92bc80530712bbcc6a817375028217dedcd",
+   "used_in": [
+    "U7"
+   ],
+   "provenance": {
+    "prior_use": "unit-07.json visual.assets pin; registered by scene/unit merge so build_gate C477 passes (file+sha verified on disk)"
+   }
+  },
+  {
+   "id": "ravi-b082",
+   "status": "registered",
+   "origin": "scene-merge-20261219",
+   "medium": "audio",
+   "kind": "other",
+   "role": "placeholder-voice",
+   "unit": "unit-07",
+   "asset_path": "section-zero/muse-polish/system/scenes/assets/audio/voice/placeholder-ravi/B082_ravi.wav",
+   "asset_sha256": "4ff82622da3c277ea5fb44d0eb4e779500b2c76f1599217fc0fb8e505af5c685",
+   "used_in": [
+    "U7"
+   ],
+   "provenance": {
+    "prior_use": "unit-07.json visual.assets pin; registered by scene/unit merge so build_gate C477 passes (file+sha verified on disk)"
+   }
+  },
+  {
+   "id": "screen-dot",
+   "status": "registered",
+   "origin": "scene-merge-20261219",
+   "medium": "image",
+   "kind": "image",
+   "role": "image",
+   "unit": "unit-04",
+   "asset_path": "section-zero/muse-polish/system/scenes/assets/unit-04/screen-dot.png",
+   "asset_sha256": "4dd870ac9743a326865c68fc4e50b2e237eb37175abd37443b2aaae4789e58e7",
+   "used_in": [
+    "U4"
+   ],
+   "provenance": {
+    "prior_use": "unit-04.json visual.assets pin; registered by scene/unit merge so build_gate C477 passes (file+sha verified on disk)"
+   }
+  },
+  {
+   "id": "trial-3",
+   "status": "registered",
+   "origin": "scene-merge-20261219",
+   "medium": "image",
+   "kind": "image",
+   "role": "image",
+   "unit": "unit-04",
+   "asset_path": "section-zero/muse-polish/system/scenes/assets/unit-04/trial-3.png",
+   "asset_sha256": "07fbb0b4f721377af1039efa9487f6464c9af89df6a67b06d82587988b010bd7",
+   "used_in": [
+    "U4"
+   ],
+   "provenance": {
+    "prior_use": "unit-04.json visual.assets pin; registered by scene/unit merge so build_gate C477 passes (file+sha verified on disk)"
+   }
+  },
+  {
+   "id": "twice-token",
+   "status": "registered",
+   "origin": "scene-merge-20261219",
+   "medium": "image",
+   "kind": "image",
+   "role": "image",
+   "unit": "unit-02",
+   "asset_path": "section-zero/muse-polish/system/scenes/assets/unit-02/twice-token@2x.png",
+   "asset_sha256": "6cecfad1cfea4fc4399fb713240e635d0f0a36dc9337953ed6ee26f24da816b6",
+   "used_in": [
+    "U2"
+   ],
+   "provenance": {
+    "prior_use": "unit-02.json visual.assets pin; registered by scene/unit merge so build_gate C477 passes (file+sha verified on disk)"
+   }
+  },
+  {
+   "id": "u01-workshop-opening-set",
+   "status": "registered",
+   "origin": "scene-merge-20261219",
+   "medium": "pdf",
+   "kind": "other",
+   "role": "legacy-background-reference",
+   "unit": "unit-01",
+   "asset_path": "plans/context/units/unit-01/unit-01-APPROVED-v9.pdf",
+   "asset_sha256": "3900601ba7b6d3c8253f286332244753ce9d2b51b32db0f2bba6cb902ee13d98",
+   "used_in": [
+    "U1"
+   ],
+   "provenance": {
+    "prior_use": "unit-01.json visual.assets pin; registered by scene/unit merge so build_gate C477 passes (file+sha verified on disk)"
+   }
+  },
+  {
+   "id": "u02-workshop-table",
+   "status": "registered",
+   "origin": "scene-merge-20261219",
+   "medium": "pdf",
+   "kind": "other",
+   "role": "legacy-background-reference",
+   "unit": "unit-02",
+   "asset_path": "plans/context/units/unit-02-APPROVED-v5.pdf",
+   "asset_sha256": "b07e4a918420ea08b0b6bae0efc36868c1f1562a592e41d0c106d6c34620e1fe",
+   "used_in": [
+    "U2"
+   ],
+   "provenance": {
+    "prior_use": "unit-02.json visual.assets pin; registered by scene/unit merge so build_gate C477 passes (file+sha verified on disk)"
+   }
+  },
+  {
+   "id": "u03-workshop-table",
+   "status": "registered",
+   "origin": "scene-merge-20261219",
+   "medium": "pdf",
+   "kind": "other",
+   "role": "background",
+   "unit": "unit-03",
+   "asset_path": "plans/context/units/unit-03/unit-03-storyboard-v5.pdf",
+   "asset_sha256": "550d38bdc50109416dad65339834aeb5cb2f8643b87f800014c85169a8eef721",
+   "used_in": [
+    "U3"
+   ],
+   "provenance": {
+    "prior_use": "unit-03.json visual.assets pin; registered by scene/unit merge so build_gate C477 passes (file+sha verified on disk)"
+   }
   }
  ]
 }
