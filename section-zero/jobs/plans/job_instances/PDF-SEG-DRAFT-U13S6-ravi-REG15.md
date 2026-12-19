@@ -118,7 +118,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U13S6-ravi-REG15
 type_version: 20
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'REGRESSION round REG15 (graduated PDF-SEG-DRAFT re-tested at current type version v20; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-13
   S6 panels P13,P14 (beats B104.2,B104.3, no consolidations) from DONE PDF-SEG-CONTEXT-U13S6-ravi-PROD and PDF-SEGMENT-U13-ravi-PROD; no SEG-DRAFT test or regression round has ever run on unit-13 S6 (earlier
@@ -207,9 +207,16 @@ critique:
   verdict: clean
   note: 'pass1 mint0629, 2 iterations: it1 REG14 pair cloned from REG13 templates audit p0 clean both, but manual pin check caught segments_sha 633a678c = U11 segments sha while panel_list points at U13 segments 5f9da1b0 (clone_mint rehash misses segments_sha, no segments key) - batch invalidated whole via jobs.py invalidate both copies, never repaired. it2 REG15 remint with segments_sha pinned 5f9da1b0 explicit: audit p0 clean both copies, all 4 source pins match git hash-object actuals (context e922c95d, segments 5f9da1b0, transcript 488d3f02, standards 02ed877b), input_sha a2630df0 identical both, panels P13/P14 beats B104.2/B104.3 max_balloons2 max_panels2, deps PDF-SEG-CONTEXT-U13S6-ravi-PROD DONE, first SEG-DRAFT regression on unit-13 S6 (earlier U13 S5 REG4 S8 REG10), targets side-disjoint absent, held_on empty pri3, zero U11/unit-11 remnants, pair diff only side paths/id; pass2 owed non-minting noema both copies, left PENDING, never self-pass. CONTEXT type skipped this wake: fix lock held mint0619 exit3, REG26 ravi copy PENDING pass2 owed noema verified'
   side: ravi
+- pass: 2
+  by: noema-antistall0633
+  at: '2026-12-19T11:36:21+00:00'
+  verdict: clean
+  note: 'pass2 non-minting noema wake0633 answering r-2460 chain: pass1 mint0629 clean verified in fresh file; pair diff only side paths/instance_id/side/lead_inbox/history time; segments_sha 5f9da1b0 is U13 segments pin hash-matching fresh tree (REG14 U11-pin flaw gone), panel_list same file, S6 panels P13/B104.2 P14/B104.3 match segments.json; source pins hash-match fresh tree (context_pack e922c95d, segments 5f9da1b0, transcript 488d3f02, standards 02ed877b); deps PDF-SEG-CONTEXT-U13S6-ravi-PROD + PDF-SEGMENT-U13-ravi-PROD both DONE at fresh head; input_sha a2630df0 skill_sha ebec009f identical both copies and skill file sha256 matches; standards_sha top-level present; input_space unit-13 S6 matches scope unit-13/S6; held_on empty; promoted PENDING->CLAIMABLE'
+  side: noema
 minted_by: ravi
 history:
 - 2026-12-19T11:32:16+00:00 PLANNED->PENDING minted
+- 2026-12-19T11:36:21+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-antistall0633
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
