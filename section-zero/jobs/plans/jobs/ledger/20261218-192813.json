@@ -1,0 +1,73 @@
+[
+ {
+  "job_id": "TLDR-B1920",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup 1920 picked none",
+  "enqueued_at": 1797639883.2923899
+ },
+ {
+  "job_id": "MANIFESTO-1923",
+  "author": "ravi",
+  "files": [
+   "hq/TIME_LEDGER_HISTORY.jsonl",
+   "hq/asks.jsonl",
+   "hq/team_ravi/manifesto-20261218-1923__manifesto__1923.md",
+   "jobs/ctx/MANIFESTO-1923.md",
+   "manifesto/20261218-19.md"
+  ],
+  "deletes": [],
+  "lines_added": 60,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "manifesto 19:00 seal content gate + streams + time ledger",
+  "enqueued_at": 1797639906.9133413
+ },
+ {
+  "job_id": "TLDR-1921",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-1920-resp.md",
+   "hq/lane_wakeup/TestB/20261218-1920-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1920 accept",
+  "enqueued_at": 1797639952.3925803
+ },
+ {
+  "job_id": "SWEEP-1928",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-1917-resp.md",
+   "hq/team_ravi/production-20261218-1923__production__1923.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 42,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
