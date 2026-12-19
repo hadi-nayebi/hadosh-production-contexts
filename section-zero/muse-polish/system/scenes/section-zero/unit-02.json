@@ -21,13 +21,13 @@
     "ease": "smooth"
    },
    "assets": {
-    "workshop-table": {
-     "path": "plans/context/units/unit-02/unit-02-APPROVED-v5.pdf",
-     "sha256": "unmeasured-legacy-picture"
-    },
     "twice-token": {
      "path": "system/scenes/assets/unit-02/twice-token@2x.png",
      "sha256": "6cecfad1cfea4fc4399fb713240e635d0f0a36dc9337953ed6ee26f24da816b6"
+    },
+    "u02-workshop-table": {
+     "path": "plans/context/units/unit-02-APPROVED-v5.pdf",
+     "sha256": "b07e4a918420ea08b0b6bae0efc36868c1f1562a592e41d0c106d6c34620e1fe"
     }
    },
    "carry_in": [
@@ -201,13 +201,1385 @@
     }
    ],
    "background": {
-    "asset": "workshop-table",
+    "asset": "u02-workshop-table",
     "src": "plans/context/VISUAL_COMPARTMENTS.md units 1-4 legacy; plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P4"
-   }
+   },
+   "nodes": [
+    {
+     "id": "u02-vignette",
+     "type": "path",
+     "box": [
+      0,
+      0,
+      1280,
+      720
+     ],
+     "time": [
+      0,
+      [
+       "@B020",
+       "beat_end"
+      ]
+     ],
+     "path": {
+      "d": "M 46 46 H 1234 V 674 H 46 Z",
+      "strokes": [
+       {
+        "color": "rgb(24,34,38)",
+        "width": 110,
+        "blur": 55,
+        "opacity": 1
+       }
+      ]
+     },
+     "tracks": {
+      "opacity": [
+       [
+        0,
+        0
+       ],
+       [
+        0.45,
+        0.06,
+        "smooth"
+       ],
+       [
+        [
+         "@B020",
+         8.051
+        ],
+        0.06
+       ],
+       [
+        [
+         "@B020",
+         "beat_end"
+        ],
+        0,
+        "smooth"
+       ]
+      ]
+     },
+     "why": "Unit background/grade wash: cool tray family under hinge U1-S4 + U2-S1..S4 (unit<scene). Root grade keys carry colour (push/tilt segments); this is the unit look handle.",
+     "src": "U2 APPROVED v5 p2-p6; root grade keys (tray segment)"
+    },
+    {
+     "id": "u02-line-pool",
+     "type": "path",
+     "box": [
+      0,
+      0,
+      1280,
+      720
+     ],
+     "time": [
+      [
+       "@B009",
+       0
+      ],
+      [
+       "@B020",
+       "beat_end"
+      ]
+     ],
+     "path": {
+      "d": "M 170 545 C 170 415 1110 415 1110 545 C 1110 675 170 675 170 545 Z",
+      "strokes": [
+       {
+        "color": "rgb(244,214,120)",
+        "width": 72,
+        "blur": 36,
+        "opacity": 1
+       }
+      ]
+     },
+     "tracks": {
+      "opacity": [
+       [
+        [
+         "@B009",
+         0
+        ],
+        0
+       ],
+       [
+        [
+         "@B009",
+         0.6
+        ],
+        0.05,
+        "smooth"
+       ],
+       [
+        [
+         "@B020",
+         0
+        ],
+        0.05
+       ],
+       [
+        [
+         "@B020",
+         "beat_end"
+        ],
+        0.015,
+        "smooth"
+       ]
+      ]
+     },
+     "why": "Unit carry: one tray/line light pool from the push landing (B009) through the recap question (B020), under every scene carry; dims on the open question.",
+     "src": "U2 APPROVED v5 P1-P25"
+    },
+    {
+     "id": "u02-in-dip",
+     "type": "path",
+     "box": [
+      0,
+      0,
+      1280,
+      720
+     ],
+     "time": [
+      0,
+      0.45
+     ],
+     "path": {
+      "d": "M 0 0 H 1280 V 720 H 0 Z",
+      "fill": {
+       "color": "#020409",
+       "opacity": 1
+      }
+     },
+     "tracks": {
+      "opacity": [
+       [
+        0,
+        0.05
+       ],
+       [
+        0.45,
+        0,
+        "smooth"
+       ]
+      ]
+     },
+     "why": "Unit in-handle matching U01 handover dip peak 0.05 at the B008/B009 seam (stacks with U1-S4 fade-in 0.06; combined seam dip ~0.11).",
+     "src": "U1 v9 P14 + U2 v5 P1"
+    },
+    {
+     "id": "u02-handover-dip",
+     "type": "path",
+     "box": [
+      0,
+      0,
+      1280,
+      720
+     ],
+     "time": [
+      [
+       "@B020",
+       8.001
+      ],
+      [
+       "@B020",
+       "beat_end"
+      ]
+     ],
+     "path": {
+      "d": "M 0 0 H 1280 V 720 H 0 Z",
+      "fill": {
+       "color": "#020409",
+       "opacity": 1
+      }
+     },
+     "tracks": {
+      "opacity": [
+       [
+        [
+         "@B020",
+         8.001
+        ],
+        0
+       ],
+       [
+        [
+         "@B020",
+         "beat_end"
+        ],
+        0.04,
+        "smooth"
+       ]
+      ]
+     },
+     "why": "Handover frame handle to next JSON unit U03 / hinge U2-S5 (B021 plane tilt): shallow dip, tilt is continuous. Offset 8.001 = B020 dur 8.501 - 0.5. PDF-U2's last beat B021 lives in JSON U03, so handover is this edge handle inside U02.",
+     "src": "U2 APPROVED v5 P25-P26"
+    }
+   ]
   },
+  "scenes": [
+   {
+    "id": "U2-S1",
+    "unit": "U02",
+    "pdf_unit": "U2",
+    "title": "A number as a name tag (the lookup, the green label)",
+    "src": "U2 APPROVED v5 p2 P4-P5",
+    "beat_ids": [
+     "B010",
+     "B011"
+    ],
+    "visual": {
+     "nodes": [
+      {
+       "id": "u2-s1-vignette",
+       "type": "path",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        0,
+        [
+         "@B011",
+         "beat_end"
+        ]
+       ],
+       "path": {
+        "d": "M 46 46 H 1234 V 674 H 46 Z",
+        "strokes": [
+         {
+          "color": "rgb(24,34,38)",
+          "width": 92,
+          "blur": 46,
+          "opacity": 1
+         }
+        ]
+       },
+       "tracks": {
+        "opacity": [
+         [
+          0,
+          0.12
+         ],
+         [
+          0.45,
+          0.12,
+          "smooth"
+         ],
+         [
+          [
+           "@B011",
+           3.016
+          ],
+          0.12
+         ],
+         [
+          [
+           "@B011",
+           "beat_end"
+          ],
+          0,
+          "smooth"
+         ]
+        ]
+       },
+       "why": "Cool tray vignette inherited from hinge U1-S4, held across the lookup and name-tag beats.",
+       "src": "U2 APPROVED v5 p2 P4-P5"
+      },
+      {
+       "id": "u2-s1-carry",
+       "type": "path",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        [
+         "@B010",
+         0
+        ],
+        [
+         "@B011",
+         "beat_end"
+        ]
+       ],
+       "path": {
+        "d": "M 220 540 C 220 400 1060 400 1060 540 C 1060 680 220 680 220 540 Z",
+        "strokes": [
+         {
+          "color": "rgb(70,140,110)",
+          "width": 64,
+          "blur": 32,
+          "opacity": 1
+         }
+        ]
+       },
+       "tracks": {
+        "opacity": [
+         [
+          [
+           "@B010",
+           0
+          ],
+          0.08
+         ],
+         [
+          [
+           "@B010",
+           0.45
+          ],
+          0.08,
+          "smooth"
+         ],
+         [
+          [
+           "@B011",
+           3.016
+          ],
+          0.08
+         ],
+         [
+          [
+           "@B011",
+           "beat_end"
+          ],
+          0,
+          "smooth"
+         ]
+        ]
+       },
+       "why": "Tray/line carry glow under the list and the green yacht tag; the tag is tied on in B011 inside this pool.",
+       "src": "U2 APPROVED v5 P4-P5"
+      },
+      {
+       "id": "u2-s1-fade-in",
+       "type": "path",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        0,
+        0.45
+       ],
+       "path": {
+        "d": "M 0 0 H 1280 V 720 H 0 Z",
+        "fill": {
+         "color": "#020409",
+         "opacity": 1
+        }
+       },
+       "tracks": {
+        "opacity": [
+         [
+          0,
+          0.08
+         ],
+         [
+          0.45,
+          0,
+          "smooth"
+         ]
+        ]
+       },
+       "why": "Dip in matched to U1-S4 out.",
+       "src": "U2 APPROVED v5 P4-P5"
+      },
+      {
+       "id": "u2-s1-fade-out",
+       "type": "path",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        [
+         "@B011",
+         3.016
+        ],
+        [
+         "@B011",
+         "beat_end"
+        ]
+       ],
+       "path": {
+        "d": "M 0 0 H 1280 V 720 H 0 Z",
+        "fill": {
+         "color": "#020409",
+         "opacity": 1
+        }
+       },
+       "tracks": {
+        "opacity": [
+         [
+          [
+           "@B011",
+           3.016
+          ],
+          0
+         ],
+         [
+          [
+           "@B011",
+           "beat_end"
+          ],
+          0.12,
+          "smooth"
+         ]
+        ]
+       },
+       "why": "Dip out matched by U2-S2 in (0.12). Offset 3.016 = current B011 dur 3.466 - 0.45 (resolver has no beat_end-minus form; anchor still follows B011 start).",
+       "src": "U2 APPROVED v5 P4-P5"
+      }
+     ]
+    }
+   },
+   {
+    "id": "U2-S2",
+    "unit": "U02",
+    "pdf_unit": "U2",
+    "title": "Only the numbers: \"twice\" belongs to the numbers, not the words",
+    "src": "U2 APPROVED v5 p3-p4 P6-P14",
+    "beat_ids": [
+     "B012",
+     "B013",
+     "B014",
+     "B015"
+    ],
+    "visual": {
+     "nodes": [
+      {
+       "id": "u2-s2-vignette",
+       "type": "path",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        0,
+        [
+         "@B015",
+         "beat_end"
+        ]
+       ],
+       "path": {
+        "d": "M 46 46 H 1234 V 674 H 46 Z",
+        "strokes": [
+         {
+          "color": "rgb(24,34,38)",
+          "width": 92,
+          "blur": 46,
+          "opacity": 1
+         }
+        ]
+       },
+       "tracks": {
+        "opacity": [
+         [
+          0,
+          0
+         ],
+         [
+          0.45,
+          0.12,
+          "smooth"
+         ],
+         [
+          [
+           "@B015",
+           14.021
+          ],
+          0.12
+         ],
+         [
+          [
+           "@B015",
+           "beat_end"
+          ],
+          0,
+          "smooth"
+         ]
+        ]
+       },
+       "why": "Tray vignette held for the whole 35 s only-numbers argument so B012-B015 read as one setup.",
+       "src": "U2 APPROVED v5 p3-p4 P6-P14"
+      },
+      {
+       "id": "u2-s2-carry",
+       "type": "path",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        [
+         "@B012",
+         0
+        ],
+        [
+         "@B015",
+         "beat_end"
+        ]
+       ],
+       "path": {
+        "d": "M 180 556 C 180 466 1100 466 1100 556 C 1100 646 180 646 180 556 Z",
+        "strokes": [
+         {
+          "color": "rgb(244,214,120)",
+          "width": 64,
+          "blur": 32,
+          "opacity": 1
+         }
+        ]
+       },
+       "tracks": {
+        "opacity": [
+         [
+          [
+           "@B012",
+           0
+          ],
+          0
+         ],
+         [
+          [
+           "@B012",
+           0.45
+          ],
+          0.07,
+          "smooth"
+         ],
+         [
+          [
+           "@B013",
+           1.8
+          ],
+          0.07
+         ],
+         [
+          [
+           "@B013",
+           2.3
+          ],
+          0.11,
+          "smooth"
+         ],
+         [
+          [
+           "@B015",
+           14.021
+          ],
+          0.11
+         ],
+         [
+          [
+           "@B015",
+           "beat_end"
+          ],
+          0,
+          "smooth"
+         ]
+        ]
+       },
+       "why": "Number-line carry glow along y=556 (from beat-node geometry: twice token box [731.5,493,181,47], ink link y 548-592, numerals near x 668/976). Holds across vessels lifting away (B012), label trade (B014) and anything-swap (B015); rises when the twice token arrives in B013. Beat token nodes draw above this (beat>scene), so no duplication.",
+       "src": "U2 APPROVED v5 P6-P14"
+      },
+      {
+       "id": "u2-s2-fade-in",
+       "type": "path",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        0,
+        0.45
+       ],
+       "path": {
+        "d": "M 0 0 H 1280 V 720 H 0 Z",
+        "fill": {
+         "color": "#020409",
+         "opacity": 1
+        }
+       },
+       "tracks": {
+        "opacity": [
+         [
+          0,
+          0.12
+         ],
+         [
+          0.45,
+          0,
+          "smooth"
+         ]
+        ]
+       },
+       "why": "Matched dip in.",
+       "src": "U2 APPROVED v5 P6/P14"
+      },
+      {
+       "id": "u2-s2-fade-out",
+       "type": "path",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        [
+         "@B015",
+         14.021
+        ],
+        [
+         "@B015",
+         "beat_end"
+        ]
+       ],
+       "path": {
+        "d": "M 0 0 H 1280 V 720 H 0 Z",
+        "fill": {
+         "color": "#020409",
+         "opacity": 1
+        }
+       },
+       "tracks": {
+        "opacity": [
+         [
+          [
+           "@B015",
+           14.021
+          ],
+          0
+         ],
+         [
+          [
+           "@B015",
+           "beat_end"
+          ],
+          0.12,
+          "smooth"
+         ]
+        ]
+       },
+       "why": "Matched dip out to U2-S3; token itself leaves in B016 beat nodes, scene glow ending here is the seam. Offset 14.021 = current B015 dur 14.471 - 0.45 (resolver has no beat_end-minus form; anchor still follows B015 start).",
+       "src": "U2 APPROVED v5 P6/P14"
+      }
+     ]
+    }
+   },
+   {
+    "id": "U2-S3",
+    "unit": "U02",
+    "pdf_unit": "U2",
+    "title": "The size line and the galleon's era: every move is a size move",
+    "src": "U2 APPROVED v5 p4-p5 P15-P21",
+    "beat_ids": [
+     "B016",
+     "B017",
+     "B018"
+    ],
+    "visual": {
+     "nodes": [
+      {
+       "id": "u2-s3-vignette",
+       "type": "path",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        0,
+        [
+         "@B018",
+         "beat_end"
+        ]
+       ],
+       "path": {
+        "d": "M 46 46 H 1234 V 674 H 46 Z",
+        "strokes": [
+         {
+          "color": "rgb(24,34,38)",
+          "width": 92,
+          "blur": 46,
+          "opacity": 1
+         }
+        ]
+       },
+       "tracks": {
+        "opacity": [
+         [
+          0,
+          0
+         ],
+         [
+          0.45,
+          0.12,
+          "smooth"
+         ],
+         [
+          [
+           "@B018",
+           7.517
+          ],
+          0.12
+         ],
+         [
+          [
+           "@B018",
+           "beat_end"
+          ],
+          0,
+          "smooth"
+         ]
+        ]
+       },
+       "why": "Tray vignette across size-guide, era tag and galleon slide.",
+       "src": "U2 APPROVED v5 p4-p5 P15-P21"
+      },
+      {
+       "id": "u2-s3-carry",
+       "type": "path",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        [
+         "@B016",
+         0
+        ],
+        [
+         "@B018",
+         "beat_end"
+        ]
+       ],
+       "path": {
+        "d": "M 180 556 C 180 466 1100 466 1100 556 C 1100 646 180 646 180 556 Z",
+        "strokes": [
+         {
+          "color": "rgb(244,214,120)",
+          "width": 64,
+          "blur": 32,
+          "opacity": 1
+         }
+        ]
+       },
+       "tracks": {
+        "opacity": [
+         [
+          [
+           "@B016",
+           0
+          ],
+          0
+         ],
+         [
+          [
+           "@B016",
+           0.45
+          ],
+          0.09,
+          "smooth"
+         ],
+         [
+          [
+           "@B018",
+           7.517
+          ],
+          0.09
+         ],
+         [
+          [
+           "@B018",
+           "beat_end"
+          ],
+          0,
+          "smooth"
+         ]
+        ]
+       },
+       "why": "Size-line carry glow on the same y=556 line as U2-S2, so the brass-rule line and wooden size guide read as the same line re-dressed; holds while the twice token/rule exit at B016 start and while the galleon label slides in B018.",
+       "src": "U2 APPROVED v5 P15-P21"
+      },
+      {
+       "id": "u2-s3-fade-in",
+       "type": "path",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        0,
+        0.45
+       ],
+       "path": {
+        "d": "M 0 0 H 1280 V 720 H 0 Z",
+        "fill": {
+         "color": "#020409",
+         "opacity": 1
+        }
+       },
+       "tracks": {
+        "opacity": [
+         [
+          0,
+          0.12
+         ],
+         [
+          0.45,
+          0,
+          "smooth"
+         ]
+        ]
+       },
+       "why": "Matched dip in.",
+       "src": "U2 APPROVED v5 P15/P21"
+      },
+      {
+       "id": "u2-s3-fade-out",
+       "type": "path",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        [
+         "@B018",
+         7.517
+        ],
+        [
+         "@B018",
+         "beat_end"
+        ]
+       ],
+       "path": {
+        "d": "M 0 0 H 1280 V 720 H 0 Z",
+        "fill": {
+         "color": "#020409",
+         "opacity": 1
+        }
+       },
+       "tracks": {
+        "opacity": [
+         [
+          [
+           "@B018",
+           7.517
+          ],
+          0
+         ],
+         [
+          [
+           "@B018",
+           "beat_end"
+          ],
+          0.12,
+          "smooth"
+         ]
+        ]
+       },
+       "why": "Matched dip out to recap U2-S4. Offset 7.517 = current B018 dur 7.967 - 0.45 (resolver has no beat_end-minus form; anchor still follows B018 start).",
+       "src": "U2 APPROVED v5 P15/P21"
+      }
+     ]
+    }
+   },
+   {
+    "id": "U2-S4",
+    "unit": "U02",
+    "pdf_unit": "U2",
+    "title": "Recap and the open question (register, leaf and key cards)",
+    "src": "U2 APPROVED v5 p6 P22-P25",
+    "beat_ids": [
+     "B019",
+     "B020"
+    ],
+    "visual": {
+     "nodes": [
+      {
+       "id": "u2-s4-vignette",
+       "type": "path",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        0,
+        [
+         "@B020",
+         "beat_end"
+        ]
+       ],
+       "path": {
+        "d": "M 46 46 H 1234 V 674 H 46 Z",
+        "strokes": [
+         {
+          "color": "rgb(24,34,38)",
+          "width": 92,
+          "blur": 46,
+          "opacity": 1
+         }
+        ]
+       },
+       "tracks": {
+        "opacity": [
+         [
+          0,
+          0
+         ],
+         [
+          0.45,
+          0.12,
+          "smooth"
+         ],
+         [
+          [
+           "@B020",
+           8.051
+          ],
+          0.12
+         ],
+         [
+          [
+           "@B020",
+           "beat_end"
+          ],
+          0,
+          "smooth"
+         ]
+        ]
+       },
+       "why": "Tray vignette for recap register and leaf/key cards.",
+       "src": "U2 APPROVED v5 p6 P22-P25"
+      },
+      {
+       "id": "u2-s4-carry",
+       "type": "path",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        [
+         "@B019",
+         0
+        ],
+        [
+         "@B020",
+         "beat_end"
+        ]
+       ],
+       "path": {
+        "d": "M 220 540 C 220 400 1060 400 1060 540 C 1060 680 220 680 220 540 Z",
+        "strokes": [
+         {
+          "color": "rgb(70,140,110)",
+          "width": 64,
+          "blur": 32,
+          "opacity": 1
+         }
+        ]
+       },
+       "tracks": {
+        "opacity": [
+         [
+          [
+           "@B019",
+           0
+          ],
+          0
+         ],
+         [
+          [
+           "@B019",
+           0.45
+          ],
+          0.08,
+          "smooth"
+         ],
+         [
+          [
+           "@B020",
+           0
+          ],
+          0.08
+         ],
+         [
+          [
+           "@B020",
+           "beat_end"
+          ],
+          0.03,
+          "smooth"
+         ]
+        ]
+       },
+       "why": "Register carry glow; dims through B020 so the open question (leaf/key, galleon keeper) ends quieter, ready for the hinge answer.",
+       "src": "U2 APPROVED v5 P22-P25"
+      },
+      {
+       "id": "u2-s4-fade-in",
+       "type": "path",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        0,
+        0.45
+       ],
+       "path": {
+        "d": "M 0 0 H 1280 V 720 H 0 Z",
+        "fill": {
+         "color": "#020409",
+         "opacity": 1
+        }
+       },
+       "tracks": {
+        "opacity": [
+         [
+          0,
+          0.12
+         ],
+         [
+          0.45,
+          0,
+          "smooth"
+         ]
+        ]
+       },
+       "why": "Matched dip in.",
+       "src": "U2 APPROVED v5 P22/P25"
+      },
+      {
+       "id": "u2-s4-fade-out",
+       "type": "path",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        [
+         "@B020",
+         8.051
+        ],
+        [
+         "@B020",
+         "beat_end"
+        ]
+       ],
+       "path": {
+        "d": "M 0 0 H 1280 V 720 H 0 Z",
+        "fill": {
+         "color": "#020409",
+         "opacity": 1
+        }
+       },
+       "tracks": {
+        "opacity": [
+         [
+          [
+           "@B020",
+           8.051
+          ],
+          0
+         ],
+         [
+          [
+           "@B020",
+           "beat_end"
+          ],
+          0.08,
+          "smooth"
+         ]
+        ]
+       },
+       "why": "Shallower dip out (0.08) into hinge U2-S5 tilt. Offset 8.051 = current B020 dur 8.501 - 0.45 (resolver has no beat_end-minus form; anchor still follows B020 start).",
+       "src": "U2 APPROVED v5 P22/P25"
+      }
+     ]
+    }
+   },
+   {
+    "id": "U2-S5",
+    "unit": "U03",
+    "pdf_unit": "U2",
+    "title": "Hinge: \"You guessed it right\" - a second number, the plane",
+    "src": "U2 APPROVED v5 p6 P26 + U3 APPROVED v5 p2 P1-P3",
+    "beat_ids": [
+     "B021"
+    ],
+    "visual": {
+     "nodes": [
+      {
+       "id": "u2-s5-vignette",
+       "type": "path",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        0,
+        [
+         "@B021",
+         "beat_end"
+        ]
+       ],
+       "path": {
+        "d": "M 46 46 H 1234 V 674 H 46 Z",
+        "strokes": [
+         {
+          "color": "rgb(24,34,38)",
+          "width": 92,
+          "blur": 46,
+          "opacity": 1
+         }
+        ]
+       },
+       "tracks": {
+        "opacity": [
+         [
+          0,
+          0
+         ],
+         [
+          0.45,
+          0.12,
+          "smooth"
+         ],
+         [
+          [
+           "@B021",
+           2.0
+          ],
+          0.12
+         ],
+         [
+          [
+           "@B021",
+           "beat_end"
+          ],
+          0.04,
+          "smooth"
+         ]
+        ]
+       },
+       "why": "Tray vignette that opens (fades down over the beat) as the tray tilts into a plane - the look itself widens with the second number.",
+       "src": "U2 APPROVED v5 p6 P26 + U3 APPROVED v5 p2 P1-P3"
+      },
+      {
+       "id": "u2-s5-carry",
+       "type": "path",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        [
+         "@B021",
+         0
+        ],
+        [
+         "@B021",
+         "beat_end"
+        ]
+       ],
+       "path": {
+        "d": "M 210 520 C 210 350 1070 350 1070 520 C 1070 690 210 690 210 520 Z",
+        "strokes": [
+         {
+          "color": "rgb(70,140,110)",
+          "width": 64,
+          "blur": 32,
+          "opacity": 1
+         }
+        ]
+       },
+       "tracks": {
+        "opacity": [
+         [
+          [
+           "@B021",
+           0
+          ],
+          0
+         ],
+         [
+          [
+           "@B021",
+           0.45
+          ],
+          0.08,
+          "smooth"
+         ],
+         [
+          [
+           "@B021",
+           7.484
+          ],
+          0.08
+         ],
+         [
+          [
+           "@B021",
+           "beat_end"
+          ],
+          0.02,
+          "smooth"
+         ]
+        ],
+        "scale": [
+         [
+          [
+           "@B021",
+           0
+          ],
+          1.0
+         ],
+         [
+          [
+           "@B021",
+           "beat_end"
+          ],
+          1.08,
+          "smooth"
+         ]
+        ]
+       },
+       "why": "Plane carry glow expanding slightly (scale 1->1.08) as the line becomes a plane and the [8,-5] tag opens; hands the pool to U3.",
+       "src": "U3 APPROVED v5 P1-P3",
+       "origin": [
+        0.5,
+        0.5
+       ]
+      },
+      {
+       "id": "u2-s5-fade-in",
+       "type": "path",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        0,
+        0.45
+       ],
+       "path": {
+        "d": "M 0 0 H 1280 V 720 H 0 Z",
+        "fill": {
+         "color": "#020409",
+         "opacity": 1
+        }
+       },
+       "tracks": {
+        "opacity": [
+         [
+          0,
+          0.08
+         ],
+         [
+          0.45,
+          0,
+          "smooth"
+         ]
+        ]
+       },
+       "why": "Dip in matched to U2-S4 out.",
+       "src": "U2 v5 P26 + U3 v5 P1-P3"
+      },
+      {
+       "id": "u2-s5-fade-out",
+       "type": "path",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        [
+         "@B021",
+         7.484
+        ],
+        [
+         "@B021",
+         "beat_end"
+        ]
+       ],
+       "path": {
+        "d": "M 0 0 H 1280 V 720 H 0 Z",
+        "fill": {
+         "color": "#020409",
+         "opacity": 1
+        }
+       },
+       "tracks": {
+        "opacity": [
+         [
+          [
+           "@B021",
+           7.484
+          ],
+          0
+         ],
+         [
+          [
+           "@B021",
+           "beat_end"
+          ],
+          0.06,
+          "smooth"
+         ]
+        ]
+       },
+       "why": "Very shallow dip out (0.06): tilt is continuous into U3-S1. Offset 7.484 = current B021 dur 7.934 - 0.45 (resolver has no beat_end-minus form; anchor still follows B021 start).",
+       "src": "U2 v5 P26 + U3 v5 P1-P3"
+      }
+     ]
+    }
+   }
+  ],
   "beats": [
    {
     "id": "B010",
+    "scene_id": "U2-S1",
     "audio": {
      "take": "assets/audio/voice/placeholder-ravi/B010_ravi.wav",
      "take_sha256": "f6562f96d4e9b739ec6ad9c7e5ef8459e9c630e4ff859394b1be6f15578c6370",
@@ -505,6 +1877,7 @@
    },
    {
     "id": "B011",
+    "scene_id": "U2-S1",
     "audio": {
      "take": "assets/voice/lines/placeholder-ravi/voice-11-revised.wav",
      "take_sha256": "e91255a6b9c2cf2e4d1fa649a24f4d0c8b0812be2ffc7515bf42c779bc84ae83",
@@ -775,6 +2148,7 @@
    },
    {
     "id": "B012",
+    "scene_id": "U2-S2",
     "audio": {
      "take": "assets/voice/lines/placeholder-ravi/voice-12.wav",
      "take_sha256": "ea579f08843a9e9c7ea2bb02c64979664a00a8f47211c6cdaa035a3beffbcc3c",
@@ -1068,6 +2442,7 @@
    },
    {
     "id": "B013",
+    "scene_id": "U2-S2",
     "audio": {
      "take": "assets/voice/lines/placeholder-ravi/voice-13.wav",
      "take_sha256": "f620679b3a2e0847492ae0d99c22aa6e1cc2d71a01ece88e16ed8e5c25a8d89d",
@@ -1432,6 +2807,7 @@
    },
    {
     "id": "B014",
+    "scene_id": "U2-S2",
     "audio": {
      "take": "assets/voice/lines/placeholder-ravi/voice-14.wav",
      "take_sha256": "9180e21fd2f63dc527b4ff808b5ad8955708922fbe756cec42109e822be32e70",
@@ -1820,6 +3196,7 @@
    },
    {
     "id": "B015",
+    "scene_id": "U2-S2",
     "audio": {
      "take": "assets/voice/lines/placeholder-ravi/B015_anything-twice.wav",
      "take_sha256": "a8d3b96ca1209275f0c88f8ecd7a8eb8080f8dea416b500885b30d809b8de1fa",
@@ -2341,6 +3718,7 @@
    },
    {
     "id": "B016",
+    "scene_id": "U2-S3",
     "audio": {
      "take": "assets/voice/lines/placeholder-ravi/voice-16.wav",
      "take_sha256": "17bc157ddf68ffa59b5397673bc509ef3374b96149f92f380086894dacd5ea5f",
@@ -2677,6 +4055,7 @@
    },
    {
     "id": "B017",
+    "scene_id": "U2-S3",
     "audio": {
      "take": "assets/voice/lines/placeholder-ravi/voice-17.wav",
      "take_sha256": "04f262d55396dbc00b99028d0dbc441f7d98aa585495d27543e5d39149d68bf7",
@@ -3025,6 +4404,7 @@
    },
    {
     "id": "B018",
+    "scene_id": "U2-S3",
     "audio": {
      "take": "assets/voice/lines/placeholder-ravi/voice-18-revised.wav",
      "take_sha256": "1927021d87edad89e7044c987e0fa64962426328345f98a432bf703651b7a445",
@@ -3398,6 +4778,7 @@
    },
    {
     "id": "B019",
+    "scene_id": "U2-S4",
     "audio": {
      "take": "assets/voice/lines/placeholder-ravi/voice-19.wav",
      "take_sha256": "efe38b664c2459b0ed44d6ada40c65e9aa9616152055acba997ce26f606d046f",
@@ -3774,6 +5155,7 @@
    },
    {
     "id": "B020",
+    "scene_id": "U2-S4",
     "audio": {
      "take": "assets/voice/lines/placeholder-ravi/voice-20.wav",
      "take_sha256": "dabad135bbc422b41276ca72efd77f8285b2ffa291e7316c7d14e092bdb0028f",
@@ -4205,6 +5587,7 @@
    },
    {
     "id": "B021",
+    "scene_id": "U2-S5",
     "audio": {
      "take": "assets/voice/lines/placeholder-ravi/B021_add-one-more-number.wav",
      "take_sha256": "d1cc7a972dd87d990131e42183e2b19f4cbc18058b66fff49b6b6acfb063e815",

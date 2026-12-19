@@ -20,9 +20,9 @@
     "ease": "smooth"
    },
    "assets": {
-    "workshop-opening-set": {
+    "u01-workshop-opening-set": {
      "path": "plans/context/units/unit-01/unit-01-APPROVED-v9.pdf",
-     "sha256": "unmeasured-legacy-picture"
+     "sha256": "3900601ba7b6d3c8253f286332244753ce9d2b51b32db0f2bba6cb902ee13d98"
     }
    },
    "carry_in": [],
@@ -106,13 +106,1245 @@
     }
    ],
    "background": {
-    "asset": "workshop-opening-set",
+    "asset": "u01-workshop-opening-set",
     "src": "VISUAL_COMPARTMENTS.md units 1-4 legacy; unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P1-P2"
-   }
+   },
+   "nodes": [
+    {
+     "id": "u01-vignette",
+     "type": "path",
+     "box": [
+      0,
+      0,
+      1280,
+      720
+     ],
+     "time": [
+      0,
+      [
+       "@B008",
+       "beat_end"
+      ]
+     ],
+     "path": {
+      "d": "M 46 46 H 1234 V 674 H 46 Z",
+      "strokes": [
+       {
+        "color": "rgb(52,36,20)",
+        "width": 110,
+        "blur": 55,
+        "opacity": 1
+       }
+      ]
+     },
+     "tracks": {
+      "opacity": [
+       [
+        0,
+        0
+       ],
+       [
+        0.6,
+        0.06,
+        "smooth"
+       ],
+       [
+        [
+         "@B008",
+         4.6
+        ],
+        0.06
+       ],
+       [
+        [
+         "@B008",
+         "beat_end"
+        ],
+        0,
+        "smooth"
+       ]
+      ]
+     },
+     "why": "Unit background/grade wash: warm workshop family under all U1 scenes (unit<scene, so scene vignettes add on top; peaks kept low so the stack stays subtle). Root grade keys already carry the colour grade; this is the unit look handle, not a second grade.",
+     "src": "U1 APPROVED v9 p2-p5; root grade keys (workshop segment)"
+    },
+    {
+     "id": "u01-desk-pool",
+     "type": "path",
+     "box": [
+      0,
+      0,
+      1280,
+      720
+     ],
+     "time": [
+      [
+       "@B001",
+       0
+      ],
+      [
+       "@B008",
+       "beat_end"
+      ]
+     ],
+     "path": {
+      "d": "M 180 520 C 180 360 1100 360 1100 520 C 1100 680 180 680 180 520 Z",
+      "strokes": [
+       {
+        "color": "rgb(244,214,120)",
+        "width": 72,
+        "blur": 36,
+        "opacity": 1
+       }
+      ]
+     },
+     "tracks": {
+      "opacity": [
+       [
+        [
+         "@B001",
+         0
+        ],
+        0
+       ],
+       [
+        [
+         "@B001",
+         0.6
+        ],
+        0.05,
+        "smooth"
+       ],
+       [
+        [
+         "@B008",
+         0
+        ],
+        0.05
+       ],
+       [
+        [
+         "@B008",
+         "beat_end"
+        ],
+        0.015,
+        "smooth"
+       ]
+      ]
+     },
+     "why": "Unit carry: one desk light pool for the whole workshop unit, dimming as the table clears in B008 toward the tray handover.",
+     "src": "U1 APPROVED v9 P1-P13"
+    },
+    {
+     "id": "u01-open-fade",
+     "type": "path",
+     "box": [
+      0,
+      0,
+      1280,
+      720
+     ],
+     "time": [
+      0,
+      0.6
+     ],
+     "path": {
+      "d": "M 0 0 H 1280 V 720 H 0 Z",
+      "fill": {
+       "color": "#020409",
+       "opacity": 1
+      }
+     },
+     "tracks": {
+      "opacity": [
+       [
+        0,
+        0.05
+       ],
+       [
+        0.6,
+        0,
+        "smooth"
+       ]
+      ]
+     },
+     "why": "Unit opening handle, reduced W29 per U1-UNIT-S5: 0.18->0.05 (same as the handover dip handle); with scene u1-s1-fade-in 0.12 the t=0 stack is ~0.164, not ~0.47 against approved P1.",
+     "src": "root background #020409"
+    },
+    {
+     "id": "u01-handover-dip",
+     "type": "path",
+     "box": [
+      0,
+      0,
+      1280,
+      720
+     ],
+     "time": [
+      [
+       "@B008",
+       4.6
+      ],
+      [
+       "@B008",
+       "beat_end"
+      ]
+     ],
+     "path": {
+      "d": "M 0 0 H 1280 V 720 H 0 Z",
+      "fill": {
+       "color": "#020409",
+       "opacity": 1
+      }
+     },
+     "tracks": {
+      "opacity": [
+       [
+        [
+         "@B008",
+         4.6
+        ],
+        0
+       ],
+       [
+        [
+         "@B008",
+         "beat_end"
+        ],
+        0.05,
+        "smooth"
+       ]
+      ]
+     },
+     "why": "Handover frame handle to next JSON unit U02 / hinge U1-S4 (B009 tray push): shallow dip only, the push is continuous. Offset 4.6 = B008 dur 5.1 - 0.5. PDF-U1's last beat B009 lives in JSON U02, so the handover is this edge handle inside U01, not a node in U02.",
+     "src": "U1 APPROVED v9 P13-P14"
+    }
+   ]
   },
+  "scenes": [
+   {
+    "id": "U1-S1",
+    "unit": "U01",
+    "pdf_unit": "U1",
+    "title": "The question: words into numbers (wide workshop, WORDS / ENGLISH / NUMBERS, the card)",
+    "src": "U1 APPROVED v9 p2-p3 P1-P6",
+    "beat_ids": [
+     "B001",
+     "B002",
+     "B003",
+     "B004"
+    ],
+    "visual": {
+     "nodes": [
+      {
+       "id": "u1-s1-vignette",
+       "type": "path",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        0,
+        [
+         "@B004",
+         "beat_end"
+        ]
+       ],
+       "path": {
+        "d": "M 46 46 H 1234 V 674 H 46 Z",
+        "strokes": [
+         {
+          "color": "rgb(52,36,20)",
+          "width": 92,
+          "blur": 46,
+          "opacity": 1
+         }
+        ]
+       },
+       "tracks": {
+        "opacity": [
+         [
+          0,
+          0
+         ],
+         [
+          0.45,
+          0.12,
+          "smooth"
+         ],
+         [
+          [
+           "@B004",
+           1.717
+          ],
+          0.12
+         ],
+         [
+          [
+           "@B004",
+           "beat_end"
+          ],
+          0.12,
+          "smooth"
+         ]
+        ]
+       },
+       "why": "Shared workshop vignette held across B001-B004 beat cuts (one wide camera setup); ramps in/out at scene edges so the look cross-dissolves into U1-S2 instead of popping. W29/U1-SCENE-S5: holds across the scene seam (starts 0, ends 0.12) instead of ramping to 0 and rebuilding - no breathing pulse at the cut.",
+       "src": "U1 APPROVED v9 p2-p3 P1-P6"
+      },
+      {
+       "id": "u1-s1-carry",
+       "type": "path",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        [
+         "@B001",
+         0
+        ],
+        [
+         "@B004",
+         "beat_end"
+        ]
+       ],
+       "path": {
+        "d": "M 210 520 C 210 370 1070 370 1070 520 C 1070 670 210 670 210 520 Z",
+        "strokes": [
+         {
+          "color": "rgb(244,214,120)",
+          "width": 64,
+          "blur": 32,
+          "opacity": 1
+         }
+        ]
+       },
+       "tracks": {
+        "opacity": [
+         [
+          [
+           "@B001",
+           0
+          ],
+          0
+         ],
+         [
+          [
+           "@B001",
+           0.45
+          ],
+          0.09,
+          "smooth"
+         ],
+         [
+          [
+           "@B004",
+           1.717
+          ],
+          0.09
+         ],
+         [
+          [
+           "@B004",
+           "beat_end"
+          ],
+          0.09,
+          "smooth"
+         ]
+        ]
+       },
+       "why": "Desk light-pool carry: WORDS/ENGLISH/NUMBERS and the card all land on this table area; the pool persists while beat props come and go. W29/U1-SCENE-S5: holds across the scene seam (starts 0, ends 0.09) instead of ramping to 0 and rebuilding - no breathing pulse at the cut.",
+       "src": "U1 APPROVED v9 P1-P6"
+      },
+      {
+       "id": "u1-s1-fade-in",
+       "type": "path",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        0,
+        0.45
+       ],
+       "path": {
+        "d": "M 0 0 H 1280 V 720 H 0 Z",
+        "fill": {
+         "color": "#020409",
+         "opacity": 1
+        }
+       },
+       "tracks": {
+        "opacity": [
+         [
+          0,
+          0.12
+         ],
+         [
+          0.45,
+          0,
+          "smooth"
+         ]
+        ]
+       },
+       "why": "Opening dip, reduced W29 per U1-UNIT-S5: was 0.35 stacking with unit u01-open-fade 0.18 to ~0.47 at t=0 vs approved P1 lit workshop; now 0.12 + unit 0.05 = ~0.164 total, gone by 0.45 s.",
+       "src": "U1 APPROVED v9 P1/P6"
+      },
+      {
+       "id": "u1-s1-fade-out",
+       "type": "path",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        [
+         "@B004",
+         1.717
+        ],
+        [
+         "@B004",
+         "beat_end"
+        ]
+       ],
+       "path": {
+        "d": "M 0 0 H 1280 V 720 H 0 Z",
+        "fill": {
+         "color": "#020409",
+         "opacity": 1
+        }
+       },
+       "tracks": {
+        "opacity": [
+         [
+          [
+           "@B004",
+           1.717
+          ],
+          0
+         ],
+         [
+          [
+           "@B004",
+           "beat_end"
+          ],
+          0.14,
+          "smooth"
+         ]
+        ]
+       },
+       "why": "Edge dip out, matched by U1-S2 fade-in peak 0.14 (dissolve handle across the card beat cut). Offset 1.717 = current B004 dur 2.167 - 0.45 (resolver has no beat_end-minus form; anchor still follows B004 start).",
+       "src": "U1 APPROVED v9 P1/P6"
+      }
+     ]
+    }
+   },
+   {
+    "id": "U1-S2",
+    "unit": "U01",
+    "pdf_unit": "U1",
+    "title": "The contract: the route forks, the next move (card fork, CRT diagram)",
+    "src": "U1 APPROVED v9 p3-p4 P7-P8",
+    "beat_ids": [
+     "B005",
+     "B006"
+    ],
+    "visual": {
+     "nodes": [
+      {
+       "id": "u1-s2-vignette",
+       "type": "path",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        0,
+        [
+         "@B006",
+         "beat_end"
+        ]
+       ],
+       "path": {
+        "d": "M 46 46 H 1234 V 674 H 46 Z",
+        "strokes": [
+         {
+          "color": "rgb(52,36,20)",
+          "width": 92,
+          "blur": 46,
+          "opacity": 1
+         }
+        ]
+       },
+       "tracks": {
+        "opacity": [
+         [
+          0,
+          0.12
+         ],
+         [
+          0.45,
+          0.13,
+          "smooth"
+         ],
+         [
+          [
+           "@B006",
+           2.815
+          ],
+          0.13
+         ],
+         [
+          [
+           "@B006",
+           "beat_end"
+          ],
+          0.13,
+          "smooth"
+         ]
+        ]
+       },
+       "why": "Workshop vignette, a touch deeper than U1-S1: attention narrows to the card fork / CRT diagram across B005-B006. W29/U1-SCENE-S5: holds across the scene seam (starts 0.12, ends 0.13) instead of ramping to 0 and rebuilding - no breathing pulse at the cut.",
+       "src": "U1 APPROVED v9 p3-p4 P7-P8"
+      },
+      {
+       "id": "u1-s2-carry",
+       "type": "path",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        [
+         "@B005",
+         0
+        ],
+        [
+         "@B006",
+         "beat_end"
+        ]
+       ],
+       "path": {
+        "d": "M 310 560 C 310 440 970 440 970 560 C 970 680 310 680 310 560 Z",
+        "strokes": [
+         {
+          "color": "rgb(244,214,120)",
+          "width": 64,
+          "blur": 32,
+          "opacity": 1
+         }
+        ]
+       },
+       "tracks": {
+        "opacity": [
+         [
+          [
+           "@B005",
+           0
+          ],
+          0.09
+         ],
+         [
+          [
+           "@B005",
+           0.45
+          ],
+          0.1,
+          "smooth"
+         ],
+         [
+          [
+           "@B006",
+           2.815
+          ],
+          0.1
+         ],
+         [
+          [
+           "@B006",
+           "beat_end"
+          ],
+          0.1,
+          "smooth"
+         ]
+        ]
+       },
+       "why": "Card carry glow on the lower table where the pencil route forks; holds the card's place across the B005->B006 cut while the CRT text changes. W29/U1-SCENE-S5: holds across the scene seam (starts 0.09, ends 0.1) instead of ramping to 0 and rebuilding - no breathing pulse at the cut.",
+       "src": "U1 APPROVED v9 P7-P8"
+      },
+      {
+       "id": "u1-s2-fade-in",
+       "type": "path",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        0,
+        0.45
+       ],
+       "path": {
+        "d": "M 0 0 H 1280 V 720 H 0 Z",
+        "fill": {
+         "color": "#020409",
+         "opacity": 1
+        }
+       },
+       "tracks": {
+        "opacity": [
+         [
+          0,
+          0.14
+         ],
+         [
+          0.45,
+          0,
+          "smooth"
+         ]
+        ]
+       },
+       "why": "Matched dip in from U1-S1.",
+       "src": "U1 APPROVED v9 P7-P8"
+      },
+      {
+       "id": "u1-s2-fade-out",
+       "type": "path",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        [
+         "@B006",
+         2.815
+        ],
+        [
+         "@B006",
+         "beat_end"
+        ]
+       ],
+       "path": {
+        "d": "M 0 0 H 1280 V 720 H 0 Z",
+        "fill": {
+         "color": "#020409",
+         "opacity": 1
+        }
+       },
+       "tracks": {
+        "opacity": [
+         [
+          [
+           "@B006",
+           2.815
+          ],
+          0
+         ],
+         [
+          [
+           "@B006",
+           "beat_end"
+          ],
+          0.14,
+          "smooth"
+         ]
+        ]
+       },
+       "why": "Matched dip out to U1-S3 (same peak). Offset 2.815 = current B006 dur 3.265 - 0.45 (resolver has no beat_end-minus form; anchor still follows B006 start).",
+       "src": "U1 APPROVED v9 P7-P8"
+      }
+     ]
+    }
+   },
+   {
+    "id": "U1-S3",
+    "unit": "U01",
+    "pdf_unit": "U1",
+    "title": "The model Google built; the table clears and the tray arrives",
+    "src": "U1 APPROVED v9 p4-p5 P9-P13",
+    "beat_ids": [
+     "B007",
+     "B008"
+    ],
+    "visual": {
+     "nodes": [
+      {
+       "id": "u1-s3-vignette",
+       "type": "path",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        0,
+        [
+         "@B008",
+         "beat_end"
+        ]
+       ],
+       "path": {
+        "d": "M 46 46 H 1234 V 674 H 46 Z",
+        "strokes": [
+         {
+          "color": "rgb(52,36,20)",
+          "width": 92,
+          "blur": 46,
+          "opacity": 1
+         }
+        ]
+       },
+       "tracks": {
+        "opacity": [
+         [
+          0,
+          0.13
+         ],
+         [
+          0.45,
+          0.13,
+          "smooth"
+         ],
+         [
+          [
+           "@B008",
+           4.65
+          ],
+          0.12
+         ],
+         [
+          [
+           "@B008",
+           "beat_end"
+          ],
+          0.12,
+          "smooth"
+         ]
+        ]
+       },
+       "why": "Workshop vignette across the Google-model beat and the table clearing; warm bulb beat B007 keeps the U1 warm family. W29/U1-SCENE-S5: holds across the scene seam (starts 0.13, ends 0.12) instead of ramping to 0 and rebuilding - no breathing pulse at the cut.",
+       "src": "U1 APPROVED v9 p4-p5 P9-P13"
+      },
+      {
+       "id": "u1-s3-carry",
+       "type": "path",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        [
+         "@B007",
+         0
+        ],
+        [
+         "@B008",
+         "beat_end"
+        ]
+       ],
+       "path": {
+        "d": "M 210 520 C 210 370 1070 370 1070 520 C 1070 670 210 670 210 520 Z",
+        "strokes": [
+         {
+          "color": "rgb(244,214,120)",
+          "width": 64,
+          "blur": 32,
+          "opacity": 1
+         }
+        ]
+       },
+       "tracks": {
+        "opacity": [
+         [
+          [
+           "@B007",
+           0
+          ],
+          0.1
+         ],
+         [
+          [
+           "@B007",
+           0.45
+          ],
+          0.09,
+          "smooth"
+         ],
+         [
+          [
+           "@B008",
+           0
+          ],
+          0.09
+         ],
+         [
+          [
+           "@B008",
+           "beat_end"
+          ],
+          0.03,
+          "smooth"
+         ]
+        ]
+       },
+       "why": "Table pool carry that dims through B008 as card/props withdraw and the tray arrives, handing the eye to the tray for the U1-S4 push. W29/U1-SCENE-S5: holds across the scene seam (starts 0.1, ends 0.03) instead of ramping to 0 and rebuilding - no breathing pulse at the cut.",
+       "src": "U1 APPROVED v9 P9-P13"
+      },
+      {
+       "id": "u1-s3-fade-in",
+       "type": "path",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        0,
+        0.45
+       ],
+       "path": {
+        "d": "M 0 0 H 1280 V 720 H 0 Z",
+        "fill": {
+         "color": "#020409",
+         "opacity": 1
+        }
+       },
+       "tracks": {
+        "opacity": [
+         [
+          0,
+          0.14
+         ],
+         [
+          0.45,
+          0,
+          "smooth"
+         ]
+        ]
+       },
+       "why": "Matched dip in from U1-S2.",
+       "src": "U1 APPROVED v9 P9/P13"
+      },
+      {
+       "id": "u1-s3-fade-out",
+       "type": "path",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        [
+         "@B008",
+         4.65
+        ],
+        [
+         "@B008",
+         "beat_end"
+        ]
+       ],
+       "path": {
+        "d": "M 0 0 H 1280 V 720 H 0 Z",
+        "fill": {
+         "color": "#020409",
+         "opacity": 1
+        }
+       },
+       "tracks": {
+        "opacity": [
+         [
+          [
+           "@B008",
+           4.65
+          ],
+          0
+         ],
+         [
+          [
+           "@B008",
+           "beat_end"
+          ],
+          0.08,
+          "smooth"
+         ]
+        ]
+       },
+       "why": "Shallow dip out (0.08): the camera push into U1-S4 is a continuous move, so the handle must not interrupt it. Offset 4.65 = current B008 dur 5.1 - 0.45 (resolver has no beat_end-minus form; anchor still follows B008 start).",
+       "src": "U1 APPROVED v9 P9/P13"
+      }
+     ]
+    }
+   },
+   {
+    "id": "U1-S4",
+    "unit": "U02",
+    "pdf_unit": "U1",
+    "title": "Hinge: the camera pushes down onto the tray, one number per word",
+    "src": "U1 APPROVED v9 p5 P14 + U2 APPROVED v5 p2 P1-P3",
+    "beat_ids": [
+     "B009"
+    ],
+    "visual": {
+     "nodes": [
+      {
+       "id": "u1-s4-warm-vignette",
+       "type": "path",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        0,
+        [
+         "@B009",
+         3.4
+        ]
+       ],
+       "path": {
+        "d": "M 46 46 H 1234 V 674 H 46 Z",
+        "strokes": [
+         {
+          "color": "rgb(52,36,20)",
+          "width": 92,
+          "blur": 46,
+          "opacity": 1
+         }
+        ]
+       },
+       "tracks": {
+        "opacity": [
+         [
+          0,
+          0.14
+         ],
+         [
+          [
+           "@B009",
+           2.4
+          ],
+          0.14
+         ],
+         [
+          [
+           "@B009",
+           3.4
+          ],
+          0,
+          "smooth"
+         ]
+        ]
+       },
+       "why": "Warm holdover W29 per U1-SCENE-S5/U1-UNIT-S5: B009 first ~3 s are still the warm wide workshop and u01 warm wash must end at B008 (unit anchor rule), so the scene layer holds warm rgb(52,36,20) at 0.14 from B009 start, crossfading to cool over B009+2.4..3.4 as the push descends (number line +2.41..3.31, overhead locked by +3.77, U1-B009-R2). Starts at S3 vignette end value family - no seam step.",
+       "src": "U1 APPROVED v9 p5 P14 + U2 APPROVED v5 p2 P1-P3"
+      },
+      {
+       "id": "u1-s4-warm-carry",
+       "type": "path",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        [
+         "@B009",
+         0
+        ],
+        [
+         "@B009",
+         3.4
+        ]
+       ],
+       "path": {
+        "d": "M 240 500 C 240 330 1040 330 1040 500 C 1040 670 240 670 240 500 Z",
+        "strokes": [
+         {
+          "color": "rgb(244,214,120)",
+          "width": 64,
+          "blur": 32,
+          "opacity": 1
+         }
+        ]
+       },
+       "tracks": {
+        "opacity": [
+         [
+          [
+           "@B009",
+           0
+          ],
+          0.03
+         ],
+         [
+          [
+           "@B009",
+           2.4
+          ],
+          0.03
+         ],
+         [
+          [
+           "@B009",
+           3.4
+          ],
+          0,
+          "smooth"
+         ]
+        ]
+       },
+       "why": "Warm desk-pool holdover at S3 carry end value 0.03, crossfading out B009+2.4..3.4 with the vignette as the push arrives overhead (W29, U1-SCENE-S5).",
+       "src": "U1 APPROVED v9 p5 P14 + U2 APPROVED v5 p2 P1-P3"
+      },
+      {
+       "id": "u1-s4-vignette",
+       "type": "path",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        [
+         "@B009",
+         2.4
+        ],
+        [
+         "@B009",
+         "beat_end"
+        ]
+       ],
+       "path": {
+        "d": "M 46 46 H 1234 V 674 H 46 Z",
+        "strokes": [
+         {
+          "color": "rgb(24,34,38)",
+          "width": 92,
+          "blur": 46,
+          "opacity": 1
+         }
+        ]
+       },
+       "tracks": {
+        "opacity": [
+         [
+          [
+           "@B009",
+           2.4
+          ],
+          0
+         ],
+         [
+          [
+           "@B009",
+           3.4
+          ],
+          0.12,
+          "smooth"
+         ],
+         [
+          [
+           "@B009",
+           7.084
+          ],
+          0.12
+         ],
+         [
+          [
+           "@B009",
+           "beat_end"
+          ],
+          0.12,
+          "smooth"
+         ]
+        ]
+       },
+       "why": "Cool tray vignette delayed W29 per U1-SCENE-S5: was ramping in at B009 start over the warm wide workshop; now crossfades in B009+2.4..3.4 with push arrival, peak 0.12 held to the B009/B010 seam ramp-out (U2-S1 starts cool 0.12 family). Residual: u02 unit vignette (U2.json) still ramps cool 0.06 from B009 start - U2 review to delay likewise. Ends held at 0.12 (no seam ramp-to-0); REQUIRES paired U2.json change: u2-s1-vignette must start at 0.12, else a step at B009/B010.",
+       "src": "U1 APPROVED v9 p5 P14 + U2 APPROVED v5 p2 P1-P3"
+      },
+      {
+       "id": "u1-s4-carry",
+       "type": "path",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        [
+         "@B009",
+         2.4
+        ],
+        [
+         "@B009",
+         "beat_end"
+        ]
+       ],
+       "path": {
+        "d": "M 240 500 C 240 330 1040 330 1040 500 C 1040 670 240 670 240 500 Z",
+        "strokes": [
+         {
+          "color": "rgb(70,140,110)",
+          "width": 64,
+          "blur": 32,
+          "opacity": 1
+         }
+        ]
+       },
+       "tracks": {
+        "opacity": [
+         [
+          [
+           "@B009",
+           2.4
+          ],
+          0
+         ],
+         [
+          [
+           "@B009",
+           3.4
+          ],
+          0.08,
+          "smooth"
+         ],
+         [
+          [
+           "@B009",
+           7.084
+          ],
+          0.08
+         ],
+         [
+          [
+           "@B009",
+           "beat_end"
+          ],
+          0.08,
+          "smooth"
+         ]
+        ]
+       },
+       "why": "Teal tray carry delayed with the cool vignette to push arrival B009+2.4..3.4 (W29, U1-SCENE-S5); peak 0.08 held to seam. Ends held at 0.08 (no seam ramp-to-0); REQUIRES paired U2.json change: u2-s1-carry must start at 0.08, else a step at B009/B010.",
+       "src": "U2 APPROVED v5 P1-P3"
+      },
+      {
+       "id": "u1-s4-fade-in",
+       "type": "path",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        0,
+        0.45
+       ],
+       "path": {
+        "d": "M 0 0 H 1280 V 720 H 0 Z",
+        "fill": {
+         "color": "#020409",
+         "opacity": 1
+        }
+       },
+       "tracks": {
+        "opacity": [
+         [
+          0,
+          0.08
+         ],
+         [
+          0.45,
+          0,
+          "smooth"
+         ]
+        ]
+       },
+       "why": "Seam dip matched W29 per U1-SCENE-S5: 0.06->0.08 = u1-s3-fade-out peak, so with unit dips 0.05=0.05 the stacked darkening holds ~0.126 across the B008/B009 continuous push instead of stepping to ~0.107.",
+       "src": "U1 v9 P14 + U2 v5 P1-P3"
+      },
+      {
+       "id": "u1-s4-fade-out",
+       "type": "path",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        [
+         "@B009",
+         7.084
+        ],
+        [
+         "@B009",
+         "beat_end"
+        ]
+       ],
+       "path": {
+        "d": "M 0 0 H 1280 V 720 H 0 Z",
+        "fill": {
+         "color": "#020409",
+         "opacity": 1
+        }
+       },
+       "tracks": {
+        "opacity": [
+         [
+          [
+           "@B009",
+           7.084
+          ],
+          0
+         ],
+         [
+          [
+           "@B009",
+           "beat_end"
+          ],
+          0.08,
+          "smooth"
+         ]
+        ]
+       },
+       "why": "Dip out matched by U2-S1 fade-in 0.08. Offset 7.084 = current B009 dur 7.534 - 0.45 (resolver has no beat_end-minus form; anchor still follows B009 start).",
+       "src": "U1 v9 P14 + U2 v5 P1-P3"
+      }
+     ]
+    }
+   }
+  ],
   "beats": [
    {
     "id": "B001",
+    "scene_id": "U1-S1",
     "audio": {
      "take": "assets/audio/voice/placeholder-ravi/B001_ravi.wav",
      "take_sha256": "b3ac9fdd8a8173406dbd912cd1a5252d7c184f9d88353f5b96b641f577dbcf11",
@@ -365,6 +1597,7 @@
    },
    {
     "id": "B002",
+    "scene_id": "U1-S1",
     "audio": {
      "take": "assets/audio/voice/placeholder-ravi/B002_ravi.wav",
      "take_sha256": "7f82045ff8eef996a48843f0c4d34457428929d7c04affa37de7285010bc5dce",
@@ -614,6 +1847,7 @@
    },
    {
     "id": "B003",
+    "scene_id": "U1-S1",
     "audio": {
      "take": "assets/audio/voice/placeholder-ravi/B003_ravi.wav",
      "take_sha256": "6f61318e83765adf5c5163ad588c9e39a365ae3c023247ccacccc2dea830d37b",
@@ -888,6 +2122,7 @@
    },
    {
     "id": "B004",
+    "scene_id": "U1-S1",
     "audio": {
      "take": "assets/audio/voice/placeholder-ravi/B004_ravi.wav",
      "take_sha256": "8bb81dc925101e68c441f1aec31c3fb74fea39c734b8d87c2ac2825e6c2dc4f7",
@@ -1072,6 +2307,7 @@
    },
    {
     "id": "B005",
+    "scene_id": "U1-S2",
     "audio": {
      "take": "assets/audio/voice/placeholder-ravi/B005_ravi.wav",
      "take_sha256": "52830ced211a7831bb380af81ec3b5c67a24e45f0cb7252f7d3779fb70b9d79d",
@@ -1332,6 +2568,7 @@
    },
    {
     "id": "B006",
+    "scene_id": "U1-S2",
     "audio": {
      "take": "assets/audio/voice/placeholder-ravi/B006_ravi.wav",
      "take_sha256": "d30848da6bdbd12780aece81a3c5b9d8b8a91ad4ca5573a850617e66ef713064",
@@ -1564,6 +2801,7 @@
    },
    {
     "id": "B007",
+    "scene_id": "U1-S3",
     "audio": {
      "take": "assets/audio/voice/placeholder-ravi/B007_ravi.wav",
      "take_sha256": "34a3a55cfc8e5df057444678bc30f2a3bbbee43b858d49789140fe8c1cdfe108",
@@ -1954,6 +3192,7 @@
    },
    {
     "id": "B008",
+    "scene_id": "U1-S3",
     "audio": {
      "take": "assets/audio/voice/placeholder-ravi/B008_ravi.wav",
      "take_sha256": "c15de53830a9404a2cb690f4dc48e5b311a901e03f2c157520ffe69f514bc439",
@@ -2241,6 +3480,7 @@
    },
    {
     "id": "B009",
+    "scene_id": "U1-S4",
     "audio": {
      "take": "assets/audio/voice/placeholder-ravi/B009_ravi.wav",
      "take_sha256": "ffa0e229dfb7ecfa5083beb6f979547c444d800dc53144f558407d2b389d3f49",

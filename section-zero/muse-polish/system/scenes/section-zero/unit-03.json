@@ -23,10 +23,10 @@
     "ease": "smooth"
    },
    "assets": {
-    "workshop-table": {
+    "u03-workshop-table": {
      "kind": "background",
      "path": "plans/context/units/unit-03/unit-03-storyboard-v5.pdf",
-     "sha256": "unmeasured-legacy-picture"
+     "sha256": "550d38bdc50109416dad65339834aeb5cb2f8643b87f800014c85169a8eef721"
     }
    },
    "carry_in": [
@@ -105,13 +105,1315 @@
     }
    ],
    "background": {
-    "asset": "workshop-table",
+    "asset": "u03-workshop-table",
     "src": "plans/context/VISUAL_COMPARTMENTS.md units 1-4 legacy; plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P4-P5"
-   }
+   },
+   "nodes": [
+    {
+     "id": "u3-background-wash",
+     "type": "group",
+     "box": [
+      0,
+      0,
+      1280,
+      720
+     ],
+     "time": [
+      0,
+      [
+       "@B033",
+       "beat_end"
+      ]
+     ],
+     "style": {
+      "background": "rgb(58,42,24)",
+      "pointerEvents": "none"
+     },
+     "tracks": {
+      "opacity": [
+       [
+        0,
+        0
+       ],
+       [
+        [
+         "@B021",
+         1.0
+        ],
+        0.08
+       ],
+       [
+        [
+         "@B033",
+         8.867
+        ],
+        0.08
+       ],
+       [
+        [
+         "@B033",
+         "beat_end"
+        ],
+        0
+       ]
+      ]
+     },
+     "why": "Unit background/grade: one low-opacity (0.08) colour wash under every scene of the unit, so scene edge dips land on a common ground and the unit reads as one place. It is a wash, not a plate, because unit/scene layers draw over the kept legacy picture; when legacy retires this node is where the unit background plate belongs.",
+     "children": []
+    },
+    {
+     "id": "u3-vignette",
+     "type": "group",
+     "box": [
+      0,
+      0,
+      1280,
+      720
+     ],
+     "time": [
+      0,
+      [
+       "@B033",
+       "beat_end"
+      ]
+     ],
+     "style": {
+      "background": "radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 62%, rgba(58,42,24,0.55) 100%)",
+      "pointerEvents": "none"
+     },
+     "tracks": {
+      "opacity": [
+       [
+        0,
+        0
+       ],
+       [
+        [
+         "@B021",
+         1.0
+        ],
+        0.14
+       ],
+       [
+        [
+         "@B033",
+         8.867
+        ],
+        0.14
+       ],
+       [
+        [
+         "@B033",
+         "beat_end"
+        ],
+        0
+       ]
+      ]
+     },
+     "why": "Unit grade: held transparent-centre vignette (peak 0.14) across the whole unit, under the scene vignettes, giving one consistent falloff while each scene adds its own edge dip.",
+     "children": []
+    },
+    {
+     "id": "u3-handover",
+     "type": "group",
+     "box": [
+      0,
+      0,
+      1280,
+      720
+     ],
+     "time": [
+      [
+       "@B033",
+       0
+      ],
+      [
+       "@B033",
+       "beat_end"
+      ]
+     ],
+     "style": {
+      "background": "rgb(24,38,44)",
+      "pointerEvents": "none"
+     },
+     "tracks": {
+      "opacity": [
+       [
+        [
+         "@B033",
+         0
+        ],
+        0
+       ],
+       [
+        [
+         "@B033",
+         "beat_end"
+        ],
+        0.2
+       ]
+      ]
+     },
+     "why": "Handover to the next unit: ramp to the next unit's ground colour over the final stretch, matched by the next unit's wash fading in, so the boundary is a crossfade of ground, not a cut. Beat nodes draw above it.",
+     "children": []
+    }
+   ]
   },
+  "scenes": [
+   {
+    "id": "U3-S1",
+    "unit": "U03",
+    "pdf_unit": "U3",
+    "title": "The galleon climbs: history gets the vertical axis",
+    "src": "U3 APPROVED v5 p2 P4-P6",
+    "beat_ids": [
+     "B022",
+     "B023"
+    ],
+    "visual": {
+     "nodes": [
+      {
+       "id": "u3-s1-carry-vignette",
+       "type": "group",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        0,
+        [
+         "@B023",
+         "beat_end"
+        ]
+       ],
+       "style": {
+        "background": "radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 58%, rgba(58,42,24,0.55) 100%)",
+        "pointerEvents": "none"
+       },
+       "tracks": {
+        "opacity": [
+         [
+          0,
+          0
+         ],
+         [
+          [
+           "@B022",
+           0.6
+          ],
+          0.2
+         ],
+         [
+          [
+           "@B023",
+           6.9
+          ],
+          0.2
+         ],
+         [
+          [
+           "@B023",
+           "beat_end"
+          ],
+          0
+         ]
+        ]
+       },
+       "why": "Scene-long carry: one held edge grade across B022, B023 so the kept legacy picture reads as one camera setup (galleon climbs, history axis opens); centre 58% fully transparent, nothing over the action, fades in/out at the scene edges only.",
+       "children": []
+      },
+      {
+       "id": "u3-s1-join-glow",
+       "type": "group",
+       "box": [
+        440,
+        240,
+        400,
+        240
+       ],
+       "time": [
+        0,
+        [
+         "@B023",
+         "beat_end"
+        ]
+       ],
+       "style": {
+        "background": "radial-gradient(ellipse at 50% 50%, rgba(255,196,110,0.55) 0%, rgba(0,0,0,0) 70%)",
+        "pointerEvents": "none"
+       },
+       "tracks": {
+        "opacity": [
+         [
+          0,
+          0
+         ],
+         [
+          [
+           "@B023",
+           -0.35
+          ],
+          0
+         ],
+         [
+          [
+           "@B023",
+           0
+          ],
+          0.18
+         ],
+         [
+          [
+           "@B023",
+           0.35
+          ],
+          0
+         ]
+        ]
+       },
+       "why": "Beat-join carry span: a faint glow at the scene's continuity anchor pulses only across each internal beat join (+/-0.35 s, peak track opacity 0.18 over a 0.50-alpha gradient (effective ~0.09)), tying the beats' kept pictures together without adding imagery, labels or a second copy of any cast/readout element.",
+       "children": []
+      },
+      {
+       "id": "u3-s1-edge-transition",
+       "type": "group",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        0,
+        [
+         "@B023",
+         "beat_end"
+        ]
+       ],
+       "style": {
+        "background": "rgba(58,42,24,0.55)",
+        "pointerEvents": "none"
+       },
+       "tracks": {
+        "opacity": [
+         [
+          0,
+          0.18
+         ],
+         [
+          [
+           "@B022",
+           0.5
+          ],
+          0
+         ],
+         [
+          [
+           "@B023",
+           7.0
+          ],
+          0
+         ],
+         [
+          [
+           "@B023",
+           "beat_end"
+          ],
+          0.18
+         ]
+        ]
+       },
+       "why": "Scene-edge transition: a 0.18-opacity dip to the unit colour over the first/last 0.5 s, matched by the neighbouring scene's edge node, so the join is a soft hand-over rather than a look jump; strength set by how much the camera/idea actually changes at this scene's edges (held setups get the weakest dip).",
+       "children": []
+      }
+     ]
+    }
+   },
+   {
+    "id": "U3-S2",
+    "unit": "U03",
+    "pdf_unit": "U3",
+    "title": "Yacht and runabout find their places; line against plane",
+    "src": "U3 APPROVED v5 p3 P7-P10",
+    "beat_ids": [
+     "B024",
+     "B025",
+     "B026"
+    ],
+    "visual": {
+     "nodes": [
+      {
+       "id": "u3-s2-carry-vignette",
+       "type": "group",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        0,
+        [
+         "@B026",
+         "beat_end"
+        ]
+       ],
+       "style": {
+        "background": "radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 58%, rgba(58,42,24,0.55) 100%)",
+        "pointerEvents": "none"
+       },
+       "tracks": {
+        "opacity": [
+         [
+          0,
+          0
+         ],
+         [
+          [
+           "@B024",
+           0.6
+          ],
+          0.2
+         ],
+         [
+          [
+           "@B026",
+           6.5
+          ],
+          0.2
+         ],
+         [
+          [
+           "@B026",
+           "beat_end"
+          ],
+          0
+         ]
+        ]
+       },
+       "why": "Scene-long carry: one held edge grade across B024, B025, B026 so the kept legacy picture reads as one camera setup (yacht/runabout placed; line vs plane); centre 58% fully transparent, nothing over the action, fades in/out at the scene edges only.",
+       "children": []
+      },
+      {
+       "id": "u3-s2-join-glow",
+       "type": "group",
+       "box": [
+        440,
+        240,
+        400,
+        240
+       ],
+       "time": [
+        0,
+        [
+         "@B026",
+         "beat_end"
+        ]
+       ],
+       "style": {
+        "background": "radial-gradient(ellipse at 50% 50%, rgba(255,196,110,0.55) 0%, rgba(0,0,0,0) 70%)",
+        "pointerEvents": "none"
+       },
+       "tracks": {
+        "opacity": [
+         [
+          0,
+          0
+         ],
+         [
+          [
+           "@B025",
+           -0.35
+          ],
+          0
+         ],
+         [
+          [
+           "@B025",
+           0
+          ],
+          0.18
+         ],
+         [
+          [
+           "@B025",
+           0.35
+          ],
+          0
+         ],
+         [
+          [
+           "@B026",
+           -0.35
+          ],
+          0
+         ],
+         [
+          [
+           "@B026",
+           0
+          ],
+          0.18
+         ],
+         [
+          [
+           "@B026",
+           0.35
+          ],
+          0
+         ]
+        ]
+       },
+       "why": "Beat-join carry span: a faint glow at the scene's continuity anchor pulses only across each internal beat join (+/-0.35 s, peak track opacity 0.18 over a 0.50-alpha gradient (effective ~0.09)), tying the beats' kept pictures together without adding imagery, labels or a second copy of any cast/readout element.",
+       "children": []
+      },
+      {
+       "id": "u3-s2-edge-transition",
+       "type": "group",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        0,
+        [
+         "@B026",
+         "beat_end"
+        ]
+       ],
+       "style": {
+        "background": "rgba(58,42,24,0.55)",
+        "pointerEvents": "none"
+       },
+       "tracks": {
+        "opacity": [
+         [
+          0,
+          0.08
+         ],
+         [
+          [
+           "@B024",
+           0.5
+          ],
+          0
+         ],
+         [
+          [
+           "@B026",
+           6.6
+          ],
+          0
+         ],
+         [
+          [
+           "@B026",
+           "beat_end"
+          ],
+          0.08
+         ]
+        ]
+       },
+       "why": "Scene-edge transition: a 0.08-opacity dip to the unit colour over the first/last 0.5 s, matched by the neighbouring scene's edge node, so the join is a soft hand-over rather than a look jump; strength set by how much the camera/idea actually changes at this scene's edges (held setups get the weakest dip).",
+       "children": []
+      }
+     ]
+    }
+   },
+   {
+    "id": "U3-S3",
+    "unit": "U03",
+    "pdf_unit": "U3",
+    "title": "Arrows from the centre: direction says more than one number",
+    "src": "U3 APPROVED v5 p4-p5 P11-P19",
+    "beat_ids": [
+     "B027",
+     "B028",
+     "B029",
+     "B030"
+    ],
+    "visual": {
+     "nodes": [
+      {
+       "id": "u3-s3-carry-vignette",
+       "type": "group",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        0,
+        [
+         "@B030",
+         "beat_end"
+        ]
+       ],
+       "style": {
+        "background": "radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 58%, rgba(58,42,24,0.55) 100%)",
+        "pointerEvents": "none"
+       },
+       "tracks": {
+        "opacity": [
+         [
+          0,
+          0
+         ],
+         [
+          [
+           "@B027",
+           0.6
+          ],
+          0.2
+         ],
+         [
+          [
+           "@B030",
+           9.903
+          ],
+          0.2
+         ],
+         [
+          [
+           "@B030",
+           "beat_end"
+          ],
+          0
+         ]
+        ]
+       },
+       "why": "Scene-long carry: one held edge grade across B027, B028, B029, B030 so the kept legacy picture reads as one camera setup (arrows from the centre); centre 58% fully transparent, nothing over the action, fades in/out at the scene edges only.",
+       "children": []
+      },
+      {
+       "id": "u3-s3-join-glow",
+       "type": "group",
+       "box": [
+        490,
+        260,
+        300,
+        200
+       ],
+       "time": [
+        0,
+        [
+         "@B030",
+         "beat_end"
+        ]
+       ],
+       "style": {
+        "background": "radial-gradient(ellipse at 50% 50%, rgba(255,196,110,0.55) 0%, rgba(0,0,0,0) 70%)",
+        "pointerEvents": "none"
+       },
+       "tracks": {
+        "opacity": [
+         [
+          0,
+          0
+         ],
+         [
+          [
+           "@B028",
+           -0.35
+          ],
+          0
+         ],
+         [
+          [
+           "@B028",
+           0
+          ],
+          0.18
+         ],
+         [
+          [
+           "@B028",
+           0.35
+          ],
+          0
+         ],
+         [
+          [
+           "@B029",
+           -0.35
+          ],
+          0
+         ],
+         [
+          [
+           "@B029",
+           0
+          ],
+          0.18
+         ],
+         [
+          [
+           "@B029",
+           0.35
+          ],
+          0
+         ],
+         [
+          [
+           "@B030",
+           -0.35
+          ],
+          0
+         ],
+         [
+          [
+           "@B030",
+           0
+          ],
+          0.18
+         ],
+         [
+          [
+           "@B030",
+           0.35
+          ],
+          0
+         ]
+        ]
+       },
+       "why": "Beat-join carry span: a faint glow at the scene's continuity anchor pulses only across each internal beat join (+/-0.35 s, peak track opacity 0.18 over a 0.50-alpha gradient (effective ~0.09)), tying the beats' kept pictures together without adding imagery, labels or a second copy of any cast/readout element.",
+       "children": []
+      },
+      {
+       "id": "u3-s3-edge-transition",
+       "type": "group",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        0,
+        [
+         "@B030",
+         "beat_end"
+        ]
+       ],
+       "style": {
+        "background": "rgba(58,42,24,0.55)",
+        "pointerEvents": "none"
+       },
+       "tracks": {
+        "opacity": [
+         [
+          0,
+          0.1
+         ],
+         [
+          [
+           "@B027",
+           0.5
+          ],
+          0
+         ],
+         [
+          [
+           "@B030",
+           10.003
+          ],
+          0
+         ],
+         [
+          [
+           "@B030",
+           "beat_end"
+          ],
+          0.1
+         ]
+        ]
+       },
+       "why": "Scene-edge transition: a 0.10-opacity dip to the unit colour over the first/last 0.5 s, matched by the neighbouring scene's edge node, so the join is a soft hand-over rather than a look jump; strength set by how much the camera/idea actually changes at this scene's edges (held setups get the weakest dip).",
+       "children": []
+      }
+     ]
+    }
+   },
+   {
+    "id": "U3-S4",
+    "unit": "U03",
+    "pdf_unit": "U3",
+    "title": "The fan of vessel words; keep that picture",
+    "src": "U3 APPROVED v5 p5-p6 P20-P25",
+    "beat_ids": [
+     "B031",
+     "B032",
+     "B033"
+    ],
+    "visual": {
+     "nodes": [
+      {
+       "id": "u3-s4-carry-vignette",
+       "type": "group",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        0,
+        [
+         "@B033",
+         "beat_end"
+        ]
+       ],
+       "style": {
+        "background": "radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 58%, rgba(58,42,24,0.55) 100%)",
+        "pointerEvents": "none"
+       },
+       "tracks": {
+        "opacity": [
+         [
+          0,
+          0
+         ],
+         [
+          [
+           "@B031",
+           0.6
+          ],
+          0.2
+         ],
+         [
+          [
+           "@B033",
+           9.267
+          ],
+          0.2
+         ],
+         [
+          [
+           "@B033",
+           "beat_end"
+          ],
+          0
+         ]
+        ]
+       },
+       "why": "Scene-long carry: one held edge grade across B031, B032, B033 so the kept legacy picture reads as one camera setup (fan of vessel words; keep that picture); centre 58% fully transparent, nothing over the action, fades in/out at the scene edges only.",
+       "children": []
+      },
+      {
+       "id": "u3-s4-join-glow",
+       "type": "group",
+       "box": [
+        440,
+        220,
+        400,
+        260
+       ],
+       "time": [
+        0,
+        [
+         "@B033",
+         "beat_end"
+        ]
+       ],
+       "style": {
+        "background": "radial-gradient(ellipse at 50% 50%, rgba(255,196,110,0.55) 0%, rgba(0,0,0,0) 70%)",
+        "pointerEvents": "none"
+       },
+       "tracks": {
+        "opacity": [
+         [
+          0,
+          0
+         ],
+         [
+          [
+           "@B032",
+           -0.35
+          ],
+          0
+         ],
+         [
+          [
+           "@B032",
+           0
+          ],
+          0.18
+         ],
+         [
+          [
+           "@B032",
+           0.35
+          ],
+          0
+         ],
+         [
+          [
+           "@B033",
+           -0.35
+          ],
+          0
+         ],
+         [
+          [
+           "@B033",
+           0
+          ],
+          0.18
+         ],
+         [
+          [
+           "@B033",
+           0.35
+          ],
+          0
+         ]
+        ]
+       },
+       "why": "Beat-join carry span: a faint glow at the scene's continuity anchor pulses only across each internal beat join (+/-0.35 s, peak track opacity 0.18 over a 0.50-alpha gradient (effective ~0.09)), tying the beats' kept pictures together without adding imagery, labels or a second copy of any cast/readout element.",
+       "children": []
+      },
+      {
+       "id": "u3-s4-edge-transition",
+       "type": "group",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        0,
+        [
+         "@B033",
+         "beat_end"
+        ]
+       ],
+       "style": {
+        "background": "rgba(58,42,24,0.55)",
+        "pointerEvents": "none"
+       },
+       "tracks": {
+        "opacity": [
+         [
+          0,
+          0.14
+         ],
+         [
+          [
+           "@B031",
+           0.5
+          ],
+          0
+         ],
+         [
+          [
+           "@B033",
+           9.367
+          ],
+          0
+         ],
+         [
+          [
+           "@B033",
+           "beat_end"
+          ],
+          0.14
+         ]
+        ]
+       },
+       "why": "Scene-edge transition: a 0.14-opacity dip to the unit colour over the first/last 0.5 s, matched by the neighbouring scene's edge node, so the join is a soft hand-over rather than a look jump; strength set by how much the camera/idea actually changes at this scene's edges (held setups get the weakest dip).",
+       "children": []
+      }
+     ]
+    }
+   },
+   {
+    "id": "U3-S5",
+    "unit": "U04",
+    "pdf_unit": "U3",
+    "title": "Speedboat vs houseboat: speed needs its own direction",
+    "src": "U3 APPROVED v5 p7 P26-P30",
+    "beat_ids": [
+     "B034",
+     "B035",
+     "B035.1"
+    ],
+    "visual": {
+     "nodes": [
+      {
+       "id": "u3-s5-carry-vignette",
+       "type": "group",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        0,
+        [
+         "@B035.1",
+         "beat_end"
+        ]
+       ],
+       "style": {
+        "background": "radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 58%, rgba(58,42,24,0.55) 100%)",
+        "pointerEvents": "none"
+       },
+       "tracks": {
+        "opacity": [
+         [
+          0,
+          0
+         ],
+         [
+          [
+           "@B034",
+           0.6
+          ],
+          0.2
+         ],
+         [
+          [
+           "@B035.1",
+           5.0
+          ],
+          0.2
+         ],
+         [
+          [
+           "@B035.1",
+           "beat_end"
+          ],
+          0
+         ]
+        ]
+       },
+       "why": "Scene-long carry: one held edge grade across B034, B035, B035.1 so the kept legacy picture reads as one camera setup (speedboat vs houseboat; speed needs its own direction); centre 58% fully transparent, nothing over the action, fades in/out at the scene edges only.",
+       "children": []
+      },
+      {
+       "id": "u3-s5-join-glow",
+       "type": "group",
+       "box": [
+        520,
+        240,
+        360,
+        240
+       ],
+       "time": [
+        0,
+        [
+         "@B035.1",
+         "beat_end"
+        ]
+       ],
+       "style": {
+        "background": "radial-gradient(ellipse at 50% 50%, rgba(255,196,110,0.55) 0%, rgba(0,0,0,0) 70%)",
+        "pointerEvents": "none"
+       },
+       "tracks": {
+        "opacity": [
+         [
+          0,
+          0
+         ],
+         [
+          [
+           "@B035",
+           -0.35
+          ],
+          0
+         ],
+         [
+          [
+           "@B035",
+           0
+          ],
+          0.18
+         ],
+         [
+          [
+           "@B035",
+           0.35
+          ],
+          0
+         ],
+         [
+          [
+           "@B035.1",
+           -0.35
+          ],
+          0
+         ],
+         [
+          [
+           "@B035.1",
+           0
+          ],
+          0.18
+         ],
+         [
+          [
+           "@B035.1",
+           0.35
+          ],
+          0
+         ]
+        ]
+       },
+       "why": "Beat-join carry span: a faint glow at the scene's continuity anchor pulses only across each internal beat join (+/-0.35 s, peak track opacity 0.18 over a 0.50-alpha gradient (effective ~0.09)), tying the beats' kept pictures together without adding imagery, labels or a second copy of any cast/readout element.",
+       "children": []
+      },
+      {
+       "id": "u3-s5-edge-transition",
+       "type": "group",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        0,
+        [
+         "@B035.1",
+         "beat_end"
+        ]
+       ],
+       "style": {
+        "background": "rgba(58,42,24,0.55)",
+        "pointerEvents": "none"
+       },
+       "tracks": {
+        "opacity": [
+         [
+          0,
+          0.08
+         ],
+         [
+          [
+           "@B034",
+           0.5
+          ],
+          0
+         ],
+         [
+          [
+           "@B035.1",
+           5.1
+          ],
+          0
+         ],
+         [
+          [
+           "@B035.1",
+           "beat_end"
+          ],
+          0.08
+         ]
+        ]
+       },
+       "why": "Scene-edge transition: a 0.08-opacity dip to the unit colour over the first/last 0.5 s, matched by the neighbouring scene's edge node, so the join is a soft hand-over rather than a look jump; strength set by how much the camera/idea actually changes at this scene's edges (held setups get the weakest dip).",
+       "children": []
+      }
+     ]
+    }
+   },
+   {
+    "id": "U3-S6",
+    "unit": "U04",
+    "pdf_unit": "U3",
+    "title": "Hinge: the camera drops to the low view, a third number straight up",
+    "src": "U3 APPROVED v5 p7 P31 + U4 APPROVED v7 p2 P1-P2",
+    "beat_ids": [
+     "B036"
+    ],
+    "visual": {
+     "nodes": [
+      {
+       "id": "u3-s6-carry-vignette",
+       "type": "group",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        0,
+        [
+         "@B036",
+         "beat_end"
+        ]
+       ],
+       "style": {
+        "background": "radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 58%, rgba(24,38,44,0.55) 100%)",
+        "pointerEvents": "none"
+       },
+       "tracks": {
+        "opacity": [
+         [
+          0,
+          0
+         ],
+         [
+          [
+           "@B036",
+           0.6
+          ],
+          0.2
+         ],
+         [
+          [
+           "@B036",
+           5.137
+          ],
+          0.2
+         ],
+         [
+          [
+           "@B036",
+           "beat_end"
+          ],
+          0
+         ]
+        ]
+       },
+       "why": "Scene-long carry: one held edge grade across B036 so the kept legacy picture reads as one camera setup (hinge: camera drops, third number straight up); centre 58% fully transparent, nothing over the action, fades in/out at the scene edges only.",
+       "children": []
+      },
+      {
+       "id": "u3-s6-join-glow",
+       "type": "group",
+       "box": [
+        560,
+        120,
+        160,
+        420
+       ],
+       "time": [
+        0,
+        [
+         "@B036",
+         "beat_end"
+        ]
+       ],
+       "style": {
+        "background": "radial-gradient(ellipse at 50% 50%, rgba(255,196,110,0.55) 0%, rgba(0,0,0,0) 70%)",
+        "pointerEvents": "none"
+       },
+       "tracks": {
+        "opacity": [
+         [
+          0,
+          0
+         ],
+         [
+          [
+           "@B036",
+           0.5
+          ],
+          0.18
+         ],
+         [
+          [
+           "@B036",
+           1.0
+          ],
+          0
+         ],
+         [
+          [
+           "@B036",
+           4.737
+          ],
+          0
+         ],
+         [
+          [
+           "@B036",
+           5.237
+          ],
+          0.18
+         ],
+         [
+          [
+           "@B036",
+           "beat_end"
+          ],
+          0
+         ]
+        ]
+       },
+       "why": "Beat-join carry span: a faint glow at the scene's continuity anchor pulses only across each internal beat join (+/-0.35 s, peak track opacity 0.18 over a 0.50-alpha gradient (effective ~0.09)), tying the beats' kept pictures together without adding imagery, labels or a second copy of any cast/readout element.",
+       "children": []
+      },
+      {
+       "id": "u3-s6-edge-transition",
+       "type": "group",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        0,
+        [
+         "@B036",
+         "beat_end"
+        ]
+       ],
+       "style": {
+        "background": "rgba(24,38,44,0.55)",
+        "pointerEvents": "none"
+       },
+       "tracks": {
+        "opacity": [
+         [
+          0,
+          0.26
+         ],
+         [
+          [
+           "@B036",
+           0.5
+          ],
+          0
+         ],
+         [
+          [
+           "@B036",
+           5.237
+          ],
+          0
+         ],
+         [
+          [
+           "@B036",
+           "beat_end"
+          ],
+          0.26
+         ]
+        ]
+       },
+       "why": "Scene-edge transition: a 0.26-opacity dip to the unit colour over the first/last 0.5 s, matched by the neighbouring scene's edge node, so the join is a soft hand-over rather than a look jump; strength set by how much the camera/idea actually changes at this scene's edges (held setups get the weakest dip).",
+       "children": []
+      }
+     ]
+    }
+   }
+  ],
   "beats": [
    {
     "id": "B022",
+    "scene_id": "U3-S1",
     "audio": {
      "take": "assets/voice/lines/placeholder-ravi/B022_think-about-the-galleon.wav",
      "take_sha256": "f4cc4cd08278c4757cfe974f69eefc95d3dea1718cb7518db0542c82ab8b2a54",
@@ -433,6 +1735,7 @@
    },
    {
     "id": "B023",
+    "scene_id": "U3-S1",
     "audio": {
      "take": "assets/voice/lines/placeholder-ravi/B023_above-and-below-the-line.wav",
      "take_sha256": "38bcf11801f66fd3eb866b55aa262a6096aed9bee3f488c7a82d3bf6c704ddfe",
@@ -705,6 +2008,7 @@
    },
    {
     "id": "B024",
+    "scene_id": "U3-S2",
     "audio": {
      "take": "assets/voice/lines/placeholder-ravi/B024_what-about-a-yacht.wav",
      "take_sha256": "dd6703459b3ccc1e9ecf9398dcb94628f9cd7901504822bbb9df53653da02d9a",
@@ -977,6 +2281,7 @@
    },
    {
     "id": "B025",
+    "scene_id": "U3-S2",
     "audio": {
      "take": "assets/audio/voice/placeholder-ravi/B025_runabout_trim_ravi.wav",
      "take_sha256": "b8a75d785896cfbe699cad49ce30bdcf05fef0da89a3bd71bb7f1812b1138f8b",
@@ -1266,6 +2571,7 @@
    },
    {
     "id": "B026",
+    "scene_id": "U3-S2",
     "audio": {
      "take": "assets/voice/lines/placeholder-ravi/B026_size-and-history.wav",
      "take_sha256": "0bb18a0bd23332c4061b8edf3b98408e85f89f7b0941b7224740bfd30b406b28",
@@ -1515,6 +2821,7 @@
    },
    {
     "id": "B027",
+    "scene_id": "U3-S3",
     "audio": {
      "take": "assets/voice/lines/placeholder-ravi/B027_draw-an-arrow-v3.wav",
      "take_sha256": "05f99ea3ae3886e208bcde0d7ff3e210cf5dce3a3757a56369c5d27f641d1313",
@@ -1863,6 +3170,7 @@
    },
    {
     "id": "B028",
+    "scene_id": "U3-S3",
     "audio": {
      "take": "assets/voice/lines/placeholder-ravi/B028_canoe-and-kayak.wav",
      "take_sha256": "4925137137c875b901ea443d2c7ec2af9f153b91c1d9a3c90834763157574241",
@@ -2097,6 +3405,7 @@
    },
    {
     "id": "B029",
+    "scene_id": "U3-S3",
     "audio": {
      "take": "assets/voice/lines/placeholder-ravi/B029_almost-the-same-way.wav",
      "take_sha256": "22d7527e06ac69c83b951f0a9dbdd471fb3232fa77468a05162decc2ad776a95",
@@ -2361,6 +3670,7 @@
    },
    {
     "id": "B030",
+    "scene_id": "U3-S3",
     "audio": {
      "take": "assets/voice/lines/placeholder-ravi/B030_alike-v3.wav",
      "take_sha256": "4711575a8053c35b96a2302920b2b8ddc07b5c1c63925c5dfddcf23e275e0a53",
@@ -2670,6 +3980,7 @@
    },
    {
     "id": "B031",
+    "scene_id": "U3-S4",
     "audio": {
      "take": "assets/voice/lines/placeholder-ravi/B031_add-more-vessel-words.wav",
      "take_sha256": "e40d19f8406bf76c05bf7169af677ece7539bfbb658f87ee03e914ed754f525b",
@@ -2802,6 +4113,7 @@
    },
    {
     "id": "B032",
+    "scene_id": "U3-S4",
     "audio": {
      "take": "assets/audio/voice/placeholder-ravi/B032_full_ravi.wav",
      "take_sha256": "906b8bf3c411cdbb1cb21e577563f661f7f35cc5df80073b770a7ffe12db3322",
@@ -3127,6 +4439,7 @@
    },
    {
     "id": "B033",
+    "scene_id": "U3-S4",
     "audio": {
      "take": "assets/audio/voice/placeholder-ravi/B033_full_ravi.wav",
      "take_sha256": "ad0feaf6b0a62183381f60097a1e351e131f304af3606a2a5228b9ca3b8a16cc",
@@ -3366,6 +4679,7 @@
    },
    {
     "id": "B034",
+    "scene_id": "U3-S5",
     "audio": {
      "take": "assets/audio/voice/placeholder-ravi/B034_ravi.wav",
      "take_sha256": "3fe847f6a8791be5c9ca3d78639c794453763ab5f53123d2d46a3b35f42eeed1",
@@ -3592,6 +4906,7 @@
    },
    {
     "id": "B035",
+    "scene_id": "U3-S5",
     "audio": {
      "take": "assets/audio/voice/placeholder-ravi/B035_ravi.wav",
      "take_sha256": "693e86e359dde32bdda5bb828e32a7367d61ca75c5eabf9d539e8ce10063a999",
@@ -3876,6 +5191,7 @@
    },
    {
     "id": "B035.1",
+    "scene_id": "U3-S5",
     "audio": {
      "take": "assets/audio/voice/placeholder-ravi/B035.1_ravi.wav",
      "take_sha256": "1835fe243f2c843fb85e951d8aeafc05b1655a42ae72276ed806a65e8b9db3f2",
@@ -4039,6 +5355,7 @@
    },
    {
     "id": "B036",
+    "scene_id": "U3-S6",
     "audio": {
      "take": "assets/audio/voice/placeholder-ravi/B036_ravi.wav",
      "take_sha256": "41f592ed7a631465fc9e82336bfe9e86c6915a1bc39e81a818ebcab59ea9a32c",

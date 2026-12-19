@@ -151,12 +151,1719 @@
    "background": {
     "asset": "computer-void",
     "src": "LAYER1_BACKGROUND.md unit 7 (B066-B079 computer void)"
-   }
+   },
+   "nodes": [
+    {
+     "id": "unit-u7-grade-a",
+     "type": "group",
+     "box": [
+      0,
+      0,
+      1280,
+      720
+     ],
+     "time": [
+      [
+       "@B066",
+       0
+      ],
+      [
+       "@B072",
+       "beat_end"
+      ]
+     ],
+     "grade": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "why": "Unit grade decision (part A, B066-B072): identity matrix, no unit re-grade; U7 renders carry the approved look and root grade holds. Same decision as U6 so the handover gold matches across the boundary.",
+     "children": [
+      {
+       "id": "unit-u7-bg-a",
+       "type": "group",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        [
+         "@B066",
+         0
+        ],
+        [
+         "@B072",
+         "beat_end"
+        ]
+       ],
+       "style": {
+        "background": "#0c0f12"
+       },
+       "why": "Unit background part A: panel void #0c0f12 (b066-071-void solid) under U7-S1..S4."
+      },
+      {
+       "id": "unit-u7-entry-p20-handover",
+       "type": "image",
+       "asset": "u6-b065-p20",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        [
+         "@B066",
+         0
+        ],
+        [
+         "@B066",
+         1.9
+        ]
+       ],
+       "tracks": {
+        "opacity": [
+         [
+          [
+           "@B066",
+           0
+          ],
+          1
+         ],
+         [
+          [
+           "@B066",
+           1.6
+          ],
+          1
+         ],
+         [
+          [
+           "@B066",
+           1.9
+          ],
+          0
+         ]
+        ]
+       },
+       "why": "Unit entry/handover frame assets/unit-06/b065/p20.jpg held under B066 P100 arrival: Unit 7 opens on Unit 6's last frame, no cut. Scene layer sits under the beat layer (unit<scene<beat): the carry is the outgoing frame itself, pixel-aligned, so it only shows through the incoming beat's dissolve or a beat gap and never ghosts a different picture.",
+       "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf (Hadi accepted 2026-12-19 13:31) P100 = U6 P20"
+      }
+     ]
+    },
+    {
+     "id": "unit-u7-grade-b",
+     "type": "group",
+     "box": [
+      0,
+      0,
+      1280,
+      720
+     ],
+     "time": [
+      [
+       "@B078",
+       0
+      ],
+      [
+       "@B079",
+       "beat_end"
+      ]
+     ],
+     "grade": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "why": "Unit grade decision (part B, B078-B079): identity matrix, no unit re-grade, matching part A; the concept-space family colours and P108 tags stay as rendered for the U8 handover.",
+     "children": [
+      {
+       "id": "unit-u7-bg-b",
+       "type": "group",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        [
+         "@B078",
+         0
+        ],
+        [
+         "@B079",
+         "beat_end"
+        ]
+       ],
+       "style": {
+        "background": "#0c0f12"
+       },
+       "why": "Unit background part B: panel void #0c0f12 under U7-S5; continuous with part A (B072 end = B078 start in film order, no gap)."
+      },
+      {
+       "id": "unit-u7-exit-p108-handover",
+       "type": "image",
+       "asset": "u07w6-b079-p108",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        [
+         "@B079",
+         4.82
+        ],
+        [
+         "@B079",
+         "beat_end"
+        ]
+       ],
+       "why": "Unit exit/handover frame assets/unit-07/b079-p108.png held to unit end: 13 tagged directions, Unit 8 opening frame. Not extended into unbuilt B079.1. Scene layer sits under the beat layer (unit<scene<beat): the carry is the outgoing frame itself, pixel-aligned, so it only shows through the incoming beat's dissolve or a beat gap and never ghosts a different picture.",
+       "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf (Hadi accepted 2026-12-19 13:31) P108"
+      }
+     ]
+    }
+   ]
   },
-  "sfx": [],
+  "scenes": [
+   {
+    "id": "U7-S1",
+    "unit": "U05",
+    "pdf_unit": "U7",
+    "title": "House local map: floor area and age, two look-alikes",
+    "src": "U7 ravi v17 (accepted 2026-12-19) p3-p5 P100 P1-P4",
+    "beat_ids": [
+     "B066",
+     "B067"
+    ],
+    "visual": {
+     "nodes": [
+      {
+       "id": "sc-u7s1-bg",
+       "type": "group",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        0,
+        [
+         "@B067",
+         "beat_end"
+        ]
+       ],
+       "style": {
+        "background": "#0c0f12"
+       },
+       "why": "Scene void bed #0c0f12, the U7 panel void (asset b066-071-void is solid #0c0f12), full scene under the beat void plates."
+      },
+      {
+       "id": "sc-u7s1-entry-p20-handover",
+       "type": "image",
+       "asset": "u6-b065-p20",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        0,
+        [
+         "@B066",
+         1.9
+        ]
+       ],
+       "tracks": {
+        "opacity": [
+         [
+          0,
+          1
+         ],
+         [
+          [
+           "@B066",
+           1.6
+          ],
+          1
+         ],
+         [
+          [
+           "@B066",
+           1.9
+          ],
+          0
+         ]
+        ]
+       },
+       "why": "Entry carry: U6 handover frame assets/unit-06/b065/p20.jpg (gold house average, ten kind tags) under B066 P100 arrival; B066 opening b066-k100-0 is the same composition (mean abs diff 1.01, checked), so Unit 7 opens on Unit 6's last frame with no cut, then the camera travels down the house arrow. Scene layer sits under the beat layer (unit<scene<beat): the carry is the outgoing frame itself, pixel-aligned, so it only shows through the incoming beat's dissolve or a beat gap and never ghosts a different picture.",
+       "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf (Hadi accepted 2026-12-19 13:31) P100 frame 1 = U6 P20 handover"
+      },
+      {
+       "id": "sc-u7s1-carry-b067-p02",
+       "type": "group",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        [
+         "@B067",
+         -0.4
+        ],
+        [
+         "@B067",
+         1.25
+        ]
+       ],
+       "tracks": {
+        "opacity": [
+         [
+          [
+           "@B067",
+           -0.4
+          ],
+          1
+         ],
+         [
+          [
+           "@B067",
+           1.0
+          ],
+          1
+         ],
+         [
+          [
+           "@B067",
+           1.25
+          ],
+          0
+         ]
+        ]
+       },
+       "why": "B066->B067 carry: P2 house local map with floor area + age axis labels held under B067 while P3 (cabin/cottage look-alikes) dissolves in, landing 1.0 s; axis labels stay registered. Scene layer sits under the beat layer (unit<scene<beat): the carry is the outgoing frame itself, pixel-aligned, so it only shows through the incoming beat's dissolve or a beat gap and never ghosts a different picture.",
+       "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf (Hadi accepted 2026-12-19 13:31) P2",
+       "children": [
+        {
+         "id": "sc-u7s1-carry-b067-p02--u07-p02-plate",
+         "type": "image",
+         "asset": "u07-p02-plate",
+         "box": [
+          0,
+          0,
+          1280,
+          720
+         ],
+         "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P2 + unit-07/CHOREOGRAPHY.md | asset line u07-p02-plate (out/unit-07/REGISTRY.json, review-pass)",
+         "why": "plate layer of u07-p02 (asset line, review-pass)"
+        },
+        {
+         "id": "sc-u7s1-carry-b067-p02--u07-p02-homes",
+         "type": "image",
+         "asset": "u07-p02-homes",
+         "box": [
+          0,
+          0,
+          1280,
+          720
+         ],
+         "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P2 + unit-07/CHOREOGRAPHY.md | asset line u07-p02-homes (out/unit-07/REGISTRY.json, review-pass)",
+         "why": "homes layer of u07-p02 (asset line, review-pass)"
+        },
+        {
+         "id": "sc-u7s1-carry-b067-p02--u07-p02-overlay",
+         "type": "image",
+         "asset": "u07-p02-overlay",
+         "box": [
+          0,
+          0,
+          1280,
+          720
+         ],
+         "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P2 + unit-07/CHOREOGRAPHY.md | asset line u07-p02-overlay (out/unit-07/REGISTRY.json, review-pass)",
+         "why": "overlay layer of u07-p02 (asset line, review-pass)"
+        }
+       ],
+       "p4_retarget": {
+        "was_asset": "b066-p02",
+        "to": [
+         "u07-p02-plate",
+         "u07-p02-homes",
+         "u07-p02-overlay"
+        ],
+        "note": "P4 2026-12-19: carry retargeted to the asset-line layers of beat node b066-kf3-b066-p02 (b066-071.json); id/box/time/tracks unchanged"
+       }
+      },
+      {
+       "id": "sc-u7s1-exit-p04",
+       "type": "group",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        [
+         "@B067",
+         5.2
+        ],
+        [
+         "@B067",
+         "beat_end"
+        ]
+       ],
+       "why": "Scene exit hold: P4 (timber cabin and stone cottage close together, same size/age) from landing B067+5.2 to scene end; U7-S2 entry carries it into the material question. Scene layer sits under the beat layer (unit<scene<beat): the carry is the outgoing frame itself, pixel-aligned, so it only shows through the incoming beat's dissolve or a beat gap and never ghosts a different picture.",
+       "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf (Hadi accepted 2026-12-19 13:31) P4",
+       "children": [
+        {
+         "id": "sc-u7s1-exit-p04--u07-p04-plate",
+         "type": "image",
+         "asset": "u07-p04-plate",
+         "box": [
+          0,
+          0,
+          1280,
+          720
+         ],
+         "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P4 + unit-07/CHOREOGRAPHY.md | asset line u07-p04-plate (out/unit-07/REGISTRY.json, review-pass)",
+         "why": "plate layer of u07-p04 (asset line, review-pass)"
+        },
+        {
+         "id": "sc-u7s1-exit-p04--u07-p04-homes",
+         "type": "image",
+         "asset": "u07-p04-homes",
+         "box": [
+          0,
+          0,
+          1280,
+          720
+         ],
+         "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P4 + unit-07/CHOREOGRAPHY.md | asset line u07-p04-homes (out/unit-07/REGISTRY.json, review-pass)",
+         "why": "homes layer of u07-p04 (asset line, review-pass)"
+        },
+        {
+         "id": "sc-u7s1-exit-p04--u07-p04-overlay",
+         "type": "image",
+         "asset": "u07-p04-overlay",
+         "box": [
+          0,
+          0,
+          1280,
+          720
+         ],
+         "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P4 + unit-07/CHOREOGRAPHY.md | asset line u07-p04-overlay (out/unit-07/REGISTRY.json, review-pass)",
+         "why": "overlay layer of u07-p04 (asset line, review-pass)"
+        }
+       ],
+       "p4_retarget": {
+        "was_asset": "b067-p04",
+        "to": [
+         "u07-p04-plate",
+         "u07-p04-homes",
+         "u07-p04-overlay"
+        ],
+        "note": "P4 2026-12-19: carry retargeted to the asset-line layers of beat node b067-kf2-b067-p04 (b066-071.json); id/box/time/tracks unchanged"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "id": "U7-S2",
+    "unit": "U05",
+    "pdf_unit": "U7",
+    "title": "A third number: material pulls the cabin and cottage apart",
+    "src": "U7 ravi v17 (accepted 2026-12-19) p5-p8 P103 P5 P6 P102 P7 P8",
+    "beat_ids": [
+     "B068",
+     "B068.1"
+    ],
+    "visual": {
+     "nodes": [
+      {
+       "id": "sc-u7s2-bg",
+       "type": "group",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        0,
+        [
+         "@B068.1",
+         "beat_end"
+        ]
+       ],
+       "style": {
+        "background": "#0c0f12"
+       },
+       "why": "Scene void bed #0c0f12, full scene."
+      },
+      {
+       "id": "sc-u7s2-entry-p04",
+       "type": "group",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        0,
+        [
+         "@B068",
+         1.1
+        ]
+       ],
+       "tracks": {
+        "opacity": [
+         [
+          0,
+          1
+         ],
+         [
+          [
+           "@B068",
+           0.85
+          ],
+          1
+         ],
+         [
+          [
+           "@B068",
+           1.1
+          ],
+          0
+         ]
+        ]
+       },
+       "why": "Entry carry: U7-S1 exit P4 under B068 while the third-axis strip P103 arrives (beat fades P4 by 0.85 s). Scene layer sits under the beat layer (unit<scene<beat): the carry is the outgoing frame itself, pixel-aligned, so it only shows through the incoming beat's dissolve or a beat gap and never ghosts a different picture.",
+       "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf (Hadi accepted 2026-12-19 13:31) P4",
+       "children": [
+        {
+         "id": "sc-u7s2-entry-p04--u07-p04-plate",
+         "type": "image",
+         "asset": "u07-p04-plate",
+         "box": [
+          0,
+          0,
+          1280,
+          720
+         ],
+         "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P4 + unit-07/CHOREOGRAPHY.md | asset line u07-p04-plate (out/unit-07/REGISTRY.json, review-pass)",
+         "why": "plate layer of u07-p04 (asset line, review-pass)"
+        },
+        {
+         "id": "sc-u7s2-entry-p04--u07-p04-homes",
+         "type": "image",
+         "asset": "u07-p04-homes",
+         "box": [
+          0,
+          0,
+          1280,
+          720
+         ],
+         "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P4 + unit-07/CHOREOGRAPHY.md | asset line u07-p04-homes (out/unit-07/REGISTRY.json, review-pass)",
+         "why": "homes layer of u07-p04 (asset line, review-pass)"
+        },
+        {
+         "id": "sc-u7s2-entry-p04--u07-p04-overlay",
+         "type": "image",
+         "asset": "u07-p04-overlay",
+         "box": [
+          0,
+          0,
+          1280,
+          720
+         ],
+         "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P4 + unit-07/CHOREOGRAPHY.md | asset line u07-p04-overlay (out/unit-07/REGISTRY.json, review-pass)",
+         "why": "overlay layer of u07-p04 (asset line, review-pass)"
+        }
+       ],
+       "p4_retarget": {
+        "was_asset": "b067-p04",
+        "to": [
+         "u07-p04-plate",
+         "u07-p04-homes",
+         "u07-p04-overlay"
+        ],
+        "note": "P4 2026-12-19: carry retargeted to the asset-line layers of beat node b067-kf2-b067-p04 (b066-071.json); id/box/time/tracks unchanged"
+       }
+      },
+      {
+       "id": "sc-u7s2-carry-b0681-p06",
+       "type": "group",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        [
+         "@B068.1",
+         -0.4
+        ],
+        [
+         "@B068.1",
+         0.85
+        ]
+       ],
+       "tracks": {
+        "opacity": [
+         [
+          [
+           "@B068.1",
+           -0.4
+          ],
+          1
+         ],
+         [
+          [
+           "@B068.1",
+           0.6
+          ],
+          1
+         ],
+         [
+          [
+           "@B068.1",
+           0.85
+          ],
+          0
+         ]
+        ]
+       },
+       "why": "B068->B068.1 carry: P6 material-coloured arrows (wood/brick/stone tags) under B068.1 while P102 lift strip starts, landing 0.6 s; material tags stay registered as cabin and cottage pull apart. Scene layer sits under the beat layer (unit<scene<beat): the carry is the outgoing frame itself, pixel-aligned, so it only shows through the incoming beat's dissolve or a beat gap and never ghosts a different picture.",
+       "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf (Hadi accepted 2026-12-19 13:31) P6",
+       "children": [
+        {
+         "id": "sc-u7s2-carry-b0681-p06--u07-p06-plate",
+         "type": "image",
+         "asset": "u07-p06-plate",
+         "box": [
+          0,
+          0,
+          1280,
+          720
+         ],
+         "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P6 + unit-07/CHOREOGRAPHY.md | asset line u07-p06-plate (out/unit-07/REGISTRY.json, review-pass)",
+         "why": "plate layer of u07-p06 (asset line, review-pass)"
+        },
+        {
+         "id": "sc-u7s2-carry-b0681-p06--u07-p06-overlay",
+         "type": "image",
+         "asset": "u07-p06-overlay",
+         "box": [
+          0,
+          0,
+          1280,
+          720
+         ],
+         "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P6 + unit-07/CHOREOGRAPHY.md | asset line u07-p06-overlay (out/unit-07/REGISTRY.json, review-pass)",
+         "why": "overlay layer of u07-p06 (asset line, review-pass)"
+        }
+       ],
+       "p4_retarget": {
+        "was_asset": "b068-p06",
+        "to": [
+         "u07-p06-plate",
+         "u07-p06-overlay"
+        ],
+        "note": "P4 2026-12-19: carry retargeted to the asset-line layers of beat node b068-kf4-b068-p06 (b066-071.json); id/box/time/tracks unchanged"
+       }
+      },
+      {
+       "id": "sc-u7s2-exit-p08",
+       "type": "group",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        [
+         "@B068.1",
+         4.4
+        ],
+        [
+         "@B068.1",
+         "beat_end"
+        ]
+       ],
+       "why": "Scene exit hold: P8 three material bundles (wood low, brick middle, stone high) from landing B068.1+4.4 to scene end; U7-S3 entry carries the bundles into the pull-back. Scene layer sits under the beat layer (unit<scene<beat): the carry is the outgoing frame itself, pixel-aligned, so it only shows through the incoming beat's dissolve or a beat gap and never ghosts a different picture.",
+       "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf (Hadi accepted 2026-12-19 13:31) P8",
+       "children": [
+        {
+         "id": "sc-u7s2-exit-p08--u07-p08-plate",
+         "type": "image",
+         "asset": "u07-p08-plate",
+         "box": [
+          0,
+          0,
+          1280,
+          720
+         ],
+         "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P8 + unit-07/CHOREOGRAPHY.md | asset line u07-p08-plate (out/unit-07/REGISTRY.json, review-pass)",
+         "why": "plate layer of u07-p08 (asset line, review-pass)"
+        },
+        {
+         "id": "sc-u7s2-exit-p08--u07-p08-overlay",
+         "type": "image",
+         "asset": "u07-p08-overlay",
+         "box": [
+          0,
+          0,
+          1280,
+          720
+         ],
+         "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P8 + unit-07/CHOREOGRAPHY.md | asset line u07-p08-overlay (out/unit-07/REGISTRY.json, review-pass)",
+         "why": "overlay layer of u07-p08 (asset line, review-pass)"
+        }
+       ],
+       "p4_retarget": {
+        "was_asset": "b0681-p08",
+        "to": [
+         "u07-p08-plate",
+         "u07-p08-overlay"
+        ],
+        "note": "P4 2026-12-19: carry retargeted to the asset-line layers of beat node b068.1-kf5-b0681-p08 (b066-071.json); id/box/time/tracks unchanged"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "id": "U7-S3",
+    "unit": "U05",
+    "pdf_unit": "U7",
+    "title": "Pull back: the shared direction for house, the material steps",
+    "src": "U7 ravi v17 (accepted 2026-12-19) p8-p10 P104 P9-P12",
+    "beat_ids": [
+     "B071",
+     "B076"
+    ],
+    "visual": {
+     "nodes": [
+      {
+       "id": "sc-u7s3-bg",
+       "type": "group",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        0,
+        [
+         "@B076",
+         "beat_end"
+        ]
+       ],
+       "style": {
+        "background": "#0c0f12"
+       },
+       "why": "Scene void bed #0c0f12, full scene (B076 beat plate u07w6-bg is the same void asset)."
+      },
+      {
+       "id": "sc-u7s3-entry-p08",
+       "type": "group",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        0,
+        [
+         "@B071",
+         1.25
+        ]
+       ],
+       "tracks": {
+        "opacity": [
+         [
+          0,
+          1
+         ],
+         [
+          [
+           "@B071",
+           1.0
+          ],
+          1
+         ],
+         [
+          [
+           "@B071",
+           1.25
+          ],
+          0
+         ]
+        ]
+       },
+       "why": "Entry carry: U7-S2 exit P8 material bundles under B071 while P104 pull-back strip arrives, landing 1.0 s. Scene layer sits under the beat layer (unit<scene<beat): the carry is the outgoing frame itself, pixel-aligned, so it only shows through the incoming beat's dissolve or a beat gap and never ghosts a different picture.",
+       "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf (Hadi accepted 2026-12-19 13:31) P8",
+       "children": [
+        {
+         "id": "sc-u7s3-entry-p08--u07-p08-plate",
+         "type": "image",
+         "asset": "u07-p08-plate",
+         "box": [
+          0,
+          0,
+          1280,
+          720
+         ],
+         "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P8 + unit-07/CHOREOGRAPHY.md | asset line u07-p08-plate (out/unit-07/REGISTRY.json, review-pass)",
+         "why": "plate layer of u07-p08 (asset line, review-pass)"
+        },
+        {
+         "id": "sc-u7s3-entry-p08--u07-p08-overlay",
+         "type": "image",
+         "asset": "u07-p08-overlay",
+         "box": [
+          0,
+          0,
+          1280,
+          720
+         ],
+         "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P8 + unit-07/CHOREOGRAPHY.md | asset line u07-p08-overlay (out/unit-07/REGISTRY.json, review-pass)",
+         "why": "overlay layer of u07-p08 (asset line, review-pass)"
+        }
+       ],
+       "p4_retarget": {
+        "was_asset": "b0681-p08",
+        "to": [
+         "u07-p08-plate",
+         "u07-p08-overlay"
+        ],
+        "note": "P4 2026-12-19: carry retargeted to the asset-line layers of beat node b068.1-kf5-b0681-p08 (b066-071.json); id/box/time/tracks unchanged"
+       }
+      },
+      {
+       "id": "sc-u7s3-carry-b076-p10",
+       "type": "group",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        [
+         "@B076",
+         -0.4
+        ],
+        [
+         "@B076",
+         0.9
+        ]
+       ],
+       "tracks": {
+        "opacity": [
+         [
+          [
+           "@B076",
+           -0.4
+          ],
+          1
+         ],
+         [
+          [
+           "@B076",
+           0.65
+          ],
+          1
+         ],
+         [
+          [
+           "@B076",
+           0.9
+          ],
+          0
+         ]
+        ]
+       },
+       "why": "B071->B076 carry: P10 shared house direction (bundle drawn together on the gold shaft) under B076; B076 opening u07w6-b071-p10 is the same file assets/unit-07/b071-p10.png. Released when P11 material steps land 0.65 s. Scene layer sits under the beat layer (unit<scene<beat): the carry is the outgoing frame itself, pixel-aligned, so it only shows through the incoming beat's dissolve or a beat gap and never ghosts a different picture.",
+       "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf (Hadi accepted 2026-12-19 13:31) P10",
+       "children": [
+        {
+         "id": "sc-u7s3-carry-b076-p10--u07-p10-plate",
+         "type": "image",
+         "asset": "u07-p10-plate",
+         "box": [
+          0,
+          0,
+          1280,
+          720
+         ],
+         "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P10 + unit-07/CHOREOGRAPHY.md | asset line u07-p10-plate (out/unit-07/REGISTRY.json, review-pass)",
+         "why": "plate layer of u07-p10 (asset line, review-pass)"
+        },
+        {
+         "id": "sc-u7s3-carry-b076-p10--u07-p10-overlay",
+         "type": "image",
+         "asset": "u07-p10-overlay",
+         "box": [
+          0,
+          0,
+          1280,
+          720
+         ],
+         "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P10 + unit-07/CHOREOGRAPHY.md | asset line u07-p10-overlay (out/unit-07/REGISTRY.json, review-pass)",
+         "why": "overlay layer of u07-p10 (asset line, review-pass)"
+        }
+       ],
+       "p4_retarget": {
+        "was_asset": "b071-p10",
+        "to": [
+         "u07-p10-plate",
+         "u07-p10-overlay"
+        ],
+        "note": "P4 2026-12-19: carry retargeted to the asset-line layers of beat node b071-kf3-b071-p10 (b066-071.json); id/box/time/tracks unchanged"
+       }
+      },
+      {
+       "id": "sc-u7s3-exit-p12",
+       "type": "group",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        [
+         "@B076",
+         4.15
+        ],
+        [
+         "@B076",
+         "beat_end"
+        ]
+       ],
+       "why": "Scene exit hold: P12 material steps (wood, brick, stone directions grown from the origin, one tag each) from landing B076+4.15 to scene end; U7-S4 entry carries the step tags into the boat steps. Scene layer sits under the beat layer (unit<scene<beat): the carry is the outgoing frame itself, pixel-aligned, so it only shows through the incoming beat's dissolve or a beat gap and never ghosts a different picture.",
+       "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf (Hadi accepted 2026-12-19 13:31) P12",
+       "children": [
+        {
+         "id": "sc-u7s3-exit-p12--u07-p12-plate",
+         "type": "image",
+         "asset": "u07-p12-plate",
+         "box": [
+          0,
+          0,
+          1280,
+          720
+         ],
+         "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf#P12 (page 10) | asset line u07-p12-plate (out/unit-07/REGISTRY.json, review-pass)",
+         "why": "plate layer of u07-p12 (asset line, review-pass)"
+        },
+        {
+         "id": "sc-u7s3-exit-p12--u07-p12-overlay",
+         "type": "image",
+         "asset": "u07-p12-overlay",
+         "box": [
+          0,
+          0,
+          1280,
+          720
+         ],
+         "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf#P12 (page 10) | asset line u07-p12-overlay (out/unit-07/REGISTRY.json, review-pass)",
+         "why": "overlay layer of u07-p12 (asset line, review-pass)"
+        }
+       ],
+       "p4_retarget": {
+        "was_asset": "u07w6-b076-p12",
+        "to": [
+         "u07-p12-plate",
+         "u07-p12-overlay"
+        ],
+        "note": "P4 2026-12-19: carry retargeted to the asset-line layers of beat node b076-p12 (b072-075a.json); id/box/time/tracks unchanged"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "id": "U7-S4",
+    "unit": "U05",
+    "pdf_unit": "U7",
+    "title": "The boat steps sort kinds; boats and houses trace back to one origin",
+    "src": "U7 ravi v17 (accepted 2026-12-19) p11-p13 P105 P13-P16",
+    "beat_ids": [
+     "B073",
+     "B075.1",
+     "B072"
+    ],
+    "visual": {
+     "nodes": [
+      {
+       "id": "sc-u7s4-bg",
+       "type": "group",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        0,
+        [
+         "@B072",
+         "beat_end"
+        ]
+       ],
+       "style": {
+        "background": "#0c0f12"
+       },
+       "why": "Scene void bed #0c0f12, full scene."
+      },
+      {
+       "id": "sc-u7s4-entry-p12",
+       "type": "group",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        0,
+        [
+         "@B073",
+         0.65
+        ]
+       ],
+       "tracks": {
+        "opacity": [
+         [
+          0,
+          1
+         ],
+         [
+          [
+           "@B073",
+           0.4
+          ],
+          1
+         ],
+         [
+          [
+           "@B073",
+           0.65
+          ],
+          0
+         ]
+        ]
+       },
+       "why": "Entry carry: U7-S3 exit P12 material steps under B073 while P105 strip opens the boat arrows, landing 0.4 s. Scene layer sits under the beat layer (unit<scene<beat): the carry is the outgoing frame itself, pixel-aligned, so it only shows through the incoming beat's dissolve or a beat gap and never ghosts a different picture.",
+       "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf (Hadi accepted 2026-12-19 13:31) P12",
+       "children": [
+        {
+         "id": "sc-u7s4-entry-p12--u07-p12-plate",
+         "type": "image",
+         "asset": "u07-p12-plate",
+         "box": [
+          0,
+          0,
+          1280,
+          720
+         ],
+         "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf#P12 (page 10) | asset line u07-p12-plate (out/unit-07/REGISTRY.json, review-pass)",
+         "why": "plate layer of u07-p12 (asset line, review-pass)"
+        },
+        {
+         "id": "sc-u7s4-entry-p12--u07-p12-overlay",
+         "type": "image",
+         "asset": "u07-p12-overlay",
+         "box": [
+          0,
+          0,
+          1280,
+          720
+         ],
+         "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf#P12 (page 10) | asset line u07-p12-overlay (out/unit-07/REGISTRY.json, review-pass)",
+         "why": "overlay layer of u07-p12 (asset line, review-pass)"
+        }
+       ],
+       "p4_retarget": {
+        "was_asset": "u07w6-b076-p12",
+        "to": [
+         "u07-p12-plate",
+         "u07-p12-overlay"
+        ],
+        "note": "P4 2026-12-19: carry retargeted to the asset-line layers of beat node b076-p12 (b072-075a.json); id/box/time/tracks unchanged"
+       }
+      },
+      {
+       "id": "sc-u7s4-carry-b0751-p14",
+       "type": "group",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        [
+         "@B075.1",
+         -0.4
+        ],
+        [
+         "@B075.1",
+         0.8
+        ]
+       ],
+       "tracks": {
+        "opacity": [
+         [
+          [
+           "@B075.1",
+           -0.4
+          ],
+          1
+         ],
+         [
+          [
+           "@B075.1",
+           0.55
+          ],
+          1
+         ],
+         [
+          [
+           "@B075.1",
+           0.8
+          ],
+          0
+         ]
+        ]
+       },
+       "why": "B073->B075.1 carry: P14 purpose steps (cutter->patrol, others->sport/transport tags) under B075.1 while P15 kinds frame lands 0.55 s; purpose tags stay registered. Scene layer sits under the beat layer (unit<scene<beat): the carry is the outgoing frame itself, pixel-aligned, so it only shows through the incoming beat's dissolve or a beat gap and never ghosts a different picture.",
+       "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf (Hadi accepted 2026-12-19 13:31) P14",
+       "children": [
+        {
+         "id": "sc-u7s4-carry-b0751-p14--u07-p14-plate",
+         "type": "image",
+         "asset": "u07-p14-plate",
+         "box": [
+          0,
+          0,
+          1280,
+          720
+         ],
+         "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf#P14 (page 12) | asset line u07-p14-plate (out/unit-07/REGISTRY.json, review-pass)",
+         "why": "plate layer of u07-p14 (asset line, review-pass)"
+        },
+        {
+         "id": "sc-u7s4-carry-b0751-p14--u07-p14-overlay",
+         "type": "image",
+         "asset": "u07-p14-overlay",
+         "box": [
+          0,
+          0,
+          1280,
+          720
+         ],
+         "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf#P14 (page 12) | asset line u07-p14-overlay (out/unit-07/REGISTRY.json, review-pass)",
+         "why": "overlay layer of u07-p14 (asset line, review-pass)"
+        }
+       ],
+       "p4_retarget": {
+        "was_asset": "u07w6-b073-p14",
+        "to": [
+         "u07-p14-plate",
+         "u07-p14-overlay"
+        ],
+        "note": "P4 2026-12-19: carry retargeted to the asset-line layers of beat node b073-p14 (b072-075a.json); id/box/time/tracks unchanged"
+       }
+      },
+      {
+       "id": "sc-u7s4-carry-b072-p15",
+       "type": "group",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        [
+         "@B072",
+         -0.4
+        ],
+        [
+         "@B072",
+         0.75
+        ]
+       ],
+       "tracks": {
+        "opacity": [
+         [
+          [
+           "@B072",
+           -0.4
+          ],
+          1
+         ],
+         [
+          [
+           "@B072",
+           0.5
+          ],
+          1
+         ],
+         [
+          [
+           "@B072",
+           0.75
+          ],
+          0
+         ]
+        ]
+       },
+       "why": "B075.1->B072 carry: P15 smaller directions sort kinds, under B072 while P16 one-origin frame lands 0.5 s. Scene layer sits under the beat layer (unit<scene<beat): the carry is the outgoing frame itself, pixel-aligned, so it only shows through the incoming beat's dissolve or a beat gap and never ghosts a different picture.",
+       "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf (Hadi accepted 2026-12-19 13:31) P15",
+       "children": [
+        {
+         "id": "sc-u7s4-carry-b072-p15--u07-p15-plate",
+         "type": "image",
+         "asset": "u07-p15-plate",
+         "box": [
+          0,
+          0,
+          1280,
+          720
+         ],
+         "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf#P15 (page 12) | asset line u07-p15-plate (out/unit-07/REGISTRY.json, review-pass)",
+         "why": "plate layer of u07-p15 (asset line, review-pass)"
+        },
+        {
+         "id": "sc-u7s4-carry-b072-p15--u07-p15-overlay",
+         "type": "image",
+         "asset": "u07-p15-overlay",
+         "box": [
+          0,
+          0,
+          1280,
+          720
+         ],
+         "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf#P15 (page 12) | asset line u07-p15-overlay (out/unit-07/REGISTRY.json, review-pass)",
+         "why": "overlay layer of u07-p15 (asset line, review-pass)"
+        }
+       ],
+       "p4_retarget": {
+        "was_asset": "u07w6-b0751-p15",
+        "to": [
+         "u07-p15-plate",
+         "u07-p15-overlay"
+        ],
+        "note": "P4 2026-12-19: carry retargeted to the asset-line layers of beat node b075.1-p15 (b072-075a.json); id/box/time/tracks unchanged"
+       }
+      },
+      {
+       "id": "sc-u7s4-exit-p16",
+       "type": "group",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        [
+         "@B072",
+         0.5
+        ],
+        [
+         "@B072",
+         "beat_end"
+        ]
+       ],
+       "why": "Scene exit hold: P16 boats and houses trace back to one origin (house + boats tags, origin bright) from landing B072+0.5 to scene end; U7-S5 entry carries this frame (B078 opening is the same file) into concept space. Scene layer sits under the beat layer (unit<scene<beat): the carry is the outgoing frame itself, pixel-aligned, so it only shows through the incoming beat's dissolve or a beat gap and never ghosts a different picture.",
+       "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf (Hadi accepted 2026-12-19 13:31) P16",
+       "children": [
+        {
+         "id": "sc-u7s4-exit-p16--u07-p16-plate",
+         "type": "image",
+         "asset": "u07-p16-plate",
+         "box": [
+          0,
+          0,
+          1280,
+          720
+         ],
+         "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf#P16 (page 13) | asset line u07-p16-plate (out/unit-07/REGISTRY.json, review-pass)",
+         "why": "plate layer of u07-p16 (asset line, review-pass)"
+        },
+        {
+         "id": "sc-u7s4-exit-p16--u07-p16-overlay",
+         "type": "image",
+         "asset": "u07-p16-overlay",
+         "box": [
+          0,
+          0,
+          1280,
+          720
+         ],
+         "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf#P16 (page 13) | asset line u07-p16-overlay (out/unit-07/REGISTRY.json, review-pass)",
+         "why": "overlay layer of u07-p16 (asset line, review-pass)"
+        }
+       ],
+       "p4_retarget": {
+        "was_asset": "u07w6-b072-p16",
+        "to": [
+         "u07-p16-plate",
+         "u07-p16-overlay"
+        ],
+        "note": "P4 2026-12-19: carry retargeted to the asset-line layers of beat node b072-p16 (b072-075a.json); id/box/time/tracks unchanged"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "id": "U7-S5",
+    "unit": "U06",
+    "pdf_unit": "U7",
+    "title": "Concept space: the directions regroup into families, room for many more",
+    "src": "U7 ravi v17 (accepted 2026-12-19) p13-p18 P107 P17-P23 P106 P108",
+    "beat_ids": [
+     "B078",
+     "B081",
+     "B082",
+     "B079"
+    ],
+    "visual": {
+     "nodes": [
+      {
+       "id": "sc-u7s5-bg",
+       "type": "group",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        0,
+        [
+         "@B079",
+         "beat_end"
+        ]
+       ],
+       "style": {
+        "background": "#0c0f12"
+       },
+       "why": "Scene void bed #0c0f12, full scene."
+      },
+      {
+       "id": "sc-u7s5-entry-p16",
+       "type": "group",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        0,
+        [
+         "@B078",
+         0.6
+        ]
+       ],
+       "tracks": {
+        "opacity": [
+         [
+          0,
+          1
+         ],
+         [
+          [
+           "@B078",
+           0.35
+          ],
+          1
+         ],
+         [
+          [
+           "@B078",
+           0.6
+          ],
+          0
+         ]
+        ]
+       },
+       "why": "Entry carry: U7-S4 exit P16 one-origin frame under B078 (opening u07w6-b078-from-p16 is the same file assets/unit-07/b072-p16.png) while P107 strip adds size/age/speed, landing 0.35 s. Scene layer sits under the beat layer (unit<scene<beat): the carry is the outgoing frame itself, pixel-aligned, so it only shows through the incoming beat's dissolve or a beat gap and never ghosts a different picture.",
+       "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf (Hadi accepted 2026-12-19 13:31) P16",
+       "children": [
+        {
+         "id": "sc-u7s5-entry-p16--u07-p16-plate",
+         "type": "image",
+         "asset": "u07-p16-plate",
+         "box": [
+          0,
+          0,
+          1280,
+          720
+         ],
+         "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf#P16 (page 13) | asset line u07-p16-plate (out/unit-07/REGISTRY.json, review-pass)",
+         "why": "plate layer of u07-p16 (asset line, review-pass)"
+        },
+        {
+         "id": "sc-u7s5-entry-p16--u07-p16-overlay",
+         "type": "image",
+         "asset": "u07-p16-overlay",
+         "box": [
+          0,
+          0,
+          1280,
+          720
+         ],
+         "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf#P16 (page 13) | asset line u07-p16-overlay (out/unit-07/REGISTRY.json, review-pass)",
+         "why": "overlay layer of u07-p16 (asset line, review-pass)"
+        }
+       ],
+       "p4_retarget": {
+        "was_asset": "u07w6-b072-p16",
+        "to": [
+         "u07-p16-plate",
+         "u07-p16-overlay"
+        ],
+        "note": "P4 2026-12-19: carry retargeted to the asset-line layers of beat node b072-p16 (b072-075a.json); id/box/time/tracks unchanged"
+       }
+      },
+      {
+       "id": "sc-u7s5-carry-b081-p17",
+       "type": "group",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        [
+         "@B081",
+         -0.4
+        ],
+        [
+         "@B081",
+         0.8
+        ]
+       ],
+       "tracks": {
+        "opacity": [
+         [
+          [
+           "@B081",
+           -0.4
+          ],
+          1
+         ],
+         [
+          [
+           "@B081",
+           0.55
+          ],
+          1
+         ],
+         [
+          [
+           "@B081",
+           0.8
+          ],
+          0
+         ]
+        ]
+       },
+       "why": "B078->B081 carry: P17 size/age/speed joined (tags size, age, speed) under B081 while P18 first family label 'from nature' (wood, stone) lands 0.55 s. Scene layer sits under the beat layer (unit<scene<beat): the carry is the outgoing frame itself, pixel-aligned, so it only shows through the incoming beat's dissolve or a beat gap and never ghosts a different picture.",
+       "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf (Hadi accepted 2026-12-19 13:31) P17",
+       "children": [
+        {
+         "id": "sc-u7s5-carry-b081-p17--u07-p17-plate",
+         "type": "image",
+         "asset": "u07-p17-plate",
+         "box": [
+          0,
+          0,
+          1280,
+          720
+         ],
+         "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P17 (page 14) | asset line u07-p17-plate (out/unit-07/REGISTRY.json, review-pass)",
+         "why": "plate layer of u07-p17 (asset line, review-pass)"
+        },
+        {
+         "id": "sc-u7s5-carry-b081-p17--u07-p17-overlay",
+         "type": "image",
+         "asset": "u07-p17-overlay",
+         "box": [
+          0,
+          0,
+          1280,
+          720
+         ],
+         "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P17 (page 14) | asset line u07-p17-overlay (out/unit-07/REGISTRY.json, review-pass)",
+         "why": "overlay layer of u07-p17 (asset line, review-pass)"
+        }
+       ],
+       "p4_retarget": {
+        "was_asset": "u07w6-b078-p17",
+        "to": [
+         "u07-p17-plate",
+         "u07-p17-overlay"
+        ],
+        "note": "P4 2026-12-19: carry retargeted to the asset-line layers of beat node b078-p17 (b076-080.json); id/box/time/tracks unchanged"
+       }
+      },
+      {
+       "id": "sc-u7s5-carry-b082-p20",
+       "type": "group",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        [
+         "@B082",
+         -0.4
+        ],
+        [
+         "@B082",
+         0.75
+        ]
+       ],
+       "tracks": {
+        "opacity": [
+         [
+          [
+           "@B082",
+           -0.4
+          ],
+          1
+         ],
+         [
+          [
+           "@B082",
+           0.5
+          ],
+          1
+         ],
+         [
+          [
+           "@B082",
+           0.75
+          ],
+          0
+         ]
+        ]
+       },
+       "why": "B081->B082 carry: P20 third family labelled (size/age/speed = how we describe them; nature and things-people-make labels already placed in P18/P19) under B082 while P21 fourth family (patrol/sport/transport, things people do) lands 0.5 s. Family labels accumulate across the boundary, never reset. Scene layer sits under the beat layer (unit<scene<beat): the carry is the outgoing frame itself, pixel-aligned, so it only shows through the incoming beat's dissolve or a beat gap and never ghosts a different picture.",
+       "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf (Hadi accepted 2026-12-19 13:31) P20",
+       "children": [
+        {
+         "id": "sc-u7s5-carry-b082-p20--u07-p20-plate",
+         "type": "image",
+         "asset": "u07-p20-plate",
+         "box": [
+          0,
+          0,
+          1280,
+          720
+         ],
+         "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P20 (page 15) | asset line u07-p20-plate (out/unit-07/REGISTRY.json, review-pass)",
+         "why": "plate layer of u07-p20 (asset line, review-pass)"
+        },
+        {
+         "id": "sc-u7s5-carry-b082-p20--u07-p20-overlay",
+         "type": "image",
+         "asset": "u07-p20-overlay",
+         "box": [
+          0,
+          0,
+          1280,
+          720
+         ],
+         "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P20 (page 15) | asset line u07-p20-overlay (out/unit-07/REGISTRY.json, review-pass)",
+         "why": "overlay layer of u07-p20 (asset line, review-pass)"
+        }
+       ],
+       "p4_retarget": {
+        "was_asset": "u07w6-b081-p20",
+        "to": [
+         "u07-p20-plate",
+         "u07-p20-overlay"
+        ],
+        "note": "P4 2026-12-19: carry retargeted to the asset-line layers of beat node b081-p20 (b076-080.json); id/box/time/tracks unchanged"
+       }
+      },
+      {
+       "id": "sc-u7s5-carry-b079-p21",
+       "type": "group",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        [
+         "@B079",
+         -0.4
+        ],
+        [
+         "@B079",
+         0.75
+        ]
+       ],
+       "tracks": {
+        "opacity": [
+         [
+          [
+           "@B079",
+           -0.4
+          ],
+          1
+         ],
+         [
+          [
+           "@B079",
+           0.5
+          ],
+          1
+         ],
+         [
+          [
+           "@B079",
+           0.75
+          ],
+          0
+         ]
+        ]
+       },
+       "why": "B082->B079 carry: P21 all four family regions labelled under B079 while P22 concept-space frame (family names fade, six tags) lands 0.5 s. Scene layer sits under the beat layer (unit<scene<beat): the carry is the outgoing frame itself, pixel-aligned, so it only shows through the incoming beat's dissolve or a beat gap and never ghosts a different picture.",
+       "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf (Hadi accepted 2026-12-19 13:31) P21",
+       "children": [
+        {
+         "id": "sc-u7s5-carry-b079-p21--u07-p21-plate",
+         "type": "image",
+         "asset": "u07-p21-plate",
+         "box": [
+          0,
+          0,
+          1280,
+          720
+         ],
+         "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P21 (page 16) | asset line u07-p21-plate (out/unit-07/REGISTRY.json, review-pass)",
+         "why": "plate layer of u07-p21 (asset line, review-pass)"
+        },
+        {
+         "id": "sc-u7s5-carry-b079-p21--u07-p21-overlay",
+         "type": "image",
+         "asset": "u07-p21-overlay",
+         "box": [
+          0,
+          0,
+          1280,
+          720
+         ],
+         "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P21 (page 16) | asset line u07-p21-overlay (out/unit-07/REGISTRY.json, review-pass)",
+         "why": "overlay layer of u07-p21 (asset line, review-pass)"
+        }
+       ],
+       "p4_retarget": {
+        "was_asset": "u07w6-b082-p21",
+        "to": [
+         "u07-p21-plate",
+         "u07-p21-overlay"
+        ],
+        "note": "P4 2026-12-19: carry retargeted to the asset-line layers of beat node b082-p21 (b076-080.json); id/box/time/tracks unchanged"
+       }
+      },
+      {
+       "id": "sc-u7s5-exit-p108-handover",
+       "type": "image",
+       "asset": "u07w6-b079-p108",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        [
+         "@B079",
+         4.82
+        ],
+        [
+         "@B079",
+         "beat_end"
+        ]
+       ],
+       "why": "Scene/unit exit hold: P108 handover frame assets/unit-07/b079-p108.png (13 equal-length directions from one origin, 11 cream tags: size, stone, speed, sport, age, boats, house, brick, wood, transport, patrol) from landing B079+4.82 to scene end. This is Unit 8's opening frame (HANDOVER.md); U8 entry should carry this asset. Not extended into B079.1, which is unbuilt U8 scope. Scene layer sits under the beat layer (unit<scene<beat): the carry is the outgoing frame itself, pixel-aligned, so it only shows through the incoming beat's dissolve or a beat gap and never ghosts a different picture.",
+       "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf (Hadi accepted 2026-12-19 13:31) P108 (handover to U8)"
+      }
+     ]
+    }
+   }
+  ],
   "beats": [
    {
     "id": "B066",
+    "scene_id": "U7-S1",
     "audio": {
      "take": "assets/audio/voice/placeholder-ravi/B066_ravi.wav",
      "take_sha256": "cc0f13dadcd7af1c0c423d4e008e0dc1d05ee653fe8be6238233d90e202562bb",
@@ -359,6 +2066,7 @@
    },
    {
     "id": "B067",
+    "scene_id": "U7-S1",
     "audio": {
      "take": "assets/audio/voice/placeholder-ravi/B067_ravi.wav",
      "take_sha256": "baf661eea1ff6f031389e0e04046129e767cd4423085c8b8464f99728452b7dc",
@@ -517,6 +2225,7 @@
    },
    {
     "id": "B068",
+    "scene_id": "U7-S2",
     "audio": {
      "take": "assets/audio/voice/placeholder-ravi/B068_ravi.wav",
      "take_sha256": "1f6bedfdf3af6510a06d10e8e173aaad5a0a0c3e24b30b18ff56c408e6ed4ad7",
@@ -694,6 +2403,7 @@
    },
    {
     "id": "B068.1",
+    "scene_id": "U7-S2",
     "audio": {
      "take": "assets/audio/voice/placeholder-ravi/B068.1_ravi.wav",
      "take_sha256": "928ed5e09c13424647036406d3c0d0177d2a5e0a3d467b3bbd157050dca2744b",
@@ -853,6 +2563,7 @@
    },
    {
     "id": "B071",
+    "scene_id": "U7-S3",
     "audio": {
      "take": "assets/audio/voice/placeholder-ravi/B071_ravi.wav",
      "take_sha256": "c7b0367930c4b6e1b98a18e81646af5e6480b8794d2b2ba5c3577d5034508330",
@@ -1000,6 +2711,7 @@
    },
    {
     "id": "B076",
+    "scene_id": "U7-S3",
     "audio": {
      "take": "assets/audio/voice/placeholder-ravi/B076_ravi.wav",
      "take_sha256": "b7aea8abaa6dc1806ff0db38514e875081435c1f1761e0aeb727027a6e4b3153",
@@ -1202,6 +2914,7 @@
    },
    {
     "id": "B073",
+    "scene_id": "U7-S4",
     "audio": {
      "take": "assets/audio/voice/placeholder-ravi/B073_ravi.wav",
      "take_sha256": "09eb80a1f080a614c5f99e2bc4c4c0f44c5b091c3b135faf904761e828c52ae5",
@@ -1403,6 +3116,7 @@
    },
    {
     "id": "B075.1",
+    "scene_id": "U7-S4",
     "audio": {
      "take": "assets/audio/voice/placeholder-ravi/B075.1_ravi.wav",
      "take_sha256": "a577e2f6136fe565dc576d0c7e4a0e6ce88ce21ac1d1271378ccc1e1e3c7b3d1",
@@ -1507,6 +3221,7 @@
    },
    {
     "id": "B072",
+    "scene_id": "U7-S4",
     "audio": {
      "take": "assets/audio/voice/placeholder-ravi/B072_ravi.wav",
      "take_sha256": "ab660a7a7d22eea46c99013f792ada503d981b4166a86d1682863e743220dd6a",
@@ -1688,6 +3403,7 @@
    },
    {
     "id": "B078",
+    "scene_id": "U7-S5",
     "audio": {
      "take": "assets/audio/voice/placeholder-ravi/B078_ravi.wav",
      "take_sha256": "629a1362020ca974ec974f896cfca672e236f3b7ada502f4cdb0d3335d83d2ae",
@@ -1810,6 +3526,7 @@
    },
    {
     "id": "B081",
+    "scene_id": "U7-S5",
     "audio": {
      "take": "assets/audio/voice/placeholder-ravi/B081_ravi.wav",
      "take_sha256": "75eb3dd2eab68e17ec052803a4d2d92bc80530712bbcc6a817375028217dedcd",
@@ -2017,6 +3734,7 @@
    },
    {
     "id": "B082",
+    "scene_id": "U7-S5",
     "audio": {
      "take": "assets/audio/voice/placeholder-ravi/B082_ravi.wav",
      "take_sha256": "4ff82622da3c277ea5fb44d0eb4e779500b2c76f1599217fc0fb8e505af5c685",
@@ -2122,6 +3840,7 @@
    },
    {
     "id": "B079",
+    "scene_id": "U7-S5",
     "audio": {
      "take": "assets/audio/voice/placeholder-ravi/B079_ravi.wav",
      "take_sha256": "700fb54fba630aa17a3bdc2ed160fc9f28cfcabb990349ee3a3206e7aae680b7",
@@ -2243,6 +3962,7 @@
     },
     "src": "plans/context/units/unit-07/TRANSCRIPT_LOCKED.md#B079"
    }
-  ]
+  ],
+  "sfx": []
  }
 }
