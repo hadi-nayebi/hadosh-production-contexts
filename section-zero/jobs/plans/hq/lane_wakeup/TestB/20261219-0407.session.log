@@ -1,0 +1,16 @@
+session_id: testb-20261219-0407-worker
+04:07:59 step 1 RUN date; ls TestB previous; read OPS-LANE-WAKEUP@v15 + MULTITASKING + bounded_agent_jobs skill
+04:07:59 step 1 EXIT 0 previous 0404 TLDR+resp present
+04:08:09 step 2 RUN git fetch muse/sz-jobs; asks.py seen/open/lens --job sz-testb-lane-tldr
+04:08:15 step 2 EXIT 0 fetch 9a5968b2ca; asks 213 open oldest A-37 age 765 runs/3418m; lens growth
+04:08:15 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0407 --side ravi --claim
+04:08:37 step 3 EXIT 4 NONE claimable, 5 SKIPPED, resp-debt 6 oldest 20261218-1603, REVIEW-DEADLINE WAKEUP-noema-R15 side-review-owed
+04:08:37 DECIDE picked-none candidate set all gated to other lane/side stamps; verify front matter + R18 stamp state before TLDR
+04:08:37 step 4 RUN grep lifecycle/claimed_by/side_review on 5 SKIPPED + RESPOND-noema-R18
+04:08:52 step 4 EXIT 0 fm verified: noema R15/R16+RESPOND-R17 SUBMITTED no side_review; RAISE10-R30+WAKEUP-ravi-R15-R IN_REVIEW side_review yes awaiting other side; RESPOND-noema-R18 DONE (0404 stamp landed)
+04:08:52 step 5 RUN asks.py add MINT production C149 picked-none
+04:09:06 step 5 EXIT 0 ask A-1199 MINT production C149
+04:09:06 step 6 RUN write TLDR plans/hq/lane_wakeup/TestB/20261219-0407.md
+04:09:16 step 6 EXIT 0 TLDR written
+04:09:16 step 7 RUN python3 plans/context/jobcommit.py TLDR-B0407 "TestB wakeup 0407 picked none exit4" --files plans/hq/lane_wakeup/TestB/20261219-0407.md plans/hq/lane_wakeup/TestB/20261219-0407.session.log plans/hq/asks.jsonl --author ravi
+04:09:23 step 7 EXIT 0 jobcommit queued TLDR-B0407

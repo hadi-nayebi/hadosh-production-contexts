@@ -1,0 +1,6 @@
+session_id: ctx-worker-20261219-0408-f0d9d002
+04:08:39 step 1 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0408 --side ravi --claim
+04:08:51 step 1 EXIT 4 claim output saved scratch
+04:09:09 step 2 RUN asks seen/open/lens + write TLDR picked-none
+04:09:09 DECIDE exit4 all candidates SKIPPED for other-side/own-stamp reasons, no eligible review for this lane, picked none honest
+04:09:09 step 2 EXIT 0 TLDR written
