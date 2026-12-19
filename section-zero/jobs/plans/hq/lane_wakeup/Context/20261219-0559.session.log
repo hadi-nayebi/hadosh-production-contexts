@@ -1,0 +1,14 @@
+session_id: ctx-worker-20261219-0559-49ef537b
+05:59:36 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+05:59:37 step 1 EXIT 0 fresh git fetch
+05:59:37 step 2 RUN read plans/AGENTS.md plans/job_types/AGENTS.md OPS-LANE-WAKEUP.md and previous Context 0556 wakeup+resp
+05:59:37 step 2 EXIT 0 previous 0556 has paired resp
+05:59:37 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0559 --side ravi --claim
+05:59:44 step 3 EXIT 4 lane_wake output saved scratch
+05:59:47 step 4 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; open --job sz-ctx-lane-tldr; lens --job sz-ctx-lane-tldr --next
+05:59:48 step 4 EXIT 0/0/0 asks seen/open/lens
+06:00:05 DECIDE picked none: lane_wake exit 4, 4 candidates skipped side/review-state, none eligible for Context/ravi this wake
+06:00:05 step 5 RUN write TLDR 20261219-0559.md and validate bound lines
+06:00:05 step 5 EXIT 0 TLDR bound lines validated
+06:00:09 step 6 RUN python3 plans/context/jobcommit.py TLDR-0559 "Context wakeup picked none exit4" --files plans/hq/lane_wakeup/Context/20261219-0559.md plans/hq/lane_wakeup/Context/20261219-0559.session.log plans/hq/asks.jsonl --author ravi
+06:00:10 step 6 EXIT 0 jobcommit TLDR-0559

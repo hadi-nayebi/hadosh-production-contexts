@@ -1,0 +1,57 @@
+session_id: testb-worker-049abf88-c37d-44a4-9e1c-69829d9a4edb
+05:58:52 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+05:58:52 step 1 EXIT 0 - A checker refusal is fixed once only if the fault is in the run itself; a fault in the type or the mint is a finding, never patched.
+05:58:55 step 2 RUN cat plans/hq/lane_wakeup/TestB/20261219-0553.md; echo ---RESP---; cat plans/hq/lane_wakeup/TestB/20261219-0553-resp.md
+05:58:55 step 2 EXIT 0 🎯 A-1245 MINT · Mint/pass2 ravi-side TestB-claimable test work: lane_wake exit4 NONE claimable at 0553, 0 CLAIMABLE, 6 PENDING SEG-CONTEXT REG19-REG23 awaiting pass2, REG13/REG22 p
+05:58:59 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+05:59:01 step 3 EXIT 0 e8ce6b7206 batch 05:58:54: 2 jobs (+2 -0 lines, 2 files)
+05:59:03 step 4 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; echo EXIT:$?; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+05:59:03 step 4 EXIT 0 truth
+05:59:05 step 5 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr > ~/workspace/scratch/testb-0558-asks.txt; echo lines:$(wc -l < ~/workspace/scratch/testb-0558-asks.txt); head -5 ~/workspace/scratch/testb-0558-asks.txt; tail -5 ~/workspace/scratch/testb-0558-asks.txt
+05:59:05 step 5 EXIT 0 A-1246 MINT · Mint/pass2 ravi-side TestB-claimable test work: lane_wake exit4 NONE claimable at 0555, 0 CLAIMABLE, 5 PENDING SEG-CONTEXT REG19/REG21/REG23 awaiting pass2, REG13/REG
+05:59:09 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0558 --side ravi --claim; echo LANE_EXIT:$?
+05:59:15 step 6 EXIT 0 LANE_EXIT:4
+05:59:19 step 7 RUN python3 - <<'PY'
+import pathlib,re,collections
+c=collections.Counter(); rows=[]
+for p in pathlib.Path('plans/job_instances').glob('*.md'):
+ t=p.read_text(errors='ignore'); m=re.search(r'^lifecycle: (.+)$',t,re.M)
+ if m:
+  lc=m.group(1).strip().strip(chr(34)); c[lc]+=1
+  if lc in ('CLAIMABLE','PENDING','SUBMITTED','IN_REVIEW','CLAIMED','RUNNING'):
+   side=re.search(r'^side: (.+)$',t,re.M); rows.append((lc,p.stem,side.group(1).strip() if side else '?'))
+print(dict(c))
+for r in sorted(rows): print(r)
+PY
+05:59:20 step 7 EXIT 0 ('PENDING', 'PDF-SEG-CONTEXT-U13S2-ravi-REG21', 'ravi')
+05:59:23 step 8 RUN grep -H -E '^(lifecycle|claimed_by|side|side_review|review)' plans/job_instances/PDF-SEG-DRAFT-U11S1-*-REG13.md plans/job_instances/PDF-SEG-CONTEXT-U13S3-*-REG22.md; ls plans/job_instances/*.files 2>/dev/null | head; grep -R -l 'PDF-SEG-DRAFT-U11S1-noema-REG13' plans/hq/ 2>/dev/null | head -20
+05:59:26 step 8 EXIT 0 plans/hq/lane_wakeup/TestB/20261219-0558.session.log
+05:59:30 step 9 RUN python3 plans/hq/asks.py add --help 2>&1 | head -40
+05:59:30 step 9 EXIT 0 REFUSED kind  not in ['MINT', 'WORKER', 'NOEMA', 'LANE', 'HADI']
+05:59:34 step 10 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind MINT --resp production --concept C149 --what 'Mint/pass2 ravi-side TestB-claimable test work: lane_wake exit4 NONE claimable at 0558, 0 CLAIMABLE, 5 PENDING SEG-CONTEXT REG19/REG21/REG23 awaiting pass2, REG13/REG22 pairs IN_REVIEW blocked on other-side stamps/side_review records' --evidence 'TestB 0558 lane_wake exit4 SKIPPED 4, scan CLAIMABLE 0 PENDING 5 SUBMITTED 0 IN_REVIEW 4, resp-debt 6 oldest 20261218-1603, fresh head e8ce6b7206, repeats A-37/A-1246'
+05:59:34 step 10 EXIT 0 A-1248
+06:01:00 DECIDE picked none exit4; no eligible review/xrev here (ravi REG13/REG22 await other side, noema copies lack side_review record), pass2 5 PENDING listed for agent/main
+05:59:49 step 11 RUN cat > plans/hq/lane_wakeup/TestB/20261219-0558.md <<'TLDR'
+[WAKEUP · TestB · MINIMAL] 0558
+picked: none — lane_wake exit 4 NONE claimable, 4 candidates SKIPPED (REG13/REG22 pairs awaiting other-side stamps/side_review records)
+stamps: handoff-free; claimed none · submitted none · own 4 min · wall 4 min
+injected: none
+checks: 1/1 exit 0
+commit: queued TLDR-B0558
+output: no instance run; scan CLAIMABLE 0, PENDING 5, SUBMITTED 0, IN_REVIEW 4, fresh head e8ce6b7206
+🔀 streams: 3 picked/running 0 ⛔ none claimable · 4 reviews owed 0 eligible here (ravi REG13/REG22 IN_REVIEW await other side; noema REG13/REG22 IN_REVIEW lack side_review record) · 5 xrev owed 0 eligible here ⛔ picker-blocked · 2 pass2 owed 5 PENDING · 7 commit queued TLDR-B0558
+findings: F1 step6 ESCALATION resp-debt debt=6 oldest 20261218-1603, pick not blocked [L:respond]; F2 step6 picker labels IN_REVIEW ravi REG13/REG22 as own-side SUBMITTED and IN_REVIEW noema copies as awaiting side_review, hiding true stamp state, repeat A-70 [L:picker]; F3 step7 CLAIMABLE 0 with 5 PENDING awaiting pass2, reservoir empty, repeat A-37/A-1246 [L:mint]
+session: RUN 12 · DECIDE 1 · UNCLEAR 0 · BLOCKED 0 · SKIP 0
+worker_session: testb-worker-049abf88-c37d-44a4-9e1c-69829d9a4edb
+history_read: none injected
+actions:
+1. Review this picked-none wake (OPS-LANE-RESPOND): confirm nothing claimable is a mint/lane-map fault, decide, take step-4 exit with lesson: line.
+2. Verify queued TLDR-B0558 landed in fresh git; close resp-debt 6 oldest 20261218-1603 or route to Ravi-main; pass2 the 5 PENDING (SEG-CONTEXT U11S2-noema-REG19, U12S5 ravi/noema-REG23, U13S2 ravi/noema-REG21) by non-minting sides and mint next ravi-side TestB reservoir (A-1248); other side stamps cross-review ravi REG13/REG22, noema side records side_review for REG13/REG22 so cross-review unblocks; post end-of-run to team channel and HQ pointer with voice note (agent only). Reviews owed: own-side 0, cross-review 0 eligible here, pass2 5.
+⚠️ open asks: 242 open for sz-testb-lane-tldr at check, 🔴 REPEATED oldest A-37 age 801 runs/3529m, latest A-1246 before this wake (full list via asks.py open / plans/hq/asks.jsonl) · main left A-37 open
+🔍 lens: truth — picker SKIPPED reasons mislabel IN_REVIEW ravi copies as SUBMITTED and noema IN_REVIEW copies as awaiting side_review (F2, repeat A-70), so true stamp state needs fm check, not picker text [L:picker]
+🎯 A-1248 MINT · Mint/pass2 ravi-side TestB-claimable test work: lane_wake exit4 NONE claimable at 0558, 0 CLAIMABLE, 5 PENDING SEG-CONTEXT REG19/REG21/REG23 awaiting pass2, REG13/REG22 pairs IN_REVIEW blocked on other-side stamps/side_review records · evidence TestB 0558 lane_wake exit4 SKIPPED 4, scan CLAIMABLE 0 PENDING 5 SUBMITTED 0 IN_REVIEW 4, resp-debt 6 oldest 20261218-1603, fresh head e8ce6b7206, repeats A-37/A-1246 · flaw: production
+TLDR
+cat plans/hq/lane_wakeup/TestB/20261219-0558.md
+05:59:49 step 11 EXIT 0 🎯 A-1248 MINT · Mint/pass2 ravi-side TestB-claimable test work: lane_wake exit4 NONE claimable at 0558, 0 CLAIMABLE, 5 PENDING SEG-CONTEXT REG19/REG21/REG23 awaiting pass2, REG13/R
+05:59:53 step 12 RUN python3 plans/context/jobcommit.py TLDR-B0558 'TestB 0558 picked none exit4' --files plans/hq/lane_wakeup/TestB/20261219-0558.md plans/hq/lane_wakeup/TestB/20261219-0558.session.log plans/hq/asks.jsonl --author ravi; echo JOBCOMMIT_EXIT:$?
+05:59:53 step 12 EXIT 0 JOBCOMMIT_EXIT:0

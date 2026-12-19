@@ -1,0 +1,22 @@
+session_id: prod-worker-20261219-0559-a1
+05:59:19 step 1 RUN cd ~/workspace/section-zero/polish && date; ls OPS-LANE-WAKEUP
+05:59:19 step 1 EXIT 0 type file present, Production lane dir present
+05:59:30 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+05:59:31 step 2 EXIT 0 FETCH_HEAD e8ce6b7206bd 2026-12-19 10:58:56Z batch 05:58:54
+06:00:00 step 3 RUN read plans/AGENTS.md, plans/job_types/AGENTS.md, OPS-LANE-WAKEUP v15, previous 0556 wake
+06:00:00 step 3 EXIT 0 previous picked none exit3 DONE267/HELD37, U8 v21 80, xrev REG22+REG13 owed, resp-debt 4
+06:00:10 step 4 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; open --job sz-prod-lane-tldr; lens --next
+06:00:10 step 4 EXIT 0 seen ok, 195 open asks, lens truth
+05:59:36 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0559 --side ravi --run-kind production --claim
+05:59:42 step 5 EXIT 3 NONE claimable; ESCALATION resp-debt debt=4 oldest 20261218-0110
+05:59:50 step 6 RUN production census python (front matter truncated read) + find unit-08 STATUS
+06:00:05 step 6 EXIT 143 census empty (read 4000 chars, lifecycle later); find killed, SKIP none - recomputed step 8
+06:00:10 step 7 RUN grep run_kind/lifecycle counts plans/job_instances/*.md
+06:00:10 step 7 EXIT 0 production 325, IN_REVIEW 4 (REG22 pair, REG13 pair)
+06:00:15 step 8 RUN python3 full front-matter census
+06:00:15 step 8 EXIT 0 production DONE267 HELD37 REJECTED5 INVALIDATED11 CANCELLED5 CLAIMABLE0 SUBMITTED0
+06:00:18 step 9 RUN cat unit-08 STATUS.json; head score-v21.md
+06:00:18 step 9 EXIT 0 STATUS v21 score80 stamp-ready matches score-v21 80/100
+06:00:22 step 10 RUN sha256sum unit-08-ravi-v21.pdf
+06:00:22 step 10 EXIT 0 32f919a2a558 matches STATUS+scorer sha
+06:00:25 DECIDE picked none is caught up (0 claimable, 0 submitted, held for graduation/calibration), no new MINT ask; existing A-949/A-707/A-1007 carry resp-debt/exit-none/reallocation
