@@ -235,6 +235,12 @@ critique:
   verdict: clean
   note: 'pass1 sprint1837-mint, 2 critique iterations: iter1 pre-mint fill diff only instance_id/targets/side/lead_inbox, identical objective/source/scope/input_space, P2 brief/prompt pins recomputed (brief oid d61269f5, prompt oid 2308eb1d, composition_ref_sha c7b4dcc01039 sha256 of P2.txt, standards_sha f7d817700202), counted_overlays [] draft_brief, panel_id P2, priority 2, type v13 current, dep PDF-SEG-DRAFT-U6S1-ravi-PROD DONE; iter2 post-mint mint_critique audit p0 clean both copies, identical input_sha a5946f49d518 both, targets side-disjoint absent, held_on empty. Pass2 owed by noema (non-minting side) before CLAIMABLE.'
   side: ravi
+- pass: 2
+  by: noema-antistall-1908
+  at: '2026-12-19T00:11:58+00:00'
+  verdict: clean
+  note: 'pass2 noema non-minting side at head 8855a36d: mint_critique audit exit 0, p0 none; only p1 C1 briefs missing in local partial sync, verified at head P2.txt oid d61269f5b461 and P2.prompt.txt oid 2308eb1d5b59 matching pass1 pins, dep PDF-SEG-DRAFT-U6S1-ravi-PROD DONE; identical input_sha both copies per pass1, history/deps list-typed. CLAIMABLE for builder lanes.'
+  side: noema
 history:
 - 2026-12-19T00:02:52+00:00 PLANNED->PENDING minted
 held_since: ''

@@ -244,6 +244,13 @@ attempt_history:
     must re-land real plate+image with maker_run stamped at seal.'
 history:
 - 2026-12-19T00:02:58+00:00 PLANNED->PENDING redo of PDF-PANEL-IMAGE-U6S1P1-ravi-REG13
+critique:
+- pass: 1
+  by: Reviews
+  at: '2026-12-19T00:10:11+00:00'
+  verdict: flagged
+  note: 'Reviews 1908 pass1 at head 8855a36d: mint_critique audit exit 0 flags C3 no paired noema-REG13-R, C17/C65 target_files+may_create+deliverable checks point at rejected original REG13 not own -R files, C63 provenance plate/image sha 8a503458 != empty-file e3b0c442 fails by construction, C43 claimed_by/maker_run/claimed_at/held_since/done_at/own_minutes null, C51/C65 skill pin dropped vs original 47434c0c59c6. Cannot run as minted; lead must re-mint redo with own -R paths, paired copy, skill pin, empty-string identity fields. Worker does not hand-edit.'
+  side: noema
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept

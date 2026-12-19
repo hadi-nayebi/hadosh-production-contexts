@@ -1,0 +1,8 @@
+session_id: Reviews-1908
+sync.py exit 0 head 8855a36d44dac7dd1b6f2b38323984b471778206 todo 19 core-remaining 4777
+read OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 lanes.noema.yaml 1858 WAKEUP n-3013 exit 0
+lane_wake.py --lane Reviews --worker Reviews-1908 --side noema --claim exit 5 CRITIQUE REG13-R pass1 resp-debt 11
+mint_critique.py audit --ids PDF-PANEL-IMAGE-U6S1P1-ravi-REG13-R exit 0 flags C3 C17 C63 C43 C51 C65
+DECIDE critique verdict flagged: redo targets rejected original, unpaired, null identity, skill pin dropped; cannot run as minted
+jobs.py critique REG13-R --pass 1 --by Reviews --side noema --verdict flagged exit 0 ENG-critique-00101162 queued locally
+SKIP no claim/stamp/hand-edit; batcher rule local prepare only, main pushes

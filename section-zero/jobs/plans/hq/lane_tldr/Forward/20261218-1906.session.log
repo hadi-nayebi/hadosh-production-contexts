@@ -1,0 +1,6 @@
+session_id: fwd1906-20261218-empty-lane
+RUN targeted sync python3 ~/workspace/forward-20261218-1906/sync.py exit 0 head 6a64b54929ea79b99fac284d39e0b612291904e7 quota 4805, 1 commit/14 files vs 1903 head, zero instance changes
+RUN contracts read at head exit 0: OPS-LANE-TLDR v12, OPS-LANE-RESPOND v16, lanes.noema.yaml Forward builder max_claimed 1; PIPELINE claimable 0 noema-builder ahead 0 queued 11 test
+DECIDE picked none: claimable 0, noema-builder ahead 0; lane never mints, never side:ravi
+DECIDE WAKEUP queued TLDR-1906 for main-batcher per batcher rule (direct gh_batch only claim/seal/review/resp; picked-none WAKEUP is none of those)
+SKIP full sync/lane_wake claim: targeted diff proves no new noema-builder claimable instance; claim-commit rule moot with nothing to claim

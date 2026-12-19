@@ -1,0 +1,10 @@
+session_id: worker-execute-20261218-1904-6a64b549
+RUN cp -a execute-20261218-1901/repo -> execute-20261218-1904/repo exit 1 ownership-preserve only, files copied
+RUN sync.py (gh_push call/R, muse/sz-jobs) exit 0 head 6a64b54929ea79b99fac284d39e0b612291904e7 quota 4800/5000 todo 8 fetched 8 sync-set 5/5 OPS-LANE-TLDR@v12 OPS-LANE-RESPOND@v16
+DECIDE pruned unlanded 1901 WAKEUP+log from local copy only; original preserved in execute-20261218-1901, queued TLDR-1901 for main batcher
+RUN lane_wake.py --lane Execute --worker Execute-1904 --side noema --claim exit 4 NONE claimable; SKIPPED noema-REG13 own-side SUBMITTED; REVIEW-DEADLINE RD-Execute-00073384 exit 0; resp-debt 35 escalation-only; mint-on-empty UNIT-PDF U6-U11 lead-only left, pool already-minted dropped
+RUN census python exit 0 total 1146 CLAIMABLE 0 DONE 787 INVALIDATED 236 HELD 42 REJECTED 33 CANCELLED 26 KILLED 21 SUBMITTED 1
+RUN grep REG13 pair exit 0 ravi-REG13 lifecycle REJECTED claimed_by Context-1809 maker_run blank; noema-REG13 SUBMITTED claimed_by/maker_run Forward-1751
+BLOCKED no claimable builder work; lead mint/promote + ravi cross-review owed, named in actions
+SKIP mint_queue.json local picker mutation not landed by lane (main batcher / lead)
+DECIDE picked none MINIMAL WAKEUP queued TLDR-1904, no instance edit, no remote write by worker
