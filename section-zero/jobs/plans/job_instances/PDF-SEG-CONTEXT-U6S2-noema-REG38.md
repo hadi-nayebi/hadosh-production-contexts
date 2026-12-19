@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U6S2-noema-REG38
 type_version: 12
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION round REG38 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-06
   S2 (panels P3,P4,P5; beats B059 | B059.1 | B060) from DONE PDF-SEGMENT-U6-ravi-PROD; earlier unit-06 SEG-CONTEXT pairs never covered S2 (only ravi PROD copy), and S2 is the earliest story-order segment
@@ -157,8 +157,18 @@ history:
 - 2026-12-19T15:46:59+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-19T15:49:14+00:00 CLAIMABLE->CLAIMED Forward-1048
 - 2026-12-19T15:50:30+00:00 CLAIMED->SUBMITTED Forward-1048
+- 2026-12-19T15:56:33+00:00 SUBMITTED->IN_REVIEW side-review yes by noema-antistall1053
 maker_run: fwd1048-20261219-reg38
 held_minutes: 0
+side_review:
+  by: noema-antistall1053
+  verdict: 'yes'
+  evidence: "sampled 5 claims from pack (9 claims) vs pinned transcript 63f7522f segments 3a7e1415 standards 02ed877b, wrong-count 0/5: (1) Purpose different-three/similar-uses-similar-directions = B059/B059.1/B060; (2) S2 index2of4 P3-P5=B059/B059.1/B060 no consolidations per segments.json; (3) P3 balloon verbatim B059 many more properties, three pictured at once; (4) P4 balloon verbatim B059.1 choose a different three, visual slot dials roll about two seconds no narration; (5) P5 balloon verbatim B060 price/carry/time-on-board, three axes together not single purpose axis, no S1 repeat as new, no S3 B061 material. Divergence recorded per r-2496.4: pack omits the three whole-group standards claims ravi twin carries (13 arrows, narration-adds-meaning, apply-groups-whole) though header standards T1-T4 V1-V45 whole - recurrence of REG37 divergence, pack check still unbound; not clean-star evidence until bound or re-evidenced"
+  at: '2026-12-19T15:56:33+00:00'
+side_reviews:
+- by: noema-antistall1053
+  verdict: 'yes'
+  at: '2026-12-19T15:56:33+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
