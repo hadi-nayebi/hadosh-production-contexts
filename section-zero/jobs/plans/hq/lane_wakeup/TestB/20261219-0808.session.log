@@ -1,0 +1,15 @@
+session_id: testb-20261219-0808-8033c5fd
+08:08:38 step 1 RUN read OPS-LANE-WAKEUP.md v15 + prev 0805 TLDR/resp + MULTITASKING.md
+08:08:38 step 1 EXIT 0 type v15; prev 0805 picked none exit4 reservoir empty resp present
+08:08:38 step 2 RUN git fetch repo muse/sz-jobs (fresh head e84b57d5f2) + asks seen/open/lens --job sz-testb-lane-tldr
+08:09:00 step 2 EXIT 0 fresh head e84b57d5f2 asks seen lens=growth open 269 oldest A-37 age 842 runs/3659m
+08:09:00 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0808 --side ravi --claim
+08:09:20 step 3 EXIT 0 REVIEW pick PDF-SEG-DRAFT-U13S4-noema-REG17 cross-review fallback, resp-debt7, ravi REG17 SKIPPED
+08:09:20 step 4 RUN read noema REG17 instance+type v20+deliverables+partner ravi REG17, rerun deliverable checks
+08:10:30 step 4 EXIT 0 noema REG17 IN_REVIEW maker Forward-0754 own-side noema-antistall0758 yes; draft P9/B103.8 P10/B103.9 balloons 2+1 purpose verbatim ghost-pull vs hold axis[]; partner ravi REG17 same balloons/purpose plus thirteen arrows+cream chips
+08:10:30 step 5 RUN jobs.py run-checks PDF-SEG-DRAFT-U13S4-noema-REG17 + lifecycle scan + REG29 pass2 check + 0744 precedent
+08:11:00 step 5 EXIT 0 checks 5/5 CHECKS GREEN; scan CLAIMABLE0 IN_REVIEW2 PENDING2 (REG29 pair pass2 owed non-minting Noema); 0744 precedent arrows divergence unbound not wrong panel
+08:11:00 DECIDE worker evidence supports cross-review verdict yes for agent stamp; F3 arrows/chips divergence is finding not reject, no sampled panel wrong, no check binds 13-arrow presence
+08:11:00 step 6 RUN asks.py add MINT reservoir CLAIMABLE0
+08:11:30 step 6 EXIT 0 ask A-1307 added
+08:11:30 step 7 RUN write TLDR 20261219-0808.md + jobcommit TLDR-B0808 --files TLDR session asks.jsonl

@@ -118,7 +118,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U13S4-noema-REG17
 type_version: 20
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG17 (graduated PDF-SEG-DRAFT re-tested at current type version v20; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-13
   S4 panels P9,P10 (beats B103.8,B103.9, no consolidations) from DONE PDF-SEG-CONTEXT-U13S4-ravi-PROD and DONE PDF-SEGMENT-U13-ravi-PROD; no SEG-DRAFT test or regression round has ever run on unit-13 S4
@@ -225,7 +225,10 @@ minted_by: noema
 side_review:
   by: noema-antistall0758
   verdict: 'yes'
-  evidence: '0758 side-review head a5a80e67: draft P9/B103.8 P10/B103.9 exact vs segments S4, balloons 2+1 verbatim in locked transcript 488d3f02 max 2, purpose verbatim from S4 context pack e29a12f8 carried in both panel_briefs, ghost-pages/pull P9 distinct from hold P10, axis_labels [] both (no axes named), brief+prompt per panel carry panel_id/prompt_file tokens, panel_brief+effect verbatim and exact no-text/no-axis-labels lines, submit instance+result present, maker Forward-0754 != reviewer, 0/5 sampled wrong; note briefs do not name the thirteen arrows the ravi pair brief carries - cross-review to judge against V1'
+  evidence: '0758 side-review head a5a80e67: draft P9/B103.8 P10/B103.9 exact vs segments S4, balloons 2+1 verbatim in locked transcript 488d3f02 max 2, purpose verbatim from S4 context pack e29a12f8 carried
+    in both panel_briefs, ghost-pages/pull P9 distinct from hold P10, axis_labels [] both (no axes named), brief+prompt per panel carry panel_id/prompt_file tokens, panel_brief+effect verbatim and exact
+    no-text/no-axis-labels lines, submit instance+result present, maker Forward-0754 != reviewer, 0/5 sampled wrong; note briefs do not name the thirteen arrows the ravi pair brief carries - cross-review
+    to judge against V1'
   at: '2026-12-19T13:05:44+00:00'
 side_reviews:
 - by: noema-antistall0758
@@ -237,7 +240,15 @@ history:
 - 2026-12-19T12:57:32+00:00 CLAIMABLE->CLAIMED Forward-0754
 - 2026-12-19T12:59:33+00:00 CLAIMED->SUBMITTED Forward-0754 draft.json+briefs+prompts+submit.md sealed
 - 2026-12-19T13:05:44+00:00 SUBMITTED->IN_REVIEW side-review yes by noema-antistall0758
+- 2026-12-19T13:10:39+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-19T13:17:32+00:00'
+reviewed_at: '2026-12-19T13:10:39+00:00'
+review_wait_minutes: 11.1
+review:
+  by: ravi-Production-agent
+  verdict: 'yes'
+  evidence: output sampled vs input
+  at: '2026-12-19T13:10:39+00:00'
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects

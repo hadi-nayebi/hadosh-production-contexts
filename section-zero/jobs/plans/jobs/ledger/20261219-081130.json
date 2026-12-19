@@ -1,0 +1,135 @@
+[
+ {
+  "job_id": "TLDR-P0808",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261219-0808.md",
+   "hq/lane_wakeup/Production/20261219-0808.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 45,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Production 0808 wakeup picked none caught up, xrev owed noema-REG17",
+  "enqueued_at": 1797685813.4928393
+ },
+ {
+  "job_id": "MINT-PDF-SEG-CONTEXT-U11S1-ravi-REG30",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U11S1-ravi-REG30.md"
+  ],
+  "deletes": [],
+  "lines_added": 165,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-SEG-CONTEXT-U11S1-ravi-REG30",
+  "enqueued_at": 1797685826.0974934
+ },
+ {
+  "job_id": "MINT-PDF-SEG-CONTEXT-U11S1-noema-REG30",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U11S1-noema-REG30.md"
+  ],
+  "deletes": [],
+  "lines_added": 165,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-SEG-CONTEXT-U11S1-noema-REG30",
+  "enqueued_at": 1797685832.195029
+ },
+ {
+  "job_id": "TLDR-B0808",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0808.md",
+   "hq/lane_wakeup/TestB/20261219-0808.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0808 cross-review fallback noema REG17 checks 5/5",
+  "enqueued_at": 1797685838.1399808
+ },
+ {
+  "job_id": "ENG-review-13103944",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U13S4-noema-REG17.md"
+  ],
+  "deletes": [],
+  "lines_added": 13,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-SEG-DRAFT-U13S4-noema-REG17",
+  "enqueued_at": 1797685840.1216817
+ },
+ {
+  "job_id": "ENG-critique-13110380",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U11S1-ravi-REG30.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-SEG-CONTEXT-U11S1-ravi-REG30",
+  "enqueued_at": 1797685864.3233218
+ },
+ {
+  "job_id": "ENG-critique-13110482",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U11S1-noema-REG30.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-SEG-CONTEXT-U11S1-noema-REG30",
+  "enqueued_at": 1797685864.9364102
+ },
+ {
+  "job_id": "TLDR-0806m",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U11S1-noema-REG30.md",
+   "job_instances/PDF-SEG-CONTEXT-U11S1-ravi-REG30.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint PDF-SEG-CONTEXT-U11S1 REG30 pair pass1-clean PENDING pass2 owed noema",
+  "enqueued_at": 1797685871.8367457
+ }
+]

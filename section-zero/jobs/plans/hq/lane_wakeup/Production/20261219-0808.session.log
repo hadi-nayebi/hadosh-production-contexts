@@ -1,0 +1,20 @@
+session_id: prod-0808-8f6fe70f4cdf
+08:08:19 step 1 RUN date; ls OPS-LANE-WAKEUP.md lane_wake.py asks.py; mkdir -p lane_wakeup/Production scratch
+08:08:19 step 1 EXIT 0 stamp 20261219-0808 EST, paths exist
+08:08:30 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md (v15) + plans/AGENTS.md + plans/job_types/AGENTS.md
+08:08:30 step 2 EXIT 0 type and house rules read
+08:08:35 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+08:08:39 step 3 EXIT 128 shallow file changed since read (concurrent fetch); FETCH_HEAD ab002f4056
+08:09:00 step 4 RUN ls -t plans/hq/lane_wakeup/Production/ | head -20; cat 20261219-0805.md + 20261219-0805-resp.md
+08:09:00 step 4 EXIT 0 previous wake picked none caught up, resp exists, resp-debt 5
+08:09:10 step 5 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs (retry)
+08:09:13 step 5 EXIT 0 FETCH_HEAD cc32981dc6 batch 08:08:23
+08:09:20 step 6 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; asks.py open --job sz-prod-lane-tldr; asks.py lens --job sz-prod-lane-tldr --next
+08:09:20 step 6 EXIT 0 seen ok; 196 open asks A-123..A-1287 REPEATED; lens allocation
+08:09:25 step 7 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0808 --side ravi --run-kind production --claim
+08:09:29 step 7 EXIT 3 NONE claimable; ESCALATION resp-debt debt=5 oldest 20261218-0110; Review instead (non-maker): PDF-SEG-DRAFT-U13S4-noema-REG17
+08:09:35 step 8 RUN grep lifecycle/claimed_by/side/run_kind on REG17 pair; production census via grep run_kind+lifecycle
+08:09:43 step 8 EXIT 0 both REG17 IN_REVIEW (noema claimed Forward-0754, ravi claimed TestB-0758); production DONE 267 HELD 37 CANCELLED 5 INVALIDATED 11 REJECTED 5, 0 open
+08:09:43 step 9 DECIDE picked none caught up, no MINT ask; cross-review of noema-REG17 owed by ravi this wake, routed as action 1 for PART B stamp (worker never stamps)
+08:10:00 step 10 RUN write plans/hq/lane_wakeup/Production/20261219-0808.md
+08:10:00 step 10 EXIT 0 TLDR written, checks 1/1 (lane_wake census coherence)
