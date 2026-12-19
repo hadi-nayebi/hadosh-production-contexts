@@ -1,0 +1,15 @@
+session_id: prod-worker-20261219-1153-c4d1
+11:54:02 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15 + previous 1150 pair
+11:54:02 step 1 EXIT 0 fresh head 962f00d81446, previous resp present (exit: none)
+11:54:08 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+11:54:13 step 2 EXIT 0 seen
+11:54:13 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+11:54:19 step 3 EXIT 0 open 204 lines
+11:54:19 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+11:54:26 step 4 EXIT 0 lens communication
+11:54:26 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1153 --side ravi --run-kind production --claim
+11:54:38 step 5 EXIT 3 NONE claimable resp-debt 5 oldest 20261218-0110
+11:54:38 step 6 RUN production census + open instances grep
+11:55:48 step 6 EXIT 0 production DONE267 HELD37 REJECTED5 INVALIDATED11 CANCELLED5, 0 open production; REG39-R SUBMITTED Forward-1145, REG40 pair PENDING pass2 owed noema
+11:55:48 DECIDE picked none exit3 is caught-up, not idle: no production ready, no review/xrev/pass2 owed this side; A-1372 mint exception stands
+11:55:48 step 7 RUN write TLDR 20261219-1153.md + jobcommit TLDR-P1153

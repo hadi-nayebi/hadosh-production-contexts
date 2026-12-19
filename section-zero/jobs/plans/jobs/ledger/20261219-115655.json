@@ -1,0 +1,68 @@
+[
+ {
+  "job_id": "TLDR-1105g",
+  "author": "ravi",
+  "files": [
+   "hq/_workclaims/jobs-engine.lock"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sample5 conjunction + C208 anchor narrowing + whole-group pack bind (n-3161)",
+  "enqueued_at": 1797697942.5230403
+ },
+ {
+  "job_id": "TLDR-P1153",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261219-1153.md",
+   "hq/lane_wakeup/Production/20261219-1153.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 38,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 1153 picked none caught up",
+  "enqueued_at": 1797699360.9177153
+ },
+ {
+  "job_id": "MINT-PDF-SEG-CONTEXT-U7S2-ravi-REG41",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U7S2-ravi-REG41.md"
+  ],
+  "deletes": [],
+  "lines_added": 161,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-SEG-CONTEXT-U7S2-ravi-REG41",
+  "enqueued_at": 1797699393.5522225
+ },
+ {
+  "job_id": "MINT-PDF-SEG-CONTEXT-U7S2-noema-REG41",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U7S2-noema-REG41.md"
+  ],
+  "deletes": [],
+  "lines_added": 161,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-SEG-CONTEXT-U7S2-noema-REG41",
+  "enqueued_at": 1797699397.056267
+ }
+]
