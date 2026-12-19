@@ -1,0 +1,11 @@
+session_id: eb3d8a22-1122-4b6c-a7c7-8ac2145abf50
+04:26:45 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15 + previous 0423 pair
+04:26:45 step 1 EXIT 0 fetch ok head 6eeef2caed; 0423 resp present
+04:26:45 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0426 --side ravi --claim
+04:26:58 step 2 EXIT 4 NONE claimable, SKIPPED OPS-LANE-RESPOND-noema-R17 lane ran copy
+04:26:58 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; open; lens --next
+04:27:31 step 3 EXIT 0 seen/open 147 open all REPEATED oldest A-53; lens communication
+04:27:31 step 4 RUN census plans/job_instances lifecycle counts
+04:27:31 step 4 EXIT 0 CLAIMABLE 0 IN_REVIEW 1 SUBMITTED 0; only OPS-LANE-RESPOND-noema-R17 IN_REVIEW claimed Production-0402
+04:27:31 DECIDE picked none is mint starvation repeat A-1069/A-1105, no duplicate ask added; R17 ineligible because this lane ran a copy
+04:27:31 step 5 RUN write TLDR 20261219-0426.md and jobcommit TLDR-0426

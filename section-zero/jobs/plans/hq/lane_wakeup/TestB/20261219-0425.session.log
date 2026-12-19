@@ -1,0 +1,22 @@
+session_id: ad8655d4-a1d5-4b95-8679-714d06a808ae
+04:25:50 step 0 RUN date/ls/mkdir/uuid (stamp setup)
+04:25:50 step 0 EXIT 0 stamp 20261219-0425
+04:26:15 step 1 RUN git fetch repo muse/sz-jobs + ls previous TestB
+04:26:19 step 1 EXIT 0 fresh fetched, previous listed
+04:26:24 step 2 RUN cat prev 0422 + asks seen/open/lens
+04:26:25 step 2 EXIT 0 prev+asks read
+04:26:30 step 3 RUN lane_wake --lane TestB --worker TestB-0425 --side ravi --claim
+04:26:39 step 3 EXIT 0 lane_wake done
+04:26:45 step 4 RUN inspect instance/type/deliverable/partner/input
+04:26:45 step 4 EXIT 0 inspected
+04:26:56 step 5 RUN deliverable checks R17 (yaml-extracted) + partner/lifecycle grep
+04:26:57 step 5 EXIT 0 checks run (see TLDR)
+04:27:04 step 6 RUN verify team/hq/voice/pins/partner
+04:27:05 step 6 EXIT 0 verified
+04:27:22 DECIDE review-only pick: worker verifies, agent stamps cross-review yes/no; no new ask (work picked, A-37 already open)
+04:27:37 step 7 RUN write TLDR 20261219-0425.md
+04:27:37 step 7 EXIT 0 TLDR written
+04:27:37 step 8 RUN jobcommit TLDR-B0425
+04:27:39 step 8 EXIT 0 jobcommit TLDR-B0425
+04:27:45 step 9 RUN verify TLDR bound lines + session counts
+04:27:45 step 9 EXIT 0 verified queued TLDR-B0425

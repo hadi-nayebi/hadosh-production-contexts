@@ -1,0 +1,79 @@
+[
+ {
+  "job_id": "TLDR-B0425",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261219-0425.md",
+   "hq/lane_wakeup/TestB/20261219-0425.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 39,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0425 cross-review OPS-LANE-RESPOND-noema-R17 verified",
+  "enqueued_at": 1797672459.639207
+ },
+ {
+  "job_id": "TLDR-0426",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-0426-resp.md",
+   "hq/lane_wakeup/Context/20261219-0426-resp.session.log",
+   "hq/lane_wakeup/Context/20261219-0426.md",
+   "hq/lane_wakeup/Context/20261219-0426.session.log",
+   "hq/lane_wakeup/TestB/20261219-0425-resp.md",
+   "hq/lane_wakeup/TestB/20261219-0425-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 77,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "report/done: Context wakeup 0426 picked none exit4",
+   "report/done: TestB response 0425 blocked"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 0426",
+  "enqueued_at": 1797672460.4273188
+ },
+ {
+  "job_id": "TLDR-0421m",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-08/unit-08-raise10-ravi-r30-record.txt",
+   "job_instances/PDF-LEGIBILITY-U8-ravi-R53.md",
+   "job_types/_claims/locks/PDF-LEGIBILITY.fix.v17.lock",
+   "jobs/ctx/TLDR-0421m.md"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "mint PDF-LEGIBILITY-U8-ravi-R53 pass1 clean on RAISE10 R30 raised sha 4f73984b, pass2+pair owed noema",
+  "enqueued_at": 1797672475.5600588
+ },
+ {
+  "job_id": "ENG-review-09281403",
+  "author": "noema",
+  "files": [
+   "job_instances/OPS-LANE-RESPOND-noema-R17.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: OPS-LANE-RESPOND-noema-R17",
+  "enqueued_at": 1797672494.7554908
+ }
+]
