@@ -85,7 +85,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U8-noema-R40
 type_version: 13
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'PDF-FRESH-CHECK round R40 v13, unit-08: independently score blind third-raise PDF plans/context/units/unit-08/unit-08-raise10-ravi-r30.pdf sha256 4f73984b859658050d33b2c160e97fd18ceaeabf9744d8ee92b590d113d3e8e9
   (DONE PDF-RAISE10-U8-ravi-R30, cap 79) against transcript and standards. aspect: whole-unit fresh score of raised sha, distinct R39 pre-raise assemble sha. Same input both sides. accept_output false.'
@@ -186,6 +186,7 @@ history:
 - 2026-12-19T10:26:14+00:00 CLAIMED->RUNNING
 - 2026-12-19T10:26:14+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-FRESH-CHECK-U8-noema-R40/fresh_check_4f73984b859658050d33b2c160e97fd18ceaeabf9744d8ee92b590d113d3e8e9.md
 - 2026-12-19T10:28:46+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
+- 2026-12-19T10:40:00+00:00 IN_REVIEW->DONE
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 kill_at: '2026-12-19T10:41:12+00:00'
 run_by_other_side: ravi-Context after 30m claim deadline
@@ -202,6 +203,14 @@ side_reviews:
 - by: Context-agent
   verdict: 'yes'
   at: '2026-12-19T10:28:46+00:00'
+reviewed_at: '2026-12-19T10:40:00+00:00'
+review_wait_minutes: 13.8
+review:
+  by: ravi-Production-agent
+  verdict: 'yes'
+  evidence: 'cross-review Production 0534: run-checks 4/4 green rerun; sampled 5 verdicts vs rendered pages 2/4 (V7 PASS 4-panel grid, V25 FAIL no countable 13, P1 FAIL cluttered collage, P9 PASS three
+    steps, P12 FAIL cursor icons) 5/5 correct; done 0.485 status/report/submit consistent, sha 4f73984b pinned'
+  at: '2026-12-19T10:40:00+00:00'
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards
