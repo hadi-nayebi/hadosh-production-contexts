@@ -1,0 +1,6 @@
+# UNIT-U7 - FAIL (RV-C1, unit, 16:31 EST)
+
+- **MAJOR** U7 ending does not land the handover frame. B079 is the last U7 beat (SCENES.md U7-S5). Frame at B079 end-0.3 s (t=581.87, frame 17456) shows the 13 arrows double-exposed (two arrow sets offset, doubled heads), with NO tags, on pure black. The reference unit-07/handover-to-u08-last-frame-tagged-v9.png ("Held: the last frame of the orbit. Unit 8 opens on exactly this frame.") is one clean set with 13 tags (size, stone, speed, sport, age, boats, wood, house, transport, brick, patrol...) on #0c0f12. The exit carry asset u07w6-b079-p108 matches the reference (mean abs diff 0.6/255) but sits under the beat layer, so it does not show. A held last frame must already match 0.3 s before the end. Evidence: rvc1/sweep-merged2/png/17456.png ; rvc1/u7end-vs-ref.jpg (left film, right reference)
+- **minor** Entry handover B065->B066 is continuous (diff 0.1) and the A/B unit split across JSON U05/U06 resolves fine. Evidence: rvc1/sweep-merged/pair-B065-B066.jpg
+
+Pre-seal review of a DRAFT (capture pending). Frames rendered by RV-C1 from a scratch merge of VB/scene_nodes/U1..U7.json into a hardlink copy of staging (rvc1/tree, root sha256 ee401d974989a430), under capture.lock.

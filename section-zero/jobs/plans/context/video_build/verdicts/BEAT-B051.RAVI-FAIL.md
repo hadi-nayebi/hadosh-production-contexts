@@ -1,0 +1,12 @@
+# BEAT-B051 — FAIL (RV-B2, level beat, reviewed 2026-12-19 16:52 EST)
+- fallback: False · item ready 2026-12-19 15:13 · staging commit None
+- pdf_match: k1/k2/k3 = P121 f1-f3 (P120 end view with tags -> orbit ~35 deg -> three-quarter view with dim lit size/history/speed axes), PDF p12. Picture-only crops, 1280x720, no banner, P9 flat axes/reshuffle (F4/F6) correctly not copied.
+- transcript: narration == locked B051 line (G5 pass).
+- anchors: each 0.81 -> orbit start, sits 1.23 -> k2 landed, arrow. 2.41 -> k3 landed before Size, 3.21; dims but 6.75 -> boats? 8.01. All keys = word onsets (lead 0.25 + t0). Carry-out to B052 OK (B052 k0 = u5-b051-k3 at scale 1.05, brightness 0.78 = B051 end state).
+- gate: G1-G5,G7 PASS (--no-capture); G6 not run (central capture OOM).
+- evidence_looked: No player frames; looked at B050 last still (w1-u5-b050-k6.jpg), B051 k1-k3 stills, PDF p11-p12.
+## Problems
+- **major**: Carry-in jump at the B050->B051 seam: B050 ends on u5-b050-k6 (P120 f4, small untagged fan left of centre) and B051 opens at t=0 on u5-b051-k1 fully opaque with no dissolve/scale bridge; same arrow pose but the fan is ~1.6x bigger and shifted right/down, and 5 cream tags pop in on the cut. P121 says frame 1 IS the P120 end view (one continuous orbit, 'the camera never cuts'), so this is an unplanned distance/position jump on a beat boundary. — evidence: bright-pixel bbox w1-u5-b050-k6.jpg x300-854 y68-447 vs b051-k1.jpg x360-1272 y49-660; b046-050.json B050 b050-k6 time [6.3,6.639] scale none; b051-055.json B051 b051-k1 time [0,1.6] opacity [[0,1]] scale [[0,1.0],...]; PDF p12 P121 '0.0 s: P120 end view'
+- **minor**: W12 swapped the beat void plate from u5-void (11,15,19, the stills' own void) to computer-void (2,6,8). Wherever a still is drawn below scale 1 while visible, its rectangle edge (11,15,18) will show as a faint box on the darker plate: b051-k2/k3 scale 0.97 at fade-in — evidence: b046-050/b051-055.json *-void asset computer-void -> assets/computer/void.png corner RGB (2,6,8) vs stills corner RGB (11,15,18); W12 audit 15:58 'retired u5-u5-void'
+## Note
+Ravi-side review of record (Noema stopped, Hadi 16:42) (no seal). Fix shape (either lane, coordinate W1/W2): open B051 on u5-b050-k6 and scale/move it into the b051-k1 framing while k1 (and its tags) dissolves in, or re-crop b051-k1 to B050's framing. Rest of the beat is good. Re-reviewed 15:46 after W12 asset-reuse edit (void plate swap only; seams/anchors unchanged).
