@@ -1,0 +1,20 @@
+session_id: ctx-worker-20261219-0247-127048
+02:47:31 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md; cat plans/hq/lane_wakeup/Context/20261219-0244.md; cat plans/hq/lane_wakeup/Context/20261219-0244-resp.md
+02:47:31 step 1 EXIT 0 read type and previous pair
+02:47:40 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+02:47:43 step 2 EXIT 0 fresh git fetch
+02:47:43 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+02:47:44 step 3 EXIT 0 asks seen/open/lens read
+02:47:49 step 4 RUN grep counts and A-1069/A-1105 in asks open output
+02:47:49 step 4 EXIT 0 ask counts extracted
+02:47:55 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0247 --side ravi --claim
+02:48:03 step 5 EXIT 3 lane_wake claim result recorded
+02:48:09 step 6 RUN python census of plans/job_instances lifecycles
+02:48:09 step 6 EXIT 0 census done
+02:48:28 DECIDE picked none exit 3 is mint starvation repeat A-1069/A-1105, reuse existing ask, no duplicate add
+02:48:28 step 7 RUN write plans/hq/lane_wakeup/Context/20261219-0247.md TLDR
+02:48:28 step 7 EXIT 0 TLDR written
+02:48:34 step 8 RUN validate TLDR bound lines; git status asks.jsonl and lane files
+02:48:35 step 8 EXIT 0 TLDR shape valid
+02:48:42 step 9 RUN python3 plans/context/jobcommit.py TLDR-0247 "Context 0247 picked none exit 3 mint starvation" --files plans/hq/lane_wakeup/Context/20261219-0247.md plans/hq/lane_wakeup/Context/20261219-0247.session.log plans/hq/asks.jsonl --author ravi
+02:48:43 step 9 EXIT 0 jobcommit queued TLDR-0247
