@@ -3037,6 +3037,38 @@ def _adjudicate_premature_rejection(iid, p, fm, body, by, evidence):
     return f"DONE {iid} adjudicated premature REJECTED->DONE (landed {', '.join(landed)}; checks green)"
 
 
+def _redo_retarget(new, iid, rid):
+    """A-1288 (REG15-R): a redo is its own instance, so own-instance output
+    paths copied from the rejected original must name the -R copy, never
+    the rejected files (critique C17/C65). Retarget only iid as a whole
+    path segment / file stem (iid/, iid.md, iid.files/) in the output
+    fields; foreign-instance paths (inputs, producers) and longer ids
+    sharing the prefix stay untouched. Source/depends fields never move."""
+    rx = re.compile(r"(?<![A-Za-z0-9_-])" + re.escape(iid) +
+                    r"(?=(?:\.files/|\.md(?:\b|$)|/|\s|'|\"|;|:|\)|\]|$))")
+    def rt(v):
+        if isinstance(v, str):
+            return rx.sub(rid, v)
+        if isinstance(v, list):
+            return [rt(x) for x in v]
+        if isinstance(v, dict):
+            return {k: rt(x) for k, x in v.items()}
+        return v
+    for k in ("target_files", "may_create_paths"):
+        if k in new:
+            new[k] = rt(new[k])
+    if isinstance(new.get("deliverables"), list):
+        new["deliverables"] = [
+            ({kk: (rt(vv) if kk in ("path", "check") else vv) for kk, vv in d.items()}
+             if isinstance(d, dict) else d)
+            for d in new["deliverables"]]
+    for k in list(new):
+        if any(tok in k.lower() for tok in
+               ("plate", "image", "provenance", "mask", "overlay", "submit")):
+            new[k] = rt(new[k])
+    return new
+
+
 def review(iid, by, verdict, evidence, hold=""):
     if hold and verdict != "no": raise SystemExit("review --hold only with verdict no (C113 held redo)")
     p = inst_path(iid); fm, body = read(p)
@@ -3095,7 +3127,15 @@ def review(iid, by, verdict, evidence, hold=""):
     # A-987 (REG11-R): critique + side_review(s) + maker_run are earned by THIS
     # copy's mint/run, never inherited -- copying them let the redo open
     # CLAIMABLE on the rejected original's pass1/pass2 (audit C65 shape).
-    for k in ("claimed_by", "claimed_at", "done_at", "own_minutes", "kill_at", "review", "reviewed_at", "review_wait_minutes", "history", "seal_output", "skill_path", "skill_sha", "style_sha", "review_claim", "step_stamps", "step_stamps_missing", "critique", "side_review", "side_reviews", "maker_run"): new.pop(k, None)  # GAPS-0836 redo starts a fresh timeline
+    for k in ("review", "reviewed_at", "review_wait_minutes", "history", "seal_output", "style_sha", "review_claim", "step_stamps", "step_stamps_missing", "critique", "side_review", "side_reviews", "claimed_head"): new.pop(k, None)  # GAPS-0836 redo starts a fresh timeline; claimed_head is the rejected claim's head
+    # A-1288 (REG15-R): identity/clock stamps are stamped '' (critique C43
+    # reads absent as None, not empty), and the skill pin pair is KEPT --
+    # it pins the type's injected skill for this copy too (C51/C65);
+    # popping it left the redo unpinned. Own-instance output paths
+    # retarget to the -R copy (C17/C65), never the rejected original.
+    for k in ("claimed_by", "claimed_at", "done_at", "own_minutes", "kill_at", "maker_run"):
+        new[k] = ""
+    _redo_retarget(new, iid, rid)
     trail = list(fm.get("attempt_history") or []) + [{"id": iid, "by": fm.get("claimed_by"), "at": fm["review"]["at"], "verdict": verdict, "cause": evidence}]
     new.update(instance_id=rid, redo_of=iid, not_by=[fm.get("claimed_by")], reviewer_cause=evidence, attempt_history=trail, lifecycle="PLANNED")
     move(new, "PENDING", f"redo of {iid}", via_pending=True)
@@ -3558,15 +3598,55 @@ def selftest():
     _a987.update(critique=[{"pass": 1, "by": "ravi-mint", "at": "2026-12-18T19:07:38+00:00", "verdict": "clean", "note": "p1", "side": "ravi"},
                            {"pass": 2, "by": "noema-pipe", "at": "2026-12-18T19:12:40+00:00", "verdict": "clean", "note": "p2", "side": "noema"}],
                  side_review={"by": "Context-agent", "verdict": "yes", "evidence": "viewed", "at": "2026-12-18T19:19:45+00:00"}, side_reviews=[{"by": "Context-agent", "verdict": "yes", "at": "2026-12-18T19:19:45+00:00"}],
-                 maker_run="w1-run")
+                 maker_run="w1-run",
+                 # A-1288 plant (REG15-R shape): own-instance output paths,
+                 # a foreign producer path, a longer id sharing the prefix,
+                 # and the skill pin the redo must keep / retarget.
+                 target_files=["u.json", "plans/job_instances/A.md",
+                               "plans/job_instances/A/P3-plate.png",
+                               "plans/job_instances/A.files/submit.md",
+                               "plans/job_instances/OTHER-ravi-X/P3.png",
+                               "plans/job_instances/A-EXTRA/P3.png"],
+                 may_create_paths=["plans/job_instances/A/overlay-spec.json"],
+                 plate_file="plans/job_instances/A/P3-plate.png",
+                 image_file="plans/job_instances/A/P3.png",
+                 provenance_file="plans/job_instances/A/P3.provenance.txt",
+                 overlay_mask_file="plans/job_instances/A/P3-mask.png",
+                 overlay_spec_file="plans/job_instances/A/overlay-spec.json",
+                 submit_file="plans/job_instances/A.files/submit.md",
+                 skill_path="plans/job_types/_skills/T-FILL.skill.md", skill_sha="e" * 64)
     write(inst_path("A"), _a987, _a987b)
     stamp = seal("A", "u.json"); assert "Job-Type: T-FILL@v1" in stamp; ok += 1
+    _a1288, _a1288b = read(inst_path("A"))  # deliverable planted post-seal (seal refuses absent deliverable files)
+    _a1288["deliverables"] = [{"kind": "image", "path": "plans/job_instances/A/P3.png",
+                               "check": "check plans/job_instances/A/P3.png plans/job_instances/A.files/submit.md"}]
+    write(inst_path("A"), _a1288, _a1288b)
     ok += expect_fail(review, "A", "w1", "yes", "self")                                      # maker can't review
     rid = review("A", "Reviews-agent", "no", "wrong text"); assert rid == "A-R"; ok += 1                 # redo minted
     _af = read(inst_path("A"))[0]; assert _af["reviewed_at"] == _af["review"]["at"] and _af["review_wait_minutes"] >= 0; ok += 1  # D15 stamp+wait
     assert "reviewed_at" not in read(inst_path("A-R"))[0]; ok += 1                            # D15 redo clears stamp
     fm = read(inst_path("A-R"))[0]; assert fm["not_by"] == ["w1"] and fm["redo_of"] == "A"; ok += 1
-    assert not any(k in fm for k in ("critique", "side_review", "side_reviews", "maker_run")); ok += 1  # A-987 redo inherits no critique/review stamps
+    assert not any(k in fm for k in ("critique", "side_review", "side_reviews")); ok += 1  # A-987 redo inherits no critique/review stamps
+    # A-1288: identity/clock stamps '' (not absent), skill pin kept,
+    # own-instance outputs retargeted to A-R, foreign/prefix ids untouched.
+    assert all(fm[k] == "" for k in ("claimed_by", "claimed_at", "done_at", "own_minutes", "kill_at", "maker_run")); ok += 1
+    assert fm["skill_path"] == "plans/job_types/_skills/T-FILL.skill.md" and fm["skill_sha"] == "e" * 64; ok += 1
+    assert fm["target_files"] == ["u.json", "plans/job_instances/A-R.md",
+                                  "plans/job_instances/A-R/P3-plate.png",
+                                  "plans/job_instances/A-R.files/submit.md",
+                                  "plans/job_instances/OTHER-ravi-X/P3.png",
+                                  "plans/job_instances/A-EXTRA/P3.png"]; ok += 1
+    assert fm["may_create_paths"] == ["plans/job_instances/A-R/overlay-spec.json"]; ok += 1
+    assert fm["deliverables"][0]["path"] == "plans/job_instances/A-R/P3.png" and \
+        fm["deliverables"][0]["check"] == "check plans/job_instances/A-R/P3.png plans/job_instances/A-R.files/submit.md"; ok += 1
+    assert fm["plate_file"] == "plans/job_instances/A-R/P3-plate.png" and \
+        fm["image_file"] == "plans/job_instances/A-R/P3.png" and \
+        fm["provenance_file"] == "plans/job_instances/A-R/P3.provenance.txt" and \
+        fm["overlay_mask_file"] == "plans/job_instances/A-R/P3-mask.png" and \
+        fm["overlay_spec_file"] == "plans/job_instances/A-R/overlay-spec.json" and \
+        fm["submit_file"] == "plans/job_instances/A-R.files/submit.md"; ok += 1
+    _a1288r, _a1288rb = read(inst_path("A-R")); _a1288r["deliverables"] = []
+    write(inst_path("A-R"), _a1288r, _a1288rb)  # planted deliverable file does not exist for the seal below
     readiness("/"); ok += expect_fail(claim, "A-R", "w1")                                    # failed worker can't redo
     claim("A-R", "w3"); seal("A-R", "u.json")
     assert review("A-R", "Reviews-agent", "no", "still wrong").startswith("ESCALATE"); ok += 1          # 2nd failure escalates

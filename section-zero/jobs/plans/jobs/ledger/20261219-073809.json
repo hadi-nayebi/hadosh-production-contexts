@@ -1,0 +1,39 @@
+[
+ {
+  "job_id": "TLDR-0735",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-0735-resp.md",
+   "hq/lane_wakeup/Context/20261219-0735-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 0735",
+  "enqueued_at": 1797683820.8434184
+ },
+ {
+  "job_id": "TLDR-0724x",
+  "author": "ravi",
+  "files": [
+   "core/jobs/jobs.py",
+   "core/jobs/mint_critique.py",
+   "hq/_workclaims/jobs-engine.lock",
+   "job_types/_claims/locks/PDF-PANEL-IMAGE.fix.v13.lock"
+  ],
+  "deletes": [],
+  "lines_added": 108,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "A-1288 redo engine fix: review() retargets own-instance output paths to -R, keeps skill pin, stamps identity/clock fields empty; mint_critique C3 redo exemption when original pair exists; planted selftests both",
+  "enqueued_at": 1797683829.220007
+ }
+]

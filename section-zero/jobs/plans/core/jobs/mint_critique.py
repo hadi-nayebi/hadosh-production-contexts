@@ -642,8 +642,16 @@ def audit(iid, fm, cache, tv):
         pfm = _fm_of(pid, cache)
         if pfm is None:
             # lane rounds run per side chat, so a missing pair is not a C3 fault;
-            # every other type needs both copies on one input
-            if t not in ("OPS-LANE-WAKEUP", "OPS-LANE-RESPOND"):
+            # every other type needs both copies on one input.
+            # A-1288 (REG15-R): a redo (-R) is a single-side retry of an
+            # already-paired round, not a new round -- when the original's
+            # pair exists, no -R pair is owed (minting one would rerun the
+            # side that already passed). An unpaired original still flags.
+            _orig3 = str(fm.get("redo_of") or "").strip() or (iid[:-2] if iid.endswith("-R") else "")
+            _redo_paired = bool(_orig3) and iid == _orig3 + "-R" and pair_id(_orig3) \
+                and _fm_of(_orig3, cache) is not None \
+                and _fm_of(pair_id(_orig3), cache) is not None
+            if t not in ("OPS-LANE-WAKEUP", "OPS-LANE-RESPOND") and not _redo_paired:
                 f.append(("C3", f"no paired copy {pid}", "mint other side on same input (or claim-deadline covers)"))
         else:
             # pass-2 refinement: a side-own upstream chain (CAL/REG chains each side runs itself) differs
@@ -2697,6 +2705,19 @@ def selftest():
     _pins = dict(_pin, source=[{"path": "plans/context/units/unit-04/transcript.md", "sha": "a" * 40}])
     chk("C3 pair same pin + input_sha clean", not any(c == "C3" for c, *_ in audit(
         "S-ravi-CAL", _pin, {"S-ravi-CAL": _pin, "S-noema-CAL": _pins}, {"PDF-SEG-IMAGE": 12})))
+    # A-1288 C3 redo exemption (REG15-R shape): a -R whose original's pair
+    # exists needs no -R pair; an unpaired original's redo still flags, and
+    # a non-redo missing pair still flags.
+    _redo3 = dict(_c3, redo_of="S-noema-CAL")
+    _rcache = {"S-noema-CAL": _c3n, "S-ravi-CAL": _c3, "S-ravi-CAL-R": None}
+    chk("C3 redo of paired original needs no -R pair (A-1288)",
+        not any(c == "C3" for c, *_ in audit("S-noema-CAL-R", _redo3, _rcache, {"PDF-SEG-IMAGE": 12})))
+    chk("C3 redo of unpaired original still flagged (A-1288)",
+        any(c == "C3" for c, *_ in audit("S-noema-CAL-R", _redo3,
+            {"S-noema-CAL": _c3n, "S-ravi-CAL": None, "S-ravi-CAL-R": None}, {"PDF-SEG-IMAGE": 12})))
+    chk("C3 non-redo missing pair still flagged (A-1288)",
+        any(c == "C3" for c, *_ in audit("S-noema-CAL", _c3n,
+            {"S-ravi-CAL": None}, {"PDF-SEG-IMAGE": 12})))
     _t1 = dict(_c3, target_files=["plans/context/units/unit-06/RAISE10_x.md"], may_create_paths=["plans/context/units/unit-06/RAISE10_x.build.log"])
     _t2 = dict(_c3n, target_files=["plans/context/units/unit-06/RAISE10_x.md"], may_create_paths=["plans/context/units/unit-06/RAISE10_x.build.log"])
     chk("C13 shared pair targets flagged", any(c == "C13" for c, *_ in audit("S-ravi-CAL", _t1, {"S-ravi-CAL": _t1, "S-noema-CAL": _t2}, {"PDF-SEG-IMAGE": 12})))
