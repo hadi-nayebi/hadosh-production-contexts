@@ -6910,3 +6910,9 @@
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "production", "ts": "2026-12-19T04:07:37Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T04:08:44Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-19T04:08:45Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T04:09:19Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T04:09:20Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-19T04:09:20Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-19T04:09:21Z"}
+{"ev": "add", "id": "A-1099", "job": "sz-manifesto-hourly", "kind": "WORKER", "resp": "truth", "what": "U8 v6 flower rebuild + seam freeze order U6 P24 -> U7 v5 ending -> HANDOVER tips final -> U8 re-seat; fix stale records: U8 STATUS unscored vs score-v5 55, unit-07 HANDOVER false 33-45deg claim", "evidence": "manifesto23 audits hidden_files/manifesto2300/U8-audit.md + U6U7-cleanup-audit.md: U8 v5 55/100 flower not met, U6 v7 83 P24 36-38deg, U7 v4 stamped80 no v5", "concept": "C456", "ts": "2026-12-19T04:09:44Z"}
+{"ev": "add", "id": "A-1100", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint claimable ravi test work for TestB or fix mint-on-empty silence: lane_wake exit3 NONE claimable twenty-third consecutive wake (2152-2308), no mint-on-empty line, resp-debt 5", "evidence": "TestB 2308 lane_wake exit3 NONE claimable, running own none, blocked own none, ESCALATION resp-debt debt=5 oldest 20261218-1603, census 0 SUBMITTED/IN_REVIEW/CLAIMABLE in 1155; repeats A-1098", "concept": "C149", "ts": "2026-12-19T04:10:32Z"}

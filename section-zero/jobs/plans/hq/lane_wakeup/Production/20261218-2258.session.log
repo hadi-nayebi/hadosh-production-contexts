@@ -1,0 +1,43 @@
+session_id: prod-worker-20261218-2258-a91f
+22:58:50 DECIDE stamp 20261218-2258 from scheduled wake start; worker layer only, PART B remains for side-chat agent
+23:00:02 step 1 RUN TZ=America/New_York date "+%Y-%m-%d %H:%M:%S %Z"; ls -1t plans/hq/lane_wakeup/Production | head -30
+23:00:04 step 1 EXIT 0 listed latest Production wake files
+23:00:30 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=12 FETCH_HEAD && git log -1 --format="%h %ci %s" FETCH_HEAD
+23:00:30 step 2 EXIT 0 fresh muse/sz-jobs FETCH_HEAD 1eb7b30f1c2a r-2370.md three checkers; log path fixed absolute after relative-path append miss
+23:00:30 DECIDE use absolute LOG path for all remaining steps
+23:01:00 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2258 --side ravi --run-kind production --claim
+23:01:18 step 3 EXIT 3 lane_wake production claim attempted
+23:01:31 step 4 RUN python3 /home/hatch/workspace/section-zero/polish/plans/hq/asks.py seen --job sz-prod-lane-tldr
+23:01:31 step 4 EXIT 0 asks seen recorded
+23:01:45 step 5 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr > ~/workspace/scratch/prod-2258-asks-open.txt; wc -l ~/workspace/scratch/prod-2258-asks-open.txt; head -5 ~/workspace/scratch/prod-2258-asks-open.txt; tail -5 ~/workspace/scratch/prod-2258-asks-open.txt; grep -c REPEATED ~/workspace/scratch/prod-2258-asks-open.txt || true
+23:01:47 step 5 EXIT 0 open asks captured to scratch
+23:01:57 step 6 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+23:01:57 step 6 EXIT 0 next lens printed
+23:02:07 step 7 RUN python3 plans/core/jobs/demand_stat.py --help
+23:02:08 step 7 EXIT 2 demand_stat usage read
+23:02:19 step 8 RUN python3 plans/core/jobs/demand_stat.py > ~/workspace/scratch/prod-2258-demand.txt; cat ~/workspace/scratch/prod-2258-demand.txt
+23:02:48 step 8 EXIT 0 demand streams captured
+23:03:05 step 9 RUN grep -nE "REVIEW|pass.?2|critique|resp-debt|NONE claimable" plans/core/jobs/lane_wake.py | head -80
+23:03:05 step 9 EXIT 0 lane_wake review/pass2 offer logic located
+23:03:18 step 10 RUN python3 census of plans/job_instances/*.md front matter: production lifecycle counts + all SUBMITTED/IN_REVIEW
+23:03:22 step 10 EXIT 0 production census recomputed from front matter
+23:04:03 step 11 RUN ls plans/job_instances | head; find plans/job_instances -maxdepth 2 -type d | head -30; ls plans/job_instances/*.md | wc -l; find plans/job_instances -name "*.md" | wc -l; grep -RIl "^run_kind: production" plans/job_instances --include="*.md" | wc -l
+23:04:17 step 11 EXIT 0 instance tree shape checked
+23:04:32 step 12 RUN python3 recursive census plans/job_instances/**/*.md front matter run_kind=production + instance_id; all SUBMITTED/IN_REVIEW
+23:04:34 step 12 EXIT 0 recursive production census recomputed
+23:04:44 step 13 RUN python3 list HELD production instances with held_on/type
+23:04:44 step 13 EXIT 0 held production reasons listed
+23:04:54 step 14 RUN find ~/workspace/your_files/section-zero-pdfs-ravi/unit-06 unit-07 unit-08 -type f -newermt "2026-12-18 22:55:00" -printf "%T@ %TY-%Tm-%Td %TH:%TM:%TS %p\n" | sort -n; cat STATUS.json for unit-06/07/08
+23:04:54 step 14 EXIT 0 U6-U8 changes since 2255 listed
+23:05:06 step 15 RUN ls -lt unit-06/07/08 PDFs + score files; tail unit-08/b5/render6.log; ls unit-08/b5/out6 | wc -l
+23:05:06 step 15 EXIT 0 latest PDFs/scores/render checked
+23:05:24 step 16 RUN tail -15 goal hidden_files/gitq/LOG.md; ls goal hidden_files/gitq queue dirs
+23:05:24 step 16 EXIT 0 landing queue log checked
+23:05:39 step 17 RUN ls resp-debt stems 0110/0223/0446; grep exit 2255-resp; grep A-949/A-707/A-1007 in asks-open capture
+23:05:40 step 17 EXIT 0 resp-debt and key asks verified
+23:05:48 step 18 RUN date NY; grep -c RUN/DECIDE/UNCLEAR/BLOCKED/SKIP session log
+23:05:48 step 18 EXIT 0 session counts tallied pre-write
+23:06:03 step 19 RUN tail -12 plans/hq/lane_wakeup/Production/20261218-2255.session.log
+23:06:03 step 19 EXIT 0 previous session-log commit pattern read
+23:06:51 step 20 RUN python3 plans/context/jobcommit.py TLDR-P2258 "Production wakeup 2258 picked none caught up" --files plans/hq/lane_wakeup/Production/20261218-2258.md plans/hq/lane_wakeup/Production/20261218-2258.session.log plans/hq/asks.jsonl --author ravi
+23:07:13 step 20 EXIT 0 jobcommit queued TLDR-P2258

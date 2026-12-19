@@ -1,0 +1,23 @@
+session_id: b5fc4f05-4cd9-4340-950d-c79bbde06194
+23:04:59 step 1 RUN ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/core/jobs/lane_wake.py plans/hq/asks.py; date
+23:04:59 step 1 EXIT 0 type v15 files present, stamp 20261218-2304
+23:05:00 step 2 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+23:05:00 step 2 EXIT 0 read OPS-LANE-WAKEUP v15
+23:05:00 step 3 RUN git fetch -q --depth 1500 origin muse/sz-jobs (in repo)
+23:05:03 step 3 EXIT 0 FETCH_HEAD 001b590aea batch 23:03:01
+23:05:10 step 4 RUN ls -t plans/hq/lane_wakeup/Context/*.md | head -15
+23:05:10 step 4 EXIT 0 previous 2301, 2257, resp 2254 latest
+23:05:20 step 5 RUN cat 20261218-2301.md and 20261218-2257.md
+23:05:20 step 5 EXIT 0 both picked none exit3, resp-debt 6, A-1069/A-852
+23:05:37 DECIDE stamp 2305 for this wake, worker_session uuid above; run asks + lane_wake claim fresh, do not assume repeat
+23:06:01 step 6 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; open; lens --next
+23:06:04 step 6 EXIT 0 asks seen/open/lens captured to scratch
+23:06:12 step 7 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2305 --side ravi --claim
+23:06:33 step 7 EXIT 0 lane_wake output in scratch ctx2305-lanewake.txt
+23:06:51 DECIDE lane_wake exit 3 NONE claimable, resp-debt 7 oldest 20261216-0944, killed/running/blocked none; picked none minimal
+23:06:51 step 8 RUN grep lifecycle census plans/job_instances/*.md
+23:06:51 step 8 EXIT 0 census above
+23:07:10 step 9 RUN write plans/hq/lane_wakeup/Context/20261218-2305.md TLDR
+23:07:10 step 9 EXIT 0 TLDR written, bound lines checked once each, stamps none/none
+23:07:45 step 10 RUN python3 plans/context/jobcommit.py TLDR-2305 "Context wakeup 2305 picked none exit3" --files plans/hq/lane_wakeup/Context/20261218-2305.md plans/hq/lane_wakeup/Context/20261218-2305.session.log --author ravi
+23:07:55 step 10 EXIT 0 jobcommit queued TLDR-2305 (see stdout)
