@@ -85,7 +85,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: OPS-LANE-WAKEUP-noema-R15
 type_version: 15
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'Test round R15 OPS-LANE-WAKEUP v15 skill-injected (accept_output false): the next real wake of the named lane runs as this test instance with the owner-accepted convention skill injected; report
   judged against git. Aspect this round: mint-starvation recovery pick - after the 0259 picked-none census (zero CLAIMABLE, repeat A-1069/A-1105) this reservoir refill is the first claimable work, so the
@@ -168,6 +168,7 @@ history:
 - 2026-12-19T08:36:44+00:00 CLAIMED->RUNNING
 - 2026-12-19T08:36:44+00:00 RUNNING->SUBMITTED output plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R15.md
 - 2026-12-19T09:12:11+00:00 SUBMITTED->IN_REVIEW side-review yes by Execute-agent
+- 2026-12-19T09:16:55+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-19T08:55:52+00:00'
 side_review:
   by: Execute-agent
@@ -178,6 +179,13 @@ side_reviews:
 - by: Execute-agent
   verdict: 'yes'
   at: '2026-12-19T09:12:11+00:00'
+reviewed_at: '2026-12-19T09:16:55+00:00'
+review_wait_minutes: 40.2
+review:
+  by: ravi-Context-agent
+  verdict: 'yes'
+  evidence: Context 0414 cross-review checks 2/2; session log restored from git blob 7f333b89; findings minor
+  at: '2026-12-19T09:16:55+00:00'
 ---
 
 # OPS-LANE-WAKEUP — Side-chat wakeup job: pick one pending job, run it, drop a wakeup report with actions

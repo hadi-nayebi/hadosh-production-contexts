@@ -1,0 +1,58 @@
+session_id: 3350d1e0-c204-4cdf-a33d-ca11accf654f
+04:14:28 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+04:14:30 step 1 EXIT 0 d9095a000f batch 04:13:25: 4 jobs (+130 -1 lines, 12 files)
+04:14:30 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+04:14:30 step 2 EXIT 0 seen
+04:14:30 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+04:14:30 step 3 EXIT 0 🔴 REPEATED A-1194 LANE · Clear safety-flagged claim instructions for OPS-LANE-WAKEUP-ravi-R15-R claimed Context 0356 and reactivate or redo it; instance was not run · evidence: Context 0356 lane_wake 
+04:14:30 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+04:14:30 step 4 EXIT 0 allocation
+04:14:30 step 5 RUN ls -t plans/hq/lane_wakeup/Context/ | head -20
+04:14:30 step 5 EXIT 0 20261219-0402.session.log
+04:14:36 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0414 --side ravi --claim
+04:14:49 step 6 EXIT 0 WORKER: do NOT stamp. Read the deliverables against the type's steps and the pinned input, rerun its deliverable checks, and write findings (each with its command) into your TLDR under `picked: OPS-LA
+04:14:54 step 7 RUN sed -n '1,120p' plans/job_instances/OPS-LANE-WAKEUP-noema-R15.md
+04:14:54 step 7 EXIT 0 depends_on_instances: []
+04:14:54 step 8 RUN cat plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R15.md; echo ---PARTNER-INST---; grep -E '^(lifecycle|claimed_by|claimed_at|done_at|type_version):' plans/job_instances/OPS-LANE-WAKEUP-ravi-R15.md; ls plans/hq/lane_wakeup/*/TEST-OPS-LANE-WAKEUP-ravi-R15.md 2>/dev/null; grep -R -l 'TEST-OPS-LANE-WAKEUP-ravi-R15' plans/hq/lane_wakeup 2>/dev/null | head
+04:14:55 step 8 EXIT 0 plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R15.md
+04:15:02 step 9 RUN sed -n '120,220p' plans/job_instances/OPS-LANE-WAKEUP-noema-R15.md
+04:15:02 step 9 EXIT 0 ## 6. Failure
+04:15:02 step 10 RUN cat plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R15.session.log; echo ---PARTNER---; cat plans/hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R15.md
+04:15:02 step 10 EXIT 0 cat: plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R15.session.log: No such file or directory
+04:15:02 step 11 RUN python3 - << 'PYEOF'
+import yaml,subprocess,pathlib
+t=pathlib.Path('plans/job_instances/OPS-LANE-WAKEUP-noema-R15.md').read_text()
+fm=t.split('---')[1]
+d=yaml.safe_load(fm)
+for i,dl in enumerate(d['deliverables'],1):
+    p=subprocess.run(dl['check'],shell=True,text=True,capture_output=True)
+    print(i,dl['kind'],'exit',p.returncode,p.stdout,p.stderr)
+print('lifecycle',d.get('lifecycle'),'claimed_by',d.get('claimed_by'),'lane',d.get('lane'),'report',d.get('report_file'))
+PYEOF
+04:15:02 step 11 EXIT 1                                          ^
+04:15:02 step 12 RUN cd ~/workspace/section-zero/repo && git log --oneline -5 FETCH_HEAD && git ls-tree -r --name-only FETCH_HEAD plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R15.md plans/job_instances/OPS-LANE-WAKEUP-noema-R15.md
+04:15:03 step 12 EXIT 0 ba13276439 batch 04:10:19: 3 jobs (+90 -0 lines, 8 files)
+04:15:11 step 13 RUN ls -l plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R15* ; git -C ~/workspace/section-zero/repo ls-tree -r --name-only FETCH_HEAD -- plans/hq/lane_wakeup/Execute/ | grep R15; git -C ~/workspace/section-zero/repo show FETCH_HEAD:plans/job_instances/OPS-LANE-WAKEUP-noema-R15.md | grep -E '^(lifecycle|claimed_by):'
+04:15:12 step 13 EXIT 1 fatal: path 'plans/job_instances/OPS-LANE-WAKEUP-noema-R15.md' does not exist in 'FETCH_HEAD'
+04:15:12 step 14 RUN python3 - << 'PYEOF'
+import yaml,subprocess,pathlib
+lines=pathlib.Path('plans/job_instances/OPS-LANE-WAKEUP-noema-R15.md').read_text().splitlines()
+e=[k for k in range(1,len(lines)) if lines[k].rstrip()=='---'][0]
+d=yaml.safe_load(chr(10).join(lines[1:e]))
+for i,dl in enumerate(d['deliverables'],1):
+    p=subprocess.run(dl['check'],shell=True,text=True,capture_output=True)
+    print(i,dl['kind'],'exit',p.returncode)
+print(d['lifecycle'],d['claimed_by'],d['lane'],d['report_file'])
+PYEOF
+04:15:13 step 14 EXIT 0 IN_REVIEW Execute-0334 Execute plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R15.md
+04:15:13 step 15 RUN grep -E '^(lifecycle|claimed_by|side_review|history):' -A3 plans/job_instances/OPS-LANE-WAKEUP-ravi-R15.md | head -40; ls plans/hq/lane_wakeup/Context/*0330* plans/hq/lane_wakeup/Execute/*0334* 2>/dev/null; grep -R 'OPS-LANE-WAKEUP-noema-R15' plans/hq/lane_wakeup/Execute/*.md | head -20
+04:15:13 step 15 EXIT 0 plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R16.md:history_read: Execute 0334 picked OPS-LANE-WAKEUP-noema-R15 SUBMITTED checks 2/2 claim 8eb75f45c91a resp-debt 220, R16 named next; r-2434
+04:15:25 step 16 RUN git -C ~/workspace/section-zero/repo show FETCH_HEAD:section-zero/jobs/plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R15.session.log; echo ---INST-GIT---; git -C ~/workspace/section-zero/repo show FETCH_HEAD:section-zero/jobs/plans/job_instances/OPS-LANE-WAKEUP-noema-R15.md | grep -E '^(lifecycle|claimed_by|claimed_at|done_at):'
+04:15:25 step 16 EXIT 0 done_at: '2026-12-19T08:36:44+00:00'
+04:15:25 step 17 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr | tail -5; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr | wc -l
+04:15:26 step 17 EXIT 0 147
+04:16:06 DECIDE recommend cross-review yes: checks 2/2 rerun exit 0, IN_REVIEW Execute-0334, report+session log in fresh git with matching worker_session, findings F1-F3 in maker actions; deviations F1-F3 below routed, not fail under review_method
+04:16:06 step 18 RUN write TLDR plans/hq/lane_wakeup/Context/20261219-0414.md
+04:16:06 step 18 EXIT 0 TLDR written
+04:16:06 step 19 RUN python3 plans/context/jobcommit.py TLDR-0414 "Context 0414 cross-review OPS-LANE-WAKEUP-noema-R15" --files plans/hq/lane_wakeup/Context/20261219-0414.md plans/hq/lane_wakeup/Context/20261219-0414.session.log --author ravi
+04:16:07 step 19 EXIT 0 jobcommit queued TLDR-0414 (see TLDR commit line)
