@@ -1,0 +1,87 @@
+[
+ {
+  "job_id": "TLDR-P2308",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-2308.md",
+   "hq/lane_wakeup/Production/20261218-2308.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 62,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 2308 wakeup picked none caught up U6v8 U7v5 landed unscored",
+  "enqueued_at": 1797653421.6103733
+ },
+ {
+  "job_id": "TLDR-B2308",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-2308.md",
+   "hq/lane_wakeup/TestB/20261218-2308.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 41,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 2308 wakeup picked none lane starved A-1100",
+  "enqueued_at": 1797653433.3200912
+ },
+ {
+  "job_id": "TLDR-2308",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261218-2308.md",
+   "hq/lane_wakeup/Context/20261218-2308.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup 2308 picked none exit3",
+  "enqueued_at": 1797653440.2436597
+ },
+ {
+  "job_id": "TLDR-2257",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261218-2257-resp.md",
+   "hq/lane_wakeup/Context/20261218-2257-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 2257",
+  "enqueued_at": 1797653446.2087157
+ },
+ {
+  "job_id": "SWEEP-2311",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-2258-resp.md",
+   "hq/team_ravi/production-20261218-2308__production__2308.md",
+   "hq/team_ravi/testb-20261218-2308__testb__2308.md"
+  ],
+  "deletes": [],
+  "lines_added": 43,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

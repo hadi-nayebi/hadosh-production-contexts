@@ -1,0 +1,18 @@
+session_id: 1ce0d617-4ed3-4ddd-8804-a6a838fe4484
+23:08:46 step 1 RUN date; ls plans/job_types/ops/OPS-LANE-WAKEUP.md; ls -t plans/hq/lane_wakeup/Context/ | head
+23:08:46 step 1 EXIT 0 stamp 20261218-2308, previous 2305 picked none
+23:08:50 step 2 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md (head) and 20261218-2305.md/.session.log
+23:08:50 step 2 EXIT 0 OPS-LANE-WAKEUP v15 read; 2305 exit3 resp-debt7
+23:09:00 step 3 RUN git fetch -q --depth 1500 origin muse/sz-jobs (in repo)
+23:09:10 step 3 EXIT 0 fetch done, see stdout
+23:09:10 step 4 RUN python3 plans/hq/asks.py seen/open/lens --job sz-ctx-lane-tldr
+23:09:20 step 4 EXIT 0 asks seen/open/lens captured; lens truth
+23:09:20 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2308 --side ravi --claim
+23:09:40 step 5 EXIT 3 NONE claimable, resp-debt 8 oldest 20261216-0944, killed/running/blocked none
+23:09:40 DECIDE picked none minimal, mint fault repeat A-1069, no duplicate ask
+23:09:45 step 6 RUN grep lifecycle census plans/job_instances/*.md
+23:10:05 step 6 EXIT 0 census DONE791 HELD40 zero CLAIMABLE/SUBMITTED/IN_REVIEW
+23:10:10 step 7 RUN write plans/hq/lane_wakeup/Context/20261218-2308.md TLDR
+23:10:10 step 7 EXIT 0 TLDR written, stamps none/none, bound lines once each
+23:10:15 step 8 RUN python3 plans/context/jobcommit.py TLDR-2308 "Context wakeup 2308 picked none exit3" --files plans/hq/lane_wakeup/Context/20261218-2308.md plans/hq/lane_wakeup/Context/20261218-2308.session.log --author ravi
+23:10:40 step 8 EXIT 0 QUEUED TLDR-2308 catalog/done (rowless) 2 files depth 3
