@@ -1,0 +1,15 @@
+session_id: prod-worker-2231-20261218-1402
+22:31:25 step 1 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+22:31:25 step 1 EXIT 0 seen 
+22:31:25 step 2 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+22:31:25 step 2 EXIT 0 🔴 REPEATED A-123 WORKER · apply Hadi 23:28 PDF focus to testing slots: ASSET-ADOPT waits, only PDF-chain types in testing; regenerate PIPELINE so slots show it · evidence: Production 2329 lane_wa
+22:31:25 step 3 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+22:31:26 step 3 EXIT 0 production 
+22:31:26 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2231 --side ravi --run-kind production --claim
+22:31:44 step 4 EXIT 3 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Production debt=3 oldest 20261218-0110: builder pick NOT blocked 
+22:32:04 DECIDE picked none exit3; census production + U6-U8 STATUS + asks count, no MINT ask if caught up
+22:32:30 step 5 RUN census production full-file + STATUS U6-U8
+22:32:31 step 5 EXIT 0 census above
+22:32:55 step 6 RUN write TLDR 20261218-2231.md (critique x2: bound lines once, picked-none stamps none/none, queued TLDR-P2231)
+22:32:55 step 6 EXIT 0 TLDR written
+22:33:08 step 7 RUN python3 plans/context/jobcommit.py TLDR-P2231 "Production wakeup 2231 picked none caught up" --files plans/hq/lane_wakeup/Production/20261218-2231.md plans/hq/lane_wakeup/Production/20261218-2231.session.log --author ravi

@@ -1,0 +1,14 @@
+session_id: ctx-worker-20261218-2230-a1b2c3
+22:31:12 step 1 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+22:31:12 step 1 EXIT 0 seen 
+22:31:12 step 2 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+22:31:13 step 2 EXIT 0 🔴 REPEATED A-53 LANE · Review fallback cannot rerun diff_scope deliverable check: needs seal-time BEFORE_DIR/AFTER_DIR not present at review · evidence: Context 1923 ASSET-ADOPT-U6T-ravi-R5 check
+22:31:13 step 3 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+22:31:14 step 3 EXIT 0 allocation 
+22:31:27 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2230 --side ravi --claim
+22:31:46 step 4 EXIT 3 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Context debt=6 oldest 20261216-0944: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the missing resps NONE claimable. 
+22:32:00 step 5 RUN grep -h ^lifecycle: plans/job_instances/*.md | sort | uniq -c
+22:32:00 step 5 EXIT 0      27 lifecycle: CANCELLED;    791 lifecycle: DONE;     40 lifecycle: HELD;    242 lifecycle: INVALIDATED;     21 lifecycle: KILLED;     34 lifecycle: REJECTED;
+22:32:00 DECIDE picked none mint fault repeat A-1069, no duplicate ask; lens allocation checked against census
+22:32:36 step 6 RUN python3 plans/context/jobcommit.py TLDR-2230 "Context wakeup 2230 picked none" --files plans/hq/lane_wakeup/Context/20261218-2230.md plans/hq/lane_wakeup/Context/20261218-2230.session.log --author ravi
+22:32:38 step 6 EXIT 0 queued TLDR-2230

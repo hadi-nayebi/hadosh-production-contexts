@@ -1,0 +1,23 @@
+session_id: 573438ad-2b57-4b18-878f-48936266a639
+22:31:14 step 1 RUN ls plans/hq/lane_wakeup/TestB/ | tail -20; date
+22:31:14 step 1 EXIT 0 previous 2227 TLDR present, no resp yet in listing tail
+22:31:14 step 2 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md; cat 20261218-2227.md; cat 20261218-2224.md
+22:31:14 step 2 EXIT 0 OPS-LANE-WAKEUP v15 read; prior wakes picked none exit3
+22:31:21 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+22:31:31 step 3 EXIT 0 fetch ok FETCH_HEAD 7dda6b1ab1
+22:31:31 step 4 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+22:31:39 step 4 EXIT 0 seen
+22:31:39 step 5 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+22:31:56 step 5 EXIT 0 140 open asks, oldest A-37 age 667 runs/3082m REPEATED
+22:31:56 step 6 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+22:32:03 step 6 EXIT 0 lens communication
+22:32:03 step 7 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2230 --side ravi --claim
+22:32:29 step 7 EXIT 3 NONE claimable, running own none, blocked own none, ESCALATION resp-debt debt=5 oldest 20261218-1603, no mint-on-empty line
+22:32:29 step 8 RUN census lifecycle counts in plans/job_instances/*.md front matter
+22:32:35 step 8 EXIT 0 census 1155 DONE791 HELD40 REJECTED34 SUBMITTED0 IN_REVIEW0 CLAIMABLE0
+22:32:35 DECIDE picked none is real: picker exit3 and census 0 claimable/submitted/in_review, so no owed review/xrev/pass2; mint ask required
+22:32:45 step 9 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind MINT --resp production --concept C149 --what <mint claimable...> --evidence <TestB 2230...>
+22:33:06 step 9 EXIT 0 ask A-1083 added
+22:33:06 step 10 RUN write plans/hq/lane_wakeup/TestB/20261218-2230.md TLDR
+22:33:12 step 10 EXIT 0 TLDR written
+22:33:12 step 11 RUN python3 plans/context/jobcommit.py TLDR-B2230 TestB-2230-picked-none --files plans/hq/lane_wakeup/TestB/20261218-2230.md plans/hq/lane_wakeup/TestB/20261218-2230.session.log plans/hq/asks.jsonl --author ravi
