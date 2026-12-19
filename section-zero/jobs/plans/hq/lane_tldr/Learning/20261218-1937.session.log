@@ -1,0 +1,9 @@
+session_id: learning-1937-worker-b69eaf55
+RUN sync.py targeted fetch head b69eaf55a6aafb5706367e83d98d99567edfd9f8 quota 4882/5000 compare ahead 9 changed 55 exit 0
+RUN read OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 lanes.noema.yaml v1 Learning=condenser exit 0
+RUN audit.py resp_gap 18 resps_window 4 ravi-only resp_gate 3/3 pipeline_age 216m exit 0
+RUN deliverable check OPS-LANE-TLDR v12 exit 0
+DECIDE picked none: no condenser instance, PIPELINE claimable 0; never mint
+DECIDE bounded audit: resp asymmetry + pipeline staleness = missing named runner class
+DECIDE commit queued TLDR-1937 for main batcher per BATCHER RULE; no direct push (not claim/seal/review/resp)
+SKIP lane_wake.py full-tree claim: targeted sync shows condenser queue empty, claim would pick none

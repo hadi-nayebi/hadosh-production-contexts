@@ -1,0 +1,11 @@
+session_id: Reviews-1918
+RUN sync.py exit 0 head 1e0cc19b70c3a819a281dd7bf55823c1675b4e41 core_remaining 4734 todo 9 fetched diff-first
+RUN read OPS-LANE-TLDR v12 + OPS-LANE-RESPOND v16 + lanes.noema.yaml Reviews=reviewer exit 0
+RUN read previous WAKEUP 20261218-1908 in git, resp missing 1 wake exit 0
+RUN lane_wake.py --lane Reviews --worker Reviews-1918 --side noema --claim exit 5 critique PDF-APPLY-U6-ravi-R6 pass 6, resp-debt 12 oldest 20261216-2248
+RUN mint_critique.py audit --ids PDF-APPLY-U6-ravi-R6 exit 0 HELD p5 C2/C32/C38/C43
+RUN source pin verify exit 0 (3/4 exact, standards pin stale 51d0bd7672ca vs 02ed877b55a3)
+RUN pdf_checks.py scene-lines before storyboard-v4 exit 1 no scene lines (finding)
+DECIDE critique verdict flagged: dead deps CANCELLED/INVALIDATED, re-pin target INVALIDATED not in depends_on, sixth flagged pass same defects
+RUN jobs.py critique PDF-APPLY-U6-ravi-R6 --pass 6 --by Reviews --side noema --verdict flagged exit 0 ENG-critique-00204445 queued locally
+SKIP push/claim/stamp: batcher rule, prepare locally only for main batcher, commit queued TLDR-1918

@@ -1,0 +1,9 @@
+session_id: worker-execute-20261218-1940-07bef79f
+RUN sync.py exit 0 head 07bef79fb043 quota 4860 sync-set 5/5 todo 2 fetched 2
+DECIDE fresh OPS-LANE-TLDR@v12 OPS-LANE-RESPOND@v16 Execute=builder, follow fresh type over body v10/v9
+RUN lane_wake.py --lane Execute --worker Execute-1939 --side noema --claim exit 0
+SKIP PDF-PANEL-IMAGE-U6S1P2-ravi-REG14 awaiting own-side side_review yes
+DECIDE picked REG13 fallback review third wake; worker does not stamp, responder stamp bottleneck
+RUN deliverable checks verbatim 5/5 exit 0 seam 0.161 inset 0.281 glyph-rows 0
+RUN census CLAIMABLE 0 DONE 787 IN_REVIEW 1
+RUN visual re-look P1.png composition kept no forbidden trait

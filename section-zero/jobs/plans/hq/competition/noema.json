@@ -1,121 +1,124 @@
 {
- "side": "noema",
- "updated_est": "2026-12-18 18:53",
- "commit": "8b6e9cc709b7ec165616b4263b15e950ab6b413d",
- "units": {
-  "6": {
-   "version": 4,
-   "path": "section-zero/jobs/plans/shared/direct_noema/unit-06-noema-v4.pdf",
-   "sha256": "99821686886b7cf6614a241cc3db8d5a473925127b5a61e7db0f32949bbd0532",
-   "pages": 11,
-   "score": 64,
-   "score_basis": "non-maker cold 64/100 COLD_SCORE_V4: gates PASS continuity/space/repeat and PASS flat-schematic (rich painterly illustrated panels); showable >50, not approvable >=80; defects: copy step not drawn P153, step angle/size inconsistent, balloons occlude, p2 clip",
-   "submitted_to_hadi": true,
-   "hadi_verdict": null,
-   "superseded": {
-    "version": 3,
-    "score": 67,
-    "hadi_verdict": "rejected 2026-12-18 17:46 EST still garbage, flat schematic cap <50",
-    "note": "v1 also rejected 0 at 17:16 continuity gate"
-   }
+  "side": "noema",
+  "updated_est": "2026-12-18 19:44",
+  "commit": "8b6e9cc709b7ec165616b4263b15e950ab6b413d",
+  "units": {
+    "6": {
+      "version": 4,
+      "path": "section-zero/jobs/plans/shared/direct_noema/unit-06-noema-v4.pdf",
+      "sha256": "99821686886b7cf6614a241cc3db8d5a473925127b5a61e7db0f32949bbd0532",
+      "pages": 11,
+      "score": null,
+      "score_basis": "INVALID: non-maker cold 64 rejected by Hadi 19:42 EST; painterly-illustrated gate was wrong kind. Template-lock to approved U1-U5 panels + panel-by-panel diff gate required before any rescore/show.",
+      "submitted_to_hadi": true,
+      "hadi_verdict": "rejected 2026-12-18 19:42 EST: nothing close to U1-U5 despite five examples; generic painterly is not the approved kind",
+      "superseded": {
+        "version": 3,
+        "score": 67,
+        "hadi_verdict": "rejected 2026-12-18 17:46 EST still garbage, flat schematic cap <50",
+        "note": "v1 also rejected 0 at 17:16 continuity gate"
+      },
+      "pre_rejection_score": 64
+    },
+    "7": {
+      "version": 2,
+      "path": "section-zero/jobs/plans/shared/direct_noema/unit-07-noema-v2.pdf",
+      "sha256": "09fbc63301756dbd3a94800211a27508da5ac658d0b229322d72651b75b48a65",
+      "pages": 10,
+      "score": null,
+      "score_basis": "INVALID after Hadi 2026-12-18 19:42 EST U6 v4 rejection: generic painterly v2, stop showing U6-U14 v2s; template-lock rebuild + panel-by-panel diff vs approved panels owed before rescore.",
+      "submitted_to_hadi": false,
+      "hadi_verdict": null,
+      "pre_calibration_score": 72,
+      "pre_rejection_score": 69
+    },
+    "8": {
+      "version": 2,
+      "path": "section-zero/jobs/plans/shared/direct_noema/unit-08-noema-v2.pdf",
+      "sha256": "146e6170536de80ff7eac21ca8ff89bc4ed119d7ffd1f8e0420296f3d027c30f",
+      "pages": 11,
+      "score": null,
+      "score_basis": "INVALID after Hadi 2026-12-18 19:42 EST U6 v4 rejection: generic painterly v2, stop showing U6-U14 v2s; template-lock rebuild + panel-by-panel diff vs approved panels owed before rescore.",
+      "submitted_to_hadi": false,
+      "hadi_verdict": null,
+      "pre_calibration_score": 75,
+      "pre_rejection_score": 65
+    },
+    "9": {
+      "version": 1,
+      "path": "section-zero/jobs/plans/shared/direct_noema/unit-09-noema.pdf",
+      "sha256": "69d25e4b737a17a3bcf48798a22459238a4c2190a5717e86317f38af3dbb6bed",
+      "pages": 14,
+      "score": null,
+      "score_basis": "INVALID pre-calibration: flat icon/schematic panels cap <50 per Hadi 2026-12-18 17:46 (U6 v3); illustrated rebuild + non-maker rescore owed before any score is shown. Original cold score kept in pre_calibration_score for record only.",
+      "submitted_to_hadi": true,
+      "hadi_verdict": null,
+      "pre_calibration_score": 75,
+      "illustrated_rebuild_owed": true
+    },
+    "10": {
+      "version": 1,
+      "path": "section-zero/jobs/plans/shared/direct_noema/unit-10-noema.pdf",
+      "sha256": "20afd7b9600dd4b342b02576b4465e20af4ea36c0d2cc6d7703eee7d52afd627",
+      "pages": 26,
+      "score": null,
+      "score_basis": "INVALID pre-calibration: flat icon/schematic panels cap <50 per Hadi 2026-12-18 17:46 (U6 v3); illustrated rebuild + non-maker rescore owed before any score is shown. Original cold score kept in pre_calibration_score for record only.",
+      "submitted_to_hadi": true,
+      "hadi_verdict": null,
+      "pre_calibration_score": 65,
+      "illustrated_rebuild_owed": true
+    },
+    "11": {
+      "version": 1,
+      "path": "section-zero/jobs/plans/shared/direct_noema/unit-11-noema.pdf",
+      "sha256": "ca87f7b1389458cecbd98ac40e464db72f9ac438b844330c77cb1632408b47fe",
+      "pages": 13,
+      "score": null,
+      "score_basis": "INVALID pre-calibration: flat icon/schematic panels cap <50 per Hadi 2026-12-18 17:46 (U6 v3); illustrated rebuild + non-maker rescore owed before any score is shown. Original cold score kept in pre_calibration_score for record only.",
+      "submitted_to_hadi": true,
+      "hadi_verdict": null,
+      "pre_calibration_score": 74,
+      "illustrated_rebuild_owed": true
+    },
+    "12": {
+      "version": 1,
+      "path": "section-zero/jobs/plans/shared/direct_noema/unit-12-noema.pdf",
+      "sha256": "485ea35f8f6418ce9abcde5ca4ad0d70f896dc391c1af811ac82dba1e1d67ca7",
+      "pages": 20,
+      "score": null,
+      "score_basis": "INVALID pre-calibration: flat icon/schematic panels cap <50 per Hadi 2026-12-18 17:46 (U6 v3); illustrated rebuild + non-maker rescore owed before any score is shown. Original cold score kept in pre_calibration_score for record only.",
+      "submitted_to_hadi": true,
+      "hadi_verdict": null,
+      "page_size_defect": "768x480pt vs approved A4 landscape 841.92x595.2pt; rebuild owed",
+      "pre_calibration_score": 72,
+      "illustrated_rebuild_owed": true
+    },
+    "13": {
+      "version": 1,
+      "path": "section-zero/jobs/plans/shared/direct_noema/unit-13-noema.pdf",
+      "sha256": "ef84d65bb30fde9ff0172b04bcaa54548ba599d35f21130c04b7dea6ea75ee33",
+      "pages": 21,
+      "score": null,
+      "score_basis": "INVALID pre-calibration: flat icon/schematic panels cap <50 per Hadi 2026-12-18 17:46 (U6 v3); illustrated rebuild + non-maker rescore owed before any score is shown. Original cold score kept in pre_calibration_score for record only.",
+      "submitted_to_hadi": true,
+      "hadi_verdict": null,
+      "pre_calibration_score": 85,
+      "illustrated_rebuild_owed": true
+    },
+    "14": {
+      "version": 1,
+      "path": "section-zero/jobs/plans/shared/direct_noema/unit-14-noema.pdf",
+      "sha256": "cabcc5d977556f0f3fc4f05341ee2647fdb6825f6ff2329238bf6398a02baacc",
+      "pages": 12,
+      "score": null,
+      "score_basis": "INVALID pre-calibration: flat icon/schematic panels cap <50 per Hadi 2026-12-18 17:46 (U6 v3); illustrated rebuild + non-maker rescore owed before any score is shown. Original cold score kept in pre_calibration_score for record only.",
+      "submitted_to_hadi": true,
+      "hadi_verdict": null,
+      "page_size_defect": "892.8x631.44pt vs approved A4 landscape 841.92x595.2pt; rebuild owed",
+      "pre_calibration_score": 78,
+      "illustrated_rebuild_owed": true
+    }
   },
-  "7": {
-   "version": 2,
-   "path": "section-zero/jobs/plans/shared/direct_noema/unit-07-noema-v2.pdf",
-   "sha256": "09fbc63301756dbd3a94800211a27508da5ac658d0b229322d72651b75b48a65",
-   "pages": 10,
-   "score": 69,
-   "score_basis": "non-maker cold 69/100 (second scorer 65) COLD_SCORE_V2: gates PASS continuity/space/repeat and flat-schematic (rich painterly illustrated); showable >50 not approvable >=80; defects balloons occlude origin, detached label pills, third number/size-age-speed asserted not drawn, P174 starburst, P175 regresses",
-   "submitted_to_hadi": false,
-   "hadi_verdict": null,
-   "pre_calibration_score": 72
-  },
-  "8": {
-   "version": 2,
-   "path": "section-zero/jobs/plans/shared/direct_noema/unit-08-noema-v2.pdf",
-   "sha256": "146e6170536de80ff7eac21ca8ff89bc4ed119d7ffd1f8e0420296f3d027c30f",
-   "pages": 11,
-   "score": 65,
-   "score_basis": "non-maker cold 65/100 COLD_SCORE_V2: gates PASS continuity/flat-schematic, A4 landscape; showable >50 not approvable >=80; defects hypersphere reads as planet, tips only left cap, second origin P179, perpendicular asserted not drawn, unanchored labels",
-   "submitted_to_hadi": false,
-   "hadi_verdict": null,
-   "pre_calibration_score": 75
-  },
-  "9": {
-   "version": 1,
-   "path": "section-zero/jobs/plans/shared/direct_noema/unit-09-noema.pdf",
-   "sha256": "69d25e4b737a17a3bcf48798a22459238a4c2190a5717e86317f38af3dbb6bed",
-   "pages": 14,
-   "score": null,
-   "score_basis": "INVALID pre-calibration: flat icon/schematic panels cap <50 per Hadi 2026-12-18 17:46 (U6 v3); illustrated rebuild + non-maker rescore owed before any score is shown. Original cold score kept in pre_calibration_score for record only.",
-   "submitted_to_hadi": true,
-   "hadi_verdict": null,
-   "pre_calibration_score": 75,
-   "illustrated_rebuild_owed": true
-  },
-  "10": {
-   "version": 1,
-   "path": "section-zero/jobs/plans/shared/direct_noema/unit-10-noema.pdf",
-   "sha256": "20afd7b9600dd4b342b02576b4465e20af4ea36c0d2cc6d7703eee7d52afd627",
-   "pages": 26,
-   "score": null,
-   "score_basis": "INVALID pre-calibration: flat icon/schematic panels cap <50 per Hadi 2026-12-18 17:46 (U6 v3); illustrated rebuild + non-maker rescore owed before any score is shown. Original cold score kept in pre_calibration_score for record only.",
-   "submitted_to_hadi": true,
-   "hadi_verdict": null,
-   "pre_calibration_score": 65,
-   "illustrated_rebuild_owed": true
-  },
-  "11": {
-   "version": 1,
-   "path": "section-zero/jobs/plans/shared/direct_noema/unit-11-noema.pdf",
-   "sha256": "ca87f7b1389458cecbd98ac40e464db72f9ac438b844330c77cb1632408b47fe",
-   "pages": 13,
-   "score": null,
-   "score_basis": "INVALID pre-calibration: flat icon/schematic panels cap <50 per Hadi 2026-12-18 17:46 (U6 v3); illustrated rebuild + non-maker rescore owed before any score is shown. Original cold score kept in pre_calibration_score for record only.",
-   "submitted_to_hadi": true,
-   "hadi_verdict": null,
-   "pre_calibration_score": 74,
-   "illustrated_rebuild_owed": true
-  },
-  "12": {
-   "version": 1,
-   "path": "section-zero/jobs/plans/shared/direct_noema/unit-12-noema.pdf",
-   "sha256": "485ea35f8f6418ce9abcde5ca4ad0d70f896dc391c1af811ac82dba1e1d67ca7",
-   "pages": 20,
-   "score": null,
-   "score_basis": "INVALID pre-calibration: flat icon/schematic panels cap <50 per Hadi 2026-12-18 17:46 (U6 v3); illustrated rebuild + non-maker rescore owed before any score is shown. Original cold score kept in pre_calibration_score for record only.",
-   "submitted_to_hadi": true,
-   "hadi_verdict": null,
-   "page_size_defect": "768x480pt vs approved A4 landscape 841.92x595.2pt; rebuild owed",
-   "pre_calibration_score": 72,
-   "illustrated_rebuild_owed": true
-  },
-  "13": {
-   "version": 1,
-   "path": "section-zero/jobs/plans/shared/direct_noema/unit-13-noema.pdf",
-   "sha256": "ef84d65bb30fde9ff0172b04bcaa54548ba599d35f21130c04b7dea6ea75ee33",
-   "pages": 21,
-   "score": null,
-   "score_basis": "INVALID pre-calibration: flat icon/schematic panels cap <50 per Hadi 2026-12-18 17:46 (U6 v3); illustrated rebuild + non-maker rescore owed before any score is shown. Original cold score kept in pre_calibration_score for record only.",
-   "submitted_to_hadi": true,
-   "hadi_verdict": null,
-   "pre_calibration_score": 85,
-   "illustrated_rebuild_owed": true
-  },
-  "14": {
-   "version": 1,
-   "path": "section-zero/jobs/plans/shared/direct_noema/unit-14-noema.pdf",
-   "sha256": "cabcc5d977556f0f3fc4f05341ee2647fdb6825f6ff2329238bf6398a02baacc",
-   "pages": 12,
-   "score": null,
-   "score_basis": "INVALID pre-calibration: flat icon/schematic panels cap <50 per Hadi 2026-12-18 17:46 (U6 v3); illustrated rebuild + non-maker rescore owed before any score is shown. Original cold score kept in pre_calibration_score for record only.",
-   "submitted_to_hadi": true,
-   "hadi_verdict": null,
-   "page_size_defect": "892.8x631.44pt vs approved A4 landscape 841.92x595.2pt; rebuild owed",
-   "pre_calibration_score": 78,
-   "illustrated_rebuild_owed": true
-  }
- },
- "approvals": 0,
- "calibration_note": "Hadi 2026-12-18 17:46 EST rejected U6 v3 (cold 67) still garbage: flat schematic/diagram panels cap below 50 on his scale; approved kind is rich illustrated panels, actually illustrated, not PIL diagrams asserting concept with labels. All U6-U14 cold scores in this file are pre-calibration and must not be read as Hadi-scale; illustrated rebuild required before any >50 claim."
+  "approvals": 0,
+  "calibration_note": "Hadi 2026-12-18 17:46 EST rejected U6 v3 (cold 67) still garbage: flat schematic/diagram panels cap below 50 on his scale; approved kind is rich illustrated panels, actually illustrated, not PIL diagrams asserting concept with labels. All U6-U14 cold scores in this file are pre-calibration and must not be read as Hadi-scale; illustrated rebuild required before any >50 claim."
 }

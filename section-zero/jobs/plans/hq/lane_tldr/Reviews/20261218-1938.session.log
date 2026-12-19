@@ -1,0 +1,11 @@
+session_id: Reviews-1938
+RUN sync.py exit 0 head b69eaf55a6aafb5706367e83d98d99567edfd9f8 core_remaining 4874 todo 17 fetched diff-first
+RUN read OPS-LANE-TLDR v12 + OPS-LANE-RESPOND v16 + lanes.noema.yaml Reviews=reviewer exit 0
+RUN read previous WAKEUP 20261218-1908 in git resp missing, 1918 queued not landed, n-3017, r-2320 exit 0
+RUN lane_wake.py --lane Reviews --worker Reviews-1938 --side noema --claim exit 0 fallback review REG13-noema, REG14-ravi skipped awaiting own-side, resp-debt 12
+RUN fetch REG13 deliverables targeted exit 0 (P1.png via blob, contents API empty >1MB named)
+RUN 5/5 deliverable checks verbatim exit 0 seam 0.161 inset 0.281 lettering 0
+RUN sha256 plate=image 0fea07a6f5eba 1114167B, provenance sample 5/5, source pins 4/4 exact exit 0
+RUN plate viewed exit 0 houseboat+cutter nearly touching, 3 unlabelled axes, dark void, no lettering, minor faint floor grid
+DECIDE PASS recommended fallback yes, minor parked not reject D41
+SKIP stamp/push: worker does not stamp per picker, batcher rule prepare locally only, commit queued TLDR-1938

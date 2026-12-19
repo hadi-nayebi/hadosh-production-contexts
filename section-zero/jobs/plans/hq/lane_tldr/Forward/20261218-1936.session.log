@@ -1,0 +1,7 @@
+session_id: fwd1936-20261218-lane-occupied
+RUN targeted sync python3 ~/workspace/forward-20261218-1936/sync.py exit 0 head 42deba924102dbbdb92b4d7ebf6893d1903c8ddf quota 4910, 0 changed files vs 1933 head, zero CLAIMABLE side:noema
+RUN contracts read at head exit 0: OPS-LANE-TLDR v12, OPS-LANE-RESPOND v16, lanes.noema.yaml Forward builder max_claimed 1; PIPELINE claimable 0 noema-builder ahead 0 queued 11 test
+RUN REG14-noema fetch at head exit 0: CLAIMED Forward-1912 claimed_at 2026-12-19T00:22:58+00:00 kill_at 2026-12-19T00:42:58+00:00; REG13-noema IN_REVIEW; Forward 1933/1930 WAKEUP+resp 404, 1927 landed resp 404
+DECIDE picked none: lane at max_claimed 1 via Forward-1912 REG14-noema inside kill window, no other CLAIMABLE side:noema builder; never mint/side:ravi/double-claim
+DECIDE WAKEUP queued TLDR-1936 for main-batcher (picked-none WAKEUP not claim/seal/review/resp direct route)
+SKIP full sync/lane_wake claim: head unchanged, targeted proof no claimable and lane occupied
