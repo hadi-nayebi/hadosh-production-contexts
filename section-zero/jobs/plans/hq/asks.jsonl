@@ -8659,3 +8659,9 @@
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-19T14:54:54Z"}
 {"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-19T14:55:08Z"}
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "allocation", "ts": "2026-12-19T14:55:09Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T14:56:27Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-19T14:56:27Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "truth", "ts": "2026-12-19T14:56:42Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T14:56:50Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-19T14:56:50Z"}
+{"ev": "add", "id": "A-1360", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint claimable ravi-side test work for TestB: lane_wake exit3 NONE claimable 0955, queue scan 0 CLAIMABLE/SUBMITTED/IN_REVIEW, REG35 pair both DONE", "evidence": "TestB 0955 lane_wake exit3 NONE claimable, resp-debt 7 oldest 20261218-1603", "concept": "C149", "ts": "2026-12-19T14:57:23Z"}

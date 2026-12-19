@@ -1,0 +1,18 @@
+session_id: testb-20261219-0955-c3be8ed1
+09:56:16 step 1 RUN read OPS-LANE-WAKEUP v15 + prev 0952 pair + plans AGENTS
+09:56:16 step 1 EXIT 0 type and prev pair read
+09:56:25 step 2 RUN git fetch repo muse/sz-jobs
+09:56:27 step 2 EXIT 0 fresh head fetched
+09:56:27 step 3 RUN asks.py seen/open/lens --job sz-testb-lane-tldr
+09:56:27 step 3 EXIT 0 asks checked
+09:56:35 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0955 --side ravi --claim
+09:56:40 step 4 EXIT 3 lane_wake claim attempt
+09:56:49 step 5 RUN scan job_instances lifecycles for owed reviews/xrev/pass2
+09:56:49 step 5 EXIT 0 queue scan done
+09:57:22 step 6 RUN asks.py add MINT picked-none 0955
+09:57:23 step 6 EXIT 0 mint ask added
+09:57:37 DECIDE picked none exit3 is mint starvation, queue scan proves 0 claimable/submitted/in_review
+09:57:37 step 7 RUN write TLDR 20261219-0955.md
+09:57:37 step 7 EXIT 0 TLDR written
+09:57:45 step 8 RUN jobcommit TLDR-B0955 TLDR+session log+asks.jsonl
+09:57:46 step 8 EXIT 0 jobcommit queued TLDR-B0955

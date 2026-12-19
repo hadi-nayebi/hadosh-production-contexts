@@ -1,0 +1,14 @@
+session_id: ctx-worker-20261219-0953-f7b6f42c
+09:57:08 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15/RESPOND v16 + prev 0950 pair
+09:57:08 step 1 EXIT 0 fresh 2a34db41df then e84b57d5f2, prev 0950 resp present
+09:57:08 step 2 RUN python3 plans/hq/asks.py seen/open/lens --job sz-ctx-lane-tldr
+09:57:08 step 2 EXIT 0 184 open all REPEATED oldest A-53, lens growth
+09:57:08 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0953 --side ravi --claim
+09:57:08 step 3 EXIT 4 SKIPPED PDF-SEG-CONTEXT-U10S4-noema-REG35 awaiting own-side side_review; re-pick after side stamp sync EXIT 3 NONE claimable
+09:57:08 step 4 RUN census job_instances front-matter lifecycle + REG35 pair state
+09:57:08 step 4 EXIT 0 CLAIMABLE 0 SUBMITTED 0 IN_REVIEW 0 PENDING 0; ravi REG35 DONE, noema REG35 DONE (side yes noema-antistall0948 09:54 EST, cross yes ravi-sprint0954 09:56 EST)
+09:57:08 DECIDE picked none legitimate: queue empty and no review/xrev/pass2 owed after REG35 pair closed; existing A-1352 covers mint-ahead, no duplicate ask
+09:57:08 step 5 RUN write TLDR 20261219-0953.md picked-none shape
+09:57:24 step 5 EXIT 0 TLDR written
+09:57:24 step 6 RUN jobcommit TLDR-0953 TLDR+session log
+09:57:24 step 6 EXIT 0 queued TLDR-0953

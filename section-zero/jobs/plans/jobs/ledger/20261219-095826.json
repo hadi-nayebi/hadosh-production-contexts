@@ -1,0 +1,37 @@
+[
+ {
+  "job_id": "TLDR-0953",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261219-0953.md",
+   "hq/lane_wakeup/Context/20261219-0953.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context wakeup 0953 picked none REG35 pair DONE queue empty",
+  "enqueued_at": 1797692244.2748
+ },
+ {
+  "job_id": "TLDR-B0955",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0955.md",
+   "hq/lane_wakeup/TestB/20261219-0955.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 42,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0955 picked none exit3 queue drained",
+  "enqueued_at": 1797692266.8639486
+ }
+]
