@@ -1,0 +1,10 @@
+session_id: ctx-worker-20261219-0124-a1
+01:24:34 step 1 RUN git fetch muse/sz-jobs; read OPS-LANE-WAKEUP v15 OPS-LANE-RESPOND v16 prev 0116 pair
+01:24:41 step 1 EXIT 0 head 51f9046c1b6b prev 0116 paired
+01:24:41 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0124 --side ravi --claim
+01:25:21 step 2 EXIT 3 NONE claimable killed none running none blocked own PDF-LEGIBILITY-U7-ravi-PROD
+01:25:21 step 3 RUN census instance lifecycles; asks seen/open/lens
+01:25:59 step 3 EXIT 0 census DONE791 BLOCKED1 zero CLAIMABLE/SUBMITTED/IN_REVIEW; asks 146 open 145 repeated lens growth
+01:25:59 DECIDE picked-none mint fault repeat A-1069/A-1105, blocked own A-1133 routed, no duplicate ask
+01:25:59 step 4 RUN write TLDR 0124; jobcommit TLDR-0124
+01:26:17 step 4 EXIT 0 queued TLDR-0124 depth 3

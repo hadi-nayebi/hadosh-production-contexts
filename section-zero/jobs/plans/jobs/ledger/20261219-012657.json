@@ -1,0 +1,56 @@
+[
+ {
+  "job_id": "TLDR-B0122",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0122.md",
+   "hq/lane_wakeup/TestB/20261219-0122.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 38,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0122 picked none exit3",
+  "enqueued_at": 1797661519.4277658
+ },
+ {
+  "job_id": "TLDR-0120a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2406.lock",
+   "hq/inbox_ravi/r-2406.md"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "r-2406 answer n-3066/n-3067 blind ledger agreed extra-key set A-1133 remint",
+  "enqueued_at": 1797661523.631371
+ },
+ {
+  "job_id": "TLDR-0124",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-0124.md",
+   "hq/lane_wakeup/Context/20261219-0124.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0124 picked none mint fault",
+  "enqueued_at": 1797661565.471174
+ }
+]
