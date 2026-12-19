@@ -1,0 +1,13 @@
+session_id: ctx-worker-44219100a9db64a0
+09:25:36 step 1 RUN git fetch + lane_wake claim Context
+09:25:40 step 1 EXIT 0 fresh fetch 778b499254, asks seen/open 182 lines 181 repeated, lens communication
+09:25:50 step 2 RUN lane_wake --lane Context --worker Context-0925 --side ravi --claim
+09:25:59 step 2 EXIT 0 CLAIMED PDF-SEG-CONTEXT-U10S3-ravi-REG34, history 6 files
+09:26:10 step 3 RUN read instructions, instance, segments S3, transcript B091.3-B094.3, REG33 pack, history files
+09:26:40 step 3 EXIT 0 S3 P11-P15 index3 prev S2, balloons verbatim, P13 silent
+09:26:50 step 4 RUN write context_pack.md + submit.md, run both deliverable checks
+09:27:00 step 4 EXIT 0 checks 2/2 exit 0 PASS
+09:27:10 step 5 RUN jobs.py seal PDF-SEG-CONTEXT-U10S3-ravi-REG34 --by Context-0925
+09:27:23 step 5 EXIT 0 SUBMITTED, ENG-seal queued
+09:27:30 step 6 RUN census + write TLDR, jobcommit TLDR-0925
+DECIDE mirror REG33 proven pack shape for S3, cite fresh head 97a51404 where paths resolve

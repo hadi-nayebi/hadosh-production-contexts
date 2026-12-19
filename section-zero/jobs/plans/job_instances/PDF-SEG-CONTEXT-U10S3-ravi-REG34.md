@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U10S3-ravi-REG34
 type_version: 12
-lifecycle: CLAIMED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION round REG34 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-10
   S3 (panels P11,P12,P13,P14,P15; beats B091.3 | B091.4 | B091.5 | B094 | B094.3) from DONE PDF-SEGMENT-U10-ravi-PROD; earlier unit-10 SEG-CONTEXT pairs are S1 CONF, S1 REG2 and S2 REG33, never S3 (only
@@ -108,8 +108,8 @@ redo_of: ''
 deadline: ''
 claimed_by: Context-0925
 claimed_at: '2026-12-19T14:25:56+00:00'
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-19T14:27:23+00:00'
+own_minutes: 1.4
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -163,8 +163,21 @@ history:
 - 2026-12-19T14:16:45+00:00 PLANNED->PENDING minted
 - 2026-12-19T14:24:45+00:00 PENDING->CLAIMABLE inputs ready critique pass2 clean by noema-antistall0918
 - 2026-12-19T14:25:56+00:00 CLAIMABLE->CLAIMED by Context-0925
-maker_run: ''
+- 2026-12-19T14:27:23+00:00 CLAIMED->RUNNING
+- 2026-12-19T14:27:23+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U10S3-ravi-REG34/context_pack.md
+- 2026-12-19T14:28:08+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
+maker_run: Context-0925
 kill_at: '2026-12-19T14:45:56+00:00'
+seal_output: plans/job_instances/PDF-SEG-CONTEXT-U10S3-ravi-REG34/context_pack.md
+side_review:
+  by: Context-agent
+  verdict: 'yes'
+  evidence: pack S3 index3 prevS2 standards whole T1-T4 V1-V45 one Purpose P11-P15 balloons verbatim B091.3/B091.4/B094/B094.3 P13 silent, checks rerun exit0, S2 carry-in only S4 excluded
+  at: '2026-12-19T14:28:08+00:00'
+side_reviews:
+- by: Context-agent
+  verdict: 'yes'
+  at: '2026-12-19T14:28:08+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

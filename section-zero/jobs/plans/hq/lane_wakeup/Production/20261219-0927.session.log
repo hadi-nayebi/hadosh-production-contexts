@@ -1,0 +1,11 @@
+session_id: prod-20261219-0927-4850518f
+09:27:21 step 1 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+09:27:21 step 1 EXIT 0 197 open repeated, lens production
+09:27:21 step 2 RUN git fetch muse/sz-jobs; read OPS-LANE-WAKEUP + prior 0923 wake/resp
+09:27:21 step 2 EXIT 0 fetch ok, prior caught-up
+09:27:21 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0927 --side ravi --run-kind production --claim
+09:27:21 step 3 EXIT 4 NONE claimable, SKIPPED PDF-SEG-CONTEXT-U10S3-noema-REG34 side noema, resp-debt 5 oldest 20261218-0110
+09:27:21 step 4 RUN grep SUBMITTED/IN_REVIEW + PIPELINE head
+09:27:21 step 4 EXIT 0 0/0 locally, PIPELINE RED PDF-APPLY empty + graduated-no-production
+DECIDE caught up, no MINT ask, capacity to graduation
+09:27:21 step 5 RUN write TLDR+session log, jobcommit TLDR-P0927
