@@ -8672,3 +8672,4 @@
 {"ev": "lens", "job": "sz-manifesto-hourly", "resp": "production", "ts": "2026-12-19T14:59:15Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T14:59:35Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-19T14:59:35Z"}
+{"ev": "add", "id": "A-1362", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint claimable ravi-side test work for TestB: lane_wake exit3 NONE claimable 0958, queue scan 0 CLAIMABLE/SUBMITTED/IN_REVIEW", "evidence": "TestB 0958 lane_wake exit3 NONE claimable, resp-debt 7 oldest 20261218-1603", "concept": "C149", "ts": "2026-12-19T15:00:09Z"}

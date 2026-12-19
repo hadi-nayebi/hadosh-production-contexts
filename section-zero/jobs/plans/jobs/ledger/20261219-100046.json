@@ -1,0 +1,37 @@
+[
+ {
+  "job_id": "TLDR-0953",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-0953-resp.md",
+   "hq/lane_wakeup/Context/20261219-0953-resp.session.log",
+   "hq/team_ravi/context-20261219-0957__context__0957.md"
+  ],
+  "deletes": [],
+  "lines_added": 47,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context 0953 resp accept pass picked none REG35 pair DONE",
+  "enqueued_at": 1797692354.962924
+ },
+ {
+  "job_id": "SWEEP-1000",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261219-0958__testb__0958.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
