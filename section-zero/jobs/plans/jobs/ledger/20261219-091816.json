@@ -1,0 +1,73 @@
+[
+ {
+  "job_id": "TLDR-P0914",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0914.md",
+   "hq/lane_wakeup/Production/20261219-0914.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 34,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Production wakeup 0914 picked none exit3",
+   "catalog/done: Production wakeup 0914 picked none exit3"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 0914 picked none exit3",
+  "enqueued_at": 1797689783.5922883
+ },
+ {
+  "job_id": "LIAISON-0913",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/team_ravi/liaison-20261219-0916-2__liaison__0916.md",
+   "hq/team_ravi/liaison-20261219-0916__liaison__0916.md"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "liaison 09:13 n-3137/n-3138 brief A-1345",
+  "enqueued_at": 1797689816.076548
+ },
+ {
+  "job_id": "TLDR-0914m",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U10S3-noema-REG34.md",
+   "job_instances/PDF-SEG-CONTEXT-U10S3-ravi-REG34.md",
+   "job_types/_claims/locks/PDF-SEG-CONTEXT.fix.v12.lock"
+  ],
+  "deletes": [],
+  "lines_added": 337,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint REG34 pair",
+  "enqueued_at": 1797689853.2599928
+ },
+ {
+  "job_id": "SWEEP-0918",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261219-0915__testb__0915.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

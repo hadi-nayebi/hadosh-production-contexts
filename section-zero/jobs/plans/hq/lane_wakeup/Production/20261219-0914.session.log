@@ -1,0 +1,17 @@
+session_id: prod-worker-20261219-0914-a1
+09:14:52 step 1 RUN git fetch fresh + read prev wakeup/resp + asks seen/open/lens
+09:14:54 step 1 EXIT 0 fetch+prev+asks done
+09:15:05 step 2 RUN asks open count + lane_wake claim production
+09:15:11 step 2 EXIT 0 lane_wake done see scratch
+09:15:22 step 3 RUN check REG33 lifecycle + pipeline claimable
+09:15:22 step 3 EXIT 0 REG33 checked
+09:15:33 step 4 RUN pipeline head + claimable census
+09:15:33 step 4 EXIT 0 pipeline checked
+09:15:50 step 5 RUN REG33 review fields + SUBMITTED census
+09:15:51 step 5 EXIT 0 review fields checked
+09:15:51 DECIDE picked none exit3; xrev REG33 still IN_REVIEW so owed; production caught up/calibration-held, no new MINT ask
+09:16:23 step 6 RUN write TLDR 20261219-0914.md + jobcommit TLDR-P0914
+09:16:23 step 6 EXIT 0 TLDR written
+09:16:23 step 7 RUN jobcommit TLDR-P0914
+09:16:23 step 7 EXIT 0 jobcommit queued TLDR-P0914
+09:16:41 DECIDE correction: REG33 noema DONE 14:15Z, xrev owed 0; TLDR session RUN 7
