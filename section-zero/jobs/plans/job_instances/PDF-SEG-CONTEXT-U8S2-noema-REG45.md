@@ -71,7 +71,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U8S2-noema-REG45
 type_version: 12
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'REGRESSION round REG45 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-08
   S2 (panels P4,P5,P6; beats B079.4, B079.5, B079.6) from DONE PDF-SEGMENT-U8-ravi-REG13; unit-08 S1 already has a context pair (R5) and REG44 covered unit-07 S5, so unit-08 S2 is the next unpaired segment
@@ -103,8 +103,9 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Forward-1309
+claimed_at: '2026-12-19T18:12:09+00:00'
+kill_at: '2026-12-19T18:32:09+00:00'
 done_at: ''
 own_minutes: ''
 attempts: 0
@@ -150,7 +151,8 @@ held_since: ''
 history:
 - 2026-12-19T17:54:36+00:00 PLANNED->PENDING minted
 - 2026-12-19T18:07:45+00:00 PENDING->CLAIMABLE inputs ready (pass2 clean n-3179, readiness flip landed in instance by noema-wake1258)
-maker_run: ''
+- 2026-12-19T18:12:09+00:00 CLAIMABLE->CLAIMED Forward-1309
+maker_run: fwd1309-20261219-reg45
 held_minutes: 0
 ---
 # PDF-SEG-CONTEXT — Segment context pack
