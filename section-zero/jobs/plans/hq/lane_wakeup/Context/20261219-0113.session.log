@@ -1,0 +1,9 @@
+session_id: ctx-worker-20261219-0113-a1
+01:13:11 step 1 RUN git fetch muse/sz-jobs; read OPS-LANE-WAKEUP v15
+01:13:11 step 1 EXIT 0 head 6d4ff5f8eb, prev 0109 paired
+01:13:30 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0113 --side ravi --claim
+01:13:52 step 2 EXIT 3 NONE claimable; killed none, running own none, blocked own none
+01:14:00 step 3 RUN census lifecycles; asks.py seen/open/lens --job sz-ctx-lane-tldr
+01:14:10 step 3 EXIT 0 DONE791 INVALIDATED242 HELD40 REJECTED34 CANCELLED27 KILLED21 zero CLAIMABLE/SUBMITTED/IN_REVIEW; asks 145 REPEATED oldest A-53; lens truth
+01:14:10 DECIDE picked none is mint fault repeat A-1069/A-1105, no duplicate ask added
+01:14:40 step 4 RUN write TLDR 20261219-0113.md

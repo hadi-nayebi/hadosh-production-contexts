@@ -1,0 +1,42 @@
+[
+ {
+  "job_id": "TLDR-0113",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-0113-resp.md",
+   "hq/lane_wakeup/Context/20261219-0113-resp.session.log",
+   "hq/lane_wakeup/Context/20261219-0113.md",
+   "hq/lane_wakeup/Context/20261219-0113.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 55,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [
+   "report/done: Context wakeup 0113 picked none mint-starved",
+   "report/done: Context resp 0113 accept picked none"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "Context resp 0113 HQ pointer",
+  "enqueued_at": 1797660883.627622
+ },
+ {
+  "job_id": "SWEEP-0117",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0111-resp.md",
+   "hq/team_ravi/production-20261219-0114__production__0114.md"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
