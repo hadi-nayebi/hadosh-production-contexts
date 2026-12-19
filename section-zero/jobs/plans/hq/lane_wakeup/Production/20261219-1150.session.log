@@ -1,0 +1,27 @@
+session_id: prod-worker-20261219-1150-b2c9
+11:50:27 step 1 RUN date + ls OPS-LANE-WAKEUP/lane_wake + mkdir lane_wakeup/Production scratch
+11:50:27 step 1 EXIT 0 stamp 20261219-1150
+11:50:40 step 2 RUN read OPS-LANE-WAKEUP.md; git fetch --depth 1500 origin muse/sz-jobs (repo)
+11:50:44 step 2 EXIT 0 fresh head a2f980cee2
+11:50:48 step 3 RUN ls -lt plans/hq/lane_wakeup/Production | head -20
+11:50:48 step 3 EXIT 0 previous 1148 + resp present
+11:51:00 step 4 RUN cat 20261219-1148.md + 20261219-1148-resp.md
+11:51:00 step 4 EXIT 0 picked none, resp exit: none (invalid exit, A-707 class)
+11:51:06 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1150 --side ravi --run-kind production --claim
+11:51:11 step 5 EXIT 4 NONE claimable, REG39-R skipped side noema != ravi, resp-debt 5 oldest 20261218-0110
+11:51:20 step 6 RUN asks.py seen + open + lens --next (sz-prod-lane-tldr)
+11:51:20 step 6 EXIT 0 203 open, lens growth
+11:51:28 step 7 RUN python census plans/job_instances production + open overall
+11:51:28 step 7 EXIT 0 production DONE267 HELD37 0 open; REG39-R CLAIMABLE test, REG40 pair PENDING test
+11:51:35 step 8 RUN grep front matter REG40 pair + REG39-R
+11:51:35 step 8 EXIT 0 REG40 minted_by ravi pass1 clean pass2 owed noema
+11:51:42 step 9 RUN grep REG40/U6S4 asks-open scratch
+11:51:42 step 9 EXIT 0 no REG40 ask open (grep no match handled)
+11:51:47 step 10 RUN asks.py add NOEMA C312 REG40 pass2
+11:51:47 step 10 EXIT 0 A-1407
+11:51:51 step 11 RUN ls -l plans/hq/asks.jsonl
+11:51:51 step 11 EXIT 0 asks ledger present, changed
+11:51:58 step 12 DECIDE picked none caught up, graduation bottleneck except A-1372; write TLDR + session log
+11:51:58 step 12 RUN write 20261219-1150.md + append session log
+11:51:58 step 12 EXIT 0 written
+11:52:05 step 13 RUN jobcommit.py TLDR-P1150 --files TLDR session-log asks.jsonl --author ravi

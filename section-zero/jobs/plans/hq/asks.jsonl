@@ -8962,3 +8962,5 @@
 {"ev": "add", "id": "A-1407", "job": "sz-prod-lane-tldr", "kind": "NOEMA", "resp": "production", "what": "record critique pass2 (non-minting side) on PDF-SEG-CONTEXT U6S4 REG40 pair so pair can go CLAIMABLE", "evidence": "Production 1150 lane_wake exit4 NONE claimable; REG40 pair PENDING minted_by ravi pass1 clean, pass2 owed noema per critique note, production DONE267 HELD37 0 open", "concept": "C312", "ts": "2026-12-19T16:51:47Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T16:51:49Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-19T16:51:50Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-19T16:52:39Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "growth", "ts": "2026-12-19T16:52:39Z"}

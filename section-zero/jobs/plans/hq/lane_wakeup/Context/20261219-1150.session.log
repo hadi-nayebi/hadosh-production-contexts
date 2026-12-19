@@ -1,0 +1,20 @@
+session_id: ctx-worker-20261219-1150-a
+11:50:52 step 1 RUN git fetch muse/sz-jobs depth1500 + rev-parse FETCH_HEAD
+11:50:55 step 1 EXIT 0 fresh head a2f980cee2
+11:50:55 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+11:50:55 step 2 EXIT 0 asks seen
+11:50:55 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+11:50:56 step 3 EXIT 0 asks open
+11:50:56 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+11:50:56 step 4 EXIT 0 lens
+11:51:02 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1150 --side ravi --claim
+11:51:08 step 5 EXIT 4 lane_wake claim
+11:51:19 step 6 RUN census lifecycle + REG40/REG39 state + owed SUBMITTED/IN_REVIEW scan + pusher check
+11:51:19 step 6 EXIT 0 census+owed scan
+11:51:19 DECIDE picked-none repeats; verify no owed review before TLDR, do not mint duplicate ask A-1405
+11:51:26 step 7 RUN ps pusher + critique REG40 detail + fresh tree REG40
+11:51:26 step 7 EXIT 0 pusher+fresh check
+11:51:35 step 8 RUN check pusher queue dir + supervise script presence
+11:51:35 step 8 EXIT 0 pusher queue check
+11:52:18 step 9 RUN write TLDR 20261219-1150.md and jobcommit TLDR-1150
+11:52:18 step 9 EXIT 0 jobcommit TLDR-1150 queued

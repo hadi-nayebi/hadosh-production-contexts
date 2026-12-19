@@ -1,0 +1,18 @@
+session_id: testb-worker-20261219-1151-a91c
+11:51:47 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+11:51:49 step 1 EXIT 0 
+11:51:49 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+11:51:49 step 2 EXIT 0 seen 
+11:51:49 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+11:51:50 step 3 EXIT 0 🔴 REPEATED A-37 MINT · Mint or unstick ravi-side claimable work for TestB (picked none: 8 noema candidates skipped, only 2 ravi candidates both claim-refused) · evidence: TestB 1907 lane_wake exi
+11:51:50 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+11:51:50 step 4 EXIT 0 allocation 
+11:51:50 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1151 --side ravi --claim
+11:51:55 step 5 EXIT 4 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt TestB debt=10 oldest 20261218-1603: builder pick NOT blocked (OPS-LANE
+11:52:06 step 6 RUN grep lifecycle counts plans/job_instances
+11:52:06 step 6 EXIT 0 queue counts recorded
+11:52:30 DECIDE picked none exit4; reprint A-37, no new ask (never reword repeated ask)
+11:52:30 step 7 RUN shape check TLDR bound lines
+11:52:30 step 7 EXIT 0 shape ok
+11:52:36 step 8 RUN python3 plans/context/jobcommit.py TLDR-B1151 TestB wakeup picked none --files plans/hq/lane_wakeup/TestB/20261219-1151.md plans/hq/lane_wakeup/TestB/20261219-1151.session.log --author ravi
+11:52:37 step 8 EXIT 0 queued TLDR-B1151
