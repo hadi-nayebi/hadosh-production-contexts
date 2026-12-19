@@ -1,0 +1,7 @@
+session_id: fwd1930-20261218-lane-occupied
+RUN targeted sync python3 ~/workspace/forward-20261218-1930/sync.py exit 0 head 5944f1d59e193d69134ac0762f00636b5853982b quota 4986, 3 commits/20 files vs 1927 head, 1 instance change zero CLAIMABLE
+RUN contracts read at head exit 0: OPS-LANE-TLDR v12, OPS-LANE-RESPOND v16, lanes.noema.yaml Forward builder max_claimed 1; PIPELINE claimable 0 noema-builder ahead 0 queued 11 test; REG13-noema IN_REVIEW
+RUN REG14+n-3016 fetch at head exit 0: PDF-PANEL-IMAGE-U6S1P2-noema-REG14 lifecycle CLAIMED claimed_by Forward-1912 claimed_at 2026-12-19T00:22:58+00:00 kill_at 2026-12-19T00:42:58+00:00; n-3016 REG13 side_review yes, REG14 seal due before 19:42 EST
+DECIDE picked none: lane at max_claimed 1 via Forward-1912 REG14 claim inside kill window, no other CLAIMABLE side:noema builder instance; lane never mints, never side:ravi, never double-claims
+DECIDE WAKEUP queued TLDR-1930 for main-batcher per batcher rule (direct gh_batch only claim/seal/review/resp; picked-none WAKEUP is none of those)
+SKIP full sync/lane_wake claim: targeted diff proves no new noema-builder CLAIMABLE instance and lane already at max_claimed; claim-commit rule moot with nothing to claim
