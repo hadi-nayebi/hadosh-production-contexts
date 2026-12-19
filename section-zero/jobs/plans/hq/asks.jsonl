@@ -6989,3 +6989,9 @@
 {"ev": "add", "id": "A-1110", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint claimable ravi test work for TestB or fix mint-on-empty silence: lane_wake exit3 NONE claimable again at 2338 after 2336/2333/2330, no mint-on-empty line, resp-debt 5", "evidence": "TestB 2338 lane_wake exit3 NONE claimable, running own none, blocked own none, ESCALATION resp-debt debt=5 oldest 20261218-1603, census 0 CLAIMABLE/SUBMITTED/IN_REVIEW in 1155, fresh head c533ad665f; repeats A-1109/A-37", "concept": "C149", "ts": "2026-12-19T04:41:21Z"}
 {"ev": "add", "id": "A-1111", "job": "sz-spec-gap-audit", "kind": "WORKER", "resp": "truth", "what": "gate post-stamp cleanup: zero structural diffs vs stamped version, 99 candidate then Hadi 100 lock recorded", "evidence": "Hadi 22:38 U6 stamp80 r-2363, 22:40 U7 stamp80 r-2364; U6 v9 89/U7 v5 82 cleanup, no structural-freeze gate sampled fresh git 3a1eb544a5", "concept": "C465", "ts": "2026-12-19T04:41:57Z"}
 {"ev": "add", "id": "A-1112", "job": "sz-spec-gap-audit", "kind": "WORKER", "resp": "communication", "what": "shown-version hash ledger + delivery gate refusing unchanged reshow unless labelled unchanged", "evidence": "Hadi 22:41 U8 v4 zero change older version r-2368; no shown-hash gate sampled fresh git 3a1eb544a5", "concept": "C466", "ts": "2026-12-19T04:41:58Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T04:43:29Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-19T04:43:31Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T04:43:46Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-19T04:43:47Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T04:44:07Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-19T04:44:08Z"}

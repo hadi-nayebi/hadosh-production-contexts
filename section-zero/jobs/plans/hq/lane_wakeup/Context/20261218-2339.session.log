@@ -1,0 +1,23 @@
+session_id: 16297977-19b9-40b8-8eb3-ed35a844b278
+23:39:16 step 1 RUN ls Context lane + date + cat OPS-LANE-WAKEUP.md v15
+23:39:16 step 1 EXIT 0 previous pair 2335 present, stamp 20261218-2339 scheduled 2338
+23:39:30 step 2 RUN cat 20261218-2335.md + resp + session log
+23:39:30 step 2 EXIT 0 previous picked none exit3 resp-debt 6 census DONE791 HELD40
+23:39:52 step 3 RUN git fetch -q --depth 1500 origin muse/sz-jobs (in repo)
+23:40:00 step 3 EXIT 0 c533ad665fa5480af728246edc7161aa2ce76492 2026-12-18 23:39:13 -0500 n-3056 wake2333 checker round6 strict-json + review unit15 + lanedrain6
+23:40:00 step 4 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+23:40:00 step 4 EXIT 0 seen 
+23:40:00 step 5 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+23:40:02 step 5 EXIT 0 open asks 145 lines
+23:40:02 step 6 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+23:40:03 step 6 EXIT 0 allocation
+23:40:18 step 7 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2339 --side ravi --claim
+23:41:06 step 7 EXIT 3 lane_wake claim done
+23:41:14 step 8 RUN grep lifecycle census plans/job_instances/*.md + owed review counts
+23:41:14 step 8 EXIT 0 {'DONE': 791, 'INVALIDATED': 242, 'REJECTED': 34, 'KILLED': 21, 'HELD': 40, 'CANCELLED': 27}
+owed_or_claimable [] 0
+23:41:24 step 9 RUN allocation lens check census + owed reviews + open asks A-852/A-1069/A-1105
+23:41:24 step 9 EXIT 0 allocation: zero CLAIMABLE/SUBMITTED/IN_REVIEW, no reviews owed, lane starved by minting not allocation inside lane [L:mint]
+23:41:24 DECIDE picked none exit 3 is mint fault not lane fault; repeat asks A-1069/A-1105/A-852, no duplicates
+23:41:52 step 10 RUN python3 plans/context/jobcommit.py TLDR-2339 "Context wakeup 2339 picked none" --files plans/hq/lane_wakeup/Context/20261218-2339.md plans/hq/lane_wakeup/Context/20261218-2339.session.log plans/hq/asks.jsonl --author ravi
+23:41:54 step 10 EXIT 0 jobcommit TLDR-2339 queued

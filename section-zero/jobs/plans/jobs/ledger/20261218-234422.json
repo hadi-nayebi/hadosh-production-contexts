@@ -1,0 +1,79 @@
+[
+ {
+  "job_id": "TLDR-P2338",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-2338.md",
+   "hq/lane_wakeup/Production/20261218-2338.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 44,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 2338 picked none caught up",
+  "enqueued_at": 1797655310.1134198
+ },
+ {
+  "job_id": "TLDR-2339",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-2339-resp.md",
+   "hq/lane_wakeup/Context/20261218-2339-resp.session.log",
+   "hq/lane_wakeup/Context/20261218-2339.md",
+   "hq/lane_wakeup/Context/20261218-2339.session.log",
+   "hq/lane_wakeup/TestB/20261218-2338-resp.md",
+   "hq/lane_wakeup/TestB/20261218-2338-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 88,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context wakeup 2339 picked none",
+   "catalog/done: TestB response 2338 accept"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 2339",
+  "enqueued_at": 1797655314.9014685
+ },
+ {
+  "job_id": "TLDR-B2338",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-2338.md",
+   "hq/lane_wakeup/TestB/20261218-2338.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 45,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "wakeup TestB 2338 picked none",
+  "enqueued_at": 1797655315.6376143
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-2243-1218",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/75660.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-19 00:12 EST",
+  "enqueued_at": 1797655378.6297421
+ }
+]
