@@ -1,0 +1,58 @@
+[
+ {
+  "job_id": "DEV-0725",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-2471.lock",
+   "hq/inbox_ravi/r-2471.md",
+   "plan/DESIGN_LOG.md",
+   "plan/DEVIATION_TOP10.md",
+   "plan/DEVIATION_TOP10_ravi.md",
+   "plan/GLOSSARY.md",
+   "plan/deviation_queue.json",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 62,
+  "lines_removed": 55,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "deviation round33: round32 0/10, 314/466 flat, U8 v21 80 movement, keep-order 10 agreed",
+  "enqueued_at": 1797683265.9144516
+ },
+ {
+  "job_id": "TLDR-P0726",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0726.md",
+   "hq/lane_wakeup/Production/20261219-0726.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 39,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 0726 picked none caught up",
+  "enqueued_at": 1797683266.8050563
+ },
+ {
+  "job_id": "SWEEP-0728",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0723-resp.md",
+   "hq/team_ravi/production-20261219-0726__production__0726.md"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

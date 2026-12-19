@@ -1,0 +1,20 @@
+session_id: prod0726-ff445262
+07:26:17 step 1 RUN cd ~/workspace/section-zero/polish && ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/core/jobs/lane_wake.py plans/hq/asks.py
+07:26:17 step 1 EXIT 0 files present
+07:26:20 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md; git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+07:26:23 step 2 EXIT 0 OPS-LANE-WAKEUP v15 read; fetch ok head 43d3d86f6c
+07:26:25 step 3 RUN read plans/AGENTS.md and plans/job_types/AGENTS.md
+07:26:25 step 3 EXIT 0 house rules read
+07:26:30 step 4 RUN ls -t plans/hq/lane_wakeup/Production | head -20
+07:26:30 step 4 EXIT 0 previous wake 20261219-0723 with resp present
+07:26:35 step 5 RUN read 20261219-0723.md and 20261219-0723-resp.md
+07:26:35 step 5 EXIT 0 previous picked REG16 submitted, resp accept; resp-debt 5 carried
+07:26:45 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0726 --side ravi --run-kind production --claim
+07:26:50 step 6 EXIT 4 NONE claimable; SKIPPED PDF-SEG-CONTEXT-U13S7-noema-REG28 and PDF-SEG-DRAFT-U13S7-noema-REG16 side noema != ravi; ESCALATION resp-debt debt=5 oldest 20261218-0110
+07:26:55 step 7 RUN scan plans/job_instances front matter for SUBMITTED/IN_REVIEW/CLAIMABLE
+07:26:57 step 7 EXIT 0 SUBMITTED 0; IN_REVIEW 2 ravi test (IMAGE-U13S8-REG12, DRAFT-U13S7-REG16 awaiting Noema cross-review); CLAIMABLE 2 noema test
+07:27:00 step 8 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; open --job sz-prod-lane-tldr; lens --job sz-prod-lane-tldr --next
+07:27:05 step 8 EXIT 0 seen ok; open 196 all REPEATED A-123..A-1287; lens truth
+07:27:17 step 9 RUN count production run_kind by side/lifecycle
+07:27:17 step 9 EXIT 0 production claimable/submitted/in_review 0; pool HELD 35; caught up
+DECIDE picked none is honest: no production ready, no review/xrev/pass2 owed by this lane (2 IN_REVIEW are ravi-side awaiting Noema); capacity to graduation per Hadi 19:00, no new MINT ask (A-305/A-949 already open)

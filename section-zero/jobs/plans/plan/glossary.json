@@ -646,10 +646,10 @@
    "source": "decided 2026-12-15 01:08",
    "where": "context/video.json",
    "status": "DESCRIBED-ONLY",
-   "evidence": "2026-12-19 05:36 fresh git 0cc4beb8b0: ls-tree: 0 video.json; A-55 REPEATED; stays DESCRIBED-ONLY",
+   "evidence": "2026-12-19 07:25 round33 fresh git 3797e2d606: STUCK: 0 video.json in fresh tree 56539 paths; A-10 REPEATED 29 runs; stays DESCRIBED-ONLY",
    "aliases": "",
    "id": "C050",
-   "last_checked": "2026-12-19T05:39",
+   "last_checked": "2026-12-19T07:26",
    "last_checked_by": "ravi r-1481"
   },
   {
@@ -1200,10 +1200,10 @@
    "source": "catalog",
    "where": "context/assets/registry.json",
    "status": "PARTIAL",
-   "evidence": "2026-12-19 05:12 round32 fresh git d2c4c132a4: STUCK: registry.json entries [] fresh git; A-1080 owner reassign owed; stays PARTIAL",
+   "evidence": "2026-12-19 07:25 round33 fresh git 3797e2d606: STUCK: registry.json entries [] fresh git; A-1080 owner reassign owed; stays PARTIAL",
    "aliases": "",
    "id": "C092",
-   "last_checked": "2026-12-19T05:10",
+   "last_checked": "2026-12-19T07:26",
    "last_checked_by": "ravi r-1481"
   },
   {
@@ -2287,7 +2287,7 @@
    "source": "Hadi 2026-12-16 12:29/13:24",
    "where": "RESPOND v10 pass exit",
    "status": "PARTIAL",
-   "evidence": "2026-12-19 05:12 round32 fresh git d2c4c132a4: IN PROGRESS: first lesson only; stays PARTIAL; rechecked 2026-12-19 05:36 fresh git 0cc4beb8b0 (PIPELINE 09:50Z claimable1 noema/0 ravi, awaiting-review1, stars58/505 graduated11/101, glossary_link since 09:36Z one BLOCKED already-PARTIAL C313/C075), status holds",
+   "evidence": "2026-12-19 07:25 round33 fresh git 3797e2d606: IN PROGRESS: first lesson only; stays PARTIAL",
    "aliases": "",
    "id": "C165",
    "spec_rules": [
@@ -2296,7 +2296,7 @@
    "spec_prove": {
     "R-35": "runs without lesson == 0"
    },
-   "last_checked": "2026-12-19T05:39",
+   "last_checked": "2026-12-19T07:26",
    "last_checked_by": "ravi r-1262"
   },
   {
@@ -2403,10 +2403,10 @@
    "source": "D31",
    "where": "standards",
    "status": "PARTIAL",
-   "evidence": "2026-12-19 05:12 round32 fresh git d2c4c132a4: IN PROGRESS: V43 floor9/typical11; anchor CAL owed; stays PARTIAL",
+   "evidence": "2026-12-19 07:25 round33 fresh git 3797e2d606: IN PROGRESS: V43 floor9/typical11; anchor CAL owed; stays PARTIAL",
    "aliases": "",
    "id": "C172",
-   "last_checked": "2026-12-19T05:10",
+   "last_checked": "2026-12-19T07:26",
    "last_checked_by": "ravi r-1262"
   },
   {
@@ -2417,10 +2417,10 @@
    "source": "Ravi r-1079",
    "where": "calibration rounds",
    "status": "PARTIAL",
-   "evidence": "2026-12-19 05:12 round32 fresh git d2c4c132a4: IN PROGRESS: U6 v16/U7 v17 final-100 candidates paused for Hadi, U8 bridge still below 80; newest n-3093 queue aging; no CAL >=80 landed, hold not lifted; stays PARTIAL",
+   "evidence": "2026-12-19 07:25 round33 fresh git 3797e2d606: IN PROGRESS: U8 v21 fresh non-maker 80 shown to Hadi 05:57, U6 v16/U7 v17 final-100 candidates paused; no CAL pair >=80 landed, hold not lifted; stays PARTIAL",
    "aliases": "",
    "id": "C173",
-   "last_checked": "2026-12-19T05:10",
+   "last_checked": "2026-12-19T07:26",
    "last_checked_by": "ravi r-1481"
   },
   {
@@ -3165,10 +3165,10 @@
    "source": "Hadi 23:51",
    "where": "plan target",
    "status": "DESCRIBED-ONLY",
-   "evidence": "2026-12-19 05:12 round32 fresh git d2c4c132a4: IN PROGRESS: U6/U7 cleanup candidates, U8 below 80; no unit measured end to end to production; stays DESCRIBED-ONLY; rechecked 2026-12-19 05:36 fresh git 0cc4beb8b0 (PIPELINE 09:50Z claimable1 noema/0 ravi, awaiting-review1, stars58/505 graduated11/101, glossary_link since 09:36Z one BLOCKED already-PARTIAL C313/C075), status holds",
+   "evidence": "2026-12-19 07:25 round33 fresh git 3797e2d606: IN PROGRESS: U8 v21 at 80 checkpoint, U6/U7 candidates paused; no unit measured end to end to production in ~1h; stays DESCRIBED-ONLY",
    "aliases": "",
    "id": "C225",
-   "last_checked": "2026-12-19T05:39"
+   "last_checked": "2026-12-19T07:26"
   },
   {
    "term": "10-hour push",
@@ -5712,7 +5712,7 @@
    "source": "Hadi \"use your half built production system\" 12:53",
    "where": "mint inputs",
    "status": "PARTIAL",
-   "evidence": "2026-12-19 05:12 round32 fresh git d2c4c132a4: IN PROGRESS: mint gate landed; feeding owed; stays PARTIAL; rechecked 2026-12-19 05:36 fresh git 0cc4beb8b0 (PIPELINE 09:50Z claimable1 noema/0 ravi, awaiting-review1, stars58/505 graduated11/101, glossary_link since 09:36Z one BLOCKED already-PARTIAL C313/C075), status holds",
+   "evidence": "2026-12-19 07:25 round33 fresh git 3797e2d606: IN PROGRESS: mint gate landed; feeding owed; stays PARTIAL",
    "aliases": "",
    "id": "C413",
    "spec_rules": [
@@ -5721,7 +5721,7 @@
    "spec_prove": {
     "R-41": "judge rounds cite stage inputs"
    },
-   "last_checked": "2026-12-19T05:39",
+   "last_checked": "2026-12-19T07:26",
    "last_checked_by": "ravi r-1481"
   },
   {
@@ -5732,7 +5732,7 @@
    "source": "Hadi 2026-12-16 16:14 \"what is a composition problem, what is a arrangement problem, what is a aesthetic and visual quality problem\" (D39, r-1187)",
    "where": "plan/calibration/panel-image/STANDARD_THREE_AXES.md -> PANEL-IMAGE/SEG-IMAGE skill + CAL",
    "status": "PARTIAL",
-   "evidence": "2026-12-19 05:12 round32 fresh git d2c4c132a4: IN PROGRESS: axes in type; re-run not landed, A-183 REPEATED 24 runs; stays PARTIAL; rechecked 2026-12-19 05:36 fresh git 0cc4beb8b0 (PIPELINE 09:50Z claimable1 noema/0 ravi, awaiting-review1, stars58/505 graduated11/101, glossary_link since 09:36Z one BLOCKED already-PARTIAL C313/C075), status holds",
+   "evidence": "2026-12-19 07:25 round33 fresh git 3797e2d606: IN PROGRESS: axes in type; re-run not landed, A-183 REPEATED 25 runs; stays PARTIAL",
    "aliases": "D39",
    "id": "C414",
    "spec_rules": [
@@ -5741,7 +5741,7 @@
    "spec_prove": {
     "R-54": "CAL score file carries 3 separate axis scores; no averaged verdict"
    },
-   "last_checked": "2026-12-19T05:39",
+   "last_checked": "2026-12-19T07:26",
    "last_checked_by": "ravi r-1272"
   },
   {
@@ -5816,7 +5816,7 @@
    "source": "Hadi 2026-12-16 17:56 \"their reporting makes visible your flaws in your supervising abilities and request for changing a strategy... ask for a job to be minted for it a worker to be assigned\" (r-1253, D49)",
    "where": "hq/ASK_CONTRACT.md + hq/asks.py + all 9 sz cron bodies",
    "status": "PARTIAL",
-   "evidence": "2026-12-19 05:12 round32 fresh git d2c4c132a4: IN PROGRESS: A-10/A-75/A-183/A-465 REPEATED; A-465 answered round4 yet still open; stays PARTIAL; rechecked 2026-12-19 05:36 fresh git 0cc4beb8b0 (PIPELINE 09:50Z claimable1 noema/0 ravi, awaiting-review1, stars58/505 graduated11/101, glossary_link since 09:36Z one BLOCKED already-PARTIAL C313/C075), status holds",
+   "evidence": "2026-12-19 07:25 round33 fresh git 3797e2d606: IN PROGRESS: A-10/A-75/A-183/A-465/A-1080 REPEATED; A-465 answered round4 yet still open; stays PARTIAL",
    "aliases": "",
    "id": "C418",
    "spec_rules": [
@@ -5826,7 +5826,7 @@
    "spec_prove": {
     "R-58": "every sz report carries asks/lens lines; repeated asks re-print"
    },
-   "last_checked": "2026-12-19T05:39"
+   "last_checked": "2026-12-19T07:26"
   },
   {
    "term": "Sourced ranges, never arbitrary numbers",
@@ -5836,7 +5836,7 @@
    "source": "Hadi 2026-12-16 17:59 \"stop choosing arbitrary numbers, choose ranges based on studies... This is a job for your learning section to learn these concepts and improve the context\" (r-1258)",
    "where": "video.json standards + learning research -> standards context; judge skills",
    "status": "PARTIAL",
-   "evidence": "2026-12-19 05:12 round32 fresh git d2c4c132a4: IN PROGRESS: gate landed, proposed ranges still to source; stays PARTIAL; rechecked 2026-12-19 05:36 fresh git 0cc4beb8b0 (PIPELINE 09:50Z claimable1 noema/0 ravi, awaiting-review1, stars58/505 graduated11/101, glossary_link since 09:36Z one BLOCKED already-PARTIAL C313/C075), status holds",
+   "evidence": "2026-12-19 07:25 round33 fresh git 3797e2d606: IN PROGRESS: gate landed, proposed ranges still to source; stays PARTIAL",
    "aliases": "",
    "id": "C419",
    "spec_rules": [
@@ -5845,7 +5845,7 @@
    "spec_prove": {
     "R-59": "each standards number carries study source + range; approved anchors pass"
    },
-   "last_checked": "2026-12-19T05:39"
+   "last_checked": "2026-12-19T07:26"
   },
   {
    "term": "Hand-off mark on the job",
