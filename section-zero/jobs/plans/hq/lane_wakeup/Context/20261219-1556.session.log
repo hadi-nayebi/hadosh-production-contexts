@@ -1,0 +1,20 @@
+session_id: ctx-worker-20261219-1556-42317-1797713771
+15:56:31 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+15:56:39 step 1 EXIT 0 fetch=0 type_read=0
+15:56:50 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+15:56:53 step 2 EXIT 0 seen=0 open=0 lens=0
+15:57:02 step 3 RUN wc -l ~/workspace/scratch/ctx-asks-*.txt; cat ~/workspace/scratch/ctx-asks-lens.txt; tail -5 ~/workspace/scratch/ctx-asks-open.txt
+15:57:02 step 3 EXIT 0 lens=production open_lines counted
+15:57:14 step 4 RUN ls -t plans/hq/lane_wakeup/Context/20261219-*.md | head; wc -l latest TLDRs
+15:57:15 step 4 EXIT 0 previous TLDR shape read
+15:57:32 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1556 --side ravi --claim
+15:58:16 step 5 EXIT 4 lane_wake claim exit 4
+15:58:30 step 6 RUN census lifecycles in plans/job_instances + fresh head + REG47/REG20 states
+15:58:32 step 6 EXIT 0 census done
+15:59:00 step 7 RUN git status --porcelain plans/hq/asks.jsonl plans/hq/lane_wakeup/Context/20261219-1556.session.log; ls plans/hq/lane_wakeup/Context/20261219-1552-resp.md && head -20 plans/hq/lane_wakeup/Context/20261219-1552-resp.md
+15:59:00 step 7 EXIT 0 prev resp paired, asks status checked
+15:59:00 DECIDE picked none exit4 is mint starvation A-1472 repeat, not a new ask; no instance to run, TLDR MINIMAL
+15:59:53 step 8 RUN python3 shape-check plans/hq/lane_wakeup/Context/20261219-1556.md (bound lines once, picked-none stamps none/none, commit queued TLDR-1556)
+15:59:53 step 8 EXIT 0 TLDR shape check
+16:00:05 step 9 RUN python3 plans/context/jobcommit.py TLDR-1556 "Context wakeup 1556 picked none exit4" --files plans/hq/lane_wakeup/Context/20261219-1556.md plans/hq/lane_wakeup/Context/20261219-1556.session.log --author ravi
+16:00:17 step 9 EXIT 0 jobcommit TLDR-1556 queued

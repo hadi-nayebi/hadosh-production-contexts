@@ -1,0 +1,26 @@
+session_id: 9c593464-1d02-466b-86d4-b44d389f7efe
+15:59:00 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+15:59:00 step 1 EXIT 0 read OPS-LANE-WAKEUP
+15:59:11 step 2 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+15:59:19 step 2 EXIT 0 git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+15:59:19 step 3 RUN ls -t plans/hq/lane_wakeup/TestB/
+15:59:19 step 3 EXIT 141 ls -t plans/hq/lane_wakeup/TestB/
+15:59:19 step 4 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+15:59:19 step 4 EXIT 0 python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+15:59:19 step 5 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+15:59:20 step 5 EXIT 0 python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+15:59:20 step 6 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+15:59:21 step 6 EXIT 0 python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+15:59:31 step 7 RUN cat plans/hq/lane_wakeup/TestB/20261219-1554.md
+15:59:32 step 7 EXIT 0 previous TLDR read
+15:59:40 step 8 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1558 --side ravi --claim
+16:00:28 step 8 EXIT 4 lane_wake claim
+16:00:43 step 9 RUN git -C /home/hatch/workspace/section-zero/repo rev-parse --short=12 FETCH_HEAD
+16:00:46 step 9 EXIT 0 done
+16:00:46 step 10 RUN grep lifecycle/claimed_by on 3 skipped instances
+16:00:46 step 10 EXIT 0 lifecycles read
+16:00:46 step 11 RUN bash -c python3 plans/hq/asks.py open --job sz-testb-lane-tldr | wc -l; python3 plans/hq/asks.py open --job sz-testb-lane-tldr | head -1 | cut -c1-160
+16:00:49 step 11 EXIT 0 done
+16:01:02 DECIDE picked none exit4, no TestB-eligible review/xrev/pass2 in SKIPPED set; reuse repeated A-37, no new ask
+16:01:50 step 12 RUN python3 plans/context/jobcommit.py TLDR-B1558 TestB-1558-picked-none --files plans/hq/lane_wakeup/TestB/20261219-1558.md plans/hq/lane_wakeup/TestB/20261219-1558.session.log --author ravi
+16:01:56 step 12 EXIT 0 jobcommit queued
