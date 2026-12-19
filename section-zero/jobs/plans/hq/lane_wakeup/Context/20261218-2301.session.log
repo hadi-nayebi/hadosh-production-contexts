@@ -1,0 +1,12 @@
+session_id: b687bf9e-901a-4c9d-8559-7fd9cb886727
+23:01:36 step 1 RUN date; read OPS-LANE-WAKEUP v15 + prev 2257/2254 TLDR + plans AGENTS
+23:01:36 step 1 EXIT 0 stamp 20261218-2301 prev 2257 picked-none exit3 resp-debt6
+23:01:57 step 2 RUN git fetch repo muse/sz-jobs; asks.py seen/open/lens --job sz-ctx-lane-tldr
+23:02:19 step 2 EXIT 0 fetch 0512ba50549d asks open 144 lines lens communication
+23:02:19 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2301 --side ravi --claim
+23:03:14 step 3 EXIT 3 lane_wake output scratch ctx-2301-lane
+23:03:24 step 4 RUN lifecycle census plans/job_instances; grep A-852/A-1069 asks-open
+23:03:26 step 4 EXIT 0 census captured
+23:04:07 DECIDE picked none exit3; lens communication: resp-debt 6 oldest 20261216-0944 still unclosed so lane-to-agent communication is the broken stream, mint fault repeat A-1069, resp-debt repeat A-852; no new duplicate asks
+23:04:07 step 5 RUN write TLDR 20261218-2301.md; jobcommit TLDR-2301 --files TLDR+session.log+asks.jsonl --author ravi
+23:04:31 step 5 EXIT 0 jobcommit TLDR-2301 queued
