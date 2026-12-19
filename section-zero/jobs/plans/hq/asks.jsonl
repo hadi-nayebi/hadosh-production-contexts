@@ -9011,3 +9011,5 @@
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-19T17:11:56Z"}
 {"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-19T17:12:20Z"}
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "production", "ts": "2026-12-19T17:12:20Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T17:13:06Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-19T17:13:06Z"}

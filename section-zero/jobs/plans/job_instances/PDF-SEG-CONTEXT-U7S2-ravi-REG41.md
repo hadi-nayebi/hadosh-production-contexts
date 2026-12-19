@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U7S2-ravi-REG41
 type_version: 12
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION round REG41 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-07
   S2 (panels P3,P4; beats B068, B068.1) from DONE PDF-SEGMENT-U7-pool-PROD; earlier unit-07 SEG-CONTEXT pairs covered only S1 (REG1), S2 has only a ravi PROD copy, and S2 is the next unpaired segment in
@@ -162,11 +162,22 @@ history:
 - 2026-12-19T17:07:38+00:00 CLAIMABLE->CLAIMED by Context-1204
 - 2026-12-19T17:09:48+00:00 CLAIMED->RUNNING
 - 2026-12-19T17:09:48+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U7S2-ravi-REG41/context_pack.md
+- 2026-12-19T17:11:51+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
 maker_run: Context-1204
 held_minutes: 0
 kill_at: '2026-12-19T17:27:38+00:00'
 step_stamps_missing: true
 seal_output: plans/job_instances/PDF-SEG-CONTEXT-U7S2-ravi-REG41/context_pack.md
+side_review:
+  by: Context-agent
+  verdict: 'yes'
+  evidence: 'sampled 5 claims: (1) Purpose third number material (2) S2 index 2 of 5 P3/B068 P4/B068.1 no consolidations (3) B068 exact words (4) B068.1 exact words (5) whole-group standards x3 present;
+    0/5 wrong, cites resolve @ba0617a8a77c, checks 2/2 exit 0'
+  at: '2026-12-19T17:11:51+00:00'
+side_reviews:
+- by: Context-agent
+  verdict: 'yes'
+  at: '2026-12-19T17:11:51+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
