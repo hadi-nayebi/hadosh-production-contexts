@@ -1,0 +1,91 @@
+[
+ {
+  "job_id": "TLDR-1103",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-1103-resp.md",
+   "hq/lane_wakeup/Context/20261219-1103-resp.session.log",
+   "hq/lane_wakeup/Context/20261219-1103.md",
+   "hq/lane_wakeup/Context/20261219-1103.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 58,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context 1103 picked none queue empty"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1103",
+  "enqueued_at": 1797696319.5581322
+ },
+ {
+  "job_id": "ESC-ALARM-N-3097-WAKEUP0523-R2451",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/76318.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-19 11:35 EST",
+  "enqueued_at": 1797696363.0547163
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-1013-1219",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/76365.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-19 11:35 EST",
+  "enqueued_at": 1797696363.979984
+ },
+ {
+  "job_id": "SYNC-MERGE-1106",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/76083.md",
+   "jobs/ctx/76130.md",
+   "jobs/ctx/76224.md"
+  ],
+  "deletes": [],
+  "lines_added": 18,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1106",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-1102-resp.md",
+   "hq/team_ravi/production-20261219-1104__production__1104.md",
+   "hq/team_ravi/testb-20261219-1104__testb__1104.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 54,
+  "lines_removed": 13,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
