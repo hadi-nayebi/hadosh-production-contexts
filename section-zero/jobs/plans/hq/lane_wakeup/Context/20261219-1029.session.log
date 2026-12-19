@@ -1,0 +1,20 @@
+session_id: worker-20261219-1029-context
+10:30:42 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+10:30:44 step 1 EXIT 0 
+10:30:44 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+10:30:44 step 2 EXIT 0 seen 
+10:30:44 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+10:30:44 step 3 EXIT 0 🔴 REPEATED A-53 LANE · Review fallback cannot rerun diff_scope deliverable check: needs seal-time BEFORE_DIR/AFTER_DIR not present at review · evidence: Context 1923 ASSET-ADOPT-U6T-ravi-R5 check
+10:30:44 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+10:30:44 step 4 EXIT 0 growth 
+10:30:56 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1029 --side ravi --claim
+10:31:02 step 5 EXIT 3 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none NONE claimable. 
+10:31:15 step 6 RUN python3 census job_instances lifecycle + REG37 pair state
+10:31:15 step 6 EXIT 0 {'CANCELLED': 23, 'DONE': 832, 'HELD': 40, 'INVALIDATED': 249, 'REJECTED': 33, 'KILLED': 20, '': 29, 'PENDING': 2} ('PDF-SEG-CONTEXT-U10S6-noema-REG37', 'PENDING', '', 'noema', '') ('PDF-SEG-CONTEXT-U10S6-ravi-REG37', 'PENDING', '', 'ravi', '') 
+10:31:36 DECIDE picked none is mint/pass-2 allocation not worker choice: lane_wake exit3, census CLAIMABLE/SUBMITTED/IN_REVIEW 0, REG37 pair PENDING pass2 owed noema; reuse open A-1374, no duplicate ask
+10:31:50 step 7 RUN write plans/hq/lane_wakeup/Context/20261219-1029.md
+10:31:50 step 7 EXIT 0 TLDR written
+10:31:50 step 8 RUN python3 TLDR shape check picked-none stamps/checks/commit/actions
+10:31:50 step 8 EXIT 0 shape check
+10:31:56 step 9 RUN python3 plans/context/jobcommit.py TLDR-1029 Context wakeup picked none REG37 pass2 owed --files plans/hq/lane_wakeup/Context/20261219-1029.md plans/hq/lane_wakeup/Context/20261219-1029.session.log --author ravi
+10:31:57 step 9 EXIT 0 2026-12-19 10:31:57 QUEUED TLDR-1029 catalog/done (rowless): Context wakeup 1029 picked none REG37 pass2 owed noema (2 files, depth 1) 
