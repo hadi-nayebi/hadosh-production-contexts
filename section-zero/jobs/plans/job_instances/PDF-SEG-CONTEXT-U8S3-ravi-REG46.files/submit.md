@@ -1,0 +1,2 @@
+instance: PDF-SEG-CONTEXT-U8S3-ravi-REG46
+result: context pack written for unit-08 S3 (P7 B080, P8 B080.1, P9 B082.1, P10 B082.2), one Purpose claim, exact balloons and visuals from locked transcript, carry_in unit-08/S2, S2/S4 guards, whole transcript+visual standards; cites @69118dec1945c240aa218e250d26e2d96d308b67 where segments/transcript/standards blobs match source pins d8e9b4bc/f120a07a/02ed877b

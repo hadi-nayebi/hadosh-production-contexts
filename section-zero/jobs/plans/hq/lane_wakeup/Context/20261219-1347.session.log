@@ -1,0 +1,24 @@
+session_id: ctx-worker-20261219-1347-a1
+13:48:35 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+13:48:38 step 1 EXIT 0 
+13:48:38 step 2 RUN git -C /home/hatch/workspace/section-zero/repo rev-parse --short=12 FETCH_HEAD
+13:48:39 step 2 EXIT 0 83e93eea9f75
+13:48:39 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+13:48:39 step 3 EXIT 0 seen
+13:48:39 step 4 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+13:48:40 step 4 EXIT 0 🔴 REPEATED A-53 LANE · Review fallback cannot rerun diff_scope deliverable check: needs seal-time BEFORE_DIR/AFTER_DIR not present at review · evidence: Context 1923 ASSET-ADOPT-U6T-ravi-R5 checks 0,2 exit 0, check1 diff_scope unrerunnable · flaw: truth · concept: C278 Cross-lead review [PARTIAL] · 
+13:48:40 step 5 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+13:48:41 step 5 EXIT 0 communication
+13:48:41 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1347 --side ravi --claim
+13:49:24 step 6 EXIT 4 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none SKIPPED PDF-SEG-DRAFT-U6S2-noema-REG18: side noema != ravi SKIPPED PDF-SEG-DRAFT-U6S3-noema-REG19: side noema != ravi SKIPPED PDF-SEG-DRAFT-U6S2-ravi-REG18: own-side IN_REVIEW: its single revi
+13:49:36 step 7 RUN python3 census plans/job_instances front-matter lifecycle + REG18/REG19/REG46 states
+13:49:44 step 7 EXIT 0 census {'CANCELLED': 27, 'DONE': 871, 'HELD': 40, 'INVALIDATED': 249, 'REJECTED': 37, 'KILLED': 21, 'PENDING': 2, 'CLAIMABLE': 2, 'IN_REVIEW': 1, 'CLAIMED': 1} open=[('PDF-SEG-CONTEXT-U8S3-noema-REG46', 'PENDING'), ('PDF-SEG-CONTEXT-U8S3-ravi-REG46', 'PENDING'), ('PDF-SEG-DRAFT-U6S2-noema-REG18', 'CLAIMABLE'), ('PDF-SEG-DRAFT-U6S2-ravi-REG18', 'IN_REVIEW'), ('PDF-SEG-DRAFT-U6S3-noema-REG19', 'CLAIMABLE'), ('PDF-SEG-DRAFT-U6S3-ravi-REG19', 'CLAIMED')]
+13:50:25 step 8 RUN python3 census open instances recheck (REG19 changed during wake)
+13:50:31 step 8 EXIT 0 census {'CANCELLED': 27, 'DONE': 871, 'HELD': 40, 'INVALIDATED': 249, 'REJECTED': 37, 'KILLED': 21, 'PENDING': 2, 'CLAIMABLE': 2, 'IN_REVIEW': 1, 'SUBMITTED': 1} open=["PDF-SEG-CONTEXT-U8S3-noema-REG46 PENDING by ''", "PDF-SEG-CONTEXT-U8S3-ravi-REG46 PENDING by ''", "PDF-SEG-DRAFT-U6S2-noema-REG18 CLAIMABLE by ''", 'PDF-SEG-DRAFT-U6S2-ravi-REG18 IN_REVIEW by Production-1333', "PDF-SEG-DRAFT-U6S3-noema-REG19 CLAIMABLE by ''", 'PDF-SEG-DRAFT-U6S3-ravi-REG19 SUBMITTED by TestB-1345']
+13:50:47 step 9 RUN python3 plans/hq/asks.py add --job sz-ctx-lane-tldr --kind MINT --resp production --concept C149 --what Approve pass-2 on PDF-SEG-CONTEXT-U8S3 REG46 pair and mint Context/ravi claimable work ahead; REG19 pair now moving (ravi SUBMITTED TestB-1345, noema CLAIMABLE) but Context/ravi still nothing claimable --evidence Context 1347 lane_wake exit4 SKIPPED 3 (noema REG18+REG19 side, ravi REG18 IN_REVIEW), census CLAIMABLE2 both noema PENDING2 REG46 pair IN_REVIEW1 ravi REG18 SUBMITTED1 ravi REG19 DONE871 HELD40, fresh 83e93eea9f75
+13:50:49 step 9 EXIT 0 A-1448
+13:51:16 step 10 RUN python3 shape check 20261219-1347.md bound lines
+13:51:16 DECIDE picked none exit4; REG19 pair moving via TestB/noema, REG46 pass2 + mint-ahead is the open debt A-1448; no review this lane can stamp
+13:51:16 step 10 EXIT 0 shape ok
+13:51:16 step 11 RUN python3 plans/context/jobcommit.py TLDR-1347 Context 1347 picked none exit4, REG46 pass2 owed A-1448 --files plans/hq/lane_wakeup/Context/20261219-1347.md plans/hq/lane_wakeup/Context/20261219-1347.session.log plans/hq/asks.jsonl --author ravi
+13:51:36 step 11 EXIT 0 2026-12-19 13:51:36 QUEUED TLDR-1347 catalog/done (rowless): Context 1347 picked none exit4, REG46 pass2 owed A-1448 (3 files, depth 2)

@@ -1,0 +1,29 @@
+session_id: testb-worker-20261219-1345-da1522d6
+13:46:17 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format='%H %ci %s' FETCH_HEAD
+13:46:20 step 1 EXIT 0 fresh head fetched
+13:46:28 step 2 RUN cd ~/workspace/section-zero/repo && git fetch --depth 1500 origin muse/sz-jobs
+13:46:31 step 2 EXIT 0 fetch retried verbose, see output
+13:46:42 step 3 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+13:46:42 step 3 EXIT 0 asks seen/open/lens read
+13:46:49 step 4 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr > ~/workspace/scratch/testb-1345-asks.txt; wc -l ~/workspace/scratch/testb-1345-asks.txt; ls -t plans/hq/lane_wakeup/TestB/20261219-1341*
+13:46:49 step 4 EXIT 0 open asks counted, prev pair present
+13:46:56 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1345 --side ravi --claim
+13:47:32 step 5 EXIT 0 lane_wake claim result in scratch
+13:47:56 step 6 RUN read instance fm, context_pack, segments S3, transcript B061, history files
+13:48:16 step 7 RUN git hash-object sources; grep B061 transcript; ls history files; cat REG17 draft.json
+13:48:29 step 7 EXIT 0 sources sha exact, B061 verbatim, history read
+13:48:29 DECIDE single panel P6/B061, purpose verbatim from pack, axis_labels price/carrying capacity/time on board (verbatim in pack+transcript), balloons 2 verbatim B061 sentences, no S2/S4 content, brief one full-frame scene no balloon wording
+13:49:04 step 8 RUN write draft.json briefs/P6.txt briefs/P6.prompt.txt submit.md via python
+13:49:05 step 8 EXIT 0 draft+brief+prompt+submit written
+13:49:22 step 9 RUN python3 plans/core/jobs/jobs.py run-checks PDF-SEG-DRAFT-U6S3-ravi-REG19
+13:49:25 step 9 EXIT 0 run-checks
+13:49:54 step 10 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-DRAFT-U6S3-ravi-REG19 --output plans/job_instances/PDF-SEG-DRAFT-U6S3-ravi-REG19/draft.json --by TestB-1345
+13:50:01 step 10 EXIT 0 sealed
+13:50:10 step 11 RUN grep lifecycle counts active instances
+13:50:15 step 11 EXIT 0 queue scanned
+13:50:46 step 12 RUN write TLDR 20261219-1345.md
+13:50:46 step 12 EXIT 0 TLDR written
+13:51:06 step 13 RUN python3 plans/core/jobs/tldr_flaw_check.py plans/hq/lane_wakeup/TestB/20261219-1345.md
+13:51:06 step 13 EXIT 1 tldr flaw check
+13:51:20 step 14 RUN python3 plans/context/jobcommit.py TLDR-B1345 'TestB wakeup 1345 REG19 submitted' --files plans/hq/lane_wakeup/TestB/20261219-1345.md plans/hq/lane_wakeup/TestB/20261219-1345.session.log plans/hq/asks.jsonl --author ravi
+13:51:59 step 14 EXIT 0 jobcommit queued TLDR-B1345
