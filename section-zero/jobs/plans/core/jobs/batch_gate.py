@@ -260,13 +260,22 @@ Two defect classes, both seen 2026-12-15, both refused before any GitHub call:
    an instance ENTERING CLAIMABLE (flip or mint) must prove all four:
    source inputs exist (manifest union tree) and supplied bytes hash to
    their pins, every deliverable carries a proof check; exactly one
-   owner and one default_lane; critique record >=2 passes (production
-   exempt, critique_ok scope); flaw_checks carries the named check for
+   owner and one default_lane; critique record >=2 passes (EVERY minted
+   job, production included -- Hadi 01:30 binds everything created;
+   side-chat review of graduated production output stays, in addition);
+   flaw_checks carries the named check for
    the condition that deleted the type's last flawed batch
    (core/jobs/_flaw_conditions.json, explicit none-recorded when none).
    jobs.mint stamps flaw_checks; jobs.readiness/reactivate refuse the
    flip locally; this binds hand/batch flips. Same-state legacy edits
    not re-gated; empty-tree pre-flight binds owner/critique/flaw only.
+43. Flaw-registry upkeep (Hadi 2026-12-17 14:52): a batch (>=2, same
+   type) of open instances deleted as flawed in one landing (open ->
+   INVALIDATED, flaw reason in history; upstream cascades exempt) must
+   carry, in the SAME landing, a NEW row for that type in
+   core/jobs/_flaw_conditions.json -- the condition becomes a gate
+   before remint, never only an INVALIDATED history line. Registry
+   absent, unchanged, or row added for another type refuses.
 Usage:
   batch_gate.py --manifest manifest.json [--tree-file tree.json] [--head <sha>]
   batch_gate.py --selftest
@@ -2050,8 +2059,10 @@ def right_first_time_errs(paths, existing, contents, existing_contents=None):
     pass right_first_time.errors: (1) every source input exists in
     manifest union tree and supplied bytes hash to its pin, every
     deliverable carries a proof check; (2) exactly one owner and one
-    default_lane; (3) critique >=2 passes (production exempt, as
-    critique_ok); (4) flaw_checks carries the named check for the
+    default_lane; (3) critique >=2 passes for EVERY run_kind, production
+    included (right_first_time judges critique_ok with no exemption;
+    graduated production's side-chat output review stays in addition);
+    (4) flaw_checks carries the named check for the
     condition that deleted the type's last flawed batch
     (core/jobs/_flaw_conditions.json; explicit none-recorded when none).
     jobs.mint stamps flaw_checks, jobs.readiness/reactivate refuse the
@@ -2098,6 +2109,84 @@ def right_first_time_errs(paths, existing, contents, existing_contents=None):
                 in_contents, registry):
             errs.append(e + f" (rule 42): {p}")
     return errs
+
+OPEN_UNCLAIMED = {"PLANNED", "PENDING", "CLAIMABLE", "HELD", "ESCALATED",
+                  "BLOCKED"}
+_FLAW_REASON_RX = re.compile(
+    r"flaw|mint[- ]fault|delete[^.]*batch|batch[^.]*delete", re.I)
+_UPSTREAM_RX = re.compile(r"upstream\b.*\b(invalidated|cancelled)\b", re.I)
+
+def flaw_registry_errs(paths, existing, contents, existing_contents=None):
+    """Rule 43 (Hadi 2026-12-17 14:52): flawed-batch deletion lands only
+    with its flaw condition added to the registry in the same commit.
+
+    The delete path is jobs.invalidate: open instances flip to
+    INVALIDATED with the flaw in the history line. That history line was
+    the only record, so the condition never became a gate and the remint
+    could repeat it. A batch = >=2 instances of one type flipping
+    open -> INVALIDATED in this landing with a flaw reason (upstream
+    cascades are not flawed batches). The landing must include
+    _flaw_conditions.json gaining a row (new condition name) for that
+    type versus the landed registry; when the landed registry content
+    is not supplied, a row for the type in the landing copy is the
+    proof available. Absent/unchanged/wrong-type registry refuses."""
+    errs = []
+    deleted = {}
+    for p in paths:
+        if not isinstance(p, str) or not INSTANCE_RX.search(p):
+            continue
+        text = (contents or {}).get(p)
+        if text is None:
+            continue
+        fm = _fm_dict(text)
+        if fm.get("lifecycle") != "INVALIDATED" or not fm.get("type_id"):
+            continue
+        old = (existing_contents or {}).get(p)
+        old_lc = _lc(old)[0] if old is not None else None
+        reason = ""
+        for h in reversed(fm.get("history") or []):
+            m = re.search(r"([A-Z_]+)->INVALIDATED\b(.*)", str(h))
+            if m:
+                if old_lc is None:
+                    old_lc = m.group(1)
+                reason = m.group(2)
+                break
+        if old_lc not in OPEN_UNCLAIMED:
+            continue
+        if _UPSTREAM_RX.search(reason) or not _FLAW_REASON_RX.search(reason):
+            continue
+        deleted.setdefault(str(fm["type_id"]), []).append(
+            str(fm.get("instance_id") or p))
+    batches = {t: ids for t, ids in deleted.items() if len(ids) >= 2}
+    if not batches:
+        return errs
+    reg_path = next((q for q in paths if isinstance(q, str)
+                     and q.endswith("core/jobs/_flaw_conditions.json")
+                     and (contents or {}).get(q) is not None), None)
+    def _rows(text):
+        try:
+            types = json.loads(text).get("types") or {}
+        except Exception:
+            return {}
+        return {t: {str(r.get("name")) for r in rows or []
+                    if isinstance(r, dict) and r.get("name")}
+                for t, rows in types.items()}
+    new_rows = _rows(contents[reg_path]) if reg_path else {}
+    old_text = (existing_contents or {}).get(reg_path) if reg_path else None
+    old_rows = _rows(old_text) if old_text is not None else None
+    for t, ids in sorted(batches.items()):
+        gained = new_rows.get(t, set())
+        if old_rows is not None:
+            gained = gained - old_rows.get(t, set())
+        if not gained:
+            errs.append(
+                f"flaw-registry upkeep (rule 43): batch of {len(ids)} open "
+                f"{t} instances deleted as flawed ({', '.join(sorted(ids))}) "
+                f"but _flaw_conditions.json gains no row for {t} in this "
+                f"landing (Hadi 14:52: delete the batch whole, add the "
+                f"condition as a gate, then remint)")
+    return errs
+
 
 def validate(paths, existing=None, contents=None, existing_contents=None, now=None, existing_shas=None, head=None):
     errs = []
@@ -2251,6 +2340,7 @@ def validate(paths, existing=None, contents=None, existing_contents=None, now=No
     errs += target_existence_errs(paths, existing, contents, existing_contents)
     errs += skill_pin_errs(paths, existing, contents, existing_contents)
     errs += right_first_time_errs(paths, existing, contents, existing_contents)
+    errs += flaw_registry_errs(paths, existing, contents, existing_contents)
     # split seal: new instance output/submit note must carry its instance
     pathset = {p for p in paths if isinstance(p, str)}
     for p in pathset:
@@ -3106,14 +3196,14 @@ def selftest():
          "check": "segments_sha == blob(panel_list)"}]}})
     _rft_src = "section-zero/jobs/plans/context/in.md"
     _rft_pin = _pin_blob("input bytes\n")
-    def _rft_inst(owner="lane", crit=2, flaw=True, src="plans/context/in.md"):
+    def _rft_inst(owner="lane", crit=2, flaw=True, src="plans/context/in.md", kind="test"):
         passes = "".join(
             f"- pass: {i}\n  by: {'ravi-mint' if i == 1 else 'ravi-critic9'}\n"
             f"  verdict: clean\n  note: p{i}\n  side: ravi\n"
             for i in range(1, crit + 1))
         return ("---\ninstance_id: PDF-SEG-DRAFT-U99-ravi-R1\n"
                 "type_id: PDF-SEG-DRAFT\nlifecycle: CLAIMABLE\n"
-                "run_kind: test\nminted_by: ravi\n"
+                f"run_kind: {kind}\nminted_by: ravi\n"
                 f"owner: {owner}\ndefault_lane: builder\n"
                 f"source:\n- path: {src}\n  sha: {_rft_pin}\n"
                 "deliverables:\n- kind: draft\n  path: plans/x.json\n"
@@ -3137,6 +3227,52 @@ def selftest():
     assert right_first_time_errs(
         [_rft_p], {_rft_p}, {_rft_p: _rft_inst(flaw=False)},
         {_rft_p: _rft_inst(flaw=False)}) == []; ok += 1  # same-state legacy not re-gated
+    assert any("critique" in e and "rule 42" in e for e in
+               _rft_val(_rft_inst(kind="production", crit=0))); ok += 1  # production without critique refused (no exemption)
+    assert not any("rule 42" in e for e in
+                   _rft_val(_rft_inst(kind="production"))); ok += 1  # production with critique >=2 passes
+
+
+    # Rule 43 flaw-registry upkeep plants: batch of open instances deleted
+    # as flawed refuses unless _flaw_conditions.json gains a row for the
+    # type in the same landing.
+    def _fr_inst(iid, lc, hist=""):
+        return ("---\ninstance_id: %s\ntype_id: PDF-SEG-DRAFT\n"
+                "lifecycle: %s\nattempts: 0\nhistory:\n%s---\n"
+                % (iid, lc, hist))
+    _fr_ids = ["PDF-SEG-DRAFT-U99-ravi-R1", "PDF-SEG-DRAFT-U99-noema-R1"]
+    _fr_ps = ["section-zero/jobs/plans/job_instances/%s.md" % i
+              for i in _fr_ids]
+    _fr_old = {q: _fr_inst(i, "CLAIMABLE") for q, i in zip(_fr_ps, _fr_ids)}
+    _fr_hist = ("- 2026-12-19T18:00:00+00:00 CLAIMABLE->INVALIDATED "
+                "batch flaw: segments_sha of another unit; delete whole, "
+                "remint under gate\n")
+    _fr_new = {q: _fr_inst(i, "INVALIDATED", _fr_hist)
+               for q, i in zip(_fr_ps, _fr_ids)}
+    assert any("rule 43" in e for e in validate(
+        _fr_ps, set(_fr_ps), _fr_new, _fr_old)); ok += 1  # batch delete, no registry row refused
+    _fr_reg_old = json.dumps({"types": {}})
+    _fr_reg_new = json.dumps({"types": {"PDF-SEG-DRAFT": [
+        {"name": "segments-sha-matches-panel-list",
+         "condition": "segments_sha of another unit",
+         "check": "segments_sha == blob(panel_list)"}]}})
+    assert not any("rule 43" in e for e in validate(
+        _fr_ps + [_rft_reg], set(_fr_ps) | {_rft_reg},
+        dict(_fr_new, **{_rft_reg: _fr_reg_new}),
+        dict(_fr_old, **{_rft_reg: _fr_reg_old}))); ok += 1  # registry gains row same landing passes
+    assert any("rule 43" in e for e in validate(
+        _fr_ps + [_rft_reg], set(_fr_ps) | {_rft_reg},
+        dict(_fr_new, **{_rft_reg: _fr_reg_new}),
+        dict(_fr_old, **{_rft_reg: _fr_reg_new}))); ok += 1  # unchanged registry refused
+    assert not any("rule 43" in e for e in validate(
+        _fr_ps[:1], {_fr_ps[0]}, {_fr_ps[0]: _fr_new[_fr_ps[0]]},
+        {_fr_ps[0]: _fr_old[_fr_ps[0]]})); ok += 1  # single deletion is not a batch
+    _fr_up = {q: _fr_inst(i, "INVALIDATED",
+                          "- 2026-12-19T18:00:00+00:00 CLAIMABLE->INVALIDATED "
+                          "upstream PDF-SEG-DRAFT-U98-ravi-R1 invalidated\n")
+              for q, i in zip(_fr_ps, _fr_ids)}
+    assert not any("rule 43" in e for e in validate(
+        _fr_ps, set(_fr_ps), _fr_up, _fr_old)); ok += 1  # upstream cascade exempt
 
     print(f"batch_gate selftest {ok}/{ok} PASS"); return 0
 

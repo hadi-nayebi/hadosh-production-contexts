@@ -19,8 +19,11 @@ The four conditions, checked by errors() on the instance front matter:
     non-empty name (a list of two owners, or none, refuses).
  3. Critique record of >=2 passes: mint_critique.critique_ok (pass 1 plus
     an independent pass >=2, distinct critics, newest clean/fixed).
-    Production rounds stay exempt, as in critique_ok: a graduated type's
-    production is reviewed by its side chat, not re-critiqued per mint.
+    EVERY minted job, production included (Hadi 2026-12-17 01:30 binds
+    everything created; tightened 2026-12-19): critique_ok's own
+    production exemption does not apply here. Graduated production keeps
+    its side-chat review of the run as well -- that reviews the output,
+    this critiques the mint before it is claimable.
  4. Flaw condition: core/jobs/_flaw_conditions.json records, per type, the
     condition that deleted that type's last flawed batch. The instance must
     carry `flaw_checks:` naming each recorded condition with the check that
@@ -102,12 +105,17 @@ def _blob_sha(data):
 
 
 def _critique_ok(fm):
+    """critique_ok with NO production exemption: every minted job needs
+    >=2 critique passes before CLAIMABLE (Hadi 01:30). critique_ok itself
+    returns True for run_kind != test, so judge a copy as a test round --
+    same independence/verdict rules, no run_kind escape. Fail closed."""
     try:
         sys.path.insert(0, HERE)
         import mint_critique
-        return mint_critique.critique_ok(fm)
+        judged = dict(fm, run_kind="test")
+        return mint_critique.critique_ok(judged)
     except Exception:
-        return str(fm.get("run_kind") or "").strip() != "test"  # fail closed
+        return False  # fail closed, every run_kind
 
 
 def errors(fm, exists, contents=None, registry=None):
@@ -159,7 +167,7 @@ def errors(fm, exists, contents=None, registry=None):
         elif not str(v or "").strip():
             errs.append(f"right-first-time: {iid} {field} missing "
                         f"(exactly one owner/lane must be named)")
-    # 3. critique record >=2 passes (production exempt, critique_ok scope)
+    # 3. critique record >=2 passes, EVERY run_kind (production included)
     if not _critique_ok(fm):
         n = len(fm.get("critique") or []) if isinstance(
             fm.get("critique"), list) else 0
@@ -251,7 +259,9 @@ def selftest():
     stamped = stamp({"type_id": "NEW-TYPE"}, reg)
     assert stamped["flaw_checks"] == [] and stamped["flaw_condition"] == "none-recorded"; ok += 1  # mint stamp explicit none
     prod = dict(clean, run_kind="production", critique=[])
-    assert errors(prod, exists, contents, reg) == []; ok += 1  # production critique-exempt (critique_ok scope)
+    assert any("critique" in e for e in errors(prod, exists, contents, reg)); ok += 1  # production without critique FAILs (no exemption)
+    prod = dict(clean, run_kind="production")
+    assert errors(prod, exists, contents, reg) == []; ok += 1  # production with critique >=2 PASSes
     print(f"right_first_time selftest {ok}/{ok} ok")
     return 0
 
