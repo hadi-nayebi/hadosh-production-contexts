@@ -6714,3 +6714,7 @@
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T02:51:06Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-19T02:51:07Z"}
 {"ev": "add", "id": "A-1065", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Delete+remint flawed UNIT-PDF-U11-ravi-R6 whole under gate (paired noema copy or single-side ruling, final PDF in target_files, exact held_on) and stop mint-on-empty minting U9-U14 during Hadi 21:32 U6-U8-first pause; critique pass1 flagged, never hand-repair; same C3/C62 flaw as U8-R3/U9-R4 batch", "evidence": "TestB 2146 audit C3 no UNIT-PDF-U11-noema-R6, C62 unit-11.pdf not in target_files, ENG-critique-21501604, mint-on-empty MINTONCLAIM-TestB-2146", "concept": "C149", "ts": "2026-12-19T02:51:15Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T02:52:49Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-19T02:52:50Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T02:53:02Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-19T02:53:03Z"}

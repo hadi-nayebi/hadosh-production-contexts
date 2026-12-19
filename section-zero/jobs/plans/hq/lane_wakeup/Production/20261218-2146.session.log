@@ -1,0 +1,18 @@
+session_id: prod2146-1797648415-49639
+21:46:02 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo) + ls type files
+21:46:09 step 1 EXIT 0 fresh head 8d9027b8ff n-3039
+21:46:10 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md v15 + plans/AGENTS.md + plans/job_types/AGENTS.md
+21:46:10 step 2 EXIT 0 read
+21:46:11 step 3 RUN python3 plans/hq/asks.py seen/open/lens --job sz-prod-lane-tldr
+21:46:12 step 3 EXIT 0 seen; open list long (count pending); lens growth
+21:46:35 step 4 RUN ls -t plans/hq/lane_wakeup/Production/ | head -20; head 2142 wake+resp
+21:46:35 step 4 EXIT 0 previous 2142 picked none, resp exit: none
+21:47:06 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2146 --side ravi --run-kind production --claim
+21:47:27 step 5 EXIT 3 NONE claimable, resp-debt 3 oldest 0110; see scratch prod2146-lane_wake.txt
+21:47:51 step 6 RUN census production instances + fresh-head 2142 check + U6/U7/U8 STATUS
+21:47:40 step 6 EXIT 0 census DONE266 HELD37 all C173 claimable0 live0; fresh head fa5c9c8d47, 2142 not at head; U6 v3 pending U7 v2 68 U8 v4 81 vs Hadi 30
+21:48:40 step 7 RUN grep exit:none resps; write 20261218-2146.md TLDR
+21:48:41 step 7 EXIT 0 11 exit:none resps 2029-2142; TLDR written
+21:48:41 DECIDE picked none caught up, no MINT ask, route resp-debt/exit-none/U8-status via existing A-949/A-707/A-1007
+21:49:01 step 8 RUN python3 plans/context/jobcommit.py TLDR-P2146 ... --files TLDR+session log --author ravi
+21:49:29 step 8 EXIT queued TLDR-P2146 (see jobcommit output)

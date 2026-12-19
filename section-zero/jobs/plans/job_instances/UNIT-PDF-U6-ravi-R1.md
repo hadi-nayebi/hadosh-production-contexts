@@ -96,7 +96,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: UNIT-PDF-U6-ravi-R1
 type_version: 12
-lifecycle: PENDING
+lifecycle: CANCELLED
 held_on: ''
 objective: 'UNIT-PDF v12 composite graduation round 1, ravi side, same input both sides: grow unit-06 storyboard PDF from locked transcript to Hadi 100; transcript lock predates catalog (TRANSCRIPT_LOCKED.md
   pinned at blob sha 63f7522f), video_json plans/context/STANDARDS.draft.json pinned at sha 02ed877b, neighbours: unit-05 approved, unit-07 storyboard v7, no assembled PDF in tree. Side-named target per
@@ -164,11 +164,14 @@ critique:
   by: Context
   at: '2026-12-19T02:38:08+00:00'
   verdict: flagged
-  note: audit C3 no paired copy UNIT-PDF-U6-noema-R1; C62 deliverable plans/shared/approved_units/unit-06.pdf not in target_files so seal would never land it; objective/sources/held_on read, inputs pinned, but round cannot earn two-sided star or land final PDF as minted
+  note: audit C3 no paired copy UNIT-PDF-U6-noema-R1; C62 deliverable plans/shared/approved_units/unit-06.pdf not in target_files so seal would never land it; objective/sources/held_on read, inputs pinned,
+    but round cannot earn two-sided star or land final PDF as minted
   side: ravi
 minted_by: ravi
 history:
 - 2026-12-19T02:37:32+00:00 PLANNED->PENDING minted
+- '2026-12-19T02:47:26+00:00 PENDING->CANCELLED flawed mint-on-empty: critique pass1 flagged C3 paired copy missing + C62 final PDF outside target_files (Context 2135, A-1053); superseded same evening by
+  Hadi 21:32/21:37 rulings: Ravi direct U6-U8 stabilization, Noema off U6-U14 PDFs onto U1-U5 review (r-2352, confirmed n-3039) so no paired Noema copy will be minted; delete flawed mint, do not repair'
 ---
 
 # UNIT-PDF — Grow one unit's storyboard PDF from locked transcript to Hadi's 100

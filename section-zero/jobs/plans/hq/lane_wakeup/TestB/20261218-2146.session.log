@@ -1,0 +1,18 @@
+session_id: testb-worker-20261218-2146-2888916184
+21:47:22 step 1 RUN git fetch muse/sz-jobs in repo; read OPS-LANE-WAKEUP v15 + prev TLDR 2143
+21:47:26 step 1 EXIT 0 fresh git fetched; prev 2143 picked none exit4 resp-debt4
+21:47:32 step 2 RUN python3 plans/hq/asks.py seen/open/lens --job sz-testb-lane-tldr
+21:47:41 step 2 EXIT 0 asks seen/open 127 open oldest A-37 654 runs; lens truth
+21:47:41 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2146 --side ravi --claim
+21:49:13 step 3 EXIT 5 critique job UNIT-PDF-U11-ravi-R6 pass1; resp-debt4 oldest 1603; mint-on-empty queued MINTONCLAIM-TestB-2146
+21:49:13 step 4 RUN python3 plans/core/jobs/mint_critique.py audit --ids UNIT-PDF-U11-ravi-R6
+21:49:35 step 4 EXIT 0 audit flagged C3 no paired noema-R6; C62 deliverable unit-11.pdf not in target_files
+21:49:35 step 5 RUN read instance UNIT-PDF-U11-ravi-R6 front matter objective/sources/held_on
+21:50:01 step 5 EXIT 0 objective claims same-input both sides but only ravi-R6 exists; PENDING held_on empty; targets side-named ok
+21:50:01 DECIDE verdict flagged: C3+C62 audit failures are mint flaws, not clean; fix is engine/mint owner, no hand edit
+21:50:01 step 6 RUN python3 plans/core/jobs/jobs.py critique UNIT-PDF-U11-ravi-R6 --pass 1 --by TestB --side ravi --verdict flagged --note ...
+21:51:14 step 6 EXIT 0 critique flagged queued ENG-critique-21501604
+21:51:14 step 7 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind MINT --resp production ...
+21:51:31 step 7 EXIT 0 ask A-1065 added
+21:51:31 step 8 RUN write TLDR 20261218-2146.md and jobcommit TLDR-B2146
+21:51:31 step 8 EXIT 0 TLDR written
