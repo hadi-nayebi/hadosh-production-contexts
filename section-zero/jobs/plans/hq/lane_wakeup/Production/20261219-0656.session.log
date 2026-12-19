@@ -1,0 +1,18 @@
+session_id: prod-worker-20261219-0656-adb3
+06:56:47 step 1 RUN read OPS-LANE-WAKEUP v15 + previous Production 0653 wake/resp + plans AGENTS
+06:56:47 step 1 EXIT 0 previous 0653 picked none caught up DONE267/HELD37, resp exit: none
+06:56:47 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs (in ~/workspace/section-zero/repo)
+06:56:49 step 2 EXIT 0 FETCH_HEAD ea4b275865
+06:56:49 step 3 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; open --job sz-prod-lane-tldr; lens --job sz-prod-lane-tldr --next
+06:56:49 step 3 EXIT 0/0/0 asks captured scratch/prod0656
+06:56:49 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0656 --side ravi --run-kind production --claim
+06:56:57 step 4 EXIT 3 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Production debt=5 oldest 20261218-0110: builder pick NOT blocked 
+06:57:12 step 5 RUN production census + SUBMITTED/IN_REVIEW/CLAIMED scan plans/job_instances; asks open count
+06:57:12 step 5 EXIT 0 census+scan done (see TLDR output)
+06:57:12 step 6 RUN grep lifecycle/run_kind/claimed_by PDF-SEG-CONTEXT-U11S2-noema-REG19 + exit:none resp count today
+06:57:12 step 6 EXIT 0 REG19 front matter + resp exit count checked
+06:57:36 step 7 RUN OPS-LANE-WAKEUP deliverable-1 check on plans/hq/lane_wakeup/Production/20261219-0656.md
+06:57:36 step 7 EXIT 1 deliverable-1 TLDR shape check
+06:57:43 step 8 RUN OPS-LANE-WAKEUP deliverable-1 check, front matter split on exact --- lines (step 7 split cut inside check text)
+06:57:44 step 8 EXIT 0 deliverable-1 TLDR shape check
+DECIDE caught up, no new MINT ask; xrev REG19 owed by PART B, capacity to graduation/direct PDF under A-1007

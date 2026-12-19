@@ -1,0 +1,50 @@
+[
+ {
+  "job_id": "TLDR-P0656",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0656.md",
+   "hq/lane_wakeup/Production/20261219-0656.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 39,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0656 picked none caught up, REG19 xrev owed",
+  "enqueued_at": 1797681474.3288267
+ },
+ {
+  "job_id": "ENG-review-11582237",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U11S2-noema-REG19.md"
+  ],
+  "deletes": [],
+  "lines_added": 18,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-SEG-CONTEXT-U11S2-noema-REG19",
+  "enqueued_at": 1797681502.8934162
+ },
+ {
+  "job_id": "SWEEP-0658",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261219-0656__testb__0656.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

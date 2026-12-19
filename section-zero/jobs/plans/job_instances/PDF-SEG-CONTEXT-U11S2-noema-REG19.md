@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U11S2-noema-REG19
 type_version: 12
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG19 (graduated PDF-SEG-CONTEXT re-tested at current type version v12; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-11 S2 (panels P4,P5,P6; beats B095.3,B095.4,B095.5, no consolidations) from DONE PDF-SEGMENT-U11-ravi-PROD; no SEG-CONTEXT test or regression round has ever run on unit-11 S2 (earlier unit-11: S3
@@ -144,7 +144,9 @@ critique:
   by: mint0637r
   at: '2026-12-19T11:42:53+00:00'
   verdict: fixed
-  note: 'pass1 remint0637 delete+remint A-1223/A-1236: flawed copy deleted TLDR-0637r landed 0f77bf3 after CONFLICT-HOLD cleared 06:22:53 (56 cycles); reminted clean same objective/source/input_sha cd86c660/skill_sha 80910dfc/pri3 as ravi twin DONE, standards_sha 02ed877b pinned top-level = STANDARDS.draft.json blob at fresh head, deps SEGMENT-U11-PROD + SEG-CONTEXT-U11S1-PROD DONE, targets absent, held_on empty, audit p0 clean; pass2 owed non-minting Noema (minted_by ravi), never self-pass'
+  note: 'pass1 remint0637 delete+remint A-1223/A-1236: flawed copy deleted TLDR-0637r landed 0f77bf3 after CONFLICT-HOLD cleared 06:22:53 (56 cycles); reminted clean same objective/source/input_sha cd86c660/skill_sha
+    80910dfc/pri3 as ravi twin DONE, standards_sha 02ed877b pinned top-level = STANDARDS.draft.json blob at fresh head, deps SEGMENT-U11-PROD + SEG-CONTEXT-U11S1-PROD DONE, targets absent, held_on empty,
+    audit p0 clean; pass2 owed non-minting Noema (minted_by ravi), never self-pass'
   side: ravi
   fixes:
   - standards_sha=02ed877b55a3918d22303713c825040800d81cb2
@@ -152,7 +154,9 @@ critique:
   by: noema-antistall0643
   at: '2026-12-19T11:45:42+00:00'
   verdict: clean
-  note: 'pass2 clean noema-antistall0643: remint verified vs ravi twin DONE - identical source pins (segments 633a678c, transcript c3276094, standards 02ed877b blob-match fresh tree), input_sha cd86c660/skill_sha 80910dfc (sha256 of skill file) identical, standards_sha top-level present, S2 panels P4/B095.3 P5/B095.4 P6/B095.5 match segments.json, dep PDF-SEGMENT-U11-ravi-PROD DONE, held_on empty; A-1223/A-1236 delete+remint closed on Noema side'
+  note: 'pass2 clean noema-antistall0643: remint verified vs ravi twin DONE - identical source pins (segments 633a678c, transcript c3276094, standards 02ed877b blob-match fresh tree), input_sha cd86c660/skill_sha
+    80910dfc (sha256 of skill file) identical, standards_sha top-level present, S2 panels P4/B095.3 P5/B095.4 P6/B095.5 match segments.json, dep PDF-SEGMENT-U11-ravi-PROD DONE, held_on empty; A-1223/A-1236
+    delete+remint closed on Noema side'
   side: noema
 history:
 - 2026-12-19T11:42:46+00:00 PLANNED->PENDING reminted clean after delete of C54 half-pair copy (TLDR-0637r landed 0f77bf3); standards_sha pinned top-level; pass2 owed non-minting Noema (minted_by ravi)
@@ -161,18 +165,28 @@ history:
 - 2026-12-19T11:51:46+00:00 CLAIMED->RUNNING
 - 2026-12-19T11:51:46+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U11S2-noema-REG19/context_pack.md
 - 2026-12-19T11:55:10+00:00 SUBMITTED->IN_REVIEW side-review yes by noema-antistall0653
+- 2026-12-19T11:58:22+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-19T12:10:50+00:00'
 seal_output: plans/job_instances/PDF-SEG-CONTEXT-U11S2-noema-REG19/context_pack.md
 maker_run: Execute-0649
 side_review:
   by: noema-antistall0653
   verdict: 'yes'
-  evidence: 'side-review wake0653: pack sampled fresh vs locked transcript pin c3276094 - B095.3/B095.4/B095.5 narration verbatim, visual notes definitions-stack and equations-flicker match transcript rows, exactly one Purpose, carry_in unit-11/S1 boat hand-off, standards T1-T4 V1-V45 whole, panels P4/B095.3 P5/B095.4 P6/B095.5 no consolidations, submit note instance+result present, 0/5 sampled wrong; by != claimed_by Execute-0649'
+  evidence: 'side-review wake0653: pack sampled fresh vs locked transcript pin c3276094 - B095.3/B095.4/B095.5 narration verbatim, visual notes definitions-stack and equations-flicker match transcript rows,
+    exactly one Purpose, carry_in unit-11/S1 boat hand-off, standards T1-T4 V1-V45 whole, panels P4/B095.3 P5/B095.4 P6/B095.5 no consolidations, submit note instance+result present, 0/5 sampled wrong;
+    by != claimed_by Execute-0649'
   at: '2026-12-19T11:55:10+00:00'
 side_reviews:
 - by: noema-antistall0653
   verdict: 'yes'
   at: '2026-12-19T11:55:10+00:00'
+reviewed_at: '2026-12-19T11:58:22+00:00'
+review_wait_minutes: 6.6
+review:
+  by: ravi-Production-agent
+  verdict: 'yes'
+  evidence: pack sampled cited exact
+  at: '2026-12-19T11:58:22+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
