@@ -1,0 +1,35 @@
+session_id: TestB-0228-4a027195
+02:28:58 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+02:29:00 step 1 EXIT 0 0095ab69f0 batch 02:27:32: 3 jobs (+113 -0 lines, 10 files)
+02:29:00 step 2 RUN ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/core/jobs/lane_wake.py plans/hq/asks.py
+02:29:00 step 2 EXIT 0 plans/job_types/ops/OPS-LANE-WAKEUP.md
+02:29:14 step 3 RUN bash -c ls -t plans/hq/lane_wakeup/TestB/*.md 2>/dev/null | head -6
+02:29:14 step 3 EXIT 0 plans/hq/lane_wakeup/TestB/20261219-0219.md
+02:29:14 step 4 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+02:29:14 step 4 EXIT 0 seen
+02:29:14 step 5 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+02:29:14 step 5 EXIT 0 A-1152 MINT · Mint claimable ravi test work for TestB or fix mint-on-empty silence: lane_wake exit3 NONE claimable at 0225, 0 CLAIMABLE/SUBMITTED/IN_REVIEW, 40 HELD · evidence: TestB 0225 lane_wake ex
+02:29:14 step 6 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+02:29:14 step 6 EXIT 0 truth
+02:29:23 DECIDE follow 0225 TLDR shape; open asks summarized on warning line with count/oldest, full list in ledger
+02:29:23 step 7 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0228 --side ravi --claim
+02:29:32 step 7 EXIT 3 NONE claimable.
+02:29:35 step 8 RUN bash -c grep -h "^lifecycle:" plans/job_instances/*.md | sort | uniq -c | sort -rn; ls plans/job_instances/*.md | wc -l
+02:29:35 step 8 EXIT 0 1157
+02:29:35 step 9 RUN bash -c cd ~/workspace/section-zero/repo && git log -1 --oneline FETCH_HEAD
+02:29:36 step 9 EXIT 0 ec9384ef0a batch 02:28:55: 2 jobs (+97 -0 lines, 8 files)
+02:29:42 step 10 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+02:29:44 step 10 EXIT 0 ec9384ef0a batch 02:28:55: 2 jobs (+97 -0 lines, 8 files)
+02:29:44 step 11 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind MINT --resp production --concept C149 --what Mint claimable ravi test work for TestB or fix mint-on-empty silence: lane_wake exit3 NONE claimable at 0228, 0 CLAIMABLE/SUBMITTED/IN_REVIEW, 40 HELD --evidence TestB 0228 lane_wake exit3 NONE claimable, fresh head ec9384ef0a, resp-debt 6 oldest 20261218-1603; repeats A-1152/A-37
+02:29:44 step 11 EXIT 0 A-1153
+02:30:07 step 12 RUN python3 -c 
+import re
+t=open('plans/hq/lane_wakeup/TestB/20261219-0228.md').read(); L=t.splitlines()
+assert re.fullmatch(r'\[WAKEUP · TestB · MINIMAL\] 0228',L[0])
+for p in ('picked','stamps','checks','commit','findings','session','history_read','actions','worker_session'):
+    assert sum(1 for x in L if re.match(r'^'+p+r':',x))==1,p
+assert 'claimed none · submitted none' in t and 'commit: queued TLDR-B0228' in t
+print('TLDR shape OK')
+02:30:07 step 12 EXIT 0 TLDR shape OK
+02:30:07 step 13 RUN python3 plans/context/jobcommit.py TLDR-B0228 TestB 0228 picked none lane_wake exit3 --files plans/hq/lane_wakeup/TestB/20261219-0228.md plans/hq/lane_wakeup/TestB/20261219-0228.session.log plans/hq/asks.jsonl --author ravi
+02:30:08 step 13 EXIT 0 2026-12-19 02:30:08 QUEUED TLDR-B0228 catalog/done (rowless): TestB 0228 picked none lane_wake exit3 (3 files, depth 1)

@@ -1,0 +1,20 @@
+session_id: ctx-worker-20261219-0229-51a2d7aa
+02:29:46 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+02:29:47 step 1 EXIT 0 fresh git fetched
+02:29:52 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+02:29:52 step 2 EXIT 0 seen 
+02:29:57 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+02:29:57 step 3 EXIT 0 146 lines
+02:30:01 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+02:30:01 step 4 EXIT 0 communication 
+02:30:07 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0229 --side ravi --claim
+02:30:13 step 5 EXIT 3 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none NONE claimable. 
+02:30:18 step 6 RUN grep -h ^lifecycle: plans/job_instances/*.md | sort | uniq -c
+02:30:18 step 6 EXIT 0      27 lifecycle: CANCELLED;    792 lifecycle: DONE;     40 lifecycle: HELD;    243 lifecycle: INVALIDATED;     21 lifecycle: KILLED;     34 lifecycle: REJECTED;
+02:30:24 step 7 RUN ls plans/hq/lane_wakeup/Context/20261219-0226.md plans/hq/lane_wakeup/Context/20261219-0226-resp.md
+02:30:24 step 7 EXIT 0 previous 0226 TLDR+resp pair present, no resp-debt printed by lane_wake
+02:30:33 DECIDE picked none exit 3, census unchanged, no owed reviews; reuse A-1069/A-1105, no duplicate ask
+02:30:50 step 8 RUN write TLDR 20261219-0229.md + bound-line check
+02:30:50 step 8 EXIT 0 TLDR written, bound-line check pass
+02:31:01 step 9 RUN python3 plans/context/jobcommit.py TLDR-0229 Context-0229-picked-none --files plans/hq/lane_wakeup/Context/20261219-0229.md plans/hq/lane_wakeup/Context/20261219-0229.session.log plans/hq/asks.jsonl --author ravi
+02:31:02 step 9 EXIT 0 2026-12-19 02:31:02 QUEUED TLDR-0229 catalog/done (rowless): Context 0229 picked none mint starvation (3 files, depth 3) 
