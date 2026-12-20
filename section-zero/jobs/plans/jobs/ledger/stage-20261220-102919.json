@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "U8-ENTRY-CARRY",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "vbuild/U8-ENTRY-CARRY: B079.1 entry carry held handover frame eased into P1 opening (seam pixel-identical, tags grow from p108 geometry)",
+  "files": [
+   "system/scenes/section-zero/b076-080.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "f6fbee856f27046da9e670e91596a7f7f86bd117"
+ }
+]
