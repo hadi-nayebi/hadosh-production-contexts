@@ -1,0 +1,20 @@
+session_id: prod-202612200029-a22a07b0
+00:29:31 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+00:31:07 step 1 EXIT 0 
+00:31:07 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+00:31:08 step 2 EXIT 0 seen 
+00:31:08 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+00:31:10 step 3 EXIT 0 🔴 REPEATED A-135 LANE · ratify or stop Production lane claiming run_kind test rounds: picker claimed PDF-LEGIBILITY-U10-ravi-R8 (test, accept_output false) on Production-2347 while lane body says 
+00:31:10 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+00:31:11 step 4 EXIT 0 production 
+00:31:29 step 5 RUN python3 -u plans/core/jobs/lane_wake.py --lane Production --worker Production-0028 --side ravi --run-kind production --claim
+00:34:25 step 5 EXIT 0 [lane Production] killed now: none · unlocked: 4 ['AB-SPEC-U02-noema-R3B', 'AB-SPEC-U02-ravi-R3B', 'PDF-SEGMENT-U5-noema-REG14', 'PDF-SEGMENT-U5-ravi-REG14'] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Production debt=6 oldest 20261218-0110: builder pick NOT bl
+00:34:40 step 6 RUN read instance+history+source pins
+00:34:56 step 7 RUN read history specs + scenes mapping
+00:35:31 step 8 RUN write ab_spec.json+submit.md; DECIDE scene U2-S2 B012-B015 pointer beats/11=B012
+00:35:45 step 9 RUN deliverable checks jq+asset_checks; census production/submitted
+00:36:23 step 10 RUN python3 plans/core/jobs/jobs.py seal AB-SPEC-U02-ravi-R3B --output plans/job_instances/AB-SPEC-U02-ravi-R3B.files/ab_spec.json --by Production-0028
+00:36:40 step 10 EXIT 0 seal
+00:37:21 step 11 RUN asks.py add MINT AB-SPEC U01 R4 source absent at head
+00:37:57 step 12 RUN jobcommit TLDR-P0028 TLDR+session log+asks
+00:38:16 step 12 EXIT 35 jobcommit refused instance not in files; retry with instance+deliverables

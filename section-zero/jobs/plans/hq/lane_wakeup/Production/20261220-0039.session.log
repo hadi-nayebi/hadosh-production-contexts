@@ -1,0 +1,17 @@
+session_id: prod-worker-20261220-0039-a1
+00:40:45 step 1 RUN git fetch muse/sz-jobs; asks seen/open/lens; read OPS-LANE-WAKEUP v15 + prev 0028 pair
+00:40:45 step 1 EXIT 0 fetch FETCH_HEAD 4e649a83979; asks 45 open lens growth; prev resp exists
+00:40:45 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0039 --side ravi --run-kind production --claim
+00:41:39 step 2 EXIT 0 CLAIMED ASSET-ADOPT-U6T-ravi-R20 kill 00:51:39 EST, resp-debt debt=6 oldest 20261218-0110, claim took ~103s
+00:42:59 step 3 RUN read instance front matter + evidence whole + registry head + 6 history files; verify 4 source pins git hash-object + pdf-pages
+00:43:30 step 3 EXIT 0 pins 4/4 match, evidence names asset_path verbatim sha256 22a8ff35, plan_row/asset_path absent, 18 pages 14035276 bytes
+00:43:53 step 4 RUN append one registry entry ADOPT-U6-RAVI-V16-PDF exact key set measured {pages,bytes}; write submit.md
+00:43:53 step 4 EXIT 0 entry appended once registry-test-ravi.json only, canonical untouched
+00:44:20 step 5 RUN deliverable checks parsed from instance front matter (registry_entry, hq_note; diff_scope BEFORE/AFTER runtime vars left to seal engine)
+00:44:22 step 5 EXIT 0 checks 1 and 3 exit 0, pdf-pages recomputed 18
+00:44:59 step 6 RUN python3 plans/core/jobs/jobs.py seal ASSET-ADOPT-U6T-ravi-R20 --output plans/context/assets/registry-test-ravi.json --by Production-0039
+00:45:27 step 6 EXIT 0 SUBMITTED, ENG-seal-00450286 queued
+00:45:52 step 7 RUN asks.py add LANE graduation-paused vs Production test claim
+00:45:52 step 7 EXIT 0 A-1602
+DECIDE 1 run claimed instance to seal despite graduation-pause update landing mid-run (claim 00:41 predates 00:42-00:44 ruling); route stop/rewrite decision to agent/main via A-1602, start no further graduation work
+00:46:26 step 8 RUN jobcommit TLDR-P0039 with registry instance submit TLDR session log asks

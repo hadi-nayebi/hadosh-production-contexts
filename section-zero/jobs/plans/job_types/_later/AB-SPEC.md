@@ -8,3 +8,5 @@ Score = L (likelihood a real instance hits it, 1–5) × I (impact, 1–5). Init
 Format: `- [L×I=score] class · why · source` then the finding text.
 
 _No DO LATER findings recorded yet._
+AB-SPEC v3 seal-note path contradicts target_files; run 2250 LxI=2
+- ab_region.b empty when restyle assets unbuilt, type step3 requires asset src+sha256 (A-1600) | L×I=6

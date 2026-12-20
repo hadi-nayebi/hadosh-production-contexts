@@ -1,0 +1,26 @@
+session_id: testb-worker-20261220-0035-e6f75cf97958
+00:36:21 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; ls -t plans/hq/lane_wakeup/TestB/*.md | head -6
+00:36:32 step 1 EXIT 0 fetch done prev listed
+00:36:40 step 2 RUN head prev TLDR+resp; asks.py seen/open/lens --job sz-testb-lane-tldr
+00:36:44 step 2 EXIT 0 prev pair + asks read
+00:37:00 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0035 --side ravi --claim
+00:38:48 step 3 EXIT 0 picker output captured
+00:39:16 step 4 RUN read instructions+instance front matter+history files+registry+evidence; verify source shas
+00:39:17 step 4 EXIT 0 fills/history/evidence read
+00:39:50 step 5 RUN append entry ADOPT-U6-RAVI-V16-PDF to registry-test-noema.json (18p 14035276b recomputed) + write submit.md
+00:40:09 step 5 EXIT 0 entry appended 13 entries submit written (git diff stat n/a not a repo)
+00:40:10 step 6 RUN python3 plans/core/jobs/jobs.py run-checks ASSET-ADOPT-U6T-noema-R20
+00:40:13 step 6 EXIT 1 run-checks
+00:40:49 step 7 RUN fix submit note name instance; run 3 deliverable checks verbatim with BEFORE/AFTER dirs
+00:40:55 step 7 EXIT 0 verbatim checks
+00:41:07 step 8 RUN python3 plans/core/jobs/jobs.py seal ASSET-ADOPT-U6T-noema-R20 --by TestB-0035 --output plans/context/assets/registry-test-noema.json
+00:41:18 step 8 EXIT 0 seal
+00:41:44 step 9 RUN asks.py add run-checks pinned-bytes finding
+00:41:45 step 9 EXIT 0 ask added
+00:42:13 DECIDE verbatim deliverable checks decide after run-checks pinned-bytes false fail; entry exact key set, measured pages/bytes recomputed
+00:42:13 step 10 RUN write TLDR 20261220-0035.md and jobcommit TLDR-B0035
+00:42:22 step 10 EXIT 0 TLDR written
+00:42:27 step 11 RUN jobcommit TLDR-B0035
+00:42:27 step 11 EXIT 34 jobcommit queued/refused
+00:42:49 step 12 RUN jobcommit TLDR-B0035 retry after rule35 ledger-quote fix
+00:42:55 step 12 EXIT 0 jobcommit retry

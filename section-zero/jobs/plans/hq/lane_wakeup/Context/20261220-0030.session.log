@@ -1,0 +1,17 @@
+session_id: ctx-worker-20261220-0030-015a076e
+00:31:02 step 1 RUN date; ls lane_wakeup/Context; read OPS-LANE-WAKEUP v15 and previous 0022 TLDR
+00:31:02 step 1 EXIT 0 previous 0022 paired resp exists; type v15
+00:31:25 step 2 RUN git fetch muse/sz-jobs; asks seen/open/lens; lane_wake Context claim
+00:31:49 step 2 EXIT 128 fetch shallow.lock concurrent; asks seen/open exit0 48 repeated; lens growth
+00:31:49 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0030 --side ravi --claim
+00:34:40 step 3 EXIT 0 claimed AB-SPEC-U02-noema-R3B v5 kill 00:53 EST; injected history 6 files
+00:34:40 step 4 RUN read history 6 files, instance fm, source pins, scenes, partner
+00:36:41 step 4 EXIT 0 history 6 read; pins 3/3 match; twice scene U2-S2 B012-B015; pointer beats/11=B021 mint mismatch; partner ravi-R3B CLAIMED Production-0028
+00:36:41 DECIDE keep minted pointer, flag mismatch; region scene U2-S2 whole scene; b empty (restyle assets not built, no invented sha)
+00:37:42 step 5 RUN write ab_spec.json + submit.md; jobs.py run-checks AB-SPEC-U02-noema-R3B
+00:38:23 step 5 EXIT 0 checks 2/2 spec+submit_record, json ok; census DONE915 SUBMITTED3 IN_REVIEW2 PENDING2 HELD18 CLAIMABLE2
+00:38:23 step 6 RUN jobs.py seal AB-SPEC-U02-noema-R3B --by Context-0030
+00:38:41 step 6 EXIT 0 sealed SUBMITTED own 5.1m ENG-seal-00382590 queued
+00:38:41 step 7 RUN asks add pointer + b-assets
+00:39:25 step 7 EXIT 0 asks A-1599 A-1600; open 50 (48 repeated)
+00:39:26 step 8 RUN write TLDR 20261220-0030.md and jobcommit TLDR-0030

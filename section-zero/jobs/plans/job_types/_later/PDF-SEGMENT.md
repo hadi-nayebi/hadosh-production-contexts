@@ -18,3 +18,4 @@ boundary_reason object shape | L×I=6
 boundary placement taste | L×I=6
 boundary_reason visual fixed to place | LxI=4
 checker refuses boundaries after silent beats (sentence split), silent beats open next segment | L×I=4
+- B055 parenthetical boundary refuses hinge split, S4 holds two parts (A-1603) | L×I=6
