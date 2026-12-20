@@ -53,7 +53,8 @@ the entry goes to STAGE_CONFLICTS.jsonl (redo on the new head), the rest of the 
 Per-job ledger: plans/jobs/ledger/stage-<YYYYMMDD-HHMMSS>.json, enqueued to the jobs pusher (rides its
 next batch commit on muse/sz-jobs, zero extra calls) + one line per job in the commit message.
 Never force, never authored as Hadi, stops on 429/403-rate-limit, pauses below 800 remaining,
-hour cap 150 calls.
+hour cap 150 calls. Entries over one hour's calls land in <=140-blob parts, JSON with the last part
+(CHUNKS, M5 2026-12-20; stage_writer.py --selftest-chunks).
 """
 import os, sys, json, time, base64, hashlib, fcntl, datetime, shutil, re
 
@@ -392,7 +393,9 @@ def main_cycle(dry=False):
             if rest: put_back(rest)
             if not entries:
                 journal_clear()   # everything taken is back in the queue (rest); nothing in flight
-                log(f'WAIT budget {HOUR_CAP - used}/{HOUR_CAP} calls left this hour; next entry {rest[0]["id"]} needs {entry_cost(rest[0], st.get("rem", {})) + RESERVE}')
+                _c = entry_cost(rest[0], st.get("rem", {}))
+                log(f'WAIT budget {HOUR_CAP - used}/{HOUR_CAP} calls left this hour; next entry {rest[0]["id"]} needs {_c + RESERVE}'
+                    + (f' (over one hour: lands in parts of <= {CHUNK_MAX} blobs as budget frees, JSON with the last part)' if _c > HOUR_CAP - RESERVE else ''))
                 return f'WAIT budget {HOUR_CAP - used} calls left this hour, next entry needs more'
     if not entries: return 'queue empty'
     # latest snapshot per path wins (film order = enqueue order)
@@ -545,6 +548,14 @@ def drift_check(fix=False, tree=None, st=None):
     return out
 
 
+# CHUNKS (M5, job-timing trial 2026-12-20): an entry costing more than one hour's calls (B079.5: 271
+# blobs vs HOUR_CAP 150) lands in parts: each part is one atomic commit of <= CHUNK_MAX binary files
+# (new assets nothing references yet); the entry's text/JSON files land only with its LAST binaries
+# (the whole entry is taken once its remaining cost fits), so staging never points at a missing file.
+# Resumable: the whole entry stays queued, landed files are skipped by sha (plan/entry_cost), the
+# journal re-queues it whole after a kill. A part smaller than MIN_CHUNK waits (5 calls of overhead
+# per commit). --selftest-chunks simulates it with no GitHub call.
+CHUNK_MAX, MIN_CHUNK = 140, 20
 RESERVE = 7   # ref GET (+commit GET +tree GET if moved) + tree POST + commit POST + PATCH + 1 spare
 
 
@@ -569,14 +580,54 @@ def budget_split(entries, budget, rem):
         c = entry_cost(e, rem)
         if not rest and spent + c <= budget:
             take.append(e); spent += c; continue
-        if not take and not rest and budget > 0:   # first in line and over budget: land its binaries in parts now
+        if not take and not rest and min(budget, CHUNK_MAX) >= MIN_CHUNK:   # first in line, over budget: land binaries in parts
             pend = [f for f in e['files'] if _is_bin(f['rel']) and rem.get(f['rel']) != f.get('sha')]
-            part = dict(e, files=pend[:budget], _partial=True)
+            part = dict(e, files=pend[:min(budget, CHUNK_MAX)], _partial=True)
             take.append(part)
             rest.append(e)   # whole entry stays queued; landed files are skipped next cycle (same sha)
             rest.extend(entries[i + 1:]); break
         rest.append(e)
     return take, rest
+
+
+def selftest_chunks():
+    """Simulate a 271-binary + 2-JSON entry (B079.5 shape) through budget_split hour by hour. No GitHub."""
+    ok = True
+    def ent(nb, nt, eid='E1'):
+        fs = [{'rel': f'system/scenes/assets/unit-08/b079.5/f{i:03d}.png', 'sha': f'{i:040x}'} for i in range(nb)]
+        fs += [{'rel': f'system/scenes/section-zero/frag{i}.json', 'sha': f'{9000 + i:040x}'} for i in range(nt)]
+        return {'id': eid, 'job_id': 'J-' + eid, 'files': fs}
+    def chunk_ok(part, rem, whole):
+        bins = [f for f in part['files'] if _is_bin(f['rel'])]
+        texts = [f for f in part['files'] if not _is_bin(f['rel'])]
+        if part.get('_partial'):
+            return len(bins) <= CHUNK_MAX and not texts
+        missing = [f for f in whole['files'] if _is_bin(f['rel']) and rem.get(f['rel']) != f['sha'] and f not in bins]
+        return not missing   # JSON lands only together with / after every binary
+    e = ent(271, 2); rem, hours, parts = {}, 0, []
+    queue = [e]
+    while queue and hours < 6:
+        hours += 1
+        take, rest = budget_split(queue, HOUR_CAP - RESERVE, rem)
+        for t in take:
+            good = chunk_ok(t, rem, e); ok &= good
+            parts.append((len(t['files']), bool(t.get('_partial')), good))
+            for f in t['files']: rem[f['rel']] = f['sha']
+        queue = [q for q in rest if not all(rem.get(f['rel']) == f['sha'] for f in q['files'])]
+    c1 = not queue and hours <= 3 and all(g for _, _, g in parts)
+    print(f"{'ok' if c1 else 'FAIL'}: 271-blob entry lands in {hours} hourly cycles, parts {[(n, 'part' if p else 'final') for n, p, _ in parts]}"); ok &= c1
+    c2 = all(n <= CHUNK_MAX for n, p, _ in parts if p)
+    print(f"{'ok' if c2 else 'FAIL'}: every partial chunk <= {CHUNK_MAX} binaries"); ok &= c2
+    take, rest = budget_split([ent(271, 2)], 5, {})
+    c3 = not take and len(rest) == 1
+    print(f"{'ok' if c3 else 'FAIL'}: budget 5 < MIN_CHUNK -> waits, nothing taken, entry kept"); ok &= c3
+    small = ent(10, 1, 'S'); take, rest = budget_split([small, ent(271, 2, 'B')], HOUR_CAP - RESERVE, {})
+    c4 = take and take[0]['id'] == 'S' and not take[0].get('_partial') and len(take) == 1 and rest[0]['id'] == 'B'
+    print(f"{'ok' if c4 else 'FAIL'}: small entry ahead lands whole; big one waits its turn (FIFO)"); ok &= c4
+    bad = dict(ent(150, 1), _partial=True)   # planted: oversized part carrying JSON
+    c5 = not chunk_ok(bad, {}, ent(150, 1))
+    print(f"{'ok' if c5 else 'FAIL'}: planted part of 151 files with JSON -> check rejects it"); ok &= c5
+    print('SELFTEST-CHUNKS', 'PASS' if ok else 'FAIL'); return 0 if ok else 1
 
 
 def read_head(api, st, force=False):
@@ -697,6 +748,7 @@ def main(a):
         brief = {k: (len(v) if isinstance(v, list) else v) for k, v in r.items()}
         brief['examples'] = {k: r[k][:5] for k in ('missing', 'stale', 'local', 'fix_failed') if r.get(k)}
         print(json.dumps(brief, indent=1)); return 0 if r.get('drift', 1) == 0 else 3
+    if a[0] == '--selftest-chunks': return selftest_chunks()
     if a[0] == '--dry-run': print(main_cycle(dry=True)); return 0
     os.makedirs(HID, exist_ok=True)
     os.environ['GH_CALLER'] = 'stage-writer'

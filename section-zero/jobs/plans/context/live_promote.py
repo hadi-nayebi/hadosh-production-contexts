@@ -33,7 +33,10 @@ GraphQL text/contents for large files); duplicate/traversal paths;
 missing base_blob_sha (built from unknown live state); new content
 identical to base (spool==base claimed as a change); fragment-structure
 change (adding/removing unit-*/skeleton fragment, or editing the root
-include list) without "structure_decision": "<ALLOCATION entry id>".
+include list) without "structure_decision": "<ALLOCATION entry id>". Structure = $include values,
+top-level keys, beat ids, unit ids, compared base blob vs new content (M3 2026-12-20); a pure
+asset path+sha swap inside a fragment is content, not structure. Optional per-file
+"base_local_file" supplies the live base bytes (else the repo mirror, else fail closed).
 
 LOAD GATE (ESC-B005-WAV-LIVE / RAVI_MISTAKES M-18, 2026-12-14): the live
 film did not load 07:40-08:29 EST because word-anchored pulses went live
@@ -63,7 +66,7 @@ Usage: live_promote.py check <manifest.json> | --selftest
 """
 import hashlib, json, os, re, shutil, subprocess, sys, tempfile
 
-FRAGMENT = re.compile(r"(unit-\d+|b\d{3}-\d{3})\.json$")
+FRAGMENT = re.compile(r"(unit-\d+|b\d{3}[a-z]?-\d{3}[a-z]?)\.json$")
 ROOT = "section-zero-b001-035.final.json"
 SHA = re.compile(r"^[0-9a-f]{7,40}$")
 
@@ -78,6 +81,71 @@ try:
     import verdict_rules
 except ImportError:  # gate fails closed below
     verdict_rules = None
+
+
+# STRUCTURE CHECK (M3, job-timing trial 2026-12-20): every edit to a fragment/root file used to be
+# called a "structure change" needing structure_decision, so a one-asset swap (one asset src+sha
+# inside b051-055.json) was refused although the include list was untouched. Now the gate compares
+# the STRUCTURE of the live base blob and the new content: every "$include" value (in order), the
+# top-level key set, the beat id sequence and the unit id sequence. Only a difference there (or an
+# added/removed fragment, or a base that cannot be read) needs structure_decision. Content edits
+# (assets, nodes, cameras, words) pass this check and still face every other gate (verdicts,
+# stretch scope, player load, Hadi approval). Base bytes come from "base_local_file" (git blob sha
+# must equal base_blob_sha) or the local repo mirror (git cat-file <base_blob_sha>); unreadable ->
+# fail closed (treated as structure change).
+MIRROR = os.environ.get("LP_MIRROR") or os.path.expanduser("~/workspace/section-zero/repo")
+
+
+def structure_sig(d):
+    inc = []
+    def walk(o):
+        if isinstance(o, dict):
+            for k, v in o.items():
+                if k == "$include": inc.append(json.dumps(v, sort_keys=True))
+                else: walk(v)
+        elif isinstance(o, list):
+            for v in o: walk(v)
+    walk(d)
+    ids = lambda key: [x.get("id") for x in (d.get(key) or []) if isinstance(x, dict) and "id" in x] \
+        if isinstance(d.get(key), list) else []
+    return {"includes": inc, "keys": sorted(d.keys()) if isinstance(d, dict) else [],
+            "beats": ids("beats"), "units": ids("units")}
+
+
+def base_bytes(f):
+    want = str(f.get("base_blob_sha", ""))
+    lf = f.get("base_local_file")
+    if lf and os.path.isfile(lf):
+        d = open(lf, "rb").read()
+        return d if gsha(d).startswith(want) else None
+    if SHA.match(want) and os.path.isdir(MIRROR):
+        try:
+            r = subprocess.run(["git", "-C", MIRROR, "cat-file", "blob", want], capture_output=True, timeout=60)
+            if r.returncode == 0 and gsha(r.stdout).startswith(want): return r.stdout
+        except Exception:
+            return None
+    return None
+
+
+def new_bytes(f, tree=None):
+    lf = f.get("local_file")
+    if lf and os.path.isfile(lf): return open(lf, "rb").read()
+    p = f.get("path", "")
+    if tree and p.startswith(SYS_PREFIX):
+        tf = os.path.join(tree, p[len(SYS_PREFIX):])
+        if os.path.isfile(tf): return open(tf, "rb").read()
+    return None
+
+
+def structure_change(f, tree=None):
+    """None if the file's structure is unchanged vs its live base, else the reason (str)."""
+    b, n = base_bytes(f), new_bytes(f, tree)
+    if b is None: return "base content unreadable (give base_local_file or fetch the mirror) - treated as structure change"
+    if n is None: return "new content unreadable - treated as structure change"
+    try: sb, sn = structure_sig(json.loads(b)), structure_sig(json.loads(n))
+    except Exception as e: return f"not parseable JSON ({e.__class__.__name__}) - treated as structure change"
+    diff = [k for k in sb if sb[k] != sn[k]]
+    return ("structure differs: " + ",".join(diff)) if diff else None
 
 
 def verdict_errors(m, vd=None, rl=None):
@@ -140,7 +208,8 @@ def check(m):
         if not SHA.match(str(f.get("base_blob_sha", ""))):
             errs.append(f"{p}: missing base_blob_sha (unknown live base)")
         if (FRAGMENT.search(p) or p.endswith(ROOT)) and not m.get("structure_decision"):
-            errs.append(f"{p}: fragment/root structure change needs structure_decision")
+            why = structure_change(f, m.get("load_tree"))
+            if why: errs.append(f"{p}: fragment/root structure change needs structure_decision ({why})")
         lf = f.get("local_file")
         if lf:
             if not os.path.isfile(lf):
@@ -282,6 +351,35 @@ def selftest():
          bool(verdict_errors(dict(scn, stretch={"beats": []}), V + "/", R + "/"))),
         ("top-level beats/scenes stretch form -> clear",
          not verdict_errors(dict(scn, beats=["B046", "B049", "B050"], scenes=["U4-SCENE"]), V + "/", R + "/")),
+    ]
+    # planted structure cases (M3 2026-12-20): one-asset swap inside a fragment is content, not structure
+    SD = tempfile.mkdtemp(prefix="lp_struct_")
+    def wj(name, obj):
+        fp = os.path.join(SD, name); open(fp, "w").write(json.dumps(obj, indent=1)); return fp
+    fb = {"beats": [{"id": "B055", "visual": {"nodes": [{"id": "n1", "asset": "yacht"}]}}],
+          "assets": {"yacht": {"src": "assets/u05/yacht.png", "sha256": "1" * 64}}, "nodes": {}}
+    fsw = json.loads(json.dumps(fb)); fsw["assets"]["yacht"] = {"src": "assets/u05/sloop.png", "sha256": "2" * 64}
+    fadd = json.loads(json.dumps(fb)); fadd["beats"].append({"id": "B055.1"})
+    rb = {"beats": [{"$include": "section-zero/b051-055.json#/beats"}], "assets": {"$include": ["section-zero/b051-055.json#/assets"]}}
+    rinc = {"beats": [{"$include": "section-zero/b051-055.json#/beats"}, {"$include": "section-zero/b056-060.json#/beats"}],
+            "assets": {"$include": ["section-zero/b051-055.json#/assets"]}}
+    pb, ps, pa = wj("b.json", fb), wj("sw.json", fsw), wj("add.json", fadd)
+    prb, pri = wj("rb.json", rb), wj("ri.json", rinc)
+    FP = SCENES_PREFIX + "section-zero/b051-055.json"; RP = SCENES_PREFIX + ROOT
+    def fe(base_f, new_f, path=FP, bsha=None):
+        return {"path": path, "base_blob_sha": bsha or gsha(open(base_f, "rb").read()),
+                "base_local_file": base_f, "local_file": new_f}
+    sm = lambda f: [e for e in check(dict(base, files=[f])) if "structure" in e]
+    vcases += [
+        ("one-asset path+sha swap inside fragment -> no structure refusal", not sm(fe(pb, ps))),
+        ("beat added to fragment -> structure refusal", any("beats" in e for e in sm(fe(pb, pa)))),
+        ("root include list changed -> structure refusal", any("includes" in e for e in sm(fe(prb, pri, RP)))),
+        ("root edit with same includes -> no structure refusal", not sm(fe(prb, prb, RP))),
+        ("base_local_file not matching base_blob_sha -> fail closed", bool(sm(fe(pb, ps, bsha="c" * 40)))),
+        ("asset swap still faces verdict gate (no units/stretch -> refused)",
+         any("verdict gate is mandatory" in e for e in check(dict(base, files=[fe(pb, ps)])))),
+        ("structure change WITH structure_decision -> no structure refusal",
+         not [e for e in check(dict(base, structure_decision="ALLOC-TEST", files=[fe(pb, pa)])) if "structure" in e]),
     ]
     for name, c in vcases:
         print(f"{'ok' if c else 'FAIL'}: {name}"); ok &= c
