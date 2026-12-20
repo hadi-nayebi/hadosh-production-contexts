@@ -3,3 +3,4 @@
 | sha256 | stage | score | verdict | hadi_ref | feedback | at |
 |---|---|---|---|---|---|---|
 | df2a23d25f0e723e06498e1ad68b4c72b61e18d4ba5726957f81c3ff969b3cdb | 80 | 80 | STAMP | HADI-U8-STAMP80-20261219-1720 | HADI_FEEDBACK_PDF-STAMP80-U08-ravi-ADOPT.md | 2026-12-19 17:19 |
+| 93aba98c63f9a92ae27796b62f6b95bb16a0bf361c990f15c591333e62ffdb68 | final | 100 | ACCEPT | HADI-U8-FINAL100-20261220-0344 | HADI-U8-FINAL100-20261220-0344.md | 2026-12-20 03:44 |

@@ -1,0 +1,18 @@
+[
+ {
+  "job_id": "SCENE-U8",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "vbuild/SCENE-U8: U8 scene/unit container (root scenes U8-S1..S4, scene_id on 15 U8 beats, unit-08 scenes + v38 FINAL 100 ref)",
+  "files": [
+   "system/scenes/section-zero-b001-035.final.json",
+   "system/scenes/section-zero/b076-080.json",
+   "system/scenes/section-zero/b081-082d.json",
+   "system/scenes/section-zero/unit-08.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "c1dd85579c01e1a160f02318a426af171fee1a6a"
+ }
+]

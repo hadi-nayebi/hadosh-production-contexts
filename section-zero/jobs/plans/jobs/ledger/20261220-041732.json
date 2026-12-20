@@ -1,0 +1,38 @@
+[
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261220-040557.json"
+  ],
+  "deletes": [],
+  "lines_added": 17,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch c1dd855 ledger (1 jobs)",
+  "enqueued_at": 1797757557.0775712
+ },
+ {
+  "job_id": "SWEEP-0417",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-08/STAMPS.md"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "STAMPS.md": [
+    288,
+    468
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
