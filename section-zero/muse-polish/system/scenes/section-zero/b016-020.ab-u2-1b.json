@@ -1,0 +1,7068 @@
+{
+ "_readme": [
+  "Fragment of section-zero-b001-035.final.json: beats B016-020 and the render subtrees / clips / signals / cues this stretch owns.",
+  "Paths (asset srcs, includes) are relative to the ROOT scene file. Joined by the generic $include (player.js)."
+ ],
+ "beats": [
+  {
+   "id": "B016",
+   "title": "Order by size",
+   "unit": "U02",
+   "purpose": "Order by size — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [],
+   "written": {
+    "narration": "Maybe we could choose the numbers more carefully. Suppose we put these three vessels in order by size. Now farther right means larger.",
+    "caption": "Maybe we could choose the numbers more carefully. Suppose we put these three vessels in order by size. Now farther right means larger.",
+    "on_screen_text": [
+     "2",
+     "4",
+     "8",
+     "canoe",
+     "yacht",
+     "galleon"
+    ],
+    "on_screen_text_note": "draft: needs Hadi - labels read from the cut frames"
+   },
+   "visual": {
+    "notes": "Bring in the wooden ruler and reconnect the same three models to it. The slider indicates increasing size toward the right.",
+    "layers": [
+     {
+      "layer": "teaching",
+      "why": "the brass rule folds away and the 2/4/8 line clears; a wooden size guide slides in and the three cards drop onto its stops in size order; the index arrow travels right, growing, as \"farther right means larger\" - draft: needs Hadi"
+     }
+    ],
+    "nodes": [
+     {
+      "id": "u2-twice-token-b016",
+      "type": "image",
+      "asset": "u02-twice-token-brass",
+      "box": [
+       731.5,
+       493,
+       181,
+       47
+      ],
+      "origin": [
+       0.5,
+       1
+      ],
+      "time": [
+       0.0,
+       0.6
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         0.0,
+         1.0
+        ],
+        [
+         0.2,
+         1.0
+        ],
+        [
+         0.55,
+         0.0,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "P14 end/P15: the token leaves with the brass rule as the rule folds away at the start of B016. plans/context/units/unit-02-APPROVED-v5.pdf P8-P14 + unit-02/desc_v5.json",
+      "src": "plans/context/units/unit-02-APPROVED-v5.pdf P8-P14 (APPROVED.md: quoted \"twice\" token on the number line between 4 and 8) | asset line u02-twice-token (PDF ink 20,54,40)",
+      "ab": "AB-U2-1 option B: restyled asset; option A uses u02-twice-token"
+     },
+     {
+      "id": "u2-twice-link-b016",
+      "type": "image",
+      "asset": "u02-twice-link-brass",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0.0,
+       0.6
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         0.0,
+         1.0
+        ],
+        [
+         0.2,
+         1.0
+        ],
+        [
+         0.55,
+         0.0,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "P14 end/P15: the drawn 4->8 link (fully revealed at B015 end) leaves with the token as the rule folds away; asset line u02-twice-link-overlay replaces W9's hand path, same window and fade.",
+      "src": "U2 v5 PDF P8-P14 via asset line (out/unit-02/REGISTRY.json, AB6 built, AR2 review-pass 15:21; W24 swap 2026-12-19)",
+      "ab": "AB-U2-1 option B: restyled asset; option A uses u02-twice-link-overlay"
+     }
+    ],
+    "keep_legacy_picture": true,
+    "keep_reason": "U2 v5 (plans/context/units/unit-02-APPROVED-v5.pdf, panels_v5) P15-P16: rule and line clear to an empty tray, size guide slides in with canoe/yacht/galleon, brass index arrow travels right - legacy matches (frames 2742-2953); token + link exit with the rule as beat nodes (U2-TWICE)."
+   },
+   "audio": {
+    "voice": "clean voice-only file(s), one per line: assets/opening/assets/size-order/voice-16.wav",
+    "music": "the real score (assets/audio/score/workshop-score.mp3); no stand-in beds",
+    "sfx": [],
+    "sfx_note": "no sound effects (Hadi, 2026-12-10)",
+    "clips": [
+     "voice-16"
+    ]
+   },
+   "status": "built in system (batch 4, section-zero-b001-020.json; awaiting Hadi review)",
+   "timing": {
+    "src": [
+     89.4158,
+     97.7818
+    ]
+   },
+   "src": "plans/context/units/unit-02/TRANSCRIPT_v1.md#B016"
+  },
+  {
+   "id": "B017",
+   "title": "The galleon’s earlier era",
+   "unit": "U02",
+   "purpose": "The galleon’s earlier era — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [
+    "M05"
+   ],
+   "written": {
+    "narration": "But a galleon also brings to mind an earlier era. Where on this size line could you move it to show that?",
+    "caption": "But a galleon also brings to mind an earlier era. Where on this size line could you move it to show that?",
+    "on_screen_text": [
+     "canoe",
+     "yacht",
+     "galleon",
+     "c. 1600"
+    ],
+    "on_screen_text_note": "draft: needs Hadi - labels read from the cut frames"
+   },
+   "words": [
+    {
+     "id": "B017.w01",
+     "word": "But",
+     "onset_s": 0.204
+    },
+    {
+     "id": "B017.w02",
+     "word": "a",
+     "onset_s": 0.414
+    },
+    {
+     "id": "B017.w03",
+     "word": "galleon",
+     "onset_s": 0.594
+    },
+    {
+     "id": "B017.w04",
+     "word": "also",
+     "onset_s": 1.074
+    },
+    {
+     "id": "B017.w05",
+     "word": "brings",
+     "onset_s": 1.294
+    },
+    {
+     "id": "B017.w06",
+     "word": "to",
+     "onset_s": 1.614
+    },
+    {
+     "id": "B017.w07",
+     "word": "mind",
+     "onset_s": 1.734
+    },
+    {
+     "id": "B017.w08",
+     "word": "an",
+     "onset_s": 1.894
+    },
+    {
+     "id": "B017.w09",
+     "word": "earlier",
+     "onset_s": 2.054
+    },
+    {
+     "id": "B017.w10",
+     "word": "era.",
+     "onset_s": 2.394
+    },
+    {
+     "id": "B017.w11",
+     "word": "Where",
+     "onset_s": 3.394
+    },
+    {
+     "id": "B017.w12",
+     "word": "on",
+     "onset_s": 3.394
+    },
+    {
+     "id": "B017.w13",
+     "word": "this",
+     "onset_s": 3.594
+    },
+    {
+     "id": "B017.w14",
+     "word": "size",
+     "onset_s": 3.714
+    },
+    {
+     "id": "B017.w15",
+     "word": "line",
+     "onset_s": 3.994
+    },
+    {
+     "id": "B017.w16",
+     "word": "could",
+     "onset_s": 4.314
+    },
+    {
+     "id": "B017.w17",
+     "word": "you",
+     "onset_s": 4.514
+    },
+    {
+     "id": "B017.w18",
+     "word": "move",
+     "onset_s": 4.634
+    },
+    {
+     "id": "B017.w19",
+     "word": "it",
+     "onset_s": 4.894
+    },
+    {
+     "id": "B017.w20",
+     "word": "to",
+     "onset_s": 5.014
+    },
+    {
+     "id": "B017.w21",
+     "word": "show",
+     "onset_s": 5.154
+    },
+    {
+     "id": "B017.w22",
+     "word": "that?",
+     "onset_s": 5.314
+    }
+   ],
+   "visual": {
+    "notes": "Unfurl the date tag above galleon and keep its size position visible. Hold the tray and the date through the question.",
+    "layers": [
+     {
+      "layer": "teaching",
+      "why": "a dated tag on a brass clip drops above the galleon and unfurls to read c. 1600; a glint runs along the guide's groove on \"this size line\"; small era wings appear on the index - draft: needs Hadi"
+     }
+    ],
+    "keep_legacy_picture": true,
+    "keep_reason": "U2 v5 (plans/context/units/unit-02-APPROVED-v5.pdf, panels_v5) P17-P18: cream 'c. 1600' tag on a brass clip drops above the galleon; carriage marker with left/right arrows under the galleon on the guide PROVISIONAL: matched from the panel text only, legacy frames NOT yet compared (capture OOM 2026-12-19 19:1x-19:41); confirm on G6 frames before landing."
+   },
+   "audio": {
+    "voice": "clean voice-only file(s), one per line: assets/opening/assets/era-question/voice-17.wav",
+    "music": "the real score (assets/audio/score/workshop-score.mp3); no stand-in beds",
+    "sfx": [],
+    "sfx_note": "no sound effects (Hadi, 2026-12-10)",
+    "clips": [
+     "voice-17"
+    ]
+   },
+   "status": "built in system (batch 4, section-zero-b001-020.json; awaiting Hadi review)",
+   "timing": {
+    "src": [
+     97.7818,
+     104.8818
+    ]
+   },
+   "src": "plans/context/units/unit-02/TRANSCRIPT_v1.md#B017"
+  },
+  {
+   "id": "B018",
+   "title": "Try left and right",
+   "unit": "U02",
+   "purpose": "Try left and right — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [
+    "M05"
+   ],
+   "written": {
+    "narration": "Move it left and the size number gets smaller. Move it right and it gets larger. Both moves change what we’re saying about size.",
+    "caption": "Move it left and the size number gets smaller. Move it right and it gets larger. Both moves change what we're saying about size.",
+    "on_screen_text": [
+     "canoe",
+     "yacht",
+     "galleon",
+     "c. 1600"
+    ],
+    "on_screen_text_note": "draft: needs Hadi - labels read from the cut frames"
+   },
+   "visual": {
+    "notes": "The galleon marker moves left and right on the size rail. The original solid galleon nameplate rides above the slider. The marker and direction arrow stay visible through both moves.",
+    "layers": [
+     {
+      "layer": "teaching",
+      "why": "the galleon label is picked up on a carriage and slid left (an impression is stamped), then right (a second impression), with the index arrows pointing the way; the label rides on the marker as in the cut (faithful; the B018 galleon polish is a separate file pending Hadi) - draft: needs Hadi"
+     }
+    ],
+    "keep_legacy_picture": true,
+    "keep_reason": "U2 v5 (plans/context/units/unit-02-APPROVED-v5.pdf, panels_v5) P19-P21: galleon label slides left on its carriage, back right with the marker and teal arrow, ends at the right end, tag stays PROVISIONAL: matched from the panel text only, legacy frames NOT yet compared (capture OOM 2026-12-19 19:1x-19:41); confirm on G6 frames before landing."
+   },
+   "audio": {
+    "voice": "clean voice-only file(s), one per line: assets/opening/review-source/voice-18-revised.wav",
+    "music": "the real score (assets/audio/score/workshop-score.mp3); no stand-in beds",
+    "sfx": [],
+    "sfx_note": "no sound effects (Hadi, 2026-12-10)",
+    "clips": [
+     "voice-18"
+    ]
+   },
+   "status": "built in system (batch 4, section-zero-b001-020.json; awaiting Hadi review)",
+   "timing": {
+    "src": [
+     104.8818,
+     112.8488
+    ]
+   },
+   "src": "plans/context/units/unit-02/TRANSCRIPT_v1.md#B018"
+  },
+  {
+   "id": "B019",
+   "title": "What one number does",
+   "unit": "U02",
+   "purpose": "What one number does — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [],
+   "written": {
+    "narration": "So one number can identify a word. And if we assign the numbers by one property, their order can express one aspect of meaning.",
+    "caption": "So one number can identify a word. And if we assign the numbers by one property, their order can express one aspect of meaning.",
+    "on_screen_text": [
+     "4",
+     "yacht",
+     "canoe",
+     "galleon",
+     "c. 1600"
+    ],
+    "on_screen_text_note": "draft: needs Hadi - labels read from the cut frames"
+   },
+   "visual": {
+    "notes": "Keep the three labels and vessels aligned above the horizontal size rail. The lower comparison track reinforces the order from small to large.",
+    "layers": [
+     {
+      "layer": "teaching",
+      "why": "the 4 counter tags yacht again (recognised plaque); the guide is replaced by an order register whose three keys turn green as a reader passes canoe, yacht, galleon - draft: needs Hadi"
+     }
+    ],
+    "keep_legacy_picture": true,
+    "keep_reason": "U2 v5 (plans/context/units/unit-02-APPROVED-v5.pdf, panels_v5) P22-P23: yacht tag turns dark green with the 4 counter tied beside it, then the order register with three teal keys and brass keeper on the galleon's key PROVISIONAL: matched from the panel text only, legacy frames NOT yet compared (capture OOM 2026-12-19 19:1x-19:41); confirm on G6 frames before landing."
+   },
+   "audio": {
+    "voice": "clean voice-only file(s), one per line: assets/opening/assets/word-and-order/voice-19.wav",
+    "music": "the real score (assets/audio/score/workshop-score.mp3); no stand-in beds",
+    "sfx": [],
+    "sfx_note": "no sound effects (Hadi, 2026-12-10)",
+    "clips": [
+     "voice-19"
+    ]
+   },
+   "status": "built in system (batch 4, section-zero-b001-020.json; awaiting Hadi review)",
+   "timing": {
+    "src": [
+     112.8488,
+     122.89315
+    ]
+   },
+   "src": "plans/context/units/unit-02/TRANSCRIPT_v1.md#B019"
+  },
+  {
+   "id": "B020",
+   "title": "The next question",
+   "unit": "U02",
+   "purpose": "The next question — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [
+    "M05"
+   ],
+   "written": {
+    "narration": "We want to build a map of meaning for all words. What could we add to represent the galleon’s size and era independently?",
+    "caption": "We want to build a map of meaning for all words. What could we add to represent the galleon's size and era independently?",
+    "on_screen_text": [
+     "canoe",
+     "yacht",
+     "galleon",
+     "c. 1600"
+    ],
+    "on_screen_text_note": "draft: needs Hadi - labels read from the cut frames"
+   },
+   "words": [
+    {
+     "id": "B020.w01",
+     "word": "We",
+     "onset_s": 0.313
+    },
+    {
+     "id": "B020.w02",
+     "word": "want",
+     "onset_s": 0.383
+    },
+    {
+     "id": "B020.w03",
+     "word": "to",
+     "onset_s": 0.523
+    },
+    {
+     "id": "B020.w04",
+     "word": "build",
+     "onset_s": 0.603
+    },
+    {
+     "id": "B020.w05",
+     "word": "a",
+     "onset_s": 0.843
+    },
+    {
+     "id": "B020.w06",
+     "word": "map",
+     "onset_s": 1.003
+    },
+    {
+     "id": "B020.w07",
+     "word": "of",
+     "onset_s": 1.283
+    },
+    {
+     "id": "B020.w08",
+     "word": "meaning",
+     "onset_s": 1.463
+    },
+    {
+     "id": "B020.w09",
+     "word": "for",
+     "onset_s": 1.723
+    },
+    {
+     "id": "B020.w10",
+     "word": "all",
+     "onset_s": 2.043
+    },
+    {
+     "id": "B020.w11",
+     "word": "words.",
+     "onset_s": 2.303
+    },
+    {
+     "id": "B020.w12",
+     "word": "What",
+     "onset_s": 3.283
+    },
+    {
+     "id": "B020.w13",
+     "word": "could",
+     "onset_s": 3.323
+    },
+    {
+     "id": "B020.w14",
+     "word": "we",
+     "onset_s": 3.443
+    },
+    {
+     "id": "B020.w15",
+     "word": "add",
+     "onset_s": 3.563
+    },
+    {
+     "id": "B020.w16",
+     "word": "to",
+     "onset_s": 3.763
+    },
+    {
+     "id": "B020.w17",
+     "word": "represent",
+     "onset_s": 3.983
+    },
+    {
+     "id": "B020.w18",
+     "word": "the",
+     "onset_s": 4.423
+    },
+    {
+     "id": "B020.w19",
+     "word": "galleon’s",
+     "onset_s": 4.603
+    },
+    {
+     "id": "B020.w20",
+     "word": "size",
+     "onset_s": 4.943
+    },
+    {
+     "id": "B020.w21",
+     "word": "and",
+     "onset_s": 5.243
+    },
+    {
+     "id": "B020.w22",
+     "word": "era",
+     "onset_s": 5.623
+    },
+    {
+     "id": "B020.w23",
+     "word": "independently?",
+     "onset_s": 5.863
+    }
+   ],
+   "visual": {
+    "notes": "Hold the size rail and green marker beneath galleon. The leaf and key illustration is visible at the left. Leave the question open before adding the plane.",
+    "layers": [
+     {
+      "layer": "teaching",
+      "why": "a leaf card and a key card fold open at the left (meaning, key); a keeper latches over the galleon's size key and a ribbon drops from the date tag; the question is left open - draft: needs Hadi"
+     }
+    ],
+    "keep_legacy_picture": true,
+    "keep_reason": "U2 v5 panels P24-P25 (panels_v5/p23.jpg P24, p24.jpg P25): legacy tray/register/c.1600 tag kept, upgraded with beat nodes (W22, W18 REJECT fix): leaf+key cards enter on 'build' 0.60-1.75 fully open before P24 moment 2.388 (legacy atlas clock-frozen until beat-local 2.842, cards only ~3.54); canoe/yacht/galleon vessels+labels held sharp at legacy geometry 0-8.501 through P25 moment 6.888 and beat end over tray-clear/blur underlay. Existing assets only, no new images. Confirm on G6 frames before landing. W26: keeper latches on 'size' 4.943-5.343 and ribbon drops on 'era' 5.623-6.063 at exact legacy geometry (legacy closing-size/closing-era under frozen clock only reach ~8.10/after beat end), both landed before P25 moment 6.888 and held to end; reader cap + era hinge duplicated on top for legacy z-order, keeper shadow fades 8.05-8.45 as legacy registers.",
+    "nodes": [
+     {
+      "id": "b020-vessels-hold",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       8.501
+      ],
+      "why": "W22 REJECT fix: canoe/yacht/galleon vessels+labels held sharp at their legacy tray geometry through B020 end (P25 moment beat-local 6.888 and beyond), over the tray-clear/background-blur underlay (VERIFY.md P25 DIFF). Exact duplicate of the legacy stickers/labels, so no change where the legacy picture already holds them; existing assets only.",
+      "children": [
+       {
+        "id": "b020-hold-canoe",
+        "type": "image",
+        "asset": "sticker-canoe-rank",
+        "box": [
+         356.0,
+         271.56756756756755,
+         148,
+         87.43243243243244
+        ],
+        "time": [
+         0,
+         8.501
+        ],
+        "tracks": {},
+        "src": "plans/context/units/unit-02-APPROVED-v5.pdf P24-P25 (panels_v5/p23.jpg P24, p24.jpg P25) + unit-02/VERIFY.md P24/P25 DIFF row 45239; W18 audit REJECT fix W22"
+       },
+       {
+        "id": "b020-hold-label-canoe",
+        "type": "image",
+        "asset": "canoe-stone-glazed",
+        "box": [
+         346.5,
+         337.0,
+         166,
+         77
+        ],
+        "time": [
+         0,
+         8.501
+        ],
+        "tracks": {},
+        "src": "plans/context/units/unit-02-APPROVED-v5.pdf P24-P25 (panels_v5/p23.jpg P24, p24.jpg P25) + unit-02/VERIFY.md P24/P25 DIFF row 45239; W18 audit REJECT fix W22"
+       },
+       {
+        "id": "b020-hold-yacht",
+        "type": "image",
+        "asset": "sticker-yacht-rank",
+        "box": [
+         585.0,
+         162.2569,
+         218,
+         201.5
+        ],
+        "time": [
+         0,
+         8.501
+        ],
+        "tracks": {},
+        "src": "plans/context/units/unit-02-APPROVED-v5.pdf P24-P25 (panels_v5/p23.jpg P24, p24.jpg P25) + unit-02/VERIFY.md P24/P25 DIFF row 45239; W18 audit REJECT fix W22"
+       },
+       {
+        "id": "b020-hold-label-yacht",
+        "type": "image",
+        "asset": "yacht-stone-glazed",
+        "box": [
+         616.0,
+         337.0,
+         156,
+         77
+        ],
+        "time": [
+         0,
+         8.501
+        ],
+        "tracks": {},
+        "src": "plans/context/units/unit-02-APPROVED-v5.pdf P24-P25 (panels_v5/p23.jpg P24, p24.jpg P25) + unit-02/VERIFY.md P24/P25 DIFF row 45239; W18 audit REJECT fix W22"
+       },
+       {
+        "id": "b020-hold-galleon",
+        "type": "image",
+        "asset": "sticker-galleon-rank",
+        "box": [
+         834.0,
+         123.47999999999999,
+         248,
+         235.52
+        ],
+        "time": [
+         0,
+         8.501
+        ],
+        "tracks": {
+         "scale": {
+          "base": 1,
+          "add": [
+           {
+            "signal": "pulse-galleon-b020",
+            "out": "scale",
+            "gain": 1
+           }
+          ]
+         }
+        },
+        "src": "plans/context/units/unit-02-APPROVED-v5.pdf P24-P25 (panels_v5/p23.jpg P24, p24.jpg P25) + unit-02/VERIFY.md P24/P25 DIFF row 45239; W18 audit REJECT fix W22"
+       },
+       {
+        "id": "b020-hold-label-galleon",
+        "type": "image",
+        "asset": "galleon-stone-glazed",
+        "box": [
+         867.0,
+         338.0,
+         182,
+         77
+        ],
+        "time": [
+         0,
+         8.501
+        ],
+        "tracks": {},
+        "src": "plans/context/units/unit-02-APPROVED-v5.pdf P24-P25 (panels_v5/p23.jpg P24, p24.jpg P25) + unit-02/VERIFY.md P24/P25 DIFF row 45239; W18 audit REJECT fix W22"
+       }
+      ],
+      "src": "plans/context/units/unit-02-APPROVED-v5.pdf P24-P25 (panels_v5/p23.jpg P24, p24.jpg P25) + unit-02/VERIFY.md P24/P25 DIFF row 45239; W18 audit REJECT fix W22"
+     },
+     {
+      "id": "b020-leaf-key-cards",
+      "type": "group",
+      "box": [
+       19,
+       336,
+       218,
+       213
+      ],
+      "time": [
+       0.55,
+       8.501
+      ],
+      "why": "W22 REJECT fix: leaf card + key card enter on 'build' (B020.w04 onset 0.603) mirroring the legacy closing-atlas rise/fold (y 752->336, x -1->19, angle -9->-3.2, cover turn -179.5->0) compressed to beat-local 0.60-1.75, fully open before the P24 moment (beat-local 2.388, panels_v5/p23.jpg). Legacy atlas cannot do this: its parent clock freezes subtree local time at 120.433 until source 125.735 (beat-local 2.842), so closing-build (121.134) is only reached at beat-local ~3.54. Same final geometry/assets as legacy closing-atlas, so the later legacy copy registers exactly underneath. Existing assets only.",
+      "tracks": {
+       "y": [
+        [
+         0.6,
+         752
+        ],
+        [
+         1.45,
+         336,
+         "smooth"
+        ]
+       ],
+       "x": [
+        [
+         0.6,
+         -1
+        ],
+        [
+         1.45,
+         19,
+         "smooth"
+        ]
+       ],
+       "angle": [
+        [
+         0.6,
+         -9
+        ],
+        [
+         1.45,
+         -3.2,
+         "smooth"
+        ]
+       ]
+      },
+      "children": [
+       {
+        "id": "b020-card-shadow-leaf",
+        "type": "image",
+        "asset": "closing-leaf-page-shadow",
+        "box": [
+         2.4,
+         3,
+         109,
+         213
+        ],
+        "time": [
+         0.55,
+         8.501
+        ],
+        "tracks": {
+         "opacity": [
+          [
+           0.55,
+           0.46
+          ],
+          [
+           3.4,
+           0.46
+          ],
+          [
+           3.9,
+           0,
+           "smooth"
+          ]
+         ],
+         "blur": 2.1
+        },
+        "src": "plans/context/units/unit-02-APPROVED-v5.pdf P24-P25 (panels_v5/p23.jpg P24, p24.jpg P25) + unit-02/VERIFY.md P24/P25 DIFF row 45239; W18 audit REJECT fix W22"
+       },
+       {
+        "id": "b020-card-shadow-key",
+        "type": "image",
+        "asset": "closing-key-page-shadow",
+        "box": [
+         111.1,
+         2.7,
+         109,
+         213
+        ],
+        "time": [
+         0.55,
+         8.501
+        ],
+        "tracks": {
+         "opacity": [
+          [
+           0.55,
+           0.46
+          ],
+          [
+           3.4,
+           0.46
+          ],
+          [
+           3.9,
+           0,
+           "smooth"
+          ]
+         ],
+         "blur": 2.1
+        },
+        "src": "plans/context/units/unit-02-APPROVED-v5.pdf P24-P25 (panels_v5/p23.jpg P24, p24.jpg P25) + unit-02/VERIFY.md P24/P25 DIFF row 45239; W18 audit REJECT fix W22"
+       },
+       {
+        "id": "b020-card-leaf",
+        "type": "image",
+        "asset": "closing-leaf-page",
+        "box": [
+         0,
+         0,
+         109,
+         213
+        ],
+        "time": [
+         0.55,
+         8.501
+        ],
+        "tracks": {},
+        "src": "plans/context/units/unit-02-APPROVED-v5.pdf P24-P25 (panels_v5/p23.jpg P24, p24.jpg P25) + unit-02/VERIFY.md P24/P25 DIFF row 45239; W18 audit REJECT fix W22"
+       },
+       {
+        "id": "b020-card-cover",
+        "type": "image",
+        "asset": "closing-cloth",
+        "box": [
+         109,
+         0,
+         109,
+         213
+        ],
+        "time": [
+         0.55,
+         1.35
+        ],
+        "tracks": {
+         "turn": [
+          [
+           0.95,
+           -179.5
+          ],
+          [
+           1.35,
+           -90,
+           "smooth"
+          ]
+         ]
+        },
+        "src": "plans/context/units/unit-02-APPROVED-v5.pdf P24-P25 (panels_v5/p23.jpg P24, p24.jpg P25) + unit-02/VERIFY.md P24/P25 DIFF row 45239; W18 audit REJECT fix W22"
+       },
+       {
+        "id": "b020-card-key",
+        "type": "image",
+        "asset": "closing-key-page",
+        "box": [
+         109,
+         0,
+         109,
+         213
+        ],
+        "time": [
+         1.35,
+         8.501
+        ],
+        "tracks": {
+         "turn": [
+          [
+           1.35,
+           -90
+          ],
+          [
+           1.75,
+           0,
+           "smooth"
+          ]
+         ]
+        },
+        "src": "plans/context/units/unit-02-APPROVED-v5.pdf P24-P25 (panels_v5/p23.jpg P24, p24.jpg P25) + unit-02/VERIFY.md P24/P25 DIFF row 45239; W18 audit REJECT fix W22"
+       },
+       {
+        "id": "b020-card-spine",
+        "type": "image",
+        "asset": "closing-spine",
+        "box": [
+         103.4,
+         0.2,
+         11,
+         212.5
+        ],
+        "time": [
+         0.55,
+         8.501
+        ],
+        "tracks": {},
+        "src": "plans/context/units/unit-02-APPROVED-v5.pdf P24-P25 (panels_v5/p23.jpg P24, p24.jpg P25) + unit-02/VERIFY.md P24/P25 DIFF row 45239; W18 audit REJECT fix W22"
+       }
+      ],
+      "src": "plans/context/units/unit-02-APPROVED-v5.pdf P24-P25 (panels_v5/p23.jpg P24, p24.jpg P25) + unit-02/VERIFY.md P24/P25 DIFF row 45239; W18 audit REJECT fix W22"
+     },
+     {
+      "id": "b020-keeper-ribbon",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       4.9,
+       8.501
+      ],
+      "why": "W26 keeper/ribbon timing fix: panel P25 (panels_v5/p24.jpg, moment beat-local 6.888) holds the brass keeper latched over the galleon size key and the red ribbon dropped from the c.1600 tag hinge; P24 (p23.jpg) has neither. Legacy closing-keeper (closing-size 125.694) / closing-ribbon (closing-era 126.314) sit under the teaching clock frozen at local 120.433 until source 125.735 (beat-local 2.842), so legacy keeper only pitches in ~beat-local 8.10 and ribbon after beat end (8.501). Beat-local overlay at exact legacy final geometry, mirroring legacy animation: keeper pitches -89->0 on 'size' (B020.w20 onset 4.943) 4.943-5.343, ribbon stretchY 0.04->1 on 'era' (B020.w22 onset 5.623) 5.623-6.063, both fully landed before P25 moment 6.888 and held to beat end. recap-reader cap and era-hinge duplicated on top at legacy geometry to preserve legacy z-order (cap over keeper arms, hinge over ribbon top); no duplicate shadows for those. Keeper shadow fades 8.05-8.45 as the legacy keeper/shadow registers underneath at the same geometry; ribbon legacy copy never enters the beat, so ribbon holds opaque to end. Existing assets only, legacy nodes untouched.",
+      "children": [
+       {
+        "id": "b020-keeper-shadow",
+        "type": "image",
+        "asset": "closing-keeper-shadow",
+        "box": [
+         921.2,
+         474.6,
+         76,
+         47
+        ],
+        "time": [
+         4.943,
+         8.501
+        ],
+        "origin": [
+         0.5,
+         0
+        ],
+        "tracks": {
+         "pitch": [
+          [
+           4.943,
+           -89
+          ],
+          [
+           5.343,
+           0,
+           "smooth"
+          ]
+         ],
+         "y": [
+          [
+           4.943,
+           482.6
+          ],
+          [
+           5.343,
+           474.6,
+           "smooth"
+          ]
+         ],
+         "opacity": [
+          [
+           4.943,
+           0.49
+          ],
+          [
+           8.05,
+           0.49
+          ],
+          [
+           8.45,
+           0,
+           "smooth"
+          ]
+         ],
+         "blur": [
+          [
+           4.943,
+           4
+          ],
+          [
+           5.343,
+           1.05,
+           "smooth"
+          ]
+         ]
+        },
+        "src": "plans/context/units/unit-02-APPROVED-v5.pdf P25 (panels_v5/p24.jpg) vs P24 (p23.jpg); W26 keeper/ribbon timing fix"
+       },
+       {
+        "id": "b020-keeper",
+        "type": "image",
+        "asset": "closing-keeper",
+        "box": [
+         920,
+         472,
+         76,
+         47
+        ],
+        "time": [
+         4.943,
+         8.501
+        ],
+        "origin": [
+         0.5,
+         0
+        ],
+        "tracks": {
+         "pitch": [
+          [
+           4.943,
+           -89
+          ],
+          [
+           5.343,
+           0,
+           "smooth"
+          ]
+         ],
+         "brightness": [
+          [
+           4.943,
+           0.74
+          ],
+          [
+           5.343,
+           1,
+           "smooth"
+          ]
+         ]
+        },
+        "src": "plans/context/units/unit-02-APPROVED-v5.pdf P25 (panels_v5/p24.jpg) vs P24 (p23.jpg); W26 keeper/ribbon timing fix"
+       },
+       {
+        "id": "b020-keeper-reader-cap",
+        "type": "image",
+        "asset": "recap-reader",
+        "box": [
+         933.5,
+         458.5,
+         49,
+         35
+        ],
+        "time": [
+         4.943,
+         8.501
+        ],
+        "tracks": {},
+        "src": "plans/context/units/unit-02-APPROVED-v5.pdf P25 (panels_v5/p24.jpg) vs P24 (p23.jpg); W26 keeper/ribbon timing fix"
+       },
+       {
+        "id": "b020-ribbon-shadow",
+        "type": "image",
+        "asset": "closing-ribbon-shadow",
+        "box": [
+         865.8,
+         152,
+         23,
+         41
+        ],
+        "time": [
+         5.623,
+         8.501
+        ],
+        "origin": [
+         0.5,
+         0
+        ],
+        "tracks": {
+         "stretchY": [
+          [
+           5.623,
+           0.04
+          ],
+          [
+           6.063,
+           1,
+           "smooth"
+          ]
+         ],
+         "opacity": 0.48,
+         "blur": 1.2
+        },
+        "src": "plans/context/units/unit-02-APPROVED-v5.pdf P25 (panels_v5/p24.jpg) vs P24 (p23.jpg); W26 keeper/ribbon timing fix"
+       },
+       {
+        "id": "b020-ribbon",
+        "type": "image",
+        "asset": "closing-ribbon",
+        "box": [
+         864.3,
+         150.5,
+         23,
+         41
+        ],
+        "time": [
+         5.623,
+         8.501
+        ],
+        "origin": [
+         0.5,
+         0
+        ],
+        "tracks": {
+         "stretchY": [
+          [
+           5.623,
+           0.04
+          ],
+          [
+           6.063,
+           1,
+           "smooth"
+          ]
+         ]
+        },
+        "src": "plans/context/units/unit-02-APPROVED-v5.pdf P25 (panels_v5/p24.jpg) vs P24 (p23.jpg); W26 keeper/ribbon timing fix"
+       },
+       {
+        "id": "b020-ribbon-hinge",
+        "type": "image",
+        "asset": "era-hinge",
+        "box": [
+         862,
+         124,
+         28,
+         39
+        ],
+        "time": [
+         5.623,
+         8.501
+        ],
+        "tracks": {},
+        "src": "plans/context/units/unit-02-APPROVED-v5.pdf P25 (panels_v5/p24.jpg) vs P24 (p23.jpg); W26 keeper/ribbon timing fix"
+       }
+      ],
+      "src": "plans/context/units/unit-02-APPROVED-v5.pdf P25 (panels_v5/p24.jpg) vs P24 (p23.jpg); W26 keeper/ribbon timing fix"
+     }
+    ],
+    "landings": [
+     {
+      "id": "leaf-key-cards-in",
+      "word": "B020.w04",
+      "at": 0.603,
+      "panel": "U2 v5 P24 (panels_v5/p23.jpg)",
+      "what": "leaf+key cards rise/fold open at left 0.60-1.75, fully in before P24 moment beat-local 2.388"
+     },
+     {
+      "id": "vessels-labels-hold",
+      "word": "B020.w23",
+      "at": 5.863,
+      "panel": "U2 v5 P25 (panels_v5/p24.jpg)",
+      "what": "canoe/yacht/galleon vessels+labels held sharp through P25 moment 6.888 to beat end 8.501"
+     },
+     {
+      "id": "keeper-latch",
+      "word": "B020.w20",
+      "at": 4.943,
+      "panel": "U2 v5 P25 (panels_v5/p24.jpg)",
+      "what": "brass keeper pitches/latches over galleon size key 4.943-5.343 at legacy geometry [920,472,76x47], held through P25 moment 6.888 to beat end; shadow fades 8.05-8.45 as legacy registers"
+     },
+     {
+      "id": "ribbon-drop",
+      "word": "B020.w22",
+      "at": 5.623,
+      "panel": "U2 v5 P25 (panels_v5/p24.jpg)",
+      "what": "red ribbon stretch-drops from c.1600 tag hinge 5.623-6.063 at legacy geometry [864.3,150.5,23x41], held through P25 moment 6.888 to beat end"
+     }
+    ],
+    "landings_note": "at = beat-local word onset from this fragment's words table."
+   },
+   "audio": {
+    "voice": "clean voice-only file(s), one per line: assets/opening/assets/closing-question/voice-20.wav",
+    "music": "the real score (assets/audio/score/workshop-score.mp3); no stand-in beds",
+    "sfx": [],
+    "sfx_note": "no sound effects (Hadi, 2026-12-10)",
+    "clips": [
+     "voice-20"
+    ]
+   },
+   "status": "built in system (batch 4, section-zero-b001-020.json; awaiting Hadi review)",
+   "timing": {
+    "src": [
+     122.89315,
+     131.39415
+    ]
+   },
+   "src": "plans/context/units/unit-02/TRANSCRIPT_v1.md#B020"
+  }
+ ],
+ "nodes": {
+  "in-teaching-surface-2": [
+   {
+    "id": "ordinal-guide",
+    "type": "group",
+    "box": [
+     298,
+     409,
+     1,
+     1
+    ],
+    "time": [
+     "size-more",
+     "closing-cut"
+    ],
+    "children": [
+     {
+      "id": "ordinal-guide-shadow",
+      "type": "image",
+      "asset": "size-guide-shadow",
+      "box": [
+       0,
+       0,
+       800,
+       142
+      ],
+      "time": [
+       "size-more",
+       "closing-cut"
+      ],
+      "tracks": {
+       "x": 1.5,
+       "y": 3.0,
+       "opacity": 0.44,
+       "blur": 1.5,
+       "stretchY": {
+        "base": 1,
+        "add": [
+         {
+          "signal": "pulse-guide-b017",
+          "out": "scale",
+          "gain": 1
+         }
+        ]
+       }
+      },
+      "origin": [
+       0.5,
+       0.5
+      ]
+     },
+     {
+      "id": "ordinal-guide-body",
+      "type": "image",
+      "asset": "size-guide",
+      "box": [
+       0,
+       0,
+       800,
+       142
+      ],
+      "time": [
+       "size-more",
+       "closing-cut"
+      ],
+      "tracks": {
+       "stretchY": {
+        "base": 1,
+        "add": [
+         {
+          "signal": "pulse-guide-b017",
+          "out": "scale",
+          "gain": 1
+         }
+        ]
+       }
+      },
+      "origin": [
+       0.5,
+       0.5
+      ]
+     },
+     {
+      "id": "registered-stop-canoe",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1,
+       1
+      ],
+      "time": [
+       "size-more",
+       "closing-cut"
+      ],
+      "children": [
+       {
+        "id": "socket-canoe",
+        "type": "image",
+        "asset": "size-stop",
+        "box": [
+         -12,
+         17,
+         24,
+         66
+        ],
+        "time": [
+         "size-more",
+         "closing-cut"
+        ],
+        "tracks": {}
+       }
+      ],
+      "tracks": {
+       "x": [
+        [
+         0.0,
+         132,
+         "linear"
+        ],
+        [
+         0.0167,
+         132,
+         "linear"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "registered-stop-yacht",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1,
+       1
+      ],
+      "time": [
+       "size-more",
+       "closing-cut"
+      ],
+      "children": [
+       {
+        "id": "socket-yacht",
+        "type": "image",
+        "asset": "size-stop",
+        "box": [
+         -12,
+         17,
+         24,
+         66
+        ],
+        "time": [
+         "size-more",
+         "closing-cut"
+        ],
+        "tracks": {}
+       }
+      ],
+      "tracks": {
+       "x": [
+        [
+         0.0,
+         396,
+         "linear"
+        ],
+        [
+         0.0167,
+         396,
+         "linear"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "registered-stop-galleon",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1,
+       1
+      ],
+      "time": [
+       "size-more",
+       "closing-cut"
+      ],
+      "children": [
+       {
+        "id": "socket-galleon",
+        "type": "image",
+        "asset": "size-stop",
+        "box": [
+         -12,
+         17,
+         24,
+         66
+        ],
+        "time": [
+         "size-more",
+         "closing-cut"
+        ],
+        "tracks": {}
+       }
+      ],
+      "tracks": {
+       "x": [
+        [
+         0.0,
+         660,
+         "linear"
+        ],
+        [
+         0.0167,
+         660,
+         "linear"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "ordinal-index",
+      "type": "group",
+      "box": [
+       0,
+       72,
+       1,
+       1
+      ],
+      "time": [
+       "size-more",
+       [
+        "recap-and",
+        1.09
+       ]
+      ],
+      "children": [
+       {
+        "id": "era-travel-right",
+        "type": "group",
+        "box": [
+         2,
+         -15,
+         82,
+         30
+        ],
+        "time": [
+         "era-move",
+         "closing-cut"
+        ],
+        "children": [
+         {
+          "id": "era-wing-shadow-right",
+          "type": "image",
+          "asset": "era-travel-right-shadow",
+          "box": [
+           1,
+           1.4,
+           82,
+           30
+          ],
+          "time": [
+           "era-move",
+           "closing-cut"
+          ],
+          "tracks": {
+           "opacity": 0.48,
+           "blur": 1.1
+          }
+         },
+         {
+          "id": "era-wing-right",
+          "type": "image",
+          "asset": "era-travel-right",
+          "box": [
+           0,
+           0,
+           82,
+           30
+          ],
+          "time": [
+           "era-move",
+           "closing-cut"
+          ],
+          "tracks": {}
+         }
+        ],
+        "tracks": {
+         "stretchX": [
+          [
+           99.197133,
+           0.05
+          ],
+          [
+           99.203837,
+           0.050489,
+           "linear"
+          ],
+          [
+           99.237171,
+           0.066585,
+           "linear"
+          ],
+          [
+           99.270504,
+           0.102877,
+           "linear"
+          ],
+          [
+           99.303837,
+           0.155872,
+           "linear"
+          ],
+          [
+           99.33717,
+           0.222079,
+           "linear"
+          ],
+          [
+           99.370504,
+           0.298006,
+           "linear"
+          ],
+          [
+           99.403837,
+           0.38016,
+           "linear"
+          ],
+          [
+           99.43717,
+           0.465051,
+           "linear"
+          ],
+          [
+           99.470503,
+           0.549185,
+           "linear"
+          ],
+          [
+           99.503837,
+           0.629071,
+           "linear"
+          ],
+          [
+           99.53717,
+           0.701218,
+           "linear"
+          ],
+          [
+           99.570503,
+           0.762132,
+           "linear"
+          ],
+          [
+           99.603836,
+           0.808323,
+           "linear"
+          ],
+          [
+           99.63717,
+           0.837231,
+           "linear"
+          ],
+          [
+           99.670503,
+           0.860877,
+           "linear"
+          ],
+          [
+           99.703836,
+           0.883708,
+           "linear"
+          ],
+          [
+           99.737169,
+           0.905407,
+           "linear"
+          ],
+          [
+           99.770503,
+           0.925652,
+           "linear"
+          ],
+          [
+           99.803836,
+           0.944127,
+           "linear"
+          ],
+          [
+           99.837169,
+           0.960511,
+           "linear"
+          ],
+          [
+           99.870502,
+           0.974487,
+           "linear"
+          ],
+          [
+           99.903836,
+           0.985734,
+           "linear"
+          ],
+          [
+           99.937169,
+           0.993935,
+           "linear"
+          ],
+          [
+           99.970502,
+           0.99877,
+           "linear"
+          ],
+          [
+           99.997133,
+           1.0,
+           "linear"
+          ],
+          [
+           101.3038,
+           1.0,
+           "linear"
+          ],
+          [
+           102.0038,
+           1.0
+          ],
+          [
+           102.2038,
+           0.0
+          ],
+          [
+           104.7038,
+           0.0
+          ],
+          [
+           104.9038,
+           1.0
+          ],
+          [
+           105.7538,
+           1.0
+          ],
+          [
+           105.9538,
+           0.0
+          ]
+         ]
+        },
+        "origin": [
+         0,
+         0.5
+        ],
+        "why": "cut-only: in B018 the right arrow drops to a 13 px stub (not fully closed) while the marker goes left, regrows on the way right, and closes at 102.0 s; keys converted from beat-018.json arrow-right length/80 (capped at 1: the cut holds 80 px = the 1D full wing; its 85 px start is within a pixel or two of the 1D) and size through the teaching clock; the head-size change is not applied (scaling the whole wing thinned the shaft and matched the cut worse: rail-strip PSNR 26.4/26.9 vs 27.2/27.5 without)"
+       },
+       {
+        "id": "era-travel-left",
+        "type": "group",
+        "box": [
+         -84,
+         -15,
+         82,
+         30
+        ],
+        "time": [
+         "era-move",
+         "closing-cut"
+        ],
+        "children": [
+         {
+          "id": "era-wing-shadow-left",
+          "type": "image",
+          "asset": "era-travel-left-shadow",
+          "box": [
+           1,
+           1.4,
+           82,
+           30
+          ],
+          "time": [
+           "era-move",
+           "closing-cut"
+          ],
+          "tracks": {
+           "opacity": 0.48,
+           "blur": 1.1
+          }
+         },
+         {
+          "id": "era-wing-left",
+          "type": "image",
+          "asset": "era-travel-left",
+          "box": [
+           0,
+           0,
+           82,
+           30
+          ],
+          "time": [
+           "era-move",
+           "closing-cut"
+          ],
+          "tracks": {}
+         }
+        ],
+        "tracks": {
+         "stretchX": [
+          [
+           99.197133,
+           0.05
+          ],
+          [
+           99.203837,
+           0.050489,
+           "linear"
+          ],
+          [
+           99.237171,
+           0.066585,
+           "linear"
+          ],
+          [
+           99.270504,
+           0.102877,
+           "linear"
+          ],
+          [
+           99.303837,
+           0.155872,
+           "linear"
+          ],
+          [
+           99.33717,
+           0.222079,
+           "linear"
+          ],
+          [
+           99.370504,
+           0.298006,
+           "linear"
+          ],
+          [
+           99.403837,
+           0.38016,
+           "linear"
+          ],
+          [
+           99.43717,
+           0.465051,
+           "linear"
+          ],
+          [
+           99.470503,
+           0.549185,
+           "linear"
+          ],
+          [
+           99.503837,
+           0.629071,
+           "linear"
+          ],
+          [
+           99.53717,
+           0.701218,
+           "linear"
+          ],
+          [
+           99.570503,
+           0.762132,
+           "linear"
+          ],
+          [
+           99.603836,
+           0.808323,
+           "linear"
+          ],
+          [
+           99.63717,
+           0.837231,
+           "linear"
+          ],
+          [
+           99.670503,
+           0.860877,
+           "linear"
+          ],
+          [
+           99.703836,
+           0.883708,
+           "linear"
+          ],
+          [
+           99.737169,
+           0.905407,
+           "linear"
+          ],
+          [
+           99.770503,
+           0.925652,
+           "linear"
+          ],
+          [
+           99.803836,
+           0.944127,
+           "linear"
+          ],
+          [
+           99.837169,
+           0.960511,
+           "linear"
+          ],
+          [
+           99.870502,
+           0.974487,
+           "linear"
+          ],
+          [
+           99.903836,
+           0.985734,
+           "linear"
+          ],
+          [
+           99.937169,
+           0.993935,
+           "linear"
+          ],
+          [
+           99.970502,
+           0.99877,
+           "linear"
+          ],
+          [
+           99.997133,
+           1.0,
+           "linear"
+          ],
+          [
+           101.3038,
+           1.0,
+           "linear"
+          ],
+          [
+           103.3371,
+           1.0
+          ],
+          [
+           103.5371,
+           0.0
+          ]
+         ]
+        },
+        "origin": [
+         1,
+         0.5
+        ],
+        "why": "cut-only: in B018 the left arrow shortens as the marker travels left and its head shrinks to 0.55, then it closes at 99.57 s; keys converted from the proven faithful Beat 018 rebuild (beat-018.json arrow-left length/83 and size, cut time -> 1D time through the teaching clock)"
+       },
+       {
+        "id": "ordinal-index-grow",
+        "type": "group",
+        "box": [
+         0,
+         0,
+         1,
+         1
+        ],
+        "why": "cut-only: the size-index arrow grows with the size it points at, scale = 1 + 0.002 x (x px travelled from the canoe stop; 1.00 canoe, 1.53 yacht, 2.06 galleon), about the arrow centre; measured by scaled template fits on cut frames 2604-2840 (scratch-b4/arrowfit.py); keys follow the 1D index x track so position and growth stay locked",
+        "tracks": {
+         "scale": [
+          [
+           91.4871,
+           1.0,
+           "linear"
+          ],
+          [
+           91.503854,
+           1.032504,
+           "linear"
+          ],
+          [
+           91.537187,
+           1.046902,
+           "linear"
+          ],
+          [
+           91.570521,
+           1.064765,
+           "linear"
+          ],
+          [
+           91.603854,
+           1.08612,
+           "linear"
+          ],
+          [
+           91.637187,
+           1.110857,
+           "linear"
+          ],
+          [
+           91.67052,
+           1.138719,
+           "linear"
+          ],
+          [
+           91.703854,
+           1.169295,
+           "linear"
+          ],
+          [
+           91.737187,
+           1.202021,
+           "linear"
+          ],
+          [
+           91.77052,
+           1.2362,
+           "linear"
+          ],
+          [
+           91.803853,
+           1.27104,
+           "linear"
+          ],
+          [
+           91.837187,
+           1.305695,
+           "linear"
+          ],
+          [
+           91.87052,
+           1.339346,
+           "linear"
+          ],
+          [
+           91.903853,
+           1.371221,
+           "linear"
+          ],
+          [
+           91.937186,
+           1.400667,
+           "linear"
+          ],
+          [
+           91.97052,
+           1.42719,
+           "linear"
+          ],
+          [
+           92.003853,
+           1.450502,
+           "linear"
+          ],
+          [
+           92.037186,
+           1.470545,
+           "linear"
+          ],
+          [
+           92.070519,
+           1.487502,
+           "linear"
+          ],
+          [
+           92.103853,
+           1.501785,
+           "linear"
+          ],
+          [
+           92.137186,
+           1.514002,
+           "linear"
+          ],
+          [
+           92.170519,
+           1.524901,
+           "linear"
+          ],
+          [
+           92.203852,
+           1.535308,
+           "linear"
+          ],
+          [
+           92.237186,
+           1.54605,
+           "linear"
+          ],
+          [
+           92.270519,
+           1.557886,
+           "linear"
+          ],
+          [
+           92.303852,
+           1.571456,
+           "linear"
+          ],
+          [
+           92.337186,
+           1.587233,
+           "linear"
+          ],
+          [
+           92.370519,
+           1.605507,
+           "linear"
+          ],
+          [
+           92.403852,
+           1.626384,
+           "linear"
+          ],
+          [
+           92.437185,
+           1.649794,
+           "linear"
+          ],
+          [
+           92.470519,
+           1.675518,
+           "linear"
+          ],
+          [
+           92.503852,
+           1.703219,
+           "linear"
+          ],
+          [
+           92.537185,
+           1.732466,
+           "linear"
+          ],
+          [
+           92.570518,
+           1.762766,
+           "linear"
+          ],
+          [
+           92.603852,
+           1.793588,
+           "linear"
+          ],
+          [
+           92.637185,
+           1.82438,
+           "linear"
+          ],
+          [
+           92.670518,
+           1.85461,
+           "linear"
+          ],
+          [
+           92.703851,
+           1.883746,
+           "linear"
+          ],
+          [
+           92.737185,
+           1.911315,
+           "linear"
+          ],
+          [
+           92.770518,
+           1.936909,
+           "linear"
+          ],
+          [
+           92.803851,
+           1.960204,
+           "linear"
+          ],
+          [
+           92.837184,
+           1.98096,
+           "linear"
+          ],
+          [
+           92.870518,
+           1.999021,
+           "linear"
+          ],
+          [
+           92.903851,
+           2.0143,
+           "linear"
+          ],
+          [
+           92.937184,
+           2.026785,
+           "linear"
+          ],
+          [
+           92.9705,
+           2.056,
+           "linear"
+          ]
+         ]
+        },
+        "children": [
+         {
+          "id": "ordinal-index-shadow",
+          "type": "image",
+          "asset": "size-index-shadow",
+          "box": [
+           -27,
+           -12,
+           58,
+           31
+          ],
+          "time": [
+           "size-more",
+           "closing-cut"
+          ],
+          "tracks": {
+           "blur": 1.3,
+           "opacity": [
+            [
+             "era-move",
+             0.44
+            ],
+            [
+             [
+              "era-move",
+              0.25
+             ],
+             0
+            ]
+           ],
+           "stretchX": [
+            [
+             "era-move",
+             1
+            ],
+            [
+             [
+              "era-move",
+              0.25
+             ],
+             0.02
+            ]
+           ]
+          },
+          "origin": [
+           0.5,
+           0.5
+          ]
+         },
+         {
+          "id": "ordinal-index-body",
+          "type": "image",
+          "asset": "size-index",
+          "box": [
+           -29,
+           -15.5,
+           58,
+           31
+          ],
+          "time": [
+           "size-more",
+           "closing-cut"
+          ],
+          "tracks": {
+           "stretchX": [
+            [
+             "era-move",
+             1
+            ],
+            [
+             [
+              "era-move",
+              0.25
+             ],
+             0.02
+            ]
+           ],
+           "opacity": [
+            [
+             "era-move",
+             1
+            ],
+            [
+             [
+              "era-move",
+              0.25
+             ],
+             0
+            ]
+           ]
+          },
+          "origin": [
+           0.5,
+           0.5
+          ]
+         }
+        ]
+       },
+       {
+        "id": "era-pivot-shadow",
+        "type": "image",
+        "asset": "era-pivot-cap-shadow",
+        "box": [
+         -17,
+         -13.5,
+         37,
+         32
+        ],
+        "time": [
+         "era-move",
+         "closing-cut"
+        ],
+        "tracks": {
+         "stretchX": [
+          [
+           "era-move",
+           0.02
+          ],
+          [
+           [
+            "era-move",
+            0.24
+           ],
+           1
+          ],
+          [
+           [
+            "recap-and",
+            0.76
+           ],
+           1
+          ],
+          [
+           [
+            "recap-and",
+            1.05
+           ],
+           0.07
+          ]
+         ],
+         "opacity": [
+          [
+           "era-move",
+           0
+          ],
+          [
+           [
+            "era-move",
+            0.16
+           ],
+           0.42
+          ],
+          [
+           [
+            "recap-and",
+            0.8
+           ],
+           0.42
+          ],
+          [
+           [
+            "recap-and",
+            1.07
+           ],
+           0
+          ]
+         ],
+         "blur": 1.3
+        },
+        "origin": [
+         0.5,
+         0.5
+        ]
+       },
+       {
+        "id": "era-pivot-body",
+        "type": "image",
+        "asset": "era-pivot-cap",
+        "box": [
+         -18.5,
+         -16,
+         37,
+         32
+        ],
+        "time": [
+         "era-move",
+         "closing-cut"
+        ],
+        "tracks": {
+         "stretchX": [
+          [
+           "era-move",
+           0.02
+          ],
+          [
+           [
+            "era-move",
+            0.24
+           ],
+           1
+          ],
+          [
+           [
+            "recap-and",
+            0.76
+           ],
+           1
+          ],
+          [
+           [
+            "recap-and",
+            1.05
+           ],
+           0.07
+          ]
+         ],
+         "opacity": [
+          [
+           "era-move",
+           0
+          ],
+          [
+           [
+            "era-move",
+            0.16
+           ],
+           1
+          ],
+          [
+           [
+            "recap-and",
+            0.8
+           ],
+           1
+          ],
+          [
+           [
+            "recap-and",
+            1.07
+           ],
+           0
+          ]
+         ]
+        },
+        "origin": [
+         0.5,
+         0.5
+        ]
+       }
+      ],
+      "tracks": {
+       "x": [
+        [
+         91.4871,
+         132,
+         "linear"
+        ],
+        [
+         91.503854,
+         148.25512,
+         "linear"
+        ],
+        [
+         91.537187,
+         155.454352,
+         "linear"
+        ],
+        [
+         91.570521,
+         164.385732,
+         "linear"
+        ],
+        [
+         91.603854,
+         175.062982,
+         "linear"
+        ],
+        [
+         91.637187,
+         187.430754,
+         "linear"
+        ],
+        [
+         91.67052,
+         201.360896,
+         "linear"
+        ],
+        [
+         91.703854,
+         216.647864,
+         "linear"
+        ],
+        [
+         91.737187,
+         233.009686,
+         "linear"
+        ],
+        [
+         91.77052,
+         250.098194,
+         "linear"
+        ],
+        [
+         91.803853,
+         267.517867,
+         "linear"
+        ],
+        [
+         91.837187,
+         284.845082,
+         "linear"
+        ],
+        [
+         91.87052,
+         301.670531,
+         "linear"
+        ],
+        [
+         91.903853,
+         317.608747,
+         "linear"
+        ],
+        [
+         91.937186,
+         332.332033,
+         "linear"
+        ],
+        [
+         91.97052,
+         345.594236,
+         "linear"
+        ],
+        [
+         92.003853,
+         357.250849,
+         "linear"
+        ],
+        [
+         92.037186,
+         367.272853,
+         "linear"
+        ],
+        [
+         92.070519,
+         375.751666,
+         "linear"
+        ],
+        [
+         92.103853,
+         382.893376,
+         "linear"
+        ],
+        [
+         92.137186,
+         389.001795,
+         "linear"
+        ],
+        [
+         92.170519,
+         394.451713,
+         "linear"
+        ],
+        [
+         92.203852,
+         399.655365,
+         "linear"
+        ],
+        [
+         92.237186,
+         405.026257,
+         "linear"
+        ],
+        [
+         92.270519,
+         410.944837,
+         "linear"
+        ],
+        [
+         92.303852,
+         417.729934,
+         "linear"
+        ],
+        [
+         92.337186,
+         425.618722,
+         "linear"
+        ],
+        [
+         92.370519,
+         434.756355,
+         "linear"
+        ],
+        [
+         92.403852,
+         445.194907,
+         "linear"
+        ],
+        [
+         92.437185,
+         456.899935,
+         "linear"
+        ],
+        [
+         92.470519,
+         469.762271,
+         "linear"
+        ],
+        [
+         92.503852,
+         483.612473,
+         "linear"
+        ],
+        [
+         92.537185,
+         498.235697,
+         "linear"
+        ],
+        [
+         92.570518,
+         513.385503,
+         "linear"
+        ],
+        [
+         92.603852,
+         528.79587,
+         "linear"
+        ],
+        [
+         92.637185,
+         544.19152,
+         "linear"
+        ],
+        [
+         92.670518,
+         559.305906,
+         "linear"
+        ],
+        [
+         92.703851,
+         573.873781,
+         "linear"
+        ],
+        [
+         92.737185,
+         587.657939,
+         "linear"
+        ],
+        [
+         92.770518,
+         600.454713,
+         "linear"
+        ],
+        [
+         92.803851,
+         612.101621,
+         "linear"
+        ],
+        [
+         92.837184,
+         622.479622,
+         "linear"
+        ],
+        [
+         92.870518,
+         631.509929,
+         "linear"
+        ],
+        [
+         92.903851,
+         639.14952,
+         "linear"
+        ],
+        [
+         92.937184,
+         645.391863,
+         "linear"
+        ],
+        [
+         92.9705,
+         660.0,
+         "linear"
+        ],
+        [
+         102.2205,
+         660.0,
+         "linear"
+        ],
+        [
+         103.3371,
+         560
+        ],
+        [
+         104.9038,
+         560
+        ],
+        [
+         105.7538,
+         712
+        ],
+        [
+         106.8038,
+         712
+        ],
+        [
+         107.3038,
+         660
+        ]
+       ]
+      }
+     },
+     {
+      "id": "recap-order-register",
+      "type": "group",
+      "box": [
+       0,
+       53,
+       1,
+       1
+      ],
+      "time": [
+       [
+        "recap-assign",
+        0.12
+       ],
+       "closing-cut"
+      ],
+      "children": [
+       {
+        "id": "recap-register-shadow",
+        "type": "image",
+        "asset": "recap-register-shadow",
+        "box": [
+         54,
+         2,
+         684,
+         66
+        ],
+        "time": [
+         [
+          "recap-assign",
+          0.12
+         ],
+         "closing-cut"
+        ],
+        "tracks": {
+         "x": 55,
+         "y": 2,
+         "blur": 1.5,
+         "opacity": 0.43
+        }
+       },
+       {
+        "id": "recap-register-body",
+        "type": "image",
+        "asset": "recap-register",
+        "box": [
+         54,
+         0,
+         684,
+         66
+        ],
+        "time": [
+         [
+          "recap-assign",
+          0.12
+         ],
+         "closing-cut"
+        ],
+        "tracks": {}
+       },
+       {
+        "id": "recap-key-canoe",
+        "type": "group",
+        "box": [
+         0,
+         22,
+         1,
+         1
+        ],
+        "time": [
+         [
+          "recap-assign",
+          0.12
+         ],
+         "closing-cut"
+        ],
+        "children": [
+         {
+          "id": "recap-well-canoe",
+          "type": "image",
+          "asset": "recap-key-well",
+          "box": [
+           -35.5,
+           -1,
+           71,
+           38
+          ],
+          "time": [
+           [
+            "recap-assign",
+            0.12
+           ],
+           "closing-cut"
+          ],
+          "tracks": {}
+         },
+         {
+          "id": "recap-back-canoe",
+          "type": "image",
+          "asset": "recap-key-back",
+          "box": [
+           -30.5,
+           2.8,
+           61,
+           28
+          ],
+          "time": [
+           [
+            "recap-assign",
+            0.12
+           ],
+           [
+            "recap-contact-canoe",
+            0.1
+           ]
+          ],
+          "tracks": {
+           "stretchY": [
+            [
+             "recap-contact-canoe",
+             1
+            ],
+            [
+             [
+              "recap-contact-canoe",
+              0.1
+             ],
+             0.06
+            ]
+           ]
+          },
+          "origin": [
+           0.5,
+           0.08
+          ]
+         },
+         {
+          "id": "recap-green-canoe",
+          "type": "image",
+          "asset": "recap-key-green",
+          "box": [
+           -30.5,
+           2.8,
+           61,
+           28
+          ],
+          "time": [
+           [
+            "recap-contact-canoe",
+            0.1
+           ],
+           "closing-cut"
+          ],
+          "tracks": {
+           "stretchY": [
+            [
+             [
+              "recap-contact-canoe",
+              0.1
+             ],
+             0.06
+            ],
+            [
+             [
+              "recap-contact-canoe",
+              0.26
+             ],
+             1
+            ]
+           ],
+           "brightness": [
+            [
+             [
+              "recap-contact-canoe",
+              0.1
+             ],
+             0.68
+            ],
+            [
+             [
+              "recap-contact-canoe",
+              0.26
+             ],
+             1
+            ]
+           ]
+          },
+          "origin": [
+           0.5,
+           0.08
+          ]
+         }
+        ],
+        "tracks": {
+         "x": [
+          [
+           0.0,
+           132,
+           "linear"
+          ],
+          [
+           0.0167,
+           132,
+           "linear"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "recap-key-yacht",
+        "type": "group",
+        "box": [
+         0,
+         22,
+         1,
+         1
+        ],
+        "time": [
+         [
+          "recap-assign",
+          0.12
+         ],
+         "closing-cut"
+        ],
+        "children": [
+         {
+          "id": "recap-well-yacht",
+          "type": "image",
+          "asset": "recap-key-well",
+          "box": [
+           -35.5,
+           -1,
+           71,
+           38
+          ],
+          "time": [
+           [
+            "recap-assign",
+            0.12
+           ],
+           "closing-cut"
+          ],
+          "tracks": {}
+         },
+         {
+          "id": "recap-back-yacht",
+          "type": "image",
+          "asset": "recap-key-back",
+          "box": [
+           -30.5,
+           2.8,
+           61,
+           28
+          ],
+          "time": [
+           [
+            "recap-assign",
+            0.12
+           ],
+           [
+            "recap-contact-yacht",
+            0.1
+           ]
+          ],
+          "tracks": {
+           "stretchY": [
+            [
+             "recap-contact-yacht",
+             1
+            ],
+            [
+             [
+              "recap-contact-yacht",
+              0.1
+             ],
+             0.06
+            ]
+           ]
+          },
+          "origin": [
+           0.5,
+           0.08
+          ]
+         },
+         {
+          "id": "recap-green-yacht",
+          "type": "image",
+          "asset": "recap-key-green",
+          "box": [
+           -30.5,
+           2.8,
+           61,
+           28
+          ],
+          "time": [
+           [
+            "recap-contact-yacht",
+            0.1
+           ],
+           "closing-cut"
+          ],
+          "tracks": {
+           "stretchY": [
+            [
+             [
+              "recap-contact-yacht",
+              0.1
+             ],
+             0.06
+            ],
+            [
+             [
+              "recap-contact-yacht",
+              0.26
+             ],
+             1
+            ]
+           ],
+           "brightness": [
+            [
+             [
+              "recap-contact-yacht",
+              0.1
+             ],
+             0.68
+            ],
+            [
+             [
+              "recap-contact-yacht",
+              0.26
+             ],
+             1
+            ]
+           ]
+          },
+          "origin": [
+           0.5,
+           0.08
+          ]
+         }
+        ],
+        "tracks": {
+         "x": [
+          [
+           0.0,
+           396,
+           "linear"
+          ],
+          [
+           0.0167,
+           396,
+           "linear"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "recap-key-galleon",
+        "type": "group",
+        "box": [
+         0,
+         22,
+         1,
+         1
+        ],
+        "time": [
+         [
+          "recap-assign",
+          0.12
+         ],
+         "closing-cut"
+        ],
+        "children": [
+         {
+          "id": "recap-well-galleon",
+          "type": "image",
+          "asset": "recap-key-well",
+          "box": [
+           -35.5,
+           -1,
+           71,
+           38
+          ],
+          "time": [
+           [
+            "recap-assign",
+            0.12
+           ],
+           "closing-cut"
+          ],
+          "tracks": {}
+         },
+         {
+          "id": "recap-back-galleon",
+          "type": "image",
+          "asset": "recap-key-back",
+          "box": [
+           -30.5,
+           2.8,
+           61,
+           28
+          ],
+          "time": [
+           [
+            "recap-assign",
+            0.12
+           ],
+           [
+            "recap-contact-galleon",
+            0.1
+           ]
+          ],
+          "tracks": {
+           "stretchY": [
+            [
+             "recap-contact-galleon",
+             1
+            ],
+            [
+             [
+              "recap-contact-galleon",
+              0.1
+             ],
+             0.06
+            ]
+           ]
+          },
+          "origin": [
+           0.5,
+           0.08
+          ]
+         },
+         {
+          "id": "recap-green-galleon",
+          "type": "image",
+          "asset": "recap-key-green",
+          "box": [
+           -30.5,
+           2.8,
+           61,
+           28
+          ],
+          "time": [
+           [
+            "recap-contact-galleon",
+            0.1
+           ],
+           "closing-cut"
+          ],
+          "tracks": {
+           "stretchY": [
+            [
+             [
+              "recap-contact-galleon",
+              0.1
+             ],
+             0.06
+            ],
+            [
+             [
+              "recap-contact-galleon",
+              0.26
+             ],
+             1
+            ]
+           ],
+           "brightness": [
+            [
+             [
+              "recap-contact-galleon",
+              0.1
+             ],
+             0.68
+            ],
+            [
+             [
+              "recap-contact-galleon",
+              0.26
+             ],
+             1
+            ]
+           ]
+          },
+          "origin": [
+           0.5,
+           0.08
+          ]
+         }
+        ],
+        "tracks": {
+         "x": [
+          [
+           0.0,
+           660,
+           "linear"
+          ],
+          [
+           0.0167,
+           660,
+           "linear"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "recap-reader-index",
+        "type": "group",
+        "box": [
+         0,
+         0,
+         1,
+         1
+        ],
+        "time": [
+         [
+          "recap-assign",
+          0.12
+         ],
+         "closing-cut"
+        ],
+        "tracks": {
+         "x": [
+          [
+           114.5871,
+           132,
+           "linear"
+          ],
+          [
+           114.6038,
+           150.955739,
+           "linear"
+          ],
+          [
+           114.637133,
+           158.478461,
+           "linear"
+          ],
+          [
+           114.670466,
+           167.401875,
+           "linear"
+          ],
+          [
+           114.7038,
+           177.645194,
+           "linear"
+          ],
+          [
+           114.737133,
+           189.11664,
+           "linear"
+          ],
+          [
+           114.770466,
+           201.712838,
+           "linear"
+          ],
+          [
+           114.8038,
+           215.304037,
+           "linear"
+          ],
+          [
+           114.837133,
+           229.718988,
+           "linear"
+          ],
+          [
+           114.870466,
+           244.73929,
+           "linear"
+          ],
+          [
+           114.9038,
+           260.105247,
+           "linear"
+          ],
+          [
+           114.937133,
+           275.522257,
+           "linear"
+          ],
+          [
+           114.970466,
+           290.703707,
+           "linear"
+          ],
+          [
+           115.0038,
+           305.360468,
+           "linear"
+          ],
+          [
+           115.037133,
+           319.231098,
+           "linear"
+          ],
+          [
+           115.070466,
+           332.096148,
+           "linear"
+          ],
+          [
+           115.1038,
+           343.790097,
+           "linear"
+          ],
+          [
+           115.137133,
+           354.209969,
+           "linear"
+          ],
+          [
+           115.170466,
+           363.319932,
+           "linear"
+          ],
+          [
+           115.2038,
+           371.151475,
+           "linear"
+          ],
+          [
+           115.237133,
+           377.799181,
+           "linear"
+          ],
+          [
+           115.270466,
+           383.412532,
+           "linear"
+          ],
+          [
+           115.3038,
+           388.184557,
+           "linear"
+          ],
+          [
+           115.337133,
+           392.338431,
+           "linear"
+          ],
+          [
+           115.370466,
+           396.113227,
+           "linear"
+          ],
+          [
+           115.4038,
+           399.749968,
+           "linear"
+          ],
+          [
+           115.437133,
+           403.478976,
+           "linear"
+          ],
+          [
+           115.470466,
+           407.509246,
+           "linear"
+          ],
+          [
+           115.5038,
+           412.02027,
+           "linear"
+          ],
+          [
+           115.537133,
+           417.156492,
+           "linear"
+          ],
+          [
+           115.570466,
+           423.024341,
+           "linear"
+          ],
+          [
+           115.6038,
+           429.691611,
+           "linear"
+          ],
+          [
+           115.637133,
+           437.188823,
+           "linear"
+          ],
+          [
+           115.670466,
+           445.512138,
+           "linear"
+          ],
+          [
+           115.7038,
+           454.627337,
+           "linear"
+          ],
+          [
+           115.737133,
+           464.474387,
+           "linear"
+          ],
+          [
+           115.770466,
+           474.972172,
+           "linear"
+          ],
+          [
+           115.803799,
+           486.023043,
+           "linear"
+          ],
+          [
+           115.837133,
+           497.516939,
+           "linear"
+          ],
+          [
+           115.870466,
+           509.334971,
+           "linear"
+          ],
+          [
+           115.903799,
+           521.35246,
+           "linear"
+          ],
+          [
+           115.937133,
+           533.441523,
+           "linear"
+          ],
+          [
+           115.970466,
+           545.473362,
+           "linear"
+          ],
+          [
+           116.003799,
+           557.32043,
+           "linear"
+          ],
+          [
+           116.037133,
+           568.858653,
+           "linear"
+          ],
+          [
+           116.070466,
+           579.969822,
+           "linear"
+          ],
+          [
+           116.103799,
+           590.552902,
+           "linear"
+          ],
+          [
+           116.137133,
+           600.511002,
+           "linear"
+          ],
+          [
+           116.170466,
+           609.770706,
+           "linear"
+          ],
+          [
+           116.203799,
+           618.280473,
+           "linear"
+          ],
+          [
+           116.237133,
+           626.009786,
+           "linear"
+          ],
+          [
+           116.270466,
+           632.942674,
+           "linear"
+          ],
+          [
+           116.303799,
+           639.066873,
+           "linear"
+          ],
+          [
+           116.337133,
+           644.364504,
+           "linear"
+          ],
+          [
+           116.370466,
+           648.812388,
+           "linear"
+          ],
+          [
+           116.4038,
+           660.0,
+           "linear"
+          ]
+         ]
+        },
+        "children": [
+         {
+          "id": "recap-reader",
+          "type": "group",
+          "box": [
+           0,
+           0,
+           1,
+           1
+          ],
+          "time": [
+           [
+            "recap-assign",
+            0.12
+           ],
+           "closing-cut"
+          ],
+          "children": [
+           {
+            "id": "recap-reader-shadow",
+            "type": "image",
+            "asset": "recap-reader-shadow",
+            "box": [
+             -22,
+             -1,
+             49,
+             35
+            ],
+            "time": [
+             [
+              "recap-assign",
+              0.12
+             ],
+             "closing-cut"
+            ],
+            "tracks": {
+             "opacity": 0.47,
+             "blur": 1.45
+            }
+           },
+           {
+            "id": "closing-keeper-shadow",
+            "type": "image",
+            "asset": "closing-keeper-shadow",
+            "box": [
+             -36.8,
+             12.6,
+             76,
+             47
+            ],
+            "time": [
+             "closing-size",
+             "closing-cut"
+            ],
+            "tracks": {
+             "pitch": {
+              "use": "closing-keeper-angle"
+             },
+             "y": [
+              [
+               125.694483,
+               20.6
+              ],
+              [
+               125.714483,
+               20.542002,
+               "linear"
+              ],
+              [
+               125.747816,
+               20.211263,
+               "linear"
+              ],
+              [
+               125.78115,
+               19.63608,
+               "linear"
+              ],
+              [
+               125.814483,
+               18.872008,
+               "linear"
+              ],
+              [
+               125.847816,
+               17.974601,
+               "linear"
+              ],
+              [
+               125.88115,
+               16.999416,
+               "linear"
+              ],
+              [
+               125.914483,
+               16.002009,
+               "linear"
+              ],
+              [
+               125.947816,
+               15.037934,
+               "linear"
+              ],
+              [
+               125.98115,
+               14.162748,
+               "linear"
+              ],
+              [
+               126.014483,
+               13.432006,
+               "linear"
+              ],
+              [
+               126.047816,
+               12.901263,
+               "linear"
+              ],
+              [
+               126.08115,
+               12.626075,
+               "linear"
+              ],
+              [
+               126.094483,
+               12.6,
+               "linear"
+              ]
+             ],
+             "opacity": 0.49,
+             "blur": [
+              [
+               "closing-size",
+               4
+              ],
+              [
+               [
+                "closing-size",
+                0.4
+               ],
+               1.05
+              ]
+             ]
+            },
+            "origin": [
+             0.5,
+             0
+            ]
+           },
+           {
+            "id": "closing-keeper",
+            "type": "image",
+            "asset": "closing-keeper",
+            "box": [
+             -38,
+             10,
+             76,
+             47
+            ],
+            "time": [
+             "closing-size",
+             "closing-cut"
+            ],
+            "tracks": {
+             "pitch": {
+              "use": "closing-keeper-angle"
+             },
+             "brightness": [
+              [
+               "closing-size",
+               0.74
+              ],
+              [
+               [
+                "closing-size",
+                0.4
+               ],
+               1
+              ]
+             ]
+            },
+            "origin": [
+             0.5,
+             0
+            ]
+           },
+           {
+            "id": "recap-reader-body",
+            "type": "image",
+            "asset": "recap-reader",
+            "box": [
+             -24.5,
+             -3.5,
+             49,
+             35
+            ],
+            "time": [
+             [
+              "recap-assign",
+              0.12
+             ],
+             "closing-cut"
+            ],
+            "tracks": {}
+           }
+          ],
+          "tracks": {
+           "x": [
+            [
+             "recap-size",
+             -32
+            ],
+            [
+             [
+              "recap-size",
+              0.22
+             ],
+             0
+            ]
+           ]
+          }
+         }
+        ]
+       }
+      ],
+      "tracks": {
+       "y": 53,
+       "x": 0,
+       "opacity": [
+        [
+         [
+          "recap-assign",
+          0.12
+         ],
+         0
+        ],
+        [
+         [
+          "recap-assign",
+          0.42
+         ],
+         1
+        ]
+       ]
+      }
+     }
+    ],
+    "tracks": {
+     "y": [
+      [
+       [
+        "size-suppose",
+        0.08
+       ],
+       421
+      ],
+      [
+       [
+        "size-suppose",
+        0.43
+       ],
+       409
+      ]
+     ],
+     "opacity": [
+      [
+       [
+        "size-suppose",
+        0.08
+       ],
+       0
+      ],
+      [
+       [
+        "size-suppose",
+        0.38
+       ],
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "id": "size-station-canoe",
+    "type": "group",
+    "box": [
+     430,
+     0,
+     1,
+     1
+    ],
+    "time": [
+     "size-these",
+     "closing-cut"
+    ],
+    "children": [
+     {
+      "id": "rank-entry-canoe",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1,
+       406
+      ],
+      "time": [
+       "size-these",
+       "closing-cut"
+      ],
+      "children": [
+       {
+        "id": "rank-shadow-canoe",
+        "type": "image",
+        "asset": "fold-station-shadow",
+        "box": [
+         -84.5,
+         275.56756756756755,
+         169,
+         130.43243243243245
+        ],
+        "time": [
+         "size-these",
+         "closing-cut"
+        ],
+        "tracks": {
+         "opacity": 0
+        },
+        "why": "Hidden (pale rectangle behind a sticker; same fix as v12 in B011–B015). The sticker carries its own shadow."
+       },
+       {
+        "id": "rank-glass-canoe",
+        "type": "image",
+        "asset": "fold-station-slip",
+        "box": [
+         -84.5,
+         275.56756756756755,
+         169,
+         130.43243243243245
+        ],
+        "time": [
+         "size-these",
+         "closing-cut"
+        ],
+        "tracks": {
+         "opacity": 0
+        },
+        "why": "Hidden (pale rectangle behind a sticker; same fix as v12 in B011–B015). The sticker carries its own shadow."
+       },
+       {
+        "id": "rank-print-canoe-contact-shadow",
+        "type": "image",
+        "asset": "sticker-canoe-rank-shadow",
+        "box": [
+         -74.0,
+         271.56756756756755,
+         148,
+         87.43243243243244
+        ],
+        "time": [
+         "size-these",
+         "closing-cut"
+        ],
+        "why": "Rendered float shadow of the thick sticker (same Blender scene, shadow catcher), light from upper left like every tray shadow. Rest = sticker floating 5 px above the tile; while the sticker is lifted (B014 swap) the shadow moves further down-right, softens and fades a little, then returns on landing.",
+        "tracks": {
+         "opacity": 0.5
+        }
+       },
+       {
+        "id": "rank-print-canoe",
+        "type": "image",
+        "asset": "sticker-canoe-rank",
+        "box": [
+         -74.0,
+         271.56756756756755,
+         148,
+         87.43243243243244
+        ],
+        "time": [
+         "size-these",
+         "closing-cut"
+        ],
+        "tracks": {},
+        "why": "1D thick die-cut sticker (story rule MATERIAL PROGRESSION; Hadi 2026-12-10 20:43): flat 2D picture of the boat on a thick cream sticker body (about two poker chips), floating slightly above the tile. Face art = ChatGPT's ceramic original, the same object it becomes at the B021 lift; face kept exactly where the old print sat (box grown by 20 px each side for the border, edge and shadow)."
+       },
+       {
+        "id": "rank-word-canoe",
+        "type": "image",
+        "asset": "canoe-stone-glazed",
+        "box": [
+         -83.5,
+         337.0,
+         166,
+         77
+        ],
+        "time": [
+         "size-these",
+         "closing-cut"
+        ],
+        "tracks": {}
+       }
+      ],
+      "tracks": {
+       "y": [
+        [
+         "size-these",
+         -36
+        ],
+        [
+         [
+          "size-these",
+          0.5
+         ],
+         0
+        ]
+       ],
+       "x": [
+        [
+         "size-these",
+         -14
+        ],
+        [
+         [
+          "size-these",
+          0.63
+         ],
+         0
+        ]
+       ],
+       "angle": [
+        [
+         "size-these",
+         -3
+        ],
+        [
+         [
+          "size-these",
+          0.63
+         ],
+         0
+        ]
+       ],
+       "opacity": [
+        [
+         "size-these",
+         0
+        ],
+        [
+         [
+          "size-these",
+          0.3
+         ],
+         1
+        ]
+       ]
+      },
+      "origin": [
+       0,
+       1
+      ],
+      "why": "Entrance inside the tray (fade in + 36 px drop, as v12 cards in B013–B014); the old drop from y −431 started above the tray rim. Small x/angle settle kept."
+     }
+    ],
+    "tracks": {}
+   },
+   {
+    "id": "size-station-yacht",
+    "type": "group",
+    "box": [
+     694,
+     0,
+     1,
+     1
+    ],
+    "time": [
+     "size-three",
+     "closing-cut"
+    ],
+    "children": [
+     {
+      "id": "rank-entry-yacht",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1,
+       406
+      ],
+      "time": [
+       "size-three",
+       "closing-cut"
+      ],
+      "children": [
+       {
+        "id": "rank-shadow-yacht",
+        "type": "image",
+        "asset": "fold-station-shadow",
+        "box": [
+         -93.5,
+         174.21379310344827,
+         187,
+         231.78620689655173
+        ],
+        "time": [
+         "size-three",
+         "closing-cut"
+        ],
+        "tracks": {
+         "opacity": 0
+        },
+        "why": "Hidden (pale rectangle behind a sticker; same fix as v12 in B011–B015). The sticker carries its own shadow."
+       },
+       {
+        "id": "rank-glass-yacht",
+        "type": "image",
+        "asset": "fold-station-slip",
+        "box": [
+         -93.5,
+         174.21379310344827,
+         187,
+         231.78620689655173
+        ],
+        "time": [
+         "size-three",
+         "closing-cut"
+        ],
+        "tracks": {
+         "opacity": 0
+        },
+        "why": "Hidden (pale rectangle behind a sticker; same fix as v12 in B011–B015). The sticker carries its own shadow."
+       },
+       {
+        "id": "rank-print-yacht-contact-shadow",
+        "type": "image",
+        "asset": "sticker-yacht-rank-shadow",
+        "box": [
+         -109.0,
+         162.2569,
+         218,
+         201.5
+        ],
+        "time": [
+         "size-three",
+         "closing-cut"
+        ],
+        "why": "Rendered float shadow of the thick sticker (same Blender scene, shadow catcher), light from upper left like every tray shadow. Rest = sticker floating 5 px above the tile; while the sticker is lifted (B014 swap) the shadow moves further down-right, softens and fades a little, then returns on landing.",
+        "tracks": {
+         "opacity": 0.5
+        }
+       },
+       {
+        "id": "rank-print-yacht",
+        "type": "image",
+        "asset": "sticker-yacht-rank",
+        "box": [
+         -109.0,
+         162.2569,
+         218,
+         201.5
+        ],
+        "time": [
+         "size-three",
+         "closing-cut"
+        ],
+        "tracks": {},
+        "why": "1D thick die-cut sticker (story rule MATERIAL PROGRESSION; Hadi 2026-12-10 20:43): flat 2D picture of the boat on a thick cream sticker body (about two poker chips), floating slightly above the tile. Face art = ChatGPT's ceramic original, the same object it becomes at the B021 lift; face kept exactly where the old print sat (box grown by 20 px each side for the border, edge and shadow)."
+       },
+       {
+        "id": "rank-word-yacht",
+        "type": "image",
+        "asset": "yacht-stone-glazed",
+        "box": [
+         -78.0,
+         337.0,
+         156,
+         77
+        ],
+        "time": [
+         "size-three",
+         "closing-cut"
+        ],
+        "tracks": {}
+       },
+       {
+        "id": "recap-recognized-yacht",
+        "type": "image",
+        "asset": "yacht-selected-glazed",
+        "box": [
+         -78.0,
+         337.0,
+         156,
+         77
+        ],
+        "time": [
+         "recap-identify",
+         [
+          "recap-and",
+          0.24
+         ]
+        ],
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "recap-identify",
+            0.0667
+           ],
+           0
+          ],
+          [
+           [
+            "recap-identify",
+            0.07
+           ],
+           1,
+           "hold"
+          ],
+          [
+           [
+            "recap-and",
+            0.04
+           ],
+           1
+          ],
+          [
+           [
+            "recap-and",
+            0.0433
+           ],
+           0,
+           "hold"
+          ]
+         ]
+        },
+        "deliberateCut": "cut on action: plate swaps on the frame the 4 tag lands/lifts; a cross-fade dipped text contrast to 3.6:1 (WCAG 1.4.3)"
+       }
+      ],
+      "tracks": {
+       "y": [
+        [
+         "size-three",
+         -36
+        ],
+        [
+         [
+          "size-three",
+          0.5
+         ],
+         0
+        ]
+       ],
+       "x": [
+        [
+         "size-three",
+         5
+        ],
+        [
+         [
+          "size-three",
+          0.66
+         ],
+         0
+        ]
+       ],
+       "angle": [
+        [
+         "size-three",
+         2
+        ],
+        [
+         [
+          "size-three",
+          0.66
+         ],
+         0
+        ]
+       ],
+       "opacity": [
+        [
+         "size-three",
+         0
+        ],
+        [
+         [
+          "size-three",
+          0.3
+         ],
+         1
+        ]
+       ]
+      },
+      "origin": [
+       0,
+       1
+      ],
+      "why": "Entrance inside the tray (fade in + 36 px drop, as v12 cards in B013–B014); the old drop from y −431 started above the tray rim. Small x/angle settle kept."
+     },
+     {
+      "id": "recap-yacht-tag",
+      "type": "group",
+      "box": [
+       -164,
+       322,
+       108,
+       80
+      ],
+      "time": [
+       "recap-one",
+       [
+        "recap-and",
+        0.82
+       ]
+      ],
+      "children": [
+       {
+        "id": "recap-counter-shadow",
+        "type": "image",
+        "asset": "lookup-counter-shadow",
+        "box": [
+         -9,
+         -9,
+         98,
+         98
+        ],
+        "time": [
+         "recap-one",
+         [
+          "recap-and",
+          0.82
+         ]
+        ],
+        "tracks": {
+         "x": [
+          [
+           "recap-one",
+           -2
+          ],
+          [
+           [
+            "recap-one",
+            0.7
+           ],
+           -9
+          ],
+          [
+           [
+            "recap-and",
+            0.05
+           ],
+           -9
+          ],
+          [
+           [
+            "recap-and",
+            0.77
+           ],
+           -2
+          ]
+         ],
+         "y": [
+          [
+           "recap-one",
+           3
+          ],
+          [
+           [
+            "recap-one",
+            0.7
+           ],
+           -9
+          ],
+          [
+           [
+            "recap-and",
+            0.05
+           ],
+           -9
+          ],
+          [
+           [
+            "recap-and",
+            0.77
+           ],
+           3
+          ]
+         ],
+         "blur": [
+          [
+           "recap-one",
+           3.4
+          ],
+          [
+           [
+            "recap-one",
+            0.7
+           ],
+           0.6
+          ],
+          [
+           [
+            "recap-and",
+            0.05
+           ],
+           0.6
+          ],
+          [
+           [
+            "recap-and",
+            0.77
+           ],
+           3.4
+          ]
+         ],
+         "opacity": [
+          [
+           "recap-one",
+           0.53
+          ],
+          [
+           [
+            "recap-one",
+            0.7
+           ],
+           0.85
+          ],
+          [
+           [
+            "recap-and",
+            0.05
+           ],
+           0.85
+          ],
+          [
+           [
+            "recap-and",
+            0.77
+           ],
+           0.53
+          ]
+         ]
+        }
+       },
+       {
+        "id": "recap-green-counter",
+        "type": "image",
+        "asset": "lookup-counter-body",
+        "box": [
+         0,
+         0,
+         80,
+         80
+        ],
+        "time": [
+         "recap-one",
+         [
+          "recap-and",
+          0.82
+         ]
+        ],
+        "tracks": {}
+       },
+       {
+        "id": "recap-four",
+        "type": "image",
+        "asset": "lookup-counter-four",
+        "box": [
+         22,
+         14,
+         36,
+         46
+        ],
+        "time": [
+         "recap-one",
+         [
+          "recap-and",
+          0.82
+         ]
+        ],
+        "tracks": {
+         "opacity": [
+          [
+           "recap-number",
+           0
+          ],
+          [
+           [
+            "recap-number",
+            0.07
+           ],
+           1
+          ]
+         ]
+        }
+       },
+       {
+        "id": "recap-counter-eye",
+        "type": "image",
+        "asset": "name-tag-pierced-eye",
+        "box": [
+         59,
+         21,
+         14,
+         14
+        ],
+        "time": [
+         "recap-one",
+         [
+          "recap-and",
+          0.82
+         ]
+        ],
+        "tracks": {}
+       },
+       {
+        "id": "recap-clasp-shadow",
+        "type": "image",
+        "asset": "recap-tag-clasp-shadow",
+        "box": [
+         86,
+         21.4,
+         22,
+         26
+        ],
+        "time": [
+         "recap-one",
+         [
+          "recap-and",
+          0.82
+         ]
+        ],
+        "tracks": {
+         "opacity": 0.42,
+         "blur": 1.2
+        }
+       },
+       {
+        "id": "recap-clasp",
+        "type": "image",
+        "asset": "recap-tag-clasp",
+        "box": [
+         85,
+         19,
+         22,
+         26
+        ],
+        "time": [
+         "recap-one",
+         [
+          "recap-and",
+          0.82
+         ]
+        ],
+        "tracks": {}
+       },
+       {
+        "id": "recap-pin",
+        "type": "image",
+        "asset": "name-tag-catch-stud",
+        "box": [
+         88,
+         21,
+         13,
+         13
+        ],
+        "time": [
+         "recap-one",
+         [
+          "recap-and",
+          0.82
+         ]
+        ],
+        "tracks": {}
+       },
+       {
+        "id": "recap-linen-loop",
+        "type": "cord",
+        "box": [
+         0,
+         0,
+         110,
+         88
+        ],
+        "time": [
+         "recap-one",
+         [
+          "recap-and",
+          0.82
+         ]
+        ],
+        "sag": 3.5,
+        "strokes": [
+         {
+          "color": "#5e412c",
+          "width": 5.0,
+          "opacity": 0.35,
+          "dx": 1.5,
+          "dy": 2.3
+         },
+         {
+          "color": "#72593e",
+          "width": 4.6
+         },
+         {
+          "color": "#d5bb8e",
+          "width": 2.65
+         },
+         {
+          "color": "#f5e4c4",
+          "width": 1.25,
+          "dash": "2.2 3.0"
+         }
+        ],
+        "tracks": {
+         "catch": 1,
+         "bow": [
+          [
+           "recap-one",
+           3.8
+          ],
+          [
+           [
+            "recap-one",
+            0.59
+           ],
+           5.5
+          ],
+          [
+           [
+            "recap-one",
+            0.7
+           ],
+           4.2
+          ]
+         ],
+         "length": 12
+        },
+        "from": "recap-counter-eye",
+        "to": "recap-pin"
+       }
+      ],
+      "tracks": {
+       "y": [
+        [
+         110.397133,
+         -104
+        ],
+        [
+         110.4038,
+         -103.862227,
+         "linear"
+        ],
+        [
+         110.437134,
+         -99.285477,
+         "linear"
+        ],
+        [
+         110.470467,
+         -88.977612,
+         "linear"
+        ],
+        [
+         110.5038,
+         -73.959574,
+         "linear"
+        ],
+        [
+         110.537134,
+         -55.252307,
+         "linear"
+        ],
+        [
+         110.570467,
+         -33.876755,
+         "linear"
+        ],
+        [
+         110.6038,
+         -10.853862,
+         "linear"
+        ],
+        [
+         110.637133,
+         12.79543,
+         "linear"
+        ],
+        [
+         110.670467,
+         36.050176,
+         "linear"
+        ],
+        [
+         110.7038,
+         57.889432,
+         "linear"
+        ],
+        [
+         110.737133,
+         78.680259,
+         "linear"
+        ],
+        [
+         110.770467,
+         103.047483,
+         "linear"
+        ],
+        [
+         110.8038,
+         130.449352,
+         "linear"
+        ],
+        [
+         110.837133,
+         159.723478,
+         "linear"
+        ],
+        [
+         110.870467,
+         189.707475,
+         "linear"
+        ],
+        [
+         110.9038,
+         219.238955,
+         "linear"
+        ],
+        [
+         110.937133,
+         247.155531,
+         "linear"
+        ],
+        [
+         110.970467,
+         272.294816,
+         "linear"
+        ],
+        [
+         111.0038,
+         293.494424,
+         "linear"
+        ],
+        [
+         111.037133,
+         309.591967,
+         "linear"
+        ],
+        [
+         111.070467,
+         319.425057,
+         "linear"
+        ],
+        [
+         111.097133,
+         322.0,
+         "linear"
+        ],
+        [
+         112.747133,
+         322
+        ],
+        [
+         113.467133,
+         -112
+        ]
+       ],
+       "x": [
+        [
+         110.397133,
+         -181
+        ],
+        [
+         110.4038,
+         -180.995403,
+         "linear"
+        ],
+        [
+         110.437134,
+         -180.839812,
+         "linear"
+        ],
+        [
+         110.470467,
+         -180.479361,
+         "linear"
+        ],
+        [
+         110.5038,
+         -179.93608,
+         "linear"
+        ],
+        [
+         110.537134,
+         -179.231995,
+         "linear"
+        ],
+        [
+         110.570467,
+         -178.389135,
+         "linear"
+        ],
+        [
+         110.6038,
+         -177.429528,
+         "linear"
+        ],
+        [
+         110.637133,
+         -176.375201,
+         "linear"
+        ],
+        [
+         110.670467,
+         -175.248182,
+         "linear"
+        ],
+        [
+         110.7038,
+         -174.070499,
+         "linear"
+        ],
+        [
+         110.737133,
+         -172.86418,
+         "linear"
+        ],
+        [
+         110.770467,
+         -171.651253,
+         "linear"
+        ],
+        [
+         110.8038,
+         -170.453745,
+         "linear"
+        ],
+        [
+         110.837133,
+         -169.293685,
+         "linear"
+        ],
+        [
+         110.870467,
+         -168.193101,
+         "linear"
+        ],
+        [
+         110.9038,
+         -167.174019,
+         "linear"
+        ],
+        [
+         110.937133,
+         -166.258468,
+         "linear"
+        ],
+        [
+         110.970467,
+         -165.468477,
+         "linear"
+        ],
+        [
+         111.0038,
+         -164.826072,
+         "linear"
+        ],
+        [
+         111.037133,
+         -164.353281,
+         "linear"
+        ],
+        [
+         111.070467,
+         -164.072133,
+         "linear"
+        ],
+        [
+         111.097133,
+         -164.0,
+         "linear"
+        ],
+        [
+         112.747133,
+         -164
+        ],
+        [
+         113.467133,
+         -180
+        ]
+       ],
+       "angle": [
+        [
+         110.397133,
+         -6
+        ],
+        [
+         110.4038,
+         -5.999047,
+         "linear"
+        ],
+        [
+         110.437134,
+         -5.966501,
+         "linear"
+        ],
+        [
+         110.470467,
+         -5.890118,
+         "linear"
+        ],
+        [
+         110.5038,
+         -5.77326,
+         "linear"
+        ],
+        [
+         110.537134,
+         -5.619286,
+         "linear"
+        ],
+        [
+         110.570467,
+         -5.431558,
+         "linear"
+        ],
+        [
+         110.6038,
+         -5.213437,
+         "linear"
+        ],
+        [
+         110.637133,
+         -4.968285,
+         "linear"
+        ],
+        [
+         110.670467,
+         -4.699461,
+         "linear"
+        ],
+        [
+         110.7038,
+         -4.410327,
+         "linear"
+        ],
+        [
+         110.737133,
+         -4.104244,
+         "linear"
+        ],
+        [
+         110.770467,
+         -3.784572,
+         "linear"
+        ],
+        [
+         110.8038,
+         -3.454674,
+         "linear"
+        ],
+        [
+         110.837133,
+         -3.117909,
+         "linear"
+        ],
+        [
+         110.870467,
+         -2.777639,
+         "linear"
+        ],
+        [
+         110.9038,
+         -2.437225,
+         "linear"
+        ],
+        [
+         110.937133,
+         -2.100028,
+         "linear"
+        ],
+        [
+         110.970467,
+         -1.703976,
+         "linear"
+        ],
+        [
+         111.0038,
+         -1.140621,
+         "linear"
+        ],
+        [
+         111.037133,
+         -0.560425,
+         "linear"
+        ],
+        [
+         111.070467,
+         -0.12829,
+         "linear"
+        ],
+        [
+         111.097133,
+         0.0,
+         "linear"
+        ],
+        [
+         112.747133,
+         0
+        ],
+        [
+         113.467133,
+         -5
+        ]
+       ]
+      },
+      "origin": [
+       0.92,
+       0.32
+      ]
+     }
+    ],
+    "tracks": {}
+   },
+   {
+    "id": "size-station-galleon",
+    "type": "group",
+    "box": [
+     958,
+     0,
+     1,
+     1
+    ],
+    "time": [
+     "size-vessels",
+     "closing-cut"
+    ],
+    "children": [
+     {
+      "id": "rank-entry-galleon",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1,
+       406
+      ],
+      "time": [
+       "size-vessels",
+       "closing-cut"
+      ],
+      "children": [
+       {
+        "id": "rank-shadow-galleon",
+        "type": "image",
+        "asset": "fold-station-shadow",
+        "box": [
+         -114.0,
+         127.47999999999999,
+         228,
+         278.52
+        ],
+        "time": [
+         "size-vessels",
+         "closing-cut"
+        ],
+        "tracks": {
+         "opacity": 0
+        },
+        "why": "Hidden (pale rectangle behind a sticker; same fix as v12 in B011–B015). The sticker carries its own shadow."
+       },
+       {
+        "id": "rank-glass-galleon",
+        "type": "image",
+        "asset": "fold-station-slip",
+        "box": [
+         -114.0,
+         127.47999999999999,
+         228,
+         278.52
+        ],
+        "time": [
+         "size-vessels",
+         "closing-cut"
+        ],
+        "tracks": {
+         "opacity": 0
+        },
+        "why": "Hidden (pale rectangle behind a sticker; same fix as v12 in B011–B015). The sticker carries its own shadow."
+       },
+       {
+        "id": "rank-print-galleon-contact-shadow",
+        "type": "image",
+        "asset": "sticker-galleon-rank-shadow",
+        "box": [
+         -124.0,
+         123.47999999999999,
+         248,
+         235.52
+        ],
+        "time": [
+         "size-vessels",
+         "closing-cut"
+        ],
+        "why": "Rendered float shadow of the thick sticker (same Blender scene, shadow catcher), light from upper left like every tray shadow. Rest = sticker floating 5 px above the tile; while the sticker is lifted (B014 swap) the shadow moves further down-right, softens and fades a little, then returns on landing.",
+        "tracks": {
+         "opacity": 0.5,
+         "scale": {
+          "base": 1,
+          "add": [
+           {
+            "signal": "pulse-galleon-b020",
+            "out": "scale",
+            "gain": 1
+           }
+          ]
+         }
+        },
+        "origin": [
+         0.5,
+         1
+        ]
+       },
+       {
+        "id": "rank-print-galleon",
+        "type": "image",
+        "asset": "sticker-galleon-rank",
+        "box": [
+         -124.0,
+         123.47999999999999,
+         248,
+         235.52
+        ],
+        "time": [
+         "size-vessels",
+         "closing-cut"
+        ],
+        "tracks": {
+         "scale": {
+          "base": 1,
+          "add": [
+           {
+            "signal": "pulse-galleon-b020",
+            "out": "scale",
+            "gain": 1
+           }
+          ]
+         }
+        },
+        "why": "1D thick die-cut sticker (story rule MATERIAL PROGRESSION; Hadi 2026-12-10 20:43): flat 2D picture of the boat on a thick cream sticker body (about two poker chips), floating slightly above the tile. Face art = ChatGPT's ceramic original, the same object it becomes at the B021 lift; face kept exactly where the old print sat (box grown by 20 px each side for the border, edge and shadow).",
+        "origin": [
+         0.5,
+         1
+        ]
+       },
+       {
+        "id": "trial-single-word-carriage",
+        "type": "group",
+        "box": [
+         0,
+         0,
+         1,
+         1
+        ],
+        "time": [
+         "size-vessels",
+         "closing-cut"
+        ],
+        "children": [
+         {
+          "id": "rank-word-galleon",
+          "type": "image",
+          "asset": "galleon-stone-glazed",
+          "box": [
+           -91.0,
+           338.0,
+           182,
+           77
+          ],
+          "time": [
+           "size-vessels",
+           "closing-cut"
+          ],
+          "tracks": {}
+         }
+        ],
+        "tracks": {
+         "x": [
+          [
+           91.4871,
+           0,
+           "linear"
+          ],
+          [
+           102.2205,
+           0,
+           "linear"
+          ],
+          [
+           103.3371,
+           -100
+          ],
+          [
+           104.9038,
+           -100
+          ],
+          [
+           105.7538,
+           52
+          ],
+          [
+           106.8038,
+           52
+          ],
+          [
+           107.3038,
+           0
+          ]
+         ]
+        }
+       }
+      ],
+      "tracks": {
+       "y": [
+        [
+         "size-vessels",
+         -36
+        ],
+        [
+         [
+          "size-vessels",
+          0.5
+         ],
+         0
+        ]
+       ],
+       "x": [
+        [
+         "size-vessels",
+         13
+        ],
+        [
+         [
+          "size-vessels",
+          0.83
+         ],
+         0
+        ]
+       ],
+       "angle": [
+        [
+         "size-vessels",
+         3
+        ],
+        [
+         [
+          "size-vessels",
+          0.83
+         ],
+         0
+        ]
+       ],
+       "opacity": [
+        [
+         "size-vessels",
+         0
+        ],
+        [
+         [
+          "size-vessels",
+          0.3
+         ],
+         1
+        ]
+       ]
+      },
+      "origin": [
+       0,
+       1
+      ],
+      "why": "Entrance inside the tray (fade in + 36 px drop, as v12 cards in B013–B014); the old drop from y −431 started above the tray rim. Small x/angle settle kept."
+     },
+     {
+      "id": "era-folio-carrier",
+      "type": "group",
+      "box": [
+       -82,
+       140,
+       1,
+       1
+      ],
+      "time": [
+       "era-galleon",
+       "closing-cut"
+      ],
+      "children": [
+       {
+        "id": "closing-ribbon-shadow",
+        "type": "image",
+        "asset": "closing-ribbon-shadow",
+        "box": [
+         -10.2,
+         12.0,
+         23,
+         41
+        ],
+        "time": [
+         "closing-era",
+         "closing-cut"
+        ],
+        "tracks": {
+         "stretchY": [
+          [
+           126.314483,
+           0.04
+          ],
+          [
+           126.347816,
+           0.06861,
+           "linear"
+          ],
+          [
+           126.38115,
+           0.145192,
+           "linear"
+          ],
+          [
+           126.414483,
+           0.255872,
+           "linear"
+          ],
+          [
+           126.447816,
+           0.386777,
+           "linear"
+          ],
+          [
+           126.48115,
+           0.524033,
+           "linear"
+          ],
+          [
+           126.514483,
+           0.653766,
+           "linear"
+          ],
+          [
+           126.547816,
+           0.762102,
+           "linear"
+          ],
+          [
+           126.58115,
+           0.835167,
+           "linear"
+          ],
+          [
+           126.614483,
+           0.881158,
+           "linear"
+          ],
+          [
+           126.647816,
+           0.924349,
+           "linear"
+          ],
+          [
+           126.68115,
+           0.961094,
+           "linear"
+          ],
+          [
+           126.714483,
+           0.987488,
+           "linear"
+          ],
+          [
+           126.747816,
+           0.999626,
+           "linear"
+          ],
+          [
+           126.754483,
+           1.0,
+           "linear"
+          ]
+         ],
+         "blur": 1.2,
+         "opacity": 0.48
+        },
+        "origin": [
+         0.5,
+         0
+        ]
+       },
+       {
+        "id": "closing-ribbon",
+        "type": "image",
+        "asset": "closing-ribbon",
+        "box": [
+         -11.7,
+         10.5,
+         23,
+         41
+        ],
+        "time": [
+         "closing-era",
+         "closing-cut"
+        ],
+        "tracks": {
+         "stretchY": [
+          [
+           126.314483,
+           0.04
+          ],
+          [
+           126.347816,
+           0.06861,
+           "linear"
+          ],
+          [
+           126.38115,
+           0.145192,
+           "linear"
+          ],
+          [
+           126.414483,
+           0.255872,
+           "linear"
+          ],
+          [
+           126.447816,
+           0.386777,
+           "linear"
+          ],
+          [
+           126.48115,
+           0.524033,
+           "linear"
+          ],
+          [
+           126.514483,
+           0.653766,
+           "linear"
+          ],
+          [
+           126.547816,
+           0.762102,
+           "linear"
+          ],
+          [
+           126.58115,
+           0.835167,
+           "linear"
+          ],
+          [
+           126.614483,
+           0.881158,
+           "linear"
+          ],
+          [
+           126.647816,
+           0.924349,
+           "linear"
+          ],
+          [
+           126.68115,
+           0.961094,
+           "linear"
+          ],
+          [
+           126.714483,
+           0.987488,
+           "linear"
+          ],
+          [
+           126.747816,
+           0.999626,
+           "linear"
+          ],
+          [
+           126.754483,
+           1.0,
+           "linear"
+          ]
+         ]
+        },
+        "origin": [
+         0.5,
+         0
+        ]
+       },
+       {
+        "id": "era-folio-shadow",
+        "type": "image",
+        "asset": "era-folio-shadow",
+        "box": [
+         -230,
+         -49,
+         230,
+         73
+        ],
+        "time": [
+         "era-galleon",
+         "closing-cut"
+        ],
+        "tracks": {
+         "turn": [
+          [
+           96.257133,
+           86.8
+          ],
+          [
+           96.303869,
+           86.168944,
+           "linear"
+          ],
+          [
+           96.355952,
+           84.097043,
+           "linear"
+          ],
+          [
+           96.408035,
+           80.772953,
+           "linear"
+          ],
+          [
+           96.460118,
+           76.393939,
+           "linear"
+          ],
+          [
+           96.512202,
+           71.157267,
+           "linear"
+          ],
+          [
+           96.564285,
+           65.260202,
+           "linear"
+          ],
+          [
+           96.616368,
+           58.900009,
+           "linear"
+          ],
+          [
+           96.668451,
+           52.273952,
+           "linear"
+          ],
+          [
+           96.720535,
+           45.579298,
+           "linear"
+          ],
+          [
+           96.772618,
+           39.01331,
+           "linear"
+          ],
+          [
+           96.824701,
+           32.773255,
+           "linear"
+          ],
+          [
+           96.876784,
+           27.056398,
+           "linear"
+          ],
+          [
+           96.928867,
+           21.152874,
+           "linear"
+          ],
+          [
+           96.980951,
+           14.077962,
+           "linear"
+          ],
+          [
+           97.033034,
+           7.223548,
+           "linear"
+          ],
+          [
+           97.085117,
+           2.04558,
+           "linear"
+          ],
+          [
+           97.137133,
+           0.0,
+           "linear"
+          ],
+          [
+           126.314483,
+           0
+          ]
+         ],
+         "x": [
+          [
+           "era-galleon",
+           -220
+          ],
+          [
+           [
+            "era-galleon",
+            0.9
+           ],
+           -228
+          ]
+         ],
+         "y": [
+          [
+           94.637133,
+           -34
+          ],
+          [
+           95.537133,
+           -45
+          ],
+          [
+           96.257133,
+           -45
+          ],
+          [
+           96.303869,
+           -44.937227,
+           "linear"
+          ],
+          [
+           96.355952,
+           -44.73563,
+           "linear"
+          ],
+          [
+           96.408035,
+           -44.42146,
+           "linear"
+          ],
+          [
+           96.460118,
+           -44.021839,
+           "linear"
+          ],
+          [
+           96.512202,
+           -43.563888,
+           "linear"
+          ],
+          [
+           96.564285,
+           -43.074729,
+           "linear"
+          ],
+          [
+           96.616368,
+           -42.581483,
+           "linear"
+          ],
+          [
+           96.668451,
+           -42.111272,
+           "linear"
+          ],
+          [
+           96.720535,
+           -41.691216,
+           "linear"
+          ],
+          [
+           96.772618,
+           -41.348439,
+           "linear"
+          ],
+          [
+           96.824701,
+           -41.11006,
+           "linear"
+          ],
+          [
+           96.876784,
+           -41.003203,
+           "linear"
+          ],
+          [
+           96.928867,
+           -41.371501,
+           "linear"
+          ],
+          [
+           96.980951,
+           -42.583935,
+           "linear"
+          ],
+          [
+           97.033034,
+           -44.121184,
+           "linear"
+          ],
+          [
+           97.085117,
+           -45.440716,
+           "linear"
+          ],
+          [
+           97.137133,
+           -46.0,
+           "linear"
+          ],
+          [
+           126.314483,
+           -46
+          ]
+         ],
+         "blur": [
+          [
+           "era-galleon",
+           6
+          ],
+          [
+           [
+            "era-galleon",
+            0.9
+           ],
+           2
+          ],
+          [
+           "era-earlier",
+           2
+          ],
+          [
+           [
+            "era-earlier",
+            0.64
+           ],
+           3.5
+          ],
+          [
+           [
+            "era-earlier",
+            0.88
+           ],
+           1.6
+          ],
+          [
+           "closing-era",
+           1.6
+          ]
+         ],
+         "opacity": 0.5
+        },
+        "origin": [
+         1,
+         0.8
+        ]
+       },
+       {
+        "id": "era-dated-leaf",
+        "type": "image",
+        "asset": "era-folio",
+        "box": [
+         -230,
+         -49,
+         230,
+         73
+        ],
+        "time": [
+         "era-galleon",
+         "closing-cut"
+        ],
+        "tracks": {
+         "turn": [
+          [
+           96.257133,
+           86.8
+          ],
+          [
+           96.303869,
+           86.168944,
+           "linear"
+          ],
+          [
+           96.355952,
+           84.097043,
+           "linear"
+          ],
+          [
+           96.408035,
+           80.772953,
+           "linear"
+          ],
+          [
+           96.460118,
+           76.393939,
+           "linear"
+          ],
+          [
+           96.512202,
+           71.157267,
+           "linear"
+          ],
+          [
+           96.564285,
+           65.260202,
+           "linear"
+          ],
+          [
+           96.616368,
+           58.900009,
+           "linear"
+          ],
+          [
+           96.668451,
+           52.273952,
+           "linear"
+          ],
+          [
+           96.720535,
+           45.579298,
+           "linear"
+          ],
+          [
+           96.772618,
+           39.01331,
+           "linear"
+          ],
+          [
+           96.824701,
+           32.773255,
+           "linear"
+          ],
+          [
+           96.876784,
+           27.056398,
+           "linear"
+          ],
+          [
+           96.928867,
+           21.152874,
+           "linear"
+          ],
+          [
+           96.980951,
+           14.077962,
+           "linear"
+          ],
+          [
+           97.033034,
+           7.223548,
+           "linear"
+          ],
+          [
+           97.085117,
+           2.04558,
+           "linear"
+          ],
+          [
+           97.137133,
+           0.0,
+           "linear"
+          ],
+          [
+           126.314483,
+           0
+          ]
+         ],
+         "brightness": [
+          [
+           "era-earlier",
+           0.64
+          ],
+          [
+           [
+            "era-earlier",
+            0.63
+           ],
+           0.91
+          ],
+          [
+           [
+            "era-earlier",
+            0.88
+           ],
+           1
+          ],
+          [
+           "closing-era",
+           1
+          ]
+         ]
+        },
+        "origin": [
+         1,
+         0.8
+        ]
+       },
+       {
+        "id": "era-clip-shadow",
+        "type": "image",
+        "asset": "era-hinge-shadow",
+        "box": [
+         -13,
+         -14,
+         28,
+         39
+        ],
+        "time": [
+         "era-galleon",
+         "closing-cut"
+        ],
+        "tracks": {
+         "x": [
+          [
+           "era-galleon",
+           -4
+          ],
+          [
+           [
+            "era-galleon",
+            0.9
+           ],
+           -12
+          ]
+         ],
+         "y": [
+          [
+           "era-galleon",
+           -1
+          ],
+          [
+           [
+            "era-galleon",
+            0.9
+           ],
+           -12
+          ]
+         ],
+         "blur": [
+          [
+           "era-galleon",
+           4.8
+          ],
+          [
+           [
+            "era-galleon",
+            0.9
+           ],
+           1.4
+          ]
+         ],
+         "opacity": 0.48
+        }
+       },
+       {
+        "id": "era-clip",
+        "type": "image",
+        "asset": "era-hinge",
+        "box": [
+         -14,
+         -16,
+         28,
+         39
+        ],
+        "time": [
+         "era-galleon",
+         "closing-cut"
+        ],
+        "tracks": {}
+       }
+      ],
+      "tracks": {
+       "y": [
+        [
+         94.637133,
+         -67
+        ],
+        [
+         94.637181,
+         -66.999998,
+         "linear"
+        ],
+        [
+         94.670514,
+         -65.891391,
+         "linear"
+        ],
+        [
+         94.703847,
+         -62.703695,
+         "linear"
+        ],
+        [
+         94.73718,
+         -57.634363,
+         "linear"
+        ],
+        [
+         94.770514,
+         -50.880845,
+         "linear"
+        ],
+        [
+         94.803847,
+         -42.640594,
+         "linear"
+        ],
+        [
+         94.83718,
+         -33.11106,
+         "linear"
+        ],
+        [
+         94.870513,
+         -22.489695,
+         "linear"
+        ],
+        [
+         94.903847,
+         -10.973951,
+         "linear"
+        ],
+        [
+         94.93718,
+         1.23872,
+         "linear"
+        ],
+        [
+         94.970513,
+         13.950868,
+         "linear"
+        ],
+        [
+         95.003846,
+         26.965041,
+         "linear"
+        ],
+        [
+         95.03718,
+         40.083787,
+         "linear"
+        ],
+        [
+         95.070513,
+         53.109655,
+         "linear"
+        ],
+        [
+         95.103846,
+         65.845193,
+         "linear"
+        ],
+        [
+         95.137179,
+         78.092949,
+         "linear"
+        ],
+        [
+         95.170513,
+         89.655473,
+         "linear"
+        ],
+        [
+         95.203846,
+         100.335312,
+         "linear"
+        ],
+        [
+         95.237179,
+         109.935016,
+         "linear"
+        ],
+        [
+         95.270512,
+         118.257132,
+         "linear"
+        ],
+        [
+         95.303846,
+         125.104209,
+         "linear"
+        ],
+        [
+         95.337179,
+         130.278795,
+         "linear"
+        ],
+        [
+         95.370512,
+         133.58344,
+         "linear"
+        ],
+        [
+         95.403846,
+         135.49659,
+         "linear"
+        ],
+        [
+         95.437179,
+         137.229087,
+         "linear"
+        ],
+        [
+         95.470512,
+         138.663172,
+         "linear"
+        ],
+        [
+         95.503845,
+         139.639818,
+         "linear"
+        ],
+        [
+         95.537133,
+         140.0,
+         "linear"
+        ],
+        [
+         128.83115,
+         140.0
+        ],
+        [
+         129.63115,
+         133.0,
+         "smooth"
+        ],
+        [
+         130.43115,
+         140.0,
+         "smooth"
+        ]
+       ]
+      },
+      "clock": [
+       [
+        95.937133,
+        95.937133
+       ],
+       [
+        95.970467,
+        96.3038
+       ],
+       [
+        96.5038,
+        97.137133
+       ],
+       [
+        97.137133,
+        97.137133
+       ]
+      ],
+      "why": "the cut unfurls the c. 1600 date tag 10 frames earlier than the 1D and about 1.5x faster (scratch-b4 tag-edge track: cut 2742-2758 vs 1D 2709-2734); it then holds until the 1D catches up, so later closing moves are not shifted FIX-9: c.1600 tag nudges up 7px and settles 120.55-122.15 (asset motion, camera fixed) breaking 117.5-123 still; pulse-galleon-b020 at 119.13 retained."
+     }
+    ],
+    "tracks": {}
+   },
+   {
+    "id": "closing-atlas",
+    "type": "group",
+    "box": [
+     19,
+     336,
+     218,
+     213
+    ],
+    "time": [
+     "closing-build",
+     "closing-cut"
+    ],
+    "children": [
+     {
+      "id": "closing-folio-base-shadow",
+      "type": "image",
+      "asset": "closing-leaf-page-shadow",
+      "box": [
+       2.4,
+       3,
+       109,
+       213
+      ],
+      "time": [
+       "closing-build",
+       "closing-cut"
+      ],
+      "tracks": {
+       "opacity": 0.46,
+       "blur": 2.1
+      }
+     },
+     {
+      "id": "closing-moving-shadow",
+      "type": "image",
+      "asset": "closing-key-page-shadow",
+      "box": [
+       110.9,
+       2.3,
+       109,
+       213
+      ],
+      "time": [
+       "closing-build",
+       "closing-cut"
+      ],
+      "tracks": {
+       "turn": {
+        "use": "closing-folio-turn"
+       },
+       "x": [
+        [
+         119.177133,
+         110.9
+        ],
+        [
+         119.2038,
+         110.981471,
+         "linear"
+        ],
+        [
+         119.237133,
+         111.294558,
+         "linear"
+        ],
+        [
+         119.270466,
+         111.811438,
+         "linear"
+        ],
+        [
+         119.3038,
+         112.498974,
+         "linear"
+        ],
+        [
+         119.337133,
+         113.324028,
+         "linear"
+        ],
+        [
+         119.370466,
+         114.253464,
+         "linear"
+        ],
+        [
+         119.4038,
+         115.254145,
+         "linear"
+        ],
+        [
+         119.437133,
+         116.292934,
+         "linear"
+        ],
+        [
+         119.470466,
+         117.336693,
+         "linear"
+        ],
+        [
+         119.5038,
+         118.352287,
+         "linear"
+        ],
+        [
+         119.537133,
+         119.306577,
+         "linear"
+        ],
+        [
+         119.570466,
+         120.166427,
+         "linear"
+        ],
+        [
+         119.6038,
+         120.898701,
+         "linear"
+        ],
+        [
+         119.637133,
+         121.47026,
+         "linear"
+        ],
+        [
+         119.670466,
+         121.847968,
+         "linear"
+        ],
+        [
+         119.7038,
+         121.998688,
+         "linear"
+        ],
+        [
+         119.737133,
+         121.920977,
+         "linear"
+        ],
+        [
+         119.770466,
+         121.661299,
+         "linear"
+        ],
+        [
+         119.8038,
+         121.242383,
+         "linear"
+        ],
+        [
+         119.837133,
+         120.686656,
+         "linear"
+        ],
+        [
+         119.870466,
+         120.016547,
+         "linear"
+        ],
+        [
+         119.9038,
+         119.254482,
+         "linear"
+        ],
+        [
+         119.937133,
+         118.42289,
+         "linear"
+        ],
+        [
+         119.970466,
+         117.544199,
+         "linear"
+        ],
+        [
+         120.0038,
+         116.640838,
+         "linear"
+        ],
+        [
+         120.037133,
+         115.735233,
+         "linear"
+        ],
+        [
+         120.070466,
+         114.849813,
+         "linear"
+        ],
+        [
+         120.1038,
+         114.007007,
+         "linear"
+        ],
+        [
+         120.137133,
+         113.229241,
+         "linear"
+        ],
+        [
+         120.170466,
+         112.538944,
+         "linear"
+        ],
+        [
+         120.2038,
+         111.958544,
+         "linear"
+        ],
+        [
+         120.237133,
+         111.510469,
+         "linear"
+        ],
+        [
+         120.270466,
+         111.217147,
+         "linear"
+        ],
+        [
+         120.3038,
+         111.101006,
+         "linear"
+        ],
+        [
+         120.307133,
+         111.1,
+         "linear"
+        ]
+       ],
+       "y": [
+        [
+         119.177133,
+         2.3
+        ],
+        [
+         119.2038,
+         2.356516,
+         "linear"
+        ],
+        [
+         119.237133,
+         2.573703,
+         "linear"
+        ],
+        [
+         119.270466,
+         2.932259,
+         "linear"
+        ],
+        [
+         119.3038,
+         3.409198,
+         "linear"
+        ],
+        [
+         119.337133,
+         3.981533,
+         "linear"
+        ],
+        [
+         119.370466,
+         4.626277,
+         "linear"
+        ],
+        [
+         119.4038,
+         5.320443,
+         "linear"
+        ],
+        [
+         119.437133,
+         6.041044,
+         "linear"
+        ],
+        [
+         119.470466,
+         6.765094,
+         "linear"
+        ],
+        [
+         119.5038,
+         7.469604,
+         "linear"
+        ],
+        [
+         119.537133,
+         8.13159,
+         "linear"
+        ],
+        [
+         119.570466,
+         8.728062,
+         "linear"
+        ],
+        [
+         119.6038,
+         9.236036,
+         "linear"
+        ],
+        [
+         119.637133,
+         9.632523,
+         "linear"
+        ],
+        [
+         119.670466,
+         9.894536,
+         "linear"
+        ],
+        [
+         119.7038,
+         9.99909,
+         "linear"
+        ],
+        [
+         119.737133,
+         9.947076,
+         "linear"
+        ],
+        [
+         119.770466,
+         9.773164,
+         "linear"
+        ],
+        [
+         119.8038,
+         9.492605,
+         "linear"
+        ],
+        [
+         119.837133,
+         9.120421,
+         "linear"
+        ],
+        [
+         119.870466,
+         8.671632,
+         "linear"
+        ],
+        [
+         119.9038,
+         8.161258,
+         "linear"
+        ],
+        [
+         119.937133,
+         7.604321,
+         "linear"
+        ],
+        [
+         119.970466,
+         7.01584,
+         "linear"
+        ],
+        [
+         120.0038,
+         6.410836,
+         "linear"
+        ],
+        [
+         120.037133,
+         5.80433,
+         "linear"
+        ],
+        [
+         120.070466,
+         5.211343,
+         "linear"
+        ],
+        [
+         120.1038,
+         4.646894,
+         "linear"
+        ],
+        [
+         120.137133,
+         4.126005,
+         "linear"
+        ],
+        [
+         120.170466,
+         3.663696,
+         "linear"
+        ],
+        [
+         120.2038,
+         3.274988,
+         "linear"
+        ],
+        [
+         120.237133,
+         2.974901,
+         "linear"
+        ],
+        [
+         120.270466,
+         2.778456,
+         "linear"
+        ],
+        [
+         120.3038,
+         2.700674,
+         "linear"
+        ],
+        [
+         120.307133,
+         2.7,
+         "linear"
+        ]
+       ],
+       "blur": [
+        [
+         "closing-map",
+         1.7
+        ],
+        [
+         [
+          "closing-map",
+          0.53
+         ],
+         6.0
+        ],
+        [
+         [
+          "closing-map",
+          1.13
+         ],
+         1.65
+        ]
+       ],
+       "opacity": 0.44
+      },
+      "origin": [
+       0,
+       0.5
+      ]
+     },
+     {
+      "id": "closing-oak",
+      "type": "image",
+      "asset": "closing-leaf-page",
+      "box": [
+       0,
+       0,
+       109,
+       213
+      ],
+      "time": [
+       "closing-build",
+       "closing-cut"
+      ],
+      "tracks": {}
+     },
+     {
+      "id": "closing-cover",
+      "type": "image",
+      "asset": "closing-cloth",
+      "box": [
+       109,
+       0,
+       109,
+       213
+      ],
+      "time": [
+       "closing-build",
+       "closing-edge"
+      ],
+      "tracks": {
+       "turn": {
+        "use": "closing-folio-turn"
+       },
+       "brightness": [
+        [
+         "closing-map",
+         0.98
+        ],
+        [
+         [
+          "closing-map",
+          0.53
+         ],
+         0.66
+        ]
+       ]
+      },
+      "origin": [
+       0,
+       0.5
+      ]
+     },
+     {
+      "id": "closing-key",
+      "type": "image",
+      "asset": "closing-key-page",
+      "box": [
+       109,
+       0,
+       109,
+       213
+      ],
+      "time": [
+       "closing-edge",
+       "closing-cut"
+      ],
+      "tracks": {
+       "turn": {
+        "use": "closing-folio-turn"
+       },
+       "brightness": [
+        [
+         [
+          "closing-map",
+          0.53
+         ],
+         0.64
+        ],
+        [
+         [
+          "closing-map",
+          0.99
+         ],
+         0.97
+        ],
+        [
+         [
+          "closing-map",
+          1.13
+         ],
+         1
+        ]
+       ]
+      },
+      "origin": [
+       0,
+       0.5
+      ]
+     },
+     {
+      "id": "closing-sewing",
+      "type": "image",
+      "asset": "closing-spine",
+      "box": [
+       103.4,
+       0.2,
+       11,
+       212.5
+      ],
+      "time": [
+       "closing-build",
+       "closing-cut"
+      ],
+      "tracks": {}
+     }
+    ],
+    "tracks": {
+     "y": [
+      [
+       118.857133,
+       752
+      ],
+      [
+       118.870466,
+       750.966033,
+       "linear"
+      ],
+      [
+       118.9038,
+       740.052165,
+       "linear"
+      ],
+      [
+       118.937133,
+       718.999831,
+       "linear"
+      ],
+      [
+       118.970466,
+       690.009073,
+       "linear"
+      ],
+      [
+       119.0038,
+       655.279933,
+       "linear"
+      ],
+      [
+       119.037133,
+       617.012453,
+       "linear"
+      ],
+      [
+       119.070466,
+       577.406675,
+       "linear"
+      ],
+      [
+       119.1038,
+       538.66264,
+       "linear"
+      ],
+      [
+       119.137133,
+       502.980391,
+       "linear"
+      ],
+      [
+       119.170466,
+       472.55997,
+       "linear"
+      ],
+      [
+       119.2038,
+       449.601418,
+       "linear"
+      ],
+      [
+       119.237133,
+       434.336153,
+       "linear"
+      ],
+      [
+       119.270466,
+       420.032316,
+       "linear"
+      ],
+      [
+       119.3038,
+       406.102307,
+       "linear"
+      ],
+      [
+       119.337133,
+       392.781134,
+       "linear"
+      ],
+      [
+       119.370466,
+       380.303803,
+       "linear"
+      ],
+      [
+       119.4038,
+       368.905322,
+       "linear"
+      ],
+      [
+       119.437133,
+       358.820698,
+       "linear"
+      ],
+      [
+       119.470466,
+       350.284938,
+       "linear"
+      ],
+      [
+       119.5038,
+       343.53305,
+       "linear"
+      ],
+      [
+       119.537133,
+       338.80004,
+       "linear"
+      ],
+      [
+       119.570466,
+       336.320915,
+       "linear"
+      ],
+      [
+       119.587133,
+       336.0,
+       "linear"
+      ]
+     ],
+     "x": [
+      [
+       118.857133,
+       -1
+      ],
+      [
+       118.870466,
+       -0.980228,
+       "linear"
+      ],
+      [
+       118.9038,
+       -0.765254,
+       "linear"
+      ],
+      [
+       118.937133,
+       -0.332065,
+       "linear"
+      ],
+      [
+       118.970466,
+       0.296488,
+       "linear"
+      ],
+      [
+       119.0038,
+       1.097556,
+       "linear"
+      ],
+      [
+       119.037133,
+       2.048289,
+       "linear"
+      ],
+      [
+       119.070466,
+       3.125838,
+       "linear"
+      ],
+      [
+       119.1038,
+       4.307353,
+       "linear"
+      ],
+      [
+       119.137133,
+       5.569984,
+       "linear"
+      ],
+      [
+       119.170466,
+       6.890882,
+       "linear"
+      ],
+      [
+       119.2038,
+       8.247197,
+       "linear"
+      ],
+      [
+       119.237133,
+       9.616079,
+       "linear"
+      ],
+      [
+       119.270466,
+       10.974679,
+       "linear"
+      ],
+      [
+       119.3038,
+       12.300148,
+       "linear"
+      ],
+      [
+       119.337133,
+       13.569635,
+       "linear"
+      ],
+      [
+       119.370466,
+       14.760291,
+       "linear"
+      ],
+      [
+       119.4038,
+       15.849267,
+       "linear"
+      ],
+      [
+       119.437133,
+       16.813712,
+       "linear"
+      ],
+      [
+       119.470466,
+       17.630778,
+       "linear"
+      ],
+      [
+       119.5038,
+       18.277614,
+       "linear"
+      ],
+      [
+       119.537133,
+       18.731371,
+       "linear"
+      ],
+      [
+       119.570466,
+       18.9692,
+       "linear"
+      ],
+      [
+       119.587133,
+       19.0,
+       "linear"
+      ]
+     ],
+     "angle": [
+      [
+       118.857133,
+       -9
+      ],
+      [
+       118.870466,
+       -8.994266,
+       "linear"
+      ],
+      [
+       118.9038,
+       -8.931924,
+       "linear"
+      ],
+      [
+       118.937133,
+       -8.806299,
+       "linear"
+      ],
+      [
+       118.970466,
+       -8.624018,
+       "linear"
+      ],
+      [
+       119.0038,
+       -8.391709,
+       "linear"
+      ],
+      [
+       119.037133,
+       -8.115996,
+       "linear"
+      ],
+      [
+       119.070466,
+       -7.803507,
+       "linear"
+      ],
+      [
+       119.1038,
+       -7.460868,
+       "linear"
+      ],
+      [
+       119.137133,
+       -7.094705,
+       "linear"
+      ],
+      [
+       119.170466,
+       -6.711644,
+       "linear"
+      ],
+      [
+       119.2038,
+       -6.318313,
+       "linear"
+      ],
+      [
+       119.237133,
+       -5.921337,
+       "linear"
+      ],
+      [
+       119.270466,
+       -5.527343,
+       "linear"
+      ],
+      [
+       119.3038,
+       -5.142957,
+       "linear"
+      ],
+      [
+       119.337133,
+       -4.774806,
+       "linear"
+      ],
+      [
+       119.370466,
+       -4.429516,
+       "linear"
+      ],
+      [
+       119.4038,
+       -4.113713,
+       "linear"
+      ],
+      [
+       119.437133,
+       -3.834023,
+       "linear"
+      ],
+      [
+       119.470466,
+       -3.597074,
+       "linear"
+      ],
+      [
+       119.5038,
+       -3.409492,
+       "linear"
+      ],
+      [
+       119.537133,
+       -3.277902,
+       "linear"
+      ],
+      [
+       119.570466,
+       -3.208932,
+       "linear"
+      ],
+      [
+       119.587133,
+       -3.2,
+       "linear"
+      ],
+      [
+       130.63115,
+       -3.2
+      ],
+      [
+       131.33115,
+       -2.4,
+       "smooth"
+      ],
+      [
+       131.83115,
+       -3.2,
+       "smooth"
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ "signals": {
+  "pulse-guide-b017": {
+   "type": "pulse",
+   "at": {
+    "beat": "B017",
+    "word_id": "B017.w14",
+    "offset_s": 0.1461
+   },
+   "amount": 0.1,
+   "attack": 0.15,
+   "release": 0.2,
+   "mention": "B017 \"this SIZE line\"",
+   "sync": "row 6142: peak 95.6381 = onset 95.6581 − 20 ms; plays ravi-b017 voice-17.wav @91.9806 in MIXED and RAVI ONLY (no hadi key); SIZE /s/ geminate with this /s/ (frication 3.6025–3.7525 in clip), onset = frication midpoint 3.6775 ±40 ms, waveform 5 ms scan (ASR only to locate). Hadi take: re-measure on swap"
+  },
+  "pulse-galleon-b020": {
+   "type": "pulse",
+   "at": {
+    "beat": "B020",
+    "word_id": "B020.w19",
+    "offset_s": 0.1314
+   },
+   "amount": 0.1,
+   "attack": 0.15,
+   "release": 0.2,
+   "mention": "B020 \"the GALleon size\"",
+   "sync": "row 6142: peak 119.3464 = onset 119.3664 − 20 ms; plays ravi-b020 voice-20.wav @114.9249 in MIXED and RAVI ONLY (no hadi key); GAL /g/ burst 4.4415 in clip ±10 ms after closure, waveform 0.5 ms peak scan (ASR only to locate). Hadi take: re-measure on swap"
+  }
+ },
+ "cues": {},
+ "tracks": {},
+ "assets": {
+  "ravi-b016": {
+   "src": "assets/voice/lines/placeholder-ravi/voice-16.wav",
+   "note": "RAVI variant of an unchanged line, length-matched to the Hadi take within 3% (speech span 7.144 s vs 7.222 s); HADI variant = asset 'size-voice' (assets/opening/assets/size-order/voice-16.wav), clip window [83.611667, 91.011667]. P063 voice modes convert this to variants.",
+   "dur_s": 7.143708,
+   "speech_s": [
+    0.04,
+    7.13
+   ],
+   "sha256": "17bc157ddf68ffa59b5397673bc509ef3374b96149f92f380086894dacd5ea5f"
+  },
+  "ravi-b017": {
+   "src": "assets/voice/lines/placeholder-ravi/voice-17.wav",
+   "note": "RAVI variant of an unchanged line, length-matched to the Hadi take within 3% (speech span 5.561 s vs 5.592 s); HADI variant = asset 'era-voice-17' (assets/opening/assets/era-question/voice-17.wav), clip window [91.811667, 97.931667]. P063 voice modes convert this to variants.",
+   "dur_s": 5.560625,
+   "speech_s": [
+    0.05,
+    5.54
+   ],
+   "sha256": "04f262d55396dbc00b99028d0dbc441f7d98aa585495d27543e5d39149d68bf7"
+  },
+  "ravi-b018": {
+   "src": "assets/voice/lines/placeholder-ravi/voice-18-revised.wav",
+   "note": "RAVI variant of an unchanged line, length-matched to the Hadi take within 3% (speech span 7.357 s vs 7.191 s); HADI variant = asset 'voice-18-revised' (assets/opening/review-source/voice-18-revised.wav), clip window [99.078333, 106.313333]. P063 voice modes convert this to variants.",
+   "dur_s": 7.357042,
+   "speech_s": [
+    0.05,
+    7.32
+   ],
+   "sha256": "1927021d87edad89e7044c987e0fa64962426328345f98a432bf703651b7a445"
+  },
+  "ravi-b019": {
+   "src": "assets/voice/lines/placeholder-ravi/voice-19.wav",
+   "note": "RAVI-ONLY: Unit 2 default-fix wording \"by one property\" (TX-B019-PROPERTY row 10092); Hadi clone take pending. Ravi TTS placeholder (speed 90, 9.16475 s, pace 5.219 syl/s), never ships, one-for-one swap.",
+   "dur_s": 9.16475,
+   "speech_s": [
+    0.09,
+    8.93
+   ],
+   "sha256": "efe38b664c2459b0ed44d6ada40c65e9aa9616152055acba997ce26f606d046f"
+  },
+  "ravi-b020": {
+   "src": "assets/voice/lines/placeholder-ravi/voice-20.wav",
+   "note": "RAVI variant of an unchanged line, length-matched to the Hadi take within 3% (speech span 6.607 s vs 6.634 s); HADI variant = asset 'closing-voice-20' (assets/opening/assets/closing-question/voice-20.wav), clip window [114.745, 121.825]. P063 voice modes convert this to variants.",
+   "dur_s": 6.607,
+   "speech_s": [
+    0.05,
+    6.6
+   ],
+   "sha256": "dabad135bbc422b41276ca72efd77f8285b2ffa291e7316c7d14e092bdb0028f"
+  }
+ },
+ "audio_runs": {
+  "audio-4": [
+   {
+    "id": "voice-16",
+    "asset": "size-voice",
+    "why": "Voices (J0128): Hadi take of unchanged wording (default, mixed mode); Ravi take length-matched ±3% for Ravi-only mode. B016 Ravi placeholder take (tts speed 110, 5.31 syl/s), speech onset 83.612 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS.",
+    "gain": 0.8741,
+    "voices": {
+     "hadi_held": "size-voice",
+     "ravi": {
+      "asset": "ravi-b016",
+      "gain": 0.7396,
+      "fadeIn": 0.01,
+      "fadeOut": 0.02,
+      "fadeCurve": "linear"
+     },
+     "previous": null
+    },
+    "voices_why": "Hadi 2026-12-11 02:32: iterated part plays Ravi until final clone swap",
+    "beat": "B016",
+    "at": 0.289667
+   },
+   {
+    "id": "voice-17",
+    "asset": "era-voice-17",
+    "why": "Voices (J0128): Hadi take of unchanged wording (default, mixed mode); Ravi take length-matched ±3% for Ravi-only mode. B017 Ravi placeholder take (tts speed 119, 5.3 syl/s), speech onset 91.981 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS.",
+    "gain": 0.8732,
+    "voices": {
+     "hadi_held": "era-voice-17",
+     "ravi": {
+      "asset": "ravi-b017",
+      "gain": 0.7303,
+      "fadeIn": 0.01,
+      "fadeOut": 0.02,
+      "fadeCurve": "linear"
+     },
+     "previous": null
+    },
+    "voices_why": "Hadi 2026-12-11 02:32: iterated part plays Ravi until final clone swap",
+    "beat": "B017",
+    "at": 0.203667
+   },
+   {
+    "id": "voice-18",
+    "asset": "voice-18-revised",
+    "why": "Voices (J0128): Hadi take of unchanged wording (default, mixed mode); Ravi take length-matched ±3% for Ravi-only mode. B018 Ravi placeholder take (tts speed 108, 5.01 syl/s), speech onset 99.122 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS. | row34693 AUDIO-VALIDATOR-17ERR-FIX: windows extended to speech_end+0.05 capped at file end (ravi len 7.065->7.182 un-cuts 0.080s decay tail peak -30.2dBFS; held hadi 7.235->7.345).",
+    "gain": 0.5337,
+    "fadeIn": 0.01,
+    "fadeOut": 0.08,
+    "fadeCurve": "linear",
+    "sourceStart": 0.175,
+    "voices": {
+     "hadi_held": {
+      "asset": "voice-18-revised",
+      "len": 7.345
+     },
+     "ravi": {
+      "asset": "ravi-b018",
+      "gain": 0.7691,
+      "fadeIn": 0.01,
+      "fadeOut": 0.02,
+      "fadeCurve": "linear",
+      "len": 7.182042
+     },
+     "previous": null
+    },
+    "voices_why": "Hadi 2026-12-11 02:32: iterated part plays Ravi until final clone swap",
+    "beat": "B018",
+    "at": 0.245333,
+    "len": 7.345
+   },
+   {
+    "id": "voice-19",
+    "asset": "ravi-b019",
+    "why": "B019 Ravi placeholder take of the Unit 2 default-fix wording \"by one property\" (was \"by size\") (TX-B019-PROPERTY row 10092, 2026-12-13; tts speed 90, 37 syl, pace 5.219 syl/s speech-only -35dB d=0.05, 9.16475 s, not time-stretched, ASR word-for-word match faster-whisper small.en), speech onset 112.9677 kept, B019 end 120.6158->122.89315 (0.7607 s hold after voice kept), later beats +2.27735 s. Gain -1.2 dB so the mix peaks below -1 dBFS. Voices: Ravi take only until a Hadi clone of this wording exists (clone owed); old Hadi take asset recap-voice-19 says the old \"by size\" wording, held out of every mode. src: plans/context/units/unit-02/TRANSCRIPT_v1.md B019 (Hadi default fix 2026-12-12 23:02 EST).",
+    "gain": 1.0023,
+    "fadeIn": 0.01,
+    "fadeCurve": "linear",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b019",
+     "previous": null
+    },
+    "voices_why": "Hadi 2026-12-11 02:32: iterated part plays Ravi until final clone swap; row 10092 wording change, no Hadi take of new wording yet",
+    "fadeOut": 0.02,
+    "beat": "B019",
+    "at": 0.2089
+   },
+   {
+    "id": "voice-20",
+    "asset": "closing-voice-20",
+    "why": "Voices (J0128): Hadi take of unchanged wording (default, mixed mode); Ravi take length-matched ±3% for Ravi-only mode. B020 Ravi placeholder take (tts speed 125, 5.3 syl/s), speech onset 114.925 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS.",
+    "gain": 0.8589,
+    "fadeIn": 0.01,
+    "fadeOut": 0.02,
+    "fadeCurve": "linear",
+    "voices": {
+     "hadi_held": "closing-voice-20",
+     "ravi": {
+      "asset": "ravi-b020",
+      "gain": 0.7525,
+      "fadeIn": 0.01,
+      "fadeOut": 0.02,
+      "fadeCurve": "linear"
+     },
+     "previous": null
+    },
+    "voices_why": "Hadi 2026-12-11 02:32: iterated part plays Ravi until final clone swap",
+    "beat": "B020",
+    "at": 0.313
+   }
+  ]
+ }
+}
