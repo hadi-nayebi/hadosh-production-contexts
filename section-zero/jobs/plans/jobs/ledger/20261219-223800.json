@@ -1,0 +1,118 @@
+[
+ {
+  "job_id": "CLAIM-Context-2230",
+  "author": "ravi",
+  "files": [
+   "job_instances/ASSET-ADOPT-U10T-noema-R17.md",
+   "job_instances/ASSET-ADOPT-U10T-noema-R17.files/submit.md"
+  ],
+  "deletes": [],
+  "lines_added": 10,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim ASSET-ADOPT-U10T-noema-R17 by Context-2230 before work",
+  "enqueued_at": 1797737534.7645688
+ },
+ {
+  "job_id": "TLDR-B2225",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261219-2225.md",
+   "hq/lane_wakeup/TestB/20261219-2225.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 63,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup 2225 AB-SPEC-U02-noema-R1",
+  "enqueued_at": 1797737563.1807146
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261219-223303.json"
+  ],
+  "deletes": [],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch e359401 ledger (1 jobs)",
+  "enqueued_at": 1797737583.0726993
+ },
+ {
+  "job_id": "TLDR-P2228",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-2228.md",
+   "hq/lane_wakeup/Production/20261219-2228.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 2228 ASSET-ADOPT-U10T-ravi-R17 sealed SUBMITTED",
+  "enqueued_at": 1797737661.8483012
+ },
+ {
+  "job_id": "TLDR-2226",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261219-2225-resp.md",
+   "hq/lane_wakeup/TestB/20261219-2225-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 2225 accept",
+  "enqueued_at": 1797737666.539456
+ },
+ {
+  "job_id": "U3U4S3-2234",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/x-U3U4S3-2234.md"
+  ],
+  "deletes": [],
+  "lines_added": 16,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "build",
+  "status": "done",
+  "what": "verdicts B027/B032/B044/B045 PASS, B043 FAIL colour only; U3 scene/unit PASS, U4 FAIL 4/5",
+  "enqueued_at": 1797737727.1479957
+ },
+ {
+  "job_id": "SWEEP-2238",
+  "author": "ravi",
+  "files": [
+   "context/assets/registry-test-noema.json",
+   "hq/team_ravi/testb-20261219-2234__testb__2234.md"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

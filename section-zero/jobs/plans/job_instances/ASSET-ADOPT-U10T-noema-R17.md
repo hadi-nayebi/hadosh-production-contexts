@@ -93,7 +93,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: ASSET-ADOPT-U10T-noema-R17
 type_version: 7
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'ASSET-ADOPT v7 test round R17 (noema): adopt unit-10 storyboard PDF plans/context/units/unit-10/unit-10-storyboard-v1.pdf into per-side test registry plans/context/assets/registry-test-noema.json
   as ADOPT-U10-STORYBOARD-V1-PDF; evidence plans/context/reports/UPDF-MATCH-U10V1.md; star-earning pair (ASSET-ADOPT 3/5, closest ungraduated), same input/version both copies, Ravi-only lanes Context=A
@@ -127,11 +127,11 @@ redo_of: ''
 deadline: ''
 claimed_by: Context-2230
 claimed_at: '2026-12-20T03:32:10+00:00'
-maker_run: ''
+maker_run: Context-2230
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-20T03:35:35+00:00'
+own_minutes: 3.4
 attempts: 0
 registry_file: plans/context/assets/registry-test-noema.json
 plan_row: ADOPT-U10-STORYBOARD-V1-PDF
@@ -172,11 +172,15 @@ history:
 - 2026-12-20T03:26:34+00:00 PLANNED->PENDING minted
 - 2026-12-20T03:29:09+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-20T03:32:10+00:00 CLAIMABLE->CLAIMED by Context-2230
+- 2026-12-20T03:35:35+00:00 CLAIMED->RUNNING
+- 2026-12-20T03:35:35+00:00 RUNNING->SUBMITTED output plans/context/assets/registry-test-noema.json
 kill_at: '2026-12-20T03:42:10+00:00'
 run_by_other_side: ravi-Context Ravi-only second copy (Hadi 2026-12-19 16:42), claimable 2m
 paired_makers:
 - Context
 - Production
+step_stamps_missing: true
+seal_output: plans/context/assets/registry-test-noema.json
 ---
 
 # ASSET-ADOPT — Adopt a pre-existing live asset into the registry

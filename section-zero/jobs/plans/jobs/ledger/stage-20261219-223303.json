@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "FIX-U3U4-S3",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "fix/u3u4-s3: B027 arrows complete by P12 182.49 (L-w27 cues)",
+  "files": [
+   "system/scenes/section-zero/b026-030.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "e359401f25cdd2779b30a0aae36c110e2155ffa5"
+ }
+]

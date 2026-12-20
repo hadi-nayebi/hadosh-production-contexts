@@ -1,0 +1,20 @@
+session_id: prod-worker-2228-1797737300
+22:28:19 step 1 RUN ls plans/job_types/ops/OPS-LANE-WAKEUP.md + read type + previous 2219 TLDR/2212 resp
+22:28:19 step 1 EXIT 0 type v15 read; resp-debt and A-135 known
+22:29:00 step 2 RUN python3 plans/hq/asks.py seen/open/lens --job sz-prod-lane-tldr
+22:29:10 step 2 EXIT 0 41 asks open, lens production
+22:29:24 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2228 --side ravi --run-kind production --claim
+22:30:35 step 3 EXIT 0 CLAIMED ASSET-ADOPT-U10T-ravi-R17 test round; resp-debt 6 oldest 20261218-0110
+22:30:40 step 4 RUN read instructions file + instance front matter/body + _later/ASSET-ADOPT.md + R13/R12 lifecycle
+22:30:50 step 4 EXIT 0 history read; diff_scope skip known, evidence-claim binding already _later owner request
+22:31:00 step 5 RUN git hash-object/sha256sum 4 sources; grep evidence; jq duplicate check; asset_checks pdf-pages
+22:31:10 step 5 EXIT 0 pins 4/4 match, evidence cites asset path, duplicates 0, 14 pages, 8129711 bytes
+22:31:30 step 6 RUN append registry entry (provenance carries score 66.2 visual_gate FAIL) + submit.md; reformat registry indent 2
+22:31:40 step 6 EXIT 0 entries 13->14, exact key set
+22:32:00 step 7 RUN jobs.py run-checks ASSET-ADOPT-U10T-ravi-R17
+22:32:05 step 7 EXIT 1 registry_entry reads pinned pre-append registry, diff_scope skipped, hq_note 0
+22:32:10 step 8 RUN deliverable checks verbatim from front matter (registry_entry, hq_note; diff_scope skip before/after)
+22:32:15 step 8 EXIT 0 checks 2/2 runnable exit 0
+22:32:25 step 9 RUN python3 plans/core/jobs/jobs.py seal ASSET-ADOPT-U10T-ravi-R17 --by Production-2228 --output plans/context/assets/registry-test-ravi.json
+22:32:43 step 9 EXIT 0 SUBMITTED, ENG-seal-22323395 queued
+DECIDE run the claimed test round and name A-135 repeat rather than calling it production; production itself caught up

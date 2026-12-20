@@ -1,0 +1,45 @@
+session_id: TestB-20261219-2225-5326170b
+22:25:52 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+22:25:52 step 1 EXIT 0
+22:26:06 step 2 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format="%H %ci %s" FETCH_HEAD
+22:26:14 step 2 EXIT 0
+22:26:21 step 3 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+22:26:21 step 3 EXIT 0
+22:26:21 step 4 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+22:26:22 step 4 EXIT 0
+22:26:22 step 5 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+22:26:22 step 5 EXIT 0
+22:26:34 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2225 --side ravi --claim
+22:28:08 step 6 EXIT 0
+22:28:20 step 7 RUN bash -c for f in plans/job_instances/AB-SPEC-U02-ravi-R1.md plans/hq/lane_wakeup/Production/20261219-2212.md plans/hq/lane_wakeup/Production/20261219-2219.md plans/hq/lane_wakeup/Production/20261219-2219.session.log plans/job_types/_later/AB-SPEC.md plans/job_instances/AB-SPEC-U02-noema-R1.md; do echo "===== $f"; head -80 "$f"; done
+22:28:20 step 7 EXIT 0
+22:28:47 step 8 RUN bash -c sed -n "80,160p" plans/job_instances/AB-SPEC-U02-noema-R1.md; echo ---PINS; for p in plans/context/video_build/HADI-U1U2-95-ABTEST-20261219-2111.md plans/context/units/unit-02/unit-02-storyboard-v5.pdf plans/context/STANDARDS.json; do git hash-object "$p" 2>/dev/null || sha1sum "$p"; echo " $p"; done; echo ---HADI; cat plans/context/video_build/HADI-U1U2-95-ABTEST-20261219-2111.md
+22:28:48 step 8 EXIT 0
+22:28:56 step 9 RUN bash -c ls plans/context/units/unit-02/ | head -30; find plans -name "unit-02.json" 2>/dev/null | head
+22:29:23 step 9 EXIT 0
+22:29:31 step 10 RUN bash -c python3 -c "
+import json
+d=json.load(open(\"plans/context/compartments/unit-02.json\"))
+b=d.get(\"beats\") or d.get(\"unit\",{}).get(\"beats\") or []
+print(len(b))
+print(json.dumps(b[11],indent=1)[:1200] if len(b)>11 else d.keys())
+"
+22:29:32 step 10 EXIT 0
+22:30:51 DECIDE write spec with only may_create keys, sub-scores separate, B gated A+10 no aspect worse, Hadi chooses
+22:30:51 step 11 RUN python3 plans/core/jobs/jobs.py run-checks AB-SPEC-U02-noema-R1
+22:30:56 step 11 EXIT 0
+22:31:04 step 12 RUN python3 plans/core/jobs/jobs.py seal AB-SPEC-U02-noema-R1 --by TestB-2225 --output plans/job_instances/AB-SPEC-U02-noema-R1.files/ab_spec.json
+22:31:12 step 12 EXIT 0
+22:31:37 step 13 RUN bash -c python3 -c "
+import json
+g=json.load(open(\"plans/plan/glossary.json\"))
+items=g if isinstance(g,list) else g.get(\"concepts\",[])
+for c in items:
+    s=str(c)
+    if \"AB-SPEC\" in s or \"A/B\" in s: print(s[:200])
+" | head -5
+22:31:37 step 13 EXIT 0
+22:31:52 step 14 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind LANE --resp communication --concept NEW:ab-spec-note-path --what AB-SPEC v3 body step3/done-check still name plans/hq/<lead_inbox>/<id>-submit.md as target, but minted target_files/check bind <id>.files/submit.md; update type body to submit-record path --evidence TestB 2225 AB-SPEC-U02-noema-R1 target_files .files/ab_spec.json+.files/submit.md checks 2/2, type step3 says hq inbox note
+22:31:54 step 14 EXIT 0
+22:32:31 step 15 RUN python3 plans/context/jobcommit.py TLDR-B2225 TestB wakeup 2225 AB-SPEC-U02-noema-R1 --files plans/job_instances/AB-SPEC-U02-noema-R1.md plans/job_instances/AB-SPEC-U02-noema-R1.files/ab_spec.json plans/job_instances/AB-SPEC-U02-noema-R1.files/submit.md plans/hq/lane_wakeup/TestB/20261219-2225.md plans/hq/lane_wakeup/TestB/20261219-2225.session.log plans/hq/asks.jsonl --author ravi
+22:32:43 step 15 EXIT 0
