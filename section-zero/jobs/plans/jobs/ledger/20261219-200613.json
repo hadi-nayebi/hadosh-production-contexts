@@ -1,0 +1,128 @@
+[
+ {
+  "job_id": "TLDR-1955c",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/TLDR-1955c.md",
+   "plan/drafts/deviation_history.json"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "deviation: close C050 (video.json landed 34f25d8ec09a), refill C419, focus 10/10",
+  "enqueued_at": 1797728483.8387825
+ },
+ {
+  "job_id": "TLDR-1955b",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/PDF-APPLY.review.v7.lock"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-APPLY review mint census; mint blocked on missing STAMP80 DONE input, no garbage mint",
+  "enqueued_at": 1797728498.0907063
+ },
+ {
+  "job_id": "SCENE-REV-U1U2-1959",
+  "author": "ravi",
+  "files": [
+   "context/video_build/seals/U2-B021.md",
+   "context/video_build/verdicts/U1-scene.md",
+   "context/video_build/verdicts/U1-unit.md",
+   "context/video_build/verdicts/U2-scene.md",
+   "context/video_build/verdicts/U2-unit.md",
+   "jobs/ctx/77211.md"
+  ],
+  "deletes": [],
+  "lines_added": 103,
+  "lines_removed": 66,
+  "beat_bytes": {
+   "U2-B021.md": [
+    3745,
+    4607
+   ],
+   "U1-scene.md": [
+    5503,
+    3127
+   ],
+   "U1-unit.md": [
+    4918,
+    2449
+   ],
+   "U2-scene.md": [
+    0,
+    3155
+   ],
+   "U2-unit.md": [
+    0,
+    2247
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "scene/unit verdicts U1+U2 PASS (SR-U1U2, merged G6 capture) + B021 seal scene-merge hashes",
+  "enqueued_at": 1797728517.1453032
+ },
+ {
+  "job_id": "ENG-critique-20032031",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-ASSEMBLE-U11-ravi-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-ASSEMBLE-U11-ravi-PROD",
+  "enqueued_at": 1797728605.5420754
+ },
+ {
+  "job_id": "SYNC-MERGE-2005",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/77164.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2006",
+  "author": "ravi",
+  "files": [
+   "context/branchsync.py",
+   "context/gitq.py",
+   "context/pusher.py",
+   "hq/lane_wakeup/Context/20261219-1955-resp.md",
+   "hq/lane_wakeup/Production/20261219-1954-resp.md",
+   "hq/team_ravi/production-20261219-1959__production__1959.md"
+  ],
+  "deletes": [],
+  "lines_added": 484,
+  "lines_removed": 48,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]

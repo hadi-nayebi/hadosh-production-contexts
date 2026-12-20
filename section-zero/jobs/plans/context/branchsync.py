@@ -24,7 +24,7 @@ line); anything else -> conflict log, skipped.
 Remote contents come from ONE codeload tarball per head (public repo, 0 API calls); blobs whose
 sha does not match the read tree fall back to the pusher's cache_get (1 blob GET each).
 """
-import os, re, io, json, base64, time, tarfile, hashlib, difflib, subprocess, tempfile, datetime, urllib.request, urllib.error, http.client
+import os, re, io, json, base64, time, tarfile, hashlib, difflib, subprocess, tempfile, datetime, urllib.request, urllib.error, http.client, fcntl, secrets, contextlib
 
 HERE = os.path.dirname(os.path.realpath(__file__))
 L = os.path.realpath(os.path.expanduser('~/workspace/section-zero/polish/plans')) + '/'
@@ -71,8 +71,38 @@ def load_base():
     except Exception: return None
 
 
+@contextlib.contextmanager
+def _file_lock(path):
+    os.makedirs(os.path.dirname(path) or '.', exist_ok=True)
+    with open(path + '.lock', 'a') as lf:
+        fcntl.flock(lf, fcntl.LOCK_EX)
+        try: yield
+        finally: fcntl.flock(lf, fcntl.LOCK_UN)
+
+
+def atomic_write_json(path, obj, indent=None):
+    """ENG-PUSHER-RACE-1955: unique tmp per writer. The shared
+    '<path>.tmp' let two concurrent pusher cycles replace each other's
+    tmp (19:41 base.json.tmp -> base.json FileNotFoundError)."""
+    d = os.path.dirname(path) or '.'
+    os.makedirs(d, exist_ok=True)
+    tmp = f'{path}.tmp-{os.getpid()}-{secrets.token_hex(6)}'
+    try:
+        with open(tmp, 'w') as f:
+            json.dump(obj, f, indent=indent); f.flush(); os.fsync(f.fileno())
+        os.replace(tmp, path)
+    finally:
+        try: os.remove(tmp)
+        except OSError: pass
+
+
+def _save_base_locked(b):
+    atomic_write_json(BASE, b)
+
+
 def save_base(b):
-    json.dump(b, open(BASE + '.tmp', 'w')); os.replace(BASE + '.tmp', BASE)
+    with _file_lock(BASE):
+        _save_base_locked(b)
 
 
 def bootstrap(rem):
@@ -677,18 +707,19 @@ def note_streaks(skip, why=None, streak_path=None, alert_path=None, at=None, hel
         with open(alert_path, 'a') as f:
             if new: f.write(ALERT_HEAD)
             f.writelines(lines)
-    tmp = streak_path + '.tmp'; json.dump(st, open(tmp, 'w'), indent=1); os.replace(tmp, streak_path)
+    atomic_write_json(streak_path, st, indent=1)
     return alerted
 
 
 def mark_pushed(items):
     """After a landed commit: base[path] = sha we pushed; a None item is a
     landed deletion, so its base entry goes away with it."""
-    b = load_base() or {}
-    for rp, txt in items.items():
-        if txt is None: b.pop(rp, None)
-        else: b[rp] = blob_sha(txt.encode() if isinstance(txt, str) else txt)
-    save_base(b)
+    with _file_lock(BASE):   # load-modify-save is one critical section
+        b = load_base() or {}
+        for rp, txt in items.items():
+            if txt is None: b.pop(rp, None)
+            else: b[rp] = blob_sha(txt.encode() if isinstance(txt, str) else txt)
+        _save_base_locked(b)
 
 
 def selftest_hq_union():
@@ -817,8 +848,50 @@ def selftest_fetch_gate():
     return 0 if ok else 1
 
 
+
+def selftest_atomic_base():
+    """Planted ENG-PUSHER-RACE-1955: concurrent save_base/mark_pushed
+    from many threads never raises FileNotFoundError (shared .tmp race)
+    and base.json always parses; mark_pushed updates are not lost."""
+    global BASE, HID
+    import threading
+    _BASE, _HID = BASE, HID
+    tmp = tempfile.mkdtemp(); HID = tmp + '/'; BASE = HID + 'base.json'
+    ok, why, errs = True, [], []
+    try:
+        def saver(n):
+            try:
+                for i in range(30): save_base({f'k{n}': str(i)})
+            except Exception as ex: errs.append(repr(ex))
+        def marker(n):
+            try:
+                for i in range(30):
+                    mark_pushed({PRE + f'f{n}.md': f'content {n} {i}'})
+            except Exception as ex: errs.append(repr(ex))
+        ts = [threading.Thread(target=saver, args=(n,)) for n in range(4)] + \
+             [threading.Thread(target=marker, args=(n,)) for n in range(4)]
+        [t.start() for t in ts]; [t.join() for t in ts]
+        if errs: ok = False; why.append(f'errors {errs[:3]}')
+        b = load_base()
+        if not isinstance(b, dict): ok = False; why.append('base unparseable')
+        # after the savers finish, concurrent markers must all survive
+        ts = [threading.Thread(target=marker, args=(n,)) for n in range(4)]
+        [t.start() for t in ts]; [t.join() for t in ts]
+        b = load_base() or {}
+        missing = [n for n in range(4) if PRE + f'f{n}.md' not in b]
+        if missing: ok = False; why.append(f'mark_pushed lost updates {missing}')
+        leftovers = [f for f in os.listdir(tmp) if '.tmp-' in f]
+        if leftovers: ok = False; why.append(f'tmp leftovers {leftovers}')
+    finally:
+        BASE, HID = _BASE, _HID
+        import shutil; shutil.rmtree(tmp, ignore_errors=True)
+    print('branchsync atomic-base selftest', 'PASS' if ok else 'FAIL ' + '; '.join(why))
+    return 0 if ok else 1
+
 if __name__ == '__main__':
     import sys as _sys
+    if '--selftest-atomic-base' in _sys.argv: raise SystemExit(selftest_atomic_base())
     if '--selftest-instances' in _sys.argv: selftest_instances()
     if '--selftest-hq-union' in _sys.argv: raise SystemExit(selftest_hq_union())
     if '--selftest-fetch-gate' in _sys.argv: raise SystemExit(selftest_fetch_gate())
+

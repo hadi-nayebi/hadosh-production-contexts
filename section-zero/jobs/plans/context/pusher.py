@@ -9,6 +9,7 @@ limit is never hit). Nobody else commits to this branch: jobcommit.py only enque
   pusher.py --selftest-moved-merge   planted A-27 replay: moved-head merge never unions instances, refuses unparseable front matter (no GitHub)
   pusher.py --status      queue depth, budget, last cycle
   pusher.py --selftest-queue-drop   planted MAIN-0342a/b replay: conflict hold, logged drop, CONFLICT_ALERT (no GitHub)
+  pusher.py --selftest-pusher-race  planted ENG-PUSHER-RACE-1955: cycle lock skip, landed!=dropped, drop dedupe, atomic state (no GitHub)
   pusher.py --selftest-verify   planted LANDED-VERIFY-1410: payload-cap stall replay + post-push tree verify -> ALARMS.jsonl (no GitHub)
   pusher.py --selftest-push-retry   planted MAIN-1915p: bounded in-cycle retry on non-FF 422 (no GitHub)
   pusher.py --selftest-seal-atomic   planted A-384 replay: sealed instance lands only in the same commit as its target_files (no GitHub)
@@ -43,7 +44,7 @@ Each cycle:
 Log: hidden_files/gitq/LOG.md (commits, calls, remaining, queue depth).
 """
 import sys as _s0, os as _o0; _s0.path.insert(0, _o0.path.dirname(_o0.path.realpath(__file__)))
-import sys, os, re, json, time, glob, hashlib, difflib, subprocess, tempfile, datetime, base64, shutil, urllib.error
+import sys, os, re, json, time, glob, hashlib, difflib, subprocess, tempfile, datetime, base64, shutil, urllib.error, fcntl, secrets, contextlib
 HERE = os.path.dirname(os.path.realpath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.expanduser('~/workspace/custom-connectors/custom.github-pat/bin'))
@@ -137,10 +138,27 @@ def load_state():
     except Exception: return {'calls': [], 'last': None}
 
 
+def atomic_write_json(path, obj):
+    """ENG-PUSHER-RACE-1955: unique tmp per writer + os.replace. Shared
+    '<path>.tmp' names let concurrent pusher cycles truncate/replace each
+    other's tmp (19:41 base.json.tmp FileNotFoundError; state.json and
+    remote_map.json had the same shape)."""
+    d = os.path.dirname(path) or '.'
+    os.makedirs(d, exist_ok=True)
+    tmp = f'{path}.tmp-{os.getpid()}-{secrets.token_hex(6)}'
+    try:
+        with open(tmp, 'w') as f:
+            json.dump(obj, f); f.flush(); os.fsync(f.fileno())
+        os.replace(tmp, path)
+    finally:
+        try: os.remove(tmp)
+        except OSError: pass
+
+
 def save_state(s):
     os.makedirs(HID, exist_ok=True)
     s['calls'] = [t for t in s['calls'] if t > time.time() - 3600]
-    json.dump(s, open(STATE + '.tmp', 'w')); os.replace(STATE + '.tmp', STATE)
+    atomic_write_json(STATE, s)
 
 
 def adaptive_interval(remaining, reset, now, calls_per_cycle, queue_depth, share=BUDGET_SHARE):
@@ -685,7 +703,7 @@ def read_branch(api):
     try: rem = branchsync.read_tree(api, c['tree']['sha'])
     except branchsync.SnapBehind as ex: raise Stop(str(ex))
     BRC.update(head=head, tree=c['tree']['sha'], rem=rem)
-    try: json.dump(rem, open(HID + 'remote_map.json', 'w'))   # FIX-2235: local map for readers/dry-run
+    try: atomic_write_json(HID + 'remote_map.json', rem)   # FIX-2235: local map for readers/dry-run
     except Exception: pass
     return head, c['tree']['sha'], rem
 
@@ -2102,11 +2120,57 @@ def unlanded_groups(groups, ledger):
 
 
 def log_dropped(entries, why, path=None):
-    if not entries: return
-    with open(path or DROPPED, 'a') as f:
-        for e in entries:
-            f.write(json.dumps({'at': now_ny().isoformat(), 'job_id': e.get('job_id'), 'files': e.get('files', []),
-                                'enqueued': e.get('ts'), 'why': why}) + '\n')
+    """Append drop records under a lock, deduped by entry key + why.
+    ENG-PUSHER-RACE-1955: ENG-1926c was recorded as a no-op drop even
+    though its content had landed; callers now classify already-on-branch
+    entries as closed (never passed here) and defer this call until the
+    cycle outcome is known, so a failed cycle that put_back()s its
+    entries cannot leave a misleading drop record behind."""
+    if not entries: return 0
+    path = path or DROPPED
+    os.makedirs(os.path.dirname(path) or '.', exist_ok=True)
+    written = 0
+    with open(path + '.lock', 'a') as lf:
+        fcntl.flock(lf, fcntl.LOCK_EX)
+        try:
+            seen = set()
+            if os.path.exists(path):
+                for l in open(path):
+                    try:
+                        r = json.loads(l); seen.add((r.get('key'), r.get('why')))
+                    except Exception: pass
+            with open(path, 'a') as f:
+                for e in entries:
+                    k = e.get('key')
+                    if k and (k, why) in seen: continue
+                    f.write(json.dumps({'at': now_ny().isoformat(), 'job_id': e.get('job_id'),
+                                        'key': k, 'files': e.get('files', []),
+                                        'enqueued': e.get('ts'), 'why': why}) + '\n')
+                    seen.add((k, why)); written += 1
+        finally:
+            fcntl.flock(lf, fcntl.LOCK_UN)
+    return written
+
+
+def classify_noop(entries, rem, local_blob=None):
+    """Split no-ledger entries into (already_on_branch, dropped).
+    An entry whose every file already equals the branch blob (and every
+    delete is already absent) has LANDED, whatever path landed it: it is
+    closed, not dropped, and must never reach DROPPED.jsonl
+    (ENG-1926c, ENG-PUSHER-RACE-1955). Anything else (missing locally,
+    refused by a gate, content differs) is a real drop, logged loud."""
+    if local_blob is None:
+        def local_blob(rel):
+            try: return blob_sha(open(L + rel, 'rb').read())
+            except OSError: return None
+    landed, dropped = [], []
+    for e in entries:
+        files_ok = all(local_blob(r) is not None and rem.get(PRE + r) == local_blob(r)
+                       for r in e.get('files', []))
+        deletes_ok = all(PRE + r not in rem for r in e.get('deletes', []))
+        (landed if files_ok and deletes_ok and (e.get('files') or e.get('deletes'))
+         else dropped).append(e)
+    return landed, dropped
 
 
 def selftest_queue_drop():
@@ -2206,7 +2270,7 @@ def land(api, head, base_tree, items, msg):
     return c['sha'], t['sha'], ts
 
 
-def cycle(dry=False):
+def _cycle(dry=False):
     st = load_state()
     if os.path.exists(STOP) and not dry: return 'stopped (STOP file present)'
     # A-986 (2026-12-18 14:16-14:21: pusher dead, watchdog restart held by
@@ -2289,6 +2353,7 @@ def cycle(dry=False):
             for j, a, t, b in alarms:
                 write_alarm('deferred', {'job_id': j, 'age_s': a, 'text_bytes': t, 'bin_bytes': b})
     sweep, unowned = [], 0
+    pending_drops, cycle_completed = [], False
     behind = set()          # A-628: unpulled paths this cycle (partial sync)
     held_conf = []
     try:
@@ -2409,9 +2474,19 @@ def cycle(dry=False):
                          + ', '.join(sorted(set(STAMP_REFUSED)))[:400])
         _held_ids = {e['job_id'] for e in held_conf}
         noop = [(j, g) for j, g in unlanded_groups(groups, ledger) if j not in _held_ids]   # held != dropped
-        if noop:   # QUEUE-DROP-0400: an entry that leaves the queue without a ledger row is logged with why
-            notes.append('QUEUE-NOOP (entry closed, nothing to land: files equal to branch, missing, or refused above): ' + ', '.join(j for j, _ in noop)[:400])
-            if not dry: log_dropped([e for _, g in noop for e in g.get('entries', [])], 'no-op: every file equal to branch, missing locally, or refused by a gate named in LOG.md')
+        if noop:   # QUEUE-DROP-0400 + ENG-PUSHER-RACE-1955: already-on-branch = closed, never DROPPED
+            _noop_entries = [e for _, g in noop for e in g.get('entries', [])]
+            _closed, _dropped_noop = classify_noop(_noop_entries, rem)
+            if _closed:
+                notes.append('QUEUE-CLOSED (content already on branch, landed by an earlier/concurrent path; not a drop): '
+                             + ', '.join(sorted({e['job_id'] for e in _closed}))[:400])
+            if _dropped_noop:
+                notes.append('QUEUE-NOOP (entry closed, nothing to land: missing locally or refused above): '
+                             + ', '.join(sorted({e['job_id'] for e in _dropped_noop}))[:400])
+                # Deferred: only recorded once the cycle outcome is known
+                # (a failed cycle put_back()s entries; recording now would
+                # leave a misleading drop for work still queued).
+                pending_drops.extend(_dropped_noop)
         if FUTURE_REFUSED:
             notes.append('future-stamp gate refused (row 10618, fix stamp + re-enqueue): '
                          + ', '.join(sorted(set(FUTURE_REFUSED))))
@@ -2506,7 +2581,7 @@ def cycle(dry=False):
                 except Exception as ex: notes.append(f'base update failed {ex}')
                 if vbad and verified_rem is None: BRC.clear()   # unverified: next cycle re-reads the branch
                 else: BRC.update(head=sha, tree=tsha, rem=rem)
-                try: json.dump(rem, open(HID + 'remote_map.json', 'w'))
+                try: atomic_write_json(HID + 'remote_map.json', rem)
                 except Exception: pass
                 _kept = {e.get('job_id') for e in vkeep}
                 landed = len([e for e in ledger if e['job_id'] not in _kept])   # LANDED-VERIFY-1410
@@ -2522,6 +2597,7 @@ def cycle(dry=False):
                 except OSError: pass
         gitq.put_back(later)
         gitq.put_back(held_conf)
+        cycle_completed = True
     except Stop as s:
         if not dry: gitq.put_back(entries)
         ledger = []; sha = None
@@ -2531,6 +2607,8 @@ def cycle(dry=False):
         ledger = []; sha = None
         notes.append(f'ERROR {type(ex).__name__}: {str(ex)[:200]}')
     if dry: return 'DRY-RUN: ' + '; '.join(notes)
+    if cycle_completed and pending_drops:
+        log_dropped(pending_drops, 'no-op: missing locally or refused by a gate named in LOG.md')
     gitq.done_inflight()
     st['last'] = {'at': now_ny().isoformat(), 'commits': 1 if sha else 0, 'jobs': landed, 'calls': api.n, 'sha': sha}
     if api.n: st['cpc_hist'] = (st.get('cpc_hist', []) + [api.n])[-10:]   # ADAPT-1905: calls per cycle
@@ -2541,6 +2619,95 @@ def cycle(dry=False):
                + (f' | {"; ".join(notes)}' if notes else ''))
     if sha or notes or entries: log_line(summary)
     return summary
+
+
+CYCLE_LOCK = HID + 'pusher-cycle.lock'
+LOOP_LOCK = HID + 'pusher-loop.lock'
+_LOOP_FD = None   # held for the whole --loop lifetime (singleton loop)
+
+
+@contextlib.contextmanager
+def _try_lock(path):
+    """Non-blocking flock; yields True if acquired. The fd closes (and the
+    lock releases) on exit or process death, so a killed pusher never
+    wedges its successor."""
+    os.makedirs(os.path.dirname(path) or '.', exist_ok=True)
+    lf = open(path, 'a')
+    try:
+        try:
+            fcntl.flock(lf, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError:
+            yield False; return
+        lf.seek(0); lf.truncate(); lf.write(str(os.getpid())); lf.flush()
+        yield True
+        fcntl.flock(lf, fcntl.LOCK_UN)
+    finally:
+        lf.close()
+
+
+def cycle(dry=False):
+    """ENG-PUSHER-RACE-1955: ONE cycle at a time, process-wide. Two loops
+    started 1s apart at 19:39 (supervisor wake + watchdog both saw a dead
+    pidfile) and their cycles raced on base.json.tmp/state/INFLIGHT,
+    losing ENG-1926a. A second cycle now skips loud and touches nothing;
+    the queue, inflight copies and state stay the owner's."""
+    if dry: return _cycle(dry=True)
+    with _try_lock(CYCLE_LOCK) as got:
+        if not got:
+            msg = f'SKIPPED concurrent pusher cycle (another cycle holds {CYCLE_LOCK}); queue {gitq.depth()} untouched'
+            log_line(msg); return msg
+        return _cycle(dry=False)
+
+
+def selftest_pusher_race():
+    """Planted ENG-PUSHER-RACE-1955: (1) a held cycle lock makes cycle()
+    skip without touching the queue; (2) classify_noop puts
+    already-on-branch entries in closed, never dropped (ENG-1926c
+    shape); (3) log_dropped dedupes by key+why and records the key;
+    (4) concurrent save_state never raises and state always parses."""
+    global HID, LOGMD, CYCLE_LOCK, STATE
+    import threading
+    _HID, _LOG, _CL, _ST = HID, LOGMD, CYCLE_LOCK, STATE
+    tmp = tempfile.mkdtemp(); HID = tmp + '/'; LOGMD = HID + 'LOG.md'
+    CYCLE_LOCK = HID + 'pusher-cycle.lock'; STATE = HID + 'state.json'
+    ok, why = True, []
+    try:
+        with _try_lock(CYCLE_LOCK) as got:
+            if not got: ok = False; why.append('could not take free cycle lock')
+            out = cycle()
+            if not out.startswith('SKIPPED concurrent pusher cycle'):
+                ok = False; why.append(f'concurrent cycle not skipped: {out[:120]}')
+        rem = {PRE + 'context/pusher.py': 'aaa', PRE + 'core/jobs/lane_wake.py': 'bbb'}
+        landed_e = {'job_id': 'ENG-1926c', 'key': 'k1', 'files': ['context/pusher.py', 'core/jobs/lane_wake.py']}
+        dropped_e = {'job_id': 'GONE-1', 'key': 'k2', 'files': ['context/missing.py']}
+        blobs = {'context/pusher.py': 'aaa', 'core/jobs/lane_wake.py': 'bbb'}
+        closed, dropped = classify_noop([landed_e, dropped_e], rem, local_blob=lambda r: blobs.get(r))
+        if closed != [landed_e] or dropped != [dropped_e]:
+            ok = False; why.append(f'classify closed={[e["job_id"] for e in closed]} dropped={[e["job_id"] for e in dropped]}')
+        dp = HID + 'DROPPED.jsonl'
+        n1 = log_dropped(dropped, 'no-op: test', path=dp)
+        n2 = log_dropped(dropped, 'no-op: test', path=dp)
+        rows = [json.loads(l) for l in open(dp)]
+        if (n1, n2) != (1, 0) or len(rows) != 1 or rows[0].get('key') != 'k2':
+            ok = False; why.append(f'log_dropped dedupe n1={n1} n2={n2} rows={rows}')
+        if any(r.get('job_id') == 'ENG-1926c' for r in rows):
+            ok = False; why.append('landed entry recorded in DROPPED')
+        errs = []
+        def saver(n):
+            try:
+                for i in range(30): save_state({'calls': [time.time()], 'n': n, 'i': i})
+            except Exception as ex: errs.append(repr(ex))
+        ts = [threading.Thread(target=saver, args=(n,)) for n in range(6)]
+        [t.start() for t in ts]; [t.join() for t in ts]
+        if errs: ok = False; why.append(f'save_state errors {errs[:3]}')
+        if not isinstance(load_state(), dict): ok = False; why.append('state unparseable')
+        leftovers = [f for f in os.listdir(tmp) if '.tmp-' in f]
+        if leftovers: ok = False; why.append(f'tmp leftovers {leftovers}')
+    finally:
+        HID, LOGMD, CYCLE_LOCK, STATE = _HID, _LOG, _CL, _ST
+        shutil.rmtree(tmp, ignore_errors=True)
+    print('pusher race selftest', 'PASS' if ok else 'FAIL ' + '; '.join(why))
+    return 0 if ok else 1
 
 
 def selftest_binary_route():
@@ -2668,6 +2835,20 @@ def main(a):
         i = a.index('--loop'); arg = a[i + 1] if len(a) > i + 1 else '60'
         adaptive = arg == 'adaptive'                       # ADAPT-1905
         every = int(arg) if arg.isdigit() else 60
+        # ENG-PUSHER-RACE-1955: singleton loop. Supervisor wake + watchdog
+        # both started a loop 1s apart at 19:39; the duplicate raced every
+        # cycle. The loop lock is held for the process lifetime; a second
+        # loop exits loud and the watchdog keeps watching the real pidfile.
+        global _LOOP_FD
+        os.makedirs(HID, exist_ok=True)
+        _LOOP_FD = open(LOOP_LOCK, 'a')
+        try:
+            fcntl.flock(_LOOP_FD, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError:
+            log_line(f'START REFUSED duplicate pusher loop (pid {os.getpid()}): {LOOP_LOCK} held by the running loop; exiting')
+            print('duplicate pusher loop refused: another loop holds ' + LOOP_LOCK)
+            return 0
+        _LOOP_FD.seek(0); _LOOP_FD.truncate(); _LOOP_FD.write(str(os.getpid())); _LOOP_FD.flush()
         open(HID + 'pusher.pid', 'w').write(str(os.getpid()))
         # A-628: heartbeat at startup, not only after the first cycle. The old
         # order left the previous pusher's stale heartbeat in place while the
@@ -2675,7 +2856,12 @@ def main(a):
         # every 15 s poll and each restart spawned another contending fetch
         # (2026-12-17 23:33-23:35, heartbeat 3565s+ on a seconds-old pid).
         open(HID + 'heartbeat', 'w').write(now_ny().isoformat())
-        n = gitq.recover_inflight()
+        with _try_lock(CYCLE_LOCK) as _got:
+            # Never steal a live cycle's recovery copy: recover only when
+            # no cycle is running (per-owner live files are also skipped
+            # inside recover_inflight itself).
+            n = gitq.recover_inflight() if _got else 0
+            if not _got: log_line('START: cycle lock held by a live cycle; inflight recovery skipped this start')
         if n: log_line(f'START: {n} in-flight entries from a killed cycle put back in the queue')
         if adaptive: log_line(f'START adaptive interval: share {BUDGET_SHARE:.0%}, floor {INTERVAL_MIN}s, ceiling {INTERVAL_MAX}s, idle {INTERVAL_IDLE}s, pause under {FLOOR}')
         while True:
@@ -2721,6 +2907,7 @@ def main(a):
     if '--selftest-binary' in a: return selftest_binary_route()
     if '--selftest-verify' in a: return selftest_verify()
     if '--selftest-queue-drop' in a: return selftest_queue_drop()
+    if '--selftest-pusher-race' in a: return selftest_pusher_race()
     if '--selftest-stamp-isolate' in a: return selftest_stamp_isolate()
     if '--selftest-seal-atomic' in a: return selftest_seal_atomic()
     if '--selftest-stamp-regress' in a: return selftest_stamp_regress()

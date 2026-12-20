@@ -210,6 +210,13 @@ history:
 kill_at: ''
 held_since: '2026-12-17T05:25:15+00:00'
 held_count: 1
+critique:
+- pass: 1
+  by: Context
+  at: '2026-12-20T01:03:19+00:00'
+  verdict: flagged
+  note: 'Context 2000 pass1: audit p0 C3 no paired PDF-ASSEMBLE-U11-noema-PROD, C6 caption_font DejaVuSans != V44 PatrickHand-Regular (fails by construction); instance HELD C173 calibration + type_version13 vs graduated12; objective itself names DejaVuSans. Remint/fix font+version before release, keep HELD.'
+  side: ravi
 ---
 # PDF-ASSEMBLE — Assemble unit PDF
 ## 1. Start
