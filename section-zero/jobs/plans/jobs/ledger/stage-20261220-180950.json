@@ -1,0 +1,36 @@
+[
+ {
+  "job_id": "U4-STRETCH1-B046-B048",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done: U4 stretch 1 B046-B048 one Blender camera push into the CRT (b048-crt 121-frame sequence, 109 webp, u4-crt), extras b046-corner-glow/b047-corner removed; verdicts U4-B046-R15/U4-B047-R15",
+  "files": [
+   "system/scenes/section-zero/b036-040.json",
+   "system/scenes/section-zero/b046-050.json",
+   "system/scenes/assets/unit-04/u4one-crt/f0089.webp",
+   "system/scenes/assets/unit-04/u4one-crt/f0090.webp",
+   "system/scenes/assets/unit-04/u4one-crt/f0091.webp",
+   "system/scenes/assets/unit-04/u4one-crt/f0092.webp",
+   "system/scenes/assets/unit-04/u4one-crt/f0093.webp",
+   "system/scenes/assets/unit-04/u4one-crt/f0094.webp",
+   "system/scenes/assets/unit-04/u4one-crt/f0095.webp",
+   "system/scenes/assets/unit-04/u4one-crt/f0096.webp",
+   "system/scenes/assets/unit-04/u4one-crt/f0097.webp",
+   "system/scenes/assets/unit-04/u4one-crt/f0098.webp",
+   "system/scenes/assets/unit-04/u4one-crt/f0099.webp",
+   "system/scenes/assets/unit-04/u4one-crt/f0100.webp",
+   "system/scenes/assets/unit-04/u4one-crt/f0101.webp",
+   "system/scenes/assets/unit-04/u4one-crt/f0102.webp",
+   "system/scenes/assets/unit-04/u4one-crt/f0103.webp",
+   "system/scenes/assets/unit-04/u4one-crt/f0104.webp",
+   "system/scenes/assets/unit-04/u4one-crt/f0105.webp",
+   "system/scenes/assets/unit-04/u4one-crt/f0106.webp",
+   "system/scenes/assets/unit-04/u4one-crt/f0107.webp",
+   "system/scenes/assets/unit-04/u4one-crt/f0108.webp"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "969f5c68079d7244c28d7900a8ae7e7367af6355"
+ }
+]
