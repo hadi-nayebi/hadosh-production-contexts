@@ -648,55 +648,12 @@
  "nodes": {
   "film": [
    {
-    "id": "p6-b041-card-patch",
-    "type": "image",
-    "asset": "b040-snapshot",
-    "box": [
-     130,
-     140,
-     1080,
-     468
-    ],
-    "time": [
-     282.243151,
-     285.53
-    ],
-    "tracks": {
-     "opacity": [
-      [
-       282.243151,
-       0
-      ],
-      [
-       282.493151,
-       1,
-       "smoothstep"
-      ],
-      [
-       285.0,
-       1
-      ],
-      [
-       285.53,
-       0,
-       "smoothstep"
-      ]
-     ],
-     "blur": 18,
-     "revealLeft": 0.25,
-     "revealRight": 1,
-     "revealUp": 0.615,
-     "revealDown": 0.77
-    },
-    "why": "P6 U4-B041-R5 fix: blurred room-tone patch (existing b040-snapshot, same asset id/pin from b036-040) covering the oversize mid-right keepsake card (print-b040 in b036-040, outside assigned fragment) so carrack/galleon ray are not occluded; fades with small card in B042. Root fix owed in b036-040 print-b040 shrink target."
-   },
-   {
     "id": "p6-b041-carrack-plate",
     "type": "image",
     "asset": "b039-chip_carrack",
     "box": [
      852,
-     348,
+     340,
      186,
      64
     ],
@@ -726,17 +683,17 @@
       ]
      ]
     },
-    "why": "P6 P9: carrack plate redrawn whole (existing b039-chip_carrack) over patch, occludes nothing."
+    "why": "P6 P9: carrack plate redrawn whole (existing b039-chip_carrack) over keepsake card edge. Keepsake card shrink/hold root node print-b040 is in b036-040 (outside assigned fragment): required edit scale 0.203->0.117, x953.1->1045, y333.1->405, opacity hold to node 285.0 then fade to 285.53 (B042 depart); blurred patch tried and removed as visible rectangle."
    },
    {
     "id": "p6-b041-coracle-plate",
     "type": "image",
     "asset": "b039-chip_coracle",
     "box": [
-     328,
-     430,
-     154,
-     55
+     334,
+     424,
+     152,
+     54
     ],
     "time": [
      282.243151,
@@ -765,88 +722,6 @@
      ]
     },
     "why": "P6 P9: coracle plate redrawn whole (existing b039-chip_coracle) above cutter plate so coracle reads whole; cutter plate whole below-right."
-   },
-   {
-    "id": "p6-b041-keepsake-back",
-    "type": "path",
-    "time": [
-     282.243151,
-     285.53
-    ],
-    "path": {
-     "d": "M 1045 405 L 1185 405 L 1185 495 L 1045 495 Z",
-     "strokes": [
-      {
-       "color": "#8a7f68",
-       "width": 2,
-       "opacity": 0.9
-      }
-     ],
-     "fill": {
-      "color": "rgb(232,224,210)"
-     }
-    },
-    "tracks": {
-     "opacity": [
-      [
-       282.243151,
-       0
-      ],
-      [
-       282.493151,
-       1,
-       "smoothstep"
-      ],
-      [
-       285.0,
-       1
-      ],
-      [
-       285.53,
-       0,
-       "smoothstep"
-      ]
-     ]
-    },
-    "why": "P6 P9: small keepsake card backing 140x90 lower-right, occludes no plate/ray, held through B041, departs B042."
-   },
-   {
-    "id": "p6-b041-keepsake",
-    "type": "image",
-    "asset": "b040-snapshot",
-    "box": [
-     1052,
-     412,
-     126,
-     68
-    ],
-    "time": [
-     282.243151,
-     285.53
-    ],
-    "tracks": {
-     "opacity": [
-      [
-       282.243151,
-       0
-      ],
-      [
-       282.493151,
-       1,
-       "smoothstep"
-      ],
-      [
-       285.0,
-       1
-      ],
-      [
-       285.53,
-       0,
-       "smoothstep"
-      ]
-     ]
-    },
-    "why": "P6 P9: keepsake snapshot (existing b040-snapshot) small lower-right, held through B041 (not fading early), fades in B042."
    },
    {
     "id": "b043-houseboat",
@@ -1049,7 +924,7 @@
      293.230151
     ],
     "path": {
-     "d": "M 488 232 L 528 232 L 588 448 L 575 462 L 562 440 L 548 462 L 535 448 Z",
+     "d": "M 489 247 L 690 466 L 685 470 L 718 486 L 705 451 L 700 456 L 499 237 Z M 513 237 L 714 456 L 709 460 L 742 476 L 729 441 L 724 446 L 523 227 Z",
      "strokes": [
       {
        "color": "#0f5132",
@@ -1089,7 +964,7 @@
      "x": [
       [
        290.153755,
-       -38
+       -45
       ],
       [
        291.153755,
@@ -1104,7 +979,7 @@
      "y": [
       [
        290.153755,
-       -26
+       -49
       ],
       [
        291.153755,
@@ -1117,7 +992,7 @@
       ]
      ]
     },
-    "why": "P6 P12 'comes close': selected pair arrowheads descend as one thick wedge from origin (488-528,232) to tips (548,462)/(575,462) clear of plates, covering the vertical pair segment; glow at tips, dashed drop to houseboat toy. Root ray prims are space3d in b036-040."
+    "why": "P12 (U4-B043-R7 fix) P12 'comes close': TWO distinct arrow shafts (14px, ~10px gap, separate 28px heads) descend from hub (494,242)/(518,232) to tips (718,486)/(742,476) clear of the plates, almost touching directly above the houseboat toy (visible 660-810, top 553); glow at tips, short dashed drop to toy. Leaders/boats/wake unchanged. Root ray prims are space3d in b036-040."
    },
    {
     "id": "p6-b043-tip-drop",
@@ -1127,7 +1002,7 @@
      293.230151
     ],
     "path": {
-     "d": "M 562 466 L 700 548",
+     "d": "M 730 498 L 732 548",
      "strokes": [
       {
        "color": "#205f4d",
@@ -1164,7 +1039,7 @@
       ]
      ]
     },
-    "why": "P6 P12: dashed drop from glowing tips to houseboat toy."
+    "why": "P12 (U4-B043-R7 fix) P12: short dashed drop from the glowing tips (730,498) straight down to the houseboat toy top (732,548)."
    },
    {
     "id": "b043-tip-glow",
@@ -1174,7 +1049,7 @@
      293.230151
     ],
     "path": {
-     "d": "M 522 452 a 26 26 0 1 0 52 0 a 26 26 0 1 0 -52 0 M 549 455 a 26 26 0 1 0 52 0 a 26 26 0 1 0 -52 0",
+     "d": "M 694 492 a 24 24 0 1 0 48 0 a 24 24 0 1 0 -48 0 M 718 482 a 24 24 0 1 0 48 0 a 24 24 0 1 0 -48 0",
      "strokes": [],
      "fill": {
       "color": "rgba(64,220,130,0.55)"
@@ -1206,7 +1081,7 @@
       ]
      ]
     },
-    "why": "UPDF-APPLY-U04-B043 row 11151, P12 + desc_v5 proposed: both arrow tips light in turn on 'size' (~+4.0), 'history' (~+4.38) and 'speed' (~+4.9), estimated from take proportions; tips glow where the pair almost touches = close in all three. | P6: glow at descended tips (548,452)/(575,455) clear above cutter plate, held size->speed to end."
+    "why": "U4-B043-R7 fix P12: green glow centred on the descended tips (718,492)/(742,482) where the pair almost touches directly above the houseboat toy, held size->speed to end; tips light in turn on 'size'/'history'/'speed' = close in all three."
    },
    {
     "id": "b044-home-glow",
@@ -1793,12 +1668,12 @@
       ],
       [
        299.638651,
-       985,
+       925,
        "smoothstep"
       ],
       [
        304.162651,
-       985
+       925
       ]
      ],
      "y": [
@@ -1812,12 +1687,12 @@
       ],
       [
        299.638651,
-       425,
+       520,
        "smoothstep"
       ],
       [
        304.162651,
-       425
+       520
       ]
      ],
      "scale": [
@@ -1840,7 +1715,7 @@
       ]
      ]
     },
-    "why": "P6 P14: size ghost slides out from main at tray centre to tray right end box(985,425) s0.8 (visible ~1001-1090,453-491 on tray), held, fades on lift."
+    "why": "P12 (U4-B045-R7 fix) P14: size ghost slides along the tray from main at tray centre to box(925,520) s0.8, visible ~941-1030 x 520-586, hull bottom ~586 seated ON the tray at the Size floor-arrow tray end (1010,590), clear of the Size label (1140,480); held, fades on lift. Main/History ghost/axes/bracket/lift unchanged."
    },
    {
     "id": "b045-ghost-history",

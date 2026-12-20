@@ -7075,7 +7075,7 @@
      0,
      0
     ],
-    "why": "EXEC-B040-REPLACE-SKEL: held BA-B040 print (muse/sz-beat-B040@6bcf6c5, wt5) transplanted onto current staging clock; snapshot of the 13-ray map appears at the flash, shrinks along one eased path to the right side and stays. No picture pulse: the flash is the 'picture' cue (PLN-B040-043-v2 r2-D2). Known remaining vs cut: 1 card bottom-right, no 2D radial card (r2-D6 owed). | EXEC-B042 J1/D5 (ARC-4): keepsake card departs film V-0.66->V-0.13 (283.41->283.94, node keys) so no card/boat picture sits under the name tags when B042 names the pair; cut cards gone by 271.87=V | W23 KEEP-REJECT FIX (W18 audit P8): shrink retimed 280.19->281.65 and end resized scale .15@(1005,410) -> .203@(953,333) so settled card bbox =[945,325,260,148] matching panels_v7/p08.png keepsake card; held into B041 at that bbox.",
+    "why": "EXEC-B040-REPLACE-SKEL: held BA-B040 print (muse/sz-beat-B040@6bcf6c5, wt5) transplanted onto current staging clock; snapshot of the 13-ray map appears at the flash, shrinks along one eased path to the right side and stays. No picture pulse: the flash is the 'picture' cue (PLN-B040-043-v2 r2-D2). Known remaining vs cut: 1 card bottom-right, no 2D radial card (r2-D6 owed). | EXEC-B042 J1/D5 (ARC-4): keepsake card departs film V-0.66->V-0.13 (283.41->283.94, node keys) so no card/boat picture sits under the name tags when B042 names the pair; cut cards gone by 271.87=V | W23 KEEP-REJECT FIX (W18 audit P8): shrink retimed 280.19->281.65 and end resized scale .15@(1005,410) -> .203@(953,333) so settled card bbox =[945,325,260,148] matching panels_v7/p08.png keepsake card; held into B041 at that bbox. | P10 KEEPSAKE FIX 2026-12-19 (P6 recorded root edit): B041 leg 282.243->282.5 shrinks card scale .203->.117 (140x90), x953.1->1045, y333.1->405 = U4 P9 lower-right, occluding no plate; opacity held to 285.0 (B041 end) then fade 285.0-285.53 departing in B042. B040/P8 settle at 281.65 kept unchanged.",
     "tracks": {
      "opacity": [
       [
@@ -7087,11 +7087,11 @@
        1.0
       ],
       [
-       284.480151,
+       285.0,
        1.0
       ],
       [
-       285.010151,
+       285.53,
        0.0,
        "smoothstep"
       ]
@@ -7205,6 +7205,16 @@
        281.65,
        953.1,
        "linear"
+      ],
+      [
+       282.243151,
+       953.1,
+       "linear"
+      ],
+      [
+       282.5,
+       1045,
+       "smoothstep"
       ]
      ],
      "y": [
@@ -7316,6 +7326,16 @@
        281.65,
        333.1,
        "linear"
+      ],
+      [
+       282.243151,
+       333.1,
+       "linear"
+      ],
+      [
+       282.5,
+       405,
+       "smoothstep"
       ]
      ],
      "scale": [
@@ -7427,6 +7447,16 @@
        281.65,
        0.203,
        "linear"
+      ],
+      [
+       282.243151,
+       0.203,
+       "linear"
+      ],
+      [
+       282.5,
+       0.117,
+       "smoothstep"
       ]
      ]
     },
