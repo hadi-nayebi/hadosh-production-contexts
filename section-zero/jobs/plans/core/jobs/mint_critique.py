@@ -411,6 +411,29 @@ def may_record(fm, n, by, by_side="", fallback=False):
             return False, f"pass {n} refused: labelled side {side} but recorded by lead {_lead} (GATE4 side label)"
     return True, ""
 
+# A-1569 (manifesto 2026-12-19 22:00): pass 2 called 15 reservoir jobs
+# clean 21:15-21:17 that audit invalidated minutes later. The checks
+# existed in audit() -- C1e stale embedded pin (standards_sha), C75
+# phantom overlay / thirteen-arrow counted_overlays, C70 deliverable
+# check does not shell-parse, C6 font mismatch -- but record() never
+# ran them, so a critic who skipped or ignored `audit --ids` could
+# still stamp clean. The pass-2 gate now runs audit itself: an
+# approving verdict (clean/fixed) at pass >= 2 is refused while any
+# of these codes fire. Flagged stays recordable (that is how the
+# flaw gets on file); pass 1 is untouched (A-1569 names pass 2, and
+# pass 1 may precede the fix that pass 2 then verifies).
+PASS2_AUDIT_CODES = ("C1e", "C75", "C70", "C6")
+def pass2_audit_findings(iid, fm):
+    """audit() findings in PASS2_AUDIT_CODES for this instance. Fail
+    closed: an audit crash is a finding, never a clean pass."""
+    try:
+        tv = {fm.get("type_id"): type_version(fm.get("type_id"))}
+        return [f for f in audit(iid, fm, {iid: fm}, tv)
+                if f[0] in PASS2_AUDIT_CODES]
+    except Exception as e:
+        return [("C1e", f"pass-2 audit could not run: {type(e).__name__}: {e}",
+                 "fix the audit crash; unchecked is not clean")]
+
 def record(iid, n, by, note, verdict="clean", fixes=None, path=None, by_side="", fallback=False):
     """Append one pass to front matter `critique:` (text edit, rest of file byte-identical)."""
     path = path or inst_path(iid)
@@ -423,6 +446,13 @@ def record(iid, n, by, note, verdict="clean", fixes=None, path=None, by_side="",
     ok, why = may_record(fm, n, by, by_side, fallback=fallback)
     if not ok:
         raise SystemExit(why)
+    if int(n) >= 2 and str(verdict).lower() in ("clean", "fixed"):
+        _bad = pass2_audit_findings(iid, fm)
+        if _bad:
+            raise SystemExit(
+                f"pass {n} {verdict} refused (A-1569 pass-2 audit gate): "
+                + "; ".join(f"{c}: {t} [{h}]" for c, t, h in _bad)
+                + " -- record --verdict flagged, or delete both copies and remint under the fix; never clean")
     fallback = bool(fallback) and n >= 2   # legacy provenance stamp; independence is the gate
     if not str(note or "").strip():
         raise SystemExit(f"pass {n} refused: note is empty (the mark must say what was checked)")
@@ -934,8 +964,14 @@ def audit(iid, fm, cache, tv):
                        for d in deps)
         if not glob.glob(os.path.join(PLANS, "context", "units", unit, "HADI_FEEDBACK_*.md")) and not _fb_prod:
             f.append(("C7", f"no Hadi feedback file for {unit}", "invalidate; remint on a unit with feedback"))
-    # C8 PDF focus
-    if str(t).startswith("ASSET-") and fm.get("run_kind") == "test" and lc in ("CLAIMABLE", "PENDING"):
+    # C8 PDF focus, scope-lifted 2026-12-19: asset line launched 13:54,
+    # U6/U7 final, U8 stamped 80 — ASSET-ADOPT/ASSET-PLAN test rounds on
+    # final/stamped units 06/07/08 are film line, exempt; all other
+    # ASSET-* test rounds still park during PDF focus.
+    _c8_scope = fm.get("scope") if isinstance(fm.get("scope"), dict) else {}
+    _c8_unit = str(_c8_scope.get("unit") or fm.get("unit") or "")
+    _c8_exempt = t in ("ASSET-ADOPT", "ASSET-PLAN") and _c8_unit in ("unit-06", "unit-07", "unit-08")
+    if str(t).startswith("ASSET-") and fm.get("run_kind") == "test" and lc in ("CLAIMABLE", "PENDING") and not _c8_exempt:
         f.append(("C8", "ASSET test round open during PDF focus (Hadi 23:28)", "park HELD on PDF focus"))
     # C9 superseded version
     try:
@@ -2981,6 +3017,17 @@ def selftest():
     chk("C12 embedded v16 = pin clean", not any(c == "C12" for c, *_ in a))
     a = audit("Z-ravi-R1", {"type_id": "ASSET-ADOPT", "lifecycle": "CLAIMABLE", "run_kind": "test", "objective": "x" * 50}, {}, {})
     chk("C8 asset in focus", any(c == "C8" for c, *_ in a))
+    # C8 scope-lift plants (2026-12-19): exempt pair passes, others flag
+    for _t8, _u8, _want8, _nm8 in (
+            ("ASSET-ADOPT", "unit-08", False, "C8 exempt ASSET-ADOPT unit-08 clean"),
+            ("ASSET-PLAN", "unit-06", False, "C8 exempt ASSET-PLAN unit-06 clean"),
+            ("ASSET-PLAN", "unit-07", False, "C8 exempt ASSET-PLAN unit-07 clean"),
+            ("ASSET-ADOPT", "unit-09", True, "C8 ASSET-ADOPT unit-09 still flags"),
+            ("ASSET-REGISTER", "unit-08", True, "C8 non-exempt ASSET type unit-08 still flags"),
+            ("ASSET-PLAN", "unit-05", True, "C8 ASSET-PLAN unit-05 still flags")):
+        a = audit("Z-ravi-R1", {"type_id": _t8, "lifecycle": "PENDING", "run_kind": "test",
+                                "objective": "x" * 50, "scope": {"unit": _u8}, "unit": _u8}, {}, {})
+        chk(_nm8, any(c == "C8" for c, *_ in a) == _want8)
     _SEG_OVERRIDE.update({"S-a": {"S1": {"panels": ["P1"]}, "S3": {"panels": ["P6", "P7"]}},
                           "S-b": {"S1": {"panels": ["P1"]}, "S3": {"panels": ["P6"]}},
                           "S-c": {"S1": {"panels": ["P1"]}}, "S-d": {"S1": {"panels": ["P1"]}},
@@ -4781,6 +4828,65 @@ def selftest():
         bool(_c75(counted_overlays=[{"element": "arrow", "count_key": "rig_arrow_count"}],
                   prompt_strike=["clause not in the prompt"])))
     chk("C75 closed round exempt", not _c75(lifecycle="INVALIDATED"))
+    # A-1569 pass-2 gate plants: record() itself runs audit codes
+    # C1e/C75/C70/C6 -- an approving pass >=2 on a flawed round is
+    # refused even when the critic never ran audit; flagged records;
+    # the clean shape of each flaw records clean.
+    def _p2gate(name, over, code, verdict="clean", fixes=None):
+        _fm = {"instance_id": "P2GATE-ravi-R1", "type_id": "PDF-SEGMENT",
+               "run_kind": "test", "lifecycle": "PENDING",
+               "minted_by": "ravi-mint", "objective": "x" * 50,
+               "critique": [{"pass": 1, "by": "ravi-mint", "side": "ravi",
+                             "verdict": "clean", "note": "p1",
+                             "at": "2026-12-19T00:00:00+00:00"}]}
+        _fm.update(over)
+        _p = os.path.join(_d75, "p2gate.md")
+        open(_p, "w").write("---\n" + yaml.safe_dump(_fm) + "---\nbody\n")
+        try:
+            record("P2GATE-ravi-R1", 2, "Context-0130", "p2", verdict=verdict,
+                   fixes=fixes, path=_p, by_side="noema")
+            chk(name, code is None)
+        except SystemExit as e:
+            chk(name, code is not None and f"{code}:" in str(e)
+                and "A-1569" in str(e))
+    _p2gate("A-1569 pass2 clean refused C1e stale standards_sha",
+            {"type_id": "PDF-PANEL-IMAGE", "brief_file": _plain75,
+             "prompt_file": _plain75, "counted_overlays": [],
+             "standards_file": _plain75, "standards_sha": "0" * 64}, "C1e")
+    _p2gate("A-1569 pass2 clean allowed fresh standards_sha",
+            {"type_id": "PDF-PANEL-IMAGE", "brief_file": _plain75,
+             "prompt_file": _plain75, "counted_overlays": [],
+             "standards_file": _plain75,
+             "standards_sha": hashlib.sha256(open(_plain75, "rb").read()).hexdigest()}, None)
+    _p2gate("A-1569 pass2 clean refused C75 thirteen-arrow counted []",
+            {"type_id": "PDF-PANEL-IMAGE", "brief_file": _brief75,
+             "prompt_file": _prompt75, "counted_overlays": [],
+             "count_key": "rig_arrow_count"}, "C75")
+    _p2gate("A-1569 pass2 fixed refused C75 phantom overlay targets",
+            {"type_id": "PDF-PANEL-IMAGE", "brief_file": _plain75,
+             "prompt_file": _plain75, "counted_overlays": [],
+             "target_files": ["plans/job_instances/X-ravi-R58/overlay-spec.json"]},
+            "C75", verdict="fixed", fixes=["claimed fix"])
+    _p2gate("A-1569 pass2 clean allowed counted multi-rig",
+            {"type_id": "PDF-PANEL-IMAGE", "brief_file": _brief75,
+             "prompt_file": _prompt75, "ref_kind": "draft_brief",
+             "count_key": "rig_arrow_count",
+             "counted_overlays": [{"element": "arrow", "count_key": "rig_arrow_count"}],
+             "prompt_strike": ["thirteen-arrow local objects"]}, None)
+    _p2gate("A-1569 pass2 clean refused C70 check does not shell-parse",
+            {"type_id": "PDF-SEG-DRAFT",
+             "deliverables": [{"kind": "draft", "check": "echo 'unterminated"}]}, "C70")
+    _p2gate("A-1569 pass2 flagged allowed C70 on file",
+            {"type_id": "PDF-SEG-DRAFT",
+             "deliverables": [{"kind": "draft", "check": "echo 'unterminated"}]},
+            None, verdict="flagged")
+    _p2gate("A-1569 pass2 clean allowed shell-parsing check",
+            {"type_id": "PDF-SEG-DRAFT",
+             "deliverables": [{"kind": "draft", "check": "true"}]}, None)
+    _p2gate("A-1569 pass2 clean refused C6 caption_font mismatch",
+            {"type_id": "PDF-ASSEMBLE", "caption_font": "DejaVuSans"}, "C6")
+    _p2gate("A-1569 pass2 clean allowed V44 caption_font",
+            {"type_id": "PDF-ASSEMBLE", "caption_font": V44_FONT}, None)
     # ASSET-ADOPT C3/C49/C66 false positives (A-1513/A-1515/A-1525):
     # per-side registry + asset role + side-name objective are type design.
     _asset_pair = {}

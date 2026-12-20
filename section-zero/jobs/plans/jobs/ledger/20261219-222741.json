@@ -1,0 +1,109 @@
+[
+ {
+  "job_id": "TLDR-2211",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-2211.md",
+   "hq/lane_wakeup/Context/20261219-2211.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 66,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup 2211 critique pass3 flagged",
+  "enqueued_at": 1797736971.8537984
+ },
+ {
+  "job_id": "PASS2GATE-2214a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/lane_wake.py",
+   "core/jobs/mint_critique.py",
+   "hq/_workclaims/lane-wake.lock"
+  ],
+  "deletes": [],
+  "lines_added": 113,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "A-1569 pass-2 critique gate runs audit C1e/C75/C70/C6: approving pass>=2 refused while they fire, 10 plants, mint_critique 612/612 lane_wake 301/301 jobs 1315/1315",
+  "enqueued_at": 1797737024.8542178
+ },
+ {
+  "job_id": "ENG-invalidate-03242097",
+  "author": "ravi",
+  "files": [
+   "job_instances/ASSET-ADOPT-U10T-ravi-R16.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine invalidate: ASSET-ADOPT-U10T-ravi-R16",
+  "enqueued_at": 1797737069.0713205
+ },
+ {
+  "job_id": "ENG-invalidate-03245729",
+  "author": "noema",
+  "files": [
+   "job_instances/ASSET-ADOPT-U10T-noema-R16.md"
+  ],
+  "deletes": [],
+  "lines_added": 10,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine invalidate: ASSET-ADOPT-U10T-noema-R16",
+  "enqueued_at": 1797737104.050613
+ },
+ {
+  "job_id": "SWEEP-2227",
+  "author": "ravi",
+  "files": [
+   "context/video_build/verdicts/U3-B027-R13.md",
+   "context/video_build/verdicts/U3-B032-R13.md",
+   "context/video_build/verdicts/U4-B043-R13.md",
+   "context/video_build/verdicts/U4-B045-R13.md",
+   "hq/lane_wakeup/Context/20261219-2211-resp.md",
+   "hq/team_ravi/context-20261219-2223__context__2223.md",
+   "hq/team_ravi/testb-20261219-2220__testb__2220.md",
+   "hq/team_ravi/testb-20261219-2222__testb__2222.md"
+  ],
+  "deletes": [],
+  "lines_added": 161,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "U3-B027-R13.md": [
+    0,
+    1467
+   ],
+   "U3-B032-R13.md": [
+    0,
+    1079
+   ],
+   "U4-B043-R13.md": [
+    0,
+    5153
+   ],
+   "U4-B045-R13.md": [
+    0,
+    3606
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 8 drifted text files"
+ }
+]

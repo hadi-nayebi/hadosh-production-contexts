@@ -93,7 +93,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: ASSET-ADOPT-U10T-ravi-R16
 type_version: 7
-lifecycle: HELD
+lifecycle: INVALIDATED
 held_on: 'MINTCRIT pass1 (Hadi 01:30 create-criticize-update): PDF focus Hadi 2026-12-16 23:28 - asset-layer test rounds wait; release when focus lifts'
 objective: 'ASSET-ADOPT v7 test round R16 (ravi): adopt unit-10 storyboard PDF plans/context/units/unit-10/unit-10-storyboard-v1.pdf into per-side test registry plans/context/assets/registry-test-ravi.json
   as ADOPT-U10-STORYBOARD-V1-PDF; evidence plans/context/reports/UPDF-MATCH-U10V1.md; star-earning pair (ASSET-ADOPT 3/5, closest ungraduated), same input/version both copies, Ravi-only lanes Context=A
@@ -160,15 +160,18 @@ critique:
   by: remint-mintmix
   at: '2026-12-20T01:03:26+00:00'
   verdict: clean
-  note: 'pass1 delete+remint of R15: objective now carries plan_row ADOPT-U10-STORYBOARD-V1-PDF verbatim (was V2), asset unit-10-storyboard-v1 pdf_sha 05cecd5f recomputes, evidence UPDF-MATCH-U10V1 evidence_sha 0c9fa100 recomputes and cites asset path+sha prefix, 4/4 source pins match hash-object, pair input_sha a6070d82 identical, exact PDF-focus held_on kept, audit p0 clean incl C74 identity; HELD not CLAIMABLE'
+  note: 'pass1 delete+remint of R15: objective now carries plan_row ADOPT-U10-STORYBOARD-V1-PDF verbatim (was V2), asset unit-10-storyboard-v1 pdf_sha 05cecd5f recomputes, evidence UPDF-MATCH-U10V1 evidence_sha
+    0c9fa100 recomputes and cites asset path+sha prefix, 4/4 source pins match hash-object, pair input_sha a6070d82 identical, exact PDF-focus held_on kept, audit p0 clean incl C74 identity; HELD not CLAIMABLE'
 - pass: 2
   by: ravi-critic-remint
   at: '2026-12-20T01:05:52+00:00'
   verdict: clean
-  note: 'pass2 distinct critic re-audit: mint_critique audit clean both copies (C3 per-side registry, C49 asset role, C66 side-name objective now correctly exempted with evidence; C74 identity clean), objective/plan_row/check all ADOPT-U10-STORYBOARD-V1-PDF, no duplicate plan_row/asset_path in per-side registry, exact held_on, HELD asset-layer until PDF focus lifts (A-1525/A-1532)'
+  note: 'pass2 distinct critic re-audit: mint_critique audit clean both copies (C3 per-side registry, C49 asset role, C66 side-name objective now correctly exempted with evidence; C74 identity clean), objective/plan_row/check
+    all ADOPT-U10-STORYBOARD-V1-PDF, no duplicate plan_row/asset_path in per-side registry, exact held_on, HELD asset-layer until PDF focus lifts (A-1525/A-1532)'
 held_count: 1
 history:
 - 2026-12-20T01:02:32+00:00 PLANNED->HELD minted
+- '2026-12-20T03:24:18+00:00 HELD->INVALIDATED stale PDF-focus hold: asset line running since Hadi 2026-12-19 13:54 and A/B asset restyle 21:11; round never ran, reminted R17 claimable same input'
 ---
 
 # ASSET-ADOPT — Adopt a pre-existing live asset into the registry

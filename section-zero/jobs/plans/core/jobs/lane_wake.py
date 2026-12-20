@@ -785,8 +785,10 @@ def critique_job_text(n, iid, lane, side, fm=None):
     except Exception:
         pass
     return (f"CRITIQUE JOB: pass {n} on {iid} (no claim; Hadi 01:30 create->criticize->update, 01:31 proactive).\n"
-            f"  1. python3 plans/core/jobs/mint_critique.py audit --ids {iid}   (C1-C11: inputs exist+pass, same input both sides,\n"
-            f"     distinct objective, exact held_on, priority, PDF focus, current type version)\n"
+            f"  1. python3 plans/core/jobs/mint_critique.py audit --ids {iid}   (inputs exist+pass, same input both sides,\n"
+            f"     distinct objective, exact held_on, priority, PDF focus, current type version;\n"
+            f"     pass 2+ clean/fixed is refused while C1e stale pin, C75 phantom overlay/thirteen-arrow,\n"
+            f"     C70 unparseable check or C6 font mismatch fire -- record flagged, never clean, A-1569)\n"
             f"  2. read the round: objective, sources, depends_on, held_on; judge whether it can run and teaches something new\n"
             f"  3. python3 plans/core/jobs/jobs.py critique {iid} --pass {n} --by {lane} --side {side} "
             f"--verdict clean|fixed|flagged --note \"<what you checked, what you found>\" [--fix \"<engine op>\"]\n"
