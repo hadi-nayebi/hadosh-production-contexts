@@ -248,6 +248,7 @@ def take_all():
 
 
 def put_back(es):
+    es = [e for e in (es or []) if not e.get('_partial')]   # a partial slice's whole entry is already back
     if not es: return
     with open(QLOCK, 'a') as lf:
         fcntl.flock(lf, fcntl.LOCK_EX)
@@ -277,6 +278,18 @@ def main_cycle(dry=False):
         rem_q = (rl or {}).get('resources', {}).get('core', {}).get('remaining', 0) if code == 200 else 0
         if rem_q < FLOOR: return f'PAUSED remaining {rem_q} < {FLOOR}'
         entries = take_all()
+        # FIX-STAGEWRITER-BUDGET (2026-12-20 07:25, U4-FIX-0450 stuck): one cycle took ALL entries
+        # (11-file U4 + 209-file U8 job = ~225 calls) while HOUR_CAP is 150, so every cycle uploaded
+        # blobs until the cap, raised Stop, put everything back and wasted the calls (07:07 98, 07:16 33)
+        # - a livelock in which nothing could ever land. Now each cycle takes only what fits the
+        # remaining hour budget, FIFO; the rest stays queued in order.
+        if entries:
+            used = len([t for t in st['calls'] if t > time.time() - 3600])
+            entries, rest = budget_split(entries, HOUR_CAP - used - RESERVE, st.get('rem', {}))
+            if rest: put_back(rest)
+            if not entries:
+                log(f'WAIT budget {HOUR_CAP - used}/{HOUR_CAP} calls left this hour; next entry {rest[0]["id"]} needs {entry_cost(rest[0], st.get("rem", {})) + RESERVE}')
+                return f'WAIT budget {HOUR_CAP - used} calls left this hour, next entry needs more'
     if not entries: return 'queue empty'
     # latest snapshot per path wins (film order = enqueue order)
     landed = False   # PATCH succeeded: batch is on staging, never re-queue it
@@ -308,7 +321,8 @@ def main_cycle(dry=False):
         st['head'] = sha; st['tree'] = globals().get('_last_tree', st.get('tree'))
         record_conflicts(conflicts)
         led = write_ledger(sha, batch)
-        for e in entries: shutil.rmtree(SPOOL + e['id'], ignore_errors=True)
+        for e in entries:
+            if not e.get('_partial'): shutil.rmtree(SPOOL + e['id'], ignore_errors=True)
         save_state(st)
         s = f'BATCH {sha[:7]} on {BR}: {len(batch)} jobs, {len(by_path)} files, conflicts {len(conflicts)} | calls {n[0]} | ledger {led}'
         log(s); return s
@@ -335,6 +349,40 @@ def main_cycle(dry=False):
         except Exception: pass
         log(f'ERROR {type(ex).__name__}: {ex} | {restored}/{len(entries)} entries back in queue | calls {n[0]}')
         return f'ERROR {type(ex).__name__}: {ex} ({restored} entries back in queue)'
+
+
+RESERVE = 7   # ref GET (+commit GET +tree GET if moved) + tree POST + commit POST + PATCH + 1 spare
+
+
+def _is_bin(rel): return not rel.endswith(TEXT)
+
+
+def entry_cost(e, rem):
+    """Blob POSTs this entry needs: binary files whose spool content differs from staging."""
+    n = 0
+    for f in e['files']:
+        if _is_bin(f['rel']) and rem.get(f['rel']) != f.get('sha'): n += 1
+    return n
+
+
+def budget_split(entries, budget, rem):
+    """(take, rest): FIFO entries whose blob cost fits budget. An entry that can NEVER fit one hour
+    (cost > HOUR_CAP - RESERVE) is landed in parts when it is first in line: only its binary files
+    that fit (new assets nothing references yet), its text/JSON files held back until every binary
+    has landed, so staging never points at a missing file. The remainder stays first in the queue."""
+    take, rest, spent = [], [], 0
+    for i, e in enumerate(entries):
+        c = entry_cost(e, rem)
+        if not rest and spent + c <= budget:
+            take.append(e); spent += c; continue
+        if not take and not rest and c > HOUR_CAP - RESERVE and budget > 0:
+            pend = [f for f in e['files'] if _is_bin(f['rel']) and rem.get(f['rel']) != f.get('sha')]
+            part = dict(e, files=pend[:budget], _partial=True)
+            take.append(part)
+            rest.append(e)   # whole entry stays queued; landed files are skipped next cycle (same sha)
+            rest.extend(entries[i + 1:]); break
+        rest.append(e)
+    return take, rest
 
 
 def read_head(api, st, force=False):

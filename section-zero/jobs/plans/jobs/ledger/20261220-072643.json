@@ -1,0 +1,19 @@
+[
+ {
+  "job_id": "FIX-STAGEWRITER-BUDGET",
+  "author": "ravi",
+  "files": [
+   "context/stage_writer.py",
+   "context/tests/test_stage_writer_budget.py"
+  ],
+  "deletes": [],
+  "lines_added": 68,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "fix/done: stage writer takes only what fits the hour budget (FIFO, oversize jobs land binaries in parts, JSON last); U4+U8 209-file livelock 07:07-07:20",
+  "enqueued_at": 1797769449.7071865
+ }
+]
