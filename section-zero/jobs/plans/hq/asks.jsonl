@@ -11057,3 +11057,10 @@
 {"ev": "seen", "job": "sz-deviation-top10", "ts": "2026-12-20T03:10:25Z"}
 {"ev": "lens", "job": "sz-deviation-top10", "resp": "truth", "ts": "2026-12-20T03:10:30Z"}
 {"ev": "add", "id": "A-1571", "job": "sz-deviation-top10", "kind": "WORKER", "resp": "growth", "what": "Close one top-10 gap next round: DONE 0/10 two rounds running while deviation rose 333->337 on new concepts", "evidence": "round40 fresh git 13306488fa5 deviation 337/484 vs round39 335/482, registry still 925, stars 58", "concept": "C418", "ts": "2026-12-20T03:12:14Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-20T03:12:53Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-20T03:12:55Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-20T03:13:38Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-20T03:13:39Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-20T03:15:26Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-20T03:15:29Z"}
+{"ev": "add", "id": "A-1572", "job": "sz-prod-lane-tldr", "kind": "MINT", "resp": "production", "what": "mint paired AB-SPEC-U01 second copy same input (Ravi lanes A/B, Noema stopped) and register/scope HADI-U1U2-95-ABTEST-20261219-2111 feedback note so C76 scope-check passes, before R2 release; mint audit must block single-copy test rounds", "evidence": "Production 2212 critique pass1 flagged ENG-critique-22170201: audit C3 no paired copy AB-SPEC-U01-noema-R2 + C76 unknown feedback note; 3/3 pins match, type v3 current; production census DONE267 HELD8 0 claimable", "concept": "C376", "ts": "2026-12-20T03:17:39Z"}

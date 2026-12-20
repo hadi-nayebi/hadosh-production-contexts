@@ -1,0 +1,13 @@
+session_id: testb-2207-6ef880a5
+22:07:31 step 1 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+22:07:32 step 1 EXIT 0 seen
+22:07:32 step 2 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+22:07:33 step 2 EXIT 0 🔴 REPEATED A-51 LANE · Trim HISTORY injection to relevant files (34 files, mostly picked-none lane TLDRs, for one fresh-check) · evidence: TestB 1919 INJECTED history(3 lines, 34 files); 20+ are Execute/Forward/TestB picked-none TLDRs · flaw: communication · concept: C191 History injection [PARTIAL] · age 1023 runs / 4473m
+22:07:34 step 3 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+22:07:35 step 3 EXIT 0 production
+22:07:49 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2207 --side ravi --claim
+22:09:29 step 4 EXIT 3 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+22:09:39 step 5 RUN grep lifecycle census plans/job_instances
+22:09:41 step 5 EXIT 0 census recorded
+22:10:18 DECIDE picked-none TLDR, census confirms empty queue, repeat asks A-1355/A-1491 not reworded
+22:10:18 step 6 RUN python3 plans/context/jobcommit.py TLDR-B2207 TestB wakeup 2207 picked none --files plans/hq/lane_wakeup/TestB/20261219-2207.md plans/hq/lane_wakeup/TestB/20261219-2207.session.log plans/hq/asks.jsonl --author ravi

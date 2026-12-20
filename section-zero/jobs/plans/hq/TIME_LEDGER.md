@@ -4633,3 +4633,52 @@ Wall clock 842.0 min · main active 246.1 min · 634 turns.
 Spiral 0.0 min; top: none.
 Biggest sinks: FILM · Audio gate / ear checks / live audio 51.9 min; REPORTING · (none) 49.5 min; FILM · Unit PDFs (Unit 6/7 panels, arrows) 34.3 min.
 Worker minutes (parallel, not main time): none.
+
+### Last hour (manifesto 2026-12-19 22:09) — 2026-12-19 21:09 – 22:09 EST
+
+Wall clock 60.0 min · main active 11.2 min · 23 turns.
+
+| Category | min | % of wall clock | % of active |
+|---|---:|---:|---:|
+| CATALOG | 1.1 | 1.9 | 10.2 |
+| FILM | 6.0 | 10.1 | 53.7 |
+| SYSTEM | 0.2 | 0.4 | 2.1 |
+| SUPERVISE | 0.8 | 1.3 | 7.0 |
+| COMMS-PLUMBING | 0.0 | 0.0 | 0.0 |
+| REPORTING | 2.3 | 3.8 | 20.2 |
+| SIDE-QUEST | 0.8 | 1.3 | 6.8 |
+| SPIRAL | 0.0 | 0.0 | 0.0 |
+| IDLE | 48.8 | 81.3 | — |
+
+Spiral 0.0 min; top: none.
+Biggest sinks: FILM · Slot machine look / renders 2.9 min; FILM · Audio gate / ear checks / live audio 2.7 min; REPORTING · delivery: sz-dashboard-30min 1.5 min.
+Worker minutes (parallel, not main time): none.
+
+### Day (manifesto 2026-12-19 22:09) — 2026-12-19 08:00 – 22:09 EST
+
+Wall clock 849.0 min · main active 246.1 min · 634 turns.
+
+| Category | min | % of wall clock | % of active |
+|---|---:|---:|---:|
+| CATALOG | 26.4 | 3.1 | 10.7 |
+| FILM | 95.0 | 11.2 | 38.6 |
+| SYSTEM | 4.1 | 0.5 | 1.7 |
+| SUPERVISE | 4.0 | 0.5 | 1.6 |
+| COMMS-PLUMBING | 0.0 | 0.0 | 0.0 |
+| REPORTING | 108.1 | 12.7 | 43.9 |
+| SIDE-QUEST | 8.5 | 1.0 | 3.4 |
+| SPIRAL | 0.0 | 0.0 | 0.0 |
+| IDLE | 602.9 | 71.0 | — |
+
+Spiral 0.0 min; top: none.
+Biggest sinks: FILM · Audio gate / ear checks / live audio 51.9 min; REPORTING · (none) 49.5 min; FILM · Unit PDFs (Unit 6/7 panels, arrows) 34.3 min.
+Worker minutes (parallel, not main time): none.
+
+## Manifesto 2026-12-19 22:00
+⏱ TIME OF DAY (main chat, active minutes · % of active)
+| | CATALOG | FILM | SYSTEM | SUPERVISE | COMMS-PLUMBING | REPORTING | SIDE-QUEST | SPIRAL | active |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| last hour | 1.1 · 10.2% | 6.0 · 53.7% | 0.2 · 2.1% | 0.8 · 7.0% | 0.0 · 0.0% | 2.3 · 20.2% | 0.8 · 6.8% | 0.0 · 0.0% | 11.2 |
+| day so far | 26.4 · 10.7% | 95.0 · 38.6% | 4.1 · 1.7% | 4.0 · 1.6% | 0.0 · 0.0% | 108.1 · 43.9% | 8.5 · 3.4% | 0.0 · 0.0% | 246.1 |
+Biggest spiral last hour: none 0 min · biggest sink: FILM · Slot machine look / renders 2.9 min
+Change I make because of it: reporting is a fifth of the last hour while mint starved, so this run filed the remint as MINT ask A-1568 instead of building new reporting

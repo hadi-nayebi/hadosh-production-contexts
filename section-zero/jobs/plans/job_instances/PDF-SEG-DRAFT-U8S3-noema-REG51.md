@@ -118,7 +118,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U8S3-noema-REG51
 type_version: 21
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG51 (graduated PDF-SEG-DRAFT re-tested at current type version v21; run_kind test, no star, accept_output false; a FAIL reopens the type). Input: unit-08 S3 panels P7,P8,P9,P10
   beats B080,B080.1,B082.1,B082.2 from DONE PDF-SEG-CONTEXT-U8S3-ravi-REG46 context pack (same pack both copies) and its DONE segments producer PDF-SEGMENT-U8-ravi-REG13. Why this fill: REG50 covered unit-08
@@ -233,6 +233,8 @@ history:
 - 2026-12-19T23:01:30+00:00 CLAIMED->RUNNING
 - 2026-12-19T23:01:30+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-DRAFT-U8S3-noema-REG51/draft.json
 - 2026-12-19T23:05:10+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
+- 2026-12-19T23:15:50+00:00 IN_REVIEW->DONE
+- 2026-12-20T03:10:29+00:00 DONE->DONE side-review re-stamp yes by ravi-sprint2152-review over gate-invalid evidence
 flaw_checks:
 - name: segments-sha-matches-panel-list
   check: segments_sha equals the git blob sha of the panel_list file and panel_list is present whenever segments_sha is
@@ -244,15 +246,36 @@ paired_makers:
 - Production
 seal_output: plans/job_instances/PDF-SEG-DRAFT-U8S3-noema-REG51/draft.json
 side_review:
-  by: TestB-agent
+  by: ravi-sprint2152-review
   verdict: 'yes'
-  evidence: 'sampled claims: (1) P7 B080 balloon neighborhoods verbatim (2) P8 B080.1 balloon man to woman verbatim (3) P9 B082.1 balloon same step verbatim (4) P10 B082.2 balloon plurality verbatim (5)
-    axis_labels [] all panels, wrong-count 0/5, cite transcript blob sha checked, checks 5/5'
-  at: '2026-12-19T23:05:10+00:00'
+  evidence: 'independent re-stamp over gate-invalid side evidence, DONE cross-review preserved; sampled 5: (1) P7/B080 balloon neighborhoods verbatim in transcript f120a07a (2) P8/B080.1 man-to-woman+brother-to-sister+king-to-queen
+    verbatim f120a07a (3) P9/B082.1 same-step gender verbatim (4) P10/B082.2 boat-to-boats plurality verbatim (5) purpose verbatim in REG46 pack 22d49ae6, axis_labels [] all panels, segments d8e9b4bc standards
+    02ed877b pins match; wrong-count 0/5; engine run-checks 5/5 GREEN'
+  at: '2026-12-20T03:10:29+00:00'
 side_reviews:
 - by: TestB-agent
   verdict: 'yes'
   at: '2026-12-19T23:05:10+00:00'
+- by: TestB-agent
+  verdict: 'yes'
+  evidence: 'sampled claims: (1) P7 B080 balloon neighborhoods verbatim (2) P8 B080.1 balloon man to woman verbatim (3) P9 B082.1 balloon same step verbatim (4) P10 B082.2 balloon plurality verbatim (5)
+    axis_labels [] all panels, wrong-count 0/5, cite transcript blob sha checked, checks 5/5'
+  at: '2026-12-19T23:05:10+00:00'
+  superseded_at: '2026-12-20T03:10:29+00:00'
+  superseded_reason: evidence failed sample-5 gate, unlandable (n-3181)
+- by: ravi-sprint2152-review
+  verdict: 'yes'
+  at: '2026-12-20T03:10:29+00:00'
+reviewed_at: '2026-12-19T23:15:50+00:00'
+review_wait_minutes: 14.3
+review:
+  by: ravi-sprint1812x
+  verdict: 'yes'
+  evidence: 'cross-review non-maker: run-checks 5/5 GREEN (panel_beat_map,balloons_effects_briefs,balloons_verbatim,brief_files,hq_note); sampled 5: P7/B080 balloon verbatim, P8/B080.1 balloons verbatim,
+    P9/B082.1 verbatim, P10/B082.2 verbatim, axis_labels []+no readout named in pack+prompt no-text/no-axis lines; wrong 0/5; segment purpose verbatim in REG46 pack and in panel_brief; pinned blobs verified
+    context 22d49ae6 segments d8e9b4bc transcript f120a07a standards 02ed877b; finding not maker fault: scope.segment S2 vs segment/pack S3 (A-1501/A-1504); session UNCLEAR/BLOCKED/SKIP 0, partner history
+    read not copied (purpose form differs from ravi copy)'
+  at: '2026-12-19T23:15:50+00:00'
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects

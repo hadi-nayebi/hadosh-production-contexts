@@ -1,0 +1,10 @@
+session_id: prod-worker-20261219-2206-a1
+22:07:28 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15 + prev 2159 wake/resp
+22:07:28 step 1 EXIT 0 fresh head 77f80ab32aa, prev picked none caught up resp-debt 6
+22:07:28 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2206 --side ravi --run-kind production --claim
+22:09:08 step 2 EXIT 3 NONE claimable resp-debt 6 oldest 20261218-0110
+22:09:08 step 3 RUN asks seen/open/lens + production census + fresh-git open scan
+22:11:34 step 3 EXIT 0 asks 40 open all REPEATED, lens communication; census DONE267 HELD8 0 open; fresh 13306488fa5 2 IN_REVIEW 1 SUBMITTED test
+22:11:34 DECIDE picked none caught up held for graduation/calibration, no MINT ask
+22:11:34 step 4 RUN write TLDR 20261219-2206.md + jobcommit TLDR-P2206
+22:12:07 step 4 EXIT 0 TLDR written, bound lines checked

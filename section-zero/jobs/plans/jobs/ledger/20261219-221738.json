@@ -1,0 +1,150 @@
+[
+ {
+  "job_id": "TLDR-B2207",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-2207.md",
+   "hq/lane_wakeup/TestB/20261219-2207.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup 2207 picked none",
+  "enqueued_at": 1797736236.4531198
+ },
+ {
+  "job_id": "TLDR-2152R",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U8-ravi-R55.md",
+   "job_instances/PDF-SEG-DRAFT-U8S3-noema-REG51.md"
+  ],
+  "deletes": [],
+  "lines_added": 39,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "cross-review land REG51+R55 DONE stamps, REG51 side evidence re-stamped with hex cites",
+  "enqueued_at": 1797736256.2371993
+ },
+ {
+  "job_id": "TLDR-2207",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261219-2207.md",
+   "hq/lane_wakeup/Context/20261219-2207.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup 2207 picked none",
+  "enqueued_at": 1797736256.7760723
+ },
+ {
+  "job_id": "MINT-AB-SPEC-U02-ravi-R1",
+  "author": "ravi",
+  "files": [
+   "job_instances/AB-SPEC-U02-ravi-R1.md"
+  ],
+  "deletes": [],
+  "lines_added": 140,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  AB-SPEC-U02-ravi-R1",
+  "enqueued_at": 1797736318.5695736
+ },
+ {
+  "job_id": "TLDR-P2206",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261219-2206.md",
+   "hq/lane_wakeup/Production/20261219-2206.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 2206 picked none caught up",
+  "enqueued_at": 1797736333.4647717
+ },
+ {
+  "job_id": "MANIFESTO-2213",
+  "author": "ravi",
+  "files": [
+   "hq/TIME_LEDGER.md",
+   "hq/asks.jsonl",
+   "hq/team_ravi/manifesto-20261219-2210__manifesto__2210.md",
+   "jobs/ctx/MANIFESTO-2213.md",
+   "manifesto/20261219-22.md"
+  ],
+  "deletes": [],
+  "lines_added": 109,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Manifesto hourly mint starved landing recovered",
+  "enqueued_at": 1797736340.1739836
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261219-221302.json"
+  ],
+  "deletes": [],
+  "lines_added": 15,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 7a1a47f ledger (1 jobs)",
+  "enqueued_at": 1797736382.967049
+ },
+ {
+  "job_id": "SWEEP-2217",
+  "author": "ravi",
+  "files": [
+   "context/assets/ADOPT_U6_U8_FINAL_EVIDENCE.md",
+   "hq/lane_wakeup/Context/20261219-2207-resp.md",
+   "hq/lane_wakeup/Production/20261219-2206-resp.md",
+   "hq/team_ravi/context-20261219-2211__context__2211.md",
+   "hq/team_ravi/production-20261219-2213__production__2213.md",
+   "hq/team_ravi/testb-20261219-2211__testb__2211.md",
+   "hq/team_ravi/testb-20261219-2214__testb__2214.md"
+  ],
+  "deletes": [],
+  "lines_added": 87,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ADOPT_U6_U8_FINAL_EVIDENCE.md": [
+    0,
+    810
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 7 drifted text files"
+ }
+]

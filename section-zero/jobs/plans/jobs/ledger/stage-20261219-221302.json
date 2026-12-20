@@ -1,0 +1,16 @@
+[
+ {
+  "job_id": "VB-LAND-P17-U4FIX",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "vbuild/VB-LAND-P17-U4FIX: U4 B043/B045 P12 arrow-pair+Size-ghost (b040-045) + P16 legacy stem hide (b036-040); gates B043/B045 pass G1-G7 post-edit",
+  "files": [
+   "system/scenes/section-zero/b036-040.json",
+   "system/scenes/section-zero/b040-045.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "7a1a47fc0108392f8bdaa2a8ae8127a51641eea1"
+ }
+]

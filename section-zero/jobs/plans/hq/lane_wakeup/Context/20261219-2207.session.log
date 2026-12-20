@@ -1,0 +1,14 @@
+session_id: ctx-worker-20261219-2207-133006a5
+22:07:05 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md; ls lane_wakeup/Context
+22:07:05 step 1 EXIT 0 OPS-LANE-WAKEUP v15 read, prev 2203 picked none
+22:07:20 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs; cat 20261219-2203.md
+22:07:28 step 2 EXIT 0 FETCH_HEAD 77f80ab32aac, 2203 has paired resp
+22:07:51 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+22:08:03 step 3 EXIT 0 asks seen/open 45 REPEATED, lens allocation
+22:08:03 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2207 --side ravi --claim
+22:09:56 step 4 EXIT 3 NONE claimable Context/ravi
+22:09:56 step 5 RUN census lifecycles in plans/job_instances; fresh git head
+22:10:33 step 5 EXIT 0 census DONE903 HELD20 REJECTED38 live0; FETCH_HEAD vanished then refetch 13306488fa5
+22:10:33 DECIDE picked none mint fault repeat A-1486/A-1488, no new ask rewording repeated
+22:10:44 step 6 RUN python3 plans/context/jobcommit.py TLDR-2207 Context-wakeup-2207-picked-none --files plans/hq/lane_wakeup/Context/20261219-2207.md plans/hq/lane_wakeup/Context/20261219-2207.session.log --author ravi
+22:10:57 step 6 EXIT 0 jobcommit TLDR-2207
