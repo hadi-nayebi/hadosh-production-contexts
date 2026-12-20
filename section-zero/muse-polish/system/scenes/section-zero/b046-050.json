@@ -237,16 +237,8 @@
    "visual": {
     "layers": [
      {
-      "layer": "b048-plate",
-      "why": "UPDF-APPLY-U04-B048 row 11201: stamped P18 plate, one spline camera move tray -> right along table -> cream computer -> push into screen filling frame (hinge to Unit 5)"
-     },
-     {
-      "layer": "b048-screen-void",
-      "why": "UPDF-APPLY-U04-B048: dark screen/void takes over the frame at the end of the push"
-     },
-     {
-      "layer": "b048-dot",
-      "why": "UPDF-APPLY-U04-B048: one pale dot on the screen, to frame centre"
+      "layer": "b048-group",
+      "why": "B048-REBUILD fix2: plate+overlay+Blender variants+void+dot under one shared spline; opaque handoffs, coincident dots"
      }
     ],
     "nodes": [
@@ -2860,30 +2852,23 @@
     "why": "LAYER-B047-2 (row 3158, ARC-4): corner() recall of the three existing axes at the common origin on 'perpendicular' (ending.py:94-113; B047.md PICTURE rows, cut 298.47-300.88 first stroke -> gone). Clock: start = word('perpendicular') - 0.16; our word onset = voice-b047 clip start film 305.451563 + 3.58 s (faster-whisper small.en word timestamp in B047_ravi.wav) = film 309.031563 -> node 306.73823 (film - 2.133333). End = entry_start - 0.15 where entry_start = B047 end + 0.13 (cut 300.90 -> 301.03, entry.py:85) -> node 308.622313. Fade in 0.25 s, out last 0.65 s (ending.py:113), all eased. Same space/camera as the held flower, camera fixed (b046-050.style.md rule 1); no labels, no boat names, no pulse."
    },
    {
-    "id": "b048-plate",
-    "type": "image",
-    "asset": "b048-computer-table",
+    "id": "b048-group",
+    "type": "group",
     "box": [
      0,
      0,
      1280,
      720
     ],
+    "origin": [
+     0,
+     0
+    ],
     "time": [
      313.22413,
      317.263255
     ],
     "tracks": {
-     "opacity": [
-      [
-       313.22413,
-       1
-      ],
-      [
-       317.263255,
-       1
-      ]
-     ],
      "x": {
       "interp": "spline",
       "keys": [
@@ -2897,7 +2882,7 @@
        ],
        [
         317.263255,
-        -5998
+        -6012.8
        ]
       ]
      },
@@ -2914,7 +2899,7 @@
        ],
        [
         317.263255,
-        -2390
+        -2268
        ]
       ]
      },
@@ -2936,190 +2921,341 @@
       ]
      }
     },
-    "why": "UPDF-APPLY-U04-B048 row 11201, stamped P18 + cut 300.8-305.8: camera leaves the tray/flower (plate starts tray-close, tags upper left, computer off right), moves right along the table to the small cream retro computer reaching the exact P18 composition at +1.9 s on 'inside the computer', then pushes in on the same spline until the dark screen fills the frame at beat end = hinge into Unit 5. P13 2026-12-19 seam fix (BEAT-B048/SCENE-U4 FAIL): NO crossfade over B047's held flower (was opacity 0->1 over 0.7s = muddy double exposure, duplicated tray/carrack/galleon tags). Plate is opaque from the first B048 frame at entry pose scale1.3 x-80 y-90, fully covering the frame, both tags inside frame upper-left, tray single lower-left, computer entering at right; the spline slide along the table carries tags/tray out once to the exact P18 key at +1.9s, then the unchanged push into the screen. Skeleton caption removed."
-   },
-   {
-    "id": "b048-screen-void",
-    "type": "image",
-    "asset": "computer-void",
-    "box": [
-     825,
-     300,
-     193,
-     165
-    ],
-    "time": [
-     313.22413,
-     317.263255
-    ],
-    "tracks": {
-     "opacity": [
-      [
+    "why": "B048-REBUILD fix2 (independent review FAIL round 1): ONE shared spline transform for plate+overlay+Blender variants+void+dot in plate coords. Per-node splines diverged mid-push (painted computer + triple dot through crossfades); group transform + opaque handoffs + coincident baked dots fix both. Entry pose (1.3,-80,-90), P18 key (1,0,0) and end aim (7.2,-6012.8,-2268; dot 924,365->640,360) unchanged. Timing/transcript/audio unchanged.",
+    "children": [
+     {
+      "id": "b048-plate",
+      "type": "image",
+      "asset": "u04-p18-plate",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
        313.22413,
-       0
+       317.263255
       ],
-      [
-       315.62413,
-       0
-      ],
-      [
-       316.463255,
-       1.0,
-       "smoothstep"
-      ],
-      [
-       317.263255,
-       1.0
-      ]
-     ],
-     "x": {
-      "interp": "spline",
-      "keys": [
-       [
-        313.22413,
-        992.5
-       ],
-       [
-        315.12413,
-        825
-       ],
-       [
-        317.263255,
-        -90
-       ]
-      ]
+      "why": "B048-REBUILD: clean P18 plate (tags removed) in plate coords; group spline tray->computer->screen, end aimed at Blender dot (924,365)."
      },
-     "y": {
-      "interp": "spline",
-      "keys": [
-       [
-        313.22413,
-        300
-       ],
-       [
-        315.12413,
-        300
-       ],
-       [
-        317.263255,
-        -270
-       ]
-      ]
-     },
-     "scale": {
-      "interp": "spline",
-      "keys": [
-       [
-        313.22413,
-        1.3
-       ],
-       [
-        315.12413,
-        1.0
-       ],
-       [
-        317.263255,
-        7.6
-       ]
-      ]
-     }
-    },
-    "why": "UPDF-APPLY-U04-B048 row 11201, P18 hinge: the computer's dark screen (existing computer-void asset) rides the plate's screen rect, then takes over as the push-in fills the frame, so the beat ends in the dark space Unit 5 opens in (B049 black follows); opacity <1 keeps a trace of the screen glass. FILM-U04-B048-DOT-LEGIBLE-R row 58398 (dot-64496): opacity 0.92->1.0 reaching full at 316.463 and end pose overshoots the frame (x-90,y-270,scale7.6) so at screen-fill there is no translucent rectangle edge and the plate artwork dot is fully covered: one dot (b048-dot) only."
-   },
-   {
-    "id": "b048-dot",
-    "type": "path",
-    "box": [
-     916,
-     376,
-     12,
-     12
-    ],
-    "time": [
-     313.22413,
-     317.263255
-    ],
-    "path": {
-     "d": "M 6 0 A 6 6 0 1 1 5.9 0 Z",
-     "strokes": [],
-     "fill": {
-      "color": "rgb(240,238,220)",
-      "opacity": 0.95
-     }
-    },
-    "tracks": {
-     "opacity": [
-      [
+     {
+      "id": "b048-overlay",
+      "type": "image",
+      "asset": "u04-p18-overlay",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
        313.22413,
-       0
+       317.263255
       ],
-      [
-       315.12413,
-       0
+      "why": "B048-REBUILD: tags/leaders overlay in plate coords; plate+overlay = approved P18."
+     },
+     {
+      "id": "b048-computer-wide",
+      "type": "image",
+      "asset": "u04-b048-computer-pushin-1",
+      "box": [
+       -703,
+       76,
+       1110,
+       624
       ],
-      [
-       315.42413,
+      "origin": [
        1,
-       "smoothstep"
+       0
       ],
-      [
-       317.263255,
-       1
-      ]
-     ],
-     "x": {
-      "interp": "spline",
-      "keys": [
-       [
-        313.22413,
-        1110.8
+      "time": [
+       313.22413,
+       317.263255
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         313.22413,
+         1
+        ],
+        [
+         315.9,
+         1
+        ],
+        [
+         315.91,
+         0
+        ],
+        [
+         317.263255,
+         0
+        ]
        ],
-       [
-        315.12413,
-        916
-       ],
-       [
-        317.263255,
-        608.8
+       "stretchX": [
+        [
+         313.22413,
+         -1
+        ],
+        [
+         317.263255,
+         -1
+        ]
        ]
-      ]
+      },
+      "why": "B048-REBUILD fix2: Blender variant flipped to P18 side, box registered in plate coords so baked screen dot sits at (924,365); child of b048-group so one shared spline transform moves plate/overlay/computers/void/dot together (dots coincident at every key, no spline divergence). Opaque handoff: incoming fades in over outgoing held at opacity 1, outgoing switches off only after incoming reaches 1, so the painted plate computer never shows through."
      },
-     "y": {
-      "interp": "spline",
-      "keys": [
-       [
-        313.22413,
-        398.8
+     {
+      "id": "b048-computer-hero",
+      "type": "image",
+      "asset": "u04-b048-computer-table",
+      "box": [
+       -200,
+       175,
+       760,
+       428
+      ],
+      "origin": [
+       1,
+       0
+      ],
+      "time": [
+       313.22413,
+       317.263255
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         313.22413,
+         0
+        ],
+        [
+         315.5,
+         0
+        ],
+        [
+         315.9,
+         1,
+         "smoothstep"
+        ],
+        [
+         316.5,
+         1
+        ],
+        [
+         316.51,
+         0
+        ],
+        [
+         317.263255,
+         0
+        ]
        ],
-       [
-        315.12413,
-        376
-       ],
-       [
-        317.263255,
-        328.8
+       "stretchX": [
+        [
+         313.22413,
+         -1
+        ],
+        [
+         317.263255,
+         -1
+        ]
        ]
-      ]
+      },
+      "why": "B048-REBUILD fix2: Blender variant flipped to P18 side, box registered in plate coords so baked screen dot sits at (924,365); child of b048-group so one shared spline transform moves plate/overlay/computers/void/dot together (dots coincident at every key, no spline divergence). Opaque handoff: incoming fades in over outgoing held at opacity 1, outgoing switches off only after incoming reaches 1, so the painted plate computer never shows through."
      },
-     "scale": {
-      "interp": "spline",
-      "keys": [
-       [
-        313.22413,
-        1.3
+     {
+      "id": "b048-computer-mid",
+      "type": "image",
+      "asset": "u04-b048-computer-pushin-2",
+      "box": [
+       171,
+       220,
+       510,
+       287
+      ],
+      "origin": [
+       1,
+       0
+      ],
+      "time": [
+       313.22413,
+       317.263255
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         313.22413,
+         0
+        ],
+        [
+         316.1,
+         0
+        ],
+        [
+         316.5,
+         1,
+         "smoothstep"
+        ],
+        [
+         317.0,
+         1
+        ],
+        [
+         317.01,
+         0
+        ],
+        [
+         317.263255,
+         0
+        ]
        ],
-       [
-        315.12413,
-        1.0
-       ],
-       [
-        317.263255,
-        5.2
+       "stretchX": [
+        [
+         313.22413,
+         -1
+        ],
+        [
+         317.263255,
+         -1
+        ]
        ]
-      ]
+      },
+      "why": "B048-REBUILD fix2: Blender variant flipped to P18 side, box registered in plate coords so baked screen dot sits at (924,365); child of b048-group so one shared spline transform moves plate/overlay/computers/void/dot together (dots coincident at every key, no spline divergence). Opaque handoff: incoming fades in over outgoing held at opacity 1, outgoing switches off only after incoming reaches 1, so the painted plate computer never shows through."
+     },
+     {
+      "id": "b048-computer-screen",
+      "type": "image",
+      "asset": "u04-b048-computer-pushin-3",
+      "box": [
+       588,
+       300,
+       225,
+       127
+      ],
+      "origin": [
+       1,
+       0
+      ],
+      "time": [
+       313.22413,
+       317.263255
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         313.22413,
+         0
+        ],
+        [
+         316.7,
+         0
+        ],
+        [
+         317.0,
+         1,
+         "smoothstep"
+        ],
+        [
+         317.263255,
+         1
+        ]
+       ],
+       "stretchX": [
+        [
+         313.22413,
+         -1
+        ],
+        [
+         317.263255,
+         -1
+        ]
+       ]
+      },
+      "why": "B048-REBUILD fix2: Blender variant flipped to P18 side, box registered in plate coords so baked screen dot sits at (924,365); child of b048-group so one shared spline transform moves plate/overlay/computers/void/dot together (dots coincident at every key, no spline divergence). Opaque handoff: incoming fades in over outgoing held at opacity 1, outgoing switches off only after incoming reaches 1, so the painted plate computer never shows through."
+     },
+     {
+      "id": "b048-screen-void",
+      "type": "image",
+      "asset": "computer-void",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       313.22413,
+       317.263255
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         313.22413,
+         0
+        ],
+        [
+         316.6,
+         0
+        ],
+        [
+         317.1,
+         1.0,
+         "smoothstep"
+        ],
+        [
+         317.263255,
+         1.0
+        ]
+       ]
+      },
+      "why": "B048-REBUILD fix2: void full plate frame in group coords, fading over the opaque screen variant 316.6->317.1; group transform keeps it covering the frame at every key, B049 seam. No painted bezel can show around it."
+     },
+     {
+      "id": "b048-dot",
+      "type": "path",
+      "box": [
+       919.7,
+       360.7,
+       8.6,
+       8.6
+      ],
+      "time": [
+       313.22413,
+       317.263255
+      ],
+      "path": {
+       "d": "M 4.3 0 A 4.3 4.3 0 1 1 4.2 0 Z",
+       "strokes": [],
+       "fill": {
+        "color": "rgb(240,238,220)",
+        "opacity": 0.95
+       }
+      },
+      "tracks": {
+       "opacity": [
+        [
+         313.22413,
+         0
+        ],
+        [
+         316.6,
+         0
+        ],
+        [
+         317.1,
+         1,
+         "smoothstep"
+        ],
+        [
+         317.263255,
+         1
+        ]
+       ]
+      },
+      "why": "B048-REBUILD fix2: single dot node at plate-coord (924,365), group spline carries it to frame centre at 62px; fades in with the void over the coincident baked dot, so exactly one dot at all times."
      }
-    },
-    "why": "UPDF-APPLY-U04-B048 row 11201, P18: the one tiny pale dot on the dark screen, riding the camera move to frame centre and growing only slightly as the screen becomes the void (the seed Unit 5 grows from). FILM-U04-B048-DOT-LEGIBLE-R row 58398 (dot-64496): end scale 2.2->5.2 with x/y end keys shifted -18.2 so centre trajectory is unchanged; rendered dot was 23px master / 7px at 412px width at frame 09800 (measured 2026-12-14), now ~2.36x = >=50px master / >=16px at 412 at screen-fill."
+    ]
    }
   ]
  },
@@ -3282,6 +3418,36 @@
    "src": "assets/unit-05/lib/u05-print-speed.png",
    "sha256": "f7ac4ccf5c907c55ced4c1b326bf9060aacf8668150aa71b4564d545f2e77f22",
    "note": "asset line NEW u05-print-speed (U5 v7 P104 (page 5), U5 v7 P120 (page 11), U5 v7 P141 (page 30)); out/unit-05 file; review-pass AR1 [W27 swap 2026-12-19]"
+  },
+  "u04-p18-plate": {
+   "src": "assets/unit-04/u04-p18-plate.png",
+   "sha256": "0e1257eb58c79aca3f711ec4a36aebdb745b3bde4e48d342bd827f69df6b4324",
+   "note": "B048-REBUILD 2026-12-19: review-pass asset-line file, registry pin identical (assets_line/out/unit-04/REGISTRY.json)"
+  },
+  "u04-p18-overlay": {
+   "src": "assets/unit-04/u04-p18-overlay.png",
+   "sha256": "a367ed4b32ce024057f446ae530ac04207264529aac7541f7f0f540142009f15",
+   "note": "B048-REBUILD 2026-12-19: review-pass asset-line file, registry pin identical (assets_line/out/unit-04/REGISTRY.json)"
+  },
+  "u04-b048-computer-table": {
+   "src": "assets/unit-04/u04-b048-computer.png",
+   "sha256": "662eed07b3c229d7daa92359584442cdc4abc3382a7dd3b0b2b99e75f02c9a20",
+   "note": "B048-REBUILD 2026-12-19: review-pass asset-line file, registry pin identical (assets_line/out/unit-04/REGISTRY.json)"
+  },
+  "u04-b048-computer-pushin-1": {
+   "src": "assets/unit-04/u04-b048-pushin-1-wide.png",
+   "sha256": "365e62fd3fd311e5b41671256debc1964a42a41e4b9adaf7cd7054caceb345b4",
+   "note": "B048-REBUILD 2026-12-19: review-pass asset-line file, registry pin identical (assets_line/out/unit-04/REGISTRY.json); variant of u04-b048-computer-table"
+  },
+  "u04-b048-computer-pushin-2": {
+   "src": "assets/unit-04/u04-b048-pushin-2-mid.png",
+   "sha256": "13dff361b9efecd83468d4d19ae4daa1b97662d5f2b71293e5d89717ff6d50f9",
+   "note": "B048-REBUILD 2026-12-19: review-pass asset-line file, registry pin identical (assets_line/out/unit-04/REGISTRY.json); variant of u04-b048-computer-table"
+  },
+  "u04-b048-computer-pushin-3": {
+   "src": "assets/unit-04/u04-b048-pushin-3-screen.png",
+   "sha256": "595833e42138c5507d0e917915c60788fb25e01867b5559822a7fc01896e2963",
+   "note": "B048-REBUILD 2026-12-19: review-pass asset-line file, registry pin identical (assets_line/out/unit-04/REGISTRY.json); variant of u04-b048-computer-table"
   }
  },
  "audio_runs": {
