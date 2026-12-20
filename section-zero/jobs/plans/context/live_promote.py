@@ -523,60 +523,77 @@ def assetrefs_sha(sha):
     finally:
         shutil.rmtree(D, ignore_errors=True)
 
-def playercheck(sha, timeout_s=1500, frame=None):
-    """Real player on the public launcher pinned to sha; 0 only if museLive.ready with 0 missing/notLoaded/failed."""
-    import fcntl, time
+def playercheck(sha, timeout_s=900, frame=None):
+    """Real player on the public launcher pinned to sha; 0 only if museLive.ready with 0 missing/notLoaded/failed.
+    frame=(t, out.png) also captures the stage at t. Takes the shared capture lock."""
+    import fcntl, time, urllib.request, urllib.error
     try:
         from playwright.sync_api import sync_playwright
     except ImportError:
         print("REFUSED playercheck: playwright missing - run with ~/workspace/tools/venv-capture/bin/python"); return 2
-    lockp = os.path.expanduser("~/workspace/section-zero/video_build/capture.lock")  # shared lock (motion_check, vr3, captures)
     full = subprocess.run(["git", "-C", MIRROR, "rev-parse", sha], capture_output=True, text=True).stdout.strip()
     if SHA.match(full or ""): sha = full
+    lockp = os.path.expanduser("~/workspace/section-zero/video_build/capture.lock")  # shared lock (motion_check, vr3)
     lk = open(lockp, "w"); w = time.time(); fcntl.flock(lk, fcntl.LOCK_EX)
     print(f"capture lock after {time.time()-w:.0f}s", flush=True)
     try:
-        fails = []; errs = []
+        fails = []; errs = []; nreq = [0]
+        CACHE = os.path.expanduser("~/workspace/scratch/livepub4/pubcache"); os.makedirs(CACHE, exist_ok=True)
+        def proxy(route):  # the sandboxed Chromium has no network of its own; fetch on its behalf.
+            # Sha-pinned raw URLs are immutable, so they are disk-cached: an uncached public load of ~2300
+            # assets through this proxy did not finish in 23 min (2026-12-20), cached it is ~1-2 min.
+            u = route.request.url; nreq[0] += 1
+            if not u.startswith("http"): return route.continue_()
+            key = os.path.join(CACHE, hashlib.sha1(u.encode()).hexdigest())
+            cacheable = "raw.githubusercontent.com" in u
+            h = {"access-control-allow-origin": "*"}
+            if u.split("?")[0].endswith(".json"): h["content-type"] = "application/json"
+            try:
+                if cacheable and os.path.isfile(key):
+                    body, st = open(key, "rb").read(), 200
+                else:
+                    r = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0",
+                        "Accept": route.request.headers.get("accept", "*/*")}), timeout=30)
+                    body, st = r.read(), r.status
+                    if r.headers.get("content-type"): h["content-type"] = r.headers["content-type"]
+                    if cacheable and st == 200: open(key, "wb").write(body)
+                route.fulfill(status=st, body=body, headers=h)
+            except urllib.error.HTTPError as e:
+                route.fulfill(status=e.code, body=e.read() or b"", headers=h)
+            except Exception as e:
+                route.fulfill(status=599, body=str(e))
         try:
-          with sync_playwright() as pw:
-              b = pw.chromium.launch(executable_path="/opt/hatch/bin/hatch-chromium-sandbox",
-                                     args=["--no-sandbox", "--disable-dev-shm-usage"])
-              p = b.new_context(viewport={"width": 1280, "height": 720}).new_page()
-              import urllib.request, urllib.error
-              def proxy(route):  # the sandboxed Chromium has no network of its own; fetch on its behalf
-                  u = route.request.url
-                  if not u.startswith("http"): return route.continue_()
-                  try:
-                      r = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0",
-                          "Accept": route.request.headers.get("accept", "*/*")}), timeout=60)
-                      h = {"access-control-allow-origin": "*"}
-                      ct = r.headers.get("content-type")
-                      if ct: h["content-type"] = ct
-                      elif u.split("?")[0].endswith(".json"): h["content-type"] = "application/json"
-                      route.fulfill(status=r.status, body=r.read(), headers=h)
-                  except urllib.error.HTTPError as e:
-                      route.fulfill(status=e.code, body=e.read() or b"", headers={"access-control-allow-origin": "*"})
-                  except Exception as e:
-                      route.fulfill(status=599, body=str(e))
-              p.route("**/*", proxy)
-              p.on("response", lambda r: fails.append(f"{r.status} {r.url}") if r.status >= 400 else None)
-              p.on("pageerror", lambda e: errs.append(str(e)))
-              p.goto(f"https://hadi-nayebi.github.io/section-zero/?sha={sha}", timeout=600000)
-              p.wait_for_function("window.museLive && window.museLive.ready || window.museError", timeout=timeout_s * 1000)
-              if frame:  # optional proof frame: seek, hide chrome, screenshot #stage only
-                  t, out = frame
-                  p.evaluate('window.museLive.dismiss && window.museLive.dismiss()'); p.wait_for_timeout(800)
-                  p.evaluate(f'window.museLive.seek({t}, false)')
-                  p.evaluate("(() => { const s = document.createElement('style');"
-                             " s.textContent = 'body *{visibility:hidden !important} #stage, #stage *{visibility:visible !important}"
-                             " #ml-ab, #ml-ab *, #ml-altc, #ml-altc *{visibility:hidden !important}'; document.head.append(s); })()")
-                  p.wait_for_timeout(600)
-                  p.locator('#stage').screenshot(path=out)
-                  print(f'frame t={t} -> {out}', flush=True)
-              info = p.evaluate("(() => { const s = window.museLive || {}; return {err: window.museError ? String(window.museError) : null,"
-                                " assets: s.assets, missing: s.missing || [], notLoaded: s.notLoaded || [], failed: s.failedFetches || 0,"
-                                " loadSeconds: s.loadSeconds}; })()")
-              b.close()
+            with sync_playwright() as pw:
+                b = pw.chromium.launch(executable_path="/opt/hatch/bin/hatch-chromium-sandbox",
+                                       args=["--no-sandbox", "--disable-dev-shm-usage"])
+                p = b.new_context(viewport={"width": 1280, "height": 720}).new_page()
+                p.route("**/*", proxy)
+                p.on("response", lambda r: fails.append(f"{r.status} {r.url}") if r.status >= 400 else None)
+                p.on("pageerror", lambda e: errs.append(str(e)))
+                p.goto(f"https://hadi-nayebi.github.io/section-zero/?sha={sha}", timeout=300000, wait_until="commit")
+                deadline = time.time() + timeout_s
+                while True:
+                    st = p.evaluate("(() => { const s = window.museLive || {}; return {ready: !!s.ready,"
+                                    " err: window.museError ? String(window.museError) : null, assets: s.assets}; })()")
+                    print(f"playercheck poll: requests {nreq[0]} ready {st['ready']} assets {st['assets']}", flush=True)
+                    if st["ready"] or st["err"]: break
+                    if time.time() > deadline:
+                        raise TimeoutError(f"player not ready in {timeout_s}s ({nreq[0]} requests)")
+                    p.wait_for_timeout(20000)
+                if frame:
+                    t, out = frame
+                    p.evaluate('window.museLive.dismiss && window.museLive.dismiss()'); p.wait_for_timeout(800)
+                    p.evaluate(f'window.museLive.seek({t}, false)')
+                    p.evaluate("(() => { const s = document.createElement('style');"
+                               " s.textContent = 'body *{visibility:hidden !important} #stage, #stage *{visibility:visible !important}"
+                               " #ml-ab, #ml-ab *, #ml-altc, #ml-altc *{visibility:hidden !important}'; document.head.append(s); })()")
+                    p.wait_for_timeout(600)
+                    p.locator('#stage').screenshot(path=out)
+                    print(f'frame t={t} -> {out}', flush=True)
+                info = p.evaluate("(() => { const s = window.museLive || {}; return {err: window.museError ? String(window.museError) : null,"
+                                  " assets: s.assets, missing: s.missing || [], notLoaded: s.notLoaded || [], failed: s.failedFetches || 0,"
+                                  " loadSeconds: s.loadSeconds}; })()")
+                b.close()
         except Exception as e:
             print(f"REFUSED playercheck {sha}: player did not load: {str(e).splitlines()[0][:300]}"); return 2
     finally:
@@ -589,6 +606,7 @@ def playercheck(sha, timeout_s=1500, frame=None):
         print("REFUSED playercheck " + line + " :: " + json.dumps({"missing": info["missing"][:20], "notLoaded": info["notLoaded"][:20], "404": a404[:10]}))
         return 2
     print("PASS playercheck " + line); return 0
+
 
 if __name__ == "__main__":
     if sys.argv[1:] == ["--selftest"]:
