@@ -1,0 +1,18 @@
+[
+ {
+  "job_id": "U12FIX-1407",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "u2fix/ready: U2 twice 4->8 arrowhead redesign (tangent-aligned triangle, v2 asset) + 4 dead FIX-9 keys removed in B020 (Hadi 14:07; review U2-U12FIX-R1 PASS 90)",
+  "files": [
+   "system/scenes/section-zero/b011-015.json",
+   "system/scenes/section-zero/b016-020.json",
+   "system/scenes/section-zero-b001-035.final.assets.manifest.json",
+   "system/scenes/assets/unit-02/lib/u02-twice-link-overlay-v2.png"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "cc213d47775975158faf734b8a9ab14f72ed6610"
+ }
+]
