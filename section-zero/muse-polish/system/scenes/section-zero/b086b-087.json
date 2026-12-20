@@ -1,0 +1,1867 @@
+{
+ "_readme": [
+  "b086b-087: SKELETON beats (LAYERED-BUILD, Hadi 2026-12-11 20:00/20:04): beat unit + Ravi placeholder voice + caption card on black. Picture, camera, pulses arrive as later LAYER/ATOM jobs as context matures; caption cards are placeholders, never final (final render has no burned captions).",
+  "SKEL-FIX-B086b (row 5343, 2026-12-12): B086b new Ravi take 4.672542 s (23 syl / 4.374729 s speech = 5.26 syl/s, was 5.41); voice-b086b [595.038667, 599.772375] -> [594.979605, 599.652147]; speech gaps B086a->B086b 0.784 -> 0.650 s, B086b->B086c 0.581 -> 0.645 s; beat/caption times, B086c+ and fragment end unchanged, no cross-fragment re-pin.",
+  "SKEL-FIX-B086a-B086b-SMALL (row 6020, 2026-12-12): skel-cap-b086b start 591.277323 -> 591.218261 (= voice-b086b start 593.351594 - 2.133333; was +0.059 s late after 5343 re-take). Whole fragment shifted +0.022917 s with the B086a chain (gap B086->B086a 0.627083 -> 0.650).",
+  "SKEL-FIX-B088-B092-SHIFT (row 5949, 2026-12-12): B087 end, skel-cap-b087 end and skel-black-b086b-087 end moved -0.255958 s with B088 (gap B087->B088 0.905958 -> 0.650).",
+  "SKEL-FIX-B086c-B087-GAPS (row 6040, 2026-12-12): gaps (-35 dB d=0.05) B086b->B086c 0.644999 / B086c->B086d 0.591958 / B086d->B086e 0.589812 -> 0.650 each; chain shifts B086c+ +0.005001, B086d+ +0.058042, B086e+ +0.060188 (total +0.123231 on B087 and every later fragment, alt, unit, duration); captions = voice start - 2.133333.",
+  "TX-U09-LOCK (row 11236, 2026-12-13): Unit 9 LOCKED transcript (Hadi 2026-12-13 03:03, plans/context/units/unit-09/TRANSCRIPT_LOCKED.md) applied: 12 beats B083 B083.1 B084 B085 B085.1(silent ~3s pullback) B086 B086.1-B086.6 as audio+caption on black; pre-lock wording removed (old B083 question opening, house/casa step, token-space line, transformer/thirteen none); Ravi TTS takes (pace 4.8-5.4 syl/s speech-only, ASR exact, never clone), caption cards re-made; picture is later LAYER jobs per Unit 9 PDF.",
+  "TX-U10-LOCK (row 11762, 2026-12-13): Unit 10 LOCKED transcript (Hadi 2026-12-13 04:25, plans/context/units/unit-10/TRANSCRIPT_LOCKED.md) applied in this fragment: beats B087 B087.1 B087.2 B087.3 B087.4 as audio+caption on black (silent beats timed per lock); pre-lock wording removed (retired B089 B092 B092.1 B092.2 B093 B094.4-B094.10 leave the runtime; no road/thirteen/transformer in default narration); Ravi TTS takes (pace 4.8-5.4 syl/s speech-only, ASR checked, never clone), caption cards re-made; picture is later LAYER jobs per Unit 10 PDF (row 11772). B088.5 'about fifty' = locked wording; final number must match the built picture's dimension count.",
+  "LAYER-B086b-2 (row 3428, 2026-12-14): B086.2 visual.main_assets declaration only (sentence-pair stream between directions, one readable <=3-word fragment pair at a time + faint unlabelled pairs, books/laws/websites/subtitles source tags, direction anchors owed background row 3427, shared direction left brighter for B086.3), sourced unit-09 TRANSCRIPT_LOCKED.md:13 + B086.2.md + b086-090.style.md. No node/timing/picture change: AUDIO-BASE-100 still pending (ears 46354/19720/45051/34787 + B005 bytes) and background layer not built, so geometry stays owed; skeleton caption on black unchanged, beat-local timing untouched, no absolute film second added.",
+  "LAYER-B086b-3 (row 3429, 2026-12-14): B086.2 visual.camera declaration only (hold B086.1 wide-reveal framing, no zoom/pan/cut, stream is the motion, exit unchanged into B086.3; donor panel shift = composition not camera) - AUDIO-BASE-100 pending + background row 3427 not built, so no camera node/keys placed and no picture/timing change; beat-local anchor [@B086.2, 0] only.",
+  "LAYER-B086b-4 (row 3430, 2026-12-14): B086.2 visual.pulses declaration only (4 word-anchored picks: directions w05 -> direction tips, translations w11 -> pair stream, millions w16 -> faint-pair quantity, languages w22 -> direction tips/labels; peak -40..0 ms target -20 waveform-measured at build, peaks >=0.5 s apart; books/laws/websites/subtitles tags get appearance only, no pulse) - AUDIO-BASE-100 pending + background row 3427/main_assets row 3428 not built, so no pulse node placed and no picture/timing change; beat-local anchor [@B086.2, 0] only, no absolute film second added.",
+  "LAYER-B086b-5 (row 3431, 2026-12-14): B086.2 audio.pace declaration only - Ravi take re-measured 37 syl / 7.391811 s speech-only (-35 dB d=0.05, 6 internal silences 0.565897 s, take 7.957708 s) = 5.006 syl/s inside 4.8-5.4 band, no re-take and no take/timing/pause/picture change; AUDIO-BASE-100 still pending (ears 46354/19720/45051/34787 + B005 bytes), beat-local anchor [@B086.2, 0] only, no absolute film second added.",
+  "LAYER-B086c-2 (row 3434, 2026-12-14): B086.3 visual.main_assets declaration only (one bright pair as equation constraint, wobbling shared direction arrows/unknowns, millions of faint pairs flooding as training solves, language fans owed background row 3433, settled tighter set handed to B086.4), sourced unit-09 TRANSCRIPT_LOCKED.md:14 + B086.3.md + b086-090.style.md. No node/timing/picture change: AUDIO-BASE-100 still pending (ears 46354/19720/45051/34787 + B005 bytes + 34787 verdict) and background layer not built, so geometry stays owed; skeleton caption on black unchanged, beat-local anchor [@B086.3, 0] only, no absolute film second added.",
+  "LAYER-B086c-3 (row 3435, 2026-12-14): B086.3 visual.camera declaration only (hold inherited wide language-space framing whole beat, no zoom/pan/cut, one-pair-to-millions flood and wobble/settle are the internal motion, no pair push-in, exit unchanged into B086.4; held composition never frozen frame), sourced unit-09 TRANSCRIPT_LOCKED.md:12-15 + B086.3.md EVENTS/HANDOFF + b086-090.style.md camera row. No node/timing/picture change: AUDIO-BASE-100 still pending (ears 46354/19720/45051/34787 + B005 bytes + 34787 verdict) and background row 3433 not built, so no camera keys placed; skeleton caption on black unchanged, beat-local anchor [@B086.3, 0] only, no absolute film second added.",
+  "LAYER-B086c-4 (row 3436, 2026-12-14): B086.3 visual.pulses declaration only (7 word-anchored picks: pair w02 -> bright pair, directions w08 -> shared direction tips, unknowns w20 -> wobbling arrows, millions w22 -> faint-pair quantity, languages w30 -> fans/tips, pair w35 -> bright pair again, directions w38 -> settled set; peak -40..0 ms target -20 waveform-measured at build, peaks >=0.5 s apart; equation/algebra/training/solving get no pulse) - AUDIO-BASE-100 pending + background row 3433/main_assets row 3434 not built, so no pulse node placed and no picture/timing change; beat-local anchor [@B086.3, 0] only, no absolute film second added.",
+  "LAYER-B087-3 (row 3453, 2026-12-14): B087 visual.camera one locked-wide static pose key at [@B087, 0], hold whole silent beat, no zoom/pan/cut, push-in deferred to B087.1 (CHOREOGRAPHY_DETAIL_G4.md:64); staging only, AUDIO-BASE-100 pending (ears 46354/19720/45051/34787), b087-void absent (3451 artifact lost, sibling 3452 caveat) - void restoration owed, not faked; beat-local anchor only, no absolute film second added.",
+  "LAYER-B087-4 (row 3454, 2026-12-14): B087 visual.pulses declared none - locked silent ~4 s beat has zero spoken mentions, so zero pulses (boatness brightening row 3452 is asset reveal, not a narration pulse; first boatness pulse at B087.1 naming). AUDIO-BASE-100 pending (ears 46354/19720/45051/34787) staging only; b087-void absent (3451 lost in migration) owed. Beat-local anchor [@B087, 0] only, no absolute film second added.",
+  "LAYER-B086c-5 (row 3437, 2026-12-14): B086.3 audio.pace in-band-no-retake - Ravi take re-measured 62 syl hand count / speech-only = 4.926 syl/s inside 4.8-5.4 (asset note 65 syl/5.164 also in band, disclosed); AUDIO-BASE-100 pending so declaration only, no take/timing/pause/picture change; beat-local anchor [@B086.3, 0] only, no absolute film second added; final-run clone swap re-checks pace 1-for-1.",
+  "LAYER-B087-5 (row 3455, 2026-12-14): B087 audio.pace silent-no-take - locked Unit 10 B087 is silent ~4 s, 0 syllables, no Ravi take/voice-b087 clip, pace band 4.8-5.4 syl/s N/A, no re-take/timing/pause/picture change; AUDIO-BASE-100 pending (ears 46354/19720/45051/34787) staging declaration only, no live promotion; beat-local anchor [@B087, 0] only, no absolute film second added.",
+  "LAYER-B086e-5 (row 3449, 2026-12-14): B086.5 audio.pace in-band-no-retake - Ravi take re-measured 28 syl hand count (twenty seventeen year reading, same-voice TTS duration check) / 5.316605 s speech-only = 5.267 syl/s inside 4.8-5.4 (asset note 27 syl/5.078 also in band, disclosed); AUDIO-BASE-100 pending so declaration only, no take/timing/pause/picture change; beat-local anchor [@B086.5, 0] only, no absolute film second added; final-run clone swap re-checks pace 1-for-1.",
+  "LAYER-B086c-1 (row 3433, 2026-12-14): B086.3 visual.background declaration-only-owed - inside-computer void RGB(0,4,6) + held 12 language fans (dim .41 entry, staggered restore, shared direction set +-18% lengths, pair-only gold, settled fan held into B086.4); AUDIO-BASE-100 pending so no node/timing/pause/picture change, skeleton caption on black stays; beat-local anchor [@B086.3, 0] only, no absolute film second added.",
+  "LAYER-B086D-5-R (row 49500, 2026-12-14): B086.4 audio.pace declaration only - 32 syl hand count (machine counter 31, hand governs L-795/L-798) / 6.457 s speech-only = 4.956 syl/s inside 4.8-5.4, no re-take and no take/timing/pause/picture change; AUDIO-BASE-100 pending, beat-local anchor [@B086.4, 0] only, no absolute film second added."
+ ],
+ "beats": [
+  {
+   "id": "B086.2",
+   "unit": "U06",
+   "arc": "ARC-12",
+   "written": {
+    "narration": "No one drew these directions. A model learns them from translations: books, laws, websites, subtitles. Millions of sentences, said in multiple languages."
+   },
+   "visual": {
+    "layers": [
+     {
+      "layer": "skel-cap-b086.2",
+      "why": "skeleton caption card on black (placeholder); locked Unit 9 language-space beat, picture is a later LAYER job (TX-U09-LOCK row 11236)"
+     }
+    ],
+    "main_assets": {
+     "at": [
+      "@B086.2",
+      0
+     ],
+     "hold": true,
+     "status": "declaration-only-owed",
+     "gate": "AUDIO-BASE-100 pending (no visual layer until audio base 100%, Hadi 2026-12-13 15:49; exact blockers at 08:30 re-audit: ear rows 46354/19720/45051/34787 + B005 live bytes != JSON) and LAYER-B086b-1 background/space not built (row 3427 review-failed); no node placed, skeleton caption on black stays",
+     "why": "Locked Unit 9 picture: sentence pairs stream between directions while narration names translations from books, laws, websites, subtitles and millions of sentences in multiple languages; quantity of pairs is the evidence directions are learned, not drawn",
+     "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:13; plans/context/B086.2.md proposed-sentence-stream/proposed-labels; plans/context/b086-090.style.md labels/emphasis rows",
+     "items": [
+      {
+       "asset": "sentence-pair stream between language directions",
+       "status": "owed-procedural-and-audio-gate",
+       "why": "main object: paired sentence fragments arrive in sequence between direction tips, each pair drawing the same shared step before fading, leaving the shared direction brighter for B086.3 equations",
+       "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:13; plans/context/B086.2.md proposed-sentence-stream + chatgpt-pair-reveal-rhythm (donor rows ~0.6 s apart, mechanics only)"
+      },
+      {
+       "asset": "one readable fragment pair at a time, rest faint unlabelled pair lines",
+       "status": "owed-procedural-and-audio-gate",
+       "why": "millions implied by stream, never a wall of text: readable fragments <=3 words/<=20 chars, >=34 px cap at 720p, persist >=0.83 s; extra pairs unlabelled faint lines/arrows only",
+       "src": "plans/context/B086.2.md proposed-labels + GAPCLOSE-B086b-0840 clutter decision (4 readable labels <=6 cap); plans/context/b086-090.style.md labels row"
+      },
+      {
+       "asset": "translation source tags: books / laws / websites / subtitles",
+       "status": "owed-procedural-and-audio-gate",
+       "why": "spoken source list made visible as small tags feeding the pair stream, one at a time, never competing with the readable pair",
+       "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:13 (locked narration)"
+      },
+      {
+       "asset": "language direction tips/anchors the pairs stream between",
+       "status": "owed-background-layer-3427-and-audio-gate",
+       "why": "pairs need the held language-space directions from B086/B086.1 wide reveal; background/space layer not built yet, so anchors are owed, not invented here",
+       "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:11-13; plans/context/B086.2.md picture (wholly new picture on held radial)"
+      },
+      {
+       "asset": "shared step/direction arrow left brighter at beat end",
+       "status": "owed-procedural-and-audio-gate",
+       "why": "hand-off: B086.3 spends the pairs as equations the directions must satisfy, so the shared direction must read as tightened/held, not reset",
+       "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:14; plans/context/B086.2.md proposed-pair-stream-mechanics"
+      }
+     ]
+    },
+    "camera": {
+     "at": [
+      "@B086.2",
+      0
+     ],
+     "hold": true,
+     "status": "declaration-only-owed",
+     "gate": "AUDIO-BASE-100 pending (no visual layer until audio base 100%, Hadi 2026-12-13 15:49; exact blockers at 08:30 re-audit: ear rows 46354/19720/45051/34787 + B005 live bytes != JSON) and LAYER-B086b-1 background/space not built (row 3427 review-failed), so no framing exists to key; no camera node/keys placed, skeleton caption on black stays",
+     "move": "hold the B086.1 wide-reveal framing for the whole beat: no zoom, no pan, no cut at either boundary; the sentence-pair stream (main_assets, row 3428) is the motion, quantity reads against a still wide language space",
+     "why": "B086.1 names the wide reveal and B086.2 immediately spends it (pairs stream between directions, millions of sentences in multiple languages); moving the camera would shrink the very multiplicity the line claims, and B086.3 needs the same framing so directions wobbling/settling tighter reads as the directions changing, not the view",
+     "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:12-14 (B086.1 wide reveal, B086.2 pair stream, B086.3 wobble/settle); plans/context/b086-090.style.md camera row (2D zoom/pan only, cut parent pull-back completes to full radial then static hold) + rule 4; plans/context/B086.2.md EVENTS/picture (cut parent pull-back+hold, B086.2 content missing in cut, wholly new picture on held radial)",
+     "keys": [
+      {
+       "key": "entry framing = B086.1 wide reveal, held",
+       "status": "owed-background-layer-3427-and-audio-gate",
+       "why": "entry is inherited, never re-framed: no numeric zoom/pan keys invented here because the radial/background they would measure is not built",
+       "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:12-13; plans/context/B086.2.md picture"
+      },
+      {
+       "key": "no move during pair stream",
+       "status": "owed-audio-gate",
+       "why": "stream arrivals carry the beat; a zoom into one pair would contradict 'multiple languages' and break the readable-label budget by enlarging fragments",
+       "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:13; plans/context/B086.2.md proposed-sentence-stream/proposed-labels"
+      },
+      {
+       "key": "exit framing unchanged into B086.3",
+       "status": "owed-audio-gate",
+       "why": "hand-off: B086.3 directions wobble and settle tighter in the same view, so tightening is attributable to training, not camera",
+       "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:14"
+      },
+      {
+       "key": "donor panel shift/scale is composition, not camera",
+       "status": "owed-background-and-assets-layers",
+       "why": "language_space.py panel ease shifts/scales the map for a side panel; that belongs to background/assets composition (rows 3427/3428), never faked here as camera keys, and locked Unit 9 wide framing outranks the pre-lock donor panel",
+       "src": "plans/context/B086.2.md chatgpt-panel-composition (language_space.py:104-107); plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:12-13"
+      },
+      {
+       "key": "smoothness contract for any future move",
+       "status": "owed-audio-gate",
+       "why": "if a later approved move replaces the hold it is one smooth spline, 0 interior stops, ease both ends, >=1 s settle, never broken into parts",
+       "src": "plans/context/B086.2.md std.motion.move (MOTION.md:11,13,14)"
+      }
+     ]
+    },
+    "pulses": {
+     "at": [
+      "@B086.2",
+      0
+     ],
+     "hold": true,
+     "status": "declaration-only-owed",
+     "gate": "AUDIO-BASE-100 pending (no visual layer until audio base 100%, Hadi 2026-12-13 15:49; exact blockers at 08:30 re-audit: ear rows 46354/19720/45051/34787 + B005 live bytes != JSON) and the objects to pulse are not built yet (background row 3427 review-failed, main_assets declaration row 3428), so no pulse node placed; skeleton caption on black stays, nothing on screen to pulse",
+     "rule": "one pulse per spoken mention of an on-screen object, peak -40..0 ms vs the stressed syllable onset (target -20 ms, waveform-measured at build, never an ASR/Vosk word start), peaks >=0.5 s apart, never two at once; word-anchored at build as {beat, word_id, offset_s}",
+     "why": "four mentions name objects the locked picture holds: directions (tips), translations (pair stream), millions (stream quantity), languages (direction tips/labels); each pulse ties the claim to its object while the stream itself carries the list in between",
+     "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:13; plans/knowledge/SYNC.md rules 1/9; plans/context/b086-090.style.md light/glow row (pulse the spoken word's tag, one pulse per mention); plans/context/audio/onsets/B086.2.json word ids (ASR estimates only, verify by ear/energy before anchoring); plans/context/B086.2.md AUDIO pulses row + std.sync.pulse",
+     "items": [
+      {
+       "word_id": "B086.2.w05",
+       "word": "directions",
+       "target": "language direction tips/anchors (owed background row 3427)",
+       "status": "owed-background-and-audio-gate",
+       "why": "the things no one drew brighten as named, before the evidence stream starts",
+       "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:13"
+      },
+      {
+       "word_id": "B086.2.w11",
+       "word": "translations",
+       "target": "sentence-pair stream / shared step (owed main_assets row 3428)",
+       "status": "owed-procedural-and-audio-gate",
+       "why": "stream starts spending the claim: pairs between directions are the translations named",
+       "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:13; plans/context/B086.2.md proposed-sentence-stream"
+      },
+      {
+       "word_id": "B086.2.w16",
+       "word": "millions",
+       "target": "faint unlabelled pair lines (quantity)",
+       "status": "owed-procedural-and-audio-gate",
+       "why": "quantity swell on the faint pairs only, readable fragment pair unchanged, so millions reads as volume not a counter",
+       "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:13; plans/context/B086.2.md proposed-labels + clutter decision"
+      },
+      {
+       "word_id": "B086.2.w22",
+       "word": "languages",
+       "target": "language direction tips/labels",
+       "status": "owed-background-and-audio-gate",
+       "why": "closing mention returns attention to the directions the pairs tightened, handing to B086.3 equations",
+       "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:13-14"
+      }
+     ],
+     "spacing": "declared picks are >=0.5 s apart on the onset estimates (directions/translations/millions/languages); re-measure on the waveform at build, drop or retime any pick that lands <0.5 s from its neighbour",
+     "no_pulse": [
+      {
+       "words": "books / laws / websites / subtitles (B086.2.w12-w15)",
+       "why": "source tags appear one at a time (main_assets row 3428); the list runs ~0.5 s per item, so pulsing each risks <0.5 s peak spacing and clutter - appearance is the cue, no pulse"
+      },
+      {
+       "words": "model / learns / sentences",
+       "why": "no distinct on-screen object (model is not pictured; sentences is the same stream already pulsed on millions) - decorative pulses removed, one per mention of an object only"
+      }
+     ]
+    }
+   },
+   "skeleton": {
+    "job": "TX-U09-LOCK",
+    "context": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md",
+    "plan_ready": "no",
+    "maturity": "skeleton",
+    "next": "LAYER B086.2 picture"
+   },
+   "timing": {
+    "src": [
+     691.692023,
+     700.099731
+    ]
+   },
+   "src": "plans/context/units/unit-06/TRANSCRIPT_LOCKED.md#B086.2",
+   "audio": {
+    "pace": {
+     "at": [
+      "@B086.2",
+      0
+     ],
+     "status": "in-band-no-retake",
+     "take": "ravi-b086.2 (assets/audio/voice/placeholder-ravi/B086.2_ravi.wav, sha256 433f6ffe1aff9abca0abe6603314c6acdc9073294fde13756a818fabd53cd414, tts speed 122, never time-stretched, never clone until FINAL-RUN)",
+     "syllables": 37,
+     "syllable_count": "hand count: No one drew these di-rec-tions (7) + A mod-el learns them from trans-la-tions books laws web-sites sub-ti-tles (16) + mil-lions of sen-ten-ces said in mul-ti-ple lang-uag-es (14) = 37; pace_counter.py undercounts plurals (directions/translations/websites/subtitles/millions/sentences/multiple/languages) so its syl output is not used, only its speech_s method",
+     "take_dur_s": 7.957708,
+     "internal_silence_s": 0.565897,
+     "speech_only_s": 7.391811,
+     "pace_syl_s": 5.006,
+     "band_syl_s": [
+      4.8,
+      5.4
+     ],
+     "verdict": "IN BAND: 37 syl / 7.391811 s speech-only = 5.006 syl/s inside 4.8-5.4, no re-take, no timing/pause change; matches asset note 5.006",
+     "method": "ffmpeg silencedetect noise=-35dB:d=0.05 on the take in this mirror: 6 internal silences sum 0.565897 s, speech-only = 7.957708 - 0.565897 = 7.391811 s (plans/context/audio/pace_counter.py speech_s definition)",
+     "gate": "AUDIO-BASE-100 still pending (08:30 re-audit: ear rows 46354/19720/45051/34787 + B005 live bytes != JSON + 34787 verdict owed); pace is the audio layer itself and is in band, so declaration only - no take, timing, pause or picture change, nothing faked",
+     "why": "locked Unit 9 line is a 3-sentence list (directions / translations sources / millions in multiple languages); in-band pace keeps the list legible without dragging the pair stream, and the final-run clone swap must re-check pace 1-for-1",
+     "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:13 (locked line); plans/knowledge/NARRATION.md:9 (4.8-5.4 syl/s speech-only, re-take never stretch); asset ravi-b086.2 note in this fragment (TX-U09-LOCK row 11236)"
+    }
+   }
+  },
+  {
+   "id": "B086.3",
+   "unit": "U06",
+   "arc": "ARC-12",
+   "written": {
+    "narration": "Each pair is a small equation the directions have to satisfy. Like in algebra, one equation can't pin the unknowns down. Millions can. Training is that solving, and because languages lean so alike, each pair tightens many directions at once."
+   },
+   "visual": {
+    "layers": [
+     {
+      "layer": "skel-cap-b086.3",
+      "why": "skeleton caption card on black (placeholder); locked Unit 9 language-space beat, picture is a later LAYER job (TX-U09-LOCK row 11236)"
+     }
+    ],
+    "main_assets": {
+     "at": [
+      "@B086.3",
+      0
+     ],
+     "hold": true,
+     "status": "declaration-only-owed",
+     "gate": "AUDIO-BASE-100 pending (no visual layer until audio base 100%, Hadi 2026-12-13 15:49; exact blockers at 08:30 re-audit: ear rows 46354/19720/45051/34787 + B005 live bytes != JSON + 34787 verdict owed) and LAYER-B086c-1 background/space not built (row 3433 pending); no node placed, skeleton caption on black stays",
+     "why": "Locked Unit 9 picture: directions wobble, settle tighter while narration spends each translated pair as a small equation, one equation cannot pin the unknowns, millions can, training is that solving and each pair tightens many directions at once",
+     "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:14; plans/context/B086.3.md ASSETS/EVENTS/PROPOSED rows; plans/context/b086-090.style.md arrows/emphasis/labels rows",
+     "items": [
+      {
+       "asset": "one translated pair held bright as a single equation constraint, other language fans dimmed",
+       "status": "owed-procedural-and-audio-gate",
+       "why": "main object first: one pair visibly constrains before millions are claimed; donor pair-focus dims other languages to .41, mechanics only, no donor picture copied",
+       "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:14; plans/context/B086.3.md chatgpt-pair-focus-then-many-return + proposed-line-up-many; plans/context/b086-090.style.md emphasis grammar row"
+      },
+      {
+       "asset": "wobbling shared direction arrows (the unknowns) at the language anchors",
+       "status": "owed-procedural-and-audio-gate",
+       "why": "one shared direction set reused at every language, non-boatness lengths varied +-18% per language, boatness exact; arrows wobble loose under one equation, then settle tighter; arrow count follows background row 3433 (style sheet flags donor 12-arrow fan vs thirteen-arrow rule, not settled here)",
+       "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:14 (directions wobble, settle tighter); plans/context/B086.3.md chatgpt-one-target-set-all-languages + chatgpt-alike-not-identical-variation + ASSETS language-fans; plans/context/b086-090.style.md arrows/count row"
+      },
+      {
+       "asset": "millions of faint translated pairs flooding in as training solves",
+       "status": "owed-procedural-and-audio-gate",
+       "why": "quantity is the solving: many faint unlabelled pairs, fans restore staggered (never one mass re-brighten, <=6 readable labels) and every direction settles tighter at once on millions/training; readable text stays <=3-word fragments",
+       "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:14; plans/context/B086.3.md PROPOSED UPDF-CTX-U09-0313 (one tightening, then millions flood) + STANDARDS clutter WATCH; plans/context/b086-090.style.md labels row"
+      },
+      {
+       "asset": "language fans/anchors the pairs and directions sit on",
+       "status": "owed-background-layer-3433-and-audio-gate",
+       "why": "pairs and arrows need the held language-space fans from B086/B086.1/B086.2; background/space layer not built yet, so anchors are owed, not invented here; no image assets exist, fans rebuild as JSON arrow nodes with seeded data at build",
+       "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:11-14; plans/context/B086.3.md ASSETS language-fans + HANDOFF hand-in"
+      },
+      {
+       "asset": "settled, tighter direction set left held at beat end",
+       "status": "owed-procedural-and-audio-gate",
+       "why": "hand-off: B086.4 carries a sentence language to language through these pinned directions, so the set must read solved/held, not reset to wobble",
+       "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:14-15; plans/context/B086.3.md neighbours rows"
+      }
+     ]
+    },
+    "camera": {
+     "at": [
+      "@B086.3",
+      0
+     ],
+     "hold": true,
+     "status": "declaration-only-owed",
+     "gate": "AUDIO-BASE-100 pending (no visual layer until audio base 100%, Hadi 2026-12-13 15:49; exact blockers at 08:30 re-audit: ear rows 46354/19720/45051/34787 + B005 live bytes != JSON + 34787 verdict owed) and LAYER-B086c-1 background/space not built (row 3433 pending), so no framing exists to key; no camera node/keys placed, skeleton caption on black stays",
+     "move": "hold the inherited wide language-space framing for the whole beat: no zoom, no pan, no cut at either boundary; the one bright pair, the millions of faint pairs flooding in and the directions wobbling then settling tighter (main_assets, row 3434) are the motion inside a still wide view",
+     "why": "the claim is multiplicity and tightening: one equation cannot pin the unknowns, millions can, and each pair tightens many directions at once; a push-in on one pair would shrink the many the line is about, and any camera move while directions settle would make the tightening read as the view changing instead of training solving",
+     "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:12-15 (B086.1 wide reveal, B086.2 pair stream, B086.3 wobble/settle, B086.4 sentence carried language to language); plans/context/B086.3.md EVENTS/HANDOFF (not in cut, settled fan held, no teardown or re-zoom at the B086.4 edge) + std.motion.move; plans/context/b086-090.style.md camera row (2D zoom/pan only, parent pull-back completes to full radial then hold) + rule 4",
+     "keys": [
+      {
+       "key": "entry framing = B086.2 wide framing, held",
+       "status": "owed-background-layer-3433-and-audio-gate",
+       "why": "entry is inherited, never re-framed (B086.2 camera declaration exits unchanged into B086.3); no numeric zoom/pan keys invented here because the fans/background they would measure are not built",
+       "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:12-14; system/scenes/section-zero/b086b-087.json B086.2 visual.camera (row 3429)"
+      },
+      {
+       "key": "no move while one pair becomes millions",
+       "status": "owed-audio-gate",
+       "why": "internal motion carries the long beat: one pair constrains, faint pairs flood, fans restore staggered and every direction settles; camera stays wide so 'many directions at once' is visible in one frame, readable labels stay within cap",
+       "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:14; plans/context/B086.3.md PROPOSED UPDF-CTX-U09-0313 + EVENTS rows"
+      },
+      {
+       "key": "no push-in on the bright pair",
+       "status": "owed-audio-gate",
+       "why": "pair close-up zoom is the neighbouring donor move (pre-lock B086d naming / cut push-in after the insertion point), not this beat; borrowing it here would spend the wide multiplicity before millions arrive and force a pull-back the locked picture never asks for",
+       "src": "plans/context/B086.3.md EVENTS CTX-C-B086c (beat not in cut, push-in belongs after insertion point); plans/context/B086.4.md chatgpt-pair-closeup-camera; plans/context/b086-090.style.md camera row"
+      },
+      {
+       "key": "exit framing unchanged into B086.4",
+       "status": "owed-audio-gate",
+       "why": "hand-off: B086.4 carries a sentence language to language through the settled, tighter direction set in the same wide space; no teardown, re-zoom or cut at the edge",
+       "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:14-15; plans/context/B086.3.md HANDOFF hand-out"
+      },
+      {
+       "key": "held composition, never a frozen frame",
+       "status": "owed-background-and-assets-layers",
+       "why": "camera hold means live internal motion (wobble, flood, settle) inside a still framing; the cut insertion-point freeze is a defect, never copied as a still picture",
+       "src": "plans/context/B086.3.md HANDOFF handoff.last_visual_prev/handoff.last_visual (freeze is a cut defect, settled = held composition with live motion)"
+      },
+      {
+       "key": "smoothness contract for any future move",
+       "status": "owed-audio-gate",
+       "why": "if a later approved move replaces the hold it is one smooth 2D spline, 0 interior stops, ease both ends, >=1 s settle, never broken into parts and never a 3D move",
+       "src": "plans/context/B086.3.md std.motion.move (MOTION.md:11,13,14); plans/context/b086-090.style.md camera row"
+      }
+     ]
+    },
+    "pulses": {
+     "at": [
+      "@B086.3",
+      0
+     ],
+     "hold": true,
+     "status": "declaration-only-owed",
+     "gate": "AUDIO-BASE-100 pending (no visual layer until audio base 100%, Hadi 2026-12-13 15:49; exact blockers at 08:30 re-audit: ear rows 46354/19720/45051/34787 + B005 live bytes != JSON + 34787 verdict owed) and the objects to pulse are not built yet (background row 3433 pending, main_assets declaration row 3434), so no pulse node placed; skeleton caption on black stays, nothing on screen to pulse",
+     "rule": "one pulse per spoken mention of an on-screen object, peak -40..0 ms vs the stressed syllable onset (target -20 ms, waveform-measured at build, never an ASR/Vosk word start), peaks >=0.5 s apart, never two at once; word-anchored at build as {beat, word_id, offset_s}",
+     "why": "seven mentions name objects the locked picture holds: pair and directions (one constraint on the shared set), unknowns (wobbling arrows), millions (faint-pair quantity), languages (fans), then pair and directions again as each pair tightens many at once; the flood/settle motion itself carries equation/training/solving in between",
+     "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:14; plans/knowledge/SYNC.md rules 1/9; plans/context/b086-090.style.md light/glow row (pulse the spoken word's tag, one pulse per mention) + emphasis grammar row; plans/context/audio/onsets/B086.3.json word ids (ASR estimates only, verify by ear/energy before anchoring); plans/context/B086.3.md pulses row + std.sync.pulse",
+     "items": [
+      {
+       "word_id": "B086.3.w02",
+       "word": "pair",
+       "target": "one bright translated pair held as the equation constraint (owed main_assets row 3434)",
+       "status": "owed-procedural-and-audio-gate",
+       "why": "the single pair brightens as named, other fans dimmed, before it is called an equation",
+       "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:14"
+      },
+      {
+       "word_id": "B086.3.w08",
+       "word": "directions",
+       "target": "shared direction arrows/tips at the language anchors (owed background row 3433)",
+       "status": "owed-background-and-audio-gate",
+       "why": "the directions that must satisfy the pair brighten together, one shared set not per-language copies",
+       "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:14"
+      },
+      {
+       "word_id": "B086.3.w20",
+       "word": "unknowns",
+       "target": "wobbling direction arrows, still loose under one equation",
+       "status": "owed-procedural-and-audio-gate",
+       "why": "wobble is the unknowns made visible; pulse marks what one equation cannot pin down",
+       "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:14"
+      },
+      {
+       "word_id": "B086.3.w22",
+       "word": "millions",
+       "target": "millions of faint unlabelled translated pairs flooding in",
+       "status": "owed-procedural-and-audio-gate",
+       "why": "quantity swell on the faint pairs only, readable pair unchanged, so millions reads as volume not a counter",
+       "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:14"
+      },
+      {
+       "word_id": "B086.3.w30",
+       "word": "languages",
+       "target": "language fans/anchors and their direction tips (owed background row 3433)",
+       "status": "owed-background-and-audio-gate",
+       "why": "fans restore staggered as languages lean alike; pulse returns attention to the shared set before the closing claim",
+       "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:14"
+      },
+      {
+       "word_id": "B086.3.w35",
+       "word": "pair",
+       "target": "the bright translated pair again, now tightening",
+       "status": "owed-procedural-and-audio-gate",
+       "why": "second mention, second pulse: the same pair that constrained now tightens, never a new object",
+       "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:14"
+      },
+      {
+       "word_id": "B086.3.w38",
+       "word": "directions",
+       "target": "many direction arrows settling tighter at once, held into B086.4",
+       "status": "owed-procedural-and-audio-gate",
+       "why": "closing mention pulses the settled set as it tightens, handing the pinned directions to B086.4",
+       "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:14-15"
+      }
+     ],
+     "spacing": "declared picks are >=0.5 s apart on the onset estimates (pair/directions/unknowns/millions/languages/pair/directions); re-measure on the waveform at build, drop or retime any pick that lands <0.5 s from its neighbour",
+     "no_pulse": [
+      {
+       "words": "equation (w06, w16) / algebra (w14)",
+       "why": "the equation is the bright pair already pulsed on pair, and algebra has no on-screen object; pulsing the label again would double-cue the same constraint"
+      },
+      {
+       "words": "training (w24) / solving (w27) / tightens (w36)",
+       "why": "process, not objects: the faint-pair flood and the wobble-to-settle motion are the cue, and tightens sits between the closing pair/directions pulses where another peak would crowd spacing"
+      },
+      {
+       "words": "satisfy / pin / lean alike",
+       "why": "verbs with no distinct on-screen object; decorative pulses removed, one per mention of an object only"
+      }
+     ]
+    },
+    "background": {
+     "at": [
+      "@B086.3",
+      0
+     ],
+     "hold": true,
+     "status": "declaration-only-owed",
+     "gate": "AUDIO-BASE-100 pending (no visual layer until audio base 100%, Hadi 2026-12-13 15:49; exact blockers at 08:30 re-audit: ear rows 46354/19720/45051/34787 + B005 live bytes != JSON + 34787 verdict owed); background/space geometry declared here, never faked, skeleton caption on black stays until gate clears",
+     "why": "Locked Unit 9 picture sits in the held language space: directions wobble, settle tighter as each translated pair tightens many directions at once; the space itself must not reset or tear down between B086.2 pairs, this beat, and B086.4 carrying a sentence through the pinned directions",
+     "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:12-15; plans/context/B086.3.md EVENTS/ASSETS/HANDOFF rows; plans/context/b086-090.style.md void/arrows/emphasis rows",
+     "items": [
+      {
+       "space": "inside-computer void background, near-black teal-black RGB(0,4,6), constant, no grade step",
+       "status": "owed-procedural-and-audio-gate",
+       "why": "replaces skeleton black with the settled shared void of the b086-090 collection; near-black fraction falls only as fans fill frame, never a brightness change; existing computer-void asset family, no new image",
+       "src": "plans/context/b086-090.style.md void background row + rule 1; plans/context/B086.3.md asset.void_bg (cut insertion box mean RGB(0,4,6), void node MISSING in fragment)"
+      },
+      {
+       "space": "12 language fans/anchors held from B086.2, other ten dimmed to .41 around the bright pair at entry, restoring staggered",
+       "status": "owed-procedural-and-audio-gate",
+       "why": "hand-in state: B086.2 supplies pairs bright against dimmed fans, this beat spends them without re-staging; restore staggered, never one mass re-brighten, <=6 readable labels; fans are JSON arrow nodes with seeded data, no image assets",
+       "src": "plans/context/B086.3.md EVENTS + HANDOFF hand-in + ASSETS language-fans; plans/context/b086-090.style.md emphasis grammar row"
+      },
+      {
+       "space": "one shared direction set at every anchor, non-boatness lengths varied +-18% per language, boatness exact; pair-only gold on English/Spanish, other fans family colours",
+       "status": "owed-procedural-and-audio-gate",
+       "why": "alike in direction, not identical in length; gold settled pair-only (cut measurement + style rule 2), all-gold is rejected A/B alternate; 12-arrow donor fan vs thirteen-arrow rule flagged open in style sheet, not settled here",
+       "src": "plans/context/B086.3.md chatgpt-one-target-set-all-languages + chatgpt-alike-not-identical-variation + asset gap CLOSED TLDR-1042; plans/context/b086-090.style.md arrows/count row + rule 2"
+      },
+      {
+       "space": "settled 12-language fan held at exit, no teardown or re-zoom into B086.4",
+       "status": "owed-procedural-and-audio-gate",
+       "why": "hand-out: B086.4 carries through the same settled space; directions read pinned/tighter, not reset to wobble",
+       "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:14-15; plans/context/B086.3.md EVENTS exit row + HANDOFF hand-out"
+      }
+     ]
+    }
+   },
+   "skeleton": {
+    "job": "TX-U09-LOCK",
+    "context": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md",
+    "plan_ready": "no",
+    "maturity": "skeleton",
+    "next": "LAYER B086.3 picture"
+   },
+   "timing": {
+    "src": [
+     700.099731,
+     716.410314
+    ]
+   },
+   "src": "plans/context/units/unit-06/TRANSCRIPT_LOCKED.md#B086.3",
+   "audio": {
+    "pace": {
+     "at": [
+      "@B086.3",
+      0
+     ],
+     "status": "in-band-no-retake",
+     "take": "ravi-b086.3 (assets/audio/voice/placeholder-ravi/B086.3_ravi.wav, sha256 cd5075b2974f7c2c1ad07f0ff4344e526d67a4eaf6ac8f5b7638b0b7a4bd8051, tts speed 99, never time-stretched, never clone until FINAL-RUN)",
+     "syllables": 62,
+     "syllable_count": "hand/dictionary count: Each pair is a small e-qua-tion the di-rec-tions have to sat-is-fy (17) + Like in al-ge-bra one e-qua-tion can't pin the un-knowns down (15) + Mil-lions can (3) + Train-ing is that solv-ing and be-cause lang-uag-es lean so a-like each pair tight-ens man-y di-rec-tions at once (27) = 62; asset note counted 65 (5.164 syl/s) - in band under either count, disclosed not hidden; pace_counter.py syl undercounts multisyllabic words here so only its speech_s method is used",
+     "take_dur_s": 15.860583,
+     "internal_silence_s": 3.273312,
+     "speech_only_s": 12.587271,
+     "pace_syl_s": 4.926,
+     "band_syl_s": [
+      4.8,
+      5.4
+     ],
+     "verdict": "IN BAND: 62 syl / 12.587271 s speech-only = 4.926 syl/s inside 4.8-5.4, no re-take, no timing/pause change",
+     "method": "ffmpeg silencedetect noise=-35dB:d=0.05 on the take in this mirror: 24 silences sum 3.273312 s, speech-only = 15.860583 - 3.273312 = 12.587271 s (plans/context/audio/pace_counter.py speech_s definition)",
+     "gate": "AUDIO-BASE-100 still pending (08:30 re-audit: ear rows 46354/19720/45051/34787 + B005 live bytes != JSON + 34787 verdict owed); pace is the audio layer itself and is in band, so declaration only - no take, timing, pause or picture change, nothing faked",
+     "why": "locked Unit 9 line builds one equation -> millions -> training solves; in-band pace lets each step land before the directions settle tighter, and the final-run clone swap must re-check pace 1-for-1",
+     "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:14 (locked line); plans/knowledge/NARRATION.md:9 (4.8-5.4 syl/s speech-only, re-take never stretch); asset ravi-b086.3 note in this fragment (TX-U09-LOCK row 11236)"
+    }
+   }
+  },
+  {
+   "id": "B086.4",
+   "unit": "U06",
+   "arc": "ARC-12",
+   "written": {
+    "narration": "Most people first met language models as chatbots. We can also see them as text calculators: keep the meaning, change the language."
+   },
+   "visual": {
+    "layers": [
+     {
+      "layer": "skel-cap-b086.4",
+      "why": "skeleton caption card on black (placeholder); locked Unit 9 language-space beat, picture is a later LAYER job (TX-U09-LOCK row 11236)"
+     }
+    ]
+   },
+   "skeleton": {
+    "job": "TX-U09-LOCK",
+    "context": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md",
+    "plan_ready": "no",
+    "maturity": "skeleton",
+    "next": "LAYER B086.4 picture"
+   },
+   "timing": {
+    "src": [
+     716.410314,
+     725.022439
+    ]
+   },
+   "src": "plans/context/units/unit-06/TRANSCRIPT_LOCKED.md#B086.4",
+   "audio": {
+    "pace": {
+     "at": [
+      "@B086.4",
+      0
+     ],
+     "status": "in-band-no-retake",
+     "take": "ravi-b086.4 (B086.4_ravi.wav md5 3f554951ffd89dea603f51d30d555854 per row 3443, tts speed 100, never time-stretched, never clone until FINAL-RUN)",
+     "syllables": 32,
+     "syllable_count": "hand count from locked line: Most peo-ple first met lan-guage mod-els as chat-bots (12) + We can al-so see them as text cal-cu-la-tors keep the mean-ing change the lan-guage (20) = 32 (L-795); local vowel-group machine counter = 31 (people undercounted as 1), 31/6.457=4.801 also in band, hand count governs (L-798: disagreement = counter defect, not take defect; pace_counter.py itself not re-run this wake)",
+     "speech_only_s": 6.457,
+     "pace_syl_s": 4.956,
+     "band_syl_s": [
+      4.8,
+      5.4
+     ],
+     "verdict": "IN BAND: 32 syl / 6.457 s speech-only = 4.956 syl/s inside 4.8-5.4, no re-take, no timing/pause change",
+     "method": "speech-only 6.457 s (-35 dBFS, d=0.05, pace_counter.speech_s) from row 3443 measurement of B086.4_ravi.wav, not re-measured from binary this wake (named partial); pace recomputed 32/6.457=4.956",
+     "gate": "AUDIO-BASE-100 still pending (ear rows 46354/19720/45051/34787); declaration only - no take, timing, pause or picture change, nothing faked",
+     "why": "locked Unit 9 line reframes chatbots as text calculators (keep meaning, change language); in-band pace lets the reframe land, final-run clone swap must re-check pace 1-for-1",
+     "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md (locked B086.4 line, also written.narration in this compartment); plans/knowledge/NARRATION.md:9 (4.8-5.4 syl/s speech-only, re-take never stretch); row 49500 LAYER-B086D-5-R redo of 3443 (REV-1143-1214 eff-no: pace in band but no staging write)"
+    }
+   }
+  },
+  {
+   "id": "B086.5",
+   "unit": "U06",
+   "arc": "ARC-12",
+   "written": {
+    "narration": "In fact, the 2017 Google paper behind today's language models was first tested on translation."
+   },
+   "visual": {
+    "layers": [
+     {
+      "layer": "skel-cap-b086.5",
+      "why": "skeleton caption card on black (placeholder); locked Unit 9 language-space beat, picture is a later LAYER job (TX-U09-LOCK row 11236)"
+     }
+    ]
+   },
+   "skeleton": {
+    "job": "TX-U09-LOCK",
+    "context": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md",
+    "plan_ready": "no",
+    "maturity": "skeleton",
+    "next": "LAYER B086.5 picture"
+   },
+   "timing": {
+    "src": [
+     725.022439,
+     731.616856
+    ]
+   },
+   "src": "plans/context/units/unit-06/TRANSCRIPT_LOCKED.md#B086.5",
+   "audio": {
+    "pace": {
+     "at": [
+      "@B086.5",
+      0
+     ],
+     "status": "in-band-no-retake",
+     "take": "ravi-b086.5 (assets/audio/voice/placeholder-ravi/B086.5_ravi.wav, sha256 df94972a88fea3c473aa72a9d908629d051c1bb675308a235888362b388bdb09, tts speed 112, never time-stretched, never clone until FINAL-RUN)",
+     "syllables": 28,
+     "syllable_count": "hand/dictionary count: In fact the (3) + twenty seventeen (5, year reading; same-voice TTS check 2026-12-14: spelled twenty seventeen line 6.157 s vs take 6.144 s, spelled two thousand seventeen 6.443 s) + Google paper behind today's language models (12) + was first tested on translation (8) = 28; asset note counted 27 (5.078 syl/s) - in band under either count, disclosed not hidden; pace_counter.py syl undercounts digits/unlisted words here so only its speech_s method is used",
+     "take_dur_s": 6.144417,
+     "internal_silence_s": 0.827812,
+     "speech_only_s": 5.316605,
+     "pace_syl_s": 5.267,
+     "band_syl_s": [
+      4.8,
+      5.4
+     ],
+     "verdict": "IN BAND: 28 syl / 5.316605 s speech-only = 5.267 syl/s inside 4.8-5.4, no re-take, no timing/pause change",
+     "method": "ffmpeg silencedetect noise=-35dB:d=0.05 on the take in this mirror: 6 silences sum 0.827812 s, speech-only = 6.144417 - 0.827812 = 5.316605 s (plans/context/audio/pace_counter.py speech_s definition)",
+     "gate": "AUDIO-BASE-100 still pending (ear rows 46354/19720/45051/34787 owed); pace is the audio layer itself and is in band, so declaration only - no take, timing, pause or picture change, nothing faked",
+     "why": "locked Unit 9 line dates the translation-first paper before the language-model claim; in-band pace lets the year and paper land as one fact, and the final-run clone swap must re-check pace 1-for-1",
+     "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:16 (locked line); plans/knowledge/NARRATION.md:9 (4.8-5.4 syl/s speech-only, re-take never stretch); asset ravi-b086.5 note in this fragment (TX-U09-LOCK row 11236)"
+    }
+   }
+  },
+  {
+   "id": "B086.6",
+   "unit": "U06",
+   "arc": "ARC-12",
+   "written": {
+    "narration": "But translation is just one thing a text calculator can do. Every relationship we add pins the directions down a little more. Back in English, let's see what else it can calculate."
+   },
+   "visual": {
+    "layers": [
+     {
+      "layer": "skel-cap-b086.6",
+      "why": "skeleton caption card on black (placeholder); locked Unit 9 language-space beat, picture is a later LAYER job (TX-U09-LOCK row 11236)"
+     }
+    ]
+   },
+   "skeleton": {
+    "job": "TX-U09-LOCK",
+    "context": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md",
+    "plan_ready": "no",
+    "maturity": "skeleton",
+    "next": "LAYER B086.6 picture"
+   },
+   "timing": {
+    "src": [
+     731.616856,
+     743.988731
+    ]
+   },
+   "src": "plans/context/units/unit-06/TRANSCRIPT_LOCKED.md#B086.6"
+  },
+  {
+   "id": "B087",
+   "unit": "U07",
+   "arc": "ARC-12",
+   "written": {
+    "narration": "(no narration: silent ~4 s, back in English local space, boatness lights up)"
+   },
+   "visual": {
+    "layers": [
+     {
+      "layer": "b087-english-local-space",
+      "why": "main assets: English local space, 13 directions from one origin, boatness lit white-gold lower right (LAYER-B087-2 row 3452); staging only, AUDIO-BASE-100 pending (ears owed 46354/19720/45051/34787), no live promotion"
+     },
+     {
+      "layer": "skel-cap-b087",
+      "why": "skeleton caption card on black (placeholder); locked Unit 10 ness/token-space beat"
+     }
+    ],
+    "camera": {
+     "track": [
+      {
+       "at": [
+        "@B087",
+        0
+       ],
+       "pose": "locked-wide-english-local-space",
+       "hold": true,
+       "why": "LAYER-B087-3 (row 3453): locked wide inside the computer where Unit 9 ended, no move, no sphere build, no explosion for the whole silent beat; one static pose key, hold/no interpolation, no zoom/pan/cut at either boundary - boatness brightening/thickening (main assets row 3452) is the only motion so the eye lands on it; push-in on boatness belongs to B087.1, never started early in B087. Staging only: AUDIO-BASE-100 pending (ears owed 46354/19720/45051/34787), no live promotion; b087-void absent from fragment (row 3451 artifact lost in migration, per sibling 3452) so void restoration still owed to background layer, camera pose keyed against the declared local-space group, not faked void geometry.",
+       "src": "plans/context/units/unit-10/CHOREOGRAPHY_DETAIL_G4.md:64 (B087 locked wide, no move) + units/unit-10/TRANSCRIPT_LOCKED.md:9-10 (silent, boatness lights up; B087.1 camera moves in) + units/unit-10/VISUAL_NARRATION_v3.md:9-10 (P1 wide, origin centre, boatness lower right)"
+      }
+     ]
+    },
+    "pulses": {
+     "at": [
+      "@B087",
+      0
+     ],
+     "hold": true,
+     "status": "declared-none-silent-beat",
+     "gate": "AUDIO-BASE-100 pending (ears owed 46354/19720/45051/34787), staging only, no live promotion; b087-void absent from fragment (row 3451 artifact lost in migration, sibling 3452 caveat), void restoration owed to background layer",
+     "rule": "one pulse per spoken mention of an on-screen object, peak 20 ms before the stressed syllable, >=0.5 s apart, never two at once",
+     "why": "LAYER-B087-4 (row 3454): locked B087 is silent ~4 s, so there are zero spoken mentions and therefore zero pulses - no pulse node, no decorative glint. Boatness brightening/thickening (main assets row 3452) under the locked-wide camera (row 3453) is the beat's only motion and is an asset reveal, not a narration pulse; pulsing it would invent a spoken cue that does not exist. First boatness pulse belongs to B087.1 where boatness is first named, never started early in silent B087. Pre-lock phrase/boatness narration and its tip glow are superseded by the Unit 10 lock.",
+     "src": "plans/context/units/unit-10/TRANSCRIPT_LOCKED.md:9-10 (B087 silent, boatness lights up; B087.1 first names boatness); plans/context/B087.md UNIT anchor (locked silent ~4 s)",
+     "items": [],
+     "no_pulse": [
+      {
+       "words": "(none - silent beat)",
+       "why": "no narration, no spoken mention of any on-screen object; boatness reveal carries the beat without a pulse"
+      }
+     ]
+    }
+   },
+   "skeleton": {
+    "job": "TX-U10-LOCK",
+    "context": "plans/context/units/unit-10/TRANSCRIPT_LOCKED.md",
+    "plan_ready": "no",
+    "maturity": "skeleton",
+    "next": "LAYER B087 picture"
+   },
+   "timing": {
+    "src": [
+     743.988731,
+     747.988731
+    ]
+   },
+   "src": "plans/context/units/unit-07/TRANSCRIPT_LOCKED.md#B087",
+   "audio": {
+    "pace": {
+     "at": [
+      "@B087",
+      0
+     ],
+     "status": "silent-no-take-no-retake",
+     "take": "none - locked B087 is silent ~4 s, no Ravi take, no voice-b087 clip in this fragment (only voice-b087.1+), never clone until FINAL-RUN",
+     "syllables": 0,
+     "hold_s": 4.0,
+     "speech_only_s": 0,
+     "pace_syl_s": null,
+     "band_syl_s": [
+      4.8,
+      5.4
+     ],
+     "verdict": "PACE N/A: 0 syllables over a silent 4.0 s hold - no speech to measure against 4.8-5.4 syl/s, no re-take possible or needed, no timing/pause change; pre-lock phrase narration superseded by Unit 10 lock",
+     "method": "compartment written.narration is '(no narration: silent ~4 s...)', timing.src window length 4.0 s, onsets/B087.json clips=[] locked_text=null, fragment grep voice-b087 exact = 0 (voice-b087.1 onward only)",
+     "gate": "AUDIO-BASE-100 still pending (ears owed 46354/19720/45051/34787); pace declaration only on staging, no take/timing/pause/picture change, no live promotion, nothing faked",
+     "why": "the silent beat lets the eye land on boatness lighting up in English local space before B087.1 first names it; inventing narration to pace-check would break the lock",
+     "src": "plans/context/units/unit-10/TRANSCRIPT_LOCKED.md:9 (B087 silent ~4 s, boatness lights up; locked Hadi 2026-12-13 04:25); plans/context/B087.md UNIT anchor; plans/context/audio/onsets/B087.json clips=[]"
+    }
+   }
+  },
+  {
+   "id": "B087.1",
+   "unit": "U07",
+   "arc": "ARC-12",
+   "written": {
+    "narration": "When we started building this concept space, the first idea we named was boatness."
+   },
+   "visual": {
+    "layers": [
+     {
+      "layer": "skel-cap-b087.1",
+      "why": "skeleton caption card on black (placeholder); locked Unit 10 ness/token-space beat, picture is a later LAYER job (TX-U10-LOCK row 11762)"
+     }
+    ]
+   },
+   "skeleton": {
+    "job": "TX-U10-LOCK",
+    "context": "plans/context/units/unit-10/TRANSCRIPT_LOCKED.md",
+    "plan_ready": "no",
+    "maturity": "skeleton",
+    "next": "LAYER B087.1 picture"
+   },
+   "timing": {
+    "src": [
+     747.988731,
+     753.276106
+    ]
+   },
+   "src": "plans/context/units/unit-07/TRANSCRIPT_LOCKED.md#B087.1"
+  },
+  {
+   "id": "B087.2",
+   "unit": "U07",
+   "arc": "ARC-12",
+   "written": {
+    "narration": "We made that word up. We could have simply used boat for what all boats share."
+   },
+   "visual": {
+    "layers": [
+     {
+      "layer": "skel-cap-b087.2",
+      "why": "skeleton caption card on black (placeholder); locked Unit 10 ness/token-space beat, picture is a later LAYER job (TX-U10-LOCK row 11762)"
+     }
+    ]
+   },
+   "skeleton": {
+    "job": "TX-U10-LOCK",
+    "context": "plans/context/units/unit-10/TRANSCRIPT_LOCKED.md",
+    "plan_ready": "no",
+    "maturity": "skeleton",
+    "next": "LAYER B087.2 picture"
+   },
+   "timing": {
+    "src": [
+     753.276106,
+     758.071231
+    ]
+   },
+   "src": "plans/context/units/unit-07/TRANSCRIPT_LOCKED.md#B087.2"
+  },
+  {
+   "id": "B087.3",
+   "unit": "U07",
+   "arc": "ARC-12",
+   "written": {
+    "narration": "But a text calculator can join any two pieces. Boat, plus ness."
+   },
+   "visual": {
+    "layers": [
+     {
+      "layer": "skel-cap-b087.3",
+      "why": "skeleton caption card on black (placeholder); locked Unit 10 ness/token-space beat, picture is a later LAYER job (TX-U10-LOCK row 11762)"
+     }
+    ]
+   },
+   "skeleton": {
+    "job": "TX-U10-LOCK",
+    "context": "plans/context/units/unit-10/TRANSCRIPT_LOCKED.md",
+    "plan_ready": "no",
+    "maturity": "skeleton",
+    "next": "LAYER B087.3 picture"
+   },
+   "timing": {
+    "src": [
+     758.071231,
+     762.867439
+    ]
+   },
+   "src": "plans/context/units/unit-07/TRANSCRIPT_LOCKED.md#B087.3"
+  },
+  {
+   "id": "B087.4",
+   "unit": "U07",
+   "arc": "ARC-12",
+   "written": {
+    "narration": "Pieces like these are called tokens. The same tokens our last video counted in the quadrillions."
+   },
+   "visual": {
+    "layers": [
+     {
+      "layer": "skel-cap-b087.4",
+      "why": "skeleton caption card on black (placeholder); locked Unit 10 ness/token-space beat, picture is a later LAYER job (TX-U10-LOCK row 11762)"
+     }
+    ]
+   },
+   "skeleton": {
+    "job": "TX-U10-LOCK",
+    "context": "plans/context/units/unit-10/TRANSCRIPT_LOCKED.md",
+    "plan_ready": "no",
+    "maturity": "skeleton",
+    "next": "LAYER B087.4 picture"
+   },
+   "timing": {
+    "src": [
+     762.867439,
+     768.956189
+    ]
+   },
+   "src": "plans/context/units/unit-07/TRANSCRIPT_LOCKED.md#B087.4"
+  }
+ ],
+ "nodes": {
+  "film": [
+   {
+    "id": "skel-black-b086b-087",
+    "type": "image",
+    "asset": "skel-black",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     630.61269,
+     708.126856
+    ],
+    "why": "SKEL background: black over everything behind (TX-U10-LOCK row 11762: window re-pinned to the locked Unit 10 beats in this fragment; node local = global - 60.829333)."
+   },
+   {
+    "id": "b087-english-local-space",
+    "type": "group",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     683.159398,
+     687.159398
+    ],
+    "beat_local": {
+     "beat": "B087",
+     "start_offset_s": 0,
+     "end": "beat_end"
+    },
+    "why": "LAYER-B087-2 row 3452 main assets: back in English local space for the silent ~4 s beat - 13 drawn directions from one glowing origin (3 nature green up, 3 things-people-make gold right, 3 how-we-describe blue left, 3 things-people-do pink below, plus boatness white-gold thicker lower right lighting up), no sphere build, no explosion, no labels (boatness is named in B087.1; labels land only when spoken). Node-clock time = fragment group clock (skel-cap-b087 start to beat end), not a film second; beat-local anchor in beat_local. Declaration on staging only: AUDIO-BASE-100 gate still pending (ears owed 46354/19720/45051/34787), no live promotion. Background caveat: b087-void from LAYER-B087-1 row 3451 is absent from this compartment fragment (skeleton black under the arrows), void restoration is owed to the background layer, not faked here. Camera LAYER-B087-3, pulses LAYER-B087-4. Unit 10 PDF not yet approved: rework if Hadi's approval changes P1.",
+    "src": "plans/context/units/unit-10/TRANSCRIPT_LOCKED.md:9 + plans/context/units/unit-10/VISUAL_NARRATION_v3.md:9-10 + plans/context/units/unit-10/CHOREOGRAPHY_DETAIL_G4.md P1 row + plans/context/B087.md:18",
+    "data": {
+     "arrows": [
+      {
+       "name": "nature-1",
+       "tip": [
+        610,
+        90
+       ],
+       "col": "#8FE3A8"
+      },
+      {
+       "name": "nature-2",
+       "tip": [
+        645,
+        115
+       ],
+       "col": "#8FE3A8"
+      },
+      {
+       "name": "nature-3",
+       "tip": [
+        760,
+        255
+       ],
+       "col": "#8FE3A8"
+      },
+      {
+       "name": "make-1",
+       "tip": [
+        1050,
+        275
+       ],
+       "col": "#F6CF75"
+      },
+      {
+       "name": "make-2",
+       "tip": [
+        930,
+        325
+       ],
+       "col": "#F6CF75"
+      },
+      {
+       "name": "make-3",
+       "tip": [
+        1060,
+        360
+       ],
+       "col": "#F6CF75"
+      },
+      {
+       "name": "describe-1",
+       "tip": [
+        265,
+        350
+       ],
+       "col": "#9BD0ED"
+      },
+      {
+       "name": "describe-2",
+       "tip": [
+        300,
+        385
+       ],
+       "col": "#9BD0ED"
+      },
+      {
+       "name": "describe-3",
+       "tip": [
+        390,
+        485
+       ],
+       "col": "#9BD0ED"
+      },
+      {
+       "name": "do-1",
+       "tip": [
+        620,
+        700
+       ],
+       "col": "#F2A7C3"
+      },
+      {
+       "name": "do-2",
+       "tip": [
+        760,
+        665
+       ],
+       "col": "#F2A7C3"
+      },
+      {
+       "name": "do-3",
+       "tip": [
+        790,
+        640
+       ],
+       "col": "#F2A7C3"
+      },
+      {
+       "name": "boatness",
+       "tip": [
+        1010,
+        500
+       ],
+       "col": "#FFF3D6",
+       "width": 11
+      }
+     ],
+     "origin": [
+      640,
+      360
+     ],
+     "count": 13
+    },
+    "children": [
+     {
+      "id": "b087-origin-halo",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 626.0 360.0 A 14 14 0 1 0 654.0 360.0 A 14 14 0 1 0 626.0 360.0 Z",
+       "strokes": [
+        {
+         "color": "#F2EEF6",
+         "width": 12.0,
+         "opacity": 0.35,
+         "blur": 8.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#F2EEF6"
+       }
+      },
+      "why": "LAYER-B087-2 row 3452: soft halo at the one glowing shared origin of the English local space (Unit 10 P1), same geometry as b081-origin-halo",
+      "src": "plans/context/units/unit-10/VISUAL_NARRATION_v3.md:9-10"
+     },
+     {
+      "id": "b087-arrow-nature-1",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 360.0 L 613.8 123.8 M 628.7 122.1 L 610.0 90.0 L 598.8 125.4 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 9,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#8FE3A8",
+         "width": 6,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#8FE3A8"
+       }
+      },
+      "why": "LAYER-B087-2 row 3452: 'nature-1' direction of the English local space, straight from the one shared origin (Unit 10 P1 geometry: family-coloured thick arrows, boatness lower right)",
+      "src": "plans/context/units/unit-10/VISUAL_NARRATION_v3.md:9-10 + plans/context/units/unit-10/CHOREOGRAPHY_DETAIL_G4.md P1 row"
+     },
+     {
+      "id": "b087-arrow-nature-2",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 360.0 L 644.3 149.0 M 659.3 149.3 L 645.0 115.0 L 629.3 148.7 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 9,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#8FE3A8",
+         "width": 6,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#8FE3A8"
+       }
+      },
+      "why": "LAYER-B087-2 row 3452: 'nature-2' direction of the English local space, straight from the one shared origin (Unit 10 P1 geometry: family-coloured thick arrows, boatness lower right)",
+      "src": "plans/context/units/unit-10/VISUAL_NARRATION_v3.md:9-10 + plans/context/units/unit-10/CHOREOGRAPHY_DETAIL_G4.md P1 row"
+     },
+     {
+      "id": "b087-arrow-nature-3",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 360.0 L 734.4 277.4 M 744.3 288.7 L 760.0 255.0 L 724.5 266.1 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 9,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#8FE3A8",
+         "width": 6,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#8FE3A8"
+       }
+      },
+      "why": "LAYER-B087-2 row 3452: 'nature-3' direction of the English local space, straight from the one shared origin (Unit 10 P1 geometry: family-coloured thick arrows, boatness lower right)",
+      "src": "plans/context/units/unit-10/VISUAL_NARRATION_v3.md:9-10 + plans/context/units/unit-10/CHOREOGRAPHY_DETAIL_G4.md P1 row"
+     },
+     {
+      "id": "b087-arrow-make-1",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 360.0 L 1016.7 281.9 M 1019.8 296.6 L 1050.0 275.0 L 1013.7 267.2 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 9,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#F6CF75",
+         "width": 6,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#F6CF75"
+       }
+      },
+      "why": "LAYER-B087-2 row 3452: 'make-1' direction of the English local space, straight from the one shared origin (Unit 10 P1 geometry: family-coloured thick arrows, boatness lower right)",
+      "src": "plans/context/units/unit-10/VISUAL_NARRATION_v3.md:9-10 + plans/context/units/unit-10/CHOREOGRAPHY_DETAIL_G4.md P1 row"
+     },
+     {
+      "id": "b087-arrow-make-2",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 360.0 L 896.2 329.1 M 898.0 344.0 L 930.0 325.0 L 894.4 314.2 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 9,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#F6CF75",
+         "width": 6,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#F6CF75"
+       }
+      },
+      "why": "LAYER-B087-2 row 3452: 'make-2' direction of the English local space, straight from the one shared origin (Unit 10 P1 geometry: family-coloured thick arrows, boatness lower right)",
+      "src": "plans/context/units/unit-10/VISUAL_NARRATION_v3.md:9-10 + plans/context/units/unit-10/CHOREOGRAPHY_DETAIL_G4.md P1 row"
+     },
+     {
+      "id": "b087-arrow-make-3",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 360.0 L 1026.0 360.0 M 1026.0 375.0 L 1060.0 360.0 L 1026.0 345.0 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 9,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#F6CF75",
+         "width": 6,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#F6CF75"
+       }
+      },
+      "why": "LAYER-B087-2 row 3452: 'make-3' direction of the English local space, straight from the one shared origin (Unit 10 P1 geometry: family-coloured thick arrows, boatness lower right)",
+      "src": "plans/context/units/unit-10/VISUAL_NARRATION_v3.md:9-10 + plans/context/units/unit-10/CHOREOGRAPHY_DETAIL_G4.md P1 row"
+     },
+     {
+      "id": "b087-arrow-describe-1",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 360.0 L 299.0 350.9 M 299.4 335.9 L 265.0 350.0 L 298.6 365.9 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 9,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#9BD0ED",
+         "width": 6,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#9BD0ED"
+       }
+      },
+      "why": "LAYER-B087-2 row 3452: 'describe-1' direction of the English local space, straight from the one shared origin (Unit 10 P1 geometry: family-coloured thick arrows, boatness lower right)",
+      "src": "plans/context/units/unit-10/VISUAL_NARRATION_v3.md:9-10 + plans/context/units/unit-10/CHOREOGRAPHY_DETAIL_G4.md P1 row"
+     },
+     {
+      "id": "b087-arrow-describe-2",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 360.0 L 333.9 382.5 M 332.8 367.5 L 300.0 385.0 L 335.0 397.5 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 9,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#9BD0ED",
+         "width": 6,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#9BD0ED"
+       }
+      },
+      "why": "LAYER-B087-2 row 3452: 'describe-2' direction of the English local space, straight from the one shared origin (Unit 10 P1 geometry: family-coloured thick arrows, boatness lower right)",
+      "src": "plans/context/units/unit-10/VISUAL_NARRATION_v3.md:9-10 + plans/context/units/unit-10/CHOREOGRAPHY_DETAIL_G4.md P1 row"
+     },
+     {
+      "id": "b087-arrow-describe-3",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 360.0 L 420.4 469.8 M 413.7 456.4 L 390.0 485.0 L 427.1 483.2 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 9,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#9BD0ED",
+         "width": 6,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#9BD0ED"
+       }
+      },
+      "why": "LAYER-B087-2 row 3452: 'describe-3' direction of the English local space, straight from the one shared origin (Unit 10 P1 geometry: family-coloured thick arrows, boatness lower right)",
+      "src": "plans/context/units/unit-10/VISUAL_NARRATION_v3.md:9-10 + plans/context/units/unit-10/CHOREOGRAPHY_DETAIL_G4.md P1 row"
+     },
+     {
+      "id": "b087-arrow-do-1",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 360.0 L 622.0 666.1 M 607.0 665.2 L 620.0 700.0 L 637.0 666.9 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 9,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#F2A7C3",
+         "width": 6,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#F2A7C3"
+       }
+      },
+      "why": "LAYER-B087-2 row 3452: 'do-1' direction of the English local space, straight from the one shared origin (Unit 10 P1 geometry: family-coloured thick arrows, boatness lower right)",
+      "src": "plans/context/units/unit-10/VISUAL_NARRATION_v3.md:9-10 + plans/context/units/unit-10/CHOREOGRAPHY_DETAIL_G4.md P1 row"
+     },
+     {
+      "id": "b087-arrow-do-2",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 360.0 L 747.6 633.4 M 733.6 638.9 L 760.0 665.0 L 761.5 627.9 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 9,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#F2A7C3",
+         "width": 6,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#F2A7C3"
+       }
+      },
+      "why": "LAYER-B087-2 row 3452: 'do-2' direction of the English local space, straight from the one shared origin (Unit 10 P1 geometry: family-coloured thick arrows, boatness lower right)",
+      "src": "plans/context/units/unit-10/VISUAL_NARRATION_v3.md:9-10 + plans/context/units/unit-10/CHOREOGRAPHY_DETAIL_G4.md P1 row"
+     },
+     {
+      "id": "b087-arrow-do-3",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 360.0 L 773.9 610.0 M 760.7 617.1 L 790.0 640.0 L 787.2 602.9 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 9,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#F2A7C3",
+         "width": 6,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#F2A7C3"
+       }
+      },
+      "why": "LAYER-B087-2 row 3452: 'do-3' direction of the English local space, straight from the one shared origin (Unit 10 P1 geometry: family-coloured thick arrows, boatness lower right)",
+      "src": "plans/context/units/unit-10/VISUAL_NARRATION_v3.md:9-10 + plans/context/units/unit-10/CHOREOGRAPHY_DETAIL_G4.md P1 row"
+     },
+     {
+      "id": "b087-arrow-boatness",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 360.0 L 978.2 488.0 M 969.7 510.4 L 1010.0 500.0 L 986.7 465.5 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 14,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#FFF3D6",
+         "width": 11,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#FFF3D6"
+       }
+      },
+      "why": "LAYER-B087-2 row 3452: boatness direction lower right, white-gold and thicker than every other direction so it lights up during the silent beat before B087.1 names it (glow first, name immediately after); no label yet, labels land only when their word is spoken",
+      "src": "plans/context/units/unit-10/VISUAL_NARRATION_v3.md:9-10 + plans/context/units/unit-10/CHOREOGRAPHY_DETAIL_G4.md P1 row"
+     }
+    ]
+   },
+   {
+    "id": "skel-cap-b086.2",
+    "type": "image",
+    "asset": "skel-cap-b086.2",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     631.11269,
+     639.520398
+    ],
+    "why": "skeleton caption card B086.2 = locked Unit 9 words (TX-U09-LOCK row 11236)"
+   },
+   {
+    "id": "skel-cap-b086.3",
+    "type": "image",
+    "asset": "skel-cap-b086.3",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     639.520398,
+     655.830981
+    ],
+    "why": "skeleton caption card B086.3 = locked Unit 9 words (TX-U09-LOCK row 11236)"
+   },
+   {
+    "id": "skel-cap-b086.4",
+    "type": "image",
+    "asset": "skel-cap-b086.4",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     655.830981,
+     664.443106
+    ],
+    "why": "skeleton caption card B086.4 = locked Unit 9 words (TX-U09-LOCK row 11236)"
+   },
+   {
+    "id": "skel-cap-b086.5",
+    "type": "image",
+    "asset": "skel-cap-b086.5",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     664.443106,
+     671.037523
+    ],
+    "why": "skeleton caption card B086.5 = locked Unit 9 words (TX-U09-LOCK row 11236)"
+   },
+   {
+    "id": "skel-cap-b086.6",
+    "type": "image",
+    "asset": "skel-cap-b086.6",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     671.037523,
+     683.159398
+    ],
+    "why": "skeleton caption card B086.6 = locked Unit 9 words (TX-U09-LOCK row 11236)"
+   },
+   {
+    "id": "skel-cap-b087",
+    "type": "image",
+    "asset": "skel-cap-b087",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     683.159398,
+     687.409398
+    ],
+    "why": "skeleton caption card B087 = locked Unit 10 words (TX-U10-LOCK row 11762)"
+   },
+   {
+    "id": "skel-cap-b087.1",
+    "type": "image",
+    "asset": "skel-cap-b087.1",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     687.409398,
+     692.696773
+    ],
+    "why": "skeleton caption card B087.1 = locked Unit 10 words (TX-U10-LOCK row 11762)"
+   },
+   {
+    "id": "skel-cap-b087.2",
+    "type": "image",
+    "asset": "skel-cap-b087.2",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     692.696773,
+     697.491898
+    ],
+    "why": "skeleton caption card B087.2 = locked Unit 10 words (TX-U10-LOCK row 11762)"
+   },
+   {
+    "id": "skel-cap-b087.3",
+    "type": "image",
+    "asset": "skel-cap-b087.3",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     697.491898,
+     702.288106
+    ],
+    "why": "skeleton caption card B087.3 = locked Unit 10 words (TX-U10-LOCK row 11762)"
+   },
+   {
+    "id": "skel-cap-b087.4",
+    "type": "image",
+    "asset": "skel-cap-b087.4",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     702.288106,
+     708.376856
+    ],
+    "why": "skeleton caption card B087.4 = locked Unit 10 words (TX-U10-LOCK row 11762)"
+   }
+  ]
+ },
+ "assets": {
+  "ravi-b086.2": {
+   "src": "assets/audio/voice/placeholder-ravi/B086.2_ravi.wav",
+   "sha256": "433f6ffe1aff9abca0abe6603314c6acdc9073294fde13756a818fabd53cd414",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B086.2: \"No one drew these directions. A model learns them from translations: books, laws, websites, subtitles. Millions of sentences, said in multiple languages.\" 7.957708 s. TX-U09-LOCK (row 11236): locked Unit 9 wording, tts speed 122, not time-stretched, 37 syl pace 5.006 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+   "dur_s": 7.957708,
+   "speech_s": [
+    0.0,
+    7.95
+   ]
+  },
+  "skel-cap-b086.2": {
+   "src": "assets/skeleton/captions/B086.2.png",
+   "sha256": "044b2e16a890d74f1f2f08c413b3f3aeeccd6c6e59953608fb3fa7aaf233d5fd",
+   "note": "skeleton caption card (placeholder, replaced by picture layers); TX-U09-LOCK row 11236 locked words"
+  },
+  "ravi-b086.3": {
+   "src": "assets/audio/voice/placeholder-ravi/B086.3_ravi.wav",
+   "sha256": "cd5075b2974f7c2c1ad07f0ff4344e526d67a4eaf6ac8f5b7638b0b7a4bd8051",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B086.3: \"Each pair is a small equation the directions have to satisfy. Like in algebra, one equation can't pin the unknowns down. Millions can. Training is that solving, and because languages lean so alike, each pair tightens many directions at once.\" 15.860583 s. TX-U09-LOCK (row 11236): locked Unit 9 wording, tts speed 99, not time-stretched, 65 syl pace 5.164 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+   "dur_s": 15.860583,
+   "speech_s": [
+    0.0,
+    15.86
+   ]
+  },
+  "skel-cap-b086.3": {
+   "src": "assets/skeleton/captions/B086.3.png",
+   "sha256": "1b68104d3a5b06abfe525a838793060f26af0ca92f4f33a44e463ad656ff193a",
+   "note": "skeleton caption card (placeholder, replaced by picture layers); TX-U09-LOCK row 11236 locked words"
+  },
+  "ravi-b086.4": {
+   "src": "assets/audio/voice/placeholder-ravi/B086.4_ravi.wav",
+   "sha256": "6cd06ed21c08bb51efe4df95e5eef187f71bfb8dba988cc3d7c48eaa1b79edc3",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B086.4: \"Most people first met language models as chatbots. We can also see them as text calculators: keep the meaning, change the language.\" 8.162125 s. TX-U09-LOCK (row 11236): locked Unit 9 wording, tts speed 100, not time-stretched, 32 syl pace 4.956 syl/s speech-only, ASR word-for-word match except chatbots split as chat bots (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+   "dur_s": 8.162125,
+   "speech_s": [
+    0.04,
+    8.16
+   ]
+  },
+  "skel-cap-b086.4": {
+   "src": "assets/skeleton/captions/B086.4.png",
+   "sha256": "5b6591609fa0e590f6e9c2964f4953f13b892a1541770f11c1b038a653920b13",
+   "note": "skeleton caption card (placeholder, replaced by picture layers); TX-U09-LOCK row 11236 locked words"
+  },
+  "ravi-b086.5": {
+   "src": "assets/audio/voice/placeholder-ravi/B086.5_ravi.wav",
+   "sha256": "df94972a88fea3c473aa72a9d908629d051c1bb675308a235888362b388bdb09",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B086.5: \"In fact, the 2017 Google paper behind today's language models was first tested on translation.\" 6.144417 s. TX-U09-LOCK (row 11236): locked Unit 9 wording, tts speed 112, not time-stretched, 27 syl pace 5.078 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+   "dur_s": 6.144417,
+   "speech_s": [
+    0.0,
+    6.14
+   ]
+  },
+  "skel-cap-b086.5": {
+   "src": "assets/skeleton/captions/B086.5.png",
+   "sha256": "eebffca21fbbff7fc9337218949119a6f56f6cd165cf22ed82e85229444c2bae",
+   "note": "skeleton caption card (placeholder, replaced by picture layers); TX-U09-LOCK row 11236 locked words"
+  },
+  "ravi-b086.6": {
+   "src": "assets/audio/voice/placeholder-ravi/B086.6_ravi.wav",
+   "sha256": "d767998eb1de58cf242aa5c0812978143f59852c3758dff1022d1d3be26e044e",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B086.6: \"But translation is just one thing a text calculator can do. Every relationship we add pins the directions down a little more. Back in English, let's see what else it can calculate.\" 11.921875 s. TX-U09-LOCK (row 11236): locked Unit 9 wording, tts speed 88, not time-stretched, 47 syl pace 4.927 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+   "dur_s": 11.921875,
+   "speech_s": [
+    0.0,
+    11.92
+   ]
+  },
+  "skel-cap-b086.6": {
+   "src": "assets/skeleton/captions/B086.6.png",
+   "sha256": "350e1f3f004914022560c615f4257dbc93dea5dd06b8042ec7e86f4b9ae402eb",
+   "note": "skeleton caption card (placeholder, replaced by picture layers); TX-U09-LOCK row 11236 locked words"
+  },
+  "skel-cap-b087": {
+   "src": "assets/skeleton/captions/B087.png",
+   "sha256": "b5ba9dc8b8fa4c8570bf4f0d6fbcc57f32511984692aad8970b5de93968c860e",
+   "note": "skeleton caption card (placeholder, replaced by picture layers); TX-U10-LOCK row 11762 locked words"
+  },
+  "ravi-b087.1": {
+   "src": "assets/audio/voice/placeholder-ravi/B087.1_ravi.wav",
+   "sha256": "33788c8ae62e5eec66f6b0c59cea8f6dcd3a4206979928da748b5a642cd95d31",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B087.1: \"When we started building this concept space, the first idea we named was boatness.\" 4.837375 s. TX-U10-LOCK (row 11762): locked Unit 10 wording, tts speed 113, not time-stretched, 20 syl pace 4.876 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+   "dur_s": 4.837375,
+   "speech_s": [
+    0.0,
+    4.83
+   ]
+  },
+  "skel-cap-b087.1": {
+   "src": "assets/skeleton/captions/B087.1.png",
+   "sha256": "4fa9477dac26e3e75a33e47d4ecf0cad63c2bea29403b2a6a66106b39c69bc33",
+   "note": "skeleton caption card (placeholder, replaced by picture layers); TX-U10-LOCK row 11762 locked words"
+  },
+  "ravi-b087.2": {
+   "src": "assets/audio/voice/placeholder-ravi/B087.2_ravi.wav",
+   "sha256": "06899521fef6609f33eb8b27313e2ae3a09edadb3488089d77598e88e23b486a",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B087.2: \"We made that word up. We could have simply used boat for what all boats share.\" 4.345125 s. TX-U10-LOCK (row 11762): locked Unit 10 wording, tts speed 113, not time-stretched, 18 syl pace 5.257 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+   "dur_s": 4.345125,
+   "speech_s": [
+    0.0,
+    4.34
+   ]
+  },
+  "skel-cap-b087.2": {
+   "src": "assets/skeleton/captions/B087.2.png",
+   "sha256": "6d3917b3fd2febd8c3fd7b36cc90f0214a61a1fd316ca624bc438bdbccb534a4",
+   "note": "skeleton caption card (placeholder, replaced by picture layers); TX-U10-LOCK row 11762 locked words"
+  },
+  "ravi-b087.3": {
+   "src": "assets/audio/voice/placeholder-ravi/B087.3_ravi.wav",
+   "sha256": "7ef8ccf09e8e94f58cab217b1bb21743a374baf8efcecc8579f3da9f4323fd86",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B087.3: \"But a text calculator can join any two pieces. Boat, plus ness.\" 4.346208 s. TX-U10-LOCK (row 11762): locked Unit 10 wording, tts speed 121, not time-stretched, 17 syl pace 4.888 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+   "dur_s": 4.346208,
+   "speech_s": [
+    0.0,
+    4.34
+   ]
+  },
+  "skel-cap-b087.3": {
+   "src": "assets/skeleton/captions/B087.3.png",
+   "sha256": "cc53d064a2db6a30321594b903911cd97d1a3ab443035e57116f3a2cff454cae",
+   "note": "skeleton caption card (placeholder, replaced by picture layers); TX-U10-LOCK row 11762 locked words"
+  },
+  "ravi-b087.4": {
+   "src": "assets/audio/voice/placeholder-ravi/B087.4_ravi.wav",
+   "sha256": "b8785cec884785874e177c67aa28933fc2c9136c809902e8f51a4f1f92bcc0fc",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B087.4: \"Pieces like these are called tokens. The same tokens our last video counted in the quadrillions.\" 5.63875 s. TX-U10-LOCK (row 11762): locked Unit 10 wording, tts speed 105, not time-stretched, 25 syl pace 5.204 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+   "dur_s": 5.63875,
+   "speech_s": [
+    0.0,
+    5.63
+   ]
+  },
+  "skel-cap-b087.4": {
+   "src": "assets/skeleton/captions/B087.4.png",
+   "sha256": "79d5feeef90c5a9b44ba89465b160a3d8c1d390b65129c58c9b7242838a79639",
+   "note": "skeleton caption card (placeholder, replaced by picture layers); TX-U10-LOCK row 11762 locked words"
+  }
+ },
+ "audio_runs": {
+  "audio-skel-b086b-087": [
+   {
+    "id": "voice-b086.2",
+    "asset": "ravi-b086.2",
+    "gain": 0.9795,
+    "why": "B086.2 line, Ravi placeholder TX-U09-LOCK (row 11236): locked Unit 9 wording (plans/context/units/unit-09/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 03:03), tts speed 122, 37 syl pace 5.006 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b086.2",
+     "previous": null
+    },
+    "beat": "B086.2",
+    "at": 0.25
+   },
+   {
+    "id": "voice-b086.3",
+    "asset": "ravi-b086.3",
+    "gain": 0.9247,
+    "why": "B086.3 line, Ravi placeholder TX-U09-LOCK (row 11236): locked Unit 9 wording (plans/context/units/unit-09/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 03:03), tts speed 99, 65 syl pace 5.164 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b086.3",
+     "previous": null
+    },
+    "beat": "B086.3",
+    "at": 0.25
+   },
+   {
+    "id": "voice-b086.4",
+    "asset": "ravi-b086.4",
+    "gain": 1.1508,
+    "why": "B086.4 line, Ravi placeholder TX-U09-LOCK (row 11236): locked Unit 9 wording (plans/context/units/unit-09/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 03:03), tts speed 100, 32 syl pace 4.956 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match except chatbots split as chat bots, never clone, never time-stretched. Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b086.4",
+     "previous": null
+    },
+    "beat": "B086.4",
+    "at": 0.29
+   },
+   {
+    "id": "voice-b086.5",
+    "asset": "ravi-b086.5",
+    "gain": 1.113,
+    "why": "B086.5 line, Ravi placeholder TX-U09-LOCK (row 11236): locked Unit 9 wording (plans/context/units/unit-09/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 03:03), tts speed 112, 27 syl pace 5.078 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b086.5",
+     "previous": null
+    },
+    "beat": "B086.5",
+    "at": 0.25
+   },
+   {
+    "id": "voice-b086.6",
+    "asset": "ravi-b086.6",
+    "gain": 0.8913,
+    "why": "B086.6 line, Ravi placeholder TX-U09-LOCK (row 11236): locked Unit 9 wording (plans/context/units/unit-09/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 03:03), tts speed 88, 47 syl pace 4.927 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b086.6",
+     "previous": null
+    },
+    "beat": "B086.6",
+    "at": 0.25
+   },
+   {
+    "id": "voice-b087.1",
+    "asset": "ravi-b087.1",
+    "gain": 1.1003,
+    "why": "B087.1 line, Ravi placeholder TX-U10-LOCK (row 11762): locked Unit 10 wording (plans/context/units/unit-10/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 04:25), tts speed 113, 20 syl pace 4.876 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b087.1",
+     "previous": null
+    },
+    "beat": "B087.1",
+    "at": 0.25
+   },
+   {
+    "id": "voice-b087.2",
+    "asset": "ravi-b087.2",
+    "gain": 0.9863,
+    "why": "B087.2 line, Ravi placeholder TX-U10-LOCK (row 11762): locked Unit 10 wording (plans/context/units/unit-10/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 04:25), tts speed 113, 18 syl pace 5.257 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b087.2",
+     "previous": null
+    },
+    "beat": "B087.2",
+    "at": 0.25
+   },
+   {
+    "id": "voice-b087.3",
+    "asset": "ravi-b087.3",
+    "gain": 1.0593,
+    "why": "B087.3 line, Ravi placeholder TX-U10-LOCK (row 11762): locked Unit 10 wording (plans/context/units/unit-10/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 04:25), tts speed 121, 17 syl pace 4.888 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b087.3",
+     "previous": null
+    },
+    "beat": "B087.3",
+    "at": 0.25
+   },
+   {
+    "id": "voice-b087.4",
+    "asset": "ravi-b087.4",
+    "gain": 1.0532,
+    "why": "B087.4 line, Ravi placeholder TX-U10-LOCK (row 11762): locked Unit 10 wording (plans/context/units/unit-10/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 04:25), tts speed 105, 25 syl pace 5.204 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b087.4",
+     "previous": null
+    },
+    "beat": "B087.4",
+    "at": 0.25
+   }
+  ]
+ }
+}

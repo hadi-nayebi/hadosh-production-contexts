@@ -1,0 +1,1007 @@
+{
+ "_readme": [
+  "b083-086a: SKELETON beats (LAYERED-BUILD, Hadi 2026-12-11 20:00/20:04): beat unit + Ravi placeholder voice + caption card on black. Picture, camera, pulses arrive as later LAYER/ATOM jobs as context matures; caption cards are placeholders, never final (final render has no burned captions).",
+  "SKEL-FIX-B086 (row 5751, 2026-12-12): B085 end/B086 start 584.675->584.481521, B086 end/B086a start 589.015->588.821521, voice-b086 and voice-b086a clips and caption nodes skel-cap-b085 end/b086/b086a start shifted -0.193479 s; B086a end 594.009 unchanged (B086b anchor). Gap-in B086 0.843->0.650 s, gap-out 0.627 s kept, B086a->B086b 0.590->0.784 s (<=0.8).",
+  "SKEL-FIX-B083+B084 (rows 5340/5341, 2026-12-12): new Ravi takes B083 (6.279688 s) and B084 (5.083958 s), same words, no stretch; B083 565.227135-572.068906, B084 572.068906-577.313739; speech gaps B082d->B083, B083->B084, B084->B085 = 0.650 s; B085..film end shifted -2.37198 s (all later fragments, alt fork/rejoin pins, units, duration).",
+  "SKEL-FIX-B086a-B086b-SMALL (row 6020, 2026-12-12): gap B086->B086a 0.627083 -> 0.650 s (-35 dB d=0.05): B086a and every later timed node shifted +0.022917 s (later fragments, alts, units, duration); voice-b086a [588.223177, 592.766719]; skel-cap-b086a end 591.254406 -> 591.218261 = voice-b086b start - 2.133333.",
+  "TX-U09-LOCK (row 11236, 2026-12-13): Unit 9 LOCKED transcript (Hadi 2026-12-13 03:03, plans/context/units/unit-09/TRANSCRIPT_LOCKED.md) applied: 12 beats B083 B083.1 B084 B085 B085.1(silent ~3s pullback) B086 B086.1-B086.6 as audio+caption on black; pre-lock wording removed (old B083 question opening, house/casa step, token-space line, transformer/thirteen none); Ravi TTS takes (pace 4.8-5.4 syl/s speech-only, ASR exact, never clone), caption cards re-made; picture is later LAYER jobs per Unit 9 PDF.",
+  "LAYER-B083-2 (row 3398, 2026-12-14): B083 visual.main_assets declaration (English local space: 12 concept arrows + English shaft as 13th, faceted surface, origin glow, family/English labels, void reland owed), beat-local at [@B083,0], declaration only - no node/timing/picture change, no absolute film second.",
+  "LAYER-B083-3 (row 3399, 2026-12-14): B083 visual.camera declaration - smooth 2D pull-back to English chart (origin centre->(332,404), tip centre->(942,326), map scale 1->0.13, beat-fraction keys 0/0.16/0.38/0.72/1.0 from B083.md:37-38); declaration only, no node/key placed (geometry owed per LAYER-B083-2, AUDIO-BASE-100 pending), no absolute film second added.",
+  "LAYER-B083-4 (row 3400, 2026-12-14): B083 visual.pulses declaration - 'English' (B083.w07, peak beat-local 1.85) on the English shaft/label and 'boat' (B083.w13, peak 4.03) on the focal boat arrow, peak = onset-20ms, 2.18s apart; declaration only (geometry owed, AUDIO-BASE-100 pending), no node/signal/timing/picture change, no absolute film second.",
+  "LAYER-B084-2 (row 3404, 2026-12-14): B084 visual.main_assets declaration (Spanish local chart settling aligned with barco: 12 concept arrows + Spanish shaft as 13th, barco callout, English chart held dim, faceted surface, root glow, void reland owed; other ten languages wait for silent B085.1 per locked Unit 9), beat-local at [@B084,0], declaration only - no node/timing/picture change, no absolute film second.",
+  "LAYER-B084-3 (row 3405, 2026-12-14): B084 visual.camera declaration - B083.1 carry settles (smoothstep, beat-fraction keys 0/0.25/0.85/1.0) into Spanish local space aligned with barco, then hold with English dim; no pull-back (silent B085.1) and pre-lock cut widening for the 12-chart fan superseded by locked Unit 9; declaration only, no node/key placed (geometry owed per LAYER-B084-2, AUDIO-BASE-100 pending), no absolute film second added.",
+  "LAYER-B084-4 (row 3406, 2026-12-14): B084 visual.pulses declaration - 'Barco' (B084.w01, peak beat-local 0.23) on the focal barco arrow/callout and 'Spanish' (B084.w07, peak 3.35) on the Spanish shaft/label, peak = onset-20ms, 3.12s apart; 'same idea, same direction' skipped (no distinct object, already cued on Barco); declaration only (geometry owed per LAYER-B084-2, AUDIO-BASE-100 pending), no node/signal/timing/picture change, no absolute film second.",
+  "LAYER-B085-2 (row 3410, 2026-12-14): B085 visual.main_assets declaration (hold, both English and Spanish local spaces glow equally, boat/barco callouts persist, no other languages/pull-back - that is silent B085.1, void reland owed), beat-local at [@B085,0], declaration only - no node/timing/picture change, no absolute film second.",
+  "LAYER-B085-3 (row 3411, 2026-12-14): B085 visual.camera declaration - hold, no move: B084 settled framing kept through 'That trip is a translation.' while both local spaces glow equally; no zoom/focus-glide (pre-lock cut code beat 72 superseded by locked Unit 9, cut frame itself frozen through B085) and no pull-back (silent B085.1); beat-fraction keys 0/0.25/0.85/1.0, declaration only, no node/key placed (geometry owed per LAYER-B085-2, AUDIO-BASE-100 pending), no absolute film second added.",
+  "LAYER-B085-4 (row 3412, 2026-12-14): B085 visual.pulses declaration - one pulse on 'translation' (B085.w05, peak beat-local 1.09 = onset 1.11 - 20ms) on both local spaces glowing equally / boat-barco tips + dotted translation arc; 'That trip' skipped (no distinct object, trip already seen, would double-cue); pre-lock boat/barco callout pulses not copied (not spoken in locked line, labels persist); declaration only (geometry owed per LAYER-B085-2, AUDIO-BASE-100 pending), no node/signal/timing/picture change, no absolute film second.",
+  "LAYER-B086-2 (row 3416, 2026-12-14): B086 visual.main_assets declaration (many-direction fan held from silent B085.1 pull-back; boat/barco already lit; bateau teal @4.87, Boot lilac @5.61, fune pink @6.33, ghayegh green @6.93 light one at a time as named - idea arrow + tiny wireframe boat + tag, prior dimming to texture; no 'language space' label or wide reveal, that is B086.1; pre-lock 12-chart settled map superseded; void reland owed), beat-local at [@B086,0], declaration only - no node/timing/picture change, no absolute film second.",
+  "LAYER-B086-3 (row 3417, 2026-12-14): B086 visual.camera declaration - one gentle smoothstep re-frame from the silent B085.1 pull-back end into a fan rising from the origin at bottom centre (boat/barco already lit middle, bateau right, Boot/ghayegh far left, fune pink, all in frame before the list), then hold still while bateau/Boot/fune/ghayegh light one at a time as named (no per-word chase/pan); no wide reveal/tags drop (B086.1) and pre-lock cut zoom-out to settled 12-chart map superseded by locked Unit 9; beat-fraction keys 0/0.25/0.6/0.85/1.0, declaration only, no node/key placed (geometry owed per LAYER-B086-2, AUDIO-BASE-100 pending), no absolute film second added.",
+  "LAYER-B086-4 (row 3418, 2026-12-14): B086 visual.pulses declaration - one pulse per named word as its tip lights: 'bateau' (B086.w18, peak beat-local 4.85) teal/French right, 'Boot' (B086.w19, 5.59) lilac/German far left, 'fune' (B086.w20, 6.31) pink/Japanese, 'ghayegh' (B086.w21, 6.93) green/Persian far left; peak = onset-20ms, gaps 0.74/0.72/0.60s; 'language'/'direction'/'same idea' skipped (held fan, boat/barco already lit, would double-cue); declaration only (geometry owed per LAYER-B086-2, AUDIO-BASE-100 pending), no node/signal/timing/picture change, no absolute film second."
+ ],
+ "beats": [
+  {
+   "id": "B083",
+   "unit": "U06",
+   "arc": "ARC-12",
+   "written": {
+    "narration": "Let's carry one idea out of English: the one we started with, boat."
+   },
+   "visual": {
+    "layers": [
+     {
+      "layer": "skel-cap-b083",
+      "why": "skeleton caption card on black (placeholder); locked Unit 9 language-space beat, picture is a later LAYER job (TX-U09-LOCK row 11236)"
+     }
+    ],
+    "main_assets": {
+     "at": [
+      "@B083",
+      0
+     ],
+     "hold": true,
+     "why": "LAYER-B083-2 (row 3398) main assets: locked Unit 9 picture is the English local space with the boat arrow lifting - the 12-concept local map (boatness, house, brick, wood, stone, patrol, sport, transport, size, age, speed, location) as faceted arrows from a glowing common origin, faceted surface envelope, and the common-to-English shaft as the full 13th arrow (no invented 13th concept); family title labels fade out, single 'English' label on the shaft, labels 5-8; no other-language charts in B083 (fan-out wholly B084, cut early fan-out is a defect). Declaration only: fragment picture is still skeleton black + caption card (TX-U09-LOCK reset; LAYER-B083-1 void superseded), arrows/surface/glow/shaft are procedural with the faceted-arrow primitive owed, so no node is placed and no absolute film second is stored; place each item beat-locally when its geometry lands (camera LAYER-B083-3, pulses LAYER-B083-4).",
+     "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:6 (English local space; boat arrow lifts); plans/context/B083.md:18 unit anchor, :42-45 objects/camera/events/colours, :445-450 ASSETS concept-arrows-12/faceted-surface/origin-glow/english-shaft/labels MISSING, 13-arrow + 70/71 split decisions; plans/context/b081-085.style.md void plate, faceted-arrow ratios, family palette BGR-corrected, surface envelope, label rules",
+     "items": [
+      {
+       "item": "12 concept arrows (boatness, house, brick, wood, stone, patrol, sport, transport, size, age, speed, location) from common origin, family colours, boat arrow focal/lifting",
+       "status": "owed-procedural-primitive",
+       "why": "no arrow node/asset in fragment; faceted 4-face arrow primitive owed (style sheet), width 4.7 settling as map shrinks"
+      },
+      {
+       "item": "common-to-English shaft, full 13th arrow, 'English' label",
+       "status": "owed",
+       "why": "13-arrow count decided 12+shaft; shaft fades in as English label arrives, beat-local timing with camera layer"
+      },
+      {
+       "item": "faceted surface envelope (local chart material) + origin glow",
+       "status": "owed-procedural",
+       "why": "surface colour BGR(159,182,179) reversed before use; glow only at common origin, radius 49 shrinking"
+      },
+      {
+       "item": "labels: family titles fading out, 5-8 familiar concept labels max, 'English' on shaft",
+       "status": "owed",
+       "why": "no label plaques in fragment; film label standard (Noto Sans, cap>=34px, leader touching), never edge-dropped"
+      },
+      {
+       "item": "void background plate (computer-void)",
+       "status": "owed-reland",
+       "why": "LAYER-B083-1 void landed pre-relock but TX-U09-LOCK skeleton reset removed it; reland beat-locally with geometry, not beige"
+      }
+     ]
+    },
+    "camera": {
+     "at": [
+      "@B083",
+      0
+     ],
+     "hold": true,
+     "why": "LAYER-B083-3 (row 3399) camera: no 3D camera in the cut - a smooth 2D-projection pull-back that turns the whole 12-concept local map into one 'English' local chart: common origin slides from frame centre (640,360) to (332,404), English tip from centre to (942,326), local map shrinks to 13% (scale 1-0.87*turn), arrows re-root common-to-English late in the beat; one continuous move, never broken into parts. Declaration only: picture is still skeleton black + caption and the arrows/surface/glow/shaft geometry is owed-procedural (LAYER-B083-2 main_assets), and AUDIO-BASE-100 gate is still pending (ear rows owed), so no camera node/key is placed and no absolute film second is stored; keys below are beat fractions of the cut slot, to be re-anchored beat-locally to the locked take when geometry lands.",
+     "src": "plans/context/B083.md:37 camera (2D projection, origin/tip slide, shrink to 13%), :38 events (label fade 0-0.16, glow shrink 0.035-0.52, turn/pull-back 0.38-1.0, re-root 0.72-1.0, English label 0.72-0.95); plans/context/b081-085.style.md camera/light rules; plans/jobs/ctx/AUDIO-BASE-100.md gate pending",
+     "move": "2d-pullback-english-chart",
+     "keys": [
+      {
+       "frac": 0.0,
+       "origin": [
+        640,
+        360
+       ],
+       "english_tip": [
+        640,
+        360
+       ],
+       "map_scale": 1.0,
+       "why": "full local map centred; family labels present"
+      },
+      {
+       "frac": 0.16,
+       "why": "family title labels faded out"
+      },
+      {
+       "frac": 0.38,
+       "why": "turn/pull-back begins; origin glow already shrinking (0.035-0.52)"
+      },
+      {
+       "frac": 0.72,
+       "why": "arrows begin re-rooting common-to-English; English label fades in (to 0.95)"
+      },
+      {
+       "frac": 1.0,
+       "origin": [
+        332,
+        404
+       ],
+       "english_tip": [
+        942,
+        326
+       ],
+       "map_scale": 0.13,
+       "why": "map settled as one English local chart, shaft = 13th arrow; hands B084 the settled chart, fan-out wholly B084"
+      }
+     ],
+     "status": "owed-geometry-and-audio-gate"
+    },
+    "pulses": [
+     {
+      "mention": "English",
+      "word_id": "B083.w07",
+      "object": "common-to-English shaft (13th arrow) + 'English' label",
+      "at": [
+       "@B083",
+       1.85
+      ],
+      "peak_offset_s": -0.02,
+      "onset_beat_local_s": 1.87,
+      "why": "LAYER-B083-4 (row 3400) pulses: one pulse per spoken mention of an on-screen object, peak 20 ms before the stressed syllable; 'English' names the shaft/label that carries the beat, so the shaft pulses as the word lands. Declaration only: geometry owed-procedural (LAYER-B083-2) and AUDIO-BASE-100 gate still pending (ear rows 46354/19720/45051/34787 + B005 live bytes), so no pulse node/signal is placed; anchor to word B083.w07 when geometry lands, re-measure onset by ear/energy (ASR onset is an estimate).",
+      "src": "plans/context/audio/onsets/B083.json B083.w07 English onset_beat_local_s 1.87; plans/context/B083.md:36-38 objects/events; plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:6; plans/jobs/ctx/AUDIO-BASE-100.md gate pending",
+      "status": "owed-geometry-and-audio-gate"
+     },
+     {
+      "mention": "boat",
+      "word_id": "B083.w13",
+      "object": "boat/boatness concept arrow (focal, lifting)",
+      "at": [
+       "@B083",
+       4.03
+      ],
+      "peak_offset_s": -0.02,
+      "onset_beat_local_s": 4.05,
+      "why": "LAYER-B083-4 (row 3400) pulses: 'boat' is the carried idea and the focal lifting arrow, pulsed once at its mention; 2.18 s after the 'English' pulse peak (>=0.5 s apart, never two at once). Skipped: 'idea'/'one' name no distinct on-screen object (the idea IS the boat arrow, cued on 'boat'; a second cue would double-cue). Declaration only, same gate as above; ASR splits a spurious w14 'Vote.' after boat - not a mention, no pulse. Anchor to word B083.w13 when geometry lands.",
+      "src": "plans/context/audio/onsets/B083.json B083.w13 boat onset_beat_local_s 4.05 (w14 Vote p=0.046 spurious); plans/context/B083.md:36 boatness among 12 arrows; plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:6 boat arrow lifts; plans/jobs/ctx/AUDIO-BASE-100.md gate pending",
+      "status": "owed-geometry-and-audio-gate"
+     }
+    ]
+   },
+   "skeleton": {
+    "job": "TX-U09-LOCK",
+    "context": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md",
+    "plan_ready": "no",
+    "maturity": "skeleton",
+    "next": "LAYER B083 picture"
+   },
+   "timing": {
+    "src": [
+     664.991358,
+     669.585816
+    ]
+   },
+   "src": "plans/context/units/unit-06/TRANSCRIPT_LOCKED.md#B083"
+  },
+  {
+   "id": "B083.1",
+   "unit": "U06",
+   "arc": "ARC-12",
+   "written": {
+    "narration": "The idea stays the same. Only the language it travels through changes."
+   },
+   "visual": {
+    "layers": [
+     {
+      "layer": "skel-cap-b083.1",
+      "why": "skeleton caption card on black (placeholder); locked Unit 9 language-space beat, picture is a later LAYER job (TX-U09-LOCK row 11236)"
+     }
+    ]
+   },
+   "skeleton": {
+    "job": "TX-U09-LOCK",
+    "context": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md",
+    "plan_ready": "no",
+    "maturity": "skeleton",
+    "next": "LAYER B083.1 picture"
+   },
+   "timing": {
+    "src": [
+     669.585816,
+     673.925399
+    ]
+   },
+   "src": "plans/context/units/unit-06/TRANSCRIPT_LOCKED.md#B083.1"
+  },
+  {
+   "id": "B084",
+   "unit": "U06",
+   "arc": "ARC-12",
+   "written": {
+    "narration": "Barco. Same idea, same direction, in Spanish."
+   },
+   "visual": {
+    "layers": [
+     {
+      "layer": "skel-cap-b084",
+      "why": "skeleton caption card on black (placeholder); locked Unit 9 language-space beat, picture is a later LAYER job (TX-U09-LOCK row 11236)"
+     }
+    ],
+    "main_assets": {
+     "at": [
+      "@B084",
+      0
+     ],
+     "hold": true,
+     "why": "LAYER-B084-2 (row 3404) main assets: locked Unit 9 picture settles in the Spanish local space aligned with 'barco' - the Spanish mirror of B083's English chart (same 12 concept arrows, boatness/barco arrow identical in direction and focal, the other concepts varied), common-to-Spanish shaft as the full 13th arrow, faceted surface envelope, root glow, 'Spanish' + 'barco' labels, English chart held dim beside it (both glow in B085). The other ten language charts are NOT B084 assets: locked Unit 9 puts more languages in silent B085.1, superseding the pre-lock 12-chart fan-out-in-B084 plan (B084.md fanout stamps) and cut beat 71. Declaration only: fragment picture is still skeleton black + caption card (TX-U09-LOCK reset), arrows/surface/glow/shaft are procedural with the faceted-arrow primitive owed (LAYER-B083-2) and AUDIO-BASE-100 is still pending (ear rows 46354/19720/45051/34787 + B005 live bytes != JSON, AUDIO-BASE-100.md 08:30 re-audit), so no node is placed and no absolute film second is stored; place each item beat-locally when geometry lands (camera/pulses are later LAYER rows).",
+     "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:8 (settles in Spanish local space, aligned with barco); plans/context/B084.md:18 unit anchor, :38-40 objects/camera/events (12 charts, boatness identical, others +-18%, shaft+label per chart), :44-45 concept boat/barco same direction; plans/context/b081-085.style.md void plate, faceted-arrow ratios, surface colour B084-085 BGR(184,172,146), root glow r12, label rules",
+     "items": [
+      {
+       "item": "Spanish local chart: 12 concept arrows (boatness/barco, house, brick, wood, stone, patrol, sport, transport, size, age, speed, location), family colours, barco arrow focal and identical in direction to English boat",
+       "status": "owed-procedural-primitive",
+       "why": "no arrow node/asset in fragment; faceted 4-face arrow primitive owed (style sheet, LAYER-B083-2); non-boatness concepts varied +-18% per language (B084.md:38), boatness kept identical - that identity is the beat's point"
+      },
+      {
+       "item": "common-to-Spanish shaft, full 13th arrow, 'Spanish' label",
+       "status": "owed",
+       "why": "13-arrow count decided 12+shaft (B083/B084); shaft pigment (164,163,144) w2.6 in cut code, label per film standard"
+      },
+      {
+       "item": "'barco' callout on the focal arrow (dot + leader)",
+       "status": "owed",
+       "why": "cut callout BGR(233,218,163) r3.7 dot + 1px leader (style sheet); film label standard replaces Hershey, never edge-dropped"
+      },
+      {
+       "item": "English chart held dim beside Spanish (carry-over from B083/B083.1)",
+       "status": "owed-procedural",
+       "why": "locked B085 both local spaces glow, so English stays present through B084; dimming is the emphasis grammar (style sheet), no added light"
+      },
+      {
+       "item": "faceted surface envelope (Spanish chart) + common-origin root glow r12",
+       "status": "owed-procedural",
+       "why": "surface colour BGR(184,172,146) reversed before use; glow only at common origin"
+      },
+      {
+       "item": "void background plate (computer-void)",
+       "status": "owed-reland",
+       "why": "LAYER-B084-1 void landed pre-relock but TX-U09-LOCK skeleton reset removed it; reland beat-locally with geometry, not beige"
+      }
+     ]
+    },
+    "camera": {
+     "at": [
+      "@B084",
+      0
+     ],
+     "hold": true,
+     "why": "LAYER-B084-3 (row 3405) camera: the carry of B083.1 (down to English average, through the shared origin, out along Spanish to its tip) settles here - one continuous smoothstep deceleration into the Spanish local space, ending aligned with the 'barco' arrow, then a hold with the English chart dim beside it for B085 'both local spaces glow'. No new move starts in B084, no pull-back (that is silent B085.1, where more languages appear) and no zoom; the pre-lock cut widening (.25-.92, origin (332,404)->centre (640,360), English chart ->(955,174), B084.md camera row) served the 12-chart fan-out that locked Unit 9 moved to B085.1, so it is superseded, not copied. Declaration only: picture is still skeleton black + caption, arrows/surface/glow/shaft geometry is owed-procedural (LAYER-B084-2 main_assets) and AUDIO-BASE-100 is still pending (ear rows 46354/19720/45051/34787 + B005 live bytes != JSON, AUDIO-BASE-100.md 08:30 re-audit), so no camera node/key is placed and no absolute film second is stored; keys are beat fractions, to be re-anchored beat-locally to the locked take when geometry lands.",
+     "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:7-9 (B083.1 carry to Spanish tip; B084 settles in Spanish local space aligned with barco; B085 hold, both glow; B085.1 pull back, more languages); plans/context/B084.md:18 unit anchor, camera row widening .25-.92 origin (332,404)->C(640,360) English (942,326)->(955,174) zoom 1 no 3D move (pre-lock, superseded); plans/context/b081-085.style.md:8 smoothstep easing, :10 camera B083-B085 2D projection only; plans/jobs/ctx/AUDIO-BASE-100.md gate pending",
+     "move": "settle-spanish-chart-hold",
+     "easing": "smoothstep u*u*(3-2u)",
+     "keys": [
+      {
+       "frac": 0.0,
+       "why": "arrival at Spanish tip from B083.1 carry; deceleration already under way, never a stop-then-start"
+      },
+      {
+       "frac": 0.25,
+       "why": "settling into Spanish local space as 'Barco.' lands; barco arrow coming into alignment, English chart held dim beside it"
+      },
+      {
+       "frac": 0.85,
+       "why": "aligned with 'barco' by 'in Spanish.'; framing holds both local spaces for B085 glow, no pull-back yet"
+      },
+      {
+       "frac": 1.0,
+       "why": "settled hold, Spanish chart focal / English dim; hands B085 the same framing, pull-back waits for silent B085.1"
+      }
+     ],
+     "status": "owed-geometry-and-audio-gate"
+    },
+    "pulses": [
+     {
+      "mention": "Barco",
+      "word_id": "B084.w01",
+      "object": "barco/boatness concept arrow (focal, Spanish chart) + 'barco' callout",
+      "at": [
+       "@B084",
+       0.23
+      ],
+      "peak_offset_s": -0.02,
+      "onset_beat_local_s": 0.25,
+      "why": "LAYER-B084-4 (row 3406) pulses: one pulse per spoken mention of an on-screen object, peak 20 ms before the stressed syllable; 'Barco.' is the discovery word and the focal arrow the carry settles aligned with, so the barco arrow/callout pulses as the word lands. Declaration only: geometry owed-procedural (LAYER-B084-2) and AUDIO-BASE-100 gate still pending (ear rows 46354/19720/45051/34787 + B005 live bytes != JSON, AUDIO-BASE-100.md 08:30 re-audit), so no pulse node/signal is placed; anchor to word B084.w01 when geometry lands, re-measure onset by ear/energy (ASR onset is an estimate).",
+      "src": "plans/context/audio/onsets/B084.json B084.w01 Barco onset_beat_local_s 0.25; plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:8 settles in Spanish local space aligned with barco; plans/context/B084.md:18 unit anchor, :38-40 objects (boatness identical); plans/jobs/ctx/AUDIO-BASE-100.md gate pending",
+      "status": "owed-geometry-and-audio-gate"
+     },
+     {
+      "mention": "Spanish",
+      "word_id": "B084.w07",
+      "object": "common-to-Spanish shaft (13th arrow) + 'Spanish' label",
+      "at": [
+       "@B084",
+       3.35
+      ],
+      "peak_offset_s": -0.02,
+      "onset_beat_local_s": 3.37,
+      "why": "LAYER-B084-4 (row 3406) pulses: 'in Spanish.' names the local space the beat has settled into, so the Spanish shaft/label pulses once at its mention; 3.12 s after the 'Barco' pulse peak (>=0.5 s apart, never two at once). Skipped: 'same idea, same direction' names no distinct on-screen object (the idea IS the barco arrow and direction is its alignment with English boat, both already cued on 'Barco'; extra cues would double-cue and break one-at-a-time). Declaration only, same gate as above; anchor to word B084.w07 when geometry lands.",
+      "src": "plans/context/audio/onsets/B084.json B084.w07 Spanish onset_beat_local_s 3.37; plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:8-9 Spanish local space, B085 both glow; plans/context/B084.md:38 shaft+label per chart; plans/jobs/ctx/AUDIO-BASE-100.md gate pending",
+      "status": "owed-geometry-and-audio-gate"
+     }
+    ]
+   },
+   "skeleton": {
+    "job": "TX-U09-LOCK",
+    "context": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md",
+    "plan_ready": "no",
+    "maturity": "skeleton",
+    "next": "LAYER B084 picture"
+   },
+   "timing": {
+    "src": [
+     673.925399,
+     677.893107
+    ]
+   },
+   "src": "plans/context/units/unit-06/TRANSCRIPT_LOCKED.md#B084"
+  },
+  {
+   "id": "B085",
+   "unit": "U06",
+   "arc": "ARC-12",
+   "written": {
+    "narration": "That trip is a translation."
+   },
+   "visual": {
+    "layers": [
+     {
+      "layer": "skel-cap-b085",
+      "why": "skeleton caption card on black (placeholder); locked Unit 9 language-space beat, picture is a later LAYER job (TX-U09-LOCK row 11236)"
+     }
+    ],
+    "main_assets": {
+     "at": [
+      "@B085",
+      0
+     ],
+     "hold": true,
+     "why": "LAYER-B085-2 (row 3410) main assets: locked Unit 9 picture is a hold - both local spaces glow (~2 s) as 'That trip is a translation.' lands. No new object enters: the English chart (12 concept arrows + common-to-English shaft as 13th, boat arrow focal, LAYER-B083-2) and the Spanish chart (same 12, barco arrow identical in direction and focal, common-to-Spanish shaft as 13th, LAYER-B084-2) are both held, and the emphasis flips from B084's Spanish-settled/English-dim to both glowing equally - that equal glow is the visual proof name changes, meaning stays. 'boat'/'barco' callouts and 'English'/'Spanish' labels persist through the hold (pulse windows are not label lifetimes, GAPCLOSE-B085-0850). The other ten language charts are NOT B085 assets and there is no pull-back: locked Unit 9 puts more languages + pull-back in silent B085.1, superseding the pre-lock 12-chart zoom/dim plan (B085.md emphasis/events) and cut code beat 72. Declaration only: fragment picture is still skeleton black + caption card (TX-U09-LOCK reset), arrows/surface/glow/shafts are procedural with the faceted-arrow primitive owed (LAYER-B083-2) and AUDIO-BASE-100 is still pending (ear rows 46354/19720/45051/34787 + B005 live bytes != JSON, AUDIO-BASE-100.md 08:30 re-audit), so no node is placed and no absolute film second is stored; place each item beat-locally when geometry lands (camera/pulses are later LAYER rows).",
+     "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:9 (hold; both local spaces glow); plans/context/B085.md:18 unit anchor, :43-44 emphasis/events (pre-lock dim/callouts, superseded in part), :225 12 arrowheads per fan + common shaft = 13; plans/context/b081-085.style.md void plate, faceted-arrow ratios, surface colour B084-085 BGR(184,172,146), root glow r12, emphasis by dimming, label rules",
+     "items": [
+      {
+       "item": "English local chart held: 12 concept arrows (boatness/boat focal, house, brick, wood, stone, patrol, sport, transport, size, age, speed, location) + common-to-English shaft as full 13th arrow, 'English' label",
+       "status": "owed-procedural-primitive",
+       "why": "carry-over from LAYER-B083-2, no new geometry in B085; faceted 4-face arrow primitive owed (style sheet); rises from B084 dim to full glow with Spanish"
+      },
+      {
+       "item": "Spanish local chart held: same 12 concept arrows, barco arrow identical in direction to English boat and focal, common-to-Spanish shaft as full 13th arrow, 'Spanish' label",
+       "status": "owed-procedural-primitive",
+       "why": "carry-over from LAYER-B084-2, no new geometry in B085; non-boatness concepts varied +-18%, boatness kept identical - that identity, now glowing in both spaces, is the beat's point"
+      },
+      {
+       "item": "both-spaces glow emphasis (equal, ~2 s hold)",
+       "status": "owed",
+       "why": "locked picture; emphasis grammar is dimming/glow at common origin only (style sheet light/glow, root glow r12), never added light elsewhere; exact beat-local envelope with camera/pulse layers"
+      },
+      {
+       "item": "'boat' and 'barco' callouts (dot + leader) persisting through the hold",
+       "status": "owed",
+       "why": "labels persist continuously, not just pulse windows (GAPCLOSE-B085-0850, B085.md beat_watch closure); cut callout colour (233,218,163) r3.7 dot + 1px leader, film label standard replaces Hershey, never edge-dropped"
+      },
+      {
+       "item": "faceted surface envelopes (both charts) + common-origin root glows",
+       "status": "owed-procedural",
+       "why": "surface colour BGR(184,172,146) reversed before use; glow only at common origins"
+      },
+      {
+       "item": "void background plate (computer-void)",
+       "status": "owed-reland",
+       "why": "LAYER-B085-1 void landed pre-relock but TX-U09-LOCK skeleton reset removed it; reland beat-locally with geometry, not beige"
+      }
+     ]
+    },
+    "camera": {
+     "at": [
+      "@B085",
+      0
+     ],
+     "hold": true,
+     "why": "LAYER-B085-3 (row 3411) camera: a hold, not a move. The framing B084 settled into (Spanish local space aligned with 'barco', English chart dim beside it) is kept unchanged through 'That trip is a translation.' while both local spaces glow equally (~2 s, LAYER-B085-2 main_assets) - the stillness is the point: same idea, same direction, only the language changed, so the camera must not travel, zoom or reframe between the two spaces. No pull-back and no other languages here: locked Unit 9 puts the pull-back, more languages and family clusters in silent B085.1, and the wide reveal in B086.1. The pre-lock cut/code camera (zoom 1->2.05 over beat-fraction 0-.31, focus gliding 60% English->Spanish .19-.64, other ten languages dimming, B085.md camera/emphasis rows) served the 12-chart fan that locked Unit 9 superseded, and in the cut itself that zoom already played inside the B084 slot with B085's frame frozen throughout (B085.md EVENTS, GAPCLOSE-B085-1005: settled frame held, zoom/callouts not replayed) - so it is superseded, not copied; a frozen hold is also what the cut actually shows. Declaration only: picture is still skeleton black + caption card (TX-U09-LOCK reset), arrows/surface/glow/shaft geometry is owed-procedural (LAYER-B085-2) and AUDIO-BASE-100 is still pending (ear rows 46354/19720/45051/34787 + B005 live bytes != JSON, AUDIO-BASE-100.md 08:30 re-audit), so no camera node/key is placed and no absolute film second is stored; keys are beat fractions, to be re-anchored beat-locally to the locked take when geometry lands.",
+     "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:9-10 (B085 hold, both local spaces glow ~2 s; B085.1 silent pull back, more languages); plans/context/B085.md:18 unit anchor, camera row zoom 1->2.05 0-.31 + focus glide .19-.64 (pre-lock, superseded), EVENTS frozen frame through B085 + GAPCLOSE-B085-1005 settled-frame-held closure; plans/context/b081-085.style.md:8 smoothstep easing, :10 camera B083-B085 2D projection only, rule 5 B085->B086 same pair carries over; plans/jobs/ctx/AUDIO-BASE-100.md gate pending",
+     "move": "hold-both-spaces-glow",
+     "easing": "none (hold; any settle residue smoothstep u*u*(3-2u), never a new move)",
+     "keys": [
+      {
+       "frac": 0.0,
+       "why": "inherit B084 settled framing exactly (Spanish aligned with barco, English dim beside it); no cut, no jump, no reframe at the seam"
+      },
+      {
+       "frac": 0.25,
+       "why": "'That trip' - framing unchanged while English rises from dim to equal glow with Spanish; emphasis moves, camera does not"
+      },
+      {
+       "frac": 0.85,
+       "why": "'a translation.' - both spaces glowing equally in the same held framing; boat/barco callouts persist, labels never edge-dropped"
+      },
+      {
+       "frac": 1.0,
+       "why": "hold ends untouched; pull-back starts only in silent B085.1 (more languages, family clusters), never inside this line"
+      }
+     ],
+     "status": "owed-geometry-and-audio-gate"
+    },
+    "pulses": [
+     {
+      "mention": "translation",
+      "word_id": "B085.w05",
+      "object": "both local spaces glowing equally (English boat + Spanish barco focal arrows/tips, linked by the soft dotted translation arc)",
+      "at": [
+       "@B085",
+       1.09
+      ],
+      "peak_offset_s": -0.02,
+      "onset_beat_local_s": 1.11,
+      "why": "LAYER-B085-4 (row 3412) pulses: one pulse per spoken mention of an on-screen object, peak 20 ms before the stressed syllable, never two at once. 'translation.' is the naming word: the trip was seen in B083.1-B084, and on this word both local spaces glow equally with the dotted arc linking the boat/barco tips, so that pair/arc pulses once as the word lands. Skipped: 'That trip' names no distinct on-screen object (the trip IS the carry already shown and the boat/barco pair already up; a cue there would double-cue the same pair 0.66 s before its name and spend the reveal). Pre-lock boat/barco callout pulses (B085.md events) are not copied: boat/barco are not spoken in locked B085 and their labels simply persist (GAPCLOSE-B085-0850). Declaration only: geometry owed-procedural (LAYER-B085-2) and AUDIO-BASE-100 gate still pending (ear rows 46354/19720/45051/34787 + B005 live bytes != JSON, AUDIO-BASE-100.md 08:30 re-audit), so no pulse node/signal is placed and no absolute film second is stored; anchor to word B085.w05 when geometry lands, re-measure onset by ear/energy (ASR onset is an estimate).",
+      "src": "plans/context/audio/onsets/B085.json B085.w05 translation onset_beat_local_s 1.11; plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:9 hold, both local spaces glow; plans/context/units/unit-09/CHOREOGRAPHY_INTENT.md:14 on 'translation' dotted arc links the two tips; plans/context/B085.md:18 unit anchor, events boat/barco callouts (pre-lock, labels persist per GAPCLOSE-B085-0850); plans/jobs/ctx/AUDIO-BASE-100.md gate pending",
+      "status": "owed-geometry-and-audio-gate"
+     }
+    ]
+   },
+   "skeleton": {
+    "job": "TX-U09-LOCK",
+    "context": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md",
+    "plan_ready": "no",
+    "maturity": "skeleton",
+    "next": "LAYER B085 picture"
+   },
+   "timing": {
+    "src": [
+     677.893107,
+     679.964857
+    ]
+   },
+   "src": "plans/context/units/unit-06/TRANSCRIPT_LOCKED.md#B085"
+  },
+  {
+   "id": "B085.1",
+   "unit": "U06",
+   "arc": "ARC-12",
+   "written": {
+    "narration": "(no narration: silent pullback, more languages appear, family clusters form)"
+   },
+   "visual": {
+    "layers": [
+     {
+      "layer": "skel-cap-b085.1",
+      "why": "skeleton caption card on black (placeholder); locked Unit 9 language-space beat, picture is a later LAYER job (TX-U09-LOCK row 11236)"
+     }
+    ]
+   },
+   "skeleton": {
+    "job": "TX-U09-LOCK",
+    "context": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md",
+    "plan_ready": "no",
+    "maturity": "skeleton",
+    "next": "LAYER B085.1 picture"
+   },
+   "timing": {
+    "src": [
+     679.964857,
+     682.964857
+    ]
+   },
+   "src": "plans/context/units/unit-06/TRANSCRIPT_LOCKED.md#B085.1"
+  },
+  {
+   "id": "B086",
+   "unit": "U06",
+   "arc": "ARC-12",
+   "written": {
+    "narration": "Every language has a direction of its own, and the same idea waits in each of them: bateau, Boot, fune, ghayegh."
+   },
+   "visual": {
+    "layers": [
+     {
+      "layer": "skel-cap-b086",
+      "why": "skeleton caption card on black (placeholder); locked Unit 9 language-space beat, picture is a later LAYER job (TX-U09-LOCK row 11236)"
+     }
+    ],
+    "main_assets": {
+     "at": [
+      "@B086",
+      0
+     ],
+     "hold": true,
+     "why": "LAYER-B086-2 (row 3416) main assets: locked Unit 9 picture - the boat idea lights at several language tips as named. Silent B085.1 has pulled back (local clusters faded into averaged points, more language directions around one origin, family clusters formed), so B086 holds that many-direction fan and lights one tip at a time: bateau (French, teal), Boot (German, lilac), fune (Japanese, pink), ghayegh (Persian, green), each a short pale-yellow idea-part arrow + tiny wireframe boat + tag, with boat (gold) and barco (orange) already lit; prior words dim to texture so readable labels stay within cap. Every direction keeps the idea part parallel while the language part swaps - that split is the picture's argument. Nothing is pre-labelled 'language space' (that naming + wide reveal + tags dropping is B086.1), and the pre-lock cut picture (12-chart settled map, boat/barco callouts fading, other ten re-brightening, B086.md EVENTS/PICTURE) is superseded by locked Unit 9, not copied. Declaration only: fragment picture is still skeleton black + caption card (TX-U09-LOCK reset), direction/arrow/wireframe-boat geometry is procedural with the faceted-arrow primitive owed (LAYER-B083-2) and AUDIO-BASE-100 is still pending (ear rows 46354/19720/45051/34787 + B005 live bytes != JSON, AUDIO-BASE-100.md 08:30 re-audit), so no node is placed and no absolute film second is stored; place each item beat-locally at its word onset when geometry lands (camera/pulses are later LAYER rows 3417/3418).",
+     "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:10-11 (B085.1 silent pull-back, more languages, family clusters; B086 boat idea lights at several language tips as named); plans/context/units/unit-09/CHOREOGRAPHY_INTENT.md:10 idea+language split, :15-16 pull-back then bateau/Boot/fune/ghayegh one at a time, prior dimming, label cap; plans/context/units/unit-09/VISUAL_NARRATION_v4.md:39-41 P7 colours/positions; plans/context/audio/onsets/B086.json word onsets w18-w21; plans/context/B086.md:11 unit anchor, :37-41 pre-lock cut picture superseded; plans/context/b086-090.style.md void (0,4,6), gold boat target, glow only at tips, label rules",
+     "items": [
+      {
+       "item": "many language directions from one origin, held (averaged local-cluster points + family clusters from silent B085.1 pull-back), each direction = parallel idea part + swapped language part",
+       "status": "owed-procedural-primitive",
+       "why": "carry-over state B086 opens on; no new fan geometry in B086, faceted-arrow primitive owed (LAYER-B083-2); colours interleaved, no colour grouped (VISUAL_NARRATION_v4 P6/P7)"
+      },
+      {
+       "item": "'boat' (gold, English) and 'barco' (orange, Spanish) tips already lit with tags, held",
+       "status": "owed",
+       "why": "already lit before the naming list (CHOREOGRAPHY_INTENT:16); they are the proof the same idea was already waiting in two languages"
+      },
+      {
+       "item": "'bateau' tip lights as named: short pale-yellow idea arrow + tiny wireframe boat + tag on the teal French direction (right)",
+       "at": [
+        "@B086",
+        4.87
+       ],
+       "word": "B086.w18",
+       "status": "owed-procedural",
+       "why": "first named language; onset_beat_local_s 4.87 from onsets/B086.json (ASR heard 'Bato', ear check owed with foreign words)"
+      },
+      {
+       "item": "'Boot' tip lights as named: idea arrow + tiny wireframe boat + tag on the lilac German direction (far left)",
+       "at": [
+        "@B086",
+        5.61
+       ],
+       "word": "B086.w19",
+       "status": "owed-procedural",
+       "why": "second named language; onset 5.61 (ASR heard 'boat' - phonetic take, ear check owed); bateau dims to texture as Boot lights"
+      },
+      {
+       "item": "'fune' tip lights as named: idea arrow + tiny wireframe boat + tag on the pink Japanese direction",
+       "at": [
+        "@B086",
+        6.33
+       ],
+       "word": "B086.w20",
+       "status": "owed-procedural",
+       "why": "third named language; onset 6.33; one word lit at a time, prior words dimming to texture, labels within cap"
+      },
+      {
+       "item": "'ghayegh' tip lights as named: idea arrow + tiny wireframe boat + tag on the green Persian direction (far left)",
+       "at": [
+        "@B086",
+        6.93
+       ],
+       "word": "B086.w21",
+       "status": "owed-procedural",
+       "why": "last named language; onset 6.93 (ASR heard 'gaiig', ear check owed); end state hands B086.1 the lit fan for the wide reveal, tags still up until B086.1 drops them"
+      },
+      {
+       "item": "void background plate (computer-void, corners (0,4,6))",
+       "status": "owed-reland",
+       "why": "LAYER-B086-1 void landed pre-relock but TX-U09-LOCK skeleton reset removed it; reland beat-locally with geometry, no grade change (b086-090.style.md rule 1)"
+      }
+     ]
+    },
+    "camera": {
+     "at": [
+      "@B086",
+      0
+     ],
+     "hold": false,
+     "why": "LAYER-B086-3 (row 3417) camera: one gentle re-frame, then a hold - never a chase. Silent B085.1 ends on the pull-back (local clusters averaged, more language directions around one origin, family clusters); B086 re-frames that state into a fan rising from the origin at bottom centre while 'Every language has a direction of its own' plays, settling smoothstep with no interior stop, so boat (gold) and barco (orange) sit already lit in the middle and all four tips to be named are in frame before the list starts (bateau teal right, Boot lilac and ghayegh green far left, fune pink). From 'and the same idea waits in each of them' through bateau/Boot/fune/ghayegh (beat-local word onsets 4.87/5.61/6.33/6.93, LAYER-B086-2 main_assets) the camera holds still: emphasis is the tip lighting one at a time with prior words dimming to texture, and panning or zooming to each named tip would break the move into parts and lose the 'same idea in each of them' comparison the held fan makes. No wide reveal and no tags dropping here - that pull-far-back is B086.1 'This is language space.', and nothing is pre-labelled language space. The pre-lock cut/code camera (zoom back out 2.05->1 to the settled 12-language map, callouts fading, other ten re-brightening, B086.md PICTURE/EVENTS) is superseded by locked Unit 9, not copied. Declaration only: picture is still skeleton black + caption card (TX-U09-LOCK reset), direction/arrow/wireframe-boat geometry is owed-procedural (LAYER-B086-2, faceted-arrow primitive LAYER-B083-2) and AUDIO-BASE-100 is still pending (ear rows 46354/19720/45051/34787 + B005 live bytes != JSON, AUDIO-BASE-100.md 08:30 re-audit), so no camera node/key is placed and no absolute film second is stored; keys are beat fractions, to be re-anchored beat-locally to the locked take when geometry lands.",
+     "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:10-12 (B085.1 silent pull-back; B086 boat idea lights at several language tips as named; B086.1 wide reveal); plans/context/units/unit-09/CHOREOGRAPHY_INTENT.md:15-17 (silent pull-back, then one word lit at a time prior dimming, then far pull-back/tags drop only at B086.1); plans/context/units/unit-09/VISUAL_NARRATION_v4.md:39-41 P7 camera re-frames to fan from origin bottom centre, bateau right/Boot+ghayegh far left/fune pink/boat+barco middle, :43-45 P8 wide reveal is B086.1; plans/context/audio/onsets/B086.json word onsets w18-w21; plans/context/B086.md:11 unit anchor, :37-41 pre-lock cut camera superseded; plans/context/b086-090.style.md:12 pre-lock camera row; plans/jobs/ctx/AUDIO-BASE-100.md gate pending",
+     "move": "reframe-to-fan-then-hold",
+     "easing": "smoothstep u*u*(3-2u) for the opening re-frame settle, then none (hold); one continuous move, 0 interior stops, never broken into per-word pans",
+     "keys": [
+      {
+       "frac": 0.0,
+       "why": "inherit silent B085.1 pull-back end exactly (many directions, family clusters, boat/barco already lit); no cut, no jump at the seam"
+      },
+      {
+       "frac": 0.25,
+       "why": "'Every language has a direction of its own' - gentle re-frame settling into the fan rising from the origin at bottom centre; boat/barco middle, all four tips to be named already in frame"
+      },
+      {
+       "frac": 0.6,
+       "why": "'waits in each of them:' - framing locked before the naming list; readable labels within cap, nothing pre-labelled language space"
+      },
+      {
+       "frac": 0.85,
+       "why": "bateau/Boot/fune/ghayegh light one at a time as named in the held fan; camera still, no chase - lighting carries the emphasis, prior words dim to texture"
+      },
+      {
+       "frac": 1.0,
+       "why": "hold ends untouched with the lit fan and tags still up; pull-far-back wide reveal and tags dropping start only in B086.1, never inside this line"
+      }
+     ],
+     "status": "owed-geometry-and-audio-gate"
+    },
+    "pulses": [
+     {
+      "mention": "bateau",
+      "word_id": "B086.w18",
+      "object": "'bateau' tip on the teal French direction (right): short pale-yellow idea arrow + tiny wireframe boat + tag",
+      "at": [
+       "@B086",
+       4.85
+      ],
+      "peak_offset_s": -0.02,
+      "onset_beat_local_s": 4.87,
+      "why": "LAYER-B086-4 (row 3418) pulses: one pulse per spoken mention of an on-screen object, peak 20 ms before the stressed syllable, never two at once, peaks >=0.5 s apart (this set: 4.85/5.59/6.31/6.91, gaps 0.74/0.72/0.60 s). 'bateau' - first named language; the pulse is the tip lighting as the word lands, boat/barco already lit in the middle. Skipped: 'language'/'direction'/'same idea' name no single distinct object (the held fan is already up and boat/barco already lit; a cue there would double-cue the whole fan before the naming list spends its one-at-a-time reveals, camera re-frame carries that clause per LAYER-B086-3). Pre-lock boat/barco callout pulses are not copied: boat/barco are not spoken in locked B086 and the 12-chart callout picture is superseded. Declaration only: geometry owed-procedural (LAYER-B086-2, faceted-arrow primitive LAYER-B083-2) and AUDIO-BASE-100 gate still pending (ear rows 46354/19720/45051/34787 + B005 live bytes != JSON, AUDIO-BASE-100.md 08:30 re-audit), so no pulse node/signal is placed and no absolute film second is stored; anchor to the word id when geometry lands, re-measure onset by ear/energy (ASR onset is an estimate, foreign-word ASR inexact).",
+      "src": "plans/context/audio/onsets/B086.json B086.w18 onset_beat_local_s 4.87; plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:11 boat idea lights at several language tips as named; plans/context/units/unit-09/CHOREOGRAPHY_INTENT.md:16 one word lit at a time, prior dimming; plans/context/units/unit-09/VISUAL_NARRATION_v4.md:39-41 P7 tip colours/positions; plans/context/B086.md:11 unit anchor; plans/context/b086-090.style.md glow only at tips, pulse the spoken word's tag; plans/jobs/ctx/AUDIO-BASE-100.md gate pending",
+      "status": "owed-geometry-and-audio-gate"
+     },
+     {
+      "mention": "Boot",
+      "word_id": "B086.w19",
+      "object": "'Boot' tip on the lilac German direction (far left): idea arrow + tiny wireframe boat + tag",
+      "at": [
+       "@B086",
+       5.59
+      ],
+      "peak_offset_s": -0.02,
+      "onset_beat_local_s": 5.61,
+      "why": "LAYER-B086-4 (row 3418) pulses: one pulse per spoken mention of an on-screen object, peak 20 ms before the stressed syllable, never two at once, peaks >=0.5 s apart (this set: 4.85/5.59/6.31/6.91, gaps 0.74/0.72/0.60 s). 'Boot' - second named language; bateau dims to texture as Boot pulses, one word lit at a time. Skipped: 'language'/'direction'/'same idea' name no single distinct object (the held fan is already up and boat/barco already lit; a cue there would double-cue the whole fan before the naming list spends its one-at-a-time reveals, camera re-frame carries that clause per LAYER-B086-3). Pre-lock boat/barco callout pulses are not copied: boat/barco are not spoken in locked B086 and the 12-chart callout picture is superseded. Declaration only: geometry owed-procedural (LAYER-B086-2, faceted-arrow primitive LAYER-B083-2) and AUDIO-BASE-100 gate still pending (ear rows 46354/19720/45051/34787 + B005 live bytes != JSON, AUDIO-BASE-100.md 08:30 re-audit), so no pulse node/signal is placed and no absolute film second is stored; anchor to the word id when geometry lands, re-measure onset by ear/energy (ASR onset is an estimate, foreign-word ASR inexact).",
+      "src": "plans/context/audio/onsets/B086.json B086.w19 onset_beat_local_s 5.61; plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:11 boat idea lights at several language tips as named; plans/context/units/unit-09/CHOREOGRAPHY_INTENT.md:16 one word lit at a time, prior dimming; plans/context/units/unit-09/VISUAL_NARRATION_v4.md:39-41 P7 tip colours/positions; plans/context/B086.md:11 unit anchor; plans/context/b086-090.style.md glow only at tips, pulse the spoken word's tag; plans/jobs/ctx/AUDIO-BASE-100.md gate pending",
+      "status": "owed-geometry-and-audio-gate"
+     },
+     {
+      "mention": "fune",
+      "word_id": "B086.w20",
+      "object": "'fune' tip on the pink Japanese direction: idea arrow + tiny wireframe boat + tag",
+      "at": [
+       "@B086",
+       6.31
+      ],
+      "peak_offset_s": -0.02,
+      "onset_beat_local_s": 6.33,
+      "why": "LAYER-B086-4 (row 3418) pulses: one pulse per spoken mention of an on-screen object, peak 20 ms before the stressed syllable, never two at once, peaks >=0.5 s apart (this set: 4.85/5.59/6.31/6.91, gaps 0.74/0.72/0.60 s). 'fune' - third named language; Boot dims to texture as fune pulses, readable labels stay within cap. Skipped: 'language'/'direction'/'same idea' name no single distinct object (the held fan is already up and boat/barco already lit; a cue there would double-cue the whole fan before the naming list spends its one-at-a-time reveals, camera re-frame carries that clause per LAYER-B086-3). Pre-lock boat/barco callout pulses are not copied: boat/barco are not spoken in locked B086 and the 12-chart callout picture is superseded. Declaration only: geometry owed-procedural (LAYER-B086-2, faceted-arrow primitive LAYER-B083-2) and AUDIO-BASE-100 gate still pending (ear rows 46354/19720/45051/34787 + B005 live bytes != JSON, AUDIO-BASE-100.md 08:30 re-audit), so no pulse node/signal is placed and no absolute film second is stored; anchor to the word id when geometry lands, re-measure onset by ear/energy (ASR onset is an estimate, foreign-word ASR inexact).",
+      "src": "plans/context/audio/onsets/B086.json B086.w20 onset_beat_local_s 6.33; plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:11 boat idea lights at several language tips as named; plans/context/units/unit-09/CHOREOGRAPHY_INTENT.md:16 one word lit at a time, prior dimming; plans/context/units/unit-09/VISUAL_NARRATION_v4.md:39-41 P7 tip colours/positions; plans/context/B086.md:11 unit anchor; plans/context/b086-090.style.md glow only at tips, pulse the spoken word's tag; plans/jobs/ctx/AUDIO-BASE-100.md gate pending",
+      "status": "owed-geometry-and-audio-gate"
+     },
+     {
+      "mention": "ghayegh",
+      "word_id": "B086.w21",
+      "object": "'ghayegh' tip on the green Persian direction (far left): idea arrow + tiny wireframe boat + tag",
+      "at": [
+       "@B086",
+       6.91
+      ],
+      "peak_offset_s": -0.02,
+      "onset_beat_local_s": 6.93,
+      "why": "LAYER-B086-4 (row 3418) pulses: one pulse per spoken mention of an on-screen object, peak 20 ms before the stressed syllable, never two at once, peaks >=0.5 s apart (this set: 4.85/5.59/6.31/6.91, gaps 0.74/0.72/0.60 s). 'ghayegh' - last named language; fune dims to texture, end state hands B086.1 the lit fan with tags still up (wide reveal/tags drop is B086.1, never pulsed here). Skipped: 'language'/'direction'/'same idea' name no single distinct object (the held fan is already up and boat/barco already lit; a cue there would double-cue the whole fan before the naming list spends its one-at-a-time reveals, camera re-frame carries that clause per LAYER-B086-3). Pre-lock boat/barco callout pulses are not copied: boat/barco are not spoken in locked B086 and the 12-chart callout picture is superseded. Declaration only: geometry owed-procedural (LAYER-B086-2, faceted-arrow primitive LAYER-B083-2) and AUDIO-BASE-100 gate still pending (ear rows 46354/19720/45051/34787 + B005 live bytes != JSON, AUDIO-BASE-100.md 08:30 re-audit), so no pulse node/signal is placed and no absolute film second is stored; anchor to the word id when geometry lands, re-measure onset by ear/energy (ASR onset is an estimate, foreign-word ASR inexact).",
+      "src": "plans/context/audio/onsets/B086.json B086.w21 onset_beat_local_s 6.93; plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:11 boat idea lights at several language tips as named; plans/context/units/unit-09/CHOREOGRAPHY_INTENT.md:16 one word lit at a time, prior dimming; plans/context/units/unit-09/VISUAL_NARRATION_v4.md:39-41 P7 tip colours/positions; plans/context/B086.md:11 unit anchor; plans/context/b086-090.style.md glow only at tips, pulse the spoken word's tag; plans/jobs/ctx/AUDIO-BASE-100.md gate pending",
+      "status": "owed-geometry-and-audio-gate"
+     }
+    ]
+   },
+   "skeleton": {
+    "job": "TX-U09-LOCK",
+    "context": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md",
+    "plan_ready": "no",
+    "maturity": "skeleton",
+    "next": "LAYER B086 picture"
+   },
+   "timing": {
+    "src": [
+     682.964857,
+     690.20869
+    ]
+   },
+   "src": "plans/context/units/unit-06/TRANSCRIPT_LOCKED.md#B086"
+  },
+  {
+   "id": "B086.1",
+   "unit": "U06",
+   "arc": "ARC-12",
+   "written": {
+    "narration": "This is language space."
+   },
+   "visual": {
+    "layers": [
+     {
+      "layer": "skel-cap-b086.1",
+      "why": "skeleton caption card on black (placeholder); locked Unit 9 language-space beat, picture is a later LAYER job (TX-U09-LOCK row 11236)"
+     }
+    ]
+   },
+   "skeleton": {
+    "job": "TX-U09-LOCK",
+    "context": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md",
+    "plan_ready": "no",
+    "maturity": "skeleton",
+    "next": "LAYER B086.1 picture"
+   },
+   "timing": {
+    "src": [
+     690.20869,
+     691.692023
+    ]
+   },
+   "src": "plans/context/units/unit-06/TRANSCRIPT_LOCKED.md#B086.1"
+  }
+ ],
+ "nodes": {
+  "film": [
+   {
+    "id": "skel-black-b083-086a",
+    "type": "image",
+    "asset": "skel-black",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     603.912025,
+     630.86269
+    ],
+    "why": "SKEL background: black over everything behind (TX-U09-LOCK row 11236: window re-pinned to the locked Unit 9 beats in this fragment; node local = global - 60.829333)."
+   },
+   {
+    "id": "skel-cap-b083",
+    "type": "image",
+    "asset": "skel-cap-b083",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     604.412025,
+     609.006483
+    ],
+    "why": "skeleton caption card B083 = locked Unit 9 words (TX-U09-LOCK row 11236)"
+   },
+   {
+    "id": "skel-cap-b083.1",
+    "type": "image",
+    "asset": "skel-cap-b083.1",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     609.006483,
+     613.346066
+    ],
+    "why": "skeleton caption card B083.1 = locked Unit 9 words (TX-U09-LOCK row 11236)"
+   },
+   {
+    "id": "skel-cap-b084",
+    "type": "image",
+    "asset": "skel-cap-b084",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     613.346066,
+     617.313774
+    ],
+    "why": "skeleton caption card B084 = locked Unit 9 words (TX-U09-LOCK row 11236)"
+   },
+   {
+    "id": "skel-cap-b085",
+    "type": "image",
+    "asset": "skel-cap-b085",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     617.313774,
+     619.135524
+    ],
+    "why": "skeleton caption card B085 = locked Unit 9 words (TX-U09-LOCK row 11236)"
+   },
+   {
+    "id": "skel-cap-b085.1",
+    "type": "image",
+    "asset": "skel-cap-b085.1",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     619.135524,
+     622.385524
+    ],
+    "why": "skeleton caption card B085.1 = locked Unit 9 words (TX-U09-LOCK row 11236)"
+   },
+   {
+    "id": "skel-cap-b086",
+    "type": "image",
+    "asset": "skel-cap-b086",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     622.385524,
+     629.629357
+    ],
+    "why": "skeleton caption card B086 = locked Unit 9 words (TX-U09-LOCK row 11236)"
+   },
+   {
+    "id": "skel-cap-b086.1",
+    "type": "image",
+    "asset": "skel-cap-b086.1",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     629.629357,
+     631.11269
+    ],
+    "why": "skeleton caption card B086.1 = locked Unit 9 words (TX-U09-LOCK row 11236)"
+   }
+  ]
+ },
+ "assets": {
+  "ravi-b083": {
+   "src": "assets/audio/voice/placeholder-ravi/B083_ravi.wav",
+   "sha256": "5bdbf21c163b5e118a764efa60dd020aceee2f022f75c636b8b9fe2e3bf2c676",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B083: \"Let's carry one idea out of English: the one we started with, boat.\" 4.144458 s. TX-U09-LOCK (row 11236): locked Unit 9 wording, tts speed 103, not time-stretched, 18 syl pace 5.219 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+   "dur_s": 4.144458,
+   "speech_s": [
+    0.0,
+    4.14
+   ]
+  },
+  "skel-cap-b083": {
+   "src": "assets/skeleton/captions/B083.png",
+   "sha256": "6501ef1009863015c7157c1f4b794c342f6ac87e8b3c41026d52b9956fa405fb",
+   "note": "skeleton caption card (placeholder, replaced by picture layers); TX-U09-LOCK row 11236 locked words"
+  },
+  "ravi-b083.1": {
+   "src": "assets/audio/voice/placeholder-ravi/B083.1_ravi.wav",
+   "sha256": "929fb2a91a75a3186edec1666c18c564dc53034502fd52549adc92e3de73530f",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B083.1: \"The idea stays the same. Only the language it travels through changes.\" 3.889583 s. TX-U09-LOCK (row 11236): locked Unit 9 wording, tts speed 110, not time-stretched, 18 syl pace 4.918 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+   "dur_s": 3.889583,
+   "speech_s": [
+    0.0,
+    3.88
+   ]
+  },
+  "skel-cap-b083.1": {
+   "src": "assets/skeleton/captions/B083.1.png",
+   "sha256": "5571acf09a004bc94bd1f8971278c9394713af8c9613652debc4ce113902c5a7",
+   "note": "skeleton caption card (placeholder, replaced by picture layers); TX-U09-LOCK row 11236 locked words"
+  },
+  "ravi-b084": {
+   "src": "assets/audio/voice/placeholder-ravi/B084_ravi.wav",
+   "sha256": "dff5fdecaca7a74d39dc52a76a18faea0c02a1ecc775d53959bef8c374ac5dcf",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B084: \"Barco. Same idea, same direction, in Spanish.\" 3.517708 s. TX-U09-LOCK (row 11236): locked Unit 9 wording, tts speed 93, not time-stretched, 13 syl pace 5.012 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+   "dur_s": 3.517708,
+   "speech_s": [
+    0.0,
+    3.51
+   ]
+  },
+  "skel-cap-b084": {
+   "src": "assets/skeleton/captions/B084.png",
+   "sha256": "fe578b946410e65ca7091032f2951a6e16f35770fa331207cfdbbdbd51fef9ff",
+   "note": "skeleton caption card (placeholder, replaced by picture layers); TX-U09-LOCK row 11236 locked words"
+  },
+  "ravi-b085": {
+   "src": "assets/audio/voice/placeholder-ravi/B085_ravi.wav",
+   "sha256": "e182de58276add872f2c3147bbeeb426e372563c91c9d3d0d40d16e2fd99a2ff",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B085: \"That trip is a translation.\" 1.62175 s. TX-U09-LOCK (row 11236): locked Unit 9 wording, tts speed 133, not time-stretched, 7 syl pace 4.947 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+   "dur_s": 1.62175,
+   "speech_s": [
+    0.0,
+    1.62
+   ]
+  },
+  "skel-cap-b085": {
+   "src": "assets/skeleton/captions/B085.png",
+   "sha256": "6f217fb298cc383f16a076162571e9de38fa88fc65bbeb91decf74ea33e76d2b",
+   "note": "skeleton caption card (placeholder, replaced by picture layers); TX-U09-LOCK row 11236 locked words"
+  },
+  "skel-cap-b085.1": {
+   "src": "assets/skeleton/captions/B085.1.png",
+   "sha256": "6d5a5a7012b4320fb73fb03434e2cc8bff09faf2390926b9d20eabe7af4c41e6",
+   "note": "skeleton caption card (placeholder, replaced by picture layers); TX-U09-LOCK row 11236 locked words"
+  },
+  "ravi-b086": {
+   "src": "assets/audio/voice/placeholder-ravi/B086_ravi.wav",
+   "sha256": "8a4fb01a36541042828255c8a9cadf24e07bce4ccac94fe3a2227cd0fd0e326a",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B086: \"Every language has a direction of its own, and the same idea waits in each of them: bateau, Boot, fune, ghayegh.\" 6.793833 s. TX-U09-LOCK (row 11236): locked Unit 9 wording, tts speed 118, not time-stretched, 29 syl pace 5.071 syl/s speech-only, ASR exact except foreign words (phonetic TTS input bah-toh/boat/foo-neh/gah-yeg; ASR heard Bato, boat, fune, ga-yeg; ear check owed) (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+   "dur_s": 6.793833,
+   "speech_s": [
+    0.0,
+    6.79
+   ]
+  },
+  "skel-cap-b086": {
+   "src": "assets/skeleton/captions/B086.png",
+   "sha256": "122cbfc4ca61347a3f1f319f633174d9b61d1b1162b3116096cc30ed45cadf36",
+   "note": "skeleton caption card (placeholder, replaced by picture layers); TX-U09-LOCK row 11236 locked words"
+  },
+  "ravi-b086.1": {
+   "src": "assets/audio/voice/placeholder-ravi/B086.1_ravi.wav",
+   "sha256": "ca057f5e5d11502ab1e48c842ac1c3422731885395bc434ff0ebc46f5cf121d6",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B086.1: \"This is language space.\" 1.033333 s. TX-U09-LOCK (row 11236): locked Unit 9 wording, tts speed 198, not time-stretched, 5 syl pace 5.138 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+   "dur_s": 1.033333,
+   "speech_s": [
+    0.0,
+    1.03
+   ]
+  },
+  "skel-cap-b086.1": {
+   "src": "assets/skeleton/captions/B086.1.png",
+   "sha256": "d25dab69fbd2a18eecac519291b80211df25fa1aac0455474b1f284690c024c1",
+   "note": "skeleton caption card (placeholder, replaced by picture layers); TX-U09-LOCK row 11236 locked words"
+  }
+ },
+ "audio_runs": {
+  "audio-skel-b083-086a": [
+   {
+    "id": "voice-b083",
+    "asset": "ravi-b083",
+    "gain": 0.874,
+    "why": "B083 line, Ravi placeholder TX-U09-LOCK (row 11236): locked Unit 9 wording (plans/context/units/unit-09/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 03:03), tts speed 103, 18 syl pace 5.219 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b083",
+     "previous": null
+    },
+    "beat": "B083",
+    "at": 0.25
+   },
+   {
+    "id": "voice-b083.1",
+    "asset": "ravi-b083.1",
+    "gain": 0.879,
+    "why": "B083.1 line, Ravi placeholder TX-U09-LOCK (row 11236): locked Unit 9 wording (plans/context/units/unit-09/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 03:03), tts speed 110, 18 syl pace 4.918 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b083.1",
+     "previous": null
+    },
+    "beat": "B083.1",
+    "at": 0.25
+   },
+   {
+    "id": "voice-b084",
+    "asset": "ravi-b084",
+    "gain": 0.7534,
+    "why": "B084 line, Ravi placeholder TX-U09-LOCK (row 11236): locked Unit 9 wording (plans/context/units/unit-09/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 03:03), tts speed 93, 13 syl pace 5.012 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b084",
+     "previous": null
+    },
+    "beat": "B084",
+    "at": 0.25
+   },
+   {
+    "id": "voice-b085",
+    "asset": "ravi-b085",
+    "gain": 1.0363,
+    "why": "B085 line, Ravi placeholder TX-U09-LOCK (row 11236): locked Unit 9 wording (plans/context/units/unit-09/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 03:03), tts speed 133, 7 syl pace 4.947 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b085",
+     "previous": null
+    },
+    "beat": "B085",
+    "at": 0.25
+   },
+   {
+    "id": "voice-b086",
+    "asset": "ravi-b086",
+    "gain": 1.1246,
+    "why": "B086 line, Ravi placeholder TX-U09-LOCK (row 11236): locked Unit 9 wording (plans/context/units/unit-09/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 03:03), tts speed 118, 29 syl pace 5.071 syl/s speech-only (-35 dB d=0.05), ASR exact except foreign words (phonetic TTS input bah-toh/boat/foo-neh/gah-yeg; ASR heard Bato, boat, fune, ga-yeg; ear check owed), never clone, never time-stretched. Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b086",
+     "previous": null
+    },
+    "beat": "B086",
+    "at": 0.25
+   },
+   {
+    "id": "voice-b086.1",
+    "asset": "ravi-b086.1",
+    "gain": 1.1521,
+    "why": "B086.1 line, Ravi placeholder TX-U09-LOCK (row 11236): locked Unit 9 wording (plans/context/units/unit-09/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 03:03), tts speed 198, 5 syl pace 5.138 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b086.1",
+     "previous": null
+    },
+    "beat": "B086.1",
+    "at": 0.25
+   }
+  ]
+ }
+}
