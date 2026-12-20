@@ -1,0 +1,47 @@
+[
+ {
+  "job_id": "TLDR-B2121",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-2121.session.log",
+   "jobs/ctx/TLDR-B2121.md"
+  ],
+  "deletes": [],
+  "lines_added": 43,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB 2121 cross-review REG63 noema sample5 0/5"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 2121 resp blocked picker input-producer stamp refusal",
+  "enqueued_at": 1797733563.767602
+ },
+ {
+  "job_id": "SWEEP-2147",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261219-2126-resp.md",
+   "hq/lane_wakeup/Production/20261219-2138-resp.md",
+   "hq/lane_wakeup/Production/20261219-2138.md",
+   "hq/lane_wakeup/TestB/20261219-2131-resp.md",
+   "hq/lane_wakeup/TestB/20261219-2131.md",
+   "hq/team_ravi/production-20261219-2142__production__2142.md",
+   "hq/team_ravi/testb-20261219-2139__testb__2139.md",
+   "hq/team_ravi/testb-20261219-2143__testb__2143.md",
+   "plan/HOURLY_RATES.md",
+   "plan/coverage.json"
+  ],
+  "deletes": [],
+  "lines_added": 198,
+  "lines_removed": 244,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 10 drifted text files"
+ }
+]

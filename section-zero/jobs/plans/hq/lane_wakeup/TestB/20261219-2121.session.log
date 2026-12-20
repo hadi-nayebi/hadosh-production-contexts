@@ -1,0 +1,18 @@
+session_id: testb-worker-20261219-2121-2882410712
+21:22:02 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=12 FETCH_HEAD
+21:22:13 step 1 EXIT 0 fresh head fetched
+21:22:21 step 2 RUN asks.py seen/open/lens --job sz-testb-lane-tldr
+21:22:23 step 2 EXIT 0 asks seen/open/lens read
+21:22:33 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2121 --side ravi --claim
+21:23:36 step 3 EXIT 0 lane_wake claim
+21:23:50 step 4 RUN read REG63 pair instances packs submit notes
+21:23:50 step 4 EXIT 0 pair read
+21:24:01 step 5 RUN verify transcript B101.1-B102.1 segments S5 S6 source pins
+21:24:02 step 5 EXIT 0 transcript/segments/pins verified
+21:24:20 step 6 RUN deliverable checks REG63 noema context+note
+21:24:42 step 6 EXIT 0 checks 2/2
+21:25:28 step 7 RUN asks.py add LANE review-deadline sample5 evidence
+21:25:30 step 7 EXIT 0 ask added
+21:25:49 DECIDE recommend cross-review yes: sample5 0/5 wrong, checks 2/2, pins match, partner diffs wording/extra true claim only
+21:25:57 step 8 RUN jobcommit TLDR-B2121
+21:26:04 step 8 EXIT 0 jobcommit queued
