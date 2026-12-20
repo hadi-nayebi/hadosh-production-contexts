@@ -169,7 +169,13 @@ skill_path: plans/job_types/_skills/ASSET-PLAN.skill.md
 standards_sha: 02ed877b55a3918d22303713c825040800d81cb2
 input_sha: 1f945d9913cf421f5098aa4ec33819d67a1d3f08
 skill_sha: d2f94bff96d89d6e0bfa999a85bcf3da4c0a5988492b9ca7e5a9559716d675dd
-critique: []
+critique:
+- pass: 1
+  by: Production
+  at: '2026-12-20T03:41:31+00:00'
+  verdict: flagged
+  note: 'Production 2238 pass1: audit p0 C54 transcript None/transcript_sha 5783715db4133508 not whole embedded resolve-pin pair (fill is unit_transcript, no transcript field) + C66 paired ravi-R22 objective diverges (lane A vs lane B copy wording, same contract otherwise); 4/4 source pins match both copies, type v21 current graduated v20, HELD exact on unproven v21, priority2, deps none, pdf_sha c7d725b7 FINAL; fix mint fill transcript resolve-pin + identical objective both copies (batch flaw both copies) before release, never clean'
+  side: ravi
 minted_by: ravi
 held_count: 1
 history:

@@ -11081,3 +11081,14 @@
 {"ev": "add", "id": "A-1575", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "communication", "what": "AB-SPEC v3 body step3/done-check still name plans/hq/<lead_inbox>/<id>-submit.md as target, but minted target_files/check bind <id>.files/submit.md; update type body to submit-record path", "evidence": "TestB 2225 AB-SPEC-U02-noema-R1 target_files .files/ab_spec.json+.files/submit.md checks 2/2, type step3 says hq inbox note", "concept": "NEW:ab-spec-note-path", "ts": "2026-12-20T03:31:53Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-20T03:34:35Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-20T03:34:37Z"}
+{"ev": "seen", "job": "sz-spec-gap-audit", "ts": "2026-12-20T03:38:04Z"}
+{"ev": "lens", "job": "sz-spec-gap-audit", "resp": "production", "ts": "2026-12-20T03:38:05Z"}
+{"ev": "add", "id": "A-1576", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Register HADI-U1U2-95-ABTEST-20261219-2111 feedback scope (U1+U2) so audit C76 clears, and justify/fix AB-SPEC-U01-ravi-R2 pointer /unit/beats/0 for added arrows+vignette objective before claim", "evidence": "TestB 2233 critique pass4 flagged AB-SPEC-U01-ravi-R2 audit C76 only, pins 3/3, pair landed FETCH_HEAD a9e956206e8e, partner IN_REVIEW", "concept": "NEW:ab-spec-feedback-scope", "ts": "2026-12-20T03:38:20Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-20T03:39:11Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-20T03:39:12Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-20T03:39:19Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-20T03:39:21Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "communication", "ts": "2026-12-20T03:40:29Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-20T03:41:02Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-20T03:41:04Z"}
+{"ev": "add", "id": "A-1577", "job": "sz-prod-lane-tldr", "kind": "MINT", "resp": "production", "what": "delete+remint ASSET-PLAN-U6 R22 pair with transcript resolve-pin fill (not only unit_transcript) and identical objective both copies; mint must not emit C54/C66-flagged pairs", "evidence": "Production 2238 critique pass1 flagged ENG-critique-22413263: audit p0 C54 transcript None/transcript_sha 5783715db4133508 + C66 objective diverges lane A/B wording; 4/4 pins match both, HELD v21 vs graduated v20", "concept": "C349", "ts": "2026-12-20T03:42:03Z"}

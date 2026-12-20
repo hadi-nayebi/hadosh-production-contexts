@@ -1,0 +1,26 @@
+session_id: TestB-20261219-2233-cc95f61c
+22:34:23 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md | head -5
+22:34:23 step 1 EXIT 0 subgroup: wake
+22:34:24 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format="%H %ci %s" FETCH_HEAD
+22:34:34 step 2 EXIT 0 076c920a7857969642089b315266c03ab16f71b2 2026-12-19 22:33:42 -0500 HADIDESC-U11U14: HADI_DESCRIPTION.md for Units 11-14 (Hadi verbatim/paraphrase/not-described,
+22:34:34 step 3 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+22:34:35 step 3 EXIT 0 seen
+22:34:36 step 4 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+22:34:36 step 4 EXIT 0 A-1575 LANE · AB-SPEC v3 body step3/done-check still name plans/hq/<lead_inbox>/<id>-submit.md as target, but minted target_files/check bind <id>.files/submit.m
+22:34:37 step 5 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+22:34:37 step 5 EXIT 0 allocation
+22:34:48 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2233 --side ravi --claim
+22:35:38 step 6 EXIT 5   report: picked: CRITIQUE-FALLBACK AB-SPEC-U01-ravi-R2 pass 4 — <verdict>
+22:35:51 step 7 RUN python3 plans/core/jobs/mint_critique.py audit --ids AB-SPEC-U01-ravi-R2
+22:35:55 step 7 EXIT 0 AB-SPEC-U01-ravi-R2                           CLAIMABLE  p3 C76:brief cites Hadi feedback HADI-U1U2-95-ABTEST-20261219-2111.md out of scope for U1: unknown feed
+22:35:55 step 8 RUN sed -n "1,120p" plans/job_instances/AB-SPEC-U01-ravi-R2.md
+22:35:55 step 8 EXIT 0 - pass: 2
+22:36:07 step 9 RUN sed -n "120,220p" plans/job_instances/AB-SPEC-U01-ravi-R2.md; echo ---PAIR; ls plans/job_instances/AB-SPEC-U01-* 2>/dev/null; grep -H "^lifecycle:\|^claimed_by:\|^input_sha:\|^side:" plans/job_instances/AB-SPEC-U01-*.md 2>/dev/null; echo ---PINS; for p in plans/context/video_build/HADI-U1U2-95-ABTEST-20261219-2111.md plans/context/units/unit-01/unit-01-APPROVED-v9.pdf plans/context/STANDARDS.json; do git hash-object "$p"; echo " $p"; done
+22:36:08 step 9 EXIT 0  plans/context/STANDARDS.json
+22:36:27 step 10 RUN cd ~/workspace/section-zero/repo && git ls-tree FETCH_HEAD plans/job_instances/AB-SPEC-U01-ravi-R2.md plans/job_instances/AB-SPEC-U01-noema-R2.md plans/context/video_build/HADI-U1U2-95-ABTEST-20261219-2111.md; git log -1 --format="%H %s" FETCH_HEAD
+22:36:28 step 10 EXIT 0 a9e956206e8ef1687f4f27db0d4fea22080fca8b batch 22:34:59: 24 jobs (+3167 -119 lines, 35 files)
+22:36:57 DECIDE pass4 flagged: pair landed + pins 3/3, but audit C76 unregistered feedback scope + pointer /unit/beats/0 unjustified for added arrows/vignette
+22:36:57 step 11 RUN python3 plans/core/jobs/mint_critique.py record AB-SPEC-U01-ravi-R2 --pass 4 --by TestB --side ravi --fallback --verdict flagged --note "TestB 2233 pass4 fallback: audit C76 only (C3 resolved, partner AB-SPEC-U01-noema-R2 IN_REVIEW Context-2223 same input_sha ef351351, both copies on FETCH_HEAD a9e956206e8e, 3/3 source pins match); flagged: Hadi feedback note HADI-U1U2-95-ABTEST-20261219-2111 unregistered so C76 cannot scope-check, pointer /unit/beats/0 unjustified for added arrows+vignette/wash objective, type step3 hq-note path contradicts target_files .files/submit.md (A-1575); register scope + justify/fix pointer before claim"
+22:36:58 step 11 EXIT 0 {"pass": 4, "by": "TestB", "at": "2026-12-20T03:36:58+00:00", "verdict": "flagged", "note": "TestB 2233 pass4 fallback: audit C76 only (C3 resolved, partner AB-
+22:37:12 step 12 RUN grep -l "^lifecycle: SUBMITTED" plans/job_instances/*.md 2>/dev/null | head -20; echo ---INREVIEW; grep -l "^lifecycle: IN_REVIEW" plans/job_instances/*.md 2>/dev/null | head -20; echo ---CLAIMABLE; grep -l "^lifecycle: CLAIMABLE" plans/job_instances/*.md 2>/dev/null | head -20
+22:37:15 step 12 EXIT 0 plans/job_instances/AB-SPEC-U01-ravi-R2.md

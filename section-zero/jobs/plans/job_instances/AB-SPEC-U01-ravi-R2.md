@@ -129,6 +129,13 @@ critique:
   verdict: flagged
   note: 'pass3 Context distinct critic (picker offered pass1 22:11 wake, Production recorded pass1 flagged 03:17:01Z, unblock2154-critic2 pass2 clean 03:18:13Z released CLAIMABLE): audit still p0 C3+C76 at 22:16 audit. Partner AB-SPEC-U01-noema-R2 exists locally same input_sha ef351351 and 3/3 source pins match, BUT neither U01 R2 copy was on fresh FETCH_HEAD 13306488fa58 (only AB-SPEC-U02-ravi-R1 + Hadi note landed) - pass2 clean released an unlanded pair. Hadi note landed at plans/context/video_build/ and covers U1+U2 substantively, yet C76 cannot scope-check unregistered feedback note; register scope before claim. pointer /unit/beats/0 unjustified for added arrows+vignette/wash objective (no evidence at beat 0). Type step3 seal note hq/inbox_ravi/<id>-submit.md contradicts target_files .files/submit.md. Hold claim until pair landed, C76 registered, pointer justified, seal path fixed.'
   side: ravi
+- pass: 4
+  by: TestB
+  at: '2026-12-20T03:36:58+00:00'
+  verdict: flagged
+  note: 'TestB 2233 pass4 fallback: audit C76 only (C3 resolved, partner AB-SPEC-U01-noema-R2 IN_REVIEW Context-2223 same input_sha ef351351, both copies on FETCH_HEAD a9e956206e8e, 3/3 source pins match); flagged: Hadi feedback note HADI-U1U2-95-ABTEST-20261219-2111 unregistered so C76 cannot scope-check, pointer /unit/beats/0 unjustified for added arrows+vignette/wash objective, type step3 hq-note path contradicts target_files .files/submit.md (A-1575); register scope + justify/fix pointer before claim'
+  side: ravi
+  pass2_by_fallback: true
 held_since: ''
 history:
 - 2026-12-20T03:14:47+00:00 PLANNED->PENDING minted

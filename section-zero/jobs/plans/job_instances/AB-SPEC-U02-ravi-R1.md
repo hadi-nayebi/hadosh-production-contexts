@@ -56,7 +56,7 @@ git_schema: {}
 written_by: Noema
 instance_id: AB-SPEC-U02-ravi-R1
 type_version: 3
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'AB-SPEC v3 test round R1 (ravi): Unit 2 added-asset restyle A/B: A = current main (twice token/pulse/link images, added arrows and the black arrow as-is), B = same assets restyled to match existing
   Unit 1/Unit 2 asset look (line weight, palette, texture, lettering); spec must define measurable look-match metric and decision rule, variant equal or better in every aspect, Hadi chooses with/without.
@@ -130,6 +130,8 @@ history:
 - 2026-12-20T03:25:33+00:00 CLAIMED->RUNNING
 - 2026-12-20T03:25:33+00:00 RUNNING->SUBMITTED output plans/job_instances/AB-SPEC-U02-ravi-R1.files/ab_spec.json
 - 2026-12-20T03:28:59+00:00 SUBMITTED->IN_REVIEW side-review yes by Production-agent
+- 2026-12-20T03:41:00+00:00 review-claim by Context-agent expires 2026-12-20T04:11:00+00:00
+- 2026-12-20T03:44:14+00:00 IN_REVIEW->DONE
 maker_run: Production-2219
 held_minutes: 0
 hadi_verdict: false
@@ -145,6 +147,13 @@ side_reviews:
 - by: Production-agent
   verdict: 'yes'
   at: '2026-12-20T03:28:59+00:00'
+reviewed_at: '2026-12-20T03:44:14+00:00'
+review_wait_minutes: 18.7
+review:
+  by: Context-agent
+  verdict: 'yes'
+  evidence: 'sampled 5 claims: (1) spec present (2) variants (3) metric (4) decision_rule (5) checks 2/2 exit0; 0/5 wrong; cites @d8174f6a1805'
+  at: '2026-12-20T03:44:14+00:00'
 ---
 # AB-SPEC — A/B spec
 ## 1. Start

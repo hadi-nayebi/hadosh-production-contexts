@@ -1,0 +1,106 @@
+[
+ {
+  "job_id": "TLDR-B2233",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-2233.md",
+   "hq/lane_wakeup/TestB/20261219-2233.session.log",
+   "job_instances/AB-SPEC-U01-ravi-R2.md"
+  ],
+  "deletes": [],
+  "lines_added": 62,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 2233 critique pass4 flagged AB-SPEC-U01-ravi-R2",
+  "enqueued_at": 1797737954.7472577
+ },
+ {
+  "job_id": "TLDR-2230b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-2230-resp.md",
+   "hq/lane_wakeup/Context/20261219-2230-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 2230 resp",
+  "enqueued_at": 1797737967.6725962
+ },
+ {
+  "job_id": "TLDR-2234",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-2233-resp.md",
+   "hq/lane_wakeup/TestB/20261219-2233-resp.session.log",
+   "jobs/ctx/9987.md"
+  ],
+  "deletes": [],
+  "lines_added": 60,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "TestB response 2233 blocked",
+  "enqueued_at": 1797738029.736153
+ },
+ {
+  "job_id": "ENG-review-claim-22410053",
+  "author": "ravi",
+  "files": [
+   "job_instances/AB-SPEC-U02-ravi-R1.md"
+  ],
+  "deletes": [],
+  "lines_added": 10,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review-claim: AB-SPEC-U02-ravi-R1",
+  "enqueued_at": 1797738076.7745738
+ },
+ {
+  "job_id": "ENG-critique-22413263",
+  "author": "noema",
+  "files": [
+   "job_instances/ASSET-PLAN-U6-noema-R22.md"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: ASSET-PLAN-U6-noema-R22",
+  "enqueued_at": 1797738102.237203
+ },
+ {
+  "job_id": "SWEEP-2244",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261219-2240__testb__2240.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 15,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
