@@ -3268,12 +3268,234 @@
     ],
     "layers": [
      {
-      "layer": "b079.1-thirteen",
-      "why": "P1 thirteen held, burst grows on every 1.15"
+      "layer": "b079.1-bg",
+      "role": "background",
+      "src": "u07w6-bg-b076-080",
+      "time": [
+       0,
+       4.355
+      ],
+      "why": "panel void RGB(12,15,18), reused U7 void plate"
      },
      {
-      "layer": "b079.1-burst",
-      "why": "P2 170 concept arrows + man/king/music named, direction 3.59"
+      "layer": "b079.1-burst-k1",
+      "role": "element",
+      "src": "u08-b0791-burst-k1",
+      "time": [
+       1.15,
+       4.355
+      ],
+      "why": "P2 lib-concept-burst n170 grows from origin on \"every\" 1.15 (scale from centre + fade), dolly to P2 pose"
+     },
+     {
+      "layer": "b079.1-burst-k2",
+      "role": "element",
+      "src": "u08-b0791-burst-k2",
+      "time": [
+       2.5,
+       4.355
+      ],
+      "why": "P2 burst held at end pose after \"direction\" 3.59"
+     },
+     {
+      "layer": "b079.1-thirteen-k0",
+      "role": "element",
+      "src": "u08-b0791-thirteen-k0",
+      "time": [
+       0,
+       2.5
+      ],
+      "why": "P1 thirteen held (U7 handover), crossfades as burst grows"
+     },
+     {
+      "layer": "b079.1-thirteen-k1",
+      "role": "element",
+      "src": "u08-b0791-thirteen-k1",
+      "time": [
+       1.15,
+       4.355
+      ],
+      "why": "thirteen among burst, P2"
+     },
+     {
+      "layer": "b079.1-thirteen-k2",
+      "role": "element",
+      "src": "u08-b0791-thirteen-k2",
+      "time": [
+       2.5,
+       4.355
+      ],
+      "why": "thirteen P2 end pose"
+     },
+     {
+      "layer": "b079.1-origin-k0",
+      "role": "element",
+      "src": "u08-b0791-origin-k0",
+      "time": [
+       0,
+       2.5
+      ],
+      "why": "lib-origin+halo P1"
+     },
+     {
+      "layer": "b079.1-origin-k1",
+      "role": "element",
+      "src": "u08-b0791-origin-k1",
+      "time": [
+       1.15,
+       4.355
+      ],
+      "why": "lib-origin+halo P2"
+     },
+     {
+      "layer": "b079.1-origin-k2",
+      "role": "element",
+      "src": "u08-b0791-origin-k2",
+      "time": [
+       2.5,
+       4.355
+      ],
+      "why": "lib-origin+halo end"
+     },
+     {
+      "layer": "b079.1-tag-size",
+      "role": "element",
+      "src": "u08-b079-tag-size",
+      "time": [
+       0,
+       4.355
+      ],
+      "why": "lib-tag-card \"size\" pinned to lib-thirteen tip, re-projected per keyframe (2D card, image kind)"
+     },
+     {
+      "layer": "b079.1-tag-stone",
+      "role": "element",
+      "src": "u08-b079-tag-stone",
+      "time": [
+       0,
+       4.355
+      ],
+      "why": "lib-tag-card \"stone\" pinned to lib-thirteen tip, re-projected per keyframe (2D card, image kind)"
+     },
+     {
+      "layer": "b079.1-tag-speed",
+      "role": "element",
+      "src": "u08-b079-tag-speed",
+      "time": [
+       0,
+       4.355
+      ],
+      "why": "lib-tag-card \"speed\" pinned to lib-thirteen tip, re-projected per keyframe (2D card, image kind)"
+     },
+     {
+      "layer": "b079.1-tag-sport",
+      "role": "element",
+      "src": "u08-b079-tag-sport",
+      "time": [
+       0,
+       4.355
+      ],
+      "why": "lib-tag-card \"sport\" pinned to lib-thirteen tip, re-projected per keyframe (2D card, image kind)"
+     },
+     {
+      "layer": "b079.1-tag-age",
+      "role": "element",
+      "src": "u08-b079-tag-age",
+      "time": [
+       0,
+       4.355
+      ],
+      "why": "lib-tag-card \"age\" pinned to lib-thirteen tip, re-projected per keyframe (2D card, image kind)"
+     },
+     {
+      "layer": "b079.1-tag-wood",
+      "role": "element",
+      "src": "u08-b079-tag-wood",
+      "time": [
+       0,
+       4.355
+      ],
+      "why": "lib-tag-card \"wood\" pinned to lib-thirteen tip, re-projected per keyframe (2D card, image kind)"
+     },
+     {
+      "layer": "b079.1-tag-transport",
+      "role": "element",
+      "src": "u08-b079-tag-transport",
+      "time": [
+       0,
+       4.355
+      ],
+      "why": "lib-tag-card \"transport\" pinned to lib-thirteen tip, re-projected per keyframe (2D card, image kind)"
+     },
+     {
+      "layer": "b079.1-tag-patrol",
+      "role": "element",
+      "src": "u08-b079-tag-patrol",
+      "time": [
+       0,
+       4.355
+      ],
+      "why": "lib-tag-card \"patrol\" pinned to lib-thirteen tip, re-projected per keyframe (2D card, image kind)"
+     },
+     {
+      "layer": "b079.1-tag-brick",
+      "role": "element",
+      "src": "u08-b079-tag-brick",
+      "time": [
+       0,
+       4.355
+      ],
+      "why": "lib-tag-card \"brick\" pinned to lib-thirteen tip, re-projected per keyframe (2D card, image kind)"
+     },
+     {
+      "layer": "b079.1-tag-house",
+      "role": "element",
+      "src": "u08-b079-tag-house",
+      "time": [
+       0,
+       4.355
+      ],
+      "why": "lib-tag-card \"house\" pinned to lib-thirteen tip, re-projected per keyframe (2D card, image kind)"
+     },
+     {
+      "layer": "b079.1-tag-boats",
+      "role": "element",
+      "src": "u08-b079-tag-boats",
+      "time": [
+       0,
+       4.355
+      ],
+      "why": "lib-tag-card \"boats\" pinned to lib-thirteen tip, re-projected per keyframe (2D card, image kind)"
+     },
+     {
+      "layer": "b079.1-tag-man",
+      "role": "element",
+      "src": "u08-b079-tag-man",
+      "time": [
+       1.9,
+       4.355
+      ],
+      "why": "lib-tag-card \"man\" named a moment in burst (P2), fades in 1.90 out 3.95-4.40"
+     },
+     {
+      "layer": "b079.1-tag-king",
+      "role": "element",
+      "src": "u08-b079-tag-king",
+      "time": [
+       1.9,
+       4.355
+      ],
+      "why": "lib-tag-card \"king\" named a moment in burst (P2), fades in 1.90 out 3.95-4.40"
+     },
+     {
+      "layer": "b079.1-tag-music",
+      "role": "element",
+      "src": "u08-b079-tag-music",
+      "time": [
+       1.9,
+       4.355
+      ],
+      "why": "lib-tag-card \"music\" named a moment in burst (P2), fades in 1.90 out 3.95-4.40"
      }
     ]
    },
@@ -4668,12 +4890,244 @@
     ],
     "layers": [
      {
-      "layer": "b079.2-ball",
-      "why": "P3 burst densifies 170->430, names drop, tips trace ball (ball 1.90)"
+      "layer": "b079.2-bg",
+      "role": "background",
+      "src": "u07w6-bg-b076-080",
+      "time": [
+       0,
+       5.055
+      ],
+      "why": "panel void RGB(12,15,18), reused U7 void plate"
      },
      {
-      "layer": "b079.2-hypersphere",
-      "why": "P4 burst 720 + shell of tips brightens (hypersphere 4.54)"
+      "layer": "b079.2-burst-k0",
+      "role": "element",
+      "src": "u08-b0792-burst-k0",
+      "time": [
+       0,
+       1.9
+      ],
+      "why": "entry burst n170 = B079.1 end, densifies on \"Together\" 0.25"
+     },
+     {
+      "layer": "b079.2-burst-k1",
+      "role": "element",
+      "src": "u08-b0792-burst-k1",
+      "time": [
+       0.25,
+       4.54
+      ],
+      "why": "P3 burst n430 tips trace a ball on \"ball\" 1.90"
+     },
+     {
+      "layer": "b079.2-burst-k2",
+      "role": "element",
+      "src": "u08-b0792-burst-k2",
+      "time": [
+       2.86,
+       5.055
+      ],
+      "why": "P4 burst n720 denser from \"not\" 2.86, whole ball in frame"
+     },
+     {
+      "layer": "b079.2-shell-k2",
+      "role": "element",
+      "src": "u08-b0792-shell-k2",
+      "time": [
+       4.05,
+       5.055
+      ],
+      "why": "P4 shell of tips brightens on \"hypersphere\" 4.54 (lib-sphere-dots)"
+     },
+     {
+      "layer": "b079.2-thirteen-k0",
+      "role": "element",
+      "src": "u08-b0792-thirteen-k0",
+      "time": [
+       0,
+       1.9
+      ],
+      "why": "thirteen entry"
+     },
+     {
+      "layer": "b079.2-thirteen-k1",
+      "role": "element",
+      "src": "u08-b0792-thirteen-k1",
+      "time": [
+       0.25,
+       4.54
+      ],
+      "why": "thirteen k0.9 among ball P3"
+     },
+     {
+      "layer": "b079.2-thirteen-k2",
+      "role": "element",
+      "src": "u08-b0792-thirteen-k2",
+      "time": [
+       2.86,
+       5.055
+      ],
+      "why": "thirteen k0.8 P4"
+     },
+     {
+      "layer": "b079.2-origin-k0",
+      "role": "element",
+      "src": "u08-b0792-origin-k0",
+      "time": [
+       0,
+       1.9
+      ],
+      "why": "lib-origin+halo entry"
+     },
+     {
+      "layer": "b079.2-origin-k1",
+      "role": "element",
+      "src": "u08-b0792-origin-k1",
+      "time": [
+       0.25,
+       4.54
+      ],
+      "why": "lib-origin+halo P3"
+     },
+     {
+      "layer": "b079.2-origin-k2",
+      "role": "element",
+      "src": "u08-b0792-origin-k2",
+      "time": [
+       2.86,
+       5.055
+      ],
+      "why": "lib-origin+halo P4"
+     },
+     {
+      "layer": "b079.2-note-same",
+      "role": "element",
+      "src": "u08-b0792-note-same-length",
+      "time": [
+       2.0,
+       3.9
+      ],
+      "why": "P3 note card: every arrow the same length"
+     },
+     {
+      "layer": "b079.2-note-shell",
+      "role": "element",
+      "src": "u08-b0792-note-shell-tips",
+      "time": [
+       4.3,
+       5.055
+      ],
+      "why": "P4 note card: the shell of tips: a hypersphere"
+     },
+     {
+      "layer": "b079.2-tag-size",
+      "role": "element",
+      "src": "u08-b079-tag-size",
+      "time": [
+       0,
+       2.1
+      ],
+      "why": "lib-tag-card \"size\" pinned to lib-thirteen tip, re-projected per keyframe (2D card, image kind)"
+     },
+     {
+      "layer": "b079.2-tag-stone",
+      "role": "element",
+      "src": "u08-b079-tag-stone",
+      "time": [
+       0,
+       2.1
+      ],
+      "why": "lib-tag-card \"stone\" pinned to lib-thirteen tip, re-projected per keyframe (2D card, image kind)"
+     },
+     {
+      "layer": "b079.2-tag-speed",
+      "role": "element",
+      "src": "u08-b079-tag-speed",
+      "time": [
+       0,
+       2.1
+      ],
+      "why": "lib-tag-card \"speed\" pinned to lib-thirteen tip, re-projected per keyframe (2D card, image kind)"
+     },
+     {
+      "layer": "b079.2-tag-sport",
+      "role": "element",
+      "src": "u08-b079-tag-sport",
+      "time": [
+       0,
+       2.1
+      ],
+      "why": "lib-tag-card \"sport\" pinned to lib-thirteen tip, re-projected per keyframe (2D card, image kind)"
+     },
+     {
+      "layer": "b079.2-tag-age",
+      "role": "element",
+      "src": "u08-b079-tag-age",
+      "time": [
+       0,
+       2.1
+      ],
+      "why": "lib-tag-card \"age\" pinned to lib-thirteen tip, re-projected per keyframe (2D card, image kind)"
+     },
+     {
+      "layer": "b079.2-tag-wood",
+      "role": "element",
+      "src": "u08-b079-tag-wood",
+      "time": [
+       0,
+       2.1
+      ],
+      "why": "lib-tag-card \"wood\" pinned to lib-thirteen tip, re-projected per keyframe (2D card, image kind)"
+     },
+     {
+      "layer": "b079.2-tag-transport",
+      "role": "element",
+      "src": "u08-b079-tag-transport",
+      "time": [
+       0,
+       2.1
+      ],
+      "why": "lib-tag-card \"transport\" pinned to lib-thirteen tip, re-projected per keyframe (2D card, image kind)"
+     },
+     {
+      "layer": "b079.2-tag-patrol",
+      "role": "element",
+      "src": "u08-b079-tag-patrol",
+      "time": [
+       0,
+       2.1
+      ],
+      "why": "lib-tag-card \"patrol\" pinned to lib-thirteen tip, re-projected per keyframe (2D card, image kind)"
+     },
+     {
+      "layer": "b079.2-tag-brick",
+      "role": "element",
+      "src": "u08-b079-tag-brick",
+      "time": [
+       0,
+       2.1
+      ],
+      "why": "lib-tag-card \"brick\" pinned to lib-thirteen tip, re-projected per keyframe (2D card, image kind)"
+     },
+     {
+      "layer": "b079.2-tag-house",
+      "role": "element",
+      "src": "u08-b079-tag-house",
+      "time": [
+       0,
+       2.1
+      ],
+      "why": "lib-tag-card \"house\" pinned to lib-thirteen tip, re-projected per keyframe (2D card, image kind)"
+     },
+     {
+      "layer": "b079.2-tag-boats",
+      "role": "element",
+      "src": "u08-b079-tag-boats",
+      "time": [
+       0,
+       2.1
+      ],
+      "why": "lib-tag-card \"boats\" pinned to lib-thirteen tip, re-projected per keyframe (2D card, image kind)"
      }
     ]
    },
@@ -4741,13 +5195,13 @@
        0,
        11.4
       ],
-      "why": "P5 burst ball (720 concept arrows + thirteen): entry centred = B079.2 end state, trucks left on \"Remember\"->\"number?\" 2.80 opening right space; trucks back + shafts fade to shell by \"twelve\" 10.78 (P6)",
+      "why": "P5 burst ball (720 concept arrows + thirteen): entry geometry-matched to B079.2 end (ball cx640 w449; asset cx275.5 w460 -> x356 scale0.976, seam fix 2026-12-20), trucks left on \"Remember\"->\"number?\" 2.80 opening right space; trucks back + shafts fade to shell by \"twelve\" 10.78 (P6)",
       "src": "unit-08-ravi-v38.pdf P5-P8 (pages 5-6); U8 shared scene library sha a6e42874 + U8 camera path sha a57c35b3 (your_files/section-zero-pdfs-ravi/unit-08/build)",
       "tracks": {
        "x": [
         [
          0,
-         340
+         356
         ],
         [
          2.8,
@@ -4768,7 +5222,7 @@
        "scale": [
         [
          0,
-         0.92
+         0.976
         ],
         [
          2.8,
@@ -4817,13 +5271,13 @@
        0,
        3.2
       ],
-      "why": "seam: bright shell of tips B079.2 ends on (P4 hypersphere), trucks left with burst and fades as P5 settles [fix1: centre/radius matched to burst so no offset copy]",
+      "why": "seam: bright shell of tips B079.2 ends on (P4 hypersphere), opening geometry-matched to B079.2 shell-k2 end (cx639 cy359.5 w453; asset cx605.5 cy358 w448 -> x35 y1.5 scale1.011, seam fix 2026-12-20), trucks left with burst and fades as P5 settles",
       "src": "unit-08-ravi-v38.pdf P5-P8 (pages 5-6); U8 shared scene library sha a6e42874 + U8 camera path sha a57c35b3 (your_files/section-zero-pdfs-ravi/unit-08/build)",
       "tracks": {
        "x": [
         [
          0,
-         40
+         35
         ],
         [
          2.8,
@@ -4834,7 +5288,7 @@
        "scale": [
         [
          0,
-         0.94
+         1.011
         ],
         [
          2.8,
@@ -4851,6 +5305,17 @@
          1.2,
          1,
          "hold"
+        ],
+        [
+         2.8,
+         0,
+         "smooth"
+        ]
+       ],
+       "y": [
+        [
+         0,
+         1.5
         ],
         [
          2.8,
@@ -5394,7 +5859,138 @@
       }
      }
     ],
-    "layers": []
+    "layers": [
+     {
+      "layer": "b079.3-bg",
+      "role": "background",
+      "src": "u07w6-bg-b076-080",
+      "time": [
+       0,
+       16.803
+      ],
+      "why": "panel void RGB(12,15,18), reused U7 void plate (same as B079 bg)"
+     },
+     {
+      "layer": "b079.3-burst",
+      "role": "element",
+      "src": "u08-b0793-burst-p5",
+      "time": [
+       0,
+       11.4
+      ],
+      "why": "P5 burst ball (720 concept arrows + thirteen): entry geometry-matched to B079.2 end (ball cx640 w449; asset cx275.5 w460 -> x356 scale0.976, seam fix 2026-12-20"
+     },
+     {
+      "layer": "b079.3-shell-entry",
+      "role": "element",
+      "src": "u08-b0793-shell-entry",
+      "time": [
+       0,
+       3.2
+      ],
+      "why": "seam: bright shell of tips B079.2 ends on (P4 hypersphere), opening geometry-matched to B079.2 shell-k2 end (cx639 cy359.5 w453; asset cx605.5 cy358 w448 -> x35"
+     },
+     {
+      "layer": "b079.3-note-shell",
+      "role": "element",
+      "src": "u08-note-shell-tips",
+      "time": [
+       0,
+       1.6
+      ],
+      "why": "seam: B079.2 P4 note card held, fades out under \"Remember\""
+     },
+     {
+      "layer": "b079.3-photo",
+      "role": "element",
+      "src": "u08-unit2-photo",
+      "time": [
+       2.2,
+       5.4
+      ],
+      "why": "P5 approved Unit 2 photograph (canoe at 2) fades in right on \"number?\" 2.80; drifts out right on \"Language\" 3.94 (P6) [fix2: x track is absolute box x; photo no"
+     },
+     {
+      "layer": "b079.3-shell-p6",
+      "role": "element",
+      "src": "u08-b0793-shell-p6",
+      "time": [
+       8.5,
+       14.2
+      ],
+      "why": "P6 shell of cone heads at half brightness; dolly-in scale to \"twelve\" 10.78; crossfades to sparser P7 shell on \"Each\" 12.45"
+     },
+     {
+      "layer": "b079.3-axes-star",
+      "role": "element",
+      "src": "u08-b0793-axes-star-p6",
+      "time": [
+       8.5,
+       12.6
+      ],
+      "why": "P6 many thin grey axes from centre (about twelve thousand dimensions), lit by \"twelve\" 10.78, fade on \"Each\" 12.45"
+     },
+     {
+      "layer": "b079.3-triad-p6",
+      "role": "element",
+      "src": "u08-b0793-triad-p6",
+      "time": [
+       8.5,
+       12.6
+      ],
+      "why": "P6 three lit axes rose/mint/pale-blue inside the shell (lib-axis-triad global)"
+     },
+     {
+      "layer": "b079.3-shell-p7",
+      "role": "element",
+      "src": "u08-b0793-shell-p7",
+      "time": [
+       12.45,
+       16.803
+      ],
+      "why": "P7 sparser shell surrounds the squared axes; camera squares up (scale) to \"direction\" 13.81; yields to P8 shell at end"
+     },
+     {
+      "layer": "b079.3-triad-p7",
+      "role": "element",
+      "src": "u08-b0793-triad-p7",
+      "time": [
+       12.45,
+       16.803
+      ],
+      "why": "P7 two lit axes at right angle + third foreshortened (lib-axis-triad corner), axes fade under end of \"perpendicular\" (P8)"
+     },
+     {
+      "layer": "b079.3-corner",
+      "role": "element",
+      "src": "u08-b0793-corner-p7",
+      "time": [
+       14.5,
+       16.803
+      ],
+      "why": "P7 cream right-angle corner mark, full on \"perpendicular\" 16.24 [fix1: legs seated on the two lit axes at origin (640,360); scale track = triad-p7]"
+     },
+     {
+      "layer": "b079.3-shell-p8",
+      "role": "element",
+      "src": "u08-b0793-shell-p8",
+      "time": [
+       16.65,
+       16.803
+      ],
+      "why": "P8 transit: axes gone, only dense shell of glowing cone heads; dolly-out begins, hands to B079.4 lead"
+     },
+     {
+      "layer": "b079.3-note-tips",
+      "role": "element",
+      "src": "u08-note-tips-remain",
+      "time": [
+       15.0,
+       16.803
+      ],
+      "why": "P8 note card at rim: only the tips remain (lib-tag-card style)"
+     }
+    ]
    },
    "skeleton": {
     "job": "TX-U08-LOCK",
@@ -5954,19 +6550,4166 @@
     "narration": "Seeing inside takes a new way of looking, and we'll build it later. For now, let's stay on the surface."
    },
    "visual": {
+    "src": "your_files/section-zero-pdfs-ravi/unit-08/unit-08-ravi-v38.pdf P12/P13 (pages 8-9) + locked line \"Seeing inside takes a new way of looking, and we'll build it later. For now, let's stay on the surface.\"",
     "layers": [
      {
-      "layer": "skel-cap-b079.6",
-      "why": "skeleton caption card on black (placeholder); locked Unit 8 concept-sphere beat, picture is a later LAYER job (TX-U08-LOCK row 11021)"
+      "layer": "b079.6-bg",
+      "role": "bg",
+      "src": "assets/unit-07/b066-071-void.png",
+      "time": [
+       0,
+       6.329
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f000",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f000.png",
+      "time": [
+       0.0,
+       0.0417
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f001",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f001.png",
+      "time": [
+       0.0417,
+       0.0833
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f002",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f002.png",
+      "time": [
+       0.0833,
+       0.125
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f003",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f003.png",
+      "time": [
+       0.125,
+       0.1667
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f004",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f004.png",
+      "time": [
+       0.1667,
+       0.2083
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f005",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f005.png",
+      "time": [
+       0.2083,
+       0.25
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f006",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f006.png",
+      "time": [
+       0.25,
+       0.2917
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f007",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f007.png",
+      "time": [
+       0.2917,
+       0.3333
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f008",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f008.png",
+      "time": [
+       0.3333,
+       0.375
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f009",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f009.png",
+      "time": [
+       0.375,
+       0.4167
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f010",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f010.png",
+      "time": [
+       0.4167,
+       0.4583
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f011",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f011.png",
+      "time": [
+       0.4583,
+       0.5
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f012",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f012.png",
+      "time": [
+       0.5,
+       0.5417
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f013",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f013.png",
+      "time": [
+       0.5417,
+       0.5833
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f014",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f014.png",
+      "time": [
+       0.5833,
+       0.625
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f015",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f015.png",
+      "time": [
+       0.625,
+       0.6667
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f016",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f016.png",
+      "time": [
+       0.6667,
+       0.7083
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f017",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f017.png",
+      "time": [
+       0.7083,
+       0.75
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f018",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f018.png",
+      "time": [
+       0.75,
+       0.7917
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f019",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f019.png",
+      "time": [
+       0.7917,
+       0.8333
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f020",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f020.png",
+      "time": [
+       0.8333,
+       0.875
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f021",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f021.png",
+      "time": [
+       0.875,
+       0.9167
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f022",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f022.png",
+      "time": [
+       0.9167,
+       0.9583
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f023",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f023.png",
+      "time": [
+       0.9583,
+       1.0
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f024",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f024.png",
+      "time": [
+       1.0,
+       1.0417
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f025",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f025.png",
+      "time": [
+       1.0417,
+       1.0833
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f026",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f026.png",
+      "time": [
+       1.0833,
+       1.125
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f027",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f027.png",
+      "time": [
+       1.125,
+       1.1667
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f028",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f028.png",
+      "time": [
+       1.1667,
+       1.2083
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f029",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f029.png",
+      "time": [
+       1.2083,
+       1.25
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f030",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f030.png",
+      "time": [
+       1.25,
+       1.2917
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f031",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f031.png",
+      "time": [
+       1.2917,
+       1.3333
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f032",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f032.png",
+      "time": [
+       1.3333,
+       1.375
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f033",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f033.png",
+      "time": [
+       1.375,
+       1.4167
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f034",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f034.png",
+      "time": [
+       1.4167,
+       1.4583
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f035",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f035.png",
+      "time": [
+       1.4583,
+       1.5
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f036",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f036.png",
+      "time": [
+       1.5,
+       1.5417
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f037",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f037.png",
+      "time": [
+       1.5417,
+       1.5833
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f038",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f038.png",
+      "time": [
+       1.5833,
+       1.625
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f039",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f039.png",
+      "time": [
+       1.625,
+       1.6667
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f040",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f040.png",
+      "time": [
+       1.6667,
+       1.7083
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f041",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f041.png",
+      "time": [
+       1.7083,
+       1.75
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f042",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f042.png",
+      "time": [
+       1.75,
+       1.7917
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f043",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f043.png",
+      "time": [
+       1.7917,
+       1.8333
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f044",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f044.png",
+      "time": [
+       1.8333,
+       1.875
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f045",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f045.png",
+      "time": [
+       1.875,
+       1.9167
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f046",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f046.png",
+      "time": [
+       1.9167,
+       1.9583
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f047",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f047.png",
+      "time": [
+       1.9583,
+       2.0
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f048",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f048.png",
+      "time": [
+       2.0,
+       2.0417
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f049",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f049.png",
+      "time": [
+       2.0417,
+       2.0833
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f050",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f050.png",
+      "time": [
+       2.0833,
+       2.125
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f051",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f051.png",
+      "time": [
+       2.125,
+       2.1667
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f052",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f052.png",
+      "time": [
+       2.1667,
+       2.2083
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f053",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f053.png",
+      "time": [
+       2.2083,
+       2.25
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f054",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f054.png",
+      "time": [
+       2.25,
+       2.2917
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f055",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f055.png",
+      "time": [
+       2.2917,
+       2.3333
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f056",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f056.png",
+      "time": [
+       2.3333,
+       2.375
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f057",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f057.png",
+      "time": [
+       2.375,
+       2.4167
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f058",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f058.png",
+      "time": [
+       2.4167,
+       2.4583
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f059",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f059.png",
+      "time": [
+       2.4583,
+       2.5
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f060",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f060.png",
+      "time": [
+       2.5,
+       2.5417
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f061",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f061.png",
+      "time": [
+       2.5417,
+       2.5833
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f062",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f062.png",
+      "time": [
+       2.5833,
+       2.625
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f063",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f063.png",
+      "time": [
+       2.625,
+       2.6667
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f064",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f064.png",
+      "time": [
+       2.6667,
+       2.7083
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f065",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f065.png",
+      "time": [
+       2.7083,
+       2.75
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f066",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f066.png",
+      "time": [
+       2.75,
+       2.7917
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f067",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f067.png",
+      "time": [
+       2.7917,
+       2.8333
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f068",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f068.png",
+      "time": [
+       2.8333,
+       2.875
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f069",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f069.png",
+      "time": [
+       2.875,
+       2.9167
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f070",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f070.png",
+      "time": [
+       2.9167,
+       2.9583
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f071",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f071.png",
+      "time": [
+       2.9583,
+       3.0
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f072",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f072.png",
+      "time": [
+       3.0,
+       3.0417
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f073",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f073.png",
+      "time": [
+       3.0417,
+       3.0833
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f074",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f074.png",
+      "time": [
+       3.0833,
+       3.125
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f075",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f075.png",
+      "time": [
+       3.125,
+       3.1667
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f076",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f076.png",
+      "time": [
+       3.1667,
+       3.2083
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f077",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f077.png",
+      "time": [
+       3.2083,
+       3.25
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f078",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f078.png",
+      "time": [
+       3.25,
+       3.2917
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f079",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f079.png",
+      "time": [
+       3.2917,
+       3.3333
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f080",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f080.png",
+      "time": [
+       3.3333,
+       3.375
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f081",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f081.png",
+      "time": [
+       3.375,
+       3.4167
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f082",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f082.png",
+      "time": [
+       3.4167,
+       3.4583
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f083",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f083.png",
+      "time": [
+       3.4583,
+       3.5
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f084",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f084.png",
+      "time": [
+       3.5,
+       3.5417
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f085",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f085.png",
+      "time": [
+       3.5417,
+       3.5833
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f086",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f086.png",
+      "time": [
+       3.5833,
+       3.625
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f087",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f087.png",
+      "time": [
+       3.625,
+       3.6667
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f088",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f088.png",
+      "time": [
+       3.6667,
+       3.7083
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f089",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f089.png",
+      "time": [
+       3.7083,
+       3.75
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f090",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f090.png",
+      "time": [
+       3.75,
+       3.7917
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f091",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f091.png",
+      "time": [
+       3.7917,
+       3.8333
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f092",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f092.png",
+      "time": [
+       3.8333,
+       3.875
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f093",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f093.png",
+      "time": [
+       3.875,
+       3.9167
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f094",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f094.png",
+      "time": [
+       3.9167,
+       3.9583
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f095",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f095.png",
+      "time": [
+       3.9583,
+       4.0
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f096",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f096.png",
+      "time": [
+       4.0,
+       4.0417
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f097",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f097.png",
+      "time": [
+       4.0417,
+       4.0833
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f098",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f098.png",
+      "time": [
+       4.0833,
+       4.125
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f099",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f099.png",
+      "time": [
+       4.125,
+       4.1667
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f100",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f100.png",
+      "time": [
+       4.1667,
+       4.2083
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f101",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f101.png",
+      "time": [
+       4.2083,
+       4.25
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f102",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f102.png",
+      "time": [
+       4.25,
+       4.2917
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f103",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f103.png",
+      "time": [
+       4.2917,
+       4.3333
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f104",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f104.png",
+      "time": [
+       4.3333,
+       4.375
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f105",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f105.png",
+      "time": [
+       4.375,
+       4.4167
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f106",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f106.png",
+      "time": [
+       4.4167,
+       4.4583
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f107",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f107.png",
+      "time": [
+       4.4583,
+       4.5
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f108",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f108.png",
+      "time": [
+       4.5,
+       4.5417
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f109",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f109.png",
+      "time": [
+       4.5417,
+       4.5833
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f110",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f110.png",
+      "time": [
+       4.5833,
+       4.625
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f111",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f111.png",
+      "time": [
+       4.625,
+       4.6667
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f112",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f112.png",
+      "time": [
+       4.6667,
+       4.7083
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f113",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f113.png",
+      "time": [
+       4.7083,
+       4.75
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f114",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f114.png",
+      "time": [
+       4.75,
+       4.7917
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f115",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f115.png",
+      "time": [
+       4.7917,
+       4.8333
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f116",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f116.png",
+      "time": [
+       4.8333,
+       4.875
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f117",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f117.png",
+      "time": [
+       4.875,
+       4.9167
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f118",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f118.png",
+      "time": [
+       4.9167,
+       4.9583
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f119",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f119.png",
+      "time": [
+       4.9583,
+       5.0
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f120",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f120.png",
+      "time": [
+       5.0,
+       5.0417
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f121",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f121.png",
+      "time": [
+       5.0417,
+       5.0833
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f122",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f122.png",
+      "time": [
+       5.0833,
+       5.125
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f123",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f123.png",
+      "time": [
+       5.125,
+       5.1667
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f124",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f124.png",
+      "time": [
+       5.1667,
+       5.2083
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f125",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f125.png",
+      "time": [
+       5.2083,
+       5.25
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f126",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f126.png",
+      "time": [
+       5.25,
+       5.2917
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f127",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f127.png",
+      "time": [
+       5.2917,
+       5.3333
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f128",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f128.png",
+      "time": [
+       5.3333,
+       5.375
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f129",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f129.png",
+      "time": [
+       5.375,
+       5.4167
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f130",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f130.png",
+      "time": [
+       5.4167,
+       5.4583
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f131",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f131.png",
+      "time": [
+       5.4583,
+       5.5
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f132",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f132.png",
+      "time": [
+       5.5,
+       5.5417
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f133",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f133.png",
+      "time": [
+       5.5417,
+       5.5833
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f134",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f134.png",
+      "time": [
+       5.5833,
+       5.625
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f135",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f135.png",
+      "time": [
+       5.625,
+       5.6667
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f136",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f136.png",
+      "time": [
+       5.6667,
+       5.7083
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f137",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f137.png",
+      "time": [
+       5.7083,
+       5.75
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f138",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f138.png",
+      "time": [
+       5.75,
+       5.7917
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f139",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f139.png",
+      "time": [
+       5.7917,
+       5.8333
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f140",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f140.png",
+      "time": [
+       5.8333,
+       5.875
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f141",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f141.png",
+      "time": [
+       5.875,
+       5.9167
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f142",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f142.png",
+      "time": [
+       5.9167,
+       5.9583
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f143",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f143.png",
+      "time": [
+       5.9583,
+       6.0
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f144",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f144.png",
+      "time": [
+       6.0,
+       6.0417
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f145",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f145.png",
+      "time": [
+       6.0417,
+       6.0833
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f146",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f146.png",
+      "time": [
+       6.0833,
+       6.125
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f147",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f147.png",
+      "time": [
+       6.125,
+       6.1667
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f148",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f148.png",
+      "time": [
+       6.1667,
+       6.2083
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f149",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f149.png",
+      "time": [
+       6.2083,
+       6.25
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f150",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f150.png",
+      "time": [
+       6.25,
+       6.2917
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
+     },
+     {
+      "layer": "g0796-f151",
+      "role": "cap",
+      "src": "assets/unit-08/b079.6/g0796-f151.png",
+      "time": [
+       6.2917,
+       6.329
+      ],
+      "why": "per-frame sequence node; role/src/time per validator"
      }
-    ]
+    ],
+    "nodes": [
+     {
+      "id": "b079.6-bg",
+      "type": "image",
+      "asset": "u07w6-bg-b076-080",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "time": [
+       0,
+       6.329
+      ],
+      "why": "panel void RGB(12,15,18), reused U7 void plate",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f000",
+      "type": "image",
+      "asset": "u08-g0796-f000",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0.0,
+       0.0417
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f001",
+      "type": "image",
+      "asset": "u08-g0796-f001",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0.0417,
+       0.0833
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f002",
+      "type": "image",
+      "asset": "u08-g0796-f002",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0.0833,
+       0.125
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f003",
+      "type": "image",
+      "asset": "u08-g0796-f003",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0.125,
+       0.1667
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f004",
+      "type": "image",
+      "asset": "u08-g0796-f004",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0.1667,
+       0.2083
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f005",
+      "type": "image",
+      "asset": "u08-g0796-f005",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0.2083,
+       0.25
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f006",
+      "type": "image",
+      "asset": "u08-g0796-f006",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0.25,
+       0.2917
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f007",
+      "type": "image",
+      "asset": "u08-g0796-f007",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0.2917,
+       0.3333
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f008",
+      "type": "image",
+      "asset": "u08-g0796-f008",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0.3333,
+       0.375
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f009",
+      "type": "image",
+      "asset": "u08-g0796-f009",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0.375,
+       0.4167
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f010",
+      "type": "image",
+      "asset": "u08-g0796-f010",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0.4167,
+       0.4583
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f011",
+      "type": "image",
+      "asset": "u08-g0796-f011",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0.4583,
+       0.5
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f012",
+      "type": "image",
+      "asset": "u08-g0796-f012",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0.5,
+       0.5417
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f013",
+      "type": "image",
+      "asset": "u08-g0796-f013",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0.5417,
+       0.5833
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f014",
+      "type": "image",
+      "asset": "u08-g0796-f014",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0.5833,
+       0.625
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f015",
+      "type": "image",
+      "asset": "u08-g0796-f015",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0.625,
+       0.6667
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f016",
+      "type": "image",
+      "asset": "u08-g0796-f016",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0.6667,
+       0.7083
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f017",
+      "type": "image",
+      "asset": "u08-g0796-f017",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0.7083,
+       0.75
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f018",
+      "type": "image",
+      "asset": "u08-g0796-f018",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0.75,
+       0.7917
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f019",
+      "type": "image",
+      "asset": "u08-g0796-f019",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0.7917,
+       0.8333
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f020",
+      "type": "image",
+      "asset": "u08-g0796-f020",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0.8333,
+       0.875
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f021",
+      "type": "image",
+      "asset": "u08-g0796-f021",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0.875,
+       0.9167
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f022",
+      "type": "image",
+      "asset": "u08-g0796-f022",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0.9167,
+       0.9583
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f023",
+      "type": "image",
+      "asset": "u08-g0796-f023",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0.9583,
+       1.0
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f024",
+      "type": "image",
+      "asset": "u08-g0796-f024",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       1.0,
+       1.0417
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f025",
+      "type": "image",
+      "asset": "u08-g0796-f025",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       1.0417,
+       1.0833
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f026",
+      "type": "image",
+      "asset": "u08-g0796-f026",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       1.0833,
+       1.125
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f027",
+      "type": "image",
+      "asset": "u08-g0796-f027",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       1.125,
+       1.1667
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f028",
+      "type": "image",
+      "asset": "u08-g0796-f028",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       1.1667,
+       1.2083
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f029",
+      "type": "image",
+      "asset": "u08-g0796-f029",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       1.2083,
+       1.25
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f030",
+      "type": "image",
+      "asset": "u08-g0796-f030",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       1.25,
+       1.2917
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f031",
+      "type": "image",
+      "asset": "u08-g0796-f031",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       1.2917,
+       1.3333
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f032",
+      "type": "image",
+      "asset": "u08-g0796-f032",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       1.3333,
+       1.375
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f033",
+      "type": "image",
+      "asset": "u08-g0796-f033",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       1.375,
+       1.4167
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f034",
+      "type": "image",
+      "asset": "u08-g0796-f034",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       1.4167,
+       1.4583
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f035",
+      "type": "image",
+      "asset": "u08-g0796-f035",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       1.4583,
+       1.5
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f036",
+      "type": "image",
+      "asset": "u08-g0796-f036",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       1.5,
+       1.5417
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f037",
+      "type": "image",
+      "asset": "u08-g0796-f037",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       1.5417,
+       1.5833
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f038",
+      "type": "image",
+      "asset": "u08-g0796-f038",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       1.5833,
+       1.625
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f039",
+      "type": "image",
+      "asset": "u08-g0796-f039",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       1.625,
+       1.6667
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f040",
+      "type": "image",
+      "asset": "u08-g0796-f040",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       1.6667,
+       1.7083
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f041",
+      "type": "image",
+      "asset": "u08-g0796-f041",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       1.7083,
+       1.75
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f042",
+      "type": "image",
+      "asset": "u08-g0796-f042",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       1.75,
+       1.7917
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f043",
+      "type": "image",
+      "asset": "u08-g0796-f043",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       1.7917,
+       1.8333
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f044",
+      "type": "image",
+      "asset": "u08-g0796-f044",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       1.8333,
+       1.875
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f045",
+      "type": "image",
+      "asset": "u08-g0796-f045",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       1.875,
+       1.9167
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f046",
+      "type": "image",
+      "asset": "u08-g0796-f046",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       1.9167,
+       1.9583
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f047",
+      "type": "image",
+      "asset": "u08-g0796-f047",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       1.9583,
+       2.0
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f048",
+      "type": "image",
+      "asset": "u08-g0796-f048",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       2.0,
+       2.0417
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f049",
+      "type": "image",
+      "asset": "u08-g0796-f049",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       2.0417,
+       2.0833
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f050",
+      "type": "image",
+      "asset": "u08-g0796-f050",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       2.0833,
+       2.125
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f051",
+      "type": "image",
+      "asset": "u08-g0796-f051",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       2.125,
+       2.1667
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f052",
+      "type": "image",
+      "asset": "u08-g0796-f052",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       2.1667,
+       2.2083
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f053",
+      "type": "image",
+      "asset": "u08-g0796-f053",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       2.2083,
+       2.25
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f054",
+      "type": "image",
+      "asset": "u08-g0796-f054",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       2.25,
+       2.2917
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f055",
+      "type": "image",
+      "asset": "u08-g0796-f055",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       2.2917,
+       2.3333
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f056",
+      "type": "image",
+      "asset": "u08-g0796-f056",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       2.3333,
+       2.375
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f057",
+      "type": "image",
+      "asset": "u08-g0796-f057",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       2.375,
+       2.4167
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f058",
+      "type": "image",
+      "asset": "u08-g0796-f058",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       2.4167,
+       2.4583
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f059",
+      "type": "image",
+      "asset": "u08-g0796-f059",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       2.4583,
+       2.5
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f060",
+      "type": "image",
+      "asset": "u08-g0796-f060",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       2.5,
+       2.5417
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f061",
+      "type": "image",
+      "asset": "u08-g0796-f061",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       2.5417,
+       2.5833
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f062",
+      "type": "image",
+      "asset": "u08-g0796-f062",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       2.5833,
+       2.625
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f063",
+      "type": "image",
+      "asset": "u08-g0796-f063",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       2.625,
+       2.6667
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f064",
+      "type": "image",
+      "asset": "u08-g0796-f064",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       2.6667,
+       2.7083
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f065",
+      "type": "image",
+      "asset": "u08-g0796-f065",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       2.7083,
+       2.75
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f066",
+      "type": "image",
+      "asset": "u08-g0796-f066",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       2.75,
+       2.7917
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f067",
+      "type": "image",
+      "asset": "u08-g0796-f067",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       2.7917,
+       2.8333
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f068",
+      "type": "image",
+      "asset": "u08-g0796-f068",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       2.8333,
+       2.875
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f069",
+      "type": "image",
+      "asset": "u08-g0796-f069",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       2.875,
+       2.9167
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f070",
+      "type": "image",
+      "asset": "u08-g0796-f070",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       2.9167,
+       2.9583
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f071",
+      "type": "image",
+      "asset": "u08-g0796-f071",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       2.9583,
+       3.0
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f072",
+      "type": "image",
+      "asset": "u08-g0796-f072",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       3.0,
+       3.0417
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f073",
+      "type": "image",
+      "asset": "u08-g0796-f073",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       3.0417,
+       3.0833
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f074",
+      "type": "image",
+      "asset": "u08-g0796-f074",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       3.0833,
+       3.125
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f075",
+      "type": "image",
+      "asset": "u08-g0796-f075",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       3.125,
+       3.1667
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f076",
+      "type": "image",
+      "asset": "u08-g0796-f076",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       3.1667,
+       3.2083
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f077",
+      "type": "image",
+      "asset": "u08-g0796-f077",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       3.2083,
+       3.25
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f078",
+      "type": "image",
+      "asset": "u08-g0796-f078",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       3.25,
+       3.2917
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f079",
+      "type": "image",
+      "asset": "u08-g0796-f079",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       3.2917,
+       3.3333
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f080",
+      "type": "image",
+      "asset": "u08-g0796-f080",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       3.3333,
+       3.375
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f081",
+      "type": "image",
+      "asset": "u08-g0796-f081",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       3.375,
+       3.4167
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f082",
+      "type": "image",
+      "asset": "u08-g0796-f082",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       3.4167,
+       3.4583
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f083",
+      "type": "image",
+      "asset": "u08-g0796-f083",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       3.4583,
+       3.5
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f084",
+      "type": "image",
+      "asset": "u08-g0796-f084",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       3.5,
+       3.5417
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f085",
+      "type": "image",
+      "asset": "u08-g0796-f085",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       3.5417,
+       3.5833
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f086",
+      "type": "image",
+      "asset": "u08-g0796-f086",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       3.5833,
+       3.625
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f087",
+      "type": "image",
+      "asset": "u08-g0796-f087",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       3.625,
+       3.6667
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f088",
+      "type": "image",
+      "asset": "u08-g0796-f088",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       3.6667,
+       3.7083
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f089",
+      "type": "image",
+      "asset": "u08-g0796-f089",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       3.7083,
+       3.75
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f090",
+      "type": "image",
+      "asset": "u08-g0796-f090",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       3.75,
+       3.7917
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f091",
+      "type": "image",
+      "asset": "u08-g0796-f091",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       3.7917,
+       3.8333
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f092",
+      "type": "image",
+      "asset": "u08-g0796-f092",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       3.8333,
+       3.875
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f093",
+      "type": "image",
+      "asset": "u08-g0796-f093",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       3.875,
+       3.9167
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f094",
+      "type": "image",
+      "asset": "u08-g0796-f094",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       3.9167,
+       3.9583
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f095",
+      "type": "image",
+      "asset": "u08-g0796-f095",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       3.9583,
+       4.0
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f096",
+      "type": "image",
+      "asset": "u08-g0796-f096",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       4.0,
+       4.0417
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f097",
+      "type": "image",
+      "asset": "u08-g0796-f097",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       4.0417,
+       4.0833
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f098",
+      "type": "image",
+      "asset": "u08-g0796-f098",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       4.0833,
+       4.125
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f099",
+      "type": "image",
+      "asset": "u08-g0796-f099",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       4.125,
+       4.1667
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f100",
+      "type": "image",
+      "asset": "u08-g0796-f100",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       4.1667,
+       4.2083
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f101",
+      "type": "image",
+      "asset": "u08-g0796-f101",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       4.2083,
+       4.25
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f102",
+      "type": "image",
+      "asset": "u08-g0796-f102",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       4.25,
+       4.2917
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f103",
+      "type": "image",
+      "asset": "u08-g0796-f103",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       4.2917,
+       4.3333
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f104",
+      "type": "image",
+      "asset": "u08-g0796-f104",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       4.3333,
+       4.375
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f105",
+      "type": "image",
+      "asset": "u08-g0796-f105",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       4.375,
+       4.4167
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f106",
+      "type": "image",
+      "asset": "u08-g0796-f106",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       4.4167,
+       4.4583
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f107",
+      "type": "image",
+      "asset": "u08-g0796-f107",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       4.4583,
+       4.5
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f108",
+      "type": "image",
+      "asset": "u08-g0796-f108",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       4.5,
+       4.5417
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f109",
+      "type": "image",
+      "asset": "u08-g0796-f109",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       4.5417,
+       4.5833
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f110",
+      "type": "image",
+      "asset": "u08-g0796-f110",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       4.5833,
+       4.625
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f111",
+      "type": "image",
+      "asset": "u08-g0796-f111",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       4.625,
+       4.6667
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f112",
+      "type": "image",
+      "asset": "u08-g0796-f112",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       4.6667,
+       4.7083
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f113",
+      "type": "image",
+      "asset": "u08-g0796-f113",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       4.7083,
+       4.75
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f114",
+      "type": "image",
+      "asset": "u08-g0796-f114",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       4.75,
+       4.7917
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f115",
+      "type": "image",
+      "asset": "u08-g0796-f115",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       4.7917,
+       4.8333
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f116",
+      "type": "image",
+      "asset": "u08-g0796-f116",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       4.8333,
+       4.875
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f117",
+      "type": "image",
+      "asset": "u08-g0796-f117",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       4.875,
+       4.9167
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f118",
+      "type": "image",
+      "asset": "u08-g0796-f118",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       4.9167,
+       4.9583
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f119",
+      "type": "image",
+      "asset": "u08-g0796-f119",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       4.9583,
+       5.0
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f120",
+      "type": "image",
+      "asset": "u08-g0796-f120",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       5.0,
+       5.0417
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f121",
+      "type": "image",
+      "asset": "u08-g0796-f121",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       5.0417,
+       5.0833
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f122",
+      "type": "image",
+      "asset": "u08-g0796-f122",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       5.0833,
+       5.125
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f123",
+      "type": "image",
+      "asset": "u08-g0796-f123",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       5.125,
+       5.1667
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f124",
+      "type": "image",
+      "asset": "u08-g0796-f124",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       5.1667,
+       5.2083
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f125",
+      "type": "image",
+      "asset": "u08-g0796-f125",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       5.2083,
+       5.25
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f126",
+      "type": "image",
+      "asset": "u08-g0796-f126",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       5.25,
+       5.2917
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f127",
+      "type": "image",
+      "asset": "u08-g0796-f127",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       5.2917,
+       5.3333
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f128",
+      "type": "image",
+      "asset": "u08-g0796-f128",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       5.3333,
+       5.375
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f129",
+      "type": "image",
+      "asset": "u08-g0796-f129",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       5.375,
+       5.4167
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f130",
+      "type": "image",
+      "asset": "u08-g0796-f130",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       5.4167,
+       5.4583
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f131",
+      "type": "image",
+      "asset": "u08-g0796-f131",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       5.4583,
+       5.5
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f132",
+      "type": "image",
+      "asset": "u08-g0796-f132",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       5.5,
+       5.5417
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f133",
+      "type": "image",
+      "asset": "u08-g0796-f133",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       5.5417,
+       5.5833
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f134",
+      "type": "image",
+      "asset": "u08-g0796-f134",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       5.5833,
+       5.625
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f135",
+      "type": "image",
+      "asset": "u08-g0796-f135",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       5.625,
+       5.6667
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f136",
+      "type": "image",
+      "asset": "u08-g0796-f136",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       5.6667,
+       5.7083
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f137",
+      "type": "image",
+      "asset": "u08-g0796-f137",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       5.7083,
+       5.75
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f138",
+      "type": "image",
+      "asset": "u08-g0796-f138",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       5.75,
+       5.7917
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f139",
+      "type": "image",
+      "asset": "u08-g0796-f139",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       5.7917,
+       5.8333
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f140",
+      "type": "image",
+      "asset": "u08-g0796-f140",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       5.8333,
+       5.875
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f141",
+      "type": "image",
+      "asset": "u08-g0796-f141",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       5.875,
+       5.9167
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f142",
+      "type": "image",
+      "asset": "u08-g0796-f142",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       5.9167,
+       5.9583
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f143",
+      "type": "image",
+      "asset": "u08-g0796-f143",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       5.9583,
+       6.0
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f144",
+      "type": "image",
+      "asset": "u08-g0796-f144",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       6.0,
+       6.0417
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f145",
+      "type": "image",
+      "asset": "u08-g0796-f145",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       6.0417,
+       6.0833
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f146",
+      "type": "image",
+      "asset": "u08-g0796-f146",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       6.0833,
+       6.125
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f147",
+      "type": "image",
+      "asset": "u08-g0796-f147",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       6.125,
+       6.1667
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f148",
+      "type": "image",
+      "asset": "u08-g0796-f148",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       6.1667,
+       6.2083
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f149",
+      "type": "image",
+      "asset": "u08-g0796-f149",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       6.2083,
+       6.25
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f150",
+      "type": "image",
+      "asset": "u08-g0796-f150",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       6.25,
+       6.2917
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     },
+     {
+      "id": "g0796-f151",
+      "type": "image",
+      "asset": "u08-g0796-f151",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       6.2917,
+       6.329
+      ],
+      "why": "per-frame continuous camera (fix round 3: no opacity crossfade between poses)",
+      "src": "unit-08-ravi-v38.pdf P12/P13 (pages 8-9)"
+     }
+    ],
+    "build": {
+     "job": "BEAT-B079.6",
+     "worker": "U8 B079.5+B079.6+B082.4 builder (claim 2026-12-20 03:41 EST)",
+     "source": "unit-08-ravi-v38.pdf sha256 93aba98c63f9a92ae27796b62f6b95bb16a0bf361c990f15c591333e62ffdb68 (Hadi final 100 2026-12-20 03:44)",
+     "panels": [
+      "P12/P13 (pages 8-9)"
+     ],
+     "assets_reused": [
+      "lib-sphere-dots cap (lib-iss-look)"
+     ],
+     "asset_kind": "per-frame continuous camera sequence, layered alpha PNG frames from shared U8 library (raster pure-glow), hard switch 24fps, no pose crossfade",
+     "note": "Independent non-maker review owed, not self-passed. Legacy skel-cap film node deleted; skel-black kept."
+    }
    },
    "skeleton": {
     "job": "TX-U08-LOCK",
     "context": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md",
     "plan_ready": "no",
-    "maturity": "skeleton",
-    "next": "LAYER B079.6 picture"
+    "maturity": "built",
+    "next": "independent non-maker Ravi review (seal in review_queue/BEAT-B079.6.md)"
    },
    "timing": {
     "src": [
@@ -5975,7 +10718,7 @@
     ],
     "dur_s": 6.329458
    },
-   "src": "plans/context/units/unit-06/TRANSCRIPT_LOCKED.md#B079.6",
+   "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md#B079.6",
    "scene_id": "U8-S2"
   },
   {
@@ -10788,13 +15531,13 @@
   },
   "u08-b0794-dots-single": {
    "src": "assets/unit-08/b079.4/dots-single.png",
-   "sha256": "2a1ec986dc48adc2f9879bb75b13f2d559730c250fa6a58d30116f59793d998c",
-   "note": "U8 B079.4 single 2.91 layer FIX: lib-origin+lib-sphere-dots(rad0.05,strength1.15,sparse2) Blender Cycles 10spp alpha 1280x720 from shared library + u08_camera_path anchor; strength lowered from 2.6 so per-arrow palette colours read (FAIL lane-reviews-0522 MAJOR 2)"
+   "sha256": "b97f7fbf79e92d0338f8b547692ebd60b5808785dbb451761b757d3bb9dcfc0f",
+   "note": "U8 B079.4 single 2.91 layer: lib-origin+lib-sphere-dots(rad0.045,strength2.6,sparse2), alpha render 1280x720 raster via layer_route.py (pure-glow, no Blender) from shared library + u08_camera_path anchor; JSON node carries camera/opacity (R-SYSTEM extracted asset, swappable); PNG re-encoded via PIL (Chromium decode fix)"
   },
   "u08-b0794-dots-surface": {
    "src": "assets/unit-08/b079.4/dots-surface.png",
-   "sha256": "43c7b069ddde98d40d284a73ce33999359a9d3c19bdfd8d540792f8f026e7d48",
-   "note": "U8 B079.4 P9 surface 4.66 layer FIX: lib-origin+lib-sphere-dots(rad0.05,strength1.15,sparse2) Blender Cycles 10spp alpha 1280x720; per-arrow colours kept (FAIL MAJOR 2)"
+   "sha256": "88a028f95ea90a2454ee90b9aa4d952a63186ad81b95210229443009f8a3fc64",
+   "note": "U8 B079.4 P9 surface 4.66 layer: lib-origin+lib-sphere-dots(rad0.045,strength2.6,sparse2), alpha render 1280x720 raster via layer_route.py (pure-glow, no Blender) from shared library + u08_camera_path anchor; JSON node carries camera/opacity (R-SYSTEM extracted asset, swappable); PNG re-encoded via PIL (Chromium decode fix)"
   },
   "u08-note-one-point": {
    "src": "assets/unit-08/b079.4/note-one-point.png",
@@ -10971,15 +15714,765 @@
    "sha256": "2496ac528c1554a71fde9781d8dd8943f42c0b27523ecc3cec7038bf0cb6a795",
    "note": "lib-tag-card word card \"music\" (image kind, U7 sans C2), 2D node pinned to projected 3D arrow tip"
   },
-  "u08-b0794-ghost-single": {
-   "src": "assets/unit-08/b079.4/ghost-single.png",
-   "sha256": "3ae58f4b9ed0a40b1d6c77b8cc7afa045aee42dc71e5991150ca800fdd6355e7",
-   "note": "U8 B079.4 P9 ghost shafts single 2.91 layer: arrow factory Blender, 3 faint shafts centre->brightened shell points (lavender/yellow/mint, palette colours of shell pts 1996/2110/116) alpha 1280x720 (FAIL lane-reviews-0522 MAJOR 1)"
+  "u08-g0796-f000": {
+   "src": "assets/unit-08/b079.6/g0796-f000.png",
+   "sha256": "6dfa998d2e916187a0eac62b63c0480541b1649a65aa0f9c4ec3706af3667ef6",
+   "note": "U8 B079.6 per-frame continuous camera frame 0 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
   },
-  "u08-b0794-ghost-surface": {
-   "src": "assets/unit-08/b079.4/ghost-surface.png",
-   "sha256": "590564f6b8cb64ec3a1de8d8fdafaa939d1f92fe597d7d53f8d4332248715011",
-   "note": "U8 B079.4 P9 ghost shafts surface 4.66 layer: arrow factory Blender, 3 faint shafts centre->brightened points, same objects/camera path as ghost-single (FAIL MAJOR 1)"
+  "u08-g0796-f001": {
+   "src": "assets/unit-08/b079.6/g0796-f001.png",
+   "sha256": "4323945c8bff788eaeeafce0391f9eccd10f1792314b7412814090e57848ab13",
+   "note": "U8 B079.6 per-frame continuous camera frame 1 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f002": {
+   "src": "assets/unit-08/b079.6/g0796-f002.png",
+   "sha256": "e7f66834273757000d221516326a724467a4099611dba60eb8cb90b3abcc2ede",
+   "note": "U8 B079.6 per-frame continuous camera frame 2 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f003": {
+   "src": "assets/unit-08/b079.6/g0796-f003.png",
+   "sha256": "4a0c936ed2cdf80575d6e1b3595766e2545661e29882f4454a24461a043bc582",
+   "note": "U8 B079.6 per-frame continuous camera frame 3 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f004": {
+   "src": "assets/unit-08/b079.6/g0796-f004.png",
+   "sha256": "958dc9aab868cc1d779b3ed2ca4758c25c761282bd95580bcdc3ff75052fa8f0",
+   "note": "U8 B079.6 per-frame continuous camera frame 4 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f005": {
+   "src": "assets/unit-08/b079.6/g0796-f005.png",
+   "sha256": "f0b97d58fbb4ecd04ab87e7af39ad25d367cd6e3e2c677f631aaca523a8c3a5c",
+   "note": "U8 B079.6 per-frame continuous camera frame 5 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f006": {
+   "src": "assets/unit-08/b079.6/g0796-f006.png",
+   "sha256": "ae47cea9ffdd1577a441e414c5324de3e31588be9072f5a0cde1ba14bbc2f5da",
+   "note": "U8 B079.6 per-frame continuous camera frame 6 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f007": {
+   "src": "assets/unit-08/b079.6/g0796-f007.png",
+   "sha256": "81215ada22e5c8cdb85123afb1ec00e38972b53b980d9d2f728fb629e641350f",
+   "note": "U8 B079.6 per-frame continuous camera frame 7 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f008": {
+   "src": "assets/unit-08/b079.6/g0796-f008.png",
+   "sha256": "344e649ce0201898157e0a7e38475b21c44500ba10d239c6c8b911a84a7cdfd7",
+   "note": "U8 B079.6 per-frame continuous camera frame 8 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f009": {
+   "src": "assets/unit-08/b079.6/g0796-f009.png",
+   "sha256": "301a694556d3935fb0fc6d30993864cdb07c941ad8fae8a2751e2179a7c5eeb2",
+   "note": "U8 B079.6 per-frame continuous camera frame 9 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f010": {
+   "src": "assets/unit-08/b079.6/g0796-f010.png",
+   "sha256": "e4ae25b0987ce0766b6be2aa2467cefb28300dbabf03cce713df71be8da92d64",
+   "note": "U8 B079.6 per-frame continuous camera frame 10 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f011": {
+   "src": "assets/unit-08/b079.6/g0796-f011.png",
+   "sha256": "e1ea6f0a4c2f9b120ddc92beb677109c319ee840e99e2fdeb5f077e1d596064e",
+   "note": "U8 B079.6 per-frame continuous camera frame 11 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f012": {
+   "src": "assets/unit-08/b079.6/g0796-f012.png",
+   "sha256": "bb5e65eb752e4ea2ee85a1648b69b1fd753e65f21af9859fb31d45abeda22553",
+   "note": "U8 B079.6 per-frame continuous camera frame 12 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f013": {
+   "src": "assets/unit-08/b079.6/g0796-f013.png",
+   "sha256": "9db98a30262e33379e2097578c1826aa44338ceeac1a5db1d35ea44ae392246d",
+   "note": "U8 B079.6 per-frame continuous camera frame 13 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f014": {
+   "src": "assets/unit-08/b079.6/g0796-f014.png",
+   "sha256": "c1de2e718a8a9b7f95807eac4aac95db22b529ca8943e88acd12cb80fbceb1b6",
+   "note": "U8 B079.6 per-frame continuous camera frame 14 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f015": {
+   "src": "assets/unit-08/b079.6/g0796-f015.png",
+   "sha256": "3f5df006bfcbf00fb14ec3dd4dc8ad0f5d6de8a28b00eb638724b78f9eab8ec9",
+   "note": "U8 B079.6 per-frame continuous camera frame 15 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f016": {
+   "src": "assets/unit-08/b079.6/g0796-f016.png",
+   "sha256": "a8a893b5438849c31064eeed5c875e5bfa9fa90441c155e3922f55b295fbefb5",
+   "note": "U8 B079.6 per-frame continuous camera frame 16 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f017": {
+   "src": "assets/unit-08/b079.6/g0796-f017.png",
+   "sha256": "6b284b75c4d961d11b288a208f159c8f65920ae3ed52caa1f0d532f1ee9e9409",
+   "note": "U8 B079.6 per-frame continuous camera frame 17 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f018": {
+   "src": "assets/unit-08/b079.6/g0796-f018.png",
+   "sha256": "87cbb61f165f709c10f339b7a37ef2898d5e7a6c009e29ee77f2ea44eeeeaa8a",
+   "note": "U8 B079.6 per-frame continuous camera frame 18 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f019": {
+   "src": "assets/unit-08/b079.6/g0796-f019.png",
+   "sha256": "e1cbb9d42378f7660ab767dd97bf8ec74522f809c64b5122d0304d0a0cdf961b",
+   "note": "U8 B079.6 per-frame continuous camera frame 19 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f020": {
+   "src": "assets/unit-08/b079.6/g0796-f020.png",
+   "sha256": "f3cdbd5159c6ee88ebc6b2287cbdb856595fceaa4a99e29c630c9bfda2c217c4",
+   "note": "U8 B079.6 per-frame continuous camera frame 20 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f021": {
+   "src": "assets/unit-08/b079.6/g0796-f021.png",
+   "sha256": "3978515e93354e9d9576db3f48d2a00b0c0157e3c14049a94e519a7bb70171d5",
+   "note": "U8 B079.6 per-frame continuous camera frame 21 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f022": {
+   "src": "assets/unit-08/b079.6/g0796-f022.png",
+   "sha256": "d587533c5eef40445a140bd1610f9ecfa191e3688bd9e5634fa04afe597b912f",
+   "note": "U8 B079.6 per-frame continuous camera frame 22 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f023": {
+   "src": "assets/unit-08/b079.6/g0796-f023.png",
+   "sha256": "3678e9ce30f2b82472f1ac42fc936e9b1791d8db5a00da027b7793a8a88ea41f",
+   "note": "U8 B079.6 per-frame continuous camera frame 23 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f024": {
+   "src": "assets/unit-08/b079.6/g0796-f024.png",
+   "sha256": "508568235d494d800de46cccfa03af6002ac8f65294a90ad93be2b0125ef2ba3",
+   "note": "U8 B079.6 per-frame continuous camera frame 24 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f025": {
+   "src": "assets/unit-08/b079.6/g0796-f025.png",
+   "sha256": "91266df4986444e6b9814bedfe8b066ae2a357d744f8e3fa19c519583aeebec1",
+   "note": "U8 B079.6 per-frame continuous camera frame 25 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f026": {
+   "src": "assets/unit-08/b079.6/g0796-f026.png",
+   "sha256": "071e596cb9a72a66491626fb34a0489dc6d5427c550e7794d44bcb5b0144a0ef",
+   "note": "U8 B079.6 per-frame continuous camera frame 26 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f027": {
+   "src": "assets/unit-08/b079.6/g0796-f027.png",
+   "sha256": "a666dc4be46d96625a518b02bfb030a37e57ff44d5ad7848cccb6078d6741140",
+   "note": "U8 B079.6 per-frame continuous camera frame 27 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f028": {
+   "src": "assets/unit-08/b079.6/g0796-f028.png",
+   "sha256": "b74a4bacba5a5de12e988b48c66a45644d6cc64bc8f70905825803bafba97d26",
+   "note": "U8 B079.6 per-frame continuous camera frame 28 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f029": {
+   "src": "assets/unit-08/b079.6/g0796-f029.png",
+   "sha256": "a2ec65f81bee2da159610b1cb36a95119b26a9aa7d961dbb94e0ee5ff7f4984f",
+   "note": "U8 B079.6 per-frame continuous camera frame 29 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f030": {
+   "src": "assets/unit-08/b079.6/g0796-f030.png",
+   "sha256": "c241ed4f6a7ea8961bc1202bba9a02d6a2c1ab772e5f1ef584d0b847bf4a2578",
+   "note": "U8 B079.6 per-frame continuous camera frame 30 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f031": {
+   "src": "assets/unit-08/b079.6/g0796-f031.png",
+   "sha256": "f5d36b6a8ec3b184f1259c8ff9afd917ccc6f6d33827297f8c04c16ba673b028",
+   "note": "U8 B079.6 per-frame continuous camera frame 31 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f032": {
+   "src": "assets/unit-08/b079.6/g0796-f032.png",
+   "sha256": "090e3730a35c2c76979b8b123a4c11eed9a12b562291a3186f219bd672535393",
+   "note": "U8 B079.6 per-frame continuous camera frame 32 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f033": {
+   "src": "assets/unit-08/b079.6/g0796-f033.png",
+   "sha256": "a7716a31464a64de6784db7bfeecff98ea6e8acfa373e1f3e3b9d2118faf0779",
+   "note": "U8 B079.6 per-frame continuous camera frame 33 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f034": {
+   "src": "assets/unit-08/b079.6/g0796-f034.png",
+   "sha256": "65b5e073fcae05a699607eea4b71fd9194565d39cec1dd5ce9f883b34db764c2",
+   "note": "U8 B079.6 per-frame continuous camera frame 34 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f035": {
+   "src": "assets/unit-08/b079.6/g0796-f035.png",
+   "sha256": "f7dda254fddc3317450517827d04f48d286e9396d8bb7cc93d69d7a034eaeabe",
+   "note": "U8 B079.6 per-frame continuous camera frame 35 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f036": {
+   "src": "assets/unit-08/b079.6/g0796-f036.png",
+   "sha256": "a722193b657263410450ece739b924e0919c0eb227a8ddb6b9ba68f5d25ac616",
+   "note": "U8 B079.6 per-frame continuous camera frame 36 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f037": {
+   "src": "assets/unit-08/b079.6/g0796-f037.png",
+   "sha256": "aba789ce9d0d29ba4cff809cff74deb5ec2a77fa5042d1e1dfd120089b140808",
+   "note": "U8 B079.6 per-frame continuous camera frame 37 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f038": {
+   "src": "assets/unit-08/b079.6/g0796-f038.png",
+   "sha256": "77a4d6e2628656f7cc9835952318f00cb12ef78b8a75c20c51ce880f9b48ecb0",
+   "note": "U8 B079.6 per-frame continuous camera frame 38 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f039": {
+   "src": "assets/unit-08/b079.6/g0796-f039.png",
+   "sha256": "29ed85672e348afe3f800b2e7d4f4d985f26e38ef963d82221b84e1e54a2fe36",
+   "note": "U8 B079.6 per-frame continuous camera frame 39 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f040": {
+   "src": "assets/unit-08/b079.6/g0796-f040.png",
+   "sha256": "217ef791a2d82c9a42220b8317234a969e56504a2ad976918c2b9a28bbfa8c13",
+   "note": "U8 B079.6 per-frame continuous camera frame 40 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f041": {
+   "src": "assets/unit-08/b079.6/g0796-f041.png",
+   "sha256": "2c17633cce2182af0373c798c6cadf1f82ca718a0d7f04eeb96e9792afebbe49",
+   "note": "U8 B079.6 per-frame continuous camera frame 41 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f042": {
+   "src": "assets/unit-08/b079.6/g0796-f042.png",
+   "sha256": "fa7cad8420cd8357e269aeeefebc4121e89d7e66ca027b0aa9f89146bbcf3983",
+   "note": "U8 B079.6 per-frame continuous camera frame 42 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f043": {
+   "src": "assets/unit-08/b079.6/g0796-f043.png",
+   "sha256": "55ef4b86a1c5bf5d8006f42be2d2a32fd2dd6f3f5111ed55da4d9870c0e3e6f8",
+   "note": "U8 B079.6 per-frame continuous camera frame 43 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f044": {
+   "src": "assets/unit-08/b079.6/g0796-f044.png",
+   "sha256": "0ae91b210c9dfc0a83d6a1ad6413aa52bc83f36eafefc7cc54d7db7ea6795b64",
+   "note": "U8 B079.6 per-frame continuous camera frame 44 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f045": {
+   "src": "assets/unit-08/b079.6/g0796-f045.png",
+   "sha256": "b8768a10622b27450ee4dc56e9d6ddff11a6eb271b2eda851836478904a5da5e",
+   "note": "U8 B079.6 per-frame continuous camera frame 45 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f046": {
+   "src": "assets/unit-08/b079.6/g0796-f046.png",
+   "sha256": "8d8ab667fe669b16eea39a57930d59ddc942a8a79878962516f37e72dad5a15c",
+   "note": "U8 B079.6 per-frame continuous camera frame 46 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f047": {
+   "src": "assets/unit-08/b079.6/g0796-f047.png",
+   "sha256": "44123e9d1c9e0d336742fb14bd53c8698699ca961773316d5053a077c4e243e8",
+   "note": "U8 B079.6 per-frame continuous camera frame 47 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f048": {
+   "src": "assets/unit-08/b079.6/g0796-f048.png",
+   "sha256": "ed298b50742a5fb0ab648cef1c7323ceaf4fbb84616039af2c67e95e1645d694",
+   "note": "U8 B079.6 per-frame continuous camera frame 48 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f049": {
+   "src": "assets/unit-08/b079.6/g0796-f049.png",
+   "sha256": "791968e70a6f84e98e578424e01b9e1f75de5ce0672656fa5f11f5e9e6bf76ff",
+   "note": "U8 B079.6 per-frame continuous camera frame 49 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f050": {
+   "src": "assets/unit-08/b079.6/g0796-f050.png",
+   "sha256": "0acce2bf7434601753e23495db3d13a8b56a0cc1260863a7ded86f6aa1f680ec",
+   "note": "U8 B079.6 per-frame continuous camera frame 50 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f051": {
+   "src": "assets/unit-08/b079.6/g0796-f051.png",
+   "sha256": "06ceac654acfb9d1fbdf62be8d805b039e70058c54e9265a38682eeeb6832f63",
+   "note": "U8 B079.6 per-frame continuous camera frame 51 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f052": {
+   "src": "assets/unit-08/b079.6/g0796-f052.png",
+   "sha256": "078b6c6e3ec92f5b751af1817eaaddc02772371c26856b0c37d72900acc601bc",
+   "note": "U8 B079.6 per-frame continuous camera frame 52 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f053": {
+   "src": "assets/unit-08/b079.6/g0796-f053.png",
+   "sha256": "339894ddb1c7cfa71150297f80f7387e5dedc26530078bf94098302dbcd2c08c",
+   "note": "U8 B079.6 per-frame continuous camera frame 53 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f054": {
+   "src": "assets/unit-08/b079.6/g0796-f054.png",
+   "sha256": "7fe8530c56630fb2508750bc854b53d238f0296eed1ea910514cb27d3f429e4f",
+   "note": "U8 B079.6 per-frame continuous camera frame 54 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f055": {
+   "src": "assets/unit-08/b079.6/g0796-f055.png",
+   "sha256": "c28bb28a0dd0c5bf7bb96a9ca6d4ca3e58f5e9d478b4c874a2eea75d923ca709",
+   "note": "U8 B079.6 per-frame continuous camera frame 55 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f056": {
+   "src": "assets/unit-08/b079.6/g0796-f056.png",
+   "sha256": "612bf0a6715656c0ccc4219bbd845f617f473a3d0d540ab4fac910c7fb7bf2a3",
+   "note": "U8 B079.6 per-frame continuous camera frame 56 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f057": {
+   "src": "assets/unit-08/b079.6/g0796-f057.png",
+   "sha256": "51d23d252df0a87c38418af19ad9631c45073279bbf5f234975c74250da1b5d4",
+   "note": "U8 B079.6 per-frame continuous camera frame 57 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f058": {
+   "src": "assets/unit-08/b079.6/g0796-f058.png",
+   "sha256": "ff782c8421c82528ee3c3c5fc7bfcd676fb2956e11d0bed9e03e81af0ff3926a",
+   "note": "U8 B079.6 per-frame continuous camera frame 58 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f059": {
+   "src": "assets/unit-08/b079.6/g0796-f059.png",
+   "sha256": "40863ecf6c2b5db9ca9be582338ce4461a784a539325ab118e1d0a192a035577",
+   "note": "U8 B079.6 per-frame continuous camera frame 59 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f060": {
+   "src": "assets/unit-08/b079.6/g0796-f060.png",
+   "sha256": "84c2b653e6c4b6f3ce0e8d62a707ebef419dc4040e21675cd35daf67472c4b4e",
+   "note": "U8 B079.6 per-frame continuous camera frame 60 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f061": {
+   "src": "assets/unit-08/b079.6/g0796-f061.png",
+   "sha256": "2db383f8c49359d01394f8856ea8887a723574a4d179e7885ed94627c62f13f0",
+   "note": "U8 B079.6 per-frame continuous camera frame 61 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f062": {
+   "src": "assets/unit-08/b079.6/g0796-f062.png",
+   "sha256": "2bc4ef594702b149b788b6de46299a6fbb650289be0d10a13a5ac1003a89c516",
+   "note": "U8 B079.6 per-frame continuous camera frame 62 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f063": {
+   "src": "assets/unit-08/b079.6/g0796-f063.png",
+   "sha256": "d9f1aabe9628f4c23b162833df695e906f4993d7666dd4f564c39be9f69fc024",
+   "note": "U8 B079.6 per-frame continuous camera frame 63 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f064": {
+   "src": "assets/unit-08/b079.6/g0796-f064.png",
+   "sha256": "4128cce95e83bb507de8c8c5b9780e87372967073635c09bcfd5fb5bd6ca6cf4",
+   "note": "U8 B079.6 per-frame continuous camera frame 64 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f065": {
+   "src": "assets/unit-08/b079.6/g0796-f065.png",
+   "sha256": "21ac603e898e301e322e080dbf628aa1b3405aad57be27c8667e9113b47a5f1b",
+   "note": "U8 B079.6 per-frame continuous camera frame 65 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f066": {
+   "src": "assets/unit-08/b079.6/g0796-f066.png",
+   "sha256": "39f10a10c415f131a1b74d111c036ad16c4b3fc2b5c9bc060bfefac04cf64e7d",
+   "note": "U8 B079.6 per-frame continuous camera frame 66 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f067": {
+   "src": "assets/unit-08/b079.6/g0796-f067.png",
+   "sha256": "919ed20736c68904e8cde1c70011b0bbd4a59f1a2f2f994d4dd79365e1afd11c",
+   "note": "U8 B079.6 per-frame continuous camera frame 67 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f068": {
+   "src": "assets/unit-08/b079.6/g0796-f068.png",
+   "sha256": "8f000e68349e55bdfae35444d62f9ef214e22513730f0c497a3fdfdd476da700",
+   "note": "U8 B079.6 per-frame continuous camera frame 68 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f069": {
+   "src": "assets/unit-08/b079.6/g0796-f069.png",
+   "sha256": "ec25079418775fb0159edab8b8c5b5449fd81ee08da330a4aea0a03357a2fb33",
+   "note": "U8 B079.6 per-frame continuous camera frame 69 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f070": {
+   "src": "assets/unit-08/b079.6/g0796-f070.png",
+   "sha256": "466bdf73dfa200aa005d51293c9fc421c3cfb645ad4b65d836f3e44be64cdba7",
+   "note": "U8 B079.6 per-frame continuous camera frame 70 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f071": {
+   "src": "assets/unit-08/b079.6/g0796-f071.png",
+   "sha256": "e6e4f52906cac8c7a6ff4a8998aaf5797e14b295c4fbbfa78f6bbed96fc7f886",
+   "note": "U8 B079.6 per-frame continuous camera frame 71 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f072": {
+   "src": "assets/unit-08/b079.6/g0796-f072.png",
+   "sha256": "181274f53f7baeb1d2680b9d985efe0a659c5ca43b1eaf506504c90dac6ad98a",
+   "note": "U8 B079.6 per-frame continuous camera frame 72 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f073": {
+   "src": "assets/unit-08/b079.6/g0796-f073.png",
+   "sha256": "ed57a1abc5e13e148965c4dd614ef98450289238adeed18817fbe72de840c352",
+   "note": "U8 B079.6 per-frame continuous camera frame 73 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f074": {
+   "src": "assets/unit-08/b079.6/g0796-f074.png",
+   "sha256": "878b99fdeeb8da52cbc8a71db1d3bedb09d01a91279cc9611c9570314b75ad95",
+   "note": "U8 B079.6 per-frame continuous camera frame 74 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f075": {
+   "src": "assets/unit-08/b079.6/g0796-f075.png",
+   "sha256": "09e3de853b36a25420fad68eaa444d1c83a39d98c09a9647a9c65cdf51d51565",
+   "note": "U8 B079.6 per-frame continuous camera frame 75 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f076": {
+   "src": "assets/unit-08/b079.6/g0796-f076.png",
+   "sha256": "1a58fc0fdca461dc7adf51870bebbe1a75c1be6b17ee69d4069b0ef34f28f3c5",
+   "note": "U8 B079.6 per-frame continuous camera frame 76 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f077": {
+   "src": "assets/unit-08/b079.6/g0796-f077.png",
+   "sha256": "aed54b9de2036a7711d810c2a91bc1e86312d7b422e1fef788eb82553015e607",
+   "note": "U8 B079.6 per-frame continuous camera frame 77 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f078": {
+   "src": "assets/unit-08/b079.6/g0796-f078.png",
+   "sha256": "69933f8aa576c83e1616510ce0edef7751bf101b37adbcd4aba8f25c552e49d5",
+   "note": "U8 B079.6 per-frame continuous camera frame 78 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f079": {
+   "src": "assets/unit-08/b079.6/g0796-f079.png",
+   "sha256": "91197e6a8c4f6b26c7b82b6327d1ec381db6c8bce101f80b94fb79ac96e991f6",
+   "note": "U8 B079.6 per-frame continuous camera frame 79 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f080": {
+   "src": "assets/unit-08/b079.6/g0796-f080.png",
+   "sha256": "a8fffd136c5f2270c4055e052f7e5b7dca4a796ea46b119d6deabcbf8e091809",
+   "note": "U8 B079.6 per-frame continuous camera frame 80 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f081": {
+   "src": "assets/unit-08/b079.6/g0796-f081.png",
+   "sha256": "91f1c48684fad490afd901ecdc323a3dbde33703ea296265776e63ea319720bf",
+   "note": "U8 B079.6 per-frame continuous camera frame 81 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f082": {
+   "src": "assets/unit-08/b079.6/g0796-f082.png",
+   "sha256": "526d96c246825f282c30ac8fc772ddd3acca9dcff137b7cd9fbc86376057cf0d",
+   "note": "U8 B079.6 per-frame continuous camera frame 82 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f083": {
+   "src": "assets/unit-08/b079.6/g0796-f083.png",
+   "sha256": "c898ee37e62366d5256f2bb963819b60cb5a90f2b19b47a4b239c39c749f9988",
+   "note": "U8 B079.6 per-frame continuous camera frame 83 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f084": {
+   "src": "assets/unit-08/b079.6/g0796-f084.png",
+   "sha256": "56c0837b7f07d98d707a1cab85b9e30e4315994cc0a90f581f2801af7fb3ecba",
+   "note": "U8 B079.6 per-frame continuous camera frame 84 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f085": {
+   "src": "assets/unit-08/b079.6/g0796-f085.png",
+   "sha256": "dc91b2e8b27da0b03a2390627ea95c851094a5ef18a60599ffe47f1c8d87b259",
+   "note": "U8 B079.6 per-frame continuous camera frame 85 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f086": {
+   "src": "assets/unit-08/b079.6/g0796-f086.png",
+   "sha256": "de064ae6b67e94004c3e2473c4265741ea22d542af5bfd7e9978b2cc0ad568ea",
+   "note": "U8 B079.6 per-frame continuous camera frame 86 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f087": {
+   "src": "assets/unit-08/b079.6/g0796-f087.png",
+   "sha256": "d751f93340ee16def3b116b6aab29288ec3f06eb9c615d6f190a6e8bc61c981a",
+   "note": "U8 B079.6 per-frame continuous camera frame 87 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f088": {
+   "src": "assets/unit-08/b079.6/g0796-f088.png",
+   "sha256": "7b17b05256f0d1093e43be308d2ada089d4198e34582a641d0cc13e9c4a6a291",
+   "note": "U8 B079.6 per-frame continuous camera frame 88 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f089": {
+   "src": "assets/unit-08/b079.6/g0796-f089.png",
+   "sha256": "39319f8d057b2878c67c1891724af443aca99819773007fc316b586fe8356c8f",
+   "note": "U8 B079.6 per-frame continuous camera frame 89 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f090": {
+   "src": "assets/unit-08/b079.6/g0796-f090.png",
+   "sha256": "5a3283fce5bdd3a35bb5e5b47f69aa24e587b089e97484e61f00c9bb84a67f47",
+   "note": "U8 B079.6 per-frame continuous camera frame 90 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f091": {
+   "src": "assets/unit-08/b079.6/g0796-f091.png",
+   "sha256": "6485a3c64e1324f100c17be0c5d8e57fe289a779e5ec5976aa476413b0ab9917",
+   "note": "U8 B079.6 per-frame continuous camera frame 91 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f092": {
+   "src": "assets/unit-08/b079.6/g0796-f092.png",
+   "sha256": "90dcd4186242a4de0f40d790fb7fd058a4835c735b0df3196b7e429e656115d3",
+   "note": "U8 B079.6 per-frame continuous camera frame 92 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f093": {
+   "src": "assets/unit-08/b079.6/g0796-f093.png",
+   "sha256": "5f82b56c85f1fb0ed6f5e9b23a952f3d7300a6d2466221c8ece5e2b27f719fda",
+   "note": "U8 B079.6 per-frame continuous camera frame 93 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f094": {
+   "src": "assets/unit-08/b079.6/g0796-f094.png",
+   "sha256": "21415b57c189f09bc2bb0c9c66087fefec0726086f7dcc992251684b19fd7062",
+   "note": "U8 B079.6 per-frame continuous camera frame 94 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f095": {
+   "src": "assets/unit-08/b079.6/g0796-f095.png",
+   "sha256": "3b553799bb4dae082a996f483114a3d5f31efa5d2999b5687d3b34d410cc033d",
+   "note": "U8 B079.6 per-frame continuous camera frame 95 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f096": {
+   "src": "assets/unit-08/b079.6/g0796-f096.png",
+   "sha256": "5948a5184facb5f85946f9fa3e29956edf484c521102207e053d2764cd7512c5",
+   "note": "U8 B079.6 per-frame continuous camera frame 96 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f097": {
+   "src": "assets/unit-08/b079.6/g0796-f097.png",
+   "sha256": "7b8ab3dd6d023b3ad0ffc02ff768447a1ea8133a5a4c5fc7072ad281e55521c9",
+   "note": "U8 B079.6 per-frame continuous camera frame 97 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f098": {
+   "src": "assets/unit-08/b079.6/g0796-f098.png",
+   "sha256": "d718ec87e58f0da116296a1aaabafe5da68ba25bad95b128d437983d7523b690",
+   "note": "U8 B079.6 per-frame continuous camera frame 98 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f099": {
+   "src": "assets/unit-08/b079.6/g0796-f099.png",
+   "sha256": "ed627d17c23c87a42722ea68acc57301f26252472e7c264de05c1c2c6a423aeb",
+   "note": "U8 B079.6 per-frame continuous camera frame 99 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f100": {
+   "src": "assets/unit-08/b079.6/g0796-f100.png",
+   "sha256": "bcbb028611ad8583d1481f18952ffdba7679a44de78fc026f4ed80b45c1a335f",
+   "note": "U8 B079.6 per-frame continuous camera frame 100 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f101": {
+   "src": "assets/unit-08/b079.6/g0796-f101.png",
+   "sha256": "7b67f17c70437dfce53eba3943b84db4611ea43cb3a93402123d820da54b0949",
+   "note": "U8 B079.6 per-frame continuous camera frame 101 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f102": {
+   "src": "assets/unit-08/b079.6/g0796-f102.png",
+   "sha256": "5928ffd8d2f6ab86d58707c4c3353e3a6dad4b5ef9811bd34bc289e788c5ad0f",
+   "note": "U8 B079.6 per-frame continuous camera frame 102 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f103": {
+   "src": "assets/unit-08/b079.6/g0796-f103.png",
+   "sha256": "a682e5cb99e451ba96b625236689b6c40218c109444e7353fc636caebb09398f",
+   "note": "U8 B079.6 per-frame continuous camera frame 103 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f104": {
+   "src": "assets/unit-08/b079.6/g0796-f104.png",
+   "sha256": "d31c90f04ed5729887acdba92e7d6cfd7248b5510bc8489c17dc696da255df5d",
+   "note": "U8 B079.6 per-frame continuous camera frame 104 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f105": {
+   "src": "assets/unit-08/b079.6/g0796-f105.png",
+   "sha256": "7f9a441ca8c0678c8a4dc35ec28260b6ed601c3468e7c6609e1ebddffeaa0b08",
+   "note": "U8 B079.6 per-frame continuous camera frame 105 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f106": {
+   "src": "assets/unit-08/b079.6/g0796-f106.png",
+   "sha256": "5507eb7e845d861045d0fbe28af6868a02ee63e15f2d2f913fb71c00bc60155a",
+   "note": "U8 B079.6 per-frame continuous camera frame 106 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f107": {
+   "src": "assets/unit-08/b079.6/g0796-f107.png",
+   "sha256": "945dd45540daef8593d489f065d9e8da0f1da9d8ae6a2be28b857802d9adec63",
+   "note": "U8 B079.6 per-frame continuous camera frame 107 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f108": {
+   "src": "assets/unit-08/b079.6/g0796-f108.png",
+   "sha256": "145ff930f725f8cbdb3a0ceb576c18f75ac46fbb082fe576346f428c4b65aef0",
+   "note": "U8 B079.6 per-frame continuous camera frame 108 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f109": {
+   "src": "assets/unit-08/b079.6/g0796-f109.png",
+   "sha256": "e495b4c10d79eba4ea829d032d8c48414547a9f68aa4aaef906da48071d6c5b1",
+   "note": "U8 B079.6 per-frame continuous camera frame 109 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f110": {
+   "src": "assets/unit-08/b079.6/g0796-f110.png",
+   "sha256": "d839e7a7d144b6b289cbb09b3a5e995c05f92d851f3a14844d701ca4b40053ae",
+   "note": "U8 B079.6 per-frame continuous camera frame 110 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f111": {
+   "src": "assets/unit-08/b079.6/g0796-f111.png",
+   "sha256": "5a1282f5dc898aeac1f5c6fded0137c424d460d3d8c42d8a9d2839a3fdeff3b0",
+   "note": "U8 B079.6 per-frame continuous camera frame 111 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f112": {
+   "src": "assets/unit-08/b079.6/g0796-f112.png",
+   "sha256": "fbeb1df6fb48d68c8c85957d439476acba319620626bf807aa1890f865f36112",
+   "note": "U8 B079.6 per-frame continuous camera frame 112 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f113": {
+   "src": "assets/unit-08/b079.6/g0796-f113.png",
+   "sha256": "f9dbc81f7e9f75a672485936f0c961716c0d86c1272307969a5076e8d4933741",
+   "note": "U8 B079.6 per-frame continuous camera frame 113 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f114": {
+   "src": "assets/unit-08/b079.6/g0796-f114.png",
+   "sha256": "1e02733b90af16d52d9f02421acc1d759a0a1d29ada0efc2d75782dcedd72fe2",
+   "note": "U8 B079.6 per-frame continuous camera frame 114 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f115": {
+   "src": "assets/unit-08/b079.6/g0796-f115.png",
+   "sha256": "3002828a2e9b0fe60ed7824eb3a2d40485cbeef043790f5f25c97a157b76766f",
+   "note": "U8 B079.6 per-frame continuous camera frame 115 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f116": {
+   "src": "assets/unit-08/b079.6/g0796-f116.png",
+   "sha256": "6e5dfa053427b5f2e2508e46865178886538c97b65de886c074cad3de95ed771",
+   "note": "U8 B079.6 per-frame continuous camera frame 116 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f117": {
+   "src": "assets/unit-08/b079.6/g0796-f117.png",
+   "sha256": "f3111eefe413c53da6381b3149cabb5a93e5e85743d46710b91b399c5b014a11",
+   "note": "U8 B079.6 per-frame continuous camera frame 117 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f118": {
+   "src": "assets/unit-08/b079.6/g0796-f118.png",
+   "sha256": "5254fd3ff59889ecd6bb7bd70a9c4aa2811bb035fcfc7d98d140effb2ef220b9",
+   "note": "U8 B079.6 per-frame continuous camera frame 118 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f119": {
+   "src": "assets/unit-08/b079.6/g0796-f119.png",
+   "sha256": "162e663b3a1f5f92a379659231230bef7dee378ffdf43bf1d6a967bef9844633",
+   "note": "U8 B079.6 per-frame continuous camera frame 119 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f120": {
+   "src": "assets/unit-08/b079.6/g0796-f120.png",
+   "sha256": "160f57f1abd426918c4857d1095aaed5ec7647cec1c71aa96f5ef8803a621d2a",
+   "note": "U8 B079.6 per-frame continuous camera frame 120 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f121": {
+   "src": "assets/unit-08/b079.6/g0796-f121.png",
+   "sha256": "ac03849b5ef1bd6a19c4be1d6daefeb4a2c54fcafb689867dd96d4ee867376e9",
+   "note": "U8 B079.6 per-frame continuous camera frame 121 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f122": {
+   "src": "assets/unit-08/b079.6/g0796-f122.png",
+   "sha256": "8018041246d48cf01fb83e4bc6d27a1ceff17003c413b354076823c7339a49c3",
+   "note": "U8 B079.6 per-frame continuous camera frame 122 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f123": {
+   "src": "assets/unit-08/b079.6/g0796-f123.png",
+   "sha256": "78c0d3e96efbd42157b3a18d1a081fd952367598b82036d6e0a4fadd61f41654",
+   "note": "U8 B079.6 per-frame continuous camera frame 123 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f124": {
+   "src": "assets/unit-08/b079.6/g0796-f124.png",
+   "sha256": "74c006607df9847e8c4c32e8b81616ebbe9fd481b2b5765c31f5be3be3063318",
+   "note": "U8 B079.6 per-frame continuous camera frame 124 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f125": {
+   "src": "assets/unit-08/b079.6/g0796-f125.png",
+   "sha256": "a8bbbc646a60efd9bf8320a55b14b544591ac0d9c11b9d0e85ebda4472fa55ca",
+   "note": "U8 B079.6 per-frame continuous camera frame 125 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f126": {
+   "src": "assets/unit-08/b079.6/g0796-f126.png",
+   "sha256": "9c3aca205da1aa75f11e36f5a4da3ca5eda690937a08c1b8b9520a219b95fafa",
+   "note": "U8 B079.6 per-frame continuous camera frame 126 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f127": {
+   "src": "assets/unit-08/b079.6/g0796-f127.png",
+   "sha256": "00a7cab82978cf4396d74b8ff3a3f13ee396bd389c151f893da2e4f6fe57bc70",
+   "note": "U8 B079.6 per-frame continuous camera frame 127 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f128": {
+   "src": "assets/unit-08/b079.6/g0796-f128.png",
+   "sha256": "ec6965e5e169623da5692d7d84de93193947cc7890e1b47dada95b7bedd7ffa9",
+   "note": "U8 B079.6 per-frame continuous camera frame 128 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f129": {
+   "src": "assets/unit-08/b079.6/g0796-f129.png",
+   "sha256": "ad8b00fab2649d4a1ee89002c5ce129b1329d248c41eec2acfc9505d6e46a866",
+   "note": "U8 B079.6 per-frame continuous camera frame 129 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f130": {
+   "src": "assets/unit-08/b079.6/g0796-f130.png",
+   "sha256": "de49178a8fa3d2152fb138f2b7652268c5c4d0927d338ab7f79831f962244d43",
+   "note": "U8 B079.6 per-frame continuous camera frame 130 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f131": {
+   "src": "assets/unit-08/b079.6/g0796-f131.png",
+   "sha256": "8231d240363749a797d2ed7d8289436ffadccbc1175d4825274ec06a0627e69f",
+   "note": "U8 B079.6 per-frame continuous camera frame 131 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f132": {
+   "src": "assets/unit-08/b079.6/g0796-f132.png",
+   "sha256": "b9bcba0cd938adcb535298a0e044c38e1be634f37eaeac3bbb44af8dcfc7bbc2",
+   "note": "U8 B079.6 per-frame continuous camera frame 132 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f133": {
+   "src": "assets/unit-08/b079.6/g0796-f133.png",
+   "sha256": "11d5f06dba788e2a765fdba90bb0f4006a85cb1fd617d4efdc9638b55252ae38",
+   "note": "U8 B079.6 per-frame continuous camera frame 133 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f134": {
+   "src": "assets/unit-08/b079.6/g0796-f134.png",
+   "sha256": "dc42a2f28dfc79da5478200ed7fa94d1af97f49b80682078f8ef506cdf0c3ab9",
+   "note": "U8 B079.6 per-frame continuous camera frame 134 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f135": {
+   "src": "assets/unit-08/b079.6/g0796-f135.png",
+   "sha256": "d3ef9477b5644bcabbc0840272323c67326fa2a05f3d3c18b76d95278b52013a",
+   "note": "U8 B079.6 per-frame continuous camera frame 135 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f136": {
+   "src": "assets/unit-08/b079.6/g0796-f136.png",
+   "sha256": "3a8475638c80f7ab7414faea3f442a98ddb67a557120403099b2da85c1c04770",
+   "note": "U8 B079.6 per-frame continuous camera frame 136 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f137": {
+   "src": "assets/unit-08/b079.6/g0796-f137.png",
+   "sha256": "caf07ef238ac25a163bd92173c25f2d9ae36df23761370c5d8b61c1c4fd85896",
+   "note": "U8 B079.6 per-frame continuous camera frame 137 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f138": {
+   "src": "assets/unit-08/b079.6/g0796-f138.png",
+   "sha256": "58b734ebaf4f7155d52038852b2ebeaa0c32d054b1be62f6a1cbe50e81e98f47",
+   "note": "U8 B079.6 per-frame continuous camera frame 138 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f139": {
+   "src": "assets/unit-08/b079.6/g0796-f139.png",
+   "sha256": "532d542ba19803ec1b69ac28f51e2ace2c4aaaf9250035f3583be1d50490c627",
+   "note": "U8 B079.6 per-frame continuous camera frame 139 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f140": {
+   "src": "assets/unit-08/b079.6/g0796-f140.png",
+   "sha256": "d84a1c2ba5ead39a032a67c768b0e5b67b1e66342b39b5539dfc5b77ef421c37",
+   "note": "U8 B079.6 per-frame continuous camera frame 140 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f141": {
+   "src": "assets/unit-08/b079.6/g0796-f141.png",
+   "sha256": "41aa58f121756c664e378bd39815d18e7d9be1eaf53d5b5d8d803d8b14f8baf6",
+   "note": "U8 B079.6 per-frame continuous camera frame 141 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f142": {
+   "src": "assets/unit-08/b079.6/g0796-f142.png",
+   "sha256": "ce6cadb1c25a6a2d4b29dd8f9dfd4c57dd203c586bd932a41962e9900e842261",
+   "note": "U8 B079.6 per-frame continuous camera frame 142 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f143": {
+   "src": "assets/unit-08/b079.6/g0796-f143.png",
+   "sha256": "f2c4d7f75bdfcf7a163d6abe58c88a49d0440f1b926590a7c3d0ae058d67c6ad",
+   "note": "U8 B079.6 per-frame continuous camera frame 143 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f144": {
+   "src": "assets/unit-08/b079.6/g0796-f144.png",
+   "sha256": "d541aed0b784d5c8d9963b3453130fdf0c7bc8e123fce658461ef22f87fdc58e",
+   "note": "U8 B079.6 per-frame continuous camera frame 144 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f145": {
+   "src": "assets/unit-08/b079.6/g0796-f145.png",
+   "sha256": "66077804133f1f5dbd3bfe487071d3193600af957bf6ddff418eb1295d32c96f",
+   "note": "U8 B079.6 per-frame continuous camera frame 145 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f146": {
+   "src": "assets/unit-08/b079.6/g0796-f146.png",
+   "sha256": "21af8e0b84921288d7c0a1b6b15b2bab1aa28f7c63d467f7a91d1ea0eb5b2c5e",
+   "note": "U8 B079.6 per-frame continuous camera frame 146 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f147": {
+   "src": "assets/unit-08/b079.6/g0796-f147.png",
+   "sha256": "96c4213e3c9b99ae89733a8c1b69cbb584c430534e213e5a5fa4363ff9b76a69",
+   "note": "U8 B079.6 per-frame continuous camera frame 147 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f148": {
+   "src": "assets/unit-08/b079.6/g0796-f148.png",
+   "sha256": "7e072df5f7bcc01ccf62ccc1d90ceb2fcfab9a0aa32084e2ae75f420886e041e",
+   "note": "U8 B079.6 per-frame continuous camera frame 148 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f149": {
+   "src": "assets/unit-08/b079.6/g0796-f149.png",
+   "sha256": "136df1c878c444ae02756e51d291e814aa7870ffb33a52da508ae3c392ef979e",
+   "note": "U8 B079.6 per-frame continuous camera frame 149 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f150": {
+   "src": "assets/unit-08/b079.6/g0796-f150.png",
+   "sha256": "a969919790fff3aa1910eba7bd3b34cab947d77aa9f25e3c90a7d5f469b62fd3",
+   "note": "U8 B079.6 per-frame continuous camera frame 150 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
+  },
+  "u08-g0796-f151": {
+   "src": "assets/unit-08/b079.6/g0796-f151.png",
+   "sha256": "e0298891f4f4781036c23f0aaf7e758221cda0df703609082dffd162d0ec337a",
+   "note": "U8 B079.6 per-frame continuous camera frame 151 (24fps hard switch, no pose crossfade), shared U8 library alpha PNG 1280x720"
   }
  },
  "audio_runs": {
