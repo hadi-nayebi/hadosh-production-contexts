@@ -11250,3 +11250,9 @@
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "communication", "ts": "2026-12-20T06:01:58Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-20T06:02:39Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-20T06:02:40Z"}
+{"ev": "close", "id": "A-1237", "evidence": "dfc11b703e9", "ts": "2026-12-20T06:05:52Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-20T06:06:54Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-20T06:06:55Z"}
+{"ev": "add", "id": "A-1605", "job": "sz-manifesto-hourly", "kind": "WORKER", "resp": "growth", "what": "Apply cron-align rewrite: manifesto body still graduation-era (mint/stars/catalog headline); drafted replacement + gate patch sit unapplied in scratch/cron-align (sz-manifesto-hourly.md, GATE-PATCH.md) since 00:57", "evidence": "this 01:00 run executed old body; Hadi 00:42-00:44 pause; cron-align handoff 00:57 nothing applied", "concept": "C486", "ts": "2026-12-20T06:08:57Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-20T06:12:18Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-20T06:12:19Z"}

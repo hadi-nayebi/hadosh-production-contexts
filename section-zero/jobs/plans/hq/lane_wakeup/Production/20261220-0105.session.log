@@ -1,0 +1,20 @@
+session_id: prod-worker-20261220-0105-b7
+01:05:47 step 1 RUN cd ~/workspace/section-zero/polish && date && ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/core/jobs/lane_wake.py plans/hq/asks.py
+01:05:47 step 1 EXIT 0 type, picker and asks present, stamp 20261220-0105
+01:06:10 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md (v15) + plans/AGENTS.md + plans/job_types/AGENTS.md
+01:06:10 step 2 EXIT 0 wakeup shape and house rules read
+01:06:20 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+01:06:30 step 3 EXIT 0 FETCH_HEAD dfc11b703e9 batch 01:04:08
+01:06:30 step 4 RUN ls -t plans/hq/lane_wakeup/Production/ | head -20; cat 20261220-0102.md and 20261220-0102-resp.md
+01:06:30 step 4 EXIT 0 previous wake picked none caught up; its resp again exit: none with no lesson/diagnosis
+01:06:54 step 5 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py open --job sz-prod-lane-tldr; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+01:06:55 step 5 EXIT 0 seen; 45 open asks all REPEATED; lens growth
+01:07:09 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0105 --side ravi --run-kind production --top 3
+01:07:48 step 6 EXIT 0 ESCALATION resp-debt debt=6 oldest 20261218-0110; sole NEXT PDF-SEGMENT-U5-ravi-REG14
+01:07:20 step 7 RUN front-matter census of plans/job_instances/ by run_kind/lifecycle
+01:07:30 step 7 EXIT 0 production DONE 267 HELD 8 CLAIMABLE 0; SUBMITTED test 2; IN_REVIEW test 7
+01:07:57 step 8 RUN grep run_kind/lifecycle/type on PDF-SEGMENT-U5-ravi-REG14.md
+01:07:57 step 8 EXIT 0 run_kind test, CLAIMABLE — not a production instance
+01:07:57 step 8 DECIDE do not --claim: picker would claim a test regression; production lane never picks test and graduation is paused (Hadi 2026-12-20 00:42-00:44); picked none caught up, no MINT ask
+01:08:10 step 9 RUN write 20261220-0105.md + this session log, then jobcommit TLDR-P0105
+01:08:10 step 9 EXIT 0 pending jobcommit result recorded in TLDR commit line as queued TLDR-P0105

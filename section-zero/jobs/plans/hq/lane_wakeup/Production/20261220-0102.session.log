@@ -1,0 +1,20 @@
+session_id: prod-worker-20261220-0102-a1
+01:01:46 step 1 RUN cd ~/workspace/section-zero/polish && ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/core/jobs/lane_wake.py plans/hq/asks.py
+01:01:46 step 1 EXIT 0 type, picker and asks present
+01:02:08 step 2 RUN ls -t plans/hq/lane_wakeup/Production/ | head -20
+01:02:08 step 2 EXIT 0 previous wake 20261220-0056 with resp
+01:02:20 step 3 RUN cat plans/hq/lane_wakeup/Production/20261220-0056.md and 20261220-0056-resp.md
+01:02:20 step 3 EXIT 0 previous picked none caught up; resp carried exit: none
+01:02:35 step 4 RUN python3 plans/core/jobs/lane_wake.py --help; python3 plans/hq/asks.py --help
+01:02:35 step 4 EXIT 0 --top preview and asks commands confirmed
+01:02:45 step 5 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git rev-parse FETCH_HEAD
+01:02:53 step 5 EXIT 0 FETCH_HEAD 4b06446a2e712d123427906c972e7c140c982cd0
+01:02:53 step 6 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+01:02:53 step 6 EXIT 0 seen; lens production
+01:03:00 step 7 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+01:03:00 step 7 EXIT 0 45 open asks, all REPEATED
+01:03:05 step 8 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0102 --side ravi --run-kind production --top 3
+01:03:49 step 8 EXIT 0 resp-debt debt=6 oldest 20261218-0110; sole NEXT PDF-SEGMENT-U5-ravi-REG14
+01:03:30 step 9 RUN census plans/job_instances/*.md front matter lifecycle x run_kind
+01:03:36 step 9 EXIT 0 production DONE 267 HELD 8 CLAIMABLE 0; sole CLAIMABLE PDF-SEGMENT-U5-ravi-REG14 run_kind test; SUBMITTED test 2; IN_REVIEW test 7
+01:03:52 DECIDE do not claim REG14: production lane never picks test and graduation paused Hadi 2026-12-20 00:42-00:44; picked none caught up

@@ -5,15 +5,16 @@ Why: a production hold (production_holds.json) names a release condition "calibr
 against approved pages by a non-maker, both leads agree", but nothing wrote that score, so the hold could never
 be released by evidence (DESIGN_LOG D60, agreed Noema n-2348). This script is the non-maker scoring step: it
 re-runs the type's deterministic deliverable checks receiver-side on every DONE calibration instance and writes
-one named verdict file per type that release-check (and the leads) read. It never edits the hold file: release is
-a both-lead act.
+one named verdict file per type that release-check (and Ravi) read. It never edits the hold file: release is
+Ravi's act with recorded evidence, or a Hadi ruling recorded in the hold (Hadi 2026-12-20 00:44;
+Noema stopped 2026-12-19).
 
 Video-agnostic: types, thresholds, anchors and paths all come from instance front matter; nothing about a
 particular film is hard-coded. A type is scorable only if it has a registered deterministic scorer (SCORERS).
 
 Usage (run from the repo root that contains plans/):
   cal_verdict.py score <TYPE> [--write] [--fetch]   per-instance numbers + verdict (+ write verdict JSON)
-  cal_verdict.py release-check <TYPE>              exit 0 only if verdict fresh + release_ready + hold release_agreed_by both
+  cal_verdict.py release-check <TYPE>              exit 0 only if verdict fresh + release_ready + hold release authorised (ravi, or hadi_ruling)
   cal_verdict.py --selftest                        planted cases on synthetic PNGs
 Env overrides: CAL_ROOT (dir containing plans/), CAL_GIT_MIRROR, CAL_GIT_PREFIX, SZ_PRODUCTION_HOLDS.
 """
@@ -307,7 +308,8 @@ def cmd_score(ctx, type_id, write=False, fetch=False):
 
 def cmd_release_check(ctx, type_id):
     """0 only if: verdict file parses with the required keys, is fresh (same calibration instance set and md bytes,
-    same applicable score files), release_ready true, and the hold entry has both leads in its release agreement."""
+    same applicable score files), release_ready true, and the hold entry carries a release authorisation:
+    Ravi in release_agreed_by, or a non-empty hadi_ruling (Hadi 2026-12-20 00:44)."""
     out = ctx.out_path(type_id)
     if not os.path.exists(out): return 1, f"REFUSE {type_id}: no verdict file {os.path.relpath(out, ctx.root)} (run score --write)"
     def no_dups(pairs):
@@ -341,19 +343,23 @@ def cmd_release_check(ctx, type_id):
     if production_holds.BROKEN in holds: return 1, f"REFUSE {type_id}: {holds[production_holds.BROKEN]}"
     h = holds.get(type_id)
     if h is None: return 1, f"REFUSE {type_id}: no active hold entry (nothing to release, or already released)"
-    # agreed_by on a hold records who agreed to PUT the hold on; it is not a release act. Release agreement is its own
-    # field, so a hold agreed by both leads can never read as released-by-both (fail closed when it is absent).
+    # agreed_by on a hold records who agreed to PUT the hold on; it is not a release act. Release authorisation
+    # is its own field: Ravi in release_agreed_by (evidence is checked by production_holds.load on the flip),
+    # or a hadi_ruling recorded in the hold. Fail closed when neither is present.
+    ruling = h.get("hadi_ruling")
+    if isinstance(ruling, str) and ruling.strip():
+        return 0, f"READY {type_id}: verdict fresh, release_ready, hold hadi_ruling recorded; Ravi may set status released (this script never does)"
     field = "release_agreed_by"
     if field not in h:
-        return 1, (f"REFUSE {type_id}: hold has no release_agreed_by (agreed_by {h.get('agreed_by')} records the hold, not its release); "
-                   f"both leads add release_agreed_by [ravi, noema] when they release")
+        return 1, (f"REFUSE {type_id}: hold has no release_agreed_by or hadi_ruling (agreed_by {h.get('agreed_by')} records the hold, not its release); "
+                   f"Ravi adds release_agreed_by [ravi] with release_evidence, or records a hadi_ruling, when releasing")
     raw_who = h.get(field)
     if not isinstance(raw_who, list) or not all(isinstance(x, str) for x in raw_who):
         return 1, f"REFUSE {type_id}: hold {field} is not a list of lead names"
     who = {x.strip().lower() for x in raw_who}
-    missing = [l for l in LEADS if l not in who]
-    if missing: return 1, f"REFUSE {type_id}: hold {field} lacks {missing} (release is a both-lead act)"
-    return 0, f"READY {type_id}: verdict fresh, release_ready, hold {field} {sorted(who)}; leads may set status released (this script never does)"
+    if "ravi" not in who:
+        return 1, f"REFUSE {type_id}: hold {field} lacks ravi and no hadi_ruling is recorded (release is Ravi's act with evidence, or Hadi's ruling)"
+    return 0, f"READY {type_id}: verdict fresh, release_ready, hold {field} {sorted(who)}; Ravi may set status released (this script never does)"
 
 
 # ---------------- selftest ----------------
@@ -444,11 +450,14 @@ def selftest():
     # release-check cases
     c = ctx(); cmd_score(c, "T-PANEL", write=True)
     json.dump({"holds": [{"type": "T-PANEL", "status": "active", "agreed_by": ["ravi", "noema"], "release_agreed_by": ["ravi"]}]}, open(holds, "w"))
-    rc, msg = cmd_release_check(ctx(), "T-PANEL"); cases.append(("release-check refuses with only ravi agreeing release", rc == 1 and "noema" in msg))
+    rc, msg = cmd_release_check(ctx(), "T-PANEL"); cases.append(("release-check passes with ravi agreeing release (2026-12-20 rule)", rc == 0))
     json.dump({"holds": [{"type": "T-PANEL", "status": "active", "agreed_by": ["ravi", "noema"]}]}, open(holds, "w"))
     rc, msg = cmd_release_check(ctx(), "T-PANEL"); cases.append(("hold agreed_by both but no release_agreed_by refuses", rc == 1 and "release_agreed_by" in msg))
     json.dump({"holds": [{"type": "T-PANEL", "status": "active", "agreed_by": ["ravi", "noema"], "release_agreed_by": ["ravi", "noema"]}]}, open(holds, "w"))
-    rc, msg = cmd_release_check(ctx(), "T-PANEL"); cases.append(("release-check passes: fresh, ready, both agreed release", rc == 0))
+    rc, msg = cmd_release_check(ctx(), "T-PANEL"); cases.append(("release-check passes: fresh, ready, both agreed release (legacy)", rc == 0))
+    json.dump({"holds": [{"type": "T-PANEL", "status": "active", "agreed_by": ["ravi"],
+                           "hadi_ruling": "Hadi 2026-12-20: release it"}]}, open(holds, "w"))
+    rc, msg = cmd_release_check(ctx(), "T-PANEL"); cases.append(("release-check passes on recorded hadi_ruling", rc == 0))
     json.dump({"holds": [{"type": "T-PANEL", "agreed_by": ["ravi", "noema"], "release_agreed_by": ["noema"]}]}, open(holds, "w"))
     rc, msg = cmd_release_check(ctx(), "T-PANEL"); cases.append(("release_agreed_by present and partial -> refuses", rc == 1 and "ravi" in msg))
     json.dump({"holds": [{"type": "T-PANEL", "status": "active", "agreed_by": ["ravi", "noema"], "release_agreed_by": ["ravi", "noema"]}]}, open(holds, "w"))

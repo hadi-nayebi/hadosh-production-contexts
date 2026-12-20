@@ -53,7 +53,20 @@ PREFIX = "section-zero/jobs/plans/"
 # pinned fresh, ls-tree is fresh, only unchanged blob parses are reused.
 CACHE_PATH = os.environ.get("SZ_DEMAND_CACHE", os.path.join(REPO, ".git", "demand_stat_cache.json"))
 BATCH_CHUNK = 128
-BATCH_DEADLINE_S = 30  # + pin_ref fetch cap 15 + ls-tree/log/show: worst case stays inside the 60s sprint timeout
+BATCH_MIN_CHUNK = 16  # timeout splits halve down to this, then one same-size retry
+BATCH_DEADLINE_S = 30
+# 2026-12-20 00:58 sprint crash: attempt 0 took timeout=min(20,left)=20s of
+# the 30s deadline, sleep(1), so the retry got only the residual ~8.9s under
+# the same load (8-10) and timed out too -- the retry budget was whatever
+# the first attempt had not eaten, and a 128-blob chunk was all-or-nothing
+# (cat-file output discarded, no cache progress). Fix in _load_paths: cap a
+# large chunk's attempt at left/3 so a timeout leaves budget to split it in
+# half (progress caches per sub-chunk), cap a small chunk's first attempt at
+# left/2 so its retry is no shorter, and grant ONE +15s grace extension on
+# the first timeout (evidence of load, not slow success): worst case 45s of
+# batch inside the sprint's 60s timeout on the warm-cache path, and a run
+# that would certainly have raised instead gets a real second chance.
+BATCH_GRACE_S = 15
 DEFAULT_SINCE = "2026-12-17T17:48:00+00:00"
 TARGET = 100
 DEAD = {"INVALIDATED", "KILLED", "CANCELLED"}
@@ -496,48 +509,79 @@ def _load_paths(entries, cache=None, batch=_batch, sleep=time.sleep,
     """Parsed instances for [(path, blob_sha)], cache-first, chunked, bounded.
 
     Never a silent zero: persistent missing blobs or a blown deadline raise
-    with progress named. Cache saves after each chunk (cold-run progress
-    survives a timeout); one retry per chunk while deadline remains."""
+    with progress named. Cache saves after each (sub-)chunk, so progress
+    survives a timeout. On TimeoutExpired a chunk above BATCH_MIN_CHUNK
+    splits in half instead of retrying whole; a small chunk retries once
+    with a timeout no shorter than its first attempt; the first timeout
+    grants one BATCH_GRACE_S deadline extension. The missing-blob retry
+    goes through the same path, so no raw TimeoutExpired ever escapes
+    (2026-12-20 00:58: residual-budget retry timed out at 8.9s)."""
     cache = _cache_load() if cache is None else cache
     inst_cache = cache.setdefault("inst", {})
     keep = {sha for _p, sha in entries}
     todo = [sha for _p, sha in entries if sha not in inst_cache]
     todo = list(dict.fromkeys(todo))
-    t_end = clock() + deadline_s
-    done = 0
-    for i in range(0, len(todo), BATCH_CHUNK):
-        chunk = todo[i:i + BATCH_CHUNK]
+    state = {"t_end": clock() + deadline_s, "done": 0, "grace": False}
+
+    def fetch(chunk):
         for attempt in (0, 1):
-            left = t_end - clock()
+            left = state["t_end"] - clock()
             if left <= 1:
                 raise RuntimeError(
-                    "demand_stat: batch deadline %ds blown after %d/%d uncached "
+                    "demand_stat: batch deadline %ds%s blown after %d/%d uncached "
                     "blobs (cache saved; rerun resumes) -- refusing a partial count"
-                    % (deadline_s, done, len(todo)))
+                    % (deadline_s, "+%ds grace" % BATCH_GRACE_S if state["grace"] else "",
+                       state["done"], len(todo)))
+            if len(chunk) > BATCH_MIN_CHUNK:
+                timeout = max(2, min(20, left, max(4, left / 3)))
+            elif attempt == 0:
+                timeout = max(2, min(20, left, max(4, left / 2)))
+            else:
+                timeout = max(2, min(20, left))
             try:
-                got, missing = batch(chunk, timeout=max(2, min(20, left)))
-                break
+                got, missing = batch(chunk, timeout=timeout)
             except subprocess.TimeoutExpired:
+                if not state["grace"]:
+                    state["grace"] = True
+                    state["t_end"] += BATCH_GRACE_S
+                if len(chunk) > BATCH_MIN_CHUNK:
+                    mid = len(chunk) // 2
+                    got1, miss1 = fetch(chunk[:mid])
+                    got2, miss2 = fetch(chunk[mid:])
+                    got1.update(got2)
+                    return got1, miss1 + miss2
                 if attempt == 1:
                     raise RuntimeError(
                         "demand_stat: cat-file chunk of %d blobs timed out twice "
                         "(%d/%d uncached done, cache saved; rerun resumes)"
-                        % (len(chunk), done, len(todo)))
+                        % (len(chunk), state["done"], len(todo)))
                 sleep(1)
+                continue
+            except subprocess.CalledProcessError as e:
+                raise RuntimeError(
+                    "demand_stat: cat-file chunk of %d blobs failed (exit %s; "
+                    "%d/%d uncached done, cache saved; rerun resumes)"
+                    % (len(chunk), e.returncode, state["done"], len(todo)))
+            if got:
+                inst_cache.update(got)
+                state["done"] += len(got)
+                save(cache, keep_inst=keep)
+            return got, missing
+
+    for i in range(0, len(todo), BATCH_CHUNK):
+        chunk = todo[i:i + BATCH_CHUNK]
+        got, missing = fetch(chunk)
         if missing:
-            sleep(2)
-            left = t_end - clock()
-            if left <= 1:
-                raise RuntimeError("demand_stat: deadline blown retrying %d missing blobs" % len(missing))
-            got2, missing = batch(missing, timeout=max(2, min(20, left)))
+            left = state["t_end"] - clock()
+            if left > 2:
+                sleep(min(2, left - 2))
+            got2, missing = fetch(missing)
             got.update(got2)
         if missing:
             raise RuntimeError(
                 "demand_stat: %d/%d instance blobs missing (partial-clone "
                 "lazy fetch failed, e.g. %s); refusing to print an undercount"
                 % (len(missing), len(entries), missing[0][:12]))
-        inst_cache.update(got)
-        done += len(chunk)
         save(cache, keep_inst=keep)
     if todo:
         save(cache, keep_inst=keep)
@@ -943,6 +987,70 @@ def selftest():
                                                _saved.append(len(c["inst"]))))
     ok13 = ok13 and _saved[-1] == BATCH_CHUNK * 2 + 5 and "stale" not in _mc["inst"]
     print("selftest TLDR-1932b fast-parse+bounded-fetch+no-silent-zero", "PASS" if ok13 else "FAIL", _fast["side"], _fast["unit"])
+    # 2026-12-20 00:58 plants: (a) a 128-blob chunk that times out whole
+    # under load splits until sub-chunks succeed, all 128 cached, first
+    # attempt capped at deadline/3 (old code: 20s then ~8.9s residual
+    # retry, both whole-chunk, crash); (b) a small chunk needing an 18s
+    # attempt still succeeds via the grace extension (the left/2 first-
+    # attempt cap must not regress it); (c) a TimeoutExpired on the
+    # missing-blob retry is retried, never raw (old code: unguarded batch
+    # call there); (d) persistent timeout at every size raises a named
+    # RuntimeError within deadline+grace, never a raw TimeoutExpired.
+    _tick2, _timeouts = [0.0], []
+    def _large_slow(shas, timeout):
+        _timeouts.append(timeout)
+        if len(shas) > 32:
+            _tick2[0] += timeout
+            raise subprocess.TimeoutExpired("git cat-file", timeout)
+        _tick2[0] += 1
+        return ({s: {"instance_id": s} for s in shas}, [])
+    _big = [("p%d.md" % i, "big%04d" % i) for i in range(BATCH_CHUNK)]
+    _big_cache = {"inst": {}, "fonts": {}}
+    ok15 = len(_load_paths(_big, cache=_big_cache, batch=_large_slow,
+                           sleep=lambda s: None, clock=lambda: _tick2[0],
+                           save=lambda c, keep_inst=None: None)) == BATCH_CHUNK \
+        and len(_big_cache["inst"]) == BATCH_CHUNK \
+        and _timeouts[0] <= BATCH_DEADLINE_S / 3 + 0.01 and _tick2[0] <= BATCH_DEADLINE_S + BATCH_GRACE_S
+    _tick3 = [0.0]
+    def _needs_18(shas, timeout):
+        if timeout < 18:
+            _tick3[0] += timeout
+            raise subprocess.TimeoutExpired("git cat-file", timeout)
+        return ({s: {"instance_id": s} for s in shas}, [])
+    ok15 = ok15 and len(_load_paths(_ent, cache={"inst": {}, "fonts": {}},
+                                    batch=_needs_18, clock=lambda: _tick3[0],
+                                    sleep=lambda s: _tick3.__setitem__(0, _tick3[0] + s),
+                                    save=lambda c, keep_inst=None: None)) == 2
+    _mcalls = []
+    def _missing_times_out(shas, timeout):
+        _mcalls.append(list(shas))
+        if len(_mcalls) == 1:
+            return ({"aaa": {"instance_id": "aaa"}}, ["bbb"])
+        if len(_mcalls) == 2:
+            raise subprocess.TimeoutExpired("git cat-file", timeout)
+        return ({s: {"instance_id": s} for s in shas}, [])
+    ok15 = ok15 and len(_load_paths(_ent, cache={"inst": {}, "fonts": {}},
+                                    batch=_missing_times_out, sleep=lambda s: None,
+                                    save=lambda c, keep_inst=None: None)) == 2
+    _tick4, _timeouts4 = [0.0], []
+    def _always_timeout(shas, timeout):
+        _timeouts4.append(timeout)
+        _tick4[0] += timeout
+        raise subprocess.TimeoutExpired("git cat-file", timeout)
+    try:
+        _load_paths(_big, cache={"inst": {}, "fonts": {}}, batch=_always_timeout,
+                    clock=lambda: _tick4[0],
+                    sleep=lambda s: _tick4.__setitem__(0, _tick4[0] + s),
+                    save=lambda c, keep_inst=None: None)
+        ok15 = False
+    except RuntimeError as _e:
+        ok15 = ok15 and "timed out twice" in str(_e) \
+            and _timeouts4[0] <= BATCH_DEADLINE_S / 3 + 0.01 \
+            and _tick4[0] <= BATCH_DEADLINE_S + BATCH_GRACE_S + 1
+    except subprocess.TimeoutExpired:
+        ok15 = False   # raw timeout escaping is the 00:58 crash shape
+    print("selftest timeout-split+grace+missing-retry", "PASS" if ok15 else "FAIL",
+          "first_timeout=%.1f large_slow_t=%.1f persistent_t=%.1f" % (_timeouts[0], _tick2[0], _tick4[0]))
     # A-1558 plants, both ways: git CLAIMABLE + local IN_REVIEW with claimer
     # counts waiting-review (landing lag, not ready); git CLAIMABLE + local
     # still CLAIMABLE stays ready; local ahead without a claimer is not
@@ -968,7 +1076,7 @@ def selftest():
             and _sla["noema"].get("claimable") == 1
             and not _sla["noema"].get("local_ahead"))
     print("selftest A-1558 landing-lag local-ahead", "PASS" if ok14 else "FAIL", _la_n, _sla)
-    ok = ok and ok2 and ok3 and ok4 and ok5 and ok6 and ok7 and ok8 and ok9 and ok10 and ok11 and ok12 and ok987 and ok13 and ok14
+    ok = ok and ok2 and ok3 and ok4 and ok5 and ok6 and ok7 and ok8 and ok9 and ok10 and ok11 and ok12 and ok987 and ok13 and ok14 and ok15
     print("selftest", "PASS" if ok else "FAIL")
     return 0 if ok else 1
 

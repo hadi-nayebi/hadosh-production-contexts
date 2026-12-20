@@ -1,0 +1,106 @@
+[
+ {
+  "job_id": "TLDR-P0102",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261220-0102.md",
+   "hq/lane_wakeup/Production/20261220-0102.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 43,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 0102 picked none caught up",
+  "enqueued_at": 1797746704.912484
+ },
+ {
+  "job_id": "HOLDREL-0105",
+  "author": "ravi",
+  "files": [
+   "core/jobs/cal_verdict.py",
+   "core/jobs/production_holds.py",
+   "jobs/ctx/HOLDREL-0105.md",
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 97,
+  "lines_removed": 35,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "hold release: Ravi+evidence or hadi_ruling, both-lead rule removed (Hadi 2026-12-20 00:44)",
+  "enqueued_at": 1797746800.4520147
+ },
+ {
+  "job_id": "SPEC-0106a",
+  "author": "ravi",
+  "files": [
+   "hq/_workclaims/jobs-engine.lock",
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "close A-1237 C313 shell-parse gate dfc11b703e9",
+  "enqueued_at": 1797746801.7049394
+ },
+ {
+  "job_id": "TLDR-0107a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/demand_stat.py"
+  ],
+  "deletes": [],
+  "lines_added": 129,
+  "lines_removed": 21,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "demand_stat timeout resilience: split chunk on timeout, grace extension, missing-retry guarded, planted tests",
+  "enqueued_at": 1797746890.138053
+ },
+ {
+  "job_id": "TLDR-P0105",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261220-0105.md",
+   "hq/lane_wakeup/Production/20261220-0105.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Production wakeup 0105 picked none caught up",
+  "enqueued_at": 1797746926.8358412
+ },
+ {
+  "job_id": "SWEEP-0113",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261220-0105-resp.md",
+   "hq/team_ravi/manifesto-20261220-0109__manifesto__0109.md",
+   "hq/team_ravi/production-20261220-0109__production__0109.md"
+  ],
+  "deletes": [],
+  "lines_added": 39,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

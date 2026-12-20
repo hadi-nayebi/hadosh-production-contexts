@@ -6,10 +6,13 @@ File: plans/job_types/_plan_jobs/production_holds.json
               "agreed_by": ["ravi"], "noema_view": "owed", "since": "..."}]}
 A hold binds run_kind production only. Test rounds and calibration instances (id contains "-CAL") stay
 offered: calibration is how a hold is lifted. Released = status "released" (kept for history)
-carrying release_agreed_by with both leads (the hold's own agreed_by never counts),
-release_condition and non-empty release_evidence; a bare status flip is malformed, not a
-release (queueR376: the reader freed production on {"status": "released"} alone, one lead,
-or no evidence — the C173 flip shape). A reheld entry (reheld_at) additionally needs a
+carrying release_condition and an authorising act: Ravi in release_agreed_by with non-empty
+release_evidence, OR a non-empty hadi_ruling recorded in the hold (Hadi 2026-12-20 00:44:
+old style of working is over; Noema stopped 2026-12-19, so a both-lead release is impossible).
+Legacy both-lead release_agreed_by records stay readable (ravi present + evidence satisfies
+the Ravi path). Noema alone never releases. The hold's own agreed_by never counts; a bare
+status flip is malformed, not a release (queueR376: the reader freed production on
+{"status": "released"} alone or no evidence — the C173 flip shape). A reheld entry (reheld_at) additionally needs a
 released_at after the rehold: three live C173 entries still carry the superseded
 2026-12-16 release fields, so flipping status alone would have released them on stale
 evidence (objquest108). Duplicate type
@@ -18,7 +21,7 @@ every production instance refused (a broken hold file must never silently releas
 Readers: mint_followons.plan() (no new production of a held type), lane_wake.pick() (CLAIMABLE
 production of a held type not offered), jobs.mint() (ad-hoc production mints of a held type refused).
 Deviation C173 (Hadi 2026-12-16 12:53 + 13:54); agreed by Noema n-2210.
-Tests: `production_holds.py` (reader, 28 cases); `production_holds.py --selftest-mint [jobs.py]` (engine mint hook, 4 cases;
+Tests: `production_holds.py` (reader, 33 cases); `production_holds.py --selftest-mint [jobs.py]` (engine mint hook, 4 cases;
 FAILS on a jobs.py without the hook).
 """
 import os, json, re
@@ -78,13 +81,21 @@ def load(path=None):
                              > datetime.fromisoformat(str(h["reheld_at"])))
                 except ValueError:
                     fresh = False
-            if not (isinstance(agreed, list) and {"ravi", "noema"} <= set(agreed)
+            ruling = h.get("hadi_ruling")
+            ruling = ruling.strip() if isinstance(ruling, str) else ""
+            evidence = h.get("release_evidence")
+            evidence = evidence.strip() if isinstance(evidence, str) else ""
+            # Authorising act (Hadi 2026-12-20 00:44): Ravi + recorded evidence,
+            # or a Hadi ruling recorded in the hold. Legacy both-lead records
+            # pass via the Ravi path; Noema alone never releases.
+            authorised = bool(ruling) or (isinstance(agreed, list)
+                                          and "ravi" in agreed and bool(evidence))
+            if not (authorised
                     and isinstance(h.get("release_condition"), str)
-                    and h["release_condition"].strip()
-                    and isinstance(h.get("release_evidence"), str)
-                    and h["release_evidence"].strip() and fresh):
-                return {BROKEN: f"{os.path.basename(p)} released hold {t} lacks both-lead "
-                                f"release_agreed_by/release_condition/release_evidence or a "
+                    and h["release_condition"].strip() and fresh):
+                return {BROKEN: f"{os.path.basename(p)} released hold {t} lacks Ravi "
+                                f"release_agreed_by + release_evidence, or a hadi_ruling, "
+                                f"plus release_condition or a "
                                 f"released_at after its rehold: "
                                 f"production refused (fail closed)"}
         return out
@@ -130,7 +141,7 @@ def selftest():
     open(p, "w").write("{not json")
     assert "fail closed" in why_held("X", "production", "X-PROD", load(p)); ok += 1  # 7 broken file refuses all production
     for bad in ({"type": "T", "status": "released"},                                  # 8 bare flip refuses
-                dict(rel, type="T", release_agreed_by=["ravi"]),                      # 9 one lead refuses
+                dict(rel, type="T", release_agreed_by=["noema"]),                     # 9 noema alone refuses
                 dict(rel, type="T", release_evidence="")):                            # 10 no evidence refuses
         json.dump({"holds": [bad]}, open(p, "w"))
         assert "fail closed" in why_held("T", "production", "T-PROD", load(p)), bad; ok += 1
@@ -170,7 +181,22 @@ def selftest():
     os.environ["SZ_PRODUCTION_HOLDS"] = os.path.join(d, "missing.json")
     try: assert BROKEN in load(); ok += 1                                              # 28 env override to missing file refuses
     finally: del os.environ["SZ_PRODUCTION_HOLDS"]
-    print(f"production_holds selftest PASS {ok}/28")
+    json.dump({"holds": [dict(rel, type="T", release_agreed_by=["ravi"])]}, open(p, "w"))
+    assert load(p) == {}; ok += 1                                                      # 29 ravi + evidence releases (2026-12-20 rule)
+    json.dump({"holds": [dict(rel, type="T", release_agreed_by=["ravi"],
+                               release_evidence="  ")]}, open(p, "w"))
+    assert "fail closed" in why_held("T", "production", "T-PROD", load(p)); ok += 1   # 30 ravi without evidence refuses
+    json.dump({"holds": [{"type": "T", "status": "released",
+                          "release_condition": "hadi ruled",
+                          "hadi_ruling": "Hadi 2026-12-20: release it"}]}, open(p, "w"))
+    assert load(p) == {}; ok += 1                                                      # 31 hadi ruling releases
+    json.dump({"holds": [dict(rel, type="T", release_agreed_by=[],
+                               hadi_ruling="   ")]}, open(p, "w"))
+    assert "fail closed" in why_held("T", "production", "T-PROD", load(p)); ok += 1   # 32 empty ruling is no ruling
+    json.dump({"holds": [{"type": "T", "status": "released",
+                          "hadi_ruling": "Hadi 2026-12-20: release it"}]}, open(p, "w"))
+    assert "fail closed" in why_held("T", "production", "T-PROD", load(p)); ok += 1   # 33 ruling still needs release_condition recorded
+    print(f"production_holds selftest PASS {ok}/33")
 
 def selftest_mint(jobs_py=None):
     """Planted: jobs.mint refuses held production, mints test/-CAL, mints after release (fails on an unhooked jobs.py)."""
@@ -182,6 +208,12 @@ def selftest_mint(jobs_py=None):
     work = os.path.join(d, "eng"); os.makedirs(work)
     open(os.path.join(work, "jobs.py"), "w").write(open(jobs_py).read())
     open(os.path.join(work, "production_holds.py"), "w").write(open(ph).read())
+    # jobs.py imports sibling modules (mint_input_gate, ...): copy them too,
+    # else the planted mint dies on import, not on the hold.
+    import glob as _glob, shutil as _sh
+    for _sib in _glob.glob(os.path.join(here, "*.py")):
+        _dst = os.path.join(work, os.path.basename(_sib))
+        if not os.path.exists(_dst): _sh.copyfile(_sib, _dst)
     os.makedirs(os.path.join(d, "types", "pdf")); os.makedirs(os.path.join(d, "inst")); os.makedirs(os.path.join(d, "src"))
     open(os.path.join(d, "src", "t.md"), "w").write("x\n")
     open(os.path.join(d, "types", "pdf", "T-HOLD.md"), "w").write(textwrap.dedent("""\
@@ -189,6 +221,7 @@ def selftest_mint(jobs_py=None):
         type_id: T-HOLD
         version: 3
         kind: atomic
+        children: []
         estimated_minutes: 5
         instance_fill: [objective, source, target_files]
         ---
@@ -210,8 +243,12 @@ def selftest_mint(jobs_py=None):
     assert rc != 0 and "production hold on T-HOLD" in out, out; ok += 1       # 1 held production mint refused
     rc, out = mint("T-HOLD-U4S1-ravi-CAL", "test"); assert rc == 0, out; ok += 1   # 2 calibration mint ok
     rc, out = mint("T-HOLD-U6S1-ravi-R9", "test"); assert rc == 0, out; ok += 1    # 3 test round mint ok
+    # Drain the fixture's open copies: the backlog freeze (cap 2 open/side)
+    # would otherwise refuse case 4 for a reason unrelated to the hold.
+    for _f in _glob.glob(os.path.join(d, "inst", "**", "*"), recursive=True):
+        if os.path.isfile(_f): os.remove(_f)
     json.dump({"holds": [{"type": "T-HOLD", "status": "released",
-                          "release_agreed_by": ["ravi", "noema"],
+                          "release_agreed_by": ["ravi"],
                           "release_condition": "scored non-maker, both agree",
                           "release_evidence": "CAL scored 90"}]}, open(holds, "w"))
     rc, out = mint("T-HOLD-U6S2-ravi-PROD", "production"); assert rc == 0, out; ok += 1  # 4 released hold: production mints
