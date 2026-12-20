@@ -1,0 +1,19 @@
+session_id: prod-worker-20261220-0053-a1
+00:53:56 step 1 RUN ls plans/job_types/ops/OPS-LANE-WAKEUP.md + lane dir tail
+00:53:56 step 1 EXIT 0 type present, previous wake 20261220-0048
+00:54:10 step 2 RUN read OPS-LANE-WAKEUP.md v15 + 20261220-0048.md + plans/AGENTS.md + job_types/AGENTS.md
+00:54:10 step 2 EXIT 0 previous wake picked none, graduation paused Hadi 00:42-00:44
+00:54:30 step 3 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; open; lens --next
+00:54:32 step 3 EXIT 0 seen ok, 45 open asks all REPEATED, lens allocation
+00:54:40 step 4 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo) + census plans/job_instances
+00:54:47 step 4 EXIT 0 fetch 0 FETCH_HEAD 6a87fa2ca1a0 batch 00:52:12; production DONE267 HELD8 CLAIMABLE0, sole CLAIMABLE PDF-SEGMENT-U5-ravi-REG14 run_kind test, SUBMITTED2 IN_REVIEW7 all test, resp-debt6 oldest 20261218-0110
+00:55:00 step 5 RUN read 20261220-0048-resp.md
+00:55:00 step 5 EXIT 0 resp exists but exit: none, no lesson/diagnosis line (A-1443 class)
+00:55:05 step 6 RUN python3 plans/core/jobs/lane_wake.py --help
+00:55:06 step 6 EXIT 0 --top preview available
+00:55:10 step 7 RUN timeout 180 python3 -u plans/core/jobs/lane_wake.py --lane Production --worker Production-0053 --side ravi --run-kind production --top 3
+00:55:25 step 7 EXIT 0 15s; ESCALATION resp-debt debt=6; CANDIDATE/NEXT PDF-SEGMENT-U5-ravi-REG14 test regression offered under --run-kind production
+00:55:30 step 8 DECIDE do not claim: production lane never picks test, graduation paused Hadi 2026-12-20 00:42-00:44, repeat A-135/A-1602; picked none caught up
+00:55:55 step 9 RUN asks.py open | wc -l
+00:55:55 step 9 EXIT 0 45 open, 45 REPEATED
+00:56:00 step 10 RUN write 20261220-0053.md + session log, jobcommit TLDR-P0053

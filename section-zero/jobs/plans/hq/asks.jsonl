@@ -11241,3 +11241,9 @@
 {"ev": "close", "id": "A-1597", "evidence": "PRODHOLD-0045 landed batch 6a87fa2ca1a: sourced production holds OPS-LANE-WAKEUP + PDF-RAISE10 in production_holds.json byte-identical at head, PIPELINE.md 0 RED GRADUATED NO PRODUCTION", "ts": "2026-12-20T05:54:19Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-20T05:54:28Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-20T05:54:29Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-20T05:58:07Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-20T05:58:08Z"}
+{"ev": "close", "id": "A-1481", "evidence": "d0cd0381ae4 SPEC-C476-0055 noema_route_check landed+wired in supervision_check, checker --instances clean, asks.py refuses NOEMA kind, census stopped, enabled crons Ravi-only", "ts": "2026-12-20T05:59:06Z"}
+{"ev": "close", "id": "A-1480", "evidence": "d0cd0381ae4b9fe3363db2e4040f25af8a6ac518", "ts": "2026-12-20T05:59:13Z"}
+{"ev": "seen", "job": "sz-manifesto-hourly", "ts": "2026-12-20T06:00:05Z"}
+{"ev": "lens", "job": "sz-manifesto-hourly", "resp": "growth", "ts": "2026-12-20T06:00:06Z"}
