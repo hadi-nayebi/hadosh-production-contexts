@@ -8,7 +8,7 @@
    "id": "B026",
    "title": "From a line to a plane",
    "unit": "U03",
-   "purpose": "From a line to a plane — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "From a line to a plane \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
     "narration": "On the line, we could arrange these boats by size. On the plane, we can see how they compare both size and history.",
@@ -74,7 +74,7 @@
    "id": "B027",
    "title": "Draw from one center",
    "unit": "U03",
-   "purpose": "Draw from one center — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Draw from one center \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M04",
     "M07"
@@ -128,7 +128,7 @@
      }
     ],
     "keep_legacy_picture": true,
-    "keep_reason": "U3 v5 (plans/context/units/unit-03-APPROVED-v5.pdf, panels_v5) P11-P13: centre dot where the axes cross, three brown arrows draw to galleon/yacht/runabout with dashed projections, projections fade PROVISIONAL: matched from the panel text only, legacy frames NOT yet compared (capture OOM 2026-12-19 19:1x-19:41); confirm on G6 frames before landing."
+    "keep_reason": "U3 v5 P11-P13: centre dot, three brown arrows draw to galleon/yacht/runabout complete by film 182.49 (P12 moment), dashed projections fade on 'single value' (P13). FIX 2026-12-19: arrow/value-mark nodes used film-time w27-* cues under the film clock so they drew late; retimed to L-w27-* local cues (w27-3.733333, verified on G6 mid-frame 5476)."
    },
    "audio": {
     "voice": "clean voice-only file(s), one per line: assets/voice/lines/B026_size-and-history.wav, assets/voice/lines/B027_draw-an-arrow.wav",
@@ -153,7 +153,7 @@
    "id": "B028",
    "title": "Canoe and kayak",
    "unit": "U03",
-   "purpose": "Canoe and kayak — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Canoe and kayak \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M07"
    ],
@@ -205,10 +205,10 @@
    "id": "B029",
    "title": "Two arrows point almost alike",
    "unit": "U03",
-   "purpose": "Two arrows point almost alike — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Two arrows point almost alike \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
-    "narration": "They point almost the same way. Now look at the yacht. It’s larger, and its design is more recent. Its arrow points a different way.",
+    "narration": "They point almost the same way. Now look at the yacht. It\u2019s larger, and its design is more recent. Its arrow points a different way.",
     "caption": "They point almost the same way. Now look at the yacht. It's larger, and its design is more recent. Its arrow points a different way.",
     "on_screen_text": [],
     "on_screen_text_note": "draft: needs Hadi - read from the cut frames"
@@ -271,7 +271,7 @@
     },
     {
      "id": "B029.w12",
-     "word": "It’s",
+     "word": "It\u2019s",
      "onset_s": 3.74
     },
     {
@@ -395,7 +395,7 @@
    "id": "B030",
    "title": "Why directions help",
    "unit": "U03",
-   "purpose": "Why directions help — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Why directions help \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M07"
    ],
@@ -729,14 +729,14 @@
        "revealDown": [
         [
          [
-          "w27-single",
+          "L-w27-single",
           -0.65
          ],
          0
         ],
         [
          [
-          "w27-single",
+          "L-w27-single",
           -0.2
          ],
          1,
@@ -746,14 +746,14 @@
        "opacity": [
         [
          [
-          "w27-value",
+          "L-w27-value",
           -0.2
          ],
          1.0
         ],
         [
          [
-          "w27-value",
+          "L-w27-value",
           0.3
          ],
          0.0,
@@ -787,14 +787,14 @@
        "revealLeft": [
         [
          [
-          "w27-two",
+          "L-w27-two",
           -0.65
          ],
          0
         ],
         [
          [
-          "w27-two",
+          "L-w27-two",
           -0.2
          ],
          1,
@@ -804,14 +804,14 @@
        "opacity": [
         [
          [
-          "w27-value",
+          "L-w27-value",
           -0.2
          ],
          1.0
         ],
         [
          [
-          "w27-value",
+          "L-w27-value",
           0.3
          ],
          0.0,
@@ -1268,14 +1268,14 @@
        "draw": [
         [
          [
-          "w27-single",
+          "L-w27-single",
           -0.5
          ],
          0
         ],
         [
          [
-          "w27-single",
+          "L-w27-single",
           -0.2
          ],
          1,
@@ -1308,14 +1308,14 @@
        "opacity": [
         [
          [
-          "w27-value",
+          "L-w27-value",
           -0.2
          ],
          1.0
         ],
         [
          [
-          "w27-value",
+          "L-w27-value",
           0.3
          ],
          0.0,
@@ -1379,14 +1379,14 @@
        "draw": [
         [
          [
-          "w27-two",
+          "L-w27-two",
           -0.5
          ],
          0
         ],
         [
          [
-          "w27-two",
+          "L-w27-two",
           -0.2
          ],
          1,
@@ -1396,14 +1396,14 @@
        "opacity": [
         [
          [
-          "w27-value",
+          "L-w27-value",
           -0.2
          ],
          1.0
         ],
         [
          [
-          "w27-value",
+          "L-w27-value",
           0.3
          ],
          0.0,
@@ -2097,7 +2097,7 @@
       ],
       "time": [
        [
-        "w27-start",
+        "L-w27-start",
         -0.316667
        ],
        1000000000.0
@@ -2246,14 +2246,14 @@
          "draw": [
           [
            [
-            "w27-start",
+            "L-w27-start",
             -0.316667
            ],
            0
           ],
           [
            [
-            "w27-start",
+            "L-w27-start",
             0.183333
            ],
            1,
@@ -2288,14 +2288,14 @@
          "x": [
           [
            [
-            "w27-start",
+            "L-w27-start",
             -0.316667
            ],
            -32
           ],
           [
            [
-            "w27-start",
+            "L-w27-start",
             0.183333
            ],
            281.0,
@@ -2306,14 +2306,14 @@
          "opacity": [
           [
            [
-            "w27-start",
+            "L-w27-start",
             -0.166667
            ],
            0.0
           ],
           [
            [
-            "w27-start",
+            "L-w27-start",
             -0.099667
            ],
            1.0,
@@ -2340,7 +2340,7 @@
       ],
       "time": [
        [
-        "w27-start",
+        "L-w27-start",
         0.183333
        ],
        1000000000.0
@@ -2514,14 +2514,14 @@
          "draw": [
           [
            [
-            "w27-start",
+            "L-w27-start",
             0.183333
            ],
            0
           ],
           [
            [
-            "w27-start",
+            "L-w27-start",
             0.683333
            ],
            1,
@@ -2556,14 +2556,14 @@
          "x": [
           [
            [
-            "w27-start",
+            "L-w27-start",
             0.183333
            ],
            -32
           ],
           [
            [
-            "w27-start",
+            "L-w27-start",
             0.683333
            ],
            267.0,
@@ -2574,14 +2574,14 @@
          "opacity": [
           [
            [
-            "w27-start",
+            "L-w27-start",
             0.333333
            ],
            0.0
           ],
           [
            [
-            "w27-start",
+            "L-w27-start",
             0.400333
            ],
            1.0,
@@ -2608,7 +2608,7 @@
       ],
       "time": [
        [
-        "w27-start",
+        "L-w27-start",
         0.716667
        ],
        1000000000.0
@@ -2757,14 +2757,14 @@
          "draw": [
           [
            [
-            "w27-start",
+            "L-w27-start",
             0.716667
            ],
            0
           ],
           [
            [
-            "w27-start",
+            "L-w27-start",
             1.216667
            ],
            1,
@@ -2799,14 +2799,14 @@
          "x": [
           [
            [
-            "w27-start",
+            "L-w27-start",
             0.716667
            ],
            -32
           ],
           [
            [
-            "w27-start",
+            "L-w27-start",
             1.216667
            ],
            254.0,
@@ -2817,14 +2817,14 @@
          "opacity": [
           [
            [
-            "w27-start",
+            "L-w27-start",
             0.866667
            ],
            0.0
           ],
           [
            [
-            "w27-start",
+            "L-w27-start",
             0.933667
            ],
            1.0,
@@ -4371,7 +4371,7 @@
       ],
       "time": [
        [
-        "w27-center",
+        "L-w27-center",
         -0.433333
        ],
        1000000000.0
@@ -4392,14 +4392,14 @@
        "scale": [
         [
          [
-          "w27-center",
+          "L-w27-center",
           -0.433333
          ],
          0.35
         ],
         [
          [
-          "w27-center",
+          "L-w27-center",
           -0.133333
          ],
          1.0,
@@ -4413,14 +4413,14 @@
        "opacity": [
         [
          [
-          "w27-center",
+          "L-w27-center",
           -0.433333
          ],
          0.0
         ],
         [
          [
-          "w27-center",
+          "L-w27-center",
           -0.133333
          ],
          1.0,
@@ -16386,46 +16386,46 @@
    "amount": 0.1,
    "attack": 0.15,
    "release": 0.2,
-   "mention": "B029 \"Now look at the YACHT\": /j/ onset 189.6965 scene on playing take ravi-b029 (placeholder-ravi/B029_almost-the-same-way.wav, MIXED + RAVI ONLY, Hadi take held) @187.0065, file 2.690 s ±25 ms: schwa F2 ~1.8 kHz, F1 drops to ~190 Hz at 2.665, F2 palatal plateau ~2.37-2.45 kHz from 2.690, vowel F1 rise 2.795 (row 6153; was 189.7265 = file 2.720, the 400-2500 Hz floor). Replaces the ring node pulse-yacht and drops pulse-origin (arrows not on screen yet). ATOM-PULSE-P4P5-B029-B035",
+   "mention": "B029 \"Now look at the YACHT\": /j/ onset 189.6965 scene on playing take ravi-b029 (placeholder-ravi/B029_almost-the-same-way.wav, MIXED + RAVI ONLY, Hadi take held) @187.0065, file 2.690 s \u00b125 ms: schwa F2 ~1.8 kHz, F1 drops to ~190 Hz at 2.665, F2 palatal plateau ~2.37-2.45 kHz from 2.690, vowel F1 rise 2.795 (row 6153; was 189.7265 = file 2.720, the 400-2500 Hz floor). Replaces the ring node pulse-yacht and drops pulse-origin (arrows not on screen yet). ATOM-PULSE-P4P5-B029-B035",
    "sync": "peak = at + attack = 189.6765 = onset - 20 ms (Hadi pulse rule; PLN-PULSE-RETIME P4). Re-measure if the Hadi clone take replaces the Ravi take."
   }
  },
  "cues": {
   "L-w27-center": [
    "w27-center",
-   -2.133333
+   -3.733333
   ],
   "L-w27-direction": [
    "w27-direction",
-   -2.133333
+   -3.733333
   ],
   "L-w27-meanings": [
    "w27-meanings",
-   -2.133333
+   -3.733333
   ],
   "L-w27-single": [
    "w27-single",
-   -2.133333
+   -3.733333
   ],
   "L-w27-start": [
    "w27-start",
-   -2.133333
+   -3.733333
   ],
   "L-w27-two": [
    "w27-two",
-   -2.133333
+   -3.733333
   ],
   "L-w27-value": [
    "w27-value",
-   -2.133333
+   -3.733333
   ],
   "L-w27-word": [
    "w27-word",
-   -2.133333
+   -3.733333
   ],
   "L-w27-words": [
    "w27-words",
-   -2.133333
+   -3.733333
   ],
   "L-w29-its-arrow": [
    "w29-its-arrow",
@@ -16649,7 +16649,7 @@
    {
     "id": "voice-028",
     "asset": "line-b028",
-    "why": "Voices (J0128): Hadi take of unchanged wording (default, mixed mode); Ravi take length-matched ±3% for Ravi-only mode. B028 Ravi placeholder take (tts speed 123, 5.17 syl/s), speech onset 180.007 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS.",
+    "why": "Voices (J0128): Hadi take of unchanged wording (default, mixed mode); Ravi take length-matched \u00b13% for Ravi-only mode. B028 Ravi placeholder take (tts speed 123, 5.17 syl/s), speech onset 180.007 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS.",
     "gain": 0.8745,
     "voices": {
      "hadi_held": "line-b028",
@@ -16669,7 +16669,7 @@
    {
     "id": "voice-029",
     "asset": "line-b029",
-    "why": "Voices (J0128): Hadi take of unchanged wording (default, mixed mode); Ravi take length-matched ±3% for Ravi-only mode. B029 Ravi placeholder take (tts speed 104, 5.14 syl/s), speech onset 187.006 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS.",
+    "why": "Voices (J0128): Hadi take of unchanged wording (default, mixed mode); Ravi take length-matched \u00b13% for Ravi-only mode. B029 Ravi placeholder take (tts speed 104, 5.14 syl/s), speech onset 187.006 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS.",
     "gain": 0.8737,
     "voices": {
      "hadi_held": "line-b029",
@@ -16705,7 +16705,7 @@
    {
     "id": "voice-031",
     "asset": "line-b031",
-    "why": "Voices (J0128): Hadi take of unchanged wording (default, mixed mode); Ravi take length-matched ±3% for Ravi-only mode. B031 Ravi placeholder take (tts speed 151, 3.49 syl/s), speech onset 206.499 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS.",
+    "why": "Voices (J0128): Hadi take of unchanged wording (default, mixed mode); Ravi take length-matched \u00b13% for Ravi-only mode. B031 Ravi placeholder take (tts speed 151, 3.49 syl/s), speech onset 206.499 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS.",
     "gain": 0.877,
     "voices": {
      "hadi_held": "line-b031",
