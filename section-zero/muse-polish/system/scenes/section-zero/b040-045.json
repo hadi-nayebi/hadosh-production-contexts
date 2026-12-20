@@ -735,7 +735,7 @@
     ],
     "time": [
      287.753755,
-     293.230151
+     293.630151
     ],
     "tracks": {
      "opacity": [
@@ -749,17 +749,17 @@
        "smoothstep"
       ],
       [
-       292.850151,
+       293.230151,
        1
       ],
       [
-       293.230151,
+       293.630151,
        0,
        "smoothstep"
       ]
      ]
     },
-    "why": "UPDF-APPLY-U04-B043 row 11151, stamped Unit 4 P11/P12: ceramic houseboat on the tray front-right beside the cutter, almost the same length; selected-pair 13-arrow flower (b039-map) stays behind it. Fades out at B044 start (B044 picture is row 11161). | W23: box 230x153@(610,505) -> 150x100@(625,535), visible hull ~118px at P11 tray position (was foreground oversize, same boxes that failed B044). | P6 U4-B043-R5: P11 front-rim size box190x127@(640,530) visible hull ~150px."
+    "why": "UPDF-APPLY-U04-B043 row 11151, stamped Unit 4 P11/P12: ceramic houseboat on the tray front-right beside the cutter, almost the same length; selected-pair 13-arrow flower (b039-map) stays behind it. Fades out at B044 start (B044 picture is row 11161). | W23: box 230x153@(610,505) -> 150x100@(625,535), visible hull ~118px at P11 tray position (was foreground oversize, same boxes that failed B044). | P6 U4-B043-R5: P11 front-rim size box190x127@(640,530) visible hull ~150px. | B044 seam fix: held at opacity 1 across the B043->B044 seam, crossfading out in place over 0.4s as the home pair fades in (no blink-out)."
    },
    {
     "id": "b043-cutter",
@@ -773,7 +773,7 @@
     ],
     "time": [
      287.753755,
-     293.230151
+     293.630151
     ],
     "tracks": {
      "opacity": [
@@ -787,11 +787,11 @@
        "smoothstep"
       ],
       [
-       292.850151,
+       293.230151,
        1
       ],
       [
-       293.230151,
+       293.630151,
        0,
        "smoothstep"
       ]
@@ -816,7 +816,7 @@
       ]
      ]
     },
-    "why": "UPDF-APPLY-U04-B043 row 11151, P11: white-and-blue patrol cutter glides left along the tray front rim on 'patrols the coast' (word onsets estimated from the 5.108 s Ravi take proportions), settling beside the houseboat for P12. | W23: box 260x173@(855,490) glide 915->855 -> 170x113 glide 865->800, visible ~140px (P11/P12 scale). | P6: P11 front-rim box210x140 glide915->830 visible ~174px, wake visible from +0.1."
+    "why": "UPDF-APPLY-U04-B043 row 11151, P11: white-and-blue patrol cutter glides left along the tray front rim on 'patrols the coast' (word onsets estimated from the 5.108 s Ravi take proportions), settling beside the houseboat for P12. | W23: box 260x173@(855,490) glide 915->855 -> 170x113 glide 865->800, visible ~140px (P11/P12 scale). | P6: P11 front-rim box210x140 glide915->830 visible ~174px, wake visible from +0.1. | B044 seam fix: held at opacity 1 across the B043->B044 seam, crossfading out in place over 0.4s as the home pair fades in (no blink-out)."
    },
    {
     "id": "b043-wake",
@@ -917,6 +917,48 @@
     "why": "P6 U4-B043-R5 P12: dashed leaders retargeted houseboat plate right edge (388,492)->houseboat toy (705,552) and cutter plate right edge (598,500)->cutter toy (905,548); each source unambiguous (cutter plate relocation to P12 right position is a shared space3d prim in b036-040, outside assigned fragment)."
    },
    {
+    "id": "b043-tip-glow",
+    "type": "path",
+    "time": [
+     287.753755,
+     293.230151
+    ],
+    "path": {
+     "d": "M 715 545 a 10 10 0 1 0 20 0 a 10 10 0 1 0 -20 0 M 740 537 a 10 10 0 1 0 20 0 a 10 10 0 1 0 -20 0",
+     "strokes": [],
+     "fill": {
+      "color": "rgba(64,220,130,0.35)"
+     }
+    },
+    "tracks": {
+     "opacity": [
+      [
+       287.753755,
+       0
+      ],
+      [
+       291.353755,
+       0
+      ],
+      [
+       291.653755,
+       1,
+       "smoothstep"
+      ],
+      [
+       292.850151,
+       1
+      ],
+      [
+       293.230151,
+       0,
+       "smoothstep"
+      ]
+     ]
+    },
+    "why": "P12 fix: small soft glow (r10, 0.35) behind the arrowheads at (725,545)/(750,537) where they almost touch; heads stay crisp (glow painted under the pair)."
+   },
+   {
     "id": "p6-b043-arrow-pair",
     "type": "path",
     "time": [
@@ -924,11 +966,11 @@
      293.230151
     ],
     "path": {
-     "d": "M 489 247 L 690 466 L 685 470 L 718 486 L 705 451 L 700 456 L 499 237 Z M 513 237 L 714 456 L 709 460 L 742 476 L 729 441 L 724 446 L 523 227 Z",
+     "d": "M 491.2 244.1 L 704.0 523.3 L 698.1 527.8 L 725.0 545.0 L 715.6 514.5 L 709.6 519.0 L 496.8 239.9 Z M 515.2 234.1 L 729.1 515.2 L 723.1 519.8 L 750.0 537.0 L 740.6 506.5 L 734.6 511.0 L 520.8 229.9 Z",
      "strokes": [
       {
        "color": "#0f5132",
-       "width": 3,
+       "width": 2,
        "opacity": 0.95
       }
      ],
@@ -992,7 +1034,7 @@
       ]
      ]
     },
-    "why": "P12 (U4-B043-R7 fix) P12 'comes close': TWO distinct arrow shafts (14px, ~10px gap, separate 28px heads) descend from hub (494,242)/(518,232) to tips (718,486)/(742,476) clear of the plates, almost touching directly above the houseboat toy (visible 660-810, top 553); glow at tips, short dashed drop to toy. Leaders/boats/wake unchanged. Root ray prims are space3d in b036-040."
+    "why": "P12 fix 2026-12-19 (U4-S3): two distinct P12-weight arrows (7px shafts, 30px heads) from hub (494,242)/(518,232) to tips (725,545)/(750,537) directly above the houseboat toy (centre 735, roof ~590), tips almost touching; replaces the 14px glow-dot shafts. Descends on 'comes close', held through size/history/speed."
    },
    {
     "id": "p6-b043-tip-drop",
@@ -1002,7 +1044,7 @@
      293.230151
     ],
     "path": {
-     "d": "M 730 498 L 732 548",
+     "d": "M 737 556 L 737 588",
      "strokes": [
       {
        "color": "#205f4d",
@@ -1039,49 +1081,7 @@
       ]
      ]
     },
-    "why": "P12 (U4-B043-R7 fix) P12: short dashed drop from the glowing tips (730,498) straight down to the houseboat toy top (732,548)."
-   },
-   {
-    "id": "b043-tip-glow",
-    "type": "path",
-    "time": [
-     287.753755,
-     293.230151
-    ],
-    "path": {
-     "d": "M 694 492 a 24 24 0 1 0 48 0 a 24 24 0 1 0 -48 0 M 718 482 a 24 24 0 1 0 48 0 a 24 24 0 1 0 -48 0",
-     "strokes": [],
-     "fill": {
-      "color": "rgba(64,220,130,0.55)"
-     }
-    },
-    "tracks": {
-     "opacity": [
-      [
-       287.753755,
-       0
-      ],
-      [
-       291.353755,
-       0
-      ],
-      [
-       291.653755,
-       1,
-       "smoothstep"
-      ],
-      [
-       292.850151,
-       1
-      ],
-      [
-       293.230151,
-       0,
-       "smoothstep"
-      ]
-     ]
-    },
-    "why": "U4-B043-R7 fix P12: green glow centred on the descended tips (718,492)/(742,482) where the pair almost touches directly above the houseboat toy, held size->speed to end; tips light in turn on 'size'/'history'/'speed' = close in all three."
+    "why": "P12 fix: short vertical dashed drop from between the tips (737,556) to the houseboat roof (737,588)."
    },
    {
     "id": "b044-home-glow",
@@ -1175,24 +1175,24 @@
        0
       ],
       [
-       293.63015099999996,
+       293.630151,
        1,
        "smoothstep"
       ],
       [
-       297.808651,
-       1
-      ],
-      [
        298.188651,
-       0,
-       "smoothstep"
+       1
       ]
      ],
      "x": [
       [
        293.230151,
-       615
+       655
+      ],
+      [
+       293.630151,
+       615,
+       "smoothstep"
       ],
       [
        295.580151,
@@ -1211,7 +1211,12 @@
      "y": [
       [
        293.230151,
-       505
+       540
+      ],
+      [
+       293.630151,
+       505,
+       "smoothstep"
       ],
       [
        295.580151,
@@ -1230,7 +1235,12 @@
      "scale": [
       [
        293.230151,
-       1
+       1.19
+      ],
+      [
+       293.630151,
+       1,
+       "smoothstep"
       ],
       [
        295.580151,
@@ -1270,24 +1280,24 @@
        0
       ],
       [
-       293.63015099999996,
+       293.630151,
        1,
        "smoothstep"
       ],
       [
-       297.808651,
-       1
-      ],
-      [
        298.188651,
-       0,
-       "smoothstep"
+       1
       ]
      ],
      "x": [
       [
        293.230151,
-       800
+       850
+      ],
+      [
+       293.630151,
+       800,
+       "smoothstep"
       ],
       [
        295.580151,
@@ -1306,7 +1316,12 @@
      "y": [
       [
        293.230151,
-       515
+       539
+      ],
+      [
+       293.630151,
+       515,
+       "smoothstep"
       ],
       [
        295.580151,
@@ -1325,7 +1340,12 @@
      "scale": [
       [
        293.230151,
-       1
+       1.24
+      ],
+      [
+       293.630151,
+       1,
+       "smoothstep"
       ],
       [
        295.580151,
@@ -1668,12 +1688,12 @@
       ],
       [
        299.638651,
-       925,
+       880,
        "smoothstep"
       ],
       [
        304.162651,
-       925
+       880
       ]
      ],
      "y": [
@@ -1687,12 +1707,12 @@
       ],
       [
        299.638651,
-       520,
+       548,
        "smoothstep"
       ],
       [
        304.162651,
-       520
+       548
       ]
      ],
      "scale": [
@@ -1706,12 +1726,12 @@
       ],
       [
        299.638651,
-       0.8,
+       0.85,
        "smoothstep"
       ],
       [
        304.162651,
-       0.8
+       0.85
       ]
      ]
     },
