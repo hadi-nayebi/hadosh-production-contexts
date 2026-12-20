@@ -7038,13 +7038,13 @@
    "source": "Hadi 2026-12-20 00:58: \"Do you have a rate at which you're completing the units and the assets and based on that can you dashboard start to include an estimate for when each unit will be completed considering that you are working in parallel with multiple workers\"",
    "where": "hidden_files/dashboard/eta.py feeding sz-dashboard-30min Board A; landed in git",
    "status": "PARTIAL",
-   "evidence": "2026-12-20 01:36 eta.py exists local only (hidden_files/dashboard/eta.py 23448B, selftest pass, dashboard cron ETA step added 01:13 first applies 01:31); searched all four branches fresh git jobs c3c303e088e next 50d68564f15 polish ab13d56cd9a dash 3835dd92dba: no eta.py in git, local-only never counts implemented",
+   "evidence": "2026-12-20 01:52 muse/sz-jobs cfb3a442156 plan/dashboard_eta.py 25954B landed, selftest 12 checks (parallel shortens, Blender lock serialises, gate after+Xh), --check-cron PASS but dashboard cron still calls local eta.py not landed copy; main repoint cron, stays PARTIAL",
    "aliases": "",
    "id": "C487",
    "spec_rules": [
     "R-158"
    ],
-   "last_checked": "2026-12-20T01:36"
+   "last_checked": "2026-12-20T01:52"
   }
  ],
  "flows": [

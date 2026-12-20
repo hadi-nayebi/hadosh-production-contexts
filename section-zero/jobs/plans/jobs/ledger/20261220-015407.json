@@ -1,0 +1,19 @@
+[
+ {
+  "job_id": "SPEC-0152a",
+  "author": "ravi",
+  "files": [
+   "plan/GLOSSARY.md",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "glossary: C464 C466 IMPLEMENTED, C487 landed PARTIAL, deviation 332",
+  "enqueued_at": 1797749572.6219392
+ }
+]
