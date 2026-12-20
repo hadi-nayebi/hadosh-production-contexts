@@ -105,7 +105,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U8-noema-R55
 type_version: 17
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'LEGIBILITY anchor round R55 unit-08, noema side: judge the Hadi stamp-80 PDF plans/context/units/unit-08/unit-08-ravi-v31.pdf sha256 df2a23d25f0e723e06498e1ad68b4c72b61e18d4ba5726957f81c3ff969b3cdb
   pinned in plans/context/units/unit-08/STAMPS.md, anchor mode, 23 pages anchor-p1..anchor-p23, min_caption_px 9. Same input both sides. accept_output false. Remint of deleted R54 pair (C62/C69 batch flaw).'
@@ -164,8 +164,8 @@ redo_of: ''
 deadline: ''
 claimed_by: TestB-2033
 claimed_at: '2026-12-20T01:35:39+00:00'
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-20T01:56:09+00:00'
+own_minutes: 20.5
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -261,12 +261,14 @@ history:
 - 2026-12-20T01:29:43+00:00 PLANNED->PENDING minted
 - 2026-12-20T01:34:27+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-20T01:35:39+00:00 CLAIMABLE->CLAIMED by TestB-2033
+- 2026-12-20T01:56:30+00:00 CLAIMED->SUBMITTED kill-scan seal evidence (submit note plans/job_instances/PDF-LEGIBILITY-U8-noema-R55.files/submit.md + 5 deliverable(s) present) past kill_at 2026-12-20T01:55:39+00:00
 kill_at: '2026-12-20T01:55:39+00:00'
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 run_by_other_side: ravi-TestB Ravi-only second copy (Hadi 2026-12-19 16:42), claimable 1m
 paired_makers:
 - TestB
 - Production
+seal_output: plans/job_instances/PDF-LEGIBILITY-U8-noema-R55/checklist.json
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

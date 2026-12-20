@@ -1,0 +1,25 @@
+session_id: ctx-worker-20261219-2045-7f3a
+20:46:22 step 1 RUN cat previous 2036 pair + git fetch
+20:46:36 step 1 EXIT 0 prev pair read, fetch done
+20:46:45 step 2 RUN asks seen/open/lens
+20:46:51 step 2 EXIT 0 asks captured
+20:47:02 step 3 RUN lane_wake Context-2045 claim
+20:50:13 step 3 EXIT 0 lane_wake
+20:50:35 step 4 RUN read instance+segments+transcript+history
+20:50:50 step 4 EXIT 0 history+example read
+20:51:07 step 5 RUN verify pinned blobs at FETCH_HEAD
+20:51:46 step 6 RUN write context_pack+submit
+20:51:46 step 6 EXIT 0 pack+submit written
+20:51:54 step 7 RUN jobs.py run-checks REG63
+20:52:23 step 7 EXIT 0 run-checks
+20:52:31 step 8 RUN jobs.py seal --help
+20:52:33 step 8 EXIT 0 seal help
+20:52:42 step 9 RUN jobs.py seal REG63
+20:53:08 step 9 EXIT 0 seal
+20:53:17 step 10 RUN partner+asks
+20:53:17 step 10 EXIT 0 partner/asks
+20:53:37 DECIDE seal SUBMITTED checks 2/2, partner side-skipped is finding not block
+20:53:37 step 11 RUN write TLDR 2045 + asks
+20:53:38 step 11 EXIT 0 TLDR written
+20:53:48 step 12 RUN jobcommit TLDR-2045
+20:54:21 step 12 EXIT 0 jobcommit

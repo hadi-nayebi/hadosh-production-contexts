@@ -1200,10 +1200,10 @@
    "source": "catalog",
    "where": "context/assets/registry.json",
    "status": "PARTIAL",
-   "evidence": "2026-12-19 16:36 fresh git 4925b26897d: registry 76 entries unit-02..05, U1 not adopted (16:32 check); stays PARTIAL",
+   "evidence": "round39 21:01 fresh git a4695398174: IN PROGRESS registry 925 entries (882+43, 17fe37b4da); adoption continuing, stays PARTIAL",
    "aliases": "",
    "id": "C092",
-   "last_checked": "2026-12-19T16:40",
+   "last_checked": "2026-12-19T21:06",
    "last_checked_by": "ravi r-1481",
    "spec_rules": [
     "R-137"
@@ -2290,7 +2290,7 @@
    "source": "Hadi 2026-12-16 12:29/13:24",
    "where": "RESPOND v10 pass exit",
    "status": "PARTIAL",
-   "evidence": "rechecked 2026-12-19 10:36 fresh git 00ae525417 (glossary_link since 14:42Z no failures, PIPELINE.md stale 11:54Z claimable2 noema/0 ravi awaiting3 stars58/505, no new Hadi msg HADI_SHARED last 22:41, C208 anchor hole noted n-3155), status holds; rechecked 2026-12-19 11:36 fresh git ba506564f6 (glossary_link since 15:36Z no failures, PIPELINE.md stale 11:54Z claimable2 noema/0 ravi awaiting3 stars58/505, no new Hadi message in HADI_SHARED), status holds; rechecked 2026-12-19 16:36 fresh git 4925b26897d (glossary_link since 20:36Z no failures, demand ready 0+0 running 0/0 waiting-review 4+4 stars 58, census 16:33 Ravi 16 whole-video 27.2%), status holds",
+   "evidence": "round39 21:01 fresh git a4695398174: IN PROGRESS no new lesson landing since round38; stays PARTIAL",
    "aliases": "",
    "id": "C165",
    "spec_rules": [
@@ -2299,7 +2299,7 @@
    "spec_prove": {
     "R-35": "runs without lesson == 0"
    },
-   "last_checked": "2026-12-19T16:40",
+   "last_checked": "2026-12-19T21:06",
    "last_checked_by": "ravi r-1262"
   },
   {
@@ -2406,10 +2406,10 @@
    "source": "D31",
    "where": "standards",
    "status": "PARTIAL",
-   "evidence": "2026-12-19 07:25 round33 fresh git 3797e2d606: IN PROGRESS: V43 floor9/typical11; anchor CAL owed; stays PARTIAL; rechecked 2026-12-19 11:36 fresh git ba506564f6 (glossary_link since 15:36Z no failures, PIPELINE.md stale 11:54Z claimable2 noema/0 ravi awaiting3 stars58/505, no new Hadi message in HADI_SHARED), status holds; rechecked 2026-12-19 14:36 fresh git 2ddb45ff302 (glossary_link since 18:36Z no failures, census 38 workers, two boards 14:37), status holds",
+   "evidence": "round39 21:01 fresh git a4695398174: IN PROGRESS V43 floor9/typical11, anchor CAL owed; stays PARTIAL",
    "aliases": "",
    "id": "C172",
-   "last_checked": "2026-12-19T14:54",
+   "last_checked": "2026-12-19T21:06",
    "last_checked_by": "ravi r-1262"
   },
   {
@@ -2420,10 +2420,10 @@
    "source": "Ravi r-1079",
    "where": "calibration rounds",
    "status": "PARTIAL",
-   "evidence": "2026-12-19 07:25 round33 fresh git 3797e2d606: IN PROGRESS: U8 v21 fresh non-maker 80 shown to Hadi 05:57, U6 v16/U7 v17 final-100 candidates paused; no CAL pair >=80 landed, hold not lifted; stays PARTIAL; rechecked 2026-12-19 11:36 fresh git ba506564f6 (glossary_link since 15:36Z no failures, PIPELINE.md stale 11:54Z claimable2 noema/0 ravi awaiting3 stars58/505, no new Hadi message in HADI_SHARED), status holds; rechecked 2026-12-19 14:36 fresh git 2ddb45ff302 (glossary_link since 18:36Z no failures, census 38 workers, two boards 14:37), status holds",
+   "evidence": "round39 2026-12-19 21:01 fresh git a4695398174: IN PROGRESS U8 v36 non-maker83 blind82 landed 422c0c65be, C479 description gate a9ed7f07ba; no CAL >=80 landed, stays PARTIAL",
    "aliases": "",
    "id": "C173",
-   "last_checked": "2026-12-19T14:54",
+   "last_checked": "2026-12-19T21:06",
    "last_checked_by": "ravi r-1481"
   },
   {
@@ -3168,10 +3168,10 @@
    "source": "Hadi 23:51",
    "where": "plan target",
    "status": "DESCRIBED-ONLY",
-   "evidence": "rechecked 2026-12-19 10:36 fresh git 00ae525417 (glossary_link since 14:42Z no failures, PIPELINE.md stale 11:54Z claimable2 noema/0 ravi awaiting3 stars58/505, no new Hadi msg HADI_SHARED last 22:41, C208 anchor hole noted n-3155), status holds; rechecked 2026-12-19 11:36 fresh git ba506564f6 (glossary_link since 15:36Z no failures, PIPELINE.md stale 11:54Z claimable2 noema/0 ravi awaiting3 stars58/505, no new Hadi message in HADI_SHARED), status holds; rechecked 2026-12-19 16:36 fresh git 4925b26897d (glossary_link since 20:36Z no failures, demand ready 0+0 running 0/0 waiting-review 4+4 stars 58, census 16:33 Ravi 16 whole-video 27.2%), status holds",
+   "evidence": "round39 21:01 fresh git a4695398174: IN PROGRESS U9 under20 18:52 + ness-ride 20:07-20:22, U10 paused; no unit measured ~1h end to end, stays DESCRIBED-ONLY",
    "aliases": "",
    "id": "C225",
-   "last_checked": "2026-12-19T16:40"
+   "last_checked": "2026-12-19T21:06"
   },
   {
    "term": "10-hour push",
@@ -3662,7 +3662,7 @@
    "source": "Hadi 2026-12-16 00:19",
    "where": "DESIGN_LOG.md",
    "status": "PARTIAL",
-   "evidence": "rechecked 2026-12-19 10:36 fresh git 00ae525417 (glossary_link since 14:42Z no failures, PIPELINE.md stale 11:54Z claimable2 noema/0 ravi awaiting3 stars58/505, no new Hadi msg HADI_SHARED last 22:41, C208 anchor hole noted n-3155), status holds; rechecked 2026-12-19 11:36 fresh git ba506564f6 (glossary_link since 15:36Z no failures, PIPELINE.md stale 11:54Z claimable2 noema/0 ravi awaiting3 stars58/505, no new Hadi message in HADI_SHARED), status holds; rechecked 2026-12-19 16:36 fresh git 4925b26897d (glossary_link since 20:36Z no failures, demand ready 0+0 running 0/0 waiting-review 4+4 stars 58, census 16:33 Ravi 16 whole-video 27.2%), status holds",
+   "evidence": "round39 21:01 fresh git a4695398174: IN PROGRESS Noema stopped 16:42 D-1642, Ravi-only non-maker review live form (n-3222 stop stands); stays PARTIAL",
    "aliases": "",
    "id": "C260",
    "spec_rules": [
@@ -3673,7 +3673,7 @@
    "spec_prove": {
     "R-43": "SETTLED rows cite n-id"
    },
-   "last_checked": "2026-12-19T16:40",
+   "last_checked": "2026-12-19T21:06",
    "last_checked_by": "ravi r-1462"
   },
   {
@@ -5715,7 +5715,7 @@
    "source": "Hadi \"use your half built production system\" 12:53",
    "where": "mint inputs",
    "status": "PARTIAL",
-   "evidence": "rechecked 2026-12-19 10:36 fresh git 00ae525417 (glossary_link since 14:42Z no failures, PIPELINE.md stale 11:54Z claimable2 noema/0 ravi awaiting3 stars58/505, no new Hadi msg HADI_SHARED last 22:41, C208 anchor hole noted n-3155), status holds; rechecked 2026-12-19 11:36 fresh git ba506564f6 (glossary_link since 15:36Z no failures, PIPELINE.md stale 11:54Z claimable2 noema/0 ravi awaiting3 stars58/505, no new Hadi message in HADI_SHARED), status holds; rechecked 2026-12-19 16:36 fresh git 4925b26897d (glossary_link since 20:36Z no failures, demand ready 0+0 running 0/0 waiting-review 4+4 stars 58, census 16:33 Ravi 16 whole-video 27.2%), status holds",
+   "evidence": "round39 21:01 fresh git a4695398174: IN PROGRESS mint gate landed earlier, stage-input feeding owed; stays PARTIAL",
    "aliases": "",
    "id": "C413",
    "spec_rules": [
@@ -5724,7 +5724,7 @@
    "spec_prove": {
     "R-41": "judge rounds cite stage inputs"
    },
-   "last_checked": "2026-12-19T16:40",
+   "last_checked": "2026-12-19T21:06",
    "last_checked_by": "ravi r-1481"
   },
   {
@@ -5735,7 +5735,7 @@
    "source": "Hadi 2026-12-16 16:14 \"what is a composition problem, what is a arrangement problem, what is a aesthetic and visual quality problem\" (D39, r-1187)",
    "where": "plan/calibration/panel-image/STANDARD_THREE_AXES.md -> PANEL-IMAGE/SEG-IMAGE skill + CAL",
    "status": "PARTIAL",
-   "evidence": "rechecked 2026-12-19 10:36 fresh git 00ae525417 (glossary_link since 14:42Z no failures, PIPELINE.md stale 11:54Z claimable2 noema/0 ravi awaiting3 stars58/505, no new Hadi msg HADI_SHARED last 22:41, C208 anchor hole noted n-3155), status holds; rechecked 2026-12-19 11:36 fresh git ba506564f6 (glossary_link since 15:36Z no failures, PIPELINE.md stale 11:54Z claimable2 noema/0 ravi awaiting3 stars58/505, no new Hadi message in HADI_SHARED), status holds; rechecked 2026-12-19 16:36 fresh git 4925b26897d (glossary_link since 20:36Z no failures, demand ready 0+0 running 0/0 waiting-review 4+4 stars 58, census 16:33 Ravi 16 whole-video 27.2%), status holds",
+   "evidence": "round39 21:01 fresh git a4695398174: IN PROGRESS axes in type, C479 description gate a9ed7f07ba; approved CAL re-run not landed, stays PARTIAL",
    "aliases": "D39",
    "id": "C414",
    "spec_rules": [
@@ -5744,7 +5744,7 @@
    "spec_prove": {
     "R-54": "CAL score file carries 3 separate axis scores; no averaged verdict"
    },
-   "last_checked": "2026-12-19T16:40",
+   "last_checked": "2026-12-19T21:06",
    "last_checked_by": "ravi r-1272"
   },
   {
@@ -5819,7 +5819,7 @@
    "source": "Hadi 2026-12-16 17:56 \"their reporting makes visible your flaws in your supervising abilities and request for changing a strategy... ask for a job to be minted for it a worker to be assigned\" (r-1253, D49)",
    "where": "hq/ASK_CONTRACT.md + hq/asks.py + all 9 sz cron bodies",
    "status": "PARTIAL",
-   "evidence": "rechecked 2026-12-19 10:36 fresh git 00ae525417 (glossary_link since 14:42Z no failures, PIPELINE.md stale 11:54Z claimable2 noema/0 ravi awaiting3 stars58/505, no new Hadi msg HADI_SHARED last 22:41, C208 anchor hole noted n-3155), status holds; rechecked 2026-12-19 11:36 fresh git ba506564f6 (glossary_link since 15:36Z no failures, PIPELINE.md stale 11:54Z claimable2 noema/0 ravi awaiting3 stars58/505, no new Hadi message in HADI_SHARED), status holds; rechecked 2026-12-19 16:36 fresh git 4925b26897d (glossary_link since 20:36Z no failures, demand ready 0+0 running 0/0 waiting-review 4+4 stars 58, census 16:33 Ravi 16 whole-video 27.2%), status holds",
+   "evidence": "round39 21:01 fresh git a4695398174: IN PROGRESS open asks 0 this run, allocation lens finding routed as ask; stays PARTIAL",
    "aliases": "",
    "id": "C418",
    "spec_rules": [
@@ -5829,7 +5829,7 @@
    "spec_prove": {
     "R-58": "every sz report carries asks/lens lines; repeated asks re-print"
    },
-   "last_checked": "2026-12-19T16:40"
+   "last_checked": "2026-12-19T21:06"
   },
   {
    "term": "Sourced ranges, never arbitrary numbers",
@@ -5839,7 +5839,7 @@
    "source": "Hadi 2026-12-16 17:59 \"stop choosing arbitrary numbers, choose ranges based on studies... This is a job for your learning section to learn these concepts and improve the context\" (r-1258)",
    "where": "video.json standards + learning research -> standards context; judge skills",
    "status": "PARTIAL",
-   "evidence": "rechecked 2026-12-19 10:36 fresh git 00ae525417 (glossary_link since 14:42Z no failures, PIPELINE.md stale 11:54Z claimable2 noema/0 ravi awaiting3 stars58/505, no new Hadi msg HADI_SHARED last 22:41, C208 anchor hole noted n-3155), status holds; rechecked 2026-12-19 11:36 fresh git ba506564f6 (glossary_link since 15:36Z no failures, PIPELINE.md stale 11:54Z claimable2 noema/0 ravi awaiting3 stars58/505, no new Hadi message in HADI_SHARED), status holds; rechecked 2026-12-19 16:36 fresh git 4925b26897d (glossary_link since 20:36Z no failures, demand ready 0+0 running 0/0 waiting-review 4+4 stars 58, census 16:33 Ravi 16 whole-video 27.2%), status holds",
+   "evidence": "round39 21:01 fresh git a4695398174: IN PROGRESS no sourced-range landing since round38; stays PARTIAL",
    "aliases": "",
    "id": "C419",
    "spec_rules": [
@@ -5848,7 +5848,7 @@
    "spec_prove": {
     "R-59": "each standards number carries study source + range; approved anchors pass"
    },
-   "last_checked": "2026-12-19T16:40"
+   "last_checked": "2026-12-19T21:06"
   },
   {
    "term": "Hand-off mark on the job",

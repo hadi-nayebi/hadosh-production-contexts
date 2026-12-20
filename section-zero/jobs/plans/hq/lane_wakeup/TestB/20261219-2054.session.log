@@ -1,0 +1,16 @@
+session_id: testb-worker-20261219-2054-24726fa4
+20:55:05 step 1 RUN git fetch muse/sz-jobs; read OPS-LANE-WAKEUP v15 and prev TestB 2033/2027
+20:55:05 step 1 EXIT 0 fresh head 449db31b866; prev 2033 BLOCKED seal refused, no resp yet
+20:55:05 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2054 --side ravi --claim
+20:56:57 step 2 EXIT 0 REVIEW PDF-SEG-CONTEXT-U12S3-noema-REG62 cross-review fallback; live own R55; resp-debt 12
+20:56:57 step 3 RUN asks seen/open/lens sz-testb-lane-tldr
+20:57:12 step 3 EXIT 0 seen/open/lens=allocation
+20:57:12 step 4 RUN read REG62 instance+partner+pack+submit+type
+20:57:31 step 4 EXIT 0 pack 13 claims partner 14, balloons identical, carry_in/cite differ
+20:57:31 step 5 RUN deliverable checks verbatim + grep transcript B100 + segments S3
+20:59:04 step 5 EXIT 0 checks 2/2; transcript B100.2-B100.4 exact; segments S3 P7-P9
+20:59:04 step 6 RUN cite sha resolve + standards grep + queue census
+20:59:04 step 6 EXIT 0 cite e2928535 blob f3992f44=pinned transcript; 13-arrows/narration in standards; IN_REVIEW 5 CLAIMED 1 (R55 TestB-2033)
+20:59:04 DECIDE recommend verdict yes: sample 5/5 (Purpose,S3 map,P7 balloon,P8 visual,13-arrows), partner diffs minor wording/extra claim/cite sha
+20:59:04 step 7 RUN write TLDR 2054 and jobcommit TLDR-B2054
+20:59:45 step 7 EXIT 0 TLDR written

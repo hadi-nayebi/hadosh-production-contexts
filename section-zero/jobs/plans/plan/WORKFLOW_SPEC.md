@@ -522,8 +522,8 @@ Loop: MINT → PICK → RUN → TLDR → REVIEW (side-chat) → CROSS (leads) �
   - prove: `nine PDFs in fresh git, non-maker scores >=80 each, Hadi stamps in story order`
 - **R-112** Zero bottlenecks, deliver on time sole purpose; competing report work pauses for a deadline
   - Hadi: "Your core responsibility is to leave zero bottlenecks... deliver on time" 22:32; "Pause the report jobs until 23:30" 22:35
-  - where: AGENTS/SOUL; sprint allocation; deadline mode
-  - prove: `deadline mode gate refuses competing work; bottleneck queues at zero or named Hadi gate at delivery`
+  - where: hq/deadline_gate.py + hq/DEADLINE.json + hq/DEADLINE_MODE.md (hook line for report cron bodies); AGENTS/SOUL
+  - prove: `deadline_gate.py --selftest PASS (planted deadline refuses report jobs, mint/approve/pickup never pause); queues named by deadline_gate.py queues`
 - **R-113** PDFs made only by graduated jobs in chain order; shortcuts disclosed, records landed
   - Hadi: "Are you going to use the jobs that you graduated to make the PDFs?" 22:37 (r-2115)
   - where: graduated PDF types; production instances
@@ -690,3 +690,17 @@ Loop: MINT → PICK → RUN → TLDR → REVIEW (side-chat) → CROSS (leads) �
   - Hadi: "I want to understand the score overall on unit one in all aspects to unit eight" 18:29
   - where: dashboard DELIVERABLES board + census
   - prove: `board shows per-unit PDF/assets/JSON % recomputed from raw counts, current run`
+
+## NESS RIDE; VISUAL FIRST; SEGMENT ASSETS (2026-12-19 20:07-20:22)
+- **R-147** Ness ride on one line through local origins (grid emerges near, dashed bundle behind, labels stack, bend revealed on zoom-back, no spheres on tips)
+  - Hadi: ness-ride correction 20:07; hand sketches 20:14; bendy reveal 20:19-20:21
+  - where: HADI_DESCRIPTION U9/U10, sketches/Blender scene, scorer checks
+  - prove: `description-check elements cover each ride element; sketches/scene pass non-maker check against them`
+- **R-148** Visual layer first; camera pace never compressed to transcript; gaps marked, timing filled later
+  - Hadi: 20:22 visual-first ruling
+  - where: beat JSON gap marks, build briefs, timing checker
+  - prove: `every beat needing extra time carries a gap mark; no build compresses camera pace to fit lines`
+- **R-149** Each transcript segment shows only its own assets; main character (ness direction) is the sole through-riding exception
+  - Hadi: 20:19-20:21
+  - where: beat JSON asset lists, HADI_DESCRIPTION, checker
+  - prove: `segment asset lists contain only segment assets plus ness main character`

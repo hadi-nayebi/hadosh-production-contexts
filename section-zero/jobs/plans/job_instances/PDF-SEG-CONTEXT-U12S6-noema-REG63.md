@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U12S6-noema-REG63
 type_version: 12
-lifecycle: CLAIMABLE
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION round REG63 (graduated PDF-SEG-CONTEXT v12 re-tested; run_kind test, no star, accept_output false). Input: unit-12 S6 (panels P13,P14; beats B102,B102.1, no consolidations) from DONE
   PDF-SEGMENT-U12-ravi-PROD segments.json; segment_index 6 of 7, prev S5; no prior SEG-CONTEXT test/regression pair on unit-12 S6 (only ravi-PROD pack). Aspect: exact panel/beat lines and S5->S6 hand-off
@@ -105,10 +105,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: Production-2052
+claimed_at: '2026-12-20T01:54:59+00:00'
+done_at: '2026-12-20T01:59:42+00:00'
+own_minutes: 4.7
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -158,8 +158,26 @@ critique:
 history:
 - 2026-12-20T01:33:53+00:00 PLANNED->PENDING minted
 - 2026-12-20T01:37:40+00:00 PENDING->CLAIMABLE inputs ready
-maker_run: ''
-kill_at: ''
+- 2026-12-20T01:54:59+00:00 CLAIMABLE->CLAIMED by Production-2052
+- 2026-12-20T01:59:42+00:00 CLAIMED->RUNNING
+- 2026-12-20T01:59:42+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U12S6-noema-REG63/context_pack.md
+- 2026-12-20T02:03:29+00:00 SUBMITTED->IN_REVIEW side-review yes by Production-agent
+maker_run: Production-2052
+kill_at: '2026-12-20T02:14:59+00:00'
+run_by_other_side: ravi-Production Ravi-only second copy (Hadi 2026-12-19 16:42), claimable 17m
+paired_makers:
+- Production
+- Context
+seal_output: plans/job_instances/PDF-SEG-CONTEXT-U12S6-noema-REG63/context_pack.md
+side_review:
+  by: Production-agent
+  verdict: 'yes'
+  evidence: 'sampled 5: (1) checks 2/2 (2) panels P13-P14 (3) pin 449db31b (4) no S7 (5) standards whole; wrong-count 0/5, cites 449db31b resolved'
+  at: '2026-12-20T02:03:29+00:00'
+side_reviews:
+- by: Production-agent
+  verdict: 'yes'
+  at: '2026-12-20T02:03:29+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

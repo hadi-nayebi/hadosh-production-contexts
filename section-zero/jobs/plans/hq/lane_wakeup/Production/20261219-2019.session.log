@@ -1,0 +1,20 @@
+session_id: prod-worker-20261219-2019-a7f3
+20:19:04 step 1 RUN cd ~/workspace/section-zero/polish && date; ls; head OPS-LANE-WAKEUP.md
+20:19:10 step 1 EXIT 0 type v15 read
+20:19:40 step 2 RUN git fetch repo muse/sz-jobs; asks seen/open/lens; read prev wake 2012
+20:20:08 step 2 EXIT 0 fresh head 3d22e54c asks seen/open lens=growth prev 2012 read
+20:20:08 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2019 --side ravi --run-kind production --claim
+20:21:24 step 3 EXIT 5 critique pass1 PDF-LEGIBILITY-U8-ravi-R54 resp-debt6 blocked R56/R57
+20:21:24 step 4 RUN mint_critique audit PDF-LEGIBILITY-U8-ravi-R54; read instance+pair
+20:21:43 step 4 EXIT 0 audit PENDING C3 no pair C62 submit not target C69 pdf_sha mismatch
+20:21:43 step 5 RUN verify pins/sha/STAMPS/record/targets/deps/panel_ids/census
+20:22:06 step 5 EXIT 0 4/4 source pins match git hash-object, sha256 df2a23 matches STAMPS+record, panel_ids 23, submit.md absent target_files
+20:22:06 step 6 RUN census lifecycle/run_kind + record critique pass1 flagged
+20:22:34 step 6 EXIT 0 production DONE267 HELD37 0 claimable/submitted; critique pass1 flagged ENG-critique-20221326 queued
+20:22:34 step 7 RUN asks.py add MINT C317 R54 pair/submit/pdf_sha
+20:23:09 step 7 EXIT 0 ask A-1545 added; open asks 35 repeated 33
+20:23:09 DECIDE critique flagged not clean: C3/C62/C69 block run as minted
+20:23:09 step 8 RUN write TLDR 20261219-2019.md and jobcommit TLDR-P2019
+20:23:09 step 8 EXIT 0 TLDR written
+20:23:09 step 9 RUN python3 plans/context/jobcommit.py TLDR-P2019 critique-flagged-R54 --files TLDR session instance asks
+20:23:36 step 9 EXIT 0 jobcommit TLDR-P2019 (see output above)

@@ -1504,6 +1504,8 @@ ROWLESS_OK = (re.compile(r'^job_types/(?!.*job_instances/).+'),
               re.compile(r'^hq/inbox_ravi/[A-Za-z0-9_.-]+-submit\.md$'),  # 2350 F2: submit note rowless
               re.compile(r'^hq/_workclaims/[a-z0-9][a-z0-9-]*\.lock$'),  # MAIN-1905r: rule 16 demands the work-claim lock in the same commit set, yet the lock itself was refused rowless (lane_wake edit unpushable)
               re.compile(r'^context/assets/registry(-test-(ravi|noema))?\.json$'),  # MAIN-1743a: asset registry + per-side test copies (r-1230/n-2251) are job-system state; seed/entry commits refused rowless without this
+              re.compile(r'^hq/DEADLINE\.json$'),  # C450/R-112: deadline-mode record (deadline_gate.py is the only writer), exact path rowless
+              re.compile(r'^hq/DEADLINE_MODE\.md$'),  # C450/R-112: deadline-mode hook doc beside the gate, exact path rowless
               re.compile(r'^context/pusher_supervise\.sh$'),  # A-446: pusher supervisor/watchdog script, same shared-script class as *.py; watchdog fix refused rowless 'no job file' 2026-12-17, exact path rowless
               re.compile(r'^(?!jobs/|job_instances/|context/B\d)[A-Za-z0-9_./-]+\.py$'))
 
@@ -1567,6 +1569,9 @@ def test_rowless():
         ['context/assets/registry.json','context/assets/registry-test-ravi.json',
          'context/assets/registry-test-noema.json','job_instances/X-1.md'])
         and not rowless_ok(['context/assets/other.json']))
+    case('deadline record+doc allowed, look-alike refused', rowless_ok(
+        ['hq/DEADLINE.json', 'hq/DEADLINE_MODE.md', 'hq/deadline_gate.py'])
+        and not rowless_ok(['hq/DEADLINE.json.bak']))
     case('glossary refresh allowed, other plan json refused', rowless_ok(
         ['plan/glossary.json','plan/GLOSSARY.md','plan/WORKFLOW_SPEC.md'])
         and not rowless_ok(['plan/other_queue.json']))

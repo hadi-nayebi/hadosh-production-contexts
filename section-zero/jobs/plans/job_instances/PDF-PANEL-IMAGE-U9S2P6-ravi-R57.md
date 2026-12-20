@@ -127,7 +127,7 @@ drafted_by: 'Ravi v13 baked-lettering gate (deviation C416: pdf_panel_checks let
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U9S2P6-ravi-R57
 type_version: 14
-lifecycle: BLOCKED
+lifecycle: INVALIDATED
 held_on: 'step 2 arrow count: thirteen-arrow objects, counted_overlays [], attempt1 ~11/object, attempt2 ~11-12/object; skill floor forbids sealing wrong count, no third iteration; route mint/prompt owner
   overlay-drawn arrows or brief without exact per-object count (A-1528)'
 objective: 'REGRESSION round R57 (graduated PDF-PANEL-IMAGE re-tested at current version; run_kind test, no star, accept_output false): panel P6 image Unit 9 S2 from DONE PDF-SEG-DRAFT-U9S2-ravi-REG53 brief/prompt
@@ -259,8 +259,11 @@ history:
 - 2026-12-20T00:46:30+00:00 CLAIMABLE->CLAIMED by Production-1944
 - '2026-12-20T00:52:54+00:00 CLAIMED->BLOCKED step 2 arrow count: thirteen-arrow objects, counted_overlays [], attempt1 ~11/object, attempt2 ~11-12/object; skill floor forbids sealing wrong count, no third
   iteration; route mint/prompt owner overlay-drawn arrows or brief without exact per-object count (A-1528)'
-kill_at: '2026-12-20T01:06:30+00:00'
+- '2026-12-20T01:50:03+00:00 BLOCKED->INVALIDATED batch flaw A-1527/A-1528/A-1531/A-1535/A-1541: thirteen-arrow multi-rig brief minted counted_overlays=[] with phantom overlay-spec/record targets (gate
+  C75); deleted whole, reminted R58/R59 counted multi-rig under type v15, never hand-repaired'
+kill_at: '2026-12-20T02:03:39+00:00'
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+paused_minutes: 57.1
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept

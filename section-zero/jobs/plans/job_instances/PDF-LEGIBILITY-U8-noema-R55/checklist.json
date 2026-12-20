@@ -1,0 +1,192 @@
+{
+ "pdf_sha": "df2a23d25f0e723e06498e1ad68b4c72b61e18d4ba5726957f81c3ff969b3cdb",
+ "reader_run": "TestB-2033",
+ "render_width_px": 400,
+ "measure_method": "render-cap-height",
+ "panels": [
+  {
+   "panel_id": "anchor-p1",
+   "verdict": "fail",
+   "rule": "V43",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "raster-hand-lettered",
+   "caption_px": null
+  },
+  {
+   "panel_id": "anchor-p2",
+   "verdict": "fail",
+   "rule": "V43",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "raster-hand-lettered",
+   "caption_px": null
+  },
+  {
+   "panel_id": "anchor-p3",
+   "verdict": "pass",
+   "rule": "V43",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "raster-hand-lettered",
+   "caption_px": 4
+  },
+  {
+   "panel_id": "anchor-p4",
+   "verdict": "pass",
+   "rule": "V43",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "raster-hand-lettered",
+   "caption_px": 4
+  },
+  {
+   "panel_id": "anchor-p5",
+   "verdict": "pass",
+   "rule": "V43",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "raster-hand-lettered",
+   "caption_px": 4
+  },
+  {
+   "panel_id": "anchor-p6",
+   "verdict": "pass",
+   "rule": "V43",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "raster-hand-lettered",
+   "caption_px": 4
+  },
+  {
+   "panel_id": "anchor-p7",
+   "verdict": "pass",
+   "rule": "V43",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "raster-hand-lettered",
+   "caption_px": 4
+  },
+  {
+   "panel_id": "anchor-p8",
+   "verdict": "pass",
+   "rule": "V43",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "raster-hand-lettered",
+   "caption_px": 4
+  },
+  {
+   "panel_id": "anchor-p9",
+   "verdict": "pass",
+   "rule": "V43",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "raster-hand-lettered",
+   "caption_px": 4
+  },
+  {
+   "panel_id": "anchor-p10",
+   "verdict": "pass",
+   "rule": "V43",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "raster-hand-lettered",
+   "caption_px": 4
+  },
+  {
+   "panel_id": "anchor-p11",
+   "verdict": "pass",
+   "rule": "V43",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "raster-hand-lettered",
+   "caption_px": 4
+  },
+  {
+   "panel_id": "anchor-p12",
+   "verdict": "pass",
+   "rule": "V43",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "raster-hand-lettered",
+   "caption_px": 4
+  },
+  {
+   "panel_id": "anchor-p13",
+   "verdict": "pass",
+   "rule": "V43",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "raster-hand-lettered",
+   "caption_px": 4
+  },
+  {
+   "panel_id": "anchor-p14",
+   "verdict": "pass",
+   "rule": "V43",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "raster-hand-lettered",
+   "caption_px": 4
+  },
+  {
+   "panel_id": "anchor-p15",
+   "verdict": "pass",
+   "rule": "V43",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "raster-hand-lettered",
+   "caption_px": 4
+  },
+  {
+   "panel_id": "anchor-p16",
+   "verdict": "pass",
+   "rule": "V43",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "raster-hand-lettered",
+   "caption_px": 4
+  },
+  {
+   "panel_id": "anchor-p17",
+   "verdict": "pass",
+   "rule": "V43",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "raster-hand-lettered",
+   "caption_px": 4
+  },
+  {
+   "panel_id": "anchor-p18",
+   "verdict": "fail",
+   "rule": "V43",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "raster-hand-lettered",
+   "caption_px": null
+  },
+  {
+   "panel_id": "anchor-p19",
+   "verdict": "fail",
+   "rule": "V43",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "raster-hand-lettered",
+   "caption_px": null
+  },
+  {
+   "panel_id": "anchor-p20",
+   "verdict": "fail",
+   "rule": "V43",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "raster-hand-lettered",
+   "caption_px": null
+  },
+  {
+   "panel_id": "anchor-p21",
+   "verdict": "fail",
+   "rule": "V43",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "raster-hand-lettered",
+   "caption_px": null
+  },
+  {
+   "panel_id": "anchor-p22",
+   "verdict": "fail",
+   "rule": "V43",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "raster-hand-lettered",
+   "caption_px": null
+  },
+  {
+   "panel_id": "anchor-p23",
+   "verdict": "fail",
+   "rule": "V43",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "raster-hand-lettered",
+   "caption_px": null
+  }
+ ]
+}

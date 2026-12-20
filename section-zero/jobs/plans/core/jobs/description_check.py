@@ -24,7 +24,12 @@ Rules (deterministic, exit 1 = refused):
   * if any element is FAIL or NOT SHOWN, a stated score (`score: N` or
     `Score: N/100`) must be < 80 — a PDF that misses Hadi's description
     cannot be stamped-ready;
-  * a verdict with no checks section at all refuses (the planted case).
+  * a verdict with no checks section at all refuses (the planted case);
+  * C480/C481/C482 (Hadi 2026-12-19 20:07-20:22) are pinned: the Unit 9
+    elements D09-12..14 and Unit 10 elements D10-14..19 must exist in the
+    description with their defining content (ness ride / visual-first gap
+    marks / segment-only assets) — deleting or gutting one refuses every
+    verdict for that unit, so the elements cannot silently drop out.
 
 Usage:
   description_check.py --unit 10 --verdict score-v3.md [--description PATH]
@@ -44,6 +49,23 @@ import os, re, sys, tempfile
 from pathlib import Path
 
 ELEM = re.compile(r"^- \[(D\d{2}-\d{2})\]", re.M)
+ELEM_LINE = re.compile(r"^- \[(D\d{2}-\d{2})\] (.+)$", re.M)
+
+# C480/C481/C482 pinned elements: id -> substrings (lowercase) its
+# description line must carry. A verdict is refused if a pinned element
+# is absent from the description or gutted of its defining content.
+PINNED = {
+    "D09-12": ("c480", "ness", "13", "boat cluster", "no sphere"),
+    "D09-13": ("c481", "never compressed", "gap", "transcript"),
+    "D09-14": ("c482", "only its own assets", "sole exception", "ness"),
+    "D10-14": ("c480", "one line", "invisible centre", "no sphere"),
+    "D10-15": ("c480", "green grid", "skyscraper", "dashed behind the grid", "single line"),
+    "D10-16": ("c480", "above the line", "under the line", "boat", "invention", "idea"),
+    "D10-17": ("c480", "looked straight", "bent at every local origin"),
+    "D10-18": ("c481", "never compressed", "gap", "transcript"),
+    "D10-19": ("c482", "only its own assets", "sole exception", "ness"),
+}
+PINNED_UNITS = {"D09", "D10"}
 CHECK = re.compile(r"^- (D\d{2}-\d{2}): (PASS|FAIL|NOT SHOWN) [—-] (.+)$", re.M)
 SCORE = re.compile(r"^(?:score|Score):\s*(\d{1,3})(?:/100)?\s*$", re.M)
 
@@ -99,6 +121,19 @@ def check(desc_text, verdict_text, score=None):
     bound score) overrides any score line inside the verdict text."""
     try: ids = elements(desc_text)
     except ValueError as e: return [str(e)]
+    pinned_out = []
+    if ids and ids[0][:3] in PINNED_UNITS:
+        lines = dict(ELEM_LINE.findall(desc_text))
+        for pid, needles in PINNED.items():
+            if not pid.startswith(ids[0][:3]): continue
+            if pid not in ids:
+                pinned_out.append(f"pinned element {pid} (C480/C481/C482) missing from description")
+            else:
+                body = lines.get(pid, "").lower()
+                missing = [s for s in needles if s not in body]
+                if missing:
+                    pinned_out.append(f"pinned element {pid} gutted: description line lacks {missing}")
+    if pinned_out: return pinned_out
     if "HADI_DESCRIPTION checks" not in verdict_text:
         return ["verdict has no 'HADI_DESCRIPTION checks' section — scorer did not check against Hadi's description"]
     found = CHECK.findall(verdict_text)
@@ -155,6 +190,28 @@ def selftest():
         if p.exists():
             ids = elements(p.read_text()); n += 1
             print(f"  ok unit-{unit} HADI_DESCRIPTION.md parses: {len(ids)} elements")
+    # C480/C481/C482 planted cases on the real descriptions: a verdict
+    # missing any pinned element refuses; a description with a pinned
+    # element deleted or gutted refuses even a complete verdict.
+    for unit in ("09", "10"):
+        p = here.parents[2] / "context" / "units" / f"unit-{unit}" / "HADI_DESCRIPTION.md"
+        if not p.exists(): continue
+        text = p.read_text(); ids = elements(text)
+        full = "score: 85\n## HADI_DESCRIPTION checks\n" + "".join(
+            f"- {i}: PASS — seen clearly in the panels shown\n" for i in ids)
+        assert not check(text, full), f"unit-{unit} complete verdict must pass: {check(text, full)}"; n += 1
+        for pid in [i for i in ids if i in PINNED]:
+            omitted = full.replace(f"- {pid}: PASS — seen clearly in the panels shown\n", "")
+            assert check(text, omitted), f"unit-{unit} verdict missing {pid} must refuse"; n += 1
+            stripped = "\n".join(l for l in text.splitlines()
+                                 if not l.startswith(f"- [{pid}]")) + "\n"
+            assert check(stripped, full), f"unit-{unit} description without {pid} must refuse"; n += 1
+            gutted = text.replace(next(l for l in text.splitlines()
+                                       if l.startswith(f"- [{pid}]")),
+                                  f"- [{pid}] something vague")
+            assert check(gutted, full), f"unit-{unit} description with {pid} gutted must refuse"; n += 1
+        print(f"  ok unit-{unit} C480/C481/C482 pinned: complete verdict passes, "
+              f"missing/gutted pinned elements refused")
     found = find_description(["job_instances/PDF-ASSEMBLE-U10-ravi-R4/unit-10.pdf"])
     assert found and found.endswith("unit-10/HADI_DESCRIPTION.md"), found; n += 1
     print(f"  ok find_description auto-discovers unit-10 description from PDF path")

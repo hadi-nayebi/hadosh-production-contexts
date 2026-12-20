@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U12S6-ravi-REG63
 type_version: 12
-lifecycle: CLAIMABLE
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION round REG63 (graduated PDF-SEG-CONTEXT v12 re-tested; run_kind test, no star, accept_output false). Input: unit-12 S6 (panels P13,P14; beats B102,B102.1, no consolidations) from DONE
   PDF-SEGMENT-U12-ravi-PROD segments.json; segment_index 6 of 7, prev S5; no prior SEG-CONTEXT test/regression pair on unit-12 S6 (only ravi-PROD pack). Aspect: exact panel/beat lines and S5->S6 hand-off
@@ -105,10 +105,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: Context-2045
+claimed_at: '2026-12-20T01:48:21+00:00'
+done_at: '2026-12-20T01:52:44+00:00'
+own_minutes: 4.4
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -158,8 +158,23 @@ critique:
 history:
 - 2026-12-20T01:33:09+00:00 PLANNED->PENDING minted
 - 2026-12-20T01:37:40+00:00 PENDING->CLAIMABLE inputs ready
-maker_run: ''
-kill_at: ''
+- 2026-12-20T01:48:21+00:00 CLAIMABLE->CLAIMED by Context-2045
+- 2026-12-20T01:52:44+00:00 CLAIMED->RUNNING
+- 2026-12-20T01:52:44+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U12S6-ravi-REG63/context_pack.md
+- 2026-12-20T01:55:11+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
+maker_run: Context-2045
+kill_at: '2026-12-20T02:08:21+00:00'
+seal_output: plans/job_instances/PDF-SEG-CONTEXT-U12S6-ravi-REG63/context_pack.md
+side_review:
+  by: Context-agent
+  verdict: 'yes'
+  evidence: 'sampled 5 claims: (1) unit-12 S6 P13-P14 (2) citations ae983f878ce4 (3) whole transcript standards (4) whole visual standards (5) carry_in chain; 0/5 wrong; cites @ae983f878ce4; checks 2/2
+    exit0'
+  at: '2026-12-20T01:55:11+00:00'
+side_reviews:
+- by: Context-agent
+  verdict: 'yes'
+  at: '2026-12-20T01:55:11+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

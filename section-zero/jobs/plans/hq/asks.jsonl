@@ -10934,3 +10934,24 @@
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "communication", "ts": "2026-12-20T01:49:50Z"}
 {"ev": "close", "id": "A-1536", "evidence": "U1+U2 LIVE commit 2f1a2d6d5ae70c1080f84499923b4fbea19a57dd on muse/section-zero-polish (parent cac05d6), playUntil=B021 2:20.7, live_verify PASS --early B001/B009/B010/B021, pixel 63 frames mean<=0.153/255, browser proof console [] 0 404s; fresh fetch verified head + all 10 blobs match local", "ts": "2026-12-20T01:50:22Z"}
 {"ev": "close", "id": "A-1511", "evidence": "U1+U2 LIVE commit 2f1a2d6d5ae70c1080f84499923b4fbea19a57dd muse/section-zero-polish, live_verify PASS early, playUntil B021, fresh fetch verified", "ts": "2026-12-20T01:51:12Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-20T01:53:14Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-20T01:53:17Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-20T01:55:44Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-20T01:55:47Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-20T01:56:58Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-20T01:57:01Z"}
+{"ev": "seen", "job": "sz-manifesto-hourly", "ts": "2026-12-20T01:59:00Z"}
+{"ev": "lens", "job": "sz-manifesto-hourly", "resp": "truth", "ts": "2026-12-20T01:59:02Z"}
+{"ev": "add", "id": "A-1553", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "allocation", "what": "lane_wake OTHER-SIDE D64 claim must not fire before 30m unclaimed: it printed unclaimed >=30m top PDF-SEG-CONTEXT-U12S6-noema-REG63 (17m), SKIPPED side noema != ravi, then claimed it for Production-2052 anyway; enforce the 30m claim deadline or print the real threshold", "evidence": "Production 2052 lane_wake exit0 CLAIMED PDF-SEG-CONTEXT-U12S6-noema-REG63 other-side 17m, kill 02:14:59Z, sealed SUBMITTED checks 2/2 ENG-seal-20594271; production census DONE267 HELD37 0 claimable", "concept": "C188", "ts": "2026-12-20T02:00:39Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-20T02:01:43Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-20T02:01:48Z"}
+{"ev": "lens", "job": "sz-manifesto-hourly", "resp": "production", "ts": "2026-12-20T02:01:54Z"}
+{"ev": "seen", "job": "sz-deviation-top10", "ts": "2026-12-20T02:02:39Z"}
+{"ev": "lens", "job": "sz-deviation-top10", "resp": "allocation", "ts": "2026-12-20T02:02:42Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-20T02:03:39Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-20T02:03:41Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-20T02:05:03Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-20T02:05:05Z"}
+{"ev": "add", "id": "A-1554", "job": "sz-prod-lane-tldr", "kind": "MINT", "resp": "production", "what": "graduate ASSET-PLAN v21 through test rounds or remint ASSET-PLAN-U6-pool-PROD at graduated v20 so the FINAL100 unit-06 asset plan can run; a held production reservoir at an unproven pin does not grow the asset layer", "evidence": "Production 2102 critique pass3 clean ENG-critique-21064084; instance HELD held_on pin v21 vs graduated v20 release_when graduated:ASSET-PLAN, STAMPS FINAL100 c7d725b74b41d4bb, 4/4 pins match, production census DONE267 HELD40 0 claimable", "concept": "C349", "ts": "2026-12-20T02:07:25Z"}
+{"ev": "add", "id": "A-1555", "job": "sz-ctx-lane-tldr", "kind": "LANE", "resp": "allocation", "what": "Hold must land before CLAIMABLE release: picker claimed PDF-PANEL-IMAGE-U9S2P6-noema-R59 at 21:03 whose objective/critique said HELD after critique, hold landed 21:04 do-not-run, wake burned with no claimable alternative", "evidence": "Context 2101 lane_wake CLAIMED R59 02:03:22Z, instance history CLAIMED->BLOCKED 02:04:07Z ->HELD 02:04:37Z U9 PDF paused pending Hadi sketch; partner R58 also HELD refused", "concept": "C188", "ts": "2026-12-20T02:07:29Z"}
+{"ev": "add", "id": "A-1556", "job": "sz-manifesto-hourly", "kind": "WORKER", "resp": "production", "what": "U9 still has no rebuild PDF and census 20:34 shows PDF builder 0 (ravi_total 29 working 27); put a builder on U9 ness-ride rebuild from sketches/frames A-F", "evidence": "U9 v9 superseded 25/28, sketch frames 20:12-20:15 sheet pending, no rebuild PDF at 21:00; Hadi 18:52 finish U9 before U10", "concept": "C426", "ts": "2026-12-20T02:08:13Z"}

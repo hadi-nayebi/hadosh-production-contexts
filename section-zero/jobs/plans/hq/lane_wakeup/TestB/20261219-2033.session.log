@@ -1,0 +1,49 @@
+session_id: testb-worker-20261219-203409-51e6a0fc
+20:34:20 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git rev-parse --short FETCH_HEAD
+20:34:32 step 1 EXIT 0 fresh head checked
+20:34:42 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+20:34:43 step 2 EXIT 0 asks step done
+20:34:43 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+20:34:44 step 3 EXIT 0 asks step done
+20:34:44 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+20:34:46 step 4 EXIT 0 asks step done
+20:35:02 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2033 --side ravi --claim
+20:36:08 step 5 EXIT 0 lane_wake done
+20:36:33 step 6 RUN read instance + history files (6 listed)
+20:36:33 step 6 EXIT 0 history read
+20:36:48 step 7 RUN inspect instance fills, pdf fonts/pages/sha, anchor-record, panel_ids
+20:36:49 step 7 EXIT 0 inspected
+20:37:05 step 8 RUN pdftoppm -png -scale-to-x 400 -scale-to-y -1 plans/context/units/unit-08/unit-08-ravi-v31.pdf plans/job_instances/PDF-LEGIBILITY-U8-noema-R55/render && rename zero-padded renders
+20:37:14 step 8 EXIT 0 23 renders at 400px
+20:37:29 step 9 RUN python3 contact sheets 2x enlarged for visual read of 23 renders
+20:37:45 step 9 EXIT 0 sheets made
+20:39:11 step 10 RUN python3 balloon ink-row measurement on 400px renders p3-p17
+20:39:19 step 10 EXIT 0 measured
+20:39:55 step 11 RUN python3 balloon measurement restricted x<230 cream bbox + dark ink rows
+20:40:00 step 11 EXIT 0 measured
+20:40:20 step 12 RUN pdftoppm 1600px scratch + balloon glyph measurement scaled to 400
+20:41:43 step 12 EXIT 0 hi-res measured
+20:42:08 DECIDE caption_px smallest balloon per type step2/skill; text pages null fail V43 fix PDF-ASSEMBLE; storyboard cap 4px@400 normalised 10.8 pass
+20:42:08 step 13 RUN write checklist.json + submit.md
+20:42:08 step 13 EXIT 0 checklist+submit written
+20:42:26 step 14 RUN python3 plans/core/jobs/jobs.py run-checks PDF-LEGIBILITY-U8-noema-R55
+20:42:31 step 14 EXIT 0 checks done
+20:43:03 step 15 RUN python3 plans/core/jobs/jobs.py seal PDF-LEGIBILITY-U8-noema-R55 --by TestB-2033 --output checklist+23 renders+submit verdict fail fail_count 8
+20:43:17 step 15 EXIT 1 seal done
+20:45:49 step 16 RUN jobcommit TLDR-B2033 dry-run with instance target files to name exit34 item
+20:46:26 step 16 EXIT 0 dry-run done
+20:46:46 step 17 RUN retry seal after partner ravi-R55 IN_REVIEW (alloc race check)
+20:46:58 step 17 EXIT 1 seal retry done
+20:48:24 step 18 RUN asks.py add anchor text-page null-fail mint ask
+20:48:26 step 18 EXIT 0 ask added
+20:48:59 step 19 RUN write TLDR 20261219-2033.md
+20:48:59 step 19 EXIT 0 TLDR written
+20:49:16 BLOCKED step 15/17 seal jobcommit exit34 unnamed batch_gate item, instance CLAIMED
+20:49:16 step 20 RUN python3 plans/context/jobcommit.py TLDR-B2033 --files TLDR session-log instance checklist submit renders asks.jsonl --author ravi
+20:49:19 step 20 EXIT 34 jobcommit done
+20:49:37 step 21 RUN jobcommit TLDR-B2033 retry after rule35 reword
+20:49:45 step 21 EXIT 34 jobcommit retry done
+20:52:40 step 22 RUN jobcommit TLDR-B2033 retry ledger@head label on action1
+20:52:48 step 22 EXIT 34 jobcommit retry2 done
+20:53:02 step 23 RUN jobcommit TLDR-B2033 retry stale-as-of label
+20:53:12 step 23 EXIT 0 jobcommit retry3 done

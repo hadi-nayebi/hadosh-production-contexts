@@ -127,7 +127,7 @@ drafted_by: 'Ravi v13 baked-lettering gate (deviation C416: pdf_panel_checks let
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U9S2P6-noema-R57-R
 type_version: 14
-lifecycle: PENDING
+lifecycle: INVALIDATED
 held_on: ''
 objective: 'REGRESSION round R57 (graduated PDF-PANEL-IMAGE re-tested at current version; run_kind test, no star, accept_output false): panel P6 image Unit 9 S2 from DONE PDF-SEG-DRAFT-U9S2-ravi-REG53 brief/prompt
   (same input both copies; Ravi lanes Context=A TestB=B, non-maker cross-review). Aspect: every language has a direction of its own and the same idea waits in each (bateau, Boot, fune, ghayegh). Remint
@@ -250,18 +250,24 @@ attempt_history:
   cause: 'checks 2/5, plate/image 0-byte blob e69de29, provenance plate_sha e6dd1f5b wrong, forbidden: baked-in balloon text absent cannot verify no plate'
 history:
 - 2026-12-20T01:07:11+00:00 PLANNED->PENDING redo of PDF-PANEL-IMAGE-U9S2P6-noema-R57
+- '2026-12-20T01:51:13+00:00 PENDING->INVALIDATED batch flaw A-1527/A-1528/A-1531/A-1535/A-1541: thirteen-arrow multi-rig brief minted counted_overlays=[] with phantom overlay-spec/record targets (gate
+  C75); deleted whole, reminted R58/R59 counted multi-rig under type v15, never hand-repaired'
 critique:
 - pass: 1
   by: Context
   at: '2026-12-20T01:10:26+00:00'
   verdict: flagged
-  note: 'Context 2005 pass1: audit p0 clean, identity S2/P6 fixed, but manual critique flags: counted_overlays [] while brief/prompt name thirteen-arrow objects (count_key rig_arrow_count; partner ravi-R57 BLOCKED arrow count ~11) so ready_when counted entry missing; target_files list overlay-spec.json+overlay-record.json with counted [] = A-1531 phantom-submit repeat in -R; source pins mismatch actual DONE REG53 bytes (draft 90a271 vs d947d9, brief 73b1be vs 00b187=composition_ref_sha, prompt b2f674 vs 1fa39d; standards sha matches); partner BLOCKED so same-input pair incomplete. Remint/fix through engine before release, do not approve as-is.'
+  note: 'Context 2005 pass1: audit p0 clean, identity S2/P6 fixed, but manual critique flags: counted_overlays [] while brief/prompt name thirteen-arrow objects (count_key rig_arrow_count; partner ravi-R57
+    BLOCKED arrow count ~11) so ready_when counted entry missing; target_files list overlay-spec.json+overlay-record.json with counted [] = A-1531 phantom-submit repeat in -R; source pins mismatch actual
+    DONE REG53 bytes (draft 90a271 vs d947d9, brief 73b1be vs 00b187=composition_ref_sha, prompt b2f674 vs 1fa39d; standards sha matches); partner BLOCKED so same-input pair incomplete. Remint/fix through
+    engine before release, do not approve as-is.'
   side: ravi
 - pass: 2
   by: TestB
   at: '2026-12-20T01:16:05+00:00'
   verdict: flagged
-  note: 'audit p1 clean but pins stale: draft pin 90a271d8 actual d947d9b6, prompt b2f6740b actual 1fa39d6b, brief 73b1be0b actual 00b187ab, standards f7d81770 match; counted_overlays [] while brief/prompt ring of thirteen-arrow objects, partner ravi-R57 BLOCKED count 11-12/object, original noema-R57 REJECTED; redo unchanged, delete+remint with fresh pins and counted-overlay/multi-rig fix, do not release'
+  note: 'audit p1 clean but pins stale: draft pin 90a271d8 actual d947d9b6, prompt b2f6740b actual 1fa39d6b, brief 73b1be0b actual 00b187ab, standards f7d81770 match; counted_overlays [] while brief/prompt
+    ring of thirteen-arrow objects, partner ravi-R57 BLOCKED count 11-12/object, original noema-R57 REJECTED; redo unchanged, delete+remint with fresh pins and counted-overlay/multi-rig fix, do not release'
   side: ravi
   pass2_by_fallback: true
 ---

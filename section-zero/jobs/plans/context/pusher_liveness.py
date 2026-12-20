@@ -97,6 +97,15 @@ def check(hid=HID_DEFAULT, now=None, write_stamp=True):
         'watchdog': _one(hid, 'watch.pid', 'watch.heartbeat',
                          ('pusher_supervise.sh',), WATCH_HEARTBEAT_MAX_S, now),
     }
+    # SPRINT-2041: pidfile lost under a live loop read as "pusher dead" for
+    # 40 min. Name the loop-lock holder so the stamp says alive-but-unfiled,
+    # still ok=false until the supervisor heals the pidfile.
+    if stamp['pusher']['pid'] is None:
+        lpid = _pid(hid, 'pusher-loop.lock')
+        if lpid and _alive(lpid):
+            stamp['pusher'].update(pid=lpid, alive=True,
+                                   cmdline=_cmdline(lpid)[:200],
+                                   why=['pusher.pid missing; loop-lock pid %d alive (heal owed)' % lpid])
     stamp['ok'] = stamp['pusher']['ok'] and stamp['watchdog']['ok']
     if write_stamp:
         os.makedirs(hid, exist_ok=True)
@@ -151,6 +160,15 @@ def selftest():
         s = check(d)
         if s['ok'] or s['watchdog']['ok']:
             why.append(f'missing watch stamp not caught: {s}')
+        # (5) SPRINT-2041: pidfile lost, loop-lock holder alive -> named
+        # alive-but-unfiled, still not ok (heal owed), never "dead".
+        open(os.path.join(d, 'watch.heartbeat'), 'w').write(str(time.time()))
+        os.remove(os.path.join(d, 'pusher.pid'))
+        open(os.path.join(d, 'pusher-loop.lock'), 'w').write(str(ppid))
+        s = check(d)
+        if s['ok'] or not s['pusher']['alive'] or s['pusher']['pid'] != ppid \
+                or not any('loop-lock' in w for w in s['pusher']['why']):
+            why.append(f'lost pidfile not named via loop lock: {s}')
     finally:
         for p in procs:
             try:
@@ -159,7 +177,7 @@ def selftest():
                 pass
         shutil.rmtree(d, ignore_errors=True)
     ok = not why
-    print('pusher liveness selftest', 'PASS 5/5' if ok else 'FAIL ' + '; '.join(why))
+    print('pusher liveness selftest', 'PASS 6/6' if ok else 'FAIL ' + '; '.join(why))
     return 0 if ok else 1
 
 

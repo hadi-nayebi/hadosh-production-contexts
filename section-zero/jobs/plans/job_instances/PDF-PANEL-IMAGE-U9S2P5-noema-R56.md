@@ -127,7 +127,7 @@ drafted_by: 'Ravi v13 baked-lettering gate (deviation C416: pdf_panel_checks let
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U9S2P5-noema-R56
 type_version: 14
-lifecycle: BLOCKED
+lifecycle: INVALIDATED
 held_on: step2 arrow count left rig approx14-15 vs thirteen, retry used on lettering, counted_overlays empty A-1527; seal exit34 twice A-1530
 objective: 'REGRESSION round R56 (graduated PDF-PANEL-IMAGE re-tested at current version; run_kind test, no star, accept_output false): panel P5 image Unit 9 S2 from DONE PDF-SEG-DRAFT-U9S2-ravi-REG53 brief/prompt
   (same input both copies; Ravi lanes Context=A TestB=B, non-maker cross-review). Aspect: silent pull-back, local clusters fade into averages, more languages appear each with its own direction. Remint of
@@ -257,12 +257,15 @@ history:
 - 2026-12-20T00:33:01+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-20T00:36:02+00:00 CLAIMABLE->CLAIMED by TestB-1933
 - 2026-12-20T00:47:21+00:00 CLAIMED->BLOCKED step2 arrow count left rig approx14-15 vs thirteen, retry used on lettering, counted_overlays empty A-1527; seal exit34 twice A-1530
-kill_at: '2026-12-20T00:56:02+00:00'
+- '2026-12-20T01:48:19+00:00 BLOCKED->INVALIDATED batch flaw A-1527/A-1528/A-1531/A-1535/A-1541: thirteen-arrow multi-rig brief minted counted_overlays=[] with phantom overlay-spec/record targets (gate
+  C75); deleted whole, reminted R58/R59 counted multi-rig under type v15, never hand-repaired'
+kill_at: '2026-12-20T01:57:00+00:00'
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 run_by_other_side: ravi-TestB Ravi-only second copy (Hadi 2026-12-19 16:42), claimable 2m
 paired_makers:
 - TestB
 - Production
+paused_minutes: 61.0
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept
