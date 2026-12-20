@@ -12,5 +12,12 @@
   "G5": true,
   "G7": true,
   "G6": true
- }
+ },
+ "notes": "post-merge refresh 2026-12-19 P14: gate checks above are the pre-merge G1-G7 run; post-merge frames (staging f0808d11c261d148d1df8f8ab595a329279e3e74) captured in evidence/U1-R8/ and reviewed PASS in U1-SCENE-R8/U1-UNIT-R8; post-merge frame sha256: 01204.png=1f3e5a79174bfacc35e910f61894307e1a1e5631edb081f03e100b8e0a4669e0, 01308.png=96264f9d7a1b5395a9444905daf7e1737f756998135a194b32421e22650691be, 01412.png=fa35afb3284600633bc6b27410b7f63d45eb233e9c2af7b87aed110b62203434",
+ "post_merge_frames": {
+  "01204.png": "1f3e5a79174bfacc35e910f61894307e1a1e5631edb081f03e100b8e0a4669e0",
+  "01308.png": "96264f9d7a1b5395a9444905daf7e1737f756998135a194b32421e22650691be",
+  "01412.png": "fa35afb3284600633bc6b27410b7f63d45eb233e9c2af7b87aed110b62203434"
+ },
+ "staging_commit": "f0808d11c261d148d1df8f8ab595a329279e3e74"
 }

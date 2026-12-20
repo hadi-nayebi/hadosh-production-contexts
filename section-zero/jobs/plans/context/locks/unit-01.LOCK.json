@@ -1,14 +1,14 @@
 {
  "schema": "unit-lock/1",
  "unit": "unit-01",
- "status": "draft-awaiting-ravi-verdicts+hadi",
- "drafted_est": "2026-12-19 22:20",
- "drafted_by": "L1 (UNIT 1 LOCK-FIRST)",
+ "status": "DRAFT-awaiting-hadi-lock",
+ "drafted_est": "2026-12-20 01:13",
+ "drafted_by": "P14 (U1 lock draft rebuild, post scene-merge)",
  "rule": "Hadi 2026-12-19 16:18: locked only when PDF, JSON (every beat/scene/unit review-passed) and assets (real needs table, pinned + reviewed) are all 100%; after lock changes only via A/B variant.",
  "pdf": {
   "path": "plans/context/units/unit-01/unit-01-APPROVED-v9.pdf",
   "sha256": "3900601ba7b6d3c8253f286332244753ce9d2b51b32db0f2bba6cb902ee13d98",
-  "approved": "Hadi 100% (units/unit-01/APPROVED.md)"
+  "approved": "Hadi 100% (unit-01-APPROVED-v9)"
  },
  "transcript": {
   "all": {
@@ -21,54 +21,70 @@
   },
   "lines": "B001..B008 + B009 s1 (U1); B009 s2 belongs to PDF-U2 but lives in this JSON beat (split hinge)"
  },
- "unit_json": {
-  "path": "system/scenes/section-zero/unit-01.json",
-  "sha256": "501ada38c0d1d66a84249dd1af7910fc264f3177118408339715717e10699b02"
- },
- "root": {
-  "path": "system/scenes/section-zero-b001-035.final.json",
-  "sha256": "47a58f505d78208a0c936d0dedc230478277f9e35fa822e6be68038db9e30dc7"
- },
- "staging_tree": "local copy of muse/sz-next (base a4cdc6bc + landed video-build commits); shas are of the local tree, re-check vs remote at landing",
- "fragments": [
-  {
-   "path": "system/scenes/section-zero/b001-005.json",
-   "sha256": "f64206177b4f639fe0cb78da0d616d7d6fb5c5e01b8a5a0f53c70c2f4fc3af69",
-   "beats": [
-    "B001",
-    "B002",
-    "B003",
-    "B004",
-    "B005"
-   ],
-   "u1_beats": [
-    "B001",
-    "B002",
-    "B003",
-    "B004",
-    "B005"
-   ],
-   "shared_hinge": false
+ "staging": {
+  "branch": "muse/sz-next",
+  "commit": "f0808d11c261d148d1df8f8ab595a329279e3e74",
+  "root": {
+   "path": "system/scenes/section-zero-b001-035.final.json",
+   "repo_path": "section-zero/muse-polish/system/scenes/section-zero-b001-035.final.json",
+   "git_blob_sha1": "3902812abeb78909daa19803c729b76a422abcb6",
+   "sha256": "57530f7f93a95d649d570cadd7007457c676a119a509070f0c9b2b0e76b7ae26",
+   "local_tree_sha256": "57530f7f93a95d649d570cadd7007457c676a119a509070f0c9b2b0e76b7ae26"
   },
-  {
-   "path": "system/scenes/section-zero/b006-010.json",
-   "sha256": "2e7a0ff126ea6a6c6aa91fe6995f0d2d1f62d43e0d4db4b6d3615fe2907b565b",
-   "beats": [
-    "B006",
-    "B007",
-    "B008",
-    "B009",
-    "B010"
-   ],
-   "u1_beats": [
-    "B006",
-    "B007",
-    "B008",
-    "B009"
-   ],
-   "shared_hinge": true
-  }
- ],
+  "unit_json": {
+   "path": "system/scenes/section-zero/unit-01.json",
+   "repo_path": "section-zero/muse-polish/system/scenes/section-zero/unit-01.json",
+   "git_blob_sha1": "6d4e2af6aeefc3c0e6b102ed453e0d1fabbc41d4",
+   "sha256": "f23d60e8de4f0dcb85fdf59f8e9da308502e08aea8e8e092ad138b3d86dc10cd"
+  },
+  "fragments": [
+   {
+    "path": "system/scenes/section-zero/b001-005.json",
+    "repo_path": "section-zero/muse-polish/system/scenes/section-zero/b001-005.json",
+    "git_blob_sha1": "8cf41318b8a11b72e69a78ab815cafccd4b06c60",
+    "sha256": "f64206177b4f639fe0cb78da0d616d7d6fb5c5e01b8a5a0f53c70c2f4fc3af69",
+    "local_tree_sha256": "f64206177b4f639fe0cb78da0d616d7d6fb5c5e01b8a5a0f53c70c2f4fc3af69",
+    "local_matches_staging": true,
+    "beats": [
+     "B001",
+     "B002",
+     "B003",
+     "B004",
+     "B005"
+    ],
+    "u1_beats": [
+     "B001",
+     "B002",
+     "B003",
+     "B004",
+     "B005"
+    ],
+    "shared_hinge": false
+   },
+   {
+    "path": "system/scenes/section-zero/b006-010.json",
+    "repo_path": "section-zero/muse-polish/system/scenes/section-zero/b006-010.json",
+    "git_blob_sha1": "1a4b977d7c815f7d59a7c2a502bf57017bcaf65d",
+    "sha256": "2e7a0ff126ea6a6c6aa91fe6995f0d2d1f62d43e0d4db4b6d3615fe2907b565b",
+    "local_tree_sha256": "2e7a0ff126ea6a6c6aa91fe6995f0d2d1f62d43e0d4db4b6d3615fe2907b565b",
+    "local_matches_staging": true,
+    "beats": [
+     "B006",
+     "B007",
+     "B008",
+     "B009",
+     "B010"
+    ],
+    "u1_beats": [
+     "B006",
+     "B007",
+     "B008",
+     "B009"
+    ],
+    "shared_hinge": true
+   }
+  ]
+ },
  "containers": {
   "scenes": [
    {
@@ -78,7 +94,7 @@
      "B004"
     ],
     "src": "U1 APPROVED v9 p2-p3 P1-P6",
-    "visual_nodes_in_root": 0
+    "visual_nodes_in_root": 4
    },
    {
     "id": "U1-S2",
@@ -87,7 +103,7 @@
      "B006"
     ],
     "src": "U1 APPROVED v9 p3-p4 P7-P8",
-    "visual_nodes_in_root": 0
+    "visual_nodes_in_root": 4
    },
    {
     "id": "U1-S3",
@@ -96,7 +112,7 @@
      "B008"
     ],
     "src": "U1 APPROVED v9 p4-p5 P9-P13",
-    "visual_nodes_in_root": 0
+    "visual_nodes_in_root": 4
    },
    {
     "id": "U1-S4",
@@ -105,84 +121,29 @@
      "B009"
     ],
     "src": "U1 APPROVED v9 p5 P14 + U2 APPROVED v5 p2 P1-P3",
-    "visual_nodes_in_root": 0
+    "visual_nodes_in_root": 6
    }
   ],
-  "unit": [
-   {
-    "id": "U01",
-    "name": "Workshop opening (hook and teaching contract)",
-    "purpose": "Pose the question (how a language model turns words into numbers without losing meaning), set the scope (every word in English), and set the contract: we stop where an idea runs into trouble and the viewer tries the next move first.",
-    "serves_objective": "Gives the viewer the problem and their role before any answer appears.",
-    "beats": [
-     "B001",
-     "B008"
-    ],
-    "theme_rules": {
-     "motion_style": "bouncy-physical: props drop in on a shallow arc, touch down and rebound once; exit by tipping edge-first away from the camera and withdrawing behind the tipping edge (from ChatGPT cues.json/motion-plan.json direction text)",
-     "entrance_ease": "bounce (single rebound)",
-     "camera": "static wide workshop with soft drifts; no cuts until the tray handoff",
-     "look": "photoreal Blender workshop room, desk, CRT, dictionary; floating 3D word props (WORDS, ENGLISH, NUMBERS); warm bulb only in B007",
-     "build_class": "3D-photoreal (REBUILD_PLAN); mix decision = photoreal still + JSON props for static shots",
-     "entrance_rule": {
-      "applies_to": "every word prop that comes out of the book or the computer",
-      "signal_type": "bounce",
-      "min_hops": 1,
-      "max_hops": 2,
-      "why": "Hadi 2026-12-09: \"bounce like one or two times... then resting, in a natural way\"; physical, not cartoonish"
-     },
-     "emphasis": "pulse on spoken mention (see story.emphasis_rule)"
-    },
-    "scope": "polish pass (0:00\u20139:23.833)",
-    "draft": "needs Hadi (purpose/theme wording); entrance_rule is Hadi's instruction of 2026-12-09",
-    "src_complete": true
-   }
-  ],
-  "scene_unit_nodes_draft": {
+  "scene_nodes": {
    "path": "hidden_files/video_build/scene_nodes/U1.json",
-   "sha256": "08b19e75e4e192deead98d657d3e013efd6e0ff98628e6f7a896326b28aab2db",
-   "state": "built by S1, NOT merged into root (merge owed after G6); no scene/unit review yet"
+   "sha256": "c6efc875bb4c50c894811ecaae3bf31c624920e676c8192c633d23bcb83761c9",
+   "state": "merged into staging root f0808d1; U1-SCENE-R8 PASS + U1-UNIT-R8 PASS post-merge"
   }
  },
  "asset_table": {
-  "single_table": "hidden_files/assets_line/ASSET_NEEDS_U1.md (asset line; Ravi 16:21 single table)",
+  "single_table": "hidden_files/assets_line/ASSET_NEEDS_U1.md",
   "table_sha256": "0eddf059915e3a7000d624a716bb6e920d96028128873d56222b8d50ed688607",
   "registry": {
    "path": "section-zero/assets_line/out/unit-01/REGISTRY.json",
-   "sha256": "132fa60664712502592108b0d49d50380712b10b97481df7ed59cf508f0dcb99",
+   "sha256": "5bc5a6219e8dcadb30c675996298940894bcc0b6383f5f6d1f7baf0df02cf208",
    "rows": 597
   },
-  "reference_diff": {
-   "L1_not_in_registry": [
-    "closing-keeper",
-    "closing-keeper-shadow",
-    "closing-ribbon",
-    "closing-ribbon-shadow",
-    "era-folio-shadow",
-    "name-tag-catch-stud",
-    "name-tag-pierced-eye",
-    "recap-reader-shadow",
-    "recap-register-shadow",
-    "workshop-score-analysis"
-   ],
-   "registry_not_in_L1": [
-    "fold-index",
-    "numbers-only-lit-2",
-    "numbers-only-lit-4",
-    "numbers-only-lit-8"
-   ],
-   "note": "L1 list = root picture tree + U1 beat nodes, subtrees with numeric time outside [0,47.4] pruned, cue-named times kept (conservative). L1-only ids are U2 recap/closing nodes in the teaching tree (cue-timed, B019-B020 era); registry-only ids are B009 scan/fold assets per its sweep."
-  },
-  "method": "root picture tree + U1 beat visual nodes, subtrees with numeric time outside [0,47.4] pruned (cue-named times kept = conservative); + B001-B009 voice + score audio",
   "counts": {
-   "total": 608,
    "registry_rows": 597,
-   "audio_rows": 11,
-   "pin_matches_file_now": 608,
+   "pin_matches_file_now": 597,
    "review_pass": 597,
-   "json_pin_stale": [
-    "upright-language-models-warm"
-   ]
+   "audio_rows": 11,
+   "audio_sha_ok": 11
   }
  },
  "assets": [
@@ -200,7 +161,7 @@
     "B007",
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-1042",
@@ -212,7 +173,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-1043",
@@ -224,7 +185,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-1044",
@@ -236,7 +197,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-1045",
@@ -248,7 +209,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-1046",
@@ -260,7 +221,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-1047",
@@ -272,7 +233,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-1048",
@@ -284,7 +245,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-1049",
@@ -296,7 +257,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-1050",
@@ -308,7 +269,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-1051",
@@ -320,7 +281,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-1052",
@@ -332,7 +293,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-1053",
@@ -344,7 +305,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-1054",
@@ -356,7 +317,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-1055",
@@ -368,7 +329,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-1056",
@@ -380,7 +341,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-1057",
@@ -392,7 +353,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-1058",
@@ -404,7 +365,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-1059",
@@ -416,7 +377,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-1060",
@@ -428,7 +389,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-1061",
@@ -440,7 +401,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-1062",
@@ -452,7 +413,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-1063",
@@ -464,7 +425,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-1064",
@@ -476,7 +437,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-1065",
@@ -488,7 +449,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-1066",
@@ -500,7 +461,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-1067",
@@ -512,7 +473,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-1068",
@@ -524,7 +485,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-1069",
@@ -536,7 +497,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-1070",
@@ -548,7 +509,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-1071",
@@ -560,7 +521,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-1072",
@@ -572,7 +533,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-1073",
@@ -584,7 +545,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-1074",
@@ -596,7 +557,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-1075",
@@ -608,7 +569,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-1076",
@@ -620,7 +581,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-1077",
@@ -632,7 +593,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-1078",
@@ -644,7 +605,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-1079",
@@ -656,7 +617,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-1080",
@@ -668,7 +629,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-1081",
@@ -680,7 +641,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-1082",
@@ -692,7 +653,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-1083",
@@ -704,7 +665,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-1084",
@@ -716,7 +677,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-1085",
@@ -728,7 +689,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-1086",
@@ -740,7 +701,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-1087",
@@ -752,7 +713,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-1088",
@@ -764,7 +725,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-1089",
@@ -776,7 +737,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-1090",
@@ -788,7 +749,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-900",
@@ -800,7 +761,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-shadow-1042",
@@ -812,7 +773,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-shadow-1043",
@@ -824,7 +785,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-shadow-1044",
@@ -836,7 +797,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-shadow-1045",
@@ -848,7 +809,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-shadow-1046",
@@ -860,7 +821,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-shadow-1047",
@@ -872,7 +833,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-shadow-1048",
@@ -884,7 +845,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-shadow-1049",
@@ -896,7 +857,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-shadow-1050",
@@ -908,7 +869,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-shadow-1051",
@@ -920,7 +881,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-shadow-1052",
@@ -932,7 +893,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-shadow-1053",
@@ -944,7 +905,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-shadow-1054",
@@ -956,7 +917,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-shadow-1055",
@@ -968,7 +929,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-shadow-1056",
@@ -980,7 +941,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-shadow-1057",
@@ -992,7 +953,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-shadow-1058",
@@ -1004,7 +965,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-shadow-1059",
@@ -1016,7 +977,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-shadow-1060",
@@ -1028,7 +989,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-shadow-1061",
@@ -1040,7 +1001,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-shadow-1062",
@@ -1052,7 +1013,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-shadow-1063",
@@ -1064,7 +1025,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-shadow-1064",
@@ -1076,7 +1037,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-shadow-1065",
@@ -1088,7 +1049,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-shadow-1066",
@@ -1100,7 +1061,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-shadow-1067",
@@ -1112,7 +1073,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-shadow-1068",
@@ -1124,7 +1085,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-shadow-1069",
@@ -1136,7 +1097,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-shadow-1070",
@@ -1148,7 +1109,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-shadow-1071",
@@ -1160,7 +1121,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-shadow-1072",
@@ -1172,7 +1133,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-shadow-1073",
@@ -1184,7 +1145,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-shadow-1074",
@@ -1196,7 +1157,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-shadow-1075",
@@ -1208,7 +1169,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-shadow-1076",
@@ -1220,7 +1181,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-shadow-1077",
@@ -1232,7 +1193,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-shadow-1078",
@@ -1244,7 +1205,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-shadow-1079",
@@ -1256,7 +1217,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-shadow-1080",
@@ -1268,7 +1229,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-shadow-1081",
@@ -1280,7 +1241,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-shadow-1082",
@@ -1292,7 +1253,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-shadow-1083",
@@ -1304,7 +1265,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-shadow-1084",
@@ -1316,7 +1277,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-shadow-1085",
@@ -1328,7 +1289,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-shadow-1086",
@@ -1340,7 +1301,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-shadow-1087",
@@ -1352,7 +1313,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-shadow-1088",
@@ -1364,7 +1325,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-shadow-1089",
@@ -1376,7 +1337,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-shadow-1090",
@@ -1388,7 +1349,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-close-shadow-900",
@@ -1400,7 +1361,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-one-36",
@@ -1412,7 +1373,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-one-37",
@@ -1424,7 +1385,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-one-38",
@@ -1436,7 +1397,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-one-39",
@@ -1448,7 +1409,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-one-40",
@@ -1460,7 +1421,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-one-41",
@@ -1472,7 +1433,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-one-42",
@@ -1484,7 +1445,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-one-43",
@@ -1496,7 +1457,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-one-44",
@@ -1508,7 +1469,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-one-45",
@@ -1520,7 +1481,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-one-46",
@@ -1532,7 +1493,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-one-47",
@@ -1544,7 +1505,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-one-48",
@@ -1556,7 +1517,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-one-49",
@@ -1568,7 +1529,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-one-50",
@@ -1580,7 +1541,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-one-51",
@@ -1592,7 +1553,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-one-52",
@@ -1604,7 +1565,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-one-53",
@@ -1616,7 +1577,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-one-54",
@@ -1628,7 +1589,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-one-55",
@@ -1640,7 +1601,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-one-shadow-00",
@@ -1652,7 +1613,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-one-shadow-01",
@@ -1664,7 +1625,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-one-shadow-02",
@@ -1676,7 +1637,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-one-shadow-03",
@@ -1688,7 +1649,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-one-shadow-04",
@@ -1700,7 +1661,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-one-shadow-05",
@@ -1712,7 +1673,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-one-shadow-06",
@@ -1724,7 +1685,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-one-shadow-07",
@@ -1736,7 +1697,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-one-shadow-08",
@@ -1748,7 +1709,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-one-shadow-09",
@@ -1760,7 +1721,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-one-shadow-10",
@@ -1772,7 +1733,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-one-shadow-11",
@@ -1784,7 +1745,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-one-shadow-12",
@@ -1796,7 +1757,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-one-shadow-13",
@@ -1808,7 +1769,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-one-shadow-14",
@@ -1820,7 +1781,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-one-shadow-15",
@@ -1832,7 +1793,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-one-shadow-16",
@@ -1844,7 +1805,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-one-shadow-17",
@@ -1856,7 +1817,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-one-shadow-18",
@@ -1868,7 +1829,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-one-shadow-19",
@@ -1880,7 +1841,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-one-shadow-20",
@@ -1892,7 +1853,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-one-shadow-21",
@@ -1904,7 +1865,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-one-shadow-22",
@@ -1916,7 +1877,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-one-shadow-23",
@@ -1928,7 +1889,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-one-shadow-24",
@@ -1940,7 +1901,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-one-shadow-25",
@@ -1952,7 +1913,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-one-shadow-26",
@@ -1964,7 +1925,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-one-shadow-27",
@@ -1976,7 +1937,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-one-shadow-28",
@@ -1988,7 +1949,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-one-shadow-29",
@@ -2000,7 +1961,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-one-shadow-30",
@@ -2012,7 +1973,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-one-shadow-31",
@@ -2024,7 +1985,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-one-shadow-32",
@@ -2036,7 +1997,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-one-shadow-33",
@@ -2048,7 +2009,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-one-shadow-34",
@@ -2060,7 +2021,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-one-shadow-35",
@@ -2072,7 +2033,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-one-shadow-36",
@@ -2084,7 +2045,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-one-shadow-37",
@@ -2096,7 +2057,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-one-shadow-38",
@@ -2108,7 +2069,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-one-shadow-39",
@@ -2120,7 +2081,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-one-shadow-40",
@@ -2132,7 +2093,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-one-shadow-41",
@@ -2144,7 +2105,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-one-shadow-42",
@@ -2156,7 +2117,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-one-shadow-43",
@@ -2168,7 +2129,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-one-shadow-44",
@@ -2180,7 +2141,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-one-shadow-45",
@@ -2192,7 +2153,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-one-shadow-46",
@@ -2204,7 +2165,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-one-shadow-47",
@@ -2216,7 +2177,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-one-shadow-48",
@@ -2228,7 +2189,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-one-shadow-49",
@@ -2240,7 +2201,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-one-shadow-50",
@@ -2252,7 +2213,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-one-shadow-51",
@@ -2264,7 +2225,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-one-shadow-52",
@@ -2276,7 +2237,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-one-shadow-53",
@@ -2288,7 +2249,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-one-shadow-54",
@@ -2300,7 +2261,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book-one-shadow-55",
@@ -2312,7 +2273,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book1",
@@ -2330,7 +2291,7 @@
     "B006",
     "B007"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book30",
@@ -2348,7 +2309,7 @@
     "B006",
     "B007"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book31",
@@ -2366,7 +2327,7 @@
     "B006",
     "B007"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book32",
@@ -2384,7 +2345,7 @@
     "B006",
     "B007"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book33",
@@ -2402,7 +2363,7 @@
     "B006",
     "B007"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book34",
@@ -2420,7 +2381,7 @@
     "B006",
     "B007"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book35",
@@ -2438,7 +2399,7 @@
     "B006",
     "B007"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book36",
@@ -2456,7 +2417,7 @@
     "B006",
     "B007"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book37",
@@ -2474,7 +2435,7 @@
     "B006",
     "B007"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book38",
@@ -2492,7 +2453,7 @@
     "B006",
     "B007"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book39",
@@ -2510,7 +2471,7 @@
     "B006",
     "B007"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book40",
@@ -2528,7 +2489,7 @@
     "B006",
     "B007"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book41",
@@ -2546,7 +2507,7 @@
     "B006",
     "B007"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book42",
@@ -2564,7 +2525,7 @@
     "B006",
     "B007"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book43",
@@ -2582,7 +2543,7 @@
     "B006",
     "B007"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book44",
@@ -2600,7 +2561,7 @@
     "B006",
     "B007"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book45",
@@ -2618,7 +2579,7 @@
     "B006",
     "B007"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book46",
@@ -2636,7 +2597,7 @@
     "B006",
     "B007"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-book47",
@@ -2655,7 +2616,7 @@
     "B007",
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-canoe-stone-glazed",
@@ -2667,7 +2628,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-contact",
@@ -2680,7 +2641,7 @@
     "B008",
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-landing-0",
@@ -2692,7 +2653,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-landing-1",
@@ -2704,7 +2665,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-landing-2",
@@ -2716,7 +2677,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-landing-3",
@@ -2728,7 +2689,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-landing-4",
@@ -2740,7 +2701,7 @@
    "beats": [
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-landing-5",
@@ -2753,7 +2714,7 @@
     "B008",
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-00",
@@ -2765,7 +2726,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-01",
@@ -2777,7 +2738,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-02",
@@ -2789,7 +2750,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-03",
@@ -2801,7 +2762,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-04",
@@ -2813,7 +2774,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-05",
@@ -2825,7 +2786,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-06",
@@ -2837,7 +2798,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-07",
@@ -2849,7 +2810,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-08",
@@ -2861,7 +2822,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-09",
@@ -2873,7 +2834,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-10",
@@ -2885,7 +2846,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-11",
@@ -2897,7 +2858,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-12",
@@ -2909,7 +2870,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-13",
@@ -2921,7 +2882,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-14",
@@ -2933,7 +2894,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-15",
@@ -2945,7 +2906,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-16",
@@ -2957,7 +2918,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-17",
@@ -2969,7 +2930,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-18",
@@ -2981,7 +2942,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-19",
@@ -2993,7 +2954,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-20",
@@ -3005,7 +2966,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-21",
@@ -3017,7 +2978,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-22",
@@ -3029,7 +2990,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-23",
@@ -3041,7 +3002,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-24",
@@ -3053,7 +3014,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-25",
@@ -3065,7 +3026,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-26",
@@ -3077,7 +3038,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-27",
@@ -3089,7 +3050,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-28",
@@ -3101,7 +3062,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-29",
@@ -3113,7 +3074,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-30",
@@ -3125,7 +3086,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-31",
@@ -3137,7 +3098,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-32",
@@ -3149,7 +3110,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-33",
@@ -3161,7 +3122,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-34",
@@ -3173,7 +3134,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-35",
@@ -3185,7 +3146,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-36",
@@ -3197,7 +3158,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-37",
@@ -3209,7 +3170,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-38",
@@ -3221,7 +3182,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-39",
@@ -3233,7 +3194,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-40",
@@ -3245,7 +3206,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-41",
@@ -3257,7 +3218,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-42",
@@ -3269,7 +3230,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-43",
@@ -3281,7 +3242,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-44",
@@ -3293,7 +3254,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-45",
@@ -3305,7 +3266,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-46",
@@ -3317,7 +3278,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-47",
@@ -3329,7 +3290,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-48",
@@ -3341,7 +3302,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-49",
@@ -3353,7 +3314,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-50",
@@ -3365,7 +3326,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-51",
@@ -3377,7 +3338,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-shadow-00",
@@ -3389,7 +3350,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-shadow-01",
@@ -3401,7 +3362,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-shadow-02",
@@ -3413,7 +3374,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-shadow-03",
@@ -3425,7 +3386,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-shadow-04",
@@ -3437,7 +3398,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-shadow-05",
@@ -3449,7 +3410,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-shadow-06",
@@ -3461,7 +3422,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-shadow-07",
@@ -3473,7 +3434,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-shadow-08",
@@ -3485,7 +3446,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-shadow-09",
@@ -3497,7 +3458,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-shadow-10",
@@ -3509,7 +3470,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-shadow-11",
@@ -3521,7 +3482,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-shadow-12",
@@ -3533,7 +3494,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-shadow-13",
@@ -3545,7 +3506,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-shadow-14",
@@ -3557,7 +3518,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-shadow-15",
@@ -3569,7 +3530,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-shadow-16",
@@ -3581,7 +3542,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-shadow-17",
@@ -3593,7 +3554,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-shadow-18",
@@ -3605,7 +3566,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-shadow-19",
@@ -3617,7 +3578,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-shadow-20",
@@ -3629,7 +3590,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-shadow-21",
@@ -3641,7 +3602,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-shadow-22",
@@ -3653,7 +3614,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-shadow-23",
@@ -3665,7 +3626,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-shadow-24",
@@ -3677,7 +3638,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-shadow-25",
@@ -3689,7 +3650,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-shadow-26",
@@ -3701,7 +3662,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-shadow-27",
@@ -3713,7 +3674,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-shadow-28",
@@ -3725,7 +3686,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-shadow-29",
@@ -3737,7 +3698,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-shadow-30",
@@ -3749,7 +3710,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-shadow-31",
@@ -3761,7 +3722,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-shadow-32",
@@ -3773,7 +3734,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-shadow-33",
@@ -3785,7 +3746,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-shadow-34",
@@ -3797,7 +3758,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-shadow-35",
@@ -3809,7 +3770,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-shadow-36",
@@ -3821,7 +3782,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-shadow-37",
@@ -3833,7 +3794,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-shadow-38",
@@ -3845,7 +3806,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-shadow-39",
@@ -3857,7 +3818,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-shadow-40",
@@ -3869,7 +3830,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-shadow-41",
@@ -3881,7 +3842,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-shadow-42",
@@ -3893,7 +3854,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-shadow-43",
@@ -3905,7 +3866,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-shadow-44",
@@ -3917,7 +3878,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-shadow-45",
@@ -3929,7 +3890,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-shadow-46",
@@ -3941,7 +3902,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-shadow-47",
@@ -3953,7 +3914,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-shadow-48",
@@ -3965,7 +3926,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-shadow-49",
@@ -3977,7 +3938,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-shadow-50",
@@ -3989,7 +3950,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-move-tray-shadow-51",
@@ -4001,7 +3962,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-room-00",
@@ -4013,7 +3974,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-room-01",
@@ -4025,7 +3986,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-room-02",
@@ -4037,7 +3998,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-room-03",
@@ -4049,7 +4010,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-room-04",
@@ -4061,7 +4022,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-room-05",
@@ -4073,7 +4034,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-room-06",
@@ -4085,7 +4046,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-centered-room-07",
@@ -4097,7 +4058,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-crt-bezel-spill",
@@ -4110,7 +4071,7 @@
     "B001",
     "B003"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-crt-choice",
@@ -4124,7 +4085,7 @@
     "B007",
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-crt-fork",
@@ -4138,7 +4099,7 @@
     "B007",
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-crt-llm",
@@ -4155,7 +4116,7 @@
     "B005",
     "B006"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-crt-phosphor",
@@ -4168,7 +4129,7 @@
     "B001",
     "B003"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-crt-sweep-00",
@@ -4181,7 +4142,7 @@
     "B001",
     "B003"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-crt-sweep-01",
@@ -4194,7 +4155,7 @@
     "B001",
     "B003"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-crt-sweep-02",
@@ -4207,7 +4168,7 @@
     "B001",
     "B003"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-crt-sweep-03",
@@ -4220,7 +4181,7 @@
     "B001",
     "B003"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-crt-sweep-04",
@@ -4233,7 +4194,7 @@
     "B001",
     "B003"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-crt-sweep-05",
@@ -4246,7 +4207,7 @@
     "B001",
     "B003"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-crt-sweep-06",
@@ -4259,7 +4220,7 @@
     "B001",
     "B003"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-crt-sweep-07",
@@ -4272,7 +4233,7 @@
     "B001",
     "B003"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-crt-sweep-08",
@@ -4285,7 +4246,7 @@
     "B001",
     "B003"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-crt-sweep-09",
@@ -4298,7 +4259,7 @@
     "B001",
     "B003"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-crt-sweep-10",
@@ -4311,7 +4272,7 @@
     "B001",
     "B003"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-crt-sweep-11",
@@ -4324,7 +4285,7 @@
     "B001",
     "B003"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-crt-sweep-12",
@@ -4337,7 +4298,7 @@
     "B001",
     "B003"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-crt-sweep-13",
@@ -4350,7 +4311,7 @@
     "B001",
     "B003"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-crt-sweep-14",
@@ -4363,7 +4324,7 @@
     "B001",
     "B003"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-crt-sweep-15",
@@ -4376,7 +4337,7 @@
     "B001",
     "B003"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-crt-sweep-16",
@@ -4389,7 +4350,7 @@
     "B001",
     "B003"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-curl-arrow",
@@ -4401,7 +4362,7 @@
    "beats": [
     "B003"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-english0",
@@ -4414,7 +4375,7 @@
     "B002",
     "B003"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-english1",
@@ -4427,7 +4388,7 @@
     "B002",
     "B003"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-english2",
@@ -4440,7 +4401,7 @@
     "B002",
     "B003"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-english3",
@@ -4453,7 +4414,7 @@
     "B002",
     "B003"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-english4",
@@ -4466,7 +4427,7 @@
     "B002",
     "B003"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-english5",
@@ -4479,7 +4440,7 @@
     "B002",
     "B003"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-english6",
@@ -4492,7 +4453,7 @@
     "B002",
     "B003"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-fold-index",
@@ -4504,7 +4465,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-galleon-stone-glazed",
@@ -4516,7 +4477,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-google-screen",
@@ -4529,7 +4490,7 @@
     "B007",
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-junction-ring",
@@ -4544,7 +4505,7 @@
     "B007",
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-lamp-bulb-lit",
@@ -4556,7 +4517,7 @@
    "beats": [
     "B007"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-lamp-bulb-unlit",
@@ -4568,7 +4529,7 @@
    "beats": [
     "B007"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-leaf-0",
@@ -4580,7 +4541,7 @@
    "beats": [
     "B002"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-leaf-1",
@@ -4592,7 +4553,7 @@
    "beats": [
     "B002"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-leaf-10",
@@ -4604,7 +4565,7 @@
    "beats": [
     "B002"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-leaf-11",
@@ -4616,7 +4577,7 @@
    "beats": [
     "B002"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-leaf-12",
@@ -4628,7 +4589,7 @@
    "beats": [
     "B002"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-leaf-13",
@@ -4640,7 +4601,7 @@
    "beats": [
     "B002"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-leaf-14",
@@ -4652,7 +4613,7 @@
    "beats": [
     "B002"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-leaf-15",
@@ -4664,7 +4625,7 @@
    "beats": [
     "B002"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-leaf-16",
@@ -4676,7 +4637,7 @@
    "beats": [
     "B002"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-leaf-17",
@@ -4688,7 +4649,7 @@
    "beats": [
     "B002"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-leaf-18",
@@ -4700,7 +4661,7 @@
    "beats": [
     "B002"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-leaf-2",
@@ -4712,7 +4673,7 @@
    "beats": [
     "B002"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-leaf-3",
@@ -4724,7 +4685,7 @@
    "beats": [
     "B002"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-leaf-4",
@@ -4736,7 +4697,7 @@
    "beats": [
     "B002"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-leaf-5",
@@ -4748,7 +4709,7 @@
    "beats": [
     "B002"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-leaf-6",
@@ -4760,7 +4721,7 @@
    "beats": [
     "B002"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-leaf-7",
@@ -4772,7 +4733,7 @@
    "beats": [
     "B002"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-leaf-8",
@@ -4784,7 +4745,7 @@
    "beats": [
     "B002"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-leaf-9",
@@ -4796,7 +4757,7 @@
    "beats": [
     "B002"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-numbers-only-lit-2",
@@ -4808,7 +4769,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-numbers-only-lit-4",
@@ -4820,7 +4781,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-numbers-only-lit-8",
@@ -4832,7 +4793,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-numbers-seed",
@@ -4845,7 +4806,7 @@
     "B001",
     "B003"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-numbers0",
@@ -4859,7 +4820,7 @@
     "B002",
     "B003"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-numbers1",
@@ -4873,7 +4834,7 @@
     "B002",
     "B003"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-numbers10",
@@ -4887,7 +4848,7 @@
     "B002",
     "B003"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-numbers11",
@@ -4901,7 +4862,7 @@
     "B002",
     "B003"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-numbers12",
@@ -4915,7 +4876,7 @@
     "B002",
     "B003"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-numbers13",
@@ -4929,7 +4890,7 @@
     "B002",
     "B003"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-numbers14",
@@ -4943,7 +4904,7 @@
     "B002",
     "B003"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-numbers15",
@@ -4957,7 +4918,7 @@
     "B002",
     "B003"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-numbers16",
@@ -4971,7 +4932,7 @@
     "B002",
     "B003"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-numbers17",
@@ -4985,7 +4946,7 @@
     "B002",
     "B003"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-numbers18",
@@ -4999,7 +4960,7 @@
     "B002",
     "B003"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-numbers19",
@@ -5013,7 +4974,7 @@
     "B002",
     "B003"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-numbers2",
@@ -5027,7 +4988,7 @@
     "B002",
     "B003"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-numbers20",
@@ -5041,7 +5002,7 @@
     "B002",
     "B003"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-numbers3",
@@ -5055,7 +5016,7 @@
     "B002",
     "B003"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-numbers4",
@@ -5069,7 +5030,7 @@
     "B002",
     "B003"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-numbers5",
@@ -5083,7 +5044,7 @@
     "B002",
     "B003"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-numbers6",
@@ -5097,7 +5058,7 @@
     "B002",
     "B003"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-numbers7",
@@ -5111,7 +5072,7 @@
     "B002",
     "B003"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-numbers8",
@@ -5125,7 +5086,7 @@
     "B002",
     "B003"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-numbers9",
@@ -5139,7 +5100,7 @@
     "B002",
     "B003"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-numeral-glaze-sweep",
@@ -5151,7 +5112,7 @@
    "beats": [
     "B007"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-one-number-2",
@@ -5163,7 +5124,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-one-number-4",
@@ -5175,7 +5136,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-one-number-8",
@@ -5187,7 +5148,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-one-number-rule",
@@ -5199,7 +5160,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-option-lower",
@@ -5214,7 +5175,7 @@
     "B007",
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-option-upper",
@@ -5229,7 +5190,7 @@
     "B007",
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-pc1",
@@ -5249,7 +5210,7 @@
     "B008",
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-pc29",
@@ -5268,7 +5229,7 @@
     "B007",
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-perspective-crane-tray-52",
@@ -5280,7 +5241,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-perspective-crane-tray-shadow-52",
@@ -5292,7 +5253,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book-rise-00",
@@ -5305,7 +5266,7 @@
     "B008",
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book-rise-00-shadow",
@@ -5318,7 +5279,7 @@
     "B008",
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book-rise-01",
@@ -5330,7 +5291,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book-rise-01-shadow",
@@ -5342,7 +5303,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book-rise-02",
@@ -5354,7 +5315,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book-rise-02-shadow",
@@ -5366,7 +5327,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book-rise-03",
@@ -5378,7 +5339,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book-rise-03-shadow",
@@ -5390,7 +5351,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book-rise-04",
@@ -5402,7 +5363,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book-rise-04-shadow",
@@ -5414,7 +5375,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book-rise-05",
@@ -5426,7 +5387,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book-rise-05-shadow",
@@ -5438,7 +5399,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book-rise-06",
@@ -5450,7 +5411,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book-rise-06-shadow",
@@ -5462,7 +5423,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book-rise-07",
@@ -5474,7 +5435,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book-rise-07-shadow",
@@ -5486,7 +5447,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book-rise-08",
@@ -5498,7 +5459,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book-rise-08-shadow",
@@ -5510,7 +5471,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book-rise-09",
@@ -5522,7 +5483,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book-rise-09-shadow",
@@ -5534,7 +5495,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book-rise-10",
@@ -5546,7 +5507,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book-rise-10-shadow",
@@ -5558,7 +5519,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book-rise-11",
@@ -5570,7 +5531,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book-rise-11-shadow",
@@ -5582,7 +5543,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book-rise-12",
@@ -5594,7 +5555,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book-rise-12-shadow",
@@ -5606,7 +5567,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book-rise-13",
@@ -5618,7 +5579,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book-rise-13-shadow",
@@ -5630,7 +5591,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book-rise-14",
@@ -5642,7 +5603,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book-rise-14-shadow",
@@ -5654,7 +5615,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book-rise-15",
@@ -5666,7 +5627,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book-rise-15-shadow",
@@ -5678,7 +5639,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book-rise-16",
@@ -5690,7 +5651,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book-rise-16-shadow",
@@ -5702,7 +5663,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book-rise-17",
@@ -5714,7 +5675,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book-rise-17-shadow",
@@ -5726,7 +5687,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book-rise-18",
@@ -5738,7 +5699,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book-rise-18-shadow",
@@ -5750,7 +5711,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book-rise-19",
@@ -5762,7 +5723,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book-rise-19-shadow",
@@ -5774,7 +5735,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book-rise-20",
@@ -5786,7 +5747,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book-rise-20-shadow",
@@ -5798,7 +5759,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book-rise-21",
@@ -5810,7 +5771,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book-rise-21-shadow",
@@ -5822,7 +5783,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book-rise-22",
@@ -5834,7 +5795,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book-rise-22-shadow",
@@ -5846,7 +5807,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book-rise-23",
@@ -5858,7 +5819,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book-rise-23-shadow",
@@ -5870,7 +5831,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book-rise-24",
@@ -5882,7 +5843,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book-rise-24-shadow",
@@ -5894,7 +5855,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book-rise-25",
@@ -5906,7 +5867,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book-rise-25-shadow",
@@ -5918,7 +5879,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book-rise-26",
@@ -5930,7 +5891,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book-rise-26-shadow",
@@ -5942,7 +5903,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book-rise-27",
@@ -5954,7 +5915,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book-rise-27-shadow",
@@ -5966,7 +5927,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book-rise-28",
@@ -5978,7 +5939,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book-rise-28-shadow",
@@ -5990,7 +5951,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book-rise-29",
@@ -6002,7 +5963,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book-rise-29-shadow",
@@ -6014,7 +5975,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book-rise-30",
@@ -6026,7 +5987,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book-rise-30-shadow",
@@ -6038,7 +5999,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book-rise-31",
@@ -6050,7 +6011,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book-rise-31-shadow",
@@ -6062,7 +6023,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book-rise-32",
@@ -6074,7 +6035,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book-rise-32-shadow",
@@ -6086,7 +6047,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book-rise-33",
@@ -6098,7 +6059,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book-rise-33-shadow",
@@ -6110,7 +6071,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book-rise-34",
@@ -6122,7 +6083,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book-rise-34-shadow",
@@ -6134,7 +6095,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book-rise-35",
@@ -6146,7 +6107,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book-rise-35-shadow",
@@ -6158,7 +6119,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book1-shadow",
@@ -6176,7 +6137,7 @@
     "B006",
     "B007"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book30-shadow",
@@ -6194,7 +6155,7 @@
     "B006",
     "B007"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book31-shadow",
@@ -6212,7 +6173,7 @@
     "B006",
     "B007"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book32-shadow",
@@ -6230,7 +6191,7 @@
     "B006",
     "B007"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book33-shadow",
@@ -6248,7 +6209,7 @@
     "B006",
     "B007"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book34-shadow",
@@ -6266,7 +6227,7 @@
     "B006",
     "B007"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book35-shadow",
@@ -6284,7 +6245,7 @@
     "B006",
     "B007"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book36-shadow",
@@ -6302,7 +6263,7 @@
     "B006",
     "B007"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book37-shadow",
@@ -6320,7 +6281,7 @@
     "B006",
     "B007"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book38-shadow",
@@ -6338,7 +6299,7 @@
     "B006",
     "B007"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book39-shadow",
@@ -6356,7 +6317,7 @@
     "B006",
     "B007"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book40-shadow",
@@ -6374,7 +6335,7 @@
     "B006",
     "B007"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book41-shadow",
@@ -6392,7 +6353,7 @@
     "B006",
     "B007"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book42-shadow",
@@ -6410,7 +6371,7 @@
     "B006",
     "B007"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book43-shadow",
@@ -6428,7 +6389,7 @@
     "B006",
     "B007"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book44-shadow",
@@ -6446,7 +6407,7 @@
     "B006",
     "B007"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book45-shadow",
@@ -6464,7 +6425,7 @@
     "B006",
     "B007"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book46-shadow",
@@ -6482,7 +6443,7 @@
     "B006",
     "B007"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-book47-shadow",
@@ -6501,7 +6462,7 @@
     "B007",
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-chassis-cast",
@@ -6521,7 +6482,7 @@
     "B008",
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-chassis-contact",
@@ -6541,7 +6502,7 @@
     "B008",
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-detached-keyboard",
@@ -6561,7 +6522,7 @@
     "B008",
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-keyboard-cast",
@@ -6581,7 +6542,7 @@
     "B008",
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-keyboard-contact",
@@ -6601,7 +6562,7 @@
     "B008",
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-pencil-shadow",
@@ -6617,7 +6578,7 @@
     "B007",
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-polish-stock-shadow",
@@ -6633,7 +6594,7 @@
     "B007",
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-rear-light",
@@ -6646,7 +6607,7 @@
     "B007",
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-room",
@@ -6666,7 +6627,7 @@
     "B008",
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-room-clean-30",
@@ -6678,7 +6639,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-room-clean-31",
@@ -6690,7 +6651,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-room-clean-32",
@@ -6702,7 +6663,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-room-clean-33",
@@ -6714,7 +6675,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-room-clean-34",
@@ -6726,7 +6687,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-room-clean-35",
@@ -6738,7 +6699,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-room-clean-36",
@@ -6750,7 +6711,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-room-clean-37",
@@ -6762,7 +6723,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-room-clean-38",
@@ -6774,7 +6735,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-room-clean-39",
@@ -6786,7 +6747,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-room-clean-40",
@@ -6798,7 +6759,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-room-clean-41",
@@ -6810,7 +6771,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-room-clean-42",
@@ -6822,7 +6783,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-room-clean-43",
@@ -6834,7 +6795,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-room-clean-44",
@@ -6846,7 +6807,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-room-clean-45",
@@ -6858,7 +6819,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-room-clean-46",
@@ -6870,7 +6831,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-room-clean-47",
@@ -6882,7 +6843,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-room-clean-48",
@@ -6894,7 +6855,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-room-clean-49",
@@ -6906,7 +6867,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-room-clean-50",
@@ -6918,7 +6879,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-room-clean-51",
@@ -6930,7 +6891,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-room-clean-52",
@@ -6942,7 +6903,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-room-clean-53",
@@ -6954,7 +6915,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-room-clean-54",
@@ -6966,7 +6927,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-room-clean-55",
@@ -6978,7 +6939,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-room-sharp-08",
@@ -6990,7 +6951,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-room-sharp-09",
@@ -7002,7 +6963,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-room-sharp-10",
@@ -7014,7 +6975,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-room-sharp-11",
@@ -7026,7 +6987,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-room-sharp-12",
@@ -7038,7 +6999,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-room-sharp-13",
@@ -7050,7 +7011,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-room-sharp-14",
@@ -7062,7 +7023,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-room-sharp-15",
@@ -7074,7 +7035,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-room-sharp-16",
@@ -7086,7 +7047,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-room-sharp-17",
@@ -7098,7 +7059,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-room-sharp-18",
@@ -7110,7 +7071,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-room-sharp-19",
@@ -7122,7 +7083,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-room-sharp-20",
@@ -7134,7 +7095,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-room-sharp-21",
@@ -7146,7 +7107,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-room-sharp-22",
@@ -7158,7 +7119,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-room-sharp-23",
@@ -7170,7 +7131,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-room-sharp-24",
@@ -7182,7 +7143,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-room-sharp-25",
@@ -7194,7 +7155,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-room-sharp-26",
@@ -7206,7 +7167,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-room-sharp-27",
@@ -7218,7 +7179,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-room-sharp-28",
@@ -7230,7 +7191,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-room-sharp-29",
@@ -7242,7 +7203,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-second-numbers",
@@ -7259,7 +7220,7 @@
     "B007",
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-shadow",
@@ -7272,7 +7233,7 @@
     "B007",
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-sticker-canoe",
@@ -7284,7 +7245,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-sticker-canoe-shadow",
@@ -7296,7 +7257,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-sticker-galleon",
@@ -7308,7 +7269,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-sticker-galleon-shadow",
@@ -7320,7 +7281,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-sticker-yacht",
@@ -7332,7 +7293,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-sticker-yacht-shadow",
@@ -7344,7 +7305,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-table",
@@ -7364,7 +7325,7 @@
     "B008",
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-tray-53",
@@ -7376,7 +7337,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-tray-54",
@@ -7388,7 +7349,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-tray-55",
@@ -7400,7 +7361,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-tray-shadow-53",
@@ -7412,7 +7373,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-tray-shadow-54",
@@ -7424,7 +7385,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-tray-shadow-55",
@@ -7436,7 +7397,7 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-upright-language-models",
@@ -7449,7 +7410,7 @@
     "B007",
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-upright-language-models-warm",
@@ -7461,7 +7422,7 @@
    "beats": [
     "B007"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-words-seed-dark",
@@ -7473,7 +7434,7 @@
    "beats": [
     "B001"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-words0",
@@ -7491,7 +7452,7 @@
     "B006",
     "B007"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-words1",
@@ -7509,7 +7470,7 @@
     "B006",
     "B007"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-words10",
@@ -7527,7 +7488,7 @@
     "B006",
     "B007"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-words11",
@@ -7545,7 +7506,7 @@
     "B006",
     "B007"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-words12",
@@ -7563,7 +7524,7 @@
     "B006",
     "B007"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-words13",
@@ -7581,7 +7542,7 @@
     "B006",
     "B007"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-words14",
@@ -7599,7 +7560,7 @@
     "B006",
     "B007"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-words15",
@@ -7617,7 +7578,7 @@
     "B006",
     "B007"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-words16",
@@ -7635,7 +7596,7 @@
     "B006",
     "B007"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-words17",
@@ -7653,7 +7614,7 @@
     "B006",
     "B007"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-words18",
@@ -7671,7 +7632,7 @@
     "B006",
     "B007"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-words19",
@@ -7689,7 +7650,7 @@
     "B006",
     "B007"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-words2",
@@ -7707,7 +7668,7 @@
     "B006",
     "B007"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-words20",
@@ -7726,7 +7687,7 @@
     "B007",
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-words3",
@@ -7744,7 +7705,7 @@
     "B006",
     "B007"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-words4",
@@ -7762,7 +7723,7 @@
     "B006",
     "B007"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-words5",
@@ -7780,7 +7741,7 @@
     "B006",
     "B007"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-words6",
@@ -7798,7 +7759,7 @@
     "B006",
     "B007"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-words7",
@@ -7816,7 +7777,7 @@
     "B006",
     "B007"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-words8",
@@ -7834,7 +7795,7 @@
     "B006",
     "B007"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-words9",
@@ -7852,7 +7813,7 @@
     "B006",
     "B007"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-workshop-card",
@@ -7868,7 +7829,7 @@
     "B007",
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-workshop-pencil",
@@ -7884,7 +7845,7 @@
     "B007",
     "B008"
    ],
-   "src": "assets_line REGISTRY"
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
   },
   {
    "id": "u01-yacht-stone-glazed",
@@ -7896,8 +7857,10 @@
    "beats": [
     "B009"
    ],
-   "src": "assets_line REGISTRY"
-  },
+   "src": "assets_line REGISTRY (597-row ASSET_NEEDS_U1 table)"
+  }
+ ],
+ "audio_assets": [
   {
    "id": "line-b006",
    "path": "system/scenes/assets/voice/lines/B006_find-the-next-move.wav",
@@ -7991,7 +7954,6 @@
   {
    "id": "B001",
    "gate": {
-    "cmd": "~/workspace/tools/venv-capture/bin/python ~/workspace/section-zero/video_build/vb_gate.py B001",
     "pass": true,
     "checks": {
      "G1": true,
@@ -8007,30 +7969,24 @@
      6.267
     ]
    },
-   "evidence_frames": [
+   "post_merge_frames": [
     {
-     "path": "hidden_files/video_build/evidence/B001/00009.png",
-     "sha256": "2f4023e25015b80dedc5ec09a7a4e0c3ad18874d3b59e75f4e4826975bac29fb"
+     "path": "hidden_files/video_build/evidence/U1-R8/00009.png",
+     "sha256": "692a4a02766086190f25685e106c672ec1789ba8032b95a064f95c076d73d674"
     },
     {
-     "path": "hidden_files/video_build/evidence/B001/00094.png",
-     "sha256": "083b3235dfba16a3e503d53fbd8a0b2b510117f36d1890981286d0a023ca721d"
+     "path": "hidden_files/video_build/evidence/U1-R8/00094.png",
+     "sha256": "f2637e495ac0126f5318bb46006d28902ebc704b98dc6066c5ce72f567975896"
     },
     {
-     "path": "hidden_files/video_build/evidence/B001/00179.png",
-     "sha256": "346d74295dd30beef73e0ae9489e5c1f324ea71c62ba1f8ee0a0f8bce92f2fff"
+     "path": "hidden_files/video_build/evidence/U1-R8/00179.png",
+     "sha256": "1131bd2ed93237cb1c51c1661e442ec1eb9891dc099c13e9263cdbe7955994c9"
     }
-   ],
-   "frame_verdict_L1": {
-    "verdict": "match",
-    "text": "Frames +0.3/mid/end-0.3: wide still workshop; +0.3 closed red book, CRT dark (before LLM wake at 1.2 s, as P1 timing says); mid+end: open dictionary, WORDS front-left, NUMBERS centre-back, LLM on CRT = P2 composition (same props, positions, lettering). No skeleton visible.",
-    "panels": "U1 v9 P1-P2"
-   }
+   ]
   },
   {
    "id": "B002",
    "gate": {
-    "cmd": "~/workspace/tools/venv-capture/bin/python ~/workspace/section-zero/video_build/vb_gate.py B002",
     "pass": true,
     "checks": {
      "G1": true,
@@ -8046,30 +8002,24 @@
      10.617
     ]
    },
-   "evidence_frames": [
+   "post_merge_frames": [
     {
-     "path": "hidden_files/video_build/evidence/B002/00197.png",
-     "sha256": "546950573d2b87a9786499dd94cd0923c36418d2518cf154053b93f15c203b10"
+     "path": "hidden_files/video_build/evidence/U1-R8/00197.png",
+     "sha256": "47c38eaccc87840adccba3b4075b4befeb7a9c38414f4291fc17a993d3c7efc5"
     },
     {
-     "path": "hidden_files/video_build/evidence/B002/00253.png",
-     "sha256": "5b42d0e22e5b27b16825e6bca5e1f5cebf6a0484d8d144b7a1079dc2dafbaeec"
+     "path": "hidden_files/video_build/evidence/U1-R8/00253.png",
+     "sha256": "3a2c681d416bd4422570dd0f0fc7cbd75a88e7c5fc7413a360b8d10bf209d08a"
     },
     {
-     "path": "hidden_files/video_build/evidence/B002/00310.png",
-     "sha256": "38669e610bfe593e49e90d79674dc0281be02cab13b714353c2a4d8529d016dd"
+     "path": "hidden_files/video_build/evidence/U1-R8/00310.png",
+     "sha256": "9cbdb2dab74eaf805c796171e359efe7e67ce3a3cab78471f01471c87bcc2771"
     }
-   ],
-   "frame_verdict_L1": {
-    "verdict": "match",
-    "text": "Frames: start NUMBERS shrinking out beside WORDS; mid/end WORDS + ENGLISH side by side front, LLM on screen, open book = P3. Camera wide and still. No skeleton.",
-    "panels": "U1 v9 P3"
-   }
+   ]
   },
   {
    "id": "B003",
    "gate": {
-    "cmd": "~/workspace/tools/venv-capture/bin/python ~/workspace/section-zero/video_build/vb_gate.py B003",
     "pass": true,
     "checks": {
      "G1": true,
@@ -8085,30 +8035,24 @@
      15.35
     ]
    },
-   "evidence_frames": [
+   "post_merge_frames": [
     {
-     "path": "hidden_files/video_build/evidence/B003/00328.png",
-     "sha256": "f5da58506209e2ab1d2e9725593e6f7acbdadfd104fd9d7daa323821e505f658"
+     "path": "hidden_files/video_build/evidence/U1-R8/00328.png",
+     "sha256": "511f224007c09e2ee8c5dd3daf88d4792343bdcd224dd7a5e16701e2a6175d34"
     },
     {
-     "path": "hidden_files/video_build/evidence/B003/00390.png",
-     "sha256": "f123a1fc1eb4c80ab67abad32bb908c2ac6251e9f8be8bd1dc93f8611abda5c2"
+     "path": "hidden_files/video_build/evidence/U1-R8/00390.png",
+     "sha256": "7cecca0290a934de152e8ee4e270d59f6d784226c88a7dd35dd2e068067245ce"
     },
     {
-     "path": "hidden_files/video_build/evidence/B003/00451.png",
-     "sha256": "f123a1fc1eb4c80ab67abad32bb908c2ac6251e9f8be8bd1dc93f8611abda5c2"
+     "path": "hidden_files/video_build/evidence/U1-R8/00451.png",
+     "sha256": "7cecca0290a934de152e8ee4e270d59f6d784226c88a7dd35dd2e068067245ce"
     }
-   ],
-   "frame_verdict_L1": {
-    "verdict": "match",
-    "text": "+0.3: ENGLISH shrinking away, green curl arrow beginning at WORDS (P4 curl start); mid/end: WORDS front-left + '1, 2, 3...' centre, LLM on CRT, open book = P4-P5 composition. Curl full loop and 2nd CRT flash fall between the 3 samples (not sampled, not contradicted). Camera still. No skeleton.",
-    "panels": "U1 v9 P4-P5"
-   }
+   ]
   },
   {
    "id": "B004",
    "gate": {
-    "cmd": "~/workspace/tools/venv-capture/bin/python ~/workspace/section-zero/video_build/vb_gate.py B004",
     "pass": true,
     "checks": {
      "G1": true,
@@ -8124,30 +8068,24 @@
      17.517
     ]
    },
-   "evidence_frames": [
+   "post_merge_frames": [
     {
-     "path": "hidden_files/video_build/evidence/B004/00470.png",
-     "sha256": "f123a1fc1eb4c80ab67abad32bb908c2ac6251e9f8be8bd1dc93f8611abda5c2"
+     "path": "hidden_files/video_build/evidence/U1-R8/00470.png",
+     "sha256": "7cecca0290a934de152e8ee4e270d59f6d784226c88a7dd35dd2e068067245ce"
     },
     {
-     "path": "hidden_files/video_build/evidence/B004/00493.png",
-     "sha256": "e15bb6eb9eff26c7df318fad2b5a59e9c6619325d35301deaae555b586294729"
+     "path": "hidden_files/video_build/evidence/U1-R8/00493.png",
+     "sha256": "954afafb6464da1ef87e9cf4b230bfb49be3d4fd7343c542caa74de8c18ca156"
     },
     {
-     "path": "hidden_files/video_build/evidence/B004/00517.png",
-     "sha256": "ee58e6ddd6c06bedbf09458da8ecd137fabe981e7a4747445ef56eb8ae41cea8"
+     "path": "hidden_files/video_build/evidence/U1-R8/00517.png",
+     "sha256": "b25f499791466b9958deaa091faf5dcbecc5ddc82009c733d255461dc9c805fc"
     }
-   ],
-   "frame_verdict_L1": {
-    "verdict": "match",
-    "text": "+0.3: wide held, WORDS + '1, 2, 3...', LLM, no card yet; mid: white card + teal pencil on the bench front right; end: wavy line drawn on the card = P6 exactly (positions, pencil angle). Camera still. No skeleton.",
-    "panels": "U1 v9 P6"
-   }
+   ]
   },
   {
    "id": "B005",
    "gate": {
-    "cmd": "~/workspace/tools/venv-capture/bin/python ~/workspace/section-zero/video_build/vb_gate.py B005",
     "pass": true,
     "checks": {
      "G1": true,
@@ -8163,30 +8101,24 @@
      21.55
     ]
    },
-   "evidence_frames": [
+   "post_merge_frames": [
     {
-     "path": "hidden_files/video_build/evidence/B005/00535.png",
-     "sha256": "f59cbdead862541fa3ec62eedf8a7d72428c95dcb705bbaa02405eef6c4eeaad"
+     "path": "hidden_files/video_build/evidence/U1-R8/00535.png",
+     "sha256": "abc8d889e95a56bcbdd2dce41217ca78b9863d2ddeb88edb8f45e7cdceaa51fa"
     },
     {
-     "path": "hidden_files/video_build/evidence/B005/00586.png",
-     "sha256": "547dee7d03090edbd23e36e40b8e58d6e6d47f6b48645d59f62ba49f673ac206"
+     "path": "hidden_files/video_build/evidence/U1-R8/00586.png",
+     "sha256": "63fe65ac65c74f82866a7a14c6e05ba0b345d4974dab7fa54a7ac6e6dd5dee8a"
     },
     {
-     "path": "hidden_files/video_build/evidence/B005/00638.png",
-     "sha256": "764f82e41f0a6d65a59f7273d8c4be51fdf1aa744db2666fe21a2622d6bfc137"
+     "path": "hidden_files/video_build/evidence/U1-R8/00638.png",
+     "sha256": "0cd9236e69a79d154cc5ac68258b6e74863ba41d406b12f4c9b5434c5a3935ed"
     }
-   ],
-   "frame_verdict_L1": {
-    "verdict": "match",
-    "text": "+0.3: card with wavy line, pencil front right; mid: orange junction ring at the line end, pencil lifted at the card's right edge = P7 frame exactly; end-0.3: route forked into upper/lower dashed branches with ring at the fork (P7 text: fork at end of 'runs into trouble'). Camera still. No skeleton.",
-    "panels": "U1 v9 P7"
-   }
+   ]
   },
   {
    "id": "B006",
    "gate": {
-    "cmd": "~/workspace/tools/venv-capture/bin/python ~/workspace/section-zero/video_build/vb_gate.py B006",
     "pass": true,
     "checks": {
      "G1": true,
@@ -8202,30 +8134,24 @@
      24.815
     ]
    },
-   "evidence_frames": [
+   "post_merge_frames": [
     {
-     "path": "hidden_files/video_build/evidence/B006/00656.png",
-     "sha256": "037274d8c6e85ca1ec3dd86ad388fee8de1b247c05752cd6eb9f0eee542fcf5e"
+     "path": "hidden_files/video_build/evidence/U1-R8/00656.png",
+     "sha256": "3dbd68af520d9577e680effbccf0c68173e99f631d511307b145dcf90edf7a20"
     },
     {
-     "path": "hidden_files/video_build/evidence/B006/00695.png",
-     "sha256": "d76e46e44f4388212cb3068c50377c2f662d24bfb29b3ba87c9399864b35cc2d"
+     "path": "hidden_files/video_build/evidence/U1-R8/00695.png",
+     "sha256": "3ae5da8b90bcdf5ea51523d7360246025dff8a14af292274db3cd2973f3b82f9"
     },
     {
-     "path": "hidden_files/video_build/evidence/B006/00735.png",
-     "sha256": "19b4454e866ffefbbe760aefa89b92581195cd5fac6a16b2b0f1ed331c2b2f85"
+     "path": "hidden_files/video_build/evidence/U1-R8/00735.png",
+     "sha256": "d7e75249bf9614e13268711ef0a1f88315ae653862621c1c99c36ce08a582939"
     }
-   ],
-   "frame_verdict_L1": {
-    "verdict": "match",
-    "text": "+0.3: forked route on card with junction ring glowing at the fork, LLM on CRT; mid: ring dimming, LLM; end-0.3: CRT shows the same fork diagram with next-step dot, card + pencil front right = P8. Camera still. No skeleton.",
-    "panels": "U1 v9 P8"
-   }
+   ]
   },
   {
    "id": "B007",
    "gate": {
-    "cmd": "~/workspace/tools/venv-capture/bin/python ~/workspace/section-zero/video_build/vb_gate.py B007",
     "pass": true,
     "checks": {
      "G1": true,
@@ -8241,30 +8167,24 @@
      34.728
     ]
    },
-   "evidence_frames": [
+   "post_merge_frames": [
     {
-     "path": "hidden_files/video_build/evidence/B007/00753.png",
-     "sha256": "0350b5659b01df58e05c81769b413e17fd3a11f416e6849ccde75d41b9899962"
+     "path": "hidden_files/video_build/evidence/U1-R8/00753.png",
+     "sha256": "72dc34479b230d4c3615a5f96791f49add1d54b45e0367b46728a4fe6f301d0c"
     },
     {
-     "path": "hidden_files/video_build/evidence/B007/00893.png",
-     "sha256": "68bed608f669827d15bde8908a45e7c201a20c2c51400a5cba3dee9909619946"
+     "path": "hidden_files/video_build/evidence/U1-R8/00893.png",
+     "sha256": "0f53f2872ab4ea82665724bcf926e5a676342a54860507304e65423bb25661b3"
     },
     {
-     "path": "hidden_files/video_build/evidence/B007/01033.png",
-     "sha256": "8a3868f0423f51c73ccb492e12d124dfa02fe16168929213605645e94ab331cb"
+     "path": "hidden_files/video_build/evidence/U1-R8/01033.png",
+     "sha256": "5102316ada1925fdf92735c7f4ac0a7277f2d0b102270cfd23da94c988c2847c"
     }
-   ],
-   "frame_verdict_L1": {
-    "verdict": "match",
-    "text": "Recapture after root sign-sha fix (16:49) and after a concurrent u1signfix gate run had overwritten gate.json with G6 false: same picture as before \u2014 fork on CRT (P9), bulb on CRT (P10 lead-in), LANGUAGE MODELS sign + Google (P11). No skeleton.",
-    "panels": "U1 v9 P9-P11"
-   }
+   ]
   },
   {
    "id": "B008",
    "gate": {
-    "cmd": "~/workspace/tools/venv-capture/bin/python ~/workspace/section-zero/video_build/vb_gate.py B008",
     "pass": true,
     "checks": {
      "G1": true,
@@ -8280,30 +8200,24 @@
      39.828
     ]
    },
-   "evidence_frames": [
+   "post_merge_frames": [
     {
-     "path": "hidden_files/video_build/evidence/B008/01051.png",
-     "sha256": "f81afc2fb22ff153a6b16551cba86ca3b129ab1860ffdeab01d58ac6899f37c8"
+     "path": "hidden_files/video_build/evidence/U1-R8/01051.png",
+     "sha256": "8059baf2b4072cb6fcdc5693c3ff8b188e9664e22648b20a6bc62a3475c374a9"
     },
     {
-     "path": "hidden_files/video_build/evidence/B008/01118.png",
-     "sha256": "bc973dffcc92dac4d76311147107ac0ff491e2ccac14ec0c836fd99875961c1d"
+     "path": "hidden_files/video_build/evidence/U1-R8/01118.png",
+     "sha256": "a1d84cdb7f1f0b993f6653587bf7294d3fa4f561934f632d962602e0c23e995d"
     },
     {
-     "path": "hidden_files/video_build/evidence/B008/01186.png",
-     "sha256": "78ccaac3e0e361aef9ae85e8ab0b8a791eb3fb87165954749f1122236a22a653"
+     "path": "hidden_files/video_build/evidence/U1-R8/01186.png",
+     "sha256": "16f970acdde3de94bc94649204e0bca8a6b766e961f4517eabd148556430b23f"
     }
-   ],
-   "frame_verdict_L1": {
-    "verdict": "match",
-    "text": "Recapture (same reason as B007): sign+Google+WORDS (P12 start), cleared table, ceramic tray (P13). Identical picture.",
-    "panels": "U1 v9 P12-P13"
-   }
+   ]
   },
   {
    "id": "B009",
    "gate": {
-    "cmd": "~/workspace/tools/venv-capture/bin/python ~/workspace/section-zero/video_build/vb_gate.py B009",
     "pass": true,
     "checks": {
      "G1": true,
@@ -8319,84 +8233,93 @@
      47.362
     ]
    },
-   "evidence_frames": [
+   "post_merge_frames": [
     {
-     "path": "hidden_files/video_build/evidence/B009/01204.png",
-     "sha256": "83c1e398a88f57028a9c9ebd932a0bbe6b40486c4b9b1ba3bf4378a197ad4b57"
+     "path": "hidden_files/video_build/evidence/U1-R8/01204.png",
+     "sha256": "1f3e5a79174bfacc35e910f61894307e1a1e5631edb081f03e100b8e0a4669e0"
     },
     {
-     "path": "hidden_files/video_build/evidence/B009/01308.png",
-     "sha256": "07a659d1fde658ee6f0c3c9170a80e1d8f519b8a7eb910844e2b304a4dcc24db"
+     "path": "hidden_files/video_build/evidence/U1-R8/01308.png",
+     "sha256": "96264f9d7a1b5395a9444905daf7e1737f756998135a194b32421e22650691be"
     },
     {
-     "path": "hidden_files/video_build/evidence/B009/01412.png",
-     "sha256": "ad0203f21682d829d6141d49a4182df7daefec6c21c1673fdc5430f05733628e"
+     "path": "hidden_files/video_build/evidence/U1-R8/01412.png",
+     "sha256": "fa35afb3284600633bc6b27410b7f63d45eb233e9c2af7b87aed110b62203434"
     }
-   ],
-   "frame_verdict_L1": {
-    "verdict": "match",
-    "text": "+0.3: wide workshop, closed dictionary, empty tray centre = U1 P14; mid (+3.73): top-down tray, number line drawn, no sticker yet; end-0.3: canoe/yacht/galleon stickers with cream labels, 2 4 8 under the line = U2 P3. Extra frames (evidence/B009/extra): line in by +3.31, canoe lands +3.74..+3.84 on 'canoe' (=U2 P2 frame +3.92), 2 by +4.91, yacht+4 by +5.51, galleon by +6.61, 8 by +7.21. Record anchors corrected to match (RV-B1 major resolved; RV-B1 minor numeral-4@w17 rejected: 4 is on screen at +5.51 < w17 5.637).",
-    "panels": "U1 v9 P14 + U2 v5 P1-P3"
-   }
+   ]
   }
  ],
  "verdicts": [
   {
-   "id": "U1-B001",
+   "id": "U1-B001-R1",
    "path": "plans/context/video_build/verdicts/U1-B001.md",
-   "sha256": "131ce7e66f1a032d0510e0f044f768ac39ef5dad3351c8065f918cc30f3a3ba5"
+   "sha256": "131ce7e66f1a032d0510e0f044f768ac39ef5dad3351c8065f918cc30f3a3ba5",
+   "result": "PASS"
   },
   {
-   "id": "U1-B002",
+   "id": "U1-B002-R1",
    "path": "plans/context/video_build/verdicts/U1-B002.md",
-   "sha256": "114cbcf483039eff9b0c6e08eda0561595fce267156feff7466279d20d0926ae"
+   "sha256": "114cbcf483039eff9b0c6e08eda0561595fce267156feff7466279d20d0926ae",
+   "result": "PASS"
   },
   {
-   "id": "U1-B003",
+   "id": "U1-B003-R1",
    "path": "plans/context/video_build/verdicts/U1-B003.md",
-   "sha256": "8bb6ef18411ac5adfe169050e8d46afee6705db0dd2ff09713bf1b4da7c07557"
+   "sha256": "8bb6ef18411ac5adfe169050e8d46afee6705db0dd2ff09713bf1b4da7c07557",
+   "result": "PASS"
   },
   {
-   "id": "U1-B004",
+   "id": "U1-B004-R1",
    "path": "plans/context/video_build/verdicts/U1-B004.md",
-   "sha256": "8128bd2d84cd30e1f29d78183558db55b09234b5e5aedfc5182d29aa56285ced"
+   "sha256": "8128bd2d84cd30e1f29d78183558db55b09234b5e5aedfc5182d29aa56285ced",
+   "result": "PASS"
   },
   {
-   "id": "U1-B005",
+   "id": "U1-B005-R1",
    "path": "plans/context/video_build/verdicts/U1-B005.md",
-   "sha256": "8abcda6dacc6e9d0fa4ce664fba355fa3968892c5ab2498bc8fafb4e078e2570"
+   "sha256": "8abcda6dacc6e9d0fa4ce664fba355fa3968892c5ab2498bc8fafb4e078e2570",
+   "result": "PASS"
   },
   {
-   "id": "U1-B006",
+   "id": "U1-B006-R1",
    "path": "plans/context/video_build/verdicts/U1-B006.md",
-   "sha256": "15231990118ad8eec461b3dce03baaa5f5f09cf72bad49c5240b18d62137d572"
+   "sha256": "15231990118ad8eec461b3dce03baaa5f5f09cf72bad49c5240b18d62137d572",
+   "result": "PASS"
   },
   {
-   "id": "U1-B007",
+   "id": "U1-B007-R1",
    "path": "plans/context/video_build/verdicts/U1-B007.md",
-   "sha256": "558756754d007191091f6b9712d85e563f2c7b32e1f2be0760fdf7dbe242b8fc"
+   "sha256": "558756754d007191091f6b9712d85e563f2c7b32e1f2be0760fdf7dbe242b8fc",
+   "result": "PASS"
   },
   {
-   "id": "U1-B008",
+   "id": "U1-B008-R1",
    "path": "plans/context/video_build/verdicts/U1-B008.md",
-   "sha256": "15f978fdeafe0b76acc809684675a6bd095da5d644e935eac7656d7aac61772a"
+   "sha256": "15f978fdeafe0b76acc809684675a6bd095da5d644e935eac7656d7aac61772a",
+   "result": "PASS"
   },
   {
-   "id": "U1-B009",
+   "id": "U1-B009-R2",
    "path": "plans/context/video_build/verdicts/U1-B009.md",
-   "sha256": "53f637a225a642d978459778a5ddbbb5e1b7bff04b58a8ee117e56247a226c6b"
+   "sha256": "53f637a225a642d978459778a5ddbbb5e1b7bff04b58a8ee117e56247a226c6b",
+   "result": "PASS"
   },
   {
-   "id": "U1-scene",
-   "path": "plans/context/video_build/verdicts/U1-scene.md",
-   "sha256": "d0153695e1acea1a7b62b8fe07072a525158bd7e7e9cad491940a303f4e57222"
+   "id": "U1-SCENE-R8",
+   "path": "plans/context/video_build/verdicts/U1-SCENE-R8.md",
+   "sha256": "c126ff9465dec64c74c482433c44edac0f93f679984391ccae7427fdf59df1f4",
+   "result": "PASS"
   },
   {
-   "id": "U1-unit",
-   "path": "plans/context/video_build/verdicts/U1-unit.md",
-   "sha256": "692eb8147ca332f5ce46a8dd4b90aef468baa94d6ac0f2178db0152b5608b0f2"
+   "id": "U1-UNIT-R8",
+   "path": "plans/context/video_build/verdicts/U1-UNIT-R8.md",
+   "sha256": "c016b98a03b5f3550482ba8c1a5b28c40522cab67ceef4899dd7881facca5c33",
+   "result": "PASS"
   }
  ],
- "verdicts_note": "Ravi-side non-maker verdict ids (plans/context/video_build/verdicts/U1-*.md); Noema stopped (Hadi 2026-12-19 16:42)",
- "hadi_stamp": null
+ "verdicts_note": "9 beat PASS (U1-B001-R1..U1-B008-R1, U1-B009-R2) + U1-SCENE-R8 PASS + U1-UNIT-R8 PASS (post-merge, supersede U1-SCENE-S5/U1-UNIT-S5 FAIL in U1-scene.md/U1-unit.md)",
+ "hadi_stamp": null,
+ "missing_for_lock": [
+  "Hadi lock stamp (this draft awaits it)"
+ ]
 }
