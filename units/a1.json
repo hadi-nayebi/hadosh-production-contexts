@@ -220,7 +220,7 @@
    "id": "a1-10x",
    "at3d": [
     925,
-    367.2,
+    288.8,
     -250
    ],
    "in": {
@@ -244,6 +244,457 @@
     }
    ],
    "why": "S9: the multiple the narration says ('more than ten times that'), over the cube that is filling (pinned to a point in the world, so it moves with the camera like the thing it names)"
+  },
+  {
+   "type": "pin",
+   "id": "wr0",
+   "at3d": [
+    [
+     0,
+     [
+      723.3,
+      120.8,
+      -140.5
+     ]
+    ],
+    [
+     22.824,
+     [
+      723.3,
+      120.8,
+      -140.5
+     ]
+    ],
+    [
+     24.274,
+     [
+      746.0,
+      122.3,
+      -162.9
+     ],
+     "out"
+    ]
+   ],
+   "scaleWithDepth": 180.0,
+   "in": {
+    "at": 22.824,
+    "dur": 0.3,
+    "preset": "fade"
+   },
+   "out": {
+    "at": 23.824,
+    "dur": 0.45
+   },
+   "pinned": [
+    {
+     "type": "text",
+     "tier": "hand",
+     "at": [
+      0,
+      0
+     ],
+     "text": "Dear Maria, thank you!",
+     "texture": true,
+     "style": {
+      "align": "center"
+     }
+    }
+   ],
+   "why": "beat 7: one line of people's writing lifts from the windows where it was written toward the place where people's text gathers; beat 8: it is counted on the way (it fades as its grains appear there)"
+  },
+  {
+   "type": "pin",
+   "id": "wr1",
+   "at3d": [
+    [
+     0,
+     [
+      826.1,
+      118.6,
+      -85.8
+     ]
+    ],
+    [
+     23.144,
+     [
+      826.1,
+      118.6,
+      -85.8
+     ]
+    ],
+    [
+     24.594,
+     [
+      824.1,
+      120.7,
+      -121.8
+     ],
+     "out"
+    ]
+   ],
+   "scaleWithDepth": 180.0,
+   "in": {
+    "at": 23.144,
+    "dur": 0.3,
+    "preset": "fade"
+   },
+   "out": {
+    "at": 24.144,
+    "dur": 0.45
+   },
+   "pinned": [
+    {
+     "type": "text",
+     "tier": "hand",
+     "at": [
+      0,
+      0
+     ],
+     "text": "Chapter One. It rained.",
+     "texture": true,
+     "style": {
+      "align": "center"
+     }
+    }
+   ],
+   "why": "beat 7: one line of people's writing lifts from the windows where it was written toward the place where people's text gathers; beat 8: it is counted on the way (it fades as its grains appear there)"
+  },
+  {
+   "type": "pin",
+   "id": "wr2",
+   "at3d": [
+    [
+     0,
+     [
+      718.9,
+      104.0,
+      -134.8
+     ]
+    ],
+    [
+     23.464,
+     [
+      718.9,
+      104.0,
+      -134.8
+     ]
+    ],
+    [
+     24.914,
+     [
+      744.7,
+      109.8,
+      -158.6
+     ],
+     "out"
+    ]
+   ],
+   "scaleWithDepth": 180.0,
+   "in": {
+    "at": 23.464,
+    "dur": 0.3,
+    "preset": "fade"
+   },
+   "out": {
+    "at": 24.464,
+    "dur": 0.45
+   },
+   "pinned": [
+    {
+     "type": "text",
+     "tier": "hand",
+     "at": [
+      0,
+      0
+     ],
+     "text": "Mix two cups of flour",
+     "texture": true,
+     "style": {
+      "align": "center"
+     }
+    }
+   ],
+   "why": "beat 7: one line of people's writing lifts from the windows where it was written toward the place where people's text gathers; beat 8: it is counted on the way (it fades as its grains appear there)"
+  },
+  {
+   "type": "pin",
+   "id": "wr3",
+   "at3d": [
+    [
+     0,
+     [
+      821.7,
+      101.8,
+      -80.0
+     ]
+    ],
+    [
+     23.784,
+     [
+      821.7,
+      101.8,
+      -80.0
+     ]
+    ],
+    [
+     25.234,
+     [
+      822.8,
+      108.1,
+      -117.5
+     ],
+     "out"
+    ]
+   ],
+   "scaleWithDepth": 180.0,
+   "in": {
+    "at": 23.784,
+    "dur": 0.3,
+    "preset": "fade"
+   },
+   "out": {
+    "at": 24.784,
+    "dur": 0.45
+   },
+   "pinned": [
+    {
+     "type": "text",
+     "tier": "hand",
+     "at": [
+      0,
+      0
+     ],
+     "text": "Council approves new park",
+     "texture": true,
+     "style": {
+      "align": "center"
+     }
+    }
+   ],
+   "why": "beat 7: one line of people's writing lifts from the windows where it was written toward the place where people's text gathers; beat 8: it is counted on the way (it fades as its grains appear there)"
+  },
+  {
+   "type": "pin",
+   "id": "wr4",
+   "at3d": [
+    [
+     0,
+     [
+      717.8,
+      87.3,
+      -127.3
+     ]
+    ],
+    [
+     24.104,
+     [
+      717.8,
+      87.3,
+      -127.3
+     ]
+    ],
+    [
+     25.554,
+     [
+      741.8,
+      98.7,
+      -153.0
+     ],
+     "out"
+    ]
+   ],
+   "scaleWithDepth": 180.0,
+   "in": {
+    "at": 24.104,
+    "dur": 0.3,
+    "preset": "fade"
+   },
+   "out": {
+    "at": 25.104,
+    "dur": 0.45
+   },
+   "pinned": [
+    {
+     "type": "text",
+     "tier": "hand",
+     "at": [
+      0,
+      0
+     ],
+     "text": "Has anyone fixed this?",
+     "texture": true,
+     "style": {
+      "align": "center"
+     }
+    }
+   ],
+   "why": "beat 7: one line of people's writing lifts from the windows where it was written toward the place where people's text gathers; beat 8: it is counted on the way (it fades as its grains appear there)"
+  },
+  {
+   "type": "pin",
+   "id": "wr5",
+   "at3d": [
+    [
+     0,
+     [
+      817.6,
+      86.2,
+      -74.7
+     ]
+    ],
+    [
+     24.424,
+     [
+      817.6,
+      86.2,
+      -74.7
+     ]
+    ],
+    [
+     25.874,
+     [
+      817.7,
+      97.9,
+      -113.5
+     ],
+     "out"
+    ]
+   ],
+   "scaleWithDepth": 180.0,
+   "in": {
+    "at": 24.424,
+    "dur": 0.3,
+    "preset": "fade"
+   },
+   "out": {
+    "at": 25.424,
+    "dur": 0.45
+   },
+   "pinned": [
+    {
+     "type": "text",
+     "tier": "hand",
+     "at": [
+      0,
+      0
+     ],
+     "text": "Happy birthday, Grandpa",
+     "texture": true,
+     "style": {
+      "align": "center"
+     }
+    }
+   ],
+   "why": "beat 7: one line of people's writing lifts from the windows where it was written toward the place where people's text gathers; beat 8: it is counted on the way (it fades as its grains appear there)"
+  },
+  {
+   "type": "pin",
+   "id": "a1-tenth",
+   "at3d": [
+    918.8,
+    305.3,
+    -222.8
+   ],
+   "in": {
+    "at": "@tenth.tenth",
+    "dur": "std",
+    "preset": "fade"
+   },
+   "out": {
+    "at": "@tenfold.ten",
+    "dur": "quick"
+   },
+   "pinned": [
+    {
+     "type": "text",
+     "tier": "must",
+     "at": [
+      -120,
+      40
+     ],
+     "text": "about a tenth",
+     "style": {
+      "align": "right"
+     }
+    }
+   ],
+   "why": "beat 9: names the band as it wraps the bottom slab of the month's cube: one slab of ten (pinned to a point in the world, so it moves with the camera like the thing it names)"
+  },
+  {
+   "type": "pin",
+   "id": "a1-same",
+   "at3d": {
+    "pop": "cream",
+    "phase": "pass0v",
+    "k": 23,
+    "offset": [
+     0,
+     0,
+     2.0
+    ]
+   },
+   "scaleWithDepth": 150.0,
+   "in": {
+    "at": "@again.The",
+    "dur": 0.25,
+    "preset": "fade"
+   },
+   "out": {
+    "at": "@again.again#2+0.4",
+    "dur": 0.3
+   },
+   "tracks": {
+    "opacity": [
+     [
+      0,
+      1
+     ],
+     [
+      "@again.passing+0.15",
+      1
+     ],
+     [
+      "@again.passing+0.45",
+      0,
+      "in"
+     ],
+     [
+      "@again.again",
+      0
+     ],
+     [
+      "@again.again+0.2",
+      1,
+      "out"
+     ],
+     [
+      "@again.again#2+0.15",
+      1
+     ],
+     [
+      "@again.again#2+0.45",
+      0,
+      "in"
+     ]
+    ]
+   },
+   "opacity_why": "the line fades with its band as the band leaves the cube's top, and returns with it at the bottom",
+   "pinned": [
+    {
+     "type": "text",
+     "tier": "hand",
+     "at": [
+      0,
+      -20
+     ],
+     "text": "Dear Maria, thank you!",
+     "texture": true,
+     "style": {
+      "align": "center"
+     }
+    }
+   ],
+   "why": "beat 12, 'The same words': the band carries the first line of writing seen rising from the windows (beat 7), the same words each time it passes through"
   },
   {
    "type": "pin",

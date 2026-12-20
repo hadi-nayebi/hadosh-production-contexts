@@ -3,9 +3,16 @@
   "camera pos key @hope.understand (91.34 s) comes before the key above it (93.41 s)",
   "camera pos key @named.The-0.2 (115.72 s) comes before the key above it (120.66 s)",
   "camera target key @hope.understand (91.34 s) comes before the key above it (93.41 s)",
-  "camera target key @named.The-0.2 (115.72 s) comes before the key above it (120.66 s)"
+  "camera target key @named.The-0.2 (115.72 s) comes before the key above it (120.66 s)",
+  "a1: pin wr0 enters at a clock time (22.824), not on a spoken word",
+  "a1: pin wr1 enters at a clock time (23.144), not on a spoken word",
+  "a1: pin wr2 enters at a clock time (23.464), not on a spoken word",
+  "a1: pin wr3 enters at a clock time (23.784), not on a spoken word",
+  "a1: pin wr4 enters at a clock time (24.104), not on a spoken word",
+  "a1: pin wr5 enters at a clock time (24.424), not on a spoken word"
  ],
  "fast_camera": [
+  "from 26.62 s: 1.61/s of its depth, turning 25 deg/s (worst at 27.33 s)",
   "from 45.25 s: 1.11/s of its depth, turning 20 deg/s (worst at 46.00 s)",
   "from 48.27 s: 1.75/s of its depth, turning 0 deg/s (worst at 48.60 s)",
   "from 50.13 s: 1.52/s of its depth, turning 0 deg/s (worst at 50.50 s)",

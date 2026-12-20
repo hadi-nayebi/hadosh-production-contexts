@@ -312,6 +312,21 @@
     ],
     "reveal": 0.6,
     "rise": 0.12
+   },
+   "hand": {
+    "family": "Lora",
+    "weight": 500,
+    "size": 54,
+    "color": "#efd9ae",
+    "align": "center",
+    "shadow": [
+     "rgba(16,12,24,0.65)",
+     22,
+     2
+    ],
+    "reveal": 0,
+    "rise": 0,
+    "why": "round 16, beat 7: lines of people's writing (a letter, a recipe, the news): the cream of people's text, printed serif at 54 px when nearest, shrinking with distance as they rise; marked texture where used"
    }
   },
   "motion": {

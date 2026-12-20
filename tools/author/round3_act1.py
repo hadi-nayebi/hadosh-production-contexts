@@ -55,17 +55,17 @@ cam_pos = [
   ["@google.alone+0.12", r1(add(C3, [-1.0, 0, 1.0])), "sine"],         # held on the tiles until they go back into the swarm on "just" (round 7: held 0.5 s longer than round 6 so the split and whose split it is can be read for 2 s; the pull-back to "In" is then 2.6 s, under 0.8 of its depth per second)
   ["@growth.Its+0.3", r1(C4), "sine", "dolly"],                   # out to the wide view while Google is named, landing just after "In May 2024", which needs the wide view (round 7: 2.6 s, under 0.8 of its depth per second)
   ["@growth.times:end+0.3", r1(add(C4, [-4, 0, 6])), "sine"],
-  ["@howmuch.people:end", r1(C6), "sine"],                       # tilt down to the windows the people's text rises from
+  ["@howmuch.usable", r1(C6), "sine"],                            # round 16: tilt down to the windows during "to understand the scale, consider this", landing as "usable public text" begins, so the writing rises in a still frame
   ["@howmuch:end", r1(add(C6, [2, 0, -3])), "sine"],
-  ["@tenfold.alone:end", r1(C7), "sine"],                        # up to the two volumes as they form
+  ["@tenth.tenth", r1(C7), "sine"],                               # round 16: up to the two volumes as they form on "That's about a tenth"
   ["@again.again#2:end", r1(add(C7, [3, 0, -4])), "sine"],
 ]
 cam_tgt = [
   [0, r1(T1)], ["@hook:end", r1(T2), "sine"], ["@token.token", r1(T2)],
   ["@token.a#3", r1(T3), "sine"], ["@google.alone+0.12", r1(T3)],
   ["@growth.Its+0.3", r1(T4), "sine"], ["@growth.times:end+0.3", r1(T4)],
-  ["@howmuch.people:end", r1(T6), "sine"], ["@howmuch:end", r1(T6)],
-  ["@tenfold.alone:end", r1(T7), "sine"], ["@again.again#2:end", r1(T7)],
+  ["@howmuch.usable", r1(T6), "sine"], ["@howmuch:end", r1(T6)],
+  ["@tenth.tenth", r1(T7), "sine"], ["@again.again#2:end", r1(T7)],
 ]
 cam_why = ("One camera; each act is one continuous shot, and acts are joined by a soft cut matched on a shared element (into act 2 on 'a small job', on the falling streams; into acts 3 and 4 on the paragraph break, on the river; the closing question back on the one token). Act 1: it starts 42 m from one token (the frame's subject, centred, the city below), pulls back while the token divides "
   "into the month's swarm (the scale is revealed by the pull-back), pushes inside the swarm to see single tokens (N02), "
@@ -143,20 +143,45 @@ def band(y0, hgt, n=CRM_N):
             x, z = [(u, half), (half, -u), (-u, -half), (-half, u)][side % 4]
             pts.append([round(ac[0] + x, 2), round(y, 2), round(ac[2] + z, 2)])
     return pts
-_bot = ac[1] - side_a/2; _T0 = cue_t('tenfold', 'ten'); _dt = FILL_DUR/10
-band_phases = []
-for k in range(11):
+_bot = ac[1] - side_a/2
+# round 16 (Hadi, Dec 20: the motion must follow the words; plan/BEATS-r16.md beats 9-12), on script v6's three lines:
+#  'That's about a tenth of Google's monthly volume': people's text leaves its cube and wraps the bottom of the month's cube as one
+#     band of its own volume: one tenth of the cube's height, seen as one slab of ten;
+#  'Let me say that again': the band holds;
+#  'more than ten times the estimated usable public text': the band steps up the cube one band-height at a time, 10.7 steps from 'ten'
+#     to the line's end, counting the tens;
+#  'The same words, passing through again and again': the same band, carrying the same line of writing, passes up through the cube
+#     and out of its top, twice, re-entering at the bottom unseen (alpha 0) between passes.
+_T0 = cue_t('tenfold', 'ten'); _T1 = cue_t('tenfold', 'people', end=True); _dt = (_T1 - _T0)/10.7
+def _bandshape(k):
     hgt = BAND_H*(0.7 if k == 10 else 1.0); y0 = _bot + BAND_H*k if k < 10 else _bot + side_a - hgt
-    band_phases.append({"id": "band%d" % k, "at": round(_T0 + k*_dt - (0.8 if k == 0 else 0.0), 3), "mode": "form", "agents": [0, CRM_N],
-      "shape": {"kind": "points", "points": band(y0, hgt), "right": [1, 0, 0], "up": [0, 1, 0]}, "arrive": 0.8 if k == 0 else 0.28, "sway": 0.05, "swayRate": 0.25, "alpha": 1,
-      "why": ("S9 'more than ten times that': people's text leaves its cube and wraps the bottom of the month's cube as a band of the same volume (arrives on 'ten')" if k == 0 else
-              "S9: the band steps up one band-height (%d of 10.7)" % (k + 1) if k < 10 else
-              "S9: the last step is 0.7 of a band, at the top, landing as the second 'again' ends: 10.7 bands fill the month's cube")})
-band_phases.append({"id": "band_home", "at": round(_T0 + FILL_DUR + 0.35, 3), "mode": "form", "agents": [0, CRM_N], "shape": dict(cube_c, right=[1, 0, 0], up=[0, 1, 0]),
-  "arrive": 1.0, "sway": 0.15, "swayRate": 0.25, "alpha": 1, "why": "the measure is done: people's text goes back to its own cube beside the month, so the two amounts stand side by side again"})
+    return {"kind": "points", "points": band(y0, hgt), "right": [1, 0, 0], "up": [0, 1, 0]}
+band_phases = [{"id": "band0", "at": round(cue_t('tenth', 'tenth'), 3), "mode": "form", "agents": [0, CRM_N], "shape": _bandshape(0), "arrive": 0.8, "sway": 0.05, "swayRate": 0.25, "alpha": 1,
+  "why": "beat 9, 'a tenth': people's text wraps the bottom of the month's cube as one band of the same volume, one slab of the cube's ten"}]
+for k in range(1, 11):
+    band_phases.append({"id": "band%d" % k, "at": round(_T0 + k*_dt, 3), "mode": "form", "agents": [0, CRM_N], "shape": _bandshape(k), "arrive": 0.28, "sway": 0.05, "swayRate": 0.25, "alpha": 1,
+      "why": ("beat 11: the band steps up one band-height (%d of 10.7) as 'more than ten times' is said" % (k + 1)) if k < 10 else "beat 11: the last 0.7 of a band, at the top: 10.7 bands fill the month's cube as the line ends"})
+_top = {"kind": "points", "points": band(_bot + side_a + BAND_H*1.5, BAND_H), "right": [1, 0, 0], "up": [0, 1, 0]}
+band_phases += [
+  {"id": "exit0", "at": round(_T1 + 0.1, 3), "mode": "form", "agents": [0, CRM_N], "shape": _top, "arrive": 0.4, "sway": 0.05, "swayRate": 0.25, "alpha": 0, "fade": 0.3,
+   "why": "the tenth step done, the band leaves through the cube's top and fades"},
+  {"id": "pass0", "at": round(cue_t('again', 'The') - 0.3, 3), "mode": "form", "agents": [0, CRM_N], "shape": _bandshape(0), "arrive": 0.2, "sway": 0.05, "swayRate": 0.25, "alpha": 0, "fade": 0.05,
+   "why": "unseen, the band returns under the cube (a spring of 0.2 s: anything shorter is unstable at 30 fps)"},
+  {"id": "pass0v", "at": round(cue_t('again', 'The'), 3), "mode": "form", "agents": [0, CRM_N], "shape": _bandshape(0), "arrive": 0.2, "sway": 0.05, "swayRate": 0.25, "alpha": 1, "fade": 0.2,
+   "why": "beat 12, 'The same words': the same band appears at the bottom, carrying the same line of writing"},
+  {"id": "pass1", "at": round(cue_t('again', 'passing'), 3), "mode": "form", "agents": [0, CRM_N], "shape": _top, "arrive": 0.45, "sway": 0.05, "swayRate": 0.25, "alpha": 0, "fade": 0.35,
+   "why": "beat 12, 'passing through': up through the cube and out of its top, fading as it leaves"},
+  {"id": "pass2", "at": round(cue_t('again', 'again', 1), 3), "mode": "form", "agents": [0, CRM_N], "shape": _bandshape(0), "arrive": 0.15, "sway": 0.05, "swayRate": 0.25, "alpha": 0, "fade": 0.05,
+   "why": "unseen, back under the cube"},
+  {"id": "pass2v", "at": round(cue_t('again', 'again', 1) + 0.15, 3), "mode": "form", "agents": [0, CRM_N], "shape": _bandshape(0), "arrive": 0.2, "sway": 0.05, "swayRate": 0.25, "alpha": 1, "fade": 0.1,
+   "why": "beat 12, 'again': the same band enters at the bottom again"},
+  {"id": "pass3", "at": round(cue_t('again', 'again', 2), 3), "mode": "form", "agents": [0, CRM_N], "shape": _top, "arrive": 0.45, "sway": 0.05, "swayRate": 0.25, "alpha": 0, "fade": 0.35,
+   "why": "beat 12, 'and again': and passes through once more"},
+  {"id": "band_home", "at": round(cue_t('again', 'again', 2, end=True) + 0.35, 3), "mode": "form", "agents": [0, CRM_N], "shape": dict(cube_c, right=[1, 0, 0], up=[0, 1, 0]),
+   "arrive": 1.0, "sway": 0.15, "swayRate": 0.25, "alpha": 1, "fade": 0.4, "why": "the measure is done: people's text goes back to its own cube beside the month"}]
 
 amber = {
-  "id": "amber", "count": AMB_N, "color": "#f2a64a", "hot": "#ffcf7a", "size": 0.8, "streak": 0.12, "maxStreak": 5, "gain": [[0, 0.65], ["@hook.three", 0.65], ["@hook.three+0.3", 0.3, "inout"], ["@hook.three+1.6", 0.3], ["@hook.tokens", 0.65, "inout"], ["@hook.processed:end", 0.45, "inout"], ["@token.A", 0.45], ["@token.small", 0.36, "inout"], ["@google.alone", 0.36], ["@google.alone+1.2", 0.65, "inout"], ["@tenfold.Every", 0.65], ["@tenfold.Every+1.5", 0.38, "inout"], ["@where.And", 0.38], ["@where.And+1.5", 0.65, "inout"]], "gain_why": "round 15 (stills: at 4.5 s the copies leaving the first token stacked into a clipped white triangle with a square bloom): while the swarm is born at one point the gain dips to 0.3 for 1.3 s, so the birth reads as amber copies pouring out, never a white blot; round 15 (figure and ground): while the six tiles are read ('small' to 'just') the swarm behind them is the context, at 0.36, so the tiles are the figure; round 9 (r8 review note 2: the swarm condensed under the number clipped to white, 12,308 px at 250 or more at 7.0 s): it eases to 0.45 from the end of the first line until 'small', while it is packed tight behind the number; 0.65: 6,000 motes overlap in the swarm; higher gain blooms the dense core to white and the amber is lost. Packed into the cube (3 m apart, seen from 150 m) they overlap far more, so the gain eases to 0.38 while the cube stands (round 5 review: the month cube clipped to white)",
+  "id": "amber", "count": AMB_N, "color": "#f2a64a", "hot": "#ffcf7a", "size": 0.8, "streak": 0.12, "maxStreak": 5, "gain": [[0, 0.65], ["@hook.three", 0.65], ["@hook.three+0.3", 0.3, "inout"], ["@hook.three+1.6", 0.3], ["@hook.tokens", 0.65, "inout"], ["@hook.processed:end", 0.45, "inout"], ["@token.A", 0.45], ["@token.small", 0.36, "inout"], ["@google.alone", 0.36], ["@google.alone+1.2", 0.65, "inout"], ["@tenth", 0.65], ["@tenth+1.5", 0.38, "inout"], ["@where.And", 0.38], ["@where.And+1.5", 0.65, "inout"]], "gain_why": "round 15 (stills: at 4.5 s the copies leaving the first token stacked into a clipped white triangle with a square bloom): while the swarm is born at one point the gain dips to 0.3 for 1.3 s, so the birth reads as amber copies pouring out, never a white blot; round 15 (figure and ground): while the six tiles are read ('small' to 'just') the swarm behind them is the context, at 0.36, so the tiles are the figure; round 9 (r8 review note 2: the swarm condensed under the number clipped to white, 12,308 px at 250 or more at 7.0 s): it eases to 0.45 from the end of the first line until 'small', while it is packed tight behind the number; 0.65: 6,000 motes overlap in the swarm; higher gain blooms the dense core to white and the amber is lost. Packed into the cube (3 m apart, seen from 150 m) they overlap far more, so the gain eases to 0.38 while the cube stands (round 5 review: the month cube clipped to white)",
   "why": "The film's one character: a token is a warm amber mote with a short streak along its direction of travel. Same size at the same depth in every shot.",
   "start": {"kind": "ball", "center": R, "radius": 0.6, "alpha": 0, "why": "every token of the month starts inside the one token the film opens on"},
   "t0": -1.0,
@@ -191,7 +216,7 @@ amber = {
      "why": "round 15: the month opens back to its full place as 'just Google, by its own count' is said, the swarm the next shots measure"},
     {"id": "tiles_back", "at": "@google.alone", "mode": "flock", "agents": {"phase": "tiles"}, "center": R, "radius": [92, 36, 50], "alpha": 1,
      "why": "the tiles go back into the swarm as the camera pulls back"},
-    {"id": "cube", "at": "@tenfold.Every", "mode": "form", "agents": [0, AMB_N], "shape": dict(cube_a, right=[1, 0, 0], up=[0, 1, 0]), "order": {"by": "distance", "from": cube_a['center']}, "stagger": 0.9,
+    {"id": "cube", "at": "@tenth", "mode": "form", "agents": [0, AMB_N], "shape": dict(cube_a, right=[1, 0, 0], up=[0, 1, 0]), "order": {"by": "distance", "from": cube_a['center']}, "stagger": 0.9,
      "arrive": 0.8, "sway": 0.15, "swayRate": 0.25, "alpha": 1, "release": 5,
      "why": "S7: to compare two amounts the eye needs two shapes of the same kind: the month gathers into a cube (6,000 motes, 3 m apart)"},
     {"id": "cube_back", "at": "@where.And", "mode": "flock", "agents": [0, AMB_N], "center": R, "radius": [92, 36, 50], "alpha": 1,
@@ -200,22 +225,23 @@ amber = {
      "why": "S10: 'every token of it goes to work': the swarm drains from its lower edge (lowest motes first) into twelve streams that run down into the city's windows. Streams are laminar: each mote keeps its lane, 42 m/s for every stream."},
   ]}
 cream = {
-  "id": "cream", "count": CRM_N, "color": "#e3c48e", "hot": "#efd9ae", "size": 0.8, "streak": 0.12, "maxStreak": 5, "gain": [[0, 0.5], ["@tenfold.Every", 0.5], ["@tenfold.Every+1.5", 0.34, "inout"], ["@where.And", 0.34], ["@where.And+1.5", 0.5, "inout"]], "gain_why": "eased while packed into its cube, as the amber cube is, so it reads as cream, not white",
+  "id": "cream", "count": CRM_N, "color": "#e3c48e", "hot": "#efd9ae", "size": 0.8, "streak": 0.12, "maxStreak": 5, "gain": [[0, 0.5], ["@tenth", 0.5], ["@tenth+1.5", 0.34, "inout"], ["@where.And", 0.34], ["@where.And+1.5", 0.5, "inout"]], "gain_why": "eased while packed into its cube, as the amber cube is, so it reads as cream, not white",
   "color_why": "cream, not white: it must read as paper-coloured text next to the amber tokens without blooming to white",
   "why": "Text written by people: the same mote, in cream. It rises from the city's windows (people write it), never from the sky.",
-  "start": {"kind": "facades", "box": [700, 900, -220, -60], "face": 1, "alpha": 0, "why": "the windows of houses, libraries and offices in view"},
+  "start": {"kind": "box", "center": CREAM, "size": [18, 10, 18], "fill": "solid", "alpha": 0, "why": "round 16: where the lines of people's writing gather (beat 7); the grains are born there, unseen, and appear as the writing is counted"},
   "t0": -1.0,
   "flock": dict(amber["flock"], align=1.2, cohere=0.5, centroid=0.12, speed=[7, 10], sep=5.0,
     why="the same murmuration rules as the month's swarm, with a stronger pull to its own centre (0.06, cohesion 0.35): 562 motes are too few to hold one body on the month's looser settings; round 7 review r6 (24.5-27.5 s): the cream flock left as a funnel column, so it now turns as one wide cloud at the month's own speed"),
   "phases": [
-    {"id": "rise", "at": "@howmuch.usable", "mode": "form", "agents": [0, CRM_N], "shape": {"kind": "box", "center": CREAM, "size": [64, 34, 64], "fill": "solid", "right": [1, 0, 0], "up": [0, 1, 0]},
-     "order": {"by": "distance", "from": CREAM}, "stagger": 0.0, "arrive": 3.4, "sway": 3.0, "swayRate": 0.12, "alpha": 1, "fade": 0.6,
+    {"id": "rise", "at": "@howmuch.people", "mode": "form", "agents": [0, CRM_N], "shape": {"kind": "box", "center": CREAM, "size": [64, 34, 64], "fill": "solid", "right": [1, 0, 0], "up": [0, 1, 0]},
+     "order": {"by": "distance", "from": CREAM}, "stagger": 0.0, "arrive": 1.6, "sway": 3.0, "swayRate": 0.12, "alpha": 1, "fade": 0.6,
+     "round16_why": "beats 7-8: as each line of writing rises it is counted: it fades halfway up and its grains appear where the lines are going; by 'estimated at three hundred trillion tokens' the writing is all grains, it turns into cream grains, one per token, that open into a cloud of its volume where the lines met",
      "why": ("S6: people's public text rises out of the windows and gathers as one loose cloud west of (left of) the month: it was written earlier. "
              "Round 9 (r8 review note 1: rising as a flock toward one centre, the motes converged in two crossing lanes, a funnel, and then sat as a hollow ball; "
              "lanes are the film's sign for a stream, and this is an amount at rest): every mote leaves its window at once and rises on a slow spring (3.4 s) to its own "
              "place in a cloud twice the cube's size (64 x 34 x 64 m), places matched left to right so no two paths cross; the cloud keeps a slow shared sway "
              "(3 m, golden-angle phases, so neighbours turn together) while its size is named, and closes from there into the cube on 'So'")},
-    {"id": "ccube", "at": "@tenfold.Every", "mode": "form", "agents": [0, CRM_N], "shape": dict(cube_c, right=[1, 0, 0], up=[0, 1, 0]), "order": {"by": "distance", "from": cube_c['center']}, "stagger": 0.0,
+    {"id": "ccube", "at": "@tenth", "mode": "form", "agents": [0, CRM_N], "shape": dict(cube_c, right=[1, 0, 0], up=[0, 1, 0]), "order": {"by": "distance", "from": cube_c['center']}, "stagger": 0.0,
      "arrive": 2.0, "sway": 0.15, "swayRate": 0.25, "alpha": 1, "release": 3,
      "arrive_why": ("round 6 (review: at 'So' the swarm left nearest-first and crossed the frame as one diagonal lane, a stream): every "
                     "mote leaves at once and settles over 2 s, so the swarm rises as one body and closes into the cube where it arrives "
@@ -273,13 +299,44 @@ a1 = {"type": "group", "id": "a1", "chapter": "Scale", "time": [0, "@where:end"]
                   "why": "the same soft backing as the name it replaces, so the swarm's top edge never shows through the words"}]),
     label("a1-people", "must", unproject(C6, T6, 1470, 200, project(C6, T6, CREAM)[2]), "usable public text written by people", "@howmuch.usable", "@howmuch:end", "S6: names the cream swarm beside it, to its right (round 6 stills: placed above it, the swarm gathers onto the words, because the swarm settles 300 px under the frame top and is about 400 px tall). The right third is the one region no rising mote crosses: the motes climb from the windows lower right toward the swarm's centre, left of x 1000 above y 400; two short centred lines keep the block 270 px tall",
           extra=[{"type": "text", "tier": "source", "at": [0, 146], "text": "≈ 300 trillion tokens (an estimate)", "in": {"at": "@howmuch.three", "dur": "std", "preset": "fade"}, "why": "written as the number is said (round 8, r7 review note 2: on 'estimated' it came about 1 s before the number)"}]),
-    label("a1-10x", "amber", [925, round(330 + side_a/2 + 10, 1), -250], "more than 10× that, every month", "@tenfold.ten", "@again.again#2:end-0.4", "S9: the multiple the narration says ('more than ten times that'), over the cube that is filling"),
+    label("a1-10x", "amber", [925, round(330 - side_a/2 - 14, 1), -250], "more than 10× that, every month", "@tenfold.ten", "@again.again#2:end-0.4", "S9: the multiple the narration says ('more than ten times that'), over the cube that is filling"),
     ]}
 for c_ in a1["children"]:
     if c_["id"] == "a1-people":   # 'public text' / 'written by people' and '≈ 300 trillion tokens' / '(an estimate)': the engine wraps between words, so the words are listed
         for tx_, wrap_ in ((c_["pinned"][0], 640), (c_["pinned"][1], 520)):
             tx_["wrap"] = wrap_; tx_["words"] = [{"text": w_, "t": -1e9} for w_ in tx_["text"].split()]
 a1["children"][-1]["pinned"][0]["at"] = [0, 72]   # 72 px under its point: the text check found the caption 27 px from the top edge (title-safe starts at 54), and 49 px as the camera tilts down on "So where"
+# ---------------- beat 7 (round 16): text written by people, shown as people's writing ----------------
+# Hadi, Dec 20: "When you say the human written text, the animation is just random." So the line shows what it names: as "usable public
+# text written by people" is said, lines of real writing (a letter, a novel, a recipe, the news, a forum post, lecture notes, a birthday
+# message, a notice) rise from the lit windows of the city below, where people write, and gather in the sky at one place; on "estimated"
+# they are counted: they fade as the cream grains (one per token) are born where they met (the cream population's 'rise' phase).
+# Each line starts over the windows in the lower half of the frame at the camera's resting view (C6), 180 m out along its ray, and rises
+# on an eased path to the gathering point (295 m out), so it shrinks with distance as it goes (scaleWithDepth 180: 54 px at the start,
+# under 48 px within the first quarter of the climb, so converging lines never overlap at a readable size). Cream, the film's colour for
+# people's text; serif, like print and handwriting. Marked texture: the narration says what they are; the eye reads that they are writing.
+WRITING = [("Dear Maria, thank you!", 480, 620), ("Chapter One. It rained.", 1440, 640), ("Mix two cups of flour", 470, 770),
+           ("Council approves new park", 1430, 790), ("Has anyone fixed this?", 490, 920), ("Happy birthday, Grandpa", 1420, 930)]
+# each line lifts a quarter of the way toward the gathering point and fades as it goes (seen 1.0 s, 0.32 s apart, left and right in
+# turn); two columns either side of the gathering point, so lines move toward the middle without meeting while readable
+# (round 16 stills: with three columns and longer climbs they collided)
+_w0 = cue_t('howmuch', 'text') - 0.35; _w1 = cue_t('howmuch', 'estimated')
+for i_, (txt_, sx_, sy_) in enumerate(WRITING):
+    t_in = round(_w0 + 0.32*i_, 3); t_end = round(t_in + 1.45, 3)
+    p0 = r1(unproject(C6, T6, sx_, sy_, 180.0)); pT = add(CREAM, [(-6 + 12*(i_ % 4)/3), (-3 + 6*(i_ // 4)), 0]); p1 = r1([p0[j] + 0.25*(pT[j] - p0[j]) for j in range(3)])
+    a1["children"].append({"type": "pin", "id": "wr%d" % i_, "at3d": [[0, p0], [t_in, p0], [t_end, p1, "out"]], "scaleWithDepth": 180.0,
+      "in": {"at": t_in, "dur": 0.3, "preset": "fade"}, "out": {"at": round(t_in + 1.0, 3), "dur": 0.45},
+      "pinned": [{"type": "text", "tier": "hand", "at": [0, 0], "text": txt_, "texture": True, "style": {"align": "center"}}],
+      "why": "beat 7: one line of people's writing lifts from the windows where it was written toward the place where people's text gathers; beat 8: it is counted on the way (it fades as its grains appear there)"})
+a1["children"].append(label("a1-tenth", "must", [round(ac[0] - side_a/2 - 4, 1), round(_bot + BAND_H/2, 1), round(ac[2] + side_a/2, 1)], "about a tenth", "@tenth.tenth", "@tenfold.ten",
+    "beat 9: names the band as it wraps the bottom slab of the month's cube: one slab of ten"))
+a1["children"][-1]["pinned"][0]["style"] = {"align": "right"}; a1["children"][-1]["pinned"][0]["at"] = [-120, 40]
+a1["children"].append({"type": "pin", "id": "a1-same", "at3d": {"pop": "cream", "phase": "pass0v", "k": 23, "offset": [0, 0, 2.0]}, "scaleWithDepth": 150.0,
+  "in": {"at": "@again.The", "dur": 0.25, "preset": "fade"}, "out": {"at": "@again.again#2+0.4", "dur": 0.3},
+  "tracks": {"opacity": [[0, 1], ["@again.passing+0.15", 1], ["@again.passing+0.45", 0, "in"], ["@again.again", 0], ["@again.again+0.2", 1, "out"], ["@again.again#2+0.15", 1], ["@again.again#2+0.45", 0, "in"]]},
+  "opacity_why": "the line fades with its band as the band leaves the cube's top, and returns with it at the bottom",
+  "pinned": [{"type": "text", "tier": "hand", "at": [0, -20], "text": "Dear Maria, thank you!", "texture": True, "style": {"align": "center"}}],
+  "why": "beat 12, 'The same words': the band carries the first line of writing seen rising from the windows (beat 7), the same words each time it passes through"})
 # the tiles go back into the swarm on "And" ('tiles_back'), as the camera starts to pull back; they scale with their motes' depth
 # (designed size at 30 m), so in their 0.3 s fade they recede with the motes instead of sliding into each other (round 5 review, 11.3-11.5 s)
 TOUT = "@google.alone-0.05"   # gone just as "And" starts, before the pull-back recedes them under the reading size (round 5 text check: 61 px at 11.75 s)
