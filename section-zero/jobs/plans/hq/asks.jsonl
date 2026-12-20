@@ -11156,3 +11156,6 @@
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-20T04:24:53Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-20T04:25:01Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-20T04:25:03Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-20T04:28:27Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-20T04:28:27Z"}
+{"ev": "close", "id": "A-560", "evidence": "BLINDGATE-A560-2318 landed batch 8f690ce624d72e8cd1dedc19e0ff218cb3ba75e7 muse/sz-jobs: chain_makers+scorer recorded and checked in pdf_fresh_check direct() and pdfscore; planted maker refused/clean passes; selftests 158/158 + PDFSCORE-TEST PASS; fresh-git byte-identical", "ts": "2026-12-20T04:29:57Z"}

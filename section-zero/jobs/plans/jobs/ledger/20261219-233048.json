@@ -1,0 +1,58 @@
+[
+ {
+  "job_id": "TLDR-B2318",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/asks.jsonl",
+   "jobs/ctx/TLDR-B2318.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 2318 resp accept picked-none A-1584",
+  "enqueued_at": 1797740620.5397208
+ },
+ {
+  "job_id": "SWEEP-2330",
+  "author": "ravi",
+  "files": [
+   "context/video_build/VB_STATUS_RECONCILE-20261219-2330.md",
+   "context/video_build/tools/test_vb_status.py",
+   "context/video_build/tools/vb_status.py",
+   "context/video_build/verdicts/U2-B020.md",
+   "context/video_build/verdicts/U2-B021.md",
+   "context/video_build/verdicts/U3-B034-R15.md",
+   "hq/lane_wakeup/Production/20261219-2323.md"
+  ],
+  "deletes": [],
+  "lines_added": 310,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "VB_STATUS_RECONCILE-20261219-2330.md": [
+    0,
+    2837
+   ],
+   "U2-B020.md": [
+    5731,
+    6329
+   ],
+   "U2-B021.md": [
+    5552,
+    6150
+   ],
+   "U3-B034-R15.md": [
+    0,
+    1490
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 7 drifted text files"
+ }
+]
