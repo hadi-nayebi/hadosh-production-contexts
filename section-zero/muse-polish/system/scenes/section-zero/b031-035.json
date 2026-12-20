@@ -9,10 +9,10 @@
    "id": "B031",
    "title": "More vessel words",
    "unit": "U03",
-   "purpose": "More vessel words — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "More vessel words \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
-    "narration": "Let’s add a few more vessel words.",
+    "narration": "Let\u2019s add a few more vessel words.",
     "caption": "Let's add a few more vessel words.",
     "on_screen_text": [
      "Longer history",
@@ -92,7 +92,7 @@
    "id": "B032",
    "title": "Canoe, kayak and hovercraft",
    "unit": "U03",
-   "purpose": "Canoe, kayak and hovercraft — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Canoe, kayak and hovercraft \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
     "narration": "The canoe and kayak pointed almost the same way. Their direction gave us a clue to their meaning. Now look at the canoe and the hovercraft. Their arrows point almost opposite ways. Yet both are boats.",
@@ -327,7 +327,7 @@
    "id": "B033",
    "title": "Keep the flat pattern",
    "unit": "U03",
-   "purpose": "Keep the flat pattern — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Keep the flat pattern \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M08",
     "M14"
@@ -389,7 +389,7 @@
    "id": "B034",
    "title": "Houseboat and speedboat",
    "unit": "U04",
-   "purpose": "Houseboat and speedboat — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Houseboat and speedboat \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M09"
    ],
@@ -448,10 +448,10 @@
    "id": "B035",
    "title": "What the plane is missing",
    "unit": "U04",
-   "purpose": "What the plane is missing — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "What the plane is missing \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
-    "narration": "They’re similar in size and history, but the speedboat is faster. Where could that show on this map? Slide the speedboat across the tray. Its size or history changes.",
+    "narration": "They\u2019re similar in size and history, but the speedboat is faster. Where could that show on this map? Slide the speedboat across the tray. Its size or history changes.",
     "caption": "They're similar in size and history, but the speedboat is faster. Where could that show on this map? Slide the speedboat across the tray. Its size or history changes.",
     "on_screen_text": [
      "(word map as in B031)"
@@ -462,7 +462,7 @@
    "words": [
     {
      "id": "B035.w01",
-     "word": "They’re",
+     "word": "They\u2019re",
      "onset_s": 0.603
     },
     {
@@ -755,80 +755,35 @@
         "id": "ray-galleon",
         "type": "group",
         "time": [
-         201.482817,
+         202.51615,
          1000000000.0
         ],
-        "tracks": {
-         "opacity": [
-          [
-           201.51615,
-           0.0
-          ],
-          [
-           201.682817,
-           0.067,
-           "linear"
-          ],
-          [
-           201.91615,
-           0.351,
-           "linear"
-          ],
-          [
-           202.082817,
-           0.666,
-           "linear"
-          ],
-          [
-           202.249483,
-           0.906,
-           "linear"
-          ],
-          [
-           202.382817,
-           0.979,
-           "linear"
-          ],
-          [
-           202.51615,
-           1.0,
-           "linear"
-          ]
-         ]
-        },
-        "why": "the galleon word's ray: a thin arrow from the centre to its point",
+        "tracks": {},
+        "why": "the galleon word's ray: a thin arrow from the centre to its point | U3U4-ARROWS-BL: shown fully at the end of the B031 handover morph (two-numbers 213.00615 == this clock 202.51615), no fade-in",
         "children": [
          {
           "id": "ray-galleon-shaft",
-          "type": "path",
-          "path": {
-           "d": "M 691.38 487.14 L 896.19 364.47",
-           "strokes": [
-            {
-             "color": "rgb(96,78,45)",
-             "width": 2.6,
-             "cap": "butt"
-            }
-           ]
-          },
-          "why": "shaft"
+          "type": "image",
+          "asset": "bl-ray-galleon-shaft",
+          "box": [
+           684.58,
+           357.67,
+           360,
+           220
+          ],
+          "why": "shaft | U3U4-ARROWS-BL (Hadi 2026-12-20 R-ARROWS-BLENDER/R-CONTINUITY): this part is now a Blender render of the same geometry from the single source u3u4_arrows.py (object family u3-size-arrows/u3u4-boat-rays); tracks unchanged (draw -> revealRight, same keys), look = the approved flat brown stroke."
          },
          {
           "id": "ray-galleon-head",
-          "type": "path",
-          "path": {
-           "d": "M 903.91 359.85 L 897.18 368.08 L 893.48 361.90 Z",
-           "strokes": [
-            {
-             "color": "rgb(88,68,36)",
-             "width": 0.8
-            }
-           ],
-           "fill": {
-            "color": "rgb(88,68,36)"
-           }
-          },
-          "why": "arrowhead just short of the point"
+          "type": "image",
+          "asset": "bl-ray-galleon-head",
+          "box": [
+           878.7145,
+           353.95,
+           360,
+           220
+          ],
+          "why": "arrowhead just short of the point | U3U4-ARROWS-BL (Hadi 2026-12-20 R-ARROWS-BLENDER/R-CONTINUITY): this part is now a Blender render of the same geometry from the single source u3u4_arrows.py (object family u3-size-arrows/u3u4-boat-rays); tracks unchanged (draw -> revealRight, same keys), look = the approved flat brown stroke. | U3-PERFECT-1430: deliberate head size (HEADS table in u3u4_arrows.py; Hadi 14:07 arrowheads deliberate and visible at phone size); tip unchanged, box/tracks shifted -8.87,+0.00 for the new canvas offset."
          },
          {
           "id": "ray-galleon-pin",
@@ -853,80 +808,35 @@
         "id": "ray-yacht",
         "type": "group",
         "time": [
-         201.482817,
+         202.51615,
          1000000000.0
         ],
-        "tracks": {
-         "opacity": [
-          [
-           201.51615,
-           0.0
-          ],
-          [
-           201.682817,
-           0.067,
-           "linear"
-          ],
-          [
-           201.91615,
-           0.351,
-           "linear"
-          ],
-          [
-           202.082817,
-           0.666,
-           "linear"
-          ],
-          [
-           202.249483,
-           0.906,
-           "linear"
-          ],
-          [
-           202.382817,
-           0.979,
-           "linear"
-          ],
-          [
-           202.51615,
-           1.0,
-           "linear"
-          ]
-         ]
-        },
-        "why": "the yacht word's ray: a thin arrow from the centre to its point",
+        "tracks": {},
+        "why": "the yacht word's ray: a thin arrow from the centre to its point | U3U4-ARROWS-BL: shown fully at the end of the B031 handover morph (two-numbers 213.00615 == this clock 202.51615), no fade-in",
         "children": [
          {
           "id": "ray-yacht-shaft",
-          "type": "path",
-          "path": {
-           "d": "M 691.88 489.95 L 924.63 534.63",
-           "strokes": [
-            {
-             "color": "rgb(96,78,45)",
-             "width": 2.6,
-             "cap": "butt"
-            }
-           ]
-          },
-          "why": "shaft"
+          "type": "image",
+          "asset": "bl-ray-yacht-shaft",
+          "box": [
+           685.08,
+           483.15,
+           360,
+           220
+          ],
+          "why": "shaft | U3U4-ARROWS-BL (Hadi 2026-12-20 R-ARROWS-BLENDER/R-CONTINUITY): this part is now a Blender render of the same geometry from the single source u3u4_arrows.py (object family u3-size-arrows/u3u4-boat-rays); tracks unchanged (draw -> revealRight, same keys), look = the approved flat brown stroke."
          },
          {
           "id": "ray-yacht-head",
-          "type": "path",
-          "path": {
-           "d": "M 933.46 536.32 L 922.97 537.97 L 924.32 530.90 Z",
-           "strokes": [
-            {
-             "color": "rgb(88,68,36)",
-             "width": 0.8
-            }
-           ],
-           "fill": {
-            "color": "rgb(88,68,36)"
-           }
-          },
-          "why": "arrowhead just short of the point"
+          "type": "image",
+          "asset": "bl-ray-yacht-head",
+          "box": [
+           908.4685,
+           519.6597,
+           360,
+           220
+          ],
+          "why": "arrowhead just short of the point | U3U4-ARROWS-BL (Hadi 2026-12-20 R-ARROWS-BLENDER/R-CONTINUITY): this part is now a Blender render of the same geometry from the single source u3u4_arrows.py (object family u3-size-arrows/u3u4-boat-rays); tracks unchanged (draw -> revealRight, same keys), look = the approved flat brown stroke. | U3-PERFECT-1430: deliberate head size (HEADS table in u3u4_arrows.py; Hadi 14:07 arrowheads deliberate and visible at phone size); tip unchanged, box/tracks shifted -8.60,-5.34 for the new canvas offset."
          },
          {
           "id": "ray-yacht-pin",
@@ -951,80 +861,35 @@
         "id": "ray-runabout",
         "type": "group",
         "time": [
-         201.482817,
+         202.51615,
          1000000000.0
         ],
-        "tracks": {
-         "opacity": [
-          [
-           201.51615,
-           0.0
-          ],
-          [
-           201.682817,
-           0.067,
-           "linear"
-          ],
-          [
-           201.91615,
-           0.351,
-           "linear"
-          ],
-          [
-           202.082817,
-           0.666,
-           "linear"
-          ],
-          [
-           202.249483,
-           0.906,
-           "linear"
-          ],
-          [
-           202.382817,
-           0.979,
-           "linear"
-          ],
-          [
-           202.51615,
-           1.0,
-           "linear"
-          ]
-         ]
-        },
-        "why": "the runabout word's ray: a thin arrow from the centre to its point",
+        "tracks": {},
+        "why": "the runabout word's ray: a thin arrow from the centre to its point | U3U4-ARROWS-BL: shown fully at the end of the B031 handover morph (two-numbers 213.00615 == this clock 202.51615), no fade-in",
         "children": [
          {
           "id": "ray-runabout-shaft",
-          "type": "path",
-          "path": {
-           "d": "M 684.02 489.94 L 471.39 529.68",
-           "strokes": [
-            {
-             "color": "rgb(96,78,45)",
-             "width": 2.6,
-             "cap": "butt"
-            }
-           ]
-          },
-          "why": "shaft"
+          "type": "image",
+          "asset": "bl-ray-runabout-shaft",
+          "box": [
+           464.59,
+           483.14,
+           360,
+           220
+          ],
+          "why": "shaft | U3U4-ARROWS-BL (Hadi 2026-12-20 R-ARROWS-BLENDER/R-CONTINUITY): this part is now a Blender render of the same geometry from the single source u3u4_arrows.py (object family u3-size-arrows/u3u4-boat-rays); tracks unchanged (draw -> revealRight, same keys), look = the approved flat brown stroke."
          },
          {
           "id": "ray-runabout-head",
-          "type": "path",
-          "path": {
-           "d": "M 462.54 531.34 L 471.71 525.96 L 473.03 533.04 Z",
-           "strokes": [
-            {
-             "color": "rgb(88,68,36)",
-             "width": 0.8
-            }
-           ],
-           "fill": {
-            "color": "rgb(88,68,36)"
-           }
-          },
-          "why": "arrowhead just short of the point"
+          "type": "image",
+          "asset": "bl-ray-runabout-head",
+          "box": [
+           456.64,
+           514.7563,
+           360,
+           220
+          ],
+          "why": "arrowhead just short of the point | U3U4-ARROWS-BL (Hadi 2026-12-20 R-ARROWS-BLENDER/R-CONTINUITY): this part is now a Blender render of the same geometry from the single source u3u4_arrows.py (object family u3-size-arrows/u3u4-boat-rays); tracks unchanged (draw -> revealRight, same keys), look = the approved flat brown stroke. | U3-PERFECT-1430: deliberate head size (HEADS table in u3u4_arrows.py; Hadi 14:07 arrowheads deliberate and visible at phone size); tip unchanged, box/tracks shifted +0.00,-5.30 for the new canvas offset."
          },
          {
           "id": "ray-runabout-pin",
@@ -1049,80 +914,35 @@
         "id": "ray-kayak",
         "type": "group",
         "time": [
-         201.482817,
+         202.51615,
          1000000000.0
         ],
-        "tracks": {
-         "opacity": [
-          [
-           201.51615,
-           0.0
-          ],
-          [
-           201.682817,
-           0.067,
-           "linear"
-          ],
-          [
-           201.91615,
-           0.351,
-           "linear"
-          ],
-          [
-           202.082817,
-           0.666,
-           "linear"
-          ],
-          [
-           202.249483,
-           0.906,
-           "linear"
-          ],
-          [
-           202.382817,
-           0.979,
-           "linear"
-          ],
-          [
-           202.51615,
-           1.0,
-           "linear"
-          ]
-         ]
-        },
-        "why": "the kayak word's ray: a thin arrow from the centre to its point",
+        "tracks": {},
+        "why": "the kayak word's ray: a thin arrow from the centre to its point | U3U4-ARROWS-BL: shown fully at the end of the B031 handover morph (two-numbers 213.00615 == this clock 202.51615), no fade-in",
         "children": [
          {
           "id": "ray-kayak-shaft",
-          "type": "path",
-          "path": {
-           "d": "M 684.24 487.71 L 467.69 400.70",
-           "strokes": [
-            {
-             "color": "rgb(96,78,45)",
-             "width": 2.6,
-             "cap": "butt"
-            }
-           ]
-          },
-          "why": "shaft"
+          "type": "image",
+          "asset": "bl-ray-kayak-shaft",
+          "box": [
+           460.89,
+           393.9,
+           360,
+           220
+          ],
+          "why": "shaft | U3U4-ARROWS-BL (Hadi 2026-12-20 R-ARROWS-BLENDER/R-CONTINUITY): this part is now a Blender render of the same geometry from the single source u3u4_arrows.py (object family u3-size-arrows/u3u4-boat-rays); tracks unchanged (draw -> revealRight, same keys), look = the approved flat brown stroke."
          },
          {
           "id": "ray-kayak-head",
-          "type": "path",
-          "path": {
-           "d": "M 459.34 397.34 L 469.96 397.73 L 467.28 404.41 Z",
-           "strokes": [
-            {
-             "color": "rgb(88,68,36)",
-             "width": 0.8
-            }
-           ],
-           "fill": {
-            "color": "rgb(88,68,36)"
-           }
-          },
-          "why": "arrowhead just short of the point"
+          "type": "image",
+          "asset": "bl-ray-kayak-head",
+          "box": [
+           453.44,
+           391.194,
+           360,
+           220
+          ],
+          "why": "arrowhead just short of the point | U3U4-ARROWS-BL (Hadi 2026-12-20 R-ARROWS-BLENDER/R-CONTINUITY): this part is now a Blender render of the same geometry from the single source u3u4_arrows.py (object family u3-size-arrows/u3u4-boat-rays); tracks unchanged (draw -> revealRight, same keys), look = the approved flat brown stroke. | U3-PERFECT-1430: deliberate head size (HEADS table in u3u4_arrows.py; Hadi 14:07 arrowheads deliberate and visible at phone size); tip unchanged, box/tracks shifted +0.00,-0.25 for the new canvas offset."
          },
          {
           "id": "ray-kayak-pin",
@@ -1147,80 +967,35 @@
         "id": "ray-canoe",
         "type": "group",
         "time": [
-         201.482817,
+         202.51615,
          1000000000.0
         ],
-        "tracks": {
-         "opacity": [
-          [
-           201.51615,
-           0.0
-          ],
-          [
-           201.682817,
-           0.067,
-           "linear"
-          ],
-          [
-           201.91615,
-           0.351,
-           "linear"
-          ],
-          [
-           202.082817,
-           0.666,
-           "linear"
-          ],
-          [
-           202.249483,
-           0.906,
-           "linear"
-          ],
-          [
-           202.382817,
-           0.979,
-           "linear"
-          ],
-          [
-           202.51615,
-           1.0,
-           "linear"
-          ]
-         ]
-        },
-        "why": "the canoe word's ray: a thin arrow from the centre to its point",
+        "tracks": {},
+        "why": "the canoe word's ray: a thin arrow from the centre to its point | U3U4-ARROWS-BL: shown fully at the end of the B031 handover morph (two-numbers 213.00615 == this clock 202.51615), no fade-in",
         "children": [
          {
           "id": "ray-canoe-shaft",
-          "type": "path",
-          "path": {
-           "d": "M 684.39 487.38 L 518.23 402.72",
-           "strokes": [
-            {
-             "color": "rgb(96,78,45)",
-             "width": 2.6,
-             "cap": "butt"
-            }
-           ]
-          },
-          "why": "shaft"
+          "type": "image",
+          "asset": "bl-ray-canoe-shaft",
+          "box": [
+           511.43,
+           395.92,
+           360,
+           220
+          ],
+          "why": "shaft | U3U4-ARROWS-BL (Hadi 2026-12-20 R-ARROWS-BLENDER/R-CONTINUITY): this part is now a Blender render of the same geometry from the single source u3u4_arrows.py (object family u3-size-arrows/u3u4-boat-rays); tracks unchanged (draw -> revealRight, same keys), look = the approved flat brown stroke."
          },
          {
           "id": "ray-canoe-head",
-          "type": "path",
-          "path": {
-           "d": "M 510.21 398.63 L 520.75 399.97 L 517.48 406.38 Z",
-           "strokes": [
-            {
-             "color": "rgb(88,68,36)",
-             "width": 0.8
-            }
-           ],
-           "fill": {
-            "color": "rgb(88,68,36)"
-           }
-          },
-          "why": "arrowhead just short of the point"
+          "type": "image",
+          "asset": "bl-ray-canoe-head",
+          "box": [
+           504.31,
+           392.73,
+           360,
+           220
+          ],
+          "why": "arrowhead just short of the point | U3U4-ARROWS-BL (Hadi 2026-12-20 R-ARROWS-BLENDER/R-CONTINUITY): this part is now a Blender render of the same geometry from the single source u3u4_arrows.py (object family u3-size-arrows/u3u4-boat-rays); tracks unchanged (draw -> revealRight, same keys), look = the approved flat brown stroke. | U3-PERFECT-1430: deliberate head size (HEADS table in u3u4_arrows.py; Hadi 14:07 arrowheads deliberate and visible at phone size); tip unchanged, box/tracks shifted +0.00,+0.00 for the new canvas offset."
          },
          {
           "id": "ray-canoe-pin",
@@ -1290,35 +1065,27 @@
         "children": [
          {
           "id": "ray-coracle-shaft",
-          "type": "path",
-          "path": {
-           "d": "M 684.47 487.23 L 418.97 337.20",
-           "strokes": [
-            {
-             "color": "rgb(96,78,45)",
-             "width": 2.6,
-             "cap": "butt"
-            }
-           ]
-          },
-          "why": "shaft"
+          "type": "image",
+          "asset": "bl-ray-coracle-shaft",
+          "box": [
+           412.17,
+           330.4,
+           360,
+           220
+          ],
+          "why": "shaft | U3U4-ARROWS-BL (Hadi 2026-12-20 R-ARROWS-BLENDER/R-CONTINUITY): this part is now a Blender render of the same geometry from the single source u3u4_arrows.py (object family u3-size-arrows/u3u4-boat-rays); tracks unchanged (draw -> revealRight, same keys), look = the approved flat brown stroke."
          },
          {
           "id": "ray-coracle-head",
-          "type": "path",
-          "path": {
-           "d": "M 411.13 332.77 L 421.61 334.56 L 418.07 340.83 Z",
-           "strokes": [
-            {
-             "color": "rgb(88,68,36)",
-             "width": 0.8
-            }
-           ],
-           "fill": {
-            "color": "rgb(88,68,36)"
-           }
-          },
-          "why": "arrowhead just short of the point"
+          "type": "image",
+          "asset": "bl-ray-coracle-head",
+          "box": [
+           405.23,
+           326.87,
+           360,
+           220
+          ],
+          "why": "arrowhead just short of the point | U3U4-ARROWS-BL (Hadi 2026-12-20 R-ARROWS-BLENDER/R-CONTINUITY): this part is now a Blender render of the same geometry from the single source u3u4_arrows.py (object family u3-size-arrows/u3u4-boat-rays); tracks unchanged (draw -> revealRight, same keys), look = the approved flat brown stroke. | U3-PERFECT-1430: deliberate head size (HEADS table in u3u4_arrows.py; Hadi 14:07 arrowheads deliberate and visible at phone size); tip unchanged, box/tracks shifted +0.00,+0.00 for the new canvas offset."
          },
          {
           "id": "ray-coracle-pin",
@@ -1393,35 +1160,27 @@
         "children": [
          {
           "id": "ray-longship-shaft",
-          "type": "path",
-          "path": {
-           "d": "M 689.03 485.35 L 727.59 348.13",
-           "strokes": [
-            {
-             "color": "rgb(96,78,45)",
-             "width": 2.6,
-             "cap": "butt"
-            }
-           ]
-          },
-          "why": "shaft"
+          "type": "image",
+          "asset": "bl-ray-longship-shaft",
+          "box": [
+           682.23,
+           341.33,
+           360,
+           220
+          ],
+          "why": "shaft | U3U4-ARROWS-BL (Hadi 2026-12-20 R-ARROWS-BLENDER/R-CONTINUITY): this part is now a Blender render of the same geometry from the single source u3u4_arrows.py (object family u3-size-arrows/u3u4-boat-rays); tracks unchanged (draw -> revealRight, same keys), look = the approved flat brown stroke."
          },
          {
           "id": "ray-longship-head",
-          "type": "path",
-          "path": {
-           "d": "M 730.03 339.47 L 730.79 350.07 L 723.86 348.12 Z",
-           "strokes": [
-            {
-             "color": "rgb(88,68,36)",
-             "width": 0.8
-            }
-           ],
-           "fill": {
-            "color": "rgb(88,68,36)"
-           }
-          },
-          "why": "arrowhead just short of the point"
+          "type": "image",
+          "asset": "bl-ray-longship-head",
+          "box": [
+           712.0397,
+           333.57,
+           360,
+           220
+          ],
+          "why": "arrowhead just short of the point | U3U4-ARROWS-BL (Hadi 2026-12-20 R-ARROWS-BLENDER/R-CONTINUITY): this part is now a Blender render of the same geometry from the single source u3u4_arrows.py (object family u3-size-arrows/u3u4-boat-rays); tracks unchanged (draw -> revealRight, same keys), look = the approved flat brown stroke. | U3-PERFECT-1430: deliberate head size (HEADS table in u3u4_arrows.py; Hadi 14:07 arrowheads deliberate and visible at phone size); tip unchanged, box/tracks shifted -5.92,+0.00 for the new canvas offset."
          },
          {
           "id": "ray-longship-pin",
@@ -1491,35 +1250,27 @@
         "children": [
          {
           "id": "ray-trireme-shaft",
-          "type": "path",
-          "path": {
-           "d": "M 690.20 485.89 L 798.90 326.41",
-           "strokes": [
-            {
-             "color": "rgb(96,78,45)",
-             "width": 2.6,
-             "cap": "butt"
-            }
-           ]
-          },
-          "why": "shaft"
+          "type": "image",
+          "asset": "bl-ray-trireme-shaft",
+          "box": [
+           683.4,
+           319.61,
+           360,
+           220
+          ],
+          "why": "shaft | U3U4-ARROWS-BL (Hadi 2026-12-20 R-ARROWS-BLENDER/R-CONTINUITY): this part is now a Blender render of the same geometry from the single source u3u4_arrows.py (object family u3-size-arrows/u3u4-boat-rays); tracks unchanged (draw -> revealRight, same keys), look = the approved flat brown stroke."
          },
          {
           "id": "ray-trireme-head",
-          "type": "path",
-          "path": {
-           "d": "M 803.97 318.97 L 801.32 329.27 L 795.37 325.21 Z",
-           "strokes": [
-            {
-             "color": "rgb(88,68,36)",
-             "width": 0.8
-            }
-           ],
-           "fill": {
-            "color": "rgb(88,68,36)"
-           }
-          },
-          "why": "arrowhead just short of the point"
+          "type": "image",
+          "asset": "bl-ray-trireme-head",
+          "box": [
+           781.7452,
+           313.07,
+           360,
+           220
+          ],
+          "why": "arrowhead just short of the point | U3U4-ARROWS-BL (Hadi 2026-12-20 R-ARROWS-BLENDER/R-CONTINUITY): this part is now a Blender render of the same geometry from the single source u3u4_arrows.py (object family u3-size-arrows/u3u4-boat-rays); tracks unchanged (draw -> revealRight, same keys), look = the approved flat brown stroke. | U3-PERFECT-1430: deliberate head size (HEADS table in u3u4_arrows.py; Hadi 14:07 arrowheads deliberate and visible at phone size); tip unchanged, box/tracks shifted -7.72,+0.00 for the new canvas offset."
          },
          {
           "id": "ray-trireme-pin",
@@ -1594,35 +1345,27 @@
         "children": [
          {
           "id": "ray-carrack-shaft",
-          "type": "path",
-          "path": {
-           "d": "M 690.81 486.41 L 867.98 313.79",
-           "strokes": [
-            {
-             "color": "rgb(96,78,45)",
-             "width": 2.6,
-             "cap": "butt"
-            }
-           ]
-          },
-          "why": "shaft"
+          "type": "image",
+          "asset": "bl-ray-carrack-shaft",
+          "box": [
+           684.01,
+           306.99,
+           360,
+           220
+          ],
+          "why": "shaft | U3U4-ARROWS-BL (Hadi 2026-12-20 R-ARROWS-BLENDER/R-CONTINUITY): this part is now a Blender render of the same geometry from the single source u3u4_arrows.py (object family u3-size-arrows/u3u4-boat-rays); tracks unchanged (draw -> revealRight, same keys), look = the approved flat brown stroke."
          },
          {
           "id": "ray-carrack-head",
-          "type": "path",
-          "path": {
-           "d": "M 874.42 307.51 L 869.77 317.07 L 864.75 311.91 Z",
-           "strokes": [
-            {
-             "color": "rgb(88,68,36)",
-             "width": 0.8
-            }
-           ],
-           "fill": {
-            "color": "rgb(88,68,36)"
-           }
-          },
-          "why": "arrowhead just short of the point"
+          "type": "image",
+          "asset": "bl-ray-carrack-head",
+          "box": [
+           850.3957,
+           301.61,
+           360,
+           220
+          ],
+          "why": "arrowhead just short of the point | U3U4-ARROWS-BL (Hadi 2026-12-20 R-ARROWS-BLENDER/R-CONTINUITY): this part is now a Blender render of the same geometry from the single source u3u4_arrows.py (object family u3-size-arrows/u3u4-boat-rays); tracks unchanged (draw -> revealRight, same keys), look = the approved flat brown stroke. | U3-PERFECT-1430: deliberate head size (HEADS table in u3u4_arrows.py; Hadi 14:07 arrowheads deliberate and visible at phone size); tip unchanged, box/tracks shifted -8.45,+0.00 for the new canvas offset."
          },
          {
           "id": "ray-carrack-pin",
@@ -1706,35 +1449,27 @@
         "children": [
          {
           "id": "ray-speedboat-shaft",
-          "type": "path",
-          "path": {
-           "d": "M 690.69 492.12 L 752.38 557.81",
-           "strokes": [
-            {
-             "color": "rgb(96,78,45)",
-             "width": 2.6,
-             "cap": "butt"
-            }
-           ]
-          },
-          "why": "shaft"
+          "type": "image",
+          "asset": "bl-ray-speedboat-shaft",
+          "box": [
+           683.89,
+           485.32,
+           360,
+           220
+          ],
+          "why": "shaft | U3U4-ARROWS-BL (Hadi 2026-12-20 R-ARROWS-BLENDER/R-CONTINUITY): this part is now a Blender render of the same geometry from the single source u3u4_arrows.py (object family u3-size-arrows/u3u4-boat-rays); tracks unchanged (draw -> revealRight, same keys), look = the approved flat brown stroke."
          },
          {
           "id": "ray-speedboat-head",
-          "type": "path",
-          "path": {
-           "d": "M 758.54 564.38 L 749.07 559.55 L 754.32 554.62 Z",
-           "strokes": [
-            {
-             "color": "rgb(88,68,36)",
-             "width": 0.8
-            }
-           ],
-           "fill": {
-            "color": "rgb(88,68,36)"
-           }
-          },
-          "why": "arrowhead just short of the point"
+          "type": "image",
+          "asset": "bl-ray-speedboat-head",
+          "box": [
+           734.8541,
+           540.2217,
+           360,
+           220
+          ],
+          "why": "arrowhead just short of the point | U3U4-ARROWS-BL (Hadi 2026-12-20 R-ARROWS-BLENDER/R-CONTINUITY): this part is now a Blender render of the same geometry from the single source u3u4_arrows.py (object family u3-size-arrows/u3u4-boat-rays); tracks unchanged (draw -> revealRight, same keys), look = the approved flat brown stroke. | U3-PERFECT-1430: deliberate head size (HEADS table in u3u4_arrows.py; Hadi 14:07 arrowheads deliberate and visible at phone size); tip unchanged, box/tracks shifted -8.32,-8.50 for the new canvas offset."
          },
          {
           "id": "ray-speedboat-pin",
@@ -1818,35 +1553,27 @@
         "children": [
          {
           "id": "ray-houseboat-shaft",
-          "type": "path",
-          "path": {
-           "d": "M 691.00 491.79 L 772.39 560.85",
-           "strokes": [
-            {
-             "color": "rgb(96,78,45)",
-             "width": 2.6,
-             "cap": "butt"
-            }
-           ]
-          },
-          "why": "shaft"
+          "type": "image",
+          "asset": "bl-ray-houseboat-shaft",
+          "box": [
+           684.2,
+           484.99,
+           360,
+           220
+          ],
+          "why": "shaft | U3U4-ARROWS-BL (Hadi 2026-12-20 R-ARROWS-BLENDER/R-CONTINUITY): this part is now a Blender render of the same geometry from the single source u3u4_arrows.py (object family u3-size-arrows/u3u4-boat-rays); tracks unchanged (draw -> revealRight, same keys), look = the approved flat brown stroke."
          },
          {
           "id": "ray-houseboat-head",
-          "type": "path",
-          "path": {
-           "d": "M 779.25 566.67 L 769.30 562.95 L 773.96 557.46 Z",
-           "strokes": [
-            {
-             "color": "rgb(88,68,36)",
-             "width": 0.8
-            }
-           ],
-           "fill": {
-            "color": "rgb(88,68,36)"
-           }
-          },
-          "why": "arrowhead just short of the point"
+          "type": "image",
+          "asset": "bl-ray-houseboat-head",
+          "box": [
+           754.7723,
+           543.4059,
+           360,
+           220
+          ],
+          "why": "arrowhead just short of the point | U3U4-ARROWS-BL (Hadi 2026-12-20 R-ARROWS-BLENDER/R-CONTINUITY): this part is now a Blender render of the same geometry from the single source u3u4_arrows.py (object family u3-size-arrows/u3u4-boat-rays); tracks unchanged (draw -> revealRight, same keys), look = the approved flat brown stroke. | U3-PERFECT-1430: deliberate head size (HEADS table in u3u4_arrows.py; Hadi 14:07 arrowheads deliberate and visible at phone size); tip unchanged, box/tracks shifted -8.63,-8.15 for the new canvas offset."
          },
          {
           "id": "ray-houseboat-pin",
@@ -1916,35 +1643,27 @@
         "children": [
          {
           "id": "ray-hovercraft-shaft",
-          "type": "path",
-          "path": {
-           "d": "M 691.58 490.88 L 906.57 590.69",
-           "strokes": [
-            {
-             "color": "rgb(96,78,45)",
-             "width": 2.6,
-             "cap": "butt"
-            }
-           ]
-          },
-          "why": "shaft"
+          "type": "image",
+          "asset": "bl-ray-hovercraft-shaft",
+          "box": [
+           684.78,
+           484.08,
+           360,
+           220
+          ],
+          "why": "shaft | U3U4-ARROWS-BL (Hadi 2026-12-20 R-ARROWS-BLENDER/R-CONTINUITY): this part is now a Blender render of the same geometry from the single source u3u4_arrows.py (object family u3-size-arrows/u3u4-boat-rays); tracks unchanged (draw -> revealRight, same keys), look = the approved flat brown stroke."
          },
          {
           "id": "ray-hovercraft-head",
-          "type": "path",
-          "path": {
-           "d": "M 914.73 594.48 L 904.15 593.54 L 907.18 587.01 Z",
-           "strokes": [
-            {
-             "color": "rgb(88,68,36)",
-             "width": 0.8
-            }
-           ],
-           "fill": {
-            "color": "rgb(88,68,36)"
-           }
-          },
-          "why": "arrowhead just short of the point"
+          "type": "image",
+          "asset": "bl-ray-hovercraft-head",
+          "box": [
+           889.3452,
+           574.2019,
+           360,
+           220
+          ],
+          "why": "arrowhead just short of the point | U3U4-ARROWS-BL (Hadi 2026-12-20 R-ARROWS-BLENDER/R-CONTINUITY): this part is now a Blender render of the same geometry from the single source u3u4_arrows.py (object family u3-size-arrows/u3u4-boat-rays); tracks unchanged (draw -> revealRight, same keys), look = the approved flat brown stroke. | U3-PERFECT-1430: deliberate head size (HEADS table in u3u4_arrows.py; Hadi 14:07 arrowheads deliberate and visible at phone size); tip unchanged, box/tracks shifted -8.90,-6.91 for the new canvas offset."
          },
          {
           "id": "ray-hovercraft-pin",
@@ -3680,12 +3399,12 @@
           ],
           [
            242.491,
-           -41.94,
+           -33.0,
            "smooth"
           ],
           [
            245.478,
-           -41.94,
+           -33.0,
            "linear"
           ],
           [
@@ -3695,7 +3414,7 @@
           ]
          ]
         },
-        "why": "the speedboat word: its chip, leader and point move as one when it slides across the tray (B035). P5 fix (U3-B035-R4 FAIL): single up-slide anchored to the locked line - starts on 'Slide' (B035.w19, beat-local 8.163, T_w240.891), lands at the P29 position (dy -41.94, tag up under the centre dot) on 'tray.' (9.763, T_w242.491), holds through 'Its size or history changes.' to local 12.75, returns home in the tail by local 13.08 (T_w245.808) so B035.1, whose legacy clock is frozen at T_w245.828 (root clock flat src258.451-264.051), shows the P30 home fan. The old right-and-back size excursion in the silence is removed.",
+        "why": "the speedboat word: its chip, leader and point move as one when it slides across the tray (B035). P5 fix (U3-B035-R4 FAIL): single up-slide anchored to the locked line - starts on 'Slide' (B035.w19, beat-local 8.163, T_w240.891), lands at the P29 position (dy -41.94, tag up under the centre dot) on 'tray.' (9.763, T_w242.491), holds through 'Its size or history changes.' to local 12.75, returns home in the tail by local 13.08 (T_w245.808) so B035.1, whose legacy clock is frozen at T_w245.828 (root clock flat src258.451-264.051), shows the P30 home fan. The old right-and-back size excursion in the silence is removed. | U3-PERFECT-1430: landing dy -41.94 -> -33.00 so the chip top (y 496) sits just under the centre dot (y 489.2, r~4) instead of covering it (U3 v5 P29 \"just under the centre dot\"; U3-UNIT-R16 minor).",
         "children": [
          {
           "id": "leader-speedboat",
@@ -3971,100 +3690,15 @@
       "children": [
        {
         "id": "ray-houseboat-teal-halo",
-        "type": "path",
+        "type": "image",
+        "asset": "bl-ray-houseboat-teal-halo",
         "box": [
-         0,
-         -10,
-         118.34278454777966,
-         20
+         -4.75,
+         -8.75,
+         360,
+         220
         ],
-        "path": {
-         "d": "M 4 10 L 118.34 10",
-         "strokes": [
-          {
-           "color": "rgb(46,118,66)",
-           "width": 6.5,
-           "cap": "round"
-          }
-         ]
-        },
         "tracks": {
-         "draw": [
-          [
-           226.31615,
-           0.0
-          ],
-          [
-           226.349483,
-           0.2,
-           "linear"
-          ],
-          [
-           226.382817,
-           0.28,
-           "linear"
-          ],
-          [
-           226.41615,
-           0.32,
-           "linear"
-          ],
-          [
-           226.449483,
-           0.4,
-           "linear"
-          ],
-          [
-           226.482817,
-           0.48,
-           "linear"
-          ],
-          [
-           226.51615,
-           0.56,
-           "linear"
-          ],
-          [
-           226.549483,
-           0.64,
-           "linear"
-          ],
-          [
-           226.582817,
-           0.68,
-           "linear"
-          ],
-          [
-           226.61615,
-           0.76,
-           "linear"
-          ],
-          [
-           226.649483,
-           0.84,
-           "linear"
-          ],
-          [
-           226.682817,
-           0.84,
-           "linear"
-          ],
-          [
-           226.71615,
-           0.96,
-           "linear"
-          ],
-          [
-           226.749483,
-           1.0,
-           "linear"
-          ],
-          [
-           226.782817,
-           1.0,
-           "linear"
-          ]
-         ],
          "opacity": [
           [
            229.482817,
@@ -4165,127 +3799,186 @@
            0.0,
            "linear"
           ]
-         ]
-        },
-        "why": "a soft glow while the pair is introduced, fading later"
-       },
-       {
-        "id": "ray-houseboat-teal-core",
-        "type": "path",
-        "box": [
-         0,
-         -10,
-         118.34278454777966,
-         20
-        ],
-        "path": {
-         "d": "M 4 10 L 109.34 10",
-         "strokes": [
-          {
-           "color": "rgb(22,85,64)",
-           "width": 3.0,
-           "cap": "butt"
-          }
-         ]
-        },
-        "tracks": {
-         "draw": [
+         ],
+         "revealRight": [
           [
            226.31615,
-           0.0
+           0.024306
           ],
           [
            226.349483,
-           0.2,
+           0.087828,
            "linear"
           ],
           [
            226.382817,
-           0.28,
+           0.113237,
            "linear"
           ],
           [
            226.41615,
-           0.32,
+           0.125941,
            "linear"
           ],
           [
            226.449483,
-           0.4,
+           0.15135,
            "linear"
           ],
           [
            226.482817,
-           0.48,
+           0.176759,
            "linear"
           ],
           [
            226.51615,
-           0.56,
+           0.202168,
            "linear"
           ],
           [
            226.549483,
-           0.64,
+           0.227577,
            "linear"
           ],
           [
            226.582817,
-           0.68,
+           0.240281,
            "linear"
           ],
           [
            226.61615,
-           0.76,
+           0.26569,
            "linear"
           ],
           [
            226.649483,
-           0.84,
+           0.291099,
            "linear"
           ],
           [
            226.682817,
-           0.84,
+           0.291099,
            "linear"
           ],
           [
            226.71615,
-           0.96,
+           0.329212,
            "linear"
           ],
           [
            226.749483,
-           1.0,
+           0.341917,
            "linear"
           ],
           [
            226.782817,
-           1.0,
+           0.341917,
            "linear"
           ]
          ]
         },
-        "why": "the coloured ray itself"
+        "why": "a soft glow while the pair is introduced, fading later | U3U4-ARROWS-BL (Hadi 2026-12-20 R-ARROWS-BLENDER/R-CONTINUITY): this part is now a Blender render of the same geometry from the single source u3u4_arrows.py (object family u3-size-arrows/u3u4-boat-rays); tracks unchanged (draw -> revealRight, same keys), look = the approved flat brown stroke."
+       },
+       {
+        "id": "ray-houseboat-teal-core",
+        "type": "image",
+        "asset": "bl-ray-houseboat-teal-core",
+        "box": [
+         -3.0,
+         -7.0,
+         360,
+         220
+        ],
+        "tracks": {
+         "revealRight": [
+          [
+           226.31615,
+           0.019444
+          ],
+          [
+           226.349483,
+           0.077967,
+           "linear"
+          ],
+          [
+           226.382817,
+           0.101376,
+           "linear"
+          ],
+          [
+           226.41615,
+           0.11308,
+           "linear"
+          ],
+          [
+           226.449483,
+           0.136489,
+           "linear"
+          ],
+          [
+           226.482817,
+           0.159898,
+           "linear"
+          ],
+          [
+           226.51615,
+           0.183307,
+           "linear"
+          ],
+          [
+           226.549483,
+           0.206716,
+           "linear"
+          ],
+          [
+           226.582817,
+           0.21842,
+           "linear"
+          ],
+          [
+           226.61615,
+           0.241829,
+           "linear"
+          ],
+          [
+           226.649483,
+           0.265238,
+           "linear"
+          ],
+          [
+           226.682817,
+           0.265238,
+           "linear"
+          ],
+          [
+           226.71615,
+           0.300351,
+           "linear"
+          ],
+          [
+           226.749483,
+           0.312056,
+           "linear"
+          ],
+          [
+           226.782817,
+           0.312056,
+           "linear"
+          ]
+         ]
+        },
+        "why": "the coloured ray itself | U3U4-ARROWS-BL (Hadi 2026-12-20 R-ARROWS-BLENDER/R-CONTINUITY): this part is now a Blender render of the same geometry from the single source u3u4_arrows.py (object family u3-size-arrows/u3u4-boat-rays); tracks unchanged (draw -> revealRight, same keys), look = the approved flat brown stroke."
        },
        {
         "id": "ray-houseboat-teal-ring",
-        "type": "path",
+        "type": "image",
+        "asset": "bl-ray-houseboat-teal-ring",
         "box": [
-         113.34278454777966,
-         -10,
-         20,
-         20
+         110.7428,
+         -12.6,
+         360,
+         220
         ],
-        "path": {
-         "d": "M 4.00 10.00 a 6.00 6.00 0 1 0 12.00 0 a 6.00 6.00 0 1 0 -12.00 0",
-         "strokes": [
-          {
-           "color": "rgb(40,112,72)",
-           "width": 2.2
-          }
-         ]
-        },
         "tracks": {
          "opacity": [
           [
@@ -4399,47 +4092,36 @@
           ]
          ]
         },
-        "why": "a ring marks the point"
+        "why": "a ring marks the point | U3U4-ARROWS-BL (Hadi 2026-12-20 R-ARROWS-BLENDER/R-CONTINUITY): this part is now a Blender render of the same geometry from the single source u3u4_arrows.py (object family u3-size-arrows/u3u4-boat-rays); tracks unchanged (draw -> revealRight, same keys), look = the approved flat brown stroke."
        },
        {
         "id": "ray-houseboat-teal-head",
-        "type": "path",
+        "type": "image",
+        "asset": "bl-ray-houseboat-teal-head",
         "box": [
-         0,
-         -10,
-         11.0,
-         20
+         -14.9,
+         -14.4,
+         360,
+         220
         ],
         "time": [
          227.049483,
          1000000000.0
         ],
-        "path": {
-         "d": "M 11.00 10 L 0 5.40 L 0 14.60 Z",
-         "strokes": [
-          {
-           "color": "rgb(22,85,64)",
-           "width": 0.8
-          }
-         ],
-         "fill": {
-          "color": "rgb(22,85,64)"
-         }
-        },
         "tracks": {
          "x": [
           [
            227.082817,
-           14.8
+           -0.1
           ],
           [
            227.61615,
-           107.34,
+           92.44,
            "smooth"
           ]
          ]
         },
-        "why": "its arrowhead runs out along the ray and settles at the tip"
+        "why": "its arrowhead runs out along the ray and settles at the tip | U3U4-ARROWS-BL (Hadi 2026-12-20 R-ARROWS-BLENDER/R-CONTINUITY): this part is now a Blender render of the same geometry from the single source u3u4_arrows.py (object family u3-size-arrows/u3u4-boat-rays); tracks unchanged (draw -> revealRight, same keys), look = the approved flat brown stroke. | U3-PERFECT-1430: deliberate head size (HEADS table in u3u4_arrows.py; Hadi 14:07 arrowheads deliberate and visible at phone size); tip unchanged, box/tracks shifted -9.00,-3.90 for the new canvas offset."
        }
       ]
      },
@@ -4468,12 +4150,12 @@
         ],
         [
          242.491,
-         26.146,
+         31.52,
          "smooth"
         ],
         [
          245.478,
-         26.146,
+         31.52,
          "linear"
         ],
         [
@@ -4487,35 +4169,19 @@
       "children": [
        {
         "id": "ray-speedboat-amber-halo",
-        "type": "path",
+        "type": "image",
+        "asset": "bl-ray-speedboat-amber-halo",
         "box": [
-         0,
-         -10,
-         101.71992550597098,
-         20
+         -4.75,
+         -8.75,
+         360,
+         220
         ],
-        "path": {
-         "d": "M 4 10 L 101.72 10",
-         "strokes": [
-          {
-           "color": "rgb(150,90,45)",
-           "width": 6.5,
-           "cap": "round"
-          }
-         ]
-        },
+        "origin": [
+         0.013194,
+         0.039773
+        ],
         "tracks": {
-         "draw": [
-          [
-           227.149483,
-           0.0
-          ],
-          [
-           227.482817,
-           1.0,
-           "linear"
-          ]
-         ],
          "opacity": [
           [
            229.482817,
@@ -4624,12 +4290,12 @@
           ],
           [
            242.491,
-           0.76256,
+           0.80297,
            "smooth"
           ],
           [
            245.478,
-           0.76256,
+           0.80297,
            "linear"
           ],
           [
@@ -4637,45 +4303,36 @@
            1.0,
            "smooth"
           ]
-         ]
-        },
-        "why": "a soft glow while the pair is introduced, fading later",
-        "origin": [
-         0,
-         0.5
-        ]
-       },
-       {
-        "id": "ray-speedboat-amber-core",
-        "type": "path",
-        "box": [
-         0,
-         -10,
-         101.71992550597098,
-         20
-        ],
-        "path": {
-         "d": "M 4 10 L 92.72 10",
-         "strokes": [
-          {
-           "color": "rgb(128,58,24)",
-           "width": 3.0,
-           "cap": "butt"
-          }
-         ]
-        },
-        "tracks": {
-         "draw": [
+         ],
+         "revealRight": [
           [
            227.149483,
-           0.0
+           0.024306
           ],
           [
            227.482817,
-           1.0,
+           0.29575,
            "linear"
           ]
-         ],
+         ]
+        },
+        "why": "a soft glow while the pair is introduced, fading later | U3U4-ARROWS-BL (Hadi 2026-12-20 R-ARROWS-BLENDER/R-CONTINUITY): this part is now a Blender render of the same geometry from the single source u3u4_arrows.py (object family u3-size-arrows/u3u4-boat-rays); tracks unchanged (draw -> revealRight, same keys), look = the approved flat brown stroke."
+       },
+       {
+        "id": "ray-speedboat-amber-core",
+        "type": "image",
+        "asset": "bl-ray-speedboat-amber-core",
+        "box": [
+         -3.0,
+         -7.0,
+         360,
+         220
+        ],
+        "origin": [
+         0.008333,
+         0.031818
+        ],
+        "tracks": {
          "stretchX": [
           [
            240.891,
@@ -4683,12 +4340,12 @@
           ],
           [
            242.491,
-           0.76256,
+           0.80297,
            "smooth"
           ],
           [
            245.478,
-           0.76256,
+           0.80297,
            "linear"
           ],
           [
@@ -4696,32 +4353,31 @@
            1.0,
            "smooth"
           ]
+         ],
+         "revealRight": [
+          [
+           227.149483,
+           0.019444
+          ],
+          [
+           227.482817,
+           0.265889,
+           "linear"
+          ]
          ]
         },
-        "why": "the coloured ray itself",
-        "origin": [
-         0,
-         0.5
-        ]
+        "why": "the coloured ray itself | U3U4-ARROWS-BL (Hadi 2026-12-20 R-ARROWS-BLENDER/R-CONTINUITY): this part is now a Blender render of the same geometry from the single source u3u4_arrows.py (object family u3-size-arrows/u3u4-boat-rays); tracks unchanged (draw -> revealRight, same keys), look = the approved flat brown stroke."
        },
        {
         "id": "ray-speedboat-amber-ring",
-        "type": "path",
+        "type": "image",
+        "asset": "bl-ray-speedboat-amber-ring",
         "box": [
-         96.71992550597098,
-         -10,
-         20,
-         20
+         94.1199,
+         -12.6,
+         360,
+         220
         ],
-        "path": {
-         "d": "M 4.00 10.00 a 6.00 6.00 0 1 0 12.00 0 a 6.00 6.00 0 1 0 -12.00 0",
-         "strokes": [
-          {
-           "color": "rgb(150,86,44)",
-           "width": 2.2
-          }
-         ]
-        },
         "tracks": {
          "opacity": [
           [
@@ -4837,86 +4493,75 @@
          "x": [
           [
            240.891,
-           96.72
+           94.12
           ],
           [
            242.491,
-           71.38,
+           73.09,
            "smooth"
           ],
           [
            245.478,
-           71.38,
+           73.09,
            "linear"
           ],
           [
            245.808,
-           96.72,
+           94.12,
            "smooth"
           ]
          ]
         },
-        "why": "a ring marks the point"
+        "why": "a ring marks the point | U3U4-ARROWS-BL (Hadi 2026-12-20 R-ARROWS-BLENDER/R-CONTINUITY): this part is now a Blender render of the same geometry from the single source u3u4_arrows.py (object family u3-size-arrows/u3u4-boat-rays); tracks unchanged (draw -> revealRight, same keys), look = the approved flat brown stroke."
        },
        {
         "id": "ray-speedboat-amber-head",
-        "type": "path",
+        "type": "image",
+        "asset": "bl-ray-speedboat-amber-head",
         "box": [
-         0,
-         -10,
-         11.0,
-         20
+         -14.9,
+         -14.4,
+         360,
+         220
         ],
         "time": [
          227.649483,
          1000000000.0
         ],
-        "path": {
-         "d": "M 11.00 10 L 0 5.40 L 0 14.60 Z",
-         "strokes": [
-          {
-           "color": "rgb(128,58,24)",
-           "width": 0.8
-          }
-         ],
-         "fill": {
-          "color": "rgb(128,58,24)"
-         }
-        },
         "tracks": {
          "x": [
           [
            227.682817,
-           12.81
+           -2.09
           ],
           [
            228.282817,
-           90.72,
+           75.82,
            "smooth"
           ],
           [
            240.891,
-           90.72,
+           75.82,
            "linear"
           ],
           [
            242.491,
-           65.38,
+           54.79,
            "smooth"
           ],
           [
            245.478,
-           65.38,
+           54.79,
            "linear"
           ],
           [
            245.808,
-           90.72,
+           75.82,
            "smooth"
           ]
          ]
         },
-        "why": "its arrowhead runs out along the ray and settles at the tip"
+        "why": "its arrowhead runs out along the ray and settles at the tip | U3U4-ARROWS-BL (Hadi 2026-12-20 R-ARROWS-BLENDER/R-CONTINUITY): this part is now a Blender render of the same geometry from the single source u3u4_arrows.py (object family u3-size-arrows/u3u4-boat-rays); tracks unchanged (draw -> revealRight, same keys), look = the approved flat brown stroke. | U3-PERFECT-1430: deliberate head size (HEADS table in u3u4_arrows.py; Hadi 14:07 arrowheads deliberate and visible at phone size); tip unchanged, box/tracks shifted -9.00,-3.90 for the new canvas offset."
        }
       ]
      },
@@ -22814,7 +22459,7 @@
    "amount": 0.1,
    "attack": 0.15,
    "release": 0.2,
-   "mention": "B032 \"the ca-NOE and kayak\": stressed /n/ onset 209.877 scene (B032-01_voice.wav file 0.722 s ±15 ms: MF 400-2500 Hz drops into the nasal murmur at 0.722 after the /k/ burst 0.645; clip voice-b032-01 at 209.155, mixed-mode default voice), ATOM-PULSE-P4P5-B029-B035",
+   "mention": "B032 \"the ca-NOE and kayak\": stressed /n/ onset 209.877 scene (B032-01_voice.wav file 0.722 s \u00b115 ms: MF 400-2500 Hz drops into the nasal murmur at 0.722 after the /k/ burst 0.645; clip voice-b032-01 at 209.155, mixed-mode default voice), ATOM-PULSE-P4P5-B029-B035",
    "sync": "peak = at + attack = 209.857 = onset - 20 ms (Hadi pulse rule; PLN-PULSE-RETIME P5)"
   },
   "pulse-speedboat-b035": {
@@ -22827,7 +22472,7 @@
    "amount": 0.1,
    "attack": 0.15,
    "release": 0.2,
-   "mention": "B035 \"but the SPEED-boat is faster\": /s/ frication onset 240.268 scene (B035_slide-the-speedboat.wav file 2.450 s ±10 ms: 3.5-8 kHz rises from -52 to -45 dB as \"the\" vowel ends; clip voice-035 at 237.818342, mixed-mode default voice). Second mention \"slide the speedboat\" has no pulse: the chip slides on it (speedboat-set x keys from 233.5 local). Replaces the old speedboat-ring-pulse (removed earlier) and pulse-speedboat-b034 (amber glaze entering). ATOM-PULSE-P4P5-B029-B035 | row 9221: cue moved 239.8033 -> 239.973342 = clip 237.353342 + 2.62 s, the stressed /s/ onset of 'SPEED-boat' in the new Ravi take (16 kHz high-band energy rises 2.62 s after 'the' voiced 2.56-2.60)",
+   "mention": "B035 \"but the SPEED-boat is faster\": /s/ frication onset 240.268 scene (B035_slide-the-speedboat.wav file 2.450 s \u00b110 ms: 3.5-8 kHz rises from -52 to -45 dB as \"the\" vowel ends; clip voice-035 at 237.818342, mixed-mode default voice). Second mention \"slide the speedboat\" has no pulse: the chip slides on it (speedboat-set x keys from 233.5 local). Replaces the old speedboat-ring-pulse (removed earlier) and pulse-speedboat-b034 (amber glaze entering). ATOM-PULSE-P4P5-B029-B035 | row 9221: cue moved 239.8033 -> 239.973342 = clip 237.353342 + 2.62 s, the stressed /s/ onset of 'SPEED-boat' in the new Ravi take (16 kHz high-band energy rises 2.62 s after 'the' voiced 2.56-2.60)",
    "sync": "peak = at + attack = 240.248 = onset - 20 ms (Hadi pulse rule; PLN-PULSE-RETIME P5)"
   }
  },
@@ -22945,7 +22590,7 @@
   "ravi-b035": {
    "src": "assets/audio/voice/placeholder-ravi/B035_ravi.wav",
    "sha256": "693e86e359dde32bdda5bb828e32a7367d61ca75c5eabf9d539e8ce10063a999",
-   "note": "Ravi TTS take (not Hadi's voice) of the Unit 3 LOCKED B035 line: \"They’re similar in size and history, but the speedboat is faster. Where could that show on this map? Slide the speedboat across the tray. Its size or history changes.\" 12.465 s, row 9221: two TTS parts (speed 120 / 138, pace 5.04 / 4.95 syl/s over speech, -20.1 LUFS, peak -2.0 dBFS) placed on the clone's structure so the picture keeps its timing: part 1 from 0.25 s ('SPEED-boat' /s/ onset 2.62 s, question ends 5.72 s), the 2.49 s demonstration silence (5.78-8.27 s, the size slide 243.358-245.558 runs inside it), part 2 'Slide the speedboat...' from 8.20 s ('Slide' 8.30 s whisper). faster-whisper small.en: exact. Never time-stretched.",
+   "note": "Ravi TTS take (not Hadi's voice) of the Unit 3 LOCKED B035 line: \"They\u2019re similar in size and history, but the speedboat is faster. Where could that show on this map? Slide the speedboat across the tray. Its size or history changes.\" 12.465 s, row 9221: two TTS parts (speed 120 / 138, pace 5.04 / 4.95 syl/s over speech, -20.1 LUFS, peak -2.0 dBFS) placed on the clone's structure so the picture keeps its timing: part 1 from 0.25 s ('SPEED-boat' /s/ onset 2.62 s, question ends 5.72 s), the 2.49 s demonstration silence (5.78-8.27 s, the size slide 243.358-245.558 runs inside it), part 2 'Slide the speedboat...' from 8.20 s ('Slide' 8.30 s whisper). faster-whisper small.en: exact. Never time-stretched.",
    "dur_s": 12.465,
    "speech_s": [
     0.32,
@@ -22961,6 +22606,294 @@
     0.06,
     5.12
    ]
+  },
+  "bl-ray-galleon-shaft": {
+   "src": "assets/unit-03/arrows-blender/bl-ray-galleon-shaft.png",
+   "sha256": "48a0e693f8358fe8b3c2b6e9d7da2fdbcae2c958ba20efa0a54330f9c98d4c3e",
+   "object": "u3u4-boat-rays",
+   "kind": "blender",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
+   "source": "u3u4_arrows.py",
+   "note": "Blender render (arrow factory, flat emission) of ray-galleon-shaft"
+  },
+  "bl-ray-galleon-head": {
+   "src": "assets/unit-03/arrows-blender/bl-ray-galleon-head.png",
+   "sha256": "e7855fff7ffc61f6cbd78ac6697e936bf100314814b5b9059879c0dc414a2a4e",
+   "object": "u3u4-boat-rays",
+   "kind": "blender",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
+   "source": "u3u4_arrows.py",
+   "note": "Blender render (arrow factory, flat emission) of ray-galleon-head"
+  },
+  "bl-ray-yacht-shaft": {
+   "src": "assets/unit-03/arrows-blender/bl-ray-yacht-shaft.png",
+   "sha256": "6f47b4a2ae4315937fddeca85dc81e0a0949ef574d9f3756050d221220a48f05",
+   "object": "u3u4-boat-rays",
+   "kind": "blender",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
+   "source": "u3u4_arrows.py",
+   "note": "Blender render (arrow factory, flat emission) of ray-yacht-shaft"
+  },
+  "bl-ray-yacht-head": {
+   "src": "assets/unit-03/arrows-blender/bl-ray-yacht-head.png",
+   "sha256": "70b09b6b049b9e0eb686ef18a8facd0bbd5cd08525e45e3f8b9163cff8326ca9",
+   "object": "u3u4-boat-rays",
+   "kind": "blender",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
+   "source": "u3u4_arrows.py",
+   "note": "Blender render (arrow factory, flat emission) of ray-yacht-head"
+  },
+  "bl-ray-runabout-shaft": {
+   "src": "assets/unit-03/arrows-blender/bl-ray-runabout-shaft.png",
+   "sha256": "1ccd9c1fc57ef8beac831acf764fcc6f954986a8290ae34ad1816d16a2d1e592",
+   "object": "u3u4-boat-rays",
+   "kind": "blender",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
+   "source": "u3u4_arrows.py",
+   "note": "Blender render (arrow factory, flat emission) of ray-runabout-shaft"
+  },
+  "bl-ray-runabout-head": {
+   "src": "assets/unit-03/arrows-blender/bl-ray-runabout-head.png",
+   "sha256": "905e31f157b035c4e6d92002583002fa8904e66d76979debd84fd531a17b4e70",
+   "object": "u3u4-boat-rays",
+   "kind": "blender",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
+   "source": "u3u4_arrows.py",
+   "note": "Blender render (arrow factory, flat emission) of ray-runabout-head"
+  },
+  "bl-ray-kayak-shaft": {
+   "src": "assets/unit-03/arrows-blender/bl-ray-kayak-shaft.png",
+   "sha256": "d220923a3e29fa50cf8d2d34ab8b11bbbc381823d9ec9dbbe1e5794f0b02e7bf",
+   "object": "u3u4-boat-rays",
+   "kind": "blender",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
+   "source": "u3u4_arrows.py",
+   "note": "Blender render (arrow factory, flat emission) of ray-kayak-shaft"
+  },
+  "bl-ray-kayak-head": {
+   "src": "assets/unit-03/arrows-blender/bl-ray-kayak-head.png",
+   "sha256": "75653d59ea464717b6b90a18e73eeccc6755e084df3faaf2ec05bb0167865386",
+   "object": "u3u4-boat-rays",
+   "kind": "blender",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
+   "source": "u3u4_arrows.py",
+   "note": "Blender render (arrow factory, flat emission) of ray-kayak-head"
+  },
+  "bl-ray-canoe-shaft": {
+   "src": "assets/unit-03/arrows-blender/bl-ray-canoe-shaft.png",
+   "sha256": "99b31a5238309b3a42377fea55e0e42b384605652a0f765aa7ab07836810e93a",
+   "object": "u3u4-boat-rays",
+   "kind": "blender",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
+   "source": "u3u4_arrows.py",
+   "note": "Blender render (arrow factory, flat emission) of ray-canoe-shaft"
+  },
+  "bl-ray-canoe-head": {
+   "src": "assets/unit-03/arrows-blender/bl-ray-canoe-head.png",
+   "sha256": "1a59043c6b1e0ad9a599e5f4619897c7b28afb7e41b9ab191ddcfa4754cd86e1",
+   "object": "u3u4-boat-rays",
+   "kind": "blender",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
+   "source": "u3u4_arrows.py",
+   "note": "Blender render (arrow factory, flat emission) of ray-canoe-head"
+  },
+  "bl-ray-coracle-shaft": {
+   "src": "assets/unit-03/arrows-blender/bl-ray-coracle-shaft.png",
+   "sha256": "92719004597c451cd82e8365e12cb0cf9517060a3cfa47a04098973dfaa40a7f",
+   "object": "u3u4-boat-rays",
+   "kind": "blender",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
+   "source": "u3u4_arrows.py",
+   "note": "Blender render (arrow factory, flat emission) of ray-coracle-shaft"
+  },
+  "bl-ray-coracle-head": {
+   "src": "assets/unit-03/arrows-blender/bl-ray-coracle-head.png",
+   "sha256": "7e5bde027c870b8b1db042169f3422ebc129423ef725bafa0890a4104635a50a",
+   "object": "u3u4-boat-rays",
+   "kind": "blender",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
+   "source": "u3u4_arrows.py",
+   "note": "Blender render (arrow factory, flat emission) of ray-coracle-head"
+  },
+  "bl-ray-longship-shaft": {
+   "src": "assets/unit-03/arrows-blender/bl-ray-longship-shaft.png",
+   "sha256": "e40adaf7777b2d36ba79c4f8c0219eb3489b68746cf4f50acf669eb6d7b29cc1",
+   "object": "u3u4-boat-rays",
+   "kind": "blender",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
+   "source": "u3u4_arrows.py",
+   "note": "Blender render (arrow factory, flat emission) of ray-longship-shaft"
+  },
+  "bl-ray-longship-head": {
+   "src": "assets/unit-03/arrows-blender/bl-ray-longship-head.png",
+   "sha256": "43ed449d5384ab95f7ac72b0ffe5fddece64cf7e2dc9db15c2d408cf26e39600",
+   "object": "u3u4-boat-rays",
+   "kind": "blender",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
+   "source": "u3u4_arrows.py",
+   "note": "Blender render (arrow factory, flat emission) of ray-longship-head"
+  },
+  "bl-ray-trireme-shaft": {
+   "src": "assets/unit-03/arrows-blender/bl-ray-trireme-shaft.png",
+   "sha256": "e1eed1248f86217fed8d72dad09e847d01f4b98d7cebecfa0b120be69c1eb0c3",
+   "object": "u3u4-boat-rays",
+   "kind": "blender",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
+   "source": "u3u4_arrows.py",
+   "note": "Blender render (arrow factory, flat emission) of ray-trireme-shaft"
+  },
+  "bl-ray-trireme-head": {
+   "src": "assets/unit-03/arrows-blender/bl-ray-trireme-head.png",
+   "sha256": "8d87460394d2c69314f9d431aa33e2acc0149744182bf58214849fd88e49559e",
+   "object": "u3u4-boat-rays",
+   "kind": "blender",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
+   "source": "u3u4_arrows.py",
+   "note": "Blender render (arrow factory, flat emission) of ray-trireme-head"
+  },
+  "bl-ray-carrack-shaft": {
+   "src": "assets/unit-03/arrows-blender/bl-ray-carrack-shaft.png",
+   "sha256": "2175f992f3c3f0117bf080e914f0ae80adf83889d6e327d486cfcc69ba681e00",
+   "object": "u3u4-boat-rays",
+   "kind": "blender",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
+   "source": "u3u4_arrows.py",
+   "note": "Blender render (arrow factory, flat emission) of ray-carrack-shaft"
+  },
+  "bl-ray-carrack-head": {
+   "src": "assets/unit-03/arrows-blender/bl-ray-carrack-head.png",
+   "sha256": "fa1448dfedddf3e73c4f0e19bc550b23bfa69bcb7bf28a08b8139e0d0671bb9e",
+   "object": "u3u4-boat-rays",
+   "kind": "blender",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
+   "source": "u3u4_arrows.py",
+   "note": "Blender render (arrow factory, flat emission) of ray-carrack-head"
+  },
+  "bl-ray-speedboat-shaft": {
+   "src": "assets/unit-03/arrows-blender/bl-ray-speedboat-shaft.png",
+   "sha256": "fa4b165e47a8a906ef2b2416870d56e17fc32b183323f0b7c2c4029f0c96ac6c",
+   "object": "u3u4-boat-rays",
+   "kind": "blender",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
+   "source": "u3u4_arrows.py",
+   "note": "Blender render (arrow factory, flat emission) of ray-speedboat-shaft"
+  },
+  "bl-ray-speedboat-head": {
+   "src": "assets/unit-03/arrows-blender/bl-ray-speedboat-head.png",
+   "sha256": "78421d469cb1330f9470bde7e04f30ea1e48cd7469aa94c69f2833a8ccc8bb52",
+   "object": "u3u4-boat-rays",
+   "kind": "blender",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
+   "source": "u3u4_arrows.py",
+   "note": "Blender render (arrow factory, flat emission) of ray-speedboat-head"
+  },
+  "bl-ray-houseboat-shaft": {
+   "src": "assets/unit-03/arrows-blender/bl-ray-houseboat-shaft.png",
+   "sha256": "2a019497200546c61ee7f13d194def4b373e809c3efdd2096d6894b92df2a3a5",
+   "object": "u3u4-boat-rays",
+   "kind": "blender",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
+   "source": "u3u4_arrows.py",
+   "note": "Blender render (arrow factory, flat emission) of ray-houseboat-shaft"
+  },
+  "bl-ray-houseboat-head": {
+   "src": "assets/unit-03/arrows-blender/bl-ray-houseboat-head.png",
+   "sha256": "576c40b68c5069cdc0984269940eaf2432ac182e7ef5801476b4435d2d0f1b0e",
+   "object": "u3u4-boat-rays",
+   "kind": "blender",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
+   "source": "u3u4_arrows.py",
+   "note": "Blender render (arrow factory, flat emission) of ray-houseboat-head"
+  },
+  "bl-ray-hovercraft-shaft": {
+   "src": "assets/unit-03/arrows-blender/bl-ray-hovercraft-shaft.png",
+   "sha256": "ec642761085a7e71021b5b2b37847c64649284a514ce4927fe67a4917c645c7c",
+   "object": "u3u4-boat-rays",
+   "kind": "blender",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
+   "source": "u3u4_arrows.py",
+   "note": "Blender render (arrow factory, flat emission) of ray-hovercraft-shaft"
+  },
+  "bl-ray-hovercraft-head": {
+   "src": "assets/unit-03/arrows-blender/bl-ray-hovercraft-head.png",
+   "sha256": "50f934d969dc4477da4c3b3bcba5f22e328fbc38e8917825a5a300292041e875",
+   "object": "u3u4-boat-rays",
+   "kind": "blender",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
+   "source": "u3u4_arrows.py",
+   "note": "Blender render (arrow factory, flat emission) of ray-hovercraft-head"
+  },
+  "bl-ray-houseboat-teal-halo": {
+   "src": "assets/unit-03/arrows-blender/bl-ray-houseboat-teal-halo.png",
+   "sha256": "14182569fba512aac584c97e244e051a3a03c72769dfb81fab1e55f4b08017a0",
+   "object": "u3u4-boat-rays",
+   "kind": "blender",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
+   "source": "u3u4_arrows.py",
+   "note": "Blender render (arrow factory, flat emission) of ray-houseboat-teal-halo"
+  },
+  "bl-ray-houseboat-teal-core": {
+   "src": "assets/unit-03/arrows-blender/bl-ray-houseboat-teal-core.png",
+   "sha256": "4813c715c04b6e484f51be6dc4d29a46b63a988a7bacaf47f5984eccb7151d69",
+   "object": "u3u4-boat-rays",
+   "kind": "blender",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
+   "source": "u3u4_arrows.py",
+   "note": "Blender render (arrow factory, flat emission) of ray-houseboat-teal-core"
+  },
+  "bl-ray-houseboat-teal-ring": {
+   "src": "assets/unit-03/arrows-blender/bl-ray-houseboat-teal-ring.png",
+   "sha256": "beb966a3d1ca28417a6e2e9dd7302a47372dc13a664bdddcec4143ae3ebee9db",
+   "object": "u3u4-boat-rays",
+   "kind": "blender",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
+   "source": "u3u4_arrows.py",
+   "note": "Blender render (arrow factory, flat emission) of ray-houseboat-teal-ring"
+  },
+  "bl-ray-houseboat-teal-head": {
+   "src": "assets/unit-03/arrows-blender/bl-ray-houseboat-teal-head.png",
+   "sha256": "7a386e7779841a2257e75dc3fb69dee1e068b6e3a4de57caf2b2d79eb4006492",
+   "object": "u3u4-boat-rays",
+   "kind": "blender",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
+   "source": "u3u4_arrows.py",
+   "note": "Blender render (arrow factory, flat emission) of ray-houseboat-teal-head"
+  },
+  "bl-ray-speedboat-amber-halo": {
+   "src": "assets/unit-03/arrows-blender/bl-ray-speedboat-amber-halo.png",
+   "sha256": "8d11224d680545519370d94a580e7697569f2973598128714818dcd6afb65f69",
+   "object": "u3u4-boat-rays",
+   "kind": "blender",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
+   "source": "u3u4_arrows.py",
+   "note": "Blender render (arrow factory, flat emission) of ray-speedboat-amber-halo"
+  },
+  "bl-ray-speedboat-amber-core": {
+   "src": "assets/unit-03/arrows-blender/bl-ray-speedboat-amber-core.png",
+   "sha256": "1832ce2bc2b0f74ba0b87ff7fddc2dfe36033a9c8cd6c47e8b08c9d89e0f9a3b",
+   "object": "u3u4-boat-rays",
+   "kind": "blender",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
+   "source": "u3u4_arrows.py",
+   "note": "Blender render (arrow factory, flat emission) of ray-speedboat-amber-core"
+  },
+  "bl-ray-speedboat-amber-ring": {
+   "src": "assets/unit-03/arrows-blender/bl-ray-speedboat-amber-ring.png",
+   "sha256": "784302aacab1c87f5293728c2057b91f6c434bb7a4e8a19a36e919d4c11e22b7",
+   "object": "u3u4-boat-rays",
+   "kind": "blender",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
+   "source": "u3u4_arrows.py",
+   "note": "Blender render (arrow factory, flat emission) of ray-speedboat-amber-ring"
+  },
+  "bl-ray-speedboat-amber-head": {
+   "src": "assets/unit-03/arrows-blender/bl-ray-speedboat-amber-head.png",
+   "sha256": "f4e3cfb7ea836fe395cde34b2aba984b8057e1eee9bed09de31459cde21b77b8",
+   "object": "u3u4-boat-rays",
+   "kind": "blender",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
+   "source": "u3u4_arrows.py",
+   "note": "Blender render (arrow factory, flat emission) of ray-speedboat-amber-head"
   }
  },
  "audio_runs": {
