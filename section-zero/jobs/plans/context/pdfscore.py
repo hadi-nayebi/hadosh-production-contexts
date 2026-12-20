@@ -24,15 +24,16 @@ Direct line (2026-12-19): Hadi-stamped direct PDFs (unit-NN-ravi-v<N>.pdf,
 newer than the newest storyboard) have no consolidation/segments/panel_map,
 so this tool scored the old storyboard and the stamp chain could never pass
 ready-pdf. A direct PDF is scored ONLY from sha-bound scorer evidence beside
-it, direct_score_<sha>.json {nonmaker:{score,source,gates_pass},
+it, direct_score_<sha>.json {chain_makers:[...], nonmaker:{score,scorer,source,gates_pass},
 blind:{...}} transcribed from the scorer files: raw = min(non-maker, blind),
-fresh PASS only when both are present, sha-bound and gates_pass. No evidence
+fresh PASS only when both are present, sha-bound and gates_pass, and neither
+scorer is in chain_makers (A-560 blind gate; missing chain/scorer = not counted). No evidence
 = raw None, never the storyboard's score. STAMPS.md rows bind stamp state:
 FINAL on this exact sha = approved 100 (raw stays the scorer raw); a STAMP
 row lifts the 79 cap for later cleanup versions. --sha scores that exact
 PDF (e.g. the stamped v31) instead of the newest.
 """
-import os, sys, re, json, glob, hashlib
+import os, sys, re, json, glob, hashlib, unicodedata
 
 UNITS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'units')
 
@@ -63,6 +64,40 @@ def _scorer_ok(s, sha):
             and not isinstance(s.get('score'), bool) and 0 <= s['score'] <= 100
             and s.get('sha256') == sha and bool(s.get('source')))
 
+def _norm_id(x):
+    # mirror pdf_fresh_check.norm_id essentials: NFKC, drop format/combining,
+    # dash variants + underscore to hyphen, casefold
+    x = unicodedata.normalize('NFKC', str(x))
+    x = ''.join(c for c in x if unicodedata.category(c) not in ('Cf', 'Mn', 'Me'))
+    return re.sub(r'[\u2010-\u2015_]', '-', x).strip().casefold()
+
+def _blind_gate(ev, who, sha, why):
+    """A-560/C178: a direct score counts only if chain_makers is recorded
+    (non-empty) and the scorer's recorded identity is not in it, and the
+    two scorers are different people. Returns the scorer dict or None."""
+    sc = ev.get(who) if isinstance(ev, dict) else None
+    if not _scorer_ok(sc, sha):
+        return None
+    chain = ev.get('chain_makers')
+    if not isinstance(chain, list) or not chain or \
+            not all(isinstance(c, str) and c.strip() for c in chain):
+        why.append(f'direct {who}: chain_makers missing/empty in evidence; score not counted')
+        return None
+    sid = sc.get('scorer')
+    if not isinstance(sid, str) or not sid.strip():
+        why.append(f'direct {who}: scorer identity not recorded; score not counted')
+        return None
+    if _norm_id(sid) in [_norm_id(c) for c in chain]:
+        why.append(f'direct {who}: scorer {sid!r} is in chain_makers; score refused')
+        return None
+    other = ev.get('blind' if who == 'nonmaker' else 'nonmaker')
+    if isinstance(other, dict) and isinstance(other.get('scorer'), str) and \
+            _norm_id(other['scorer']) == _norm_id(sid):
+        msg = 'direct: nonmaker and blind are the same scorer; scores not counted'
+        if msg not in why: why.append(msg)
+        return None
+    return sc
+
 def _score_direct(u, d, pdf, r):
     sha = _sha(pdf); r['pdf_sha256'] = sha; r['source'] = 'direct'
     r['ver'] = 'v%d%s' % _vk(pdf)
@@ -76,10 +111,10 @@ def _score_direct(u, d, pdf, r):
         except Exception as e: r['why'].append(f'direct evidence unreadable: {e}')
     if ev is not None and ev.get('sha256') != sha:
         r['why'].append('direct evidence sha != PDF sha; ignored'); ev = None
-    nm = ev.get('nonmaker') if isinstance(ev, dict) else None
-    bl = ev.get('blind') if isinstance(ev, dict) else None
-    if _scorer_ok(nm, sha): r['nonmaker'] = nm['score']
-    if _scorer_ok(bl, sha): r['blind'] = bl['score']
+    nm = _blind_gate(ev, 'nonmaker', sha, r['why']) if isinstance(ev, dict) else None
+    bl = _blind_gate(ev, 'blind', sha, r['why']) if isinstance(ev, dict) else None
+    if nm is not None: r['nonmaker'] = nm['score']
+    if bl is not None: r['blind'] = bl['score']
     if r['nonmaker'] is not None and r['blind'] is not None:
         r['raw'] = float(min(r['nonmaker'], r['blind']))
         if nm.get('gates_pass') is True and bl.get('gates_pass') is True:
@@ -95,9 +130,10 @@ def _score_direct(u, d, pdf, r):
         r['fresh_same_pdf'] = False; r['evidence'] = os.path.basename(ev_path)
         r['why'].append('direct PDF: only one sha-bound scorer; fresh not PASS')
     else:
-        r['label'] = 'direct PDF, no scorer evidence'
+        r['label'] = 'direct PDF, no counted scorer evidence'
         r['fresh'] = 'none'; r['fresh_same_pdf'] = False
-        r['why'].append(f'no direct_score_{sha}.json with sha-bound non-maker + blind scores')
+        r['why'].append(f'no counted sha-bound non-maker + blind scores in direct_score_{sha}.json '
+                        f'(missing, unbound, or blind-gate refused)')
     if final:
         r['score'] = 100.0; r['label'] = 'approved'; r['stamped'] = True
         r['fresh'] = 'PASS'; r['fresh_same_pdf'] = True
@@ -256,7 +292,7 @@ def test():
     ok &= gate('U04 v7 86, fresh FAIL', t) == []
     # DIRECT line planted (2026-12-19): direct PDF newer than storyboard is
     # scored from sha-bound evidence only; storyboard score never masquerades.
-    def mkdirect(u, ver, nm, bl, stamps='', sb_ver=None):
+    def mkdirect(u, ver, nm, bl, stamps='', sb_ver=None, chain=('maker-1',), bl_scorer='scorer-b'):
         d = f'{t}/unit-{u:02d}'; os.makedirs(d, exist_ok=True)
         body = f'DIRECT-{u}-{ver}'.encode()
         open(f'{d}/unit-{u:02d}-ravi-v{ver}.pdf', 'wb').write(body)
@@ -266,9 +302,11 @@ def test():
             json.dump({'cover_note': 'STAMPED', 'items': items},
                       open(f'{d}/consolidation_v{sb_ver}.json', 'w'))
         if nm is not None:
-            ev = {'unit': u, 'sha256': s,
-                  'nonmaker': {'score': nm, 'sha256': s, 'source': 'score.md', 'gates_pass': True},
-                  'blind': ({'score': bl, 'sha256': s, 'source': 'blind.md', 'gates_pass': True}
+            ev = {'unit': u, 'sha256': s, 'chain_makers': list(chain),
+                  'nonmaker': {'score': nm, 'sha256': s, 'source': 'score.md', 'gates_pass': True,
+                               'scorer': 'scorer-a'},
+                  'blind': ({'score': bl, 'sha256': s, 'source': 'blind.md', 'gates_pass': True,
+                             'scorer': bl_scorer}
                             if bl is not None else None)}
             json.dump(ev, open(f'{d}/direct_score_{s}.json', 'w'))
         if stamps: open(f'{d}/STAMPS.md', 'w').write(stamps.replace('{S}', s))
@@ -280,7 +318,7 @@ def test():
     ok &= score_unit(10, t, sha=s10)['raw'] == 80.0
     mkdirect(11, 9, None, None, '', sb_ver=2)   # no evidence: raw None, not storyboard 100
     r11 = score_unit(11, t)
-    ok &= r11['raw'] is None and r11['label'] == 'direct PDF, no scorer evidence' and r11['fresh'] == 'none'
+    ok &= r11['raw'] is None and r11['label'] == 'direct PDF, no counted scorer evidence' and r11['fresh'] == 'none'
     mkdirect(12, 3, 99, 99, '', sb_ver=7)       # storyboard newer: legacy path unchanged
     ok &= score_unit(12, t)['source'] == 'storyboard'
     mkdirect(13, 5, 99, 99, hdr + '| {other} | 80 | 80 | STAMP | r | f | t |\n'.replace('{other}', 'a' * 64))
@@ -292,6 +330,14 @@ def test():
     mkdirect(6, 36, 83, 82, hdr + '| {other} | 80 | 80 | STAMP | r | f | t |\n'.replace('{other}', 'b' * 64), sb_ver=2)
     r6 = score_unit(6, t)     # v36 shape: cleanup after stamp, raw 82 < 99 honest
     ok &= (r6['ver'], r6['raw'], r6['label']) == ('v36', 82.0, 'stamped')
+    # A-560 blind gate plants: maker scoring own PDF refused (normalised
+    # identity), missing chain_makers not counted; clean scorers above pass
+    mkdirect(3, 5, 99, 99, bl_scorer='Maker_1')
+    r3 = score_unit(3, t)
+    ok &= r3['blind'] is None and r3['fresh'] != 'PASS' and any('chain_makers' in w for w in r3['why'])
+    mkdirect(2, 5, 99, 99, chain=())
+    r2 = score_unit(2, t)
+    ok &= r2['raw'] is None and r2['fresh'] == 'none'
     shutil.rmtree(t)
     print('PDFSCORE-TEST', 'PASS' if ok else 'FAIL'); return 0 if ok else 1
 

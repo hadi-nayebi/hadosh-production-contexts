@@ -1,0 +1,15 @@
+session_id: ctx-worker-20261219-2319-a41f
+23:19:30 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15 + prev 2314 pair
+23:19:30 step 1 EXIT 0 fresh head 4b674e23008, prev pair present
+23:19:30 DECIDE worker PART A only; agent PART B is separate session
+23:19:34 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2319 --side ravi --claim
+23:19:53 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; open; lens --next
+23:19:55 step 3 EXIT 0 asks/lens captured
+23:20:05 step 2 EXIT 4 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+23:20:13 step 4 RUN census lifecycle counts + IN_REVIEW/SUBMITTED list
+23:20:14 step 4 EXIT 0 census captured
+23:20:43 step 5 RUN write TLDR 20261219-2319.md picked-none exit4
+23:20:43 step 5 EXIT 0 TLDR written
+23:21:12 step 6 RUN python3 plans/context/jobcommit.py TLDR-2319 Context wakeup picked-none --files TLDR session-log --author ravi
+23:21:16 step 6 EXIT 0 jobcommit TLDR-2319
+23:21:28 DECIDE session count corrected to RUN 6 matching queued log; requeue same TLDR-2319

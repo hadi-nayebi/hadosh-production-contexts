@@ -38,6 +38,11 @@
       pdfscore reads: evidence sha256 == PDF sha, nonmaker + blind both present
       with score 0..100, each bound to that sha with a named source file, and
       gates_pass true for both. Anything less refuses (no invented fresh PASS).
+      Blind gate (A-560/C178): evidence records chain_makers (non-empty list:
+      every maker/editor identity in the PDF's chain) and each scorer records
+      its `scorer` identity; a scorer in chain_makers (normalised identity),
+      a missing chain/scorer, or nonmaker == blind refuses. pdfscore applies
+      the same check, so an in-chain score never counts.
   C479: when the PDF's unit has a HADI_DESCRIPTION.md (unit derived from the
       PDF/report paths, description found beside them or at
       context/units/unit-NN/HADI_DESCRIPTION.md; --description/--unit override),
@@ -997,6 +1002,15 @@ def direct(path, pdf):
         e.append(f"direct evidence sha256 {ev.get('sha256')!r} != PDF sha {s}")
     if os.path.basename(path) != f"direct_score_{s}.json":
         e.append(f"direct evidence file is not direct_score_{s}.json")
+    # A-560/C178 blind gate: chain_makers recorded + checked, as in blind().
+    chain = ev.get("chain_makers")
+    if not isinstance(chain, list) or not chain or not all(isinstance(x, str) and x.strip() for x in chain):
+        e.append("direct: chain_makers missing or empty: scorer blindness cannot be enforced")
+        chain = []
+    chain_cf = [norm_id(c) for c in chain]
+    if len(set(chain_cf)) != len(chain_cf):
+        e.append(f"direct: chain_makers has duplicate entries {chain} (normalised identity)")
+    scorers = {}
     for who in ("nonmaker", "blind"):
         sc = ev.get(who)
         if not isinstance(sc, dict):
@@ -1010,6 +1024,15 @@ def direct(path, pdf):
             e.append(f"direct: {who} source file not named")
         if sc.get("gates_pass") is not True:
             e.append(f"direct: {who} gates_pass {sc.get('gates_pass')!r} is not true")
+        sid = sc.get("scorer")
+        if not isinstance(sid, str) or not sid.strip():
+            e.append(f"direct: {who} scorer identity not recorded (scorer field)")
+        else:
+            scorers[who] = norm_id(sid)
+            if scorers[who] in chain_cf:
+                e.append(f"direct: {who} scorer {sid!r} is in chain_makers: made or edited this PDF, cannot score it")
+    if len(scorers) == 2 and scorers["nonmaker"] == scorers["blind"]:
+        e.append("direct: nonmaker and blind are the same scorer: two independent scorers required")
     return e
 
 def selftest():
@@ -1416,16 +1439,24 @@ def selftest():
     # direct-line plants (2026-12-19): sha-bound non-maker + blind evidence
     # satisfies fresh-check; missing blind / unbound / gate-fail refuse.
     DP = pdf(os.path.join(U, "unit-07-ravi-v17.pdf"), 2); DS = sha256(DP)
-    def dev(nm, bl):
+    def dev(nm, bl, chain=("maker-1", "maker-2")):
         return w(os.path.join(U, f"direct_score_{DS}.json"),
-                 json.dumps({"unit": 7, "sha256": DS, "nonmaker": nm, "blind": bl}))
-    ok_nm = {"score": 83, "sha256": DS, "source": "score-v17.md", "gates_pass": True}
-    ok_bl = {"score": 82, "sha256": DS, "source": "blind-score-v17.md", "gates_pass": True}
-    assert direct(dev(ok_nm, ok_bl), DP) == []; n += 1
+                 json.dumps({"unit": 7, "sha256": DS, "chain_makers": list(chain),
+                             "nonmaker": nm, "blind": bl}))
+    ok_nm = {"score": 83, "sha256": DS, "source": "score-v17.md", "gates_pass": True, "scorer": "scorer-a"}
+    ok_bl = {"score": 82, "sha256": DS, "source": "blind-score-v17.md", "gates_pass": True, "scorer": "scorer-b"}
+    assert direct(dev(ok_nm, ok_bl), DP) == []; n += 1   # clean scorers pass
     bad(direct(dev(ok_nm, None), DP), "blind scorer missing")
     bad(direct(dev(ok_nm, dict(ok_bl, sha256=None)), DP), "not bound to PDF sha")
     bad(direct(dev(ok_nm, dict(ok_bl, gates_pass=False)), DP), "gates_pass")
     bad(direct(dev(dict(ok_nm, score=101), ok_bl), DP), "not 0..100")
+    # A-560 plants: maker in chain scoring own PDF refused (normalised identity:
+    # case/underscore respelling), missing chain/scorer refused, same scorer refused
+    bad(direct(dev(ok_nm, dict(ok_bl, scorer="Maker_1")), DP), "in chain_makers")
+    bad(direct(dev(dict(ok_nm, scorer="maker-2"), ok_bl), DP), "in chain_makers")
+    bad(direct(dev(ok_nm, ok_bl, chain=()), DP), "chain_makers missing")
+    bad(direct(dev(ok_nm, {k: v for k, v in ok_bl.items() if k != "scorer"}), DP), "scorer identity not recorded")
+    bad(direct(dev(ok_nm, dict(ok_bl, scorer="scorer-a")), DP), "same scorer")
     shutil.rmtree(t)
     print(f"pdf_fresh_check selftest PASS {n}/{n}")
 

@@ -1,0 +1,159 @@
+[
+ {
+  "job_id": "TLDR-2319",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-2319-resp.md",
+   "hq/lane_wakeup/Context/20261219-2319-resp.session.log",
+   "hq/lane_wakeup/Context/20261219-2319.md",
+   "hq/lane_wakeup/Context/20261219-2319.session.log",
+   "hq/lane_wakeup/TestB/20261219-2318-resp.md",
+   "hq/lane_wakeup/TestB/20261219-2318-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 88,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context wakeup 2319 picked none skill-lint",
+   "catalog/done: Context wakeup 2319 picked none skill-lint",
+   "catalog/done: Context wakeup 2319 picked none skill-lint",
+   "catalog/done: Context lane response 2319"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 2318 accept",
+  "enqueued_at": 1797740476.2303789
+ },
+ {
+  "job_id": "TLDR-P2318",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261219-2318.md",
+   "hq/lane_wakeup/Production/20261219-2318.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 51,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 2318 picked none caught up R24 lint-blocked",
+  "enqueued_at": 1797740512.6451678
+ },
+ {
+  "job_id": "A1587-CLOSE",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "close A-1587: A/B-era + in-player A/B records landed 7a8e170b343",
+  "enqueued_at": 1797740518.0321476
+ },
+ {
+  "job_id": "BLINDGATE-A560-2318",
+  "author": "ravi",
+  "files": [
+   "context/pdfscore.py",
+   "context/reports/BLINDGATE-A560-2318.md",
+   "core/jobs/pdf_fresh_check.py",
+   "jobs/ctx/x-BLINDGATE-A560-2318.md"
+  ],
+  "deletes": [],
+  "lines_added": 123,
+  "lines_removed": 19,
+  "beat_bytes": {
+   "BLINDGATE-A560-2318.md": [
+    0,
+    379
+   ]
+  },
+  "steps": [],
+  "stage": "fix",
+  "status": "done",
+  "what": "A-560 blind gate: chain_makers recorded+checked in direct evidence (pdf_fresh_check direct + pdfscore)",
+  "enqueued_at": 1797740537.0468676
+ },
+ {
+  "job_id": "SPEC-C443-CLOSE",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "close A-455 (C443 multitasking gate landed)",
+  "enqueued_at": 1797740611.7307367
+ },
+ {
+  "job_id": "U3-BEAT-PASS-R14",
+  "author": "ravi",
+  "files": [
+   "context/reports/U3-BEAT-PASS-R14.md",
+   "context/video_build/verdicts/U3-B028-R14.md",
+   "context/video_build/verdicts/U3-B029-R14.md",
+   "context/video_build/verdicts/U3-B030-R14.md",
+   "jobs/ctx/x-U3-BEAT-PASS-R14.md"
+  ],
+  "deletes": [],
+  "lines_added": 86,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "U3-BEAT-PASS-R14.md": [
+    0,
+    361
+   ],
+   "U3-B028-R14.md": [
+    0,
+    1477
+   ],
+   "U3-B029-R14.md": [
+    0,
+    1541
+   ],
+   "U3-B030-R14.md": [
+    0,
+    1721
+   ]
+  },
+  "steps": [],
+  "stage": "fix",
+  "status": "done",
+  "what": "independent non-maker beat verdicts B028 B029 B030 PASS with cited frame shas",
+  "enqueued_at": 1797740626.8466074
+ },
+ {
+  "job_id": "SWEEP-2327",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-2318-resp.md",
+   "hq/team_ravi/context-20261219-2322__context__2322.md",
+   "hq/team_ravi/production-20261219-2322__production__2322.md",
+   "hq/team_ravi/testb-20261219-2321__testb__2321.md",
+   "hq/team_ravi/testb-20261219-2324__testb__2324.md"
+  ],
+  "deletes": [],
+  "lines_added": 61,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]
