@@ -33,9 +33,9 @@
       "note": "AB-U2-1 option B (Hadi 2026-12-19 21:11, A/B era): u02-twice-pulse-overlay restyled to the existing prop look (arc/pulse: teal body + brass bevel rim + dark drop edge as era-question/travel-right.png and size-order/brass-index.png; token: numeral ink + brass catch-light + drop edge); geometry = A alpha mask, same canvas and box; built by ab/U2/build_b_assets.py"
      },
      "u02-twice-link-brass": {
-      "src": "assets/unit-02/ab/u02-twice-link-brass.png",
-      "sha256": "0f4df0b5fafa48076185faf715f7946bf8ca1c0f84c9993e361b51a7d1314c31",
-      "note": "AB-U2-1 option B (Hadi 2026-12-19 21:11, A/B era): u02-twice-link-overlay restyled to the existing prop look (arc/pulse: teal body + brass bevel rim + dark drop edge as era-question/travel-right.png and size-order/brass-index.png; token: numeral ink + brass catch-light + drop edge); geometry = A alpha mask, same canvas and box; built by ab/U2/build_b_assets.py"
+      "src": "assets/unit-02/ab/u02-twice-link-brass-v2.png",
+      "sha256": "086fc1a5c93159eeade951c96fae2d22cc02ece6b11bb9d4327df06625fa0293",
+      "note": "u2fix 2026-12-20 (Hadi 14:07 'arrowhead random and almost invisible'): option B link rebuilt from the new A geometry (make_link.py triL: head = straight-backed triangle aligned to the arc end tangent, 34x28 in 1280 coords) with the same brass-bevel treatment (build_b_assets.py bevel, rim 2 drop 3, teal 32,83,66); supersedes 0f4df0b5."
      }
     },
     "nodes": {
