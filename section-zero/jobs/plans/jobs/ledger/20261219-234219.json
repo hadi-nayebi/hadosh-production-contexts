@@ -1,0 +1,51 @@
+[
+ {
+  "job_id": "TLDR-B2334",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/asks.jsonl",
+   "jobs/ctx/TLDR-B2334.md"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 2324 resp AB-SPEC-U01-ravi-R2 blocked A-1588",
+  "enqueued_at": 1797741260.6061761
+ },
+ {
+  "job_id": "SYNC-MERGE-2341",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/77307.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2342",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261219-2329-resp.md",
+   "hq/team_ravi/context-20261219-2335__context__2335.md"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
