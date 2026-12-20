@@ -46,13 +46,18 @@
 
   // ---------------- shapes: target points for the form state ----------------
   const shapeCache = new Map();
-  function fibBall(n, c, r) { const out = []; for (let i = 0; i < n; i++) { const y = 1 - 2*(i + 0.5)/n, rr = Math.sqrt(1 - y*y), th = i*GOLD, k = r*Math.cbrt((i + 0.5)/n);
-    out.push([c[0] + k*rr*Math.cos(th), c[1] + k*y, c[2] + k*rr*Math.sin(th)]); } return out; }
+  // a ball filled from its centre outward along a golden spiral (point i at radius cbrt(i/n)); r may be [rx, ry, rz] for an ellipsoid
+  function fibBall(n, c, r) { const out = []; const R3 = Array.isArray(r) ? r : [r, r, r]; for (let i = 0; i < n; i++) { const y = 1 - 2*(i + 0.5)/n, rr = Math.sqrt(1 - y*y), th = i*GOLD, k = Math.cbrt((i + 0.5)/n);
+    out.push([c[0] + R3[0]*k*rr*Math.cos(th), c[1] + R3[1]*k*y, c[2] + R3[2]*k*rr*Math.sin(th)]); } return out; }
   function shapePoints(s, n) {
     const key = JSON.stringify(s) + '|' + n; if (shapeCache.has(key)) return shapeCache.get(key);
     let P = [];
     const R = s.right || [1, 0, 0], U = s.up || [0, 1, 0], C = s.center || [0, 0, 0];
     if (s.kind === 'ball') P = fibBall(n, C, s.radius);
+    else if (s.kind === 'spiralball') {   // filled from the centre outward: point i at radius cbrt(i/n), its direction the R2 low-discrepancy sequence on the sphere, so every first k points are an even, smaller ball
+      const R3 = Array.isArray(s.radius) ? s.radius : [s.radius, s.radius, s.radius];
+      for (let i = 0; i < n; i++) { const k = Math.cbrt((i + 0.5)/n), y = 1 - 2*(((i + 0.5)*0.7548776662) % 1), rr = Math.sqrt(Math.max(0, 1 - y*y)), th = 6.2831853*(((i + 0.5)*0.5698402910) % 1);   // the R2 sequence (plastic number): even in both coordinates for every prefix; the golden angle with a golden y collapses into one helix
+        P.push([C[0] + R3[0]*k*rr*Math.cos(th), C[1] + R3[1]*k*y, C[2] + R3[2]*k*rr*Math.sin(th)]); } }
     else if (s.kind === 'box' && s.fill !== 'lattice' && s.fill !== 'shell') {
       // a solid box, stratified: the lattice of cells for about n points, one point per cell, moved inside its cell by a fixed integer hash of the cell
       // (up to 0.4 of a cell each way). Every region holds its share, but no rows or diagonals line up, so the camera never sees moire stripes or a starburst.
@@ -149,8 +154,10 @@
         const pts = shapePoints(ph.shape, M); const R = ph.shape.right || [1, 0, 0], U = ph.shape.up || [0, 1, 0];
         // agents and targets are both ordered left to right (then bottom to top) along the shape's own axes, so no two paths cross sideways
         const k2 = p => (p[0]*R[0] + p[1]*R[1] + p[2]*R[2]) + 1e-3*(p[0]*U[0] + p[1]*U[1] + p[2]*U[2]);
-        const ag = ids.slice().sort((p, q) => k2([P[p*3], P[p*3+1], P[p*3+2]]) - k2([P[q*3], P[q*3+1], P[q*3+2]]));
-        const tg = pts.map((p, j) => [k2(p), j]).sort((p, q) => p[0] - q[0]).map(x => pts[x[1]]);
+        // match 'rank': the mote that leaves first takes the shape's first point (a ball fills from its centre out along its spiral)
+        const byRank = ph.match === 'rank';
+        const ag = byRank ? ranked.slice() : ids.slice().sort((p, q) => k2([P[p*3], P[p*3+1], P[p*3+2]]) - k2([P[q*3], P[q*3+1], P[q*3+2]]));
+        const tg = byRank ? pts.slice() : pts.map((p, j) => [k2(p), j]).sort((p, q) => p[0] - q[0]).map(x => pts[x[1]]);
         ph._agentAt = []; ag.forEach((i, j) => { const ti = Math.min(tg.length - 1, Math.floor(j*tg.length/M)); const p = tg[ti]; this.slotN.set([p[0], p[1], p[2], j], i*4); if (ph._agentAt[ti] === undefined) ph._agentAt[ti] = i; });
       } else if (ph.mode === 'stream') {
         // each agent joins the path whose source is nearest to it, then takes the next lane and an even place in time
@@ -243,7 +250,10 @@
           if (ph.mode === 'form') { const j = this.slot[i*4+3]; const sw = ph.sway || 0; const w = ph.swayRate || 0.9;
             // living sway: a slow circle per agent, phase set by its place in the shape (golden angle), so neighbours move together
             const th = t*w*6.2832 + j*GOLD*0.05; tx = this.slot[i*4] + sw*Math.cos(th); ty = this.slot[i*4+1] + sw*Math.sin(th*0.7); tz = this.slot[i*4+2];
-            const C = ph.move ? sample(ph.move, t, [0, 0, 0]) : null; if (C) { tx += C[0]; ty += C[1]; tz += C[2]; } }
+            const C = ph.move ? sample(ph.move, t, [0, 0, 0]) : null; if (C) { tx += C[0]; ty += C[1]; tz += C[2]; }
+            // spin: the whole shape turns about its own up axis through its centre (a body circulating in place, not motes wandering)
+            if (ph.spin) { const c0 = ph.shape.center, a0 = ph.spin*(t - (typeof ph.at === 'number' ? ph.at : 0)), ca = Math.cos(a0), sa = Math.sin(a0); const dx = tx - c0[0], dz = tz - c0[2];
+              tx = c0[0] + dx*ca - dz*sa; tz = c0[2] + dx*sa + dz*ca; tvx = -ph.spin*(dx*sa + dz*ca); tvz = ph.spin*(dx*ca - dz*sa); } }
           else { const k = this.slot[i*4], lane = this.slot[i*4+1], ord = this.slot[i*4+3]; const path = ph._paths[k]; const L = path.L;
             const lanes = ph.lanes || 24; const T0 = path.T; const dt0 = t - this.act[i]; const cyc0 = Math.floor(dt0/T0); const u = ph.loop ? cyc0 + path.uAt(dt0 - cyc0*T0) : path.uAt(dt0); const uu = ph.loop ? ((u % 1) + 1) % 1 : u;
             if (!ph.loop && u > 1) { tx = NaN; }
