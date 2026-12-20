@@ -1,0 +1,48 @@
+{
+ "unit": 8,
+ "pdf": "unit-08-ravi-v37.pdf",
+ "sha256": "6620fbd04984b99a10744b3d7f65564b5704e42a44717c833c4dde8f296eb262",
+ "chain_makers": [
+  "ravi-unit08-pdf-line (v31-v36 builders/cleanup workers)",
+  "24119d60-0fa8-40f6-a809-bb236fb40a47 (v37/v38 cleanup maker)"
+ ],
+ "nonmaker": {
+  "score": 93,
+  "scorer": "f9b949fe-4f61-4132-a0ac-07c195c55b6e",
+  "sha256": "6620fbd04984b99a10744b3d7f65564b5704e42a44717c833c4dde8f296eb262",
+  "source": "your_files/section-zero-pdfs-ravi/unit-08/score-v37.md",
+  "source_sha256": "a037df51956af61e4218d44a9f2e4725a6cf06f65de771aaa9fe5c5b0ab1fca5",
+  "gates_pass": true,
+  "gates": [
+   "PASS",
+   "PASS",
+   "PASS",
+   "PASS",
+   "PASS",
+   "PASS",
+   "PASS",
+   "PASS",
+   "PASS"
+  ]
+ },
+ "blind": {
+  "score": 59,
+  "scorer": "65d0ee8e-1507-4de4-83c1-66110addb60b",
+  "sha256": "6620fbd04984b99a10744b3d7f65564b5704e42a44717c833c4dde8f296eb262",
+  "source": "your_files/section-zero-pdfs-ravi/unit-08/blind-score-v37.md",
+  "source_sha256": "972693c5fa9a3abc6a8f92181b22810aa8b25e51c797784e6d7a6b9a09f36d3e",
+  "gates_pass": false,
+  "gates": [
+   "PASS",
+   "PASS",
+   "PASS",
+   "PASS",
+   "PASS",
+   "PASS",
+   "PASS",
+   "PASS",
+   "FAIL"
+  ]
+ },
+ "note": "v37 cleanup of v36 (P19 gender arrow fixed first). Blind gate-failed G9: enlarged P27 circular inset read as ball on tips, capped 59 (~89 uncapped). Superseded by v38 (P27/P14 reverted to v36 bytes)."
+}

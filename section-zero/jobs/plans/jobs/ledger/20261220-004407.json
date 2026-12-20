@@ -1,0 +1,62 @@
+[
+ {
+  "job_id": "MANIFESTO-0013",
+  "author": "ravi",
+  "files": [
+   "hq/TIME_LEDGER_HISTORY.jsonl",
+   "hq/asks.jsonl",
+   "jobs/ctx/MANIFESTO-0013.md",
+   "manifesto/20261220-00.md"
+  ],
+  "deletes": [],
+  "lines_added": 73,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "manifesto 00:00 stars61local mint7 CLAIMABLE1 A-1593 consolidation 23:48",
+  "enqueued_at": 1797743815.9175153
+ },
+ {
+  "job_id": "SWEEP-0044",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-08/blind-score-v37.md",
+   "context/units/unit-08/blind-score-v38.md",
+   "context/units/unit-08/direct_score_6620fbd04984b99a10744b3d7f65564b5704e42a44717c833c4dde8f296eb262.json",
+   "context/units/unit-08/direct_score_93aba98c63f9a92ae27796b62f6b95bb16a0bf361c990f15c591333e62ffdb68.json",
+   "context/units/unit-08/score-v37.md",
+   "context/units/unit-08/score-v38.md",
+   "hq/lane_wakeup/Production/20261220-0028-resp.md",
+   "hq/lane_wakeup/Production/20261220-0028.md",
+   "hq/lane_wakeup/TestB/20261220-0024-resp.md",
+   "hq/team_ravi/production-20261220-0039__production__0039.md"
+  ],
+  "deletes": [],
+  "lines_added": 334,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "blind-score-v37.md": [
+    0,
+    5323
+   ],
+   "blind-score-v38.md": [
+    0,
+    8014
+   ],
+   "score-v37.md": [
+    0,
+    6212
+   ],
+   "score-v38.md": [
+    0,
+    6955
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 10 drifted text files"
+ }
+]

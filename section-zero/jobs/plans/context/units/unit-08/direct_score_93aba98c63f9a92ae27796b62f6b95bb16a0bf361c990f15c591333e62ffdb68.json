@@ -1,0 +1,48 @@
+{
+ "unit": 8,
+ "pdf": "unit-08-ravi-v38.pdf",
+ "sha256": "93aba98c63f9a92ae27796b62f6b95bb16a0bf361c990f15c591333e62ffdb68",
+ "chain_makers": [
+  "ravi-unit08-pdf-line (v31-v36 builders/cleanup workers)",
+  "24119d60-0fa8-40f6-a809-bb236fb40a47 (v37/v38 cleanup maker)"
+ ],
+ "nonmaker": {
+  "score": 93,
+  "scorer": "8612b416-6288-4e13-907a-2cb2e32b7ea5",
+  "sha256": "93aba98c63f9a92ae27796b62f6b95bb16a0bf361c990f15c591333e62ffdb68",
+  "source": "your_files/section-zero-pdfs-ravi/unit-08/score-v38.md",
+  "source_sha256": "9d90b7b8e7188f087fec47535792bfc6e82876497931b0217b314020f3b7ab35",
+  "gates_pass": true,
+  "gates": [
+   "PASS",
+   "PASS",
+   "PASS",
+   "PASS",
+   "PASS",
+   "PASS",
+   "PASS",
+   "PASS",
+   "PASS"
+  ]
+ },
+ "blind": {
+  "score": 86,
+  "scorer": "ba2779a8-93d0-4026-9f4f-a1d4081f643b",
+  "sha256": "93aba98c63f9a92ae27796b62f6b95bb16a0bf361c990f15c591333e62ffdb68",
+  "source": "your_files/section-zero-pdfs-ravi/unit-08/blind-score-v38.md",
+  "source_sha256": "b4d71b8a8239461809f7c841be4e169682e60db8d3c463cc653bfc3f17970806",
+  "gates_pass": true,
+  "gates": [
+   "PASS",
+   "PASS",
+   "PASS",
+   "PASS",
+   "PASS",
+   "PASS",
+   "PASS",
+   "PASS",
+   "PASS"
+  ]
+ },
+ "note": "v38 = v37 with P27/P14 byte-identical to v36 and P5 photo fully in frame. Raw = min(93,86) = 86. P30 byte-identical to v36, P30_FINAL frozen sha f813c67551694ed492800d6ba2db7ae883fb461860c50be2bacfa11ea62a0ead."
+}
