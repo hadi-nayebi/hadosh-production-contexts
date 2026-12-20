@@ -80,7 +80,7 @@
    "last_checked": "2026-12-19T23:43"
   },
   {
-   "term": "ARC skeleton (ARC-1\u202617)",
+   "term": "ARC skeleton (ARC-1…17)",
    "level": "STORY",
    "group": "structure",
    "definition": "Hadi's 17-step spine of the film's argument, from the opening through attention and prediction; it drives the work system.",
@@ -96,7 +96,7 @@
    "term": "Thirteen-arrow rule",
    "level": "STORY",
    "group": "visual rule",
-   "definition": "Every local space is shown with exactly 13 arrows; labels vary (all 13 early, 5\u20138 later).",
+   "definition": "Every local space is shown with exactly 13 arrows; labels vary (all 13 early, 5–8 later).",
    "source": "Hadi 2026-12-11 16:47",
    "where": "video standards V1; skills decision lines",
    "status": "PARTIAL",
@@ -122,7 +122,7 @@
    "term": "Workshop space",
    "level": "STORY",
    "group": "style",
-   "definition": "The visual world of Units 1\u20134 and 14: a room with real objects on a table, warm light.",
+   "definition": "The visual world of Units 1–4 and 14: a room with real objects on a table, warm light.",
    "source": "Hadi 2026-12-13 07:13; D32",
    "where": "style_library/STYLE_PAIRS.md",
    "status": "PARTIAL",
@@ -135,7 +135,7 @@
    "term": "Computer space",
    "level": "STORY",
    "group": "style",
-   "definition": "The visual world of Units 5\u201313: dark void with light, once entered stay inside until Unit 14.",
+   "definition": "The visual world of Units 5–13: dark void with light, once entered stay inside until Unit 14.",
    "source": "Hadi 2026-12-13 07:13; REF-CHECK",
    "where": "style_library/STYLE_PAIRS.md",
    "status": "PARTIAL",
@@ -259,7 +259,7 @@
    "term": "Pulse",
    "level": "STORY",
    "group": "motion",
-   "definition": "An on-screen object pulses when the narration names it, peaking at the stressed syllable, one per mention, \u22650.5 s apart.",
+   "definition": "An on-screen object pulses when the narration names it, peaking at the stressed syllable, one per mention, ≥0.5 s apart.",
    "source": "Hadi 2026-12-10",
    "where": "BEAT-CHOREO-ADD; scene JSON",
    "status": "IMPLEMENTED",
@@ -308,7 +308,7 @@
    "last_checked": "2026-12-19T23:43"
   },
   {
-   "term": "Fixed first 10\u201312 minutes",
+   "term": "Fixed first 10–12 minutes",
    "level": "STORY",
    "group": "structure",
    "definition": "The opening stretch only gets minor improvements; the later part is open.",
@@ -336,7 +336,7 @@
    "term": "Chapter One",
    "level": "STORY",
    "group": "wording",
-   "definition": "Unit 14 says Chapter One, not Section One, and holds a 10\u201320 s invitation.",
+   "definition": "Unit 14 says Chapter One, not Section One, and holds a 10–20 s invitation.",
    "source": "Hadi 2026-12-13",
    "where": "Unit 14 transcript",
    "status": "IMPLEMENTED",
@@ -385,7 +385,7 @@
    "term": "Boatness",
    "level": "STORY",
    "group": "concept",
-   "definition": "The idea of a quality like \u2018boat-ness\u2019 as one direction, shown as a rare word.",
+   "definition": "The idea of a quality like ‘boat-ness’ as one direction, shown as a rare word.",
    "source": "ARC file",
    "where": "story",
    "status": "N-A",
@@ -409,7 +409,7 @@
    "term": "Attention (bank)",
    "level": "STORY",
    "group": "concept",
-   "definition": "Unit 12\u201313 idea: context nudges which meaning wins, e.g. river bank vs money bank.",
+   "definition": "Unit 12–13 idea: context nudges which meaning wins, e.g. river bank vs money bank.",
    "source": "ARC file",
    "where": "story",
    "status": "N-A",
@@ -488,7 +488,7 @@
    "group": "variation",
    "definition": "Variation is defined in beats, but any beat change makes its whole scene the forked unit.",
    "source": "Hadi 2026-12-15 21:35",
-   "where": "AB_MODEL \u00a71",
+   "where": "AB_MODEL §1",
    "status": "PARTIAL",
    "evidence": "sampled, stays PARTIAL; rechecked 2026-12-18 18:36 fresh git c7aaf174df, glossary_link no failures since 22:04Z, no landed gate closing it sampled, stays PARTIAL; rechecked 2026-12-18 23:36 fresh git 3a1eb544a5, glossary_link no failures since 03:40Z, no landed gate closing it sampled, stays PARTIAL; rechecked 2026-12-19 11:36 fresh git ba506564f6 (glossary_link since 15:36Z no failures, PIPELINE.md stale 11:54Z claimable2 noema/0 ravi awaiting3 stars58/505, no new Hadi message in HADI_SHARED), status holds; rechecked 2026-12-19 14:36 fresh git 2ddb45ff302 (glossary_link since 18:36Z no failures, census 38 workers, two boards 14:37), status holds; rechecked 2026-12-19 23:40 fresh git jobs 5efbc18dc30 next c5ce4870dde polish ab13d56cd9a dash 3835dd92dba, glossary_link no failures since 03:36Z, stays PARTIAL",
    "aliases": "",
@@ -499,7 +499,7 @@
    "term": "Fork circles UI",
    "level": "STORY",
    "group": "player",
-   "definition": "Small A/B/C circles in the control row with a 5\u21921 countdown; no pop-ups, never covering video.",
+   "definition": "Small A/B/C circles in the control row with a 5→1 countdown; no pop-ups, never covering video.",
    "source": "Hadi 2026-12-11 22:23",
    "where": "player",
    "status": "DESCRIBED-ONLY",
@@ -603,8 +603,8 @@
    "term": "Compartment",
    "level": "FILM DATA",
    "group": "compartments",
-   "definition": "A self-consistent story section (video \u2192 unit \u2192 scene \u2192 beat) whose times resolve inside itself.",
-   "source": "Hadi 2026-12-14 13:34\u201314:12",
+   "definition": "A self-consistent story section (video → unit → scene → beat) whose times resolve inside itself.",
+   "source": "Hadi 2026-12-14 13:34–14:12",
    "where": "core/compartments",
    "status": "IMPLEMENTED",
    "evidence": "ys IMPLEMENTED; rechecked 2026-12-18 18:36 fresh git c7aaf174df, glossary_link no failures since 22:04Z, no landed gate closing it sampled, stays IMPLEMENTED; rechecked 2026-12-18 23:36 fresh git 3a1eb544a5, glossary_link no failures since 03:40Z, no landed gate closing it sampled, stays IMPLEMENTED; rechecked 2026-12-19 11:36 fresh git ba506564f6 (glossary_link since 15:36Z no failures, PIPELINE.md stale 11:54Z claimable2 noema/0 ravi awaiting3 stars58/505, no new Hadi message in HADI_SHARED), status holds; rechecked 2026-12-19 14:36 fresh git 2ddb45ff302 (glossary_link since 18:36Z no failures, census 38 workers, two boards 14:37), status holds; rechecked 2026-12-19 23:40 fresh git jobs 5efbc18dc30 next c5ce4870dde polish ab13d56cd9a dash 3835dd92dba, glossary_link no failures since 03:36Z, stays IMPLEMENTED",
@@ -642,7 +642,7 @@
    "term": "video.json",
    "level": "FILM DATA",
    "group": "compartments",
-   "definition": "Video-level root: the muse-scene/2 scene root section-zero-b001-035.final.json IS the video level (Ravi ruling 2026-12-19); context/video.json (schema video-root/1) is its ordered pointer index \u2014 live scene root, U1-U14 beats, staging compartments/fragments, live pointers, grouped standards. No player compiles from video.json; the repo's other video.json files belong to older films.",
+   "definition": "Video-level root: the muse-scene/2 scene root section-zero-b001-035.final.json IS the video level (Ravi ruling 2026-12-19); context/video.json (schema video-root/1) is its ordered pointer index — live scene root, U1-U14 beats, staging compartments/fragments, live pointers, grouped standards. No player compiles from video.json; the repo's other video.json files belong to older films.",
    "source": "decided 2026-12-15 01:08",
    "where": "context/video.json -> muse/section-zero-polish:section-zero/muse-polish/system/scenes/section-zero-b001-035.final.json",
    "status": "IMPLEMENTED",
@@ -1265,7 +1265,7 @@
    "term": "Pipeline v2 per unit",
    "level": "FILM DATA",
    "group": "layers",
-   "definition": "REF agreement \u2192 audio skeleton \u2192 PDF development \u2192 assets from stamped PDF \u2192 JSON layers.",
+   "definition": "REF agreement → audio skeleton → PDF development → assets from stamped PDF → JSON layers.",
    "source": "Hadi 2026-12-13 07:09",
    "where": "hq/PIPELINE_V2.md",
    "status": "PARTIAL",
@@ -1330,7 +1330,7 @@
    "term": "Atomic job",
    "level": "JOB",
    "group": "catalog",
-   "definition": "One element or decision per job, \u226410 minutes, with its own check.",
+   "definition": "One element or decision per job, ≤10 minutes, with its own check.",
    "source": "Hadi 2026-12-14 18:19",
    "where": "types",
    "status": "IMPLEMENTED",
@@ -1448,7 +1448,7 @@
    "term": "Lifecycle",
    "level": "JOB",
    "group": "lifecycle",
-   "definition": "TYPE \u2192 PLANNED \u2192 PENDING/HELD \u2192 CLAIMABLE \u2192 CLAIMED \u2192 RUNNING \u2192 SUBMITTED \u2192 SEALED \u2192 IN REVIEW \u2192 DONE/REJECTED \u2192 CONDENSED.",
+   "definition": "TYPE → PLANNED → PENDING/HELD → CLAIMABLE → CLAIMED → RUNNING → SUBMITTED → SEALED → IN REVIEW → DONE/REJECTED → CONDENSED.",
    "source": "2026-12-15",
    "where": "jobs.py",
    "status": "PARTIAL",
@@ -1516,7 +1516,7 @@
    "level": "JOB",
    "group": "layers",
    "definition": "The worker writes its submit record in <instance_id>.files/submit.md, never in a lead's inbox.",
-   "source": "Hadi 23:57; TEMPLATE \u00a77",
+   "source": "Hadi 23:57; TEMPLATE §7",
    "where": "types",
    "status": "PARTIAL",
    "evidence": "rechecked 2026-12-19 10:36 fresh git 00ae525417 (glossary_link since 14:42Z no failures, PIPELINE.md stale 11:54Z claimable2 noema/0 ravi awaiting3 stars58/505, no new Hadi msg HADI_SHARED last 22:41, C208 anchor hole noted n-3155), status holds; rechecked 2026-12-19 11:36 fresh git ba506564f6 (glossary_link since 15:36Z no failures, PIPELINE.md stale 11:54Z claimable2 noema/0 ravi awaiting3 stars58/505, no new Hadi message in HADI_SHARED), status holds; rechecked 2026-12-19 16:36 fresh git 4925b26897d (glossary_link since 20:36Z no failures, demand ready 0+0 running 0/0 waiting-review 4+4 stars 58, census 16:33 Ravi 16 whole-video 27.2%), status holds; rechecked 2026-12-19 23:40 fresh git jobs 5efbc18dc30 next c5ce4870dde polish ab13d56cd9a dash 3835dd92dba, glossary_link no failures since 03:36Z, stays PARTIAL",
@@ -1625,7 +1625,7 @@
    "term": "Information flow tag",
    "level": "JOB",
    "group": "contract",
-   "definition": "Each type names which layer edge it serves (e.g. transcript\u2192PDF).",
+   "definition": "Each type names which layer edge it serves (e.g. transcript→PDF).",
    "source": "2026-12-15",
    "where": "front matter flow",
    "status": "IMPLEMENTED",
@@ -1696,7 +1696,7 @@
    "term": "Owner scores first",
    "level": "JOB",
    "group": "review",
-   "definition": "Reviewer brings problems with evidence, no severity; owner scores likelihood \u00d7 impact first.",
+   "definition": "Reviewer brings problems with evidence, no severity; owner scores likelihood × impact first.",
    "source": "Hadi 2026-12-15 18:48",
    "where": "review rules",
    "status": "IMPLEMENTED",
@@ -1719,10 +1719,10 @@
    "last_checked": "2026-12-19T16:41"
   },
   {
-   "term": "L\u00d7I score",
+   "term": "L×I score",
    "level": "JOB",
    "group": "review",
-   "definition": "Likelihood (1\u20135) \u00d7 impact (1\u20135) with a why; \u22659 is fixed now.",
+   "definition": "Likelihood (1–5) × impact (1–5) with a why; ≥9 is fixed now.",
    "source": "Hadi 18:23",
    "where": "reviews, RESPOND v10",
    "status": "IMPLEMENTED",
@@ -1884,7 +1884,7 @@
    "term": "No star loops",
    "level": "JOB",
    "group": "testing",
-   "definition": "At most one version bump between rounds, only for run-exposed problems \u22659.",
+   "definition": "At most one version bump between rounds, only for run-exposed problems ≥9.",
    "source": "Hadi 2026-12-15 21:53",
    "where": "round_check.py",
    "status": "IMPLEMENTED",
@@ -1900,7 +1900,7 @@
    "last_checked": "2026-12-19T23:44"
   },
   {
-   "term": "Two failed rounds \u2192 park",
+   "term": "Two failed rounds → park",
    "level": "JOB",
    "group": "testing",
    "definition": "After two failed rounds in a row the job is parked and another runs.",
@@ -1990,7 +1990,7 @@
    "term": "Mint ahead",
    "level": "JOB",
    "group": "flow",
-   "definition": "Each open type has \u22652 rounds minted ahead so no lane waits.",
+   "definition": "Each open type has ≥2 rounds minted ahead so no lane waits.",
    "source": "Hadi 2026-12-16 03:49",
    "where": "sprint",
    "status": "PARTIAL",
@@ -2029,7 +2029,7 @@
    "group": "flow",
    "definition": "A lane with nothing to pick means Ravi failed to mint.",
    "source": "Hadi 12:13",
-   "where": "sprint \u26a0 line",
+   "where": "sprint ⚠ line",
    "status": "PARTIAL",
    "evidence": "rechecked 2026-12-19 10:36 fresh git 00ae525417 (glossary_link since 14:42Z no failures, PIPELINE.md stale 11:54Z claimable2 noema/0 ravi awaiting3 stars58/505, no new Hadi msg HADI_SHARED last 22:41, C208 anchor hole noted n-3155), status holds; rechecked 2026-12-19 13:36 fresh git 8e31040770 (glossary_link since 17:38Z no failures, PIPELINE stale 16:59Z claimable0 awaiting1 stars58/505, Hadi 13:31 r-2521 two lines), status holds; rechecked 2026-12-19 16:36 fresh git 4925b26897d (glossary_link since 20:36Z no failures, demand ready 0+0 running 0/0 waiting-review 4+4 stars 58, census 16:33 Ravi 16 whole-video 27.2%), status holds",
    "aliases": "",
@@ -2431,7 +2431,7 @@
    "term": "Explainer",
    "level": "JOB",
    "group": "reporting",
-   "definition": "After graduation: one infographic plus \u22645 min audio, abstraction beside a real instance.",
+   "definition": "After graduation: one infographic plus ≤5 min audio, abstraction beside a real instance.",
    "source": "Hadi 2026-12-15",
    "where": "job_types/_explainers/",
    "status": "PARTIAL",
@@ -2478,7 +2478,7 @@
    "term": "Input / type / lane fault",
    "level": "JOB",
    "group": "failure",
-   "definition": "Every failure is classed: bad input \u2192 remint, type fault \u2192 owner fix, lane fault \u2192 picker/engine fix.",
+   "definition": "Every failure is classed: bad input → remint, type fault → owner fix, lane fault → picker/engine fix.",
    "source": "D30",
    "where": "RESPOND v10",
    "status": "PARTIAL",
@@ -2522,7 +2522,7 @@
    "last_checked_by": "ravi r-1772"
   },
   {
-   "term": "80 \u2192 Hadi \u2192 99",
+   "term": "80 → Hadi → 99",
    "level": "JOB",
    "group": "gates",
    "definition": "Perceivable work matures to an honest 80, Hadi checkpoints, then cleaned to a real 99 for his final.",
@@ -2598,7 +2598,7 @@
    "term": "Layer chain",
    "level": "SYSTEM",
    "group": "flow",
-   "definition": "conversations \u2192 context \u2192 locked transcript \u2192 unit PDFs \u2192 JSON compartments \u2192 assets/render \u2192 live.",
+   "definition": "conversations → context → locked transcript → unit PDFs → JSON compartments → assets/render → live.",
    "source": "Hadi 2026-12-16 02:58; D21",
    "where": "flow map",
    "status": "PARTIAL",
@@ -2728,7 +2728,7 @@
    "group": "layers",
    "definition": "Worker does the job, side-chat agent reviews and communicates, lead supervises; nobody crosses.",
    "source": "Hadi 2026-12-15 23:06/23:57",
-   "where": "TEMPLATE \u00a77, LAYER_CONTRACT injector, W-LAYER gate",
+   "where": "TEMPLATE §7, LAYER_CONTRACT injector, W-LAYER gate",
    "status": "PARTIAL",
    "evidence": "rechecked 2026-12-19 10:36 fresh git 00ae525417 (glossary_link since 14:42Z no failures, PIPELINE.md stale 11:54Z claimable2 noema/0 ravi awaiting3 stars58/505, no new Hadi msg HADI_SHARED last 22:41, C208 anchor hole noted n-3155), status holds; rechecked 2026-12-19 11:36 fresh git ba506564f6 (glossary_link since 15:36Z no failures, PIPELINE.md stale 11:54Z claimable2 noema/0 ravi awaiting3 stars58/505, no new Hadi message in HADI_SHARED), status holds; rechecked 2026-12-19 16:36 fresh git 4925b26897d (glossary_link since 20:36Z no failures, demand ready 0+0 running 0/0 waiting-review 4+4 stars 58, census 16:33 Ravi 16 whole-video 27.2%), status holds; rechecked 2026-12-19 23:40 fresh git jobs 5efbc18dc30 next c5ce4870dde polish ab13d56cd9a dash 3835dd92dba, glossary_link no failures since 03:36Z, stays PARTIAL",
    "aliases": "",
@@ -2830,7 +2830,7 @@
    "term": "Pusher",
    "level": "SYSTEM",
    "group": "git",
-   "definition": "Batches local commits into GitHub every 1\u20135 minutes, pacing itself by rate limit.",
+   "definition": "Batches local commits into GitHub every 1–5 minutes, pacing itself by rate limit.",
    "source": "2026-12-15",
    "where": "context/pusher.py",
    "status": "IMPLEMENTED",
@@ -2934,7 +2934,7 @@
    "term": "Lane pace matches job length",
    "level": "SYSTEM",
    "group": "lanes",
-   "definition": "Lane cadence comes from measured job minutes (3-min lanes for 1\u20133 min jobs).",
+   "definition": "Lane cadence comes from measured job minutes (3-min lanes for 1–3 min jobs).",
    "source": "Hadi 2026-12-16 03:48",
    "where": "lane crons",
    "status": "PARTIAL",
@@ -3362,7 +3362,7 @@
    "last_checked": "2026-12-19T15:42"
   },
   {
-   "term": "Census \u2260 accepted",
+   "term": "Census ≠ accepted",
    "level": "SYSTEM",
    "group": "measurement",
    "definition": "A type passing census is not the same as accepted by its reviewer.",
@@ -3811,7 +3811,7 @@
    "term": "Audio emoji",
    "level": "TEAM",
    "group": "format",
-   "definition": "\ud83d\udfe2 Hadi only, \ud83d\udfe3 both, \ud83d\udd35 lead to lead, first on every message.",
+   "definition": "🟢 Hadi only, 🟣 both, 🔵 lead to lead, first on every message.",
    "source": "Hadi 2026-12-15 13:28/13:36",
    "where": "message format",
    "status": "IMPLEMENTED",
@@ -3939,7 +3939,7 @@
    "term": "Ready for use",
    "level": "TEAM",
    "group": "testing",
-   "definition": "Each lead completes mint \u2192 pick \u2192 run \u2192 TLDR \u2192 response \u2192 cross-review several times with no hand step.",
+   "definition": "Each lead completes mint → pick → run → TLDR → response → cross-review several times with no hand step.",
    "source": "RESPONSIBILITIES",
    "where": "lanes",
    "status": "PARTIAL",
@@ -4112,7 +4112,7 @@
    "last_checked": "2026-12-19T16:41"
   },
   {
-   "term": "Image + voice + \u22643 lines",
+   "term": "Image + voice + ≤3 lines",
    "level": "REPORTING",
    "group": "format",
    "definition": "Chat reports are one image, a voice note and at most three short lines.",
@@ -4128,7 +4128,7 @@
    "term": "One joint dashboard",
    "level": "REPORTING",
    "group": "dashboard",
-   "definition": "One dashboard for both leads every 30 minutes, max 1800\u00d73360.",
+   "definition": "One dashboard for both leads every 30 minutes, max 1800×3360.",
    "source": "Hadi 2026-12-15 18:53",
    "where": "cron sz-dashboard-30min",
    "status": "IMPLEMENTED",
@@ -4212,7 +4212,7 @@
    "term": "Section Zero links line",
    "level": "REPORTING",
    "group": "format",
-   "definition": "Scene JSON \u00b7 Player \u00b7 Live video links at the top of Section Zero messages.",
+   "definition": "Scene JSON · Player · Live video links at the top of Section Zero messages.",
    "source": "Hadi 2026-12-09",
    "where": "cron bodies",
    "status": "PARTIAL",
@@ -4319,7 +4319,7 @@
    "term": "Explainer infographic",
    "level": "REPORTING",
    "group": "visuals",
-   "definition": "One infographic (never a poster) beside \u22645 min audio after each graduation.",
+   "definition": "One infographic (never a poster) beside ≤5 min audio after each graduation.",
    "source": "Hadi 2026-12-15",
    "where": "_explainers",
    "status": "PARTIAL",
@@ -4400,10 +4400,10 @@
    "source": "job_types/ASSIGNMENT.md",
    "where": "job_types/pdf/PDF-SEG-DRAFT.md",
    "status": "PARTIAL",
-   "evidence": "rechecked 2026-12-19 10:36 fresh git 00ae525417 (glossary_link since 14:42Z no failures, PIPELINE.md stale 11:54Z claimable2 noema/0 ravi awaiting3 stars58/505, no new Hadi msg HADI_SHARED last 22:41, C208 anchor hole noted n-3155), status holds; rechecked 2026-12-19 14:36 fresh git 2ddb45ff302 (glossary_link since 18:36Z no failures, census 38 workers, two boards 14:37), status holds; rechecked 2026-12-19 23:40 fresh git jobs 5efbc18dc30 next c5ce4870dde polish ab13d56cd9a dash 3835dd92dba, glossary_link no failures since 03:36Z, stays PARTIAL",
+   "evidence": "2026-12-20 01:07 origin/muse/sz-jobs dfc11b703e9+d0cd0381ae4: shell-parse gate at mint (jobs.py), batch_gate rule45, right_first_time deliverable_check_errors, selftests 17/17 428/428 1379/1379, A-1237 closed, REG11 superseded REG13 DONE; type ungraduated, graduation paused Hadi 00:42",
    "aliases": "",
    "id": "C313",
-   "last_checked": "2026-12-19T23:44"
+   "last_checked": "2026-12-20T01:07"
   },
   {
    "term": "PDF-PANEL-IMAGE",
@@ -5664,7 +5664,7 @@
    "level": "JOB",
    "group": "review",
    "definition": "Leads review the whole session, not only output.",
-   "source": "Hadi \"review the full session\u2026 where it's hiccuping\" 23:00",
+   "source": "Hadi \"review the full session… where it's hiccuping\" 23:00",
    "where": "sprint cron + ops_checks",
    "status": "PARTIAL",
    "evidence": "rechecked 2026-12-19 10:36 fresh git 00ae525417 (glossary_link since 14:42Z no failures, PIPELINE.md stale 11:54Z claimable2 noema/0 ravi awaiting3 stars58/505, no new Hadi msg HADI_SHARED last 22:41, C208 anchor hole noted n-3155), status holds; rechecked 2026-12-19 11:36 fresh git ba506564f6 (glossary_link since 15:36Z no failures, PIPELINE.md stale 11:54Z claimable2 noema/0 ravi awaiting3 stars58/505, no new Hadi message in HADI_SHARED), status holds; rechecked 2026-12-19 16:36 fresh git 4925b26897d (glossary_link since 20:36Z no failures, demand ready 0+0 running 0/0 waiting-review 4+4 stars 58, census 16:33 Ravi 16 whole-video 27.2%), status holds; rechecked 2026-12-19 23:40 fresh git jobs 5efbc18dc30 next c5ce4870dde polish ab13d56cd9a dash 3835dd92dba, glossary_link no failures since 03:36Z, stays PARTIAL",
@@ -5702,7 +5702,7 @@
    "level": "JOB",
    "group": "testing",
    "definition": "Judgment types get context-based skills defining good.",
-   "source": "Hadi \"jobs that need skills\u2026 based on context\" 12:53",
+   "source": "Hadi \"jobs that need skills… based on context\" 12:53",
    "where": "_skills for judges",
    "status": "IMPLEMENTED",
    "evidence": "rechecked 2026-12-19 10:36 fresh git 00ae525417 (glossary_link since 14:42Z no failures, PIPELINE.md stale 11:54Z claimable2 noema/0 ravi awaiting3 stars58/505, no new Hadi msg HADI_SHARED last 22:41, C208 anchor hole noted n-3155), status holds; rechecked 2026-12-19 11:36 fresh git ba506564f6 (glossary_link since 15:36Z no failures, PIPELINE.md stale 11:54Z claimable2 noema/0 ravi awaiting3 stars58/505, no new Hadi message in HADI_SHARED), status holds; rechecked 2026-12-19 16:36 fresh git 4925b26897d (glossary_link since 20:36Z no failures, demand ready 0+0 running 0/0 waiting-review 4+4 stars 58, census 16:33 Ravi 16 whole-video 27.2%), status holds; rechecked 2026-12-19 23:40 fresh git jobs 5efbc18dc30 next c5ce4870dde polish ab13d56cd9a dash 3835dd92dba, glossary_link no failures since 03:36Z, stays IMPLEMENTED",
@@ -5782,7 +5782,7 @@
    "level": "FILM DATA",
    "group": "pdf",
    "definition": "Each PDF panel art is one generated image, aesthetically clean and stable, with text/notes/labels overlaid in the approved composition style; no collage or video-screenshot panel art. Asset layer flags remaining inconsistency and creates independent assets. Approved U1-U5 art may be re-made as single images at ~80 for re-stamp, pilot first.",
-   "source": "Hadi 2026-12-16 16:24 \"the whole image should be a generated image so that it is aesthetically clean\u2026 text can be overlaid\" (D40, r-1193)",
+   "source": "Hadi 2026-12-16 16:24 \"the whole image should be a generated image so that it is aesthetically clean… text can be overlaid\" (D40, r-1193)",
    "where": "PDF-PANEL-IMAGE v-next + ASSET-PLAN flag rows + approved-remake pilot",
    "status": "IMPLEMENTED",
    "evidence": "rechecked 2026-12-19 10:36 fresh git 00ae525417 (glossary_link since 14:42Z no failures, PIPELINE.md stale 11:54Z claimable2 noema/0 ravi awaiting3 stars58/505, no new Hadi msg HADI_SHARED last 22:41, C208 anchor hole noted n-3155), status holds; rechecked 2026-12-19 11:36 fresh git ba506564f6 (glossary_link since 15:36Z no failures, PIPELINE.md stale 11:54Z claimable2 noema/0 ravi awaiting3 stars58/505, no new Hadi message in HADI_SHARED), status holds; rechecked 2026-12-19 16:36 fresh git 4925b26897d (glossary_link since 20:36Z no failures, demand ready 0+0 running 0/0 waiting-review 4+4 stars 58, census 16:33 Ravi 16 whole-video 27.2%), status holds; rechecked 2026-12-19 23:40 fresh git jobs 5efbc18dc30 next c5ce4870dde polish ab13d56cd9a dash 3835dd92dba, glossary_link no failures since 03:36Z, stays IMPLEMENTED",
@@ -5802,7 +5802,7 @@
    "level": "REPORTING",
    "group": "supervision",
    "definition": "Production jobs/hour, graduation/star-attempt jobs/hour and gap-filling side-quest workers/hour measured per side from git stamps, with how many run in parallel across side chats, own workers and core responsibilities; supervising effectiveness measurably improves between Hadi's asks, in every angle.",
-   "source": "Hadi 2026-12-16 17:34 \"How many production jobs are being run every hour how many graduation attempt jobs are being run every hour? \u2026 How many of these in parallel are you pushing and orchestrating\" (r-1236)",
+   "source": "Hadi 2026-12-16 17:34 \"How many production jobs are being run every hour how many graduation attempt jobs are being run every hour? … How many of these in parallel are you pushing and orchestrating\" (r-1236)",
    "where": "sprint/dashboard hourly rate table (3 buckets x 2 sides) + side-quest worker ledger; core/jobs/lane_speed.py partial input",
    "status": "IMPLEMENTED",
    "evidence": "rechecked 2026-12-19 10:36 fresh git 00ae525417 (glossary_link since 14:42Z no failures, PIPELINE.md stale 11:54Z claimable2 noema/0 ravi awaiting3 stars58/505, no new Hadi msg HADI_SHARED last 22:41, C208 anchor hole noted n-3155), status holds; rechecked 2026-12-19 11:36 fresh git ba506564f6 (glossary_link since 15:36Z no failures, PIPELINE.md stale 11:54Z claimable2 noema/0 ravi awaiting3 stars58/505, no new Hadi message in HADI_SHARED), status holds; rechecked 2026-12-19 16:36 fresh git 4925b26897d (glossary_link since 20:36Z no failures, demand ready 0+0 running 0/0 waiting-review 4+4 stars 58, census 16:33 Ravi 16 whole-video 27.2%), status holds; rechecked 2026-12-19 23:40 fresh git jobs 5efbc18dc30 next c5ce4870dde polish ab13d56cd9a dash 3835dd92dba, glossary_link no failures since 03:36Z, stays IMPLEMENTED",
@@ -5948,7 +5948,7 @@
    "group": "supervision",
    "definition": "Scheduled/lane jobs that wake a role to act are wakeup jobs (one word WAKEUP); TLDR retired except history and dual-accept checks during staged cutover, both sides.",
    "source": "Hadi 2026-12-16 22:19 (r-1374), 22:21 \"WAKEUP jobs\" (r-1377), 22:22 soul/identity (r-1379)",
-   "where": "[WAKEUP \u00b7 X \u00b7 TIER] prefix; OPS-LANE-WAKEUP; hq/lane_wakeup/; sz-wakeup-* crons; SOUL/IDENTITY",
+   "where": "[WAKEUP · X · TIER] prefix; OPS-LANE-WAKEUP; hq/lane_wakeup/; sz-wakeup-* crons; SOUL/IDENTITY",
    "status": "PARTIAL",
    "evidence": "2026-12-19 15:36 fresh git 6bbe5e821c7: 1019 TLDR paths + 7000 lane_tldr paths in fresh tree vs 10335 lane_wakeup; WAKEUP cutover incomplete; stays PARTIAL; rechecked 2026-12-19 16:36 fresh git 4925b26897d (glossary_link since 20:36Z no failures, demand ready 0+0 running 0/0 waiting-review 4+4 stars 58, census 16:33 Ravi 16 whole-video 27.2%), status holds; rechecked 2026-12-19 23:40 fresh git jobs 5efbc18dc30 next c5ce4870dde polish ab13d56cd9a dash 3835dd92dba, glossary_link no failures since 03:36Z, stays PARTIAL",
    "aliases": "TLDR jobs (retired)",
@@ -6773,13 +6773,13 @@
    "source": "Hadi 2026-12-19 16:18 (r-2547/r-2548): finish unit one so I can approve and lock it; 100% at all levels PDFs, JSON, asset, when all 100% complete we lock them; Hadi 2026-12-19 21:11 EST: U1/U2 scoring 95, not locked, A/B testing era (verbatim _hadi_feedback/HADI-U1U2-95-ABTEST-20261219-2111.md)",
    "where": "plans/context/locks/unit-NN.LOCK.json; video_build/assets STATUS; Hadi lock stamp",
    "status": "PARTIAL",
-   "evidence": "it-02.LOCK.json landed (asset shas pinned) but no unit-01 LOCK, census 16:33 U1 33% U2 33% 0/14 done, no lock gate/A-B-only enforcement sampled; PARTIAL; rechecked 2026-12-19 16:36 fresh git 4925b26897d (glossary_link since 20:36Z no failures, demand ready 0+0 running 0/0 waiting-review 4+4 stars 58, census 16:33 Ravi 16 whole-video 27.2%), status holds; CORRECTION 2026-12-19 21:11 EST: Hadi scored U1/U2 95 on live (commit 2f1a2d6d5ae), explicitly NOT locked, both entered the A/B era; lock drafts (34f957218e, LOCK-U1/U2-DRAFT) stay drafts and no U1 lock is awaiting Hadi \u2014 deviation round 39 line corrected 21:14 EST so it is not re-listed as a Hadi gate; status stays PARTIAL (no unit locked, A/B-era enforcement is the live form); rechecked 2026-12-19 23:40 fresh git jobs 5efbc18dc30 next c5ce4870dde polish ab13d56cd9a dash 3835dd92dba, glossary_link no failures since 03:36Z, stays PARTIAL",
+   "evidence": "2026-12-20 01:01 origin/muse/sz-jobs d0cd0381ae4: core/jobs/unit_lock_gate.py batch_gate rule46 + jobcommit wiring, selftest 14/14, A-1480 closed; U1 100%x3 awaiting Hadi stamp (95 A/B era), no real lock event yet, staging check-edit unbound",
    "aliases": "",
    "id": "C475",
    "spec_rules": [
     "R-139"
    ],
-   "last_checked": "2026-12-19T23:44"
+   "last_checked": "2026-12-20T01:02"
   },
   {
    "term": "Noema stopped; Ravi runs everything incl. reviews",
@@ -6789,16 +6789,16 @@
    "source": "Hadi 2026-12-19 16:42: only on you running everything, including the reviews, with your side chats or workers (handover r-2551)",
    "where": "all review lines; seals/verdicts; lock records",
    "status": "PARTIAL",
-   "evidence": "2026-12-19 16:44: AGENTS.md rule landed local, U8 v29 blind moved to Ravi worker, but census 16:33 still counts Noema pending 1 and review queues/asks still name Noema-owned items; no gate proving no-wait-on-Noema sampled; PARTIAL; rechecked 2026-12-19 23:40 fresh git jobs 5efbc18dc30 next c5ce4870dde polish ab13d56cd9a dash 3835dd92dba, glossary_link no failures since 03:36Z, stays PARTIAL",
+   "evidence": "2026-12-20 01:01 origin/muse/sz-jobs d0cd0381ae4: noema_route_check wired supervision_check, asks.py refuses NOEMA kind, census stopped, A-1481 closed 4b06446a2e7; IMPLEMENTED promotion refused by glossary gate pending r-note evidence",
    "aliases": "",
    "id": "C476",
    "spec_rules": [
     "R-140"
    ],
-   "last_checked": "2026-12-19T23:44"
+   "last_checked": "2026-12-20T01:02"
   },
   {
-   "term": "Build beat \u2192 scene \u2192 unit with shared assets; checkpoints; early-watch notice",
+   "term": "Build beat → scene → unit with shared assets; checkpoints; early-watch notice",
    "level": "system",
    "group": "video build",
    "definition": "Each unit built one beat at a time in JSON, beats grouped into scenes, scenes into units; dedicated assets have one id and path+sha pin, reused across scenes/units never duplicated; camera fixed in Blender build; checkpoints asset sheet/first beat/first scene/unit; tell Hadi when early video playable.",
@@ -6819,7 +6819,7 @@
    "group": "video build",
    "definition": "Reviewed checker-clean builds publish from staging to the existing live page as they pass; live always playable, verified by capture from live URL; no separate review link.",
    "source": "Hadi 2026-12-19 17:29 'We already have a live page' / 'Build into it'",
-   "where": "sz-next \u2192 muse/section-zero-polish publish; live URL capture",
+   "where": "sz-next → muse/section-zero-polish publish; live URL capture",
    "status": "IMPLEMENTED",
    "evidence": "2026-12-19 21:36 fresh git polish 2f1a2d6d5ae: U1+U2 reviewed build published to live film/index.html+film/video.json, playUntil verified prefix section-zero/muse-polish/system/compiler/v2/live.js:272, pixel-checked, Hadi scored U1/U2 95 on live 21:11; A/B era C483; rechecked 2026-12-19 23:40 fresh git jobs 5efbc18dc30 next c5ce4870dde polish ab13d56cd9a dash 3835dd92dba, glossary_link no failures since 03:36Z, stays IMPLEMENTED",
    "aliases": [],
@@ -6902,7 +6902,7 @@
    "last_checked_by": "ravi r-2557"
   },
   {
-   "term": "Hadi 95 \u2192 A/B era, not lock",
+   "term": "Hadi 95 → A/B era, not lock",
    "level": "system",
    "group": "video build",
    "definition": "A unit Hadi scores 95 enters the A/B era, not lock: one A/B worker per unit, one A/B at a time to completion; workers only propose problems, never change main; objectively correct problems are fixed, taste questions become A/B variants shown with/without for Hadi; a variant is equal or better in every aspect, never worse; rejection starts another. U1/U2 entered 2026-12-19 21:11.",
@@ -6988,12 +6988,12 @@
     {
      "step": "Unit PDFs",
      "status": "PARTIAL",
-     "evidence": "U1\u2013U5 approved; U6\u2013U14 pipeline output wrong kind (~30/100)"
+     "evidence": "U1–U5 approved; U6–U14 pipeline output wrong kind (~30/100)"
     },
     {
      "step": "JSON compartments",
      "status": "PARTIAL",
-     "evidence": "13/14 unit files, no video.json; PDF\u2192JSON jobs never run"
+     "evidence": "13/14 unit files, no video.json; PDF→JSON jobs never run"
     },
     {
      "step": "Assets",
@@ -7008,7 +7008,7 @@
     {
      "step": "Live film",
      "status": "IMPLEMENTED",
-     "evidence": "audio base + B001\u2013B035 visuals live"
+     "evidence": "audio base + B001–B035 visuals live"
     }
    ]
   },
@@ -7086,7 +7086,7 @@
      "evidence": "live 13:10; no cross-side claim yet"
     },
     {
-     "step": "Lessons \u2192 skills",
+     "step": "Lessons → skills",
      "status": "PARTIAL",
      "evidence": "collector counts; writing step new"
     },
@@ -7106,19 +7106,19 @@
    "name": "Team flow",
    "steps": [
     {
-     "step": "Hadi message \u2192 Noema same turn",
+     "step": "Hadi message → Noema same turn",
      "status": "IMPLEMENTED",
      "evidence": "share_hadi.py"
     },
     {
-     "step": "Ruling \u2192 DESIGN_LOG row",
+     "step": "Ruling → DESIGN_LOG row",
      "status": "PARTIAL",
      "evidence": "rows duplicated; several open"
     },
     {
-     "step": "Noema view \u2192 settled",
+     "step": "Noema view → settled",
      "status": "PARTIAL",
-     "evidence": "D9,D14,D22,D28\u2013D32 open"
+     "evidence": "D9,D14,D22,D28–D32 open"
     },
     {
      "step": "Peer audit both ways",
@@ -7126,7 +7126,7 @@
      "evidence": "Noema flags unverified"
     },
     {
-     "step": "Lessons \u2192 all lanes",
+     "step": "Lessons → all lanes",
      "status": "IMPLEMENTED",
      "evidence": "hq/LESSONS.md"
     }
@@ -7136,7 +7136,7 @@
    "name": "Reporting flow",
    "steps": [
     {
-     "step": "Run \u2192 report every time",
+     "step": "Run → report every time",
      "status": "IMPLEMENTED",
      "evidence": "crons"
     },
@@ -7151,7 +7151,7 @@
      "evidence": "voice_once.py"
     },
     {
-     "step": "Spec gap audit \u2192 discuss",
+     "step": "Spec gap audit → discuss",
      "status": "PARTIAL",
      "evidence": "cron created; spec pending"
     },

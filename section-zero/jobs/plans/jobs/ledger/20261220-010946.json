@@ -1,0 +1,74 @@
+[
+ {
+  "job_id": "TLDR-P0056",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261220-0056.md",
+   "hq/lane_wakeup/Production/20261220-0056.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wake 0056 picked none, production caught up, test REG14 refused",
+  "enqueued_at": 1797746460.942519
+ },
+ {
+  "job_id": "SPEC-0101a",
+  "author": "ravi",
+  "files": [
+   "plan/GLOSSARY.md",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 71,
+  "lines_removed": 71,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "glossary: C476 IMPLEMENTED, C475 lock gate landed",
+  "enqueued_at": 1797746537.4170473
+ },
+ {
+  "job_id": "SPEC-0102a",
+  "author": "ravi",
+  "files": [
+   "plan/GLOSSARY.md",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "glossary: C476 evidence update",
+  "enqueued_at": 1797746558.9375744
+ },
+ {
+  "job_id": "SWEEP-0109",
+  "author": "ravi",
+  "files": [
+   "hq/TIME_LEDGER.md",
+   "hq/lane_wakeup/Production/20261220-0056-resp.md",
+   "hq/lane_wakeup/Production/20261220-0102-resp.md",
+   "hq/team_ravi/production-20261220-0101__production__0101.md",
+   "hq/team_ravi/production-20261220-0105__production__0105.md",
+   "plan/GRADUATED_COVERAGE.md",
+   "plan/coverage.json"
+  ],
+  "deletes": [],
+  "lines_added": 98,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 7 drifted text files"
+ }
+]
