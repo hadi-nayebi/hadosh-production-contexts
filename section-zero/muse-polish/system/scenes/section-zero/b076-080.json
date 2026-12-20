@@ -1408,7 +1408,7 @@
       ],
       "time": [
        0,
-       4.8922
+       7.3922
       ],
       "why": "panel void RGB(12,15,18) under the keyframe stills (U7 v17 background), so no older layer shows at a dissolve",
       "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf (panel background colour)"
@@ -1564,7 +1564,7 @@
       ],
       "time": [
        3.05,
-       4.45
+       4.7
       ],
       "tracks": {
        "opacity": [
@@ -1605,6 +1605,54 @@
       }
      },
      {
+      "id": "b079-k106-0",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "time": [
+       4.35,
+       5.5
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         4.35,
+         0
+        ],
+        [
+         4.7,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "orbit strip after the line: P106 frame 1 restored; the finished concept space begins turning at PDF pace",
+      "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf#P106 frame 1 (page 17)",
+      "children": [
+       {
+        "id": "b079-k106-0-plate",
+        "type": "image",
+        "asset": "u07-p106-f0-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P106 frame 1 (page 17) | asset line u07-p106-f0-plate (assets_line registry, review-pass)",
+        "why": "plate layer of u07-p106-f0 (asset line, review-pass)"
+       }
+      ]
+     },
+     {
       "id": "b079-k106-1",
       "type": "group",
       "box": [
@@ -1618,23 +1666,23 @@
        0.5
       ],
       "time": [
-       4.2,
-       4.65
+       5.15,
+       6.3
       ],
       "tracks": {
        "opacity": [
         [
-         4.2,
+         5.15,
          0
         ],
         [
-         4.45,
+         5.5,
          1,
          "smooth"
         ]
        ]
       },
-      "why": "orbit strip after the line: the orbit continues (compressed: the beat leaves 0.55 s after the line)",
+      "why": "orbit strip after the line: the orbit continues at PDF pace",
       "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf#P106 frame 2 (page 17)",
       "children": [
        {
@@ -1673,17 +1721,17 @@
        0.5
       ],
       "time": [
-       4.45,
-       4.82
+       5.95,
+       6.9
       ],
       "tracks": {
        "opacity": [
         [
-         4.45,
+         5.95,
          0
         ],
         [
-         4.65,
+         6.3,
          1,
          "smooth"
         ]
@@ -1729,17 +1777,17 @@
        0.5
       ],
       "time": [
-       4.62,
-       4.8922
+       6.6,
+       7.3922
       ],
       "tracks": {
        "opacity": [
         [
-         4.62,
+         6.6,
          0
         ],
         [
-         4.82,
+         6.9,
          1,
          "smooth"
         ]
@@ -1782,7 +1830,7 @@
      574.462648,
      579.004815
     ],
-    "pause_after_s": 0.35
+    "pause_after_s": 2.85
    },
    "src": "plans/context/units/unit-06/TRANSCRIPT_LOCKED.md#B079"
   },
@@ -8872,6 +8920,11 @@
    "src": "assets/unit-07/lib/u07-p106-f2-plate.png",
    "sha256": "0984f74ba304b2b95cbf9cdb0b923bfe78b1ca63747bb3696ed4c4dd66b4337d",
    "note": "asset line u07-p106-f2-plate (REUSED, builder AB4+AF1+AF2, review-pass by AR6): U7 v17 P106 frame 3 (page 17, strip cell 590x332); pinned render /home/hatch/workspace/scratch/u07/rv13/k108.png copied unchanged; 1920x1080 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u07-p106-f0-plate": {
+   "src": "assets/unit-07/lib/u07-p106-f0-plate.png",
+   "sha256": "ce95c3e9bb629e5e1d9c294fe1ae5857333dec4152d1825a62e41650da47fdd8",
+   "note": "asset line u07-p106-f0-plate (REUSED, builder AB4, review-pass by AR2): U7 v17 P106 frame 1 (page 17, strip cell 590x332); pinned render /home/hatch/workspace/scratch/u07/rv13/k106_0.png copied unchanged; 1920x1080 shown in the same 1280x720 stage box as sibling orbit frames (FIX-B079-ORBIT restores dropped frame 1)"
   }
  },
  "audio_runs": {

@@ -3939,7 +3939,8 @@
       ]
      },
      "src": "plans/context/audio/onsets/B079.json + assets/audio/voice/placeholder-ravi/B079_ravi.wav",
-     "gain": 1.058
+     "gain": 1.058,
+     "pause_after_s": 2.85
     },
     "visual": {
      "src": "plans/context/units/unit-07/CHOREOGRAPHY_INTENT.md + VISUAL_NARRATION_v4.md B079; live unit-07 audio layer (no picture layers yet)",
