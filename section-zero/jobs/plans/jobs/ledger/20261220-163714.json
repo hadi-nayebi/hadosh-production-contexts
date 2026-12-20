@@ -1,0 +1,18 @@
+[
+ {
+  "job_id": "SWEEP-1637",
+  "author": "ravi",
+  "files": [
+   "context/video_build/tools/canonical/validate_baseline_a4cdc6b.txt",
+   "context/video_build/tools/canonical/vb_validate.py"
+  ],
+  "deletes": [],
+  "lines_added": 393,
+  "lines_removed": 591,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
