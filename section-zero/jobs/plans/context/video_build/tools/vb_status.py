@@ -34,7 +34,7 @@ TREE = os.environ.get('VB_TREE', os.path.expanduser(
 
 
 def _when(s):
-    m = re.search(r'(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2})', s or '')
+    m = re.search(r'(\d{4}-\d{2}-\d{2})[ T]~?(\d{2}:\d{2})', s or '')
     return f"{m.group(1)} {m.group(2)}" if m else ''
 
 
@@ -45,8 +45,11 @@ def _when(s):
 # verdict: its time is its reviewed_at line (else the date in its heading) and
 # its frames are the full-sha citations inside that section only. Before this,
 # only the first heading and first reviewed_at were read, so an appended
-# re-review never superseded the sha-stale original.
-SECTION_RE = re.compile(r'^#{1,2} Verdict (\S+) \u2014 (PASS|FAIL)\b(.*)$', re.M)
+# re-review never superseded the sha-stale original. Appended rounds also
+# arrive as "## Re-review round N … — PASS|FAIL (date)" (U8-B079.6/B082.4,
+# 2026-12-20) — same section rule.
+SECTION_RE = re.compile(
+    r'^#{1,2} (?:Verdict \S+|Re-review\b.*?) \u2014 (?P<verdict>PASS|FAIL)\b(?P<rest>.*)$', re.M)
 
 
 def verdict_sections(t, evidence_root):
@@ -54,13 +57,13 @@ def verdict_sections(t, evidence_root):
     out = []
     for i, h in enumerate(heads):
         body = t[h.start():heads[i + 1].start() if i + 1 < len(heads) else len(t)]
-        at = _when((re.search(r'reviewed_at: (.+)', body) or [None, ''])[1]) or _when(h.group(3))
+        at = _when((re.search(r'reviewed_at: (.+)', body) or [None, ''])[1]) or _when(h.group('rest'))
         frames = re.findall(r'`(evidence/[^`]+\.png)`[^`\n]{0,40}?`([0-9a-f]{64})`', body)
         ok = bool(frames) and all(
             os.path.exists(evidence_root + fp)
             and hashlib.sha256(open(evidence_root + fp, 'rb').read()).hexdigest() == sh
             for fp, sh in frames)
-        out.append((at, h.group(2), ok))
+        out.append((at, h.group('verdict'), ok))
     return out
 
 
