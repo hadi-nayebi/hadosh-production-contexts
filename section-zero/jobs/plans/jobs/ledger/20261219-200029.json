@@ -1,0 +1,72 @@
+[
+ {
+  "job_id": "TLDR-B1954",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261219-1954.md",
+   "hq/lane_wakeup/TestB/20261219-1954.session.log",
+   "job_instances/ASSET-ADOPT-U10T-ravi-R15.md"
+  ],
+  "deletes": [],
+  "lines_added": 38,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1954 critique pass3 ASSET-ADOPT-U10T-ravi-R15 flagged",
+  "enqueued_at": 1797728260.382124
+ },
+ {
+  "job_id": "ENG-critique-19581302",
+  "author": "noema",
+  "files": [
+   "job_instances/ASSET-ADOPT-U10T-noema-R15.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: ASSET-ADOPT-U10T-noema-R15",
+  "enqueued_at": 1797728299.640078
+ },
+ {
+  "job_id": "TLDR-1955",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-1954-resp.md",
+   "hq/lane_wakeup/TestB/20261219-1954-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1954 blocked",
+  "enqueued_at": 1797728310.06788
+ },
+ {
+  "job_id": "SWEEP-2000",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261219-1950-resp.md",
+   "hq/lane_wakeup/Context/20261219-1950.md",
+   "hq/lane_wakeup/TestB/20261219-1949-resp.md",
+   "hq/team_ravi/context-20261219-1955__context__1955.md"
+  ],
+  "deletes": [],
+  "lines_added": 104,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

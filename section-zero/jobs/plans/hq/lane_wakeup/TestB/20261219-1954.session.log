@@ -1,0 +1,13 @@
+session_id: sz-testb-20261219-1954-worker
+19:55:13 step 1 RUN git fetch muse/sz-jobs + asks seen/open/lens
+19:55:25 step 1 EXIT 0 fetch/asks done (see TLDR)
+19:55:41 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1954 --side ravi --claim
+19:56:28 step 3 RUN mint_critique audit ASSET-ADOPT-U10T-ravi-R15 + read instance
+19:56:58 step 4 RUN mint_critique record pass3 flagged fallback + lifecycle counts
+19:55:00 step 1 EXIT 0 fetch exit0, asks seen/open exit0 (41 open, oldest A-51), lens growth
+19:56:00 step 2 EXIT 5 lane_wake CRITIQUE pass3 ASSET-ADOPT-U10T-ravi-R15 preempts build R57, resp-debt 12, blocked own R56
+19:56:30 step 3 EXIT 0 audit C74 objective V2 vs plan_row V1; instance HELD PDF-focus, pass2 flagged
+19:56:59 step 4 EXIT 0 critique pass3 flagged recorded by TestB side ravi fallback; lifecycles IN_REVIEW 1 (R57), CLAIMABLE 0, SUBMITTED 0
+19:57:13 DECIDE flagged not clean: objective/plan_row mismatch is mint flaw, repeat A-1532 class; no new ask, cite existing
+19:57:34 step 5 RUN jobcommit TLDR-B1954
+19:57:50 step 5 EXIT 0 QUEUED TLDR-B1954 depth 1

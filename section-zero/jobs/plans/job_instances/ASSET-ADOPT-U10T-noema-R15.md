@@ -172,6 +172,12 @@ critique:
   verdict: flagged
   note: 'pass3 checked twice: (1) audit C66 objective diverges, objective ADOPT-U10-STORYBOARD-V2-PDF vs plan_row/deliverable ADOPT-U10-STORYBOARD-V1-PDF, role storyboard-pdf C49 routing overwrite, C3 per-side registry pins differ by design unexempted; (2) 4/4 source pins match git hash-object both copies, pdf sha256 05cecd5f and evidence 0c9fa100 match fills, no duplicate plan_row/asset_path entry in either registry, HELD PDF-focus exact, priority3. Flagged: fix objective V2/V1, role, audit exemption before release; repeat A-1499/A-1516 class.'
   side: ravi
+- pass: 4
+  by: Context
+  at: '2026-12-20T00:58:13+00:00'
+  verdict: flagged
+  note: 'Context 1955 pass4: audit p3 C74 objective ADOPT-U10-STORYBOARD-V2-PDF vs plan_row ADOPT-U10-STORYBOARD-V1-PDF both copies; HELD PDF-focus asset-layer; census DONE897 HELD48 CLAIMABLE0; remint/fix objective identity before release'
+  side: ravi
 minted_by: noema
 held_count: 1
 history:

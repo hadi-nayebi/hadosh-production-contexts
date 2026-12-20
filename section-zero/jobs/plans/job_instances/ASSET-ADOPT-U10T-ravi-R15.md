@@ -93,7 +93,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: ASSET-ADOPT-U10T-ravi-R15
 type_version: 7
-lifecycle: HELD
+lifecycle: INVALIDATED
 held_on: 'MINTCRIT pass1 (Hadi 01:30 create-criticize-update): PDF focus Hadi 2026-12-16 23:28 - asset-layer test rounds wait; release when focus lifts'
 objective: 'ASSET-ADOPT v7 test round R15 (ravi): adopt unit-10 storyboard PDF plans/context/units/unit-10/unit-10-storyboard-v1.pdf into per-side test registry plans/context/assets/registry-test-ravi.json
   as ADOPT-U10-STORYBOARD-V2-PDF; evidence plans/context/reports/UPDF-MATCH-U10V1.md; star-earning pair (ASSET-ADOPT 3/5, closest ungraduated), same input/version both copies, Ravi-only lanes Context=A
@@ -159,18 +159,31 @@ critique:
   by: ravi-mintmix
   at: '2026-12-20T00:16:15+00:00'
   verdict: clean
-  note: 'pass1 checked twice by ravi-mintmix: (1) source inputs exist, pins match git hash-object, scope {''video'': ''section-zero'', ''unit'': ''unit-10'', ''segment'': '''', ''scene'': '''', ''beat'': ''''} matches objective unit/round, priority 3, held_on exact: MINTCRIT pass1 (Hadi 01:30 create-criticize-update): PDF focus Hadi 2026-12-16 23:28 - asset-layer test rounds wait; rel; paired copy minted same round/input; (2) objective aspect matches type ASSET-ADOPT v7 and pinned input, no stale unit/round residue in fills. Clean; HELD until named inputs/focus release, not CLAIMABLE.'
+  note: 'pass1 checked twice by ravi-mintmix: (1) source inputs exist, pins match git hash-object, scope {''video'': ''section-zero'', ''unit'': ''unit-10'', ''segment'': '''', ''scene'': '''', ''beat'':
+    ''''} matches objective unit/round, priority 3, held_on exact: MINTCRIT pass1 (Hadi 01:30 create-criticize-update): PDF focus Hadi 2026-12-16 23:28 - asset-layer test rounds wait; rel; paired copy minted
+    same round/input; (2) objective aspect matches type ASSET-ADOPT v7 and pinned input, no stale unit/round residue in fills. Clean; HELD until named inputs/focus release, not CLAIMABLE.'
 - pass: 2
   by: Production
   at: '2026-12-20T00:18:24+00:00'
   verdict: flagged
-  note: 'pass2 fallback: audit p1 C3 paired pins differ (per-side registry), C49 role storyboard-pdf overwrites routing role, C66 objective diverges; objective says ADOPT-U10-STORYBOARD-V2-PDF but plan_row/check ADOPT-U10-STORYBOARD-V1-PDF; 4/4 source pins match hash-object, evidence/pdf sha256 match check, HELD PDF-focus; fix pair same-input/role/objective before release (A-1515/A-1525 class)'
+  note: 'pass2 fallback: audit p1 C3 paired pins differ (per-side registry), C49 role storyboard-pdf overwrites routing role, C66 objective diverges; objective says ADOPT-U10-STORYBOARD-V2-PDF but plan_row/check
+    ADOPT-U10-STORYBOARD-V1-PDF; 4/4 source pins match hash-object, evidence/pdf sha256 match check, HELD PDF-focus; fix pair same-input/role/objective before release (A-1515/A-1525 class)'
+  side: ravi
+  pass2_by_fallback: true
+- pass: 3
+  by: TestB
+  at: '2026-12-20T00:56:59+00:00'
+  verdict: flagged
+  note: 'pass3 fallback: audit C74 objective does not carry plan_row ADOPT-U10-STORYBOARD-V1-PDF verbatim (objective says V2, plan_row/check V1); role storyboard-pdf overwrites routing role (C49 class),
+    per-side registry C3/C66 unexempted per pass2; HELD PDF-focus exact; fix objective/role/audit-exemption before release, repeat A-1532/A-1499/A-1516 class, do not release unchanged'
   side: ravi
   pass2_by_fallback: true
 minted_by: ravi
 held_count: 1
 history:
 - 2026-12-19T23:59:51+00:00 PLANNED->HELD minted
+- '2026-12-20T01:00:30+00:00 HELD->INVALIDATED batch flaw (Hadi 2026-12-17 14:52 delete+remint, never repair): objective ADOPT-U10-STORYBOARD-V2-PDF vs plan_row/check ADOPT-U10-STORYBOARD-V1-PDF; reminted
+  corrected as R16 pair (A-1525/A-1532); C3/C49/C66 were audit false positives fixed in mint_critique'
 ---
 
 # ASSET-ADOPT — Adopt a pre-existing live asset into the registry
