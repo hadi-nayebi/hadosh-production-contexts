@@ -1,0 +1,34 @@
+[
+ {
+  "job_id": "ESC-ALARM-CTX-20261219-2110-RESP",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/77307.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-20 02:15 EST (62028)",
+  "enqueued_at": 1797749213.726512
+ },
+ {
+  "job_id": "ESC-ALARM-CONTEXT-LANE-20261219-2250",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/77354.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-20 02:15 EST (62028)",
+  "enqueued_at": 1797749232.593621
+ }
+]
