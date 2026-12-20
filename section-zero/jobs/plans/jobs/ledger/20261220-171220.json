@@ -1,0 +1,93 @@
+[
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261220-170918.json"
+  ],
+  "deletes": [],
+  "lines_added": 68,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch b13e6bd ledger (1 jobs)",
+  "enqueued_at": 1797804558.6105776
+ },
+ {
+  "job_id": "SWEEP-1712",
+  "author": "ravi",
+  "files": [
+   "context/video_build/verdicts/U3-B026-R17.md",
+   "context/video_build/verdicts/U3-B027-R16.md",
+   "context/video_build/verdicts/U3-B028-R15.md",
+   "context/video_build/verdicts/U3-B029-R16.md",
+   "context/video_build/verdicts/U3-B030-R16.md",
+   "context/video_build/verdicts/U3-B031-R12.md",
+   "context/video_build/verdicts/U3-B032-R14.md",
+   "context/video_build/verdicts/U3-B033-R17.md",
+   "context/video_build/verdicts/U3-B034-R16.md",
+   "context/video_build/verdicts/U3-B035-R12.md",
+   "context/video_build/verdicts/U3-B035.1-R10.md",
+   "context/video_build/verdicts/U3-UNIT-R17.md"
+  ],
+  "deletes": [],
+  "lines_added": 544,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "U3-B026-R17.md": [
+    0,
+    4732
+   ],
+   "U3-B027-R16.md": [
+    0,
+    4704
+   ],
+   "U3-B028-R15.md": [
+    0,
+    4717
+   ],
+   "U3-B029-R16.md": [
+    0,
+    4745
+   ],
+   "U3-B030-R16.md": [
+    0,
+    4731
+   ],
+   "U3-B031-R12.md": [
+    0,
+    4724
+   ],
+   "U3-B032-R14.md": [
+    0,
+    4707
+   ],
+   "U3-B033-R17.md": [
+    0,
+    4707
+   ],
+   "U3-B034-R16.md": [
+    0,
+    4710
+   ],
+   "U3-B035-R12.md": [
+    0,
+    4745
+   ],
+   "U3-B035.1-R10.md": [
+    0,
+    4754
+   ],
+   "U3-UNIT-R17.md": [
+    0,
+    5370
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 12 drifted text files"
+ }
+]
