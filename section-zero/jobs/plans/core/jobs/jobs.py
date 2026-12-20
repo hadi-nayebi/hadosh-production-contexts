@@ -2423,7 +2423,7 @@ def mint_files(iid, fill_path=None):
     try:
         for _old in read(inst_path(iid))[0].get("superseded_invalidated") or []:
             if os.path.exists(inst_path(_old)): files.append(inst_path(_old))
-    except Exception:
+    except (Exception, SystemExit):  # read() raises SystemExit on bad front matter
         pass
     sd = os.path.join(INST, f"{iid}.files")
     if os.path.isdir(sd):
@@ -4076,8 +4076,9 @@ def selftest():
     # 1+2 by two distinct critics in record()'s entry shape, judged by the
     # real critique_ok/right_first_time path -- so the
     # dependency/lifecycle plants test what they name. The gate is
-    # untouched; CRIT* plants (they test the critique gate itself) and
-    # rounds already carrying passes stay as minted.
+    # untouched; CRIT*/PAIR* plants (they record their own passes to test
+    # the critique gate / physical-minter rule) and rounds already
+    # carrying passes stay as minted.
     def _fixture_crit(_iid):
         if not isinstance(_iid, str) or not os.path.exists(inst_path(_iid)):
             return
@@ -4085,10 +4086,10 @@ def selftest():
             _fm, _bd = read(inst_path(_iid))
         except Exception:
             return
-        if _iid.startswith("CRIT") or (_fm.get("critique") or []):
-            return
         if not _fm.get("owner"):
             _fm["owner"] = "lane"; write(inst_path(_iid), _fm, _bd)
+        if _iid.startswith(("CRIT", "PAIR")) or (_fm.get("critique") or []):
+            return
         import mint_critique as _mc
         # pass entries in the exact record() shape; pass 1 at the round's
         # own creation for redos (A-987 own_passes) else two minutes ago,
@@ -5476,12 +5477,13 @@ def selftest():
     assert [c[2] for c in next_for("builder", top=9, side="noema") if c[2].startswith("S-")] == ["S-NOEMA"]; ok += 1
     assert "S-NOSIDE" in [c[2] for c in next_for("builder", top=9)]; ok += 1   # no --side: legacy/manual pick unchanged
     # D18: claim pins skill_path/skill_sha; claim without skill clears a stale pin
+    # stale pin in valid sha form (GAPS-1836 write gate refuses non-hex pins)
     write(inst_path("S-SKILL"), {"instance_id": "S-SKILL", "type_id": "T", "lifecycle": "CLAIMABLE",
-          "kill_at_minutes": 20, "skill_path": "old", "skill_sha": "old"}, "# b\n")
-    fm = claim("S-SKILL", "w9", skill=("plans/job_types/_skills/T.skill.md", "abc123"))
-    assert fm["skill_path"].endswith("T.skill.md") and fm["skill_sha"] == "abc123"; ok += 1
+          "kill_at_minutes": 20, "skill_path": "old", "skill_sha": "0" * 64}, "# b\n")
+    fm = claim("S-SKILL", "w9", skill=("plans/job_types/_skills/T.skill.md", "1" * 64))
+    assert fm["skill_path"].endswith("T.skill.md") and fm["skill_sha"] == "1" * 64; ok += 1
     write(inst_path("S-NOSKILL"), {"instance_id": "S-NOSKILL", "type_id": "T", "lifecycle": "CLAIMABLE",
-          "kill_at_minutes": 20, "skill_path": "old", "skill_sha": "old"}, "# b\n")
+          "kill_at_minutes": 20, "skill_path": "old", "skill_sha": "0" * 64}, "# b\n")
     fm = claim("S-NOSKILL", "w9"); assert "skill_sha" not in fm and "skill_path" not in fm; ok += 1
     # TLDR-0335: direct claim (no skill arg) pins the convention skill itself —
     # recovery re-claim after sync overwrite must not clear lane_wake's pin
@@ -5790,7 +5792,8 @@ def selftest():
         assert _rg(_pp, _good, "yes"); ok += 1                              # census vocabulary still seals
     assert _rg(_tr, "noema-xreview-queueR177", "no"); ok += 1               # cross-side FAIL stamp passes
     # GAPS-0536 paired-maker plants (C278/D64): claim-deadline round, maker/paired lanes refused at stamp
-    _os = {"type_id": "T-FIXTURE", "instance_id": "X-noema-R1", "run_kind": "test", "side": "noema", "claimed_by": "Production-0116", "side_review": _sr_yes,
+    _os = {"type_id": "T-FIXTURE", "instance_id": "X-noema-R1", "run_kind": "test", "side": "noema", "claimed_by": "Production-0116",
+           "side_review": dict(_sr_yes, by="TestB-agent"),  # not Context: Context reviewer must test paired_makers, not the side-review-lane bar
            "run_by_other_side": "ravi-Production after 54m claim deadline", "paired_makers": ["Production", "Context"]}
     assert not _rg(_os, "ravi-Production-agent", "yes"); ok += 1            # maker lane cannot close its other-side run
     assert not _rg(_os, "ravi-Context-agent", "yes"); ok += 1               # lane that ran the paired copy cannot either
@@ -5798,7 +5801,7 @@ def selftest():
     assert _rg(_os, "ravi-Reviews-agent", "yes"); ok += 1                   # lane that ran neither copy reviews normally
     assert _rg(dict(_os, paired_makers=[]), "ravi-Context-agent", "yes"); ok += 1  # no paired list: only maker lane barred
     assert not _rg(dict(_os, paired_makers=[]), "ravi-Production-agent", "yes"); ok += 1  # claimed_by lane barred even unlisted
-    assert _rg({k: v for k, v in _os.items() if k != "run_by_other_side"}, "ravi-Production-agent", "yes"); ok += 1  # normal cross-review untouched
+    assert _rg({k: v for k, v in _os.items() if k not in ("run_by_other_side", "paired_makers")}, "ravi-Context-agent", "yes"); ok += 1  # normal cross-review untouched (non-maker lane; maker lane barred always)
     assert paired_maker_refusal(_os, "check-review") is None; ok += 1      # deterministic check identity is not a maker lane
     # MAIN-2022l review-claim plants (C110/C194): live/expired/bad claims
     _t0 = dt.datetime(2026, 12, 16, 20, 0, tzinfo=dt.timezone.utc)

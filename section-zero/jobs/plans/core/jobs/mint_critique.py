@@ -13,9 +13,16 @@ This module is the shared critique layer for TEST rounds:
                           clean or every finding it names was fixed
   * record(id, n, by, note) -> append one pass (front matter `critique:` list)
 
-The gate (jobs.py readiness / lane_wake) calls critique_ok; only run_kind test
-instances are gated (production mints are reviewed by the side chat only,
-Hadi 2026-12-16 20:19).  SINGLE-LEAD pass 2 (Hadi 2026-12-19 16:42: Noema
+The gate (jobs.py readiness / lane_wake) calls critique_ok. Production is
+judged the same as test for critique owed (critique_needed): the 18:10
+right-first-time tightening requires >=2 passes before CLAIMABLE for every
+minted job, so production PENDING/HELD must be offered critique passes or it
+deadlocks (37 HELD on C173, 2026-12-19). critique_ok keeps its production
+exemption only so already-CLAIMABLE production stays claimable
+(grandfathered, Ravi 2026-12-19); the CLAIMABLE flip itself is gated strict
+by right_first_time. Graduated production also keeps its side-chat review
+of the run (Hadi 2026-12-16 20:19) -- that reviews the output, this
+critiques the mint.  SINGLE-LEAD pass 2 (Hadi 2026-12-19 16:42: Noema
 stopped, Ravi runs everything, nothing waits on Noema): the pass-2 critic must
 be a distinct stream from the minter, the pass-1 critic and the input
 producers; the side label alone never refuses, and no approval-deadline wait
@@ -227,7 +234,7 @@ def _latest_at(fm):
 def pass2_fallback_due(fm, now=None):
     """Legacy name (lane_wake): a distinct-stream pass 2+ is due immediately
     once owed -- no 30m approval-deadline wait under single-lead (16:42)."""
-    if str(fm.get("run_kind", "")).strip() != "test": return False
+    if str(fm.get("run_kind", "")).strip() not in ("test", "production"): return False
     return critique_needed(fm) >= 2
 _INPUT_MAKER_CACHE = {}
 def input_makers(fm, read=None):
@@ -278,6 +285,11 @@ def critique_ok(fm):
     pass 1, fixed with no fixes) previously read as ok and opened CLAIMABLE --
     the hand-off mark existed with no gate behind it (Hadi 19:51)."""
     if str(fm.get("run_kind", "")).strip() != "test":
+        # Production exemption = grandfather only: an already-CLAIMABLE
+        # production job stays claimable/pickable (Ravi 2026-12-19).
+        # Whether critique is OWED is critique_needed, which judges
+        # production strict; the PENDING/HELD -> CLAIMABLE flip is gated
+        # strict by right_first_time._critique_ok.
         return True
     ps = own_passes(fm)  # A-987: inherited redo stamps never open the gate
     try:
@@ -310,10 +322,18 @@ def critique_ok(fm):
     return str(ps[-1].get("verdict", "")).lower() in ("clean", "fixed")
 
 def critique_needed(fm):
-    """Pass number owed next, or 0 when none is owed."""
-    if str(fm.get("run_kind", "")).strip() != "test":
+    """Pass number owed next, or 0 when none is owed.
+
+    Production judged the same as test (Ravi 2026-12-19): right_first_time
+    demands >=2 passes before CLAIMABLE for every minted job, so a
+    production job that owes passes must say so here or no lane is ever
+    offered the critique and it sticks PENDING/HELD forever. Judged strict
+    (as a test round) because critique_ok's production exemption is the
+    already-CLAIMABLE grandfather, not a statement that nothing is owed.
+    Other run_kinds (adopted/typo) owe nothing here; C15 owns the typo."""
+    if str(fm.get("run_kind", "")).strip() not in ("test", "production"):
         return 0
-    if critique_ok(fm):
+    if critique_ok(dict(fm, run_kind="test")):
         return 0
     ps = own_passes(fm)  # A-987: inherited redo stamps never open the gate
     try:
@@ -2453,7 +2473,14 @@ def selftest():
     chk("minted_by beats writer", minting_side({"minted_by": "noema", "writer": "Ravi"}) == "noema")
     chk("flagged latest not ok", not critique_ok(load(p)[0]))
     prod = {"run_kind": "production"}
-    chk("production not gated", critique_ok(prod) and critique_needed(prod) == 0)
+    chk("production owes critique like test", critique_needed(prod) == 1)
+    chk("production 1 pass owes pass 2", critique_needed(dict(prod, critique=[
+        {"pass": 1, "by": "ravi-mint", "verdict": "clean", "note": "p1"}])) == 2)
+    chk("production 2 passes owes none", critique_needed(dict(prod, critique=[
+        {"pass": 1, "by": "ravi-mint", "verdict": "clean", "note": "p1"},
+        {"pass": 2, "by": "Context-1900", "verdict": "clean", "note": "p2"}])) == 0)
+    chk("production critique_ok grandfather kept", critique_ok(prod))
+    chk("production pass 1 recordable", may_record(prod, 1, "ravi-mint", by_side="ravi")[0])
     # A-987 plants (REG11-R shape): redo inheriting the original's pass1/pass2
     # stamped before the redo existed never opens the gate; fresh passes
     # recorded on the redo itself do; owed restarts at pass 1 and pass 1 is
@@ -4542,7 +4569,8 @@ def main():
         return 0
     if x.cmd == "ok":
         fm = load(inst_path(x.instance))[0]
-        ok = critique_ok(fm); print("ok" if ok else f"needs pass {critique_needed(fm)}")
+        _n = critique_needed(fm); ok = _n == 0
+        print("ok" if ok else f"needs pass {_n}")
         return 0 if ok else 1
     types = x.types.split(",") if x.types else None
     ids = [i.strip() for i in x.ids.split(",")] if x.ids else None

@@ -624,7 +624,10 @@ def top_listing(cands, skipped, n):
 
 # CRITIQUE JOB (Hadi 2026-12-17 01:30 "every minted job ... iterated twice ... stop waiting for me to
 # criticize it" + 01:31 "continue to do the same thing proactively rather than waiting for me"): jobs.py
-# readiness keeps a test round off CLAIMABLE until it carries >=2 critique passes (mint_critique.critique_ok).
+# readiness keeps a round off CLAIMABLE until it carries >=2 critique passes (right_first_time, every
+# run_kind since the 18:10 tightening). Production PENDING/HELD is offered critique the same as test
+# (Ravi 2026-12-19; before this it deadlocked, 37 HELD on C173); production already CLAIMABLE is
+# grandfathered -- stays claimable, never offered critique.
 # So nobody has to remember the critique, an idle lane is offered the owed pass as a CRITIQUE job, ranked
 # after its own build/review work and AHEAD of the idle FALLBACK. Pass 1 may come from either side; pass 2+
 # never from the minting side (mint_critique.may_record also refuses it) nor from the lane that recorded an
@@ -637,7 +640,9 @@ def critique_cands(insts, lane, side):
     import mint_critique as _mc
     out = []
     for p, fm, body in insts:
-        if fm.get("lifecycle") not in CRITIQUE_STATES or str(fm.get("run_kind") or "") != "test": continue
+        _rk = str(fm.get("run_kind") or "")
+        if fm.get("lifecycle") not in CRITIQUE_STATES or _rk not in ("test", "production"): continue
+        if _rk == "production" and fm.get("lifecycle") == "CLAIMABLE": continue  # grandfathered (Ravi 2026-12-19)
         n = _mc.critique_needed(fm)
         if not n: continue
         prev = [str(x.get("by", "")).split("-")[0].lower() for x in _mc.own_passes(fm)]  # A-987 inherited redo stamps exclude nobody
@@ -1877,7 +1882,7 @@ def selftest():
     assert [c[2] for c in _ord61] == ["H-ravi-R1"] and "critique gate" in _sk61[0][1], (_ord61, _sk61); ok += 1  # 61a critique-gated CLAIMABLE skipped, next runs (Context 1425/TestB 1428)
     _ord61b, _ = pick_all([C("G-ravi-PROD", run_kind="production", type_id="T", type_version=10, critique=[])],
                        side="ravi", gate=lambda fm: None, grads=G, holds={})
-    assert [c[2] for c in _ord61b] == ["G-ravi-PROD"]; ok += 1  # 61b production never critique-gated
+    assert [c[2] for c in _ord61b] == ["G-ravi-PROD"]; ok += 1  # 61b CLAIMABLE production grandfathered: pickable without critique (flip gated by right_first_time)
     _ch, _ref = first_unrefused(_ord, lambda c: "ledger" if c[2] == "A-ravi-R14" else None)
     assert _ch[2] == "B-ravi-R20" and _ref == [("A-ravi-R14", "ledger")]; ok += 1  # 62 top refusal falls through, never picked-none
     _ch, _ref = first_unrefused(_ord, lambda c: "no")
@@ -2215,12 +2220,14 @@ def selftest():
     _p1 = [{"pass": 1, "by": "Execute-0150", "verdict": "clean", "note": "checked"}]
     _p12 = _p1 + [{"pass": 2, "by": "Forward-0151", "verdict": "clean", "note": "checked"}]
     _cins = [_cr("K0-ravi-R1", prio=30), _cr("K1-ravi-R1", crit=_p1, prio=10), _cr("K2-noema-R1", writer="Noema", crit=_p1, prio=5),
-             _cr("KD-ravi-R1", crit=_p12), _cr("KP-ravi-PROD", rk="production"), _cr("KX-ravi-R1", lc="DONE"),
+             _cr("KD-ravi-R1", crit=_p12), _cr("KP-ravi-PROD", rk="production"), _cr("KPC-ravi-PROD", lc="CLAIMABLE", rk="production"),
+             _cr("KPH-ravi-PROD", lc="HELD", rk="production"), _cr("KX-ravi-R1", lc="DONE"),
              _cr("KH-ravi-R1", lc="HELD", prio=1), _cr("KF-ravi-R1", crit=_p12[:1] + [{"pass": 2, "by": "Forward-0151", "verdict": "flagged", "note": "flag"}])]
     _cq = [c[1] for c in critique_cands(_cins, "Context", "ravi")]
     assert "K1-ravi-R1" in _cq and "KF-ravi-R1" in _cq, _cq; ok += 1                  # SINGLE-LEAD: distinct-stream Ravi lane offered pass 2+/3, side label never refuses
     assert "K2-noema-R1" in _cq and "K0-ravi-R1" in _cq and "KH-ravi-R1" in _cq; ok += 1  # pass 1 any side; pass 2 on other side's mint
-    assert "KD-ravi-R1" not in _cq and "KP-ravi-PROD" not in _cq and "KX-ravi-R1" not in _cq; ok += 1  # done critique / production / closed never offered
+    assert "KD-ravi-R1" not in _cq and "KX-ravi-R1" not in _cq; ok += 1  # done critique / closed never offered
+    assert "KP-ravi-PROD" in _cq and "KPH-ravi-PROD" in _cq and "KPC-ravi-PROD" not in _cq; ok += 1  # production PENDING/HELD offered critique; CLAIMABLE grandfathered, never offered
     assert _cq.index("K0-ravi-R1") < _cq.index("KH-ravi-R1"); ok += 1                  # inputs-ready PENDING before HELD
     _cqn = [c[1] for c in critique_cands(_cins, "Forward", "noema")]
     assert "K1-ravi-R1" in _cqn and "KF-ravi-R1" not in _cqn and "K2-noema-R1" in _cqn; ok += 1  # distinct stream gets pass 2 either side label; earlier critic lane refused
