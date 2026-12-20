@@ -3,8 +3,10 @@
 
 Cases: -R9 suffix PASS with fresh cited shas counts; a later review-line FAIL
 supersedes an older plans PASS; a PASS whose cited frame sha no longer matches
-evidence does not count; SCENE/UNIT job status 'reviewed_pass' refines all
-scenes_total scenes + unit (was: unmatched status -> scenes_refined 0).
+evidence does not count; a PASS beat failing G8 continuity does not count and is
+listed beats_g8_fail (A-1628), the same PASS with G8 clean counts; scene/unit
+refined flags come from SCENE/UNIT verdicts, not job status (a 'reviewed_pass'
+job record with a FAIL unit verdict refines nothing).
 """
 import hashlib, json, os, subprocess, sys, tempfile
 
@@ -30,12 +32,20 @@ def main():
             p = f"{H}evidence/{b}/00001.png"
             open(p, 'wb').write(b'frame-' + b.encode())
             shas[b] = hashlib.sha256(open(p, 'rb').read()).hexdigest()
-        json.dump({"units": {"U1": {"beats_total": 7, "scenes_total": 4}}},
+        json.dump({"units": {"U1": {"beats_total": 7, "scenes_total": 4},
+                             "U2": {"beats_total": 9, "scenes_total": 5}}},
                   open(H + 'STATUS.json', 'w'))
-        json.dump({"job": "SCENE-U1", "kind": "SCENE", "unit": "U1",
-                   "status": "reviewed_pass"}, open(H + 'jobs/SCENE-U1.json', 'w'))
-        json.dump({"job": "UNIT-U1", "kind": "UNIT", "unit": "U1",
-                   "status": "reviewed_pass"}, open(H + 'jobs/UNIT-U1.json', 'w'))
+        for un in ('U1', 'U2'):  # job records claim pass for both; only verdicts refine
+            json.dump({"job": f"SCENE-{un}", "kind": "SCENE", "unit": un,
+                       "status": "reviewed_pass"}, open(H + f'jobs/SCENE-{un}.json', 'w'))
+            json.dump({"job": f"UNIT-{un}", "kind": "UNIT", "unit": un,
+                       "status": "reviewed_pass"}, open(H + f'jobs/UNIT-{un}.json', 'w'))
+        open(VD + 'U1-SCENE-R1.md', 'w').write(
+            "# Verdict U1-SCENE-R1 — PASS\n- reviewed_at: 2026-12-19 20:08 EST\n")
+        open(VD + 'U1-UNIT-R1.md', 'w').write(
+            "# Verdict U1-UNIT-R1 — PASS\n- reviewed_at: 2026-12-19 20:08 EST\n")
+        open(VD + 'U2-UNIT-R1.md', 'w').write(
+            "# Verdict U2-UNIT-R1 — FAIL\n- reviewed_at: 2026-12-20 05:30 EST\n")
         # B001: suffix re-review PASS, fresh shas -> counts
         verdict(VD + 'U1-B001-R9.md', 'U1-B001-R9 — PASS', '2026-12-19 20:23',
                 [('B001', '00001', shas['B001'])])
@@ -78,20 +88,40 @@ def main():
             "\n## Verdict U1-B007-R2 \u2014 PASS (2026-12-19 21:40 EST)\n- supersedes U1-B007-R1 FAIL\n"
             "- fixed_findings: R1 major 1 (arrow colour) fixed in commit abc\n"
             f"  - `evidence/B007/00001.png` sha256 `{shas['B007']}`\n")
-        env = dict(os.environ, VB_STATUS_H=H, VB_VERDICTS_DIR=VD, VB_REVIEW_LINE_DIR=RL)
+        # G8 scan (continuity_scan --json shape): B001 PASS verdict but G8 FAIL ->
+        # not counted, listed beats_g8_fail; B007 G8 clean -> counted (A-1628)
+        scan = td + '/g8.json'
+        json.dump({"beats": 7, "fail": 1, "rows": [
+            {"beat": "B001", "pass": False, "findings": ["C1 B001: flat-arrow stand-in"]},
+            {"beat": "B007", "pass": True, "findings": []}]}, open(scan, 'w'))
+        # direct planted pair: same PASS, G8 clean counts / G8 fail does not
+        sys.path.insert(0, os.path.dirname(VB))
+        import vb_status as _vb
+        assert ('U1', 'B001') in _vb.counted_pass_beats({'U1': {}}, VD, RL, H, g8_fail={})
+        assert ('U1', 'B001') not in _vb.counted_pass_beats(
+            {'U1': {}}, VD, RL, H, g8_fail={'B001': ['C1 B001: flat-arrow stand-in']})
+        env = dict(os.environ, VB_STATUS_H=H, VB_VERDICTS_DIR=VD, VB_REVIEW_LINE_DIR=RL,
+                   VB_G8_SCAN_JSON=scan)
         out = subprocess.run([sys.executable, VB], env=env, capture_output=True, text=True)
         assert out.returncode == 0, out.stderr
-        u = json.load(open(H + 'STATUS.json'))['units']['U1']
-        assert u['beats_reviewed_pass_verdicts'] == ['B001', 'B004', 'B005', 'B007'], u
-        assert u['beats_reviewed_pass'] == 4, u
+        st = json.load(open(H + 'STATUS.json'))
+        u, u2 = st['units']['U1'], st['units']['U2']
+        assert u['beats_reviewed_pass_verdicts'] == ['B004', 'B005', 'B007'], u
+        assert u['beats_reviewed_pass'] == 3 and u['beats_g8_fail'] == ['B001'], u
+        assert st['g8_scan']['fail'] == 1 and st['g8_scan']['stale'] is False, st['g8_scan']
         assert u['beats_record_status_stale'] == ['B004'], u
-        assert u['beats_without_record'] == ['B001', 'B005', 'B007'], u
-        assert u['beats_built'] == 4 and u['beats_gate_pass'] == 4, u
+        assert u['beats_without_record'] == ['B005', 'B007'], u
+        assert u['beats_built'] == 3 and u['beats_gate_pass'] == 3, u
         assert u['scenes_refined'] == 4 and u['unit_refined'] is True, u
+        assert u['scene_verdict'] == 'PASS' and u['unit_verdict'] == 'PASS', u
+        # job records say reviewed_pass, verdicts say FAIL/none -> nothing refined
+        assert u2['scenes_refined'] == 0 and u2['unit_refined'] is False, u2
+        assert u2['scene_verdict'] == 'NONE' and u2['unit_verdict'] == 'FAIL', u2
     print("test_vb_status: PASS (suffix PASS counts, later FAIL supersedes, "
           "stale sha excluded, appended ## re-review PASS counts, appended later FAIL "
           "supersedes, blocked-after-PASS counts built, no-record beat listed, "
-          "reviewed_pass refines 4/4 scenes + unit, waiver PASS after FAIL not counted, "
+          "PASS+G8-fail not counted/listed, PASS+G8-clean counted, scene/unit flags "
+          "from verdicts not job status, waiver PASS after FAIL not counted, "
           "cited-fix PASS after FAIL counted)")
 
 

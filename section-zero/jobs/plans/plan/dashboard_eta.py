@@ -7,7 +7,10 @@ Model (every number below is measured from files; assumptions are named in the o
   * RATES per layer from dated evidence, over the last 6 h and the last 2 h, with denominators:
       beats  = independent beat verdicts (review_line/verdicts/*.json `reviewed_est` + plans
                context/video_build/verdicts/*.md `reviewed_at`); a beat counts as passed while its latest
-               verdict is PASS (net, so a re-review FAIL takes it back off).
+               verdict is PASS (net, so a re-review FAIL takes it back off). A counting-rule step
+               (one hourly bin losing >= STEP_DROP_MIN beats at once, e.g. the 2026-12-20 waiver
+               recount 84->53 census / -18 verdict bin) is excluded from the rate like an asset
+               denominator step, and named in the output; ordinary re-review losses still count.
       assets = census history assets_passed deltas, EXCLUDING steps where the needs denominator changed
                (counting-rule changes are not progress).
       review latency = item_ready_est -> reviewed_est of scene/unit verdicts (median / p80).
@@ -19,10 +22,10 @@ Model (every number below is measured from files; assumptions are named in the o
   * p50-p80 from a bootstrap over the hourly rate bins of the 6 h window (2000 resamples).
   * HADI GATES are not estimable: such units read "after Hadi's <gate> + Xh". Units at 100% show done time.
 Writes census/eta-<stamp>.json + appends census/eta_history.jsonl (ETA trend vs previous run).
-Usage: dashboard_eta.py [--census census/census-<stamp>.json] [--now EPOCH] [--no-write] [--backtest] | --selftest | --check-cron
-Landed copy (C487, sz-spec-gap-audit 2026-12-20): canonical source in git at
-section-zero/jobs/plans/plan/dashboard_eta.py; runtime data (census/history/verdicts)
-still lives under the goal hidden_files/dashboard dir, resolved below (SZ_DASHBOARD_DIR overrides).
+Usage: eta.py [--census census/census-<stamp>.json] [--now EPOCH] [--no-write] [--backtest] | --selftest | --check-cron
+Canonical source in git at section-zero/jobs/plans/plan/dashboard_eta.py (landed copy, C487);
+runtime data (census/history/verdicts) lives under the goal hidden_files/dashboard dir,
+resolved below (SZ_DASHBOARD_DIR overrides). This file and the landed copy are kept identical.
 Gate: --check-cron fails (exit 1) if the dashboard cron body stops calling eta.py/dashboard_eta.py.
 """
 import argparse, glob, json, os, random, re, statistics, sys, time
@@ -41,13 +44,59 @@ BEATS_LOCKED = {8: 15, 9: 12, 10: 25, 11: 16, 12: 16, 13: 17, 14: 11}
 U8_ASSETS_PER_BEAT = 32 / 15                             # ASSET_NEEDS-U8.json rows / U8 beats (estimate for U9+)
 # PDF iteration to Hadi-80 measured on U8: Hadi said <80 on v21 13:31, stamped v31 17:19 (MEMORY/STAMPS).
 PDF_TO_80_H = (17 + 19 / 60) - (13 + 31 / 60)
-GATES = {  # Hadi gates still open (STATUS/pdf_line + MEMORY 2026-12-20). Not estimable.
-    8: ["final 100 on the PDF"],
-    9: ["sketch OK", "PDF 80 stamp", "final 100"],
-    10: ["U9 stable", "PDF 80 stamp", "final 100"],
-    11: ["word/bank call", "PDF 80 stamp", "final 100"],
-    12: ["PDF 80 stamp", "final 100"], 13: ["PDF 80 stamp", "final 100"], 14: ["PDF 80 stamp", "final 100"],
-}
+# Non-PDF Hadi gates (story/taste calls). PDF gates (80 stamp, final 100) are
+# DERIVED from STAMPS.md / pdf_line STATUS below, never hardcoded (A-1624:
+# U8 stayed gated on "final 100" after Hadi gave it 2026-12-20 03:44, v38).
+BASE_GATES = {9: ["sketch OK"], 10: ["U9 stable"], 11: ["word/bank call"]}
+
+
+def pdf_stamps(n, pdf_status=None, stamps_text=None):
+    """(has_80, has_final) for unit n from pdf_line STATUS stamps, else STAMPS.md."""
+    rows = []
+    if stamps_text is not None:
+        pass  # explicit text (planted tests): parse it below, ignore STATUS
+    elif pdf_status is not None:
+        rows = ((pdf_status.get("units") or {}).get(f"U{n}") or {}).get("stamps") or []
+    else:
+        try:
+            st = json.load(open(f"{G}/pdf_line/STATUS.json"))
+            rows = ((st.get("units") or {}).get(f"U{n}") or {}).get("stamps") or []
+        except Exception:
+            rows = []
+    if not rows:
+        if stamps_text is None:
+            try:
+                stamps_text = open(f"{PLANS}/context/units/unit-{n:02d}/STAMPS.md").read()
+            except OSError:
+                stamps_text = ""
+        for line in stamps_text.splitlines():
+            cells = [c.strip() for c in line.strip().strip("|").split("|")]
+            if len(cells) >= 3 and cells[1] not in ("stage", "---"):
+                rows.append({"stage": cells[1], "score": cells[2],
+                             "verdict": cells[3] if len(cells) > 3 else ""})
+    has_final = any(str(r.get("stage")).lower() in ("final", "100")
+                    or str(r.get("score")) == "100"
+                    or str(r.get("verdict", "")).upper() in ("FINAL", "ACCEPT")
+                    for r in rows)
+    has_80 = has_final or any(str(r.get("stage")) == "80" or str(r.get("score")) == "80"
+                              for r in rows)
+    return has_80, has_final
+
+
+def gates_for(n, pdf_cell=None, pdf_status=None, stamps_text=None):
+    """Open Hadi gates for unit n. An approved/100 PDF cell in the census also
+    closes the PDF gates. U8 v38 final 100 (2026-12-20 03:44) -> no gate."""
+    if n <= 7:
+        return []
+    has_80, has_final = pdf_stamps(n, pdf_status, stamps_text)
+    if pdf_cell and pdf_cell.get("state") == "approved" and (pdf_cell.get("pct") or 0) >= 100:
+        has_80 = has_final = True
+    gates = list(BASE_GATES.get(n, []))
+    if not has_80:
+        gates.append("PDF 80 stamp")
+    if not has_final:
+        gates.append("final 100" if n >= 9 else "final 100 on the PDF")
+    return gates
 LIVE_GATE_U3_U7 = "merged player + Hadi live-publish OK"
 
 
@@ -87,6 +136,11 @@ def beat_verdicts():
         m2 = re.search(r"reviewed_at:\s*(\d{4}-\d{2}-\d{2} \d{2}:\d{2})", head)
         if m1 and m2:
             ev.append((parse_est(m2.group(1)), m1.group(1), m1.group(2)))
+    for f in glob.glob(f"{G}/video_build/review_queue/*.VERDICT*.md"):
+        head = open(f, errors="ignore").read(2000)
+        m = re.search(r"^#\s*BEAT-(B\d+(?:\.\d+)?)\b[^\n]*\bVERDICT:\s*(PASS|FAIL)\b", head, re.M)
+        if m:  # a verdict file is a review result, not unreviewed work (A-1624)
+            ev.append((int(os.path.getmtime(f)), m.group(1), m.group(2)))
     ev = sorted(set(e for e in ev if e[0]))
     return ev
 
@@ -117,6 +171,13 @@ def review_latency():
             "p80_h": round(lat[min(len(lat) - 1, int(0.8 * len(lat)))], 2)}
 
 
+def usable_hist(rows):
+    """Drop workers=0 census rows (A-1622: 2026-12-20 04:07 wrote ravi_total=0
+    from a malformed agents input while 15 workers ran). Such a row must never
+    drag the worker mean or the asset deltas; neighbours still delta cleanly."""
+    return [r for r in rows if r.get("ravi_total") != 0 and not r.get("bogus")]
+
+
 def census_history():
     rows = []
     for l in open(f"{D}/census/history.jsonl"):
@@ -124,7 +185,7 @@ def census_history():
             rows.append(json.loads(l))
         except Exception:
             pass
-    return sorted(rows, key=lambda r: r["ts"])
+    return usable_hist(sorted(rows, key=lambda r: r["ts"]))
 
 
 def asset_deltas(hist):
@@ -146,9 +207,29 @@ def hourly_bins(points_fn, now, hours):
     return [points_fn(now - (i + 1) * 3600, now - i * 3600) for i in range(hours)][::-1]
 
 
-def rate_block(bins_6, amt_2h, workers_scale):
+STEP_DROP_MIN = 5  # net beats lost in ONE hourly bin at/above this = counting-rule step, not work pace
+# (measured beat throughput is ~0-2/h; the 2026-12-20 05:15 waiver recount took the census
+# 84->53 and the verdict bin to -18 in one hour, A-1628. A smaller loss is a real re-review
+# FAIL and stays in the rate.)
+
+
+def clean_step_bins(bins):
+    """(clean_bins, steps) dropping hourly bins that are counting-rule steps.
+
+    A step bin is excluded from both the rate and the bootstrap, exactly as
+    asset_deltas drops a denominator-change step; the caller names it in the
+    output so the exclusion is never silent. Remaining bins keep their order.
+    """
+    steps = [{"bin": i, "delta": b} for i, b in enumerate(bins) if b <= -STEP_DROP_MIN]
+    if not steps:
+        return list(bins), []
+    drop = {s["bin"] for s in steps}
+    return [b for i, b in enumerate(bins) if i not in drop], steps
+
+
+def rate_block(bins_6, amt_2h, workers_scale, hours_2h=2.0):
     r6 = sum(bins_6) / max(1, len(bins_6))
-    r2 = amt_2h / 2.0
+    r2 = amt_2h / hours_2h if hours_2h else 0.0
     return {"per_h_6h": round(r6, 2), "per_h_2h": round(r2, 2), "bins_6h": bins_6,
             "scale": round(workers_scale, 2), "per_h_used": round(r6 * workers_scale, 2)}
 
@@ -205,19 +286,30 @@ def compute(census, now, hist=None, ev=None):
     except Exception:
         pass
 
-    # worker scale: now vs window mean (total workers; classifier unreliable)
-    win6 = [r for r in hist if now - 6 * 3600 <= r["ts"] <= now and r.get("ravi_total") is not None]
+    # worker scale: now vs window mean (total workers; classifier unreliable).
+    # A workers=0 census is ignored for scaling, never scaled by (A-1622:
+    # 04:07 ravi_total=0 clamped scale to 0.5 and pushed the ETA out ~17.7 h).
+    hist = usable_hist(hist)
+    win6 = [r for r in hist if now - 6 * 3600 <= r["ts"] <= now and r.get("ravi_total")]
     w_mean = statistics.mean(r["ravi_total"] for r in win6) if win6 else None
     w_now = census.get("ravi_total")
     scale = 1.0
-    if w_mean and w_now is not None:
+    if w_now == 0:
+        vb_note = (vb_note + "; " if vb_note else "") + \
+            "census workers=0 ignored for worker scaling (malformed census, A-1622)"
+    elif w_mean and w_now is not None:
         scale = min(2.0, max(0.5, w_now / w_mean))
 
-    # beats
-    b_bins = hourly_bins(lambda a, b: passed_at(ev, b) - passed_at(ev, a), now, 6)
-    b_2h = passed_at(ev, now) - passed_at(ev, now - 7200)
-    beats = rate_block(b_bins, b_2h, scale)
-    beats["denominator"] = f"{passed_at(ev, now)} beats passed by verdict files ({len(ev)} beat verdicts)"
+    # beats (counting-rule step bins excluded, A-1628; named below, never silent)
+    b_bins_raw = hourly_bins(lambda a, b: passed_at(ev, b) - passed_at(ev, a), now, 6)
+    b_bins, b_steps = clean_step_bins(b_bins_raw)
+    b_2h_clean, _ = clean_step_bins(b_bins_raw[-2:])
+    beats = rate_block(b_bins, sum(b_2h_clean), scale, hours_2h=len(b_2h_clean))
+    beats["bins_6h_raw"] = b_bins_raw
+    beats["step_excluded"] = b_steps
+    beats["denominator"] = (f"{passed_at(ev, now)} beats passed by verdict files ({len(ev)} beat verdicts)"
+                            + (f"; counting-rule step bin(s) {[(s['bin'], s['delta']) for s in b_steps]} "
+                               f"excluded from rate" if b_steps else ""))
     bser = sorted(set((t, passed_at(ev, t)) for t, _, _ in ev))
     beats["last_move_est"] = est(last_move(bser)).strftime("%H:%M") if last_move(bser) else None
 
@@ -266,7 +358,7 @@ def compute(census, now, hist=None, ev=None):
             a_rem = round(BEATS_LOCKED[n] * U8_ASSETS_PER_BEAT)
             est_assets = True
         row = {"assets_remaining": a_rem, "assets_awaiting_review": a_await, "assets_estimated": est_assets, "beats_remaining": b_rem,
-               "beats_total": b_tot, "pct": u.get("pct"), "gates": GATES.get(n, [])}
+               "beats_total": b_tot, "pct": u.get("pct"), "gates": gates_for(n, u.get("pdf"))}
         ha = boot_hours(a_rem, assets["bins_6h"], scale)
         hb = boot_hours(b_rem, beats["bins_6h"], scale)
         rv = (rev_h if (a_rem or b_rem or not j.get("unit_refined")) and n >= 8 else (0, 0))
@@ -297,7 +389,7 @@ def compute(census, now, hist=None, ev=None):
                 bind = "asset review"
             if n in BLENDER_UNITS and q50 > 0:
                 bind = f"Blender lock (behind U{n-1})"
-            gates = GATES.get(n, [])
+            gates = row["gates"]
             if n >= 9:                                   # PDF not yet at 80: add measured PDF iteration
                 work50 += PDF_TO_80_H; work80 += PDF_TO_80_H
                 row["build_hours"] = [round(work50, 1), round(work80, 1)]
@@ -310,7 +402,7 @@ def compute(census, now, hist=None, ev=None):
             else:
                 row.update(status="estimated", binding=bind, eta_p50=int(t50), eta_p80=int(t80),
                            eta_text=f"{est(t50):%a %H:%M}–{est(t80):%a %H:%M}")
-                if gates:                                # U8: build estimable, final 100 is Hadi's
+                if gates:                                # build estimable, remaining gate is Hadi's
                     row["eta_text"] += f" build · then Hadi's {gates[0]}"
         # live
         if n <= 2:
@@ -368,9 +460,10 @@ def backtest(at_est="2026-12-19 20:00", to_est="2026-12-19 23:33"):
     ev = beat_verdicts()
     hist = census_history()
     at, to = parse_est(at_est), parse_est(to_est)
-    bins = hourly_bins(lambda a, b: passed_at(ev, b) - passed_at(ev, a), at, 6)
-    r6 = sum(bins) / 6
-    r2 = (passed_at(ev, at) - passed_at(ev, at - 7200)) / 2
+    bins, _steps = clean_step_bins(hourly_bins(lambda a, b: passed_at(ev, b) - passed_at(ev, a), at, 6))
+    r6 = sum(bins) / max(1, len(bins))
+    _c2, _ = clean_step_bins(hourly_bins(lambda a, b: passed_at(ev, b) - passed_at(ev, a), at, 6)[-2:])
+    r2 = sum(_c2) / len(_c2) if _c2 else 0.0
     h = (to - at) / 3600
     base_ev = passed_at(ev, at)
     act_ev = passed_at(ev, to)
@@ -399,8 +492,14 @@ def backtest(at_est="2026-12-19 20:00", to_est="2026-12-19 23:33"):
 
 
 def latest_census():
-    fs = sorted(glob.glob(f"{D}/census/census-*.json"))
-    return fs[-1] if fs else None
+    """Newest census file, skipping workers=0 files (A-1622 malformed census)."""
+    for f in reversed(sorted(glob.glob(f"{D}/census/census-*.json"))):
+        try:
+            if json.load(open(f)).get("ravi_total"):
+                return f
+        except Exception:
+            continue
+    return None
 
 
 def selftest():
@@ -427,7 +526,15 @@ def selftest():
     c = {"ts": now, "ravi_total": 10, "units": units}
     r = compute(c, now, hist, ev)
     assert r["units"]["U1"]["status"] == "done"
-    assert r["units"]["U8"]["status"] == "estimated" and "Hadi" in r["units"]["U8"]["eta_text"]
+    assert r["units"]["U8"]["status"] == "estimated"
+    # planted A-1624: PDF gates derive from STAMPS/status, not hardcoded text
+    final_stamps = "| sha | stage | score | verdict |\n| 93ab | final | 100 | ACCEPT |\n"
+    assert gates_for(8, stamps_text=final_stamps) == []          # U8 v38 final 100, 2026-12-20 03:44
+    assert gates_for(8, stamps_text="| df2a | 80 | 80 | STAMP |\n") == ["final 100 on the PDF"]
+    assert gates_for(9, stamps_text="") == ["sketch OK", "PDF 80 stamp", "final 100"]
+    assert gates_for(12, pdf_cell={"state": "approved", "pct": 100}, stamps_text="") == []
+    assert gates_for(8) == [], gates_for(8)  # live STAMPS/status: final already given
+    assert r["units"]["U8"]["gates"] == [] and "Hadi" not in r["units"]["U8"]["eta_text"], r["units"]["U8"]
     assert r["units"]["U9"]["status"] == "hadi_gate" and r["units"]["U9"]["eta_text"].startswith("after Hadi's")
     assert r["units"]["U9"]["blender_queue_hours"][0] > 0, "U9 must queue behind U8 on the Blender lock"
     hist0 = [dict(x, assets_passed=100) for x in hist]
@@ -435,15 +542,38 @@ def selftest():
     assert r0["units"]["U8"]["status"] == "no_rate" and "no rate" in r0["units"]["U8"]["binding"], r0["units"]["U8"]
     t = trend(r, {"units": {"U8": {"eta_p50": r["units"]["U8"]["eta_p50"] - 7200}}})
     assert t["U8"] == 2.0, t
-    # planted: parallel lanes shorten ETA — double workers now vs window mean (scale clamped 2x)
-    c_par = dict(c, ravi_total=20)
-    r_par = compute(c_par, now, hist, ev)
-    assert r_par["units"]["U8"]["build_hours"][0] < r["units"]["U8"]["build_hours"][0], (r_par["units"]["U8"], r["units"]["U8"])
-    # planted: single Blender lock serialises — U10 queues behind U8+U9, queue grows in story order
-    assert r["units"]["U10"]["blender_queue_hours"][0] > r["units"]["U9"]["blender_queue_hours"][0] > 0, r["units"]["U10"]
-    # planted: gate-bound unit shows 'after <gate> + Xh', never a date
+    # planted A-1622: workers=0 census/history ignored, never scaled by
+    assert usable_hist([{"ravi_total": 0}, {"ravi_total": 12}, {}]) == [{"ravi_total": 12}, {}]
+    r_bad = compute(dict(c, ravi_total=0), now, hist + [{"ts": now, "ravi_total": 0,
+                     "assets_passed": 999, "assets_needed": 500}], ev)
+    assert r_bad["rates"]["beats"]["scale"] == 1.0, r_bad["rates"]["beats"]
+    assert r_bad["workers_mean_6h"] == 10.0, r_bad["workers_mean_6h"]  # 0-row not in mean
+    assert any("workers=0 ignored" in n for n in r_bad["notes"]), r_bad["notes"]
+    assert r_bad["units"]["U8"]["eta_p50"] == r["units"]["U8"]["eta_p50"]  # ETA unmoved
+    # planted A-1628: the real waiver recount. Census beats passed 84 -> 53 in one
+    # step (2026-12-20 05:02 -> 05:34); verdict bins were [1,0,-1,0,1,-18], rate
+    # -2.83/h, every unit "no rate". The step bin is excluded, the rest still rates.
+    ev_step = [(now - 10 * 3600, f"B{2000+i}", "PASS") for i in range(82)]
+    ev_step += [(now - 5 * 3600 - 60, "B2082", "PASS"), (now - 3600 - 60, "B2083", "PASS")]
+    ev_step += [(now - 600, f"B{2000+i}", "FAIL") for i in range(31)]  # recount: 84 -> 53
+    assert passed_at(ev_step, now - 3600) == 84 and passed_at(ev_step, now) == 53
+    raw = hourly_bins(lambda a, b: passed_at(ev_step, b) - passed_at(ev_step, a), now, 6)
+    clean, steps = clean_step_bins(raw)
+    assert steps == [{"bin": 5, "delta": -31}], (raw, steps)
+    assert sum(raw) / 6 < 0 and sum(clean) / len(clean) > 0, (raw, clean)
+    assert boot_hours(14, clean, 1.0)[0] is not None       # U8-sized remainder gets a date again
+    # a small re-review loss is real work signal and is NOT excluded
+    assert clean_step_bins([1, 0, -2, 0, 1, 0]) == ([1, 0, -2, 0, 1, 0], [])
+    r_step = compute(c, now, hist, ev_step)
+    assert r_step["rates"]["beats"]["step_excluded"] and r_step["rates"]["beats"]["per_h_used"] > 0
+    assert r_step["units"]["U8"]["status"] == "estimated", r_step["units"]["U8"]
+    # planted (landed-copy checks, C487): parallel lanes shorten ETA; one Blender
+    # lock serialises U10 behind U8+U9; gate-bound unit shows 'after <gate> + Xh'
+    r_par = compute(dict(c, ravi_total=20), now, hist, ev)
+    assert r_par["units"]["U8"]["build_hours"][0] < r["units"]["U8"]["build_hours"][0]
+    assert r["units"]["U10"]["blender_queue_hours"][0] > r["units"]["U9"]["blender_queue_hours"][0] > 0
     assert re.search(r"^after Hadi's .+ \+ \d+–\d+h", r["units"]["U9"]["eta_text"]), r["units"]["U9"]["eta_text"]
-    print("eta selftest OK (12 checks: rate, stall=no-rate, counting-rule drop, done, Blender serial queue, gate text, parallel workers shorten, trend)")
+    print("eta selftest OK (9 checks + A-1622 workers=0 + A-1624 derived gates + A-1628 step exclusion + C487 parallel/serial/gate)")
 
 
 def check_cron():

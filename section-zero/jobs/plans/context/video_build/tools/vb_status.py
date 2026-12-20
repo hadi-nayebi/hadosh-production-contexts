@@ -10,6 +10,14 @@ every capture sha that verdict cites still matches the current evidence frame
 BEAT-<beat>.json) supersedes it. Review-line PASSes without cited frame shas
 do not add a beat (freshness unverifiable); they only supersede as FAILs.
 Waiver hole (2026-12-20): a PASS after a FAIL must cite that FAIL and list fixed findings (verdict_rules.py).
+G8 (2026-12-20, A-1628): a beat with a blocking object-continuity failure (continuity_check.py
+over the staging tree, same check as vb_gate G8) does not count as passed even with a PASS
+verdict; such beats are listed per unit as beats_g8_fail. Scan source: $VB_G8_SCAN_JSON
+(continuity_scan.py --json output) if set, else a fresh scan of $VB_TREE (default staging);
+on scan error the last good cache (g8_scan_cache.json, marked stale in STATUS) is used, and
+with no cache the counter fails closed instead of counting unchecked beats.
+Scene/unit refined flags are derived from the latest SCENE/UNIT verdicts under verdict_rules.py
+(plans md + review-line SCENE-U<n>/UNIT-U<n>.json), never from job-record status.
 """
 import glob, json, os, re, hashlib, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -21,6 +29,8 @@ VD = os.environ.get('VB_VERDICTS_DIR', os.path.expanduser(
 RL = os.environ.get('VB_REVIEW_LINE_DIR', os.path.expanduser(
     '~/workspace/goals/section-zero-polish-through-language-space/hidden_files/review_line/verdicts/'))
 PASS_STATUSES = ('review_pass', 'reviewed_pass')
+TREE = os.environ.get('VB_TREE', os.path.expanduser(
+    '~/workspace/section-zero/video_build/staging/section-zero/muse-polish'))
 
 
 def _when(s):
@@ -54,8 +64,72 @@ def verdict_sections(t, evidence_root):
     return out
 
 
-def counted_pass_beats(units, vd=VD, rl=RL, evidence_root=H):
+def _now_est():
+    return subprocess.run(['bash', '-c', "TZ=America/New_York date '+%Y-%m-%d %H:%M'"],
+                          capture_output=True, text=True).stdout.strip()
+
+
+def g8_failing_beats(tree=None, scan_json=None, cache=None):
+    """({beat: [blocking findings]}, meta) for beats failing G8 continuity.
+
+    Fresh scan of the staging tree (same Visibility + check_sets as vb_gate G8 /
+    continuity_scan.py), or a continuity_scan --json file when scan_json /
+    $VB_G8_SCAN_JSON is set. On scan error: last good cache, marked stale;
+    no cache -> raise (fail closed, never count unchecked beats as passed).
+    """
+    scan_json = scan_json or os.environ.get('VB_G8_SCAN_JSON')
+    if scan_json:
+        d = json.load(open(scan_json))
+        fail = {r['beat']: [x for x in r.get('findings', []) if not x.startswith('WARN ')]
+                for r in d.get('rows', []) if not r.get('pass')}
+        return fail, {'source': scan_json, 'beats_scanned': d.get('beats'),
+                      'fail': len(fail), 'stale': False}
+    tree = tree or TREE
+    cache = cache or os.path.join(H, 'g8_scan_cache.json')
+    try:
+        import copy
+        sys.path.insert(0, os.path.join(tree, 'system', 'capture'))
+        import scene_include, scene_sequence
+        import continuity_check as cc
+        spec = scene_include.load(os.path.join(tree, 'system', 'scenes',
+                                               'section-zero-b001-035.final.json'))
+        r = scene_sequence.resolve(copy.deepcopy(spec))
+        vis = cc.Visibility(r)
+        cfg = cc.load_cfg()
+        sets = {b['id']: vis.beat_assets(b) for b in r['beats']}
+        fail, prev = {}, None
+        for b in r['beats']:
+            ok, f = cc.check_sets(b['id'], sets[b['id']], prev and prev['id'],
+                                  sets[prev['id']] if prev else set(), vis.assets, cfg)
+            if not ok:
+                fail[b['id']] = [x for x in f if not x.startswith('WARN ')]
+            prev = b
+        meta = {'source': tree, 'scanned_at_est': _now_est(),
+                'beats_scanned': len(r['beats']), 'fail': len(fail), 'stale': False}
+        try:
+            json.dump({'meta': meta, 'fail': fail}, open(cache, 'w'), indent=1)
+        except Exception:
+            pass
+        return fail, meta
+    except Exception as e:
+        if cache and os.path.exists(cache):
+            d = json.load(open(cache))
+            meta = dict(d.get('meta') or {}, stale=True, scan_error=repr(e)[:200])
+            return d.get('fail') or {}, meta
+        raise RuntimeError(f'G8 scan failed and no cache at {cache}: {e!r}') from e
+
+
+def counted_pass_beats(units, vd=VD, rl=RL, evidence_root=H, g8_fail=None):
     """Return {(unit, beat)} passing under the rule in the module docstring."""
+    return counted_pass_beats_detailed(units, vd, rl, evidence_root, g8_fail)[0]
+
+
+def counted_pass_beats_detailed(units, vd=VD, rl=RL, evidence_root=H, g8_fail=None):
+    """(counted {(unit,beat)}, g8_blocked {(unit,beat): findings}, g8_meta).
+
+    g8_blocked = beats whose verdict would count but which fail G8 continuity;
+    they are excluded from counted. g8_fail=None scans the staging tree.
+    """
     latest = {}  # (unit, beat) -> (when, verdict, frames_ok)
     for f in sorted(glob.glob(vd + 'U*-B*.md')):
         m = re.match(r'(U\d+)-(B[\d.]+)(?:-R\d+)?\.md$', os.path.basename(f))
@@ -83,8 +157,14 @@ def counted_pass_beats(units, vd=VD, rl=RL, evidence_root=H):
     import verdict_rules as _vr
     ev = _vr.collect(vd, rl)
     uncited = {k for k in latest if _vr.judge(ev.get(k, []))[0] in ('UNCITED', 'FAIL')}
-    return {k for k, (_at, verdict, ok) in latest.items()
-            if verdict == 'PASS' and ok and k not in superseded and k not in uncited}
+    would_count = {k for k, (_at, verdict, ok) in latest.items()
+                   if verdict == 'PASS' and ok and k not in superseded and k not in uncited}
+    if g8_fail is None:
+        g8_fail, g8_meta = g8_failing_beats()
+    else:
+        g8_meta = {'source': 'caller-supplied', 'fail': len(g8_fail), 'stale': False}
+    blocked = {k: g8_fail[k[1]] for k in would_count if k[1] in g8_fail}
+    return would_count - set(blocked), blocked, g8_meta
 
 
 def main():
@@ -124,15 +204,21 @@ def main():
             u['gaps_fixed'] += j.get('gaps', [])
         if j.get('kind') == 'FIX' and s == 'landed' and not j.get('review'):
             pending.append(j['job'])
-        # One SCENE job covers every scene in the unit (SCENE-U1 = U1-S1..S4),
-        # so a pass refines scenes_total scenes, not 1. Status written by the
-        # scene reviewer is 'reviewed_pass' (was unmatched -> scenes_refined 0,
-        # U1/U2 JSON 95% after PASS, dashboard 20:34).
-        if j.get('kind') == 'SCENE' and s in PASS_STATUSES:
-            u['scenes_refined'] = u.get('scenes_total') or u['scenes_refined'] + 1
-        if j.get('kind') == 'UNIT' and s in PASS_STATUSES:
-            u['unit_refined'] = True
-    counted = counted_pass_beats(units)
+        # SCENE/UNIT job-record status no longer refines anything: the flags are
+        # derived from the latest SCENE/UNIT verdicts below (job JSON said U3-U7
+        # refined while their scene/unit verdicts were FAIL, A-1628).
+    counted, g8_blocked, g8_meta = counted_pass_beats_detailed(units)
+    st['g8_scan'] = g8_meta
+    import verdict_rules as _vr
+    _ev = _vr.collect()
+    for un, u in units.items():
+        # One SCENE verdict covers every scene in the unit (SCENE-U1 = U1-S1..S4),
+        # so a PASS refines scenes_total scenes, not 1.
+        u['scene_verdict'] = _vr.judge(_ev.get((un, 'SCENE'), []))[0]
+        u['unit_verdict'] = _vr.judge(_ev.get((un, 'UNIT'), []))[0]
+        u['scenes_refined'] = (u.get('scenes_total') or 0) if u['scene_verdict'] == 'PASS' else 0
+        u['unit_refined'] = u['unit_verdict'] == 'PASS'
+        u['beats_g8_fail'] = sorted(b for x, b in g8_blocked if x == un)
     for un, u in units.items():
         u['beats_reviewed_pass_verdicts'] = sorted(b for x, b in counted if x == un)
         u['beats_reviewed_pass'] = len(u['beats_reviewed_pass_verdicts'])

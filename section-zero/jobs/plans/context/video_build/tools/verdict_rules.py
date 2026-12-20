@@ -17,7 +17,9 @@ RULE R-PASS-CITES-FAIL. For one subject (a beat, a unit's SCENE verdicts, or the
 A PASS breaking (2) is UNCITED and counts as nothing; the FAIL stands.
 
 Sources read: plans verdict files U<n>-<subject>[-R<k>|-SR<k>].md (sections '# Verdict <id> — PASS|FAIL'),
-<SUBJECT>.RAVI-FAIL.md files (FAIL), review-line BEAT-<beat>.json (verdict/reviewed_est/reviewer).
+<SUBJECT>.RAVI-FAIL.md files (FAIL), review-line BEAT-<beat>.json and SCENE-U<n>.json / UNIT-U<n>.json
+(verdict/reviewed_est/reviewer). A review-line time with no date sorts earliest, so a dated plans
+verdict supersedes it and an undated PASS never overturns a dated FAIL.
 usage: verdict_rules.py unit U4 [--vd DIR] [--rl DIR]   |   verdict_rules.py --selftest
 """
 import glob, json, os, re, sys, tempfile
@@ -92,6 +94,22 @@ def collect(vd=VD, rl=RL):
             continue
         body = json.dumps(d)
         ev.setdefault((unit, beat), []).append((_when(d.get('reviewed_est')), d['verdict'], d.get('job') or beat, body,
+                                                str(d.get('reviewer') or ''), os.path.basename(f)))
+    # review-line scene/unit verdicts (SCENE-U8 container PASS / UNIT-U8 FAIL live only here;
+    # without them vb_status scene/unit flags came from job JSON, A-1628 follow-up)
+    for f in sorted(glob.glob(os.path.join(rl, 'SCENE-U*.json')) + glob.glob(os.path.join(rl, 'UNIT-U*.json'))):
+        m = re.match(r'(SCENE|UNIT)-(U\d+)\.json$', os.path.basename(f))
+        if not m:
+            continue
+        try:
+            d = json.load(open(f))
+        except Exception:
+            continue
+        if d.get('verdict') not in ('PASS', 'FAIL'):
+            continue
+        subj, unit = m.group(1), m.group(2)
+        ev.setdefault((unit, subj), []).append((_when(d.get('reviewed_est')), d['verdict'],
+                                                d.get('job') or f'{subj}-{unit}', json.dumps(d),
                                                 str(d.get('reviewer') or ''), os.path.basename(f)))
     for k in ev:
         ev[k].sort(key=lambda x: x[0])
@@ -170,7 +188,21 @@ def selftest():
                   open(rl + 'BEAT-B043.json', 'w'))
         r3 = unit_refusals('U9', vd, rl)
         c5 = any('B043: FAIL' in x for x in r3)
+        # review-line scene/unit JSON verdicts are collected (U8 container case):
+        # dated SCENE PASS counts, dated UNIT FAIL refuses, undated PASS never
+        # overturns the dated plans UNIT FAIL above
+        json.dump({'job': 'SCENE-U9', 'level': 'scene', 'verdict': 'PASS',
+                   'reviewed_est': '2026-12-20 05:12', 'reviewer': 'lane-reviews'},
+                  open(rl + 'SCENE-U9.json', 'w'))
+        json.dump({'job': 'UNIT-U9', 'level': 'unit', 'verdict': 'PASS',
+                   'reviewed_est': '16:28', 'reviewer': 'lane-reviews'},
+                  open(rl + 'UNIT-U9.json', 'w'))
+        ev9 = collect(vd, rl)
+        c6 = judge(ev9[('U9', 'SCENE')])[0] == 'PASS'
+        c7 = judge(ev9[('U9', 'UNIT')])[0] == 'PASS'  # SR3 cited-fix PASS is latest dated
         for name, c in (('latest unit FAIL refuses (U4-UNIT-SR2 planted)', c1),
+                        ('review-line SCENE-U9.json PASS collected', c6),
+                        ('undated review-line UNIT PASS does not supersede dated verdicts', c7),
                         ('"under current precedent" PASS after independent FAIL is uncited (U5 waiver planted)', c2),
                         ('PASS citing the FAIL but listing no fix is uncited', c3),
                         ('re-review that supersedes the FAIL and names the fix passes', c4),
