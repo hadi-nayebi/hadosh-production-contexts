@@ -62,7 +62,21 @@ same rule; beats/units outside the named scope are not consulted, so uncited B05
 stretch-1 publish. When "stretch" is present it is the scope and "units" is not consulted. The
 whole-unit gate is unchanged for manifests that name units.
 
-Usage: live_promote.py check <manifest.json> | --selftest
+ASSET-REF GATE (M-LIVE-MISSING-ASSET, 2026-12-20 18:12): twice a publish switched a scene to an asset path it did
+not ship (04:07 B079.3 caption; 17:25 U3 publish 191a5f968df pointed b021-025 j0019-runabout at
+J0019-runabout-film.png + -shadow.png, live played U3 without the boat, hot-fixed c20698e83bb). The scene_load
+test never fetches pictures, so it passed. Now `check` walks the root scene + its whole $include closure in
+load_tree and resolves EVERY assets{id:{src}} entry; a src present in none of (load_tree, the manifest's files,
+the live tree at base_live_sha in the repo mirror) -> REFUSED. Unreadable base tree -> fail closed.
+`live_promote.py assetrefs <system_dir> [<live_sha>]` runs the same audit standalone (sparse JSON-only trees ok
+with a sha).
+
+REAL-PLAYER GATE: `live_promote.py playercheck <live_sha>` (run with ~/workspace/tools/venv-capture/bin/python,
+under video_build/capture.lock) loads the public launcher pinned to that sha in headless Chromium and exits 2 if
+window.museLive reports any missing (404), notLoaded or failedFetches > 0, or the player errors. Every live
+publish runs it after the push; a non-zero exit means live is broken -> fix forward immediately.
+
+Usage: live_promote.py check <manifest.json> | assetrefs <system_dir> [<live_sha>] | assetrefs-sha <live_sha> | playercheck <live_sha> | --selftest
 """
 import hashlib, json, os, re, shutil, subprocess, sys, tempfile
 
@@ -175,6 +189,75 @@ def verdict_errors(m, vd=None, rl=None):
         errs += ["verdict: " + x for x in verdict_rules.unit_refusals(u, **kw)]
     return errs
 
+def asset_ref_errors(tree, exists=None, root=ROOT):
+    """Every assets{id:{src}} entry in the root scene + its $include closure must resolve (relative to scenes/,
+    as the player's Scene.url does with the root scene URL as base). exists(rel_under_system) -> bool.
+    Returns (errors, n_refs, n_files)."""
+    S = os.path.join(tree, "scenes"); exists = exists or (lambda rel: os.path.isfile(os.path.join(tree, rel)))
+    seen = {}; q = [root]; errs = []
+    while q:
+        r = q.pop()
+        if r in seen: continue
+        p = os.path.normpath(os.path.join(S, r))
+        if not os.path.isfile(p):
+            seen[r] = None; errs.append(f"$include target missing in load_tree: {r}"); continue
+        try: seen[r] = d = json.load(open(p))
+        except Exception as e:
+            seen[r] = None; errs.append(f"{r}: unreadable JSON ({e})"); continue
+        def walk(o):
+            if isinstance(o, dict):
+                for k, v in o.items():
+                    if k == "$include":
+                        for ref in (v if isinstance(v, list) else [v]): q.append(str(ref).split("#")[0])
+                    else: walk(v)
+            elif isinstance(o, list):
+                for x in o: walk(x)
+        walk(d)
+    n = 0
+    for r, d in seen.items():
+        if not d: continue
+        def walk(o):
+            nonlocal n
+            if isinstance(o, dict):
+                a = o.get("assets")
+                if isinstance(a, dict):
+                    for aid, ent in a.items():
+                        if isinstance(ent, dict) and isinstance(ent.get("src"), str):
+                            src = ent["src"].split("#")[0].split("?")[0]
+                            if src.startswith(("http:", "https:", "data:", "//")): continue
+                            n += 1
+                            rel = os.path.normpath(os.path.join("scenes", src))
+                            if rel.startswith(".."): errs.append(f"asset {aid} in {r}: {ent['src']} escapes system/"); continue
+                            if not exists(rel): errs.append(f"asset {aid} in {r}: {ent['src']} not in publish tree")
+                for k, v in o.items():
+                    if not (k == "assets" and isinstance(v, dict)): walk(v)
+            elif isinstance(o, list):
+                for x in o: walk(x)
+        walk(d)
+    return errs, n, len(seen)
+
+def live_tree_files(sha):
+    """Set of paths under system/ in the live tree at sha (repo mirror), or None if unreadable."""
+    try:
+        r = subprocess.run(["git", "-C", MIRROR, "ls-tree", "-r", "--name-only", sha, SYS_PREFIX.rstrip("/")],
+                           capture_output=True, text=True, timeout=120)
+    except Exception:
+        return None
+    if r.returncode != 0: return None
+    return {l[len(SYS_PREFIX):] for l in r.stdout.splitlines() if l.startswith(SYS_PREFIX)}
+
+def publish_exists(tree, m):
+    """exists() over load_tree + manifest files + live tree at base_live_sha. None if base unreadable."""
+    live = live_tree_files(str(m.get("base_live_sha", "")))
+    if live is None: return None
+    pkg = {f.get("path", "")[len(SYS_PREFIX):] for f in m.get("files", []) if f.get("path", "").startswith(SYS_PREFIX)
+           and not f.get("delete")}
+    gone = {f.get("path", "")[len(SYS_PREFIX):] for f in m.get("files", []) if f.get("delete")}
+    def ex(rel):
+        if rel in gone: return False
+        return rel in pkg or os.path.isfile(os.path.join(tree, rel)) or rel in live
+    return ex
+
 def load_test(tree):
     """Run the player's scene load on a local system/ tree. Returns (ok, line)."""
     player = os.path.join(tree, "compiler/v2/player.js")
@@ -238,6 +321,15 @@ def check(m):
                 elif f.get("new_blob_sha") and gsha(td) != f["new_blob_sha"]:
                     errs.append(f"{p}: load_tree copy != new_blob_sha")
             if not errs:
+                ex = m.get("_exists") or publish_exists(tree, m)
+                if ex is None:
+                    errs.append(f"asset-ref gate: live tree at base_live_sha {m.get('base_live_sha')} unreadable in mirror "
+                                f"{MIRROR} (git fetch it) - fail closed")
+                else:
+                    aerr, an, af = asset_ref_errors(tree, ex)
+                    if aerr: errs += ["asset-ref: " + e for e in aerr[:25]] + ([f"asset-ref: +{len(aerr)-25} more"] if len(aerr) > 25 else [])
+                    else: m["_assetref_line"] = f"{an} asset refs in {af} scene files all present"
+            if not errs:
                 ok, line = load_test(tree)
                 if not ok: errs.append("player scene load FAILED: " + line)
                 else: m["_load_line"] = line
@@ -250,7 +342,7 @@ def run(m):
     n = len(m.get("files", []))
     print(f"PASS {m['change_id']}: curated live commit allowed for main, "
           f"{n} file(s) on base {m['base_live_sha']}, full-tree validated; "
-          f"player load: {m.get('_load_line', 'n/a (no-op)')}; "
+          f"player load: {m.get('_load_line', 'n/a (no-op)')}; asset refs: {m.get('_assetref_line', 'n/a')}; "
           f"no merge/rebase/cherry-pick")
     return 0
 
@@ -268,7 +360,7 @@ def selftest():
         shutil.copy(os.path.join(fx, "compiler/v2/player.js"), os.path.join(T, "compiler/v2/player.js"))
         shutil.copy(os.path.join(fx, "scenes", ROOT), os.path.join(T, "scenes", ROOT))
         shutil.copytree(os.path.join(fx, "scenes/section-zero"), os.path.join(T, "scenes/section-zero"))
-    good = dict(base, load_tree=T, files=[{"path": "section-zero/muse-polish/tools/music_fill.py",
+    good = dict(base, load_tree=T, _exists=lambda rel: True, files=[{"path": "section-zero/muse-polish/tools/music_fill.py",
                               "base_blob_sha": "a" * 40, "local_file": tmp}])
     if have_fx:
         cases.append(("curated tool file + current live tree loads -> passes", good, 0))
@@ -301,8 +393,32 @@ def selftest():
             C = tempfile.mkdtemp(prefix="lp_old_"); shutil.rmtree(C); shutil.copytree(T, C)
             shutil.copy(old, os.path.join(C, "compiler/v2/player.js"))
             cases.append(("planted 07:40 state: player without word-anchor resolver -> refused", dict(good, load_tree=C), 2))
+        # planted asset-ref cases (M-LIVE-MISSING-ASSET 18:12): every src present -> clear; one referenced asset
+        # absent from load_tree + package + live tree -> refused, naming it
+        allsrc = []
+        def _ex_all(rel): allsrc.append(rel); return True
+        asset_ref_errors(T, _ex_all)
+        drop = allsrc[len(allsrc) // 2] if allsrc else None
+        cases.append(("asset-ref: all referenced assets present -> passes", dict(good, _exists=lambda rel: True), 0))
+        if drop:
+            ae = check(dict(good, _exists=lambda rel, d=drop: rel != drop))
+            c = any("asset-ref" in e and drop.split("/")[-1] in e for e in ae)
+            print(f"{'ok' if c else 'FAIL'}: planted one referenced asset removed ({drop}) -> refused naming it"); ok_ar = c
+        else:
+            print("FAIL: fixture has no asset refs"); ok_ar = False
+        cases.append(("asset-ref: base live tree unreadable -> fail closed",
+                      dict(good, _exists=None, base_live_sha="0" * 40), 2))
     else:
+        ok_ar = True
         print("WARN: no scene_load fixture tree at", fx, "- load cases skipped (set SCENE_LOAD_FIXTURE)")
+    # real regression (when the mirror has them): U3 publish 191a5f968df lacked the runabout PNGs; hotfix c20698e83bb
+    for sha, want in (("191a5f968df", 2), ("c20698e83bb", 0)):
+        res = assetrefs_sha(sha)
+        if res is None:
+            print(f"WARN: mirror lacks {sha}; real regression case skipped"); continue
+        e, n, f = res
+        c = len(e) == want and (want == 0 or all("J0019-runabout-film" in x for x in e))
+        print(f"{'ok' if c else 'FAIL'}: real tree {sha}: {len(e)} missing of {n} refs (want {want}) {e[:2]}"); ok_ar &= c
     # planted verdict cases (U4-UNIT-SR2, 03:37 publish): scene change for a unit whose latest UNIT verdict is FAIL
     V = tempfile.mkdtemp(prefix="lp_vd_"); R = tempfile.mkdtemp(prefix="lp_rl_")
     open(os.path.join(V, "U4-UNIT-SR2.md"), "w").write(
@@ -321,7 +437,7 @@ def selftest():
         "- reviewed_at: 2026-12-19 23:00 EST\n- fix reviewed: FIX-B043-HOUSEBOAT\n")
     ve = verdict_errors(dict(scn, units=["U4"]), V + "/", R + "/")
     print(f"{'ok' if not ve else 'FAIL'}: U4-UNIT-SR3 PASS citing SR2 + fix -> verdict gate clear {ve}")
-    ok = not ve
+    ok = not ve and ok_ar
     # planted stretch cases (Hadi 2026-12-20 14:03, stretch 1 = B046-B050): named
     # beats judged exactly; uncited unnamed B051 must not block; named FAIL /
     # uncited / missing named beat refuses. Whole-unit gate unchanged above.
@@ -392,9 +508,100 @@ def selftest():
     print("SELFTEST", "PASS" if ok else "FAIL", f"{len(cases)+len(vcases)+2} cases")
     return 0 if ok else 1
 
+def assetrefs_sha(sha):
+    """Asset-ref audit of the live tree at sha straight from the mirror (JSON extracted to a scratch dir, file
+    existence from git ls-tree; no asset bytes copied). Returns (errs, n_refs, n_files) or None."""
+    files = live_tree_files(sha)
+    if files is None: return None
+    D = tempfile.mkdtemp(prefix="lp_ar_", dir=os.path.expanduser("~/workspace/scratch"))
+    try:
+        js = [SYS_PREFIX + f for f in files if f.startswith("scenes/") and f.endswith(".json") and "/assets/" not in f]
+        a = subprocess.run(["git", "-C", MIRROR, "archive", sha] + js, capture_output=True, timeout=300)
+        if a.returncode != 0: return None
+        subprocess.run(["tar", "-x", "-C", D], input=a.stdout, check=True)
+        return asset_ref_errors(os.path.join(D, SYS_PREFIX), lambda rel: rel in files)
+    finally:
+        shutil.rmtree(D, ignore_errors=True)
+
+def playercheck(sha, timeout_s=1500):
+    """Real player on the public launcher pinned to sha; 0 only if museLive.ready with 0 missing/notLoaded/failed."""
+    import fcntl, time
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError:
+        print("REFUSED playercheck: playwright missing - run with ~/workspace/tools/venv-capture/bin/python"); return 2
+    lockp = os.path.expanduser("~/workspace/goals/section-zero-polish-through-language-space/hidden_files/video_build/capture.lock")
+    full = subprocess.run(["git", "-C", MIRROR, "rev-parse", sha], capture_output=True, text=True).stdout.strip()
+    if SHA.match(full or ""): sha = full
+    lk = open(lockp, "w"); w = time.time(); fcntl.flock(lk, fcntl.LOCK_EX)
+    print(f"capture lock after {time.time()-w:.0f}s", flush=True)
+    try:
+        fails = []; errs = []
+        try:
+          with sync_playwright() as pw:
+              b = pw.chromium.launch(executable_path="/opt/hatch/bin/hatch-chromium-sandbox",
+                                     args=["--no-sandbox", "--disable-dev-shm-usage"])
+              p = b.new_context(viewport={"width": 1280, "height": 720}).new_page()
+              import urllib.request, urllib.error
+              def proxy(route):  # the sandboxed Chromium has no network of its own; fetch on its behalf
+                  u = route.request.url
+                  if not u.startswith("http"): return route.continue_()
+                  try:
+                      r = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0",
+                          "Accept": route.request.headers.get("accept", "*/*")}), timeout=60)
+                      h = {"access-control-allow-origin": "*"}
+                      ct = r.headers.get("content-type")
+                      if ct: h["content-type"] = ct
+                      elif u.split("?")[0].endswith(".json"): h["content-type"] = "application/json"
+                      route.fulfill(status=r.status, body=r.read(), headers=h)
+                  except urllib.error.HTTPError as e:
+                      route.fulfill(status=e.code, body=e.read() or b"", headers={"access-control-allow-origin": "*"})
+                  except Exception as e:
+                      route.fulfill(status=599, body=str(e))
+              p.route("**/*", proxy)
+              p.on("response", lambda r: fails.append(f"{r.status} {r.url}") if r.status >= 400 else None)
+              p.on("pageerror", lambda e: errs.append(str(e)))
+              p.goto(f"https://hadi-nayebi.github.io/section-zero/?sha={sha}", timeout=600000)
+              p.wait_for_function("window.museLive && window.museLive.ready || window.museError", timeout=timeout_s * 1000)
+              info = p.evaluate("(() => { const s = window.museLive || {}; return {err: window.museError ? String(window.museError) : null,"
+                                " assets: s.assets, missing: s.missing || [], notLoaded: s.notLoaded || [], failed: s.failedFetches || 0,"
+                                " loadSeconds: s.loadSeconds}; })()")
+              b.close()
+        except Exception as e:
+            print(f"REFUSED playercheck {sha}: player did not load: {str(e).splitlines()[0][:300]}"); return 2
+    finally:
+        fcntl.flock(lk, fcntl.LOCK_UN); lk.close()
+    bad = info["err"] or info["missing"] or info["notLoaded"] or info["failed"]
+    a404 = [f for f in fails if f.startswith("404") and re.search(r"\.(png|webp|jpe?g|gif|svg|mp3|wav|ogg|m4a|json)(\?|$)", f)]
+    line = (f"{sha}: assets {info['assets']} load {info.get('loadSeconds') or 0:.0f}s missing {len(info['missing'])} "
+            f"notLoaded {len(info['notLoaded'])} failed {info['failed']} err {info['err']} asset404 {len(a404)}")
+    if bad:
+        print("REFUSED playercheck " + line + " :: " + json.dumps({"missing": info["missing"][:20], "notLoaded": info["notLoaded"][:20], "404": a404[:10]}))
+        return 2
+    print("PASS playercheck " + line); return 0
+
 if __name__ == "__main__":
     if sys.argv[1:] == ["--selftest"]:
         sys.exit(selftest())
     if len(sys.argv) == 3 and sys.argv[1] == "check":
         sys.exit(run(json.load(open(sys.argv[2]))))
+    if len(sys.argv) in (3, 4) and sys.argv[1] == "assetrefs":
+        if len(sys.argv) == 4:
+            files = live_tree_files(sys.argv[3])
+            if files is None: print("REFUSED: sha not in mirror"); sys.exit(2)
+            ex = lambda rel: rel in files or os.path.isfile(os.path.join(sys.argv[2], rel))
+        else: ex = None
+        e, n, f = asset_ref_errors(sys.argv[2], ex)
+        print(("REFUSED" if e else "PASS") + f" assetrefs: {f} scene files, {n} asset refs, {len(e)} missing")
+        for x in e: print("  " + x)
+        sys.exit(2 if e else 0)
+    if len(sys.argv) == 3 and sys.argv[1] == "assetrefs-sha":
+        res = assetrefs_sha(sys.argv[2])
+        if res is None: print("REFUSED: sha not in mirror"); sys.exit(2)
+        e, n, f = res
+        print(("REFUSED" if e else "PASS") + f" assetrefs {sys.argv[2]}: {f} scene files, {n} asset refs, {len(e)} missing")
+        for x in e: print("  " + x)
+        sys.exit(2 if e else 0)
+    if len(sys.argv) == 3 and sys.argv[1] == "playercheck":
+        sys.exit(playercheck(sys.argv[2]))
     print(__doc__); sys.exit(2)
