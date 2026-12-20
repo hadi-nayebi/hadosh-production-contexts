@@ -1,0 +1,10 @@
+session_id: ctx-worker-20261219-2101-a
+21:01:38 step 0 DECIDE stamp 2101 from local time
+21:02:00 step 1 RUN git fetch + lane_wake claim + asks seen/open/lens
+21:05:00 step 1 EXIT 0 claimed PDF-PANEL-IMAGE-U9S2P6-noema-R59 fetch128 config
+21:05:00 step 2 RUN read instructions file
+21:07:00 step 3 DECIDE instance HELD 21:04 do-not-run, no generation; run checks for evidence
+21:07:00 step 3 RUN jobs.py run-checks PDF-PANEL-IMAGE-U9S2P6-noema-R59
+21:07:41 step 3 EXIT 1 checks 1/5 composition only, plate absent by hold
+21:08:00 step 4 RUN write TLDR + jobcommit TLDR-2101
+21:08:30 step 4 EXIT 0 TLDR written

@@ -1,0 +1,27 @@
+session_id: prod-worker-20261219-2052-a1
+20:52:54 step 1 RUN date; ls type/lane_wake/asks; sed OPS-LANE-WAKEUP.md
+20:52:54 step 1 EXIT 0 type v15 read
+20:53:00 step 2 RUN asks seen/open/lens --job sz-prod-lane-tldr; ls lane_wakeup/Production
+20:53:05 step 2 EXIT 0 36 asks open all REPEATED; lens production
+20:53:10 step 3 RUN git fetch --depth 1500 origin muse/sz-jobs; lane_wake --lane Production --worker Production-2052 --side ravi --run-kind production --claim
+20:55:47 step 3 EXIT 0 fetch 449db31b8669; CLAIMED PDF-SEG-CONTEXT-U12S6-noema-REG63 other-side 17m resp-debt 6
+20:55:50 step 4 RUN census job_instances lifecycle by run_kind
+20:56:07 step 4 EXIT 0 production DONE267 HELD37 0 claimable/submitted; test IN_REVIEW3 SUBMITTED1 CLAIMABLE1(noema REG63)
+20:56:10 step 5 RUN read instructions file Production-2052-PDF-SEG-CONTEXT-U12S6-noema-REG63.md in full
+20:56:30 step 5 EXIT 0 objective/targets/history/standards/skill/type read
+20:56:34 step 6 RUN sed instance front matter; hash-object 3 sources; deps lifecycle; segments S5/S6/S7
+20:57:00 step 6 EXIT 0 3/3 pins match; deps DONE/DONE; S6 P13 B102 P14 B102.1 no consolidations
+20:57:05 step 7 RUN grep transcript B101-B102.3; read history files REG47 pair, TestB 1430 wake+logs, 1616 log, _later/PDF-SEG-CONTEXT.md
+20:57:40 step 7 EXIT 0 exact balloon/visual lines; embellishment + standards-subset lessons noted; paired ravi REG63 pack not read
+20:57:45 step 8 RUN git rev-parse FETCH_HEAD blobs for 3 sources under section-zero/jobs/
+20:57:50 step 8 EXIT 0 blobs equal pins at 449db31b86696a219d92a8da0b6ad657eb93fa93
+20:58:00 step 9 RUN write context_pack.md + submit.md; deliverable checks verbatim
+20:58:27 step 9 EXIT 1 check1 whole-group 13-arrows claim missing; check2 PASS
+DECIDE add exact V1 13-arrows claim cited standards, no other change
+20:58:40 step 10 RUN insert V1 claim; rerun both deliverable checks
+20:59:09 step 10 EXIT 0 checks 2/2 PASS
+20:59:20 step 11 RUN jobs.py seal PDF-SEG-CONTEXT-U12S6-noema-REG63 --by Production-2052 --output context_pack.md
+20:59:59 step 11 EXIT 0 SUBMITTED ENG-seal-20594271 queued own 4.7min
+21:00:10 step 12 RUN asks.py add WORKER allocation C188 D64 17m claim (first resp picker refused, allocation accepted)
+21:00:24 step 12 EXIT 0 A-1553
+21:00:40 step 13 RUN write TLDR 20261219-2052.md + session log; jobcommit TLDR-P2052

@@ -23,6 +23,25 @@ WATCH_GRACE=${SZ_WATCH_GRACE:-300}
 SELF=$(readlink -f "$0")
 wlog() { echo "$(date '+%F %T') $*" >> "$HID/watch.log"; }
 LAST_HELD=""
+# SPRINT-2041: pidfile lost while the loop lives (restart_if_stale rm after a
+# kill the loop survived) made every reader call the pusher dead: the
+# pre-race-fix watchdog spawned a refused duplicate every 15s poll (162 in
+# pusher.out by 20:46), liveness FAILed "no pid", and restart_if_stale
+# no-opped on the missing file so stale code never restarted. The loop-lock
+# holder + fresh heartbeat IS the running loop: heal the pidfile from it
+# wherever identity is read (watchdog tick, start lock, wake path).
+heal_pidfile() {
+  local _p _l _age
+  _p=$(cat "$HID/pusher.pid" 2>/dev/null)
+  [ -n "$_p" ] && kill -0 "$_p" 2>/dev/null && return 0
+  _l=$(cat "$HID/pusher-loop.lock" 2>/dev/null)
+  [ -n "$_l" ] && kill -0 "$_l" 2>/dev/null || return 1
+  _age=$(( $(date +%s) - $(stat -c %Y "$HID/heartbeat" 2>/dev/null || echo 0) ))
+  [ "$_age" -lt 1200 ] || return 1
+  echo "$_l" > "$HID/pusher.pid"
+  wlog "healed pusher.pid from loop lock: $_l (heartbeat ${_age}s)"
+  return 0
+}
 start_pusher() { # respects STOP only; held logged once per state, not per poll
   # ENG-PUSHER-RACE-1955: supervisor wake + watchdog both saw a dead
   # pidfile at 19:39 and each started a loop 1s apart; the duplicates
@@ -36,7 +55,7 @@ start_pusher() { # respects STOP only; held logged once per state, not per poll
   local _lpid; _lpid=$(cat "$HID/pusher-loop.lock" 2>/dev/null)
   if [ -n "$_lpid" ] && kill -0 "$_lpid" 2>/dev/null; then
     local _lage=$(( $(date +%s) - $(stat -c %Y "$HID/heartbeat" 2>/dev/null || echo 0) ))
-    if [ "$_lage" -lt 1200 ]; then flock -u 8; exec 8>&-; return 0; fi
+    if [ "$_lage" -lt 1200 ]; then heal_pidfile; flock -u 8; exec 8>&-; return 0; fi
   fi
   if [ -n "$_pid" ] && kill -0 "$_pid" 2>/dev/null && [ "$_pid" != "$$" ]; then
     local _age=$(( $(date +%s) - $(stat -c %Y "$HID/heartbeat" 2>/dev/null || echo 0) ))
@@ -74,6 +93,7 @@ _start_pusher_locked() {
 }
 check_once() { # one watchdog tick: restart iff pid dead, or alive with heartbeat >1200s
   local pid age started since
+  heal_pidfile   # SPRINT-2041: lost pidfile != dead loop (see heal_pidfile)
   pid=$(cat "$HID/pusher.pid" 2>/dev/null)
   started=$(awk '{print $1}' "$HID/watch_started" 2>/dev/null); since=$(( $(date +%s) - ${started:-0} ))
   if [ -n "$pid" ] && kill -0 "$pid" 2>/dev/null; then
@@ -102,21 +122,48 @@ check_once() { # one watchdog tick: restart iff pid dead, or alive with heartbea
   fi
   start_pusher
 }
+# SPRINT-2041: the 20:46 duplicate-spawn storm ran on a watchdog started
+# 19:22 EST, before the 20:23 race fix landed; ensure_watcher only restarted
+# it on a stale watch.heartbeat, which the old code stamped fine, so the fix
+# sat in the file while the old loop kept spawning. Same REV-1513 rule as
+# restart_if_stale, applied to the watcher itself: script newer than the
+# watcher process = restart it. Pure decision fn so the selftest can plant it.
+watcher_needs_restart() { # wage pid_age self_mtime watcher_start_epoch -> reason or empty
+  if [ "$3" -gt "$4" ] && [ "$4" -gt 0 ]; then echo "stale-code (script newer than watcher)"; return; fi
+  if [ "$1" -gt 120 ] && [ "$2" -ge 120 ]; then echo "watch.heartbeat ${1}s stale"; return; fi
+  echo ""
+}
 ensure_watcher() { # single detached --watch loop; flock inside it is the real guard
-  local wpid wage; wpid=$(cat "$HID/watch.pid" 2>/dev/null)
+  local wpid wage wstart reason; wpid=$(cat "$HID/watch.pid" 2>/dev/null)
   if [ -n "$wpid" ] && kill -0 "$wpid" 2>/dev/null; then
     # A-1131: a watcher started before watch.heartbeat existed never stamps;
     # missing/stale stamp (>120s, pidfile itself older than that) = stale-code
     # watcher: restart it so the liveness stamp starts. A just-started watcher
     # stamps on its first loop iteration, well inside 120s.
     wage=$(( $(date +%s) - $(stat -c %Y "$HID/watch.heartbeat" 2>/dev/null || echo 0) ))
-    [ "$wage" -le 120 ] && return 0
-    [ $(( $(date +%s) - $(stat -c %Y "$HID/watch.pid" 2>/dev/null || echo 0) )) -lt 120 ] && return 0
-    echo "watchdog pid $wpid watch.heartbeat ${wage}s stale: restarting watcher (A-1131)"
+    wstart=$(date -d "$(ps -o lstart= -p "$wpid" 2>/dev/null)" +%s 2>/dev/null || echo 0)
+    reason=$(watcher_needs_restart "$wage" "$(( $(date +%s) - $(stat -c %Y "$HID/watch.pid" 2>/dev/null || echo 0) ))" \
+             "$(stat -c %Y "$SELF" 2>/dev/null || echo 0)" "$wstart")
+    [ -z "$reason" ] && return 0
+    echo "watchdog pid $wpid $reason: restarting watcher (A-1131/SPRINT-2041)"
     kill "$wpid" 2>/dev/null; sleep 1
   fi
-  setsid nohup bash "$SELF" --watch >> "$HID/watch.log" 2>&1 < /dev/null &
-  echo "pusher watchdog started (launcher pid $!, poll ${WATCH_POLL}s)"
+  # SPRINT-2041: spawn-and-hope left no watcher when the old watcher's
+  # lock-holding child outlived the kill by seconds. Wait for the new
+  # watcher to prove itself (watch.pid changed + alive), retrying the spawn
+  # while the lock drains; bounded 20s.
+  local _old="$wpid" _i _np
+  for _i in $(seq 1 40); do
+    _np=$(cat "$HID/watch.pid" 2>/dev/null)
+    if [ -n "$_np" ] && [ "$_np" != "$_old" ] && kill -0 "$_np" 2>/dev/null; then
+      echo "pusher watchdog up pid $_np (poll ${WATCH_POLL}s)"; return 0; fi
+    if [ $(( _i % 10 )) = 1 ]; then
+      SZ_GITQ_HID="$HID" SZ_WATCH_POLL="$WATCH_POLL" setsid nohup bash "$SELF" --watch >> "$HID/watch.log" 2>&1 < /dev/null &
+      echo "pusher watchdog started (launcher pid $!, poll ${WATCH_POLL}s)"
+    fi
+    sleep 0.5
+  done
+  echo "pusher watchdog FAILED to start within 20s (watch.pid '${_np:-none}')"
 }
 # A-1131: external liveness proof on every wake (independent of the watchdog):
 # pusher pid+heartbeat and watchdog pid+watch.heartbeat, stamp HID/liveness.json.
@@ -135,15 +182,33 @@ if [ "$1" = "--watch" ]; then
   # context/pusher_liveness.py (independent path, run on every wake below)
   # proves pusher pid+heartbeat AND watchdog pid+stamp alive and writes
   # HID/liveness.json for any cron/wake to read. Full note in that file.
-  while true; do echo "$(date +%s) $$" > "$HID/watch.heartbeat"; check_once; sleep "$WATCH_POLL"; done
+  # SPRINT-2041: stamp liveness.json every poll from the watchdog, not only
+  # on wakes. The stamp froze at 20:05 while wakes died before liveness_check
+  # (comm-audit/flock ahead of it), so "stale FAIL" repeated for 40 min with
+  # no fresh evidence either way. A fresh stamp each 15s poll makes stale
+  # mean the watchdog itself is dead -- the joint-death alarm A-1131 wanted.
+  while true; do echo "$(date +%s) $$" > "$HID/watch.heartbeat"; check_once
+    python3 "$(dirname "$SELF")/pusher_liveness.py" --check --hid "$HID" >/dev/null 2>&1 || true
+    # SPRINT-2041: sleep must not inherit watch.lock (fd 9): killing the
+    # watcher left its sleep child holding the lock up to a full poll, so
+    # the replacement watcher exited "another watcher holds the lock" and
+    # none remained (02:00 live).
+    sleep "$WATCH_POLL" 9>&-; done
 fi
 if [ "$1" = "--selftest-watch" ]; then
   # Planted test (A-446): fake pusher in a scratch HID; kill it; the watchdog
   # must restart it inside the bound; alive must not double-start; STOP must hold.
   T=$(mktemp -d ~/workspace/scratch/a446-watch-test.XXXXXX); fail=0
+  # SPRINT-2041 plants: stale-code watcher decision, both ways.
+  [ -n "$(watcher_needs_restart 5 9999 2000 1000)" ] || { echo "FAIL 9 stale-code watcher not flagged"; fail=1; }
+  [ -z "$(watcher_needs_restart 5 9999 1000 2000)" ] || { echo "FAIL 9 fresh-code watcher flagged"; fail=1; }
+  [ -n "$(watcher_needs_restart 999 9999 1000 2000)" ] || { echo "FAIL 9 stale-heartbeat watcher not flagged"; fail=1; }
+  [ -z "$(watcher_needs_restart 999 10 1000 2000)" ] || { echo "FAIL 9 just-started watcher flagged"; fail=1; }
+  [ "$fail" = 0 ] && echo "watcher stale-code decision: planted both ways"
   cat > "$T/fake_pusher.sh" <<'EOF'
 #!/bin/bash
 echo $$ > "$SZ_GITQ_HID/pusher.pid"
+echo $$ > "$SZ_GITQ_HID/pusher-loop.lock"
 n=$(cat "$SZ_GITQ_HID/starts" 2>/dev/null || echo 0); echo $((n+1)) > "$SZ_GITQ_HID/starts"
 # A-628 plant mode: alive, pid written, heartbeat never touched (first cycle in fetch)
 if [ -f "$SZ_GITQ_HID/no_heartbeat" ]; then while true; do sleep 1; done; fi
@@ -158,6 +223,16 @@ EOF
   [ -n "$pid1" ] && kill -0 "$pid1" 2>/dev/null || { echo "FAIL 1 fake pusher never started"; fail=1; }
   sleep 3; pid_same=$(cat "$T/pusher.pid")
   [ "$pid_same" = "$pid1" ] || { echo "FAIL 2 double-start while alive ($pid1 -> $pid_same)"; fail=1; }
+  # SPRINT-2041 plant: pidfile deleted under a live loop (the 20:05-20:46
+  # storm shape). Watchdog must heal it from the loop lock and NOT spawn.
+  s_heal=$(cat "$T/starts"); rm -f "$T/pusher.pid"; sleep 3
+  if [ "$(cat "$T/pusher.pid" 2>/dev/null)" = "$pid1" ] && [ "$(cat "$T/starts")" = "$s_heal" ]; then
+    echo "pidfile heal: lost pidfile restored from loop lock, no duplicate spawn"
+  else echo "FAIL 10 pidfile not healed / duplicate spawned (pidfile '$(cat "$T/pusher.pid" 2>/dev/null)', starts $s_heal -> $(cat "$T/starts"))"; fail=1; fi
+  # SPRINT-2041 plant: watch loop stamps liveness.json itself, fresh.
+  if [ -f "$T/liveness.json" ] && [ $(( $(date +%s) - $(stat -c %Y "$T/liveness.json") )) -lt 10 ]; then
+    echo "liveness stamp: watch loop stamps fresh liveness.json"
+  else echo "FAIL 11 no fresh liveness.json from watch loop"; fail=1; fi
   t0=$(date +%s); kill -9 "$pid1" 2>/dev/null; pid2=""
   for i in $(seq 1 40); do sleep 0.5; p=$(cat "$T/pusher.pid" 2>/dev/null)
     if [ -n "$p" ] && [ "$p" != "$pid1" ] && kill -0 "$p" 2>/dev/null; then pid2=$p; break; fi; done
@@ -192,9 +267,18 @@ EOF
   kill "$(cat "$T/watch.pid" 2>/dev/null)" 2>/dev/null; sleep 2
   if flock -n "$T/watch.lock" -c true; then echo "watch.lock free after watcher death (pusher holds no lock fd)"
   else echo "FAIL 8 pusher inherited watch.lock; replacement watcher cannot start"; fail=1; fi
+  # SPRINT-2041 plant: ensure_watcher actually leaves a live replacement
+  # watcher (spawn-and-hope exited on the draining lock, 02:00 live).
+  HID="$T"; WATCH_POLL=1; _oldw=$(cat "$T/watch.pid" 2>/dev/null)
+  ensure_watcher >/dev/null
+  _neww=$(cat "$T/watch.pid" 2>/dev/null)
+  if [ -n "$_neww" ] && [ "$_neww" != "$_oldw" ] && kill -0 "$_neww" 2>/dev/null; then
+    echo "ensure_watcher: replacement watcher live pid $_neww"
+  else echo "FAIL 12 ensure_watcher left no live watcher (pid '${_neww:-none}')"; fail=1; fi
+  kill "$_neww" 2>/dev/null
   pkill -f "$T/fake_pusher.sh" 2>/dev/null
   echo "--- watch.log ---"; cat "$T/watch.log"
-  [ "$fail" = 0 ] && echo "pusher watchdog selftest PASS 8/8" || echo "pusher watchdog selftest FAIL"
+  [ "$fail" = 0 ] && echo "pusher watchdog selftest PASS 12/12" || echo "pusher watchdog selftest FAIL"
   rm -rf "$T"; exit $fail
 fi
 # REV-1143 L-567: expired waiting dl scan on every wake (gate only fired on commit-set; restart orphaned dl11:30 rows x3)
@@ -211,7 +295,13 @@ restart_if_stale() { # pidfile script
   [ -f "$1" ] || return 0; _pid=$(cat "$1" 2>/dev/null); kill -0 "$_pid" 2>/dev/null || return 0
   _start=$(date -d "$(ps -o lstart= -p "$_pid" 2>/dev/null)" +%s 2>/dev/null) || return 0
   _mtime=$(stat -c %Y "$2" 2>/dev/null) || return 0
-  if [ "$_mtime" -gt "$_start" ]; then echo "stale-code restart: $2 newer than pid $_pid, restarting"; kill "$_pid" 2>/dev/null; sleep 2; [ "$(cat "$1" 2>/dev/null)" = "$_pid" ] && rm -f "$1"; fi
+  if [ "$_mtime" -gt "$_start" ]; then echo "stale-code restart: $2 newer than pid $_pid, restarting"; kill "$_pid" 2>/dev/null; sleep 2
+    # SPRINT-2041: never rm the pidfile of a process that survived the kill --
+    # that orphaned identity is what spawned the duplicate storm. Escalate,
+    # and only remove the file once the pid is proven dead.
+    if kill -0 "$_pid" 2>/dev/null; then kill -9 "$_pid" 2>/dev/null; sleep 1; fi
+    if kill -0 "$_pid" 2>/dev/null; then echo "stale-code restart: pid $_pid survived SIGKILL, pidfile kept"; else [ "$(cat "$1" 2>/dev/null)" = "$_pid" ] && rm -f "$1"; fi
+  fi
 }
 # FIX-2235: the ONE staging writer for muse/sz-next (lock-guarded: a second copy exits at once)
 SW=~/workspace/goals/section-zero-polish-through-language-space/hidden_files/stage
@@ -221,6 +311,7 @@ if ! { [ -f "$SW/writer.pid" ] && kill -0 "$(cat "$SW/writer.pid")" 2>/dev/null;
   GH_CALLER=stage-writer setsid nohup python3 ~/workspace/section-zero/polish/plans/context/stage_writer.py --loop 300 >> "$SW/writer.out" 2>&1 < /dev/null &
   echo $! > "$SW/writer.pid"; echo "stage writer started pid $!"
 fi
+heal_pidfile   # SPRINT-2041: identity first, or restart_if_stale no-ops on a lost pidfile
 restart_if_stale "$HID/pusher.pid" "$P"
 # PUSHER-INCOMPLETEREAD-0405 (row 38284): pusher imports branchsync once; a
 # branchsync-only fix never reaches the running loop unless it also restarts.

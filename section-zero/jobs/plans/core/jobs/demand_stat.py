@@ -39,10 +39,21 @@ Output: 4 demand lines (paste above the audit marker) + one 'audit:' source line
 (paste below the '— audit' marker; it carries the git sha).
   demand_stat.py selftest
 """
-import json, re, subprocess, sys, time, datetime as dt
+import json, os, re, subprocess, sys, time, datetime as dt
 
 REPO = "/home/hatch/workspace/section-zero/repo"
 PREFIX = "section-zero/jobs/plans/"
+# SPRINT-2041/A-1046: one cat-file --batch over all ~2600 instance blobs
+# (partial-clone lazy fetch per blob, load ~12) blew its 45s timeout and the
+# sprint demand line crashed with no output. Parsed instances are now cached
+# by BLOB SHA (content-addressed: a hit is exact, never stale -- the tree at
+# the pinned ref decides which shas count), misses fetch in chunks under an
+# overall deadline, and the cache saves after every chunk so a timed-out
+# cold run still leaves progress. Report-time freshness is unchanged: ref is
+# pinned fresh, ls-tree is fresh, only unchanged blob parses are reused.
+CACHE_PATH = os.environ.get("SZ_DEMAND_CACHE", os.path.join(REPO, ".git", "demand_stat_cache.json"))
+BATCH_CHUNK = 128
+BATCH_DEADLINE_S = 40
 DEFAULT_SINCE = "2026-12-17T17:48:00+00:00"
 TARGET = 100
 DEAD = {"INVALIDATED", "KILLED", "CANCELLED"}
@@ -383,55 +394,123 @@ def count(insts, since, fonts_of=None):
     return sides, pairs, one_sided
 
 
-def _batch(ref, paths):
-    """cat-file --batch for paths at ref -> (parsed instances, missing paths)."""
-    inp = "".join("%s:%s\n" % (ref, p) for p in paths)
-    out = subprocess.run(["git", "-C", REPO, "cat-file", "--batch"], input=inp.encode(),
-                         capture_output=True, check=True, timeout=45).stdout
-    insts, missing, i = [], [], 0
+def _cache_load(path=None):
+    try:
+        c = json.load(open(path or CACHE_PATH))
+        return {"inst": c.get("inst", {}), "fonts": c.get("fonts", {})}
+    except Exception:
+        return {"inst": {}, "fonts": {}}
+
+
+def _cache_save(cache, keep_inst=None, path=None):
+    """Atomic save; prune instance entries to the current tree's shas."""
+    path = path or CACHE_PATH
+    if keep_inst is not None:
+        # prune in place: _load_paths holds a reference to cache["inst"] and
+        # keeps updating it between chunk saves; rebinding here froze the
+        # saved cache at the first chunk (512/2622 after 4 runs, SPRINT-2041)
+        for k in [k for k in cache["inst"] if k not in keep_inst]:
+            del cache["inst"][k]
+    try:
+        tmp = path + ".tmp%d" % os.getpid()
+        with open(tmp, "w") as f:
+            json.dump(cache, f)
+        os.replace(tmp, path)
+    except OSError:
+        pass   # cache is an accelerator; a failed save never fails the count
+
+
+def _batch(shas, timeout, run=subprocess.run):
+    """cat-file --batch for blob shas -> ({sha: parsed|None}, missing shas)."""
+    inp = "".join("%s\n" % s for s in shas)
+    out = run(["git", "-C", REPO, "cat-file", "--batch"], input=inp.encode(),
+              capture_output=True, check=True, timeout=timeout).stdout
+    got, missing, i, order = {}, [], 0, list(shas)
     while i < len(out):
         nl = out.index(b"\n", i)
         hdr = out[i:nl].split()
+        want = order.pop(0) if order else "?"
         if len(hdr) < 3 or hdr[1] == b"missing":
             # TLDR-1932b: missing used to be skipped silently. In the
             # blob:none partial-clone mirror that turned a lazy-fetch
             # failure into a plausible-looking 0/100 minted (19:40/19:43,
             # stars ? from the same cause on the ledger blob).
-            missing.append(hdr[0].decode("utf-8", "replace").split(":", 1)[-1] if hdr else "?")
+            missing.append(want)
             i = nl + 1
             continue
         size = int(hdr[2])
         body = out[nl + 1:nl + 1 + size].decode("utf-8", "replace")
         i = nl + 1 + size + 1
-        d = parse(body)
-        if d:
-            insts.append(d)
-    return insts, missing
+        got[hdr[0].decode()] = parse(body)
+    return got, missing
 
 
-def _load_paths(ref, paths, batch=_batch, sleep=time.sleep):
-    """All paths parsed, retrying missing blobs once; never a silent zero."""
-    insts, missing = batch(ref, paths)
-    if missing:
-        sleep(2)
-        retry, missing = batch(ref, missing)
-        insts += retry
-    if missing:
-        raise RuntimeError(
-            "demand_stat: %d/%d instance blobs missing at %s (partial-clone "
-            "lazy fetch failed, e.g. %s); refusing to print an undercount"
-            % (len(missing), len(paths), ref[:12], missing[0]))
-    return insts
+def _load_paths(entries, cache=None, batch=_batch, sleep=time.sleep,
+                deadline_s=BATCH_DEADLINE_S, clock=time.monotonic, save=_cache_save):
+    """Parsed instances for [(path, blob_sha)], cache-first, chunked, bounded.
+
+    Never a silent zero: persistent missing blobs or a blown deadline raise
+    with progress named. Cache saves after each chunk (cold-run progress
+    survives a timeout); one retry per chunk while deadline remains."""
+    cache = _cache_load() if cache is None else cache
+    inst_cache = cache.setdefault("inst", {})
+    keep = {sha for _p, sha in entries}
+    todo = [sha for _p, sha in entries if sha not in inst_cache]
+    todo = list(dict.fromkeys(todo))
+    t_end = clock() + deadline_s
+    done = 0
+    for i in range(0, len(todo), BATCH_CHUNK):
+        chunk = todo[i:i + BATCH_CHUNK]
+        for attempt in (0, 1):
+            left = t_end - clock()
+            if left <= 1:
+                raise RuntimeError(
+                    "demand_stat: batch deadline %ds blown after %d/%d uncached "
+                    "blobs (cache saved; rerun resumes) -- refusing a partial count"
+                    % (deadline_s, done, len(todo)))
+            try:
+                got, missing = batch(chunk, timeout=max(2, min(20, left)))
+                break
+            except subprocess.TimeoutExpired:
+                if attempt == 1:
+                    raise RuntimeError(
+                        "demand_stat: cat-file chunk of %d blobs timed out twice "
+                        "(%d/%d uncached done, cache saved; rerun resumes)"
+                        % (len(chunk), done, len(todo)))
+                sleep(1)
+        if missing:
+            sleep(2)
+            left = t_end - clock()
+            if left <= 1:
+                raise RuntimeError("demand_stat: deadline blown retrying %d missing blobs" % len(missing))
+            got2, missing = batch(missing, timeout=max(2, min(20, left)))
+            got.update(got2)
+        if missing:
+            raise RuntimeError(
+                "demand_stat: %d/%d instance blobs missing (partial-clone "
+                "lazy fetch failed, e.g. %s); refusing to print an undercount"
+                % (len(missing), len(entries), missing[0][:12]))
+        inst_cache.update(got)
+        done += len(chunk)
+        save(cache, keep_inst=keep)
+    if todo:
+        save(cache, keep_inst=keep)
+    return [inst_cache[sha] for _p, sha in entries if inst_cache.get(sha)]
 
 
 def load(ref):
-    ls = subprocess.run(["git", "-C", REPO, "ls-tree", "--name-only", ref, PREFIX + "job_instances/"],
-                        capture_output=True, text=True, check=True, timeout=15).stdout.split()
-    paths = [p for p in ls if p.endswith(".md")]
-    if not paths:
+    ls = subprocess.run(["git", "-C", REPO, "ls-tree", ref, PREFIX + "job_instances/"],
+                        capture_output=True, text=True, check=True, timeout=15).stdout.splitlines()
+    entries = []
+    for line in ls:
+        meta, _tab, path = line.partition("\t")
+        parts = meta.split()
+        if len(parts) == 3 and path.endswith(".md"):
+            entries.append((path, parts[2]))
+    if not entries:
         raise RuntimeError("demand_stat: no instance files listed at %s under %sjob_instances/; "
                            "refusing to print 0/100" % (ref[:12], PREFIX))
-    insts = _load_paths(ref, paths)
+    insts = _load_paths(entries)
     head = subprocess.run(["git", "-C", REPO, "log", "-1", "--format=%h %cI", ref],
                           capture_output=True, text=True, timeout=15).stdout.split()
     led = {}
@@ -448,31 +527,46 @@ def load(ref):
 
 
 def git_fonts(ref):
-    """fonts_of for PDFs pinned at ref: pdffonts on the blob, cached by blob sha. Absent -> None (fail closed)."""
-    import tempfile, os
-    cache, path_cache = {}, {}
+    """fonts_of for PDFs pinned at ref: pdffonts on the blob, cached by blob
+    sha in the same persistent cache (SPRINT-2041: per-run rev-parse +
+    cat-file + pdffonts for every claimable PDF was the other unbounded
+    tail). Absent -> None (fail closed, not cached: path may exist at a
+    later ref)."""
+    import tempfile
+    cache = _cache_load()
+    fonts_cache = cache.setdefault("fonts", {})
+    path_cache = {}
     def fonts_of(path):
         if path in path_cache:
             return path_cache[path]
         gp = PREFIX + path[len("plans/"):] if path.startswith("plans/") else path
-        sha = subprocess.run(["git", "-C", REPO, "rev-parse", "--verify", "-q", "%s:%s" % (ref, gp)],
-                             capture_output=True, text=True, timeout=10).stdout.strip()
+        try:
+            sha = subprocess.run(["git", "-C", REPO, "rev-parse", "--verify", "-q", "%s:%s" % (ref, gp)],
+                                 capture_output=True, text=True, timeout=5).stdout.strip()
+        except subprocess.TimeoutExpired:
+            sha = ""
         if not sha:
             path_cache[path] = None
             return None
-        if sha not in cache:
-            data = subprocess.run(["git", "-C", REPO, "cat-file", "blob", sha], capture_output=True, timeout=25).stdout
+        if sha not in fonts_cache:
+            try:
+                data = subprocess.run(["git", "-C", REPO, "cat-file", "blob", sha],
+                                      capture_output=True, timeout=15).stdout
+            except subprocess.TimeoutExpired:
+                path_cache[path] = None
+                return None
             with tempfile.NamedTemporaryFile(suffix=".pdf", dir=os.path.expanduser("~/workspace/scratch"), delete=False) as f:
                 f.write(data); tmp = f.name
             try:
-                out = subprocess.run(["pdffonts", tmp], capture_output=True, text=True, timeout=15)
-                cache[sha] = None if out.returncode else sorted({l.split()[0].split("+")[-1] for l in out.stdout.splitlines()[2:] if l.strip()})
+                out = subprocess.run(["pdffonts", tmp], capture_output=True, text=True, timeout=10)
+                fonts_cache[sha] = None if out.returncode else sorted({l.split()[0].split("+")[-1] for l in out.stdout.splitlines()[2:] if l.strip()})
             except Exception:
-                cache[sha] = None
+                fonts_cache[sha] = None
             finally:
                 os.unlink(tmp)
-        path_cache[path] = cache[sha]
-        return cache[sha]
+            _cache_save(cache)
+        path_cache[path] = fonts_cache[sha]
+        return fonts_cache[sha]
     return fonts_of
 
 
@@ -730,18 +824,74 @@ def selftest():
     # missing-blob plants: transient missing retries to full count;
     # persistent missing raises instead of printing 0/100.
     _calls = []
-    def _flaky_batch(ref, paths):
-        _calls.append(list(paths))
-        return ([{"instance_id": p} for p in paths if len(_calls) > 1 or p != "b.md"],
-                ["b.md"] if len(_calls) == 1 else [])
-    ok13 = ok13 and len(_load_paths("abc123", ["a.md", "b.md"],
-                                    batch=_flaky_batch, sleep=lambda s: None)) == 2
+    def _flaky_batch(shas, timeout):
+        _calls.append(list(shas))
+        assert timeout and timeout <= 20, timeout   # every chunk bounded
+        return ({s: {"instance_id": s} for s in shas if len(_calls) > 1 or s != "bbb"},
+                ["bbb"] if len(_calls) == 1 else [])
+    _ent = [("a.md", "aaa"), ("b.md", "bbb")]
+    ok13 = ok13 and len(_load_paths(_ent, cache={"inst": {}, "fonts": {}},
+                                    batch=_flaky_batch, sleep=lambda s: None,
+                                    save=lambda c, keep_inst=None: None)) == 2
     try:
-        _load_paths("abc123", ["a.md"],
-                    batch=lambda r, p: ([], list(p)), sleep=lambda s: None)
+        _load_paths([("a.md", "aaa")], cache={"inst": {}, "fonts": {}},
+                    batch=lambda shas, timeout: ({}, list(shas)),
+                    sleep=lambda s: None, save=lambda c, keep_inst=None: None)
         ok13 = False
     except RuntimeError:
         pass
+    # SPRINT-2041 plants: (a) warm cache = zero batch calls (the load-proof
+    # path); (b) chunk TimeoutExpired once -> retry succeeds; (c) persistent
+    # timeout -> bounded RuntimeError naming progress, cache save attempted;
+    # (d) deadline blown mid-load -> raises, never a partial count.
+    def _no_batch(shas, timeout):
+        raise AssertionError("batch called on warm cache")
+    ok13 = ok13 and len(_load_paths(_ent, cache={"inst": {"aaa": {"x": 1}, "bbb": {"x": 2}}, "fonts": {}},
+                                    batch=_no_batch, sleep=lambda s: None,
+                                    save=lambda c, keep_inst=None: None)) == 2
+    _tc = []
+    def _timeout_once(shas, timeout):
+        _tc.append(1)
+        if len(_tc) == 1:
+            raise subprocess.TimeoutExpired("git cat-file", timeout)
+        return ({s: {"instance_id": s} for s in shas}, [])
+    ok13 = ok13 and len(_load_paths(_ent, cache={"inst": {}, "fonts": {}},
+                                    batch=_timeout_once, sleep=lambda s: None,
+                                    save=lambda c, keep_inst=None: None)) == 2
+    _saves = []
+    try:
+        _load_paths(_ent, cache={"inst": {}, "fonts": {}},
+                    batch=lambda shas, timeout: (_ for _ in ()).throw(
+                        subprocess.TimeoutExpired("git cat-file", timeout)),
+                    sleep=lambda s: None,
+                    save=lambda c, keep_inst=None: _saves.append(1))
+        ok13 = False
+    except RuntimeError as _e:
+        ok13 = ok13 and "timed out twice" in str(_e)
+    _tick = [0.0]
+    def _slow_batch(shas, timeout):
+        _tick[0] += 30   # each chunk eats 30s of the 40s deadline
+        return ({s: {"instance_id": s} for s in shas}, [])
+    try:
+        _load_paths([("p%d.md" % i, "sha%04d" % i) for i in range(BATCH_CHUNK * 3)],
+                    cache={"inst": {}, "fonts": {}}, batch=_slow_batch,
+                    sleep=lambda s: None, clock=lambda: _tick[0],
+                    save=lambda c, keep_inst=None: _saves.append(1))
+        ok13 = False
+    except RuntimeError as _e:
+        ok13 = ok13 and "deadline" in str(_e) and bool(_saves)
+    # SPRINT-2041 plant: chunk saves prune in place -- after a multi-chunk
+    # load every chunk is in the saved cache (rebinding froze it at chunk 1).
+    _mc = {"inst": {"stale": {"x": 0}}, "fonts": {}}
+    _saved = []
+    _load_paths([("p%d.md" % i, "mc%04d" % i) for i in range(BATCH_CHUNK * 2 + 5)],
+                cache=_mc,
+                batch=lambda shas, timeout: ({s: {"instance_id": s} for s in shas}, []),
+                sleep=lambda s: None,
+                save=lambda c, keep_inst=None: (_cache_save(c, keep_inst=keep_inst,
+                                                           path="/dev/null"),
+                                               _saved.append(len(c["inst"]))))
+    ok13 = ok13 and _saved[-1] == BATCH_CHUNK * 2 + 5 and "stale" not in _mc["inst"]
     print("selftest TLDR-1932b fast-parse+bounded-fetch+no-silent-zero", "PASS" if ok13 else "FAIL", _fast["side"], _fast["unit"])
     ok = ok and ok2 and ok3 and ok4 and ok5 and ok6 and ok7 and ok8 and ok9 and ok10 and ok11 and ok12 and ok987 and ok13
     print("selftest", "PASS" if ok else "FAIL")

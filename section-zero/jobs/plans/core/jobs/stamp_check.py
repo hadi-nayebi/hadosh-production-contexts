@@ -620,6 +620,11 @@ def cmd_ready_pdf(a):
     except json.JSONDecodeError as e:
         raise Finding(f"ready-pdf: pdfscore output is not JSON: {e}")
     need(isinstance(sj, dict), "ready-pdf: pdfscore output is not a JSON object")
+    # Direct line (2026-12-19): the score JSON must be bound to THIS sha.
+    # pdfscore always emits pdf_sha256; without the binding, a fresh PASS on
+    # the newest PDF (or the old storyboard) could ready a different sha.
+    need(sj.get("pdf_sha256") == a.sha,
+         f"ready-pdf: pdfscore pdf_sha256 {sj.get('pdf_sha256')!r} != {a.sha} (score for another PDF)")
     need(sj.get("fresh") == "PASS" and sj.get("fresh_same_pdf") is True,
          f"ready-pdf: no fresh PASS on the newest PDF (fresh={sj.get('fresh')!r}, same_pdf={sj.get('fresh_same_pdf')!r})")
     floor = 80 if a.stage == 80 else 99
@@ -1324,7 +1329,7 @@ def selftest():
         sh("commit", "-q", "--amend", "-m", "stamp\n\nJob-Type: PDF-STAMP80@v3"); run(["trailer", "--base-rev", base, "--file", st], 1)
         sh("commit", "-q", "--amend", "-m", f"stamp\n\nHadi-Ref: {ref}"); stamped = sh("rev-parse", "HEAD")
         # ready-pdf
-        good_score = json.dumps({"raw": 81.4, "fresh": "PASS", "fresh_same_pdf": True})
+        good_score = json.dumps({"raw": 81.4, "fresh": "PASS", "fresh_same_pdf": True, "pdf_sha256": S})
         W("u/STAMPS.md", hdr)
         pv = os.path.join(T, "p/STAMPS.md")
         run(["ready-pdf", "--pdf", pdf, "--sha", S, "--stage", "80", "--stamps", st, "--score-json", "-", "--prev-stamps", pv], 0, good_score)
@@ -1343,19 +1348,40 @@ def selftest():
         vfail = W("u/verdict99.md", open(vgood).read().replace("D99-02: PASS", "D99-02: FAIL"))
         run(rp + ["--verdict", vfail], 1, good_score)  # FAIL at raw 81 refused
         run(["ready-pdf", "--pdf", pdf, "--sha", S, "--stage", "80", "--stamps", st, "--score-json", "-", "--prev-stamps", pv], 1,
-            json.dumps({"raw": 81.4, "fresh": "stale (other PDF)", "fresh_same_pdf": False}))
+            json.dumps({"raw": 81.4, "fresh": "stale (other PDF)", "fresh_same_pdf": False, "pdf_sha256": S}))
         run(["ready-pdf", "--pdf", pdf, "--sha", S, "--stage", "80", "--stamps", st, "--score-json", "-", "--prev-stamps", st], 1, good_score)  # prev unstamped
         run(["ready-pdf", "--pdf", pdf, "--sha", "a" * 40, "--stage", "80", "--stamps", st, "--score-json", "-", "--first-unit"], 1, good_score)  # git-style sha
         W("u/STAMPS.md", hdr + row)
         run(["ready-pdf", "--pdf", pdf, "--sha", S, "--stage", "80", "--stamps", st, "--score-json", "-", "--first-unit"], 1, good_score)  # already stamped
         run(["ready-pdf", "--pdf", pdf, "--sha", S, "--stage", "100", "--stamps", st, "--score-json", "-", "--first-unit"], 1, good_score)  # raw < 99
         run(["ready-pdf", "--pdf", pdf, "--sha", S, "--stage", "100", "--stamps", st, "--score-json", "-", "--first-unit"], 0,
-            json.dumps({"raw": 99.0, "fresh": "PASS", "fresh_same_pdf": True}))
-        good99 = json.dumps({"raw": 99.0, "fresh": "PASS", "fresh_same_pdf": True})
+            json.dumps({"raw": 99.0, "fresh": "PASS", "fresh_same_pdf": True, "pdf_sha256": S}))
+        good99 = json.dumps({"raw": 99.0, "fresh": "PASS", "fresh_same_pdf": True, "pdf_sha256": S})
         run(["ready-pdf", "--pdf", pdf, "--sha", S, "--stage", "100", "--stamps", st, "--score-json", "-"], 1, good99)  # r3: no prev flag at 100
         empty_prev = W("q/STAMPS.md", hdr)
         run(["ready-pdf", "--pdf", pdf, "--sha", S, "--stage", "100", "--stamps", st, "--score-json", "-", "--prev-stamps", empty_prev], 1, good99)  # prev never stamped
         run(["ready-pdf", "--pdf", pdf, "--sha", S, "--stage", "100", "--stamps", st, "--score-json", "-", "--prev-stamps", pv], 0, good99)  # prev stamped
+        # Direct-line plants (2026-12-19): score JSON for another sha refuses;
+        # stamped direct sha at stage 80 refuses as already judged (fresh/raw
+        # pass first, v31 shape); cleanup raw 82 at stage 100 refuses (v36
+        # shape); direct raw 99 fresh PASS at stage 100 passes.
+        run(["ready-pdf", "--pdf", pdf, "--sha", S, "--stage", "80", "--stamps", empty_prev,
+             "--score-json", "-", "--prev-stamps", pv], 1,
+            json.dumps({"raw": 82.5, "fresh": "PASS", "fresh_same_pdf": True,
+                        "pdf_sha256": "c" * 64, "source": "storyboard"}))
+        W("u/STAMPS.md", hdr + row)  # row = this sha, stage 80, STAMP
+        run(["ready-pdf", "--pdf", pdf, "--sha", S, "--stage", "80", "--stamps", st,
+             "--score-json", "-", "--prev-stamps", pv], 1,
+            json.dumps({"raw": 80.0, "fresh": "PASS", "fresh_same_pdf": True,
+                        "pdf_sha256": S, "source": "direct"}))  # already judged at 80
+        run(["ready-pdf", "--pdf", pdf, "--sha", S, "--stage", "100", "--stamps", st,
+             "--score-json", "-", "--prev-stamps", pv], 1,
+            json.dumps({"raw": 82.0, "fresh": "PASS", "fresh_same_pdf": True,
+                        "pdf_sha256": S, "source": "direct"}))  # v36: raw < 99
+        run(["ready-pdf", "--pdf", pdf, "--sha", S, "--stage", "100", "--stamps", st,
+             "--score-json", "-", "--prev-stamps", pv], 0,
+            json.dumps({"raw": 99.0, "fresh": "PASS", "fresh_same_pdf": True,
+                        "pdf_sha256": S, "source": "direct"}))
         # packet
         os.makedirs(os.path.join(T, "u/voice"), exist_ok=True)
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "sine=frequency=440:duration=1",

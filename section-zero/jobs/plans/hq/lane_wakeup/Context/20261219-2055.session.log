@@ -1,0 +1,16 @@
+session_id: worker-20261219-2055-context
+20:55:14 step 1 RUN git fetch muse/sz-jobs + date
+20:55:24 step 1 EXIT 0 fetch ok stamp 20261219-2055
+20:55:43 step 2 RUN asks seen/open/lens + prev report list
+20:55:57 step 2 EXIT 0 asks open many repeated, lens allocation, prev 2045 paired
+20:56:08 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2055 --side ravi --claim
+20:57:29 step 3 EXIT 0 lane_wake claim
+20:57:39 step 4 RUN read instance+type+checklist+submit, grep prior review TLDR shape
+20:58:06 step 5 RUN jobs.py run-checks PDF-LEGIBILITY-U8-ravi-R55 + sha/pdfinfo/pdffonts
+20:58:11 step 5 EXIT 0 checks rerun
+20:59:08 step 6 RUN fresh git ls-tree instance+checklist, partner lifecycle, census
+20:59:58 step 7 RUN write TLDR 2055 + count asks
+21:00:36 DECIDE recommend cross-review yes: checks 6/6, 0/5 sampled claims wrong; anchor text-page forced fail is mint flaw A-639 not maker fault
+21:00:36 step 7 EXIT 0 TLDR written
+21:00:36 step 8 RUN jobcommit TLDR-2055
+21:00:40 step 8 EXIT 0 jobcommit

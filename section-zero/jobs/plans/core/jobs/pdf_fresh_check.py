@@ -31,6 +31,13 @@
       non-positive = standard_missing, job STOPs), each panel verdict weighs 1, so many easy panel PASSes
       cannot dilute a critical standard FAIL (Noema r2); done 1.0 only with off empty; and when the PDF is the unit's newest
       storyboard, pdfscore reads this exact file (fresh_same_pdf true, not 'unverified').
+  direct <direct_score_<sha>.json> --pdf <pdf>
+      direct line (2026-12-19): a Hadi-stamped direct PDF has no segments.json /
+      panel_map.json / producer instance, so report/status above can never be
+      satisfied for it. Its fresh check is the sha-bound scorer evidence
+      pdfscore reads: evidence sha256 == PDF sha, nonmaker + blind both present
+      with score 0..100, each bound to that sha with a named source file, and
+      gates_pass true for both. Anything less refuses (no invented fresh PASS).
   C479: when the PDF's unit has a HADI_DESCRIPTION.md (unit derived from the
       PDF/report paths, description found beside them or at
       context/units/unit-NN/HADI_DESCRIPTION.md; --description/--unit override),
@@ -974,6 +981,37 @@ def note(path, instance, status_path):
     return errs
 
 
+def direct(path, pdf):
+    """Fresh-check proof for a direct PDF from sha-bound scorer evidence."""
+    e = []
+    try:
+        ev = load_json_strict(path)
+    except Exception as ex:
+        return [f"direct evidence unreadable: {ex}"]
+    if not isinstance(ev, dict):
+        return ["direct evidence is not a JSON object"]
+    s = sha256(pdf) if os.path.isfile(pdf) else None
+    if not s:
+        return [f"direct: pdf {pdf} missing"]
+    if ev.get("sha256") != s:
+        e.append(f"direct evidence sha256 {ev.get('sha256')!r} != PDF sha {s}")
+    if os.path.basename(path) != f"direct_score_{s}.json":
+        e.append(f"direct evidence file is not direct_score_{s}.json")
+    for who in ("nonmaker", "blind"):
+        sc = ev.get(who)
+        if not isinstance(sc, dict):
+            e.append(f"direct: {who} scorer missing"); continue
+        v = sc.get("score")
+        if not isinstance(v, (int, float)) or isinstance(v, bool) or not 0 <= v <= 100:
+            e.append(f"direct: {who} score {v!r} not 0..100")
+        if sc.get("sha256") != s:
+            e.append(f"direct: {who} not bound to PDF sha (sha256 {sc.get('sha256')!r})")
+        if not sc.get("source"):
+            e.append(f"direct: {who} source file not named")
+        if sc.get("gates_pass") is not True:
+            e.append(f"direct: {who} gates_pass {sc.get('gates_pass')!r} is not true")
+    return e
+
 def selftest():
     t = tempfile.mkdtemp(); n = 0
     def w(p, s):
@@ -1375,6 +1413,19 @@ def selftest():
     assert report(fail_desc, P, st, G, description=descf) == []; n += 1  # honest FAIL report is well-formed
     _e, _v = parse_report(fail_desc, P, st, G, description=descf)
     assert _v.get("desc:D07-02") == "FAIL" and _v.get("desc:D07-01") == "PASS", _v; n += 1
+    # direct-line plants (2026-12-19): sha-bound non-maker + blind evidence
+    # satisfies fresh-check; missing blind / unbound / gate-fail refuse.
+    DP = pdf(os.path.join(U, "unit-07-ravi-v17.pdf"), 2); DS = sha256(DP)
+    def dev(nm, bl):
+        return w(os.path.join(U, f"direct_score_{DS}.json"),
+                 json.dumps({"unit": 7, "sha256": DS, "nonmaker": nm, "blind": bl}))
+    ok_nm = {"score": 83, "sha256": DS, "source": "score-v17.md", "gates_pass": True}
+    ok_bl = {"score": 82, "sha256": DS, "source": "blind-score-v17.md", "gates_pass": True}
+    assert direct(dev(ok_nm, ok_bl), DP) == []; n += 1
+    bad(direct(dev(ok_nm, None), DP), "blind scorer missing")
+    bad(direct(dev(ok_nm, dict(ok_bl, sha256=None)), DP), "not bound to PDF sha")
+    bad(direct(dev(ok_nm, dict(ok_bl, gates_pass=False)), DP), "gates_pass")
+    bad(direct(dev(dict(ok_nm, score=101), ok_bl), DP), "not 0..100")
     shutil.rmtree(t)
     print(f"pdf_fresh_check selftest PASS {n}/{n}")
 
@@ -1398,6 +1449,7 @@ if __name__ == "__main__":
     x.add_argument("--assemble-record", required=True); x.add_argument("--assemble-record-sha", required=True)
     x.add_argument("--description"); x.add_argument("--unit", type=int)
     x = s.add_parser("note"); x.add_argument("file"); x.add_argument("--instance", required=True); x.add_argument("--status", required=True)
+    x = s.add_parser("direct"); x.add_argument("file"); x.add_argument("--pdf", required=True)
     a = ap.parse_args()
     if a.cmd == "blind": e = blind(a.instance, a.instances_dir,
                                    minted=[(a.pdf, a.sha), (a.transcript, a.transcript_sha), (a.video_json, a.video_json_sha)])
@@ -1405,6 +1457,7 @@ if __name__ == "__main__":
                                        a.panel_map, a.panel_map_sha, a.assemble_record, a.assemble_record_sha,
                                        a.description, a.unit)
     elif a.cmd == "note": e = note(a.file, a.instance, a.status)
+    elif a.cmd == "direct": e = direct(a.file, a.pdf)
     else: e = status(a.file, a.pdf, a.report, a.standards, a.groups.split(","), a.panels, a.panels_sha,
                      a.panel_map, a.panel_map_sha, a.assemble_record, a.assemble_record_sha,
                      a.description, a.unit)

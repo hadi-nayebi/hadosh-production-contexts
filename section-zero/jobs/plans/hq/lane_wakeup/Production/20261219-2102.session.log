@@ -1,0 +1,22 @@
+session_id: prod2102-a014d6a5e6da
+21:04:01 step 1 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md; asks.py seen/open/lens --job sz-prod-lane-tldr; git fetch muse/sz-jobs
+21:04:01 step 1 EXIT 0 type v15 read; asks seen/open exit0 (37 open, lens growth); fetch exit128 bad config /dev/null, FETCH_HEAD a46953981743 21:02:07
+21:04:08 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2102 --side ravi --run-kind production --claim
+21:04:52 step 2 EXIT 5 lane_wake claim output in scratch/prod2102-claim.txt
+21:04:59 step 3 RUN python3 plans/core/jobs/mint_critique.py audit --ids ASSET-PLAN-U6-pool-PROD
+21:05:01 step 3 EXIT 0 mint_critique audit ASSET-PLAN-U6-pool-PROD
+21:05:31 step 4 RUN verify source pins, sha256 prefixes, STAMPS, pdf pages, beat ids, registry shape, existing plan
+21:05:32 step 4 EXIT 0 pin/stamp/pages/beats/registry verification
+21:05:46 step 5 RUN census production/test lifecycles, IN_REVIEW/SUBMITTED list, standards panels_per_page
+21:05:49 step 5 EXIT 0 census + standards check
+21:06:05 step 6 RUN python3 plans/core/jobs/jobs.py critique ASSET-PLAN-U6-pool-PROD --pass 2 --by Production --side ravi --verdict clean
+21:06:07 step 6 EXIT 1 pass2 refused already recorded by TestB, pass3 owed
+21:06:34 DECIDE pass2 recorded by TestB 02:06:05Z during wake; engine says pass3 owed, record independent pass3 clean with same verified evidence
+21:06:34 step 7 RUN python3 plans/core/jobs/jobs.py critique ASSET-PLAN-U6-pool-PROD --pass 3 --by Production --side ravi --verdict clean
+21:06:51 step 7 EXIT 0 critique pass3 clean
+21:07:24 step 8 RUN asks.py add MINT ASSET-PLAN v21 graduation/remint
+21:07:25 step 8 EXIT 0 ask added
+21:08:01 step 9 RUN write plans/hq/lane_wakeup/Production/20261219-2102.md
+21:08:01 step 9 EXIT 0 TLDR written checks 5/5
+21:08:14 step 10 RUN python3 plans/context/jobcommit.py TLDR-P2102 critique ASSET-PLAN-U6-pool-PROD pass3 clean --files TLDR session-log asks.jsonl --author ravi
+21:08:45 step 10 EXIT 0 jobcommit TLDR-P2102
