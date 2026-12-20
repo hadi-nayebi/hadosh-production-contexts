@@ -112,24 +112,24 @@
       "why": "UPDF-APPLY-U04-B047 P17: bracket back to '[ size, history, speed ]' - the held b045-coords ink (node in b040-045.json, runs to B047 end 313.224) shows through again once B046's '[ ..., ? ]' overlay fades at the beat edge; no fourth slot exists in this room"
      },
      {
-      "layer": "b047-houseboat",
-      "why": "P17 home houseboat held at its B046 corner pose"
+      "layer": "b046-houseboat",
+      "why": "U4-FIX-0450 r3 (review U4-FIX-0450-r2 FAIL 76, major B046->B047 double exposure; R-CONTINUITY): same object held from B046"
      },
      {
-      "layer": "b047-axis-size",
-      "why": "P17 size axis held from B046"
+      "layer": "b046-axis-size",
+      "why": "U4-FIX-0450 r3 (review U4-FIX-0450-r2 FAIL 76, major B046->B047 double exposure; R-CONTINUITY): same object held from B046"
      },
      {
-      "layer": "b047-axis-history",
-      "why": "P17 history axis held from B046"
+      "layer": "b046-axis-history",
+      "why": "U4-FIX-0450 r3 (review U4-FIX-0450-r2 FAIL 76, major B046->B047 double exposure; R-CONTINUITY): same object held from B046"
      },
      {
-      "layer": "b047-axis-speed",
-      "why": "P17 speed axis held from B046"
+      "layer": "b046-axis-speed",
+      "why": "U4-FIX-0450 r3 (review U4-FIX-0450-r2 FAIL 76, major B046->B047 double exposure; R-CONTINUITY): same object held from B046"
      },
      {
-      "layer": "b047-right-angles",
-      "why": "P17 right-angle marks at the corner, held from B046"
+      "layer": "b046-right-angles",
+      "why": "U4-FIX-0450 r3 (review U4-FIX-0450-r2 FAIL 76, major B046->B047 double exposure; R-CONTINUITY): same object held from B046"
      },
      {
       "layer": "b047-trial-1",
@@ -237,179 +237,29 @@
    "visual": {
     "layers": [
      {
-      "layer": "b048-group",
-      "why": "B048-REBUILD fix2: plate+overlay+Blender variants+void+dot under one shared spline; opaque handoffs, coincident dots"
-     }
-    ],
-    "nodes": [
-     {
-      "id": "b048-picture",
-      "type": "group",
-      "src": "plans/context/B048.md:21 + plans/context/units/unit-04/TRANSCRIPT_LOCKED.md:21",
-      "why": "ATOM-B048-1-X: B048 compartment picture node; one continuous rightward turn + level dolly through the CRT glass into the void (ARC-4 to ARC-5 hand-off, not a cut), starting on 'step', then a short hold; move may run past narration end into the beat hold",
-      "camera_track": [
-       {
-        "at": [
-         "@B048",
-         0.46
-        ],
-        "anchor_word": "step",
-        "step_onset_s": 0.56,
-        "offset_s": -0.1,
-        "pose": "inherited",
-        "why": "start key anchored beat-local [@B048, step_onset-0.10] (step onset 0.56 - 0.10 = 0.46), start pose inherited unchanged",
-        "src": "plans/context/B048.md:21 + plans/context/units/unit-04/TRANSCRIPT_LOCKED.md:21"
-       },
-       {
-        "at": [
-         "@B048",
-         6.46
-        ],
-        "pose": {
-         "eye": "at glass",
-         "look": "into void",
-         "focal": 1480,
-         "level_dolly": true,
-         "turn": "rightward"
-        },
-        "move_s": 6.0,
-        "hold_s": 0.9,
-        "easing": {
-         "travel": "smooth(p,0,0.975)",
-         "look": "smooth(p,0,0.64)",
-         "travel_smooth": [
-          0,
-          0.975
-         ],
-         "look_smooth": [
-          0,
-          0.64
-         ]
-        },
-        "why": "end key start + 6.0 s: through-glass pose, eye at glass looking into void; level dolly, focal 1480, travel smooth(p,0,.975) / look blend smooth(p,0,.64)",
-        "src": "plans/context/B048.md:21 + plans/context/units/unit-04/TRANSCRIPT_LOCKED.md:21"
-       },
-       {
-        "at": [
-         "@B048",
-         7.36
-        ],
-        "pose": {
-         "eye": "at glass",
-         "look": "into void",
-         "focal": 1480,
-         "level_dolly": true,
-         "turn": "rightward"
-        },
-        "hold": true,
-        "hold_s": 0.9,
-        "why": "0.90 s hold after the through-glass pose (6.46 + 0.90 = 7.36 beat-local)",
-        "src": "plans/context/B048.md:21 + plans/context/units/unit-04/TRANSCRIPT_LOCKED.md:21"
-       }
-      ],
-      "children": []
+      "layer": "b036-world",
+      "why": "U4-FIX-0450 (Hadi 2026-12-20 04:04-04:12): same room/tray/computer, camera continues (one continuous move)"
      },
      {
-      "id": "b048-bracket",
-      "type": "text",
-      "text": "[ size, history, speed, ? ]",
-      "box": [
-       132,
-       562,
-       null,
-       49
-      ],
-      "style": {
-       "font": "Noto Sans Regular",
-       "size": 30,
-       "plate": {
-        "radius": 5,
-        "fill": [
-         238,
-         231,
-         209,
-         246
-        ],
-        "outline": [
-         154,
-         145,
-         118
-        ],
-        "outline_px": 1,
-        "height": 49,
-        "padding": 12,
-        "word_gap": 7
-       },
-       "word_color": [
-        58,
-        65,
-        57
-       ],
-       "bracket_color": [
-        68,
-        75,
-        66
-       ],
-       "question_color": [
-        147,
-        67,
-        30
-       ]
-      },
-      "time": [
-       [
-        "@B048",
-        -0.29
-       ],
-       [
-        "@B048",
-        "beat_end"
-       ]
-      ],
-      "anchor_word": "step",
-      "step_onset_s": 0.56,
-      "tracks": {
-       "opacity": [
-        {
-         "at": [
-          "@B048",
-          -0.29
-         ],
-         "anchor_word": "step",
-         "step_onset_s": 0.56,
-         "offset_s": -0.85,
-         "value": 1,
-         "why": "opacity 1 at [@B048, step_onset-0.85] (0.56-0.85=-0.29 beat-local, fade begins in the B047 tail as in the cut); bracket strip carried in from B047 held fully visible until the fade starts (entry_start-0.75, entry_start = step-0.10)",
-         "src": "plans/context/B048.md:31 + plans/context/b046-050.style.md:7 + plans/context/units/unit-04/TRANSCRIPT_LOCKED.md:21"
-        },
-        {
-         "at": [
-          "@B048",
-          0.33
-         ],
-         "anchor_word": "step",
-         "step_onset_s": 0.56,
-         "offset_s": -0.23,
-         "value": 0,
-         "why": "opacity 0 at [@B048, step_onset-0.23] (0.56-0.23=0.33 beat-local); bracket gone just before the camera turn (entry_start-0.13), bare flower before camera onset, never cut at the beat boundary",
-         "src": "plans/context/B048.md:31 + plans/context/b046-050.style.md:7 + plans/context/units/unit-04/TRANSCRIPT_LOCKED.md:21"
-        },
-        {
-         "at": [
-          "@B048",
-          "beat_end"
-         ],
-         "value": 0,
-         "hold": true,
-         "why": "hidden for the rest of B048; the ? stays unanswered into the void, no fourth arrow/answer graphic",
-         "src": "plans/context/B048.md:31 + plans/context/b046-050.style.md:7 + plans/context/units/unit-04/TRANSCRIPT_LOCKED.md:21"
-        }
-       ]
-      },
-      "why": "ATOM-B048-3-X: the one bracket strip [ size, history, speed, ? ] carried in from B047 fades out before the turn, opacity 1 at [@B048, step_onset-0.85] -> 0 at [@B048, step_onset-0.23], hidden after; no new label in B048",
-      "src": "plans/context/B048.md:31 + plans/context/b046-050.style.md:7 + plans/context/units/unit-04/TRANSCRIPT_LOCKED.md:21"
+      "layer": "b039-map-halo",
+      "why": "held flower halos travel with the camera"
+     },
+     {
+      "layer": "b039-map",
+      "why": "held flower; galleon/carrack plates drift out upper left as the camera tracks right (PDF P18)"
+     },
+     {
+      "layer": "b048-screen-void",
+      "why": "screen interior -> computer void handoff"
+     },
+     {
+      "layer": "b048-dot",
+      "why": "screen dot handoff to B049"
      }
-    ]
+    ],
+    "nodes": [],
+    "keep_legacy_picture": true,
+    "keep_reason": "U4-FIX-0450 (Hadi 2026-12-20 04:04-04:12): B048-REBUILD plate + four image swaps (hard 0.01 s cuts) + unasked settle zoom removed; Hadi 04:12:52 wants one continuous move from the grid table to the computer screen"
    },
    "skeleton": {
     "job": "SKEL-B048",
@@ -1916,7 +1766,7 @@
     ],
     "time": [
      304.162734,
-     307.650047
+     313.22413
     ],
     "tracks": {
      "opacity": [
@@ -1930,11 +1780,11 @@
        "smoothstep"
       ],
       [
-       307.35004699999996,
+       312.55,
        1
       ],
       [
-       307.650047,
+       313.224047,
        0,
        "smoothstep"
       ]
@@ -1945,7 +1795,7 @@
        568
       ],
       [
-       307.650047,
+       313.22413,
        568
       ]
      ],
@@ -1955,7 +1805,7 @@
        516
       ],
       [
-       307.650047,
+       313.22413,
        516
       ]
      ],
@@ -1965,12 +1815,13 @@
        1.22
       ],
       [
-       307.650047,
+       313.22413,
        1.22
       ]
      ]
     },
-    "why": "UPDF-APPLY-U04-B046 row 11181, P16: home houseboat held on the tray at its B044/B045 tray position (row 11171 start x568/y516/scale1.07, asset b044-houseboat-home from b040-045) so the three axes meet at its corner; fades in as B045's lifted boat fades out, out at beat end (B047 held flower)."
+    "why": "UPDF-APPLY-U04-B046 row 11181, P16: home houseboat held on the tray at its B044/B045 tray position (row 11171 start x568/y516/scale1.07, asset b044-houseboat-home from b040-045) so the three axes meet at its corner; fades in as B045's lifted boat fades out, out at beat end (B047 held flower).",
+    "_why_r3": "U4-FIX-0450 r3 (review U4-FIX-0450-r2 FAIL 76, major B046->B047 double exposure; R-CONTINUITY): one object B046->B047 (the b047 copy at another scale/axis length was dissolved over it = two houseboats/axes); held unchanged, leaves with the B047 exit fade"
    },
    {
     "id": "b046-corner-glow",
@@ -2019,7 +1870,7 @@
     "type": "path",
     "time": [
      304.162734,
-     307.650047
+     313.22413
     ],
     "path": {
      "d": "M 800 645 L 1085 655 M 1085 655 L 1056 640 M 1085 655 L 1056 670",
@@ -2053,24 +1904,25 @@
        "smoothstep"
       ],
       [
-       307.35004699999996,
+       312.55,
        1
       ],
       [
-       307.650047,
+       313.224047,
        0,
        "smoothstep"
       ]
      ]
     },
-    "why": "UPDF-APPLY-U04-B046 row 11181, stamped P16: size axis from the common houseboat corner (800,645) to row 11171's B045 size tip (1005,652), first of the three teal right-angle axes, in on 'purpose a direction' (onsets estimated from the 3.354 s Ravi take proportions)."
+    "why": "UPDF-APPLY-U04-B046 row 11181, stamped P16: size axis from the common houseboat corner (800,645) to row 11171's B045 size tip (1005,652), first of the three teal right-angle axes, in on 'purpose a direction' (onsets estimated from the 3.354 s Ravi take proportions).",
+    "_why_r3": "U4-FIX-0450 r3 (review U4-FIX-0450-r2 FAIL 76, major B046->B047 double exposure; R-CONTINUITY): one object B046->B047 (the b047 copy at another scale/axis length was dissolved over it = two houseboats/axes); held unchanged, leaves with the B047 exit fade"
    },
    {
     "id": "b046-axis-history",
     "type": "path",
     "time": [
      304.162734,
-     307.650047
+     313.22413
     ],
     "path": {
      "d": "M 800 645 L 962 468 M 962 468 L 928 474 M 962 468 L 946 502",
@@ -2104,24 +1956,25 @@
        "smoothstep"
       ],
       [
-       307.35004699999996,
+       312.55,
        1
       ],
       [
-       307.650047,
+       313.224047,
        0,
        "smoothstep"
       ]
      ]
     },
-    "why": "UPDF-APPLY-U04-B046 row 11181, P16: history axis from the same corner (800,645) to row 11171's B045 history tip (908,502), second teal axis, staggered in."
+    "why": "UPDF-APPLY-U04-B046 row 11181, P16: history axis from the same corner (800,645) to row 11171's B045 history tip (908,502), second teal axis, staggered in.",
+    "_why_r3": "U4-FIX-0450 r3 (review U4-FIX-0450-r2 FAIL 76, major B046->B047 double exposure; R-CONTINUITY): one object B046->B047 (the b047 copy at another scale/axis length was dissolved over it = two houseboats/axes); held unchanged, leaves with the B047 exit fade"
    },
    {
     "id": "b046-axis-speed",
     "type": "path",
     "time": [
      304.162734,
-     307.650047
+     313.22413
     ],
     "path": {
      "d": "M 800 645 L 800 398 M 800 398 L 785 428 M 800 398 L 815 428",
@@ -2155,24 +2008,25 @@
        "smoothstep"
       ],
       [
-       307.35004699999996,
+       312.55,
        1
       ],
       [
-       307.650047,
+       313.224047,
        0,
        "smoothstep"
       ]
      ]
     },
-    "why": "UPDF-APPLY-U04-B046 row 11181, P16: speed axis straight up from the same corner (800,645) to row 11171's B045 speed tip (800,432), third teal axis; no fourth direction exists in the room, which B047 then tests."
+    "why": "UPDF-APPLY-U04-B046 row 11181, P16: speed axis straight up from the same corner (800,645) to row 11171's B045 speed tip (800,432), third teal axis; no fourth direction exists in the room, which B047 then tests.",
+    "_why_r3": "U4-FIX-0450 r3 (review U4-FIX-0450-r2 FAIL 76, major B046->B047 double exposure; R-CONTINUITY): one object B046->B047 (the b047 copy at another scale/axis length was dissolved over it = two houseboats/axes); held unchanged, leaves with the B047 exit fade"
    },
    {
     "id": "b046-right-angles",
     "type": "path",
     "time": [
      304.162734,
-     307.650047
+     313.22413
     ],
     "path": {
      "d": "M 800 613 L 832 614 L 832 646 M 819 620 L 819 588 L 800 588",
@@ -2201,17 +2055,18 @@
        "smoothstep"
       ],
       [
-       307.35004699999996,
+       312.55,
        1
       ],
       [
-       307.650047,
+       313.224047,
        0,
        "smoothstep"
       ]
      ]
     },
-    "why": "UPDF-APPLY-U04-B046 row 11181, P16: right-angle marks at the corner between size/speed and history/speed once the three axes meet."
+    "why": "UPDF-APPLY-U04-B046 row 11181, P16: right-angle marks at the corner between size/speed and history/speed once the three axes meet.",
+    "_why_r3": "U4-FIX-0450 r3 (review U4-FIX-0450-r2 FAIL 76, major B046->B047 double exposure; R-CONTINUITY): one object B046->B047 (the b047 copy at another scale/axis length was dissolved over it = two houseboats/axes); held unchanged, leaves with the B047 exit fade"
    },
    {
     "id": "b046-coords-q",
@@ -2234,265 +2089,27 @@
        0
       ],
       [
-       306.612734,
+       306.56,
        0
       ],
       [
-       307.012734,
+       306.76,
        1,
        "smoothstep"
       ],
       [
-       307.35004699999996,
+       307.45,
        1
       ],
       [
-       307.650047,
+       307.65,
        0,
        "smoothstep"
       ]
      ]
     },
-    "why": "UPDF-APPLY-U04-B046 row 11181, P16 + desc_v5 proposed: bracket opens a fourth slot '[ size, history, speed, ? ]' with orange '?' on 'fourth number' (onset estimated +2.55 from take proportions, crossfade +2.45..+2.85 over the held b045-coords at the same box left/height, shared glyphs coincident, no pulse on '?' per B046 next-layer note); fades at beat end, held bracket continues into B047."
-   },
-   {
-    "id": "b047-houseboat",
-    "type": "image",
-    "asset": "b044-houseboat-home",
-    "box": [
-     610,
-     505,
-     230,
-     153
-    ],
-    "time": [
-     307.350047,
-     313.22413
-    ],
-    "tracks": {
-     "opacity": [
-      [
-       307.350047,
-       0
-      ],
-      [
-       307.650047,
-       1,
-       "smoothstep"
-      ],
-      [
-       312.840047,
-       1
-      ],
-      [
-       313.224047,
-       0,
-       "smoothstep"
-      ]
-     ],
-     "x": [
-      [
-       307.350047,
-       568
-      ]
-     ],
-     "y": [
-      [
-       307.350047,
-       516
-      ]
-     ],
-     "scale": [
-      [
-       307.350047,
-       1.07
-      ]
-     ]
-    },
-    "why": "UPDF-APPLY-U04-B047 row 11191, stamped P17: home houseboat held on the tray at its B046 corner pose (crossfade over B046's fade-out, same box/pose as b046-houseboat) while its would-be fourth arrow is tried; fades at beat end into B048's held flower."
-   },
-   {
-    "id": "b047-axis-size",
-    "type": "path",
-    "time": [
-     307.350047,
-     313.22413
-    ],
-    "path": {
-     "d": "M 800 645 L 1005 652 M 1005 652 L 978 638 M 1005 652 L 978 666",
-     "strokes": [
-      {
-       "color": "#0e7a6d",
-       "width": 7,
-       "opacity": 0.95
-      },
-      {
-       "color": "#bfe3dd",
-       "width": 1.8,
-       "opacity": 0.9
-      }
-     ],
-     "fill": null
-    },
-    "tracks": {
-     "opacity": [
-      [
-       307.350047,
-       0
-      ],
-      [
-       307.650047,
-       1,
-       "smoothstep"
-      ],
-      [
-       312.840047,
-       1
-      ],
-      [
-       313.224047,
-       0,
-       "smoothstep"
-      ]
-     ]
-    },
-    "why": "UPDF-APPLY-U04-B047 P17: size axis held from B046 (same corner 800,645 and tip 1005,652 as b046-axis-size), crossfaded so the three axes never blink at the beat edge."
-   },
-   {
-    "id": "b047-axis-history",
-    "type": "path",
-    "time": [
-     307.350047,
-     313.22413
-    ],
-    "path": {
-     "d": "M 800 645 L 908 502 M 908 502 L 876 506 M 908 502 L 894 532",
-     "strokes": [
-      {
-       "color": "#0e7a6d",
-       "width": 7,
-       "opacity": 0.95
-      },
-      {
-       "color": "#bfe3dd",
-       "width": 1.8,
-       "opacity": 0.9
-      }
-     ],
-     "fill": null
-    },
-    "tracks": {
-     "opacity": [
-      [
-       307.350047,
-       0
-      ],
-      [
-       307.650047,
-       1,
-       "smoothstep"
-      ],
-      [
-       312.840047,
-       1
-      ],
-      [
-       313.224047,
-       0,
-       "smoothstep"
-      ]
-     ]
-    },
-    "why": "UPDF-APPLY-U04-B047 P17: history axis held from B046 (same corner/tip as b046-axis-history)."
-   },
-   {
-    "id": "b047-axis-speed",
-    "type": "path",
-    "time": [
-     307.350047,
-     313.22413
-    ],
-    "path": {
-     "d": "M 800 645 L 800 432 M 800 432 L 786 460 M 800 432 L 814 460",
-     "strokes": [
-      {
-       "color": "#0e7a6d",
-       "width": 7,
-       "opacity": 0.95
-      },
-      {
-       "color": "#bfe3dd",
-       "width": 1.8,
-       "opacity": 0.9
-      }
-     ],
-     "fill": null
-    },
-    "tracks": {
-     "opacity": [
-      [
-       307.350047,
-       0
-      ],
-      [
-       307.650047,
-       1,
-       "smoothstep"
-      ],
-      [
-       312.840047,
-       1
-      ],
-      [
-       313.224047,
-       0,
-       "smoothstep"
-      ]
-     ]
-    },
-    "why": "UPDF-APPLY-U04-B047 P17: speed axis held from B046 (same corner/tip as b046-axis-speed); the three held axes are what the trial arrows must be perpendicular to."
-   },
-   {
-    "id": "b047-right-angles",
-    "type": "path",
-    "time": [
-     307.350047,
-     313.22413
-    ],
-    "path": {
-     "d": "M 800 613 L 832 614 L 832 646 M 819 620 L 819 588 L 800 588",
-     "strokes": [
-      {
-       "color": "#5e8d87",
-       "width": 3,
-       "opacity": 0.95
-      }
-     ],
-     "fill": null
-    },
-    "tracks": {
-     "opacity": [
-      [
-       307.350047,
-       0
-      ],
-      [
-       307.650047,
-       1,
-       "smoothstep"
-      ],
-      [
-       312.840047,
-       1
-      ],
-      [
-       313.224047,
-       0,
-       "smoothstep"
-      ]
-     ]
-    },
-    "why": "UPDF-APPLY-U04-B047 P17: right-angle marks at the corner held from B046 (identical geometry to b046-right-angles) = the three axes already meet at right angles, leaving no room for a fourth."
+    "why": "UPDF-APPLY-U04-B046 row 11181, P16 + desc_v5 proposed: bracket opens a fourth slot '[ size, history, speed, ? ]' with orange '?' on 'fourth number' (onset estimated +2.55 from take proportions, crossfade +2.45..+2.85 over the held b045-coords at the same box left/height, shared glyphs coincident, no pulse on '?' per B046 next-layer note); fades at beat end, held bracket continues into B047.",
+    "_why_r3": "U4-FIX-0450 r3 (review U4-FIX-0450-r2 FAIL 76, major B046->B047 double exposure; R-CONTINUITY): 0.2 s swap from the 3-slot bracket ending on \"fourth\", the 4-slot bracket then holds alone ~0.7 s"
    },
    {
     "id": "b047-trial-1",
@@ -2852,410 +2469,106 @@
     "why": "LAYER-B047-2 (row 3158, ARC-4): corner() recall of the three existing axes at the common origin on 'perpendicular' (ending.py:94-113; B047.md PICTURE rows, cut 298.47-300.88 first stroke -> gone). Clock: start = word('perpendicular') - 0.16; our word onset = voice-b047 clip start film 305.451563 + 3.58 s (faster-whisper small.en word timestamp in B047_ravi.wav) = film 309.031563 -> node 306.73823 (film - 2.133333). End = entry_start - 0.15 where entry_start = B047 end + 0.13 (cut 300.90 -> 301.03, entry.py:85) -> node 308.622313. Fade in 0.25 s, out last 0.65 s (ending.py:113), all eased. Same space/camera as the held flower, camera fixed (b046-050.style.md rule 1); no labels, no boat names, no pulse."
    },
    {
-    "id": "b048-group",
-    "type": "group",
+    "id": "b048-screen-void",
+    "type": "image",
+    "asset": "computer-void",
     "box": [
      0,
      0,
      1280,
      720
     ],
-    "origin": [
-     0,
-     0
-    ],
     "time": [
      313.22413,
      317.263255
     ],
     "tracks": {
-     "x": {
-      "interp": "spline",
-      "keys": [
-       [
-        313.22413,
-        -80
-       ],
-       [
-        315.12413,
-        0
-       ],
-       [
-        317.263255,
-        -6012.8
-       ]
+     "opacity": [
+      [
+       313.22413,
+       0
+      ],
+      [
+       316.3,
+       0
+      ],
+      [
+       316.58,
+       1,
+       "smoothstep"
+      ],
+      [
+       317.263255,
+       1
       ]
-     },
-     "y": {
-      "interp": "spline",
-      "keys": [
-       [
-        313.22413,
-        -90
-       ],
-       [
-        315.12413,
-        0
-       ],
-       [
-        317.263255,
-        -2268
-       ]
-      ]
-     },
-     "scale": {
-      "interp": "spline",
-      "keys": [
-       [
-        313.22413,
-        1.3
-       ],
-       [
-        315.12413,
-        1.0
-       ],
-       [
-        317.263255,
-        7.2
-       ]
-      ]
+     ]
+    },
+    "why": "U4-FIX-0450 (Hadi 2026-12-20 04:04-04:12): the screen interior fills the frame at the end of the push; the void fades in over it so U5 B049 (computer-void) starts on the same picture",
+    "_why_r3": "U4-FIX-0450 r3 (review U4-FIX-0450-r2 minors): void takes over once the screen fills the frame (film 326.2-326.5), covering the rendered dot and its tail -> one dot only"
+   },
+   {
+    "id": "b048-dot",
+    "type": "path",
+    "box": [
+     634,
+     354,
+     12,
+     12
+    ],
+    "origin": [
+     0.5,
+     0.5
+    ],
+    "time": [
+     313.22413,
+     317.263255
+    ],
+    "path": {
+     "d": "M 6 0 A 6 6 0 1 1 5.9 0 Z",
+     "strokes": [],
+     "fill": {
+      "color": "rgb(240,238,220)",
+      "opacity": 1.0
      }
     },
-    "why": "B048-REBUILD fix2 (independent review FAIL round 1): ONE shared spline transform for plate+overlay+Blender variants+void+dot in plate coords. Per-node splines diverged mid-push (painted computer + triple dot through crossfades); group transform + opaque handoffs + coincident baked dots fix both. Entry pose (1.3,-80,-90), P18 key (1,0,0) and end aim (7.2,-6012.8,-2268; dot 924,365->640,360) unchanged. Timing/transcript/audio unchanged.",
-    "children": [
-     {
-      "id": "b048-plate",
-      "type": "image",
-      "asset": "u04-p18-plate",
-      "box": [
-       0,
-       0,
-       1280,
-       720
-      ],
-      "time": [
+    "tracks": {
+     "opacity": [
+      [
        313.22413,
-       317.263255
-      ],
-      "why": "B048-REBUILD: clean P18 plate (tags removed) in plate coords; group spline tray->computer->screen, end aimed at Blender dot (924,365)."
-     },
-     {
-      "id": "b048-overlay",
-      "type": "image",
-      "asset": "u04-p18-overlay",
-      "box": [
-       0,
-       0,
-       1280,
-       720
-      ],
-      "time": [
-       313.22413,
-       317.263255
-      ],
-      "why": "B048-REBUILD: tags/leaders overlay in plate coords; plate+overlay = approved P18."
-     },
-     {
-      "id": "b048-computer-wide",
-      "type": "image",
-      "asset": "u04-b048-computer-pushin-1",
-      "box": [
-       -703,
-       76,
-       1110,
-       624
-      ],
-      "origin": [
-       1,
        0
       ],
-      "time": [
-       313.22413,
-       317.263255
-      ],
-      "tracks": {
-       "opacity": [
-        [
-         313.22413,
-         1
-        ],
-        [
-         315.9,
-         1
-        ],
-        [
-         315.91,
-         0
-        ],
-        [
-         317.263255,
-         0
-        ]
-       ],
-       "stretchX": [
-        [
-         313.22413,
-         -1
-        ],
-        [
-         317.263255,
-         -1
-        ]
-       ]
-      },
-      "why": "B048-REBUILD fix2: Blender variant flipped to P18 side, box registered in plate coords so baked screen dot sits at (924,365); child of b048-group so one shared spline transform moves plate/overlay/computers/void/dot together (dots coincident at every key, no spline divergence). Opaque handoff: incoming fades in over outgoing held at opacity 1, outgoing switches off only after incoming reaches 1, so the painted plate computer never shows through."
-     },
-     {
-      "id": "b048-computer-hero",
-      "type": "image",
-      "asset": "u04-b048-computer-table",
-      "box": [
-       -200,
-       175,
-       760,
-       428
-      ],
-      "origin": [
-       1,
+      [
+       316.22,
        0
       ],
-      "time": [
-       313.22413,
-       317.263255
-      ],
-      "tracks": {
-       "opacity": [
-        [
-         313.22413,
-         0
-        ],
-        [
-         315.5,
-         0
-        ],
-        [
-         315.9,
-         1,
-         "smoothstep"
-        ],
-        [
-         316.5,
-         1
-        ],
-        [
-         316.51,
-         0
-        ],
-        [
-         317.263255,
-         0
-        ]
-       ],
-       "stretchX": [
-        [
-         313.22413,
-         -1
-        ],
-        [
-         317.263255,
-         -1
-        ]
-       ]
-      },
-      "why": "B048-REBUILD fix2: Blender variant flipped to P18 side, box registered in plate coords so baked screen dot sits at (924,365); child of b048-group so one shared spline transform moves plate/overlay/computers/void/dot together (dots coincident at every key, no spline divergence). Opaque handoff: incoming fades in over outgoing held at opacity 1, outgoing switches off only after incoming reaches 1, so the painted plate computer never shows through."
-     },
-     {
-      "id": "b048-computer-mid",
-      "type": "image",
-      "asset": "u04-b048-computer-pushin-2",
-      "box": [
-       171,
-       220,
-       510,
-       287
-      ],
-      "origin": [
+      [
+       316.5,
        1,
-       0
+       "smoothstep"
       ],
-      "time": [
+      [
+       317.263255,
+       1
+      ]
+     ],
+     "scale": [
+      [
        313.22413,
-       317.263255
+       4.5
       ],
-      "tracks": {
-       "opacity": [
-        [
-         313.22413,
-         0
-        ],
-        [
-         316.1,
-         0
-        ],
-        [
-         316.5,
-         1,
-         "smoothstep"
-        ],
-        [
-         317.0,
-         1
-        ],
-        [
-         317.01,
-         0
-        ],
-        [
-         317.263255,
-         0
-        ]
-       ],
-       "stretchX": [
-        [
-         313.22413,
-         -1
-        ],
-        [
-         317.263255,
-         -1
-        ]
-       ]
-      },
-      "why": "B048-REBUILD fix2: Blender variant flipped to P18 side, box registered in plate coords so baked screen dot sits at (924,365); child of b048-group so one shared spline transform moves plate/overlay/computers/void/dot together (dots coincident at every key, no spline divergence). Opaque handoff: incoming fades in over outgoing held at opacity 1, outgoing switches off only after incoming reaches 1, so the painted plate computer never shows through."
-     },
-     {
-      "id": "b048-computer-screen",
-      "type": "image",
-      "asset": "u04-b048-computer-pushin-3",
-      "box": [
-       588,
-       300,
-       225,
-       127
+      [
+       316.5,
+       4.5
       ],
-      "origin": [
-       1,
-       0
-      ],
-      "time": [
-       313.22413,
-       317.263255
-      ],
-      "tracks": {
-       "opacity": [
-        [
-         313.22413,
-         0
-        ],
-        [
-         316.7,
-         0
-        ],
-        [
-         317.0,
-         1,
-         "smoothstep"
-        ],
-        [
-         317.263255,
-         1
-        ]
-       ],
-       "stretchX": [
-        [
-         313.22413,
-         -1
-        ],
-        [
-         317.263255,
-         -1
-        ]
-       ]
-      },
-      "why": "B048-REBUILD fix2: Blender variant flipped to P18 side, box registered in plate coords so baked screen dot sits at (924,365); child of b048-group so one shared spline transform moves plate/overlay/computers/void/dot together (dots coincident at every key, no spline divergence). Opaque handoff: incoming fades in over outgoing held at opacity 1, outgoing switches off only after incoming reaches 1, so the painted plate computer never shows through."
-     },
-     {
-      "id": "b048-screen-void",
-      "type": "image",
-      "asset": "computer-void",
-      "box": [
-       0,
-       0,
-       1280,
-       720
-      ],
-      "time": [
-       313.22413,
-       317.263255
-      ],
-      "tracks": {
-       "opacity": [
-        [
-         313.22413,
-         0
-        ],
-        [
-         316.6,
-         0
-        ],
-        [
-         317.1,
-         1.0,
-         "smoothstep"
-        ],
-        [
-         317.263255,
-         1.0
-        ]
-       ]
-      },
-      "why": "B048-REBUILD fix2: void full plate frame in group coords, fading over the opaque screen variant 316.6->317.1; group transform keeps it covering the frame at every key, B049 seam. No painted bezel can show around it."
-     },
-     {
-      "id": "b048-dot",
-      "type": "path",
-      "box": [
-       919.7,
-       360.7,
-       8.6,
-       8.6
-      ],
-      "time": [
-       313.22413,
-       317.263255
-      ],
-      "path": {
-       "d": "M 4.3 0 A 4.3 4.3 0 1 1 4.2 0 Z",
-       "strokes": [],
-       "fill": {
-        "color": "rgb(240,238,220)",
-        "opacity": 0.95
-       }
-      },
-      "tracks": {
-       "opacity": [
-        [
-         313.22413,
-         0
-        ],
-        [
-         316.6,
-         0
-        ],
-        [
-         317.1,
-         1,
-         "smoothstep"
-        ],
-        [
-         317.263255,
-         1
-        ]
-       ]
-      },
-      "why": "B048-REBUILD fix2: single dot node at plate-coord (924,365), group spline carries it to frame centre at 62px; fades in with the void over the coincident baked dot, so exactly one dot at all times."
-     }
-    ]
+      [
+       317.263255,
+       5.0,
+       "smoothstep"
+      ]
+     ]
+    },
+    "why": "U4-FIX-0450 (Hadi 2026-12-20 04:04-04:12): the screen dot, matched to B049 b049-dot (same box, scale 5 at the join)",
+    "_why_r3": "U4-FIX-0450 r3 (review U4-FIX-0450-r2 minors): dot appears on top of the rendered screen dot before the void covers it (no doubled disc); same cream as B049 dot"
    }
   ]
  },

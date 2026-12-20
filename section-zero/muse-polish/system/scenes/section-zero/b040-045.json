@@ -917,173 +917,6 @@
     "why": "P6 U4-B043-R5 P12: dashed leaders retargeted houseboat plate right edge (388,492)->houseboat toy (705,552) and cutter plate right edge (598,500)->cutter toy (905,548); each source unambiguous (cutter plate relocation to P12 right position is a shared space3d prim in b036-040, outside assigned fragment)."
    },
    {
-    "id": "b043-tip-glow",
-    "type": "path",
-    "time": [
-     287.753755,
-     293.230151
-    ],
-    "path": {
-     "d": "M 715 545 a 10 10 0 1 0 20 0 a 10 10 0 1 0 -20 0 M 740 537 a 10 10 0 1 0 20 0 a 10 10 0 1 0 -20 0",
-     "strokes": [],
-     "fill": {
-      "color": "rgba(64,220,130,0.35)"
-     }
-    },
-    "tracks": {
-     "opacity": [
-      [
-       287.753755,
-       0
-      ],
-      [
-       291.353755,
-       0
-      ],
-      [
-       291.653755,
-       1,
-       "smoothstep"
-      ],
-      [
-       292.850151,
-       1
-      ],
-      [
-       293.230151,
-       0,
-       "smoothstep"
-      ]
-     ]
-    },
-    "why": "P12 fix: small soft glow (r10, 0.35) behind the arrowheads at (725,545)/(750,537) where they almost touch; heads stay crisp (glow painted under the pair)."
-   },
-   {
-    "id": "p6-b043-arrow-pair",
-    "type": "path",
-    "time": [
-     287.753755,
-     293.230151
-    ],
-    "path": {
-     "d": "M 491.2 244.1 L 704.0 523.3 L 698.1 527.8 L 725.0 545.0 L 715.6 514.5 L 709.6 519.0 L 496.8 239.9 Z M 515.2 234.1 L 729.1 515.2 L 723.1 519.8 L 750.0 537.0 L 740.6 506.5 L 734.6 511.0 L 520.8 229.9 Z",
-     "strokes": [
-      {
-       "color": "#0f5132",
-       "width": 2,
-       "opacity": 0.95
-      }
-     ],
-     "fill": {
-      "color": "#14532d"
-     }
-    },
-    "tracks": {
-     "opacity": [
-      [
-       287.753755,
-       0
-      ],
-      [
-       290.153755,
-       0
-      ],
-      [
-       290.653755,
-       1,
-       "smoothstep"
-      ],
-      [
-       292.850151,
-       1
-      ],
-      [
-       293.230151,
-       0,
-       "smoothstep"
-      ]
-     ],
-     "x": [
-      [
-       290.153755,
-       -45
-      ],
-      [
-       291.153755,
-       0,
-       "smoothstep"
-      ],
-      [
-       293.230151,
-       0
-      ]
-     ],
-     "y": [
-      [
-       290.153755,
-       -49
-      ],
-      [
-       291.153755,
-       0,
-       "smoothstep"
-      ],
-      [
-       293.230151,
-       0
-      ]
-     ]
-    },
-    "why": "P12 fix 2026-12-19 (U4-S3): two distinct P12-weight arrows (7px shafts, 30px heads) from hub (494,242)/(518,232) to tips (725,545)/(750,537) directly above the houseboat toy (centre 735, roof ~590), tips almost touching; replaces the 14px glow-dot shafts. Descends on 'comes close', held through size/history/speed."
-   },
-   {
-    "id": "p6-b043-tip-drop",
-    "type": "path",
-    "time": [
-     287.753755,
-     293.230151
-    ],
-    "path": {
-     "d": "M 737 556 L 737 588",
-     "strokes": [
-      {
-       "color": "#205f4d",
-       "width": 3,
-       "opacity": 0.85,
-       "dash": "7 6"
-      }
-     ],
-     "fill": null
-    },
-    "tracks": {
-     "opacity": [
-      [
-       287.753755,
-       0
-      ],
-      [
-       291.153755,
-       0
-      ],
-      [
-       291.553755,
-       1,
-       "smoothstep"
-      ],
-      [
-       292.850151,
-       1
-      ],
-      [
-       293.230151,
-       0,
-       "smoothstep"
-      ]
-     ]
-    },
-    "why": "P12 fix: short vertical dashed drop from between the tips (737,556) to the houseboat roof (737,588)."
-   },
-   {
     "id": "b044-home-glow",
     "type": "path",
     "time": [
@@ -1104,22 +937,27 @@
        0
       ],
       [
-       294.280151,
+       295.030151,
        0
       ],
       [
-       295.180151,
+       295.530151,
        0.55,
        "smoothstep"
       ],
       [
-       295.480151,
-       0.4,
+       296.49015099999997,
+       0.5,
        "smoothstep"
       ],
       [
-       295.830151,
-       0.52,
+       296.790151,
+       0.75,
+       "smoothstep"
+      ],
+      [
+       297.290151,
+       0.5,
        "smoothstep"
       ],
       [
@@ -1135,24 +973,16 @@
      "x": [
       [
        293.230151,
-       0
-      ],
-      [
-       295.580151,
-       0
-      ],
-      [
-       297.930151,
-       -28,
-       "smoothstep"
+       -15
       ],
       [
        298.188651,
-       -28
+       -15
       ]
      ]
     },
-    "why": "UPDF-APPLY-U04-B044 row 11161, stamped Unit 4 P13 + desc_v5 proposed: warm cabin-light glow blooms in the houseboat on 'designed to be a home' (onsets estimated from the 4.309 s Ravi take proportions), pulses once on 'home', then rides the orbit; the plain cutter gets no glow = purpose is not on the map. | W23: halo ellipse 260x156@(600,552) opacity->1.0 (overlapped cutter tag, absent P13) -> 90x56 centred (675,545) inside cabin, opacity max .55, rides orbit -28; clear of cutter tag (520,490)."
+    "why": "UPDF-APPLY-U04-B044 row 11161, stamped Unit 4 P13 + desc_v5 proposed: warm cabin-light glow blooms in the houseboat on 'designed to be a home' (onsets estimated from the 4.309 s Ravi take proportions), pulses once on 'home', then rides the orbit; the plain cutter gets no glow = purpose is not on the map. | W23: halo ellipse 260x156@(600,552) opacity->1.0 (overlapped cutter tag, absent P13) -> 90x56 centred (675,545) inside cabin, opacity max .55, rides orbit -28; clear of cutter tag (520,490).",
+    "why_u4fix": "U4-FIX-0450 (Hadi 2026-12-20 04:04-04:12): unasked 2.35 s drift/rescale (295.58-297.93) removed; toys settle once on entry straight to the B045 start pose and hold (PDF P13); glow rises on \"home\", swells once on \"purpose\""
    },
    {
     "id": "b044-houseboat-home",
@@ -1190,22 +1020,13 @@
        655
       ],
       [
-       293.630151,
-       615,
-       "smoothstep"
-      ],
-      [
-       295.580151,
-       615
-      ],
-      [
-       297.930151,
-       587,
+       293.63015099999996,
+       600,
        "smoothstep"
       ],
       [
        298.188651,
-       587
+       600
       ]
      ],
      "y": [
@@ -1214,22 +1035,13 @@
        540
       ],
       [
-       293.630151,
-       505,
-       "smoothstep"
-      ],
-      [
-       295.580151,
-       505
-      ],
-      [
-       297.930151,
-       513,
+       293.63015099999996,
+       510,
        "smoothstep"
       ],
       [
        298.188651,
-       513
+       510
       ]
      ],
      "scale": [
@@ -1238,26 +1050,18 @@
        1.19
       ],
       [
-       293.630151,
-       1,
-       "smoothstep"
-      ],
-      [
-       295.580151,
-       1
-      ],
-      [
-       297.930151,
-       1.05,
+       293.63015099999996,
+       1.0,
        "smoothstep"
       ],
       [
        298.188651,
-       1.05
+       1.0
       ]
      ]
     },
-    "why": "UPDF-APPLY-U04-B044 row 11161, P13: houseboat shown as a home (asset-u04-houseboat-home frame 18: warm lit portholes, potted plant, chimney smoke, washing line) at the B043 tray position; on 'Where does that purpose show up?' the pair orbits slowly (differential parallax + scale in JSON tracks), looking for a direction that is not there. | W23: box 230x153 -> 160x107@(615,505) P13 tray scale, orbit -28/+8 scale1.05."
+    "why": "UPDF-APPLY-U04-B044 row 11161, P13: houseboat shown as a home (asset-u04-houseboat-home frame 18: warm lit portholes, potted plant, chimney smoke, washing line) at the B043 tray position; on 'Where does that purpose show up?' the pair orbits slowly (differential parallax + scale in JSON tracks), looking for a direction that is not there. | W23: box 230x153 -> 160x107@(615,505) P13 tray scale, orbit -28/+8 scale1.05.",
+    "why_u4fix": "U4-FIX-0450 (Hadi 2026-12-20 04:04-04:12): unasked 2.35 s drift/rescale (295.58-297.93) removed; toys settle once on entry straight to the B045 start pose and hold (PDF P13); glow rises on \"home\", swells once on \"purpose\""
    },
    {
     "id": "b044-cutter",
@@ -1295,16 +1099,7 @@
        850
       ],
       [
-       293.630151,
-       800,
-       "smoothstep"
-      ],
-      [
-       295.580151,
-       800
-      ],
-      [
-       297.930151,
+       293.63015099999996,
        788,
        "smoothstep"
       ],
@@ -1319,16 +1114,7 @@
        539
       ],
       [
-       293.630151,
-       515,
-       "smoothstep"
-      ],
-      [
-       295.580151,
-       515
-      ],
-      [
-       297.930151,
+       293.63015099999996,
        520,
        "smoothstep"
       ],
@@ -1343,16 +1129,7 @@
        1.24
       ],
       [
-       293.630151,
-       1,
-       "smoothstep"
-      ],
-      [
-       295.580151,
-       1
-      ],
-      [
-       297.930151,
+       293.63015099999996,
        1.03,
        "smoothstep"
       ],
@@ -1362,7 +1139,8 @@
       ]
      ]
     },
-    "why": "UPDF-APPLY-U04-B044 row 11161, P13: plain cutter held beside the home houseboat, same B043 settled position, joins the slow orbit on the question; selected-pair 13-arrow flower (b039-map) stays behind both, arrows side by side. | W23: box 260x173 -> 170x113@(800,515) matching B043 end / P13, orbit -12/+5."
+    "why": "UPDF-APPLY-U04-B044 row 11161, P13: plain cutter held beside the home houseboat, same B043 settled position, joins the slow orbit on the question; selected-pair 13-arrow flower (b039-map) stays behind both, arrows side by side. | W23: box 260x173 -> 170x113@(800,515) matching B043 end / P13, orbit -12/+5.",
+    "why_u4fix": "U4-FIX-0450 (Hadi 2026-12-20 04:04-04:12): unasked 2.35 s drift/rescale (295.58-297.93) removed; toys settle once on entry straight to the B045 start pose and hold (PDF P13); glow rises on \"home\", swells once on \"purpose\""
    },
    {
     "id": "b045-axis-size",
@@ -2100,7 +1878,7 @@
        600
       ],
       [
-       303.138651,
+       303.738651,
        590,
        "smoothstep"
       ],
@@ -2119,7 +1897,7 @@
        510
       ],
       [
-       303.138651,
+       303.738651,
        235,
        "smoothstep"
       ],
@@ -2138,7 +1916,7 @@
        1
       ],
       [
-       303.138651,
+       303.738651,
        1.45,
        "smoothstep"
       ],
@@ -2148,7 +1926,8 @@
       ]
      ]
     },
-    "why": "P6 P14/P15: main houseboat stays visible at tray centre box(600,510) through size+history lines (ghosts slide out), then lifts to (590,235) s1.45 on speed with dashed drop/ring/tray ghost (lift unchanged, was PASS)."
+    "why": "P6 P14/P15: main houseboat stays visible at tray centre box(600,510) through size+history lines (ghosts slide out), then lifts to (590,235) s1.45 on speed with dashed drop/ring/tray ghost (lift unchanged, was PASS).",
+    "why_u4fix": "U4-FIX-0450 (Hadi 2026-12-20 04:04-04:12): \"Lift it\" rise slowed 1.0 s -> 1.6 s so the rise reads at phone size (Hadi 04:10 lift too fast)"
    },
    {
     "id": "b045-coords",
@@ -2176,6 +1955,24 @@
        "smooth"
       ],
       [
+       306.56,
+       1
+      ],
+      [
+       306.76,
+       0,
+       "smoothstep"
+      ],
+      [
+       307.45,
+       0
+      ],
+      [
+       307.65,
+       1,
+       "smoothstep"
+      ],
+      [
        312.60413,
        1
       ],
@@ -2186,7 +1983,8 @@
       ]
      ]
     },
-    "why": "EXEC-ATOM-B045-3 (ATOM-B045-3, PLN-B045 J3, ARC-4): coordinate bracket [ size, history, speed ] returns over 'Move' (ending.py coords() L48-49, vis L131-132; cut 285.5 bracket bottom-left) as handwritten grey tray ink on the tray's left near its back edge (b041-045.style.md strip-position), no plate (Hadi 02:27), no boat names (Hadi 10:15). Times = voice-b045.time[0] -0.04 / +0.42 to beat end; B046 extends it: end = B046 end (film 305.666563, SKEL-FIX-B046-BLACK-HANDOFF). LAYER-B047-2 (row 3158): end 303.06823 -> 308.642313 = B047 end (film 310.775646 - 2.133333), held through B047 as the cut does (B047.md: bracket stays all beat, gone <=300.88); exit fade entry_start-.75 -> entry_start-.13 (ending.py vis, cut fade 300.37-300.87) with entry_start = B047 end + 0.13 -> node 308.022313 -> 308.642313. | P6: bracket box(268,558,340x44) whole from +0.25, clear of houseboat hull (x>=620)."
+    "why": "EXEC-ATOM-B045-3 (ATOM-B045-3, PLN-B045 J3, ARC-4): coordinate bracket [ size, history, speed ] returns over 'Move' (ending.py coords() L48-49, vis L131-132; cut 285.5 bracket bottom-left) as handwritten grey tray ink on the tray's left near its back edge (b041-045.style.md strip-position), no plate (Hadi 02:27), no boat names (Hadi 10:15). Times = voice-b045.time[0] -0.04 / +0.42 to beat end; B046 extends it: end = B046 end (film 305.666563, SKEL-FIX-B046-BLACK-HANDOFF). LAYER-B047-2 (row 3158): end 303.06823 -> 308.642313 = B047 end (film 310.775646 - 2.133333), held through B047 as the cut does (B047.md: bracket stays all beat, gone <=300.88); exit fade entry_start-.75 -> entry_start-.13 (ending.py vis, cut fade 300.37-300.87) with entry_start = B047 end + 0.13 -> node 308.022313 -> 308.642313. | P6: bracket box(268,558,340x44) whole from +0.25, clear of houseboat hull (x>=620).",
+    "_why_r3": "U4-FIX-0450 r3 (review U4-FIX-0450-r2 FAIL 76, major B046->B047 double exposure; R-CONTINUITY): steps aside while the 4-slot bracket shows (was printed under it = ghosted text), returns for B047 \"[ size, history, speed ]\""
    }
   ]
  },
