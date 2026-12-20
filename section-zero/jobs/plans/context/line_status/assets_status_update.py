@@ -2,7 +2,9 @@
 """Recompute per-unit asset counts into STATUS.json from ASSET_NEEDS_U*.md tables, out/unit-0N files and REGISTRY.json.
 assets_needed = asset rows in the needs table; if the table is still empty/partial, it is a lower bound
 (max(rows, files built)) and assets_needed_partial = true. Never null once anything is known."""
-import json, os, re, glob, fcntl
+import json, os, re, glob, fcntl, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import needs_aggregate
 from datetime import datetime
 from zoneinfo import ZoneInfo
 H = os.path.dirname(os.path.abspath(__file__))
@@ -67,35 +69,42 @@ for n in range(1, 8):
             + (f", +{rec['cross_unit']} cross-unit" if rec.get('cross_unit') else '')
             + f"); distinct review-pass {rec['review_pass_distinct']}/{rec['real_distinct_needed']}. "
             "Counting correction, not new progress.")
-# U8: real needs table ASSET_NEEDS-U8.json (33 rows: 12 REUSED pins, 21 NEW).
-# No out/unit-08 registry yet, so built = reused pins only, reviewed_pass = 0
-# (pins are not an asset review pass). Never invent a pass.
+# U8: needs rows ASSET_NEEDS-U8.json (32: 12 REUSED, 20 NEW; inset NOT NEEDED).
+# Built/pass from out/unit-08/REGISTRY.json (one row per manifest asset + scene-desc/camera-path):
+# a needs row is built when its id is registered (aggregate rows such as u08-tag-words = their listed members only;
+# u08-p01-handover = reused u07-p108-plate; captions/voice = pinned placeholders in needs table),
+# review-pass only when its registry rows say review-pass/landed. Never invent a pass.
 u8f = f'{H}/ASSET_NEEDS-U8.json'
 if os.path.exists(u8f):
-    rows8 = json.load(open(u8f)).get('rows', [])
+    rows8 = [r for r in json.load(open(u8f)).get('rows', []) if r.get('status') != 'NOT NEEDED']
     reused8 = sum(1 for r in rows8 if r.get('status') == 'REUSED')
+    reg8 = {}
+    rf8 = f'{OUT}/unit-08/REGISTRY.json'
+    if os.path.exists(rf8):
+        try: reg8 = {str(r.get('id','')): str(r.get('status','')) for r in json.load(open(rf8))}
+        except Exception: reg8 = {}
+    def u8_state(rid):
+        row = next((r for r in rows8 if r['id'] == rid), {})
+        if row.get('members'):  # aggregate rows: listed members only (needs_aggregate.py, 2026-12-20 05:16)
+            return needs_aggregate.aggregate_state(row, reg8)
+        elif rid in ('u08-p01-handover', 'u08-voice-placeholders'):
+            row = next((r for r in rows8 if r['id'] == rid), {})
+            return ('built', 'review-pass' if row.get('review_status') in ('PASS', 'review-pass') else 'built')
+        else:
+            sts = [reg8[rid]] if rid in reg8 else []
+        if not sts: return (None, None)
+        return ('built', 'review-pass' if all(v in ('review-pass','landed') for v in sts) else ('review-fail' if any(v=='review-fail' for v in sts) else 'built'))
+    built8 = sum(1 for r in rows8 if u8_state(r['id'])[0] == 'built')
+    pass8 = sum(1 for r in rows8 if u8_state(r['id'])[1] == 'review-pass')
+    fail8 = sum(1 for r in rows8 if u8_state(r['id'])[1] == 'review-fail')
     d = s['units'].setdefault('U8', {})
     d.update({'assets_needed': len(rows8), 'assets_needed_table_rows': len(rows8),
               'assets_needed_label': str(len(rows8)), 'assets_needed_partial': False,
-              'built': reused8, 'reviewed_pass': 0, 'failed': 0, 'landed': 0,
-              'registered': 0, 'reused': reused8, 'new_built': 0})
-    # Blender library is a different basis from the needs table (CP1): report it
-    # beside the counters, never folded into built/reviewed_pass.
-    libf = os.path.expanduser('~/workspace/your_files/section-zero-pdfs-ravi/unit-08/build/lib/LIB_MANIFEST.json')
-    if os.path.exists(libf):
-        try:
-            lib = json.load(open(libf))
-            d['lib_assets'] = len(lib.get('assets', []))
-            d['lib_not_needed'] = [x.get('id') for x in lib.get('not_needed', [])]
-        except Exception:
-            pass
-    d['lib_review'] = ('24 PASS / 3 FAIL on the 27-asset manifest (non-maker review '
-                       'reviews/U8-asset-review-20261219-2006.md, 20:06 EST); manifest has '
-                       'since grown, re-review owed before any pass is counted here')
-    d['cp1_sheet'] = 'unit-08/build/CP1-assets.png (vs v36)'
-    d['denominator_note'] = (f"{len(rows8)} needs rows: {reused8} REUSED pins (built), "
-                             f"{len(rows8) - reused8} NEW not review-passed on the needs-table basis; "
-                             f"u08-inset-frame NOT NEEDED (libfix 20:08); CP1 sheet build/CP1-assets.png vs v36.")
+              'built': built8, 'reviewed_pass': pass8, 'failed': fail8,
+              'landed': sum(1 for v in reg8.values() if v == 'landed'),
+              'registered': len(reg8), 'reused': reused8,
+              'new_built': built8 - reused8,
+              'denominator_note': f"{len(rows8)} needs rows: {reused8} REUSED, {len(rows8)-reused8} NEW; built/pass from out/unit-08/REGISTRY.json ({len(reg8)} rows) + CP1 check; u08-inset-frame NOT NEEDED."})
 s['registry_entries_per_unit'] = {u: s['units'][u].get('registered', 0) for u in s['units']}
 s['registry_total'] = sum(s['registry_entries_per_unit'].values())
 s['owner'] = 'assets line: whoever builds/reviews/lands/reclassifies assets rewrites this file in the same run (ASSET_BRIEF.md); refresh_loop.sh + dashboard census are the backstop'
