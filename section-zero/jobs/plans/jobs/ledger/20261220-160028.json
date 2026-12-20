@@ -1,0 +1,19 @@
+[
+ {
+  "job_id": "SWEEP-1600",
+  "author": "ravi",
+  "files": [
+   "context/live_promote.py",
+   "context/stage_writer.py",
+   "context/video_build/tools/vb_g7.py"
+  ],
+  "deletes": [],
+  "lines_added": 226,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
