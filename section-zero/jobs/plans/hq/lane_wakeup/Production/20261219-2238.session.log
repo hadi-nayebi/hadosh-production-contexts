@@ -1,0 +1,15 @@
+session_id: prod-20261219-2238-0fffeba6
+22:39:03 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP@v15 + prev wake 2228/resp listing
+22:39:03 step 1 EXIT 0 fresh head a2372e98f8d; prev resp exists
+22:39:11 step 2 RUN python3 plans/hq/asks.py seen/open/lens --job sz-prod-lane-tldr
+22:39:27 step 2 EXIT 0 asks seen/open 41, lens growth
+22:39:27 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2238 --side ravi --run-kind production --claim
+22:40:45 step 3 EXIT 5 CRITIQUE pass1 ASSET-PLAN-U6-noema-R22, resp-debt 6
+22:40:45 step 4 RUN python3 plans/core/jobs/mint_critique.py audit --ids ASSET-PLAN-U6-noema-R22
+22:41:26 step 4 EXIT 0 audit p0 C54 transcript None + C66 objective diverge; 4/4 pins match both copies
+22:41:26 step 5 RUN jobs.py critique ASSET-PLAN-U6-noema-R22 --pass 1 --by Production --side ravi --verdict flagged
+22:42:02 step 5 EXIT 0 critique flagged ENG-critique-22413263 queued
+22:42:02 step 6 RUN asks.py add MINT ASSET-PLAN R22 C54/C66
+22:42:30 step 6 EXIT 0 ask A-1577 added
+22:42:30 DECIDE critique flagged not clean: audit p0 C54+C66 both copies, batch flaw delete+remint via A-1577
+22:42:58 step 7 RUN jobcommit TLDR-P2238 wakeup+log+asks

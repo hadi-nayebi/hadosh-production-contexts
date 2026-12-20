@@ -11092,3 +11092,11 @@
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-20T03:41:02Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-20T03:41:04Z"}
 {"ev": "add", "id": "A-1577", "job": "sz-prod-lane-tldr", "kind": "MINT", "resp": "production", "what": "delete+remint ASSET-PLAN-U6 R22 pair with transcript resolve-pin fill (not only unit_transcript) and identical objective both copies; mint must not emit C54/C66-flagged pairs", "evidence": "Production 2238 critique pass1 flagged ENG-critique-22413263: audit p0 C54 transcript None/transcript_sha 5783715db4133508 + C66 objective diverges lane A/B wording; 4/4 pins match both, HELD v21 vs graduated v20", "concept": "C349", "ts": "2026-12-20T03:42:03Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-20T03:45:09Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-20T03:45:11Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-20T03:45:53Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-20T03:45:56Z"}
+{"ev": "add", "id": "A-1578", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Delete+remint ASSET-PLAN-U6 R22 pair with transcript resolve-pin fill and identical objective both copies before approval/release; pass1+pass2 flagged, HELD v21", "evidence": "Context 2243 audit HELD p1 C54 transcript None/transcript_sha 5783715db4133508 not whole embedded resolve-pin pair + C66 paired objective diverges; sources 4/4 pins match, pass2 flagged recorded 2026-12-20T03:46:34Z", "concept": "C349", "ts": "2026-12-20T03:46:58Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-20T03:48:13Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-20T03:48:15Z"}
+{"ev": "add", "id": "A-1579", "job": "sz-gaps-lane", "kind": "WORKER", "resp": "truth", "what": "land core/jobs/jobs.py GAPS-2236b id-list/reference gate (copy scratch/gaps/jobs.py.gaps2236b) when jobs-engine work-claim frees; lock in same manifest; close row80 only after fresh-git verify", "evidence": "LIFECYCLE_GAPS row80; planted 21/21 landed pre-fix, 21 refuse + 2 land post-fix; GAPS-2136 threshold gate also absent fresh git a2372e98f8", "concept": "C314", "ts": "2026-12-20T03:48:49Z"}

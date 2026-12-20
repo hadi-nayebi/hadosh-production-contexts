@@ -1,0 +1,16 @@
+session_id: 53c4b7c6-22dc-4db5-a7d4-5d0e99576174
+22:38:52 step 1 RUN git fetch repo muse/sz-jobs + prev wakeup ls
+22:39:04 step 1 EXIT 0 fetched; prev listed
+22:39:18 step 2 RUN cat prev 2230 wakeup+resp; asks seen/open/lens
+22:39:21 step 2 EXIT 0 prev+asks read
+22:39:29 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2238 --side ravi --claim
+22:40:49 step 3 EXIT 0 lane_wake claim
+22:40:59 step 4 RUN jobs.py review-claim AB-SPEC-U02-ravi-R1 --by Context-agent; cat instance+type+deliverables
+22:41:16 step 4 EXIT 0 review claim+reads
+22:41:32 step 5 RUN type body; deliverable checks verbatim; source pins; census
+22:41:36 step 5 EXIT 0 checks+pins+census
+22:41:47 step 6 RUN hq note existence; IN_REVIEW list; lens communication check
+22:41:47 DECIDE sample 5/5 correct, checks 2/2, recommend stamp yes; seal-note path deviation is mint/type finding not maker fault
+22:41:47 step 6 EXIT 0
+22:42:28 step 7 RUN write TLDR 2238; jobcommit TLDR-2238
+22:42:42 step 7 EXIT 0 TLDR written, jobcommit queued

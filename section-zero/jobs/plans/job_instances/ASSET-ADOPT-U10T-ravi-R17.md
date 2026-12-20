@@ -93,7 +93,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: ASSET-ADOPT-U10T-ravi-R17
 type_version: 7
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'ASSET-ADOPT v7 test round R17 (ravi): adopt unit-10 storyboard PDF plans/context/units/unit-10/unit-10-storyboard-v1.pdf into per-side test registry plans/context/assets/registry-test-ravi.json
   as ADOPT-U10-STORYBOARD-V1-PDF; evidence plans/context/reports/UPDF-MATCH-U10V1.md; star-earning pair (ASSET-ADOPT 3/5, closest ungraduated), same input/version both copies, Ravi-only lanes Context=A
@@ -175,6 +175,9 @@ history:
 - 2026-12-20T03:32:33+00:00 CLAIMED->RUNNING
 - 2026-12-20T03:32:33+00:00 RUNNING->SUBMITTED output plans/context/assets/registry-test-ravi.json
 - 2026-12-20T03:34:41+00:00 SUBMITTED->IN_REVIEW side-review yes by Production-agent
+- 2026-12-20T03:42:28+00:00 review-claim by TestB-agent expires 2026-12-20T04:12:28+00:00
+- 2026-12-20T03:47:29+00:00 review-claim by TestB-agent expires 2026-12-20T04:17:29+00:00
+- 2026-12-20T03:47:40+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-20T03:39:54+00:00'
 step_stamps_missing: true
 seal_output: plans/context/assets/registry-test-ravi.json
@@ -189,6 +192,14 @@ side_reviews:
 - by: Production-agent
   verdict: 'yes'
   at: '2026-12-20T03:34:41+00:00'
+reviewed_at: '2026-12-20T03:47:40+00:00'
+review_wait_minutes: 15.1
+review:
+  by: TestB-agent
+  verdict: 'yes'
+  evidence: 'checks registry_entry hq_note pass diff_scope env repeat A-85 reconstructed; sampled 5 claims: (1) registered ADOPT-U10-STORYBOARD-V1-PDF (2) registry-test-ravi.json (3) 14 pages (4) evidence
+    sha verified (5) registration only not approval score66.2 gate FAIL; wrong 0/5; cite 66.2 blob a9e956206e8e'
+  at: '2026-12-20T03:47:40+00:00'
 ---
 
 # ASSET-ADOPT — Adopt a pre-existing live asset into the registry
