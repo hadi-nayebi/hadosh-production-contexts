@@ -127,7 +127,7 @@ drafted_by: 'Ravi v13 baked-lettering gate (deviation C416: pdf_panel_checks let
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U9S2P6-noema-R57
 type_version: 14
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'REGRESSION round R57 (graduated PDF-PANEL-IMAGE re-tested at current version; run_kind test, no star, accept_output false): panel P6 image Unit 9 S2 from DONE PDF-SEG-DRAFT-U9S2-ravi-REG53 brief/prompt
   (same input both copies; Ravi lanes Context=A TestB=B, non-maker cross-review). Aspect: every language has a direction of its own and the same idea waits in each (bateau, Boot, fune, ghayegh). Remint
@@ -167,11 +167,11 @@ redo_of: ''
 deadline: ''
 claimed_by: Context-1933
 claimed_at: '2026-12-20T00:36:06+00:00'
-maker_run: ''
+maker_run: Context-1933
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-20T00:47:21+00:00'
+own_minutes: 11.2
 attempts: 0
 side: noema
 run_kind: test
@@ -256,11 +256,14 @@ history:
 - 2026-12-20T00:26:38+00:00 PLANNED->PENDING minted
 - 2026-12-20T00:33:02+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-20T00:36:06+00:00 CLAIMABLE->CLAIMED by Context-1933
+- 2026-12-20T00:47:21+00:00 CLAIMED->RUNNING
+- 2026-12-20T00:47:21+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-PANEL-IMAGE-U9S2P6-noema-R57/P6-plate.png
 kill_at: '2026-12-20T00:56:06+00:00'
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 run_by_other_side: ravi-Context Ravi-only second copy (Hadi 2026-12-19 16:42), claimable 2m
 paired_makers:
 - Context
+seal_output: plans/job_instances/PDF-PANEL-IMAGE-U9S2P6-noema-R57/P6-plate.png
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept

@@ -1,0 +1,85 @@
+[
+ {
+  "job_id": "CLAIM-Production-1944",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U9S2P6-ravi-R57.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-PANEL-IMAGE-U9S2P6-ravi-R57 by Production-1944 before work",
+  "enqueued_at": 1797727601.480876
+ },
+ {
+  "job_id": "ENG-state-19460970",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U9S2P5-noema-R56.md"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine state: PDF-PANEL-IMAGE-U9S2P5-noema-R56",
+  "enqueued_at": 1797727601.5431416
+ },
+ {
+  "job_id": "ENG-seal-19472191",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U9S2P6-noema-R57.files/submit.md",
+   "job_instances/PDF-PANEL-IMAGE-U9S2P6-noema-R57.md",
+   "job_instances/PDF-PANEL-IMAGE-U9S2P6-noema-R57/P6-mask.png",
+   "job_instances/PDF-PANEL-IMAGE-U9S2P6-noema-R57/P6-plate.png",
+   "job_instances/PDF-PANEL-IMAGE-U9S2P6-noema-R57/P6.png",
+   "job_instances/PDF-PANEL-IMAGE-U9S2P6-noema-R57/P6.provenance.txt",
+   "job_instances/PDF-PANEL-IMAGE-U9S2P6-noema-R57/overlay-record.json",
+   "job_instances/PDF-PANEL-IMAGE-U9S2P6-noema-R57/overlay-spec.json"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-PANEL-IMAGE-U9S2P6-noema-R57, P6-plate., P6., P6.provenance., submit, P6-mask. +2 more",
+  "enqueued_at": 1797727645.9550018
+ },
+ {
+  "job_id": "SWEEP-1949",
+  "author": "ravi",
+  "files": [
+   "context/video_build/verdicts/U4-B043-R7.md",
+   "context/video_build/verdicts/U4-B045-R7.md",
+   "hq/inbox_ravi/r-2555.md",
+   "hq/lane_wakeup/Production/20261219-1932-resp.md",
+   "hq/team_ravi/production-20261219-1944__production__1944.md"
+  ],
+  "deletes": [],
+  "lines_added": 98,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "U4-B043-R7.md": [
+    0,
+    4223
+   ],
+   "U4-B045-R7.md": [
+    0,
+    4191
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]
