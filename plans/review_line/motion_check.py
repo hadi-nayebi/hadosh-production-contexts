@@ -7,7 +7,7 @@ frame by frame. This captures EVERY frame of a window from the real player and m
 
 usage (run with ~/workspace/tools/venv-capture/bin/python — needs playwright, cv2, numpy, PIL):
   motion_check.py ROOT_SCENE T0 T1 OUTDIR [--move A:B[:label]]... [--fps-step 1] [--scale 0.5]
-                  [--track NODE_ID]... [--reuse]
+                  [--subject NODE_ID]... [--handover FROM:TO:T[:TOL]]... [--reuse]
   motion_check.py --selftest
 ROOT_SCENE  root scene json inside a <tree>/system/scenes/ dir (live or staging tree)
 --move      a film-second range DECLARED as one continuous camera/object move (repeatable). Inside it the
@@ -27,13 +27,21 @@ Fails inside a declared move (thresholds are constants below, calibrated on live
   J  also       the velocity itself steps (abrupt start/stop/oscillation): |v_i - v_i-1| > JERK_K x local median
   R  reversal   smoothed horizontal velocity of the picture changes sign with both sides > REV_PX px/frame
                 ("left and right"), or a tracked/visible node's centre does the same
-  S  swap       SUBJECT-scoped: the subject's picture asset changes inside the move (a different image replaces
-                the object = object switch, incl. crossfades). Other nodes entering/leaving is layering, not a swap.
-  D  double     SUBJECT-scoped: two different pictures OF THE SUBJECT (declared subject node ids, or pictures that
-                overlap the subject's own box with IoU > DOUBLE_IOU) both visible > DOUBLE_A at once.
-                Set/room/table/label layering never fires: only the subject can be doubled.
-  Subject = --subject NODE_ID (repeatable) or MOVES.json "subject": [ids]; default = the largest picture node that
-  is present for most of the move. Empty-src canvas nodes are never pictures.
+  S  swap       SUBJECT-scoped: the subject's picture changes inside the move (a different image replaces the object =
+                object switch, incl. crossfades), or it vanishes mid-move (pops away, or flickers off and back).
+                Not a swap: a sequence node advancing its frames or an atlas changing pose (one object, identity =
+                node); a hand-over between two declared subject nodes at a declared time (--handover / MOVES.json
+                "handover"); a subject that FADES below EXIT_A and leaves for good before the move ends (an exit).
+  D  double     two pictures at once, two ways:
+                DOM - any UNDECLARED picture node drawn over the subject (declared subject parts are one object), mostly inside its box, whose
+                OPAQUE area (alpha coverage, from the probe or the asset file; unknown = opaque) is >= DOUBLE_FRAC of the
+                subject box. Full-frame set layers and layers behind the subject are layering, never a double.
+                PIXELS - a floating picture region whose outline is two overlapping prints (concave union of quads),
+                held >= PIX_RUN frames: catches a second print baked into one bitmap, which no DOM rule can see.
+  Subject = --subject NODE_ID (repeatable) or MOVES.json "subject": [ids] (only the moving object: never its label
+  overlays); default = the largest picture node present for most of the move. The DOM probe reads every node kind the
+  player draws: image (<img>), sequence (N <img>, current one shown), views, atlas (CSS background sheet).
+  Flat frames (gray stddev < TEX_MIN, a fade to/from void) give no motion, so a legitimate fade is not a jump.
 Output in OUTDIR: motion.json (per frame + findings), report.md, plot.png (velocity / scale / residual /
 asset-count with move bands and finding marks), strip-<t>.jpg around every finding.
 Exit 0 = every declared move PASS, 1 = any FAIL, 2 = error.
@@ -51,30 +59,66 @@ REV_PX, REV_SMOOTH, CREV_PX, CREV_TRAVEL = 0.6, 5, 2.0, 150.0   # centroid rever
 VIS_A, MIN_AREA, DOUBLE_IOU, DOUBLE_A = 0.05, 0.004, 0.30, 0.15
 LOCAL = 9                                                 # half-window (frames) for the local median
 JERK_K, JERK_FLOOR = 4.0, 6.0                             # velocity change frame->frame (px; scale counted as frame-edge px)
+TEX_MIN = 6.0                                             # frame gray stddev below this = flat (fade to/from black): motion is unmeasurable, not a jump
+DOUBLE_FRAC, DOUBLE_INSIDE, FULLFRAME = 0.10, 0.5, 0.90   # DOM double: opaque area of the other picture >= this share of the subject box, mostly inside it; full-frame layers are set
+PIX_DIFF, PIX_MIN_AREA, PIX_FILL, PIX_SOLID, PIX_DEPTH, PIX_RUN = 20, 0.015, 0.55, 0.90, 0.20, 6   # pixel double (two prints in one bitmap)
+EXIT_A = 0.35                                             # a subject that fades below this before it disappears has EXITED (not vanished)
+HANDOVER_TOL = 0.25                                       # s: a declared handover between two subject nodes may happen within this of its time
 ZREV = 0.0015                                             # zoom reversal: smoothed log-scale velocity both sides > this per frame
 
 
 # ---------------------------------------------------------------- capture
 DOM_PROBE = """() => {
-  const W = innerWidth, H = innerHeight, out = [];
+  // Every visible picture node, read the way the player draws it (player v2 build()):
+  //  image    one <img> child                         -> kind 'image'
+  //  sequence N <img> children, only the current one display:block (one object, frame by frame) -> kind 'seq'
+  //  views    N absolutely positioned <img> stills (blend may show 2)                            -> kind 'views'
+  //  atlas    no <img>: CSS background-image sheet on the .n div itself                          -> kind 'atlas'
+  // cov = share of the image's pixels that are opaque (alpha > 127), measured once per src, so a transparent
+  // full-frame label/arrow overlay is not mistaken for a second picture.
+  const W = innerWidth, H = innerHeight, out = []; window.__mcCov = window.__mcCov || {};
+  const cov = im => { const k = im.currentSrc || im.src; if (!k) return null; if (k in window.__mcCov) return window.__mcCov[k];
+    let v = null; try { const c = document.createElement('canvas'); c.width = c.height = 48; const x = c.getContext('2d');
+      x.drawImage(im, 0, 0, 48, 48); const d = x.getImageData(0, 0, 48, 48).data; let s = 0;
+      for (let i = 3; i < d.length; i += 4) s += d[i] > 127 ? 1 : 0; v = +(s / 2304).toFixed(3); } catch (e) { v = null; }
+    return (window.__mcCov[k] = v); };
+  const alpha = e => { let a = 1; while (e && e !== document.body) { const cs = getComputedStyle(e);
+      if (cs.display === 'none' || cs.visibility === 'hidden') return -1; a *= parseFloat(cs.opacity || '1'); e = e.parentElement; } return a; };
+  let z = 0;
   for (const el of document.querySelectorAll('.n')) {
-    const im = el.querySelector(':scope > img, :scope > video, :scope > canvas');
-    if (!im) continue;
-    if (!im.getClientRects().length) continue;
-    let a = 1, e = im, hidden = false;
-    while (e && e !== document.body) { const cs = getComputedStyle(e);
-      if (cs.display === 'none' || cs.visibility === 'hidden') { hidden = true; break; }
-      a *= parseFloat(cs.opacity || '1'); e = e.parentElement; }
-    if (hidden) continue;
-    if (a < 0.01) continue;
+    z++;
+    const kids = [...el.children].filter(c => c.tagName === 'IMG' || c.tagName === 'VIDEO' || c.tagName === 'CANVAS');
+    const imgs = kids.filter(c => c.tagName === 'IMG');
+    let im = null, kind = 'image', src = '';
+    if (kids.length) {
+      const shown = kids.filter(c => getComputedStyle(c).display !== 'none' && c.getClientRects().length);
+      if (!shown.length) continue;
+      const ar = c => { const r = c.getBoundingClientRect(); return r.width * r.height; };
+      im = shown.reduce((b, c) => ar(c) > ar(b) ? c : b);
+      if (imgs.length > 1) kind = imgs.some(c => c.style.position === 'absolute') ? 'views' : 'seq';
+      if (im.tagName === 'VIDEO') kind = 'video'; else if (im.tagName === 'CANVAS') kind = 'canvas';
+      src = im.currentSrc || im.src || (im.dataset && im.dataset.src) || '';
+    } else {
+      const bg = getComputedStyle(el).backgroundImage, m = bg && bg !== 'none' ? bg.match(/url\\(["']?(.*?)["']?\\)/) : null;
+      if (!m) continue;
+      im = el; kind = 'atlas'; src = m[1];
+    }
+    const a = alpha(im); if (a < 0.01) continue;
     const r = im.getBoundingClientRect();
     const x0 = Math.max(0, r.left), y0 = Math.max(0, r.top), x1 = Math.min(W, r.right), y1 = Math.min(H, r.bottom);
     if (x1 <= x0 || y1 <= y0) continue;
-    const src = (im.currentSrc || im.src || im.dataset.src || el.dataset.asset || '').split('/').slice(-2).join('/');
-    out.push({id: el.dataset.id || '', src, a: +a.toFixed(3), box: [+(x0/W).toFixed(4), +(y0/H).toFixed(4), +(x1/W).toFixed(4), +(y1/H).toFixed(4)],
+    out.push({id: el.dataset.id || '', src: (src || el.dataset.asset || '').split('/').slice(-2).join('/'), kind, nimg: imgs.length, z,
+              a: +a.toFixed(3), cov: im.tagName === 'IMG' ? cov(im) : null,
+              box: [+(x0/W).toFixed(4), +(y0/H).toFixed(4), +(x1/W).toFixed(4), +(y1/H).toFixed(4)],
               full: [+(r.left/W).toFixed(4), +(r.top/H).toFixed(4), +(r.width/W).toFixed(4), +(r.height/H).toFixed(4)]});
   }
   return out; }"""
+
+
+def _probe_current(dom):
+    """Cached DOM records from a probe older than the node-kind probe (no 'kind': sequence frames after 0 and atlas
+    nodes were invisible to it) are dropped, so those frames are re-probed (frames themselves are reused)."""
+    return dom if any('kind' in n for v in dom.values() for n in v) else {}
 
 
 def capture(root, t0, t1, outdir, step=1, reuse=True):
@@ -86,7 +130,7 @@ def capture(root, t0, t1, outdir, step=1, reuse=True):
     spec0 = json.load(open(root)); fps = spec0.get('fps', 30)
     frames = list(range(int(round(t0 * fps)), int(round(t1 * fps)) + 1, step))
     if reuse and meta_p.exists():
-        dom = json.load(open(meta_p))
+        dom = _probe_current(json.load(open(meta_p)))
         if all((fdir / f'{f:05d}.jpg').exists() for f in frames) and all(str(f) in dom for f in frames):
             return fps, frames, dom
     sys.path.insert(0, VB); sys.path.insert(0, str(sysdir / 'capture'))
@@ -120,7 +164,7 @@ def capture(root, t0, t1, outdir, step=1, reuse=True):
     chrome = os.environ.get('CHROME_BIN') or ('/opt/hatch/bin/hatch-chromium-sandbox' if os.path.exists('/opt/hatch/bin/hatch-chromium-sandbox') else None)
     lk = open(os.path.join(VB, 'capture.lock'), 'w')
     w = time.time(); fcntl.flock(lk, fcntl.LOCK_EX); print(f'capture lock after {time.time()-w:.0f}s', flush=True)
-    dom = json.load(open(meta_p)) if meta_p.exists() else {}
+    dom = _probe_current(json.load(open(meta_p))) if meta_p.exists() else {}
     try:
         with sync_playwright() as p:
             b = p.chromium.launch(executable_path=chrome, args=['--no-sandbox', '--disable-dev-shm-usage', '--force-color-profile=srgb', '--disable-gpu'])
@@ -176,6 +220,9 @@ def global_motion(a, b, orb, bf):
     """prev a -> b: (dx, dy, scale, rot, residual, method). dx/dy in px of the analysed image, about image centre."""
     import cv2, numpy as np
     h, w = a.shape
+    if min(float(a.std()), float(b.std())) < TEX_MIN:   # flat frame (fade to/from void): no motion can be measured
+        raw = float(np.mean(cv2.absdiff(a, b)))
+        return 0.0, 0.0, 1.0, 0.0, raw, raw, 'flat'
     M, meth = None, 'orb'
     ka, da = orb.detectAndCompute(a, None); kb, db = orb.detectAndCompute(b, None)
     if da is not None and db is not None and len(ka) >= 12 and len(kb) >= 12:
@@ -212,16 +259,81 @@ def iou(a, b):
     return inter / u if u > 0 else 0.0, inter / max(1e-9, min(ar(a), ar(b)))
 
 
-def picture_set(nodes):
+def picture_set(nodes, asset_root=None):
+    """Visible pictures. Paint order = probe 'z' (document order; older probes: list order). A node drawn beneath a
+    later full-frame layer that is MEASURED opaque (probe/asset alpha >= 0.95, opacity >= 0.95) is hidden by it
+    (live U5: chips/labels/room stay CSS-visible under computer/void.png) and is not on screen."""
     keep = []
-    for n in nodes:
+    for j, n in enumerate(nodes):
         b = n['box']
         if n['src'] and n['a'] > VIS_A and (b[2] - b[0]) * (b[3] - b[1]) > MIN_AREA:
-            keep.append(n)
-    return keep
+            n = dict(n); n.setdefault('z', j); keep.append(n)
+    covers = [n['z'] for n in keep if area(n['box']) >= FULLFRAME and n['a'] >= 0.95
+              and (coverage(n, asset_root, unknown=None) or 0) >= 0.95]
+    top = max(covers) if covers else None
+    return [n for n in keep if top is None or n['z'] >= top]
 
 
-def analyse(fps, frames, dom, outdir, moves, scale=0.5, tracks=()):
+def area(b):
+    return max(0.0, b[2] - b[0]) * max(0.0, b[3] - b[1])
+
+
+def ident(n):
+    """Picture identity. A sequence (frame-by-frame render of one object) or an atlas sheet is ONE picture whatever
+    frame/pose it shows, so its identity is the node; an image/views still is identified by its asset."""
+    return ('node:' + n['id']) if n.get('kind') in ('seq', 'atlas') and n.get('id') else n['src']
+
+
+_COV = {}
+def coverage(n, asset_root=None, unknown=1.0):
+    """Opaque share of the picture (alpha > 127): probe value, else measured from the asset file found under
+    asset_root by its path tail, else `unknown` (1.0 for doubles: unknown counts as opaque, fail closed)."""
+    if n.get('cov') is not None: return float(n['cov'])
+    key = (asset_root, n['src'])
+    if key in _COV: return unknown if _COV[key] is None else _COV[key]
+    v = None
+    if asset_root and n['src']:
+        tail = n['src'].split('?')[0]
+        hits = [p for p in pathlib.Path(asset_root).rglob(pathlib.Path(tail).name) if p.as_posix().endswith(tail)]
+        if hits:
+            try:
+                from PIL import Image
+                im = Image.open(hits[0])
+                v = 1.0
+                if im.mode in ('RGBA', 'LA', 'PA') or 'transparency' in im.info:
+                    import numpy as np
+                    al = np.asarray(im.convert('RGBA').resize((96, 96)))[:, :, 3]
+                    v = float((al > 127).mean())
+            except Exception:
+                v = None
+    _COV[key] = v
+    return unknown if v is None else v
+
+
+def pixel_doubles(g):
+    """Floating picture regions whose outline is two overlapping prints: [(solidity, fill, notch/sqrt(area), x, y, w, h)]."""
+    import cv2, numpy as np
+    H, W = g.shape
+    m = (np.abs(g.astype(np.int16) - float(np.median(g))) > PIX_DIFF).astype(np.uint8)
+    m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((7, 7), np.uint8))
+    cs, _ = cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    out = []
+    for c in cs:
+        a = cv2.contourArea(c)
+        if a < PIX_MIN_AREA * H * W: continue
+        x, y, w, h = cv2.boundingRect(c)
+        if x <= 2 or y <= 2 or x + w >= W - 2 or y + h >= H - 2: continue   # cut by the frame edge = set, not a floating print
+        hull = cv2.convexHull(c, returnPoints=False)
+        ha = cv2.contourArea(c[hull[:, 0]]); sol = a / max(1e-9, ha); fill = a / (w * h)
+        try: df = cv2.convexityDefects(c, hull)
+        except cv2.error: df = None
+        depth = (df.reshape(-1, 4)[:, 3].max() / 256.0) if df is not None and len(df) else 0.0
+        if fill >= PIX_FILL and sol < PIX_SOLID and depth >= PIX_DEPTH * math.sqrt(a):
+            out.append((round(sol, 3), round(fill, 2), round(depth / math.sqrt(a), 3), int(x), int(y), int(w), int(h)))
+    return out
+
+
+def analyse(fps, frames, dom, outdir, moves, scale=0.5, tracks=(), handovers=(), asset_root=None):
     import cv2, numpy as np
     fdir = pathlib.Path(outdir) / 'frames'
     orb = cv2.ORB_create(1500); bf = cv2.BFMatcher(cv2.NORM_HAMMING, crossCheck=True)
@@ -231,16 +343,20 @@ def analyse(fps, frames, dom, outdir, moves, scale=0.5, tracks=()):
         # picture centroid: centre of mass of what differs from the frame's background level (subject, not set)
         wgt = np.clip(np.abs(g.astype(np.float32) - float(np.median(g))) - 8, 0, None)
         tot = wgt.sum()
-        cy, cx = (np.average(np.arange(g.shape[0]), weights=wgt.sum(1)), np.average(np.arange(g.shape[1]), weights=wgt.sum(0))) if tot > 0 else (g.shape[0] / 2, g.shape[1] / 2)
+        if tot > 0.2 * g.size:    # enough picture to locate (else carry the last centre: a fade must not read as travel)
+            cy, cx = np.average(np.arange(g.shape[0]), weights=wgt.sum(1)), np.average(np.arange(g.shape[1]), weights=wgt.sum(0))
+        else:
+            cy, cx = (rows[-1]['cy'] * scale, rows[-1]['cx'] * scale) if rows else (g.shape[0] / 2, g.shape[1] / 2)
         if prev is None:
             rows.append({'f': f, 't': f / fps, 'dx': 0, 'dy': 0, 's': 1, 'rot': 0, 'res': 0, 'raw': 0, 'm': '-', 'cx': cx / scale, 'cy': cy / scale})
         else:
             dx, dy, s, rot, res, raw, m = global_motion(prev, g, orb, bf)
             rows.append({'f': f, 't': round(f / fps, 4), 'dx': dx / scale, 'dy': dy / scale, 's': s, 'rot': rot, 'res': res, 'raw': raw, 'm': m, 'cx': cx / scale, 'cy': cy / scale})
+        rows[-1]['pix2'] = pixel_doubles(g)
         prev = g
     # node centres from DOM (picture nodes)
     for r in rows:
-        ps = picture_set(dom.get(str(r['f']), []))
+        ps = picture_set(dom.get(str(r['f']), []), asset_root)
         r['pics'] = sorted({n['src'] or n['id'] for n in ps})
         r['nodes'] = {(n['id'] or n['src']): n for n in ps}
     findings = []
@@ -327,37 +443,80 @@ def analyse(fps, frames, dom, outdir, moves, scale=0.5, tracks=()):
     for mv in moves:
         idx = [i for i, r in enumerate(rows) if mv[0] <= r['t'] <= mv[1]]
         subj = list(mv[3]) if len(mv) > 3 and mv[3] else list(tracks)
+        hos = [h for h in (handovers or []) if h[0] in subj and h[1] in subj]
         if not subj:   # default subject: largest picture node present in most of the move
             score = {}
             for i in idx:
                 for k, n in rows[i]['nodes'].items():
                     score[k] = score.get(k, 0) + n['full'][2] * n['full'][3]
             subj = [max(score, key=score.get)] if score else []
-        rows_subj = subj
-        prev_src = None
+        handover_ok = lambda fr, to, t: any(h[0] == fr and h[1] == to and abs(t - h[2]) <= h[3] for h in hos)
+        # S: the subject's picture identity changes, or it vanishes mid-move. A sequence/atlas node is ONE object
+        # whatever frame it shows; a declared handover between two subject nodes is not a swap; a subject that
+        # fades out and does not return before the move ends has EXITED (Hadi's stretch-1 spec: "then disappears").
+        prev, gap, alphas = None, None, []
         for i in idx:
             r = rows[i]
             present = {k: r['nodes'][k] for k in subj if k in r['nodes']}
-            if present:
-                main = max(present.values(), key=lambda n: n['a'] * n['full'][2] * n['full'][3])
-                if prev_src is not None and main['src'] != prev_src:
-                    findings.append({'kind': 'S', 't': r['t'], 'f': r['f'], 'move': mv[2], 'fail': True,
-                                     'what': f'subject picture swapped {prev_src} -> {main["src"]} (node {main["id"]})'})
-                prev_src = main['src']
-            elif prev_src is not None:
-                findings.append({'kind': 'S', 't': r['t'], 'f': r['f'], 'move': mv[2], 'fail': True,
-                                 'what': f'subject picture vanished mid-move ({prev_src} -> nothing: replaced by other layers)'})
-                prev_src = None
-            # D: another picture sitting where the subject is, at the subject's scale, both clearly visible
-            for k, A in present.items():
+            if not present:
+                if prev is not None and gap is None: gap = i
+                continue
+            main = max(present.values(), key=lambda n: n['a'] * n['full'][2] * n['full'][3])
+            cur = (ident(main), main.get('id') or main['src'], main['src'])
+            if prev is not None:
+                changed = cur[0] != prev[0]
+                if changed and not handover_ok(prev[1], cur[1], r['t']):
+                    r_at = rows[gap] if gap is not None else r
+                    findings.append({'kind': 'S', 't': r_at['t'], 'f': r_at['f'], 'move': mv[2], 'fail': True,
+                                     'what': (f'subject picture vanished mid-move ({prev[2]}) and was replaced by {cur[2]} (node {cur[1]})'
+                                              if gap is not None else f'subject picture swapped {prev[2]} -> {cur[2]} (node {cur[1]})')})
+                elif not changed and gap is not None:
+                    g0 = rows[gap]
+                    findings.append({'kind': 'S', 't': g0['t'], 'f': g0['f'], 'move': mv[2], 'fail': True,
+                                     'what': f'subject picture vanished mid-move ({prev[2]}) and came back at {r["t"]:.3f}s (flicker)'})
+                if changed: alphas = []
+            prev, gap = cur, None
+            alphas.append(main['a'])
+        if gap is not None:   # gone and never back before the move ends: exit if it faded, swap/vanish if it popped
+            g0 = rows[gap]; tail = alphas[-15:]
+            faded = len(tail) >= 3 and min(tail[-3:]) <= EXIT_A and tail[0] - tail[-1] > 0.3
+            if not faded:
+                findings.append({'kind': 'S', 't': g0['t'], 'f': g0['f'], 'move': mv[2], 'fail': True,
+                                 'what': f'subject picture vanished mid-move ({prev[2]} -> nothing, last opacity {alphas[-1]:.2f}: popped, did not fade out)'})
+        # D (DOM): another picture sitting over the subject with real opaque area, both clearly visible.
+        #   any picture node, declared or not; full-frame set layers and layers drawn BEHIND the subject are layering;
+        #   transparent overlays (labels/arrows on a full-frame canvas) count only their opaque share (cov).
+        for i in idx:
+            r = rows[i]
+            for k, A in ((k, r['nodes'][k]) for k in subj if k in r['nodes']):
                 if A['a'] < DOUBLE_A: continue
+                aA = area(A['box'])
                 for B in r['nodes'].values():
-                    if B['id'] not in subj or B['src'] == A['src'] or B['a'] < DOUBLE_A: continue   # subject vs subject only
-                    u, _c = iou(A['box'], B['box'])
-                    if u > DOUBLE_IOU:
+                    if B is A or B['a'] < DOUBLE_A or ident(B) == ident(A): continue
+                    if B.get('id') in subj: continue   # declared parts of one subject (object cut-out on its plate, hand-over pair)
+                    if area(B['box']) >= FULLFRAME: continue
+                    if A.get('z') is not None and B.get('z') is not None and B['z'] < A['z']: continue
+                    inter = area([max(A['box'][0], B['box'][0]), max(A['box'][1], B['box'][1]), min(A['box'][2], B['box'][2]), min(A['box'][3], B['box'][3])])
+                    if inter <= 0 or inter / max(1e-9, area(B['box'])) < DOUBLE_INSIDE: continue
+                    cv = coverage(B, asset_root)
+                    if inter * cv >= DOUBLE_FRAC * aA:
                         findings.append({'kind': 'D', 't': r['t'], 'f': r['f'], 'move': mv[2], 'fail': True,
-                                         'what': f'two pictures of the subject at once: {A["src"]} ({k}, a={A["a"]}) + '
-                                                 f'{B["src"]} ({B["id"]}, a={B["a"]}) IoU={u:.2f}'})
+                                         'what': f'two pictures at once: {B["src"]} ({B.get("id") or "-"}, a={B["a"]}, opaque {cv:.2f}) over subject '
+                                                 f'{A["src"]} ({k}) covering {inter * cv / aA:.0%} of it'})
+        # D (pixels): two separate prints inside one frame, even when baked into ONE bitmap (live 327.67-329.03 s, one DOM
+        # node u05-p104-plate): a floating picture region whose outline is the union of two quads (concave, deep notch),
+        # held for >= PIX_RUN frames. Video-agnostic: needs only the frame.
+        run = []
+        for i in idx + [None]:
+            hit = i is not None and rows[i].get('pix2')
+            if hit: run.append(i); continue
+            if len(run) >= PIX_RUN:
+                r0, r1 = rows[run[0]], rows[run[-1]]; h = r0['pix2'][0]
+                for j in run:
+                    findings.append({'kind': 'D', 't': rows[j]['t'], 'f': rows[j]['f'], 'move': mv[2], 'fail': True,
+                                     'what': f'two pictures in one frame (pixels: picture outline = two overlapping prints, solidity {h[0]:.2f}, '
+                                             f'notch {h[2]:.2f}; {r0["t"]:.3f}-{r1["t"]:.3f}s)'})
+            run = []
         # subject centre reversal, smoothed (left and right), + centre jump
         for tid in subj:
             pts = [(rows[i]['t'], (rows[i]['nodes'][tid]['full'][0] + rows[i]['nodes'][tid]['full'][2] / 2) * 1280)
@@ -438,7 +597,11 @@ def run(a):
                                         p[3].split(',') if len(p) > 3 and p[3] else []))
     os.makedirs(a.outdir, exist_ok=True)
     fps, frames, dom = capture(a.root, a.t0, a.t1, a.outdir, a.fps_step, a.reuse)
-    rows, findings = analyse(fps, frames, dom, a.outdir, moves, a.scale, a.track or a.subject)
+    hos = []
+    for h in a.handover:
+        q = h.split(':'); hos.append((q[0], q[1], float(q[2]), float(q[3]) if len(q) > 3 else HANDOVER_TOL))
+    asset_root = str(pathlib.Path(a.root).resolve().parent.parent)
+    rows, findings = analyse(fps, frames, dom, a.outdir, moves, a.scale, a.track or a.subject, hos, asset_root)
     plot(rows, findings, moves, os.path.join(a.outdir, 'plot.png'))
     sp = strips(rows, findings, a.outdir, fps)
     verdict = {}
@@ -450,7 +613,9 @@ def run(a):
            'moves': verdict, 'pass': all(v['pass'] for v in verdict.values()), 'findings': findings,
            'per_frame': [{k: v for k, v in r.items() if k != 'nodes'} for r in rows], 'strips': sp,
            'thresholds': dict(JUMP_K=JUMP_K, JUMP_FLOOR_PX=JUMP_FLOOR_PX, JUMP_FLOOR_LS=JUMP_FLOOR_LS, RES_K=RES_K,
-                              RES_FLOOR=RES_FLOOR, REV_PX=REV_PX, VIS_A=VIS_A, DOUBLE_IOU=DOUBLE_IOU)}
+                              RES_FLOOR=RES_FLOOR, REV_PX=REV_PX, VIS_A=VIS_A, DOUBLE_A=DOUBLE_A, DOUBLE_FRAC=DOUBLE_FRAC,
+                              DOUBLE_INSIDE=DOUBLE_INSIDE, TEX_MIN=TEX_MIN, PIX=[PIX_DIFF, PIX_MIN_AREA, PIX_FILL, PIX_SOLID, PIX_DEPTH, PIX_RUN],
+                              EXIT_A=EXIT_A, HANDOVER_TOL=HANDOVER_TOL), 'handovers': hos}
     json.dump(out, open(os.path.join(a.outdir, 'motion.json'), 'w'), indent=1)
     with open(os.path.join(a.outdir, 'report.md'), 'w') as f:
         f.write(f'# motion_check {a.root}\nwindow {a.t0}-{a.t1}s, {len(frames)} frames @ {fps}/{a.fps_step}\n\n')
@@ -464,43 +629,108 @@ def run(a):
 
 # ---------------------------------------------------------------- selftest (synthetic, no player)
 def selftest():
-    """Planted both ways: a smooth eased zoom+pan PASSes; the same with a 2-frame horizontal jump, a left/right
-    wobble, a zoom in/out reversal, an asset swap and a double image FAILs on exactly those kinds."""
+    """Planted both ways, every kind asserted AT ITS PLANTED FRAME, plus the adversarial cases of review
+    MOTION-CHECKER-CALIB-R2 and the stretch-1 rebuild shape. Node records are what DOM_PROBE emits."""
     import numpy as np, cv2, tempfile
     rng = np.random.default_rng(1)
     base = (rng.random((900, 1600)) * 255).astype(np.uint8); base = cv2.GaussianBlur(base, (0, 0), 3)
     for _ in range(300):
         cv2.circle(base, (int(rng.integers(0, 1600)), int(rng.integers(0, 900))), int(rng.integers(4, 30)), int(rng.integers(0, 255)), -1)
+    second = cv2.GaussianBlur((np.random.default_rng(7).random((300, 500)) * 255).astype(np.uint8), (0, 0), 2)
+    label = np.full((40, 160), 230, np.uint8); cv2.putText(label, 'label', (10, 30), cv2.FONT_HERSHEY_SIMPLEX, 1, 20, 2)
+    print_a = cv2.GaussianBlur((np.random.default_rng(3).random((200, 300)) * 255).astype(np.uint8), (0, 0), 2)
+    print_a = cv2.rectangle(np.clip(print_a.astype(int) // 2 + 100, 0, 255).astype(np.uint8), (0, 0), (299, 199), 250, 6)
+    N = 110
 
-    def render(n, bad):
-        d = tempfile.mkdtemp(prefix='motion-selftest-'); fd = pathlib.Path(d) / 'frames'; fd.mkdir()
-        dom = {}
-        for i in range(n):
-            u = i / (n - 1); e = u * u * (3 - 2 * u)
+    def node(i, **k):
+        d = {'id': 'obj', 'src': 'a/obj.png', 'kind': 'image', 'a': 1.0, 'z': 2, 'cov': 1.0,
+             'box': [0.1, 0.1, 0.9, 0.9], 'full': [0.1, 0.1, 0.8, 0.8]}
+        d.update(k); return d
+
+    def render(case):
+        d = tempfile.mkdtemp(prefix='motion-selftest-'); fd = pathlib.Path(d) / 'frames'; fd.mkdir(); dom = {}
+        for i in range(N):
+            u = i / (N - 1); e = u * u * (3 - 2 * u)
             s = 1 + 0.5 * e; cx = 800 + 120 * e; cy = 450
-            if bad and 30 <= i < 32: cx += 40              # J jump
-            if bad and 40 <= i < 56: k = i - 40; s -= 0.012 * (k if k < 8 else 16 - k)   # Z zoom out then back in
-            if bad and 60 <= i < 75: cx += 25 * math.sin((i - 60) / 15 * 2 * math.pi) * 3  # R wobble
+            bad = case == 'planted'
+            if bad and 30 <= i < 32: cx += 40                                                   # J jump at 30
+            if bad and 40 <= i < 56: k = i - 40; s -= 0.012 * (k if k < 8 else 16 - k)          # Z out-then-in 40..55
+            if bad and 60 <= i < 75: cx += 25 * math.sin((i - 60) / 15 * 2 * math.pi) * 3       # R wobble 60..74
             M = cv2.getRotationMatrix2D((cx, cy), 0, s); M[0, 2] += 640 - cx; M[1, 2] += 360 - cy
-            fr = cv2.warpAffine(base, M, (1280, 720))
-            cv2.imwrite(str(fd / f'{i:05d}.jpg'), fr)
-            nodes = [{'id': 'obj', 'src': 'a/obj.png', 'a': 1.0, 'box': [0.1, 0.1, 0.9, 0.9], 'full': [0.1, 0.1, 0.8, 0.8]}]
-            if bad and i >= 85: nodes[0]['src'] = 'a/obj-other.png'               # S swap
-            if bad and 95 <= i < 100: nodes.append({'id': 'obj2', 'src': 'a/obj-b.png', 'a': 0.5, 'box': [0.12, 0.1, 0.9, 0.9], 'full': [0.12, 0.1, 0.78, 0.8]})  # D
+            fr = cv2.warpAffine(base, M, (1280, 720)).astype(np.float32)
+            nodes = [node(i), {'id': 'room', 'src': 'set/room.webp', 'kind': 'image', 'a': 1.0, 'z': 1, 'cov': 1.0,
+                               'box': [0, 0, 1, 1], 'full': [0, 0, 1, 1]}]
+            if bad and i >= 85: nodes[0]['src'] = 'a/obj-other.png'                             # S swap at 85
+            if bad and 95 <= i < 100:                                                           # D undeclared 2nd picture 95..99
+                nodes.append(node(i, id='obj2', src='a/obj-b.png', a=0.5, z=3, box=[0.3, 0.3, 0.7, 0.7], full=[0.3, 0.3, 0.4, 0.4]))
+            if case == 'entrance' and i >= 40:      # label card fades in at a fixed place and stays: PASS
+                a_ = min(1.0, (i - 40) / 12); y, x = 600, 1000
+                fr[y:y+40, x:x+160] = fr[y:y+40, x:x+160] * (1 - a_) + label * a_
+                nodes.append(node(i, id='tag', src='a/tag.png', a=round(a_, 3), z=3, box=[x/1280, y/720, (x+160)/1280, (y+40)/720], full=[x/1280, y/720, 160/1280, 40/720]))
+            if case == 'entrance_big' and i >= 40:  # big transparent arrows overlay fades in across the subject: PASS
+                a_ = min(1.0, (i - 40) / 12)
+                ov = np.zeros((720, 1280), np.float32); cv2.line(ov, (100, 600), (1100, 150), 255, 6); cv2.line(ov, (200, 150), (1150, 620), 255, 6)
+                m = (ov > 0) * a_; fr = fr * (1 - m) + ov * m
+                nodes.append(node(i, id='arrows', src='a/arrows.png', a=round(a_, 3), z=3, cov=0.02, box=[0.05, 0.15, 0.95, 0.9], full=[0.05, 0.15, 0.9, 0.75]))
+            if case == 'double_undeclared' and 40 <= i < 80:   # second PICTURE (undeclared node) over the subject: FAIL
+                a_ = min(0.85, (i - 40) / 15); y, x = 150, 650
+                fr[y:y+300, x:x+500] = fr[y:y+300, x:x+500] * (1 - a_) + second * a_
+                nodes.append(node(i, id='stray-print', src='a/print2.png', a=round(a_, 3), z=3, box=[x/1280, y/720, (x+500)/1280, (y+300)/720], full=[x/1280, y/720, 500/1280, 300/720]))
+            if case == 'fadeout' and i >= 90:       # subject fades to void and leaves at the end of the move: PASS
+                a_ = max(0.0, 1 - (i - 90) / 12); fr = fr * a_ + 12 * (1 - a_)
+                nodes = [n for n in nodes if n['id'] != 'room']; nodes[0]['a'] = round(a_, 3)
+                if a_ <= 0.0: nodes = []
+            if case == 'popout' and i >= 90:        # subject pops away mid-move (no fade): FAIL S at 90
+                nodes = [n for n in nodes if n['id'] != 'obj']
+            if case == 'stretch1':                   # sequence node (src per frame) hands over at 55 to an atlas node: PASS
+                nodes = [n for n in nodes if n['id'] != 'obj']
+                if i < 55: nodes.append(node(i, id='b048-crt', kind='seq', nimg=55, src=f'u4one-crt/f{i:04d}.webp', box=[0, 0, 1, 1], full=[0, 0, 1, 1]))
+                else: nodes.append(node(i, id='u5-cluster', kind='atlas', cov=None, src='unit-05/u05-cluster-atlas.webp'))
+            if case == 'stretch1_nohandover':        # same, but the hand-over is not declared: FAIL S at 55
+                nodes = [n for n in nodes if n['id'] != 'obj']
+                if i < 55: nodes.append(node(i, id='b048-crt', kind='seq', nimg=55, src=f'u4one-crt/f{i:04d}.webp', box=[0, 0, 1, 1], full=[0, 0, 1, 1]))
+                else: nodes.append(node(i, id='u5-cluster', kind='atlas', cov=None, src='unit-05/u05-cluster-atlas.webp'))
+            if case in ('baked', 'baked_single'):    # ONE bitmap on a void: a print (+ a second print baked in, 30..59): FAIL D / PASS
+                fr = np.full((720, 1280), 4, np.float32); sc = 1 + 0.6 * e
+                pa = cv2.resize(print_a, None, fx=sc, fy=sc); h, w = pa.shape; y0, x0 = 360 - h // 2, 640 - w // 2
+                fr[y0:y0+h, x0:x0+w] = pa
+                if case == 'baked' and 30 <= i < 60:
+                    pb = cv2.resize(print_a, None, fx=sc * 0.6, fy=sc * 0.6); hb, wb = pb.shape
+                    yb, xb = y0 - hb // 3, x0 + w - wb // 2
+                    fr[yb:yb+hb, xb:xb+wb] = pb
+                nodes = [node(i, id='plate', src='lib/plate.png', box=[x0/1280, y0/720, (x0+w)/1280, (y0+h)/720], full=[x0/1280, y0/720, w/1280, h/720]),
+                         node(i, id='plate-overlay', src='lib/plate-overlay.png', z=3, cov=0.03, box=[x0/1280, y0/720, (x0+w)/1280, (y0+h)/720], full=[x0/1280, y0/720, w/1280, h/720])]
+            cv2.imwrite(str(fd / f'{i:05d}.jpg'), np.clip(fr, 0, 255).astype(np.uint8))
             dom[str(i)] = nodes
         return d, dom
+
+    # case: (subject ids, handovers, expected {kind: (first planted frame, last planted frame)} or {} for PASS)
+    cases = {
+        'smooth': (['obj'], [], {}),
+        'planted': (['obj'], [], {'J': (29, 33), 'Z': (40, 56), 'R': (60, 75), 'S': (85, 85), 'D': (95, 99)}),
+        'entrance': (['obj'], [], {}),
+        'entrance_big': (['obj'], [], {}),
+        'double_undeclared': (['obj'], [], {'D': (40, 79)}),
+        'fadeout': (['obj'], [], {}),
+        'popout': (['obj'], [], {'S': (90, 90)}),
+        'stretch1': (['b048-crt', 'u5-cluster'], [('b048-crt', 'u5-cluster', 55.0, 0.25)], {}),
+        'stretch1_nohandover': (['b048-crt', 'u5-cluster'], [], {'S': (55, 55)}),
+        'baked': (['plate'], [], {'D': (30, 59)}),
+        'baked_single': (['plate'], [], {}),
+    }
     ok = True
-    for bad in (False, True):
-        d, dom = render(110, bad)
-        rows, fnd = analyse(1, list(range(110)), dom, d, [(0, 109, 'move', ['obj', 'obj2'])], 0.5)
-        kinds = {f['kind'] for f in fnd if f['fail']}
-        exp = {'J', 'R', 'Z', 'S', 'D'} if bad else set()
-        good = kinds == exp if not bad else exp <= kinds
-        print(f'selftest {"planted" if bad else "smooth "}: fail kinds={sorted(kinds)} expected={sorted(exp)} -> {"ok" if good else "WRONG"}')
-        if bad:
-            jt = [f['t'] for f in fnd if f['kind'] == 'J']
-            near = any(29 <= t <= 33 for t in jt)
-            print(f'  jump found at planted frame 30-32: {near} ({jt})'); good = good and near
+    for case, (subj, hos, exp) in cases.items():
+        d, dom = render(case)
+        rows, fnd = analyse(1, list(range(N)), dom, d, [(0, N - 1, 'move', subj)], 0.5, (), hos)
+        import shutil; shutil.rmtree(d, ignore_errors=True)   # 110 noisy 720p frames per case: /tmp is small
+        got = {}
+        for f in fnd:
+            if f['fail']: got.setdefault(f['kind'], []).append((f['t'], f['t_end']))
+        good = set(got) == set(exp)
+        for k, (lo, hi) in exp.items():
+            hit = any(t0 <= hi and t1 >= lo for t0, t1 in got.get(k, []))
+            good = good and hit
+        print(f'selftest {case:20s} expected {sorted(exp) or "PASS"} at {exp or ""} got {got or "PASS"} -> {"ok" if good else "WRONG"}')
         ok = ok and good
     print('SELFTEST', 'PASS' if ok else 'FAIL'); return 0 if ok else 1
 
@@ -511,6 +741,7 @@ if __name__ == '__main__':
     ap.add_argument('root'); ap.add_argument('t0', type=float); ap.add_argument('t1', type=float); ap.add_argument('outdir')
     ap.add_argument('--move', action='append', default=[]); ap.add_argument('--fps-step', type=int, default=1)
     ap.add_argument('--scale', type=float, default=0.5); ap.add_argument('--track', action='append', default=[]); ap.add_argument('--subject', action='append', default=[], help='subject node id(s); same as --track')
+    ap.add_argument('--handover', action='append', default=[], help='FROM_ID:TO_ID:T[:TOL] declared hand-over between two subject nodes (not a swap)')
     ap.add_argument('--no-reuse', dest='reuse', action='store_false')
     a = ap.parse_args()
     try: sys.exit(run(a))
