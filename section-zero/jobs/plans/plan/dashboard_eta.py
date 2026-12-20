@@ -27,6 +27,12 @@ Canonical source in git at section-zero/jobs/plans/plan/dashboard_eta.py (landed
 runtime data (census/history/verdicts) lives under the goal hidden_files/dashboard dir,
 resolved below (SZ_DASHBOARD_DIR overrides). This file and the landed copy are kept identical.
 Gate: --check-cron fails (exit 1) if the dashboard cron body stops calling eta.py/dashboard_eta.py.
+PER-TYPE TIMES (R-JOB-TIMING, Hadi 2026-12-20 14:34; not yet wired): orchestration/JOB_TIMES.json (job_times.py, from
+  timing/*.jsonl stopwatch logs + JOB_TIMES_HISTORY.json) gives p50/p80 wall minutes per job type. Planned replacement
+  for the beat-rate model above: remaining work per unit = count of owed jobs by type (assets to create/swap, beats to
+  build, reviews, landings, publish) x p50/p80 of that type, divided over the parallel slots each type can really use
+  (Blender 2 slots, landing writer 150 GitHub calls/h, capture lock 1, workers by memory); the binding resource sets the
+  ETA. Wire in compute() once >=5 logged samples exist per type; until then the measured-rate model stays.
 """
 import argparse, glob, json, os, random, re, statistics, sys, time
 from datetime import datetime, timedelta
