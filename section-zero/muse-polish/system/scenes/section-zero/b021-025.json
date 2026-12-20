@@ -1193,7 +1193,19 @@
       "id": "two-workshop",
       "type": "views",
       "interpolate": "blend",
+      "why": "U2-WOOD-1830: the workshop stills 008-009 are ChatGPT's defocused tilt-start frames; held at pose 0.4 they replaced the sharp table (room-55/table, still drawn underneath) with a blurred plate for ~7 s before the tilt moves (live 129.5-136.5 s, approved U2 v5 P25/P26 show sharp wood). Hidden until the tilt starts, faded in over the first 4 frames of the move; same clock as tilt-pose.",
       "tracks": {
+       "opacity": [
+        [
+         133.649483,
+         0
+        ],
+        [
+         133.78315,
+         1,
+         "linear"
+        ]
+       ],
        "pose": {
         "use": "tilt-pose"
        },
