@@ -161,6 +161,24 @@ def _strict_json(path):
     def no_const(c): raise ValueError(f"non-finite JSON constant {c} in {path}")
     return json.load(open(path), object_pairs_hook=no_dup, parse_constant=no_const)
 
+_ADOPTED_KIND_EXEMPT = None
+def _adopted_kind_exempt(fm):
+    """C102/A-1159: adopted legacy instances exempt from kind/children,
+    recorded explicitly in adopted_kind_exemptions.json beside this file.
+    Exempt only by listed instance_id AND run_kind adopted -- a listed id
+    rewritten as test/production, or any unlisted absent-kind write, is
+    refused. Missing/malformed list = no exemptions (fail closed)."""
+    global _ADOPTED_KIND_EXEMPT
+    if _ADOPTED_KIND_EXEMPT is None:
+        try:
+            _d = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                             "adopted_kind_exemptions.json")))
+            _ADOPTED_KIND_EXEMPT = frozenset(_d.get("exempt_instance_ids") or [])
+        except Exception:
+            _ADOPTED_KIND_EXEMPT = frozenset()
+    return (str(fm.get("run_kind") or "").strip() == "adopted"
+            and str(fm.get("instance_id") or "").strip() in _ADOPTED_KIND_EXEMPT)
+
 def write(path, fm, body):
     # GAPS-0936 C110: an instance must carry its identity mark at
     # write(). Census 2026-12-18 09:36: 1104 instances, instance_id
@@ -501,9 +519,13 @@ def write(path, fm, body):
     # children iterates characters, and atomic-with-children
     # claims a frame that never closes. Composite with empty
     # children stays allowed (frames open first, children mint
-    # after); absent kind/children stays allowed (adopted).
-    # C102 was IMPLEMENTED, contradicted -> PARTIAL. Repair =
-    # stamp kind atomic|composite and children as instance ids.
+    # after). C102/A-1159 completion: absent kind or children is
+    # REFUSED on non-adopted writes; only the adopted legacy ids in
+    # adopted_kind_exemptions.json (run_kind adopted) may lack them.
+    # Census 2026-12-19: 1340 instances, 1335 complete, 5 adopted
+    # exempt, 0 other would fail; all 104 mintable types carry
+    # kind+children, so mint/pickup are unbroken. Repair = stamp
+    # kind atomic|composite and children as instance ids ([] atomic).
     if isinstance(fm, dict) and "lifecycle" in fm:
         _kind = fm.get("kind")
         if _kind is not None and _kind != "" and _kind not in ("atomic", "composite"):
@@ -514,6 +536,8 @@ def write(path, fm, body):
             raise SystemExit(f"{fm.get('instance_id')}: children {_kids!r} is not a list of child instance ids \u2014 composite close proof reads it raw, so a string iterates characters; stamp children as a list of instance ids so the frame mark is readable")
         if _kind == "atomic" and _kids:
             raise SystemExit(f"{fm.get('instance_id')}: kind atomic with children {_kids!r} \u2014 an atomic job has no frame to close; stamp kind composite or clear children so the mark is readable")
+        if (_kind is None or _kind == "" or _kids is None) and not _adopted_kind_exempt(fm):
+            raise SystemExit(f"{fm.get('instance_id')}: kind {_kind!r} / children {_kids!r} absent \u2014 a non-adopted job must name atomic|composite and its children list ([] for atomic) so the atomic-job mark is readable; stamp kind+children from the type file (adopted legacy exemptions: core/jobs/adopted_kind_exemptions.json)")
     # r-2427 row60 / n-3075 / wake0253: the list marks filter_tags and
     # skills_to_load, when present, must be lists of non-empty names at
     # write(). Census (r-2427): both lists on 1127 instances, clean by
@@ -1129,6 +1153,33 @@ def write(path, fm, body):
         _iv = fm.get("reverted_reviews")
         if _iv is not None and _iv != "" and not (isinstance(_iv, list) and all(isinstance(_x, dict) and all(isinstance(_x.get(_f), str) and _x.get(_f).strip() for _f in ("by", "verdict", "evidence", "at") if _f in _x) and "by" in _x for _x in _iv)):
             raise SystemExit(f"{fm.get('instance_id')}: reverted_reviews {_iv!r} is not a list of verdict-stamp records \u2014 review history reads it raw, so garbage fakes or voids the revert proof; restamp it or clear it so the mark is readable")
+    # GAPS-2336b C110/C114: remaining reference marks readable at
+    # write(). Census 2026-12-19 23:36: 1340 instances DONE911
+    # HELD18 CLAIMABLE4 CLAIMED1 SUBMITTED1; calibration 40 (all
+    # C173), pack_file_name 29, item_id 27, prev_arg 16, lesson
+    # 12, hadi_ref 9, seal_review 7 (all pending), spec_file 4,
+    # pointer 4, reverted_history 1 string list,
+    # superseded_for_production 1 -- every one a string (list for
+    # reverted_history), clean by convention only, none named in
+    # this file; the *_sha family beside them is already gated
+    # (GAPS-1836). Planted write() garbage in each landed 12/12:
+    # calibration/lesson/seal_review/hadi_ref checks compare the
+    # fill raw, so garbage fakes the calibration anchor, the
+    # lesson exit, the seal-review state or the Hadi ruling it
+    # names (stream 3 pickup, 4 review, 5 xrev). C110/C114
+    # already PARTIAL. Absent/None/empty allowed. Repair =
+    # restamp at mint/seal/review or clear.
+    if isinstance(fm, dict) and "lifecycle" in fm:
+        for _rk in ("calibration", "pack_file_name", "item_id",
+                    "prev_arg", "lesson", "hadi_ref", "seal_review",
+                    "spec_file", "pointer",
+                    "superseded_for_production"):
+            _rv = fm.get(_rk)
+            if _rv is not None and _rv != "" and not (isinstance(_rv, str) and _rv.strip()):
+                raise SystemExit(f"{fm.get('instance_id')}: {_rk} {_rv!r} is not a reference string \u2014 checks compare it raw, so garbage fakes or voids the reference proof; restamp it at mint/seal/review or clear it so the mark is readable")
+        _rv = fm.get("reverted_history")
+        if _rv is not None and _rv != "" and not (isinstance(_rv, list) and all(isinstance(_x, str) and _x.strip() for _x in _rv)):
+            raise SystemExit(f"{fm.get('instance_id')}: reverted_history {_rv!r} is not a list of history strings \u2014 history reads it raw, so garbage fakes or voids the revert proof; restamp it or clear it so the mark is readable")
     # GAPS-0036 C110: unknown lifecycle never lands through the engine.
     # Census 2026-12-18 00:36: 1021 instances, 1 PUSH80-BUILT
     # (PDF-ASSEMBLE-U11-ravi-PUSH80, hand-written) -- no OK_NEXT exit, so
@@ -4289,7 +4340,7 @@ def selftest():
         return _readiness_raw(*a, **k)
     os.chdir(d)
     os.makedirs(os.path.join(TYPES, "json"))
-    write(os.path.join(TYPES, "json", "T-FILL.md"), {"type_id": "T-FILL", "version": 1, "kind": "atomic", "subgroup": "audio-line",
+    write(os.path.join(TYPES, "json", "T-FILL.md"), {"type_id": "T-FILL", "version": 1, "kind": "atomic", "children": [], "subgroup": "audio-line",
           "default_lane": "context", "side_chats": ["context"], "filter_tags": ["json", "beat"], "estimated_minutes": 8}, "# body\n")
     os.makedirs(os.path.join(d, "src")); open(os.path.join(d, "src", "t.md"), "w").write("x")
     ok = 0
@@ -4303,7 +4354,7 @@ def selftest():
     assert mint("T-FILL", {"instance_id": "LBL-ravi-R8", "objective": "test round R8 remint of round R6", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"]}) == "LBL-ravi-R8"; ok += 1  # A-275 prior-round mention after correct self-label mints
     # A-882 plants: remint auto-invalidates superseded flagged PENDING copies
     def _sup_fixture(iid, lifecycle="PENDING", verdict="flagged"):
-        _fm = {"instance_id": iid, "type_id": "T-FILL", "lifecycle": lifecycle,
+        _fm = {"instance_id": iid, "type_id": "T-FILL", "lifecycle": lifecycle, "kind": "atomic", "children": [],
                "run_kind": "test", "side": "noema" if "-noema-" in iid else "ravi",
                "critique": [{"pass": 1, "by": "ravi-mint", "verdict": "clean", "note": "x"},
                             {"pass": 2, "by": "noema-pass2", "verdict": verdict, "note": "flaw"}],
@@ -4341,9 +4392,9 @@ def selftest():
     ok += expect_fail(mint, "T-FILL", {"instance_id": "BADKIND2", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"], "children": ["A"]})  # r-2412 atomic-with-children refused
     ok += expect_fail(mint, "T-FILL", {"instance_id": "BADKIND3", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"], "kind": "atomic"})  # r-2412 identical kind still refused (clone fills strip it)
     assert mint("T-FILL", {"instance_id": "KINDOK", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"]}) == "KINDOK"; ok += 1  # r-2412 legitimate mint passes, kind inherited
-    assert read(inst_path("KINDOK"))[0]["kind"] == "atomic" and "children" not in read(inst_path("KINDOK"))[0]; ok += 1  # r-2412 kind from type file alone
+    assert read(inst_path("KINDOK"))[0]["kind"] == "atomic" and read(inst_path("KINDOK"))[0]["children"] == []; ok += 1  # r-2412 kind+children from type file alone (C102 complete mark)
     ok += expect_fail(mint, "T-FILL", {"instance_id": "CHILDATOMIC", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"], "parent_instance": "KINDOK"})  # r-2412 atomic parent refused
-    write(inst_path("COMP1"), {"instance_id": "COMP1", "type_id": "T-FILL", "kind": "composite", "lifecycle": "HELD", "held_on": "manual hold: composite fixture (r-2412)"}, "# body\n")
+    write(inst_path("COMP1"), {"instance_id": "COMP1", "type_id": "T-FILL", "kind": "composite", "children": [], "lifecycle": "HELD", "held_on": "manual hold: composite fixture (r-2412)"}, "# body\n")
     assert mint("T-FILL", {"instance_id": "CHILDCOMP", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"], "parent_instance": "COMP1"}) == "CHILDCOMP"; ok += 1  # r-2412 composite parent mints
     ok += expect_fail(mint, "T-FILL", {"instance_id": "CHILDSELF", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"], "parent_instance": "CHILDSELF"})  # r-2412 self-parent refused
     assert mint("T-FILL", {"instance_id": "CHILDFUTURE", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"], "parent_instance": "FUTURE-PARENT"}) == "CHILDFUTURE"; ok += 1  # r-2412 parent not on tree yet: not checkable, mint-ahead stays legal
@@ -4354,7 +4405,7 @@ def selftest():
     _gn = mint("T-FILL", {"instance_id": "GOODNOTE", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["plans/hq/inbox_ravi/GOODNOTE-submit.md"], "deliverables": [{"kind": "hq_note", "path": "plans/hq/inbox_ravi/GOODNOTE-submit.md", "check": "python3 plans/core/jobs/container_checks.py note plans/hq/inbox_ravi/GOODNOTE-submit.md --instance GOODNOTE --keys result"}]}); assert _gn == "GOODNOTE"; ok += 1  # queueR207 matching note path mints
     ok += expect_fail(mint, "T-FILL", {"instance_id": "BADPATH", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"], "deliverables": [{"kind": "checklist", "path": "u.md", "check": "jq -e . plans/job_instances/BADPATH.files/panel_ids.txt"}]})  # queueR273 check reads unminted .files path refused
     _gp = mint("T-FILL", {"instance_id": "GOODPATH", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["plans/job_instances/GOODPATH/render-1.png", "u.md"], "deliverables": [{"kind": "render_set", "path": "plans/job_instances/GOODPATH/render", "check": "python3 -c \"import glob; assert glob.glob('plans/job_instances/GOODPATH/render-*.png')\""}]}); assert _gp == "GOODPATH"; ok += 1  # queueR273 glob prefix of a target mints
-    write(inst_path("PRODUCER1"), {"instance_id": "PRODUCER1", "type_id": "T-FILL", "lifecycle": "HELD", "held_on": "manual hold: producer fixture (GAPS-0436)",
+    write(inst_path("PRODUCER1"), {"instance_id": "PRODUCER1", "type_id": "T-FILL", "lifecycle": "HELD", "kind": "atomic", "children": [], "held_on": "manual hold: producer fixture (GAPS-0436)",
           "target_files": ["plans/context/units/unit-11/HADI_FEEDBACK_PRODUCER1.md"]}, "# body\n")
     _pp = mint("T-FILL", {"instance_id": "HELDPATH", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"], "depends_on_instances": ["PRODUCER1"], "deliverables": [{"kind": "hq_note", "path": "u.md", "check": "grep -q . plans/context/units/unit-11/HADI_FEEDBACK_PRODUCER1.md"}]}); assert _pp == "HELDPATH"; ok += 1  # S1MINT-1555 check naming depends_on producer target mints
     ok += expect_fail(mint, "T-FILL", {"instance_id": "ORPHANPATH", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"], "deliverables": [{"kind": "hq_note", "path": "u.md", "check": "grep -q . plans/context/units/unit-11/HADI_FEEDBACK_PRODUCER1.md"}]})  # S1MINT-1555 same path without the producer dep still refused
@@ -4364,7 +4415,7 @@ def selftest():
     import hashlib as _h253
     ok += expect_fail(mint, "T-FILL", {"instance_id": "PLAINSHA", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"], "transcript": _tp, "transcript_sha": _h253.sha1(_tb).hexdigest()})  # queueR253 plain-sha1 *_sha refused
     assert mint("T-FILL", {"instance_id": "BLOBSHA", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"], "transcript": _tp, "transcript_sha": _h253.sha1(b"blob %d\0" % len(_tb) + _tb).hexdigest()}) == "BLOBSHA"; ok += 1  # blob form mints
-    write(os.path.join(TYPES, "json", "T-DECL.md"), {"type_id": "T-DECL", "version": 1, "kind": "atomic", "subgroup": "audio-line",
+    write(os.path.join(TYPES, "json", "T-DECL.md"), {"type_id": "T-DECL", "version": 1, "kind": "atomic", "children": [], "subgroup": "audio-line",
           "default_lane": "context", "side_chats": ["context"], "estimated_minutes": 8,
           "instance_fill": ["objective", "source", "target_files", "panel_ids", "lead_inbox"]}, "# body\n")
     _decl = {"objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"]}
@@ -4395,7 +4446,7 @@ def selftest():
     _mg = dict(_decl, panel_ids='["P1"]', lead_inbox="inbox_ravi", run_kind="test", side="ravi", completes_star_pair=True)
     ok += expect_fail(mint, "T-DECL", dict(_mg, instance_id="MGABSENT", source=[{"path": "plans/context/units/unit-10/HADI_FEEDBACK_x.md", "sha": "abc"}]))  # MINTGATE a: absent input refused
     assert mint("T-DECL", dict(_mg, instance_id="MGPRESENT", source=[{"path": "plans/context/units/unit-06/in.md", "sha": "abc"}])) == "MGPRESENT"; ok += 1  # MINTGATE: existing input mints
-    write(os.path.join(TYPES, "json", "T-WRK.md"), {"type_id": "T-WRK", "version": 1, "kind": "atomic", "subgroup": "audio-line",
+    write(os.path.join(TYPES, "json", "T-WRK.md"), {"type_id": "T-WRK", "version": 1, "kind": "atomic", "children": [], "subgroup": "audio-line",
           "default_lane": "builder", "side_chats": ["context"], "filter_tags": ["md"], "estimated_minutes": 8}, "# body\n")
     _wk = {"objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md", "plans/hq/inbox_ravi/WRKSUB-submit.md"],
            "deliverables": [{"kind": "hq_note", "path": "plans/hq/inbox_ravi/WRKSUB-submit.md", "check": "python3 plans/core/jobs/container_checks.py note plans/hq/inbox_ravi/WRKSUB-submit.md --instance WRKSUB --keys result"}]}
@@ -4479,7 +4530,7 @@ def selftest():
     # must not split one round; panel identity distinguishes inputs sharing
     # sources+scope (PANEL-IMAGE u4p2 P1-P4 shape); same-round copy on a
     # different unit/panel refuses even with identical sources.
-    write(os.path.join(TYPES, "json", "T-VARY.md"), {"type_id": "T-VARY", "version": 1, "kind": "atomic", "subgroup": "audio-line",
+    write(os.path.join(TYPES, "json", "T-VARY.md"), {"type_id": "T-VARY", "version": 1, "kind": "atomic", "children": [], "subgroup": "audio-line",
           "default_lane": "context", "side_chats": ["context"], "estimated_minutes": 8,
           "instance_fill": ["objective", "source", "target_files", "panel_ids", "lead_inbox"]}, "# body\n")
     _tv = {"objective": "x", "target_files": ["u.md"], "panel_ids": '["P1"]', "panel_id": "P1",
@@ -4545,7 +4596,7 @@ def selftest():
                "resolve": {"asset_path": _assetp, "evidence_path": _evgood,
                            "evidence_sha": _hev2.sha256(open(_evgood, "rb").read()).hexdigest(),
                            "pdf_sha": _hev2.sha256(b"%PDF-plant").hexdigest()}}
-    write(os.path.join(TYPES, "json", "T-EV.md"), {"type_id": "T-EV", "version": 1, "kind": "atomic", "subgroup": "audio-line",
+    write(os.path.join(TYPES, "json", "T-EV.md"), {"type_id": "T-EV", "version": 1, "kind": "atomic", "children": [], "subgroup": "audio-line",
           "default_lane": "context", "side_chats": ["context"], "estimated_minutes": 8,
           "deliverables": [{"kind": "registry_entry", "path": "u.md",
                             "check": "test \"$(sha256sum <asset_path>)\" = \"<pdf_sha>\" && test \"$(sha256sum <evidence_path>)\" = \"<evidence_sha>\""}]}, "# body\n")
@@ -4673,7 +4724,7 @@ def selftest():
     readiness("/"); claim("K697", "w1"); kill_scan(iso(now() + dt.timedelta(minutes=21)))
     reactivate("K697", "different worker executes same wake"); ok += expect_fail(claim, "K697", "w1")  # killed claimer refused
     claim("K697", "w7"); ok += 1                                                                     # different worker ok
-    _kr = {"type_id": "T-FIXTURE", "instance_id": "KILLREASON", "lifecycle": "RUNNING", "history": []}
+    _kr = {"type_id": "T-FIXTURE", "instance_id": "KILLREASON", "lifecycle": "RUNNING", "kind": "atomic", "children": [], "history": []}
     ok += expect_fail(move, _kr, "KILLED")                                                   # reasonless KILLED refused
     ok += expect_fail(move, _kr, "KILLED", "   ")                                            # whitespace-only reason refused
     assert _kr["lifecycle"] == "RUNNING" and _kr["history"] == []; ok += 1                   # refusal mutates nothing
@@ -4714,7 +4765,7 @@ def selftest():
         _hm = {"type_id": "T-FIXTURE", "instance_id": "HELDMARK", "lifecycle": _old, "history": [], "held_on": "stale old input"}
         move(_hm, _new, "waiting NEW-INPUT-U6")
         assert _hm["lifecycle"] == _new and _hm["held_on"] == "waiting NEW-INPUT-U6" and _hm.get("held_since"); ok += 1
-    _hm = {"type_id": "T-FIXTURE", "instance_id": "HELDMARK", "lifecycle": "PLANNED", "history": [], "held_on": ""}
+    _hm = {"type_id": "T-FIXTURE", "instance_id": "HELDMARK", "lifecycle": "PLANNED", "kind": "atomic", "children": [], "history": [], "held_on": ""}
     move(_hm, "HELD", "minted", via_pending=True, held_on="manual hold: owner review")
     assert _hm["held_on"] == "manual hold: owner review"; ok += 1  # explicit held_on preserved, note stays history
     # GAPS-2336 C179/C110: release (CLAIMABLE/PENDING) clears held_on +
@@ -4727,7 +4778,7 @@ def selftest():
                "held_on": "stale old input", "held_since": "2026-12-17T00:00:00+00:00"}
         move(_rm, _new, "inputs ready", **_kw)
         assert _rm["lifecycle"] == _new and _rm["held_on"] == "" and _rm.get("held_since") == ""; ok += 1  # n-3023: empty-or-ISO, absent fails audit
-    _rm = {"type_id": "T-FIXTURE", "instance_id": "RELEASEMARK", "lifecycle": "PLANNED", "history": [], "held_on": "stale"}
+    _rm = {"type_id": "T-FIXTURE", "instance_id": "RELEASEMARK", "lifecycle": "PLANNED", "kind": "atomic", "children": [], "history": [], "held_on": "stale"}
     move(_rm, "PENDING", "minted", via_pending=True, held_on="")
     assert _rm["held_on"] == ""; ok += 1  # mint explicit clear still exact
     # GAPS-0036 C110: unknown lifecycle refused at write(), known/absent ok
@@ -4735,10 +4786,10 @@ def selftest():
     _wp = os.path.join(_tf.mkdtemp(), "UNKNOWNMARK.md")
     ok += expect_fail(write, _wp, {"type_id": "T-FIXTURE", "instance_id": "UNKNOWNMARK", "lifecycle": "PUSH80-BUILT"}, "body")
     assert not os.path.exists(_wp); ok += 1  # refusal writes nothing
-    write(_wp, {"type_id": "T-FIXTURE", "instance_id": "UNKNOWNMARK", "lifecycle": "SUBMITTED", "claimed_by": "Forward-0001", "done_at": "2026-12-18T05:00:00Z", "seal_output": "x"}, "body")  # GAPS-0536 fixture completed: SUBMITTED now needs its seal mark
+    write(_wp, {"type_id": "T-FIXTURE", "instance_id": "UNKNOWNMARK", "lifecycle": "SUBMITTED", "kind": "atomic", "children": [], "claimed_by": "Forward-0001", "done_at": "2026-12-18T05:00:00Z", "seal_output": "x"}, "body")  # GAPS-0536 fixture completed: SUBMITTED now needs its seal mark
     assert read(_wp)[0]["lifecycle"] == "SUBMITTED"; ok += 1  # repair to a real state lands
     # GAPS-0136 C110: lifecycle change via write() needs the move() mark
-    _wm = {"type_id": "T-FIXTURE", "instance_id": "WRITEMARK", "lifecycle": "IN_REVIEW", "maker_run": "Context-0001", "history": ["t SUBMITTED->IN_REVIEW"], "side_review": {"by": "Context-agent", "verdict": "yes", "evidence": "ok", "at": "2026-12-19T08:00:00+00:00"}}
+    _wm = {"type_id": "T-FIXTURE", "instance_id": "WRITEMARK", "lifecycle": "IN_REVIEW", "kind": "atomic", "children": [], "maker_run": "Context-0001", "history": ["t SUBMITTED->IN_REVIEW"], "side_review": {"by": "Context-agent", "verdict": "yes", "evidence": "ok", "at": "2026-12-19T08:00:00+00:00"}}
     write(_wp, _wm, "body"); ok += 1  # same-state rewrite lands
     ok += expect_fail(write, _wp, dict(_wm, lifecycle="DONE"), "body")  # hand-set verdict refused
     ok += expect_fail(write, _wp, dict(_wm, lifecycle="DONE", history=_wm["history"] + ["t SUBMITTED->DONE"]), "body")  # wrong-origin mark refused
@@ -4747,7 +4798,7 @@ def selftest():
     write(_wp, _wm2, "body"); assert read(_wp)[0]["lifecycle"] == "DONE"; ok += 1  # engine move + write lands
     ok += expect_fail(write, _wp, {"type_id": "T-FIXTURE", "instance_id": "WRITEMARK", "history": _wm2["history"]}, "body")  # dropping lifecycle refused
     # GAPS-0236 C110/C407: verdict stamp must agree with lifecycle at write()
-    _vm = {"type_id": "T-FIXTURE", "instance_id": "VERDICTSTAMP", "lifecycle": "DONE", "history": ["t IN_REVIEW->DONE"],
+    _vm = {"type_id": "T-FIXTURE", "instance_id": "VERDICTSTAMP", "lifecycle": "DONE", "kind": "atomic", "children": [], "history": ["t IN_REVIEW->DONE"],
            "review": {"by": "TestB-agent", "verdict": "yes", "evidence": "ok", "at": "2026-12-19T08:00:00+00:00"}}
     write(_wp, _vm, "body"); ok += 1  # DONE + review yes lands
     ok += expect_fail(write, _wp, dict(_vm, review=dict(_vm["review"], verdict="no")), "body")  # DONE + review no refused
@@ -4758,7 +4809,7 @@ def selftest():
                     review=dict(_vm["review"], verdict="no"),
                     side_review={"by": "Context-agent", "verdict": "yes", "evidence": "ok", "at": "2026-12-19T08:00:00+00:00"}), "body"); ok += 1  # REJECTED + review no + side yes (cross no) lands
     ok += expect_fail(write, _wp, dict(_vm, lifecycle="REJECTED", history=_vm["history"] + ["t DONE->REJECTED"]), "body")  # REJECTED + review yes refused
-    _vm2 = {"type_id": "T-FIXTURE", "instance_id": "VERDICTSTAMP", "lifecycle": "IN_REVIEW", "maker_run": "Context-0001", "history": ["t SUBMITTED->IN_REVIEW"],
+    _vm2 = {"type_id": "T-FIXTURE", "instance_id": "VERDICTSTAMP", "lifecycle": "IN_REVIEW", "kind": "atomic", "children": [], "maker_run": "Context-0001", "history": ["t SUBMITTED->IN_REVIEW"],
             "side_review": {"by": "Context-agent", "verdict": "yes", "evidence": "ok", "at": "2026-12-19T08:00:00+00:00"}}
     _wp2 = os.path.join(_tf.mkdtemp(), "VERDICTSTAMP2.md")
     write(_wp2, _vm2, "body"); ok += 1  # IN_REVIEW + side yes lands
@@ -4766,15 +4817,15 @@ def selftest():
     ok += expect_fail(write, _wp2, dict(_vm2, side_review=dict(_vm2["side_review"], verdict="no")), "body")  # IN_REVIEW + side no refused (same-state stamp flip)
     # GAPS-0336 C110/C407: verdict state must carry its complete stamp
     _wp3 = os.path.join(_tf.mkdtemp(), "STAMPMARK.md")
-    ok += expect_fail(write, _wp3, {"type_id": "T-FIXTURE", "instance_id": "STAMPMARK", "lifecycle": "DONE", "history": ["t IN_REVIEW->DONE"]}, "body")  # DONE no stamp refused
-    ok += expect_fail(write, _wp3, {"type_id": "T-FIXTURE", "instance_id": "STAMPMARK", "lifecycle": "REJECTED", "history": ["t IN_REVIEW->REJECTED"]}, "body")  # REJECTED no stamp refused
-    ok += expect_fail(write, _wp3, {"type_id": "T-FIXTURE", "instance_id": "STAMPMARK", "lifecycle": "IN_REVIEW", "history": ["t SUBMITTED->IN_REVIEW"]}, "body")  # IN_REVIEW no side stamp refused
+    ok += expect_fail(write, _wp3, {"type_id": "T-FIXTURE", "instance_id": "STAMPMARK", "lifecycle": "DONE", "kind": "atomic", "children": [], "history": ["t IN_REVIEW->DONE"]}, "body")  # DONE no stamp refused
+    ok += expect_fail(write, _wp3, {"type_id": "T-FIXTURE", "instance_id": "STAMPMARK", "lifecycle": "REJECTED", "kind": "atomic", "children": [], "history": ["t IN_REVIEW->REJECTED"]}, "body")  # REJECTED no stamp refused
+    ok += expect_fail(write, _wp3, {"type_id": "T-FIXTURE", "instance_id": "STAMPMARK", "lifecycle": "IN_REVIEW", "kind": "atomic", "children": [], "history": ["t SUBMITTED->IN_REVIEW"]}, "body")  # IN_REVIEW no side stamp refused
     ok += expect_fail(write, _wp3, dict(_vm, review={"verdict": "yes"}), "body")  # stamp without by/evidence refused
     ok += expect_fail(write, _wp3, dict(_vm, review={k: v for k, v in _vm["review"].items() if k != "at"}), "body")  # n-3136: review stamp missing at refused
     ok += expect_fail(write, _wp3, dict(_vm2, side_review={k: v for k, v in _vm2["side_review"].items() if k != "at"}), "body")  # n-3136: side_review stamp missing at refused
     ok += expect_fail(write, _wp3, dict(_vm, review="yes"), "body")  # string stamp refused
     assert not os.path.exists(_wp3); ok += 1  # refusals wrote nothing
-    write(_wp3, {"type_id": "T-FIXTURE", "instance_id": "STAMPMARK", "lifecycle": "DONE", "run_kind": "adopted", "history": ["t ADOPT"]}, "body")
+    write(_wp3, {"type_id": "T-FIXTURE", "instance_id": "STAMPMARK", "lifecycle": "DONE", "kind": "atomic", "children": [], "run_kind": "adopted", "history": ["t ADOPT"]}, "body")
     assert read(_wp3)[0]["lifecycle"] == "DONE"; ok += 1  # adopted DONE exempt
     write(_wp3, dict(_vm, history=_vm["history"] + ["t DONE->DONE"]), "body"); ok += 1  # repair: complete stamp {by,verdict,evidence,at} lands (n-3136)
     # GAPS-0436 C179/C116/C110: waiting/claimed/ready state carries its mark
@@ -4788,9 +4839,9 @@ def selftest():
                 {"instance_id": "STATEMARK", "lifecycle": "CLAIMABLE", "history": [], "held_on": "stale input"}):
         ok += expect_fail(write, _wp4, _fm, "body")  # mark-less/stale-mark state refused
     assert not os.path.exists(_wp4); ok += 1  # refusals wrote nothing
-    write(_wp4, {"type_id": "T-FIXTURE", "instance_id": "STATEMARK", "lifecycle": "HELD", "history": [], "held_on": "PDF-ASSEMBLE-U6 DONE"}, "body"); ok += 1  # held_on named lands
-    write(_wp4, {"type_id": "T-FIXTURE", "instance_id": "STATEMARK", "lifecycle": "CLAIMABLE", "history": ["t HELD->CLAIMABLE"], "held_on": "", "claimed_by": ""}, "body"); ok += 1  # clean release lands
-    write(_wp4, {"type_id": "T-FIXTURE", "instance_id": "STATEMARK", "lifecycle": "CLAIMED", "history": ["t HELD->CLAIMABLE", "t CLAIMABLE->CLAIMED"], "claimed_by": "Forward-0001"}, "body"); ok += 1  # claimed_by named lands
+    write(_wp4, {"type_id": "T-FIXTURE", "instance_id": "STATEMARK", "lifecycle": "HELD", "kind": "atomic", "children": [], "history": [], "held_on": "PDF-ASSEMBLE-U6 DONE"}, "body"); ok += 1  # held_on named lands
+    write(_wp4, {"type_id": "T-FIXTURE", "instance_id": "STATEMARK", "lifecycle": "CLAIMABLE", "kind": "atomic", "children": [], "history": ["t HELD->CLAIMABLE"], "held_on": "", "claimed_by": ""}, "body"); ok += 1  # clean release lands
+    write(_wp4, {"type_id": "T-FIXTURE", "instance_id": "STATEMARK", "lifecycle": "CLAIMED", "kind": "atomic", "children": [], "history": ["t HELD->CLAIMABLE", "t CLAIMABLE->CLAIMED"], "claimed_by": "Forward-0001"}, "body"); ok += 1  # claimed_by named lands
     # GAPS-0536 C114/C110: SUBMITTED carries its seal mark
     _wp5 = os.path.join(_tf.mkdtemp(), "SEALMARK.md")
     for _fm in ({"instance_id": "SEALMARK", "lifecycle": "SUBMITTED", "history": []},
@@ -4799,14 +4850,14 @@ def selftest():
                 {"instance_id": "SEALMARK", "lifecycle": "SUBMITTED", "history": [], "claimed_by": "Forward-0001", "done_at": "2026-12-18T05:00:00Z", "seal_output": "  "}):
         ok += expect_fail(write, _wp5, _fm, "body")  # seal-mark-less SUBMITTED refused
     assert not os.path.exists(_wp5); ok += 1  # refusals wrote nothing
-    write(_wp5, {"type_id": "T-FIXTURE", "instance_id": "SEALMARK", "lifecycle": "SUBMITTED", "history": ["t RUNNING->SUBMITTED output x"], "claimed_by": "Forward-0001", "done_at": "2026-12-18T05:00:00Z", "seal_output": "plans/job_instances/SEALMARK.files/submit.md"}, "body"); ok += 1  # complete seal mark lands
+    write(_wp5, {"type_id": "T-FIXTURE", "instance_id": "SEALMARK", "lifecycle": "SUBMITTED", "kind": "atomic", "children": [], "history": ["t RUNNING->SUBMITTED output x"], "claimed_by": "Forward-0001", "done_at": "2026-12-18T05:00:00Z", "seal_output": "plans/job_instances/SEALMARK.files/submit.md"}, "body"); ok += 1  # complete seal mark lands
     # GAPS-0636 C110: dead-end state carries its reason mark
     _wp6 = os.path.join(_tf.mkdtemp(), "DEADMARK.md")
     for _lc in ("INVALIDATED", "CANCELLED", "KILLED", "FAILED"):
         ok += expect_fail(write, _wp6, {"type_id": "T-FIXTURE", "instance_id": "DEADMARK", "lifecycle": _lc, "history": []}, "body")  # reason-less dead end refused
         ok += expect_fail(write, _wp6, {"type_id": "T-FIXTURE", "instance_id": "DEADMARK", "lifecycle": _lc, "history": [f"t CLAIMABLE->{_lc}"]}, "body")  # move line without reason refused
     assert not os.path.exists(_wp6); ok += 1  # refusals wrote nothing
-    write(_wp6, {"type_id": "T-FIXTURE", "instance_id": "DEADMARK", "lifecycle": "INVALIDATED", "history": ["t CLAIMABLE->INVALIDATED upstream PDF-U6 invalidated"]}, "body"); ok += 1  # reasoned dead end lands
+    write(_wp6, {"type_id": "T-FIXTURE", "instance_id": "DEADMARK", "lifecycle": "INVALIDATED", "kind": "atomic", "children": [], "history": ["t CLAIMABLE->INVALIDATED upstream PDF-U6 invalidated"]}, "body"); ok += 1  # reasoned dead end lands
     # GAPS-0736 C110: terminal state never lands through write()
     _wp7 = os.path.join(_tf.mkdtemp(), "TERMMARK.md")
     for _lc in ("SEALED", "LANDED", "CONDENSED"):
@@ -4815,17 +4866,17 @@ def selftest():
     assert not os.path.exists(_wp7); ok += 1  # refusals wrote nothing
     # GAPS-0836 C110: PLANNED/PENDING carry the mint mark at write()
     _wp8 = os.path.join(_tf.mkdtemp(), "MINTMARK.md")
-    ok += expect_fail(write, _wp8, {"type_id": "T-FIXTURE", "instance_id": "MINTMARK", "lifecycle": "PLANNED", "history": []}, "body")  # pre-mint state on disk refused
-    ok += expect_fail(write, _wp8, {"type_id": "T-FIXTURE", "instance_id": "MINTMARK", "lifecycle": "PENDING", "history": []}, "body")  # mark-less PENDING refused
-    ok += expect_fail(write, _wp8, {"type_id": "T-FIXTURE", "instance_id": "MINTMARK", "lifecycle": "PENDING", "history": ["t PLANNED->PENDING"]}, "body")  # move line without mint note refused
-    ok += expect_fail(write, _wp8, {"type_id": "T-FIXTURE", "instance_id": "MINTMARK", "lifecycle": "PENDING", "history": ["t PLANNED->PENDING minted"], "claimed_by": "w1"}, "body")  # stale claim refused
-    ok += expect_fail(write, _wp8, {"type_id": "T-FIXTURE", "instance_id": "MINTMARK", "lifecycle": "PENDING", "history": ["t PLANNED->PENDING minted"], "held_on": "stale input"}, "body")  # stale wait refused
+    ok += expect_fail(write, _wp8, {"type_id": "T-FIXTURE", "instance_id": "MINTMARK", "lifecycle": "PLANNED", "kind": "atomic", "children": [], "history": []}, "body")  # pre-mint state on disk refused
+    ok += expect_fail(write, _wp8, {"type_id": "T-FIXTURE", "instance_id": "MINTMARK", "lifecycle": "PENDING", "kind": "atomic", "children": [], "history": []}, "body")  # mark-less PENDING refused
+    ok += expect_fail(write, _wp8, {"type_id": "T-FIXTURE", "instance_id": "MINTMARK", "lifecycle": "PENDING", "kind": "atomic", "children": [], "history": ["t PLANNED->PENDING"]}, "body")  # move line without mint note refused
+    ok += expect_fail(write, _wp8, {"type_id": "T-FIXTURE", "instance_id": "MINTMARK", "lifecycle": "PENDING", "kind": "atomic", "children": [], "history": ["t PLANNED->PENDING minted"], "claimed_by": "w1"}, "body")  # stale claim refused
+    ok += expect_fail(write, _wp8, {"type_id": "T-FIXTURE", "instance_id": "MINTMARK", "lifecycle": "PENDING", "kind": "atomic", "children": [], "history": ["t PLANNED->PENDING minted"], "held_on": "stale input"}, "body")  # stale wait refused
     assert not os.path.exists(_wp8); ok += 1  # refusals wrote nothing
-    write(_wp8, {"type_id": "T-FIXTURE", "instance_id": "MINTMARK", "lifecycle": "PENDING", "history": ["t PLANNED->PENDING minted"], "claimed_by": "", "held_on": ""}, "body"); ok += 1  # minted PENDING lands
+    write(_wp8, {"type_id": "T-FIXTURE", "instance_id": "MINTMARK", "lifecycle": "PENDING", "kind": "atomic", "children": [], "history": ["t PLANNED->PENDING minted"], "claimed_by": "", "held_on": ""}, "body"); ok += 1  # minted PENDING lands
     # TLDR-0652y (n-3114 REG26): CLAIMED stamp on a PENDING copy refused at
     # write time, even with a forged history line; claim-time marks alone
     # on PENDING/CLAIMABLE refused too. CLAIMABLE->CLAIMED still lands.
-    _pend = {"type_id": "T-FIXTURE", "instance_id": "MINTMARK", "lifecycle": "PENDING", "history": ["t PLANNED->PENDING minted"], "claimed_by": "", "held_on": ""}
+    _pend = {"type_id": "T-FIXTURE", "instance_id": "MINTMARK", "lifecycle": "PENDING", "kind": "atomic", "children": [], "history": ["t PLANNED->PENDING minted"], "claimed_by": "", "held_on": ""}
     ok += expect_fail(write, _wp8, dict(_pend, claimed_at="2026-12-19T11:22:05+00:00", kill_at="2026-12-19T11:42:05+00:00"), "body")  # claim marks on PENDING refused
     ok += expect_fail(write, _wp8, dict(_pend, lifecycle="CLAIMED", claimed_by="Forward-0621", claimed_at="2026-12-19T11:22:05+00:00", kill_at="2026-12-19T11:42:05+00:00", history=_pend["history"] + ["t PENDING->CLAIMED by Forward-0621"]), "body")  # CLAIMED stamp on PENDING copy refused
     assert read(_wp8)[0]["lifecycle"] == "PENDING"; ok += 1  # refusals left PENDING intact
@@ -4839,10 +4890,10 @@ def selftest():
     ok += expect_fail(write, _wp9, {"type_id": "T-FIXTURE", "lifecycle": "PENDING", "history": ["t PLANNED->PENDING minted"]}, "body")  # no instance_id refused
     ok += expect_fail(write, _wp9, {"type_id": " ", "instance_id": "IDENTMARK", "lifecycle": "PENDING", "history": ["t PLANNED->PENDING minted"]}, "body")  # blank type_id refused
     assert not os.path.exists(_wp9); ok += 1  # refusals wrote nothing
-    write(_wp9, {"type_id": "T-FIXTURE", "instance_id": "IDENTMARK", "lifecycle": "PENDING", "history": ["t PLANNED->PENDING minted"]}, "body"); ok += 1  # identified instance lands
+    write(_wp9, {"type_id": "T-FIXTURE", "instance_id": "IDENTMARK", "lifecycle": "PENDING", "kind": "atomic", "children": [], "history": ["t PLANNED->PENDING minted"]}, "body"); ok += 1  # identified instance lands
     # GAPS-1036 C422/C110: ownership mark readable at write()
     _wp10 = os.path.join(_tf.mkdtemp(), "OWNMARK.md")
-    _own = {"type_id": "T-FIXTURE", "instance_id": "OWNMARK", "lifecycle": "PENDING", "history": ["t PLANNED->PENDING minted"]}
+    _own = {"type_id": "T-FIXTURE", "instance_id": "OWNMARK", "lifecycle": "PENDING", "kind": "atomic", "children": [], "history": ["t PLANNED->PENDING minted"]}
     ok += expect_fail(write, _wp10, dict(_own, side="mars", run_kind="test"), "body")  # garbage side refused
     ok += expect_fail(write, _wp10, dict(_own, side="ravi", run_kind="banana"), "body")  # garbage run_kind refused
     ok += expect_fail(write, _wp10, dict(_own, run_kind="test"), "body")  # run_kind without side refused
@@ -4994,8 +5045,16 @@ def selftest():
     assert not os.path.exists(_wp24); ok += 1  # refusals wrote nothing
     write(_wp24, dict(_own, side="ravi", run_kind="test", kind="composite", children=["KID1", "KID2"]), "body"); ok += 1  # composite frame lands
     write(_wp24, dict(_own, side="ravi", run_kind="test", kind="composite", children=[]), "body"); ok += 1  # frame opens before children mint
-    write(_wp24, dict(_own, side="ravi", run_kind="test", kind="atomic", children=[]), "body"); ok += 1  # atomic lands
-    write(_wp24, dict(_own, side="ravi", run_kind="test", kind=None, children=None), "body"); ok += 1  # absent/None lands (adopted)
+    write(_wp24, dict(_own, side="ravi", run_kind="test", kind="atomic", children=[]), "body"); ok += 1  # atomic lands (complete)
+    # C102/A-1159: absent kind/children refused on non-adopted writes
+    for _abs in ({"kind": None, "children": None}, {"kind": "atomic"}, {"children": []}, {}):
+        _d = dict(_own, side="ravi", run_kind="test"); _d.pop("kind", None); _d.pop("children", None); _d.update(_abs)
+        ok += expect_fail(write, _wp24, _d, "body")  # absent kind/children refused
+    _ex = dict(_own, run_kind="adopted", instance_id="PDF-FINAL100-U01-ravi-ADOPT")
+    _ex.pop("kind", None); _ex.pop("children", None)
+    write(_wp24, _ex, "body"); ok += 1  # listed adopted exemption passes absent
+    ok += expect_fail(write, _wp24, dict(_ex, run_kind="test", side="ravi"), "body")  # listed id as test refused
+    ok += expect_fail(write, _wp24, dict(_ex, instance_id="UNLISTED-ADOPT"), "body")  # unlisted adopted refused
     # r-2427 row60 / wake0253: list marks readable at write()
     _wp25 = os.path.join(_tf.mkdtemp(), "LISTMARK.md")
     for _bad in ({"filter_tags": "pdf"}, {"filter_tags": [123]},
@@ -5277,12 +5336,25 @@ def selftest():
     assert not os.path.exists(_wp44); ok += 1  # refusals wrote nothing
     write(_wp44, dict(_own, side="ravi", run_kind="test", rule_ids=["V5"], fix_type_ids=["PDF-PANEL-IMAGE"], banned_fonts=["Helvetica"], silent_panel_ids=["S1:P1"], segment_ids=["S1"], prompt_strike=[], reassign_check_evidence=["check x exit 0"], standards_ids="T1 V5", drafted_by="Noema v11", medium="pdf", neighbours="unit-09=x.pdf@abc", legibility_instance="PDF-LEGIBILITY-U1-ravi-R1", stamp_instance="PDF-FINAL100-U1-ravi-R1", prev_segment="none", style_category={"unit-01": "WORKSHOP"}, conditional_targets=[{"path": "plans/shared/approved_units/unit-10.pdf", "evidence_file": "plans/context/units/unit-10/STAMPS.md", "present_if_regex": "FINAL"}], reverted_reviews=[{"by": "Context-agent", "verdict": "yes", "evidence": "rerun exit 0", "at": "2026-12-19T00:00:00+00:00"}]), "body"); ok += 1  # id-list marks land
     write(_wp44, dict(_own, side="ravi", run_kind="test", rule_ids=None, standards_ids="", style_category=None), "body"); ok += 1  # absent/None/empty lands
+    # GAPS-2336b C110/C114: remaining reference marks readable at write()
+    _wp45 = os.path.join(_tf.mkdtemp(), "REFMARK.md")
+    for _bad in ({"calibration": 123}, {"pack_file_name": []},
+                 {"item_id": {}}, {"prev_arg": 5},
+                 {"lesson": True}, {"hadi_ref": 123},
+                 {"seal_review": []}, {"spec_file": 7},
+                 {"pointer": 0}, {"superseded_for_production": {}},
+                 {"reverted_history": "x"},
+                 {"reverted_history": [123]}):
+        ok += expect_fail(write, _wp45, dict(_own, side="ravi", run_kind="test", **_bad), "body")  # garbage reference refused
+    assert not os.path.exists(_wp45); ok += 1  # refusals wrote nothing
+    write(_wp45, dict(_own, side="ravi", run_kind="test", calibration="C173", pack_file_name="unit-10.pdf", item_id="U10-item-1", prev_arg="--prev-stamps plans/x/STAMPS.md", lesson="none \u2014 clean pass", hadi_ref="HADI-U1U2-95-ABTEST-20261219-2111", seal_review="pending", spec_file="plans/job_instances/X.files/ab_spec.json", pointer="/unit/beats/0", superseded_for_production="canonical plan is X", reverted_history=["2026-12-16T23:49:55+00:00 CLAIMED->KILLED"]), "body"); ok += 1  # reference marks land
+    write(_wp45, dict(_own, side="ravi", run_kind="test", calibration=None, lesson="", reverted_history=[]), "body"); ok += 1  # absent/None/empty lands
     # C208 mint bind plants: reviewer-role round naming chain_makers in
     # do_not_pick_when refuses empty/absent at mint, passes with makers;
     # reviewer type declaring it in instance_fill (LEGIBILITY shape)
     # refuses empty unless approved-anchor; reviewer type with no chain
     # contract (RESPOND shape) mints without the mark.
-    write(os.path.join(TYPES, "json", "T-CHAINREV.md"), {"type_id": "T-CHAINREV", "version": 1, "kind": "atomic",
+    write(os.path.join(TYPES, "json", "T-CHAINREV.md"), {"type_id": "T-CHAINREV", "version": 1, "kind": "atomic", "children": [],
           "default_lane": "reviewer", "side_chats": ["reviewer"], "estimated_minutes": 8,
           "do_not_pick_when": "the worker is in chain_makers",
           "instance_fill": ["objective", "source", "target_files", "chain_makers"]}, "# body\n")
@@ -5292,7 +5364,7 @@ def selftest():
     ok += expect_fail(mint, "T-CHAINREV", dict(_cr, instance_id="CHAINABSENT"))  # C208 absent refuses
     ok += expect_fail(mint, "T-CHAINREV", dict(_cr, instance_id="CHAINGARBAGE", chain_makers="Context-0001"))  # C208 garbage refuses
     assert mint("T-CHAINREV", dict(_cr, instance_id="CHAINOK", chain_makers=["Context-0001"])) == "CHAINOK"; ok += 1  # C208 makers named mints
-    write(os.path.join(TYPES, "json", "T-CHAINLEG.md"), {"type_id": "T-CHAINLEG", "version": 1, "kind": "atomic",
+    write(os.path.join(TYPES, "json", "T-CHAINLEG.md"), {"type_id": "T-CHAINLEG", "version": 1, "kind": "atomic", "children": [],
           "default_lane": "reviewer", "side_chats": ["builder", "reviewer"], "estimated_minutes": 8,
           "do_not_pick_when": "maker would review own work",
           "instance_fill": ["objective", "source", "target_files", "maker_run", "chain_makers"]}, "# body\n")
@@ -5301,12 +5373,12 @@ def selftest():
     ok += expect_fail(mint, "T-CHAINREV", dict(_cr, instance_id="ANCHORDONOT", maker_run="approved-anchor", chain_makers=[]))  # n-3155/n-3161 anchor never overrides do_not chain contract
     assert chain_makers_required({"maker_run": "approved-anchor", "do_not_pick_when": "worker in chain_makers"}) is True; ok += 1
     assert chain_makers_required({"maker_run": "approved-anchor", "do_not_pick_when": "maker own work", "default_lane": "reviewer", "instance_fill": ["maker_run", "chain_makers"]}) is False; ok += 1  # LEG anchor shape still exempt
-    write(os.path.join(TYPES, "json", "T-REVPLAIN.md"), {"type_id": "T-REVPLAIN", "version": 1, "kind": "atomic",
+    write(os.path.join(TYPES, "json", "T-REVPLAIN.md"), {"type_id": "T-REVPLAIN", "version": 1, "kind": "atomic", "children": [],
           "default_lane": "reviewer", "side_chats": ["reviewer"], "estimated_minutes": 8}, "# body\n")
     assert mint("T-REVPLAIN", dict(_cr, instance_id="REVPLAINOK")) == "REVPLAINOK"; ok += 1  # C208 no chain contract: no mark owed
     # BACKLOG-W2: ESCALATED exits — rehold to HELD (exact held_on note, strikes reset)
     # and kill to INVALIDATED with reason; reasonless both refused, nothing mutated.
-    _er = {"type_id": "T-FIXTURE", "instance_id": "ESCREHOLD", "lifecycle": "ESCALATED", "history": [], "held_on": "PDF-STAMP80-U6-ravi-R10 DONE (Hadi U6 stamp, story order)", "chain_strikes": 2}
+    _er = {"type_id": "T-FIXTURE", "instance_id": "ESCREHOLD", "lifecycle": "ESCALATED", "kind": "atomic", "children": [], "history": [], "held_on": "PDF-STAMP80-U6-ravi-R10 DONE (Hadi U6 stamp, story order)", "chain_strikes": 2}
     ok += expect_fail(move, _er, "HELD")                                                 # reasonless rehold refused
     ok += expect_fail(move, _er, "INVALIDATED")                                          # reasonless kill refused
     assert _er["lifecycle"] == "ESCALATED" and _er["chain_strikes"] == 2 and _er["history"] == []; ok += 1
@@ -5314,12 +5386,12 @@ def selftest():
     # TLDR-1346b: HELD->HELD rehold renames stale held_on; reasonless refused.
     ok += expect_fail(move, _er, "HELD")
     move(_er, "HELD", "fresh>=80 sha then Hadi stamp (story order)"); assert _er["lifecycle"] == "HELD" and _er["held_on"].startswith("fresh>=80") and "HELD->HELD" in _er["history"][-1]; ok += 1
-    _ek = {"type_id": "T-FIXTURE", "instance_id": "ESCKILL", "lifecycle": "ESCALATED", "history": [], "held_on": "x"}
+    _ek = {"type_id": "T-FIXTURE", "instance_id": "ESCKILL", "lifecycle": "ESCALATED", "kind": "atomic", "children": [], "history": [], "held_on": "x"}
     move(_ek, "INVALIDATED", "flawed mint: no minted_by, lead-only lane; deleted batch, remint clean", via_invalidate=True)
     assert _ek["lifecycle"] == "INVALIDATED" and "flawed mint" in _ek["history"][-1]; ok += 1  # kill with reason succeeds
     # GAPS-1036 C110/C112: verdicts only through review(), never plain state
     for _new in ("DONE", "REJECTED"):
-        _vr = {"type_id": "T-FIXTURE", "instance_id": "VERDICTMARK", "lifecycle": "IN_REVIEW", "history": []}
+        _vr = {"type_id": "T-FIXTURE", "instance_id": "VERDICTMARK", "lifecycle": "IN_REVIEW", "kind": "atomic", "children": [], "history": []}
         ok += expect_fail(move, _vr, _new)                                               # reasonless verdict refused
         ok += expect_fail(move, _vr, _new, "looks fine")                                 # noted plain verdict still refused: no stamp/redo
         assert _vr["lifecycle"] == "IN_REVIEW" and _vr["history"] == [] and "review" not in _vr; ok += 1  # refusal mutates nothing
@@ -5405,7 +5477,7 @@ def selftest():
         ok += expect_fail(move, _em, _new, "plain note: escalate/freeze it")
         assert _em["lifecycle"] == _old and _em["history"] == [] and _em["held_on"] == "stale"; ok += 1
         move(_em, _new, "engine hand-off", **_kw); assert _em["lifecycle"] == _new; ok += 1
-    _hr = {"type_id": "T-FIXTURE", "instance_id": "HELDREACT", "lifecycle": "HELD", "history": []}
+    _hr = {"type_id": "T-FIXTURE", "instance_id": "HELDREACT", "lifecycle": "HELD", "kind": "atomic", "children": [], "history": []}
     move(_hr, "CLAIMABLE", "attempt 2: changed", via_reactivate=True); assert _hr["lifecycle"] == "CLAIMABLE"; ok += 1  # HELD reactivate not blocked by readiness gate
     ok += expect_fail(reactivate, "C", "")                                                   # no unchanged re-run
     reactivate("C", "split into two beats"); claim("C", "w8"); kill_scan(iso(now() + dt.timedelta(minutes=21)))  # A-697: w1 killed-claimer refused, different worker w8
@@ -5608,7 +5680,7 @@ def selftest():
     _p, _fm, _b = inst_path("CAP4"), *read(inst_path("CAP4")); _fm.setdefault("history", []).append("t " + str(_fm.get("lifecycle")) + "->HELD fixture"); _fm["lifecycle"] = "HELD"; _fm["held_on"] = "CAP1, " + os.path.join(d, "src", "t.md"); write(_p, _fm, _b)
     _p, _fm, _b = inst_path("CAP1"), *read(inst_path("CAP1")); _fm.setdefault("history", []).append("t " + str(_fm.get("lifecycle")) + "->DONE fixture"); _fm["lifecycle"] = "DONE"; _fm["held_on"] = ""; _fm["review"] = {"by": "TestB-agent", "verdict": "yes", "evidence": "fixture", "at": "2026-12-19T08:00:00+00:00"}; write(_p, _fm, _b)
     assert "CAP4" in readiness("/") and read(inst_path("CAP4"))[0]["lifecycle"] == "CLAIMABLE"; ok += 1  # queueR111 spaced comma parts unlock
-    write(os.path.join(TYPES, "json", "T-PH.md"), {"type_id": "T-PH", "kind": "atomic", "version": 1, "estimated_minutes": 5,
+    write(os.path.join(TYPES, "json", "T-PH.md"), {"type_id": "T-PH", "kind": "atomic", "children": [], "version": 1, "estimated_minutes": 5,
           "deliverables": [{"kind": "json_path", "path": "<unit file>#/x", "check": "python3 c.py --config <video config> --i <instance_id> $BEFORE_DIR"}],
           "review_method": "python3 c.py --config <video config>"}, "# body\n")
     base = {"objective": "p", "source": [{"path": os.path.join(d, "src", "t.md")}], "target_files": ["p.json"], "target_paths": ["/x"]}
@@ -5655,7 +5727,7 @@ def selftest():
     finally: os.chdir(_cwd2)
     # TLDR-1337: standards_groups type minted without STANDARDS pin refused;
     # the same mint with the pin in source mints (LEGIBILITY CAL1/CAL2 shape)
-    write(os.path.join(TYPES, "json", "T-STD.md"), {"type_id": "T-STD", "version": 1, "kind": "atomic",
+    write(os.path.join(TYPES, "json", "T-STD.md"), {"type_id": "T-STD", "version": 1, "kind": "atomic", "children": [],
           "default_lane": "context", "estimated_minutes": 5, "standards_groups": ["visual"]}, "# body\n")
     ok += expect_fail(mint, "T-STD", {"instance_id": "STD-NOPIN", "objective": "x",
                        "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"]})
@@ -5703,7 +5775,7 @@ def selftest():
     ok += expect_fail(read, dup_inst)
     # wake2348: side filter fail-closed — side-less CLAIMABLE picked by neither side, own side only
     for iid, sd in (("S-NOSIDE", None), ("S-RAVI", "ravi"), ("S-NOEMA", "noema")):
-        fm = {"instance_id": iid, "type_id": "T", "lifecycle": "CLAIMABLE", "default_lane": "builder", "priority": 1}
+        fm = {"instance_id": iid, "type_id": "T", "lifecycle": "CLAIMABLE", "kind": "atomic", "children": [], "default_lane": "builder", "priority": 1}
         if sd: fm["side"] = sd
         write(inst_path(iid), fm, "# b\n")
     assert [c[2] for c in next_for("builder", top=9, side="ravi") if c[2].startswith("S-")] == ["S-RAVI"]; ok += 1
@@ -5711,11 +5783,11 @@ def selftest():
     assert "S-NOSIDE" in [c[2] for c in next_for("builder", top=9)]; ok += 1   # no --side: legacy/manual pick unchanged
     # D18: claim pins skill_path/skill_sha; claim without skill clears a stale pin
     # stale pin in valid sha form (GAPS-1836 write gate refuses non-hex pins)
-    write(inst_path("S-SKILL"), {"instance_id": "S-SKILL", "type_id": "T", "lifecycle": "CLAIMABLE",
+    write(inst_path("S-SKILL"), {"instance_id": "S-SKILL", "type_id": "T", "lifecycle": "CLAIMABLE", "kind": "atomic", "children": [],
           "kill_at_minutes": 20, "skill_path": "old", "skill_sha": "0" * 64}, "# b\n")
     fm = claim("S-SKILL", "w9", skill=("plans/job_types/_skills/T.skill.md", "1" * 64))
     assert fm["skill_path"].endswith("T.skill.md") and fm["skill_sha"] == "1" * 64; ok += 1
-    write(inst_path("S-NOSKILL"), {"instance_id": "S-NOSKILL", "type_id": "T", "lifecycle": "CLAIMABLE",
+    write(inst_path("S-NOSKILL"), {"instance_id": "S-NOSKILL", "type_id": "T", "lifecycle": "CLAIMABLE", "kind": "atomic", "children": [],
           "kill_at_minutes": 20, "skill_path": "old", "skill_sha": "0" * 64}, "# b\n")
     fm = claim("S-NOSKILL", "w9"); assert "skill_sha" not in fm and "skill_path" not in fm; ok += 1
     # TLDR-0335: direct claim (no skill arg) pins the convention skill itself —
@@ -5725,14 +5797,14 @@ def selftest():
     open(os.path.join(_sk, "T2.skill.md"), "w").write("craft line\ndisputed [contested by noema]\n")
     globals()["TYPES"] = d
     try:
-        write(inst_path("S-CONV"), {"instance_id": "S-CONV", "type_id": "T2", "lifecycle": "CLAIMABLE",
+        write(inst_path("S-CONV"), {"instance_id": "S-CONV", "type_id": "T2", "lifecycle": "CLAIMABLE", "kind": "atomic", "children": [],
               "kill_at_minutes": 20}, "# b\n")
         fm = claim("S-CONV", "w9")
         assert fm["skill_sha"] == _h.sha256(b"craft line\n").hexdigest() and fm["skill_path"].endswith("T2.skill.md"); ok += 1
         # TLDR-2016b planted: mint itself pins the convention skill (pass2
         # D19 refused 4 PENDING pairs with absent pin; remint reproduced it)
         os.makedirs(os.path.join(d, "json"), exist_ok=True)
-        write(os.path.join(d, "json", "T2.md"), {"type_id": "T2", "kind": "atomic", "version": 1,
+        write(os.path.join(d, "json", "T2.md"), {"type_id": "T2", "kind": "atomic", "children": [], "version": 1,
               "estimated_minutes": 5, "deliverables": []}, "# body\n")
         mint("T2", {"instance_id": "S-MINTSKILL", "objective": "p",
                     "source": [{"path": os.path.join(d, "src", "t.md")}],
@@ -5752,7 +5824,7 @@ def selftest():
         # two critique passes before readiness may flip it CLAIMABLE; this
         # plant writes the instance directly, so give it the mint shape.
         # The release/readiness assertions below are unchanged.
-        f = {"instance_id": iid, "type_id": t, "type_version": v, "lifecycle": "HELD", "run_kind": "production", "side": "pool",  # GAPS-1036 fixture ownership mark
+        f = {"instance_id": iid, "type_id": t, "type_version": v, "lifecycle": "HELD", "run_kind": "production", "side": "pool", "kind": "atomic", "children": [],  # GAPS-1036 fixture ownership mark
              "owner": "lane", "default_lane": "builder",
              "held_on": f"{t} not graduated (star ledger)", "release_when": f"graduated:{t}",
              "source": [{"path": os.path.join(d, "src", "t.md")}],
@@ -5801,16 +5873,16 @@ def selftest():
     for _i in ("REL-A", "REL-B", "REL-STALE", "REL-LEG", "REL-TEST", "REL-SP", "REL-BUMP"): os.remove(inst_path(_i))
     # wake0353 read cache: mutation of a returned fm must not poison later reads,
     # an external rewrite (new size) must be seen, write() must invalidate.
-    _cp = os.path.join(INST, "CACHE.md"); write(_cp, {"type_id": "T-FIXTURE", "instance_id": "CACHE", "lifecycle": "CLAIMABLE"}, "# b\n")
+    _cp = os.path.join(INST, "CACHE.md"); write(_cp, {"type_id": "T-FIXTURE", "instance_id": "CACHE", "lifecycle": "CLAIMABLE", "kind": "atomic", "children": []}, "# b\n")
     _f1, _ = read(_cp); _f1["lifecycle"] = "DONE"
     assert read(_cp)[0]["lifecycle"] == "CLAIMABLE"; ok += 1
     open(_cp, "w").write("---\ninstance_id: CACHE\nlifecycle: HELD\nextra: padding-padding\n---\n# b\n")
     assert read(_cp)[0]["lifecycle"] == "HELD"; ok += 1
-    write(_cp, {"type_id": "T-FIXTURE", "instance_id": "CACHE", "lifecycle": "PENDING", "history": ["t HELD->PENDING fixture"]}, "# b\n")
+    write(_cp, {"type_id": "T-FIXTURE", "instance_id": "CACHE", "lifecycle": "PENDING", "kind": "atomic", "children": [], "history": ["t HELD->PENDING fixture"]}, "# b\n")
     assert read(_cp)[0]["lifecycle"] == "PENDING"; ok += 1
     # Hadi 03:57 lane race: two concurrent claims on one instance -> exactly one wins
     import multiprocessing as _mp
-    write(inst_path("RACE"), {"instance_id": "RACE", "type_id": "T", "lifecycle": "CLAIMABLE", "kill_at_minutes": 20}, "# b\n")
+    write(inst_path("RACE"), {"instance_id": "RACE", "type_id": "T", "lifecycle": "CLAIMABLE", "kind": "atomic", "children": [], "kill_at_minutes": 20}, "# b\n")
     q = _mp.Queue(); barrier = _mp.Barrier(4)
     def _racer(who):
         barrier.wait()
@@ -5822,7 +5894,7 @@ def selftest():
     assert len(wins) == 1, res; assert read(inst_path("RACE"))[0]["claimed_by"] == wins[0][1]; ok += 1
     assert not os.path.exists(inst_path("RACE") + ".claimlock"); ok += 1          # lock released
     # stale lock (dead claimer) is broken; fresh lock refuses
-    write(inst_path("STALE"), {"instance_id": "STALE", "type_id": "T", "lifecycle": "CLAIMABLE", "kill_at_minutes": 20}, "# b\n")
+    write(inst_path("STALE"), {"instance_id": "STALE", "type_id": "T", "lifecycle": "CLAIMABLE", "kind": "atomic", "children": [], "kill_at_minutes": 20}, "# b\n")
     lk = inst_path("STALE") + ".claimlock"; open(lk, "w").write("dead\n")
     ok += expect_fail(claim, "STALE", "w1")                                         # fresh foreign lock refuses
     old = time.time() - CLAIM_LOCK_STALE_S - 5; os.utime(lk, (old, old))
@@ -6123,7 +6195,7 @@ def selftest():
     _od = os.path.join("plans", "job_instances", "ENGPIN1"); os.makedirs(_od, exist_ok=True)
     open(os.path.join(_od, "checklist.json"), "w").write("{}")
     for _i in (1, 2): open(os.path.join(_od, f"render-{_i}.png"), "wb").write(b"\x89PNG" + bytes(20))
-    _efm = {"instance_id": "ENGPIN1", "type_id": "T-FILL", "lifecycle": "CLAIMED", "claimed_by": "TestB-0001",
+    _efm = {"instance_id": "ENGPIN1", "type_id": "T-FILL", "lifecycle": "CLAIMED", "claimed_by": "TestB-0001", "kind": "atomic", "children": [],
             "claimed_at": iso(now()), "deliverables": [
                 {"kind": "checklist", "path": "plans/job_instances/ENGPIN1/checklist.json", "check": "true"},
                 {"kind": "render_set", "path": "plans/job_instances/ENGPIN1/render", "check": "true"}]}
@@ -6146,7 +6218,7 @@ def selftest():
     assert read(inst_path("ENGPIN2"))[0]["lifecycle"] == "CLAIMED"; ok += 1
     # ADJUDICATE-0857 planted: fallback DONE contradicted by rerun checks -> REJECTED, gated every way
     def _adj_fm(iid, check, **kw):
-        fm = {"instance_id": iid, "type_id": "T-FILL", "lifecycle": "DONE", "run_kind": "test", "side": "ravi",
+        fm = {"instance_id": iid, "type_id": "T-FILL", "lifecycle": "DONE", "run_kind": "test", "side": "ravi", "kind": "atomic", "children": [],
               "claimed_by": "Context-0021", "done_at": iso(now()), "reviewed_at": iso(now()), "review_wait_minutes": 181.2,
               "reviewed_by_fallback": "testb after 181m deadline", "reassigned_from": "noema-cross-review",
               "reassigned_to": "fallback-lane", "source": [], "history": ["x IN_REVIEW->DONE"],
@@ -6226,7 +6298,7 @@ def quoting_selftest(d, base):
     ok = 0
     def run(c): return subprocess.run(["bash", "-c", c], cwd=d, capture_output=True, text=True).returncode
     def mint_q(iid, checks, resolve, declared=None, fill_extra=None):
-        fm = {"type_id": "T-Q" + iid, "kind": "atomic", "version": 1, "estimated_minutes": 5,
+        fm = {"type_id": "T-Q" + iid, "kind": "atomic", "children": [], "version": 1, "estimated_minutes": 5,
               "deliverables": [{"kind": "file", "path": "r.json", "check": c} for c in checks]}
         if declared: fm["instance_fill"] = declared
         write(os.path.join(TYPES, "json", f"T-Q{iid}.md"), fm, "# body\n")

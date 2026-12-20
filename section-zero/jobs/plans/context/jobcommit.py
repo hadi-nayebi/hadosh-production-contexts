@@ -1506,6 +1506,7 @@ ROWLESS_OK = (re.compile(r'^job_types/(?!.*job_instances/).+'),
               re.compile(r'^context/assets/registry(-test-(ravi|noema))?\.json$'),  # MAIN-1743a: asset registry + per-side test copies (r-1230/n-2251) are job-system state; seed/entry commits refused rowless without this
               re.compile(r'^hq/DEADLINE\.json$'),  # C450/R-112: deadline-mode record (deadline_gate.py is the only writer), exact path rowless
               re.compile(r'^hq/DEADLINE_MODE\.md$'),  # C450/R-112: deadline-mode hook doc beside the gate, exact path rowless
+              re.compile(r'^core/jobs/adopted_kind_exemptions\.json$'),  # C102/A-1159: adopted kind/children exemption list beside jobs.py/batch_gate.py, exact path rowless
               re.compile(r'^context/pusher_supervise\.sh$'),  # A-446: pusher supervisor/watchdog script, same shared-script class as *.py; watchdog fix refused rowless 'no job file' 2026-12-17, exact path rowless
               re.compile(r'^(?!jobs/|job_instances/|context/B\d)[A-Za-z0-9_./-]+\.py$'))
 

@@ -1,0 +1,16 @@
+session_id: ctx-worker-2358-20261219
+23:58:34 step 1 RUN git fetch muse/sz-jobs
+23:58:42 step 1 EXIT 0 fetch done
+23:58:48 step 2 RUN asks seen/open/lens
+23:58:51 step 2 EXIT 0 asks done
+23:59:01 step 3 RUN lane_wake claim Context-2358
+00:01:37 step 3 EXIT 0 claim output saved
+00:02:01 step 4 RUN read history+instance+sources
+00:02:19 step 5 RUN verify sources pdffonts render 400
+00:05:17 step 6 RUN write checklist+submit, run-checks
+00:05:38 step 7 RUN jobs.py seal
+00:06:38 step 7 EXIT 0 seal done
+00:07:35 step 8 RUN write TLDR + jobcommit TLDR-2358
+00:07:35 step 8 EXIT 0 TLDR written
+00:08:02 step 9 RUN jobcommit retry with instance files (refusal fix)
+00:08:19 step 9 EXIT 0 jobcommit retry

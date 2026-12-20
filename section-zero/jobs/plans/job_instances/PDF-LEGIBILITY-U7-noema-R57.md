@@ -110,7 +110,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-LEGIBILITY-U7-noema-R57
 type_version: 18
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'LEGIBILITY anchor round R57 unit-07, noema side: judge the Hadi final-100 PDF plans/context/units/unit-07/unit-07-ravi-v17.pdf sha256 b9b91e981e420c1c3e021e1c129ce268b75adb7c58b014c8c4fda1f680420248
   pinned in plans/context/units/unit-07/STAMPS.md, anchor mode, 22 pages anchor-p1..anchor-p22, min_caption_px 9. Same input both sides. accept_output false. Calibration anchor on final sha, no legibility
@@ -264,6 +264,8 @@ history:
 - 2026-12-20T05:06:02+00:00 CLAIMED->RUNNING
 - 2026-12-20T05:06:02+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U7-noema-R57/checklist.json
 - 2026-12-20T05:09:31+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
+- 2026-12-20T05:20:07+00:00 review-claim by ravi-sprint-review expires 2026-12-20T05:50:07+00:00
+- 2026-12-20T05:21:01+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-20T05:20:03+00:00'
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 run_by_other_side: ravi-Context Ravi-only second copy (Hadi 2026-12-19 16:42), claimable 24m
@@ -281,6 +283,14 @@ side_reviews:
 - by: Context-agent
   verdict: 'yes'
   at: '2026-12-20T05:09:31+00:00'
+reviewed_at: '2026-12-20T05:21:01+00:00'
+review_wait_minutes: 15.0
+review:
+  by: ravi-sprint-review
+  verdict: 'yes'
+  evidence: sample-5 (1) checks 6/6 exit 0 rerun (2) pdf b9b91e981e42 22pp pdffonts empty sha256 match (3) balloon p3-p17 cap 4px@400 normalised 10.8 > min 9, renders p1,p3,p18 viewed (4) text p1,p2,p19-p22
+    no_lettering true caption null fail_count 0 (5) p18 classed cap4 here vs no_lettering in ravi copy, arrow-label page no balloon, ambiguity noted; wrong-count 1/5 within <=1/5
+  at: '2026-12-20T05:21:01+00:00'
 ---
 
 # PDF-LEGIBILITY — Legibility proof phone size

@@ -219,7 +219,12 @@ Two defect classes, both seen 2026-12-15, both refused before any GitHub call:
    P<n> tokens and P<a>-P<b> ranges in changed evidence refuse when any
    named panel is outside panel_ids. Legacy unchanged evidence exempt;
    instances without a panel_ids fill untouched (context packs name
-   segment panels they do not own).
+   segment panels they do not own). Qualified ids are read whole
+   (anchor-p<n>, S<seg>:P<n>, case-insensitive, incl. anchor-p<a>-p<b>
+   ranges) and must match panel_ids exactly; a bare P<n> is shorthand
+   and exists iff some panel_id ends in that P<n> -- extracting P1 out
+   of anchor-p1 and comparing it to ANCHOR-P1 refused true evidence
+   (PDF-LEGIBILITY-U8-noema-R55, TLDR-2124a).
 39. Note lifecycle claim (n-3197 plant, r-2532/r-2533 class): a NEW inbox
    note asserting an instance DONE/CLAIMABLE/SEALED ("<id> is DONE",
    "<id> DONE", "DONE: <id>", "lifecycle DONE for <id>"; full id or
@@ -1415,9 +1420,13 @@ def stamp_errs(paths, existing, contents, existing_contents=None):
 # no children, parent_instance is an instance id, never self, and when
 # the parent content is available (same manifest or existing_contents)
 # its kind must be composite. Parent not available stays mintable
-# (mint-ahead, same bound as mint()); absent kind/children stays
-# allowed (adopted); composite with empty children stays allowed
-# (frames open first).
+# (mint-ahead, same bound as mint()); composite with empty children
+# stays allowed (frames open first). C102/A-1159 completion: absent
+# kind or children on an identified instance (instance_id+lifecycle)
+# is refused here too, mirroring jobs.py write(); only the adopted
+# legacy ids in adopted_kind_exemptions.json (run_kind adopted) may
+# lack them. Census 2026-12-19: 1340 instances, 1335 complete, 5
+# adopted exempt, 0 other would fail.
 def kind_errs(paths, existing, contents, existing_contents=None):
     errs = []
     for p in paths:
@@ -1427,7 +1436,7 @@ def kind_errs(paths, existing, contents, existing_contents=None):
         if text is None:
             continue  # duplicate-key check already refuses unproven
         fm_text = _fm(text)
-        if not re.search(r"(?m)^(kind|children|parent_instance):", fm_text):
+        if not re.search(r"(?m)^(kind|children|parent_instance|instance_id):", fm_text):
             continue
         try:
             import yaml as _yaml
@@ -1446,6 +1455,17 @@ def kind_errs(paths, existing, contents, existing_contents=None):
             errs.append(f"children {kids!r} is not a list of child instance ids (rule 32): {p}")
         elif kind == "atomic" and kids:
             errs.append(f"kind atomic with children {kids!r} (rule 32): {p} -- stamp kind composite or clear children")
+        if (kind is None or kind == "" or kids is None) and fm.get("instance_id") and fm.get("lifecycle"):
+            try:
+                import json as _json, os
+                _ex = frozenset(_json.load(open(os.path.join(
+                    os.path.dirname(os.path.abspath(__file__)),
+                    "adopted_kind_exemptions.json"))).get("exempt_instance_ids") or [])
+            except Exception:
+                _ex = frozenset()
+            if not (str(fm.get("run_kind") or "").strip() == "adopted"
+                    and str(fm.get("instance_id")).strip() in _ex):
+                errs.append(f"kind {kind!r} / children {kids!r} absent on non-adopted instance (rule 32): {p} -- stamp kind atomic|composite and children ([] for atomic) from the type file")
         parent = fm.get("parent_instance")
         if parent is not None and parent != "":
             iid = p.rsplit("/", 1)[-1].removesuffix(".md")
@@ -1561,6 +1581,39 @@ def side_review_errs(paths, existing, contents, existing_contents=None):
             by = str(sr.get("by") or "").strip()
             if by and claimed and by.lower() == claimed.lower():
                 bad.append(f"side_review.by {by!r} == claimed_by (maker-as-reviewer)")
+            # A-1591 mirror of side_review.py: a maker-lane stamp
+            # (Production-agent over Production-2331, ravi- prefix dropped)
+            # landing without independent:false poses as independent
+            # evidence; placeholder/unverified evidence hex (abcdef12)
+            # poses as a resolved cite. Direct-batch stamps bind here.
+            def _lt(x):
+                t=[q for q in str(x or "").lower().split("-") if q]
+                if len(t)>1 and t[0] in ("ravi","noema"): t=t[1:]
+                return t[0] if t else ""
+            _makers={_lt(fm.get(k)) for k in ("claimed_by","maker_run")}-{"","ravi","noema"}
+            if isinstance(fm.get("paired_makers"), list):
+                _makers|={_lt(m) for m in fm["paired_makers"]}-{"","ravi","noema"}
+            if by and _lt(by) in _makers and sr.get("independent") is not False:
+                bad.append(f"side_review.by {by!r} is the maker lane without independent:false label (A-1591 non-independent stamp)")
+            _ev=str(sr.get("evidence") or "")
+            _cited=[t for t in re.findall(r"\b[0-9a-f]{7,64}\b",_ev.lower())
+                    if any(c.isdigit() for c in t) and any(c.isalpha() for c in t)]
+            if any(t in ("abcdef12","abcdef123","abcdef1234","deadbeef","cafebabe","01234567","0123456789abcdef","aaaaaaaa","1234567a","a1b2c3d4") for t in _cited):
+                bad.append("side_review evidence cites placeholder hex (abcdef12 shape, A-1591/A-1583)")
+            elif _cited and sr_changed:
+                _pins=set()
+                def _walk(v,key=""):
+                    if key in ("side_review","side_reviews","review","history","reverted_reviews","adjudication"): return
+                    if isinstance(v,dict):
+                        for k,x in v.items(): _walk(x,str(k))
+                    elif isinstance(v,list):
+                        for x in v: _walk(x,key)
+                    elif isinstance(v,str):
+                        _pins.update(t for t in re.findall(r"\b[0-9a-f]{7,64}\b",v.lower())
+                                     if any(c.isdigit() for c in t) and any(c.isalpha() for c in t))
+                _walk(fm)
+                if _pins and not any(c.startswith(pin) or pin.startswith(c) for c in _cited for pin in _pins):
+                    bad.append(f"side_review evidence hex {_cited[0]} matches no pin/output hex on the instance (A-1591)")
             # n-3164 mirror of n-3161/n-3162 sample-5 conjunction: a direct
             # batch stamp bypassed jobs.py sample5_evidence_refusal because
             # this gate checked evidence presence only (planted: "cites
@@ -1682,15 +1735,46 @@ def evidence_panel_errs(paths, existing, contents, existing_contents=None):
             if old is not None and ofm.get(field) == blk:
                 continue  # legacy unchanged evidence exempt
             ev = str(blk.get("evidence") or "")
-            named = set()
-            for a, b in re.findall(r"\bP(\d+)\s*[-\u2013]\s*P?(\d+)\b", ev, re.I):
-                lo, hi = int(a), int(b)
-                if 0 <= hi - lo <= 64:
-                    named |= {f"P{n}" for n in range(lo, hi + 1)}
+            # Qualified ids whole (anchor-p1, S1:P1), bare P<n> shorthand.
+            # The old \bP(\d+) scan split anchor-p1 into P1, which never
+            # equals allowed ANCHOR-P1 (R55/TLDR-2124a false refusal).
+            named, bare = set(), set()
+            _tok = re.compile(
+                r"\b(?P<qp>anchor-p|s\d+:p)(?P<qa>\d+)"
+                r"(?:\s*[-\u2013]\s*(?P<qp2>anchor-p|s\d+:p|p)?(?P<qb>\d+))?\b"
+                r"|\bP(?P<ba>\d+)(?:\s*[-\u2013]\s*P?(?P<bb>\d+))?\b",
+                re.I)
+            for m in _tok.finditer(ev):
+                if m.group("qp"):
+                    prefix, lo = m.group("qp").upper(), int(m.group("qa"))
+                    if m.group("qb") is None:
+                        named.add(f"{prefix}{lo}")
+                        continue
+                    hi = int(m.group("qb"))
+                    p2 = (m.group("qp2") or "").upper()
+                    if p2 and p2 not in (prefix, "P"):
+                        named |= {f"{prefix}{lo}", f"{p2}{hi}"}
+                    elif 0 <= hi - lo <= 64:
+                        named |= {f"{prefix}{n}" for n in range(lo, hi + 1)}
+                    else:
+                        named |= {f"{prefix}{lo}", f"{prefix}{hi}"}
                 else:
-                    named |= {f"P{lo}", f"P{hi}"}
-            named |= {f"P{n}" for n in re.findall(r"\bP(\d+)\b", ev, re.I)}
-            outside = sorted(named - allowed, key=lambda s: int(s[1:]))
+                    lo = int(m.group("ba"))
+                    if m.group("bb") is None:
+                        bare.add(lo)
+                        continue
+                    hi = int(m.group("bb"))
+                    if 0 <= hi - lo <= 64:
+                        bare |= set(range(lo, hi + 1))
+                    else:
+                        bare |= {lo, hi}
+            suffixes = {int(x.rsplit("P", 1)[1]) for x in allowed
+                        if re.search(r"(?:^|[-:])P\d+$", x)}
+            outside = (named - allowed) | {f"P{n}" for n in bare
+                                           if n not in suffixes}
+            outside = sorted(
+                outside,
+                key=lambda s: (int(re.search(r"(\d+)$", s).group(1)), s))
             if outside:
                 errs.append(
                     f"evidence panel existence (rule 38): {field} evidence "
@@ -2789,7 +2873,7 @@ def selftest():
     _ref = "section-zero/jobs/plans/context/units/u7/REF.md"
     _refb = _pin_blob("REF body\n")
     def _inst(lc, sha):
-        return f"---\ninstance_id: X-R8\nlifecycle: {lc}\nsource:\n- path: plans/context/units/u7/REF.md\n  sha: {sha}\n---\nbody\n"
+        return f"---\ninstance_id: X-R8\nlifecycle: {lc}\nkind: atomic\nchildren: []\nsource:\n- path: plans/context/units/u7/REF.md\n  sha: {sha}\n---\nbody\n"
     _ip = "section-zero/jobs/plans/job_instances/X-R8.md"
     assert validate([_ip], {"section-zero/other.md"}, {_ip: _inst("CLAIMABLE", _refb)}, existing_shas={}); ok += 1  # unlanded pin refused (R8 shape)
     assert validate([_ip], {_ref}, {_ip: _inst("CLAIMABLE", _refb)}, existing_shas={_ref: _refb}) == []; ok += 1  # landed pin ok
@@ -2938,8 +3022,17 @@ def selftest():
                {_pp32: _kinst("kind: composite\nchildren: [X-KIND32]\n")}) == []; ok += 1  # composite parent passes
     assert validate([_kp], set(), {_kp: _child32}) == []; ok += 1  # parent unavailable mint-ahead passes
     for _good in ("kind: atomic\nchildren: []\n", "kind: composite\nchildren: [A-1]\n",
-                  "kind: composite\nchildren: []\n", "", "kind: atomic\nchildren:\n- []\n".replace("- []\n", "")):
-        assert validate([_kp], set(), {_kp: _kinst(_good)}) == []; ok += 1  # clean/absent kind passes
+                  "kind: composite\nchildren: []\n"):
+        assert validate([_kp], set(), {_kp: _kinst(_good)}) == []; ok += 1  # complete kind passes
+    # C102/A-1159: absent kind/children refused on identified non-adopted
+    for _abs in ("instance_id: X-KIND32\n", "instance_id: X-KIND32\nkind: atomic\n",
+                 "instance_id: X-KIND32\nchildren: []\n"):
+        assert any("rule 32" in e and "absent" in e for e in validate([_kp], set(), {_kp: _kinst(_abs)})); ok += 1  # absent refused
+    _adopt32 = ("---\ninstance_id: PDF-FINAL100-U01-ravi-ADOPT\nlifecycle: DONE\n"
+                "run_kind: adopted\nattempts: 0\n---\n")
+    assert validate([_kp], set(), {_kp: _adopt32}) == []; ok += 1  # listed adopted exemption passes
+    assert any("absent" in e for e in validate([_kp], set(),
+               {_kp: _adopt32.replace("run_kind: adopted", "run_kind: test")})); ok += 1  # listed id as test refused
 
     # wake0243 rule 33 filter_tags/skills_to_load plants (r-2427)
     _tp = "section-zero/jobs/plans/job_instances/X-TAGS33.md"
@@ -2982,6 +3075,17 @@ def selftest():
     _stamped = _sinst("IN_REVIEW", _stamp)
     assert _sval(_stamped.replace("attempts: 1", "attempts: 1\npriority: 3"),
                  old=_stamped) == []; ok += 1
+    # A-1591 plants: maker-lane stamp unlabeled refuses at landing,
+    # independent:false labelled passes; placeholder/unverified hex refuses
+    _mk = _sinst("IN_REVIEW", _stamp.replace("Context-agent", "Production-agent")).replace(
+        "claimed_by: Ravi-agent", "claimed_by: Production-2331\nmaker_run: Production-2331\npdf_sha256: c7d725b74b41d4bbfcaa3c75454fad1f7f10cee22ad261cb6072acdc65815c55")
+    assert any("A-1591" in e and "maker lane" in e for e in _sval(_mk)); ok += 1
+    assert _sval(_mk.replace("  at:", "  independent: false\n  maker_lane: production\n  at:")) == []; ok += 1  # labelled non-independent passes (evidence cites no hex)
+    _mk_ev = _mk.replace("  at:", "  independent: false\n  at:").replace(
+        "checks 2/2 sampled exact", "sampled 5 (1) a (2) b (3) c (4) d (5) e wrong 0/5 cite abcdef12")
+    assert any("placeholder hex" in e for e in _sval(_mk_ev)); ok += 1
+    assert any("matches no pin" in e for e in _sval(_mk_ev.replace("abcdef12", "1234abcd"))); ok += 1
+    assert _sval(_mk_ev.replace("abcdef12", "c7d725b7")) == []; ok += 1  # pin-prefix cite passes
     # scope guards: test entering DONE unstamped refuses; production DONE
     # unstamped passes (review is its stamp); legacy DONE test edit passes
     assert any("rule 34" in e for e in _sval(_sinst("DONE"))); ok += 1
@@ -3105,7 +3209,7 @@ def selftest():
     # legacy unchanged passes; range form refuses; no panel_ids untouched.
     _p38 = "section-zero/jobs/plans/job_instances/PDF-SEG-DRAFT-U6S3-ravi-REG19.md"
     def _pinst(ev, pids="- P6\n"):
-        return ("---\ninstance_id: X\nlifecycle: IN_REVIEW\npanel_ids:\n" + pids
+        return ("---\ninstance_id: X\nlifecycle: IN_REVIEW\nkind: atomic\nchildren: []\npanel_ids:\n" + pids
                 + "side_review:\n  by: Context-agent\n  verdict: yes\n"
                 + "  evidence: '" + ev + "'\n  at: '2026-12-19T18:53:05+00:00'\n---\n")
     _false_ev = ("sampled panels (1)P6 (2)P7 (3)P8 (4)P9 (5)P10 0/5 wrong, "
@@ -3121,6 +3225,33 @@ def selftest():
     assert evidence_panel_errs([_p38], set(), {_p38: _pinst(_false_ev, pids="")}) == []; ok += 1
     assert any("rule 38" in e for e in validate(
         [_p38], set(), {_p38: _pinst(_false_ev)})); ok += 1  # validate wires it
+    # Qualified-id plants (R55/TLDR-2124a): anchor-p<n> read whole, bare
+    # P<n> shorthand by suffix; invented qualified/range panels refuse.
+    _anchor_pids = "".join(f"- anchor-p{n}\n" for n in range(1, 24))
+    assert evidence_panel_errs([_p38], set(), {_p38: _pinst(
+        "sampled (1)anchor-p1 (2)anchor-p3 (3)anchor-p10 (4)anchor-p18 "
+        "(5)anchor-p23 fail_count 8 (p1,p2,p18-p23) P15/P16 balloons "
+        "0/5 cites df2a23d2", pids=_anchor_pids)}) == []; ok += 1
+    assert any("rule 38" in e and "ANCHOR-P99" in e
+               for e in evidence_panel_errs([_p38], set(), {_p38: _pinst(
+                   "sampled (1)anchor-p99 0/5 cites df2a23d2",
+                   pids=_anchor_pids)})); ok += 1
+    assert any("rule 38" in e and "ANCHOR-P25" in e
+               for e in evidence_panel_errs([_p38], set(), {_p38: _pinst(
+                   "sampled anchor-p22-p25 0/5 cites df2a23d2",
+                   pids=_anchor_pids)})); ok += 1
+    _seg_pids = "- S1:P1\n- S1:P2\n"
+    assert evidence_panel_errs([_p38], set(), {_p38: _pinst(
+        "sampled (1)S1:P1 (2)S1:P2 (3)P1 0/5 cites 1632cbce",
+        pids=_seg_pids)}) == []; ok += 1
+    assert any("rule 38" in e and "S2:P1" in e
+               for e in evidence_panel_errs([_p38], set(), {_p38: _pinst(
+                   "sampled (1)S2:P1 0/5 cites 1632cbce",
+                   pids=_seg_pids)})); ok += 1
+    assert any("rule 38" in e and "P9" in e
+               for e in evidence_panel_errs([_p38], set(), {_p38: _pinst(
+                   "sampled (1)P9 0/5 cites 1632cbce",
+                   pids=_seg_pids)})); ok += 1
 
     # Rule 39 note-claim plants (n-3197): note asserting DONE over
     # lifecycle IN_REVIEW refuses (her exact plant, alloc included);
@@ -3293,7 +3424,7 @@ def selftest():
             f"  verdict: clean\n  note: p{i}\n  side: ravi\n"
             for i in range(1, crit + 1))
         return ("---\ninstance_id: PDF-SEG-DRAFT-U99-ravi-R1\n"
-                "type_id: PDF-SEG-DRAFT\nlifecycle: CLAIMABLE\n"
+                "type_id: PDF-SEG-DRAFT\nlifecycle: CLAIMABLE\nkind: atomic\nchildren: []\n"
                 f"run_kind: {kind}\nminted_by: ravi\n"
                 f"owner: {owner}\ndefault_lane: builder\n"
                 f"source:\n- path: {src}\n  sha: {_rft_pin}\n"
@@ -3335,7 +3466,7 @@ def selftest():
         "sha": "8d334c8f", "version": 31, "score": 80}}}
     def _bo_inst(v):
         return ("---\ninstance_id: PDF-RAISE10-U8-ravi-R9\n"
-                "type_id: PDF-RAISE10\nlifecycle: CLAIMABLE\n"
+                "type_id: PDF-RAISE10\nlifecycle: CLAIMABLE\nkind: atomic\nchildren: []\n"
                 "scope:\n  unit: unit-08\n"
                 "source:\n- path: plans/context/units/unit-08/"
                 f"unit-08-ravi-v{v}.pdf\n  sha: aa\n---\n")
@@ -3361,7 +3492,7 @@ def selftest():
     # type in the same landing.
     def _fr_inst(iid, lc, hist=""):
         return ("---\ninstance_id: %s\ntype_id: PDF-SEG-DRAFT\n"
-                "lifecycle: %s\nattempts: 0\nhistory:\n%s---\n"
+                "lifecycle: %s\nkind: atomic\nchildren: []\nattempts: 0\nhistory:\n%s---\n"
                 % (iid, lc, hist))
     _fr_ids = ["PDF-SEG-DRAFT-U99-ravi-R1", "PDF-SEG-DRAFT-U99-noema-R1"]
     _fr_ps = ["section-zero/jobs/plans/job_instances/%s.md" % i

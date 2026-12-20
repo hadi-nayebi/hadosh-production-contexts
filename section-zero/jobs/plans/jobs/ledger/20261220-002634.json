@@ -1,0 +1,88 @@
+[
+ {
+  "job_id": "TLDR-2358",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261219-2358.md",
+   "hq/lane_wakeup/Context/20261219-2358.session.log",
+   "job_instances/PDF-LEGIBILITY-U7-noema-R57.md"
+  ],
+  "deletes": [],
+  "lines_added": 46,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup 2358 PDF-LEGIBILITY-U7-noema-R57 SUBMITTED",
+  "enqueued_at": 1797743298.8209515
+ },
+ {
+  "job_id": "SPECGAP-C102-0508",
+  "author": "ravi",
+  "files": [
+   "context/jobcommit.py",
+   "core/jobs/adopted_kind_exemptions.json",
+   "core/jobs/batch_gate.py",
+   "core/jobs/jobs.py",
+   "hq/_workclaims/batch-gate.lock",
+   "hq/_workclaims/jobcommit.lock",
+   "hq/_workclaims/jobs-engine.lock"
+  ],
+  "deletes": [],
+  "lines_added": 299,
+  "lines_removed": 84,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C102/A-1159: refuse absent kind/children on non-adopted instance writes (jobs.py write + batch_gate rule32 mirror), adopted exemptions in adopted_kind_exemptions.json (5 ids, rowless exact path); census 1340 instances 1335 complete 5 exempt 0 fail; selftests jobs 1361/1361 batch_gate 411/411",
+  "enqueued_at": 1797743339.6446385
+ },
+ {
+  "job_id": "TLDR-B0004",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261220-0004.md",
+   "hq/lane_wakeup/TestB/20261220-0004.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 34,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0004 cross-review PDF-LEGIBILITY-U7-ravi-R57",
+  "enqueued_at": 1797743445.9272127
+ },
+ {
+  "job_id": "SWEEP-0026",
+  "author": "ravi",
+  "files": [
+   "context/video_build/HADI-AB-IN-PLAYER-UX-20261219-2308.md",
+   "hq/lane_wakeup/Context/20261219-2358-resp.md",
+   "hq/lane_wakeup/Context/20261220-0009-resp.md",
+   "hq/lane_wakeup/Production/20261220-0001.md",
+   "hq/team_ravi/context-20261220-0021__context__0021.md",
+   "hq/team_ravi/manifesto-20261220-0013__manifesto__0013.md",
+   "hq/team_ravi/testb-20261220-0016__testb__0016.md",
+   "hq/team_ravi/testb-20261220-0020__testb__0020.md",
+   "plan/GLOSSARY.md",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 109,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "HADI-AB-IN-PLAYER-UX-20261219-2308.md": [
+    2553,
+    2568
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 10 drifted text files"
+ }
+]

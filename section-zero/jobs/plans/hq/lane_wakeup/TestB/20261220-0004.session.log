@@ -1,0 +1,16 @@
+session_id: testb-worker-20261220-0004-65642-1797743071
+00:04:31 step 1 RUN git fetch muse/sz-jobs; asks seen/open/lens
+00:05:41 step 1 EXIT 0 fetch retry ok head 35a9c55fe04; 52 open asks; lens allocation
+00:05:41 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0004 --side ravi --claim
+00:07:16 step 2 EXIT 0 REVIEW PDF-LEGIBILITY-U7-ravi-R57; live ASSET-PLAN-U6-ravi-R24; resp-debt 12
+00:07:16 step 3 RUN jobs.py review-claim PDF-LEGIBILITY-U7-ravi-R57 --by TestB-agent; inspect instance+checklist+submit
+00:09:53 step 3 EXIT 0 review-claim queued ENG-review-claim-00072950; checklist 22/22 pass
+00:09:53 step 4 RUN jobs.py run-checks PDF-LEGIBILITY-U7-ravi-R57; sha/pdfinfo/pdffonts
+00:09:53 step 4 EXIT 0 checks 6/6; sha b9b91e98 match; 22pp; pdffonts empty; 4px@400=10.8 norm
+00:09:53 step 5 RUN sample renders p1,p3,p10,p17,p18,p22 contact sheet viewed
+00:09:53 step 5 EXIT 0 p1/p18/p22 text no balloon, p3/p10/p17 balloons legible; sample 0 wrong
+00:09:53 step 6 RUN grep IN_REVIEW owed; live job state
+00:09:53 step 6 EXIT 0 only R57 IN_REVIEW; ASSET-PLAN-U6-ravi-R24 CLAIMED TestB-2343; noema R57 SUBMITTED awaiting own side
+00:09:53 step 7 DECIDE recommend cross-review yes
+00:09:53 step 7 RUN write TLDR 20261220-0004.md; jobcommit TLDR-B0004
+00:10:46 step 7 EXIT 0 jobcommit TLDR-B0004 queued

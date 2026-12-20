@@ -1,0 +1,11 @@
+{
+ "concept": "C102 Atomic job / A-1159",
+ "rule": "Instance writes must carry kind (atomic|composite) and children (list of instance ids; [] for atomic). Only the adopted legacy instances listed here may lack kind/children, and only while run_kind is adopted. Census 2026-12-19: 1340 instances, 1335 complete, these 5 adopted DONE lacking both; all 104 mintable type files carry kind+children.",
+ "exempt_instance_ids": [
+  "PDF-FINAL100-U01-ravi-ADOPT",
+  "PDF-FINAL100-U02-ravi-ADOPT",
+  "PDF-FINAL100-U03-ravi-ADOPT",
+  "PDF-FINAL100-U04-ravi-ADOPT",
+  "PDF-FINAL100-U05-ravi-ADOPT"
+ ]
+}

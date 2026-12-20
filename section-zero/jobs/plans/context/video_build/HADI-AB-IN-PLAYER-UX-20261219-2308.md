@@ -1,5 +1,6 @@
 # Hadi 2026-12-19 23:08 EST — A/B testing UX (in the video), verbatim
 
+scope: general
 "Okay the AB testing is not as I'm expecting AB testing should be part of the video. I play it and then five second before the start of a AB test area which is usually a scene packet so if one single bit changes you can probably package it for the scene so when it when it's five second before the scene it starts to drop down five, four, three, two with two options to watch the A version or the B version if it is not selected, A version plays. If B selected B plays and after the play out the circles come again one to jump back to the A again so and all everything is in the three circles at the bottom corner of the video. Three circles, one for the timing and two for A and B and after ending the AB testing region scene the timer appears again and this time under five second if we choose the other version we jump back and continue from that before the five second before the AB test and then continue with the other version or we just continue. That is the user experience for AB. So make sure that the AB testing workers are making their ABs exactly in that style and they continue to make it right now I'm not going to make any choices on the ABs until they are designed the way that I'm asking."
 
 ## Spec (Ravi's restatement)
