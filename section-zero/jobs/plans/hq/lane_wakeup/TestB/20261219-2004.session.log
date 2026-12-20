@@ -1,0 +1,17 @@
+session_id: sz-testb-20261219-2004-worker
+20:07:36 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 --oneline FETCH_HEAD
+20:07:59 step 1 EXIT 0 FETCH_HEAD 89fd93c97d4
+20:07:59 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+20:08:16 step 2 EXIT 0 seen; open asks listed; lens allocation
+20:08:16 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2004 --side ravi --claim
+20:09:10 step 3 EXIT 5 CRITIQUE pass2 PDF-ASSEMBLE-U11-ravi-PROD resp-debt12 blocked R56
+20:09:10 step 4 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-ASSEMBLE-U11-ravi-PROD
+20:09:16 step 4 EXIT 0 audit C3 no paired copy C6 caption_font DejaVuSans != V44
+20:09:16 step 5 RUN sed -n 1,160p plans/job_instances/PDF-ASSEMBLE-U11-ravi-PROD.md; grep critique plans/job_instances/PDF-ASSEMBLE-U11-ravi-PROD.md
+20:09:36 step 5 EXIT 0 HELD C173 type13 vs graduated12 caption DejaVuSans all 8 source pins stale pass1 flagged Context
+20:09:36 step 6 RUN python3 plans/core/jobs/jobs.py critique PDF-ASSEMBLE-U11-ravi-PROD --pass 2 --by TestB --side ravi --verdict flagged --note <evidence>
+20:10:15 step 6 EXIT 0 critique pass2 flagged queued ENG-critique-20093811
+20:10:15 step 7 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind MINT --resp production --concept C316 --what <assemble remint> --evidence <pins/font>
+20:10:43 step 7 EXIT 0 ask A-1539
+20:10:43 step 8 RUN python3 plans/context/jobcommit.py TLDR-B2004 <msg> --files plans/hq/lane_wakeup/TestB/20261219-2004.md plans/hq/lane_wakeup/TestB/20261219-2004.session.log plans/hq/asks.jsonl --author ravi
+20:10:52 step 8 EXIT 0 queued TLDR-B2004

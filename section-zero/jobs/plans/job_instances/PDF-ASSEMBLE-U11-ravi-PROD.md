@@ -217,6 +217,12 @@ critique:
   verdict: flagged
   note: 'Context 2000 pass1: audit p0 C3 no paired PDF-ASSEMBLE-U11-noema-PROD, C6 caption_font DejaVuSans != V44 PatrickHand-Regular (fails by construction); instance HELD C173 calibration + type_version13 vs graduated12; objective itself names DejaVuSans. Remint/fix font+version before release, keep HELD.'
   side: ravi
+- pass: 2
+  by: TestB
+  at: '2026-12-20T01:09:38+00:00'
+  verdict: flagged
+  note: 'TestB 2004 pass2: audit C3 no paired PDF-ASSEMBLE-U11-noema-PROD, C6 caption_font DejaVuSans != V44 PatrickHand-Regular fails by construction; HELD C173 calibration, type_version13 vs graduated12; all 8 source pins stale vs actual bytes (segments 633a678c/f24e72e1, S1 162bcfd7/112fbdce, S2 5186e42e/bbfd11fe, S3 afee6c37/dfe14eef, S4 f85b1022/23fcfc4c, S5 990def85/af35e39a, S6 5cc4fcac/6d679150, standards adc2efa6/f7d81770). Delete+remint at graduated version with PatrickHand-Regular and fresh pins before release; keep HELD, do not run.'
+  side: ravi
 ---
 # PDF-ASSEMBLE — Assemble unit PDF
 ## 1. Start

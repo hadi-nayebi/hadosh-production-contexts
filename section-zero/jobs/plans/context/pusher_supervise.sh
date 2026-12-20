@@ -24,6 +24,38 @@ SELF=$(readlink -f "$0")
 wlog() { echo "$(date '+%F %T') $*" >> "$HID/watch.log"; }
 LAST_HELD=""
 start_pusher() { # respects STOP only; held logged once per state, not per poll
+  # ENG-PUSHER-RACE-1955: supervisor wake + watchdog both saw a dead
+  # pidfile at 19:39 and each started a loop 1s apart; the duplicates
+  # raced every cycle (base.json.tmp, ENG-1926a lost). Starting is now
+  # serialized on start.lock with the alive-recheck INSIDE the lock, and
+  # the spawned pusher must not inherit the lock fd (8>&- below).
+  exec 8>"$HID/start.lock"; flock 8
+  local _pid; _pid=$(cat "$HID/pusher.pid" 2>/dev/null)
+  # ENG-PUSHER-RACE-1955: pidfile can be lost (concurrent restart rm);
+  # the loop-lock holder + fresh heartbeat is the running loop.
+  local _lpid; _lpid=$(cat "$HID/pusher-loop.lock" 2>/dev/null)
+  if [ -n "$_lpid" ] && kill -0 "$_lpid" 2>/dev/null; then
+    local _lage=$(( $(date +%s) - $(stat -c %Y "$HID/heartbeat" 2>/dev/null || echo 0) ))
+    if [ "$_lage" -lt 1200 ]; then flock -u 8; exec 8>&-; return 0; fi
+  fi
+  if [ -n "$_pid" ] && kill -0 "$_pid" 2>/dev/null && [ "$_pid" != "$$" ]; then
+    local _age=$(( $(date +%s) - $(stat -c %Y "$HID/heartbeat" 2>/dev/null || echo 0) ))
+    if [ "$_age" -lt 1200 ]; then flock -u 8; exec 8>&-; return 0; fi
+  fi
+  _SPAWNED=0; _start_pusher_locked
+  # Hold the lock until the new loop writes its pidfile (or 10s): releasing
+  # at spawn would let a second starter recheck the still-dead old pidfile
+  # and duplicate the start this lock exists to prevent.
+  if [ "$_SPAWNED" = 1 ]; then
+    for _i in $(seq 1 20); do
+      _np=$(cat "$HID/pusher.pid" 2>/dev/null)
+      if [ -n "$_np" ] && [ "$_np" != "$_pid" ] && kill -0 "$_np" 2>/dev/null; then break; fi
+      sleep 0.5
+    done
+  fi
+  flock -u 8; exec 8>&-
+}
+_start_pusher_locked() {
   if [ -f "$HID/STOP" ]; then [ "$LAST_HELD" = STOP ] || wlog "held: STOP file"; LAST_HELD=STOP; return 0; fi
   # A-986 (2026-12-18 14:16-14:21: dead pusher, watchdog restart held by
   # REST_BLOCK_UNTIL, queue peaked 13): local restart bypasses the REST block.
@@ -35,7 +67,8 @@ start_pusher() { # respects STOP only; held logged once per state, not per poll
   # 2026-12-19 19:08: watchdog-spawned pusher inherited fd 9 (watch.lock flock);
   # ensure_watcher's stale-heartbeat restart killed the old watchdog but the
   # pusher kept the lock, so the new watcher exited and none remained. Close it.
-  GH_CALLER=pusher TMPDIR="$HID/tmp" setsid nohup bash -c "$PUSHER_CMD" >> "$HID/pusher.out" 2>&1 < /dev/null 9>&- &
+  GH_CALLER=pusher TMPDIR="$HID/tmp" setsid nohup bash -c "$PUSHER_CMD" >> "$HID/pusher.out" 2>&1 < /dev/null 9>&- 8>&- &
+  _SPAWNED=1
   echo "$(date +%s) $!" > "$HID/watch_started"   # A-628: grace anchor
   wlog "pusher started (launcher pid $!)"
 }
@@ -57,6 +90,8 @@ check_once() { # one watchdog tick: restart iff pid dead, or alive with heartbea
     # git fetch child dies too and releases shallow.lock; killing only the
     # pusher left the fetch holding the lock for the next incarnation.
     kill -- "-$pid" 2>/dev/null || kill "$pid" 2>/dev/null; sleep 1
+  elif [ -n "$(cat "$HID/pusher-loop.lock" 2>/dev/null)" ] && kill -0 "$(cat "$HID/pusher-loop.lock" 2>/dev/null)" 2>/dev/null && [ "$(( $(date +%s) - $(stat -c %Y "$HID/heartbeat" 2>/dev/null || echo 0) ))" -lt 1200 ]; then
+    return 0   # ENG-PUSHER-RACE-1955: loop alive, pidfile lost; it self-heals next iteration
   else
     # A-628: pidfile not yet written by a just-started pusher whose launcher is
     # still alive: wait, don't spawn a second one. Launcher dead = real crash,
@@ -176,7 +211,7 @@ restart_if_stale() { # pidfile script
   [ -f "$1" ] || return 0; _pid=$(cat "$1" 2>/dev/null); kill -0 "$_pid" 2>/dev/null || return 0
   _start=$(date -d "$(ps -o lstart= -p "$_pid" 2>/dev/null)" +%s 2>/dev/null) || return 0
   _mtime=$(stat -c %Y "$2" 2>/dev/null) || return 0
-  if [ "$_mtime" -gt "$_start" ]; then echo "stale-code restart: $2 newer than pid $_pid, restarting"; kill "$_pid" 2>/dev/null; sleep 2; rm -f "$1"; fi
+  if [ "$_mtime" -gt "$_start" ]; then echo "stale-code restart: $2 newer than pid $_pid, restarting"; kill "$_pid" 2>/dev/null; sleep 2; [ "$(cat "$1" 2>/dev/null)" = "$_pid" ] && rm -f "$1"; fi
 }
 # FIX-2235: the ONE staging writer for muse/sz-next (lock-guarded: a second copy exits at once)
 SW=~/workspace/goals/section-zero-polish-through-language-space/hidden_files/stage
@@ -208,7 +243,7 @@ if [ -f "$HID/REST_BLOCK_UNTIL" ] && [ "$(date +%s)" -lt "$(cat "$HID/REST_BLOCK
   echo "starting under GitHub rate-limit block until $(date -d @"$(cat "$HID/REST_BLOCK_UNTIL")" +%H:%M:%S) (local restart bypass; REST waits in cycle)"; fi
 # HYBRID-1345: reads via anonymous git fetch (0 REST calls), writes = REST tree+commit+PATCH (3/batch, was ~22-30 REST calls/cycle).
 # Full git push (0 REST) needs a github.com credential: Hadi decision. Fallback: --transport rest.
-GH_CALLER=pusher TMPDIR="$HID/tmp" setsid nohup bash -c "$PUSHER_CMD" >> "$HID/pusher.out" 2>&1 < /dev/null &
+start_pusher
 sleep 3
 echo "pusher started pid $(cat "$HID/pusher.pid" 2>/dev/null)"
 ensure_watcher

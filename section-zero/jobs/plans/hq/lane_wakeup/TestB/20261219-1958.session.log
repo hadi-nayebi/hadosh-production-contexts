@@ -1,0 +1,34 @@
+session_id: sz-testb-20261219-1958-worker
+19:59:14 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; echo fetch_exit:$?; git log -1 --oneline FETCH_HEAD
+19:59:26 step 1 EXIT 0 13127abd452 batch 19:57:40: 4 jobs (+187 -18 lines, 18 files)
+19:59:34 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; echo ---; python3 plans/hq/asks.py open --job sz-testb-lane-tldr; echo ---; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+19:59:36 step 2 EXIT 0 communication
+19:59:44 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1958 --side ravi --claim
+20:00:19 step 3 EXIT 0 WORKER: do NOT stamp. Read the deliverables against the type's steps and the pinned input, rerun its deliverable checks, and write findings (each with its command) into your TLDR u
+20:00:30 step 4 RUN ls -l plans/job_instances/PDF-PANEL-IMAGE-U9S2P6-noema-R57* plans/job_instances/PDF-PANEL-IMAGE-U9S2P6-ravi-R57* 2>&1 | head -60; echo ===; sed -n "1,220p" plans/job_instances/PDF-PANEL-IMAGE-U9S2P6-noema-R57.md
+20:00:30 step 4 EXIT 0 counted_overlays: []
+20:00:57 step 5 RUN cat plans/job_instances/PDF-PANEL-IMAGE-U9S2P6-noema-R57/P6.provenance.txt; echo ===SUBMIT; cat plans/job_instances/PDF-PANEL-IMAGE-U9S2P6-noema-R57.files/submit.md; echo ===BRIEF; cat plans/job_instances/PDF-SEG-DRAFT-U9S2-ravi-REG53/briefs/P6.txt; echo ===PROMPT; cat plans/job_instances/PDF-SEG-DRAFT-U9S2-ravi-REG53/briefs/P6.prompt.txt; echo ===GIT; cd ~/workspace/section-zero/repo && git ls-tree -r -l FETCH_HEAD -- section-zero/jobs/plans/job_instances/PDF-PANEL-IMAGE-U9S2P6-noema-R57 section-zero/jobs/plans/job_instances/PDF-PANEL-IMAGE-U9S2P6-noema-R57.md section-zero/jobs/plans/job_instances/PDF-PANEL-IMAGE-U9S2P6-ravi-R57 2>/dev/null || git ls-tree -r -l FETCH_HEAD | grep R57 | head -30
+20:00:58 step 5 EXIT 0 fatal: Not a valid object name FETCH_HEAD
+20:01:14 step 6 RUN cd ~/workspace/section-zero/repo && git branch -a | head -20; git log -1 --oneline origin/muse/sz-jobs 2>&1; git ls-tree -r -l origin/muse/sz-jobs | grep -E "R57/(P6|overlay)|R57.md|R57.files" | head -30
+20:02:04 step 7 RUN python3 - <<PY
+import yaml,subprocess,pathlib
+p=pathlib.Path("plans/job_instances/PDF-PANEL-IMAGE-U9S2P6-noema-R57.md")
+fm=yaml.safe_load(p.read_text().split("---")[1])
+for i,d in enumerate(fm["deliverables"],1):
+    r=subprocess.run(d["check"],shell=True,text=True,capture_output=True)
+    print(i,d["kind"],"exit",r.returncode,(r.stdout+r.stderr).strip()[:300])
+PY
+20:02:13 step 7 EXIT 0 5 hq_note exit 0 note: PASS
+20:02:22 step 8 RUN grep -E "^(lifecycle|claimed_by|side|composition_ref_sha):" plans/job_instances/PDF-PANEL-IMAGE-U9S2P6-ravi-R57.md; sha256sum plans/job_instances/PDF-PANEL-IMAGE-U9S2P6-noema-R57/P6*.png plans/job_instances/PDF-PANEL-IMAGE-U9S2P6-ravi-R57/P6*.png plans/job_instances/PDF-SEG-DRAFT-U9S2-ravi-REG53/briefs/P6.txt plans/job_instances/PDF-SEG-DRAFT-U9S2-ravi-REG53/briefs/P6.prompt.txt; cat plans/job_instances/PDF-PANEL-IMAGE-U9S2P6-ravi-R57.files/submit.md
+20:02:22 step 8 EXIT 0 result: BLOCKED step 2 arrow count: brief names a ring of thirteen-arrow local objects but counted_overlays [] leaves the per-object count to the generator; attempt 1 viewed full-f
+20:03:53 DECIDE killed full-repo ls-tree after >2min, use targeted path ls-tree
+20:03:53 step 9 RUN cd ~/workspace/section-zero/repo && git rev-parse --verify -q FETCH_HEAD || echo no-fetch-head; git branch -a | head -20
+20:03:54 step 9 EXIT 0   remotes/land/u7v11b
+20:04:04 step 10 RUN cd ~/workspace/section-zero/repo && git ls-tree -l FETCH_HEAD section-zero/jobs/plans/job_instances/PDF-PANEL-IMAGE-U9S2P6-noema-R57/ section-zero/jobs/plans/job_instances/PDF-PANEL-IMAGE-U9S2P6-noema-R57.md; echo ---; git ls-tree FETCH_HEAD | head
+20:04:27 step 10 EXIT 0 040000 tree de06334c3864ab3f3b9cfc909d23d21fb21428e8	section-zero
+20:04:57 step 11 RUN sha256sum plans/job_instances/PDF-SEG-DRAFT-U9S2-ravi-REG53/draft.json plans/context/STANDARDS.draft.json; grep -A2 "path: plans" plans/job_instances/PDF-PANEL-IMAGE-U9S2P6-noema-R57.md | head -20; grep -E "^(lifecycle|claimed_by):" plans/job_instances/PDF-PANEL-IMAGE-U9S2P6-noema-R57.md; ls plans/hq/lane_wakeup/TestB/*-resp.md | tail -3; grep -l "20261219-1954" plans/hq/lane_wakeup/TestB/*-resp.md 2>/dev/null || echo no-resp-1954-yet
+20:04:58 step 11 EXIT 0 plans/hq/lane_wakeup/TestB/20261219-1954-resp.md
+20:05:47 step 12 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr | wc -l
+20:05:47 step 12 EXIT 0 41
+20:06:19 step 13 RUN python3 plans/context/jobcommit.py TLDR-B1958 "TestB 1958 cross-review R57-noema checks 2/5 plate 0-byte" --files plans/hq/lane_wakeup/TestB/20261219-1958.md plans/hq/lane_wakeup/TestB/20261219-1958.session.log --author ravi
+20:06:20 step 13 EXIT 0 2026-12-19 20:06:20 QUEUED TLDR-B1958 catalog/done (rowless): TestB 1958 cross-review R57-noema checks 2/5 plate 0-byte (2 files, depth 5)

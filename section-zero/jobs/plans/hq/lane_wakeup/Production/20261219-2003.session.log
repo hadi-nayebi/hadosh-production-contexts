@@ -1,0 +1,33 @@
+session_id: prod-ead4d46436cd
+20:04:04 step 1 RUN git fetch fresh muse/sz-jobs + read previous wakeup 1954 + asks seen/open/lens
+20:04:18 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+20:04:18 step 2 EXIT 0 seen 
+20:04:18 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+20:04:19 step 3 EXIT 0 🔴 REPEATED A-135 LANE · ratify or stop Production lane claiming run_kind test rounds: picker claimed PDF-LEGIBILITY-U10-ravi-R8 (test, accept_output false) on Production-2347 while lane body says 
+20:04:19 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+20:04:20 step 4 EXIT 0 truth 
+20:04:41 step 5 RUN git fetch in repo
+20:04:48 step 5 EXIT 0 fatal: shallow file has changed since we read it fetch_exit:128 19759d207f87fe60f54d91f8a04acbd6be684001 
+20:04:48 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2003 --side ravi --run-kind production --claim
+20:05:26 step 6 EXIT 5 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): ['PDF-PANEL-IMAGE-U9S2P5-ravi-R56', 'PDF-PANEL-IMAGE-U9S2P6-ravi-R57'] ESCALATION resp-debt Production debt=6 oldest 20261218-0110: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only
+20:05:33 step 7 RUN python3 plans/core/jobs/mint_critique.py audit --ids ASSET-ADOPT-U10T-noema-R16
+20:05:36 step 7 EXIT 0 ASSET-ADOPT-U10T-noema-R16                    HELD       p1 clean 
+20:05:51 step 8 RUN read ASSET-ADOPT-U10T-noema-R16 + ravi pair + type version + pins/deps census
+20:05:51 step 8 EXIT 1 == ASSET-ADOPT-U10T-noema-R16 True type_id : ASSET-ADOPT type_version : 7 lifecycle : HELD run_kind : test held_on : 'MINTCRIT pass1 (Hadi 01:30 create-criticize-update): PDF focus Hadi 2026-12-16 23:28 - asset-layer test rounds wait; release when focus lifts' objective : 'ASSET-ADOPT v7 test round 
+20:06:10 step 9 RUN inspect source/evidence/critique blocks + pin hash-object + type head + census
+20:06:11 step 9 EXIT 0 == ASSET-ADOPT-U10T-noema-R16 source : source: - path: plans/context/units/unit-10/unit-10-storyboard-v1.pdf   sha: d90da4bc9aea66ad2ac3cb338779757204337348 - path: plans/context/reports/UPDF-MATCH-U10V1.md   sha: 550233a34d84a0f4f8575575866424145933bdae - path: plans/context/assets/registry-test-no
+20:06:30 step 10 RUN verify 4/4 pins both, evidence sha, registry dup, objective plan_row, full census grep
+20:06:31 step 10 EXIT 0
+20:07:08 step 11 RUN jobs.py critique --help / duplicate guard check
+20:07:10 step 11 EXIT 0
+20:07:50 DECIDE pass2 by ravi-critic-remint shares remint stream with pass1 remint-mintmix so gate drops it; Production genuine pass2 owed, record clean
+20:07:50 step 12 RUN python3 plans/core/jobs/jobs.py critique ASSET-ADOPT-U10T-noema-R16 --pass 2 --by Production --side ravi --verdict clean --note ...
+20:07:57 step 12 EXIT 1 pass 2 refused: already recorded (pass 3 is owed next); a re-recorded pass is not a second look 
+20:08:20 DECIDE engine refused pass2 already recorded pass3 owed; picker offered pass2 mismatch [L:picker]; record genuine look as pass3
+20:08:20 step 13 RUN python3 plans/core/jobs/jobs.py critique ASSET-ADOPT-U10T-noema-R16 --pass 3 --by Production --side ravi --verdict clean --note ...
+20:08:36 step 13 EXIT 0 ENG-COMMIT QUEUED ENG-critique-20082578 1 file(s) 2026-12-19 20:08:36 QUEUED ENG-critique-20082578 catalog/done (rowless): engine critique: ASSET-ADOPT-U10T-noema-R16 (1 files, depth 9) CRITIQUE ASSET-ADOPT-U10T-noema-R16 pass 3 clean by Production 
+20:08:54 step 14 RUN asks.py add picker pass-number mismatch
+20:08:56 step 14 EXIT 0 A-1538 
+20:09:30 step 15 RUN write TLDR 20261219-2003.md
+20:09:30 step 15 EXIT 0 written
+20:09:30 step 16 RUN jobcommit TLDR-P2003 --files TLDR session-log asks.jsonl --author ravi

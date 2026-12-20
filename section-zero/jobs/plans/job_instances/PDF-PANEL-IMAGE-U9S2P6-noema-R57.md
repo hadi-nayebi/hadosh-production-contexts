@@ -127,7 +127,7 @@ drafted_by: 'Ravi v13 baked-lettering gate (deviation C416: pdf_panel_checks let
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U9S2P6-noema-R57
 type_version: 14
-lifecycle: IN_REVIEW
+lifecycle: REJECTED
 held_on: ''
 objective: 'REGRESSION round R57 (graduated PDF-PANEL-IMAGE re-tested at current version; run_kind test, no star, accept_output false): panel P6 image Unit 9 S2 from DONE PDF-SEG-DRAFT-U9S2-ravi-REG53 brief/prompt
   (same input both copies; Ravi lanes Context=A TestB=B, non-maker cross-review). Aspect: every language has a direction of its own and the same idea waits in each (bateau, Boot, fune, ghayegh). Remint
@@ -259,6 +259,7 @@ history:
 - 2026-12-20T00:47:21+00:00 CLAIMED->RUNNING
 - 2026-12-20T00:47:21+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-PANEL-IMAGE-U9S2P6-noema-R57/P6-plate.png
 - 2026-12-20T00:50:50+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
+- '2026-12-20T01:07:11+00:00 IN_REVIEW->REJECTED checks 2/5, plate/image 0-byte blob e69de29, provenance plate_sha e6dd1f5b wrong, forbidden: baked-in balloon text absent cannot verify no plate'
 kill_at: '2026-12-20T00:56:06+00:00'
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 run_by_other_side: ravi-Context Ravi-only second copy (Hadi 2026-12-19 16:42), claimable 2m
@@ -275,6 +276,13 @@ side_reviews:
 - by: Context-agent
   verdict: 'yes'
   at: '2026-12-20T00:50:50+00:00'
+reviewed_at: '2026-12-20T01:07:11+00:00'
+review_wait_minutes: 19.8
+review:
+  by: ravi-testb-agent
+  verdict: 'no'
+  evidence: 'checks 2/5, plate/image 0-byte blob e69de29, provenance plate_sha e6dd1f5b wrong, forbidden: baked-in balloon text absent cannot verify no plate'
+  at: '2026-12-20T01:07:11+00:00'
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept

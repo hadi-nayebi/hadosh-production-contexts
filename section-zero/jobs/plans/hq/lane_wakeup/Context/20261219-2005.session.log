@@ -1,0 +1,30 @@
+session_id: ctx-worker-20261219-2005-1797728791
+20:06:00 step 1 RUN ls OPS-LANE-WAKEUP.md; date; ls -t lane_wakeup/Context
+20:06:00 step 1 EXIT 0 type v15 exists, latest wake 2000 TLDR+resp present
+20:06:20 step 2 RUN read OPS-LANE-WAKEUP.md, plans/AGENTS.md, job_types/AGENTS.md, 20261219-2000.md+resp+log
+20:06:31 step 2 EXIT 0 v15 graduated; 2000 picked none critique-only ASSEMBLE-U11 flagged; no 2005 wake yet
+20:06:49 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=11 FETCH_HEAD
+20:07:07 step 3 EXIT 0 fresh head 89fd93c97d4
+20:07:26 step 4 RUN python3 plans/hq/asks.py seen/open/lens --job sz-ctx-lane-tldr
+20:07:28 step 4 EXIT 0 asks seen=0 open=0 lens=0 lines=41
+20:07:37 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2005 --side ravi --claim
+20:08:41 step 5 EXIT 5 lane_wake output scratch ctx2005-lane_wake.txt
+20:08:54 step 6 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-PANEL-IMAGE-U9S2P6-noema-R57-R
+20:08:56 step 6 EXIT 0 audit scratch ctx2005-audit.txt
+20:09:08 step 7 RUN sed front matter PDF-PANEL-IMAGE-U9S2P6-noema-R57-R + partner ls + census
+20:09:19 step 7 EXIT 0 census DONE897 HELD46 PENDING1 no CLAIMABLE/SUBMITTED/IN_REVIEW; audit clean
+20:09:19 step 8 RUN grep fills R57-R + partner ravi-R57 lifecycle/objective + redo_of/held
+20:10:02 step 8 EXIT 0 fills: PENDING held_on empty priority14 side noema redo R57; partner ravi-R57 BLOCKED arrow-count counted[]; target_files include overlay-spec/record with counted[]; source shas mismatch actual draft/brief/prompt
+20:10:02 step 9 RUN grep R57/A-1531/source-sha in open asks; tail open asks
+20:10:02 step 9 EXIT 0 ask coverage checked
+20:10:24 DECIDE verdict flagged not clean: audit p0 clean but counted[] vs thirteen-arrow brief, phantom overlay target_files A-1531 repeat, source sha pins mismatch actual; no engine fix in worker scope
+20:10:24 step 10 RUN jobs.py critique PDF-PANEL-IMAGE-U9S2P6-noema-R57-R --pass 1 --by Context --side ravi --verdict flagged
+20:10:38 step 10 EXIT 0 critique record scratch ctx2005-critique.txt
+20:11:25 step 11 RUN asks.py add MINT R57-R counted/source-pin/phantom remint
+20:11:27 step 11 EXIT 0 ask add scratch ctx2005-ask-add.txt
+20:12:16 step 12 RUN write TLDR 20261219-2005.md from header + open asks
+20:12:16 step 12 EXIT 0 TLDR written
+20:12:28 step 13 RUN jobcommit TLDR-2005 TLDR+session log+asks.jsonl --author ravi
+20:12:48 step 13 EXIT 20 jobcommit scratch ctx2005-jobcommit.txt
+20:13:05 step 14 RUN sed TLDR commit TLDR-2005a (A-810 collision) + session RUN 14; jobcommit TLDR-2005a
+20:13:44 step 14 EXIT 0 jobcommit TLDR-2005a scratch ctx2005-jobcommit2.txt
