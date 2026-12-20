@@ -192,6 +192,19 @@ rehold_ack:
 - PDF-PANEL-IMAGE-U7S3P6-pool-PROD
 - PDF-PANEL-IMAGE-U7S3P7-pool-PROD
 - PDF-PANEL-IMAGE-U7S3P8-pool-PROD
+critique:
+- pass: 1
+  by: ravi-critique2105
+  at: '2026-12-20T02:13:56+00:00'
+  verdict: clean
+  note: 'pass1: mint_critique audit clean p0; objective/held_on read, exact hold named, inputs pinned, reservoir HELD not claimable; pass2 owed distinct critic'
+  side: ravi
+- pass: 2
+  by: ravi-critic2105b
+  at: '2026-12-20T02:17:18+00:00'
+  verdict: clean
+  note: 'pass2 distinct critic: mint_critique audit clean HELD; read objective (distinct unit/segment production reservoir, no duplicate) and held_on (exact named hold: ASSET-PLAN v21 unproven vs graduated v20, or C173 calibration hold plus listed not-DONE dependencies where named); priority/pool as minted, HELD not claimable'
+  side: ravi
 ---
 
 # PDF-SEG-IMAGE — Place panels and letter balloons

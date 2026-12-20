@@ -200,6 +200,19 @@ held_since: '2026-12-17T18:05:29+00:00'
 held_count: 1
 history:
 - 2026-12-17T18:05:29+00:00 PLANNED->HELD minted
+critique:
+- pass: 1
+  by: ravi-critique2105
+  at: '2026-12-20T02:12:52+00:00'
+  verdict: clean
+  note: 'pass1: mint_critique audit clean p0; objective/held_on read, exact hold named, inputs pinned, reservoir HELD not claimable; pass2 owed distinct critic'
+  side: ravi
+- pass: 2
+  by: ravi-critic2105b
+  at: '2026-12-20T02:15:58+00:00'
+  verdict: clean
+  note: 'pass2 distinct critic: mint_critique audit clean HELD; read objective (distinct unit/segment production reservoir, no duplicate) and held_on (exact named hold: ASSET-PLAN v21 unproven vs graduated v20, or C173 calibration hold plus listed not-DONE dependencies where named); priority/pool as minted, HELD not claimable'
+  side: ravi
 ---
 # PDF-ASSEMBLE — Assemble unit PDF
 ## 1. Start

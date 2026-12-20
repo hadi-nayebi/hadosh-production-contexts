@@ -10966,3 +10966,9 @@
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-20T02:10:43Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-20T02:11:07Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-20T02:11:28Z"}
+{"ev": "add", "id": "A-1559", "job": "sz-prod-lane-tldr", "kind": "MINT", "resp": "production", "what": "graduate ASSET-PLAN v21 through test rounds or remint ASSET-PLAN-U7-pool-PROD at graduated v20 (same root as A-1554 U6: do both units in one graduation/remint) so the FINAL100 unit-07 asset plan can run", "evidence": "Production 2109 critique pass3 clean ENG-critique-21135526, HELD pin v21 vs graduated v20, census DONE267 HELD40 0 claimable, STAMPS FINAL100 b9b91e981e420c1c", "concept": "C349", "ts": "2026-12-20T02:14:18Z"}
+{"ev": "close", "id": "A-1046", "evidence": "SPRINT-2041-LANDING-DEMAND landed e2ec42b9365: demand_stat blob-sha cache + chunked bounded batch (40s deadline), warm run 4.9s under load 17-21", "ts": "2026-12-20T02:14:44Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-20T02:15:12Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-20T02:15:13Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-20T02:18:05Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-20T02:18:10Z"}

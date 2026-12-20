@@ -1,0 +1,13 @@
+session_id: testb-worker-202612192109-161693
+21:09:55 step 1 RUN git fetch muse/sz-jobs depth1500 + asks seen/open/lens
+21:10:13 step 1 EXIT 0 fetch/asks/lens done
+21:10:22 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2109 --side ravi --claim
+21:11:06 step 2 EXIT 5 claim output saved scratch
+21:11:17 step 3 RUN mint_critique audit ASSET-PLAN-U7-pool-PROD + read instance
+21:11:19 step 3 EXIT 0 audit+instance read
+21:11:53 step 4 RUN verify source pins/pdf sha256/pages/registry/beats
+21:11:56 step 4 EXIT 0 pins verified
+21:12:21 step 5 RUN jobs.py critique ASSET-PLAN-U7-pool-PROD pass2 clean
+21:12:32 step 5 EXIT 0 critique recorded
+21:12:48 step 6 RUN write TLDR 2109 + jobcommit TLDR-B2109
+21:13:11 step 6 EXIT 0 TLDR queued
