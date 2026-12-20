@@ -154,6 +154,51 @@
    }
   },
   "sfx": [],
+  "scenes": [
+   {
+    "id": "U8-S1",
+    "title": "Every concept, then a hypersphere (build the sphere)",
+    "beats": [
+     "B079.1",
+     "B079.2",
+     "B079.3"
+    ],
+    "src": "U8 ravi v38 (Hadi FINAL 100, 2026-12-20) P1-P8"
+   },
+   {
+    "id": "U8-S2",
+    "title": "From out here: points on the surface, descent to ISS altitude",
+    "beats": [
+     "B079.4",
+     "B079.5",
+     "B079.6"
+    ],
+    "src": "U8 ravi v38 (Hadi FINAL 100, 2026-12-20) P9-P13"
+   },
+   {
+    "id": "U8-S3",
+    "title": "The ISS flight: neighbourhoods and repeated steps (gender, plurality)",
+    "beats": [
+     "B080",
+     "B080.1",
+     "B082.1",
+     "B082.2"
+    ],
+    "src": "U8 ravi v38 (Hadi FINAL 100, 2026-12-20) P14-P21"
+   },
+   {
+    "id": "U8-S4",
+    "title": "Back to the thirteen: climb out, Unit 5 reveal, English",
+    "beats": [
+     "B082.4",
+     "B082.5",
+     "B082.6",
+     "B082.7",
+     "B082.8"
+    ],
+    "src": "U8 ravi v38 (Hadi FINAL 100, 2026-12-20) P22-P30"
+   }
+  ],
   "beats": [
    {
     "id": "B079.1",
@@ -283,7 +328,8 @@
     "written": {
      "narration": "Now add every concept we know, each with a direction of its own."
     },
-    "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md#B079.1"
+    "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md#B079.1",
+    "scene_id": "U8-S1"
    },
    {
     "id": "B079.2",
@@ -401,7 +447,8 @@
     "written": {
      "narration": "Together, they shape a ball. Not an ordinary ball: a hypersphere."
     },
-    "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md#B079.2"
+    "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md#B079.2",
+    "scene_id": "U8-S1"
    },
    {
     "id": "B079.3",
@@ -681,7 +728,8 @@
     "written": {
      "narration": "Remember giving every word one number? Language models like GPT, the model behind ChatGPT, give every word, or piece of a word, about twelve thousand. Each number is its own direction, and almost all of them are perpendicular."
     },
-    "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md#B079.3"
+    "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md#B079.3",
+    "scene_id": "U8-S1"
    },
    {
     "id": "B079.4",
@@ -829,7 +877,8 @@
     "written": {
      "narration": "From out here, each arrow shows up as a single point, where it reaches the surface."
     },
-    "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md#B079.4"
+    "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md#B079.4",
+    "scene_id": "U8-S2"
    },
    {
     "id": "B079.5",
@@ -1043,7 +1092,8 @@
     "written": {
      "narration": "But every arrow is a whole path through those twelve thousand dimensions. Where it begins, and the local maps it passes through on the way, stay hidden."
     },
-    "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md#B079.5"
+    "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md#B079.5",
+    "scene_id": "U8-S2"
    },
    {
     "id": "B079.6",
@@ -1214,7 +1264,8 @@
     "written": {
      "narration": "Seeing inside takes a new way of looking, and we'll build it later. For now, let's stay on the surface."
     },
-    "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md#B079.6"
+    "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md#B079.6",
+    "scene_id": "U8-S2"
    },
    {
     "id": "B080",
@@ -1314,7 +1365,8 @@
     "written": {
      "narration": "Some neighborhoods up here, we can already read."
     },
-    "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md#B080"
+    "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md#B080",
+    "scene_id": "U8-S3"
    },
    {
     "id": "B080.1",
@@ -1492,7 +1544,8 @@
     "written": {
      "narration": "In one, a small step takes man to woman. Far across the sphere, brother to sister. Somewhere else, king to queen."
     },
-    "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md#B080.1"
+    "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md#B080.1",
+    "scene_id": "U8-S3"
    },
    {
     "id": "B082.1",
@@ -1622,7 +1675,8 @@
     "written": {
      "narration": "Different places, the same step. Each one points toward the idea of gender."
     },
-    "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md#B082.1"
+    "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md#B082.1",
+    "scene_id": "U8-S3"
    },
    {
     "id": "B082.2",
@@ -1757,7 +1811,8 @@
     "written": {
      "narration": "Other steps repeat too. Boat to boats, house to houses: one direction, toward plurality."
     },
-    "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md#B082.2"
+    "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md#B082.2",
+    "scene_id": "U8-S3"
    },
    {
     "id": "B082.4",
@@ -1784,7 +1839,8 @@
     "written": {
      "narration": "(no narration: silent rise off the surface)"
     },
-    "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md#B082.4"
+    "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md#B082.4",
+    "scene_id": "U8-S4"
    },
    {
     "id": "B082.5",
@@ -1938,7 +1994,8 @@
     "written": {
      "narration": "Look back at a few of these concepts. Up close, each seems to point its own way."
     },
-    "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md#B082.5"
+    "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md#B082.5",
+    "scene_id": "U8-S4"
    },
    {
     "id": "B082.6",
@@ -2092,7 +2149,8 @@
     "written": {
      "narration": "But just like our boats, from far enough away, they've been leaning the same way all along."
     },
-    "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md#B082.6"
+    "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md#B082.6",
+    "scene_id": "U8-S4"
    },
    {
     "id": "B082.7",
@@ -2119,7 +2177,8 @@
     "written": {
      "narration": "(no narration: silent slow pullback, the scattered arrows reveal one shared direction)"
     },
-    "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md#B082.7"
+    "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md#B082.7",
+    "scene_id": "U8-S4"
    },
    {
     "id": "B082.8",
@@ -2236,8 +2295,14 @@
     "written": {
      "narration": "What they share is English. And English is only one language."
     },
-    "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md#B082.8"
+    "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md#B082.8",
+    "scene_id": "U8-S4"
    }
-  ]
+  ],
+  "pdf": {
+   "path": "your_files/section-zero-pdfs-ravi/unit-08/unit-08-ravi-v38.pdf",
+   "sha256": "93aba98c63f9a92ae27796b62f6b95bb16a0bf361c990f15c591333e62ffdb68",
+   "hadi": "FINAL 100 2026-12-20 03:44 EST"
+  }
  }
 }

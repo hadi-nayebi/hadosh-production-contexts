@@ -11482,6 +11482,154 @@
      }
     ]
    }
+  },
+  {
+   "id": "U8-S1",
+   "unit": "U06",
+   "pdf_unit": "U8",
+   "beats": [
+    "B079.1",
+    "B079.3"
+   ],
+   "title": "Every concept, then a hypersphere (build the sphere)",
+   "src": "U8 ravi v38 (Hadi FINAL 100, 2026-12-20) P1-P8",
+   "visual": {
+    "nodes": [
+     {
+      "id": "sc-u8s1-bg",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       [
+        "@B079.3",
+        "beat_end"
+       ]
+      ],
+      "style": {
+       "background": "#0c0f12"
+      },
+      "why": "Scene void bed #0c0f12 (same void as U7-S5, the entry seam), full scene. Entry/exit carry images owed until the boundary beats pass review; the beat layer carries the picture, this bed only shows in a beat gap.",
+      "src": "U8 ravi v38 (Hadi FINAL 100, 2026-12-20) P1-P8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "U8-S2",
+   "unit": "U06",
+   "pdf_unit": "U8",
+   "beats": [
+    "B079.4",
+    "B079.6"
+   ],
+   "title": "From out here: points on the surface, descent to ISS altitude",
+   "src": "U8 ravi v38 (Hadi FINAL 100, 2026-12-20) P9-P13",
+   "visual": {
+    "nodes": [
+     {
+      "id": "sc-u8s2-bg",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       [
+        "@B079.6",
+        "beat_end"
+       ]
+      ],
+      "style": {
+       "background": "#0c0f12"
+      },
+      "why": "Scene void bed #0c0f12 (same void as U7-S5, the entry seam), full scene. Entry/exit carry images owed until the boundary beats pass review; the beat layer carries the picture, this bed only shows in a beat gap.",
+      "src": "U8 ravi v38 (Hadi FINAL 100, 2026-12-20) P9-P13"
+     }
+    ]
+   }
+  },
+  {
+   "id": "U8-S3",
+   "unit": "U06",
+   "pdf_unit": "U8",
+   "beats": [
+    "B080",
+    "B082.2"
+   ],
+   "title": "The ISS flight: neighbourhoods and repeated steps (gender, plurality)",
+   "src": "U8 ravi v38 (Hadi FINAL 100, 2026-12-20) P14-P21",
+   "visual": {
+    "nodes": [
+     {
+      "id": "sc-u8s3-bg",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       [
+        "@B082.2",
+        "beat_end"
+       ]
+      ],
+      "style": {
+       "background": "#0c0f12"
+      },
+      "why": "Scene void bed #0c0f12 (same void as U7-S5, the entry seam), full scene. Entry/exit carry images owed until the boundary beats pass review; the beat layer carries the picture, this bed only shows in a beat gap.",
+      "src": "U8 ravi v38 (Hadi FINAL 100, 2026-12-20) P14-P21"
+     }
+    ]
+   }
+  },
+  {
+   "id": "U8-S4",
+   "unit": "U06",
+   "pdf_unit": "U8",
+   "beats": [
+    "B082.4",
+    "B082.8"
+   ],
+   "title": "Back to the thirteen: climb out, Unit 5 reveal, English",
+   "src": "U8 ravi v38 (Hadi FINAL 100, 2026-12-20) P22-P30",
+   "visual": {
+    "nodes": [
+     {
+      "id": "sc-u8s4-bg",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       [
+        "@B082.8",
+        "beat_end"
+       ]
+      ],
+      "style": {
+       "background": "#0c0f12"
+      },
+      "why": "Scene void bed #0c0f12 (same void as U7-S5, the entry seam), full scene. Entry/exit carry images owed until the boundary beats pass review; the beat layer carries the picture, this bed only shows in a beat gap.",
+      "src": "U8 ravi v38 (Hadi FINAL 100, 2026-12-20) P22-P30"
+     }
+    ]
+   }
   }
  ],
  "beats": [
