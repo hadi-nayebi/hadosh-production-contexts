@@ -1,0 +1,16 @@
+session_id: testb-worker-20261219-2131-1797733886
+21:31:39 step 1 RUN cd repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=12 FETCH_HEAD
+21:31:58 step 1 EXIT 0 fresh head 3049d543fed9
+21:31:58 step 2 RUN asks.py seen/open/lens --job sz-testb-lane-tldr
+21:32:14 step 2 EXIT 0 asks 46 open lens allocation
+21:32:14 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2131 --side ravi --claim
+21:34:49 step 3 EXIT 0 picker REVIEW REG62-noema, resp-debt 12
+21:34:49 step 4 RUN read REG62 pair instances packs submit type
+21:35:12 step 4 EXIT 0 pair read, partner diff wording/cite/extra comic claim
+21:35:12 step 5 RUN verify transcript segments pins cite
+21:36:34 step 5 EXIT 0 transcript/segments/pins/cite verified
+21:36:34 step 6 RUN deliverable checks REG62 noema context+note
+21:37:56 step 6 EXIT 0 checks 2/2
+21:37:56 DECIDE recommend yes sample5 0/5 but stamp barred/closed: TestB produced inputs SEGMENT TestB-0431 S2 TestB-0505, Production-agent stamped yes 21:37 DONE mid-wake
+21:38:47 step 7 RUN jobcommit TLDR-B2131
+21:39:07 step 7 EXIT 0 jobcommit queued TLDR-B2131 depth 5

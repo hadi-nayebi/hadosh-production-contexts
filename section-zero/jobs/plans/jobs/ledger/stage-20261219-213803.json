@@ -1,0 +1,16 @@
+[
+ {
+  "job_id": "VB-U56-FIX-B051-B060",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "vbuild/VB-U56-FIX: B051-B055 registered fades/inset fixes, B059.1/B060 label-doubling fixes, G6 capture pass",
+  "files": [
+   "system/scenes/section-zero/b051-055.json",
+   "system/scenes/section-zero/b056-060.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "ddc448709a665085f2044648ef681bfc73b3aaed"
+ }
+]

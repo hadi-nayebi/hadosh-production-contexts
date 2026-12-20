@@ -1,0 +1,11 @@
+session_id: testb-worker-20261219-2140-1797734429
+21:40:09 step 1 RUN cd repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=12 FETCH_HEAD
+21:40:16 step 1 EXIT 0 fresh head 8d6829fac12f
+21:40:20 step 2 RUN asks.py seen/open/lens --job sz-testb-lane-tldr
+21:40:22 step 2 EXIT 0 asks repeated oldest A-51 lens truth
+21:40:22 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2140 --side ravi --claim
+21:41:10 step 3 EXIT 4 NONE claimable SKIPPED REG62-ravi REG63-noema input-producer resp-debt12
+21:41:10 step 4 RUN grep lifecycle claimed_by REG62-ravi REG63-noema instances; count asks
+21:41:44 step 4 EXIT 0 both IN_REVIEW claimed Production-2042/2052 asks 46
+21:41:44 DECIDE picked none correct: both owed cross-reviews barred, TestB produced inputs, repeats A-1564; no new ask, reuse A-1491 mint
+21:42:00 step 5 RUN write TLDR 2140 and jobcommit TLDR-B2140

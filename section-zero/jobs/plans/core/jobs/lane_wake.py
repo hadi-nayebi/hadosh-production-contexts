@@ -298,6 +298,54 @@ def _review_wait_min(fm, now=None):
     if now.tzinfo is None: now = now.replace(tzinfo=_dt.timezone.utc)
     return (now - t).total_seconds() / 60
 
+def cross_review_refusal(fm, lane, reader=None, now=None):
+    """A-1564/A-1566 (REG62/REG63, 2026-12-19 21:26-21:37): ONE eligibility
+    rule for every cross-review offer, whatever the reassignment mark.
+    Before, the other-side branch checked input-producers only when
+    reassigned_to was a FALLBACK_TARGET, so a check-review-reassigned
+    copy (REG62-noema) was offered to TestB, which had claimed its
+    depends_on_instances; the ravi-side branch never checked the
+    partner copy, so REG62-ravi was offered to Context, which ran the
+    noema partner; and no branch read the live review_claim, so
+    Production stamped REG62-noema DONE while TestB's offered
+    cross-review was running (review_choice offset cannot serialise
+    lanes waking at different times). Refuses: a live review_claim by
+    another lane (atomic allocation: banner makes the reviewer take
+    jobs.py review-claim first, which refuses under a live claim),
+    paired_makers (either copy, with or without run_by_other_side),
+    maker lane + input-producer lanes (jobs.fallback_refusal), and
+    the lane that claimed the partner copy. reader(iid)->fm plants
+    deps/partner in selftest; default reads the instance files.
+    Deterministic check-review reassignment itself is untouched: an
+    eligible lane is still offered a check-review-reassigned copy."""
+    if not lane: return None
+    lt = str(lane).lower()
+    _at = now
+    if isinstance(_at, str):
+        import datetime as _dt
+        try: _at = _dt.datetime.fromisoformat(_at.replace("Z", "+00:00"))
+        except Exception: _at = None
+    _rc = jobs._live_review_claim(fm, at=_at)
+    if _rc and jobs._lane_tok(_rc.get("by")) != lt:
+        return (f"review already claimed by {_rc.get('by')} until {_rc.get('expires')} "
+                f"(live review_claim): second offer withdrawn, never double-assigned")
+    if lt in {jobs._lane_tok(m) for m in (fm.get("paired_makers") or [])} - {""}:
+        return "this lane ran a copy of this round (paired_makers); its review must come from a lane that ran neither copy"
+    _fr = jobs.fallback_refusal(fm, f"{lane}-agent", reader=reader)
+    if _fr: return _fr
+    iid = str(fm.get("instance_id") or "")
+    _other = "noema" if "-ravi-" in iid else "ravi" if "-noema-" in iid else ""
+    if _other:
+        _pid = partner_id(iid, _other)
+        if _pid != iid:
+            try:
+                _pfm = reader(_pid) if reader else jobs.read(jobs.inst_path(_pid))[0]
+            except Exception:
+                _pfm = None
+            if _pfm and jobs._lane_tok(_pfm.get("claimed_by")) == lt:
+                return f"this lane ran the partner copy {_pid}; its review must come from a lane that ran neither copy"
+    return None
+
 def _overdue_in_review(fm, lane, now=None):
     """A-239 (manifesto 03:00): an IN_REVIEW run past the 30m review deadline
     (STAMP_DEADLINE_MIN, Hadi 22:08) that this lane may stamp -- neither the
@@ -307,12 +355,12 @@ def _overdue_in_review(fm, lane, now=None):
     existed: 7-10 reviews sat 35-146m overdue. No lane named = eligibility
     unproven = no promotion. SUBMITTED (not yet side-reviewed) stays fallback."""
     if fm.get("lifecycle") != "IN_REVIEW" or fm.get("review") or not lane: return False
-    if jobs.fallback_refusal(fm, f"{lane}-agent"): return False
+    if cross_review_refusal(fm, lane, now=now): return False
     age = _review_wait_min(fm, now)
     deadline = int(os.environ.get("SZ_REVIEW_DEADLINE_MIN", STAMP_DEADLINE_MIN))
     return age is not None and age > deadline
 
-def pick_all(cands, side=None, gate=standards_gate, run_kind=None, grads=None, holds=None, lane=None, now=None, second_copy_ids=None):
+def pick_all(cands, side=None, gate=standards_gate, run_kind=None, grads=None, holds=None, lane=None, now=None, second_copy_ids=None, review_reader=None):
     """cands = next_for(top=N) tuples (deadline, est, id, path, fm, body), already priority-sorted.
     Returns (chosen or None, skipped [(id, reason)]). Pure: the selftest plants every rule.
     Test lane: best pickable test instance first; graduated production only as fallback when
@@ -366,7 +414,7 @@ def pick_all(cands, side=None, gate=standards_gate, run_kind=None, grads=None, h
                         and jobs._lane_tok(fm.get("claimed_by")) != lane.lower():
                     if not _side_review_yes(fm):
                         skipped.append((c[2], "awaiting side_review yes (A-732): Ravi-only cross-review stamp would refuse DONE without it; maker lane stamps first")); continue
-                    _fr = jobs.fallback_refusal(fm, f"ravi-{lane.lower()}-agent")
+                    _fr = cross_review_refusal(fm, lane, reader=review_reader, now=now)
                     if _fr: skipped.append((c[2], f"Ravi-only cross-review refused: {_fr}")); continue
                     why = gate(fm)
                     if why: skipped.append((c[2], why)); continue
@@ -381,7 +429,7 @@ def pick_all(cands, side=None, gate=standards_gate, run_kind=None, grads=None, h
                         and not (lane and str(fm.get("claimed_by") or "").split("-")[0] == lane):
                     if not _side_review_yes(fm):
                         skipped.append((c[2], "awaiting own-side side_review yes (A-732): fallback stamp would refuse DONE without it; own side stamps first")); continue
-                    _fr = jobs.fallback_refusal(fm, f"{lane}-agent") if lane else None
+                    _fr = cross_review_refusal(fm, lane, reader=review_reader, now=now) if lane else None
                     if _fr: skipped.append((c[2], f"deadline fallback refused: {_fr}")); continue
                     why = gate(fm)
                     if why: skipped.append((c[2], why)); continue
@@ -395,9 +443,12 @@ def pick_all(cands, side=None, gate=standards_gate, run_kind=None, grads=None, h
                 skipped.append((c[2], "awaiting own-side side_review yes (A-732): cross-review stamp would refuse DONE without it; own side stamps first, then picker re-offers")); continue
             if lane and jobs._lane_tok(fm.get("claimed_by")) == lane.lower():
                 skipped.append((c[2], "maker lane: never offered its own run to review (A-239)")); continue
-            if lane and fm.get("reassigned_to") in jobs.FALLBACK_TARGETS:
-                _fr = jobs.fallback_refusal(fm, f"{lane}-agent")
-                if _fr: skipped.append((c[2], f"deadline fallback refused: {_fr}")); continue
+            if lane:
+                # A-1564: eligibility binds EVERY reassignment mark
+                # (check-review included) and none: maker, partner-copy
+                # maker, input-producer and live-claim holder excluded.
+                _fr = cross_review_refusal(fm, lane, reader=review_reader, now=now)
+                if _fr: skipped.append((c[2], f"cross-review refused: {_fr}")); continue
             why = gate(fm)
             if why: skipped.append((c[2], why)); continue
             reviews.append(c); continue
@@ -510,8 +561,8 @@ def review_choice(ordered, lane):
     while n < len(ordered) and ordered[n][4].get("lifecycle") in ("SUBMITTED", "IN_REVIEW"): n += 1
     return ordered[REVIEW_LANE_OFFSET.get(lane, 0) % n]
 
-def pick(cands, side=None, gate=standards_gate, run_kind=None, grads=None, holds=None, lane=None, now=None, second_copy_ids=None):
-    ordered, skipped = pick_all(cands, side, gate, run_kind, grads, holds, lane=lane, now=now, second_copy_ids=second_copy_ids)
+def pick(cands, side=None, gate=standards_gate, run_kind=None, grads=None, holds=None, lane=None, now=None, second_copy_ids=None, review_reader=None):
+    ordered, skipped = pick_all(cands, side, gate, run_kind, grads, holds, lane=lane, now=now, second_copy_ids=second_copy_ids, review_reader=review_reader)
     return (ordered[0] if ordered else None), skipped
 
 # IDLE FALLBACK (Hadi 2026-12-17 00:13: "if you have 100 minted jobs you just do work on them…
@@ -985,11 +1036,18 @@ def main_stamp_actions(blocks):
             f"— review_deadline.py reassign {iid} (minting not blocked, Hadi 22:08)"
             for age, tid, iid in sorted(rows, reverse=True)]
 
-def review_instead(fms, lane, side):
+def review_instead(fms, lane, side, reader=None):
     """A-89/C188: the NONE-branch 'Review instead' list must offer only what this lane can
     cross-review: other side's SUBMITTED/IN_REVIEW test runs, unstamped, not own lane's make.
     Context 2130/2133 listed own-side ASSET-ADOPT-U7T-ravi-R8 + PDF-PANEL-IMAGE-u4p2-P2-ravi-R1,
     which ravi lanes cannot stamp without consuming the cross-review slot (MAIN-1945u)."""
+    fms = list(fms)
+    if reader is None:
+        _by_id = {fm.get("instance_id"): fm for fm in fms}
+        def reader(iid):
+            if iid in _by_id: return _by_id[iid]
+            try: return jobs.read(jobs.inst_path(str(iid)))[0]
+            except Exception: return None
     out = []
     for fm in fms:
         if fm.get("lifecycle") not in ("SUBMITTED", "IN_REVIEW"): continue
@@ -997,7 +1055,7 @@ def review_instead(fms, lane, side):
         if side_of(fm) == side and side != "ravi": continue   # RAVI-ONLY: other Ravi lane cross-reviews
         if (fm.get("run_kind") or "test") != "test" or fm.get("review"): continue
         if not _side_review_yes(fm): continue   # A-732: not cross-reviewable until own side stamps
-        if (fm.get("claimed_by") or "").split("-")[0] == lane: continue
+        if cross_review_refusal(fm, lane, reader=reader): continue   # A-1564/A-1566: maker/partner/input-producer/live-claim never listed
         out.append(fm["instance_id"])
     return out
 
@@ -1012,7 +1070,8 @@ def review_banner(fm, iid, side, lane):
         return [f"REVIEW {iid} ({fm.get('type_id')}@v{fm.get('type_version')}, maker {fm.get('claimed_by')}) — "
                 f"DEADLINE-REASSIGNED fallback review: cross-review expired ({fm.get('reassign_reason','')}); "
                 f"this lane is the independent reviewer, do NOT claim, rebuild, or wait for the other side.",
-                f"RESPONDER stamps the fallback review: python3 plans/core/jobs/jobs.py review {iid} "
+                f"FIRST take the atomic review claim: python3 plans/core/jobs/jobs.py review-claim {iid} --by {lane}-agent "
+                f"(refused under another lane's live claim = do NOT review, never double-assigned); then RESPONDER stamps the fallback review: python3 plans/core/jobs/jobs.py review {iid} "
                 f"--by {lane}-agent --verdict yes|no --evidence \"<what was checked>\" "
                 f"(judgment fallback drains lifecycle; star stays other-side, D59)"]
     _own = side_of(fm) == side == "ravi"
@@ -1021,7 +1080,8 @@ def review_banner(fm, iid, side, lane):
                if _own else
                f"CROSS-review fallback for the {side_of(fm)} side's run "
                f"(MAIN-1945u; A-239: overdue IN_REVIEW outranks builds), do NOT claim or rebuild it."),
-            f"RESPONDER (side-chat agent) stamps the cross-review: python3 plans/core/jobs/jobs.py review {iid} "
+            f"FIRST take the atomic review claim: python3 plans/core/jobs/jobs.py review-claim {iid} --by {lane}-agent "
+            f"(refused under another lane's live claim = do NOT review, never double-assigned); then RESPONDER (side-chat agent) stamps the cross-review: python3 plans/core/jobs/jobs.py review {iid} "
             f"--by {side}-{str(lane).lower()}-agent --verdict yes|no --evidence \"<what was checked>\""]
 
 
@@ -2233,6 +2293,52 @@ def selftest():
             {"instance_id": "A-U7T-noema-R8", "lifecycle": "SUBMITTED", "claimed_by": "Execute-1", "side_review": _sr},
             {"instance_id": "A-U8-noema-PROD", "lifecycle": "SUBMITTED", "run_kind": "production", "claimed_by": "Execute-1"}]
     assert review_instead(_fms, "Context", "ravi") == ["A-U7T-noema-R8"]; ok += 1        # 116 A-89 own-side never listed, other-side test only
+    # A-1564/A-1566 plants (REG62/REG63 21:26-21:37): one eligibility rule
+    _sr62 = {"by": "Context-agent", "verdict": "yes", "evidence": "sampled 5, 0/5 wrong"}
+    _deps62 = {"PDF-SEGMENT-U12-ravi-PROD": {"claimed_by": "TestB-0431"},
+               "PDF-SEG-CONTEXT-U12S3-ravi-REG62": {"claimed_by": "Production-2042"},
+               "PDF-SEG-CONTEXT-U12S3-noema-REG62": {"claimed_by": "Context-2036"}}
+    _noema62 = C("PDF-SEG-CONTEXT-U12S3-noema-REG62", lifecycle="IN_REVIEW", run_kind="test",
+                 claimed_by="Context-2036", side_review=_sr62, reassigned_to="check-review",
+                 depends_on_instances=["PDF-SEGMENT-U12-ravi-PROD"])
+    ch, sk = pick([_noema62], side="ravi", gate=lambda fm: None, grads=G, holds={}, lane="TestB",
+                  review_reader=_deps62.get)
+    assert ch is None and "produced this run's inputs" in sk[0][1]; ok += 1  # A-1564 input-producer refused even check-review-reassigned
+    ch, sk = pick([_noema62], side="ravi", gate=lambda fm: None, grads=G, holds={}, lane="Production",
+                  review_reader=_deps62.get)
+    assert ch is None and "ran the partner copy" in sk[0][1]; ok += 1  # Production ran the ravi partner: its 21:37 stamp was partner-maker too
+    ch, sk = pick([_noema62], side="ravi", gate=lambda fm: None, grads=G, holds={}, lane="Reviews",
+                  review_reader=_deps62.get)
+    assert ch and ch[2].endswith("noema-REG62"); ok += 1  # eligible lane still offered check-review-reassigned copy (deterministic route unbroken)
+    _ravi62 = C("PDF-SEG-CONTEXT-U12S3-ravi-REG62", lifecycle="IN_REVIEW", run_kind="test",
+                claimed_by="Production-2042", side_review=dict(_sr62, by="Production-agent"),
+                reassigned_to="check-review", depends_on_instances=[])
+    ch, sk = pick([_ravi62], side="ravi", gate=lambda fm: None, grads=G, holds={}, lane="Context",
+                  review_reader=_deps62.get)
+    assert ch is None and "ran the partner copy" in sk[0][1]; ok += 1  # A-1566 partner-copy maker refused (no paired_makers on this copy)
+    ch, sk = pick([_ravi62], side="ravi", gate=lambda fm: None, grads=G, holds={}, lane="TestB",
+                  review_reader=_deps62.get)
+    assert ch and ch[2].endswith("ravi-REG62"); ok += 1  # lane that ran neither copy still offered it
+    _claimed62 = C("PDF-SEG-CONTEXT-U12S3-noema-REG62", lifecycle="IN_REVIEW", run_kind="test",
+                   claimed_by="Context-2036", side_review=_sr62, depends_on_instances=[],
+                   review_claim={"by": "Production-agent", "at": "2026-12-19T21:31:00+00:00",
+                                 "expires": "2999-01-01T00:00:00+00:00"})
+    ch, sk = pick([_claimed62], side="ravi", gate=lambda fm: None, grads=G, holds={}, lane="TestB",
+                  review_reader=_deps62.get)
+    assert ch is None and "review already claimed by Production-agent" in sk[0][1]; ok += 1  # live review_claim withdraws second offer (no double-assign)
+    assert review_instead([_claimed62[4]], "TestB", "ravi", reader=_deps62.get) == []; ok += 1  # review-instead never lists a live-claimed review
+    assert review_instead([_noema62[4], {"instance_id": "PDF-SEGMENT-U12-ravi-PROD", "claimed_by": "TestB-0431"}],
+                          "TestB", "ravi") == []; ok += 1  # review-instead excludes the input-producer lane
+    _exp62 = C("PDF-SEG-CONTEXT-U12S3-noema-REG62", lifecycle="IN_REVIEW", run_kind="test",
+               claimed_by="Context-2036", side_review=_sr62, depends_on_instances=[],
+               review_claim={"by": "Production-agent", "at": "2020-01-01T00:00:00+00:00",
+                             "expires": "2020-01-01T00:30:00+00:00"})
+    ch, sk = pick([_exp62], side="ravi", gate=lambda fm: None, grads=G, holds={}, lane="TestB",
+                  review_reader=_deps62.get)
+    assert ch and ch[2].endswith("noema-REG62"); ok += 1  # expired review claim frees the review (takeover, never a silent lock)
+    assert "review-claim PDF-SEG-CONTEXT-U12S3-noema-REG62 --by TestB-agent" in \
+        review_banner(_noema62[4], _noema62[2], "ravi", "TestB")[1]; ok += 1  # banner takes the atomic claim before reviewing
+
     _names = ["20261216-2100.md", "20261216-2110.md", "20261216-2120.md", "20261216-2120-resp.md"]
     _esc = resp_debt_escalation("Context", _names)
     assert _esc and "debt=2" in _esc and "NOT blocked" in _esc; ok += 1                  # 117 debt=2 escalates

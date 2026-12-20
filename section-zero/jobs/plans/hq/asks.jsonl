@@ -11016,3 +11016,10 @@
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-20T02:43:56Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-20T02:44:52Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-20T02:44:54Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-20T02:48:15Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-20T02:48:18Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-20T02:48:59Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-20T02:49:03Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-20T02:50:43Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-20T02:50:48Z"}
+{"ev": "add", "id": "A-1567", "job": "sz-gaps-lane", "kind": "WORKER", "resp": "truth", "what": "land core/jobs/jobs.py GAPS-2136 threshold/count gate (copy scratch/gaps/jobs.py.gaps2136) when jobs-engine work-claim frees; lock in same manifest; close row79 only after fresh-git verify", "evidence": "LIFECYCLE_GAPS row79; planted 19/19 landed pre-fix, 19 refuse + 2 land post-fix; jobs selftest 1315/1315; GAPS-2036 verified landed fresh git 8d6829fac12; jobcommit GAPS-2136a refused singleton jobs-engine without work-claim", "concept": "C314", "ts": "2026-12-20T02:50:57Z"}

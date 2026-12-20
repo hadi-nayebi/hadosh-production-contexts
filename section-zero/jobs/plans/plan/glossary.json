@@ -4300,10 +4300,14 @@
    "definition": "Short, structure first, one decision per message.",
    "source": "Hadi",
    "where": "conduct",
-   "status": "N-A",
-   "evidence": "behaviour",
+   "status": "PARTIAL",
+   "evidence": "2026-12-19 21:36: Hadi 21:12 'One at a time' + unseen U9 sketch; main presented one sketch with named choice, but no approval-queue gate/record in fresh git sz-jobs 8d6829fac12, PARTIAL (was N-A, R-153 mapped)",
    "aliases": "",
-   "id": "C306"
+   "id": "C306",
+   "spec_rules": [
+    "R-153"
+   ],
+   "last_checked": "2026-12-19T21:45"
   },
   {
    "term": "Explainer infographic",
@@ -6807,15 +6811,16 @@
    "definition": "Reviewed checker-clean builds publish from staging to the existing live page as they pass; live always playable, verified by capture from live URL; no separate review link.",
    "source": "Hadi 2026-12-19 17:29 'We already have a live page' / 'Build into it'",
    "where": "sz-next → muse/section-zero-polish publish; live URL capture",
-   "status": "PARTIAL",
-   "evidence": "2026-12-19 18:36 fresh git sz-jobs 8fd8767d232 polish cac05d6c46e: core/jobs/live_verify.py landed fefccebf67f+bf4a1aa26ff (live CONFIG vs context/video.json, expected ids in served scene, --early notice), selftest 12/12; BUT live still serves Dec-14 cut, reviewed U1/U2 unpublished (Hadi 18:32), stays PARTIAL",
+   "status": "IMPLEMENTED",
+   "evidence": "2026-12-19 21:36 fresh git polish 2f1a2d6d5ae: U1+U2 reviewed build published to live film/index.html+film/video.json, playUntil verified prefix section-zero/muse-polish/system/compiler/v2/live.js:272, pixel-checked, Hadi scored U1/U2 95 on live 21:11; A/B era C483",
    "aliases": [],
    "id": "C478",
    "spec_rules": [
     "R-142",
     "R-145"
    ],
-   "last_checked": "2026-12-19T18:47"
+   "last_checked": "2026-12-19T21:46",
+   "last_checked_by": "ravi r-2557"
   },
   {
    "term": "Scorers judge against Hadi's description, not our structure",
@@ -6838,18 +6843,19 @@
    "term": "Ness ride: one line through origins, bend revealed",
    "level": "story",
    "group": "unit PDFs",
-   "definition": "After ness pickup only boat/boatness(fades)/ness arrow/one line; camera rides one infinite straight line toward invisible centre, local origin emerges as small green grid only when near at skyscraper scale, other lines curve/bundle dashed behind grid, cross to single line again; ness above line, labels stack under it boat-invention-idea; ending zoom-back shows ride that looked straight bent at every local origin; no spheres on line tips.",
+   "definition": "After ness pickup only boat/boatness(fades)/ness arrow/one line; camera rides one infinite straight line toward invisible centre, local origin emerges as small green grid only when near at skyscraper scale, other lines curve/bundle dashed behind grid, cross to single line again; ness above line, labels stack under it boat-invention-idea; ending zoom-back shows ride that looked straight bent at every local origin; no spheres on line tips. Camera rides the shoulder of the ness arrow (Hadi 21:26): low angle close to the line looking down it, very close to the tip first, then walking along the shoulder perpendicular; joining arrows come from all different directions; proven in rendering.",
    "source": "Hadi 2026-12-19 20:07 ness-ride correction; 20:14 hand sketches + Blender framing ask; 20:19-20:21 bendy-line reveal",
    "where": "plans/context/units/unit-09|10/HADI_DESCRIPTION.md; ness-ride sketches/Blender scene; scorer description checks",
    "status": "PARTIAL",
-   "evidence": "2026-12-19 fresh git muse/sz-jobs 218ba4dfcf3: observe/OBS_ness-highway.md exists, HADI_DESCRIPTION U9/U10 exist; corrected ride not yet in description-check gate, Blender sketch worker running",
+   "evidence": "2026-12-19 21:36 fresh git sz-jobs 8d6829fac12: description_check.py PINNED D09-12/D10-14..17 ness-ride elements landed c0260c4ecf8; shoulder-camera element R-152 (Hadi 21:26) not yet pinned/rendered, sketch awaiting Hadi, stays PARTIAL",
    "aliases": [],
    "id": "C480",
    "spec_rules": [
-    "R-147"
+    "R-147",
+    "R-152"
    ],
-   "last_checked": "2026-12-19T20:39",
-   "last_checked_by": "sz-spec-gap-audit"
+   "last_checked": "2026-12-19T21:45",
+   "last_checked_by": "ravi r-2557"
   },
   {
    "term": "Visual layer first; camera pace never compressed",
@@ -6859,14 +6865,14 @@
    "source": "Hadi 2026-12-19 20:22 'visual layer first - never compress camera pace to fit transcript timing; mark gaps, transcript/timing filled later'",
    "where": "beat/scene JSON timing + gap marks; build briefs; timing checker",
    "status": "PARTIAL",
-   "evidence": "2026-12-19: feedback note + running worker eb224a1a applying gap_s marks; no landed gate refusing pace-compressed builds in fresh git muse/sz-jobs 218ba4dfcf3",
+   "evidence": "2026-12-19 21:36 fresh git sz-jobs 8d6829fac12: description_check.py PINNED D09-13/D10-18 visual-first never-compressed gap elements landed c0260c4ecf8; beat gap marks not yet proven in build, stays PARTIAL",
    "aliases": [],
    "id": "C481",
    "spec_rules": [
     "R-148"
    ],
-   "last_checked": "2026-12-19T20:39",
-   "last_checked_by": "sz-spec-gap-audit"
+   "last_checked": "2026-12-19T21:45",
+   "last_checked_by": "ravi r-2557"
   },
   {
    "term": "Transcript-segment asset visibility; main character rides through",
@@ -6876,14 +6882,44 @@
    "source": "Hadi 2026-12-19 20:19-20:21 segment-asset division, main-character exception",
    "where": "beat JSON asset lists per segment; HADI_DESCRIPTION U9/U10; segment-visibility checker",
    "status": "PARTIAL",
-   "evidence": "2026-12-19 fresh git muse/sz-jobs 218ba4dfcf3: prose in feedback/MEMORY only, no segment-visibility gate landed",
+   "evidence": "2026-12-19 21:36 fresh git sz-jobs 8d6829fac12: description_check.py PINNED D09-14/D10-19 segment-only-assets sole-exception elements landed c0260c4ecf8; segment asset lists not yet checker-proven, stays PARTIAL",
    "aliases": [],
    "id": "C482",
    "spec_rules": [
     "R-149"
    ],
-   "last_checked": "2026-12-19T20:39",
-   "last_checked_by": "sz-spec-gap-audit"
+   "last_checked": "2026-12-19T21:45",
+   "last_checked_by": "ravi r-2557"
+  },
+  {
+   "term": "Hadi 95 → A/B era, not lock",
+   "level": "system",
+   "group": "video build",
+   "definition": "A unit Hadi scores 95 enters the A/B era, not lock: one A/B worker per unit, one A/B at a time to completion; workers only propose problems, never change main; objectively correct problems are fixed, taste questions become A/B variants shown with/without for Hadi; a variant is equal or better in every aspect, never worse; rejection starts another. U1/U2 entered 2026-12-19 21:11.",
+   "source": "Hadi 2026-12-19 21:11 'unit one and two ... scoring 95. They have some room for improvement'",
+   "where": "per-unit A/B worker allocation; variant records vs main; UNIT-ALIGN wakeup (C453)",
+   "status": "PARTIAL",
+   "evidence": "2026-12-19 21:36 fresh git sz-jobs 8d6829fac12 polish 2f1a2d6d5ae: U1/U2 live at 95 (Hadi scored on live); no A/B-era worker/variant record or gate in fresh git yet",
+   "aliases": [],
+   "id": "C483",
+   "spec_rules": [
+    "R-150"
+   ]
+  },
+  {
+   "term": "New assets in stable units match existing look",
+   "level": "system",
+   "group": "assets",
+   "definition": "Assets added to stable (95+) units must be aesthetically similar to the unit's existing assets; foreign-looking additions (U2 black arrow, twice image, U1/U2 arrows) are refused or A/B'd until they read as the same visual family.",
+   "source": "Hadi 2026-12-19 21:11 'they should be aesthetically similar to the rest of the assets... a black arrow in unit two. That looks very different'",
+   "where": "asset registry/sheet per stable unit; look-match verdict in asset review",
+   "status": "PARTIAL",
+   "evidence": "2026-12-19 21:36 fresh git sz-jobs 8d6829fac12: asset registry/reuse exists (C473 PARTIAL); no look-match gate/verdict for new assets in stable units sampled",
+   "aliases": [],
+   "id": "C484",
+   "spec_rules": [
+    "R-151"
+   ]
   }
  ],
  "flows": [

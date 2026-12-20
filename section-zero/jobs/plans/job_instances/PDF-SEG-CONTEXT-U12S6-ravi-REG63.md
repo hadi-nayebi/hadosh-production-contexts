@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U12S6-ravi-REG63
 type_version: 12
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG63 (graduated PDF-SEG-CONTEXT v12 re-tested; run_kind test, no star, accept_output false). Input: unit-12 S6 (panels P13,P14; beats B102,B102.1, no consolidations) from DONE
   PDF-SEGMENT-U12-ravi-PROD segments.json; segment_index 6 of 7, prev S5; no prior SEG-CONTEXT test/regression pair on unit-12 S6 (only ravi-PROD pack). Aspect: exact panel/beat lines and S5->S6 hand-off
@@ -164,6 +164,7 @@ history:
 - 2026-12-20T01:55:11+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
 - '2026-12-20T02:22:59+00:00 IN_REVIEW->IN_REVIEW review reassigned noema-cross-review -> check-review: review deadline 30m exceeded: submitted 2026-12-20T01:52:44+00:00, age 30m, no cross-review stamp
   (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+- 2026-12-20T02:37:46+00:00 IN_REVIEW->DONE
 maker_run: Context-2045
 kill_at: '2026-12-20T02:08:21+00:00'
 seal_output: plans/job_instances/PDF-SEG-CONTEXT-U12S6-ravi-REG63/context_pack.md
@@ -187,6 +188,13 @@ reassign_check_evidence:
 - sha256 plans/job_instances/PDF-SEG-CONTEXT-U12S6-ravi-REG63/context_pack.md 524ce38cfb942c583bee1d48b668e4c24e0c7fe95c3570a8ccb6cb36dd4c4309
 - sha256 plans/job_instances/PDF-SEG-CONTEXT-U12S6-ravi-REG63.files/submit.md 11de640a89c70b97ecfce36151a3ac6e19107ec804882bfd008c6fe1a0b9d426
 - sha256 plans/job_instances/PDF-SEG-CONTEXT-U12S6-ravi-REG63/context_pack.md 524ce38cfb942c583bee1d48b668e4c24e0c7fe95c3570a8ccb6cb36dd4c4309
+reviewed_at: '2026-12-20T02:37:46+00:00'
+review_wait_minutes: 45.0
+review:
+  by: ravi-Production-agent
+  verdict: 'yes'
+  evidence: 'sampled 5: (1) pack present (2) pin 1d02cb89b57f56c72b8367e24f18a57fff289662 (3) checks pass (4) scope segment (5) standards whole; wrong-count 0/5, cites 1d02cb89 resolved'
+  at: '2026-12-20T02:37:46+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

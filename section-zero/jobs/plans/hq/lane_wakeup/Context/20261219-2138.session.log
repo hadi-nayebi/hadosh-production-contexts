@@ -1,0 +1,26 @@
+session_id: ctx-worker-20261219-2138-e50878c7
+21:38:03 step 1 RUN cd ~/workspace/section-zero/polish && date and ls OPS-LANE-WAKEUP
+21:38:03 step 1 EXIT 0 stamp 20261219-2138 type present
+21:38:10 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+21:38:19 step 2 EXIT 0 FETCH_HEAD 8d6829fac12 batch 21:35:11
+21:38:30 step 3 RUN read OPS-LANE-WAKEUP.md plans/AGENTS.md plans/job_types/AGENTS.md
+21:38:40 step 3 EXIT 0 read v15 wakeup type and house rules
+21:39:00 step 4 RUN head previous TLDR 20261219-2126.md and resp
+21:39:05 step 4 EXIT 0 previous 2126 picked REG62 review, resp blocked exit none
+21:39:10 step 5 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; open; lens --next
+21:39:20 step 5 EXIT 0 asks seen/open 45 lines lens allocation
+21:39:25 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2138 --side ravi --claim
+21:40:15 step 6 EXIT 0 REVIEW REG62 ravi again, SKIPPED REG63-noema ran-copy
+21:40:20 step 7 RUN read instance REG62 front matter + context_pack + submit + type PDF-SEG-CONTEXT
+21:40:30 step 7 EXIT 0 pack 14 claims 1 Purpose carry_in S2 maker Production-2042 IN_REVIEW
+21:40:35 step 8 RUN grep B100.2 B100.3 B100.4 transcript; segments S3; git ls-tree ae983f87 blobs
+21:41:00 step 8 EXIT 0 sample beats/visuals exact segments S3 P7-9 blobs equal pins
+21:41:05 step 9 RUN deliverable check1 pdf_checks context + Purpose grep; check2 container_checks note
+21:41:30 step 9 EXIT 0 checks 2/2 PASS
+21:41:35 step 10 RUN lifecycle counts + partner REG62-noema claimed_by/lifecycle + REG63 pair
+21:41:25 step 10 EXIT 0 CLAIMABLE 0 SUBMITTED 0 IN_REVIEW 2 DONE 901; partner noema-REG62 DONE claimed Context-2036
+DECIDE worker does not stamp cross-review; evidence to agent, eligibility conflict F1 routed under A-1566
+21:41:40 step 11 RUN write TLDR 20261219-2138.md with asks open lines
+21:41:50 step 11 EXIT 0 TLDR written
+21:42:10 step 12 RUN python3 plans/context/jobcommit.py TLDR-2138 Context-2138-review-REG62 --files TLDR session.log --author ravi
+21:42:20 step 12 EXIT 0 queued TLDR-2138

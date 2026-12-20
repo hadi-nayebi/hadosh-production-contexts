@@ -704,3 +704,21 @@ Loop: MINT → PICK → RUN → TLDR → REVIEW (side-chat) → CROSS (leads) �
   - Hadi: 20:19-20:21
   - where: beat JSON asset lists, HADI_DESCRIPTION, checker
   - prove: `segment asset lists contain only segment assets plus ness main character`
+
+## 95 → A/B ERA; ASSET LOOK MATCH; NESS SHOULDER CAMERA; ONE AT A TIME (2026-12-19 21:11-21:26)
+- **R-150** A unit Hadi scores 95 is NOT locked; it enters the A/B era: one A/B worker per unit, one A/B at a time to completion, workers propose problems only and never change main; an objectively correct problem is fixed, a taste question becomes an A/B variant (beat/part-scene/scene/unit) shown with and without for Hadi to choose; a variant is equal or better in every aspect, never worse; rejected variant → worker starts another. U1/U2 entered 21:11; later units join at his 95
+  - Hadi: "unit one and two from the video and everything they're scoring 95. They have some room for improvement" 21:11
+  - where: per-unit A/B worker allocation; variant records vs main; UNIT-ALIGN wakeup (C453)
+  - prove: `U1/U2 each have exactly one A/B worker and one open variant at a time; no main change without objective-fix record or Hadi variant choice; variant scorecard shows no aspect worse`
+- **R-151** New assets added to stable units must match the look of the existing assets (U1/U2 arrows, the twice image, the black arrow in U2 look foreign and must be brought into the same visual family)
+  - Hadi: "they should be aesthetically similar to the rest of the assets. They are completely different so you have added a black arrow in unit two. That looks very different than the rest of the assets" 21:11
+  - where: asset registry / asset sheet per stable unit; look-match check in asset review
+  - prove: `every new asset in a 95+ unit carries a look-match verdict against the unit's existing asset sheet by a non-maker; foreign-look assets refused or A/B'd`
+- **R-152** Ness-ride camera rides the shoulder of the ness arrow: reduce the angle between camera and line so the camera is close to the line looking down it in perspective, come very close to the arrow tip in the first move, then walk along its shoulder (perpendicular offset); arrows that join come from all different directions; proven in the rendering, not only described
+  - Hadi: "reduce the angle or the difference between the angle of camera and the line so that the camera is closer to the line looking at the perspective and it's like following on the shoulder of the nest arrow so we come very close in the first camera move to the tip of the arrow and then we start walking along it... and the arrows that needs to come and join they should come from all different directions. Think about that and make it from the rendering" 21:26
+  - where: HADI_DESCRIPTION U9/U10 pinned elements (description_check.py); Blender ness-ride scene/render
+  - prove: `pinned description element carries shoulder/tip/perpendicular/all-directions; rendered frames pass non-maker check against it before Hadi sees the sketch again`
+- **R-153** Hadi approvals are presented one at a time: exactly one item waiting on him, shown (sketch/PDF/version) with the choice named; nothing else queues for his approval behind it unshown
+  - Hadi: "I haven't seen the Unit 9 sketch yet what else I need to approve" 21:12; "One at a time." 21:12
+  - where: main-chat approval queue; dashboard HADI line
+  - prove: `approval queue shows one open Hadi item with its artifact attached; a second item cannot be presented until the first is answered or withdrawn`
