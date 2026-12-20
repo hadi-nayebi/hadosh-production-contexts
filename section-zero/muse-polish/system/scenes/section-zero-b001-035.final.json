@@ -1369,20 +1369,13 @@
         [
          [
           "@B033",
-          8.867
-         ],
-         0.08
-        ],
-        [
-         [
-          "@B033",
           "beat_end"
          ],
-         0
+         0.08
         ]
        ]
       },
-      "why": "Unit background/grade: one low-opacity (0.08) colour wash under every scene of the unit, so scene edge dips land on a common ground and the unit reads as one place. It is a wash, not a plate, because unit/scene layers draw over the kept legacy picture; when legacy retires this node is where the unit background plate belongs.",
+      "why": "Unit background/grade: one low-opacity (0.08) colour wash under every scene of the unit, so scene edge dips land on a common ground and the unit reads as one place. It is a wash, not a plate, because unit/scene layers draw over the kept legacy picture; when legacy retires this node is where the unit background plate belongs. | U3-PERFECT-1430: holds 0.08 to B033 end (no fade-down), meeting u4-warm-wash-out 0.08 at B034 start: no dip at the B033->B034 join.",
       "children": [],
       "src": "U3 APPROVED v5 p2-p6 (UNIT-U3)"
      },
@@ -1422,65 +1415,13 @@
         [
          [
           "@B033",
-          8.867
+          "beat_end"
          ],
          0.14
-        ],
-        [
-         [
-          "@B033",
-          "beat_end"
-         ],
-         0
         ]
        ]
       },
-      "why": "Unit grade: held transparent-centre vignette (peak 0.14) across the whole unit, under the scene vignettes, giving one consistent falloff while each scene adds its own edge dip.",
-      "children": [],
-      "src": "U3 APPROVED v5 p2-p6 (UNIT-U3)"
-     },
-     {
-      "id": "u3-handover",
-      "type": "group",
-      "box": [
-       0,
-       0,
-       1280,
-       720
-      ],
-      "time": [
-       [
-        "@B033",
-        0
-       ],
-       [
-        "@B033",
-        "beat_end"
-       ]
-      ],
-      "style": {
-       "background": "rgb(24,38,44)",
-       "pointerEvents": "none"
-      },
-      "tracks": {
-       "opacity": [
-        [
-         [
-          "@B033",
-          0
-         ],
-         0
-        ],
-        [
-         [
-          "@B033",
-          "beat_end"
-         ],
-         0.2
-        ]
-       ]
-      },
-      "why": "Handover to the next unit: ramp to the next unit's ground colour over the final stretch, matched by the next unit's wash fading in, so the boundary is a crossfade of ground, not a cut. Beat nodes draw above it.",
+      "why": "Unit grade: held transparent-centre vignette (peak 0.14) across the whole unit, under the scene vignettes, giving one consistent falloff while each scene adds its own edge dip. | U3-PERFECT-1430: holds 0.14 to B033 end, meeting u4-vignette 0.14 at B034 start (no 0.14->0->0.14 breathing).",
       "children": [],
       "src": "U3 APPROVED v5 p2-p6 (UNIT-U3)"
      }
@@ -1790,13 +1731,6 @@
        "opacity": [
         [
          0,
-         0
-        ],
-        [
-         [
-          "@B034",
-          1.0
-         ],
          0.14
         ],
         [
@@ -1815,7 +1749,7 @@
         ]
        ]
       },
-      "why": "Unit grade: held transparent-centre vignette (peak 0.14) across the whole unit, under the scene vignettes, giving one consistent falloff while each scene adds its own edge dip.",
+      "why": "Unit grade: held transparent-centre vignette (peak 0.14) across the whole unit, under the scene vignettes, giving one consistent falloff while each scene adds its own edge dip. | U3-PERFECT-1430: starts at 0.14 (= u3-vignette end value) instead of ramping 0->0.14 over B034 (B034 is U3 v5 P26): no vignette breathing at the B033->B034 join.",
       "children": [],
       "src": "U4 APPROVED v7 p2-p6 (UNIT-U4)"
      }
@@ -5521,78 +5455,19 @@
           "@B022",
           0.6
          ],
-         0.2
-        ],
-        [
-         [
-          "@B023",
-          6.9
-         ],
-         0.2
+         0.2,
+         "smooth"
         ],
         [
          [
           "@B023",
           "beat_end"
          ],
-         0
+         0.2
         ]
        ]
       },
-      "why": "Scene-long carry: one held edge grade across B022, B023 so the kept legacy picture reads as one camera setup (galleon climbs, history axis opens); centre 58% fully transparent, nothing over the action, fades in/out at the scene edges only.",
-      "children": [],
-      "src": "U3 APPROVED v5 p2 P4-P6"
-     },
-     {
-      "id": "u3-s1-join-glow",
-      "type": "group",
-      "box": [
-       440,
-       240,
-       400,
-       240
-      ],
-      "time": [
-       0,
-       [
-        "@B023",
-        "beat_end"
-       ]
-      ],
-      "style": {
-       "background": "radial-gradient(ellipse at 50% 50%, rgba(255,196,110,0.55) 0%, rgba(0,0,0,0) 70%)",
-       "pointerEvents": "none"
-      },
-      "tracks": {
-       "opacity": [
-        [
-         0,
-         0
-        ],
-        [
-         [
-          "@B023",
-          -0.35
-         ],
-         0
-        ],
-        [
-         [
-          "@B023",
-          0
-         ],
-         0.18
-        ],
-        [
-         [
-          "@B023",
-          0.35
-         ],
-         0
-        ]
-       ]
-      },
-      "why": "Beat-join carry span: a faint glow at the scene's continuity anchor pulses only across each internal beat join (+/-0.35 s, peak track opacity 0.18 over a 0.50-alpha gradient (effective ~0.09)), tying the beats' kept pictures together without adding imagery, labels or a second copy of any cast/readout element.",
+      "why": "Scene-long carry: one held edge grade across B022, B023 so the kept legacy picture reads as one camera setup (galleon climbs, history axis opens); centre 58% fully transparent, nothing over the action, fades in/out at the scene edges only. | U3-PERFECT-1430: held at 0.2 across scene joins (no 0.2->0->0.2 breathing at each join); fades in only at the unit start (B022) and out only at B035.1 end.",
       "children": [],
       "src": "U3 APPROVED v5 p2 P4-P6"
      },
@@ -5607,45 +5482,26 @@
       ],
       "time": [
        0,
-       [
-        "@B023",
-        "beat_end"
-       ]
+       0.45
       ],
       "style": {
-       "background": "rgba(58,42,24,0.55)",
+       "background": "#020409",
        "pointerEvents": "none"
       },
       "tracks": {
        "opacity": [
         [
          0,
-         0.18
+         0.06
         ],
         [
-         [
-          "@B022",
-          0.5
-         ],
-         0
-        ],
-        [
-         [
-          "@B023",
-          7.0
-         ],
-         0
-        ],
-        [
-         [
-          "@B023",
-          "beat_end"
-         ],
-         0.18
+         0.45,
+         0,
+         "smooth"
         ]
        ]
       },
-      "why": "Scene-edge transition: a 0.18-opacity dip to the unit colour over the first/last 0.5 s, matched by the neighbouring scene's edge node, so the join is a soft hand-over rather than a look jump; strength set by how much the camera/idea actually changes at this scene's edges (held setups get the weakest dip).",
+      "why": "U3-PERFECT-1430 (U3-UNIT-R16 minor \"wash/vignette hard-starts at B022\"): in-dip only, same colour and value (#020409, 0.06) the U2-S5 fade-out ends on at B021 end, easing to 0 over 0.45 s, so the B021->B022 seam has no step; the scene-edge dips inside the locked U3 camera are removed.",
       "children": [],
       "src": "U3 APPROVED v5 p2 P4-P6"
      }
@@ -5688,20 +5544,6 @@
        "opacity": [
         [
          0,
-         0
-        ],
-        [
-         [
-          "@B024",
-          0.6
-         ],
-         0.2
-        ],
-        [
-         [
-          "@B026",
-          6.5
-         ],
          0.2
         ],
         [
@@ -5709,138 +5551,11 @@
           "@B026",
           "beat_end"
          ],
-         0
+         0.2
         ]
        ]
       },
-      "why": "Scene-long carry: one held edge grade across B024, B025, B026 so the kept legacy picture reads as one camera setup (yacht/runabout placed; line vs plane); centre 58% fully transparent, nothing over the action, fades in/out at the scene edges only.",
-      "children": [],
-      "src": "U3 APPROVED v5 p3 P7-P10"
-     },
-     {
-      "id": "u3-s2-join-glow",
-      "type": "group",
-      "box": [
-       440,
-       240,
-       400,
-       240
-      ],
-      "time": [
-       0,
-       [
-        "@B026",
-        "beat_end"
-       ]
-      ],
-      "style": {
-       "background": "radial-gradient(ellipse at 50% 50%, rgba(255,196,110,0.55) 0%, rgba(0,0,0,0) 70%)",
-       "pointerEvents": "none"
-      },
-      "tracks": {
-       "opacity": [
-        [
-         0,
-         0
-        ],
-        [
-         [
-          "@B025",
-          -0.35
-         ],
-         0
-        ],
-        [
-         [
-          "@B025",
-          0
-         ],
-         0.18
-        ],
-        [
-         [
-          "@B025",
-          0.35
-         ],
-         0
-        ],
-        [
-         [
-          "@B026",
-          -0.35
-         ],
-         0
-        ],
-        [
-         [
-          "@B026",
-          0
-         ],
-         0.18
-        ],
-        [
-         [
-          "@B026",
-          0.35
-         ],
-         0
-        ]
-       ]
-      },
-      "why": "Beat-join carry span: a faint glow at the scene's continuity anchor pulses only across each internal beat join (+/-0.35 s, peak track opacity 0.18 over a 0.50-alpha gradient (effective ~0.09)), tying the beats' kept pictures together without adding imagery, labels or a second copy of any cast/readout element.",
-      "children": [],
-      "src": "U3 APPROVED v5 p3 P7-P10"
-     },
-     {
-      "id": "u3-s2-edge-transition",
-      "type": "group",
-      "box": [
-       0,
-       0,
-       1280,
-       720
-      ],
-      "time": [
-       0,
-       [
-        "@B026",
-        "beat_end"
-       ]
-      ],
-      "style": {
-       "background": "rgba(58,42,24,0.55)",
-       "pointerEvents": "none"
-      },
-      "tracks": {
-       "opacity": [
-        [
-         0,
-         0.08
-        ],
-        [
-         [
-          "@B024",
-          0.5
-         ],
-         0
-        ],
-        [
-         [
-          "@B026",
-          6.6
-         ],
-         0
-        ],
-        [
-         [
-          "@B026",
-          "beat_end"
-         ],
-         0.08
-        ]
-       ]
-      },
-      "why": "Scene-edge transition: a 0.08-opacity dip to the unit colour over the first/last 0.5 s, matched by the neighbouring scene's edge node, so the join is a soft hand-over rather than a look jump; strength set by how much the camera/idea actually changes at this scene's edges (held setups get the weakest dip).",
+      "why": "Scene-long carry: one held edge grade across B024, B025, B026 so the kept legacy picture reads as one camera setup (yacht/runabout placed; line vs plane); centre 58% fully transparent, nothing over the action, fades in/out at the scene edges only. | U3-PERFECT-1430: held at 0.2 across scene joins (no 0.2->0->0.2 breathing at each join); fades in only at the unit start (B022) and out only at B035.1 end.",
       "children": [],
       "src": "U3 APPROVED v5 p3 P7-P10"
      }
@@ -5883,20 +5598,6 @@
        "opacity": [
         [
          0,
-         0
-        ],
-        [
-         [
-          "@B027",
-          0.6
-         ],
-         0.2
-        ],
-        [
-         [
-          "@B030",
-          9.903
-         ],
          0.2
         ],
         [
@@ -5904,159 +5605,11 @@
           "@B030",
           "beat_end"
          ],
-         0
+         0.2
         ]
        ]
       },
-      "why": "Scene-long carry: one held edge grade across B027, B028, B029, B030 so the kept legacy picture reads as one camera setup (arrows from the centre); centre 58% fully transparent, nothing over the action, fades in/out at the scene edges only.",
-      "children": [],
-      "src": "U3 APPROVED v5 p4-p5 P11-P19"
-     },
-     {
-      "id": "u3-s3-join-glow",
-      "type": "group",
-      "box": [
-       490,
-       260,
-       300,
-       200
-      ],
-      "time": [
-       0,
-       [
-        "@B030",
-        "beat_end"
-       ]
-      ],
-      "style": {
-       "background": "radial-gradient(ellipse at 50% 50%, rgba(255,196,110,0.55) 0%, rgba(0,0,0,0) 70%)",
-       "pointerEvents": "none"
-      },
-      "tracks": {
-       "opacity": [
-        [
-         0,
-         0
-        ],
-        [
-         [
-          "@B028",
-          -0.35
-         ],
-         0
-        ],
-        [
-         [
-          "@B028",
-          0
-         ],
-         0.18
-        ],
-        [
-         [
-          "@B028",
-          0.35
-         ],
-         0
-        ],
-        [
-         [
-          "@B029",
-          -0.35
-         ],
-         0
-        ],
-        [
-         [
-          "@B029",
-          0
-         ],
-         0.18
-        ],
-        [
-         [
-          "@B029",
-          0.35
-         ],
-         0
-        ],
-        [
-         [
-          "@B030",
-          -0.35
-         ],
-         0
-        ],
-        [
-         [
-          "@B030",
-          0
-         ],
-         0.18
-        ],
-        [
-         [
-          "@B030",
-          0.35
-         ],
-         0
-        ]
-       ]
-      },
-      "why": "Beat-join carry span: a faint glow at the scene's continuity anchor pulses only across each internal beat join (+/-0.35 s, peak track opacity 0.18 over a 0.50-alpha gradient (effective ~0.09)), tying the beats' kept pictures together without adding imagery, labels or a second copy of any cast/readout element.",
-      "children": [],
-      "src": "U3 APPROVED v5 p4-p5 P11-P19"
-     },
-     {
-      "id": "u3-s3-edge-transition",
-      "type": "group",
-      "box": [
-       0,
-       0,
-       1280,
-       720
-      ],
-      "time": [
-       0,
-       [
-        "@B030",
-        "beat_end"
-       ]
-      ],
-      "style": {
-       "background": "rgba(58,42,24,0.55)",
-       "pointerEvents": "none"
-      },
-      "tracks": {
-       "opacity": [
-        [
-         0,
-         0.1
-        ],
-        [
-         [
-          "@B027",
-          0.5
-         ],
-         0
-        ],
-        [
-         [
-          "@B030",
-          10.003
-         ],
-         0
-        ],
-        [
-         [
-          "@B030",
-          "beat_end"
-         ],
-         0.1
-        ]
-       ]
-      },
-      "why": "Scene-edge transition: a 0.10-opacity dip to the unit colour over the first/last 0.5 s, matched by the neighbouring scene's edge node, so the join is a soft hand-over rather than a look jump; strength set by how much the camera/idea actually changes at this scene's edges (held setups get the weakest dip).",
+      "why": "Scene-long carry: one held edge grade across B027, B028, B029, B030 so the kept legacy picture reads as one camera setup (arrows from the centre); centre 58% fully transparent, nothing over the action, fades in/out at the scene edges only. | U3-PERFECT-1430: held at 0.2 across scene joins (no 0.2->0->0.2 breathing at each join); fades in only at the unit start (B022) and out only at B035.1 end.",
       "children": [],
       "src": "U3 APPROVED v5 p4-p5 P11-P19"
      }
@@ -6099,20 +5652,6 @@
        "opacity": [
         [
          0,
-         0
-        ],
-        [
-         [
-          "@B031",
-          0.6
-         ],
-         0.2
-        ],
-        [
-         [
-          "@B033",
-          9.267
-         ],
          0.2
         ],
         [
@@ -6120,138 +5659,11 @@
           "@B033",
           "beat_end"
          ],
-         0
+         0.2
         ]
        ]
       },
-      "why": "Scene-long carry: one held edge grade across B031, B032, B033 so the kept legacy picture reads as one camera setup (fan of vessel words; keep that picture); centre 58% fully transparent, nothing over the action, fades in/out at the scene edges only.",
-      "children": [],
-      "src": "U3 APPROVED v5 p5-p6 P20-P25"
-     },
-     {
-      "id": "u3-s4-join-glow",
-      "type": "group",
-      "box": [
-       440,
-       220,
-       400,
-       260
-      ],
-      "time": [
-       0,
-       [
-        "@B033",
-        "beat_end"
-       ]
-      ],
-      "style": {
-       "background": "radial-gradient(ellipse at 50% 50%, rgba(255,196,110,0.55) 0%, rgba(0,0,0,0) 70%)",
-       "pointerEvents": "none"
-      },
-      "tracks": {
-       "opacity": [
-        [
-         0,
-         0
-        ],
-        [
-         [
-          "@B032",
-          -0.35
-         ],
-         0
-        ],
-        [
-         [
-          "@B032",
-          0
-         ],
-         0.18
-        ],
-        [
-         [
-          "@B032",
-          0.35
-         ],
-         0
-        ],
-        [
-         [
-          "@B033",
-          -0.35
-         ],
-         0
-        ],
-        [
-         [
-          "@B033",
-          0
-         ],
-         0.18
-        ],
-        [
-         [
-          "@B033",
-          0.35
-         ],
-         0
-        ]
-       ]
-      },
-      "why": "Beat-join carry span: a faint glow at the scene's continuity anchor pulses only across each internal beat join (+/-0.35 s, peak track opacity 0.18 over a 0.50-alpha gradient (effective ~0.09)), tying the beats' kept pictures together without adding imagery, labels or a second copy of any cast/readout element.",
-      "children": [],
-      "src": "U3 APPROVED v5 p5-p6 P20-P25"
-     },
-     {
-      "id": "u3-s4-edge-transition",
-      "type": "group",
-      "box": [
-       0,
-       0,
-       1280,
-       720
-      ],
-      "time": [
-       0,
-       [
-        "@B033",
-        "beat_end"
-       ]
-      ],
-      "style": {
-       "background": "rgba(58,42,24,0.55)",
-       "pointerEvents": "none"
-      },
-      "tracks": {
-       "opacity": [
-        [
-         0,
-         0.14
-        ],
-        [
-         [
-          "@B031",
-          0.5
-         ],
-         0
-        ],
-        [
-         [
-          "@B033",
-          9.367
-         ],
-         0
-        ],
-        [
-         [
-          "@B033",
-          "beat_end"
-         ],
-         0.14
-        ]
-       ]
-      },
-      "why": "Scene-edge transition: a 0.14-opacity dip to the unit colour over the first/last 0.5 s, matched by the neighbouring scene's edge node, so the join is a soft hand-over rather than a look jump; strength set by how much the camera/idea actually changes at this scene's edges (held setups get the weakest dip).",
+      "why": "Scene-long carry: one held edge grade across B031, B032, B033 so the kept legacy picture reads as one camera setup (fan of vessel words; keep that picture); centre 58% fully transparent, nothing over the action, fades in/out at the scene edges only. | U3-PERFECT-1430: held at 0.2 across scene joins (no 0.2->0->0.2 breathing at each join); fades in only at the unit start (B022) and out only at B035.1 end.",
       "children": [],
       "src": "U3 APPROVED v5 p5-p6 P20-P25"
      }
@@ -6294,13 +5706,6 @@
        "opacity": [
         [
          0,
-         0
-        ],
-        [
-         [
-          "@B034",
-          0.6
-         ],
          0.2
         ],
         [
@@ -6315,138 +5720,12 @@
           "@B035.1",
           "beat_end"
          ],
-         0
-        ]
-       ]
-      },
-      "why": "Scene-long carry: one held edge grade across B034, B035, B035.1 so the kept legacy picture reads as one camera setup (speedboat vs houseboat; speed needs its own direction); centre 58% fully transparent, nothing over the action, fades in/out at the scene edges only.",
-      "children": [],
-      "src": "U3 APPROVED v5 p7 P26-P30"
-     },
-     {
-      "id": "u3-s5-join-glow",
-      "type": "group",
-      "box": [
-       520,
-       240,
-       360,
-       240
-      ],
-      "time": [
-       0,
-       [
-        "@B035.1",
-        "beat_end"
-       ]
-      ],
-      "style": {
-       "background": "radial-gradient(ellipse at 50% 50%, rgba(255,196,110,0.55) 0%, rgba(0,0,0,0) 70%)",
-       "pointerEvents": "none"
-      },
-      "tracks": {
-       "opacity": [
-        [
          0,
-         0
-        ],
-        [
-         [
-          "@B035",
-          -0.35
-         ],
-         0
-        ],
-        [
-         [
-          "@B035",
-          0
-         ],
-         0.18
-        ],
-        [
-         [
-          "@B035",
-          0.35
-         ],
-         0
-        ],
-        [
-         [
-          "@B035.1",
-          -0.35
-         ],
-         0
-        ],
-        [
-         [
-          "@B035.1",
-          0
-         ],
-         0.18
-        ],
-        [
-         [
-          "@B035.1",
-          0.35
-         ],
-         0
+         "smooth"
         ]
        ]
       },
-      "why": "Beat-join carry span: a faint glow at the scene's continuity anchor pulses only across each internal beat join (+/-0.35 s, peak track opacity 0.18 over a 0.50-alpha gradient (effective ~0.09)), tying the beats' kept pictures together without adding imagery, labels or a second copy of any cast/readout element.",
-      "children": [],
-      "src": "U3 APPROVED v5 p7 P26-P30"
-     },
-     {
-      "id": "u3-s5-edge-transition",
-      "type": "group",
-      "box": [
-       0,
-       0,
-       1280,
-       720
-      ],
-      "time": [
-       0,
-       [
-        "@B035.1",
-        "beat_end"
-       ]
-      ],
-      "style": {
-       "background": "rgba(58,42,24,0.55)",
-       "pointerEvents": "none"
-      },
-      "tracks": {
-       "opacity": [
-        [
-         0,
-         0.08
-        ],
-        [
-         [
-          "@B034",
-          0.5
-         ],
-         0
-        ],
-        [
-         [
-          "@B035.1",
-          5.1
-         ],
-         0
-        ],
-        [
-         [
-          "@B035.1",
-          "beat_end"
-         ],
-         0.08
-        ]
-       ]
-      },
-      "why": "Scene-edge transition: a 0.08-opacity dip to the unit colour over the first/last 0.5 s, matched by the neighbouring scene's edge node, so the join is a soft hand-over rather than a look jump; strength set by how much the camera/idea actually changes at this scene's edges (held setups get the weakest dip).",
+      "why": "Scene-long carry: one held edge grade across B034, B035, B035.1 so the kept legacy picture reads as one camera setup (speedboat vs houseboat; speed needs its own direction); centre 58% fully transparent, nothing over the action, fades in/out at the scene edges only. | U3-PERFECT-1430: held at 0.2 across scene joins (no 0.2->0->0.2 breathing at each join); fades in only at the unit start (B022) and out only at B035.1 end.",
       "children": [],
       "src": "U3 APPROVED v5 p7 P26-P30"
      }

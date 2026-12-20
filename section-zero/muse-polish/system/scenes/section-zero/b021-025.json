@@ -61684,252 +61684,252 @@
          ],
          [
           187.81615,
-          0.198428,
+          0.198,
           "linear"
          ],
          [
           187.849483,
-          0.198794,
+          0.198,
           "linear"
          ],
          [
           187.882817,
-          0.199353,
+          0.198,
           "linear"
          ],
          [
           187.91615,
-          0.200143,
+          0.198,
           "linear"
          ],
          [
           187.949483,
-          0.201178,
+          0.198,
           "linear"
          ],
          [
           187.982817,
-          0.202446,
+          0.198,
           "linear"
          ],
          [
           188.01615,
-          0.203915,
+          0.198,
           "linear"
          ],
          [
           188.049483,
-          0.205543,
+          0.198,
           "linear"
          ],
          [
           188.082817,
-          0.207279,
+          0.198,
           "linear"
          ],
          [
           188.11615,
-          0.209079,
+          0.198,
           "linear"
          ],
          [
           188.149483,
-          0.210896,
+          0.198,
           "linear"
          ],
          [
           188.182817,
-          0.212689,
+          0.198,
           "linear"
          ],
          [
           188.21615,
-          0.214421,
+          0.198,
           "linear"
          ],
          [
           188.249483,
-          0.216052,
+          0.198,
           "linear"
          ],
          [
           188.282817,
-          0.217548,
+          0.198,
           "linear"
          ],
          [
           188.31615,
-          0.218884,
+          0.198,
           "linear"
          ],
          [
           188.349483,
-          0.220055,
+          0.198,
           "linear"
          ],
          [
           188.382817,
-          0.221074,
+          0.198,
           "linear"
          ],
          [
           188.41615,
-          0.221969,
+          0.198,
           "linear"
          ],
          [
           188.449483,
-          0.222774,
+          0.198,
           "linear"
          ],
          [
           188.482817,
-          0.223499,
+          0.198,
           "linear"
          ],
          [
           188.51615,
-          0.224142,
+          0.198,
           "linear"
          ],
          [
           188.549483,
-          0.224673,
+          0.198,
           "linear"
          ],
          [
           188.582817,
-          0.225049,
+          0.198,
           "linear"
          ],
          [
           188.61615,
-          0.225232,
+          0.198,
           "linear"
          ],
          [
           188.649483,
-          0.225192,
+          0.198,
           "linear"
          ],
          [
           188.682817,
-          0.224906,
+          0.198,
           "linear"
          ],
          [
           188.71615,
-          0.224362,
+          0.198,
           "linear"
          ],
          [
           188.749483,
-          0.223557,
+          0.198,
           "linear"
          ],
          [
           188.782817,
-          0.222494,
+          0.198,
           "linear"
          ],
          [
           188.81615,
-          0.221185,
+          0.198,
           "linear"
          ],
          [
           188.849483,
-          0.219647,
+          0.198,
           "linear"
          ],
          [
           188.882817,
-          0.217907,
+          0.198,
           "linear"
          ],
          [
           188.91615,
-          0.215994,
+          0.198,
           "linear"
          ],
          [
           188.949483,
-          0.213951,
+          0.198,
           "linear"
          ],
          [
           188.982817,
-          0.211838,
+          0.198,
           "linear"
          ],
          [
           189.01615,
-          0.209726,
+          0.198,
           "linear"
          ],
          [
           189.049483,
-          0.207688,
+          0.198,
           "linear"
          ],
          [
           189.082817,
-          0.20579,
+          0.198,
           "linear"
          ],
          [
           189.11615,
-          0.204084,
+          0.198,
           "linear"
          ],
          [
           189.149483,
-          0.202594,
+          0.198,
           "linear"
          ],
          [
           189.182817,
-          0.201335,
+          0.198,
           "linear"
          ],
          [
           189.21615,
-          0.200312,
+          0.198,
           "linear"
          ],
          [
           189.249483,
-          0.199516,
+          0.198,
           "linear"
          ],
          [
           189.282817,
-          0.198929,
+          0.198,
           "linear"
          ],
          [
           189.31615,
-          0.198529,
+          0.198,
           "linear"
          ],
          [
           189.349483,
-          0.198278,
+          0.198,
           "linear"
          ],
          [
           189.382817,
-          0.198131,
+          0.198,
           "linear"
          ],
          [
           189.41615,
-          0.198056,
+          0.198,
           "linear"
          ],
          [
           189.449483,
-          0.198021,
+          0.198,
           "linear"
          ],
          [
@@ -61952,7 +61952,7 @@
         ]
        }
       },
-      "why": "the modern yacht: on the line it stood at size 4; it leaves with the canoe, then comes back as a large modern yacht, slides right to the galleon's size and drops below the line (B021-B024) In B029 it swells by 14% and settles back (\"It's larger\"), anchored near its pin. J0055: B025 \"yacht\" pulse on this live sticker node; gain 0.198 = its rest scale, so the 0.10 pulse is +10 % relative. The ceramic views node (930405f) waits for the re-rendered tilt stills (J0041)."
+      "why": "the modern yacht: on the line it stood at size 4; it leaves with the canoe, then comes back as a large modern yacht, slides right to the galleon's size and drops below the line (B021-B024) J0055: B025 \"yacht\" pulse on this live sticker node; gain 0.198 = its rest scale, so the 0.10 pulse is +10 % relative. The ceramic views node (930405f) waits for the re-rendered tilt stills (J0041). | U3-PERFECT-1430 (Hadi 14:07 remove extra animations): the 14% B029 swell 187.8-189.6 removed (not in U3 v5 P17, which only darkens the yacht arrow; the word pulse on \"YACHT\" stays)."
      }
     ],
     "why": "the modern yacht: on the line it stood at size 4; it leaves with the canoe, then comes back as a large modern yacht, slides right to the galleon's size and drops below the line (B021-B024)"

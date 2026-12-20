@@ -9,7 +9,7 @@
    "id": "B026",
    "title": "From a line to a plane",
    "unit": "U03",
-   "purpose": "From a line to a plane \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "From a line to a plane — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
     "narration": "On the line, we could arrange these boats by size. On the plane, we can see how they compare both size and history.",
@@ -75,7 +75,7 @@
    "id": "B027",
    "title": "Draw from one center",
    "unit": "U03",
-   "purpose": "Draw from one center \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Draw from one center — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M04",
     "M07"
@@ -152,7 +152,7 @@
    "id": "B028",
    "title": "Canoe and kayak",
    "unit": "U03",
-   "purpose": "Canoe and kayak \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Canoe and kayak — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M07"
    ],
@@ -204,10 +204,10 @@
    "id": "B029",
    "title": "Two arrows point almost alike",
    "unit": "U03",
-   "purpose": "Two arrows point almost alike \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Two arrows point almost alike — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
-    "narration": "They point almost the same way. Now look at the yacht. It\u2019s larger, and its design is more recent. Its arrow points a different way.",
+    "narration": "They point almost the same way. Now look at the yacht. It’s larger, and its design is more recent. Its arrow points a different way.",
     "caption": "They point almost the same way. Now look at the yacht. It's larger, and its design is more recent. Its arrow points a different way.",
     "on_screen_text": [],
     "on_screen_text_note": "draft: needs Hadi - read from the cut frames"
@@ -270,7 +270,7 @@
     },
     {
      "id": "B029.w12",
-     "word": "It\u2019s",
+     "word": "It’s",
      "onset_s": 3.74
     },
     {
@@ -390,7 +390,7 @@
    "id": "B030",
    "title": "Why directions help",
    "unit": "U03",
-   "purpose": "Why directions help \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Why directions help — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M07"
    ],
@@ -646,55 +646,6 @@
     "type": "group",
     "why": "P054b+P054c one vocabulary: a point on the plane = one value on each axis. Dashed brown components (#604e2d 2.6 px, dash 6 4) and amber ticks/bars (arrow-amber). B027 shows it once for the galleon (single number -> two numbers -> arrow), B029 for the yacht (larger / more recent), B030 loses one number (ghosts on the size line) and gets both back for the canoe and kayak (in size, in history). Runs on the un-held film clock (cue keys L-w2x-*).",
     "children": [
-     {
-      "id": "size-line-echo",
-      "type": "path",
-      "path": {
-       "d": "M 285.00 489.50 L 1090.00 489.50",
-       "strokes": [
-        {
-         "color": "rgb(98,80,46)",
-         "width": 4,
-         "cap": "butt"
-        }
-       ]
-      },
-      "why": "the old one-number size line (B009-B020 picture, b021-025 size-line style) comes back on \"With ONE number\" and leaves on \"di-REC-tion\" (P054c 2b step 4/7)",
-      "tracks": {
-       "opacity": [
-        [
-         [
-          "w30-one",
-          -0.2
-         ],
-         0.0
-        ],
-        [
-         [
-          "w30-one",
-          0.25
-         ],
-         1.0,
-         "standard"
-        ],
-        [
-         [
-          "w30-direction",
-          -0.47
-         ],
-         1.0
-        ],
-        [
-         [
-          "w30-direction",
-          -0.02
-         ],
-         0.0,
-         "standard"
-        ]
-       ]
-      }
-     },
      {
       "id": "comp-galleon-size",
       "type": "path",
@@ -1096,242 +1047,6 @@
       }
      },
      {
-      "id": "ghost-canoe",
-      "type": "path",
-      "box": [
-       0,
-       0,
-       1,
-       1
-      ],
-      "path": {
-       "d": "M -5.50 0.00 a 5.50 2.60 0 1 0 11.00 0 a 5.50 2.60 0 1 0 -11.00 0",
-       "strokes": [
-        {
-         "color": "rgb(55,68,46)",
-         "width": 2
-        }
-       ]
-      },
-      "why": "ghost of the canoe's pin: drops straight onto the size axis on \"ONE number\" (only order on a line is left), rises back on \"di-REC-tion\" (P054c 2b step 4, 2c step 7)",
-      "tracks": {
-       "x": [
-        [
-         [
-          "w30-one",
-          -0.2
-         ],
-         463.92
-        ],
-        [
-         [
-          "w30-one",
-          0.25
-         ],
-         452.48,
-         "standard"
-        ],
-        [
-         [
-          "w30-direction",
-          -0.47
-         ],
-         452.48
-        ],
-        [
-         [
-          "w30-direction",
-          -0.02
-         ],
-         463.92,
-         "standard"
-        ]
-       ],
-       "y": [
-        [
-         [
-          "w30-one",
-          -0.2
-         ],
-         400.68
-        ],
-        [
-         [
-          "w30-one",
-          0.25
-         ],
-         489.23,
-         "standard"
-        ],
-        [
-         [
-          "w30-direction",
-          -0.47
-         ],
-         489.23
-        ],
-        [
-         [
-          "w30-direction",
-          -0.02
-         ],
-         400.68,
-         "standard"
-        ]
-       ],
-       "opacity": [
-        [
-         [
-          "w30-one",
-          -0.35
-         ],
-         0.0
-        ],
-        [
-         [
-          "w30-one",
-          -0.2
-         ],
-         0.6,
-         "linear"
-        ],
-        [
-         [
-          "w30-direction",
-          -0.02
-         ],
-         0.6
-        ],
-        [
-         [
-          "w30-direction",
-          0.13
-         ],
-         0.0,
-         "linear"
-        ]
-       ]
-      }
-     },
-     {
-      "id": "ghost-kayak",
-      "type": "path",
-      "box": [
-       0,
-       0,
-       1,
-       1
-      ],
-      "path": {
-       "d": "M -5.50 0.00 a 5.50 2.60 0 1 0 11.00 0 a 5.50 2.60 0 1 0 -11.00 0",
-       "strokes": [
-        {
-         "color": "rgb(55,68,46)",
-         "width": 2
-        }
-       ]
-      },
-      "why": "ghost of the kayak's pin: drops straight onto the size axis on \"ONE number\" (only order on a line is left), rises back on \"di-REC-tion\" (P054c 2b step 4, 2c step 7)",
-      "tracks": {
-       "x": [
-        [
-         [
-          "w30-one",
-          -0.133
-         ],
-         398.5
-        ],
-        [
-         [
-          "w30-one",
-          0.317
-         ],
-         382.82,
-         "standard"
-        ],
-        [
-         [
-          "w30-direction",
-          -0.47
-         ],
-         382.82
-        ],
-        [
-         [
-          "w30-direction",
-          -0.02
-         ],
-         398.5,
-         "standard"
-        ]
-       ],
-       "y": [
-        [
-         [
-          "w30-one",
-          -0.133
-         ],
-         396.24
-        ],
-        [
-         [
-          "w30-one",
-          0.317
-         ],
-         489.25,
-         "standard"
-        ],
-        [
-         [
-          "w30-direction",
-          -0.47
-         ],
-         489.25
-        ],
-        [
-         [
-          "w30-direction",
-          -0.02
-         ],
-         396.24,
-         "standard"
-        ]
-       ],
-       "opacity": [
-        [
-         [
-          "w30-one",
-          -0.283
-         ],
-         0.0
-        ],
-        [
-         [
-          "w30-one",
-          -0.133
-         ],
-         0.6,
-         "linear"
-        ],
-        [
-         [
-          "w30-direction",
-          -0.02
-         ],
-         0.6
-        ],
-        [
-         [
-          "w30-direction",
-          0.13
-         ],
-         0.0,
-         "linear"
-        ]
-       ]
-      }
-     },
-     {
       "id": "order-chevron",
       "type": "path",
       "box": [
@@ -1640,7 +1355,7 @@
           ]
          ]
         },
-        "why": "arrow head locked to the shaft tip (same keys, same ease); hidden for the first 2 frames, so it never pops ahead of the shaft | U3U4-ARROWS-BL (Hadi 2026-12-20 R-ARROWS-BLENDER/R-CONTINUITY): this part is now a Blender render of the same geometry from the single source u3u4_arrows.py (object family u3-size-arrows/u3u4-boat-rays); tracks unchanged (draw -> revealRight, same keys), look = the approved flat brown stroke."
+        "why": "arrow head locked to the shaft tip (same keys, same ease); hidden for the first 2 frames, so it never pops ahead of the shaft | U3U4-ARROWS-BL (Hadi 2026-12-20 R-ARROWS-BLENDER/R-CONTINUITY): this part is now a Blender render of the same geometry from the single source u3u4_arrows.py (object family u3-size-arrows/u3u4-boat-rays); tracks unchanged (draw -> revealRight, same keys), look = the approved flat brown stroke. | U3-PERFECT-1430: deliberate head size (HEADS table in u3u4_arrows.py; Hadi 14:07 arrowheads deliberate and visible at phone size); tip unchanged, box/tracks shifted +0.00,+0.00 for the new canvas offset."
        }
       ]
      },
@@ -1882,7 +1597,7 @@
           ]
          ]
         },
-        "why": "arrow head locked to the shaft tip (same keys, same ease); hidden for the first 2 frames, so it never pops ahead of the shaft | U3U4-ARROWS-BL (Hadi 2026-12-20 R-ARROWS-BLENDER/R-CONTINUITY): this part is now a Blender render of the same geometry from the single source u3u4_arrows.py (object family u3-size-arrows/u3u4-boat-rays); tracks unchanged (draw -> revealRight, same keys), look = the approved flat brown stroke."
+        "why": "arrow head locked to the shaft tip (same keys, same ease); hidden for the first 2 frames, so it never pops ahead of the shaft | U3U4-ARROWS-BL (Hadi 2026-12-20 R-ARROWS-BLENDER/R-CONTINUITY): this part is now a Blender render of the same geometry from the single source u3u4_arrows.py (object family u3-size-arrows/u3u4-boat-rays); tracks unchanged (draw -> revealRight, same keys), look = the approved flat brown stroke. | U3-PERFECT-1430: deliberate head size (HEADS table in u3u4_arrows.py; Hadi 14:07 arrowheads deliberate and visible at phone size); tip unchanged, box/tracks shifted +0.00,+0.00 for the new canvas offset."
        }
       ]
      },
@@ -2099,7 +1814,7 @@
           ]
          ]
         },
-        "why": "arrow head locked to the shaft tip (same keys, same ease); hidden for the first 2 frames, so it never pops ahead of the shaft | U3U4-ARROWS-BL (Hadi 2026-12-20 R-ARROWS-BLENDER/R-CONTINUITY): this part is now a Blender render of the same geometry from the single source u3u4_arrows.py (object family u3-size-arrows/u3u4-boat-rays); tracks unchanged (draw -> revealRight, same keys), look = the approved flat brown stroke."
+        "why": "arrow head locked to the shaft tip (same keys, same ease); hidden for the first 2 frames, so it never pops ahead of the shaft | U3U4-ARROWS-BL (Hadi 2026-12-20 R-ARROWS-BLENDER/R-CONTINUITY): this part is now a Blender render of the same geometry from the single source u3u4_arrows.py (object family u3-size-arrows/u3u4-boat-rays); tracks unchanged (draw -> revealRight, same keys), look = the approved flat brown stroke. | U3-PERFECT-1430: deliberate head size (HEADS table in u3u4_arrows.py; Hadi 14:07 arrowheads deliberate and visible at phone size); tip unchanged, box/tracks shifted +0.00,+0.00 for the new canvas offset."
        }
       ]
      },
@@ -2487,8 +2202,8 @@
         "type": "image",
         "asset": "bl-arrow-kayak-head",
         "box": [
-         -6.0,
-         -12.5,
+         -22.0,
+         -20.0,
          360,
          220
         ],
@@ -2496,272 +2211,272 @@
          "x": [
           [
            192.782817,
-           -22.0
+           -38.0
           ],
           [
            192.81615,
-           -7.947006,
+           -23.947,
            "linear"
           ],
           [
            192.849483,
-           -3.3693,
+           -19.3693,
            "linear"
           ],
           [
            192.882817,
-           1.4725000000000001,
+           -14.5275,
            "linear"
           ],
           [
            192.91615,
-           6.419499999999999,
+           -9.5805,
            "linear"
           ],
           [
            192.949483,
-           11.298100000000002,
+           -4.7019,
            "linear"
           ],
           [
            192.982817,
-           15.9942,
+           -0.0058,
            "linear"
           ],
           [
            193.01615,
-           20.4511,
+           4.4511,
            "linear"
           ],
           [
            193.049483,
-           24.6611,
+           8.6611,
            "linear"
           ],
           [
            193.082817,
-           28.6618,
+           12.6618,
            "linear"
           ],
           [
            193.11615,
-           32.5348,
+           16.5348,
            "linear"
           ],
           [
            193.149483,
-           36.3967,
+           20.3967,
            "linear"
           ],
           [
            193.182817,
-           40.4143,
+           24.4143,
            "linear"
           ],
           [
            193.21615,
-           44.7608,
+           28.7608,
            "linear"
           ],
           [
            193.249483,
-           49.6066,
+           33.6066,
            "linear"
           ],
           [
            193.282817,
-           55.096,
+           39.096,
            "linear"
           ],
           [
            193.31615,
-           61.3279,
+           45.3279,
            "linear"
           ],
           [
            193.349483,
-           68.3451,
+           52.3451,
            "linear"
           ],
           [
            193.382817,
-           76.1339,
+           60.1339,
            "linear"
           ],
           [
            193.41615,
-           84.6315,
+           68.6315,
            "linear"
           ],
           [
            193.449483,
-           93.7403,
+           77.7403,
            "linear"
           ],
           [
            193.482817,
-           103.3436,
+           87.3436,
            "linear"
           ],
           [
            193.51615,
-           113.3197,
+           97.3197,
            "linear"
           ],
           [
            193.549483,
-           123.553,
+           107.553,
            "linear"
           ],
           [
            193.582817,
-           133.9393,
+           117.9393,
            "linear"
           ],
           [
            193.61615,
-           144.3882,
+           128.3882,
            "linear"
           ],
           [
            193.649483,
-           154.8217,
+           138.8217,
            "linear"
           ],
           [
            193.682817,
-           165.1714,
+           149.1714,
            "linear"
           ],
           [
            193.71615,
-           175.3748,
+           159.3748,
            "linear"
           ],
           [
            193.749483,
-           185.3715,
+           169.3715,
            "linear"
           ],
           [
            193.782817,
-           195.1004,
+           179.1004,
            "linear"
           ],
           [
            193.81615,
-           204.4982,
+           188.4982,
            "linear"
           ],
           [
            193.849483,
-           213.4987,
+           197.4987,
            "linear"
           ],
           [
            193.882817,
-           222.0341,
+           206.0341,
            "linear"
           ],
           [
            193.91615,
-           230.0367,
+           214.0367,
            "linear"
           ],
           [
            193.949483,
-           237.442,
+           221.442,
            "linear"
           ],
           [
            193.982817,
-           244.192,
+           228.192,
            "linear"
           ],
           [
            194.01615,
-           250.2396,
+           234.2396,
            "linear"
           ],
           [
            194.049483,
-           255.55259999999998,
+           239.5526,
            "linear"
           ],
           [
            194.082817,
-           260.1183,
+           244.1183,
            "linear"
           ],
           [
            194.11615,
-           263.9463,
+           247.9463,
            "linear"
           ],
           [
            194.149483,
-           267.0704,
+           251.0704,
            "linear"
           ],
           [
            194.182817,
-           269.547,
+           253.547,
            "linear"
           ],
           [
            194.21615,
-           271.451,
+           255.451,
            "linear"
           ],
           [
            194.249483,
-           272.8696,
+           256.8696,
            "linear"
           ],
           [
            194.282817,
-           273.8941,
+           257.8941,
            "linear"
           ],
           [
            194.31615,
-           274.6133,
+           258.6133,
            "linear"
           ],
           [
            194.349483,
-           275.1064,
+           259.1064,
            "linear"
           ],
           [
            194.382817,
-           275.4394,
+           259.4394,
            "linear"
           ],
           [
            194.41615,
-           275.6638,
+           259.6638,
            "linear"
           ],
           [
            194.449483,
-           275.8163,
+           259.8163,
            "linear"
           ],
           [
            194.482817,
-           275.9217,
+           259.9217,
            "linear"
           ],
           [
            194.51615,
-           276.131,
+           260.131,
            "linear"
           ]
          ],
-         "y": -12.5
+         "y": -20.0
         },
-        "why": "the head rides the growing tip | U3U4-ARROWS-BL (Hadi 2026-12-20 R-ARROWS-BLENDER/R-CONTINUITY): this part is now a Blender render of the same geometry from the single source u3u4_arrows.py (object family u3-size-arrows/u3u4-boat-rays); tracks unchanged (draw -> revealRight, same keys), look = the approved flat brown stroke."
+        "why": "the head rides the growing tip | U3U4-ARROWS-BL (Hadi 2026-12-20 R-ARROWS-BLENDER/R-CONTINUITY): this part is now a Blender render of the same geometry from the single source u3u4_arrows.py (object family u3-size-arrows/u3u4-boat-rays); tracks unchanged (draw -> revealRight, same keys), look = the approved flat brown stroke. | U3-PERFECT-1430: deliberate head size (HEADS table in u3u4_arrows.py; Hadi 14:07 arrowheads deliberate and visible at phone size); tip unchanged, box/tracks shifted -16.00,-7.50 for the new canvas offset."
        }
       ]
      },
@@ -3039,8 +2754,8 @@
         "type": "image",
         "asset": "bl-arrow-canoe-head",
         "box": [
-         -6.0,
-         -11.83,
+         -22.0,
+         -19.33,
          360,
          220
         ],
@@ -3048,77 +2763,77 @@
          "x": [
           [
            192.782817,
-           -22.0
+           -38.0
           ],
           [
            192.81615,
-           -5.046,
+           -21.046,
            "linear"
           ],
           [
            192.949483,
-           16.8958,
+           0.8958,
            "linear"
           ],
           [
            193.149483,
-           61.7334,
+           45.7334,
            "linear"
           ],
           [
            193.21615,
-           78.9052,
+           62.9052,
            "linear"
           ],
           [
            193.249483,
-           86.5372,
+           70.5372,
            "linear"
           ],
           [
            193.282817,
-           97.0311,
+           81.0311,
            "linear"
           ],
           [
            193.449483,
-           139.9607,
+           123.9607,
            "linear"
           ],
           [
            193.549483,
-           163.8105,
+           147.8105,
            "linear"
           ],
           [
            193.71615,
-           195.2922,
+           179.2922,
            "linear"
           ],
           [
            193.782817,
-           205.7861,
+           189.7861,
            "linear"
           ],
           [
            193.81615,
-           209.6021,
+           193.6021,
            "linear"
           ],
           [
            193.91615,
-           214.372,
+           198.372,
            "linear"
           ],
           [
            194.51615,
-           214.372,
+           198.372,
            "linear"
           ]
          ],
-         "y": -11.83
+         "y": -19.33
         },
-        "why": "the head rides the growing tip | U3U4-ARROWS-BL (Hadi 2026-12-20 R-ARROWS-BLENDER/R-CONTINUITY): this part is now a Blender render of the same geometry from the single source u3u4_arrows.py (object family u3-size-arrows/u3u4-boat-rays); tracks unchanged (draw -> revealRight, same keys), look = the approved flat brown stroke."
+        "why": "the head rides the growing tip | U3U4-ARROWS-BL (Hadi 2026-12-20 R-ARROWS-BLENDER/R-CONTINUITY): this part is now a Blender render of the same geometry from the single source u3u4_arrows.py (object family u3-size-arrows/u3u4-boat-rays); tracks unchanged (draw -> revealRight, same keys), look = the approved flat brown stroke. | U3-PERFECT-1430: deliberate head size (HEADS table in u3u4_arrows.py; Hadi 14:07 arrowheads deliberate and visible at phone size); tip unchanged, box/tracks shifted -16.00,-7.50 for the new canvas offset."
        }
       ]
      },
@@ -3335,8 +3050,8 @@
         "type": "image",
         "asset": "bl-arrow-yacht-again-head",
         "box": [
-         -6.0,
-         -12.3,
+         -22.0,
+         -19.8,
          360,
          220
         ],
@@ -3344,202 +3059,202 @@
          "x": [
           [
            199.31615,
-           -22.0
+           -38.0
           ],
           [
            199.349483,
-           -4.935127,
+           -20.9351,
            "linear"
           ],
           [
            199.382817,
-           1.471381,
+           -14.5286,
            "linear"
           ],
           [
            199.41615,
-           8.785578,
+           -7.2144,
            "linear"
           ],
           [
            199.449483,
-           16.840917,
+           0.8409,
            "linear"
           ],
           [
            199.482817,
-           25.51502,
+           9.515,
            "linear"
           ],
           [
            199.51615,
-           34.743955,
+           18.744,
            "linear"
           ],
           [
            199.549483,
-           44.494702,
+           28.4947,
            "linear"
           ],
           [
            199.582817,
-           54.745406,
+           38.7454,
            "linear"
           ],
           [
            199.61615,
-           65.462768,
+           49.4628,
            "linear"
           ],
           [
            199.649483,
-           76.596566,
+           60.5966,
            "linear"
           ],
           [
            199.682817,
-           88.082098,
+           72.0821,
            "linear"
           ],
           [
            199.71615,
-           99.850175,
+           83.8502,
            "linear"
           ],
           [
            199.749483,
-           111.81974,
+           95.8197,
            "linear"
           ],
           [
            199.782817,
-           123.897389,
+           107.8974,
            "linear"
           ],
           [
            199.81615,
-           135.991238,
+           119.9912,
            "linear"
           ],
           [
            199.849483,
-           148.018509,
+           132.0185,
            "linear"
           ],
           [
            199.882817,
-           159.927621,
+           143.9276,
            "linear"
           ],
           [
            199.91615,
-           171.673369,
+           155.6734,
            "linear"
           ],
           [
            199.949483,
-           183.21798,
+           167.218,
            "linear"
           ],
           [
            199.982817,
-           194.500139,
+           178.5001,
            "linear"
           ],
           [
            200.01615,
-           205.428652,
+           189.4287,
            "linear"
           ],
           [
            200.049483,
-           215.91135,
+           199.9113,
            "linear"
           ],
           [
            200.082817,
-           225.854642,
+           209.8546,
            "linear"
           ],
           [
            200.11615,
-           235.189724,
+           219.1897,
            "linear"
           ],
           [
            200.149483,
-           243.867653,
+           227.8677,
            "linear"
           ],
           [
            200.182817,
-           251.853653,
+           235.8537,
            "linear"
           ],
           [
            200.21615,
-           259.102327,
+           243.1023,
            "linear"
           ],
           [
            200.249483,
-           265.55823,
+           249.5582,
            "linear"
           ],
           [
            200.282817,
-           271.161752,
+           255.1618,
            "linear"
           ],
           [
            200.31615,
-           275.863044,
+           259.863,
            "linear"
           ],
           [
            200.349483,
-           279.649528,
+           263.6495,
            "linear"
           ],
           [
            200.382817,
-           282.550989,
+           266.551,
            "linear"
           ],
           [
            200.41615,
-           284.650179,
+           268.6502,
            "linear"
           ],
           [
            200.449483,
-           286.072906,
+           270.0729,
            "linear"
           ],
           [
            200.482817,
-           286.97177,
+           270.9718,
            "linear"
           ],
           [
            200.51615,
-           287.493891,
+           271.4939,
            "linear"
           ],
           [
            200.549483,
-           287.774734,
+           271.7747,
            "linear"
           ],
           [
            200.582817,
-           288.0,
+           272.0,
            "linear"
           ]
          ],
-         "y": -12.3
+         "y": -19.8
         },
-        "why": "the head rides the growing tip | U3U4-ARROWS-BL (Hadi 2026-12-20 R-ARROWS-BLENDER/R-CONTINUITY): this part is now a Blender render of the same geometry from the single source u3u4_arrows.py (object family u3-size-arrows/u3u4-boat-rays); tracks unchanged (draw -> revealRight, same keys), look = the approved flat brown stroke."
+        "why": "the head rides the growing tip | U3U4-ARROWS-BL (Hadi 2026-12-20 R-ARROWS-BLENDER/R-CONTINUITY): this part is now a Blender render of the same geometry from the single source u3u4_arrows.py (object family u3-size-arrows/u3u4-boat-rays); tracks unchanged (draw -> revealRight, same keys), look = the approved flat brown stroke. | U3-PERFECT-1430: deliberate head size (HEADS table in u3u4_arrows.py; Hadi 14:07 arrowheads deliberate and visible at phone size); tip unchanged, box/tracks shifted -16.00,-7.50 for the new canvas offset."
        }
       ]
      },
@@ -15703,7 +15418,7 @@
    "amount": 0.1,
    "attack": 0.15,
    "release": 0.2,
-   "mention": "B029 \"Now look at the YACHT\": /j/ onset 189.6965 scene on playing take ravi-b029 (placeholder-ravi/B029_almost-the-same-way.wav, MIXED + RAVI ONLY, Hadi take held) @187.0065, file 2.690 s \u00b125 ms: schwa F2 ~1.8 kHz, F1 drops to ~190 Hz at 2.665, F2 palatal plateau ~2.37-2.45 kHz from 2.690, vowel F1 rise 2.795 (row 6153; was 189.7265 = file 2.720, the 400-2500 Hz floor). Replaces the ring node pulse-yacht and drops pulse-origin (arrows not on screen yet). ATOM-PULSE-P4P5-B029-B035",
+   "mention": "B029 \"Now look at the YACHT\": /j/ onset 189.6965 scene on playing take ravi-b029 (placeholder-ravi/B029_almost-the-same-way.wav, MIXED + RAVI ONLY, Hadi take held) @187.0065, file 2.690 s ±25 ms: schwa F2 ~1.8 kHz, F1 drops to ~190 Hz at 2.665, F2 palatal plateau ~2.37-2.45 kHz from 2.690, vowel F1 rise 2.795 (row 6153; was 189.7265 = file 2.720, the 400-2500 Hz floor). Replaces the ring node pulse-yacht and drops pulse-origin (arrows not on screen yet). ATOM-PULSE-P4P5-B029-B035",
    "sync": "peak = at + attack = 189.6765 = onset - 20 ms (Hadi pulse rule; PLN-PULSE-RETIME P4). Re-measure if the Hadi clone take replaces the Ravi take."
   }
  },
@@ -15926,16 +15641,16 @@
    "sha256": "f0769e00b4e10111706b395032f3ca1edd72e2564685c82ba11bee3c0d31b906",
    "object": "u3-size-arrows",
    "kind": "blender",
-   "source_sha256": "dc76c94cb2f6cb2984c77a8eec59fefb8c2cd07ec995956a37e50727a637ddb7",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
    "source": "u3u4_arrows.py",
    "note": "Blender render (arrow factory, flat emission) of arrow-galleon-shaft"
   },
   "bl-arrow-galleon-head": {
    "src": "assets/unit-03/arrows-blender/bl-arrow-galleon-head.png",
-   "sha256": "29bc254f3e2e804e798630b146f6aa9c529785705d31492fdef2572e149d8bf5",
+   "sha256": "dbf4b19199914332e63e1f74b79ee7d7cbe1abede29a8c12214dcbf1b5e05c26",
    "object": "u3-size-arrows",
    "kind": "blender",
-   "source_sha256": "dc76c94cb2f6cb2984c77a8eec59fefb8c2cd07ec995956a37e50727a637ddb7",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
    "source": "u3u4_arrows.py",
    "note": "Blender render (arrow factory, flat emission) of arrow-galleon-head"
   },
@@ -15944,16 +15659,16 @@
    "sha256": "14b306809738c1972c6d88078c2fd8b7d79d677dbdb37bd3c7d8837fafd9c218",
    "object": "u3-size-arrows",
    "kind": "blender",
-   "source_sha256": "dc76c94cb2f6cb2984c77a8eec59fefb8c2cd07ec995956a37e50727a637ddb7",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
    "source": "u3u4_arrows.py",
    "note": "Blender render (arrow factory, flat emission) of arrow-yacht-shaft"
   },
   "bl-arrow-yacht-head": {
    "src": "assets/unit-03/arrows-blender/bl-arrow-yacht-head.png",
-   "sha256": "3954957cc928621888ce1a447b976eb1ee210eaf94b702c4fb311f859cc9f916",
+   "sha256": "7907caaf97b0ca45335cb589948f493da1bd82dd5f78f9e3753e8f89fb15daa4",
    "object": "u3-size-arrows",
    "kind": "blender",
-   "source_sha256": "dc76c94cb2f6cb2984c77a8eec59fefb8c2cd07ec995956a37e50727a637ddb7",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
    "source": "u3u4_arrows.py",
    "note": "Blender render (arrow factory, flat emission) of arrow-yacht-head"
   },
@@ -15962,16 +15677,16 @@
    "sha256": "ed32c32bbbb2d2a072e87a1bec819a1be8b0ae74891b9f9167d7c5e2d2f3457f",
    "object": "u3-size-arrows",
    "kind": "blender",
-   "source_sha256": "dc76c94cb2f6cb2984c77a8eec59fefb8c2cd07ec995956a37e50727a637ddb7",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
    "source": "u3u4_arrows.py",
    "note": "Blender render (arrow factory, flat emission) of arrow-runabout-shaft"
   },
   "bl-arrow-runabout-head": {
    "src": "assets/unit-03/arrows-blender/bl-arrow-runabout-head.png",
-   "sha256": "1a3b36f6f5cc0b4eec9facb871f8d8994ea4ee1c8ec63ee90f4f7a43cfe2a0e7",
+   "sha256": "84d6a4f65e9ed749af14b9f9a85cf4a43d233a28613ee6e2a93ecf294853670a",
    "object": "u3-size-arrows",
    "kind": "blender",
-   "source_sha256": "dc76c94cb2f6cb2984c77a8eec59fefb8c2cd07ec995956a37e50727a637ddb7",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
    "source": "u3u4_arrows.py",
    "note": "Blender render (arrow factory, flat emission) of arrow-runabout-head"
   },
@@ -15980,7 +15695,7 @@
    "sha256": "d397f7940f8b5ab867b73d508e373dd631332ab35a17b46d0294e8a39cadec48",
    "object": "u3-size-arrows",
    "kind": "blender",
-   "source_sha256": "dc76c94cb2f6cb2984c77a8eec59fefb8c2cd07ec995956a37e50727a637ddb7",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
    "source": "u3u4_arrows.py",
    "note": "Blender render (arrow factory, flat emission) of arrow-kayak-shaft"
   },
@@ -15989,16 +15704,16 @@
    "sha256": "22564f515454d19ca9186e6789e7756fc2cb1d979e1495fea8efb0bca722c3b6",
    "object": "u3-size-arrows",
    "kind": "blender",
-   "source_sha256": "dc76c94cb2f6cb2984c77a8eec59fefb8c2cd07ec995956a37e50727a637ddb7",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
    "source": "u3u4_arrows.py",
    "note": "Blender render (arrow factory, flat emission) of arrow-kayak-stripe"
   },
   "bl-arrow-kayak-head": {
    "src": "assets/unit-03/arrows-blender/bl-arrow-kayak-head.png",
-   "sha256": "e4438448fdc6767b402af68fb12b8614a0b7bd71f5633af080fe909eb606ead1",
+   "sha256": "673753827579578501448df735c2069b0fd5c2d6a238fcfc0c17753ca2416b59",
    "object": "u3-size-arrows",
    "kind": "blender",
-   "source_sha256": "dc76c94cb2f6cb2984c77a8eec59fefb8c2cd07ec995956a37e50727a637ddb7",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
    "source": "u3u4_arrows.py",
    "note": "Blender render (arrow factory, flat emission) of arrow-kayak-head"
   },
@@ -16007,7 +15722,7 @@
    "sha256": "f688ea9dec0996d24bf577573e522e8eea6e4b6aad1240a96cabd22af4d333f1",
    "object": "u3-size-arrows",
    "kind": "blender",
-   "source_sha256": "dc76c94cb2f6cb2984c77a8eec59fefb8c2cd07ec995956a37e50727a637ddb7",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
    "source": "u3u4_arrows.py",
    "note": "Blender render (arrow factory, flat emission) of arrow-canoe-shaft"
   },
@@ -16016,16 +15731,16 @@
    "sha256": "9da3afcb2971b7e85d9ba9871d6671c34155f6444ebe771349ce0f00093a44f2",
    "object": "u3-size-arrows",
    "kind": "blender",
-   "source_sha256": "dc76c94cb2f6cb2984c77a8eec59fefb8c2cd07ec995956a37e50727a637ddb7",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
    "source": "u3u4_arrows.py",
    "note": "Blender render (arrow factory, flat emission) of arrow-canoe-stripe"
   },
   "bl-arrow-canoe-head": {
    "src": "assets/unit-03/arrows-blender/bl-arrow-canoe-head.png",
-   "sha256": "752d72a02458a10422b8a7fa8d63036e578a5f23c8e1099c8d4fdaf094e2c085",
+   "sha256": "5ad445d35886bcdda9e18b5c3c412eed97f3cc8d282c530fb2ca9e39f7f558e7",
    "object": "u3-size-arrows",
    "kind": "blender",
-   "source_sha256": "dc76c94cb2f6cb2984c77a8eec59fefb8c2cd07ec995956a37e50727a637ddb7",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
    "source": "u3u4_arrows.py",
    "note": "Blender render (arrow factory, flat emission) of arrow-canoe-head"
   },
@@ -16034,286 +15749,286 @@
    "sha256": "27b86235cb63bb63e2429bc57b108c6aaf80488fdce65d566e6dbed61b67a0fd",
    "object": "u3-size-arrows",
    "kind": "blender",
-   "source_sha256": "dc76c94cb2f6cb2984c77a8eec59fefb8c2cd07ec995956a37e50727a637ddb7",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
    "source": "u3u4_arrows.py",
    "note": "Blender render (arrow factory, flat emission) of arrow-yacht-again-shaft"
   },
   "bl-arrow-yacht-again-head": {
    "src": "assets/unit-03/arrows-blender/bl-arrow-yacht-again-head.png",
-   "sha256": "702a8e2883f5ce588abedaf59efa37939d9b3d98effd7896ddf943d5ec3ab6fc",
+   "sha256": "55f0aec88f4cd7079cca0ceab14991033b0507667106c8630de98c24f8d610e5",
    "object": "u3-size-arrows",
    "kind": "blender",
-   "source_sha256": "dc76c94cb2f6cb2984c77a8eec59fefb8c2cd07ec995956a37e50727a637ddb7",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
    "source": "u3u4_arrows.py",
    "note": "Blender render (arrow factory, flat emission) of arrow-yacht-again-head"
   },
   "bl-morph-b031-00": {
    "src": "assets/unit-03/arrows-blender/bl-morph-b031-00.png",
-   "sha256": "7c62d42e2005184f7cde810765169fab469e8e8676c909c49e4d3f1931d2acba",
+   "sha256": "1b05c2e85b64607df2f649920bb97e925208dd5167984f5f86102a9bc4310410",
    "object": "u3-size-arrows",
    "kind": "blender",
-   "source_sha256": "dc76c94cb2f6cb2984c77a8eec59fefb8c2cd07ec995956a37e50727a637ddb7",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
    "source": "u3u4_arrows.py",
    "note": "B031 handover morph step 0/29 (size arrows -> thin rays, same object)"
   },
   "bl-morph-b031-01": {
    "src": "assets/unit-03/arrows-blender/bl-morph-b031-01.png",
-   "sha256": "140d107d33768e90e3e1b37f0f6235e4425f8192d138fb28c1b29ac709d87538",
+   "sha256": "f2a7e0b074826b9e0d1e175d5d5ee14c801350367adde63024b814b189f4389d",
    "object": "u3-size-arrows",
    "kind": "blender",
-   "source_sha256": "dc76c94cb2f6cb2984c77a8eec59fefb8c2cd07ec995956a37e50727a637ddb7",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
    "source": "u3u4_arrows.py",
    "note": "B031 handover morph step 1/29 (size arrows -> thin rays, same object)"
   },
   "bl-morph-b031-02": {
    "src": "assets/unit-03/arrows-blender/bl-morph-b031-02.png",
-   "sha256": "ca8ba9eb613691c299acdc03bf7cb85947c9d7599df31d8d7bd01500d50baf19",
+   "sha256": "69361f97b44ef5d5e03077ec5d1b8ed4449cf53e1e54315964b1e2b686fe5663",
    "object": "u3-size-arrows",
    "kind": "blender",
-   "source_sha256": "dc76c94cb2f6cb2984c77a8eec59fefb8c2cd07ec995956a37e50727a637ddb7",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
    "source": "u3u4_arrows.py",
    "note": "B031 handover morph step 2/29 (size arrows -> thin rays, same object)"
   },
   "bl-morph-b031-03": {
    "src": "assets/unit-03/arrows-blender/bl-morph-b031-03.png",
-   "sha256": "c8d20e4b980147d17d25150d55fc3c1ccfc8819164330d36c4d23faa8253b275",
+   "sha256": "f143ed77a95be11384b0aa17d97977ffc57677b97e98c71918d96953f3d4051a",
    "object": "u3-size-arrows",
    "kind": "blender",
-   "source_sha256": "dc76c94cb2f6cb2984c77a8eec59fefb8c2cd07ec995956a37e50727a637ddb7",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
    "source": "u3u4_arrows.py",
    "note": "B031 handover morph step 3/29 (size arrows -> thin rays, same object)"
   },
   "bl-morph-b031-04": {
    "src": "assets/unit-03/arrows-blender/bl-morph-b031-04.png",
-   "sha256": "ce4775843638072b9075bcf518ac3f7306d0bf0151b139f680ca3f7422b26d5e",
+   "sha256": "fa3d7d0fd4d9aacecb5874e195f9a45170ab43afa3315967cad622cee1dd8f96",
    "object": "u3-size-arrows",
    "kind": "blender",
-   "source_sha256": "dc76c94cb2f6cb2984c77a8eec59fefb8c2cd07ec995956a37e50727a637ddb7",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
    "source": "u3u4_arrows.py",
    "note": "B031 handover morph step 4/29 (size arrows -> thin rays, same object)"
   },
   "bl-morph-b031-05": {
    "src": "assets/unit-03/arrows-blender/bl-morph-b031-05.png",
-   "sha256": "1937329536a2f2e18fb71163dc2771837d1753f8603769583630e19ae0317dcf",
+   "sha256": "548bd9d95e3205037430b168c088344669cacebd2169fbcd5fd9b800cf1b3a02",
    "object": "u3-size-arrows",
    "kind": "blender",
-   "source_sha256": "dc76c94cb2f6cb2984c77a8eec59fefb8c2cd07ec995956a37e50727a637ddb7",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
    "source": "u3u4_arrows.py",
    "note": "B031 handover morph step 5/29 (size arrows -> thin rays, same object)"
   },
   "bl-morph-b031-06": {
    "src": "assets/unit-03/arrows-blender/bl-morph-b031-06.png",
-   "sha256": "445e8b0929bc9ebc6b5efc3e4d24666d92768c0173c1f86b4c3f53b7626fc63a",
+   "sha256": "a820fbb27922f8bb3a8c8b378cf63ac95936dab85531a7aa54d323fc0682ecd2",
    "object": "u3-size-arrows",
    "kind": "blender",
-   "source_sha256": "dc76c94cb2f6cb2984c77a8eec59fefb8c2cd07ec995956a37e50727a637ddb7",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
    "source": "u3u4_arrows.py",
    "note": "B031 handover morph step 6/29 (size arrows -> thin rays, same object)"
   },
   "bl-morph-b031-07": {
    "src": "assets/unit-03/arrows-blender/bl-morph-b031-07.png",
-   "sha256": "eebfce034152befe3ec8f489e2e680847adcb0589e2e3a60ffceefd578210570",
+   "sha256": "4e764f34f3e2bc03af2ba537ec246bc4715d95c63017c5381134ba2339b8cd7f",
    "object": "u3-size-arrows",
    "kind": "blender",
-   "source_sha256": "dc76c94cb2f6cb2984c77a8eec59fefb8c2cd07ec995956a37e50727a637ddb7",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
    "source": "u3u4_arrows.py",
    "note": "B031 handover morph step 7/29 (size arrows -> thin rays, same object)"
   },
   "bl-morph-b031-08": {
    "src": "assets/unit-03/arrows-blender/bl-morph-b031-08.png",
-   "sha256": "e1cde6066e8805659d11d26e1135985797637995a9a2780625d17c65a3256f37",
+   "sha256": "4f3698ede14f4966a8473750ec8ba59c13de785ae7687b21024c52c48322152c",
    "object": "u3-size-arrows",
    "kind": "blender",
-   "source_sha256": "dc76c94cb2f6cb2984c77a8eec59fefb8c2cd07ec995956a37e50727a637ddb7",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
    "source": "u3u4_arrows.py",
    "note": "B031 handover morph step 8/29 (size arrows -> thin rays, same object)"
   },
   "bl-morph-b031-09": {
    "src": "assets/unit-03/arrows-blender/bl-morph-b031-09.png",
-   "sha256": "09efa4dfae23fd9f5fb51e25fb6943e3f3b138024cc46b4e3426c1ea687b6e86",
+   "sha256": "e6afaa249d9a713e02945c65533577cbf39f5fdfe1eb322acc2982efedfe4e32",
    "object": "u3-size-arrows",
    "kind": "blender",
-   "source_sha256": "dc76c94cb2f6cb2984c77a8eec59fefb8c2cd07ec995956a37e50727a637ddb7",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
    "source": "u3u4_arrows.py",
    "note": "B031 handover morph step 9/29 (size arrows -> thin rays, same object)"
   },
   "bl-morph-b031-10": {
    "src": "assets/unit-03/arrows-blender/bl-morph-b031-10.png",
-   "sha256": "ead28660f13264b57025eaeff97a2a592189a6521aaa2065ded882d7352477a1",
+   "sha256": "ff33fe5ffabf96b30493e71b07ac2a68a4a9b6827d6922641a8d9e0fb8c46069",
    "object": "u3-size-arrows",
    "kind": "blender",
-   "source_sha256": "dc76c94cb2f6cb2984c77a8eec59fefb8c2cd07ec995956a37e50727a637ddb7",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
    "source": "u3u4_arrows.py",
    "note": "B031 handover morph step 10/29 (size arrows -> thin rays, same object)"
   },
   "bl-morph-b031-11": {
    "src": "assets/unit-03/arrows-blender/bl-morph-b031-11.png",
-   "sha256": "10b80edde0652c490fb15a3a2ac8c6e24c6b002fd642cf0b973824027dfc0707",
+   "sha256": "6b75c86928e7ae81509ec0f62eb084cec1b864df5179aca3ada21487a59b4cb8",
    "object": "u3-size-arrows",
    "kind": "blender",
-   "source_sha256": "dc76c94cb2f6cb2984c77a8eec59fefb8c2cd07ec995956a37e50727a637ddb7",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
    "source": "u3u4_arrows.py",
    "note": "B031 handover morph step 11/29 (size arrows -> thin rays, same object)"
   },
   "bl-morph-b031-12": {
    "src": "assets/unit-03/arrows-blender/bl-morph-b031-12.png",
-   "sha256": "969bb4b46506b1303098842cd6b3c43a6180e33a84de274a06dabb870a6f07a1",
+   "sha256": "e2c25fd52434301dcc9b59cd80ba688ae754bcfab7d348fb5f04de18ef97ffc9",
    "object": "u3-size-arrows",
    "kind": "blender",
-   "source_sha256": "dc76c94cb2f6cb2984c77a8eec59fefb8c2cd07ec995956a37e50727a637ddb7",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
    "source": "u3u4_arrows.py",
    "note": "B031 handover morph step 12/29 (size arrows -> thin rays, same object)"
   },
   "bl-morph-b031-13": {
    "src": "assets/unit-03/arrows-blender/bl-morph-b031-13.png",
-   "sha256": "3b02fbd255b4a13e8511e5192cf0b7d94829e86cc560c72902ee3df221afa3f9",
+   "sha256": "4ccf10250563b45185749c6ba688ffb06e40002cda840da7b58eb787256ae4e0",
    "object": "u3-size-arrows",
    "kind": "blender",
-   "source_sha256": "dc76c94cb2f6cb2984c77a8eec59fefb8c2cd07ec995956a37e50727a637ddb7",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
    "source": "u3u4_arrows.py",
    "note": "B031 handover morph step 13/29 (size arrows -> thin rays, same object)"
   },
   "bl-morph-b031-14": {
    "src": "assets/unit-03/arrows-blender/bl-morph-b031-14.png",
-   "sha256": "95bd2cedf6470e85c9edc75ac2a00fb1f9b2ee8eb8049f636d7094164636bcf8",
+   "sha256": "04dabaf4b44e95bf6629dd0b570c850300d46e5d1966112a31b99a9c9db5d0ac",
    "object": "u3-size-arrows",
    "kind": "blender",
-   "source_sha256": "dc76c94cb2f6cb2984c77a8eec59fefb8c2cd07ec995956a37e50727a637ddb7",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
    "source": "u3u4_arrows.py",
    "note": "B031 handover morph step 14/29 (size arrows -> thin rays, same object)"
   },
   "bl-morph-b031-15": {
    "src": "assets/unit-03/arrows-blender/bl-morph-b031-15.png",
-   "sha256": "d00e45a6ab959ff8c94513d9204bdfdc709afb8b0b04647dbc4d6dd1d9bd0b15",
+   "sha256": "3699edcf8f005e10511eade2c5735e955daa35307ec8e59212775cf17519dd7a",
    "object": "u3-size-arrows",
    "kind": "blender",
-   "source_sha256": "dc76c94cb2f6cb2984c77a8eec59fefb8c2cd07ec995956a37e50727a637ddb7",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
    "source": "u3u4_arrows.py",
    "note": "B031 handover morph step 15/29 (size arrows -> thin rays, same object)"
   },
   "bl-morph-b031-16": {
    "src": "assets/unit-03/arrows-blender/bl-morph-b031-16.png",
-   "sha256": "7afaea6c45afefc979805c3cab3234c73d84fd7b4a0c7be8ccd38b90d57b98a9",
+   "sha256": "dd6631554a3f50a5ac0c8fdadf49f8957b2f0999d2265bef07adbc90b45539cc",
    "object": "u3-size-arrows",
    "kind": "blender",
-   "source_sha256": "dc76c94cb2f6cb2984c77a8eec59fefb8c2cd07ec995956a37e50727a637ddb7",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
    "source": "u3u4_arrows.py",
    "note": "B031 handover morph step 16/29 (size arrows -> thin rays, same object)"
   },
   "bl-morph-b031-17": {
    "src": "assets/unit-03/arrows-blender/bl-morph-b031-17.png",
-   "sha256": "0fabb91e2b2fef44b420efdefb8629b28cb4d9684c2a7b36bd1d9a8ec49773e5",
+   "sha256": "ccdee8392eea32cb86209fa5f74abddea5e73b71438ead4806dc6b5f47a25262",
    "object": "u3-size-arrows",
    "kind": "blender",
-   "source_sha256": "dc76c94cb2f6cb2984c77a8eec59fefb8c2cd07ec995956a37e50727a637ddb7",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
    "source": "u3u4_arrows.py",
    "note": "B031 handover morph step 17/29 (size arrows -> thin rays, same object)"
   },
   "bl-morph-b031-18": {
    "src": "assets/unit-03/arrows-blender/bl-morph-b031-18.png",
-   "sha256": "1c884bd85d9e92ee25d0e3142c102b12dc0d1a5fb207623e6182f76b4d1d325d",
+   "sha256": "d1c704438ab8a2e5546892d2b06abd2a2109b508a80b28952f44e4d003ec21f5",
    "object": "u3-size-arrows",
    "kind": "blender",
-   "source_sha256": "dc76c94cb2f6cb2984c77a8eec59fefb8c2cd07ec995956a37e50727a637ddb7",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
    "source": "u3u4_arrows.py",
    "note": "B031 handover morph step 18/29 (size arrows -> thin rays, same object)"
   },
   "bl-morph-b031-19": {
    "src": "assets/unit-03/arrows-blender/bl-morph-b031-19.png",
-   "sha256": "d1766d6e9ba52eb645b4f05dc98b6d227634863fa8c6cd0458304ee888bcf5d2",
+   "sha256": "3fa1ecfcd5507dbd1de8e496cb7b7231f69b2782b6bfbdff78384711d683cce0",
    "object": "u3-size-arrows",
    "kind": "blender",
-   "source_sha256": "dc76c94cb2f6cb2984c77a8eec59fefb8c2cd07ec995956a37e50727a637ddb7",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
    "source": "u3u4_arrows.py",
    "note": "B031 handover morph step 19/29 (size arrows -> thin rays, same object)"
   },
   "bl-morph-b031-20": {
    "src": "assets/unit-03/arrows-blender/bl-morph-b031-20.png",
-   "sha256": "0668b565f94095f1ae3839a2d58ec4696b7a17a5ad76132e34385ade2b959ac3",
+   "sha256": "a5fd39e45a3c7eb5239308eb298a4459054690311fba92733e0f37e90ad9eafa",
    "object": "u3-size-arrows",
    "kind": "blender",
-   "source_sha256": "dc76c94cb2f6cb2984c77a8eec59fefb8c2cd07ec995956a37e50727a637ddb7",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
    "source": "u3u4_arrows.py",
    "note": "B031 handover morph step 20/29 (size arrows -> thin rays, same object)"
   },
   "bl-morph-b031-21": {
    "src": "assets/unit-03/arrows-blender/bl-morph-b031-21.png",
-   "sha256": "57f990fce7c54e136face037e3a8257eb492a593f49e56287aa8afed33e10be1",
+   "sha256": "aa5bfa5f509ae619e805fba2439a35fd6845a02d173053364892cd3c3a6ef960",
    "object": "u3-size-arrows",
    "kind": "blender",
-   "source_sha256": "dc76c94cb2f6cb2984c77a8eec59fefb8c2cd07ec995956a37e50727a637ddb7",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
    "source": "u3u4_arrows.py",
    "note": "B031 handover morph step 21/29 (size arrows -> thin rays, same object)"
   },
   "bl-morph-b031-22": {
    "src": "assets/unit-03/arrows-blender/bl-morph-b031-22.png",
-   "sha256": "1547a39dd0af003776a88964586a66bc3573bbcea3e239aada08b744232d3ed5",
+   "sha256": "a0497c2dfe88de43c7a88ef9715757869c51aefeed55eadbde574bfc8c3dc4b1",
    "object": "u3-size-arrows",
    "kind": "blender",
-   "source_sha256": "dc76c94cb2f6cb2984c77a8eec59fefb8c2cd07ec995956a37e50727a637ddb7",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
    "source": "u3u4_arrows.py",
    "note": "B031 handover morph step 22/29 (size arrows -> thin rays, same object)"
   },
   "bl-morph-b031-23": {
    "src": "assets/unit-03/arrows-blender/bl-morph-b031-23.png",
-   "sha256": "0715048b3f6186a6e62dce35be2321c333b9f31069fcd528cb545a06119eeae4",
+   "sha256": "a5da139ef25b8a1b5a8139e3320c9c1621abc8157016a75a1692fbc8e76a16bc",
    "object": "u3-size-arrows",
    "kind": "blender",
-   "source_sha256": "dc76c94cb2f6cb2984c77a8eec59fefb8c2cd07ec995956a37e50727a637ddb7",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
    "source": "u3u4_arrows.py",
    "note": "B031 handover morph step 23/29 (size arrows -> thin rays, same object)"
   },
   "bl-morph-b031-24": {
    "src": "assets/unit-03/arrows-blender/bl-morph-b031-24.png",
-   "sha256": "f5d88084a7807ec8fd2b052b839c96e89fe92365570aa1a0eddac536c82143d7",
+   "sha256": "61edcd0bbd1a6fa4c1bc3388c6dcd7b50dcd08137ec5d7a26100aba2e3812941",
    "object": "u3-size-arrows",
    "kind": "blender",
-   "source_sha256": "dc76c94cb2f6cb2984c77a8eec59fefb8c2cd07ec995956a37e50727a637ddb7",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
    "source": "u3u4_arrows.py",
    "note": "B031 handover morph step 24/29 (size arrows -> thin rays, same object)"
   },
   "bl-morph-b031-25": {
    "src": "assets/unit-03/arrows-blender/bl-morph-b031-25.png",
-   "sha256": "731da1fe357b4ac0d648714e444ec9d0e923614ddb0ef91c7e9a2eb166059a1a",
+   "sha256": "eaa35da26130499b1cf24fd192aef662362c85b543396b4857685cf0a8c4fac4",
    "object": "u3-size-arrows",
    "kind": "blender",
-   "source_sha256": "dc76c94cb2f6cb2984c77a8eec59fefb8c2cd07ec995956a37e50727a637ddb7",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
    "source": "u3u4_arrows.py",
    "note": "B031 handover morph step 25/29 (size arrows -> thin rays, same object)"
   },
   "bl-morph-b031-26": {
    "src": "assets/unit-03/arrows-blender/bl-morph-b031-26.png",
-   "sha256": "32a6ee5a1faf70db584c952cc8b0b2f2d48593b26ea4cf532b6547d7c5521447",
+   "sha256": "f21101d68d4e98cc59ad4e769e1fe7693f69fd4760caaca1848b7b8f1c9c97ff",
    "object": "u3-size-arrows",
    "kind": "blender",
-   "source_sha256": "dc76c94cb2f6cb2984c77a8eec59fefb8c2cd07ec995956a37e50727a637ddb7",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
    "source": "u3u4_arrows.py",
    "note": "B031 handover morph step 26/29 (size arrows -> thin rays, same object)"
   },
   "bl-morph-b031-27": {
    "src": "assets/unit-03/arrows-blender/bl-morph-b031-27.png",
-   "sha256": "a64a83a4e69b342059691aaf9062b6a5af33c0083695988ae8f030fc7da40f61",
+   "sha256": "2cdfc50eb1d83e4d47046d5ec34f05ef17c111d6e4fdd004410aaa5c72d337d1",
    "object": "u3-size-arrows",
    "kind": "blender",
-   "source_sha256": "dc76c94cb2f6cb2984c77a8eec59fefb8c2cd07ec995956a37e50727a637ddb7",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
    "source": "u3u4_arrows.py",
    "note": "B031 handover morph step 27/29 (size arrows -> thin rays, same object)"
   },
   "bl-morph-b031-28": {
    "src": "assets/unit-03/arrows-blender/bl-morph-b031-28.png",
-   "sha256": "3051f17e2213a160945e5a5a6a139085d3d02185c6b4e6aef2bfc610919c2302",
+   "sha256": "faf21d1ff47dd5627468358834329d1321dfc47ed74dbf2e225dfba5c56e9eb8",
    "object": "u3-size-arrows",
    "kind": "blender",
-   "source_sha256": "dc76c94cb2f6cb2984c77a8eec59fefb8c2cd07ec995956a37e50727a637ddb7",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
    "source": "u3u4_arrows.py",
    "note": "B031 handover morph step 28/29 (size arrows -> thin rays, same object)"
   },
   "bl-morph-b031-29": {
    "src": "assets/unit-03/arrows-blender/bl-morph-b031-29.png",
-   "sha256": "d6af3945820bb4f3132ed7a3c418de59ee3a81ae40a2302eaa509534aa7aeacb",
+   "sha256": "9ae4f6aaaf7899bf85810d549bb3f576868d8f9a1571f84f5ea07f5e1fea19b5",
    "object": "u3-size-arrows",
    "kind": "blender",
-   "source_sha256": "dc76c94cb2f6cb2984c77a8eec59fefb8c2cd07ec995956a37e50727a637ddb7",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
    "source": "u3u4_arrows.py",
    "note": "B031 handover morph step 29/29 (size arrows -> thin rays, same object)"
   }
@@ -16362,7 +16077,7 @@
    {
     "id": "voice-028",
     "asset": "line-b028",
-    "why": "Voices (J0128): Hadi take of unchanged wording (default, mixed mode); Ravi take length-matched \u00b13% for Ravi-only mode. B028 Ravi placeholder take (tts speed 123, 5.17 syl/s), speech onset 180.007 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS.",
+    "why": "Voices (J0128): Hadi take of unchanged wording (default, mixed mode); Ravi take length-matched ±3% for Ravi-only mode. B028 Ravi placeholder take (tts speed 123, 5.17 syl/s), speech onset 180.007 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS.",
     "gain": 0.8745,
     "voices": {
      "hadi_held": "line-b028",
@@ -16382,7 +16097,7 @@
    {
     "id": "voice-029",
     "asset": "line-b029",
-    "why": "Voices (J0128): Hadi take of unchanged wording (default, mixed mode); Ravi take length-matched \u00b13% for Ravi-only mode. B029 Ravi placeholder take (tts speed 104, 5.14 syl/s), speech onset 187.006 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS.",
+    "why": "Voices (J0128): Hadi take of unchanged wording (default, mixed mode); Ravi take length-matched ±3% for Ravi-only mode. B029 Ravi placeholder take (tts speed 104, 5.14 syl/s), speech onset 187.006 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS.",
     "gain": 0.8737,
     "voices": {
      "hadi_held": "line-b029",
@@ -16418,7 +16133,7 @@
    {
     "id": "voice-031",
     "asset": "line-b031",
-    "why": "Voices (J0128): Hadi take of unchanged wording (default, mixed mode); Ravi take length-matched \u00b13% for Ravi-only mode. B031 Ravi placeholder take (tts speed 151, 3.49 syl/s), speech onset 206.499 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS.",
+    "why": "Voices (J0128): Hadi take of unchanged wording (default, mixed mode); Ravi take length-matched ±3% for Ravi-only mode. B031 Ravi placeholder take (tts speed 151, 3.49 syl/s), speech onset 206.499 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS.",
     "gain": 0.877,
     "voices": {
      "hadi_held": "line-b031",
