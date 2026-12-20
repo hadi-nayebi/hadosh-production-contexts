@@ -10791,4 +10791,39 @@
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "communication", "ts": "2026-12-20T00:03:59Z"}
 {"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-20T00:04:00Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-20T00:04:09Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-20T00:04:10Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-20T00:04:11Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-20T00:04:13Z"}
+{"ev": "close", "id": "A-615", "evidence": "2fba6e01ff", "ts": "2026-12-20T00:04:48Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-20T00:05:20Z"}
+{"ev": "add", "id": "A-1521", "job": "sz-spec-gap-audit", "kind": "WORKER", "resp": "production", "what": "wire description_check into pdf_fresh_check report + stamp_check packet/ready-pdf so scorer verdicts without HADI_DESCRIPTION checks are refused automatically", "evidence": "gate landed 710a8c6cacc selftest 10/10; hook named in docstring, coordinator runs by hand until wired", "concept": "C479", "ts": "2026-12-20T00:05:36Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-20T00:05:45Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-20T00:06:01Z"}
 {"ev": "close", "id": "A-1505", "evidence": "9422b9fe8da23c9f82a50a340520aba94b711c4e star_ledger.py RAVI_ONLY_CUTOFF prospective-only + graduated_version; recomputed ledger stars 58 graduated 11 gv matches stamp 11/11; selftest 169/169", "ts": "2026-12-20T00:06:52Z"}
+{"ev": "add", "id": "A-1522", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Delete+remint PDF-PANEL-IMAGE U9S2P6 R55 pair (same stale-clone batch as R54 A-1520): input_space S1 P2 and P2 plate/mask fills vs scope S2 panel P6, all four source sha pins drift from actual bytes; gate mint on input_space/plate/pins matching panel before release", "evidence": "TestB 1905 audit C71 critique pass2 flagged; pins draft/brief/prompt/standards-src 90a271d8/73b1be0b/b2f6740b/02ed877b vs actual d947d9b6/00b187ab/1fa39d6b/f7d81770; pass1 fixed left fills stale", "concept": "C314", "ts": "2026-12-20T00:08:33Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-20T00:09:37Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-20T00:09:38Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-20T00:10:37Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-20T00:10:39Z"}
+{"ev": "add", "id": "A-1523", "job": "sz-manifesto-hourly", "kind": "WORKER", "resp": "allocation", "what": "approve stream starved pickup: 9 minted, 2 clean pass-2, R54/R55 4 copies PENDING at 19:00, CLAIMABLE 0; pass-2 critiques must keep pace with minting", "evidence": "manifesto19 worker A raw instances 1282 parsed: mint9 approve2clean picked3, PENDING4, ready0/0", "concept": "NEW:pass-2 approval pace", "ts": "2026-12-20T00:10:57Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-20T00:12:34Z"}
+{"ev": "add", "id": "A-1524", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Remint PDF-PANEL-IMAGE-U9S2P6 R55 pair with S2 P6 input_space/same_input and P6 plate/mask naming before approval/release; pass2 fallback flagged", "evidence": "Context 1908 audit p1 C71 S1 vs S2; instance scope S2 panel P6 objective P6 but input_space S1 P2, plate P2-plate.png, same_input P2; noema copy same; record pass2 flagged 2026-12-20T00:12:04Z", "concept": "C314", "ts": "2026-12-20T00:12:36Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-20T00:12:37Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "allocation", "ts": "2026-12-20T00:13:32Z"}
+{"ev": "add", "id": "A-1525", "job": "sz-prod-lane-tldr", "kind": "MINT", "resp": "production", "what": "fix ASSET-ADOPT R15 pair (A-1515 class): audit must exempt per-side registry pins/objective side names or pair reminted same-input, asset role storyboard-pdf must not overwrite routing role, before release from PDF-focus hold", "evidence": "Production 1909 critique pass1 ASSET-ADOPT-U10T-noema-R15 flagged ENG-critique-19132278: audit p0 C3/C49/C66, all 5 pins match hash-object, evidence sha256 05cecd5f matches, HELD PDF-focus", "concept": "C375", "ts": "2026-12-20T00:14:00Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-20T00:16:27Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-20T00:16:29Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-20T00:16:41Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-20T00:16:44Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-20T00:20:02Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-20T00:20:02Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-20T00:20:34Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-20T00:20:36Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-20T00:24:11Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-20T00:24:13Z"}
+{"ev": "add", "id": "A-1526", "job": "sz-prod-lane-tldr", "kind": "MINT", "resp": "production", "what": "delete+remint PDF-STAMP80 U9 R27 pair on current U9 sha only after fresh+legibility pass and honest >=80; mint audit must compare pinned sha to current unit pdf and require pdf_score/STAMPS files, and exempt side name in objective from C66", "evidence": "Production 1920 critique pass2 flagged PDF-STAMP80-U9-noema-R27: pinned REG6 pdf 2026-12-17 sha256 77d63727, current pdfscore9 v4 sha a46f5d65 fresh unverified, Hadi U9 under20 18:52, pdf_score_77d63727 + unit-09/STAMPS.md absent, audit C66 only side-name objective diff", "concept": "C320", "ts": "2026-12-20T00:24:56Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "truth", "ts": "2026-12-20T00:26:17Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-20T00:27:06Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-20T00:27:23Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-20T00:27:37Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-20T00:27:38Z"}

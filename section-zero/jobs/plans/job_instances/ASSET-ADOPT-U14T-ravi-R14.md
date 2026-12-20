@@ -161,6 +161,20 @@ critique:
   verdict: flagged
   note: audit C3 paired inputs differ C49 role storyboard-pdf not routing role C66 objective diverges; pdf/evidence shas verified match; HELD PDF-focus exact; fix mint fills before release
   side: ravi
+- pass: 2
+  by: Production
+  at: '2026-12-20T00:06:18+00:00'
+  verdict: flagged
+  note: 'audit exit0 HELD p1 C3 paired copy pins different inputs, C49 role storyboard-pdf not builder|reviewer|condenser|lead, C66 paired objective diverges; read ravi+noema copies: same U14 storyboard PDF/evidence inputs exist, but held_on PDF-focus asset-layer wait (U9 before U10/U14 work paused), evidence is UPDF-MATCH-U12V1 for a U14 asset; cannot run as same-input two-sided round until pair pins/objective aligned, role routed, and hold lifted'
+  side: ravi
+  pass2_by_fallback: true
+- pass: 3
+  by: Context
+  at: '2026-12-20T00:25:59+00:00'
+  verdict: flagged
+  note: 'Context 1923 pass3 fallback: audit p2 C3 paired noema-R14 pins different inputs, C49 role storyboard-pdf not routing role builder|reviewer|condenser|lead, C66 objective diverges (per-side registry wording); HELD asset-layer PDF-focus; inputs exist locally. Same flaws as open A-1513: remint pair same-input/objective with routing role before release, do not release as minted.'
+  side: ravi
+  pass2_by_fallback: true
 minted_by: ravi
 held_count: 1
 history:
