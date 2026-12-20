@@ -1,0 +1,8 @@
+session_id: prod-agent-2228-b101
+22:34:30 step 1 RUN jq entry + sha256sum asset/evidence (non-maker review vs input)
+22:34:35 step 1 EXIT 0 entry exact, shas recompute, provenance carries FAIL
+22:34:40 step 2 RUN side_review.py stamp ASSET-ADOPT-U10T-ravi-R17 --by Production-agent --verdict yes
+22:34:41 step 2 EXIT 1 sample-5 evidence missing enumerated claims + wrong-count
+22:35:00 step 3 RUN side_review.py stamp with sampled 5 claims enumerated, wrong-count 0/5
+22:35:01 step 3 EXIT 0 IN_REVIEW, waiting other-side cross-review
+DECIDE PASS exit with lesson parked <9; route F1/F2/F3 to Ravi-main, no new ask (A-135/A-1443 class already open)

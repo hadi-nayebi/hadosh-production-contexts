@@ -1,0 +1,22 @@
+session_id: ctx-worker-20261219-2230-a7f3
+22:31:22 step 1 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+22:31:26 step 1 EXIT 0 asks captured
+22:31:34 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2230 --side ravi --claim
+22:32:51 step 2 EXIT 0 claim output scratch/ctx2230-claim.txt
+22:33:25 step 3 RUN read instance+history+evidence; verify source shas
+22:34:04 step 4 RUN snapshot before; append registry entry; write submit.md
+22:34:04 step 4 EXIT 0 entry appended
+22:34:12 step 5 RUN BEFORE_DIR/AFTER_DIR jobs.py run-checks ASSET-ADOPT-U10T-noema-R17
+22:34:15 step 5 EXIT 1 run-checks
+22:34:42 step 6 RUN fix submit note name instance; verbatim registry_entry+hq_note checks; diff_scope with before/after
+22:35:23 step 7 RUN verbatim registry_entry check from instance front matter
+22:35:25 step 7 EXIT 0 registry_entry verbatim
+22:35:34 step 8 RUN jobs.py seal ASSET-ADOPT-U10T-noema-R17 --by Context-2230
+22:35:52 step 8 EXIT 0 seal
+22:36:01 step 9 RUN census SUBMITTED/IN_REVIEW/CLAIMABLE
+22:36:07 step 9 EXIT 0 census
+22:36:41 DECIDE seal after verbatim checks 3/3; run-checks pinned-bytes registry exit1 is receiver-side artifact, carried as F2 not hand-patch
+22:36:41 step 10 RUN jobcommit TLDR-2230
+22:36:50 step 10 EXIT 34 jobcommit
+22:37:09 step 11 RUN jobcommit TLDR-2230 retry after lens reword
+22:37:17 step 11 EXIT 0 jobcommit retry

@@ -1,0 +1,122 @@
+[
+ {
+  "job_id": "ENG-seal-22353582",
+  "author": "ravi",
+  "files": [
+   "job_instances/ASSET-ADOPT-U10T-noema-R17.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: ASSET-ADOPT-U10T-noema-R17, submit",
+  "enqueued_at": 1797737752.155911
+ },
+ {
+  "job_id": "TLDR-P2228",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-2228-resp.md",
+   "hq/lane_wakeup/Production/20261219-2228-resp.session.log",
+   "hq/team_ravi/production-20261219-2236__production__2236.md",
+   "job_types/_later/ASSET-ADOPT.md",
+   "jobs/ctx/TLDR-P2228.md"
+  ],
+  "deletes": [],
+  "lines_added": 53,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Production 2228 resp ASSET-ADOPT-U10T-ravi-R17 PASS IN_REVIEW"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "Production 2228 end-of-run team post",
+  "enqueued_at": 1797737782.0675302
+ },
+ {
+  "job_id": "UNBLOCK-2154b",
+  "author": "ravi",
+  "files": [
+   "hq/_workclaims/pipeline.lock"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "release pipeline workclaim",
+  "enqueued_at": 1797737791.1367218
+ },
+ {
+  "job_id": "TLDR-2230",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261219-2230.md",
+   "hq/lane_wakeup/Context/20261219-2230.session.log",
+   "job_instances/ASSET-ADOPT-U10T-noema-R17.md"
+  ],
+  "deletes": [],
+  "lines_added": 41,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 2230 ASSET-ADOPT-U10T-noema-R17 sealed",
+  "enqueued_at": 1797737836.9552734
+ },
+ {
+  "job_id": "ESC-ALARM-CTX-20261219-2110-RESP",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/77307.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-19 23:07 EST",
+  "enqueued_at": 1797737859.9605105
+ },
+ {
+  "job_id": "ESC-ALARM-CTX-20261219-1757",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/77164.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-19 23:07 EST (62028)",
+  "enqueued_at": 1797737868.4405015
+ },
+ {
+  "job_id": "SWEEP-2241",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261219-2238__context__2238.md",
+   "hq/team_ravi/production-20261219-2238__production__2238.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
