@@ -5,6 +5,8 @@
   factory.py status                          pending specs, frames done, runners, cache size
   factory.py runner <prio>                   (internal) holds one blender_lock ticket per priority and loops the
                                              persistent worker until its job dir is empty (re-queues after a yield)
+  factory.py ensure                          start a runner for every priority with pending specs and none alive
+                                             (reboot keep-alive, called by pusher_supervise.sh; never touches a live runner)
   factory.py selftest                        pure-python tests (spec, camera, reveal, cache key, yield) incl. planted cases
 
 One runner per priority (flock jobs/<prio>/runner.lock), so at most three factory tickets ever sit in the queue,
@@ -18,11 +20,11 @@ LOCK = os.path.join(os.path.dirname(HERE), 'blender_lock.py')
 BL = os.path.expanduser('~/workspace/tools/blender-4.2.23-linux-x64/blender')
 JOBS = os.path.join(HERE, 'jobs')
 
-def jobdir(prio):
-    d = os.path.join(JOBS, prio); os.makedirs(os.path.join(d, 'done'), exist_ok=True); return d
+def jobdir(prio, root=None):
+    d = os.path.join(root or JOBS, prio); os.makedirs(os.path.join(d, 'done'), exist_ok=True); return d
 
-def runner_alive(prio):
-    fd = os.open(os.path.join(jobdir(prio), 'runner.lock'), os.O_RDWR | os.O_CREAT, 0o664)
+def runner_alive(prio, root=None):
+    fd = os.open(os.path.join(jobdir(prio, root), 'runner.lock'), os.O_RDWR | os.O_CREAT, 0o664)
     try:
         fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB); fcntl.flock(fd, fcntl.LOCK_UN); return False
     except BlockingIOError:
@@ -43,12 +45,44 @@ def submit(path, prio=None):
     json.dump(spec, open(dst, 'w'), indent=1)
     print('QUEUED', dst, '(%d frames)' % len(FSP.frame_list(spec['frames'])))
     if not runner_alive(prio):
-        lg = open(os.path.join(d, 'runner.log'), 'a')
-        subprocess.Popen([sys.executable, os.path.abspath(__file__), 'runner', prio], stdout=lg, stderr=subprocess.STDOUT,
-                         start_new_session=True)
+        start_runner(prio)
         print('RUNNER started for', prio)
     else:
         print('RUNNER already active for', prio, '- spec joins its queue')
+
+def start_runner(prio, root=None):
+    d = jobdir(prio, root); lg = open(os.path.join(d, 'runner.log'), 'a')
+    subprocess.Popen([sys.executable, os.path.abspath(__file__), 'runner', prio], stdout=lg, stderr=subprocess.STDOUT,
+                     start_new_session=True, stdin=subprocess.DEVNULL, close_fds=True)
+
+def pending_specs(prio, root=None):
+    d = jobdir(prio, root)
+    return sorted(p for p in glob.glob(os.path.join(d, '*.json')) if not p.endswith('.progress.json'))
+
+# RUNNER-HEALTH 2026-12-20 (~11:25 EST): after the ~09:15 EST VM reboot the beat-fix runner was dead with 6 specs
+# pending until the U3 arrows owner restarted it by hand (~10:2x). Root cause: a runner is only ever started by
+# `submit`; a reboot kills it and nothing restarts it, because no supervisor knew it existed (the ager got a
+# keep-alive line in pusher_supervise.sh, the runner did not). `ensure` is that keep-alive: for every priority with
+# pending specs and no live runner (runner.lock not held) it starts one. It never touches a live runner, so it can
+# never interrupt a render. A runner that stopped on 3 consecutive worker crashes writes STOPPED and is NOT
+# restarted (that is a real fault for a human, a restart loop would hide it); `ensure` reports it every call.
+def ensure(root=None, start=None, log=True):
+    start = start or start_runner
+    out = []
+    for prio in ('hadi-gate', 'beat-fix', 'asset'):
+        n = len(pending_specs(prio, root))
+        if not n:
+            continue
+        if runner_alive(prio, root):
+            out.append((prio, 'alive', n)); continue
+        if os.path.exists(os.path.join(jobdir(prio, root), 'STOPPED')):
+            out.append((prio, 'STOPPED', n)); continue
+        start(prio, root)
+        out.append((prio, 'started', n))
+        if log:
+            open(os.path.join(jobdir(prio, root), 'runner.log'), 'a').write(
+                '%s ensure: no live runner with %d spec(s) pending -> runner started\n' % (time.strftime('%F %T'), n))
+    return out
 
 def runner(prio):
     d = jobdir(prio); fd = os.open(os.path.join(d, 'runner.lock'), os.O_RDWR | os.O_CREAT, 0o664)
@@ -61,7 +95,11 @@ def runner(prio):
         if rc not in (0, 75):
             time.sleep(30)   # crash: back off, the spec stays queued; three crashes in a row -> stop and leave it for a human
             fails = getattr(runner, '_f', 0) + 1; runner._f = fails
-            if fails >= 3: print('STOP: worker failed 3x, see worker.jsonl'); break
+            if fails >= 3:
+                print('STOP: worker failed 3x, see worker.jsonl')
+                open(os.path.join(d, 'STOPPED'), 'w').write('%s worker failed 3x; remove this file after fixing to let '
+                                                            'factory.py ensure restart the runner\n' % time.strftime('%F %T'))
+                break
         else:
             runner._f = 0
 
@@ -141,10 +179,37 @@ def selftest():
     ok(FSP.frame_list([0, 4]) == [0, 1, 2, 3, 4] and FSP.frame_list([0, 10, 5]) == [0, 5, 10] and FSP.frame_list([3, 1, 9, 7]) == [3, 1, 9, 7], 'frame lists')
     print('selftest PASS: spec gates (3 planted refusals), camera ends/linear/smooth-continuity, reveal ends+monotone+grow, keyed alpha, cache key (4), yield (11 incl. planted quantum + aging cases), frame lists')
 
+def selftest_ensure():
+    import tempfile
+    root = tempfile.mkdtemp(prefix='fac-ens-', dir=os.path.expanduser('~/workspace/scratch'))
+    started = []
+    fake = lambda prio, r: started.append(prio)
+    assert ensure(root, fake, log=False) == [] and not started, 'no specs -> nothing started'
+    open(os.path.join(jobdir('beat-fix', root), '1.000-a.json'), 'w').write('{}')
+    open(os.path.join(jobdir('beat-fix', root), '1.000-a.json.progress.json'), 'w').write('{}')
+    # planted: the 09:15 reboot state -- specs pending, runner dead -> must start exactly that priority
+    r = ensure(root, fake, log=False)
+    assert started == ['beat-fix'] and r == [('beat-fix', 'started', 1)], ('planted reboot: dead runner must be started', r)
+    # live runner (lock held, as a running runner holds it) -> never started twice / never disturbed
+    started.clear(); fd = os.open(os.path.join(jobdir('beat-fix', root), 'runner.lock'), os.O_RDWR)
+    fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    r = ensure(root, fake, log=False)
+    assert not started and r == [('beat-fix', 'alive', 1)], ('live runner must be left alone', r)
+    fcntl.flock(fd, fcntl.LOCK_UN); os.close(fd)
+    # crashed 3x -> STOPPED -> not restarted (human gate), reported
+    open(os.path.join(jobdir('beat-fix', root), 'STOPPED'), 'w').write('x')
+    r = ensure(root, fake, log=False)
+    assert not started and r == [('beat-fix', 'STOPPED', 1)], r
+    shutil.rmtree(root)
+    print('selftest-ensure PASS: no specs -> idle; planted reboot (pending specs, dead runner) -> started; live runner untouched; STOPPED held + reported')
+
 if __name__ == '__main__':
     a = sys.argv[1:]
     if a[:1] == ['submit']: submit(a[1], a[a.index('--prio') + 1] if '--prio' in a else None)
     elif a[:1] == ['runner']: runner(a[1])
     elif a[:1] == ['status']: status()
-    elif a[:1] == ['selftest']: selftest()
+    elif a[:1] == ['selftest']: selftest(); selftest_ensure()
+    elif a[:1] == ['selftest-ensure']: selftest_ensure()
+    elif a[:1] == ['ensure']:
+        for prio, st, n in ensure(): print('factory runner %s: %s (%d spec(s) pending)' % (prio, st, n))
     else: sys.exit(__doc__)

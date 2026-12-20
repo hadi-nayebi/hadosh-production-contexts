@@ -23,6 +23,35 @@ WATCH_GRACE=${SZ_WATCH_GRACE:-300}
 SELF=$(readlink -f "$0")
 wlog() { echo "$(date '+%F %T') $*" >> "$HID/watch.log"; }
 LAST_HELD=""
+# RENDER-LOOPS 2026-12-20 (~11:30 EST): after the ~09:15 EST reboot the arrow-factory beat-fix runner stayed dead
+# with 6 specs pending until an owner restarted it by hand, and the queue ager ran pre-fix code forever because only
+# the pusher/stage writer had a stale-code restart. One keep-alive for both render loops, called on every wake AND
+# every 4th watchdog tick (~60 s), so a reboot heals within a minute of the watchdog coming back.
+#   - ager: start if absent; restart if blender_lock.py is newer than the ager process (a pure poll loop holding no
+#     render slot, so a restart can never interrupt a render);
+#   - factory runners: `factory.py ensure` starts a runner per priority with pending specs and no live runner
+#     (runner.lock free); a live runner is never touched; a runner STOPPED after 3 crashes is reported, not looped.
+AL=${SZ_AL:-~/workspace/goals/section-zero-polish-through-language-space/hidden_files/assets_line}
+AGER_PAT=${SZ_AGER_PAT:-"blender_lock.py ager"}
+keep_render_loops() {
+  local _a _st _mt
+  _a=$(pgrep -of "$AGER_PAT")
+  if [ -n "$_a" ]; then
+    _st=$(date -d "$(ps -o lstart= -p "$_a" 2>/dev/null)" +%s 2>/dev/null || echo 0)
+    _mt=$(stat -c %Y "$AL/blender_lock.py" 2>/dev/null || echo 0)
+    # +2 s margin: ps lstart is derived from boot time + jiffies and can read a second early vs file mtime
+    if [ "$_mt" -gt $(( _st + 2 )) ] && [ "$_st" -gt 0 ]; then
+      echo "queue ager: stale code (blender_lock.py newer than pid $_a), restarting"
+      kill "$_a" 2>/dev/null; sleep 1; kill -0 "$_a" 2>/dev/null && kill -9 "$_a" 2>/dev/null; _a=""
+    fi
+  fi
+  if [ -z "$_a" ]; then
+    (cd "$AL" && setsid nohup python3 "$AL/blender_lock.py" ager >/dev/null 2>&1 < /dev/null 8>&- 9>&- &)
+    sleep 0.5
+  fi
+  echo "queue ager: $(pgrep -f "$AGER_PAT" >/dev/null && echo "alive pid $(pgrep -of "$AGER_PAT")" || echo FAILED)"
+  ( cd "$AL/arrow_factory" && timeout 30 python3 factory.py ensure 8>&- 9>&- ) 2>&1 || echo "factory ensure: ERROR $?"
+}
 # SPRINT-2041: pidfile lost while the loop lives (restart_if_stale rm after a
 # kill the loop survived) made every reader call the pusher dead: the
 # pre-race-fix watchdog spawned a refused duplicate every 15s poll (162 in
@@ -187,13 +216,47 @@ if [ "$1" = "--watch" ]; then
   # (comm-audit/flock ahead of it), so "stale FAIL" repeated for 40 min with
   # no fresh evidence either way. A fresh stamp each 15s poll makes stale
   # mean the watchdog itself is dead -- the joint-death alarm A-1131 wanted.
+  _rl=0
   while true; do echo "$(date +%s) $$" > "$HID/watch.heartbeat"; check_once
+    _rl=$(( (_rl + 1) % 4 )); [ "$_rl" = 1 ] && keep_render_loops >> "$HID/render_loops.log" 2>&1 9>&- 8>&-   # children never hold watch.lock
     python3 "$(dirname "$SELF")/pusher_liveness.py" --check --hid "$HID" >/dev/null 2>&1 || true
     # SPRINT-2041: sleep must not inherit watch.lock (fd 9): killing the
     # watcher left its sleep child holding the lock up to a full poll, so
     # the replacement watcher exited "another watcher holds the lock" and
     # none remained (02:00 live).
     sleep "$WATCH_POLL" 9>&-; done
+fi
+if [ "$1" = "--selftest-render-loops" ]; then
+  # Planted test (RENDER-LOOPS): private fake assets_line (fake ager + fake factory honouring the same ensure
+  # contract as factory.py, whose own selftest-ensure tests the real one). AGER_PAT is the private path, so the
+  # real ager is never matched or touched.
+  T=$(mktemp -d ~/workspace/scratch/render-loops-test.XXXXXX); fail=0; mkdir -p "$T/arrow_factory"
+  printf 'import sys,time\nif sys.argv[1:]==["ager"]:\n    while True: time.sleep(1)\n' > "$T/blender_lock.py"
+  printf '%s\n' 'import sys, os, glob' 'd = os.path.dirname(os.path.abspath(__file__))' \
+    'if sys.argv[1:] == ["ensure"]:' \
+    '    if glob.glob(os.path.join(d, "spec-*.json")) and not os.path.exists(os.path.join(d, "runner.alive")):' \
+    '        open(os.path.join(d, "runner.alive"), "w").write("1"); open(os.path.join(d, "starts"), "a").write("x")' \
+    '        print("factory runner beat-fix: started")' \
+    '    else: print("factory runner beat-fix: no-op")' > "$T/arrow_factory/factory.py"
+  AL="$T"; AGER_PAT="$T/blender_lock.py ager"
+  keep_render_loops > "$T/out1" 2>&1
+  [ ! -f "$T/arrow_factory/starts" ] || { echo "FAIL 1 runner started with no specs"; fail=1; }
+  grep -q "queue ager: alive" "$T/out1" || { echo "FAIL 2 absent ager not started"; cat "$T/out1"; fail=1; }
+  a1=$(pgrep -of "$AGER_PAT")
+  touch "$T/arrow_factory/spec-a.json"            # planted reboot state: spec pending, no runner alive
+  keep_render_loops > "$T/out2" 2>&1
+  [ "$(cat "$T/arrow_factory/starts" 2>/dev/null)" = "x" ] || { echo "FAIL 3 dead runner with pending spec not started"; fail=1; }
+  [ "$(pgrep -of "$AGER_PAT")" = "$a1" ] || { echo "FAIL 4 fresh ager restarted needlessly"; fail=1; }
+  keep_render_loops > "$T/out3" 2>&1                # runner alive now: no second start
+  [ "$(cat "$T/arrow_factory/starts" 2>/dev/null)" = "x" ] || { echo "FAIL 5 second runner started while one is alive"; fail=1; }
+  touch -d '+1 min' "$T/blender_lock.py"          # planted stale code: script newer than the ager process
+  keep_render_loops > "$T/out4" 2>&1
+  a2=$(pgrep -of "$AGER_PAT")
+  [ -n "$a2" ] && [ "$a2" != "$a1" ] || { echo "FAIL 6 stale-code ager not restarted ($a1 -> ${a2:-none})"; cat "$T/out4"; fail=1; }
+  pkill -f "$AGER_PAT" 2>/dev/null
+  [ "$fail" = 0 ] && echo "render loops selftest PASS 6/6 (absent ager started, no-spec idle, planted reboot -> runner started, fresh ager kept, no double start, stale-code ager restarted)" \
+    || echo "render loops selftest FAIL"
+  rm -rf "$T"; exit $fail
 fi
 if [ "$1" = "--selftest-watch" ]; then
   # Planted test (A-446): fake pusher in a scratch HID; kill it; the watchdog
@@ -216,7 +279,9 @@ touch "$SZ_GITQ_HID/heartbeat"
 while true; do touch "$SZ_GITQ_HID/heartbeat"; sleep 1; done
 EOF
   chmod +x "$T/fake_pusher.sh"
+  mkdir -p "$T/al/arrow_factory"   # RENDER-LOOPS: the test watcher must never touch the real ager/runners
   SZ_GITQ_HID="$T" SZ_PUSHER_CMD="bash $T/fake_pusher.sh" SZ_WATCH_POLL=1 SZ_WATCH_GRACE=4 \
+    SZ_AL="$T/al" SZ_AGER_PAT="$T/al/blender_lock.py ager" \
     setsid nohup bash "$SELF" --watch >> "$T/watch.log" 2>&1 < /dev/null &
   for i in $(seq 1 20); do [ -f "$T/pusher.pid" ] && break; sleep 0.5; done
   pid1=$(cat "$T/pusher.pid" 2>/dev/null)
@@ -315,6 +380,8 @@ heal_pidfile   # SPRINT-2041: identity first, or restart_if_stale no-ops on a lo
 restart_if_stale "$HID/pusher.pid" "$P"
 # PUSHER-INCOMPLETEREAD-0405 (row 38284): pusher imports branchsync once; a
 # branchsync-only fix never reaches the running loop unless it also restarts.
+# R-QUEUE-AGING 2026-12-20: Blender queue ager + arrow-factory runners kept alive (RENDER-LOOPS, keep_render_loops)
+keep_render_loops
 restart_if_stale "$HID/pusher.pid" ~/workspace/section-zero/polish/plans/context/branchsync.py
 restart_if_stale "$HID/pusher.pid" ~/workspace/section-zero/polish/plans/context/pusher_git.py
 restart_if_stale "$HID/pusher.pid" ~/workspace/section-zero/polish/plans/context/gittransport.py
