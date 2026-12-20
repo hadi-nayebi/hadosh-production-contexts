@@ -1,0 +1,28 @@
+{
+ "_doc": "Beat ranges DECLARED as one continuous camera/object move. vb_gate G9-motion runs review_line/motion_check.py over the whole range for any beat inside it (Hadi 2026-12-20 13:59: 'if you cannot recognize that ... your detection is wrong'). Add a row whenever a build declares a continuous move (R-MOTION-LEVEL / R-ONE-STRETCH).",
+ "moves": [
+  {
+   "id": "u4-push-u5-grow",
+   "first": "B048",
+   "last": "B050",
+   "what": "Stretch 1: one camera push from the workshop table into the computer screen, then ONE image grows slowly from the dot, fills, loses its background; 3D arrows appear in the same place (no jump)",
+   "source": "Hadi 2026-12-20 13:59 (_hadi_feedback/HADI-SMOOTH-CAMERA-DETECTION-20261220-1359.md), 14:03 R-ONE-STRETCH",
+   "subject": [
+    "b048-plate",
+    "b048-overlay",
+    "b048-computer-wide",
+    "b048-computer-hero",
+    "b048-computer-mid",
+    "b048-computer-screen",
+    "b049-k0",
+    "b049-k2--u05-p102-plate",
+    "u5-s1-carry-b049--u05-p102-plate",
+    "b0491-k0--u05-p102-plate",
+    "u5-s1-carry-b0491--u05-p107-plate",
+    "u5-s1-carry-b0491--u05-p107-overlay",
+    "b050-k0"
+   ],
+   "subject_note": "the picture that is the subject of the push/grow; S/D are judged on these nodes only (set/room/table/labels are layering). On a correct rebuild the subject is ONE node (one Blender camera, one image growing), declared here."
+  }
+ ]
+}
