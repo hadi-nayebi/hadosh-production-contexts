@@ -162,6 +162,8 @@ history:
 - 2026-12-20T01:52:44+00:00 CLAIMED->RUNNING
 - 2026-12-20T01:52:44+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U12S6-ravi-REG63/context_pack.md
 - 2026-12-20T01:55:11+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
+- '2026-12-20T02:22:59+00:00 IN_REVIEW->IN_REVIEW review reassigned noema-cross-review -> check-review: review deadline 30m exceeded: submitted 2026-12-20T01:52:44+00:00, age 30m, no cross-review stamp
+  (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 maker_run: Context-2045
 kill_at: '2026-12-20T02:08:21+00:00'
 seal_output: plans/job_instances/PDF-SEG-CONTEXT-U12S6-ravi-REG63/context_pack.md
@@ -175,6 +177,16 @@ side_reviews:
 - by: Context-agent
   verdict: 'yes'
   at: '2026-12-20T01:55:11+00:00'
+reassigned_from: noema-cross-review
+reassigned_to: check-review
+reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-20T01:52:44+00:00, age 30m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+reassigned_at: '2026-12-20T02:22:59+00:00'
+reassign_check_evidence:
+- check context_pack exit 0
+- check hq_note exit 0
+- sha256 plans/job_instances/PDF-SEG-CONTEXT-U12S6-ravi-REG63/context_pack.md 524ce38cfb942c583bee1d48b668e4c24e0c7fe95c3570a8ccb6cb36dd4c4309
+- sha256 plans/job_instances/PDF-SEG-CONTEXT-U12S6-ravi-REG63.files/submit.md 11de640a89c70b97ecfce36151a3ac6e19107ec804882bfd008c6fe1a0b9d426
+- sha256 plans/job_instances/PDF-SEG-CONTEXT-U12S6-ravi-REG63/context_pack.md 524ce38cfb942c583bee1d48b668e4c24e0c7fe95c3570a8ccb6cb36dd4c4309
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

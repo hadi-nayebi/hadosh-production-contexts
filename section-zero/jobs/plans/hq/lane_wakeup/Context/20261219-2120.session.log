@@ -1,0 +1,44 @@
+session_id: ctx-worker-20261219-2120-b5c78a4c
+21:20:28 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format='%H %ci %s' FETCH_HEAD
+21:20:36 step 1 EXIT 0 e2b4f64413982431beff9b9b1a1f88a68a89ad8b 2026-12-20 02:19:06 +0000 batch 21:19:02: 16 jobs (+241 -25 lines, 23 files)
+21:20:36 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; echo ---OPEN---; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; echo ---LENS---; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+21:20:38 step 2 EXIT 0 seen
+21:20:53 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2120 --side ravi --claim
+21:22:10 step 3 EXIT 5 REVIEW-DEADLINE apply failed (review refused: sample-5 type PDF-SEG-CONTEXT (PDF-SEG-CONTEXT-U12S3-ravi-REG62) review evidence missing wrong-count (0/5 or 1/5) + cite/blob hex token (bare cite/blob/sh
+21:22:23 step 4 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-SEG-IMAGE-U11S1-pool-PROD
+21:22:25 step 4 EXIT 0 PDF-SEG-IMAGE-U11S1-pool-PROD                 HELD       p3 clean
+21:22:25 step 5 RUN sed -n '1,220p' plans/job_instances/PDF-SEG-IMAGE-U11S1-pool-PROD.md
+21:22:25 step 5 EXIT 0 ---
+21:22:52 step 6 RUN grep -E '^(version|graduated_version):' plans/job_types/pdf/PDF-SEG-IMAGE.md 2>/dev/null || find plans/job_types -name 'PDF-SEG-IMAGE.md' -exec grep -H -E '^(version|graduated_version):' {} \; ; git hash-object plans/context/STANDARDS.draft.json; git hash-object plans/job_instances/PDF-SEG-DRAFT-U11S1-ravi-PROD/draft.json; for f in plans/job_instances/PDF-PANEL-IMAGE-U11S1P1-noema-PROD/P1.png plans/job_instances/PDF-PANEL-IMAGE-U11S1P2-noema-PROD/P2.png plans/job_instances/PDF-PANEL-IMAGE-U11S1P3-noema-PROD/P3.png plans/context/units/unit-11/TRANSCRIPT_LOCKED.md; do echo "$f $(git hash-object $f 2>&1)"; done; grep -H '^lifecycle:' plans/job_instances/PDF-SEG-DRAFT-U11S1-ravi-PROD.md plans/job_instances/PDF-PANEL-IMAGE-U11S1P*-noema-PROD.md; python3 -c "import json; d=json.load(open('plans/job_instances/PDF-SEG-DRAFT-U11S1-ravi-PROD/draft.json')); print([p['panel_id'] for p in d['panels']])"; grep -rn 'PDF-SEG-IMAGE' plans/context/production_holds.json plans/job_types/_later/* 2>/dev/null | head
+21:22:53 step 6 EXIT 0 version: 14
+21:22:53 step 7 RUN python3 - <<'PY2'
+import collections,re,glob
+c=collections.Counter(); sub=[]; inrev=[]; claim=[]
+for f in glob.glob('plans/job_instances/*.md'):
+ t=open(f,errors='ignore').read(4000)
+ m=re.search(r'^lifecycle: (\S+)',t,re.M)
+ if m:
+  c[m.group(1)]+=1
+  if m.group(1)=='SUBMITTED': sub.append(f)
+  if m.group(1)=='IN_REVIEW': inrev.append(f)
+  if m.group(1)=='CLAIMABLE': claim.append(f)
+print(dict(c)); print('SUBMITTED',sub[:20]); print('IN_REVIEW',inrev[:20]); print('CLAIMABLE',claim[:20])
+PY2
+21:22:53 step 7 EXIT 0 {'INVALIDATED': 8, 'DONE': 157, 'KILLED': 2, 'CANCELLED': 11, 'REJECTED': 1, 'IN_REVIEW': 4}
+21:23:20 step 8 RUN python3 - <<'PY2'
+import re,subprocess
+t=open('plans/job_instances/PDF-SEG-IMAGE-U11S1-pool-PROD.md').read()
+src=re.findall(r'- path: (\S+)\n  sha: ([0-9a-f]+)',t)
+for p,s in src:
+ h=subprocess.run(['git','hash-object',p],capture_output=True,text=True).stdout.strip()
+ print(('OK ' if h==s else 'STALE ')+p+' pin '+s[:12]+' actual '+h[:12])
+print(f"{sum(1 for p,s in src if subprocess.run(['git','hash-object',p],capture_output=True,text=True).stdout.strip()==s)}/{len(src)} pins match")
+PY2
+21:23:22 step 8 EXIT 0 OK plans/job_instances/PDF-SEG-DRAFT-U11S1-ravi-PROD/draft.json pin f60ba029dec2 actual f60ba029dec2
+21:23:22 DECIDE critique pass4 flagged: audit p3 clean but STANDARDS pin stale + type v12 superseded v14/grad13, same defect pass3 flagged, HELD C173 so no run risk, repin/remint at release
+21:23:22 step 9 RUN python3 plans/core/jobs/jobs.py critique PDF-SEG-IMAGE-U11S1-pool-PROD --pass 4 --by Context --side ravi --verdict flagged --note "pass4 distinct critic: audit p3 clean HELD, held_on C173 exact, depends 4/4 DONE, draft panels P1,P2,P3=panel_ids, source pins 8/9 match git hash-object; FLAGGED repeat of pass3: STANDARDS.draft.json pin 51d0bd76 stale vs current 02ed877b and type_version 12 superseded (type v14 graduated v13, objective argues v12 vs graduated v11) - repin/remint at graduated version before C173 release or worker seals BLOCKED on sha mismatch; audit clean misses stale standards pin"
+21:23:37 step 9 EXIT 0 CRITIQUE PDF-SEG-IMAGE-U11S1-pool-PROD pass 4 flagged by Context
+21:24:13 step 10 RUN python3 plans/hq/asks.py add --job sz-ctx-lane-tldr --kind MINT --resp production --concept C315 --what "Repin/remint PDF-SEG-IMAGE-U11S1-pool-PROD at graduated v13 with fresh STANDARDS pin before C173 release; critique pass3+pass4 flagged, HELD" --evidence "Context 2120 audit p3 clean HELD, pins 8/9 match, STANDARDS pin 51d0bd76 vs current 02ed877b, type_version12 vs type v14 graduated13, depends 4/4 DONE panels P1-P3 match, critique ENG-critique-21232686"
+21:24:14 step 10 EXIT 0 A-1562
+21:24:47 step 11 RUN python3 plans/context/jobcommit.py TLDR-2120 "Context wakeup 2120 critique pass4 flagged" --files plans/hq/lane_wakeup/Context/20261219-2120.md plans/hq/lane_wakeup/Context/20261219-2120.session.log plans/hq/asks.jsonl plans/job_instances/PDF-SEG-IMAGE-U11S1-pool-PROD.md --author ravi
+21:25:02 step 11 EXIT 0 2026-12-19 21:25:02 QUEUED TLDR-2120 catalog/done (rowless): Context wakeup 2120 critique pass4 flagged (4 files, depth 24)

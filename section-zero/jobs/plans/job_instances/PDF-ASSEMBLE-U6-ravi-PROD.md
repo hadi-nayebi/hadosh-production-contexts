@@ -196,6 +196,13 @@ history:
 kill_at: ''
 held_since: '2026-12-17T05:25:13+00:00'
 held_count: 1
+critique:
+- pass: 1
+  by: Production
+  at: '2026-12-20T02:20:43+00:00'
+  verdict: flagged
+  note: audit C3 no paired copy + C6 caption_font DejaVuSans != V44 PatrickHand-Regular; verified 5/5 segment/pages pins match, 5/5 deps DONE, panel_map pre-created, but STANDARDS pin adc2efa6 drifted to 02ed877b, instance v13/graduated12 vs current type v16/graduated16, held_on C173+v13 vs objective hold released, score pin v5 raw81.4 score79 vs STAMPS FINAL100 c7d725b7 2026-12-19 13:31; delete+remint at v16 PatrickHand current STANDARDS/score only after C173 release, audit must flag stale type_version/STANDARDS/score (A-1533/A-1543 class)
+  side: ravi
 ---
 # PDF-ASSEMBLE — Assemble unit PDF
 ## 1. Start

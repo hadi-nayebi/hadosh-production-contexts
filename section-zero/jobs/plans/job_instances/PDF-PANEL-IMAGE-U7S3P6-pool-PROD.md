@@ -124,7 +124,7 @@ drafted_by: Noema v11 counted-bind owner fix (Ravi r10 problems 1-5; v10 counted
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U7S3P6-pool-PROD
 type_version: 11
-lifecycle: HELD
+lifecycle: INVALIDATED
 held_on: 'C173 production hold on PDF-PANEL-IMAGE (calibration vs approved U1-U5; release: current-version CAL scored by non-maker >=80 + fresh both-lead agreement)'
 objective: 'PDF-PANEL-IMAGE v9 production reservoir unit-07 S3 P6: no production panel instance (only test/CONF or none in tree). C173 production hold active (production_holds.json, re-held 2026-12-17 00:12):
   reservoir fill only, jobs.mint refuses production of this type until calibration scored by a non-maker and both leads release the hold; do not run before release. Held chain: depends on DONE PDF-SEG-DRAFT-U7S3-ravi-PROD;
@@ -221,6 +221,9 @@ input_sha: 51c936cad5784dfa000b4b5f039a5684ec226938
 held_count: 1
 history:
 - 2026-12-17T18:07:00+00:00 PLANNED->HELD minted
+- '2026-12-20T02:22:28+00:00 HELD->INVALIDATED flawed batch deleted whole (critique audit 2026-12-19 21:05): C1e stale standards_sha + C75 phantom overlay targets/thirteen-arrow brief with counted_overlays
+  []; remint only at current type version with fresh standards pin, counted_overlays drawable or overlay targets removed, producer fill panel_lettering_max_rows present; consumers repoint depends_on at
+  remint'
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept

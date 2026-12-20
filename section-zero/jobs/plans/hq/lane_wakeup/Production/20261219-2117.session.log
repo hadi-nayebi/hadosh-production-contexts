@@ -1,0 +1,16 @@
+session_id: prod2117-6f1a754ddf9a
+21:18:04 step 1 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+21:18:05 step 1 EXIT 0 seen
+21:18:06 step 2 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+21:18:08 step 2 EXIT 0 🔴 REPEATED A-135 LANE · ratify or stop Production lane claiming run_kind test rounds: picker claimed PDF-LEGIBILITY-U10-ravi-R8 (test, accept_output false) on P
+21:18:08 step 3 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+21:18:10 step 3 EXIT 0 allocation
+21:18:23 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2117 --side ravi --run-kind production --claim
+21:19:15 step 4 EXIT 5 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+21:19:29 step 5 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-ASSEMBLE-U6-ravi-PROD
+21:19:31 step 5 EXIT 0 PDF-ASSEMBLE-U6-ravi-PROD                     HELD       p0 C3:no paired copy PDF-ASSEMBLE-U6-noema-PROD; C6:caption_font DejaVuSans != V44 PatrickHand-Regular 
+21:20:39 step 6 RUN python3 plans/core/jobs/jobs.py critique PDF-ASSEMBLE-U6-ravi-PROD --pass 1 --by Production --side ravi --verdict flagged --note 'audit C3 no paired copy + C6 caption_font DejaVuSans != V44 PatrickHand-Regular; verified 5/5 segment/pages pins match, 5/5 deps DONE, panel_map pre-created, but STANDARDS pin adc2efa6 drifted to 02ed877b, instance v13/graduated12 vs current type v16/graduated16, held_on C173+v13 vs objective hold released, score pin v5 raw81.4 score79 vs STAMPS FINAL100 c7d725b7 2026-12-19 13:31; delete+remint at v16 PatrickHand current STANDARDS/score only after C173 release, audit must flag stale type_version/STANDARDS/score (A-1533/A-1543 class)'
+21:20:57 step 6 EXIT 0 CRITIQUE PDF-ASSEMBLE-U6-ravi-PROD pass 1 flagged by Production
+21:21:11 step 7 RUN python3 plans/hq/asks.py add --job sz-prod-lane-tldr --kind MINT --resp production --concept C316 --what 'delete+remint PDF-ASSEMBLE-U6-ravi-PROD at current v16 with PatrickHand-Regular, current STANDARDS and current score pin only after C173 hold release; mint audit must flag stale type_version, caption_font vs V44, STANDARDS drift and stale score (A-1533/A-1543 class on U6)' --evidence 'Production 2117 critique pass1 flagged ENG-critique-21204385: audit C3/C6 DejaVuSans != V44 PatrickHand, instance v13/graduated12 vs type v16/graduated16, STANDARDS adc2efa6->02ed877b, score v5/79 vs STAMPS FINAL100 c7d725b7, 5/5 input pins match deps DONE, production census DONE267 HELD40 0 claimable'
+21:21:12 step 7 EXIT 0 A-1561
+21:21:30 DECIDE critique flagged not clean: audit C6 + stale v13/font/STANDARDS/score verified from pins/type/STAMPS, not audit alone

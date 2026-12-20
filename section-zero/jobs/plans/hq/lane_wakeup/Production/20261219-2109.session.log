@@ -1,0 +1,38 @@
+session_id: prod2109-a12b84fbe7ec
+21:09:51 step 1 RUN cd ~/workspace/section-zero/polish && date && ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/core/jobs/lane_wake.py plans/hq/asks.py; mkdir -p plans/hq/lane_wakeup/Production ~/workspace/scratch
+21:09:51 step 1 EXIT 0 stamp 20261219-2109 files present
+21:10:00 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md (v15) + plans/AGENTS.md + plans/job_types/AGENTS.md; git fetch -q --depth 1500 origin muse/sz-jobs in repo
+21:10:14 step 2 EXIT 0 FETCH_HEAD c0260c4ecf8 batch 21:07:15
+21:10:30 step 3 RUN ls -t plans/hq/lane_wakeup/Production/ | head -20; read 20261219-2102.md and 20261219-2102-resp.md
+21:10:30 step 3 EXIT 0 previous wake critique pass3 clean, production caught up, resp-debt 6
+21:10:46 step 4 RUN python3 -c uuid worker_session
+21:10:46 step 4 EXIT 0 prod2109-a12b84fbe7ec
+21:11:00 step 5 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+21:11:00 step 5 EXIT 0 seen
+21:11:10 step 6 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr > ~/workspace/scratch/prod2109-asks-open.txt
+21:11:11 step 6 EXIT 0 38 open, 37 repeated, newest A-1554
+21:11:20 step 7 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+21:11:21 step 7 EXIT 0 communication
+21:11:36 step 8 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2109 --side ravi --run-kind production --claim
+21:12:10 step 8 EXIT 5 CRITIQUE pass 2 ASSET-PLAN-U7-pool-PROD, 35 test rounds owe critique, resp-debt 6 oldest 20261218-0110, no production claimable
+21:12:20 step 9 RUN python3 plans/core/jobs/mint_critique.py audit --ids ASSET-PLAN-U7-pool-PROD
+21:12:22 step 9 EXIT 0 HELD p1 clean
+21:12:30 step 10 RUN sed -n 1,220p plans/job_instances/ASSET-PLAN-U7-pool-PROD.md
+21:12:30 step 10 EXIT 0 HELD pin v21 graduated v20, pass1 ravi-pickup2043 clean, pass2 TestB clean 02:12:25Z already recorded during this wake
+21:12:45 step 11 RUN python3 verify script: git hash-object 4 source pins, sha256 prefixes pdf/registry/transcript, pdfinfo, registry entries, beat_ids in transcript, STAMPS FINAL row, existing plan check
+21:12:48 step 11 EXIT 0 4/4 pins match, 3/3 sha256 prefixes match, 22 pages, registry entries 925, 13/13 beats present, STAMPS FINAL100 b9b91e981e420c1c, no existing unit-07 plan
+21:13:00 step 12 RUN grep panels_per_page plans/context/STANDARDS.draft.json; census IN_REVIEW/SUBMITTED instances
+21:13:04 step 12 EXIT 0 V7 panels_per_page 4; IN_REVIEW 4 REG62/REG63 pairs, SUBMITTED 0
+21:13:22 step 13 RUN python3 production census over plans/job_instances/*.md run_kind production
+21:13:22 step 13 EXIT 0 DONE267 HELD40 REJECTED5 INVALIDATED11 CANCELLED5, 0 CLAIMABLE/CLAIMED/SUBMITTED/IN_REVIEW
+21:13:36 step 14 RUN python3 plans/core/jobs/jobs.py critique ASSET-PLAN-U7-pool-PROD --pass 2 --by Production --side ravi --verdict clean --note <verified evidence>
+21:13:36 step 14 EXIT 1 pass 2 refused already recorded, pass 3 owed next (duplicate critique assignment, A-1519 class)
+DECIDE record pass 3 clean on the independently verified evidence, as the engine names pass 3 owed; do not re-record pass 2
+21:13:50 step 15 RUN python3 plans/core/jobs/jobs.py critique ASSET-PLAN-U7-pool-PROD --pass 3 --by Production --side ravi --verdict clean --note <verified evidence>
+21:13:58 step 15 EXIT 0 CRITIQUE pass 3 clean, ENG-critique-21135526 queued
+21:14:15 step 16 RUN python3 plans/hq/asks.py add --job sz-prod-lane-tldr --kind MINT --resp production --concept C349 --what graduate ASSET-PLAN v21 or remint ASSET-PLAN-U7-pool-PROD at v20 --evidence <2109 pass3 census STAMPS>
+21:14:18 step 16 EXIT 0 A-1559
+21:14:33 step 17 RUN awk repeated ask ids from prod2109-asks-open.txt; date
+21:14:33 step 17 EXIT 0 37 repeated ids A-135..A-1553, 38 open before A-1559
+21:14:45 step 18 RUN write plans/hq/lane_wakeup/Production/20261219-2109.md and finalise 20261219-2109.session.log
+21:14:45 step 18 EXIT 0 TLDR written, checks 5/5

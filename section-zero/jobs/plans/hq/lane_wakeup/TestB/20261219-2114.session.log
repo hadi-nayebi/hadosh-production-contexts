@@ -1,0 +1,23 @@
+session_id: testb-worker-20261219-2114-2520527927
+21:14:29 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=12 FETCH_HEAD
+21:14:32 step 1 EXIT 128 fresh head fetched
+21:14:41 step 2 RUN retry git fetch (shallow file changed, concurrent fetch)
+21:14:54 step 2 EXIT 0 fetch retry
+21:15:12 step 3 RUN asks.py seen/open/lens --job sz-testb-lane-tldr
+21:15:13 step 3 EXIT 0 asks seen/open/lens read
+21:15:48 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2114 --side ravi --claim
+21:16:53 step 4 EXIT 5 lane_wake claim
+21:17:03 step 5 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-SEG-IMAGE-U11S1-pool-PROD
+21:17:07 step 5 EXIT 0 critique audit
+21:17:17 step 6 RUN read instance + type version + sources
+21:17:48 step 7 RUN verify source pins, depends lifecycles, draft panels, uniqueness
+21:17:49 step 7 EXIT 0 pins/depends/draft verified
+21:18:34 step 8 DECIDE verdict flagged: standards pin stale + type v12 superseded (current v14/graduated v13) though HELD C173 exact and fills still match current standards; audit clean missed pin
+21:18:34 step 8 RUN jobs.py critique PDF-SEG-IMAGE-U11S1-pool-PROD --pass 2 --by TestB --side ravi --verdict flagged
+21:18:41 step 8 EXIT 1 critique flagged recorded
+21:19:02 step 9 RUN jobs.py critique --pass 3 --verdict flagged (pass2 already recorded clean by ravi-critic2105b 21:17:56)
+21:19:13 step 9 EXIT 0 critique pass3 flagged
+21:19:47 step 10 RUN asks.py add MINT remint/repin PDF-SEG-IMAGE-U11S1-pool-PROD
+21:19:48 step 10 EXIT 0 ask added
+21:20:12 step 11 RUN jobcommit TLDR-B2114
+21:20:30 step 11 EXIT 0 jobcommit queued
