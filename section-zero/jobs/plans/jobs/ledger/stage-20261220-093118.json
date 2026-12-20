@@ -1,0 +1,19 @@
+[
+ {
+  "job_id": "BEAT-B079.4-FIX",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "stage/BEAT-B079.4-FIX: P9 ghost shafts + coloured points (FAIL lane-reviews-0522 fixed, re-review PASS 84)",
+  "files": [
+   "system/scenes/section-zero/b076-080.json",
+   "system/scenes/assets/unit-08/b079.4/dots-single.png",
+   "system/scenes/assets/unit-08/b079.4/dots-surface.png",
+   "system/scenes/assets/unit-08/b079.4/ghost-single.png",
+   "system/scenes/assets/unit-08/b079.4/ghost-surface.png"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "1a0b12a75ae121b9f3897b95eb1112e422057d74"
+ }
+]
