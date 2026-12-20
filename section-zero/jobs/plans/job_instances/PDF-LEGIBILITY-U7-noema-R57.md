@@ -110,7 +110,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-LEGIBILITY-U7-noema-R57
 type_version: 18
-lifecycle: CLAIMABLE
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'LEGIBILITY anchor round R57 unit-07, noema side: judge the Hadi final-100 PDF plans/context/units/unit-07/unit-07-ravi-v17.pdf sha256 b9b91e981e420c1c3e021e1c129ce268b75adb7c58b014c8c4fda1f680420248
   pinned in plans/context/units/unit-07/STAMPS.md, anchor mode, 22 pages anchor-p1..anchor-p22, min_caption_px 9. Same input both sides. accept_output false. Calibration anchor on final sha, no legibility
@@ -167,13 +167,13 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-maker_run: approved-anchor
+claimed_by: Context-2358
+claimed_at: '2026-12-20T05:00:03+00:00'
+maker_run: Context-2358
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-20T05:06:02+00:00'
+own_minutes: 6.0
 attempts: 0
 writer: ''
 reviewer_writer: ''
@@ -260,7 +260,27 @@ minted_by: noema
 history:
 - 2026-12-20T04:28:00+00:00 PLANNED->PENDING minted
 - 2026-12-20T04:35:21+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-20T05:00:03+00:00 CLAIMABLE->CLAIMED by Context-2358
+- 2026-12-20T05:06:02+00:00 CLAIMED->RUNNING
+- 2026-12-20T05:06:02+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U7-noema-R57/checklist.json
+- 2026-12-20T05:09:31+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
+kill_at: '2026-12-20T05:20:03+00:00'
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+run_by_other_side: ravi-Context Ravi-only second copy (Hadi 2026-12-19 16:42), claimable 24m
+paired_makers:
+- Context
+- Production
+step_stamps_missing: true
+seal_output: plans/job_instances/PDF-LEGIBILITY-U7-noema-R57/checklist.json
+side_review:
+  by: Context-agent
+  verdict: 'yes'
+  evidence: 'sampled 5 claims: (1) balloons cap 4px pass (2) text pages no_lettering null (3) checks 6/6 exit0 (4) 22 renders present (5) sha pinned; 0/5 wrong; cites @b9b91e981e42'
+  at: '2026-12-20T05:09:31+00:00'
+side_reviews:
+- by: Context-agent
+  verdict: 'yes'
+  at: '2026-12-20T05:09:31+00:00'
 ---
 
 # PDF-LEGIBILITY — Legibility proof phone size

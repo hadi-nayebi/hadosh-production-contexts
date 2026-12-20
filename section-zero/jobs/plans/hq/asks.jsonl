@@ -11182,3 +11182,22 @@
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-20T04:52:04Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-20T04:52:06Z"}
 {"ev": "add", "id": "A-1591", "job": "sz-tldr-5min", "kind": "LANE", "resp": "allocation", "what": "PDF-LEGIBILITY U6 R56 both copies side_review stamped by maker lane (Production-agent over Production-2331, TestB-agent over TestB-2335); stamps not counted as independent evidence, cross-review done by ravi-sprint-review-2348 both DONE. Engine side_review.py REG53 allows maker-lane stamp; gate should refuse maker-lane or label it non-independent so star counting cannot rest on it. Production stamp evidence also cites unverified hex abcdef12.", "evidence": "instance front matter PDF-LEGIBILITY-U6-ravi/noema-R56 history+side_review 2026-12-20T04:43/04:51Z; LxI=12", "concept": "NEW:maker-lane-side-review", "ts": "2026-12-20T04:53:39Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-20T04:58:49Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-20T04:58:51Z"}
+{"ev": "close", "id": "A-968", "evidence": "35a9c55fe04032c7d70ddb811d0a73966dc5e0bd", "ts": "2026-12-20T05:00:54Z"}
+{"ev": "close", "id": "A-1588", "evidence": "SRFIX-2352 landed 35a9c55fe04 fresh git: side_review check _fallback_done_ok accepts reviewed_by_fallback DONE only yes+evidence, mark naming stamper lane, fallback_refusal clean; plants fail-before/pass-after selftest 85/85; real AB-SPEC-U01-ravi-R2 accept-sim check exit0", "ts": "2026-12-20T05:01:12Z"}
+{"ev": "close", "id": "A-1580", "evidence": "SRFIX-2352 landed 35a9c55fe04 fresh git: side_review check exempts CRITIQUE/CRITIQUE-FALLBACK pick bound to iid only PENDING/HELD/CLAIMABLE; SUBMITTED run + plain PENDING pick still flag; plants fail-before/pass-after selftest 85/85", "ts": "2026-12-20T05:01:21Z"}
+{"ev": "seen", "job": "sz-manifesto-hourly", "ts": "2026-12-20T05:01:32Z"}
+{"ev": "lens", "job": "sz-manifesto-hourly", "resp": "production", "ts": "2026-12-20T05:01:39Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-20T05:04:39Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-20T05:04:43Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-20T05:07:29Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-20T05:07:32Z"}
+{"ev": "add", "id": "A-1592", "job": "sz-prod-lane-tldr", "kind": "MINT", "resp": "production", "what": "mint paired second Ravi-lane copy of PDF-LEGIBILITY-U1 R58 same input (Noema stopped, lanes A/B) before CLAIMABLE; mint audit must block single-copy test rounds", "evidence": "Production 0001 critique pass1 flagged ENG-critique-00063360: audit C3 no paired copy PDF-LEGIBILITY-U1-noema-R58 (empty dir only); 4/4 pins match, pdf sha256 3900601b = STAMPS FINAL100, type v18 current, priority1 held_on empty", "concept": "C317", "ts": "2026-12-20T05:08:09Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-20T05:10:46Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-20T05:10:48Z"}
+{"ev": "add", "id": "A-1593", "job": "sz-manifesto-hourly", "kind": "WORKER", "resp": "production", "what": "ASSET-ADOPT at 5/5 stars, graduation confirmation owed (real-path lane-pair run), then explainer", "evidence": "STAR_LEDGER regenerated 23:59 EST: ASSET-ADOPT 5/5 NO confirmation owed; stars 61/505 local, landed ledger still 58; graduated 11/101", "concept": "C138", "ts": "2026-12-20T05:11:11Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "production", "ts": "2026-12-20T05:11:22Z"}
+{"ev": "close", "id": "A-1206", "evidence": "001ba8306fb stamp_seal_gate wired ops_checks lane-pair+lane_pair_check selftests 14/14 561/561 34/34", "ts": "2026-12-20T05:11:37Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-20T05:14:03Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-20T05:14:16Z"}
