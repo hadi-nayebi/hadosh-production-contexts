@@ -10852,3 +10852,10 @@
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-20T00:51:51Z"}
 {"ev": "close", "id": "A-1521", "evidence": "a9ed7f07ba70", "ts": "2026-12-20T00:53:18Z"}
 {"ev": "add", "id": "A-1532", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Fix ASSET-ADOPT R15 pair before release: objective ADOPT-U10-STORYBOARD-V2-PDF vs plan_row/check V1, role storyboard-pdf breaks claim routing, per-side registry C3/C66 unexempted; repeat A-1499/A-1516", "evidence": "TestB 1949 critique pass3 flagged ENG-critique-19531257, audit C66, 4/4 pins match, no duplicate entry, HELD PDF-focus", "concept": "C375", "ts": "2026-12-20T00:53:47Z"}
+{"ev": "close", "id": "A-1523", "evidence": "ENG-1926c landed batch 632e194: lane_wake critique pace preempt >=4 PENDING pass-2 or aged >=10m + critique before mint-on-empty, selftest 288/288, verified fresh git CRITIQUE_PACE present", "ts": "2026-12-20T00:54:33Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "production", "ts": "2026-12-20T00:54:42Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-20T00:54:59Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-20T00:55:01Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-20T00:55:23Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-20T00:55:25Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-20T00:56:21Z"}

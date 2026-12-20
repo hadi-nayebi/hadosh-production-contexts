@@ -166,6 +166,12 @@ critique:
   at: '2026-12-20T00:21:57+00:00'
   verdict: flagged
   note: 'pass2 independent checked twice: (1) 4/4 source exist pins match git hash-object, asset/evidence/standards same pair but source differs per-side registry-test-noema vs ravi (C3), scope unit-10 segment '''' priority 3 held_on PDF-focus asset wait exact; (2) objective says ADOPT-U10-STORYBOARD-V2-PDF but plan_row/deliverable ADOPT-U10-STORYBOARD-V1-PDF for v1 asset, role storyboard-pdf C49, objective diverges side/registry C66; evidence sha256 matches asset. Flagged fix objective/pair/role before release.'
+- pass: 3
+  by: TestB
+  at: '2026-12-20T00:53:11+00:00'
+  verdict: flagged
+  note: 'pass3 checked twice: (1) audit C66 objective diverges, objective ADOPT-U10-STORYBOARD-V2-PDF vs plan_row/deliverable ADOPT-U10-STORYBOARD-V1-PDF, role storyboard-pdf C49 routing overwrite, C3 per-side registry pins differ by design unexempted; (2) 4/4 source pins match git hash-object both copies, pdf sha256 05cecd5f and evidence 0c9fa100 match fills, no duplicate plan_row/asset_path entry in either registry, HELD PDF-focus exact, priority3. Flagged: fix objective V2/V1, role, audit exemption before release; repeat A-1499/A-1516 class.'
+  side: ravi
 minted_by: noema
 held_count: 1
 history:

@@ -127,8 +127,9 @@ drafted_by: 'Ravi v13 baked-lettering gate (deviation C416: pdf_panel_checks let
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U9S2P6-ravi-R57
 type_version: 14
-lifecycle: CLAIMED
-held_on: ''
+lifecycle: BLOCKED
+held_on: 'step 2 arrow count: thirteen-arrow objects, counted_overlays [], attempt1 ~11/object, attempt2 ~11-12/object; skill floor forbids sealing wrong count, no third iteration; route mint/prompt owner
+  overlay-drawn arrows or brief without exact per-object count (A-1528)'
 objective: 'REGRESSION round R57 (graduated PDF-PANEL-IMAGE re-tested at current version; run_kind test, no star, accept_output false): panel P6 image Unit 9 S2 from DONE PDF-SEG-DRAFT-U9S2-ravi-REG53 brief/prompt
   (same input both copies; Ravi lanes Context=A TestB=B, non-maker cross-review). Aspect: every language has a direction of its own and the same idea waits in each (bateau, Boot, fune, ghayegh). Remint
   of flawed R55 batch (A-1522): identity fields corrected to S2 P6. Distinct panel input from R56.'
@@ -168,7 +169,7 @@ deadline: ''
 claimed_by: Production-1944
 claimed_at: '2026-12-20T00:46:30+00:00'
 maker_run: ''
-held_since: ''
+held_since: '2026-12-20T00:52:54+00:00'
 held_minutes: 0
 done_at: ''
 own_minutes: ''
@@ -256,6 +257,8 @@ history:
 - 2026-12-20T00:25:46+00:00 PLANNED->PENDING minted
 - 2026-12-20T00:33:02+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-20T00:46:30+00:00 CLAIMABLE->CLAIMED by Production-1944
+- '2026-12-20T00:52:54+00:00 CLAIMED->BLOCKED step 2 arrow count: thirteen-arrow objects, counted_overlays [], attempt1 ~11/object, attempt2 ~11-12/object; skill floor forbids sealing wrong count, no third
+  iteration; route mint/prompt owner overlay-drawn arrows or brief without exact per-object count (A-1528)'
 kill_at: '2026-12-20T01:06:30+00:00'
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 ---

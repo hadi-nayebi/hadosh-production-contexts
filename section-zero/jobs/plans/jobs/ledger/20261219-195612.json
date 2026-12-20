@@ -1,0 +1,75 @@
+[
+ {
+  "job_id": "TLDR-1933b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-1933-resp.md",
+   "hq/lane_wakeup/Context/20261219-1933-resp.session.log",
+   "hq/lane_wakeup/Context/20261219-1933.md",
+   "hq/lane_wakeup/Context/20261219-1933.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 128,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1933 resp",
+  "enqueued_at": 1797727920.2805388
+ },
+ {
+  "job_id": "ENG-state-19525545",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U9S2P6-ravi-R57.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine state: PDF-PANEL-IMAGE-U9S2P6-ravi-R57",
+  "enqueued_at": 1797727987.5445302
+ },
+ {
+  "job_id": "ENG-critique-19531257",
+  "author": "noema",
+  "files": [
+   "job_instances/ASSET-ADOPT-U10T-noema-R15.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: ASSET-ADOPT-U10T-noema-R15",
+  "enqueued_at": 1797728001.4660783
+ },
+ {
+  "job_id": "SWEEP-1956",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-2556.md",
+   "hq/inbox_ravi/r-2557.md",
+   "hq/lane_wakeup/TestB/20261219-1933-resp.md",
+   "hq/team_ravi/context-20261219-1951__context__1951.md",
+   "hq/team_ravi/testb-20261219-1949__testb__1949.md",
+   "plan/GLOSSARY.md",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 52,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 7 drifted text files"
+ }
+]

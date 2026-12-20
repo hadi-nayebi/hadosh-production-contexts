@@ -6825,13 +6825,14 @@
    "source": "Hadi 2026-12-19 18:27 'The unit 10 PDF is completely garbage... completely different than what I've described... finish and stabilize unit nine before we do too much on unit 10'; 18:29 'Unit nine needs to be consolidated before we do the unit 10'",
    "where": "plans/context/units/unit-NN/HADI_DESCRIPTION.md; PDF scorer briefs/verdicts; mint gate for next-unit PDF work",
    "status": "PARTIAL",
-   "evidence": "2026-12-19 19:05 fresh git sz-jobs 710a8c6cacc: HADI_DESCRIPTION.md U9 (11 elements) + U10 (13) + core/jobs/description_check.py landed 710a8c6cacc, selftest 10/10, verdict without per-element checks refused; hook into pdf_fresh_check/stamp_check named not wired, stays PARTIAL",
+   "evidence": "2026-12-19 fresh git muse/sz-jobs a9ed7f07ba70: description_check wired pdf_fresh_check+stamp_check packet/ready-pdf refuse verdicts without per-element checks, selftests 18/18 148/148 338; only U9/U10 descriptions exist",
    "aliases": [],
    "id": "C479",
    "spec_rules": [
     "R-143"
    ],
-   "last_checked": "2026-12-19T19:05"
+   "last_checked": "2026-12-19T19:53",
+   "last_checked_by": "ravi r-2557"
   }
  ],
  "flows": [
