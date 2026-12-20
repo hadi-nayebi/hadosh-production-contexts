@@ -235,16 +235,35 @@ for _m in _moves:
     _t0, _t1 = rspec['beats'][_a]['start'], rspec['beats'][_b]['end']
     if a.no_capture:
         mark('G9-motion', False, f"move {_m['id']} declared over {_m['first']}..{_m['last']}: capture skipped (--no-capture) - not a pass"); break
+    # cache key = scene fragments + every asset file they reference + the checker itself (+ the move row), so a
+    # re-rendered sequence frame / replaced PNG under the same name, or a checker fix, never reuses a stale verdict
     _h = hashlib.sha256()
     for _p in sorted(map(str, scene_include.fragment_files(ROOT))):
         _h.update(_p.encode()); _h.update(open(_p, 'rb').read())
+    _sd = os.path.dirname(os.path.abspath(ROOT))
+    for _k, _av in sorted((spec.get('assets') or {}).items()):
+        _src = _av.get('src') if isinstance(_av, dict) else (_av if isinstance(_av, str) else None)
+        if not _src: continue
+        _ap = os.path.normpath(os.path.join(_sd, _src.split('?')[0]))
+        _h.update(_k.encode()); _h.update(_ap.encode())
+        _h.update(hashlib.sha256(open(_ap, 'rb').read()).digest() if os.path.isfile(_ap) else b'<missing>')
+    _mc = f'{HOME}/workspace/goals/section-zero-polish-through-language-space/hidden_files/review_line/motion_check.py'
+    _h.update(open(_mc, 'rb').read() if os.path.isfile(_mc) else b'<no checker>')
+    _h.update(json.dumps(_m, sort_keys=True).encode())
+    # declared hand-overs between consecutive subject nodes ('at' = first beat of the new node, or 't' film seconds)
+    _hos = []
+    for _ho in _m.get('handover', []) or []:
+        _ht = _ho.get('t')
+        if _ht is None and _ho.get('at') in _order: _ht = rspec['beats'][_order.index(_ho['at'])]['start']
+        if _ht is None: continue
+        _hos += ['--handover', f"{_ho['from']}:{_ho['to']}:{float(_ht):.3f}:{float(_ho.get('tol', 0.25)):.3f}"]
     _ev = f'{HOME}/workspace/goals/section-zero-polish-through-language-space/hidden_files/video_build/evidence/motion/{_m["id"]}-{_h.hexdigest()[:12]}'
     _mj = os.path.join(_ev, 'motion.json')
     if not os.path.exists(_mj):
         _cmd = [f'{HOME}/workspace/tools/venv-capture/bin/python',
                 f'{HOME}/workspace/goals/section-zero-polish-through-language-space/hidden_files/review_line/motion_check.py',
                 ROOT, f'{_t0 - 0.5:.3f}', f'{_t1 + 0.5:.3f}', _ev, '--move',
-                f'{_t0:.3f}:{_t1:.3f}:{_m["id"]}:' + ','.join(_m.get('subject', []))]
+                f'{_t0:.3f}:{_t1:.3f}:{_m["id"]}:' + ','.join(_m.get('subject', []))] + _hos
         _r = subprocess.run(_cmd, capture_output=True, text=True, timeout=5400)
         print('G9-motion ' + (_r.stdout or '')[-400:] + (_r.stderr or '')[-300:])
     try:

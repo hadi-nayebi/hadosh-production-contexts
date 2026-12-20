@@ -1,0 +1,18 @@
+[
+ {
+  "job_id": "SWEEP-1715",
+  "author": "ravi",
+  "files": [
+   "context/video_build/tools/canonical/vb_gate.py",
+   "context/video_build/tools/vb_gate.py"
+  ],
+  "deletes": [],
+  "lines_added": 72,
+  "lines_removed": 251,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
