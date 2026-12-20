@@ -32,6 +32,7 @@
  *    stay in sync in both the live player and the render.
  *
  *   Live:    const eng = MuseAudio.create(spec, sceneUrl, {voice?, stream?, startAt?}); await eng.load(onProgress?); await eng.setVoice(mode);
+ *            await eng.setSpec(spec1, T?) switches to another timeline of the same scene (A/B variants).
  *            stream: true | {ahead_s, behind_s, first_s, conc, wait_ms} = keep only a window of decoded files around the
  *            playhead (see "streaming" below); startAt = scene time the window starts at before the first start().
  *            eng.missing = sound files not loaded; eng.onlate(id) = called when a timed-out file arrives later (next start uses it)
@@ -333,7 +334,7 @@
   }
 
   function create(spec0, sceneUrl, opt = {}) {
-    const dur = spec0.duration;
+    let dur = spec0.duration;
     let ctx = null, buffers = {}, live = [], c0 = 0, T0 = 0, G = null;
     let gen = 0;                                       // start generation (see eng.start)
     const kill = ns => { for (const n of ns) { try { n.stop && n.stop(); } catch (e) {} try { n.disconnect(); } catch (e) {} } };
@@ -404,6 +405,16 @@
       T0 = T; await loadMissing(onProgress);
       if (was) await eng.start(T); else T0 = T;
       return eng.voice;
+    };
+    // switch to another timeline of the same scene (e.g. an A/B variant choice: film.spec after film.setChoices). Keeps
+    // the voice mode; loads only takes not decoded yet (streaming: the window at T); restarts at T (viewer seconds) if
+    // given, else stays stopped. (From staging audio.js; merged with streaming 2026-12-20.)
+    eng.setSpec = async (spec1, T, onProgress) => {
+      eng.stop(); spec0 = spec1; dur = spec1.duration;
+      R = applyVoiceMode(spec0, eng.voice); spec = R.spec; Object.assign(eng, { fallback: R.fallback, silent: R.silent, count: assetIds(spec).length });
+      if (T !== undefined) { T0 = Math.max(0, Math.min(dur, T)); focus = T0; opt.startAt = T0; }
+      await loadMissing(onProgress);
+      return eng;
     };
     // Every start gets a generation number; stop() and any newer start supersede it. A start that finishes after it was
     // superseded (e.g. resume() stuck, then resolved late) stops its own nodes and resolves false instead of storing them,

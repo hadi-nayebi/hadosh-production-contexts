@@ -1,0 +1,33 @@
+{
+ "_readme": "A/B region played INSIDE the live film (Hadi 2026-12-19 23:08 + 23:11). Schema: compiler/v2/AB_REGIONS.md. Packet built by the U1 A/B worker (hidden_files/video_build/ab/U1/AB-1-scene/, independent review PASS REVIEW-3.md). Region starts at film 0: the countdown runs over the first lead_s of the film.",
+ "regions": [
+  {
+   "id": "AB-U1-S1",
+   "kind": "scene",
+   "unit": "U1",
+   "scene": "U1-S1",
+   "from": "B001",
+   "to": "B004",
+   "lead_s": 5,
+   "title": "Unit 1 scene 1: the curl arrow in the WORDS letter look",
+   "ruling": "Hadi 2026-12-19 21:11 (_hadi_feedback/HADI-U1U2-95-ABTEST-20261219-2111.md): new/odd assets should match the existing look.",
+   "a": "main film (live), unchanged",
+   "b": {
+    "note": "node curl-arrow (B003, film 10.85-12.85 s) uses curl-arrow-wordslook-shadow: cream face like the WORDS letters, WORDS-depth teal extruded side, A's cast shadow baked in; same grid, box, path, 32 poses, timing, camera, audio.",
+    "assets": {
+     "curl-arrow-wordslook-shadow": {
+      "src": "assets/opening/muse/curl-arrow-wordslook-shadow-atlas.webp",
+      "sha256": "a90c004532934a581977bed53f605d975d6c665ff9809ed5bc769a1d3162b296",
+      "note": "U1 A/B scene packet AB-U1-S1 option B (Hadi 2026-12-19 21:11 / 23:08 / 23:11): the B003 curl arrow in the WORDS letter look (cream face, WORDS-depth teal extruded side), A's own cast shadow baked in; same 8x4 grid, cell 300x390, box, path and 32 poses as curl-arrow, so it replaces it 1:1 on node curl-arrow",
+      "made_by": "tools/blender/make_curl_arrow_wordslook.py (SAMPLES=32) -> wordslook_post.py (face gain + extrusion) -> pack_atlas.py -> bake_shadow.py (A shadow under B)"
+     }
+    },
+    "nodes": {
+     "curl-arrow": {
+      "asset": "curl-arrow-wordslook-shadow"
+     }
+    }
+   }
+  }
+ ]
+}

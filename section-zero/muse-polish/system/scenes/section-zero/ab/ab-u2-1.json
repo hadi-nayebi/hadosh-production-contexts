@@ -1,0 +1,73 @@
+{
+ "_readme": "A/B regions played INSIDE the live film (Hadi 2026-12-19 23:08 + 23:11, verbatim _hadi_feedback/HADI-AB-IN-PLAYER-UX-20261219-2308.md). Schema: compiler/v2/AB_REGIONS.md. One file per A/B; the root lists each with {\"$include\": \"section-zero/ab/<file>.json#/regions\"}. A = the main film, untouched; B = overrides on existing nodes + new assets. Asset src paths are relative to the ROOT scene file.",
+ "regions": [
+  {
+   "id": "AB-U2-1",
+   "kind": "unit",
+   "unit": "U2",
+   "scenes": [
+    "U2-S1",
+    "U2-S2",
+    "U2-S3",
+    "U2-S4",
+    "U2-S5"
+   ],
+   "from": "B010",
+   "to": "B021",
+   "lead_s": 5,
+   "title": "Unit 2: the 'twice' token, pulse and 4→8 arrow restyled to the brass/teal prop look",
+   "why_unit": "The change spans two scenes (B013-B015 in U2-S2 and B016 in U2-S3), so per Hadi 23:11 the whole unit is the region.",
+   "ruling": "Hadi 2026-12-19 21:11 (_hadi_feedback/HADI-U1U2-95-ABTEST-20261219-2111.md): the arrows and 'twice' don't look like the other assets; the black arrow in U2 stands out.",
+   "a": "main film (live), unchanged",
+   "b": {
+    "note": "9 twice nodes swap to 3 brass assets; timing, boxes, camera, audio and transcript identical to A. Independent check round 4 PASS (hidden_files/video_build/ab/U2/CHECK.md).",
+    "assets": {
+     "u02-twice-token-brass": {
+      "src": "assets/unit-02/ab/u02-twice-token-brass.png",
+      "sha256": "a9e5d7e39bffd56f4335b3ac2fb00da19a530284ad4823a820625d72ebea88fa",
+      "note": "AB-U2-1 option B (Hadi 2026-12-19 21:11, A/B era): u02-twice-token restyled to the existing prop look (arc/pulse: teal body + brass bevel rim + dark drop edge as era-question/travel-right.png and size-order/brass-index.png; token: numeral ink + brass catch-light + drop edge); geometry = A alpha mask, same canvas and box; built by ab/U2/build_b_assets.py"
+     },
+     "u02-twice-pulse-brass": {
+      "src": "assets/unit-02/ab/u02-twice-pulse-brass.png",
+      "sha256": "619eeaefd326f3545ecb34be420330dfa0441c85963c0c42002f3a3a2ea25eab",
+      "note": "AB-U2-1 option B (Hadi 2026-12-19 21:11, A/B era): u02-twice-pulse-overlay restyled to the existing prop look (arc/pulse: teal body + brass bevel rim + dark drop edge as era-question/travel-right.png and size-order/brass-index.png; token: numeral ink + brass catch-light + drop edge); geometry = A alpha mask, same canvas and box; built by ab/U2/build_b_assets.py"
+     },
+     "u02-twice-link-brass": {
+      "src": "assets/unit-02/ab/u02-twice-link-brass.png",
+      "sha256": "0f4df0b5fafa48076185faf715f7946bf8ca1c0f84c9993e361b51a7d1314c31",
+      "note": "AB-U2-1 option B (Hadi 2026-12-19 21:11, A/B era): u02-twice-link-overlay restyled to the existing prop look (arc/pulse: teal body + brass bevel rim + dark drop edge as era-question/travel-right.png and size-order/brass-index.png; token: numeral ink + brass catch-light + drop edge); geometry = A alpha mask, same canvas and box; built by ab/U2/build_b_assets.py"
+     }
+    },
+    "nodes": {
+     "u2-twice-pulse-b013": {
+      "asset": "u02-twice-pulse-brass"
+     },
+     "u2-twice-token-b013": {
+      "asset": "u02-twice-token-brass"
+     },
+     "u2-twice-pulse-b014": {
+      "asset": "u02-twice-pulse-brass"
+     },
+     "u2-twice-token-b014": {
+      "asset": "u02-twice-token-brass"
+     },
+     "u2-twice-pulse-b015": {
+      "asset": "u02-twice-pulse-brass"
+     },
+     "u2-twice-token-b015": {
+      "asset": "u02-twice-token-brass"
+     },
+     "u2-twice-link-b015": {
+      "asset": "u02-twice-link-brass"
+     },
+     "u2-twice-token-b016": {
+      "asset": "u02-twice-token-brass"
+     },
+     "u2-twice-link-b016": {
+      "asset": "u02-twice-link-brass"
+     }
+    }
+   }
+  }
+ ]
+}

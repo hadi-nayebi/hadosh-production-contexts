@@ -96,3 +96,16 @@ Measured from the live scene (b026-030 `arrow-*`, b031-035 `ray-*`, `leader-*`, 
 | `leader` | `#585442` 1.1 px (floored to 1.5) dash "6 4" |
 | `capsule` | `#364228` 9.5 round + `#87965c` 6 round |
 | `arrow-amber` | halo `#965a2d` 6.5 round (opacity .55, blur 2) + core `#803a18` 3 butt; head 11×9.2 |
+
+## 7. camera_turn: one eased bundle turn about a fixed pivot
+
+A space3d node may carry `camera_turn: {turn: {keys: [{t, k}], yaw_to, tilt_deg, ease, pivot}}`.
+The player rotates the space camera about the fixed pivot: `k=1` is the space camera as
+authored, `k=0` is tilted `tilt_deg` away from it about the `yaw_to` axis
+(`world.right`=[1,0,0], `world.forward`=[0,1,0], `world.up`=[0,0,1] in z-up spaces; or
+`axis:[x,y,z]`). `pivot` is `[x,y,z]`, a space point name, or `"junction"` (the space point
+`junction` if defined, else the world origin — the common arrow origin). The pivot projects
+to the same screen point at every k, so arrows swing about a fixed junction with no dolly.
+Keys are read on the node clock; `ease:"smoothstep"` is the player's smooth ease. This never
+goes in node `camera` (a named-camera string). `museFilm.geometry(t)` reports `cameraTurnK`
+for nodes carrying a turn.

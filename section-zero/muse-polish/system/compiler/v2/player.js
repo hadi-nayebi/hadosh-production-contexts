@@ -94,6 +94,32 @@
  *                 into this object (after its own keys); a key defined twice is an error (one owner).
  *   File paths are relative to the ROOT scene file, in fragments too (asset srcs likewise). Fragments may
  *   include further fragments. A scene without "$include" is returned unchanged.
+ *
+ * Containers (root "sequence"; nested video -> unit -> scene -> beat, each with visual.nodes in its own clock):
+ *   beat   beats[i].visual.nodes   beat-local s (0 = beat start), drawn only during the beat
+ *   scene  scenes [{id, unit?, beats: [first, last], title?, src?, visual: {nodes}}]  a run of consecutive
+ *          beats (film order) inside its unit; scenes never share a beat; a beat may say scene_id (must agree).
+ *          Nodes in scene-local s (0 = first beat start); ["@B", off] / ["@B", "beat_end"] anchors resolve only
+ *          to beats inside the scene (any other beat is refused). Drawn only during the scene.
+ *   unit   units[i].visual.nodes   unit-local s, "@beat" anchors
+ *   z-order: unit < scene < beat. A scene without visual.nodes draws nothing (frames unchanged).
+ * Variants (generic A/B versions of one stretch; full doc compiler/v2/VARIANTS.md):
+ *   variants {<group id>: {fork_beat, rejoin_beat, default, decided?, options: [
+ *   scope: "unit" + unit: "<unit id>" makes the stretch a whole unit: fork_beat = the unit's
+ *   first beat, rejoin_beat = its LAST beat, and the rejoin time is that beat's end (the next
+ *   unit's hinge); the inline option lists the unit's beats, every other option is a full unit
+ *   container. No fork/rejoin seconds are stored either way -- the resolver derives them.
+ *              {id, label, inline: true}                                   the stretch as it is in the timeline, or
+ *              {id, label, length, picture: "own"|"base", beats, nodes, audio}  a complete container on its OWN clock
+ *                                                                          (0 = fork; asset ids from the top-level assets)
+ *            ]}}
+ *   load(url, stage, {alt: {group: option}}) plays the chosen options; with no choice, `decided` else `default`.
+ *   The film then has a VIEWER timeline: before the fork it equals scene time; inside a chosen container the
+ *   container's nodes draw at (viewer - fork) and the scene underneath holds at the fork ("own") or is retimed
+ *   linearly across the container ("base"); after it, scene time = viewer time - (sum of length differences).
+ *   film.spec is the viewer-time copy (beats, audio clips and music edits moved; duration grown) so sound, scrub
+ *   bar and captions follow the choice; film.base is the scene as written. When every chosen option is inline
+ *   (the default case) nothing is transformed: film.spec is the scene object itself and frames are identical.
  */
 'use strict';
 (function () {
@@ -486,7 +512,7 @@
   // Fan's own glow is a NUMBER (blur px for its fill); an object glow on a fan also gives its strokes the TOOL-GLOW halo.
   // Prim kinds: line, arrow, polyline, fan, rightAngle, grid, polylineSet, frame (3 local axes), sphereDots, tree, leader, sprite.
   // Common prim fields: id, color (#hex or OKLab colour keys), width (px, floor 1.5), opacity, edge {color, width},
-  // dash [on, off] (px), depthSort (node level, default true), tracks {draw, opacity, scale, color, solid, headOpacity,
+  // dash [on, off] (px), depthSort (node level, default true), tracks {draw, opacity, scale, width, color, solid, headOpacity,
   // carry, lift, dim, reduce}. Signals: tracks may be {base, add:[{signal, out}]} as everywhere in the player.
   // Node fields: stagger {tracks:[...], step, order?}; motionBlur {shutter (deg), samples}.
   function buildSpace3D(scene, n, el, w, h) {
@@ -568,7 +594,15 @@
         ctx.save(); ctx.globalAlpha = st.alpha * (ps.opacity === undefined ? 1 : ps.opacity); ctx.lineCap = ps.cap || st.cap || 'round'; ctx.lineJoin = 'round';
         ctx.setLineDash(ps.dash !== undefined ? dashArr(ps.dash) : dashArr(st.dash)); if (ps.blur) ctx.filter = 'blur(' + ps.blur * k + 'px)';
         ctx.beginPath(); ctx.moveTo(P[0][0] + (ps.dx || 0), P[0][1]); for (let i = 1; i < P.length; i++) ctx.lineTo(P[i][0] + (ps.dx || 0), P[i][1]);
-        ctx.strokeStyle = ps.color; ctx.lineWidth = wpx; ctx.stroke(); ctx.restore();
+        if (st.shaftFade && /^#[0-9a-f]{6}$/i.test(ps.color)) {  // smooth tip->origin alpha gradient
+          const [r, g, b] = hex(ps.color), sf = st.shaftFade;
+          const gr = ctx.createLinearGradient(sf.from[0], sf.from[1], sf.to[0], sf.to[1]);
+          const rgba = a => 'rgba(' + r + ',' + g + ',' + b + ',' + a + ')';
+          gr.addColorStop(0, rgba(1)); gr.addColorStop(Math.min(1, sf.solid), rgba(1));
+          gr.addColorStop(Math.min(1, sf.end), rgba(0)); gr.addColorStop(1, rgba(0));
+          ctx.strokeStyle = gr;
+        } else ctx.strokeStyle = ps.color;
+        ctx.lineWidth = wpx; ctx.stroke(); ctx.restore();
       }
       geomOut.push({ kind: 'stroke', pts: pts2.map(p => [+p[0].toFixed(2), +p[1].toFixed(2)]), width: +wmax.toFixed(2) });
     }
@@ -686,7 +720,11 @@
       if (dash && q.tr.solid !== undefined) {  // R34: gaps close in place, pattern period constant
         const so = clamp01(val(q, 'solid', t, G, 0)); dash = so >= 1 ? null : [dash[0] + dash[1] * so, dash[1] * (1 - so)];
       }
-      const st = { color, width: p.width === undefined ? 1.5 : p.width, alpha, dash, edge: p.edge, cap: p.cap, minWidth: p.minWidth, glow: p.glow && typeof p.glow === 'object' ? p.glow : undefined,
+      const vst = visualAt(t);
+      if (vst && visLayer && p.kind === 'dots' && (p.names || []).includes(visLayer.origin)
+          && (vst.hub <= 0 || !vst.oif)) return out;  // no hub / origin out of frame: draw no origin dot
+      const st = { color, width: val(q, 'width', t, G, p.width === undefined ? 1.5 : p.width), alpha, dash, edge: p.edge, cap: p.cap, minWidth: p.minWidth,
+        glow: p.glow && typeof p.glow === 'object' && (!vst || vst.hub > 0) ? p.glow : undefined,
         strokes: p.strokes && dash !== p.dash ? p.strokes.map(x => Object.assign({}, x, x.dash ? { dash } : {})) : p.strokes };
       // widthMode "depth": thick 3D lines, widths scale by refDepth/depth at the prim's mean depth (clamped to [kMin, kMax])
       const kOf = P3 => { if (p.widthMode !== 'depth' || C.affine) return 1; const d = P3.reduce((a, P) => a + V3.dot(V3.sub(P, C.eye), C.view), 0) / P3.length;
@@ -706,7 +744,11 @@
               const a = shaft[shaft.length - 1], b = shaft[0], l = Math.hypot(a[0] - b[0], a[1] - b[1]), hl = (p.head.length || 14) * (pivot === 'tip' ? s : 1) * 0.6;
               if (l > hl) shaft[shaft.length - 1] = [a[0] + (b[0] - a[0]) * hl / l, a[1] + (b[1] - a[1]) * hl / l, a[2]];
             }
-            strokePath(shaft, st);
+            if (p.kind === 'arrow' && vst && vst.fade && vst.fade[1] < 1) {
+              // shaft fade: solid from the tip for fade[0] of tip->origin, gone by fade[1]
+              const tip = shaft[shaft.length - 1], org = shaft[0];
+              strokePath(shaft, Object.assign({}, st, { shaftFade: { from: tip, to: org, solid: vst.fade[0], end: vst.fade[1] } }));
+            } else strokePath(shaft, st);
           }
           if (p.kind === 'arrow') head(C, q, Bd, A, st, t, G, pivot === 'tip' ? s : 1);
         });
@@ -842,7 +884,7 @@
           if (rd.road.head && d > 0) { const tip = P3[P3.length - 1], back = P3[Math.max(0, P3.length - 3)];
             push([tip], () => head(C, Object.assign({}, q, { p: rd.road }), tip, back, rst, t, G, 1)); }
         }
-      } else if (p.kind === 'plane') {  // T6/T8: textured 3D quad {asset, corners:[TL,TR,BR,BL] (point refs), opacity, subdiv (default 12), layer:"ground" (T10: draw under all depth-sorted prims)}
+      } else if (p.kind === 'plane') {  // T6/T8: textured 3D quad {asset, corners:[TL,TR,BR,BL] (point refs), opacity, subdiv (default 12), layer:"ground" (T10: draw under all depth-sorted prims), tracks.blur (px, optional)}
         // subdivided N x N; each cell = two affine-mapped image triangles. T8: cells are drawn at alpha 1 into an offscreen
         // canvas sized to the plane's device bounding box (cell clips overlap ~0.6px there, hiding AA seams), the result is
         // trimmed to the exact plane outline, then composited ONCE with the prim opacity (no double-blending in overlaps).
@@ -893,7 +935,9 @@
           o.save(); o.setTransform(...base); o.globalCompositeOperation = 'destination-in'; o.beginPath();
           for (const c of cells) { o.moveTo(c.S[0][0], c.S[0][1]); for (let k = 1; k < 4; k++) o.lineTo(c.S[k][0], c.S[k][1]); o.closePath(); }
           o.fillStyle = '#000'; o.fill('nonzero'); o.restore();
-          ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = alpha; ctx.drawImage(oc, x0, y0); ctx.restore();
+          ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = alpha;
+          const bl = q.tr.blur ? Math.max(0, val(q, 'blur', t, G, 0)) : 0; if (bl > 0.01) ctx.filter = 'blur(' + (bl * Math.hypot(M.a, M.b)).toFixed(3) + 'px)';  // generic: optional plane tracks.blur (px at 1x)
+          ctx.drawImage(oc, x0, y0); ctx.restore();
         });
       } else if (p.kind === 'leader') {  // R27: from a 3D point to an anchored node's attach point (screen)
         const P = space.point(p.from, G);
@@ -927,8 +971,93 @@
       return out;
     }
 
+    // Beat visual camera/layer values (generic): a space3d node in a beat may carry the beat's
+    // visual.camera {pivot:[x,y,z], keys:[{at, off_axis_deg, eye_scale, hub_glow, origin_in_frame,
+    // shaft_fade:[solid,fadeEnd]}]} and visual.layers; the layer whose id starts "arrow-set" may
+    // carry {origin:<point name>, shaft_fade:[solid,fadeEnd], hub_glow}. `at` is beat-local seconds
+    // or {word:<word id>, off:<s>} resolved from the beat word table. Geometry: off_axis_deg orbits
+    // the eye about the camera up axis through pivot (positive = origin side goes left), eye_scale
+    // dollies eye<->pivot, shaft_fade keeps arrow shafts solid for that fraction tip->origin then
+    // fades them to nothing by fadeEnd (no meeting point drawn), hub_glow 0 / origin_in_frame false
+    // suppress the origin dot prim (kind "dots" naming the layer origin) and any prim glow.
+    const vis = n._visual || null;
+    const visLayer = vis && (vis.layers || []).find(l => String(l.id || l.layer || '').startsWith('arrow-set'));
+    const visKeys = (vis && vis.camera && vis.camera.keys || []).map(k => ({
+      at: typeof k.at === 'number' ? k.at : ((vis.words || {})[k.at && k.at.word] || 0) + ((k.at && k.at.off) || 0),
+      off: k.off_axis_deg, eye: k.eye_scale, hub: k.hub_glow, oif: k.origin_in_frame, fade: k.shaft_fade,
+    })).sort((a, b) => a.at - b.at);
+    function visualAt(t) {
+      if (!vis) return null;
+      const out = { off: 0, eye: 1, hub: visLayer && visLayer.hub_glow !== undefined ? visLayer.hub_glow : 1,
+        oif: true, fade: visLayer && visLayer.shaft_fade };
+      if (!visKeys.length) return out;
+      let a = visKeys[0], b = visKeys[visKeys.length - 1];
+      if (t <= a.at) b = a; else if (t >= b.at) a = b;
+      else for (let i = 1; i < visKeys.length; i++) if (t <= visKeys[i].at) { a = visKeys[i - 1]; b = visKeys[i]; break; }
+      const u = a === b ? 0 : clamp01((t - a.at) / (b.at - a.at)), e = u * u * (3 - 2 * u);
+      const mix = (x, y, dflt) => x === undefined && y === undefined ? dflt
+        : (x === undefined ? y : y === undefined ? x : x + (y - x) * e);
+      out.off = mix(a.off, b.off, 0); out.eye = mix(a.eye, b.eye, 1); out.hub = mix(a.hub, b.hub, out.hub);
+      out.oif = (t < b.at ? a.oif : b.oif) !== false;
+      const fa = a.fade || out.fade, fb = b.fade || out.fade;
+      if (fa && fb) out.fade = [fa[0] + (fb[0] - fa[0]) * e, fa[1] + (fb[1] - fa[1]) * e];
+      return out;
+    }
+    function applyVisual(C, t) {
+      const v = visualAt(t); if (!v || C.affine) return C;
+      const pivot = (vis.camera && vis.camera.pivot) || [0, 0, 0];
+      let eye = V3.add(pivot, V3.mul(V3.sub(C.eye, pivot), v.eye));
+      const ang = -v.off * D2R;
+      if (!ang) return Object.assign({}, C, { eye });
+      const axis = V3.norm(C.up), c = Math.cos(ang), sn = Math.sin(ang);
+      const rot = x => V3.add(V3.add(V3.mul(x, c), V3.mul(V3.cross(axis, x), sn)), V3.mul(axis, V3.dot(axis, x) * (1 - c)));
+      return Object.assign({}, C, { eye: V3.add(pivot, rot(V3.sub(eye, pivot))),
+        right: rot(C.right), up: rot(C.up), view: rot(C.view) });
+    }
+    // camera_turn (generic, video-agnostic): node.camera_turn.turn {keys:[{t,k}], yaw_to, tilt_deg, ease, pivot}
+    // rotates the space camera about a fixed pivot so the bundle swings about that point (the pivot projects to
+    // the same screen point at every k). k=1 is the space camera as authored; k=0 is tilted tilt_deg away from
+    // it about the yaw_to axis ("world.right"=[1,0,0], "world.forward"=[0,1,0], "world.up"=[0,0,1], z-up spaces;
+    // or axis:[x,y,z]). pivot: [x,y,z], a space point name, or "junction" = the space point "junction" if it
+    // exists, else the world origin (the common arrow origin). Keys are read on the node clock t; ease
+    // "smoothstep" = the player's smooth ease. Never put this in node.camera (a named-camera string).
+    const turn = n.camera_turn && n.camera_turn.turn;
+    function turnK(t) {
+      const keys = turn.keys || [];
+      if (!keys.length) return 1;
+      if (t <= keys[0].t) return keys[0].k;
+      for (let i = 1; i < keys.length; i++) {
+        if (t <= keys[i].t) {
+          const u = clamp01((t - keys[i - 1].t) / (keys[i].t - keys[i - 1].t));
+          const e = easeFn(turn.ease === 'smoothstep' ? 'smooth' : turn.ease)(u);
+          return keys[i - 1].k + (keys[i].k - keys[i - 1].k) * e;
+        }
+      }
+      return keys[keys.length - 1].k;
+    }
+    function applyTurn(C, t, G) {
+      if (!turn || C.affine) return C;
+      const k = clamp01(turnK(t)), ang = (turn.tilt_deg || 0) * (1 - k) * D2R;
+      if (!ang) return C;
+      const AXES = { 'world.right': [1, 0, 0], 'world.forward': [0, 1, 0], 'world.up': [0, 0, 1] };
+      const axis = V3.norm(turn.axis || AXES[turn.yaw_to] || [1, 0, 0]);
+      let pivot = turn.pivot;
+      if (pivot === 'junction') pivot = space.pts.junction !== undefined ? space.point('junction', G) : [0, 0, 0];
+      else if (typeof pivot === 'string') pivot = space.point(pivot, G);
+      else if (!Array.isArray(pivot)) pivot = [0, 0, 0];
+      // rotate the camera by -ang about (pivot, axis): equivalent to rotating the bundle by +ang about the
+      // fixed pivot, so the pivot's screen position never moves. Rodrigues' formula.
+      const rot = v => {
+        const c = Math.cos(ang), s = Math.sin(ang);
+        return V3.add(V3.add(V3.mul(v, c), V3.mul(V3.cross(axis, v), -s)), V3.mul(axis, V3.dot(axis, v) * (1 - c)));
+      };
+      return Object.assign({}, C, {
+        eye: V3.add(pivot, rot(V3.sub(C.eye, pivot))),
+        right: rot(C.right), up: rot(C.up), view: rot(C.view),
+      });
+    }
     function drawAt(G, t) {
-      const C = space.camera(G, scene.spec.size); let all = [];
+      const C = applyVisual(applyTurn(space.camera(G, scene.spec.size), t, G), t); let all = [];
       // T10: prims with layer:"ground" (e.g. a table/floor plane) draw first, in declaration order, under every depth-sorted prim
       for (const q of prims) { const gr = q.p.layer === 'ground' ? 1 : 0; all = all.concat(items(q, C, t, G).map((it, j) => Object.assign(it, { o: q.k * 1e6 + j, gr }))); }
       if (n.depthSort !== false && !C.affine) all.sort((a, b) => (b.gr - a.gr) || (a.gr ? a.o - b.o : 0) || (b.depth - a.depth) || (a.o - b.o));   // painter's order, stable
@@ -952,7 +1081,11 @@
         }
         mainCtx.setTransform(dpr, 0, 0, dpr, -bx * dpr, -by * dpr);
       }
-      scene.geom[n.id || ('space3d#' + scene.geomCount)] = { space: n.space, box: [bx, by, w, h], strokes: geomOut.slice() };
+      scene.geom[n.id || ('space3d#' + scene.geomCount)] = { space: n.space, box: [bx, by, w, h], strokes: geomOut.slice(),
+        ...(turn ? { cameraTurnK: +clamp01(turnK(t)).toFixed(6) } : {}),
+        ...(vis ? { visual: (() => { const v = visualAt(t); return { offAxisDeg: +v.off.toFixed(3),
+          eyeScale: +v.eye.toFixed(4), hubGlow: +v.hub.toFixed(4), originInFrame: v.oif,
+          shaftFade: v.fade ? v.fade.map(x => +x.toFixed(4)) : null }; })() } : {}) };
     };
   }
 
@@ -1022,6 +1155,8 @@
       if (v && typeof v === 'object' && !Array.isArray(v) && v.keys !== undefined)
         return { keys: this.track(v.keys), interp: v.interp };
       if (!Array.isArray(v)) return v;
+      if (v.length && v.every(k => k && typeof k === 'object' && !Array.isArray(k) && 'at' in k && 'value' in k))
+        return v.map(k => [this.time(k.at), k.value, k.hold ? 'hold' : k.ease]);   // dict-form keys {at, value, hold?}
       if (v.length && !Array.isArray(v[0])) return v;     // constant vector
       return v.map(([w, val, mode]) => [this.time(w), val, mode]);
     }
@@ -1204,6 +1339,17 @@
         for (const pr of n.prims || []) if (pr.kind === 'plane') { const im = await this.image(pr.asset); (this.planeImgs = this.planeImgs || new Map()).set(pr.asset, im); }
         await this.loadSpaceData(n.space);
         content = buildSpace3D(this, n, el, w, h);
+      } else if (n.type === 'text') {
+        // text: n.text in the box; style {font, size, word_color [r,g,b], plate {fill [r,g,b,a?],
+        // outline [r,g,b], outline_px, radius, padding}} (generic label/plate node)
+        const st = n.style || {}, rgba = c => 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + (c[3] === undefined ? 1 : c[3] / 255) + ')';
+        el.textContent = n.text || '';
+        Object.assign(el.style, { fontFamily: st.font || 'sans-serif', fontSize: (st.size || 16) + 'px',
+          color: st.word_color ? rgba(st.word_color) : '', whiteSpace: 'nowrap',
+          lineHeight: (h || st.size || 16) + 'px', boxSizing: 'border-box' });
+        if (st.plate) Object.assign(el.style, { background: st.plate.fill ? rgba(st.plate.fill) : '',
+          border: (st.plate.outline_px || 0) + 'px solid ' + (st.plate.outline ? rgba(st.plate.outline) : 'transparent'),
+          borderRadius: (st.plate.radius || 0) + 'px', padding: '0 ' + (st.plate.padding || 0) + 'px' });
       } else if (n.type !== 'group' && n.type !== undefined) throw Error('unknown node type ' + n.type);
       for (const g of [n.anchor, n.plane3d, n.clip3d]) if (g) await this.loadSpaceData(g.space);
       // anchor {space, point, offset?, scale?: false | {refDepth, min?, max?}}: the node's origin point sits on a
@@ -1260,7 +1406,8 @@
       for (const c of n.children || []) kids.push(await this.build(c, el));
       return async (T, G) => {
         if (G === undefined) G = T;
-        const on = T >= span[0] && T < span[1];
+        // ab_regions: a node tagged _ab draws only while its region plays that side (default A)
+        const on = T >= span[0] && T < span[1] && (!n._ab || ((this.abSel || {})[n._ab.r] || 'A') === n._ab.s);
         el.style.display = on ? '' : 'none';
         if (!on) return;
         const t = mapClock(clock, T);
@@ -1388,7 +1535,7 @@
       const tm = b.timing;
       if (!tm) throw Error('beat ' + b.id + ': no timing');
       let d;
-      if (tm.src) d = tm.src[1] - tm.src[0];
+      if (tm.src) d = tm.dur_s !== undefined ? tm.dur_s : tm.src[1] - tm.src[0];
       else if ('hold_s' in tm) d = tm.hold_s;
       else if ('lead_s' in tm) {
         const nar = (byBeat[b.id] || []).filter(c => c.voices !== undefined && c.voices !== null);
@@ -1427,6 +1574,8 @@
       const bb = u.beats || [];
       if (bb.length === 2 && index[bb[0]] && index[bb[1]]) { u.start = index[bb[0]].start; u.end = index[bb[1]].end; }
     }
+    // scene containers (see header "Scenes"): a run of consecutive beats inside one unit
+    const sceneBeats = resolveScenes(spec, beats, index, R6);
     for (const c of clips) {
       if (!('beat' in c)) throw Error('audio clip ' + c.id + ': no beat (every clip lives in a beat)');
       const b = index[c.beat];
@@ -1466,34 +1615,190 @@
     }
     if (mus.gainKeys) mus.gainKeys = mus.gainKeys.map(([t, g]) => [Array.isArray(t) ? anchorS(t) : t, g]);
     if (mus.fadeOut && Array.isArray(mus.fadeOut.at)) mus.fadeOut.at = anchorS(mus.fadeOut.at);
+    const pu = (spec.integration || {}).playUntil;
+    if (Array.isArray(pu) && index[pu[0]]) spec.integration._playUntil_s = anchorS(pu);
+    else if (typeof pu === 'string' && index[pu]) spec.integration._playUntil_s = index[pu].end;
+    // A/B variants: fork/rejoin seconds + option lengths derived, never stored. Beat scope:
+    // fork = fork_beat.start, rejoin = rejoin_beat.start (inline beats run fork..rejoin).
+    // scope "unit": fork_beat/rejoin_beat are the unit's first/LAST beats (filled from the unit
+    // when omitted, refused when they disagree), rejoin = last beat's end = next unit's hinge,
+    // and each non-inline option is a full unit container of beat compartments.
+    for (const [gid, g] of Object.entries(Array.isArray(spec.variants) ? {} : (spec.variants || {}))) {
+      if (!g || gid[0] === '_' || g.dormant) continue;
+      if (g.scope !== undefined && g.scope !== 'beat' && g.scope !== 'unit')
+        throw Error('variant ' + gid + ': scope ' + JSON.stringify(g.scope) + ' (only "beat" or "unit")');
+      if (g.scope === 'unit') {
+        const u = (spec.units || []).find(x => x.id === g.unit);
+        if (!u || !u.beats || u.beats.length !== 2) throw Error('variant ' + gid + ': scope unit names no unit ' + JSON.stringify(g.unit));
+        if (g.fork_beat && g.fork_beat !== u.beats[0])
+          throw Error('variant ' + gid + ': fork_beat ' + g.fork_beat + ' is not unit ' + u.id + ' first beat ' + u.beats[0]);
+        if (g.rejoin_beat && g.rejoin_beat !== u.beats[1])
+          throw Error('variant ' + gid + ': rejoin_beat ' + g.rejoin_beat + ' is outside unit ' + u.id + ' (its last beat is ' + u.beats[1] + ')');
+        g.fork_beat = u.beats[0]; g.rejoin_beat = u.beats[1];
+        g.fork = index[g.fork_beat].start; g.rejoin = index[g.rejoin_beat].end;
+      } else {
+        const fork = g.fork_beat || g.fork, rejoin = g.rejoin_beat || g.rejoin;
+        if (index[fork]) g.fork = index[fork].start;
+        if (index[rejoin]) g.rejoin = index[rejoin].start;
+      }
+      for (const o of g.options || []) {
+        const obeats = (o.beats || []).filter(b => b && typeof b === 'object');
+        const obeat = {};
+        if (obeats.length) {
+          // option beats are compartments like film beats: src range | hold_s |
+          // lead_s + longest-mode take + tail_s, + pause_after_s; option-local from 0
+          let t0 = 0;
+          for (const b of obeats) {
+            const tm = b.timing || {}; let d;
+            if (tm.src) d = tm.src[1] - tm.src[0];
+            else if ('hold_s' in tm) d = tm.hold_s;
+            else if ('lead_s' in tm) {
+              const nar = (o.audio || []).filter(c => c.beat === b.id && c.voices !== undefined && c.voices !== null);
+              if (nar.length !== 1) throw Error('variant ' + gid + ' option ' + o.id + ' beat ' + b.id + ': lead/tail timing needs exactly one narration clip, has ' + nar.length);
+              const c = nar[0], play = (aid, ss, ln) => ln !== undefined && ln !== null ? ln : meta(aid).dur_s - ss;
+              let take = play(c.asset, c.sourceStart || 0, c.len);
+              for (const [, v] of variants(c)) take = Math.max(take, play(v.asset, v.sourceStart !== undefined ? v.sourceStart : (c.sourceStart || 0), v.len));
+              d = tm.lead_s + take + (tm.tail_s || 0);
+            } else throw Error('variant ' + gid + ' option ' + o.id + ' beat ' + b.id + ': timing needs src, hold_s or lead_s');
+            d += tm.pause_after_s || 0;
+            b.start = R6(t0); b.end = R6(t0 + d); obeat[b.id] = b; t0 += d;
+          }
+          o.length = R6(t0);
+        }
+        for (const c of o.audio || []) {
+          const ob = obeat[c.beat], nar = c.voices !== undefined && c.voices !== null;
+          let at;
+          if (nar && ob && 'lead_s' in (ob.timing || {})) {
+            if ('at' in c) throw Error('variant ' + gid + ' option ' + o.id + ' clip ' + c.id + ': stores at, but beat ' + c.beat + ' derives it from lead_s');
+            at = ob.start + ob.timing.lead_s + onset(c.asset) - (c.sourceStart || 0);
+          } else {
+            if (!('at' in c)) continue;
+            at = (ob ? ob.start : 0) + c.at;   // at is beat-local (single-beat options: option-local, as before)
+          }
+          c._at = R6(at - (ob ? ob.start : 0));
+          const oplace = (aid, ss, ln) => { const t0 = at - (nar ? onset(aid) - ss : 0);
+            const L = ln !== undefined && ln !== null ? ln : meta(aid).dur_s - ss; return [R6(t0), R6(t0 + L)]; };
+          c.time = oplace(c.asset, c.sourceStart || 0, c.len);
+          if (c.voices) { const nv = {};
+            for (const [k, v] of Object.entries(c.voices)) { if (!v) { nv[k] = v; continue; }
+              const oo = Object.assign({}, typeof v === 'string' ? { asset: v } : v);
+              oo.time = oplace(oo.asset, oo.sourceStart !== undefined ? oo.sourceStart : (c.sourceStart || 0), oo.len); nv[k] = oo; }
+            c.voices = nv; }
+        }
+        // option picture: its own nodes (option-local) + beat visual.nodes (beat-local) +
+        // unit visual.nodes (unit-local, "@beat" anchors into this option's beats)
+        const onodes = JSON.parse(JSON.stringify(o.nodes || []));
+        const oanchors = (v, zero) => {
+          if (Array.isArray(v)) {
+            if (v.length === 2 && typeof v[0] === 'string' && v[0][0] === '@' && (typeof v[1] === 'number' || v[1] === 'beat_end')) {
+              const bb = obeat[v[0].slice(1)];
+              if (!bb) throw Error('variant ' + gid + ' option ' + o.id + ' anchor ' + v[0] + ': beat does not exist in this option');
+              return R6((v[1] === 'beat_end' ? bb.end : bb.start + v[1]) - zero);
+            }
+            return v.map(x => oanchors(x, zero));
+          }
+          if (v && typeof v === 'object') { const oo = {}; for (const [k, x] of Object.entries(v)) oo[k] = oanchors(x, zero); return oo; }
+          if (typeof v === 'string' && v[0] === '@' && obeat[v.slice(1)]) return R6(obeat[v.slice(1)].start - zero);
+          return v;
+        };
+        for (const b of obeats) for (const n of (b.visual && b.visual.nodes) || []) {
+          const nn = oanchors(JSON.parse(JSON.stringify(n)), 0);
+          if (Array.isArray(nn.time)) nn.time = nn.time.map(x => R6(x + b.start));
+          onodes.push(nn);
+        }
+        for (const n of (o.visual && o.visual.nodes) || []) onodes.push(oanchors(JSON.parse(JSON.stringify(n)), 0));
+        o._nodes = onodes;
+      }
+    }
     for (const a of (mus.plan || {}).anchors || []) if (Array.isArray(a.at))
       a._at_s = R6(index[a.at[0]].start + a.at[1]);
-    const anchors = (v, zero) => {
+    // scope (scene layers only): {id, set} -- an anchor to a film beat outside the scene is refused
+    const anchors = (v, zero, scope) => {
+      const inScope = id => { if (scope && !scope.set.has(id)) throw Error('scene ' + scope.id + ' anchor @' + id + ': beat is outside the scene'); };
       if (Array.isArray(v)) {
-        if (v.length === 2 && typeof v[0] === 'string' && v[0][0] === '@' && typeof v[1] === 'number') {
+        if (v.length === 2 && typeof v[0] === 'string' && v[0][0] === '@' && (typeof v[1] === 'number' || v[1] === 'beat_end')) {
           const bb = index[v[0].slice(1)];
           if (!bb) throw Error('anchor ' + v[0] + ': beat does not exist');
-          return R6(bb.start + v[1] - zero);
+          inScope(bb.id);
+          return R6((v[1] === 'beat_end' ? bb.end : bb.start + v[1]) - zero);
         }
-        return v.map(x => anchors(x, zero));
+        return v.map(x => anchors(x, zero, scope));
       }
-      if (v && typeof v === 'object') { const o = {}; for (const [k, x] of Object.entries(v)) o[k] = anchors(x, zero); return o; }
-      if (typeof v === 'string' && v[0] === '@' && index[v.slice(1)]) return R6(index[v.slice(1)].start - zero);
+      if (v && typeof v === 'object') { const o = {}; for (const [k, x] of Object.entries(v)) o[k] = anchors(x, zero, scope); return o; }
+      if (typeof v === 'string' && v[0] === '@' && index[v.slice(1)]) { inScope(v.slice(1)); return R6(index[v.slice(1)].start - zero); }
       return v;
     };
     const layers = [];
-    for (const b of beats) {
-      const ns = b.visual && b.visual.nodes;
-      if (ns && ns.length) layers.push({ beat: b.id, S: b.start, dur: R6(b.end - b.start),
-        nodes: anchors(JSON.parse(JSON.stringify(ns)), b.start) });
-    }
+    const withVisual = (ns, vis, zero, words, scope) => anchors(JSON.parse(JSON.stringify(ns)), zero, scope).map(n => {
+      if (n.type === 'space3d' && vis && (vis.camera || vis.layers))
+        n._visual = { camera: vis.camera || null, layers: vis.layers || [], words: words || {} };
+      return n;
+    });
+    // z-order = build order: unit layers (bottom) < scene layers < beat layers (top)
     for (const u of spec.units || []) {
       const ns = u.visual && u.visual.nodes;
       if (ns && ns.length && u.start !== undefined) layers.push({ unit: u.id, S: u.start,
-        dur: R6(u.end - u.start), nodes: anchors(JSON.parse(JSON.stringify(ns)), u.start) });
+        dur: R6(u.end - u.start), nodes: withVisual(ns, u.visual, u.start, {}) });
+    }
+    for (const sc of spec.scenes || []) {
+      const ns = sc.visual && sc.visual.nodes;
+      if (ns && ns.length) layers.push({ scene: sc.id, S: sc.start, dur: R6(sc.end - sc.start),
+        nodes: withVisual(ns, sc.visual, sc.start, {}, { id: sc.id, set: new Set(sceneBeats[sc.id]) }) });
+    }
+    for (const b of beats) {
+      const ns = b.visual && b.visual.nodes;
+      if (ns && ns.length) {
+        const words = {};
+        for (const w of b.words || (b.audio && b.audio.words && b.audio.words.items) || [])
+          if (w.id) words[w.id] = w.onset_s !== undefined ? w.onset_s : w.t0;
+        layers.push({ beat: b.id, S: b.start, dur: R6(b.end - b.start),
+          nodes: withVisual(ns, b.visual, b.start, words) });
+      }
     }
     spec._layers = layers;
     return spec;
+  }
+  // Scenes (generic; Python twin scene_sequence._resolve_scenes gives identical numbers and errors).
+  // Sets scene.start/end (film s) and beat._scene; returns {scene id: [beat ids in film order]}.
+  function resolveScenes(spec, beats, index, R6) {
+    const out = {};
+    if (!spec.scenes) return out;
+    if (!Array.isArray(spec.scenes)) throw Error('scenes: must be a list');
+    const order = {}; beats.forEach((b, i) => { order[b.id] = i; });
+    const owner = {};
+    for (const sc of spec.scenes) {
+      if (!sc || typeof sc !== 'object' || typeof sc.id !== 'string' || !sc.id) throw Error('scene: needs a string id');
+      if (out[sc.id]) throw Error('scene ' + sc.id + ': id is defined twice');
+      const bb = sc.beats;
+      if (!Array.isArray(bb) || bb.length !== 2 || !index[bb[0]] || !index[bb[1]])
+        throw Error('scene ' + sc.id + ': beats must be [first beat id, last beat id] of this film');
+      const i0 = order[bb[0]], i1 = order[bb[1]];
+      if (i0 > i1) throw Error('scene ' + sc.id + ': first beat ' + bb[0] + ' comes after last beat ' + bb[1]);
+      if (sc.unit !== undefined) {
+        const u = (spec.units || []).find(x => x.id === sc.unit);
+        const ub = u && u.beats;
+        if (!ub || ub.length !== 2 || order[ub[0]] === undefined || order[ub[1]] === undefined)
+          throw Error('scene ' + sc.id + ': unit ' + JSON.stringify(sc.unit) + ' does not exist');
+        if (i0 < order[ub[0]] || i1 > order[ub[1]])
+          throw Error('scene ' + sc.id + ': beats ' + bb[0] + '..' + bb[1] + ' are outside unit ' + sc.unit + ' (' + ub[0] + '..' + ub[1] + ')');
+      }
+      const ids = [];
+      for (let i = i0; i <= i1; i++) {
+        const b = beats[i];
+        if (owner[b.id]) throw Error('scene ' + sc.id + ': beat ' + b.id + ' already belongs to scene ' + owner[b.id]);
+        if (b.scene_id !== undefined && b.scene_id !== sc.id)
+          throw Error('scene ' + sc.id + ': beat ' + b.id + ' says scene_id ' + b.scene_id);
+        owner[b.id] = sc.id; ids.push(b.id);
+      }
+      sc.start = index[bb[0]].start; sc.end = index[bb[1]].end;
+      out[sc.id] = ids;
+    }
+    for (const b of beats) {
+      if (b.scene_id !== undefined && owner[b.id] !== b.scene_id)
+        throw Error('beat ' + b.id + ': scene_id ' + b.scene_id + ' names no scene that holds it');
+      if (owner[b.id]) b._scene = owner[b.id];
+    }
+    return out;
   }
   // film time -> legacy picture source time (null: this beat shows no legacy picture)
   function contentTime(seq, F) {
@@ -1506,6 +1811,71 @@
       }
     }
     return null;
+  }
+
+  // ---- A/B regions (generic; root "ab_regions"; Hadi 2026-12-19 23:08/23:11): an A/B lives INSIDE the film.
+  // A region is one whole scene (kind "scene", the default and smallest) or, when the change spans several
+  // scenes, one whole unit (kind "unit"). Each region names its beat range {from, to} (film times are derived,
+  // never stored) and its B side as overrides on existing nodes: b.nodes {nodeId: {field: value}} plus any new
+  // b.assets. A is the main film, untouched. applyAB clones every overridden node right after itself (same
+  // z-order) as "<id>~ab-<region>" tagged _ab {r, s:"B"} and tags the original {r, s:"A"}; Scene.build draws a
+  // tagged node only while scene.abSel[region] equals its side (unset = "A", so default playback is the main
+  // film). Idempotent. The live shell (live.js) shows the countdown/A/B circles and jumps.
+  function applyAB(spec) {
+    if (!spec || spec._abApplied || !spec.ab_regions) return spec;
+    if (!Array.isArray(spec.ab_regions)) throw Error('ab_regions must be an array');
+    if (!spec.ab_regions.length) return spec;
+    spec.assets = spec.assets || {};
+    const over = new Map(), ids = new Set();
+    for (const r of spec.ab_regions) {
+      if (!r || typeof r.id !== 'string' || !r.id) throw Error('ab_regions: region without id');
+      if (ids.has(r.id)) throw Error('ab_regions: region ' + r.id + ' defined twice'); ids.add(r.id);
+      if (!['scene', 'unit'].includes(r.kind || 'scene')) throw Error('ab_regions ' + r.id + ': kind must be scene or unit');
+      if ((r.kind || 'scene') === 'unit' && !r.unit) throw Error('ab_regions ' + r.id + ': kind unit needs unit');
+      if (!r.from || !r.to) throw Error('ab_regions ' + r.id + ': from/to beat ids required');
+      if (r.lead_s !== undefined && !(r.lead_s > 0)) throw Error('ab_regions ' + r.id + ': lead_s must be > 0');
+      const b = r.b || {};
+      if (!Object.keys(b.nodes || {}).length) throw Error('ab_regions ' + r.id + ': b.nodes is empty (B must change something)');
+      for (const [aid, a] of Object.entries(b.assets || {})) {
+        if (spec.assets[aid] && JSON.stringify(spec.assets[aid]) !== JSON.stringify(a)) throw Error('ab_regions ' + r.id + ': asset ' + aid + ' differs from the main film');
+        spec.assets[aid] = a;
+      }
+      for (const [nid, o] of Object.entries(b.nodes || {})) {
+        if (over.has(nid)) throw Error('ab_regions: node ' + nid + ' is in two regions');
+        if (o && ['id', 'time', 'children', 'clock'].some(k => o[k] !== undefined)) throw Error('ab_regions ' + r.id + ': B may not change a node id/time/children/clock (A and B share timing and structure)');
+        over.set(nid, { r: r.id, o });
+      }
+    }
+    const done = new Set();
+    const walk = v => {
+      if (Array.isArray(v)) {
+        for (let i = 0; i < v.length; i++) {
+          const n = v[i];
+          if (n && typeof n === 'object' && !Array.isArray(n) && typeof n.id === 'string' && over.has(n.id) && !n._ab) {
+            const { r, o } = over.get(n.id);
+            const c = Object.assign(JSON.parse(JSON.stringify(n)), JSON.parse(JSON.stringify(o)));
+            c.id = n.id + '~ab-' + r; c._ab = { r, s: 'B' }; n._ab = { r, s: 'A' };
+            if (done.has(n.id)) throw Error('ab_regions: node id ' + n.id + ' appears twice in the film');
+            done.add(n.id); v.splice(i + 1, 0, c); walk(n); i++; continue;
+          }
+          walk(n);
+        }
+      } else if (v && typeof v === 'object') { for (const k of Object.keys(v)) if (k !== 'ab_regions' && k !== 'assets') walk(v[k]); }
+    };
+    walk(spec);
+    for (const nid of over.keys()) if (!done.has(nid)) throw Error('ab_regions ' + over.get(nid).r + ': node ' + nid + ' not found in the film');
+    spec._abApplied = true;
+    return spec;
+  }
+  // region film times from the resolved beats: [start of `from`, end of `to`]
+  function abRegions(spec) {
+    const beats = spec.beats || [];
+    return (spec.ab_regions || []).map(r => {
+      const a = beats.find(b => b.id === r.from), z = beats.find(b => b.id === r.to);
+      if (!a || !z || !('start' in a) || !('end' in z)) throw Error('ab_regions ' + r.id + ': beat ' + (!a ? r.from : r.to) + ' has no film time');
+      if (!(z.end > a.start)) throw Error('ab_regions ' + r.id + ': to ends before from starts');
+      return { id: r.id, kind: r.kind || 'scene', scene: r.scene || null, unit: r.unit || null, from: r.from, to: r.to, title: r.title || '', start: a.start, end: z.end, lead: r.lead_s || 5 };
+    });
   }
 
   async function resolveIncludes(spec, sceneUrl, fetchJson) {
@@ -1546,14 +1916,75 @@
     const get = fetchJson || (async u => { const r = await fetch(u); if (!r.ok) throw Error('include ' + u + ' ' + r.status); return r.json(); });
     for (let round = 0; ; round++) {
       const refs = collectIncludes(spec, new Set());
-      if (!refs.size) return resolveSequence(spec);
+      if (!refs.size) return resolveSequence(applyAB(spec));
       if (round > 16) throw Error('includes nested too deep (a loop?)');
       await Promise.all([...new Set([...refs].map(fileOf))].filter(u => !files.has(u)).map(async u => files.set(u, await get(u))));
       spec = expand(spec);
     }
   }
 
-  async function load(sceneUrl, stage) {
+  // ---- variants (see header and VARIANTS.md): A/B versions of one stretch on a viewer timeline ----
+  function variantGroups(spec) {
+    return Object.entries(Array.isArray(spec.variants) ? {} : (spec.variants || {})).filter(([k, g]) => k[0] !== '_' && g && !g.dormant && Array.isArray(g.options))
+      .map(([id, g]) => Object.assign({ id }, g)).sort((a, b) => a.fork - b.fork);
+  }
+  function variantPick(g, choices) {
+    const ids = g.options.map(o => o.id), c = choices && choices[g.id];
+    return ids.includes(c) ? c : (g.decided && ids.includes(g.decided) ? g.decided : g.default);
+  }
+  function variantPlan(spec, choices) {
+    const segs = [], pick = {}; let sh = 0;
+    for (const g of variantGroups(spec)) {
+      const id = variantPick(g, choices), o = g.options.find(x => x.id === id) || g.options[0]; pick[g.id] = o.id;
+      const Lb = g.rejoin - g.fork;
+      if (o.inline) { segs.push({ g, o, inline: true, b0: g.fork, b1: g.rejoin, v0: g.fork + sh, v1: g.rejoin + sh, L: Lb, Lb }); continue; }
+      segs.push({ g, o, b0: g.fork, b1: g.rejoin, v0: g.fork + sh, v1: g.fork + sh + o.length, L: o.length, Lb, own: o.picture !== 'base' });
+      sh += o.length - Lb;
+    }
+    const act = segs.filter(s => !s.inline);
+    const shiftAt = t => act.reduce((d, s) => t >= s.b1 - 1e-9 ? d + s.L - s.Lb : d, 0);       // scene t at/after rejoins
+    const toBase = v => { let d = 0; for (const s of act) { if (v < s.v0) break;
+      if (v < s.v1) return s.own ? s.b0 : s.b0 + (v - s.v0) * s.Lb / s.L; d += s.L - s.Lb; } return v - d; };
+    const toViewer = t => { for (const s of act) if (t >= s.b0 && t < s.b1) return s.v0 + (t - s.b0) * s.L / s.Lb; return t + shiftAt(t); };
+    return { segs, act, pick, shift: sh, toBase, toViewer, shiftAt };
+  }
+  function variantView(spec, P) {
+    if (!P.act.length) return spec;                     // all inline: the scene itself, untouched
+    const inWin = t => P.act.some(s => t >= s.b0 - 1e-6 && t < s.b1 - 1e-6), mv = P.toViewer;
+    const clip = (c, f) => { const o = Object.assign({}, c, { time: c.time.map(f) });
+      if (c.gainKeys) o.gainKeys = c.gainKeys.map(([t, g]) => [f(t), g]);
+      if (c.voices) { o.voices = {}; for (const [k, v] of Object.entries(c.voices)) o.voices[k] = v && typeof v === 'object' && v.time ? Object.assign({}, v, { time: v.time.map(f) }) : v; }
+      return o; };
+    const beats = [];
+    for (const b of spec.beats || []) {
+      if (!('start' in b)) { beats.push(b); continue; }
+      if (inWin(b.start)) continue;                     // owned by the inline option of an active group
+      beats.push(Object.assign({}, b, { start: mv(b.start), end: mv(b.end) }));
+    }
+    for (const s of P.act) for (const b of s.o.beats || []) beats.push(Object.assign({}, b, { start: b.start + s.v0, end: b.end + s.v0, variant: s.g.id + ':' + s.o.id }));
+    beats.sort((p, q) => ('start' in p ? p.start : -1) - ('start' in q ? q.start : -1));
+    const audio = [];
+    for (const c of spec.audio || []) { if (inWin((c.time[0] + c.time[1]) / 2)) continue; audio.push(clip(c, mv)); }
+    for (const s of P.act) for (const c of s.o.audio || []) audio.push(clip(c, t => t + s.v0));
+    let music = spec.music;
+    if (music && music.edits && music.grid) {           // later edits move with the film; a segment spanning a changed
+      const E0 = music.edits, E = E0.map(e => Object.assign({}, e, { at: e.at + P.shiftAt(e.at) }));   // stretch keeps meeting
+      for (let k = 0; k + 1 < E.length; k++) { const d = (E[k + 1].at - E[k].at) - (E0[k + 1].at - E0[k].at);   // the next one
+        if (Math.abs(d) > 1e-6) E[k].bars = [E[k].bars[0], E[k].bars[1] + d / music.grid.bar_s]; }      // (fractional bar: viewer only)
+      music = Object.assign({}, music, { edits: E });
+      if (music.fadeOut) music.fadeOut = Object.assign({}, music.fadeOut, { at: mv(music.fadeOut.at) });
+    }
+    const integ = spec.integration && typeof spec.integration.playUntil === 'number'
+      ? Object.assign({}, spec.integration, { playUntil: mv(spec.integration.playUntil) }) : spec.integration;
+    return Object.assign({}, spec, { duration: spec.duration + P.shift, beats, audio, music, integration: integ });
+  }
+  function parseAlt(q) {                                // "group:option,group2:option" (URL ?alt=) -> {group: option}
+    const o = {}; for (const p of String(q || '').split(',')) { const i = p.indexOf(':'); if (i > 0) o[p.slice(0, i).trim()] = p.slice(i + 1).trim(); }
+    return o;
+  }
+  const formatAlt = c => Object.entries(c || {}).map(([g, o]) => g + ':' + o).join(',');
+
+  async function load(sceneUrl, stage, opt = {}) {
     const spec = await resolveIncludes(await (await fetch(sceneUrl)).json(), sceneUrl);
     if (spec.format !== 'muse-scene/2') throw Error('not a muse-scene/2 file');
     const [W, H] = spec.size;
@@ -1575,6 +2006,7 @@
       host.style.filter = 'url(#muse-grade)';
     }
     const scene = new Scene(spec, new URL(sceneUrl, location.href), stage);
+    scene.abSel = {};
     if (gradeKeys) gradeKeys = gradeKeys.map(([t, m, e]) => [scene.time(t), m, e]);
     const grade = t => {
       if (!gradeCM) return;
@@ -1586,14 +2018,30 @@
     const seqBeats = spec.sequence && spec.sequence._beats;
     const layerDraws = [];
     for (const L of spec._layers || []) {
-      const d = await scene.build({ id: 'layer-' + (L.beat || L.unit), children: L.nodes }, host);
+      const d = await scene.build({ id: 'layer-' + (L.beat || L.scene || L.unit), children: L.nodes }, host);
       layerDraws.push({ draw: d, el: host.lastChild, S: L.S, dur: L.dur });
     }
+    // variant containers: built lazily, only when an option is actually chosen and on screen, on its own
+    // clock (hidden unless chosen). Building every A/B option at load makes the default film fail on an
+    // unchosen option's missing asset (row 60164: alt captions absent from the capture tree).
+    const optDraws = [];
+    for (const g of variantGroups(spec)) for (const o of g.options) if (!o.inline)
+      optDraws.push({ g: g.id, o: o.id, build: () => scene.build({ id: 'variant-' + g.id + '-' + o.id, type: 'group', time: [0, o.length], children: o._nodes || o.nodes || [] }, host) });
     const fps = spec.fps || 30;
-    const frames = Math.round(spec.duration * fps);
-    return {
-      spec, fps, frames,
-      async renderTime(t) {
+    let P = variantPlan(spec, opt.alt), view = variantView(spec, P);
+    const film = {
+      get spec() { return view; }, base: spec, fps, get frames() { return Math.round(view.duration * fps); },
+      // A/B: groups on the viewer timeline (fork/rejoin in viewer seconds) and the current pick
+      variants() { return P.segs.map(s => ({ id: s.g.id, scope: s.g.scope || 'beat', unit: s.g.unit || null, fork: s.v0, rejoin: s.v1, pick: s.o.id, decided: s.g.decided || null, default: s.g.default,
+        forkBeat: s.g.fork_beat, rejoinBeat: s.g.rejoin_beat, options: s.g.options.map(o => ({ id: o.id, label: o.label || o.id, inline: !!o.inline })) })); },
+      choices() { return Object.assign({}, P.pick); },
+      // A/B regions (applyAB; AB_REGIONS.md): base-time regions + viewer-time start/end; set(id,'A'|'B') applies on the next renderTime
+      ab: (() => { const R = abRegions(spec); return { base: R, get regions() { return R.map(r => Object.assign({}, r, { start: P.toViewer(r.start), end: P.toViewer(r.end) })); },
+        get: id => scene.abSel[id] || 'A', set: (id, side) => { scene.abSel[id] = side === 'B' ? 'B' : 'A'; } }; })(),
+      setChoices(c) { P = variantPlan(spec, c); view = variantView(spec, P); return view; },
+      toBase: v => P.toBase(v), toViewer: t => P.toViewer(t),
+      async renderTime(v) {
+        const t = P.act.length ? P.toBase(v) : v;
         scene.post = []; scene.geom = {};
         if (seqBeats) {
           const C = contentTime(seqBeats, t);
@@ -1602,18 +2050,21 @@
           rootEl.style.display = C === null ? 'none' : '';
           if (C !== null) await draw(C);
           for (const L of layerDraws) {
-            const on = t >= L.S && t < L.S + L.dur;
+            const underOwn = P.act.some(s => s.own && L.S < s.b1 - 1e-6 && L.S + L.dur > s.b0 + 1e-6);
+            const on = !underOwn && t >= L.S && t < L.S + L.dur;
             L.el.style.display = on ? '' : 'none';
             if (on) await L.draw(t - L.S);
           }
         } else { scene.now = t; grade(t); await draw(t); }
-        for (const f of scene.post) f();
-        await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
-      },
+        for (const d of optDraws) { const s = P.act.find(x => x.g.id === d.g && x.o.id === d.o && v >= x.v0 && v < x.v1);
+          if (s && !d.draw) d.draw = await d.build();
+          if (d.draw) { const u = s ? v - s.v0 : -1; await d.draw(u, u); } }
+        for (const f of scene.post) f(); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); },
       async renderFrame(i) { await this.renderTime(i / fps); },
       // read-only debug export (probes): per space3d node its strokes in frame px; per anchored node its box
       async geometry(t) { await this.renderTime(t); const a = {}; for (const [id, f] of scene.anchorFns) a[id] = f(t).map(z => +z.toFixed(2)); return { t, spaces: JSON.parse(JSON.stringify(scene.geom)), anchors: a }; },
     };
+    return film;
   }
-  window.MuseScene = { _space3d: { Space3D, curveSamples, bundleRoads }, load, sample, mapClock, resolveIncludes, resolveSequence, contentTime };
+  window.MuseScene = { _space3d: { Space3D, curveSamples, bundleRoads }, load, sample, mapClock, resolveIncludes, variantPlan, variantView, parseAlt, formatAlt, resolveSequence, contentTime, applyAB, abRegions };
 })();
