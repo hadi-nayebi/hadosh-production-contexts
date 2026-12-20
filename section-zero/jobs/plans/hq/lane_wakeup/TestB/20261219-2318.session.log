@@ -1,0 +1,13 @@
+session_id: testb-worker-2318-1797740336
+23:19:03 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=12 FETCH_HEAD
+23:19:15 step 1 EXIT 128 shallow file changed, retry
+23:19:15 step 2 RUN git fetch retry in repo
+23:19:25 step 2 EXIT 0 fresh head 4b674e23008d
+23:19:25 step 3 RUN asks.py seen/open/lens --job sz-testb-lane-tldr
+23:19:38 step 3 EXIT 0 asks 51 open lens truth
+23:19:39 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2318 --side ravi --claim
+23:20:13 step 4 EXIT 4 NONE claimable, ASSET-PLAN-U6 R24 pair CLAIM REFUSED floor lint skill line5, resp-debt 12
+23:20:13 step 5 RUN grep lifecycle R24/R19, sed skill line5, grep A-1584 asks ledger
+23:20:29 step 5 EXIT 0 R24 both CLAIMABLE unclaimed, R19 both IN_REVIEW neither-copy lane owed, A-1584 already open under ctx job
+23:20:29 DECIDE picked none MINIMAL, no duplicate ask, route A-1584/A-1355 in actions
+23:21:04 step 6 RUN python3 plans/context/jobcommit.py TLDR-B2318 picked-none floor-lint --files TLDR sessionlog --author ravi

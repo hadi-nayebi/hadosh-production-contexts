@@ -1,0 +1,10 @@
+session_id: ctx-worker-20261219-2314-b7e2
+23:14:49 step 1 RUN git fetch muse/sz-jobs + asks seen/open/lens + read OPS-LANE-WAKEUP v15 + prev 2312 pair
+23:15:13 step 1 EXIT 0 fresh f13c7d56222; 50 open asks all REPEATED; lens allocation
+23:15:13 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2314 --side ravi --claim
+23:16:23 step 2 EXIT 4 NONE claimable; ASSET-PLAN-U6 ravi/noema-R24 CLAIM REFUSED skill floor-lint; AB-SPEC cross-review already claimed by TestB
+23:16:30 step 3 RUN census lifecycle counts + CLAIMABLE/SUBMITTED/IN_REVIEW/PENDING list
+23:16:36 step 3 EXIT 0 DONE908 CLAIMABLE2 SUBMITTED0 IN_REVIEW3 PENDING0 HELD18
+23:17:17 DECIDE picked none exit4, third consecutive wake on same A-1584 skill-lint block; no new ask, A-1585 covers mint-ahead, never reword a repeated ask
+23:17:30 step 4 RUN python3 plans/context/jobcommit.py TLDR-2314 wakeup --files TLDR+log+asks --author ravi
+23:18:00 step 4 EXIT 0 jobcommit queued TLDR-2314 (3 files, depth 1)
