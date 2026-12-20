@@ -1,0 +1,19 @@
+[
+ {
+  "job_id": "FIX-STAGEWRITER-BUDGET-2",
+  "author": "ravi",
+  "files": [
+   "context/stage_writer.py",
+   "context/tests/test_stage_writer_budget.py"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "fix/done: first-in-line job over remaining budget lands binaries in parts (U8 131-call batch waited 08:57-09:07 at 63 left)",
+  "enqueued_at": 1797776240.7226403
+ }
+]

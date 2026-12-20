@@ -375,7 +375,7 @@ def budget_split(entries, budget, rem):
         c = entry_cost(e, rem)
         if not rest and spent + c <= budget:
             take.append(e); spent += c; continue
-        if not take and not rest and c > HOUR_CAP - RESERVE and budget > 0:
+        if not take and not rest and budget > 0:   # first in line and over budget: land its binaries in parts now
             pend = [f for f in e['files'] if _is_bin(f['rel']) and rem.get(f['rel']) != f.get('sha')]
             part = dict(e, files=pend[:budget], _partial=True)
             take.append(part)
