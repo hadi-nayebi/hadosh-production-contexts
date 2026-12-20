@@ -13143,7 +13143,10 @@
   },
   "curl-arrow": {
    "src": "assets/opening/muse/curl-arrow-atlas.webp",
-   "sha256": "65bd58d6870863c1ec3804d3500603040714a370ee5971149da13b465eb17de6"
+   "sha256": "65bd58d6870863c1ec3804d3500603040714a370ee5971149da13b465eb17de6",
+   "object": "u1-curl-arrow",
+   "kind": "blender",
+   "source_sha256": "1c7cdd9d51441dab7f9fcf513b795da1fceaffa4869d6ba85e6caf889536889d"
   },
   "voice-10-revised": {
    "src": "assets/opening/review-source/voice-10-revised.wav",
