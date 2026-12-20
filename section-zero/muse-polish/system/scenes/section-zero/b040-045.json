@@ -759,7 +759,7 @@
       ]
      ]
     },
-    "why": "UPDF-APPLY-U04-B043 row 11151, stamped Unit 4 P11/P12: ceramic houseboat on the tray front-right beside the cutter, almost the same length; selected-pair 13-arrow flower (b039-map) stays behind it. Fades out at B044 start (B044 picture is row 11161). | W23: box 230x153@(610,505) -> 150x100@(625,535), visible hull ~118px at P11 tray position (was foreground oversize, same boxes that failed B044). | P6 U4-B043-R5: P11 front-rim size box190x127@(640,530) visible hull ~150px. | B044 seam fix: held at opacity 1 across the B043->B044 seam, crossfading out in place over 0.4s as the home pair fades in (no blink-out)."
+    "why": "UPDF-APPLY-U04-B043 row 11151, stamped Unit 4 P11/P12: ceramic houseboat on the tray front-right beside the cutter, almost the same length; selected-pair 13-arrow flower (b039-map) stays behind it. Fades out at B044 start (B044 picture is row 11161). | W23: box 230x153@(610,505) -> 150x100@(625,535), visible hull ~118px at P11 tray position (was foreground oversize, same boxes that failed B044). | P6 U4-B043-R5: P11 front-rim size box190x127@(640,530) visible hull ~150px. | B044 seam fix: held at opacity 1 across the B043->B044 seam, crossfading out in place over 0.4s as the home pair fades in (no blink-out). | FIX-B043-HOUSEBOAT: sprite swapped to plain teal-hull/cream-cabin houseboat_plain_teal18 (same pose/box/timing), P11/P12 colour, no colour-morph into B044 home boat."
    },
    {
     "id": "b043-cutter",
@@ -2266,9 +2266,9 @@
    "note": "ASSET-U04-CUTTER row 13148 landed a34343fe; frame 18 = low settled camera side view matching stamped P11/P12"
   },
   "b043-houseboat": {
-   "src": "assets/cut-parity/b036-040/houseboat18.png",
-   "sha256": "fc266cfa97ea01dfa146e4141c81ec324fad04b7c2ad57b9d5444ffbc7f895a6",
-   "note": "existing glaze houseboat frame 18, same camera-drop set as cutter; stamped P11/P12 houseboat beside cutter"
+   "src": "assets/unit-04/asset-u04-houseboat-plain/houseboat_plain_teal18.png",
+   "sha256": "745a83581016fec19063dbe5df393693db636035e7f12b96f938d6d543a613d6",
+   "note": "FIX-B043-HOUSEBOAT 2026-12-19: plain teal-hull/cream-cabin houseboat, recolor of existing houseboat18 frame (same pose/camera/alpha, no home dressing) to match U4 v7 P11/P12 and B044 home boat teal; independent asset review PASS hidden_files/assets_line/reviews/U4-b043-houseboat-plain-review-20261219.md"
   },
   "b044-houseboat-home": {
    "src": "assets/unit-04/asset-u04-houseboat-home/houseboat_home18.png",
