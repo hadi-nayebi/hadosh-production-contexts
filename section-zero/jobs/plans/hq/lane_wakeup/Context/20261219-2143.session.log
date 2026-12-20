@@ -1,0 +1,18 @@
+session_id: ctx-worker-20261219-2143-ec578016
+21:44:27 step 1 RUN git fetch repo + read OPS-LANE-WAKEUP.md
+21:44:52 step 1 EXIT 0 FETCH_HEAD c4218130e8b batch 21:41 OPS-LANE-WAKEUP v15 read
+21:44:52 step 2 RUN asks.py seen/open/lens --job sz-ctx-lane-tldr
+21:44:54 step 2 EXIT 0 asks captured to scratch
+21:45:03 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2143 --side ravi --claim
+21:46:06 step 3 EXIT 0 REVIEW REG62-ravi third wake, SKIPPED REG63-noema ran-copy
+21:46:06 step 4 RUN read REG62 instance fm + context_pack + submit; lifecycle counts
+21:46:34 step 4 EXIT 0 pack 14 claims 1 Purpose; 2138 resp blocked exit none again; CLAIMABLE 0 SUBMITTED 0 IN_REVIEW 2 DONE 901 HELD 20
+21:46:34 step 5 RUN jobs.py run-checks REG62 + sample transcript beats B100.2-4
+21:47:18 step 5 EXIT 0 checks 2/2 GREEN sample balloons/visuals exact
+21:47:18 step 6 RUN git ls-tree ae983f87 cites + FETCH_HEAD 2138 files
+21:47:55 step 6 EXIT 0 cites blobs segments 1d02cb89 transcript f3992f44 standards 02ed877b; 2138 TLDR not yet on FETCH_HEAD c4218130
+DECIDE worker does not stamp; third identical offer, eligibility conflict is picker/agent exit fault, evidence to agent with explicit stamp-or-fail instruction
+21:48:17 step 7 RUN write TLDR 20261219-2143.md with asks lines
+21:48:17 step 7 EXIT 0 TLDR written
+21:48:17 step 8 RUN python3 plans/context/jobcommit.py TLDR-2143 Context-2143-review-REG62 --files TLDR session.log --author ravi
+21:48:33 step 8 EXIT 0 queued TLDR-2143 depth 2

@@ -26,9 +26,12 @@ Rules (deterministic, exit 1 = refused):
     cannot be stamped-ready;
   * a verdict with no checks section at all refuses (the planted case);
   * C480/C481/C482 (Hadi 2026-12-19 20:07-20:22) are pinned: the Unit 9
-    elements D09-12..14 and Unit 10 elements D10-14..19 must exist in the
+    elements D09-12..15 and Unit 10 elements D10-14..20 must exist in the
     description with their defining content (ness ride / visual-first gap
-    marks / segment-only assets) — deleting or gutting one refuses every
+    marks / segment-only assets / R-152 shoulder camera, Hadi 21:26:
+    reduced camera-line angle, shoulder of the ness arrow, tip-close in
+    the first move, perpendicular walk, joining arrows from all
+    different directions) — deleting or gutting one refuses every
     verdict for that unit, so the elements cannot silently drop out.
 
 Usage:
@@ -64,6 +67,15 @@ PINNED = {
     "D10-17": ("c480", "looked straight", "bent at every local origin"),
     "D10-18": ("c481", "never compressed", "gap", "transcript"),
     "D10-19": ("c482", "only its own assets", "sole exception", "ness"),
+    # R-152 (Hadi 2026-12-19 21:26) shoulder camera, both units.
+    "D09-15": ("c480", "r-152", "angle between camera and line",
+               "shoulder of the ness arrow", "tip of the ness arrow",
+               "first camera move", "perpendicular",
+               "all different directions"),
+    "D10-20": ("c480", "r-152", "angle between camera and line",
+               "shoulder of the ness arrow", "tip of the ness arrow",
+               "first camera move", "perpendicular",
+               "all different directions"),
 }
 PINNED_UNITS = {"D09", "D10"}
 CHECK = re.compile(r"^- (D\d{2}-\d{2}): (PASS|FAIL|NOT SHOWN) [—-] (.+)$", re.M)

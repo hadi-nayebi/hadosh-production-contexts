@@ -74,6 +74,7 @@
                                                            standards_sha fill = sha256(standards) = overlay record
                                                            standard.file_sha256 = provenance mirror lines
   asset_checks.py --selftest                               planted good/bad cases
+  C484: pinning a NEW asset into a stable (Hadi 95+) unit also requires look_match_check.py check (non-maker palette/line/lettering verdict vs unit sheet; foreign refused or A/B variant)
 Bounds come from the video's standards via mint-time tokens; a missing standard stops at mint.
 """
 import json, os, re, subprocess, sys, tempfile

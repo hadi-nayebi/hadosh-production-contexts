@@ -1,0 +1,26 @@
+session_id: ctx-worker-20261219-2150-a7f3
+21:50:33 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+21:50:42 step 1 EXIT 0 
+21:50:43 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+21:50:44 step 2 EXIT 0 seen 
+21:50:44 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+21:50:45 step 3 EXIT 0 🔴 REPEATED A-100 LANE · Picker deliverables list names P2-plate.png twice (image + composition kinds share path), review check count ambiguous · evidence: Context 2229 lane_wake REVIEW PDF-PANEL-
+21:50:45 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+21:50:48 step 4 EXIT 0 production 
+21:51:07 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2150 --side ravi --claim
+21:52:06 step 5 EXIT 3 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none NONE claimable. 
+21:52:18 step 6 RUN bash -c grep -h '^lifecycle:' plans/job_instances/*.md | sort | uniq -c | sort -rn
+21:52:23 step 6 EXIT 0     903 lifecycle: DONE     302 lifecycle: INVALIDATED      38 lifecycle: REJECTED      34 lifecycle: CANCELLED      21 lifecycle: KILLED      20 lifecycle: HELD 
+21:52:23 step 7 RUN bash -c grep -l '^lifecycle: CLAIMABLE' plans/job_instances/*.md; grep -l '^lifecycle: SUBMITTED' plans/job_instances/*.md; grep -l '^lifecycle: IN_REVIEW' plans/job_instances/*.md; grep -l '^lifecycle: PENDING' plans/job_instances/*.md
+21:52:28 step 7 EXIT 1 
+21:52:28 step 8 RUN cat plans/hq/lane_wakeup/Context/20261219-2143.md
+21:52:28 step 8 EXIT 0 [WAKEUP · Context · STANDARD] 2143 picked: PDF-SEG-CONTEXT-U12S3-ravi-REG62 review stamps: handoff-free; claimed 21:45 · submitted 21:48 · own 5 min · wall 5 min injected: INJECTED: review(PDF-SE
+21:52:28 step 9 RUN git -C /home/hatch/workspace/section-zero/repo log -1 --format=%H %ci %s FETCH_HEAD
+21:52:29 step 9 EXIT 0 c00648129deabd46ff829f948cea82b339fe798f 2026-12-20 02:47:28 +0000 batch 21:47:22: 2 jobs (+241 -245 lines, 15 files) 
+21:53:34 DECIDE picked none exit3, census DONE903 HELD20 live0, no owed reviews; cite repeated A-1486/A-1488 instead of duplicate mint ask
+21:53:34 step 10 RUN python3 ~/workspace/scratch/ctx2150-assemble.py
+21:53:35 step 10 EXIT 0 TLDR assembled
+21:53:53 step 11 RUN grep -c bound lines plans/hq/lane_wakeup/Context/20261219-2150.md
+21:53:53 step 11 EXIT 0 bound lines unique
+21:53:54 step 12 RUN python3 plans/context/jobcommit.py TLDR-2150 Context-2150-picked-none --files plans/hq/lane_wakeup/Context/20261219-2150.md plans/hq/lane_wakeup/Context/20261219-2150.session.log plans/hq/asks.jsonl --author ravi
+21:54:01 step 12 EXIT 0 jobcommit TLDR-2150

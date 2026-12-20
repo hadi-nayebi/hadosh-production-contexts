@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U12S3-ravi-REG62
 type_version: 12
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG62 (graduated PDF-SEG-CONTEXT v12 re-tested; run_kind test, no star, accept_output false). Input: unit-12 S3 (panels P7,P8,P9; beats B100.2,B100.3,B100.4, no consolidations)
   from DONE PDF-SEGMENT-U12-ravi-PROD segments.json; segment_index 3 of 7, prev S2; no prior SEG-CONTEXT test/regression pair on unit-12 S3 (only ravi-PROD pack). Aspect: exact panel/beat lines and S2->S3
@@ -164,6 +164,7 @@ history:
 - 2026-12-20T01:53:10+00:00 SUBMITTED->IN_REVIEW side-review yes by Production-agent
 - '2026-12-20T02:21:24+00:00 IN_REVIEW->IN_REVIEW review reassigned noema-cross-review -> check-review: review deadline 30m exceeded: submitted 2026-12-20T01:50:32+00:00, age 31m, no cross-review stamp
   (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+- 2026-12-20T02:50:26+00:00 IN_REVIEW->DONE
 maker_run: Production-2042
 kill_at: '2026-12-20T02:04:34+00:00'
 seal_output: plans/job_instances/PDF-SEG-CONTEXT-U12S3-ravi-REG62/context_pack.md
@@ -186,6 +187,16 @@ reassign_check_evidence:
 - sha256 plans/job_instances/PDF-SEG-CONTEXT-U12S3-ravi-REG62/context_pack.md 0979ce4e11c693533a33d9dffba4fe79c7e8e8d3498f539183869e087e9432cf
 - sha256 plans/job_instances/PDF-SEG-CONTEXT-U12S3-ravi-REG62.files/submit.md 0be6c502ac02a04c67c771101364518286cb8ffff2404f97e19df4e5f3f470ad
 - sha256 plans/job_instances/PDF-SEG-CONTEXT-U12S3-ravi-REG62/context_pack.md 0979ce4e11c693533a33d9dffba4fe79c7e8e8d3498f539183869e087e9432cf
+reviewed_at: '2026-12-20T02:50:26+00:00'
+review_wait_minutes: 59.9
+review:
+  by: check-review
+  verdict: 'yes'
+  evidence: 'independent sprint xreview non-maker (maker Production-2042, inputs TestB-0431/TestB-0505); deliverable checks verbatim PASS + engine run-checks GREEN; sampled 5: (1) S3=P7/B100.2 P8/B100.3
+    P9/B100.4 no consolidations segments.json (2) P7 balloon B100.2 exact (3) P8 visual thread thickness never labelled (4) P9 balloon B100.4 exact (5) 13-arrows/fourth-dimension standard; wrong-count 0/5;
+    cites @ae983f878ce4005d7d0de014443d02bc743c4727 blobs equal pins segments 1d02cb89b57f56c72b8367e24f18a57fff289662 transcript f3992f4494fbbc916955c9bb46e9fb8381077e23 standards 02ed877b55a3918d22303713c825040800d81cb2;
+    partner diff: extra accurate comic/collage standard claim (14 vs 13 claims), purpose/carry wording same meaning, no ambiguity fail; session RUN12 UNCLEAR0 BLOCKED0 SKIP0, partner pack not read'
+  at: '2026-12-20T02:50:26+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

@@ -30,6 +30,7 @@ not invent it as a requirement or as a pass.
 - [D09-12] C480 ness-ride seam: the path comes back into English concept space to the 13, then to the boat cluster and a quiet scene with ness, boat and boatness, setting up the ride through the boat, invention and idea origins until the ness direction is found; the ness direction is the main character carried through, and no sphere sits on a line tip. [RECORDED 2026-12-19 20:07 ness-ride correction; 20:19–20:21 path back to the 13 and boat cluster]
 - [D09-13] C481 visual layer first: camera pace is never compressed to fit transcript timing; where the visual move needs more time than its transcript lines give, the gap is explicitly marked (a named gap mark in the build, e.g. gap_s) and transcript/timing is filled later — a verdict FAILs this element if pace was squeezed to the lines or a needed gap is unmarked. [RECORDED 2026-12-19 20:22: "visual layer first — never compress camera pace to fit transcript timing; mark gaps, transcript/timing filled later"]
 - [D09-14] C482 segment assets: each transcript segment shows only its own assets; the sole exception is the main character, the ness direction, ridden straight through — assets belonging to another segment or unit appearing in a segment FAIL this element. [RECORDED 2026-12-19 20:19–20:21]
+- [D09-15] C480 shoulder camera (R-152): entering the ness ride, the angle between camera and line is reduced so the camera is close to the line, following on the shoulder of the ness arrow; in the first camera move it comes very close to the tip of the ness arrow, then walks along it perpendicular; the arrows that join come from all different directions. [QUOTE 2026-12-19 21:26: "reduce the angle or the difference between the angle of camera and the line so that the camera is closer to the line looking at the perspective and it's like following on the shoulder of the nest [ness] arrow so we come very close in the first camera move to the tip of the arrow and then we start walking along it. in a way that looks like we are walking along the shoulder of the nest arrow perpendicular. and the arrows that needs to come and join they should come from all different directions."]
 
 ## NOT DESCRIBED by Hadi for Unit 9 (do not score on these)
 
@@ -41,3 +42,7 @@ not invent it as a requirement or as a pass.
 
 - [QUOTE 2026-12-19 17:19:59] "Pass Unit 8 at 80, start Unit 9."
 - [QUOTE 2026-12-19 18:27] "let's finish and stabilize unit nine before we do too much on unit 10"; [18:29] "Unit nine needs to be consolidated before we do the unit 10." Unit 9 is the sole PDF focus until consolidated.
+
+<!-- C458/A-1054 scope tag 2026-12-19: Hadi 2026-12-18 20:17/20:34, general only when he says it generally -->
+scope: unit:U9
+scope_evidence: "Unit 9 — HADI_DESCRIPTION (what Hadi described; scorers check against THIS)"

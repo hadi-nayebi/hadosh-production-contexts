@@ -1,0 +1,437 @@
+[
+ {
+  "job_id": "SR-U6-2147",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/SR-U6-2147.md"
+  ],
+  "deletes": [],
+  "lines_added": 15,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "verify",
+  "status": "done",
+  "what": "U6 scene+unit review PASS 4/4 vs v16",
+  "enqueued_at": 1797734897.0424123
+ },
+ {
+  "job_id": "TLDR-2143",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261219-2143.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 18,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context-2143-review-REG62",
+  "enqueued_at": 1797734902.168348
+ },
+ {
+  "job_id": "TLDR-2144",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 9,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 2143 accept",
+  "enqueued_at": 1797734915.0584073
+ },
+ {
+  "job_id": "TLDR-2143c",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-2143-resp.session.log",
+   "hq/lane_wakeup/Context/20261219-2143.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 2143 resp rerun",
+  "enqueued_at": 1797735045.5627952
+ },
+ {
+  "job_id": "ENG-review-02503161",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U12S3-ravi-REG62.md"
+  ],
+  "deletes": [],
+  "lines_added": 12,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-SEG-CONTEXT-U12S3-ravi-REG62",
+  "enqueued_at": 1797735045.6646178
+ },
+ {
+  "job_id": "TLDR-B2148",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261219-2148.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 10,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 2148 wakeup picked none exit4",
+  "enqueued_at": 1797735068.562899
+ },
+ {
+  "job_id": "SPEC-2148a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "glossary refresh: deviation 337",
+  "enqueued_at": 1797735076.154451
+ },
+ {
+  "job_id": "ENG-review-02510942",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U12S6-noema-REG63.md"
+  ],
+  "deletes": [],
+  "lines_added": 14,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-SEG-CONTEXT-U12S6-noema-REG63",
+  "enqueued_at": 1797735076.5378208
+ },
+ {
+  "job_id": "SPEC-C306-2151",
+  "author": "ravi",
+  "files": [
+   "core/jobs/hadi_queue.py",
+   "jobs/ctx/SPEC-C306-2151.md"
+  ],
+  "deletes": [],
+  "lines_added": 312,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "fix",
+  "status": "done",
+  "what": "C306/R-153 hadi approval queue + checker: one open item, shown artifact pinned",
+  "enqueued_at": 1797735096.1686938
+ },
+ {
+  "job_id": "C453AB-2148",
+  "author": "ravi",
+  "files": [
+   "core/jobs/unit_align_check.py",
+   "job_types/ab/UNIT-ALIGN.md",
+   "jobs/ctx/77260.md"
+  ],
+  "deletes": [],
+  "lines_added": 192,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "UNIT-ALIGN gate+type + U1/U2 A/B-era seed records (C453+C483, A-649)",
+  "enqueued_at": 1797735101.482091
+ },
+ {
+  "job_id": "TLDR-2149",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-2148-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 2148 accept",
+  "enqueued_at": 1797735113.668907
+ },
+ {
+  "job_id": "SPEC-C484-2155",
+  "author": "ravi",
+  "files": [
+   "context/assets/look_match_flags.json",
+   "context/assets/stable_units.json",
+   "core/jobs/asset_checks.py",
+   "core/jobs/look_match_check.py",
+   "hq/_workclaims/lookmatch-c484.lock",
+   "jobs/ctx/SPEC-C484-2155.md"
+  ],
+  "deletes": [],
+  "lines_added": 155,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "fix",
+  "status": "done",
+  "what": "C483/C484 look-match gate for 95+ units + foreign-look flags with A/B proposals",
+  "enqueued_at": 1797735165.8498344
+ },
+ {
+  "job_id": "SPEC-C480-2153",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-09/HADI_DESCRIPTION.md",
+   "context/units/unit-10/HADI_DESCRIPTION.md",
+   "context/units/unit-10/NESS_SHOULDER_FRAME_CHECK_20261219.md",
+   "core/jobs/description_check.py",
+   "jobs/ctx/SPEC-C480-2153.md"
+  ],
+  "deletes": [],
+  "lines_added": 111,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "HADI_DESCRIPTION.md": [
+    7318,
+    8666
+   ],
+   "NESS_SHOULDER_FRAME_CHECK_20261219.md": [
+    0,
+    3985
+   ]
+  },
+  "steps": [],
+  "stage": "fix",
+  "status": "done",
+  "what": "C480 R-152 shoulder camera pinned D09-15/D10-20 + PINNED gate + frame checklist/verdict",
+  "enqueued_at": 1797735187.560814
+ },
+ {
+  "job_id": "TLDR-P2147",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261219-2147.md",
+   "hq/lane_wakeup/Production/20261219-2147.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 2147 picked none caught up",
+  "enqueued_at": 1797735188.7753198
+ },
+ {
+  "job_id": "TLDR-2150",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-2150.md",
+   "hq/lane_wakeup/Context/20261219-2150.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 89,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 2150 picked none exit3 queue drained",
+  "enqueued_at": 1797735241.4554653
+ },
+ {
+  "job_id": "C463-FRESH-2154",
+  "author": "ravi",
+  "files": [
+   "core/jobs/dashboard_freshness.py",
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 308,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "dashboard freshness gate: headline numbers vs raw sources, STALE watermark/refuse (C463 A-1086)",
+  "enqueued_at": 1797735243.5370893
+ },
+ {
+  "job_id": "C463-FRESH-2155",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "close A-1086 dashboard freshness gate landed C463-FRESH-2154",
+  "enqueued_at": 1797735256.0913227
+ },
+ {
+  "job_id": "TLDR-B2152",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-2152.md",
+   "hq/lane_wakeup/TestB/20261219-2152.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB wakeup 2152 picked none exit3"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup 2152 picked none exit3",
+  "enqueued_at": 1797735403.961039
+ },
+ {
+  "job_id": "SWEEP-2159",
+  "author": "ravi",
+  "files": [
+   "context/HADI_ARC_20261211-1635.md",
+   "context/HADI_ENDING_20261211-1729.md",
+   "context/HADI_WALKTHROUGH_20261211-1352.md",
+   "context/units/unit-01/HADI_FEEDBACK_PDF-FINAL100-U01-ravi-ADOPT.md",
+   "context/units/unit-02/HADI_FEEDBACK_PDF-FINAL100-U02-ravi-ADOPT.md",
+   "context/units/unit-03/HADI_FEEDBACK_PDF-FINAL100-U03-ravi-ADOPT.md",
+   "context/units/unit-04/HADI_FEEDBACK_PDF-FINAL100-U04-ravi-ADOPT.md",
+   "context/units/unit-05/HADI_FEEDBACK_20261213-2141.md",
+   "context/units/unit-05/HADI_FEEDBACK_PDF-FINAL100-U05-ravi-ADOPT.md",
+   "context/units/unit-06/HADI_FEEDBACK_20261214-1426.md",
+   "context/units/unit-06/HADI_FEEDBACK_20261214-1456.md",
+   "context/units/unit-06/HADI_FEEDBACK_20261214-1920.md",
+   "context/units/unit-06/HADI_FEEDBACK_20261214-1933.md",
+   "context/units/unit-06/HADI_FEEDBACK_PDF-FINAL100-U06-ravi-ADOPT.md",
+   "context/units/unit-06/HADI_FEEDBACK_PDF-STAMP80-U06-ravi-ADOPT.md",
+   "context/units/unit-07/HADI_FEEDBACK_PDF-FINAL100-U07-ravi-ADOPT.md",
+   "context/units/unit-07/HADI_FEEDBACK_PDF-STAMP80-U07-ravi-ADOPT.md",
+   "context/units/unit-08/HADI-U8-STAMP80-20261219-1720.md",
+   "context/units/unit-08/HADI_FEEDBACK_PDF-STAMP80-U08-ravi-ADOPT.md",
+   "hq/lane_wakeup/Context/20261219-2150-resp.md",
+   "hq/lane_wakeup/Production/20261219-2147-resp.md",
+   "hq/team_ravi/context-20261219-2155__context__2155.md",
+   "hq/team_ravi/production-20261219-2154__production__2154.md"
+  ],
+  "deletes": [],
+  "lines_added": 133,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "HADI_ARC_20261211-1635.md": [
+    17445,
+    17685
+   ],
+   "HADI_ENDING_20261211-1729.md": [
+    5335,
+    5602
+   ],
+   "HADI_WALKTHROUGH_20261211-1352.md": [
+    4731,
+    4960
+   ],
+   "HADI_FEEDBACK_PDF-FINAL100-U01-ravi-ADOPT.md": [
+    324,
+    556
+   ],
+   "HADI_FEEDBACK_PDF-FINAL100-U02-ravi-ADOPT.md": [
+    222,
+    425
+   ],
+   "HADI_FEEDBACK_PDF-FINAL100-U03-ravi-ADOPT.md": [
+    324,
+    497
+   ],
+   "HADI_FEEDBACK_PDF-FINAL100-U04-ravi-ADOPT.md": [
+    309,
+    517
+   ],
+   "HADI_FEEDBACK_20261213-2141.md": [
+    4682,
+    4858
+   ],
+   "HADI_FEEDBACK_PDF-FINAL100-U05-ravi-ADOPT.md": [
+    266,
+    465
+   ],
+   "HADI_FEEDBACK_20261214-1426.md": [
+    1594,
+    1777
+   ],
+   "HADI_FEEDBACK_20261214-1456.md": [
+    706,
+    901
+   ],
+   "HADI_FEEDBACK_20261214-1920.md": [
+    1449,
+    1642
+   ],
+   "HADI_FEEDBACK_20261214-1933.md": [
+    1531,
+    1750
+   ],
+   "HADI_FEEDBACK_PDF-FINAL100-U06-ravi-ADOPT.md": [
+    258,
+    457
+   ],
+   "HADI_FEEDBACK_PDF-STAMP80-U06-ravi-ADOPT.md": [
+    382,
+    559
+   ],
+   "HADI_FEEDBACK_PDF-FINAL100-U07-ravi-ADOPT.md": [
+    258,
+    457
+   ],
+   "HADI_FEEDBACK_PDF-STAMP80-U07-ravi-ADOPT.md": [
+    374,
+    614
+   ],
+   "HADI-U8-STAMP80-20261219-1720.md": [
+    475,
+    652
+   ],
+   "HADI_FEEDBACK_PDF-STAMP80-U08-ravi-ADOPT.md": [
+    213,
+    412
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 23 drifted text files"
+ }
+]

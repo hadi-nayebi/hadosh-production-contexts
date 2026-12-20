@@ -6,3 +6,7 @@ hadi_ref: HADI-U8-STAMP80-20261219-1720
 received_at: 2026-12-19 17:19
 ---
 > Pass Unit 8 at 80, start Unit 9
+
+<!-- C458/A-1054 scope tag 2026-12-19: Hadi 2026-12-18 20:17/20:34, general only when he says it generally -->
+scope: unit:U8
+scope_evidence: "Pass Unit 8 at 80, start Unit 9" (Unit 8 adopt record)

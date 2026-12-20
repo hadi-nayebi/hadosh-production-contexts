@@ -25,3 +25,7 @@ Status he gave: "the first four minute it is alright" (B001–B035 OK as story/p
 - "you have to be able to extract these from ChatGPT's documents much faster so spread out the workers so that they continue to build the underlying discussions around these parts of the scene".
 - "start to build this 3D image ... understand from ChatGPT's code how ... it is produced ... use ChatGPT's code to understand the video ... another source".
 - "before we finish these round of these jobs into full context we cannot move on to the next one".
+
+<!-- C458/A-1054 scope tag 2026-12-19: Hadi 2026-12-18 20:17/20:34, general only when he says it generally -->
+scope: part:B036-B070
+scope_evidence: title: "Hadi walkthrough — B036 → house reveal"; beat range B036-B070 only

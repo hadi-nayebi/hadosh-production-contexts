@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U12S6-noema-REG63
 type_version: 12
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG63 (graduated PDF-SEG-CONTEXT v12 re-tested; run_kind test, no star, accept_output false). Input: unit-12 S6 (panels P13,P14; beats B102,B102.1, no consolidations) from DONE
   PDF-SEGMENT-U12-ravi-PROD segments.json; segment_index 6 of 7, prev S5; no prior SEG-CONTEXT test/regression pair on unit-12 S6 (only ravi-PROD pack). Aspect: exact panel/beat lines and S5->S6 hand-off
@@ -164,6 +164,7 @@ history:
 - 2026-12-20T02:03:29+00:00 SUBMITTED->IN_REVIEW side-review yes by Production-agent
 - '2026-12-20T02:32:52+00:00 IN_REVIEW->IN_REVIEW review reassigned ravi-cross-review -> check-review: review deadline 30m exceeded: submitted 2026-12-20T01:59:42+00:00, age 33m, no cross-review stamp (Hadi
   22:08; deadline source review p90 28m, bottleneck audit)'
+- 2026-12-20T02:51:08+00:00 IN_REVIEW->DONE
 maker_run: Production-2052
 kill_at: '2026-12-20T02:14:59+00:00'
 run_by_other_side: ravi-Production Ravi-only second copy (Hadi 2026-12-19 16:42), claimable 17m
@@ -191,6 +192,18 @@ reassign_check_evidence:
 - sha256 plans/job_instances/PDF-SEG-CONTEXT-U12S6-noema-REG63/context_pack.md b1f9c1614f8940c823c00f955d344d64a626ec7a88df8fc22ca66a7e2a174bfa
 - sha256 plans/job_instances/PDF-SEG-CONTEXT-U12S6-noema-REG63.files/submit.md ea2cd38d1abaca5ce9d6ff8c249f093c184941fc55fe30898f1ad75ff14f43ce
 - sha256 plans/job_instances/PDF-SEG-CONTEXT-U12S6-noema-REG63/context_pack.md b1f9c1614f8940c823c00f955d344d64a626ec7a88df8fc22ca66a7e2a174bfa
+reviewed_at: '2026-12-20T02:51:08+00:00'
+reviewed_by_fallback: sprint after ?m deadline
+review_wait_minutes: 51.4
+review:
+  by: ravi-sprint-xreview
+  verdict: 'yes'
+  evidence: 'independent sprint xreview non-maker (maker Production-2052, paired Context, inputs TestB-0431/Context-0529); deliverable checks verbatim PASS + engine run-checks GREEN; sampled 5: (1) S6=P13/B102
+    P14/B102.1 no consolidations segments.json (2) P13 balloon B102 exact (3) P13 visual language-space glimpse Unit9 then sentence (4) P14 balloon B102.1 exact + blank-at-end visual (5) comic/collage one
+    stable prompt at most two balloons standard; wrong-count 0/5; cites @449db31b86696a219d92a8da0b6ad657eb93fa93 blobs equal pins segments 1d02cb89b57f56c72b8367e24f18a57fff289662 transcript f3992f4494fbbc916955c9bb46e9fb8381077e23
+    standards 02ed877b55a3918d22303713c825040800d81cb2; partner diff: extra accurate comic/collage claim (12 vs 11), purpose/carry wording same meaning, ends claim omits no-later phrase partner has, no
+    ambiguity fail; session RUN13 UNCLEAR0 BLOCKED0 SKIP0, partner pack not read'
+  at: '2026-12-20T02:51:08+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

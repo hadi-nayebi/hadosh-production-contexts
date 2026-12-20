@@ -1,0 +1,22 @@
+session_id: prod2147-1797734873-19185
+21:48:02 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+21:48:15 step 1 EXIT 0 c00648129de batch 21:47:22: 2 jobs (+241 -245 lines, 15 files) 
+21:48:15 step 2 RUN cat plans/hq/lane_wakeup/Production/20261219-2143.md
+21:48:15 step 2 EXIT 0 [WAKEUP · Production · STANDARD] 2143 picked: none — lane_wake exit 3, no production instance claimable, production caught up → graduation is the bottleneck stamps: handoff-free; claimed none ·
+21:48:15 step 3 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+21:48:16 step 3 EXIT 0 seen 
+21:48:16 step 4 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+21:48:17 step 4 EXIT 0 🔴 REPEATED A-135 LANE · ratify or stop Production lane claiming run_kind test rounds: picker claimed PDF-LEGIBILITY-U10-ravi-R8 (test, accept_output false) on Production-2347 while lane body says 
+21:48:17 step 5 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+21:48:18 step 5 EXIT 0 truth 
+21:48:30 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2147 --side ravi --run-kind production --claim
+21:49:51 step 6 EXIT 3 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Production debt=6 oldest 20261218-0110: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the missing resps NONE claimable. 
+21:50:10 step 7 RUN census python frontmatter scan plans/job_instances
+21:50:28 step 7 EXIT 0 production {'CANCELLED': 5, 'HELD': 8, 'INVALIDATED': 43, 'DONE': 267, 'REJECTED': 5} prod open [] HELD 8  held ('ASSET-PLAN-U6-pool-PROD', 'ASSET-PLAN', 'ASSET-PLAN not graduated at the pinned/curren
+21:50:43 step 8 RUN git grep FETCH_HEAD IN_REVIEW REG62 REG63 in repo
+21:51:09 step 8 EXIT 0 fresh-git IN_REVIEW check
+21:51:31 step 9 EXIT 0 fresh-git IN_REVIEW claimed_by read
+21:52:32 DECIDE picked none exit3 caught up held graduation/calibration, no MINT ask, xrev maker copies routed, fresh-git IN_REVIEW divergence is A-1492 class already open
+21:52:32 step 10 RUN write TLDR 20261219-2147.md
+21:52:32 step 10 EXIT 0 TLDR written
+21:52:58 step 11 RUN python3 plans/context/jobcommit.py TLDR-P2147 Production-2147 picked-none caught-up --files plans/hq/lane_wakeup/Production/20261219-2147.md plans/hq/lane_wakeup/Production/20261219-2147.session.log plans/hq/asks.jsonl --author ravi
