@@ -1,6 +1,6 @@
 # Star ledger — 5 stars to graduate
 
-Generated 2026-12-19T22:59:32.964328+00:00 from git (`muse/sz-jobs` @ `9a67bcea078091b66962d296759a106051ccbe34`), by `_plan_jobs/star_ledger.py`. Stars 63 · graduated 11/101 · 442 stars to go · 6 held (not counted). Catalog: 101 counted + 2 unlisted drafts (OPS-LANE-TLDR, TLDR-NOEMA); star denominator 505.
+Generated 2026-12-19T23:56:58.969038+00:00 from git (`muse/sz-jobs` @ `8fd8767d2324bab86b96badf1417c1e7420b8087`), by `_plan_jobs/star_ledger.py`. Stars 58 · graduated 11/101 · 447 stars to go · 5 held (not counted). Catalog: 101 counted + 2 unlisted drafts (OPS-LANE-TLDR, TLDR-NOEMA); star denominator 505.
 
 ## Stars
 
@@ -31,11 +31,6 @@ Generated 2026-12-19T22:59:32.964328+00:00 from git (`muse/sz-jobs` @ `9a67bcea0
 | 5 | OPS-LANE-WAKEUP | 3 | star | v15/v15 | yes | 2.1 | 6.0 | 2 | 0 | v12, v15 | 8.1 | 82.8 | 170.9 |
 | 5 | OPS-LANE-WAKEUP | 4 | star | v15/v15 | yes | 1.9 | 3.0 | 5 | 0 | none | 11.5 | 71.3 | 743.9 |
 | 5 | OPS-LANE-WAKEUP | 5 | star | v15/v15 | yes | 1.0 | 4.0 | 0 | 0 | none | 0 | 50.5 | -2.7 |
-| 6 | OPS-LANE-RESPOND | 1 | star | v15/v15 | yes | 2.3 | untimed | 11 | 1 | none | 48.3 | 434.1 | 1236.3 |
-| 6 | OPS-LANE-RESPOND | 2 | star | v15/v15 | yes | 4.1 | 1.8 | 2 | 0 | none | 3.9 | 494.1 | 233.8 |
-| 6 | OPS-LANE-RESPOND | 3 | star | v15/v15 | yes | 4.7 | 2.1 | 0 | 0 | none | 0 | 494.2 | 0.7 |
-| 6 | OPS-LANE-RESPOND | 4 | star | v16/v16 | yes | 3.1 | 2.9 | 12 | 3 | v16 | 60.2 | 57.6 | 788.9 |
-| 6 | OPS-LANE-RESPOND | 5 | star | v16/v16 | yes | 2.2 | 3.8 | 2 | 0 | none | 6.0 | 83.5 | 115.7 |
 | 7 | PDF-SEG-IMAGE | 1 | star | v10/v10 | yes | 1.4 | 2.8 | 3 | 0 | none | 6.2 | 36.2 | 36.2 |
 | 7 | PDF-SEG-IMAGE | 2 | star | v10/v10 | yes | 11.6 | 0.7 | 4 | 0 | none | 14.3 | 27.6 | 39.3 |
 | 7 | PDF-SEG-IMAGE | 3 | star | v10/v10 | yes | 1.2 | 0.8 | 0 | 0 | none | 0 | 17.0 | 0.0 |
@@ -52,18 +47,18 @@ Generated 2026-12-19T22:59:32.964328+00:00 from git (`muse/sz-jobs` @ `9a67bcea0
 | 10 | ASSET-PLAN | 1 | star | v19/v19 | yes | 1.9 | 2.8 | 6 | 0 | none | 21.4 | 48.4 | 48.4 |
 | 10 | ASSET-PLAN | 2 | star | v19/v19 | yes | 2.5 | 4.5 | 0 | 0 | none | 0 | 48.1 | 0.0 |
 | 10 | ASSET-PLAN | 3 | star | v19/v19 | yes | 2.1 | 7.6 | 0 | 0 | none | 0 | 33.4 | 2.8 |
-| 10 | ASSET-PLAN | 4 | star | v20/v20 | yes | 3.9 | 35.1 | 16 | 0 | none | 85.6 | 88.8 | 140.4 |
-| 10 | ASSET-PLAN | 5 | star | v20/v20 | yes | 1.4 | 4.2 | 7 | 0 | none | 27.4 | 64.4 | 96.1 |
-| 14 | PDF-FRESH-CHECK | 1 | star | v11/v11 | yes | 1.6 | 0.0 | 4 | 0 | none | 3.6 | 137.1 | 241.7 |
-| 14 | PDF-FRESH-CHECK | 2 | star | v11/v11 | yes | 2.0 | 0.0 | 0 | 0 | none | 0 | 163.7 | 0.0 |
-| 14 | PDF-FRESH-CHECK | 3 | star | v11/v11 | yes | 11.6 | 3.0 | 6 | 0 | none | 31.0 | 288.8 | 327.0 |
-| 14 | PDF-FRESH-CHECK | 4 | star | v11/v11 | yes | 6.1 | 3.9 | 0 | 0 | none | 0 | 254.9 | -32.8 |
-| 14 | PDF-FRESH-CHECK | 5 | star | v11/v11 | yes | 4.2 | 2.2 | 0 | 0 | none | 0 | 79.5 | 32.8 |
-| 15 | PDF-LEGIBILITY | 1 | star | v13/v13 | yes | 1.2 | 3.9 | 15 | 4 | none | 28.3 | 103.6 | 322.9 |
-| 15 | PDF-LEGIBILITY | 2 | star | v16/v16 | yes | 2.8 | 2.7 | 11 | 0 | none | 32.2 | 205.3 | 566.6 |
-| 15 | PDF-LEGIBILITY | 3 | star | v16/v16 | yes | 2.2 | 1.9 | 0 | 0 | none | 0 | 204.5 | -0.0 |
-| 15 | PDF-LEGIBILITY | 4 | star | v16/v16 | yes | 2.1 | 2.0 | 12 | 0 | none | 37.5 | 145.6 | 492.2 |
-| 15 | PDF-LEGIBILITY | 5 | star | v16/v16 | yes | 3.6 | 4.2 | 2 | 0 | none | 7.8 | 120.9 | 121.4 |
+| 10 | ASSET-PLAN | 4 | star | v20/v20 | yes | 1.4 | 4.2 | 23 | 0 | none | 113.0 | 64.4 | 236.4 |
+| 10 | ASSET-PLAN | 5 | star | v20/v20 | yes | 2.3 | 5.6 | 0 | 0 | none | 0 | 204.7 | -0.0 |
+| 14 | PDF-FRESH-CHECK | 1 | star | v11/v11 | yes | 6.1 | 3.9 | 10 | 0 | none | 34.6 | 254.9 | 535.9 |
+| 14 | PDF-FRESH-CHECK | 2 | star | v12/v12 | yes | 4.5 | 10.0 | 18 | 0 | none | 163.6 | 67.3 | 1180.6 |
+| 14 | PDF-FRESH-CHECK | 3 | star | v12/v12 | yes | 5.8 | 10.0 | 4 | 0 | none | 37.8 | 84.4 | 25.8 |
+| 14 | PDF-FRESH-CHECK | 4 | star | v12/v12 | yes | 6.5 | 12.0 | 2 | 0 | none | 16.5 | 103.0 | 20.8 |
+| 14 | PDF-FRESH-CHECK | 5 | star | v13/v13 | yes | 3.5 | 10.0 | 7 | 0 | none | 48.9 | 100.6 | 280.1 |
+| 15 | PDF-LEGIBILITY | 1 | star | v16/v16 | yes | 3.6 | 4.2 | 40 | 4 | none | 105.8 | 120.9 | 1503.1 |
+| 15 | PDF-LEGIBILITY | 2 | star | v16/v16 | yes | 4.2 | 6.0 | 12 | 0 | none | 57.4 | 283.9 | 251.2 |
+| 15 | PDF-LEGIBILITY | 3 | star | v16/v16 | yes | 4.1 | 6.0 | 0 | 0 | none | 0 | 291.0 | 9.7 |
+| 15 | PDF-LEGIBILITY | 4 | star | v16/v16 | yes | 4.5 | 5.0 | 4 | 0 | none | 17.4 | 278.3 | 26.3 |
+| 15 | PDF-LEGIBILITY | 5 | star | v16/v16 | yes | 4.4 | 5.0 | 1 | 0 | none | 5.0 | 330.4 | 10.6 |
 | 16 | PDF-RAISE10 | 1 | star | v10/v10 | yes | 18.7 | untimed | 4 | 0 | none | 24.4 | 654.2 | 1469.4 |
 | 16 | PDF-RAISE10 | 2 | star | v10/v10 | yes | 4.6 | untimed | 2 | 0 | none | 4.6 | 49.2 | 162.4 |
 | 16 | PDF-RAISE10 | 3 | star | v10/v10 | yes | 4.5 | untimed | 4 | 0 | none | 8.2 | 36.0 | 148.7 |
@@ -75,11 +70,11 @@ Generated 2026-12-19T22:59:32.964328+00:00 from git (`muse/sz-jobs` @ `9a67bcea0
 | Type | Round | Runs R/N | Versions R/N | Reason | Release condition | Agreed by | Date |
 |---|---|---|---|---|---|---|---|
 | PDF-RAISE10 | R21 HELD | PDF-RAISE10-U6-ravi-R21 / PDF-RAISE10-U6-noema-R21 | v10/v10 | D88 freeze (Hadi 2026-12-18 16:06 EST via r-2285, Noema agree n-2979): U6 R21 pair DONE on push80/off-chain base of the wrong kind vs approved U1-U5; invalid as star/confirmation evidence for film quality | never for this round; RAISE10 re-earns confirmation on a reference-matched base (non-maker side-by-side vs approved U1-U5 page before any score/raise) with both leads agreeing in DESIGN_LOG | ravi r-2285, noema n-2979 | 2026-12-18 |
-| PDF-RAISE10 | R23 HELD | PDF-RAISE10-U7-ravi-R23 / PDF-RAISE10-U7-noema-R23 | v10/v10 | D88 freeze (Hadi 2026-12-18 16:06 EST via r-2285, Noema agree n-2979): U7 R23 pair DONE on push80/off-chain base of the wrong kind vs approved U1-U5; invalid as star/confirmation evidence for film quality | never for this round; RAISE10 re-earns confirmation on a reference-matched base (non-maker side-by-side vs approved U1-U5 page before any score/raise) with both leads agreeing in DESIGN_LOG | ravi r-2285, noema n-2979 | 2026-12-18 |
 | PDF-RAISE10 | R24 HELD | PDF-RAISE10-U10-ravi-R24 / PDF-RAISE10-U10-noema-R24 | v10/v10 | D88 freeze (Hadi 2026-12-18 16:06 EST via r-2285, Noema agree n-2979): U10 R24 pair DONE on push80/off-chain base of the wrong kind vs approved U1-U5; invalid as star/confirmation evidence for film quality | never for this round; RAISE10 re-earns confirmation on a reference-matched base (non-maker side-by-side vs approved U1-U5 page before any score/raise) with both leads agreeing in DESIGN_LOG | ravi r-2285, noema n-2979 | 2026-12-18 |
 | PDF-RAISE10 | R26 HELD | PDF-RAISE10-U8-ravi-R26 / PDF-RAISE10-U8-noema-R26 | v10/v10 | D88 freeze (Hadi 2026-12-18 16:06 EST via r-2285, Noema agree n-2979): U8 R26 pair DONE on push80/off-chain base of the wrong kind vs approved U1-U5; invalid as star/confirmation evidence for film quality | never for this round; RAISE10 re-earns confirmation on a reference-matched base (non-maker side-by-side vs approved U1-U5 page before any score/raise) with both leads agreeing in DESIGN_LOG | ravi r-2285, noema n-2979 | 2026-12-18 |
 | PDF-RAISE10 | R25 HELD | PDF-RAISE10-U7-ravi-R25 / PDF-RAISE10-U7-noema-R25 | v10/v10 | D88 freeze (Hadi 2026-12-18 16:06 EST via r-2285, Noema agree n-2979): U7 R25 pair DONE on push80/off-chain base of the wrong kind vs approved U1-U5; invalid as star/confirmation evidence for film quality | never for this round; RAISE10 re-earns confirmation on a reference-matched base (non-maker side-by-side vs approved U1-U5 page before any score/raise) with both leads agreeing in DESIGN_LOG | ravi r-2285, noema n-2979 | 2026-12-18 |
 | PDF-RAISE10 | R27 HELD | PDF-RAISE10-U10-ravi-R27 / PDF-RAISE10-U10-noema-R27 | v10/v10 | D88 freeze (Hadi 2026-12-18 16:06 EST via r-2285, Noema agree n-2979): U10 R27 pair DONE on push80/off-chain base of the wrong kind vs approved U1-U5; invalid as star/confirmation evidence for film quality | never for this round; RAISE10 re-earns confirmation on a reference-matched base (non-maker side-by-side vs approved U1-U5 page before any score/raise) with both leads agreeing in DESIGN_LOG | ravi r-2285, noema n-2979 | 2026-12-18 |
+| PDF-RAISE10 | R23 HELD (no matching star round yet) | - | - | D88 freeze (Hadi 2026-12-18 16:06 EST via r-2285, Noema agree n-2979): U7 R23 pair DONE on push80/off-chain base of the wrong kind vs approved U1-U5; invalid as star/confirmation evidence for film quality | never for this round; RAISE10 re-earns confirmation on a reference-matched base (non-maker side-by-side vs approved U1-U5 page before any score/raise) with both leads agreeing in DESIGN_LOG | ravi r-2285, noema n-2979 | 2026-12-18 |
 
 ## Open jobs now
 
@@ -87,10 +82,10 @@ Generated 2026-12-19T22:59:32.964328+00:00 from git (`muse/sz-jobs` @ `9a67bcea0
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | PDF-SEGMENT | 5/5 | yes | yes | 48 | 0 | v16 | none | 22 |
 | 2 | PDF-SEG-CONTEXT | 5/5 | yes | yes | 163 | 2 | v12 | none | 14 |
-| 3 | PDF-SEG-DRAFT | 5/5 | yes | yes | 120 | 3 | v21 | v21 | 29 |
+| 3 | PDF-SEG-DRAFT | 5/5 | yes | yes | 126 | 4 | v21 | none | 29 |
 | 4 | PDF-PANEL-IMAGE | 5/5 | yes | yes | 227 | 0 | v14 | v14 | 17 |
 | 5 | OPS-LANE-WAKEUP | 5/5 | yes | yes | 29 | 1 | v15 | none | 24 |
-| 6 | OPS-LANE-RESPOND | 5/5 | NO — confirmation owed | no | 40 | 4 | v16 | none | 19 |
+| 6 | OPS-LANE-RESPOND | 0/5 | no | no | 40 | 4 | v16 | v16 | 19 |
 | 7 | PDF-SEG-IMAGE | 5/5 | yes | yes | 89 | 0 | v14 | v14 | 19 |
 | 8 | PDF-ASSEMBLE | 5/5 | yes | yes | 54 | 1 | v16 | none | 19 |
 | 9 | ASSET-ADOPT | 3/5 | no | no | 31 | 2 | v7 | none | 8 |
@@ -438,7 +433,13 @@ Generated 2026-12-19T22:59:32.964328+00:00 from git (`muse/sz-jobs` @ `9a67bcea0
 | PDF-SEG-DRAFT-U7S4-ravi-REG49 | v20 | DONE | 3.0 | 02ed877b,b7665d70,f641173e,8f82a9dd | 17:36 | ravi-sprint1735s:yes |
 | PDF-SEG-DRAFT-U7S4-noema-REG49 | v20 | DONE | 4.7 | 02ed877b,b7665d70,f641173e,8f82a9dd | 17:37 | ravi-sprint1735s:yes |
 | PDF-SEG-DRAFT-U8S2-ravi-REG50 | v20 | DONE | 3.5 | 02ed877b,f120a07a,1eb921ae,d8e9b4bc | 17:39 | ravi-sprint1735s:yes |
-| PDF-SEG-DRAFT-U8S2-noema-REG50 | v20 | SUBMITTED | 3.1 | 02ed877b,f120a07a,1eb921ae,d8e9b4bc | 17:46 | - |
+| PDF-SEG-DRAFT-U8S2-noema-REG50 | v20 | DONE | 3.1 | 02ed877b,f120a07a,1eb921ae,d8e9b4bc | 17:46 | ravi-TestB-agent:yes |
+| PDF-SEG-DRAFT-U8S3-ravi-REG51 | v21 | DONE | 3.0 | 02ed877b,f120a07a,22d49ae6,d8e9b4bc | 17:58 | ravi-sprint1812x:yes |
+| PDF-SEG-DRAFT-U8S3-noema-REG51 | v21 | IN_REVIEW | 3.1 | 02ed877b,f120a07a,22d49ae6,d8e9b4bc | 18:01 | - |
+| PDF-SEG-DRAFT-U8S4-ravi-REG52 | v21 | DONE | 3.6 | 02ed877b,f120a07a,d1dc1125,d8e9b4bc | 18:02 | ravi-TestB-agent:yes |
+| PDF-SEG-DRAFT-U8S4-noema-REG52 | v21 | DONE | 3.5 | 02ed877b,f120a07a,d1dc1125,d8e9b4bc | 18:09 | ravi-sprint1812y:yes |
+| PDF-SEG-DRAFT-U9S2-ravi-REG53 | v21 | CLAIMED | untimed | 02ed877b,c0e02195,bd0c6ae8,58959399 | - | - |
+| PDF-SEG-DRAFT-U9S2-noema-REG53 | v21 | CLAIMABLE | untimed | 02ed877b,c0e02195,bd0c6ae8,58959399 | - | - |
 | PDF-PANEL-IMAGE-U6S1P1-ravi-R1 | v8 | DONE | 0.3 | 2e94a436,ab7f272d,61de305f | 22:58 | noema:yes |
 | PDF-PANEL-IMAGE-U6S1P1-noema-R1 | v8 | DONE | 6.0 | 2e94a436,ab7f272d,61de305f | 22:47 | ravi:yes |
 | PDF-PANEL-IMAGE-U6S1P2-noema-R1 | v8 | INVALIDATED | untimed | 2e94a436,2fe1d95a,61de305f | - | - |
@@ -1328,23 +1329,23 @@ Generated 2026-12-19T22:59:32.964328+00:00 from git (`muse/sz-jobs` @ `9a67bcea0
 
 ## Totals
 
-- Runs: 1217 (334 untimed) · failed rounds 17 · copies pending other side 289
-- Cost: worker-minutes per star 42.6 (runs only; cross-reviews and owner fixes carry no start stamp yet, so they are not in this number)
-- Runs per star 19.32 · fix versions per star 0.06
-- Duration: mean wall-minutes per star 205.6 (round start or previous star → star, waits included)
+- Runs: 1223 (336 untimed) · failed rounds 18 · copies pending other side 289
+- Cost: worker-minutes per star 46.5 (runs only; cross-reviews and owner fixes carry no start stamp yet, so they are not in this number)
+- Runs per star 21.09 · fix versions per star 0.05
+- Duration: mean wall-minutes per star 213.0 (round start or previous star → star, waits included)
 - Peak concurrent runs measured 7
 
 ## Projection (estimate)
 
-- Throughput across open jobs together: 0.37–0.78 stars per wall-hour (middle 0.4).
-- 442 stars to go → about 570.3–1210.7 wall-hours (middle 1115.1), if the rate holds. An estimate, not a commitment.
-- Ceiling if all three open jobs keep one round in flight at the measured per-star pace: 0.82 stars/h → about 539.2 wall-hours. Not reached yet: rounds have mostly waited on reviews and fixes, not run side by side.
-- Based on 63 stars, 334 untimed run(s); first rounds of easy PDF jobs, so later jobs may be slower.
+- Throughput across open jobs together: 0.33–0.71 stars per wall-hour (middle 0.36).
+- 447 stars to go → about 627.3–1337.3 wall-hours (middle 1225.0), if the rate holds. An estimate, not a commitment.
+- Ceiling if all three open jobs keep one round in flight at the measured per-star pace: 0.8 stars/h → about 557.7 wall-hours. Not reached yet: rounds have mostly waited on reviews and fixes, not run side by side.
+- Based on 58 stars, 336 untimed run(s); first rounds of easy PDF jobs, so later jobs may be slower.
 
 ## Capacity check
 
 - Model: 3 open jobs × (2 runs + 2 cross-reviews) = up to 12 concurrent workers; measured peak concurrent runs 7.
-- Machine now: load 6.12 on 4 CPUs = 153% (ceiling 80%) → over ceiling.
+- Machine now: load 17.38 on 4 CPUs = 434% (ceiling 80%) → over ceiling.
 
 ## How the estimate is computed
 

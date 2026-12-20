@@ -210,7 +210,13 @@ def standards_gate(fm):
 LEDGER = os.path.join(HERE, "..", "..", "job_types", "_plan_jobs", "star_ledger.json")
 
 def _graduated_version(j):
-    """Version the last star round ran (the confirmation round for a graduated type), else None."""
+    """Graduated version from the ledger (A-1505: highest version a counted
+    both-pass round proved; stars[] caps at five, so stars[-1] lagged the
+    type stamp on 7/11 types). Fallback for pre-A-1505 ledgers: version the
+    last star round ran, else None."""
+    gv = j.get("graduated_version")
+    if isinstance(gv, int) and gv > 0:
+        return str(gv)
     runs = {r.get("instance"): str(r.get("version")) for r in j.get("runs") or []}
     for r in reversed([r for r in j.get("rounds") or [] if r.get("result") == "star"]):
         vers = {runs[i] for i in (r.get("ravi"), r.get("noema")) if i in runs}

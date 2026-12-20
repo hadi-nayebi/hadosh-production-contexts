@@ -10791,3 +10791,4 @@
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "communication", "ts": "2026-12-20T00:03:59Z"}
 {"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-20T00:04:00Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-20T00:04:09Z"}
+{"ev": "close", "id": "A-1505", "evidence": "9422b9fe8da23c9f82a50a340520aba94b711c4e star_ledger.py RAVI_ONLY_CUTOFF prospective-only + graduated_version; recomputed ledger stars 58 graduated 11 gv matches stamp 11/11; selftest 169/169", "ts": "2026-12-20T00:06:52Z"}
