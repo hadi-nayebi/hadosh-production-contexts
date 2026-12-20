@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U12S6-ravi-REG63
 type_version: 12
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'REGRESSION round REG63 (graduated PDF-SEG-CONTEXT v12 re-tested; run_kind test, no star, accept_output false). Input: unit-12 S6 (panels P13,P14; beats B102,B102.1, no consolidations) from DONE
   PDF-SEGMENT-U12-ravi-PROD segments.json; segment_index 6 of 7, prev S5; no prior SEG-CONTEXT test/regression pair on unit-12 S6 (only ravi-PROD pack). Aspect: exact panel/beat lines and S5->S6 hand-off
@@ -145,17 +145,21 @@ critique:
   by: ravi-sprint2004
   at: '2026-12-20T01:34:46+00:00'
   verdict: clean
-  note: 'pass1: inputs exist pinned segments 1d02cb89 transcript f3992f44 standards 02ed877b, DONE deps, same input/objective/scope/priority both copies, held_on empty exact, distinct U12 segment aspect, Ravi lanes A/B run copies'
+  note: 'pass1: inputs exist pinned segments 1d02cb89 transcript f3992f44 standards 02ed877b, DONE deps, same input/objective/scope/priority both copies, held_on empty exact, distinct U12 segment aspect,
+    Ravi lanes A/B run copies'
   side: ravi
 - pass: 2
   by: ravi-approve2036
   at: '2026-12-20T01:36:49+00:00'
   verdict: clean
-  note: 'pass2 distinct stream recheck: audit p0 clean, pair identical objective/scope/priority, pins match files, deps DONE, no prior pair on segment, priority 14/15, held_on empty; CLAIMABLE for Ravi lane A/B'
+  note: 'pass2 distinct stream recheck: audit p0 clean, pair identical objective/scope/priority, pins match files, deps DONE, no prior pair on segment, priority 14/15, held_on empty; CLAIMABLE for Ravi
+    lane A/B'
   side: ravi
 history:
 - 2026-12-20T01:33:09+00:00 PLANNED->PENDING minted
+- 2026-12-20T01:37:40+00:00 PENDING->CLAIMABLE inputs ready
 maker_run: ''
+kill_at: ''
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

@@ -1,0 +1,2 @@
+instance: PDF-SEG-CONTEXT-U12S3-noema-REG62
+result: context pack unit-12 S3 segment_index 3 of 7 panels P7-P9 beats B100.2-B100.4, 13 cited claims exactly one Purpose, exact locked balloons B100.2/B100.3/B100.4, carry_in unit-12/S2, no S2 repeat and no later-segment material, standards T1-T4 V1-V45 whole; cites @e2928535f943d72953a763a56269069b4d2f4347 resolving to pinned segments 1d02cb89b57f56c72b8367e24f18a57fff289662 transcript f3992f4494fbbc916955c9bb46e9fb8381077e23 standards 02ed877b55a3918d22303713c825040800d81cb2

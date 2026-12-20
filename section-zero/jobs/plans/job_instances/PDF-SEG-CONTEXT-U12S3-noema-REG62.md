@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U12S3-noema-REG62
 type_version: 12
-lifecycle: PENDING
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'REGRESSION round REG62 (graduated PDF-SEG-CONTEXT v12 re-tested; run_kind test, no star, accept_output false). Input: unit-12 S3 (panels P7,P8,P9; beats B100.2,B100.3,B100.4, no consolidations)
   from DONE PDF-SEGMENT-U12-ravi-PROD segments.json; segment_index 3 of 7, prev S2; no prior SEG-CONTEXT test/regression pair on unit-12 S3 (only ravi-PROD pack). Aspect: exact panel/beat lines and S2->S3
@@ -105,10 +105,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: Context-2036
+claimed_at: '2026-12-20T01:38:07+00:00'
+done_at: '2026-12-20T01:42:18+00:00'
+own_minutes: 4.2
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -145,17 +145,28 @@ critique:
   by: ravi-sprint2004
   at: '2026-12-20T01:34:37+00:00'
   verdict: clean
-  note: 'pass1: inputs exist pinned segments 1d02cb89 transcript f3992f44 standards 02ed877b, DONE deps, same input/objective/scope/priority both copies, held_on empty exact, distinct U12 segment aspect, Ravi lanes A/B run copies'
+  note: 'pass1: inputs exist pinned segments 1d02cb89 transcript f3992f44 standards 02ed877b, DONE deps, same input/objective/scope/priority both copies, held_on empty exact, distinct U12 segment aspect,
+    Ravi lanes A/B run copies'
   side: ravi
 - pass: 2
   by: ravi-approve2036
   at: '2026-12-20T01:36:45+00:00'
   verdict: clean
-  note: 'pass2 distinct stream recheck: audit p0 clean, pair identical objective/scope/priority, pins match files, deps DONE, no prior pair on segment, priority 14/15, held_on empty; CLAIMABLE for Ravi lane A/B'
+  note: 'pass2 distinct stream recheck: audit p0 clean, pair identical objective/scope/priority, pins match files, deps DONE, no prior pair on segment, priority 14/15, held_on empty; CLAIMABLE for Ravi
+    lane A/B'
   side: ravi
 history:
 - 2026-12-20T01:32:18+00:00 PLANNED->PENDING minted
-maker_run: ''
+- 2026-12-20T01:37:40+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-20T01:38:07+00:00 CLAIMABLE->CLAIMED by Context-2036
+- 2026-12-20T01:42:18+00:00 CLAIMED->RUNNING
+- 2026-12-20T01:42:18+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U12S3-noema-REG62/context_pack.md
+maker_run: Context-2036
+kill_at: '2026-12-20T01:58:07+00:00'
+run_by_other_side: ravi-Context Ravi-only second copy (Hadi 2026-12-19 16:42), claimable 0m
+paired_makers:
+- Context
+seal_output: plans/job_instances/PDF-SEG-CONTEXT-U12S3-noema-REG62/context_pack.md
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
