@@ -10995,3 +10995,17 @@
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-20T02:28:25Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-20T02:29:48Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-20T02:29:48Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-20T02:31:59Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-20T02:32:00Z"}
+{"ev": "add", "id": "A-1566", "job": "sz-ctx-lane-tldr", "kind": "LANE", "resp": "allocation", "what": "Picker cross-review eligibility inconsistent REG62: offers ravi copy to Context which ran partner noema copy (Context-2036), while skipping noema copy for ran-a-copy and 2110 routed both to TestB ran-neither; clarify check-review guard after deadline reassignment", "evidence": "Context 2126 lane_wake REVIEW PDF-SEG-CONTEXT-U12S3-ravi-REG62 maker Production-2042, SKIPPED noema-REG62 ran-a-copy, partner claimed_by Context-2036, instance reassigned_to check-review 02:21:24Z, sample wrong-count 0/5 checks 2/2 verbatim", "concept": "C278", "ts": "2026-12-20T02:33:34Z"}
+{"ev": "close", "id": "A-1557", "evidence": "MANIFESTO2100-LANDING batch 8d6829fac12f6838cbce4ada38aa1d499ce44673: stall was pusher restart 21:00 requeueing 26 plus long cycle; batches landed 21:08, 21:14, 21:19, 21:25, 21:30, 21:35 verified queued paths in tree; unit-06 raise10 conflict resolved adopting remote bytes at context path, local copy preserved landed under the R5 instance files path plus scratch backup; 21:35 cycle conflicts 0 skipped 0; queue fluctuates with lane inflow, not stuck", "ts": "2026-12-20T02:37:09Z"}
+{"ev": "close", "id": "A-1556", "evidence": "PDF-PANEL-IMAGE-U9S2P5-ravi-R58 held pending Hadi sketch confirmation shown 21:13, U9 rebuild not started, builder zero correct until confirm", "ts": "2026-12-20T02:37:31Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-20T02:38:04Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-20T02:38:06Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-20T02:39:19Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-20T02:39:20Z"}
+{"ev": "close", "id": "A-1558", "evidence": "DEV2111A landed batch 8d6829fac12, 3 files byte-identical fresh git: ready jobs REG62-ravi + REG63 ravi/noema were claimed Production-2042 20:44 / Context-2045 20:48 / Production-2052 20:54 EST, submitted by 20:58 IN_REVIEW; git a4695398174 21:02 still CLAIMABLE (landing lag, landed c0260c4ecf8 21:07) so fresh-git-only demand false-alarmed. demand_stat apply_local_ahead counts git-CLAIMABLE+local-claimed at real stage, audit names landing-lag, planted A-1558 selftest PASS; rerun e2b4f644139 ready 0/0", "ts": "2026-12-20T02:40:00Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-20T02:40:29Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-20T02:40:31Z"}
+{"ev": "seen", "job": "sz-spec-gap-audit", "ts": "2026-12-20T02:41:05Z"}
+{"ev": "lens", "job": "sz-spec-gap-audit", "resp": "truth", "ts": "2026-12-20T02:41:07Z"}

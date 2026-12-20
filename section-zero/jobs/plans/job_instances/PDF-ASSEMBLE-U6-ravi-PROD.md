@@ -105,7 +105,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-ASSEMBLE-U6-ravi-PROD
 type_version: 13
-lifecycle: HELD
+lifecycle: INVALIDATED
 held_on: 'C173 calibration hold (production_holds.json, re-held 00:07 r-1447) + pinned type_version 13 vs graduated_version 12: remint at graduated version or prove v13 first'
 objective: 'ASSEMBLE production Unit 6: every segment SEG-IMAGE DONE (S1-S4, 10 panels), segments.json DONE, score pinned at mint from pdfscore 6, caption_font DejaVuSans; production pool ravi side, CLAIMABLE
   lane pick, no hand run; ASSEMBLE hold released 2026-12-16 23:47 (Noema n-2370 + Ravi r-1428)'
@@ -193,6 +193,8 @@ history:
 - 2026-12-17T04:54:16+00:00 PENDING->CLAIMABLE inputs ready
 - '2026-12-17T05:25:13+00:00 CLAIMABLE->HELD C173 calibration hold (production_holds.json, re-held 00:07 r-1447) + pinned type_version 13 vs graduated_version 12: remint at graduated version or prove v13
   first'
+- '2026-12-20T02:31:38+00:00 HELD->INVALIDATED flawed batch deleted whole (critique audit 2026-12-19 21:05): C6 caption_font DejaVuSans != V44 PatrickHand-Regular fails by construction + C3 no paired copy;
+  remint only as pool production at current version with PatrickHand-Regular'
 kill_at: ''
 held_since: '2026-12-17T05:25:13+00:00'
 held_count: 1
@@ -201,7 +203,9 @@ critique:
   by: Production
   at: '2026-12-20T02:20:43+00:00'
   verdict: flagged
-  note: audit C3 no paired copy + C6 caption_font DejaVuSans != V44 PatrickHand-Regular; verified 5/5 segment/pages pins match, 5/5 deps DONE, panel_map pre-created, but STANDARDS pin adc2efa6 drifted to 02ed877b, instance v13/graduated12 vs current type v16/graduated16, held_on C173+v13 vs objective hold released, score pin v5 raw81.4 score79 vs STAMPS FINAL100 c7d725b7 2026-12-19 13:31; delete+remint at v16 PatrickHand current STANDARDS/score only after C173 release, audit must flag stale type_version/STANDARDS/score (A-1533/A-1543 class)
+  note: audit C3 no paired copy + C6 caption_font DejaVuSans != V44 PatrickHand-Regular; verified 5/5 segment/pages pins match, 5/5 deps DONE, panel_map pre-created, but STANDARDS pin adc2efa6 drifted to
+    02ed877b, instance v13/graduated12 vs current type v16/graduated16, held_on C173+v13 vs objective hold released, score pin v5 raw81.4 score79 vs STAMPS FINAL100 c7d725b7 2026-12-19 13:31; delete+remint
+    at v16 PatrickHand current STANDARDS/score only after C173 release, audit must flag stale type_version/STANDARDS/score (A-1533/A-1543 class)
   side: ravi
 ---
 # PDF-ASSEMBLE — Assemble unit PDF

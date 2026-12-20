@@ -117,7 +117,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U9S1-pool-PROD
 type_version: 18
-lifecycle: HELD
+lifecycle: INVALIDATED
 held_on: 'C173 production hold on PDF-SEG-DRAFT (calibration vs approved U1-U5; release: current-version CAL scored by non-maker >=80 + fresh both-lead agreement) + depends_on_instances not DONE: PDF-SEG-CONTEXT-U9S1-pool-PROD'
 objective: 'PDF-SEG-DRAFT v18 production reservoir unit-09 S1 panels P1,P2,P3,P4 beats B083,B083.1,B084,B085: no production draft (only test/CONF drafts DONE, accept_output false). C173 production hold
   active (production_holds.json, re-held 2026-12-17 00:12): reservoir fill only, jobs.mint refuses production of this type until calibration scored by a non-maker and both leads release the hold; do not
@@ -194,6 +194,9 @@ input_sha: ce3869ba721be7bf8cf13be6ede8aaad32dfb101
 held_count: 1
 history:
 - 2026-12-17T18:05:18+00:00 PLANNED->HELD minted
+- '2026-12-20T02:30:46+00:00 HELD->INVALIDATED flawed batch deleted whole (critique audit 2026-12-19 21:05): C70 deliverable balloons_effects_briefs check does not shell-parse; remint only at current type
+  version with shell-parseable checks'
+chain_strikes: 1
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects

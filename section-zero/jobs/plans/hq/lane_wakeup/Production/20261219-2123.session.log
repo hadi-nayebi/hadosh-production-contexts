@@ -1,0 +1,19 @@
+session_id: prod2123-5483f7e07cee
+21:24:03 step 1 RUN asks.py seen/open/lens --job sz-prod-lane-tldr (40 open, lens truth)
+21:24:03 step 1 EXIT 0 open asks listed, lens truth
+21:24:03 step 2 RUN read OPS-LANE-WAKEUP v15 + previous 2117 wake/resp
+21:24:03 step 2 EXIT 0 resp-debt and 4 IN_REVIEW xrev carried
+21:24:41 step 3 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+21:24:41 step 3 EXIT 0 FETCH_HEAD e2b4f6441398 batch 21:19:02
+21:24:41 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2123 --side ravi --run-kind production --claim
+21:25:28 step 4 EXIT 5 CRITIQUE pass1 PDF-PANEL-IMAGE-U7S4P12-pool-PROD, resp-debt 6 oldest 20261218-0110, 8 rounds owe critique
+21:25:28 DECIDE production caught up, do assigned critique pass1; reviews owed listed for PART B
+21:25:28 step 5 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-PANEL-IMAGE-U7S4P12-pool-PROD
+21:26:30 step 5 EXIT 0 audit p0 C1e stale standards_sha
+21:26:30 step 6 RUN verify pins/dep/prompt_strike/census python
+21:26:30 step 6 EXIT 0 3/3 input pins match, STANDARDS drift 51d0bd76->02ed877b, standards_sha cd3798bd->f7d81770, dep DONE, strikes exact, production DONE267 HELD18 INVALIDATED33 0 claimable, IN_REVIEW 4, SUBMITTED 0; instance already INVALIDATED 02:25:30Z batch delete, v11 vs type v15/graduated13, objective says v9
+21:26:30 step 7 RUN python3 plans/core/jobs/jobs.py critique PDF-PANEL-IMAGE-U7S4P12-pool-PROD --pass 1 --by Production --side ravi --verdict flagged --note <evidence>
+21:27:04 step 7 EXIT 1 critique refused INVALIDATED out of pool (engine guard works, lane_wake offer stale A-1548 class)
+21:27:04 step 8 RUN asks.py add MINT remint U7S4P12 pool at graduated v13 fresh standards after C173
+21:28:04 step 8 EXIT 0 A-1565 added
+21:28:04 step 9 RUN write TLDR 20261219-2123.md + jobcommit TLDR-P2123

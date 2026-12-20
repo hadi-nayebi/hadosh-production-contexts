@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U12S3-noema-REG62
 type_version: 12
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG62 (graduated PDF-SEG-CONTEXT v12 re-tested; run_kind test, no star, accept_output false). Input: unit-12 S3 (panels P7,P8,P9; beats B100.2,B100.3,B100.4, no consolidations)
   from DONE PDF-SEGMENT-U12-ravi-PROD segments.json; segment_index 3 of 7, prev S2; no prior SEG-CONTEXT test/regression pair on unit-12 S3 (only ravi-PROD pack). Aspect: exact panel/beat lines and S2->S3
@@ -162,6 +162,9 @@ history:
 - 2026-12-20T01:42:18+00:00 CLAIMED->RUNNING
 - 2026-12-20T01:42:18+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U12S3-noema-REG62/context_pack.md
 - 2026-12-20T01:45:50+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
+- '2026-12-20T02:16:13+00:00 IN_REVIEW->IN_REVIEW review reassigned ravi-cross-review -> check-review: review deadline 30m exceeded: submitted 2026-12-20T01:42:18+00:00, age 34m, no cross-review stamp (Hadi
+  22:08; deadline source review p90 28m, bottleneck audit)'
+- 2026-12-20T02:37:00+00:00 IN_REVIEW->DONE
 maker_run: Context-2036
 kill_at: '2026-12-20T01:58:07+00:00'
 run_by_other_side: ravi-Context Ravi-only second copy (Hadi 2026-12-19 16:42), claimable 0m
@@ -178,6 +181,23 @@ side_reviews:
 - by: Context-agent
   verdict: 'yes'
   at: '2026-12-20T01:45:50+00:00'
+reassigned_from: ravi-cross-review
+reassigned_to: check-review
+reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-20T01:42:18+00:00, age 34m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+reassigned_at: '2026-12-20T02:16:13+00:00'
+reassign_check_evidence:
+- check context_pack exit 0
+- check hq_note exit 0
+- sha256 plans/job_instances/PDF-SEG-CONTEXT-U12S3-noema-REG62/context_pack.md e964ceaebc5d5aed5a7f3be31daba2dfb707374fe131b81eb953e65fba1ce80c
+- sha256 plans/job_instances/PDF-SEG-CONTEXT-U12S3-noema-REG62.files/submit.md 130fe18f38d20305df2d35bcf82fb77b64b82d6afaea2b0a65fe8dc87d089d1d
+- sha256 plans/job_instances/PDF-SEG-CONTEXT-U12S3-noema-REG62/context_pack.md e964ceaebc5d5aed5a7f3be31daba2dfb707374fe131b81eb953e65fba1ce80c
+reviewed_at: '2026-12-20T02:37:00+00:00'
+review_wait_minutes: 54.7
+review:
+  by: ravi-Production-agent
+  verdict: 'yes'
+  evidence: 'sampled 5: (1) pack present (2) pin 1d02cb89b57f56c72b8367e24f18a57fff289662 (3) checks pass (4) scope segment (5) standards whole; wrong-count 0/5, cites 1d02cb89 resolved'
+  at: '2026-12-20T02:37:00+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

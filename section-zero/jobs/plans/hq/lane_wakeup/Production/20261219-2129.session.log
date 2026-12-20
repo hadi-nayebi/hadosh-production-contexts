@@ -1,0 +1,25 @@
+session_id: prod2129-467ab8e4a896
+21:29:48 step 1 RUN asks.py seen + lens --next --job sz-prod-lane-tldr (lens growth)
+21:29:48 step 1 EXIT 0 seen, lens growth
+21:30:11 step 2 RUN asks.py open --job sz-prod-lane-tldr
+21:30:11 step 2 EXIT 0 40 open, 39 REPEATED, newest A-1565
+21:30:11 step 3 RUN read OPS-LANE-WAKEUP v15 + previous 2123 wake/resp
+21:30:11 step 3 EXIT 0 resp-debt 6 and 4 IN_REVIEW carried
+21:30:34 step 4 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+21:30:34 step 4 EXIT 0 FETCH_HEAD 3049d543fed9 batch 21:29:40
+21:31:20 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2129 --side ravi --run-kind production --claim
+21:31:20 step 5 EXIT 3 NONE claimable, review instead PDF-SEG-CONTEXT-U12S3-noema-REG62 + PDF-SEG-CONTEXT-U12S6-ravi-REG63, resp-debt 6 oldest 20261218-0110
+21:31:20 DECIDE production caught up; cross-reviews owed listed for PART B to stamp this wake, capacity to graduation
+21:31:57 step 6 RUN jobs.py/mint_critique.py --help
+21:31:57 step 6 EXIT 0 subcommands confirmed
+21:31:57 step 7 RUN production census python (front matter)
+21:31:57 step 7 EXIT 0 DONE267 HELD9 INVALIDATED42, IN_REVIEW 4, SUBMITTED 0, CLAIMABLE 0
+21:32:24 step 8 RUN grep critique fields in job_instances
+21:32:24 step 8 EXIT 0 critique list field present, none offered by lane_wake
+21:32:37 step 9 RUN list HELD production instances + held_on
+21:32:37 step 9 EXIT 0 3 ASSET-PLAN v21 vs graduated v20, 5 C173 calibration holds
+21:33:23 step 10 RUN recount HELD (one invalidated mid-wake)
+21:33:23 step 10 EXIT 0 HELD8
+21:33:23 step 11 RUN final census python
+21:33:23 step 11 EXIT 0 DONE267 HELD8 INVALIDATED43 REJECTED5 CANCELLED5, IN_REVIEW 4
+21:34:00 step 12 RUN write TLDR 20261219-2129.md + session log + jobcommit TLDR-P2129

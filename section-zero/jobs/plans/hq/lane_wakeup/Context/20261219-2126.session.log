@@ -1,0 +1,44 @@
+session_id: ctx-worker-20261219-2126-3cbc7c95
+21:26:47 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md; cat plans/hq/lane_wakeup/Context/20261219-2120.md; cat plans/hq/lane_wakeup/Context/20261219-2120.session.log
+21:26:47 step 1 EXIT 0 read wakeup type and prev TLDR
+21:27:02 step 2 RUN cat plans/hq/lane_wakeup/Context/20261219-2120.md; sed -n "/^## Steps/,/^## /p" plans/job_types/ops/OPS-LANE-WAKEUP.md | head -120
+21:27:02 step 2 EXIT 0 prev TLDR read
+21:27:15 step 3 RUN sed -n "65,115p" plans/job_types/ops/OPS-LANE-WAKEUP.md
+21:27:15 step 3 EXIT 0 wakeup steps read
+21:27:24 step 4 RUN grep -E "step [0-9]+ (RUN|EXIT)|DECIDE|BLOCKED" plans/hq/lane_wakeup/Context/20261219-2120.session.log; head -30 plans/hq/lane_wakeup/Context/20261219-2120-resp.md
+21:27:24 step 4 EXIT 0 prev session pattern read
+21:27:33 step 5 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format="%H %ci %s" FETCH_HEAD
+21:27:45 step 5 EXIT 128 fresh git fetched
+21:27:55 step 6 RUN sleep 10; cd ~/workspace/section-zero/repo && git log -1 --format="%H %ci %s" FETCH_HEAD; timeout 90 git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format="%H %ci %s" FETCH_HEAD
+21:28:13 step 6 EXIT 0 fresh git retry
+21:28:23 step 7 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+21:28:25 step 7 EXIT 0 asks seen/open/lens saved scratch
+21:28:33 step 8 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2126 --side ravi --claim
+21:29:13 step 8 EXIT 0 lane_wake claim result in scratch
+21:29:24 step 9 RUN sed -n "1,200p" plans/job_instances/PDF-SEG-CONTEXT-U12S3-ravi-REG62.md; cat plans/job_instances/PDF-SEG-CONTEXT-U12S3-ravi-REG62.files/submit.md; wc -l plans/job_instances/PDF-SEG-CONTEXT-U12S3-ravi-REG62/context_pack.md; ls -la plans/job_instances/PDF-SEG-CONTEXT-U12S3-ravi-REG62*
+21:29:24 step 9 EXIT 0 instance+submit read
+21:29:34 step 10 RUN cat plans/job_instances/PDF-SEG-CONTEXT-U12S3-ravi-REG62/context_pack.md; python3 segment S3 extract; grep transcript B100
+21:29:34 step 10 EXIT 0 pack+inputs read
+21:29:45 step 11 RUN SZ_GIT_ROOT=~/workspace/section-zero/repo python3 plans/core/jobs/jobs.py run-checks PDF-SEG-CONTEXT-U12S3-ravi-REG62
+21:30:17 step 11 EXIT 1 run-checks REG62
+21:30:29 step 12 RUN git -C ~/workspace/section-zero/repo cat-file -t ae983f878ce4005d7d0de014443d02bc743c4727; git ls-tree ae983... paths; git hash-object pinned inputs; ls ~/workspace/section-zero/repo | head
+21:30:33 step 12 EXIT 0 cite commit inspect
+21:30:45 step 13 RUN grep -n SZ_GIT_ROOT plans/core/jobs/pdf_checks.py | head -20; env | grep -i SZ_ ; ls -a . | head; ls -a ../ | head
+21:30:45 step 13 EXIT 2 pdf_checks root logic
+21:30:52 step 14 RUN sed -n "473,560p" plans/core/jobs/pdf_checks.py
+21:30:52 step 14 EXIT 0 root logic read
+21:31:14 step 15 RUN pdf_checks context verbatim check1 + container_checks note check2
+21:31:43 step 15 EXIT 0 verbatim checks rerun
+21:32:04 step 16 RUN python3 sample-5 verify pack claims vs transcript/segments/standards + census lifecycle + partner REG62/63 states
+21:32:05 step 16 EXIT 0 sample5+census
+21:32:19 step 17 RUN python3 census full front-matter lifecycle count + open asks count from scratch
+21:32:21 step 17 EXIT 0 census corrected
+21:32:32 step 18 RUN tail -8 ~/workspace/scratch/ctx-2126-asks.txt; grep -c REPEATED ~/workspace/scratch/ctx-2126-asks.txt
+21:32:32 step 18 EXIT 0 asks tail
+21:33:07 step 19 RUN head -20 plans/hq/lane_wakeup/Context/20261219-2036.md; head -20 plans/hq/lane_wakeup/Context/20261219-2110.md
+21:33:07 step 19 EXIT 0 review TLDR shape read
+21:33:33 DECIDE cross-review evidence PASS wrong-count 0/5 verbatim checks 2/2 cites ae983f87 blobs=pins; flag picker eligibility (Context-2036 ran partner noema-REG62, 2110 routed REG62/63 to TestB ran-neither) for agent stamp decision; run-checks wrapper cite-fail transient vs verbatim PASS, no new ask (A-765/A-502 family)
+21:33:33 step 20 RUN python3 plans/hq/asks.py add --job sz-ctx-lane-tldr --kind LANE --resp allocation --concept C278 --what "Picker cross-review eligibility inconsistent REG62: offers ravi copy to Context which ran partner noema copy (Context-2036), while skipping noema copy for ran-a-copy and 2110 routed both to TestB ran-neither; clarify check-review guard after deadline reassignment" --evidence "Context 2126 lane_wake REVIEW PDF-SEG-CONTEXT-U12S3-ravi-REG62 maker Production-2042, SKIPPED noema-REG62 ran-a-copy, partner claimed_by Context-2036, instance reassigned_to check-review 02:21:24Z, sample wrong-count 0/5 checks 2/2 verbatim"
+21:33:34 step 20 EXIT 0 ask added
+21:34:46 step 21 RUN python3 plans/context/jobcommit.py TLDR-2126 "Context wakeup 2126 REG62 cross-review evidence" --files plans/hq/lane_wakeup/Context/20261219-2126.md plans/hq/lane_wakeup/Context/20261219-2126.session.log plans/hq/asks.jsonl --author ravi
+21:34:51 step 21 EXIT 0 jobcommit TLDR-2126 queued

@@ -105,7 +105,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-ASSEMBLE-U11-ravi-PROD
 type_version: 13
-lifecycle: HELD
+lifecycle: INVALIDATED
 held_on: 'C173 calibration hold (production_holds.json, re-held 00:07 r-1447) + pinned type_version 13 vs graduated_version 12: remint at graduated version or prove v13 first'
 objective: 'ASSEMBLE production Unit 11: every segment SEG-IMAGE DONE (S1-S6, 14 panels), segments.json DONE, score pinned at mint from pdfscore 11, caption_font DejaVuSans; production pool ravi side, CLAIMABLE
   lane pick, no hand run; ASSEMBLE hold released 2026-12-16 23:47 (Noema n-2370 + Ravi r-1428)'
@@ -207,6 +207,8 @@ history:
 - 2026-12-17T04:54:16+00:00 PENDING->CLAIMABLE inputs ready
 - '2026-12-17T05:25:15+00:00 CLAIMABLE->HELD C173 calibration hold (production_holds.json, re-held 00:07 r-1447) + pinned type_version 13 vs graduated_version 12: remint at graduated version or prove v13
   first'
+- '2026-12-20T02:32:34+00:00 HELD->INVALIDATED flawed batch deleted whole (critique audit 2026-12-19 21:05): C6 caption_font DejaVuSans != V44 PatrickHand-Regular fails by construction + C3 no paired copy;
+  remint only as pool production at current version with PatrickHand-Regular'
 kill_at: ''
 held_since: '2026-12-17T05:25:15+00:00'
 held_count: 1
@@ -215,13 +217,16 @@ critique:
   by: Context
   at: '2026-12-20T01:03:19+00:00'
   verdict: flagged
-  note: 'Context 2000 pass1: audit p0 C3 no paired PDF-ASSEMBLE-U11-noema-PROD, C6 caption_font DejaVuSans != V44 PatrickHand-Regular (fails by construction); instance HELD C173 calibration + type_version13 vs graduated12; objective itself names DejaVuSans. Remint/fix font+version before release, keep HELD.'
+  note: 'Context 2000 pass1: audit p0 C3 no paired PDF-ASSEMBLE-U11-noema-PROD, C6 caption_font DejaVuSans != V44 PatrickHand-Regular (fails by construction); instance HELD C173 calibration + type_version13
+    vs graduated12; objective itself names DejaVuSans. Remint/fix font+version before release, keep HELD.'
   side: ravi
 - pass: 2
   by: TestB
   at: '2026-12-20T01:09:38+00:00'
   verdict: flagged
-  note: 'TestB 2004 pass2: audit C3 no paired PDF-ASSEMBLE-U11-noema-PROD, C6 caption_font DejaVuSans != V44 PatrickHand-Regular fails by construction; HELD C173 calibration, type_version13 vs graduated12; all 8 source pins stale vs actual bytes (segments 633a678c/f24e72e1, S1 162bcfd7/112fbdce, S2 5186e42e/bbfd11fe, S3 afee6c37/dfe14eef, S4 f85b1022/23fcfc4c, S5 990def85/af35e39a, S6 5cc4fcac/6d679150, standards adc2efa6/f7d81770). Delete+remint at graduated version with PatrickHand-Regular and fresh pins before release; keep HELD, do not run.'
+  note: 'TestB 2004 pass2: audit C3 no paired PDF-ASSEMBLE-U11-noema-PROD, C6 caption_font DejaVuSans != V44 PatrickHand-Regular fails by construction; HELD C173 calibration, type_version13 vs graduated12;
+    all 8 source pins stale vs actual bytes (segments 633a678c/f24e72e1, S1 162bcfd7/112fbdce, S2 5186e42e/bbfd11fe, S3 afee6c37/dfe14eef, S4 f85b1022/23fcfc4c, S5 990def85/af35e39a, S6 5cc4fcac/6d679150,
+    standards adc2efa6/f7d81770). Delete+remint at graduated version with PatrickHand-Regular and fresh pins before release; keep HELD, do not run.'
   side: ravi
 ---
 # PDF-ASSEMBLE — Assemble unit PDF
