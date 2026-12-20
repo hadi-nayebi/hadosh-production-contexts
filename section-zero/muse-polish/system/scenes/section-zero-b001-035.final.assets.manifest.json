@@ -2,7 +2,7 @@
  "scene": "section-zero-b001-035.final.json",
  "note": "Binary assets referenced by the scene, all on the branch under system/scenes/assets/ (Hadi 2026-12-10: the branch is the full deliverable). sha256 pins the exact files.",
  "count": 1578,
- "total_bytes": 75847934,
+ "total_bytes": 75855611,
  "files": {
   "assets/opening/muse/final/anything-word-glazed.webp": {
    "asset": "anything-word-glazed",
@@ -7937,10 +7937,10 @@
    "sha256": "e8782d2afb41909079431e2ca63b5beaab9f4613305cb80c4b92a88c3ead2920",
    "bytes": 56356
   },
-  "assets/unit-02/lib/u02-twice-link-overlay.png": {
+  "assets/unit-02/lib/u02-twice-link-overlay-v2.png": {
    "asset": "u02-twice-link-overlay",
-   "sha256": "aed9e6233ae5b919478e10243f823113cfd644b59a55be4a63e5a28b15a11671",
-   "bytes": 8880
+   "sha256": "647ee688d40d215d1f48d80a813826676d58dae9eb0b119efb68a340fac5eb01",
+   "bytes": 16557
   },
   "assets/unit-02/lib/u02-twice-pulse-overlay.png": {
    "asset": "u02-twice-pulse-overlay",

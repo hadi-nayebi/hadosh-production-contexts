@@ -10020,9 +10020,9 @@
    "note": "asset line: brass glow + 5 emphasis ticks (twice_v5.py glow()), 1920x1080 RGBA full-frame overlay; U2 v5 P8,P11,P13; review-pass AR2"
   },
   "u02-twice-link-overlay": {
-   "src": "assets/unit-02/lib/u02-twice-link-overlay.png",
-   "sha256": "aed9e6233ae5b919478e10243f823113cfd644b59a55be4a63e5a28b15a11671",
-   "note": "asset line: ink link 4->8 arc + arrowhead + 4-tick (twice_v5.py link()), 1920x1080 RGBA full-frame overlay; U2 v5 P13-P14; review-pass AR2"
+   "src": "assets/unit-02/lib/u02-twice-link-overlay-v2.png",
+   "sha256": "647ee688d40d215d1f48d80a813826676d58dae9eb0b119efb68a340fac5eb01",
+   "note": "u2fix 2026-12-20 (Hadi 14:07 'arrowhead random and almost invisible'): same 4->8 ink arc + 4-tick, smooth round-stamp shaft 6 (was 5), head = straight-backed triangle aligned to the arc end tangent, 34 long x 28 wide (1280 coords; was an 18x19 untangented polygon), the travel-right/brass-index head shape; tip at arc end so the held revealRight 0.773 never clips it. Built by scratch u12fix/make_link.py triL; supersedes aed9e623 (twice_v5.py link()). U2 v5 PDF P13-P14."
   }
  },
  "audio_runs": {
