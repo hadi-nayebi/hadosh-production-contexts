@@ -14,7 +14,10 @@ Refuses a file when it contains:
   3. a CLOSED stamp whose only cited files are beat files (sibling-only / own file) - L-256/L-266;
   4. a pointer cite jobs/ctx/<row>.md:<line> whose cited line is blank/'---', or a
      status claim (pending/running/done/owed) citing a line without 'status:' - L-449/L-450
-     (CTXREV-0313: 7 gap pointers cited owner/beat/blank lines, existence gate passed).
+     (CTXREV-0313: 7 gap pointers cited owner/beat/blank lines, existence gate passed);
+  5. a beat verdict file (U<n>-B<beat>[-R<k>].md) whose PASS frame citations are not
+     counter-readable (vb_status.citation_gate_errors; M-VERDICT-CITATION 2026-12-20, U3 then U4
+     PASSes did not count for citation format alone; legacy sections baselined there).
 Hadi's dated chat words, ARC cites, CLOCK.md and timecodes are valid outside sources.
 
 Usage: citegate.py <file>...        exit 0 clean, 5 refused (NEW defects only; legacy lines in citegate_baseline.txt)
@@ -122,6 +125,16 @@ def main(argv):
     for f in argv:
         if not f.endswith('.md') or not os.path.exists(f):
             continue
+        if re.search(r'video_build/verdicts/U\d+-B[\d.]+(?:-R\d+)?\.md$', f.replace(os.sep, '/')):
+            try:
+                sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'video_build', 'tools'))
+                import vb_status
+                for e in vb_status.citation_gate_errors(f):
+                    refused += 1
+                    print(f'citegate: {e}')
+            except Exception as e:  # fail closed: a gate that cannot run must not pass silently
+                refused += 1
+                print(f'citegate: verdict-citation gate could not run on {f}: {e!r}')
         for n, why, line in check_text(open(f, errors='replace').read()):
             # LESSONS-SPLIT 13222: sections moved verbatim LESSONS.md -> LESSONS_ARCHIVE.md
             # keep their legacy baseline entries (keyed by old basename).

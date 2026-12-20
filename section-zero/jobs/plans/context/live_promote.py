@@ -72,11 +72,11 @@ the live tree at base_live_sha in the repo mirror) -> REFUSED. Unreadable base t
 with a sha).
 
 REAL-PLAYER GATE: `live_promote.py playercheck <live_sha>` (run with ~/workspace/tools/venv-capture/bin/python,
-under video_build/capture.lock) loads the public launcher pinned to that sha in headless Chromium and exits 2 if
+under ~/workspace/section-zero/video_build/capture.lock, the shared lock) loads the public launcher pinned to that sha in headless Chromium and exits 2 if
 window.museLive reports any missing (404), notLoaded or failedFetches > 0, or the player errors. Every live
 publish runs it after the push; a non-zero exit means live is broken -> fix forward immediately.
 
-Usage: live_promote.py check <manifest.json> | assetrefs <system_dir> [<live_sha>] | assetrefs-sha <live_sha> | playercheck <live_sha> | --selftest
+Usage: live_promote.py check <manifest.json> | assetrefs <system_dir> [<live_sha>] | assetrefs-sha <live_sha> | playercheck <live_sha> [--frame <t> <out.png>] | --selftest
 """
 import hashlib, json, os, re, shutil, subprocess, sys, tempfile
 
@@ -523,14 +523,14 @@ def assetrefs_sha(sha):
     finally:
         shutil.rmtree(D, ignore_errors=True)
 
-def playercheck(sha, timeout_s=1500):
+def playercheck(sha, timeout_s=1500, frame=None):
     """Real player on the public launcher pinned to sha; 0 only if museLive.ready with 0 missing/notLoaded/failed."""
     import fcntl, time
     try:
         from playwright.sync_api import sync_playwright
     except ImportError:
         print("REFUSED playercheck: playwright missing - run with ~/workspace/tools/venv-capture/bin/python"); return 2
-    lockp = os.path.expanduser("~/workspace/goals/section-zero-polish-through-language-space/hidden_files/video_build/capture.lock")
+    lockp = os.path.expanduser("~/workspace/section-zero/video_build/capture.lock")  # shared lock (motion_check, vr3, captures)
     full = subprocess.run(["git", "-C", MIRROR, "rev-parse", sha], capture_output=True, text=True).stdout.strip()
     if SHA.match(full or ""): sha = full
     lk = open(lockp, "w"); w = time.time(); fcntl.flock(lk, fcntl.LOCK_EX)
@@ -563,6 +563,16 @@ def playercheck(sha, timeout_s=1500):
               p.on("pageerror", lambda e: errs.append(str(e)))
               p.goto(f"https://hadi-nayebi.github.io/section-zero/?sha={sha}", timeout=600000)
               p.wait_for_function("window.museLive && window.museLive.ready || window.museError", timeout=timeout_s * 1000)
+              if frame:  # optional proof frame: seek, hide chrome, screenshot #stage only
+                  t, out = frame
+                  p.evaluate('window.museLive.dismiss && window.museLive.dismiss()'); p.wait_for_timeout(800)
+                  p.evaluate(f'window.museLive.seek({t}, false)')
+                  p.evaluate("(() => { const s = document.createElement('style');"
+                             " s.textContent = 'body *{visibility:hidden !important} #stage, #stage *{visibility:visible !important}"
+                             " #ml-ab, #ml-ab *, #ml-altc, #ml-altc *{visibility:hidden !important}'; document.head.append(s); })()")
+                  p.wait_for_timeout(600)
+                  p.locator('#stage').screenshot(path=out)
+                  print(f'frame t={t} -> {out}', flush=True)
               info = p.evaluate("(() => { const s = window.museLive || {}; return {err: window.museError ? String(window.museError) : null,"
                                 " assets: s.assets, missing: s.missing || [], notLoaded: s.notLoaded || [], failed: s.failedFetches || 0,"
                                 " loadSeconds: s.loadSeconds}; })()")
@@ -602,6 +612,7 @@ if __name__ == "__main__":
         print(("REFUSED" if e else "PASS") + f" assetrefs {sys.argv[2]}: {f} scene files, {n} asset refs, {len(e)} missing")
         for x in e: print("  " + x)
         sys.exit(2 if e else 0)
-    if len(sys.argv) == 3 and sys.argv[1] == "playercheck":
-        sys.exit(playercheck(sys.argv[2]))
+    if len(sys.argv) in (3, 6) and sys.argv[1] == "playercheck":
+        fr = (float(sys.argv[4]), sys.argv[5]) if len(sys.argv) == 6 and sys.argv[3] == "--frame" else None
+        sys.exit(playercheck(sys.argv[2], frame=fr))
     print(__doc__); sys.exit(2)

@@ -16,6 +16,8 @@ verdict; such beats are listed per unit as beats_g8_fail. Scan source: $VB_G8_SC
 (continuity_scan.py --json output) if set, else a fresh scan of $VB_TREE (default staging);
 on scan error the last good cache (g8_scan_cache.json, marked stale in STATUS) is used, and
 with no cache the counter fails closed instead of counting unchecked beats.
+A PASS whose frame citations are not counter-readable never counts; `vb_status.py check-verdict <file>...`
+refuses it at write/land time (citegate defect 5; legacy sections in verdict_citation_baseline.txt).
 Scene/unit refined flags are derived from the latest SCENE/UNIT verdicts under verdict_rules.py
 (plans md + review-line SCENE-U<n>/UNIT-U<n>.json), never from job-record status.
 """
@@ -52,19 +54,67 @@ SECTION_RE = re.compile(
     r'^#{1,2} (?:Verdict \S+|Re-review\b.*?) \u2014 (?P<verdict>PASS|FAIL)\b(?P<rest>.*)$', re.M)
 
 
+# Counter-readable frame citation: `evidence/<path>.png` then its sha256 backticked within 40 chars.
+FRAME_CITE_RE = re.compile(r'`(evidence/[^`]+\.png)`[^`\n]{0,40}?`([0-9a-f]{64})`')
+CITATION_FORMAT = "- `evidence/<dir>/<frame>.png` sha256 `<64-hex>` (t=<seconds>s)   [frames under hidden_files/video_build/evidence/]"
+
+
 def verdict_sections(t, evidence_root):
     heads = list(SECTION_RE.finditer(t))
     out = []
     for i, h in enumerate(heads):
         body = t[h.start():heads[i + 1].start() if i + 1 < len(heads) else len(t)]
         at = _when((re.search(r'reviewed_at: (.+)', body) or [None, ''])[1]) or _when(h.group('rest'))
-        frames = re.findall(r'`(evidence/[^`]+\.png)`[^`\n]{0,40}?`([0-9a-f]{64})`', body)
+        frames = FRAME_CITE_RE.findall(body)
         ok = bool(frames) and all(
             os.path.exists(evidence_root + fp)
             and hashlib.sha256(open(evidence_root + fp, 'rb').read()).hexdigest() == sh
             for fp, sh in frames)
         out.append((at, h.group('verdict'), ok))
     return out
+
+
+def citation_errors(t, evidence_root=H):
+    """PASS sections the counter cannot count for citation reasons (M-VERDICT-CITATION, 2026-12-20: U3 then U4
+    PASSes did not count purely because frame citations were not counter-readable, e.g. 'after2/05460.png
+    sha256:105e...' with no backticks and no evidence/ prefix). Returns [(heading, why)] for every PASS section
+    with zero counter-readable citations, or a citation whose file/sha does not match. FAIL sections are not
+    judged here (a FAIL counts as a FAIL with no frames)."""
+    heads = list(SECTION_RE.finditer(t)); out = []
+    for i, h in enumerate(heads):
+        if h.group('verdict') != 'PASS':
+            continue
+        body = t[h.start():heads[i + 1].start() if i + 1 < len(heads) else len(t)]
+        frames = FRAME_CITE_RE.findall(body)
+        if not frames:
+            near = [l.strip() for l in body.splitlines() if '.png' in l and re.search(r'[0-9a-f]{64}', l)]
+            why = ('no counter-readable frame citation; found instead: ' + near[0][:160]) if near else \
+                'no frame citation at all (entry frames required for a counted PASS)'
+            out.append((h.group(0).strip(), why)); continue
+        for fp, sh in frames:
+            if not os.path.exists(evidence_root + fp):
+                out.append((h.group(0).strip(), f'cited frame missing: {fp}'))
+            elif hashlib.sha256(open(evidence_root + fp, 'rb').read()).hexdigest() != sh:
+                out.append((h.group(0).strip(), f'cited frame sha mismatch (recaptured/swapped?): {fp}'))
+    return out
+
+
+BEAT_VERDICT_RE = re.compile(r'U\d+-B[\d.]+(?:-R\d+)?\.md$')
+CITATION_BASELINE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'verdict_citation_baseline.txt')
+
+
+def citation_gate_errors(path, text=None, evidence_root=H, baseline=None):
+    """Write/land-time gate for one beat verdict file: every PASS section must be counter-readable.
+    Pre-gate legacy sections listed in the baseline do not refuse; any new bad section does."""
+    if not BEAT_VERDICT_RE.search(os.path.basename(path)):
+        return []
+    t = open(path, errors='replace').read() if text is None else text
+    if baseline is None:
+        baseline = set(open(CITATION_BASELINE).read().splitlines()) if os.path.exists(CITATION_BASELINE) else set()
+    base = os.path.basename(path)
+    return [f'{base}: {head}: {why} -- cite frames exactly as: {CITATION_FORMAT}'
+            for head, why in citation_errors(t, evidence_root)
+            if base + '\t' + head not in baseline]
 
 
 def _now_est():
@@ -252,4 +302,12 @@ def main():
 
 
 if __name__ == '__main__':
+    if sys.argv[1:2] == ['check-verdict']:
+        bad = []
+        for f in sys.argv[2:]:
+            bad += citation_gate_errors(f)
+        for b in bad:
+            print('REFUSED verdict-citation: ' + b)
+        print(f"{'REFUSED' if bad else 'PASS'} check-verdict: {len(sys.argv)-2} file(s), {len(bad)} citation defect(s)")
+        sys.exit(2 if bad else 0)
     main()

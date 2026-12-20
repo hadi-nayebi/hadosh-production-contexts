@@ -117,12 +117,27 @@ def main():
         # job records say reviewed_pass, verdicts say FAIL/none -> nothing refined
         assert u2['scenes_refined'] == 0 and u2['unit_refined'] is False, u2
         assert u2['scene_verdict'] == 'NONE' and u2['unit_verdict'] == 'FAIL', u2
+        # citation gate (M-VERDICT-CITATION): the U3 R17 shape (no backticks, no evidence/ prefix) is refused
+        # at write/land time; counter format passes; FAIL needs no frames; baselined legacy does not refuse
+        bad = ("# Verdict U1-B008-R1 \u2014 PASS 86\n- reviewed_at: 2026-12-20 17:00 EST\n"
+               f"- after2/05460.png t=182.00s sha256:{shas['B001']}\n")
+        assert _vb.citation_gate_errors(VD + 'U1-B008-R1.md', bad, H, set()), 'unreadable citation must refuse'
+        assert not _vb.citation_gate_errors(VD + 'U1-B001-R9.md', None, H, set())
+        assert not _vb.citation_gate_errors(VD + 'U1-B009.md', bad.replace('PASS 86', 'FAIL 40'), H, set())
+        assert not _vb.citation_gate_errors(VD + 'U1-B008-R1.md', bad, H,
+                                            {'U1-B008-R1.md\t# Verdict U1-B008-R1 \u2014 PASS 86'})
+        cli = subprocess.run([sys.executable, VB, 'check-verdict', VD + 'U1-B008-R1.md'],
+                             capture_output=True, text=True)
+        open(VD + 'U1-B008-R1.md', 'w').write(bad)
+        cli = subprocess.run([sys.executable, VB, 'check-verdict', VD + 'U1-B008-R1.md'],
+                             capture_output=True, text=True)
+        assert cli.returncode == 2 and 'evidence/<dir>' in cli.stdout, cli.stdout
     print("test_vb_status: PASS (suffix PASS counts, later FAIL supersedes, "
           "stale sha excluded, appended ## re-review PASS counts, appended later FAIL "
           "supersedes, blocked-after-PASS counts built, no-record beat listed, "
           "PASS+G8-fail not counted/listed, PASS+G8-clean counted, scene/unit flags "
           "from verdicts not job status, waiver PASS after FAIL not counted, "
-          "cited-fix PASS after FAIL counted)")
+          "cited-fix PASS after FAIL counted, unreadable frame citation refused at write time)")
 
 
 if __name__ == '__main__':
