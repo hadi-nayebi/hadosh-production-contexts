@@ -164,14 +164,14 @@ def shape_problem(job, body):
     except StopIteration:
         return f"no '{AUDIT_MARK}' line: ids and bookkeeping go below it, Hadi's lines above"
     head = [l for l in lines[1:cut] if l.strip() and "](http" not in l]
-    if not head or not head[0].lstrip().startswith("🎯 ") or "minted" not in head[0]:
-        return "first line after the links must be the 🎯 demand line pasted from demand_stat.py"
-    if not any("Ravi" in l for l in head[:4]) or not any("Noema" in l for l in head[:4]):
-        return "demand block must show Ravi and Noema separately (paste demand_stat.py output)"
+    # Deliverable flow sprint (Hadi 2026-12-20 00:42-00:44: graduation paused,
+    # the sprint reports deliverable movement, not demand_stat minting).
+    if not head or not head[0].lstrip().startswith("🎬 ") or "whole video" not in head[0].lower():
+        return "first line after the links must be the 🎬 deliverable line ('🎬 Whole video X% ...')"
     if not any(l.lstrip().startswith("🚧 Blocker:") and "Did:" in l for l in head):
         return "missing '🚧 Blocker: <one thing> · Did: <result>' line"
     if len(head) > 9:
-        return f"{len(head)} lines above the audit marker, max 9 (4 demand + blocker + 3 + 1 spare)"
+        return f"{len(head)} lines above the audit marker, max 9 (deliverable line + 4 units + blocker + fault + 2 spare)"
     for l in head:
         m = _ID_RE.search(l)
         if m:
@@ -498,10 +498,8 @@ def selftest():
     import tempfile
     cases = []  # (label, argv-extra, body, want_exit)
     OK = ("\n[Scene JSON](https://x) · [Live video](https://y)\n"
-          "🎯 100 PDF jobs: 166/100 minted (83 pairs + 0 one-sided)\n"
-          "   Ravi  83 minted · 61 approved · 61 ready to pick · 0 running\n"
-          "   Noema 83 minted · 65 approved · 60 ready to pick · 1 running\n"
-          "   ⭐ stars 37 · graduated 7/101\n"
+          "🎬 Whole video 49.2% (+0.4 in 15 min) · live plays to B021 · beats passed 82/83 · assets passed 1811/1812\n"
+          "U8 · PDF v38 waiting Hadi · assets 3/32 · JSON 0/15 · live no — blocked: asset sheet → did: reviewer launched\n"
           "🚧 Blocker: 121 jobs ready, 1 running: lanes are not picking · Did: restarted the Context lane, it claimed 2\n"
           "— audit (Noema/Ravi) —\nr-1930 A-368 c7a3db770 lane_wake.py exit 5\n"
           "🔍 lens: truth — clean\n🎯 A-1 WORKER · fix x · evidence y · flaw: truth\n")
@@ -588,8 +586,8 @@ def selftest():
     assert run("sz-tldr-5min", "STANDARD", W + OK.replace("restarted", "c7a3db770 restarted"))[0] == 2  # sha above marker
     assert run("sz-tldr-5min", "STANDARD", W + OK.replace("restarted", "PDF-LEGIBILITY-U8-ravi-R16 restarted"))[0] == 2  # instance id
     assert run("sz-tldr-5min", "STANDARD", W + OK.replace("restarted the Context lane, it claimed 2", "star farming starts now"))[0] == 2  # promise
-    assert run("sz-tldr-5min", "STANDARD", W + OK.replace("   Noema 83 minted · 65 approved · 60 ready to pick · 1 running\n", ""))[0] == 2  # one side only
-    assert run("sz-tldr-5min", "STANDARD", W + OK.replace("— audit", "✅ a\n✅ b\n✅ c\n✅ d\n✅ e\n— audit"))[0] == 2  # too long
+    assert run("sz-tldr-5min", "STANDARD", W + OK.replace("🎬 Whole video 49.2%", "🎯 100 PDF jobs: 166/100 minted"))[0] == 2  # old graduation demand line refused
+    assert run("sz-tldr-5min", "STANDARD", W + OK.replace("— audit", "✅ a\n✅ b\n✅ c\n✅ d\n✅ e\n✅ f\n✅ g\n— audit"))[0] == 2  # too long
     assert run("sz-tldr-5min", "STANDARD", W + OK)[:2] == (0, True)                    # ids below marker fine
     assert run("sz-spec-gap-audit", "STANDARD", "[WAKEUP · SPEC-GAP · STANDARD] r-1930 c7a3db770\n🔍 lens: truth — clean\n🎯 asks: none")[:2] == (0, True)  # other jobs unaffected
     # A-442 citation gate: old note flagged in HISTORY, fresh note passes,

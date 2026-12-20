@@ -40,7 +40,7 @@ errors (covers hand/batch flips that bypass jobs.py).
 Usage: right_first_time.py --selftest | check <instance.md> | stamp <instance.md>
 Exit 0 = ok, 3 = refused (reasons on stderr), 2 = usage.
 """
-import hashlib, json, os, sys
+import hashlib, json, os, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REGISTRY_NAME = "_flaw_conditions.json"
@@ -118,6 +118,55 @@ def _critique_ok(fm):
         return False  # fail closed, every run_kind
 
 
+# C313/A-1237 mint-time shell-parse gate. mint_critique C70 audits the
+# same fault and pass 2 refuses clean over it, but neither bound the
+# mint itself nor a hand/batch flip to CLAIMABLE: REG11 (both copies)
+# reached workers with balloons_effects_briefs exit 2 while the other
+# checks exited 0. This is the one parse rule every door shares:
+# jobs.mint (refuses the mint), jobs.readiness/reactivate and
+# batch_gate rule 42 (refuse entering CLAIMABLE), batch_gate rule 45
+# (refuses landing a new mint or a CLAIMABLE flip). Fail closed.
+_BASH_N_CACHE = {}
+def shell_parse_error(check):
+    """'' when `check` shell-parses under bash -n, else the error line."""
+    if check not in _BASH_N_CACHE:
+        try:
+            r = subprocess.run(["bash", "-n"], input=check, text=True,
+                               capture_output=True, timeout=10)
+            err = "" if r.returncode == 0 else \
+                f"bash -n exit {r.returncode}: {(r.stderr.strip().splitlines() or [''])[0][:160]}"
+        except Exception as e:   # fail closed: unparseable-by-us is not clean
+            err = f"bash -n could not run: {type(e).__name__}: {e}"
+        _BASH_N_CACHE[check] = err
+    return _BASH_N_CACHE[check]
+
+
+def deliverable_check_errors(fm):
+    """Refusals for deliverable checks that do not shell-parse.
+
+    Each refusal names the exact offending command verbatim so the
+    minter fixes the type quoting (or the fill) and remints; an
+    unfilled <placeholder> fails parse too and is the same class.
+    Empty/missing checks stay with the no-proof-check refusal."""
+    iid = fm.get("instance_id") or fm.get("type_id") or "instance"
+    errs = []
+    for d in fm.get("deliverables") or []:
+        if not isinstance(d, dict):
+            continue
+        check = str(d.get("check") or "")
+        if not check.strip():
+            continue
+        err = shell_parse_error(check)
+        if err:
+            errs.append(
+                f"right-first-time: {iid} deliverable "
+                f"{d.get('kind') or d.get('path') or '?'} check does not "
+                f"shell-parse ({err}); exact offending command: {check} "
+                f"-- fix the type check quoting / fill, bump version, "
+                f"remint; never hand-repair the instance check (C313/A-1237)")
+    return errs
+
+
 def errors(fm, exists, contents=None, registry=None):
     """Right-first-time refusals for fm entering CLAIMABLE ([] = pass).
 
@@ -157,6 +206,7 @@ def errors(fm, exists, contents=None, registry=None):
             errs.append(f"right-first-time: {iid} deliverable "
                         f"{d.get('kind') or d.get('path') or '?'} carries "
                         f"no proof check")
+    errs += deliverable_check_errors(fm)  # C313/A-1237 shell-parse
     # 2. exactly one owner/lane
     for field in ("owner", "default_lane"):
         v = fm.get(field)
@@ -262,6 +312,19 @@ def selftest():
     assert any("critique" in e for e in errors(prod, exists, contents, reg)); ok += 1  # production without critique FAILs (no exemption)
     prod = dict(clean, run_kind="production")
     assert errors(prod, exists, contents, reg) == []; ok += 1  # production with critique >=2 PASSes
+    # C313/A-1237 plants: apostrophe in panel text inside a
+    # single-quoted python3 -c (the REG11 balloons_effects_briefs
+    # shape) refuses naming the exact command; clean check passes.
+    _apos = "python3 -c 'import sys; sys.exit(0 if \"panel's purpose\" else 1)' draft.json"
+    bad = dict(clean, deliverables=[{"kind": "balloons_effects_briefs",
+                                     "path": "plans/x.json", "check": _apos}])
+    _e = errors(bad, exists, contents, reg)
+    assert any("does not shell-parse" in e and _apos in e for e in _e); ok += 1  # apostrophe-in-text refused at gate, exact command named
+    assert deliverable_check_errors(clean) == []; ok += 1  # clean command passes
+    bad = dict(clean, run_kind="production",
+               deliverables=[{"kind": "draft", "path": "plans/x.json",
+                              "check": "test $(git hash-object <transcript>) = <sha>"}])
+    assert any("does not shell-parse" in e for e in errors(bad, exists, contents, reg)); ok += 1  # production + unfilled placeholder refused too
     print(f"right_first_time selftest {ok}/{ok} ok")
     return 0
 

@@ -1,0 +1,101 @@
+[
+ {
+  "job_id": "C475-LOCKGATE-0059",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C475/A-1480 close: unit lock gate landed+wired d0cd0381ae4",
+  "enqueued_at": 1797746361.7408943
+ },
+ {
+  "job_id": "SPEC-C476-0055",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "fix",
+  "status": "done",
+  "what": "C476 close A-1481 on d0cd0381ae4 checker landed+wired clean",
+  "enqueued_at": 1797746364.725899
+ },
+ {
+  "job_id": "SPEC-0059a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/right_first_time.py"
+  ],
+  "deletes": [],
+  "lines_added": 64,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C313/A-1237 mint-time shell-parse gate: deliverable checks bash -n before CLAIMABLE",
+  "enqueued_at": 1797746375.021535
+ },
+ {
+  "job_id": "SPEC-0100a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/jobs.py",
+   "hq/_workclaims/jobs-engine.lock"
+  ],
+  "deletes": [],
+  "lines_added": 81,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C313/A-1237 jobs.mint refuses unparseable deliverable check (exact command); carries in-tree C102 write gate, selftest 1379/1379",
+  "enqueued_at": 1797746426.921622
+ },
+ {
+  "job_id": "GATEPATCH-0100",
+  "author": "ravi",
+  "files": [
+   "hq/report_log.py",
+   "hq/wakeup_multitask_gate.py"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 12,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Wakeup gates accept deliverable streams + deliverable-flow sprint shape (Hadi 2026-12-20 00:42 graduation paused); multitask selftest PASS, report_log 57/57, drafts dry-run 30/30",
+  "enqueued_at": 1797746442.7421522
+ },
+ {
+  "job_id": "SWEEP-0104",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261220-0053-resp.md",
+   "hq/team_ravi/production-20261220-0057__production__0057.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 12,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

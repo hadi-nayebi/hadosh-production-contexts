@@ -25,6 +25,11 @@ DEFAULT_CRONS = os.path.expanduser(
     "~/workspace/goals/section-zero-polish-through-language-space/crons")
 
 STREAM_WORDS = ("mint", "approve", "pickup", "review", "xrev", "stars", "landing")
+# Deliverable streams (Hadi 2026-12-20 00:42-00:44: graduation paused,
+# capacity on the deliverables): PDF, assets, JSON beats, review, live,
+# in-video A/B, landing. Either stream set satisfies the gate, so disabled
+# graduation-era bodies and rewritten deliverable bodies both pass.
+DELIVERABLE_WORDS = ("pdf", "assets", "beats", "review", "live", "a/b", "landing")
 
 
 def check_body(text):
@@ -35,7 +40,8 @@ def check_body(text):
         missing.append("MULTITASKING block")
     # streams report line: a line containing 'streams:' and the stream names
     ok = any("streams:" in line.lower()
-             and sum(w in line.lower() for w in STREAM_WORDS) >= 5
+             and (sum(w in line.lower() for w in STREAM_WORDS) >= 5
+                  or sum(w in line.lower() for w in DELIVERABLE_WORDS) >= 5)
              for line in text.splitlines())
     if not ok:
         missing.append("streams: report line")
@@ -90,6 +96,11 @@ def selftest():
         ("streams word without stream names refused",
          "MULTITASKING (Hadi 2026-12-17 16:34: x)\nstreams: see above",
          ["streams: report line"]),
+        ("deliverable streams line passes",
+         "MULTITASKING (Hadi 2026-12-17 16:34: x)\n`streams: 1 pdf N · 2 assets N/N"
+         " · 3 beats N/N · 4 review N · 5 live B021 · 6 a/b N · 7 landing N`", []),
+        ("deliverable line with too few streams refused",
+         "MULTITASKING (Hadi 2026-12-17 16:34: x)\nstreams: pdf and live only", ["streams: report line"]),
         ("empty body refused", "",
          ["MULTITASKING block", "streams: report line"]),
     ]

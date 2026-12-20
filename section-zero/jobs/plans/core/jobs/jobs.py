@@ -1180,6 +1180,50 @@ def write(path, fm, body):
         _rv = fm.get("reverted_history")
         if _rv is not None and _rv != "" and not (isinstance(_rv, list) and all(isinstance(_x, str) and _x.strip() for _x in _rv)):
             raise SystemExit(f"{fm.get('instance_id')}: reverted_history {_rv!r} is not a list of history strings \u2014 history reads it raw, so garbage fakes or voids the revert proof; restamp it or clear it so the mark is readable")
+    # GAPS-0036 C278/C407/C110: the independence/adjudication marks
+    # (side_review.independent + maker_lane, adjudication record)
+    # must be readable at write(). Census 2026-12-20 00:36: 1350
+    # instances DONE915 HELD18 IN_REVIEW4 SUBMITTED3 CLAIMABLE3;
+    # side_review independent 4 (all bool false, A-1591 maker-lane
+    # label) + maker_lane 4 strings, adjudication 3 records
+    # {prior_review,by,verdict,evidence,at[,prior_reviewed_at,
+    # prior_ineligible,check_lines,landed_citations,
+    # reviewed_by_fallback]} -- clean by convention only, none of
+    # independent/maker_lane/adjudication named in this file's
+    # write() gates (GAPS-0836 checks by/evidence/at only).
+    # Planted write() independent="false"/0/"yes", maker_lane
+    # 123/[], adjudication "yes"/{by:123}/verdict maybe/at soon/
+    # check_lines string/landed_citations [123]/prior_review
+    # string/prior_ineligible 5/evidence {} all landed 14/14:
+    # batch_gate reads independent `is not False`, so the string
+    # "false" never labels a maker-lane stamp non-independent and
+    # it poses as independent review (streams 4/5, star proof 6);
+    # a garbage adjudication fakes the overturn that flipped a
+    # DONE/REJECTED verdict. Absent/None adjudication and absent
+    # optional fields allowed; maker_lane "" allowed (writer
+    # stamps "" when no maker token). Repair = restamp via
+    # side_review/review adjudication or clear.
+    if isinstance(fm, dict) and "lifecycle" in fm:
+        _srv2 = fm.get("side_review")
+        if isinstance(_srv2, dict):
+            _ind = _srv2.get("independent")
+            if _ind is not None and not isinstance(_ind, bool):
+                raise SystemExit(f"{fm.get('instance_id')}: side_review.independent {_ind!r} is not a boolean \u2014 batch_gate reads it `is not False`, so a string/number never labels a maker-lane stamp non-independent and it poses as independent review; restamp via side_review so the independence mark is readable")
+            _ml = _srv2.get("maker_lane")
+            if _ml is not None and not isinstance(_ml, str):
+                raise SystemExit(f"{fm.get('instance_id')}: side_review.maker_lane {_ml!r} is not a lane string \u2014 maker-exclusion reads it raw, so garbage voids the non-independent label; restamp via side_review so the maker mark is readable")
+        _adj = fm.get("adjudication")
+        if _adj is not None and (not isinstance(_adj, dict)
+                or not isinstance(_adj.get("by"), str) or not _adj.get("by").strip()
+                or str(_adj.get("verdict")).strip().lower() not in ("yes", "no")
+                or not isinstance(_adj.get("evidence"), str) or not _adj.get("evidence").strip()
+                or not _iso_ok(_adj.get("at"))
+                or (_adj.get("prior_review") is not None and not isinstance(_adj.get("prior_review"), dict))
+                or (_adj.get("prior_reviewed_at") is not None and not _iso_ok(_adj.get("prior_reviewed_at")))
+                or (_adj.get("prior_ineligible") is not None and (not isinstance(_adj.get("prior_ineligible"), str) or not _adj.get("prior_ineligible").strip()))
+                or (_adj.get("reviewed_by_fallback") is not None and not isinstance(_adj.get("reviewed_by_fallback"), str))
+                or any(_adj.get(_lk) is not None and (not isinstance(_adj.get(_lk), list) or any(not isinstance(_x, str) or not _x.strip() for _x in _adj.get(_lk))) for _lk in ("check_lines", "landed_citations"))):
+            raise SystemExit(f"{fm.get('instance_id')}: adjudication {_adj!r} is not a {{prior_review,by,verdict,evidence,at}} record \u2014 a garbage adjudication fakes the overturn that flipped a verdict; stamp via review adjudication so the overturn mark is readable")
     # GAPS-0036 C110: unknown lifecycle never lands through the engine.
     # Census 2026-12-18 00:36: 1021 instances, 1 PUSH80-BUILT
     # (PDF-ASSEMBLE-U11-ravi-PUSH80, hand-written) -- no OK_NEXT exit, so
@@ -2537,6 +2581,20 @@ def mint(tid, fill):
             if os.path.exists(tok) or os.path.exists(os.path.join(os.path.dirname(os.path.dirname(INST)), tok)) or os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", tok)): continue
             shutil.rmtree(os.path.join(INST, f"{iid}.files"), ignore_errors=True)
             raise SystemExit(f"mint {tid}: deliverable check reads {tok} — not in target_files, not a source, not on disk; mint the file or fix the check (queueR273, LEGIBILITY R1 panel_ids)")
+    # C313/A-1237 mint-time shell-parse: every filled deliverable check
+    # must parse under bash -n before the mint exists, any type/run_kind
+    # (mint_audit_refusals binds only PDF test rounds and never carried
+    # C70). REG11 check 2 apostrophe-in-panel-text sealed CLAIMABLE and
+    # BLOCKED a finished draft at seal (exit 2, other checks exit 0).
+    # Refuse here naming the exact command; batch_gate rule 45 +
+    # right_first_time (readiness/reactivate, rule 42) bind hand/batch
+    # mints and CLAIMABLE flips that bypass jobs.mint.
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import right_first_time as _rft_sp
+    _sperr = _rft_sp.deliverable_check_errors(fm)
+    if _sperr:
+        shutil.rmtree(os.path.join(INST, f"{iid}.files"), ignore_errors=True)
+        raise SystemExit(f"mint {tid}: shell-parse gate refused (C313/A-1237) -- " + " | ".join(_sperr))
     _aerr = mint_audit_refusals(iid, fm) + self_id_refusals(iid, fm)
     if _aerr:
         shutil.rmtree(os.path.join(INST, f"{iid}.files"), ignore_errors=True)
@@ -4403,6 +4461,7 @@ def selftest():
     ok += expect_fail(mint, "T-FILL", {"objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"], "lead_inbox": "plans/hq/inbox_ravi"})  # n-1951 path lead_inbox refused
     ok += expect_fail(mint, "T-FILL", {"instance_id": "BADNOTE", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["plans/hq/inbox_ravi/BADNOTE-submit.md"], "deliverables": [{"kind": "hq_note", "path": "plans/hq/inbox_ravi/BADNOTE-submit.md", "check": "python3 plans/core/jobs/container_checks.py note plans/hq/ravi/BADNOTE-submit.md --instance BADNOTE --keys result"}]})  # queueR207 check/target inbox mismatch refused
     _gn = mint("T-FILL", {"instance_id": "GOODNOTE", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["plans/hq/inbox_ravi/GOODNOTE-submit.md"], "deliverables": [{"kind": "hq_note", "path": "plans/hq/inbox_ravi/GOODNOTE-submit.md", "check": "python3 plans/core/jobs/container_checks.py note plans/hq/inbox_ravi/GOODNOTE-submit.md --instance GOODNOTE --keys result"}]}); assert _gn == "GOODNOTE"; ok += 1  # queueR207 matching note path mints
+    ok += expect_fail(mint, "T-FILL", {"instance_id": "BADSHELL", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"], "deliverables": [{"kind": "balloons_effects_briefs", "path": "u.md", "check": "python3 -c 'import sys; sys.exit(0 if \"panel's purpose\" else 1)' u.md"}]})  # C313/A-1237 apostrophe-in-text check refused at mint
     ok += expect_fail(mint, "T-FILL", {"instance_id": "BADPATH", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"], "deliverables": [{"kind": "checklist", "path": "u.md", "check": "jq -e . plans/job_instances/BADPATH.files/panel_ids.txt"}]})  # queueR273 check reads unminted .files path refused
     _gp = mint("T-FILL", {"instance_id": "GOODPATH", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["plans/job_instances/GOODPATH/render-1.png", "u.md"], "deliverables": [{"kind": "render_set", "path": "plans/job_instances/GOODPATH/render", "check": "python3 -c \"import glob; assert glob.glob('plans/job_instances/GOODPATH/render-*.png')\""}]}); assert _gp == "GOODPATH"; ok += 1  # queueR273 glob prefix of a target mints
     write(inst_path("PRODUCER1"), {"instance_id": "PRODUCER1", "type_id": "T-FILL", "lifecycle": "HELD", "kind": "atomic", "children": [], "held_on": "manual hold: producer fixture (GAPS-0436)",
@@ -5349,6 +5408,27 @@ def selftest():
     assert not os.path.exists(_wp45); ok += 1  # refusals wrote nothing
     write(_wp45, dict(_own, side="ravi", run_kind="test", calibration="C173", pack_file_name="unit-10.pdf", item_id="U10-item-1", prev_arg="--prev-stamps plans/x/STAMPS.md", lesson="none \u2014 clean pass", hadi_ref="HADI-U1U2-95-ABTEST-20261219-2111", seal_review="pending", spec_file="plans/job_instances/X.files/ab_spec.json", pointer="/unit/beats/0", superseded_for_production="canonical plan is X", reverted_history=["2026-12-16T23:49:55+00:00 CLAIMED->KILLED"]), "body"); ok += 1  # reference marks land
     write(_wp45, dict(_own, side="ravi", run_kind="test", calibration=None, lesson="", reverted_history=[]), "body"); ok += 1  # absent/None/empty lands
+    # GAPS-0036 C278/C407/C110: independence/adjudication marks at write()
+    _wp46 = os.path.join(_tf.mkdtemp(), "ADJMARK.md")
+    _sr46 = {"by": "Context-agent", "verdict": "yes", "evidence": "rerun exit 0", "at": "2026-12-20T00:00:00+00:00"}
+    _adj46 = {"prior_review": dict(_sr46, verdict="no"), "prior_reviewed_at": "2026-12-20T00:00:00+00:00", "check_lines": ["check x exit 1"], "landed_citations": ["TLDR-Q1"], "by": "ravi-adjudication", "verdict": "yes", "evidence": "rerun contradicts stamp", "at": "2026-12-20T00:01:00+00:00"}
+    for _bad in ({"side_review": dict(_sr46, independent="false")},
+                 {"side_review": dict(_sr46, independent=0)},
+                 {"side_review": dict(_sr46, independent="yes")},
+                 {"side_review": dict(_sr46, maker_lane=123)},
+                 {"side_review": dict(_sr46, maker_lane=[])},
+                 {"adjudication": "yes"}, {"adjudication": {"by": 123}},
+                 {"adjudication": dict(_adj46, verdict="maybe")},
+                 {"adjudication": dict(_adj46, at="soon")},
+                 {"adjudication": dict(_adj46, check_lines="check x")},
+                 {"adjudication": dict(_adj46, landed_citations=[123])},
+                 {"adjudication": dict(_adj46, prior_review="Context-agent")},
+                 {"adjudication": dict(_adj46, prior_ineligible=5)},
+                 {"adjudication": dict(_adj46, evidence={})}):
+        ok += expect_fail(write, _wp46, dict(_own, side="ravi", run_kind="test", kind="atomic", children=[], **_bad), "body")  # garbage independence/adjudication refused
+    assert not os.path.exists(_wp46); ok += 1  # refusals wrote nothing
+    write(_wp46, dict(_own, side="ravi", run_kind="test", kind="atomic", children=[], side_review=dict(_sr46, independent=False, maker_lane="production"), adjudication=_adj46), "body"); ok += 1  # independence/adjudication marks land
+    write(_wp46, dict(_own, side="ravi", run_kind="test", kind="atomic", children=[], side_review=dict(_sr46, independent=True, maker_lane=""), adjudication=None), "body"); ok += 1  # absent/None/empty lands
     # C208 mint bind plants: reviewer-role round naming chain_makers in
     # do_not_pick_when refuses empty/absent at mint, passes with makers;
     # reviewer type declaring it in instance_fill (LEGIBILITY shape)

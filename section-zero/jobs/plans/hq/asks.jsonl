@@ -11247,3 +11247,6 @@
 {"ev": "close", "id": "A-1480", "evidence": "d0cd0381ae4b9fe3363db2e4040f25af8a6ac518", "ts": "2026-12-20T05:59:13Z"}
 {"ev": "seen", "job": "sz-manifesto-hourly", "ts": "2026-12-20T06:00:05Z"}
 {"ev": "lens", "job": "sz-manifesto-hourly", "resp": "growth", "ts": "2026-12-20T06:00:06Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "communication", "ts": "2026-12-20T06:01:58Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-20T06:02:39Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-20T06:02:40Z"}
