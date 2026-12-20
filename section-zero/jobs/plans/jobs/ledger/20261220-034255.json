@@ -1,0 +1,18 @@
+[
+ {
+  "job_id": "SWEEP-0342",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-2563.md",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

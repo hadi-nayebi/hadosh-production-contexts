@@ -7007,14 +7007,15 @@
    "definition": "A/B variants play inside the main video: scene-packet region (one scene minimum, multi-scene = whole unit), three bottom-corner circles (5s countdown+A+B) before and after, default A, jump-back to start-5s to watch the other; generic ab_regions in player, region data in JSON; no separate A/B links, no Hadi choices until built.",
    "source": "Hadi 2026-12-19 23:08 in-player A/B UX; 23:11 region size one scene minimum",
    "where": "live/staging player generic ab_regions + JSON region data; per-unit A/B packets",
-   "status": "PARTIAL",
-   "evidence": "2026-12-19 23:40 fresh git jobs 5efbc18dc30 next c5ce4870dde polish ab13d56cd9a: U1 AB-1 scene packet + U2 AB-U2-1 variant exist as packets/links, AB_RULES.md local; no generic ab_regions player control sampled on any branch, Hadi choices blocked until built",
+   "status": "IMPLEMENTED",
+   "evidence": "2026-12-20 03:45 fresh git polish f2bca33aa906 merged player: generic ab_regions + 3 circles (countdown/A/B) in the main video, reviewer PASS 38/40 (INPLAYER_CHECK/CHECK.md); live now d9f321280c5 (U3-U7 publish) keeps AB-U1-S1 + AB-U2-1, circles inside picture at desktop + phone sizes, zero errors/4xx",
    "aliases": "",
    "id": "C485",
    "spec_rules": [
     "R-155"
    ],
-   "last_checked": "2026-12-19T23:40"
+   "last_checked": "2026-12-20T03:39",
+   "last_checked_by": "ravi r-2563"
   },
   {
    "term": "Graduation paused; capacity to deliverables",
