@@ -4,7 +4,7 @@
  "chapter": "The series",
  "time": [
   "@series:start",
-  153.2
+  152.5
  ],
  "children": [
   {
@@ -21,7 +21,7 @@
     "preset": "rise"
    },
    "out": {
-    "at": 130.996,
+    "at": 130.308,
     "dur": "std"
    },
    "pinned": [
@@ -221,7 +221,7 @@
     "preset": "fade"
    },
    "out": {
-    "at": 130.996,
+    "at": 130.308,
     "dur": "std"
    },
    "pinned": [
@@ -371,59 +371,59 @@
    "words": [
     {
      "text": "How",
-     "t": 143.517
+     "t": 142.829
     },
     {
      "text": "could",
-     "t": 143.717
+     "t": 143.03
     },
     {
      "text": "a",
-     "t": 143.898
+     "t": 143.21
     },
     {
      "text": "computer",
-     "t": 143.978
+     "t": 143.29
     },
     {
      "text": "turn",
-     "t": 144.419
+     "t": 143.732
     },
     {
      "text": "a",
-     "t": 144.64
+     "t": 143.953
     },
     {
      "text": "word",
-     "t": 144.72
+     "t": 144.033
     },
     {
      "text": "into",
-     "t": 145.082
+     "t": 144.394
     },
     {
      "text": "numbers,",
-     "t": 145.342
+     "t": 144.655
     },
     {
      "text": "and",
-     "t": 146.105
+     "t": 145.417
     },
     {
      "text": "still",
-     "t": 146.245
+     "t": 145.558
     },
     {
      "text": "keep",
-     "t": 146.546
+     "t": 145.859
     },
     {
      "text": "its",
-     "t": 146.767
+     "t": 146.079
     },
     {
      "text": "meaning?",
-     "t": 146.927
+     "t": 146.24
     }
    ],
    "wrap": 1500,
@@ -436,7 +436,7 @@
     "preset": "rise"
    },
    "out": {
-    "at": 152.79999999999998,
+    "at": 152.1,
     "dur": "slow"
    },
    "why": "S29: the next film's question, each word as it is spoken, top centre above the token: it is the one thing left in the frame"
@@ -455,7 +455,7 @@
     "preset": "fade"
    },
    "out": {
-    "at": 152.79999999999998,
+    "at": 152.1,
     "dur": "slow"
    },
    "pinned": [
@@ -498,7 +498,7 @@
     "preset": "rise"
    },
    "out": {
-    "at": 152.79999999999998,
+    "at": 152.1,
     "dur": "slow"
    },
    "why": "the invitation: the title of the series' next film (Section Zero, Chapter 0), which starts from this question"

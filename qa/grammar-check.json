@@ -2,8 +2,8 @@
  "issues": [
   "phase electron.current has no why",
   "population electron colour #a9bce2 is not in the palette",
-  "camera pos key @hope.understand (91.34 s) comes before the key above it (93.41 s)",
-  "camera target key @hope.understand (91.34 s) comes before the key above it (93.41 s)",
+  "camera pos key @hope.understand (90.66 s) comes before the key above it (92.72 s)",
+  "camera target key @hope.understand (90.66 s) comes before the key above it (92.72 s)",
   "a1: pin wr0 enters at a clock time (22.824), not on a spoken word",
   "a1: pin wr1 enters at a clock time (23.144), not on a spoken word",
   "a1: pin wr2 enters at a clock time (23.464), not on a spoken word",
@@ -91,6 +91,6 @@
   "from 64.35 s: 1.04/s of its depth, turning 28 deg/s (worst at 64.37 s)",
   "from 64.42 s: 0.97/s of its depth, turning 26 deg/s (worst at 64.43 s)",
   "from 64.48 s: 0.87/s of its depth, turning 24 deg/s (worst at 64.50 s)",
-  "from 128.81 s: 0.91/s of its depth, turning 24 deg/s (worst at 129.67 s)"
+  "from 128.13 s: 0.91/s of its depth, turning 24 deg/s (worst at 129.00 s)"
  ]
 }

@@ -31,7 +31,7 @@ LINES = [  # (id, why, text): the v6 script, in order, cut into the film's beats
  ("stream", "the token stream", "the token stream is a general form of intelligence."),
  ("humanity", "at this scale", "So humanity, with its machines, is now processing language at this scale."),
  ("think", "his beat", "Think about it."),
- ("minds", "physical to cognitive power", "If industrialization multiplied humanity's physical power, this could be the start of an era that multiplies humanity's cognitive power."),
+ ("minds", "physical to cognitive power", "If the industrial revolution multiplied humanity's physical power, this could be the start of an era that multiplies humanity's cognitive power."),
  ("begin", "act 3 opens: the 2017 paper", "What set this in motion? The trail leads back to a paper from twenty seventeen: Attention Is All You Need."),
  ("hope", "the holy grail", "By then, building AI models that could understand and translate language had long been a holy grail."),
  ("predict", "the way in", "Learning to predict the next word offered a way into the patterns of language."),

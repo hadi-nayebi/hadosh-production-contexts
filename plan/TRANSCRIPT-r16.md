@@ -11,7 +11,7 @@ The round 15 film still played the v4 recording, so what he heard was v4. Rule f
 | Original (published, L01-L25) | 345 | | 100% | 100% |
 | v4 (rounds 11-15, the recording heard) | 400 | +15.9% | 47% | 41% |
 | v5 (recorded Dec 19, not used) | 405 | +17.4% | 95% | 81% |
-| v6 (this round) | 410 | +18.8% | **100%** | **84%** |
+| v6 (this round) | 412 | +19.4% | **100%** | **84%** |
 
 ## Line by line: original, what v4 did, verdict, v6
 
@@ -51,3 +51,7 @@ Four additions helped (the token definition, the boat/horse example, the ChatGPT
 ## Voice
 
 v6 is requested as one continuous take in HQ s-claude-q4-007 (same voice settings as the v5 take). The film is retimed to it when it arrives; the JSON times everything by words, so the retime follows the new take.
+
+## Correction, Dec 20 (before the take was recorded)
+
+L17 now reads 'If the industrial revolution multiplied humanity's physical power', as Hadi says it in his own recorded narration (the Nov 28 radio cut in Drive); the L01-L25 text used as the baseline above had 'industrialization'. This is the 'revolution' wording he named on Dec 20. Every other line of v6 was checked word by word against that recording and matches it.
