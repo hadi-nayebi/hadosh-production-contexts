@@ -29,6 +29,13 @@ This module gives the side chat its own stamp, separate from the cross-review sl
           by this lane on it (or the instance is already DONE by the other side);
           on production it must be DONE. exit 1 names what is missing.
   waiting  list SUBMITTED test instances: side-reviewed (waiting cross-review only) vs not.
+  A-1591: a maker-lane stamp (Production-agent over Production-2331) is the
+  side chat's own review (Hadi 2026-12-16 19:47, lane_wake: maker lane stamps
+  first) -- it is recorded independent:false + maker_lane so no star/DONE
+  counting can rest on it as independent evidence; the cross-review must be
+  a non-maker, non-side-review lane (jobs._review_gate, star_ledger
+  lane_cross_ok). Evidence citing a hex must cite a pin/output hex present
+  on the instance; placeholder abcdef12 / unverified hex refuses.
   claim    <iid> --by <Lane>-agent
           MAIN-2022l double-review lock (Noema n-2318, C110/C194): before REVIEWING
           a pool/production instance (or cross-reviewing a test run), take the visible
@@ -92,6 +99,66 @@ def is_cross(fm, by):
     reviewer provably belongs to the OTHER side (A-1428 lane attribution)."""
     s = inst_side(fm)
     return s in SIDES and by_side(by) in SIDES and by_side(by) != s
+
+def maker_lanes(fm):
+    """A-1591: lane tokens that made this copy (claimed_by, maker_run,
+    paired_makers), normalised via jobs._lane_tok so Production-2331,
+    Production-agent and ravi-Production-agent are the same lane."""
+    lanes = {jobs._lane_tok(fm.get(k)) for k in ("claimed_by", "maker_run")}
+    pm = fm.get("paired_makers")
+    if isinstance(pm, list):
+        lanes |= {jobs._lane_tok(m) for m in pm}
+    return lanes - {"", "ravi", "noema"}
+
+def is_maker_lane(fm, by):
+    tok = jobs._lane_tok(by)
+    return bool(tok) and tok in maker_lanes(fm)
+
+_PLACEHOLDER_HEX = {"abcdef12", "abcdef123", "abcdef1234", "deadbeef",
+                    "cafebabe", "01234567", "0123456789abcdef", "aaaaaaaa",
+                    "1234567a", "a1b2c3d4"}
+
+def _hex_toks(text):
+    return [t for t in re.findall(r"\b[0-9a-f]{7,64}\b", str(text or "").lower())
+            if any(c.isdigit() for c in t) and any(c.isalpha() for c in t)]
+
+def _pin_hexes(fm):
+    """Hex pins/outputs recorded on the instance (source shas, pdf/input/
+    skill/style sha, objective/deliverable pins) -- never the stamp's own
+    evidence fields, so a stamp cannot verify itself."""
+    out = set()
+    def walk(v, key=""):
+        if key in ("side_review", "side_reviews", "review", "history",
+                   "reverted_reviews", "adjudication"):
+            return
+        if isinstance(v, dict):
+            for k, x in v.items(): walk(x, str(k))
+        elif isinstance(v, list):
+            for x in v: walk(x, key)
+        elif isinstance(v, str):
+            out.update(_hex_toks(v))
+    walk(fm)
+    return out
+
+def evidence_hex_refusal(fm, evidence):
+    """A-1591/A-1583: a yes stamp citing a hex must cite a real pin/output
+    hex on the instance. Placeholder abcdef12 refuses outright; any other
+    cited hex that matches no pin (prefix either way) refuses when the
+    instance carries pins -- cite the pin hex alongside any external blob.
+    No cited hex / no pins on instance: sample-5 gate governs, not this."""
+    cited = _hex_toks(evidence)
+    if not cited: return None
+    bad = [t for t in cited if t in _PLACEHOLDER_HEX]
+    if bad:
+        return (f"evidence cites placeholder hex {bad[0]} -- cite a real "
+                f"pin/output hex from the instance (source/pdf/input/skill sha)")
+    pins = _pin_hexes(fm)
+    if pins and not any(c.startswith(pin) or pin.startswith(c)
+                        for c in cited for pin in pins):
+        return (f"evidence hex {cited[0]} matches no pin/output hex on the "
+                f"instance -- cite a recorded pin (source/pdf/input/skill sha) "
+                f"so the sampled claims are checkable (A-1591)")
+    return None
 
 def stamp(iid, by, verdict, evidence):
     p = jobs.inst_path(iid); fm, body = jobs.read(p)
@@ -173,6 +240,8 @@ def stamp(iid, by, verdict, evidence):
         # reference is not checkable against the type's review_method.
         _s5 = jobs.sample5_evidence_refusal(fm, evidence)
         if _s5: raise SystemExit(f"side-review {iid} refused: {_s5}")
+        _hx = evidence_hex_refusal(fm, evidence)
+        if _hx: raise SystemExit(f"side-review {iid} refused: {_hx}")
     if not isinstance(fm.get("side_reviews", []), list):
         raise SystemExit(f"side-review {iid} refused: side_reviews is not a list — repair the instance, do not overwrite its trail")
     if verdict == "no":
@@ -181,8 +250,12 @@ def stamp(iid, by, verdict, evidence):
     if _restamp:
         fm.setdefault("side_reviews", []).append(
             dict(fm["side_review"], superseded_at=t, superseded_reason="evidence failed sample-5 gate, unlandable (n-3181)"))
-    fm["side_review"] = {"by": by, "verdict": "yes", "evidence": evidence, "at": t}
-    fm.setdefault("side_reviews", []).append({"by": by, "verdict": "yes", "at": t})
+    _maker_lane = is_maker_lane(fm, by)  # A-1591 label, never independent evidence
+    fm["side_review"] = {"by": by, "verdict": "yes", "evidence": evidence, "at": t,
+                         "independent": not _maker_lane,
+                         "maker_lane": jobs._lane_tok(fm.get("claimed_by")) or jobs._lane_tok(fm.get("maker_run"))}
+    fm.setdefault("side_reviews", []).append({"by": by, "verdict": "yes", "at": t,
+                                              "independent": not _maker_lane})
     if _restamp:
         _lc_now = _lc(fm)
         fm.setdefault("history", []).append(f"{t} {_lc_now}->{_lc_now} side-review re-stamp yes by {by} over gate-invalid evidence")
@@ -191,7 +264,8 @@ def stamp(iid, by, verdict, evidence):
     jobs.write(p, fm, body)
     if _restamp and _lc(fm) == "DONE":
         return f"{iid} side-review re-stamped yes by {by}; DONE preserved, cross-review kept"
-    return f"{iid} side-reviewed yes by {by}; IN_REVIEW — waiting only on the other side's cross-review"
+    _ind = "non-independent maker-lane stamp (A-1591); " if _maker_lane else "independent stamp; "
+    return f"{iid} side-reviewed yes by {by}; {_ind}IN_REVIEW — waiting only on an independent cross-review"
 
 def revert(iid, reason):
     p = jobs.inst_path(iid); fm, body = jobs.read(p)
@@ -210,7 +284,8 @@ def revert(iid, reason):
         # revert into a side_review any more than a wrong-side one.
         raise SystemExit(f"revert {iid} refused: its review by {rv.get('by')} does not prove the {inst_side(fm)} side — it is not an own-side review to keep as side_review")
     t = jobs.iso(jobs.now())
-    fm["side_review"] = dict(rv)
+    fm["side_review"] = dict(rv, independent=not is_maker_lane(fm, rv.get("by")),
+                             maker_lane=jobs._lane_tok(fm.get("claimed_by")) or jobs._lane_tok(fm.get("maker_run")))  # A-1591
     fm.setdefault("side_reviews", []).append({"by": rv.get("by"), "verdict": rv.get("verdict"), "at": rv.get("at")})
     fm.setdefault("reverted_reviews", []).append(dict(rv, reverted_at=t, reason=reason))
     for k in ("review", "reviewed_at", "review_wait_minutes"): fm.pop(k, None)
@@ -339,8 +414,8 @@ def check(tldr_file, resp_file):
             continue
         sr = _dict(fm.get("side_review"))
         by_tokens = re.split(r"[^a-z0-9]+", _norm(sr.get("by")))
-        if lc == "IN_REVIEW" and _norm(sr.get("verdict")) == "yes" and lane.lower() in by_tokens:
-            continue
+        if lc == "IN_REVIEW" and _norm(sr.get("verdict")) == "yes" and (lane.lower() in by_tokens or sr.get("independent") is True):
+            continue  # A-1591: independent (non-maker-lane) stamp satisfies any lane's resp
         # tldr0753 (A-171): a REVIEW pick (picked line ends 'review') or an
         # IN_REVIEW run side-reviewed by the other lane is closed by the
         # cross-review stamp, not side_review -- stamp() refuses the other
@@ -371,7 +446,7 @@ def selftest():
     old = jobs.INST; jobs.INST = d
     try:
         def mk(iid, **kw):
-            fm = {"instance_id": iid, "type_id": "T-FIXTURE", "lifecycle": "SUBMITTED", "run_kind": "test", "side": "noema" if "-noema-" in iid else "pool" if "-pool-" in iid else "ravi", "claimed_by": "Context-1800", "maker_run": "Context-1800",  # GAPS-1036 fixture ownership mark
+            fm = {"instance_id": iid, "type_id": "T-FIXTURE", "kind": "atomic", "children": [], "lifecycle": "SUBMITTED", "run_kind": "test", "side": "noema" if "-noema-" in iid else "pool" if "-pool-" in iid else "ravi", "claimed_by": "Context-1800", "maker_run": "Context-1800",  # GAPS-1036 fixture ownership mark
                   "done_at": "2026-12-16T23:00:00+00:00", "seal_output": "x", "history": []}  # GAPS-0536: SUBMITTED seal mark
             fm.update(kw)
             if os.path.exists(jobs.inst_path(iid)): os.remove(jobs.inst_path(iid))  # fixture reset, not a lifecycle move (GAPS-0136)
@@ -638,6 +713,40 @@ def selftest():
         mk("T-CQ-noema-R4", lifecycle="PENDING")
         open(tl, "w").write("picked: T-CQ-noema-R4\n")
         assert check(tl, rs); ok += 1  # plain pick on PENDING still flags (no stamp exists)
+        # A-1591 plants: maker-lane stamp labelled non-independent (name
+        # variants), non-maker accepted independent, placeholder/unverified
+        # evidence hex refused, pin-prefix hex accepted.
+        _pin = "c7d725b74b41d4bbfcaa3c75454fad1f7f10cee22ad261cb6072acdc65815c55"
+        _ev = "sampled 5 claims 0/5 wrong: (1) a (2) b (3) c (4) d (5) e; cite c7d725b7"
+        for _iid, _maker, _by, _ind in (
+                ("T-A1591-ravi-R56", "Production-2331", "Production-agent", False),
+                ("T-A1591-ravi-R57", "Production-2331", "ravi-Production-agent", False),
+                ("T-A1591-ravi-R58", "TestB-2335", "TestB-agent", False),
+                ("T-A1591-ravi-R59", "TestB-2335", "ravi-testb-agent", False),
+                ("T-A1591-ravi-R60", "Production-2331", "Context-agent", True),
+                ("T-A1591-ravi-R61", "Production-2331", "ravi-Reviews-agent", True)):
+            mk(_iid, claimed_by=_maker, maker_run=_maker, pdf_sha256=_pin,
+               review_method="sample 5 claims from report; pass only if <=1/5 wrong, with evidence")
+            stamp(_iid, _by, "yes", _ev)
+            fm, _ = jobs.read(jobs.inst_path(_iid))
+            assert fm["side_review"]["independent"] is _ind, (_iid, fm["side_review"]); ok += 1
+            assert fm["side_reviews"][-1]["independent"] is _ind; ok += 1
+        assert is_maker_lane({"claimed_by": "Production-2331"}, "Production-agent") \
+            and is_maker_lane({"maker_run": "TestB-2335"}, "ravi-TestB-agent") \
+            and not is_maker_lane({"claimed_by": "Production-2331"}, "Context-agent"); ok += 1
+        for _bad_ev in ("sampled 5 claims 0/5 wrong: (1) a (2) b (3) c (4) d (5) e; cite abcdef12 resolved",
+                        "sampled 5 claims 0/5 wrong: (1) a (2) b (3) c (4) d (5) e; cite 1234abcd resolved"):
+            mk("T-A1591-ravi-R62", claimed_by="Production-2331", maker_run="Production-2331",
+               pdf_sha256=_pin, review_method="sample 5 claims; pass only if <=1/5 wrong")
+            try: stamp("T-A1591-ravi-R62", "Production-agent", "yes", _bad_ev); raise AssertionError(_bad_ev)
+            except SystemExit: ok += 1  # placeholder / unverified hex refused, nothing stamped
+            assert jobs.read(jobs.inst_path("T-A1591-ravi-R62"))[0]["lifecycle"] == "SUBMITTED"; ok += 1
+        mk("T-A1591-ravi-R63")  # no pins on instance: placeholder still refuses
+        try: stamp("T-A1591-ravi-R63", "Context-agent", "yes", "reran checks, cite abcdef12 resolved"); raise AssertionError("placeholder-nopin")
+        except SystemExit: ok += 1
+        assert evidence_hex_refusal({"pdf_sha256": _pin}, _ev) is None \
+            and evidence_hex_refusal({"pdf_sha256": _pin}, "cite ba80e725 blob") is not None \
+            and evidence_hex_refusal({}, "cite ba80e725 blob") is None; ok += 1  # pin-prefix ok; external-only refused when pins exist
         assert by_side("Context-agent") == "ravi" and by_side("testb-1655") == "ravi" \
             and by_side("Production-agent") == "ravi" and by_side("Execute-agent") == "noema" \
             and by_side("Reviews-agent") == "" and by_side("ravi-Context-agent") == "ravi" \

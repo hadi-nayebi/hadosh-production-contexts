@@ -1,0 +1,23 @@
+{
+ "ab_region": {
+  "b": {
+   "assets": {},
+   "nodes": {}
+  },
+  "from": "B012",
+  "id": "AB-U2-TWICE-U2S2",
+  "kind": "scene",
+  "lead_s": 5,
+  "scene": "U2-S2",
+  "to": "B015"
+ },
+ "decision_rule": "Recompute look_match, every element penalty, every sub-penalty and the guards for A and B from the matched B012-B015 frames. B is eligible for Hadi's in-film choice only if look_match(B)>=look_match(A)+10 AND worst-element penalty(B)<=worst-element penalty(A) AND every B sub-penalty<=matching A sub-penalty+2 (equal or better in every aspect, never worse) AND guards pass: lettering x-height(B)>=x-height(A), 0 changed pixels outside the token/pulse/link masks, audio byte-identical, word anchors and beat durations diff 0. If any condition fails A wins automatically, B is not presented, and the Unit 2 A/B worker starts the next single A/B. If eligible, Hadi plays A/B inside the film via the three-circle control (default A, post-region jump-back to region start-5s) and his choice is the winner; only then does the chosen look land on main. An objectively correct defect is fixed directly, never put to A/B; only taste/look goes to Hadi.",
+ "delivery": "in-film",
+ "hadi_ref": "HADI-AB-IN-PLAYER-UX-20261219-2308",
+ "metric": "look_match 0-100 per variant, computed identically for A and B by a non-maker scorer on matched rendered frames of B012-B015 (same beats, same timestamps) over the three changed elements (twice token, pulse, link) against a fixed reference set of pre-existing Unit 1/Unit 2 assets. Per element four penalties 0-100: stroke=min(100,100*|median element stroke width/median reference stroke width-1|); palette=min(100,4*mean CIEDE2000 delta-E from element dominant colours to nearest reference palette colour); texture=min(100,100*|element edge-density-reference edge-density|/reference edge-density); lettering=0 if same hand-lettered family/weight/colour as reference, 50 if same family different weight or colour, 100 if foreign letterform. Element penalty=0.30*stroke+0.30*palette+0.20*texture+0.20*lettering; look_match=100-mean(element penalties); worst element penalty and every sub-penalty reported separately. Guards: smallest lettering x-height px at 400px-wide render, changed pixels outside twice-token/pulse/link masks, audio bytes, word-anchor and beat-duration diffs.",
+ "pointer": "/unit/beats/11",
+ "variants": [
+  "A (current main, default with no tap): Unit 2 scene U2-S2 (B012-B015) exactly as in the main film at Hadi's 95 score; the twice token, its pulse and its link keep their present line weight, palette, texture and lettering, which read as foreign beside the existing Unit 1/Unit 2 assets. Same audio, word timings, camera, layout and every other asset as main; building this spec changes nothing on main.",
+  "B (restyle only, chosen with the B circle): the same whole scene U2-S2 (B012-B015), same audio, word timings, camera, layout, geometry and wording as A, with only the twice token, pulse and link redrawn/restyled to the existing Unit 1/Unit 2 look (same stroke-weight range, colour set, surface grain and hand-lettering style). B is played inside the main film: three bottom-corner circles (5s countdown + A + B) appear 5s before B012, no tap plays A, and after B015 the circles return for 5s so choosing the other version jumps back to 5s before B012. No separate A/B links; B lives as a variant until Hadi chooses, one A/B at a time."
+ ]
+}

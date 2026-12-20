@@ -7,7 +7,10 @@
 # the loop itself died in the ~23:10 VM restart (heartbeat 23:09 EST, pid
 # gone). Now: indefinite, singleton via flock, heartbeat file, all three
 # lines every cycle. If heartbeat >10 min old, restart and name it.
-cd ~/workspace/goals/section-zero-polish-through-language-space/hidden_files || exit 1
+# 2026-12-20: supervised by systemd sz-refresh-loop.service (Restart=always,
+# WantedBy=default.target) + hook watchdog refresh_loop_ensure.sh; absolute
+# cd because systemd's HOME is not /home/hatch (first start exited 1 on ~).
+cd /home/hatch/workspace/goals/section-zero-polish-through-language-space/hidden_files || exit 1
 exec 9>assets_line/.refresh_loop.lock
 flock -n 9 || { echo "refresh_loop already running"; exit 0; }
 echo $$ > assets_line/refresh_loop.pid

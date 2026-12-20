@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20T04:43:43Z",
+ "generated": "2026-12-20T05:42:57Z",
  "summary": {
   "PDF-SEGMENT": {
    "owed": 9,
@@ -403,16 +403,16 @@
      "lifecycle": "HELD"
     },
     {
-     "id": "ASSET-PLAN-U6-ravi-R24",
-     "side": "ravi",
-     "run_kind": "test",
-     "lifecycle": "CLAIMABLE"
-    },
-    {
      "id": "ASSET-PLAN-U6-noema-R24",
      "side": "noema",
      "run_kind": "test",
-     "lifecycle": "CLAIMED"
+     "lifecycle": "SUBMITTED"
+    },
+    {
+     "id": "ASSET-PLAN-U6-ravi-R24",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "SUBMITTED"
     }
    ],
    "minted": true,
@@ -8849,8 +8849,10 @@
  ],
  "graduated_source": "star ledger job_types/_plan_jobs/star_ledger.json, 11 graduated",
  "holds": [
+  "OPS-LANE-WAKEUP",
   "PDF-ASSEMBLE",
   "PDF-PANEL-IMAGE",
+  "PDF-RAISE10",
   "PDF-SEG-DRAFT",
   "PDF-SEG-IMAGE"
  ]

@@ -1,0 +1,130 @@
+{
+ "transcript_sha": "5ada5f9b5e8fe9d67f2acdc0adb567dc302fc381",
+ "unit": "unit-05",
+ "segments": [
+  {
+   "id": "S1",
+   "beats": [
+    "B049",
+    "B049a",
+    "B050",
+    "B051"
+   ],
+   "panels": [
+    {
+     "id": "P1",
+     "beats": [
+      "B049"
+     ]
+    },
+    {
+     "id": "P2",
+     "beats": [
+      "B049a"
+     ]
+    },
+    {
+     "id": "P3",
+     "beats": [
+      "B050"
+     ]
+    },
+    {
+     "id": "P4",
+     "beats": [
+      "B051"
+     ]
+    }
+   ],
+   "consolidations": []
+  },
+  {
+   "id": "S2",
+   "beats": [
+    "B052",
+    "B052a"
+   ],
+   "panels": [
+    {
+     "id": "P5",
+     "beats": [
+      "B052"
+     ]
+    },
+    {
+     "id": "P6",
+     "beats": [
+      "B052a"
+     ]
+    }
+   ],
+   "consolidations": [],
+   "boundary_reason": {
+    "criterion": "argument",
+    "beat": "B052",
+    "why": "question turns from differing tips to shared perpendicular direction and distant origin reveal"
+   }
+  },
+  {
+   "id": "S3",
+   "beats": [
+    "B053",
+    "B053a",
+    "B054"
+   ],
+   "panels": [
+    {
+     "id": "P7",
+     "beats": [
+      "B053"
+     ]
+    },
+    {
+     "id": "P8",
+     "beats": [
+      "B053a"
+     ]
+    },
+    {
+     "id": "P9",
+     "beats": [
+      "B054"
+     ]
+    }
+   ],
+   "consolidations": [],
+   "boundary_reason": {
+    "criterion": "place",
+    "beat": "B053",
+    "why": "camera moves side-on showing shafts running together toward distant origin"
+   }
+  },
+  {
+   "id": "S4",
+   "beats": [
+    "B055",
+    "B056"
+   ],
+   "panels": [
+    {
+     "id": "P10",
+     "beats": [
+      "B055"
+     ]
+    },
+    {
+     "id": "P11",
+     "beats": [
+      "B056"
+     ]
+    }
+   ],
+   "consolidations": [],
+   "boundary_reason": {
+    "criterion": "subject",
+    "beat": "B055",
+    "why": "middle average arrow becomes named boatness then look back toward local origin"
+   }
+  }
+ ]
+}

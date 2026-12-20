@@ -738,3 +738,9 @@ Loop: MINT → PICK → RUN → TLDR → REVIEW (side-chat) → CROSS (leads) �
   - Hadi: 23:48 arrow styling + phantom origins, 23:49 depth/approach-majority (verbatim _hadi_feedback/HADI-U9U10-NESS-ARROW-STYLE-20261219-2348.md)
   - where: U9/U10 HADI_DESCRIPTION pinned elements, sketch round 3 STYLE.md + checker rows, Blender ness-ride scene
   - prove: `STYLE.md spec per arrow family, >=3 approach frames per origin, checker fails a frame set where approach is not the majority; non-maker check against pinned elements`
+
+## GRADUATION PAUSED, CAPACITY TO DELIVERABLES (2026-12-20 00:42-00:44)
+- **R-157** Graduation/test-lane work is paused; capacity goes to deliverables (whole-video %, beats/assets passed, units live). Wakeup bodies measure deliverable movement, not stars/minting; Noema references removed. Asset kind decided by need (3D/Blender when seen from several angles, moving camera or persistent across beats; 2D when always face-on), not by whether a render exists
+  - Hadi: "you cannot stay in old style of working as we have moved on to a different version" 2026-12-20 00:42-00:44
+  - where: cron bodies (test lanes disabled), wakeup report lines, asset registry kind decision + audit
+  - prove: `test-lane crons disabled, wakeup reports carry deliverable movement (video %, beats/assets passed, units live) with no star/mint headline, asset kinds carry need-based justification`

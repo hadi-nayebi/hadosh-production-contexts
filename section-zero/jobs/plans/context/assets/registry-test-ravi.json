@@ -314,6 +314,27 @@
         "pages": 23,
         "bytes": 5628030
       }
+    },
+    {
+      "id": "ADOPT-U6-RAVI-V16-PDF",
+      "status": "registered",
+      "origin": "adopted",
+      "medium": "pdf",
+      "role": "storyboard-pdf",
+      "unit": "unit-06",
+      "pdf_sha": "c7d725b74b41d4bbfcaa3c75454fad1f7f10cee22ad261cb6072acdc65815c55",
+      "asset_path": "plans/context/units/unit-06/unit-06-ravi-v16.pdf",
+      "asset_sha256": "c7d725b74b41d4bbfcaa3c75454fad1f7f10cee22ad261cb6072acdc65815c55",
+      "evidence_path": "plans/context/assets/ADOPT_U6_U8_FINAL_EVIDENCE.md",
+      "evidence_sha": "22a8ff3534e5b40eaf4a4e53b0a5bec7cc0ba07c1b1aea7855ed7bc46c35a4f7",
+      "provenance": {
+        "adopted_from": "plans/context/assets/ADOPT_U6_U8_FINAL_EVIDENCE.md",
+        "prior_use": "Unit 6 PDF v16, Hadi accepted as final 2026-12-19 13:31 EST, 18 pages (evidence file); registration only, not approval"
+      },
+      "measured": {
+        "pages": 18,
+        "bytes": 14035276
+      }
     }
   ]
 }

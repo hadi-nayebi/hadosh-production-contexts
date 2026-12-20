@@ -1,0 +1,20 @@
+[Unit]
+Description=Section Zero line-status refresh loop (assets/pdf/review STATUS)
+After=default.target
+
+[Service]
+Type=simple
+Environment=HOME=/home/hatch
+WorkingDirectory=/home/hatch/workspace/goals/section-zero-polish-through-language-space/hidden_files
+ExecStart=/bin/bash /home/hatch/workspace/goals/section-zero-polish-through-language-space/hidden_files/assets_line/refresh_loop.sh
+Restart=always
+RestartSec=10
+StartLimitIntervalSec=300
+StartLimitBurst=10
+TimeoutStopSec=15
+KillMode=control-group
+StandardOutput=append:/home/hatch/workspace/goals/section-zero-polish-through-language-space/hidden_files/assets_line/refresh_loop.out
+StandardError=append:/home/hatch/workspace/goals/section-zero-polish-through-language-space/hidden_files/assets_line/refresh_loop.out
+
+[Install]
+WantedBy=default.target

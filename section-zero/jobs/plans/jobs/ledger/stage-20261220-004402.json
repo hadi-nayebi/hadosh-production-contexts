@@ -1,0 +1,21 @@
+[
+ {
+  "job_id": "B048-REBUILD",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "vbuild/B048-REBUILD: Unit 4 B048 whole-plate flat replaced by Blender computer (clean plate+overlay+hero/push-ins, one shared spline group, opaque handoffs, coincident dot); gate G1-G7 pass, independe",
+  "files": [
+   "system/scenes/section-zero/b046-050.json",
+   "system/scenes/assets/unit-04/u04-p18-plate.png",
+   "system/scenes/assets/unit-04/u04-p18-overlay.png",
+   "system/scenes/assets/unit-04/u04-b048-computer.png",
+   "system/scenes/assets/unit-04/u04-b048-pushin-1-wide.png",
+   "system/scenes/assets/unit-04/u04-b048-pushin-2-mid.png",
+   "system/scenes/assets/unit-04/u04-b048-pushin-3-screen.png"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "50d68564f15a0ba532bcae0c3db49d2e58cbe20f"
+ }
+]

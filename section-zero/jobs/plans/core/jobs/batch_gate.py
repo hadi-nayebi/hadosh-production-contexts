@@ -281,6 +281,17 @@ Two defect classes, both seen 2026-12-15, both refused before any GitHub call:
    core/jobs/_flaw_conditions.json -- the condition becomes a gate
    before remint, never only an INVALIDATED history line. Registry
    absent, unchanged, or row added for another type refuses.
+45. Mint-time shell-parse (C313/A-1237): a NEW instance minted in an
+   open state (PLANNED/PENDING/HELD/CLAIMABLE or later) or an instance
+   ENTERING CLAIMABLE refuses landing while any deliverable `check`
+   does not shell-parse under `bash -n`, naming the exact offending
+   command. PDF-SEG-DRAFT REG11 check 2 (balloons_effects_briefs)
+   carried an apostrophe in panel text inside a single-quoted
+   python3 -c: bash exit 2, other checks exit 0, finished draft
+   BLOCKED at seal. mint_critique C70 audits it and pass 2 refuses
+   clean, but a hand/batch mint or flip bypassed both; rule 42 binds
+   only identity-carrying CLAIMABLE entries. Same-state legacy edits
+   not re-gated. Ravi mirrors in jobcommit (validate) + jobs.mint.
 Usage:
   batch_gate.py --manifest manifest.json [--tree-file tree.json] [--head <sha>]
   batch_gate.py --selftest
@@ -1593,12 +1604,12 @@ def side_review_errs(paths, existing, contents, existing_contents=None):
             _makers={_lt(fm.get(k)) for k in ("claimed_by","maker_run")}-{"","ravi","noema"}
             if isinstance(fm.get("paired_makers"), list):
                 _makers|={_lt(m) for m in fm["paired_makers"]}-{"","ravi","noema"}
-            if by and _lt(by) in _makers and sr.get("independent") is not False:
+            if sr_changed and by and _lt(by) in _makers and sr.get("independent") is not False:  # new/changed stamp only: legacy IN_REVIEW edits never trapped
                 bad.append(f"side_review.by {by!r} is the maker lane without independent:false label (A-1591 non-independent stamp)")
             _ev=str(sr.get("evidence") or "")
             _cited=[t for t in re.findall(r"\b[0-9a-f]{7,64}\b",_ev.lower())
                     if any(c.isdigit() for c in t) and any(c.isalpha() for c in t)]
-            if any(t in ("abcdef12","abcdef123","abcdef1234","deadbeef","cafebabe","01234567","0123456789abcdef","aaaaaaaa","1234567a","a1b2c3d4") for t in _cited):
+            if sr_changed and any(t in ("abcdef12","abcdef123","abcdef1234","deadbeef","cafebabe","01234567","0123456789abcdef","aaaaaaaa","1234567a","a1b2c3d4") for t in _cited):
                 bad.append("side_review evidence cites placeholder hex (abcdef12 shape, A-1591/A-1583)")
             elif _cited and sr_changed:
                 _pins=set()
@@ -2337,6 +2348,115 @@ def flaw_registry_errs(paths, existing, contents, existing_contents=None):
     return errs
 
 
+def unit_lock_errs(paths, existing, contents, existing_contents=None):
+    """Rule 45 (C475/A-1480): unit lock enforcement (unit_lock_gate.py).
+
+    Hadi 2026-12-19 16:18: a unit locks only at PDF+JSON+assets all 100%
+    with his stamp, then changes only via A/B variant; U1/U2 at 95 are in
+    the A/B era, NOT locked (21:11). A LOCK record landing as locked must
+    prove 100%x3 + stamp (drafts pass); unlocking a landed locked record
+    refuses; a direct edit to a locked unit's files refuses unless an A/B
+    record naming the unit rides the same manifest. Lock content comes
+    from the manifest, supplied contents, or existing_contents (jobcommit
+    supplies local/landed lock text); a unit edit whose landed lock text
+    is unprovable refuses named, never silently passes. Scope is only
+    lock records + unit files: mint/approve/pickup never pause (C439)."""
+    mod = _load_sibling("unit_lock_gate")
+    if mod is None:
+        return ["unit lock (rule 45): unit_lock_gate module unloadable"]
+    errs = []
+    contents = contents or {}; existing_contents = existing_contents or {}
+    pathset = {q for q in paths if isinstance(q, str)}
+    locks = {}
+    for src in (existing_contents, contents):
+        for q, text in src.items():
+            m = mod.LOCK_RX.search(q or "")
+            if m and text is not None:
+                try:
+                    locks[m.group(2)] = mod.load_record(text, q)
+                except Exception as e:
+                    errs.append(f"unit lock (rule 45): unreadable lock record {q}: {e}")
+    for q in sorted(pathset):
+        m = mod.LOCK_RX.search(q)
+        if not m:
+            continue
+        text = contents.get(q)
+        if text is None:
+            errs.append(f"unit lock (rule 45) unproven (no content given): {q}")
+            continue
+        try:
+            rec = mod.load_record(text, q)
+        except Exception as e:
+            errs.append(f"unit lock (rule 45): unreadable lock record {q}: {e}")
+            continue
+        if rec.get("unit") != m.group(2):
+            errs.append(f"unit lock (rule 45): record unit {rec.get('unit')!r} "
+                        f"!= path unit {m.group(2)}: {q}")
+        errs += [f"{e} (rule 45): {q}" for e in mod.lock_record_errs(rec)]
+        old_text = existing_contents.get(q)
+        if old_text is not None:
+            try:
+                old = mod.load_record(old_text, q)
+            except Exception:
+                old = None
+            if old is not None and mod.is_locked(old) and not mod.is_locked(rec):
+                errs.append(f"unit lock (rule 45): unlocking landed locked "
+                            f"{m.group(2)} refused: {q}")
+    ab_texts = [contents[q] for q in pathset
+                if mod.AB_PATH_RX.search(q) and contents.get(q) is not None]
+    for q in sorted(pathset):
+        if mod.LOCK_RX.search(q):
+            continue
+        unit = mod.unit_of_path(q)
+        if not unit:
+            continue
+        if unit not in locks:
+            lock_path = [x for x in (existing or set())
+                         if mod.LOCK_RX.search(x or "")
+                         and mod.LOCK_RX.search(x).group(2) == unit]
+            if lock_path:
+                errs.append(f"unit lock (rule 45) unproven (landed lock text "
+                            f"not supplied for {unit}): {q}")
+            continue
+        errs += [f"{e} (rule 45)" for e in mod.edit_errs([q], locks, ab_texts)]
+    return errs
+
+def shell_parse_errs(paths, existing, contents, existing_contents=None):
+    """Rule 45 (C313/A-1237): minted deliverable checks shell-parse.
+
+    A new instance landing in an open state, or any instance entering
+    CLAIMABLE, refuses while a deliverable check fails `bash -n`
+    (right_first_time.deliverable_check_errors, the one shared rule;
+    fail closed when the sibling is unloadable). Same-state legacy
+    edits are not re-gated, so sealing/invalidating a pre-gate round
+    (REG11 itself) never traps. Mint/approve/pickup are not paused:
+    only the flawed mint/flip refuses, naming the exact command."""
+    errs = []
+    mod = _load_sibling("right_first_time")
+    for p in paths:
+        if not isinstance(p, str) or not INSTANCE_RX.search(p):
+            continue
+        text = (contents or {}).get(p)
+        if text is None:
+            continue  # duplicate-key rule refuses unproven
+        fm = _fm_dict(text)
+        lc = fm.get("lifecycle")
+        is_new = existing is None or p not in existing
+        _, entering = _entering(p, existing, contents,
+                                 existing_contents, ("CLAIMABLE",))
+        if not (entering or (is_new and lc in (
+                "PLANNED", "PENDING", "HELD", "CLAIMABLE", "CLAIMED",
+                "RUNNING", "SUBMITTED", "SEALED", "IN_REVIEW"))):
+            continue
+        if mod is None or not hasattr(mod, "deliverable_check_errors"):
+            errs.append(f"shell-parse unproven (rule 45): {p} "
+                        f"right_first_time module unloadable")
+            continue
+        for e in mod.deliverable_check_errors(fm):
+            errs.append(e + f" (rule 45): {p}")
+    return errs
+
+
 def validate(paths, existing=None, contents=None, existing_contents=None, now=None, existing_shas=None, head=None):
     errs = []
     for p in paths:
@@ -2490,7 +2610,9 @@ def validate(paths, existing=None, contents=None, existing_contents=None, now=No
     errs += skill_pin_errs(paths, existing, contents, existing_contents)
     errs += right_first_time_errs(paths, existing, contents, existing_contents)
     errs += flaw_registry_errs(paths, existing, contents, existing_contents)
+    errs += unit_lock_errs(paths, existing, contents, existing_contents)
     errs += best_output_errs(paths, existing, contents, existing_contents)
+    errs += shell_parse_errs(paths, existing, contents, existing_contents)
     # split seal: new instance output/submit note must carry its instance
     pathset = {p for p in paths if isinstance(p, str)}
     for p in pathset:
@@ -3079,13 +3201,16 @@ def selftest():
     # independent:false labelled passes; placeholder/unverified hex refuses
     _mk = _sinst("IN_REVIEW", _stamp.replace("Context-agent", "Production-agent")).replace(
         "claimed_by: Ravi-agent", "claimed_by: Production-2331\nmaker_run: Production-2331\npdf_sha256: c7d725b74b41d4bbfcaa3c75454fad1f7f10cee22ad261cb6072acdc65815c55")
-    assert any("A-1591" in e and "maker lane" in e for e in _sval(_mk)); ok += 1
-    assert _sval(_mk.replace("  at:", "  independent: false\n  maker_lane: production\n  at:")) == []; ok += 1  # labelled non-independent passes (evidence cites no hex)
+    _mk_old = _sinst("SUBMITTED").replace(
+        "claimed_by: Ravi-agent", "claimed_by: Production-2331\nmaker_run: Production-2331\npdf_sha256: c7d725b74b41d4bbfcaa3c75454fad1f7f10cee22ad261cb6072acdc65815c55")
+    assert any("A-1591" in e and "maker lane" in e for e in _sval(_mk, old=_mk_old)); ok += 1
+    assert _sval(_mk.replace("  at:", "  independent: false\n  maker_lane: production\n  at:"), old=_mk_old) == []; ok += 1  # labelled non-independent passes (evidence cites no hex)
     _mk_ev = _mk.replace("  at:", "  independent: false\n  at:").replace(
         "checks 2/2 sampled exact", "sampled 5 (1) a (2) b (3) c (4) d (5) e wrong 0/5 cite abcdef12")
-    assert any("placeholder hex" in e for e in _sval(_mk_ev)); ok += 1
-    assert any("matches no pin" in e for e in _sval(_mk_ev.replace("abcdef12", "1234abcd"))); ok += 1
-    assert _sval(_mk_ev.replace("abcdef12", "c7d725b7")) == []; ok += 1  # pin-prefix cite passes
+    assert any("placeholder hex" in e for e in _sval(_mk_ev, old=_mk_old)); ok += 1
+    assert any("matches no pin" in e for e in _sval(_mk_ev.replace("abcdef12", "1234abcd"), old=_mk_old)); ok += 1
+    assert _sval(_mk_ev.replace("abcdef12", "c7d725b7"), old=_mk_old) == []; ok += 1  # pin-prefix cite passes
+    assert _sval(_mk_ev.replace("attempts: 1", "attempts: 1\npriority: 3"), old=_mk_ev) == []; ok += 1  # legacy unlabeled/placeholder stamp, unrelated edit: no trap
     # scope guards: test entering DONE unstamped refuses; production DONE
     # unstamped passes (review is its stamp); legacy DONE test edit passes
     assert any("rule 34" in e for e in _sval(_sinst("DONE"))); ok += 1
@@ -3528,6 +3653,58 @@ def selftest():
     assert not any("rule 43" in e for e in validate(
         _fr_ps, set(_fr_ps), _fr_up, _fr_old)); ok += 1  # upstream cascade exempt
 
+
+    # rule 45 (C475): locked record must prove 100%x3+stamp; locked unit
+    # direct edit refused, A/B record passes, draft unit editable.
+    _ul_lock = "section-zero/jobs/plans/context/locks/unit-99.LOCK.json"
+    _ul_full = {"unit": "unit-99", "status": "locked", "hadi_stamp": "msg-1",
+                "pdf": {"path": "p.pdf", "sha256": "a" * 64, "approved": "Hadi 100%"},
+                "beats": [{"id": "B001", "gate": {"pass": True}}],
+                "verdicts": [{"id": "U99-SCENE-R1", "result": "PASS", "path": "v/s.md"},
+                             {"id": "U99-UNIT-R1", "result": "PASS", "path": "v/u.md"}],
+                "asset_table": {"single_table": "ASSET_NEEDS_U99.md"},
+                "assets": [{"id": "a1", "sha256": "b" * 64,
+                            "exists_sha_ok_now": True, "status": "review-pass"}]}
+    _ul_unit = "section-zero/jobs/plans/context/units/unit-99/unit-99.json"
+    assert not any("rule 45" in e for e in validate(
+        [_ul_lock], set(), {_ul_lock: json.dumps(_ul_full)})); ok += 1
+    _ul_bad = dict(_ul_full, hadi_stamp=None)
+    assert any("rule 45" in e for e in validate(
+        [_ul_lock], set(), {_ul_lock: json.dumps(_ul_bad)})); ok += 1
+    assert any("rule 45" in e for e in validate(
+        [_ul_unit], {_ul_lock}, {_ul_lock: json.dumps(_ul_full)})); ok += 1
+    _ul_ab = "section-zero/jobs/plans/context/units/unit-99/ab_regions.json"
+    assert not any("rule 45" in e for e in validate(
+        [_ul_unit, _ul_ab], {_ul_lock},
+        {_ul_lock: json.dumps(_ul_full),
+         _ul_ab: '{"ab_regions": [{"unit": "unit-99"}]}'})); ok += 1
+    _ul_draft = dict(_ul_full, status="draft", hadi_stamp=None)
+    assert not any("rule 45" in e for e in validate(
+        [_ul_unit], {_ul_lock}, {_ul_lock: json.dumps(_ul_draft)})); ok += 1
+    assert any("rule 45" in e for e in validate(
+        [_ul_lock], {_ul_lock}, {_ul_lock: json.dumps(_ul_draft)},
+        {_ul_lock: json.dumps(_ul_full)})); ok += 1  # unlock refused
+
+    # C313/A-1237 rule 45 plants: apostrophe-in-text check refused at
+    # mint (new PENDING) and at CLAIMABLE flip, exact command named;
+    # clean mint passes rule 45; same-state legacy edit not trapped.
+    _sp = "section-zero/jobs/plans/job_instances/PDF-SEG-DRAFT-U99S1-ravi-REG99.md"
+    _apos = "python3 -c 'import sys; sys.exit(0 if \"panel's purpose\" else 1)' draft.json"
+    def _spfm(lc, chk):
+        return ("---\ninstance_id: PDF-SEG-DRAFT-U99S1-ravi-REG99\n"
+                "type_id: PDF-SEG-DRAFT\nrun_kind: production\n"
+                f"lifecycle: {lc}\nattempts: 0\n"
+                "deliverables:\n- kind: balloons_effects_briefs\n"
+                f"  path: draft.json\n  check: {json.dumps(chk)}\n---\n")
+    _e45 = shell_parse_errs([_sp], set(), {_sp: _spfm("PENDING", _apos)})
+    assert any("does not shell-parse" in e and _apos in e and "rule 45" in e for e in _e45); ok += 1  # new PENDING mint refused, exact command
+    _e45 = shell_parse_errs([_sp], {_sp}, {_sp: _spfm("CLAIMABLE", _apos)},
+                            {_sp: _spfm("PENDING", _apos)})
+    assert any("does not shell-parse" in e for e in _e45); ok += 1  # CLAIMABLE flip refused (production too)
+    assert shell_parse_errs([_sp], set(), {_sp: _spfm("PENDING", "test -f draft.json")}) == []; ok += 1  # clean command passes
+    assert shell_parse_errs([_sp], {_sp}, {_sp: _spfm("PENDING", _apos)},
+                            {_sp: _spfm("PENDING", _apos)}) == []; ok += 1  # same-state legacy edit not trapped
+    assert any("rule 45" in e for e in validate([_sp], set(), {_sp: _spfm("PENDING", _apos)})); ok += 1  # wired into validate (jobcommit mirror)
     print(f"batch_gate selftest {ok}/{ok} PASS"); return 0
 
 def main(argv):

@@ -110,7 +110,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-LEGIBILITY-U1-noema-R58
 type_version: 18
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'LEGIBILITY anchor round R58 unit-01, noema side: judge the Hadi final-100 PDF plans/context/units/unit-01/unit-01-APPROVED-v9.pdf sha256 3900601ba7b6d3c8253f286332244753ce9d2b51b32db0f2bba6cb902ee13d98
   pinned in plans/context/units/unit-01/STAMPS.md, anchor mode, 16 pages anchor-p1..anchor-p16, min_caption_px 9. Same input both sides. accept_output false. v18 regression anchor on final sha, no v18 legibility
@@ -249,6 +249,7 @@ history:
 - 2026-12-20T05:27:02+00:00 CLAIMABLE->CLAIMED by TestB-0024
 - 2026-12-20T05:33:05+00:00 CLAIMED->RUNNING
 - 2026-12-20T05:33:05+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U1-noema-R58/checklist.json
+- 2026-12-20T05:36:23+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
 kill_at: '2026-12-20T05:47:02+00:00'
 style_sha: f0105a9228c2ead5d3ad8077128488ebadd8a2f48ae45bcf4d43af4e183481c9
 run_by_other_side: ravi-TestB Ravi-only second copy (Hadi 2026-12-19 16:42), claimable 0m
@@ -257,6 +258,18 @@ paired_makers:
 - Production
 step_stamps_missing: true
 seal_output: plans/job_instances/PDF-LEGIBILITY-U1-noema-R58/checklist.json
+side_review:
+  by: TestB-agent
+  verdict: 'yes'
+  evidence: checks 6/6 render-8 viewed readable 7/10 sampled (1) U1 (2) renders (3) checks (4) SUBMITTED (5) seal wrong 0/5 cite 3900601b blob 3900601b
+  at: '2026-12-20T05:36:23+00:00'
+  independent: false
+  maker_lane: testb
+side_reviews:
+- by: TestB-agent
+  verdict: 'yes'
+  at: '2026-12-20T05:36:23+00:00'
+  independent: false
 ---
 
 # PDF-LEGIBILITY — Legibility proof phone size

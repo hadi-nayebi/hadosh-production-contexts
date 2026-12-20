@@ -1,8 +1,8 @@
-# GRADUATED COVERAGE — generated 2026-12-20T03:29:33Z by core/jobs/coverage.py (do not hand-edit)
+# GRADUATED COVERAGE — generated 2026-12-20T05:42:57Z by core/jobs/coverage.py (do not hand-edit)
 
 Hadi 2026-12-16 12:29 (D28): every graduated type's production minted once across both sides, never duplicated; either side claims.
 Owed grows from DONE inputs only. dup = >1 live production instance on one unit of work.
-Production holds (job_types/_plan_jobs/production_holds.json): PDF-ASSEMBLE, PDF-PANEL-IMAGE, PDF-SEG-DRAFT, PDF-SEG-IMAGE — unminted work of a held type is owed-after-calibration (C173 hold), not a plain gap; do not mint it until the hold releases.
+Production holds (job_types/_plan_jobs/production_holds.json): OPS-LANE-WAKEUP, PDF-ASSEMBLE, PDF-PANEL-IMAGE, PDF-RAISE10, PDF-SEG-DRAFT, PDF-SEG-IMAGE — unminted work of a held type is owed-after-calibration (C173 hold), not a plain gap; do not mint it until the hold releases.
 
 | type | owed | minted | done | gaps | held gaps | dups | production by side |
 |---|---|---|---|---|---|---|---|

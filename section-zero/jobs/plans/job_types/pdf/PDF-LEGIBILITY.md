@@ -4,10 +4,10 @@ title: "Legibility proof phone size"
 group: pdf
 subgroup: review
 version: 18
+graduated_version: 18
+graduated_at: "2026-12-20T04:53:02+00:00"
 style_examples: true  # C164/D32: inj_style approved+contrast+bad examples at pickup, style_sha pinned at claim
 status: draft-for-review
-graduated_version: 17
-graduated_at: "2026-12-18T18:28:26+00:00"
 kind: atomic
 children: []
 owner: lane

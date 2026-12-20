@@ -1,4 +1,107 @@
 {
  "_about": "Next-input fills authored ahead by leads/sprint, consumed by lane_wake mint-on-claim (claim tops each side to >=2 open test instances). Entry: {type, fill} with fill in jobs.mint shape, run_kind test, instance_id <TYPE>-<scope>-<side>-R<n>. No entry = picker mints nothing and logs why; inputs are never guessed.",
- "queue": []
+ "queue": [
+  {
+   "type": "AB-SPEC",
+   "fill": {
+    "instance_id": "AB-SPEC-U01-ravi-R4",
+    "side": "ravi",
+    "run_kind": "test",
+    "accept_output": false,
+    "priority": 3,
+    "objective": "AB-SPEC v5 test round R4 (ravi): Unit 1 opening scene region U1-S1 beats B001-B004: A = current main, B = curl arrow restyled to WORDS letter look, whole-scene packet, played in-film with three-circle countdown from first frame (region starts at film 0, no 5 s lead-in), default A, post-region jump-back; no separate links. Same input both sides: Hadi 2026-12-19 23:08/23:11 in-film A/B rule pinned in source. accept_output false.",
+    "source": [
+     {
+      "path": "plans/_hadi_feedback/HADI-AB-IN-PLAYER-UX-20261219-2308.md",
+      "sha": "32d83ae4dd172d39610f66085252ad3136fc6ccd"
+     },
+     {
+      "path": "plans/context/units/unit-01/unit-01-APPROVED-v9.pdf",
+      "sha": "99451b012f82a01683fd78cfeff7a1b435e1dbc7"
+     },
+     {
+      "path": "plans/context/STANDARDS.json",
+      "sha": "024ec7a1c75647eeef72221626639d7acad3bb80"
+     }
+    ],
+    "scope": {
+     "video": "section-zero",
+     "unit": "unit-01",
+     "segment": "",
+     "scene": "",
+     "beat": ""
+    },
+    "target_files": [
+     "plans/job_instances/AB-SPEC-U01-ravi-R4.files/ab_spec.json",
+     "plans/job_instances/AB-SPEC-U01-ravi-R4.files/submit.md",
+     "plans/job_instances/AB-SPEC-U01-ravi-R4.md"
+    ],
+    "target_paths": [],
+    "may_create_paths": [
+     "/delivery",
+     "/variants",
+     "/metric",
+     "/decision_rule",
+     "/hadi_ref",
+     "/pointer",
+     "/ab_region"
+    ],
+    "spec_file": "plans/job_instances/AB-SPEC-U01-ravi-R4.files/ab_spec.json",
+    "hadi_ref": "HADI-AB-IN-PLAYER-UX-20261219-2308",
+    "pointer": "/unit/scenes/0",
+    "lead_inbox": "inbox_ravi"
+   }
+  },
+  {
+   "type": "AB-SPEC",
+   "fill": {
+    "instance_id": "AB-SPEC-U01-noema-R4",
+    "side": "noema",
+    "run_kind": "test",
+    "accept_output": false,
+    "priority": 3,
+    "objective": "AB-SPEC v5 test round R4 (noema): Unit 1 opening scene region U1-S1 beats B001-B004: A = current main, B = curl arrow restyled to WORDS letter look, whole-scene packet, played in-film with three-circle countdown from first frame (region starts at film 0, no 5 s lead-in), default A, post-region jump-back; no separate links. Same input both sides: Hadi 2026-12-19 23:08/23:11 in-film A/B rule pinned in source. accept_output false.",
+    "source": [
+     {
+      "path": "plans/_hadi_feedback/HADI-AB-IN-PLAYER-UX-20261219-2308.md",
+      "sha": "32d83ae4dd172d39610f66085252ad3136fc6ccd"
+     },
+     {
+      "path": "plans/context/units/unit-01/unit-01-APPROVED-v9.pdf",
+      "sha": "99451b012f82a01683fd78cfeff7a1b435e1dbc7"
+     },
+     {
+      "path": "plans/context/STANDARDS.json",
+      "sha": "024ec7a1c75647eeef72221626639d7acad3bb80"
+     }
+    ],
+    "scope": {
+     "video": "section-zero",
+     "unit": "unit-01",
+     "segment": "",
+     "scene": "",
+     "beat": ""
+    },
+    "target_files": [
+     "plans/job_instances/AB-SPEC-U01-noema-R4.files/ab_spec.json",
+     "plans/job_instances/AB-SPEC-U01-noema-R4.files/submit.md",
+     "plans/job_instances/AB-SPEC-U01-noema-R4.md"
+    ],
+    "target_paths": [],
+    "may_create_paths": [
+     "/delivery",
+     "/variants",
+     "/metric",
+     "/decision_rule",
+     "/hadi_ref",
+     "/pointer",
+     "/ab_region"
+    ],
+    "spec_file": "plans/job_instances/AB-SPEC-U01-noema-R4.files/ab_spec.json",
+    "hadi_ref": "HADI-AB-IN-PLAYER-UX-20261219-2308",
+    "pointer": "/unit/scenes/0",
+    "lead_inbox": "inbox_noema"
+   }
+  }
+ ]
 }

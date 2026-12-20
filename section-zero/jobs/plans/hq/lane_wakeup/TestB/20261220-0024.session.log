@@ -1,0 +1,27 @@
+session_id: testb-worker-20261220-0024-36240d74efac
+00:25:03 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; ls -t plans/hq/lane_wakeup/TestB/ | head -8
+00:25:14 step 1 EXIT 0 fetch done, prev lane files listed
+00:25:23 step 2 RUN git -C ~/workspace/section-zero/repo branch -r | head; head -20 plans/hq/lane_wakeup/TestB/20261220-0004.md; head -20 plans/hq/lane_wakeup/TestB/20261220-0004-resp.md
+00:25:23 step 2 EXIT 0 prev pair 0004 present
+00:25:37 step 3 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+00:25:40 step 3 EXIT 0 asks seen/open/lens read
+00:25:49 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0024 --side ravi --claim
+00:28:34 step 4 EXIT see lane_exit above picker output captured
+00:28:46 step 5 RUN read instructions file ~/workspace/scratch/claims/TestB-0024-PDF-LEGIBILITY-U1-noema-R58.md in full
+00:29:06 step 6 RUN ls plans/job_instances/PDF-LEGIBILITY-U1-noema-R58.md plans/job_instances/PDF-LEGIBILITY-U1-ravi-R58.md; sed -n 1,120p instance; find plans/job_types -name PDF-LEGIBILITY.md
+00:29:06 step 6 EXIT 0 instance/type located
+00:29:46 step 7 RUN read type body PDF-LEGIBILITY v18 + history files + anchor records + pdf info/sha
+00:29:47 step 7 EXIT 0 records/pdf read
+00:30:47 step 8 RUN pdftoppm -png -scale-to-x 400 -scale-to-y -1 pdf render_prefix; rename zero-padded; verify widths
+00:30:54 step 8 EXIT 0 16 renders at 400px
+00:32:15 step 9 RUN write checklist.json + submit.md; jobs.py --help
+00:32:18 step 9 EXIT 0 checklist+submit written
+00:32:33 step 10 RUN python3 plans/core/jobs/jobs.py run-checks PDF-LEGIBILITY-U1-noema-R58
+00:32:40 step 10 EXIT see checks_exit deliverable checks run
+00:33:01 step 11 RUN python3 plans/core/jobs/jobs.py seal PDF-LEGIBILITY-U1-noema-R58 --by TestB-0024 --output plans/job_instances/PDF-LEGIBILITY-U1-noema-R58/checklist.json
+00:33:31 step 11 EXIT see seal_exit sealed
+00:34:02 DECIDE balloon p2-p5 caption 5px@400 from viewed renders, p16 10px, text/timeline p1,p6-p15 no_lettering; partner checklist not read (blind pair)
+00:34:03 step 12 RUN write TLDR plans/hq/lane_wakeup/TestB/20261220-0024.md and jobcommit TLDR-B0024
+00:34:11 step 12 EXIT 0 TLDR written, queueing jobcommit
+00:34:42 step 13 RUN jobcommit TLDR-B0024 retry with instance+deliverables+submit+anchor-record (refusal exit35 named them)
+00:34:49 step 13 EXIT see jobcommit_exit TLDR commit queued/refused

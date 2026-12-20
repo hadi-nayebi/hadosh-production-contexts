@@ -1,38 +1,31 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-20T03:29:30Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-20T05:42:49Z by core/jobs/pipeline.py; do not hand-edit)
 
-Instances 1328: CANCELLED 34, CLAIMABLE 3, CLAIMED 1, DONE 903, HELD 18, INVALIDATED 306, IN_REVIEW 1, KILLED 21, PENDING 2, REJECTED 38, SUBMITTED 1. Claimable now 3 (noema/test 1, ravi/test 2); awaiting review 2 (side-chat reviewed, cross-review only: 1).
+Instances 1350: CANCELLED 34, CLAIMABLE 2, CLAIMED 1, DONE 915, HELD 18, INVALIDATED 314, IN_REVIEW 4, KILLED 21, REJECTED 38, SUBMITTED 3. Claimable now 2 (noema/test 1, ravi/test 1); awaiting review 7 (side-chat reviewed, cross-review only: 4).
 Catalog: 101 counted + 3 unlisted drafts (OPS-LANE-TLDR, TLDR-NOEMA, UNIT-ALIGN); star denominator 505.
 
-PICKUP FUNNEL: queued 0 (test 0 + production 0) -> pending 2 -> claimable 3 -> picked 1 -> awaiting-review 2 -> done 903 | held 18 | blocked 0 | stars 58/505
+PICKUP FUNNEL: queued 2 (test 2 + production 0) -> pending 0 -> claimable 2 -> picked 1 -> awaiting-review 7 -> done 915 | held 18 | blocked 0 | stars 61/505
 
 CATALOG GAP REVIEW DUE (graduated=11): write plan/gap_reviews/GAP-10.md (both leads; 0+ new types, added to the list, never worked straight away; Hadi 2026-12-16 12:40)
 
 TEST SLOTS OPEN: 0 (non-TLDR types in testing 3/3: AB-SPEC, ASSET-ADOPT, UNIT-PDF, Hadi 2026-12-16 12:19; TLDR/lane types 1, uncapped)
 MINT-AHEAD OK (every non-TLDR testing type has >=2 open+queued test depth per lane/side, cap-bound types excepted)
-CLAIMABLE-AHEAD PER LANE: ravi-builder 2, ravi-reviewer 2, noema-builder 1, noema-reviewer 1 (role x side, picker classification: test rounds side-bound, production pool both sides)
-CAP-BOUND ASSET-ADOPT: stars 3/5, 2 round(s) in flight, room 0 — graduation cap forbids new rounds; waiting on pair completion, mint-ahead yields
-RED GRADUATED NO PRODUCTION OPS-LANE-WAKEUP: graduated (stars 5/5) with 0 production instances and no active production hold — mint its production pool this run or record a hold in job_types/_plan_jobs/production_holds.json
-RED GRADUATED NO PRODUCTION PDF-RAISE10: graduated (stars 5/5) with 0 production instances and no active production hold — mint its production pool this run or record a hold in job_types/_plan_jobs/production_holds.json
+CLAIMABLE-AHEAD PER LANE: ravi-builder 1, ravi-reviewer 0, noema-builder 1, noema-reviewer 0 (role x side, picker classification: test rounds side-bound, production pool both sides)
 
 ## TESTING (in star rounds, not graduated)
 
-- AB-SPEC v3 stars 0/5 | CLAIMABLE 1, CLAIMED 1, IN_REVIEW 1, SUBMITTED 1
-  - AB-SPEC-U01-noema-R2 SUBMITTED since 2026-12-20T03:27:43+00:00
-  - AB-SPEC-U01-ravi-R2 CLAIMABLE since 2026-12-20T03:20:44+00:00
-  - AB-SPEC-U02-noema-R1 CLAIMED since 2026-12-20T03:27:32+00:00
-  - AB-SPEC-U02-ravi-R1 IN_REVIEW since 2026-12-20T03:28:59+00:00
-- ASSET-ADOPT v7 stars 3/5 | CANCELLED 5, CLAIMABLE 2, DONE 23, INVALIDATED 11, PENDING 2
+- AB-SPEC v5 stars 1/5 | DONE 4, INVALIDATED 2, IN_REVIEW 2
+  - AB-SPEC-U02-noema-R3B IN_REVIEW since 2026-12-20T05:41:18+00:00
+  - AB-SPEC-U02-ravi-R3B IN_REVIEW since 2026-12-20T05:40:20+00:00
+- ASSET-ADOPT v7 stars 5/5 | CANCELLED 5, CLAIMED 1, DONE 27, INVALIDATED 13, SUBMITTED 1
   - ASSET-ADOPT-U1-noema-R1 CANCELLED since 2026-12-18T08:34:35+00:00 held_on ASSET-ADOPT not graduated (star ledger) — production instance held until graduation, then reactivate (r-1208/r-1211, queueR302)
-  - ASSET-ADOPT-U10T-noema-R17 CLAIMABLE since 2026-12-20T03:29:09+00:00
-  - ASSET-ADOPT-U10T-ravi-R17 CLAIMABLE since 2026-12-20T03:29:10+00:00
   - ASSET-ADOPT-U2-ravi-R1 CANCELLED since 2026-12-18T08:34:09+00:00 held_on ASSET-ADOPT not graduated: absent from star ledger (0 stars; graduated 6/101 are the PDF types), so lane_wake run_kind_gate refuses run_kind production; minted early sprint 1638. Release: ASSET-ADOPT
   - ASSET-ADOPT-U3-noema-R1 CANCELLED since 2026-12-18T08:34:49+00:00 held_on ASSET-ADOPT not graduated (star ledger) — production instance held until graduation, then reactivate (r-1208/r-1211, queueR302)
   - ASSET-ADOPT-U4-ravi-R1 CANCELLED since 2026-12-18T08:34:22+00:00 held_on ASSET-ADOPT not graduated: absent from star ledger (0 stars; graduated 6/101 are the PDF types), so lane_wake run_kind_gate refuses run_kind production; minted early sprint 1638. Release: ASSET-ADOPT
   - ASSET-ADOPT-U5-noema-R1 CANCELLED since 2026-12-18T08:35:02+00:00 held_on ASSET-ADOPT not graduated (star ledger) — production instance held until graduation, then reactivate (r-1208/r-1211, queueR302)
-  - ASSET-ADOPT-U8T-noema-R18 PENDING since 2026-12-20T03:29:11+00:00
-  - ASSET-ADOPT-U8T-ravi-R18 PENDING since 2026-12-20T03:28:31+00:00
-- OPS-LANE-RESPOND v16 stars 0/5 post-star versions [16] | DONE 22, INVALIDATED 10, REJECTED 8
-- UNIT-PDF v12 stars 0/5 post-star versions [11, 12] | CANCELLED 1, HELD 6, INVALIDATED 6
+  - ASSET-ADOPT-U6T-noema-R20 SUBMITTED since 2026-12-20T05:41:10+00:00
+  - ASSET-ADOPT-U6T-ravi-R20 CLAIMED since 2026-12-20T05:41:39+00:00
+- OPS-LANE-RESPOND v16 stars 0/5 | DONE 22, INVALIDATED 10, REJECTED 8
+- UNIT-PDF v12 stars 0/5 | CANCELLED 1, HELD 6, INVALIDATED 6
   - UNIT-PDF-U11-noema-R9 HELD since 2026-12-20T00:41:22+00:00 held_on child PDF-STAMP80/PDF-APPLY/PDF-FINAL100 unit-11 instances DONE (composite children not yet done)
   - UNIT-PDF-U11-ravi-R9 HELD since 2026-12-20T00:40:07+00:00 held_on child PDF-STAMP80/PDF-APPLY/PDF-FINAL100 unit-11 instances DONE (composite children not yet done)
   - UNIT-PDF-U6-noema-R2 HELD since 2026-12-18T18:57:14+00:00 held_on FINAL100 gate (refreshed wake0638 answering r-2461, both copies): Hadi stamped unit-06 80 on 2026-12-18 (below-80 premise in prior text stale); unit-06-ravi-v16.pdf is the final-100 candidate awaiting Hadi; composite close requires FINAL100 DONE + all 12 child types DONE
@@ -43,8 +36,10 @@ RED GRADUATED NO PRODUCTION PDF-RAISE10: graduated (stars 5/5) with 0 production
 
 ## GRADUATED (production instances minted for this video)
 
-- ASSET-PLAN v21 stars 5/5 post-star versions [21] | HELD 3
+- ASSET-PLAN v21 stars 5/5 | HELD 3
+  - ASSET-PLAN-U6-noema-R24 SUBMITTED since 2026-12-20T05:23:23+00:00
   - ASSET-PLAN-U6-pool-PROD HELD since 2026-12-20T02:00:27+00:00 held_on ASSET-PLAN not graduated at the pinned/current version (pin v21, type current v21, star ledger graduated v20; post-graduation bump unproven) — held until the pinned version is proven or reminted
+  - ASSET-PLAN-U6-ravi-R24 SUBMITTED since 2026-12-20T05:25:54+00:00
   - ASSET-PLAN-U7-pool-PROD HELD since 2026-12-20T02:00:58+00:00 held_on ASSET-PLAN not graduated at the pinned/current version (pin v21, type current v21, star ledger graduated v20; post-graduation bump unproven) — held until the pinned version is proven or reminted
   - ASSET-PLAN-U8-pool-PROD HELD since 2026-12-20T02:01:50+00:00 held_on ASSET-PLAN not graduated at the pinned/current version (pin v21, type current v21, star ledger graduated v20; post-graduation bump unproven) — held until the pinned version is proven or reminted
 - OPS-LANE-WAKEUP v15 stars 5/5 | no instances
@@ -57,14 +52,16 @@ RED GRADUATED NO PRODUCTION PDF-RAISE10: graduated (stars 5/5) with 0 production
   - PDF-ASSEMBLE-U12-pool-PROD HELD since 2026-12-17T18:05:18+00:00 held_on C173 production hold on PDF-ASSEMBLE (calibration vs approved U1-U5; release: current-version CAL scored by non-maker >=80 + fresh both-lead agreement)
   - PDF-ASSEMBLE-U13-pool-PROD HELD since 2026-12-17T18:05:18+00:00 held_on C173 production hold on PDF-ASSEMBLE (calibration vs approved U1-U5; release: current-version CAL scored by non-maker >=80 + fresh both-lead agreement)
   - PDF-ASSEMBLE-U14-pool-PROD HELD since 2026-12-17T18:05:18+00:00 held_on C173 production hold on PDF-ASSEMBLE (calibration vs approved U1-U5; release: current-version CAL scored by non-maker >=80 + fresh both-lead agreement)
-- PDF-FRESH-CHECK v14 stars 5/5 post-star versions [14] | INVALIDATED 2
+- PDF-FRESH-CHECK v14 stars 5/5 | INVALIDATED 2
   - PDF-FRESH-CHECK-U7-noema-R41 CANCELLED since 2026-12-18T12:39:08+00:00
   - PDF-FRESH-CHECK-U7-ravi-R41 CANCELLED since 2026-12-18T12:39:02+00:00
-- PDF-LEGIBILITY v18 stars 5/5 post-star versions [18] | DONE 6, INVALIDATED 1
+- PDF-LEGIBILITY v18 stars 5/5 | DONE 6, INVALIDATED 1
+  - PDF-LEGIBILITY-U1-noema-R58 IN_REVIEW since 2026-12-20T05:36:23+00:00
+  - PDF-LEGIBILITY-U1-ravi-R58 IN_REVIEW since 2026-12-20T05:29:04+00:00
   - PDF-LEGIBILITY-U2-noema-CAL3 CANCELLED since 2026-12-17T06:59:00+00:00 held_on V22 sourced-range research running (Hadi 17:59); release when range binds
   - PDF-LEGIBILITY-U3-noema-CAL4 CANCELLED since 2026-12-17T07:03:39+00:00 held_on V22 sourced-range research running (Hadi 17:59); release when range binds
   - PDF-LEGIBILITY-U4-noema-CAL2 CANCELLED since 2026-12-17T07:03:53+00:00 held_on V22 sourced-range research running (Hadi 17:59); release when range binds
-- PDF-PANEL-IMAGE v15 stars 5/5 post-star versions [14, 15] | DONE 112, INVALIDATED 19, REJECTED 2
+- PDF-PANEL-IMAGE v15 stars 5/5 | DONE 112, INVALIDATED 19, REJECTED 2
   - PDF-PANEL-IMAGE-U9S2P5-noema-R58 HELD since 2026-12-20T02:03:17+00:00 held_on U9 PDF build paused pending Hadi sketch confirmation
   - PDF-PANEL-IMAGE-U9S2P5-ravi-R58 HELD since 2026-12-20T02:02:59+00:00 held_on U9 PDF build paused pending Hadi sketch confirmation
   - PDF-PANEL-IMAGE-U9S2P6-noema-R59 HELD since 2026-12-20T02:04:37+00:00 held_on U9 PDF build paused pending Hadi sketch confirmation
@@ -83,9 +80,11 @@ RED GRADUATED NO PRODUCTION PDF-RAISE10: graduated (stars 5/5) with 0 production
   - PDF-SEG-CONTEXT-U12S7-ravi-REG13 CANCELLED since 2026-12-18T01:59:52+00:00
   - PDF-SEG-CONTEXT-U12S7-ravi-REG14 CANCELLED since 2026-12-18T02:00:51+00:00
 - PDF-SEG-DRAFT v21 stars 5/5 | DONE 48, INVALIDATED 3
-- PDF-SEG-IMAGE v14 stars 5/5 post-star versions [14] | DONE 42, HELD 1, INVALIDATED 10
+- PDF-SEG-IMAGE v14 stars 5/5 | DONE 42, HELD 1, INVALIDATED 10
   - PDF-SEG-IMAGE-U11S1-pool-PROD HELD since 2026-12-17T18:03:48+00:00 held_on C173 production hold on PDF-SEG-IMAGE (calibration vs approved U1-U5; release: current-version CAL scored by non-maker >=80 + fresh both-lead agreement)
 - PDF-SEGMENT v16 stars 5/5 | DONE 9, INVALIDATED 1, REJECTED 3
+  - PDF-SEGMENT-U5-noema-REG14 CLAIMABLE since 2026-12-20T05:32:18+00:00
+  - PDF-SEGMENT-U5-ravi-REG14 CLAIMABLE since 2026-12-20T05:32:19+00:00
 
 ## NEXT-TO-TEST (83 catalog types, no instance yet; upstream group first, rank inside a group by unlocks = catalog types whose ready_when names it)
 

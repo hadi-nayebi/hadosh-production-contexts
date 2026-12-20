@@ -223,16 +223,29 @@ def _run_git(repo, args):
                           text=True, errors='replace')
 
 
+_GIT_CACHE = {}
+
+
 def git(repo, *args, _sleep=None):
     # TLDR-1249g: 4 tries / ~3s of backoff lost to a concurrent depth-1500
     # fetch holding FETCH_HEAD (12:49 wake demand_stat crash; this ledger
     # crashed the same way minutes later in pin_ref). 10 tries, capped
     # 1.5s sleeps = ~12s window; genuine misses still raise at once.
+    # A-1582: read-only calls at a pinned sha are immutable, so cache them
+    # in-process -- main/load_git/catalog_info each re-walked the same
+    # ls-tree/log under load. FETCH_HEAD is mutable, never cached.
+    cacheable = args and args[0] in ('ls-tree', 'log', 'show', 'rev-parse') \
+        and not any('FETCH_HEAD' in str(a) for a in args)
+    key = (repo, args)
+    if cacheable and key in _GIT_CACHE:
+        return _GIT_CACHE[key]
     import time
     _sleep = _sleep or time.sleep
     for attempt in range(10):
         r = _run_git(repo, args)
         if r.returncode == 0:
+            if cacheable:
+                _GIT_CACHE[key] = r.stdout
             return r.stdout
         if attempt < 9 and any(t in (r.stderr or '') for t in TRANSIENT):
             _sleep(min(0.5 * (attempt + 1), 1.5))
@@ -252,27 +265,60 @@ def batch_show(repo, specs, runner=None, raw=False):
     if runner is None:
         # blob:none mirror: a fresh FETCH_HEAD's blobs are not local, and cat-file
         # lazy-fetches each one in its own round trip (measured: 88.8 s for one
-        # batch). rev-parse resolves <rev>:<path> through trees only (no blob
-        # fetch); one prefetch then makes every read local.
-        pspecs = [x for x in specs if ':' in x]
-        rp = subprocess.run(['git', '-C', repo, 'rev-parse', *pspecs], capture_output=True, text=True)
-        if rp.returncode == 0:
-            shas = dict(zip(pspecs, rp.stdout.split()))
-            shas.update({x: x for x in specs if ':' not in x})
-            prefetch_blobs(repo, list(shas.values()))
-            # A sha absent from the mirror (a pin to a blob that never reached
-            # origin, e.g. an unlanded local edit) costs ~20 s of CPU per lookup
-            # here: git scans every pack (495 packs, auto-gc blocked by gc.log)
-            # then re-prepares and lazy-fetches. Answer those None without asking.
+        # batch). cat-file --batch-check resolves <rev>:<path> through trees
+        # only (no blob fetch) and, unlike one rev-parse for all specs, a
+        # single missing path does not fail the whole batch into the lazy
+        # path (A-1582: _refbytes paths that moved did exactly that).
+        # A-1582 profile (2026-12-19 23:29 EST, load ~6-12): the old code
+        # also re-fetched every sha over the network and re-scanned every
+        # local object (~3 s) on EVERY batch_show call -- 16 scans = 44.7 s
+        # and 14 fetches = 31 s of the first 92 subprocesses, before the
+        # per-type version histories even finished; run killed at 240 s.
+        # Local-first instead: cached object set, prefetch only the shas
+        # actually missing, refresh the cache only after a prefetch.
+        # A-1582 root cause (2026-12-19 23:49 EST): --batch-check WITHOUT
+        # GIT_NO_LAZY_FETCH lazy-fetches promised blobs spec by spec in
+        # this blob:none mirror (child burned 29 s CPU in 4 min on the
+        # 1,340 instance specs, all already local; same batch with
+        # GIT_NO_LAZY_FETCH=1: 2.3 s wall). Every cat-file read here is
+        # local-only; prefetch_blobs is the one explicit network path.
+        # Bare sha specs are their own resolution -- batch-check on a
+        # missing bare sha would answer 'missing' and skip the prefetch.
+        env = {**os.environ, 'GIT_NO_LAZY_FETCH': '1'}
+        pspecs = [x for x in specs if not re.fullmatch(r'[0-9a-f]{40}', x)]
+        bc = subprocess.run(['git', '-C', repo, 'cat-file', '--batch-check=%(objectname)'],
+                            input='\n'.join(pspecs) + '\n' if pspecs else '',
+                            capture_output=True, text=True, errors='replace', env=env)
+        if bc.returncode == 0 and len(bc.stdout.splitlines()) == len(pspecs):
+            shas = {x: x for x in specs if re.fullmatch(r'[0-9a-f]{40}', x)}
+            for x, ln in zip(pspecs, bc.stdout.splitlines()):
+                tok = ln.split()
+                shas[x] = tok[0] if tok and re.fullmatch(r'[0-9a-f]{40}', tok[0]) else None
             have = local_objects(repo)
             if have is not None:
-                gone = [x for x in specs if shas.get(x) and shas[x] not in have]
-                specs = [x for x in specs if x not in gone]
+                missing = [v for v in shas.values()
+                           if v and v not in have and v not in _PREFETCH_TRIED]
+                if missing:
+                    # Mark tried only when the fetch machinery worked
+                    # (rc >= 0: bisect isolated any bad pins); a lock or
+                    # network failure must retry on the next batch, never
+                    # answer a good blob None for the rest of the run.
+                    if prefetch_blobs(repo, missing) >= 0:
+                        _PREFETCH_TRIED.update(missing)
+                    have = local_objects(repo, refresh=True) or have
+                # A sha still absent (a pin to a blob that never reached
+                # origin, e.g. an unlanded local edit) costs ~20 s of CPU
+                # per lookup here: git scans every pack then lazy-fetches.
+                # Answer those None without asking.
+                gone = [x for x in specs if not shas.get(x) or shas[x] not in have]
+                keep = [x for x in specs if x not in gone]
                 miss = {x: None for x in gone}
-                return {**miss, **batch_show(repo, specs, runner=lambda inp: subprocess.run(
-                    ['git', '-C', repo, 'cat-file', '--batch'], input=inp, capture_output=True), raw=raw)} if specs else miss
+                return {**miss, **batch_show(repo, keep, runner=lambda inp: subprocess.run(
+                    ['git', '-C', repo, 'cat-file', '--batch'], input=inp, capture_output=True,
+                    env={**os.environ, 'GIT_NO_LAZY_FETCH': '1'}), raw=raw)} if keep else miss
     run = runner or (lambda inp: subprocess.run(['git', '-C', repo, 'cat-file', '--batch'],
-                                                input=inp, capture_output=True))
+                                                input=inp, capture_output=True,
+                                                env={**os.environ, 'GIT_NO_LAZY_FETCH': '1'}))
     r = run(('\n'.join(specs) + '\n').encode())
     if r.returncode != 0:
         raise subprocess.CalledProcessError(r.returncode, ['git', 'cat-file', '--batch'], r.stdout, r.stderr)
@@ -290,16 +336,34 @@ def batch_show(repo, specs, runner=None, raw=False):
     return got
 
 
-def local_objects(repo, runner=None):
+_LOCAL_OBJECTS = {}
+_PREFETCH_TRIED = set()  # shas already prefetched this run: a pin that never
+# reached origin stays missing, and re-asking every batch would re-run the
+# bisect fetches + all-objects rescan it was meant to avoid (A-1582).
+
+
+def local_objects(repo, runner=None, refresh=False):
     """Every object id present in the mirror's packs/loose store, without any
-    lazy fetch (~0.1 s for ~99k objects). None if git cannot list them."""
+    lazy fetch. None if git cannot list them. Cached per repo for the run
+    (A-1582: the scan measured 1.2-5.0 s under load, not ~0.1 s, and
+    batch_show called it once per batch); refresh=True after a prefetch
+    that may have added objects. A stale cache only ever costs one
+    redundant prefetch of a sha an external fetch already landed, never a
+    wrong answer: batch_show refreshes after prefetching its missing set
+    before classifying anything gone."""
+    if runner is None and not refresh and repo in _LOCAL_OBJECTS:
+        return _LOCAL_OBJECTS[repo]
     run = runner or (lambda: subprocess.run(['git', '-C', repo, 'cat-file', '--batch-all-objects',
-                                              '--batch-check=%(objectname)'], capture_output=True, text=True))
+                                              '--batch-check=%(objectname)'], capture_output=True, text=True,
+                                             env={**os.environ, 'GIT_NO_LAZY_FETCH': '1'}))
     try:
         r = run()
-        return set(r.stdout.split()) if r.returncode == 0 else None
+        have = set(r.stdout.split()) if r.returncode == 0 else None
     except Exception:
-        return None
+        have = None
+    if runner is None and have is not None:
+        _LOCAL_OBJECTS[repo] = have
+    return have
 
 
 def prefetch_blobs(repo, shas, runner=None):
@@ -315,7 +379,19 @@ def prefetch_blobs(repo, shas, runner=None):
     try:
         r = run(['git', '-C', repo, '-c', 'fetch.negotiationAlgorithm=noop', 'fetch', '-q', '--no-tags',
                  '--no-write-fetch-head', '--recurse-submodules=no', 'origin', *shas])  # no --filter: blob:none drops explicitly wanted blobs too (measured: cat-file still lazy-fetched)
-        return len(shas) if r.returncode == 0 else -1
+        if r.returncode == 0:
+            return len(shas)
+        # A-1582: one pin sha that never reached origin fails the WHOLE
+        # fetch (rc128, measured twice in one run), so every good blob in
+        # the batch stayed missing and batch_show answered None for it.
+        # Bisect only on that exact error -- never on a lock/network
+        # failure, where splitting would multiply fetches under load.
+        err = (r.stderr or b'').decode(errors='replace') if isinstance(r.stderr, bytes) else str(r.stderr or '')
+        if len(shas) > 1 and ("couldn't find remote ref" in err or 'not our ref' in err):
+            mid = len(shas) // 2
+            return (max(prefetch_blobs(repo, shas[:mid], runner=runner), 0)
+                    + max(prefetch_blobs(repo, shas[mid:], runner=runner), 0))
+        return -1
     except Exception:
         return -1
 
@@ -339,7 +415,12 @@ def front_matter(text):
     m = re.match(r'---\n(.*?)\n---', text, re.S)
     body = m.group(1) if m else text
     try:
-        d = yaml.safe_load(body)
+        # A-1582: pure-Python safe_load of 1,340 instance front matters
+        # measured 72.8 s under load; CSafeLoader 11.8 s with identical
+        # results on every instance (repr-compared). Fall back where
+        # libyaml is absent.
+        d = yaml.load(body, Loader=yaml.CSafeLoader) if getattr(yaml, '__with_libyaml__', False) \
+            else yaml.safe_load(body)
         if isinstance(d, dict):
             return d
     except yaml.YAMLError:
@@ -469,7 +550,8 @@ def parse_attempt(fm):
             if fm.get('reassigned_from') else None),
         # MAIN-1950r: the side chat's own review (side_review.py stamp) — shown, never a star:
         # only an other-side review in `reviews` (review_ok) closes a round.
-        'side_review': (lambda sr: {'by': str(sr.get('by')), 'verdict': verdict_str(sr.get('verdict', '')), 'at': ts(sr.get('at'))}
+        'side_review': (lambda sr: {'by': str(sr.get('by')), 'verdict': verdict_str(sr.get('verdict', '')), 'at': ts(sr.get('at')),
+                                     'independent': sr.get('independent')}  # A-1591: maker-lane stamp is non-independent, never star evidence
                         if isinstance(sr, dict) and sr.get('by') else None)(fm.get('side_review')),
         # D64 claim-deadline (r-1476): who actually MADE this copy.
         # paired_makers is the evidence field; run_by_other_side marks a
@@ -663,12 +745,28 @@ def round_key(inst_id):
     return prefix + '|' + suf
 
 
+def ravi_lane_pair(a, b):
+    """A-1582: two -ravi- copies are a two-sided round when two different
+    proven Ravi maker lanes made them (Context=A, Reviews/TestB=B) and
+    both completed at/after RAVI_ONLY_CUTOFF. Before the ruling, or with
+    one maker lane / an unproven maker, ravi+ravi never pairs -- the old
+    pairing required a noema-labelled second copy, so a genuine
+    Context-vs-TestB round could never star."""
+    if a.get('side') != 'ravi' or b.get('side') != 'ravi':
+        return False
+    if not (a.get('done') and b.get('done')
+            and min(a['done'], b['done']) >= RAVI_ONLY_CUTOFF):
+        return False
+    la, lb = maker_lane(a), maker_lane(b)
+    return bool(la and lb and la != lb)
+
+
 def pending_other_side(attempts):
     """STARPAIR: DONE copies whose round key has no DONE copy on the other
     side yet -- waiting for the other side, not failed."""
     live = [a for a in attempts if a['lifecycle'] == 'DONE' and a['done']]
     def partner(a, b):
-        return b['side'] != a['side'] and (
+        return (b['side'] != a['side'] or ravi_lane_pair(a, b)) and (
             round_key(b['instance']) == round_key(a['instance'])
             or (norm_side_input(b['input']) == norm_side_input(a['input']) and b['version'] == a['version']))
     return [a['instance'] for a in live if not any(partner(a, b) for b in live)]
@@ -752,7 +850,8 @@ def rounds_for(attempts):
         # reviewed) while noema-R13 sat CLAIMABLE and ravi-R8's only review was
         # same-side. Number only, so redo/variant suffixes (R1-R, R4C) still pair
         # within their round; ids with no round number pair as before.
-        opp = [b for b in live if b['side'] != a['side'] and b['instance'] not in used
+        opp = [b for b in live if (b['side'] != a['side'] or ravi_lane_pair(a, b))
+               and b['instance'] not in used
                and b['done'] <= a['done'] and b['instance'] != a['instance']
                and not (round_number(a['instance']) and round_number(b['instance'])
                         and round_number(a['instance']) != round_number(b['instance']))]
@@ -773,7 +872,7 @@ def rounds_for(attempts):
         # P1-ravi while P1-noema exists).
         same = [b for b in same if round_key(b['instance']) == round_key(a['instance'])
                 or not any(c['side'] == a['side'] and c['instance'] not in used
-                           and c['instance'] != a['instance']
+                           and c['instance'] not in (a['instance'], b['instance'])
                            and round_key(c['instance']) == round_key(b['instance'])
                            and norm_side_input(c['input']) == norm_side_input(b['input'])
                            and c['version'] == b['version'] for c in live)]
@@ -827,10 +926,11 @@ def rounds_for(attempts):
     return rounds
 
 
-def version_history(repo, ref, typ, group):
+def version_history(repo, ref, typ, group, bodies=None, rows_by_path=None):
     hist = []
     for _id in [typ] + legacy_ids(typ):
-        _version_history_path(repo, ref, f'{PREFIX}job_types/{group}/{_id}.md', hist)
+        _version_history_path(repo, ref, f'{PREFIX}job_types/{group}/{_id}.md', hist,
+                              bodies=bodies, rows_by_path=rows_by_path)
     hist.sort()
     first = {}
     for t, v in hist:
@@ -838,12 +938,45 @@ def version_history(repo, ref, typ, group):
     return first  # version -> first time seen in git (legacy-id file history included)
 
 
-def _version_history_path(repo, ref, path, hist):
+def _version_rows(repo, ref, path):
     out = git(repo, 'log', ref, '--format=%H %cI', '--', path)
-    rows = [line.split(' ', 1) for line in out.splitlines() if ' ' in line]
-    bodies = batch_show(repo, [f'{h}:{path}' for h, _ in rows])
-    for h, t in rows:
-        body = bodies.get(f'{h}:{path}')
+    return [line.split(' ', 1) for line in out.splitlines() if ' ' in line]
+
+
+def parse_version_log(out, wanted):
+    """{path: [(commit, time, blob_sha)]} from one `git log --raw` over
+    the wanted type-file paths (A-1582: 18 per-path history walks -> one,
+    and --raw carries the new blob sha, so bodies fetch by bare sha with
+    no <commit>:<path> resolution -- batch-check resolving thousands of
+    historical specs against ~495 packs burned 35 s CPU and stalled a
+    rerun past 6 min under load). Deletions (new sha all-zero) skipped."""
+    rows = {path: [] for path in wanted}
+    cur = None
+    for line in out.splitlines():
+        if line.startswith('@@'):
+            cur = line[2:].split(' ', 1)
+        elif cur and line.startswith(':'):
+            meta, _, path = line.partition('\t')
+            parts = meta.split()
+            if len(parts) >= 4 and path.strip() in rows \
+                    and re.fullmatch(r'[0-9a-f]{40}', parts[3]) \
+                    and set(parts[3]) != {'0'}:
+                row = (cur[0], cur[1], parts[3])
+                if row not in rows[path.strip()]:
+                    rows[path.strip()].append(row)
+    return rows
+
+
+def _version_history_path(repo, ref, path, hist, bodies=None, rows_by_path=None):
+    rows = (rows_by_path or {}).get(path)
+    if rows is None:
+        rows = _version_rows(repo, ref, path)
+    if bodies is None:
+        bodies = batch_show(repo, [r[2] if len(r) > 2 else f'{r[0]}:{path}' for r in rows])
+    for row in rows:
+        h, t = row[0], row[1]
+        key = row[2] if len(row) > 2 else f'{h}:{path}'
+        body = bodies.get(key)
         if body is None:
             continue
         m = re.search(r'^version:\s*(\d+)', body, re.M)
@@ -851,17 +984,26 @@ def _version_history_path(repo, ref, path, hist):
             hist.append((ts(t), int(m.group(1))))
 
 
-def review_files(repo, ref, typ, since):
-    out = git(repo, 'log', ref, '--name-only', '--format=@@%cI', '--',
-              *[f'{PREFIX}job_types/_reviews/{_id}-*' for _id in [typ] + legacy_ids(typ)])
+def parse_review_log(out, typ, since):
+    """Review-file first-seen times for one type from a --name-only log
+    over _reviews/. Prefix is '<TYPE>-' (or a legacy id), so PDF-SEGMENT
+    never captures PDF-SEG-CONTEXT files and vice versa."""
+    prefixes = tuple(f'{_id}-' for _id in [typ] + legacy_ids(typ))
     seen, t = {}, None
     for line in out.splitlines():
         if line.startswith('@@'):
-            t = ts(line[2:]); continue
-        if line.strip():
-            seen.setdefault(line.strip().split('/')[-1], t)  # log is newest first -> keep oldest
-            seen[line.strip().split('/')[-1]] = t
+            # '@@<time>' (review-only log) or '@@<hash> <time>' (shared walk)
+            t = ts(line[2:].split()[-1]); continue
+        name = line.strip().split('/')[-1].split('\t')[-1]
+        if name.startswith(prefixes):
+            seen[name] = t  # log is newest first -> last write is oldest
     return sorted((n, t) for n, t in seen.items() if t and (since is None or t >= since))
+
+
+def review_files(repo, ref, typ, since):
+    out = git(repo, 'log', ref, '--name-only', '--format=@@%cI', '--',
+              *[f'{PREFIX}job_types/_reviews/{_id}-*' for _id in [typ] + legacy_ids(typ)])
+    return parse_review_log(out, typ, since)
 
 
 # ---------------------------------------------------------------- ledger
@@ -1216,20 +1358,34 @@ def blob_sha256(repo, cache):
     def resolve(sha):
         if sha not in cache:
             r = subprocess.run(['git', '-C', repo, 'cat-file', 'blob', sha],
-                               capture_output=True)
+                               capture_output=True,
+                               env={**os.environ, 'GIT_NO_LAZY_FETCH': '1'})
             cache[sha] = hashlib.sha256(r.stdout).hexdigest() if r.returncode == 0 else None
         return cache[sha]
     return resolve
 
+def ls_tree_blobs(repo, ref, path):
+    """{path: blob_sha} for one tree level. A-1582: bodies then fetch by
+    bare sha; resolving <ref>:<path> per file in batch-check is the stall."""
+    out = {}
+    for ln in git(repo, 'ls-tree', ref, path).splitlines():
+        meta, _, pth = ln.partition('\t')
+        parts = meta.split()
+        if len(parts) >= 3 and parts[1] == 'blob':
+            out[pth] = parts[2]
+    return out
+
+
 def load_git(repo, ref):
-    names = git(repo, 'ls-tree', '--name-only', ref, f'{PREFIX}job_instances/').split()
+    _inst = ls_tree_blobs(repo, ref, f'{PREFIX}job_instances/')
+    names = sorted(_inst)
     by = {}
     types = {t for _, t, _ in JOBS}
-    _bodies = batch_show(repo, [f'{ref}:{p}' for p in names if p.endswith('.md')])
+    _bodies = batch_show(repo, [_inst[p] for p in names if p.endswith('.md')])
     for p in names:
         if not p.endswith('.md'):
             continue
-        _txt = _bodies.get(f'{ref}:{p}')
+        _txt = _bodies.get(_inst[p])
         if _txt is None:
             raise subprocess.CalledProcessError(128, ['git', 'show', f'{ref}:{p}'], '', 'missing in batch')
         fm = front_matter(_txt)
@@ -1239,12 +1395,13 @@ def load_git(repo, ref):
             by.setdefault(a['type'], []).append(a)
     # C145: seal verdicts live in submit notes (judge types: verdict/fail_count).
     for inbox in ('hq/inbox_ravi/', 'hq/inbox_noema/'):
-        try: notes = git(repo, 'ls-tree', '--name-only', ref, PREFIX + inbox).split()
-        except Exception: notes = []
-        _nb = batch_show(repo, [f'{ref}:{x}' for x in notes if x.endswith('-submit.md')])
+        try: _notes = ls_tree_blobs(repo, ref, PREFIX + inbox)
+        except Exception: _notes = {}
+        notes = sorted(_notes)
+        _nb = batch_show(repo, [_notes[x] for x in notes if x.endswith('-submit.md')])
         for np_ in notes:
             if not np_.endswith('-submit.md'): continue
-            body = _nb.get(f'{ref}:{np_}')
+            body = _nb.get(_notes[np_])
             if body is None: continue
             mi = re.search(r'^instance:\s*(\S+)', body, re.M)
             mv = re.search(r'^verdict:\s*(\S+)', body, re.M)
@@ -1289,20 +1446,42 @@ def load_git(repo, ref):
                 lambda sha, a=a: resolve(sha) if any(
                     path in sha256_paths and pin == sha
                     for path, pin in a['input']) else None)
-    _refbytes = batch_show(repo, [f'{ref}:{p}' for p in _p64], raw=True)
+    _refbytes = batch_show(repo, sorted(set(_refblobs.values())), raw=True)
     def _fetch(path):
-        k = f'{ref}:section-zero/jobs/{path}'
-        if k in _refbytes:
-            return _refbytes[k]
-        r = subprocess.run(['git', '-C', repo, 'show', k], capture_output=True)
-        return r.stdout if r.returncode == 0 else None
+        # Bytes at the pinned ref via its ls-tree blob sha; a path absent
+        # at ref answers None (never a lazy-fetching git show: A-1582).
+        return _refbytes.get(_refblobs.get(f'section-zero/jobs/{path}'))
     for atts in by.values():
         canonicalise_inputs(atts, _fetch)
+    # A-1582: per-type version histories each ran their own batch_show
+    # (fetch + all-objects scan apiece) and per-type review logs each
+    # walked the full history -- 18 types x ~5-9 s under load. Collect
+    # every type-file row first, fetch all bodies in ONE batch, and walk
+    # the _reviews history once. Per-path git log semantics unchanged.
+    wanted = []
+    for _, typ, grp in JOBS:
+        for _id in [typ] + legacy_ids(typ):
+            path = f'{PREFIX}job_types/{grp}/{_id}.md'
+            if path not in wanted:
+                wanted.append(path)
+    # --diff-merges=first-parent: a version introduced by a merge commit
+    # still shows (plain --raw omits merge diffs); on this linear
+    # history (0 merges in the 1500-deep mirror) it changes nothing.
+    # One history walk for both version rows and review files (A-1582:
+    # each walk is minutes of wall under load, seconds of CPU).
+    history_log = git(repo, 'log', ref, '--diff-merges=first-parent', '-m',
+                      '--raw', '--format=@@%H %cI', '--',
+                      *wanted, f'{PREFIX}job_types/_reviews/')
+    rows_by_path = parse_version_log(history_log, wanted)
+    specs = [sha for rows in rows_by_path.values() for _, _, sha in rows]
+    bodies = batch_show(repo, specs)
+    review_log = history_log
     vers, revs = {}, {}
     for _, typ, grp in JOBS:
-        vers[typ] = version_history(repo, ref, typ, grp)
+        vers[typ] = version_history(repo, ref, typ, grp,
+                                    bodies=bodies, rows_by_path=rows_by_path)
         first = min([start_of(a) for a in by.get(typ, []) if start_of(a)], default=None)
-        revs[typ] = review_files(repo, ref, typ, first)
+        revs[typ] = parse_review_log(review_log, typ, first)
     return by, vers, revs
 
 
@@ -1761,8 +1940,17 @@ def selftest():
         subprocess.run(['git', '-C', td, '-c', 'user.email=t@t', '-c',
                         'user.name=t', 'commit', '-qm', 'bin'], check=True)
         out = git(td, 'show', 'HEAD:bin.dat')
+        # A-1582: real batch_show path (no runner): rev:path + bare sha
+        # resolve local-only, missing path/sha answer None, never lazy-fetch.
+        _blob = git(td, 'rev-parse', 'HEAD:bin.dat').strip()
+        _bs = batch_show(td, ['HEAD:bin.dat', _blob, 'HEAD:nope.md', 'f' * 40])
     check('binary blob git show decodes, no crash',
           'run_evidence: none' in out, True)
+    check('A-1582 batch_show rev:path + bare sha, missing -> None',
+          ('run_evidence: none' in (_bs['HEAD:bin.dat'] or ''),
+           'run_evidence: none' in (_bs[_blob] or ''),
+           _bs['HEAD:nope.md'], _bs['f' * 40]),
+          (True, True, None, None))
     fm = front_matter("---\ninstance_id: X-ravi\ntype_id: T\nhistory:\n- '2026-12-16T01:33:00+00:00 cross-review by Noema PASS: ok'\n---\n")
     _pa = parse_attempt(fm)
     check('history-only cross-review NOT counted (C137 gated mark)', review_ok(_pa), False)
@@ -1785,6 +1973,9 @@ def selftest():
     _pa = parse_attempt(fm)
     check('side_review parsed', (_pa['side_review'] or {}).get('by'), 'Context-agent')
     check('side_review never a cross-review', review_ok(_pa), False)
+    _pa['side_review'] = {'by': 'Production-agent', 'verdict': 'yes', 'at': None, 'independent': False}
+    _pa['claimed_by'] = 'Production-2331'
+    check('A-1591 non-independent maker-lane side_review never a cross-review', review_ok(_pa), False)
     # D59 deadline drain plants: reassigned stamps census-visible, never star
     for _by, _to in [('check-review', 'check-review'), ('ravi-fallback', 'fallback-lane')]:
         fm = front_matter("---\ninstance_id: X-ravi-R1\ntype_id: T\nlifecycle: DONE\n"
@@ -1864,6 +2055,61 @@ def selftest():
     _os5 = A('T-noema-R1', '1', 'x', '2026-12-17T05:55:00Z', 'ravi'); _os5['claimed_by'] = 'Execute-0106'
     r = rounds_for([A('T-ravi-R1', '1', 'x', '2026-12-17T05:50:00Z', 'noema'), _os5])
     check('D64 bare lane claimed_by is not one-sided evidence', [x['result'] for x in r], ['star'])
+    # A-1582 plants: prefetch bisect isolates a bad pin sha; review/version
+    # log parsers; CSafeLoader front matter; ravi+ravi lane pair.
+    class _FR:
+        def __init__(self, rc, err=b''): self.returncode, self.stdout, self.stderr = rc, b'', err
+    _bad = 'f' * 40
+    def _fetch_runner(cmd):
+        return _FR(128, b"fatal: couldn't find remote ref " + _bad.encode()) if _bad in cmd else _FR(0)
+    check('A-1582 prefetch bisect fetches good shas around a bad pin',
+          prefetch_blobs('.', ['a' * 40, _bad, 'b' * 40], runner=_fetch_runner), 2)
+    check('A-1582 prefetch lock failure never bisects',
+          prefetch_blobs('.', ['a' * 40, 'b' * 40],
+                         runner=lambda c: _FR(128, b'fatal: cannot lock ref')), -1)
+    _rlog = ('@@2026-12-19T10:00:00+00:00\n\n'
+             'section-zero/jobs/plans/job_types/_reviews/PDF-SEGMENT-ravi-r1.md\n'
+             'section-zero/jobs/plans/job_types/_reviews/PDF-SEG-CONTEXT-ravi-r1.md\n'
+             '@@2026-12-18T10:00:00+00:00\n\n'
+             'section-zero/jobs/plans/job_types/_reviews/PDF-SEGMENT-ravi-r1.md\n')
+    check('A-1582 review log prefix + oldest wins',
+          parse_review_log(_rlog, 'PDF-SEGMENT', None),
+          [('PDF-SEGMENT-ravi-r1.md', ts('2026-12-18T10:00:00+00:00'))])
+    _vlog = ('@@aaa 2026-12-19T10:00:00+00:00\n\n'
+             ':100644 100644 ' + '1' * 40 + ' ' + '2' * 40 + ' M\tplans/job_types/pdf/T.md\n'
+             '@@bbb 2026-12-18T10:00:00+00:00\n\n'
+             ':100644 100644 ' + '3' * 40 + ' ' + '4' * 40 + ' M\tplans/job_types/pdf/T.md\n'
+             ':100644 000000 ' + '5' * 40 + ' ' + '0' * 40 + ' D\tplans/job_types/pdf/T.md\n'
+             ':100644 100644 ' + '6' * 40 + ' ' + '7' * 40 + ' M\tplans/job_types/pdf/U.md\n')
+    check('A-1582 version log raw rows carry blob sha, deletion skipped',
+          parse_version_log(_vlog, ['plans/job_types/pdf/T.md']),
+          {'plans/job_types/pdf/T.md': [('aaa', '2026-12-19T10:00:00+00:00', '2' * 40),
+                                         ('bbb', '2026-12-18T10:00:00+00:00', '4' * 40)]})
+    check('A-1582 front_matter nested + bool verdict parse',
+          parse_attempt(front_matter(
+              "---\ninstance_id: T-ravi-R1\ntype_id: T\nlifecycle: DONE\n"
+              "review: {by: ravi-context-agent, verdict: yes, at: '2026-12-19T22:00:00+00:00'}\n"
+              "source: [{path: in.md, sha: abc}]\nhistory:\n"
+              "- '2026-12-19T21:00:00+00:00 PLANNED->CLAIMABLE'\n---\n"))['reviews'][0]['verdict'],
+          'yes')
+    # Ravi+Ravi: Context copy + TestB copy, both -ravi-, post-cutoff,
+    # each cross-reviewed by the other lane -> star, no noema copy.
+    _la = A('T-ravi-R1', '1', 'x', '2026-12-19T22:05:00Z', 'ravi-testb-agent', by='Context-2300')
+    _lb = A('T-ravi-R1B', '1', 'x', '2026-12-19T22:06:00Z', 'ravi-context-agent', by='TestB-2301')
+    check('A-1582 ravi Context + ravi TestB -> star',
+          [x['result'] for x in rounds_for([_la, _lb])], ['star'])
+    _lb_same = A('T-ravi-R1B', '1', 'x', '2026-12-19T22:06:00Z', 'ravi-reviews-agent', by='Context-2301')
+    check('A-1582 ravi+ravi same maker lane -> no star',
+          [x['result'] for x in rounds_for([_la, _lb_same])], [])
+    _la_pre = A('T-ravi-R1', '1', 'x', '2026-12-19T20:05:00Z', 'ravi-testb-agent', by='Context-2000')
+    _lb_pre = A('T-ravi-R1B', '1', 'x', '2026-12-19T20:06:00Z', 'ravi-context-agent', by='TestB-2001')
+    check('A-1582 ravi+ravi pre-cutoff -> no star (A-1505)',
+          [x['result'] for x in rounds_for([_la_pre, _lb_pre])], [])
+    _lb_self = A('T-ravi-R1B', '1', 'x', '2026-12-19T22:06:00Z', 'ravi-testb-agent', by='TestB-2301')
+    check('A-1582 ravi+ravi maker-lane review -> pending-review',
+          [x['result'] for x in rounds_for([_la, _lb_self])], ['pending-review'])
+    check('A-1582 ravi lane pair not pending other side',
+          pending_other_side([_la, _lb]), [])
     # STARCDL batch_show plants: parses cat-file --batch framing, missing specs -> None, order kept
     class _R:
         def __init__(self, out): self.returncode, self.stdout, self.stderr = 0, out, b''

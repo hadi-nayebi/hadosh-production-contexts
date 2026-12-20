@@ -76,6 +76,30 @@
    "release_evidence": "Noema n-2370 + Ravi r-1428; CAL DONE in git: PDF-SEG-DRAFT-U4S1-ravi-CAL, PDF-SEG-IMAGE-U4S1-ravi-CAL (approved U4 S1); ASSEMBLE condition was SEG-IMAGE calibration + both-lead agreement. PANEL-IMAGE stays active pending Noema v8-vs-v9 ruling (r-1428).",
    "reheld_at": "2026-12-17T00:12-05:00",
    "rehold_reason": "n-2374: release cited n-2370 superseded by n-2371 (CAL mean 50/100 FAIL, holds stay); release only on current-version CAL scored non-maker + fresh both-lead agreement naming score"
+  },
+  {
+   "type": "OPS-LANE-WAKEUP",
+   "status": "active",
+   "since": "2026-12-20",
+   "reason": "production is the running wakeup jobs themselves, not pool instances: the type ready_when is the side-chat wakeup cron firing, and the sz-ctx-lane-tldr / sz-testb-lane-tldr / sz-prod-lane-tldr 3-min crons execute OPS-LANE-WAKEUP as Part A every wake (reports plans/hq/lane_wakeup/<lane>/, e.g. Context 20261220-0030); a minted pool production instance would duplicate a cron wake and be claimed by a wake itself (A-1597); test lanes disabled 2026-12-20 00:44 EST (Hadi: graduation paused, capacity to deliverables), so no lane wake is owed pool work either",
+   "release_condition": "lane wakes stop being cron-driven and a DESIGN_LOG decision moves wakes to minted pool instances (then mint one production instance per lane wake and release), or coverage.py gains an owed rule counting cron wakes as this type's production coverage with gaps 0",
+   "agreed_by": [
+    "ravi"
+   ],
+   "noema_view": "dormant (Noema stopped 2026-12-19 16:42 EST, Hadi: Ravi runs everything incl. reviews)",
+   "source": "A-1597"
+  },
+  {
+   "type": "PDF-RAISE10",
+   "status": "active",
+   "since": "2026-12-20",
+   "reason": "superseded for delivery and no eligible input exists: D88 (Hadi 2026-12-18 16:06) froze RAISE10 on push80 bases as the wrong kind vs approved U1-U5, D89 (Hadi 2026-12-18 16:07) stopped the machinery for PDF delivery in favour of direct PDFs; the type inputs require a PDF-ASSEMBLE/PDF-RAISE10/PDF-APPLY-produced PDF + consolidation with chain_makers filled, PDF-LEGIBILITY pass fail_count 0, pdfscore held at or below 79 and no PDF-STAMP80 DONE, and no current unit qualifies (U6/U7 final, U8 stamped direct cleanup, U9 sketch-gated, U10/U11 paused, U12-U14 structure only) (A-1597)",
+   "release_condition": "a reference-matched chain-produced base exists (D88: non-maker side-by-side vs approved U1-U5 page before any score/raise) with PDF-LEGIBILITY DONE pass fail_count 0 on its sha, pdfscore at or above pdf_raise_floor and at or below 79, chain_makers filled and no PDF-STAMP80 DONE on that sha; then mint one production instance for that unit and release",
+   "agreed_by": [
+    "ravi"
+   ],
+   "noema_view": "n-2979 agreed the D88 freeze (RAISE10 re-earns on a reference-matched base)",
+   "source": "D88/D89 r-2285/r-2290; A-1597"
   }
  ]
 }

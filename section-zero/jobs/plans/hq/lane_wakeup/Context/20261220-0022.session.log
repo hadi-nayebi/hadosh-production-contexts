@@ -1,0 +1,14 @@
+session_id: ctx-worker-20261220-0022-45fd42b0
+00:23:07 step 1 RUN git fetch + asks seen/open/lens + read OPS-LANE-WAKEUP v15
+00:23:07 step 1 EXIT 0 asks 48 open repeated, lens production
+00:23:18 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0022 --side ravi --claim
+00:24:52 step 2 EXIT 5 critique pass2 PDF-LEGIBILITY-U1-noema-R58; kill-scan flipped ASSET-PLAN-U6-noema-R24 to SUBMITTED
+00:24:52 step 3 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-LEGIBILITY-U1-noema-R58
+00:24:54 step 3 EXIT 0 audit PENDING p1 clean
+00:25:00 step 4 RUN verify pins pdf sha256 pages STAMPS anchor-record census
+00:25:58 step 4 EXIT 0 4/4 pins match pdf 3900601b 16pp STAMPS FINAL100 anchor-record identical both copies census DONE915 SUBMITTED2 PENDING5 HELD18 CLAIMED1
+00:26:17 step 5 RUN mint_critique audit recheck
+00:26:17 step 5 EXIT 0 PENDING p2 clean - Reviews recorded pass2 clean 2026-12-20T05:25:21Z during wake
+00:26:30 DECIDE do not record duplicate pass2; verify clean evidence and route duplicate-offer race A-655
+00:27:08 step 6 RUN write TLDR 20261220-0022 and jobcommit TLDR-0022
+00:28:05 step 6 EXIT 0 TLDR written
