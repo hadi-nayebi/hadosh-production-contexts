@@ -15,4 +15,4 @@ Deviation 335/482, up 2 vs round 38 (333/479), 0 closures; round 38 DONE 0/10, a
 | 9 | C418 Every wakeup ask: flaw to routed action | both | 4 | see glossary C418 | IN PROGRESS: open asks 0 at run start; allocation finding routed this run |
 | 10 | C260 Nothing designed alone | ravi only | 4 | see glossary C260 | IN PROGRESS: Noema stopped 16:42, Ravi-only non-maker review is the live form |
 
-Refill queue: plan/deviation_queue.json (next C012). For Hadi: U9 checkpoint when ness-ride sketch lands; U1 lock draft awaiting his lock (34f957218e); no number-pick.
+Refill queue: plan/deviation_queue.json (next C012). For Hadi: U9 checkpoint when ness-ride sketch lands; no number-pick. CORRECTION 2026-12-19 21:11 EST: U1 lock is NOT awaiting Hadi — he scored U1/U2 95 on live, explicitly not locked, both in the A/B era (one A/B worker per unit, propose-only, objective fixes applied, taste as A/B with/without; verbatim _hadi_feedback/HADI-U1U2-95-ABTEST-20261219-2111.md). Lock drafts stay drafts; do not re-list a U1 lock as a Hadi gate.

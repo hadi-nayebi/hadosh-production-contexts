@@ -1,0 +1,66 @@
+[
+ {
+  "job_id": "TLDR-2110r",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/lane_wakeup/Context/20261219-2110-resp.session.log",
+   "jobs/ctx/TLDR-2110r.md"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context 2110 resp critique duplicate blocked A-655",
+  "enqueued_at": 1797733139.2694461
+ },
+ {
+  "job_id": "SWEEP-2135",
+  "author": "ravi",
+  "files": [
+   "context/jobcommit.py",
+   "context/video_build/verdicts/U3-scene.md",
+   "context/video_build/verdicts/U3-unit.md",
+   "context/video_build/verdicts/U4-scene.md",
+   "context/video_build/verdicts/U4-unit.md",
+   "hq/lane_wakeup/Context/20261219-2120-resp.md",
+   "hq/lane_wakeup/Production/20261219-2123-resp.md",
+   "hq/lane_wakeup/Production/20261219-2123.md",
+   "hq/lane_wakeup/TestB/20261219-2121.md",
+   "hq/team_ravi/context-20261219-2126__context__2126.md",
+   "hq/team_ravi/production-20261219-2129__production__2129.md",
+   "hq/team_ravi/testb-20261219-2127__testb__2127.md",
+   "hq/team_ravi/testb-20261219-2130__testb__2130.md",
+   "plan/DEVIATION_TOP10.md",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 221,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "U3-scene.md": [
+    0,
+    2861
+   ],
+   "U3-unit.md": [
+    0,
+    1245
+   ],
+   "U4-scene.md": [
+    0,
+    3203
+   ],
+   "U4-unit.md": [
+    0,
+    1194
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 15 drifted text files"
+ }
+]

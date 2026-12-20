@@ -2492,6 +2492,22 @@ def test_inbox_batch_gate():
         [_r38], {PRE + _r38}, [],
         {_r38: _r38_ev('sampled (1)P6 (2)P7 (3)P8 (4)P9 (5)P10 0/5 cites abc1234').replace('panel_ids:\n- P6\n', '')},
         existing_contents={_r38: _r38_old}) == [])
+    # Qualified anchor ids (R55/TLDR-2124a): anchor-p<n> evidence over
+    # anchor-p panel_ids passes at enqueue; invented anchor-p99 refuses.
+    _r38_anchor = _r38_ev(
+        'sampled (1)anchor-p1 (2)anchor-p3 (3)anchor-p10 (4)anchor-p18 '
+        '(5)anchor-p23 (p1,p2,p18-p23) P15/P16 0/5 cites df2a23d2').replace(
+        'panel_ids:\n- P6\n',
+        'panel_ids:\n' + ''.join(f'- anchor-p{n}\n' for n in range(1, 24)))
+    case('rule38: anchor-p evidence ok', inbox_batch_gate_errors(
+        [_r38], {PRE + _r38}, [], {_r38: _r38_anchor},
+        existing_contents={_r38: _r38_old}) == [])
+    case('rule38: invented anchor-p99 refused', any(
+        'rule 38' in e and 'ANCHOR-P99' in e
+        for e in inbox_batch_gate_errors(
+            [_r38], {PRE + _r38}, [],
+            {_r38: _r38_anchor.replace('anchor-p1', 'anchor-p99', 1)},
+            existing_contents={_r38: _r38_old})))
     case('rule38: changed review evidence refused', any(
         'rule 38' in e and 'review evidence' in e
         for e in inbox_batch_gate_errors(
