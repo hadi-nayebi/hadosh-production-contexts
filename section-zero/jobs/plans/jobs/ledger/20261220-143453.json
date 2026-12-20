@@ -1,0 +1,44 @@
+[
+ {
+  "job_id": "SWEEP-1434",
+  "author": "ravi",
+  "files": [
+   "context/live_promote.py",
+   "context/video_build/tools/verdict_rules.py",
+   "context/video_build/verdicts/U4-B046-R14.md",
+   "context/video_build/verdicts/U4-B047-R14.md",
+   "context/video_build/verdicts/U4-B048-R18.md",
+   "context/video_build/verdicts/U5-B049-R2.md",
+   "context/video_build/verdicts/U5-B050-R2.md"
+  ],
+  "deletes": [],
+  "lines_added": 279,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "U4-B046-R14.md": [
+    0,
+    1591
+   ],
+   "U4-B047-R14.md": [
+    0,
+    1630
+   ],
+   "U4-B048-R18.md": [
+    0,
+    1621
+   ],
+   "U5-B049-R2.md": [
+    0,
+    1523
+   ],
+   "U5-B050-R2.md": [
+    0,
+    1368
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 7 drifted text files"
+ }
+]
