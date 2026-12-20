@@ -1,0 +1,15 @@
+prompt: plans/job_instances/PDF-SEG-DRAFT-U9S2-ravi-REG53/briefs/P6.prompt.txt (prompt file verbatim lines 2+, P6 panel-id header omitted, plus flat hand-drawn comic style line and negative no glossy 3D/cinematic/HUD line per A-451; attempt 1 plate kept as BLOCKED evidence, attempt 2 exact-thirteen retry also miscounted ~11-12/object with dashed seams, no third iteration)
+model: Muse media.image_gen (image model, no model name exposed to worker)
+seed_or_id: 3f684963-75a3-45bb-8001-6a9e2f273e87
+plan_row: PDF-PANEL-IMAGE-U9S2P6-ravi-R57
+cite: plans/job_instances/PDF-SEG-DRAFT-U9S2-ravi-REG53/briefs/P6.txt
+ref_kind: draft_brief
+composition_ref: plans/job_instances/PDF-SEG-DRAFT-U9S2-ravi-REG53/briefs/P6.txt
+composition_ref_sha: 00b187abd0ebbfacfa4d3da3f42c02f10f2c71603e5c2885c6efd78c8b6c0abe
+prompt_sha: 1fa39d6be047dde1f54f450b66de89c2eac34fc983f39ff86bc1b86568a47530
+plate_sha: 7c3cdd9d00c321cc7c09ad33a59c1c1384d3e2a1c60e853f7906f72a56691010
+image_sha: 7c3cdd9d00c321cc7c09ad33a59c1c1384d3e2a1c60e853f7906f72a56691010
+counted_overlays: []
+count_key: rig_arrow_count
+prompt_strike: []
+standards_sha: f7d817700202098d0ee408c0d717dc0a9a46651acc3a1a2204db740f7111db29

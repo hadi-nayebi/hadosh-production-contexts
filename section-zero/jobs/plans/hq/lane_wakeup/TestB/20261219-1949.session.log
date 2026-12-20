@@ -1,0 +1,22 @@
+session_id: TestB-worker-20261219-1949-9e41a605
+19:50:23 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=12 FETCH_HEAD; read OPS-LANE-WAKEUP.md v15 and previous TestB 1933/1925 TLDRs
+19:50:53 step 1 EXIT 0 fresh head 60ad08c4ce39; prev 1933 BLOCKED no resp yet, resp-debt noted
+19:50:53 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+19:51:05 step 2 EXIT 0 asks seen/open 40 open oldest A-51 age1003 lens production
+19:51:05 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1949 --side ravi --claim
+19:52:12 step 3 EXIT 5 critique preempts pass3 ASSET-ADOPT-U10T-noema-R15 ahead of PDF-PANEL-IMAGE-U9S2P6-noema-R57; resp-debt12; blocked own R56
+19:52:12 step 4 RUN python3 plans/core/jobs/mint_critique.py audit --ids ASSET-ADOPT-U10T-noema-R15
+19:52:27 step 4 EXIT 0 audit HELD p2 C66 objective diverges from ravi pair
+19:52:27 step 5 RUN sed front matter ASSET-ADOPT-U10T-noema-R15 and ravi-R15; diff objectives/sources/scope/held
+19:52:42 step 5 EXIT 0 objectives differ only side+registry-test-side; both HELD PDF-focus p3 role storyboard-pdf
+19:52:42 step 6 RUN grep critique/source/target/side_chats full fm both R15; sha256 source pdf+evidence; git hash-object
+19:52:55 step 6 EXIT 0 pass1/2 flagged C3/C49/C66 + objective V2 vs plan_row V1; pdf/evidence sha256 match fills
+19:52:55 step 7 RUN jq registry entries ADOPT-U10/asset_path both sides; git hash-object source pins; grep plan_row
+19:53:10 step 7 EXIT 0 no duplicate entry either registry; 4/4 pins match both sides
+19:53:10 DECIDE critique pass3 flagged: objective V2 vs plan_row/check V1, role storyboard-pdf C49, C3/C66 per-side divergence unexempted; inputs/pins/held exact
+19:53:10 step 8 RUN python3 plans/core/jobs/jobs.py critique ASSET-ADOPT-U10T-noema-R15 --pass 3 --by TestB --side ravi --verdict flagged --note ...
+19:53:45 step 8 EXIT 0 critique pass3 flagged queued ENG-critique-19531257
+19:53:45 step 9 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind MINT --resp production --concept C375 --what R15 fills --evidence ...
+19:54:12 step 9 EXIT 0 ask A-1532 added
+19:54:12 step 10 RUN write TLDR 20261219-1949.md; jobcommit TLDR-B1949 --files TLDR session.log plans/hq/asks.jsonl --author ravi
+19:54:12 step 10 EXIT 0 TLDR written, committing

@@ -1,0 +1,11 @@
+session_id: prod1944-1797727496
+19:44:56 step 1 RUN git fetch muse/sz-jobs + asks seen/open/lens
+19:45:25 step 2 RUN lane_wake Production claim production
+19:48:05 step 2 EXIT 0 claimed R57; step 3 RUN read instance+brief+prompt+history files
+19:48:27 step 4 RUN media.image_gen P6 plate verbatim prompt + flat comic style + negative glossy
+19:49:48 step 4 EXIT 0 attempt1 ~11 arrowheads/object not 13; DECIDE retry once exact-count
+19:49:48 step 5 RUN media.image_gen attempt2
+19:51:36 step 6 RUN build BLOCKED evidence plate/image/mask/provenance/submit from attempt1
+19:51:53 step 7 RUN jobs.py run-checks R57
+19:52:49 step 8 RUN jobs.py state R57 BLOCKED
+19:53:37 step 9 RUN write TLDR + jobcommit TLDR-P1944
