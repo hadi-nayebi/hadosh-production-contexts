@@ -34,7 +34,15 @@ last cycle), 1 blob POST per changed BINARY file (text goes inline), 1 tree POST
 1 PATCH (force=False). On 422: re-read the ref ONCE, re-check bases, rebuild, PATCH once; else back
 in the queue. ANY failure after take_all() (Stop or generic exception, e.g. RemoteDisconnected)
 puts the taken entries back in the queue for the next cycle (FIX-STAGEWRITER-PUTBACK, row 18813);
-only a landed batch is consumed. A path whose staging content changed since the worker's base is NOT overwritten:
+only a landed batch is consumed. JOURNAL (FIX-STAGEWRITER-JOURNAL, 2026-12-20): put_back cannot
+run when the process is KILLED mid-cycle (VM restarts ~07:30/~09:15 that day lost both queued
+entries after take_all() emptied the queue; spools survived, queue entries did not). So take_all()
+first writes the taken entries to STAGE_JOURNAL.jsonl (atomic replace + fsync) under the queue
+lock, and only then truncates the queue; the journal is cleared only after the batch lands
+(state saved), the entries are back in the queue, or they are consumed as conflicts/no-ops. On
+the next cycle recover_journal() re-queues journaled entries that are neither already queued
+(dedupe by entry id) nor already landed (every file sha == state.json rem; plan() also skips
+content staging already holds, so a recovered entry can never re-land). A path whose staging content changed since the worker's base is NOT overwritten:
 the entry goes to STAGE_CONFLICTS.jsonl (redo on the new head), the rest of the batch lands.
 Per-job ledger: plans/jobs/ledger/stage-<YYYYMMDD-HHMMSS>.json, enqueued to the jobs pusher (rides its
 next batch commit on muse/sz-jobs, zero extra calls) + one line per job in the commit message.
@@ -47,6 +55,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE); sys.path.insert(0, os.path.expanduser('~/workspace/custom-connectors/custom.github-pat/bin'))
 HID = os.path.join(os.environ.get('STAGE_HID') or os.path.expanduser('~/workspace/goals/section-zero-polish-through-language-space/hidden_files/stage/'), '')
 QUEUE = HID + 'STAGE_QUEUE.jsonl'
+JOURNAL = HID + 'STAGE_JOURNAL.jsonl'
 SPOOL = HID + 'spool/'
 STATE = HID + 'state.json'
 LOCKF = HID + 'writer.lock'
@@ -149,14 +158,17 @@ def is_shared(rel):
 
 
 def queued_heads():
-    """rel -> (sha, entry id, job id) of the NEWEST queued (not yet landed) copy. Caller holds QLOCK."""
+    """rel -> (sha, entry id, job id) of the NEWEST queued (not yet landed) copy. Caller holds QLOCK.
+    Journaled (taken, not yet landed) entries count as queued: a writer killed mid-cycle must not
+    let an enqueuer base a build on the pre-take staging copy. Queue entries are newer, so win."""
     out = {}
-    try:
-        for l in open(QUEUE):
-            if not l.strip(): continue
-            e = json.loads(l)
-            for f in e.get('files', []): out[f['rel']] = (f['sha'], e['id'], e['job_id'])
-    except FileNotFoundError: pass
+    for path in (JOURNAL, QUEUE):
+        try:
+            for l in open(path):
+                if not l.strip(): continue
+                e = json.loads(l)
+                for f in e.get('files', []): out[f['rel']] = (f['sha'], e['id'], e['job_id'])
+        except FileNotFoundError: pass
     return out
 
 
@@ -238,11 +250,91 @@ def enqueue(job_id, root, msg, rels, author='ravi', bases=None, base_from=None, 
                       'note': 'the staging writer lands it in its next batch; do not call GitHub'}))
 
 
+def _fsync_dir():
+    try:
+        fd = os.open(HID, os.O_RDONLY)
+        try: os.fsync(fd)
+        finally: os.close(fd)
+    except OSError: pass
+
+
+def journal_write(es):
+    """Durably record taken entries BEFORE the queue is truncated (caller holds QLOCK).
+    Atomic replace + fsync: a kill leaves either the old journal or the new one, never a torn file."""
+    os.makedirs(HID, exist_ok=True)
+    with open(JOURNAL + '.tmp', 'w') as f:
+        for e in es: f.write(json.dumps(e) + '\n')
+        f.flush(); os.fsync(f.fileno())
+    os.replace(JOURNAL + '.tmp', JOURNAL); _fsync_dir()
+
+
+def journal_clear():
+    """Drop the journal once its entries are landed (state saved), back in the queue, or consumed.
+    A kill before this leaves the journal for recover_journal(), which dedupes, so clearing late
+    is safe and clearing early is the only unsafe order - never call this before put_back/landing."""
+    for p in (JOURNAL, JOURNAL + '.tmp'):
+        try: os.remove(p)
+        except FileNotFoundError: pass
+    _fsync_dir()
+
+
+def journal_entries():
+    out = []
+    try:
+        for l in open(JOURNAL):
+            if not l.strip(): continue
+            try: out.append(json.loads(l))
+            except ValueError: pass   # atomic replace should prevent this; skip a torn line, keep the rest
+    except FileNotFoundError: pass
+    return out
+
+
+def recover_journal(rem=None):
+    """Re-queue journaled entries a killed cycle never finished. Exactly once: entries already in
+    the queue (put_back ran, kill before journal_clear) are skipped by id, and entries already
+    landed (every file sha == staging rem) are dropped, never re-landed. A partly-landed entry
+    (budget parts) is re-queued whole; plan() skips the files staging already holds. Recovered
+    entries go to the FRONT of the queue - they were ahead of anything enqueued after the take.
+    The journal is deleted only after the queue write is fsynced, so a kill during recovery
+    itself just re-runs this dedupe next cycle."""
+    es = journal_entries()
+    if not es:
+        if os.path.exists(JOURNAL): journal_clear()
+        return []
+    if rem is None: rem = load_state().get('rem', {})
+    with open(QLOCK, 'a') as lf:
+        fcntl.flock(lf, fcntl.LOCK_EX)
+        try: cur = [json.loads(l) for l in open(QUEUE) if l.strip()]
+        except FileNotFoundError: cur = []
+        queued = {e.get('id') for e in cur}
+        rec, landed = [], 0
+        for e in es:
+            if e.get('id') in queued: continue
+            files = e.get('files', [])
+            if not files or all(rem.get(f['rel']) == f.get('sha') for f in files):
+                landed += 1; continue
+            rec.append({k: v for k, v in e.items() if k != '_partial'})
+        if rec:
+            with open(QUEUE, 'w') as q:
+                for e in rec + cur: q.write(json.dumps(e) + '\n')
+                q.flush(); os.fsync(q.fileno())
+    journal_clear()
+    if rec or landed:
+        log(f'JOURNAL RECOVERED {len(rec)} entries back in queue, {landed} already landed (dropped): '
+            + ','.join(e.get('id', '?') for e in rec)[:400])
+    return rec
+
+
 def take_all():
     with open(QLOCK, 'a') as lf:
         fcntl.flock(lf, fcntl.LOCK_EX)
         try: es = [json.loads(l) for l in open(QUEUE) if l.strip()]
         except FileNotFoundError: es = []
+        if es:
+            prev = journal_entries()   # recovery normally cleared this; if it failed, never overwrite it
+            seen = {e.get('id') for e in prev}
+            journal_write(prev + [e for e in es if e.get('id') not in seen])
+            # durable BEFORE the queue is emptied: a kill after this recovers
         open(QUEUE, 'w').close()
     return es
 
@@ -254,12 +346,17 @@ def put_back(es):
         fcntl.flock(lf, fcntl.LOCK_EX)
         try: cur = open(QUEUE).read()
         except FileNotFoundError: cur = ''
-        open(QUEUE, 'w').write(''.join(json.dumps(e) + '\n' for e in es) + cur)
+        with open(QUEUE, 'w') as q:
+            q.write(''.join(json.dumps(e) + '\n' for e in es) + cur)
+            q.flush(); os.fsync(q.fileno())
 
 
 # ------------------------------------------------------------------ writer
 def main_cycle(dry=False):
     import gh
+    if not dry:
+        try: recover_journal()   # a killed previous cycle's taken entries, before anything else
+        except Exception as ex: log(f'JOURNAL RECOVERY FAILED {type(ex).__name__}: {ex} (journal kept)')
     st = load_state()
     if os.path.exists(HID + 'STOP') and not dry: return 'stopped (STOP file)'
     n = [0]
@@ -288,6 +385,7 @@ def main_cycle(dry=False):
             entries, rest = budget_split(entries, HOUR_CAP - used - RESERVE, st.get('rem', {}))
             if rest: put_back(rest)
             if not entries:
+                journal_clear()   # everything taken is back in the queue (rest); nothing in flight
                 log(f'WAIT budget {HOUR_CAP - used}/{HOUR_CAP} calls left this hour; next entry {rest[0]["id"]} needs {entry_cost(rest[0], st.get("rem", {})) + RESERVE}')
                 return f'WAIT budget {HOUR_CAP - used} calls left this hour, next entry needs more'
     if not entries: return 'queue empty'
@@ -305,7 +403,9 @@ def main_cycle(dry=False):
                     f'{len(by_path)} paths, binary blobs {sum(1 for r in by_path if not r.endswith(TEXT))}; '
                     f'calls = 1 ref GET (+2 if moved) + blobs + tree + commit + PATCH')
         if not by_path:
-            record_conflicts(conflicts); return 'nothing to land (all unchanged or conflicting)'
+            record_conflicts(conflicts)
+            if not dry: journal_clear()   # consumed: unchanged on staging or recorded as conflicts
+            return 'nothing to land (all unchanged or conflicting)'
         sha, ok = commit_and_patch(api, head, tree, by_path, batch)
         if not ok:   # ONE retry on the moved head
             head, tree, rem = read_head(api, st, force=True)
@@ -314,7 +414,7 @@ def main_cycle(dry=False):
             if by_path:
                 sha, ok = commit_and_patch(api, head, tree, by_path, batch)
         if not ok:
-            put_back(entries); save_state(st); log(f'NOT LANDED (head moved twice) {len(entries)} entries back in queue | calls {n[0]}')
+            put_back(entries); journal_clear(); save_state(st); log(f'NOT LANDED (head moved twice) {len(entries)} entries back in queue | calls {n[0]}')
             return 'not landed'
         landed = True
         for rel, (d, _) in by_path.items(): st['rem'][rel] = gsha(d)
@@ -323,11 +423,11 @@ def main_cycle(dry=False):
         led = write_ledger(sha, batch)
         for e in entries:
             if not e.get('_partial'): shutil.rmtree(SPOOL + e['id'], ignore_errors=True)
-        save_state(st)
+        save_state(st); journal_clear()   # landed + rem saved: recovery would drop these as landed anyway
         s = f'BATCH {sha[:7]} on {BR}: {len(batch)} jobs, {len(by_path)} files, conflicts {len(conflicts)} | calls {n[0]} | ledger {led}'
         log(s); return s
     except Stop as ex:
-        if not dry and not landed: put_back(entries)
+        if not dry and not landed: put_back(entries); journal_clear()
         save_state(st); log(f'STOP {ex} | calls {n[0]}'); return f'STOP {ex}'
     except Exception as ex:
         # FIX-STAGEWRITER-PUTBACK (row 18813): a generic failure after take_all()
@@ -340,8 +440,8 @@ def main_cycle(dry=False):
         restored = 0
         if not dry and not landed:
             try:
-                put_back(entries); restored = len(entries)
-            except Exception as pb:
+                put_back(entries); restored = len(entries); journal_clear()
+            except Exception as pb:   # journal kept: recover_journal() retries next cycle
                 log(f'PUT_BACK FAILED {type(pb).__name__}: {pb} | entries NOT restored: '
                     + ','.join(e.get('id', '?') for e in entries)[:400]
                     + ' (spool dirs kept; re-enqueue by hand)')
@@ -494,7 +594,8 @@ def main(a):
     if a[0] == '--status':
         st = load_state()
         q = sum(1 for _ in open(QUEUE)) if os.path.exists(QUEUE) else 0
-        print(json.dumps({'queue': q, 'head': st.get('head'), 'calls_last_hour': len([t for t in st.get('calls', []) if t > time.time() - 3600]), 'head_check': head_check()}, indent=1)); return 0
+        j = sum(1 for _ in open(JOURNAL)) if os.path.exists(JOURNAL) else 0
+        print(json.dumps({'queue': q, 'journal': j, 'head': st.get('head'), 'calls_last_hour': len([t for t in st.get('calls', []) if t > time.time() - 3600]), 'head_check': head_check()}, indent=1)); return 0
     if a[0] == '--dry-run': print(main_cycle(dry=True)); return 0
     os.makedirs(HID, exist_ok=True)
     os.environ['GH_CALLER'] = 'stage-writer'
