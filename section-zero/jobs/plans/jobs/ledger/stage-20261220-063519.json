@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "U8-B079-P108",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/built: U7 handover plate b079-p108.png (referenced asset missing in repo, G6 slice)",
+  "files": [
+   "system/scenes/assets/unit-07/b079-p108.png"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "7c4afaa52cd61c64b0b2671507bd177e2448dfbd"
+ }
+]
