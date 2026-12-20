@@ -1,0 +1,72 @@
+[
+ {
+  "job_id": "TLDR-2329",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261219-2329.md",
+   "hq/lane_wakeup/Context/20261219-2329.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 41,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup critique PDF-LEGIBILITY-U6-noema-R56 pass2 clean",
+  "enqueued_at": 1797741254.309027
+ },
+ {
+  "job_id": "TLDR-2325",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-2324-resp.md",
+   "hq/lane_wakeup/TestB/20261219-2324-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 2324 blocked",
+  "enqueued_at": 1797741339.6062288
+ },
+ {
+  "job_id": "MINT-A1568-READY",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U6-noema-R56/anchor-record.txt",
+   "job_instances/PDF-LEGIBILITY-U6-ravi-R56/anchor-record.txt",
+   "job_instances/PDF-LEGIBILITY-U7-noema-R57/anchor-record.txt",
+   "job_instances/PDF-LEGIBILITY-U7-ravi-R57/anchor-record.txt"
+  ],
+  "deletes": [],
+  "lines_added": 16,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "readiness: PDF-LEGIBILITY U7 R57 pair CLAIMABLE (critique pass2 clean both), anchor records land with instances",
+  "enqueued_at": 1797741377.9213953
+ },
+ {
+  "job_id": "SWEEP-2338",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261219-2332__testb__2332.md",
+   "hq/team_ravi/testb-20261219-2335__testb__2335.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

@@ -1,0 +1,21 @@
+session_id: ctx-worker-20261219-2329-23903
+23:29:37 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP + prev 2323 pair
+23:29:45 step 1 EXIT 0 fetch done, prev pair read
+23:29:45 DECIDE worker PART A only first, agent PART B separate session after
+23:29:45 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2329 --side ravi --claim
+23:30:39 step 2 EXIT 5 CRITIQUE PREEMPTS pass2 PDF-LEGIBILITY-U6-noema-R56
+23:30:39 step 3 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-LEGIBILITY-U6-noema-R56
+23:30:49 step 3 EXIT 0 audit p1 clean
+23:30:49 step 4 RUN read instance PDF-LEGIBILITY-U6-noema-R56 + ravi pair + type version
+23:31:50 step 4 EXIT 0 input exists sha c7d725b7 matches, same both sides, type v18 current, held_on empty, p1 clean
+23:31:50 DECIDE verdict clean pass2: audit clean and manual checks pass
+23:31:50 step 5 RUN python3 plans/core/jobs/jobs.py critique PDF-LEGIBILITY-U6-noema-R56 --pass 2 --by Context --side ravi --verdict clean
+23:32:17 step 5 EXIT 0 critique pass2 clean queued ENG-critique-23315413 lifecycle still PENDING
+23:32:17 step 6 RUN asks.py seen/open/lens + census
+23:33:17 step 6 EXIT 0 asks 50 open 50 repeated lens growth census DONE911 CLAIMABLE2 PENDING4 HELD18 SUBMITTED0 IN_REVIEW0
+23:33:55 step 7 RUN write TLDR 20261219-2329.md critique pass2 clean
+23:33:55 step 7 EXIT 0 TLDR written
+23:33:55 step 8 RUN python3 plans/context/jobcommit.py TLDR-2329 Context wakeup critique --files TLDR session-log instance --author ravi
+23:34:11 step 8 EXIT 34 jobcommit refused instance pin unlanded; retry TLDR+log only, instance already ENG-queued
+23:34:11 step 9 RUN python3 plans/context/jobcommit.py TLDR-2329 --files TLDR session-log --author ravi
+23:34:14 step 9 EXIT 0 jobcommit retry done

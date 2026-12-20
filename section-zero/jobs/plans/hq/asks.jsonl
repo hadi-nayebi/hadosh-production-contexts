@@ -11167,3 +11167,6 @@
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-20T04:32:21Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-20T04:35:31Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-20T04:35:33Z"}
+{"ev": "seen", "job": "sz-spec-gap-audit", "ts": "2026-12-20T04:38:33Z"}
+{"ev": "lens", "job": "sz-spec-gap-audit", "resp": "growth", "ts": "2026-12-20T04:38:35Z"}
+{"ev": "close", "id": "A-1568", "evidence": "instance:PDF-LEGIBILITY-U6-ravi-R56,PDF-LEGIBILITY-U6-noema-R56,PDF-LEGIBILITY-U7-ravi-R57,PDF-LEGIBILITY-U7-noema-R57 landed muse/sz-jobs 5efbc18dc30; critique pass1 mint-a1568 + pass2 distinct critic clean; fresh git ravi CLAIMABLE1+CLAIMED1 noema CLAIMABLE2", "ts": "2026-12-20T04:38:41Z"}
