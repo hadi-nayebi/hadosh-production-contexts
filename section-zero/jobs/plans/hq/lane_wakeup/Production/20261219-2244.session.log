@@ -1,0 +1,55 @@
+session_id: prod-20261219-2244-585d8787
+22:44:58 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=12 FETCH_HEAD
+22:45:08 step 1 EXIT 0 79b1c1d46c9e
+22:45:08 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+22:45:09 step 2 EXIT 0 seen
+22:45:09 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+22:45:10 step 3 EXIT 0 🔴 REPEATED A-135 LANE · ratify or stop Production lane claiming run_kind test rounds: picker claimed PDF-LEGIBILITY-U10-ravi-R8 (test, accept_output false) on Production-2347 while lane body says prod
+22:45:10 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+22:45:12 step 4 EXIT 0 communication
+22:45:12 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2244 --side ravi --run-kind production --claim
+22:46:01 step 5 EXIT 5 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+22:46:26 step 6 RUN python3 plans/core/jobs/mint_critique.py audit --ids ASSET-PLAN-U6-ravi-R22
+22:46:30 step 6 EXIT 0 ASSET-PLAN-U6-ravi-R22                        HELD       p0 C54:transcript None / transcript_sha '5783715db4133508' is not a whole embedded resolve-pin pair (input identity); C66:paired copy ASSET-PLA
+22:46:30 step 7 RUN python3 - << 'PY2'
+import pathlib,re,collections,json
+for id in ['ASSET-PLAN-U6-ravi-R22','ASSET-PLAN-U6-noema-R22']:
+ p=pathlib.Path(f'plans/job_instances/{id}.md')
+ print(id, p.exists())
+ if p.exists():
+  t=p.read_text(); fm=t.split('---')[1] if t.startswith('---') else ''
+  for k in ['lifecycle','run_kind','type_id','type_version','graduated_version','priority','held_on','depends_on_instances','objective','source','critique']:
+   m=re.search(rf'^{k}:.*(?:\n  .*)*',fm,re.M)
+   if m: print(m.group(0)[:900])
+# census production + in_review
+c=collections.Counter(); ir=[]
+for p in pathlib.Path('plans/job_instances').glob('*.md'):
+ t=p.read_text(errors='ignore'); fm=t.split('---')[1] if t.startswith('---') and t.count('---')>=2 else ''
+ lc=re.search(r'^lifecycle: (\S+)',fm,re.M); rk=re.search(r'^run_kind: (\S+)',fm,re.M)
+ if rk and rk.group(1)=='production' and lc: c[lc.group(1)]+=1
+ if lc and lc.group(1)=='IN_REVIEW': ir.append(p.stem)
+print('production census',dict(c))
+print('IN_REVIEW',len(ir),ir[:20])
+PY2
+22:46:35 step 7 EXIT 0 ASSET-PLAN-U6-ravi-R22 True
+22:46:35 step 8 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr | wc -l; python3 plans/hq/asks.py open --job sz-prod-lane-tldr | grep -oE 'A-[0-9]+' | tr '\n' ' '
+22:46:38 step 8 EXIT 0 42
+22:46:57 step 9 RUN grep -A12 '^source:' plans/job_instances/ASSET-PLAN-U6-ravi-R22.md; grep -E 'transcript|pdf_sha|unit_pdf|fill' plans/job_instances/ASSET-PLAN-U6-ravi-R22.md | head -30; grep -m1 '^version:' plans/job_types/*/*ASSET-PLAN* plans/job_types/**/ASSET-PLAN.md 2>/dev/null; find plans/job_types -name 'ASSET-PLAN.md' -exec grep -H -m2 -E '^(version|graduated_version):' {} \;
+22:46:58 step 9 EXIT 0 source:
+22:46:58 step 10 RUN python3 - << 'PY2'
+import pathlib,re,subprocess
+for id in ['ASSET-PLAN-U6-ravi-R22','ASSET-PLAN-U6-noema-R22']:
+ t=pathlib.Path(f'plans/job_instances/{id}.md').read_text(); fm=t.split('---')[1]
+ src=re.findall(r"- path: '?([^'\n]+)'?\s+sha: '?([0-9a-f]+)",fm)
+ print(id,src)
+ for path,sha in src:
+  p=pathlib.Path(path)
+  if not p.exists(): print(' MISSING',path); continue
+  h=subprocess.check_output(['git','hash-object',path],text=True).strip()
+  print(' ',path,sha[:12],h[:12],h.startswith(sha) or sha.startswith(h[:len(sha)]))
+PY2
+22:47:00 step 10 EXIT 0 ASSET-PLAN-U6-ravi-R22 [('plans/context/units/unit-06/unit-06-ravi-v16.pdf', '49c5a87606f306df931e97a4630d12494b54a75f'), ('plans/context/assets/registry.json', '035ebf87f7d4b47df299019b883b6be25e5566
+22:47:17 step 11 RUN python3 plans/core/jobs/jobs.py critique ASSET-PLAN-U6-ravi-R22 --pass 1 --by Production --side ravi --verdict flagged --note "Production 2244 pass1: audit p0 C54 transcript None/transcript_sha 5783715db4133508 not whole embedded resolve-pin pair + C66 paired noema copy objective diverges lane wording; verified 4/4 source pins match git hash-object both copies, ASSET-PLAN v21 current graduated v20, HELD exact on unproven v21, priority 2 deps none pdf_sha c7d725b74b41d4bb FINAL unit-06; batch flaw delete+remint under gate A-1577, never hand-repair" 
+22:47:26 step 11 EXIT 0 CRITIQUE ASSET-PLAN-U6-ravi-R22 pass 1 flagged by Production
+22:47:26 DECIDE critique flagged, production caught up HELD8 gated v21 graduation, no new ask duplicate of A-1577
+22:48:31 step 12 RUN python3 plans/context/jobcommit.py TLDR-P2244 "Production 2244 critique ASSET-PLAN-U6-ravi-R22 flagged" --files plans/hq/lane_wakeup/Production/20261219-2244.md plans/hq/lane_wakeup/Production/20261219-2244.session.log plans/hq/asks.jsonl --author ravi

@@ -11100,3 +11100,5 @@
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-20T03:48:13Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-20T03:48:15Z"}
 {"ev": "add", "id": "A-1579", "job": "sz-gaps-lane", "kind": "WORKER", "resp": "truth", "what": "land core/jobs/jobs.py GAPS-2236b id-list/reference gate (copy scratch/gaps/jobs.py.gaps2236b) when jobs-engine work-claim frees; lock in same manifest; close row80 only after fresh-git verify", "evidence": "LIFECYCLE_GAPS row80; planted 21/21 landed pre-fix, 21 refuse + 2 land post-fix; GAPS-2136 threshold gate also absent fresh git a2372e98f8", "concept": "C314", "ts": "2026-12-20T03:48:49Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-20T03:49:51Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-20T03:49:54Z"}

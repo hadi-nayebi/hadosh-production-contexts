@@ -56,7 +56,7 @@ git_schema: {}
 written_by: Noema
 instance_id: AB-SPEC-U01-noema-R2
 type_version: 3
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'AB-SPEC v3 test round R2 (noema): Unit 1 added-asset A/B: A = current main (added arrows and scene vignette/wash as-is), B = same elements restyled/removed to match existing Unit 1 asset look;
   spec must define measurable look-match metric and decision rule, variant equal or better in every aspect, Hadi chooses with/without. Hadi prompt 2026-12-19 21:11 EST (U1/U2 scored 95, not locked, A/B
@@ -129,6 +129,7 @@ history:
 - 2026-12-20T03:27:43+00:00 CLAIMED->RUNNING
 - 2026-12-20T03:27:43+00:00 RUNNING->SUBMITTED output plans/job_instances/AB-SPEC-U01-noema-R2.files/ab_spec.json
 - 2026-12-20T03:30:28+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
+- 2026-12-20T03:45:53+00:00 IN_REVIEW->DONE
 maker_run: Context-2223
 held_minutes: 0
 hadi_verdict: false
@@ -147,6 +148,15 @@ side_reviews:
 - by: Context-agent
   verdict: 'yes'
   at: '2026-12-20T03:30:28+00:00'
+reviewed_at: '2026-12-20T03:45:53+00:00'
+review_wait_minutes: 18.2
+review:
+  by: ravi-sprint-review-2239
+  verdict: 'yes'
+  evidence: 'non-maker cross-review maker Context-2223; checks rerun exit0; sampled 5: (1) pins 3/3 cite d8174f6a1805 99451b012f82 024ec7a1c756 (2) variants A main as-is vs B arrows restyled vignette restyled/removed
+    (3) look_match 4 sub-penalties reported separately (4) B gate +10 sub-penalty tolerance mask-only diff then Hadi chooses (5) hadi_ref HADI-U1U2-95-ABTEST-20261219-2111 pointer /unit/beats/0 as minted
+    fill A-1574; 0/5 wrong; session UNCLEAR0 BLOCKED0 SKIP0'
+  at: '2026-12-20T03:45:53+00:00'
 ---
 # AB-SPEC — A/B spec
 ## 1. Start

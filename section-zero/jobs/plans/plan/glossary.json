@@ -3860,7 +3860,10 @@
    "evidence": "rechecked 2026-12-19 10:36 fresh git 00ae525417 (glossary_link since 14:42Z no failures, PIPELINE.md stale 11:54Z claimable2 noema/0 ravi awaiting3 stars58/505, no new Hadi msg HADI_SHARED last 22:41, C208 anchor hole noted n-3155), status holds; rechecked 2026-12-19 11:36 fresh git ba506564f6 (glossary_link since 15:36Z no failures, PIPELINE.md stale 11:54Z claimable2 noema/0 ravi awaiting3 stars58/505, no new Hadi message in HADI_SHARED), status holds; rechecked 2026-12-19 16:36 fresh git 4925b26897d (glossary_link since 20:36Z no failures, demand ready 0+0 running 0/0 waiting-review 4+4 stars 58, census 16:33 Ravi 16 whole-video 27.2%), status holds",
    "aliases": "",
    "id": "C274",
-   "last_checked": "2026-12-19T16:40"
+   "last_checked": "2026-12-19T16:40",
+   "spec_rules": [
+    "R-154"
+   ]
   },
   {
    "term": "Three layers per side",
@@ -4301,13 +4304,13 @@
    "source": "Hadi",
    "where": "conduct",
    "status": "PARTIAL",
-   "evidence": "2026-12-19 21:36: Hadi 21:12 'One at a time' + unseen U9 sketch; main presented one sketch with named choice, but no approval-queue gate/record in fresh git sz-jobs 8d6829fac12, PARTIAL (was N-A, R-153 mapped)",
+   "evidence": "2026-12-19 22:36 fresh git muse/sz-jobs a9e956206e8: core/jobs/hadi_queue.py + hq/HADI_QUEUE.json landed ed352d2636d selftest 11/11; main-chat presentation not yet gated by it; stays PARTIAL",
    "aliases": "",
    "id": "C306",
    "spec_rules": [
     "R-153"
    ],
-   "last_checked": "2026-12-19T21:45"
+   "last_checked": "2026-12-19T22:44"
   },
   {
    "term": "Explainer infographic",
@@ -6486,15 +6489,15 @@
    "definition": "A Hadi note on a specific panel or part of a video stays with that unit and part. Only feedback he words generally carries to other units or videos. Generalising a part-specific note (e.g. fewer camera moves in one part of Unit 6) to other units is an error to revert.",
    "source": "Hadi 2026-12-18 20:17 (r-2332): 'Feedbacks on one video can also help other videos if it is general enough'; 20:34 (r-2334): 'fewer camera moves very specific to that part of the video in the unit six. Don't generalize if something for a specific part of a video.'",
    "where": "_hadi_feedback/ per-unit notes; worker briefs; AGENTS.md feedback-scope rule",
-   "status": "PARTIAL",
-   "evidence": "2026-12-19 fresh git muse/sz-jobs 87510c97508d: core/jobs/feedback_scope.py scan+brief-check gate selftest 12/12 cross-unit refused; 16/16 notes untagged, tagging+mint wiring remain",
+   "status": "IMPLEMENTED",
+   "evidence": "2026-12-19 22:36 fresh git muse/sz-jobs a9e956206e8: core/jobs/feedback_scope.py landed, mint_critique.py:2575 C76 wiring + planted checks 4945-4977, 21 notes scope-tagged ed352d2636d, wiring a1515b17e99, A-1054 closed",
    "aliases": "",
    "id": "C458",
    "spec_rules": [
     "R-121"
    ],
-   "last_checked": "2026-12-19T19:49",
-   "last_checked_by": "ravi r-2556"
+   "last_checked": "2026-12-19T22:44",
+   "last_checked_by": "ravi r-2368"
   },
   {
    "term": "Choreography first: panels are keyframes of one camera path",
@@ -6569,7 +6572,7 @@
    "source": "Hadi 2026-12-18 22:07 (r-2359): \"This is not up to date\" (22:03 dashboard still showed U6-U14 competition, U9-U14 building).",
    "where": "sz-dashboard cron; dashboard draw; hq/competition/noema.json + hq/review_u1_u5/",
    "status": "PARTIAL",
-   "evidence": "2026-12-19 16:36 fresh git 4925b26897d: census 16:33 whole-video 27.2% but PIPELINE in git generated 16:59Z claimable 0 stars 58 stale ~4.6h; freshness gate unproven; stays PARTIAL",
+   "evidence": "2026-12-19 22:36 fresh git muse/sz-jobs a9e956206e8: core/jobs/dashboard_freshness.py landed ed352d2636d selftest planted; ts_boards wiring claimed, not yet proven firing on a stale dashboard run; stays PARTIAL",
    "aliases": "",
    "id": "C463",
    "spec_rules": [
@@ -6578,7 +6581,7 @@
     "R-136",
     "R-146"
    ],
-   "last_checked": "2026-12-19T16:40"
+   "last_checked": "2026-12-19T22:44"
   },
   {
    "term": "Every PDF version reaches Hadi as it lands",

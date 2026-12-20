@@ -93,7 +93,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: ASSET-ADOPT-U10T-noema-R17
 type_version: 7
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'ASSET-ADOPT v7 test round R17 (noema): adopt unit-10 storyboard PDF plans/context/units/unit-10/unit-10-storyboard-v1.pdf into per-side test registry plans/context/assets/registry-test-noema.json
   as ADOPT-U10-STORYBOARD-V1-PDF; evidence plans/context/reports/UPDF-MATCH-U10V1.md; star-earning pair (ASSET-ADOPT 3/5, closest ungraduated), same input/version both copies, Ravi-only lanes Context=A
@@ -175,6 +175,7 @@ history:
 - 2026-12-20T03:35:35+00:00 CLAIMED->RUNNING
 - 2026-12-20T03:35:35+00:00 RUNNING->SUBMITTED output plans/context/assets/registry-test-noema.json
 - 2026-12-20T03:38:35+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
+- 2026-12-20T03:47:15+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-20T03:42:10+00:00'
 run_by_other_side: ravi-Context Ravi-only second copy (Hadi 2026-12-19 16:42), claimable 2m
 paired_makers:
@@ -191,6 +192,15 @@ side_reviews:
 - by: Context-agent
   verdict: 'yes'
   at: '2026-12-20T03:38:35+00:00'
+reviewed_at: '2026-12-20T03:47:15+00:00'
+review_wait_minutes: 11.7
+review:
+  by: ravi-sprint-review-2239
+  verdict: 'yes'
+  evidence: 'non-maker cross-review maker Context-2230; registry_entry verbatim on working registry-test-noema.json exit0 pdf-pages 14 (not run-checks pinned-bytes false fail); sampled 5: (1) entry ADOPT-U10-STORYBOARD-V1-PDF
+    registered adopted once (2) asset sha256 recomputed 05cecd5fd81a bytes 8129711 pages14 (3) evidence UPDF-MATCH-U10V1 names asset path sha 0c9fa10079b9 (4) test registry only canonical untouched (5)
+    registration not approval provenance score66.2; 0/5 wrong; session Context2230 UNCLEAR0 BLOCKED0 SKIP0'
+  at: '2026-12-20T03:47:15+00:00'
 ---
 
 # ASSET-ADOPT — Adopt a pre-existing live asset into the registry

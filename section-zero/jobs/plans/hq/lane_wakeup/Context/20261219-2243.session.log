@@ -1,0 +1,20 @@
+session_id: 6d7f282e-73b4-4c53-915d-7bf844e9623d
+22:43:56 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+22:44:06 step 1 EXIT 0 fresh FETCH_HEAD read
+22:44:13 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2243 --side ravi --claim
+22:44:51 step 2 EXIT 5 lane_wake output saved scratch/ctx2243-lane.txt
+22:44:59 DECIDE exit5 critique-fallback preempts build AB-SPEC-U02-noema-R1; do pass2 audit/read/record, list owed reviews in actions
+22:44:59 step 3 RUN python3 plans/core/jobs/mint_critique.py audit --ids ASSET-PLAN-U6-noema-R22
+22:45:01 step 3 EXIT 0 audit output scratch/ctx2243-audit.txt
+22:45:09 step 4 RUN sed instance ASSET-PLAN-U6-noema-R22 + ravi pair front matter
+22:45:09 step 4 EXIT 0 read both copies
+22:45:41 step 5 RUN git hash-object 4 sources + lifecycle census
+22:45:43 step 5 EXIT 0 pins+census read
+22:45:53 step 6 RUN asks seen/open/lens + claimable/inreview detail
+22:45:57 step 6 EXIT 0 asks+owed read
+22:46:33 step 7 RUN python3 plans/core/jobs/mint_critique.py record ASSET-PLAN-U6-noema-R22 --pass 2 --by Context --side ravi --fallback --verdict flagged --note ...
+22:46:34 step 7 EXIT 0 record output scratch/ctx2243-record.txt
+22:46:57 step 8 RUN asks.py add MINT ASSET-PLAN R22 C349
+22:46:58 step 8 EXIT 0 ask added
+22:48:32 step 9 RUN python3 plans/context/jobcommit.py TLDR-2243 critique-fallback ASSET-PLAN-U6-noema-R22 pass2 flagged --files TLDR session asks instance --author ravi
+22:48:50 step 9 EXIT 0 jobcommit output scratch/ctx2243-commit.txt

@@ -722,3 +722,7 @@ Loop: MINT → PICK → RUN → TLDR → REVIEW (side-chat) → CROSS (leads) �
   - Hadi: "I haven't seen the Unit 9 sketch yet what else I need to approve" 21:12; "One at a time." 21:12
   - where: main-chat approval queue; dashboard HADI line
   - prove: `approval queue shows one open Hadi item with its artifact attached; a second item cannot be presented until the first is answered or withdrawn`
+- **R-154** Supervision/orchestration is objectively audited: lane allocation, capacity vs target, pace, review independence and story order are checked from numbers each wake; objectively wrong allocation is fixed same turn, never reported as status
+  - Hadi: "Is there anything that you are doing objectively in a correct way or incorrect way in your supervising and orchestrating different lanes of workers? to build the PDFs to improve them to build the assets from them, to build the JSON layer and the live video" 2026-12-19 ~22:27
+  - where: wakeup/sprint supervision check (core/jobs gate + report line); concepts C274/C227/C209/C471
+  - prove: `supervision check runs on fresh census/lane numbers, planted under-capacity/starved-lane case refused/flagged with named fix, report carries correct-vs-incorrect lines`

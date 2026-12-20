@@ -100,7 +100,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: ASSET-PLAN-U6-noema-R22
 type_version: 21
-lifecycle: HELD
+lifecycle: INVALIDATED
 held_on: ASSET-PLAN not graduated at the pinned/current version (pin v21, type current v21, star ledger graduated v20; post-graduation bump unproven) — held until the pinned version is proven or reminted
   at the graduated version (TLDR-0022a)
 objective: 'ASSET-PLAN v21 test round R22 (lane B copy, noema-labelled): list every asset the FINAL unit-06 PDF plans/context/units/unit-06/unit-06-ravi-v16.pdf needs, one row per unique asset, cite every
@@ -174,12 +174,25 @@ critique:
   by: Production
   at: '2026-12-20T03:41:31+00:00'
   verdict: flagged
-  note: 'Production 2238 pass1: audit p0 C54 transcript None/transcript_sha 5783715db4133508 not whole embedded resolve-pin pair (fill is unit_transcript, no transcript field) + C66 paired ravi-R22 objective diverges (lane A vs lane B copy wording, same contract otherwise); 4/4 source pins match both copies, type v21 current graduated v20, HELD exact on unproven v21, priority2, deps none, pdf_sha c7d725b7 FINAL; fix mint fill transcript resolve-pin + identical objective both copies (batch flaw both copies) before release, never clean'
+  note: 'Production 2238 pass1: audit p0 C54 transcript None/transcript_sha 5783715db4133508 not whole embedded resolve-pin pair (fill is unit_transcript, no transcript field) + C66 paired ravi-R22 objective
+    diverges (lane A vs lane B copy wording, same contract otherwise); 4/4 source pins match both copies, type v21 current graduated v20, HELD exact on unproven v21, priority2, deps none, pdf_sha c7d725b7
+    FINAL; fix mint fill transcript resolve-pin + identical objective both copies (batch flaw both copies) before release, never clean'
   side: ravi
+- pass: 2
+  by: Context
+  at: '2026-12-20T03:46:34+00:00'
+  verdict: flagged
+  note: 'Context 2243 pass2 fallback: audit HELD p1 C54 transcript None/transcript_sha 5783715db4133508 not whole embedded resolve-pin pair (fill unit_transcript, no transcript field) + C66 paired ravi-R22
+    objective diverges lane A/B wording; read round: objective FINAL unit-06 v16 asset list teaches v21 row-shape, sources 4/4 pins match git hash-object, deps none, HELD exact pin v21 vs graduated v20,
+    target asset_plan+submit; cannot approve clean until mint fixes transcript resolve-pin fill + identical objective both copies (batch flaw, delete+remint or mint-owner fix, never hand-edit)'
+  side: ravi
+  pass2_by_fallback: true
 minted_by: ravi
 held_count: 1
 history:
 - 2026-12-20T03:31:32+00:00 PLANNED->HELD minted
+- '2026-12-20T03:48:54+00:00 HELD->INVALIDATED batch flaw delete whole: mint_critique C54 transcript pin pair missing (unit_transcript only) + C66 pair objectives diverge (lane A/B wording) + test round
+  wrongly HELD on unproven v21 (the pair is how v21 gets proven); remint R23 identical objective, transcript resolve-pin, no hold, under scope-lifted C8 for final unit-06'
 ---
 
 # ASSET-PLAN — List every asset a stamped unit PDF needs, one row per asset with its producing type

@@ -1,0 +1,32 @@
+session_id: TestB-20261219-2240-0c905fae
+22:40:51 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format='%H %ci %s' FETCH_HEAD
+22:41:01 step 1 EXIT 0 fresh git FETCH_HEAD above
+22:41:01 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+22:41:02 step 2 EXIT 0 seen
+22:41:02 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+22:41:03 step 3 EXIT 0 open asks captured
+22:41:03 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+22:41:04 step 4 EXIT 0 lens above
+22:41:17 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2240 --side ravi --claim
+22:41:42 step 6 RUN grep -l lifecycle SUBMITTED/IN_REVIEW/CLAIMABLE counts
+22:41:44 step 6 EXIT 0 census above
+22:42:16 step 5 EXIT 0 lane_wake output captured scratch/testb-2240-lanewake.txt
+22:42:26 step 7 RUN python3 plans/core/jobs/jobs.py review-claim ASSET-ADOPT-U10T-ravi-R17 --by TestB-agent
+22:42:41 step 7 EXIT 0 review-claim above
+22:42:41 step 8 RUN sed -n 1,200p plans/job_instances/ASSET-ADOPT-U10T-ravi-R17.md
+22:42:41 step 8 EXIT 0 instance read
+22:42:52 step 9 RUN cat submit.md + jq entry + sha256 asset/evidence + wc/pages
+22:42:53 step 9 EXIT 0 entry/sha/evidence above
+22:43:05 step 10 RUN python extract deliverable checks and run each verbatim
+22:43:07 step 10 EXIT 0 checks above (diff_scope env unset expected)
+22:43:07 step 11 RUN partner + fresh git ls-tree
+22:43:16 step 11 EXIT 0 partner/git above
+22:43:33 step 12 RUN git ls-tree FETCH_HEAD instance/registry/submit + panels claim
+22:43:36 step 12 EXIT 0 landed/panels above
+22:43:48 step 13 RUN compare FETCH_HEAD blobs vs local hash-object + panels keys
+22:43:51 step 13 EXIT 0 blob compare above
+22:44:45 step 14 RUN reconstruct diff_scope before(entry removed)/after(current) in scratch and run check
+22:44:47 step 14 EXIT 0 diff_scope reconstructed above
+22:45:24 DECIDE recommend verdict yes: checks registry+hq verbatim exit0, diff_scope reconstructed PASS, sampled 0/5 wrong, provenance honestly carries 66.2 FAIL registration-not-approval; worker does not stamp
+22:45:42 step 15 RUN python3 plans/context/jobcommit.py TLDR-B2240 'TestB 2240 cross-review ASSET-ADOPT-U10T-ravi-R17 recommend yes' --files plans/hq/lane_wakeup/TestB/20261219-2240.md plans/hq/lane_wakeup/TestB/20261219-2240.session.log --author ravi
+22:45:52 step 15 EXIT 0 jobcommit TLDR-B2240 above

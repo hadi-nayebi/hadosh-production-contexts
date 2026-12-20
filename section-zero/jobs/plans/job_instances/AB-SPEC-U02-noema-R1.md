@@ -56,7 +56,7 @@ git_schema: {}
 written_by: Noema
 instance_id: AB-SPEC-U02-noema-R1
 type_version: 3
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'AB-SPEC v3 test round R1 (noema): Unit 2 added-asset restyle A/B: A = current main (twice token/pulse/link images, added arrows and the black arrow as-is), B = same assets restyled to match
   existing Unit 1/Unit 2 asset look (line weight, palette, texture, lettering); spec must define measurable look-match metric and decision rule, variant equal or better in every aspect, Hadi chooses with/without.
@@ -130,6 +130,7 @@ history:
 - 2026-12-20T03:31:06+00:00 CLAIMED->RUNNING
 - 2026-12-20T03:31:06+00:00 RUNNING->SUBMITTED output plans/job_instances/AB-SPEC-U02-noema-R1.files/ab_spec.json
 - 2026-12-20T03:34:08+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
+- 2026-12-20T03:46:34+00:00 IN_REVIEW->DONE
 maker_run: TestB-2225
 held_minutes: 0
 hadi_verdict: false
@@ -150,6 +151,15 @@ side_reviews:
 - by: TestB-agent
   verdict: 'yes'
   at: '2026-12-20T03:34:08+00:00'
+reviewed_at: '2026-12-20T03:46:34+00:00'
+review_wait_minutes: 15.5
+review:
+  by: ravi-sprint-review-2239
+  verdict: 'yes'
+  evidence: 'non-maker cross-review maker TestB-2225; checks rerun exit0; sampled 5: (1) pins 3/3 cite d8174f6a1805 4153b3a0079c 024ec7a1c756 (2) variants A main added assets as-is vs B restyle-only U1/U2
+    look (3) look_match_score palette line texture lettering sub-scores separate plus guards (4) B gate A+10 no sub-score worse then Hadi with/without choice main unchanged (5) pointer /unit/beats/11 verified
+    beats[11]=B021 unit-02 12 beats; 0/5 wrong; session TestB2225 UNCLEAR0 BLOCKED0 SKIP0, partner output not read'
+  at: '2026-12-20T03:46:34+00:00'
 ---
 # AB-SPEC — A/B spec
 ## 1. Start

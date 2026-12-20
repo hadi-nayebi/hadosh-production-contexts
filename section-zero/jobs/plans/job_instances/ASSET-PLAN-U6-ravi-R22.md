@@ -100,7 +100,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: ASSET-PLAN-U6-ravi-R22
 type_version: 21
-lifecycle: HELD
+lifecycle: INVALIDATED
 held_on: ASSET-PLAN not graduated at the pinned/current version (pin v21, type current v21, star ledger graduated v20; post-graduation bump unproven) — held until the pinned version is proven or reminted
   at the graduated version (TLDR-0022a)
 objective: 'ASSET-PLAN v21 test round R22 (ravi lane A copy): list every asset the FINAL unit-06 PDF plans/context/units/unit-06/unit-06-ravi-v16.pdf needs, one row per unique asset, cite every occurrence,
@@ -169,11 +169,21 @@ skill_path: plans/job_types/_skills/ASSET-PLAN.skill.md
 standards_sha: 02ed877b55a3918d22303713c825040800d81cb2
 input_sha: 1f945d9913cf421f5098aa4ec33819d67a1d3f08
 skill_sha: d2f94bff96d89d6e0bfa999a85bcf3da4c0a5988492b9ca7e5a9559716d675dd
-critique: []
+critique:
+- pass: 1
+  by: Production
+  at: '2026-12-20T03:47:19+00:00'
+  verdict: flagged
+  note: 'Production 2244 pass1: audit p0 C54 transcript None/transcript_sha 5783715db4133508 not whole embedded resolve-pin pair + C66 paired noema copy objective diverges lane wording; verified 4/4 source
+    pins match git hash-object both copies, ASSET-PLAN v21 current graduated v20, HELD exact on unproven v21, priority 2 deps none pdf_sha c7d725b74b41d4bb FINAL unit-06; batch flaw delete+remint under
+    gate A-1577, never hand-repair'
+  side: ravi
 minted_by: ravi
 held_count: 1
 history:
 - 2026-12-20T03:30:39+00:00 PLANNED->HELD minted
+- '2026-12-20T03:48:13+00:00 HELD->INVALIDATED batch flaw delete whole: mint_critique C54 transcript pin pair missing (unit_transcript only) + C66 pair objectives diverge (lane A/B wording) + test round
+  wrongly HELD on unproven v21 (the pair is how v21 gets proven); remint R23 identical objective, transcript resolve-pin, no hold, under scope-lifted C8 for final unit-06'
 ---
 
 # ASSET-PLAN — List every asset a stamped unit PDF needs, one row per asset with its producing type
