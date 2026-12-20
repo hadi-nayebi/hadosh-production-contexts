@@ -14,7 +14,9 @@ Beat-build tools for Section Zero's JSON video build (staging tree `sz-next`, ch
 | `canonical/vb_validate.py` | G7's validator: runs the tree's own `tools/validate_compartments.py` unchanged, relabels every line to the beat's **story** unit (from `plans/context/video.json`), adds coverage checks (`cov` lines: node assets/sha, camera anchors, audio takes) for beats outside compartments/2 units. `--selftest` plants a U5 and a U8 error on a scratch copy |
 | `canonical/vb_g7.py` | G7 judge: errors this beat ADDS vs the baseline (beat token or an asset it uses, multiset, unit labels masked). `--selftest` |
 | `canonical/vb_slice.py` | G6 capture slice (prunes picture subtrees invisible around the beat, so Chromium does not OOM) |
-| `canonical/validate_baseline_a4cdc6b.txt` | G7 reference: validator output on staging commit a4cdc6b (576 ERROR lines, old sequence-unit labels; `vb_g7` masks labels, so it stays valid) |
+| `canonical/validate_baseline_a4cdc6b.txt` | G7 reference: `vb_validate.py` output on staging commit a4cdc6b with `VC_CONTEXT_ROOT` = plans/context checkout (353 ERROR lines; regenerated M4 2026-12-20 from 576, the 224 removed were false 'file X does not exist' src lookups). `vb_g7` masks unit labels. Regenerate only together with a change to the validator's resolution, in the same commit. |
+
+`VC_CONTEXT_ROOT`: `vb_validate.py` defaults it to `~/workspace/section-zero/polish/plans/context` (the value documented in staging `compartment_visual_wire.py`); an explicit env var wins. Unset, staging src references resolved from staging `tools/` and ~200 'does not exist' errors were false.
 
 How it is reached (all three run the same bytes):
 - `~/workspace/section-zero/video_build/vb_gate.py` (and its siblings there) are **symlinks** into

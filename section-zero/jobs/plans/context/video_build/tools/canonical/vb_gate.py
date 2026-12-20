@@ -154,7 +154,7 @@ if locked is None:
 else:
     mark('G5', norm(nar) == norm(locked), f"written={norm(nar)[:70]!r} locked={norm(locked)[:70]!r}")
 
-# G7 staging validator: no NEW errors for this beat, total errors not above baseline (a4cdc6b = 576)
+# G7 staging validator: no NEW errors for this beat vs baseline (a4cdc6b, 353 since M4 2026-12-20 VC_CONTEXT_ROOT fix; total is info only)
 BASE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'validate_baseline_a4cdc6b.txt')
 # M3 2026-12-20: vb_validate.py runs the tree's validate_compartments UNCHANGED, relabels each line to the beat's story
 # unit (video.json; the root's U01..U08 sequence table had all 782 errors reading 'U06') and adds coverage checks

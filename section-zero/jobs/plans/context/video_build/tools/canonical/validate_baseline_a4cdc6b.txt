@@ -1,3 +1,5 @@
+# G7 baseline: vb_validate.py on staging commit a4cdc6b (git archive), VC_CONTEXT_ROOT=~/workspace/section-zero/polish/plans/context (vb_validate default since M4 2026-12-20).
+# Regenerated 2026-12-20 16:4x EST: 576 -> 353 ERROR lines; the 224 removed were all 'file X does not exist' for 37 src files that exist under plans/context (+1 line now naming the next missing ref). Old file: 576 lines with VC_CONTEXT_ROOT unset.
 ERROR   asset ravi-b026: file changed since measurement (sha256 mismatch; re-run tools/audio_meta.py --write)
 ERROR   asset ravi-b026: dur_s 6.246667 but file is 5.827833 s
 ERROR   asset ravi-b042: file changed since measurement (sha256 mismatch; re-run tools/audio_meta.py --write)
@@ -12,595 +14,372 @@ ERROR   asset ravi-b060: file changed since measurement (sha256 mismatch; re-run
 ERROR   asset ravi-b060: dur_s 8.273208 but file is 8.116875 s
 ERROR   asset ravi-b065: file changed since measurement (sha256 mismatch; re-run tools/audio_meta.py --write)
 ERROR   asset ravi-b065: dur_s 6.493125 but file is 7.197333 s
-ERROR   unit U06 beat B086.2.audio: audio subcompartment missing "take" (take + its sha are the time source)
-ERROR   unit U06 beat B086.3.audio: audio subcompartment missing "take" (take + its sha are the time source)
-ERROR   unit U06 beat B086.4.audio: audio subcompartment missing "take" (take + its sha are the time source)
-ERROR   unit U06 beat B086.5.audio: audio subcompartment missing "take" (take + its sha are the time source)
-ERROR   unit U06.visual: no src
-ERROR   unit U06.visual: material None not in ['glass', 'solid3d', 'sticker', 'wire']
-ERROR   unit U06 beat B078: visual has no src (PDF panel + narration line)
-ERROR   unit U06 beat B078: no background (void first; every beat names its base scene)
-ERROR   unit U06 beat B078.camera: no src
-ERROR   unit U06 beat B078.camera: no beat-local keys (a camera move is keys at anchored times)
-ERROR   unit U06 beat B078.layers[0:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
-ERROR   unit U06 beat B078.layers[0:None]: no src
-ERROR   unit U06 beat B078.layers[0:None]: time must be [in, out] (explicit end; no endless layers)
-ERROR   unit U06 beat B078.layers[1:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
-ERROR   unit U06 beat B078.layers[1:None]: no src
-ERROR   unit U06 beat B078.layers[1:None]: time must be [in, out] (explicit end; no endless layers)
-ERROR   unit U06 beat B078.layers[2:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
-ERROR   unit U06 beat B078.layers[2:None]: no src
-ERROR   unit U06 beat B078.layers[2:None]: time must be [in, out] (explicit end; no endless layers)
-ERROR   unit U06 beat B078.layers[3:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
-ERROR   unit U06 beat B078.layers[3:None]: no src
-ERROR   unit U06 beat B078.layers[3:None]: time must be [in, out] (explicit end; no endless layers)
-ERROR   unit U06 beat B078.layers[4:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
-ERROR   unit U06 beat B078.layers[4:None]: no src
-ERROR   unit U06 beat B078.layers[4:None]: time must be [in, out] (explicit end; no endless layers)
-ERROR   unit U06 beat B078.layers[5:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
-ERROR   unit U06 beat B078.layers[5:None]: no src
-ERROR   unit U06 beat B078.layers[5:None]: time must be [in, out] (explicit end; no endless layers)
-ERROR   unit U06 beat B078.layers[6:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
-ERROR   unit U06 beat B078.layers[6:None]: no src
-ERROR   unit U06 beat B078.layers[6:None]: time must be [in, out] (explicit end; no endless layers)
-ERROR   unit U06 beat B078.layers[7:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
-ERROR   unit U06 beat B078.layers[7:None]: no src
-ERROR   unit U06 beat B078.layers[7:None]: time must be [in, out] (explicit end; no endless layers)
-ERROR   unit U06 beat B078.layers[8:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
-ERROR   unit U06 beat B078.layers[8:None]: no src
-ERROR   unit U06 beat B078.layers[8:None]: time must be [in, out] (explicit end; no endless layers)
-ERROR   unit U06 beat B081: visual has no src (PDF panel + narration line)
-ERROR   unit U06 beat B081: no background (void first; every beat names its base scene)
-ERROR   unit U06 beat B081.camera: no src
-ERROR   unit U06 beat B081.camera: no beat-local keys (a camera move is keys at anchored times)
-ERROR   unit U06 beat B081.layers[0:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
-ERROR   unit U06 beat B081.layers[0:None]: no src
-ERROR   unit U06 beat B081.layers[0:None]: time must be [in, out] (explicit end; no endless layers)
-ERROR   unit U06 beat B081.layers[1:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
-ERROR   unit U06 beat B081.layers[1:None]: no src
-ERROR   unit U06 beat B081.layers[1:None]: time must be [in, out] (explicit end; no endless layers)
-ERROR   unit U06 beat B081.layers[2:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
-ERROR   unit U06 beat B081.layers[2:None]: no src
-ERROR   unit U06 beat B081.layers[2:None]: time must be [in, out] (explicit end; no endless layers)
-ERROR   unit U06 beat B081.layers[3:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
-ERROR   unit U06 beat B081.layers[3:None]: no src
-ERROR   unit U06 beat B081.layers[3:None]: time must be [in, out] (explicit end; no endless layers)
-ERROR   unit U06 beat B081.layers[4:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
-ERROR   unit U06 beat B081.layers[4:None]: no src
-ERROR   unit U06 beat B081.layers[4:None]: time must be [in, out] (explicit end; no endless layers)
-ERROR   unit U06 beat B081.layers[5:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
-ERROR   unit U06 beat B081.layers[5:None]: no src
-ERROR   unit U06 beat B081.layers[5:None]: time must be [in, out] (explicit end; no endless layers)
-ERROR   unit U06 beat B081.layers[6:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
-ERROR   unit U06 beat B081.layers[6:None]: no src
-ERROR   unit U06 beat B081.layers[6:None]: time must be [in, out] (explicit end; no endless layers)
-ERROR   unit U06 beat B081.layers[7:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
-ERROR   unit U06 beat B081.layers[7:None]: no src
-ERROR   unit U06 beat B081.layers[7:None]: time must be [in, out] (explicit end; no endless layers)
-ERROR   unit U06 beat B081.layers[8:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
-ERROR   unit U06 beat B081.layers[8:None]: no src
-ERROR   unit U06 beat B081.layers[8:None]: time must be [in, out] (explicit end; no endless layers)
-ERROR   unit U06 beat B082: visual has no src (PDF panel + narration line)
-ERROR   unit U06 beat B082: no background (void first; every beat names its base scene)
-ERROR   unit U06 beat B082.camera: no src
-ERROR   unit U06 beat B082.camera: no beat-local keys (a camera move is keys at anchored times)
-ERROR   unit U06 beat B082.layers[0:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
-ERROR   unit U06 beat B082.layers[0:None]: no src
-ERROR   unit U06 beat B082.layers[0:None]: time must be [in, out] (explicit end; no endless layers)
-ERROR   unit U06 beat B082.layers[1:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
-ERROR   unit U06 beat B082.layers[1:None]: no src
-ERROR   unit U06 beat B082.layers[1:None]: time must be [in, out] (explicit end; no endless layers)
-ERROR   unit U06 beat B082.layers[2:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
-ERROR   unit U06 beat B082.layers[2:None]: no src
-ERROR   unit U06 beat B082.layers[2:None]: time must be [in, out] (explicit end; no endless layers)
-ERROR   unit U06 beat B082.layers[3:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
-ERROR   unit U06 beat B082.layers[3:None]: no src
-ERROR   unit U06 beat B082.layers[3:None]: time must be [in, out] (explicit end; no endless layers)
-ERROR   unit U06 beat B082.layers[4:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
-ERROR   unit U06 beat B082.layers[4:None]: no src
-ERROR   unit U06 beat B082.layers[4:None]: time must be [in, out] (explicit end; no endless layers)
-ERROR   unit U06 beat B082.layers[5:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
-ERROR   unit U06 beat B082.layers[5:None]: no src
-ERROR   unit U06 beat B082.layers[5:None]: time must be [in, out] (explicit end; no endless layers)
-ERROR   unit U06 beat B082.layers[6:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
-ERROR   unit U06 beat B082.layers[6:None]: no src
-ERROR   unit U06 beat B082.layers[6:None]: time must be [in, out] (explicit end; no endless layers)
-ERROR   unit U06 beat B082.layers[7:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
-ERROR   unit U06 beat B082.layers[7:None]: no src
-ERROR   unit U06 beat B082.layers[7:None]: time must be [in, out] (explicit end; no endless layers)
-ERROR   unit U06 beat B082.layers[8:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
-ERROR   unit U06 beat B082.layers[8:None]: no src
-ERROR   unit U06 beat B082.layers[8:None]: time must be [in, out] (explicit end; no endless layers)
-ERROR   unit U06 beat B082.layers[9:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
-ERROR   unit U06 beat B082.layers[9:None]: no src
-ERROR   unit U06 beat B082.layers[9:None]: time must be [in, out] (explicit end; no endless layers)
-ERROR   unit U06 beat B082.layers[10:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
-ERROR   unit U06 beat B082.layers[10:None]: no src
-ERROR   unit U06 beat B082.layers[10:None]: time must be [in, out] (explicit end; no endless layers)
-ERROR   unit U06 beat B079: visual has no src (PDF panel + narration line)
-ERROR   unit U06 beat B079.camera.track[1]: "dur_s" is a stored/absolute time key (film time is derived only)
-ERROR   unit U06 beat B079: no background (void first; every beat names its base scene)
-ERROR   unit U06 beat B079.camera: no src
-ERROR   unit U06 beat B079.camera: no beat-local keys (a camera move is keys at anchored times)
-ERROR   unit U06 beat B079.layers[0:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
-ERROR   unit U06 beat B079.layers[0:None]: no src
-ERROR   unit U06 beat B079.layers[0:None]: time must be [in, out] (explicit end; no endless layers)
-ERROR   unit U06 beat B079.layers[1:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
-ERROR   unit U06 beat B079.layers[1:None]: no src
-ERROR   unit U06 beat B079.layers[1:None]: time must be [in, out] (explicit end; no endless layers)
-ERROR   unit U06 beat B079.layers[2:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
-ERROR   unit U06 beat B079.layers[2:None]: no src
-ERROR   unit U06 beat B079.layers[2:None]: time must be [in, out] (explicit end; no endless layers)
-ERROR   unit U06 beat B079.layers[3:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
-ERROR   unit U06 beat B079.layers[3:None]: no src
-ERROR   unit U06 beat B079.layers[3:None]: time must be [in, out] (explicit end; no endless layers)
-ERROR   unit U06 beat B079.layers[4:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
-ERROR   unit U06 beat B079.layers[4:None]: no src
-ERROR   unit U06 beat B079.layers[4:None]: time must be [in, out] (explicit end; no endless layers)
-ERROR   unit U06 beat B079.layers[5:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
-ERROR   unit U06 beat B079.layers[5:None]: no src
-ERROR   unit U06 beat B079.layers[5:None]: time must be [in, out] (explicit end; no endless layers)
-ERROR   unit U06 beat B079.layers[6:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
-ERROR   unit U06 beat B079.layers[6:None]: no src
-ERROR   unit U06 beat B079.layers[6:None]: time must be [in, out] (explicit end; no endless layers)
-ERROR   unit U06 beat B079.layers[7:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
-ERROR   unit U06 beat B079.layers[7:None]: no src
-ERROR   unit U06 beat B079.layers[7:None]: time must be [in, out] (explicit end; no endless layers)
-ERROR   unit U06 beat B079.layers[8:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
-ERROR   unit U06 beat B079.layers[8:None]: no src
-ERROR   unit U06 beat B079.layers[8:None]: time must be [in, out] (explicit end; no endless layers)
-ERROR   unit U06 beat B079.1: visual has no src (PDF panel + narration line)
-ERROR   unit U06 beat B079.1.camera.track[0]: "dur_s" is a stored/absolute time key (film time is derived only)
-ERROR   unit U06 beat B079.1: no background (void first; every beat names its base scene)
-ERROR   unit U06 beat B079.1.camera: no src
-ERROR   unit U06 beat B079.1.camera: no beat-local keys (a camera move is keys at anchored times)
-ERROR   unit U06 beat B079.1.layers[0:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
-ERROR   unit U06 beat B079.1.layers[0:None]: no src
-ERROR   unit U06 beat B079.1.layers[0:None]: time must be [in, out] (explicit end; no endless layers)
-ERROR   unit U06 beat B079.1.layers[1:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
-ERROR   unit U06 beat B079.1.layers[1:None]: no src
-ERROR   unit U06 beat B079.1.layers[1:None]: time must be [in, out] (explicit end; no endless layers)
-ERROR   unit U06 beat B079.1.layers[2:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
-ERROR   unit U06 beat B079.1.layers[2:None]: no src
-ERROR   unit U06 beat B079.1.layers[2:None]: time must be [in, out] (explicit end; no endless layers)
-ERROR   unit U06 beat B079.1.layers[3:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
-ERROR   unit U06 beat B079.1.layers[3:None]: no src
-ERROR   unit U06 beat B079.1.layers[3:None]: time must be [in, out] (explicit end; no endless layers)
-ERROR   unit U06 beat B079.1.layers[4:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
-ERROR   unit U06 beat B079.1.layers[4:None]: no src
-ERROR   unit U06 beat B079.1.layers[4:None]: time must be [in, out] (explicit end; no endless layers)
-ERROR   unit U06 beat B079.1.layers[5:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
-ERROR   unit U06 beat B079.1.layers[5:None]: no src
-ERROR   unit U06 beat B079.1.layers[5:None]: time must be [in, out] (explicit end; no endless layers)
-ERROR   unit U06 beat B079.1.layers[6:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
-ERROR   unit U06 beat B079.1.layers[6:None]: no src
-ERROR   unit U06 beat B079.1.layers[6:None]: time must be [in, out] (explicit end; no endless layers)
-ERROR   unit U06 beat B079.1.layers[7:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
-ERROR   unit U06 beat B079.1.layers[7:None]: no src
-ERROR   unit U06 beat B079.1.layers[7:None]: time must be [in, out] (explicit end; no endless layers)
-ERROR   unit U06 beat B079.2: visual has no src (PDF panel + narration line)
-ERROR   unit U06 beat B079.2: no background (void first; every beat names its base scene)
-ERROR   unit U06 beat B079.2.layers[0:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
-ERROR   unit U06 beat B079.2.layers[0:None]: no src
-ERROR   unit U06 beat B079.2.layers[0:None]: time must be [in, out] (explicit end; no endless layers)
-ERROR   unit U06 beat B079.3: visual has no src (PDF panel + narration line)
-ERROR   unit U06 beat B079.3: no background (void first; every beat names its base scene)
-ERROR   unit U06 beat B079.3.layers[0:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
-ERROR   unit U06 beat B079.3.layers[0:None]: no src
-ERROR   unit U06 beat B079.3.layers[0:None]: time must be [in, out] (explicit end; no endless layers)
-ERROR   unit U06 beat B079.4: visual has no src (PDF panel + narration line)
-ERROR   unit U06 beat B079.4: no background (void first; every beat names its base scene)
-ERROR   unit U06 beat B079.4.layers[0:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
-ERROR   unit U06 beat B079.4.layers[0:None]: no src
-ERROR   unit U06 beat B079.4.layers[0:None]: time must be [in, out] (explicit end; no endless layers)
-ERROR   unit U06 beat B079.5: visual has no src (PDF panel + narration line)
-ERROR   unit U06 beat B079.5: no background (void first; every beat names its base scene)
-ERROR   unit U06 beat B079.5.layers[0:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
-ERROR   unit U06 beat B079.5.layers[0:None]: no src
-ERROR   unit U06 beat B079.5.layers[0:None]: time must be [in, out] (explicit end; no endless layers)
-ERROR   unit U06 beat B079.6: visual has no src (PDF panel + narration line)
-ERROR   unit U06 beat B079.6: no background (void first; every beat names its base scene)
-ERROR   unit U06 beat B079.6.layers[0:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
-ERROR   unit U06 beat B079.6.layers[0:None]: no src
-ERROR   unit U06 beat B079.6.layers[0:None]: time must be [in, out] (explicit end; no endless layers)
-ERROR   unit U06 beat B080: visual has no src (PDF panel + narration line)
-ERROR   unit U06 beat B080.camera.track[1]: "dur_s" is a stored/absolute time key (film time is derived only)
-ERROR   unit U06 beat B080: no background (void first; every beat names its base scene)
-ERROR   unit U06 beat B080.camera: no src
-ERROR   unit U06 beat B080.camera: no beat-local keys (a camera move is keys at anchored times)
-ERROR   unit U06 beat B080.layers[0:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
-ERROR   unit U06 beat B080.layers[0:None]: no src
-ERROR   unit U06 beat B080.layers[0:None]: time must be [in, out] (explicit end; no endless layers)
-ERROR   unit U06 beat B080.layers[1:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
-ERROR   unit U06 beat B080.layers[1:None]: no src
-ERROR   unit U06 beat B080.layers[1:None]: time must be [in, out] (explicit end; no endless layers)
-ERROR   unit U06 beat B080.1: visual has no src (PDF panel + narration line)
-ERROR   unit U06 beat B080.1: no background (void first; every beat names its base scene)
-ERROR   unit U06 beat B080.1.layers[0:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
-ERROR   unit U06 beat B080.1.layers[0:None]: no src
-ERROR   unit U06 beat B080.1.layers[0:None]: time must be [in, out] (explicit end; no endless layers)
-ERROR   unit U06 beat B082.1: visual has no src (PDF panel + narration line)
-ERROR   unit U06 beat B082.1: no background (void first; every beat names its base scene)
-ERROR   unit U06 beat B082.1.layers[0:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
-ERROR   unit U06 beat B082.1.layers[0:None]: no src
-ERROR   unit U06 beat B082.1.layers[0:None]: time must be [in, out] (explicit end; no endless layers)
-ERROR   unit U06 beat B082.2: visual has no src (PDF panel + narration line)
-ERROR   unit U06 beat B082.2: no background (void first; every beat names its base scene)
-ERROR   unit U06 beat B082.2.layers[0:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
-ERROR   unit U06 beat B082.2.layers[0:None]: no src
-ERROR   unit U06 beat B082.2.layers[0:None]: time must be [in, out] (explicit end; no endless layers)
-ERROR   unit U06 beat B082.4: visual has no src (PDF panel + narration line)
-ERROR   unit U06 beat B082.4: no background (void first; every beat names its base scene)
-ERROR   unit U06 beat B082.4.layers[0:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
-ERROR   unit U06 beat B082.4.layers[0:None]: no src
-ERROR   unit U06 beat B082.4.layers[0:None]: time must be [in, out] (explicit end; no endless layers)
-ERROR   unit U06 beat B082.5: visual has no src (PDF panel + narration line)
-ERROR   unit U06 beat B082.5: no background (void first; every beat names its base scene)
-ERROR   unit U06 beat B082.5.layers[0:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
-ERROR   unit U06 beat B082.5.layers[0:None]: no src
-ERROR   unit U06 beat B082.5.layers[0:None]: time must be [in, out] (explicit end; no endless layers)
-ERROR   unit U06 beat B082.6: visual has no src (PDF panel + narration line)
-ERROR   unit U06 beat B082.6: no background (void first; every beat names its base scene)
-ERROR   unit U06 beat B082.6.layers[0:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
-ERROR   unit U06 beat B082.6.layers[0:None]: no src
-ERROR   unit U06 beat B082.6.layers[0:None]: time must be [in, out] (explicit end; no endless layers)
-ERROR   unit U06 beat B082.7: visual has no src (PDF panel + narration line)
-ERROR   unit U06 beat B082.7: no background (void first; every beat names its base scene)
-ERROR   unit U06 beat B082.7.layers[0:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
-ERROR   unit U06 beat B082.7.layers[0:None]: no src
-ERROR   unit U06 beat B082.7.layers[0:None]: time must be [in, out] (explicit end; no endless layers)
-ERROR   unit U06 beat B082.8: visual has no src (PDF panel + narration line)
-ERROR   unit U06 beat B082.8: no background (void first; every beat names its base scene)
-ERROR   unit U06 beat B082.8.layers[0:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
-ERROR   unit U06 beat B082.8.layers[0:None]: no src
-ERROR   unit U06 beat B082.8.layers[0:None]: time must be [in, out] (explicit end; no endless layers)
-ERROR   unit U06 beat B083: visual has no src (PDF panel + narration line)
-ERROR   unit U06 beat B083: no background (void first; every beat names its base scene)
-ERROR   unit U06 beat B083.camera.keys[0]: no "at" (time expression)
-ERROR   unit U06 beat B083.camera.keys[1]: no "at" (time expression)
-ERROR   unit U06 beat B083.camera.keys[2]: no "at" (time expression)
-ERROR   unit U06 beat B083.camera.keys[3]: no "at" (time expression)
-ERROR   unit U06 beat B083.camera.keys[4]: no "at" (time expression)
-ERROR   unit U06 beat B083.camera: move '2d-pullback-english-chart' not in ['cut', 'drop', 'hold', 'orbit', 'pan', 'pull', 'push', 'ride', 'rise', 'tilt']
-ERROR   unit U06 beat B083.layers[0:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
-ERROR   unit U06 beat B083.layers[0:None]: no src
-ERROR   unit U06 beat B083.layers[0:None]: time must be [in, out] (explicit end; no endless layers)
-ERROR   unit U06 beat B083.1: visual has no src (PDF panel + narration line)
-ERROR   unit U06 beat B083.1: no background (void first; every beat names its base scene)
-ERROR   unit U06 beat B083.1.layers[0:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
-ERROR   unit U06 beat B083.1.layers[0:None]: no src
-ERROR   unit U06 beat B083.1.layers[0:None]: time must be [in, out] (explicit end; no endless layers)
-ERROR   unit U06 beat B084: visual has no src (PDF panel + narration line)
-ERROR   unit U06 beat B084: no background (void first; every beat names its base scene)
-ERROR   unit U06 beat B084.camera.keys[0]: no "at" (time expression)
-ERROR   unit U06 beat B084.camera.keys[1]: no "at" (time expression)
-ERROR   unit U06 beat B084.camera.keys[2]: no "at" (time expression)
-ERROR   unit U06 beat B084.camera.keys[3]: no "at" (time expression)
-ERROR   unit U06 beat B084.camera: move 'settle-spanish-chart-hold' not in ['cut', 'drop', 'hold', 'orbit', 'pan', 'pull', 'push', 'ride', 'rise', 'tilt']
-ERROR   unit U06 beat B084.layers[0:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
-ERROR   unit U06 beat B084.layers[0:None]: no src
-ERROR   unit U06 beat B084.layers[0:None]: time must be [in, out] (explicit end; no endless layers)
-ERROR   unit U06 beat B085: visual has no src (PDF panel + narration line)
-ERROR   unit U06 beat B085: no background (void first; every beat names its base scene)
-ERROR   unit U06 beat B085.camera.keys[0]: no "at" (time expression)
-ERROR   unit U06 beat B085.camera.keys[1]: no "at" (time expression)
-ERROR   unit U06 beat B085.camera.keys[2]: no "at" (time expression)
-ERROR   unit U06 beat B085.camera.keys[3]: no "at" (time expression)
-ERROR   unit U06 beat B085.camera: move 'hold-both-spaces-glow' not in ['cut', 'drop', 'hold', 'orbit', 'pan', 'pull', 'push', 'ride', 'rise', 'tilt']
-ERROR   unit U06 beat B085.layers[0:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
-ERROR   unit U06 beat B085.layers[0:None]: no src
-ERROR   unit U06 beat B085.layers[0:None]: time must be [in, out] (explicit end; no endless layers)
-ERROR   unit U06 beat B085.1: visual has no src (PDF panel + narration line)
-ERROR   unit U06 beat B085.1: no background (void first; every beat names its base scene)
-ERROR   unit U06 beat B085.1.layers[0:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
-ERROR   unit U06 beat B085.1.layers[0:None]: no src
-ERROR   unit U06 beat B085.1.layers[0:None]: time must be [in, out] (explicit end; no endless layers)
-ERROR   unit U06 beat B086: visual has no src (PDF panel + narration line)
-ERROR   unit U06 beat B086: no background (void first; every beat names its base scene)
-ERROR   unit U06 beat B086.camera.keys[0]: no "at" (time expression)
-ERROR   unit U06 beat B086.camera.keys[1]: no "at" (time expression)
-ERROR   unit U06 beat B086.camera.keys[2]: no "at" (time expression)
-ERROR   unit U06 beat B086.camera.keys[3]: no "at" (time expression)
-ERROR   unit U06 beat B086.camera.keys[4]: no "at" (time expression)
-ERROR   unit U06 beat B086.camera: move 'reframe-to-fan-then-hold' not in ['cut', 'drop', 'hold', 'orbit', 'pan', 'pull', 'push', 'ride', 'rise', 'tilt']
-ERROR   unit U06 beat B086.layers[0:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
-ERROR   unit U06 beat B086.layers[0:None]: no src
-ERROR   unit U06 beat B086.layers[0:None]: time must be [in, out] (explicit end; no endless layers)
-ERROR   unit U06 beat B086.1: visual has no src (PDF panel + narration line)
-ERROR   unit U06 beat B086.1: no background (void first; every beat names its base scene)
-ERROR   unit U06 beat B086.1.layers[0:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
-ERROR   unit U06 beat B086.1.layers[0:None]: no src
-ERROR   unit U06 beat B086.1.layers[0:None]: time must be [in, out] (explicit end; no endless layers)
-ERROR   unit U06 beat B086.2: visual has no src (PDF panel + narration line)
-ERROR   unit U06 beat B086.2: no background (void first; every beat names its base scene)
-ERROR   unit U06 beat B086.2.camera.keys[0]: no "at" (time expression)
-ERROR   unit U06 beat B086.2.camera.keys[1]: no "at" (time expression)
-ERROR   unit U06 beat B086.2.camera.keys[2]: no "at" (time expression)
-ERROR   unit U06 beat B086.2.camera.keys[3]: no "at" (time expression)
-ERROR   unit U06 beat B086.2.camera.keys[4]: no "at" (time expression)
-ERROR   unit U06 beat B086.2.camera: move 'hold the B086.1 wide-reveal framing for the whole beat: no zoom, no pan, no cut at either boundary; the sentence-pair stream (main_assets, row 3428) is the motion, quantity reads against a still wide language space' not in ['cut', 'drop', 'hold', 'orbit', 'pan', 'pull', 'push', 'ride', 'rise', 'tilt']
-ERROR   unit U06 beat B086.2.layers[0:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
-ERROR   unit U06 beat B086.2.layers[0:None]: no src
-ERROR   unit U06 beat B086.2.layers[0:None]: time must be [in, out] (explicit end; no endless layers)
-ERROR   unit U06 beat B086.3: visual has no src (PDF panel + narration line)
-ERROR   unit U06 beat B086.3.background: unknown asset id None
-ERROR   unit U06 beat B086.3.camera.keys[0]: no "at" (time expression)
-ERROR   unit U06 beat B086.3.camera.keys[1]: no "at" (time expression)
-ERROR   unit U06 beat B086.3.camera.keys[2]: no "at" (time expression)
-ERROR   unit U06 beat B086.3.camera.keys[3]: no "at" (time expression)
-ERROR   unit U06 beat B086.3.camera.keys[4]: no "at" (time expression)
-ERROR   unit U06 beat B086.3.camera.keys[5]: no "at" (time expression)
-ERROR   unit U06 beat B086.3.camera: move 'hold the inherited wide language-space framing for the whole beat: no zoom, no pan, no cut at either boundary; the one bright pair, the millions of faint pairs flooding in and the directions wobbling then settling tighter (main_assets, row 3434) are the motion inside a still wide view' not in ['cut', 'drop', 'hold', 'orbit', 'pan', 'pull', 'push', 'ride', 'rise', 'tilt']
-ERROR   unit U06 beat B086.3.layers[0:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
-ERROR   unit U06 beat B086.3.layers[0:None]: no src
-ERROR   unit U06 beat B086.3.layers[0:None]: time must be [in, out] (explicit end; no endless layers)
-ERROR   unit U06 beat B086.4: visual has no src (PDF panel + narration line)
-ERROR   unit U06 beat B086.4: no background (void first; every beat names its base scene)
-ERROR   unit U06 beat B086.4.layers[0:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
-ERROR   unit U06 beat B086.4.layers[0:None]: no src
-ERROR   unit U06 beat B086.4.layers[0:None]: time must be [in, out] (explicit end; no endless layers)
-ERROR   unit U06 beat B086.5: visual has no src (PDF panel + narration line)
-ERROR   unit U06 beat B086.5: no background (void first; every beat names its base scene)
-ERROR   unit U06 beat B086.5.layers[0:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
-ERROR   unit U06 beat B086.5.layers[0:None]: no src
-ERROR   unit U06 beat B086.5.layers[0:None]: time must be [in, out] (explicit end; no endless layers)
-ERROR   unit U06 beat B086.6: visual has no src (PDF panel + narration line)
-ERROR   unit U06 beat B086.6: no background (void first; every beat names its base scene)
-ERROR   unit U06 beat B086.6.layers[0:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
-ERROR   unit U06 beat B086.6.layers[0:None]: no src
-ERROR   unit U06 beat B086.6.layers[0:None]: time must be [in, out] (explicit end; no endless layers)
-ERROR   root.units[U06].beats[B078].visual.camera.track[0]: src 'plans/context/b076-080.style.md:13 (0 moves B076-B078, inherited pose; cut drift defect) + plans/context/B078.md:116 (camera unmoved at seam) + plans/context/B078.md:576 (PLAN: camera 0 moves through B078, not continuous B078-B084) + plans/context/units/unit-07/TRANSCRIPT_LOCKED.md:23': file plans/context/b076-080.style.md does not exist
-ERROR   root.units[U06].beats[B078].visual.camera.track[0]: src 'plans/context/b076-080.style.md:13 (0 moves B076-B078, inherited pose; cut drift defect) + plans/context/B078.md:116 (camera unmoved at seam) + plans/context/B078.md:576 (PLAN: camera 0 moves through B078, not continuous B078-B084) + plans/context/units/unit-07/TRANSCRIPT_LOCKED.md:23': file plans/context/B078.md does not exist (x2)
-ERROR   root.units[U06].beats[B078].visual.camera.track[0]: src 'plans/context/b076-080.style.md:13 (0 moves B076-B078, inherited pose; cut drift defect) + plans/context/B078.md:116 (camera unmoved at seam) + plans/context/B078.md:576 (PLAN: camera 0 moves through B078, not continuous B078-B084) + plans/context/units/unit-07/TRANSCRIPT_LOCKED.md:23': file plans/context/units/unit-07/TRANSCRIPT_LOCKED.md does not exist
-ERROR   root.units[U06].beats[B078].visual.pulses: src 'plans/context/B078.md:49-63 (pulse table, labels at spoken onsets, cut label lag is defect) + plans/context/b076-080.style.md (property directions) + plans/context/units/unit-07/TRANSCRIPT_LOCKED.md:23 (locked B078 wording) + this fragment nodes b078-arrow-*/b078-label-* anchor_word onsets (LAYER-B078-2 row 3338)': file plans/context/B078.md does not exist
-ERROR   root.units[U06].beats[B078].visual.pulses: src 'plans/context/B078.md:49-63 (pulse table, labels at spoken onsets, cut label lag is defect) + plans/context/b076-080.style.md (property directions) + plans/context/units/unit-07/TRANSCRIPT_LOCKED.md:23 (locked B078 wording) + this fragment nodes b078-arrow-*/b078-label-* anchor_word onsets (LAYER-B078-2 row 3338)': file plans/context/b076-080.style.md does not exist
-ERROR   root.units[U06].beats[B078].visual.pulses: src 'plans/context/B078.md:49-63 (pulse table, labels at spoken onsets, cut label lag is defect) + plans/context/b076-080.style.md (property directions) + plans/context/units/unit-07/TRANSCRIPT_LOCKED.md:23 (locked B078 wording) + this fragment nodes b078-arrow-*/b078-label-* anchor_word onsets (LAYER-B078-2 row 3338)': file plans/context/units/unit-07/TRANSCRIPT_LOCKED.md does not exist
-ERROR   root.units[U06].beats[B081].visual.camera.track[0]: src 'plans/context/units/unit-07/VISUAL_NARRATION_v4.md:83 (camera holds, wood/stone swing) + :91 (camera stays still so the four groups can be read) + plans/context/B081.md:133 (cut fixed camera B080>B081 and B081>B082, fan carried unchanged) + plans/context/B081.md:688 (same origin/framing across B081>B082) + plans/context/units/unit-07/TRANSCRIPT_LOCKED.md:24': file plans/context/units/unit-07/VISUAL_NARRATION_v4.md does not exist
-ERROR   root.units[U06].beats[B081].visual.camera.track[0]: src 'plans/context/units/unit-07/VISUAL_NARRATION_v4.md:83 (camera holds, wood/stone swing) + :91 (camera stays still so the four groups can be read) + plans/context/B081.md:133 (cut fixed camera B080>B081 and B081>B082, fan carried unchanged) + plans/context/B081.md:688 (same origin/framing across B081>B082) + plans/context/units/unit-07/TRANSCRIPT_LOCKED.md:24': file plans/context/B081.md does not exist (x2)
-ERROR   root.units[U06].beats[B081].visual.camera.track[0]: src 'plans/context/units/unit-07/VISUAL_NARRATION_v4.md:83 (camera holds, wood/stone swing) + :91 (camera stays still so the four groups can be read) + plans/context/B081.md:133 (cut fixed camera B080>B081 and B081>B082, fan carried unchanged) + plans/context/B081.md:688 (same origin/framing across B081>B082) + plans/context/units/unit-07/TRANSCRIPT_LOCKED.md:24': file plans/context/units/unit-07/TRANSCRIPT_LOCKED.md does not exist
-ERROR   root.units[U06].beats[B081].visual.pulses: src 'plans/context/audio/onsets/B081.json (beat-local word onsets, locked text) + plans/context/B081.md:54-65 (pulse table rule, group tags at sentence first stressed onset) + plans/context/units/unit-07/TRANSCRIPT_LOCKED.md:24 (locked B081 wording) + plans/context/units/unit-07/VISUAL_NARRATION_v4.md:83-91 (family regroups, family words) + this fragment nodes b081-family-*/b081-label-family-* (LAYER-B081-2 row 3362)': file plans/context/audio/onsets/B081.json does not exist
-ERROR   root.units[U06].beats[B081].visual.pulses: src 'plans/context/audio/onsets/B081.json (beat-local word onsets, locked text) + plans/context/B081.md:54-65 (pulse table rule, group tags at sentence first stressed onset) + plans/context/units/unit-07/TRANSCRIPT_LOCKED.md:24 (locked B081 wording) + plans/context/units/unit-07/VISUAL_NARRATION_v4.md:83-91 (family regroups, family words) + this fragment nodes b081-family-*/b081-label-family-* (LAYER-B081-2 row 3362)': file plans/context/B081.md does not exist
-ERROR   root.units[U06].beats[B081].visual.pulses: src 'plans/context/audio/onsets/B081.json (beat-local word onsets, locked text) + plans/context/B081.md:54-65 (pulse table rule, group tags at sentence first stressed onset) + plans/context/units/unit-07/TRANSCRIPT_LOCKED.md:24 (locked B081 wording) + plans/context/units/unit-07/VISUAL_NARRATION_v4.md:83-91 (family regroups, family words) + this fragment nodes b081-family-*/b081-label-family-* (LAYER-B081-2 row 3362)': file plans/context/units/unit-07/TRANSCRIPT_LOCKED.md does not exist
-ERROR   root.units[U06].beats[B081].visual.pulses: src 'plans/context/audio/onsets/B081.json (beat-local word onsets, locked text) + plans/context/B081.md:54-65 (pulse table rule, group tags at sentence first stressed onset) + plans/context/units/unit-07/TRANSCRIPT_LOCKED.md:24 (locked B081 wording) + plans/context/units/unit-07/VISUAL_NARRATION_v4.md:83-91 (family regroups, family words) + this fragment nodes b081-family-*/b081-label-family-* (LAYER-B081-2 row 3362)': file plans/context/units/unit-07/VISUAL_NARRATION_v4.md does not exist
-ERROR   root.units[U06].beats[B082].visual.camera.track[0]: src 'plans/context/units/unit-07/VISUAL_NARRATION_v4.md:88-91 (B082 things people do; camera stays still so the four groups can be read) + plans/context/B082.md EVENTS CTX-C-B082 (fixed camera across B081>B082, trio re-aim object motion, static hold) + plans/context/units/unit-07/TRANSCRIPT_LOCKED.md:25 + plans/context/audio/onsets/B082.json (gather 2.31)': file plans/context/units/unit-07/VISUAL_NARRATION_v4.md does not exist
-ERROR   root.units[U06].beats[B082].visual.camera.track[0]: src 'plans/context/units/unit-07/VISUAL_NARRATION_v4.md:88-91 (B082 things people do; camera stays still so the four groups can be read) + plans/context/B082.md EVENTS CTX-C-B082 (fixed camera across B081>B082, trio re-aim object motion, static hold) + plans/context/units/unit-07/TRANSCRIPT_LOCKED.md:25 + plans/context/audio/onsets/B082.json (gather 2.31)': file plans/context/B082.md does not exist
-ERROR   root.units[U06].beats[B082].visual.camera.track[0]: src 'plans/context/units/unit-07/VISUAL_NARRATION_v4.md:88-91 (B082 things people do; camera stays still so the four groups can be read) + plans/context/B082.md EVENTS CTX-C-B082 (fixed camera across B081>B082, trio re-aim object motion, static hold) + plans/context/units/unit-07/TRANSCRIPT_LOCKED.md:25 + plans/context/audio/onsets/B082.json (gather 2.31)': file plans/context/units/unit-07/TRANSCRIPT_LOCKED.md does not exist
-ERROR   root.units[U06].beats[B082].visual.camera.track[0]: src 'plans/context/units/unit-07/VISUAL_NARRATION_v4.md:88-91 (B082 things people do; camera stays still so the four groups can be read) + plans/context/B082.md EVENTS CTX-C-B082 (fixed camera across B081>B082, trio re-aim object motion, static hold) + plans/context/units/unit-07/TRANSCRIPT_LOCKED.md:25 + plans/context/audio/onsets/B082.json (gather 2.31)': file plans/context/audio/onsets/B082.json does not exist
-ERROR   root.units[U06].beats[B082].visual.pulses: src 'plans/context/audio/onsets/B082.json (beat-local word onsets B082.w01/w02/w04/w10, locked text) + plans/context/B082.md (patrol/sport/transport = things people do island, tips/aspects only, no purpose re-sort) + this fragment nodes b082-family-do-arrow-patrol/sport/transport + b082-label-family-do (LAYER-B082-2 row 3368) + B081 visual.pulses form (LAYER-B081-4 row 3364)': file plans/context/audio/onsets/B082.json does not exist
-ERROR   root.units[U06].beats[B082].visual.pulses: src 'plans/context/audio/onsets/B082.json (beat-local word onsets B082.w01/w02/w04/w10, locked text) + plans/context/B082.md (patrol/sport/transport = things people do island, tips/aspects only, no purpose re-sort) + this fragment nodes b082-family-do-arrow-patrol/sport/transport + b082-label-family-do (LAYER-B082-2 row 3368) + B081 visual.pulses form (LAYER-B081-4 row 3364)': file plans/context/B082.md does not exist
-ERROR   root.units[U06].beats[B079].visual.camera.track[0]: src 'plans/context/b076-080.style.md:13 (0 moves B076-B078 inherited pose; cut drift defect) + plans/context/B079.md EVENTS (fan static, no camera move) + plans/context/B079.md:567 (centroid unmoved, no camera move)': file plans/context/b076-080.style.md does not exist
-ERROR   root.units[U06].beats[B079].visual.camera.track[0]: src 'plans/context/b076-080.style.md:13 (0 moves B076-B078 inherited pose; cut drift defect) + plans/context/B079.md EVENTS (fan static, no camera move) + plans/context/B079.md:567 (centroid unmoved, no camera move)': file plans/context/B079.md does not exist (x2)
-ERROR   root.units[U06].beats[B079].visual.camera.track[1]: src "plans/context/b076-080.style.md:13 (one slow pull-back M2 on 'room for many more', dist +8.7%/4.0 s easeInOutSine, continuing into B079a orbit; labels screen-size :14) + plans/context/B079.md:94 (proposed: camera begins slow pull-back on 'room for many more') + plans/context/audio/onsets/B079.json (room onset beat-local 3.79 s)": file plans/context/b076-080.style.md does not exist
-ERROR   root.units[U06].beats[B079].visual.camera.track[1]: src "plans/context/b076-080.style.md:13 (one slow pull-back M2 on 'room for many more', dist +8.7%/4.0 s easeInOutSine, continuing into B079a orbit; labels screen-size :14) + plans/context/B079.md:94 (proposed: camera begins slow pull-back on 'room for many more') + plans/context/audio/onsets/B079.json (room onset beat-local 3.79 s)": file plans/context/B079.md does not exist
-ERROR   root.units[U06].beats[B079].visual.camera.track[1]: src "plans/context/b076-080.style.md:13 (one slow pull-back M2 on 'room for many more', dist +8.7%/4.0 s easeInOutSine, continuing into B079a orbit; labels screen-size :14) + plans/context/B079.md:94 (proposed: camera begins slow pull-back on 'room for many more') + plans/context/audio/onsets/B079.json (room onset beat-local 3.79 s)": file plans/context/audio/onsets/B079.json does not exist
-ERROR   root.units[U06].beats[B079].visual.pulses: src "plans/context/audio/onsets/B079.json (beat-local word onsets directions 1.21, concept 2.07, room 3.79, more 4.25) + plans/context/units/unit-07/TRANSCRIPT_LOCKED.md:26 (locked B079 wording) + plans/context/B079.md:12 (unit-07 locked line) + plans/context/b076-080.style.md:14 (tip/group pulses, one signal) + this fragment B079 visual.camera track (LAYER-B079-3 pull-back on 'room')": file plans/context/audio/onsets/B079.json does not exist
-ERROR   root.units[U06].beats[B079].visual.pulses: src "plans/context/audio/onsets/B079.json (beat-local word onsets directions 1.21, concept 2.07, room 3.79, more 4.25) + plans/context/units/unit-07/TRANSCRIPT_LOCKED.md:26 (locked B079 wording) + plans/context/B079.md:12 (unit-07 locked line) + plans/context/b076-080.style.md:14 (tip/group pulses, one signal) + this fragment B079 visual.camera track (LAYER-B079-3 pull-back on 'room')": file plans/context/units/unit-07/TRANSCRIPT_LOCKED.md does not exist
-ERROR   root.units[U06].beats[B079].visual.pulses: src "plans/context/audio/onsets/B079.json (beat-local word onsets directions 1.21, concept 2.07, room 3.79, more 4.25) + plans/context/units/unit-07/TRANSCRIPT_LOCKED.md:26 (locked B079 wording) + plans/context/B079.md:12 (unit-07 locked line) + plans/context/b076-080.style.md:14 (tip/group pulses, one signal) + this fragment B079 visual.camera track (LAYER-B079-3 pull-back on 'room')": file plans/context/B079.md does not exist
-ERROR   root.units[U06].beats[B079].visual.pulses: src "plans/context/audio/onsets/B079.json (beat-local word onsets directions 1.21, concept 2.07, room 3.79, more 4.25) + plans/context/units/unit-07/TRANSCRIPT_LOCKED.md:26 (locked B079 wording) + plans/context/B079.md:12 (unit-07 locked line) + plans/context/b076-080.style.md:14 (tip/group pulses, one signal) + this fragment B079 visual.camera track (LAYER-B079-3 pull-back on 'room')": file plans/context/b076-080.style.md does not exist
-ERROR   root.units[U06].beats[B079].visual.assets_declaration: src 'plans/context/audio/onsets/B079.json + plans/context/B079.md:12,85': file plans/context/audio/onsets/B079.json does not exist
-ERROR   root.units[U06].beats[B079].visual.assets_declaration: src 'plans/context/audio/onsets/B079.json + plans/context/B079.md:12,85': file plans/context/B079.md does not exist
-ERROR   root.units[U06].beats[B079.1].visual.assets_declaration: src 'plans/context/audio/onsets/B079.1.json + plans/context/units/unit-08/TRANSCRIPT_LOCKED.md:34': file plans/context/audio/onsets/B079.1.json does not exist
-ERROR   root.units[U06].beats[B079.1].visual.assets_declaration: src 'plans/context/audio/onsets/B079.1.json + plans/context/units/unit-08/TRANSCRIPT_LOCKED.md:34': file plans/context/units/unit-08/TRANSCRIPT_LOCKED.md does not exist
-ERROR   root.units[U06].beats[B079.1].visual.camera.track[0]: src 'plans/context/b076-080.style.md:13 (pull-back M2 continuing into B079a slow orbit; cut drift defect) + plans/context/B079.1.md:100 (Hadi satellite-view rotation around the concept sphere) + plans/context/B079.1.md:147 (surface camera satellite-style) + plans/context/audio/onsets/B079.1.json (add onset beat-local 0.77 s)': file plans/context/b076-080.style.md does not exist
-ERROR   root.units[U06].beats[B079.1].visual.camera.track[0]: src 'plans/context/b076-080.style.md:13 (pull-back M2 continuing into B079a slow orbit; cut drift defect) + plans/context/B079.1.md:100 (Hadi satellite-view rotation around the concept sphere) + plans/context/B079.1.md:147 (surface camera satellite-style) + plans/context/audio/onsets/B079.1.json (add onset beat-local 0.77 s)': file plans/context/B079.1.md does not exist (x2)
-ERROR   root.units[U06].beats[B079.1].visual.camera.track[0]: src 'plans/context/b076-080.style.md:13 (pull-back M2 continuing into B079a slow orbit; cut drift defect) + plans/context/B079.1.md:100 (Hadi satellite-view rotation around the concept sphere) + plans/context/B079.1.md:147 (surface camera satellite-style) + plans/context/audio/onsets/B079.1.json (add onset beat-local 0.77 s)': file plans/context/audio/onsets/B079.1.json does not exist
-ERROR   root.units[U06].beats[B079.1].visual.pulses: src "plans/context/audio/onsets/B079.1.json (beat-local word onsets add 0.77, concept 1.61, direction 3.33) + plans/context/units/unit-08/TRANSCRIPT_LOCKED.md:34 (locked B079.1 wording) + plans/context/B079.1.md:12 (unit-08 locked line) + plans/context/b076-080.style.md:14 (tip/group pulses, one signal) + this fragment B079.1 visual.assets_declaration (LAYER-B079a-2 growth on 'add') and visual.camera track (LAYER-B079a-3)": file plans/context/audio/onsets/B079.1.json does not exist
-ERROR   root.units[U06].beats[B079.1].visual.pulses: src "plans/context/audio/onsets/B079.1.json (beat-local word onsets add 0.77, concept 1.61, direction 3.33) + plans/context/units/unit-08/TRANSCRIPT_LOCKED.md:34 (locked B079.1 wording) + plans/context/B079.1.md:12 (unit-08 locked line) + plans/context/b076-080.style.md:14 (tip/group pulses, one signal) + this fragment B079.1 visual.assets_declaration (LAYER-B079a-2 growth on 'add') and visual.camera track (LAYER-B079a-3)": file plans/context/units/unit-08/TRANSCRIPT_LOCKED.md does not exist
-ERROR   root.units[U06].beats[B079.1].visual.pulses: src "plans/context/audio/onsets/B079.1.json (beat-local word onsets add 0.77, concept 1.61, direction 3.33) + plans/context/units/unit-08/TRANSCRIPT_LOCKED.md:34 (locked B079.1 wording) + plans/context/B079.1.md:12 (unit-08 locked line) + plans/context/b076-080.style.md:14 (tip/group pulses, one signal) + this fragment B079.1 visual.assets_declaration (LAYER-B079a-2 growth on 'add') and visual.camera track (LAYER-B079a-3)": file plans/context/B079.1.md does not exist
-ERROR   root.units[U06].beats[B079.1].visual.pulses: src "plans/context/audio/onsets/B079.1.json (beat-local word onsets add 0.77, concept 1.61, direction 3.33) + plans/context/units/unit-08/TRANSCRIPT_LOCKED.md:34 (locked B079.1 wording) + plans/context/B079.1.md:12 (unit-08 locked line) + plans/context/b076-080.style.md:14 (tip/group pulses, one signal) + this fragment B079.1 visual.assets_declaration (LAYER-B079a-2 growth on 'add') and visual.camera track (LAYER-B079a-3)": file plans/context/b076-080.style.md does not exist
-ERROR   root.units[U06].beats[B080].visual.assets_declaration: src 'plans/context/audio/onsets/B080.json + plans/context/units/unit-08/TRANSCRIPT_LOCKED.md:40-41 + plans/context/B080.md:12': file plans/context/audio/onsets/B080.json does not exist
-ERROR   root.units[U06].beats[B080].visual.assets_declaration: src 'plans/context/audio/onsets/B080.json + plans/context/units/unit-08/TRANSCRIPT_LOCKED.md:40-41 + plans/context/B080.md:12': file plans/context/units/unit-08/TRANSCRIPT_LOCKED.md does not exist
-ERROR   root.units[U06].beats[B080].visual.assets_declaration: src 'plans/context/audio/onsets/B080.json + plans/context/units/unit-08/TRANSCRIPT_LOCKED.md:40-41 + plans/context/B080.md:12': file plans/context/B080.md does not exist
-ERROR   root.units[U06].beats[B080].visual.camera.track[0]: src 'plans/context/units/unit-08/TRANSCRIPT_LOCKED.md:39-40 (B079.6 hold/turn toward surface; B080 descend toward the surface) + plans/context/B080.md:45 (cut static fan, no motion) + plans/context/b076-080.style.md:13,20 (inherited pose, cut drift defect)': file plans/context/units/unit-08/TRANSCRIPT_LOCKED.md does not exist
-ERROR   root.units[U06].beats[B080].visual.camera.track[0]: src 'plans/context/units/unit-08/TRANSCRIPT_LOCKED.md:39-40 (B079.6 hold/turn toward surface; B080 descend toward the surface) + plans/context/B080.md:45 (cut static fan, no motion) + plans/context/b076-080.style.md:13,20 (inherited pose, cut drift defect)': file plans/context/B080.md does not exist
-ERROR   root.units[U06].beats[B080].visual.camera.track[0]: src 'plans/context/units/unit-08/TRANSCRIPT_LOCKED.md:39-40 (B079.6 hold/turn toward surface; B080 descend toward the surface) + plans/context/B080.md:45 (cut static fan, no motion) + plans/context/b076-080.style.md:13,20 (inherited pose, cut drift defect)': file plans/context/b076-080.style.md does not exist
-ERROR   root.units[U06].beats[B080].visual.camera.track[1]: src 'plans/context/units/unit-08/TRANSCRIPT_LOCKED.md:40-41 (B080 descend toward the surface, familiar local maps resolve; B080.1 fly-over) + plans/context/audio/onsets/B080.json (neighborhoods onset beat-local 0.81 s, read 2.61 s) + plans/context/b076-080.style.md:13 (slow easeInOutSine move, <=6 px/frame, <=4%/s; labels screen-size :14)': file plans/context/units/unit-08/TRANSCRIPT_LOCKED.md does not exist
-ERROR   root.units[U06].beats[B080].visual.camera.track[1]: src 'plans/context/units/unit-08/TRANSCRIPT_LOCKED.md:40-41 (B080 descend toward the surface, familiar local maps resolve; B080.1 fly-over) + plans/context/audio/onsets/B080.json (neighborhoods onset beat-local 0.81 s, read 2.61 s) + plans/context/b076-080.style.md:13 (slow easeInOutSine move, <=6 px/frame, <=4%/s; labels screen-size :14)': file plans/context/audio/onsets/B080.json does not exist
-ERROR   root.units[U06].beats[B080].visual.camera.track[1]: src 'plans/context/units/unit-08/TRANSCRIPT_LOCKED.md:40-41 (B080 descend toward the surface, familiar local maps resolve; B080.1 fly-over) + plans/context/audio/onsets/B080.json (neighborhoods onset beat-local 0.81 s, read 2.61 s) + plans/context/b076-080.style.md:13 (slow easeInOutSine move, <=6 px/frame, <=4%/s; labels screen-size :14)': file plans/context/b076-080.style.md does not exist
-ERROR   root.units[U06].beats[B080].visual.pulses: src 'plans/context/units/unit-08/TRANSCRIPT_LOCKED.md:40 (locked B080 wording/picture) + plans/context/audio/onsets/B080.json (neighborhoods B080.w02 onset beat-local 0.81 s) + plans/context/B080.md:4-6 (plan_ready yes, gaps_open 0), :184-186 (density >=0.5 s, sync peak -20 ms) + this fragment b080-surface-neighborhoods (LAYER-B080-2 row 3356) and camera descent at [@B080,0.81] (LAYER-B080-3 row 3357)': file plans/context/units/unit-08/TRANSCRIPT_LOCKED.md does not exist
-ERROR   root.units[U06].beats[B080].visual.pulses: src 'plans/context/units/unit-08/TRANSCRIPT_LOCKED.md:40 (locked B080 wording/picture) + plans/context/audio/onsets/B080.json (neighborhoods B080.w02 onset beat-local 0.81 s) + plans/context/B080.md:4-6 (plan_ready yes, gaps_open 0), :184-186 (density >=0.5 s, sync peak -20 ms) + this fragment b080-surface-neighborhoods (LAYER-B080-2 row 3356) and camera descent at [@B080,0.81] (LAYER-B080-3 row 3357)': file plans/context/audio/onsets/B080.json does not exist
-ERROR   root.units[U06].beats[B080].visual.pulses: src 'plans/context/units/unit-08/TRANSCRIPT_LOCKED.md:40 (locked B080 wording/picture) + plans/context/audio/onsets/B080.json (neighborhoods B080.w02 onset beat-local 0.81 s) + plans/context/B080.md:4-6 (plan_ready yes, gaps_open 0), :184-186 (density >=0.5 s, sync peak -20 ms) + this fragment b080-surface-neighborhoods (LAYER-B080-2 row 3356) and camera descent at [@B080,0.81] (LAYER-B080-3 row 3357)': file plans/context/B080.md does not exist
-ERROR   root.units[U06].beats[B083].visual.main_assets: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:6 (English local space; boat arrow lifts); plans/context/B083.md:18 unit anchor, :42-45 objects/camera/events/colours, :445-450 ASSETS concept-arrows-12/faceted-surface/origin-glow/english-shaft/labels MISSING, 13-arrow + 70/71 split decisions; plans/context/b081-085.style.md void plate, faceted-arrow ratios, family palette BGR-corrected, surface envelope, label rules': file plans/context/units/unit-09/TRANSCRIPT_LOCKED.md does not exist
-ERROR   root.units[U06].beats[B083].visual.main_assets: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:6 (English local space; boat arrow lifts); plans/context/B083.md:18 unit anchor, :42-45 objects/camera/events/colours, :445-450 ASSETS concept-arrows-12/faceted-surface/origin-glow/english-shaft/labels MISSING, 13-arrow + 70/71 split decisions; plans/context/b081-085.style.md void plate, faceted-arrow ratios, family palette BGR-corrected, surface envelope, label rules': file plans/context/B083.md does not exist
-ERROR   root.units[U06].beats[B083].visual.main_assets: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:6 (English local space; boat arrow lifts); plans/context/B083.md:18 unit anchor, :42-45 objects/camera/events/colours, :445-450 ASSETS concept-arrows-12/faceted-surface/origin-glow/english-shaft/labels MISSING, 13-arrow + 70/71 split decisions; plans/context/b081-085.style.md void plate, faceted-arrow ratios, family palette BGR-corrected, surface envelope, label rules': file plans/context/b081-085.style.md does not exist
-ERROR   root.units[U06].beats[B083].visual.camera: src 'plans/context/B083.md:37 camera (2D projection, origin/tip slide, shrink to 13%), :38 events (label fade 0-0.16, glow shrink 0.035-0.52, turn/pull-back 0.38-1.0, re-root 0.72-1.0, English label 0.72-0.95); plans/context/b081-085.style.md camera/light rules; plans/jobs/ctx/AUDIO-BASE-100.md gate pending': file plans/context/B083.md does not exist
-ERROR   root.units[U06].beats[B083].visual.camera: src 'plans/context/B083.md:37 camera (2D projection, origin/tip slide, shrink to 13%), :38 events (label fade 0-0.16, glow shrink 0.035-0.52, turn/pull-back 0.38-1.0, re-root 0.72-1.0, English label 0.72-0.95); plans/context/b081-085.style.md camera/light rules; plans/jobs/ctx/AUDIO-BASE-100.md gate pending': file plans/context/b081-085.style.md does not exist
-ERROR   root.units[U06].beats[B083].visual.camera: src 'plans/context/B083.md:37 camera (2D projection, origin/tip slide, shrink to 13%), :38 events (label fade 0-0.16, glow shrink 0.035-0.52, turn/pull-back 0.38-1.0, re-root 0.72-1.0, English label 0.72-0.95); plans/context/b081-085.style.md camera/light rules; plans/jobs/ctx/AUDIO-BASE-100.md gate pending': file plans/jobs/ctx/AUDIO-BASE-100.md does not exist
-ERROR   root.units[U06].beats[B083].visual.pulses[0]: src 'plans/context/audio/onsets/B083.json B083.w07 English onset_beat_local_s 1.87; plans/context/B083.md:36-38 objects/events; plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:6; plans/jobs/ctx/AUDIO-BASE-100.md gate pending': file plans/context/audio/onsets/B083.json does not exist
-ERROR   root.units[U06].beats[B083].visual.pulses[0]: src 'plans/context/audio/onsets/B083.json B083.w07 English onset_beat_local_s 1.87; plans/context/B083.md:36-38 objects/events; plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:6; plans/jobs/ctx/AUDIO-BASE-100.md gate pending': file plans/context/B083.md does not exist
-ERROR   root.units[U06].beats[B083].visual.pulses[0]: src 'plans/context/audio/onsets/B083.json B083.w07 English onset_beat_local_s 1.87; plans/context/B083.md:36-38 objects/events; plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:6; plans/jobs/ctx/AUDIO-BASE-100.md gate pending': file plans/context/units/unit-09/TRANSCRIPT_LOCKED.md does not exist
-ERROR   root.units[U06].beats[B083].visual.pulses[0]: src 'plans/context/audio/onsets/B083.json B083.w07 English onset_beat_local_s 1.87; plans/context/B083.md:36-38 objects/events; plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:6; plans/jobs/ctx/AUDIO-BASE-100.md gate pending': file plans/jobs/ctx/AUDIO-BASE-100.md does not exist
-ERROR   root.units[U06].beats[B083].visual.pulses[1]: src 'plans/context/audio/onsets/B083.json B083.w13 boat onset_beat_local_s 4.05 (w14 Vote p=0.046 spurious); plans/context/B083.md:36 boatness among 12 arrows; plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:6 boat arrow lifts; plans/jobs/ctx/AUDIO-BASE-100.md gate pending': file plans/context/audio/onsets/B083.json does not exist
-ERROR   root.units[U06].beats[B083].visual.pulses[1]: src 'plans/context/audio/onsets/B083.json B083.w13 boat onset_beat_local_s 4.05 (w14 Vote p=0.046 spurious); plans/context/B083.md:36 boatness among 12 arrows; plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:6 boat arrow lifts; plans/jobs/ctx/AUDIO-BASE-100.md gate pending': file plans/context/B083.md does not exist
-ERROR   root.units[U06].beats[B083].visual.pulses[1]: src 'plans/context/audio/onsets/B083.json B083.w13 boat onset_beat_local_s 4.05 (w14 Vote p=0.046 spurious); plans/context/B083.md:36 boatness among 12 arrows; plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:6 boat arrow lifts; plans/jobs/ctx/AUDIO-BASE-100.md gate pending': file plans/context/units/unit-09/TRANSCRIPT_LOCKED.md does not exist
-ERROR   root.units[U06].beats[B083].visual.pulses[1]: src 'plans/context/audio/onsets/B083.json B083.w13 boat onset_beat_local_s 4.05 (w14 Vote p=0.046 spurious); plans/context/B083.md:36 boatness among 12 arrows; plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:6 boat arrow lifts; plans/jobs/ctx/AUDIO-BASE-100.md gate pending': file plans/jobs/ctx/AUDIO-BASE-100.md does not exist
-ERROR   root.units[U06].beats[B084].visual.main_assets: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:8 (settles in Spanish local space, aligned with barco); plans/context/B084.md:18 unit anchor, :38-40 objects/camera/events (12 charts, boatness identical, others +-18%, shaft+label per chart), :44-45 concept boat/barco same direction; plans/context/b081-085.style.md void plate, faceted-arrow ratios, surface colour B084-085 BGR(184,172,146), root glow r12, label rules': file plans/context/units/unit-09/TRANSCRIPT_LOCKED.md does not exist
-ERROR   root.units[U06].beats[B084].visual.main_assets: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:8 (settles in Spanish local space, aligned with barco); plans/context/B084.md:18 unit anchor, :38-40 objects/camera/events (12 charts, boatness identical, others +-18%, shaft+label per chart), :44-45 concept boat/barco same direction; plans/context/b081-085.style.md void plate, faceted-arrow ratios, surface colour B084-085 BGR(184,172,146), root glow r12, label rules': file plans/context/B084.md does not exist
-ERROR   root.units[U06].beats[B084].visual.main_assets: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:8 (settles in Spanish local space, aligned with barco); plans/context/B084.md:18 unit anchor, :38-40 objects/camera/events (12 charts, boatness identical, others +-18%, shaft+label per chart), :44-45 concept boat/barco same direction; plans/context/b081-085.style.md void plate, faceted-arrow ratios, surface colour B084-085 BGR(184,172,146), root glow r12, label rules': file plans/context/b081-085.style.md does not exist
-ERROR   root.units[U06].beats[B084].visual.camera: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:7-9 (B083.1 carry to Spanish tip; B084 settles in Spanish local space aligned with barco; B085 hold, both glow; B085.1 pull back, more languages); plans/context/B084.md:18 unit anchor, camera row widening .25-.92 origin (332,404)->C(640,360) English (942,326)->(955,174) zoom 1 no 3D move (pre-lock, superseded); plans/context/b081-085.style.md:8 smoothstep easing, :10 camera B083-B085 2D projection only; plans/jobs/ctx/AUDIO-BASE-100.md gate pending': file plans/context/units/unit-09/TRANSCRIPT_LOCKED.md does not exist
-ERROR   root.units[U06].beats[B084].visual.camera: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:7-9 (B083.1 carry to Spanish tip; B084 settles in Spanish local space aligned with barco; B085 hold, both glow; B085.1 pull back, more languages); plans/context/B084.md:18 unit anchor, camera row widening .25-.92 origin (332,404)->C(640,360) English (942,326)->(955,174) zoom 1 no 3D move (pre-lock, superseded); plans/context/b081-085.style.md:8 smoothstep easing, :10 camera B083-B085 2D projection only; plans/jobs/ctx/AUDIO-BASE-100.md gate pending': file plans/context/B084.md does not exist
-ERROR   root.units[U06].beats[B084].visual.camera: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:7-9 (B083.1 carry to Spanish tip; B084 settles in Spanish local space aligned with barco; B085 hold, both glow; B085.1 pull back, more languages); plans/context/B084.md:18 unit anchor, camera row widening .25-.92 origin (332,404)->C(640,360) English (942,326)->(955,174) zoom 1 no 3D move (pre-lock, superseded); plans/context/b081-085.style.md:8 smoothstep easing, :10 camera B083-B085 2D projection only; plans/jobs/ctx/AUDIO-BASE-100.md gate pending': file plans/context/b081-085.style.md does not exist
-ERROR   root.units[U06].beats[B084].visual.camera: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:7-9 (B083.1 carry to Spanish tip; B084 settles in Spanish local space aligned with barco; B085 hold, both glow; B085.1 pull back, more languages); plans/context/B084.md:18 unit anchor, camera row widening .25-.92 origin (332,404)->C(640,360) English (942,326)->(955,174) zoom 1 no 3D move (pre-lock, superseded); plans/context/b081-085.style.md:8 smoothstep easing, :10 camera B083-B085 2D projection only; plans/jobs/ctx/AUDIO-BASE-100.md gate pending': file plans/jobs/ctx/AUDIO-BASE-100.md does not exist
-ERROR   root.units[U06].beats[B084].visual.pulses[0]: src 'plans/context/audio/onsets/B084.json B084.w01 Barco onset_beat_local_s 0.25; plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:8 settles in Spanish local space aligned with barco; plans/context/B084.md:18 unit anchor, :38-40 objects (boatness identical); plans/jobs/ctx/AUDIO-BASE-100.md gate pending': file plans/context/audio/onsets/B084.json does not exist
-ERROR   root.units[U06].beats[B084].visual.pulses[0]: src 'plans/context/audio/onsets/B084.json B084.w01 Barco onset_beat_local_s 0.25; plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:8 settles in Spanish local space aligned with barco; plans/context/B084.md:18 unit anchor, :38-40 objects (boatness identical); plans/jobs/ctx/AUDIO-BASE-100.md gate pending': file plans/context/units/unit-09/TRANSCRIPT_LOCKED.md does not exist
-ERROR   root.units[U06].beats[B084].visual.pulses[0]: src 'plans/context/audio/onsets/B084.json B084.w01 Barco onset_beat_local_s 0.25; plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:8 settles in Spanish local space aligned with barco; plans/context/B084.md:18 unit anchor, :38-40 objects (boatness identical); plans/jobs/ctx/AUDIO-BASE-100.md gate pending': file plans/context/B084.md does not exist
-ERROR   root.units[U06].beats[B084].visual.pulses[0]: src 'plans/context/audio/onsets/B084.json B084.w01 Barco onset_beat_local_s 0.25; plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:8 settles in Spanish local space aligned with barco; plans/context/B084.md:18 unit anchor, :38-40 objects (boatness identical); plans/jobs/ctx/AUDIO-BASE-100.md gate pending': file plans/jobs/ctx/AUDIO-BASE-100.md does not exist
-ERROR   root.units[U06].beats[B084].visual.pulses[1]: src 'plans/context/audio/onsets/B084.json B084.w07 Spanish onset_beat_local_s 3.37; plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:8-9 Spanish local space, B085 both glow; plans/context/B084.md:38 shaft+label per chart; plans/jobs/ctx/AUDIO-BASE-100.md gate pending': file plans/context/audio/onsets/B084.json does not exist
-ERROR   root.units[U06].beats[B084].visual.pulses[1]: src 'plans/context/audio/onsets/B084.json B084.w07 Spanish onset_beat_local_s 3.37; plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:8-9 Spanish local space, B085 both glow; plans/context/B084.md:38 shaft+label per chart; plans/jobs/ctx/AUDIO-BASE-100.md gate pending': file plans/context/units/unit-09/TRANSCRIPT_LOCKED.md does not exist
-ERROR   root.units[U06].beats[B084].visual.pulses[1]: src 'plans/context/audio/onsets/B084.json B084.w07 Spanish onset_beat_local_s 3.37; plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:8-9 Spanish local space, B085 both glow; plans/context/B084.md:38 shaft+label per chart; plans/jobs/ctx/AUDIO-BASE-100.md gate pending': file plans/context/B084.md does not exist
-ERROR   root.units[U06].beats[B084].visual.pulses[1]: src 'plans/context/audio/onsets/B084.json B084.w07 Spanish onset_beat_local_s 3.37; plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:8-9 Spanish local space, B085 both glow; plans/context/B084.md:38 shaft+label per chart; plans/jobs/ctx/AUDIO-BASE-100.md gate pending': file plans/jobs/ctx/AUDIO-BASE-100.md does not exist
-ERROR   root.units[U06].beats[B085].visual.main_assets: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:9 (hold; both local spaces glow); plans/context/B085.md:18 unit anchor, :43-44 emphasis/events (pre-lock dim/callouts, superseded in part), :225 12 arrowheads per fan + common shaft = 13; plans/context/b081-085.style.md void plate, faceted-arrow ratios, surface colour B084-085 BGR(184,172,146), root glow r12, emphasis by dimming, label rules': file plans/context/units/unit-09/TRANSCRIPT_LOCKED.md does not exist
-ERROR   root.units[U06].beats[B085].visual.main_assets: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:9 (hold; both local spaces glow); plans/context/B085.md:18 unit anchor, :43-44 emphasis/events (pre-lock dim/callouts, superseded in part), :225 12 arrowheads per fan + common shaft = 13; plans/context/b081-085.style.md void plate, faceted-arrow ratios, surface colour B084-085 BGR(184,172,146), root glow r12, emphasis by dimming, label rules': file plans/context/B085.md does not exist
-ERROR   root.units[U06].beats[B085].visual.main_assets: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:9 (hold; both local spaces glow); plans/context/B085.md:18 unit anchor, :43-44 emphasis/events (pre-lock dim/callouts, superseded in part), :225 12 arrowheads per fan + common shaft = 13; plans/context/b081-085.style.md void plate, faceted-arrow ratios, surface colour B084-085 BGR(184,172,146), root glow r12, emphasis by dimming, label rules': file plans/context/b081-085.style.md does not exist
-ERROR   root.units[U06].beats[B085].visual.camera: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:9-10 (B085 hold, both local spaces glow ~2 s; B085.1 silent pull back, more languages); plans/context/B085.md:18 unit anchor, camera row zoom 1->2.05 0-.31 + focus glide .19-.64 (pre-lock, superseded), EVENTS frozen frame through B085 + GAPCLOSE-B085-1005 settled-frame-held closure; plans/context/b081-085.style.md:8 smoothstep easing, :10 camera B083-B085 2D projection only, rule 5 B085->B086 same pair carries over; plans/jobs/ctx/AUDIO-BASE-100.md gate pending': file plans/context/units/unit-09/TRANSCRIPT_LOCKED.md does not exist
-ERROR   root.units[U06].beats[B085].visual.camera: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:9-10 (B085 hold, both local spaces glow ~2 s; B085.1 silent pull back, more languages); plans/context/B085.md:18 unit anchor, camera row zoom 1->2.05 0-.31 + focus glide .19-.64 (pre-lock, superseded), EVENTS frozen frame through B085 + GAPCLOSE-B085-1005 settled-frame-held closure; plans/context/b081-085.style.md:8 smoothstep easing, :10 camera B083-B085 2D projection only, rule 5 B085->B086 same pair carries over; plans/jobs/ctx/AUDIO-BASE-100.md gate pending': file plans/context/B085.md does not exist
-ERROR   root.units[U06].beats[B085].visual.camera: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:9-10 (B085 hold, both local spaces glow ~2 s; B085.1 silent pull back, more languages); plans/context/B085.md:18 unit anchor, camera row zoom 1->2.05 0-.31 + focus glide .19-.64 (pre-lock, superseded), EVENTS frozen frame through B085 + GAPCLOSE-B085-1005 settled-frame-held closure; plans/context/b081-085.style.md:8 smoothstep easing, :10 camera B083-B085 2D projection only, rule 5 B085->B086 same pair carries over; plans/jobs/ctx/AUDIO-BASE-100.md gate pending': file plans/context/b081-085.style.md does not exist
-ERROR   root.units[U06].beats[B085].visual.camera: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:9-10 (B085 hold, both local spaces glow ~2 s; B085.1 silent pull back, more languages); plans/context/B085.md:18 unit anchor, camera row zoom 1->2.05 0-.31 + focus glide .19-.64 (pre-lock, superseded), EVENTS frozen frame through B085 + GAPCLOSE-B085-1005 settled-frame-held closure; plans/context/b081-085.style.md:8 smoothstep easing, :10 camera B083-B085 2D projection only, rule 5 B085->B086 same pair carries over; plans/jobs/ctx/AUDIO-BASE-100.md gate pending': file plans/jobs/ctx/AUDIO-BASE-100.md does not exist
-ERROR   root.units[U06].beats[B085].visual.pulses[0]: src "plans/context/audio/onsets/B085.json B085.w05 translation onset_beat_local_s 1.11; plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:9 hold, both local spaces glow; plans/context/units/unit-09/CHOREOGRAPHY_INTENT.md:14 on 'translation' dotted arc links the two tips; plans/context/B085.md:18 unit anchor, events boat/barco callouts (pre-lock, labels persist per GAPCLOSE-B085-0850); plans/jobs/ctx/AUDIO-BASE-100.md gate pending": file plans/context/audio/onsets/B085.json does not exist
-ERROR   root.units[U06].beats[B085].visual.pulses[0]: src "plans/context/audio/onsets/B085.json B085.w05 translation onset_beat_local_s 1.11; plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:9 hold, both local spaces glow; plans/context/units/unit-09/CHOREOGRAPHY_INTENT.md:14 on 'translation' dotted arc links the two tips; plans/context/B085.md:18 unit anchor, events boat/barco callouts (pre-lock, labels persist per GAPCLOSE-B085-0850); plans/jobs/ctx/AUDIO-BASE-100.md gate pending": file plans/context/units/unit-09/TRANSCRIPT_LOCKED.md does not exist
-ERROR   root.units[U06].beats[B085].visual.pulses[0]: src "plans/context/audio/onsets/B085.json B085.w05 translation onset_beat_local_s 1.11; plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:9 hold, both local spaces glow; plans/context/units/unit-09/CHOREOGRAPHY_INTENT.md:14 on 'translation' dotted arc links the two tips; plans/context/B085.md:18 unit anchor, events boat/barco callouts (pre-lock, labels persist per GAPCLOSE-B085-0850); plans/jobs/ctx/AUDIO-BASE-100.md gate pending": file plans/context/units/unit-09/CHOREOGRAPHY_INTENT.md does not exist
-ERROR   root.units[U06].beats[B085].visual.pulses[0]: src "plans/context/audio/onsets/B085.json B085.w05 translation onset_beat_local_s 1.11; plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:9 hold, both local spaces glow; plans/context/units/unit-09/CHOREOGRAPHY_INTENT.md:14 on 'translation' dotted arc links the two tips; plans/context/B085.md:18 unit anchor, events boat/barco callouts (pre-lock, labels persist per GAPCLOSE-B085-0850); plans/jobs/ctx/AUDIO-BASE-100.md gate pending": file plans/context/B085.md does not exist
-ERROR   root.units[U06].beats[B085].visual.pulses[0]: src "plans/context/audio/onsets/B085.json B085.w05 translation onset_beat_local_s 1.11; plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:9 hold, both local spaces glow; plans/context/units/unit-09/CHOREOGRAPHY_INTENT.md:14 on 'translation' dotted arc links the two tips; plans/context/B085.md:18 unit anchor, events boat/barco callouts (pre-lock, labels persist per GAPCLOSE-B085-0850); plans/jobs/ctx/AUDIO-BASE-100.md gate pending": file plans/jobs/ctx/AUDIO-BASE-100.md does not exist
-ERROR   root.units[U06].beats[B086].visual.main_assets: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:10-11 (B085.1 silent pull-back, more languages, family clusters; B086 boat idea lights at several language tips as named); plans/context/units/unit-09/CHOREOGRAPHY_INTENT.md:10 idea+language split, :15-16 pull-back then bateau/Boot/fune/ghayegh one at a time, prior dimming, label cap; plans/context/units/unit-09/VISUAL_NARRATION_v4.md:39-41 P7 colours/positions; plans/context/audio/onsets/B086.json word onsets w18-w21; plans/context/B086.md:11 unit anchor, :37-41 pre-lock cut picture superseded; plans/context/b086-090.style.md void (0,4,6), gold boat target, glow only at tips, label rules': file plans/context/units/unit-09/TRANSCRIPT_LOCKED.md does not exist
-ERROR   root.units[U06].beats[B086].visual.main_assets: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:10-11 (B085.1 silent pull-back, more languages, family clusters; B086 boat idea lights at several language tips as named); plans/context/units/unit-09/CHOREOGRAPHY_INTENT.md:10 idea+language split, :15-16 pull-back then bateau/Boot/fune/ghayegh one at a time, prior dimming, label cap; plans/context/units/unit-09/VISUAL_NARRATION_v4.md:39-41 P7 colours/positions; plans/context/audio/onsets/B086.json word onsets w18-w21; plans/context/B086.md:11 unit anchor, :37-41 pre-lock cut picture superseded; plans/context/b086-090.style.md void (0,4,6), gold boat target, glow only at tips, label rules': file plans/context/units/unit-09/CHOREOGRAPHY_INTENT.md does not exist
-ERROR   root.units[U06].beats[B086].visual.main_assets: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:10-11 (B085.1 silent pull-back, more languages, family clusters; B086 boat idea lights at several language tips as named); plans/context/units/unit-09/CHOREOGRAPHY_INTENT.md:10 idea+language split, :15-16 pull-back then bateau/Boot/fune/ghayegh one at a time, prior dimming, label cap; plans/context/units/unit-09/VISUAL_NARRATION_v4.md:39-41 P7 colours/positions; plans/context/audio/onsets/B086.json word onsets w18-w21; plans/context/B086.md:11 unit anchor, :37-41 pre-lock cut picture superseded; plans/context/b086-090.style.md void (0,4,6), gold boat target, glow only at tips, label rules': file plans/context/units/unit-09/VISUAL_NARRATION_v4.md does not exist
-ERROR   root.units[U06].beats[B086].visual.main_assets: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:10-11 (B085.1 silent pull-back, more languages, family clusters; B086 boat idea lights at several language tips as named); plans/context/units/unit-09/CHOREOGRAPHY_INTENT.md:10 idea+language split, :15-16 pull-back then bateau/Boot/fune/ghayegh one at a time, prior dimming, label cap; plans/context/units/unit-09/VISUAL_NARRATION_v4.md:39-41 P7 colours/positions; plans/context/audio/onsets/B086.json word onsets w18-w21; plans/context/B086.md:11 unit anchor, :37-41 pre-lock cut picture superseded; plans/context/b086-090.style.md void (0,4,6), gold boat target, glow only at tips, label rules': file plans/context/audio/onsets/B086.json does not exist
-ERROR   root.units[U06].beats[B086].visual.main_assets: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:10-11 (B085.1 silent pull-back, more languages, family clusters; B086 boat idea lights at several language tips as named); plans/context/units/unit-09/CHOREOGRAPHY_INTENT.md:10 idea+language split, :15-16 pull-back then bateau/Boot/fune/ghayegh one at a time, prior dimming, label cap; plans/context/units/unit-09/VISUAL_NARRATION_v4.md:39-41 P7 colours/positions; plans/context/audio/onsets/B086.json word onsets w18-w21; plans/context/B086.md:11 unit anchor, :37-41 pre-lock cut picture superseded; plans/context/b086-090.style.md void (0,4,6), gold boat target, glow only at tips, label rules': file plans/context/B086.md does not exist
-ERROR   root.units[U06].beats[B086].visual.main_assets: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:10-11 (B085.1 silent pull-back, more languages, family clusters; B086 boat idea lights at several language tips as named); plans/context/units/unit-09/CHOREOGRAPHY_INTENT.md:10 idea+language split, :15-16 pull-back then bateau/Boot/fune/ghayegh one at a time, prior dimming, label cap; plans/context/units/unit-09/VISUAL_NARRATION_v4.md:39-41 P7 colours/positions; plans/context/audio/onsets/B086.json word onsets w18-w21; plans/context/B086.md:11 unit anchor, :37-41 pre-lock cut picture superseded; plans/context/b086-090.style.md void (0,4,6), gold boat target, glow only at tips, label rules': file plans/context/b086-090.style.md does not exist
-ERROR   root.units[U06].beats[B086].visual.camera: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:10-12 (B085.1 silent pull-back; B086 boat idea lights at several language tips as named; B086.1 wide reveal); plans/context/units/unit-09/CHOREOGRAPHY_INTENT.md:15-17 (silent pull-back, then one word lit at a time prior dimming, then far pull-back/tags drop only at B086.1); plans/context/units/unit-09/VISUAL_NARRATION_v4.md:39-41 P7 camera re-frames to fan from origin bottom centre, bateau right/Boot+ghayegh far left/fune pink/boat+barco middle, :43-45 P8 wide reveal is B086.1; plans/context/audio/onsets/B086.json word onsets w18-w21; plans/context/B086.md:11 unit anchor, :37-41 pre-lock cut camera superseded; plans/context/b086-090.style.md:12 pre-lock camera row; plans/jobs/ctx/AUDIO-BASE-100.md gate pending': file plans/context/units/unit-09/TRANSCRIPT_LOCKED.md does not exist
-ERROR   root.units[U06].beats[B086].visual.camera: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:10-12 (B085.1 silent pull-back; B086 boat idea lights at several language tips as named; B086.1 wide reveal); plans/context/units/unit-09/CHOREOGRAPHY_INTENT.md:15-17 (silent pull-back, then one word lit at a time prior dimming, then far pull-back/tags drop only at B086.1); plans/context/units/unit-09/VISUAL_NARRATION_v4.md:39-41 P7 camera re-frames to fan from origin bottom centre, bateau right/Boot+ghayegh far left/fune pink/boat+barco middle, :43-45 P8 wide reveal is B086.1; plans/context/audio/onsets/B086.json word onsets w18-w21; plans/context/B086.md:11 unit anchor, :37-41 pre-lock cut camera superseded; plans/context/b086-090.style.md:12 pre-lock camera row; plans/jobs/ctx/AUDIO-BASE-100.md gate pending': file plans/context/units/unit-09/CHOREOGRAPHY_INTENT.md does not exist
-ERROR   root.units[U06].beats[B086].visual.camera: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:10-12 (B085.1 silent pull-back; B086 boat idea lights at several language tips as named; B086.1 wide reveal); plans/context/units/unit-09/CHOREOGRAPHY_INTENT.md:15-17 (silent pull-back, then one word lit at a time prior dimming, then far pull-back/tags drop only at B086.1); plans/context/units/unit-09/VISUAL_NARRATION_v4.md:39-41 P7 camera re-frames to fan from origin bottom centre, bateau right/Boot+ghayegh far left/fune pink/boat+barco middle, :43-45 P8 wide reveal is B086.1; plans/context/audio/onsets/B086.json word onsets w18-w21; plans/context/B086.md:11 unit anchor, :37-41 pre-lock cut camera superseded; plans/context/b086-090.style.md:12 pre-lock camera row; plans/jobs/ctx/AUDIO-BASE-100.md gate pending': file plans/context/units/unit-09/VISUAL_NARRATION_v4.md does not exist
-ERROR   root.units[U06].beats[B086].visual.camera: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:10-12 (B085.1 silent pull-back; B086 boat idea lights at several language tips as named; B086.1 wide reveal); plans/context/units/unit-09/CHOREOGRAPHY_INTENT.md:15-17 (silent pull-back, then one word lit at a time prior dimming, then far pull-back/tags drop only at B086.1); plans/context/units/unit-09/VISUAL_NARRATION_v4.md:39-41 P7 camera re-frames to fan from origin bottom centre, bateau right/Boot+ghayegh far left/fune pink/boat+barco middle, :43-45 P8 wide reveal is B086.1; plans/context/audio/onsets/B086.json word onsets w18-w21; plans/context/B086.md:11 unit anchor, :37-41 pre-lock cut camera superseded; plans/context/b086-090.style.md:12 pre-lock camera row; plans/jobs/ctx/AUDIO-BASE-100.md gate pending': file plans/context/audio/onsets/B086.json does not exist
-ERROR   root.units[U06].beats[B086].visual.camera: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:10-12 (B085.1 silent pull-back; B086 boat idea lights at several language tips as named; B086.1 wide reveal); plans/context/units/unit-09/CHOREOGRAPHY_INTENT.md:15-17 (silent pull-back, then one word lit at a time prior dimming, then far pull-back/tags drop only at B086.1); plans/context/units/unit-09/VISUAL_NARRATION_v4.md:39-41 P7 camera re-frames to fan from origin bottom centre, bateau right/Boot+ghayegh far left/fune pink/boat+barco middle, :43-45 P8 wide reveal is B086.1; plans/context/audio/onsets/B086.json word onsets w18-w21; plans/context/B086.md:11 unit anchor, :37-41 pre-lock cut camera superseded; plans/context/b086-090.style.md:12 pre-lock camera row; plans/jobs/ctx/AUDIO-BASE-100.md gate pending': file plans/context/B086.md does not exist
-ERROR   root.units[U06].beats[B086].visual.camera: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:10-12 (B085.1 silent pull-back; B086 boat idea lights at several language tips as named; B086.1 wide reveal); plans/context/units/unit-09/CHOREOGRAPHY_INTENT.md:15-17 (silent pull-back, then one word lit at a time prior dimming, then far pull-back/tags drop only at B086.1); plans/context/units/unit-09/VISUAL_NARRATION_v4.md:39-41 P7 camera re-frames to fan from origin bottom centre, bateau right/Boot+ghayegh far left/fune pink/boat+barco middle, :43-45 P8 wide reveal is B086.1; plans/context/audio/onsets/B086.json word onsets w18-w21; plans/context/B086.md:11 unit anchor, :37-41 pre-lock cut camera superseded; plans/context/b086-090.style.md:12 pre-lock camera row; plans/jobs/ctx/AUDIO-BASE-100.md gate pending': file plans/context/b086-090.style.md does not exist
-ERROR   root.units[U06].beats[B086].visual.camera: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:10-12 (B085.1 silent pull-back; B086 boat idea lights at several language tips as named; B086.1 wide reveal); plans/context/units/unit-09/CHOREOGRAPHY_INTENT.md:15-17 (silent pull-back, then one word lit at a time prior dimming, then far pull-back/tags drop only at B086.1); plans/context/units/unit-09/VISUAL_NARRATION_v4.md:39-41 P7 camera re-frames to fan from origin bottom centre, bateau right/Boot+ghayegh far left/fune pink/boat+barco middle, :43-45 P8 wide reveal is B086.1; plans/context/audio/onsets/B086.json word onsets w18-w21; plans/context/B086.md:11 unit anchor, :37-41 pre-lock cut camera superseded; plans/context/b086-090.style.md:12 pre-lock camera row; plans/jobs/ctx/AUDIO-BASE-100.md gate pending': file plans/jobs/ctx/AUDIO-BASE-100.md does not exist
-ERROR   root.units[U06].beats[B086].visual.pulses[0]: src "plans/context/audio/onsets/B086.json B086.w18 onset_beat_local_s 4.87; plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:11 boat idea lights at several language tips as named; plans/context/units/unit-09/CHOREOGRAPHY_INTENT.md:16 one word lit at a time, prior dimming; plans/context/units/unit-09/VISUAL_NARRATION_v4.md:39-41 P7 tip colours/positions; plans/context/B086.md:11 unit anchor; plans/context/b086-090.style.md glow only at tips, pulse the spoken word's tag; plans/jobs/ctx/AUDIO-BASE-100.md gate pending": file plans/context/audio/onsets/B086.json does not exist
-ERROR   root.units[U06].beats[B086].visual.pulses[0]: src "plans/context/audio/onsets/B086.json B086.w18 onset_beat_local_s 4.87; plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:11 boat idea lights at several language tips as named; plans/context/units/unit-09/CHOREOGRAPHY_INTENT.md:16 one word lit at a time, prior dimming; plans/context/units/unit-09/VISUAL_NARRATION_v4.md:39-41 P7 tip colours/positions; plans/context/B086.md:11 unit anchor; plans/context/b086-090.style.md glow only at tips, pulse the spoken word's tag; plans/jobs/ctx/AUDIO-BASE-100.md gate pending": file plans/context/units/unit-09/TRANSCRIPT_LOCKED.md does not exist
-ERROR   root.units[U06].beats[B086].visual.pulses[0]: src "plans/context/audio/onsets/B086.json B086.w18 onset_beat_local_s 4.87; plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:11 boat idea lights at several language tips as named; plans/context/units/unit-09/CHOREOGRAPHY_INTENT.md:16 one word lit at a time, prior dimming; plans/context/units/unit-09/VISUAL_NARRATION_v4.md:39-41 P7 tip colours/positions; plans/context/B086.md:11 unit anchor; plans/context/b086-090.style.md glow only at tips, pulse the spoken word's tag; plans/jobs/ctx/AUDIO-BASE-100.md gate pending": file plans/context/units/unit-09/CHOREOGRAPHY_INTENT.md does not exist
-ERROR   root.units[U06].beats[B086].visual.pulses[0]: src "plans/context/audio/onsets/B086.json B086.w18 onset_beat_local_s 4.87; plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:11 boat idea lights at several language tips as named; plans/context/units/unit-09/CHOREOGRAPHY_INTENT.md:16 one word lit at a time, prior dimming; plans/context/units/unit-09/VISUAL_NARRATION_v4.md:39-41 P7 tip colours/positions; plans/context/B086.md:11 unit anchor; plans/context/b086-090.style.md glow only at tips, pulse the spoken word's tag; plans/jobs/ctx/AUDIO-BASE-100.md gate pending": file plans/context/units/unit-09/VISUAL_NARRATION_v4.md does not exist
-ERROR   root.units[U06].beats[B086].visual.pulses[0]: src "plans/context/audio/onsets/B086.json B086.w18 onset_beat_local_s 4.87; plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:11 boat idea lights at several language tips as named; plans/context/units/unit-09/CHOREOGRAPHY_INTENT.md:16 one word lit at a time, prior dimming; plans/context/units/unit-09/VISUAL_NARRATION_v4.md:39-41 P7 tip colours/positions; plans/context/B086.md:11 unit anchor; plans/context/b086-090.style.md glow only at tips, pulse the spoken word's tag; plans/jobs/ctx/AUDIO-BASE-100.md gate pending": file plans/context/B086.md does not exist
-ERROR   root.units[U06].beats[B086].visual.pulses[0]: src "plans/context/audio/onsets/B086.json B086.w18 onset_beat_local_s 4.87; plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:11 boat idea lights at several language tips as named; plans/context/units/unit-09/CHOREOGRAPHY_INTENT.md:16 one word lit at a time, prior dimming; plans/context/units/unit-09/VISUAL_NARRATION_v4.md:39-41 P7 tip colours/positions; plans/context/B086.md:11 unit anchor; plans/context/b086-090.style.md glow only at tips, pulse the spoken word's tag; plans/jobs/ctx/AUDIO-BASE-100.md gate pending": file plans/context/b086-090.style.md does not exist
-ERROR   root.units[U06].beats[B086].visual.pulses[0]: src "plans/context/audio/onsets/B086.json B086.w18 onset_beat_local_s 4.87; plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:11 boat idea lights at several language tips as named; plans/context/units/unit-09/CHOREOGRAPHY_INTENT.md:16 one word lit at a time, prior dimming; plans/context/units/unit-09/VISUAL_NARRATION_v4.md:39-41 P7 tip colours/positions; plans/context/B086.md:11 unit anchor; plans/context/b086-090.style.md glow only at tips, pulse the spoken word's tag; plans/jobs/ctx/AUDIO-BASE-100.md gate pending": file plans/jobs/ctx/AUDIO-BASE-100.md does not exist
-ERROR   root.units[U06].beats[B086].visual.pulses[1]: src "plans/context/audio/onsets/B086.json B086.w19 onset_beat_local_s 5.61; plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:11 boat idea lights at several language tips as named; plans/context/units/unit-09/CHOREOGRAPHY_INTENT.md:16 one word lit at a time, prior dimming; plans/context/units/unit-09/VISUAL_NARRATION_v4.md:39-41 P7 tip colours/positions; plans/context/B086.md:11 unit anchor; plans/context/b086-090.style.md glow only at tips, pulse the spoken word's tag; plans/jobs/ctx/AUDIO-BASE-100.md gate pending": file plans/context/audio/onsets/B086.json does not exist
-ERROR   root.units[U06].beats[B086].visual.pulses[1]: src "plans/context/audio/onsets/B086.json B086.w19 onset_beat_local_s 5.61; plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:11 boat idea lights at several language tips as named; plans/context/units/unit-09/CHOREOGRAPHY_INTENT.md:16 one word lit at a time, prior dimming; plans/context/units/unit-09/VISUAL_NARRATION_v4.md:39-41 P7 tip colours/positions; plans/context/B086.md:11 unit anchor; plans/context/b086-090.style.md glow only at tips, pulse the spoken word's tag; plans/jobs/ctx/AUDIO-BASE-100.md gate pending": file plans/context/units/unit-09/TRANSCRIPT_LOCKED.md does not exist
-ERROR   root.units[U06].beats[B086].visual.pulses[1]: src "plans/context/audio/onsets/B086.json B086.w19 onset_beat_local_s 5.61; plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:11 boat idea lights at several language tips as named; plans/context/units/unit-09/CHOREOGRAPHY_INTENT.md:16 one word lit at a time, prior dimming; plans/context/units/unit-09/VISUAL_NARRATION_v4.md:39-41 P7 tip colours/positions; plans/context/B086.md:11 unit anchor; plans/context/b086-090.style.md glow only at tips, pulse the spoken word's tag; plans/jobs/ctx/AUDIO-BASE-100.md gate pending": file plans/context/units/unit-09/CHOREOGRAPHY_INTENT.md does not exist
-ERROR   root.units[U06].beats[B086].visual.pulses[1]: src "plans/context/audio/onsets/B086.json B086.w19 onset_beat_local_s 5.61; plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:11 boat idea lights at several language tips as named; plans/context/units/unit-09/CHOREOGRAPHY_INTENT.md:16 one word lit at a time, prior dimming; plans/context/units/unit-09/VISUAL_NARRATION_v4.md:39-41 P7 tip colours/positions; plans/context/B086.md:11 unit anchor; plans/context/b086-090.style.md glow only at tips, pulse the spoken word's tag; plans/jobs/ctx/AUDIO-BASE-100.md gate pending": file plans/context/units/unit-09/VISUAL_NARRATION_v4.md does not exist
-ERROR   root.units[U06].beats[B086].visual.pulses[1]: src "plans/context/audio/onsets/B086.json B086.w19 onset_beat_local_s 5.61; plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:11 boat idea lights at several language tips as named; plans/context/units/unit-09/CHOREOGRAPHY_INTENT.md:16 one word lit at a time, prior dimming; plans/context/units/unit-09/VISUAL_NARRATION_v4.md:39-41 P7 tip colours/positions; plans/context/B086.md:11 unit anchor; plans/context/b086-090.style.md glow only at tips, pulse the spoken word's tag; plans/jobs/ctx/AUDIO-BASE-100.md gate pending": file plans/context/B086.md does not exist
-ERROR   root.units[U06].beats[B086].visual.pulses[1]: src "plans/context/audio/onsets/B086.json B086.w19 onset_beat_local_s 5.61; plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:11 boat idea lights at several language tips as named; plans/context/units/unit-09/CHOREOGRAPHY_INTENT.md:16 one word lit at a time, prior dimming; plans/context/units/unit-09/VISUAL_NARRATION_v4.md:39-41 P7 tip colours/positions; plans/context/B086.md:11 unit anchor; plans/context/b086-090.style.md glow only at tips, pulse the spoken word's tag; plans/jobs/ctx/AUDIO-BASE-100.md gate pending": file plans/context/b086-090.style.md does not exist
-ERROR   root.units[U06].beats[B086].visual.pulses[1]: src "plans/context/audio/onsets/B086.json B086.w19 onset_beat_local_s 5.61; plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:11 boat idea lights at several language tips as named; plans/context/units/unit-09/CHOREOGRAPHY_INTENT.md:16 one word lit at a time, prior dimming; plans/context/units/unit-09/VISUAL_NARRATION_v4.md:39-41 P7 tip colours/positions; plans/context/B086.md:11 unit anchor; plans/context/b086-090.style.md glow only at tips, pulse the spoken word's tag; plans/jobs/ctx/AUDIO-BASE-100.md gate pending": file plans/jobs/ctx/AUDIO-BASE-100.md does not exist
-ERROR   root.units[U06].beats[B086].visual.pulses[2]: src "plans/context/audio/onsets/B086.json B086.w20 onset_beat_local_s 6.33; plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:11 boat idea lights at several language tips as named; plans/context/units/unit-09/CHOREOGRAPHY_INTENT.md:16 one word lit at a time, prior dimming; plans/context/units/unit-09/VISUAL_NARRATION_v4.md:39-41 P7 tip colours/positions; plans/context/B086.md:11 unit anchor; plans/context/b086-090.style.md glow only at tips, pulse the spoken word's tag; plans/jobs/ctx/AUDIO-BASE-100.md gate pending": file plans/context/audio/onsets/B086.json does not exist
-ERROR   root.units[U06].beats[B086].visual.pulses[2]: src "plans/context/audio/onsets/B086.json B086.w20 onset_beat_local_s 6.33; plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:11 boat idea lights at several language tips as named; plans/context/units/unit-09/CHOREOGRAPHY_INTENT.md:16 one word lit at a time, prior dimming; plans/context/units/unit-09/VISUAL_NARRATION_v4.md:39-41 P7 tip colours/positions; plans/context/B086.md:11 unit anchor; plans/context/b086-090.style.md glow only at tips, pulse the spoken word's tag; plans/jobs/ctx/AUDIO-BASE-100.md gate pending": file plans/context/units/unit-09/TRANSCRIPT_LOCKED.md does not exist
-ERROR   root.units[U06].beats[B086].visual.pulses[2]: src "plans/context/audio/onsets/B086.json B086.w20 onset_beat_local_s 6.33; plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:11 boat idea lights at several language tips as named; plans/context/units/unit-09/CHOREOGRAPHY_INTENT.md:16 one word lit at a time, prior dimming; plans/context/units/unit-09/VISUAL_NARRATION_v4.md:39-41 P7 tip colours/positions; plans/context/B086.md:11 unit anchor; plans/context/b086-090.style.md glow only at tips, pulse the spoken word's tag; plans/jobs/ctx/AUDIO-BASE-100.md gate pending": file plans/context/units/unit-09/CHOREOGRAPHY_INTENT.md does not exist
-ERROR   root.units[U06].beats[B086].visual.pulses[2]: src "plans/context/audio/onsets/B086.json B086.w20 onset_beat_local_s 6.33; plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:11 boat idea lights at several language tips as named; plans/context/units/unit-09/CHOREOGRAPHY_INTENT.md:16 one word lit at a time, prior dimming; plans/context/units/unit-09/VISUAL_NARRATION_v4.md:39-41 P7 tip colours/positions; plans/context/B086.md:11 unit anchor; plans/context/b086-090.style.md glow only at tips, pulse the spoken word's tag; plans/jobs/ctx/AUDIO-BASE-100.md gate pending": file plans/context/units/unit-09/VISUAL_NARRATION_v4.md does not exist
-ERROR   root.units[U06].beats[B086].visual.pulses[2]: src "plans/context/audio/onsets/B086.json B086.w20 onset_beat_local_s 6.33; plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:11 boat idea lights at several language tips as named; plans/context/units/unit-09/CHOREOGRAPHY_INTENT.md:16 one word lit at a time, prior dimming; plans/context/units/unit-09/VISUAL_NARRATION_v4.md:39-41 P7 tip colours/positions; plans/context/B086.md:11 unit anchor; plans/context/b086-090.style.md glow only at tips, pulse the spoken word's tag; plans/jobs/ctx/AUDIO-BASE-100.md gate pending": file plans/context/B086.md does not exist
-ERROR   root.units[U06].beats[B086].visual.pulses[2]: src "plans/context/audio/onsets/B086.json B086.w20 onset_beat_local_s 6.33; plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:11 boat idea lights at several language tips as named; plans/context/units/unit-09/CHOREOGRAPHY_INTENT.md:16 one word lit at a time, prior dimming; plans/context/units/unit-09/VISUAL_NARRATION_v4.md:39-41 P7 tip colours/positions; plans/context/B086.md:11 unit anchor; plans/context/b086-090.style.md glow only at tips, pulse the spoken word's tag; plans/jobs/ctx/AUDIO-BASE-100.md gate pending": file plans/context/b086-090.style.md does not exist
-ERROR   root.units[U06].beats[B086].visual.pulses[2]: src "plans/context/audio/onsets/B086.json B086.w20 onset_beat_local_s 6.33; plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:11 boat idea lights at several language tips as named; plans/context/units/unit-09/CHOREOGRAPHY_INTENT.md:16 one word lit at a time, prior dimming; plans/context/units/unit-09/VISUAL_NARRATION_v4.md:39-41 P7 tip colours/positions; plans/context/B086.md:11 unit anchor; plans/context/b086-090.style.md glow only at tips, pulse the spoken word's tag; plans/jobs/ctx/AUDIO-BASE-100.md gate pending": file plans/jobs/ctx/AUDIO-BASE-100.md does not exist
-ERROR   root.units[U06].beats[B086].visual.pulses[3]: src "plans/context/audio/onsets/B086.json B086.w21 onset_beat_local_s 6.93; plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:11 boat idea lights at several language tips as named; plans/context/units/unit-09/CHOREOGRAPHY_INTENT.md:16 one word lit at a time, prior dimming; plans/context/units/unit-09/VISUAL_NARRATION_v4.md:39-41 P7 tip colours/positions; plans/context/B086.md:11 unit anchor; plans/context/b086-090.style.md glow only at tips, pulse the spoken word's tag; plans/jobs/ctx/AUDIO-BASE-100.md gate pending": file plans/context/audio/onsets/B086.json does not exist
-ERROR   root.units[U06].beats[B086].visual.pulses[3]: src "plans/context/audio/onsets/B086.json B086.w21 onset_beat_local_s 6.93; plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:11 boat idea lights at several language tips as named; plans/context/units/unit-09/CHOREOGRAPHY_INTENT.md:16 one word lit at a time, prior dimming; plans/context/units/unit-09/VISUAL_NARRATION_v4.md:39-41 P7 tip colours/positions; plans/context/B086.md:11 unit anchor; plans/context/b086-090.style.md glow only at tips, pulse the spoken word's tag; plans/jobs/ctx/AUDIO-BASE-100.md gate pending": file plans/context/units/unit-09/TRANSCRIPT_LOCKED.md does not exist
-ERROR   root.units[U06].beats[B086].visual.pulses[3]: src "plans/context/audio/onsets/B086.json B086.w21 onset_beat_local_s 6.93; plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:11 boat idea lights at several language tips as named; plans/context/units/unit-09/CHOREOGRAPHY_INTENT.md:16 one word lit at a time, prior dimming; plans/context/units/unit-09/VISUAL_NARRATION_v4.md:39-41 P7 tip colours/positions; plans/context/B086.md:11 unit anchor; plans/context/b086-090.style.md glow only at tips, pulse the spoken word's tag; plans/jobs/ctx/AUDIO-BASE-100.md gate pending": file plans/context/units/unit-09/CHOREOGRAPHY_INTENT.md does not exist
-ERROR   root.units[U06].beats[B086].visual.pulses[3]: src "plans/context/audio/onsets/B086.json B086.w21 onset_beat_local_s 6.93; plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:11 boat idea lights at several language tips as named; plans/context/units/unit-09/CHOREOGRAPHY_INTENT.md:16 one word lit at a time, prior dimming; plans/context/units/unit-09/VISUAL_NARRATION_v4.md:39-41 P7 tip colours/positions; plans/context/B086.md:11 unit anchor; plans/context/b086-090.style.md glow only at tips, pulse the spoken word's tag; plans/jobs/ctx/AUDIO-BASE-100.md gate pending": file plans/context/units/unit-09/VISUAL_NARRATION_v4.md does not exist
-ERROR   root.units[U06].beats[B086].visual.pulses[3]: src "plans/context/audio/onsets/B086.json B086.w21 onset_beat_local_s 6.93; plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:11 boat idea lights at several language tips as named; plans/context/units/unit-09/CHOREOGRAPHY_INTENT.md:16 one word lit at a time, prior dimming; plans/context/units/unit-09/VISUAL_NARRATION_v4.md:39-41 P7 tip colours/positions; plans/context/B086.md:11 unit anchor; plans/context/b086-090.style.md glow only at tips, pulse the spoken word's tag; plans/jobs/ctx/AUDIO-BASE-100.md gate pending": file plans/context/B086.md does not exist
-ERROR   root.units[U06].beats[B086].visual.pulses[3]: src "plans/context/audio/onsets/B086.json B086.w21 onset_beat_local_s 6.93; plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:11 boat idea lights at several language tips as named; plans/context/units/unit-09/CHOREOGRAPHY_INTENT.md:16 one word lit at a time, prior dimming; plans/context/units/unit-09/VISUAL_NARRATION_v4.md:39-41 P7 tip colours/positions; plans/context/B086.md:11 unit anchor; plans/context/b086-090.style.md glow only at tips, pulse the spoken word's tag; plans/jobs/ctx/AUDIO-BASE-100.md gate pending": file plans/context/b086-090.style.md does not exist
-ERROR   root.units[U06].beats[B086].visual.pulses[3]: src "plans/context/audio/onsets/B086.json B086.w21 onset_beat_local_s 6.93; plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:11 boat idea lights at several language tips as named; plans/context/units/unit-09/CHOREOGRAPHY_INTENT.md:16 one word lit at a time, prior dimming; plans/context/units/unit-09/VISUAL_NARRATION_v4.md:39-41 P7 tip colours/positions; plans/context/B086.md:11 unit anchor; plans/context/b086-090.style.md glow only at tips, pulse the spoken word's tag; plans/jobs/ctx/AUDIO-BASE-100.md gate pending": file plans/jobs/ctx/AUDIO-BASE-100.md does not exist
-ERROR   root.units[U06].beats[B086.2].visual.main_assets: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:13; plans/context/B086.2.md proposed-sentence-stream/proposed-labels; plans/context/b086-090.style.md labels/emphasis rows': file plans/context/units/unit-09/TRANSCRIPT_LOCKED.md does not exist
-ERROR   root.units[U06].beats[B086.2].visual.main_assets: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:13; plans/context/B086.2.md proposed-sentence-stream/proposed-labels; plans/context/b086-090.style.md labels/emphasis rows': file plans/context/B086.2.md does not exist
-ERROR   root.units[U06].beats[B086.2].visual.main_assets: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:13; plans/context/B086.2.md proposed-sentence-stream/proposed-labels; plans/context/b086-090.style.md labels/emphasis rows': file plans/context/b086-090.style.md does not exist
-ERROR   root.units[U06].beats[B086.2].visual.main_assets.items[0]: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:13; plans/context/B086.2.md proposed-sentence-stream + chatgpt-pair-reveal-rhythm (donor rows ~0.6 s apart, mechanics only)': file plans/context/units/unit-09/TRANSCRIPT_LOCKED.md does not exist
-ERROR   root.units[U06].beats[B086.2].visual.main_assets.items[0]: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:13; plans/context/B086.2.md proposed-sentence-stream + chatgpt-pair-reveal-rhythm (donor rows ~0.6 s apart, mechanics only)': file plans/context/B086.2.md does not exist
-ERROR   root.units[U06].beats[B086.2].visual.main_assets.items[1]: src 'plans/context/B086.2.md proposed-labels + GAPCLOSE-B086b-0840 clutter decision (4 readable labels <=6 cap); plans/context/b086-090.style.md labels row': file plans/context/B086.2.md does not exist
-ERROR   root.units[U06].beats[B086.2].visual.main_assets.items[1]: src 'plans/context/B086.2.md proposed-labels + GAPCLOSE-B086b-0840 clutter decision (4 readable labels <=6 cap); plans/context/b086-090.style.md labels row': file plans/context/b086-090.style.md does not exist
-ERROR   root.units[U06].beats[B086.2].visual.main_assets.items[2]: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:13 (locked narration)': file plans/context/units/unit-09/TRANSCRIPT_LOCKED.md does not exist
-ERROR   root.units[U06].beats[B086.2].visual.main_assets.items[3]: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:11-13; plans/context/B086.2.md picture (wholly new picture on held radial)': file plans/context/units/unit-09/TRANSCRIPT_LOCKED.md does not exist
-ERROR   root.units[U06].beats[B086.2].visual.main_assets.items[3]: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:11-13; plans/context/B086.2.md picture (wholly new picture on held radial)': file plans/context/B086.2.md does not exist
-ERROR   root.units[U06].beats[B086.2].visual.main_assets.items[4]: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:14; plans/context/B086.2.md proposed-pair-stream-mechanics': file plans/context/units/unit-09/TRANSCRIPT_LOCKED.md does not exist
-ERROR   root.units[U06].beats[B086.2].visual.main_assets.items[4]: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:14; plans/context/B086.2.md proposed-pair-stream-mechanics': file plans/context/B086.2.md does not exist
-ERROR   root.units[U06].beats[B086.2].visual.camera: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:12-14 (B086.1 wide reveal, B086.2 pair stream, B086.3 wobble/settle); plans/context/b086-090.style.md camera row (2D zoom/pan only, cut parent pull-back completes to full radial then static hold) + rule 4; plans/context/B086.2.md EVENTS/picture (cut parent pull-back+hold, B086.2 content missing in cut, wholly new picture on held radial)': file plans/context/units/unit-09/TRANSCRIPT_LOCKED.md does not exist
-ERROR   root.units[U06].beats[B086.2].visual.camera: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:12-14 (B086.1 wide reveal, B086.2 pair stream, B086.3 wobble/settle); plans/context/b086-090.style.md camera row (2D zoom/pan only, cut parent pull-back completes to full radial then static hold) + rule 4; plans/context/B086.2.md EVENTS/picture (cut parent pull-back+hold, B086.2 content missing in cut, wholly new picture on held radial)': file plans/context/b086-090.style.md does not exist
-ERROR   root.units[U06].beats[B086.2].visual.camera: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:12-14 (B086.1 wide reveal, B086.2 pair stream, B086.3 wobble/settle); plans/context/b086-090.style.md camera row (2D zoom/pan only, cut parent pull-back completes to full radial then static hold) + rule 4; plans/context/B086.2.md EVENTS/picture (cut parent pull-back+hold, B086.2 content missing in cut, wholly new picture on held radial)': file plans/context/B086.2.md does not exist
-ERROR   root.units[U06].beats[B086.2].visual.camera.keys[0]: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:12-13; plans/context/B086.2.md picture': file plans/context/units/unit-09/TRANSCRIPT_LOCKED.md does not exist
-ERROR   root.units[U06].beats[B086.2].visual.camera.keys[0]: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:12-13; plans/context/B086.2.md picture': file plans/context/B086.2.md does not exist
-ERROR   root.units[U06].beats[B086.2].visual.camera.keys[1]: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:13; plans/context/B086.2.md proposed-sentence-stream/proposed-labels': file plans/context/units/unit-09/TRANSCRIPT_LOCKED.md does not exist
-ERROR   root.units[U06].beats[B086.2].visual.camera.keys[1]: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:13; plans/context/B086.2.md proposed-sentence-stream/proposed-labels': file plans/context/B086.2.md does not exist
-ERROR   root.units[U06].beats[B086.2].visual.camera.keys[2]: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:14': file plans/context/units/unit-09/TRANSCRIPT_LOCKED.md does not exist (x7)
-ERROR   root.units[U06].beats[B086.2].visual.camera.keys[3]: src 'plans/context/B086.2.md chatgpt-panel-composition (language_space.py:104-107); plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:12-13': file plans/context/B086.2.md does not exist
-ERROR   root.units[U06].beats[B086.2].visual.camera.keys[3]: src 'plans/context/B086.2.md chatgpt-panel-composition (language_space.py:104-107); plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:12-13': file language_space.py does not exist
-ERROR   root.units[U06].beats[B086.2].visual.camera.keys[3]: src 'plans/context/B086.2.md chatgpt-panel-composition (language_space.py:104-107); plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:12-13': file plans/context/units/unit-09/TRANSCRIPT_LOCKED.md does not exist
-ERROR   root.units[U06].beats[B086.2].visual.camera.keys[4]: src 'plans/context/B086.2.md std.motion.move (MOTION.md:11,13,14)': file plans/context/B086.2.md does not exist
-ERROR   root.units[U06].beats[B086.2].visual.camera.keys[4]: src 'plans/context/B086.2.md std.motion.move (MOTION.md:11,13,14)': file MOTION.md does not exist
-ERROR   root.units[U06].beats[B086.2].visual.pulses: src "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:13; plans/knowledge/SYNC.md rules 1/9; plans/context/b086-090.style.md light/glow row (pulse the spoken word's tag, one pulse per mention); plans/context/audio/onsets/B086.2.json word ids (ASR estimates only, verify by ear/energy before anchoring); plans/context/B086.2.md AUDIO pulses row + std.sync.pulse": file plans/context/units/unit-09/TRANSCRIPT_LOCKED.md does not exist
-ERROR   root.units[U06].beats[B086.2].visual.pulses: src "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:13; plans/knowledge/SYNC.md rules 1/9; plans/context/b086-090.style.md light/glow row (pulse the spoken word's tag, one pulse per mention); plans/context/audio/onsets/B086.2.json word ids (ASR estimates only, verify by ear/energy before anchoring); plans/context/B086.2.md AUDIO pulses row + std.sync.pulse": file plans/knowledge/SYNC.md does not exist
-ERROR   root.units[U06].beats[B086.2].visual.pulses: src "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:13; plans/knowledge/SYNC.md rules 1/9; plans/context/b086-090.style.md light/glow row (pulse the spoken word's tag, one pulse per mention); plans/context/audio/onsets/B086.2.json word ids (ASR estimates only, verify by ear/energy before anchoring); plans/context/B086.2.md AUDIO pulses row + std.sync.pulse": file plans/context/b086-090.style.md does not exist
-ERROR   root.units[U06].beats[B086.2].visual.pulses: src "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:13; plans/knowledge/SYNC.md rules 1/9; plans/context/b086-090.style.md light/glow row (pulse the spoken word's tag, one pulse per mention); plans/context/audio/onsets/B086.2.json word ids (ASR estimates only, verify by ear/energy before anchoring); plans/context/B086.2.md AUDIO pulses row + std.sync.pulse": file plans/context/audio/onsets/B086.2.json does not exist
-ERROR   root.units[U06].beats[B086.2].visual.pulses: src "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:13; plans/knowledge/SYNC.md rules 1/9; plans/context/b086-090.style.md light/glow row (pulse the spoken word's tag, one pulse per mention); plans/context/audio/onsets/B086.2.json word ids (ASR estimates only, verify by ear/energy before anchoring); plans/context/B086.2.md AUDIO pulses row + std.sync.pulse": file plans/context/B086.2.md does not exist
-ERROR   root.units[U06].beats[B086.2].visual.pulses.items[0]: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:13': file plans/context/units/unit-09/TRANSCRIPT_LOCKED.md does not exist
-ERROR   root.units[U06].beats[B086.2].visual.pulses.items[1]: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:13; plans/context/B086.2.md proposed-sentence-stream': file plans/context/units/unit-09/TRANSCRIPT_LOCKED.md does not exist
-ERROR   root.units[U06].beats[B086.2].visual.pulses.items[1]: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:13; plans/context/B086.2.md proposed-sentence-stream': file plans/context/B086.2.md does not exist
-ERROR   root.units[U06].beats[B086.2].visual.pulses.items[2]: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:13; plans/context/B086.2.md proposed-labels + clutter decision': file plans/context/units/unit-09/TRANSCRIPT_LOCKED.md does not exist
-ERROR   root.units[U06].beats[B086.2].visual.pulses.items[2]: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:13; plans/context/B086.2.md proposed-labels + clutter decision': file plans/context/B086.2.md does not exist
-ERROR   root.units[U06].beats[B086.2].visual.pulses.items[3]: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:13-14': file plans/context/units/unit-09/TRANSCRIPT_LOCKED.md does not exist
-ERROR   root.units[U06].beats[B086.2].audio.pace: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:13 (locked line); plans/knowledge/NARRATION.md:9 (4.8-5.4 syl/s speech-only, re-take never stretch); asset ravi-b086.2 note in this fragment (TX-U09-LOCK row 11236)': file plans/context/units/unit-09/TRANSCRIPT_LOCKED.md does not exist
-ERROR   root.units[U06].beats[B086.2].audio.pace: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:13 (locked line); plans/knowledge/NARRATION.md:9 (4.8-5.4 syl/s speech-only, re-take never stretch); asset ravi-b086.2 note in this fragment (TX-U09-LOCK row 11236)': file plans/knowledge/NARRATION.md does not exist
-ERROR   root.units[U06].beats[B086.3].visual.main_assets: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:14; plans/context/B086.3.md ASSETS/EVENTS/PROPOSED rows; plans/context/b086-090.style.md arrows/emphasis/labels rows': file plans/context/units/unit-09/TRANSCRIPT_LOCKED.md does not exist
-ERROR   root.units[U06].beats[B086.3].visual.main_assets: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:14; plans/context/B086.3.md ASSETS/EVENTS/PROPOSED rows; plans/context/b086-090.style.md arrows/emphasis/labels rows': file plans/context/B086.3.md does not exist
-ERROR   root.units[U06].beats[B086.3].visual.main_assets: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:14; plans/context/B086.3.md ASSETS/EVENTS/PROPOSED rows; plans/context/b086-090.style.md arrows/emphasis/labels rows': file plans/context/b086-090.style.md does not exist
-ERROR   root.units[U06].beats[B086.3].visual.main_assets.items[0]: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:14; plans/context/B086.3.md chatgpt-pair-focus-then-many-return + proposed-line-up-many; plans/context/b086-090.style.md emphasis grammar row': file plans/context/units/unit-09/TRANSCRIPT_LOCKED.md does not exist
-ERROR   root.units[U06].beats[B086.3].visual.main_assets.items[0]: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:14; plans/context/B086.3.md chatgpt-pair-focus-then-many-return + proposed-line-up-many; plans/context/b086-090.style.md emphasis grammar row': file plans/context/B086.3.md does not exist
-ERROR   root.units[U06].beats[B086.3].visual.main_assets.items[0]: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:14; plans/context/B086.3.md chatgpt-pair-focus-then-many-return + proposed-line-up-many; plans/context/b086-090.style.md emphasis grammar row': file plans/context/b086-090.style.md does not exist
-ERROR   root.units[U06].beats[B086.3].visual.main_assets.items[1]: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:14 (directions wobble, settle tighter); plans/context/B086.3.md chatgpt-one-target-set-all-languages + chatgpt-alike-not-identical-variation + ASSETS language-fans; plans/context/b086-090.style.md arrows/count row': file plans/context/units/unit-09/TRANSCRIPT_LOCKED.md does not exist
-ERROR   root.units[U06].beats[B086.3].visual.main_assets.items[1]: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:14 (directions wobble, settle tighter); plans/context/B086.3.md chatgpt-one-target-set-all-languages + chatgpt-alike-not-identical-variation + ASSETS language-fans; plans/context/b086-090.style.md arrows/count row': file plans/context/B086.3.md does not exist
-ERROR   root.units[U06].beats[B086.3].visual.main_assets.items[1]: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:14 (directions wobble, settle tighter); plans/context/B086.3.md chatgpt-one-target-set-all-languages + chatgpt-alike-not-identical-variation + ASSETS language-fans; plans/context/b086-090.style.md arrows/count row': file plans/context/b086-090.style.md does not exist
-ERROR   root.units[U06].beats[B086.3].visual.main_assets.items[2]: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:14; plans/context/B086.3.md PROPOSED UPDF-CTX-U09-0313 (one tightening, then millions flood) + STANDARDS clutter WATCH; plans/context/b086-090.style.md labels row': file plans/context/units/unit-09/TRANSCRIPT_LOCKED.md does not exist
-ERROR   root.units[U06].beats[B086.3].visual.main_assets.items[2]: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:14; plans/context/B086.3.md PROPOSED UPDF-CTX-U09-0313 (one tightening, then millions flood) + STANDARDS clutter WATCH; plans/context/b086-090.style.md labels row': file plans/context/B086.3.md does not exist
-ERROR   root.units[U06].beats[B086.3].visual.main_assets.items[2]: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:14; plans/context/B086.3.md PROPOSED UPDF-CTX-U09-0313 (one tightening, then millions flood) + STANDARDS clutter WATCH; plans/context/b086-090.style.md labels row': file plans/context/b086-090.style.md does not exist
-ERROR   root.units[U06].beats[B086.3].visual.main_assets.items[3]: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:11-14; plans/context/B086.3.md ASSETS language-fans + HANDOFF hand-in': file plans/context/units/unit-09/TRANSCRIPT_LOCKED.md does not exist
-ERROR   root.units[U06].beats[B086.3].visual.main_assets.items[3]: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:11-14; plans/context/B086.3.md ASSETS language-fans + HANDOFF hand-in': file plans/context/B086.3.md does not exist
-ERROR   root.units[U06].beats[B086.3].visual.main_assets.items[4]: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:14-15; plans/context/B086.3.md neighbours rows': file plans/context/units/unit-09/TRANSCRIPT_LOCKED.md does not exist
-ERROR   root.units[U06].beats[B086.3].visual.main_assets.items[4]: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:14-15; plans/context/B086.3.md neighbours rows': file plans/context/B086.3.md does not exist
-ERROR   root.units[U06].beats[B086.3].visual.camera: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:12-15 (B086.1 wide reveal, B086.2 pair stream, B086.3 wobble/settle, B086.4 sentence carried language to language); plans/context/B086.3.md EVENTS/HANDOFF (not in cut, settled fan held, no teardown or re-zoom at the B086.4 edge) + std.motion.move; plans/context/b086-090.style.md camera row (2D zoom/pan only, parent pull-back completes to full radial then hold) + rule 4': file plans/context/units/unit-09/TRANSCRIPT_LOCKED.md does not exist
-ERROR   root.units[U06].beats[B086.3].visual.camera: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:12-15 (B086.1 wide reveal, B086.2 pair stream, B086.3 wobble/settle, B086.4 sentence carried language to language); plans/context/B086.3.md EVENTS/HANDOFF (not in cut, settled fan held, no teardown or re-zoom at the B086.4 edge) + std.motion.move; plans/context/b086-090.style.md camera row (2D zoom/pan only, parent pull-back completes to full radial then hold) + rule 4': file plans/context/B086.3.md does not exist
-ERROR   root.units[U06].beats[B086.3].visual.camera: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:12-15 (B086.1 wide reveal, B086.2 pair stream, B086.3 wobble/settle, B086.4 sentence carried language to language); plans/context/B086.3.md EVENTS/HANDOFF (not in cut, settled fan held, no teardown or re-zoom at the B086.4 edge) + std.motion.move; plans/context/b086-090.style.md camera row (2D zoom/pan only, parent pull-back completes to full radial then hold) + rule 4': file plans/context/b086-090.style.md does not exist
-ERROR   root.units[U06].beats[B086.3].visual.camera.keys[0]: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:12-14; system/scenes/section-zero/b086b-087.json B086.2 visual.camera (row 3429)': file plans/context/units/unit-09/TRANSCRIPT_LOCKED.md does not exist
-ERROR   root.units[U06].beats[B086.3].visual.camera.keys[1]: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:14; plans/context/B086.3.md PROPOSED UPDF-CTX-U09-0313 + EVENTS rows': file plans/context/units/unit-09/TRANSCRIPT_LOCKED.md does not exist
-ERROR   root.units[U06].beats[B086.3].visual.camera.keys[1]: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:14; plans/context/B086.3.md PROPOSED UPDF-CTX-U09-0313 + EVENTS rows': file plans/context/B086.3.md does not exist
-ERROR   root.units[U06].beats[B086.3].visual.camera.keys[2]: src 'plans/context/B086.3.md EVENTS CTX-C-B086c (beat not in cut, push-in belongs after insertion point); plans/context/B086.4.md chatgpt-pair-closeup-camera; plans/context/b086-090.style.md camera row': file plans/context/B086.3.md does not exist
-ERROR   root.units[U06].beats[B086.3].visual.camera.keys[2]: src 'plans/context/B086.3.md EVENTS CTX-C-B086c (beat not in cut, push-in belongs after insertion point); plans/context/B086.4.md chatgpt-pair-closeup-camera; plans/context/b086-090.style.md camera row': file plans/context/B086.4.md does not exist
-ERROR   root.units[U06].beats[B086.3].visual.camera.keys[2]: src 'plans/context/B086.3.md EVENTS CTX-C-B086c (beat not in cut, push-in belongs after insertion point); plans/context/B086.4.md chatgpt-pair-closeup-camera; plans/context/b086-090.style.md camera row': file plans/context/b086-090.style.md does not exist
-ERROR   root.units[U06].beats[B086.3].visual.camera.keys[3]: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:14-15; plans/context/B086.3.md HANDOFF hand-out': file plans/context/units/unit-09/TRANSCRIPT_LOCKED.md does not exist
-ERROR   root.units[U06].beats[B086.3].visual.camera.keys[3]: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:14-15; plans/context/B086.3.md HANDOFF hand-out': file plans/context/B086.3.md does not exist
-ERROR   root.units[U06].beats[B086.3].visual.camera.keys[4]: src 'plans/context/B086.3.md HANDOFF handoff.last_visual_prev/handoff.last_visual (freeze is a cut defect, settled = held composition with live motion)': file plans/context/B086.3.md does not exist
-ERROR   root.units[U06].beats[B086.3].visual.camera.keys[5]: src 'plans/context/B086.3.md std.motion.move (MOTION.md:11,13,14); plans/context/b086-090.style.md camera row': file plans/context/B086.3.md does not exist
-ERROR   root.units[U06].beats[B086.3].visual.camera.keys[5]: src 'plans/context/B086.3.md std.motion.move (MOTION.md:11,13,14); plans/context/b086-090.style.md camera row': file MOTION.md does not exist
-ERROR   root.units[U06].beats[B086.3].visual.camera.keys[5]: src 'plans/context/B086.3.md std.motion.move (MOTION.md:11,13,14); plans/context/b086-090.style.md camera row': file plans/context/b086-090.style.md does not exist
-ERROR   root.units[U06].beats[B086.3].visual.pulses: src "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:14; plans/knowledge/SYNC.md rules 1/9; plans/context/b086-090.style.md light/glow row (pulse the spoken word's tag, one pulse per mention) + emphasis grammar row; plans/context/audio/onsets/B086.3.json word ids (ASR estimates only, verify by ear/energy before anchoring); plans/context/B086.3.md pulses row + std.sync.pulse": file plans/context/units/unit-09/TRANSCRIPT_LOCKED.md does not exist
-ERROR   root.units[U06].beats[B086.3].visual.pulses: src "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:14; plans/knowledge/SYNC.md rules 1/9; plans/context/b086-090.style.md light/glow row (pulse the spoken word's tag, one pulse per mention) + emphasis grammar row; plans/context/audio/onsets/B086.3.json word ids (ASR estimates only, verify by ear/energy before anchoring); plans/context/B086.3.md pulses row + std.sync.pulse": file plans/knowledge/SYNC.md does not exist
-ERROR   root.units[U06].beats[B086.3].visual.pulses: src "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:14; plans/knowledge/SYNC.md rules 1/9; plans/context/b086-090.style.md light/glow row (pulse the spoken word's tag, one pulse per mention) + emphasis grammar row; plans/context/audio/onsets/B086.3.json word ids (ASR estimates only, verify by ear/energy before anchoring); plans/context/B086.3.md pulses row + std.sync.pulse": file plans/context/b086-090.style.md does not exist
-ERROR   root.units[U06].beats[B086.3].visual.pulses: src "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:14; plans/knowledge/SYNC.md rules 1/9; plans/context/b086-090.style.md light/glow row (pulse the spoken word's tag, one pulse per mention) + emphasis grammar row; plans/context/audio/onsets/B086.3.json word ids (ASR estimates only, verify by ear/energy before anchoring); plans/context/B086.3.md pulses row + std.sync.pulse": file plans/context/audio/onsets/B086.3.json does not exist
-ERROR   root.units[U06].beats[B086.3].visual.pulses: src "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:14; plans/knowledge/SYNC.md rules 1/9; plans/context/b086-090.style.md light/glow row (pulse the spoken word's tag, one pulse per mention) + emphasis grammar row; plans/context/audio/onsets/B086.3.json word ids (ASR estimates only, verify by ear/energy before anchoring); plans/context/B086.3.md pulses row + std.sync.pulse": file plans/context/B086.3.md does not exist
-ERROR   root.units[U06].beats[B086.3].visual.pulses.items[6]: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:14-15': file plans/context/units/unit-09/TRANSCRIPT_LOCKED.md does not exist
-ERROR   root.units[U06].beats[B086.3].visual.background: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:12-15; plans/context/B086.3.md EVENTS/ASSETS/HANDOFF rows; plans/context/b086-090.style.md void/arrows/emphasis rows': file plans/context/units/unit-09/TRANSCRIPT_LOCKED.md does not exist
-ERROR   root.units[U06].beats[B086.3].visual.background: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:12-15; plans/context/B086.3.md EVENTS/ASSETS/HANDOFF rows; plans/context/b086-090.style.md void/arrows/emphasis rows': file plans/context/B086.3.md does not exist
-ERROR   root.units[U06].beats[B086.3].visual.background: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:12-15; plans/context/B086.3.md EVENTS/ASSETS/HANDOFF rows; plans/context/b086-090.style.md void/arrows/emphasis rows': file plans/context/b086-090.style.md does not exist
-ERROR   root.units[U06].beats[B086.3].visual.background.items[0]: src 'plans/context/b086-090.style.md void background row + rule 1; plans/context/B086.3.md asset.void_bg (cut insertion box mean RGB(0,4,6), void node MISSING in fragment)': file plans/context/b086-090.style.md does not exist
-ERROR   root.units[U06].beats[B086.3].visual.background.items[0]: src 'plans/context/b086-090.style.md void background row + rule 1; plans/context/B086.3.md asset.void_bg (cut insertion box mean RGB(0,4,6), void node MISSING in fragment)': file plans/context/B086.3.md does not exist
-ERROR   root.units[U06].beats[B086.3].visual.background.items[1]: src 'plans/context/B086.3.md EVENTS + HANDOFF hand-in + ASSETS language-fans; plans/context/b086-090.style.md emphasis grammar row': file plans/context/B086.3.md does not exist
-ERROR   root.units[U06].beats[B086.3].visual.background.items[1]: src 'plans/context/B086.3.md EVENTS + HANDOFF hand-in + ASSETS language-fans; plans/context/b086-090.style.md emphasis grammar row': file plans/context/b086-090.style.md does not exist
-ERROR   root.units[U06].beats[B086.3].visual.background.items[2]: src 'plans/context/B086.3.md chatgpt-one-target-set-all-languages + chatgpt-alike-not-identical-variation + asset gap CLOSED TLDR-1042; plans/context/b086-090.style.md arrows/count row + rule 2': file plans/context/B086.3.md does not exist
-ERROR   root.units[U06].beats[B086.3].visual.background.items[2]: src 'plans/context/B086.3.md chatgpt-one-target-set-all-languages + chatgpt-alike-not-identical-variation + asset gap CLOSED TLDR-1042; plans/context/b086-090.style.md arrows/count row + rule 2': file plans/context/b086-090.style.md does not exist
-ERROR   root.units[U06].beats[B086.3].visual.background.items[3]: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:14-15; plans/context/B086.3.md EVENTS exit row + HANDOFF hand-out': file plans/context/units/unit-09/TRANSCRIPT_LOCKED.md does not exist
-ERROR   root.units[U06].beats[B086.3].visual.background.items[3]: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:14-15; plans/context/B086.3.md EVENTS exit row + HANDOFF hand-out': file plans/context/B086.3.md does not exist
-ERROR   root.units[U06].beats[B086.3].audio.pace: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:14 (locked line); plans/knowledge/NARRATION.md:9 (4.8-5.4 syl/s speech-only, re-take never stretch); asset ravi-b086.3 note in this fragment (TX-U09-LOCK row 11236)': file plans/context/units/unit-09/TRANSCRIPT_LOCKED.md does not exist
-ERROR   root.units[U06].beats[B086.3].audio.pace: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:14 (locked line); plans/knowledge/NARRATION.md:9 (4.8-5.4 syl/s speech-only, re-take never stretch); asset ravi-b086.3 note in this fragment (TX-U09-LOCK row 11236)': file plans/knowledge/NARRATION.md does not exist
-ERROR   root.units[U06].beats[B086.4].audio.pace: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md (locked B086.4 line, also written.narration in this compartment); plans/knowledge/NARRATION.md:9 (4.8-5.4 syl/s speech-only, re-take never stretch); row 49500 LAYER-B086D-5-R redo of 3443 (REV-1143-1214 eff-no: pace in band but no staging write)': file plans/context/units/unit-09/TRANSCRIPT_LOCKED.md does not exist
-ERROR   root.units[U06].beats[B086.4].audio.pace: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md (locked B086.4 line, also written.narration in this compartment); plans/knowledge/NARRATION.md:9 (4.8-5.4 syl/s speech-only, re-take never stretch); row 49500 LAYER-B086D-5-R redo of 3443 (REV-1143-1214 eff-no: pace in band but no staging write)': file plans/knowledge/NARRATION.md does not exist
-ERROR   root.units[U06].beats[B086.5].audio.pace: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:16 (locked line); plans/knowledge/NARRATION.md:9 (4.8-5.4 syl/s speech-only, re-take never stretch); asset ravi-b086.5 note in this fragment (TX-U09-LOCK row 11236)': file plans/context/units/unit-09/TRANSCRIPT_LOCKED.md does not exist
-ERROR   root.units[U06].beats[B086.5].audio.pace: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:16 (locked line); plans/knowledge/NARRATION.md:9 (4.8-5.4 syl/s speech-only, re-take never stretch); asset ravi-b086.5 note in this fragment (TX-U09-LOCK row 11236)': file plans/knowledge/NARRATION.md does not exist
+ERROR   unit U9 beat B086.2.audio: audio subcompartment missing "take" (take + its sha are the time source)
+ERROR   unit U9 beat B086.3.audio: audio subcompartment missing "take" (take + its sha are the time source)
+ERROR   unit U9 beat B086.4.audio: audio subcompartment missing "take" (take + its sha are the time source)
+ERROR   unit U9 beat B086.5.audio: audio subcompartment missing "take" (take + its sha are the time source)
+ERROR   seq-unit U06 (B078-B086.6).visual: no src
+ERROR   seq-unit U06 (B078-B086.6).visual: material None not in ['glass', 'solid3d', 'sticker', 'wire']
+ERROR   unit U7 beat B078: visual has no src (PDF panel + narration line)
+ERROR   unit U7 beat B078: no background (void first; every beat names its base scene)
+ERROR   unit U7 beat B078.camera: no src
+ERROR   unit U7 beat B078.camera: no beat-local keys (a camera move is keys at anchored times)
+ERROR   unit U7 beat B078.layers[0:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
+ERROR   unit U7 beat B078.layers[0:None]: no src
+ERROR   unit U7 beat B078.layers[0:None]: time must be [in, out] (explicit end; no endless layers)
+ERROR   unit U7 beat B078.layers[1:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
+ERROR   unit U7 beat B078.layers[1:None]: no src
+ERROR   unit U7 beat B078.layers[1:None]: time must be [in, out] (explicit end; no endless layers)
+ERROR   unit U7 beat B078.layers[2:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
+ERROR   unit U7 beat B078.layers[2:None]: no src
+ERROR   unit U7 beat B078.layers[2:None]: time must be [in, out] (explicit end; no endless layers)
+ERROR   unit U7 beat B078.layers[3:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
+ERROR   unit U7 beat B078.layers[3:None]: no src
+ERROR   unit U7 beat B078.layers[3:None]: time must be [in, out] (explicit end; no endless layers)
+ERROR   unit U7 beat B078.layers[4:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
+ERROR   unit U7 beat B078.layers[4:None]: no src
+ERROR   unit U7 beat B078.layers[4:None]: time must be [in, out] (explicit end; no endless layers)
+ERROR   unit U7 beat B078.layers[5:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
+ERROR   unit U7 beat B078.layers[5:None]: no src
+ERROR   unit U7 beat B078.layers[5:None]: time must be [in, out] (explicit end; no endless layers)
+ERROR   unit U7 beat B078.layers[6:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
+ERROR   unit U7 beat B078.layers[6:None]: no src
+ERROR   unit U7 beat B078.layers[6:None]: time must be [in, out] (explicit end; no endless layers)
+ERROR   unit U7 beat B078.layers[7:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
+ERROR   unit U7 beat B078.layers[7:None]: no src
+ERROR   unit U7 beat B078.layers[7:None]: time must be [in, out] (explicit end; no endless layers)
+ERROR   unit U7 beat B078.layers[8:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
+ERROR   unit U7 beat B078.layers[8:None]: no src
+ERROR   unit U7 beat B078.layers[8:None]: time must be [in, out] (explicit end; no endless layers)
+ERROR   unit U7 beat B081: visual has no src (PDF panel + narration line)
+ERROR   unit U7 beat B081: no background (void first; every beat names its base scene)
+ERROR   unit U7 beat B081.camera: no src
+ERROR   unit U7 beat B081.camera: no beat-local keys (a camera move is keys at anchored times)
+ERROR   unit U7 beat B081.layers[0:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
+ERROR   unit U7 beat B081.layers[0:None]: no src
+ERROR   unit U7 beat B081.layers[0:None]: time must be [in, out] (explicit end; no endless layers)
+ERROR   unit U7 beat B081.layers[1:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
+ERROR   unit U7 beat B081.layers[1:None]: no src
+ERROR   unit U7 beat B081.layers[1:None]: time must be [in, out] (explicit end; no endless layers)
+ERROR   unit U7 beat B081.layers[2:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
+ERROR   unit U7 beat B081.layers[2:None]: no src
+ERROR   unit U7 beat B081.layers[2:None]: time must be [in, out] (explicit end; no endless layers)
+ERROR   unit U7 beat B081.layers[3:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
+ERROR   unit U7 beat B081.layers[3:None]: no src
+ERROR   unit U7 beat B081.layers[3:None]: time must be [in, out] (explicit end; no endless layers)
+ERROR   unit U7 beat B081.layers[4:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
+ERROR   unit U7 beat B081.layers[4:None]: no src
+ERROR   unit U7 beat B081.layers[4:None]: time must be [in, out] (explicit end; no endless layers)
+ERROR   unit U7 beat B081.layers[5:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
+ERROR   unit U7 beat B081.layers[5:None]: no src
+ERROR   unit U7 beat B081.layers[5:None]: time must be [in, out] (explicit end; no endless layers)
+ERROR   unit U7 beat B081.layers[6:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
+ERROR   unit U7 beat B081.layers[6:None]: no src
+ERROR   unit U7 beat B081.layers[6:None]: time must be [in, out] (explicit end; no endless layers)
+ERROR   unit U7 beat B081.layers[7:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
+ERROR   unit U7 beat B081.layers[7:None]: no src
+ERROR   unit U7 beat B081.layers[7:None]: time must be [in, out] (explicit end; no endless layers)
+ERROR   unit U7 beat B081.layers[8:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
+ERROR   unit U7 beat B081.layers[8:None]: no src
+ERROR   unit U7 beat B081.layers[8:None]: time must be [in, out] (explicit end; no endless layers)
+ERROR   unit U7 beat B082: visual has no src (PDF panel + narration line)
+ERROR   unit U7 beat B082: no background (void first; every beat names its base scene)
+ERROR   unit U7 beat B082.camera: no src
+ERROR   unit U7 beat B082.camera: no beat-local keys (a camera move is keys at anchored times)
+ERROR   unit U7 beat B082.layers[0:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
+ERROR   unit U7 beat B082.layers[0:None]: no src
+ERROR   unit U7 beat B082.layers[0:None]: time must be [in, out] (explicit end; no endless layers)
+ERROR   unit U7 beat B082.layers[1:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
+ERROR   unit U7 beat B082.layers[1:None]: no src
+ERROR   unit U7 beat B082.layers[1:None]: time must be [in, out] (explicit end; no endless layers)
+ERROR   unit U7 beat B082.layers[2:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
+ERROR   unit U7 beat B082.layers[2:None]: no src
+ERROR   unit U7 beat B082.layers[2:None]: time must be [in, out] (explicit end; no endless layers)
+ERROR   unit U7 beat B082.layers[3:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
+ERROR   unit U7 beat B082.layers[3:None]: no src
+ERROR   unit U7 beat B082.layers[3:None]: time must be [in, out] (explicit end; no endless layers)
+ERROR   unit U7 beat B082.layers[4:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
+ERROR   unit U7 beat B082.layers[4:None]: no src
+ERROR   unit U7 beat B082.layers[4:None]: time must be [in, out] (explicit end; no endless layers)
+ERROR   unit U7 beat B082.layers[5:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
+ERROR   unit U7 beat B082.layers[5:None]: no src
+ERROR   unit U7 beat B082.layers[5:None]: time must be [in, out] (explicit end; no endless layers)
+ERROR   unit U7 beat B082.layers[6:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
+ERROR   unit U7 beat B082.layers[6:None]: no src
+ERROR   unit U7 beat B082.layers[6:None]: time must be [in, out] (explicit end; no endless layers)
+ERROR   unit U7 beat B082.layers[7:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
+ERROR   unit U7 beat B082.layers[7:None]: no src
+ERROR   unit U7 beat B082.layers[7:None]: time must be [in, out] (explicit end; no endless layers)
+ERROR   unit U7 beat B082.layers[8:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
+ERROR   unit U7 beat B082.layers[8:None]: no src
+ERROR   unit U7 beat B082.layers[8:None]: time must be [in, out] (explicit end; no endless layers)
+ERROR   unit U7 beat B082.layers[9:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
+ERROR   unit U7 beat B082.layers[9:None]: no src
+ERROR   unit U7 beat B082.layers[9:None]: time must be [in, out] (explicit end; no endless layers)
+ERROR   unit U7 beat B082.layers[10:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
+ERROR   unit U7 beat B082.layers[10:None]: no src
+ERROR   unit U7 beat B082.layers[10:None]: time must be [in, out] (explicit end; no endless layers)
+ERROR   unit U7 beat B079: visual has no src (PDF panel + narration line)
+ERROR   unit U7 beat B079.camera.track[1]: "dur_s" is a stored/absolute time key (film time is derived only)
+ERROR   unit U7 beat B079: no background (void first; every beat names its base scene)
+ERROR   unit U7 beat B079.camera: no src
+ERROR   unit U7 beat B079.camera: no beat-local keys (a camera move is keys at anchored times)
+ERROR   unit U7 beat B079.layers[0:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
+ERROR   unit U7 beat B079.layers[0:None]: no src
+ERROR   unit U7 beat B079.layers[0:None]: time must be [in, out] (explicit end; no endless layers)
+ERROR   unit U7 beat B079.layers[1:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
+ERROR   unit U7 beat B079.layers[1:None]: no src
+ERROR   unit U7 beat B079.layers[1:None]: time must be [in, out] (explicit end; no endless layers)
+ERROR   unit U7 beat B079.layers[2:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
+ERROR   unit U7 beat B079.layers[2:None]: no src
+ERROR   unit U7 beat B079.layers[2:None]: time must be [in, out] (explicit end; no endless layers)
+ERROR   unit U7 beat B079.layers[3:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
+ERROR   unit U7 beat B079.layers[3:None]: no src
+ERROR   unit U7 beat B079.layers[3:None]: time must be [in, out] (explicit end; no endless layers)
+ERROR   unit U7 beat B079.layers[4:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
+ERROR   unit U7 beat B079.layers[4:None]: no src
+ERROR   unit U7 beat B079.layers[4:None]: time must be [in, out] (explicit end; no endless layers)
+ERROR   unit U7 beat B079.layers[5:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
+ERROR   unit U7 beat B079.layers[5:None]: no src
+ERROR   unit U7 beat B079.layers[5:None]: time must be [in, out] (explicit end; no endless layers)
+ERROR   unit U7 beat B079.layers[6:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
+ERROR   unit U7 beat B079.layers[6:None]: no src
+ERROR   unit U7 beat B079.layers[6:None]: time must be [in, out] (explicit end; no endless layers)
+ERROR   unit U7 beat B079.layers[7:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
+ERROR   unit U7 beat B079.layers[7:None]: no src
+ERROR   unit U7 beat B079.layers[7:None]: time must be [in, out] (explicit end; no endless layers)
+ERROR   unit U7 beat B079.layers[8:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
+ERROR   unit U7 beat B079.layers[8:None]: no src
+ERROR   unit U7 beat B079.layers[8:None]: time must be [in, out] (explicit end; no endless layers)
+ERROR   unit U8 beat B079.1: visual has no src (PDF panel + narration line)
+ERROR   unit U8 beat B079.1.camera.track[0]: "dur_s" is a stored/absolute time key (film time is derived only)
+ERROR   unit U8 beat B079.1: no background (void first; every beat names its base scene)
+ERROR   unit U8 beat B079.1.camera: no src
+ERROR   unit U8 beat B079.1.camera: no beat-local keys (a camera move is keys at anchored times)
+ERROR   unit U8 beat B079.1.layers[0:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
+ERROR   unit U8 beat B079.1.layers[0:None]: no src
+ERROR   unit U8 beat B079.1.layers[0:None]: time must be [in, out] (explicit end; no endless layers)
+ERROR   unit U8 beat B079.1.layers[1:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
+ERROR   unit U8 beat B079.1.layers[1:None]: no src
+ERROR   unit U8 beat B079.1.layers[1:None]: time must be [in, out] (explicit end; no endless layers)
+ERROR   unit U8 beat B079.1.layers[2:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
+ERROR   unit U8 beat B079.1.layers[2:None]: no src
+ERROR   unit U8 beat B079.1.layers[2:None]: time must be [in, out] (explicit end; no endless layers)
+ERROR   unit U8 beat B079.1.layers[3:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
+ERROR   unit U8 beat B079.1.layers[3:None]: no src
+ERROR   unit U8 beat B079.1.layers[3:None]: time must be [in, out] (explicit end; no endless layers)
+ERROR   unit U8 beat B079.1.layers[4:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
+ERROR   unit U8 beat B079.1.layers[4:None]: no src
+ERROR   unit U8 beat B079.1.layers[4:None]: time must be [in, out] (explicit end; no endless layers)
+ERROR   unit U8 beat B079.1.layers[5:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
+ERROR   unit U8 beat B079.1.layers[5:None]: no src
+ERROR   unit U8 beat B079.1.layers[5:None]: time must be [in, out] (explicit end; no endless layers)
+ERROR   unit U8 beat B079.1.layers[6:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
+ERROR   unit U8 beat B079.1.layers[6:None]: no src
+ERROR   unit U8 beat B079.1.layers[6:None]: time must be [in, out] (explicit end; no endless layers)
+ERROR   unit U8 beat B079.1.layers[7:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
+ERROR   unit U8 beat B079.1.layers[7:None]: no src
+ERROR   unit U8 beat B079.1.layers[7:None]: time must be [in, out] (explicit end; no endless layers)
+ERROR   unit U8 beat B079.2: visual has no src (PDF panel + narration line)
+ERROR   unit U8 beat B079.2: no background (void first; every beat names its base scene)
+ERROR   unit U8 beat B079.2.layers[0:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
+ERROR   unit U8 beat B079.2.layers[0:None]: no src
+ERROR   unit U8 beat B079.2.layers[0:None]: time must be [in, out] (explicit end; no endless layers)
+ERROR   unit U8 beat B079.3: visual has no src (PDF panel + narration line)
+ERROR   unit U8 beat B079.3: no background (void first; every beat names its base scene)
+ERROR   unit U8 beat B079.3.layers[0:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
+ERROR   unit U8 beat B079.3.layers[0:None]: no src
+ERROR   unit U8 beat B079.3.layers[0:None]: time must be [in, out] (explicit end; no endless layers)
+ERROR   unit U8 beat B079.4: visual has no src (PDF panel + narration line)
+ERROR   unit U8 beat B079.4: no background (void first; every beat names its base scene)
+ERROR   unit U8 beat B079.4.layers[0:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
+ERROR   unit U8 beat B079.4.layers[0:None]: no src
+ERROR   unit U8 beat B079.4.layers[0:None]: time must be [in, out] (explicit end; no endless layers)
+ERROR   unit U8 beat B079.5: visual has no src (PDF panel + narration line)
+ERROR   unit U8 beat B079.5: no background (void first; every beat names its base scene)
+ERROR   unit U8 beat B079.5.layers[0:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
+ERROR   unit U8 beat B079.5.layers[0:None]: no src
+ERROR   unit U8 beat B079.5.layers[0:None]: time must be [in, out] (explicit end; no endless layers)
+ERROR   unit U8 beat B079.6: visual has no src (PDF panel + narration line)
+ERROR   unit U8 beat B079.6: no background (void first; every beat names its base scene)
+ERROR   unit U8 beat B079.6.layers[0:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
+ERROR   unit U8 beat B079.6.layers[0:None]: no src
+ERROR   unit U8 beat B079.6.layers[0:None]: time must be [in, out] (explicit end; no endless layers)
+ERROR   unit U8 beat B080: visual has no src (PDF panel + narration line)
+ERROR   unit U8 beat B080.camera.track[1]: "dur_s" is a stored/absolute time key (film time is derived only)
+ERROR   unit U8 beat B080: no background (void first; every beat names its base scene)
+ERROR   unit U8 beat B080.camera: no src
+ERROR   unit U8 beat B080.camera: no beat-local keys (a camera move is keys at anchored times)
+ERROR   unit U8 beat B080.layers[0:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
+ERROR   unit U8 beat B080.layers[0:None]: no src
+ERROR   unit U8 beat B080.layers[0:None]: time must be [in, out] (explicit end; no endless layers)
+ERROR   unit U8 beat B080.layers[1:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
+ERROR   unit U8 beat B080.layers[1:None]: no src
+ERROR   unit U8 beat B080.layers[1:None]: time must be [in, out] (explicit end; no endless layers)
+ERROR   unit U8 beat B080.1: visual has no src (PDF panel + narration line)
+ERROR   unit U8 beat B080.1: no background (void first; every beat names its base scene)
+ERROR   unit U8 beat B080.1.layers[0:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
+ERROR   unit U8 beat B080.1.layers[0:None]: no src
+ERROR   unit U8 beat B080.1.layers[0:None]: time must be [in, out] (explicit end; no endless layers)
+ERROR   unit U8 beat B082.1: visual has no src (PDF panel + narration line)
+ERROR   unit U8 beat B082.1: no background (void first; every beat names its base scene)
+ERROR   unit U8 beat B082.1.layers[0:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
+ERROR   unit U8 beat B082.1.layers[0:None]: no src
+ERROR   unit U8 beat B082.1.layers[0:None]: time must be [in, out] (explicit end; no endless layers)
+ERROR   unit U8 beat B082.2: visual has no src (PDF panel + narration line)
+ERROR   unit U8 beat B082.2: no background (void first; every beat names its base scene)
+ERROR   unit U8 beat B082.2.layers[0:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
+ERROR   unit U8 beat B082.2.layers[0:None]: no src
+ERROR   unit U8 beat B082.2.layers[0:None]: time must be [in, out] (explicit end; no endless layers)
+ERROR   unit U8 beat B082.4: visual has no src (PDF panel + narration line)
+ERROR   unit U8 beat B082.4: no background (void first; every beat names its base scene)
+ERROR   unit U8 beat B082.4.layers[0:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
+ERROR   unit U8 beat B082.4.layers[0:None]: no src
+ERROR   unit U8 beat B082.4.layers[0:None]: time must be [in, out] (explicit end; no endless layers)
+ERROR   unit U8 beat B082.5: visual has no src (PDF panel + narration line)
+ERROR   unit U8 beat B082.5: no background (void first; every beat names its base scene)
+ERROR   unit U8 beat B082.5.layers[0:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
+ERROR   unit U8 beat B082.5.layers[0:None]: no src
+ERROR   unit U8 beat B082.5.layers[0:None]: time must be [in, out] (explicit end; no endless layers)
+ERROR   unit U8 beat B082.6: visual has no src (PDF panel + narration line)
+ERROR   unit U8 beat B082.6: no background (void first; every beat names its base scene)
+ERROR   unit U8 beat B082.6.layers[0:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
+ERROR   unit U8 beat B082.6.layers[0:None]: no src
+ERROR   unit U8 beat B082.6.layers[0:None]: time must be [in, out] (explicit end; no endless layers)
+ERROR   unit U8 beat B082.7: visual has no src (PDF panel + narration line)
+ERROR   unit U8 beat B082.7: no background (void first; every beat names its base scene)
+ERROR   unit U8 beat B082.7.layers[0:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
+ERROR   unit U8 beat B082.7.layers[0:None]: no src
+ERROR   unit U8 beat B082.7.layers[0:None]: time must be [in, out] (explicit end; no endless layers)
+ERROR   unit U8 beat B082.8: visual has no src (PDF panel + narration line)
+ERROR   unit U8 beat B082.8: no background (void first; every beat names its base scene)
+ERROR   unit U8 beat B082.8.layers[0:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
+ERROR   unit U8 beat B082.8.layers[0:None]: no src
+ERROR   unit U8 beat B082.8.layers[0:None]: time must be [in, out] (explicit end; no endless layers)
+ERROR   unit U9 beat B083: visual has no src (PDF panel + narration line)
+ERROR   unit U9 beat B083: no background (void first; every beat names its base scene)
+ERROR   unit U9 beat B083.camera.keys[0]: no "at" (time expression)
+ERROR   unit U9 beat B083.camera.keys[1]: no "at" (time expression)
+ERROR   unit U9 beat B083.camera.keys[2]: no "at" (time expression)
+ERROR   unit U9 beat B083.camera.keys[3]: no "at" (time expression)
+ERROR   unit U9 beat B083.camera.keys[4]: no "at" (time expression)
+ERROR   unit U9 beat B083.camera: move '2d-pullback-english-chart' not in ['cut', 'drop', 'hold', 'orbit', 'pan', 'pull', 'push', 'ride', 'rise', 'tilt']
+ERROR   unit U9 beat B083.layers[0:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
+ERROR   unit U9 beat B083.layers[0:None]: no src
+ERROR   unit U9 beat B083.layers[0:None]: time must be [in, out] (explicit end; no endless layers)
+ERROR   unit U9 beat B083.1: visual has no src (PDF panel + narration line)
+ERROR   unit U9 beat B083.1: no background (void first; every beat names its base scene)
+ERROR   unit U9 beat B083.1.layers[0:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
+ERROR   unit U9 beat B083.1.layers[0:None]: no src
+ERROR   unit U9 beat B083.1.layers[0:None]: time must be [in, out] (explicit end; no endless layers)
+ERROR   unit U9 beat B084: visual has no src (PDF panel + narration line)
+ERROR   unit U9 beat B084: no background (void first; every beat names its base scene)
+ERROR   unit U9 beat B084.camera.keys[0]: no "at" (time expression)
+ERROR   unit U9 beat B084.camera.keys[1]: no "at" (time expression)
+ERROR   unit U9 beat B084.camera.keys[2]: no "at" (time expression)
+ERROR   unit U9 beat B084.camera.keys[3]: no "at" (time expression)
+ERROR   unit U9 beat B084.camera: move 'settle-spanish-chart-hold' not in ['cut', 'drop', 'hold', 'orbit', 'pan', 'pull', 'push', 'ride', 'rise', 'tilt']
+ERROR   unit U9 beat B084.layers[0:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
+ERROR   unit U9 beat B084.layers[0:None]: no src
+ERROR   unit U9 beat B084.layers[0:None]: time must be [in, out] (explicit end; no endless layers)
+ERROR   unit U9 beat B085: visual has no src (PDF panel + narration line)
+ERROR   unit U9 beat B085: no background (void first; every beat names its base scene)
+ERROR   unit U9 beat B085.camera.keys[0]: no "at" (time expression)
+ERROR   unit U9 beat B085.camera.keys[1]: no "at" (time expression)
+ERROR   unit U9 beat B085.camera.keys[2]: no "at" (time expression)
+ERROR   unit U9 beat B085.camera.keys[3]: no "at" (time expression)
+ERROR   unit U9 beat B085.camera: move 'hold-both-spaces-glow' not in ['cut', 'drop', 'hold', 'orbit', 'pan', 'pull', 'push', 'ride', 'rise', 'tilt']
+ERROR   unit U9 beat B085.layers[0:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
+ERROR   unit U9 beat B085.layers[0:None]: no src
+ERROR   unit U9 beat B085.layers[0:None]: time must be [in, out] (explicit end; no endless layers)
+ERROR   unit U9 beat B085.1: visual has no src (PDF panel + narration line)
+ERROR   unit U9 beat B085.1: no background (void first; every beat names its base scene)
+ERROR   unit U9 beat B085.1.layers[0:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
+ERROR   unit U9 beat B085.1.layers[0:None]: no src
+ERROR   unit U9 beat B085.1.layers[0:None]: time must be [in, out] (explicit end; no endless layers)
+ERROR   unit U9 beat B086: visual has no src (PDF panel + narration line)
+ERROR   unit U9 beat B086: no background (void first; every beat names its base scene)
+ERROR   unit U9 beat B086.camera.keys[0]: no "at" (time expression)
+ERROR   unit U9 beat B086.camera.keys[1]: no "at" (time expression)
+ERROR   unit U9 beat B086.camera.keys[2]: no "at" (time expression)
+ERROR   unit U9 beat B086.camera.keys[3]: no "at" (time expression)
+ERROR   unit U9 beat B086.camera.keys[4]: no "at" (time expression)
+ERROR   unit U9 beat B086.camera: move 'reframe-to-fan-then-hold' not in ['cut', 'drop', 'hold', 'orbit', 'pan', 'pull', 'push', 'ride', 'rise', 'tilt']
+ERROR   unit U9 beat B086.layers[0:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
+ERROR   unit U9 beat B086.layers[0:None]: no src
+ERROR   unit U9 beat B086.layers[0:None]: time must be [in, out] (explicit end; no endless layers)
+ERROR   unit U9 beat B086.1: visual has no src (PDF panel + narration line)
+ERROR   unit U9 beat B086.1: no background (void first; every beat names its base scene)
+ERROR   unit U9 beat B086.1.layers[0:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
+ERROR   unit U9 beat B086.1.layers[0:None]: no src
+ERROR   unit U9 beat B086.1.layers[0:None]: time must be [in, out] (explicit end; no endless layers)
+ERROR   unit U9 beat B086.2: visual has no src (PDF panel + narration line)
+ERROR   unit U9 beat B086.2: no background (void first; every beat names its base scene)
+ERROR   unit U9 beat B086.2.camera.keys[0]: no "at" (time expression)
+ERROR   unit U9 beat B086.2.camera.keys[1]: no "at" (time expression)
+ERROR   unit U9 beat B086.2.camera.keys[2]: no "at" (time expression)
+ERROR   unit U9 beat B086.2.camera.keys[3]: no "at" (time expression)
+ERROR   unit U9 beat B086.2.camera.keys[4]: no "at" (time expression)
+ERROR   unit U9 beat B086.2.camera: move 'hold the B086.1 wide-reveal framing for the whole beat: no zoom, no pan, no cut at either boundary; the sentence-pair stream (main_assets, row 3428) is the motion, quantity reads against a still wide language space' not in ['cut', 'drop', 'hold', 'orbit', 'pan', 'pull', 'push', 'ride', 'rise', 'tilt']
+ERROR   unit U9 beat B086.2.layers[0:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
+ERROR   unit U9 beat B086.2.layers[0:None]: no src
+ERROR   unit U9 beat B086.2.layers[0:None]: time must be [in, out] (explicit end; no endless layers)
+ERROR   unit U9 beat B086.3: visual has no src (PDF panel + narration line)
+ERROR   unit U9 beat B086.3.background: unknown asset id None
+ERROR   unit U9 beat B086.3.camera.keys[0]: no "at" (time expression)
+ERROR   unit U9 beat B086.3.camera.keys[1]: no "at" (time expression)
+ERROR   unit U9 beat B086.3.camera.keys[2]: no "at" (time expression)
+ERROR   unit U9 beat B086.3.camera.keys[3]: no "at" (time expression)
+ERROR   unit U9 beat B086.3.camera.keys[4]: no "at" (time expression)
+ERROR   unit U9 beat B086.3.camera.keys[5]: no "at" (time expression)
+ERROR   unit U9 beat B086.3.camera: move 'hold the inherited wide language-space framing for the whole beat: no zoom, no pan, no cut at either boundary; the one bright pair, the millions of faint pairs flooding in and the directions wobbling then settling tighter (main_assets, row 3434) are the motion inside a still wide view' not in ['cut', 'drop', 'hold', 'orbit', 'pan', 'pull', 'push', 'ride', 'rise', 'tilt']
+ERROR   unit U9 beat B086.3.layers[0:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
+ERROR   unit U9 beat B086.3.layers[0:None]: no src
+ERROR   unit U9 beat B086.3.layers[0:None]: time must be [in, out] (explicit end; no endless layers)
+ERROR   unit U9 beat B086.4: visual has no src (PDF panel + narration line)
+ERROR   unit U9 beat B086.4: no background (void first; every beat names its base scene)
+ERROR   unit U9 beat B086.4.layers[0:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
+ERROR   unit U9 beat B086.4.layers[0:None]: no src
+ERROR   unit U9 beat B086.4.layers[0:None]: time must be [in, out] (explicit end; no endless layers)
+ERROR   unit U9 beat B086.5: visual has no src (PDF panel + narration line)
+ERROR   unit U9 beat B086.5: no background (void first; every beat names its base scene)
+ERROR   unit U9 beat B086.5.layers[0:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
+ERROR   unit U9 beat B086.5.layers[0:None]: no src
+ERROR   unit U9 beat B086.5.layers[0:None]: time must be [in, out] (explicit end; no endless layers)
+ERROR   unit U9 beat B086.6: visual has no src (PDF panel + narration line)
+ERROR   unit U9 beat B086.6: no background (void first; every beat names its base scene)
+ERROR   unit U9 beat B086.6.layers[0:None]: role None not in ['background', 'environment', 'element', 'motion', 'pulse']
+ERROR   unit U9 beat B086.6.layers[0:None]: no src
+ERROR   unit U9 beat B086.6.layers[0:None]: time must be [in, out] (explicit end; no endless layers)
+ERROR   root.units[U9].beats[B086.2].visual.camera.keys[3]: src 'plans/context/B086.2.md chatgpt-panel-composition (language_space.py:104-107); plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:12-13': file language_space.py does not exist
+ERROR   root.units[U9].beats[B086.3].visual.camera.keys[0]: src 'plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:12-14; system/scenes/section-zero/b086b-087.json B086.2 visual.camera (row 3429)': file system/scenes/section-zero/b086b-087.json does not exist
 WARN    root: visual-compartments/2 is superseded; convert to compartments/3 (one unit file, audio block once, background at unit level) with to_compartments3.py
-WARN    unit U06 beat B078: no audio subcompartment; word table read from the external onset file (no take sha); add beat.audio
-WARN    unit U06 beat B081: no audio subcompartment; word table read from the external onset file (no take sha); add beat.audio
-WARN    unit U06 beat B082: no audio subcompartment; word table read from the external onset file (no take sha); add beat.audio
-WARN    unit U06 beat B079: no audio subcompartment; word table read from the external onset file (no take sha); add beat.audio
-WARN    unit U06 beat B079.1: no audio subcompartment; word table read from the external onset file (no take sha); add beat.audio
-WARN    unit U06 beat B079.2: no audio subcompartment; word table read from the external onset file (no take sha); add beat.audio
-WARN    unit U06 beat B079.3: no audio subcompartment; word table read from the external onset file (no take sha); add beat.audio
-WARN    unit U06 beat B079.4: no audio subcompartment; word table read from the external onset file (no take sha); add beat.audio
-WARN    unit U06 beat B079.5: no audio subcompartment; word table read from the external onset file (no take sha); add beat.audio
-WARN    unit U06 beat B079.6: no audio subcompartment; word table read from the external onset file (no take sha); add beat.audio
-WARN    unit U06 beat B080: no audio subcompartment; word table read from the external onset file (no take sha); add beat.audio
-WARN    unit U06 beat B080.1: no audio subcompartment; word table read from the external onset file (no take sha); add beat.audio
-WARN    unit U06 beat B082.1: no audio subcompartment; word table read from the external onset file (no take sha); add beat.audio
-WARN    unit U06 beat B082.2: no audio subcompartment; word table read from the external onset file (no take sha); add beat.audio
-WARN    unit U06 beat B082.4: no audio subcompartment; word table read from the external onset file (no take sha); add beat.audio
-WARN    unit U06 beat B082.5: no audio subcompartment; word table read from the external onset file (no take sha); add beat.audio
-WARN    unit U06 beat B082.6: no audio subcompartment; word table read from the external onset file (no take sha); add beat.audio
-WARN    unit U06 beat B082.7: no audio subcompartment; word table read from the external onset file (no take sha); add beat.audio
-WARN    unit U06 beat B082.8: no audio subcompartment; word table read from the external onset file (no take sha); add beat.audio
-WARN    unit U06 beat B083: no audio subcompartment; word table read from the external onset file (no take sha); add beat.audio
-WARN    unit U06 beat B083.1: no audio subcompartment; word table read from the external onset file (no take sha); add beat.audio
-WARN    unit U06 beat B084: no audio subcompartment; word table read from the external onset file (no take sha); add beat.audio
-WARN    unit U06 beat B085: no audio subcompartment; word table read from the external onset file (no take sha); add beat.audio
-WARN    unit U06 beat B085.1: no audio subcompartment; word table read from the external onset file (no take sha); add beat.audio
-WARN    unit U06 beat B086: no audio subcompartment; word table read from the external onset file (no take sha); add beat.audio
-WARN    unit U06 beat B086.1: no audio subcompartment; word table read from the external onset file (no take sha); add beat.audio
-WARN    unit U06 beat B086.6: no audio subcompartment; word table read from the external onset file (no take sha); add beat.audio
-INFO    {'beats': 195, 'clips': 195, 'duration': 1202.63869, 'legacy_clock_wrappers': 6, 'visual_units_checked': ['U06'], 'manifest': 'be4074acb1378dc5b87e303db44b9dfb7c704c17869fa6c4be016b0e10b2a7df'}
-COMPARTMENTS 576 errors, 28 warnings
+WARN    unit U7 beat B078: no audio subcompartment; word table read from the external onset file (no take sha); add beat.audio
+WARN    unit U7 beat B081: no audio subcompartment; word table read from the external onset file (no take sha); add beat.audio
+WARN    unit U7 beat B082: no audio subcompartment; word table read from the external onset file (no take sha); add beat.audio
+WARN    unit U7 beat B079: no audio subcompartment; word table read from the external onset file (no take sha); add beat.audio
+WARN    unit U8 beat B079.1: no audio subcompartment; word table read from the external onset file (no take sha); add beat.audio
+WARN    unit U8 beat B079.2: no audio subcompartment; word table read from the external onset file (no take sha); add beat.audio
+WARN    unit U8 beat B079.3: no audio subcompartment; word table read from the external onset file (no take sha); add beat.audio
+WARN    unit U8 beat B079.4: no audio subcompartment; word table read from the external onset file (no take sha); add beat.audio
+WARN    unit U8 beat B079.5: no audio subcompartment; word table read from the external onset file (no take sha); add beat.audio
+WARN    unit U8 beat B079.6: no audio subcompartment; word table read from the external onset file (no take sha); add beat.audio
+WARN    unit U8 beat B080: no audio subcompartment; word table read from the external onset file (no take sha); add beat.audio
+WARN    unit U8 beat B080.1: no audio subcompartment; word table read from the external onset file (no take sha); add beat.audio
+WARN    unit U8 beat B082.1: no audio subcompartment; word table read from the external onset file (no take sha); add beat.audio
+WARN    unit U8 beat B082.2: no audio subcompartment; word table read from the external onset file (no take sha); add beat.audio
+WARN    unit U8 beat B082.4: no audio subcompartment; word table read from the external onset file (no take sha); add beat.audio
+WARN    unit U8 beat B082.5: no audio subcompartment; word table read from the external onset file (no take sha); add beat.audio
+WARN    unit U8 beat B082.6: no audio subcompartment; word table read from the external onset file (no take sha); add beat.audio
+WARN    unit U8 beat B082.7: no audio subcompartment; word table read from the external onset file (no take sha); add beat.audio
+WARN    unit U8 beat B082.8: no audio subcompartment; word table read from the external onset file (no take sha); add beat.audio
+WARN    unit U9 beat B083: no audio subcompartment; word table read from the external onset file (no take sha); add beat.audio
+WARN    unit U9 beat B083.1: no audio subcompartment; word table read from the external onset file (no take sha); add beat.audio
+WARN    unit U9 beat B084: no audio subcompartment; word table read from the external onset file (no take sha); add beat.audio
+WARN    unit U9 beat B085: no audio subcompartment; word table read from the external onset file (no take sha); add beat.audio
+WARN    unit U9 beat B085.1: no audio subcompartment; word table read from the external onset file (no take sha); add beat.audio
+WARN    unit U9 beat B086: no audio subcompartment; word table read from the external onset file (no take sha); add beat.audio
+WARN    unit U9 beat B086.1: no audio subcompartment; word table read from the external onset file (no take sha); add beat.audio
+WARN    unit U9 beat B086.6: no audio subcompartment; word table read from the external onset file (no take sha); add beat.audio
+INFO    {"beats": 195, "clips": 195, "duration": 1202.63869, "legacy_clock_wrappers": 6, "visual_units_checked": ["U06"], "manifest": "be4074acb1378dc5b87e303db44b9dfb7c704c17869fa6c4be016b0e10b2a7df", "errors_by_story_unit": {"U7": 133, "U8": 105, "U9": 101, "film": 14}, "coverage_errors": 0, "compartments2_beats": 31, "beats_unmapped": []}
+COMPARTMENTS 353 errors, 28 warnings

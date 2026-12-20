@@ -39,6 +39,15 @@ from collections import Counter
 
 HOME = os.path.expanduser('~')
 VIDEO_JSON = f'{HOME}/workspace/section-zero/polish/plans/context/video.json'
+# M4 2026-12-20: src resolution root for the staging validator (validate_visual_compartments CONTEXT_ROOT /
+# compartment_visual_wire VC_CONTEXT_ROOT). Staging carries no plans/, and with the env var unset every
+# 'plans/context/...' src reference resolved from the staging tools dir: 203 of 782 staging ERROR lines
+# (224 of 576 at baseline a4cdc6b) were 'file X does not exist' for files that exist (37 distinct, all resolved).
+# Value = the plans/context checkout, as documented in compartment_visual_wire.py and test_compartments.py
+# (the repo root ~/workspace/section-zero/polish leaves 2 false 'MOTION.md does not exist': bare basenames
+# are searched beside CONTEXT_ROOT and ../knowledge). An explicit env var still wins.
+CONTEXT_ROOT_DEFAULT = f'{HOME}/workspace/section-zero/polish/plans/context'
+os.environ.setdefault('VC_CONTEXT_ROOT', CONTEXT_ROOT_DEFAULT)
 BEAT_RE = r'B\d{3}(?:\.\d+)*'
 
 
@@ -257,6 +266,20 @@ def _selftest_lines():
         good = got == want
         ok &= good
         print(f"{'ok' if good else 'FAIL'}: unit_of_line {line[:40]!r} -> {got}")
+    # M4: src-resolution root defaults to the plans/context checkout; an explicit env var wins (subprocess so the
+    # module-level setdefault runs fresh both ways)
+    import subprocess
+    probe = 'import os,sys; sys.path.insert(0, %r); import vb_validate; print(os.environ["VC_CONTEXT_ROOT"])' % os.path.dirname(os.path.abspath(__file__))
+    env0 = {k: v for k, v in os.environ.items() if k != 'VC_CONTEXT_ROOT'}
+    for name, env, want in (('unset -> plans/context default', env0, CONTEXT_ROOT_DEFAULT),
+                            ('explicit env wins', dict(env0, VC_CONTEXT_ROOT='/x/override'), '/x/override')):
+        got = subprocess.run([sys.executable, '-c', probe], env=env, capture_output=True, text=True).stdout.strip()
+        good = got == want
+        ok &= good
+        print(f"{'ok' if good else 'FAIL'}: VC_CONTEXT_ROOT {name} -> {got}")
+    good = os.path.isdir(os.path.join(CONTEXT_ROOT_DEFAULT, 'units'))
+    ok &= good
+    print(f"{'ok' if good else 'FAIL'}: default root has units/ (src corpus present)")
     return ok
 
 
