@@ -1,0 +1,39 @@
+{
+ "unit": 8,
+ "pdf": "unit-08-ravi-v31.pdf",
+ "sha256": "df2a23d25f0e723e06498e1ad68b4c72b61e18d4ba5726957f81c3ff969b3cdb",
+ "nonmaker": {
+  "score": 81,
+  "sha256": "df2a23d25f0e723e06498e1ad68b4c72b61e18d4ba5726957f81c3ff969b3cdb",
+  "source": "your_files/section-zero-pdfs-ravi/unit-08/score-v31.md",
+  "source_sha256": "99950fa0a55ea7e9f14d4201143629e07c2b5ba41b43d8223f6455fc3fb0f63a",
+  "gates_pass": true,
+  "gates": [
+   "PASS",
+   "PASS",
+   "PASS",
+   "PASS (weak)",
+   "PASS",
+   "PASS",
+   "PASS (marginal)"
+  ]
+ },
+ "blind": {
+  "score": 80,
+  "sha256": "df2a23d25f0e723e06498e1ad68b4c72b61e18d4ba5726957f81c3ff969b3cdb",
+  "source": "your_files/section-zero-pdfs-ravi/unit-08/blind-score-v31.md",
+  "source_sha256": "061c9761e51090b20f0584b1a32f6d2b786f8944de5ba7017c7075d66dfded40",
+  "gates_pass": true,
+  "gates": [
+   "PASS",
+   "PASS",
+   "PASS",
+   "PASS",
+   "PASS",
+   "PASS",
+   "PASS",
+   "PASS"
+  ]
+ },
+ "note": "transcribed from the named scorer files; raw = min(nonmaker, blind) only when both sha-bound"
+}

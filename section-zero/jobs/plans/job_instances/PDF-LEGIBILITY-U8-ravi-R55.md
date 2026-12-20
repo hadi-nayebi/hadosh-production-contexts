@@ -105,7 +105,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U8-ravi-R55
 type_version: 17
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'LEGIBILITY anchor round R55 unit-08, ravi side: judge the Hadi stamp-80 PDF plans/context/units/unit-08/unit-08-ravi-v31.pdf sha256 df2a23d25f0e723e06498e1ad68b4c72b61e18d4ba5726957f81c3ff969b3cdb
   pinned in plans/context/units/unit-08/STAMPS.md, anchor mode, 23 pages anchor-p1..anchor-p23, min_caption_px 9. Same input both sides. accept_output false. Remint of deleted R54 pair (C62/C69 batch flaw).'
@@ -265,9 +265,19 @@ history:
 - 2026-12-20T01:34:49+00:00 CLAIMABLE->CLAIMED by Production-2032
 - 2026-12-20T01:39:13+00:00 CLAIMED->RUNNING
 - 2026-12-20T01:39:13+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U8-ravi-R55/checklist.json
+- 2026-12-20T01:43:02+00:00 SUBMITTED->IN_REVIEW side-review yes by Production-agent
 kill_at: '2026-12-20T01:54:49+00:00'
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 seal_output: plans/job_instances/PDF-LEGIBILITY-U8-ravi-R55/checklist.json
+side_review:
+  by: Production-agent
+  verdict: 'yes'
+  evidence: 'sampled 5: (1) checks 6/6 (2) fail_count 8 (3) pages 1,2,18-23 no balloon (4) sha df2a23d2 (5) renders 23; wrong-count 0/5, cites df2a23d2 resolved'
+  at: '2026-12-20T01:43:02+00:00'
+side_reviews:
+- by: Production-agent
+  verdict: 'yes'
+  at: '2026-12-20T01:43:02+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

@@ -10925,3 +10925,12 @@
 {"ev": "lens", "job": "sz-spec-gap-audit", "resp": "allocation", "ts": "2026-12-20T01:38:22Z"}
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "growth", "ts": "2026-12-20T01:40:38Z"}
 {"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-20T01:40:39Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-20T01:42:49Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-20T01:42:50Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-20T01:46:46Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-20T01:46:51Z"}
+{"ev": "add", "id": "A-1551", "job": "sz-gaps-lane", "kind": "WORKER", "resp": "truth", "what": "land core/jobs/jobs.py GAPS-2036 file-path gate (copy scratch/gaps/jobs.py.gaps2036, selftest 1293/1293) when jobs-engine work-claim frees; lock in same manifest; close row78 only after fresh-git verify", "evidence": "LIFECYCLE_GAPS row78; jobcommit GAPS-2036a refused singleton jobs-engine without work-claim; gate in local tree; planted 15 refuse + 2 land; GAPS-1936 verified landed fresh git e2928535f94", "concept": "C064", "ts": "2026-12-20T01:47:21Z"}
+{"ev": "add", "id": "A-1552", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Anchor LEGIBILITY rounds must not mint panel_ids for non-balloon text pages (or type must define null-lettering verdict): stamp-80 U8 v31 anchor-p1,p2,p18-p23 are text pages with no balloon, caption_px null forces fail_count 8 verdict fail by construction while storyboard p3-p17 pass 4px@400 normalised 10.8", "evidence": "TestB 2033 PDF-LEGIBILITY-U8-noema-R55 checks 6/6, checklist 15 pass 8 null fail, pdffonts empty, renders viewed all 23 pages", "concept": "C317", "ts": "2026-12-20T01:48:25Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "communication", "ts": "2026-12-20T01:49:50Z"}
+{"ev": "close", "id": "A-1536", "evidence": "U1+U2 LIVE commit 2f1a2d6d5ae70c1080f84499923b4fbea19a57dd on muse/section-zero-polish (parent cac05d6), playUntil=B021 2:20.7, live_verify PASS --early B001/B009/B010/B021, pixel 63 frames mean<=0.153/255, browser proof console [] 0 404s; fresh fetch verified head + all 10 blobs match local", "ts": "2026-12-20T01:50:22Z"}
+{"ev": "close", "id": "A-1511", "evidence": "U1+U2 LIVE commit 2f1a2d6d5ae70c1080f84499923b4fbea19a57dd muse/section-zero-polish, live_verify PASS early, playUntil B021, fresh fetch verified", "ts": "2026-12-20T01:51:12Z"}

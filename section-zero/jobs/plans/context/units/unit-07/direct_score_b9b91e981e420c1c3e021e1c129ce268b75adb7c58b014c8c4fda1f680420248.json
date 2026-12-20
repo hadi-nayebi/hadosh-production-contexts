@@ -1,0 +1,21 @@
+{
+ "unit": 7,
+ "pdf": "unit-07-ravi-v17.pdf",
+ "sha256": "b9b91e981e420c1c3e021e1c129ce268b75adb7c58b014c8c4fda1f680420248",
+ "nonmaker": {
+  "score": 96,
+  "sha256": "b9b91e981e420c1c3e021e1c129ce268b75adb7c58b014c8c4fda1f680420248",
+  "source": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17-score.md",
+  "source_sha256": "e0ce864d8909c4429cb4118c808c7c9e06a42079758d50a3479cbf8b0d0326c2",
+  "gates_pass": null,
+  "gates": []
+ },
+ "blind": {
+  "score": 85,
+  "sha256": null,
+  "source": "Noema blind gates-first, recorded blind_scores.json 2026-12-19 (no scorer file; sha not bound in source)",
+  "gates_pass": null,
+  "gates": []
+ },
+ "note": "transcribed from the named scorer files; raw = min(nonmaker, blind) only when both sha-bound"
+}

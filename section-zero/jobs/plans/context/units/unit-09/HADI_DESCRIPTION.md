@@ -27,11 +27,14 @@ not invent it as a requirement or as a pass.
 - [D09-09] The 2017 Google paper behind today's language models was first tested on translation. [LOCKED B086.5]
 - [D09-10] End by coming back to the English concept space, ending on the 13. [RECORDED 2026-12-19 18:52–18:53]
 - [D09-11] General PDF rule (Hadi, worded generally 2026-12-18): choreography first, panels are keyframes landing transcript lines, camera angle matches the line, same visual universe as the approved Units 1–5 collection, second half as rich as the first. [RECORDED 2026-12-18 20:34]
+- [D09-12] C480 ness-ride seam: the path comes back into English concept space to the 13, then to the boat cluster and a quiet scene with ness, boat and boatness, setting up the ride through the boat, invention and idea origins until the ness direction is found; the ness direction is the main character carried through, and no sphere sits on a line tip. [RECORDED 2026-12-19 20:07 ness-ride correction; 20:19–20:21 path back to the 13 and boat cluster]
+- [D09-13] C481 visual layer first: camera pace is never compressed to fit transcript timing; where the visual move needs more time than its transcript lines give, the gap is explicitly marked (a named gap mark in the build, e.g. gap_s) and transcript/timing is filled later — a verdict FAILs this element if pace was squeezed to the lines or a needed gap is unmarked. [RECORDED 2026-12-19 20:22: "visual layer first — never compress camera pace to fit transcript timing; mark gaps, transcript/timing filled later"]
+- [D09-14] C482 segment assets: each transcript segment shows only its own assets; the sole exception is the main character, the ness direction, ridden straight through — assets belonging to another segment or unit appearing in a segment FAIL this element. [RECORDED 2026-12-19 20:19–20:21]
 
 ## NOT DESCRIBED by Hadi for Unit 9 (do not score on these)
 
 - NOT DESCRIBED: panel count, page count, colours, materials, label style.
-- NOT DESCRIBED: any sphere sitting on an arrow tip in this unit (his 2026-12-19 18:23 no-sphere-on-tip note was Unit 8-specific; 18:52 "no spheres on line tips" was said for the Unit 10 start).
+- No sphere on a line tip in the ness-ride seam is now described (D09-12, Hadi 2026-12-19 20:07–20:21); his 18:23 note itself was Unit 8-specific and is not scored here beyond D09-12.
 - NOT DESCRIBED: token-space naming, circular definitions, boatness maths (locked transcript: "Not here … (next unit)").
 
 ## Standing orders touching this unit

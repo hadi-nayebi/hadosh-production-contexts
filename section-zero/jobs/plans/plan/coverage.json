@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20T00:47:11Z",
+ "generated": "2026-12-20T01:40:30Z",
  "summary": {
   "PDF-SEGMENT": {
    "owed": 9,
@@ -83,11 +83,11 @@
    }
   },
   "ASSET-PLAN": {
-   "owed": 5,
+   "owed": 8,
    "owed_rule": true,
    "minted": 5,
    "done": 5,
-   "gaps": 0,
+   "gaps": 3,
    "held_gaps": 0,
    "dups": 0,
    "prod_by_side": {}
@@ -389,6 +389,45 @@
    "dup": false,
    "held": false,
    "gap_kind": null
+  },
+  {
+   "type": "ASSET-PLAN",
+   "unit": "unit-06",
+   "segment": "",
+   "panel": "",
+   "why": "unit-06 STAMPS.md STAMP/FINAL verdict row",
+   "instances": [],
+   "minted": false,
+   "done": false,
+   "dup": false,
+   "held": false,
+   "gap_kind": "gap"
+  },
+  {
+   "type": "ASSET-PLAN",
+   "unit": "unit-07",
+   "segment": "",
+   "panel": "",
+   "why": "unit-07 STAMPS.md STAMP/FINAL verdict row",
+   "instances": [],
+   "minted": false,
+   "done": false,
+   "dup": false,
+   "held": false,
+   "gap_kind": "gap"
+  },
+  {
+   "type": "ASSET-PLAN",
+   "unit": "unit-08",
+   "segment": "",
+   "panel": "",
+   "why": "unit-08 STAMPS.md STAMP/FINAL verdict row",
+   "instances": [],
+   "minted": false,
+   "done": false,
+   "dup": false,
+   "held": false,
+   "gap_kind": "gap"
   },
   {
    "type": "PDF-SEGMENT",
@@ -3599,16 +3638,16 @@
      "lifecycle": "DONE"
     },
     {
-     "id": "PDF-PANEL-IMAGE-U9S2P6-noema-R57",
-     "side": "noema",
-     "run_kind": "test",
-     "lifecycle": "SUBMITTED"
-    },
-    {
      "id": "PDF-PANEL-IMAGE-U9S2P6-ravi-R57",
      "side": "ravi",
      "run_kind": "test",
-     "lifecycle": "CLAIMED"
+     "lifecycle": "BLOCKED"
+    },
+    {
+     "id": "PDF-PANEL-IMAGE-U9S2P6-noema-R57-R",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "PENDING"
     }
    ],
    "minted": true,
@@ -6413,6 +6452,18 @@
      "side": "ravi",
      "run_kind": "production",
      "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-CONTEXT-U12S3-ravi-REG62",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "CLAIMABLE"
+    },
+    {
+     "id": "PDF-SEG-CONTEXT-U12S3-noema-REG62",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "CLAIMED"
     }
    ],
    "minted": true,
@@ -6773,6 +6824,18 @@
      "side": "ravi",
      "run_kind": "production",
      "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-CONTEXT-U12S6-noema-REG63",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "CLAIMABLE"
+    },
+    {
+     "id": "PDF-SEG-CONTEXT-U12S6-ravi-REG63",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "CLAIMABLE"
     }
    ],
    "minted": true,

@@ -15,10 +15,22 @@ was copied from a worker's text. This tool computes it from files only:
           narration present, fresh PASS (done 1.0, off empty) on the same PDF sha ·
           'stamped' · 'held≤79'.
 
-Usage: pdfscore.py all | <unit number>        print JSON per unit
+Usage: pdfscore.py all | <unit number> [--sha <sha256>]   print JSON per unit
        pdfscore.py --gate <textfile|->        refuse any 'U<n> … 99/real-99/100' claim that the
                                                files don't support (exit 1 = refused)
        pdfscore.py --test                     planted bad/good cases
+
+Direct line (2026-12-19): Hadi-stamped direct PDFs (unit-NN-ravi-v<N>.pdf,
+newer than the newest storyboard) have no consolidation/segments/panel_map,
+so this tool scored the old storyboard and the stamp chain could never pass
+ready-pdf. A direct PDF is scored ONLY from sha-bound scorer evidence beside
+it, direct_score_<sha>.json {nonmaker:{score,source,gates_pass},
+blind:{...}} transcribed from the scorer files: raw = min(non-maker, blind),
+fresh PASS only when both are present, sha-bound and gates_pass. No evidence
+= raw None, never the storyboard's score. STAMPS.md rows bind stamp state:
+FINAL on this exact sha = approved 100 (raw stays the scorer raw); a STAMP
+row lifts the 79 cap for later cleanup versions. --sha scores that exact
+PDF (e.g. the stamped v31) instead of the newest.
 """
 import os, sys, re, json, glob, hashlib
 
@@ -36,18 +48,98 @@ def _sha(p):
         for b in iter(lambda: f.read(1 << 20), b''): h.update(b)
     return h.hexdigest()
 
-def score_unit(u, units=UNITS):
+def _stamps(d):
+    rows = []
+    p = os.path.join(d, 'STAMPS.md')
+    if os.path.isfile(p):
+        for ln in open(p):
+            m = re.match(r'\|\s*([0-9a-f]{64})\s*\|\s*(80|100)\s*\|\s*(\d{1,3})\s*\|\s*(STAMP|FINAL|REJECT)\s*\|', ln)
+            if m: rows.append({'sha256': m.group(1), 'stage': int(m.group(2)),
+                               'score': int(m.group(3)), 'verdict': m.group(4)})
+    return rows
+
+def _scorer_ok(s, sha):
+    return (isinstance(s, dict) and isinstance(s.get('score'), (int, float))
+            and not isinstance(s.get('score'), bool) and 0 <= s['score'] <= 100
+            and s.get('sha256') == sha and bool(s.get('source')))
+
+def _score_direct(u, d, pdf, r):
+    sha = _sha(pdf); r['pdf_sha256'] = sha; r['source'] = 'direct'
+    r['ver'] = 'v%d%s' % _vk(pdf)
+    rows = _stamps(d)
+    r['stamped'] = any(x['verdict'] in ('STAMP', 'FINAL') for x in rows)
+    final = any(x['verdict'] == 'FINAL' and x['sha256'] == sha for x in rows)
+    ev_path = os.path.join(d, f'direct_score_{sha}.json')
+    ev = None
+    if os.path.isfile(ev_path):
+        try: ev = json.load(open(ev_path))
+        except Exception as e: r['why'].append(f'direct evidence unreadable: {e}')
+    if ev is not None and ev.get('sha256') != sha:
+        r['why'].append('direct evidence sha != PDF sha; ignored'); ev = None
+    nm = ev.get('nonmaker') if isinstance(ev, dict) else None
+    bl = ev.get('blind') if isinstance(ev, dict) else None
+    if _scorer_ok(nm, sha): r['nonmaker'] = nm['score']
+    if _scorer_ok(bl, sha): r['blind'] = bl['score']
+    if r['nonmaker'] is not None and r['blind'] is not None:
+        r['raw'] = float(min(r['nonmaker'], r['blind']))
+        if nm.get('gates_pass') is True and bl.get('gates_pass') is True:
+            r['fresh'] = 'PASS'; r['fresh_same_pdf'] = True
+        elif nm.get('gates_pass') is False or bl.get('gates_pass') is False:
+            r['fresh'] = 'FAIL (scorer gate fail)'; r['fresh_same_pdf'] = True
+        else:
+            r['fresh'] = 'unverified (scorer gates not recorded)'; r['fresh_same_pdf'] = False
+        r['evidence'] = os.path.basename(ev_path)
+    elif r['nonmaker'] is not None or r['blind'] is not None:
+        r['raw'] = float(r['nonmaker'] if r['blind'] is None else r['blind'])
+        r['fresh'] = 'unverified (need non-maker + blind, both sha-bound)'
+        r['fresh_same_pdf'] = False; r['evidence'] = os.path.basename(ev_path)
+        r['why'].append('direct PDF: only one sha-bound scorer; fresh not PASS')
+    else:
+        r['label'] = 'direct PDF, no scorer evidence'
+        r['fresh'] = 'none'; r['fresh_same_pdf'] = False
+        r['why'].append(f'no direct_score_{sha}.json with sha-bound non-maker + blind scores')
+    if final:
+        r['score'] = 100.0; r['label'] = 'approved'; r['stamped'] = True
+        r['fresh'] = 'PASS'; r['fresh_same_pdf'] = True
+        r['why'].append('STAMPS.md FINAL row on this sha (Hadi accepted final); raw = scorer raw')
+        return r
+    if r['raw'] is None: return r
+    if r['stamped']:
+        r['score'] = r['raw']
+        r['label'] = 'real-99' if (r['raw'] >= 99 - 1e-6 and r['fresh'] == 'PASS') else 'stamped'
+        if r['raw'] >= 99 and r['fresh'] != 'PASS':
+            r['why'].append(f'raw ≥99 but fresh {r["fresh"]} → not real-99')
+    else:
+        r['score'] = min(r['raw'], 79.0); r['label'] = 'held≤79'
+        r['why'].append('direct PDF not stamped → cap 79')
+    return r
+
+def score_unit(u, units=UNITS, sha=None):
     d = f'{units}/unit-{u:02d}'
     r = {'unit': u, 'ver': None, 'raw': None, 'score': None, 'label': 'no PDF', 'fresh': None,
-         'fresh_same_pdf': None, 'narration': False, 'stamped': False, 'pdf_sha256': None, 'why': []}
+         'fresh_same_pdf': None, 'narration': False, 'stamped': False, 'pdf_sha256': None,
+         'source': None, 'evidence': None, 'nonmaker': None, 'blind': None, 'why': []}
+    direct = sorted(glob.glob(f'{d}/unit-{u:02d}-ravi-v*.pdf')
+                    + glob.glob(f'{d}/unit-{u:02d}-noema-v*.pdf'), key=_vk)
+    if sha:
+        for p in direct:
+            if _sha(p) == sha: return _score_direct(u, d, p, r)
+        # storyboard/approved sha: fall through, bound below by pdf_sha256
+    elif direct:
+        sb = sorted(glob.glob(f'{d}/unit-{u:02d}-storyboard-v*.pdf'), key=_vk)
+        newest = direct[-1]
+        if not sb or _vk(newest) > _vk(sb[-1]) or \
+                any(x['sha256'] == _sha(newest) for x in _stamps(d)):
+            return _score_direct(u, d, newest, r)
     appr = glob.glob(f'{d}/unit-{u:02d}-APPROVED-v*.pdf') + glob.glob(f'{units}/unit-{u:02d}-APPROVED-v*.pdf')
     if appr:
         # APPROVED is Hadi's 100: stamped by definition (Noema UNIT-PDF r2: the
         # early return left stamped False, inverting the parent's final gate).
         newest = sorted(appr, key=_v)[-1]
-        r.update(ver='v%d' % _v(newest), raw=100.0, score=100.0, label='approved',
-                 stamped=True, pdf_sha256=_sha(newest))
+        r.update(ver='v%d' % _v(newest), raw=100.0, score=100.0, label='approved', source='approved',
+                 stamped=True, pdf_sha256=_sha(newest), fresh='PASS', fresh_same_pdf=True)
         return r
+    r['source'] = 'storyboard'
     pdfs = sorted(glob.glob(f'{d}/unit-{u:02d}-storyboard-v*.pdf'), key=_vk)
     cs = sorted(glob.glob(f'{d}/consolidation*.json'), key=_vk)
     if pdfs: r['ver'] = 'v%d%s' % _vk(pdfs[-1])
@@ -162,6 +254,44 @@ def test():
     ok &= len(gate('U5 v6 100%', t)) == 1
     ok &= gate('U08 real-99 awaiting Hadi · U09 100 approved', t) == []   # good claims pass
     ok &= gate('U04 v7 86, fresh FAIL', t) == []
+    # DIRECT line planted (2026-12-19): direct PDF newer than storyboard is
+    # scored from sha-bound evidence only; storyboard score never masquerades.
+    def mkdirect(u, ver, nm, bl, stamps='', sb_ver=None):
+        d = f'{t}/unit-{u:02d}'; os.makedirs(d, exist_ok=True)
+        body = f'DIRECT-{u}-{ver}'.encode()
+        open(f'{d}/unit-{u:02d}-ravi-v{ver}.pdf', 'wb').write(body)
+        s = hashlib.sha256(body).hexdigest()
+        if sb_ver:  # older storyboard with a tempting consolidation score
+            open(f'{d}/unit-{u:02d}-storyboard-v{sb_ver}.pdf', 'wb').write(b'SB')
+            json.dump({'cover_note': 'STAMPED', 'items': items},
+                      open(f'{d}/consolidation_v{sb_ver}.json', 'w'))
+        if nm is not None:
+            ev = {'unit': u, 'sha256': s,
+                  'nonmaker': {'score': nm, 'sha256': s, 'source': 'score.md', 'gates_pass': True},
+                  'blind': ({'score': bl, 'sha256': s, 'source': 'blind.md', 'gates_pass': True}
+                            if bl is not None else None)}
+            json.dump(ev, open(f'{d}/direct_score_{s}.json', 'w'))
+        if stamps: open(f'{d}/STAMPS.md', 'w').write(stamps.replace('{S}', s))
+        return s
+    hdr = '| sha256 | stage | score | verdict | hadi_ref | feedback | at |\n|---|---|---|---|---|---|---|\n'
+    s10 = mkdirect(10, 9, 81, 80, hdr + '| {S} | 80 | 80 | STAMP | r | f | t |\n', sb_ver=3)
+    r10 = score_unit(10, t)   # v31 shape: stamped direct, raw=min=80, fresh PASS
+    ok &= (r10['source'], r10['raw'], r10['fresh'], r10['label']) == ('direct', 80.0, 'PASS', 'stamped')
+    ok &= score_unit(10, t, sha=s10)['raw'] == 80.0
+    mkdirect(11, 9, None, None, '', sb_ver=2)   # no evidence: raw None, not storyboard 100
+    r11 = score_unit(11, t)
+    ok &= r11['raw'] is None and r11['label'] == 'direct PDF, no scorer evidence' and r11['fresh'] == 'none'
+    mkdirect(12, 3, 99, 99, '', sb_ver=7)       # storyboard newer: legacy path unchanged
+    ok &= score_unit(12, t)['source'] == 'storyboard'
+    mkdirect(13, 5, 99, 99, hdr + '| {other} | 80 | 80 | STAMP | r | f | t |\n'.replace('{other}', 'a' * 64))
+    r13 = score_unit(13, t)   # stage-100 shape: raw 99 + fresh PASS + stamped
+    ok &= (r13['raw'], r13['fresh'], r13['label']) == (99.0, 'PASS', 'real-99')
+    mkdirect(14, 16, 98, None, hdr + '| {S} | 100 | 100 | FINAL | r | f | t |\n')
+    r14 = score_unit(14, t)   # FINAL exact sha: approved 100, raw stays scorer raw
+    ok &= (r14['label'], r14['score'], r14['raw']) == ('approved', 100.0, 98.0)
+    mkdirect(6, 36, 83, 82, hdr + '| {other} | 80 | 80 | STAMP | r | f | t |\n'.replace('{other}', 'b' * 64), sb_ver=2)
+    r6 = score_unit(6, t)     # v36 shape: cleanup after stamp, raw 82 < 99 honest
+    ok &= (r6['ver'], r6['raw'], r6['label']) == ('v36', 82.0, 'stamped')
     shutil.rmtree(t)
     print('PDFSCORE-TEST', 'PASS' if ok else 'FAIL'); return 0 if ok else 1
 
@@ -176,4 +306,5 @@ if __name__ == '__main__':
         for x in b: print('PDFSCORE-GATE REFUSED:', x)
         if not b: print('PDFSCORE-GATE PASS')
         sys.exit(1 if b else 0)
-    print(json.dumps(score_unit(int(a[0])), indent=1, ensure_ascii=False))
+    sha = a[a.index('--sha') + 1] if '--sha' in a else None
+    print(json.dumps(score_unit(int(a[0]), sha=sha), indent=1, ensure_ascii=False))

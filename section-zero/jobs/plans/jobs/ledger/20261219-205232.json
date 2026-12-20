@@ -1,0 +1,215 @@
+[
+ {
+  "job_id": "CLAIM-Context-2036",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U12S3-noema-REG62.md"
+  ],
+  "deletes": [],
+  "lines_added": 12,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-SEG-CONTEXT-U12S3-noema-REG62 by Context-2036 before work",
+  "enqueued_at": 1797730711.5545769
+ },
+ {
+  "job_id": "MINTGATE-2032b",
+  "author": "ravi",
+  "files": [
+   "hq/_workclaims/jobs-engine.lock"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "release jobs-engine workclaim after MINTGATE-2032 landed e2928535f94",
+  "enqueued_at": 1797730739.467025
+ },
+ {
+  "job_id": "ENG-seal-20391334",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U8-ravi-R55.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-LEGIBILITY-U8-ravi-R55, checklist.j, render-1., render-10., render-11., render-12. +21 more",
+  "enqueued_at": 1797730782.1472976
+ },
+ {
+  "job_id": "LOCK-U1U2-2035",
+  "author": "ravi",
+  "files": [
+   "context/video_build/LOCK-U1-DRAFT.md",
+   "context/video_build/LOCK-U2-DRAFT.md",
+   "jobs/ctx/LOCK-U1U2-2035.md"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 14,
+  "beat_bytes": {
+   "LOCK-U1-DRAFT.md": [
+    4513,
+    4994
+   ],
+   "LOCK-U2-DRAFT.md": [
+    5697,
+    6125
+   ]
+  },
+  "steps": [],
+  "stage": "verify",
+  "status": "done",
+  "what": "seal bookkeeping cleared (16 U1/U2 seals, no PENDING-SEAL-COMMIT) + LOCK-U1/U2 draft records refreshed (P14 34f957 reconciled, staging a8bcb70 pins unchanged, U2 asset flag verified); drafts only, nothing locked",
+  "enqueued_at": 1797730832.9865172
+ },
+ {
+  "job_id": "TLDR-P2032",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-2032.md",
+   "hq/lane_wakeup/Production/20261219-2032.session.log",
+   "job_instances/PDF-LEGIBILITY-U8-ravi-R55.md"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 2032 wakeup PDF-LEGIBILITY-U8-ravi-R55 submitted",
+  "enqueued_at": 1797730876.5711226
+ },
+ {
+  "job_id": "ENG-seal-20421955",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U12S3-noema-REG62.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-SEG-CONTEXT-U12S3-noema-REG62, context_pack, submit",
+  "enqueued_at": 1797730951.181595
+ },
+ {
+  "job_id": "C443-2041",
+  "author": "ravi",
+  "files": [
+   "hq/wakeup_multitask_gate.py"
+  ],
+  "deletes": [],
+  "lines_added": 117,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C443 wakeup multitask gate: refuse recurring wakeup cron body lacking MULTITASKING block/streams line (planted selftest); block appended to 21 cron bodies locally, 29/29 compliant",
+  "enqueued_at": 1797731058.2729099
+ },
+ {
+  "job_id": "TLDR-2036",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-2036.md",
+   "hq/lane_wakeup/Context/20261219-2036.session.log",
+   "job_instances/PDF-SEG-CONTEXT-U12S3-noema-REG62.md"
+  ],
+  "deletes": [],
+  "lines_added": 88,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 2036 PDF-SEG-CONTEXT-U12S3-noema-REG62 SUBMITTED checks 2/2",
+  "enqueued_at": 1797731058.4730263
+ },
+ {
+  "job_id": "SYNC-MERGE-2050",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/77023.md",
+   "jobs/ctx/77070.md",
+   "jobs/ctx/77117.md"
+  ],
+  "deletes": [],
+  "lines_added": 18,
+  "lines_removed": 12,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2052",
+  "author": "ravi",
+  "files": [
+   "context/pdfscore.py",
+   "context/units/unit-06/direct_score_c7d725b74b41d4bbfcaa3c75454fad1f7f10cee22ad261cb6072acdc65815c55.json",
+   "context/units/unit-06/pdf_score_c7d725b74b41d4bbfcaa3c75454fad1f7f10cee22ad261cb6072acdc65815c55.md",
+   "context/units/unit-07/direct_score_b9b91e981e420c1c3e021e1c129ce268b75adb7c58b014c8c4fda1f680420248.json",
+   "context/units/unit-07/pdf_score_b9b91e981e420c1c3e021e1c129ce268b75adb7c58b014c8c4fda1f680420248.md",
+   "context/units/unit-08/direct_score_ddefabbab49b97157212eb3d720b9cfdb67926883e618292ae14477ad07045cd.json",
+   "context/units/unit-08/direct_score_df2a23d25f0e723e06498e1ad68b4c72b61e18d4ba5726957f81c3ff969b3cdb.json",
+   "context/units/unit-08/pdf_score_ddefabbab49b97157212eb3d720b9cfdb67926883e618292ae14477ad07045cd.md",
+   "context/units/unit-08/pdf_score_df2a23d25f0e723e06498e1ad68b4c72b61e18d4ba5726957f81c3ff969b3cdb.md",
+   "context/units/unit-09/HADI_DESCRIPTION.md",
+   "context/units/unit-10/HADI_DESCRIPTION.md",
+   "hq/lane_wakeup/Production/20261219-2032-resp.md",
+   "hq/team_ravi/context-20261219-2045__context__2045.md",
+   "hq/team_ravi/production-20261219-2042__production__2042.md",
+   "plan/GLOSSARY.md",
+   "plan/coverage.json",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 443,
+  "lines_removed": 20,
+  "beat_bytes": {
+   "pdf_score_c7d725b74b41d4bbfcaa3c75454fad1f7f10cee22ad261cb6072acdc65815c55.md": [
+    0,
+    80
+   ],
+   "pdf_score_b9b91e981e420c1c3e021e1c129ce268b75adb7c58b014c8c4fda1f680420248.md": [
+    0,
+    80
+   ],
+   "pdf_score_ddefabbab49b97157212eb3d720b9cfdb67926883e618292ae14477ad07045cd.md": [
+    0,
+    80
+   ],
+   "pdf_score_df2a23d25f0e723e06498e1ad68b4c72b61e18d4ba5726957f81c3ff969b3cdb.md": [
+    0,
+    80
+   ],
+   "HADI_DESCRIPTION.md": [
+    5165,
+    7318
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 17 drifted text files"
+ }
+]

@@ -58,21 +58,27 @@ approves U2, and this record is re-pinned against fresh git at that moment.**
   `522071a6408` (P9 VIDEO BUILD seals+verdicts) on muse/sz-jobs, B021 seal updated in
   batch `89fd93c97d4`; PENDING-SEAL-COMMIT bookkeeping cleared 2026-12-19 evening
   (that edit itself lands separately — check git log of each seal).
-- STATUS note: video_build STATUS.json reads U2 beats_landed 11/12 while seals/verdicts
-  for all 12 are in fresh git — counter lag, not a missing beat; recount before locking.
+- STATUS note: video_build STATUS.json now reads U2 beats_landed 12/12 (20:20 refresh).
+- Asset bookkeeping verified 2026-12-19 20:35 in fresh git: twice-token files on
+  muse/sz-next since c49da5fafb8, sha256 above match at head a8bcb70a4df; manifest
+  `section-zero-b001-035.final.assets.manifest.json` refreshed ae20cd6430b, count 1578,
+  343,208 bytes, sha256 c21ba5cfb95d838e24aedec67e4f6f47349ac87d88cf1f3baf705864f8fb2f84,
+  twice-token rows listed. Assets STATUS U2 asset_layer_ready_for_lock set true
+  (bookkeeping only; unit NOT locked).
 
 ## What would make a lock claim false (check at approval)
 
 1. U1 not locked first (story order), or Hadi lock approval not given. Until then: NOT LOCKED.
 2. Staging moved after prep: unit JSON / root / fragments changed without re-review, or
    the pinned sha no longer matches muse/sz-next at approval. Re-pin + re-verify.
-3. Concurrent post-merge seal refresh was rewriting U1/U2 seals at prep time
-   (2026-12-19 ~20:20 EST). If it changes beat picture or verdict reliance, the SR/R3
-   verdicts above may not cover it.
-4. Assets STATUS still flags U2 `asset_layer_ready_for_lock: false` on bookkeeping:
-   twice-token staging files landed in git, manifest list refresh (282 rows unlisted),
-   B021 capture/review. B021 capture/review is now done (R3 + SR); verify the twice-token
-   git landing and manifest state in fresh git before claiming assets 100% in a lock.
+3. RESOLVED 2026-12-19 20:35: P14 refresh `34f957218e1` covered U1 seals only; local
+   cleared U2 seals diff from remote head 718826641a8e only in the two bookkeeping
+   lines per file. Staging moved f0808d1 → a8bcb70a4df (only b026-030/b036-040/
+   b040-045 fragments); unit-02.json and root sha256 above re-verified unchanged.
+4. RESOLVED 2026-12-19 20:35: twice-token git landing + manifest refresh verified in
+   fresh git (see verdict section); B021 capture/review done (R3 + SR); assets STATUS
+   flag set true. Remaining lock blockers are only U1-first + Hadi approval + re-pin
+   at approval.
 5. Canonical `plans/context/assets/registry.json` does not carry the out/unit-02
    review-pass entries — lock cites the out registry + needs table, not canonical.
 6. Live publish is a separate line and was not verified live at prep (B021 pixel

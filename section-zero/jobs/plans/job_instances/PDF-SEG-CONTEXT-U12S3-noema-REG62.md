@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U12S3-noema-REG62
 type_version: 12
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION round REG62 (graduated PDF-SEG-CONTEXT v12 re-tested; run_kind test, no star, accept_output false). Input: unit-12 S3 (panels P7,P8,P9; beats B100.2,B100.3,B100.4, no consolidations)
   from DONE PDF-SEGMENT-U12-ravi-PROD segments.json; segment_index 3 of 7, prev S2; no prior SEG-CONTEXT test/regression pair on unit-12 S3 (only ravi-PROD pack). Aspect: exact panel/beat lines and S2->S3
@@ -161,12 +161,23 @@ history:
 - 2026-12-20T01:38:07+00:00 CLAIMABLE->CLAIMED by Context-2036
 - 2026-12-20T01:42:18+00:00 CLAIMED->RUNNING
 - 2026-12-20T01:42:18+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U12S3-noema-REG62/context_pack.md
+- 2026-12-20T01:45:50+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
 maker_run: Context-2036
 kill_at: '2026-12-20T01:58:07+00:00'
 run_by_other_side: ravi-Context Ravi-only second copy (Hadi 2026-12-19 16:42), claimable 0m
 paired_makers:
 - Context
 seal_output: plans/job_instances/PDF-SEG-CONTEXT-U12S3-noema-REG62/context_pack.md
+side_review:
+  by: Context-agent
+  verdict: 'yes'
+  evidence: 'sampled 5 claims: (1) panels P7-P9 beats B100.2-B100.4 (2) exact locked balloons (3) whole transcript standards (4) whole visual standards (5) carry_in segment chain; 0/5 wrong; cites @1d02cb89b57f;
+    checks 2/2 exit0'
+  at: '2026-12-20T01:45:50+00:00'
+side_reviews:
+- by: Context-agent
+  verdict: 'yes'
+  at: '2026-12-20T01:45:50+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

@@ -34,8 +34,9 @@ record is re-pinned against fresh git at that moment.**
 
 - Beats 9/9: U1-B001-R1 … U1-B008-R1, U1-B009-R2
   (`plans/context/video_build/verdicts/U1-B001.md` … `U1-B009.md`)
-- Scenes 4/4: U1-SCENE-SR PASS (`verdicts/U1-scene.md`, reviewed 2026-12-19 19:59 EST)
-- Unit: U1-UNIT-SR PASS (`verdicts/U1-unit.md`)
+- Scenes 4/4: U1-SCENE-SR PASS (`verdicts/U1-scene.md`, reviewed 2026-12-19 19:59 EST);
+  post-merge refresh verdict U1-SCENE-R8 PASS (`verdicts/U1-SCENE-R8.md`, landed 34f957218e1)
+- Unit: U1-UNIT-SR PASS (`verdicts/U1-unit.md`); U1-UNIT-R8 PASS (`verdicts/U1-UNIT-R8.md`)
 - Scene/unit verdict landing verified in fresh git: muse/sz-jobs batch `89fd93c97d4`
   (2026-12-19 20:06:13), all four U1/U2 verdict files byte-identical to local;
   fresh head at check `227a8f8080f`.
@@ -53,9 +54,13 @@ record is re-pinned against fresh git at that moment.**
 
 1. Staging moved after prep: unit JSON / root / fragments changed without re-review, or
    the pinned sha no longer matches muse/sz-next at approval. Re-pin + re-verify.
-2. Concurrent post-merge seal refresh was rewriting U1/U2 seals at prep time
-   (2026-12-19 ~20:20 EST, staging f0808d1 references, R8 capture lines). If that refresh
-   changes beat picture or verdict reliance, the SR verdicts above may not cover it.
+2. RESOLVED 2026-12-19 20:35: concurrent post-merge seal refresh landed as P14
+   `34f957218e1` (seal/gate refresh B001–B009 at staging f0808d1, U1-SCENE-R8/U1-UNIT-R8
+   PASS, unit-01.LOCK.json DRAFT). Local cleared seals are a superset of remote head
+   718826641a8e — diff is only the two bookkeeping lines per file (15 files; U1-B009
+   already landed cleared). No older snapshot landed over the cleared edits.
+   Staging moved f0808d1 → a8bcb70a4df (20:27 batch: only b026-030/b036-040/b040-045
+   fragments); unit-01.json and root sha256 above re-verified unchanged at a8bcb70a4df.
 3. Assets manifest list still omits 230 of the 597 rows (JSON carries their sha);
    the two upright-language-models sha flags are resolved in root+manifest
    (file shas 0ab4d775…/3fc4e45f… pinned, stale shas absent at prep).

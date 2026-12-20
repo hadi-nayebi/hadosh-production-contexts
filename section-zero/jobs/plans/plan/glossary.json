@@ -6833,6 +6833,57 @@
    ],
    "last_checked": "2026-12-19T19:53",
    "last_checked_by": "ravi r-2557"
+  },
+  {
+   "term": "Ness ride: one line through origins, bend revealed",
+   "level": "story",
+   "group": "unit PDFs",
+   "definition": "After ness pickup only boat/boatness(fades)/ness arrow/one line; camera rides one infinite straight line toward invisible centre, local origin emerges as small green grid only when near at skyscraper scale, other lines curve/bundle dashed behind grid, cross to single line again; ness above line, labels stack under it boat-invention-idea; ending zoom-back shows ride that looked straight bent at every local origin; no spheres on line tips.",
+   "source": "Hadi 2026-12-19 20:07 ness-ride correction; 20:14 hand sketches + Blender framing ask; 20:19-20:21 bendy-line reveal",
+   "where": "plans/context/units/unit-09|10/HADI_DESCRIPTION.md; ness-ride sketches/Blender scene; scorer description checks",
+   "status": "PARTIAL",
+   "evidence": "2026-12-19 fresh git muse/sz-jobs 218ba4dfcf3: observe/OBS_ness-highway.md exists, HADI_DESCRIPTION U9/U10 exist; corrected ride not yet in description-check gate, Blender sketch worker running",
+   "aliases": [],
+   "id": "C480",
+   "spec_rules": [
+    "R-147"
+   ],
+   "last_checked": "2026-12-19T20:39",
+   "last_checked_by": "sz-spec-gap-audit"
+  },
+  {
+   "term": "Visual layer first; camera pace never compressed",
+   "level": "system",
+   "group": "video build",
+   "definition": "Visual layer is built first at natural camera pace; camera speed/pace is never compressed to fit transcript timing; where a segment needs more time than its lines, the gap is marked and transcript/timing filled later.",
+   "source": "Hadi 2026-12-19 20:22 'visual layer first - never compress camera pace to fit transcript timing; mark gaps, transcript/timing filled later'",
+   "where": "beat/scene JSON timing + gap marks; build briefs; timing checker",
+   "status": "PARTIAL",
+   "evidence": "2026-12-19: feedback note + running worker eb224a1a applying gap_s marks; no landed gate refusing pace-compressed builds in fresh git muse/sz-jobs 218ba4dfcf3",
+   "aliases": [],
+   "id": "C481",
+   "spec_rules": [
+    "R-148"
+   ],
+   "last_checked": "2026-12-19T20:39",
+   "last_checked_by": "sz-spec-gap-audit"
+  },
+  {
+   "term": "Transcript-segment asset visibility; main character rides through",
+   "level": "story",
+   "group": "video build",
+   "definition": "Each transcript segment shows only its own assets, divided by transcript; the sole exception is the main character (the ness direction), ridden straight through every centre; path returns into English concept space to the 13 and boat cluster.",
+   "source": "Hadi 2026-12-19 20:19-20:21 segment-asset division, main-character exception",
+   "where": "beat JSON asset lists per segment; HADI_DESCRIPTION U9/U10; segment-visibility checker",
+   "status": "PARTIAL",
+   "evidence": "2026-12-19 fresh git muse/sz-jobs 218ba4dfcf3: prose in feedback/MEMORY only, no segment-visibility gate landed",
+   "aliases": [],
+   "id": "C482",
+   "spec_rules": [
+    "R-149"
+   ],
+   "last_checked": "2026-12-19T20:39",
+   "last_checked_by": "sz-spec-gap-audit"
   }
  ],
  "flows": [

@@ -1,8 +1,8 @@
 # Section Zero concept glossary — the one gap list
 
-Source of truth: `plan/glossary.json` (regenerated 2026-12-19 19:53). 479 concepts. The 52 workflow-spec rules (R-xx) are folded in; `spec_gaps.json` is no longer a separate list. Status: 🟢 implemented · 🟠 partial · 🔴 described only · ⚪ idea (nothing to build).
+Source of truth: `plan/glossary.json` (regenerated 2026-12-19 20:42). 482 concepts. The 52 workflow-spec rules (R-xx) are folded in; `spec_gaps.json` is no longer a separate list. Status: 🟢 implemented · 🟠 partial · 🔴 described only · ⚪ idea (nothing to build).
 
-Counts: {'N-A': 25, 'PARTIAL': 319, 'IMPLEMENTED': 122, 'DESCRIBED-ONLY': 13} · **deviation (partial + described-only) = 332**
+Counts: {'N-A': 25, 'PARTIAL': 322, 'IMPLEMENTED': 122, 'DESCRIBED-ONLY': 13} · **deviation (partial + described-only) = 335**
 
 ## Information flows
 

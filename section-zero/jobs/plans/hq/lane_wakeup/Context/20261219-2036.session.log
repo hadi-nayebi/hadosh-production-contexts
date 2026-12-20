@@ -1,0 +1,18 @@
+session_id: ctx-worker-20261219-2036-a1
+20:36:45 step 1 RUN read OPS-LANE-WAKEUP type + previous 2026 wakeup/log
+20:36:45 step 1 EXIT 0 type v15 graduated15; prev picked none critique-only
+20:36:57 step 2 RUN git fetch muse/sz-jobs; asks seen/open/lens
+20:37:14 step 2 EXIT 0 fresh 218ba4dfcf3a, 44 open asks, lens growth
+20:37:14 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2036 --side ravi --claim
+20:39:18 step 3 EXIT 0 lane_wake output in scratch ctx2036-lane.txt
+20:39:34 step 4 RUN read instructions, instance, history files, sources
+20:40:18 step 4 EXIT 0 history 6 files read; sources blob-match pinned shas at e2928535f943; depends DONE/DONE
+20:40:18 DECIDE pack from transcript+segments only, no attention name (S4 reveal), exact balloons, S2 carry-in state
+20:41:23 step 5 RUN write context_pack+submit; deliverable checks verbatim
+20:42:17 step 5 EXIT 0 checks 2/2 exit 0 (pdf_checks PASS purpose=1; note PASS)
+20:42:17 step 6 RUN jobs.py seal PDF-SEG-CONTEXT-U12S3-noema-REG62 --by Context-2036; partner+asks count
+20:43:10 step 6 EXIT 0 sealed SUBMITTED ENG-seal-20421955 queued; partner ravi-REG62 CLAIMABLE; 44 open asks 43 repeated
+20:43:10 step 7 RUN write TLDR 20261219-2036.md with open asks + lens
+20:43:10 step 7 EXIT 0 TLDR written
+20:43:25 step 8 RUN jobcommit TLDR-2036
+20:44:19 step 8 EXIT 0 jobcommit TLDR-2036
