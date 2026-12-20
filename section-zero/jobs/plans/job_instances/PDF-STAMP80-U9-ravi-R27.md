@@ -174,6 +174,13 @@ critique:
   at: '2026-12-20T00:24:56+00:00'
   verdict: flagged
   note: 'pass2 independent checked twice: (1) 2/2 source exist pins match git hash-object, pair source+input_sha identical, scope unit-09 segment '''' unit_num 9 priority 6 held_on same-sha PDF-LEGIBILITY+PDF-FRESH-CHECK DONE pass pdfscore raw >=80 previous unit stamped exact, sha=pdf sha256 77d63727fa60, depends PDF-LEGIBILITY-U9-ravi-R38+PDF-FRESH-CHECK-U9-ravi-R28 DONE same sha; (2) FLAW input_space stale upstream PDF-LEGIBILITY-U9-ravi-R28+PDF-FRESH-CHECK-U9-ravi-R27 both INVALIDATED contradicts legibility_instance/depends R38/R28. Flagged fix input_space before release.'
+- pass: 3
+  by: Production
+  at: '2026-12-20T00:29:55+00:00'
+  verdict: flagged
+  note: 'pass3 fallback checked twice: (1) audit HELD p2 C66 objective diverges only by ravi/noema side name, 2/2 pins match git hash-object, deps LEGIBILITY-R38+FRESH-R28 DONE; (2) FLAW pinned REG6 pdf sha256 77d63727 is stale Dec-17, Hadi U9 under20 2026-12-19 18:52, pdf_score_77d63727 and unit-09/STAMPS.md absent, input_space cites INVALIDATED upstream LEGIBILITY-R28+FRESH-R27 contradicting legibility_instance/depends R38/R28. Flagged; HELD correct, never release this sha to Hadi; A-1526 covers pair delete+remint on current sha after fresh+legibility+honest80.'
+  side: ravi
+  pass2_by_fallback: true
 minted_by: ravi
 held_count: 1
 history:
