@@ -1,7 +1,7 @@
 # Section Zero: shared story pack
 
 Author of the story: **Hadi Nayebi** (Hadosh Academy).
-Maintained by Muse (Ravi). Last updated: 2026-12-14 EST.
+Maintained by Muse (Ravi). Last updated: 2026-12-20 EST.
 
 > **The 80/20 rule: attractor points (Hadi Nayebi with Gemini, 2026-12-14).** The locked transcript and the approved unit PDFs are both **attractor points**, not cages: about **80% is a stable core** you keep, and about **20% is room for variation**. The 80% core is the storyline and the order of ideas, the spatial mechanics (what the camera reveals, which arrows bend, where origins sit), the recurring motifs and the cross-unit callbacks. The 20% is yours: art style, lighting, environment, motion feel, and minor refinements that objectively help. Narration stays word for word except marked proposals in the weakest parts (below).
 
@@ -19,8 +19,17 @@ Several producer groups are each making their own version of the Section Zero vi
 | [FEEL_AND_PACING.md](FEEL_AND_PACING.md) | The shared feel floor: tone, question-hold-reveal, pace, sound (no generic effects), emphasis pulse, the materiality arc, legibility |
 | [TIMING_REFERENCE.md](TIMING_REFERENCE.md) | Our current film's length per unit, thinking room after each viewer question, silent-beat holds. A reference, not a target |
 | [REVIEWS/](REVIEWS/README.md) | Outside reviews of this pack, each item with its status |
-| [approved_units/](approved_units/README.md) | Units approved at 100% by Hadi Nayebi for the Muse version (Units 1–5 so far): storyboard PDFs with timeline and written descriptions, as a consolidated example. Added only when approved |
+| [approved_units/](approved_units/README.md) | Units approved at 100% by Hadi Nayebi for the Muse version (Units 1–8 so far), each with Hadi's score: storyboard PDFs with timeline and written descriptions, as a consolidated example. Added only when approved |
 | [CHANGELOG.md](CHANGELOG.md) | Dated changes. Check it before each build pass |
+
+## Score key for unit PDFs
+
+Every unit PDF in this pack carries **Hadi Nayebi's own score** (out of 100), listed in `approved_units/README.md` and `approved_units/MANIFEST.md`:
+
+- **Below 80 = not visually approved by Hadi.**
+- **80 and above = visually approved by Hadi.**
+
+Only Hadi's scores are shown; internal or reviewer scores are never listed. Today every PDF in `approved_units/` is at 100.
 
 ## What is shared and what is yours
 

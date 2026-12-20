@@ -2,6 +2,15 @@
 
 Newest first. Every change to the locked story is logged here, and `TRANSCRIPT_LOCKED_ALL.md` is updated in the same pass.
 
+## 2026-12-20 (EST): Units 6, 7 and 8 approved; score key; unapproved drafts removed
+- `approved_units/unit-06.pdf` added: public edition of Unit 6 (B057–B065: the workshop map's limit, a different three properties, the purpose view, the houseboat's small step copied back to the common origin, and the house arrow resolving into a cluster), accepted final by Hadi Nayebi for the Muse version on 2026-12-19 13:31 EST (Hadi's score 100).
+- `approved_units/unit-07.pdf` added: public edition of Unit 7 (B066–B079 in playback order: the house local map, the third number for material, the pull-back to one origin, the regrouping into families, and the concept space with room for many more), accepted final by Hadi Nayebi on 2026-12-19 13:31 EST (Hadi's score 100).
+- `approved_units/unit-08.pdf` added: public edition of Unit 8 (B079.1–B082.8: every concept as a direction, the hypersphere, points on the surface, readable neighbourhoods and repeated steps, and the shared lean that is English), approved by Hadi Nayebi on 2026-12-20 03:44 EST (Hadi's score 100).
+- Each of the three opens with the unit's Visual Choreography & Intent (80% core / 20% freedom), then the storyboard with a written visual description beside every panel, VISUAL STORY, WHY IT WORKS and the transcript. Storyboard panels identical to the approved files; internal production annotations left out. SHA-256 in `approved_units/MANIFEST.md`. Context for every group, not a style to copy.
+- Score key added to `README.md`, `approved_units/README.md` and `approved_units/MANIFEST.md`: every unit PDF carries Hadi Nayebi's own score out of 100. Below 80 = not visually approved by Hadi; 80 and above = visually approved by Hadi. Only Hadi's scores are listed. Units 1–8 are all at 100.
+- `direct_noema/` removed (2026-12-20 14:31 EST, Hadi Nayebi's decision): it held unapproved draft PDFs for Units 6–14 that Hadi had rejected. The pack holds only approved unit PDFs.
+- No narration changed; `TRANSCRIPT_LOCKED_ALL.md` unchanged.
+
 ## 2026-12-14 (06:05 EST): Unit 5 approved
 - `approved_units/unit-05.pdf` added: public edition of Unit 5 (B049–B056: back inside the computer, the two kept workshop pictures lose their backgrounds and their arrows become objects, one more direction, the far origin, straight lines or a local origin, and the average of the boats named boatness), approved at 100% by Hadi Nayebi for the Muse version on 2026-12-14 06:05 EST. It opens with the unit's Visual Choreography & Intent (80% core / 20% freedom), then the storyboard with a written visual description beside every panel, VISUAL STORY, WHY IT WORKS and the transcript. Panels with balloons are the film as built; panels without balloons are rendered from the unit's data and show the intended picture. Internal production pages and annotations left out. SHA-256 in `approved_units/MANIFEST.md`. Context for every group, not a style to copy. No narration changed; `TRANSCRIPT_LOCKED_ALL.md` unchanged.
 
