@@ -162,6 +162,17 @@ def check(files, msg, before, after, now, types_dir=TYPES):
         if sb in ("SUBMITTED", "DONE") and sa != sb:
             cond = {c.get("path") for c in b.get("conditional_targets") or []
                     if isinstance(c, dict)}
+            # A-474/A-1531: mirror pusher._seal_conditional_drops (see
+            # batch_gate.target_existence_errs) -- counted-empty overlay
+            # spec/record and draft_brief mask are conditional targets.
+            if b.get("counted_overlays") == []:
+                cond |= {b.get(k) for k in ("overlay_spec_file",
+                                             "overlay_record_file")}
+                cond |= {t for t in b.get("target_files") or []
+                         if isinstance(t, str) and t.rsplit("/", 1)[-1]
+                         in ("overlay-spec.json", "overlay-record.json")}
+            if b.get("ref_kind") == "draft_brief":
+                cond.add(b.get("overlay_mask_file"))
             named = [t for t in b.get("target_files") or []
                      if isinstance(t, str) and t not in cond]
             if isinstance(b.get("seal_output"), str) \
@@ -440,6 +451,30 @@ def selftest():
         open(os.path.join(A, "job_instances/PDF-SEG-DRAFT-U6S4-ravi-REG20/draft.json"), "w").write("{}")
         open(os.path.join(A, "job_instances/PDF-SEG-DRAFT-U6S4-ravi-REG20.files/submit.md"), "w").write("result: x")
         assert not any("rule 40" in x for x in check([_jf], "x", B, A, now, T)); ok += 1
+        # A-474/A-1531 plant: counted-empty panel image, overlay
+        # spec/record + draft mask absent -> no rule 40; counted
+        # non-empty -> still refused.
+        shutil.rmtree(B, True); shutil.rmtree(A, True)
+        _co = {"type_id": "PDF-PANEL-IMAGE", "ref_kind": "draft_brief",
+               "counted_overlays": [],
+               "overlay_spec_file": "plans/job_instances/PI/overlay-spec.json",
+               "overlay_record_file": "plans/job_instances/PI/overlay-record.json",
+               "overlay_mask_file": "plans/job_instances/PI/P6-mask.png",
+               "target_files": ["plans/job_instances/PI/P6.png",
+                                "plans/job_instances/PI/P6-mask.png",
+                                "plans/job_instances/PI/overlay-spec.json",
+                                "plans/job_instances/PI/overlay-record.json"],
+               "seal_output": "plans/job_instances/PI/P6.png"}
+        os.makedirs(os.path.join(A, "job_instances/PI"), exist_ok=True)
+        open(os.path.join(A, "job_instances/PI/P6.png"), "wb").write(b"x")
+        raw_job(B, "PI.md", {**_co, "lifecycle": "RUNNING"})
+        raw_job(A, "PI.md", {**_co, "lifecycle": "SUBMITTED"})
+        assert not any("rule 40" in x
+                       for x in check(["job_instances/PI.md"], "x", B, A, now, T)); ok += 1
+        raw_job(A, "PI.md", {**_co, "lifecycle": "SUBMITTED",
+                             "counted_overlays": [{"element": "arrow"}]})
+        assert any("overlay-spec.json" in x
+                   for x in check(["job_instances/PI.md"], "x", B, A, now, T)); ok += 1
         # REG47 front matter: noema CLAIMABLE skill_sha '-', ravi pinned.
         shutil.rmtree(B, True); shutil.rmtree(A, True)
         _pin = "80910dfcd2826c70596db078712f972491688512dbac0b13790d2f31828c1bd4"
@@ -454,7 +489,7 @@ def selftest():
         raw_job(A, "PDF-SEG-CONTEXT-U8S4-noema-REG47.md",
                 {"type_id": "PDF-SEG-CONTEXT", "lifecycle": "CLAIMABLE", "skill_sha": _pin})
         assert not any("rule 41" in x for x in check([_nf], "x", B, A, now, T)); ok += 1
-        print(f"commit_check selftest PASS {ok}/42")
+        print(f"commit_check selftest PASS {ok}/{ok}")
     finally:
         shutil.rmtree(td, True)
 

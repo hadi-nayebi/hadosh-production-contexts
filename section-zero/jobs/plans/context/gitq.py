@@ -11,7 +11,7 @@ state wins); a deletes path becomes a Trees API entry with sha: null at push tim
 still missing locally and still present on the branch then). Entries queued before deletes
 existed simply have no "deletes" key.
 """
-import os, json, time, fcntl, contextlib, hashlib, re, datetime
+import os, json, time, fcntl, contextlib, hashlib, re, datetime, secrets, sys, glob
 from zoneinfo import ZoneInfo
 
 def plans_root(env=None, here=None):
@@ -42,6 +42,44 @@ def locked():
             yield
         finally:
             fcntl.flock(lf, fcntl.LOCK_UN)
+
+
+def atomic_write_text(path, text):
+    """ENG-PUSHER-RACE-1955: unique tmp per writer + os.replace. The old
+    shared '<path>.tmp' name let two concurrent pusher cycles truncate /
+    replace each other's tmp (19:41 base.json.tmp FileNotFoundError, queue
+    entries vanished unlanded). Callers that read-modify-write still hold
+    locked() (queue) or the pusher cycle lock (state/base)."""
+    d = os.path.dirname(path) or '.'
+    os.makedirs(d, exist_ok=True)
+    tmp = f'{path}.tmp-{os.getpid()}-{secrets.token_hex(6)}'
+    try:
+        with open(tmp, 'w') as f:
+            f.write(text); f.flush(); os.fsync(f.fileno())
+        os.replace(tmp, path)
+    finally:
+        try: os.remove(tmp)
+        except OSError: pass
+
+
+def _quarantine(raw, why):
+    """A queue line that cannot be parsed is never silently vanished:
+    it is appended verbatim to QUARANTINE.jsonl (recoverable by hand)
+    and named on stderr. Caller must hold locked()."""
+    rec = {'at': time.time(), 'why': why, 'raw': raw}
+    with open(QD + 'QUARANTINE.jsonl', 'a') as f:
+        f.write(json.dumps(rec) + '\n')
+    print(f'gitq QUARANTINE ({why}): {raw[:200]!r} -> {QD}QUARANTINE.jsonl', file=sys.stderr)
+    return rec
+
+
+def _parse_lines(lines, why):
+    out = []
+    for l in lines:
+        if not l.strip(): continue
+        try: out.append(json.loads(l))
+        except Exception: _quarantine(l, why)
+    return out
 
 
 def rel(p):
@@ -206,25 +244,27 @@ def enqueue(job_id, msg, author, files, deletes=()):
         with open(QUEUE, 'a') as f:
             f.write(json.dumps(e) + '\n')
         keys = list(seen)[-499:] + [e['key']]
-        with open(recent, 'w') as f:
-            f.write('\n'.join(keys) + '\n')
+        atomic_write_text(recent, '\n'.join(keys) + '\n')
     return e
 
 
-def take_all():
-    """Atomically take every queued entry (new enqueues go to a fresh QUEUE.jsonl)."""
+def _inflight_path(owner=None):
+    return QD + f'INFLIGHT.{owner or os.getpid()}.jsonl'
+
+
+def take_all(owner=None):
+    """Atomically take every queued entry (new enqueues go to a fresh QUEUE.jsonl).
+    ENG-PUSHER-RACE-1955: the crash-safety copy is PER-OWNER
+    (INFLIGHT.<pid>.jsonl). The old shared INFLIGHT.jsonl let a second
+    concurrent cycle's done_inflight() delete the first cycle's recovery
+    copy, and a second loop's recover_inflight() steal a live cycle's."""
     with locked():
         if not os.path.exists(QUEUE):
             return []
         lines = open(QUEUE).read().splitlines()
-        # crash safety: keep a copy until the pusher confirms the cycle (done_inflight)
-        with open(QD + 'INFLIGHT.jsonl', 'a') as f: f.write(''.join(l + '\n' for l in lines))
+        with open(_inflight_path(owner), 'a') as f: f.write(''.join(l + '\n' for l in lines))
         os.remove(QUEUE)
-    out = []
-    for l in lines:
-        try: out.append(json.loads(l))
-        except Exception: pass
-    return out
+        return _parse_lines(lines, 'unparseable queue line at take_all')
 
 
 def put_back(entries):
@@ -234,13 +274,11 @@ def put_back(entries):
     with locked():
         old = open(QUEUE).read().splitlines() if os.path.exists(QUEUE) else []
         seen, out = set(), []
-        for e in list(entries) + [json.loads(l) for l in old if l.strip()]:
+        for e in list(entries) + _parse_lines(old, 'unparseable queue line at put_back'):
             k = e.get('key') or json.dumps(e, sort_keys=True)
             if k in seen: continue
             seen.add(k); out.append(e)
-        with open(QUEUE + '.tmp', 'w') as f:
-            f.write(''.join(json.dumps(e) + '\n' for e in out))
-        os.replace(QUEUE + '.tmp', QUEUE)
+        atomic_write_text(QUEUE, ''.join(json.dumps(e) + '\n' for e in out))
 
 
 def queued_paths():
@@ -273,21 +311,108 @@ def depth():
     return sum(1 for _ in open(QUEUE))
 
 
-def done_inflight():
+def done_inflight(owner=None):
+    """Remove ONLY this owner's inflight copy (ENG-PUSHER-RACE-1955)."""
     with locked():
-        if os.path.exists(QD + 'INFLIGHT.jsonl'): os.remove(QD + 'INFLIGHT.jsonl')
+        p = _inflight_path(owner)
+        if os.path.exists(p): os.remove(p)
+
+
+def _pid_alive(pid):
+    try: os.kill(int(pid), 0); return True
+    except (OSError, ValueError): return False
 
 
 def recover_inflight():
     """On pusher start: entries taken by a killed cycle go back to the queue (re-push is idempotent:
-    files already equal to the branch are dropped)."""
-    p = QD + 'INFLIGHT.jsonl'
-    if not os.path.exists(p): return 0
-    es = []
-    for l in open(p):
-        try: es.append(json.loads(l))
-        except Exception: pass
-    put_back(es); os.remove(p); return len(es)
+    files already equal to the branch are dropped). Per-owner files whose
+    owner pid is still alive are a LIVE cycle's recovery copy: never steal
+    them (ENG-PUSHER-RACE-1955). Legacy shared INFLIGHT.jsonl (no owner)
+    is recovered as before; the pusher calls this under its cycle lock."""
+    total = 0
+    for p in sorted(glob.glob(QD + 'INFLIGHT*.jsonl')):
+        m = re.match(r'INFLIGHT\.(\d+)\.jsonl$', os.path.basename(p))
+        if not m and os.path.basename(p) != 'INFLIGHT.jsonl':
+            print(f'gitq recover: {p} unknown owner, left untouched', file=sys.stderr); continue
+        if m and int(m.group(1)) != os.getpid() and _pid_alive(m.group(1)):
+            print(f'gitq recover: {p} owner pid {m.group(1)} alive, left for its cycle', file=sys.stderr)
+            continue
+        with locked():
+            if not os.path.exists(p): continue
+            es = _parse_lines(open(p).read().splitlines(), f'unparseable inflight line in {os.path.basename(p)}')
+            os.remove(p)
+        put_back(es); total += len(es)
+    return total
+
+
+def selftest_concurrent_queue():
+    """Planted ENG-PUSHER-RACE-1955: (1) concurrent enqueue + take_all +
+    put_back from many threads loses no entry; (2) done_inflight(A) does
+    not delete B's recovery copy; (3) recover_inflight skips a live
+    owner's file and recovers a dead owner's; (4) an unparseable queue
+    line is quarantined loud, never silently vanished."""
+    import tempfile, shutil, threading
+    global L, QD, QUEUE, LOCK
+    _L, _QD, _Q, _LK = L, QD, QUEUE, LOCK
+    tmp = tempfile.mkdtemp(); L = tmp + '/'; QD = L + 'context/gitq/'; QUEUE = QD + 'QUEUE.jsonl'; LOCK = QD + 'QUEUE.lock'
+    os.makedirs(QD); ok, why = True, []
+    try:
+        open(L + 'a.md', 'w').write('x\n')
+        errs = []
+        def enq(n):
+            try:
+                for i in range(10): enqueue(f'RACE-{n}-{i}', f'm{n}-{i}', 'ravi', ['a.md'])
+            except Exception as ex: errs.append(repr(ex))
+        def drain():
+            try:
+                for _ in range(20):
+                    got = take_all(owner=f'drain{threading.get_ident()}')
+                    if got: put_back(got)
+                    done_inflight(owner=f'drain{threading.get_ident()}')
+            except Exception as ex: errs.append(repr(ex))
+        ts = [threading.Thread(target=enq, args=(n,)) for n in range(5)] + \
+             [threading.Thread(target=drain) for _ in range(3)]
+        [t.start() for t in ts]; [t.join() for t in ts]
+        # whatever a drain thread last took is back in queue (put_back before done)
+        final = take_all(owner='final')
+        ids = sorted(e['job_id'] for e in final)
+        want = sorted(f'RACE-{n}-{i}' for n in range(5) for i in range(10))
+        if errs: ok = False; why.append(f'errors {errs[:3]}')
+        if ids != want: ok = False; why.append(f'lost/dup entries: got {len(ids)} want {len(want)}')
+        done_inflight(owner='final')
+        # (2) per-owner inflight isolation
+        with open(_inflight_path('111'), 'w') as f: f.write(json.dumps({'job_id': 'A', 'key': 'a'}) + '\n')
+        with open(_inflight_path('222'), 'w') as f: f.write(json.dumps({'job_id': 'B', 'key': 'b'}) + '\n')
+        done_inflight(owner='111')
+        if os.path.exists(_inflight_path('111')) or not os.path.exists(_inflight_path('222')):
+            ok = False; why.append('done_inflight deleted another owner copy')
+        # (3) recover skips live owner (this pid under a fake owner name is
+        # not a pid; use a real live pid = ours via a second file) and
+        # recovers dead owner 222 (pid 222 almost certainly not ours; if it
+        # happens to live, plant a guaranteed-dead pid instead)
+        dead = 999999
+        while _pid_alive(dead): dead -= 1
+        os.replace(_inflight_path('222'), _inflight_path(str(dead)))
+        with open(_inflight_path(str(os.getpid())), 'w') as f:
+            f.write(json.dumps({'job_id': 'LIVE', 'key': 'live'}) + '\n')
+        # recover from a child pid perspective: our own file is exempt by
+        # pid==getpid, so simulate another live owner with the parent pid
+        os.replace(_inflight_path(str(os.getpid())), _inflight_path(str(os.getppid())))
+        n = recover_inflight()
+        q = [json.loads(l)['job_id'] for l in open(QUEUE)] if os.path.exists(QUEUE) else []
+        if n != 1 or q != ['B']: ok = False; why.append(f'recover dead owner n={n} queue={q}')
+        if not os.path.exists(_inflight_path(str(os.getppid()))):
+            ok = False; why.append('recover stole a live owner inflight file')
+        # (4) malformed line quarantined
+        with open(QUEUE, 'a') as f: f.write('{not json\n')
+        got = take_all(owner='final')
+        quar = open(QD + 'QUARANTINE.jsonl').read() if os.path.exists(QD + 'QUARANTINE.jsonl') else ''
+        if '{not json' not in quar: ok = False; why.append('malformed line not quarantined')
+        if [e['job_id'] for e in got] != ['B']: ok = False; why.append(f'valid entries lost beside malformed: {got}')
+    finally:
+        L, QD, QUEUE, LOCK = _L, _QD, _Q, _LK; shutil.rmtree(tmp)
+    print('gitq concurrent-queue selftest:', 'PASS' if ok else 'FAIL ' + '; '.join(why))
+    return ok
 
 
 def selftest_seal_dedupe():
@@ -371,6 +496,8 @@ def selftest_review_claim_gate():
 
 if __name__ == '__main__':
     import sys
+    if len(sys.argv) > 1 and sys.argv[1] == '--selftest-concurrent-queue':
+        sys.exit(0 if selftest_concurrent_queue() else 1)
     if len(sys.argv) > 1 and sys.argv[1] == '--selftest-review-claim-gate':
         sys.exit(0 if selftest_review_claim_gate() else 1)
     if len(sys.argv) > 1 and sys.argv[1] == '--selftest-seal-dedupe':

@@ -1976,6 +1976,21 @@ def target_existence_errs(paths, existing, contents, existing_contents=None):
             continue
         cond = {c.get("path") for c in fm.get("conditional_targets") or []
                 if isinstance(c, dict)}
+        # A-474/A-1531 mirror of pusher._seal_conditional_drops: counted
+        # overlay spec/record are minted into target_files unconditionally
+        # but produced only when counted_overlays is non-empty; the mask
+        # only for approved_panel. Without this, rule 40 refused the seal
+        # (jobcommit exit 34) until the worker hand-wrote both files
+        # (PDF-PANEL-IMAGE-U9S2P6-noema-R57, counted_overlays []).
+        # Fail-closed: only the proven-empty / draft_brief shapes drop.
+        if fm.get("counted_overlays") == []:
+            cond |= {fm.get(k) for k in ("overlay_spec_file",
+                                          "overlay_record_file")}
+            cond |= {t for t in fm.get("target_files") or []
+                     if isinstance(t, str) and t.rsplit("/", 1)[-1]
+                     in ("overlay-spec.json", "overlay-record.json")}
+        if fm.get("ref_kind") == "draft_brief":
+            cond.add(fm.get("overlay_mask_file"))
         targets = [t for t in fm.get("target_files") or []
                    if isinstance(t, str) and t not in cond]
         if isinstance(fm.get("seal_output"), str) \
@@ -3193,6 +3208,31 @@ def selftest():
                                  {_ph: _ph_inst("DONE")}) == []; ok += 1  # legacy same-state exempt
     assert any("unproven" in e and "rule 40" in e for e in
                target_existence_errs([_ph], None, {_ph: _ph_inst("SUBMITTED")})); ok += 1
+    # A-474/A-1531 plants: counted-empty panel image seals without the
+    # conditional overlay-spec/record (and draft_brief mask); counted
+    # non-empty still refuses when they are absent.
+    _co = ("section-zero/jobs/plans/job_instances/"
+           "PDF-PANEL-IMAGE-U9S2P6-noema-R57.md")
+    _co_t = ["plans/job_instances/PDF-PANEL-IMAGE-U9S2P6-noema-R57/P6.png",
+             "plans/job_instances/PDF-PANEL-IMAGE-U9S2P6-noema-R57/P6-mask.png",
+             "plans/job_instances/PDF-PANEL-IMAGE-U9S2P6-noema-R57/overlay-spec.json",
+             "plans/job_instances/PDF-PANEL-IMAGE-U9S2P6-noema-R57/overlay-record.json"]
+    def _co_inst(counted):
+        return ("---\nlifecycle: SUBMITTED\nref_kind: draft_brief\n"
+                "counted_overlays: " + counted + "\n"
+                "overlay_spec_file: " + _co_t[2] + "\n"
+                "overlay_record_file: " + _co_t[3] + "\n"
+                "overlay_mask_file: " + _co_t[1] + "\n"
+                "target_files:\n" + "".join(f"- {x}\n" for x in _co_t)
+                + "seal_output: " + _co_t[0] + "\n---\n")
+    _co_old = {_co: "---\nlifecycle: RUNNING\n---\n"}
+    _co_tree = {_co, "section-zero/jobs/" + _co_t[0]}
+    assert target_existence_errs([_co], _co_tree,
+                                 {_co: _co_inst("[]")}, _co_old) == []; ok += 1
+    assert any("overlay-spec.json" in e for e in target_existence_errs(
+        [_co], _co_tree,
+        {_co: _co_inst("[{element: arrow, count_key: rig_arrow_count}]")},
+        _co_old)); ok += 1  # counted non-empty: spec/record still binding
 
     # Rule 41 skill-pin plants (n-3204 REG47 front matter: noema copy
     # skill_sha '-' / absent, ravi copy pinned 80910dfc...).

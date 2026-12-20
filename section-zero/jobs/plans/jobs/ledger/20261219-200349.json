@@ -1,0 +1,58 @@
+[
+ {
+  "job_id": "TLDR-1955",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-1955-resp.md",
+   "hq/lane_wakeup/Context/20261219-1955-resp.session.log",
+   "hq/lane_wakeup/Context/20261219-1955.md",
+   "hq/lane_wakeup/Context/20261219-1955.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 102,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1955",
+  "enqueued_at": 1797728419.4899065
+ },
+ {
+  "job_id": "TLDR-1955a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/batch_gate.py",
+   "core/jobs/commit_check.py"
+  ],
+  "deletes": [],
+  "lines_added": 76,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "A-474/A-1531 seal rule40: counted-empty overlay-spec/record + draft_brief mask are conditional targets in batch_gate+commit_check (mirror pusher seal_targets), planted tests both ways",
+  "enqueued_at": 1797728453.4568486
+ },
+ {
+  "job_id": "SWEEP-2003",
+  "author": "ravi",
+  "files": [
+   "context/gitq.py",
+   "hq/TIME_LEDGER.md",
+   "hq/lane_wakeup/Production/20261219-1954.md",
+   "hq/team_ravi/context-20261219-1959__context__1959.md",
+   "hq/team_ravi/testb-20261219-1958__testb__1958.md"
+  ],
+  "deletes": [],
+  "lines_added": 234,
+  "lines_removed": 26,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]

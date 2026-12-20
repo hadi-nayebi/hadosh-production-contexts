@@ -10868,3 +10868,4 @@
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-20T00:59:36Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-20T01:01:35Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-20T01:01:36Z"}
+{"ev": "add", "id": "A-1534", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Remint/fix PDF-ASSEMBLE-U11-ravi-PROD caption_font PatrickHand-Regular per V44 and graduated type version before release; pass1 flagged, HELD", "evidence": "Context 2000 audit p0 C3 no paired noema-PROD, C6 caption_font DejaVuSans != V44 PatrickHand-Regular; held_on C173 + type_version13 vs graduated12; critique ENG-critique-20032031", "concept": "C316", "ts": "2026-12-20T01:03:56Z"}
