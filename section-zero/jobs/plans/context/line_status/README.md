@@ -15,3 +15,23 @@ jobs-engine instances waiting review, and annotates queue requests with no
 review-line verdict with any plans verdict naming them. Copies here:
 review_status.py, review_STATUS.snapshot.json, updated refresh_loop.sh.
 Live file: goal hidden_files/review_line/STATUS.json.
+
+## Update 2026-12-20 00:41 EST — loop self-recovering (systemd + hook watchdog)
+The loop was still a bare nohup process: a VM restart/replacement killed it
+and the heartbeat rule only detected. Now: systemd unit
+sz-refresh-loop.service (canonical copy in goal hidden_files/assets_line/,
+Restart=always, WantedBy=default.target — the target this guest reaches;
+HOME pinned, refresh_loop.sh cd is absolute because systemd HOME !=
+/home/hatch) supervises the process; runtime-managed hook
+sz-refresh-loop-watchdog (poll 120 s) runs refresh_loop_ensure.sh, which
+reinstalls the unit from the canonical copy if /etc was wiped, restarts a
+hung loop (pid alive, heartbeat >600 s), falls back to a detached start,
+and wakes main only on failure or >2 restarts/hour. flock singleton kept.
+Proof: planted test_refresh_watchdog.sh 10/10 (dead/healthy/duplicate/
+hung/killed); kill -9 of MainPID -> systemd restarted it (95529 -> 95770);
+simulated replacement (stop+disable+delete unit) -> hook poll reinstalled,
+enabled and started it (pid 98302), STATUS files advanced. Limit: actual
+boot after VM replacement not observed; the hook is the recovery path if
+default.target does not pull the unit. Copies here: refresh_loop_ensure.sh,
+test_refresh_watchdog.sh, sz-refresh-loop.service,
+sz-refresh-loop-watchdog.hook.sh, updated refresh_loop.sh.

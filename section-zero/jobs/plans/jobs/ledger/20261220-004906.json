@@ -1,0 +1,47 @@
+[
+ {
+  "job_id": "SPEC-0017a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "plan/GLOSSARY.md",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 86,
+  "lines_removed": 63,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "glossary: C406 A-1206 closed 001ba8306fb",
+  "enqueued_at": 1797743895.2084892
+ },
+ {
+  "job_id": "SWEEP-0049",
+  "author": "ravi",
+  "files": [
+   "context/assets/registry-test-noema.json",
+   "context/line_status/README.md",
+   "hq/lane_wakeup/Context/20261220-0030-resp.md",
+   "hq/lane_wakeup/Context/20261220-0030.md",
+   "hq/lane_wakeup/TestB/20261220-0035-resp.md",
+   "hq/lane_wakeup/TestB/20261220-0035.md",
+   "hq/team_ravi/context-20261220-0041__context__0041.md",
+   "hq/team_ravi/testb-20261220-0044__testb__0044.md"
+  ],
+  "deletes": [],
+  "lines_added": 143,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "README.md": [
+    1515,
+    2853
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 8 drifted text files"
+ }
+]
