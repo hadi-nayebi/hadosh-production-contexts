@@ -49,7 +49,8 @@ AMBER, AMBER_HOT = "#e8ad63", "#f7dcae"
 CREAM, CREAM_HOT = "#ead2a6", "#f6e9cf"
 for p in W['populations']:
     warm = p.get('color') in ('#f2a64a',)
-    if warm: p['color'], p['hot'] = AMBER, AMBER_HOT
+    if p.get('color') == '#b9c9ea': p['color'], p['hot'] = '#a9bce2', '#d6e0f3'   # round 16: the electron stream keeps the cold colour of electricity (the 'cold' text tier), softened like the lamps
+    elif warm: p['color'], p['hot'] = AMBER, AMBER_HOT
     else: p['color'], p['hot'] = CREAM, CREAM_HOT
     if p.get('tint') == '#d9bd8c': p['tint'], p['tintHot'] = CREAM, CREAM_HOT
     p['core'], p['soft'] = 0.3, 0.8

@@ -10,7 +10,11 @@ ROOT = '/home/claude/q4/wt/'
 # round 15: one continuous render from 55.0 s to the closing cut, with the 2017 study built in (SC_ROOM=1, tools/blender/room2017.py):
 # the lift-out and the climb over the city, the count back to 2017, the whole of act 3 in the study (r13/r14 review B4: the room was
 # never established), and the climb out over the river. One sequence means no switch between two renders anywhere inside it.
-SHOTS = [("city_d", "assets/world/city/D/f{n}.webp", 55.0, "@along:end+0.75",
+# round 16 (script v6): the street now holds the four jobs and the facade of jobs until the fly-back leaves the last shop, so the
+# rendered city starts there (it is re-rendered from that time on the v6 camera; frames are named by film time, round(t x 30))
+import sys as _sys; _sys.path.insert(0, ROOT + "tools/author"); import camsim as _cs
+BD0 = round(_cs.resolve("@lang:end+0.45"), 3)
+SHOTS = [("city_d", "assets/world/city/D/f{n}.webp", BD0, "@along:end+0.75",
           "from the lift-out over the avenue to the closing cut: the city, the old-town street, the 2017 study and the river of years")]
 for vf in ['scratch.video.json', 'video.json']:
     v = json.load(open(ROOT + vf))
@@ -34,10 +38,10 @@ if not any(pl['id'] == 'facade_w' for pl in W['plates']):
     W['plates'].append(fw)
 for pl in W['plates']:
     if pl['id'] in ('roof17', 'side17_w', 'side17_e'):
-        pl['opacity'] = [[0, 1], [55.0, 0, "hold"]]
+        pl['opacity'] = [[0, 1], [BD0, 0, "hold"]]
         pl['opacity_why'] = "round 15: from 55 s the 2017 building is in the rendered backdrop, its walls and roof in the street's plaster (built around the study), so the engine's navy roof and side plates step aside (r15 still at 74.5 s: a navy box above the facade)"
     if pl['id'] in ('room17', 'room17_wl', 'room17_wr', 'room17_c'):
-        pl['opacity'] = [[0, 1], [55.0, 0, "hold"]]
+        pl['opacity'] = [[0, 1], [BD0, 0, "hold"]]
         pl['opacity_why'] = "round 15: from 55 s the 2017 study is part of the rendered backdrop (tools/blender/room2017.py), so the engine's own room plates step aside; the page plates stay, drawn over it"
 # round 15 (Hadi, Dec 19: "your background, where the scene is being developed, and the visual assets that are the characters of the scene
 # ... should not be competing"): the figure-ground rule, one grade for the whole place (engine/world.js STAGE), none for the characters

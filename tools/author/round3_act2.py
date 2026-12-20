@@ -172,23 +172,54 @@ win_cold_why = "round 8 (r7 review B2: the rooms the current lit were the same h
 city['lights']['gain_why'] = "the street lights are the electric grid: they brighten over 'Electricity became a general kind of energy' (the line names them), hold while it lights rooms and runs factories, then settle as the tokens take over"
 win = city['windows']
 win['lit'] = 0.16
-win['wave'] = {"center": [HERO_X, GLASS_Z], "radius": [[0, 0], ["@power.general", 0], ["@stream.intelligence:end", 2600, "inout"]],
-  "lit": [[0, 0.16], ["@power.general", 0.16], ["@power.general:end", 0.6, "inout"]],
+win['wave'] = {"center": [HERO_X, GLASS_Z], "radius": [[0, 0], ["@power.energy", 0], ["@stream.intelligence:end", 2600, "inout"]],
+  "lit": [[0, 0.16], ["@power.energy", 0.16], ["@power.energy:end", 0.6, "inout"]], "radius_why": "round 16: the rooms light outward from the street as the electron stream's front reaches it, on 'energy'",
   "why": "S14: 'one current could light a room': from the street the camera leaves, a wave of lit rooms spreads slowly across the whole city (2.6 km, from 'light' to the end of 'many kinds of work'): one current, every room"}
-win['waveCold'] = [[0, 0], ["@power.general", 0], ["@power.general+0.4", 1, "inout"], ["@stream.token", 1], ["@stream.intelligence:end", 0, "inout"]]
+win['waveCold'] = [[0, 0], ["@power.energy", 0], ["@power.energy+0.4", 1, "inout"], ["@stream.token", 1], ["@stream.intelligence:end", 0, "inout"]]
 win['waveCold_why'] = win_cold_why
 win['gain'] = [[0, 0.55], ["@stream.token", 0.55], ["@stream.intelligence:end", 0.8, "inout"], ["@minds.If", 0.8], ["@minds.physical:end", 0.45, "inout"]]
 win['gain_why'] = "brighter while the tokens' 'many kinds of work' is said; dimmed for the last line of the act so the two eras can be lit in turn"
-win['coldGain'] = [[0, 1], ["@power.energy", 1], ["@power.energy:end", 3.5, "inout"], ["@stream.token", 3.5], ["@stream.stream:end", 1, "inout"], ["@minds.industrialization", 1], ["@minds.physical:end", 4.0, "inout"], ["@minds.cognitive", 4.0], ["@minds.power#2:end", 1.4, "inout"]]
+win['coldGain'] = [[0, 1], ["@power.electron", 1], ["@power.energy:end", 3.5, "inout"], ["@stream.token", 3.5], ["@stream.stream:end", 1, "inout"], ["@minds.industrialization", 1], ["@minds.physical:end", 4.0, "inout"], ["@minds.cognitive", 4.0], ["@minds.power#2:end", 1.4, "inout"]]
 win['coldGain_why'] = "the old industrial district (north-west, cold blue) is where the current 'ran a factory': it glows on 'run a factory' (3.5x: at 2.2 km, the left third of the frame, it has to read through the haze), rests, and lights fully on 'the strength of our hands' before it gives way to the minds"
-city['tint'] = {"color": "#ffb347", "zone": [[0, [1050, -260, 0, 450]], ["@stream.intelligence:end+0.2", [1050, -260, 0, 450]], ["@minds.physical:end", [1050, -260, 420, 450], "sine"], ["@minds.cognitive", [1050, -260, 420, 450]], ["@minds.power#2:end+0.6", [1050, -260, 1100, 450], "inout"]],
-  "gain": [[0, 0], ["@stream.intelligence:end+0.2", 0], ["@minds.physical:end", 1, "sine"]], "gain_why": "round 10 (r9 review B2: the whole district switched to honey in 0.5 s on 'many kinds of work', +48% mean brightness, and lit the honey caption's background to 3.1:1): the spread starts after both captions have left and grows over 2.8 s, with the disc's radius, as the next line begins",
+city['tint'] = {"color": "#ffb347", "zone": [[0, [1050, -260, 0, 450]], ["@minds.this", [1050, -260, 0, 450]], ["@minds.cognitive", [1050, -260, 520, 450], "sine"], ["@minds.power#2:end+0.6", [1050, -260, 1100, 450], "inout"]],
+  "gain": [[0, 0], ["@minds.this", 0], ["@minds.this+1.0", 1, "sine"]], "zone_why": "round 16 (beat 24): the east district lights amber from where the token streams went, window by window outward, from 'this could be the start of an era' to 'cognitive power'; before that only the old district is lit (beat 23)", "gain_why": "round 10 (r9 review B2: the whole district switched to honey in 0.5 s on 'many kinds of work', +48% mean brightness, and lit the honey caption's background to 3.1:1): the spread starts after both captions have left and grows over 2.8 s, with the disc's radius, as the next line begins",
   "why": "amber windows spread outward from where the token streams went (the sunflower centre, 1050/-260): first on 'many kinds of work' (420 m), then wider on 'the reach of our minds'; a soft disc that grows, so it reads as spreading, not as a box switching on"}
 win['coldLit'] = [[0, 0], ["@power.energy", 0], ["@power.energy:end", 0.65, "inout"], ["@minds.industrialization", 0.65], ["@minds.physical:end", 0.75, "inout"]]
 win['coldLit_why'] = "the old industrial district fills with cold electric light on 'run a factory' and fills further on 'the strength of our hands' (more windows, not only brighter ones), so it reads at 3.5 km"
 world['fog']['density'] = [[0, 0.00062], ["@power.energy", 0.00062], ["@power.energy:end+0.5", 0.0004, "inout"], ["@stream.token", 0.0004], ["@minds.industrialization", 0.00015, "inout"]]   # round 11: the wide frame now sees the old district from 3.3 km (r11 stills: lost in the haze at 0.00024; at 0.00012 the bare land past the city showed)
 world['fog']['density_why'] = "the haze thins a little on 'run a factory', so the factory district on the horizon (2.2 km) can be seen lighting, and more for the widest shot of the film (both eras, 4 km apart, in one frame); elsewhere it keeps far blocks quiet"
 
+# ---------------- round 16, beat 19: the electron stream ----------------
+# 'If the electron stream was a general form of energy': a cold blue-white current (the film's colour for electricity and the
+# industrial past) leaves the old district's power station (the four stacks, x -720) as the line starts, runs east along the avenue's
+# lamp line (its centre, z 0, lamp height) and peels off into the cross streets on the way, so it reaches every street; its front
+# reaches the hero street on 'energy', where the rooms then light (the window wave). The camera flies back west over the avenue, so the
+# current comes toward it down the avenue. 'the token stream is a general form of intelligence': the amber streams keep falling into the
+# same street's windows beside it, the parallel drawn on the same streets; the current fades as the crane rises (it has been named and
+# compared; from there the two eras are shown as districts).
+_ES = [-700.0, 10.0, -330.0]; _EA = [-640.0, 7.0, 0.0]; _EH = [700.0, 7.0, 0.0]   # stills (r16, 62.6 s): ending at the hero block put the current 3.5 m under the lens as the fly-back passed over the avenue; it ends at the cross street west of the block
+_ES = [-760.0, 7.0, 0.0]   # stills (r16, 64.5 s): a bend from the stacks (z -330) onto the avenue read as a hook from the avenue camera, so the current starts in the old district where the avenue begins, under the glowing sky of the power station, and runs straight
+_epaths = [{"points": [_ES, _EA, [0.0, 7.0, 0.0], _EH], "share": 6, "why": "the trunk: from the old district along the avenue's lamp line to the hero street"}]
+# stills (r16, 64.5-66.5 s): branches into cross streets turned into loops at the trunk (the path's rounded corners seen end-on), so the
+# current is one trunk; that it reaches every street is shown by the lamps of every street brightening as it arrives (city lights gain)
+
+sys.path.insert(0, ROOT + "tools/author"); import camsim
+_te0, _te1 = camsim.resolve("@power.electron"), camsim.resolve("@power.energy")
+_eL = sum(dist(_epaths[0]['points'][i], _epaths[0]['points'][i+1]) for i in range(3))
+electron = {"id": "electron", "count": 2400, "color": "#b9c9ea", "hot": "#e6eeff", "size": 1.0, "streak": 0.06, "maxStreak": 8.0,
+  "gain": [[0, 0], ["@power.electron", 0], ["@power.electron+0.3", 0.5, "sine"], ["@stream.intelligence:end", 0.5], ["@humanity.machines", 0, "sine"]],
+  "gain_why": "on with the line that names it; gone as the crane rises over 'So humanity, with its machines', where the two eras become two districts",
+  "t0": round(_te0 - 0.2, 2), "near": [[0, [14.0, 30.0]]], "near_why": "r16 stills (63.4 s): the current passed 12 m from the lens as the camera left the street, a blurred white bar at the frame edge; motes nearer than 14-30 m fade", "start": {"kind": "ball", "center": _ES, "radius": 2, "alpha": 0},
+  "phases": [{"id": "current", "at": "@power.electron", "mode": "stream", "agents": [0, 2400], "paths": _epaths, "lanes": 5, "radius": 1.2,
+              "speed": round(_eL/(_te1 - _te0), 1), "speed_why": "the front reaches the hero street on 'energy' (%.2f s after 'electron'): electricity is the fastest thing in the film" % (_te1 - _te0),
+              "slow": {"last": 1.0, "speed": round(_eL/(_te1 - _te0), 1)}, "loop": True, "edge": 0.02, "arrive": 0.15, "alpha": 1}],
+  "flock": {"k": 7, "cell": 9, "speed": [10, 15], "turn": 2.2, "separate": 30, "align": 2.6, "cohere": 0.1, "centroid": -0.01, "flat": 1.0, "bound": 0.8, "sep": 11.0, "why": "unused (the current only streams); speed 10-15 m/s; turn rate at most 2.2 rad/s"},
+  "core": 0.3, "soft": 0.8,
+  "why": "beat 19, 'the electron stream': a current, drawn with the same stream grammar as the tokens but in the cold colour of electricity, from the power station into every street"}
+world['populations'] = [p for p in world['populations'] if p['id'] != 'electron'] + [electron]
+_fg = next(pl for pl in plates if pl['id'] == 'factory_glow')
+_fg['opacity'] = [[0, 0], ["@power.electron", 0], ["@power.electron+0.8", 0.55, "inout"], ["@stream.token+1.0", 0.55], ["@stream:end", 0, "inout"]]
+_fg['opacity_why'] = "round 16: the power station's sky glows as the current leaves it, on 'electron'"
 # ---------------- camera ----------------
 cam = world['camera']
 pos, tgt = cam['pos'], cam['target']
@@ -221,8 +252,26 @@ key(pos, "@search.answer:end+0.35", add(P(0), [0, 0, -0.25]), "sine"); key(tgt, 
 key(pos, "@voice.voice+0.3", P(1), "sine"); key(tgt, "@voice.voice+0.3", T(1), "sine")
 key(pos, "@voice.text:end+0.45", add(P(1), [0, 0, -0.2]), "sine"); key(tgt, "@voice.text:end+0.45", T(1), "sine")
 key(pos, "@voice.document+0.45", P(2), "sine"); key(tgt, "@voice.document+0.45", T(2), "sine")
-key(pos, "@voice.summary:end+0.6", add(P(2), [0, 0, -0.2]), "sine"); key(tgt, "@voice.summary:end+0.6", T(2), "sine")
-key(pos, "@lang.written+0.2", P(3), "sine"); key(tgt, "@lang.written+0.2", T(3), "sine")
+key(pos, "@hours:start-0.1", add(P(2), [0, 0, -0.2]), "sine"); key(tgt, "@hours:start-0.1", T(2), "sine")
+# round 16 (Hadi, Dec 20: the motion graphics must play along with the words; script v6 adds 'Millions of hours of speech become text.
+# Billions of searches are answered in written words.'): one job, multiplied. The camera steps back from shop 3 over the whole of
+# 'Millions of hours of speech become text' (2.0 s, 8.3 to 30 m: 0.64 of depth per second, under the act's 0.8) until the shop's
+# building fills the frame, 4 floors of windows over the four shops, and every window in it does the job the line names (FACADE_JOBS,
+# below); it holds through 'Billions of searches are answered in written words' with a 0.6 m push, then goes in to shop 4 as
+# 'Words written' is said (2.0 s, 0.62 of depth per second), where one of those jobs is shown up close again.
+WIDE_F = [HERO_X, 14.0, GLASS_Z + 30.0]; WIDE_FT = [HERO_X, 14.0, GLASS_Z]   # 40 deg vertical: 21.8 x 38.8 m of facade, y 3.1-24.9 (shop sills to the top floor)
+import camsim as _cs16
+def geo_move(ra, rb, pA, gA, pB, gB):
+    # distance to the glass changes geometrically (even depth rate, glide-eased ends); x, y and the look-at point follow the same fraction
+    ta, tb = _cs16.resolve(ra), _cs16.resolve(rb); n = int(round((tb - ta)*15)); dA, dB = pA[2] - GLASS_Z, pB[2] - GLASS_Z
+    for k in range(1, n + 1):
+        e = _cs16.EASE['glide'](k/n); d = dA*(dB/dA)**e; f = (d - dA)/(dB - dA)
+        pp = [pA[0] + (pB[0] - pA[0])*f, pA[1] + (pB[1] - pA[1])*f, GLASS_Z + d]; gg = [gA[i] + (gB[i] - gA[i])*f for i in range(3)]
+        lbl = round(ta + (tb - ta)*k/n, 3)   # film time from the word refs (the authoring re-runs when the take changes)
+        key(pos, lbl, pp if k < n else pB, "linear"); key(tgt, lbl, gg if k < n else gB, "linear")
+geo_move("@hours:start-0.1", "@hours:end+0.4", add(P(2), [0, 0, -0.2]), T(2), WIDE_F, WIDE_FT)
+key(pos, "@billions:end-0.55", add(WIDE_F, [0, 0, -0.6]), "sine"); key(tgt, "@billions:end-0.55", WIDE_FT, "sine")
+geo_move("@billions:end-0.55", "@lang.written+0.25", add(WIDE_F, [0, 0, -0.6]), WIDE_FT, P(3), T(3))
 # round 7 (review B3: the old pull-back ended looking east, so the factory that 'one current could run' was never in frame).
 # Electricity is shown as the avenue: its street lights are the grid, and they run west, out of the lit street, to the old factory
 # district on the horizon. The camera leaves the last shop by flying back along the avenue: it steps out to the avenue's middle
@@ -279,7 +328,7 @@ if __import__("os").environ.get("CR_A", "@stream.stream:end+0.3") == "@stream.in
 # wide frame (CR_WK) measured worse or no better, so both stay off. Both S17 captions are now fixed to the screen (below), so nothing
 # read moves while the city turns under it.
 import os as _os
-_A = _os.environ.get("CR_A", "@stream.intelligence"); _B = _os.environ.get("CR_B", "@minds.power#2")
+_A = _os.environ.get("CR_A", "@stream.general+0.3"); _B = _os.environ.get("CR_B", "@think")   # round 16 (beats 21-22): it starts where the fly-back lands, rises over 'So humanity ... at this scale' until the whole city is in frame, and stops as 'Think about it' is said: the held beat
 _al, _be = float(_os.environ.get("CR_AL", "1")), float(_os.environ.get("CR_BE", "1"))
 _eh, _ex = float(_os.environ.get("CR_QH", "2.4")), float(_os.environ.get("CR_QX", "2.0")); _TG = _os.environ.get("CR_TG", "old"); _TY = _os.environ.get("CR_TY", "0") == "1"
 _WK = float(_os.environ.get("CR_WK", "1"))
@@ -303,7 +352,7 @@ for _k in range(1, _m + 1):
         if _TY: _g[1] = CUt[1] + (WIDEt[1] - CUt[1])*_u   # round 15 (r14 review B1 fix 1): the look-at point stays on the ground while the camera climbs
     key(pos, _lbl, _p if _k < _m else WIDEp, "linear")
     key(tgt, _lbl, _g if _k < _m else WIDEt, "linear")
-key(pos, "@minds.power#2:end+0.3", WIDEp, "linear"); key(tgt, "@minds.power#2:end+0.3", WIDEt, "linear")
+key(pos, "@minds.power#2:end+0.3", add(WIDEp, [-6.0, -2.0, -8.0]), "sine"); key(tgt, "@minds.power#2:end+0.3", WIDEt, "sine")   # round 16: a 10 m push over the two eras (a third of a percent of the depth per second), so the held frame stays alive while it is read
 cam['why'] = cam['why'] + (" Act 2: it tilts down from the month as the streams fall, cuts late in the paragraph break to 22 m from the block of four windows as the streams fall into the frame beside them, and comes in to it, "
   "holds still while the four jobs are written one after another, pulls up and back while electricity lights the rooms around the street and the old factory district, "
   "drifts over the lit city while tokens are compared to that current, and rises slowly over the whole of 'Tokens are becoming...' to the widest frame, so both eras are in one frame for 'hands' and 'minds'. "
@@ -345,13 +394,55 @@ kids.append({"type": "pin", "id": "w2-in", "at3d": [WINS[1][0], round(WINS[1][1]
   "why": "shop 2, a voice: the spoken words as a cream waveform (24 bars, 720 px), drawn left to right while 'a voice' is said, on the line the person's words take in the other windows; its envelope follows the words below (one cluster per word), not noise"})
 kids.append(glass("w2-out", 1, YO, "amber", spoken([("Running", s('voice', 'text')), ("ten", s('voice', 'text') + 0.18), ("minutes", s('voice', 'text') + 0.36), ("late.", s('voice', 'text') + 0.54)]),
   "shop 2: the same words as text, in amber", t_out="@voice.text:end+0.8"))
-kids.append(glass("w3-in", 2, 1.15, "must", typed("Residential lease", s('voice', 'long'), 0.2), "shop 3, a long document: names the lease on the desk behind the glass", t_out="@voice.summary:end+0.95"))
+kids.append(glass("w3-in", 2, 1.15, "must", typed("Residential lease", s('voice', 'long'), 0.2), "shop 3, a long document: names the lease on the desk behind the glass", t_out="@hours:start+0.1"))
 for j, (line, word, dt) in enumerate([("12-month lease", 'summary', 0.0), ("Rent due on the 1st", 'summary', 0.3), ("60 days' notice", 'summary', 0.6)]):
     kids.append(glass("w3-out%d" % j, 2, round(0.45 - 0.49*j, 2), "amber", typed(line, s('voice', word) + dt, 0.035),
-      "shop 3: the summary, three one-line terms, written as 'a summary' is said; they are clauses 1, 2 and 5 printed on the lease asset (term, rent day, notice)", t_out="@voice.summary:end+0.95"))
+      "shop 3: the summary, three one-line terms, written as 'a summary' is said; they are clauses 1, 2 and 5 printed on the lease asset (term, rent day, notice)", t_out="@hours:start+0.1"))
 kids.append(glass("w4-in", 3, YI, "must", typed("Where is the train station?", s('lang', 'written'), 0.09), "shop 4: words written in one language (cream)"))
 kids.append(glass("w4-out", 3, YO, "amber", spoken([(w, s('lang', 'read') + 0.12*i) for i, w in enumerate("¿Dónde está la estación de tren?".split())]),
   "shop 4: read in another, written in amber as 'are read in another' is spoken"))
+# ---------------- round 16: beats 16-17, every window of the shop's building does the job the line names ----------------
+# 'Millions of hours of speech become text': in each window a cream waveform (a person's voice, the same mark as shop 2) is drawn and
+# turns into two amber lines of writing (machine output); the windows take it up one after another outward from the four shops, so the
+# count grows while the camera steps back ('millions'). 'Billions of searches are answered in written words': each window clears and
+# takes a short cream line ending in a question mark's dot (a person's search, as typed in shop 1) and then three amber lines under it
+# (the written answer), again outward from the shops. The marks are texture (no words to read at 83 px a window); what is read is the
+# narration. Order: by distance from the middle of the shop row, so it spreads from where the jobs were first shown.
+FACADE_JOBS = []
+_fx0 = HERO_X - HERO_W/2
+for _fl in range(3, 7):
+    for _cl in range(15):
+        FACADE_JOBS.append(([round(_fx0 + (_cl + 0.5)*3.0, 2), round(_fl*3.4 + 0.53*3.4, 2)], 1.0, "u%d_%d" % (_fl, _cl)))
+for _k in range(3):   # shops 1-3 (shop 4 is kept clear for the line written there next)
+    FACADE_JOBS.append(([WINS[_k][0], WINS[_k][1] + 0.3], 2.3, "s%d" % _k))
+FACADE_JOBS.sort(key=lambda j: math.hypot(j[0][0] - GRID[0], (j[0][1] - WIN_Y)*1.3))
+_tH0, _tH1 = camsim.resolve("@hours:start+0.45"), camsim.resolve("@hours:end+0.1")
+_tB0, _tB1 = camsim.resolve("@billions:start+0.25"), camsim.resolve("@billions:end-0.5")
+_CR, _AM = "#f3e7d3", "#f7d29b"
+_wenv = [0.35, 0.8, 0.55, 1.0, 0.45, 0.7, 0.3]
+_N = len(FACADE_JOBS)
+for _i, (_xy, _sc, _nm) in enumerate(FACADE_JOBS):
+    _u = (_i/(_N - 1))**0.8
+    th = round(_tH0 + (_tH1 - _tH0)*_u, 3); tb = round(_tB0 + (_tB1 - _tB0)*_u, 3)
+    _q = lambda v: round(v*_sc, 1)
+    els = []
+    for _j, _e in enumerate(_wenv):   # the voice: 7 bars, drawn left to right in 0.28 s
+        _h = 96*_e
+        els.append({"type": "rect", "box": [_q(-104 + 32*_j), _q(-40 - _h/2), _q(16), _q(_h)], "radius": _q(8), "fill": _CR,
+                    "in": {"at": round(th + 0.04*_j, 3), "dur": 0.12, "preset": "fade"}, "out": {"at": round(th + 0.55, 3), "dur": 0.2}})
+    for _j, _w in enumerate([208, 150]):   # ... becomes two lines of text, where the voice was
+        els.append({"type": "rect", "box": [_q(-104), _q(-62 + 44*_j), _q(_w), _q(16)], "radius": _q(8), "fill": _AM,
+                    "in": {"at": round(th + 0.6 + 0.12*_j, 3), "dur": 0.2, "preset": "fade"}, "out": {"at": tb, "dur": 0.15}})
+    els.append({"type": "rect", "box": [_q(-104), _q(-92), _q(120), _q(16)], "radius": _q(8), "fill": _CR,   # the search, typed
+                "in": {"at": round(tb + 0.15, 3), "dur": 0.15, "preset": "fade"}, "out": {"at": "@lang.written+0.4", "dur": "quick"}})
+    els.append({"type": "rect", "box": [_q(28), _q(-92), _q(16), _q(16)], "radius": _q(8), "fill": _CR,
+                "in": {"at": round(tb + 0.3, 3), "dur": 0.12, "preset": "fade"}, "out": {"at": "@lang.written+0.4", "dur": "quick"}})
+    for _j, _w in enumerate([208, 186, 120]):   # the written answer, line by line
+        els.append({"type": "rect", "box": [_q(-104), _q(-40 + 38*_j), _q(_w), _q(16)], "radius": _q(8), "fill": _AM,
+                    "in": {"at": round(tb + 0.5 + 0.12*_j, 3), "dur": 0.2, "preset": "fade"}, "out": {"at": "@lang.written+0.4", "dur": "quick"}})
+    kids.append({"type": "pin", "id": "fj-" + _nm, "at3d": [_xy[0], _xy[1], GLASS_Z + 0.12], "scaleWithDepth": REF, "pinned": els,
+                 "why": "beats 16-17 (window %d of %d to take up the job): a voice becomes text on 'Millions of hours of speech become text', "
+                        "then a search is answered in writing on 'Billions of searches are answered in written words'" % (_i + 1, _N)})
 def screen(id, tier, y, txt, t_in, t_out, why, x=960, wrap=None, align=None, backing=None):
     ex = {}
     if backing: ex["backing"] = backing
@@ -359,12 +450,12 @@ def screen(id, tier, y, txt, t_in, t_out, why, x=960, wrap=None, align=None, bac
     if align: ex["style"] = {"align": align}
     return {"type": "text", "id": id, "tier": tier, "at": [x, y], "text": txt, **ex, "in": {"at": t_in, "dur": "std", "preset": "rise"}, "out": {"at": t_out, "dur": "quick"}, "why": why}
 kids += [
-  screen("s15-e", "cold", 150, "electricity · one current", "@stream.general", "@stream.intelligence:end+0.15", "S15: names what the brightening street lights are, while the line about electricity is said; upper left, clear of the city's centre. Round 7: shortened to the comparison itself (the narration says the uses), so it ends at x 870, left of the streams that fall into the street (x 1300); it waits until the camera has pulled back far enough that those streams are right of it (while the camera is close they fill the frame). Round 11 (r10 review B5: 'current' measured 3.0-3.3:1 over the pink sky): a feathered dark backing, as on the glass, for at least 4.5:1", x=150, align="left", backing={"fill": "rgba(6,8,14,0.6)", "pad": [30, 14], "feather": 26}),
-  screen("s15-t", "amber", 240, "tokens · one stream", "@stream.form", "@stream.intelligence:end+0.15", "S15: the other half of the comparison, under it, in the token colour, as 'Tokens are becoming something like that' is said; round 11: the same backing as the line above", x=150, align="left", backing={"fill": "rgba(6,8,14,0.6)", "pad": [30, 14], "feather": 26}),
+  screen("s15-e", "cold", 150, "the electron stream · energy", "@power.electron", "@stream.intelligence:end+0.15", "S15: names what the brightening street lights are, while the line about electricity is said; upper left, clear of the city's centre. Round 7: shortened to the comparison itself (the narration says the uses), so it ends at x 870, left of the streams that fall into the street (x 1300); it waits until the camera has pulled back far enough that those streams are right of it (while the camera is close they fill the frame). Round 11 (r10 review B5: 'current' measured 3.0-3.3:1 over the pink sky): a feathered dark backing, as on the glass, for at least 4.5:1", x=150, align="left", backing={"fill": "rgba(6,8,14,0.6)", "pad": [30, 14], "feather": 26}),
+  screen("s15-t", "amber", 240, "the token stream · intelligence", "@stream.token", "@stream.intelligence:end+0.15", "S15: the other half of the comparison, under it, in the token colour, as 'Tokens are becoming something like that' is said; round 11: the same backing as the line above", x=150, align="left", backing={"fill": "rgba(6,8,14,0.6)", "pad": [30, 14], "feather": 26}),
   {"type": "pin", "id": "s17-phys", "at3d": [-291, 0, -232], "at3d_why": "round 11: the wide frame now looks north-west (B2) and the old district stands far up and left (592, 427), so the caption stands on the ground just under it in the frame, about (560, 520); earlier: round 10: the lower wide shot (r9 review B2) puts x -820 at 390 px, so the 848 px caption crossed title-safe (r10 text check); at -610, the street just east of the old district and 110 m from its stacks, it stands at about 530 px, wholly inside", "in": {"at": "@minds.physical", "dur": "std", "preset": "fade"}, "in_why": "round 11 (r10 review B2: it came 2.2 s after 'hands' was said): it now comes on 'hands', riding the district as the camera rises; earlier: round 9: the caption waits until the wide camera move has nearly landed (it ends at 'something' + 0.7), because the old district stands left of the frame until then (r9 text check: at 'start' it showed outside title-safe); the two captions then come as a pair, hands first, minds on 'reach'", "out": {"at": "@minds.power#2:end+0.3", "dur": "quick"},
-   "pinned": [{"type": "text", "tier": "cold", "at": [0, 0], "text": "the strength of our hands", "style": {"align": "center"}, "backing": "rgba(6,8,14,0.62)"}], "why": "S17: a caption on the near edge of the old industrial district (where the current ran the factories), as 'the strength of our hands' is said. Round 7: both S17 captions follow one rule, ground level on the same street line (z 120) under their own district, so they read as a left/right pair (past/present) with 70 px between them instead of floating over the sky and nearly touching"},
+   "pinned": [{"type": "text", "tier": "cold", "at": [0, 0], "text": "physical power", "style": {"align": "center"}, "backing": "rgba(6,8,14,0.62)"}], "why": "S17: a caption on the near edge of the old industrial district (where the current ran the factories), as 'the strength of our hands' is said. Round 7: both S17 captions follow one rule, ground level on the same street line (z 120) under their own district, so they read as a left/right pair (past/present) with 70 px between them instead of floating over the sky and nearly touching"},
   {"type": "pin", "id": "s17-cog", "at3d": [699, 0, -418], "at3d_why": "round 14: the wide frame is lower and nearer (crane re-blocked), and at [900, 0, -450] the caption centre fell at (1688, 785), so its right end left the frame (r14 stills, 70.5 s); [699, 0, -418] puts it at (1373, 715) again, inside the honey disc as it spreads; earlier: round 11: on the token district's near edge in the new wide frame, about (1373, 715), 260 px below the hands caption so the two read as two lines; earlier: round 8 (r7 review B2: the two captions sat on one line, 45 px apart, and read as one sentence): the minds caption stands 420 m further into the east district (round 10: 70 m west, at x 690, so its right edge stays inside title-safe in the lower wide shot), 116 px higher in the frame (605 against 721 at 69 s), so each caption is over its own district and the two read as two lines; the farther place suits 'reach'", "in": {"at": "@minds.cognitive", "dur": "std", "preset": "fade"}, "out": {"at": "@minds.power#2:end+0.3", "dur": "quick"},
-   "pinned": [{"type": "text", "tier": "amber", "at": [0, 0], "text": "the reach of our minds", "style": {"align": "center"}, "backing": "rgba(6,8,14,0.62)"}], "why": "S17: the caption on the near edge of the east district the token streams went into, as 'the reach of our minds' is said; same street line as the hands caption (see s17-phys)"},
+   "pinned": [{"type": "text", "tier": "amber", "at": [0, 0], "text": "cognitive power", "style": {"align": "center"}, "backing": "rgba(6,8,14,0.62)"}], "why": "S17: the caption on the near edge of the east district the token streams went into, as 'the reach of our minds' is said; same street line as the hands caption (see s17-phys)"},
 ]
 a2 = {"type": "group", "id": "a2", "chapter": "Work", "time": ["@where.And", "@begin:start"], "children": kids,
   "why": "Act 2 words: on the glass, what a person gave (cream) and what the tokens gave back (amber), each written as it is spoken; then only the scales and names the narration says."}
