@@ -52,6 +52,13 @@ whose picture the change touches). For each unit, every beat, SCENE and UNIT ver
 and a PASS that follows a FAIL must cite that FAIL and list fixed findings, with no waiver language
 (video_build/tools/verdict_rules.py). Any FAIL / UNCITED / missing scene or unit verdict -> REFUSED.
 
+STRETCH SCOPE (Hadi 2026-12-20 14:03, one stretch at a time; stretch 1 = B046-B050): a scene-changing
+manifest may instead name "stretch": {"beats": ["B046",...,"B050"], "scenes": ["U4-SCENE","U5-SCENE"]}
+(top-level "beats"/"scenes" also accepted). The gate then judges exactly those beats and scenes by the
+same rule; beats/units outside the named scope are not consulted, so uncited B051-B056 cannot block a
+stretch-1 publish. When "stretch" is present it is the scope and "units" is not consulted. The
+whole-unit gate is unchanged for manifests that name units.
+
 Usage: live_promote.py check <manifest.json> | --selftest
 """
 import hashlib, json, os, re, shutil, subprocess, sys, tempfile
@@ -77,14 +84,26 @@ def verdict_errors(m, vd=None, rl=None):
     files = m.get("files", [])
     if not any(f.get("path", "").startswith(SCENES_PREFIX) for f in files):
         return []
-    units = m.get("units")
-    if not units:
-        return ["scene change without \"units\" (every unit whose picture it touches); verdict gate is mandatory"]
     if verdict_rules is None:
         return ["verdict_rules.py not found; verdict gate cannot run (fail closed)"]
+    kw = {k: v for k, v in (("vd", vd), ("rl", rl)) if v}
+    stretch = m.get("stretch")
+    if stretch is None and m.get("beats"):
+        stretch = {"beats": m.get("beats"), "scenes": m.get("scenes")}
+    if stretch is not None:
+        if not isinstance(stretch, dict) or not isinstance(stretch.get("beats"), list) \
+                or not stretch["beats"]:
+            return ['stretch scope must name "beats": ["B046", ...] (non-empty list); verdict gate is mandatory']
+        scenes = stretch.get("scenes") or []
+        if not isinstance(scenes, list):
+            return ['stretch "scenes" must be a list like ["U4-SCENE", "U5-SCENE"]']
+        return ["verdict: " + x for x in verdict_rules.stretch_refusals(stretch["beats"], scenes, **kw)]
+    units = m.get("units")
+    if not units:
+        return ['scene change without "units" or "stretch" scope (every unit/beat whose picture it touches); '
+                'verdict gate is mandatory']
     errs = []
     for u in units:
-        kw = {k: v for k, v in (("vd", vd), ("rl", rl)) if v}
         errs += ["verdict: " + x for x in verdict_rules.unit_refusals(u, **kw)]
     return errs
 
@@ -234,6 +253,36 @@ def selftest():
     ve = verdict_errors(dict(scn, units=["U4"]), V + "/", R + "/")
     print(f"{'ok' if not ve else 'FAIL'}: U4-UNIT-SR3 PASS citing SR2 + fix -> verdict gate clear {ve}")
     ok = not ve
+    # planted stretch cases (Hadi 2026-12-20 14:03, stretch 1 = B046-B050): named
+    # beats judged exactly; uncited unnamed B051 must not block; named FAIL /
+    # uncited / missing named beat refuses. Whole-unit gate unchanged above.
+    def wv(name, text):
+        open(os.path.join(V, name), "w").write(text)
+    wv("U4-B046-R14.md", "# Verdict U4-B046-HADI \u2014 FAIL\n- reviewed_at: 2026-12-20 13:59 EST\n")
+    wv("U4-B046-R15.md", "# Verdict U4-B046-R15 \u2014 PASS\n- reviewed_at: 2026-12-20 18:00 EST\n"
+       "- supersedes U4-B046-HADI FAIL\n- fixed_findings: one continuous zoom\n")
+    wv("U4-B047-R14.md", "# Verdict U4-B047-HADI \u2014 FAIL\n- reviewed_at: 2026-12-20 13:59 EST\n")
+    wv("U4-B048-R18.md", "# Verdict U4-B048-HADI \u2014 FAIL\n- reviewed_at: 2026-12-20 13:59 EST\n")
+    wv("U4-B048-R19.md", "# Verdict U4-B048-R19 \u2014 PASS\n- reviewed_at: 2026-12-20 18:00 EST\n- looks smooth\n")
+    wv("U5-B049-R3.md", "# Verdict U5-B049-R3 \u2014 PASS\n- reviewed_at: 2026-12-20 18:00 EST\n")
+    wv("U5-B050-R3.md", "# Verdict U5-B050-R3 \u2014 PASS\n- reviewed_at: 2026-12-20 18:00 EST\n")
+    wv("U5-B051-R2.md", "# Verdict U5-B051 \u2014 PASS\n- reviewed_at: 2026-12-19 21:33 EST\n"
+       "- structural note, not a beat-picture fail\n")
+    s1 = {"beats": ["B046", "B049", "B050"], "scenes": ["U4-SCENE"]}
+    se = verdict_errors(dict(scn, stretch=s1), V + "/", R + "/")
+    vcases += [
+        ("stretch named beats PASS citing FAIL + scene PASS -> clear (uncited unnamed B051 ignored)", not se),
+        ("stretch named beat latest FAIL -> refused",
+         any("B047: FAIL" in e for e in verdict_errors(dict(scn, stretch={"beats": ["B046", "B047"]}), V + "/", R + "/"))),
+        ("stretch named beat uncited PASS -> refused",
+         any("B048: UNCITED" in e for e in verdict_errors(dict(scn, stretch={"beats": ["B048"]}), V + "/", R + "/"))),
+        ("stretch named beat missing verdict -> refused",
+         any("B099: NONE" in e for e in verdict_errors(dict(scn, stretch={"beats": ["B099"]}), V + "/", R + "/"))),
+        ("stretch empty beats -> refused",
+         bool(verdict_errors(dict(scn, stretch={"beats": []}), V + "/", R + "/"))),
+        ("top-level beats/scenes stretch form -> clear",
+         not verdict_errors(dict(scn, beats=["B046", "B049", "B050"], scenes=["U4-SCENE"]), V + "/", R + "/")),
+    ]
     for name, c in vcases:
         print(f"{'ok' if c else 'FAIL'}: {name}"); ok &= c
     for name, m, want in cases:
