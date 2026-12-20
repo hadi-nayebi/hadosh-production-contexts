@@ -1,0 +1,95 @@
+{
+ "concept": "C473",
+ "ask": "A-1466",
+ "rule": "Hadi 2026-12-19 15:22: reuse existing unit assets; never remake what exists (asset_reuse_gate.py)",
+ "units": {
+  "U1": {
+   "reused": 597,
+   "new": 0,
+   "total": 597
+  },
+  "U2": {
+   "reused": 768,
+   "new": 1,
+   "total": 769
+  },
+  "U3": {
+   "reused": 24,
+   "new": 0,
+   "total": 24
+  },
+  "U4": {
+   "reused": 97,
+   "new": 3,
+   "total": 100
+  },
+  "U5": {
+   "reused": 75,
+   "new": 53,
+   "total": 128
+  },
+  "U6": {
+   "reused": 2,
+   "new": 84,
+   "total": 86
+  },
+  "U7": {
+   "reused": 42,
+   "new": 77,
+   "total": 119
+  },
+  "U8": {
+   "reused": 0,
+   "new": 53,
+   "total": 53
+  }
+ },
+ "totals": {
+  "reused": 1605,
+  "new": 271,
+  "total": 1876
+ },
+ "basis": "pinned entries only (sha present); unpinned drafts excluded",
+ "sources": [
+  {
+   "path": "/home/hatch/workspace/section-zero/assets_line/out/unit-01/REGISTRY.json",
+   "sha256": "5bc5a6219e8dcadb30c675996298940894bcc0b6383f5f6d1f7baf0df02cf208",
+   "pinned_entries": 597
+  },
+  {
+   "path": "/home/hatch/workspace/section-zero/assets_line/out/unit-02/REGISTRY.json",
+   "sha256": "556c0291dbd066edb18fb3d87ee9b98d3d3cae822dd0e2afaac449bfd7760eaf",
+   "pinned_entries": 769
+  },
+  {
+   "path": "/home/hatch/workspace/section-zero/assets_line/out/unit-03/REGISTRY.json",
+   "sha256": "4d4969e4b4239a0b0956560cc5ccf1f862f4f6177b7c09107235fd705409c64a",
+   "pinned_entries": 24
+  },
+  {
+   "path": "/home/hatch/workspace/section-zero/assets_line/out/unit-04/REGISTRY.json",
+   "sha256": "af9edc4b003edbca719f8f74e8e2cb1f284f2aaf2b4cc38a05087bf3c9fd24a9",
+   "pinned_entries": 100
+  },
+  {
+   "path": "/home/hatch/workspace/section-zero/assets_line/out/unit-05/REGISTRY.json",
+   "sha256": "0ff0559abd8baad7b8068bdb64d16036a6b408ef314850305c804a653f7518a6",
+   "pinned_entries": 128
+  },
+  {
+   "path": "/home/hatch/workspace/section-zero/assets_line/out/unit-06/REGISTRY.json",
+   "sha256": "8ff0186e5cf3c5702c14adbe2e07493a555af72b80a9208aa5686cce25383819",
+   "pinned_entries": 86
+  },
+  {
+   "path": "/home/hatch/workspace/section-zero/assets_line/out/unit-07/REGISTRY.json",
+   "sha256": "85a6d501689297cee8a59bcb244a241baa749a361e7f2fc78b61c66bc17161ab",
+   "pinned_entries": 119
+  },
+  {
+   "path": "/home/hatch/workspace/section-zero/assets_line/out/unit-08/REGISTRY.json",
+   "sha256": "cfb2d974889697fe5d731649dc4b643ecceadf0d50f96c080a10eed7b3d921c9",
+   "pinned_entries": 53
+  }
+ ]
+}

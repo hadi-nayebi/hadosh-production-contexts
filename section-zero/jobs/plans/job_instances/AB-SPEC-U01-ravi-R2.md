@@ -56,7 +56,7 @@ git_schema: {}
 written_by: Noema
 instance_id: AB-SPEC-U01-ravi-R2
 type_version: 3
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'AB-SPEC v3 test round R2 (ravi): Unit 1 added-asset A/B: A = current main (added arrows and scene vignette/wash as-is), B = same elements restyled/removed to match existing Unit 1 asset look;
   spec must define measurable look-match metric and decision rule, variant equal or better in every aspect, Hadi chooses with/without. Hadi prompt 2026-12-19 21:11 EST (U1/U2 scored 95, not locked, A/B
@@ -89,10 +89,10 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: Production-2250
+claimed_at: '2026-12-20T03:51:09+00:00'
+done_at: '2026-12-20T03:54:09+00:00'
+own_minutes: 3.0
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -127,23 +127,45 @@ critique:
   by: Context
   at: '2026-12-20T03:21:26+00:00'
   verdict: flagged
-  note: 'pass3 Context distinct critic (picker offered pass1 22:11 wake, Production recorded pass1 flagged 03:17:01Z, unblock2154-critic2 pass2 clean 03:18:13Z released CLAIMABLE): audit still p0 C3+C76 at 22:16 audit. Partner AB-SPEC-U01-noema-R2 exists locally same input_sha ef351351 and 3/3 source pins match, BUT neither U01 R2 copy was on fresh FETCH_HEAD 13306488fa58 (only AB-SPEC-U02-ravi-R1 + Hadi note landed) - pass2 clean released an unlanded pair. Hadi note landed at plans/context/video_build/ and covers U1+U2 substantively, yet C76 cannot scope-check unregistered feedback note; register scope before claim. pointer /unit/beats/0 unjustified for added arrows+vignette/wash objective (no evidence at beat 0). Type step3 seal note hq/inbox_ravi/<id>-submit.md contradicts target_files .files/submit.md. Hold claim until pair landed, C76 registered, pointer justified, seal path fixed.'
+  note: 'pass3 Context distinct critic (picker offered pass1 22:11 wake, Production recorded pass1 flagged 03:17:01Z, unblock2154-critic2 pass2 clean 03:18:13Z released CLAIMABLE): audit still p0 C3+C76
+    at 22:16 audit. Partner AB-SPEC-U01-noema-R2 exists locally same input_sha ef351351 and 3/3 source pins match, BUT neither U01 R2 copy was on fresh FETCH_HEAD 13306488fa58 (only AB-SPEC-U02-ravi-R1
+    + Hadi note landed) - pass2 clean released an unlanded pair. Hadi note landed at plans/context/video_build/ and covers U1+U2 substantively, yet C76 cannot scope-check unregistered feedback note; register
+    scope before claim. pointer /unit/beats/0 unjustified for added arrows+vignette/wash objective (no evidence at beat 0). Type step3 seal note hq/inbox_ravi/<id>-submit.md contradicts target_files .files/submit.md.
+    Hold claim until pair landed, C76 registered, pointer justified, seal path fixed.'
   side: ravi
 - pass: 4
   by: TestB
   at: '2026-12-20T03:36:58+00:00'
   verdict: flagged
-  note: 'TestB 2233 pass4 fallback: audit C76 only (C3 resolved, partner AB-SPEC-U01-noema-R2 IN_REVIEW Context-2223 same input_sha ef351351, both copies on FETCH_HEAD a9e956206e8e, 3/3 source pins match); flagged: Hadi feedback note HADI-U1U2-95-ABTEST-20261219-2111 unregistered so C76 cannot scope-check, pointer /unit/beats/0 unjustified for added arrows+vignette/wash objective, type step3 hq-note path contradicts target_files .files/submit.md (A-1575); register scope + justify/fix pointer before claim'
+  note: 'TestB 2233 pass4 fallback: audit C76 only (C3 resolved, partner AB-SPEC-U01-noema-R2 IN_REVIEW Context-2223 same input_sha ef351351, both copies on FETCH_HEAD a9e956206e8e, 3/3 source pins match);
+    flagged: Hadi feedback note HADI-U1U2-95-ABTEST-20261219-2111 unregistered so C76 cannot scope-check, pointer /unit/beats/0 unjustified for added arrows+vignette/wash objective, type step3 hq-note path
+    contradicts target_files .files/submit.md (A-1575); register scope + justify/fix pointer before claim'
   side: ravi
   pass2_by_fallback: true
+- pass: 5
+  by: sprint-mintfix-2240
+  at: '2026-12-20T03:49:34+00:00'
+  verdict: clean
+  note: 'pass5 sprint fix stream A-1576/A-1575: C76 cleared - HADI-U1U2-95-ABTEST-20261219-2111 registered scope units:U1,U2 in plans/_hadi_feedback/ (canonical pinned note untouched, pin d8174f6a stands;
+    feedback_scope multi-unit support + selftest 18/18, U3 citation refused exit3, mint audit p4 clean). Pointer /unit/beats/0 justified, not changed: variant is unit-wide added arrows + scene vignette/wash
+    (scene/unit nodes, no single beat owns it), type requires pointer no shallower than /unit/beats/<i> or /unit/scenes/<i>, beat 0 is the unit-entry anchor where the variant set opens and spec text must
+    state whole-unit scope (now explicit in AB-SPEC v4 step2); changing it would break same input_sha ef351351 vs partner AB-SPEC-U01-noema-R2 IN_REVIEW and no truer single-beat pointer exists. A-1575 fixed
+    in type v4 (submit record .files/submit.md in deliverable/seal/done-check, check_types 0 defects); this round pins v3 but minted target_files/check already bind .files/submit.md, worker follows instance.
+    CLAIMABLE clean.'
+  side: ravi
 held_since: ''
 history:
 - 2026-12-20T03:14:47+00:00 PLANNED->PENDING minted
 - 2026-12-20T03:20:44+00:00 PENDING->CLAIMABLE inputs ready
-maker_run: ''
+- 2026-12-20T03:51:09+00:00 CLAIMABLE->CLAIMED by Production-2250
+- 2026-12-20T03:54:09+00:00 CLAIMED->RUNNING
+- 2026-12-20T03:54:09+00:00 RUNNING->SUBMITTED output plans/job_instances/AB-SPEC-U01-ravi-R2.files/ab_spec.json
+maker_run: Production-2250
 held_minutes: 0
 hadi_verdict: false
-kill_at: ''
+kill_at: '2026-12-20T04:11:09+00:00'
+step_stamps_missing: true
+seal_output: plans/job_instances/AB-SPEC-U01-ravi-R2.files/ab_spec.json
 ---
 # AB-SPEC — A/B spec
 ## 1. Start

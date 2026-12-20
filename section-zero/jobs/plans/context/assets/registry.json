@@ -20953,6 +20953,33 @@
    "provenance": {
     "prior_use": "unit-03.json visual.assets pin; registered by scene/unit merge so build_gate C477 passes (file+sha verified on disk)"
    }
+  },
+  {
+   "id": "u04-b043-houseboat-plain",
+   "status": "registered",
+   "origin": "FIX-B043-HOUSEBOAT-20261219",
+   "medium": "image",
+   "kind": "image",
+   "role": "sprite",
+   "unit": "unit-04",
+   "asset_path": "section-zero/muse-polish/system/scenes/assets/unit-04/asset-u04-houseboat-plain/houseboat_plain_teal18.png",
+   "asset_sha256": "745a83581016fec19063dbe5df393693db636035e7f12b96f938d6d543a613d6",
+   "used_in": [
+    "U4/B043"
+   ],
+   "provenance": {
+    "prior_use": "recolor of existing houseboat18 Blender frame (assets/cut-parity/b036-040/houseboat18.png fc266cfa) to teal hull/cream cabin per U4 v7 P11/P12; same pose/camera/alpha, no home dressing; fragment asset id b043-houseboat"
+   },
+   "measured": {
+    "width": 420,
+    "height": 280
+   },
+   "review": {
+    "verdict": "review-pass",
+    "reviewer": "independent non-maker asset reviewer 49885099",
+    "reviewed_est": "2026-12-19 22:47",
+    "evidence_path": "hidden_files/assets_line/reviews/U4-b043-houseboat-plain-review-20261219.md"
+   }
   }
  ]
 }

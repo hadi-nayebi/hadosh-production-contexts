@@ -204,6 +204,16 @@ def main(argv=None):
     print("EXCEPTIONS (act on every one this wake)")
     for k, v in exc.items(): print(f"  {k:<10} {len(v):>3}  {', '.join(v[:8])}")
     print("NEXT: " + (f"refill {', '.join(refill)} first (OPS-INSTANCE-CREATE from the day plan)" if refill else "lanes full → run SYS-LENS / repairs"))
+    # C274/R-154 (Hadi 2026-12-19 22:27): objectively correct vs incorrect
+    # supervising, from census/lane numbers; act on every incorrect fix
+    # this wake. A flag, never a block on mint/approve/pickup (C439).
+    try:
+        import supervision_check
+        print("SUPERVISION (C274: correct vs incorrect, act on incorrect)")
+        for ok, line in supervision_check.audit(supervision_check.collect()):
+            print("  " + ("✅ " if ok else "❌ ") + line)
+    except Exception as e:
+        print(f"SUPERVISION unavailable: {e}")
     return 1 if exc["MALFORMED"] else 0
 
 if __name__ == "__main__": sys.exit(main())

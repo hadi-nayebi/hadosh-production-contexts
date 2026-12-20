@@ -50,6 +50,11 @@ Gates
      'none' at index 1). Applies to every run_kind, production included --
      derive_segment_fields() is the one derivation fill builders import.
 
+ (i) C473 asset reuse (Hadi 2026-12-19 15:22, A-1466): a fill declaring
+     an asset build (asset_id/asset_ids/assets_to_build/build_assets) that
+     remakes an asset already pinned in plans/context/assets/registry.json
+     refuses, every run_kind, unless variant_of names that pinned asset or
+     reuse_existing declares the pin. core/jobs/asset_reuse_gate.py.
  (h) fill identity (mint-mix batch 2026-12-19, A-1493/A-1513/A-1515/A-1525/
      A-1526): a clone fill kept the template unit's fills -- UNIT-PDF U11
      unit_num=9 + pdfscore.py 9, PDF-STAMP80 U11 unit_num='9' + input_space
@@ -866,10 +871,19 @@ def errors(tid, fill, root=".", reader=None, banned=None, fonts_of=pdf_fonts, te
     # The rest of MINTGATE is test-only.
     seg = segment_fill_errors(tid, fill, root)
     ident = fill_identity_errors(tid, fill, root, reader)
+    # (i) C473: remake of a pinned existing asset refuses at mint.
+    try:
+        import asset_reuse_gate as _arg
+        _reg = os.path.join(root, "plans", "context", "assets",
+                            "registry.json")
+        reuse = _arg.remake_errors(fill, [_reg]) \
+            if os.path.isfile(_reg) else []
+    except Exception as e:  # gate broken = refuse, never silently mint
+        reuse = [f"C473 asset_reuse_gate failed to run: {e}"]
     if str(fill.get("run_kind") or "") != "test":
-        return list(dict.fromkeys(seg + ident))
+        return list(dict.fromkeys(seg + ident + reuse))
     return list(dict.fromkeys(
-        seg + ident
+        seg + ident + reuse
         + input_exists_errors(tid, fill, root, reader)
         + chain_errors(tid, fill, root, reader)
         + banned_pdf_errors(tid, fill, root, banned, fonts_of, reader)

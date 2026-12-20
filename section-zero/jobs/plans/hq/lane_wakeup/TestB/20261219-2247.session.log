@@ -1,0 +1,13 @@
+session_id: TestB-20261219-2247-ed068fcc
+22:48:06 step 1 RUN git fetch muse/sz-jobs + asks seen/open/lens
+22:48:13 step 1 EXIT 0 fetch done
+22:48:15 step 2 EXIT 0 asks+lens read
+22:48:31 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2247 --side ravi --claim
+22:49:25 step 3 EXIT 4 picker
+22:49:52 step 4 RUN grep lifecycle IN_REVIEW/SUBMITTED + AB-SPEC-U01-ravi-R2 fm
+22:49:54 step 4 EXIT 0 owed scan
+22:50:36 DECIDE picked none exit4 sole candidate critique-gated, repeat A-1576, no new ask reworded
+22:50:36 step 5 RUN write TLDR 20261219-2247.md + jobcommit TLDR-B2247
+22:50:47 step 5 EXIT 0 TLDR written
+22:50:47 step 6 RUN python3 plans/context/jobcommit.py TLDR-B2247 wakeup --files TLDR sessionlog --author ravi
+22:50:54 step 6 EXIT 0 jobcommit queued

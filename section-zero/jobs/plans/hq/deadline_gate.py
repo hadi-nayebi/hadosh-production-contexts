@@ -145,10 +145,17 @@ def queues(instances=DEFAULT_INSTANCES):
         state = m.group(1).upper()
         for name, states in QUEUE_OF:
             if state in states:
-                ts = re.search(r"^(?:held_since|minted_at|created_at|updated_at|created|updated):\s*['\"]?(20\d\d-\S+)",
+                ts = re.search(r"^(?:held_since|submitted_at|claimed_at|minted_at|created_at|updated_at|created|updated):\s*['\"]?(20\d\d-\S+)",
                                head, re.M)
-                iid = re.search(r"^(?:instance_id|id):\s*['\"]?(20\d\d-\S+)", head, re.M)
-                out[name].append((ts.group(1).strip(chr(39)+chr(34)) if ts else "~",
+                iid = re.search(r"^(?:instance_id|id):\s*['\"]?([A-Za-z0-9_.\-]+)",
+                                head, re.M)
+                if ts:
+                    when = ts.group(1).strip(chr(39) + chr(34))
+                else:  # no stamp in file: file mtime is the age floor
+                    when = datetime.datetime.fromtimestamp(
+                        os.path.getmtime(path), datetime.timezone.utc
+                    ).strftime("%Y-%m-%dT%H:%M:%SZ") + "(mtime)"
+                out[name].append((when,
                                   iid.group(1) if iid else
                                   os.path.basename(path)[:-3]))
                 break
@@ -217,9 +224,9 @@ def selftest():
                             ("A-2", "IN_REVIEW", "2026-12-19T09:00"),
                             ("B-1", "CLAIMABLE", "2026-12-19T11:00"),
                             ("C-1", "DONE", "2026-12-19T08:00")]:
-            open(os.path.join(inst, iid + ".md"), "w").write(
-                f"---\nstatus: draft-for-review\nid: {iid}\n"
-                f"lifecycle: {lc}\nminted_at: {ts}\n---\n")
+            open(os.path.join(inst, "file-" + iid + ".md"), "w").write(
+                f"---\nstatus: draft-for-review\ninstance_id: {iid}\n"
+                f"lifecycle: {lc}\nsubmitted_at: {ts}\n---\n")
         lines, total = queues_lines(inst)
         ok(total == 3, "queues count open only")
         ok(any("waiting-review: 2" in l and "oldest A-2" in l
@@ -258,16 +265,22 @@ def main(argv=None):
         print(msg)
         return code
     if a.cmd == "set":
-        parse_iso(a.until)
-        json.dump({"active": {"id": a.id, "what": a.what,
-                              "until": a.until,
-                              "owner_job": a.owner_job}},
-                  open(a.record, "w"), indent=1)
+        if parse_iso(a.until) <= datetime.datetime.now(
+                datetime.timezone.utc):
+            print(f"REFUSE set: --until {a.until} is not in the future")
+            return 2
+        with open(a.record, "w") as f:
+            json.dump({"active": {"id": a.id, "what": a.what,
+                                  "until": a.until,
+                                  "owner_job": a.owner_job}}, f, indent=1)
+            f.write("\n")
         print(f"deadline {a.id} active until {a.until}: {a.what} "
               f"(report jobs refuse; mint/approve/pickup continue)")
         return 0
     if a.cmd == "clear":
-        json.dump({"active": None}, open(a.record, "w"), indent=1)
+        with open(a.record, "w") as f:
+            json.dump({"active": None}, f, indent=1)
+            f.write("\n")
         print("deadline cleared: report jobs allowed")
         return 0
     if a.cmd == "status":
