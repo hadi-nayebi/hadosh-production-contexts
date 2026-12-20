@@ -28,10 +28,14 @@ now that was prose only. This gate makes it checkable:
   feedback_scope.py brief-check --unit U9 (--brief FILE | --brief-text TEXT)
                      [--part U9-P3] [--plans DIR] [--root DIR ...]
       Refuse (exit 3) a worker brief that cites a feedback note whose
-      scope does not cover the target unit: a unit:U8 / part:U8-P30 /
-      inferred-unit-8 note cited for U9 is refused; general, same-unit
-      and same-part citations pass. An untagged note with no inferable
-      unit is refused too: unknown scope never carries across units.
+      scope does not cover the target unit: a unit:U8 / part:U8-P30 note
+      cited for U9 is refused; general, same-unit and same-part citations
+      pass. An untagged note is refused wherever cited (C458 closure
+      2026-12-19: tagging is the gate, inference is only a hint). A bare
+      basename shared by several notes (HADI_DESCRIPTION.md in unit-09
+      and unit-10) is refused as ambiguous; cite the unit path.
+      Wired into the mint path as mint_critique C76 (audit of every open
+      instance: objective/title/source paths/brief+prompt files).
       Citations are note filenames (or paths ending in them) appearing
       in the brief text. Exit 0 = brief clean, 2 = usage.
 
@@ -137,6 +141,8 @@ def scope_covers(scope, inferred_unit, target_unit, target_part=None):
         return True, "general"
     if scope and scope.startswith("unit:"):
         u = int(scope[6:])
+        if target_unit is None:
+            return False, f"scope unit:U{u} cited with no target unit named"
         return (u == target_unit), f"scope unit:U{u} vs target U{target_unit}"
     if scope and scope.startswith("part:"):
         pid = scope[5:]
@@ -148,32 +154,82 @@ def scope_covers(scope, inferred_unit, target_unit, target_part=None):
         return False, f"part-scoped {pid} does not cover U{target_unit}" + \
                       (f"/{target_part}" if target_part else "")
     if inferred_unit is not None:
-        return (inferred_unit == target_unit), \
-               f"untagged, inferred unit:U{inferred_unit} vs target U{target_unit}"
+        return False, (f"untagged (inferred unit:U{inferred_unit}); "
+                       "scope tag required, untagged never carries")
     return False, "untagged, scope unknown (never carries across units)"
 
 
-def brief_check(brief_text, target_unit, target_part=None, plans=None, roots=None):
-    notes = {os.path.basename(p): note_scope(p) for p in discover(plans, roots)}
-    cited = [name for name in notes if name in brief_text]
-    # Also catch cited HADI*.md filenames that resolve to no known note:
-    # an unresolvable feedback citation cannot be scope-checked.
-    unknown = sorted(set(re.findall(r"[A-Za-z0-9._-]*HADI[A-Za-z0-9._-]*\.md", brief_text))
-                     - set(notes))
-    rc = 0
-    for name in sorted(cited):
-        n = notes[name]
+_NOTES_CACHE = {}
+
+
+def _notes(plans=None, roots=None):
+    """note_scope dicts for discover(), cached on path+mtime+size so the
+    mint audit can call this per instance without re-reading every note."""
+    paths = discover(plans, roots)
+    sig = []
+    for pth in paths:
+        try:
+            st = os.stat(pth)
+            sig.append((pth, st.st_mtime_ns, st.st_size))
+        except OSError:
+            sig.append((pth, None, None))
+    key = (plans, tuple(roots or ()), tuple(sig))
+    if key not in _NOTES_CACHE:
+        _NOTES_CACHE.clear()
+        _NOTES_CACHE[key] = [note_scope(pth) for pth in paths]
+    return _NOTES_CACHE[key]
+
+
+def brief_violations(brief_text, target_unit, target_part=None,
+                     plans=None, roots=None):
+    """[(citation, ok, why)] for every feedback note cited in brief_text.
+    Citations are note basenames or paths ending in them; a path citation
+    (unit-09/HADI_DESCRIPTION.md) resolves that copy, a bare basename
+    shared by several notes is ambiguous and refused. Unknown HADI*.md
+    citations are refused: they cannot be scope-checked."""
+    by_base = {}
+    for n in _notes(plans, roots):
+        by_base.setdefault(os.path.basename(n["path"]), []).append(n)
+    out = []
+    for name in sorted(by_base):
+        if name not in brief_text:
+            continue
+        cands = by_base[name]
+        if len(cands) > 1:
+            cited = [n for n in cands
+                     if n["path"].replace(os.sep, "/") in brief_text
+                     or "/".join(n["path"].replace(os.sep, "/").split("/")[-2:])
+                     in brief_text]
+            if len(cited) != 1:
+                out.append((name, False,
+                            f"ambiguous citation: {len(cands)} notes named "
+                            f"{name}; cite the unit path"))
+                continue
+            cands = cited
+        n = cands[0]
         if n["error"]:
-            print(f"REFUSED brief cites {name}: {n['error']}"); rc = 3; continue
-        ok, why = scope_covers(n["scope"], n["inferred_unit"], target_unit, target_part)
+            out.append((name, False, n["error"]))
+            continue
+        ok, why = scope_covers(n["scope"], n["inferred_unit"],
+                               target_unit, target_part)
+        out.append((name, ok, why))
+    for name in sorted(set(re.findall(
+            r"[A-Za-z0-9._-]*HADI[A-Za-z0-9._-]*\.md", brief_text))
+            - set(by_base)):
+        out.append((name, False,
+                    "unknown feedback note: cannot scope-check"))
+    return out
+
+
+def brief_check(brief_text, target_unit, target_part=None, plans=None, roots=None):
+    rows = brief_violations(brief_text, target_unit, target_part, plans, roots)
+    rc = 0
+    for name, ok, why in rows:
         print(f"{'ok      ' if ok else 'REFUSED '} brief cites {name}: {why}")
         if not ok:
             rc = 3
-    for name in unknown:
-        print(f"REFUSED brief cites unknown feedback note {name}: cannot scope-check")
-        rc = 3
     if rc == 0:
-        print(f"OK brief for U{target_unit}: {len(cited)} feedback citation(s), all in scope")
+        print(f"OK brief for U{target_unit}: {len(rows)} feedback citation(s), all in scope")
     else:
         print("REFUSED C458: unit/part-specific Hadi feedback does not carry "
               "across units; only scope: general does")
@@ -191,6 +247,8 @@ def selftest():
         w("unit-09/HADI-U9-UNTAGGED.md", "# no tag here\n")
         w("HADI-MYSTERY.md", "# no tag, no unit\n")
         w("HADI-BADSCOPE.md", "# x\nscope: everywhere\n")
+        w("unit-09/HADI_DESCRIPTION.md", "# U9 desc\nscope: unit:U9\n")
+        w("unit-10/HADI_DESCRIPTION.md", "# U10 desc\nscope: unit:U10\n")
         import io, contextlib
         def run(fn, *a, **k):
             buf = io.StringIO()
@@ -213,14 +271,26 @@ def selftest():
              run(brief_check, "per HADI-U8-PART.md", 8, target_part="U8-P30", roots=[d])[0] == 0),
             ("untagged inferred-unit cross-unit refused",
              run(brief_check, "per HADI-U9-UNTAGGED.md", 10, roots=[d])[0] == 3),
-            ("untagged inferred-unit same-unit passes",
-             run(brief_check, "per HADI-U9-UNTAGGED.md", 9, roots=[d])[0] == 0),
+            ("untagged inferred-unit same-unit refused (tag required)",
+             run(brief_check, "per HADI-U9-UNTAGGED.md", 9, roots=[d])[0] == 3),
             ("untagged unknown-scope citation refused",
              run(brief_check, "per HADI-MYSTERY.md", 9, roots=[d])[0] == 3),
             ("unknown feedback citation refused",
              run(brief_check, "per HADI-NOPE-2099.md", 9, roots=[d])[0] == 3),
             ("brief with no citations passes",
              run(brief_check, "build panels from transcript", 9, roots=[d])[0] == 0),
+            ("bare duplicate basename refused ambiguous",
+             run(brief_check, "per HADI_DESCRIPTION.md", 9, roots=[d])[0] == 3),
+            ("unit-path citation resolves its copy, same unit passes",
+             run(brief_check, "per unit-09/HADI_DESCRIPTION.md", 9, roots=[d])[0] == 0),
+            ("unit-path citation cross-unit refused",
+             run(brief_check, "per unit-09/HADI_DESCRIPTION.md", 10, roots=[d])[0] == 3),
+            ("brief_violations API flags cross-unit (mint C76 path)",
+             any(not ok for _n, ok, _w in brief_violations(
+                 "apply HADI-U8-NOTE.md", 9, roots=[d]))),
+            ("brief_violations API clean on general",
+             all(ok for _n, ok, _w in brief_violations(
+                 "per HADI-GENERAL.md", 12, roots=[d]))),
         ]
         for name, ok in cases:
             print(("PASS " if ok else "FAIL ") + name)

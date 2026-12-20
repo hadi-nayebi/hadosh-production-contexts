@@ -1,0 +1,75 @@
+[
+ {
+  "job_id": "TLDR-2153",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-2152-resp.md",
+   "hq/lane_wakeup/TestB/20261219-2152-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 2152 accept",
+  "enqueued_at": 1797735477.1674452
+ },
+ {
+  "job_id": "TLDR-P2153",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-2153.md",
+   "hq/lane_wakeup/Production/20261219-2153.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 2153 picked none caught up",
+  "enqueued_at": 1797735514.7662425
+ },
+ {
+  "job_id": "SPEC-C458-2158",
+  "author": "ravi",
+  "files": [
+   "core/jobs/feedback_scope.py",
+   "core/jobs/mint_critique.py",
+   "hq/_workclaims/feedback-scope.lock",
+   "hq/_workclaims/mint-critique.lock",
+   "jobs/ctx/SPEC-C458-2158.md"
+  ],
+  "deletes": [],
+  "lines_added": 202,
+  "lines_removed": 23,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "fix",
+  "status": "done",
+  "what": "C458/A-1054 feedback scope: tag all 21 Hadi notes general/unit/part with evidence, wire brief-check into mint_critique C76, untagged+ambiguous refused; selftests 17/17 + 602/602, 0 C76 live",
+  "enqueued_at": 1797735580.0410779
+ },
+ {
+  "job_id": "SWEEP-2203",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-2153-resp.md",
+   "hq/team_ravi/production-20261219-2159__production__2159.md",
+   "hq/team_ravi/testb-20261219-2157__testb__2157.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 54,
+  "lines_removed": 14,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

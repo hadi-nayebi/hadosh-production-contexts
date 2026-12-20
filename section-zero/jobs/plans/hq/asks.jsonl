@@ -11032,3 +11032,13 @@
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "production", "ts": "2026-12-20T02:57:48Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-20T02:59:19Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-20T02:59:21Z"}
+{"ev": "seen", "job": "sz-manifesto-hourly", "ts": "2026-12-20T02:59:52Z"}
+{"ev": "lens", "job": "sz-manifesto-hourly", "resp": "communication", "ts": "2026-12-20T02:59:55Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-20T03:00:44Z"}
+{"ev": "close", "id": "A-1086", "evidence": "C463-FRESH-2154 landed ed352d2636d core/jobs/dashboard_freshness.py wired ts_boards render", "ts": "2026-12-20T03:00:48Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-20T03:00:49Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-20T03:01:11Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "growth", "ts": "2026-12-20T03:01:13Z"}
+{"ev": "close", "id": "A-649", "evidence": "ed352d2636d UNIT-ALIGN gate+type+U1/U2 A/B records landed muse/sz-jobs", "ts": "2026-12-20T03:01:32Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-20T03:02:49Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-20T03:02:54Z"}

@@ -2536,6 +2536,64 @@ def audit(iid, fm, cache, tv):
                                      f"(missing {_miss72 or '[]'} extra {_extra72 or '[]'} dup {_dup72 or '[]'}; "
                                      f"minted {len(_ids72)} of {len(_want72)} ids)",
                               "delete both copies; remint standards_ids from the pinned standards file's whole groups, never hand-repair"))
+    # C76 Hadi feedback scope (C458/A-1054, Hadi 2026-12-18 20:17/20:34:
+    # "Don't generalize if something for a specific part of a video").
+    # The brief this mint hands a worker -- objective/title/source paths/
+    # brief+prompt files -- may cite a Hadi feedback note only when the
+    # note's scope tag covers this instance's unit: scope: general always,
+    # unit:U<n>/part:<id> only its own unit/part, untagged/unknown/
+    # ambiguous-basename never. feedback_scope.py owns the rule; this
+    # wires it into the mint path that actually runs (audit gates
+    # critique_ok, so a cross-unit citation cannot collect clean passes
+    # and go CLAIMABLE). Open rounds only; closed rounds stand.
+    if lc in OPEN:
+        _txt76 = [str(fm.get(k) or "") for k in
+                  ("objective", "title", "hadi_exception",
+                   "feedback_file", "hadi_feedback")]
+        _txt76 += [_src(x)[0] for x in fm.get("source") or []]
+        for _k76 in ("brief_file", "prompt_file"):
+            _bp76 = str(fm.get(_k76) or "")
+            if _bp76:
+                for _cand76 in (_bp76, os.path.join(ROOT, _bp76),
+                                os.path.join(PLANS, _bp76)):
+                    if os.path.isfile(_cand76):
+                        try:
+                            _txt76.append(open(_cand76, encoding="utf-8",
+                                               errors="replace").read())
+                        except OSError:
+                            pass
+                        break
+        _blob76 = "\n".join(_txt76)
+        if "HADI" in _blob76:
+            _sc76 = fm.get("scope") if isinstance(fm.get("scope"), dict) else {}
+            _unit76 = None
+            for _u76 in (_sc76.get("unit"), fm.get("unit")):
+                _m76 = re.search(r"(?:unit-?|U)(\d{1,2})\b", str(_u76 or ""))
+                if _m76:
+                    _unit76 = int(_m76.group(1)); break
+            if _unit76 is None:
+                _m76 = re.search(r"-U(\d{1,2})(?:[A-Z]\d*)?[-_]", iid)
+                _unit76 = int(_m76.group(1)) if _m76 else None
+            _part76 = None
+            if _unit76 and fm.get("panel_id"):
+                _part76 = f"U{_unit76}-{fm['panel_id']}"
+            try:
+                if HERE not in sys.path:
+                    sys.path.insert(0, HERE)
+                import feedback_scope as _fs76
+                _rows76 = _fs76.brief_violations(_blob76, _unit76, _part76,
+                                                 plans=PLANS)
+            except Exception as _e76:  # fail closed: gate unavailable
+                _rows76 = [("feedback_scope", False,
+                            f"scope gate unavailable: {_e76}")]
+            for _name76, _ok76, _why76 in _rows76:
+                if not _ok76:
+                    f.append(("C76",
+                              f"brief cites Hadi feedback {_name76} out of "
+                              f"scope for U{_unit76}: {_why76} (C458: only "
+                              "scope: general carries across units)",
+                              "cite only general or same-unit/part notes; "
+                              "tag the note or drop the citation, both copies"))
     out = []
     for x in f:
         if x not in out:
@@ -4778,6 +4836,40 @@ def selftest():
     chk("C72 IN_REVIEW subset no hint (submitted pair stands)",
         not _c72("T1 T2 V1", lifecycle="IN_REVIEW"))
     chk("C72 closed round exempt", not _c72("T1 T2 V1", lifecycle="DONE"))
+    # C76 plants (C458/A-1054): unit-specific Hadi note in another unit's
+    # brief refused, general passes, untagged/unknown refused. Real
+    # tagged notes: U6 feedback unit:U6, HADI_ARC scope: general,
+    # HADI_DESCRIPTION.md unit:U9 + unit:U10 (ambiguous bare basename).
+    def _c76(obj, unit="unit-09", iid="PDF-APPLY-U9-ravi-R99", **over):
+        _fm = {"type_id": "PDF-APPLY", "lifecycle": "PENDING",
+               "run_kind": "test", "scope": {"unit": unit},
+               "objective": obj}
+        _fm.update(over)
+        return any(c == "C76" for c, *_ in audit(iid, _fm, {}, {}))
+    _u6note = "HADI_FEEDBACK_20261214-1426.md"
+    chk("C76 unit:U6 note in U9 brief refused",
+        _c76(f"apply {_u6note} camera rules to this unit"))
+    chk("C76 unit:U6 note in U6 brief clean",
+        not _c76(f"apply {_u6note} camera rules", unit="unit-06",
+                 iid="PDF-APPLY-U6-ravi-R99"))
+    chk("C76 general note in U11 brief clean",
+        not _c76("per HADI_ARC_20261211-1635.md whole-section skeleton",
+                 unit="unit-11", iid="PDF-APPLY-U11-ravi-R99"))
+    chk("C76 part:ending note in U9 brief refused",
+        _c76("per HADI_ENDING_20261211-1729.md do the ending here"))
+    chk("C76 unknown/untagged HADI citation refused",
+        _c76("per HADI-NOPE-2099.md do it"))
+    chk("C76 bare duplicate HADI_DESCRIPTION.md refused ambiguous",
+        _c76("score against HADI_DESCRIPTION.md"))
+    chk("C76 unit-path HADI_DESCRIPTION citation same unit clean",
+        not _c76("score against unit-09/HADI_DESCRIPTION.md"))
+    chk("C76 cross-unit source-path citation refused",
+        _c76("apply the feedback note",
+             source=[{"path": "plans/context/units/unit-06/" + _u6note,
+                      "sha": ""}]))
+    chk("C76 no HADI citation clean", not _c76("build panels from transcript"))
+    chk("C76 closed round exempt",
+        not _c76(f"apply {_u6note}", lifecycle="DONE"))
     print(f"mint_critique selftest {ok}/{ok + bad}")
     return 0 if bad == 0 else 1
 
