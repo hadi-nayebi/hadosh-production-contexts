@@ -19,7 +19,10 @@ one-line form a wakeup/sprint report carries. `--selftest` planted cases:
 under-capacity + starved lane flagged with named fixes; healthy clean.
 
 Inputs (local plans tree + goal STATUS; no GitHub calls):
-  plans/hq/census/ravi.json            workers by type, working, target
+  freshest census: hidden_files/dashboard/census/census-*.json or
+    ~/workspace/scratch/flow/census-*.json (sprint), by ts; the legacy
+    plans/hq/census/ravi.json is only a fallback (A-1616: it froze
+    2026-12-19 20:33Z and every line judged on it was stale)
   plans/hq/lane_wakeup|lane_tldr/      lane wakes (picked / own minutes)
   plans/job_instances/*.md             maker_run vs reviewer fields
   hidden_files/video_build/STATUS.json beats reviewed per unit
@@ -40,7 +43,13 @@ STATUS = os.path.expanduser(
 TARGET_WORKING = 29          # 80% of 36 (Hadi 2026-12-19 14:03)
 CENSUS_MAX_AGE_MIN = 45      # dashboard cadence 30 min + slack
 LANE_MAX_SILENCE_MIN = 30    # 3-min lanes; 30 min silent = starved/stalled
-ACTIVE_LANES = ("Context", "TestB", "Production")
+# Graduation-era side-chat lanes, disabled 2026-12-20 00:42-00:44 when
+# graduation paused and capacity moved to deliverables. Their silence is
+# the ruling working, not a stall (A-1616); named disabled, never flagged.
+DISABLED_LANES = {"Context": "graduation paused 2026-12-20 00:42",
+                  "TestB": "graduation paused 2026-12-20 00:42",
+                  "Production": "graduation paused 2026-12-20 00:42"}
+ACTIVE_LANES = ()
 
 
 def audit(state):
@@ -75,6 +84,10 @@ def audit(state):
         out.append((True, "correct: every counted worker assigned"))
 
     for lane, info in sorted((state.get("lanes") or {}).items()):
+        if info.get("disabled"):
+            out.append((True, f"correct: lane {lane} disabled "
+                              f"({info['disabled']}), silence not a stall"))
+            continue
         silence = info.get("silence_min")
         if silence is not None and silence > LANE_MAX_SILENCE_MIN:
             out.append((False, f"incorrect: lane {lane} silent "
@@ -107,12 +120,16 @@ def audit(state):
                            + ", ".join(self_reviews[:3])
                            + " -> fix: reassign to a non-maker lane, "
                              "verdict void"))
-    elif builders and not reviewers:
+    elif (builders and not reviewers
+          and not state.get("reviewers_recent")
+          and state.get("review_waiting", True)):
         out.append((False, f"incorrect: {builders} builders, 0 reviewers "
                            "-> fix: launch non-maker reviewers now"))
     else:
         out.append((True, f"correct: review independent "
-                          f"({reviewers} reviewers vs {builders} builders, "
+                          f"({reviewers} reviewers now, "
+                          f"{state.get('reviewers_recent', 0)} finished "
+                          f"in 30 min, vs {builders} builders, "
                           "no self-review in recent instances)"))
 
     waits = state.get("noema_waits")
@@ -127,8 +144,10 @@ def audit(state):
                           "(noema_route_check clean)"))
 
     earliest = state.get("earliest_unpassed_unit")
-    ahead = [u for u in state.get("json_builder_units", [])
-             if earliest and u > earliest + 1]
+    covered = set(state.get("json_builder_units", []))
+    ahead = [u for u in covered
+             if earliest and u > earliest + 1
+             and earliest not in covered and earliest + 1 not in covered]
     if ahead:
         out.append((False, f"incorrect: JSON build on U{ahead} while U"
                            f"{earliest} beats unpassed (story order) -> "
@@ -149,40 +168,83 @@ def collect(now=None):
         state["noema_waits"] = noema_route_check.scan()
     except Exception as e:
         state["noema_waits"] = [f"noema_route_check unreadable: {e}"]
-    cpath = os.path.join(PLANS, "hq", "census", "ravi.json")
-    try:
-        c = json.load(open(cpath))
-    except Exception:
-        c = {}
-    workers = c.get("workers", [])
-    def count(pred):
-        return sum(w.get("count", 0) for w in workers if pred(w.get("type", "")))
-    def units_on(pred):
-        # single-unit assignments only: a range "U1-U7" spans the earliest
-        # unpassed unit too, so it is not out-of-order work on U7.
-        out = set()
-        for w in workers:
-            if not pred(w.get("type", "")):
-                continue
-            for s in w.get("on", []):
-                s = re.sub(r"U\d+\s*[-\u2013]\s*U?\d+", "", s)
-                out.update(int(m) for m in re.findall(r"U(\d+)", s))
-        return sorted(out)
-    state["census"] = {
-        "working": c.get("working"),
-        "builders": count(lambda t: "builder" in t.lower()),
-        "reviewers": count(lambda t: "reviewer" in t.lower()),
-        "unassigned": sum(1 for w in workers for s in w.get("on", [])
-                          if "unassigned" in s),
-    }
-    state["json_builder_units"] = units_on(
-        lambda t: "json" in t.lower() or "scene/unit" in t.lower())
-    if c.get("at"):
+    # census: freshest by ts across dashboard + sprint files; legacy
+    # plans/hq/census/ravi.json only if nothing fresher exists (A-1616).
+    goal = os.path.expanduser(
+        "~/workspace/goals/section-zero-polish-through-language-space")
+    cand = []
+    for pat in (os.path.join(goal, "hidden_files/dashboard/census",
+                             "census-*.json"),
+                os.path.expanduser("~/workspace/scratch/flow/census-*.json")):
+        for f in glob.glob(pat):
+            try:
+                d = json.load(open(f))
+                cand.append((d.get("ts", 0), f, d))
+            except Exception:
+                pass
+    cand.sort(key=lambda x: x[0])
+    if cand and cand[-1][0]:
+        ts, _f, c = cand[-1]
+        by = c.get("by_type") or {}
+        def n_of(pred):
+            return sum(v.get("n", 0) for t, v in by.items() if pred(t.lower()))
+        state["census"] = {
+            "working": c.get("ravi_working"),
+            "builders": n_of(lambda t: "builder" in t or "fixer" in t),
+            "reviewers": n_of(lambda t: "reviewer" in t),
+            # "Other" = census classifier unmatched (A-1634), not a worker
+            # without a job; only typed workers count as unassigned.
+            "unassigned": sum(v.get("unassigned", 0)
+                              for t, v in by.items() if t != "Other"),
+        }
+        state["reviewers_recent"] = sum(
+            v.get("finished_30") or 0 for t, v in by.items()
+            if "reviewer" in t.lower())
+        oldest = (c.get("review") or {}).get("oldest_unreviewed_min")
+        state["review_waiting"] = bool(oldest)
+        units = set()
+        for w in c.get("workers", []):
+            t = (w.get("type") or "").lower()
+            if "json" in t or "scene/unit" in t or "fixer" in t:
+                units.update(u for u in w.get("units", [])
+                             if isinstance(u, int))
+        state["json_builder_units"] = sorted(units)
+        state["census_age_min"] = (now.timestamp() - ts) / 60
+    else:
+        cpath = os.path.join(PLANS, "hq", "census", "ravi.json")
         try:
-            at = dt.datetime.fromisoformat(c["at"].replace("Z", "+00:00"))
-            state["census_age_min"] = (now - at).total_seconds() / 60
-        except ValueError:
-            pass
+            c = json.load(open(cpath))
+        except Exception:
+            c = {}
+        workers = c.get("workers", [])
+        def count(pred):
+            return sum(w.get("count", 0) for w in workers
+                       if pred(w.get("type", "")))
+        def units_on(pred):
+            out = set()
+            for w in workers:
+                if not pred(w.get("type", "")):
+                    continue
+                for x in w.get("on", []):
+                    x = re.sub(r"U\d+\s*[-\u2013]\s*U?\d+", "", x)
+                    out.update(int(m) for m in re.findall(r"U(\d+)", x))
+            return sorted(out)
+        state["census"] = {
+            "working": c.get("working"),
+            "builders": count(lambda t: "builder" in t.lower()),
+            "reviewers": count(lambda t: "reviewer" in t.lower()),
+            "unassigned": sum(1 for w in workers for x in w.get("on", [])
+                              if "unassigned" in x),
+        }
+        state["json_builder_units"] = units_on(
+            lambda t: "json" in t.lower() or "scene/unit" in t.lower())
+        if c.get("at"):
+            try:
+                at = dt.datetime.fromisoformat(
+                    c["at"].replace("Z", "+00:00"))
+                state["census_age_min"] = (now - at).total_seconds() / 60
+            except ValueError:
+                pass
     # lanes: newest wake mtime + picked-none share / own minutes (lane_speed)
     sys.path.insert(0, HERE)
     try:
@@ -190,10 +252,12 @@ def collect(now=None):
         rows = lane_speed.tldr_rows(PLANS)
     except Exception:
         rows = []
-    for lane in ACTIVE_LANES:
+    for lane in list(ACTIVE_LANES) + list(DISABLED_LANES):
         files = [f for d in ("lane_wakeup", "lane_tldr")
                  for f in glob.glob(os.path.join(PLANS, "hq", d, lane, "*.md"))]
         info = {}
+        if lane in DISABLED_LANES:
+            info["disabled"] = DISABLED_LANES[lane]
         if files:
             newest = max(os.path.getmtime(f) for f in files)
             info["silence_min"] = (now.timestamp() - newest) / 60
@@ -263,6 +327,22 @@ def selftest():
             "json_builder_units": [3, 4]}
     lines = audit(good)
     assert all(ok for ok, _ in lines), lines
+    gtext = "\n".join(l for _, l in lines)
+    # A-1616 planted: fresh census passes capacity + freshness lines
+    assert "capacity 30 working >= 29" in gtext, gtext
+    assert "census fresh (10 min old)" in gtext, gtext
+    # A-1616 planted: disabled graduation lane silent 675 min is named
+    # disabled and correct; an enabled lane silent 90 min still flags.
+    mixed = dict(good)
+    mixed["lanes"] = {
+        "Context": {"silence_min": 675,
+                    "disabled": "graduation paused 2026-12-20 00:42"},
+        "Reviews": {"silence_min": 90, "wakes": 6}}
+    mlines = audit(mixed)
+    mtext = "\n".join(l for _, l in mlines)
+    assert "correct: lane Context disabled" in mtext, mtext
+    assert "incorrect: lane Reviews silent 90 min" in mtext, mtext
+    assert sum(1 for ok, _ in mlines if not ok) == 1, mlines
     print("supervision_check selftest PASS "
           f"(planted bad: {len(audit(bad))} incorrect with fixes; "
           f"healthy: {len(lines)} correct)")
