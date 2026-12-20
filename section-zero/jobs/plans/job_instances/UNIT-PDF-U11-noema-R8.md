@@ -96,7 +96,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: UNIT-PDF-U11-noema-R8
 type_version: 12
-lifecycle: HELD
+lifecycle: INVALIDATED
 held_on: child PDF-STAMP80/PDF-APPLY/PDF-FINAL100 unit-11 instances DONE (composite children not yet done)
 objective: 'UNIT-PDF v12 composite graduation round 8, noema side, same input both copies: grow unit-11 storyboard PDF from locked transcript to Hadi 100; transcript lock predates catalog (TRANSCRIPT_LOCKED.md
   pinned in source), neighbours pinned in source; paired copy minted same round (C3 fix), final_pdf in target_files (C62 fix); held_on child PDF-STAMP80/PDF-APPLY/PDF-FINAL100 unit-11 instances DONE - frame
@@ -157,16 +157,21 @@ critique:
   by: ravi-mintmix
   at: '2026-12-20T00:17:06+00:00'
   verdict: clean
-  note: 'pass1 checked twice by ravi-mintmix: (1) source inputs exist, pins match git hash-object, scope {''video'': ''section-zero'', ''unit'': ''unit-11'', ''segment'': '''', ''scene'': '''', ''beat'': ''''} matches objective unit/round, priority 18, held_on exact: child PDF-STAMP80/PDF-APPLY/PDF-FINAL100 unit-11 instances DONE (composite children not yet done); paired copy minted same round/input; (2) objective aspect matches type UNIT-PDF v12 and pinned input, no stale unit/round residue in fills. Clean; HELD until named inputs/focus release, not CLAIMABLE.'
+  note: 'pass1 checked twice by ravi-mintmix: (1) source inputs exist, pins match git hash-object, scope {''video'': ''section-zero'', ''unit'': ''unit-11'', ''segment'': '''', ''scene'': '''', ''beat'':
+    ''''} matches objective unit/round, priority 18, held_on exact: child PDF-STAMP80/PDF-APPLY/PDF-FINAL100 unit-11 instances DONE (composite children not yet done); paired copy minted same round/input;
+    (2) objective aspect matches type UNIT-PDF v12 and pinned input, no stale unit/round residue in fills. Clean; HELD until named inputs/focus release, not CLAIMABLE.'
 - pass: 2
   by: ravi-pass2-mintmix
   at: '2026-12-20T00:24:41+00:00'
   verdict: flagged
-  note: 'pass2 independent checked twice: (1) 4/4 source exist pins match git hash-object, pair source+input_sha identical, scope unit-11 segment '''' priority 18 held_on child PDF-STAMP80/PDF-APPLY/PDF-FINAL100 unit-11 DONE exact, final_pdf plans/shared/approved_units/unit-11.pdf in target_files; (2) FLAW stale U9 residue unit_num=9 and deliverable check pdfscore.py 9 for unit-11 (should 11), objective otherwise UNIT-PDF v12 R8 noema neighbours unit-10+unit-12. Flagged fix unit_num/pdfscore before release.'
+  note: 'pass2 independent checked twice: (1) 4/4 source exist pins match git hash-object, pair source+input_sha identical, scope unit-11 segment '''' priority 18 held_on child PDF-STAMP80/PDF-APPLY/PDF-FINAL100
+    unit-11 DONE exact, final_pdf plans/shared/approved_units/unit-11.pdf in target_files; (2) FLAW stale U9 residue unit_num=9 and deliverable check pdfscore.py 9 for unit-11 (should 11), objective otherwise
+    UNIT-PDF v12 R8 noema neighbours unit-10+unit-12. Flagged fix unit_num/pdfscore before release.'
 minted_by: noema
 held_count: 1
 history:
 - 2026-12-20T00:03:34+00:00 PLANNED->HELD minted
+- '2026-12-20T00:39:01+00:00 HELD->INVALIDATED batch flaw cloned U9 fill: unit_num=9 + pdfscore.py 9 for unit-11, pass2 flagged both copies; delete+remint R9 clean per Hadi 2026-12-17 14:52 (A-1493)'
 ---
 
 # UNIT-PDF — Grow one unit's storyboard PDF from locked transcript to Hadi's 100

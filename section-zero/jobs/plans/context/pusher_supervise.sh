@@ -32,7 +32,10 @@ start_pusher() { # respects STOP only; held logged once per state, not per poll
   if [ -f "$HID/REST_BLOCK_UNTIL" ] && [ "$(date +%s)" -lt "$(cat "$HID/REST_BLOCK_UNTIL" 2>/dev/null || echo 0)" ]; then
     wlog "starting under REST_BLOCK_UNTIL $(cat "$HID/REST_BLOCK_UNTIL") (local restart bypass; REST waits in cycle)"; fi
   LAST_HELD=""
-  GH_CALLER=pusher TMPDIR="$HID/tmp" setsid nohup bash -c "$PUSHER_CMD" >> "$HID/pusher.out" 2>&1 < /dev/null &
+  # 2026-12-19 19:08: watchdog-spawned pusher inherited fd 9 (watch.lock flock);
+  # ensure_watcher's stale-heartbeat restart killed the old watchdog but the
+  # pusher kept the lock, so the new watcher exited and none remained. Close it.
+  GH_CALLER=pusher TMPDIR="$HID/tmp" setsid nohup bash -c "$PUSHER_CMD" >> "$HID/pusher.out" 2>&1 < /dev/null 9>&- &
   echo "$(date +%s) $!" > "$HID/watch_started"   # A-628: grace anchor
   wlog "pusher started (launcher pid $!)"
 }
@@ -148,9 +151,15 @@ EOF
   for i in $(seq 1 24); do [ "$(cat "$T/starts" 2>/dev/null)" = "$((s0+2))" ] && break; sleep 0.5; done
   if [ "$(cat "$T/starts")" = "$((s0+2))" ]; then echo "grace expiry: stale pusher restarted after grace"
   else echo "FAIL 6 no restart after grace expiry (starts $(cat "$T/starts"))"; fail=1; fi
-  kill "$(cat "$T/watch.pid" 2>/dev/null)" 2>/dev/null; pkill -f "$T/fake_pusher.sh" 2>/dev/null
+  # 2026-12-19 plant: a watchdog-spawned pusher must not inherit watch.lock
+  # (fd 9); killing the watcher must free the lock while the pusher lives,
+  # else ensure_watcher's restart can never start a replacement watcher.
+  kill "$(cat "$T/watch.pid" 2>/dev/null)" 2>/dev/null; sleep 2
+  if flock -n "$T/watch.lock" -c true; then echo "watch.lock free after watcher death (pusher holds no lock fd)"
+  else echo "FAIL 8 pusher inherited watch.lock; replacement watcher cannot start"; fail=1; fi
+  pkill -f "$T/fake_pusher.sh" 2>/dev/null
   echo "--- watch.log ---"; cat "$T/watch.log"
-  [ "$fail" = 0 ] && echo "pusher watchdog selftest PASS 7/7" || echo "pusher watchdog selftest FAIL"
+  [ "$fail" = 0 ] && echo "pusher watchdog selftest PASS 8/8" || echo "pusher watchdog selftest FAIL"
   rm -rf "$T"; exit $fail
 fi
 # REV-1143 L-567: expired waiting dl scan on every wake (gate only fired on commit-set; restart orphaned dl11:30 rows x3)

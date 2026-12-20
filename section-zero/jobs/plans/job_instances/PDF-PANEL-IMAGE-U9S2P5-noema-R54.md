@@ -127,7 +127,7 @@ drafted_by: 'Ravi v13 baked-lettering gate (deviation C416: pdf_panel_checks let
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U9S2P5-noema-R54
 type_version: 14
-lifecycle: PENDING
+lifecycle: INVALIDATED
 held_on: ''
 objective: 'REGRESSION round R54 (graduated PDF-PANEL-IMAGE re-tested at current version; run_kind test, no star, accept_output false): panel P5 image Unit 9 S2 from DONE PDF-SEG-DRAFT-U9S2-ravi-REG53 brief/prompt
   (same input both copies; Ravi lanes Context=A TestB=B, non-maker cross-review). Aspect: silent pull-back, local clusters fade into averages, more languages appear each with its own direction. Distinct
@@ -238,7 +238,9 @@ critique:
   by: Context
   at: '2026-12-20T00:00:07+00:00'
   verdict: flagged
-  note: 'Context 1856 pass1: audit p0 C71 input_space ''unit-09 S1 P2 draft brief (PDF-SEG-DRAFT-U9S2-ravi-REG53); aspect v13 gates on P2'' contradicts scope unit-09 S2, panel_id P5, objective P5 Unit9 S2 REG53 brief/prompt; plate_file P2-plate.png stale clone-fill in both R54 copies (pair otherwise same input/objective, type v14, PENDING, inputs P5 brief/prompt exist). Do not approve/release until pair reminted with S2 P5 input_space/aspect and P5 plate naming; flagged not fixed by worker (mint-owned).'
+  note: 'Context 1856 pass1: audit p0 C71 input_space ''unit-09 S1 P2 draft brief (PDF-SEG-DRAFT-U9S2-ravi-REG53); aspect v13 gates on P2'' contradicts scope unit-09 S2, panel_id P5, objective P5 Unit9
+    S2 REG53 brief/prompt; plate_file P2-plate.png stale clone-fill in both R54 copies (pair otherwise same input/objective, type v14, PENDING, inputs P5 brief/prompt exist). Do not approve/release until
+    pair reminted with S2 P5 input_space/aspect and P5 plate naming; flagged not fixed by worker (mint-owned).'
   side: ravi
 - pass: 2
   by: ravi-reviews
@@ -249,11 +251,15 @@ critique:
   by: TestB
   at: '2026-12-20T00:02:15+00:00'
   verdict: flagged
-  note: 'TestB 1857 pass3: pass2 clean is wrong on evidence - audit C71 input_space S1 P2 vs scope S2 panel P5; plate/mask P2-* stale clone both copies; ALL source pins drift (draft 90a271d8 vs actual d947d9b6, brief a26c5650 vs 56d27c79, prompt c98afcc8 vs 24cc1856, standards 02ed877b vs f7d81770) though composition_ref_sha matches brief. Pair same objective, type v14, depends REG53 DONE. Do not approve/release; remint pair with S2 P5 fills and fresh pins, mint-owned.'
+  note: 'TestB 1857 pass3: pass2 clean is wrong on evidence - audit C71 input_space S1 P2 vs scope S2 panel P5; plate/mask P2-* stale clone both copies; ALL source pins drift (draft 90a271d8 vs actual d947d9b6,
+    brief a26c5650 vs 56d27c79, prompt c98afcc8 vs 24cc1856, standards 02ed877b vs f7d81770) though composition_ref_sha matches brief. Pair same objective, type v14, depends REG53 DONE. Do not approve/release;
+    remint pair with S2 P5 fills and fresh pins, mint-owned.'
   side: ravi
 minted_by: ravi
 history:
 - 2026-12-19T23:55:37+00:00 PLANNED->PENDING minted
+- '2026-12-20T00:18:06+00:00 PENDING->INVALIDATED batch flaw A-1520/A-1522: stale P2 clone-fill identity (input_space S1 P2, P2 plate/mask, P2/REG13 same_input_reason) vs S2 panel scope; deleted whole,
+  reminted R56/R57 under flaw condition identity-fields-match-panel'
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept

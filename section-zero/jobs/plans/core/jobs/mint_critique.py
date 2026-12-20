@@ -2367,6 +2367,24 @@ def audit(iid, fm, cache, tv):
         if _bad71:
             f.append(("C71", f"input_space identity contradicts scope ({'; '.join(_bad71)}): {_is71[:110]!r} (stale clone-fill descriptive identity)",
                       "delete both copies; remint with input_space naming the scope unit/segment, never hand-repair"))
+    # C73 panel identity bind (A-1520/A-1522/A-1524 R54/R55): C71 binds
+    # unit/segment only; stale clone-fill left input_space/same_input_reason
+    # naming P2 and target plate/mask P2-* on P5/P6 rounds and audit passed
+    # identity. Bind descriptive panel tokens + plate/mask basenames to
+    # panel_id. Pin drift is already C1s (40-hex = git blob, not sha256).
+    if lc in OPEN and re.fullmatch(r"P\d{1,2}", str(fm.get("panel_id") or "")):
+        _pid73 = str(fm["panel_id"]); _bad73 = []
+        for _k73 in ("input_space", "same_input_reason"):
+            _toks73 = {"P" + n.lstrip("0") for n in re.findall(r"\bP(\d{1,2})\b", str(fm.get(_k73) or ""))}
+            if _toks73 and _pid73 not in _toks73:
+                _bad73.append(f"{_k73} panels {sorted(_toks73)} vs panel_id {_pid73}")
+        for _tf73 in fm.get("target_files") or []:
+            _m73 = re.search(r"/(P\d{1,2})-(plate|mask)\.", str(_tf73))
+            if _m73 and _m73.group(1) != _pid73:
+                _bad73.append(f"target {_m73.group(1)}-{_m73.group(2)} vs panel_id {_pid73}")
+        if _bad73:
+            f.append(("C73", f"panel identity contradicts panel_id ({'; '.join(_bad73)}) (stale clone-fill)",
+                      "delete both copies; remint with input_space/same_input/plate/mask naming panel_id, never hand-repair"))
     # C72 standards_ids = whole pinned groups (A-1316 REG30, see
     # standards_doc): a minted standards_ids that is a proper subset of
     # the pinned file's standards_groups (or carries invented/duplicate
@@ -4517,6 +4535,25 @@ def selftest():
     chk("C71 no identity tokens clean", not _c71("plain one-beat-per-panel segment"))
     chk("C71 closed round exempt",
         not _c71("unit-13 S5 segment", lifecycle="DONE"))
+    # C73 plants (A-1520 R54 exact shape): P2 fills on P5 panel
+    def _c73(**over):
+        _fm = {"type_id": "PDF-PANEL-IMAGE", "lifecycle": "PENDING", "run_kind": "test",
+               "panel_id": "P5", "scope": {"unit": "unit-09", "segment": "S2"},
+               "input_space": "unit-09 S2 P5 draft brief",
+               "same_input_reason": "same P5 brief both copies",
+               "target_files": ["plans/job_instances/X-ravi-R56/P5-plate.png",
+                                "plans/job_instances/X-ravi-R56/P5-mask.png"]}
+        _fm.update(over)
+        return any(c == "C73" for c, *_ in audit("PDF-PANEL-IMAGE-U9S2P5-ravi-R56", _fm, {}, {}))
+    chk("C73 R54 stale P2 input_space+plate flagged",
+        _c73(input_space="unit-09 S1 P2 draft brief",
+             target_files=["plans/job_instances/X-ravi-R54/P2-plate.png"]))
+    chk("C73 stale same_input P2 flagged", _c73(same_input_reason="same P2 brief both sides"))
+    chk("C73 reminted P5 identity clean", not _c73())
+    chk("C73 contrast mention with panel named clean",
+        not _c73(input_space="unit-09 S2 P5 brief, distinct from P2"))
+    chk("C73 closed round exempt", not _c73(lifecycle="INVALIDATED",
+        input_space="unit-09 S1 P2 draft brief"))
     # C72 plants (A-1316 REG30): minted subset of the pinned whole groups
     # refuses, the whole set passes (space and comma forms).
     _std72 = os.path.join(tempfile.mkdtemp(), "STANDARDS.draft.json")

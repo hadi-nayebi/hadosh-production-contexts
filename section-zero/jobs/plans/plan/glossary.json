@@ -6382,14 +6382,15 @@
    "definition": "Every test round passes its best output forward as the unit draft, so testing visibly improves the PDF Hadi will approve instead of making side copies nobody sees; minted jobs doing the same thing must update the PDF.",
    "source": "Hadi 2026-12-17 22:39 (r-2116): \"Has there been any update in the PDF so far during the previous runs weren't the minted jobs supposed to do the same thing?\"",
    "where": "mint inputs (best-so-far draft); ASSEMBLE/RAISE10 inputs; unit draft pointer",
-   "status": "DESCRIBED-ONLY",
-   "evidence": "rechecked 2026-12-19 10:36 fresh git 00ae525417 (glossary_link since 14:42Z no failures, PIPELINE.md stale 11:54Z claimable2 noema/0 ravi awaiting3 stars58/505, no new Hadi msg HADI_SHARED last 22:41, C208 anchor hole noted n-3155), status holds; rechecked 2026-12-19 11:36 fresh git ba506564f6 (glossary_link since 15:36Z no failures, PIPELINE.md stale 11:54Z claimable2 noema/0 ravi awaiting3 stars58/505, no new Hadi message in HADI_SHARED), status holds; rechecked 2026-12-19 16:36 fresh git 4925b26897d (glossary_link since 20:36Z no failures, demand ready 0+0 running 0/0 waiting-review 4+4 stars 58, census 16:33 Ravi 16 whole-video 27.2%), status holds",
+   "status": "IMPLEMENTED",
+   "evidence": "2026-12-19 19:03 fresh git sz-jobs 710a8c6cacc: core/jobs/best_output.py+_best_drafts.json landed 2fba6e01ff, stale-draft CLAIMABLE refused (readiness/reactivate/batch_gate rule44), pass updates pointer never backward, selftest 13/13 batch_gate 400/400",
    "aliases": "",
    "id": "C452",
    "spec_rules": [
     "R-114"
    ],
-   "last_checked": "2026-12-19T16:40"
+   "last_checked": "2026-12-19T19:04",
+   "last_checked_by": "ravi r-2554"
   },
   {
    "term": "Per-unit alignment wakeup for 100% units; video changes only via A/B",
@@ -6822,13 +6823,13 @@
    "source": "Hadi 2026-12-19 18:27 'The unit 10 PDF is completely garbage... completely different than what I've described... finish and stabilize unit nine before we do too much on unit 10'; 18:29 'Unit nine needs to be consolidated before we do the unit 10'",
    "where": "plans/context/units/unit-NN/HADI_DESCRIPTION.md; PDF scorer briefs/verdicts; mint gate for next-unit PDF work",
    "status": "PARTIAL",
-   "evidence": "2026-12-19 18:36 fresh git sz-jobs 8fd8767d232: no HADI_DESCRIPTION.md landed for any unit (ls-tree context/units), U10 v2 scorer 91/81 vs Hadi <10, U10/U11 paused by main, U9 sole PDF focus; no scorer gate sampled",
+   "evidence": "2026-12-19 19:05 fresh git sz-jobs 710a8c6cacc: HADI_DESCRIPTION.md U9 (11 elements) + U10 (13) + core/jobs/description_check.py landed 710a8c6cacc, selftest 10/10, verdict without per-element checks refused; hook into pdf_fresh_check/stamp_check named not wired, stays PARTIAL",
    "aliases": [],
    "id": "C479",
    "spec_rules": [
     "R-143"
    ],
-   "last_checked": "2026-12-19"
+   "last_checked": "2026-12-19T19:05"
   }
  ],
  "flows": [

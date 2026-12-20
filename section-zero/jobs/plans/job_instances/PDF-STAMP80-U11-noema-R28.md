@@ -100,7 +100,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-STAMP80-U11-noema-R28
 type_version: 11
-lifecycle: HELD
+lifecycle: INVALIDATED
 held_on: same-sha PDF-LEGIBILITY + PDF-FRESH-CHECK DONE pass, pdfscore raw >=80, previous unit stamped, for unit-11 pinned PDF
 objective: 'PDF-STAMP80 round R28 v11, noema side, unit-11: bring the unit-11 PDF pinned in source to Hadi as an honest-80 stamp packet and record his verdict, only when same-sha PDF-LEGIBILITY and PDF-FRESH-CHECK
   are DONE pass and pdfscore raw >=80 and previous unit stamped; held until then, never CLAIMABLE on stale score. Star-earning test round, accept_output false, Ravi-only lanes Context=A TestB=B, cross-review
@@ -168,16 +168,22 @@ critique:
   by: ravi-mintmix
   at: '2026-12-20T00:17:49+00:00'
   verdict: clean
-  note: 'pass1 checked twice by ravi-mintmix: (1) source inputs exist, pins match git hash-object, scope {''video'': ''section-zero'', ''unit'': ''unit-11'', ''segment'': '''', ''scene'': '''', ''beat'': ''''} matches objective unit/round, priority 7, held_on exact: same-sha PDF-LEGIBILITY + PDF-FRESH-CHECK DONE pass, pdfscore raw >=80, previous unit stamped, for unit-11 pinned PDF; paired copy minted same round/input; (2) objective aspect matches type PDF-STAMP80 v11 and pinned input, no stale unit/round residue in fills. Clean; HELD until named inputs/focus release, not CLAIMABLE.'
+  note: 'pass1 checked twice by ravi-mintmix: (1) source inputs exist, pins match git hash-object, scope {''video'': ''section-zero'', ''unit'': ''unit-11'', ''segment'': '''', ''scene'': '''', ''beat'':
+    ''''} matches objective unit/round, priority 7, held_on exact: same-sha PDF-LEGIBILITY + PDF-FRESH-CHECK DONE pass, pdfscore raw >=80, previous unit stamped, for unit-11 pinned PDF; paired copy minted
+    same round/input; (2) objective aspect matches type PDF-STAMP80 v11 and pinned input, no stale unit/round residue in fills. Clean; HELD until named inputs/focus release, not CLAIMABLE.'
 - pass: 2
   by: ravi-pass2-mintmix
   at: '2026-12-20T00:25:28+00:00'
   verdict: flagged
-  note: 'pass2 independent checked twice: (1) 2/2 source exist pins match git hash-object, pair source+input_sha identical, scope unit-11 segment '''' priority 7 held_on same-sha PDF-LEGIBILITY+PDF-FRESH-CHECK DONE pass pdfscore raw >=80 previous unit stamped exact, sha=pdf sha256 8a423921c833, depends PDF-LEGIBILITY-U11-ravi-R23+PDF-FRESH-CHECK-U11-ravi-R22 DONE same sha; (2) FLAW stale U9 residue unit_num=''9'', input_space PDF 77d63727fa60 (U9 sha) + upstream PDF-LEGIBILITY-U11-ravi-R28/PDF-FRESH-CHECK-U11-ravi-R27 nonexistent vs depends R23/R22. Flagged fix fills before release.'
+  note: 'pass2 independent checked twice: (1) 2/2 source exist pins match git hash-object, pair source+input_sha identical, scope unit-11 segment '''' priority 7 held_on same-sha PDF-LEGIBILITY+PDF-FRESH-CHECK
+    DONE pass pdfscore raw >=80 previous unit stamped exact, sha=pdf sha256 8a423921c833, depends PDF-LEGIBILITY-U11-ravi-R23+PDF-FRESH-CHECK-U11-ravi-R22 DONE same sha; (2) FLAW stale U9 residue unit_num=''9'',
+    input_space PDF 77d63727fa60 (U9 sha) + upstream PDF-LEGIBILITY-U11-ravi-R28/PDF-FRESH-CHECK-U11-ravi-R27 nonexistent vs depends R23/R22. Flagged fix fills before release.'
 minted_by: ravi
 held_count: 1
 history:
 - 2026-12-20T00:15:16+00:00 PLANNED->HELD minted
+- '2026-12-20T00:37:01+00:00 HELD->INVALIDATED batch flaw cloned U9 fill: unit_num=9, input_space U9 sha 77d63727 + nonexistent upstream R28/R27 vs depends R23/R22, pdf_score/STAMPS absent; pass2 flagged
+  both copies; delete per Hadi 2026-12-17 14:52, remint clean only when stamp-chain inputs exist (A-1493)'
 ---
 
 # PDF-STAMP80 — Bring an honest-80 unit PDF to Hadi and record his stamp

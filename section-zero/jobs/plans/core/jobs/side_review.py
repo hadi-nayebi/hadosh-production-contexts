@@ -219,6 +219,61 @@ def revert(iid, reason):
     jobs.write(p, fm, body)
     return f"{iid} reverted to IN_REVIEW; own-side review kept as side_review"
 
+def restamp_cross(iid, by, verdict, evidence):
+    """REG53 (2026-12-19): a DONE test run whose cross-review stamp is
+    INELIGIBLE (stamper is the maker, maker lane, or a lane that produced
+    its inputs -- jobs.fallback_refusal) had no engine route to an honest
+    stamp: jobs.review refuses a second yes on DONE, revert() only keeps
+    an own-side review as side_review. This replaces ONLY an ineligible
+    prior yes stamp, by a reviewer who is neither maker/maker-lane/input
+    producer nor the prior stamper/their lane; the prior stamp is kept
+    verbatim in reverted_reviews + adjudication. Yes keeps DONE; no moves
+    DONE->REJECTED (via_adjudication), no redo minted (lead remint call,
+    as in fallback adjudication). An eligible prior stamp never restamps."""
+    p = jobs.inst_path(iid); fm, body = jobs.read(p)
+    by = by.strip() if isinstance(by, str) else ""
+    verdict = _norm(verdict)
+    if verdict not in ("yes", "no"):
+        raise SystemExit(f"restamp-cross {iid} refused: verdict {verdict!r} (yes|no only)")
+    if _kind(fm) != "test":
+        raise SystemExit(f"restamp-cross {iid} refused: not a test instance")
+    rv = fm.get("review")
+    if _lc(fm) != "DONE" or not isinstance(rv, dict) or _norm(rv.get("verdict")) != "yes" or not _norm(rv.get("by")):
+        raise SystemExit(f"restamp-cross {iid} refused: not DONE with a yes cross-review stamp")
+    _prior_why = jobs.fallback_refusal(fm, rv.get("by"))
+    if not _prior_why:
+        raise SystemExit(f"restamp-cross {iid} refused: prior stamp by {rv.get('by')} is eligible "
+                         f"(not maker/maker-lane/input-producer) — an eligible DONE stamp never restamps")
+    _why = jobs.fallback_refusal(fm, by)
+    if _why:
+        raise SystemExit(f"restamp-cross {iid} refused: reviewer {by!r} — {_why}")
+    if _norm(by) == _norm(rv.get("by")) or (jobs._lane_tok(by) and jobs._lane_tok(by) == jobs._lane_tok(rv.get("by"))):
+        raise SystemExit(f"restamp-cross {iid} refused: reviewer {by!r} is the prior stamper {rv.get('by')!r} or their lane")
+    if not evidence or len(evidence.strip()) < 10:
+        raise SystemExit(f"restamp-cross {iid} refused: evidence must name what was checked")
+    if verdict == "yes":
+        _s5 = jobs.sample5_evidence_refusal(fm, evidence)
+        if _s5: raise SystemExit(f"restamp-cross {iid} refused: {_s5}")
+    for k in ("reverted_reviews", "history"):
+        if not isinstance(fm.get(k, []), list):
+            raise SystemExit(f"restamp-cross {iid} refused: {k} is not a list — repair the instance, do not overwrite its trail")
+    t = jobs.iso(jobs.now())
+    fm.setdefault("reverted_reviews", []).append(
+        dict(rv, reverted_at=t, reason=f"ineligible cross-review stamp: {_prior_why}"))
+    fm["adjudication"] = {"prior_review": rv, "prior_ineligible": _prior_why,
+                          "by": by, "verdict": verdict, "evidence": evidence, "at": t}
+    fm["review"] = {"by": by, "verdict": verdict, "evidence": evidence, "at": t}
+    fm["reviewed_at"] = t
+    if verdict == "no":
+        jobs.move(fm, "REJECTED", f"restamp-cross adjudication over ineligible stamp by {rv.get('by')}: {evidence}",
+                  via_adjudication=True)
+    else:
+        fm.setdefault("history", []).append(
+            f"{t} DONE->DONE cross-review restamp yes by {by} over ineligible stamp by {rv.get('by')} ({_prior_why})")
+    jobs.write(p, fm, body)
+    return (f"{iid} cross-review restamped {verdict} by {by}; prior ineligible stamp by "
+            f"{rv.get('by')} preserved ({_prior_why}); lifecycle {fm['lifecycle']}")
+
 def _unfenced(text):
     return re.sub(r"```.*?```", "", text, flags=re.S)
 
@@ -498,6 +553,22 @@ def selftest():
         mk("T-W14-noema-R1", claimed_by="Context-1828")  # no second-copy mark: still wrong-side
         try: stamp("T-W14-noema-R1", "Context-agent", "yes", "reran checks, ok"); raise AssertionError("unmarked")
         except SystemExit: ok += 1
+        # REG53 restamp-cross plants: DONE over an input-producer stamp
+        # restamps by an independent reviewer, prior preserved; an eligible
+        # prior stamp and an input-producer reviewer both refuse.
+        mk("T-DEP-ravi-R1", lifecycle="DONE", claimed_by="TestB-0850", maker_run="TestB-0850")
+        mk("T-RC-noema-REG53", lifecycle="DONE", claimed_by="Context-1828", maker_run="Context-1828",
+           depends_on_instances=["T-DEP-ravi-R1"],
+           review={"by": "ravi-testb-agent", "verdict": "yes", "evidence": "sampled 5 claims, 0/5 wrong, cite c0e021955a24", "at": "2026-12-19T23:43:32+00:00"})
+        try: restamp_cross("T-RC-noema-REG53", "TestB-agent", "yes", "sampled 5 claims, 0/5 wrong, cite c0e021955a24"); raise AssertionError("rc-producer")
+        except SystemExit: ok += 1  # input-producer lane cannot restamp either
+        print(restamp_cross("T-RC-noema-REG53", "ravi-Reviews-agent", "yes",
+                            "sampled 5 claims vs transcript c0e021955a24, 0/5 wrong: (1) P5 silent (2) P6 balloons (3) P7 reveal (4) labels (5) map"))
+        fm, _ = jobs.read(jobs.inst_path("T-RC-noema-REG53"))
+        assert fm["lifecycle"] == "DONE" and fm["review"]["by"] == "ravi-Reviews-agent" \
+            and fm["reverted_reviews"][-1]["by"] == "ravi-testb-agent"; ok += 1  # ineligible stamp replaced, prior kept
+        try: restamp_cross("T-RC-noema-REG53", "ravi-Production-agent", "yes", "sampled 5 claims, 0/5 wrong, cite c0e021955a24"); raise AssertionError("rc-eligible")
+        except SystemExit: ok += 1  # eligible DONE stamp never restamps
         assert by_side("Context-agent") == "ravi" and by_side("testb-1655") == "ravi" \
             and by_side("Production-agent") == "ravi" and by_side("Execute-agent") == "noema" \
             and by_side("Reviews-agent") == "" and by_side("ravi-Context-agent") == "ravi" \
@@ -512,6 +583,8 @@ def main():
     x = s.add_parser("stamp"); x.add_argument("instance"); x.add_argument("--by", required=True)
     x.add_argument("--verdict", choices=["yes", "no"], required=True); x.add_argument("--evidence", required=True)
     x = s.add_parser("revert"); x.add_argument("instance"); x.add_argument("--reason", required=True)
+    x = s.add_parser("restamp-cross"); x.add_argument("instance"); x.add_argument("--by", required=True)
+    x.add_argument("--verdict", choices=["yes", "no"], required=True); x.add_argument("--evidence", required=True)
     x = s.add_parser("check"); x.add_argument("tldr"); x.add_argument("resp")
     x = s.add_parser("claim"); x.add_argument("instance"); x.add_argument("--by", required=True)
     s.add_parser("waiting"); s.add_parser("selftest"); s.add_parser("spot-due")  # C411 consumer: spot_check.py due list
@@ -523,6 +596,7 @@ def main():
     if a.cmd == "stamp": print(stamp(a.instance, a.by, a.verdict, a.evidence))
     elif a.cmd == "claim": print(jobs.review_claim(a.instance, a.by))
     elif a.cmd == "revert": print(revert(a.instance, a.reason))
+    elif a.cmd == "restamp-cross": print(restamp_cross(a.instance, a.by, a.verdict, a.evidence))
     elif a.cmd == "check":
         try: e = check(a.tldr, a.resp)
         except OSError as ex: sys.exit(f"side-review check refused: unreadable {ex.filename}: {ex.strerror}")

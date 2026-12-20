@@ -1385,7 +1385,15 @@ def stamp_errs(paths, existing, contents, existing_contents=None):
                 errs.append(f"stamp gate: accept on {'review pick' if review_pick else 'production'} {iid} but instance is {lc or 'unreadable'} review verdict {rvd or 'none'} -- stamp first ({cross_cmd}) and include {inst} in this commit, or decision blocked with flow escalated: {p}")
         elif kind=="test":
             by_tokens=re.split(r"[^a-z0-9]+",sby.lower())
-            cross_done=(lc=="DONE" and rvd=="yes" and other in re.split(r"[^a-z0-9]+",rby.lower()))
+            # REG53: cross-review may be a bare Ravi-unique lane agent or
+            # ravi-<stream> distinct from the side-review lane, not only
+            # the other side's prefix.
+            _rt=[t for t in re.split(r"[^a-z0-9]+",rby.lower()) if t]
+            _rlane=_rt[1] if len(_rt)>1 and _rt[0] in ("ravi","noema") else (_rt[0] if _rt else "")
+            _slane=by_tokens[1] if len(by_tokens)>1 and by_tokens[0] in ("ravi","noema") else (by_tokens[0] if by_tokens else "")
+            cross_done=(lc=="DONE" and rvd=="yes" and (other in _rt or
+                        (_rlane and _rlane!=_slane and
+                         (_rt[0]=="ravi" or _rlane in ("context","testb","production","teamwork")))))
             if cross_done: pass
             elif lc=="DONE":
                 errs.append(f"stamp gate: test {iid} closed DONE by own-side review {rby or 'unreadable'} -- own side stamps side_review ({side_cmd}), cross-review closes: {p}")

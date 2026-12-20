@@ -1,0 +1,18 @@
+session_id: testb-worker-1918-702393d0
+19:19:07 step 1 RUN git fetch muse/sz-jobs + read prev 1911 pair
+19:19:30 step 1 EXIT 0 prev pair present, fresh head fetched
+19:20:01 step 2 RUN asks seen/open/lens
+19:20:02 step 2 EXIT 0 asks read
+19:20:15 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1918 --side ravi --claim
+19:21:30 step 3 EXIT 5 lane_wake claim
+19:21:40 step 4 RUN mint_critique audit ASSET-ADOPT-U14T-noema-R14 + read pair
+19:21:44 step 4 EXIT 0 audit+pair read
+19:21:54 step 5 RUN sha256 pdf/evidence + registry grep + critique history grep
+19:21:57 step 5 EXIT 0 shas match check pins, no registry entry yet
+19:22:21 step 6 RUN jobs.py critique ASSET-ADOPT-U14T-noema-R14 pass3 flagged
+19:22:21 DECIDE flagged: C3/C49/C66 + evidence sha cf2dc5f6 vs pinned 931adf72, HELD asset-layer, same A-1513/A-1515/A-1516
+19:23:31 step 6 EXIT 0 critique recorded
+19:23:44 step 7 RUN lifecycle census + asks count
+19:23:44 step 7 EXIT 0 census
+19:24:32 step 8 RUN jobcommit TLDR-B1918 wakeup+log
+19:24:49 step 8 EXIT 0 jobcommit queued TLDR-B1918

@@ -127,7 +127,7 @@ drafted_by: 'Ravi v13 baked-lettering gate (deviation C416: pdf_panel_checks let
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U9S2P5-ravi-R54
 type_version: 14
-lifecycle: PENDING
+lifecycle: INVALIDATED
 held_on: ''
 objective: 'REGRESSION round R54 (graduated PDF-PANEL-IMAGE re-tested at current version; run_kind test, no star, accept_output false): panel P5 image Unit 9 S2 from DONE PDF-SEG-DRAFT-U9S2-ravi-REG53 brief/prompt
   (same input both copies; Ravi lanes Context=A TestB=B, non-maker cross-review). Aspect: silent pull-back, local clusters fade into averages, more languages appear each with its own direction. Distinct
@@ -241,9 +241,28 @@ critique:
   note: pass1 inputs DONE REG53 same both copies distinct panel priority14 no holds
   fixes:
   - panel_id/scope/objective/style_category corrected in fill before mint
+- pass: 2
+  by: Context
+  at: '2026-12-20T00:06:36+00:00'
+  verdict: flagged
+  note: 'audit p1 C71: input_space unit-09 S1 P2 vs scope unit-09 S2 panel P5; plate_file P2-plate.png and same_input_reason P2/REG13 stale clone-fill vs objective/brief P5 REG53; sources P5 brief/prompt
+    exist but identity contradicts, remint pair with S2 P5 input_space/aspect and P5 plate naming before approval/release'
+  side: ravi
+  pass2_by_fallback: true
+- pass: 3
+  by: TestB
+  at: '2026-12-20T00:15:14+00:00'
+  verdict: flagged
+  note: 'TestB 1911 pass3 fallback: audit C71 input_space unit-09 S1 P2 vs scope S2 panel_id P5; plate/mask P2-* stale clone both R54 copies; all source pins drift draft 90a271d8 vs actual d947d9b6, brief
+    a26c5650 vs 56d27c79, prompt c98afcc8 vs 24cc1856, standards 02ed877b vs f7d81770 (composition_ref_sha/standards_sha fields match actual); pair same objective type v14, depends REG53 DONE. Same stale-clone
+    batch as R55 A-1522/A-1520. Delete+remint pair under input_space/plate/pin gate; do not approve/release.'
+  side: ravi
+  pass2_by_fallback: true
 minted_by: ravi
 history:
 - 2026-12-19T23:54:21+00:00 PLANNED->PENDING minted
+- '2026-12-20T00:17:08+00:00 PENDING->INVALIDATED batch flaw A-1520/A-1522: stale P2 clone-fill identity (input_space S1 P2, P2 plate/mask, P2/REG13 same_input_reason) vs S2 panel scope; deleted whole,
+  reminted R56/R57 under flaw condition identity-fields-match-panel'
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept

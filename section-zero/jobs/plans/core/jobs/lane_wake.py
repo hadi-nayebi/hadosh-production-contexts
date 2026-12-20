@@ -658,16 +658,47 @@ def critique_cands(insts, lane, side):
     out.sort(key=lambda c: c[:4])
     return [(c[2], c[3], c[4]) for c in out]
 
-def critique_preempts(insts, lane, side):
-    """r-1571: owed critique pass 2+ outranks own build work ONLY while the other side has
-    zero CLAIMABLE test rounds (its lanes starve on our critique debt). Pure; returns
-    (pass_n, iid, fm) or None. Pass 1 never preempts; other side fed -> normal order."""
+CRITIQUE_PACE_MIN = 10    # A-1523: pass-2 debt older than this preempts build work (lane cadence 3m)
+CRITIQUE_PACE_DEBT = 4    # A-1523: >=4 PENDING pass-2+ owed (two pairs) preempts at any age
+
+def _critique_debt_age_min(fm, now):
+    """Minutes since the newest critique pass (the moment the next pass became
+    owed), or None when no pass carries a timestamp. Pure."""
+    import datetime as _dt
+    ats = []
+    for c in fm.get("critique") or []:
+        if isinstance(c, dict) and c.get("at"):
+            try: ats.append(_dt.datetime.fromisoformat(str(c["at"]).replace("Z", "+00:00")))
+            except Exception: pass
+    if not ats: return None
+    t = max(ats)
+    if t.tzinfo is None: t = t.replace(tzinfo=_dt.timezone.utc)
+    return max(0.0, (now - t).total_seconds() / 60.0)
+
+def critique_preempts(insts, lane, side, now=None):
+    """r-1571 + A-1523 (manifesto 19:00: 9 minted, 2 clean pass-2, 4 PENDING,
+    CLAIMABLE 0): owed critique pass 2+ outranks own build work when approve
+    is falling behind mint -- (a) the other side has zero CLAIMABLE test
+    rounds (its lanes starve on our critique debt), or (b) >=CRITIQUE_PACE_DEBT
+    PENDING pass-2+ passes are owed to this lane, or (c) the oldest such debt
+    is >=CRITIQUE_PACE_MIN old. Before A-1523 only (a) fired, so a fed side
+    kept building while PENDING debt aged and minting outran approve. Pure;
+    returns (pass_n, iid, fm) or None. Pass 1 never preempts."""
     if side not in ("ravi", "noema"): return None
+    import datetime as _dt
+    now = now or _dt.datetime.now(_dt.timezone.utc)
+    insts = list(insts)
+    cands = [(n, iid, fm) for n, iid, fm in critique_cands(insts, lane, side) if n >= 2]
+    if not cands: return None
     other = "noema" if side == "ravi" else "ravi"
-    if any(fm.get("lifecycle") == "CLAIMABLE" and str(fm.get("run_kind") or "") == "test"
-           and side_of(fm) == other for _p, fm, _b in insts): return None
-    for n, iid, fm in critique_cands(insts, lane, side):
-        if n >= 2: return (n, iid, fm)
+    other_starved = not any(fm.get("lifecycle") == "CLAIMABLE"
+                            and str(fm.get("run_kind") or "") == "test"
+                            and side_of(fm) == other for _p, fm, _b in insts)
+    pending = [c for c in cands if c[2].get("lifecycle") == "PENDING"]
+    aged = [c for c in pending
+            if (_critique_debt_age_min(c[2], now) or 0) >= CRITIQUE_PACE_MIN]
+    if other_starved or len(pending) >= CRITIQUE_PACE_DEBT or aged:
+        return (aged or cands)[0]
     return None
 
 def critique_job_text(n, iid, lane, side, fm=None):
@@ -2242,6 +2273,19 @@ def selftest():
     assert critique_preempts(_fed, "Reviews", "noema") is None; ok += 1              # other side fed: build order stands
     assert critique_preempts([_cr("K0-ravi-R1")], "Reviews", "noema") is None; ok += 1  # pass 1 never preempts
     assert "critique_preempts(jobs.all_inst()" in _src_lw; ok += 1                    # wired into the pick path, not dead code
+    # A-1523 approve-pace plants: fed side + deep/aged pass-2 debt still preempts
+    _fed2 = [_cr("M-noema-R1", lc="CLAIMABLE", writer="Noema", crit=_p12),
+             _cr("N-ravi-R1", lc="CLAIMABLE", crit=_p12)]
+    _deep = _fed2 + [_cr(f"DP{i}-ravi-R1", crit=_p1, prio=20 + i) for i in range(4)]
+    assert critique_preempts(_deep, "Reviews", "noema") is not None; ok += 1          # >=4 PENDING pass-2 owed preempts even when fed
+    assert critique_preempts(_deep[:5], "Reviews", "noema") is None; ok += 1          # 3 PENDING owed, fed, fresh: build stands
+    import datetime as _dtp
+    _nowp = _dtp.datetime(2026, 12, 19, 19, 0, tzinfo=_dtp.timezone.utc)
+    _aged = _fed2 + [_cr("AG-ravi-R1", crit=[dict(_p1[0], at="2026-12-19T18:40:00+00:00")], prio=3)]
+    assert critique_preempts(_aged, "Reviews", "noema", now=_nowp)[1] == "AG-ravi-R1"; ok += 1  # debt aged 20m preempts, oldest first
+    _fresh = _fed2 + [_cr("FR-ravi-R1", crit=[dict(_p1[0], at="2026-12-19T18:58:00+00:00")], prio=3)]
+    assert critique_preempts(_fresh, "Reviews", "noema", now=_nowp) is None; ok += 1  # fresh single debt, fed: build order stands
+    assert _src_lw.index("CRITIQUE BEFORE MINT") < _src_lw.index("_minted, _mlogs, _qchanged = mint_on_empty("); ok += 1  # A-1523: critique debt drains before mint-on-empty adds more
     # IDLE FALLBACK plants (Hadi 2026-12-17 00:13): a lane never idles beside its side's claimable work
     def _fi(iid, lane, side="ravi", lc="CLAIMABLE", prio=50, deps=None, claimed=""):
         return ("p/" + iid, {"instance_id": iid, "lifecycle": lc, "default_lane": lane, "side": side,
@@ -2827,14 +2871,28 @@ def main():
     if _esc: print(_esc)   # TLDR-2210a/n-2348: escalation stamp, pick proceeds regardless of debt
     ordered, skipped = pick_all(cands, a.side, run_kind=a.run_kind, lane=a.lane, second_copy_ids=_second_ids)
     if ordered and a.side in ("ravi", "noema") and a.run_kind != "production":
-        # r-1571: critique pass-2 debt starving the other side (0 claimable) outranks own build work
+        # r-1571 + A-1523: critique pass-2 debt (other side starved, >=4 PENDING
+        # owed, or oldest debt >=10m) outranks own build work -- approve pace
         try: _pre = critique_preempts(jobs.all_inst(), a.lane, a.side)
         except Exception as e: _pre = None; print(f"CRITIQUE preempt scan failed ({e}); build pick stands")
         if _pre:
-            print(f"CRITIQUE PREEMPTS: other side has 0 claimable test rounds; owed pass {_pre[0]} on {_pre[1]} ranks ahead of own build work {ordered[0][2]}")
+            print(f"CRITIQUE PREEMPTS (A-1523 approve pace): owed pass {_pre[0]} on {_pre[1]} ranks ahead of own build work {ordered[0][2]}")
             print(critique_job_text(_pre[0], _pre[1], a.lane, a.side)); sys.exit(5)
     if a.claim and a.run_kind != "production" and not any(
             c[4].get("lifecycle") not in ("SUBMITTED", "IN_REVIEW") for c in ordered):
+        # A-1523: critique debt before new minting. Mint-on-empty used to run
+        # ahead of the empty-pick critique offer, so an idle lane minted a
+        # fresh pair (new pass-2 debt) while PENDING copies still owed their
+        # pass -- minting structurally outran approve. Drain owed pass 2+
+        # first; mint only when no critique debt this lane may record stands.
+        _cq_debt = []
+        if a.side in ("ravi", "noema"):
+            try: _cq_debt = [c for c in critique_cands(jobs.all_inst(), a.lane, a.side) if c[0] >= 2]
+            except Exception as e: print(f"CRITIQUE debt scan failed ({e}); mint-on-empty stands")
+        if _cq_debt:
+            print(f"CRITIQUE BEFORE MINT (A-1523): {len(_cq_debt)} pass-2+ critique(s) owed; "
+                  f"no new mint until approve drains")
+            print(critique_job_text(_cq_debt[0][0], _cq_debt[0][1], a.lane, a.side)); sys.exit(5)
         # A-109 mint-on-empty: no build work pickable (only review fallback or
         # nothing) — drain one usable queued fill for this side before falling
         # to review/picked-none, else mint_queue deadlocks behind mint-on-claim.

@@ -128,3 +128,19 @@ Design row: D-1722.
 Hadi: "We already have a live page. Build into it."
 Ravi read: reviewed, checker-clean builds publish from sz-next to muse/section-zero-polish as they pass; the live page stays always playable, verified by a capture from the live URL, with no separate review link. My role: supervisor publishing only reviewed builds and proving live by capture, not builder. Noema read: stopped 16:42 — Ravi-only. Issues flagged: publishing an unreviewed or checker-dirty build breaks the always-playable rule; a staging capture is not proof of live. Added manifesto 18:00 (consolidation gap).
 Design row: D-1729.
+
+## Hadi 2026-12-19 18:23 — U8 last five panels: keep the fan, no sphere on the English tip
+Ravi read: U8-specific — keep the fan of languages over English in the last five panels; no sphere sitting on the English arrow's tip when the arrows point away. Sent to v34, the U8 Blender build and the U9 P1 seam; note `_hadi_feedback/HADI-U8-LAST5-SPHERE-20261219-1823.md`. My role: supervisor routing the fix to PDF, build and seam, not builder. Noema read: stopped 16:42 — Ravi-only. Issues flagged: a sphere on the tip reads as the sphere riding the arrow, against the fan grammar; the seam frame must match. Added manifesto 19:00 (consolidation gap).
+Design row: D-1823.
+
+## Hadi 2026-12-19 18:27 — U10 rejected, U9 first; scorers check against Hadi's description
+Ravi read: U10 full v2 "completely garbage", under 10, "completely different than what I've described" — our scorers had 91/81 because they judged against our own structure, not his description. Finish and stabilize U9 before more U10 work; U10/U11 PDF iterations paused. Root-cause fix: per-unit HADI_DESCRIPTION.md, and every scorer checks against it (WORKFLOW_SPEC R-143). My role: supervisor pausing U10/U11, sequencing U9 first, and gating scorers on his description. Noema read: stopped 16:42 — Ravi-only. Issues flagged: a scorer pass on a draft Hadi calls completely different is a scorer fault, not a near-miss. Added manifesto 19:00 (consolidation gap).
+Design row: D-1827.
+
+## Hadi 2026-12-19 18:52–18:53 — U9 under 20; reverse highway zoom
+Ravi read: U9 v7/v8 fail at purpose (under 20). U9 = enter language space with the same U5 reveal grammar, pull away from English, other languages appear, 2017 paper → translation as text calculator, back to English concept space ending on the 13. U10 start: boat's local cluster, boat→boatness smallest arrow, pick up ness extremely close, camera always moving along one infinite straight line (reverse highway zoom): boat names merge forming boatness, inventions join, dashed lines converge behind the local grid, punch through, idea-space lines join. No spheres on line tips. Sketches first. Note `_hadi_feedback/HADI-U9-UNDER20-HIGHWAY-20261219-1852.md`. My role: supervisor re-briefing U9 from his purpose and holding U10 to sketches until U9 stabilizes. Noema read: stopped 16:42 — Ravi-only. Issues flagged: purpose before panels — a U9 that does not enter and return through language space fails however clean its panels. Added manifesto 19:00 (consolidation gap).
+Design row: D-1852.
+
+## Hadi 2026-12-19 18:54 — publish U1+U2 to live
+Ravi read: publish U1+U2 to live with staging timing, playUntil end of B021 (~2:20), rest via ?full=1; pixel-checked against review frames before landing. My role: supervisor publishing only the reviewed early part and proving it on live, not builder. Noema read: stopped 16:42 — Ravi-only. Issues flagged: live must stay always playable; the unpublished rest stays behind ?full=1 until reviewed. Added manifesto 19:00 (consolidation gap).
+Design row: D-1854.

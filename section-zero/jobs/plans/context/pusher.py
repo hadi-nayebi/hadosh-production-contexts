@@ -165,9 +165,18 @@ def adaptive_interval(remaining, reset, now, calls_per_cycle, queue_depth, share
 # "no more than 80 content-generating requests per minute and no more than 500 content-generating
 # requests per hour", shared per user - both leads write as the same user. Measured 18:32-19:32 EST:
 # this VM made 350 POST/PATCH (pusher 335) in the hour before the 19:32:49 403 while core showed
-# 4,195 left. Own share = BUDGET_SHARE (same 40% rule as the core pool) of each documented limit.
-CONTENT_HOUR_CAP = int(BUDGET_SHARE * 500)    # 200 / rolling hour
-CONTENT_MIN_CAP = int(BUDGET_SHARE * 80)      # 32 / rolling minute
+# 4,195 left. Own share was BUDGET_SHARE (40%, rest left for Noema).
+# A-1523/queue-56 (2026-12-19 19:00 manifesto, queue 56): Noema stopped 16:42
+# (Hadi: Ravi runs everything), so reserving 60% of the content budget for her
+# is stale. Measured 19:20: 234 writes/h total on this VM (stage-writer 115,
+# direct landers ~99, pusher only 20) -- the 200 cap then blocked the pusher's
+# own 3-write batches and the queue regrew 17->53 while total writes sat at
+# 234/500 documented. Content share is now 80% (400/h, 64/min): under the
+# documented limits with 20% headroom for direct writers/readers. Revert to
+# BUDGET_SHARE if a second lead writes as this user again.
+CONTENT_SHARE = 0.80
+CONTENT_HOUR_CAP = int(CONTENT_SHARE * 500)    # 400 / rolling hour
+CONTENT_MIN_CAP = int(CONTENT_SHARE * 80)      # 64 / rolling minute
 CONTENT_METHODS = ('POST', 'PATCH', 'PUT', 'DELETE')
 
 def content_pace(times, now, hour_cap=CONTENT_HOUR_CAP, min_cap=CONTENT_MIN_CAP):
@@ -196,19 +205,23 @@ def selftest_content_pace():
     now = 1_000_000.0; why = []
     ok, w = content_pace([now - 10 * i for i in range(150)], now)           # 150/h spread: allowed
     if not ok: why.append('1 150/h must pass: ' + w)
-    ok, w = content_pace([now - 15 * i for i in range(200)], now)           # 200 in the hour: paced
-    if ok or 'last hour' not in w: why.append('2 200/h must pace')
-    ok, w = content_pace([now - 1 - 0.5 * i for i in range(40)], now)       # burst 40 in 20 s: paced
-    if ok or 'last minute' not in w: why.append('3 minute burst must pace')
+    ok, w = content_pace([now - 15 * i for i in range(234)], now)           # A-1523 queue-56 shape: 234/h total, pusher batch must not pace
+    if not ok: why.append('2 234/h (Ravi-only measured) must pass: ' + w)
+    ok, w = content_pace([now - 9 * i for i in range(400)], now)            # 400 in the hour: paced
+    if ok or 'last hour' not in w: why.append('3 400/h must pace')
+    ok, w = content_pace([now - 1 - 0.5 * i for i in range(70)], now)       # burst 70 in 35 s: paced
+    if ok or 'last minute' not in w: why.append('4 minute burst must pace')
     ok, w = content_pace([now - 4000] * 999, now)                           # old calls ignored
-    if not ok: why.append('4 calls older than an hour must not count')
+    if not ok: why.append('5 calls older than an hour must not count')
+    if not (CONTENT_HOUR_CAP < 500 and CONTENT_MIN_CAP < 80):
+        why.append('6 caps must stay under documented 500/h and 80/min')
     import tempfile as _t
     with _t.NamedTemporaryFile('w', delete=False, suffix='.log') as f:
         ts = datetime.datetime.fromtimestamp(now - 30, NY).strftime('%Y-%m-%dT%H:%M:%S')
         f.write('head\n' + ts + '\tpusher\tPOST\t/x\t201\t1\n' + ts + '\tpusher\tGET\t/x\t200\t1\n')
-    if len(content_times(f.name, now)) != 1: why.append('5 log parse must count POST only')
+    if len(content_times(f.name, now)) != 1: why.append('7 log parse must count POST only')
     os.unlink(f.name)
-    print('pusher content-pace selftest', 'PASS 5/5' if not why else 'FAIL ' + '; '.join(why)); return 0 if not why else 1
+    print('pusher content-pace selftest', 'PASS 7/7' if not why else 'FAIL ' + '; '.join(why)); return 0 if not why else 1
 
 
 def own_cap(st):

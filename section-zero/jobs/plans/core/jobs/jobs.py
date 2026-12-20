@@ -994,6 +994,22 @@ def write(path, fm, body):
                 continue
             if not _ok_pin:
                 raise SystemExit(f"{fm.get('instance_id')}: {_pk} {_pv!r} is not {_want} \u2014 seal/review compare it raw, so garbage fakes or voids the pinned input; restamp it at mint or clear it so the mark is readable")
+    # GAPS-1936 C314/C110: dimension/count marks readable at write().
+    # Census 2026-12-19 19:36: 1291 instances DONE897 HELD47
+    # CLAIMABLE1 CLAIMED3; width/height/std_min on 214 (1920/1080/12),
+    # expected_pages 196 (4-37), segment_index 147 (1-8), every value
+    # a positive integer -- clean by convention only. Planted write()
+    # width "1920"/0/[], height -1080/True, std_min "12"/0,
+    # expected_pages "4"/1.5/-1, segment_index "2"/0 all landed 12/12:
+    # panel/PDF checks compare the fill raw, so a string/zero/negative
+    # dimension fakes or voids the size/page/segment proof (stream 3
+    # pickup, 4 review). C314 already PARTIAL. Absent/None/empty
+    # allowed. Repair = restamp from the mint fill, or clear it.
+    if isinstance(fm, dict) and "lifecycle" in fm:
+        for _dk in ("width", "height", "std_min", "expected_pages", "segment_index"):
+            _dv = fm.get(_dk)
+            if _dv is not None and _dv != "" and not (isinstance(_dv, int) and not isinstance(_dv, bool) and _dv > 0):
+                raise SystemExit(f"{fm.get('instance_id')}: {_dk} {_dv!r} is not a positive integer \u2014 panel/PDF checks compare it raw, so garbage fakes or voids the dimension/page/segment proof; restamp it at mint or clear it so the mark is readable")
     # GAPS-0036 C110: unknown lifecycle never lands through the engine.
     # Census 2026-12-18 00:36: 1021 instances, 1 PUSH80-BUILT
     # (PDF-ASSEMBLE-U11-ravi-PUSH80, hand-written) -- no OK_NEXT exit, so
@@ -5044,6 +5060,17 @@ def selftest():
     assert not os.path.exists(_wp40); ok += 1  # refusals wrote nothing
     write(_wp40, dict(_own, side="ravi", run_kind="test", transcript_sha="a"*40, standards_sha="b"*64, pdf_sha256="c"*64, registry_sha="d"*16, skill_sha="e"*64), "body"); ok += 1  # sha pins land
     write(_wp40, dict(_own, side="ravi", run_kind="test", transcript_sha=None, pdf_sha256="", skill_sha=None), "body"); ok += 1  # absent/None/empty lands
+    # GAPS-1936 C314/C110: dimension/count marks readable at write()
+    _wp41 = os.path.join(_tf.mkdtemp(), "DIMMARK.md")
+    for _bad in ({"width": "1920"}, {"width": 0}, {"width": []},
+                 {"height": -1080}, {"height": True}, {"std_min": "12"},
+                 {"std_min": 0}, {"expected_pages": "4"},
+                 {"expected_pages": 1.5}, {"expected_pages": -1},
+                 {"segment_index": "2"}, {"segment_index": 0}):
+        ok += expect_fail(write, _wp41, dict(_own, side="ravi", run_kind="test", **_bad), "body")  # garbage dimension refused
+    assert not os.path.exists(_wp41); ok += 1  # refusals wrote nothing
+    write(_wp41, dict(_own, side="ravi", run_kind="test", width=1920, height=1080, std_min=12, expected_pages=4, segment_index=2), "body"); ok += 1  # dimension marks land
+    write(_wp41, dict(_own, side="ravi", run_kind="test", width=None, expected_pages="", segment_index=None), "body"); ok += 1  # absent/None/empty lands
     # C208 mint bind plants: reviewer-role round naming chain_makers in
     # do_not_pick_when refuses empty/absent at mint, passes with makers;
     # reviewer type declaring it in instance_fill (LEGIBILITY shape)

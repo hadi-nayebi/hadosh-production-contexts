@@ -234,6 +234,7 @@ history:
 - 2026-12-19T23:33:36+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-DRAFT-U9S2-noema-REG53/draft.json
 - 2026-12-19T23:37:17+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
 - 2026-12-19T23:43:32+00:00 IN_REVIEW->DONE
+- 2026-12-20T00:31:29+00:00 DONE->DONE cross-review restamp yes by ravi-Reviews-agent over ineligible stamp by ravi-testb-agent (reviewer lane testb produced this run's inputs)
 kill_at: '2026-12-19T23:50:17+00:00'
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 run_by_other_side: ravi-Context Ravi-only second copy (Hadi 2026-12-19 16:42), claimable 1m
@@ -250,14 +251,39 @@ side_reviews:
 - by: Context-agent
   verdict: 'yes'
   at: '2026-12-19T23:37:17+00:00'
-reviewed_at: '2026-12-19T23:43:32+00:00'
+reviewed_at: '2026-12-20T00:31:29+00:00'
 review_wait_minutes: 9.9
 review:
-  by: ravi-testb-agent
+  by: ravi-Reviews-agent
+  verdict: 'yes'
+  evidence: 'independent cross-review (maker Context-1828, input producer TestB-0850, prior ravi-testb stamp ineligible): sampled 5 claims from draft vs transcript c0e021955a24, 0/5 wrong: (1) P5 B085.1
+    silent pull-back balloons empty (2) P6 B086 balloons verbatim bateau Boot fune ghayegh (3) P6 brief own-direction objects, boat lights at tips as named (4) P7 B086.1 This is language space verbatim
+    wide reveal (5) panels P5-P7 beats B085.1/B086/B086.1 exact segments S2, axis_labels empty, no readout named in pack; deliverable checks 5/5 exit 0; source pins git-blob verified bd0c6ae8/58959399/c0e02195/02ed877b;
+    finding: visual grammar predates Hadi 18:52 U9 journey (family clusters vs U5 reveal), for U9 rebuild not a v21 regression fail'
+  at: '2026-12-20T00:31:29+00:00'
+reverted_reviews:
+- by: ravi-testb-agent
   verdict: 'yes'
   evidence: 'sampled 5 claims: (1) P5 silent pull-back no balloons (2) P6 balloons verbatim bateau Boot fune ghayegh (3) P7 This is language space verbatim (4) axis_labels empty no readout in pack (5) thirteen
     arrows named every panel; 0/5 wrong; checks 5/5; cite c0e021955a24'
   at: '2026-12-19T23:43:32+00:00'
+  reverted_at: '2026-12-20T00:31:29+00:00'
+  reason: 'ineligible cross-review stamp: reviewer lane testb produced this run''s inputs'
+adjudication:
+  prior_review:
+    by: ravi-testb-agent
+    verdict: 'yes'
+    evidence: 'sampled 5 claims: (1) P5 silent pull-back no balloons (2) P6 balloons verbatim bateau Boot fune ghayegh (3) P7 This is language space verbatim (4) axis_labels empty no readout in pack (5)
+      thirteen arrows named every panel; 0/5 wrong; checks 5/5; cite c0e021955a24'
+    at: '2026-12-19T23:43:32+00:00'
+  prior_ineligible: reviewer lane testb produced this run's inputs
+  by: ravi-Reviews-agent
+  verdict: 'yes'
+  evidence: 'independent cross-review (maker Context-1828, input producer TestB-0850, prior ravi-testb stamp ineligible): sampled 5 claims from draft vs transcript c0e021955a24, 0/5 wrong: (1) P5 B085.1
+    silent pull-back balloons empty (2) P6 B086 balloons verbatim bateau Boot fune ghayegh (3) P6 brief own-direction objects, boat lights at tips as named (4) P7 B086.1 This is language space verbatim
+    wide reveal (5) panels P5-P7 beats B085.1/B086/B086.1 exact segments S2, axis_labels empty, no readout named in pack; deliverable checks 5/5 exit 0; source pins git-blob verified bd0c6ae8/58959399/c0e02195/02ed877b;
+    finding: visual grammar predates Hadi 18:52 U9 journey (family clusters vs U5 reveal), for U9 rebuild not a v21 regression fail'
+  at: '2026-12-20T00:31:29+00:00'
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects

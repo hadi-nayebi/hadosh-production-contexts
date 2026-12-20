@@ -1,0 +1,19 @@
+[
+ {
+  "job_id": "SCENE-MERGE-ROOT-U1U6",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "vbuild/SCENE-MERGE-ROOT-U1U6: scene/unit container nodes U1-U6 into root (111 scene + 19 unit nodes; U7 held, assets not landed) + player/scene_sequence container code + validator wire fix; validator ",
+  "files": [
+   "system/scenes/section-zero-b001-035.final.json",
+   "system/compiler/v2/player.js",
+   "system/capture/scene_sequence.py",
+   "tools/test_scene_container.py",
+   "tools/compartment_visual_wire.py"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "1c28f7be29f39cdbce4f85539c3a47b415ee4241"
+ }
+]
