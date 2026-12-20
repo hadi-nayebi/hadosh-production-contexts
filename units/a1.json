@@ -22,7 +22,7 @@
     "preset": "fade"
    },
    "out": {
-    "at": "@growth.three-0.3",
+    "at": "@growth.monthly:end",
     "dur": "quick"
    },
    "pinned": [
@@ -49,7 +49,7 @@
   },
   {
    "type": "pin",
-   "id": "a1-2024",
+   "id": "a1-d0",
    "at3d": [
     800,
     374,
@@ -57,12 +57,12 @@
    ],
    "in": {
     "at": "@growth.Its",
-    "dur": "std",
+    "dur": 0.4,
     "preset": "fade"
    },
    "out": {
-    "at": "@growth.times:end+0.4",
-    "dur": "quick"
+    "at": "@growth.grew+0.28",
+    "dur": 0.03
    },
    "pinned": [
     {
@@ -75,7 +75,187 @@
      "text": "May 2024"
     }
    ],
-   "why": "S5: dates the small swarm, just above it (pinned to a point in the world, so it moves with the camera like the thing it names)"
+   "why": "S5 ticker (May 2024): the date counts forward in place, quarter by quarter, from 'grew' to 'years', while the May 2024 swarm leaves it and flies right into the month (later is right); each date is replaced in 0.08 s, so only one is ever on screen"
+  },
+  {
+   "type": "pin",
+   "id": "a1-d1",
+   "at3d": [
+    800,
+    374,
+    -260
+   ],
+   "in": {
+    "at": "@growth.grew+0.31",
+    "dur": 0.06,
+    "preset": "fade"
+   },
+   "out": {
+    "at": "@growth.grew+0.56",
+    "dur": 0.03
+   },
+   "pinned": [
+    {
+     "type": "text",
+     "tier": "sourceL",
+     "at": [
+      0,
+      0
+     ],
+     "text": "Aug 2024"
+    }
+   ],
+   "why": "S5 ticker (Aug 2024): the date counts forward in place, quarter by quarter, from 'grew' to 'years', while the May 2024 swarm leaves it and flies right into the month (later is right); each date is replaced in 0.08 s, so only one is ever on screen"
+  },
+  {
+   "type": "pin",
+   "id": "a1-d2",
+   "at3d": [
+    800,
+    374,
+    -260
+   ],
+   "in": {
+    "at": "@growth.grew+0.59",
+    "dur": 0.06,
+    "preset": "fade"
+   },
+   "out": {
+    "at": "@growth.grew+0.84",
+    "dur": 0.03
+   },
+   "pinned": [
+    {
+     "type": "text",
+     "tier": "sourceL",
+     "at": [
+      0,
+      0
+     ],
+     "text": "Nov 2024"
+    }
+   ],
+   "why": "S5 ticker (Nov 2024): the date counts forward in place, quarter by quarter, from 'grew' to 'years', while the May 2024 swarm leaves it and flies right into the month (later is right); each date is replaced in 0.08 s, so only one is ever on screen"
+  },
+  {
+   "type": "pin",
+   "id": "a1-d3",
+   "at3d": [
+    800,
+    374,
+    -260
+   ],
+   "in": {
+    "at": "@growth.grew+0.87",
+    "dur": 0.06,
+    "preset": "fade"
+   },
+   "out": {
+    "at": "@growth.grew+1.12",
+    "dur": 0.03
+   },
+   "pinned": [
+    {
+     "type": "text",
+     "tier": "sourceL",
+     "at": [
+      0,
+      0
+     ],
+     "text": "Feb 2025"
+    }
+   ],
+   "why": "S5 ticker (Feb 2025): the date counts forward in place, quarter by quarter, from 'grew' to 'years', while the May 2024 swarm leaves it and flies right into the month (later is right); each date is replaced in 0.08 s, so only one is ever on screen"
+  },
+  {
+   "type": "pin",
+   "id": "a1-d4",
+   "at3d": [
+    800,
+    374,
+    -260
+   ],
+   "in": {
+    "at": "@growth.grew+1.15",
+    "dur": 0.06,
+    "preset": "fade"
+   },
+   "out": {
+    "at": "@growth.grew+1.40",
+    "dur": 0.03
+   },
+   "pinned": [
+    {
+     "type": "text",
+     "tier": "sourceL",
+     "at": [
+      0,
+      0
+     ],
+     "text": "May 2025"
+    }
+   ],
+   "why": "S5 ticker (May 2025): the date counts forward in place, quarter by quarter, from 'grew' to 'years', while the May 2024 swarm leaves it and flies right into the month (later is right); each date is replaced in 0.08 s, so only one is ever on screen"
+  },
+  {
+   "type": "pin",
+   "id": "a1-d5",
+   "at3d": [
+    800,
+    374,
+    -260
+   ],
+   "in": {
+    "at": "@growth.grew+1.43",
+    "dur": 0.06,
+    "preset": "fade"
+   },
+   "out": {
+    "at": "@growth.grew+1.68",
+    "dur": 0.03
+   },
+   "pinned": [
+    {
+     "type": "text",
+     "tier": "sourceL",
+     "at": [
+      0,
+      0
+     ],
+     "text": "Nov 2025"
+    }
+   ],
+   "why": "S5 ticker (Nov 2025): the date counts forward in place, quarter by quarter, from 'grew' to 'years', while the May 2024 swarm leaves it and flies right into the month (later is right); each date is replaced in 0.08 s, so only one is ever on screen"
+  },
+  {
+   "type": "pin",
+   "id": "a1-d6",
+   "at3d": [
+    800,
+    374,
+    -260
+   ],
+   "in": {
+    "at": "@growth.grew+1.71",
+    "dur": 0.06,
+    "preset": "fade"
+   },
+   "out": {
+    "at": "@growth.times:end+0.6",
+    "dur": "quick"
+   },
+   "pinned": [
+    {
+     "type": "text",
+     "tier": "sourceL",
+     "at": [
+      0,
+      0
+     ],
+     "text": "2026"
+    }
+   ],
+   "why": "S5 ticker (2026): the date counts forward in place, quarter by quarter, from 'grew' to 'years', while the May 2024 swarm leaves it and flies right into the month (later is right); each date is replaced in 0.08 s, so only one is ever on screen"
   },
   {
    "type": "pin",

@@ -181,7 +181,7 @@ band_phases += [
    "arrive": 1.0, "sway": 0.15, "swayRate": 0.25, "alpha": 1, "fade": 0.4, "why": "the measure is done: people's text goes back to its own cube beside the month"}]
 
 amber = {
-  "id": "amber", "count": AMB_N, "color": "#f2a64a", "hot": "#ffcf7a", "size": 0.8, "streak": 0.12, "maxStreak": 5, "gain": [[0, 0.65], ["@hook.three", 0.65], ["@hook.three+0.3", 0.3, "inout"], ["@hook.three+1.6", 0.3], ["@hook.tokens", 0.65, "inout"], ["@hook.processed:end", 0.45, "inout"], ["@token.A", 0.45], ["@token.small", 0.36, "inout"], ["@google.alone", 0.36], ["@google.alone+1.2", 0.65, "inout"], ["@tenth", 0.65], ["@tenth+1.5", 0.38, "inout"], ["@where.And", 0.38], ["@where.And+1.5", 0.65, "inout"]], "gain_why": "round 15 (stills: at 4.5 s the copies leaving the first token stacked into a clipped white triangle with a square bloom): while the swarm is born at one point the gain dips to 0.3 for 1.3 s, so the birth reads as amber copies pouring out, never a white blot; round 15 (figure and ground): while the six tiles are read ('small' to 'just') the swarm behind them is the context, at 0.36, so the tiles are the figure; round 9 (r8 review note 2: the swarm condensed under the number clipped to white, 12,308 px at 250 or more at 7.0 s): it eases to 0.45 from the end of the first line until 'small', while it is packed tight behind the number; 0.65: 6,000 motes overlap in the swarm; higher gain blooms the dense core to white and the amber is lost. Packed into the cube (3 m apart, seen from 150 m) they overlap far more, so the gain eases to 0.38 while the cube stands (round 5 review: the month cube clipped to white)",
+  "id": "amber", "count": AMB_N, "color": "#f2a64a", "hot": "#ffcf7a", "size": 0.8, "streak": 0.12, "maxStreak": 5, "gain": [[0, 0.65], ["@hook.three", 0.65], ["@hook.three+0.3", 0.3, "inout"], ["@hook.three+1.6", 0.3], ["@hook.tokens", 0.65, "inout"], ["@hook.processed:end", 0.45, "inout"], ["@token.A", 0.45], ["@token.small", 0.36, "inout"], ["@google.alone", 0.36], ["@google.alone+1.2", 0.65, "inout"], ["@growth.Its", 0.65], ["@growth.monthly:end", 0.07, "inout"], ["@growth.grew+0.3", 0.07], ["@growth.grew+1.71", 0.65, "in"], ["@tenth", 0.65], ["@tenth+1.5", 0.38, "inout"], ["@where.And", 0.38], ["@where.And+1.5", 0.65, "inout"]], "gain_why": "round 15 (stills: at 4.5 s the copies leaving the first token stacked into a clipped white triangle with a square bloom): while the swarm is born at one point the gain dips to 0.3 for 1.3 s, so the birth reads as amber copies pouring out, never a white blot; round 15 (figure and ground): while the six tiles are read ('small' to 'just') the swarm behind them is the context, at 0.36, so the tiles are the figure; round 9 (r8 review note 2: the swarm condensed under the number clipped to white, 12,308 px at 250 or more at 7.0 s): it eases to 0.45 from the end of the first line until 'small', while it is packed tight behind the number; 0.65: 6,000 motes overlap in the swarm; higher gain blooms the dense core to white and the amber is lost. Packed into the cube (3 m apart, seen from 150 m) they overlap far more, so the gain eases to 0.38 while the cube stands (round 5 review: the month cube clipped to white)",
   "why": "The film's one character: a token is a warm amber mote with a short streak along its direction of travel. Same size at the same depth in every shot.",
   "start": {"kind": "ball", "center": R, "radius": 0.6, "alpha": 0, "why": "every token of the month starts inside the one token the film opens on"},
   "t0": -1.0,
@@ -257,7 +257,12 @@ past = {
   "start": {"kind": "ball", "center": PAST, "radius": 6, "alpha": 0}, "t0": -1.0, "flock": amber["flock"],
   "phases": [
     {"id": "p_in", "at": "@growth.Its", "mode": "flock", "center": PAST, "radius": [10, 6, 10], "alpha": 1, "fade": 0.5, "why": "S5: a small swarm, left of the month (earlier is left)"},
-    {"id": "p_grow", "at": "@growth.grew", "mode": "flock", "center": R, "radius": [92, 36, 50], "alpha": 0, "fade": 1.6, "why": "S5: two years later it is the month's swarm: the small swarm flies right (later is right) into it and is lost in it"},
+    ] + [{"id": "p_grow%d" % _k, "at": "@growth.grew+%.2f" % (_k*0.28), "mode": "form",
+          "shape": {"kind": "ball", "center": r1([PAST[0] + (R[0] - PAST[0])*(_k + 1)/6, PAST[1] + (R[1] - PAST[1])*(_k + 1)/6, PAST[2] + (R[2] - PAST[2])*(_k + 1)/6]), "radius": 10 + 3*_k},
+          "arrive": 0.2, "alpha": 1, "fade": 0.5,
+          "why": "S5: the small swarm moves right (later is right) one step for each date the ticker shows, so it travels with the clock and reaches the month on '2026' (round 16: as a flock at 6-9 m/s it never left its place in the line's 2 s)"} for _k in range(6)] + [
+    {"id": "p_gone", "at": "@growth.grew+1.68", "mode": "form", "shape": {"kind": "ball", "center": R, "radius": 60}, "arrive": 0.8, "alpha": 0, "fade": 0.4,
+     "why": "S5: arrived, it is lost in the month's swarm, which has swollen back to full around it"},
   ]}
 world = {
   "type": "world", "id": "world", "time": [0, 1e9], "msaa": 4,
@@ -290,10 +295,19 @@ def tile(id, k, phase, word, t_in, t_out, w):
 a1 = {"type": "group", "id": "a1", "chapter": "Scale", "time": [0, "@where:end"],
   "why": "Act 1 words: only the numbers and names the narration says, in the upper third, while they are spoken.",
   "children": [
-    dict(label("a1-google", "must", add(R, [0, 78, 0]), "Google · one month", "@google:end", "@growth.three-0.3", "S4: names the swarm just above it, as 'by its own count' ends, once the pull-back has brought that place inside title-safe (r7 review B7: on 'by' it entered from above the frame; camsim puts its line at y 161 at 14.3 s, 298 at 15.0 s, still by 15.3 s); it stays until 'more than 300×' takes its place, 3 s on screen"),
+    dict(label("a1-google", "must", add(R, [0, 78, 0]), "Google · one month", "@google:end", "@growth.monthly:end", "S4: names the swarm just above it, as 'by its own count' ends, once the pull-back has brought that place inside title-safe (r7 review B7: on 'by' it entered from above the frame; camsim puts its line at y 161 at 14.3 s, 298 at 15.0 s, still by 15.3 s); it stays until 'more than 300×' takes its place, 3 s on screen"),
          pinned=[{"type": "text", "tier": "must", "at": [0, 0], "text": "Google · one month", "backing": {"fill": "rgba(6,8,14,0.62)", "pad": [30, 16], "feather": 22},
                   "why": "a soft dark backing, as on the other labels over the swarm, so no mote passes through the words (r7 review B7)"}]),
-    label("a1-2024", "sourceL", add(PAST, [0, 24, 0]), "May 2024", "@growth.Its", "@growth.times:end+0.4", "S5: dates the small swarm, just above it"),
+] + [   # round 16 (beat 6, Hadi Dec 20: visuals must play along with the words): 'grew by more than three hundred times in two years'
+    # is shown as growth over time: the month's swarm dims to almost nothing as 'Its monthly processing' is said (that is where it stood
+    # two years before), the May 2024 swarm (18 motes for its 6,000) flies right toward it, and the date under it ticks forward with it,
+    # quarter by quarter, from 'grew' to 'years'; as it arrives the month's swarm swells back to full ('three hundred times').
+    {"type": "pin", "id": "a1-d%d" % _k, "at3d": r1(add(PAST, [0, 24, 0])),
+     "in": {"at": ("@growth.Its" if _k == 0 else "@growth.grew+%.2f" % (_k*0.28 + 0.03)), "dur": (0.4 if _k == 0 else 0.06), "preset": "fade"},
+     "out": {"at": ("@growth.grew+%.2f" % ((_k + 1)*0.28) if _k < 6 else "@growth.times:end+0.6"), "dur": (0.03 if _k < 6 else "quick")},
+     "pinned": [{"type": "text", "tier": "sourceL", "at": [0, 0], "text": _d}],
+     "why": "S5 ticker (%s): the date counts forward in place, quarter by quarter, from 'grew' to 'years', while the May 2024 swarm leaves it and flies right into the month (later is right); each date is replaced in 0.08 s, so only one is ever on screen" % _d}
+    for _k, _d in enumerate(["May 2024", "Aug 2024", "Nov 2024", "Feb 2025", "May 2025", "Nov 2025", "2026"])] + [
     dict(label("a1-2026", "amber", add(R, [0, 78, 0]), "more than 300×", "@growth.three", "@growth.times:end+0.6", "S5: the growth the narration states, in the place the swarm's name stood"),
          pinned=[{"type": "text", "tier": "amber", "at": [0, 0], "text": "more than 300×", "backing": {"fill": "rgba(6,8,14,0.62)", "pad": [30, 16], "feather": 22},
                   "why": "the same soft backing as the name it replaces, so the swarm's top edge never shows through the words"}]),

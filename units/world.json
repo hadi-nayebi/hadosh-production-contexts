@@ -6465,6 +6465,24 @@
      "inout"
     ],
     [
+     "@growth.Its",
+     0.65
+    ],
+    [
+     "@growth.monthly:end",
+     0.07,
+     "inout"
+    ],
+    [
+     "@growth.grew+0.3",
+     0.07
+    ],
+    [
+     "@growth.grew+1.71",
+     0.65,
+     "in"
+    ],
+    [
      "@tenth",
      0.65
     ],
@@ -59143,22 +59161,130 @@
      "why": "S5: a small swarm, left of the month (earlier is left)"
     },
     {
-     "id": "p_grow",
-     "at": "@growth.grew",
-     "mode": "flock",
-     "center": [
-      950,
-      340,
-      -250
-     ],
-     "radius": [
-      92,
-      36,
-      50
-     ],
+     "id": "p_grow0",
+     "at": "@growth.grew+0.00",
+     "mode": "form",
+     "shape": {
+      "kind": "ball",
+      "center": [
+       825.0,
+       348.3,
+       -258.3
+      ],
+      "radius": 10
+     },
+     "arrive": 0.2,
+     "alpha": 1,
+     "fade": 0.5,
+     "why": "S5: the small swarm moves right (later is right) one step for each date the ticker shows, so it travels with the clock and reaches the month on '2026' (round 16: as a flock at 6-9 m/s it never left its place in the line's 2 s)"
+    },
+    {
+     "id": "p_grow1",
+     "at": "@growth.grew+0.28",
+     "mode": "form",
+     "shape": {
+      "kind": "ball",
+      "center": [
+       850.0,
+       346.7,
+       -256.7
+      ],
+      "radius": 13
+     },
+     "arrive": 0.2,
+     "alpha": 1,
+     "fade": 0.5,
+     "why": "S5: the small swarm moves right (later is right) one step for each date the ticker shows, so it travels with the clock and reaches the month on '2026' (round 16: as a flock at 6-9 m/s it never left its place in the line's 2 s)"
+    },
+    {
+     "id": "p_grow2",
+     "at": "@growth.grew+0.56",
+     "mode": "form",
+     "shape": {
+      "kind": "ball",
+      "center": [
+       875.0,
+       345.0,
+       -255.0
+      ],
+      "radius": 16
+     },
+     "arrive": 0.2,
+     "alpha": 1,
+     "fade": 0.5,
+     "why": "S5: the small swarm moves right (later is right) one step for each date the ticker shows, so it travels with the clock and reaches the month on '2026' (round 16: as a flock at 6-9 m/s it never left its place in the line's 2 s)"
+    },
+    {
+     "id": "p_grow3",
+     "at": "@growth.grew+0.84",
+     "mode": "form",
+     "shape": {
+      "kind": "ball",
+      "center": [
+       900.0,
+       343.3,
+       -253.3
+      ],
+      "radius": 19
+     },
+     "arrive": 0.2,
+     "alpha": 1,
+     "fade": 0.5,
+     "why": "S5: the small swarm moves right (later is right) one step for each date the ticker shows, so it travels with the clock and reaches the month on '2026' (round 16: as a flock at 6-9 m/s it never left its place in the line's 2 s)"
+    },
+    {
+     "id": "p_grow4",
+     "at": "@growth.grew+1.12",
+     "mode": "form",
+     "shape": {
+      "kind": "ball",
+      "center": [
+       925.0,
+       341.7,
+       -251.7
+      ],
+      "radius": 22
+     },
+     "arrive": 0.2,
+     "alpha": 1,
+     "fade": 0.5,
+     "why": "S5: the small swarm moves right (later is right) one step for each date the ticker shows, so it travels with the clock and reaches the month on '2026' (round 16: as a flock at 6-9 m/s it never left its place in the line's 2 s)"
+    },
+    {
+     "id": "p_grow5",
+     "at": "@growth.grew+1.40",
+     "mode": "form",
+     "shape": {
+      "kind": "ball",
+      "center": [
+       950.0,
+       340.0,
+       -250.0
+      ],
+      "radius": 25
+     },
+     "arrive": 0.2,
+     "alpha": 1,
+     "fade": 0.5,
+     "why": "S5: the small swarm moves right (later is right) one step for each date the ticker shows, so it travels with the clock and reaches the month on '2026' (round 16: as a flock at 6-9 m/s it never left its place in the line's 2 s)"
+    },
+    {
+     "id": "p_gone",
+     "at": "@growth.grew+1.68",
+     "mode": "form",
+     "shape": {
+      "kind": "ball",
+      "center": [
+       950,
+       340,
+       -250
+      ],
+      "radius": 60
+     },
+     "arrive": 0.8,
      "alpha": 0,
-     "fade": 1.6,
-     "why": "S5: two years later it is the month's swarm: the small swarm flies right (later is right) into it and is lost in it"
+     "fade": 0.4,
+     "why": "S5: arrived, it is lost in the month's swarm, which has swollen back to full around it"
     }
    ],
    "core": 0.3,
