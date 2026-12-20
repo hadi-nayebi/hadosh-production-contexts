@@ -1,0 +1,246 @@
+[
+ {
+  "job_id": "ENG-critique-20154388",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-ASSEMBLE-U12-pool-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-ASSEMBLE-U12-pool-PROD",
+  "enqueued_at": 1797729361.3605907
+ },
+ {
+  "job_id": "MINT-PDF-SEG-CONTEXT-U12S3-ravi-REG58",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U12S3-ravi-REG58.md"
+  ],
+  "deletes": [],
+  "lines_added": 172,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-SEG-CONTEXT-U12S3-ravi-REG58",
+  "enqueued_at": 1797729390.2704136
+ },
+ {
+  "job_id": "STAMPCHAIN-2013a",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-06/HADI_FEEDBACK_PDF-FINAL100-U06-ravi-ADOPT.md",
+   "context/units/unit-06/HADI_FEEDBACK_PDF-STAMP80-U06-ravi-ADOPT.md",
+   "context/units/unit-06/STAMPS.md",
+   "context/units/unit-06/STAMPS_ADOPT.md",
+   "context/units/unit-07/HADI_FEEDBACK_PDF-FINAL100-U07-ravi-ADOPT.md",
+   "context/units/unit-07/HADI_FEEDBACK_PDF-STAMP80-U07-ravi-ADOPT.md",
+   "context/units/unit-07/STAMPS.md",
+   "context/units/unit-07/STAMPS_ADOPT.md",
+   "context/units/unit-08/HADI_FEEDBACK_PDF-STAMP80-U08-ravi-ADOPT.md",
+   "context/units/unit-08/STAMPS.md",
+   "context/units/unit-08/STAMPS_ADOPT.md",
+   "jobs/ctx/STAMPCHAIN-2013a.md"
+  ],
+  "deletes": [],
+  "lines_added": 127,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "HADI_FEEDBACK_PDF-FINAL100-U06-ravi-ADOPT.md": [
+    0,
+    258
+   ],
+   "HADI_FEEDBACK_PDF-STAMP80-U06-ravi-ADOPT.md": [
+    0,
+    382
+   ],
+   "STAMPS.md": [
+    0,
+    288
+   ],
+   "STAMPS_ADOPT.md": [
+    0,
+    833
+   ],
+   "HADI_FEEDBACK_PDF-FINAL100-U07-ravi-ADOPT.md": [
+    0,
+    258
+   ],
+   "HADI_FEEDBACK_PDF-STAMP80-U07-ravi-ADOPT.md": [
+    0,
+    374
+   ],
+   "HADI_FEEDBACK_PDF-STAMP80-U08-ravi-ADOPT.md": [
+    0,
+    213
+   ]
+  },
+  "steps": [],
+  "stage": "verify",
+  "status": "done",
+  "what": "adopted stamp records U6 U7 U8 from verdict evidence",
+  "enqueued_at": 1797729411.8547723
+ },
+ {
+  "job_id": "MINT-PDF-SEG-CONTEXT-U12S6-ravi-REG59",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U12S6-ravi-REG59.md"
+  ],
+  "deletes": [],
+  "lines_added": 164,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-SEG-CONTEXT-U12S6-ravi-REG59",
+  "enqueued_at": 1797729456.7709265
+ },
+ {
+  "job_id": "TLDR-P2012",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261219-2012.md",
+   "hq/lane_wakeup/Production/20261219-2012.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 71,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 2012 critique pass1 flagged PDF-ASSEMBLE-U12-pool-PROD, production caught up",
+  "enqueued_at": 1797729466.939425
+ },
+ {
+  "job_id": "TLDR-B2013",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-2013.md",
+   "hq/lane_wakeup/TestB/20261219-2013.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 2013 critique-fallback pass2 flagged PDF-PANEL-IMAGE-U9S2P6-noema-R57-R",
+  "enqueued_at": 1797729480.2696528
+ },
+ {
+  "job_id": "MINT-PDF-SEG-CONTEXT-U12S3-noema-REG58",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U12S3-noema-REG58.md"
+  ],
+  "deletes": [],
+  "lines_added": 164,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-SEG-CONTEXT-U12S3-noema-REG58",
+  "enqueued_at": 1797729522.2710721
+ },
+ {
+  "job_id": "MANIFESTO-2000",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "jobs/ctx/9241.md",
+   "manifesto/20261219-20.md"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "manifesto 20:00 streams mint15 approve9 blocked3 queue2 asks A-1535-1537",
+  "enqueued_at": 1797729528.344935
+ },
+ {
+  "job_id": "MINT-PDF-LEGIBILITY-U8-ravi-R54",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U8-ravi-R54.files/panel_ids.txt",
+   "job_instances/PDF-LEGIBILITY-U8-ravi-R54.md"
+  ],
+  "deletes": [],
+  "lines_added": 270,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-LEGIBILITY-U8-ravi-R54",
+  "enqueued_at": 1797729535.9642093
+ },
+ {
+  "job_id": "ENG-critique-20184853",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U8-ravi-R54.md",
+   "job_instances/PDF-SEG-CONTEXT-U12S3-ravi-REG58.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-LEGIBILITY-U8-ravi-R54, PDF-SEG-CONTEXT-U12S3-ravi-REG58",
+  "enqueued_at": 1797729536.338228
+ },
+ {
+  "job_id": "TLDR-2014",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-2013-resp.md",
+   "hq/lane_wakeup/TestB/20261219-2013-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 2013 blocked",
+  "enqueued_at": 1797729559.9534602
+ },
+ {
+  "job_id": "SWEEP-2022",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261219-2005-resp.md",
+   "hq/lane_wakeup/Production/20261219-2012-resp.md",
+   "hq/team_ravi/production-20261219-2019__production__2019.md",
+   "hq/team_ravi/testb-20261219-2019__testb__2019.md"
+  ],
+  "deletes": [],
+  "lines_added": 58,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

@@ -10901,3 +10901,5 @@
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-20T01:20:22Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-20T01:20:25Z"}
 {"ev": "add", "id": "A-1545", "job": "sz-prod-lane-tldr", "kind": "MINT", "resp": "production", "what": "delete+remint PDF-LEGIBILITY-U8 R54 pair (Ravi A/B copies, Noema stopped) with submit.md in target_files and pdf_sha in sha256 form; mint audit must block release on C3 no-pair, C62 note not in target_files, C69 pdf_sha vs binding", "evidence": "Production 2019 critique pass1 flagged ENG-critique-20221326: audit C3/C62/C69, pdf_sha 8d334c8f git-blob vs record/STAMPS sha256 df2a23d2, 4/4 source pins match, panel_ids 23", "concept": "C317", "ts": "2026-12-20T01:22:35Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-20T01:23:20Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-20T01:23:24Z"}

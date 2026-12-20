@@ -1,0 +1,22 @@
+session_id: sz-testb-20261219-2013-worker
+20:13:13 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15 + prev 2004 pair
+20:13:13 step 1 EXIT 0 fresh head 227a8f8080f, prev resp present
+20:13:13 step 2 RUN python3 plans/hq/asks.py seen/open/lens --job sz-testb-lane-tldr
+20:13:13 step 2 EXIT 0 open asks listed, lens truth
+20:13:13 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2013 --side ravi --claim
+20:14:24 step 3 EXIT 5 lane_wake claim
+20:14:36 step 4 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-PANEL-IMAGE-U9S2P6-noema-R57-R
+20:14:40 step 4 EXIT 0 critique audit
+20:14:52 step 5 RUN read instance + partner + type fills/pins
+20:14:53 step 5 EXIT 0 instance read
+20:15:17 step 6 RUN sha256 source pins vs actual + brief/prompt + type version + pair lifecycle
+20:15:18 step 6 EXIT 0 pins checked
+20:15:32 step 7 RUN redo trail + source/scope/target + owed reviews census
+20:15:38 step 7 EXIT 0 trail read
+20:16:04 DECIDE critique flagged: 3/4 source pins stale vs actual bytes, counted_overlays [] for ring of thirteen-arrow objects, partner ravi-R57 BLOCKED arrow count 11-12, original noema-R57 REJECTED 0-byte plate; redo unchanged cannot pass
+20:16:04 step 8 RUN python3 plans/core/jobs/mint_critique.py record PDF-PANEL-IMAGE-U9S2P6-noema-R57-R --pass 2 --by TestB --side ravi --fallback --verdict flagged --note "..."
+20:16:05 step 8 EXIT 0 critique record flagged
+20:16:16 step 9 RUN asks.py add MINT R57-R remint
+20:16:18 step 9 EXIT 0 ask added
+20:17:54 step 10 RUN write TLDR 20261219-2013.md + jobcommit TLDR-B2013
+20:18:00 step 10 EXIT 0 jobcommit queued TLDR-B2013

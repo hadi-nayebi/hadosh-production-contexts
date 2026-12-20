@@ -1,0 +1,44 @@
+session_id: prod-f4c281585066
+20:11:08 step 1 RUN ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/core/jobs/lane_wake.py plans/hq/asks.py; date
+20:11:08 step 1 EXIT 0 files exist, stamp 2011-2012
+20:11:20 step 2 RUN read OPS-LANE-WAKEUP.md v15; ls Production lane_wakeup; git fetch --depth 1500 origin muse/sz-jobs
+20:11:33 step 2 EXIT 0 type v15 graduated; previous 2003 wake+resp present; fetch exit 0
+20:11:40 step 3 RUN read plans/AGENTS.md, plans/job_types/AGENTS.md, 20261219-2003.md + resp
+20:11:40 step 3 EXIT 0 production caught up, critique pass3 clean, resp-debt 6 oldest 20261218-0110, A-1538 picker pass-number
+20:12:04 step 4 RUN mkdir -p lane_wakeup/Production scratch; generate worker_session
+20:12:04 step 4 EXIT 0 prod-f4c281585066 stamp 20261219-2012
+20:12:10 step 5 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+20:12:14 step 5 EXIT 0 seen ok; 33 open, 32 REPEATED incl A-135; lens production
+20:12:46 step 6 RUN lane_wake.py --lane Production --worker Production-2012 --side ravi --run-kind production --claim
+20:13:58 step 6 EXIT 5 no production claimable; CRITIQUE pass1 PDF-ASSEMBLE-U12-pool-PROD, 35 rounds owe; resp-debt 6 oldest 20261218-0110; blocked own R56/R57
+20:13:00 step 7 RUN production census python (lifecycle counts)
+20:13:12 step 7 EXIT 0 production DONE267 HELD37 REJECTED5 INVALIDATED11 CANCELLED5, 0 CLAIMABLE/CLAIMED/SUBMITTED; SUBMITTED0 IN_REVIEW0 local
+20:13:20 step 8 RUN grep IN_REVIEW/SUBMITTED/CLAIMABLE + R57 head
+20:13:25 step 8 EXIT 0 none; R57 present
+20:13:30 step 9 RUN grep lifecycle R57/R56/R57-ravi; count resp files
+20:13:32 step 9 EXIT 0 R57-noema REJECTED, R56/R57-ravi BLOCKED; resp 967 wake 970
+20:14:09 step 10 RUN mint_critique.py audit --ids PDF-ASSEMBLE-U12-pool-PROD
+20:14:18 step 10 EXIT 0 HELD p0 clean
+20:14:25 step 11 RUN read instance fields/objective/deps + type path
+20:14:25 step 11 EXIT 0 type_version14 graduated12 HELD C173 objective v13 priority16
+20:14:35 step 12 RUN grep instance/type/holds + dep files
+20:14:35 step 12 EXIT 0 current type v16 graduated16; deps S1-S7+SEGMENT present
+20:14:45 step 13 RUN sed instance 106-220; dep lifecycles; A-1533 text
+20:14:45 step 13 EXIT 0 all 8 deps DONE production; source 9 pins; score pending pin
+20:15:00 step 14 RUN pin recompute git hash-object + score sha + target dir + pages
+20:15:02 step 14 EXIT 0 8/8 segment/page MATCH, STANDARDS DRIFT 51d0bd76->02ed877b, score sha recomputes, target dir absent
+20:15:10 step 15 RUN panel_count sum from pages.json S1-S7
+20:15:10 step 15 EXIT 0 sum16 matches panel_count16
+DECIDE flagged not clean: stale v14 vs v16 + STANDARDS drift + missing panel_map, audit p0 clean misses all three (A-1533 class); HELD C173 so no run, delete+remint only after release
+20:15:40 step 16 RUN jobs.py critique PDF-ASSEMBLE-U12-pool-PROD --pass 1 --by Production --side ravi --verdict flagged
+20:16:01 step 16 EXIT 0 flagged recorded, ENG-critique-20154388 queued
+20:16:10 step 17 RUN glossary grep PDF-ASSEMBLE; asks.py add --help
+20:16:10 step 17 EXIT 0 term present; help probe refused kind (expected)
+20:16:20 step 18 RUN glossary concept id lookup
+20:16:20 step 18 EXIT 0 C316 PDF-ASSEMBLE
+DECIDE register MINT ask, never hand-patch HELD instance
+20:16:37 step 19 RUN asks.py add MINT production C316 delete+remint U12 at v16 after C173
+20:16:37 step 19 EXIT 0 A-1543
+20:17:00 step 20 RUN write TLDR 20261219-2012.md + append session log
+20:17:00 step 20 EXIT 0 TLDR written
+20:17:20 step 21 RUN jobcommit TLDR-P2012 --files TLDR session-log asks.jsonl --author ravi
