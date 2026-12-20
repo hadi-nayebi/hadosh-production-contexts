@@ -51,10 +51,6 @@
      {
       "layer": "b078-label-speed",
       "why": "'speed' tip label, void style, up on the word (LAYER-B078-2 row 3338)"
-     },
-     {
-      "layer": "skel-cap-b078",
-      "why": "skeleton caption card on void (placeholder)"
      }
     ],
     "camera": {
@@ -106,14 +102,350 @@
        "why": "'each with a direction of its own' names the whole set, no single on-screen object; a group pulse would stack a fourth cue on the arrivals just completed"
       }
      ]
+    },
+    "nodes": [
+     {
+      "id": "b078-bg",
+      "type": "image",
+      "asset": "u07w6-bg-b076-080",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       4.069
+      ],
+      "why": "panel void RGB(12,15,18) under the keyframe stills (U7 v17 background), so no older layer shows at a dissolve",
+      "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf (panel background colour)"
+     },
+     {
+      "id": "b078-p16",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "time": [
+       0,
+       0.35
+      ],
+      "why": "carry from B072 last frame, unscaled",
+      "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf#P16 (page 13)",
+      "children": [
+       {
+        "id": "b078-p16-plate",
+        "type": "image",
+        "asset": "u07-p16-plate-b078",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P16 (page 13) | asset line u07-p16-plate (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "plate layer of u07-p16 (asset line, review-pass)"
+       },
+       {
+        "id": "b078-p16-overlay",
+        "type": "image",
+        "asset": "u07-p16-overlay-b078",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P16 (page 13) | asset line u07-p16-overlay (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "overlay layer of u07-p16 (asset line, review-pass)"
+       }
+      ],
+      "w28_swap": {
+       "replaced_still": "was:u07w6-b078-from-p16",
+       "to": [
+        "u07-p16-plate-b078",
+        "u07-p16-overlay-b078"
+       ],
+       "note": "W28 2026-12-19: PDF still -> asset-line layered asset (timing/box/tracks/layering unchanged; no balloon/caption layer: the replaced still had none)"
+      }
+     },
+     {
+      "id": "b078-k107-0",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "time": [
+       0.05,
+       0.8
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         0.05,
+         0
+        ],
+        [
+         0.35,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "strip frame 1 (0.0 s after \"one origin\"): every direction the same length, camera begins to circle",
+      "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf#P107 frame 1 (page 13)",
+      "children": [
+       {
+        "id": "b078-k107-0-plate",
+        "type": "image",
+        "asset": "u07-p107-f1-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P107 frame 1 (page 13) | asset line u07-p107-f1-plate (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "plate layer of u07-p107-f1 (asset line, review-pass)"
+       }
+      ],
+      "w28_swap": {
+       "replaced_still": "was:u07w6-b078-k107-0",
+       "to": [
+        "u07-p107-f1-plate"
+       ],
+       "note": "W28 2026-12-19: PDF still -> asset-line layered asset (timing/box/tracks/layering unchanged; no balloon/caption layer: the replaced still had none)"
+      }
+     },
+     {
+      "id": "b078-k107-1",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "time": [
+       0.5,
+       1.25
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         0.5,
+         0
+        ],
+        [
+         0.8,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "strip frame 2 (0.5 s): three short new arrows start from the origin",
+      "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf#P107 frame 2 (page 13)",
+      "children": [
+       {
+        "id": "b078-k107-1-plate",
+        "type": "image",
+        "asset": "u07-p107-f2-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P107 frame 2 (page 13) | asset line u07-p107-f2-plate (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "plate layer of u07-p107-f2 (asset line, review-pass)"
+       }
+      ],
+      "w28_swap": {
+       "replaced_still": "was:u07w6-b078-k107-1",
+       "to": [
+        "u07-p107-f2-plate"
+       ],
+       "note": "W28 2026-12-19: PDF still -> asset-line layered asset (timing/box/tracks/layering unchanged; no balloon/caption layer: the replaced still had none)"
+      }
+     },
+     {
+      "id": "b078-k107-2",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "time": [
+       0.95,
+       1.8
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         0.95,
+         0
+        ],
+        [
+         1.25,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "strip frame 3 (1.0 s, on \"Size, age, and speed\"): they grow toward, away from and up off the camera",
+      "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf#P107 frame 3 (page 13)",
+      "children": [
+       {
+        "id": "b078-k107-2-plate",
+        "type": "image",
+        "asset": "u07-p107-f3-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P107 frame 3 (page 13) | asset line u07-p107-f3-plate (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "plate layer of u07-p107-f3 (asset line, review-pass)"
+       }
+      ],
+      "w28_swap": {
+       "replaced_still": "was:u07w6-b078-k107-2",
+       "to": [
+        "u07-p107-f3-plate"
+       ],
+       "note": "W28 2026-12-19: PDF still -> asset-line layered asset (timing/box/tracks/layering unchanged; no balloon/caption layer: the replaced still had none)"
+      }
+     },
+     {
+      "id": "b078-p17",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "time": [
+       1.4,
+       4.069
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         1.4,
+         0
+        ],
+        [
+         1.8,
+         1,
+         "smooth"
+        ]
+       ],
+       "scale": [
+        [
+         1.4,
+         1.02
+        ],
+        [
+         4.069,
+         1.0,
+         "linear"
+        ]
+       ]
+      },
+      "why": "keyframe \"Size, age, and speed join them, each with a direction of its own\"",
+      "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf#P17 (page 14)",
+      "children": [
+       {
+        "id": "b078-p17-plate",
+        "type": "image",
+        "asset": "u07-p17-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P17 (page 14) | asset line u07-p17-plate (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "plate layer of u07-p17 (asset line, review-pass)"
+       },
+       {
+        "id": "b078-p17-overlay",
+        "type": "image",
+        "asset": "u07-p17-overlay",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P17 (page 14) | asset line u07-p17-overlay (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "overlay layer of u07-p17 (asset line, review-pass)"
+       }
+      ],
+      "w28_swap": {
+       "replaced_still": "was:u07w6-b078-p17",
+       "to": [
+        "u07-p17-plate",
+        "u07-p17-overlay"
+       ],
+       "note": "W28 2026-12-19: PDF still -> asset-line layered asset (timing/box/tracks/layering unchanged; no balloon/caption layer: the replaced still had none)"
+      }
+     }
+    ],
+    "build": {
+     "job": "BEAT-B078",
+     "worker": "W6",
+     "source": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf (accepted 2026-12-19 13:31)",
+     "panels": [
+      "P16 (carry)",
+      "P107 strip frames 1-3",
+      "P17"
+     ],
+     "camera_path": "move B: distance reached, camera starts to circle the one origin: the three P107 strip renders dissolve 0.45 s apart as size, age, speed start to grow, landing P17; gentle orbit drift",
+     "anchors": {
+      "P107 strip": "0.05-1.25 s under \"Size, age, and speed\" (B078.w01-w04, 0.25-1.57 s)",
+      "P17 full": "1.80 s, as \"speed\" ends"
+     },
+     "note": "keyframe stills = accepted PDF panel pictures; camera motion between keyframes = dissolve through the renders of the same camera path (strip frames) + slow pull-back scale on each still (never zooms in, CHOREOGRAPHY move B)"
     }
    },
    "skeleton": {
     "job": "SKEL-B078",
     "context": "plans/context/B078.md",
     "plan_ready": "no",
-    "maturity": "skeleton",
-    "next": "LAYER-B078-1..5 (background/space, main assets, camera, pulses, pace check)"
+    "maturity": "built",
+    "next": "review (Noema); real assets later (asset line)"
    },
    "timing": {
     "src": [
@@ -163,10 +495,6 @@
      {
       "layer": "b081-label-family-describe",
       "why": "family word 'how we describe' lands with its group (LAYER-B081-2 row 3362)"
-     },
-     {
-      "layer": "skel-cap-b081",
-      "why": "skeleton caption card on void (placeholder)"
      }
     ],
     "camera": {
@@ -290,14 +618,347 @@
        "why": "family phrase 'how we describe' spoken; pulse its label, 0.90 s after speed peak"
       }
      ]
+    },
+    "nodes": [
+     {
+      "id": "b081-bg",
+      "type": "image",
+      "asset": "u07w6-bg-b076-080",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       8.1332
+      ],
+      "why": "panel void RGB(12,15,18) under the keyframe stills (U7 v17 background), so no older layer shows at a dissolve",
+      "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf (panel background colour)"
+     },
+     {
+      "id": "b081-p17",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "time": [
+       0,
+       0.55
+      ],
+      "why": "carry from B078 last frame, unscaled",
+      "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf#P17 (page 14)",
+      "children": [
+       {
+        "id": "b081-p17-plate",
+        "type": "image",
+        "asset": "u07-p17-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P17 (page 14) | asset line u07-p17-plate (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "plate layer of u07-p17 (asset line, review-pass)"
+       },
+       {
+        "id": "b081-p17-overlay",
+        "type": "image",
+        "asset": "u07-p17-overlay",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P17 (page 14) | asset line u07-p17-overlay (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "overlay layer of u07-p17 (asset line, review-pass)"
+       }
+      ],
+      "w28_swap": {
+       "replaced_still": "was:u07w6-b081-from-p17",
+       "to": [
+        "u07-p17-plate",
+        "u07-p17-overlay"
+       ],
+       "note": "W28 2026-12-19: PDF still -> asset-line layered asset (timing/box/tracks/layering unchanged; no balloon/caption layer: the replaced still had none)"
+      }
+     },
+     {
+      "id": "b081-p18",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "time": [
+       0.05,
+       3.8
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         0.05,
+         0
+        ],
+        [
+         0.55,
+         1,
+         "smooth"
+        ]
+       ],
+       "scale": [
+        [
+         0.05,
+         1.02
+        ],
+        [
+         3.8,
+         1.0,
+         "linear"
+        ]
+       ]
+      },
+      "why": "keyframe \"Now the directions regroup. Wood and stone come from nature.\"",
+      "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf#P18 (page 14)",
+      "children": [
+       {
+        "id": "b081-p18-plate",
+        "type": "image",
+        "asset": "u07-p18-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P18 (page 14) | asset line u07-p18-plate (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "plate layer of u07-p18 (asset line, review-pass)"
+       },
+       {
+        "id": "b081-p18-overlay",
+        "type": "image",
+        "asset": "u07-p18-overlay",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P18 (page 14) | asset line u07-p18-overlay (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "overlay layer of u07-p18 (asset line, review-pass)"
+       }
+      ],
+      "w28_swap": {
+       "replaced_still": "was:u07w6-b081-p18",
+       "to": [
+        "u07-p18-plate",
+        "u07-p18-overlay"
+       ],
+       "note": "W28 2026-12-19: PDF still -> asset-line layered asset (timing/box/tracks/layering unchanged; no balloon/caption layer: the replaced still had none)"
+      }
+     },
+     {
+      "id": "b081-p19",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "time": [
+       3.35,
+       6.2
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         3.35,
+         0
+        ],
+        [
+         3.8,
+         1,
+         "smooth"
+        ]
+       ],
+       "scale": [
+        [
+         3.35,
+         1.02
+        ],
+        [
+         6.2,
+         1.0,
+         "linear"
+        ]
+       ]
+      },
+      "why": "keyframe \"Boats, houses, and bricks are things people make.\"",
+      "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf#P19 (page 15)",
+      "children": [
+       {
+        "id": "b081-p19-plate",
+        "type": "image",
+        "asset": "u07-p19-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P19 (page 15) | asset line u07-p19-plate (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "plate layer of u07-p19 (asset line, review-pass)"
+       },
+       {
+        "id": "b081-p19-overlay",
+        "type": "image",
+        "asset": "u07-p19-overlay",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P19 (page 15) | asset line u07-p19-overlay (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "overlay layer of u07-p19 (asset line, review-pass)"
+       }
+      ],
+      "w28_swap": {
+       "replaced_still": "was:u07w6-b081-p19",
+       "to": [
+        "u07-p19-plate",
+        "u07-p19-overlay"
+       ],
+       "note": "W28 2026-12-19: PDF still -> asset-line layered asset (timing/box/tracks/layering unchanged; no balloon/caption layer: the replaced still had none)"
+      }
+     },
+     {
+      "id": "b081-p20",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "time": [
+       5.75,
+       8.1332
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         5.75,
+         0
+        ],
+        [
+         6.2,
+         1,
+         "smooth"
+        ]
+       ],
+       "scale": [
+        [
+         5.75,
+         1.02
+        ],
+        [
+         8.1332,
+         1.0,
+         "linear"
+        ]
+       ]
+      },
+      "why": "keyframe \"Size, age, and speed are how we describe them.\"",
+      "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf#P20 (page 15)",
+      "children": [
+       {
+        "id": "b081-p20-plate",
+        "type": "image",
+        "asset": "u07-p20-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P20 (page 15) | asset line u07-p20-plate (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "plate layer of u07-p20 (asset line, review-pass)"
+       },
+       {
+        "id": "b081-p20-overlay",
+        "type": "image",
+        "asset": "u07-p20-overlay",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P20 (page 15) | asset line u07-p20-overlay (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "overlay layer of u07-p20 (asset line, review-pass)"
+       }
+      ],
+      "w28_swap": {
+       "replaced_still": "was:u07w6-b081-p20",
+       "to": [
+        "u07-p20-plate",
+        "u07-p20-overlay"
+       ],
+       "note": "W28 2026-12-19: PDF still -> asset-line layered asset (timing/box/tracks/layering unchanged; no balloon/caption layer: the replaced still had none)"
+      }
+     }
+    ],
+    "build": {
+     "job": "BEAT-B081",
+     "worker": "W6",
+     "source": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf (accepted 2026-12-19 13:31)",
+     "panels": [
+      "P17 (carry)",
+      "P18",
+      "P19",
+      "P20"
+     ],
+     "camera_path": "orbit continues (azimuth decreasing, distance held): one keyframe per family, each dissolving in on its first spoken word",
+     "anchors": {
+      "P18 in": "0.05 s (\"Now the directions regroup\", onset 0.25; \"Wood\" 1.90 s, \"nature\" 2.85 s held)",
+      "P19 in": "3.35 s on \"Boats\" (B081.w11 3.52 s)",
+      "P20 in": "5.75 s on \"Size\" (B081.w18 5.92 s)"
+     },
+     "note": "keyframe stills = accepted PDF panel pictures; camera motion between keyframes = dissolve through the renders of the same camera path (strip frames) + slow pull-back scale on each still (never zooms in, CHOREOGRAPHY move B)"
     }
    },
    "skeleton": {
     "job": "SKEL-B081",
     "context": "plans/context/B081.md",
     "plan_ready": "no",
-    "maturity": "skeleton",
-    "next": "LAYER-B081-1..5 (background/space, main assets, camera, pulses, pace check)"
+    "maturity": "built",
+    "next": "review (Noema); real assets later (asset line)"
    },
    "timing": {
     "src": [
@@ -355,10 +1016,6 @@
      {
       "layer": "b082-label-family-do",
       "why": "family word 'things people do' lands lower right with its group (LAYER-B082-2 row 3368)"
-     },
-     {
-      "layer": "skel-cap-b082",
-      "why": "skeleton caption card on black (placeholder)"
      }
     ],
     "camera": {
@@ -434,14 +1091,183 @@
        "why": "family phrase completes; pulse the 'things people do' label, 1.94 s after transport peak"
       }
      ]
+    },
+    "nodes": [
+     {
+      "id": "b082-bg",
+      "type": "image",
+      "asset": "u07w6-bg-b076-080",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       3.7695
+      ],
+      "why": "panel void RGB(12,15,18) under the keyframe stills (U7 v17 background), so no older layer shows at a dissolve",
+      "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf (panel background colour)"
+     },
+     {
+      "id": "b082-p20",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "time": [
+       0,
+       0.5
+      ],
+      "why": "carry from B081 last frame, unscaled",
+      "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf#P20 (page 15)",
+      "children": [
+       {
+        "id": "b082-p20-plate",
+        "type": "image",
+        "asset": "u07-p20-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P20 (page 15) | asset line u07-p20-plate (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "plate layer of u07-p20 (asset line, review-pass)"
+       },
+       {
+        "id": "b082-p20-overlay",
+        "type": "image",
+        "asset": "u07-p20-overlay",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P20 (page 15) | asset line u07-p20-overlay (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "overlay layer of u07-p20 (asset line, review-pass)"
+       }
+      ],
+      "w28_swap": {
+       "replaced_still": "was:u07w6-b081-p20",
+       "to": [
+        "u07-p20-plate",
+        "u07-p20-overlay"
+       ],
+       "note": "W28 2026-12-19: PDF still -> asset-line layered asset (timing/box/tracks/layering unchanged; no balloon/caption layer: the replaced still had none)"
+      }
+     },
+     {
+      "id": "b082-p21",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "time": [
+       0.05,
+       3.7695
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         0.05,
+         0
+        ],
+        [
+         0.5,
+         1,
+         "smooth"
+        ]
+       ],
+       "scale": [
+        [
+         0.05,
+         1.02
+        ],
+        [
+         3.7695,
+         1.0,
+         "linear"
+        ]
+       ]
+      },
+      "why": "keyframe \"Patrol, sport, and transport gather too. They're things people do.\"",
+      "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf#P21 (page 16)",
+      "children": [
+       {
+        "id": "b082-p21-plate",
+        "type": "image",
+        "asset": "u07-p21-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P21 (page 16) | asset line u07-p21-plate (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "plate layer of u07-p21 (asset line, review-pass)"
+       },
+       {
+        "id": "b082-p21-overlay",
+        "type": "image",
+        "asset": "u07-p21-overlay",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P21 (page 16) | asset line u07-p21-overlay (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "overlay layer of u07-p21 (asset line, review-pass)"
+       }
+      ],
+      "w28_swap": {
+       "replaced_still": "was:u07w6-b082-p21",
+       "to": [
+        "u07-p21-plate",
+        "u07-p21-overlay"
+       ],
+       "note": "W28 2026-12-19: PDF still -> asset-line layered asset (timing/box/tracks/layering unchanged; no balloon/caption layer: the replaced still had none)"
+      }
+     }
+    ],
+    "build": {
+     "job": "BEAT-B082",
+     "worker": "W6",
+     "source": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf (accepted 2026-12-19 13:31)",
+     "panels": [
+      "P20 (carry)",
+      "P21"
+     ],
+     "camera_path": "orbit continues: dissolve to P21 (fourth family) at the line start",
+     "anchors": {
+      "P21 full": "0.50 s (\"Patrol\" onset 0.25 s)"
+     },
+     "note": "keyframe stills = accepted PDF panel pictures; camera motion between keyframes = dissolve through the renders of the same camera path (strip frames) + slow pull-back scale on each still (never zooms in, CHOREOGRAPHY move B)"
     }
    },
    "skeleton": {
     "job": "SKEL-B082",
     "context": "plans/context/B082.md",
     "plan_ready": "no",
-    "maturity": "skeleton",
-    "next": "LAYER-B082-1..5 (background/space, main assets, camera, pulses, pace check)"
+    "maturity": "built",
+    "next": "review (Noema); real assets later (asset line)"
    },
    "timing": {
     "src": [
@@ -491,10 +1317,6 @@
      {
       "layer": "b079-label-speed",
       "why": "'speed' tip label held, one of three readable (LAYER-B079-2 row 3344)"
-     },
-     {
-      "layer": "skel-cap-b079",
-      "why": "skeleton caption card on void (placeholder)"
      }
     ],
     "camera": {
@@ -572,14 +1394,388 @@
       "more": 4.25
      },
      "src": "plans/context/audio/onsets/B079.json + plans/context/B079.md:12,85"
+    },
+    "nodes": [
+     {
+      "id": "b079-bg",
+      "type": "image",
+      "asset": "u07w6-bg-b076-080",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       4.8922
+      ],
+      "why": "panel void RGB(12,15,18) under the keyframe stills (U7 v17 background), so no older layer shows at a dissolve",
+      "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf (panel background colour)"
+     },
+     {
+      "id": "b079-p21",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "time": [
+       0,
+       0.5
+      ],
+      "why": "carry from B082 last frame, unscaled",
+      "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf#P21 (page 16)",
+      "children": [
+       {
+        "id": "b079-p21-plate",
+        "type": "image",
+        "asset": "u07-p21-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P21 (page 16) | asset line u07-p21-plate (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "plate layer of u07-p21 (asset line, review-pass)"
+       },
+       {
+        "id": "b079-p21-overlay",
+        "type": "image",
+        "asset": "u07-p21-overlay",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P21 (page 16) | asset line u07-p21-overlay (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "overlay layer of u07-p21 (asset line, review-pass)"
+       }
+      ],
+      "w28_swap": {
+       "replaced_still": "was:u07w6-b082-p21",
+       "to": [
+        "u07-p21-plate",
+        "u07-p21-overlay"
+       ],
+       "note": "W28 2026-12-19: PDF still -> asset-line layered asset (timing/box/tracks/layering unchanged; no balloon/caption layer: the replaced still had none)"
+      }
+     },
+     {
+      "id": "b079-p22",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "time": [
+       0.05,
+       3.45
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         0.05,
+         0
+        ],
+        [
+         0.5,
+         1,
+         "smooth"
+        ]
+       ],
+       "scale": [
+        [
+         0.05,
+         1.02
+        ],
+        [
+         3.45,
+         1.0,
+         "linear"
+        ]
+       ]
+      },
+      "why": "keyframe \"Together, these directions make our concept space\": 13 equal-length directions scattered in 3D",
+      "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf#P22 (page 16)",
+      "children": [
+       {
+        "id": "b079-p22-plate",
+        "type": "image",
+        "asset": "u07-p22-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P22 (page 16) | asset line u07-p22-plate (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "plate layer of u07-p22 (asset line, review-pass)"
+       },
+       {
+        "id": "b079-p22-overlay",
+        "type": "image",
+        "asset": "u07-p22-overlay",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P22 (page 16) | asset line u07-p22-overlay (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "overlay layer of u07-p22 (asset line, review-pass)"
+       }
+      ],
+      "w28_swap": {
+       "replaced_still": "was:u07w6-b079-p22",
+       "to": [
+        "u07-p22-plate",
+        "u07-p22-overlay"
+       ],
+       "note": "W28 2026-12-19: PDF still -> asset-line layered asset (timing/box/tracks/layering unchanged; no balloon/caption layer: the replaced still had none)"
+      }
+     },
+     {
+      "id": "b079-p23",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "time": [
+       3.05,
+       4.45
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         3.05,
+         0
+        ],
+        [
+         3.45,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "keyframe \"And there's room for many more\": faint further directions fade in between them",
+      "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf#P23 (page 17)",
+      "children": [
+       {
+        "id": "b079-p23-plate",
+        "type": "image",
+        "asset": "u07-p23-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P23 (page 17) | asset line u07-p23-plate (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "plate layer of u07-p23 (asset line, review-pass)"
+       }
+      ],
+      "w28_swap": {
+       "replaced_still": "was:u07w6-b079-p23",
+       "to": [
+        "u07-p23-plate"
+       ],
+       "note": "W28 2026-12-19: PDF still -> asset-line layered asset (timing/box/tracks/layering unchanged; no balloon/caption layer: the replaced still had none)"
+      }
+     },
+     {
+      "id": "b079-k106-1",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "time": [
+       4.2,
+       4.65
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         4.2,
+         0
+        ],
+        [
+         4.45,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "orbit strip after the line: the orbit continues (compressed: the beat leaves 0.55 s after the line)",
+      "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf#P106 frame 2 (page 17)",
+      "children": [
+       {
+        "id": "b079-k106-1-plate",
+        "type": "image",
+        "asset": "u07-p106-f1-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P106 frame 2 (page 17) | asset line u07-p106-f1-plate (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "plate layer of u07-p106-f1 (asset line, review-pass)"
+       }
+      ],
+      "w28_swap": {
+       "replaced_still": "was:u07w6-b079-k106-1",
+       "to": [
+        "u07-p106-f1-plate"
+       ],
+       "note": "W28 2026-12-19: PDF still -> asset-line layered asset (timing/box/tracks/layering unchanged; no balloon/caption layer: the replaced still had none)"
+      }
+     },
+     {
+      "id": "b079-k106-2",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "time": [
+       4.45,
+       4.82
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         4.45,
+         0
+        ],
+        [
+         4.65,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "orbit strip end: same camera as the handover frame",
+      "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf#P106 frame 3 (page 17)",
+      "children": [
+       {
+        "id": "b079-k106-2-plate",
+        "type": "image",
+        "asset": "u07-p106-f2-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P106 frame 3 (page 17) | asset line u07-p106-f2-plate (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "plate layer of u07-p106-f2 (asset line, review-pass)"
+       }
+      ],
+      "w28_swap": {
+       "replaced_still": "was:u07w6-b079-k106-2",
+       "to": [
+        "u07-p106-f2-plate"
+       ],
+       "note": "W28 2026-12-19: PDF still -> asset-line layered asset (timing/box/tracks/layering unchanged; no balloon/caption layer: the replaced still had none)"
+      }
+     },
+     {
+      "id": "b079-p108",
+      "type": "image",
+      "asset": "u07w6-b079-p108",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "time": [
+       4.62,
+       4.8922
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         4.62,
+         0
+        ],
+        [
+         4.82,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "held last frame, eleven named directions tagged once = handover-to-u08-last-frame-tagged-v9.png; Unit 8 opens on exactly this frame",
+      "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf#P108 (page 18)"
+     }
+    ],
+    "build": {
+     "job": "BEAT-B079",
+     "worker": "W6",
+     "source": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf (accepted 2026-12-19 13:31)",
+     "panels": [
+      "P21 (carry)",
+      "P22",
+      "P23",
+      "P106 strip frames 2-3",
+      "P108 (U8 handover)"
+     ],
+     "camera_path": "orbit continues to the end: P22 on \"Together\", P23 (faint further directions fade in) on \"And there's room\", then the P106 orbit strip after the line and the held tagged last frame P108 = handover-to-u08-last-frame-tagged-v9.png at full size, scale 1.0 at the beat end (Unit 8 opens on it)",
+     "anchors": {
+      "P22 full": "0.50 s (\"Together\" 0.25 s)",
+      "P23 in": "3.05 s on \"And\" (B079.w08 3.25 s), full 3.45 s",
+      "P106": "4.20-4.65 s, after \"more\" (B079.w13 4.04 s)",
+      "P108 full": "4.82 s, held to the beat end 4.892 s"
+     },
+     "note": "keyframe stills = accepted PDF panel pictures; camera motion between keyframes = dissolve through the renders of the same camera path (strip frames) + slow pull-back scale on each still (never zooms in, CHOREOGRAPHY move B)"
     }
    },
    "skeleton": {
     "job": "SKEL-B079",
     "context": "plans/context/B079.md",
     "plan_ready": "no",
-    "maturity": "skeleton",
-    "next": "LAYER-B079-1..5 (background/space, main assets, camera, pulses, pace check)"
+    "maturity": "built",
+    "next": "review (Noema); real assets later (asset line)"
    },
    "timing": {
     "src": [
@@ -1843,22 +3039,6 @@
     "src": "plans/context/b076-080.style.md:11 + plans/context/audio/onsets/B078.json + plans/context/B078.md:136"
    },
    {
-    "id": "skel-cap-b078",
-    "type": "image",
-    "asset": "skel-cap-b078",
-    "box": [
-     0,
-     0,
-     1280,
-     720
-    ],
-    "time": [
-     551.007564,
-     555.076606
-    ],
-    "why": "skeleton caption card B078 = locked Unit 7 words (TX-U07-LOCK row 10628)"
-   },
-   {
     "id": "b081-void",
     "type": "image",
     "asset": "computer-void",
@@ -3043,22 +4223,6 @@
     },
     "why": "LAYER-B081-2 row 3362: family word label for describe, ink #D59FDC, cap ~36 px at 720p (>=34 target), no plate; lands with its group on 'Size' (VISUAL_NARRATION_v4.md:80-88). Image label asset (player has no text node type).",
     "src": "plans/context/units/unit-07/VISUAL_NARRATION_v4.md:80-88 + plans/context/B081.md ASSETS group tags"
-   },
-   {
-    "id": "skel-cap-b081",
-    "type": "image",
-    "asset": "skel-cap-b081",
-    "box": [
-     0,
-     0,
-     1280,
-     720
-    ],
-    "time": [
-     555.076606,
-     563.209773
-    ],
-    "why": "skeleton caption card B081 = locked Unit 7 words (TX-U07-LOCK row 10628)"
    },
    {
     "id": "b082-void",
@@ -4372,22 +5536,6 @@
     "src": "plans/context/units/unit-07/VISUAL_NARRATION_v4.md:88-91 + plans/context/B082.md:288,292"
    },
    {
-    "id": "skel-cap-b082",
-    "type": "image",
-    "asset": "skel-cap-b082",
-    "box": [
-     0,
-     0,
-     1280,
-     720
-    ],
-    "time": [
-     563.209773,
-     566.979315
-    ],
-    "why": "skeleton caption card B082 = locked Unit 7 words (TX-U07-LOCK row 10628)"
-   },
-   {
     "id": "b079-void",
     "type": "image",
     "asset": "computer-void",
@@ -5186,22 +6334,6 @@
     },
     "why": "LAYER-B079-2 row 3344: 'speed' tip label held through B079 at the B078 position, void style; one of only three labels readable while the space is named (labels vary, arrows never).",
     "src": "plans/context/b076-080.style.md:11 + plans/context/B079.md:85 + b078-label-speed (row 3338)"
-   },
-   {
-    "id": "skel-cap-b079",
-    "type": "image",
-    "asset": "skel-cap-b079",
-    "box": [
-     0,
-     0,
-     1280,
-     720
-    ],
-    "time": [
-     566.979315,
-     571.521482
-    ],
-    "why": "skeleton caption card B079 = locked Unit 7 words (TX-U07-LOCK row 10628)"
    },
    {
     "id": "b079.1-concept-space",
@@ -7630,6 +8762,116 @@
    "src": "assets/computer/labels/void-family-do.png",
    "sha256": "7ab4c158496e025e287c5d321dab837665aeac58a1b8d0e862864192233f170f",
    "note": "LAYER-B082-2 row 3368: 'things people do' family word, void-label recipe as label-void-family-nature (NotoSans-Bold 50 px, cap ~36 px, 13 px pad, 95 px tall, no plate), ink #E6D9B3 = cut do-family tan (plans/context/B082.md:292 GAPCLOSE-B082-1740; VISUAL_NARRATION_v4.md:91 'blue family word' noted, decided PLAN + cut tan governs)."
+  },
+  "u07w6-bg-b076-080": {
+   "src": "assets/unit-07/b066-071-void.png",
+   "sha256": "139b6675466a09d154568781bc384297b4eb227b0a264b40497240b03c89f34a",
+   "note": "VBUILD W6: REUSES W5's existing U7 void plate assets/unit-07/b066-071-void.png (solid RGB(12,15,18) = U7 v17 panel void colour)"
+  },
+  "u07w6-b079-p108": {
+   "src": "assets/unit-07/b079-p108.png",
+   "sha256": "a97e3e5f8f8609d88cf2c1d5b5e2ff36e80b9599729dbdfd6870cb19e1d1e937",
+   "note": "VBUILD W6: Ravi U7 v17 (Hadi accepted 2026-12-19 13:31) P108 (page 18) picture, panel cv17/P108.png = handover-to-u08-last-frame-tagged-v9.png, bottom storyboard caption line filled with panel bg, 1280x720 (~/workspace/section-zero/video_build/w6/make_assets.py)"
+  },
+  "u07-p16-plate-b078": {
+   "src": "assets/unit-07/lib/u07-p16-plate.png",
+   "sha256": "ef696e88cbdd176797c3e27e1838a9cbeb2e5e1e9a5bd7c2a9b55cb408f4d33d",
+   "note": "asset line u07-p16-plate (REUSED, builder AB4, review-pass by AR2): U7 v17 P16 (page 13); pinned render /home/hatch/workspace/scratch/u07/rv13/p16.png copied unchanged; 1920x1080 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node); alias of u07-p16-plate for this fragment (no cross-fragment id dependency)"
+  },
+  "u07-p16-overlay-b078": {
+   "src": "assets/unit-07/lib/u07-p16-overlay.png",
+   "sha256": "b43a5fdabae620e80d3543eeefdc14ac3b1a438ebe4058a133bf6d809d24f191",
+   "note": "asset line u07-p16-overlay (NEW, builder AB4, review-pass by AR2): U7 v17 P16 (page 13); out/unit-07/u07-p16-overlay.png copied unchanged; 1920x1080 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node); alias of u07-p16-overlay for this fragment (no cross-fragment id dependency)"
+  },
+  "u07-p107-f1-plate": {
+   "src": "assets/unit-07/lib/u07-p107-f1-plate.png",
+   "sha256": "78d256e1921b360a7b8d800b90e14ebf49eb058cbc924521f3a029bf2d352c09",
+   "note": "asset line u07-p107-f1-plate (REUSED, builder AB3, review-pass by AR3): U7 v17 P107 frame 1 (page 13); pinned render /home/hatch/workspace/scratch/u07/rv13/k107_0.png copied unchanged; 960x540 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u07-p107-f2-plate": {
+   "src": "assets/unit-07/lib/u07-p107-f2-plate.png",
+   "sha256": "40343672fb1222b1cc5f448a493cfd1ce6b2c100544ecc7d7d6181c19b7c8969",
+   "note": "asset line u07-p107-f2-plate (REUSED, builder AB3, review-pass by AR3): U7 v17 P107 frame 2 (page 13); pinned render /home/hatch/workspace/scratch/u07/rv13/k107_1.png copied unchanged; 960x540 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u07-p107-f3-plate": {
+   "src": "assets/unit-07/lib/u07-p107-f3-plate.png",
+   "sha256": "8f45cba60d27b66e21bab36165d5af3f8e0e4287ac0117207759925608a42071",
+   "note": "asset line u07-p107-f3-plate (REUSED, builder AB3, review-pass by AR3): U7 v17 P107 frame 3 (page 13); pinned render /home/hatch/workspace/scratch/u07/rv13/k107_2.png copied unchanged; 960x540 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u07-p17-plate": {
+   "src": "assets/unit-07/lib/u07-p17-plate.png",
+   "sha256": "3676968ce4f657ee4229b597026d384708ac1f813f5b9a09591a9438bb4d65ce",
+   "note": "asset line u07-p17-plate (REUSED, builder AB4, review-pass by AR2): U7 v17 P17 (page 14); pinned render /home/hatch/workspace/scratch/u07/rv13/p17.png copied unchanged; 1920x1080 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u07-p17-overlay": {
+   "src": "assets/unit-07/lib/u07-p17-overlay.png",
+   "sha256": "bc38a1a551b58ed0f976e5c81317aa40a2856f65b863e3346d49337d59391d5d",
+   "note": "asset line u07-p17-overlay (NEW, builder AB4, review-pass by AR2): U7 v17 P17 (page 14); out/unit-07/u07-p17-overlay.png copied unchanged; 1920x1080 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u07-p18-plate": {
+   "src": "assets/unit-07/lib/u07-p18-plate.png",
+   "sha256": "f879c388d334163d7d6ccfdb3a975d9430c82065fee4010917b4ac14f2ca38ff",
+   "note": "asset line u07-p18-plate (REUSED, builder AB4, review-pass by AR2): U7 v17 P18 (page 14); pinned render /home/hatch/workspace/scratch/u07/rv13/p18.png copied unchanged; 1920x1080 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u07-p18-overlay": {
+   "src": "assets/unit-07/lib/u07-p18-overlay.png",
+   "sha256": "d96049d9c3eb951d100d8f8eb2cd4dd0b4ef7057b5cb127fb3f50adf9b8eed6f",
+   "note": "asset line u07-p18-overlay (NEW, builder AB4, review-pass by AR2): U7 v17 P18 (page 14); out/unit-07/u07-p18-overlay.png copied unchanged; 1920x1080 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u07-p19-plate": {
+   "src": "assets/unit-07/lib/u07-p19-plate.png",
+   "sha256": "0535c9c6b3f8c60292e5916a5599f00e4c2f7702c1cb96f43d03cd0236df7f01",
+   "note": "asset line u07-p19-plate (REUSED, builder AB4, review-pass by AR2): U7 v17 P19 (page 15); pinned render /home/hatch/workspace/scratch/u07/rv13/p19.png copied unchanged; 1920x1080 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u07-p19-overlay": {
+   "src": "assets/unit-07/lib/u07-p19-overlay.png",
+   "sha256": "18acbccdeaa97b6299ce297ccc596fa606a39b962ad3d099faae74275c09c741",
+   "note": "asset line u07-p19-overlay (NEW, builder AB4, review-pass by AR2): U7 v17 P19 (page 15); out/unit-07/u07-p19-overlay.png copied unchanged; 1920x1080 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u07-p20-plate": {
+   "src": "assets/unit-07/lib/u07-p20-plate.png",
+   "sha256": "4a799126d4eb895988ae47fba2bd18861143b64b6ddd1a4a40278d802ee08d21",
+   "note": "asset line u07-p20-plate (REUSED, builder AB4, review-pass by AR2): U7 v17 P20 (page 15); pinned render /home/hatch/workspace/scratch/u07/rv13/p20.png copied unchanged; 1920x1080 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u07-p20-overlay": {
+   "src": "assets/unit-07/lib/u07-p20-overlay.png",
+   "sha256": "3123d00db51cbd66825977d51f0374dccca470f23e6073cb016e2ae38c8d167e",
+   "note": "asset line u07-p20-overlay (NEW, builder AB4, review-pass by AR2): U7 v17 P20 (page 15); out/unit-07/u07-p20-overlay.png copied unchanged; 1920x1080 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u07-p21-plate": {
+   "src": "assets/unit-07/lib/u07-p21-plate.png",
+   "sha256": "4cff97488d5fa530e9985d20facd500e74fa2c9be19582291d7fcb4024c0bc41",
+   "note": "asset line u07-p21-plate (REUSED, builder AB4, review-pass by AR2): U7 v17 P21 (page 16); pinned render /home/hatch/workspace/scratch/u07/rv13/p21.png copied unchanged; 1920x1080 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u07-p21-overlay": {
+   "src": "assets/unit-07/lib/u07-p21-overlay.png",
+   "sha256": "e4e207cde07e796120fcc2937e790e19a0b24d220d2d7c5ff68fb46e74b1251a",
+   "note": "asset line u07-p21-overlay (NEW, builder AB4, review-pass by AR2): U7 v17 P21 (page 16); out/unit-07/u07-p21-overlay.png copied unchanged; 1920x1080 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u07-p22-plate": {
+   "src": "assets/unit-07/lib/u07-p22-plate.png",
+   "sha256": "6931090dfdd8aa2ec9b19ff1e9d9382f8e088df54dc36defb4625a55aa531813",
+   "note": "asset line u07-p22-plate (REUSED, builder AB4, review-pass by AR2): U7 v17 P22 (page 16); pinned render /home/hatch/workspace/scratch/u07/rv13/p22.png copied unchanged; 1920x1080 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u07-p22-overlay": {
+   "src": "assets/unit-07/lib/u07-p22-overlay.png",
+   "sha256": "b7ecb83a34453c2401ce28991b9bc53692b8f650642e1303c186465fc84006d1",
+   "note": "asset line u07-p22-overlay (NEW, builder AB4, review-pass by AR2): U7 v17 P22 (page 16); out/unit-07/u07-p22-overlay.png copied unchanged; 1920x1080 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u07-p23-plate": {
+   "src": "assets/unit-07/lib/u07-p23-plate.png",
+   "sha256": "ddd160be3b2f99a00437c8822dfdaf3513d9246ed274b861398d473daebd7453",
+   "note": "asset line u07-p23-plate (REUSED, builder AB4, review-pass by AR2): U7 v17 P23 (page 17); pinned render /home/hatch/workspace/scratch/u07/rv13/p23.png copied unchanged; 1920x1080 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u07-p106-f1-plate": {
+   "src": "assets/unit-07/lib/u07-p106-f1-plate.png",
+   "sha256": "a45710a27605db28216feb24cd6fefe8e1158ebe2d951581399a69ca237ddb50",
+   "note": "asset line u07-p106-f1-plate (REUSED, builder AB4, review-pass by AR2): U7 v17 P106 frame 2 (page 17, strip cell 590x332); pinned render /home/hatch/workspace/scratch/u07/rv13/k106_1.png copied unchanged; 1920x1080 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u07-p106-f2-plate": {
+   "src": "assets/unit-07/lib/u07-p106-f2-plate.png",
+   "sha256": "0984f74ba304b2b95cbf9cdb0b923bfe78b1ca63747bb3696ed4c4dd66b4337d",
+   "note": "asset line u07-p106-f2-plate (REUSED, builder AB4+AF1+AF2, review-pass by AR6): U7 v17 P106 frame 3 (page 17, strip cell 590x332); pinned render /home/hatch/workspace/scratch/u07/rv13/k108.png copied unchanged; 1920x1080 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
   }
  },
  "audio_runs": {

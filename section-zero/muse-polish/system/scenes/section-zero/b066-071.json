@@ -24,19 +24,751 @@
      {
       "layer": "b066-homes-3d",
       "why": "LAYER-U07-3D row 12033: bundle bends at halo into 13 real 3D home arrows (spec_u07_v2.py, P1-P2), props + house/floor-area/age words, no axis lines"
+     }
+    ],
+    "nodes": [
+     {
+      "id": "b066-plate",
+      "type": "image",
+      "asset": "b066-071-void",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       7.949687
+      ],
+      "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf (panel void, all panels)",
+      "why": "W5: opaque void plate in the panels' void colour #0c0f12 under the keyframes (covers the legacy picture and caption layers of this beat; shows wherever a keyframe is scaled below 1 during a move)"
      },
      {
-      "layer": "skel-cap-b066",
-      "why": "skeleton caption card (placeholder)"
+      "id": "b066-kf0-u6-b065-p20",
+      "type": "image",
+      "asset": "u6-b065-p20",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "origin": [
+       0,
+       0
+      ],
+      "time": [
+       0.0,
+       1.6
+      ],
+      "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P100 frame 1 + unit-07/CHOREOGRAPHY.md",
+      "why": "beat start = Unit 6's last frame exactly (U6 v12 handover); W16 reuse audit 2026-12-19: existing u6-b065-p20 (assets/unit-06/b065/p20.jpg, B065 last frame, same HANDOVER picture, balloon/caption dropped) replaces W5's duplicate b066-k100-0.png (mean abs diff 1.0/255, 0.31% px >24 = JPEG only) so the U6->U7 seam is the same file, zero jump",
+      "tracks": {
+       "x": [
+        [
+         0.0,
+         0
+        ],
+        [
+         0.3,
+         0,
+         "linear"
+        ],
+        [
+         0.56,
+         -23.7619,
+         "linear"
+        ],
+        [
+         0.82,
+         -80.425,
+         "linear"
+        ],
+        [
+         1.08,
+         -148.055,
+         "linear"
+        ],
+        [
+         1.34,
+         -204.7181,
+         "linear"
+        ],
+        [
+         1.6,
+         -228.48,
+         "linear"
+        ]
+       ],
+       "y": [
+        [
+         0.0,
+         0
+        ],
+        [
+         0.3,
+         0,
+         "linear"
+        ],
+        [
+         0.56,
+         -8.6486,
+         "linear"
+        ],
+        [
+         0.82,
+         -29.2723,
+         "linear"
+        ],
+        [
+         1.08,
+         -53.8877,
+         "linear"
+        ],
+        [
+         1.34,
+         -74.5114,
+         "linear"
+        ],
+        [
+         1.6,
+         -83.16,
+         "linear"
+        ]
+       ],
+       "scale": [
+        [
+         0.0,
+         1
+        ],
+        [
+         0.3,
+         1,
+         "linear"
+        ],
+        [
+         0.56,
+         1.0312,
+         "linear"
+        ],
+        [
+         0.82,
+         1.1056,
+         "linear"
+        ],
+        [
+         1.08,
+         1.1944,
+         "linear"
+        ],
+        [
+         1.34,
+         1.2688,
+         "linear"
+        ],
+        [
+         1.6,
+         1.3,
+         "linear"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b066-kf1-b066-k100-1",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "origin": [
+       0,
+       0
+      ],
+      "time": [
+       0.3,
+       3.0
+      ],
+      "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P100 frame 2 + unit-07/CHOREOGRAPHY.md",
+      "why": "P100 frame 2 'about 1.0 s, one speed along the house arrow': push down the house arrow, lands on 'house' (B066.w06 1.75) | src: P100 frame 2, Ravi U7 v17 PDF (Hadi accepted 2026-12-19 13:31) ~/workspace/your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf + CHOREOGRAPHY.md",
+      "tracks": {
+       "x": [
+        [
+         0.3,
+         -64.384
+        ],
+        [
+         0.56,
+         -57.6881,
+         "linear"
+        ],
+        [
+         0.82,
+         -41.7208,
+         "linear"
+        ],
+        [
+         1.08,
+         -22.6632,
+         "linear"
+        ],
+        [
+         1.34,
+         -6.6959,
+         "linear"
+        ],
+        [
+         1.6,
+         0.0,
+         "linear"
+        ],
+        [
+         1.9,
+         0,
+         "linear"
+        ],
+        [
+         2.12,
+         -12.0527,
+         "linear"
+        ],
+        [
+         2.34,
+         -40.7937,
+         "linear"
+        ],
+        [
+         2.56,
+         -75.0975,
+         "linear"
+        ],
+        [
+         2.78,
+         -103.8385,
+         "linear"
+        ],
+        [
+         3.0,
+         -115.8912,
+         "linear"
+        ]
+       ],
+       "y": [
+        [
+         0.3,
+         -38.736
+        ],
+        [
+         0.56,
+         -34.7075,
+         "linear"
+        ],
+        [
+         0.82,
+         -25.1009,
+         "linear"
+        ],
+        [
+         1.08,
+         -13.6351,
+         "linear"
+        ],
+        [
+         1.34,
+         -4.0285,
+         "linear"
+        ],
+        [
+         1.6,
+         0.0,
+         "linear"
+        ],
+        [
+         1.9,
+         0,
+         "linear"
+        ],
+        [
+         2.12,
+         -7.2514,
+         "linear"
+        ],
+        [
+         2.34,
+         -24.5431,
+         "linear"
+        ],
+        [
+         2.56,
+         -45.1817,
+         "linear"
+        ],
+        [
+         2.78,
+         -62.4734,
+         "linear"
+        ],
+        [
+         3.0,
+         -69.7248,
+         "linear"
+        ]
+       ],
+       "scale": [
+        [
+         0.3,
+         1.1
+        ],
+        [
+         0.56,
+         1.0896,
+         "linear"
+        ],
+        [
+         0.82,
+         1.0648,
+         "linear"
+        ],
+        [
+         1.08,
+         1.0352,
+         "linear"
+        ],
+        [
+         1.34,
+         1.0104,
+         "linear"
+        ],
+        [
+         1.6,
+         1.0,
+         "linear"
+        ],
+        [
+         1.9,
+         1,
+         "linear"
+        ],
+        [
+         2.12,
+         1.0187,
+         "linear"
+        ],
+        [
+         2.34,
+         1.0634,
+         "linear"
+        ],
+        [
+         2.56,
+         1.1166,
+         "linear"
+        ],
+        [
+         2.78,
+         1.1613,
+         "linear"
+        ],
+        [
+         3.0,
+         1.18,
+         "linear"
+        ]
+       ],
+       "opacity": [
+        [
+         0.3,
+         0
+        ],
+        [
+         1.6,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "children": [
+       {
+        "id": "b066-kf1-b066-k100-1-plate",
+        "type": "image",
+        "asset": "u07-p100-f1-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P100 frame 2 + unit-07/CHOREOGRAPHY.md | asset line u07-p100-f1-plate (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "plate layer of u07-p100-f1 (asset line, review-pass)"
+       }
+      ],
+      "w28_swap": {
+       "replaced_still": "was:b066-k100-1",
+       "to": [
+        "u07-p100-f1-plate"
+       ],
+       "note": "W28 2026-12-19: PDF still -> asset-line layered asset (timing/box/tracks/layering unchanged; no balloon/caption layer: the replaced still had none)"
+      }
+     },
+     {
+      "id": "b066-kf2-b066-p01",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "origin": [
+       0,
+       0
+      ],
+      "time": [
+       1.9,
+       6.3
+      ],
+      "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P1 + unit-07/CHOREOGRAPHY.md",
+      "why": "P100 frame 3 = P1 (same render and camera, rv13 proj identical; P1's home sizes used so the homes do not jump): the fan opens at the house tip and lands on 'local map' (B066.w11 3.01), held through 'again' | src: P1, Ravi U7 v17 PDF (Hadi accepted 2026-12-19 13:31) ~/workspace/your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf + CHOREOGRAPHY.md",
+      "edgeFade": {
+       "left": 40,
+       "right": 40,
+       "top": 40,
+       "bottom": 40
+      },
+      "tracks": {
+       "x": [
+        [
+         1.9,
+         50.176
+        ],
+        [
+         2.12,
+         44.9577,
+         "linear"
+        ],
+        [
+         2.34,
+         32.514,
+         "linear"
+        ],
+        [
+         2.56,
+         17.662,
+         "linear"
+        ],
+        [
+         2.78,
+         5.2183,
+         "linear"
+        ],
+        [
+         3.0,
+         0.0,
+         "linear"
+        ],
+        [
+         5.5,
+         0,
+         "linear"
+        ],
+        [
+         5.66,
+         0,
+         "linear"
+        ],
+        [
+         5.82,
+         0,
+         "linear"
+        ],
+        [
+         5.98,
+         0,
+         "linear"
+        ],
+        [
+         6.14,
+         0,
+         "linear"
+        ],
+        [
+         6.3,
+         0,
+         "linear"
+        ]
+       ],
+       "y": [
+        [
+         1.9,
+         30.528
+        ],
+        [
+         2.12,
+         27.3531,
+         "linear"
+        ],
+        [
+         2.34,
+         19.7821,
+         "linear"
+        ],
+        [
+         2.56,
+         10.7459,
+         "linear"
+        ],
+        [
+         2.78,
+         3.1749,
+         "linear"
+        ],
+        [
+         3.0,
+         0.0,
+         "linear"
+        ],
+        [
+         5.5,
+         0,
+         "linear"
+        ],
+        [
+         5.66,
+         0,
+         "linear"
+        ],
+        [
+         5.82,
+         0,
+         "linear"
+        ],
+        [
+         5.98,
+         0,
+         "linear"
+        ],
+        [
+         6.14,
+         0,
+         "linear"
+        ],
+        [
+         6.3,
+         0,
+         "linear"
+        ]
+       ],
+       "scale": [
+        [
+         1.9,
+         0.92
+        ],
+        [
+         2.12,
+         0.9283,
+         "linear"
+        ],
+        [
+         2.34,
+         0.9482,
+         "linear"
+        ],
+        [
+         2.56,
+         0.9718,
+         "linear"
+        ],
+        [
+         2.78,
+         0.9917,
+         "linear"
+        ],
+        [
+         3.0,
+         1.0,
+         "linear"
+        ],
+        [
+         5.5,
+         1,
+         "linear"
+        ],
+        [
+         5.66,
+         1,
+         "linear"
+        ],
+        [
+         5.82,
+         1,
+         "linear"
+        ],
+        [
+         5.98,
+         1,
+         "linear"
+        ],
+        [
+         6.14,
+         1,
+         "linear"
+        ],
+        [
+         6.3,
+         1,
+         "linear"
+        ]
+       ],
+       "opacity": [
+        [
+         1.9,
+         0
+        ],
+        [
+         3.0,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "children": [
+       {
+        "id": "b066-kf2-b066-p01-plate",
+        "type": "image",
+        "asset": "u07-p01-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P1 + unit-07/CHOREOGRAPHY.md | asset line u07-p01-plate (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "plate layer of u07-p01 (asset line, review-pass)"
+       },
+       {
+        "id": "b066-kf2-b066-p01-homes",
+        "type": "image",
+        "asset": "u07-p01-homes",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P1 + unit-07/CHOREOGRAPHY.md | asset line u07-p01-homes (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "homes layer of u07-p01 (asset line, review-pass)"
+       }
+      ],
+      "w28_swap": {
+       "replaced_still": "was:b066-p01",
+       "to": [
+        "u07-p01-plate",
+        "u07-p01-homes"
+       ],
+       "note": "W28 2026-12-19: PDF still -> asset-line layered asset (timing/box/tracks/layering unchanged; no balloon/caption layer: the replaced still had none)"
+      }
+     },
+     {
+      "id": "b066-kf3-b066-p02",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "origin": [
+       0,
+       0
+      ],
+      "time": [
+       5.5,
+       7.9497
+      ],
+      "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P2 + unit-07/CHOREOGRAPHY.md",
+      "why": "P2 axes draw in, lettered floor area / age: lands on 'floor area' (B066.w22 6.08, w23 6.40) | src: P2, Ravi U7 v17 PDF (Hadi accepted 2026-12-19 13:31) ~/workspace/your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf + CHOREOGRAPHY.md",
+      "tracks": {
+       "opacity": [
+        [
+         5.5,
+         0
+        ],
+        [
+         6.3,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "children": [
+       {
+        "id": "b066-kf3-b066-p02-plate",
+        "type": "image",
+        "asset": "u07-p02-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P2 + unit-07/CHOREOGRAPHY.md | asset line u07-p02-plate (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "plate layer of u07-p02 (asset line, review-pass)"
+       },
+       {
+        "id": "b066-kf3-b066-p02-homes",
+        "type": "image",
+        "asset": "u07-p02-homes",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P2 + unit-07/CHOREOGRAPHY.md | asset line u07-p02-homes (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "homes layer of u07-p02 (asset line, review-pass)"
+       },
+       {
+        "id": "b066-kf3-b066-p02-overlay",
+        "type": "image",
+        "asset": "u07-p02-overlay",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P2 + unit-07/CHOREOGRAPHY.md | asset line u07-p02-overlay (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "overlay layer of u07-p02 (asset line, review-pass)"
+       }
+      ],
+      "w28_swap": {
+       "replaced_still": "was:b066-p02",
+       "to": [
+        "u07-p02-plate",
+        "u07-p02-homes",
+        "u07-p02-overlay"
+       ],
+       "note": "W28 2026-12-19: PDF still -> asset-line layered asset (timing/box/tracks/layering unchanged; no balloon/caption layer: the replaced still had none)"
+      }
      }
-    ]
+    ],
+    "build": {
+     "job": "BEAT-B066",
+     "worker": "W5",
+     "source": "Ravi U7 v17 PDF (Hadi accepted 2026-12-19 13:31) ~/workspace/your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf + CHOREOGRAPHY.md",
+     "method": "keyframe stills = PDF panel picture (Ravi composer, narration balloons and caption line not drawn, tags kept); keyframes land on the words named in each node why (word onset = lead_s + t0 from unit-07.json audio.words); camera move between keyframes = image x/y/scale tracks (dissolve | push | fit of projected tips), one continuous path P100->P10 across B066-B071",
+     "builder": "~/workspace/section-zero/video_build/w5/build_beats.py"
+    }
    },
    "skeleton": {
     "job": "SKEL-B066",
     "context": "plans/context/B066.md",
     "plan_ready": "no",
-    "maturity": "layer-assets",
-    "next": "LAYER-B066-1..5 (background/space, main assets, camera, pulses, pace check)",
+    "maturity": "built",
+    "next": "Noema review of BEAT-B066 (VIDEO BUILD); real assets replace the panel stills in the asset line",
     "layers_done": [
      "LAYER-B066-1 background (b066-void)",
      "LAYER-B066-2 main assets (13-ray homes map, flat)",
@@ -73,19 +805,277 @@
      {
       "layer": "b067-question-slot",
       "why": "'?' chip on 'What would tell them apart?'"
+     }
+    ],
+    "nodes": [
+     {
+      "id": "b067-plate",
+      "type": "image",
+      "asset": "b066-071-void",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       6.554208
+      ],
+      "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf (panel void, all panels)",
+      "why": "W5: opaque void plate in the panels' void colour #0c0f12 under the keyframes (covers the legacy picture and caption layers of this beat; shows wherever a keyframe is scaled below 1 during a move)"
      },
      {
-      "layer": "skel-cap-b067",
-      "why": "skeleton caption card (placeholder)"
+      "id": "b067-kf0-b066-p02",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "origin": [
+       0,
+       0
+      ],
+      "time": [
+       0.0,
+       1.0
+      ],
+      "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P2 + unit-07/CHOREOGRAPHY.md",
+      "why": "continues B066 last frame (P2) | src: P2, Ravi U7 v17 PDF (Hadi accepted 2026-12-19 13:31) ~/workspace/your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf + CHOREOGRAPHY.md",
+      "children": [
+       {
+        "id": "b067-kf0-b066-p02-plate",
+        "type": "image",
+        "asset": "u07-p02-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P2 + unit-07/CHOREOGRAPHY.md | asset line u07-p02-plate (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "plate layer of u07-p02 (asset line, review-pass)"
+       },
+       {
+        "id": "b067-kf0-b066-p02-homes",
+        "type": "image",
+        "asset": "u07-p02-homes",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P2 + unit-07/CHOREOGRAPHY.md | asset line u07-p02-homes (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "homes layer of u07-p02 (asset line, review-pass)"
+       },
+       {
+        "id": "b067-kf0-b066-p02-overlay",
+        "type": "image",
+        "asset": "u07-p02-overlay",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P2 + unit-07/CHOREOGRAPHY.md | asset line u07-p02-overlay (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "overlay layer of u07-p02 (asset line, review-pass)"
+       }
+      ],
+      "w28_swap": {
+       "replaced_still": "was:b066-p02",
+       "to": [
+        "u07-p02-plate",
+        "u07-p02-homes",
+        "u07-p02-overlay"
+       ],
+       "note": "W28 2026-12-19: PDF still -> asset-line layered asset (timing/box/tracks/layering unchanged; no balloon/caption layer: the replaced still had none)"
+      }
+     },
+     {
+      "id": "b067-kf1-b067-p03",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "origin": [
+       0,
+       0
+      ],
+      "time": [
+       0.3,
+       5.2
+      ],
+      "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P3 + unit-07/CHOREOGRAPHY.md",
+      "why": "P3 eleven arrows dim, cabin + cottage lit and tagged: on 'timber cabin' (B067.w02 0.59, w03 0.89) | src: P3, Ravi U7 v17 PDF (Hadi accepted 2026-12-19 13:31) ~/workspace/your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf + CHOREOGRAPHY.md",
+      "tracks": {
+       "opacity": [
+        [
+         0.3,
+         0
+        ],
+        [
+         1.0,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "children": [
+       {
+        "id": "b067-kf1-b067-p03-plate",
+        "type": "image",
+        "asset": "u07-p03-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P3 + unit-07/CHOREOGRAPHY.md | asset line u07-p03-plate (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "plate layer of u07-p03 (asset line, review-pass)"
+       },
+       {
+        "id": "b067-kf1-b067-p03-homes",
+        "type": "image",
+        "asset": "u07-p03-homes",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P3 + unit-07/CHOREOGRAPHY.md | asset line u07-p03-homes (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "homes layer of u07-p03 (asset line, review-pass)"
+       },
+       {
+        "id": "b067-kf1-b067-p03-overlay",
+        "type": "image",
+        "asset": "u07-p03-overlay",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P3 + unit-07/CHOREOGRAPHY.md | asset line u07-p03-overlay (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "overlay layer of u07-p03 (asset line, review-pass)"
+       }
+      ],
+      "w28_swap": {
+       "replaced_still": "was:b067-p03",
+       "to": [
+        "u07-p03-plate",
+        "u07-p03-homes",
+        "u07-p03-overlay"
+       ],
+       "note": "W28 2026-12-19: PDF still -> asset-line layered asset (timing/box/tracks/layering unchanged; no balloon/caption layer: the replaced still had none)"
+      }
+     },
+     {
+      "id": "b067-kf2-b067-p04",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "origin": [
+       0,
+       0
+      ],
+      "time": [
+       4.7,
+       6.5542
+      ],
+      "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P4 + unit-07/CHOREOGRAPHY.md",
+      "why": "P4 still picture, the question: on 'What would tell them apart?' (B067.w15 5.23) | src: P4 (= P103 frame 1), Ravi U7 v17 PDF (Hadi accepted 2026-12-19 13:31) ~/workspace/your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf + CHOREOGRAPHY.md",
+      "tracks": {
+       "opacity": [
+        [
+         4.7,
+         0
+        ],
+        [
+         5.2,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "children": [
+       {
+        "id": "b067-kf2-b067-p04-plate",
+        "type": "image",
+        "asset": "u07-p04-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P4 + unit-07/CHOREOGRAPHY.md | asset line u07-p04-plate (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "plate layer of u07-p04 (asset line, review-pass)"
+       },
+       {
+        "id": "b067-kf2-b067-p04-homes",
+        "type": "image",
+        "asset": "u07-p04-homes",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P4 + unit-07/CHOREOGRAPHY.md | asset line u07-p04-homes (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "homes layer of u07-p04 (asset line, review-pass)"
+       },
+       {
+        "id": "b067-kf2-b067-p04-overlay",
+        "type": "image",
+        "asset": "u07-p04-overlay",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P4 + unit-07/CHOREOGRAPHY.md | asset line u07-p04-overlay (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "overlay layer of u07-p04 (asset line, review-pass)"
+       }
+      ],
+      "w28_swap": {
+       "replaced_still": "was:b067-p04",
+       "to": [
+        "u07-p04-plate",
+        "u07-p04-homes",
+        "u07-p04-overlay"
+       ],
+       "note": "W28 2026-12-19: PDF still -> asset-line layered asset (timing/box/tracks/layering unchanged; no balloon/caption layer: the replaced still had none)"
+      }
      }
-    ]
+    ],
+    "build": {
+     "job": "BEAT-B067",
+     "worker": "W5",
+     "source": "Ravi U7 v17 PDF (Hadi accepted 2026-12-19 13:31) ~/workspace/your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf + CHOREOGRAPHY.md",
+     "method": "keyframe stills = PDF panel picture (Ravi composer, narration balloons and caption line not drawn, tags kept); keyframes land on the words named in each node why (word onset = lead_s + t0 from unit-07.json audio.words); camera move between keyframes = image x/y/scale tracks (dissolve | push | fit of projected tips), one continuous path P100->P10 across B066-B071",
+     "builder": "~/workspace/section-zero/video_build/w5/build_beats.py"
+    }
    },
    "skeleton": {
     "job": "SKEL-B067",
     "context": "plans/context/B067.md",
     "plan_ready": "no",
-    "maturity": "layer-assets",
-    "next": "LAYER-B067-1..5 (background/space, main assets, camera, pulses, pace check)",
+    "maturity": "built",
+    "next": "Noema review of BEAT-B067 (VIDEO BUILD); real assets replace the panel stills in the asset line",
     "layers_done": [
      "LAYER-B067-2 main assets (carried 13-ray homes map + '?' chip)",
      "LAYER-B067-4 pulses ('property' chip 440.716, 'homes' cabin+manor 441.756; Speed/boats off-screen, third = chip still entering; explicit scale keys)",
@@ -118,19 +1108,373 @@
      {
       "layer": "b066-homes-3d",
       "why": "LAYER-U07-3D: material arrow rises, 13 arrows take wood/brick/stone inks on their words (P5-P6)"
+     }
+    ],
+    "nodes": [
+     {
+      "id": "b068-plate",
+      "type": "image",
+      "asset": "b066-071-void",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       6.518917
+      ],
+      "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf (panel void, all panels)",
+      "why": "W5: opaque void plate in the panels' void colour #0c0f12 under the keyframes (covers the legacy picture and caption layers of this beat; shows wherever a keyframe is scaled below 1 during a move)"
      },
      {
-      "layer": "skel-cap-b068",
-      "why": "skeleton caption card (placeholder)"
+      "id": "b068-kf0-b067-p04",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "origin": [
+       0,
+       0
+      ],
+      "time": [
+       0.0,
+       0.85
+      ],
+      "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P4 + unit-07/CHOREOGRAPHY.md",
+      "why": "continues B067 last frame (P4 = P103 frame 1) | src: P4 (= P103 frame 1), Ravi U7 v17 PDF (Hadi accepted 2026-12-19 13:31) ~/workspace/your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf + CHOREOGRAPHY.md",
+      "children": [
+       {
+        "id": "b068-kf0-b067-p04-plate",
+        "type": "image",
+        "asset": "u07-p04-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P4 + unit-07/CHOREOGRAPHY.md | asset line u07-p04-plate (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "plate layer of u07-p04 (asset line, review-pass)"
+       },
+       {
+        "id": "b068-kf0-b067-p04-homes",
+        "type": "image",
+        "asset": "u07-p04-homes",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P4 + unit-07/CHOREOGRAPHY.md | asset line u07-p04-homes (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "homes layer of u07-p04 (asset line, review-pass)"
+       },
+       {
+        "id": "b068-kf0-b067-p04-overlay",
+        "type": "image",
+        "asset": "u07-p04-overlay",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P4 + unit-07/CHOREOGRAPHY.md | asset line u07-p04-overlay (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "overlay layer of u07-p04 (asset line, review-pass)"
+       }
+      ],
+      "w28_swap": {
+       "replaced_still": "was:b067-p04",
+       "to": [
+        "u07-p04-plate",
+        "u07-p04-homes",
+        "u07-p04-overlay"
+       ],
+       "note": "W28 2026-12-19: PDF still -> asset-line layered asset (timing/box/tracks/layering unchanged; no balloon/caption layer: the replaced still had none)"
+      }
+     },
+     {
+      "id": "b068-kf1-b068-k103-1",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "origin": [
+       0,
+       0
+      ],
+      "time": [
+       0.15,
+       1.45
+      ],
+      "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P103 frame 2 + unit-07/CHOREOGRAPHY.md",
+      "why": "P103 frame 2 'about 0.6 s, the camera turning' (one camera ease round and lower) | src: P103 frame 2, Ravi U7 v17 PDF (Hadi accepted 2026-12-19 13:31) ~/workspace/your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf + CHOREOGRAPHY.md",
+      "tracks": {
+       "opacity": [
+        [
+         0.15,
+         0
+        ],
+        [
+         0.85,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "children": [
+       {
+        "id": "b068-kf1-b068-k103-1-plate",
+        "type": "image",
+        "asset": "u07-p103-f2-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P103 frame 2 + unit-07/CHOREOGRAPHY.md | asset line u07-p103-f2-plate (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "plate layer of u07-p103-f2 (asset line, review-pass)"
+       }
+      ],
+      "w28_swap": {
+       "replaced_still": "was:b068-k103-1",
+       "to": [
+        "u07-p103-f2-plate"
+       ],
+       "note": "W28 2026-12-19: PDF still -> asset-line layered asset (timing/box/tracks/layering unchanged; no balloon/caption layer: the replaced still had none)"
+      }
+     },
+     {
+      "id": "b068-kf2-b068-k103-2",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "origin": [
+       0,
+       0
+      ],
+      "time": [
+       0.85,
+       2.0
+      ],
+      "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P103 frame 3 + unit-07/CHOREOGRAPHY.md",
+      "why": "P103 frame 3 'about 1.2 s, on a third number': lands on 'third number' (B068.w05 1.20, w06 1.45) | src: P103 frame 3, Ravi U7 v17 PDF (Hadi accepted 2026-12-19 13:31) ~/workspace/your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf + CHOREOGRAPHY.md",
+      "tracks": {
+       "opacity": [
+        [
+         0.85,
+         0
+        ],
+        [
+         1.45,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "children": [
+       {
+        "id": "b068-kf2-b068-k103-2-plate",
+        "type": "image",
+        "asset": "u07-p103-f3-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P103 frame 3 + unit-07/CHOREOGRAPHY.md | asset line u07-p103-f3-plate (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "plate layer of u07-p103-f3 (asset line, review-pass)"
+       }
+      ],
+      "w28_swap": {
+       "replaced_still": "was:b068-k103-2",
+       "to": [
+        "u07-p103-f3-plate"
+       ],
+       "note": "W28 2026-12-19: PDF still -> asset-line layered asset (timing/box/tracks/layering unchanged; no balloon/caption layer: the replaced still had none)"
+      }
+     },
+     {
+      "id": "b068-kf3-b068-p05",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "origin": [
+       0,
+       0
+      ],
+      "time": [
+       1.5,
+       3.2
+      ],
+      "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P5 + unit-07/CHOREOGRAPHY.md",
+      "why": "P5 axis lettered what it's built from, homes give way to tags: by 'built from' (B068.w09 2.23) | src: P5, Ravi U7 v17 PDF (Hadi accepted 2026-12-19 13:31) ~/workspace/your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf + CHOREOGRAPHY.md",
+      "tracks": {
+       "opacity": [
+        [
+         1.5,
+         0
+        ],
+        [
+         2.0,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "children": [
+       {
+        "id": "b068-kf3-b068-p05-plate",
+        "type": "image",
+        "asset": "u07-p05-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P5 + unit-07/CHOREOGRAPHY.md | asset line u07-p05-plate (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "plate layer of u07-p05 (asset line, review-pass)"
+       },
+       {
+        "id": "b068-kf3-b068-p05-homes",
+        "type": "image",
+        "asset": "u07-p05-homes",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P5 + unit-07/CHOREOGRAPHY.md | asset line u07-p05-homes (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "homes layer of u07-p05 (asset line, review-pass)"
+       },
+       {
+        "id": "b068-kf3-b068-p05-overlay",
+        "type": "image",
+        "asset": "u07-p05-overlay",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P5 + unit-07/CHOREOGRAPHY.md | asset line u07-p05-overlay (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "overlay layer of u07-p05 (asset line, review-pass)"
+       }
+      ],
+      "w28_swap": {
+       "replaced_still": "was:b068-p05",
+       "to": [
+        "u07-p05-plate",
+        "u07-p05-homes",
+        "u07-p05-overlay"
+       ],
+       "note": "W28 2026-12-19: PDF still -> asset-line layered asset (timing/box/tracks/layering unchanged; no balloon/caption layer: the replaced still had none)"
+      }
+     },
+     {
+      "id": "b068-kf4-b068-p06",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "origin": [
+       0,
+       0
+      ],
+      "time": [
+       2.7,
+       6.5189
+      ],
+      "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P6 + unit-07/CHOREOGRAPHY.md",
+      "why": "P6 colour arrives with the words: lands on 'Wood' (B068.w11 3.16), brick 3.46, stone 3.88 | src: P6, Ravi U7 v17 PDF (Hadi accepted 2026-12-19 13:31) ~/workspace/your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf + CHOREOGRAPHY.md",
+      "tracks": {
+       "opacity": [
+        [
+         2.7,
+         0
+        ],
+        [
+         3.2,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "children": [
+       {
+        "id": "b068-kf4-b068-p06-plate",
+        "type": "image",
+        "asset": "u07-p06-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P6 + unit-07/CHOREOGRAPHY.md | asset line u07-p06-plate (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "plate layer of u07-p06 (asset line, review-pass)"
+       },
+       {
+        "id": "b068-kf4-b068-p06-overlay",
+        "type": "image",
+        "asset": "u07-p06-overlay",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P6 + unit-07/CHOREOGRAPHY.md | asset line u07-p06-overlay (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "overlay layer of u07-p06 (asset line, review-pass)"
+       }
+      ],
+      "w28_swap": {
+       "replaced_still": "was:b068-p06",
+       "to": [
+        "u07-p06-plate",
+        "u07-p06-overlay"
+       ],
+       "note": "W28 2026-12-19: PDF still -> asset-line layered asset (timing/box/tracks/layering unchanged; no balloon/caption layer: the replaced still had none)"
+      }
      }
-    ]
+    ],
+    "build": {
+     "job": "BEAT-B068",
+     "worker": "W5",
+     "source": "Ravi U7 v17 PDF (Hadi accepted 2026-12-19 13:31) ~/workspace/your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf + CHOREOGRAPHY.md",
+     "method": "keyframe stills = PDF panel picture (Ravi composer, narration balloons and caption line not drawn, tags kept); keyframes land on the words named in each node why (word onset = lead_s + t0 from unit-07.json audio.words); camera move between keyframes = image x/y/scale tracks (dissolve | push | fit of projected tips), one continuous path P100->P10 across B066-B071",
+     "builder": "~/workspace/section-zero/video_build/w5/build_beats.py"
+    }
    },
    "skeleton": {
     "job": "SKEL-B068",
     "context": "plans/context/B068.md",
     "plan_ready": "no",
-    "maturity": "layer-assets",
-    "next": "LAYER-B068-1..5 (background/space, main assets, camera, pulses, pace check)",
+    "maturity": "built",
+    "next": "Noema review of BEAT-B068 (VIDEO BUILD); real assets replace the panel stills in the asset line",
     "layers_done": [
      "LAYER-B068-2 main assets (13-ray fan, flat)",
      "LAYER-U07-3D row 12033: real 3D homes local space (space3d b066-homes-3d), flat fan retired"
@@ -160,19 +1504,682 @@
      {
       "layer": "b066-homes-3d",
       "why": "LAYER-U07-3D: cabin/cottage pull apart into material sectors, same-material homes point together (P7-P8)"
+     }
+    ],
+    "nodes": [
+     {
+      "id": "b068.1-plate",
+      "type": "image",
+      "asset": "b066-071-void",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       6.5515
+      ],
+      "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf (panel void, all panels)",
+      "why": "W5: opaque void plate in the panels' void colour #0c0f12 under the keyframes (covers the legacy picture and caption layers of this beat; shows wherever a keyframe is scaled below 1 during a move)"
      },
      {
-      "layer": "skel-cap-b068.1",
-      "why": "skeleton caption card (placeholder)"
+      "id": "b068.1-kf0-b068-p06",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "origin": [
+       0,
+       0
+      ],
+      "time": [
+       0.0,
+       0.6
+      ],
+      "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P6 + unit-07/CHOREOGRAPHY.md",
+      "why": "continues B068 last frame (P6) | src: P6, Ravi U7 v17 PDF (Hadi accepted 2026-12-19 13:31) ~/workspace/your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf + CHOREOGRAPHY.md",
+      "children": [
+       {
+        "id": "b068.1-kf0-b068-p06-plate",
+        "type": "image",
+        "asset": "u07-p06-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P6 + unit-07/CHOREOGRAPHY.md | asset line u07-p06-plate (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "plate layer of u07-p06 (asset line, review-pass)"
+       },
+       {
+        "id": "b068.1-kf0-b068-p06-overlay",
+        "type": "image",
+        "asset": "u07-p06-overlay",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P6 + unit-07/CHOREOGRAPHY.md | asset line u07-p06-overlay (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "overlay layer of u07-p06 (asset line, review-pass)"
+       }
+      ],
+      "w28_swap": {
+       "replaced_still": "was:b068-p06",
+       "to": [
+        "u07-p06-plate",
+        "u07-p06-overlay"
+       ],
+       "note": "W28 2026-12-19: PDF still -> asset-line layered asset (timing/box/tracks/layering unchanged; no balloon/caption layer: the replaced still had none)"
+      }
+     },
+     {
+      "id": "b068.1-kf1-b0681-k102-0",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "origin": [
+       0,
+       0
+      ],
+      "time": [
+       0.2,
+       1.4
+      ],
+      "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P102 frame 1 + unit-07/CHOREOGRAPHY.md",
+      "why": "P102 frame 1 '0.0 s on Now the cabin': homes at rest, third axis in place | src: P102 frame 1, Ravi U7 v17 PDF (Hadi accepted 2026-12-19 13:31) ~/workspace/your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf + CHOREOGRAPHY.md",
+      "tracks": {
+       "opacity": [
+        [
+         0.2,
+         0
+        ],
+        [
+         0.6,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "children": [
+       {
+        "id": "b068.1-kf1-b0681-k102-0-plate",
+        "type": "image",
+        "asset": "u07-p102-f1-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P102 frame 1 + unit-07/CHOREOGRAPHY.md | asset line u07-p102-f1-plate (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "plate layer of u07-p102-f1 (asset line, review-pass)"
+       }
+      ],
+      "w28_swap": {
+       "replaced_still": "was:b0681-k102-0",
+       "to": [
+        "u07-p102-f1-plate"
+       ],
+       "note": "W28 2026-12-19: PDF still -> asset-line layered asset (timing/box/tracks/layering unchanged; no balloon/caption layer: the replaced still had none)"
+      }
+     },
+     {
+      "id": "b068.1-kf2-b0681-k102-1",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "origin": [
+       0,
+       0
+      ],
+      "time": [
+       0.6,
+       2.2
+      ],
+      "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P102 frame 2 + unit-07/CHOREOGRAPHY.md",
+      "why": "P102 frame 2 'about 0.8 s lifting': wood sinks, stone rises (cabin 1.31) | src: P102 frame 2, Ravi U7 v17 PDF (Hadi accepted 2026-12-19 13:31) ~/workspace/your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf + CHOREOGRAPHY.md",
+      "tracks": {
+       "opacity": [
+        [
+         0.6,
+         0
+        ],
+        [
+         1.4,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "children": [
+       {
+        "id": "b068.1-kf2-b0681-k102-1-plate",
+        "type": "image",
+        "asset": "u07-p102-f2-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P102 frame 2 + unit-07/CHOREOGRAPHY.md | asset line u07-p102-f2-plate (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "plate layer of u07-p102-f2 (asset line, review-pass)"
+       }
+      ],
+      "w28_swap": {
+       "replaced_still": "was:b0681-k102-1",
+       "to": [
+        "u07-p102-f2-plate"
+       ],
+       "note": "W28 2026-12-19: PDF still -> asset-line layered asset (timing/box/tracks/layering unchanged; no balloon/caption layer: the replaced still had none)"
+      }
+     },
+     {
+      "id": "b068.1-kf3-b0681-k102-2",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "origin": [
+       0,
+       0
+      ],
+      "time": [
+       1.4,
+       2.65
+      ],
+      "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P102 frame 3 + unit-07/CHOREOGRAPHY.md",
+      "why": "P102 frame 3 'about 1.6 s settled' (cottage 2.06, pull 2.26) | src: P102 frame 3, Ravi U7 v17 PDF (Hadi accepted 2026-12-19 13:31) ~/workspace/your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf + CHOREOGRAPHY.md",
+      "tracks": {
+       "opacity": [
+        [
+         1.4,
+         0
+        ],
+        [
+         2.2,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "children": [
+       {
+        "id": "b068.1-kf3-b0681-k102-2-plate",
+        "type": "image",
+        "asset": "u07-p102-f3-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P102 frame 3 + unit-07/CHOREOGRAPHY.md | asset line u07-p102-f3-plate (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "plate layer of u07-p102-f3 (asset line, review-pass)"
+       }
+      ],
+      "w28_swap": {
+       "replaced_still": "was:b0681-k102-2",
+       "to": [
+        "u07-p102-f3-plate"
+       ],
+       "note": "W28 2026-12-19: PDF still -> asset-line layered asset (timing/box/tracks/layering unchanged; no balloon/caption layer: the replaced still had none)"
+      }
+     },
+     {
+      "id": "b068.1-kf4-b0681-p07",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "origin": [
+       0,
+       0
+      ],
+      "time": [
+       2.2,
+       4.4
+      ],
+      "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P7 + unit-07/CHOREOGRAPHY.md",
+      "why": "P7 cabin low, cottage high, tagged: lands on 'pull apart' (B068.1.w08 2.64) | src: P7, Ravi U7 v17 PDF (Hadi accepted 2026-12-19 13:31) ~/workspace/your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf + CHOREOGRAPHY.md",
+      "tracks": {
+       "x": [
+        [
+         2.2,
+         0
+        ],
+        [
+         2.29,
+         0,
+         "linear"
+        ],
+        [
+         2.38,
+         0,
+         "linear"
+        ],
+        [
+         2.47,
+         0,
+         "linear"
+        ],
+        [
+         2.56,
+         0,
+         "linear"
+        ],
+        [
+         2.65,
+         0,
+         "linear"
+        ],
+        [
+         3.2,
+         0,
+         "linear"
+        ],
+        [
+         3.44,
+         -3.9936,
+         "linear"
+        ],
+        [
+         3.68,
+         -13.5168,
+         "linear"
+        ],
+        [
+         3.92,
+         -24.8832,
+         "linear"
+        ],
+        [
+         4.16,
+         -34.4064,
+         "linear"
+        ],
+        [
+         4.4,
+         -38.4,
+         "linear"
+        ]
+       ],
+       "y": [
+        [
+         2.2,
+         0
+        ],
+        [
+         2.29,
+         0,
+         "linear"
+        ],
+        [
+         2.38,
+         0,
+         "linear"
+        ],
+        [
+         2.47,
+         0,
+         "linear"
+        ],
+        [
+         2.56,
+         0,
+         "linear"
+        ],
+        [
+         2.65,
+         0,
+         "linear"
+        ],
+        [
+         3.2,
+         0,
+         "linear"
+        ],
+        [
+         3.44,
+         -2.2464,
+         "linear"
+        ],
+        [
+         3.68,
+         -7.6032,
+         "linear"
+        ],
+        [
+         3.92,
+         -13.9968,
+         "linear"
+        ],
+        [
+         4.16,
+         -19.3536,
+         "linear"
+        ],
+        [
+         4.4,
+         -21.6,
+         "linear"
+        ]
+       ],
+       "scale": [
+        [
+         2.2,
+         1
+        ],
+        [
+         2.29,
+         1,
+         "linear"
+        ],
+        [
+         2.38,
+         1,
+         "linear"
+        ],
+        [
+         2.47,
+         1,
+         "linear"
+        ],
+        [
+         2.56,
+         1,
+         "linear"
+        ],
+        [
+         2.65,
+         1,
+         "linear"
+        ],
+        [
+         3.2,
+         1,
+         "linear"
+        ],
+        [
+         3.44,
+         1.0062,
+         "linear"
+        ],
+        [
+         3.68,
+         1.0211,
+         "linear"
+        ],
+        [
+         3.92,
+         1.0389,
+         "linear"
+        ],
+        [
+         4.16,
+         1.0538,
+         "linear"
+        ],
+        [
+         4.4,
+         1.06,
+         "linear"
+        ]
+       ],
+       "opacity": [
+        [
+         2.2,
+         0
+        ],
+        [
+         2.65,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "children": [
+       {
+        "id": "b068.1-kf4-b0681-p07-plate",
+        "type": "image",
+        "asset": "u07-p07-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P7 + unit-07/CHOREOGRAPHY.md | asset line u07-p07-plate (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "plate layer of u07-p07 (asset line, review-pass)"
+       },
+       {
+        "id": "b068.1-kf4-b0681-p07-overlay",
+        "type": "image",
+        "asset": "u07-p07-overlay",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P7 + unit-07/CHOREOGRAPHY.md | asset line u07-p07-overlay (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "overlay layer of u07-p07 (asset line, review-pass)"
+       }
+      ],
+      "w28_swap": {
+       "replaced_still": "was:b0681-p07",
+       "to": [
+        "u07-p07-plate",
+        "u07-p07-overlay"
+       ],
+       "note": "W28 2026-12-19: PDF still -> asset-line layered asset (timing/box/tracks/layering unchanged; no balloon/caption layer: the replaced still had none)"
+      }
+     },
+     {
+      "id": "b068.1-kf5-b0681-p08",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "origin": [
+       0,
+       0
+      ],
+      "time": [
+       3.2,
+       6.5515
+      ],
+      "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P8 + unit-07/CHOREOGRAPHY.md",
+      "why": "P8 one swing low and to the side, three bundles: from 'homes built' (w10 3.53) to 'material' (w15 4.63) | src: P8 (= P104 frame 1), Ravi U7 v17 PDF (Hadi accepted 2026-12-19 13:31) ~/workspace/your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf + CHOREOGRAPHY.md",
+      "edgeFade": {
+       "left": 40,
+       "right": 40,
+       "top": 40,
+       "bottom": 40
+      },
+      "tracks": {
+       "x": [
+        [
+         3.2,
+         38.4
+        ],
+        [
+         3.44,
+         34.4064,
+         "linear"
+        ],
+        [
+         3.68,
+         24.8832,
+         "linear"
+        ],
+        [
+         3.92,
+         13.5168,
+         "linear"
+        ],
+        [
+         4.16,
+         3.9936,
+         "linear"
+        ],
+        [
+         4.4,
+         0.0,
+         "linear"
+        ]
+       ],
+       "y": [
+        [
+         3.2,
+         21.6
+        ],
+        [
+         3.44,
+         19.3536,
+         "linear"
+        ],
+        [
+         3.68,
+         13.9968,
+         "linear"
+        ],
+        [
+         3.92,
+         7.6032,
+         "linear"
+        ],
+        [
+         4.16,
+         2.2464,
+         "linear"
+        ],
+        [
+         4.4,
+         0.0,
+         "linear"
+        ]
+       ],
+       "scale": [
+        [
+         3.2,
+         0.94
+        ],
+        [
+         3.44,
+         0.9462,
+         "linear"
+        ],
+        [
+         3.68,
+         0.9611,
+         "linear"
+        ],
+        [
+         3.92,
+         0.9789,
+         "linear"
+        ],
+        [
+         4.16,
+         0.9938,
+         "linear"
+        ],
+        [
+         4.4,
+         1.0,
+         "linear"
+        ]
+       ],
+       "opacity": [
+        [
+         3.2,
+         0
+        ],
+        [
+         4.4,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "children": [
+       {
+        "id": "b068.1-kf5-b0681-p08-plate",
+        "type": "image",
+        "asset": "u07-p08-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P8 + unit-07/CHOREOGRAPHY.md | asset line u07-p08-plate (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "plate layer of u07-p08 (asset line, review-pass)"
+       },
+       {
+        "id": "b068.1-kf5-b0681-p08-overlay",
+        "type": "image",
+        "asset": "u07-p08-overlay",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P8 + unit-07/CHOREOGRAPHY.md | asset line u07-p08-overlay (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "overlay layer of u07-p08 (asset line, review-pass)"
+       }
+      ],
+      "w28_swap": {
+       "replaced_still": "was:b0681-p08",
+       "to": [
+        "u07-p08-plate",
+        "u07-p08-overlay"
+       ],
+       "note": "W28 2026-12-19: PDF still -> asset-line layered asset (timing/box/tracks/layering unchanged; no balloon/caption layer: the replaced still had none)"
+      }
      }
-    ]
+    ],
+    "build": {
+     "job": "BEAT-B068.1",
+     "worker": "W5",
+     "source": "Ravi U7 v17 PDF (Hadi accepted 2026-12-19 13:31) ~/workspace/your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf + CHOREOGRAPHY.md",
+     "method": "keyframe stills = PDF panel picture (Ravi composer, narration balloons and caption line not drawn, tags kept); keyframes land on the words named in each node why (word onset = lead_s + t0 from unit-07.json audio.words); camera move between keyframes = image x/y/scale tracks (dissolve | push | fit of projected tips), one continuous path P100->P10 across B066-B071",
+     "builder": "~/workspace/section-zero/video_build/w5/build_beats.py"
+    }
    },
    "skeleton": {
     "job": "TX-U07-LOCK",
     "context": "plans/context/units/unit-07/TRANSCRIPT_LOCKED.md",
     "plan_ready": "no",
-    "maturity": "layer-assets",
-    "next": "LAYER B068.1 picture",
+    "maturity": "built",
+    "next": "Noema review of BEAT-B068.1 (VIDEO BUILD); real assets replace the panel stills in the asset line",
     "layers_done": [
      "LAYER-U07-3D row 12033: real 3D homes local space (space3d b066-homes-3d), flat fan retired"
     ]
@@ -207,10 +2214,6 @@
      {
       "layer": "b071-house-cluster",
       "why": "LAYER-B071-2 main1345 row3290: 13 cream home rays at B068 tips + centre glow (shared direction end-on); axes/legend/labels out, material drained (B071.md:52-62)"
-     },
-     {
-      "layer": "skel-cap-b071",
-      "why": "skeleton caption card on black (placeholder)"
      }
     ],
     "pulses": {
@@ -239,14 +2242,861 @@
        "why": "no second house pulse: label-house is absent in B071 (first re-entry B072) and the shared-direction pulse already carries this mention; entering-object rule"
       }
      ]
+    },
+    "nodes": [
+     {
+      "id": "b071-plate",
+      "type": "image",
+      "asset": "b066-071-void",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       5.879167
+      ],
+      "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf (panel void, all panels)",
+      "why": "W5: opaque void plate in the panels' void colour #0c0f12 under the keyframes (covers the legacy picture and caption layers of this beat; shows wherever a keyframe is scaled below 1 during a move)"
+     },
+     {
+      "id": "b071-kf0-b0681-p08",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "origin": [
+       0,
+       0
+      ],
+      "time": [
+       0.0,
+       1.0
+      ],
+      "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P8 + unit-07/CHOREOGRAPHY.md",
+      "why": "continues B068.1 last frame (P8 = P104 frame 1) | src: P8 (= P104 frame 1), Ravi U7 v17 PDF (Hadi accepted 2026-12-19 13:31) ~/workspace/your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf + CHOREOGRAPHY.md",
+      "edgeFade": {
+       "left": 40,
+       "right": 40,
+       "top": 40,
+       "bottom": 40
+      },
+      "tracks": {
+       "x": [
+        [
+         0.0,
+         0
+        ],
+        [
+         0.2,
+         0,
+         "linear"
+        ],
+        [
+         0.36,
+         13.312,
+         "linear"
+        ],
+        [
+         0.52,
+         45.056,
+         "linear"
+        ],
+        [
+         0.68,
+         82.944,
+         "linear"
+        ],
+        [
+         0.84,
+         114.688,
+         "linear"
+        ],
+        [
+         1.0,
+         128.0,
+         "linear"
+        ]
+       ],
+       "y": [
+        [
+         0.0,
+         0
+        ],
+        [
+         0.2,
+         0,
+         "linear"
+        ],
+        [
+         0.36,
+         7.488,
+         "linear"
+        ],
+        [
+         0.52,
+         25.344,
+         "linear"
+        ],
+        [
+         0.68,
+         46.656,
+         "linear"
+        ],
+        [
+         0.84,
+         64.512,
+         "linear"
+        ],
+        [
+         1.0,
+         72.0,
+         "linear"
+        ]
+       ],
+       "scale": [
+        [
+         0.0,
+         1
+        ],
+        [
+         0.2,
+         1,
+         "linear"
+        ],
+        [
+         0.36,
+         0.9792,
+         "linear"
+        ],
+        [
+         0.52,
+         0.9296,
+         "linear"
+        ],
+        [
+         0.68,
+         0.8704,
+         "linear"
+        ],
+        [
+         0.84,
+         0.8208,
+         "linear"
+        ],
+        [
+         1.0,
+         0.8,
+         "linear"
+        ]
+       ]
+      },
+      "children": [
+       {
+        "id": "b071-kf0-b0681-p08-plate",
+        "type": "image",
+        "asset": "u07-p08-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P8 + unit-07/CHOREOGRAPHY.md | asset line u07-p08-plate (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "plate layer of u07-p08 (asset line, review-pass)"
+       },
+       {
+        "id": "b071-kf0-b0681-p08-overlay",
+        "type": "image",
+        "asset": "u07-p08-overlay",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P8 + unit-07/CHOREOGRAPHY.md | asset line u07-p08-overlay (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "overlay layer of u07-p08 (asset line, review-pass)"
+       }
+      ],
+      "w28_swap": {
+       "replaced_still": "was:b0681-p08",
+       "to": [
+        "u07-p08-plate",
+        "u07-p08-overlay"
+       ],
+       "note": "W28 2026-12-19: PDF still -> asset-line layered asset (timing/box/tracks/layering unchanged; no balloon/caption layer: the replaced still had none)"
+      }
+     },
+     {
+      "id": "b071-kf1-b071-k104-1",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "origin": [
+       0,
+       0
+      ],
+      "time": [
+       0.2,
+       1.9
+      ],
+      "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P104 frame 2 + unit-07/CHOREOGRAPHY.md",
+      "why": "P104 frame 2 'about 0.7 s backing away': on 'Pulling back' (B071.w01 0.25) | src: P104 frame 2, Ravi U7 v17 PDF (Hadi accepted 2026-12-19 13:31) ~/workspace/your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf + CHOREOGRAPHY.md",
+      "edgeFade": {
+       "left": 40,
+       "right": 40,
+       "top": 40,
+       "bottom": 40
+      },
+      "tracks": {
+       "x": [
+        [
+         0.2,
+         -96.0
+        ],
+        [
+         0.36,
+         -86.016,
+         "linear"
+        ],
+        [
+         0.52,
+         -62.208,
+         "linear"
+        ],
+        [
+         0.68,
+         -33.792,
+         "linear"
+        ],
+        [
+         0.84,
+         -9.984,
+         "linear"
+        ],
+        [
+         1.0,
+         0.0,
+         "linear"
+        ],
+        [
+         1.18,
+         42.016,
+         "linear"
+        ],
+        [
+         1.36,
+         142.208,
+         "linear"
+        ],
+        [
+         1.54,
+         261.792,
+         "linear"
+        ],
+        [
+         1.72,
+         361.984,
+         "linear"
+        ],
+        [
+         1.9,
+         404.0,
+         "linear"
+        ]
+       ],
+       "y": [
+        [
+         0.2,
+         -54.0
+        ],
+        [
+         0.36,
+         -48.384,
+         "linear"
+        ],
+        [
+         0.52,
+         -34.992,
+         "linear"
+        ],
+        [
+         0.68,
+         -19.008,
+         "linear"
+        ],
+        [
+         0.84,
+         -5.616,
+         "linear"
+        ],
+        [
+         1.0,
+         0.0,
+         "linear"
+        ],
+        [
+         1.18,
+         10.92,
+         "linear"
+        ],
+        [
+         1.36,
+         36.96,
+         "linear"
+        ],
+        [
+         1.54,
+         68.04,
+         "linear"
+        ],
+        [
+         1.72,
+         94.08,
+         "linear"
+        ],
+        [
+         1.9,
+         105.0,
+         "linear"
+        ]
+       ],
+       "scale": [
+        [
+         0.2,
+         1.15
+        ],
+        [
+         0.36,
+         1.1344,
+         "linear"
+        ],
+        [
+         0.52,
+         1.0972,
+         "linear"
+        ],
+        [
+         0.68,
+         1.0528,
+         "linear"
+        ],
+        [
+         0.84,
+         1.0156,
+         "linear"
+        ],
+        [
+         1.0,
+         1.0,
+         "linear"
+        ],
+        [
+         1.18,
+         0.9549,
+         "linear"
+        ],
+        [
+         1.36,
+         0.8472,
+         "linear"
+        ],
+        [
+         1.54,
+         0.7188,
+         "linear"
+        ],
+        [
+         1.72,
+         0.6111,
+         "linear"
+        ],
+        [
+         1.9,
+         0.566,
+         "linear"
+        ]
+       ],
+       "opacity": [
+        [
+         0.2,
+         0
+        ],
+        [
+         1.0,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "children": [
+       {
+        "id": "b071-kf1-b071-k104-1-plate",
+        "type": "image",
+        "asset": "u07-p104-f1-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P104 frame 2 + unit-07/CHOREOGRAPHY.md | asset line u07-p104-f1-plate (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "plate layer of u07-p104-f1 (asset line, review-pass)"
+       }
+      ],
+      "w28_swap": {
+       "replaced_still": "was:b071-k104-1",
+       "to": [
+        "u07-p104-f1-plate"
+       ],
+       "note": "W28 2026-12-19: PDF still -> asset-line layered asset (timing/box/tracks/layering unchanged; no balloon/caption layer: the replaced still had none)"
+      }
+     },
+     {
+      "id": "b071-kf2-b071-p09",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "origin": [
+       0,
+       0
+      ],
+      "time": [
+       1.0,
+       4.5
+      ],
+      "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P9 + unit-07/CHOREOGRAPHY.md",
+      "why": "P9 the whole local map small at the tip of the long house shaft: lands on 'house local space' (w05 1.34 - w07 1.88); fit k104_1->p09 resid 8 px | src: P9 (= P104 frame 3), Ravi U7 v17 PDF (Hadi accepted 2026-12-19 13:31) ~/workspace/your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf + CHOREOGRAPHY.md",
+      "edgeFade": {
+       "left": 40,
+       "right": 40,
+       "top": 40,
+       "bottom": 40
+      },
+      "tracks": {
+       "x": [
+        [
+         1.0,
+         -713.7809
+        ],
+        [
+         1.18,
+         -639.5477,
+         "linear"
+        ],
+        [
+         1.36,
+         -462.53,
+         "linear"
+        ],
+        [
+         1.54,
+         -251.2509,
+         "linear"
+        ],
+        [
+         1.72,
+         -74.2332,
+         "linear"
+        ],
+        [
+         1.9,
+         0.0,
+         "linear"
+        ],
+        [
+         2.8,
+         0,
+         "linear"
+        ],
+        [
+         3.14,
+         22.1208,
+         "linear"
+        ],
+        [
+         3.48,
+         74.8704,
+         "linear"
+        ],
+        [
+         3.82,
+         137.8296,
+         "linear"
+        ],
+        [
+         4.16,
+         190.5792,
+         "linear"
+        ],
+        [
+         4.5,
+         212.7,
+         "linear"
+        ]
+       ],
+       "y": [
+        [
+         1.0,
+         -185.5124
+        ],
+        [
+         1.18,
+         -166.2191,
+         "linear"
+        ],
+        [
+         1.36,
+         -120.212,
+         "linear"
+        ],
+        [
+         1.54,
+         -65.3004,
+         "linear"
+        ],
+        [
+         1.72,
+         -19.2933,
+         "linear"
+        ],
+        [
+         1.9,
+         0.0,
+         "linear"
+        ],
+        [
+         2.8,
+         0,
+         "linear"
+        ],
+        [
+         3.14,
+         7.8,
+         "linear"
+        ],
+        [
+         3.48,
+         26.4,
+         "linear"
+        ],
+        [
+         3.82,
+         48.6,
+         "linear"
+        ],
+        [
+         4.16,
+         67.2,
+         "linear"
+        ],
+        [
+         4.5,
+         75.0,
+         "linear"
+        ]
+       ],
+       "scale": [
+        [
+         1.0,
+         1.7668
+        ],
+        [
+         1.18,
+         1.687,
+         "linear"
+        ],
+        [
+         1.36,
+         1.4969,
+         "linear"
+        ],
+        [
+         1.54,
+         1.2699,
+         "linear"
+        ],
+        [
+         1.72,
+         1.0797,
+         "linear"
+        ],
+        [
+         1.9,
+         1.0,
+         "linear"
+        ],
+        [
+         2.8,
+         1,
+         "linear"
+        ],
+        [
+         3.14,
+         0.9764,
+         "linear"
+        ],
+        [
+         3.48,
+         0.9201,
+         "linear"
+        ],
+        [
+         3.82,
+         0.8529,
+         "linear"
+        ],
+        [
+         4.16,
+         0.7966,
+         "linear"
+        ],
+        [
+         4.5,
+         0.773,
+         "linear"
+        ]
+       ],
+       "opacity": [
+        [
+         1.0,
+         0
+        ],
+        [
+         1.9,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "children": [
+       {
+        "id": "b071-kf2-b071-p09-plate",
+        "type": "image",
+        "asset": "u07-p09-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P9 + unit-07/CHOREOGRAPHY.md | asset line u07-p09-plate (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "plate layer of u07-p09 (asset line, review-pass)"
+       },
+       {
+        "id": "b071-kf2-b071-p09-overlay",
+        "type": "image",
+        "asset": "u07-p09-overlay",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P9 + unit-07/CHOREOGRAPHY.md | asset line u07-p09-overlay (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "overlay layer of u07-p09 (asset line, review-pass)"
+       }
+      ],
+      "w28_swap": {
+       "replaced_still": "was:b071-p09",
+       "to": [
+        "u07-p09-plate",
+        "u07-p09-overlay"
+       ],
+       "note": "W28 2026-12-19: PDF still -> asset-line layered asset (timing/box/tracks/layering unchanged; no balloon/caption layer: the replaced still had none)"
+      }
+     },
+     {
+      "id": "b071-kf3-b071-p10",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "origin": [
+       0,
+       0
+      ],
+      "time": [
+       2.8,
+       5.8792
+      ],
+      "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P10 + unit-07/CHOREOGRAPHY.md",
+      "why": "P10 the arrows draw into the shared direction for house: 'arrows draw together' (w09 2.76) lands on 'shared direction' (w14 4.46, w15 4.79); scale from origin->house_tip distance, aligned on the origin glow (p09->p10 includes a small orbit, so the house tip is ~40 px off mid-move) | src: P10, Ravi U7 v17 PDF (Hadi accepted 2026-12-19 13:31) ~/workspace/your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf + CHOREOGRAPHY.md",
+      "tracks": {
+       "x": [
+        [
+         2.8,
+         -275.1617
+        ],
+        [
+         3.14,
+         -246.5449,
+         "linear"
+        ],
+        [
+         3.48,
+         -178.3048,
+         "linear"
+        ],
+        [
+         3.82,
+         -96.8569,
+         "linear"
+        ],
+        [
+         4.16,
+         -28.6168,
+         "linear"
+        ],
+        [
+         4.5,
+         0.0,
+         "linear"
+        ]
+       ],
+       "y": [
+        [
+         2.8,
+         -97.0246
+        ],
+        [
+         3.14,
+         -86.934,
+         "linear"
+        ],
+        [
+         3.48,
+         -62.8719,
+         "linear"
+        ],
+        [
+         3.82,
+         -34.1527,
+         "linear"
+        ],
+        [
+         4.16,
+         -10.0906,
+         "linear"
+        ],
+        [
+         4.5,
+         0.0,
+         "linear"
+        ]
+       ],
+       "scale": [
+        [
+         2.8,
+         1.2937
+        ],
+        [
+         3.14,
+         1.2631,
+         "linear"
+        ],
+        [
+         3.48,
+         1.1903,
+         "linear"
+        ],
+        [
+         3.82,
+         1.1034,
+         "linear"
+        ],
+        [
+         4.16,
+         1.0305,
+         "linear"
+        ],
+        [
+         4.5,
+         1.0,
+         "linear"
+        ]
+       ],
+       "opacity": [
+        [
+         2.8,
+         0
+        ],
+        [
+         4.5,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "children": [
+       {
+        "id": "b071-kf3-b071-p10-plate",
+        "type": "image",
+        "asset": "u07-p10-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P10 + unit-07/CHOREOGRAPHY.md | asset line u07-p10-plate (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "plate layer of u07-p10 (asset line, review-pass)"
+       },
+       {
+        "id": "b071-kf3-b071-p10-overlay",
+        "type": "image",
+        "asset": "u07-p10-overlay",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P10 + unit-07/CHOREOGRAPHY.md | asset line u07-p10-overlay (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "overlay layer of u07-p10 (asset line, review-pass)"
+       }
+      ],
+      "w28_swap": {
+       "replaced_still": "was:b071-p10",
+       "to": [
+        "u07-p10-plate",
+        "u07-p10-overlay"
+       ],
+       "note": "W28 2026-12-19: PDF still -> asset-line layered asset (timing/box/tracks/layering unchanged; no balloon/caption layer: the replaced still had none)"
+      }
+     }
+    ],
+    "build": {
+     "job": "BEAT-B071",
+     "worker": "W5",
+     "source": "Ravi U7 v17 PDF (Hadi accepted 2026-12-19 13:31) ~/workspace/your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf + CHOREOGRAPHY.md",
+     "method": "keyframe stills = PDF panel picture (Ravi composer, narration balloons and caption line not drawn, tags kept); keyframes land on the words named in each node why (word onset = lead_s + t0 from unit-07.json audio.words); camera move between keyframes = image x/y/scale tracks (dissolve | push | fit of projected tips), one continuous path P100->P10 across B066-B071",
+     "builder": "~/workspace/section-zero/video_build/w5/build_beats.py"
     }
    },
    "skeleton": {
     "job": "SKEL-B071",
     "context": "plans/context/B071.md",
     "plan_ready": "no",
-    "maturity": "layer-camera",
-    "next": "LAYER-B071-1..5 (background/space, main assets, camera, pulses, pace check)",
+    "maturity": "built",
+    "next": "Noema review of BEAT-B071 (VIDEO BUILD); real assets replace the panel stills in the asset line",
     "layers_done": [
      "LAYER-B071-1 background (b071-void)",
      "LAYER-B071-2 main assets (13 cream rays + centre glow, static; camera/re-base shared arrow, pulses, house label owed LAYER-B071-3/4)",
@@ -4570,70 +7420,6 @@
     ]
    },
    {
-    "id": "skel-cap-b066",
-    "type": "image",
-    "asset": "skel-cap-b066",
-    "box": [
-     0,
-     0,
-     1280,
-     720
-    ],
-    "time": [
-     492.705564,
-     499.996231
-    ],
-    "why": "skeleton caption card B066 = locked Unit 7 words (TX-U07-LOCK row 10628)"
-   },
-   {
-    "id": "skel-cap-b067",
-    "type": "image",
-    "asset": "skel-cap-b067",
-    "box": [
-     0,
-     0,
-     1280,
-     720
-    ],
-    "time": [
-     499.996231,
-     506.550439
-    ],
-    "why": "skeleton caption card B067 = locked Unit 7 words (TX-U07-LOCK row 10628)"
-   },
-   {
-    "id": "skel-cap-b068",
-    "type": "image",
-    "asset": "skel-cap-b068",
-    "box": [
-     0,
-     0,
-     1280,
-     720
-    ],
-    "time": [
-     506.550439,
-     513.069356
-    ],
-    "why": "skeleton caption card B068 = locked Unit 7 words (TX-U07-LOCK row 10628)"
-   },
-   {
-    "id": "skel-cap-b068.1",
-    "type": "image",
-    "asset": "skel-cap-b068.1",
-    "box": [
-     0,
-     0,
-     1280,
-     720
-    ],
-    "time": [
-     513.069356,
-     519.620856
-    ],
-    "why": "skeleton caption card B068.1 = locked Unit 7 words (TX-U07-LOCK row 10628)"
-   },
-   {
     "id": "b071-void",
     "type": "image",
     "asset": "computer-void",
@@ -5486,22 +8272,6 @@
       ]
      ]
     }
-   },
-   {
-    "id": "skel-cap-b071",
-    "type": "image",
-    "asset": "skel-cap-b071",
-    "box": [
-     0,
-     0,
-     1280,
-     720
-    ],
-    "time": [
-     519.620856,
-     525.500023
-    ],
-    "why": "skeleton caption card B071 = locked Unit 7 words (TX-U07-LOCK row 10628)"
    }
   ]
  },
@@ -5630,6 +8400,166 @@
    "src": "assets/skeleton/captions/B071.png",
    "sha256": "b1c46f12a35def321d7cba248a80756f73cad67d955625c861d2e33f7fa2269e",
    "note": "skeleton caption card (placeholder, replaced by picture layers); TX-U07-LOCK row 10628 locked words"
+  },
+  "b066-071-void": {
+   "src": "assets/unit-07/b066-071-void.png",
+   "sha256": "139b6675466a09d154568781bc384297b4eb227b0a264b40497240b03c89f34a",
+   "note": "W5: one-colour void plate #0c0f12 = the U7 v17 panels' void, stretched to the stage"
+  },
+  "u07-p100-f1-plate": {
+   "src": "assets/unit-07/lib/u07-p100-f1-plate.png",
+   "sha256": "e15241b5e46f3a50c5b0c2ec8dd148494469aa800372ed2f4e8ead0d14573975",
+   "note": "asset line u07-p100-f1-plate (REUSED, builder AB4, review-pass by AR2): U7 v17 P100 frame 2 (page 3, strip cell 590x332); pinned render /home/hatch/workspace/scratch/u07/rv13/k100_1.png copied unchanged; 1920x1080 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u07-p01-plate": {
+   "src": "assets/unit-07/lib/u07-p01-plate.png",
+   "sha256": "a4a0ff844f75fe0592556a8836e73077958ab2a83ccc4823283f6c240f4abf45",
+   "note": "asset line u07-p01-plate (REUSED, builder AB3, review-pass by AR4): U7 v17 P1 (page 3); pinned render /home/hatch/workspace/scratch/u07/rv13/p01.png copied unchanged; 1280x720 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u07-p01-homes": {
+   "src": "assets/unit-07/lib/u07-p01-homes.png",
+   "sha256": "0648aabee2bc31851b0952eb9a5800e882a2fd96f36405ed7b59fe5e8655713c",
+   "note": "asset line u07-p01-homes (NEW, builder AB3, review-pass by AR6): U7 v17 P1 (page 3); out/unit-07/u07-p01-homes.png copied unchanged; 1920x1080 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u07-p02-plate": {
+   "src": "assets/unit-07/lib/u07-p02-plate.png",
+   "sha256": "0070cef901b9ca5c812b3b7aa1a41f5ffcfcda746270462b2b31aa57ff36376d",
+   "note": "asset line u07-p02-plate (REUSED, builder AB3, review-pass by AR4): U7 v17 P2 (page 4); pinned render /home/hatch/workspace/scratch/u07/rv13/p02.png copied unchanged; 1280x720 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u07-p02-homes": {
+   "src": "assets/unit-07/lib/u07-p02-homes.png",
+   "sha256": "0648aabee2bc31851b0952eb9a5800e882a2fd96f36405ed7b59fe5e8655713c",
+   "note": "asset line u07-p02-homes (NEW, builder AB3, review-pass by AR6): U7 v17 P2 (page 4); out/unit-07/u07-p02-homes.png copied unchanged; 1920x1080 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u07-p02-overlay": {
+   "src": "assets/unit-07/lib/u07-p02-overlay.png",
+   "sha256": "0dd5dfefa59c8fcfdfa68b6c3705bf50d08814c77cd3ddce66be7bd20608c1e5",
+   "note": "asset line u07-p02-overlay (NEW, builder AB3, review-pass by None): U7 v17 P2 (page 4); out/unit-07/u07-p02-overlay.png copied unchanged; 1920x1080 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u07-p03-plate": {
+   "src": "assets/unit-07/lib/u07-p03-plate.png",
+   "sha256": "45b3586728e02160af23ed314d77104fc08ad1fb4050a31e93fd572a4e4ecd54",
+   "note": "asset line u07-p03-plate (REUSED, builder AB3, review-pass by AR4): U7 v17 P3 (page 4); pinned render /home/hatch/workspace/scratch/u07/rv13/p03.png copied unchanged; 1280x720 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u07-p03-homes": {
+   "src": "assets/unit-07/lib/u07-p03-homes.png",
+   "sha256": "b786118b276fefbfcc78f1c2fddff59f77aac403d0bba11aa27bc35e0b747a81",
+   "note": "asset line u07-p03-homes (NEW, builder AB3, review-pass by AR6): U7 v17 P3 (page 4); out/unit-07/u07-p03-homes.png copied unchanged; 1920x1080 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u07-p03-overlay": {
+   "src": "assets/unit-07/lib/u07-p03-overlay.png",
+   "sha256": "a4e975d87a72e3538a74c4c1fb9210f90e0d11fda01050e8ca710748ef6038c1",
+   "note": "asset line u07-p03-overlay (NEW, builder AB3, review-pass by AR4): U7 v17 P3 (page 4); out/unit-07/u07-p03-overlay.png copied unchanged; 1920x1080 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u07-p04-plate": {
+   "src": "assets/unit-07/lib/u07-p04-plate.png",
+   "sha256": "1724091b2f112e379ab96bb904225d30fbd69a1396eb52412b0da678a0bf388f",
+   "note": "asset line u07-p04-plate (REUSED, builder AB3, review-pass by AR4): U7 v17 P4 (page 5); pinned render /home/hatch/workspace/scratch/u07/rv13/p04.png copied unchanged; 1280x720 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u07-p04-homes": {
+   "src": "assets/unit-07/lib/u07-p04-homes.png",
+   "sha256": "b786118b276fefbfcc78f1c2fddff59f77aac403d0bba11aa27bc35e0b747a81",
+   "note": "asset line u07-p04-homes (NEW, builder AB3, review-pass by AR6): U7 v17 P4 (page 5); out/unit-07/u07-p04-homes.png copied unchanged; 1920x1080 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u07-p04-overlay": {
+   "src": "assets/unit-07/lib/u07-p04-overlay.png",
+   "sha256": "a4e975d87a72e3538a74c4c1fb9210f90e0d11fda01050e8ca710748ef6038c1",
+   "note": "asset line u07-p04-overlay (NEW, builder AB3, review-pass by AR4): U7 v17 P4 (page 5); out/unit-07/u07-p04-overlay.png copied unchanged; 1920x1080 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u07-p103-f2-plate": {
+   "src": "assets/unit-07/lib/u07-p103-f2-plate.png",
+   "sha256": "6e4a72e9446448760ba890d4248310bc0c7cd3eb3d86205db7df20b777d43c4f",
+   "note": "asset line u07-p103-f2-plate (REUSED, builder AB3, review-pass by AR3): U7 v17 P103 frame 2 (page 5); pinned render /home/hatch/workspace/scratch/u07/rv13/k103_1.png copied unchanged; 960x540 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u07-p103-f3-plate": {
+   "src": "assets/unit-07/lib/u07-p103-f3-plate.png",
+   "sha256": "1e336396625035cd1e05f64cde421191bd8532bd0f76efd731429e9f2bbea103",
+   "note": "asset line u07-p103-f3-plate (REUSED, builder AB3, review-pass by AR3): U7 v17 P103 frame 3 (page 5); pinned render /home/hatch/workspace/scratch/u07/rv13/k103_2.png copied unchanged; 960x540 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u07-p05-plate": {
+   "src": "assets/unit-07/lib/u07-p05-plate.png",
+   "sha256": "d88605fffbf5c1c3a6642449675ed5f3a800761d735389c6f63ab8df5bde7fae",
+   "note": "asset line u07-p05-plate (REUSED, builder AB3, review-pass by AR4): U7 v17 P5 (page 6); pinned render /home/hatch/workspace/scratch/u07/rv13/p05.png copied unchanged; 1280x720 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u07-p05-homes": {
+   "src": "assets/unit-07/lib/u07-p05-homes.png",
+   "sha256": "26cb22b80aa85de247292512b556687e93edddc5a228372d26862a5d407e5db8",
+   "note": "asset line u07-p05-homes (NEW, builder AB3, review-pass by AR6): U7 v17 P5 (page 6); out/unit-07/u07-p05-homes.png copied unchanged; 1920x1080 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u07-p05-overlay": {
+   "src": "assets/unit-07/lib/u07-p05-overlay.png",
+   "sha256": "6bdfa99eee00bba23836e2ff3b4dfda98c6c9216f699b945ac9d3cf892ee71b9",
+   "note": "asset line u07-p05-overlay (NEW, builder AB3, review-pass by AR4): U7 v17 P5 (page 6); out/unit-07/u07-p05-overlay.png copied unchanged; 1920x1080 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u07-p06-plate": {
+   "src": "assets/unit-07/lib/u07-p06-plate.png",
+   "sha256": "9489d2ba29b8ebda3522be64718c4bc3f5de29aebdff0e81f70372422e6a3899",
+   "note": "asset line u07-p06-plate (REUSED, builder AB3, review-pass by AR4): U7 v17 P6 (page 6); pinned render /home/hatch/workspace/scratch/u07/rv13/p06.png copied unchanged; 1280x720 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u07-p06-overlay": {
+   "src": "assets/unit-07/lib/u07-p06-overlay.png",
+   "sha256": "4a279a84a72cfea054b6177959351bf106a845f9516a6f9d020babeae07b61d2",
+   "note": "asset line u07-p06-overlay (NEW, builder AB3, review-pass by AR4): U7 v17 P6 (page 6); out/unit-07/u07-p06-overlay.png copied unchanged; 1920x1080 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u07-p102-f1-plate": {
+   "src": "assets/unit-07/lib/u07-p102-f1-plate.png",
+   "sha256": "82f85ea39de3237ebb485c5091e86376c36d5dcfba6053af493aa68643d41b88",
+   "note": "asset line u07-p102-f1-plate (REUSED, builder AB3, review-pass by AR3): U7 v17 P102 frame 1 (page 7); pinned render /home/hatch/workspace/scratch/u07/rv13/k102_0.png copied unchanged; 960x540 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u07-p102-f2-plate": {
+   "src": "assets/unit-07/lib/u07-p102-f2-plate.png",
+   "sha256": "e4eafb889d6141ac0f586f81a950c2ce554e575670561b37a6ac9f3335df8e44",
+   "note": "asset line u07-p102-f2-plate (REUSED, builder AB3, review-pass by AR3): U7 v17 P102 frame 2 (page 7); pinned render /home/hatch/workspace/scratch/u07/rv13/k102_1.png copied unchanged; 960x540 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u07-p102-f3-plate": {
+   "src": "assets/unit-07/lib/u07-p102-f3-plate.png",
+   "sha256": "c4faddf3f68b3fdb6a0bec1f050985193ee2e43172e7f0cbd80db8d9e836b931",
+   "note": "asset line u07-p102-f3-plate (REUSED, builder AB3, review-pass by AR3): U7 v17 P102 frame 3 (page 7); pinned render /home/hatch/workspace/scratch/u07/rv13/k102_2.png copied unchanged; 960x540 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u07-p07-plate": {
+   "src": "assets/unit-07/lib/u07-p07-plate.png",
+   "sha256": "c615fb12c4c1d6f23097155e492014fee767296fe30b7c7142514b0435b8ec42",
+   "note": "asset line u07-p07-plate (REUSED, builder AB3, review-pass by AR4): U7 v17 P7 (page 7); pinned render /home/hatch/workspace/scratch/u07/rv13/p07.png copied unchanged; 1280x720 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u07-p07-overlay": {
+   "src": "assets/unit-07/lib/u07-p07-overlay.png",
+   "sha256": "9c9337671c1428b88677c6af94455fe2906009c1986df0bf2fef457aef71d9ce",
+   "note": "asset line u07-p07-overlay (NEW, builder AB3, review-pass by AR4): U7 v17 P7 (page 7); out/unit-07/u07-p07-overlay.png copied unchanged; 1920x1080 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u07-p08-plate": {
+   "src": "assets/unit-07/lib/u07-p08-plate.png",
+   "sha256": "17d766eb31983100f700024b04a1e5bc22c4d6df7ecb3d376a20a041f8286223",
+   "note": "asset line u07-p08-plate (REUSED, builder AB3, review-pass by AR4): U7 v17 P8 (page 8); pinned render /home/hatch/workspace/scratch/u07/rv13/p08.png copied unchanged; 1280x720 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u07-p08-overlay": {
+   "src": "assets/unit-07/lib/u07-p08-overlay.png",
+   "sha256": "238e7edba9e3d53872500e6ac47c73e565e3f918d22fd9feb1c549a16614b12b",
+   "note": "asset line u07-p08-overlay (NEW, builder AB3, review-pass by AR4): U7 v17 P8 (page 8); out/unit-07/u07-p08-overlay.png copied unchanged; 1920x1080 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u07-p104-f1-plate": {
+   "src": "assets/unit-07/lib/u07-p104-f1-plate.png",
+   "sha256": "901880f625e55ddb238c9fa8b4382223122645695f0f99a8fac83392e5420b86",
+   "note": "asset line u07-p104-f1-plate (REUSED, builder AB4, review-pass by AR2): U7 v17 P104 frame 2 (page 8, strip cell 590x332); pinned render /home/hatch/workspace/scratch/u07/rv13/k104_1.png copied unchanged; 1920x1080 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u07-p09-plate": {
+   "src": "assets/unit-07/lib/u07-p09-plate.png",
+   "sha256": "d9e13c1784c989dae8698b9e29d4dee5d60e0a434c53b2eed9907e9235fffb48",
+   "note": "asset line u07-p09-plate (REUSED, builder AB3, review-pass by AR4): U7 v17 P9 (page 9); pinned render /home/hatch/workspace/scratch/u07/rv13/p09.png copied unchanged; 1280x720 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u07-p09-overlay": {
+   "src": "assets/unit-07/lib/u07-p09-overlay.png",
+   "sha256": "0a21917613a26fe76fc2463ab15044099f155b2e6a3357787cc33840c173c5a6",
+   "note": "asset line u07-p09-overlay (NEW, builder AB3, review-pass by AR4): U7 v17 P9 (page 9); out/unit-07/u07-p09-overlay.png copied unchanged; 1920x1080 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u07-p10-plate": {
+   "src": "assets/unit-07/lib/u07-p10-plate.png",
+   "sha256": "bf6f15d72212f220a66316ec6ff98f9d9ab40846980c919de7c6151937574170",
+   "note": "asset line u07-p10-plate (REUSED, builder AB4, review-pass by AR2): U7 v17 P10 (page 9); pinned render /home/hatch/workspace/scratch/u07/rv13/p10.png copied unchanged; 1920x1080 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u07-p10-overlay": {
+   "src": "assets/unit-07/lib/u07-p10-overlay.png",
+   "sha256": "1afd7ea5f3dc1e31c9f9c51e16ea051f8ea3de4bbe19f8b9c845a314e9259d0e",
+   "note": "asset line u07-p10-overlay (NEW, builder AB4, review-pass by AR2): U7 v17 P10 (page 9); out/unit-07/u07-p10-overlay.png copied unchanged; 1920x1080 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
   }
  },
  "audio_runs": {
