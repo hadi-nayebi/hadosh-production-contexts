@@ -1,0 +1,101 @@
+[
+ {
+  "job_id": "C463-FRESH-2202",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "close A-1086 dashboard freshness gate",
+  "enqueued_at": 1797735660.137723
+ },
+ {
+  "job_id": "TLDR-B2157",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261219-2157.md",
+   "hq/lane_wakeup/TestB/20261219-2157.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup 2157 picked none",
+  "enqueued_at": 1797735684.859137
+ },
+ {
+  "job_id": "TLDR-2158",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-2157-resp.md",
+   "hq/lane_wakeup/TestB/20261219-2157-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 2157 accept",
+  "enqueued_at": 1797735729.9363031
+ },
+ {
+  "job_id": "TLDR-2155c",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-2155.md",
+   "hq/lane_wakeup/Context/20261219-2155.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context-2155-picked-none",
+  "enqueued_at": 1797735743.0551884
+ },
+ {
+  "job_id": "SWEEP-2207",
+  "author": "ravi",
+  "files": [
+   "context/compartments/unit-07.json",
+   "context/video_build/verdicts/U5-scene.md",
+   "context/video_build/verdicts/U5-unit.md",
+   "hq/TIME_LEDGER.md",
+   "hq/lane_wakeup/Context/20261219-2155-resp.md",
+   "hq/team_ravi/context-20261219-2203__context__2203.md",
+   "hq/team_ravi/testb-20261219-2202__testb__2202.md"
+  ],
+  "deletes": [],
+  "lines_added": 161,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "U5-scene.md": [
+    0,
+    3222
+   ],
+   "U5-unit.md": [
+    0,
+    1242
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 7 drifted text files"
+ }
+]

@@ -1,0 +1,14 @@
+session_id: sz-testb-20261219-2157-worker
+21:58:44 step 1 RUN read OPS-LANE-WAKEUP v15 + plans AGENTS + previous 2152 pair
+21:58:44 step 1 EXIT 0 previous pair present, resp-debt noted in 2152
+21:58:59 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=12 FETCH_HEAD
+21:59:07 step 2 EXIT 0 fresh head fetched
+21:59:18 step 3 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+21:59:21 step 3 EXIT 0 asks seen/open/lens read
+21:59:36 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2157 --side ravi --claim
+22:00:33 step 4 EXIT 3 lane_wake claim result above
+22:01:08 step 5 RUN write TLDR 20261219-2157.md and bound-line check
+22:01:08 DECIDE picked none exit3; reuse open A-1491, no duplicate ask; resp-debt 12 routed in actions
+22:01:08 step 5 EXIT 0 TLDR written, bound lines unique
+22:01:17 step 6 RUN python3 plans/context/jobcommit.py TLDR-B2157 "TestB wakeup 2157 picked none" --files plans/hq/lane_wakeup/TestB/20261219-2157.md plans/hq/lane_wakeup/TestB/20261219-2157.session.log --author ravi
+22:01:25 step 6 EXIT 0 jobcommit queued TLDR-B2157

@@ -11042,3 +11042,8 @@
 {"ev": "close", "id": "A-649", "evidence": "ed352d2636d UNIT-ALIGN gate+type+U1/U2 A/B records landed muse/sz-jobs", "ts": "2026-12-20T03:01:32Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-20T03:02:49Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-20T03:02:54Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-20T03:03:51Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-20T03:03:53Z"}
+{"ev": "close", "id": "A-1054", "evidence": "a1515b17e99+ed352d2636d SPEC-C458-2158: 21/21 notes scope-tagged, mint_critique C76 wired, selftests 17/17+602/602", "ts": "2026-12-20T03:05:21Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-20T03:07:32Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-20T03:07:35Z"}
