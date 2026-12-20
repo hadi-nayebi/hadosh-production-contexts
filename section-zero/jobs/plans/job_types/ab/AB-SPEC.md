@@ -3,7 +3,7 @@ type_id: AB-SPEC
 title: "A/B spec"
 group: ab
 subgroup: readiness
-version: 4
+version: 5
 status: draft-for-review
 kind: atomic
 children: []
@@ -16,7 +16,7 @@ ready_when: "Hadi prompt recorded with message ref in source"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on the same scope"
 do_not_pick_when: "held_on input missing, frozen span, maker would review own work"
 inputs: ["Hadi prompt message ref"]
-output: "spec file with variants, metric, decision rule and hadi_ref"
+output: "spec file for ONE in-film A/B region (scene, or whole unit when the change spans scenes): variants, metric, decision rule, hadi_ref, pointer and the ab_region block the live player plays"
 estimated_minutes: 6
 size_bucket: 10
 kill_at_minutes: 20
@@ -28,7 +28,7 @@ standards_groups: ["structure"]
 instance_fill: ["objective", "source", "scope", "target_files", "target_paths", "spec_file", "hadi_ref", "pointer"]
 info_flow: "A/B"
 compartment: unit
-deliverables: [{"kind": "spec", "path": "<spec_file>", "check": "jq -e --arg ref <hadi_ref> '.hadi_ref==$ref and (.variants|length>=2) and (.variants|all(.[];type==\"string\" and length>0)) and (.variants|length==(unique|length)) and (.metric|type==\"string\" and length>=3) and (.decision_rule|type==\"string\" and length>=8) and (.pointer|type==\"string\" and test(\"^/unit/(beats|scenes)/[0-9]+(/|$)\"))' <spec_file>"}, {"kind": "submit_record", "path": "plans/job_instances/<instance_id>.files/submit.md", "check": "python3 plans/core/jobs/asset_checks.py note plans/job_instances/<instance_id>.files/submit.md --instance <instance_id> --require result"}]
+deliverables: [{"kind": "spec", "path": "<spec_file>", "check": "jq -e --arg ref <hadi_ref> '.hadi_ref==$ref and .delivery==\"in-film\" and (.variants|length>=2) and (.variants|all(.[];type==\"string\" and length>0)) and (.variants|length==(unique|length)) and (.metric|type==\"string\" and length>=3) and (.decision_rule|type==\"string\" and length>=8) and (.pointer|type==\"string\" and test(\"^/unit/(beats|scenes)/[0-9]+(/|$)\")) and (.ab_region|type==\"object\") and (.ab_region.id|type==\"string\" and length>0) and (.ab_region.kind==\"scene\" or .ab_region.kind==\"unit\") and (.ab_region.from|type==\"string\") and (.ab_region.to|type==\"string\") and (if .ab_region.kind==\"scene\" then (.ab_region.scene|type==\"string\" and length>0) else ((.ab_region.unit|type==\"string\" and length>0) and (.ab_region.why_unit|type==\"string\" and length>=8)) end) and ((.ab_region.lead_s // 5)==5) and (.links|not)' <spec_file>"}, {"kind": "submit_record", "path": "plans/job_instances/<instance_id>.files/submit.md", "check": "python3 plans/core/jobs/asset_checks.py note plans/job_instances/<instance_id>.files/submit.md --instance <instance_id> --require result"}]
 hadi_verdict: false
 git_schema: {}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Ravi
@@ -64,7 +64,7 @@ pointer: ""
 # AB-SPEC — A/B spec
 
 ## 1. Start
-A/B spec (v4, A-1575: the submit record is plans/job_instances/<instance_id>.files/submit.md everywhere — deliverable, step 3 seal and done-check — matching minted target_files/check; v3 named a lead-inbox note the mint never bound. In-flight rounds pin v3 and stand). Ready when: Hadi prompt recorded with message ref in source.
+A/B spec (v5, Hadi 2026-12-19 23:08 + 23:11, verbatim _hadi_feedback/HADI-AB-IN-PLAYER-UX-20261219-2308.md: every A/B is played INSIDE the main live film, never as separate links. The region is one whole scene (smallest; a one-beat change is packaged as its whole scene); a change that spans several scenes makes the whole unit the region; default = keep each A/B inside one scene. 5 s before the region three bottom-corner circles appear (countdown + A + B), no tap = A; after the region the circles return for 5 s and tapping the other version jumps back to region start -5 s. Schema: section-zero/muse-polish/system/compiler/v2/AB_REGIONS.md. v4 submit-record rule kept. In-flight rounds pin v4 and stand). Ready when: Hadi prompt recorded with message ref in source.
 
 If any `source` path is missing or its sha differs: do not start; set `lifecycle: HELD`, `held_on: <exact input>`, seal a BLOCKED note, take other claimable work.
 
@@ -74,16 +74,17 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 
 ## 3. Steps (stamp each step's start time in the job file)
 1. Claim (1 min): `python3 plans/core/jobs/jobs.py claim <instance_id> --by <lane>` on a fresh head; only the worker whose claim commit lands first proceeds, the loser takes other work.
-2. Write <spec_file> (4 min): >=2 distinct string variants that differ in what the viewer hears/sees, a measurable metric (a number a checker or scorer can produce, not a taste word), a decision rule that recomputes the winner from the metric, hadi_ref, and pointer at /unit/beats/<i>/... or /unit/scenes/<i>/... where the variant value will live; a unit-wide variant anchors at the first beat/scene it touches and the spec text states the whole-unit scope.
-3. Seal (1 min): write the submit record plans/job_instances/<instance_id>.files/submit.md (instance: <instance_id> and result: keys; evidence, not a message to any inbox) -> commit exactly target_files ([<spec_file>, plans/job_instances/<instance_id>.files/submit.md, the job file]) -> read <spec_file> back at the new remote head and confirm its blob sha equals the local one before reporting SUBMITTED.
+2. Pick the region (1 min): list the beats the variant changes, map them to scenes (hidden_files/video_build/SCENES.md / root scenes[]). All in one scene -> kind "scene", from/to = that scene's first/last beat. Spans 2+ scenes -> first try to keep the change inside one scene (default: improve every scene individually); if it truly spans scenes, kind "unit", from/to = the unit's first/last beat, and write why_unit naming the scenes it crosses.
+3. Write <spec_file> (4 min): delivery "in-film"; >=2 distinct string variants that differ in what the viewer sees/hears (A = main film as it is); a measurable metric (a number a checker or scorer can produce, not a taste word); a decision rule that recomputes the winner from the metric; hadi_ref; pointer at /unit/beats/<i>/... or /unit/scenes/<i>/... where the variant lives; and ab_region {id, kind, scene|unit (+why_unit for unit), from, to, lead_s 5, b: {nodes: {<existing node id>: {field overrides, never id/time}}, assets: {<new id>: {src, sha256}}}}. No separate A/B links (key links must be absent).
+4. Seal (1 min): write the submit record plans/job_instances/<instance_id>.files/submit.md (instance: <instance_id> and result: keys; evidence, not a message to any inbox) -> commit exactly target_files ([<spec_file>, plans/job_instances/<instance_id>.files/submit.md, the job file]) -> read <spec_file> back at the new remote head and confirm its blob sha equals the local one before reporting SUBMITTED.
 
 ## 4. Done-check (deterministic, against this instance's front matter)
 - Commit touches exactly `target_files`; the JSON diff stays inside `target_paths`; no key added or removed.
-- spec complete: variants distinct strings, metric measurable, decision rule recomputes the winner, pointer no shallower than /unit/beats/<i> or /unit/scenes/<i>; target_files contains the submit record plans/job_instances/<instance_id>.files/submit.md and no lead-inbox note
+- spec complete: delivery in-film; ab_region kind scene (default) or unit (+why_unit), from/to whole scene or whole unit; variants distinct, metric measurable, decision rule recomputes the winner, pointer no shallower than /unit/beats/<i> or /unit/scenes/<i>; no links key; target_files contains the submit record plans/job_instances/<instance_id>.files/submit.md and no lead-inbox note
 
 ## 5. Report + git stamp
 Subject: `<instance_id> ab-spec done`
-Trailers: `Job-Type: AB-SPEC@v4` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: AB-SPEC@v5` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 Report line: readiness stage, evidence, claimed_at/done_at
 
 ## 6. Failure
