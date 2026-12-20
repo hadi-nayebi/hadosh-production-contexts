@@ -1,0 +1,77 @@
+[
+ {
+  "job_id": "TLDR-1948b",
+  "author": "ravi",
+  "files": [
+   "core/jobs/coverage.py",
+   "core/jobs/demand_stat.py",
+   "core/jobs/hourly_rates.py"
+  ],
+  "deletes": [],
+  "lines_added": 293,
+  "lines_removed": 67,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "demand/hourly timeout fix: line-scan parse, coverage fast fm, bounded git, no silent zero",
+  "enqueued_at": 1797727736.9643302
+ },
+ {
+  "job_id": "TLDR-1933",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-1933.md",
+   "hq/lane_wakeup/Context/20261219-1933.session.log",
+   "job_instances/PDF-PANEL-IMAGE-U9S2P6-noema-R57.md",
+   "job_instances/PDF-PANEL-IMAGE-U9S2P6-noema-R57/P6-plate.png",
+   "job_instances/PDF-PANEL-IMAGE-U9S2P6-noema-R57/P6.png"
+  ],
+  "deletes": [],
+  "lines_added": 130,
+  "lines_removed": 46055,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1933 wakeup PDF-PANEL-IMAGE-U9S2P6-noema-R57 SUBMITTED checks 5/5",
+  "enqueued_at": 1797727768.4575381
+ },
+ {
+  "job_id": "TLDR-1934",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-1933-resp.md",
+   "hq/lane_wakeup/TestB/20261219-1933-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1933 blocked",
+  "enqueued_at": 1797727798.745478
+ },
+ {
+  "job_id": "SWEEP-1953",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-2556.md",
+   "hq/lane_wakeup/TestB/20261219-1933.md",
+   "hq/team_ravi/testb-20261219-1949__testb__1949.md",
+   "plan/coverage.json"
+  ],
+  "deletes": [],
+  "lines_added": 378,
+  "lines_removed": 57,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

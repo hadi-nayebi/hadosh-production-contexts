@@ -72,20 +72,24 @@ def pin_ref(ref, run=subprocess.run, sleep=time.sleep, attempts=5):
         for i in range(attempts):
             try:
                 sha = run(["git", "-C", REPO, "rev-parse", ref],
-                          capture_output=True, text=True, check=True).stdout.strip()
+                          capture_output=True, text=True, check=True, timeout=10).stdout.strip()
                 if sha:
                     return sha
                 last = subprocess.CalledProcessError(1, "git rev-parse %s" % ref)
-            except subprocess.CalledProcessError as e:
+            except (subprocess.CalledProcessError, subprocess.TimeoutExpired) as e:
                 last = e
             if i + 1 < attempts:
                 sleep(min(0.1 * 2 ** i, 1.0))
         if rnd == 0 and ref == "FETCH_HEAD":
             try:
+                # TLDR-1932b: unbounded, this refetch hung the 19:23 sprint
+                # demand line past its 60s timeout with no output at all
+                # (a lane's identical fetch measured 14s; cap at 25s, then
+                # round 2 retries rev-parse and the failure is reported).
                 run(["git", "-C", REPO, "fetch", "-q", "--depth", "1500",
                      "origin", "muse/sz-jobs"],
-                    capture_output=True, text=True, check=True)
-            except subprocess.CalledProcessError:
+                    capture_output=True, text=True, check=True, timeout=25)
+            except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
                 pass  # lock held by the concurrent fetch; round 2 retries
         else:
             break
@@ -106,19 +110,88 @@ def field(fm, key):
 
 
 def parse(text):
-    """Return dict for one instance file's front matter, or None."""
+    """Return dict for one instance file's front matter, or None.
+
+    TLDR-1932b: ~35 full-front-matter regex scans per file (field() per key
+    plus findalls) cost ~30s over 1291 instances under load, so the sprint
+    demand line timed out at 60s with no output. One line scan now collects
+    everything with the old regexes' exact semantics (first ^key: line
+    wins, value stripped of quotes; list blocks stop at the first non-list
+    line; per-line regexes only on candidate lines). Equivalence-checked
+    against the old parse on the whole local instance corpus."""
     if not text.startswith("---"):
         return None
     end = text.find("\n---", 3)
     fm = text[3:end] if end > 0 else text
-    d = {k: field(fm, k) for k in ("instance_id", "type_id", "side", "run_kind", "lifecycle",
-                                   "held_on", "claimed_by", "default_lane")}
-    _sc = re.search(r"^side_chats:\n((?:- .*\n?)+)", fm, re.M)
-    d["side_chats"] = re.findall(r"^- (\S+)\s*$", _sc.group(1), re.M) if _sc else \
-        ([field(fm, "side_chats").strip("[]")] if field(fm, "side_chats").strip("[]") else [])
+    top, unit, aspect, minted_at = {}, "", "", ""
+    side_chats, sc_matched = [], False
+    outs, seen_blocks, block = set(), set(), None
+    pdfs_dash, pdfs_indent, history, passes_raw, cur_pass = [], [], [], [], None
+    for line in fm.splitlines():
+        if not aspect and "aspect:" in line:
+            _a = re.search(r"aspect: *([^;'\n]+)", line)
+            if _a:
+                aspect = _a.group(1).strip().lower()
+        if line.startswith("- "):
+            if block == "side_chats":
+                sc_matched = True
+                _t = line[2:].split()
+                if len(_t) == 1:
+                    side_chats.append(_t[0])
+            elif block in ("target_files", "may_create_paths"):
+                seen_blocks.add(block)
+                _o = re.match(r"^- '?(plans/\S+?)'?\s*$", line)
+                if _o:
+                    outs.add(_o.group(1))
+            cur_pass = None
+            _p = re.match(r"^- pass: *(\d+)$", line) if line.startswith("- pass:") else None
+            if _p:
+                cur_pass = [int(_p.group(1)), []]
+                passes_raw.append(cur_pass)
+            if "minted" in line or "redo of" in line:
+                if re.match(r"^- '?\S+.*(?:\bredo of\b|\bPLANNED->\S+\s+minted\b).*$", line):
+                    history.append(line)
+            if not minted_at and ("->PENDING" in line or "->HELD" in line or "PLANNED->" in line):
+                _m = re.match(r"^- (\S+) \S+->PENDING|^- (\S+) \S+->HELD|^- (\S+) PLANNED->", line)
+                if _m:
+                    minted_at = next((g.strip("'\"") for g in _m.groups() if g), "")
+            if ".pdf" in line:
+                _f = re.match(r"^- (?:path: *)?'?(plans/\S+?\.pdf)", line)
+                if _f:
+                    pdfs_dash.append(_f.group(1))
+        elif line.startswith("  "):
+            block = None
+            if cur_pass is not None:
+                cur_pass[1].append(line)
+            if line.startswith("  unit:") and not unit:
+                _u = line[7:].split()
+                unit = _u[0].strip("'\"") if _u else ""
+            if line.startswith("  path:") and ".pdf" in line:
+                _f = re.match(r"^  path: *'?(plans/\S+?\.pdf)", line)
+                if _f:
+                    pdfs_indent.append(_f.group(1))
+        elif line and line[0] not in " -":
+            block, cur_pass = None, None
+            k, sep, v = line.partition(":")
+            if sep and re.fullmatch(r"[A-Za-z0-9_-]+", k):
+                if k not in top:
+                    top[k] = v.strip().strip("'\"")
+                if k in ("side_chats", "target_files", "may_create_paths") \
+                        and not v.strip() and k not in seen_blocks:
+                    block = k
+                    if k != "side_chats":
+                        seen_blocks.add(k)   # block form: inline value ignored, as before
+        else:
+            block, cur_pass = None, None
+    d = {k: top.get(k, "") for k in ("instance_id", "type_id", "side", "run_kind", "lifecycle",
+                                     "held_on", "claimed_by", "default_lane")}
+    d["side_chats"] = side_chats if sc_matched else \
+        ([top.get("side_chats", "").strip("[]")] if top.get("side_chats", "").strip("[]") else [])
     passes = []
-    for m in re.finditer(r"^- pass: *(\d+)\n((?:  .*\n?)+)", fm, re.M):
-        blk = m.group(2)
+    for _num, _blk_lines in passes_raw:
+        if not _blk_lines:
+            continue   # old regex required >=1 indented block line
+        blk = "\n".join(_blk_lines) + "\n"
         side = re.search(r"^  side: *(\S+)", blk, re.M)
         ver = re.search(r"^  verdict: *(\S+)", blk, re.M)
         by = re.search(r"^  by: *(.+)$", blk, re.M)
@@ -129,7 +202,7 @@ def parse(text):
         # same-side fallback pass3 as a self-pass (OPS-LANE-WAKEUP-ravi-R10
         # CLAIMABLE+pickable, demand ready 0). One gate, both readers (W4).
         fb = re.search(r"^  pass2_by_fallback: *(true|True)\s*$", blk, re.M)
-        passes.append({"pass": int(m.group(1)),
+        passes.append({"pass": _num,
                        "side": side.group(1).strip("'\"") if side else "",
                        "verdict": ver.group(1).strip("'\"").lower() if ver else "",
                        "by": by.group(1).strip().strip("'\"") if by else "",
@@ -141,38 +214,32 @@ def parse(text):
     # A-987: redo_of + its history creation line ride into critique_ok, so
     # inherited pre-redo critique stamps count approved here exactly as
     # the picker gate counts them (not at all). One gate, both readers.
-    d["redo_of"] = field(fm, "redo_of")
-    d["history"] = re.findall(r"^- '?\S+.*(?:\bredo of\b|\bPLANNED->\S+\s+minted\b).*$", fm, re.M)
-    d["minted_by"] = field(fm, "minted_by").lower()
-    d["input_sha"] = field(fm, "input_sha")
-    d["unit"] = (re.search(r"^  unit: *(\S+)", fm, re.M) or [None, ""])[1].strip("'\"")
-    asp = re.search(r"aspect: *([^;'\n]+)", fm)
-    d["aspect"] = asp.group(1).strip().lower() if asp else ""
-    pdfs = [field(fm, "pdf_file")] + re.findall(r"^- (?:path: *)?'?(plans/\S+?\.pdf)", fm, re.M) \
-        + re.findall(r"^  path: *'?(plans/\S+?\.pdf)", fm, re.M)
+    d["redo_of"] = top.get("redo_of", "")
+    d["history"] = history
+    d["minted_by"] = top.get("minted_by", "").lower()
+    d["input_sha"] = top.get("input_sha", "")
+    d["unit"] = unit
+    d["aspect"] = aspect
+    pdfs = [top.get("pdf_file", "")] + pdfs_dash + pdfs_indent
     # A-456 (2026-12-17 16:44): pdf_file/deliverable path lines also name the
     # round's OWN output PDF (ASSEMBLE REG6 pdf_file, RAISE10 raise10 pdf),
     # which does not exist until the round runs. Counting it as a bad-font
     # input flagged 16 clean V44 ready rounds. Exclude outputs exactly as
-    # mint_critique C6 does (target_files + may_create_paths).
-    outs = set()
+    # mint_critique C6 does (target_files + may_create_paths). Block-form
+    # outs were collected in the line scan; inline-list form here.
     for key in ("target_files", "may_create_paths"):
-        m = re.search(r"^%s:\n((?:- .*\n?)+)" % key, fm, re.M)
-        if m:
-            outs.update(re.findall(r"^- '?(plans/\S+?)'?\s*$", m.group(1), re.M))
-        else:
-            v = field(fm, key)
+        if key not in seen_blocks:
+            v = top.get(key, "")
             if v.startswith("["):
                 outs.update(re.findall(r"plans/\S+?\.pdf", v))
     d["pdfs"] = [x for x in dict.fromkeys(pdfs) if x.endswith(".pdf") and x not in outs]
-    d["expected_verdict"] = field(fm, "expected_verdict").upper()
-    d["expected_verdict_reason"] = field(fm, "expected_verdict_reason")
-    mint = re.search(r"^- (\S+) \S+->PENDING|^- (\S+) \S+->HELD|^- (\S+) PLANNED->", fm, re.M)
+    d["expected_verdict"] = top.get("expected_verdict", "").upper()
+    d["expected_verdict_reason"] = top.get("expected_verdict_reason", "")
     # TLDR-0312h: YAML-quoted history lines ('2026-... PLANNED->PENDING')
     # captured the leading quote, so minted_at < since string-wise and the
     # instance vanished from demand (PDF-SEG-DRAFT-U4S1-noema-CAL2 BLOCKED
     # minted 21:34Z counted nowhere). Strip quotes like field() does.
-    d["minted_at"] = next((g.strip("'\"") for g in mint.groups() if g), "") if mint else ""
+    d["minted_at"] = minted_at
     return d
 
 
@@ -316,18 +383,21 @@ def count(insts, since, fonts_of=None):
     return sides, pairs, one_sided
 
 
-def load(ref):
-    ls = subprocess.run(["git", "-C", REPO, "ls-tree", "--name-only", ref, PREFIX + "job_instances/"],
-                        capture_output=True, text=True, check=True).stdout.split()
-    paths = [p for p in ls if p.endswith(".md")]
+def _batch(ref, paths):
+    """cat-file --batch for paths at ref -> (parsed instances, missing paths)."""
     inp = "".join("%s:%s\n" % (ref, p) for p in paths)
     out = subprocess.run(["git", "-C", REPO, "cat-file", "--batch"], input=inp.encode(),
-                         capture_output=True, check=True).stdout
-    insts, i = [], 0
+                         capture_output=True, check=True, timeout=45).stdout
+    insts, missing, i = [], [], 0
     while i < len(out):
         nl = out.index(b"\n", i)
         hdr = out[i:nl].split()
         if len(hdr) < 3 or hdr[1] == b"missing":
+            # TLDR-1932b: missing used to be skipped silently. In the
+            # blob:none partial-clone mirror that turned a lazy-fetch
+            # failure into a plausible-looking 0/100 minted (19:40/19:43,
+            # stars ? from the same cause on the ledger blob).
+            missing.append(hdr[0].decode("utf-8", "replace").split(":", 1)[-1] if hdr else "?")
             i = nl + 1
             continue
         size = int(hdr[2])
@@ -336,38 +406,72 @@ def load(ref):
         d = parse(body)
         if d:
             insts.append(d)
+    return insts, missing
+
+
+def _load_paths(ref, paths, batch=_batch, sleep=time.sleep):
+    """All paths parsed, retrying missing blobs once; never a silent zero."""
+    insts, missing = batch(ref, paths)
+    if missing:
+        sleep(2)
+        retry, missing = batch(ref, missing)
+        insts += retry
+    if missing:
+        raise RuntimeError(
+            "demand_stat: %d/%d instance blobs missing at %s (partial-clone "
+            "lazy fetch failed, e.g. %s); refusing to print an undercount"
+            % (len(missing), len(paths), ref[:12], missing[0]))
+    return insts
+
+
+def load(ref):
+    ls = subprocess.run(["git", "-C", REPO, "ls-tree", "--name-only", ref, PREFIX + "job_instances/"],
+                        capture_output=True, text=True, check=True, timeout=15).stdout.split()
+    paths = [p for p in ls if p.endswith(".md")]
+    if not paths:
+        raise RuntimeError("demand_stat: no instance files listed at %s under %sjob_instances/; "
+                           "refusing to print 0/100" % (ref[:12], PREFIX))
+    insts = _load_paths(ref, paths)
     head = subprocess.run(["git", "-C", REPO, "log", "-1", "--format=%h %cI", ref],
-                          capture_output=True, text=True).stdout.split()
-    try:
-        led = json.loads(subprocess.run(["git", "-C", REPO, "show",
-                         ref + ":" + PREFIX + "job_types/_plan_jobs/star_ledger.json"],
-                         capture_output=True, text=True, check=True).stdout)
-    except Exception:
-        led = {}
+                          capture_output=True, text=True, timeout=15).stdout.split()
+    led = {}
+    for _try in range(2):
+        try:
+            led = json.loads(subprocess.run(["git", "-C", REPO, "show",
+                             ref + ":" + PREFIX + "job_types/_plan_jobs/star_ledger.json"],
+                             capture_output=True, text=True, check=True, timeout=15).stdout)
+            break
+        except Exception:
+            led = {}
+            time.sleep(1)
     return insts, head, led
 
 
 def git_fonts(ref):
     """fonts_of for PDFs pinned at ref: pdffonts on the blob, cached by blob sha. Absent -> None (fail closed)."""
     import tempfile, os
-    cache = {}
+    cache, path_cache = {}, {}
     def fonts_of(path):
+        if path in path_cache:
+            return path_cache[path]
         gp = PREFIX + path[len("plans/"):] if path.startswith("plans/") else path
         sha = subprocess.run(["git", "-C", REPO, "rev-parse", "--verify", "-q", "%s:%s" % (ref, gp)],
-                             capture_output=True, text=True).stdout.strip()
+                             capture_output=True, text=True, timeout=10).stdout.strip()
         if not sha:
+            path_cache[path] = None
             return None
         if sha not in cache:
-            data = subprocess.run(["git", "-C", REPO, "cat-file", "blob", sha], capture_output=True).stdout
+            data = subprocess.run(["git", "-C", REPO, "cat-file", "blob", sha], capture_output=True, timeout=25).stdout
             with tempfile.NamedTemporaryFile(suffix=".pdf", dir=os.path.expanduser("~/workspace/scratch"), delete=False) as f:
                 f.write(data); tmp = f.name
             try:
-                out = subprocess.run(["pdffonts", tmp], capture_output=True, text=True, timeout=60)
+                out = subprocess.run(["pdffonts", tmp], capture_output=True, text=True, timeout=15)
                 cache[sha] = None if out.returncode else sorted({l.split()[0].split("+")[-1] for l in out.stdout.splitlines()[2:] if l.strip()})
             except Exception:
                 cache[sha] = None
             finally:
                 os.unlink(tmp)
+        path_cache[path] = cache[sha]
         return cache[sha]
     return fonts_of
 
@@ -603,7 +707,43 @@ def selftest():
     ok12 = (sdl["ravi"] == {"duplicates": 1, "minted": 1, "approved": 1, "running": 1}
             and sdl["noema"] == {"duplicates": 2, "minted": 2, "approved": 2, "held": 1, "done": 1})
     print("selftest dup live-copy stage", "PASS" if ok12 else "FAIL", sdl)
-    ok = ok and ok2 and ok3 and ok4 and ok5 and ok6 and ok7 and ok8 and ok9 and ok10 and ok11 and ok12 and ok987
+    # TLDR-1932b plants: line-scan parse keeps field() semantics (first
+    # top-level key wins, indented decoy ignored, nested unit captured);
+    # pin_ref survives a fetch TimeoutExpired and reads the sha in round 2.
+    _fast = parse("---\ninstance_id: X-ravi-R1\ntype_id: PDF-LEGIBILITY\nside: ravi\n"
+                  "  side: noema\nside: noema\nrun_kind: test\nlifecycle: CLAIMABLE\n"
+                  "scope:\n  unit: unit-08\nhistory:\n- 2026-12-17T18:00:00+00:00 PLANNED->PENDING minted\n---\n")
+    ok13 = _fast["side"] == "ravi" and _fast["unit"] == "unit-08" \
+        and _fast["minted_at"] == "2026-12-17T18:00:00+00:00"
+    calls.clear(); sleeps.clear(); state = {"fetched": False}
+    def fetch_times_out(cmd, **kw):
+        calls.append(cmd)
+        assert kw.get("timeout"), cmd   # every git call in pin_ref is bounded
+        if "fetch" in cmd:
+            state["fetched"] = True
+            raise subprocess.TimeoutExpired(cmd, kw["timeout"])
+        if not state["fetched"]:
+            raise subprocess.CalledProcessError(128, cmd)
+        return _R("abc999\n")
+    ok13 = ok13 and pin_ref("FETCH_HEAD", run=fetch_times_out,
+                            sleep=sleeps.append) == "abc999"
+    # missing-blob plants: transient missing retries to full count;
+    # persistent missing raises instead of printing 0/100.
+    _calls = []
+    def _flaky_batch(ref, paths):
+        _calls.append(list(paths))
+        return ([{"instance_id": p} for p in paths if len(_calls) > 1 or p != "b.md"],
+                ["b.md"] if len(_calls) == 1 else [])
+    ok13 = ok13 and len(_load_paths("abc123", ["a.md", "b.md"],
+                                    batch=_flaky_batch, sleep=lambda s: None)) == 2
+    try:
+        _load_paths("abc123", ["a.md"],
+                    batch=lambda r, p: ([], list(p)), sleep=lambda s: None)
+        ok13 = False
+    except RuntimeError:
+        pass
+    print("selftest TLDR-1932b fast-parse+bounded-fetch+no-silent-zero", "PASS" if ok13 else "FAIL", _fast["side"], _fast["unit"])
+    ok = ok and ok2 and ok3 and ok4 and ok5 and ok6 and ok7 and ok8 and ok9 and ok10 and ok11 and ok12 and ok987 and ok13
     print("selftest", "PASS" if ok else "FAIL")
     return 0 if ok else 1
 

@@ -69,12 +69,54 @@ UNITS = [f"unit-{n:02d}" for n in range(6, 15)]   # Units 1-5 approved 100% (STA
 DEAD = {"INVALIDATED", "REJECTED", "CANCELLED"}
 DONE = {"DONE", "LANDED", "CONDENSED"}
 
+_FM_KEYS = ("type_id", "instance_id", "lifecycle", "run_kind", "side")
 def fm_of(path):
-    import yaml
+    """Only the fields load/compute/key_of/srcs read (type_id, instance_id,
+    lifecycle, run_kind, side, scope{unit,segment,panel}, source[].path).
+
+    TLDR-1932b: yaml.safe_load (pure Python) on every instance front matter
+    cost ~50 ms/file x 1291 files, so hourly_rates' live-coverage path
+    (coverage.json >30m stale, production done 0) blew past 60s with no
+    output. Line-scan the front matter for the needed fields instead;
+    odd shapes (inline scope/source dicts, escapes) fall back to YAML
+    (CSafeLoader when present, same result as safe_load)."""
     t = open(path, encoding="utf-8", errors="replace").read()
-    m = re.match(r"---\n(.*?)\n---\n", t, re.S)
-    try: return yaml.safe_load(m.group(1)) or {} if m else {}
-    except Exception: return {}
+    _e = t.find("\n---\n", 4) if t.startswith("---\n") else -1
+    if _e < 0: return {}
+    fm = t[4:_e]
+    if re.search(r"^(?:scope|source):[^\S\n]*[\[{]", fm, re.M):
+        import yaml
+        try: return yaml.load(fm, Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader)) or {}
+        except Exception: return {}
+    out, scope, srcs_list, block = {}, {}, [], None
+    for line in fm.splitlines():
+        if line.startswith("- ") or line.startswith("  "):
+            if block == "scope" and line.startswith("  "):
+                k, sep, v = line[2:].partition(":")
+                if sep and k.strip() in ("unit", "segment", "panel"):
+                    scope[k.strip()] = v.strip().strip("'\"")
+            elif block == "source":
+                s = line[2:] if line.startswith("- ") else line[2:]
+                if s.startswith("{"):
+                    import yaml
+                    try: return yaml.load(fm, Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader)) or {}
+                    except Exception: return {}
+                k, sep, v = s.partition(":")
+                if sep and k.strip() == "path" and v.strip():
+                    srcs_list.append({"path": v.strip().strip("'\"")})
+            continue
+        k, sep, v = line.partition(":")
+        if not sep or not re.fullmatch(r"[A-Za-z0-9_-]+", k):
+            block = None; continue
+        block = k if k in ("scope", "source") else None
+        if k in _FM_KEYS: out[k] = v.strip().strip("'\"")   # yaml duplicate keys: last wins
+    out["scope"] = scope; out["source"] = srcs_list
+    if any("\\" in str(v) for v in list(out.values()) + list(scope.values())
+           + [s["path"] for s in srcs_list]):
+        import yaml
+        try: return yaml.load(fm, Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader)) or {}
+        except Exception: return {}
+    return out
 
 def norm_unit(u):
     if not u: return ""
@@ -377,9 +419,22 @@ def selftest():
         assert _md.count("# GRADUATED COVERAGE") == 1 and "2026-01-01T00:05:00Z" in _md.splitlines()[0], _md[:200]
         assert json.load(open(os.path.join(pl, "plan", "coverage.json")))["generated"] == "2026-01-01T00:05:00Z"
         assert sorted(os.listdir(os.path.join(pl, "plan"))) == ["GRADUATED_COVERAGE.md", "coverage.json"]; ok += 1
+        # TLDR-1932b plants: fast fm_of line scan == YAML on needed fields,
+        # incl. quoted values, source path as second key, and inline scope
+        # (YAML fallback). A nested decoy unit must not win over scope.unit.
+        _fp = os.path.join(ji, "FAST.md")
+        open(_fp, "w").write("---\ntype_id: PDF-SEGMENT\ninstance_id: FAST\nlifecycle: DONE\n"
+            "run_kind: production\nside: 'ravi'\ninputs:\n  unit: unit-99\nscope:\n  unit: unit-06\n"
+            "  segment: 'S1'\nsource:\n- sha: abc\n  path: plans/job_instances/SEGX/segments.json\n---\nbody\n")
+        _fm = fm_of(_fp)
+        assert _fm["side"] == "ravi" and key_of(_fm) == ("PDF-SEGMENT", "unit-06", "", ""), _fm
+        assert srcs(_fm) == ["plans/job_instances/SEGX/segments.json"], _fm
+        open(_fp, "w").write('---\ntype_id: PDF-SEGMENT\ninstance_id: FAST\nlifecycle: DONE\n'
+            'run_kind: production\nside: ravi\nscope: {unit: "unit-07", segment: ""}\nsource: []\n---\nbody\n')
+        assert key_of(fm_of(_fp)) == ("PDF-SEGMENT", "unit-07", "", ""), fm_of(_fp); ok += 1
     finally:
         shutil.rmtree(d, ignore_errors=True)
-    print(f"selftest PASS {ok}/26")
+    print(f"selftest PASS {ok}/27")
 
 if __name__ == "__main__":
     main()

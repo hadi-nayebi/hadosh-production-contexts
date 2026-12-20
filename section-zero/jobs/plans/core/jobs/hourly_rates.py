@@ -45,7 +45,13 @@ PLANS = os.path.abspath(os.path.join(HERE, "..", ".."))
 HIST = re.compile(r"^- (\S+) (\S+?)->(\S+)", re.M)
 # [^\S\n]* not \s*: a bare-empty field must not capture the next line's key
 # (claimed_by: <empty> read as "lifecycle:", inventing a named claimer, C417 plant)
-FIELD = lambda txt, k: (re.search(rf"^{k}:[^\S\n]*(\S+)", txt, re.M) or [None, ""])[1].strip("'\"#")
+_FIELD_RX = {}
+def FIELD(txt, k):
+    rx = _FIELD_RX.get(k)
+    if rx is None:
+        rx = _FIELD_RX[k] = re.compile(rf"^{k}:[^\S\n]*(\S+)", re.M)
+    m = rx.search(txt)
+    return m.group(1).strip("'\"#") if m else ""
 EVENTS = ("CLAIMED", "SUBMITTED", "DONE", "REJECTED")
 
 def bucket(run_kind):
@@ -133,7 +139,8 @@ ACTIVE_END = ("SUBMITTED", "BLOCKED", "HELD", "ESCALATED", "REJECTED",
               "DONE", "INVALIDATED", "KILLED", "CANCELLED")
 
 def parse_instance(txt):
-    side = FIELD(txt, "side").split()[0] if FIELD(txt, "side") else "?"
+    _side = FIELD(txt, "side")
+    side = _side.split()[0] if _side else "?"
     ev, intervals, open_since, bad_hist = [], [], None, 0
     for ts, _a, b in HIST.findall(txt):
         try:
@@ -152,19 +159,24 @@ def parse_instance(txt):
         elif b in ACTIVE_END and open_since is not None:
             intervals.append((open_since, t)); open_since = None
     if open_since is not None: intervals.append((open_since, None))
+    _cb = FIELD(txt, "claimed_by")
     return dict(type=FIELD(txt, "type_id"), side=side,
-                claimed_by=FIELD(txt, "claimed_by").strip(),
-                worker=worker_side(FIELD(txt, "claimed_by")),
+                claimed_by=_cb.strip(),
+                worker=worker_side(_cb),
                 bucket=bucket(FIELD(txt, "run_kind")),
                 lifecycle=FIELD(txt, "lifecycle"), events=ev,
                 intervals=intervals, bad_hist=bad_hist)
 
-def collect(plans, start, end):
+def collect(plans, start, end, parsed=None):
     counts, depth, types, wcounts, cross = Counter(), Counter(), Counter(), Counter(), Counter()
     par = dict(claimed_now=0, holders=set(), holders_unnamed=0,
                claimers_window=set(), claimers_window_unnamed=0, sweep=[])
-    for f in glob.glob(os.path.join(plans, "job_instances", "*.md")):
-        r = parse_instance(open(f, errors="replace").read())
+    # TLDR-1932b: render() collects current + prior windows; parsing all
+    # 1291 instances twice cost ~8s under load. Parse once, reuse.
+    if parsed is None:
+        parsed = [parse_instance(open(f, errors="replace").read())
+                  for f in glob.glob(os.path.join(plans, "job_instances", "*.md"))]
+    for r in parsed:
         if r["bad_hist"]: par["bad_hist"] = par.get("bad_hist", 0) + r["bad_hist"]
         if r["lifecycle"] in ("CLAIMABLE", "CLAIMED"):
             depth[(r["bucket"], r["side"], r["lifecycle"])] += 1
@@ -225,7 +237,18 @@ def load_coverage(plans, now):
     try:
         sys.path.insert(0, os.path.join(plans, "core", "jobs"))
         import coverage as _cov
-        return _cov.compute(_cov.load(plans), plans)["summary"], "coverage.py live"
+        res = _cov.compute(_cov.load(plans), plans)
+        # TLDR-1932b: the live compute never refreshed coverage.json, so
+        # every run past the 30m bound paid it again. Cache it atomically
+        # (same shape coverage.write_outputs writes); best-effort only.
+        try:
+            tmp = f + ".tmp"
+            with open(tmp, "w") as fh:
+                json.dump({"generated": now.strftime("%Y-%m-%dT%H:%M:%SZ"), **res}, fh, indent=1)
+            os.replace(tmp, f)
+        except Exception:
+            pass
+        return res["summary"], "coverage.py live"
     except Exception as e:
         return None, f"coverage unreadable ({type(e).__name__}: {str(e)[:60]})"
 
@@ -245,7 +268,9 @@ def prod_state(prod_done, claimable, cov, cov_src):
 
 def render(plans, minutes, now, cov="auto"):
     end, start = now, now - dt.timedelta(minutes=minutes)
-    counts, depth, types, wcounts, cross, par = collect(plans, start, end)
+    parsed = [parse_instance(open(f, errors="replace").read())
+              for f in glob.glob(os.path.join(plans, "job_instances", "*.md"))]
+    counts, depth, types, wcounts, cross, par = collect(plans, start, end, parsed)
     stamps = gap_stamps(plans, start, end)
     wakes = lane_wakes(plans, start, end)
     prod_done = sum(counts[("production", s, "DONE")] for s in ("noema", "ravi", "pool"))
@@ -262,7 +287,7 @@ def render(plans, minutes, now, cov="auto"):
     # C417 supervising: same-length prior window, computed from the same stamps
     p_end = start - dt.timedelta(seconds=1)
     p_start = p_end - dt.timedelta(minutes=minutes) + dt.timedelta(seconds=1)
-    p_counts, _pd, _pt, _pw, _pc, p_par = collect(plans, p_start, p_end)
+    p_counts, _pd, _pt, _pw, _pc, p_par = collect(plans, p_start, p_end, parsed)
     p_stamps = gap_stamps(plans, p_start, p_end)
     def _done(c, b): return sum(c[(b, s, "DONE")] for s in ("noema", "ravi", "pool"))
     def _starts(c): return sum(c[(b, s, "CLAIMED")] for b in ("production", "graduation")
@@ -493,7 +518,13 @@ def selftest():
         assert check_fresh(d, 20, now)[0] == 2          # unparseable
         genfile("2026-12-16T23:40:00Z")
         assert check_fresh(d, 20, now)[0] == 3          # future generation
-        print("hourly_rates selftest 36/36 PASS")
+        # TLDR-1932b plant: parse-once collect == parse-per-window collect
+        _parsed = [parse_instance(open(f, errors="replace").read())
+                   for f in glob.glob(os.path.join(d, "job_instances", "*.md"))]
+        _w = (now - dt.timedelta(minutes=60), now)
+        assert collect(d, *_w, _parsed)[:5] == collect(d, *_w)[:5]
+        assert collect(d, *_w, _parsed)[5]["peak_active"] == collect(d, *_w)[5]["peak_active"]
+        print("hourly_rates selftest 37/37 PASS")
     finally:
         shutil.rmtree(d)
 
