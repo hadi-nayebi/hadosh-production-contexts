@@ -1,0 +1,383 @@
+{
+ "generated": "2026-12-20T20:38:24+00:00",
+ "rule": "R-JOB-TIMING (Hadi 2026-12-20 14:34): per-type p50/p80 drive ETA and worker count",
+ "types": {
+  "asset_create_2d": {
+   "n": 101,
+   "p50": 11.9,
+   "p80": 38.6,
+   "min": 0.6,
+   "max": 516.8,
+   "sources": [
+    "muse.db subagent_spawns, prompts with 'asset' and no Blender/3D (coarse, mixed with other asset work)"
+   ],
+   "note": ""
+  },
+  "asset_create_blender": {
+   "n": 16,
+   "p50": 14.3,
+   "p80": 117.4,
+   "min": 1.3,
+   "max": 418.5,
+   "sources": [
+    "muse.db subagent_spawns, prompts with 'asset' + Blender/3D; render time dominated by queue + frames (see blender_frame)"
+   ],
+   "note": "thin sample"
+  },
+  "asset_swap": {
+   "n": 9,
+   "p50": 28.7,
+   "p80": 83.6,
+   "min": 1.0,
+   "max": 140.5,
+   "sources": [
+    "muse.db subagent_spawns, prompts with swap/replace/retune of an asset"
+   ],
+   "note": "thin; includes re-renders and reviews in the same worker"
+  },
+  "asset_review": {
+   "n": 70,
+   "p50": 6.3,
+   "p80": 24.3,
+   "min": 1.0,
+   "max": 145.2,
+   "sources": [
+    "muse.db subagent_spawns: asset reviewer / u8-assets-review / non-maker asset",
+    "timing/sz-ctx-lane-tldr-1510.jsonl"
+   ],
+   "note": "",
+   "n_logged": 1,
+   "p50_logged": 0.0,
+   "p80_logged": 0.0,
+   "min_logged": 0.0,
+   "max_logged": 0.0,
+   "active_min_logged": 0.0,
+   "wait_min_logged": 0
+  },
+  "asset_register": {
+   "n": 36,
+   "p50": 9.9,
+   "p80": 51.5,
+   "min": 2.3,
+   "max": 201.4,
+   "sources": [
+    "muse.db subagent_spawns: asset-3d-registration / registr*"
+   ],
+   "note": ""
+  },
+  "json_beat_build": {
+   "n": 66,
+   "p50": 13.8,
+   "p80": 56.5,
+   "min": 2.4,
+   "max": 232.4,
+   "sources": [
+    "muse.db subagent_spawns: u8-beats-build / beat build (whole beat incl. renders, gate, waits)"
+   ],
+   "note": ""
+  },
+  "build_review": {
+   "n": 96,
+   "p50": 8.3,
+   "p80": 46.2,
+   "min": 1.0,
+   "max": 171.1,
+   "sources": [
+    "muse.db subagent_spawns: build-review / beat|scene non-maker review",
+    "timing/motion-check-review-419e5494.jsonl",
+    "timing/sz-ctx-lane-tldr-1520.jsonl"
+   ],
+   "note": "",
+   "n_logged": 2,
+   "p50_logged": 1.58,
+   "p80_logged": 9.63,
+   "min_logged": 1.58,
+   "max_logged": 9.63,
+   "active_min_logged": 11.22,
+   "wait_min_logged": 0
+  },
+  "live_publish": {
+   "n": 26,
+   "p50": 12.8,
+   "p80": 58.8,
+   "min": 1.3,
+   "max": 145.7,
+   "sources": [
+    "muse.db subagent_spawns: live publisher prompts (excl. 'do not publish'); 03:37 U3-U7 595-file publish workers 11.8/12.8 min; 04:07 one-file banner fix 4.1 min"
+   ],
+   "note": "excludes Hadi approval wait"
+  },
+  "pdf_version": {
+   "n": 323,
+   "p50": 5.4,
+   "p80": 13.8,
+   "min": 0.6,
+   "max": 423.7,
+   "sources": [
+    "muse.db subagent_spawns: pdf + build/version/rebuild (coarse; many are page/panel sub-jobs)"
+   ],
+   "note": ""
+  },
+  "pdf_review": {
+   "n": 174,
+   "p50": 3.3,
+   "p80": 6.7,
+   "min": 0.4,
+   "max": 56.0,
+   "sources": [
+    "muse.db subagent_spawns: PDF scorer / reviewer / blind gates-first"
+   ],
+   "note": ""
+  },
+  "pdf_land_github": {
+   "n": 7,
+   "p50": 2.0,
+   "p80": 2.3,
+   "min": 1.3,
+   "max": 2.6,
+   "sources": [
+    "muse.db subagent_spawns: 'Land one PDF to GitHub in ONE Trees-API'"
+   ],
+   "note": ""
+  },
+  "machinery_fix": {
+   "n": 340,
+   "p50": 6.2,
+   "p80": 17.8,
+   "min": 0.4,
+   "max": 485.8,
+   "sources": [
+    "muse.db subagent_spawns: machinery/gate/selftest prompts"
+   ],
+   "note": ""
+  },
+  "blender_frame": {
+   "n": 618,
+   "p50": 0.051,
+   "p80": 0.093,
+   "min": null,
+   "max": null,
+   "sources": [
+    "arrow_factory/jobs/*/runner.log FACTORY frame events, non-cache"
+   ],
+   "note": "a 12 fps 10 s shot = 120 frames = ~6 min p50 / ~11 min p80 of one slot, before queue wait; 5 factory yields to higher-priority tickets seen",
+   "unit": "minutes per rendered frame (3.08 s / 5.56 s)"
+  },
+  "blender_queue_wait": {
+   "n": 8,
+   "p50": 28.6,
+   "p80": 41.0,
+   "min": 7.4,
+   "max": 50.8,
+   "sources": [
+    "assets_line/blender.enqueued.json first_t->last_seen at 14:50 (tickets still waiting) + ager.log promotions after 47.5/114.6/115.2 min"
+   ],
+   "note": "snapshot of open waits, biased long; hadi-gate waits ~7 min, beat-fix 28-51 min, asset tickets can wait >45 min until aging promotion"
+  },
+  "staging_landing_calls": {
+   "n": 345,
+   "p50": 4,
+   "p80": 6,
+   "min": null,
+   "max": null,
+   "sources": [
+    "hidden_files/stage/LOG.md BATCH lines + stage/state.json call stamps"
+   ],
+   "note": "writer cycle 300 s => wait 0-5 min; hard cap 150 calls/hour => ~145 binary files/hour; an entry needing >150 calls (B079.5 needs 271) can never land under the cap (34 WAIT/STOP budget lines logged)",
+   "unit": "GitHub calls per batch (0.87 calls/file overall, ~1 call per binary file + 3-4 overhead, 1.0 s per call)"
+  },
+  "vb_gate": {
+   "n": 1,
+   "p50": 78.6,
+   "p80": 78.6,
+   "min": null,
+   "max": null,
+   "sources": [
+    "muse.db one vb_gate-only worker"
+   ],
+   "note": "see timing trial for a measured run"
+  },
+  "1-find-node-and-panel": {
+   "n": 0,
+   "sources": [
+    "timing/trial-boat-swap-1437.jsonl"
+   ],
+   "n_logged": 1,
+   "p50_logged": 3.87,
+   "p80_logged": 3.87,
+   "min_logged": 3.87,
+   "max_logged": 3.87,
+   "active_min_logged": 3.87,
+   "wait_min_logged": 0
+  },
+  "2-create-asset": {
+   "n": 0,
+   "sources": [
+    "timing/trial-boat-swap-1437.jsonl"
+   ],
+   "n_logged": 1,
+   "p50_logged": 0.62,
+   "p80_logged": 0.62,
+   "min_logged": 0.62,
+   "max_logged": 0.62,
+   "active_min_logged": 0.62,
+   "wait_min_logged": 0
+  },
+  "3-register": {
+   "n": 0,
+   "sources": [
+    "timing/trial-boat-swap-1437.jsonl"
+   ],
+   "n_logged": 1,
+   "p50_logged": 0.68,
+   "p80_logged": 0.68,
+   "min_logged": 0.68,
+   "max_logged": 0.68,
+   "active_min_logged": 0.68,
+   "wait_min_logged": 0
+  },
+  "4-edit-json": {
+   "n": 0,
+   "sources": [
+    "timing/trial-boat-swap-1437.jsonl"
+   ],
+   "n_logged": 1,
+   "p50_logged": 0.02,
+   "p80_logged": 0.02,
+   "min_logged": 0.02,
+   "max_logged": 0.02,
+   "active_min_logged": 0.02,
+   "wait_min_logged": 0
+  },
+  "5a-vb-gate-wrong-copy": {
+   "n": 0,
+   "sources": [
+    "timing/trial-boat-swap-1437.jsonl"
+   ],
+   "n_logged": 1,
+   "p50_logged": 15.7,
+   "p80_logged": 15.7,
+   "min_logged": 15.7,
+   "max_logged": 15.7,
+   "active_min_logged": 15.7,
+   "wait_min_logged": 0
+  },
+  "5b-vb-gate": {
+   "n": 0,
+   "sources": [
+    "timing/trial-boat-swap-1437.jsonl"
+   ],
+   "n_logged": 1,
+   "p50_logged": 8.05,
+   "p80_logged": 8.05,
+   "min_logged": 8.05,
+   "max_logged": 8.05,
+   "active_min_logged": 8.05,
+   "wait_min_logged": 0
+  },
+  "9-publish-prep-check": {
+   "n": 0,
+   "sources": [
+    "timing/trial-boat-swap-1437.jsonl"
+   ],
+   "n_logged": 1,
+   "p50_logged": 0.93,
+   "p80_logged": 0.93,
+   "min_logged": 0.93,
+   "max_logged": 0.93,
+   "active_min_logged": 0.93,
+   "wait_min_logged": 0
+  },
+  "8-landing-dryrun": {
+   "n": 0,
+   "sources": [
+    "timing/trial-boat-swap-1437.jsonl"
+   ],
+   "n_logged": 1,
+   "p50_logged": 0.0,
+   "p80_logged": 0.0,
+   "min_logged": 0.0,
+   "max_logged": 0.0,
+   "active_min_logged": 0.0,
+   "wait_min_logged": 0
+  },
+  "6-entry-frames-before": {
+   "n": 0,
+   "sources": [
+    "timing/trial-boat-swap-1437.jsonl"
+   ],
+   "n_logged": 1,
+   "p50_logged": 6.23,
+   "p80_logged": 6.23,
+   "min_logged": 6.23,
+   "max_logged": 6.23,
+   "active_min_logged": 6.23,
+   "wait_min_logged": 0
+  },
+  "6-entry-frames-after": {
+   "n": 0,
+   "sources": [
+    "timing/trial-boat-swap-1437.jsonl"
+   ],
+   "n_logged": 1,
+   "p50_logged": 16.1,
+   "p80_logged": 16.1,
+   "min_logged": 16.1,
+   "max_logged": 16.1,
+   "active_min_logged": 0,
+   "wait_min_logged": 16.1
+  },
+  "6b-entry-frames-after": {
+   "n": 0,
+   "sources": [
+    "timing/trial-boat-swap-1437.jsonl"
+   ],
+   "n_logged": 1,
+   "p50_logged": 5.77,
+   "p80_logged": 5.77,
+   "min_logged": 5.77,
+   "max_logged": 5.77,
+   "active_min_logged": 5.77,
+   "wait_min_logged": 0
+  },
+  "7-contact-sheet": {
+   "n": 0,
+   "sources": [
+    "timing/trial-boat-swap-1437.jsonl"
+   ],
+   "n_logged": 1,
+   "p50_logged": 0.07,
+   "p80_logged": 0.07,
+   "min_logged": 0.07,
+   "max_logged": 0.07,
+   "active_min_logged": 0.07,
+   "wait_min_logged": 0
+  },
+  "10-nonmaker-review": {
+   "n": 0,
+   "sources": [
+    "timing/trial-boat-swap-1437.jsonl"
+   ],
+   "n_logged": 1,
+   "p50_logged": 1.33,
+   "p80_logged": 1.33,
+   "min_logged": 1.33,
+   "max_logged": 1.33,
+   "active_min_logged": 1.33,
+   "wait_min_logged": 0
+  },
+  "json_beat_edit": {
+   "n": 0,
+   "sources": [
+    "timing/u4-s1-c98870b6.jsonl"
+   ],
+   "n_logged": 1,
+   "p50_logged": 3.48,
+   "p80_logged": 3.48,
+   "min_logged": 3.48,
+   "max_logged": 3.48,
+   "active_min_logged": 3.48,
+   "wait_min_logged": 0
+  }
+ }
+}

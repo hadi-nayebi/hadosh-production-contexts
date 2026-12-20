@@ -1,0 +1,5 @@
+# Hadi 2026-12-20 14:34 EST — job timing (verbatim, main chat)
+
+"Based on the existing mechanism that we have for example for earlier parts I want to understand what is the speed of let's say a character change. If we change the image of the one of the boats to a different image that still fits but it's different. How long will it take You have to start timing your different types of jobs. For example, how long does it take to change an asset, create an asset? so that you understand how much job you need to have and how long each gonna take to estimate better when it's gonna be completed. Your job is to now create asset, define update the JSON and take these operations and verify it in the live so it aligns with the PDF so far and as we are building the more of the PDF then more workers can be launched to build different assets and different parts of the videos. different beats, different scenes."
+
+Rule R-JOB-TIMING: every job type is timed per step (start/end), active vs waiting; per-type p50/p80 drive the ETA and worker count.

@@ -1,0 +1,26 @@
+{"ev": "start", "step": "1-find-node-and-panel", "kind": "active", "t": "2026-12-20T14:37:00-05:00", "note": "retro: first boat search began ~14:37"}
+{"ev": "end", "step": "1-find-node-and-panel", "kind": "active", "t": "2026-12-20T19:40:52+00:00", "note": "node u05-wire-yacht in b051-055.json B055, PDF U5 v7 P131/P132; generator fleet_v7.py; first candidate chip-kayak rejected (word chip, not a boat image)"}
+{"ev": "start", "step": "2-create-asset", "kind": "active", "t": "2026-12-20T19:40:52+00:00", "note": ""}
+{"ev": "end", "step": "2-create-asset", "kind": "active", "t": "2026-12-20T19:41:29+00:00", "note": "fleet_v7.py copy + sloop kind; 210x105 same box; sha 3f022aed"}
+{"ev": "start", "step": "3-register", "kind": "active", "t": "2026-12-20T19:41:30+00:00", "note": ""}
+{"ev": "end", "step": "3-register", "kind": "active", "t": "2026-12-20T19:42:11+00:00", "note": "registry entry written (scratch); u05-wire-yacht not pinned in OBJECTS.json (excluded-wire-boat), so no OBJECTS edit needed"}
+{"ev": "start", "step": "4-edit-json", "kind": "active", "t": "2026-12-20T19:42:11+00:00", "note": ""}
+{"ev": "end", "step": "4-edit-json", "kind": "active", "t": "2026-12-20T19:42:12+00:00", "note": "1 asset entry repointed (src+sha); nodes unchanged"}
+{"ev": "start", "step": "5a-vb-gate-wrong-copy", "kind": "active", "t": "2026-12-20T19:42:20+00:00", "note": "ran stale plans/ mirror of vb_gate (no vb_slice, no G7 baseline, separate capture.lock) -> full-root capture OOM; G1-G5+G8 PASS in ~9.5 min, G6 OOM"}
+{"ev": "end", "step": "5a-vb-gate-wrong-copy", "kind": "active", "t": "2026-12-20T19:58:02+00:00", "note": "exit 1 | ran stale plans/ mirror of vb_gate (no vb_slice, no G7 baseline, separate capture.lock) -> full-root capture OOM; G1-G5+G8 PASS in ~9.5 min, G6 OOM"}
+{"ev": "start", "step": "5b-vb-gate", "kind": "active", "t": "2026-12-20T19:58:37+00:00", "note": "canonical ~/workspace/section-zero/video_build/vb_gate.py"}
+{"ev": "end", "step": "5b-vb-gate", "kind": "active", "t": "2026-12-20T20:06:40+00:00", "note": "see vbgate-B055.log"}
+{"ev": "start", "step": "6-entry-frames-before", "kind": "active", "t": "2026-12-20T20:06:53+00:00", "note": "staging tree, frames 12108/12180/12246 (yacht window 403.5-408.4 s)"}
+{"ev": "start", "step": "9-publish-prep-check", "kind": "active", "t": "2026-12-20T20:10:29+00:00", "note": "build live-based change + live_promote check"}
+{"ev": "end", "step": "9-publish-prep-check", "kind": "active", "t": "2026-12-20T20:11:25+00:00", "note": "live_promote check REFUSED in 1.4 s: (a) any fragment edit needs structure_decision, (b) B055 latest verdict UNCITED PASS 2026-12-19; player load test run separately"}
+{"ev": "start", "step": "8-landing-dryrun", "kind": "active", "t": "2026-12-20T20:11:49+00:00", "note": ""}
+{"ev": "end", "step": "8-landing-dryrun", "kind": "active", "t": "2026-12-20T20:11:49+00:00", "note": "not enqueued (rule). Cost model from 345 logged batches: 2 files (1 json inline + 1 png blob) = ~5 calls x 1.0 s + writer cycle 0-5 min wait; budget now shown above"}
+{"ev": "end", "step": "6-entry-frames-before", "kind": "active", "t": "2026-12-20T20:13:07+00:00", "note": ""}
+{"ev": "start", "step": "6-entry-frames-after", "kind": "active", "t": "2026-12-20T20:13:08+00:00", "note": ""}
+{"ev": "end", "step": "6-entry-frames-after", "kind": "wait", "t": "2026-12-20T20:29:14+00:00", "note": "INTERRUPTED: capture-lock queue (motion_check + other vb_gate captures) held it >=16 min, then runtime restart killed the waiter; no frames"}
+{"ev": "start", "step": "6b-entry-frames-after", "kind": "active", "t": "2026-12-20T20:29:14+00:00", "note": "retry"}
+{"ev": "end", "step": "6b-entry-frames-after", "kind": "active", "t": "2026-12-20T20:35:00+00:00", "note": "frames written 20:35 (mtime); lock wait 313 s of 5.8 min; shell SIGTERMed by runtime, capture child finished"}
+{"ev": "start", "step": "7-contact-sheet", "kind": "active", "t": "2026-12-20T20:35:54+00:00", "note": ""}
+{"ev": "end", "step": "7-contact-sheet", "kind": "active", "t": "2026-12-20T20:35:58+00:00", "note": ""}
+{"ev": "start", "step": "10-nonmaker-review", "kind": "active", "t": "2026-12-20T20:36:18+00:00", "note": "spawn independent child"}
+{"ev": "end", "step": "10-nonmaker-review", "kind": "active", "t": "2026-12-20T20:37:38+00:00", "note": "FAIL 58: asset good (~85), but yacht unreadable in real frames (pre-existing B055 layout: boats piled on arrow tips ~60-70 px, no row as in P132; boatness tag not seen) -> swap invisible to viewer"}

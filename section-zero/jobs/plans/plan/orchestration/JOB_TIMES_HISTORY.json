@@ -1,0 +1,22 @@
+{
+ "snapshot": "2026-12-20 14:50 EST, measured by timing worker (R-JOB-TIMING)",
+ "method_note": "Agent rows = subagent spawn->completion wall minutes (muse.db agent.subagent_spawns, last 4 days, classified by prompt text). Agent wall time INCLUDES waiting inside the worker (Blender queue, capture lock, review) and is coarse: one worker often does several steps. Use stopwatch logs (timing/*.jsonl) as they accumulate; they replace these.",
+ "types": {
+  "asset_create_2d": {"n": 101, "p50": 11.9, "p80": 38.6, "min": 0.6, "max": 516.8, "source": "muse.db subagent_spawns, prompts with 'asset' and no Blender/3D (coarse, mixed with other asset work)"},
+  "asset_create_blender": {"n": 16, "p50": 14.3, "p80": 117.4, "min": 1.3, "max": 418.5, "source": "muse.db subagent_spawns, prompts with 'asset' + Blender/3D; render time dominated by queue + frames (see blender_frame)", "note": "thin sample"},
+  "asset_swap": {"n": 9, "p50": 28.7, "p80": 83.6, "min": 1.0, "max": 140.5, "source": "muse.db subagent_spawns, prompts with swap/replace/retune of an asset", "note": "thin; includes re-renders and reviews in the same worker"},
+  "asset_review": {"n": 70, "p50": 6.3, "p80": 24.3, "min": 1.0, "max": 145.2, "source": "muse.db subagent_spawns: asset reviewer / u8-assets-review / non-maker asset"},
+  "asset_register": {"n": 36, "p50": 9.9, "p80": 51.5, "min": 2.3, "max": 201.4, "source": "muse.db subagent_spawns: asset-3d-registration / registr*"},
+  "json_beat_build": {"n": 66, "p50": 13.8, "p80": 56.5, "min": 2.4, "max": 232.4, "source": "muse.db subagent_spawns: u8-beats-build / beat build (whole beat incl. renders, gate, waits)"},
+  "build_review": {"n": 96, "p50": 8.3, "p80": 46.2, "min": 1.0, "max": 171.1, "source": "muse.db subagent_spawns: build-review / beat|scene non-maker review"},
+  "live_publish": {"n": 26, "p50": 12.8, "p80": 58.8, "min": 1.3, "max": 145.7, "source": "muse.db subagent_spawns: live publisher prompts (excl. 'do not publish'); 03:37 U3-U7 595-file publish workers 11.8/12.8 min; 04:07 one-file banner fix 4.1 min", "note": "excludes Hadi approval wait"},
+  "pdf_version": {"n": 323, "p50": 5.4, "p80": 13.8, "min": 0.6, "max": 423.7, "source": "muse.db subagent_spawns: pdf + build/version/rebuild (coarse; many are page/panel sub-jobs)"},
+  "pdf_review": {"n": 174, "p50": 3.3, "p80": 6.7, "min": 0.4, "max": 56.0, "source": "muse.db subagent_spawns: PDF scorer / reviewer / blind gates-first"},
+  "pdf_land_github": {"n": 7, "p50": 2.0, "p80": 2.3, "min": 1.3, "max": 2.6, "source": "muse.db subagent_spawns: 'Land one PDF to GitHub in ONE Trees-API'"},
+  "machinery_fix": {"n": 340, "p50": 6.2, "p80": 17.8, "min": 0.4, "max": 485.8, "source": "muse.db subagent_spawns: machinery/gate/selftest prompts"},
+  "blender_frame": {"n": 618, "p50": 0.051, "p80": 0.093, "unit": "minutes per rendered frame (3.08 s / 5.56 s)", "source": "arrow_factory/jobs/*/runner.log FACTORY frame events, non-cache", "note": "a 12 fps 10 s shot = 120 frames = ~6 min p50 / ~11 min p80 of one slot, before queue wait; 5 factory yields to higher-priority tickets seen"},
+  "blender_queue_wait": {"n": 8, "p50": 28.6, "p80": 41.0, "min": 7.4, "max": 50.8, "source": "assets_line/blender.enqueued.json first_t->last_seen at 14:50 (tickets still waiting) + ager.log promotions after 47.5/114.6/115.2 min", "note": "snapshot of open waits, biased long; hadi-gate waits ~7 min, beat-fix 28-51 min, asset tickets can wait >45 min until aging promotion"},
+  "staging_landing_calls": {"n": 345, "p50": 4, "p80": 6, "unit": "GitHub calls per batch (0.87 calls/file overall, ~1 call per binary file + 3-4 overhead, 1.0 s per call)", "source": "hidden_files/stage/LOG.md BATCH lines + stage/state.json call stamps", "note": "writer cycle 300 s => wait 0-5 min; hard cap 150 calls/hour => ~145 binary files/hour; an entry needing >150 calls (B079.5 needs 271) can never land under the cap (34 WAIT/STOP budget lines logged)"},
+  "vb_gate": {"n": 1, "p50": 78.6, "p80": 78.6, "source": "muse.db one vb_gate-only worker", "note": "see timing trial for a measured run"}
+ }
+}
