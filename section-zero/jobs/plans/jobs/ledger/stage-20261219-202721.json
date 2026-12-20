@@ -1,0 +1,17 @@
+[
+ {
+  "job_id": "VB-LAND-P11A-DELTAS",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "P11 post-snapshot deltas: b026-030 P5 fade tail (B030/B031 gate pass), b036-040 print-b040 keepsake hold (B040 gate pass), b040-045 P6 B041 plates + B043 tip-glow + B045 ghost-size (B041/B043/B045 gat",
+  "files": [
+   "system/scenes/section-zero/b026-030.json",
+   "system/scenes/section-zero/b036-040.json",
+   "system/scenes/section-zero/b040-045.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "a8bcb70a4df41dc70d1c1456484692f16a962234"
+ }
+]

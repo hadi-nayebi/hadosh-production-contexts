@@ -1,0 +1,173 @@
+[
+ {
+  "job_id": "MINT-PDF-LEGIBILITY-U8-noema-R54",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U8-noema-R54.files/panel_ids.txt",
+   "job_instances/PDF-LEGIBILITY-U8-noema-R54.md"
+  ],
+  "deletes": [],
+  "lines_added": 269,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-LEGIBILITY-U8-noema-R54",
+  "enqueued_at": 1797729891.4400601
+ },
+ {
+  "job_id": "MINT-PDF-SEG-CONTEXT-U12S3-ravi-REG60",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U12S3-ravi-REG60.md"
+  ],
+  "deletes": [],
+  "lines_added": 164,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-SEG-CONTEXT-U12S3-ravi-REG60",
+  "enqueued_at": 1797729973.562676
+ },
+ {
+  "job_id": "STARS-2025",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json",
+   "job_types/pdf/PDF-FRESH-CHECK.md",
+   "job_types/pdf/PDF-SEG-DRAFT.md"
+  ],
+  "deletes": [],
+  "lines_added": 653,
+  "lines_removed": 352,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "catalog/done: star_ledger rerun 20:25 EST pinned 34f9572 stars58 grad11/101 held5 no new star; graduated stamps PDF-SEG-DRAFT v21 PDF-FRESH-CHECK v13",
+  "enqueued_at": 1797729973.5723119
+ },
+ {
+  "job_id": "MINT-PDF-SEG-CONTEXT-U12S3-noema-REG60",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U12S3-noema-REG60.md"
+  ],
+  "deletes": [],
+  "lines_added": 170,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-SEG-CONTEXT-U12S3-noema-REG60",
+  "enqueued_at": 1797730028.3637478
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261219-202721.json"
+  ],
+  "deletes": [],
+  "lines_added": 16,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch a8bcb70 ledger (1 jobs)",
+  "enqueued_at": 1797730041.344637
+ },
+ {
+  "job_id": "ENG-invalidate-01273717",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U8-noema-R54.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine invalidate: PDF-LEGIBILITY-U8-noema-R54",
+  "enqueued_at": 1797730071.3628201
+ },
+ {
+  "job_id": "ENG-critique-20284571",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U8-noema-R54.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-LEGIBILITY-U8-noema-R54",
+  "enqueued_at": 1797730142.0492125
+ },
+ {
+  "job_id": "ENG-cancel-01284572",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U12S3-ravi-REG60.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine cancel: PDF-SEG-CONTEXT-U12S3-ravi-REG60",
+  "enqueued_at": 1797730142.0541291
+ },
+ {
+  "job_id": "MINT-PDF-LEGIBILITY-U8-ravi-R55",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U8-ravi-R55.files/panel_ids.txt",
+   "job_instances/PDF-LEGIBILITY-U8-ravi-R55.md"
+  ],
+  "deletes": [],
+  "lines_added": 276,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-LEGIBILITY-U8-ravi-R55",
+  "enqueued_at": 1797730142.6478686
+ },
+ {
+  "job_id": "SWEEP-2033",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261219-2022-resp.md",
+   "hq/lane_wakeup/Context/20261219-2022.md",
+   "hq/lane_wakeup/Production/20261219-2019-resp.md",
+   "hq/lane_wakeup/TestB/20261219-2018-resp.md",
+   "hq/lane_wakeup/TestB/20261219-2018.md",
+   "hq/team_ravi/context-20261219-2028__context__2028.md",
+   "hq/team_ravi/production-20261219-2025__production__2025.md",
+   "hq/team_ravi/testb-20261219-2026__testb__2026.md"
+  ],
+  "deletes": [],
+  "lines_added": 165,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 8 drifted text files"
+ }
+]
