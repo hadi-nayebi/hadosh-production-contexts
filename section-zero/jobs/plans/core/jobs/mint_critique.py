@@ -56,7 +56,9 @@ V44_FONT = "PatrickHand-Regular"     # STANDARDS V44 caption_font (FONT-0110)
 # that downstream readers (next unit's ready-pdf --prev-stamps, FINAL100,
 # stamp_check pdf_score_<sha>.md basename, shared-pack readers) read; both
 # copies of a test round target them, the second copy re-reads the same row.
-CANON_SHARED_TYPES = {"PDF-STAMP80", "PDF-FINAL100"}
+# UNIT-PDF likewise: its final_pdf deliverable is the one shared-pack
+# approved_units/unit-NN.pdf (input:true in the type), both copies bind it.
+CANON_SHARED_TYPES = {"PDF-STAMP80", "PDF-FINAL100", "UNIT-PDF"}
 def _canon_unit_out(p):
     return bool(re.fullmatch(r"plans/context/units/unit-\d+/(STAMPS\.md|pdf_score_[0-9a-f]{64}\.md|segments\.json)", p)
                 or re.fullmatch(r"plans/shared/(approved_units/(unit-\d+\.pdf|MANIFEST\.md)|CHANGELOG\.md)", p))
@@ -769,8 +771,16 @@ def audit(iid, fm, cache, tv):
                 f.append(("C3", f"no paired copy {pid}", "mint other side on same input (or claim-deadline covers)"))
         else:
             # pass-2 refinement: a side-own upstream chain (CAL/REG chains each side runs itself) differs
-            # only by the side token in producer paths; that is the same input, not a repin fault
-            _n = lambda x: re.sub(r"-(ravi|noema)-", "-SIDE-", x)
+            # only by the side token in producer paths; that is the same input, not a repin fault.
+            # ASSET-ADOPT/REGISTER test rounds likewise pin the per-side
+            # registry-test-<side>.json by type design (r-1230/n-2251;
+            # jobs.py queueR310 mint already treats it as not-an-input-
+            # difference) -- audit lagged and flagged every pair C3
+            # (A-1513/A-1515/A-1525 mint-mix R14/R15).
+            def _n(x):
+                x = re.sub(r"-(ravi|noema)-", "-SIDE-", x)
+                x = re.sub(r"registry-test-(ravi|noema)\.json", "registry-test-SIDE.json", x)
+                return re.sub(r"inbox_(ravi|noema)\b", "inbox_SIDE", x)
             a = sorted(_n(_src(s)[0]) for s in fm.get("source") or [])
             b = sorted(_n(_src(s)[0]) for s in pfm.get("source") or [])
             if a != b and t not in ("OPS-LANE-WAKEUP", "OPS-LANE-RESPOND") and pfm.get("lifecycle") not in ("INVALIDATED", "KILLED"):
@@ -1835,7 +1845,14 @@ def audit(iid, fm, cache, tv):
     # like C14/C16-C48. queueR428 landed C48 critique trail (n-2523)
     # during this wake -- credited, renumbered C49 on fresh parent.
     if fm.get("run_kind") == "test" and lc in OPEN:
-        if "role" in fm and fm.get("role") not in (
+        # ASSET-ADOPT/ASSET-REGISTER: `role` is a declared instance_fill
+        # naming the REGISTRY ENTRY's asset role (storyboard-pdf,
+        # approved-unit-pdf), bound in the deliverable check --arg role;
+        # claim routing is the type's role/default_lane builder. Every
+        # DONE star round of both types carries an asset role, so C49
+        # flagging it is a false positive (A-1513/A-1515/A-1525), not a
+        # routing defect. lead_inbox still binds below.
+        if "role" in fm and t not in ("ASSET-ADOPT", "ASSET-REGISTER") and fm.get("role") not in (
                 "builder", "reviewer", "condenser", "lead"):
             f.append(("C49", f"role {fm.get('role')!r} is not a role builder|reviewer|condenser|lead (claim routing)",
                       "stamp role to a role, never a team lane name, both copies"))
@@ -2223,7 +2240,18 @@ def audit(iid, fm, cache, tv):
         _pfm66 = _fm_of(_pid66, cache)
         if isinstance(_pfm66, dict) and "_fm_error" not in _pfm66 and _pfm66.get("lifecycle") not in ("INVALIDATED", "KILLED", "REJECTED", "CANCELLED"):
             _div66 = []
-            _oa, _ob = str(fm.get("objective") or "").strip(), str(_pfm66.get("objective") or "").strip()
+            # Side-name-only objective wording is identity, not contract:
+            # "(ravi): ... registry-test-ravi.json" vs "(noema): ...
+            # registry-test-noema.json", "ravi side" vs "noema side"
+            # flagged every mint-mix pair C66 (A-1513/A-1525/A-1526).
+            def _norm_obj66(_x):
+                _x = re.sub(r"registry-test-(ravi|noema)\.json", "registry-test-SIDE.json", _x)
+                _x = re.sub(r"inbox_(ravi|noema)\b", "inbox_SIDE", _x)
+                _x = re.sub(r"-(ravi|noema)-", "-SIDE-", _x)
+                _x = re.sub(r"\((ravi|noema)\)", "(SIDE)", _x)
+                return re.sub(r"\b(ravi|noema) side\b", "SIDE side", _x)
+            _oa = _norm_obj66(str(fm.get("objective") or "").strip())
+            _ob = _norm_obj66(str(_pfm66.get("objective") or "").strip())
             if _oa and _ob and _oa != _ob:
                 _div66.append("objective")
             def _norm66(_x):
@@ -2385,6 +2413,31 @@ def audit(iid, fm, cache, tv):
         if _bad73:
             f.append(("C73", f"panel identity contradicts panel_id ({'; '.join(_bad73)}) (stale clone-fill)",
                       "delete both copies; remint with input_space/same_input/plate/mask naming panel_id, never hand-repair"))
+    # C74 fill identity (mint-mix batch 2026-12-19, A-1493/A-1513/A-1515/
+    # A-1525/A-1526): clone fills kept the template unit's unit_num,
+    # pdfscore.py <n>, input_space upstream/sha, objective plan_row
+    # version and evidence citing an older asset sha; pass-1 critique
+    # waved them clean. Delegate to mint_input_gate.fill_identity_errors
+    # (MINTGATE h) so mint refusal and audit can never drift. Open only.
+    if lc in OPEN:
+        try:
+            if HERE not in sys.path:
+                sys.path.insert(0, HERE)
+            import mint_input_gate as _mig74
+            def _reader74(_p):
+                _rid = os.path.basename(str(_p))[:-3]
+                if _rid in cache:
+                    return cache[_rid], ""
+                _rfp = os.path.join(INST, _rid + ".md")
+                if os.path.isfile(_rfp):
+                    return load(_rfp)[0], ""
+                return None, ""
+            for _e74 in _mig74.fill_identity_errors(t, dict(fm, instance_id=iid), ROOT, _reader74):
+                f.append(("C74", _e74,
+                          "delete both copies; remint with identity fills naming this instance/unit/input, never hand-repair"))
+        except Exception as _ex74:
+            f.append(("C74", f"fill-identity gate unavailable: {_ex74!r}",
+                      "fix mint_input_gate import; identity unchecked is not clean"))
     # C72 standards_ids = whole pinned groups (A-1316 REG30, see
     # standards_doc): a minted standards_ids that is a proper subset of
     # the pinned file's standards_groups (or carries invented/duplicate
@@ -4554,6 +4607,44 @@ def selftest():
         not _c73(input_space="unit-09 S2 P5 brief, distinct from P2"))
     chk("C73 closed round exempt", not _c73(lifecycle="INVALIDATED",
         input_space="unit-09 S1 P2 draft brief"))
+    # C74 plants (mint-mix 2026-12-19): identity fills bind this instance.
+    def _c74(**over):
+        _fm = {"type_id": "UNIT-PDF", "lifecycle": "HELD", "run_kind": "test",
+               "scope": {"unit": "unit-11"}, "unit": "unit-11", "unit_num": 11}
+        _fm.update(over)
+        return [m for c, m, *_ in audit("UNIT-PDF-U11-ravi-R8", _fm, {}, {}) if c == "C74"]
+    chk("C74 U11 unit_num=9 flagged", bool(_c74(unit_num=9)))
+    chk("C74 U11 unit_num=11 clean", not _c74())
+    chk("C74 objective plan_row version mismatch flagged",
+        bool(_c74(type_id="ASSET-ADOPT", plan_row="ADOPT-U10-STORYBOARD-V1-PDF",
+                  objective="adopt ADOPT-U10-STORYBOARD-V2-PDF")))
+    chk("C74 closed round exempt", not _c74(unit_num=9, lifecycle="INVALIDATED"))
+    # ASSET-ADOPT C3/C49/C66 false positives (A-1513/A-1515/A-1525):
+    # per-side registry + asset role + side-name objective are type design.
+    _asset_pair = {}
+    for _side in ("ravi", "noema"):
+        _asset_pair[f"ASSET-ADOPT-U10T-{_side}-R15"] = {
+            "type_id": "ASSET-ADOPT", "type_version": 7, "run_kind": "test",
+            "lifecycle": "HELD", "side": _side, "role": "storyboard-pdf",
+            "lead_inbox": f"inbox_{_side}", "scope": {"unit": "unit-10"},
+            "unit": "unit-10", "priority": 5,
+            "objective": f"adopt U10 storyboard ({_side}) into registry-test-{_side}.json",
+            "source": [{"path": "plans/context/units/unit-10/unit-10-storyboard-v1.pdf",
+                        "sha": "a" * 64},
+                       {"path": f"plans/context/assets/registry-test-{_side}.json",
+                        "sha": "b" * 64}]}
+    _asset_find = audit("ASSET-ADOPT-U10T-ravi-R15",
+                        _asset_pair["ASSET-ADOPT-U10T-ravi-R15"], _asset_pair, {})
+    chk("ASSET-ADOPT per-side registry/asset-role/side objective: no C3/C49/C66",
+        not [c for c, *_ in _asset_find if c in ("C3", "C49", "C66")])
+    _asset_bad = dict(_asset_pair)
+    _asset_bad["ASSET-ADOPT-U10T-noema-R15"] = dict(
+        _asset_pair["ASSET-ADOPT-U10T-noema-R15"],
+        objective="adopt a DIFFERENT storyboard (noema) into registry-test-noema.json")
+    chk("ASSET-ADOPT real objective divergence still C66",
+        any(c == "C66" for c, *_ in audit(
+            "ASSET-ADOPT-U10T-ravi-R15", _asset_pair["ASSET-ADOPT-U10T-ravi-R15"],
+            _asset_bad, {})))
     # C72 plants (A-1316 REG30): minted subset of the pinned whole groups
     # refuses, the whole set passes (space and comma forms).
     _std72 = os.path.join(tempfile.mkdtemp(), "STANDARDS.draft.json")

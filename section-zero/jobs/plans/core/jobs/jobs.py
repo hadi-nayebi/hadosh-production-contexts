@@ -2409,7 +2409,7 @@ def self_id_refusals(iid, fm):
                   if not (m == iid or m.startswith(iid + "-") and not re.match(r"-R\d", m[len(iid):]))})
     return [f"names other instance {b} (own id {iid})" for b in bad]
 
-MINT_AUDIT_CODES = ("C51", "C9", "C46", "C15", "C2", "C5", "C17")
+MINT_AUDIT_CODES = ("C51", "C9", "C46", "C15", "C2", "C5", "C17", "C74")
 def mint_audit_refusals(iid, fm):
     try:
         import mint_critique as _mc

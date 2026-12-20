@@ -93,7 +93,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: ASSET-ADOPT-U10T-noema-R15
 type_version: 7
-lifecycle: HELD
+lifecycle: INVALIDATED
 held_on: 'MINTCRIT pass1 (Hadi 01:30 create-criticize-update): PDF focus Hadi 2026-12-16 23:28 - asset-layer test rounds wait; release when focus lifts'
 objective: 'ASSET-ADOPT v7 test round R15 (noema): adopt unit-10 storyboard PDF plans/context/units/unit-10/unit-10-storyboard-v1.pdf into per-side test registry plans/context/assets/registry-test-noema.json
   as ADOPT-U10-STORYBOARD-V2-PDF; evidence plans/context/reports/UPDF-MATCH-U10V1.md; star-earning pair (ASSET-ADOPT 3/5, closest ungraduated), same input/version both copies, Ravi-only lanes Context=A
@@ -159,29 +159,38 @@ critique:
   by: Production
   at: '2026-12-20T00:13:21+00:00'
   verdict: flagged
-  note: audit p0 C3 paired pins differ (per-side registry-test-noema vs ravi), C49 role storyboard-pdf not routing role builder|reviewer|condenser|lead, C66 paired objective diverges (side/registry names); all 5 source pins match git hash-object, evidence UPDF-MATCH-U10V1 sha256 05cecd5f matches storyboard pdf, HELD PDF-focus asset-layer wait; same structural class as A-1515 R14, fix audit exemption/per-side registry + role before release
+  note: audit p0 C3 paired pins differ (per-side registry-test-noema vs ravi), C49 role storyboard-pdf not routing role builder|reviewer|condenser|lead, C66 paired objective diverges (side/registry names);
+    all 5 source pins match git hash-object, evidence UPDF-MATCH-U10V1 sha256 05cecd5f matches storyboard pdf, HELD PDF-focus asset-layer wait; same structural class as A-1515 R14, fix audit exemption/per-side
+    registry + role before release
   side: ravi
 - pass: 2
   by: ravi-pass2-mintmix
   at: '2026-12-20T00:21:57+00:00'
   verdict: flagged
-  note: 'pass2 independent checked twice: (1) 4/4 source exist pins match git hash-object, asset/evidence/standards same pair but source differs per-side registry-test-noema vs ravi (C3), scope unit-10 segment '''' priority 3 held_on PDF-focus asset wait exact; (2) objective says ADOPT-U10-STORYBOARD-V2-PDF but plan_row/deliverable ADOPT-U10-STORYBOARD-V1-PDF for v1 asset, role storyboard-pdf C49, objective diverges side/registry C66; evidence sha256 matches asset. Flagged fix objective/pair/role before release.'
+  note: 'pass2 independent checked twice: (1) 4/4 source exist pins match git hash-object, asset/evidence/standards same pair but source differs per-side registry-test-noema vs ravi (C3), scope unit-10
+    segment '''' priority 3 held_on PDF-focus asset wait exact; (2) objective says ADOPT-U10-STORYBOARD-V2-PDF but plan_row/deliverable ADOPT-U10-STORYBOARD-V1-PDF for v1 asset, role storyboard-pdf C49,
+    objective diverges side/registry C66; evidence sha256 matches asset. Flagged fix objective/pair/role before release.'
 - pass: 3
   by: TestB
   at: '2026-12-20T00:53:11+00:00'
   verdict: flagged
-  note: 'pass3 checked twice: (1) audit C66 objective diverges, objective ADOPT-U10-STORYBOARD-V2-PDF vs plan_row/deliverable ADOPT-U10-STORYBOARD-V1-PDF, role storyboard-pdf C49 routing overwrite, C3 per-side registry pins differ by design unexempted; (2) 4/4 source pins match git hash-object both copies, pdf sha256 05cecd5f and evidence 0c9fa100 match fills, no duplicate plan_row/asset_path entry in either registry, HELD PDF-focus exact, priority3. Flagged: fix objective V2/V1, role, audit exemption before release; repeat A-1499/A-1516 class.'
+  note: 'pass3 checked twice: (1) audit C66 objective diverges, objective ADOPT-U10-STORYBOARD-V2-PDF vs plan_row/deliverable ADOPT-U10-STORYBOARD-V1-PDF, role storyboard-pdf C49 routing overwrite, C3 per-side
+    registry pins differ by design unexempted; (2) 4/4 source pins match git hash-object both copies, pdf sha256 05cecd5f and evidence 0c9fa100 match fills, no duplicate plan_row/asset_path entry in either
+    registry, HELD PDF-focus exact, priority3. Flagged: fix objective V2/V1, role, audit exemption before release; repeat A-1499/A-1516 class.'
   side: ravi
 - pass: 4
   by: Context
   at: '2026-12-20T00:58:13+00:00'
   verdict: flagged
-  note: 'Context 1955 pass4: audit p3 C74 objective ADOPT-U10-STORYBOARD-V2-PDF vs plan_row ADOPT-U10-STORYBOARD-V1-PDF both copies; HELD PDF-focus asset-layer; census DONE897 HELD48 CLAIMABLE0; remint/fix objective identity before release'
+  note: 'Context 1955 pass4: audit p3 C74 objective ADOPT-U10-STORYBOARD-V2-PDF vs plan_row ADOPT-U10-STORYBOARD-V1-PDF both copies; HELD PDF-focus asset-layer; census DONE897 HELD48 CLAIMABLE0; remint/fix
+    objective identity before release'
   side: ravi
 minted_by: noema
 held_count: 1
 history:
 - 2026-12-20T00:00:53+00:00 PLANNED->HELD minted
+- '2026-12-20T01:01:02+00:00 HELD->INVALIDATED batch flaw (Hadi 2026-12-17 14:52 delete+remint, never repair): objective ADOPT-U10-STORYBOARD-V2-PDF vs plan_row/check ADOPT-U10-STORYBOARD-V1-PDF; reminted
+  corrected as R16 pair (A-1525/A-1532); C3/C49/C66 were audit false positives fixed in mint_critique'
 ---
 
 # ASSET-ADOPT — Adopt a pre-existing live asset into the registry

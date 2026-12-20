@@ -50,9 +50,22 @@ Gates
      'none' at index 1). Applies to every run_kind, production included --
      derive_segment_fields() is the one derivation fill builders import.
 
+ (h) fill identity (mint-mix batch 2026-12-19, A-1493/A-1513/A-1515/A-1525/
+     A-1526): a clone fill kept the template unit's fills -- UNIT-PDF U11
+     unit_num=9 + pdfscore.py 9, PDF-STAMP80 U11 unit_num='9' + input_space
+     naming the U9 sha and nonexistent upstream rounds, ASSET-ADOPT U10
+     objective ADOPT-...-STORYBOARD-V2-PDF vs plan_row ...-V1-PDF, ASSET-ADOPT
+     U14 evidence citing an older storyboard sha256 than the pinned asset.
+     unit_num/pdfscore must name this instance's unit, input_space instance
+     ids must exist, be non-dead and agree with depends_on, objective must
+     carry plan_row verbatim, evidence_sha/pdf_sha must recompute from the
+     current files and evidence citing the asset with a sha256 must cite
+     the current asset sha.
+
 Usage: mint_input_gate.py --selftest | check <type> <fill.json>
 """
 import glob
+import hashlib
 import json
 import os
 import re
@@ -696,18 +709,167 @@ def sha_shape_errors(tid, fill):
     return errs
 
 
+# MINTGATE h (mint-mix batch 2026-12-19): clone fills kept the template
+# unit's identity fills and pass-1 mint critique waved them clean; only
+# pass-2 caught unit_num=9/pdfscore.py 9 on a U11 round, input_space
+# naming dead/nonexistent upstream + another unit's sha, an objective
+# plan_row version disagreeing with plan_row, and evidence citing an
+# older asset sha. Bind every identity fill to this instance at mint.
+_DEAD_LIFECYCLES = ("INVALIDATED", "KILLED", "REJECTED", "CANCELLED")
+_INST_ID_RX = re.compile(
+    r"\b((?:PDF|OPS|ASSET)-[A-Z0-9]+(?:-[A-Z0-9]+)*-(?:ravi|noema|pool)-[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*)\b")
+
+
+def _resolve_local(root, p):
+    for c in (os.path.join(root, str(p)),
+              os.path.join(root, re.sub(r"^plans/", "", str(p))),
+              os.path.join(root, "..", str(p)), str(p)):
+        if os.path.isfile(c):
+            return c
+    return None
+
+
+def _sha256_file(fp):
+    return hashlib.sha256(open(fp, "rb").read()).hexdigest()
+
+
+def fill_identity_errors(tid, fill, root=".", reader=None):
+    """(h) identity fills must name THIS instance/unit/input, never the
+    clone template's. Pure fill checks + local file/instance reads."""
+    iid = fill.get("instance_id")
+    errs = []
+
+    def err(msg):
+        errs.append(f"{iid}: {msg} (MINTGATE h, mint-mix identity)")
+
+    # --- unit identity: scope.unit / unit / instance_id must agree, and
+    # unit_num + pdfscore.py <n> must equal it.
+    units = {}
+    sc = fill.get("scope") if isinstance(fill.get("scope"), dict) else {}
+    for label, v in (("scope.unit", sc.get("unit")), ("unit", _field(fill, "unit"))):
+        m = re.fullmatch(r"unit-(\d{1,2})", str(v or ""))
+        if m:
+            units[label] = int(m.group(1))
+    m = re.search(r"-U(\d{1,2})(?:T|S\d+|-|$)", str(iid or ""))
+    if m:
+        units["instance_id"] = int(m.group(1))
+    if len(set(units.values())) > 1:
+        err(f"unit identity disagrees {units} -- one instance, one unit")
+    unit = next(iter(units.values())) if units else None
+    un = _field(fill, "unit_num")
+    if un is not None and str(un).strip() != "":
+        try:
+            un_i = int(un)
+        except (TypeError, ValueError):
+            un_i = None
+        if unit is None:
+            err(f"unit_num={un!r} but no scope.unit/unit/instance unit to bind it to")
+        elif un_i != unit:
+            err(f"unit_num={un!r} != unit-{unit:02d} ({units}) -- stale clone fill")
+    for d in fill.get("deliverables") or []:
+        if not isinstance(d, dict):
+            continue
+        for n in re.findall(r"pdfscore\.py\s+(\d{1,2})\b", str(d.get("check") or "")):
+            if unit is not None and int(n) != unit:
+                err(f"deliverable check pdfscore.py {n} != unit-{unit:02d} -- stale clone fill")
+
+    # --- input_space: named upstream instances must exist, be non-dead,
+    # and agree with depends_on (same type named there = same instance);
+    # sha tokens must match a pin this instance carries.
+    ispace = str(_field(fill, "input_space") or "")
+    if ispace:
+        deps = _deps(fill)
+        dep_types = {}
+        for d in deps:
+            dfm = _read_inst(root, d, reader) or {}
+            if dfm.get("type_id"):
+                dep_types.setdefault(str(dfm["type_id"]), set()).add(d)
+        for ref in sorted(set(_INST_ID_RX.findall(ispace))):
+            if ref == iid:
+                continue
+            rfm = _read_inst(root, ref, reader)
+            if rfm is None:
+                err(f"input_space names nonexistent upstream {ref}")
+                continue
+            if str(rfm.get("lifecycle") or "") in _DEAD_LIFECYCLES:
+                err(f"input_space names {rfm.get('lifecycle')} upstream {ref}")
+            rt = str(rfm.get("type_id") or "")
+            if rt in dep_types and ref not in dep_types[rt]:
+                err(f"input_space upstream {ref} contradicts depends_on {sorted(dep_types[rt])}")
+        pins = set()
+        for k, v in fill.items():
+            if isinstance(v, str) and _is_sha_key(k) and re.fullmatch(r"[0-9a-f]{40,64}", v.strip()):
+                pins.add(v.strip())
+        for s in fill.get("source") or []:
+            sha = s.get("sha") if isinstance(s, dict) else (
+                s.rpartition("@")[2].strip() if isinstance(s, str) and "@" in s else "")
+            if isinstance(sha, str) and re.fullmatch(r"[0-9a-f]{40,64}", sha.strip()):
+                pins.add(sha.strip())
+        if pins:
+            for tok in re.findall(r"\b[0-9a-f]{8,64}\b", ispace.lower()):
+                if any(c.isdigit() for c in tok) and any(c in "abcdef" for c in tok) \
+                        and not any(p.startswith(tok) for p in pins):
+                    err(f"input_space names sha {tok[:12]} matching no pin in this instance "
+                        f"(stale clone-fill descriptive sha)")
+
+    # --- plan_row / objective / asset version must be one identity.
+    plan_row = str(_field(fill, "plan_row") or "").strip()
+    objective = str(fill.get("objective") or "")
+    if plan_row and objective and plan_row not in objective:
+        err(f"objective does not carry plan_row {plan_row} verbatim "
+            f"(objective version/identity disagrees with plan_row)")
+    asset_path = str(_field(fill, "asset_path") or "")
+    mv = re.search(r"STORYBOARD-V(\d+)", plan_row)
+    ma = re.search(r"storyboard-v(\d+)", asset_path)
+    if mv and ma and mv.group(1) != ma.group(1):
+        err(f"plan_row storyboard V{mv.group(1)} != asset_path storyboard-v{ma.group(1)}")
+
+    # --- evidence/pdf shas recompute from current files; evidence that
+    # cites the asset with a sha256 must cite the CURRENT asset sha.
+    ev_path = str(_field(fill, "evidence_path") or "")
+    ev_sha = str(_field(fill, "evidence_sha") or "").strip()
+    ev_file = _resolve_local(root, ev_path) if ev_path else None
+    if ev_path and re.fullmatch(r"[0-9a-f]{64}", ev_sha):
+        if ev_file is None:
+            err(f"evidence_path {ev_path} not found -- evidence_sha unverifiable")
+        elif _sha256_file(ev_file) != ev_sha:
+            err(f"evidence_sha does not recompute from current {ev_path}")
+    pdf_path = str(_field(fill, "pdf_path") or asset_path or "")
+    pdf_sha = str(_field(fill, "pdf_sha") or "").strip()
+    pdf_file = _resolve_local(root, pdf_path) if pdf_path else None
+    cur_pdf_sha = _sha256_file(pdf_file) if pdf_file else None
+    if pdf_path and re.fullmatch(r"[0-9a-f]{64}", pdf_sha):
+        if pdf_file is None:
+            err(f"pdf_path {pdf_path} not found -- pdf_sha unverifiable")
+        elif cur_pdf_sha != pdf_sha:
+            err(f"pdf_sha does not recompute from current {pdf_path}")
+    if ev_file and asset_path and cur_pdf_sha:
+        base = os.path.basename(asset_path)
+        for line in open(ev_file, encoding="utf-8", errors="replace"):
+            if asset_path in line or base in line:
+                for tok in re.findall(r"sha256[:\s]+([0-9a-f]{8,64})", line.lower()):
+                    if not cur_pdf_sha.startswith(tok):
+                        err(f"evidence {ev_path} cites {base} sha256 {tok[:12]} "
+                            f"!= current asset sha256 {cur_pdf_sha[:12]} -- "
+                            f"evidence does not prove the pinned asset")
+    return errs
+
+
 def errors(tid, fill, root=".", reader=None, banned=None, fonts_of=pdf_fonts, text_of=None):
     # Real job tree only (cwd = polish root with the type catalog); engine
     # selftest fixtures mint fake plans/... sources in temp dirs.
     if not os.path.isfile(os.path.join(root, REAL_TREE_MARKER)):
         return []
     # (f) A-439 segment derivation binds every run_kind (production
-    # SEG-CONTEXT hand-fills too); the rest of MINTGATE is test-only.
+    # SEG-CONTEXT hand-fills too); (h) identity fills likewise -- a stale
+    # unit_num/input_space/evidence sha is wrong in production too.
+    # The rest of MINTGATE is test-only.
     seg = segment_fill_errors(tid, fill, root)
+    ident = fill_identity_errors(tid, fill, root, reader)
     if str(fill.get("run_kind") or "") != "test":
-        return seg
+        return list(dict.fromkeys(seg + ident))
     return list(dict.fromkeys(
-        seg
+        seg + ident
         + input_exists_errors(tid, fill, root, reader)
         + chain_errors(tid, fill, root, reader)
         + banned_pdf_errors(tid, fill, root, banned, fonts_of, reader)
@@ -1091,6 +1253,64 @@ def selftest():
     t("g-sha7 non-PDF-chain type out of scope", sha_shape_errors("T-DECL", {"source": ["plans/a @abc"]}) == [])
     t("g-sha6 wired into errors() for test mints", any("MINTGATE g" in x for x in
       errors("PDF-FRESH-CHECK", dict(good_g, video_json_sha=h64[:-1], target_files=["plans/job_instances/X.md"]), d, R)))
+    # MINTGATE h plants: exact mint-mix shapes (2026-12-19).
+    _hu = dict(run_kind="test", instance_id="UNIT-PDF-U11-ravi-R8",
+               scope={"unit": "unit-11"}, unit="unit-11", unit_num=9,
+               deliverables=[{"kind": "file", "path": "x.md",
+                              "check": "python3 plans/context/pdfscore.py 9 | true"}])
+    t("h1 U11 unit_num=9 + pdfscore.py 9 refused",
+      sum("MINTGATE h" in x for x in fill_identity_errors("UNIT-PDF", _hu, d, R)) == 2)
+    t("h2 U11 unit_num=11 + pdfscore.py 11 clean",
+      fill_identity_errors("UNIT-PDF", dict(_hu, unit_num=11, deliverables=[
+          {"kind": "file", "path": "x.md", "check": "python3 plans/context/pdfscore.py 11 | true"}]), d, R) == [])
+    inst("PDF-LEGIBILITY-U11-ravi-R23", {"type_id": "PDF-LEGIBILITY", "lifecycle": "DONE"})
+    inst("PDF-LEGIBILITY-U9-ravi-R28", {"type_id": "PDF-LEGIBILITY", "lifecycle": "INVALIDATED"})
+    _hs = dict(run_kind="test", instance_id="PDF-STAMP80-U11-ravi-R28",
+               scope={"unit": "unit-11"}, unit_num="9", sha=h64,
+               depends_on_instances=["PDF-LEGIBILITY-U11-ravi-R23"],
+               input_space="unit-11 PDF 77d63727fa60 upstream PDF-LEGIBILITY-U11-ravi-R28")
+    t("h3 STAMP80 U11 stale unit_num/input_space sha/nonexistent upstream refused",
+      sum("MINTGATE h" in x for x in fill_identity_errors("PDF-STAMP80", _hs, d, R)) >= 3)
+    t("h4 input_space naming INVALIDATED upstream refused",
+      any("INVALIDATED upstream" in x for x in fill_identity_errors(
+          "PDF-STAMP80", dict(_hs, unit_num=11,
+                              input_space=f"unit-09 PDF {h64[:12]} upstream PDF-LEGIBILITY-U9-ravi-R28",
+                              scope={"unit": "unit-09"}, instance_id="PDF-STAMP80-U9-ravi-R27",
+                              depends_on_instances=[]), d, R)))
+    t("h5 input_space naming depends_on upstream + own sha clean",
+      fill_identity_errors("PDF-STAMP80", dict(
+          _hs, unit_num=11,
+          input_space=f"unit-11 PDF {h64[:12]} upstream PDF-LEGIBILITY-U11-ravi-R23"), d, R) == [])
+    _asset = W("plans/context/units/unit-10/unit-10-storyboard-v1.pdf", "%PDF-asset")
+    _asha = hashlib.sha256(b"%PDF-asset").hexdigest()
+    _ev = W("plans/context/reports/EV-U10.md",
+            f"plans/context/units/unit-10/unit-10-storyboard-v1.pdf sha256 {_asha}\n")
+    _ha = dict(run_kind="test", instance_id="ASSET-ADOPT-U10T-ravi-R15",
+               scope={"unit": "unit-10"}, unit="unit-10",
+               plan_row="ADOPT-U10-STORYBOARD-V1-PDF",
+               objective="adopt as ADOPT-U10-STORYBOARD-V2-PDF",
+               asset_path=_asset, pdf_path=_asset, pdf_sha=_asha,
+               evidence_path=_ev, evidence_sha=hashlib.sha256(open(os.path.join(d, _ev), "rb").read()).hexdigest())
+    t("h6 objective plan_row V2 vs plan_row V1 refused",
+      any("plan_row" in x for x in fill_identity_errors("ASSET-ADOPT", _ha, d, R)))
+    t("h7 objective carrying plan_row + matching evidence clean",
+      fill_identity_errors("ASSET-ADOPT", dict(
+          _ha, objective="adopt as ADOPT-U10-STORYBOARD-V1-PDF"), d, R) == [])
+    _ev2 = W("plans/context/reports/EV-U14.md",
+             "plans/context/units/unit-10/unit-10-storyboard-v1.pdf sha256 "
+             "cf2dc5f6ed03c7080424a5883ecf9165f7d9a01472454d979a0955dc6e4e3189\n")
+    t("h8 evidence citing older asset sha refused (U14 shape)",
+      any("evidence" in x and "current asset" in x for x in fill_identity_errors(
+          "ASSET-ADOPT", dict(_ha, objective="adopt as ADOPT-U10-STORYBOARD-V1-PDF",
+                              evidence_path=_ev2,
+                              evidence_sha=hashlib.sha256(open(os.path.join(d, _ev2), "rb").read()).hexdigest()), d, R)))
+    t("h9 stale evidence_sha refused",
+      any("evidence_sha does not recompute" in x for x in fill_identity_errors(
+          "ASSET-ADOPT", dict(_ha, objective="adopt as ADOPT-U10-STORYBOARD-V1-PDF",
+                              evidence_sha="0" * 64), d, R)))
+    t("h10 wired into errors() production too",
+      any("MINTGATE h" in x for x in errors(
+          "UNIT-PDF", dict(_hu, run_kind="production"), d, R)))
     n = ok + len(bad)
     print(f"mint_input_gate selftest {ok}/{n}" + (f" FAIL {bad}" if bad else ""))
     return 0 if not bad else 1

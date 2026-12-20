@@ -93,7 +93,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: ASSET-ADOPT-U14T-noema-R14
 type_version: 7
-lifecycle: HELD
+lifecycle: INVALIDATED
 held_on: 'MINTCRIT pass1 (Hadi 01:30 create-criticize-update): PDF focus Hadi 2026-12-16 23:28 - asset-layer test rounds wait; release when focus lifts'
 objective: 'ASSET-ADOPT v7 test round R14 (noema): adopt unit-14 storyboard PDF plans/context/units/unit-14/unit-14-storyboard-v2.pdf into per-side test registry plans/context/assets/registry-test-noema.json
   as ADOPT-U14-STORYBOARD-V2-PDF; evidence plans/context/reports/UPDF-MATCH-U12V1.md; star-earning pair (ASSET-ADOPT 3/5, closest ungraduated), same input/version both copies, Ravi-only lanes Context=A
@@ -159,24 +159,33 @@ critique:
   by: Context
   at: '2026-12-19T23:50:47+00:00'
   verdict: flagged
-  note: 'Context 1846 pass1: audit p0 C3 paired ravi-R14 pins different inputs (per-side registry-test path/sha), C49 role storyboard-pdf not routing role builder|reviewer|condenser|lead, C66 paired objective diverges (side/registry wording); both HELD exact MINTCRIT/PDF-focus asset wait, do not release until pair reminted same-input/objective with routing role; evidence UPDF-MATCH-U12V1 for U14 storyboard also needs owner check'
+  note: 'Context 1846 pass1: audit p0 C3 paired ravi-R14 pins different inputs (per-side registry-test path/sha), C49 role storyboard-pdf not routing role builder|reviewer|condenser|lead, C66 paired objective
+    diverges (side/registry wording); both HELD exact MINTCRIT/PDF-focus asset wait, do not release until pair reminted same-input/objective with routing role; evidence UPDF-MATCH-U12V1 for U14 storyboard
+    also needs owner check'
   side: ravi
 - pass: 2
   by: Production
   at: '2026-12-19T23:52:07+00:00'
   verdict: flagged
-  note: 'Production 1847 pass2 independent: audit p0 C3/C49/C66 confirmed; pair differs only per-side registry+objective wording, role storyboard-pdf overwrites routing role builder; NEW evidence check: UPDF-MATCH-U12V1.md sha256 pin matches 03a43a71 but cites unit-14-storyboard-v2.pdf sha256 cf2dc5f6, not pinned/current 931adf72, deliverable only greps path so evidence does not prove current asset; HELD PDF-focus exact, type v7 current, entry absent both registries; do not release, remint/fix audit exemptions+role field+evidence before claimable'
+  note: 'Production 1847 pass2 independent: audit p0 C3/C49/C66 confirmed; pair differs only per-side registry+objective wording, role storyboard-pdf overwrites routing role builder; NEW evidence check:
+    UPDF-MATCH-U12V1.md sha256 pin matches 03a43a71 but cites unit-14-storyboard-v2.pdf sha256 cf2dc5f6, not pinned/current 931adf72, deliverable only greps path so evidence does not prove current asset;
+    HELD PDF-focus exact, type v7 current, entry absent both registries; do not release, remint/fix audit exemptions+role field+evidence before claimable'
   side: ravi
 - pass: 3
   by: TestB
   at: '2026-12-20T00:22:36+00:00'
   verdict: flagged
-  note: 'TestB 1918 pass3: audit C3 paired ravi-R14 pins different inputs (per-side registry), C49 role storyboard-pdf not routing role, C66 objective diverges; evidence UPDF-MATCH-U12V1 cites storyboard sha256 cf2dc5f6 vs pinned/current 931adf72 (check only greps path); pdf/evidence sha256 pins match bytes, no registry entry yet, HELD PDF-focus asset-layer; repeat A-1513/A-1515/A-1516, remint same-input/objective with routing role + matching evidence before release'
+  note: 'TestB 1918 pass3: audit C3 paired ravi-R14 pins different inputs (per-side registry), C49 role storyboard-pdf not routing role, C66 objective diverges; evidence UPDF-MATCH-U12V1 cites storyboard
+    sha256 cf2dc5f6 vs pinned/current 931adf72 (check only greps path); pdf/evidence sha256 pins match bytes, no registry entry yet, HELD PDF-focus asset-layer; repeat A-1513/A-1515/A-1516, remint same-input/objective
+    with routing role + matching evidence before release'
   side: ravi
 minted_by: noema
 held_count: 1
 history:
 - 2026-12-19T23:48:00+00:00 PLANNED->HELD minted
+- '2026-12-20T01:00:07+00:00 HELD->INVALIDATED batch flaw (Hadi 2026-12-17 14:52 delete+remint, never repair): evidence UPDF-MATCH-U12V1 cites unit-14-storyboard-v2 sha256 cf2dc5f6, pinned/current asset
+  931adf72; no evidence citing current v2 sha at full path exists, remint only when such evidence lands (A-1513/A-1515/A-1516); C3/C49/C66 were audit false positives fixed in mint_critique (per-side registry,
+  asset role, side-name objective)'
 ---
 
 # ASSET-ADOPT — Adopt a pre-existing live asset into the registry
