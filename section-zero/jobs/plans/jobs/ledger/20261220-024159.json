@@ -1,0 +1,19 @@
+[
+ {
+  "job_id": "PDFSHOWN-0228",
+  "author": "ravi",
+  "files": [
+   "hq/pdf_shown_ledger.jsonl",
+   "jobs/ctx/PDFSHOWN-0228.md"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "machinery",
+  "status": "done",
+  "what": "pdf-shown ledger: 3 proof-checked shown rows (U9 v9, U11 v9, U12 v1); U8 v37 row by main with proof; U10 v2/U13 v2/U14 v3 unshown, no proof",
+  "enqueued_at": 1797752087.4111488
+ }
+]
