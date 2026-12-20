@@ -1,0 +1,20 @@
+session_id: prod-worker-1926-b41d08e7
+19:26:40 step 1 RUN read OPS-LANE-WAKEUP.md v15 + plans AGENTS
+19:26:40 step 1 EXIT 0 type read
+19:27:00 step 2 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+19:27:02 step 2 EXIT 0 32 open asks, lens production
+19:27:10 step 3 RUN git fetch --depth 1500 origin muse/sz-jobs (repo)
+19:27:20 step 3 EXIT 0 FETCH_HEAD a31a37958677 19:25:20 -0500 (first attempt shallow.lock, lock cleared)
+19:27:25 step 4 RUN read previous 20261219-1920.md + resp
+19:27:25 step 4 EXIT 0 picked none critique pass2 flagged, resp exit none
+19:27:40 step 5 RUN lane_wake.py --lane Production --worker Production-1926 --side ravi --run-kind production --claim
+19:28:20 step 5 EXIT 5 no production claimable, CRITIQUE-FALLBACK pass3 PDF-STAMP80-U9-ravi-R27, resp-debt 6, 40 critique rounds
+19:28:30 step 6 RUN mint_critique.py audit --ids PDF-STAMP80-U9-ravi-R27
+19:28:36 step 6 EXIT 0 HELD p2 C66 paired objective diverges
+19:28:45 step 7 RUN pair/pins/deps/input_space/score/STAMPS/census checks
+19:28:50 step 7 EXIT 0 C66 side-name only, 2/2 pins match, deps DONE, pinned sha stale 77d63727, score/STAMPS absent, input_space INVALIDATED upstream, production DONE267 HELD37
+DECIDE flagged not clean: stale Dec-17 sha must not reach Hadi, Hadi U9 under20 18:52, A-1526 already covers pair
+19:29:50 step 8 RUN mint_critique.py record PDF-STAMP80-U9-ravi-R27 --pass 3 --by Production --side ravi --fallback --verdict flagged
+19:29:55 step 8 EXIT 0 pass3 flagged recorded
+19:30:00 step 9 RUN write TLDR + session log, jobcommit TLDR-P1926
+19:30:36 step 9 EXIT 0 QUEUED TLDR-P1926 depth 67

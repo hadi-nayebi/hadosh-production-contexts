@@ -1,0 +1,15 @@
+prompt: P5 Single full-frame generated image, one continuous scene, no sub-panels, no collage: dark computer-space void, camera pulling back from two neighbouring thirteen-arrow local objects as their dense point clusters soften and fade into smooth average glows, more thirteen-arrow local objects appearing around them in loose family groupings, small blank points popping out between the objects, every surface blank with no readable marks; pull back, local clusters fade into averages. Camera pulls back in silence; dense local clusters fade into average glows while more thirteen-arrow local objects appear and group into families. No text, no letters, no numbers, no speech balloons, no captions in the image. No axis labels in the image; any axes are drawn unlabelled.
+model: muse-image-gen
+seed_or_id: 52b0b41e-8f7b-4dd4-99a7-4f8932b752ad (retry1 lettering glyph-row)
+plan_row: PDF-PANEL-IMAGE-U9S2P5-noema-R56 P5
+cite: PDF-SEG-DRAFT-U9S2-ravi-REG53 briefs/P5.txt + P5.prompt.txt, computer_space style
+ref_kind: draft_brief
+composition_ref: plans/job_instances/PDF-SEG-DRAFT-U9S2-ravi-REG53/briefs/P5.txt
+composition_ref_sha: 56d27c79811db3e89644e904675d9b6108b4557e08144ce1b59ed6ce08f3c4a8
+prompt_sha: 24cc18568d96032dbf46113c29a9f9ad390f27c6ab169ea0b6807f972ea4d198
+plate_sha: c3af08f47361cc33a7bef2391283116ccd08d2c8948653ddf0b99d710a30ab0b
+image_sha: c3af08f47361cc33a7bef2391283116ccd08d2c8948653ddf0b99d710a30ab0b
+counted_overlays: []
+count_key: rig_arrow_count
+prompt_strike: []
+standards_sha: f7d817700202098d0ee408c0d717dc0a9a46651acc3a1a2204db740f7111db29

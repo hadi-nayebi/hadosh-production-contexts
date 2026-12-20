@@ -1,0 +1,18 @@
+session_id: 1b38fc3d-34f7-486f-9388-4886da5792d8
+18:57:07 step 1 RUN git fetch origin muse/sz-jobs (repo) + read OPS-LANE-WAKEUP v15 + prev 1846 pair
+18:57:07 step 1 EXIT 0 fresh FETCH_HEAD 0b2ff722bcd batch 18:54; prev pair present
+18:57:07 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+18:57:30 step 2 EXIT 0 asks seen/open/lens=communication; open list printed
+18:57:30 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1856 --side ravi --claim
+18:58:40 step 3 EXIT 5 lane_wake output in scratch
+18:58:56 step 4 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-PANEL-IMAGE-U9S2P5-noema-R54
+18:58:58 step 4 EXIT 0 audit printed
+18:59:12 step 5 RUN read both R54 instances front matter + census lifecycle counts
+18:59:16 step 5 EXIT 0 pair read + census
+19:00:05 DECIDE critique verdict flagged: audit p0 C71 input_space S1 P2 vs scope unit-09 S2 panel P5, plate P2-plate.png stale clone-fill both copies; pair same input/objective otherwise
+19:00:05 step 6 RUN python3 plans/core/jobs/jobs.py critique PDF-PANEL-IMAGE-U9S2P5-noema-R54 --pass 1 --by Context --side ravi --verdict flagged --note ...
+19:00:12 step 6 EXIT 0 critique record
+19:00:28 step 7 RUN python3 plans/hq/asks.py add --job sz-ctx-lane-tldr --kind MINT --resp production --concept C314 --what remint R54 pair ...
+19:00:29 step 7 EXIT 0 ask add
+19:01:19 step 8 RUN write TLDR 20261219-1856.md then jobcommit TLDR-1856
+19:01:38 step 8 EXIT 0 jobcommit TLDR-1856

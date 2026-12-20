@@ -1,0 +1,17 @@
+session_id: sz-testb-20261219-1911-667f42b7
+19:12:23 step 1 RUN git fetch muse/sz-jobs + asks seen/open/lens
+19:12:37 step 1 EXIT 0 fetch+asks done
+19:12:48 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1911 --side ravi --claim
+19:13:51 step 2 EXIT 5 lane_wake claim
+19:14:05 step 3 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-PANEL-IMAGE-U9S2P5-ravi-R54
+19:14:06 step 3 EXIT 0 audit
+19:14:20 step 4 RUN read R54 pair front matter + sha256 source pins
+19:14:21 step 4 EXIT 0 pair+pin check
+19:14:38 step 5 RUN verify source paths+hashes REG53 P5 brief/prompt/draft standards; queue counts
+19:14:41 step 5 EXIT 0 pins+counts
+19:15:11 step 6 RUN mint_critique record R54-ravi pass3 fallback flagged
+19:15:11 DECIDE flagged: C71 stale clone + all pins drift, same batch A-1520, do not approve/release
+19:15:14 step 6 EXIT 0 critique record
+19:16:10 step 7 RUN jobcommit TLDR-B1911 critique flagged R54
+19:16:29 step 7 EXIT 0 jobcommit queued
+19:16:48 DECIDE TLDR session count corrected to RUN 7, requeue same TLDR-B1911

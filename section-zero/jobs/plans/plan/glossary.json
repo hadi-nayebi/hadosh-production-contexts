@@ -6481,14 +6481,15 @@
    "definition": "A Hadi note on a specific panel or part of a video stays with that unit and part. Only feedback he words generally carries to other units or videos. Generalising a part-specific note (e.g. fewer camera moves in one part of Unit 6) to other units is an error to revert.",
    "source": "Hadi 2026-12-18 20:17 (r-2332): 'Feedbacks on one video can also help other videos if it is general enough'; 20:34 (r-2334): 'fewer camera moves very specific to that part of the video in the unit six. Don't generalize if something for a specific part of a video.'",
    "where": "_hadi_feedback/ per-unit notes; worker briefs; AGENTS.md feedback-scope rule",
-   "status": "DESCRIBED-ONLY",
-   "evidence": "rechecked 2026-12-19 10:36 fresh git 00ae525417 (glossary_link since 14:42Z no failures, PIPELINE.md stale 11:54Z claimable2 noema/0 ravi awaiting3 stars58/505, no new Hadi msg HADI_SHARED last 22:41, C208 anchor hole noted n-3155), status holds; rechecked 2026-12-19 11:36 fresh git ba506564f6 (glossary_link since 15:36Z no failures, PIPELINE.md stale 11:54Z claimable2 noema/0 ravi awaiting3 stars58/505, no new Hadi message in HADI_SHARED), status holds; rechecked 2026-12-19 16:36 fresh git 4925b26897d (glossary_link since 20:36Z no failures, demand ready 0+0 running 0/0 waiting-review 4+4 stars 58, census 16:33 Ravi 16 whole-video 27.2%), status holds",
+   "status": "PARTIAL",
+   "evidence": "2026-12-19 fresh git muse/sz-jobs 87510c97508d: core/jobs/feedback_scope.py scan+brief-check gate selftest 12/12 cross-unit refused; 16/16 notes untagged, tagging+mint wiring remain",
    "aliases": "",
    "id": "C458",
    "spec_rules": [
     "R-121"
    ],
-   "last_checked": "2026-12-19T16:40"
+   "last_checked": "2026-12-19T19:49",
+   "last_checked_by": "ravi r-2556"
   },
   {
    "term": "Choreography first: panels are keyframes of one camera path",

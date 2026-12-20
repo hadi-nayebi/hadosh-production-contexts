@@ -1,0 +1,18 @@
+session_id: prod-1903-d075e2bd
+19:04:03 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short FETCH_HEAD
+19:04:09 step 1 EXIT 128 fatal: shallow file has changed since we read it
+19:04:09 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+19:04:10 step 2 EXIT 0 seen
+19:04:10 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+19:04:11 step 3 EXIT 0 A-1519 WORKER · picker must not assign critique to a lane that produced the round inputs (pass2 refused distinct-stream) nor duplicate an assignment another lane records during the
+19:04:11 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+19:04:13 step 4 EXIT 0 growth
+19:04:13 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1903 --side ravi --run-kind production --claim
+19:05:16 step 5 EXIT 5   report: picked: CRITIQUE-FALLBACK ASSET-ADOPT-U14T-ravi-R14 pass 2 — <verdict>
+19:07:00 step 6 RUN python3 plans/core/jobs/mint_critique.py audit --ids ASSET-ADOPT-U14T-ravi-R14
+19:07:00 step 6 EXIT 0 HELD p1 C3/C49/C66
+19:07:00 step 7 RUN read ravi+noema instance copies, ls inputs, grep evidence
+19:07:00 step 7 EXIT 0 inputs exist, evidence U12 report for U14 asset
+19:07:00 step 8 RUN python3 plans/core/jobs/mint_critique.py record ASSET-ADOPT-U14T-ravi-R14 --pass 2 --by Production --side ravi --fallback --verdict flagged
+19:07:00 step 8 EXIT 0 pass2 flagged recorded
+19:07:00 DECIDE flagged not clean: pair not same-input, role unroutable, HELD PDF-focus

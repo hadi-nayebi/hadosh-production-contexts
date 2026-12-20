@@ -1,0 +1,11 @@
+session_id: ctx1926-worker-20261219a
+19:29:04 step 1 RUN git fetch muse/sz-jobs + asks seen/open/lens + lane_wake claim
+19:29:22 step 1 EXIT 0 fetch ok asks open many lens communication
+19:29:22 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1926 --side ravi --claim
+19:30:22 step 2 EXIT 5 critique fallback pass2 PDF-PANEL-IMAGE-U9S2P5-noema-R56
+19:30:22 step 3 RUN mint_critique audit PDF-PANEL-IMAGE-U9S2P5-noema-R56 + read instance+partner
+19:30:56 step 3 EXIT 0 audit p2 clean; pass2 already recorded TestB 00:30:23Z during scan
+19:30:56 DECIDE do not re-record duplicate pass2; verify pins + census owed reviews
+19:31:24 step 4 RUN census lifecycles + asks open to scratch + prev pair check
+19:31:47 step 4 EXIT 0 census DONE897 HELD52 PENDING4 CLAIMABLE0 SUBMITTED0 IN_REVIEW0 asks39 prev1923 paired
+19:31:48 step 5 RUN jobcommit TLDR-1926

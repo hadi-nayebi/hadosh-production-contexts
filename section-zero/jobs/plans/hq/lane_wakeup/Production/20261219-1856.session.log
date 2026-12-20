@@ -1,0 +1,33 @@
+session_id: prod-1856-critique-r54-9c41
+18:56:32 step 1 RUN date + ls type/asks/lane_wake + mkdir lane dir
+18:56:32 step 1 EXIT 0 stamp 20261219-1856
+18:56:40 step 2 RUN read OPS-LANE-WAKEUP.md; git fetch --depth 1500 origin muse/sz-jobs (repo)
+18:57:40 step 2 EXIT 0 type v15 read; fetch exit 0
+18:57:45 step 3 RUN read plans/AGENTS.md; ls Production lane; asks.py seen/open/lens --job sz-prod-lane-tldr
+18:57:48 step 3 EXIT 0 prev 1847+resp present; 28 asks open, lens production
+18:58:00 step 4 RUN cat 20261219-1847.md + 1847-resp.md
+18:58:00 step 4 EXIT 0 previous wake paired, production caught up
+18:58:05 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1856 --side ravi --run-kind production --claim
+18:59:02 step 5 EXIT 5 CRITIQUE pass 1 PDF-PANEL-IMAGE-U9S2P5-noema-R54; resp-debt 6 oldest 20261218-0110
+18:59:10 step 6 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-PANEL-IMAGE-U9S2P5-noema-R54
+18:59:13 step 6 EXIT 0 PENDING p0 C71 input_space S1 P2 vs scope S2
+18:59:20 step 7 RUN read R54 pair front matter + P5 brief/prompt (first script hit directory entry, exit 1, reran scoped)
+18:59:21 step 7 EXIT 1 IsADirectoryError on PROD dir entry; pair fields read
+18:59:30 step 8 RUN pair fields + pin check + dep lifecycle + brief/prompt cat
+18:59:37 step 8 EXIT 0 dep REG53 DONE; input_space stale S1 P2 both copies
+18:59:45 step 9 RUN git hash-object 4 sources; run_kind/lifecycle census grep
+18:59:46 step 9 EXIT 0 4/4 pins match git blob shas
+19:00:00 step 10 RUN production census + open-review scan + objective/target_files pair compare
+19:00:02 step 10 EXIT 0 production DONE267 HELD37 CLAIMABLE0 SUBMITTED0; no open reviews; target_files stale P2-plate/P2-mask both copies
+DECIDE critique verdict flagged: stale clone-fill identity (input_space + P2 targets) blocks release; pins/dep/pair otherwise sound
+19:00:10 step 11 RUN jobs.py critique PDF-PANEL-IMAGE-U9S2P5-noema-R54 --pass 1 --by Production --side ravi --verdict flagged
+19:00:13 step 11 EXIT 1 pass 1 already recorded (Context, during wake)
+19:00:20 step 12 RUN grep critique R54 pair
+19:00:20 step 12 EXIT 0 Context pass1 flagged 00:00:07Z same C71 finding
+19:00:30 step 13 RUN jobs.py critique ... --pass 2 --by Production --side ravi --verdict flagged
+19:00:33 step 13 EXIT 1 pass2 refused: Production produced inputs (production-1826), distinct-stream critic required
+DECIDE do not force record; picker assignment fault + mint flaw become asks A-1518/A-1519
+19:00:45 step 14 RUN asks.py add A-1518 MINT C314; asks.py add A-1519 WORKER C188
+19:00:47 step 14 EXIT 0 A-1518, A-1519
+19:01:23 step 15 RUN date; git log FETCH_HEAD; ls asks.jsonl
+19:01:24 step 15 EXIT 0 FETCH_HEAD 9f820fdacbf4

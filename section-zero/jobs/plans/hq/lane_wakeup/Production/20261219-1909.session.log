@@ -1,0 +1,22 @@
+session_id: prod-worker-20261219-1909-146234
+19:10:36 step 1 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+19:10:37 step 1 EXIT 0 seen 
+19:10:37 step 2 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+19:10:38 step 2 EXIT 0 🔴 REPEATED A-135 LANE · ratify or stop Production lane claiming run_kind test rounds: picker claimed PDF-LEGIBILITY-U10-ravi-R8 (test, accept_output false) on Production-2347 while lane body says 
+19:10:38 step 3 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+19:10:39 step 3 EXIT 0 communication 
+19:10:39 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1909 --side ravi --run-kind production --claim
+19:11:53 step 4 EXIT 5 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Production debt=6 oldest 20261218-0110: builder pick NOT blocked 
+19:12:13 step 5 RUN python3 plans/core/jobs/mint_critique.py audit --ids ASSET-ADOPT-U10T-noema-R15
+19:12:16 step 5 EXIT 0 ASSET-ADOPT-U10T-noema-R15                    HELD       p0 C3:paired copy ASSET-ADOPT-U10T-ravi-R15 pins different inputs; C49:role 'storyboard-pdf' is not a role builder|reviewer|condenser|lead (cla
+19:12:16 step 6 RUN ls plans/job_instances/ASSET-ADOPT-U10T-noema-R15.md plans/job_instances/ASSET-ADOPT-U10T-ravi-R15.md
+19:12:16 step 6 EXIT 0 plans/job_instances/ASSET-ADOPT-U10T-noema-R15.md plans/job_instances/ASSET-ADOPT-U10T-ravi-R15.md 
+19:12:52 step 7 RUN git hash-object source pins + census
+19:13:00 step 7 EXIT 0 pins+census
+19:13:18 DECIDE critique flagged: audit C3/C49/C66 structural, pins match, HELD PDF-focus; A-1515 class on R15
+19:13:18 step 8 RUN python3 plans/core/jobs/jobs.py critique ASSET-ADOPT-U10T-noema-R15 --pass 1 --by Production --side ravi --verdict flagged
+19:13:46 step 8 EXIT 0 ENG-COMMIT QUEUED ENG-critique-19132278 1 file(s) 2026-12-19 19:13:46 QUEUED ENG-critique-19132278 catalog/done (rowless): engine critique: ASSET-ADOPT-U10T-noema-R15 (1 files, depth 29) CRITIQUE ASSE
+19:14:00 step 9 RUN asks.py add R15 mint
+19:14:00 step 9 EXIT 0 A-1525 
+19:14:36 step 10 RUN python3 plans/context/jobcommit.py TLDR-P1909 critique-flagged-R15 --files plans/hq/lane_wakeup/Production/20261219-1909.md plans/hq/lane_wakeup/Production/20261219-1909.session.log plans/hq/asks.jsonl --author ravi
+19:14:42 step 10 EXIT 0 2026-12-19 19:14:42 QUEUED TLDR-P1909 catalog/done (rowless): Production 1909 critique pass1 flagged ASSET-ADOPT-U10T-noema-R15 (3 files, depth 32) 

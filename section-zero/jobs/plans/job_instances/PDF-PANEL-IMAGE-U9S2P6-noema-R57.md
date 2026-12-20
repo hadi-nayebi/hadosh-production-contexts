@@ -127,7 +127,7 @@ drafted_by: 'Ravi v13 baked-lettering gate (deviation C416: pdf_panel_checks let
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U9S2P6-noema-R57
 type_version: 14
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION round R57 (graduated PDF-PANEL-IMAGE re-tested at current version; run_kind test, no star, accept_output false): panel P6 image Unit 9 S2 from DONE PDF-SEG-DRAFT-U9S2-ravi-REG53 brief/prompt
   (same input both copies; Ravi lanes Context=A TestB=B, non-maker cross-review). Aspect: every language has a direction of its own and the same idea waits in each (bateau, Boot, fune, ghayegh). Remint
@@ -258,12 +258,23 @@ history:
 - 2026-12-20T00:36:06+00:00 CLAIMABLE->CLAIMED by Context-1933
 - 2026-12-20T00:47:21+00:00 CLAIMED->RUNNING
 - 2026-12-20T00:47:21+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-PANEL-IMAGE-U9S2P6-noema-R57/P6-plate.png
+- 2026-12-20T00:50:50+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
 kill_at: '2026-12-20T00:56:06+00:00'
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 run_by_other_side: ravi-Context Ravi-only second copy (Hadi 2026-12-19 16:42), claimable 2m
 paired_makers:
 - Context
 seal_output: plans/job_instances/PDF-PANEL-IMAGE-U9S2P6-noema-R57/P6-plate.png
+side_review:
+  by: Context-agent
+  verdict: 'yes'
+  evidence: 'sampled 5 claims: (1) plate 1920x1080 P6 identity S2 P6 (2) P6.png byte-identical plate counted_overlays empty (3) blank P6-mask (4) provenance full shas composition_ref matches brief (5) one
+    scene no text; 0/5 wrong; cites @90a271d8ae83; checks 5/5; forbidden traits checked absent: pasted-collage/flat lighting, shadow blobs/stray marks, cut-out halos, collage split'
+  at: '2026-12-20T00:50:50+00:00'
+side_reviews:
+- by: Context-agent
+  verdict: 'yes'
+  at: '2026-12-20T00:50:50+00:00'
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept

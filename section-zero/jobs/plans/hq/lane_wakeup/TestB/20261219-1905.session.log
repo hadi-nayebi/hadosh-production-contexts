@@ -1,0 +1,29 @@
+session_id: sz-testb-20261219-1905-cf1bb62c
+19:05:34 DECIDE stamp 1905 from run clock; worker PART A only, PART B is Reviews agent on delivery
+19:04:44 step 1 RUN date; ls plans/hq/lane_wakeup/TestB; cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+19:04:44 step 1 EXIT 0 OPS-LANE-WAKEUP v15 read; previous wake 1857 resp present
+19:04:50 step 2 RUN git -C ~/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs; git log -1 FETCH_HEAD
+19:05:02 step 2 EXIT 0 9422b9fe8da batch 19:03:57
+19:05:19 step 3 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+19:05:21 step 3 EXIT 0 seen; open asks listed A-51..A-1520 repeated
+19:06:12 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+19:06:12 step 4 EXIT 0 production
+19:06:12 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1905 --side ravi --claim
+19:07:11 step 5 EXIT 5 CRITIQUE-FALLBACK pass2 PDF-PANEL-IMAGE-U9S2P6-noema-R55, 47 owe critique, resp-debt 12
+19:07:11 DECIDE exit5 critique fallback, no claim; audit before record
+19:07:11 step 6 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-PANEL-IMAGE-U9S2P6-noema-R55
+19:07:31 step 6 EXIT 0 audit C71 input_space S1 P2 vs scope S2 stale clone
+19:07:31 step 7 RUN python3 inspect R55 pair front matter, sources, pins, critique
+19:07:49 step 7 EXIT 0 pair PENDING v14 objective P6 S2, input_space S1 P2, P2 plate/mask fills
+19:07:49 step 8 RUN python3 yaml-parse R55 pair fills + hash P6 brief/prompt/draft/standards vs pins + depends lifecycle
+19:08:03 step 8 EXIT 0 pins drift draft 90a271d8/d947d9b6 brief 73b1be0b/00b187ab prompt b2f6740b/1fa39d6b standards-src 02ed877b/f7d81770; REG53 DONE; pass1 fixed
+19:08:03 DECIDE verdict flagged: stale clone fills + pin drift, same batch flaw as R54 A-1520; cannot approve/release
+19:08:03 step 9 RUN python3 plans/core/jobs/mint_critique.py record PDF-PANEL-IMAGE-U9S2P6-noema-R55 --pass 2 --by TestB --side ravi --fallback --verdict flagged --note <evidence>
+19:08:14 step 9 EXIT 0 critique pass2 flagged recorded
+19:08:14 step 10 RUN grep lifecycle counts plans/job_instances/*.md; asks open count
+19:08:32 step 10 EXIT 0 CLAIMABLE/SUBMITTED/IN_REVIEW 0, PENDING 4, open asks 37
+19:08:32 step 11 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind MINT --resp production --concept C314 --what <R55 remint> --evidence <pins>
+19:08:44 step 11 EXIT 0 A-1522
+19:09:57 step 12 RUN write plans/hq/lane_wakeup/TestB/20261219-1905.md
+19:09:57 step 12 EXIT 0 TLDR written checks 2/2
+19:09:57 step 13 RUN python3 plans/context/jobcommit.py TLDR-B1905 <msg> --files <tldr> <session log> plans/hq/asks.jsonl plans/job_instances/PDF-PANEL-IMAGE-U9S2P6-noema-R55.md --author ravi

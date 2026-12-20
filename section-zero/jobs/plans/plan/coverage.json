@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19T16:59:26Z",
+ "generated": "2026-12-20T00:47:11Z",
  "summary": {
   "PDF-SEGMENT": {
    "owed": 9,
@@ -15,10 +15,10 @@
    }
   },
   "PDF-SEG-CONTEXT": {
-   "owed": 50,
+   "owed": 51,
    "owed_rule": true,
-   "minted": 50,
-   "done": 50,
+   "minted": 51,
+   "done": 51,
    "gaps": 0,
    "held_gaps": 0,
    "dups": 0,
@@ -29,10 +29,10 @@
    }
   },
   "PDF-SEG-DRAFT": {
-   "owed": 50,
+   "owed": 51,
    "owed_rule": true,
-   "minted": 50,
-   "done": 50,
+   "minted": 51,
+   "done": 51,
    "gaps": 0,
    "held_gaps": 0,
    "dups": 0,
@@ -42,12 +42,12 @@
    }
   },
   "PDF-PANEL-IMAGE": {
-   "owed": 131,
+   "owed": 135,
    "owed_rule": true,
    "minted": 131,
    "done": 131,
    "gaps": 0,
-   "held_gaps": 0,
+   "held_gaps": 4,
    "dups": 0,
    "prod_by_side": {
     "pool": 18,
@@ -56,12 +56,12 @@
    }
   },
   "PDF-SEG-IMAGE": {
-   "owed": 50,
+   "owed": 51,
    "owed_rule": true,
    "minted": 50,
    "done": 50,
    "gaps": 0,
-   "held_gaps": 0,
+   "held_gaps": 1,
    "dups": 0,
    "prod_by_side": {
     "pool": 8,
@@ -70,16 +70,16 @@
    }
   },
   "PDF-ASSEMBLE": {
-   "owed": 9,
+   "owed": 8,
    "owed_rule": true,
-   "minted": 9,
-   "done": 9,
+   "minted": 8,
+   "done": 8,
    "gaps": 0,
    "held_gaps": 0,
    "dups": 0,
    "prod_by_side": {
     "ravi": 2,
-    "pool": 7
+    "pool": 6
    }
   },
   "ASSET-PLAN": {
@@ -746,6 +746,18 @@
      "side": "ravi",
      "run_kind": "production",
      "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-DRAFT-U6S2-ravi-REG18",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-DRAFT-U6S2-noema-REG18",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "DONE"
     }
    ],
    "minted": true,
@@ -869,7 +881,7 @@
      "id": "PDF-SEG-CONTEXT-U6S3-noema-REG39-R",
      "side": "noema",
      "run_kind": "test",
-     "lifecycle": "SUBMITTED"
+     "lifecycle": "DONE"
     }
    ],
    "minted": true,
@@ -889,6 +901,18 @@
      "id": "PDF-SEG-DRAFT-U6S3-ravi-PROD",
      "side": "ravi",
      "run_kind": "production",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-DRAFT-U6S3-noema-REG19",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-DRAFT-U6S3-ravi-REG19",
+     "side": "ravi",
+     "run_kind": "test",
      "lifecycle": "DONE"
     }
    ],
@@ -955,13 +979,13 @@
      "id": "PDF-SEG-CONTEXT-U6S4-ravi-REG40",
      "side": "ravi",
      "run_kind": "test",
-     "lifecycle": "PENDING"
+     "lifecycle": "DONE"
     },
     {
      "id": "PDF-SEG-CONTEXT-U6S4-noema-REG40",
      "side": "noema",
      "run_kind": "test",
-     "lifecycle": "PENDING"
+     "lifecycle": "DONE"
     }
    ],
    "minted": true,
@@ -981,6 +1005,18 @@
      "id": "PDF-SEG-DRAFT-U6S4-ravi-PROD",
      "side": "ravi",
      "run_kind": "production",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-DRAFT-U6S4-ravi-REG20",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-DRAFT-U6S4-noema-REG20",
+     "side": "noema",
+     "run_kind": "test",
      "lifecycle": "DONE"
     }
    ],
@@ -1239,7 +1275,7 @@
    "unit": "unit-07",
    "segment": "S1",
    "panel": "",
-   "why": "plans/job_instances/PDF-SEGMENT-U7-ravi-R4/segments.json",
+   "why": "plans/job_instances/PDF-SEGMENT-U7-pool-PROD/segments.json",
    "instances": [
     {
      "id": "PDF-SEG-CONTEXT-U7S1-noema-R4",
@@ -1441,7 +1477,7 @@
    "unit": "unit-07",
    "segment": "S2",
    "panel": "",
-   "why": "plans/job_instances/PDF-SEGMENT-U7-ravi-R4/segments.json",
+   "why": "plans/job_instances/PDF-SEGMENT-U7-pool-PROD/segments.json",
    "instances": [
     {
      "id": "PDF-SEG-CONTEXT-U7S2-ravi-PROD",
@@ -1453,13 +1489,13 @@
      "id": "PDF-SEG-CONTEXT-U7S2-ravi-REG41",
      "side": "ravi",
      "run_kind": "test",
-     "lifecycle": "PENDING"
+     "lifecycle": "DONE"
     },
     {
      "id": "PDF-SEG-CONTEXT-U7S2-noema-REG41",
      "side": "noema",
      "run_kind": "test",
-     "lifecycle": "PENDING"
+     "lifecycle": "DONE"
     }
    ],
    "minted": true,
@@ -1491,6 +1527,18 @@
      "id": "PDF-SEG-DRAFT-U7S2-ravi-PROD",
      "side": "ravi",
      "run_kind": "production",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-DRAFT-U7S2-ravi-REG21",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-DRAFT-U7S2-noema-REG21",
+     "side": "noema",
+     "run_kind": "test",
      "lifecycle": "DONE"
     }
    ],
@@ -1595,12 +1643,24 @@
    "unit": "unit-07",
    "segment": "S3",
    "panel": "",
-   "why": "plans/job_instances/PDF-SEGMENT-U7-ravi-R4/segments.json",
+   "why": "plans/job_instances/PDF-SEGMENT-U7-pool-PROD/segments.json",
    "instances": [
     {
      "id": "PDF-SEG-CONTEXT-U7S3-ravi-PROD",
      "side": "ravi",
      "run_kind": "production",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-CONTEXT-U7S3-noema-REG42",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-CONTEXT-U7S3-ravi-REG42",
+     "side": "ravi",
+     "run_kind": "test",
      "lifecycle": "DONE"
     }
    ],
@@ -1621,6 +1681,18 @@
      "id": "PDF-SEG-DRAFT-U7S3-ravi-PROD",
      "side": "ravi",
      "run_kind": "production",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-DRAFT-U7S3-ravi-REG22",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-DRAFT-U7S3-noema-REG22",
+     "side": "noema",
+     "run_kind": "test",
      "lifecycle": "DONE"
     }
    ],
@@ -1795,12 +1867,24 @@
    "unit": "unit-07",
    "segment": "S4",
    "panel": "",
-   "why": "plans/job_instances/PDF-SEGMENT-U7-ravi-R4/segments.json",
+   "why": "plans/job_instances/PDF-SEGMENT-U7-pool-PROD/segments.json",
    "instances": [
     {
      "id": "PDF-SEG-CONTEXT-U7S4-pool-PROD",
      "side": "pool",
      "run_kind": "production",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-CONTEXT-U7S4-ravi-REG43",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-CONTEXT-U7S4-noema-REG43",
+     "side": "noema",
+     "run_kind": "test",
      "lifecycle": "DONE"
     }
    ],
@@ -1821,6 +1905,18 @@
      "id": "PDF-SEG-DRAFT-U7S4-ravi-PROD",
      "side": "ravi",
      "run_kind": "production",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-DRAFT-U7S4-noema-REG49",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-DRAFT-U7S4-ravi-REG49",
+     "side": "ravi",
+     "run_kind": "test",
      "lifecycle": "DONE"
     }
    ],
@@ -1991,6 +2087,123 @@
    "gap_kind": null
   },
   {
+   "type": "PDF-SEG-CONTEXT",
+   "unit": "unit-07",
+   "segment": "S5",
+   "panel": "",
+   "why": "plans/job_instances/PDF-SEGMENT-U7-pool-PROD/segments.json",
+   "instances": [
+    {
+     "id": "PDF-SEG-CONTEXT-U7S5-noema-REG44",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-CONTEXT-U7S5-ravi-REG44",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false,
+   "held": false,
+   "gap_kind": null
+  },
+  {
+   "type": "PDF-SEG-DRAFT",
+   "unit": "unit-07",
+   "segment": "S5",
+   "panel": "",
+   "why": "context DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-DRAFT-U7S5-noema-REG48",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-DRAFT-U7S5-ravi-REG48",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false,
+   "held": false,
+   "gap_kind": null
+  },
+  {
+   "type": "PDF-SEG-IMAGE",
+   "unit": "unit-07",
+   "segment": "S5",
+   "panel": "",
+   "why": "draft DONE",
+   "instances": [],
+   "minted": false,
+   "done": false,
+   "dup": false,
+   "held": true,
+   "gap_kind": "owed-after-calibration (C173 hold)"
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-07",
+   "segment": "S5",
+   "panel": "P10",
+   "why": "draft PDF-SEG-DRAFT-U7S5-ravi-REG48",
+   "instances": [],
+   "minted": false,
+   "done": false,
+   "dup": false,
+   "held": true,
+   "gap_kind": "owed-after-calibration (C173 hold)"
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-07",
+   "segment": "S5",
+   "panel": "P11",
+   "why": "draft PDF-SEG-DRAFT-U7S5-ravi-REG48",
+   "instances": [],
+   "minted": false,
+   "done": false,
+   "dup": false,
+   "held": true,
+   "gap_kind": "owed-after-calibration (C173 hold)"
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-07",
+   "segment": "S5",
+   "panel": "P12",
+   "why": "draft PDF-SEG-DRAFT-U7S5-ravi-REG48",
+   "instances": [],
+   "minted": false,
+   "done": false,
+   "dup": false,
+   "held": true,
+   "gap_kind": "owed-after-calibration (C173 hold)"
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-07",
+   "segment": "S5",
+   "panel": "P13",
+   "why": "draft PDF-SEG-DRAFT-U7S5-ravi-REG48",
+   "instances": [],
+   "minted": false,
+   "done": false,
+   "dup": false,
+   "held": true,
+   "gap_kind": "owed-after-calibration (C173 hold)"
+  },
+  {
    "type": "PDF-FRESH-CHECK",
    "unit": "unit-07",
    "segment": "",
@@ -2005,38 +2218,6 @@
     },
     {
      "id": "PDF-FRESH-CHECK-U7-noema-R42",
-     "side": "noema",
-     "run_kind": "test",
-     "lifecycle": "DONE"
-    }
-   ],
-   "minted": true,
-   "done": true,
-   "dup": false,
-   "held": false,
-   "gap_kind": null
-  },
-  {
-   "type": "PDF-ASSEMBLE",
-   "unit": "unit-07",
-   "segment": "",
-   "panel": "",
-   "why": "every segment SEG-IMAGE DONE",
-   "instances": [
-    {
-     "id": "PDF-ASSEMBLE-U7-pool-PROD",
-     "side": "pool",
-     "run_kind": "production",
-     "lifecycle": "HELD"
-    },
-    {
-     "id": "PDF-ASSEMBLE-U7-ravi-REG7",
-     "side": "ravi",
-     "run_kind": "test",
-     "lifecycle": "DONE"
-    },
-    {
-     "id": "PDF-ASSEMBLE-U7-noema-REG7",
      "side": "noema",
      "run_kind": "test",
      "lifecycle": "DONE"
@@ -2258,6 +2439,18 @@
      "side": "ravi",
      "run_kind": "production",
      "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-CONTEXT-U8S2-ravi-REG45",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-CONTEXT-U8S2-noema-REG45",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "DONE"
     }
    ],
    "minted": true,
@@ -2277,6 +2470,42 @@
      "id": "PDF-SEG-DRAFT-U8S2-ravi-PROD",
      "side": "ravi",
      "run_kind": "production",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-DRAFT-U8S2-ravi-REG50",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-DRAFT-U8S2-noema-REG50",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-DRAFT-U8S4-ravi-REG52",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-DRAFT-U8S3-ravi-REG51",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-DRAFT-U8S4-noema-REG52",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-DRAFT-U8S3-noema-REG51",
+     "side": "noema",
+     "run_kind": "test",
      "lifecycle": "DONE"
     }
    ],
@@ -2337,6 +2566,18 @@
      "id": "PDF-SEG-CONTEXT-U8S3-ravi-PROD",
      "side": "ravi",
      "run_kind": "production",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-CONTEXT-U8S3-ravi-REG46",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-CONTEXT-U8S3-noema-REG46",
+     "side": "noema",
+     "run_kind": "test",
      "lifecycle": "DONE"
     }
    ],
@@ -2469,6 +2710,18 @@
      "id": "PDF-SEG-CONTEXT-U8S4-ravi-PROD",
      "side": "ravi",
      "run_kind": "production",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-CONTEXT-U8S4-ravi-REG47",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-CONTEXT-U8S4-noema-REG47",
+     "side": "noema",
+     "run_kind": "test",
      "lifecycle": "DONE"
     }
    ],
@@ -3260,6 +3513,18 @@
      "side": "ravi",
      "run_kind": "production",
      "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-DRAFT-U9S2-ravi-REG53",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-DRAFT-U9S2-noema-REG53",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "DONE"
     }
    ],
    "minted": true,
@@ -3300,6 +3565,18 @@
      "side": "ravi",
      "run_kind": "production",
      "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-PANEL-IMAGE-U9S2P5-ravi-R56",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "BLOCKED"
+    },
+    {
+     "id": "PDF-PANEL-IMAGE-U9S2P5-noema-R56",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "BLOCKED"
     }
    ],
    "minted": true,
@@ -3320,6 +3597,18 @@
      "side": "ravi",
      "run_kind": "production",
      "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-PANEL-IMAGE-U9S2P6-noema-R57",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "SUBMITTED"
+    },
+    {
+     "id": "PDF-PANEL-IMAGE-U9S2P6-ravi-R57",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "CLAIMED"
     }
    ],
    "minted": true,
@@ -8624,7 +8913,7 @@
  "notes": [
   "graduated types (star ledger job_types/_plan_jobs/star_ledger.json, 11 graduated): PDF-SEGMENT, PDF-SEG-CONTEXT, PDF-SEG-DRAFT, PDF-PANEL-IMAGE, PDF-SEG-IMAGE, PDF-ASSEMBLE, ASSET-PLAN, OPS-LANE-WAKEUP, PDF-FRESH-CHECK, PDF-LEGIBILITY, PDF-RAISE10",
   "unit-06: canonical segmentation plans/job_instances/PDF-SEGMENT-U6-ravi-PROD/segments.json",
-  "unit-07: canonical segmentation plans/job_instances/PDF-SEGMENT-U7-ravi-R4/segments.json",
+  "unit-07: canonical segmentation plans/job_instances/PDF-SEGMENT-U7-pool-PROD/segments.json",
   "unit-08: canonical segmentation plans/job_instances/PDF-SEGMENT-U8-ravi-PROD/segments.json",
   "unit-09: canonical segmentation plans/job_instances/PDF-SEGMENT-U9-ravi-R6/segments.json",
   "unit-10: canonical segmentation plans/job_instances/PDF-SEGMENT-U10-ravi-PROD/segments.json",

@@ -1,0 +1,46 @@
+session_id: sz-testb-20261219-1857-4bcf7b5f
+18:57:52 DECIDE stamp 1857 from run clock; worker PART A only, PART B is Reviews agent on delivery
+18:57:53 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+18:58:05 step 1 EXIT 0 <no output>
+18:58:19 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+18:58:19 step 2 EXIT 0 seen
+18:58:20 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+18:58:22 step 3 EXIT 0 A-1516 MINT · Fix ASSET-ADOPT R14 mint fills before release: paired inputs/objective diverge, role storyboard-pdf breaks claim routing, repeat of A-1499 R13 · e
+18:58:22 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+18:58:23 step 4 EXIT 0 allocation
+18:58:36 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1857 --side ravi --claim
+18:59:51 step 5 EXIT 5   report: picked: CRITIQUE PDF-PANEL-IMAGE-U9S2P5-noema-R54 pass 1 — <verdict>
+19:00:04 DECIDE exit5 critique fallback pass1 PDF-PANEL-IMAGE-U9S2P5-noema-R54, no claim
+19:00:04 step 6 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-PANEL-IMAGE-U9S2P5-noema-R54
+19:00:07 step 6 EXIT 0 PDF-PANEL-IMAGE-U9S2P5-noema-R54              PENDING    p0 C71:input_space identity contradicts scope (segment tokens S['1'] vs scope S2): 'unit-09 S1 P2 draft
+19:00:21 step 7 RUN python3 -c 
+import pathlib,re
+for id in ['PDF-PANEL-IMAGE-U9S2P5-noema-R54','PDF-PANEL-IMAGE-U9S2P5-ravi-R54']:
+ p=pathlib.Path(f'plans/job_instances/{id}.md')
+ print('==',id,'exists',p.exists())
+ if not p.exists(): continue
+ t=p.read_text(); fm=t.split('---')[1] if t.startswith('---') else ''
+ for k in ['instance_id','type_version','lifecycle','held_on','objective','source','scope','target_files','depends_on_instances','deadline','claimed_by','role','priority','input_space','minted_by','writer','critique']:
+  m=re.search(rf'^{k}:.*$',fm,re.M)
+  if m: print(m.group(0)[:500])
+ print('body_head:', ' '.join(t.split('---',2)[-1].split())[:300])
+
+19:00:21 step 7 EXIT 0 body_head: # PDF-PANEL-IMAGE — One generated panel image, composition kept ## 1. Start Make ONE generated image for one panel whose composition comes from a ref
+19:00:30 step 8 RUN sed -n 1,80p plans/job_instances/PDF-PANEL-IMAGE-U9S2P5-noema-R54.md
+19:00:30 step 8 EXIT 0 - counted_overlays
+19:00:46 step 9 RUN grep -nE ^(instance_id|type_version|lifecycle|held_on|objective|scope:|  segment|  unit|  beat|panel_id|plate_file|image_file|brief_file|prompt_file|draft_file|composition_ref|ref_kind|depends_on|target_files|input_space|priority|side|run_kind|accept_output|critique|  - pass|standards_file|counted_overlays|overlay_) plans/job_instances/PDF-PANEL-IMAGE-U9S2P5-noema-R54.md
+19:00:46 step 9 EXIT 0 236:critique:
+19:01:02 step 10 RUN sed -n 132,183p plans/job_instances/PDF-PANEL-IMAGE-U9S2P5-noema-R54.md
+19:01:02 step 10 EXIT 0   every blocked object'
+19:01:23 DECIDE pass1 already recorded Context flagged; record pass2 flagged with added source-sha drift evidence instead of duplicate pass1
+19:01:24 step 11 RUN python3 plans/core/jobs/jobs.py critique PDF-PANEL-IMAGE-U9S2P5-noema-R54 --pass 2 --by TestB --side ravi --verdict flagged --note TestB 1857 pass2: audit C71 input_space S1 P2 vs scope S2 panel P5 objective P5; plate_file/mask P2-plate/P2-mask stale clone in both R54 copies; source pins drift: brief source sha a26c5650 vs actual/composition_ref_sha 56d27c79, prompt source c98afcc8 vs actual 24cc1856; pair same objective/input, type v14, depends REG53 DONE. Do not approve/release until pair reminted S2 P5 fills + fresh source pins; mint-owned, not worker-fixed.
+19:01:27 step 11 EXIT 1 pass 2 refused: already recorded (pass 3 is owed next); a re-recorded pass is not a second look
+19:01:45 step 12 RUN sed -n /^critique:/,/^minted_by:/p plans/job_instances/PDF-PANEL-IMAGE-U9S2P5-noema-R54.md
+19:01:45 step 12 EXIT 0 minted_by: ravi
+19:02:10 DECIDE pass2 clean contradicts pass1 flagged and sha evidence; record pass3 flagged
+19:02:10 step 13 RUN python3 plans/core/jobs/jobs.py critique PDF-PANEL-IMAGE-U9S2P5-noema-R54 --pass 3 --by TestB --side ravi --verdict flagged --note TestB 1857 pass3: pass2 clean is wrong on evidence - audit C71 input_space S1 P2 vs scope S2 panel P5; plate/mask P2-* stale clone both copies; ALL source pins drift (draft 90a271d8 vs actual d947d9b6, brief a26c5650 vs 56d27c79, prompt c98afcc8 vs 24cc1856, standards 02ed877b vs f7d81770) though composition_ref_sha matches brief. Pair same objective, type v14, depends REG53 DONE. Do not approve/release; remint pair with S2 P5 fills and fresh pins, mint-owned.
+19:02:27 step 13 EXIT 0 CRITIQUE PDF-PANEL-IMAGE-U9S2P5-noema-R54 pass 3 flagged by TestB
+19:02:54 step 14 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind MINT --resp production --concept C314 --what Remint PDF-PANEL-IMAGE U9S2P5 R54 pair: input_space S1 P2 and P2 plate/mask stale clone fills vs scope S2 panel P5, all four source sha pins drift from actual bytes, pass2 clean recorded over pass1 flagged --evidence TestB 1857 audit C71, critique pass3 flagged ENG-critique-19021637, draft/brief/prompt/standards pins 90a271d8/a26c5650/c98afcc8/02ed877b vs actual d947d9b6/56d27c79/24cc1856/f7d81770
+19:02:55 step 14 EXIT 0 A-1520
+19:03:32 step 15 RUN python3 plans/context/jobcommit.py TLDR-B1857 TestB 1857 critique pass3 flagged PDF-PANEL-IMAGE-U9S2P5-noema-R54 --files plans/hq/lane_wakeup/TestB/20261219-1857.md plans/hq/lane_wakeup/TestB/20261219-1857.session.log plans/hq/asks.jsonl --author ravi
+19:03:39 step 15 EXIT 0 2026-12-19 19:03:39 QUEUED TLDR-B1857 catalog/done (rowless): TestB 1857 critique pass3 flagged PDF-PANEL-IMAGE-U9S2P5-noema-R54 (3 files, depth 11)

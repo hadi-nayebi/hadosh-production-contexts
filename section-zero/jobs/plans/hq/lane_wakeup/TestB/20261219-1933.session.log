@@ -1,0 +1,42 @@
+session_id: TestB-worker-20261219-1933-53021d62
+19:33:59 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=12 FETCH_HEAD
+19:34:08 step 1 EXIT 0 head fatal: Unable to create '/home/hatch/workspace/section-zero/repo/.git/shallow.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.
+19:34:08 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; open; lens --next
+19:34:11 step 2 EXIT 0 asks+lens read
+19:34:24 step 3 RUN ls -l repo shallow.lock; ps git
+19:34:24 step 3 EXIT 0 lock checked
+19:34:29 step 4 RUN git fetch retry
+19:34:41 step 4 EXIT 0 head c5edf173a477
+19:34:50 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1933 --side ravi --claim
+19:37:04 step 5 EXIT 0 lane_wake output in scratch
+19:37:14 step 6 RUN read instructions file + instance front matter
+19:38:14 step 7 RUN media.image_gen verbatim P5.prompt.txt 1920x1080
+19:38:48 step 8 RUN convert webp to P5-plate.png + copy P5.png + blank mask
+19:38:55 step 8 EXIT 0 plate/image/mask written
+19:39:41 step 9 RUN write provenance + submit.md
+19:39:42 step 9 EXIT 0 provenance+submit written
+19:39:42 step 10 RUN python3 plans/core/jobs/jobs.py run-checks PDF-PANEL-IMAGE-U9S2P5-noema-R56
+19:40:30 step 10 EXIT 0 run-checks
+19:40:47 step 11 DECIDE lettering glyph-row 1 false positive from aligned points, one retry with negative line per type step2
+19:40:47 step 11 RUN media.image_gen retry
+19:41:16 step 12 RUN convert retry plate, update provenance shas, run-checks
+19:42:17 step 12 EXIT 0 retry checks
+19:42:41 step 13 RUN update submit arrow count + jobs.py seal
+19:42:59 step 13 EXIT 0 seal
+19:43:46 step 14 RUN seal retry full capture
+19:43:52 step 14 EXIT 0 seal retry
+19:46:06 step 15 DECIDE BLOCKED step2 arrow count left rig approx14-15 vs thirteen, retry used on lettering, counted_overlays empty multi-rig A-1527; seal SUBMITTED also refused exit34 twice
+19:46:06 step 15 RUN jobs.py state BLOCKED
+19:46:42 step 15 EXIT 0 state BLOCKED
+19:46:58 step 16 RUN asks.py add seal exit34 pass2 side field
+19:47:00 step 16 EXIT 0 ask added
+19:47:19 step 17 RUN state BLOCKED retry, local fm still CLAIMED after ENG-state-19460970
+19:47:24 step 17 EXIT 0 state retry
+19:48:20 step 18 RUN jobcommit TLDR-B1933 instance+outputs+TLDR+log+asks
+19:48:20 BLOCKED step2 arrow count + seal exit34

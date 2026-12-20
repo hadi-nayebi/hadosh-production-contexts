@@ -1,0 +1,36 @@
+session_id: TestB-worker-17b3c09217cb
+19:26:17 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+19:26:17 step 1 EXIT 0 read OPS-LANE-WAKEUP type
+19:26:40 step 2 RUN git fetch muse/sz-jobs; asks seen/open/lens
+19:27:03 step 3 RUN ls -t plans/hq/lane_wakeup/TestB | head -20
+19:27:07 step 2 EXIT 0 fetch+asks done
+19:27:10 step 3 EXIT 0 listed previous
+19:27:22 step 4 RUN cat previous TLDR+resp; check git lock; asks seen
+19:27:23 step 4 EXIT 0 prev+lock+seen
+19:27:33 step 5 RUN git fetch origin muse/sz-jobs (retry after lock cleared)
+19:27:43 step 5 EXIT 0 fetch retry
+19:27:51 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1925 --side ravi --claim
+19:28:46 step 6 EXIT 5 lane_wake claim
+19:28:57 step 7 RUN mint_critique audit PDF-PANEL-IMAGE-U9S2P5-noema-R56
+19:29:01 step 7 EXIT 0 audit
+19:29:12 step 8 RUN read R56 instance+pair, list job_instances R56
+19:29:13 step 8 EXIT 0 read round
+19:29:31 step 9 RUN verify pins, depends lifecycle, brief/prompt, pair diff fields
+19:29:31 step 9 EXIT 0 verified pins/brief/pair
+19:29:43 step 10 RUN check rig_arrow_count, counted_overlays in sibling R57, brief arrow mentions
+19:29:43 step 10 EXIT 0 counted check
+19:29:53 step 11 RUN precedent: counted_overlays non-empty instances count
+19:29:53 step 11 EXIT 0 precedent
+19:30:08 step 12 RUN draft.json P5 record
+19:30:08 step 12 EXIT 0 draft P5
+19:30:22 step 13 DECIDE clean: identity/pins/pair/depends verified, counted multi-rig reviewer-judged
+19:30:22 step 13 RUN mint_critique record R56 pass2 fallback clean
+19:30:23 step 13 EXIT 0 record clean
+19:30:36 step 14 RUN asks open count + counted search
+19:30:37 step 14 EXIT 0 asks counted
+19:30:49 step 15 RUN asks add multi-rig counted overlay gap
+19:30:51 step 15 EXIT 0 ask added
+19:31:31 step 16 RUN write TLDR 20261219-1925.md
+19:31:31 step 16 EXIT 0 TLDR written
+19:31:39 step 17 RUN jobcommit TLDR-B1925 TLDR+log+R56+asks
+19:32:16 step 17 EXIT 0 jobcommit queued

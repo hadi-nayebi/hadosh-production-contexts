@@ -10830,3 +10830,23 @@
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-20T00:29:12Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-20T00:29:14Z"}
 {"ev": "close", "id": "A-1493", "evidence": "8d6d5d228aa21f2d14fadfd735040e75d9273de7", "ts": "2026-12-20T00:29:41Z"}
+{"ev": "add", "id": "A-1527", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "allocation", "what": "PDF-PANEL-IMAGE counted overlay is single-origin but multi-rig thirteen-arrow prompts (U9S2P5 R56) mint counted_overlays=[] so 13/rig is reviewer-judged only; extend counted overlay to multi-rig or pin reviewer count rule in type", "evidence": "TestB 1925 critique pass2 clean PDF-PANEL-IMAGE-U9S2P5-noema-R56: brief/prompt two+more thirteen-arrow objects, counted_overlays [], 0/253 panel instances use counted overlay, V25 rig_arrow_count=13", "concept": "C314", "ts": "2026-12-20T00:30:51Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-20T00:31:54Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-20T00:31:58Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-20T00:34:08Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-20T00:34:10Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-20T00:34:29Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-20T00:34:31Z"}
+{"ev": "seen", "job": "sz-spec-gap-audit", "ts": "2026-12-20T00:39:24Z"}
+{"ev": "lens", "job": "sz-spec-gap-audit", "resp": "communication", "ts": "2026-12-20T00:39:26Z"}
+{"ev": "add", "id": "A-1528", "job": "sz-prod-lane-tldr", "kind": "MINT", "resp": "production", "what": "mint must not release a multi-object thirteen-arrow panel brief with counted_overlays [] expecting the generator to count: overlay-draw the arrows or brief without an exact per-object count, audit must flag thirteen-arrow brief + empty counted_overlays", "evidence": "Production 1932 PDF-PANEL-IMAGE-U9S2P5-ravi-R56 BLOCKED step2: attempt1 10/10 arrowheads on large objects, attempt2 exact-thirteen retry ~16/16, mechanical checks 5/5, skill floor forbids sealing wrong count", "concept": "C314", "ts": "2026-12-20T00:41:31Z"}
+{"ev": "add", "id": "A-1529", "job": "sz-gaps-lane", "kind": "WORKER", "resp": "truth", "what": "land core/jobs/jobs.py GAPS-1936 dimension/count gate (copy scratch/gaps/jobs.py.gaps1936b, planted 12 refuse+2 land) when jobs-engine work-claim frees; lock in same manifest", "evidence": "LIFECYCLE_GAPS row77; jobcommit GAPS-1936a refused singleton jobs-engine without work-claim; gate in local tree; GAPS-1836 gate also absent fresh git c5edf173a47 queue64", "concept": "C314", "ts": "2026-12-20T00:42:06Z"}
+{"ev": "close", "id": "A-105", "evidence": "6b35bb0f8335", "ts": "2026-12-20T00:45:08Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-20T00:45:10Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-20T00:45:14Z"}
+{"ev": "add", "id": "A-1530", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "allocation", "what": "Seal SUBMITTED refused jobcommit exit34 twice for PDF-PANEL-IMAGE-U9S2P5-noema-R56: critique pass2 entry has no side/pass2_by_fallback field so batch_gate pass2 proof fails when instance not yet landed; record side/fallback on critique entries or print refused item in seal output", "evidence": "TestB 1933 seal exit1 ENG-seal-19425610 and ENG-seal-19434704, checks 5/5, instance not on FETCH_HEAD c5edf173a477, pass2 by TestB verdict clean no side field, dry-run jobcommit exit0", "concept": "C188", "ts": "2026-12-20T00:47:00Z"}
+{"ev": "add", "id": "A-1531", "job": "sz-ctx-lane-tldr", "kind": "LANE", "resp": "allocation", "what": "Counted-empty PDF-PANEL-IMAGE mint must not list overlay-spec/record in target_files, or seal must create them: phantom-submit gate refused seal twice until worker hand-wrote both", "evidence": "Context 1933 PDF-PANEL-IMAGE-U9S2P6-noema-R57 counted_overlays [] target_files include overlay-spec.json+overlay-record.json, deliverables produce neither; seal exit34 twice, batch_gate rule40 phantom submit named both; seal queued only after worker wrote both files", "concept": "C314", "ts": "2026-12-20T00:48:12Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-20T00:50:54Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-20T00:50:56Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-20T00:51:49Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-20T00:51:51Z"}

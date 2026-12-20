@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "VB-LAND-D-SCENE-MERGE",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "vbuild/VB-LAND-D-SCENE-MERGE: scene/unit container merge U7 remainder (134 scene + 21 unit nodes) root+player+scene_sequence+test+wire",
+  "files": [
+   "system/scenes/section-zero-b001-035.final.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "f0808d11c261d148d1df8f8ab595a329279e3e74"
+ }
+]

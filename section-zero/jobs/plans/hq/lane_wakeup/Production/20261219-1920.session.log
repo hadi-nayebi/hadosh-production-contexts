@@ -1,0 +1,21 @@
+session_id: prod-worker-1920-7f3a91c2
+19:20:20 step 1 RUN read OPS-LANE-WAKEUP.md v15
+19:20:20 step 1 EXIT 0 type read
+19:20:30 step 2 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+19:20:35 step 2 EXIT 0 31 open asks, lens truth
+19:20:30 step 3 RUN git fetch --depth 1500 origin muse/sz-jobs (repo)
+19:21:04 step 3 EXIT 0 FETCH_HEAD 11e9bd5a614b 19:13:58 -0500
+19:21:10 step 4 RUN read previous 20261219-1915.md + resp
+19:21:10 step 4 EXIT 0 picked none critique flagged, resp exit none
+19:21:20 step 5 RUN lane_wake.py --lane Production --worker Production-1920 --side ravi --run-kind production --claim
+19:22:33 step 5 EXIT 5 no production claimable, CRITIQUE-FALLBACK pass2 PDF-STAMP80-U9-noema-R27, resp-debt 6
+19:22:40 step 6 RUN mint_critique.py audit --ids PDF-STAMP80-U9-noema-R27
+19:22:44 step 6 EXIT 0 HELD p1 C66 paired objective diverges
+19:23:00 step 7 RUN pair diff + pins/deps/pdfscore checks
+19:23:40 step 7 EXIT 0 C66 side-name only, 2/2 pins match, deps DONE, pinned sha stale vs current a46f5d65, score/STAMPS absent
+DECIDE flagged not clean: stale Dec-17 sha must not reach Hadi, Hadi U9 under20 18:52
+19:24:40 step 8 RUN mint_critique.py record PDF-STAMP80-U9-noema-R27 --pass 2 --by Production --side ravi --fallback --verdict flagged
+19:24:43 step 8 EXIT 0 pass2 flagged recorded
+19:24:55 step 9 RUN asks.py add MINT C320 R27 stale mint
+19:24:57 step 9 EXIT 0 A-1526
+19:25:10 step 10 RUN write TLDR + session log, jobcommit TLDR-P1920

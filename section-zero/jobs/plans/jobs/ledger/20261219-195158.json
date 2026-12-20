@@ -1,0 +1,520 @@
+[
+ {
+  "job_id": "TLDR-B1848",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "jobs/ctx/TLDR-B1848.md"
+  ],
+  "deletes": [],
+  "lines_added": 16,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 1832 resp picked none",
+  "enqueued_at": 1797724103.8775666
+ },
+ {
+  "job_id": "TLDR-1856",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-1856.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1856 wakeup critique flagged R54",
+  "enqueued_at": 1797724898.6653986
+ },
+ {
+  "job_id": "TLDR-P1856",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261219-1856.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1856 wakeup: picked none caught up, R54 critique flagged C71",
+  "enqueued_at": 1797724943.800788
+ },
+ {
+  "job_id": "TLDR-B1857",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-1857.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 46,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1857 critique pass3 flagged PDF-PANEL-IMAGE-U9S2P5-noema-R54",
+  "enqueued_at": 1797725019.0776968
+ },
+ {
+  "job_id": "TLDR-1858",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-1857-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1857 blocked",
+  "enqueued_at": 1797725109.5770462
+ },
+ {
+  "job_id": "SPEC-1904a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2554.lock",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 5,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "glossary: C452 implemented deviation 332",
+  "enqueued_at": 1797725110.2585716
+ },
+ {
+  "job_id": "TLDR-1903",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-1903.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1903 picked none critique pass2 R54 flagged",
+  "enqueued_at": 1797725276.864011
+ },
+ {
+  "job_id": "TLDR-P1903",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261219-1903.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 18,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 1903 critique fallback flagged ASSET-ADOPT-U14T-ravi-R14, production caught up",
+  "enqueued_at": 1797725325.7739522
+ },
+ {
+  "job_id": "TLDR-B1905",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-1905.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1905 critique-fallback R55 pass2 flagged",
+  "enqueued_at": 1797725419.0029638
+ },
+ {
+  "job_id": "TLDR-1906",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-1905-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1905 blocked",
+  "enqueued_at": 1797725492.261024
+ },
+ {
+  "job_id": "MANIFESTO-1900",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "job_types/INDEX.md",
+   "job_types/_later/PDF-SEG-DRAFT.md",
+   "manifesto/20261219-19.md"
+  ],
+  "deletes": [],
+  "lines_added": 39,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "manifesto 19:00 streams approve bottleneck landing queue56 consolidation D-1823/1827/1852/1854",
+  "enqueued_at": 1797725595.1954618
+ },
+ {
+  "job_id": "TLDR-1908",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-1908.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1908 picked none critique R55 pass2 flagged",
+  "enqueued_at": 1797725642.2782223
+ },
+ {
+  "job_id": "TLDR-P1909",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261219-1909.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1909 critique pass1 flagged ASSET-ADOPT-U10T-noema-R15",
+  "enqueued_at": 1797725682.3943803
+ },
+ {
+  "job_id": "TLDR-B1911",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-1911.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 17,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB 1911 critique fallback R54 pass3 flagged",
+   "catalog/done: TestB 1911 critique fallback R54 pass3 flagged"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1911 critique fallback R54 pass3 flagged",
+  "enqueued_at": 1797725788.6883254
+ },
+ {
+  "job_id": "TLDR-1912",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-1911-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1911 blocked",
+  "enqueued_at": 1797725895.283534
+ },
+ {
+  "job_id": "TLDR-P1915",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261219-1915.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1915 critique pass2 flagged ASSET-ADOPT-U10T-ravi-R15",
+  "enqueued_at": 1797725958.8888001
+ },
+ {
+  "job_id": "TLDR-1915",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-1915.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "Context 1915 picked none critique R55 pass3 flagged",
+  "enqueued_at": 1797726132.0455961
+ },
+ {
+  "job_id": "TLDR-P1920",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261219-1920.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1920 critique pass2 flagged PDF-STAMP80-U9-noema-R27 stale sha",
+  "enqueued_at": 1797726361.8816001
+ },
+ {
+  "job_id": "TLDR-1919",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-1918-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1918 blocked",
+  "enqueued_at": 1797726371.2556248
+ },
+ {
+  "job_id": "TLDR-1923",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-1923.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1923 wakeup picked none critique R14 pass3 flagged",
+  "enqueued_at": 1797726480.956465
+ },
+ {
+  "job_id": "TLDR-P1926",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261219-1926.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1926 wakeup picked none critique pass3 flagged PDF-STAMP80-U9-ravi-R27",
+  "enqueued_at": 1797726636.9442432
+ },
+ {
+  "job_id": "TLDR-1926",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-1926.session.log",
+   "hq/lane_wakeup/TestB/20261219-1925-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 15,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context 1926 picked none critique R56 already recorded"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1925 blocked",
+  "enqueued_at": 1797726736.2423325
+ },
+ {
+  "job_id": "TLDR-B1925",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-1925.session.log",
+   "job_instances/PDF-PANEL-IMAGE-U9S2P5-noema-R56.md"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1925 critique fallback R56 pass2 clean",
+  "enqueued_at": 1797726736.2448616
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261219-194225.json"
+  ],
+  "deletes": [],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch f0808d1 ledger (1 jobs)",
+  "enqueued_at": 1797727345.650481
+ },
+ {
+  "job_id": "TLDR-P1932",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261219-1932.session.log",
+   "job_instances/PDF-PANEL-IMAGE-U9S2P5-ravi-R56.files/submit.md",
+   "job_instances/PDF-PANEL-IMAGE-U9S2P5-ravi-R56/P5-mask.png",
+   "job_instances/PDF-PANEL-IMAGE-U9S2P5-ravi-R56/P5-plate.png",
+   "job_instances/PDF-PANEL-IMAGE-U9S2P5-ravi-R56/P5.png",
+   "job_instances/PDF-PANEL-IMAGE-U9S2P5-ravi-R56/P5.provenance.txt"
+  ],
+  "deletes": [],
+  "lines_added": 44,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1932 PDF-PANEL-IMAGE-U9S2P5-ravi-R56 BLOCKED step2 arrow count",
+  "enqueued_at": 1797727369.5436137
+ },
+ {
+  "job_id": "SPEC-1941a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "glossary refresh: deviation 333",
+  "enqueued_at": 1797727443.3640199
+ },
+ {
+  "job_id": "REMINT-1945a",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U9S2P5-noema-R56.md",
+   "job_instances/PDF-PANEL-IMAGE-U9S2P6-noema-R57.md",
+   "job_instances/PDF-PANEL-IMAGE-U9S2P6-ravi-R57.md",
+   "job_instances/PDF-PANEL-IMAGE-U9S2P6-noema-R57/P6-plate.png",
+   "job_instances/PDF-PANEL-IMAGE-U9S2P6-noema-R57/P6.png",
+   "job_instances/PDF-PANEL-IMAGE-U9S2P6-noema-R57/P6.provenance.txt",
+   "job_instances/PDF-PANEL-IMAGE-U9S2P6-noema-R57.files/submit.md"
+  ],
+  "deletes": [],
+  "lines_added": 45,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "R54/R55 invalidated, R56/R57 reminted critique-clean and lane-claimed; REG53 restamp independent yes; side_review restamp-cross",
+  "enqueued_at": 1797727486.7753313
+ },
+ {
+  "job_id": "TLDR-B1933",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-1933.md",
+   "hq/lane_wakeup/TestB/20261219-1933.session.log",
+   "job_instances/PDF-PANEL-IMAGE-U9S2P5-noema-R56.files/submit.md",
+   "job_instances/PDF-PANEL-IMAGE-U9S2P5-noema-R56.md",
+   "job_instances/PDF-PANEL-IMAGE-U9S2P5-noema-R56/P5-mask.png",
+   "job_instances/PDF-PANEL-IMAGE-U9S2P5-noema-R56/P5-plate.png",
+   "job_instances/PDF-PANEL-IMAGE-U9S2P5-noema-R56/P5.png",
+   "job_instances/PDF-PANEL-IMAGE-U9S2P5-noema-R56/P5.provenance.txt"
+  ],
+  "deletes": [],
+  "lines_added": 81,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1933 PDF-PANEL-IMAGE-U9S2P5-noema-R56 BLOCKED arrow count",
+  "enqueued_at": 1797727709.7739518
+ },
+ {
+  "job_id": "SWEEP-1951",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-2555.md",
+   "plan/coverage.json"
+  ],
+  "deletes": [],
+  "lines_added": 349,
+  "lines_removed": 57,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
