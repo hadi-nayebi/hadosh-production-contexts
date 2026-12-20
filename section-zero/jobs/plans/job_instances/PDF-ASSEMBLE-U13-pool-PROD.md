@@ -234,6 +234,12 @@ critique:
   verdict: flagged
   note: 'Context 2026 pass1: audit p0 clean but instance type_version14/objective v13 vs current PDF-ASSEMBLE v16 graduated16; STANDARDS pin 51d0bd7672ca drift vs current 02ed877b55a3; panel_map.json not pre-created (instance dir absent) though step1 requires mint pre-create; depends 9/9 DONE, 9 source shas match, caption PatrickHand-Regular ok, score pin hashes; HELD C173 exact. Remint at graduated v16 with fresh standards+score pins before release.'
   side: ravi
+- pass: 2
+  by: ravi-critic2105b
+  at: '2026-12-20T02:16:37+00:00'
+  verdict: clean
+  note: 'pass2 distinct critic: mint_critique audit clean HELD; read objective (distinct unit/segment production reservoir, no duplicate) and held_on (exact named hold: ASSET-PLAN v21 unproven vs graduated v20, or C173 calibration hold plus listed not-DONE dependencies where named); priority/pool as minted, HELD not claimable'
+  side: ravi
 ---
 # PDF-ASSEMBLE — Assemble unit PDF
 ## 1. Start

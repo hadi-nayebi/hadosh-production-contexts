@@ -105,8 +105,9 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-ASSEMBLE-U7-pool-PROD
 type_version: 14
-lifecycle: HELD
-held_on: 'C173 production hold on PDF-ASSEMBLE (calibration vs approved U1-U5; release: current-version CAL scored by non-maker >=80 + fresh both-lead agreement) + depends_on_instances not DONE: PDF-SEG-IMAGE-U7S1-pool-PROD, PDF-SEG-IMAGE-U7S2-pool-PROD, PDF-SEG-IMAGE-U7S3-pool-PROD, PDF-SEG-IMAGE-U7S4-pool-PROD'
+lifecycle: INVALIDATED
+held_on: 'C173 production hold on PDF-ASSEMBLE (calibration vs approved U1-U5; release: current-version CAL scored by non-maker >=80 + fresh both-lead agreement) + depends_on_instances not DONE: PDF-SEG-IMAGE-U7S1-pool-PROD,
+  PDF-SEG-IMAGE-U7S2-pool-PROD, PDF-SEG-IMAGE-U7S3-pool-PROD, PDF-SEG-IMAGE-U7S4-pool-PROD'
 objective: 'PDF-ASSEMBLE v13 production reservoir unit-07: no production assembly (U7 none at all, others only test rounds DONE accept_output false; U6/U11 production already HELD in tree, not duplicated).
   C173 production hold active (production_holds.json, re-held 2026-12-17 00:12): reservoir fill only, jobs.mint refuses production of this type until calibration scored by a non-maker and both leads release
   the hold; do not run before release; also type v13 vs graduated v12, jobs.mint holds production until v13 proven or reminted at graduated version. Held chain: depends on PDF-SEGMENT-U7-pool-PROD and segment-image
@@ -200,6 +201,7 @@ held_since: '2026-12-17T18:05:29+00:00'
 held_count: 1
 history:
 - 2026-12-17T18:05:29+00:00 PLANNED->HELD minted
+- 2026-12-20T02:19:24+00:00 HELD->INVALIDATED upstream PDF-PANEL-IMAGE-U7S1P1-pool-PROD invalidated
 critique:
 - pass: 1
   by: ravi-critique2105
@@ -211,7 +213,8 @@ critique:
   by: ravi-critic2105b
   at: '2026-12-20T02:15:58+00:00'
   verdict: clean
-  note: 'pass2 distinct critic: mint_critique audit clean HELD; read objective (distinct unit/segment production reservoir, no duplicate) and held_on (exact named hold: ASSET-PLAN v21 unproven vs graduated v20, or C173 calibration hold plus listed not-DONE dependencies where named); priority/pool as minted, HELD not claimable'
+  note: 'pass2 distinct critic: mint_critique audit clean HELD; read objective (distinct unit/segment production reservoir, no duplicate) and held_on (exact named hold: ASSET-PLAN v21 unproven vs graduated
+    v20, or C173 calibration hold plus listed not-DONE dependencies where named); priority/pool as minted, HELD not claimable'
   side: ravi
 ---
 # PDF-ASSEMBLE — Assemble unit PDF

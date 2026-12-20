@@ -53,7 +53,7 @@ PREFIX = "section-zero/jobs/plans/"
 # pinned fresh, ls-tree is fresh, only unchanged blob parses are reused.
 CACHE_PATH = os.environ.get("SZ_DEMAND_CACHE", os.path.join(REPO, ".git", "demand_stat_cache.json"))
 BATCH_CHUNK = 128
-BATCH_DEADLINE_S = 40
+BATCH_DEADLINE_S = 30  # + pin_ref fetch cap 15 + ls-tree/log/show: worst case stays inside the 60s sprint timeout
 DEFAULT_SINCE = "2026-12-17T17:48:00+00:00"
 TARGET = 100
 DEAD = {"INVALIDATED", "KILLED", "CANCELLED"}
@@ -95,11 +95,12 @@ def pin_ref(ref, run=subprocess.run, sleep=time.sleep, attempts=5):
             try:
                 # TLDR-1932b: unbounded, this refetch hung the 19:23 sprint
                 # demand line past its 60s timeout with no output at all
-                # (a lane's identical fetch measured 14s; cap at 25s, then
-                # round 2 retries rev-parse and the failure is reported).
+                # (a lane's identical fetch measured 14s; cap at 15s --
+                # SPRINT-2041, was 25 -- then round 2 retries rev-parse
+                # and the failure is reported).
                 run(["git", "-C", REPO, "fetch", "-q", "--depth", "1500",
                      "origin", "muse/sz-jobs"],
-                    capture_output=True, text=True, check=True, timeout=25)
+                    capture_output=True, text=True, check=True, timeout=15)
             except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
                 pass  # lock held by the concurrent fetch; round 2 retries
         else:
@@ -251,6 +252,7 @@ def parse(text):
     # instance vanished from demand (PDF-SEG-DRAFT-U4S1-noema-CAL2 BLOCKED
     # minted 21:34Z counted nowhere). Strip quotes like field() does.
     d["minted_at"] = minted_at
+    d["prose_hold"] = bool(re.search(r"HELD after critique|HELD next on|not claimable", fm, re.I))  # A-1555
     return d
 
 
@@ -301,6 +303,46 @@ DUP_STAGE_RANK = {"CLAIMED": 70, "SUBMITTED": 60, "IN_REVIEW": 60,
                   "CLAIMABLE": 50, "HELD": 40, "BLOCKED": 40, "ESCALATED": 40,
                   "PENDING": 30, "DONE": 20, "REJECTED": 10}
 
+# A-1558 (2026-12-19 21:02): demand read fresh git only, so three rounds the
+# lanes had already claimed (20:44/20:48/20:54 EST) and submitted (by 20:58)
+# still read CLAIMABLE at 21:02 -- their lifecycle writes landed in the 21:07
+# batch. "2 ready, 0 running" was landing lag, not an unpicked queue, and it
+# filed a false lane ask. The picker works on the local tree, so a git-
+# CLAIMABLE round whose local instance file is already CLAIMED/SUBMITTED/
+# IN_REVIEW/DONE with a claimer counts at that real stage; the audit line
+# names the landing-lag count so the lag itself stays visible, never hidden.
+LOCAL_AHEAD_STAGES = {"CLAIMED", "SUBMITTED", "IN_REVIEW", "DONE"}
+
+
+def apply_local_ahead(insts, local_dir=None):
+    """Replace git-CLAIMABLE copies with their local-ahead stage. Returns
+    (insts, n_ahead). local_dir defaults to plans/job_instances beside this
+    script; SZ_DEMAND_LOCAL_INSTANCES overrides (empty/none disables)."""
+    if local_dir is None:
+        local_dir = os.environ.get("SZ_DEMAND_LOCAL_INSTANCES")
+        if local_dir is None:
+            local_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                     "..", "..", "job_instances")
+    if not local_dir or local_dir.lower() == "none" or not os.path.isdir(local_dir):
+        return insts, 0
+    out, ahead = [], 0
+    for d in insts:
+        iid = d.get("instance_id") or ""
+        if d.get("lifecycle") == "CLAIMABLE" and re.fullmatch(r"[A-Za-z0-9_.-]+", iid):
+            try:
+                with open(os.path.join(local_dir, iid + ".md"),
+                          encoding="utf-8", errors="replace") as f:
+                    loc = parse(f.read(65536))
+            except OSError:
+                loc = None
+            if loc and loc.get("lifecycle") in LOCAL_AHEAD_STAGES \
+                    and loc.get("claimed_by"):
+                d = dict(d, lifecycle=loc["lifecycle"],
+                         claimed_by=loc["claimed_by"], local_ahead=True)
+                ahead += 1
+        out.append(d)
+    return out, ahead
+
 
 def count(insts, since, fonts_of=None):
     """fonts_of(path) -> font list | None (unreadable); None = no font check (selftest/offline)."""
@@ -346,6 +388,8 @@ def count(insts, since, fonts_of=None):
         stage = ("claimable" if lc == "CLAIMABLE" else "running" if lc == "CLAIMED"
                  else "submitted" if lc in SUBM else "done" if lc == "DONE"
                  else "held" if lc in HELD else "rejected" if lc == "REJECTED" else "pending")
+        if stage == "claimable" and d.get("prose_hold"):  # A-1555: picker refuses prose holds
+            stage = "held"
         if stage == "claimable" and (d.get("held_on") or d.get("claimed_by")):
             # W4: pickable_state refuses held_on/claimed_by CLAIMABLE rows;
             # counting them ready contradicted the picker the same way.
@@ -388,6 +432,8 @@ def count(insts, since, fonts_of=None):
             if has_self_pass(d):
                 s["self_pass_refused"] = s.get("self_pass_refused", 0) + 1
         s[stage] = s.get(stage, 0) + 1
+        if d.get("local_ahead"):  # A-1558: git CLAIMABLE, lane already claimed locally
+            s["local_ahead"] = s.get("local_ahead", 0) + 1
         keys[d["side"]].add(round_key(d["instance_id"], d["side"]))
     pairs = len(keys["ravi"] & keys["noema"])
     one_sided = len(keys["ravi"] ^ keys["noema"])
@@ -661,6 +707,10 @@ def selftest():
            and sh["ravi"].get("claimable", 0) == 0 and sh["ravi"].get("pending") == 2
            and sh["ravi"].get("self_pass_refused", 0) == 0)
     print("selftest DEMANDREADY ready=genuine", "PASS" if ok5 else "FAIL", sg["noema"], sh["ravi"])
+    ph = [parse(mk2("PDF-LEGIBILITY-U9-ravi-R59", "ravi", "CLAIMABLE", gp,
+                    "objective: 'x. HELD after critique: U9 paused'\n"))]
+    sph, _, _ = count(ph, DEFAULT_SINCE)
+    print("selftest A-1555 prose-hold not ready", "PASS" if sph["ravi"].get("claimable",0)==0 and sph["ravi"].get("held")==1 else "FAIL", sph["ravi"])
     # W4 reconcile plants: ready == pickable_state. No pass 1 (CAL9 shape),
     # held_on set, claimed_by set: none ready. Late pass 1 appended after a
     # clean non-minting pass 3: ready (file order, critique_ok).
@@ -893,7 +943,32 @@ def selftest():
                                                _saved.append(len(c["inst"]))))
     ok13 = ok13 and _saved[-1] == BATCH_CHUNK * 2 + 5 and "stale" not in _mc["inst"]
     print("selftest TLDR-1932b fast-parse+bounded-fetch+no-silent-zero", "PASS" if ok13 else "FAIL", _fast["side"], _fast["unit"])
-    ok = ok and ok2 and ok3 and ok4 and ok5 and ok6 and ok7 and ok8 and ok9 and ok10 and ok11 and ok12 and ok987 and ok13
+    # A-1558 plants, both ways: git CLAIMABLE + local IN_REVIEW with claimer
+    # counts waiting-review (landing lag, not ready); git CLAIMABLE + local
+    # still CLAIMABLE stays ready; local ahead without a claimer is not
+    # trusted (a stray lifecycle edit must not hide ready work).
+    import tempfile
+    _la_dir = tempfile.mkdtemp(prefix="demand-local-ahead-", dir=os.path.expanduser("~/workspace/scratch"))
+    for _iid, _lc, _by in (("PDF-SEG-CONTEXT-U12S3-ravi-REG62", "IN_REVIEW", "Production-2042"),
+                           ("PDF-SEG-CONTEXT-U12S6-ravi-REG63", "CLAIMABLE", ""),
+                           ("PDF-SEG-CONTEXT-U12S6-noema-REG63", "IN_REVIEW", "")):
+        with open(os.path.join(_la_dir, _iid + ".md"), "w") as _f:
+            _f.write(mk2(_iid, _iid.split("-")[-2], _lc, gp,
+                         ("claimed_by: %s\n" % _by) if _by else "", t="PDF-SEG-CONTEXT"))
+    _la_in = [parse(mk2("PDF-SEG-CONTEXT-U12S3-ravi-REG62", "ravi", "CLAIMABLE", gp, t="PDF-SEG-CONTEXT")),
+              parse(mk2("PDF-SEG-CONTEXT-U12S6-ravi-REG63", "ravi", "CLAIMABLE", gp, t="PDF-SEG-CONTEXT")),
+              parse(mk2("PDF-SEG-CONTEXT-U12S6-noema-REG63", "noema", "CLAIMABLE",
+                        [(1, "noema", "clean", "mintx", 10), (2, "ravi", "clean", "Ravi-Q", 40)],
+                        t="PDF-SEG-CONTEXT"))]
+    _la_out, _la_n = apply_local_ahead(_la_in, local_dir=_la_dir)
+    _sla, _, _ = count(_la_out, DEFAULT_SINCE)
+    ok14 = (_la_n == 1 and _sla["ravi"].get("claimable") == 1
+            and _sla["ravi"].get("submitted") == 1
+            and _sla["ravi"].get("local_ahead") == 1
+            and _sla["noema"].get("claimable") == 1
+            and not _sla["noema"].get("local_ahead"))
+    print("selftest A-1558 landing-lag local-ahead", "PASS" if ok14 else "FAIL", _la_n, _sla)
+    ok = ok and ok2 and ok3 and ok4 and ok5 and ok6 and ok7 and ok8 and ok9 and ok10 and ok11 and ok12 and ok987 and ok13 and ok14
     print("selftest", "PASS" if ok else "FAIL")
     return 0 if ok else 1
 
@@ -912,6 +987,7 @@ def main(argv):
     # "FETCH_HEAD" gave 1069 vs 450 instances, 14:28) -- pin the ref to one sha before reading anything.
     ref = pin_ref(ref)   # BACKLOG-W13: retry mid-rewrite FETCH_HEAD reads
     insts, head, led = load(ref)
+    insts, _ahead = apply_local_ahead(insts)  # A-1558 landing-lag guard
     sides, pairs, one = count(insts, since, fonts_of=git_fonts(ref))
     tot = led.get("totals", {})
     age = "?"
@@ -924,9 +1000,10 @@ def main(argv):
     else:
         print(line(sides, pairs, one, tot.get("stars", "?"), tot.get("graduated", "?"), age))
         # source line carries a sha: it belongs in the audit block, not Hadi's lines
-        print("audit: demand_stat fresh git %s %s; test instances minted since %s; approved = mint_critique.critique_ok (the picker gate, file order); duplicates (type+unit+input+aspect) minted once, stage = live copy; ready to pick = lane_wake.pickable_state (CLAIMABLE, no held_on/claimed_by, critique gate) and not lead-only (lead = main's queue, no lane picks it; UNIT-PDF counted in minted/approved/held), bad-font = audit subset of ready, good-font CLAIMABLE refused for self-pass: ravi %d · noema %d (counted in not ready yet)"
+        print("audit: demand_stat fresh git %s %s; test instances minted since %s; approved = mint_critique.critique_ok (the picker gate, file order); duplicates (type+unit+input+aspect) minted once, stage = live copy; ready to pick = lane_wake.pickable_state (CLAIMABLE, no held_on/claimed_by, critique gate) and not lead-only (lead = main's queue, no lane picks it; UNIT-PDF counted in minted/approved/held), bad-font = audit subset of ready, good-font CLAIMABLE refused for self-pass: ravi %d · noema %d (counted in not ready yet); landing-lag local-ahead (git CLAIMABLE, lane already claimed locally, counted at real stage): ravi %d · noema %d"
               % (head[0] if head else "?", head[1][11:16] if len(head) > 1 else "", since[11:16] + "Z",
-                 sides["ravi"].get("self_pass_refused", 0), sides["noema"].get("self_pass_refused", 0)))
+                 sides["ravi"].get("self_pass_refused", 0), sides["noema"].get("self_pass_refused", 0),
+                 sides["ravi"].get("local_ahead", 0), sides["noema"].get("local_ahead", 0)))
     return 0
 
 

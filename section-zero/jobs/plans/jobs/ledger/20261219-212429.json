@@ -1,0 +1,375 @@
+[
+ {
+  "job_id": "A1535-C75-MULTIRIG",
+  "author": "ravi",
+  "files": [
+   "core/jobs/jobs.py",
+   "core/jobs/mint_critique.py",
+   "core/pdf/arrow_overlay.py",
+   "hq/_workclaims/jobs-engine.lock",
+   "job_types/INDEX.md",
+   "job_types/_claims/locks/PDF-PANEL-IMAGE.fix.v14.lock",
+   "job_types/_skills/PDF-PANEL-IMAGE.skill.md",
+   "job_types/pdf/PDF-PANEL-IMAGE.md"
+  ],
+  "deletes": [],
+  "lines_added": 343,
+  "lines_removed": 61,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C75 counted-overlay mint gate + multi-rig arrow_overlay v2 + PDF-PANEL-IMAGE v15 (A-1527/A-1528/A-1531/A-1535/A-1541): thirteen-arrow brief counted-empty and phantom overlay targets flag/refuse at mint, one counted entry draws rig_arrow_count per rig",
+  "enqueued_at": 1797732666.471283
+ },
+ {
+  "job_id": "ENG-critique-02141910",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-IMAGE-U8S1-pool-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 13,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-SEG-IMAGE-U8S1-pool-PROD",
+  "enqueued_at": 1797732862.9610686
+ },
+ {
+  "job_id": "ENG-critique-02142330",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-IMAGE-U9S1-pool-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 13,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-SEG-IMAGE-U9S1-pool-PROD",
+  "enqueued_at": 1797732864.8711429
+ },
+ {
+  "job_id": "ENG-critique-02142569",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-IMAGE-U11S1-pool-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-SEG-IMAGE-U11S1-pool-PROD",
+  "enqueued_at": 1797732867.5557048
+ },
+ {
+  "job_id": "ENG-critique-02155000",
+  "author": "ravi",
+  "files": [
+   "job_instances/ASSET-PLAN-U8-pool-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: ASSET-PLAN-U8-pool-PROD",
+  "enqueued_at": 1797732956.9523137
+ },
+ {
+  "job_id": "ENG-critique-02155830",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-ASSEMBLE-U7-pool-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-ASSEMBLE-U7-pool-PROD",
+  "enqueued_at": 1797732968.8753297
+ },
+ {
+  "job_id": "SPRINT-2041-DEMAND-BOUND",
+  "author": "ravi",
+  "files": [
+   "core/jobs/demand_stat.py"
+  ],
+  "deletes": [],
+  "lines_added": 84,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "demand_stat worst-case bound inside 60s sprint timeout: batch deadline 30s, pin refetch cap 15s",
+  "enqueued_at": 1797732979.7711952
+ },
+ {
+  "job_id": "ENG-critique-02162696",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-ASSEMBLE-U10-pool-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-ASSEMBLE-U10-pool-PROD",
+  "enqueued_at": 1797732991.562637
+ },
+ {
+  "job_id": "ENG-critique-02163349",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-ASSEMBLE-U12-pool-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-ASSEMBLE-U12-pool-PROD",
+  "enqueued_at": 1797732996.167446
+ },
+ {
+  "job_id": "ENG-critique-02163764",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-ASSEMBLE-U13-pool-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-ASSEMBLE-U13-pool-PROD",
+  "enqueued_at": 1797733002.3607433
+ },
+ {
+  "job_id": "ENG-critique-02170254",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-IMAGE-U7S1-pool-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-SEG-IMAGE-U7S1-pool-PROD",
+  "enqueued_at": 1797733032.067409
+ },
+ {
+  "job_id": "ENG-critique-02171457",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-IMAGE-U7S2-pool-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-SEG-IMAGE-U7S2-pool-PROD",
+  "enqueued_at": 1797733036.3753223
+ },
+ {
+  "job_id": "ENG-critique-02171804",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-IMAGE-U7S3-pool-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-SEG-IMAGE-U7S3-pool-PROD",
+  "enqueued_at": 1797733042.3474412
+ },
+ {
+  "job_id": "ENG-critique-02172521",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-IMAGE-U7S4-pool-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-SEG-IMAGE-U7S4-pool-PROD",
+  "enqueued_at": 1797733052.7438598
+ },
+ {
+  "job_id": "ENG-critique-02173513",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-IMAGE-U8S1-pool-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-SEG-IMAGE-U8S1-pool-PROD",
+  "enqueued_at": 1797733064.3435106
+ },
+ {
+  "job_id": "ENG-critique-02174660",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-IMAGE-U9S1-pool-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-SEG-IMAGE-U9S1-pool-PROD",
+  "enqueued_at": 1797733074.066171
+ },
+ {
+  "job_id": "ENG-critique-02175675",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-IMAGE-U11S1-pool-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-SEG-IMAGE-U11S1-pool-PROD",
+  "enqueued_at": 1797733079.6824765
+ },
+ {
+  "job_id": "TLDR-2117p",
+  "author": "ravi",
+  "files": [
+   "core/jobs/demand_stat.py",
+   "core/jobs/jobs.py",
+   "core/jobs/lane_wake.py",
+   "hq/_workclaims/jobs-engine.lock",
+   "hq/_workclaims/lane-wake.lock"
+  ],
+  "deletes": [],
+  "lines_added": 16,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "A-1555 pickup: prose-hold gate in readiness+pickable_state+demand_stat (R59 HELD-after-critique released CLAIMABLE, claimed, hold landed 1min later); lane_wake selftest 291/291, demand plant PASS",
+  "enqueued_at": 1797733095.5575871
+ },
+ {
+  "job_id": "ENG-invalidate-02185102",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U6S1P1-pool-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine invalidate: PDF-PANEL-IMAGE-U6S1P1-pool-PROD, PDF-SEG-IMAGE-U6S1-pool-PROD",
+  "enqueued_at": 1797733138.7509453
+ },
+ {
+  "job_id": "ENG-critique-21190487",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-IMAGE-U11S1-pool-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-SEG-IMAGE-U11S1-pool-PROD",
+  "enqueued_at": 1797733153.556122
+ },
+ {
+  "job_id": "ENG-invalidate-02192765",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-ASSEMBLE-U7-pool-PROD.md",
+   "job_instances/PDF-PANEL-IMAGE-U7S1P1-pool-PROD.md",
+   "job_instances/PDF-SEG-IMAGE-U11S1-pool-PROD.md",
+   "job_instances/PDF-SEG-IMAGE-U7S1-pool-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine invalidate: PDF-ASSEMBLE-U7-pool-PROD, PDF-PANEL-IMAGE-U7S1P1-pool-PROD, PDF-SEG-IMAGE-U11S1-pool-PROD, PDF-SEG-IMAGE-U7S1-pool-PROD",
+  "enqueued_at": 1797733182.4758997
+ },
+ {
+  "job_id": "SWEEP-2124",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261219-2110-resp.md",
+   "hq/lane_wakeup/Context/20261219-2110.md",
+   "hq/lane_wakeup/Production/20261219-2109-resp.md",
+   "hq/lane_wakeup/Production/20261219-2109.md",
+   "hq/lane_wakeup/TestB/20261219-2109-resp.md",
+   "hq/team_ravi/context-20261219-2117__context__2117.md",
+   "hq/team_ravi/manifesto-20261219-2109__manifesto__2109.md",
+   "hq/team_ravi/production-20261219-2117__production__2117.md",
+   "hq/team_ravi/testb-20261219-2121__testb__2121.md"
+  ],
+  "deletes": [],
+  "lines_added": 176,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 9 drifted text files"
+ }
+]

@@ -530,6 +530,8 @@ def pickable_state(fm, run_kind=None, grads=None, holds=None):
     version-refused work (Learning was offered PDF-ASSEMBLE-U6-ravi-REG1, BLOCKED then HELD A-138)."""
     if fm.get("lifecycle") != "CLAIMABLE": return f"lifecycle {fm.get('lifecycle')}"
     if fm.get("held_on"): return "held_on set"
+    _ph = jobs.prose_hold_reason(fm)  # A-1555: hold in objective/critique prose only
+    if _ph: return "prose hold (not claimable): " + _ph
     if fm.get("claimed_by"): return "already claimed"
     # C208 picker second door (n-3148): mint now refuses a reviewer-role
     # round whose type contract names chain_makers with the mark empty,
@@ -711,6 +713,13 @@ def critique_job_text(n, iid, lane, side, fm=None):
         # offer-print time; a moved pass is named, never re-offered.
         _owed = _mc.critique_needed(_f)
         if _owed != n:
+            _lc = str(_f.get("lifecycle") or "").strip()
+            if _lc and _lc not in _mc.CRITIQUE_LIFECYCLES:
+                # Cancelled-pair race (TestB 20:27): snapshot offered the pass,
+                # pair cancelled before print. Name it, never re-offer.
+                return (f"CRITIQUE JOB STALE: {iid} is {_lc}, out of the critique pool; "
+                        f"do not record pass {n}. Re-run lane_wake.py --claim to take the next pick.\n"
+                        f"  report: picked: CRITIQUE-STALE {iid} {_lc} since offer, pass {n} not recorded")
             return (f"CRITIQUE JOB STALE: pass {n} on {iid} already recorded "
                     f"(pass {_owed} owed next); do not record pass {n}. "
                     f"Re-run lane_wake.py --claim to take the next pick.\n"
@@ -1926,6 +1935,9 @@ def selftest():
         and "critique gate" in _ref[0][1]; ok += 1  # 63a claim SystemExit on top skips to next, never rc=1 (A-414/A-415)
     _ch, _cfm, _ref = claim_first(_ord, lambda c: None, lambda c: (_ for _ in ()).throw(SystemExit("no")))
     assert _ch is None and _cfm is None and len(_ref) == 3; ok += 1  # 63b every claim refused = none, each named
+    assert pickable_state({"lifecycle": "CLAIMABLE", "objective": "x. HELD after critique: U9 paused"}) and \
+        pickable_state({"lifecycle": "CLAIMABLE", "critique": [{"note": "HELD next on pause, not claimable"}]}) and \
+        pickable_state({"lifecycle": "CLAIMABLE", "objective": "ordinary round"}) is None; ok += 1  # A-1555 prose hold refused, clean offered
     assert pickable_state({"lifecycle": "CLAIMABLE", "run_kind": "test", "critique": []}) and \
         pickable_state({"lifecycle": "CLAIMABLE"}) is None; ok += 1  # 63c claim-time refusal reuses pickable_state
     record_release("T-U1-ravi-R1", "sprint", path=_lp, now=1200.0)
@@ -2551,6 +2563,9 @@ def selftest():
     assert "--fallback" in critique_job_text(2, "APD-ravi-R1", "Reviews", "ravi", fm=_afm); ok += 1
     _stale = critique_job_text(1, "APD-ravi-R1", "Context", "ravi", fm=_afm)  # A-740 plant: pass1 already on file
     assert "already recorded" in _stale and "--pass 1" not in _stale and "pass 2 owed" in _stale, _stale; ok += 1
+    _dead = critique_job_text(2, "APD-ravi-R1", "Reviews", "ravi", fm=dict(_afm, lifecycle="CANCELLED"))
+    assert "CANCELLED" in _dead and "do not record" in _dead and "--pass 2" not in _dead, _dead; ok += 1  # cancelled-pair race recheck
+    assert critique_cands([("p", dict(_afm, lifecycle="CANCELLED"), "")], "Reviews", "ravi") == []; ok += 1
     # A-1049 plant: UNIT-PDF v11 named lane lead/[lead] (main never consumes lane work), so
     # Context/builder lanes starved beside unpickable parents (Context 2110 picked none).
     # Read the REAL type files: a CLAIMABLE UNIT-PDF instance carrying the type's lanes must

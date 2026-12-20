@@ -228,6 +228,12 @@ critique:
   verdict: flagged
   note: 'Production 2012 pass1: audit p0 clean exit0 but instance type_version14/graduated12 vs current PDF-ASSEMBLE v16 graduated16, objective still v13, STANDARDS pin 51d0bd76 drifted to 02ed877b, target dir/panel_map.json absent; deps SEGMENT+SEG-IMAGE S1-S7 all DONE production, 8/8 segment/page pins match, panel_count sum16, pending score pin sha recomputes, held_on exact C173. Delete+remint at v16 only after C173 release, never hand-patch; audit must flag stale type_version/STANDARDS drift/missing panel_map pre-create (A-1533 class on U12).'
   side: ravi
+- pass: 2
+  by: ravi-critic2105b
+  at: '2026-12-20T02:16:33+00:00'
+  verdict: clean
+  note: 'pass2 distinct critic: mint_critique audit clean HELD; read objective (distinct unit/segment production reservoir, no duplicate) and held_on (exact named hold: ASSET-PLAN v21 unproven vs graduated v20, or C173 calibration hold plus listed not-DONE dependencies where named); priority/pool as minted, HELD not claimable'
+  side: ravi
 ---
 # PDF-ASSEMBLE — Assemble unit PDF
 ## 1. Start

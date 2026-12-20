@@ -1010,6 +1010,48 @@ def write(path, fm, body):
             _dv = fm.get(_dk)
             if _dv is not None and _dv != "" and not (isinstance(_dv, int) and not isinstance(_dv, bool) and _dv > 0):
                 raise SystemExit(f"{fm.get('instance_id')}: {_dk} {_dv!r} is not a positive integer \u2014 panel/PDF checks compare it raw, so garbage fakes or voids the dimension/page/segment proof; restamp it at mint or clear it so the mark is readable")
+    # GAPS-2036 C064/C110: file-path marks readable at write().
+    # Census 2026-12-19 20:36: 1281 instances; draft_file 372,
+    # unit_dir 345, standards_file 314, pdf_file/record_file 235,
+    # context_pack 226, image/provenance/prompt/brief_file 215 each,
+    # +30 smaller path fields = ~4800 marks, every one a string
+    # (image/provenance_files string-or-list) -- clean by convention
+    # only. Planted write() draft_file 123/[], unit_dir {},
+    # standards_file True, pdf_file 1.5, context_pack 42,
+    # image_file [..], segments_file 0, checklist_file {},
+    # panel_map_file 7, unit_pdf False, image_files 123/[123],
+    # provenance_files {}, pages_files "x" all landed 15/15: checks
+    # open the fill raw, so a non-string path crashes or voids the
+    # input/output proof (stream 3 pickup, 4 review). C064 already
+    # PARTIAL. Absent/None/empty allowed. Repair = restamp or clear.
+    if isinstance(fm, dict) and "lifecycle" in fm:
+        for _fk in ("draft_file", "unit_dir", "standards_file", "pdf_file",
+                    "record_file", "context_pack", "image_file",
+                    "provenance_file", "prompt_file", "brief_file",
+                    "segments_file", "checklist_file", "render_file",
+                    "panel_map_file", "unit_pdf", "asset_registry",
+                    "registry_file", "prev_unit_dir", "pdf_score_file",
+                    "source_pdf", "new_pdf", "before_file", "pack_pdf",
+                    "final_pdf", "status_file", "tldr_file",
+                    "response_file", "report_file", "brief_dir",
+                    "render_prefix", "panel_list", "overlay_spec_file",
+                    "overlay_record_file", "legibility_checklist",
+                    "legibility_note", "unit_transcript", "asset_plan",
+                    "pdf_path", "asset_path", "evidence_path",
+                    "build_entry", "verdict_ref", "source_consolidation",
+                    "new_consolidation", "pages_file", "panel_map",
+                    "assemble_record", "composition_ref",
+                    "overlay_mask_file", "plate_file", "video_json"):
+            _fv = fm.get(_fk)
+            if _fv is not None and _fv != "" and not (isinstance(_fv, str) and _fv.strip()):
+                raise SystemExit(f"{fm.get('instance_id')}: {_fk} {_fv!r} is not a path string \u2014 checks open the fill raw, so garbage crashes or voids the input/output proof; restamp it at mint or clear it so the path mark is readable")
+        for _fk in ("image_files", "provenance_files"):
+            _fv = fm.get(_fk)
+            if _fv is not None and _fv != "" and not ((isinstance(_fv, str) and _fv.strip()) or (isinstance(_fv, list) and all(isinstance(_x, str) and _x.strip() for _x in _fv))):
+                raise SystemExit(f"{fm.get('instance_id')}: {_fk} {_fv!r} is not a path list \u2014 checks open each fill raw, so garbage crashes or voids the input proof; restamp it at mint or clear it so the path mark is readable")
+        _fv = fm.get("pages_files")
+        if _fv is not None and _fv != "" and not (isinstance(_fv, list) and all(isinstance(_x, str) and _x.strip() for _x in _fv)):
+            raise SystemExit(f"{fm.get('instance_id')}: pages_files {_fv!r} is not a path list \u2014 checks open each fill raw, so garbage crashes or voids the input proof; restamp it at mint or clear it so the path mark is readable")
     # GAPS-0036 C110: unknown lifecycle never lands through the engine.
     # Census 2026-12-18 00:36: 1021 instances, 1 PUSH80-BUILT
     # (PDF-ASSEMBLE-U11-ravi-PUSH80, hand-written) -- no OK_NEXT exit, so
@@ -2409,13 +2451,20 @@ def self_id_refusals(iid, fm):
                   if not (m == iid or m.startswith(iid + "-") and not re.match(r"-R\d", m[len(iid):]))})
     return [f"names other instance {b} (own id {iid})" for b in bad]
 
-MINT_AUDIT_CODES = ("C51", "C9", "C46", "C15", "C2", "C5", "C17", "C74")
+MINT_AUDIT_CODES = ("C51", "C9", "C46", "C15", "C2", "C5", "C17", "C74", "C75")
 def mint_audit_refusals(iid, fm):
     try:
         import mint_critique as _mc
     except Exception:
         return []
-    if str(fm.get("run_kind") or "").strip() != "test" or fm.get("type_id") not in _mc.PDF_TYPES:
+    # C75 (A-1528/A-1535): a thirteen-arrow panel mint with counted []
+    # (or phantom overlay targets) is refused at mint for production too,
+    # not only test rounds; other codes keep the test-only scope.
+    _prod75 = (str(fm.get("run_kind") or "").strip() != "test"
+               and fm.get("type_id") == "PDF-PANEL-IMAGE")
+    if fm.get("type_id") not in _mc.PDF_TYPES:
+        return []
+    if str(fm.get("run_kind") or "").strip() != "test" and not _prod75:
         return []
     _fm = dict(fm); _fm["instance_id"] = iid
     try:
@@ -2423,7 +2472,8 @@ def mint_audit_refusals(iid, fm):
         found = _mc.audit(iid, _fm, {iid: _fm}, tv)
     except Exception as e:
         return [f"audit crashed: {e!r}"]
-    return [f"{c}:{t}" for c, t, *_ in found if c in MINT_AUDIT_CODES]
+    codes = ("C75",) if _prod75 else MINT_AUDIT_CODES
+    return [f"{c}:{t}" for c, t, *_ in found if c in codes]
 
 
 # MINT-0005 (Hadi 2026-12-17 00:05, root cause): mint wrote the instance
@@ -2654,6 +2704,27 @@ def release_graduated(grad=None, holds=None, insts=None):
     LAST_RELEASED = list(out)
     return out
 
+_PROSE_HOLD_RE = None
+def prose_hold_reason(fm):
+    """A-1555 (Context 2101): R59 minted with the hold only in prose --
+    objective 'HELD after critique: U9 PDF build paused...' and critique
+    'HELD next on U9 sketch pause, not claimable', held_on empty -- so
+    readiness released both copies CLAIMABLE 21:02:50, Context claimed
+    21:03:22, hold landed 21:04:37, wake burned. A prose hold is a hold:
+    readiness must not release it and the picker must not offer it.
+    Scans objective + critique notes only (never the type body)."""
+    global _PROSE_HOLD_RE
+    if _PROSE_HOLD_RE is None:
+        import re as _re
+        _PROSE_HOLD_RE = _re.compile(r"HELD after critique|HELD next on|not claimable", _re.I)
+    texts=[str(fm.get("objective") or "")]
+    for c in fm.get("critique") or []:
+        if isinstance(c, dict): texts.append(str(c.get("note") or ""))
+    for x in texts:
+        m=_PROSE_HOLD_RE.search(x)
+        if m: return x[max(0,m.start()):m.start()+120].strip()
+    return ""
+
 def readiness(root="."):
     _all = list(all_inst())
     release_graduated(insts=_all)   # MAIN-1945p: one read pass; released fms are mutated in place, the loop below sees PENDING
@@ -2695,6 +2766,11 @@ def readiness(root="."):
                 move(fm, "HELD", "held_on non-input: " + held, held_on=held); write(p, fm, body)
             continue
         if fm["lifecycle"] == "HELD" and not held:
+            continue
+        _ph = prose_hold_reason(fm)
+        if _ph:  # A-1555: prose hold, held_on empty -- never CLAIMABLE
+            if fm["lifecycle"] == "PENDING":
+                move(fm, "HELD", "prose hold: " + _ph, held_on=_ph); write(p, fm, body)
             continue
         if not critique_gate_ok(fm):
             # MINTCRIT gate (Hadi 01:30): inputs ready but <2 critique passes -> stays PENDING/HELD;
@@ -5071,6 +5147,19 @@ def selftest():
     assert not os.path.exists(_wp41); ok += 1  # refusals wrote nothing
     write(_wp41, dict(_own, side="ravi", run_kind="test", width=1920, height=1080, std_min=12, expected_pages=4, segment_index=2), "body"); ok += 1  # dimension marks land
     write(_wp41, dict(_own, side="ravi", run_kind="test", width=None, expected_pages="", segment_index=None), "body"); ok += 1  # absent/None/empty lands
+    # GAPS-2036 C064/C110: file-path marks readable at write()
+    _wp42 = os.path.join(_tf.mkdtemp(), "PATHMARK.md")
+    for _bad in ({"draft_file": 123}, {"draft_file": []}, {"unit_dir": {}},
+                 {"standards_file": True}, {"pdf_file": 1.5},
+                 {"context_pack": 42}, {"image_file": ["a.png"]},
+                 {"segments_file": 0}, {"checklist_file": {}},
+                 {"panel_map_file": 7}, {"unit_pdf": False},
+                 {"image_files": 123}, {"image_files": [123]},
+                 {"provenance_files": {}}, {"pages_files": "pages.json"}):
+        ok += expect_fail(write, _wp42, dict(_own, side="ravi", run_kind="test", **_bad), "body")  # garbage path refused
+    assert not os.path.exists(_wp42); ok += 1  # refusals wrote nothing
+    write(_wp42, dict(_own, side="ravi", run_kind="test", draft_file="plans/x/draft.json", unit_dir="plans/context/units/unit-09", image_files='["a.png"]', pages_files=[], provenance_files=["a.provenance.json"]), "body"); ok += 1  # path marks land
+    write(_wp42, dict(_own, side="ravi", run_kind="test", draft_file=None, unit_dir="", image_files=None), "body"); ok += 1  # absent/None/empty lands
     # C208 mint bind plants: reviewer-role round naming chain_makers in
     # do_not_pick_when refuses empty/absent at mint, passes with makers;
     # reviewer type declaring it in instance_fill (LEGIBILITY shape)

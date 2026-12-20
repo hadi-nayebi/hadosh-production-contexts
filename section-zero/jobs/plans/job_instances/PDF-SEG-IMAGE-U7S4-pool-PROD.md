@@ -106,7 +106,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-IMAGE-U7S4-pool-PROD
 type_version: 12
-lifecycle: HELD
+lifecycle: INVALIDATED
 held_on: "C173 production hold on PDF-SEG-IMAGE (calibration vs approved U1-U5; release: current-version CAL scored by non-maker >=80 + fresh both-lead agreement) + depends_on_instances not DONE: PDF-PANEL-IMAGE-U7S4P9-pool-PROD,\n\
   \  PDF-PANEL-IMAGE-U7S4P10-pool-PROD, PDF-PANEL-IMAGE-U7S4P11-pool-PROD, PDF-PANEL-IMAGE-U7S4P12-pool-PROD"
 objective: 'PDF-SEG-IMAGE v12 production reservoir unit-07 S4 panels P9,P10,P11,P12: no production segment-image instance (only test/REG or none; U7S4 none at all). C173 production hold active (production_holds.json,
@@ -186,6 +186,7 @@ history:
 - '2026-12-17T19:56:55+00:00 HELD->ESCALATED producer held twice: PDF-PANEL-IMAGE-U7S4P9-pool-PROD,PDF-PANEL-IMAGE-U7S4P10-pool-PROD,PDF-PANEL-IMAGE-U7S4P11-pool-PROD,PDF-PANEL-IMAGE-U7S4P12-pool-PROD'
 - "2026-12-18T08:08:56+00:00 ESCALATED->HELD C173 production hold on PDF-SEG-IMAGE (calibration vs approved U1-U5; release: current-version CAL scored by non-maker >=80 + fresh both-lead agreement) + depends_on_instances\
   \ not DONE: PDF-PANEL-IMAGE-U7S4P9-pool-PROD,\n  PDF-PANEL-IMAGE-U7S4P10-pool-PROD, PDF-PANEL-IMAGE-U7S4P11-pool-PROD, PDF-PANEL-IMAGE-U7S4P12-pool-PROD"
+- 2026-12-20T02:23:56+00:00 HELD->INVALIDATED upstream PDF-PANEL-IMAGE-U7S4P9-pool-PROD invalidated
 chain_strikes: 0
 rehold_ack:
 - PDF-PANEL-IMAGE-U7S4P9-pool-PROD
@@ -203,7 +204,8 @@ critique:
   by: ravi-critic2105b
   at: '2026-12-20T02:17:25+00:00'
   verdict: clean
-  note: 'pass2 distinct critic: mint_critique audit clean HELD; read objective (distinct unit/segment production reservoir, no duplicate) and held_on (exact named hold: ASSET-PLAN v21 unproven vs graduated v20, or C173 calibration hold plus listed not-DONE dependencies where named); priority/pool as minted, HELD not claimable'
+  note: 'pass2 distinct critic: mint_critique audit clean HELD; read objective (distinct unit/segment production reservoir, no duplicate) and held_on (exact named hold: ASSET-PLAN v21 unproven vs graduated
+    v20, or C173 calibration hold plus listed not-DONE dependencies where named); priority/pool as minted, HELD not claimable'
   side: ravi
 ---
 

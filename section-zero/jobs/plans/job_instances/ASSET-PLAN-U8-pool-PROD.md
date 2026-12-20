@@ -175,6 +175,12 @@ critique:
   verdict: clean
   note: 'pass1 checked twice: (1) stamped PDF sha256 prefix in fill matches STAMPS.md row and file bytes, pdf_pages=pdfinfo, beat_ids are the locked transcript table rows, registry is canonical entries shape, source pins are git hash-object of the four inputs; (2) mint_critique audit --ids clean p0, one production pool side=pool priority 2, held_on is exact: ASSET-PLAN v21 unproven (graduated v20) so HELD until readiness releases, not CLAIMABLE yet; pass2 owed from a distinct stream'
   side: ravi
+- pass: 2
+  by: ravi-critic2105b
+  at: '2026-12-20T02:15:49+00:00'
+  verdict: clean
+  note: 'pass2 distinct critic: mint_critique audit clean HELD; read objective (distinct unit/segment production reservoir, no duplicate) and held_on (exact named hold: ASSET-PLAN v21 unproven vs graduated v20, or C173 calibration hold plus listed not-DONE dependencies where named); priority/pool as minted, HELD not claimable'
+  side: ravi
 minted_by: ''
 held_count: 1
 history:

@@ -50,6 +50,7 @@ KNOWN_LIFECYCLES = OPEN | {"CLAIMED", "RUNNING", "SUBMITTED", "SEALED", "IN_REVI
                            "DONE", "CONDENSED", "KILLED", "INVALIDATED",
                            "CANCELLED", "REJECTED"}
 MIN_PASSES = 2                       # Hadi 01:30 "at least iterated twice"
+CRITIQUE_LIFECYCLES = ("PENDING", "HELD", "CLAIMABLE")  # only these owe/record critique
 V44_FONT = "PatrickHand-Regular"     # STANDARDS V44 caption_font (FONT-0110)
 # STAMPFIX-1400 (A-294, Ravi proposal r-1908, Noema view owed): Hadi stamps a
 # unit once, so the unit-level files his stamp writes are ONE canonical copy
@@ -335,6 +336,14 @@ def critique_needed(fm):
     Other run_kinds (adopted/typo) owe nothing here; C15 owns the typo."""
     if str(fm.get("run_kind", "")).strip() not in ("test", "production"):
         return 0
+    # Cancelled-pair race (TestB 2026-12-19 20:27): picker offered CRITIQUE
+    # from a snapshot taken before the pair was CANCELLED. A round outside
+    # the critique states owes nothing, so the offer-print recheck and
+    # may_record both refuse instead of burning a lane wake / stamping a
+    # dead round. Absent lifecycle (plants, pre-stamp mints) still owes.
+    _lc = str(fm.get("lifecycle") or "").strip()
+    if _lc and _lc not in CRITIQUE_LIFECYCLES:
+        return 0
     if critique_ok(dict(fm, run_kind="test")):
         return 0
     ps = own_passes(fm)  # A-987: inherited redo stamps never open the gate
@@ -369,6 +378,9 @@ def may_record(fm, n, by, by_side="", fallback=False):
     is accepted for legacy callers and changes nothing."""
     if n < 1:
         return False, "pass numbers start at 1"
+    _lc = str(fm.get("lifecycle") or "").strip()
+    if _lc and _lc not in CRITIQUE_LIFECYCLES:
+        return False, f"pass {n} refused: round is {_lc}, out of the critique pool (cancelled-pair race recheck)"
     owed = critique_needed(fm) or (max([int(p["pass"]) for p in own_passes(fm)] or [0]) + 1)
     if n < owed:
         return False, f"pass {n} refused: already recorded (pass {owed} is owed next); a re-recorded pass is not a second look"
@@ -2438,6 +2450,56 @@ def audit(iid, fm, cache, tv):
         except Exception as _ex74:
             f.append(("C74", f"fill-identity gate unavailable: {_ex74!r}",
                       "fix mint_input_gate import; identity unchecked is not clean"))
+    # C75 counted-overlay bind (A-1527/A-1528/A-1531/A-1535/A-1541,
+    # R56/R57): briefs naming thirteen-arrow (rig_arrow_count) rigs minted
+    # counted_overlays=[] -- the generator counts 10-16, workers rightly
+    # BLOCKED 3 of 4 copies, and the counted-empty target_files still
+    # listed overlay-spec/record (phantom submit, seal exit34). Ready_when
+    # (type v15): a brief/prompt naming the counted element mints exactly
+    # one counted entry (multi-rig overlay draws the standard per rig) with
+    # prompt_strike substrings; counted-empty mints list no overlay
+    # spec/record targets. Open rounds only; closed copies are evidence.
+    if lc in OPEN and t == "PDF-PANEL-IMAGE":
+        _counted75 = fm.get("counted_overlays")
+        _texts75 = []
+        for _k75 in ("brief_file", "prompt_file"):
+            _p75 = str(fm.get(_k75) or "")
+            for _cand75 in (_p75, os.path.join(ROOT, _p75), os.path.join(PLANS, _p75)):
+                if _p75 and os.path.isfile(_cand75):
+                    try:
+                        _texts75.append(open(_cand75, encoding="utf-8", errors="replace").read())
+                    except OSError:
+                        pass
+                    break
+        _blob75 = "\n".join(_texts75)
+        _named75 = bool(re.search(r"\b(?:thirteen|13)[-\s]arrows?\b|rig_arrow_count",
+                                  _blob75, re.I))
+        if _named75 and not _counted75:
+            f.append(("C75", "brief/prompt names thirteen-arrow (rig_arrow_count) rigs but counted_overlays is empty: generator cannot place the exact per-rig count",
+                      "delete both copies; remint with counted_overlays=[{element: arrow, count_key: rig_arrow_count}] + prompt_strike substrings (multi-rig overlay draws the standard per rig), never hand-repair"))
+        if not _counted75:
+            _phantom75 = sorted({os.path.basename(str(x)) for x in
+                                 list(fm.get("target_files") or []) + list(fm.get("may_create_paths") or [])
+                                 if os.path.basename(str(x)) in ("overlay-spec.json", "overlay-record.json")})
+            if _phantom75:
+                f.append(("C75", f"counted_overlays empty but target_files/may_create_paths list {_phantom75}: phantom submit, nothing produces them",
+                          "delete both copies; remint counted-empty without overlay-spec/record targets, or counted with the entry that produces them, never hand-repair"))
+        if _counted75:
+            _bad75 = []
+            if str(fm.get("ref_kind") or "") != "draft_brief":
+                _bad75.append(f"ref_kind {fm.get('ref_kind')!r} (counted draw is draft_brief only)")
+            if not isinstance(_counted75, list) or len(_counted75) != 1:
+                _bad75.append("counted_overlays is not exactly one entry")
+            elif isinstance(_counted75[0], dict) and _counted75[0].get("count_key") != fm.get("count_key"):
+                _bad75.append(f"entry count_key {_counted75[0].get('count_key')!r} != count_key fill {fm.get('count_key')!r}")
+            _strike75 = fm.get("prompt_strike") or []
+            if not _strike75:
+                _bad75.append("prompt_strike empty (counted clause would be generated, then drawn again)")
+            elif _blob75 and any(str(s) not in _blob75 for s in _strike75):
+                _bad75.append("prompt_strike clause is not an exact substring of brief/prompt")
+            if _bad75:
+                f.append(("C75", "counted_overlays mint is not drawable: " + "; ".join(_bad75),
+                          "delete both copies; remint one counted entry, count_key bound, prompt_strike exact substrings, never hand-repair"))
     # C72 standards_ids = whole pinned groups (A-1316 REG30, see
     # standards_doc): a minted standards_ids that is a proper subset of
     # the pinned file's standards_groups (or carries invented/duplicate
@@ -2552,6 +2614,16 @@ def selftest():
         {"pass": 2, "by": "Context-1900", "verdict": "clean", "note": "p2"}])) == 0)
     chk("production critique_ok grandfather kept", critique_ok(prod))
     chk("production pass 1 recordable", may_record(prod, 1, "ravi-mint", by_side="ravi")[0])
+    # Cancelled-pair race plants (TestB 2026-12-19 20:27): a round cancelled
+    # after the picker snapshot owes nothing and refuses recording; live
+    # critique states unchanged.
+    for _dead in ("CANCELLED", "INVALIDATED", "KILLED", "REJECTED", "DONE", "CLAIMED"):
+        _dfm = {"run_kind": "test", "lifecycle": _dead, "critique": []}
+        chk(f"{_dead} owes no critique", critique_needed(_dfm) == 0)
+        chk(f"{_dead} critique record refused", not may_record(_dfm, 1, "ravi-critic", by_side="ravi")[0])
+    for _live in CRITIQUE_LIFECYCLES:
+        chk(f"{_live} still owes pass 1",
+            critique_needed({"run_kind": "test", "lifecycle": _live, "critique": []}) == 1)
     # A-987 plants (REG11-R shape): redo inheriting the original's pass1/pass2
     # stamped before the redo existed never opens the gate; fresh passes
     # recorded on the redo itself do; owed restarts at pass 1 and pass 1 is
@@ -4619,6 +4691,38 @@ def selftest():
         bool(_c74(type_id="ASSET-ADOPT", plan_row="ADOPT-U10-STORYBOARD-V1-PDF",
                   objective="adopt ADOPT-U10-STORYBOARD-V2-PDF")))
     chk("C74 closed round exempt", not _c74(unit_num=9, lifecycle="INVALIDATED"))
+    # C75 plants (A-1527/A-1528/A-1531/A-1535 R56/R57 exact shape).
+    _d75 = tempfile.mkdtemp()
+    _brief75 = os.path.join(_d75, "P5.txt"); _prompt75 = os.path.join(_d75, "P5.prompt.txt")
+    open(_brief75, "w").write("two neighbouring thirteen-arrow local objects, more thirteen-arrow objects around them")
+    open(_prompt75, "w").write("a ring of thirteen-arrow local objects; no text")
+    _plain75 = os.path.join(_d75, "plain.txt")
+    open(_plain75, "w").write("a plain boat silhouette on calm water; no text")
+    def _c75(**over):
+        _fm = {"type_id": "PDF-PANEL-IMAGE", "lifecycle": "PENDING", "run_kind": "test",
+               "panel_id": "P5", "ref_kind": "draft_brief", "count_key": "rig_arrow_count",
+               "brief_file": _brief75, "prompt_file": _prompt75,
+               "counted_overlays": [], "prompt_strike": [],
+               "target_files": ["plans/job_instances/X-ravi-R58/P5-plate.png"],
+               "may_create_paths": []}
+        _fm.update(over)
+        return [m for c, m, *_ in audit("PDF-PANEL-IMAGE-U9S2P5-ravi-R58", _fm, {}, {}) if c == "C75"]
+    chk("C75 R56 shape thirteen-arrow brief + counted [] flagged", bool(_c75()))
+    chk("C75 phantom overlay targets with counted [] flagged",
+        bool(_c75(brief_file=_plain75, prompt_file=_plain75,
+                  target_files=["plans/job_instances/X-ravi-R58/overlay-spec.json",
+                                "plans/job_instances/X-ravi-R58/overlay-record.json"])))
+    chk("C75 counted multi-rig remint clean (entry+strike+overlay targets)",
+        not _c75(counted_overlays=[{"element": "arrow", "count_key": "rig_arrow_count"}],
+                 prompt_strike=["thirteen-arrow local objects"],
+                 target_files=["plans/job_instances/X-ravi-R58/overlay-spec.json",
+                               "plans/job_instances/X-ravi-R58/overlay-record.json"]))
+    chk("C75 counted-empty plain brief without overlay targets clean",
+        not _c75(brief_file=_plain75, prompt_file=_plain75))
+    chk("C75 counted with non-substring strike flagged",
+        bool(_c75(counted_overlays=[{"element": "arrow", "count_key": "rig_arrow_count"}],
+                  prompt_strike=["clause not in the prompt"])))
+    chk("C75 closed round exempt", not _c75(lifecycle="INVALIDATED"))
     # ASSET-ADOPT C3/C49/C66 false positives (A-1513/A-1515/A-1525):
     # per-side registry + asset role + side-name objective are type design.
     _asset_pair = {}

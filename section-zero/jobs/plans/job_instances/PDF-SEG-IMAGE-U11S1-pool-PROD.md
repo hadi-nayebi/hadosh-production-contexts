@@ -182,6 +182,31 @@ input_sha: 269c3bd129ce2aa4da9228fc057d34b567a76bd1
 held_count: 1
 history:
 - 2026-12-17T18:03:48+00:00 PLANNED->HELD minted
+critique:
+- pass: 1
+  by: ravi-critique2105
+  at: '2026-12-20T02:14:25+00:00'
+  verdict: clean
+  note: 'pass1: mint_critique audit clean p0; objective/held_on read, exact hold named, inputs pinned, reservoir HELD not claimable; pass2 owed distinct critic'
+  side: ravi
+- pass: 2
+  by: ravi-critic2105b
+  at: '2026-12-20T02:17:56+00:00'
+  verdict: clean
+  note: 'pass2 distinct critic: mint_critique audit clean HELD; read objective (distinct unit/segment production reservoir, no duplicate) and held_on (exact named hold: ASSET-PLAN v21 unproven vs graduated v20, or C173 calibration hold plus listed not-DONE dependencies where named); priority/pool as minted, HELD not claimable'
+  side: ravi
+- pass: 3
+  by: TestB
+  at: '2026-12-20T02:19:03+00:00'
+  verdict: flagged
+  note: 'pass3 (pass2 already recorded clean by ravi-critic2105b before this wake recorded; its note is generic and cites an ASSET-PLAN hold this instance does not carry): audit clean HELD p1, held_on C173 exact (production_holds active, reheld 2026-12-17), depends all DONE, draft panels P1,P2,P3 = panel_ids, 8/9 source pins = git hash-object; FLAGGED: STANDARDS.draft.json pin 51d0bd76 stale vs current 02ed877b (fills ppp4/1920x1080/std12 still match current V7/V8/V10) and type_version 12 superseded (type now v14, graduated v13; objective still argues v12 vs graduated v11) - at C173 release repin/remint at graduated version or worker seals BLOCKED on sha mismatch; mint_critique audit clean did not catch stale standards pin'
+  side: ravi
+- pass: 4
+  by: Context
+  at: '2026-12-20T02:23:26+00:00'
+  verdict: flagged
+  note: 'pass4 distinct critic: audit p3 clean HELD, held_on C173 exact, depends 4/4 DONE, draft panels P1,P2,P3=panel_ids, source pins 8/9 match git hash-object; FLAGGED repeat of pass3: STANDARDS.draft.json pin 51d0bd76 stale vs current 02ed877b and type_version 12 superseded (type v14 graduated v13, objective argues v12 vs graduated v11) - repin/remint at graduated version before C173 release or worker seals BLOCKED on sha mismatch; audit clean misses stale standards pin'
+  side: ravi
 ---
 
 # PDF-SEG-IMAGE — Place panels and letter balloons

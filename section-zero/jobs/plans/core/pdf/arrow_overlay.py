@@ -11,7 +11,14 @@ Video-agnostic: the count comes from a standards file key (e.g. rig_arrow_count 
 video's STANDARDS json), origin/camera/length from a per-panel spec. Nothing here names a
 video, unit or colour scheme beyond a generic palette the spec may override.
 
-Arrows are 3D direction vectors from one origin, projected through a pitched camera with
+Multi-rig (v2, A-1527/A-1535): a brief naming several counted rigs (a ring / neighbouring
+objects, each with the standard count) uses spec {"rigs": [{origin, pitch_deg, length_px,
+yaw_deg, directions, colors, shaft_px, head_px, glow}, ...]}; top-level keys are defaults
+each rig inherits. Every rig draws exactly the standard count from its own origin; check
+refuses a rig with any other count, a duplicated origin, or an arrow not starting at its
+rig origin. The single-origin spec {origin, ...} is one rig and old records still check.
+
+Arrows are 3D direction vectors from their rig origin, projected through a pitched camera with
 foreshortening, depth-sorted, shaded cone heads (standard V2: real 3D geometry, no flat fan).
 
 Commands
@@ -25,7 +32,7 @@ import argparse, hashlib, json, math, os, sys, tempfile
 from PIL import Image, ImageDraw, ImageFilter
 
 TOOL = "plans/core/pdf/arrow_overlay.py"
-VERSION = 1
+VERSION = 2
 SS = 2  # supersampling factor (deterministic)
 PALETTE = ["#f2f2f2", "#ff8fb1", "#6fe3e0", "#b9a3ff", "#7fb6ff", "#ffb35c", "#ffe27a",
            "#a8e66b", "#ff9a6b", "#d59cf5", "#5fd6c2", "#9fc4ff", "#ffc9a3"]
@@ -98,42 +105,63 @@ def shade(rgb, f):
 
 
 def build_record(spec, count, std_id, key, standards):
-    origin = spec.get("origin")
-    if not (isinstance(origin, list) and len(origin) == 2):
-        raise Refuse("spec.origin must be [x, y] in plate pixels")
-    pitch_deg = float(spec.get("pitch_deg", 25))
-    L = float(spec.get("length_px", 300))
-    dirs = spec.get("directions") or default_dirs(count)
-    if len(dirs) != count:
-        raise Refuse(f"spec gives {len(dirs)} directions; standard {key}={count}")
-    cols = spec.get("colors") or PALETTE
-    arrows = []
-    for i, d in enumerate(dirs):
-        d = norm(d)
-        tx, ty, dep = project(origin, d, L, math.radians(pitch_deg))
-        arrows.append({"i": i, "dir": [round(c, 6) for c in d], "tail_px": list(origin),
-                       "tip_px": [round(tx, 2), round(ty, 2)], "depth": round(dep, 6),
-                       "color": cols[i % len(cols)]})
+    rig_specs = spec.get("rigs") or [spec]
+    if not isinstance(rig_specs, list) or not rig_specs:
+        raise Refuse("spec.rigs must be a non-empty list of rig objects")
+    rigs, arrows, seen_origins = [], [], []
+    for ri, rs in enumerate(rig_specs):
+        if not isinstance(rs, dict):
+            raise Refuse(f"spec.rigs[{ri}] must be an object")
+        origin = rs.get("origin", spec.get("origin") if ri == 0 else None)
+        if not (isinstance(origin, list) and len(origin) == 2):
+            raise Refuse(f"spec.rigs[{ri}].origin must be [x, y] in plate pixels")
+        if list(origin) in seen_origins:
+            raise Refuse(f"spec.rigs[{ri}] origin {origin} duplicates an earlier rig origin")
+        seen_origins.append(list(origin))
+        pitch_deg = float(rs.get("pitch_deg", spec.get("pitch_deg", 25)))
+        L = float(rs.get("length_px", spec.get("length_px", 300)))
+        shaft = float(rs.get("shaft_px", spec.get("shaft_px", 5)))
+        head = float(rs.get("head_px", spec.get("head_px", 30)))
+        glow = bool(rs.get("glow", spec.get("glow", True)))
+        yaw = math.radians(float(rs.get("yaw_deg", 0)))
+        dirs = rs.get("directions") or default_dirs(count)
+        if len(dirs) != count:
+            raise Refuse(f"spec.rigs[{ri}] gives {len(dirs)} directions; standard {key}={count} per rig")
+        cols = rs.get("colors") or spec.get("colors") or PALETTE
+        rigs.append({"origin_px": list(origin), "pitch_deg": pitch_deg, "length_px": L,
+                     "shaft_px": shaft, "head_px": head, "glow": glow,
+                     "yaw_deg": float(rs.get("yaw_deg", 0)), "count": count})
+        for j, d in enumerate(dirs):
+            d = norm(d)
+            if yaw:
+                cy, sy = math.cos(yaw), math.sin(yaw)
+                d = norm([d[0] * cy - d[1] * sy, d[0] * sy + d[1] * cy, d[2]])
+            tx, ty, dep = project(origin, d, L, math.radians(pitch_deg))
+            arrows.append({"i": len(arrows), "rig": ri, "dir": [round(c, 6) for c in d],
+                           "tail_px": list(origin), "tip_px": [round(tx, 2), round(ty, 2)],
+                           "depth": round(dep, 6), "color": cols[j % len(cols)],
+                           "shaft_px": shaft, "head_px": head})
+    first = rigs[0]
     return {"tool": TOOL, "tool_version": VERSION, "element": spec.get("element", "arrow"),
             "standard": {"file": standards, "file_sha256": sha256f(standards), "id": std_id,
                          "key": key, "value": count},
-            "origin_px": list(origin), "pitch_deg": pitch_deg, "length_px": L,
-            "shaft_px": float(spec.get("shaft_px", 5)), "head_px": float(spec.get("head_px", 30)),
-            "glow": bool(spec.get("glow", True)), "count": len(arrows), "arrows": arrows}
-
+            "origin_px": first["origin_px"], "pitch_deg": first["pitch_deg"],
+            "length_px": first["length_px"], "shaft_px": first["shaft_px"],
+            "head_px": first["head_px"], "glow": first["glow"],
+            "rigs": rigs, "count_per_rig": count, "count": len(arrows), "arrows": arrows}
 
 def render(plate_path, rec):
     base = Image.open(plate_path).convert("RGB")
     W, H = base.size
     layer = Image.new("RGBA", (W * SS, H * SS), (0, 0, 0, 0))
     dr = ImageDraw.Draw(layer)
-    ox, oy = rec["origin_px"]
     for a in sorted(rec["arrows"], key=lambda a: -a["depth"]):  # far first
+        ox, oy = a.get("tail_px") or rec["origin_px"]
         rgb = hex2rgb(a["color"])
         tx, ty = a["tip_px"]
         persp = 1.0 - 0.35 * a["depth"]  # nearer = thicker
-        shaft = max(1.0, rec["shaft_px"] * persp) * SS
-        head = rec["head_px"] * persp * SS
+        shaft = max(1.0, a.get("shaft_px", rec["shaft_px"]) * persp) * SS
+        head = a.get("head_px", rec["head_px"]) * persp * SS
         dx, dy = tx - ox, ty - oy
         m = math.hypot(dx, dy) or 1.0
         ux, uy = dx / m, dy / m
@@ -149,11 +177,14 @@ def render(plate_path, rec):
         dr.polygon([tip, left, mid], fill=shade(rgb, 1.08) + (255,))
         dr.polygon([tip, mid, right], fill=shade(rgb, 0.72) + (255,))
     layer = layer.resize((W, H), Image.LANCZOS)
-    if rec.get("glow"):
+    glow_origins = [r["origin_px"] for r in rec.get("rigs") or [] if r.get("glow")] \
+        or ([rec["origin_px"]] if rec.get("glow") else [])
+    if glow_origins:
         g = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         gd = ImageDraw.Draw(g)
-        for r, al in ((26, 60), (14, 120), (6, 230)):
-            gd.ellipse([ox - r, oy - r, ox + r, oy + r], fill=(255, 250, 235, al))
+        for ox, oy in glow_origins:
+            for r, al in ((26, 60), (14, 120), (6, 230)):
+                gd.ellipse([ox - r, oy - r, ox + r, oy + r], fill=(255, 250, 235, al))
         layer = Image.alpha_composite(layer, g.filter(ImageFilter.GaussianBlur(4)))
     out = Image.alpha_composite(base.convert("RGBA"), layer).convert("RGB")
     return out
@@ -181,24 +212,37 @@ def cmd_check(record, standards, key, image=None, plate=None, rerender=True):
     rec = json.load(open(record))
     std_id, want = std_value(standards, key)
     errs = []
-    n = len(rec.get("arrows", []))
-    if n != want:
-        errs.append(f"arrow count {n} != standard {key}={want}")
+    arrows = rec.get("arrows", [])
+    n = len(arrows)
+    rigs = rec.get("rigs") or [{"origin_px": rec.get("origin_px"), "count": want}]
     if rec.get("count") != n:
         errs.append(f"record count field {rec.get('count')} != arrows listed {n}")
-    o = rec.get("origin_px")
-    for a in rec.get("arrows", []):
-        if a.get("tail_px") != o:
-            errs.append(f"arrow {a.get('i')} does not start at the single origin {o}")
+    if rec.get("count_per_rig") not in (None, want):
+        errs.append(f"record count_per_rig {rec.get('count_per_rig')} != standard {key}={want}")
+    origins = [r.get("origin_px") for r in rigs]
+    if len({tuple(o) for o in origins if isinstance(o, list)}) != len(origins):
+        errs.append(f"rig origins not distinct: {origins}")
+    for ri, rig in enumerate(rigs):
+        mine = [a for a in arrows if a.get("rig", 0) == ri]
+        if len(mine) != want:
+            errs.append(f"rig {ri} arrow count {len(mine)} != standard {key}={want} per rig")
+        if rig.get("count") not in (None, want):
+            errs.append(f"rig {ri} count field {rig.get('count')} != standard {key}={want}")
+        for a in mine:
+            if a.get("tail_px") != rig.get("origin_px"):
+                errs.append(f"arrow {a.get('i')} does not start at its rig {ri} origin {rig.get('origin_px')}")
+        ds = [a.get("dir") for a in mine]
+        for i in range(len(ds)):
+            for j in range(i + 1, len(ds)):
+                dot = max(-1, min(1, sum(x * y for x, y in zip(ds[i], ds[j]))))
+                if math.degrees(math.acos(dot)) < 5:
+                    errs.append(f"rig {ri} arrows {i},{j} coincide (<5 deg): count would read wrong")
+    for a in arrows:
+        if a.get("rig", 0) not in range(len(rigs)):
+            errs.append(f"arrow {a.get('i')} names rig {a.get('rig')} outside {len(rigs)} rigs")
         d = a.get("dir", [0, 0, 0])
         if abs(math.sqrt(sum(c * c for c in d)) - 1) > 1e-3:
             errs.append(f"arrow {a.get('i')} direction not unit")
-    ds = [a.get("dir") for a in rec.get("arrows", [])]
-    for i in range(len(ds)):
-        for j in range(i + 1, len(ds)):
-            dot = max(-1, min(1, sum(x * y for x, y in zip(ds[i], ds[j]))))
-            if math.degrees(math.acos(dot)) < 5:
-                errs.append(f"arrows {i},{j} coincide (<5 deg): count would read wrong")
     plate = plate or rec.get("plate", {}).get("path")
     image = image or rec.get("image", {}).get("path")
     if not plate or not os.path.exists(plate):
@@ -308,6 +352,50 @@ def selftest():
             cmd_check(J("c.json"), S13, "rig_arrow_count", rerender=False)
         t("two arrows on the same direction -> refused", coincide, False)
 
+        # Multi-rig (A-1527/A-1535): ring of rigs, each exactly the standard.
+        def multi():
+            json.dump({"length_px": 90, "rigs": [
+                {"origin": [160, 260]}, {"origin": [320, 200], "yaw_deg": 40},
+                {"origin": [480, 260], "yaw_deg": 80, "length_px": 70}]},
+                open(J("mspec.json"), "w"))
+            rec = cmd_draw(J("plate.png"), J("mspec.json"), S13, "rig_arrow_count",
+                           J("m.png"), J("m.json"))
+            if rec["count"] != 39 or [r["count"] for r in rec["rigs"]] != [13, 13, 13]:
+                raise Refuse(f"multi record counts wrong: {rec['count']}")
+            if cmd_check(J("m.json"), S13, "rig_arrow_count") != 39:
+                raise Refuse("multi check count wrong")
+        t("multi-rig 3 rigs x 13 drawn+checked -> pass", multi, True)
+
+        def multi_short_rig():
+            rec = json.load(open(J("m.json")))
+            rec["arrows"] = [a for a in rec["arrows"] if not (a["rig"] == 1 and a["i"] == 13)]
+            rec["count"] = len(rec["arrows"])
+            json.dump(rec, open(J("mshort.json"), "w"))
+            cmd_check(J("mshort.json"), S13, "rig_arrow_count", rerender=False)
+        t("multi-rig one rig 12 vs standard 13 -> refused", multi_short_rig, False)
+
+        def multi_dup_origin():
+            json.dump({"rigs": [{"origin": [200, 200]}, {"origin": [200, 200]}]},
+                      open(J("mdup.json"), "w"))
+            cmd_draw(J("plate.png"), J("mdup.json"), S13, "rig_arrow_count",
+                     J("x.png"), J("x.json"))
+        t("multi-rig duplicated origin -> refused at draw", multi_dup_origin, False)
+
+        def multi_wrong_tail():
+            rec = json.load(open(J("m.json")))
+            rec["arrows"][20]["tail_px"] = [10, 10]
+            json.dump(rec, open(J("mtail.json"), "w"))
+            cmd_check(J("mtail.json"), S13, "rig_arrow_count", rerender=False)
+        t("multi-rig arrow off its rig origin -> refused", multi_wrong_tail, False)
+
+        def multi_spec_short():
+            json.dump({"rigs": [{"origin": [160, 260]},
+                                {"origin": [480, 260], "directions": default_dirs(12)}]},
+                      open(J("mss.json"), "w"))
+            cmd_draw(J("plate.png"), J("mss.json"), S13, "rig_arrow_count",
+                     J("x.png"), J("x.json"))
+        t("multi-rig spec rig with 12 directions -> refused at draw", multi_spec_short, False)
+
     print(f"selftest {ok}/{ok + fail}")
     return 0 if fail == 0 else 1
 
@@ -325,10 +413,10 @@ def main():
     try:
         if a.cmd == "draw":
             rec = cmd_draw(a.plate, a.spec, a.standards, a.count_key, a.out, a.record)
-            print(f"OK drew {rec['count']} arrows ({rec['standard']['id']} {a.count_key}={rec['standard']['value']}) -> {a.out}")
+            print(f"OK drew {rec['count']} arrows in {len(rec.get('rigs') or [1])} rig(s) x {rec['standard']['value']} ({rec['standard']['id']} {a.count_key}={rec['standard']['value']}) -> {a.out}")
         elif a.cmd == "check":
             n = cmd_check(a.record, a.standards, a.count_key, image=a.image, plate=a.plate)
-            print(f"OK {n} arrows from one origin = standard {a.count_key}; image re-renders from plate+record")
+            print(f"OK {n} arrows, standard {a.count_key} per rig; image re-renders from plate+record")
         else:
             ap.error("need draw|check|--selftest")
     except Refuse as e:
