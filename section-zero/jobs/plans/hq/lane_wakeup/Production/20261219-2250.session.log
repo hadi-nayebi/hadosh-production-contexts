@@ -1,0 +1,22 @@
+session_id: prod-20261219-2250-7c41d9e2
+22:49:51 step 1 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+22:49:51 step 1 EXIT 0 42 open asks, lens allocation
+22:50:15 step 2 RUN git fetch --depth 1500 origin muse/sz-jobs (repo)
+22:50:15 step 2 EXIT 0 fresh head 3e85357fe2b6
+22:50:23 step 3 RUN read previous Production 2244 wake+resp
+22:50:23 step 3 EXIT 0 critique flagged, production caught up, resp-debt 6, resp exit none
+22:50:33 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2250 --side ravi --run-kind production --claim
+22:51:54 step 4 EXIT 0 CLAIMED AB-SPEC-U01-ravi-R2, resp-debt 6 escalation, MINT-ON-CLAIM type v4 != round v3
+22:52:00 step 5 RUN read instructions file + instance + Hadi note + _later/AB-SPEC + partner specs
+22:52:00 step 5 EXIT 0 history: partner R2 and U02 R1 passed with sub-penalties reported separately
+22:52:30 step 6 RUN git hash-object 3 source pins
+22:52:30 step 6 EXIT 0 3/3 match d8174f6a1805 99451b012f82 024ec7a1c756
+22:52:52 step 7 RUN production census grep lifecycle/run_kind
+22:52:52 step 7 EXIT 0 production DONE267 HELD8 INVALIDATED43, 0 CLAIMABLE/SUBMITTED/IN_REVIEW before seal
+22:53:30 step 8 RUN write ab_spec.json + submit.md (critique pass1 worst-element gate, pass2 guards)
+22:53:30 step 8 EXIT 0 spec + submit written
+22:54:01 step 9 RUN deliverable checks jq + asset_checks note
+22:54:01 step 9 EXIT 0 checks 2/2 exit 0
+22:54:08 step 10 RUN python3 plans/core/jobs/jobs.py seal AB-SPEC-U01-ravi-R2 --by Production-2250 --output ab_spec.json
+22:54:14 step 10 EXIT 0 SUBMITTED, ENG-seal-22540907 queued
+22:54:28 DECIDE picked round is run_kind test on Production lane (A-135 class); ran it as claimed, flagged in findings, no production instance was claimable

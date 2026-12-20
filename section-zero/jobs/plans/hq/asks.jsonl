@@ -11107,3 +11107,15 @@
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-20T03:52:50Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-20T03:52:52Z"}
 {"ev": "add", "id": "A-1580", "job": "sz-ctx-lane-tldr", "kind": "LANE", "resp": "allocation", "what": "side_review.py check must exempt CRITIQUE picks (no run to stamp, instance PENDING awaiting pass2) instead of demanding side_review stamp and forcing blocked resp", "evidence": "Context 2250 CRITIQUE ASSET-ADOPT-U8T-noema-R19 pass1 clean, side_review check exit1 SIDE-REVIEW MISSING noema-Context-agent on PENDING instance; same on 2211 CRITIQUE pair", "concept": "C425", "ts": "2026-12-20T03:55:18Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-20T03:56:47Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-20T03:56:50Z"}
+{"ev": "close", "id": "A-616", "evidence": "C450-2252 landed muse/sz-jobs 4e0d4a04c41: hq/deadline_gate.py+DEADLINE.json+DEADLINE_MODE.md remote sha256 match local, landed-copy selftest 19/19", "ts": "2026-12-20T03:57:02Z"}
+{"ev": "close", "id": "A-1087", "evidence": "4e0d4a04c41 hq/pdf_shown_gate.py unshown --git 0/85 clean + ledger", "ts": "2026-12-20T03:57:40Z"}
+{"ev": "close", "id": "A-1112", "evidence": "4e0d4a04c41 hq/pdf_shown_gate.py check/record shown-hash gate + pdf_shown_ledger.jsonl", "ts": "2026-12-20T03:57:44Z"}
+{"ev": "seen", "job": "sz-manifesto-hourly", "ts": "2026-12-20T03:59:32Z"}
+{"ev": "lens", "job": "sz-manifesto-hourly", "resp": "allocation", "ts": "2026-12-20T03:59:34Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-20T03:59:35Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-20T03:59:36Z"}
+{"ev": "close", "id": "A-1466", "evidence": "4e0d4a04c41 SPEC-C473-2252 asset_reuse_gate+mint rule(i)+assets_reuse_STATUS verified remote sizes 11136/2423", "ts": "2026-12-20T04:00:13Z"}
+{"ev": "add", "id": "A-1581", "job": "sz-tldr-5min", "kind": "MINT", "resp": "production", "what": "delete ASSET-PLAN-U6 R22 pair whole and remint under C54/C66 gate", "evidence": "Production 2238 critique pass1 flagged C54 transcript pin missing + C66 objective diverges by lane", "concept": "C147", "ts": "2026-12-20T04:00:52Z"}
+{"ev": "add", "id": "A-1582", "job": "sz-tldr-5min", "kind": "WORKER", "resp": "truth", "what": "star_ledger rerun completes under load so both-pass pairs count", "evidence": "sprint 2255 rerun timed out 170s, ledger 153m old, 2 star candidates uncounted", "concept": "C237", "ts": "2026-12-20T04:00:53Z"}

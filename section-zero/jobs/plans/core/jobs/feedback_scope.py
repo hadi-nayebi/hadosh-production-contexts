@@ -10,6 +10,8 @@ now that was prose only. This gate makes it checkable:
       tag. A tag is a line anywhere in the note:
           scope: general
           scope: unit:U8
+          scope: units:U1,U2        (a named set of units, e.g. Hadi scoring
+                                     U1+U2 together; covers exactly those)
           scope: part:U8-P30        (a panel/beat/part id; never general)
       Exit 1 if any note is untagged or carries an invalid scope value
       (--report-only: always exit 0). Existing notes are never edited;
@@ -47,7 +49,7 @@ now that was prose only. This gate makes it checkable:
 import os, re, sys, tempfile
 
 SCOPE_RE = re.compile(r"^scope:\s*(\S+)\s*$", re.M)
-SCOPE_OK = re.compile(r"^(general|unit:U(\d{1,2})|part:([A-Za-z0-9][A-Za-z0-9._-]*))$")
+SCOPE_OK = re.compile(r"^(general|unit:U(\d{1,2})|units:U\d{1,2}(,U\d{1,2})+|part:([A-Za-z0-9][A-Za-z0-9._-]*))$")
 UNIT_IN_PATH = re.compile(r"unit-(\d{1,2})(?:/|$)")
 UNIT_IN_NAME = re.compile(r"(?:^|[-_])U(\d{1,2})(?:[-_.]|$)")
 
@@ -59,8 +61,13 @@ def parse_scope(text):
         return None, None
     val = m.group(1)
     if not SCOPE_OK.match(val):
-        return None, f"invalid scope value {val!r} (want general|unit:U<n>|part:<id>)"
-    if val.startswith("unit:"):
+        return None, f"invalid scope value {val!r} (want general|unit:U<n>|units:U<n>,U<m>|part:<id>)"
+    if val.startswith("units:"):
+        us = sorted({int(x[1:]) for x in val[6:].split(",")})
+        if len(us) < 2:
+            return None, f"invalid scope value {val!r} (units: needs 2+ distinct units; use unit:U<n>)"
+        val = "units:" + ",".join("U%d" % u for u in us)
+    elif val.startswith("unit:"):
         val = "unit:U%d" % int(val[6:])
     return val, None
 
@@ -139,6 +146,11 @@ def scope_covers(scope, inferred_unit, target_unit, target_part=None):
     """-> (ok, why). Unknown scope never covers."""
     if scope == "general":
         return True, "general"
+    if scope and scope.startswith("units:"):
+        us = [int(x[1:]) for x in scope[6:].split(",")]
+        if target_unit is None:
+            return False, f"scope {scope} cited with no target unit named"
+        return (target_unit in us), f"scope {scope} vs target U{target_unit}"
     if scope and scope.startswith("unit:"):
         u = int(scope[6:])
         if target_unit is None:
@@ -244,6 +256,7 @@ def selftest():
         w("unit-08/HADI-U8-NOTE.md", "# fan of languages\nscope: unit:U8\nkeep fan\n")
         w("unit-08/HADI-U8-PART.md", "# panel\nscope: part:U8-P30\nno sphere\n")
         w("HADI-GENERAL.md", "# choreography first\nscope: general\n")
+        w("HADI-U1U2-NOTE.md", "# U1 and U2 scored together\nscope: units:U2,U1\n")
         w("unit-09/HADI-U9-UNTAGGED.md", "# no tag here\n")
         w("HADI-MYSTERY.md", "# no tag, no unit\n")
         w("HADI-BADSCOPE.md", "# x\nscope: everywhere\n")
@@ -263,6 +276,10 @@ def selftest():
              run(brief_check, "apply HADI-U8-NOTE.md to this unit", 9, roots=[d])[0] == 3),
             ("same-unit citation passes",
              run(brief_check, "apply HADI-U8-NOTE.md", 8, roots=[d])[0] == 0),
+            ("units:U1,U2 citation passes U1 and U2, refused U3 (A-1576)",
+             run(brief_check, "per HADI-U1U2-NOTE.md", 1, roots=[d])[0] == 0
+             and run(brief_check, "per HADI-U1U2-NOTE.md", 2, roots=[d])[0] == 0
+             and run(brief_check, "per HADI-U1U2-NOTE.md", 3, roots=[d])[0] == 3),
             ("general citation passes any unit",
              run(brief_check, "per HADI-GENERAL.md", 11, roots=[d])[0] == 0),
             ("part citation cross-unit refused",

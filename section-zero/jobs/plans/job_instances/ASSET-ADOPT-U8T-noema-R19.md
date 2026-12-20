@@ -93,7 +93,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: ASSET-ADOPT-U8T-noema-R19
 type_version: 7
-lifecycle: PENDING
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'ASSET-ADOPT v7 test round R19 (noema): adopt Hadi-stamped unit-08 PDF plans/context/units/unit-08/unit-08-ravi-v31.pdf (passed 80 by Hadi 2026-12-19 17:19 EST) into per-side test registry plans/context/assets/registry-test-noema.json
   as ADOPT-U8-RAVI-V31-PDF; evidence plans/context/assets/ADOPT_U6_U8_FINAL_EVIDENCE.md cites asset_path in full; remint of invalidated R14/R18 pairs under scope-lifted C8 for stamped unit-08; same input/version
@@ -125,13 +125,13 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-maker_run: ''
+claimed_by: TestB-2251
+claimed_at: '2026-12-20T03:55:39+00:00'
+maker_run: TestB-2251
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-20T03:58:31+00:00'
+own_minutes: 2.9
 attempts: 0
 side: noema
 run_kind: test
@@ -149,7 +149,6 @@ evidence_sha: 22a8ff3534e5b40eaf4a4e53b0a5bec7cc0ba07c1b1aea7855ed7bc46c35a4f7
 image_min_px:
 - 1920
 - 1080
-claimed_head: 3afbfc4ac82f4352b91f037c59549fc3b1cb1ebc
 registry_sha: acfcdb2aa9840905ae07d1d437b011e9c24f6374
 flaw_checks: []
 flaw_condition: none-recorded
@@ -159,18 +158,40 @@ critique:
   by: Context
   at: '2026-12-20T03:53:20+00:00'
   verdict: clean
-  note: 'Context 2250 pass1: audit PENDING p0 clean; read both R19 copies, same input/type v7/priority2/held_on empty, objective differs only per-side registry; source pins 5/5 hash-object match, sha256 pdf df2a23d25f0e and evidence 22a8ff3534e5 match fills, both test registries 0 entries for ADOPT-U8-RAVI-V31-PDF'
+  note: 'Context 2250 pass1: audit PENDING p0 clean; read both R19 copies, same input/type v7/priority2/held_on empty, objective differs only per-side registry; source pins 5/5 hash-object match, sha256
+    pdf df2a23d25f0e and evidence 22a8ff3534e5 match fills, both test registries 0 entries for ADOPT-U8-RAVI-V31-PDF'
   side: ravi
 - pass: 2
   by: TestB
   at: '2026-12-20T03:55:01+00:00'
   verdict: clean
-  note: 'pass2 fallback TestB 2251 (approval-deadline, picker-authorized): audit clean; independently recomputed pdf sha df2a23d25f0e and evidence sha 22a8ff3534e5 match fills; partner ravi-R19 same asset/evidence/pdf_sha priority2 type v7 held_on empty, per-side registry only; both test registries 0 entries for ADOPT-U8-RAVI-V31-PDF; PDF-focus U8 v31 Hadi-stamped 80; runnable, teaches ASSET-ADOPT v7 on stamped-PDF input'
+  note: 'pass2 fallback TestB 2251 (approval-deadline, picker-authorized): audit clean; independently recomputed pdf sha df2a23d25f0e and evidence sha 22a8ff3534e5 match fills; partner ravi-R19 same asset/evidence/pdf_sha
+    priority2 type v7 held_on empty, per-side registry only; both test registries 0 entries for ADOPT-U8-RAVI-V31-PDF; PDF-focus U8 v31 Hadi-stamped 80; runnable, teaches ASSET-ADOPT v7 on stamped-PDF input'
   side: ravi
   pass2_by_fallback: true
 minted_by: ravi
 history:
 - 2026-12-20T03:50:55+00:00 PLANNED->PENDING minted
+- 2026-12-20T03:55:31+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-20T03:55:39+00:00 CLAIMABLE->CLAIMED by TestB-2251
+- 2026-12-20T03:58:31+00:00 CLAIMED->RUNNING
+- 2026-12-20T03:58:31+00:00 RUNNING->SUBMITTED output plans/context/assets/registry-test-noema.json
+- 2026-12-20T04:00:58+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
+kill_at: '2026-12-20T04:05:39+00:00'
+run_by_other_side: ravi-TestB Ravi-only second copy (Hadi 2026-12-19 16:42), claimable 0m
+paired_makers:
+- TestB
+step_stamps_missing: true
+seal_output: plans/context/assets/registry-test-noema.json
+side_review:
+  by: TestB-agent
+  verdict: 'yes'
+  evidence: 'checks 3/3 sampled 5 claims: (1) ADOPT-U8-RAVI-V31-PDF (2) registry-test-noema.json once (3) 23 pages (4) 5628030 bytes (5) registration SUBMITTED; wrong 0/5; cite 5628030 blob a9e956206e8e'
+  at: '2026-12-20T04:00:58+00:00'
+side_reviews:
+- by: TestB-agent
+  verdict: 'yes'
+  at: '2026-12-20T04:00:58+00:00'
 ---
 
 # ASSET-ADOPT — Adopt a pre-existing live asset into the registry

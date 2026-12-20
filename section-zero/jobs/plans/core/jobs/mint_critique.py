@@ -4973,6 +4973,12 @@ def selftest():
         _c76("apply the feedback note",
              source=[{"path": "plans/context/units/unit-06/" + _u6note,
                       "sha": ""}]))
+    chk("C76 units:U1,U2 note in U1 brief clean (A-1576)",
+        not _c76("per HADI-U1U2-95-ABTEST-20261219-2111.md A/B era",
+                 unit="unit-01", iid="AB-SPEC-U01-ravi-R99"))
+    chk("C76 units:U1,U2 note in U3 brief refused (A-1576)",
+        _c76("per HADI-U1U2-95-ABTEST-20261219-2111.md A/B era",
+             unit="unit-03", iid="AB-SPEC-U03-ravi-R99"))
     chk("C76 no HADI citation clean", not _c76("build panels from transcript"))
     chk("C76 closed round exempt",
         not _c76(f"apply {_u6note}", lifecycle="DONE"))

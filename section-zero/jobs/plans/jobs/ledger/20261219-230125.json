@@ -1,0 +1,197 @@
+[
+ {
+  "job_id": "TLDR-2240a",
+  "author": "ravi",
+  "files": [
+   "_hadi_feedback/HADI-U1U2-95-ABTEST-20261219-2111.md",
+   "core/jobs/feedback_scope.py",
+   "core/jobs/mint_critique.py",
+   "job_instances/AB-SPEC-U01-ravi-R2.md",
+   "jobs/ctx/TLDR-2240a.md"
+  ],
+  "deletes": [],
+  "lines_added": 63,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "A-1576 register U1+U2 feedback scope units:U1,U2 C76 clears critique pass5 clean pointer justified",
+  "enqueued_at": 1797738783.4370422
+ },
+ {
+  "job_id": "ENG-critique-22532077",
+  "author": "noema",
+  "files": [
+   "job_instances/ASSET-ADOPT-U8T-noema-R19.md",
+   "job_instances/ASSET-ADOPT-U8T-noema-R19.files/submit.md"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 9,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: ASSET-ADOPT-U8T-noema-R19",
+  "enqueued_at": 1797738804.4629743
+ },
+ {
+  "job_id": "TLDR-2240b",
+  "author": "ravi",
+  "files": [
+   "job_types/INDEX.md",
+   "job_types/_claims/locks/AB-SPEC.fix.v3.lock",
+   "job_types/_writer/specs_ravi_ab-spec_sprint2240_fix_v4.json",
+   "job_types/ab/AB-SPEC.md"
+  ],
+  "deletes": [],
+  "lines_added": 88,
+  "lines_removed": 28,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "A-1575 AB-SPEC v4 submit record .files/submit.md in deliverable seal done-check check_types 0 defects in-flight pin v3",
+  "enqueued_at": 1797738808.5670302
+ },
+ {
+  "job_id": "U4-BEAT-PASS-R13",
+  "author": "ravi",
+  "files": [
+   "context/reports/U4-BEAT-PASS-R13.md",
+   "context/video_build/seals/U4-B040.md",
+   "context/video_build/seals/U4-B042.md",
+   "context/video_build/seals/U4-B046.md",
+   "context/video_build/seals/U4-B047.md",
+   "context/video_build/seals/U4-B048.md",
+   "context/video_build/verdicts/U4-B040-R13.md",
+   "jobs/ctx/x-U4-BEAT-PASS-R13.md"
+  ],
+  "deletes": [],
+  "lines_added": 193,
+  "lines_removed": 20,
+  "beat_bytes": {
+   "U4-BEAT-PASS-R13.md": [
+    0,
+    305
+   ],
+   "U4-B040.md": [
+    1796,
+    3285
+   ],
+   "U4-B042.md": [
+    2964,
+    2964
+   ],
+   "U4-B046.md": [
+    0,
+    4515
+   ],
+   "U4-B047.md": [
+    0,
+    4278
+   ],
+   "U4-B048.md": [
+    3593,
+    3584
+   ],
+   "U4-B040-R13.md": [
+    0,
+    4525
+   ]
+  },
+  "steps": [],
+  "stage": "fix",
+  "status": "done",
+  "what": "U4 B040/B042/B046/B047/B048 R13 sha-bound PASS verdicts + refreshed seals; U4 11/12, B043 only outstanding",
+  "enqueued_at": 1797738811.7538893
+ },
+ {
+  "job_id": "TLDR-2250",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261219-2250.md",
+   "hq/lane_wakeup/Context/20261219-2250.session.log",
+   "job_instances/ASSET-ADOPT-U8T-noema-R19.md"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "critique ASSET-ADOPT-U8T-noema-R19 pass1 clean",
+  "enqueued_at": 1797738829.4653878
+ },
+ {
+  "job_id": "ENG-seal-22540907",
+  "author": "ravi",
+  "files": [
+   "job_instances/AB-SPEC-U01-ravi-R2.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: AB-SPEC-U01-ravi-R2, ab_spec.j, submit",
+  "enqueued_at": 1797738854.2420175
+ },
+ {
+  "job_id": "TLDR-P2250",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261219-2250.md",
+   "hq/lane_wakeup/Production/20261219-2250.session.log",
+   "job_instances/AB-SPEC-U01-ravi-R2.md"
+  ],
+  "deletes": [],
+  "lines_added": 51,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 2250 AB-SPEC-U01-ravi-R2 sealed SUBMITTED",
+  "enqueued_at": 1797738912.7581296
+ },
+ {
+  "job_id": "CLAIM-TestB-2251",
+  "author": "ravi",
+  "files": [
+   "job_instances/ASSET-ADOPT-U8T-noema-R19.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim ASSET-ADOPT-U8T-noema-R19 by TestB-2251 before work",
+  "enqueued_at": 1797738945.7582617
+ },
+ {
+  "job_id": "SWEEP-2301",
+  "author": "ravi",
+  "files": [
+   "context/assets/registry-test-noema.json",
+   "hq/lane_wakeup/Production/20261219-2250-resp.md",
+   "hq/team_ravi/context-20261219-2256__context__2256.md",
+   "hq/team_ravi/production-20261219-2256__production__2256.md"
+  ],
+  "deletes": [],
+  "lines_added": 62,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

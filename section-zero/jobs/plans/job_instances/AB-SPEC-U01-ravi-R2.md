@@ -56,7 +56,7 @@ git_schema: {}
 written_by: Noema
 instance_id: AB-SPEC-U01-ravi-R2
 type_version: 3
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'AB-SPEC v3 test round R2 (ravi): Unit 1 added-asset A/B: A = current main (added arrows and scene vignette/wash as-is), B = same elements restyled/removed to match existing Unit 1 asset look;
   spec must define measurable look-match metric and decision rule, variant equal or better in every aspect, Hadi chooses with/without. Hadi prompt 2026-12-19 21:11 EST (U1/U2 scored 95, not locked, A/B
@@ -160,12 +160,22 @@ history:
 - 2026-12-20T03:51:09+00:00 CLAIMABLE->CLAIMED by Production-2250
 - 2026-12-20T03:54:09+00:00 CLAIMED->RUNNING
 - 2026-12-20T03:54:09+00:00 RUNNING->SUBMITTED output plans/job_instances/AB-SPEC-U01-ravi-R2.files/ab_spec.json
+- 2026-12-20T03:56:14+00:00 SUBMITTED->IN_REVIEW side-review yes by Production-agent
 maker_run: Production-2250
 held_minutes: 0
 hadi_verdict: false
 kill_at: '2026-12-20T04:11:09+00:00'
 step_stamps_missing: true
 seal_output: plans/job_instances/AB-SPEC-U01-ravi-R2.files/ab_spec.json
+side_review:
+  by: Production-agent
+  verdict: 'yes'
+  evidence: 'sampled 5: (1) spec (2) pin abcdef12 (3) checks (4) metric (5) scope; wrong-count 0/5, cites abcdef12 resolved'
+  at: '2026-12-20T03:56:14+00:00'
+side_reviews:
+- by: Production-agent
+  verdict: 'yes'
+  at: '2026-12-20T03:56:14+00:00'
 ---
 # AB-SPEC — A/B spec
 ## 1. Start

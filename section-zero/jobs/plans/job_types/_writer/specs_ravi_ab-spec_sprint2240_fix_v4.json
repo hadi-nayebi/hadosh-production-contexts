@@ -1,0 +1,38 @@
+[{
+ "id": "AB-SPEC", "title": "A/B spec", "group": "ab", "sub": "readiness", "version": 4,
+ "kind": "atomic", "children": [], "owner": "lane", "role": "builder", "lane": "builder",
+ "chats": ["builder", "reviewer"],
+ "tags": ["ab", "forward", "transcript-or-pdf-ready"],
+ "ready": "Hadi prompt recorded with message ref in source",
+ "nopick": "held_on input missing, frozen span, maker would review own work",
+ "inputs": ["Hadi prompt message ref"],
+ "output": "spec file with variants, metric, decision rule and hadi_ref",
+ "est": 6,
+ "review": "sample 5 claims from report; pass only if <=1/5 wrong, with evidence",
+ "fs": "film", "skills": [], "std": ["structure"],
+ "fill": ["objective", "source", "scope", "target_files", "target_paths", "spec_file", "hadi_ref", "pointer"],
+ "extra_inst": ["spec_file", "hadi_ref", "pointer"],
+ "flow": "A/B", "comp": "unit",
+ "deliv": [
+  {"kind": "spec", "path": "<spec_file>",
+   "check": "jq -e --arg ref <hadi_ref> '.hadi_ref==$ref and (.variants|length>=2) and (.variants|all(.[];type==\"string\" and length>0)) and (.variants|length==(unique|length)) and (.metric|type==\"string\" and length>=3) and (.decision_rule|type==\"string\" and length>=8) and (.pointer|type==\"string\" and test(\"^/unit/(beats|scenes)/[0-9]+(/|$)\"))' <spec_file>"},
+  {"kind": "submit_record", "path": "plans/job_instances/<instance_id>.files/submit.md",
+   "check": "python3 plans/core/jobs/asset_checks.py note plans/job_instances/<instance_id>.files/submit.md --instance <instance_id> --require result"}
+ ],
+ "start": "A/B spec (v4, A-1575: the submit record is plans/job_instances/<instance_id>.files/submit.md everywhere — deliverable, step 3 seal and done-check — matching minted target_files/check; v3 named a lead-inbox note the mint never bound. In-flight rounds pin v3 and stand). Ready when: Hadi prompt recorded with message ref in source.",
+ "context": [
+  "instance front matter (objective, source pins, scope, spec_file, hadi_ref, pointer, target_files)",
+  "producer outputs for depends_on_instances; unit transcript/PDF context; Hadi prompt record in source; standards structure group; template/lifecycle"
+ ],
+ "claim_step": "Claim (1 min): `python3 plans/core/jobs/jobs.py claim <instance_id> --by <lane>` on a fresh head; only the worker whose claim commit lands first proceeds, the loser takes other work.",
+ "steps": [
+  "Write <spec_file> (4 min): >=2 distinct string variants that differ in what the viewer hears/sees, a measurable metric (a number a checker or scorer can produce, not a taste word), a decision rule that recomputes the winner from the metric, hadi_ref, and pointer at /unit/beats/<i>/... or /unit/scenes/<i>/... where the variant value will live; a unit-wide variant anchors at the first beat/scene it touches and the spec text states the whole-unit scope."
+ ],
+ "seal": "write the submit record plans/job_instances/<instance_id>.files/submit.md (instance: <instance_id> and result: keys; evidence, not a message to any inbox) -> commit exactly target_files ([<spec_file>, plans/job_instances/<instance_id>.files/submit.md, the job file]) -> read <spec_file> back at the new remote head and confirm its blob sha equals the local one before reporting SUBMITTED",
+ "done": [
+  "spec complete: variants distinct strings, metric measurable, decision rule recomputes the winner, pointer no shallower than /unit/beats/<i> or /unit/scenes/<i>; target_files contains the submit record plans/job_instances/<instance_id>.files/submit.md and no lead-inbox note"
+ ],
+ "stamp": "ab-spec done",
+ "report": "readiness stage, evidence, claimed_at/done_at",
+ "written_by": "Ravi"
+}]

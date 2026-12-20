@@ -7,7 +7,7 @@ Do not edit by hand. Rebuild: `python3 build_index.py`. Check: `python3 build_in
 
 **By owner (writer):** Noema 53 · Ravi 48
 
-**Verdict now:** accept 87 · problems 2 · stale 12  ·  **Kind:** atomic 94 · composite 7
+**Verdict now:** accept 86 · problems 2 · stale 13  ·  **Kind:** atomic 94 · composite 7
 
 Verdict = latest review by the assigned reviewer: accept, problems, or stale (it reviewed an older version).
 Later = parked DO LATER findings in `_later/<TYPE>.md`.
@@ -97,13 +97,13 @@ Later = parked DO LATER findings in `_later/<TYPE>.md`.
 | [MG-RIG](asset/MG-RIG.md) | Parameterised rig (arrows, fan, sphere) from keyed standards | Noema | Ravi | atomic | 9 | PDF->assets | scene | 6 | accept (r7) | 1 |
 | [MG-EFFECT](asset/MG-EFFECT.md) | Effect preset pulse/halo/glow/mask | Noema | Ravi | atomic | 8 | PDF->assets | scene | 5 | accept (r7) | 1 |
 | [DATA-FIND](asset/DATA-FIND.md) | Find data/fact with source | Noema | Ravi | atomic | 6 | PDF->assets | beat | 7 | accept (r8) | 2 |
-| [ASSET-ADOPT](asset/ASSET-ADOPT.md) | Adopt a pre-existing live asset into the registry | Noema | Ravi | atomic | 5 | PDF->assets | unit | 7 | accept (r5) | 3 |
+| [ASSET-ADOPT](asset/ASSET-ADOPT.md) | Adopt a pre-existing live asset into the registry | Noema | Ravi | atomic | 5 | PDF->assets | unit | 7 | accept (r5) | 4 |
 
 ## ab (5)
 
 | Type | Purpose | Owner | Reviewer | Kind | Min | Flow | Depth | v | Verdict | Later |
 |---|---|---|---|---|---|---|---|---|---|---|
-| [AB-SPEC](ab/AB-SPEC.md) | A/B spec | Noema | Ravi | atomic | 6 | A/B | unit | 3 | accept (r3) | 0 |
+| [AB-SPEC](ab/AB-SPEC.md) | A/B spec | Noema | Ravi | atomic | 6 | A/B | unit | 4 | stale (r3) | 0 |
 | [AB-BUILD](ab/AB-BUILD.md) | Build every variant the spec names, isolated from the base | Ravi | Noema | composite | 8 | A/B | video | 10 | accept (r14) | 4 |
 | [AB-FORK](ab/AB-FORK.md) | Fork alternate | Noema | Ravi | atomic | 5 | A/B | unit | 4 | accept (r3) | 0 |
 | [AB-PICK](ab/AB-PICK.md) | Pick the A/B winner by the spec decision rule and Hadi verdict | Ravi | Noema | atomic | 7 | A/B | video | 11 | accept (r13) | 4 |

@@ -1,0 +1,18 @@
+session_id: fde6f777-2837-4db2-83fc-0c2c3dd037c3
+22:50:51 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+22:51:05 step 1 EXIT 0 fresh FETCH_HEAD read
+22:51:05 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2250 --side ravi --claim
+22:52:00 step 2 EXIT 5 critique pass1 ASSET-ADOPT-U8T-noema-R19, output scratch/ctx2250-lane.txt
+22:52:00 DECIDE exit5 critique preempts; do audit/read/record, list owed reviews in actions
+22:52:00 step 3 RUN python3 plans/core/jobs/mint_critique.py audit --ids ASSET-ADOPT-U8T-noema-R19
+22:52:02 step 3 EXIT 0 audit read
+22:52:15 step 4 RUN sed instance ASSET-ADOPT-U8T-noema-R19 + ravi pair front matter
+22:52:15 step 4 EXIT 0 read both copies
+22:52:29 step 5 RUN git hash-object sources + sha256 + registry grep + census
+22:52:31 step 5 EXIT 0 pins+census read
+22:52:50 step 6 RUN asks seen/open/lens
+22:52:52 step 6 EXIT 0 asks read
+22:53:18 step 7 RUN python3 plans/core/jobs/jobs.py critique ASSET-ADOPT-U8T-noema-R19 --pass 1 --by Context --side ravi --verdict clean --note ...
+22:53:24 step 7 EXIT 0 record read
+22:53:46 step 8 RUN python3 plans/context/jobcommit.py TLDR-2250 critique ASSET-ADOPT-U8T-noema-R19 pass1 clean --files TLDR session instance --author ravi
+22:53:49 step 8 EXIT 0 jobcommit read
