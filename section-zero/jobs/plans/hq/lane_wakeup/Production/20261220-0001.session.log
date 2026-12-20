@@ -1,0 +1,20 @@
+session_id: prod-worker-20261220-0001-a7f3
+00:02:06 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+00:02:18 step 1 EXIT 0
+00:02:46 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0001 --side ravi --run-kind production --claim
+00:04:25 step 2 EXIT 5
+00:05:12 step 3 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-LEGIBILITY-U1-ravi-R58
+00:05:17 step 3 EXIT 0
+00:06:18 step 4 RUN python3 plans/core/jobs/jobs.py critique PDF-LEGIBILITY-U1-ravi-R58 --pass 1 --by Production --side ravi --verdict flagged --note audit PENDING p0 C3:no paired copy PDF-LEGIBILITY-U1-noema-R58 (only empty dir, no instance file); verified directly: 4/4 source pins hash-object match, pdf sha256 3900601b matches fill+anchor-record+STAMPS FINAL 100 row, type v18 current (graduated 17), priority 1, held_on empty, 16 anchor panel_ids, objective v18 regression anchor distinct (no v18 record on this sha yet); flagged not clean: same-input both-sides pair missing, second Ravi lane copy or mint fix needed before CLAIMABLE (Noema stopped, two Ravi lanes)
+00:07:21 step 4 EXIT 0
+00:07:29 step 5 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+00:07:29 step 5 EXIT 0
+00:07:29 step 6 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+00:07:31 step 6 EXIT 0
+00:07:31 step 7 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+00:07:32 step 7 EXIT 0
+00:08:08 step 8 RUN python3 plans/hq/asks.py add --job sz-prod-lane-tldr --kind MINT --resp production --concept C317 --what mint paired second Ravi-lane copy of PDF-LEGIBILITY-U1 R58 same input (Noema stopped, lanes A/B) before CLAIMABLE; mint audit must block single-copy test rounds --evidence Production 0001 critique pass1 flagged ENG-critique-00063360: audit C3 no paired copy PDF-LEGIBILITY-U1-noema-R58 (empty dir only); 4/4 pins match, pdf sha256 3900601b = STAMPS FINAL100, type v18 current, priority1 held_on empty
+00:08:09 step 8 EXIT 0
+00:09:13 DECIDE critique pass1 flagged (C3 missing pair), production caught up, no production MINT ask
+00:09:13 step 9 RUN python3 plans/context/jobcommit.py TLDR-P0001 Production wakeup 0001 critique U1 R58 pass1 flagged, production caught up --files plans/hq/lane_wakeup/Production/20261220-0001.md plans/hq/lane_wakeup/Production/20261220-0001.session.log plans/hq/asks.jsonl --author ravi
+00:10:04 step 9 EXIT 0

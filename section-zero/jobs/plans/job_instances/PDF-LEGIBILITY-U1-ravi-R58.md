@@ -110,7 +110,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-LEGIBILITY-U1-ravi-R58
 type_version: 18
-lifecycle: CLAIMABLE
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'LEGIBILITY anchor round R58 unit-01, ravi side: judge the Hadi final-100 PDF plans/context/units/unit-01/unit-01-APPROVED-v9.pdf sha256 3900601ba7b6d3c8253f286332244753ce9d2b51b32db0f2bba6cb902ee13d98
   pinned in plans/context/units/unit-01/STAMPS.md, anchor mode, 16 pages anchor-p1..anchor-p16, min_caption_px 9. Same input both sides. accept_output false. v18 regression anchor on final sha, no v18 legibility
@@ -161,13 +161,13 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-maker_run: approved-anchor
+claimed_by: Production-0011
+claimed_at: '2026-12-20T05:18:40+00:00'
+maker_run: Production-0011
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-20T05:24:26+00:00'
+own_minutes: 5.8
 attempts: 0
 writer: ''
 reviewer_writer: ''
@@ -249,7 +249,26 @@ minted_by: ravi
 history:
 - 2026-12-20T04:59:25+00:00 PLANNED->PENDING minted
 - 2026-12-20T05:18:35+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-20T05:18:40+00:00 CLAIMABLE->CLAIMED by Production-0011
+- 2026-12-20T05:24:26+00:00 CLAIMED->RUNNING
+- 2026-12-20T05:24:26+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U1-ravi-R58/checklist.json
+- 2026-12-20T05:29:04+00:00 SUBMITTED->IN_REVIEW side-review yes by Production-agent
+kill_at: '2026-12-20T05:38:40+00:00'
+style_sha: f0105a9228c2ead5d3ad8077128488ebadd8a2f48ae45bcf4d43af4e183481c9
+step_stamps_missing: true
+seal_output: plans/job_instances/PDF-LEGIBILITY-U1-ravi-R58/checklist.json
+side_review:
+  by: Production-agent
+  verdict: 'yes'
+  evidence: sample-5 (1) checks 6/6 exit 0 (2) verdict recorded (3) 16 renders 400px (4) pins 4/4 sha 3900601b (5) submit present; wrong-count 0/5; cite 3900601b resolved
+  at: '2026-12-20T05:29:04+00:00'
+  independent: false
+  maker_lane: production
+side_reviews:
+- by: Production-agent
+  verdict: 'yes'
+  at: '2026-12-20T05:29:04+00:00'
+  independent: false
 ---
 
 # PDF-LEGIBILITY — Legibility proof phone size

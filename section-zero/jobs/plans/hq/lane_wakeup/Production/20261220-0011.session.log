@@ -1,0 +1,31 @@
+session_id: prod-worker-20261220-0011-b4c9
+00:11:49 step 1 RUN read OPS-LANE-WAKEUP.md + git fetch muse/sz-jobs
+00:12:01 step 1 EXIT 0 FETCH_HEAD 001ba8306fb
+00:13:25 step 2 RUN ls Production lane_wakeup + cat 20261220-0001 wake/resp
+00:13:40 step 2 EXIT 0 previous critique flagged R58 missing pair, resp-debt 6
+00:13:50 step 3 RUN asks.py seen/open --job sz-prod-lane-tldr
+00:13:54 step 3 EXIT 0 43 open, 42 repeated
+00:14:00 step 4 RUN asks.py lens --job sz-prod-lane-tldr --next
+00:14:01 step 4 EXIT 0 lens truth
+00:14:29 step 5 RUN timeout 120 lane_wake.py --lane Production --worker Production-0011 --side ravi --run-kind production --claim
+00:16:29 step 5 EXIT 124 no output, no claim found
+00:16:29 BLOCKED lane_wake silent timeout, retry unbuffered
+00:17:34 step 6 RUN timeout 300 python3 -u lane_wake.py --lane Production --worker Production-0011 --side ravi --run-kind production --claim
+00:20:44 step 6 EXIT 0 CLAIMED PDF-LEGIBILITY-U1-ravi-R58 kill 05:38:40Z resp-debt 6
+00:21:00 step 7 RUN read instructions file + 6 history files + instance
+00:21:30 step 7 EXIT 0 partner noema R58 now PENDING, critique pass2 clean Context
+00:21:40 step 8 RUN verify 4 source pins + sha256 + pdfinfo + pdffonts + pdftoppm 400px
+00:21:56 step 8 EXIT 0 4/4 pins match, 16pp, pdffonts empty, renders written
+00:22:10 step 9 RUN rename render-0N to render-N + contact sheet
+00:22:15 step 9 EXIT 0 16 renders 400x283, balloon p2-p5+p16, text p1,p6-p15
+00:22:30 DECIDE balloon cap 4px at 400 (10.8 normalised >9), p16 cap 12px, others no_lettering null per v18
+00:23:00 step 10 RUN write checklist.json + submit.md
+00:23:05 step 10 EXIT 0 written
+00:23:53 step 11 RUN jobs.py run-checks --live PDF-LEGIBILITY-U1-ravi-R58
+00:24:00 step 11 EXIT 0 checks 6/6 green
+00:24:24 step 12 RUN jobs.py seal PDF-LEGIBILITY-U1-ravi-R58 --by Production-0011
+00:24:46 step 12 EXIT 0 SUBMITTED ENG-seal-00242792 queued
+00:24:54 step 13 RUN census grep noema R58 PENDING, U7 R57 pair DONE
+00:24:54 step 13 EXIT 0 xrev owed 0 known, pass2 owed 0
+00:25:10 step 14 RUN asks.py add picker silent-claim timeout
+00:25:11 step 14 EXIT 0 A-1596

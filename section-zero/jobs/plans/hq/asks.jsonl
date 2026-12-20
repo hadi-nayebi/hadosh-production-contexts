@@ -11201,3 +11201,19 @@
 {"ev": "close", "id": "A-1206", "evidence": "001ba8306fb stamp_seal_gate wired ops_checks lane-pair+lane_pair_check selftests 14/14 561/561 34/34", "ts": "2026-12-20T05:11:37Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-20T05:14:03Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-20T05:14:16Z"}
+{"ev": "add", "id": "A-1594", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "communication", "what": "side_review.py check rejects Ravi-only cross-review DONE stamp by non-maker Ravi lane (TestB-agent on Production-made ravi instance) as own-side; recognise Ravi-only two-lane cross-review per Hadi 2026-12-19 16:42", "evidence": "TestB 0004 PDF-LEGIBILITY-U7-ravi-R57 picker RAVI-ONLY CROSS-review, jobs.py review DONE ENG-review-00133939, side_review check exit1 own-side TestB-agent", "concept": "C407", "ts": "2026-12-20T05:19:57Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-20T05:22:06Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-20T05:22:09Z"}
+{"ev": "add", "id": "A-1595", "job": "sz-tldr-5min", "kind": "LANE", "resp": "truth", "what": "PDF-LEGIBILITY type must define arrow-label-only pages (no balloon): R57 same input p18 classed no_lettering/null by ravi copy vs cap 4px pass by noema copy, and text pages rule V5 vs V43; both pass, verdict unaffected but panel classification is maker taste", "evidence": "PDF-LEGIBILITY-U7-ravi-R57 checklist p18 no_lettering true V5, p1/p2 V5; PDF-LEGIBILITY-U7-noema-R57 p18 caption_px 4 V43, p1/p2 V43; render-18 viewed arrow labels no balloon; checks 6/6 both, cross-review 1/5 wrong within threshold", "concept": "C317", "ts": "2026-12-20T05:22:10Z"}
+{"ev": "add", "id": "A-1596", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "production", "what": "lane_wake production claim must emit progress or finish inside lane kill budget: claim took 190s silent (first attempt timed out 120s exit124 no output, no claim) eating a fifth of the 20m kill window before work starts", "evidence": "Production 0011 lane_wake --run-kind production --claim timeout120 exit124 empty output 00:14:29; retry python3 -u claimed PDF-LEGIBILITY-U1-ravi-R58 in 190s 00:17:34-00:20:44, kill_at 00:38:40 EST", "concept": "C188", "ts": "2026-12-20T05:25:11Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-20T05:25:38Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-20T05:25:40Z"}
+{"ev": "seen", "job": "sz-deviation-top10", "ts": "2026-12-20T05:28:40Z"}
+{"ev": "lens", "job": "sz-deviation-top10", "resp": "production", "ts": "2026-12-20T05:28:43Z"}
+{"ev": "close", "id": "A-1592", "evidence": "PDF-LEGIBILITY-U1-noema-R58 engine-minted paired v18 same input, critique p1 Production clean p2 Reviews clean landed, CLAIMABLE then CLAIMED TestB-0024; ravi-R58 SUBMITTED Production-0011", "ts": "2026-12-20T05:29:06Z"}
+{"ev": "close", "id": "A-1159", "evidence": "b7cc443e387", "ts": "2026-12-20T05:29:18Z"}
+{"ev": "add", "id": "A-1597", "job": "sz-deviation-top10", "kind": "MINT", "resp": "production", "what": "Mint production pool (or record hold) for graduated OPS-LANE-WAKEUP and PDF-RAISE10, both 0 production instances", "evidence": "PIPELINE.md generated 2026-12-20T03:29:30Z RED GRADUATED NO PRODUCTION x2; demand_stat fresh af0e82a6cfb stars58 graduated11/101 ready0/0", "concept": "C150", "ts": "2026-12-20T05:31:01Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-20T05:31:08Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-20T05:31:11Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-20T05:31:35Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-20T05:31:38Z"}

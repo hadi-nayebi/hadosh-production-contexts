@@ -1,0 +1,57 @@
+session_id: ctx-worker-20261220-0009-a28eceb8
+00:09:38 step 0 RUN cd ~/workspace/section-zero/polish && date; ls plans/job_types/ops/OPS-LANE-WAKEUP.md; git -C ~/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+00:09:59 step 0 EXIT 128 fetched fresh git, type file present, sid ctx-worker-20261220-0009-a28eceb8
+00:10:15 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+00:10:15 step 1 EXIT 0 read OPS-LANE-WAKEUP type file
+00:10:39 step 2 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+00:10:46 step 2 EXIT 0
+00:10:46 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+00:10:46 step 3 EXIT 0
+00:10:46 step 4 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+00:10:47 step 4 EXIT 0
+00:10:47 step 5 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+00:10:49 step 5 EXIT 0
+00:10:49 step 6 RUN ls -t plans/hq/lane_wakeup/Context/ | head -20
+00:10:53 step 6 EXIT 0 listed previous lane files
+00:11:06 step 7 RUN cat plans/hq/lane_wakeup/Context/20261219-2358.md; cat plans/hq/lane_wakeup/Context/20261219-2358-resp.md
+00:11:06 step 7 EXIT 0 read previous wake+resp
+00:11:33 step 8 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0009 --side ravi --claim
+00:13:35 step 8 EXIT 5 lane_wake claim output in scratch/ctx-0009-lane_wake.txt
+00:13:52 DECIDE lane_wake exit5 own live ASSET-PLAN-U6-noema-R24 but pass2 critique fallback owed, multitasking rule: do critique instead of idle picked-none
+00:13:52 step 9 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-LEGIBILITY-U1-ravi-R58
+00:13:58 step 9 EXIT 0
+00:13:58 step 10 RUN sed -n 1,220p plans/job_instances/PDF-LEGIBILITY-U1-ravi-R58.md
+00:13:58 step 10 EXIT 0
+00:13:58 step 11 RUN sed -n 1,120p plans/job_instances/PDF-LEGIBILITY-U1-noema-R58.md
+00:13:58 step 11 EXIT 0
+00:14:25 step 12 RUN sha256sum plans/context/units/unit-01/unit-01-APPROVED-v9.pdf
+00:14:27 step 12 EXIT 0
+00:14:27 step 13 RUN pdfinfo plans/context/units/unit-01/unit-01-APPROVED-v9.pdf
+00:14:28 step 13 EXIT 0
+00:14:28 step 14 RUN grep -n 3900601b plans/context/units/unit-01/STAMPS.md; cat plans/job_instances/PDF-LEGIBILITY-U1-ravi-R58/anchor-record.txt; ls -l plans/job_instances/PDF-LEGIBILITY-U1-ravi-R58/ plans/job_instances/PDF-LEGIBILITY-U1-noema-R58/ 2>&1
+00:14:28 step 14 EXIT 0 stamps+record+dirs
+00:14:28 step 15 RUN grep -rl 3900601ba7b6 plans/job_instances/PDF-LEGIBILITY-U1-*/checklist.json 2>/dev/null; grep -l "pdf_sha256: 3900601b" plans/job_instances/PDF-LEGIBILITY-U1-*.md
+00:14:32 step 15 EXIT 0 duplicate-sha search
+00:14:32 step 16 RUN grep -H "^lifecycle:" plans/job_instances/PDF-LEGIBILITY-U1-ravi-R58.md plans/job_instances/PDF-LEGIBILITY-U1-noema-R58.md plans/job_instances/PDF-LEGIBILITY-U7-noema-R57.md plans/job_instances/PDF-LEGIBILITY-U7-ravi-R57.md plans/job_instances/ASSET-PLAN-U6-noema-R24.md; grep -H "^claimed_by:" plans/job_instances/PDF-LEGIBILITY-U7-noema-R57.md plans/job_instances/PDF-LEGIBILITY-U7-ravi-R57.md plans/job_instances/ASSET-PLAN-U6-noema-R24.md
+00:14:33 step 16 EXIT 0 lifecycles
+00:14:50 step 17 RUN grep -H -E "^(instance_id|type_version|lifecycle|objective):" plans/job_instances/PDF-LEGIBILITY-U1-ravi-CAL1.md plans/job_instances/PDF-LEGIBILITY-U1-ravi-CAL9.md plans/job_instances/PDF-LEGIBILITY-U1-noema-CAL9.md plans/job_instances/PDF-LEGIBILITY-U1-noema-CAL1.md; head -c 600 plans/job_instances/PDF-LEGIBILITY-U1-ravi-CAL9/checklist.json
+00:14:51 step 17 EXIT 0 prior same-sha rounds
+00:15:07 step 18 RUN diff normalized ravi/noema R58; git hash-object sources; grep target_files anchor-record; ls SUBMITTED/IN_REVIEW census
+00:16:46 step 18 EXIT 0 partner/pins/census
+00:17:09 step 19 RUN python3 precise target_files/source/critique for R58 pair and R57 pair
+00:17:10 step 19 EXIT 0 precise fields
+00:17:41 DECIDE pass2 clean: pass1 flag was partner missing, partner now minted PENDING same input; audit p1 clean, pins/pages/sha verified, v18 distinct from CAL9 v16
+00:17:41 step 20 RUN python3 plans/core/jobs/mint_critique.py record PDF-LEGIBILITY-U1-ravi-R58 --pass 2 --by Context --side ravi --fallback --verdict clean --note "..."
+00:17:44 step 20 EXIT 0 critique pass2 recorded clean
+00:17:57 step 21 RUN grep -rl CRITIQUE-FALLBACK plans/hq/lane_wakeup/Context/20261219-2*.md | tail -3; cat latest critique TLDR
+00:17:58 step 21 EXIT 0 critique TLDR shape
+00:18:38 step 22 RUN cat session log; asks open ids count
+00:18:40 step 22 EXIT 0 log+asks ids
+00:19:12 step 23 RUN grep -c RUN/DECIDE session log; ls plans/hq/gitq 2>/dev/null | tail; grep -A8 "^critique:" plans/job_instances/PDF-LEGIBILITY-U1-ravi-R58.md | tail -8
+00:19:12 step 23 EXIT 0 counts+critique in instance
+00:19:48 step 24 RUN write plans/hq/lane_wakeup/Context/20261220-0009.md (3075 bytes)
+00:19:48 step 24 EXIT 0 TLDR written
+00:19:48 step 25 RUN cat plans/AGENTS.md
+00:19:48 step 25 EXIT 0 house rules read
+00:20:10 step 26 RUN python3 plans/context/jobcommit.py TLDR-0009 "Context 0009 critique-fallback PDF-LEGIBILITY-U1-ravi-R58 pass2 clean" --files plans/hq/lane_wakeup/Context/20261220-0009.md plans/hq/lane_wakeup/Context/20261220-0009.session.log plans/job_instances/PDF-LEGIBILITY-U1-ravi-R58.md --author ravi
+00:20:32 step 26 EXIT 0 jobcommit TLDR-0009
