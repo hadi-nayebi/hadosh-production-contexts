@@ -5473,6 +5473,26 @@
       "why": "P9 fully outside, one point per arrow, surface 4.66"
      },
      {
+      "layer": "b079.4-ghost-single",
+      "role": "ghost-shafts",
+      "src": "u08-b0794-ghost-single",
+      "time": [
+       2.2,
+       5.097
+      ],
+      "why": "three faint shafts centre->brightened points (P9)"
+     },
+     {
+      "layer": "b079.4-ghost-surface",
+      "role": "ghost-shafts",
+      "src": "u08-b0794-ghost-surface",
+      "time": [
+       4.2,
+       5.097
+      ],
+      "why": "ghost shafts at P9 surface pose, held to end"
+     },
+     {
       "layer": "b079.4-note",
       "role": "note-card",
       "src": "u08-note-one-point",
@@ -5682,8 +5702,123 @@
        4.2,
        5.097
       ],
-      "why": "P9 pose fully outside d26 on \"surface\" 4.66: every arrow one point where it reaches the surface, interior dark; hands to B079.5 P10 same distance orbit drift",
+      "why": "P9 pose fully outside d26 on \"surface\" 4.66: every arrow one coloured point where it reaches the surface, interior dark; hands to B079.5 P10 same distance orbit drift",
       "src": "unit-08-ravi-v38.pdf P9 (page 7); unit-08/build/lib/u08_scene_lib.json; u08_camera_path.json",
+      "tracks": {
+       "scale": [
+        [
+         4.2,
+         1.01
+        ],
+        [
+         4.66,
+         1.0,
+         "smooth"
+        ],
+        [
+         5.097,
+         0.995,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         4.2,
+         0
+        ],
+        [
+         4.66,
+         1,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b079.4-ghost-single",
+      "type": "image",
+      "asset": "u08-b0794-ghost-single",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "time": [
+       2.2,
+       5.097
+      ],
+      "why": "P9 three faint ghost shafts centre->three brightened points appear as cone heads become points on \"single\" 2.91 (FAIL MAJOR 1 fix); same scale track as dots-single",
+      "src": "unit-08-ravi-v38.pdf P9 (page 7); arrow_factory spec u8-b0794-ghost; u08_camera_path.json",
+      "tracks": {
+       "scale": [
+        [
+         2.2,
+         1.03
+        ],
+        [
+         2.91,
+         1.0,
+         "smooth"
+        ],
+        [
+         4.66,
+         0.97,
+         "smooth"
+        ],
+        [
+         5.097,
+         0.965,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         2.2,
+         0
+        ],
+        [
+         3.6,
+         1,
+         "smooth"
+        ],
+        [
+         4.2,
+         1,
+         "hold"
+        ],
+        [
+         4.66,
+         0,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b079.4-ghost-surface",
+      "type": "image",
+      "asset": "u08-b0794-ghost-surface",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "time": [
+       4.2,
+       5.097
+      ],
+      "why": "P9 ghost shafts + brightened points at surface 4.66 pose, held to beat end; B079.5 opens on dots-surface 0.995 + note + this shaft layer (hand-over)",
+      "src": "unit-08-ravi-v38.pdf P9 (page 7); arrow_factory spec u8-b0794-ghost; u08_camera_path.json",
       "tracks": {
        "scale": [
         [
@@ -5732,7 +5867,7 @@
        2.91,
        5.097
       ],
-      "why": "P9 note card \"one arrow = one point\" fades in on \"single\" 2.91 (lib-tag-card style, image kind; leader to a shell point, ghost shafts not in library - recorded gap)",
+      "why": "P9 note card \"one arrow = one point\" fades in on \"single\" 2.91 (lib-tag-card style, image kind; leader to the brightened lavender point, ghost shafts now present)",
       "src": "unit-08-ravi-v38.pdf P9 (page 7); unit-08/build/lib/u08_scene_lib.json; u08_camera_path.json",
       "tracks": {
        "opacity": [
@@ -5752,14 +5887,13 @@
     "build": {
      "job": "BEAT-B079.4",
      "worker": "U8 B079.4 builder (subagent 770a2b40)",
-     "method": "layered alpha renders from shared U8 library (u08-b0793-shell-p8 reused for seam, lib-sphere-dots PASS U8_ASSET_REVIEW-20261220) at u08_camera_path anchors + JSON scale/opacity tracks (dolly-out, cones->points crossfade); note card image node; no whole sphere interior, no spheres on arrow tips",
+     "method": "layered alpha renders from shared U8 library (u08-b0793-shell-p8 reused for seam, lib-sphere-dots PASS U8_ASSET_REVIEW-20261220) at u08_camera_path anchors + JSON scale/opacity tracks (dolly-out, cones->points crossfade); note card image node; no whole sphere interior, no spheres on arrow tips; FIX 2026-12-20 (FAIL lane-reviews-0522): dots re-rendered Blender strength 1.15 (per-arrow colours), ghost-shaft layer from arrow factory",
      "anchors": {
       "From B079.4.w01": "0.25 s outside, cone-head shell (P8 seam)",
       "single B079.4.w10": "2.91 s heads shrink to fine points, note card in",
       "surface B079.4.w16": "4.66 s P9 pose d26, one point per arrow"
      },
      "gaps": [
-      "P9 three faint ghost shafts + brightened points: no library object (keyframe request p09 also omits them); note leader points at shell, reviewer to judge",
       "layered keyframes + JSON tracks instead of per-frame sequence: orbit component of dolly is approximated by scale, reviewer to judge"
      ]
     }
@@ -10654,13 +10788,13 @@
   },
   "u08-b0794-dots-single": {
    "src": "assets/unit-08/b079.4/dots-single.png",
-   "sha256": "b97f7fbf79e92d0338f8b547692ebd60b5808785dbb451761b757d3bb9dcfc0f",
-   "note": "U8 B079.4 single 2.91 layer: lib-origin+lib-sphere-dots(rad0.045,strength2.6,sparse2), alpha render 1280x720 raster via layer_route.py (pure-glow, no Blender) from shared library + u08_camera_path anchor; JSON node carries camera/opacity (R-SYSTEM extracted asset, swappable); PNG re-encoded via PIL (Chromium decode fix)"
+   "sha256": "2a1ec986dc48adc2f9879bb75b13f2d559730c250fa6a58d30116f59793d998c",
+   "note": "U8 B079.4 single 2.91 layer FIX: lib-origin+lib-sphere-dots(rad0.05,strength1.15,sparse2) Blender Cycles 10spp alpha 1280x720 from shared library + u08_camera_path anchor; strength lowered from 2.6 so per-arrow palette colours read (FAIL lane-reviews-0522 MAJOR 2)"
   },
   "u08-b0794-dots-surface": {
    "src": "assets/unit-08/b079.4/dots-surface.png",
-   "sha256": "88a028f95ea90a2454ee90b9aa4d952a63186ad81b95210229443009f8a3fc64",
-   "note": "U8 B079.4 P9 surface 4.66 layer: lib-origin+lib-sphere-dots(rad0.045,strength2.6,sparse2), alpha render 1280x720 raster via layer_route.py (pure-glow, no Blender) from shared library + u08_camera_path anchor; JSON node carries camera/opacity (R-SYSTEM extracted asset, swappable); PNG re-encoded via PIL (Chromium decode fix)"
+   "sha256": "43c7b069ddde98d40d284a73ce33999359a9d3c19bdfd8d540792f8f026e7d48",
+   "note": "U8 B079.4 P9 surface 4.66 layer FIX: lib-origin+lib-sphere-dots(rad0.05,strength1.15,sparse2) Blender Cycles 10spp alpha 1280x720; per-arrow colours kept (FAIL MAJOR 2)"
   },
   "u08-note-one-point": {
    "src": "assets/unit-08/b079.4/note-one-point.png",
@@ -10836,6 +10970,16 @@
    "src": "assets/unit-08/b079.1/u08-tag-music.png",
    "sha256": "2496ac528c1554a71fde9781d8dd8943f42c0b27523ecc3cec7038bf0cb6a795",
    "note": "lib-tag-card word card \"music\" (image kind, U7 sans C2), 2D node pinned to projected 3D arrow tip"
+  },
+  "u08-b0794-ghost-single": {
+   "src": "assets/unit-08/b079.4/ghost-single.png",
+   "sha256": "3ae58f4b9ed0a40b1d6c77b8cc7afa045aee42dc71e5991150ca800fdd6355e7",
+   "note": "U8 B079.4 P9 ghost shafts single 2.91 layer: arrow factory Blender, 3 faint shafts centre->brightened shell points (lavender/yellow/mint, palette colours of shell pts 1996/2110/116) alpha 1280x720 (FAIL lane-reviews-0522 MAJOR 1)"
+  },
+  "u08-b0794-ghost-surface": {
+   "src": "assets/unit-08/b079.4/ghost-surface.png",
+   "sha256": "590564f6b8cb64ec3a1de8d8fdafaa939d1f92fe597d7d53f8d4332248715011",
+   "note": "U8 B079.4 P9 ghost shafts surface 4.66 layer: arrow factory Blender, 3 faint shafts centre->brightened points, same objects/camera path as ghost-single (FAIL MAJOR 1)"
   }
  },
  "audio_runs": {
