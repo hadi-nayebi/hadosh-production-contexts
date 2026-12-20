@@ -324,6 +324,22 @@ def repeated_warning_problem(job, body, warnings_path):
     return None, events, fh
 
 
+def multitask_problem():
+    """C443: refuse to log while any recurring wakeup body lacks the
+    MULTITASKING block / streams line (wakeup_multitask_gate census).
+    Fail-open only when the crons tree is absent (other machines)."""
+    crons = os.environ.get("REPORT_CRONS_DIR") or os.path.expanduser(
+        "~/workspace/goals/section-zero-polish-through-language-space/crons")
+    if not os.path.isdir(crons):
+        return None
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from wakeup_multitask_gate import census
+    bad = [(f, m) for f, m in census(crons) if m]
+    if bad:
+        return "; ".join(f"{f} missing {', '.join(m)}" for f, m in bad)
+    return None
+
+
 def ownership_problem(body):
     """None if body has no C423 ownership line, else a refusal reason.
 
@@ -414,6 +430,13 @@ def main(argv=None):
     if problem:
         print(f"report_log: ASK GATE refused, nothing logged: {problem}. "
               f"Fix the report file and rerun; deliver it verbatim.", file=sys.stderr)
+        return 2
+    problem = multitask_problem()
+    if problem:
+        print(f"report_log: MULTITASK GATE refused, nothing logged (C443): "
+              f"{problem}. Add the MULTITASKING block + streams line to "
+              f"that wakeup body (hidden_files/wakeup/MULTITASKING.md).",
+              file=sys.stderr)
         return 2
     problem = ownership_problem(body)
     if problem:
@@ -656,7 +679,24 @@ def selftest():
                "[WAKEUP · DASHBOARD · STANDARD] x\n🔍 lens: allocation — workers 14<29\n🎯 A-9 WORKER · relaunch weakest layer · evidence census · flaw: allocation")[:2] == (0, True)
     assert run("sz-dashboard-30min", "STANDARD",
                "[WAKEUP · DASHBOARD · STANDARD] x\n🔍 lens: bogus — clean\n🎯 asks: none")[0] == 2
-    print("report_log selftest 55/55 OK")
+    # C443 MULTITASK GATE: a recurring wakeup body without the block
+    # refuses logging; compliant bodies pass (planted crons dirs)
+    with tempfile.TemporaryDirectory() as td:
+        os.makedirs(os.path.join(td, "minutely"))
+        body_ok = ("MULTITASKING (Hadi 2026-12-17 16:34: x)\n"
+                   "streams: 1 mint · 2 approve · 3 pickup · 4 review · "
+                   "5 xrev · 6 stars · 7 landing\n")
+        open(os.path.join(td, "minutely", "bad__interval@5m.md"), "w").write("no block\n")
+        os.environ["REPORT_CRONS_DIR"] = td
+        try:
+            assert run("sz-dashboard-30min", "STANDARD",
+                       "[WAKEUP · DASHBOARD · STANDARD] x\n🔍 lens: truth — clean\n🎯 asks: none")[:2] == (2, False)
+            open(os.path.join(td, "minutely", "bad__interval@5m.md"), "w").write(body_ok)
+            assert run("sz-dashboard-30min", "STANDARD",
+                       "[WAKEUP · DASHBOARD · STANDARD] x\n🔍 lens: truth — clean\n🎯 asks: none")[:2] == (0, True)
+        finally:
+            del os.environ["REPORT_CRONS_DIR"]
+    print("report_log selftest 57/57 OK")
     return 0
 
 

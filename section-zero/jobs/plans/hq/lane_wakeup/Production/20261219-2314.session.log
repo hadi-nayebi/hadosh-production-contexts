@@ -1,0 +1,17 @@
+session_id: prod-20261219-2314-65b12c00
+23:13:38 step 1 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md; asks.py seen/open/lens --job sz-prod-lane-tldr
+23:13:38 step 1 EXIT 0 OPS-LANE-WAKEUP v15 read; asks seen/open exit 0; lens communication
+23:14:00 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo); asks.py open --job sz-prod-lane-tldr
+23:14:22 step 2 EXIT 0 fetch exit 0 FETCH_HEAD f13c7d562225; 42 open asks captured
+23:15:29 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2314 --side ravi --run-kind production --claim
+23:16:21 step 3 EXIT 4 NONE claimable; SKIPPED ASSET-PLAN-U6-noema-R24 side; CLAIM REFUSED ASSET-PLAN-U6-ravi-R24 SKILL/STYLE FLOOR LINT ASSET-PLAN.skill.md:5; resp-debt 6 oldest 20261218-0110
+23:16:30 step 4 RUN ls plans/hq/lane_wakeup/Production; head open asks
+23:16:30 step 4 EXIT 0 previous 20261219-2310 paired resp present; 42 repeated asks
+23:16:35 step 5 RUN read plans/hq/lane_wakeup/Production/20261219-2310.md and resp/log
+23:16:35 step 5 EXIT 0 previous wake same R24 lint refusal, production caught up
+23:16:42 step 6 RUN census plans/job_instances/*.md lifecycle by run_kind; sed ASSET-PLAN.skill.md; grep A-1584 asks.jsonl
+23:16:42 step 6 EXIT 0 production DONE267 HELD7 CLAIMABLE0 SUBMITTED0; test CLAIMABLE2 IN_REVIEW3 PENDING0; decision line cites C415/D40; A-1584 already open
+23:17:02 step 7 RUN grep resp-debt in open asks; grep IN_REVIEW instance ids
+23:17:02 step 7 EXIT 0 no duplicate resp-debt ask in this job list; xrev owed AB-SPEC-U01-ravi-R2 + ASSET-ADOPT-U8T R19 pair
+DECIDE picked none caught up on production; graduation blocked by skill lint on R24, route via actions; no duplicate ask
+23:17:30 step 8 RUN write TLDR 20261219-2314.md + session log; jobcommit TLDR-P2314

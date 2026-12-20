@@ -1,0 +1,141 @@
+[
+ {
+  "job_id": "TLDR-2312",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-2312-resp.md",
+   "hq/lane_wakeup/Context/20261219-2312-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 2312",
+  "enqueued_at": 1797740065.420679
+ },
+ {
+  "job_id": "MANIFESTO-2313",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/team_ravi/manifesto-20261219-2313__manifesto__2313.md",
+   "jobs/ctx/MANIFESTO-2313.md",
+   "manifesto/20261219-23.md"
+  ],
+  "deletes": [],
+  "lines_added": 59,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "manifesto 23:00 streams mint18",
+  "enqueued_at": 1797740066.0163538
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261219-231454.json"
+  ],
+  "deletes": [],
+  "lines_added": 84,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 5bbf496 ledger (1 jobs)",
+  "enqueued_at": 1797740094.7067177
+ },
+ {
+  "job_id": "SPEC-C443-2313",
+  "author": "ravi",
+  "files": [
+   "hq/report_log.py"
+  ],
+  "deletes": [],
+  "lines_added": 41,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C443/A-455: MULTITASKING block in sprint+unit-align wakeup bodies (30/30 compliant); report_log MULTITASK GATE runs wakeup_multitask_gate census before logging, planted selftests 57/57",
+  "enqueued_at": 1797740141.9230902
+ },
+ {
+  "job_id": "TLDR-2302",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-2301-resp.md",
+   "hq/lane_wakeup/TestB/20261219-2301-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 2301 blocked",
+  "enqueued_at": 1797740146.3276074
+ },
+ {
+  "job_id": "TLDR-B2315",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261219-2315.md",
+   "hq/lane_wakeup/TestB/20261219-2315.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 2315 picked none floor-lint R24",
+  "enqueued_at": 1797740263.3074257
+ },
+ {
+  "job_id": "TLDR-P2314",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-2314.md",
+   "hq/lane_wakeup/Production/20261219-2314.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 34,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 2314 picked none R24 lint-blocked",
+  "enqueued_at": 1797740263.936103
+ },
+ {
+  "job_id": "SWEEP-2319",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261219-2314__context__2314.md",
+   "hq/team_ravi/testb-20261219-2309__testb__2309.md",
+   "hq/team_ravi/testb-20261219-2313__testb__2313.md",
+   "hq/team_ravi/testb-20261219-2315__testb__2315.md"
+  ],
+  "deletes": [],
+  "lines_added": 44,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

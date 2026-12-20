@@ -1,0 +1,9 @@
+session_id: testb-worker-2315-1797740139
+23:15:59 step 1 RUN git fetch muse/sz-jobs; asks seen/open/lens
+23:15:59 step 1 EXIT 0 fresh head f13c7d56222 lens allocation
+23:15:59 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2315 --side ravi --claim
+23:17:26 step 2 EXIT 4 NONE claimable, ASSET-PLAN-U6 pair CLAIM REFUSED floor lint skill line5, resp-debt 12
+23:17:26 step 3 RUN sed skill head; grep asks A-1584; grep lifecycle R24/R19
+23:17:26 step 3 EXIT 0 R24 both CLAIMABLE unclaimed, R19 both IN_REVIEW neither-copy lane owed, A-1584 already open
+23:17:26 DECIDE picked none MINIMAL, no duplicate ask, route A-1584/A-1355 in actions
+23:17:26 step 4 RUN python3 plans/context/jobcommit.py TLDR-B2315 ... --files TLDR sessionlog --author ravi
