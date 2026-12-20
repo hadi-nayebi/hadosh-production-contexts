@@ -1,0 +1,14 @@
+session_id: prod-20261219-2257-9e2b41aa
+22:56:08 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15 + previous 2250 wake/resp
+22:56:30 step 1 EXIT 0 fresh head 4e0d4a04c41, previous paired
+22:57:00 step 2 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+22:57:10 step 2 EXIT 0 42 open asks, lens truth
+22:57:13 step 3 RUN lane_wake.py --lane Production --worker Production-2257 --side ravi --run-kind production --claim
+22:58:29 step 3 EXIT 5 CRITIQUE pass1 ASSET-ADOPT-U8T-ravi-R19, resp-debt 6, no production claimable
+22:58:40 step 4 RUN mint_critique.py audit --ids ASSET-ADOPT-U8T-ravi-R19
+22:58:43 step 4 EXIT 0 PENDING p0 clean
+22:59:00 step 5 RUN read both R19 copies + type ASSET-ADOPT v7 + pins/registry/evidence/census
+22:59:25 step 5 EXIT 0 pins 4/4, registry 0 entries, production DONE267 HELD8 0 claimable
+22:59:30 step 6 DECIDE critique clean: same input both copies, per-side registry only, runnable stamped-PDF input
+23:00:00 step 7 RUN jobs.py critique ASSET-ADOPT-U8T-ravi-R19 --pass 1 --by Production --side ravi --verdict clean
+23:00:12 step 7 EXIT 0 ENG-critique-22595972 queued

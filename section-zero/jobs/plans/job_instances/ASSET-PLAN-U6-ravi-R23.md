@@ -100,7 +100,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: ASSET-PLAN-U6-ravi-R23
 type_version: 21
-lifecycle: PENDING
+lifecycle: INVALIDATED
 held_on: ''
 objective: 'ASSET-PLAN v21 test round R23 (ravi): list every asset the FINAL unit-06 PDF plans/context/units/unit-06/unit-06-ravi-v16.pdf needs, one row per unique asset, cite every occurrence, panels_walked
   + empty_panels closed; same pinned input both copies, the other copy runs the same input; a v21 pair DONE + cross-review pass proves v21 and releases HELD U6/U7/U8 production plans; test output never
@@ -173,6 +173,8 @@ critique: []
 minted_by: ravi
 history:
 - 2026-12-20T03:51:32+00:00 PLANNED->PENDING minted
+- '2026-12-20T04:00:33+00:00 PENDING->INVALIDATED batch flaw delete whole: C54 transcript_sha 16-hex prefix is a half resolve-pin pair + registry.json source pin drifted by concurrent appends; remint R24
+  with full 64-hex transcript_sha (plan_check s256 gate taught) and fresh registry pins'
 ---
 
 # ASSET-PLAN — List every asset a stamped unit PDF needs, one row per asset with its producing type

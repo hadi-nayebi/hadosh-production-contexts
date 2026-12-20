@@ -1,0 +1,32 @@
+session_id: TestB-20261219-2251-85834cf1
+22:52:03 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+22:52:08 step 1 EXIT 0 fetch done
+22:52:20 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; open; lens --next
+22:52:21 step 2 EXIT 0 asks seen/open/lens captured
+22:52:27 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2251 --side ravi --claim
+22:52:58 step 3 EXIT 5 lane_wake claim output captured
+22:53:26 step 4 RUN python3 plans/core/jobs/mint_critique.py audit --ids ASSET-ADOPT-U8T-noema-R19
+22:53:28 step 4 EXIT 0 audit captured
+22:53:34 step 5 RUN sed instance ASSET-ADOPT-U8T-noema-R19 + partner scan
+22:54:04 step 5 EXIT 0 inputs exist shas match partner same input per-side registry
+22:54:04 DECIDE critique pass1 clean: audit p1 clean, shas verified, no flag codes
+22:54:04 step 6 RUN python3 plans/core/jobs/jobs.py critique ASSET-ADOPT-U8T-noema-R19 --pass 1 --by TestB --side ravi --verdict clean
+22:54:05 step 6 EXIT 1 critique recorded
+22:54:23 step 7 RUN lane_wake claim again after pass1 race (Context 2250 recorded)
+22:54:44 step 7 EXIT 5 second picker output captured
+22:54:58 step 8 RUN mint_critique audit + record pass2 fallback clean
+22:55:01 step 8 EXIT 0 pass2 fallback recorded
+22:55:09 step 9 RUN lane_wake claim after pass2 clean
+22:56:14 step 9 EXIT 0 third picker output captured
+22:56:36 step 10 RUN read history files + evidence + registry head; snapshot before-dir
+22:56:37 step 10 EXIT 0 history read, before snapshot saved
+22:56:53 step 11 RUN verify pages/bytes, append registry entry, write submit.md
+22:56:55 step 11 EXIT 0 entry appended submit written
+22:57:49 step 12 RUN deliverable checks verbatim (registry_entry, diff_scope BEFORE/AFTER set, hq_note)
+22:57:55 step 12 EXIT 0 checks run (see TLDR counts)
+22:58:04 step 13 RUN rerun all 3 checks after submit note fix
+22:58:09 step 13 EXIT 0 checks 3/3
+22:58:30 step 14 RUN jobs.py seal ASSET-ADOPT-U8T-noema-R19 --by TestB-2251
+22:58:39 step 14 EXIT 0 sealed
+22:59:36 step 15 RUN write TLDR 20261219-2251.md and jobcommit TLDR-B2251
+22:59:36 step 15 EXIT 0 TLDR written

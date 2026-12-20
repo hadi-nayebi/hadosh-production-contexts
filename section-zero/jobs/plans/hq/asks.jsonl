@@ -11119,3 +11119,8 @@
 {"ev": "close", "id": "A-1466", "evidence": "4e0d4a04c41 SPEC-C473-2252 asset_reuse_gate+mint rule(i)+assets_reuse_STATUS verified remote sizes 11136/2423", "ts": "2026-12-20T04:00:13Z"}
 {"ev": "add", "id": "A-1581", "job": "sz-tldr-5min", "kind": "MINT", "resp": "production", "what": "delete ASSET-PLAN-U6 R22 pair whole and remint under C54/C66 gate", "evidence": "Production 2238 critique pass1 flagged C54 transcript pin missing + C66 objective diverges by lane", "concept": "C147", "ts": "2026-12-20T04:00:52Z"}
 {"ev": "add", "id": "A-1582", "job": "sz-tldr-5min", "kind": "WORKER", "resp": "truth", "what": "star_ledger rerun completes under load so both-pass pairs count", "evidence": "sprint 2255 rerun timed out 170s, ledger 153m old, 2 star candidates uncounted", "concept": "C237", "ts": "2026-12-20T04:00:53Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-20T04:01:56Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-20T04:01:58Z"}
+{"ev": "lens", "job": "sz-manifesto-hourly", "resp": "truth", "ts": "2026-12-20T04:02:32Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-20T04:03:13Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-20T04:03:15Z"}

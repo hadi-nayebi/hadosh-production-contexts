@@ -93,7 +93,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: ASSET-ADOPT-U8T-ravi-R19
 type_version: 7
-lifecycle: PENDING
+lifecycle: CLAIMED
 held_on: ''
 objective: 'ASSET-ADOPT v7 test round R19 (ravi): adopt Hadi-stamped unit-08 PDF plans/context/units/unit-08/unit-08-ravi-v31.pdf (passed 80 by Hadi 2026-12-19 17:19 EST) into per-side test registry plans/context/assets/registry-test-ravi.json
   as ADOPT-U8-RAVI-V31-PDF; evidence plans/context/assets/ADOPT_U6_U8_FINAL_EVIDENCE.md cites asset_path in full; remint of invalidated R14/R18 pairs under scope-lifted C8 for stamped unit-08; same input/version
@@ -125,8 +125,8 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Production-2302
+claimed_at: '2026-12-20T04:04:03+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
@@ -153,10 +153,28 @@ registry_sha: 7de2fa9387562190028eae9c22c3cdbceebb9995
 flaw_checks: []
 flaw_condition: none-recorded
 input_sha: 47a6138a844b2bd4174cd72e6c74738682116def
-critique: []
+critique:
+- pass: 1
+  by: Production
+  at: '2026-12-20T03:59:59+00:00'
+  verdict: clean
+  note: 'Production 2257 pass1: audit PENDING p0 clean; read both R19 copies same input_sha 47a6138a type v7 current priority2 held_on empty objective differs only per-side test registry; source pins 4/4
+    hash-object match (pdf 8d334c8f evidence d5b043df registry-ravi 7de2fa93 STANDARDS 02ed877b), sha256 pdf df2a23d2 and evidence 22a8ff35 match fills and evidence cites asset_path verbatim, registry-test-ravi
+    0 entries for ADOPT-U8-RAVI-V31-PDF; PDF-focus U8 v31 Hadi passed 80 17:19, runnable, teaches ASSET-ADOPT v7 on stamped-PDF input; production census DONE267 HELD8 0 claimable caught up'
+  side: ravi
+- pass: 2
+  by: mintstream-critic2
+  at: '2026-12-20T04:03:14+00:00'
+  verdict: clean
+  note: 'pass2 distinct stream (mint stream, not Production pass1): audit PENDING clean, C8 exempt ASSET-ADOPT unit-08 stamped, objective side-normalised vs noema-R19 (C66 clean), source pins fresh incl
+    registry-test-ravi, ADOPT-U8-RAVI-V31-PDF absent from ravi test registry, evidence cites asset_path; release CLAIMABLE for lane A'
+  side: ravi
 minted_by: ravi
 history:
 - 2026-12-20T03:50:30+00:00 PLANNED->PENDING minted
+- 2026-12-20T04:03:57+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-20T04:04:03+00:00 CLAIMABLE->CLAIMED by Production-2302
+kill_at: '2026-12-20T04:14:03+00:00'
 ---
 
 # ASSET-ADOPT — Adopt a pre-existing live asset into the registry

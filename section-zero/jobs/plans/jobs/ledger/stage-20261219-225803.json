@@ -1,0 +1,16 @@
+[
+ {
+  "job_id": "FIX-B043-HOUSEBOAT",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "vbuild/FIX-B043-HOUSEBOAT: plain teal-hull/cream-cabin houseboat sprite for B043 (P11/P12 colour, no morph into B044)",
+  "files": [
+   "system/scenes/section-zero/b040-045.json",
+   "system/scenes/assets/unit-04/asset-u04-houseboat-plain/houseboat_plain_teal18.png"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "45f62b676b199c7aab3eba9377de072e035cab33"
+ }
+]
