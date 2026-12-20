@@ -48,6 +48,15 @@ since its last `fixed:` line -- or warned twice in the same report --
 is REFUSED (exit 2, nothing logged): fix the source, then report
 `fixed: <key> ...` instead of repeating the warning. Reports with no
 warning/fixed lines are unaffected.
+
+OWNERSHIP GATE (C423, Hadi 2026-12-16 21:46: no ownership lines; every
+miss answered with root cause + structural fix landed). A body carrying
+an ownership line ("that's on me", "my miss", "I failed to", ...) -- or
+a first-person miss admission with no root-cause + fix markers -- is
+REFUSED (exit 2, nothing logged) by core/jobs/ownership_scan.py, loaded
+from ../core/jobs/. Quoting/prohibiting the phrase is exempt. If the
+scan module is absent the gate warns and continues, so landing this file
+alone cannot brick reporting; a hit never passes.
 """
 import argparse, datetime, fcntl, hashlib, json, os, re, sys
 
@@ -285,6 +294,33 @@ def repeated_warning_problem(job, body, warnings_path):
     return None, events, fh
 
 
+def ownership_problem(body):
+    """None if body has no C423 ownership line, else a refusal reason.
+
+    Fail-open ONLY when the scan module itself is missing/unloadable
+    (warned on stderr); a found hit always refuses.
+    """
+    import importlib.util
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                        "..", "core", "jobs", "ownership_scan.py")
+    if not os.path.exists(path):
+        print(f"report_log: OWNERSHIP GATE module absent ({path}); "
+              f"report not scanned (C423)", file=sys.stderr)
+        return None
+    try:
+        spec = importlib.util.spec_from_file_location("ownership_scan", path)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        hits = mod.scan_text(body, "<report>")
+    except Exception as exc:
+        print(f"report_log: OWNERSHIP GATE could not run ({exc}); "
+              f"report not scanned (C423)", file=sys.stderr)
+        return None
+    if hits:
+        return mod.format_hits(hits)
+    return None
+
+
 def append(path, rec):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "a") as f:
@@ -343,6 +379,12 @@ def main(argv=None):
     if problem:
         print(f"report_log: SHAPE GATE refused, nothing logged: {problem}. "
               f"Fix the report file and rerun; deliver it verbatim.", file=sys.stderr)
+        return 2
+    problem = ownership_problem(body)
+    if problem:
+        print(f"report_log: OWNERSHIP GATE refused, nothing logged (C423):\n"
+              f"{problem}\nReplace each ownership line with the root cause "
+              f"found from evidence and the structural fix landed.", file=sys.stderr)
         return 2
     warnings_path = os.path.expanduser(a.warnings_log) if a.warnings_log else os.path.join(
         os.path.dirname(os.path.abspath(os.path.expanduser(a.history))), "WARNINGS.log")
@@ -442,6 +484,12 @@ def selftest():
     # unknown job: generic tag at position 0 passes, summary refuses
     assert run("sz-new-job", "FULL", "[TLDR · NEWJOB · FULL] x")[:2] == (0, True)
     assert run("sz-new-job", "FULL", "New job completed. [TLDR · NEWJOB · FULL]")[0] == 2
+    # C423 ownership gate: ownership line refuses, root-cause+fix passes
+    assert run("sz-spec-gap-audit", "STANDARD",
+               "[WAKEUP · SPEC-GAP · STANDARD] deviation 3. That's on me.")[0] == 2
+    assert run("sz-spec-gap-audit", "STANDARD",
+               "[WAKEUP · SPEC-GAP · STANDARD] deviation 3. Queue stalled: "
+               "root cause picker cap; fix landed abc123.")[0] == 0
     # WAKEUP cutover (Hadi 22:19-22:22): new form passes, legacy still passes, WAKE (no UP) refuses
     assert run("sz-tldr-5min", "STANDARD", "[WAKEUP · SPRINT · STANDARD]" + OK)[:2] == (0, True)
     assert run("sz-noema-liaison", "MINIMAL", "[WAKEUP · LIAISON · MINIMAL] x")[:2] == (0, True)
