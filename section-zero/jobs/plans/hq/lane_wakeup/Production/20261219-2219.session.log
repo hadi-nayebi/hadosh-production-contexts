@@ -1,0 +1,22 @@
+session_id: prod-worker-2219-1797736811
+22:20:11 step 1 RUN read OPS-LANE-WAKEUP.md v15 + plans AGENTS + previous 2212 wake/resp
+22:20:11 step 1 EXIT 0 previous picked none critique flagged, resp exit none
+22:20:19 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=11 FETCH_HEAD
+22:20:27 step 2 EXIT 0 head 545e0d5c231 
+22:20:36 step 3 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py open --job sz-prod-lane-tldr; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+22:20:40 step 3 EXIT 0 asks captured 46 lines
+22:21:03 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2219 --side ravi --run-kind production --claim
+22:22:52 step 4 EXIT 0 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Production debt=6 oldest 20261218-0110: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the missing resps SKIPPED AB-SPEC-U01-noema-R2: side noema != ravi 
+22:23:44 step 5 RUN read instructions+instance+history files; hash-object 3 sources; cat Hadi note; ls AB-SPEC instances
+22:24:33 step 5 EXIT 0 pins 3/3 match, Hadi note read, paired U02-noema-R1 CLAIMABLE same round
+22:24:33 DECIDE run claimed test round (picker gave it, production census 0 claimable caught up; A-135 repeat finding, not a reason to idle)
+22:24:33 step 6 RUN write ab_spec.json + submit.md; jq deliverable check; asset_checks note check
+22:25:17 step 6 EXIT 0 jq check true, note check OK; critique pass1: metric sub-penalties reported separately, decision gates every aspect, pointer is instance fill /unit/beats/11 unverified against beat asset placement
+22:25:17 step 7 RUN python3 plans/core/jobs/jobs.py run-checks AB-SPEC-U02-ravi-R1
+22:25:21 step 7 EXIT 0 check hq_note exit 0 CHECKS GREEN 
+22:25:31 step 8 RUN python3 plans/core/jobs/jobs.py seal AB-SPEC-U02-ravi-R1 --by Production-2219 --output plans/job_instances/AB-SPEC-U02-ravi-R1.files/ab_spec.json
+22:25:42 step 8 EXIT 0 Seal-Review: pending Own-Minutes: 3.5 Schema-Version: 1 
+22:26:42 step 9 RUN write TLDR 20261219-2219.md; pointer check unit-02.json beats[11]=B020
+22:26:42 step 9 EXIT 0 TLDR written, critique pass2: bound lines once, checks 2/2, findings carry layers
+22:26:52 step 10 RUN python3 plans/context/jobcommit.py TLDR-P2219 Production-wakeup-2219-AB-SPEC-U02-ravi-R1 --files plans/job_instances/AB-SPEC-U02-ravi-R1.md plans/job_instances/AB-SPEC-U02-ravi-R1.files/ab_spec.json plans/job_instances/AB-SPEC-U02-ravi-R1.files/submit.md plans/hq/lane_wakeup/Production/20261219-2219.md plans/hq/lane_wakeup/Production/20261219-2219.session.log --author ravi
+22:27:09 step 10 EXIT 0 jobcommit TLDR-P2219

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20T02:41:15Z",
+ "generated": "2026-12-20T03:29:33Z",
  "summary": {
   "PDF-SEGMENT": {
    "owed": 9,
@@ -6288,14 +6288,14 @@
      "lifecycle": "DONE"
     },
     {
-     "id": "PDF-SEG-CONTEXT-U12S3-ravi-REG62",
-     "side": "ravi",
-     "run_kind": "test",
-     "lifecycle": "IN_REVIEW"
-    },
-    {
      "id": "PDF-SEG-CONTEXT-U12S3-noema-REG62",
      "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-CONTEXT-U12S3-ravi-REG62",
+     "side": "ravi",
      "run_kind": "test",
      "lifecycle": "DONE"
     }
@@ -6660,14 +6660,14 @@
      "lifecycle": "DONE"
     },
     {
-     "id": "PDF-SEG-CONTEXT-U12S6-noema-REG63",
-     "side": "noema",
-     "run_kind": "test",
-     "lifecycle": "IN_REVIEW"
-    },
-    {
      "id": "PDF-SEG-CONTEXT-U12S6-ravi-REG63",
      "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-CONTEXT-U12S6-noema-REG63",
+     "side": "noema",
      "run_kind": "test",
      "lifecycle": "DONE"
     }

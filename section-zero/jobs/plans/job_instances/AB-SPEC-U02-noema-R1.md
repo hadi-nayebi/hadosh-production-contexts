@@ -56,7 +56,7 @@ git_schema: {}
 written_by: Noema
 instance_id: AB-SPEC-U02-noema-R1
 type_version: 3
-lifecycle: CLAIMABLE
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'AB-SPEC v3 test round R1 (noema): Unit 2 added-asset restyle A/B: A = current main (twice token/pulse/link images, added arrows and the black arrow as-is), B = same assets restyled to match
   existing Unit 1/Unit 2 asset look (line weight, palette, texture, lettering); spec must define measurable look-match metric and decision rule, variant equal or better in every aspect, Hadi chooses with/without.
@@ -90,10 +90,10 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: TestB-2225
+claimed_at: '2026-12-20T03:27:32+00:00'
+done_at: '2026-12-20T03:31:06+00:00'
+own_minutes: 3.6
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -126,10 +126,30 @@ held_since: ''
 history:
 - 2026-12-20T03:13:09+00:00 PLANNED->PENDING minted
 - 2026-12-20T03:20:44+00:00 PENDING->CLAIMABLE inputs ready
-maker_run: ''
+- 2026-12-20T03:27:32+00:00 CLAIMABLE->CLAIMED by TestB-2225
+- 2026-12-20T03:31:06+00:00 CLAIMED->RUNNING
+- 2026-12-20T03:31:06+00:00 RUNNING->SUBMITTED output plans/job_instances/AB-SPEC-U02-noema-R1.files/ab_spec.json
+- 2026-12-20T03:34:08+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
+maker_run: TestB-2225
 held_minutes: 0
 hadi_verdict: false
-kill_at: ''
+kill_at: '2026-12-20T03:47:32+00:00'
+run_by_other_side: ravi-TestB Ravi-only second copy (Hadi 2026-12-19 16:42), claimable 6m
+paired_makers:
+- TestB
+- Production
+step_stamps_missing: true
+seal_output: plans/job_instances/AB-SPEC-U02-noema-R1.files/ab_spec.json
+side_review:
+  by: TestB-agent
+  verdict: 'yes'
+  evidence: 'sampled 5 claims: (1) pointer /unit/beats/11=B021 (2) A current main as-is (3) B restyle-only existing look (4) metric look_match_score sub-scores guards (5) decision B at A+10 no aspect worse
+    Hadi chooses; wrong 0/5; cite d8174f6a blob 4153b3a0 checks 2/2'
+  at: '2026-12-20T03:34:08+00:00'
+side_reviews:
+- by: TestB-agent
+  verdict: 'yes'
+  at: '2026-12-20T03:34:08+00:00'
 ---
 # AB-SPEC — A/B spec
 ## 1. Start

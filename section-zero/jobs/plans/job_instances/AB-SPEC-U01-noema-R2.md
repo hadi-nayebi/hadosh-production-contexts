@@ -56,7 +56,7 @@ git_schema: {}
 written_by: Noema
 instance_id: AB-SPEC-U01-noema-R2
 type_version: 3
-lifecycle: CLAIMABLE
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'AB-SPEC v3 test round R2 (noema): Unit 1 added-asset A/B: A = current main (added arrows and scene vignette/wash as-is), B = same elements restyled/removed to match existing Unit 1 asset look;
   spec must define measurable look-match metric and decision rule, variant equal or better in every aspect, Hadi chooses with/without. Hadi prompt 2026-12-19 21:11 EST (U1/U2 scored 95, not locked, A/B
@@ -89,10 +89,10 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: Context-2223
+claimed_at: '2026-12-20T03:25:40+00:00'
+done_at: '2026-12-20T03:27:43+00:00'
+own_minutes: 2.0
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -125,10 +125,28 @@ held_since: ''
 history:
 - 2026-12-20T03:16:31+00:00 PLANNED->PENDING minted
 - 2026-12-20T03:20:44+00:00 PENDING->CLAIMABLE inputs ready
-maker_run: ''
+- 2026-12-20T03:25:40+00:00 CLAIMABLE->CLAIMED by Context-2223
+- 2026-12-20T03:27:43+00:00 CLAIMED->RUNNING
+- 2026-12-20T03:27:43+00:00 RUNNING->SUBMITTED output plans/job_instances/AB-SPEC-U01-noema-R2.files/ab_spec.json
+- 2026-12-20T03:30:28+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
+maker_run: Context-2223
 held_minutes: 0
 hadi_verdict: false
-kill_at: ''
+kill_at: '2026-12-20T03:45:40+00:00'
+run_by_other_side: ravi-Context Ravi-only second copy (Hadi 2026-12-19 16:42), claimable 4m
+paired_makers:
+- Context
+step_stamps_missing: true
+seal_output: plans/job_instances/AB-SPEC-U01-noema-R2.files/ab_spec.json
+side_review:
+  by: Context-agent
+  verdict: 'yes'
+  evidence: 'sampled 5 claims: (1) variants present (2) metric present (3) decision_rule present (4) pointer present (5) 3/3 source pins verified; 0/5 wrong; cites @d8174f6a1805; checks 2/2 exit0'
+  at: '2026-12-20T03:30:28+00:00'
+side_reviews:
+- by: Context-agent
+  verdict: 'yes'
+  at: '2026-12-20T03:30:28+00:00'
 ---
 # AB-SPEC — A/B spec
 ## 1. Start

@@ -1,0 +1,422 @@
+[
+ {
+  "job_id": "ENG-seal-22253316",
+  "author": "ravi",
+  "files": [
+   "job_instances/AB-SPEC-U02-ravi-R1.files/ab_spec.json",
+   "job_instances/AB-SPEC-U02-ravi-R1.files/submit.md",
+   "job_instances/AB-SPEC-U02-ravi-R1.md"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: AB-SPEC-U02-ravi-R1, ab_spec.j, submit",
+  "enqueued_at": 1797737141.8549378
+ },
+ {
+  "job_id": "CLAIM-Context-2223",
+  "author": "ravi",
+  "files": [
+   "job_instances/AB-SPEC-U01-noema-R2.md"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim AB-SPEC-U01-noema-R2 by Context-2223 before work",
+  "enqueued_at": 1797737147.9772246
+ },
+ {
+  "job_id": "MINT-ASSET-ADOPT-U10T-ravi-R17",
+  "author": "ravi",
+  "files": [
+   "job_instances/ASSET-ADOPT-U10T-ravi-R17.md",
+   "context/assets/registry-test-ravi.json",
+   "job_instances/ASSET-ADOPT-U10T-ravi-R17.files/submit.md"
+  ],
+  "deletes": [],
+  "lines_added": 252,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  ASSET-ADOPT-U10T-ravi-R17",
+  "enqueued_at": 1797737158.9478953
+ },
+ {
+  "job_id": "MINT-ASSET-ADOPT-U10T-noema-R17",
+  "author": "noema",
+  "files": [
+   "job_instances/ASSET-ADOPT-U10T-noema-R17.md"
+  ],
+  "deletes": [],
+  "lines_added": 215,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  ASSET-ADOPT-U10T-noema-R17",
+  "enqueued_at": 1797737200.142936
+ },
+ {
+  "job_id": "ENG-critique-03265600",
+  "author": "ravi",
+  "files": [
+   "job_instances/ASSET-ADOPT-U10T-ravi-R17.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: ASSET-ADOPT-U10T-ravi-R17",
+  "enqueued_at": 1797737224.5448692
+ },
+ {
+  "job_id": "A1571-C418b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2558.lock"
+  ],
+  "deletes": [],
+  "lines_added": 9,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C418 IMPLEMENTED (deviation 337->336), A-1571 closed, evidence r-2558, gate landed 845ece433a4",
+  "enqueued_at": 1797737229.03687
+ },
+ {
+  "job_id": "TLDR-P2219",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-2219.session.log",
+   "job_instances/AB-SPEC-U02-ravi-R1.files/ab_spec.json",
+   "job_instances/AB-SPEC-U02-ravi-R1.files/submit.md",
+   "job_instances/AB-SPEC-U02-ravi-R1.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 2219 AB-SPEC-U02-ravi-R1",
+  "enqueued_at": 1797737229.4681313
+ },
+ {
+  "job_id": "ENG-critique-03271045",
+  "author": "noema",
+  "files": [
+   "job_instances/ASSET-ADOPT-U10T-noema-R17.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: ASSET-ADOPT-U10T-noema-R17",
+  "enqueued_at": 1797737234.35954
+ },
+ {
+  "job_id": "CLAIM-TestB-2225",
+  "author": "ravi",
+  "files": [
+   "job_instances/AB-SPEC-U02-noema-R1.md"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim AB-SPEC-U02-noema-R1 by TestB-2225 before work",
+  "enqueued_at": 1797737258.076485
+ },
+ {
+  "job_id": "ENG-seal-22274389",
+  "author": "ravi",
+  "files": [
+   "job_instances/AB-SPEC-U01-noema-R2.files/ab_spec.json",
+   "job_instances/AB-SPEC-U01-noema-R2.files/submit.md",
+   "job_instances/AB-SPEC-U01-noema-R2.md"
+  ],
+  "deletes": [],
+  "lines_added": 15,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: AB-SPEC-U01-noema-R2, ab_spec.j, submit",
+  "enqueued_at": 1797737275.0770867
+ },
+ {
+  "job_id": "ENG-critique-03282425",
+  "author": "ravi",
+  "files": [
+   "job_instances/ASSET-ADOPT-U10T-ravi-R17.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: ASSET-ADOPT-U10T-ravi-R17",
+  "enqueued_at": 1797737319.7586954
+ },
+ {
+  "job_id": "MINT-ASSET-ADOPT-U8T-ravi-R18",
+  "author": "ravi",
+  "files": [
+   "job_instances/ASSET-ADOPT-U8T-ravi-R18.md"
+  ],
+  "deletes": [],
+  "lines_added": 197,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  ASSET-ADOPT-U8T-ravi-R18",
+  "enqueued_at": 1797737321.363057
+ },
+ {
+  "job_id": "ENG-critique-03284224",
+  "author": "noema",
+  "files": [
+   "job_instances/ASSET-ADOPT-U10T-noema-R17.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: ASSET-ADOPT-U10T-noema-R17",
+  "enqueued_at": 1797737327.6535132
+ },
+ {
+  "job_id": "TLDR-2223",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-2223.md",
+   "hq/lane_wakeup/Context/20261219-2223.session.log",
+   "job_instances/AB-SPEC-U01-noema-R2.files/ab_spec.json",
+   "job_instances/AB-SPEC-U01-noema-R2.files/submit.md",
+   "job_instances/AB-SPEC-U01-noema-R2.md"
+  ],
+  "deletes": [],
+  "lines_added": 77,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context-wakeup-2223-AB-SPEC-U01-noema-R2",
+  "enqueued_at": 1797737334.3560972
+ },
+ {
+  "job_id": "MINT-ASSET-ADOPT-U8T-noema-R18",
+  "author": "noema",
+  "files": [
+   "job_instances/ASSET-ADOPT-U8T-noema-R18.md"
+  ],
+  "deletes": [],
+  "lines_added": 196,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  ASSET-ADOPT-U8T-noema-R18",
+  "enqueued_at": 1797737354.3493726
+ },
+ {
+  "job_id": "CLAIM-Production-2228",
+  "author": "ravi",
+  "files": [
+   "job_instances/ASSET-ADOPT-U10T-ravi-R17.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim ASSET-ADOPT-U10T-ravi-R17 by Production-2228 before work",
+  "enqueued_at": 1797737397.0691047
+ },
+ {
+  "job_id": "PASS2GATE-2214b",
+  "author": "ravi",
+  "files": [
+   "hq/_workclaims/lane-wake.lock",
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "close A-1569 (pass-2 gate landed 99cd02dc9bf, fresh-git byte-identical); release lane-wake claim",
+  "enqueued_at": 1797737428.2486863
+ },
+ {
+  "job_id": "A1571-C418c",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-2558.lock"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C418 IMPLEMENTED requeue (parallel glossary write won 99cd batch; ask close landed)",
+  "enqueued_at": 1797737446.064084
+ },
+ {
+  "job_id": "MINT-ASSET-PLAN-U6-ravi-R22",
+  "author": "ravi",
+  "files": [
+   "job_instances/ASSET-PLAN-U6-ravi-R22.md"
+  ],
+  "deletes": [],
+  "lines_added": 218,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  ASSET-PLAN-U6-ravi-R22",
+  "enqueued_at": 1797737451.2744803
+ },
+ {
+  "job_id": "TLDR-2223b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-2223-resp.md",
+   "hq/lane_wakeup/Context/20261219-2223-resp.session.log",
+   "hq/lane_wakeup/Context/20261219-2223.md",
+   "hq/lane_wakeup/Context/20261219-2223.session.log",
+   "job_instances/AB-SPEC-U01-noema-R2.files/ab_spec.json",
+   "job_instances/AB-SPEC-U01-noema-R2.files/submit.md",
+   "job_instances/AB-SPEC-U01-noema-R2.md"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 2223 resp",
+  "enqueued_at": 1797737459.9370933
+ },
+ {
+  "job_id": "ENG-seal-22310626",
+  "author": "ravi",
+  "files": [
+   "job_instances/AB-SPEC-U02-noema-R1.files/ab_spec.json",
+   "job_instances/AB-SPEC-U02-noema-R1.files/submit.md",
+   "job_instances/AB-SPEC-U02-noema-R1.md"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: AB-SPEC-U02-noema-R1, ab_spec.j, submit",
+  "enqueued_at": 1797737472.6461294
+ },
+ {
+  "job_id": "MINT-ASSET-PLAN-U6-noema-R22",
+  "author": "noema",
+  "files": [
+   "job_instances/ASSET-PLAN-U6-noema-R22.md"
+  ],
+  "deletes": [],
+  "lines_added": 218,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  ASSET-PLAN-U6-noema-R22",
+  "enqueued_at": 1797737498.2556877
+ },
+ {
+  "job_id": "UNBLOCK-2154",
+  "author": "ravi",
+  "files": [
+   "core/jobs/pipeline.py",
+   "hq/_workclaims/pipeline.lock",
+   "job_types/_plan_jobs/test_parks.json",
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 86,
+  "lines_removed": 78,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "unblock lanes: park no-input test types out of slots, refill AB-SPEC",
+  "enqueued_at": 1797737510.8525107
+ },
+ {
+  "job_id": "SWEEP-2234",
+  "author": "ravi",
+  "files": [
+   "context/assets/ADOPT_SWEEP_EVIDENCE.md",
+   "hq/lane_wakeup/Production/20261219-2219-resp.md",
+   "hq/team_ravi/context-20261219-2230__context__2230.md",
+   "plan/GRADUATED_COVERAGE.md",
+   "plan/coverage.json"
+  ],
+  "deletes": [],
+  "lines_added": 1543,
+  "lines_removed": 22,
+  "beat_bytes": {
+   "ADOPT_SWEEP_EVIDENCE.md": [
+    17120,
+    375368
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]

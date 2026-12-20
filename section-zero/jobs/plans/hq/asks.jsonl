@@ -11073,3 +11073,11 @@
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-20T03:26:21Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-20T03:26:22Z"}
 {"ev": "close", "id": "A-1571", "evidence": "845ece433a4 C418 IMPLEMENTED r-2558", "ts": "2026-12-20T03:26:48Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-20T03:29:08Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-20T03:29:11Z"}
+{"ev": "close", "id": "A-1569", "evidence": "99cd02dc9bf", "ts": "2026-12-20T03:30:23Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-20T03:31:23Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-20T03:31:26Z"}
+{"ev": "add", "id": "A-1575", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "communication", "what": "AB-SPEC v3 body step3/done-check still name plans/hq/<lead_inbox>/<id>-submit.md as target, but minted target_files/check bind <id>.files/submit.md; update type body to submit-record path", "evidence": "TestB 2225 AB-SPEC-U02-noema-R1 target_files .files/ab_spec.json+.files/submit.md checks 2/2, type step3 says hq inbox note", "concept": "NEW:ab-spec-note-path", "ts": "2026-12-20T03:31:53Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-20T03:34:35Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-20T03:34:37Z"}

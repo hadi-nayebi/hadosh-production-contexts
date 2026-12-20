@@ -1,4 +1,4 @@
-# GRADUATED COVERAGE — generated 2026-12-19T16:59:26Z by core/jobs/coverage.py (do not hand-edit)
+# GRADUATED COVERAGE — generated 2026-12-20T03:29:33Z by core/jobs/coverage.py (do not hand-edit)
 
 Hadi 2026-12-16 12:29 (D28): every graduated type's production minted once across both sides, never duplicated; either side claims.
 Owed grows from DONE inputs only. dup = >1 live production instance on one unit of work.
@@ -7,12 +7,12 @@ Production holds (job_types/_plan_jobs/production_holds.json): PDF-ASSEMBLE, PDF
 | type | owed | minted | done | gaps | held gaps | dups | production by side |
 |---|---|---|---|---|---|---|---|
 | PDF-SEGMENT | 9 | 9 | 9 | 0 | 0 | 0 | pool 2, ravi 7 |
-| PDF-SEG-CONTEXT | 50 | 50 | 50 | 0 | 0 | 0 | noema 1, pool 4, ravi 45 |
-| PDF-SEG-DRAFT | 50 | 50 | 50 | 0 | 0 | 0 | pool 2, ravi 48 |
-| PDF-PANEL-IMAGE | 131 | 131 | 131 | 0 | 0 | 0 | noema 32, pool 18, ravi 80 |
-| PDF-SEG-IMAGE | 50 | 50 | 50 | 0 | 0 | 0 | noema 4, pool 8, ravi 38 |
-| PDF-ASSEMBLE | 9 | 9 | 9 | 0 | 0 | 0 | pool 7, ravi 2 |
-| ASSET-PLAN | 5 | 5 | 5 | 0 | 0 | 0 |  |
+| PDF-SEG-CONTEXT | 51 | 51 | 51 | 0 | 0 | 0 | noema 1, pool 4, ravi 45 |
+| PDF-SEG-DRAFT | 51 | 51 | 51 | 0 | 0 | 0 | ravi 48 |
+| PDF-PANEL-IMAGE | 135 | 131 | 131 | 0 | 4 | 0 | noema 32, ravi 80 |
+| PDF-SEG-IMAGE | 51 | 50 | 50 | 0 | 1 | 0 | noema 4, pool 1, ravi 38 |
+| PDF-ASSEMBLE | 8 | 8 | 8 | 0 | 0 | 0 | pool 4 |
+| ASSET-PLAN | 8 | 8 | 5 | 0 | 0 | 0 | pool 3 |
 | OPS-LANE-WAKEUP | ? | 0 | 0 | 0 | 0 | 0 |  |
 | PDF-FRESH-CHECK | 9 | 9 | 9 | 0 | 0 | 0 |  |
 | PDF-LEGIBILITY | ? | 0 | 0 | 0 | 0 | 0 |  |
@@ -21,7 +21,7 @@ Production holds (job_types/_plan_jobs/production_holds.json): PDF-ASSEMBLE, PDF
 ## Notes
 - graduated types (star ledger job_types/_plan_jobs/star_ledger.json, 11 graduated): PDF-SEGMENT, PDF-SEG-CONTEXT, PDF-SEG-DRAFT, PDF-PANEL-IMAGE, PDF-SEG-IMAGE, PDF-ASSEMBLE, ASSET-PLAN, OPS-LANE-WAKEUP, PDF-FRESH-CHECK, PDF-LEGIBILITY, PDF-RAISE10
 - unit-06: canonical segmentation plans/job_instances/PDF-SEGMENT-U6-ravi-PROD/segments.json
-- unit-07: canonical segmentation plans/job_instances/PDF-SEGMENT-U7-ravi-R4/segments.json
+- unit-07: canonical segmentation plans/job_instances/PDF-SEGMENT-U7-pool-PROD/segments.json
 - unit-08: canonical segmentation plans/job_instances/PDF-SEGMENT-U8-ravi-PROD/segments.json
 - unit-09: canonical segmentation plans/job_instances/PDF-SEGMENT-U9-ravi-R6/segments.json
 - unit-10: canonical segmentation plans/job_instances/PDF-SEGMENT-U10-ravi-PROD/segments.json
@@ -35,6 +35,11 @@ Production holds (job_types/_plan_jobs/production_holds.json): PDF-ASSEMBLE, PDF
 
 ## Gaps (0)
 
-## owed-after-calibration (C173 hold) (0)
+## owed-after-calibration (C173 hold) (5)
+- PDF-SEG-IMAGE unit-07 S5 (draft DONE) — owed-after-calibration (C173 hold)
+- PDF-PANEL-IMAGE unit-07 S5P10 (draft PDF-SEG-DRAFT-U7S5-ravi-REG48) — owed-after-calibration (C173 hold)
+- PDF-PANEL-IMAGE unit-07 S5P11 (draft PDF-SEG-DRAFT-U7S5-ravi-REG48) — owed-after-calibration (C173 hold)
+- PDF-PANEL-IMAGE unit-07 S5P12 (draft PDF-SEG-DRAFT-U7S5-ravi-REG48) — owed-after-calibration (C173 hold)
+- PDF-PANEL-IMAGE unit-07 S5P13 (draft PDF-SEG-DRAFT-U7S5-ravi-REG48) — owed-after-calibration (C173 hold)
 
 ## Duplicates (0)

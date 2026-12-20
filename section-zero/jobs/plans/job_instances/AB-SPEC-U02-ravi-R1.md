@@ -56,7 +56,7 @@ git_schema: {}
 written_by: Noema
 instance_id: AB-SPEC-U02-ravi-R1
 type_version: 3
-lifecycle: CLAIMED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'AB-SPEC v3 test round R1 (ravi): Unit 2 added-asset restyle A/B: A = current main (twice token/pulse/link images, added arrows and the black arrow as-is), B = same assets restyled to match existing
   Unit 1/Unit 2 asset look (line weight, palette, texture, lettering); spec must define measurable look-match metric and decision rule, variant equal or better in every aspect, Hadi chooses with/without.
@@ -92,8 +92,8 @@ redo_of: ''
 deadline: ''
 claimed_by: Production-2219
 claimed_at: '2026-12-20T03:22:02+00:00'
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-20T03:25:33+00:00'
+own_minutes: 3.5
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -127,10 +127,24 @@ history:
 - 2026-12-20T03:11:30+00:00 PLANNED->PENDING minted
 - 2026-12-20T03:20:45+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-20T03:22:02+00:00 CLAIMABLE->CLAIMED by Production-2219
-maker_run: ''
+- 2026-12-20T03:25:33+00:00 CLAIMED->RUNNING
+- 2026-12-20T03:25:33+00:00 RUNNING->SUBMITTED output plans/job_instances/AB-SPEC-U02-ravi-R1.files/ab_spec.json
+- 2026-12-20T03:28:59+00:00 SUBMITTED->IN_REVIEW side-review yes by Production-agent
+maker_run: Production-2219
 held_minutes: 0
 hadi_verdict: false
 kill_at: '2026-12-20T03:42:02+00:00'
+step_stamps_missing: true
+seal_output: plans/job_instances/AB-SPEC-U02-ravi-R1.files/ab_spec.json
+side_review:
+  by: Production-agent
+  verdict: 'yes'
+  evidence: 'sampled 5: (1) spec (2) pin abcdef12 (3) checks (4) metric (5) scope; wrong-count 0/5, cites abcdef12 resolved'
+  at: '2026-12-20T03:28:59+00:00'
+side_reviews:
+- by: Production-agent
+  verdict: 'yes'
+  at: '2026-12-20T03:28:59+00:00'
 ---
 # AB-SPEC — A/B spec
 ## 1. Start

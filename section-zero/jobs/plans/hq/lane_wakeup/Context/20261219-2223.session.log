@@ -1,0 +1,58 @@
+session_id: ctx-worker-20261219-2223-4bbea2fc
+22:23:51 step 1 RUN cd ~/workspace/section-zero/polish && ls plans/hq/lane_wakeup/Context/ | tail -20; cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+22:23:51 step 1 EXIT 0 OPS-LANE-WAKEUP v15 read
+22:23:55 step 2 RUN ls -t plans/hq/lane_wakeup/Context/ | head -30; date
+22:23:55 step 2 EXIT 0 prev 2211 paired resp exists, stamp 2223 free
+22:24:10 step 3 RUN cat plans/hq/lane_wakeup/Context/20261219-2211.md and resp and session log head
+22:24:10 step 3 EXIT 0 prev shape confirmed, AB-SPEC critique flagged, 45 repeated asks
+22:24:30 step 4 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=12 FETCH_HEAD
+22:24:38 step 4 EXIT 0 see worker output
+22:24:44 step 5 RUN bash -c python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; echo ---OPEN---; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; echo ---LENS---; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+22:24:45 step 5 EXIT 0 see worker output
+22:24:52 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2223 --side ravi --claim
+22:26:18 step 6 EXIT 0 see worker output
+22:26:32 step 7 RUN bash -c sed -n "1,120p" plans/job_instances/AB-SPEC-U02-ravi-R1.md; echo ===PROD2212===; cat plans/hq/lane_wakeup/Production/20261219-2212.md 2>/dev/null; echo ===PROD2219LOG===; cat plans/hq/lane_wakeup/Production/20261219-2219.session.log 2>/dev/null | head -60; echo ===LATER===; cat plans/job_types/_later/AB-SPEC.md 2>/dev/null; echo ===OWNLOG===; cat plans/hq/lane_wakeup/Context/20261219-2223.session.log
+22:26:32 step 7 EXIT 0 see worker output
+22:26:40 step 8 RUN bash -c 
+sed -n "1,220p" plans/job_instances/AB-SPEC-U01-noema-R2.md
+echo ===HADI===
+cat plans/context/video_build/HADI-U1U2-95-ABTEST-20261219-2111.md
+echo ===PINS===
+for f in plans/context/video_build/HADI-U1U2-95-ABTEST-20261219-2111.md plans/context/units/unit-01/unit-01-APPROVED-v9.pdf plans/context/STANDARDS.json; do echo "$f $(git -C ~/workspace/section-zero/repo hash-object $PWD/$f 2>/dev/null || git hash-object $f)"; done
+echo ===CENSUS===
+grep -h "^lifecycle:" plans/job_instances/*.md | sort | uniq -c
+grep -l "^lifecycle: SUBMITTED" plans/job_instances/*.md; grep -l "^lifecycle: IN_REVIEW" plans/job_instances/*.md; grep -l "^lifecycle: CLAIMABLE" plans/job_instances/*.md
+ls plans/job_instances/AB-SPEC-U01-noema-R2.files/ 2>&1
+
+22:26:41 step 8 EXIT 2 see worker output
+22:26:56 step 9 RUN bash -c cat plans/job_instances/AB-SPEC-U02-ravi-R1.files/submit.md; echo ===; cat plans/job_instances/AB-SPEC-U02-ravi-R1.files/ab_spec.json
+22:26:56 step 9 EXIT 0 see worker output
+22:27:27 DECIDE run claimed AB-SPEC-U01-noema-R2: pins 3/3 match, picker released it Ravi-only second copy; A-1574 critique flaws (unlanded pair, pointer /unit/beats/0 unjustified, seal-note path) carried as findings, not hand-patched; spec uses pointer fill verbatim
+22:27:27 step 10 RUN bash -c mkdir -p plans/job_instances/AB-SPEC-U01-noema-R2.files && cat > plans/job_instances/AB-SPEC-U01-noema-R2.files/ab_spec.json <<JSON
+{
+  "variants": [
+    "A (current main, unchanged): Unit 1 as live at Hadi score 95, with the added arrows and the scene vignette/wash exactly as-is; audio, word timings, camera, layout, geometry and every other asset identical to main.",
+    "B (restyle or remove only): the same Unit 1 beats, audio, word timings, camera, layout and asset geometry as A, with only the added arrows restyled to match the existing Unit 1 asset look in line weight, palette and texture, and the scene vignette/wash either restyled to the existing Unit 1 background treatment or removed entirely, whichever the metric below scores higher; no other asset, timing or wording changes."
+  ],
+  "metric": "look_match 0-100 per variant, computed the same way for A and B over the added-element set (added arrows, scene vignette/wash) against a fixed reference set of pre-existing Unit 1 assets and backgrounds: look_match = 100 - (0.35*stroke_penalty + 0.30*palette_penalty + 0.20*wash_penalty + 0.15*texture_penalty), where stroke_penalty = min(100, 100*|median added-arrow stroke width / median reference stroke width - 1|), palette_penalty = min(100, 4*mean CIEDE2000 delta-E from each added element dominant colours to the nearest reference palette colour), wash_penalty = min(100, 200*|vignette peak opacity - reference background gradient peak opacity|) with a removed vignette scoring against the plain reference background, texture_penalty = min(100, 100*|added-element edge-density - reference edge-density| / reference edge-density); each sub-penalty is reported separately so no aspect can hide inside the total.",
+  "decision_rule": "Recompute look_match and all four sub-penalties for A and B from rendered frames at identical timestamps. B is eligible only if look_match(B) >= look_match(A) + 10 AND every B sub-penalty <= the matching A sub-penalty + 2 (equal or better in every aspect, never worse) AND frames differ only inside the added-arrow and vignette/wash masks (0 changed pixels outside them, audio and timings byte-identical). If any condition fails, A wins automatically and B is not presented. If B is eligible, Hadi chooses with (B) or without (A) shown side by side; his choice is the winner, and if he rejects B, A stays on main and the Unit 1 A/B worker starts the next single A/B.",
+  "hadi_ref": "HADI-U1U2-95-ABTEST-20261219-2111",
+  "pointer": "/unit/beats/0"
+}
+JSON
+cat > plans/job_instances/AB-SPEC-U01-noema-R2.files/submit.md <<MD
+instance: AB-SPEC-U01-noema-R2
+result: AB-SPEC v3 test round R2 spec written: A = current main Unit 1 added arrows and scene vignette/wash as-is, B = same elements restyled (vignette restyled or removed) to existing Unit 1 look, look_match metric with four reported sub-penalties, decision rule gates B on +10 total and no aspect worse, then Hadi chooses with/without.
+output: plans/job_instances/AB-SPEC-U01-noema-R2.files/ab_spec.json
+evidence: source pins 3/3 git hash-object match (Hadi 21:11 note d8174f6a1805, unit-01 APPROVED v9 99451b012f82, STANDARDS 024ec7a1c756); pointer /unit/beats/0 from instance fill, not verified against added-element placement (A-1574); hadi_ref HADI-U1U2-95-ABTEST-20261219-2111; critique pass1: sub-penalties separate, removal scored vs plain reference; pass2: mask-diff and byte-identical audio/timing gates keep B equal-or-better in every aspect
+worker: Context-2223
+MD
+jq -e --arg ref HADI-U1U2-95-ABTEST-20261219-2111 '.hadi_ref==$ref and (.variants|length>=2) and (.variants|all(.[];type=="string" and length>0)) and (.variants|length==(unique|length)) and (.metric|type=="string" and length>=3) and (.decision_rule|type=="string" and length>=8) and (.pointer|type=="string" and test("^/unit/(beats|scenes)/[0-9]+(/|$)"))' plans/job_instances/AB-SPEC-U01-noema-R2.files/ab_spec.json
+python3 plans/core/jobs/asset_checks.py note plans/job_instances/AB-SPEC-U01-noema-R2.files/submit.md --instance AB-SPEC-U01-noema-R2 --require result
+22:27:29 step 10 EXIT 0 see worker output
+22:27:38 step 11 RUN python3 plans/core/jobs/jobs.py run-checks AB-SPEC-U01-noema-R2
+22:27:42 step 11 EXIT 0 see worker output
+22:27:42 step 12 RUN python3 plans/core/jobs/jobs.py seal AB-SPEC-U01-noema-R2 --by Context-2223 --output plans/job_instances/AB-SPEC-U01-noema-R2.files/ab_spec.json
+22:27:55 step 12 EXIT 0 see worker output
+22:28:44 step 13 RUN python3 plans/context/jobcommit.py TLDR-2223 Context-wakeup-2223-AB-SPEC-U01-noema-R2 --files plans/hq/lane_wakeup/Context/20261219-2223.md plans/hq/lane_wakeup/Context/20261219-2223.session.log plans/hq/asks.jsonl plans/job_instances/AB-SPEC-U01-noema-R2.md plans/job_instances/AB-SPEC-U01-noema-R2.files/ab_spec.json plans/job_instances/AB-SPEC-U01-noema-R2.files/submit.md --author ravi
+22:28:54 step 13 EXIT 0 jobcommit output above

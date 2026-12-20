@@ -249,8 +249,24 @@ def unlocks(catalog):
         out[t] = sorted(naming)
     return out
 
+def load_parks(plans=PLANS):
+    """Test-slot parks: types waiting on a named nonexistent input leave
+    the 3 slots (2026-12-19 21:54 sprint, slots 6/3, 0 ready) and render
+    under NEXT-TO-TEST with missing input + owner. A park row without
+    missing_input/owner is ignored (never a silent slot exit)."""
+    try:
+        doc = json.load(open(os.path.join(plans, "job_types", "_plan_jobs",
+                                          "test_parks.json")))
+    except Exception:
+        return {}
+    parks = {}
+    for row in doc.get("parks") or []:
+        if row.get("type") and row.get("missing_input") and row.get("owner"):
+            parks[row["type"]] = row
+    return parks
+
 def render(inst, ledger, catalog, now=None, gaps=None, drafts=(), queue=None, holds=(),
-           coverage=None):
+           coverage=None, parks=None):
     now = now or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     by_type = defaultdict(list)
     for i in inst: by_type[i.get("type_id", "?")].append(i)
@@ -372,9 +388,11 @@ def render(inst, ledger, catalog, now=None, gaps=None, drafts=(), queue=None, ho
     # exists (PDF-ASSEMBLE R1 was invisible here); testing = ledger rows not
     # graduated PLUS catalog types with test-kind instances, not graduated
     grad = {t for t, j in ledger.items() if j.get("graduated")}
-    testing = sorted({t for t, j in ledger.items() if not j.get("graduated")}
+    parks = parks or {}
+    testing = sorted(({t for t, j in ledger.items() if not j.get("graduated")}
                      | {t for t, ii in by_type.items() if t in catalog and t not in grad
                         and any((i.get("run_kind") or "test") == "test" for i in ii)})
+                     - set(parks))
     graduated = sorted(t for t, j in ledger.items() if j.get("graduated"))
     # MAIN-1213 guard (Hadi 12:13 "why only two jobs", 12:19 "up to three
     # non-TLDR types in testing at all times, minted >=2 rounds ahead"): an
@@ -579,6 +597,12 @@ def render(inst, ledger, catalog, now=None, gaps=None, drafts=(), queue=None, ho
         out.append(f"- {t} ({catalog[t].get('group','?')}/{catalog[t].get('subgroup','?')})"
                    f" unlocks {len(unl[t])}"
                    + (f" ({', '.join(unl[t])})" if unl[t] else ""))
+    for t in sorted(parks):
+        row = parks[t]
+        out.append(f"- PARKED {t} stars {len((ledger.get(t) or {}).get('stars') or [])}/5"
+                   f" | missing input: {row['missing_input']} | owner: {row['owner']}"
+                   + (f" | release: {row['release_condition']}"
+                      if row.get("release_condition") else ""))
     out.append("")
     return "\n".join(out)
 
@@ -870,6 +894,15 @@ def main(argv):
         inst3 = [{"type_id": t, "instance_id": f"{t}-{n}", "lifecycle": "CLAIMABLE"} for t in "XYZ" for n in (1, 2)]
         s3 = render(inst3, led3, cat3, now="T")
         assert "TEST SLOTS OPEN: 0 (non-TLDR types in testing 3/3: X, Y, Z," in s3 and "MINT FAULT" not in s3 and "MINT-AHEAD OK" in s3, s3
+        # park plant (2026-12-19 21:54): a parked type leaves the slots and
+        # renders under NEXT-TO-TEST naming missing input + owner; an
+        # unparked over-full board still counts it
+        _parks = {"Z": {"type": "Z", "missing_input": "no real input exists",
+                        "owner": "input owner", "release_condition": "input lands"}}
+        s3p = render(inst3, led3, cat3, now="T", parks=_parks)
+        assert "non-TLDR types in testing 2/3: X, Y," in s3p, s3p
+        assert "- PARKED Z stars 0/5 | missing input: no real input exists | owner: input owner | release: input lands" in s3p.split("## NEXT-TO-TEST")[1], s3p
+        assert "- Z v" not in s3p.split("## TESTING")[1].split("## GRADUATED")[0], s3p
         # 12-14 D30 catalog gap gate: 10 graduated + no GAP-10.md -> due; file present -> quiet;
         # 9 graduated -> quiet; 21 graduated with GAP-10 only -> GAP-20 due
         assert gap_due(10, set()) == 10 and gap_due(10, {"GAP-10.md"}) is None
@@ -1307,7 +1340,7 @@ def main(argv):
         print(f"coverage unreadable ({_e}); graduated-no-production REDs stand")
         _cov = None
     text = render(_inst, _ledger, _catalog, drafts=_drafts, queue=_queue, holds=_holds,
-                  coverage=_cov)
+                  coverage=_cov, parks=load_parks())
     dest = os.path.join(PLANS, "plan", "PIPELINE.md")
     if "--check" in argv:
         try: cur = open(dest, encoding="utf-8").read()
