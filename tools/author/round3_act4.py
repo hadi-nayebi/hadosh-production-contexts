@@ -120,6 +120,28 @@ last = {"id": "last", "count": 1, "color": "#f2a64a", "hot": "#ffcf7a", "size": 
              {"id": "p", "at": CUT5, "mode": "form", "agents": [0, 1], "shape": {"kind": "points", "points": [R]}, "alpha": 1, "fade": 0.12, "fade_why": "round 11: full brightness within about 0.3 s of the cut, where the river's bright head was (r11 stills: with 0.8 it was faint at the cut and the match was lost)", "arrive": 1.0, "sway": 0.25, "size": 6,
               "why": "S28: from the cut itself (round 6: fading in on 'begin' left the sky empty for the first 0.8 s after the cut; the river shot ends on the stream's bright head, so the cut lands on one bright token, alone) one token is there again, drawn as large as in the opening frame (6 times a mote), so the film ends where it began"}]}
 world['populations'] = [p for p in world['populations'] if p['id'] != 'last'] + [last]
+# ---------------- round 16, beat 35: 'how predicting the next word became agentic systems doing jobs' ----------------
+# At today the river (one ability, widened year by year) splits into streams that go into the city's windows, the same act-2 picture of
+# tokens going to work in windows: the jobs. Four go into the hero shop windows of act 2 (the jobs the film showed), twelve into windows
+# of the east district (a sunflower spread, even, not random). They start on 'agentic' and keep flowing to the end of the river shot.
+_HEAD = [X26, RIVER_Y, 0.0]
+_jends = [[x, 4.4, -20.2] for x in (765.7, 771.9, 778.1, 784.3)]
+for _m in range(12):
+    _rr = 420*math.sqrt((_m + 0.5)/12); _th = _m*2.399963
+    _jends.append([round(900 + _rr*math.cos(_th), 1), 14.0, round(-200 + _rr*math.sin(_th)*0.8, 1)])
+_jpaths = []
+for _k, _e in enumerate(_jends):
+    _mid = [_HEAD[0] + (_e[0] - _HEAD[0])*0.45, max(_HEAD[1], _e[1]) + 18.0, _HEAD[2] + (_e[2] - _HEAD[2])*0.45]
+    _jpaths.append({"points": [r2(_HEAD), r2(_mid), r2(_e)], "share": 2 if _k < 4 else 1,
+                    "why": "a job: " + ("a shop window of act 2" if _k < 4 else "a window in the east district")})
+jobs = {"id": "jobs", "count": 3200, "color": "#f2a64a", "hot": "#ffcf7a", "size": 0.9, "streak": 0.12, "maxStreak": 4,
+  "gain": [[0, 0], ["@series.agentic", 0], ["@series.agentic+0.4", 0.8, "sine"], ["@along:end", 0.8], ["@along:end+0.6", 0, "sine"]],
+  "t0": round(s('series', 'agentic') - 0.5, 2), "near": [[0, [3, 8]]], "start": {"kind": "ball", "center": _HEAD, "radius": 1, "alpha": 0},
+  "flock": next(p for p in world['populations'] if p['id'] == 'amber')['flock'],
+  "phases": [{"id": "split", "at": "@series.agentic", "mode": "stream", "agents": [0, 3200], "paths": _jpaths, "lanes": 5, "radius": 1.2, "speed": 60.0, "loop": True, "edge": 0.01, "arrive": 0.12, "alpha": 1,
+              "why": "S26: on 'agentic systems doing jobs' the river's head splits into sixteen streams into windows at 60 m/s, the river's own speed"}],
+  "why": "beat 35: one ability (the river) became many jobs (streams into windows), at today, the east end of the time line"}
+world['populations'] = [p for p in world['populations'] if p['id'] != 'jobs'] + [jobs]
 json.dump(world, open(ROOT + 'units/world.json', 'w'), indent=1)
 
 # ---------------- act 4 words ----------------
@@ -204,6 +226,9 @@ for id, yr, txt in [("y17", 2017, "2017")]:
     kids.append({"type": "pin", "id": id, "at3d": _q, "in": {"at": _tin, "dur": "std", "preset": "fade"}, "out": {"at": _tout, "dur": "std"},
                  "pinned": [{"type": "text", "tier": "source", "at": [0, 70] if yr == 2017 else [20, 70], "text": txt, "style": {"align": "center" if yr == 2017 else "left"}, "backing": "rgba(6,8,14,0.6)"}],
                  "why": "the two ends of the river, under it: where the stages are placed means a year, so the line says which way time runs ('today' starts just right of its point, so it stays clear of 'using tools', the label below the line beside it). Round 7: they fade in as the pull-out comes to rest, since while it moves the river's two ends are still outside the title-safe area"})
+kids.append({"type": "pin", "id": "y26", "at3d": [X26, RIVER_Y, 0.0], "in": {"at": "@along.today", "dur": "std", "preset": "fade"}, "out": {"at": "@along:end+0.2", "dur": "std"},
+             "pinned": [{"type": "text", "tier": "source", "at": [0, 70], "text": "today", "style": {"align": "center"}, "backing": "rgba(6,8,14,0.6)"}],
+             "why": "beat 36 (round 16): 'from twenty seventeen to today': the river's east end is dated as 'today' is said, under the river's head where it splits into the jobs"})
 kids += [
   # round 9 (r8 review note 5: the three lines sat as a bullet list in the upper left over a frozen aerial for 9 s): 'Along the way'
   # puts them along the river itself, each over the stretch of time it belongs to: how it works by 2017, where the design began; how to

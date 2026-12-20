@@ -483,12 +483,13 @@ def PGO(D, deg): a = math.radians(deg); c = PGT(0.0); return [c[0] + D*math.sin(
 key(pos, "@tryit.i", PGO(6.5, -26.0), "sine"); key(tgt, "@tryit.i", PGT(0.0), "sine")
 key(pos, "@dock.dock", PGO(6.25, -5.0), "sine"); key(tgt, "@dock.dock", PGT(0.0), "sine")
 key(pos, "@horse.post:end", PGO(5.75, 16.0), "sine"); key(tgt, "@horse.post:end", PGT(0.0), "sine")
-key(pos, "@named.The+0.9", PG(6.0, -RD), "sine"); key(tgt, "@named.The+0.9", PGT(-RD), "sine")
-key(pos, "@named:end", PG(5.6, RD), "sine"); key(tgt, "@named:end", PGT(RD), "sine")
-key(pos, "@named.The-0.2", PG(5.55, RD), "sine"); key(tgt, "@named.The-0.2", PGT(RD), "sine")
 # S24: the camera steps back and to the right as the name is said, so the Transformer forming on the desk beside the paper shares the frame
 ROOMW = [PX + 2.0, YT + 0.3, PL_Z + 8.0]; ROOMWt = [PX + 2.0, 4.0, PL_Z]   # aimed low enough that the desk under the towers and their label are in the frame
-key(pos, "@named.learn", ROOMW, "sine"); key(tgt, "@named.learn", ROOMWt, "sine")
+# round 16 (script v6: the translation line and its page are gone; their keys had been re-anchored into this line out of order, so the
+# camera sat 5.6 m from a blank sheet through the whole of 'The Transformer was born ... text', r16 stills 116-121 s): from the guess,
+# the camera steps back to the desk as 'The Transformer' is said, landing 1.3 s after the name, so the stacks are seen forming, and
+# holds there while 'learn from vast collections of text' feeds them
+key(pos, "@named.Transformer+1.3", ROOMW, "sine"); key(tgt, "@named.Transformer+1.3", ROOMWt, "sine")
 key(pos, "@tee.The", add(ROOMW, [0, 0, -0.3]), "sine"); key(tgt, "@tee.The", ROOMWt, "sine")
 # S25: back out through the window to the street, 10 m from the glass, where the name of today's model is written on it
 TWOp, TWOt = [X17 - 0.5, WIN_Y + 0.6, GLASS_Z + 10.0], [X17 - 0.2, WIN_Y - 0.3, GLASS_Z]

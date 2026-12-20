@@ -246,6 +246,43 @@
   },
   {
    "type": "pin",
+   "id": "y26",
+   "at3d": [
+    700.0,
+    9.0,
+    0.0
+   ],
+   "in": {
+    "at": "@along.today",
+    "dur": "std",
+    "preset": "fade"
+   },
+   "out": {
+    "at": "@along:end+0.2",
+    "dur": "std"
+   },
+   "pinned": [
+    {
+     "type": "text",
+     "tier": "source",
+     "at": [
+      0,
+      70
+     ],
+     "text": "today",
+     "style": {
+      "align": "center"
+     },
+     "backing": {
+      "fill": "rgba(22,18,30,0.64)",
+      "feather": 40.5
+     }
+    }
+   ],
+   "why": "beat 36 (round 16): 'from twenty seventeen to today': the river's east end is dated as 'today' is said, under the river's head where it splits into the jobs"
+  },
+  {
+   "type": "pin",
    "id": "al2",
    "at3d": [
     200.0,

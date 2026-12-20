@@ -2482,34 +2482,7 @@
     "sine"
    ],
    [
-    "@named.The+0.9",
-    [
-     -299.86,
-     5.7,
-     -23.5
-    ],
-    "sine"
-   ],
-   [
-    "@named:end",
-    [
-     -299.46,
-     5.7,
-     -23.9
-    ],
-    "sine"
-   ],
-   [
-    "@named.The-0.2",
-    [
-     -299.46,
-     5.7,
-     -23.95
-    ],
-    "sine"
-   ],
-   [
-    "@named.learn",
+    "@named.Transformer+1.3",
     [
      -297.66,
      5.65,
@@ -5476,34 +5449,7 @@
     "sine"
    ],
    [
-    "@named.The+0.9",
-    [
-     -299.86,
-     5.55,
-     -29.5
-    ],
-    "sine"
-   ],
-   [
-    "@named:end",
-    [
-     -299.46,
-     5.55,
-     -29.5
-    ],
-    "sine"
-   ],
-   [
-    "@named.The-0.2",
-    [
-     -299.46,
-     5.55,
-     -29.5
-    ],
-    "sine"
-   ],
-   [
-    "@named.learn",
+    "@named.Transformer+1.3",
     [
      -297.66,
      4.0,
@@ -64163,6 +64109,438 @@
      "why": "S28: from the cut itself (round 6: fading in on 'begin' left the sky empty for the first 0.8 s after the cut; the river shot ends on the stream's bright head, so the cut lands on one bright token, alone) one token is there again, drawn as large as in the opening frame (6 times a mote), so the film ends where it began"
     }
    ],
+   "core": 0.3,
+   "soft": 0.8,
+   "look_why": "soft motes: round, honey or cream, with only a faint warm centre (core 0.3) and a wide edge (soft 0.8); a short trail only when one moves fast, so a token reads as a small piece of something, not a spark"
+  },
+  {
+   "id": "jobs",
+   "count": 3200,
+   "color": "#e8ad63",
+   "hot": "#f7dcae",
+   "size": 0.9,
+   "streak": 0.036,
+   "maxStreak": 2,
+   "gain": [
+    [
+     0,
+     0
+    ],
+    [
+     "@series.agentic",
+     0
+    ],
+    [
+     "@series.agentic+0.4",
+     0.8,
+     "sine"
+    ],
+    [
+     "@along:end",
+     0.8
+    ],
+    [
+     "@along:end+0.6",
+     0,
+     "sine"
+    ]
+   ],
+   "t0": 130.88,
+   "near": [
+    [
+     0,
+     [
+      3,
+      8
+     ]
+    ]
+   ],
+   "start": {
+    "kind": "ball",
+    "center": [
+     700.0,
+     9.0,
+     0.0
+    ],
+    "radius": 1,
+    "alpha": 0
+   },
+   "flock": {
+    "k": 7,
+    "cell": 9,
+    "speed": [
+     6,
+     9
+    ],
+    "turn": 1.4,
+    "separate": 30,
+    "align": 2.6,
+    "cohere": 0.1,
+    "centroid": -0.01,
+    "flat": 1.0,
+    "bound": 0.8,
+    "sep": 11.0,
+    "tune_why": "round 8 (r7 review B5: a dense crest band rode on a sparse body, about 10:1 in 60 px blocks at 16 and 18 s, read as two objects): with 4.5-6 m spacing and a soft bound the motes piled up against the top of the bounding ellipsoid. Spacing 11 m held three times as firmly and a slightly firmer bound (0.8, on a 92 x 36 x 50 m ellipsoid so the swarm keeps its size in frame) spread them evenly: the block p90/median fell from 3.4 to 2.1 in stills at 16 and 18 s, 9 settings tried (/home/claude/q4/r8 notes)",
+    "why": "Murmuration model (Ballerini 2008; Hemelrijk 2015): each mote aligns with and moves toward its 7 nearest neighbours and keeps about 11 m apart; speed 6-9 m/s; turn rate at most 1.4 rad/s (soft: slow, wide turns). A weak pull to the flock's own centre keeps one body (without it the flock breaks into groups of eight). These numbers never change in the film, so the swarm always behaves the same way."
+   },
+   "phases": [
+    {
+     "id": "split",
+     "at": "@series.agentic",
+     "mode": "stream",
+     "agents": [
+      0,
+      3200
+     ],
+     "paths": [
+      {
+       "points": [
+        [
+         700.0,
+         9.0,
+         0.0
+        ],
+        [
+         729.57,
+         27.0,
+         -9.09
+        ],
+        [
+         765.7,
+         4.4,
+         -20.2
+        ]
+       ],
+       "share": 2,
+       "why": "a job: a shop window of act 2"
+      },
+      {
+       "points": [
+        [
+         700.0,
+         9.0,
+         0.0
+        ],
+        [
+         732.36,
+         27.0,
+         -9.09
+        ],
+        [
+         771.9,
+         4.4,
+         -20.2
+        ]
+       ],
+       "share": 2,
+       "why": "a job: a shop window of act 2"
+      },
+      {
+       "points": [
+        [
+         700.0,
+         9.0,
+         0.0
+        ],
+        [
+         735.14,
+         27.0,
+         -9.09
+        ],
+        [
+         778.1,
+         4.4,
+         -20.2
+        ]
+       ],
+       "share": 2,
+       "why": "a job: a shop window of act 2"
+      },
+      {
+       "points": [
+        [
+         700.0,
+         9.0,
+         0.0
+        ],
+        [
+         737.93,
+         27.0,
+         -9.09
+        ],
+        [
+         784.3,
+         4.4,
+         -20.2
+        ]
+       ],
+       "share": 2,
+       "why": "a job: a shop window of act 2"
+      },
+      {
+       "points": [
+        [
+         700.0,
+         9.0,
+         0.0
+        ],
+        [
+         828.57,
+         32.0,
+         -90.0
+        ],
+        [
+         985.7,
+         14.0,
+         -200.0
+        ]
+       ],
+       "share": 1,
+       "why": "a job: a window in the east district"
+      },
+      {
+       "points": [
+        [
+         700.0,
+         9.0,
+         0.0
+        ],
+        [
+         740.73,
+         32.0,
+         -53.91
+        ],
+        [
+         790.5,
+         14.0,
+         -119.8
+        ]
+       ],
+       "share": 1,
+       "why": "a job: a window in the east district"
+      },
+      {
+       "points": [
+        [
+         700.0,
+         9.0,
+         0.0
+        ],
+        [
+         797.56,
+         32.0,
+         -158.76
+        ],
+        [
+         916.8,
+         14.0,
+         -352.8
+        ]
+       ],
+       "share": 1,
+       "why": "a job: a window in the east district"
+      },
+      {
+       "points": [
+        [
+         700.0,
+         9.0,
+         0.0
+        ],
+        [
+         852.1,
+         32.0,
+         -25.2
+        ],
+        [
+         1038.0,
+         14.0,
+         -56.0
+        ]
+       ],
+       "share": 1,
+       "why": "a job: a window in the east district"
+      },
+      {
+       "points": [
+        [
+         700.0,
+         9.0,
+         0.0
+        ],
+        [
+         676.01,
+         32.0,
+         -106.11
+        ],
+        [
+         646.7,
+         14.0,
+         -235.8
+        ]
+       ],
+       "share": 1,
+       "why": "a job: a window in the east district"
+      },
+      {
+       "points": [
+        [
+         700.0,
+         9.0,
+         0.0
+        ],
+        [
+         897.96,
+         32.0,
+         -144.95
+        ],
+        [
+         1139.9,
+         14.0,
+         -322.1
+        ]
+       ],
+       "share": 1,
+       "why": "a job: a window in the east district"
+      },
+      {
+       "points": [
+        [
+         700.0,
+         9.0,
+         0.0
+        ],
+        [
+         753.91,
+         32.0,
+         17.46
+        ],
+        [
+         819.8,
+         14.0,
+         38.8
+        ]
+       ],
+       "share": 1,
+       "why": "a job: a window in the east district"
+      },
+      {
+       "points": [
+        [
+         700.0,
+         9.0,
+         0.0
+        ],
+        [
+         721.15,
+         32.0,
+         -196.06
+        ],
+        [
+         747.0,
+         14.0,
+         -435.7
+        ]
+       ],
+       "share": 1,
+       "why": "a job: a window in the east district"
+      },
+      {
+       "points": [
+        [
+         700.0,
+         9.0,
+         0.0
+        ],
+        [
+         939.4,
+         32.0,
+         -46.35
+        ],
+        [
+         1232.0,
+         14.0,
+         -103.0
+        ]
+       ],
+       "share": 1,
+       "why": "a job: a window in the east district"
+      },
+      {
+       "points": [
+        [
+         700.0,
+         9.0,
+         0.0
+        ],
+        [
+         634.57,
+         32.0,
+         -38.66
+        ],
+        [
+         554.6,
+         14.0,
+         -85.9
+        ]
+       ],
+       "share": 1,
+       "why": "a job: a window in the east district"
+      },
+      {
+       "points": [
+        [
+         700.0,
+         9.0,
+         0.0
+        ],
+        [
+         864.92,
+         32.0,
+         -218.12
+        ],
+        [
+         1066.5,
+         14.0,
+         -484.7
+        ]
+       ],
+       "share": 1,
+       "why": "a job: a window in the east district"
+      },
+      {
+       "points": [
+        [
+         700.0,
+         9.0,
+         0.0
+        ],
+        [
+         845.39,
+         32.0,
+         51.21
+        ],
+        [
+         1023.1,
+         14.0,
+         113.8
+        ]
+       ],
+       "share": 1,
+       "why": "a job: a window in the east district"
+      }
+     ],
+     "lanes": 5,
+     "radius": 1.2,
+     "speed": 60.0,
+     "loop": true,
+     "edge": 0.01,
+     "arrive": 0.12,
+     "alpha": 1,
+     "why": "S26: on 'agentic systems doing jobs' the river's head splits into sixteen streams into windows at 60 m/s, the river's own speed"
+    }
+   ],
+   "why": "beat 35: one ability (the river) became many jobs (streams into windows), at today, the east end of the time line",
    "core": 0.3,
    "soft": 0.8,
    "look_why": "soft motes: round, honey or cream, with only a faint warm centre (core 0.3) and a wide edge (soft 0.8); a short trail only when one moves fast, so a token reads as a small piece of something, not a spark"
