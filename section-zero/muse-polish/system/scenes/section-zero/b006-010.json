@@ -1,7 +1,8 @@
 {
  "_readme": [
   "Fragment of section-zero-b001-035.final.json: beats B006-010 and the render subtrees / clips / signals / cues this stretch owns.",
-  "Paths (asset srcs, includes) are relative to the ROOT scene file. Joined by the generic $include (player.js)."
+  "Paths (asset srcs, includes) are relative to the ROOT scene file. Joined by the generic $include (player.js).",
+  "ATOM-B011-GAP-BEFORE row6472: B010 timing.pause_after_s=0.08; B010->B011 inter-voice gap peak-35dB 0.57->0.65 s (gain-adjusted -35dB 0.72->0.80), src windows/onsets-in-beat unchanged, film +0.08s derived."
  ],
  "beats": [
   {
@@ -14,11 +15,64 @@
    ],
    "written": {
     "narration": "Before the answer appears, try to find the next move.",
+    "caption": "Before the answer appears, try to find the next move.",
     "on_screen_text": [
      "LLM"
     ],
-    "on_screen_text_note": "draft: needs Hadi - labels read from the cut frames"
+    "on_screen_text_note": "verified against unit-01 storyboard v9 frame P08 (anchor_v9.md); LLM"
    },
+   "words": [
+    {
+     "id": "B006.w01",
+     "word": "Before",
+     "onset_s": 0.07
+    },
+    {
+     "id": "B006.w02",
+     "word": "the",
+     "onset_s": 0.57
+    },
+    {
+     "id": "B006.w03",
+     "word": "answer",
+     "onset_s": 0.75
+    },
+    {
+     "id": "B006.w04",
+     "word": "appears,",
+     "onset_s": 1.01
+    },
+    {
+     "id": "B006.w05",
+     "word": "try",
+     "onset_s": 2.01
+    },
+    {
+     "id": "B006.w06",
+     "word": "to",
+     "onset_s": 2.25
+    },
+    {
+     "id": "B006.w07",
+     "word": "find",
+     "onset_s": 2.39
+    },
+    {
+     "id": "B006.w08",
+     "word": "the",
+     "onset_s": 2.61
+    },
+    {
+     "id": "B006.w09",
+     "word": "next",
+     "onset_s": 2.77
+    },
+    {
+     "id": "B006.w10",
+     "word": "move.",
+     "onset_s": 2.97
+    }
+   ],
    "visual": {
     "notes": "The fork in the route becomes legible. The CRT moves from LLM toward the branching diagram while the tabletop route remains visible.",
     "layers": [
@@ -46,7 +100,10 @@
       "layer": "count",
       "why": "held - draft: needs Hadi"
      }
-    ]
+    ],
+    "keep_legacy_picture": true,
+    "keep_reason": "Legacy picture compared with U1 v9 P8 (approved PDF panels are frames of our own player, VISUAL_NARRATION appendix): junction ring glows at the fork, the CRT trades LLM for the same fork diagram and a next-step dot appears; card with forked route + pencil stays front right; camera wide and still. Kept: no TARGET item for this beat in the approved panel text; G6 frames in hidden_files/video_build/evidence/B006/ (G6 start+0.3 / mid / end-0.3) checked by eye against the panel by W7 before landing.",
+    "keep_panels": "U1 v9 P8"
    },
    "audio": {
     "voice": "clean voice-only file(s), one per line: assets/voice/lines/B006_find-the-next-move.wav, assets/voice/lines/B007_voice_language-models.wav",
@@ -77,67 +134,14 @@
    ],
    "written": {
     "narration": "Starting with what you already know about words and numbers, you can discover some of the reasoning behind the language model that researchers at Google built.",
+    "caption": "Starting with what you already know about words and numbers, you can discover some of the reasoning behind the language model that researchers at Google built.",
     "on_screen_text": [
      "LANGUAGE MODELS",
      "Google"
     ],
-    "on_screen_text_note": "draft: needs Hadi - labels read from the cut frames",
-    "narration_source": "final take B007_voice_language-models.wav (Hadi approved 2026-12-10 12:09)"
+    "on_screen_text_note": "verified against unit-01 storyboard v9 frames P09-P11 (anchor_v9.md); LANGUAGE MODELS, Google",
+    "narration_source": "Ravi placeholder B007_ravi.wav (Hadi revert 2026-12-11 02:35; plays until the clone take)"
    },
-   "visual": {
-    "notes": "Keep the workshop wide. Warm the existing Transformer lettering and lift contrast around the bulb as the CRT and bench hold their positions. The approved B lighting gives the bulb a warm spill on the computer lid while the existing lettering stays readable.",
-    "layers": [
-     {
-      "layer": "title",
-      "why": "LANGUAGE MODELS rises on the back bench on the spoken \"language models\"; warmed by the bulb"
-     },
-     {
-      "layer": "lamp",
-      "why": "warm bulb on the computer only in this beat (unit rule): the idea \"switches on\" - draft: needs Hadi"
-     },
-     {
-      "layer": "crt-text",
-      "why": "fork diagram fades, Google appears on the screen - draft: needs Hadi"
-     },
-     {
-      "layer": "words",
-      "why": "WORDS pulses once (the input of the model) - draft: needs Hadi"
-     },
-     {
-      "layer": "count",
-      "why": "\"1, 2, 3...\" pulses with a glaze sweep (the output side) - draft: needs Hadi"
-     },
-     {
-      "layer": "writing",
-      "why": "held - draft: needs Hadi"
-     },
-     {
-      "layer": "computer",
-      "why": "held - draft: needs Hadi"
-     },
-     {
-      "layer": "book",
-      "why": "held - draft: needs Hadi"
-     }
-    ]
-   },
-   "audio": {
-    "voice": "clean voice-only file(s), one per line: assets/voice/lines/B007_voice_language-models.wav",
-    "music": "the real score (assets/audio/score/workshop-score.mp3); no stand-in beds",
-    "sfx": [],
-    "sfx_note": "no sound effects (Hadi, 2026-12-10)",
-    "clips": [
-     "voice-07"
-    ]
-   },
-   "status": "built in system (batch 2, section-zero-b001-010.json; awaiting Hadi review)",
-   "timing": {
-    "src": [
-     23.565,
-     33.478
-    ]
-   },
-   "src": "plans/context/units/unit-01/transcript-beats.md#B007",
    "words": [
     {
      "id": "B007.w01",
@@ -269,7 +273,64 @@
      "word": "built.",
      "onset_s": 7.5
     }
-   ]
+   ],
+   "visual": {
+    "notes": "Keep the workshop wide. Warm the existing Transformer lettering and lift contrast around the bulb as the CRT and bench hold their positions. The approved B lighting gives the bulb a warm spill on the computer lid while the existing lettering stays readable.",
+    "layers": [
+     {
+      "layer": "title",
+      "why": "LANGUAGE MODELS rises on the back bench on the spoken \"language models\"; warmed by the bulb"
+     },
+     {
+      "layer": "lamp",
+      "why": "warm bulb on the computer only in this beat (unit rule): the idea \"switches on\" - draft: needs Hadi"
+     },
+     {
+      "layer": "crt-text",
+      "why": "fork diagram fades, Google appears on the screen - draft: needs Hadi"
+     },
+     {
+      "layer": "words",
+      "why": "WORDS pulses once (the input of the model) - draft: needs Hadi"
+     },
+     {
+      "layer": "count",
+      "why": "\"1, 2, 3...\" pulses with a glaze sweep (the output side) - draft: needs Hadi"
+     },
+     {
+      "layer": "writing",
+      "why": "held - draft: needs Hadi"
+     },
+     {
+      "layer": "computer",
+      "why": "held - draft: needs Hadi"
+     },
+     {
+      "layer": "book",
+      "why": "held - draft: needs Hadi"
+     }
+    ],
+    "keep_legacy_picture": true,
+    "keep_reason": "Legacy picture compared with U1 v9 P9-P11 (approved PDF panels are frames of our own player, VISUAL_NARRATION appendix): WORDS pulse on \"words\", \"1, 2, 3...\" brightens on \"numbers\", fork fades from the CRT, bulb on the CRT lights, LANGUAGE MODELS sign settles on the back bench, Google wipes onto the screen after it is spoken; camera wide and still. Kept: no TARGET item for this beat in the approved panel text; G6 frames in hidden_files/video_build/evidence/B007/ (G6 start+0.3 / mid / end-0.3) checked by eye against the panel by W7 before landing.",
+    "keep_panels": "U1 v9 P9-P11"
+   },
+   "audio": {
+    "voice": "clean voice-only file(s), one per line: assets/voice/lines/B007_voice_language-models.wav",
+    "music": "the real score (assets/audio/score/workshop-score.mp3); no stand-in beds",
+    "sfx": [],
+    "sfx_note": "no sound effects (Hadi, 2026-12-10)",
+    "clips": [
+     "voice-07"
+    ]
+   },
+   "status": "built in system (batch 2, section-zero-b001-010.json; awaiting Hadi review)",
+   "timing": {
+    "src": [
+     23.565,
+     33.478
+    ]
+   },
+   "src": "plans/context/units/unit-01/transcript-beats.md#B007"
   },
   {
    "id": "B008",
@@ -281,9 +342,102 @@
    ],
    "written": {
     "narration": "And the picture you develop here will be one of our tools throughout the rest of the series.",
+    "caption": "And the picture you develop here will be one of our tools throughout the rest of the series.",
     "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi - labels read from the cut frames"
+    "on_screen_text_note": "verified against unit-01 storyboard v9 frames P12-P13 (anchor_v9.md); no on-screen text"
    },
+   "words": [
+    {
+     "id": "B008.w01",
+     "word": "And",
+     "onset_s": 0.1403
+    },
+    {
+     "id": "B008.w02",
+     "word": "the",
+     "onset_s": 0.4603
+    },
+    {
+     "id": "B008.w03",
+     "word": "picture",
+     "onset_s": 0.8203
+    },
+    {
+     "id": "B008.w04",
+     "word": "you",
+     "onset_s": 1.0803
+    },
+    {
+     "id": "B008.w05",
+     "word": "develop",
+     "onset_s": 1.2403
+    },
+    {
+     "id": "B008.w06",
+     "word": "here",
+     "onset_s": 1.5203
+    },
+    {
+     "id": "B008.w07",
+     "word": "will",
+     "onset_s": 1.8803
+    },
+    {
+     "id": "B008.w08",
+     "word": "be",
+     "onset_s": 2.2203
+    },
+    {
+     "id": "B008.w09",
+     "word": "one",
+     "onset_s": 2.3603
+    },
+    {
+     "id": "B008.w10",
+     "word": "of",
+     "onset_s": 2.5603
+    },
+    {
+     "id": "B008.w11",
+     "word": "our",
+     "onset_s": 2.6803
+    },
+    {
+     "id": "B008.w12",
+     "word": "tools",
+     "onset_s": 2.8003
+    },
+    {
+     "id": "B008.w13",
+     "word": "throughout",
+     "onset_s": 3.1003
+    },
+    {
+     "id": "B008.w14",
+     "word": "the",
+     "onset_s": 3.4403
+    },
+    {
+     "id": "B008.w15",
+     "word": "rest",
+     "onset_s": 3.6203
+    },
+    {
+     "id": "B008.w16",
+     "word": "of",
+     "onset_s": 3.7803
+    },
+    {
+     "id": "B008.w17",
+     "word": "the",
+     "onset_s": 3.9603
+    },
+    {
+     "id": "B008.w18",
+     "word": "series.",
+     "onset_s": 4.0603
+    }
+   ],
    "visual": {
     "notes": "Let the wide workshop settle. Withdraw the fork sheet and opening props as the small ceramic tray enters beside the fixed CRT.",
     "layers": [
@@ -319,7 +473,10 @@
       "layer": "computer",
       "why": "stays on the table, as in the cut - draft: needs Hadi"
      }
-    ]
+    ],
+    "keep_legacy_picture": true,
+    "keep_reason": "Legacy picture compared with U1 v9 P12-P13 (approved PDF panels are frames of our own player, VISUAL_NARRATION appendix): table front clears (words, card, pencil gone, dictionary closes), sign leaves the bench, screen goes dark, pale ceramic tray with teal rim drops onto the table centre; camera wide and still. Kept: no TARGET item for this beat in the approved panel text; G6 frames in hidden_files/video_build/evidence/B008/ (G6 start+0.3 / mid / end-0.3) checked by eye against the panel by W7 before landing.",
+    "keep_panels": "U1 v9 P12-P13"
    },
    "audio": {
     "voice": "clean voice-only file(s), one per line: assets/opening/assets/voice-08.wav, assets/opening/assets/one-number/voice-09.wav",
@@ -351,6 +508,7 @@
    ],
    "written": {
     "narration": "Let’s try the simplest thing. One number for every word. Say canoe is two, yacht is four, and galleon is eight.",
+    "caption": "Let’s try the simplest thing. One number for every word. Say canoe is two, yacht is four, and galleon is eight.",
     "on_screen_text": [
      "canoe",
      "yacht",
@@ -380,7 +538,54 @@
       "layer": "teaching",
       "why": "the rule draws in; canoe, yacht and galleon land with plaques; 2, 4 and 8 appear under them - draft: needs Hadi"
      }
-    ]
+    ],
+    "keep_legacy_picture": true,
+    "keep_reason": "D97 V5 (FIX-V5). Checked against U1 v9 P14 (sentence 1 push onto the tray) and U2 v5 P1-P3 (sentences 2-3: number line + canoe on 'One number for every word', yacht/galleon stickers + numerals 2/4/8 as each is spoken, 8 still fading at +6.72). Staging legacy picture captured 2026-12-19 (W7): +1.42 push nearly settled over the empty tray, +3.92 line + canoe, +5.50 yacht + 2 + 4, +6.72 galleon (8 not yet), +7.40 8 in. All landings happen inside B009 on their words, so the picture matches the approved panels and is kept; the missing piece was the record: the landings now live as word-anchored layers below and in unit-01.json B009 (split-governance hinge).",
+    "landings": [
+     {
+      "id": "number-line",
+      "word": "B009.w09",
+      "at": 2.597,
+      "panel": "U2 v5 P2",
+      "what": "number line with ticks (measured +2.41..+3.31)"
+     },
+     {
+      "id": "canoe",
+      "word": "B009.w12",
+      "at": 3.8,
+      "panel": "U2 v5 P2",
+      "what": "canoe sticker + cream 'canoe' label (measured +3.74..+3.84)"
+     },
+     {
+      "id": "numeral-2",
+      "word": "B009.w14",
+      "at": 4.539,
+      "panel": "U2 v5 P3",
+      "what": "green 2 under canoe"
+     },
+     {
+      "id": "yacht+numeral-4",
+      "word": "B009.w15",
+      "at": 5.426,
+      "panel": "U2 v5 P3",
+      "what": "yacht sticker + label with 4 under it (4 on screen at +5.51, before 'four' w17 5.637)"
+     },
+     {
+      "id": "galleon",
+      "word": "B009.w19",
+      "at": 6.397,
+      "panel": "U2 v5 P3",
+      "what": "galleon sticker + label"
+     },
+     {
+      "id": "numeral-8",
+      "word": "B009.w21",
+      "at": 7.072,
+      "panel": "U2 v5 P3",
+      "what": "8 fades in under galleon (approved late)"
+     }
+    ],
+    "landings_note": "at = beat-local seconds = word t0 from unit-01.json B009 audio.words (lead_s 0.0). Rendering stays with the legacy teaching layer; these entries are the beat container's record of what the approved PDFs require at each word, checked by capture."
    },
    "audio": {
     "voice": "clean voice-only file(s), one per line: assets/opening/assets/one-number/voice-09.wav",
@@ -408,38 +613,13 @@
    "motifs": [],
    "written": {
     "narration": "Give the computer a four and this list, and it can look up the word yacht.",
+    "caption": "Give the computer a four and this list, and it can look up the word yacht.",
     "on_screen_text": [
      "4",
      "yacht"
     ],
     "on_screen_text_note": "draft: needs Hadi - labels read from the cut frames"
    },
-   "visual": {
-    "notes": "Emphasize the four and then its paired yacht plaque and vessel. Keep the other two assignments visible so the viewer can read the correspondence.",
-    "layers": [
-     {
-      "layer": "teaching",
-      "why": "a counter carrying \"4\" arrives, the 4 swells, a stroke runs from the 4 up the list, and yacht lights up - draft: needs Hadi"
-     }
-    ]
-   },
-   "audio": {
-    "voice": "clean voice-only file(s), one per line: assets/opening/review-source/voice-10-revised.wav",
-    "music": "the real score (assets/audio/score/workshop-score.mp3); no stand-in beds",
-    "sfx": [],
-    "sfx_note": "no sound effects (Hadi, 2026-12-10)",
-    "clips": [
-     "voice-10"
-    ]
-   },
-   "status": "built in system (batch 2, section-zero-b001-010.json; awaiting Hadi review)",
-   "timing": {
-    "src": [
-     46.112,
-     50.812
-    ]
-   },
-   "src": "plans/context/units/unit-02/TRANSCRIPT_v1.md#B010",
    "words": [
     {
      "id": "B010.w01",
@@ -521,7 +701,37 @@
      "word": "yacht.",
      "onset_s": 3.945
     }
-   ]
+   ],
+   "visual": {
+    "notes": "Emphasize the four and then its paired yacht plaque and vessel. Keep the other two assignments visible so the viewer can read the correspondence.",
+    "layers": [
+     {
+      "layer": "teaching",
+      "why": "a counter carrying \"4\" arrives, the 4 swells, a stroke runs from the 4 up the list, and yacht lights up - draft: needs Hadi"
+     }
+    ],
+    "keep_legacy_picture": true,
+    "keep_reason": "Legacy picture compared with U2 v5 P4 (approved PDF panels are frames of our own player, VISUAL_NARRATION appendix): camera locked overhead; only the lookup moves: dark-green \"4\" counter arrives under the printed 4 and a thin brass stroke runs up to the yacht label; boats, labels, line and 2/4/8 hold. Kept: no TARGET item for this beat in the approved panel text; G6 frames in hidden_files/video_build/evidence/B010/ (G6 start+0.3 / mid / end-0.3) checked by eye against the panel by W7 before landing.",
+    "keep_panels": "U2 v5 P4"
+   },
+   "audio": {
+    "voice": "clean voice-only file(s), one per line: assets/opening/review-source/voice-10-revised.wav",
+    "music": "the real score (assets/audio/score/workshop-score.mp3); no stand-in beds",
+    "sfx": [],
+    "sfx_note": "no sound effects (Hadi, 2026-12-10)",
+    "clips": [
+     "voice-10"
+    ]
+   },
+   "status": "built in system (batch 2, section-zero-b001-010.json; awaiting Hadi review)",
+   "timing": {
+    "src": [
+     46.112,
+     50.812
+    ],
+    "pause_after_s": 0.08
+   },
+   "src": "plans/context/units/unit-02/TRANSCRIPT_v1.md#B010"
   }
  ],
  "nodes": {
@@ -5174,36 +5384,6 @@
    {
     "id": "tray",
     "type": "group",
-    "clock": [
-     [
-      0,
-      0
-     ],
-     [
-      20.3,
-      20.3
-     ],
-     [
-      23.9,
-      23.3333
-     ],
-     [
-      31.1333,
-      30.5667
-     ],
-     [
-      31.3333,
-      30.5667
-     ],
-     [
-      48.3333,
-      47.5667
-     ],
-     [
-      48.6667,
-      47.5667
-     ]
-    ],
     "why": "The small ceramic tray enters beside the computer (B008) and waits for the push. x/y/stretch: the cut tray is ~61% of the 1D render.",
     "tracks": {
      "x": 184.5,
@@ -5220,8 +5400,8 @@
       "id": "tray-landing-b008",
       "type": "group",
       "time": [
-       30.6667,
-       35.3
+       31.4333,
+       36.0666
       ],
       "children": [
        {
@@ -5237,29 +5417,29 @@
         "tracks": {
          "opacity": [
           [
-           34.63333333333333,
+           35.399933333,
            0
           ],
           [
-           34.77333333333333,
+           35.539933333,
            0.21
           ],
           [
-           35.03333333333333,
+           35.799933333,
            0.66
           ],
           [
-           35.18333333333333,
+           35.949933333,
            0.6
           ]
          ],
          "scale": [
           [
-           34.63333333333333,
+           35.399933333,
            1.13
           ],
           [
-           35.03333333333333,
+           35.799933333,
            1
           ]
          ]
@@ -5269,8 +5449,8 @@
          0.5
         ],
         "time": [
-         30.6667,
-         35.3
+         31.4333,
+         36.0666
         ]
        },
        {
@@ -5283,158 +5463,158 @@
          235
         ],
         "time": [
-         34.63333333333333,
-         35.3
+         35.399933333,
+         36.0666
         ],
         "tracks": {
          "y": [
           [
-           34.63333333333333,
+           35.399933333,
            350.0,
            "linear"
           ],
           [
-           34.666666666666664,
+           35.433266667,
            350.38194444444446,
            "linear"
           ],
           [
-           34.7,
+           35.4666,
            351.52777777777777,
            "linear"
           ],
           [
-           34.733333333333334,
+           35.499933333,
            353.4375,
            "linear"
           ],
           [
-           34.766666666666666,
+           35.533266667,
            356.1111111111111,
            "linear"
           ],
           [
-           34.8,
+           35.5666,
            359.5486111111111,
            "linear"
           ],
           [
-           34.833333333333336,
+           35.599933333,
            363.75,
            "linear"
           ],
           [
-           34.86666666666667,
+           35.633266667,
            368.71527777777777,
            "linear"
           ],
           [
-           34.9,
+           35.6666,
            374.44444444444446,
            "linear"
           ],
           [
-           34.93333333333333,
+           35.699933333,
            380.9375,
            "linear"
           ],
           [
-           34.96666666666667,
+           35.733266667,
            388.19444444444446,
            "linear"
           ],
           [
-           35.0,
+           35.7666,
            396.21527777777777,
            "linear"
           ],
           [
-           35.03333333333333,
+           35.799933333,
            405.0,
            "linear"
           ],
           [
-           35.10003333333333,
+           35.866633333,
            403
           ],
           [
-           35.18333333333333,
+           35.949933333,
            405
           ]
          ],
          "opacity": [
           [
-           34.63333333333333,
+           35.399933333,
            0
           ],
           [
-           34.763333333333335,
+           35.529933333,
            1
           ]
          ],
          "pose": [
           [
-           34.633333,
+           35.399933,
            0.0,
            "linear"
           ],
           [
-           34.666667,
+           35.433267,
            0.33334,
            "linear"
           ],
           [
-           34.7,
+           35.4666,
            0.66667,
            "linear"
           ],
           [
-           34.733333,
+           35.499933,
            1.0,
            "linear"
           ],
           [
-           34.766667,
+           35.533267,
            1.4762,
            "linear"
           ],
           [
-           34.8,
+           35.5666,
            1.95238,
            "linear"
           ],
           [
-           34.833333,
+           35.599933,
            2.49999,
            "linear"
           ],
           [
-           34.866667,
+           35.633267,
            3.04762,
            "linear"
           ],
           [
-           34.9,
+           35.6666,
            3.52381,
            "linear"
           ],
           [
-           34.933333,
+           35.699933,
            4.0,
            "linear"
           ],
           [
-           34.966667,
+           35.733267,
            4.4762,
            "linear"
           ],
           [
-           35.0,
+           35.7666,
            4.95238,
            "linear"
           ],
           [
-           35.003333,
+           35.769933,
            5.0,
            "linear"
           ]
@@ -5497,8 +5677,8 @@
       "id": "tray-settled",
       "type": "group",
       "time": [
-       35.3,
-       35.84
+       36.0666,
+       36.6066
       ],
       "children": [
        {
@@ -5541,6 +5721,18 @@
   ]
  },
  "signals": {
+  "pulse-words-b007": {
+   "type": "pulse",
+   "at": {
+    "beat": "B007",
+    "word_id": "B007.w08",
+    "offset_s": 0.06
+   },
+   "amount": 0.125,
+   "attack": 0.08,
+   "release": 0.35,
+   "mention": "B007: \"words\" — peak = at+attack 0.08 = 25.565 = WORDS onset 25.585 − 20 ms (captions.json ASR; UPDF-APPLY-U01-7 row 7180, replaces b8-words base pulse peaking 25.767)"
+  },
   "pulse-numbers-b007": {
    "type": "pulse",
    "at": {
@@ -5566,10 +5758,7 @@
    "mention": "B010: \"four\" — peak = at+attack 0.08 = 47.120 = /f/ frication onset 47.140 − 20 ms (MIXED take hadi voice-10-revised.wav @46.0567, file 1.083 ±10 ms, 5 ms spectral scan; faster-whisper four 1.10 locate only; ATOM-B010-PULSE-SYNC row 6140)"
   }
  },
- "cues": {
-  "say-numbers-b007": 26.115,
-  "say-four-b010": 47.195
- },
+ "cues": {},
  "tracks": {},
  "assets": {
   "ravi-b007": {

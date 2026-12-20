@@ -12,6 +12,7 @@
    "motifs": [],
    "written": {
     "narration": "Maybe we could choose the numbers more carefully. Suppose we put these three vessels in order by size. Now farther right means larger.",
+    "caption": "Maybe we could choose the numbers more carefully. Suppose we put these three vessels in order by size. Now farther right means larger.",
     "on_screen_text": [
      "2",
      "4",
@@ -29,7 +30,83 @@
       "layer": "teaching",
       "why": "the brass rule folds away and the 2/4/8 line clears; a wooden size guide slides in and the three cards drop onto its stops in size order; the index arrow travels right, growing, as \"farther right means larger\" - draft: needs Hadi"
      }
-    ]
+    ],
+    "nodes": [
+     {
+      "id": "u2-twice-token-b016",
+      "type": "image",
+      "asset": "u02-twice-token",
+      "box": [
+       731.5,
+       493,
+       181,
+       47
+      ],
+      "origin": [
+       0.5,
+       1
+      ],
+      "time": [
+       0.0,
+       0.6
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         0.0,
+         1.0
+        ],
+        [
+         0.2,
+         1.0
+        ],
+        [
+         0.55,
+         0.0,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "P14 end/P15: the token leaves with the brass rule as the rule folds away at the start of B016. plans/context/units/unit-02-APPROVED-v5.pdf P8-P14 + unit-02/desc_v5.json",
+      "src": "plans/context/units/unit-02-APPROVED-v5.pdf P8-P14 (APPROVED.md: quoted \"twice\" token on the number line between 4 and 8) | asset line u02-twice-token (PDF ink 20,54,40)"
+     },
+     {
+      "id": "u2-twice-link-b016",
+      "type": "image",
+      "asset": "u02-twice-link-overlay",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0.0,
+       0.6
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         0.0,
+         1.0
+        ],
+        [
+         0.2,
+         1.0
+        ],
+        [
+         0.55,
+         0.0,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "P14 end/P15: the drawn 4->8 link (fully revealed at B015 end) leaves with the token as the rule folds away; asset line u02-twice-link-overlay replaces W9's hand path, same window and fade.",
+      "src": "U2 v5 PDF P8-P14 via asset line (out/unit-02/REGISTRY.json, AB6 built, AR2 review-pass 15:21; W24 swap 2026-12-19)"
+     }
+    ],
+    "keep_legacy_picture": true,
+    "keep_reason": "U2 v5 (plans/context/units/unit-02-APPROVED-v5.pdf, panels_v5) P15-P16: rule and line clear to an empty tray, size guide slides in with canoe/yacht/galleon, brass index arrow travels right - legacy matches (frames 2742-2953); token + link exit with the rule as beat nodes (U2-TWICE)."
    },
    "audio": {
     "voice": "clean voice-only file(s), one per line: assets/opening/assets/size-order/voice-16.wav",
@@ -59,6 +136,7 @@
    ],
    "written": {
     "narration": "But a galleon also brings to mind an earlier era. Where on this size line could you move it to show that?",
+    "caption": "But a galleon also brings to mind an earlier era. Where on this size line could you move it to show that?",
     "on_screen_text": [
      "canoe",
      "yacht",
@@ -67,32 +145,6 @@
     ],
     "on_screen_text_note": "draft: needs Hadi - labels read from the cut frames"
    },
-   "visual": {
-    "notes": "Unfurl the date tag above galleon and keep its size position visible. Hold the tray and the date through the question.",
-    "layers": [
-     {
-      "layer": "teaching",
-      "why": "a dated tag on a brass clip drops above the galleon and unfurls to read c. 1600; a glint runs along the guide's groove on \"this size line\"; small era wings appear on the index - draft: needs Hadi"
-     }
-    ]
-   },
-   "audio": {
-    "voice": "clean voice-only file(s), one per line: assets/opening/assets/era-question/voice-17.wav",
-    "music": "the real score (assets/audio/score/workshop-score.mp3); no stand-in beds",
-    "sfx": [],
-    "sfx_note": "no sound effects (Hadi, 2026-12-10)",
-    "clips": [
-     "voice-17"
-    ]
-   },
-   "status": "built in system (batch 4, section-zero-b001-020.json; awaiting Hadi review)",
-   "timing": {
-    "src": [
-     97.7818,
-     104.8818
-    ]
-   },
-   "src": "plans/context/units/unit-02/TRANSCRIPT_v1.md#B017",
    "words": [
     {
      "id": "B017.w01",
@@ -204,7 +256,35 @@
      "word": "that?",
      "onset_s": 5.314
     }
-   ]
+   ],
+   "visual": {
+    "notes": "Unfurl the date tag above galleon and keep its size position visible. Hold the tray and the date through the question.",
+    "layers": [
+     {
+      "layer": "teaching",
+      "why": "a dated tag on a brass clip drops above the galleon and unfurls to read c. 1600; a glint runs along the guide's groove on \"this size line\"; small era wings appear on the index - draft: needs Hadi"
+     }
+    ],
+    "keep_legacy_picture": true,
+    "keep_reason": "U2 v5 (plans/context/units/unit-02-APPROVED-v5.pdf, panels_v5) P17-P18: cream 'c. 1600' tag on a brass clip drops above the galleon; carriage marker with left/right arrows under the galleon on the guide PROVISIONAL: matched from the panel text only, legacy frames NOT yet compared (capture OOM 2026-12-19 19:1x-19:41); confirm on G6 frames before landing."
+   },
+   "audio": {
+    "voice": "clean voice-only file(s), one per line: assets/opening/assets/era-question/voice-17.wav",
+    "music": "the real score (assets/audio/score/workshop-score.mp3); no stand-in beds",
+    "sfx": [],
+    "sfx_note": "no sound effects (Hadi, 2026-12-10)",
+    "clips": [
+     "voice-17"
+    ]
+   },
+   "status": "built in system (batch 4, section-zero-b001-020.json; awaiting Hadi review)",
+   "timing": {
+    "src": [
+     97.7818,
+     104.8818
+    ]
+   },
+   "src": "plans/context/units/unit-02/TRANSCRIPT_v1.md#B017"
   },
   {
    "id": "B018",
@@ -216,6 +296,7 @@
    ],
    "written": {
     "narration": "Move it left and the size number gets smaller. Move it right and it gets larger. Both moves change what we’re saying about size.",
+    "caption": "Move it left and the size number gets smaller. Move it right and it gets larger. Both moves change what we're saying about size.",
     "on_screen_text": [
      "canoe",
      "yacht",
@@ -231,7 +312,9 @@
       "layer": "teaching",
       "why": "the galleon label is picked up on a carriage and slid left (an impression is stamped), then right (a second impression), with the index arrows pointing the way; the label rides on the marker as in the cut (faithful; the B018 galleon polish is a separate file pending Hadi) - draft: needs Hadi"
      }
-    ]
+    ],
+    "keep_legacy_picture": true,
+    "keep_reason": "U2 v5 (plans/context/units/unit-02-APPROVED-v5.pdf, panels_v5) P19-P21: galleon label slides left on its carriage, back right with the marker and teal arrow, ends at the right end, tag stays PROVISIONAL: matched from the panel text only, legacy frames NOT yet compared (capture OOM 2026-12-19 19:1x-19:41); confirm on G6 frames before landing."
    },
    "audio": {
     "voice": "clean voice-only file(s), one per line: assets/opening/review-source/voice-18-revised.wav",
@@ -259,6 +342,7 @@
    "motifs": [],
    "written": {
     "narration": "So one number can identify a word. And if we assign the numbers by one property, their order can express one aspect of meaning.",
+    "caption": "So one number can identify a word. And if we assign the numbers by one property, their order can express one aspect of meaning.",
     "on_screen_text": [
      "4",
      "yacht",
@@ -275,7 +359,9 @@
       "layer": "teaching",
       "why": "the 4 counter tags yacht again (recognised plaque); the guide is replaced by an order register whose three keys turn green as a reader passes canoe, yacht, galleon - draft: needs Hadi"
      }
-    ]
+    ],
+    "keep_legacy_picture": true,
+    "keep_reason": "U2 v5 (plans/context/units/unit-02-APPROVED-v5.pdf, panels_v5) P22-P23: yacht tag turns dark green with the 4 counter tied beside it, then the order register with three teal keys and brass keeper on the galleon's key PROVISIONAL: matched from the panel text only, legacy frames NOT yet compared (capture OOM 2026-12-19 19:1x-19:41); confirm on G6 frames before landing."
    },
    "audio": {
     "voice": "clean voice-only file(s), one per line: assets/opening/assets/word-and-order/voice-19.wav",
@@ -305,6 +391,7 @@
    ],
    "written": {
     "narration": "We want to build a map of meaning for all words. What could we add to represent the galleon’s size and era independently?",
+    "caption": "We want to build a map of meaning for all words. What could we add to represent the galleon's size and era independently?",
     "on_screen_text": [
      "canoe",
      "yacht",
@@ -313,32 +400,6 @@
     ],
     "on_screen_text_note": "draft: needs Hadi - labels read from the cut frames"
    },
-   "visual": {
-    "notes": "Hold the size rail and green marker beneath galleon. The leaf and key illustration is visible at the left. Leave the question open before adding the plane.",
-    "layers": [
-     {
-      "layer": "teaching",
-      "why": "a leaf card and a key card fold open at the left (meaning, key); a keeper latches over the galleon's size key and a ribbon drops from the date tag; the question is left open - draft: needs Hadi"
-     }
-    ]
-   },
-   "audio": {
-    "voice": "clean voice-only file(s), one per line: assets/opening/assets/closing-question/voice-20.wav",
-    "music": "the real score (assets/audio/score/workshop-score.mp3); no stand-in beds",
-    "sfx": [],
-    "sfx_note": "no sound effects (Hadi, 2026-12-10)",
-    "clips": [
-     "voice-20"
-    ]
-   },
-   "status": "built in system (batch 4, section-zero-b001-020.json; awaiting Hadi review)",
-   "timing": {
-    "src": [
-     122.89315,
-     131.85915
-    ]
-   },
-   "src": "plans/context/units/unit-02/TRANSCRIPT_v1.md#B020",
    "words": [
     {
      "id": "B020.w01",
@@ -455,7 +516,646 @@
      "word": "independently?",
      "onset_s": 5.863
     }
-   ]
+   ],
+   "visual": {
+    "notes": "Hold the size rail and green marker beneath galleon. The leaf and key illustration is visible at the left. Leave the question open before adding the plane.",
+    "layers": [
+     {
+      "layer": "teaching",
+      "why": "a leaf card and a key card fold open at the left (meaning, key); a keeper latches over the galleon's size key and a ribbon drops from the date tag; the question is left open - draft: needs Hadi"
+     }
+    ],
+    "keep_legacy_picture": true,
+    "keep_reason": "U2 v5 panels P24-P25 (panels_v5/p23.jpg P24, p24.jpg P25): legacy tray/register/c.1600 tag kept, upgraded with beat nodes (W22, W18 REJECT fix): leaf+key cards enter on 'build' 0.60-1.75 fully open before P24 moment 2.388 (legacy atlas clock-frozen until beat-local 2.842, cards only ~3.54); canoe/yacht/galleon vessels+labels held sharp at legacy geometry 0-8.501 through P25 moment 6.888 and beat end over tray-clear/blur underlay. Existing assets only, no new images. Confirm on G6 frames before landing. W26: keeper latches on 'size' 4.943-5.343 and ribbon drops on 'era' 5.623-6.063 at exact legacy geometry (legacy closing-size/closing-era under frozen clock only reach ~8.10/after beat end), both landed before P25 moment 6.888 and held to end; reader cap + era hinge duplicated on top for legacy z-order, keeper shadow fades 8.05-8.45 as legacy registers.",
+    "nodes": [
+     {
+      "id": "b020-vessels-hold",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       8.501
+      ],
+      "why": "W22 REJECT fix: canoe/yacht/galleon vessels+labels held sharp at their legacy tray geometry through B020 end (P25 moment beat-local 6.888 and beyond), over the tray-clear/background-blur underlay (VERIFY.md P25 DIFF). Exact duplicate of the legacy stickers/labels, so no change where the legacy picture already holds them; existing assets only.",
+      "children": [
+       {
+        "id": "b020-hold-canoe",
+        "type": "image",
+        "asset": "sticker-canoe-rank",
+        "box": [
+         356.0,
+         271.56756756756755,
+         148,
+         87.43243243243244
+        ],
+        "time": [
+         0,
+         8.501
+        ],
+        "tracks": {},
+        "src": "plans/context/units/unit-02-APPROVED-v5.pdf P24-P25 (panels_v5/p23.jpg P24, p24.jpg P25) + unit-02/VERIFY.md P24/P25 DIFF row 45239; W18 audit REJECT fix W22"
+       },
+       {
+        "id": "b020-hold-label-canoe",
+        "type": "image",
+        "asset": "canoe-stone-glazed",
+        "box": [
+         346.5,
+         337.0,
+         166,
+         77
+        ],
+        "time": [
+         0,
+         8.501
+        ],
+        "tracks": {},
+        "src": "plans/context/units/unit-02-APPROVED-v5.pdf P24-P25 (panels_v5/p23.jpg P24, p24.jpg P25) + unit-02/VERIFY.md P24/P25 DIFF row 45239; W18 audit REJECT fix W22"
+       },
+       {
+        "id": "b020-hold-yacht",
+        "type": "image",
+        "asset": "sticker-yacht-rank",
+        "box": [
+         585.0,
+         162.2569,
+         218,
+         201.5
+        ],
+        "time": [
+         0,
+         8.501
+        ],
+        "tracks": {},
+        "src": "plans/context/units/unit-02-APPROVED-v5.pdf P24-P25 (panels_v5/p23.jpg P24, p24.jpg P25) + unit-02/VERIFY.md P24/P25 DIFF row 45239; W18 audit REJECT fix W22"
+       },
+       {
+        "id": "b020-hold-label-yacht",
+        "type": "image",
+        "asset": "yacht-stone-glazed",
+        "box": [
+         616.0,
+         337.0,
+         156,
+         77
+        ],
+        "time": [
+         0,
+         8.501
+        ],
+        "tracks": {},
+        "src": "plans/context/units/unit-02-APPROVED-v5.pdf P24-P25 (panels_v5/p23.jpg P24, p24.jpg P25) + unit-02/VERIFY.md P24/P25 DIFF row 45239; W18 audit REJECT fix W22"
+       },
+       {
+        "id": "b020-hold-galleon",
+        "type": "image",
+        "asset": "sticker-galleon-rank",
+        "box": [
+         834.0,
+         123.47999999999999,
+         248,
+         235.52
+        ],
+        "time": [
+         0,
+         8.501
+        ],
+        "tracks": {
+         "scale": {
+          "base": 1,
+          "add": [
+           {
+            "signal": "pulse-galleon-b020",
+            "out": "scale",
+            "gain": 1
+           }
+          ]
+         }
+        },
+        "src": "plans/context/units/unit-02-APPROVED-v5.pdf P24-P25 (panels_v5/p23.jpg P24, p24.jpg P25) + unit-02/VERIFY.md P24/P25 DIFF row 45239; W18 audit REJECT fix W22"
+       },
+       {
+        "id": "b020-hold-label-galleon",
+        "type": "image",
+        "asset": "galleon-stone-glazed",
+        "box": [
+         867.0,
+         338.0,
+         182,
+         77
+        ],
+        "time": [
+         0,
+         8.501
+        ],
+        "tracks": {},
+        "src": "plans/context/units/unit-02-APPROVED-v5.pdf P24-P25 (panels_v5/p23.jpg P24, p24.jpg P25) + unit-02/VERIFY.md P24/P25 DIFF row 45239; W18 audit REJECT fix W22"
+       }
+      ],
+      "src": "plans/context/units/unit-02-APPROVED-v5.pdf P24-P25 (panels_v5/p23.jpg P24, p24.jpg P25) + unit-02/VERIFY.md P24/P25 DIFF row 45239; W18 audit REJECT fix W22"
+     },
+     {
+      "id": "b020-leaf-key-cards",
+      "type": "group",
+      "box": [
+       19,
+       336,
+       218,
+       213
+      ],
+      "time": [
+       0.55,
+       8.501
+      ],
+      "why": "W22 REJECT fix: leaf card + key card enter on 'build' (B020.w04 onset 0.603) mirroring the legacy closing-atlas rise/fold (y 752->336, x -1->19, angle -9->-3.2, cover turn -179.5->0) compressed to beat-local 0.60-1.75, fully open before the P24 moment (beat-local 2.388, panels_v5/p23.jpg). Legacy atlas cannot do this: its parent clock freezes subtree local time at 120.433 until source 125.735 (beat-local 2.842), so closing-build (121.134) is only reached at beat-local ~3.54. Same final geometry/assets as legacy closing-atlas, so the later legacy copy registers exactly underneath. Existing assets only.",
+      "tracks": {
+       "y": [
+        [
+         0.6,
+         752
+        ],
+        [
+         1.45,
+         336,
+         "smooth"
+        ]
+       ],
+       "x": [
+        [
+         0.6,
+         -1
+        ],
+        [
+         1.45,
+         19,
+         "smooth"
+        ]
+       ],
+       "angle": [
+        [
+         0.6,
+         -9
+        ],
+        [
+         1.45,
+         -3.2,
+         "smooth"
+        ]
+       ]
+      },
+      "children": [
+       {
+        "id": "b020-card-shadow-leaf",
+        "type": "image",
+        "asset": "closing-leaf-page-shadow",
+        "box": [
+         2.4,
+         3,
+         109,
+         213
+        ],
+        "time": [
+         0.55,
+         8.501
+        ],
+        "tracks": {
+         "opacity": [
+          [
+           0.55,
+           0.46
+          ],
+          [
+           3.4,
+           0.46
+          ],
+          [
+           3.9,
+           0,
+           "smooth"
+          ]
+         ],
+         "blur": 2.1
+        },
+        "src": "plans/context/units/unit-02-APPROVED-v5.pdf P24-P25 (panels_v5/p23.jpg P24, p24.jpg P25) + unit-02/VERIFY.md P24/P25 DIFF row 45239; W18 audit REJECT fix W22"
+       },
+       {
+        "id": "b020-card-shadow-key",
+        "type": "image",
+        "asset": "closing-key-page-shadow",
+        "box": [
+         111.1,
+         2.7,
+         109,
+         213
+        ],
+        "time": [
+         0.55,
+         8.501
+        ],
+        "tracks": {
+         "opacity": [
+          [
+           0.55,
+           0.46
+          ],
+          [
+           3.4,
+           0.46
+          ],
+          [
+           3.9,
+           0,
+           "smooth"
+          ]
+         ],
+         "blur": 2.1
+        },
+        "src": "plans/context/units/unit-02-APPROVED-v5.pdf P24-P25 (panels_v5/p23.jpg P24, p24.jpg P25) + unit-02/VERIFY.md P24/P25 DIFF row 45239; W18 audit REJECT fix W22"
+       },
+       {
+        "id": "b020-card-leaf",
+        "type": "image",
+        "asset": "closing-leaf-page",
+        "box": [
+         0,
+         0,
+         109,
+         213
+        ],
+        "time": [
+         0.55,
+         8.501
+        ],
+        "tracks": {},
+        "src": "plans/context/units/unit-02-APPROVED-v5.pdf P24-P25 (panels_v5/p23.jpg P24, p24.jpg P25) + unit-02/VERIFY.md P24/P25 DIFF row 45239; W18 audit REJECT fix W22"
+       },
+       {
+        "id": "b020-card-cover",
+        "type": "image",
+        "asset": "closing-cloth",
+        "box": [
+         109,
+         0,
+         109,
+         213
+        ],
+        "time": [
+         0.55,
+         1.35
+        ],
+        "tracks": {
+         "turn": [
+          [
+           0.95,
+           -179.5
+          ],
+          [
+           1.35,
+           -90,
+           "smooth"
+          ]
+         ]
+        },
+        "src": "plans/context/units/unit-02-APPROVED-v5.pdf P24-P25 (panels_v5/p23.jpg P24, p24.jpg P25) + unit-02/VERIFY.md P24/P25 DIFF row 45239; W18 audit REJECT fix W22"
+       },
+       {
+        "id": "b020-card-key",
+        "type": "image",
+        "asset": "closing-key-page",
+        "box": [
+         109,
+         0,
+         109,
+         213
+        ],
+        "time": [
+         1.35,
+         8.501
+        ],
+        "tracks": {
+         "turn": [
+          [
+           1.35,
+           -90
+          ],
+          [
+           1.75,
+           0,
+           "smooth"
+          ]
+         ]
+        },
+        "src": "plans/context/units/unit-02-APPROVED-v5.pdf P24-P25 (panels_v5/p23.jpg P24, p24.jpg P25) + unit-02/VERIFY.md P24/P25 DIFF row 45239; W18 audit REJECT fix W22"
+       },
+       {
+        "id": "b020-card-spine",
+        "type": "image",
+        "asset": "closing-spine",
+        "box": [
+         103.4,
+         0.2,
+         11,
+         212.5
+        ],
+        "time": [
+         0.55,
+         8.501
+        ],
+        "tracks": {},
+        "src": "plans/context/units/unit-02-APPROVED-v5.pdf P24-P25 (panels_v5/p23.jpg P24, p24.jpg P25) + unit-02/VERIFY.md P24/P25 DIFF row 45239; W18 audit REJECT fix W22"
+       }
+      ],
+      "src": "plans/context/units/unit-02-APPROVED-v5.pdf P24-P25 (panels_v5/p23.jpg P24, p24.jpg P25) + unit-02/VERIFY.md P24/P25 DIFF row 45239; W18 audit REJECT fix W22"
+     },
+     {
+      "id": "b020-keeper-ribbon",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       4.9,
+       8.501
+      ],
+      "why": "W26 keeper/ribbon timing fix: panel P25 (panels_v5/p24.jpg, moment beat-local 6.888) holds the brass keeper latched over the galleon size key and the red ribbon dropped from the c.1600 tag hinge; P24 (p23.jpg) has neither. Legacy closing-keeper (closing-size 125.694) / closing-ribbon (closing-era 126.314) sit under the teaching clock frozen at local 120.433 until source 125.735 (beat-local 2.842), so legacy keeper only pitches in ~beat-local 8.10 and ribbon after beat end (8.501). Beat-local overlay at exact legacy final geometry, mirroring legacy animation: keeper pitches -89->0 on 'size' (B020.w20 onset 4.943) 4.943-5.343, ribbon stretchY 0.04->1 on 'era' (B020.w22 onset 5.623) 5.623-6.063, both fully landed before P25 moment 6.888 and held to beat end. recap-reader cap and era-hinge duplicated on top at legacy geometry to preserve legacy z-order (cap over keeper arms, hinge over ribbon top); no duplicate shadows for those. Keeper shadow fades 8.05-8.45 as the legacy keeper/shadow registers underneath at the same geometry; ribbon legacy copy never enters the beat, so ribbon holds opaque to end. Existing assets only, legacy nodes untouched.",
+      "children": [
+       {
+        "id": "b020-keeper-shadow",
+        "type": "image",
+        "asset": "closing-keeper-shadow",
+        "box": [
+         921.2,
+         474.6,
+         76,
+         47
+        ],
+        "time": [
+         4.943,
+         8.501
+        ],
+        "origin": [
+         0.5,
+         0
+        ],
+        "tracks": {
+         "pitch": [
+          [
+           4.943,
+           -89
+          ],
+          [
+           5.343,
+           0,
+           "smooth"
+          ]
+         ],
+         "y": [
+          [
+           4.943,
+           482.6
+          ],
+          [
+           5.343,
+           474.6,
+           "smooth"
+          ]
+         ],
+         "opacity": [
+          [
+           4.943,
+           0.49
+          ],
+          [
+           8.05,
+           0.49
+          ],
+          [
+           8.45,
+           0,
+           "smooth"
+          ]
+         ],
+         "blur": [
+          [
+           4.943,
+           4
+          ],
+          [
+           5.343,
+           1.05,
+           "smooth"
+          ]
+         ]
+        },
+        "src": "plans/context/units/unit-02-APPROVED-v5.pdf P25 (panels_v5/p24.jpg) vs P24 (p23.jpg); W26 keeper/ribbon timing fix"
+       },
+       {
+        "id": "b020-keeper",
+        "type": "image",
+        "asset": "closing-keeper",
+        "box": [
+         920,
+         472,
+         76,
+         47
+        ],
+        "time": [
+         4.943,
+         8.501
+        ],
+        "origin": [
+         0.5,
+         0
+        ],
+        "tracks": {
+         "pitch": [
+          [
+           4.943,
+           -89
+          ],
+          [
+           5.343,
+           0,
+           "smooth"
+          ]
+         ],
+         "brightness": [
+          [
+           4.943,
+           0.74
+          ],
+          [
+           5.343,
+           1,
+           "smooth"
+          ]
+         ]
+        },
+        "src": "plans/context/units/unit-02-APPROVED-v5.pdf P25 (panels_v5/p24.jpg) vs P24 (p23.jpg); W26 keeper/ribbon timing fix"
+       },
+       {
+        "id": "b020-keeper-reader-cap",
+        "type": "image",
+        "asset": "recap-reader",
+        "box": [
+         933.5,
+         458.5,
+         49,
+         35
+        ],
+        "time": [
+         4.943,
+         8.501
+        ],
+        "tracks": {},
+        "src": "plans/context/units/unit-02-APPROVED-v5.pdf P25 (panels_v5/p24.jpg) vs P24 (p23.jpg); W26 keeper/ribbon timing fix"
+       },
+       {
+        "id": "b020-ribbon-shadow",
+        "type": "image",
+        "asset": "closing-ribbon-shadow",
+        "box": [
+         865.8,
+         152,
+         23,
+         41
+        ],
+        "time": [
+         5.623,
+         8.501
+        ],
+        "origin": [
+         0.5,
+         0
+        ],
+        "tracks": {
+         "stretchY": [
+          [
+           5.623,
+           0.04
+          ],
+          [
+           6.063,
+           1,
+           "smooth"
+          ]
+         ],
+         "opacity": 0.48,
+         "blur": 1.2
+        },
+        "src": "plans/context/units/unit-02-APPROVED-v5.pdf P25 (panels_v5/p24.jpg) vs P24 (p23.jpg); W26 keeper/ribbon timing fix"
+       },
+       {
+        "id": "b020-ribbon",
+        "type": "image",
+        "asset": "closing-ribbon",
+        "box": [
+         864.3,
+         150.5,
+         23,
+         41
+        ],
+        "time": [
+         5.623,
+         8.501
+        ],
+        "origin": [
+         0.5,
+         0
+        ],
+        "tracks": {
+         "stretchY": [
+          [
+           5.623,
+           0.04
+          ],
+          [
+           6.063,
+           1,
+           "smooth"
+          ]
+         ]
+        },
+        "src": "plans/context/units/unit-02-APPROVED-v5.pdf P25 (panels_v5/p24.jpg) vs P24 (p23.jpg); W26 keeper/ribbon timing fix"
+       },
+       {
+        "id": "b020-ribbon-hinge",
+        "type": "image",
+        "asset": "era-hinge",
+        "box": [
+         862,
+         124,
+         28,
+         39
+        ],
+        "time": [
+         5.623,
+         8.501
+        ],
+        "tracks": {},
+        "src": "plans/context/units/unit-02-APPROVED-v5.pdf P25 (panels_v5/p24.jpg) vs P24 (p23.jpg); W26 keeper/ribbon timing fix"
+       }
+      ],
+      "src": "plans/context/units/unit-02-APPROVED-v5.pdf P25 (panels_v5/p24.jpg) vs P24 (p23.jpg); W26 keeper/ribbon timing fix"
+     }
+    ],
+    "landings": [
+     {
+      "id": "leaf-key-cards-in",
+      "word": "B020.w04",
+      "at": 0.603,
+      "panel": "U2 v5 P24 (panels_v5/p23.jpg)",
+      "what": "leaf+key cards rise/fold open at left 0.60-1.75, fully in before P24 moment beat-local 2.388"
+     },
+     {
+      "id": "vessels-labels-hold",
+      "word": "B020.w23",
+      "at": 5.863,
+      "panel": "U2 v5 P25 (panels_v5/p24.jpg)",
+      "what": "canoe/yacht/galleon vessels+labels held sharp through P25 moment 6.888 to beat end 8.501"
+     },
+     {
+      "id": "keeper-latch",
+      "word": "B020.w20",
+      "at": 4.943,
+      "panel": "U2 v5 P25 (panels_v5/p24.jpg)",
+      "what": "brass keeper pitches/latches over galleon size key 4.943-5.343 at legacy geometry [920,472,76x47], held through P25 moment 6.888 to beat end; shadow fades 8.05-8.45 as legacy registers"
+     },
+     {
+      "id": "ribbon-drop",
+      "word": "B020.w22",
+      "at": 5.623,
+      "panel": "U2 v5 P25 (panels_v5/p24.jpg)",
+      "what": "red ribbon stretch-drops from c.1600 tag hinge 5.623-6.063 at legacy geometry [864.3,150.5,23x41], held through P25 moment 6.888 to beat end"
+     }
+    ],
+    "landings_note": "at = beat-local word onset from this fragment's words table."
+   },
+   "audio": {
+    "voice": "clean voice-only file(s), one per line: assets/opening/assets/closing-question/voice-20.wav",
+    "music": "the real score (assets/audio/score/workshop-score.mp3); no stand-in beds",
+    "sfx": [],
+    "sfx_note": "no sound effects (Hadi, 2026-12-10)",
+    "clips": [
+     "voice-20"
+    ]
+   },
+   "status": "built in system (batch 4, section-zero-b001-020.json; awaiting Hadi review)",
+   "timing": {
+    "src": [
+     122.89315,
+     131.39415
+    ]
+   },
+   "src": "plans/context/units/unit-02/TRANSCRIPT_v1.md#B020"
   }
  ],
  "nodes": {
@@ -748,161 +1448,161 @@
         "tracks": {
          "stretchX": [
           [
-           93.193333,
+           99.197133,
            0.05
           ],
           [
-           93.200037,
+           99.203837,
            0.050489,
            "linear"
           ],
           [
-           93.233371,
+           99.237171,
            0.066585,
            "linear"
           ],
           [
-           93.266704,
+           99.270504,
            0.102877,
            "linear"
           ],
           [
-           93.300037,
+           99.303837,
            0.155872,
            "linear"
           ],
           [
-           93.33337,
+           99.33717,
            0.222079,
            "linear"
           ],
           [
-           93.366704,
+           99.370504,
            0.298006,
            "linear"
           ],
           [
-           93.400037,
+           99.403837,
            0.38016,
            "linear"
           ],
           [
-           93.43337,
+           99.43717,
            0.465051,
            "linear"
           ],
           [
-           93.466703,
+           99.470503,
            0.549185,
            "linear"
           ],
           [
-           93.500037,
+           99.503837,
            0.629071,
            "linear"
           ],
           [
-           93.53337,
+           99.53717,
            0.701218,
            "linear"
           ],
           [
-           93.566703,
+           99.570503,
            0.762132,
            "linear"
           ],
           [
-           93.600036,
+           99.603836,
            0.808323,
            "linear"
           ],
           [
-           93.63337,
+           99.63717,
            0.837231,
            "linear"
           ],
           [
-           93.666703,
+           99.670503,
            0.860877,
            "linear"
           ],
           [
-           93.700036,
+           99.703836,
            0.883708,
            "linear"
           ],
           [
-           93.733369,
+           99.737169,
            0.905407,
            "linear"
           ],
           [
-           93.766703,
+           99.770503,
            0.925652,
            "linear"
           ],
           [
-           93.800036,
+           99.803836,
            0.944127,
            "linear"
           ],
           [
-           93.833369,
+           99.837169,
            0.960511,
            "linear"
           ],
           [
-           93.866702,
+           99.870502,
            0.974487,
            "linear"
           ],
           [
-           93.900036,
+           99.903836,
            0.985734,
            "linear"
           ],
           [
-           93.933369,
+           99.937169,
            0.993935,
            "linear"
           ],
           [
-           93.966702,
+           99.970502,
            0.99877,
            "linear"
           ],
           [
-           93.993333,
+           99.997133,
            1.0,
            "linear"
           ],
           [
-           95.3,
+           101.3038,
            1.0,
            "linear"
           ],
           [
-           96.0,
+           102.0038,
            1.0
           ],
           [
-           96.2,
+           102.2038,
            0.0
           ],
           [
-           98.7,
+           104.7038,
            0.0
           ],
           [
-           98.9,
+           104.9038,
            1.0
           ],
           [
-           99.75,
+           105.7538,
            1.0
           ],
           [
-           99.95,
+           105.9538,
            0.0
           ]
          ]
@@ -966,145 +1666,145 @@
         "tracks": {
          "stretchX": [
           [
-           93.193333,
+           99.197133,
            0.05
           ],
           [
-           93.200037,
+           99.203837,
            0.050489,
            "linear"
           ],
           [
-           93.233371,
+           99.237171,
            0.066585,
            "linear"
           ],
           [
-           93.266704,
+           99.270504,
            0.102877,
            "linear"
           ],
           [
-           93.300037,
+           99.303837,
            0.155872,
            "linear"
           ],
           [
-           93.33337,
+           99.33717,
            0.222079,
            "linear"
           ],
           [
-           93.366704,
+           99.370504,
            0.298006,
            "linear"
           ],
           [
-           93.400037,
+           99.403837,
            0.38016,
            "linear"
           ],
           [
-           93.43337,
+           99.43717,
            0.465051,
            "linear"
           ],
           [
-           93.466703,
+           99.470503,
            0.549185,
            "linear"
           ],
           [
-           93.500037,
+           99.503837,
            0.629071,
            "linear"
           ],
           [
-           93.53337,
+           99.53717,
            0.701218,
            "linear"
           ],
           [
-           93.566703,
+           99.570503,
            0.762132,
            "linear"
           ],
           [
-           93.600036,
+           99.603836,
            0.808323,
            "linear"
           ],
           [
-           93.63337,
+           99.63717,
            0.837231,
            "linear"
           ],
           [
-           93.666703,
+           99.670503,
            0.860877,
            "linear"
           ],
           [
-           93.700036,
+           99.703836,
            0.883708,
            "linear"
           ],
           [
-           93.733369,
+           99.737169,
            0.905407,
            "linear"
           ],
           [
-           93.766703,
+           99.770503,
            0.925652,
            "linear"
           ],
           [
-           93.800036,
+           99.803836,
            0.944127,
            "linear"
           ],
           [
-           93.833369,
+           99.837169,
            0.960511,
            "linear"
           ],
           [
-           93.866702,
+           99.870502,
            0.974487,
            "linear"
           ],
           [
-           93.900036,
+           99.903836,
            0.985734,
            "linear"
           ],
           [
-           93.933369,
+           99.937169,
            0.993935,
            "linear"
           ],
           [
-           93.966702,
+           99.970502,
            0.99877,
            "linear"
           ],
           [
-           93.993333,
+           99.997133,
            1.0,
            "linear"
           ],
           [
-           95.3,
+           101.3038,
            1.0,
            "linear"
           ],
           [
-           97.3333,
+           103.3371,
            1.0
           ],
           [
-           97.5333,
+           103.5371,
            0.0
           ]
          ]
@@ -1128,232 +1828,232 @@
         "tracks": {
          "scale": [
           [
-           85.4833,
+           91.4871,
            1.0,
            "linear"
           ],
           [
-           85.500054,
+           91.503854,
            1.032504,
            "linear"
           ],
           [
-           85.533387,
+           91.537187,
            1.046902,
            "linear"
           ],
           [
-           85.566721,
+           91.570521,
            1.064765,
            "linear"
           ],
           [
-           85.600054,
+           91.603854,
            1.08612,
            "linear"
           ],
           [
-           85.633387,
+           91.637187,
            1.110857,
            "linear"
           ],
           [
-           85.66672,
+           91.67052,
            1.138719,
            "linear"
           ],
           [
-           85.700054,
+           91.703854,
            1.169295,
            "linear"
           ],
           [
-           85.733387,
+           91.737187,
            1.202021,
            "linear"
           ],
           [
-           85.76672,
+           91.77052,
            1.2362,
            "linear"
           ],
           [
-           85.800053,
+           91.803853,
            1.27104,
            "linear"
           ],
           [
-           85.833387,
+           91.837187,
            1.305695,
            "linear"
           ],
           [
-           85.86672,
+           91.87052,
            1.339346,
            "linear"
           ],
           [
-           85.900053,
+           91.903853,
            1.371221,
            "linear"
           ],
           [
-           85.933386,
+           91.937186,
            1.400667,
            "linear"
           ],
           [
-           85.96672,
+           91.97052,
            1.42719,
            "linear"
           ],
           [
-           86.000053,
+           92.003853,
            1.450502,
            "linear"
           ],
           [
-           86.033386,
+           92.037186,
            1.470545,
            "linear"
           ],
           [
-           86.066719,
+           92.070519,
            1.487502,
            "linear"
           ],
           [
-           86.100053,
+           92.103853,
            1.501785,
            "linear"
           ],
           [
-           86.133386,
+           92.137186,
            1.514002,
            "linear"
           ],
           [
-           86.166719,
+           92.170519,
            1.524901,
            "linear"
           ],
           [
-           86.200052,
+           92.203852,
            1.535308,
            "linear"
           ],
           [
-           86.233386,
+           92.237186,
            1.54605,
            "linear"
           ],
           [
-           86.266719,
+           92.270519,
            1.557886,
            "linear"
           ],
           [
-           86.300052,
+           92.303852,
            1.571456,
            "linear"
           ],
           [
-           86.333386,
+           92.337186,
            1.587233,
            "linear"
           ],
           [
-           86.366719,
+           92.370519,
            1.605507,
            "linear"
           ],
           [
-           86.400052,
+           92.403852,
            1.626384,
            "linear"
           ],
           [
-           86.433385,
+           92.437185,
            1.649794,
            "linear"
           ],
           [
-           86.466719,
+           92.470519,
            1.675518,
            "linear"
           ],
           [
-           86.500052,
+           92.503852,
            1.703219,
            "linear"
           ],
           [
-           86.533385,
+           92.537185,
            1.732466,
            "linear"
           ],
           [
-           86.566718,
+           92.570518,
            1.762766,
            "linear"
           ],
           [
-           86.600052,
+           92.603852,
            1.793588,
            "linear"
           ],
           [
-           86.633385,
+           92.637185,
            1.82438,
            "linear"
           ],
           [
-           86.666718,
+           92.670518,
            1.85461,
            "linear"
           ],
           [
-           86.700051,
+           92.703851,
            1.883746,
            "linear"
           ],
           [
-           86.733385,
+           92.737185,
            1.911315,
            "linear"
           ],
           [
-           86.766718,
+           92.770518,
            1.936909,
            "linear"
           ],
           [
-           86.800051,
+           92.803851,
            1.960204,
            "linear"
           ],
           [
-           86.833384,
+           92.837184,
            1.98096,
            "linear"
           ],
           [
-           86.866718,
+           92.870518,
            1.999021,
            "linear"
           ],
           [
-           86.900051,
+           92.903851,
            2.0143,
            "linear"
           ],
           [
-           86.933384,
+           92.937184,
            2.026785,
            "linear"
           ],
           [
-           86.9667,
+           92.9705,
            2.056,
            "linear"
           ]
@@ -1612,258 +2312,258 @@
       "tracks": {
        "x": [
         [
-         85.4833,
+         91.4871,
          132,
          "linear"
         ],
         [
-         85.500054,
+         91.503854,
          148.25512,
          "linear"
         ],
         [
-         85.533387,
+         91.537187,
          155.454352,
          "linear"
         ],
         [
-         85.566721,
+         91.570521,
          164.385732,
          "linear"
         ],
         [
-         85.600054,
+         91.603854,
          175.062982,
          "linear"
         ],
         [
-         85.633387,
+         91.637187,
          187.430754,
          "linear"
         ],
         [
-         85.66672,
+         91.67052,
          201.360896,
          "linear"
         ],
         [
-         85.700054,
+         91.703854,
          216.647864,
          "linear"
         ],
         [
-         85.733387,
+         91.737187,
          233.009686,
          "linear"
         ],
         [
-         85.76672,
+         91.77052,
          250.098194,
          "linear"
         ],
         [
-         85.800053,
+         91.803853,
          267.517867,
          "linear"
         ],
         [
-         85.833387,
+         91.837187,
          284.845082,
          "linear"
         ],
         [
-         85.86672,
+         91.87052,
          301.670531,
          "linear"
         ],
         [
-         85.900053,
+         91.903853,
          317.608747,
          "linear"
         ],
         [
-         85.933386,
+         91.937186,
          332.332033,
          "linear"
         ],
         [
-         85.96672,
+         91.97052,
          345.594236,
          "linear"
         ],
         [
-         86.000053,
+         92.003853,
          357.250849,
          "linear"
         ],
         [
-         86.033386,
+         92.037186,
          367.272853,
          "linear"
         ],
         [
-         86.066719,
+         92.070519,
          375.751666,
          "linear"
         ],
         [
-         86.100053,
+         92.103853,
          382.893376,
          "linear"
         ],
         [
-         86.133386,
+         92.137186,
          389.001795,
          "linear"
         ],
         [
-         86.166719,
+         92.170519,
          394.451713,
          "linear"
         ],
         [
-         86.200052,
+         92.203852,
          399.655365,
          "linear"
         ],
         [
-         86.233386,
+         92.237186,
          405.026257,
          "linear"
         ],
         [
-         86.266719,
+         92.270519,
          410.944837,
          "linear"
         ],
         [
-         86.300052,
+         92.303852,
          417.729934,
          "linear"
         ],
         [
-         86.333386,
+         92.337186,
          425.618722,
          "linear"
         ],
         [
-         86.366719,
+         92.370519,
          434.756355,
          "linear"
         ],
         [
-         86.400052,
+         92.403852,
          445.194907,
          "linear"
         ],
         [
-         86.433385,
+         92.437185,
          456.899935,
          "linear"
         ],
         [
-         86.466719,
+         92.470519,
          469.762271,
          "linear"
         ],
         [
-         86.500052,
+         92.503852,
          483.612473,
          "linear"
         ],
         [
-         86.533385,
+         92.537185,
          498.235697,
          "linear"
         ],
         [
-         86.566718,
+         92.570518,
          513.385503,
          "linear"
         ],
         [
-         86.600052,
+         92.603852,
          528.79587,
          "linear"
         ],
         [
-         86.633385,
+         92.637185,
          544.19152,
          "linear"
         ],
         [
-         86.666718,
+         92.670518,
          559.305906,
          "linear"
         ],
         [
-         86.700051,
+         92.703851,
          573.873781,
          "linear"
         ],
         [
-         86.733385,
+         92.737185,
          587.657939,
          "linear"
         ],
         [
-         86.766718,
+         92.770518,
          600.454713,
          "linear"
         ],
         [
-         86.800051,
+         92.803851,
          612.101621,
          "linear"
         ],
         [
-         86.833384,
+         92.837184,
          622.479622,
          "linear"
         ],
         [
-         86.866718,
+         92.870518,
          631.509929,
          "linear"
         ],
         [
-         86.900051,
+         92.903851,
          639.14952,
          "linear"
         ],
         [
-         86.933384,
+         92.937184,
          645.391863,
          "linear"
         ],
         [
-         86.9667,
+         92.9705,
          660.0,
          "linear"
         ],
         [
-         96.2167,
+         102.2205,
          660.0,
          "linear"
         ],
         [
-         97.3333,
+         103.3371,
          560
         ],
         [
-         98.9,
+         104.9038,
          560
         ],
         [
-         99.75,
+         105.7538,
          712
         ],
         [
-         100.8,
+         106.8038,
          712
         ],
         [
-         101.3,
+         107.3038,
          660
         ]
        ]
@@ -2392,282 +3092,282 @@
         "tracks": {
          "x": [
           [
-           108.5833,
+           114.5871,
            132,
            "linear"
           ],
           [
-           108.6,
+           114.6038,
            150.955739,
            "linear"
           ],
           [
-           108.633333,
+           114.637133,
            158.478461,
            "linear"
           ],
           [
-           108.666666,
+           114.670466,
            167.401875,
            "linear"
           ],
           [
-           108.7,
+           114.7038,
            177.645194,
            "linear"
           ],
           [
-           108.733333,
+           114.737133,
            189.11664,
            "linear"
           ],
           [
-           108.766666,
+           114.770466,
            201.712838,
            "linear"
           ],
           [
-           108.8,
+           114.8038,
            215.304037,
            "linear"
           ],
           [
-           108.833333,
+           114.837133,
            229.718988,
            "linear"
           ],
           [
-           108.866666,
+           114.870466,
            244.73929,
            "linear"
           ],
           [
-           108.9,
+           114.9038,
            260.105247,
            "linear"
           ],
           [
-           108.933333,
+           114.937133,
            275.522257,
            "linear"
           ],
           [
-           108.966666,
+           114.970466,
            290.703707,
            "linear"
           ],
           [
-           109.0,
+           115.0038,
            305.360468,
            "linear"
           ],
           [
-           109.033333,
+           115.037133,
            319.231098,
            "linear"
           ],
           [
-           109.066666,
+           115.070466,
            332.096148,
            "linear"
           ],
           [
-           109.1,
+           115.1038,
            343.790097,
            "linear"
           ],
           [
-           109.133333,
+           115.137133,
            354.209969,
            "linear"
           ],
           [
-           109.166666,
+           115.170466,
            363.319932,
            "linear"
           ],
           [
-           109.2,
+           115.2038,
            371.151475,
            "linear"
           ],
           [
-           109.233333,
+           115.237133,
            377.799181,
            "linear"
           ],
           [
-           109.266666,
+           115.270466,
            383.412532,
            "linear"
           ],
           [
-           109.3,
+           115.3038,
            388.184557,
            "linear"
           ],
           [
-           109.333333,
+           115.337133,
            392.338431,
            "linear"
           ],
           [
-           109.366666,
+           115.370466,
            396.113227,
            "linear"
           ],
           [
-           109.4,
+           115.4038,
            399.749968,
            "linear"
           ],
           [
-           109.433333,
+           115.437133,
            403.478976,
            "linear"
           ],
           [
-           109.466666,
+           115.470466,
            407.509246,
            "linear"
           ],
           [
-           109.5,
+           115.5038,
            412.02027,
            "linear"
           ],
           [
-           109.533333,
+           115.537133,
            417.156492,
            "linear"
           ],
           [
-           109.566666,
+           115.570466,
            423.024341,
            "linear"
           ],
           [
-           109.6,
+           115.6038,
            429.691611,
            "linear"
           ],
           [
-           109.633333,
+           115.637133,
            437.188823,
            "linear"
           ],
           [
-           109.666666,
+           115.670466,
            445.512138,
            "linear"
           ],
           [
-           109.7,
+           115.7038,
            454.627337,
            "linear"
           ],
           [
-           109.733333,
+           115.737133,
            464.474387,
            "linear"
           ],
           [
-           109.766666,
+           115.770466,
            474.972172,
            "linear"
           ],
           [
-           109.799999,
+           115.803799,
            486.023043,
            "linear"
           ],
           [
-           109.833333,
+           115.837133,
            497.516939,
            "linear"
           ],
           [
-           109.866666,
+           115.870466,
            509.334971,
            "linear"
           ],
           [
-           109.899999,
+           115.903799,
            521.35246,
            "linear"
           ],
           [
-           109.933333,
+           115.937133,
            533.441523,
            "linear"
           ],
           [
-           109.966666,
+           115.970466,
            545.473362,
            "linear"
           ],
           [
-           109.999999,
+           116.003799,
            557.32043,
            "linear"
           ],
           [
-           110.033333,
+           116.037133,
            568.858653,
            "linear"
           ],
           [
-           110.066666,
+           116.070466,
            579.969822,
            "linear"
           ],
           [
-           110.099999,
+           116.103799,
            590.552902,
            "linear"
           ],
           [
-           110.133333,
+           116.137133,
            600.511002,
            "linear"
           ],
           [
-           110.166666,
+           116.170466,
            609.770706,
            "linear"
           ],
           [
-           110.199999,
+           116.203799,
            618.280473,
            "linear"
           ],
           [
-           110.233333,
+           116.237133,
            626.009786,
            "linear"
           ],
           [
-           110.266666,
+           116.270466,
            632.942674,
            "linear"
           ],
           [
-           110.299999,
+           116.303799,
            639.066873,
            "linear"
           ],
           [
-           110.333333,
+           116.337133,
            644.364504,
            "linear"
           ],
           [
-           110.366666,
+           116.370466,
            648.812388,
            "linear"
           ],
           [
-           110.4,
+           116.4038,
            660.0,
            "linear"
           ]
@@ -2733,71 +3433,71 @@
              },
              "y": [
               [
-               117.4133333,
+               125.694483,
                20.6
               ],
               [
-               117.433333,
+               125.714483,
                20.542002,
                "linear"
               ],
               [
-               117.466666,
+               125.747816,
                20.211263,
                "linear"
               ],
               [
-               117.5,
+               125.78115,
                19.63608,
                "linear"
               ],
               [
-               117.533333,
+               125.814483,
                18.872008,
                "linear"
               ],
               [
-               117.566666,
+               125.847816,
                17.974601,
                "linear"
               ],
               [
-               117.6,
+               125.88115,
                16.999416,
                "linear"
               ],
               [
-               117.633333,
+               125.914483,
                16.002009,
                "linear"
               ],
               [
-               117.666666,
+               125.947816,
                15.037934,
                "linear"
               ],
               [
-               117.7,
+               125.98115,
                14.162748,
                "linear"
               ],
               [
-               117.733333,
+               126.014483,
                13.432006,
                "linear"
               ],
               [
-               117.766666,
+               126.047816,
                12.901263,
                "linear"
               ],
               [
-               117.8,
+               126.08115,
                12.626075,
                "linear"
               ],
               [
-               117.813333,
+               126.094483,
                12.6,
                "linear"
               ]
@@ -3715,373 +4415,373 @@
       "tracks": {
        "y": [
         [
-         104.3933333,
+         110.397133,
          -104
         ],
         [
-         104.4,
+         110.4038,
          -103.862227,
          "linear"
         ],
         [
-         104.433334,
+         110.437134,
          -99.285477,
          "linear"
         ],
         [
-         104.466667,
+         110.470467,
          -88.977612,
          "linear"
         ],
         [
-         104.5,
+         110.5038,
          -73.959574,
          "linear"
         ],
         [
-         104.533334,
+         110.537134,
          -55.252307,
          "linear"
         ],
         [
-         104.566667,
+         110.570467,
          -33.876755,
          "linear"
         ],
         [
-         104.6,
+         110.6038,
          -10.853862,
          "linear"
         ],
         [
-         104.633333,
+         110.637133,
          12.79543,
          "linear"
         ],
         [
-         104.666667,
+         110.670467,
          36.050176,
          "linear"
         ],
         [
-         104.7,
+         110.7038,
          57.889432,
          "linear"
         ],
         [
-         104.733333,
+         110.737133,
          78.680259,
          "linear"
         ],
         [
-         104.766667,
+         110.770467,
          103.047483,
          "linear"
         ],
         [
-         104.8,
+         110.8038,
          130.449352,
          "linear"
         ],
         [
-         104.833333,
+         110.837133,
          159.723478,
          "linear"
         ],
         [
-         104.866667,
+         110.870467,
          189.707475,
          "linear"
         ],
         [
-         104.9,
+         110.9038,
          219.238955,
          "linear"
         ],
         [
-         104.933333,
+         110.937133,
          247.155531,
          "linear"
         ],
         [
-         104.966667,
+         110.970467,
          272.294816,
          "linear"
         ],
         [
-         105.0,
+         111.0038,
          293.494424,
          "linear"
         ],
         [
-         105.033333,
+         111.037133,
          309.591967,
          "linear"
         ],
         [
-         105.066667,
+         111.070467,
          319.425057,
          "linear"
         ],
         [
-         105.093333,
+         111.097133,
          322.0,
          "linear"
         ],
         [
-         106.7433333,
+         112.747133,
          322
         ],
         [
-         107.4633333,
+         113.467133,
          -112
         ]
        ],
        "x": [
         [
-         104.3933333,
+         110.397133,
          -181
         ],
         [
-         104.4,
+         110.4038,
          -180.995403,
          "linear"
         ],
         [
-         104.433334,
+         110.437134,
          -180.839812,
          "linear"
         ],
         [
-         104.466667,
+         110.470467,
          -180.479361,
          "linear"
         ],
         [
-         104.5,
+         110.5038,
          -179.93608,
          "linear"
         ],
         [
-         104.533334,
+         110.537134,
          -179.231995,
          "linear"
         ],
         [
-         104.566667,
+         110.570467,
          -178.389135,
          "linear"
         ],
         [
-         104.6,
+         110.6038,
          -177.429528,
          "linear"
         ],
         [
-         104.633333,
+         110.637133,
          -176.375201,
          "linear"
         ],
         [
-         104.666667,
+         110.670467,
          -175.248182,
          "linear"
         ],
         [
-         104.7,
+         110.7038,
          -174.070499,
          "linear"
         ],
         [
-         104.733333,
+         110.737133,
          -172.86418,
          "linear"
         ],
         [
-         104.766667,
+         110.770467,
          -171.651253,
          "linear"
         ],
         [
-         104.8,
+         110.8038,
          -170.453745,
          "linear"
         ],
         [
-         104.833333,
+         110.837133,
          -169.293685,
          "linear"
         ],
         [
-         104.866667,
+         110.870467,
          -168.193101,
          "linear"
         ],
         [
-         104.9,
+         110.9038,
          -167.174019,
          "linear"
         ],
         [
-         104.933333,
+         110.937133,
          -166.258468,
          "linear"
         ],
         [
-         104.966667,
+         110.970467,
          -165.468477,
          "linear"
         ],
         [
-         105.0,
+         111.0038,
          -164.826072,
          "linear"
         ],
         [
-         105.033333,
+         111.037133,
          -164.353281,
          "linear"
         ],
         [
-         105.066667,
+         111.070467,
          -164.072133,
          "linear"
         ],
         [
-         105.093333,
+         111.097133,
          -164.0,
          "linear"
         ],
         [
-         106.7433333,
+         112.747133,
          -164
         ],
         [
-         107.4633333,
+         113.467133,
          -180
         ]
        ],
        "angle": [
         [
-         104.3933333,
+         110.397133,
          -6
         ],
         [
-         104.4,
+         110.4038,
          -5.999047,
          "linear"
         ],
         [
-         104.433334,
+         110.437134,
          -5.966501,
          "linear"
         ],
         [
-         104.466667,
+         110.470467,
          -5.890118,
          "linear"
         ],
         [
-         104.5,
+         110.5038,
          -5.77326,
          "linear"
         ],
         [
-         104.533334,
+         110.537134,
          -5.619286,
          "linear"
         ],
         [
-         104.566667,
+         110.570467,
          -5.431558,
          "linear"
         ],
         [
-         104.6,
+         110.6038,
          -5.213437,
          "linear"
         ],
         [
-         104.633333,
+         110.637133,
          -4.968285,
          "linear"
         ],
         [
-         104.666667,
+         110.670467,
          -4.699461,
          "linear"
         ],
         [
-         104.7,
+         110.7038,
          -4.410327,
          "linear"
         ],
         [
-         104.733333,
+         110.737133,
          -4.104244,
          "linear"
         ],
         [
-         104.766667,
+         110.770467,
          -3.784572,
          "linear"
         ],
         [
-         104.8,
+         110.8038,
          -3.454674,
          "linear"
         ],
         [
-         104.833333,
+         110.837133,
          -3.117909,
          "linear"
         ],
         [
-         104.866667,
+         110.870467,
          -2.777639,
          "linear"
         ],
         [
-         104.9,
+         110.9038,
          -2.437225,
          "linear"
         ],
         [
-         104.933333,
+         110.937133,
          -2.100028,
          "linear"
         ],
         [
-         104.966667,
+         110.970467,
          -1.703976,
          "linear"
         ],
         [
-         105.0,
+         111.0038,
          -1.140621,
          "linear"
         ],
         [
-         105.033333,
+         111.037133,
          -0.560425,
          "linear"
         ],
         [
-         105.066667,
+         111.070467,
          -0.12829,
          "linear"
         ],
         [
-         105.093333,
+         111.097133,
          0.0,
          "linear"
         ],
         [
-         106.7433333,
+         112.747133,
          0
         ],
         [
-         107.4633333,
+         113.467133,
          -5
         ]
        ]
@@ -4259,33 +4959,33 @@
         "tracks": {
          "x": [
           [
-           85.4833,
+           91.4871,
            0,
            "linear"
           ],
           [
-           96.2167,
+           102.2205,
            0,
            "linear"
           ],
           [
-           97.3333,
+           103.3371,
            -100
           ],
           [
-           98.9,
+           104.9038,
            -100
           ],
           [
-           99.75,
+           105.7538,
            52
           ],
           [
-           100.8,
+           106.8038,
            52
           ],
           [
-           101.3,
+           107.3038,
            0
           ]
          ]
@@ -4383,76 +5083,76 @@
         "tracks": {
          "stretchY": [
           [
-           118.0333333,
+           126.314483,
            0.04
           ],
           [
-           118.066666,
+           126.347816,
            0.06861,
            "linear"
           ],
           [
-           118.1,
+           126.38115,
            0.145192,
            "linear"
           ],
           [
-           118.133333,
+           126.414483,
            0.255872,
            "linear"
           ],
           [
-           118.166666,
+           126.447816,
            0.386777,
            "linear"
           ],
           [
-           118.2,
+           126.48115,
            0.524033,
            "linear"
           ],
           [
-           118.233333,
+           126.514483,
            0.653766,
            "linear"
           ],
           [
-           118.266666,
+           126.547816,
            0.762102,
            "linear"
           ],
           [
-           118.3,
+           126.58115,
            0.835167,
            "linear"
           ],
           [
-           118.333333,
+           126.614483,
            0.881158,
            "linear"
           ],
           [
-           118.366666,
+           126.647816,
            0.924349,
            "linear"
           ],
           [
-           118.4,
+           126.68115,
            0.961094,
            "linear"
           ],
           [
-           118.433333,
+           126.714483,
            0.987488,
            "linear"
           ],
           [
-           118.466666,
+           126.747816,
            0.999626,
            "linear"
           ],
           [
-           118.473333,
+           126.754483,
            1.0,
            "linear"
           ]
@@ -4482,76 +5182,76 @@
         "tracks": {
          "stretchY": [
           [
-           118.0333333,
+           126.314483,
            0.04
           ],
           [
-           118.066666,
+           126.347816,
            0.06861,
            "linear"
           ],
           [
-           118.1,
+           126.38115,
            0.145192,
            "linear"
           ],
           [
-           118.133333,
+           126.414483,
            0.255872,
            "linear"
           ],
           [
-           118.166666,
+           126.447816,
            0.386777,
            "linear"
           ],
           [
-           118.2,
+           126.48115,
            0.524033,
            "linear"
           ],
           [
-           118.233333,
+           126.514483,
            0.653766,
            "linear"
           ],
           [
-           118.266666,
+           126.547816,
            0.762102,
            "linear"
           ],
           [
-           118.3,
+           126.58115,
            0.835167,
            "linear"
           ],
           [
-           118.333333,
+           126.614483,
            0.881158,
            "linear"
           ],
           [
-           118.366666,
+           126.647816,
            0.924349,
            "linear"
           ],
           [
-           118.4,
+           126.68115,
            0.961094,
            "linear"
           ],
           [
-           118.433333,
+           126.714483,
            0.987488,
            "linear"
           ],
           [
-           118.466666,
+           126.747816,
            0.999626,
            "linear"
           ],
           [
-           118.473333,
+           126.754483,
            1.0,
            "linear"
           ]
@@ -4579,96 +5279,96 @@
         "tracks": {
          "turn": [
           [
-           90.253333,
+           96.257133,
            86.8
           ],
           [
-           90.300069,
+           96.303869,
            86.168944,
            "linear"
           ],
           [
-           90.352152,
+           96.355952,
            84.097043,
            "linear"
           ],
           [
-           90.404235,
+           96.408035,
            80.772953,
            "linear"
           ],
           [
-           90.456318,
+           96.460118,
            76.393939,
            "linear"
           ],
           [
-           90.508402,
+           96.512202,
            71.157267,
            "linear"
           ],
           [
-           90.560485,
+           96.564285,
            65.260202,
            "linear"
           ],
           [
-           90.612568,
+           96.616368,
            58.900009,
            "linear"
           ],
           [
-           90.664651,
+           96.668451,
            52.273952,
            "linear"
           ],
           [
-           90.716735,
+           96.720535,
            45.579298,
            "linear"
           ],
           [
-           90.768818,
+           96.772618,
            39.01331,
            "linear"
           ],
           [
-           90.820901,
+           96.824701,
            32.773255,
            "linear"
           ],
           [
-           90.872984,
+           96.876784,
            27.056398,
            "linear"
           ],
           [
-           90.925067,
+           96.928867,
            21.152874,
            "linear"
           ],
           [
-           90.977151,
+           96.980951,
            14.077962,
            "linear"
           ],
           [
-           91.029234,
+           97.033034,
            7.223548,
            "linear"
           ],
           [
-           91.081317,
+           97.085117,
            2.04558,
            "linear"
           ],
           [
-           91.133333,
+           97.137133,
            0.0,
            "linear"
           ],
           [
-           118.0333333,
+           126.314483,
            0
           ]
          ],
@@ -4687,104 +5387,104 @@
          ],
          "y": [
           [
-           88.633333,
+           94.637133,
            -34
           ],
           [
-           89.533333,
+           95.537133,
            -45
           ],
           [
-           90.253333,
+           96.257133,
            -45
           ],
           [
-           90.300069,
+           96.303869,
            -44.937227,
            "linear"
           ],
           [
-           90.352152,
+           96.355952,
            -44.73563,
            "linear"
           ],
           [
-           90.404235,
+           96.408035,
            -44.42146,
            "linear"
           ],
           [
-           90.456318,
+           96.460118,
            -44.021839,
            "linear"
           ],
           [
-           90.508402,
+           96.512202,
            -43.563888,
            "linear"
           ],
           [
-           90.560485,
+           96.564285,
            -43.074729,
            "linear"
           ],
           [
-           90.612568,
+           96.616368,
            -42.581483,
            "linear"
           ],
           [
-           90.664651,
+           96.668451,
            -42.111272,
            "linear"
           ],
           [
-           90.716735,
+           96.720535,
            -41.691216,
            "linear"
           ],
           [
-           90.768818,
+           96.772618,
            -41.348439,
            "linear"
           ],
           [
-           90.820901,
+           96.824701,
            -41.11006,
            "linear"
           ],
           [
-           90.872984,
+           96.876784,
            -41.003203,
            "linear"
           ],
           [
-           90.925067,
+           96.928867,
            -41.371501,
            "linear"
           ],
           [
-           90.977151,
+           96.980951,
            -42.583935,
            "linear"
           ],
           [
-           91.029234,
+           97.033034,
            -44.121184,
            "linear"
           ],
           [
-           91.081317,
+           97.085117,
            -45.440716,
            "linear"
           ],
           [
-           91.133333,
+           97.137133,
            -46.0,
            "linear"
           ],
           [
-           118.0333333,
+           126.314483,
            -46
           ]
          ],
@@ -4847,96 +5547,96 @@
         "tracks": {
          "turn": [
           [
-           90.253333,
+           96.257133,
            86.8
           ],
           [
-           90.300069,
+           96.303869,
            86.168944,
            "linear"
           ],
           [
-           90.352152,
+           96.355952,
            84.097043,
            "linear"
           ],
           [
-           90.404235,
+           96.408035,
            80.772953,
            "linear"
           ],
           [
-           90.456318,
+           96.460118,
            76.393939,
            "linear"
           ],
           [
-           90.508402,
+           96.512202,
            71.157267,
            "linear"
           ],
           [
-           90.560485,
+           96.564285,
            65.260202,
            "linear"
           ],
           [
-           90.612568,
+           96.616368,
            58.900009,
            "linear"
           ],
           [
-           90.664651,
+           96.668451,
            52.273952,
            "linear"
           ],
           [
-           90.716735,
+           96.720535,
            45.579298,
            "linear"
           ],
           [
-           90.768818,
+           96.772618,
            39.01331,
            "linear"
           ],
           [
-           90.820901,
+           96.824701,
            32.773255,
            "linear"
           ],
           [
-           90.872984,
+           96.876784,
            27.056398,
            "linear"
           ],
           [
-           90.925067,
+           96.928867,
            21.152874,
            "linear"
           ],
           [
-           90.977151,
+           96.980951,
            14.077962,
            "linear"
           ],
           [
-           91.029234,
+           97.033034,
            7.223548,
            "linear"
           ],
           [
-           91.081317,
+           97.085117,
            2.04558,
            "linear"
           ],
           [
-           91.133333,
+           97.137133,
            0.0,
            "linear"
           ],
           [
-           118.0333333,
+           126.314483,
            0
           ]
          ],
@@ -5047,160 +5747,160 @@
       "tracks": {
        "y": [
         [
-         88.633333,
+         94.637133,
          -67
         ],
         [
-         88.633381,
+         94.637181,
          -66.999998,
          "linear"
         ],
         [
-         88.666714,
+         94.670514,
          -65.891391,
          "linear"
         ],
         [
-         88.700047,
+         94.703847,
          -62.703695,
          "linear"
         ],
         [
-         88.73338,
+         94.73718,
          -57.634363,
          "linear"
         ],
         [
-         88.766714,
+         94.770514,
          -50.880845,
          "linear"
         ],
         [
-         88.800047,
+         94.803847,
          -42.640594,
          "linear"
         ],
         [
-         88.83338,
+         94.83718,
          -33.11106,
          "linear"
         ],
         [
-         88.866713,
+         94.870513,
          -22.489695,
          "linear"
         ],
         [
-         88.900047,
+         94.903847,
          -10.973951,
          "linear"
         ],
         [
-         88.93338,
+         94.93718,
          1.23872,
          "linear"
         ],
         [
-         88.966713,
+         94.970513,
          13.950868,
          "linear"
         ],
         [
-         89.000046,
+         95.003846,
          26.965041,
          "linear"
         ],
         [
-         89.03338,
+         95.03718,
          40.083787,
          "linear"
         ],
         [
-         89.066713,
+         95.070513,
          53.109655,
          "linear"
         ],
         [
-         89.100046,
+         95.103846,
          65.845193,
          "linear"
         ],
         [
-         89.133379,
+         95.137179,
          78.092949,
          "linear"
         ],
         [
-         89.166713,
+         95.170513,
          89.655473,
          "linear"
         ],
         [
-         89.200046,
+         95.203846,
          100.335312,
          "linear"
         ],
         [
-         89.233379,
+         95.237179,
          109.935016,
          "linear"
         ],
         [
-         89.266712,
+         95.270512,
          118.257132,
          "linear"
         ],
         [
-         89.300046,
+         95.303846,
          125.104209,
          "linear"
         ],
         [
-         89.333379,
+         95.337179,
          130.278795,
          "linear"
         ],
         [
-         89.366712,
+         95.370512,
          133.58344,
          "linear"
         ],
         [
-         89.400046,
+         95.403846,
          135.49659,
          "linear"
         ],
         [
-         89.433379,
+         95.437179,
          137.229087,
          "linear"
         ],
         [
-         89.466712,
+         95.470512,
          138.663172,
          "linear"
         ],
         [
-         89.500045,
+         95.503845,
          139.639818,
          "linear"
         ],
         [
-         89.533333,
+         95.537133,
          140.0,
          "linear"
         ],
         [
-         120.55,
+         128.83115,
          140.0
         ],
         [
-         121.35,
+         129.63115,
          133.0,
          "smooth"
         ],
         [
-         122.15,
+         130.43115,
          140.0,
          "smooth"
         ]
@@ -5208,20 +5908,20 @@
       },
       "clock": [
        [
-        89.933333,
-        89.933333
+        95.937133,
+        95.937133
        ],
        [
-        89.966667,
-        90.3
+        95.970467,
+        96.3038
        ],
        [
-        90.5,
-        91.133333
+        96.5038,
+        97.137133
        ],
        [
-        91.133333,
-        91.133333
+        97.137133,
+        97.137133
        ]
       ],
       "why": "the cut unfurls the c. 1600 date tag 10 frames earlier than the 1D and about 1.5x faster (scratch-b4 tag-edge track: cut 2742-2758 vs 1D 2709-2734); it then holds until the 1D catches up, so later closing moves are not shifted FIX-9: c.1600 tag nudges up 7px and settles 120.55-122.15 (asset motion, camera fixed) breaking 117.5-123 still; pulse-galleon-b020 at 119.13 retained."
@@ -5282,362 +5982,362 @@
        },
        "x": [
         [
-         113.1733333,
+         119.177133,
          110.9
         ],
         [
-         113.2,
+         119.2038,
          110.981471,
          "linear"
         ],
         [
-         113.233333,
+         119.237133,
          111.294558,
          "linear"
         ],
         [
-         113.266666,
+         119.270466,
          111.811438,
          "linear"
         ],
         [
-         113.3,
+         119.3038,
          112.498974,
          "linear"
         ],
         [
-         113.333333,
+         119.337133,
          113.324028,
          "linear"
         ],
         [
-         113.366666,
+         119.370466,
          114.253464,
          "linear"
         ],
         [
-         113.4,
+         119.4038,
          115.254145,
          "linear"
         ],
         [
-         113.433333,
+         119.437133,
          116.292934,
          "linear"
         ],
         [
-         113.466666,
+         119.470466,
          117.336693,
          "linear"
         ],
         [
-         113.5,
+         119.5038,
          118.352287,
          "linear"
         ],
         [
-         113.533333,
+         119.537133,
          119.306577,
          "linear"
         ],
         [
-         113.566666,
+         119.570466,
          120.166427,
          "linear"
         ],
         [
-         113.6,
+         119.6038,
          120.898701,
          "linear"
         ],
         [
-         113.633333,
+         119.637133,
          121.47026,
          "linear"
         ],
         [
-         113.666666,
+         119.670466,
          121.847968,
          "linear"
         ],
         [
-         113.7,
+         119.7038,
          121.998688,
          "linear"
         ],
         [
-         113.733333,
+         119.737133,
          121.920977,
          "linear"
         ],
         [
-         113.766666,
+         119.770466,
          121.661299,
          "linear"
         ],
         [
-         113.8,
+         119.8038,
          121.242383,
          "linear"
         ],
         [
-         113.833333,
+         119.837133,
          120.686656,
          "linear"
         ],
         [
-         113.866666,
+         119.870466,
          120.016547,
          "linear"
         ],
         [
-         113.9,
+         119.9038,
          119.254482,
          "linear"
         ],
         [
-         113.933333,
+         119.937133,
          118.42289,
          "linear"
         ],
         [
-         113.966666,
+         119.970466,
          117.544199,
          "linear"
         ],
         [
-         114.0,
+         120.0038,
          116.640838,
          "linear"
         ],
         [
-         114.033333,
+         120.037133,
          115.735233,
          "linear"
         ],
         [
-         114.066666,
+         120.070466,
          114.849813,
          "linear"
         ],
         [
-         114.1,
+         120.1038,
          114.007007,
          "linear"
         ],
         [
-         114.133333,
+         120.137133,
          113.229241,
          "linear"
         ],
         [
-         114.166666,
+         120.170466,
          112.538944,
          "linear"
         ],
         [
-         114.2,
+         120.2038,
          111.958544,
          "linear"
         ],
         [
-         114.233333,
+         120.237133,
          111.510469,
          "linear"
         ],
         [
-         114.266666,
+         120.270466,
          111.217147,
          "linear"
         ],
         [
-         114.3,
+         120.3038,
          111.101006,
          "linear"
         ],
         [
-         114.303333,
+         120.307133,
          111.1,
          "linear"
         ]
        ],
        "y": [
         [
-         113.1733333,
+         119.177133,
          2.3
         ],
         [
-         113.2,
+         119.2038,
          2.356516,
          "linear"
         ],
         [
-         113.233333,
+         119.237133,
          2.573703,
          "linear"
         ],
         [
-         113.266666,
+         119.270466,
          2.932259,
          "linear"
         ],
         [
-         113.3,
+         119.3038,
          3.409198,
          "linear"
         ],
         [
-         113.333333,
+         119.337133,
          3.981533,
          "linear"
         ],
         [
-         113.366666,
+         119.370466,
          4.626277,
          "linear"
         ],
         [
-         113.4,
+         119.4038,
          5.320443,
          "linear"
         ],
         [
-         113.433333,
+         119.437133,
          6.041044,
          "linear"
         ],
         [
-         113.466666,
+         119.470466,
          6.765094,
          "linear"
         ],
         [
-         113.5,
+         119.5038,
          7.469604,
          "linear"
         ],
         [
-         113.533333,
+         119.537133,
          8.13159,
          "linear"
         ],
         [
-         113.566666,
+         119.570466,
          8.728062,
          "linear"
         ],
         [
-         113.6,
+         119.6038,
          9.236036,
          "linear"
         ],
         [
-         113.633333,
+         119.637133,
          9.632523,
          "linear"
         ],
         [
-         113.666666,
+         119.670466,
          9.894536,
          "linear"
         ],
         [
-         113.7,
+         119.7038,
          9.99909,
          "linear"
         ],
         [
-         113.733333,
+         119.737133,
          9.947076,
          "linear"
         ],
         [
-         113.766666,
+         119.770466,
          9.773164,
          "linear"
         ],
         [
-         113.8,
+         119.8038,
          9.492605,
          "linear"
         ],
         [
-         113.833333,
+         119.837133,
          9.120421,
          "linear"
         ],
         [
-         113.866666,
+         119.870466,
          8.671632,
          "linear"
         ],
         [
-         113.9,
+         119.9038,
          8.161258,
          "linear"
         ],
         [
-         113.933333,
+         119.937133,
          7.604321,
          "linear"
         ],
         [
-         113.966666,
+         119.970466,
          7.01584,
          "linear"
         ],
         [
-         114.0,
+         120.0038,
          6.410836,
          "linear"
         ],
         [
-         114.033333,
+         120.037133,
          5.80433,
          "linear"
         ],
         [
-         114.066666,
+         120.070466,
          5.211343,
          "linear"
         ],
         [
-         114.1,
+         120.1038,
          4.646894,
          "linear"
         ],
         [
-         114.133333,
+         120.137133,
          4.126005,
          "linear"
         ],
         [
-         114.166666,
+         120.170466,
          3.663696,
          "linear"
         ],
         [
-         114.2,
+         120.2038,
          3.274988,
          "linear"
         ],
         [
-         114.233333,
+         120.237133,
          2.974901,
          "linear"
         ],
         [
-         114.266666,
+         120.270466,
          2.778456,
          "linear"
         ],
         [
-         114.3,
+         120.3038,
          2.700674,
          "linear"
         ],
         [
-         114.303333,
+         120.307133,
          2.7,
          "linear"
         ]
@@ -5789,377 +6489,377 @@
     "tracks": {
      "y": [
       [
-       112.8533333,
+       118.857133,
        752
       ],
       [
-       112.866666,
+       118.870466,
        750.966033,
        "linear"
       ],
       [
-       112.9,
+       118.9038,
        740.052165,
        "linear"
       ],
       [
-       112.933333,
+       118.937133,
        718.999831,
        "linear"
       ],
       [
-       112.966666,
+       118.970466,
        690.009073,
        "linear"
       ],
       [
-       113.0,
+       119.0038,
        655.279933,
        "linear"
       ],
       [
-       113.033333,
+       119.037133,
        617.012453,
        "linear"
       ],
       [
-       113.066666,
+       119.070466,
        577.406675,
        "linear"
       ],
       [
-       113.1,
+       119.1038,
        538.66264,
        "linear"
       ],
       [
-       113.133333,
+       119.137133,
        502.980391,
        "linear"
       ],
       [
-       113.166666,
+       119.170466,
        472.55997,
        "linear"
       ],
       [
-       113.2,
+       119.2038,
        449.601418,
        "linear"
       ],
       [
-       113.233333,
+       119.237133,
        434.336153,
        "linear"
       ],
       [
-       113.266666,
+       119.270466,
        420.032316,
        "linear"
       ],
       [
-       113.3,
+       119.3038,
        406.102307,
        "linear"
       ],
       [
-       113.333333,
+       119.337133,
        392.781134,
        "linear"
       ],
       [
-       113.366666,
+       119.370466,
        380.303803,
        "linear"
       ],
       [
-       113.4,
+       119.4038,
        368.905322,
        "linear"
       ],
       [
-       113.433333,
+       119.437133,
        358.820698,
        "linear"
       ],
       [
-       113.466666,
+       119.470466,
        350.284938,
        "linear"
       ],
       [
-       113.5,
+       119.5038,
        343.53305,
        "linear"
       ],
       [
-       113.533333,
+       119.537133,
        338.80004,
        "linear"
       ],
       [
-       113.566666,
+       119.570466,
        336.320915,
        "linear"
       ],
       [
-       113.583333,
+       119.587133,
        336.0,
        "linear"
       ]
      ],
      "x": [
       [
-       112.8533333,
+       118.857133,
        -1
       ],
       [
-       112.866666,
+       118.870466,
        -0.980228,
        "linear"
       ],
       [
-       112.9,
+       118.9038,
        -0.765254,
        "linear"
       ],
       [
-       112.933333,
+       118.937133,
        -0.332065,
        "linear"
       ],
       [
-       112.966666,
+       118.970466,
        0.296488,
        "linear"
       ],
       [
-       113.0,
+       119.0038,
        1.097556,
        "linear"
       ],
       [
-       113.033333,
+       119.037133,
        2.048289,
        "linear"
       ],
       [
-       113.066666,
+       119.070466,
        3.125838,
        "linear"
       ],
       [
-       113.1,
+       119.1038,
        4.307353,
        "linear"
       ],
       [
-       113.133333,
+       119.137133,
        5.569984,
        "linear"
       ],
       [
-       113.166666,
+       119.170466,
        6.890882,
        "linear"
       ],
       [
-       113.2,
+       119.2038,
        8.247197,
        "linear"
       ],
       [
-       113.233333,
+       119.237133,
        9.616079,
        "linear"
       ],
       [
-       113.266666,
+       119.270466,
        10.974679,
        "linear"
       ],
       [
-       113.3,
+       119.3038,
        12.300148,
        "linear"
       ],
       [
-       113.333333,
+       119.337133,
        13.569635,
        "linear"
       ],
       [
-       113.366666,
+       119.370466,
        14.760291,
        "linear"
       ],
       [
-       113.4,
+       119.4038,
        15.849267,
        "linear"
       ],
       [
-       113.433333,
+       119.437133,
        16.813712,
        "linear"
       ],
       [
-       113.466666,
+       119.470466,
        17.630778,
        "linear"
       ],
       [
-       113.5,
+       119.5038,
        18.277614,
        "linear"
       ],
       [
-       113.533333,
+       119.537133,
        18.731371,
        "linear"
       ],
       [
-       113.566666,
+       119.570466,
        18.9692,
        "linear"
       ],
       [
-       113.583333,
+       119.587133,
        19.0,
        "linear"
       ]
      ],
      "angle": [
       [
-       112.8533333,
+       118.857133,
        -9
       ],
       [
-       112.866666,
+       118.870466,
        -8.994266,
        "linear"
       ],
       [
-       112.9,
+       118.9038,
        -8.931924,
        "linear"
       ],
       [
-       112.933333,
+       118.937133,
        -8.806299,
        "linear"
       ],
       [
-       112.966666,
+       118.970466,
        -8.624018,
        "linear"
       ],
       [
-       113.0,
+       119.0038,
        -8.391709,
        "linear"
       ],
       [
-       113.033333,
+       119.037133,
        -8.115996,
        "linear"
       ],
       [
-       113.066666,
+       119.070466,
        -7.803507,
        "linear"
       ],
       [
-       113.1,
+       119.1038,
        -7.460868,
        "linear"
       ],
       [
-       113.133333,
+       119.137133,
        -7.094705,
        "linear"
       ],
       [
-       113.166666,
+       119.170466,
        -6.711644,
        "linear"
       ],
       [
-       113.2,
+       119.2038,
        -6.318313,
        "linear"
       ],
       [
-       113.233333,
+       119.237133,
        -5.921337,
        "linear"
       ],
       [
-       113.266666,
+       119.270466,
        -5.527343,
        "linear"
       ],
       [
-       113.3,
+       119.3038,
        -5.142957,
        "linear"
       ],
       [
-       113.333333,
+       119.337133,
        -4.774806,
        "linear"
       ],
       [
-       113.366666,
+       119.370466,
        -4.429516,
        "linear"
       ],
       [
-       113.4,
+       119.4038,
        -4.113713,
        "linear"
       ],
       [
-       113.433333,
+       119.437133,
        -3.834023,
        "linear"
       ],
       [
-       113.466666,
+       119.470466,
        -3.597074,
        "linear"
       ],
       [
-       113.5,
+       119.5038,
        -3.409492,
        "linear"
       ],
       [
-       113.533333,
+       119.537133,
        -3.277902,
        "linear"
       ],
       [
-       113.566666,
+       119.570466,
        -3.208932,
        "linear"
       ],
       [
-       113.583333,
+       119.587133,
        -3.2,
        "linear"
       ],
       [
-       122.35,
+       130.63115,
        -3.2
       ],
       [
-       123.05,
+       131.33115,
        -2.4,
        "smooth"
       ],
       [
-       123.55,
+       131.83115,
        -3.2,
        "smooth"
       ]

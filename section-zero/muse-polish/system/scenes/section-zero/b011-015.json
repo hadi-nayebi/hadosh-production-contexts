@@ -12,6 +12,7 @@
    "motifs": [],
    "written": {
     "narration": "So one number can serve as a name tag.",
+    "caption": "So one number can serve as a name tag.",
     "on_screen_text": [
      "canoe",
      "yacht",
@@ -30,7 +31,9 @@
       "layer": "teaching",
       "why": "the 4 counter slides up to the yacht plaque and a linen loop ties it on like a name tag (cord node between tag-eye and tag-stud) - draft: needs Hadi"
      }
-    ]
+    ],
+    "keep_legacy_picture": true,
+    "keep_reason": "U2 v5 (plans/context/units/unit-02-APPROVED-v5.pdf, panels_v5) P5: yacht tag turns dark green, the small 4 counter rises and is tied beside the yacht tag (name tag) - staging frames 1573-1681 match."
    },
    "audio": {
     "voice": "clean voice-only file(s), one per line: assets/opening/review-source/voice-11-revised.wav",
@@ -58,6 +61,7 @@
    "motifs": [],
    "written": {
     "narration": "But suppose you only had the numbers. What could they tell you about the meanings of the words?",
+    "caption": "But suppose you only had the numbers. What could they tell you about the meanings of the words?",
     "on_screen_text": [
      "2",
      "4",
@@ -65,32 +69,6 @@
     ],
     "on_screen_text_note": "draft: needs Hadi - labels read from the cut frames"
    },
-   "visual": {
-    "notes": "Take away the vessels and plaques to leave the numbered line. Hold the bare 2, 4 and 8 through the question.",
-    "layers": [
-     {
-      "layer": "teaching",
-      "why": "the plaques and vessels lift away on a clear slip, leaving the bare 2, 4, 8 on the line; a glint scans each numeral as the question is asked - draft: needs Hadi"
-     }
-    ]
-   },
-   "audio": {
-    "voice": "clean voice-only file(s), one per line: assets/opening/assets/numbers-only/voice-12.wav",
-    "music": "the real score (assets/audio/score/workshop-score.mp3); no stand-in beds",
-    "sfx": [],
-    "sfx_note": "no sound effects (Hadi, 2026-12-10)",
-    "clips": [
-     "voice-12"
-    ]
-   },
-   "status": "built in system (batch 3, section-zero-b001-015.json; awaiting Hadi review)",
-   "timing": {
-    "src": [
-     54.278,
-     59.512
-    ]
-   },
-   "src": "plans/context/units/unit-02/TRANSCRIPT_v1.md#B012",
    "words": [
     {
      "id": "B012.w01",
@@ -182,7 +160,35 @@
      "word": "words?",
      "onset_s": 4.12
     }
-   ]
+   ],
+   "visual": {
+    "notes": "Take away the vessels and plaques to leave the numbered line. Hold the bare 2, 4 and 8 through the question.",
+    "layers": [
+     {
+      "layer": "teaching",
+      "why": "the plaques and vessels lift away on a clear slip, leaving the bare 2, 4, 8 on the line; a glint scans each numeral as the question is asked - draft: needs Hadi"
+     }
+    ],
+    "keep_legacy_picture": true,
+    "keep_reason": "U2 v5 (plans/context/units/unit-02-APPROVED-v5.pdf, panels_v5) P6: boats and labels lift away, bare line with 2, 4, 8 holds through the question - staging frames 1715-1813 match."
+   },
+   "audio": {
+    "voice": "clean voice-only file(s), one per line: assets/opening/assets/numbers-only/voice-12.wav",
+    "music": "the real score (assets/audio/score/workshop-score.mp3); no stand-in beds",
+    "sfx": [],
+    "sfx_note": "no sound effects (Hadi, 2026-12-10)",
+    "clips": [
+     "voice-12"
+    ]
+   },
+   "status": "built in system (batch 3, section-zero-b001-015.json; awaiting Hadi review)",
+   "timing": {
+    "src": [
+     54.278,
+     59.512
+    ]
+   },
+   "src": "plans/context/units/unit-02/TRANSCRIPT_v1.md#B012"
   },
   {
    "id": "B013",
@@ -192,6 +198,7 @@
    "motifs": [],
    "written": {
     "narration": "Look at four and eight. Eight is twice four. Was there anything in the word galleon that meant twice a yacht?",
+    "caption": "Look at four and eight. Eight is twice four. Was there anything in the word galleon that meant twice a yacht?",
     "on_screen_text": [
      "2",
      "4",
@@ -201,32 +208,6 @@
     ],
     "on_screen_text_note": "draft: needs Hadi - labels read from the cut frames"
    },
-   "visual": {
-    "notes": "Bring in the brass measuring pieces and let the span from four to eight read. Cue eight and four on their respective words, then bring yacht and galleon back into the comparison.",
-    "layers": [
-     {
-      "layer": "teaching",
-      "why": "a folding brass rule measures 0-4, unfolds to 0-8 (twice four); 4 and 8 glint on their words; the galleon card, then the yacht card, drop back in - draft: needs Hadi"
-     }
-    ]
-   },
-   "audio": {
-    "voice": "clean voice-only file(s), one per line: assets/opening/assets/twice-four/voice-13.wav",
-    "music": "the real score (assets/audio/score/workshop-score.mp3); no stand-in beds",
-    "sfx": [],
-    "sfx_note": "no sound effects (Hadi, 2026-12-10)",
-    "clips": [
-     "voice-13"
-    ]
-   },
-   "status": "built in system (batch 3, section-zero-b001-015.json; awaiting Hadi review)",
-   "timing": {
-    "src": [
-     59.512,
-     66.812
-    ]
-   },
-   "src": "plans/context/units/unit-02/TRANSCRIPT_v1.md#B013",
    "words": [
     {
      "id": "B013.w01",
@@ -333,7 +314,122 @@
      "word": "yacht?",
      "onset_s": 5.916
     }
-   ]
+   ],
+   "visual": {
+    "notes": "Bring in the brass measuring pieces and let the span from four to eight read. Cue eight and four on their respective words, then bring yacht and galleon back into the comparison.",
+    "layers": [
+     {
+      "layer": "teaching",
+      "why": "a folding brass rule measures 0-4, unfolds to 0-8 (twice four); 4 and 8 glint on their words; the galleon card, then the yacht card, drop back in - draft: needs Hadi"
+     }
+    ],
+    "nodes": [
+     {
+      "id": "u2-twice-pulse-b013",
+      "type": "image",
+      "asset": "u02-twice-pulse-overlay",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       2.106,
+       2.756
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         2.106,
+         0.0
+        ],
+        [
+         2.256,
+         1.0,
+         "smooth"
+        ],
+        [
+         2.706,
+         0.0,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "P8/P11/P13 brass glow + emphasis ticks behind the token, peak 2.256 = stressed \"twice\" onset -20 ms (W9 timing kept); asset line u02-twice-pulse-overlay replaces W9's glow/ticks paths.",
+      "src": "U2 v5 PDF P8-P14 via asset line (out/unit-02/REGISTRY.json, AB6 built, AR2 review-pass 15:21; W24 swap 2026-12-19)"
+     },
+     {
+      "id": "u2-twice-token-b013",
+      "type": "image",
+      "asset": "u02-twice-token",
+      "box": [
+       731.5,
+       493,
+       181,
+       47
+      ],
+      "origin": [
+       0.5,
+       1
+      ],
+      "time": [
+       1.8,
+       7.3
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         1.8,
+         0.0
+        ],
+        [
+         2.05,
+         1.0,
+         "smooth"
+        ]
+       ],
+       "scale": [
+        [
+         2.106,
+         1.0
+        ],
+        [
+         2.256,
+         1.12,
+         "smooth"
+        ],
+        [
+         2.606,
+         1.0,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "P8: token appears between 4 and 8 as the rule arm swings toward 8, pulses ~20 ms before stressed \"twice\" (w08 2.276); P9: stays, no pulse on \"meant twice a yacht\". plans/context/units/unit-02-APPROVED-v5.pdf P8-P14 + unit-02/desc_v5.json",
+      "src": "plans/context/units/unit-02-APPROVED-v5.pdf P8-P14 (APPROVED.md: quoted \"twice\" token on the number line between 4 and 8) | asset line u02-twice-token (PDF ink 20,54,40)"
+     }
+    ],
+    "keep_legacy_picture": true,
+    "keep_reason": "U2 v5 (plans/context/units/unit-02-APPROVED-v5.pdf, panels_v5) P8-P9: brass rule folds 0-4 then unfolds 0-8, yacht and galleon drop back over 4/8 - legacy matches (frames 1843-2027); the quoted \"twice\" token the PDF adds is built as beat nodes over it (gap U2-TWICE)."
+   },
+   "audio": {
+    "voice": "clean voice-only file(s), one per line: assets/opening/assets/twice-four/voice-13.wav",
+    "music": "the real score (assets/audio/score/workshop-score.mp3); no stand-in beds",
+    "sfx": [],
+    "sfx_note": "no sound effects (Hadi, 2026-12-10)",
+    "clips": [
+     "voice-13"
+    ]
+   },
+   "status": "built in system (batch 3, section-zero-b001-015.json; awaiting Hadi review)",
+   "timing": {
+    "src": [
+     59.512,
+     66.812
+    ]
+   },
+   "src": "plans/context/units/unit-02/TRANSCRIPT_v1.md#B013"
   },
   {
    "id": "B014",
@@ -343,6 +439,7 @@
    "motifs": [],
    "written": {
     "narration": "Watch what happens if we trade two labels. Now a canoe is twice a yacht. Did we just discover something about canoes?",
+    "caption": "Watch what happens if we trade two labels. Now a canoe is twice a yacht. Did we just discover something about canoes?",
     "on_screen_text": [
      "canoe",
      "yacht",
@@ -353,32 +450,6 @@
     ],
     "on_screen_text_note": "draft: needs Hadi - labels read from the cut frames"
    },
-   "visual": {
-    "notes": "Exchange the canoe and galleon positions while the numeral ticks stay fixed. Keep yacht held above four and let the swapped comparison settle.",
-    "layers": [
-     {
-      "layer": "teaching",
-      "why": "the canoe card joins; canoe and galleon lift and trade places while the numbers stay put, so the canoe now sits over 8 - draft: needs Hadi"
-     }
-    ]
-   },
-   "audio": {
-    "voice": "clean voice-only file(s), one per line: assets/opening/assets/trade-labels/voice-14.wav",
-    "music": "the real score (assets/audio/score/workshop-score.mp3); no stand-in beds",
-    "sfx": [],
-    "sfx_note": "no sound effects (Hadi, 2026-12-10)",
-    "clips": [
-     "voice-14"
-    ]
-   },
-   "status": "built in system (batch 3, section-zero-b001-015.json; awaiting Hadi review)",
-   "timing": {
-    "src": [
-     66.812,
-     74.945
-    ]
-   },
-   "src": "plans/context/units/unit-02/TRANSCRIPT_v1.md#B014",
    "words": [
     {
      "id": "B014.w01",
@@ -490,7 +561,112 @@
      "word": "canoes?",
      "onset_s": 6.593
     }
-   ]
+   ],
+   "visual": {
+    "notes": "Exchange the canoe and galleon positions while the numeral ticks stay fixed. Keep yacht held above four and let the swapped comparison settle.",
+    "layers": [
+     {
+      "layer": "teaching",
+      "why": "the canoe card joins; canoe and galleon lift and trade places while the numbers stay put, so the canoe now sits over 8 - draft: needs Hadi"
+     }
+    ],
+    "nodes": [
+     {
+      "id": "u2-twice-pulse-b014",
+      "type": "image",
+      "asset": "u02-twice-pulse-overlay",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       3.563,
+       4.213
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         3.563,
+         0.0
+        ],
+        [
+         3.713,
+         1.0,
+         "smooth"
+        ],
+        [
+         4.163,
+         0.0,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "P8/P11/P13 brass glow + emphasis ticks behind the token, peak 3.713 = stressed \"twice\" onset -20 ms (W9 timing kept); asset line u02-twice-pulse-overlay replaces W9's glow/ticks paths.",
+      "src": "U2 v5 PDF P8-P14 via asset line (out/unit-02/REGISTRY.json, AB6 built, AR2 review-pass 15:21; W24 swap 2026-12-19)"
+     },
+     {
+      "id": "u2-twice-token-b014",
+      "type": "image",
+      "asset": "u02-twice-token",
+      "box": [
+       731.5,
+       493,
+       181,
+       47
+      ],
+      "origin": [
+       0.5,
+       1
+      ],
+      "time": [
+       0.0,
+       8.133
+      ],
+      "tracks": {
+       "opacity": 1.0,
+       "scale": [
+        [
+         3.563,
+         1.0
+        ],
+        [
+         3.713,
+         1.12,
+         "smooth"
+        ],
+        [
+         4.063,
+         1.0,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "P10/P11: token stays put while the labels trade; pulses once on \"Now a canoe is twice a yacht\" (w13 3.733). plans/context/units/unit-02-APPROVED-v5.pdf P8-P14 + unit-02/desc_v5.json",
+      "src": "plans/context/units/unit-02-APPROVED-v5.pdf P8-P14 (APPROVED.md: quoted \"twice\" token on the number line between 4 and 8) | asset line u02-twice-token (PDF ink 20,54,40)"
+     }
+    ],
+    "keep_legacy_picture": true,
+    "keep_reason": "U2 v5 (plans/context/units/unit-02-APPROVED-v5.pdf, panels_v5) P10-P11: labels trade (galleon over 2, canoe over 8) while numbers and rule stay - legacy matches (frames 2064-2269); token + its pulse on \"Now a canoe is twice a yacht\" built as beat nodes (U2-TWICE)."
+   },
+   "audio": {
+    "voice": "clean voice-only file(s), one per line: assets/opening/assets/trade-labels/voice-14.wav",
+    "music": "the real score (assets/audio/score/workshop-score.mp3); no stand-in beds",
+    "sfx": [],
+    "sfx_note": "no sound effects (Hadi, 2026-12-10)",
+    "clips": [
+     "voice-14"
+    ]
+   },
+   "status": "built in system (batch 3, section-zero-b001-015.json; awaiting Hadi review)",
+   "timing": {
+    "src": [
+     66.812,
+     74.945
+    ]
+   },
+   "src": "plans/context/units/unit-02/TRANSCRIPT_v1.md#B014"
   },
   {
    "id": "B015",
@@ -500,6 +676,7 @@
    "motifs": [],
    "written": {
     "narration": "We could give anything twice yacht's number by putting its name over eight. That \"twice\" belongs to the numbers, not to the words. The arithmetic relationship was there before we put a single word on the line.",
+    "caption": "We could give anything twice yacht's number by putting its name over eight. That \"twice\" belongs to the numbers, not to the words. The arithmetic relationship was there before we put a single word on the line.",
     "on_screen_text": [
      "galleon",
      "yacht",
@@ -510,32 +687,6 @@
     ],
     "on_screen_text_note": "draft: needs Hadi - labels read from the cut frames"
    },
-   "visual": {
-    "notes": "The marker over eight becomes “anything.” The vessel labels clear and the brass span and numbers can be read on their own.",
-    "layers": [
-     {
-      "layer": "teaching",
-      "why": "a setting tool swaps the canoe label for \"anything\" over 8; the brass rule glints 0-4 and 4-8; the cards clear, leaving the rule and numbers - draft: needs Hadi"
-     }
-    ]
-   },
-   "audio": {
-    "voice": "clean voice-only file(s), one per line: assets/opening/assets/arithmetic-first/voice-15.wav",
-    "music": "the real score (assets/audio/score/workshop-score.mp3); no stand-in beds",
-    "sfx": [],
-    "sfx_note": "no sound effects (Hadi, 2026-12-10)",
-    "clips": [
-     "voice-15"
-    ]
-   },
-   "status": "built in system (batch 3, section-zero-b001-015.json; awaiting Hadi review)",
-   "timing": {
-    "src": [
-     74.945,
-     89.4158
-    ]
-   },
-   "src": "plans/context/units/unit-02/TRANSCRIPT_v1.md#B015",
    "words": [
     {
      "id": "B015.w01",
@@ -722,7 +873,142 @@
      "word": "line.",
      "onset_s": 11.692
     }
-   ]
+   ],
+   "visual": {
+    "notes": "The marker over eight becomes “anything.” The vessel labels clear and the brass span and numbers can be read on their own.",
+    "layers": [
+     {
+      "layer": "teaching",
+      "why": "a setting tool swaps the canoe label for \"anything\" over 8; the brass rule glints 0-4 and 4-8; the cards clear, leaving the rule and numbers - draft: needs Hadi"
+     }
+    ],
+    "nodes": [
+     {
+      "id": "u2-twice-pulse-b015",
+      "type": "image",
+      "asset": "u02-twice-pulse-overlay",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       4.422,
+       5.072
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         4.422,
+         0.0
+        ],
+        [
+         4.572,
+         1.0,
+         "smooth"
+        ],
+        [
+         5.022,
+         0.0,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "P8/P11/P13 brass glow + emphasis ticks behind the token, peak 4.572 = stressed \"twice\" onset -20 ms (W9 timing kept); asset line u02-twice-pulse-overlay replaces W9's glow/ticks paths.",
+      "src": "U2 v5 PDF P8-P14 via asset line (out/unit-02/REGISTRY.json, AB6 built, AR2 review-pass 15:21; W24 swap 2026-12-19)"
+     },
+     {
+      "id": "u2-twice-token-b015",
+      "type": "image",
+      "asset": "u02-twice-token",
+      "box": [
+       731.5,
+       493,
+       181,
+       47
+      ],
+      "origin": [
+       0.5,
+       1
+      ],
+      "time": [
+       0.0,
+       14.471
+      ],
+      "tracks": {
+       "opacity": 1.0,
+       "scale": [
+        [
+         4.422,
+         1.0
+        ],
+        [
+         4.572,
+         1.12,
+         "smooth"
+        ],
+        [
+         4.922,
+         1.0,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "P12: token stays while \"anything\" is set over 8; P13: pulses on \"That twice belongs to the numbers\" (w15 4.592); P14: holds through the line. plans/context/units/unit-02-APPROVED-v5.pdf P8-P14 + unit-02/desc_v5.json",
+      "src": "plans/context/units/unit-02-APPROVED-v5.pdf P8-P14 (APPROVED.md: quoted \"twice\" token on the number line between 4 and 8) | asset line u02-twice-token (PDF ink 20,54,40)"
+     },
+     {
+      "id": "u2-twice-link-b015",
+      "type": "image",
+      "asset": "u02-twice-link-overlay",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       4.45,
+       14.471
+      ],
+      "tracks": {
+       "revealRight": [
+        [
+         4.45,
+         0.5125
+        ],
+        [
+         5.05,
+         0.773,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "P13/P14: ink link 4->8 reveals left-to-right under the numerals on \"That twice belongs to the numbers\" (same window 4.45-5.05 as W9's drawn path; link x 656-989 of 1280 -> revealRight 0.5125-0.773), holds through P14. Asset line u02-twice-link-overlay replaces the hand path.",
+      "src": "U2 v5 PDF P8-P14 via asset line (out/unit-02/REGISTRY.json, AB6 built, AR2 review-pass 15:21; W24 swap 2026-12-19)"
+     }
+    ],
+    "keep_legacy_picture": true,
+    "keep_reason": "U2 v5 (plans/context/units/unit-02-APPROVED-v5.pdf, panels_v5) P12-P14: setting tool lowers \"anything\" over 8, cards then clear leaving rule and numbers - legacy matches (frames 2323-2688); token pulse + 4->8 ink link built as beat nodes (U2-TWICE). Not matched: P13 slight dim of the word cards (legacy station nodes, not changed)."
+   },
+   "audio": {
+    "voice": "clean voice-only file(s), one per line: assets/opening/assets/arithmetic-first/voice-15.wav",
+    "music": "the real score (assets/audio/score/workshop-score.mp3); no stand-in beds",
+    "sfx": [],
+    "sfx_note": "no sound effects (Hadi, 2026-12-10)",
+    "clips": [
+     "voice-15"
+    ]
+   },
+   "status": "built in system (batch 3, section-zero-b001-015.json; awaiting Hadi review)",
+   "timing": {
+    "src": [
+     74.945,
+     89.4158
+    ]
+   },
+   "src": "plans/context/units/unit-02/TRANSCRIPT_v1.md#B015"
   }
  ],
  "nodes": {
@@ -4261,7 +4547,7 @@
             [
              80.2,
              1.0,
-             "linear"
+             "standard"
             ],
             [
              80.2167,
@@ -4749,11 +5035,11 @@
        },
        "opacity": [
         [
-         80.9533333333,
+         86.9571333,
          1
         ],
         [
-         81.2033333333,
+         87.2071333,
          0
         ]
        ]
@@ -5475,8 +5761,17 @@
        ],
        "opacity": [
         [
+         75.810367,
+         1.0
+        ],
+        [
+         76.210367,
+         0.62,
+         "smooth"
+        ],
+        [
          77.500033,
-         1.0,
+         0.62,
          "linear"
         ],
         [
@@ -8377,8 +8672,17 @@
        ],
        "opacity": [
         [
+         75.810367,
+         1.0
+        ],
+        [
+         76.210367,
+         0.62,
+         "smooth"
+        ],
+        [
          77.5667,
-         1.0,
+         0.62,
          "linear"
         ],
         [
@@ -8712,8 +9016,17 @@
          ],
          "opacity": [
           [
+           75.810367,
+           1.0
+          ],
+          [
+           76.210367,
+           0.62,
+           "smooth"
+          ],
+          [
            77.700033,
-           1.0,
+           0.62,
            "linear"
           ],
           [
@@ -9695,6 +10008,21 @@
     4.73
    ],
    "sha256": "ea579f08843a9e9c7ea2bb02c64979664a00a8f47211c6cdaa035a3beffbcc3c"
+  },
+  "u02-twice-token": {
+   "src": "assets/unit-02/lib/u02-twice-token.png",
+   "sha256": "3d6e416d24d4fbd775d13b2c6791b184b0f34d32c1361d87319640c996c92d8d",
+   "note": "asset line u02-twice-token (NEW, PDF ink rgb(20,54,40) per approved U2 v5 twice_v5.py; replaces film ink 36,87,70 which failed contrast on the felt), 362x94; review-pass AR2"
+  },
+  "u02-twice-pulse-overlay": {
+   "src": "assets/unit-02/lib/u02-twice-pulse-overlay.png",
+   "sha256": "b34970b5d78bc2855fc47227956e1b4ac3694b4f501900e9fba5e18c870dde3e",
+   "note": "asset line: brass glow + 5 emphasis ticks (twice_v5.py glow()), 1920x1080 RGBA full-frame overlay; U2 v5 P8,P11,P13; review-pass AR2"
+  },
+  "u02-twice-link-overlay": {
+   "src": "assets/unit-02/lib/u02-twice-link-overlay.png",
+   "sha256": "aed9e6233ae5b919478e10243f823113cfd644b59a55be4a63e5a28b15a11671",
+   "note": "asset line: ink link 4->8 arc + arrowhead + 4-tick (twice_v5.py link()), 1920x1080 RGBA full-frame overlay; U2 v5 P13-P14; review-pass AR2"
   }
  },
  "audio_runs": {
