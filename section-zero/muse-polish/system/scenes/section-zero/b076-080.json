@@ -2821,19 +2821,356 @@
     "narration": "From out here, each arrow shows up as a single point, where it reaches the surface."
    },
    "visual": {
+    "src": "your_files/section-zero-pdfs-ravi/unit-08/unit-08-ravi-v38.pdf P9 (page 7) + locked line \"From out here, each arrow shows up as a single point, where it reaches the surface.\"",
     "layers": [
      {
-      "layer": "skel-cap-b079.4",
-      "why": "skeleton caption card on black (placeholder); locked Unit 8 concept-sphere beat, picture is a later LAYER job (TX-U08-LOCK row 11021)"
+      "layer": "b079.4-bg",
+      "role": "background",
+      "src": "u07w6-bg-b076-080",
+      "time": [
+       0,
+       5.097
+      ],
+      "why": "reused void plate, same as B079.3"
+     },
+     {
+      "layer": "b079.4-shell-p8",
+      "role": "seam-shell",
+      "src": "u08-b0793-shell-p8",
+      "time": [
+       0,
+       4.0
+      ],
+      "why": "P8 denser shell reused from B079.3 end, scale 0.97 pull-back"
+     },
+     {
+      "layer": "b079.4-note-tips",
+      "role": "note-card",
+      "src": "u08-note-tips-remain",
+      "time": [
+       0,
+       2.2
+      ],
+      "why": "only the tips remain, carried full into opening"
+     },
+     {
+      "layer": "b079.4-dots-single",
+      "role": "surface-points",
+      "src": "u08-b0794-dots-single",
+      "time": [
+       2.2,
+       5.097
+      ],
+      "why": "cone heads become fine points on single 2.91"
+     },
+     {
+      "layer": "b079.4-dots-surface",
+      "role": "surface-points",
+      "src": "u08-b0794-dots-surface",
+      "time": [
+       4.2,
+       5.097
+      ],
+      "why": "P9 fully outside, one point per arrow, surface 4.66"
+     },
+     {
+      "layer": "b079.4-note",
+      "role": "note-card",
+      "src": "u08-note-one-point",
+      "time": [
+       2.91,
+       5.097
+      ],
+      "why": "one arrow = one point note card"
      }
-    ]
+    ],
+    "nodes": [
+     {
+      "id": "b079.4-bg",
+      "type": "image",
+      "asset": "u07w6-bg-b076-080",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "time": [
+       0,
+       5.097
+      ],
+      "why": "panel void, reused U7 void plate (same as B079/B079.3 bg)",
+      "src": "unit-08-ravi-v38.pdf P9 (page 7); unit-08/build/lib/u08_scene_lib.json; u08_camera_path.json"
+     },
+     {
+      "id": "b079.4-shell-p8",
+      "type": "image",
+      "asset": "u08-b0793-shell-p8",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "time": [
+       0,
+       4.0
+      ],
+      "why": "P8 seam EXACT: same asset as B079.3 end (u08-b0793-shell-p8), opens at its end scale 0.97 opacity 1, pull-back continues; heads fade as points take over around \"single\" 2.91 (B079.3 review F3 condition)",
+      "src": "unit-08-ravi-v38.pdf P9 (page 7); unit-08/build/lib/u08_scene_lib.json; u08_camera_path.json",
+      "tracks": {
+       "scale": [
+        [
+         0,
+         0.97
+        ],
+        [
+         2.91,
+         0.925,
+         "smooth"
+        ],
+        [
+         4.0,
+         0.91,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         0,
+         1
+        ],
+        [
+         2.2,
+         1,
+         "hold"
+        ],
+        [
+         3.6,
+         0,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b079.4-note-tips",
+      "type": "image",
+      "asset": "u08-note-tips-remain",
+      "box": [
+       790,
+       596,
+       312,
+       45
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "time": [
+       0,
+       2.2
+      ],
+      "why": "only the tips remain card carried full from B079.3 end into B079.4 opening (same asset/box), leaves before \"single\" note (B079.3 review F1 handoff)",
+      "src": "unit-08-ravi-v38.pdf P9 (page 7); unit-08/build/lib/u08_scene_lib.json; u08_camera_path.json",
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         1
+        ],
+        [
+         1.2,
+         1,
+         "hold"
+        ],
+        [
+         2.0,
+         0,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b079.4-dots-single",
+      "type": "image",
+      "asset": "u08-b0794-dots-single",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "time": [
+       2.2,
+       5.097
+      ],
+      "why": "cone heads become fine points: surface dots lit by \"single\" 2.91, dolly continues out",
+      "src": "unit-08-ravi-v38.pdf P9 (page 7); unit-08/build/lib/u08_scene_lib.json; u08_camera_path.json",
+      "tracks": {
+       "scale": [
+        [
+         2.2,
+         1.03
+        ],
+        [
+         2.91,
+         1.0,
+         "smooth"
+        ],
+        [
+         4.66,
+         0.97,
+         "smooth"
+        ],
+        [
+         5.097,
+         0.965,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         2.2,
+         0
+        ],
+        [
+         3.6,
+         1,
+         "smooth"
+        ],
+        [
+         4.2,
+         1,
+         "hold"
+        ],
+        [
+         4.66,
+         0,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b079.4-dots-surface",
+      "type": "image",
+      "asset": "u08-b0794-dots-surface",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "time": [
+       4.2,
+       5.097
+      ],
+      "why": "P9 pose fully outside d26 on \"surface\" 4.66: every arrow one point where it reaches the surface, interior dark; hands to B079.5 P10 same distance orbit drift",
+      "src": "unit-08-ravi-v38.pdf P9 (page 7); unit-08/build/lib/u08_scene_lib.json; u08_camera_path.json",
+      "tracks": {
+       "scale": [
+        [
+         4.2,
+         1.01
+        ],
+        [
+         4.66,
+         1.0,
+         "smooth"
+        ],
+        [
+         5.097,
+         0.995,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         4.2,
+         0
+        ],
+        [
+         4.66,
+         1,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b079.4-note",
+      "type": "image",
+      "asset": "u08-note-one-point",
+      "box": [
+       700,
+       78,
+       442,
+       122
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "time": [
+       2.91,
+       5.097
+      ],
+      "why": "P9 note card \"one arrow = one point\" fades in on \"single\" 2.91 (lib-tag-card style, image kind; leader to a shell point, ghost shafts not in library - recorded gap)",
+      "src": "unit-08-ravi-v38.pdf P9 (page 7); unit-08/build/lib/u08_scene_lib.json; u08_camera_path.json",
+      "tracks": {
+       "opacity": [
+        [
+         2.91,
+         0
+        ],
+        [
+         3.6,
+         1,
+         "smooth"
+        ]
+       ]
+      }
+     }
+    ],
+    "build": {
+     "job": "BEAT-B079.4",
+     "worker": "U8 B079.4 builder (subagent 770a2b40)",
+     "method": "layered alpha renders from shared U8 library (u08-b0793-shell-p8 reused for seam, lib-sphere-dots PASS U8_ASSET_REVIEW-20261220) at u08_camera_path anchors + JSON scale/opacity tracks (dolly-out, cones->points crossfade); note card image node; no whole sphere interior, no spheres on arrow tips",
+     "anchors": {
+      "From B079.4.w01": "0.25 s outside, cone-head shell (P8 seam)",
+      "single B079.4.w10": "2.91 s heads shrink to fine points, note card in",
+      "surface B079.4.w16": "4.66 s P9 pose d26, one point per arrow"
+     },
+     "gaps": [
+      "P9 three faint ghost shafts + brightened points: no library object (keyframe request p09 also omits them); note leader points at shell, reviewer to judge",
+      "layered keyframes + JSON tracks instead of per-frame sequence: orbit component of dolly is approximated by scale, reviewer to judge"
+     ]
+    }
    },
    "skeleton": {
     "job": "TX-U08-LOCK",
     "context": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md",
     "plan_ready": "no",
-    "maturity": "skeleton",
-    "next": "LAYER B079.4 picture"
+    "maturity": "built",
+    "next": "independent non-maker Ravi review (review_queue/BEAT-B079.4.md)"
    },
    "timing": {
     "src": [
@@ -2842,7 +3179,7 @@
     ],
     "dur_s": 5.096583
    },
-   "src": "plans/context/units/unit-06/TRANSCRIPT_LOCKED.md#B079.4",
+   "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md#B079.4",
    "scene_id": "U8-S2"
   },
   {
@@ -7201,22 +7538,6 @@
     "why": "skeleton caption card B079.2 = locked Unit 8 words (TX-U08-LOCK row 11021)"
    },
    {
-    "id": "skel-cap-b079.4",
-    "type": "image",
-    "asset": "skel-cap-b079.4",
-    "box": [
-     0,
-     0,
-     1280,
-     720
-    ],
-    "time": [
-     597.734358,
-     602.587191
-    ],
-    "why": "skeleton caption card B079.4 = locked Unit 8 words (TX-U08-LOCK row 11021)"
-   },
-   {
     "id": "skel-cap-b079.5",
     "type": "image",
     "asset": "skel-cap-b079.5",
@@ -7482,11 +7803,6 @@
     0.0,
     4.64
    ]
-  },
-  "skel-cap-b079.4": {
-   "src": "assets/skeleton/captions/B079.4.png",
-   "sha256": "23949f10590a7a1edde112aebca33b07bfd62f0050417bcbfbf89ebaed18588c",
-   "note": "skeleton caption card (placeholder, replaced by picture layers); TX-U08-LOCK row 11021 locked words"
   },
   "ravi-b079.5": {
    "src": "assets/audio/voice/placeholder-ravi/B079.5_ravi.wav",
@@ -7937,6 +8253,21 @@
    "src": "assets/unit-08/b079.3/u08-note-shell-tips.png",
    "sha256": "c1d2caa1eeb8c1ac8fa64c0ee5164da875ec164756e78d07bb15ee3315e89a92",
    "note": "U8 B079.3 P4/P5 seam layer: lib-tag-card style note (image kind), alpha render 1280x720 Cycles 10spp from shared library + u08_camera_path anchor; JSON node carries camera/opacity (R-SYSTEM extracted asset, swappable)"
+  },
+  "u08-b0794-dots-single": {
+   "src": "assets/unit-08/b079.4/dots-single.png",
+   "sha256": "b97f7fbf79e92d0338f8b547692ebd60b5808785dbb451761b757d3bb9dcfc0f",
+   "note": "U8 B079.4 single 2.91 layer: lib-origin+lib-sphere-dots(rad0.045,strength2.6,sparse2), alpha render 1280x720 raster via layer_route.py (pure-glow, no Blender) from shared library + u08_camera_path anchor; JSON node carries camera/opacity (R-SYSTEM extracted asset, swappable); PNG re-encoded via PIL (Chromium decode fix)"
+  },
+  "u08-b0794-dots-surface": {
+   "src": "assets/unit-08/b079.4/dots-surface.png",
+   "sha256": "88a028f95ea90a2454ee90b9aa4d952a63186ad81b95210229443009f8a3fc64",
+   "note": "U8 B079.4 P9 surface 4.66 layer: lib-origin+lib-sphere-dots(rad0.045,strength2.6,sparse2), alpha render 1280x720 raster via layer_route.py (pure-glow, no Blender) from shared library + u08_camera_path anchor; JSON node carries camera/opacity (R-SYSTEM extracted asset, swappable); PNG re-encoded via PIL (Chromium decode fix)"
+  },
+  "u08-note-one-point": {
+   "src": "assets/unit-08/b079.4/note-one-point.png",
+   "sha256": "8f87be6ff12068c799fba7586b234a7f427e76bca50628221b7e972f5c057973",
+   "note": "U8 B079.4 P9 note card layer: lib-tag-card style note (image kind), alpha render 1280x720 Cycles 10spp from shared library + u08_camera_path anchor; JSON node carries camera/opacity (R-SYSTEM extracted asset, swappable)"
   }
  },
  "audio_runs": {
