@@ -1,0 +1,20 @@
+session_id: prod-worker-20261219-1954-a1
+19:54:36 step 1 RUN read OPS-LANE-WAKEUP.md + OPS-LANE-RESPOND.md + previous 1944/1932 pair
+19:54:36 step 1 EXIT 0 wakeup v15 respond v16 read
+19:54:50 step 2 RUN python3 plans/hq/asks.py seen/open/lens --job sz-prod-lane-tldr
+19:54:52 step 2 EXIT 0 seen ok, 33 repeated asks listed, lens allocation
+19:55:21 step 3 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+19:55:21 step 3 EXIT 128 shallow.lock exists, FETCH_HEAD unreadable, local-only verification
+19:55:21 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1954 --side ravi --run-kind production --claim
+19:56:02 step 4 EXIT 5 critique pass1 PDF-ASSEMBLE-U10-pool-PROD offered, resp-debt 6 oldest 20261218-0110, blocked own R56/R57
+19:56:10 step 5 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-ASSEMBLE-U10-pool-PROD
+19:56:17 step 5 EXIT 0 p0 clean HELD
+19:56:20 step 6 RUN read instance + type version + deps lifecycle + source pins hash-object + panel_map dir ls
+19:56:40 step 6 EXIT 0 deps 7/7 DONE, 7/8 pins match STANDARDS drift, instance v14/grad12 vs type v16/grad16, target dir absent
+DECIDE flagged not clean: stale mint audit missed version/pin/panel_map, U10 paused Hadi 18:27
+19:56:46 step 7 RUN python3 plans/core/jobs/jobs.py critique PDF-ASSEMBLE-U10-pool-PROD --pass 1 --by Production --side ravi --verdict flagged
+19:56:57 step 7 EXIT 0 ENG-critique-19564943 queued
+19:57:12 step 8 RUN census grep lifecycle/run_kind + asks add A-1533
+19:57:30 step 8 EXIT 0 production DONE267 HELD37 0 claimable, IN_REVIEW R57-noema 1, A-1533 added
+19:58:01 step 9 RUN write TLDR 20261219-1954.md + session log, jobcommit TLDR-P1954
+19:58:01 step 9 EXIT 0 files written, commit queued next command

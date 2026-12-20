@@ -1,0 +1,57 @@
+[
+ {
+  "job_id": "TLDR-1955",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-1955.md",
+   "hq/lane_wakeup/Context/20261219-1955.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 81,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1955 wakeup picked none critique pass4 flagged",
+  "enqueued_at": 1797728349.6667278
+ },
+ {
+  "job_id": "TLDR-P1954",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261219-1954.md",
+   "hq/lane_wakeup/Production/20261219-1954.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 39,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1954 critique PDF-ASSEMBLE-U10-pool-PROD pass1 flagged, production caught up",
+  "enqueued_at": 1797728353.5561852
+ },
+ {
+  "job_id": "SWEEP-2003",
+  "author": "ravi",
+  "files": [
+   "hq/TIME_LEDGER.md",
+   "hq/lane_wakeup/TestB/20261219-1954-resp.md",
+   "hq/lane_wakeup/TestB/20261219-1954.md",
+   "hq/team_ravi/context-20261219-1959__context__1959.md",
+   "hq/team_ravi/testb-20261219-1958__testb__1958.md"
+  ],
+  "deletes": [],
+  "lines_added": 96,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]
