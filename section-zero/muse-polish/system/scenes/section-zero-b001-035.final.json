@@ -5122,12 +5122,11 @@
           "@B020",
           "beat_end"
          ],
-         0,
-         "smooth"
+         0.12
         ]
        ]
       },
-      "why": "Tray vignette for recap register and leaf/key cards.",
+      "why": "Tray vignette for recap register and leaf/key cards. | U2-AB #4 (2026-12-19): held at 0.12 to beat end (no ramp-out); U2-S5 vignette starts at 0.12, so corners do not brighten at the B020/B021 seam.",
       "src": "U2 APPROVED v5 p6 P22-P25"
      },
      {
@@ -5327,12 +5326,7 @@
        "opacity": [
         [
          0,
-         0
-        ],
-        [
-         0.45,
-         0.12,
-         "smooth"
+         0.12
         ],
         [
          [
@@ -5351,7 +5345,7 @@
         ]
        ]
       },
-      "why": "Tray vignette that opens (fades down over the beat) as the tray tilts into a plane - the look itself widens with the second number.",
+      "why": "Tray vignette that opens (fades down over the beat) as the tray tilts into a plane - the look itself widens with the second number. | U2-AB #4 (2026-12-19): starts at 0.12 (was ramp 0->0.12 over 0.45 s) = U2-S4 end value, no corner step at the seam.",
       "src": "U2 APPROVED v5 p6 P26 + U3 APPROVED v5 p2 P1-P3"
      },
      {
@@ -5391,7 +5385,7 @@
           "@B021",
           0
          ],
-         0
+         0.03
         ],
         [
          [
@@ -5435,7 +5429,7 @@
         ]
        ]
       },
-      "why": "Plane carry glow expanding slightly (scale 1->1.08) as the line becomes a plane and the [8,-5] tag opens; hands the pool to U3.",
+      "why": "Plane carry glow expanding slightly (scale 1->1.08) as the line becomes a plane and the [8,-5] tag opens; hands the pool to U3. | U2-AB #4 (2026-12-19): starts at 0.03 = U2-S4 carry end value (was 0), no pool step at the seam.",
       "src": "U3 APPROVED v5 P1-P3",
       "origin": [
        0.5,
@@ -5466,7 +5460,7 @@
        "opacity": [
         [
          0,
-         0.08
+         0.1168
         ],
         [
          0.45,
@@ -5475,7 +5469,7 @@
         ]
        ]
       },
-      "why": "Dip in matched to U2-S4 out.",
+      "why": "Dip in matched to the combined B020 out-dip: U2-S4 fade-out 0.08 stacked with unit u02-handover-dip 0.04 = 1-(0.92*0.96) = 0.1168 (U2-AB #4 2026-12-19; was 0.08, a 4% brightening step at the cut).",
       "src": "U2 v5 P26 + U3 v5 P1-P3"
      },
      {
@@ -16060,280 +16054,280 @@
    "sha256": "8f867907a98951ee0e779cfa7cd4bb0827808311273ed401ff9e04165c9a64d2"
   },
   "cer-b21-era8": {
-   "src": "assets/opening/ceramic-direction/assets/two-numbers/era/008.webp",
-   "sha256": "bc139c8382453b618edf6240dd75fb16a2cb04b003821c41484b1134d8f83713"
+   "src": "assets/opening/ceramic-direction/assets/two-numbers/era-clean/008.webp",
+   "sha256": "d198ed050c69c96924f02ab496db1745c110c1963f52c57aa0ae8f3182131613"
   },
   "cer-b21-era9": {
-   "src": "assets/opening/ceramic-direction/assets/two-numbers/era/009.webp",
-   "sha256": "c0c7e5f83746302c3d0a30a3987dbe2df7bc9fd11ee06408d507e657471fb64c"
+   "src": "assets/opening/ceramic-direction/assets/two-numbers/era-clean/009.webp",
+   "sha256": "97e5204b893071cce9f4f7c97b58e4d65a24f8f7cad1ad8dd47675e996a64451"
   },
   "cer-b21-era10": {
-   "src": "assets/opening/ceramic-direction/assets/two-numbers/era/010.webp",
-   "sha256": "424b1059b3513a57408b5d01636439a39de44ca23abf4e787246b374133617f0"
+   "src": "assets/opening/ceramic-direction/assets/two-numbers/era-clean/010.webp",
+   "sha256": "c0621692762602dce60fe3babba902721b293c1b31406d4afe3135e3ce8b3032"
   },
   "cer-b21-era11": {
-   "src": "assets/opening/ceramic-direction/assets/two-numbers/era/011.webp",
-   "sha256": "68fe5bb011829ee67ed1ae8287dc4b999d36297ea310715801b2089445fa8c86"
+   "src": "assets/opening/ceramic-direction/assets/two-numbers/era-clean/011.webp",
+   "sha256": "58c661e61fed876e959e97852acd6105e5030a952e575d432a42da09b5382709"
   },
   "cer-b21-era12": {
-   "src": "assets/opening/ceramic-direction/assets/two-numbers/era/012.webp",
-   "sha256": "2424c040bee267b2a614858e4a848ea966344b399b585de50eb265a4d3801038"
+   "src": "assets/opening/ceramic-direction/assets/two-numbers/era-clean/012.webp",
+   "sha256": "7bf9c256869a795c26a604b18aff453205f6e79a8e4622a1ecf470edb652f76d"
   },
   "cer-b21-era13": {
-   "src": "assets/opening/ceramic-direction/assets/two-numbers/era/013.webp",
-   "sha256": "b0288c27245aad2d568f6b56a4fb9e6d8325d7fb00217282699110640b84b2f6"
+   "src": "assets/opening/ceramic-direction/assets/two-numbers/era-clean/013.webp",
+   "sha256": "6c918a8d669179c8855fbaa49e0a5043056d01e8f70bf7fd8f3c76c6ece11443"
   },
   "cer-b21-era14": {
-   "src": "assets/opening/ceramic-direction/assets/two-numbers/era/014.webp",
-   "sha256": "369973c06a684668752f68472cf36fb1d1c139ca491de62e39fdc421340a9ee5"
+   "src": "assets/opening/ceramic-direction/assets/two-numbers/era-clean/014.webp",
+   "sha256": "3f3ee242dbda234212e631edbb5db2c37bf610a20fe79e5de7c4cd5df894ab47"
   },
   "cer-b21-era15": {
-   "src": "assets/opening/ceramic-direction/assets/two-numbers/era/015.webp",
-   "sha256": "0f38da19793d80e5f62848d1b56007e771ad34cce6eb2b0afbdf74d2fa42bc92"
+   "src": "assets/opening/ceramic-direction/assets/two-numbers/era-clean/015.webp",
+   "sha256": "e4dffdf00ca27a65e5f43fbe3bb7522ad15b26f351db0403c839f9de6f6cf83e"
   },
   "cer-b21-era16": {
-   "src": "assets/opening/ceramic-direction/assets/two-numbers/era/016.webp",
-   "sha256": "b915ce33e2c7a33922eac45d67633e58230b6f58000206b206efe5e8631d888c"
+   "src": "assets/opening/ceramic-direction/assets/two-numbers/era-clean/016.webp",
+   "sha256": "3abf08d1fbc332c6b7f9e0cf9a0a55bba1cffa1c51164d1b338ee788fe47c06f"
   },
   "cer-b21-era17": {
-   "src": "assets/opening/ceramic-direction/assets/two-numbers/era/017.webp",
-   "sha256": "8b9531e29436eed2dc5ca56d0b10c81a6164feef940d5e20bae7119462e6b92e"
+   "src": "assets/opening/ceramic-direction/assets/two-numbers/era-clean/017.webp",
+   "sha256": "54bd6f1b8db37935ca21c0e8589d1783220fe7070ac5426f7ff9e6838fab7e31"
   },
   "cer-b21-era18": {
-   "src": "assets/opening/ceramic-direction/assets/two-numbers/era/018.webp",
-   "sha256": "a153aee25bf27be25e27f8040168f5f40b6bccb628a3be79abc91ef6319a9e0e"
+   "src": "assets/opening/ceramic-direction/assets/two-numbers/era-clean/018.webp",
+   "sha256": "0b5273a4a86478a8150c4541bd5965f2483a44e00f04c6a335df2071d6571a44"
   },
   "cer-b21-era19": {
-   "src": "assets/opening/ceramic-direction/assets/two-numbers/era/019.webp",
-   "sha256": "26437259134f84bcca726b16e4756403e6780498abd2f8d3b29923c6e798a3c8"
+   "src": "assets/opening/ceramic-direction/assets/two-numbers/era-clean/019.webp",
+   "sha256": "e9e38fa7793c229d34646ef80159be6fff0420fd824e17b295166e1d15ccd1ea"
   },
   "cer-b21-era20": {
-   "src": "assets/opening/ceramic-direction/assets/two-numbers/era/020.webp",
-   "sha256": "fb7b50da61f9b4ab1b9914fe4db189d8bffaeb0c4a9d02a4597366323fc17487"
+   "src": "assets/opening/ceramic-direction/assets/two-numbers/era-clean/020.webp",
+   "sha256": "781b2597673c0b8edea1a045756790f43d4d5acfb45ca5008d2d359e12a2ef3c"
   },
   "cer-b21-era21": {
-   "src": "assets/opening/ceramic-direction/assets/two-numbers/era/021.webp",
-   "sha256": "54d9611ca20135d77bb9883466a78bde43b466e7e222157c12bb5735b10d0d54"
+   "src": "assets/opening/ceramic-direction/assets/two-numbers/era-clean/021.webp",
+   "sha256": "291b446c1052ee7498185695a8be26246b254ef9aad7c3b5451e9c27a6b9a237"
   },
   "cer-b21-era22": {
-   "src": "assets/opening/ceramic-direction/assets/two-numbers/era/022.webp",
-   "sha256": "9fcd7645e4796d65624878ab9172fb1594e98c1ddc01719b72e8d0f812784803"
+   "src": "assets/opening/ceramic-direction/assets/two-numbers/era-clean/022.webp",
+   "sha256": "224d9f26d0accb851acc17d8d23abc09ad1cd7cc7838af387f73b55370e22961"
   },
   "cer-b21-era23": {
-   "src": "assets/opening/ceramic-direction/assets/two-numbers/era/023.webp",
-   "sha256": "9380b203a413cf94a9343a33dbb4d5a1d53085c84adcabed8d116c97739a6572"
+   "src": "assets/opening/ceramic-direction/assets/two-numbers/era-clean/023.webp",
+   "sha256": "202c3d78b1d85f0561cad36ea6f77b5cac4b02a81278b1a1fd96b8386dbac390"
   },
   "cer-b21-era24": {
-   "src": "assets/opening/ceramic-direction/assets/two-numbers/era/024.webp",
-   "sha256": "4def9a72770c55a5aee68674b775cb045b4fe53a58f556c8ddf9dbfb1f2f71ac"
+   "src": "assets/opening/ceramic-direction/assets/two-numbers/era-clean/024.webp",
+   "sha256": "4ad33f0ab5a8af7bf0eab5131e6459ee361393b123b7cc0ee16308b70cca371f"
   },
   "cer-b21-era25": {
-   "src": "assets/opening/ceramic-direction/assets/two-numbers/era/025.webp",
-   "sha256": "791994781b434beeaea3221faf01b8f2ff6a5ff7f5a44da8565b8252427fe341"
+   "src": "assets/opening/ceramic-direction/assets/two-numbers/era-clean/025.webp",
+   "sha256": "c0a08d7fe99661947fa88050f2e80639d9a2c66010fe18ee8ddb55433cb0df3b"
   },
   "cer-b21-era26": {
-   "src": "assets/opening/ceramic-direction/assets/two-numbers/era/026.webp",
-   "sha256": "e20f461429b673f90c01b6aa138da8f1b580a6e1d014dba2bba2d82d949b54fe"
+   "src": "assets/opening/ceramic-direction/assets/two-numbers/era-clean/026.webp",
+   "sha256": "2dbe33afda99a514e086fcc2fe2b9e9223aa33817f5a64cc38d6dd40f4136bbf"
   },
   "cer-b21-era27": {
-   "src": "assets/opening/ceramic-direction/assets/two-numbers/era/027.webp",
-   "sha256": "53da6de77b036df5b612c72948cd358a80059ce7692641cf5b46545b3e6fe1c0"
+   "src": "assets/opening/ceramic-direction/assets/two-numbers/era-clean/027.webp",
+   "sha256": "0e1fc8469706d84b775a7970c66ada2adbc31520dadaea00ba735e81e0818bd4"
   },
   "cer-b21-era28": {
-   "src": "assets/opening/ceramic-direction/assets/two-numbers/era/028.webp",
-   "sha256": "699f19428db553e7ff78a1412c968c4d8b16e51232430936e7b147914f6c17e7"
+   "src": "assets/opening/ceramic-direction/assets/two-numbers/era-clean/028.webp",
+   "sha256": "e8d1d1c33228e77f9d420f7c669737774f0a4b88b11e49f45e6ee472078cb633"
   },
   "cer-b21-era29": {
-   "src": "assets/opening/ceramic-direction/assets/two-numbers/era/029.webp",
-   "sha256": "5f693115804941b07c56d0f0a926886b95416660fc93cddac41a205b21a27e30"
+   "src": "assets/opening/ceramic-direction/assets/two-numbers/era-clean/029.webp",
+   "sha256": "4ecd5fcd2822dea70c4ec6e6f70789a5486a03aed7cdba5d15dcdf9b3c2308c1"
   },
   "cer-b21-era30": {
-   "src": "assets/opening/ceramic-direction/assets/two-numbers/era/030.webp",
-   "sha256": "b2f35b4fc9cc2f9e5d276ae774f3c49c4aff3e55c89954ff7b502381f540dc76"
+   "src": "assets/opening/ceramic-direction/assets/two-numbers/era-clean/030.webp",
+   "sha256": "d99fc0b18d2dc0e635fad31a0e8eb0ee2d2cd2d1d8a76699b56e8e5cfc498078"
   },
   "cer-b21-era31": {
-   "src": "assets/opening/ceramic-direction/assets/two-numbers/era/031.webp",
-   "sha256": "0a282a7da531e903b1f183f825d471d9a2a5a6de3217ebf3190693acad685275"
+   "src": "assets/opening/ceramic-direction/assets/two-numbers/era-clean/031.webp",
+   "sha256": "d8b6cd6512379ea03d066a2405c78c7a649f8ed45a727fff2b6e77658973348d"
   },
   "cer-b21-era32": {
-   "src": "assets/opening/ceramic-direction/assets/two-numbers/era/032.webp",
-   "sha256": "0ea5befc53d74aca5c8ffd4ad1b20b59032758b7383238ff32cb1db190a18850"
+   "src": "assets/opening/ceramic-direction/assets/two-numbers/era-clean/032.webp",
+   "sha256": "3a71c8d77310f94d64f1e9f373065f4b2c25200877725e637a2cfed8361b711e"
   },
   "cer-b21-era33": {
-   "src": "assets/opening/ceramic-direction/assets/two-numbers/era/033.webp",
-   "sha256": "78e4d39e22d07701e6bf0f311490ce0fefc4b390a3aab59a7b3c6cbab8813e20"
+   "src": "assets/opening/ceramic-direction/assets/two-numbers/era-clean/033.webp",
+   "sha256": "7d4f7e44c2d94f362033fddfe97d302adbcdf383b7bc6466fc7777aa83c6cc89"
   },
   "cer-b21-era34": {
-   "src": "assets/opening/ceramic-direction/assets/two-numbers/era/034.webp",
-   "sha256": "7ed1dd9587e25efd22f69fe57ae70200bf2192be6b1aadf3ba64baea8c1f5770"
+   "src": "assets/opening/ceramic-direction/assets/two-numbers/era-clean/034.webp",
+   "sha256": "a4de3595a8d4a1b3fe58d1e1ce7602f3017599ba0eedd8f530a5a14e98218b3d"
   },
   "cer-b21-era35": {
-   "src": "assets/opening/ceramic-direction/assets/two-numbers/era/035.webp",
-   "sha256": "e542559335ea1267fa779419742a6a0ff2968073f51d133c93adeb4ea056d18a"
+   "src": "assets/opening/ceramic-direction/assets/two-numbers/era-clean/035.webp",
+   "sha256": "d5cdf20b8cc8513ad62a70df05c5a446dd7b37b10f36ee488f957566c71489a1"
   },
   "cer-b21-era36": {
-   "src": "assets/opening/ceramic-direction/assets/two-numbers/era/036.webp",
-   "sha256": "4e88f469bb135600155781999098fb18cf2721d28d16d776096dd08b6f13a33b"
+   "src": "assets/opening/ceramic-direction/assets/two-numbers/era-clean/036.webp",
+   "sha256": "3d3c130f69ce3c8377bf6eadba18f30cd9352d17bacbe47080f9fe3723f67ebe"
   },
   "cer-b21-era37": {
-   "src": "assets/opening/ceramic-direction/assets/two-numbers/era/037.webp",
-   "sha256": "db3bcadc85c7da93a4b351cf49e17eae64ea181f1e97c3ce0937a823eccb2c8b"
+   "src": "assets/opening/ceramic-direction/assets/two-numbers/era-clean/037.webp",
+   "sha256": "cad60e94812e1a6d2f747a21209f885ba71ce3d7c210b1619890f1bd5d21ffbe"
   },
   "cer-b21-era38": {
-   "src": "assets/opening/ceramic-direction/assets/two-numbers/era/038.webp",
-   "sha256": "cdd17873398b9cba15d0b93c8c3016af0893ed8e8d32c2258bbf0f716c7cffbe"
+   "src": "assets/opening/ceramic-direction/assets/two-numbers/era-clean/038.webp",
+   "sha256": "893791b3139f5dc9a82c9e82213a732759112fe7e7af044c9206b07cdea6b760"
   },
   "cer-b21-era39": {
-   "src": "assets/opening/ceramic-direction/assets/two-numbers/era/039.webp",
-   "sha256": "387e83ad85cbca1359a1209be012c4110373c377d37bdfeeb459cd02c98fb5cb"
+   "src": "assets/opening/ceramic-direction/assets/two-numbers/era-clean/039.webp",
+   "sha256": "b6d4046450c4ae9c254bdd5c2d5230f4cdcd6805c7ce8f11a8499ca38782505d"
   },
   "cer-b21-era40": {
-   "src": "assets/opening/ceramic-direction/assets/two-numbers/era/040.webp",
-   "sha256": "cb635c11469ad1ce94af2fd313a7a2fea22fc460ade4db03a35c2d76f7a80d98"
+   "src": "assets/opening/ceramic-direction/assets/two-numbers/era-clean/040.webp",
+   "sha256": "f27137d17e7d77db8bc022219590e063e289b1346138e87590038604a3d6053b"
   },
   "cer-b21-era41": {
-   "src": "assets/opening/ceramic-direction/assets/two-numbers/era/041.webp",
-   "sha256": "2af88a44fdbf7d19b7748e7cc6efe5ff42fc16d1eb6eb5f0b4ccb39a32fc2364"
+   "src": "assets/opening/ceramic-direction/assets/two-numbers/era-clean/041.webp",
+   "sha256": "e86363eb13bf6d9f014b7d21de3e4724ed04d4741bc1c6cca0d1bd00b1d868c5"
   },
   "cer-b21-era42": {
-   "src": "assets/opening/ceramic-direction/assets/two-numbers/era/042.webp",
-   "sha256": "750988a92b4b438c02b698a0c0d85525d6536cfd85e91cc20324d00597fc1a9b"
+   "src": "assets/opening/ceramic-direction/assets/two-numbers/era-clean/042.webp",
+   "sha256": "726796fdc3935286bd4e360bd8a9147d82f00274d4cd67a00e58d6be76e61937"
   },
   "cer-b21-era43": {
-   "src": "assets/opening/ceramic-direction/assets/two-numbers/era/043.webp",
-   "sha256": "ac854d96d69c903a3dee0f9c42d1571c8747ed551783fca16953ec6ba91cee74"
+   "src": "assets/opening/ceramic-direction/assets/two-numbers/era-clean/043.webp",
+   "sha256": "3415672dbd4a1033a63c2d68bc87b7378fb9f7b424a9d671c00bd8d248a28d9e"
   },
   "cer-b21-era44": {
-   "src": "assets/opening/ceramic-direction/assets/two-numbers/era/044.webp",
-   "sha256": "c5166b8d3d2c9bc540da0f11af0ed098a1c80d4cbbd72fa1ed0791e04a6fa2ba"
+   "src": "assets/opening/ceramic-direction/assets/two-numbers/era-clean/044.webp",
+   "sha256": "25d7600a3356f6e027c1a27424d66f34f652e766b3f9495462e7a3da28fd584e"
   },
   "cer-b21-era45": {
-   "src": "assets/opening/ceramic-direction/assets/two-numbers/era/045.webp",
-   "sha256": "ce4e49ed111f465352ab29b6c6f25086be5d2bc93ecd9c2975a049b0adc91938"
+   "src": "assets/opening/ceramic-direction/assets/two-numbers/era-clean/045.webp",
+   "sha256": "bc3d32f56468e61dcfc57665fa077d2e513616f614597e51ffbf78f695cd0dd7"
   },
   "cer-b21-era46": {
-   "src": "assets/opening/ceramic-direction/assets/two-numbers/era/046.webp",
-   "sha256": "29de674fdf8f74cd6b9d781d152245d23313f9062c861afc755202192b9724df"
+   "src": "assets/opening/ceramic-direction/assets/two-numbers/era-clean/046.webp",
+   "sha256": "baab0eb61536246dacd6cd90010249e1b4511239fdd2b003fb053929eac5171d"
   },
   "cer-b21-era47": {
-   "src": "assets/opening/ceramic-direction/assets/two-numbers/era/047.webp",
-   "sha256": "fc0d3d8c0e48fbeead702d40c35266cff70361e302edfc4e2b89a02aa5c06cbc"
+   "src": "assets/opening/ceramic-direction/assets/two-numbers/era-clean/047.webp",
+   "sha256": "3e47e2c3833de22a5497ef38bdfa22756fc149b1a248eccceb1d99f15c7e329e"
   },
   "cer-b21-era48": {
-   "src": "assets/opening/ceramic-direction/assets/two-numbers/era/048.webp",
-   "sha256": "79748e9f4686a03b2e402f234588aed0a6a9d7128e2d42da9958124d842ac024"
+   "src": "assets/opening/ceramic-direction/assets/two-numbers/era-clean/048.webp",
+   "sha256": "84a5542cc43172a31f607304b986495be4ccd3046d098313e45c978a04476ac7"
   },
   "cer-b21-era49": {
-   "src": "assets/opening/ceramic-direction/assets/two-numbers/era/049.webp",
-   "sha256": "05830ec43a4007c2dd1955a0ebd7d7ea17f257f0d5714d7e41760332474f22cb"
+   "src": "assets/opening/ceramic-direction/assets/two-numbers/era-clean/049.webp",
+   "sha256": "8c31b2c88178f6acb5babb31d9d48146cd3ac6c5c37f66c6b2aba118687959e9"
   },
   "cer-b21-era50": {
-   "src": "assets/opening/ceramic-direction/assets/two-numbers/era/050.webp",
-   "sha256": "91ca53174fc7a66406c4cc20bbb221c5d3c58bf72a65ccab19b870b7adebe344"
+   "src": "assets/opening/ceramic-direction/assets/two-numbers/era-clean/050.webp",
+   "sha256": "3dcf278786a68cda9e70d8269332ceb0dc619703f4be482f022ccdf353a3fc36"
   },
   "cer-b21-era51": {
-   "src": "assets/opening/ceramic-direction/assets/two-numbers/era/051.webp",
-   "sha256": "93bc3c161a819a1cb840d93ce30594053879fe77e672ddba96b441f51f2fc73c"
+   "src": "assets/opening/ceramic-direction/assets/two-numbers/era-clean/051.webp",
+   "sha256": "a4b579a8368c4c2e578561f6161f16652e0d2e308e8ebed9ba0fb1551ce4619f"
   },
   "cer-b21-era52": {
-   "src": "assets/opening/ceramic-direction/assets/two-numbers/era/052.webp",
-   "sha256": "fdf14ffb8a4943e7e73642e5f7580ca55ae6c5297d11886e671d0d5ba8c19397"
+   "src": "assets/opening/ceramic-direction/assets/two-numbers/era-clean/052.webp",
+   "sha256": "6abe97bdf099f6118f8657d845efb2388b57f6325063e4500ac861ebe53dad50"
   },
   "cer-b21-era53": {
-   "src": "assets/opening/ceramic-direction/assets/two-numbers/era/053.webp",
-   "sha256": "4f60e4140738f7544163d423fafe016232f3a37cc2944db94e7c8a2a1a7073e5"
+   "src": "assets/opening/ceramic-direction/assets/two-numbers/era-clean/053.webp",
+   "sha256": "1b6089d3a74c54ccc83c734c9409d74600bbbafd9f6205217a59aedb2b7fe7ca"
   },
   "cer-b21-era54": {
-   "src": "assets/opening/ceramic-direction/assets/two-numbers/era/054.webp",
-   "sha256": "8f867907a98951ee0e779cfa7cd4bb0827808311273ed401ff9e04165c9a64d2"
+   "src": "assets/opening/ceramic-direction/assets/two-numbers/era-clean/054.webp",
+   "sha256": "86be52bdb7547413cafb3ed175a806a798c65de98b40849e0b974c47d187de65"
   },
   "cer-b21-era55": {
-   "src": "assets/opening/ceramic-direction/assets/two-numbers/era/055.webp",
-   "sha256": "8f867907a98951ee0e779cfa7cd4bb0827808311273ed401ff9e04165c9a64d2"
+   "src": "assets/opening/ceramic-direction/assets/two-numbers/era-clean/055.webp",
+   "sha256": "86be52bdb7547413cafb3ed175a806a798c65de98b40849e0b974c47d187de65"
   },
   "cer-b21-era56": {
-   "src": "assets/opening/ceramic-direction/assets/two-numbers/era/056.webp",
-   "sha256": "8f867907a98951ee0e779cfa7cd4bb0827808311273ed401ff9e04165c9a64d2"
+   "src": "assets/opening/ceramic-direction/assets/two-numbers/era-clean/056.webp",
+   "sha256": "86be52bdb7547413cafb3ed175a806a798c65de98b40849e0b974c47d187de65"
   },
   "cer-b21-era57": {
-   "src": "assets/opening/ceramic-direction/assets/two-numbers/era/057.webp",
-   "sha256": "8f867907a98951ee0e779cfa7cd4bb0827808311273ed401ff9e04165c9a64d2"
+   "src": "assets/opening/ceramic-direction/assets/two-numbers/era-clean/057.webp",
+   "sha256": "86be52bdb7547413cafb3ed175a806a798c65de98b40849e0b974c47d187de65"
   },
   "cer-b21-era58": {
-   "src": "assets/opening/ceramic-direction/assets/two-numbers/era/058.webp",
-   "sha256": "8f867907a98951ee0e779cfa7cd4bb0827808311273ed401ff9e04165c9a64d2"
+   "src": "assets/opening/ceramic-direction/assets/two-numbers/era-clean/058.webp",
+   "sha256": "86be52bdb7547413cafb3ed175a806a798c65de98b40849e0b974c47d187de65"
   },
   "cer-b21-era59": {
-   "src": "assets/opening/ceramic-direction/assets/two-numbers/era/059.webp",
-   "sha256": "8f867907a98951ee0e779cfa7cd4bb0827808311273ed401ff9e04165c9a64d2"
+   "src": "assets/opening/ceramic-direction/assets/two-numbers/era-clean/059.webp",
+   "sha256": "86be52bdb7547413cafb3ed175a806a798c65de98b40849e0b974c47d187de65"
   },
   "cer-b21-era60": {
-   "src": "assets/opening/ceramic-direction/assets/two-numbers/era/060.webp",
-   "sha256": "8f867907a98951ee0e779cfa7cd4bb0827808311273ed401ff9e04165c9a64d2"
+   "src": "assets/opening/ceramic-direction/assets/two-numbers/era-clean/060.webp",
+   "sha256": "86be52bdb7547413cafb3ed175a806a798c65de98b40849e0b974c47d187de65"
   },
   "cer-b21-era61": {
-   "src": "assets/opening/ceramic-direction/assets/two-numbers/era/061.webp",
-   "sha256": "8f867907a98951ee0e779cfa7cd4bb0827808311273ed401ff9e04165c9a64d2"
+   "src": "assets/opening/ceramic-direction/assets/two-numbers/era-clean/061.webp",
+   "sha256": "86be52bdb7547413cafb3ed175a806a798c65de98b40849e0b974c47d187de65"
   },
   "cer-b21-era62": {
-   "src": "assets/opening/ceramic-direction/assets/two-numbers/era/062.webp",
-   "sha256": "8f867907a98951ee0e779cfa7cd4bb0827808311273ed401ff9e04165c9a64d2"
+   "src": "assets/opening/ceramic-direction/assets/two-numbers/era-clean/062.webp",
+   "sha256": "86be52bdb7547413cafb3ed175a806a798c65de98b40849e0b974c47d187de65"
   },
   "cer-b21-era63": {
-   "src": "assets/opening/ceramic-direction/assets/two-numbers/era/063.webp",
-   "sha256": "8f867907a98951ee0e779cfa7cd4bb0827808311273ed401ff9e04165c9a64d2"
+   "src": "assets/opening/ceramic-direction/assets/two-numbers/era-clean/063.webp",
+   "sha256": "86be52bdb7547413cafb3ed175a806a798c65de98b40849e0b974c47d187de65"
   },
   "cer-b21-era64": {
-   "src": "assets/opening/ceramic-direction/assets/two-numbers/era/064.webp",
-   "sha256": "8f867907a98951ee0e779cfa7cd4bb0827808311273ed401ff9e04165c9a64d2"
+   "src": "assets/opening/ceramic-direction/assets/two-numbers/era-clean/064.webp",
+   "sha256": "86be52bdb7547413cafb3ed175a806a798c65de98b40849e0b974c47d187de65"
   },
   "cer-b21-era65": {
-   "src": "assets/opening/ceramic-direction/assets/two-numbers/era/065.webp",
-   "sha256": "8f867907a98951ee0e779cfa7cd4bb0827808311273ed401ff9e04165c9a64d2"
+   "src": "assets/opening/ceramic-direction/assets/two-numbers/era-clean/065.webp",
+   "sha256": "86be52bdb7547413cafb3ed175a806a798c65de98b40849e0b974c47d187de65"
   },
   "cer-b21-era66": {
-   "src": "assets/opening/ceramic-direction/assets/two-numbers/era/066.webp",
-   "sha256": "8f867907a98951ee0e779cfa7cd4bb0827808311273ed401ff9e04165c9a64d2"
+   "src": "assets/opening/ceramic-direction/assets/two-numbers/era-clean/066.webp",
+   "sha256": "86be52bdb7547413cafb3ed175a806a798c65de98b40849e0b974c47d187de65"
   },
   "cer-b21-era67": {
-   "src": "assets/opening/ceramic-direction/assets/two-numbers/era/067.webp",
-   "sha256": "8f867907a98951ee0e779cfa7cd4bb0827808311273ed401ff9e04165c9a64d2"
+   "src": "assets/opening/ceramic-direction/assets/two-numbers/era-clean/067.webp",
+   "sha256": "86be52bdb7547413cafb3ed175a806a798c65de98b40849e0b974c47d187de65"
   },
   "cer-b21-era68": {
-   "src": "assets/opening/ceramic-direction/assets/two-numbers/era/068.webp",
-   "sha256": "8f867907a98951ee0e779cfa7cd4bb0827808311273ed401ff9e04165c9a64d2"
+   "src": "assets/opening/ceramic-direction/assets/two-numbers/era-clean/068.webp",
+   "sha256": "86be52bdb7547413cafb3ed175a806a798c65de98b40849e0b974c47d187de65"
   },
   "cer-b21-era69": {
-   "src": "assets/opening/ceramic-direction/assets/two-numbers/era/069.webp",
-   "sha256": "8f867907a98951ee0e779cfa7cd4bb0827808311273ed401ff9e04165c9a64d2"
+   "src": "assets/opening/ceramic-direction/assets/two-numbers/era-clean/069.webp",
+   "sha256": "86be52bdb7547413cafb3ed175a806a798c65de98b40849e0b974c47d187de65"
   },
   "cer-b21-era70": {
-   "src": "assets/opening/ceramic-direction/assets/two-numbers/era/070.webp",
-   "sha256": "8f867907a98951ee0e779cfa7cd4bb0827808311273ed401ff9e04165c9a64d2"
+   "src": "assets/opening/ceramic-direction/assets/two-numbers/era-clean/070.webp",
+   "sha256": "86be52bdb7547413cafb3ed175a806a798c65de98b40849e0b974c47d187de65"
   },
   "cer-b21-era71": {
-   "src": "assets/opening/ceramic-direction/assets/two-numbers/era/071.webp",
-   "sha256": "8f867907a98951ee0e779cfa7cd4bb0827808311273ed401ff9e04165c9a64d2"
+   "src": "assets/opening/ceramic-direction/assets/two-numbers/era-clean/071.webp",
+   "sha256": "86be52bdb7547413cafb3ed175a806a798c65de98b40849e0b974c47d187de65"
   },
   "cer-b21-era72": {
-   "src": "assets/opening/ceramic-direction/assets/two-numbers/era/072.webp",
-   "sha256": "8f867907a98951ee0e779cfa7cd4bb0827808311273ed401ff9e04165c9a64d2"
+   "src": "assets/opening/ceramic-direction/assets/two-numbers/era-clean/072.webp",
+   "sha256": "86be52bdb7547413cafb3ed175a806a798c65de98b40849e0b974c47d187de65"
   },
   "cer-b21-era73": {
-   "src": "assets/opening/ceramic-direction/assets/two-numbers/era/073.webp",
-   "sha256": "8f867907a98951ee0e779cfa7cd4bb0827808311273ed401ff9e04165c9a64d2"
+   "src": "assets/opening/ceramic-direction/assets/two-numbers/era-clean/073.webp",
+   "sha256": "86be52bdb7547413cafb3ed175a806a798c65de98b40849e0b974c47d187de65"
   },
   "cer-b21-era74": {
-   "src": "assets/opening/ceramic-direction/assets/two-numbers/era/074.webp",
-   "sha256": "8f867907a98951ee0e779cfa7cd4bb0827808311273ed401ff9e04165c9a64d2"
+   "src": "assets/opening/ceramic-direction/assets/two-numbers/era-clean/074.webp",
+   "sha256": "86be52bdb7547413cafb3ed175a806a798c65de98b40849e0b974c47d187de65"
   },
   "cer-b21-era75": {
-   "src": "assets/opening/ceramic-direction/assets/two-numbers/era/075.webp",
-   "sha256": "8f867907a98951ee0e779cfa7cd4bb0827808311273ed401ff9e04165c9a64d2"
+   "src": "assets/opening/ceramic-direction/assets/two-numbers/era-clean/075.webp",
+   "sha256": "86be52bdb7547413cafb3ed175a806a798c65de98b40849e0b974c47d187de65"
   },
   "cer-b21-era76": {
-   "src": "assets/opening/ceramic-direction/assets/two-numbers/era/076.webp",
-   "sha256": "8f867907a98951ee0e779cfa7cd4bb0827808311273ed401ff9e04165c9a64d2"
+   "src": "assets/opening/ceramic-direction/assets/two-numbers/era-clean/076.webp",
+   "sha256": "86be52bdb7547413cafb3ed175a806a798c65de98b40849e0b974c47d187de65"
   },
   "cer-b21-canoe8": {
    "src": "assets/opening/ceramic-direction/assets/two-numbers/canoe/008.webp",

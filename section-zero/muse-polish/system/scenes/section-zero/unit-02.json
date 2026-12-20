@@ -1169,12 +1169,11 @@
            "@B020",
            "beat_end"
           ],
-          0,
-          "smooth"
+          0.12
          ]
         ]
        },
-       "why": "Tray vignette for recap register and leaf/key cards.",
+       "why": "Tray vignette for recap register and leaf/key cards. | U2-AB #4 (2026-12-19): held at 0.12 to beat end (no ramp-out); U2-S5 vignette starts at 0.12, so corners do not brighten at the B020/B021 seam.",
        "src": "U2 APPROVED v5 p6 P22-P25"
       },
       {
@@ -1373,12 +1372,7 @@
         "opacity": [
          [
           0,
-          0
-         ],
-         [
-          0.45,
-          0.12,
-          "smooth"
+          0.12
          ],
          [
           [
@@ -1397,7 +1391,7 @@
          ]
         ]
        },
-       "why": "Tray vignette that opens (fades down over the beat) as the tray tilts into a plane - the look itself widens with the second number.",
+       "why": "Tray vignette that opens (fades down over the beat) as the tray tilts into a plane - the look itself widens with the second number. | U2-AB #4 (2026-12-19): starts at 0.12 (was ramp 0->0.12 over 0.45 s) = U2-S4 end value, no corner step at the seam.",
        "src": "U2 APPROVED v5 p6 P26 + U3 APPROVED v5 p2 P1-P3"
       },
       {
@@ -1437,7 +1431,7 @@
            "@B021",
            0
           ],
-          0
+          0.03
          ],
          [
           [
@@ -1481,7 +1475,7 @@
          ]
         ]
        },
-       "why": "Plane carry glow expanding slightly (scale 1->1.08) as the line becomes a plane and the [8,-5] tag opens; hands the pool to U3.",
+       "why": "Plane carry glow expanding slightly (scale 1->1.08) as the line becomes a plane and the [8,-5] tag opens; hands the pool to U3. | U2-AB #4 (2026-12-19): starts at 0.03 = U2-S4 carry end value (was 0), no pool step at the seam.",
        "src": "U3 APPROVED v5 P1-P3",
        "origin": [
         0.5,
@@ -1512,7 +1506,7 @@
         "opacity": [
          [
           0,
-          0.08
+          0.1168
          ],
          [
           0.45,
@@ -1521,7 +1515,7 @@
          ]
         ]
        },
-       "why": "Dip in matched to U2-S4 out.",
+       "why": "Dip in matched to the combined B020 out-dip: U2-S4 fade-out 0.08 stacked with unit u02-handover-dip 0.04 = 1-(0.92*0.96) = 0.1168 (U2-AB #4 2026-12-19; was 0.08, a 4% brightening step at the cut).",
        "src": "U2 v5 P26 + U3 v5 P1-P3"
       },
       {
