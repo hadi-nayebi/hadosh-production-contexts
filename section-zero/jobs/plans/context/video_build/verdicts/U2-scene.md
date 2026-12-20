@@ -24,3 +24,6 @@
 ## Minors (not blocking)
 - B020→B021 seam mean abs diff 4.55/255, all at frame edges: S4/unit vignette+pool end at B020 while S5 vignette ramps in, so corners brighten a step across the seam; centre picture (cards, vessels, [8]) is identical and leaf/key do not drop. Build line may hold vignette across this seam; not a scene FAIL.
 - U2 scene vignette/carry ramp to 0 at each scene end (U1 holds peak); the matched fade dips cover it on frames — no visible pulse at sampled seams.
+
+## Seam note FIX-U2-AB45 (2026-12-19 23:20 EST)
+- The minor 'B020→B021 corners brighten a step' above is fixed in staging 5bbf4966d15: S4 vignette held 0.12 into S5, S5 fade-in 0.1168 matches the combined out-dip, S5 carry starts 0.03. Re-review U2-AB45-R1 PASS (seals/evidence/FIX-U2-AB45/REVIEW.md). Seam pair is now S4→S5 0.1168/0.1168. Live publish of this fix comes later as a reviewed batch.
