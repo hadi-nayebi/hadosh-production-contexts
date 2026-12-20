@@ -1,0 +1,51 @@
+session_id: ctx-worker-20261219-202245-93858-707
+20:22:59 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+20:23:08 step 1 EXIT 0 no output
+20:23:09 step 2 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+20:23:09 step 2 EXIT 0 - A checker refusal is fixed once only if the fault is in the run itself; a fault in the type or the mint is a finding, never patched.
+20:23:20 step 3 RUN ls -t plans/hq/lane_wakeup/Context/
+20:23:20 step 4 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+20:23:20 step 4 EXIT 0 seen
+20:23:21 step 5 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+20:23:22 step 5 EXIT 0 A-1544 MINT · Mint paired copy for PDF-SEG-CONTEXT-U12S3-ravi-REG58 or amend objective to Ravi-only two-lane regression before release; pass1 flagged · evidence: Context 2014 audit
+20:23:23 step 6 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+20:23:24 step 6 EXIT 0 truth
+20:23:35 step 7 RUN cat plans/hq/lane_wakeup/Context/20261219-2014.md
+20:23:35 step 7 EXIT 0 🔍 lens: allocation — nothing Context-claimable while 36 critique rounds owe a pass; lane spent wake on critique pass1 flagged, build allocation starved [L:picker]
+20:23:35 step 8 RUN cat plans/hq/lane_wakeup/Context/20261219-2014-resp.md
+20:23:35 step 8 EXIT 0 🎯 A-1544 MINT · Mint paired copy for PDF-SEG-CONTEXT-U12S3-ravi-REG58 or amend objective to Ravi-only two-lane regression before release; pass1 flagged · evidence Context 2014 audi
+20:23:44 step 9 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2022 --side ravi --claim
+20:25:05 step 9 EXIT 5   report: picked: CRITIQUE-FALLBACK PDF-LEGIBILITY-U8-ravi-R54 pass 3 — <verdict>
+20:25:21 step 10 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-LEGIBILITY-U8-ravi-R54
+20:25:24 step 10 EXIT 0 PDF-LEGIBILITY-U8-ravi-R54                    PENDING    p2 C62:deliverable hq_note plans/job_instances/PDF-LEGIBILITY-U8-ravi-R54.files/submit.md not in target_files (seal touches
+20:25:24 step 11 RUN grep -E ^(instance_id|type_id|type_version|lifecycle|objective|source|scope|held_on|depends_on_instances|target_files|standards_ids|minted_by|role|side|lane): plans/job_instances/PDF-LEGIBILITY-U8-ravi-R54.md
+20:25:24 step 11 EXIT 0 minted_by: ravi
+20:25:35 step 12 RUN sed -n 120,260p plans/job_instances/PDF-LEGIBILITY-U8-ravi-R54.md
+20:25:35 step 12 EXIT 0 ---
+20:25:35 step 13 RUN ls plans/job_instances/
+20:25:36 step 13 EXIT 0 UNIT-PDF-U9-ravi-R7.md
+20:26:02 step 14 RUN grep -E ^(instance_id|lifecycle|pdf_sha|pdf_sha256|side|objective): plans/job_instances/PDF-LEGIBILITY-U8-noema-R54.md
+20:26:02 step 14 EXIT 0 pdf_sha: 8d334c8fa5ac1085450f674fc3329865849a3d47
+20:26:02 step 15 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-LEGIBILITY-U8-noema-R54
+20:26:05 step 15 EXIT 0 PDF-LEGIBILITY-U8-noema-R54                   PENDING    p0 C62:deliverable hq_note plans/job_instances/PDF-LEGIBILITY-U8-noema-R54.files/submit.md not in target_files (seal touche
+20:26:18 DECIDE critique pass3 flagged: audit p2 C62/C69 on ravi copy, partner noema copy now exists but audit p0 same C62/C69; delete+remint pair, do not release
+20:26:18 step 16 RUN python3 plans/core/jobs/mint_critique.py record PDF-LEGIBILITY-U8-ravi-R54 --pass 3 --by Context --side ravi --fallback --verdict flagged --note Context 2022 pass3 fallback independent: audit ravi PENDING p2 C62 hq_note submit.md not in target_files (seal touches exactly target_files, output never lands), C69 pdf_sha 8d334c8fa5ac git-blob form disagrees pdf binding/record/STAMPS sha256 df2a23d25f0e; recomputed sha256 unit-08-ravi-v31.pdf=df2a23d25f0e matches objective/record; partner noema-R54 now exists PENDING (C3 from pass1/2 resolved) but audit p0 same C62/C69, critique [] ; type v17=graduated17, panel_ids anchor-p1..p23 expected 23, min_caption 9, held_on empty. Agree pass1 Production + pass2 TestB flagged: delete+remint pair with submit.md in target_files and sha256-form pdf_sha on both copies, do not release.
+20:26:19 step 16 EXIT 0 {"pass": 3, "by": "Context", "at": "2026-12-20T01:26:19+00:00", "verdict": "flagged", "note": "Context 2022 pass3 fallback independent: audit ravi PENDING p2 C62 hq_note submit.md 
+20:26:28 step 17 RUN python3 plans/hq/asks.py add --job sz-ctx-lane-tldr --kind MINT --resp production --concept C317 --what Delete+remint PDF-LEGIBILITY-U8 R54 pair with submit.md in target_files and sha256-form pdf_sha on both copies before release; pass3 fallback flagged --evidence Context 2022 audit ravi-R54 p2 C62 submit.md not in target_files C69 pdf_sha 8d334c8fa5ac vs binding df2a23d25f0e, partner noema-R54 p0 same C62/C69, sha256 recomputed df2a23d25f0e, critique pass3 flagged
+20:26:29 step 17 EXIT 0 A-1547
+20:26:40 step 18 RUN python3 -c 
+import glob,re,collections
+c=collections.Counter()
+for f in glob.glob('plans/job_instances/*.md'):
+ t=open(f,errors='ignore').read(4000)
+ m=re.search(r'^lifecycle: (\S+)',t,re.M)
+ if m: c[m.group(1).strip(chr(39))]+=1
+print(dict(c))
+
+20:26:41 step 18 EXIT 0 {'INVALIDATED': 8, 'DONE': 157, 'KILLED': 2, 'CANCELLED': 8, 'REJECTED': 1, 'PENDING': 1}
+20:26:57 step 19 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+20:26:58 step 19 EXIT 0 A-1547 MINT · Delete+remint PDF-LEGIBILITY-U8 R54 pair with submit.md in target_files and sha256-form pdf_sha on both copies before release; pass3 fallback flagged · evidence: Cont
+20:27:19 step 20 RUN python3 /home/hatch/workspace/scratch/build_tldr_2022.py
+20:27:20 step 20 EXIT 0 43 41 23 1
+20:27:30 step 21 RUN python3 plans/context/jobcommit.py TLDR-2022 Context 2022 wakeup critique pass3 flagged R54 --files plans/hq/lane_wakeup/Context/20261219-2022.md plans/hq/lane_wakeup/Context/20261219-2022.session.log plans/hq/asks.jsonl plans/job_instances/PDF-LEGIBILITY-U8-ravi-R54.md --author ravi
+20:27:51 step 21 EXIT 0 2026-12-19 20:27:51 QUEUED TLDR-2022 catalog/done (rowless): Context 2022 wakeup critique pass3 flagged R54 (4 files, depth 10)

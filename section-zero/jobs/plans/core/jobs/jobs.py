@@ -3458,7 +3458,7 @@ def sample5_evidence_refusal(fm, evidence):
             f"missing {' + '.join(missing)} — a sample-5 yes stamp needs all three: "
             f"enumerated sampled claims, wrong-count and cites/blobs resolved (n-3153/n-3161)")
 
-def _review_gate(fm, by, verdict, evidence=None):
+def _review_gate(fm, by, verdict, evidence=None, reader=None):
     """MAIN-1950r (Hadi 2026-12-16 19:47: review is the side chat's responsibility).
     `review` is the instance's single closing stamp. Two rules:
     (1) a lane WORKER claim id (Context-1828, ravi-TestB-1919) never stamps a review:
@@ -3565,7 +3565,7 @@ def _review_gate(fm, by, verdict, evidence=None):
             and by == "check-review":
         return
     if verdict == "yes" and fm.get("reassigned_from") and fm.get("reassigned_to") in FALLBACK_TARGETS:
-        _why = fallback_refusal(fm, by) or (None if _review_by_ok(fm, by) else f"{by!r} names no side or side-chat agent")
+        _why = fallback_refusal(fm, by, reader) or (None if _review_by_ok(fm, by) else f"{by!r} names no side or side-chat agent")
         if _why: raise SystemExit(f"review refused: {fm.get('instance_id')} deadline fallback — {_why} (REVFALLBACK-0034)")
         return
     if verdict == "yes" and (fm.get("run_kind") or "test") == "test":
@@ -3585,9 +3585,9 @@ def _review_gate(fm, by, verdict, evidence=None):
         # an input-producer lane (fallback_refusal). Unproven maker (no
         # claimed_by) stays refused: independence must be provable.
         if t == "ravi" and (s == "ravi" or LANE_SIDE.get(_mt) == "ravi"):
-            if _bt and _bt not in ("ravi", "noema") and _mt and _bt not in (_mt, _srt) and not fallback_refusal(fm, by):
+            if _bt and _bt not in ("ravi", "noema") and _mt and _bt not in (_mt, _srt) and not fallback_refusal(fm, by, reader):
                 return
-            _why = fallback_refusal(fm, by) or (
+            _why = fallback_refusal(fm, by, reader) or (
                 f"reviewer lane {_bt} is the side-review lane" if _bt and _bt == _srt
                 else "bare lead id names no distinct stream" if _bt in ("ravi", "noema")
                 else "maker lane unproven (no claimed_by), independence unprovable")
@@ -3599,7 +3599,7 @@ def _review_gate(fm, by, verdict, evidence=None):
         # producer lanes refuse here too (paired_maker_refusal above only
         # fires on claim-deadline rounds).
         if s in ("ravi", "noema") and t == ("noema" if s == "ravi" else "ravi"):
-            _why = fallback_refusal(fm, by)
+            _why = fallback_refusal(fm, by, reader)
             if _why:
                 raise SystemExit(f"review refused: {fm.get('instance_id')} cross-review by {by} — {_why}")
             return
@@ -5711,8 +5711,8 @@ def selftest():
     assert _planted_snapshot() == _before, \
         "selftest polluted the caller tree (plans/job_instances planted ids changed)"; ok += 1
     # MAIN-1950r review gate plants (Hadi 19:47: review is the side chat's; cross-review closes)
-    def _rg(fm, by, v):
-        try: _review_gate(fm, by, v); return True
+    def _rg(fm, by, v, reader=None):
+        try: _review_gate(fm, by, v, reader=reader); return True
         except SystemExit: return False
     _sr_yes = {"by": "Context-agent", "verdict": "yes", "evidence": "checks rerun ok", "at": "2026-12-19T08:00:00+00:00"}
     _tr = {"type_id": "T-FIXTURE", "instance_id": "X-ravi-R1", "run_kind": "test", "side_review": _sr_yes}; _tn = {"instance_id": "X-noema-R1", "run_kind": "test", "side_review": _sr_yes}
@@ -5787,15 +5787,20 @@ def selftest():
     assert _rg(_tn, "ravi-Context-agent", "yes"); ok += 1           # ravi lane agent cross-reviews noema run
     # REG53 plants (2026-12-19 18:32): bare Ravi-unique lane-agent identities
     # cross-review; maker / side-review / input-producer lanes still refused.
+    # Hermetic: the input-producer plant must not read the live instance
+    # tree (REG32 claimed_by via cwd-relative INST made this assert pass
+    # only from the polish root and fail from plans/). Fake dep id exists
+    # nowhere on disk; the reader is the sole source of its maker lane.
+    _r53deps = {"REG53-INPUT": {"claimed_by": "TestB-0850"}}.get
     _r53a = dict(_sl, instance_id="PDF-SEG-DRAFT-U9S2-ravi-REG53", claimed_by="Production-1826",
                  side_review={"by": "Production-agent", "verdict": "yes", "evidence": "checks 5/5", "at": "2026-12-19T23:34:04+00:00"},
-                 depends_on_instances=["PDF-SEG-CONTEXT-U9S2-ravi-REG32"])  # input claimed TestB-0850
-    assert _rg(_r53a, "Context-agent", "yes"); ok += 1               # bare non-maker Ravi lane: allowed (was other-side refusal)
-    assert _rg(_r53a, "ravi-independent-reviewer", "yes"); ok += 1   # independent worker stream: allowed
-    assert not _rg(_r53a, "Production-agent", "yes"); ok += 1        # maker + side-review lane: refused
-    assert not _rg(_r53a, "ravi-Production-agent", "yes"); ok += 1   # maker lane prefixed: refused
-    assert not _rg(_r53a, "TestB-agent", "yes"); ok += 1             # input-producer lane (REG32 TestB-0850): refused
-    assert not _rg(_r53a, "ravi-TestB-agent", "yes"); ok += 1        # input-producer prefixed: refused
+                 depends_on_instances=["REG53-INPUT"])  # input claimed TestB-0850 (reader above)
+    assert _rg(_r53a, "Context-agent", "yes", _r53deps); ok += 1               # bare non-maker Ravi lane: allowed (was other-side refusal)
+    assert _rg(_r53a, "ravi-independent-reviewer", "yes", _r53deps); ok += 1   # independent worker stream: allowed
+    assert not _rg(_r53a, "Production-agent", "yes", _r53deps); ok += 1        # maker + side-review lane: refused
+    assert not _rg(_r53a, "ravi-Production-agent", "yes", _r53deps); ok += 1   # maker lane prefixed: refused
+    assert not _rg(_r53a, "TestB-agent", "yes", _r53deps); ok += 1             # input-producer lane (TestB-0850): refused, any cwd
+    assert not _rg(_r53a, "ravi-TestB-agent", "yes", _r53deps); ok += 1        # input-producer prefixed: refused
     _r53b = dict(_r53a, instance_id="PDF-SEG-DRAFT-U9S2-noema-REG53", side="noema", claimed_by="Context-1828",
                  side_review={"by": "Context-agent", "verdict": "yes", "evidence": "checks 5/5", "at": "2026-12-19T23:37:17+00:00"},
                  run_by_other_side="ravi-Context Ravi-only second copy (Hadi 2026-12-19 16:42), claimable 1m",

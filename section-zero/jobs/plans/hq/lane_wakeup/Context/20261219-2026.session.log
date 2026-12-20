@@ -1,0 +1,13 @@
+session_id: ctx-worker-20261219-2026-a1
+20:30:11 step 1 RUN git fetch muse/sz-jobs; asks seen/open/lens
+20:30:11 step 1 EXIT 0 fresh 9d6d5c698562, 43 open asks, lens production
+20:30:11 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2026 --side ravi --claim
+20:31:14 step 2 EXIT 5 lane_wake output in scratch ctx2026-lane.txt
+20:31:22 step 3 RUN mint_critique audit PDF-ASSEMBLE-U13-pool-PROD + read instance
+20:32:20 step 3 EXIT 0 audit p0 clean; manual: type v16 graduated16 vs instance v14 objective v13, standards pin drift 51d0bd vs 02ed877b, panel_map dir absent, depends 9/9 DONE source shas match, caption PatrickHand ok
+20:32:20 DECIDE critique pass1 flagged, remint at graduated v16 with fresh standards/score pins before C173 release
+20:32:20 step 4 RUN jobs.py critique PDF-ASSEMBLE-U13-pool-PROD --pass 1 --by Context --side ravi --verdict flagged
+20:32:37 step 4 EXIT 0 critique recorded
+20:33:13 step 5 RUN asks add A-1550; write TLDR 20261219-2026.md
+20:33:13 step 5 EXIT 0 TLDR written
+20:33:13 step 6 RUN jobcommit TLDR-2026

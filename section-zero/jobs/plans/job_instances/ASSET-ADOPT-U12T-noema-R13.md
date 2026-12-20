@@ -93,7 +93,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: ASSET-ADOPT-U12T-noema-R13
 type_version: 7
-lifecycle: HELD
+lifecycle: INVALIDATED
 held_on: 'MINTCRIT pass1 (Hadi 01:30 create-criticize-update): PDF focus Hadi 2026-12-16 23:28 - asset-layer test rounds wait; release when focus lifts'
 objective: 'ASSET-ADOPT v7 test round R13 (noema): adopt unit-12 storyboard PDF plans/context/units/unit-12/unit-12-storyboard-v2.pdf into per-side test registry plans/context/assets/registry-test-noema.json
   as ADOPT-U12-STORYBOARD-V2-PDF; evidence plans/context/reports/UPDF-MATCH-U12V1.md cites asset_path in full; new input after U10 R11 (vary input); same input/version both sides; test entries never merge
@@ -156,6 +156,9 @@ history:
 - 2026-12-17T06:20:17+00:00 PLANNED->PENDING minted
 - 2026-12-17T06:20:17+00:00 PENDING->CLAIMABLE inputs ready
 - '2026-12-17T06:46:21+00:00 CLAIMABLE->HELD MINTCRIT pass1 (Hadi 01:30 create-criticize-update): PDF focus Hadi 2026-12-16 23:28 - asset-layer test rounds wait; release when focus lifts'
+- '2026-12-20T01:24:26+00:00 HELD->INVALIDATED batch flaw C74 (Hadi 2026-12-17 14:52 delete+remint, never repair): evidence UPDF-MATCH-U12V1 cites unit-12-storyboard-v2 sha256 aad411b3, pinned/current asset
+  03c543a1; registry-test-noema + STANDARDS source pins drifted; no evidence citing current v2 sha at full asset_path exists (REF.md/REF-RECOUNT cite short sha only, no full path), remint only when such
+  evidence lands and registry/standards pins are fresh; ravi copy R13 already DONE (entry in registry-test-ravi), so no pair remint on this plan_row without a fresh input'
 kill_at: ''
 held_count: 1
 critique:
@@ -163,19 +166,24 @@ critique:
   by: Production
   at: '2026-12-17T08:57:32+00:00'
   verdict: flagged
-  note: audit HELD p0 C1s registry-test-noema pin f0c08a8d vs actual faca63b9, C3 pair pins differ (per-side registry); pdf d2242575 and evidence 61bea2c4 pins match actual, v7=current, dep U11T-ravi-R12 DONE, ravi copy DONE/noema HELD PDF-focus; STANDARDS pin adc2efa6 vs actual 51d0bd76 (A-185); evidence UPDF-MATCH-U12V1 internal pdf sha aad411b3 vs actual 03c543a1 (A-172 class); noema registry has 0 entries for plan_row, ravi 1; repin registry+standards at release and fix evidence sha before claimable
+  note: audit HELD p0 C1s registry-test-noema pin f0c08a8d vs actual faca63b9, C3 pair pins differ (per-side registry); pdf d2242575 and evidence 61bea2c4 pins match actual, v7=current, dep U11T-ravi-R12
+    DONE, ravi copy DONE/noema HELD PDF-focus; STANDARDS pin adc2efa6 vs actual 51d0bd76 (A-185); evidence UPDF-MATCH-U12V1 internal pdf sha aad411b3 vs actual 03c543a1 (A-172 class); noema registry has
+    0 entries for plan_row, ravi 1; repin registry+standards at release and fix evidence sha before claimable
   side: ravi
 - pass: 2
   by: TestB
   at: '2026-12-19T22:43:58+00:00'
   verdict: flagged
-  note: 'audit HELD p1: C1s registry-test-noema sha drift; C3 paired ravi-R13 pins different inputs (per-side registry); C45 minted_by/writer None so pass2 non-minting cannot bind; C49 role storyboard-pdf not builder|reviewer|condenser|lead; C66 pair diverges objective. Read both instances: noema HELD on PDF-focus asset wait, ravi pair DONE, same asset/evidence/pdf_sha. Flag left, no engine fix: remint/repair is mint owner, asset round held under PDF focus.'
+  note: 'audit HELD p1: C1s registry-test-noema sha drift; C3 paired ravi-R13 pins different inputs (per-side registry); C45 minted_by/writer None so pass2 non-minting cannot bind; C49 role storyboard-pdf
+    not builder|reviewer|condenser|lead; C66 pair diverges objective. Read both instances: noema HELD on PDF-focus asset wait, ravi pair DONE, same asset/evidence/pdf_sha. Flag left, no engine fix: remint/repair
+    is mint owner, asset round held under PDF focus.'
   side: ravi
 - pass: 3
   by: Context
   at: '2026-12-19T23:21:08+00:00'
   verdict: flagged
-  note: 'Context 1818 pass3: audit p2 C1s registry-test-noema sha drift, C3 paired ravi-R13 pins different inputs, C45 minted_by/writer None, C49 role storyboard-pdf not builder|reviewer|condenser|lead, C66 paired objective diverges; HELD on MINTCRIT pass1 PDF-focus asset wait is exact; do not release until pair reminted same-input/objective with routing role and fresh registry sha'
+  note: 'Context 1818 pass3: audit p2 C1s registry-test-noema sha drift, C3 paired ravi-R13 pins different inputs, C45 minted_by/writer None, C49 role storyboard-pdf not builder|reviewer|condenser|lead,
+    C66 paired objective diverges; HELD on MINTCRIT pass1 PDF-focus asset wait is exact; do not release until pair reminted same-input/objective with routing role and fresh registry sha'
   side: ravi
 ---
 

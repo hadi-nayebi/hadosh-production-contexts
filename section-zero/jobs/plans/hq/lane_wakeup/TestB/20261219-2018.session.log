@@ -1,0 +1,22 @@
+session_id: sz-testb-20261219-2018-worker
+20:18:57 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15 + prev 2013 pair
+20:18:57 step 1 EXIT 0 wakeup v15 read; fetch shallow.lock held by another process, retry
+20:19:20 step 2 RUN python3 plans/hq/asks.py seen/open/lens --job sz-testb-lane-tldr
+20:20:00 step 2 EXIT 0 open asks listed, lens production
+20:20:00 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2018 --side ravi --claim
+20:21:00 step 3 EXIT 5 critique pass1 PDF-LEGIBILITY-U8-ravi-R54, resp-debt 12, blocked own R56
+20:21:00 step 4 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-LEGIBILITY-U8-ravi-R54
+20:22:00 step 4 EXIT 0 audit p0 C3/C62/C69 flagged
+20:22:00 step 5 RUN grep instance fields + partner + pdf sha256
+20:22:00 step 5 EXIT 0 partner only anchor-record dir, pdf actual df2a23d2, pdf_sha field 8d334c8f
+20:22:30 step 6 RUN python3 plans/core/jobs/jobs.py critique PDF-LEGIBILITY-U8-ravi-R54 --pass 1 --by TestB --side ravi --verdict flagged
+20:23:00 step 6 EXIT 1 pass1 already recorded by Production 01:22Z flagged same C3/C62/C69
+20:23:00 DECIDE record pass2 as independent second look, same evidence verified locally
+20:23:00 step 7 RUN python3 plans/core/jobs/jobs.py critique PDF-LEGIBILITY-U8-ravi-R54 --pass 2 --by TestB --side ravi --verdict flagged
+20:24:00 step 7 EXIT 1 pass2 refused <60s after pass1 GATE4, waited
+20:24:00 step 8 RUN python3 plans/core/jobs/jobs.py critique PDF-LEGIBILITY-U8-ravi-R54 --pass 2 --by TestB --side ravi --verdict flagged (retry after gate interval)
+20:25:00 step 8 EXIT 0 critique pass2 flagged ENG-critique-20235544
+20:25:00 step 9 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind MINT --resp production --concept C317
+20:25:17 step 9 EXIT 0 ask A-1546 added
+20:25:17 step 10 RUN lifecycle census + write TLDR 20261219-2018.md
+20:25:17 step 10 EXIT 0 CLAIMABLE 0 SUBMITTED 0 IN_REVIEW 0 PENDING 3 BLOCKED 3

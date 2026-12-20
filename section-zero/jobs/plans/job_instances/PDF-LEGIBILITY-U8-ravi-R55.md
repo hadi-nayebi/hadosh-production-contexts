@@ -105,7 +105,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U8-ravi-R55
 type_version: 17
-lifecycle: PENDING
+lifecycle: CLAIMED
 held_on: ''
 objective: 'LEGIBILITY anchor round R55 unit-08, ravi side: judge the Hadi stamp-80 PDF plans/context/units/unit-08/unit-08-ravi-v31.pdf sha256 df2a23d25f0e723e06498e1ad68b4c72b61e18d4ba5726957f81c3ff969b3cdb
   pinned in plans/context/units/unit-08/STAMPS.md, anchor mode, 23 pages anchor-p1..anchor-p23, min_caption_px 9. Same input both sides. accept_output false. Remint of deleted R54 pair (C62/C69 batch flaw).'
@@ -162,8 +162,8 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Production-2032
+claimed_at: '2026-12-20T01:34:49+00:00'
 done_at: ''
 own_minutes: ''
 attempts: 0
@@ -246,17 +246,25 @@ critique:
   by: stampchain-minter
   at: '2026-12-20T01:30:40+00:00'
   verdict: clean
-  note: 'pass1 minter: audit clean p0 both copies; source 4/4 pins git hash-object, pdf sha256 df2a23d2 recomputed matches STAMPS pin, same source list both sides, panel_ids anchor-p1..p23=23 expected_pages, submit.md in target_files (C62 fixed), pdf_sha sha256 form (C69 fixed), objective names v31 anchor mode min9, held_on empty inputs present, type v17 graduated'
+  note: 'pass1 minter: audit clean p0 both copies; source 4/4 pins git hash-object, pdf sha256 df2a23d2 recomputed matches STAMPS pin, same source list both sides, panel_ids anchor-p1..p23=23 expected_pages,
+    submit.md in target_files (C62 fixed), pdf_sha sha256 form (C69 fixed), objective names v31 anchor mode min9, held_on empty inputs present, type v17 graduated'
   side: ravi
 - pass: 2
   by: stampchain-pass2
   at: '2026-12-20T01:32:18+00:00'
   verdict: clean
-  note: 'pass2 independent: 4/4 source pins match git hash-object (pdf 8d334c8f, anchor-record cc8d4f4e, STAMPS 00767824, STANDARDS 02ed877b); pdf sha256sum df2a23d25f0e723e06498e1ad68b4c72b61e18d4ba5726957f81c3ff969b3cdb = STAMPS stamp-80 pin and pdf_sha/pdf_sha256 64-hex; pdfinfo 23 pages, panel_ids anchor-p1..p23 count 23 = expected_pages 23, panel_ids.txt identical both sides; source list byte-identical to noema copy, input_sha 17fa5c96 both, anchor-records identical; objective distinct (ravi side) and accurate (v31 anchor mode min_caption_px 9 accept_output false R54 remint); target_files includes .files/submit.md (C62 fixed) + checklist + render-1..23; held_on empty correct, all inputs present at pin, depends_on empty; type_version 17 = current type version 17 graduated 17, skill_sha matches'
+  note: 'pass2 independent: 4/4 source pins match git hash-object (pdf 8d334c8f, anchor-record cc8d4f4e, STAMPS 00767824, STANDARDS 02ed877b); pdf sha256sum df2a23d25f0e723e06498e1ad68b4c72b61e18d4ba5726957f81c3ff969b3cdb
+    = STAMPS stamp-80 pin and pdf_sha/pdf_sha256 64-hex; pdfinfo 23 pages, panel_ids anchor-p1..p23 count 23 = expected_pages 23, panel_ids.txt identical both sides; source list byte-identical to noema
+    copy, input_sha 17fa5c96 both, anchor-records identical; objective distinct (ravi side) and accurate (v31 anchor mode min_caption_px 9 accept_output false R54 remint); target_files includes .files/submit.md
+    (C62 fixed) + checklist + render-1..23; held_on empty correct, all inputs present at pin, depends_on empty; type_version 17 = current type version 17 graduated 17, skill_sha matches'
   side: ravi
 minted_by: ravi
 history:
 - 2026-12-20T01:28:51+00:00 PLANNED->PENDING minted
+- 2026-12-20T01:34:27+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-20T01:34:49+00:00 CLAIMABLE->CLAIMED by Production-2032
+kill_at: '2026-12-20T01:54:49+00:00'
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

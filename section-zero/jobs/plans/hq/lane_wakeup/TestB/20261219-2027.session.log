@@ -1,0 +1,21 @@
+session_id: sz-testb-20261219-2027-worker
+20:27:47 step 1 RUN read OPS-LANE-WAKEUP.md v15 + plans AGENTS + prev TestB 2018 pair
+20:27:47 step 1 EXIT 0 prev critique flagged, resp present
+20:27:47 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+20:27:47 step 2 EXIT 0 FETCH_HEAD 718826641a8
+20:27:54 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2027 --side ravi --claim
+20:28:34 step 3 EXIT 5 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): ['PDF-PANEL-IMAGE-U9S2P5-noema-R56'] ESCALATION resp-debt TestB debt=12 oldest 20261218-1603: bu
+20:28:44 step 4 RUN asks.py seen+open+lens --job sz-testb-lane-tldr
+20:28:44 step 4 EXIT 0 open 42 oldest A-51 lens growth
+20:28:44 DECIDE critique pass1 REG60 per lane_wake exit5, no claimable
+20:28:44 step 5 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-SEG-CONTEXT-U12S3-noema-REG60
+20:28:48 step 5 EXIT 0 PDF-SEG-CONTEXT-U12S3-noema-REG60             PENDING    p0 clean 
+20:29:24 step 6 RUN read REG60 pair + deps + source sha + segments S3
+20:31:04 step 6 EXIT 0 deps DONE pins match segments S3=P7-P9/B100.2-4; ravi copy CANCELLED at read, noema PENDING then CANCELLED 20:29
+20:31:04 DECIDE record critique flagged: audit clean but pair cancelled during wake, cannot release
+20:31:04 step 7 RUN python3 plans/core/jobs/jobs.py critique PDF-SEG-CONTEXT-U12S3-noema-REG60 --pass 1 --by TestB --side ravi --verdict flagged
+20:31:18 step 7 EXIT 0 ENG-COMMIT QUEUED ENG-critique-20311022 1 file(s) 2026-12-19 20:31:18 QUEUED ENG-critique-20311022 catalog/done (rowless): engine critique: PDF-SEG-CONTEXT-U12S3-noema-REG60 (1 files, depth 7) CRITIQUE PDF-SEG-CONTEXT-U12S3-noema-REG60 pass 1 flagged by TestB 
+20:31:53 step 8 RUN lifecycle census + asks.py add critique-cancelled-race
+20:32:11 step 8 EXIT 0 CLAIMABLE0 SUBMITTED0 IN_REVIEW0 PENDING4 BLOCKED3; ask A-1549 added
+20:32:11 step 9 RUN write TLDR 20261219-2027.md + jobcommit TLDR-B2027
+20:32:46 step 9 EXIT 0 2026-12-19 20:32:46 QUEUED TLDR-B2027 catalog/done (rowless): TestB 2027 critique REG60 pass1 flagged (3 files, depth 14) 
