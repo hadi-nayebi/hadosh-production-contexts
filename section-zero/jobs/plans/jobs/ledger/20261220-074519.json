@@ -1,0 +1,17 @@
+[
+ {
+  "job_id": "SWEEP-0745",
+  "author": "ravi",
+  "files": [
+   "context/video_build/tools/verdict_rules.py"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

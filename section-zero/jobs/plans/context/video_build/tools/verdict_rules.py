@@ -29,15 +29,22 @@ VD = os.environ.get('VB_VERDICTS_DIR', os.path.expanduser(
 RL = os.environ.get('VB_REVIEW_LINE_DIR', os.path.expanduser(
     '~/workspace/goals/section-zero-polish-through-language-space/hidden_files/review_line/verdicts/'))
 
-SECTION_RE = re.compile(r'^#{1,2} (?:Verdict (\S+)|(BEAT-B[\d.]+|SCENE-U\d+|UNIT-U\d+)) \u2014 (PASS|FAIL)\b(.*)$', re.M)
+# Sections: '# Verdict <id> — PASS|FAIL', '# BEAT-… — PASS|FAIL', and appended
+# re-review rounds '## Re-review round N … — PASS|FAIL (date)' (U8-B079.6 /
+# B082.4, 2026-12-20: round-4 PASS appended in that form was invisible here,
+# so only the round-1 FAIL section existed). 'Waiver-hole' / 'no waiver' /
+# 'not waived' name the rule or deny it; they are not waiver language.
+SECTION_RE = re.compile(
+    r'^#{1,2} (?:Verdict (?P<vid>\S+)|(?P<beat>BEAT-B[\d.]+|SCENE-U\d+|UNIT-U\d+)'
+    r'|(?P<rr>Re-review\b.*?)) \u2014 (?P<verdict>PASS|FAIL)\b(?P<rest>.*)$', re.M)
 FIXED_RE = re.compile(r'fixed[_ ]findings\s*:|fixes[_ ]fail\s*:|fix(es)? reviewed\s*:|blockers? (were |was |is )?cleared', re.I)
-WAIVE_RE = re.compile(r'under (current )?precedent|(?<!not )(?<!non-)\bwaive[ds]?\b|(?<!non-)\bwaiver\b|structural note|not a beat-picture fail', re.I)
+WAIVE_RE = re.compile(r'under (current )?precedent|(?<!no )(?<!not )(?<!non-)\bwaive[ds]?\b|(?<!no )(?<!not )(?<!non-)\bwaiver\b(?![-\s]hole)|structural note|not a beat-picture fail', re.I)
 FILE_RE = re.compile(r'^(U\d+)-(B[\d.]+|SCENE|UNIT|scene|unit)(?:-S?R\d+)?\.md$')
 RAVI_RE = re.compile(r'^(BEAT-(B[\d.]+)|SCENE-(U\d+)|UNIT-(U\d+))\.RAVI-FAIL\.md$')
 
 
 def _when(s):
-    m = re.search(r'(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2})', s or '')
+    m = re.search(r'(\d{4}-\d{2}-\d{2})[ T]~?(\d{2}:\d{2})', s or '')
     return f"{m.group(1)} {m.group(2)}" if m else ''
 
 
@@ -47,11 +54,11 @@ def sections(text):
     out = []
     for i, h in enumerate(heads):
         body = text[h.start():heads[i + 1].start() if i + 1 < len(heads) else len(text)]
-        at = _when((re.search(r'reviewed_at: (.+)', body) or [None, ''])[1]) or _when(h.group(4))
-        vid = h.group(1) or h.group(2)
+        at = _when((re.search(r'reviewed_at: (.+)', body) or [None, ''])[1]) or _when(h.group('rest'))
+        vid = h.group('vid') or h.group('beat') or 're-review'
         rv = (re.search(r'reviewer: *(.+)', body) or [None, ''])[1]
         rv += ' ' + ' '.join(re.findall(r'\b(RV-[A-Za-z0-9]+|U\d+-COORD|session [0-9a-f]{8})', body[:400]))
-        out.append((at, h.group(3), vid, body, rv.strip()))
+        out.append((at, h.group('verdict'), vid, body, rv.strip()))
     return out
 
 
@@ -200,12 +207,27 @@ def selftest():
         ev9 = collect(vd, rl)
         c6 = judge(ev9[('U9', 'SCENE')])[0] == 'PASS'
         c7 = judge(ev9[('U9', 'UNIT')])[0] == 'PASS'  # SR3 cited-fix PASS is latest dated
+        # appended re-review round (U8-B079.6 form): FAIL title, PASS appended
+        # as '## Re-review … — PASS (date)'; 'Waiver-hole'/'no waiver' deny the
+        # waiver, they do not waive; fixed_findings: phrase present -> PASS
+        w('U9-B060.md', '# Verdict U9-B060 \u2014 FAIL\n- reviewer: independent non-maker\n'
+          '- reviewed_at: 2026-12-20 04:43 EST\n## Verdict: FAIL\n'
+          '\n## Re-review round 4 after fix round 3 \u2014 PASS (2026-12-20 ~06:55 EST)\n'
+          '- reviewer: independent non-maker (round 4)\n### Verdict: PASS\n'
+          'Waiver-hole citation \u2014 supersedes U9-B060 FAIL; no waiver, not waived.\n'
+          '- fixed_findings: ghosting gone, continuous per-frame camera\n')
+        ev9 = collect(vd, rl)
+        c8 = judge(ev9[('U9', 'B060')])[0] == 'PASS'
+        c9 = not WAIVE_RE.search('no waiver. Waiver-hole citation. not waived silently') \
+            and bool(WAIVE_RE.search('pass under current precedent, waived'))
         for name, c in (('latest unit FAIL refuses (U4-UNIT-SR2 planted)', c1),
                         ('review-line SCENE-U9.json PASS collected', c6),
                         ('undated review-line UNIT PASS does not supersede dated verdicts', c7),
                         ('"under current precedent" PASS after independent FAIL is uncited (U5 waiver planted)', c2),
                         ('PASS citing the FAIL but listing no fix is uncited', c3),
                         ('re-review that supersedes the FAIL and names the fix passes', c4),
+                        ('appended ## Re-review PASS section supersedes title FAIL (U8-B079.6 form)', c8),
+                        ('"no waiver"/"Waiver-hole" are not waiver language', c9),
                         ('later review-line FAIL refuses', c5)):
             print(('PASS ' if c else 'FAIL ') + name)
             ok &= bool(c)
