@@ -1,0 +1,168 @@
+[
+ {
+  "job_id": "ENG-critique-20235544",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U8-ravi-R54.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-LEGIBILITY-U8-ravi-R54",
+  "enqueued_at": 1797729869.0811002
+ },
+ {
+  "job_id": "ENG-cancel-01235012",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U12S6-noema-REG59.md"
+  ],
+  "deletes": [],
+  "lines_added": 164,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine cancel: PDF-SEG-CONTEXT-U12S6-noema-REG59",
+  "enqueued_at": 1797729869.1643915
+ },
+ {
+  "job_id": "SYNC-MERGE-2027",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "deletes": [],
+  "lines_added": 3,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2028",
+  "author": "ravi",
+  "files": [
+   "context/video_build/LOCK-U1-DRAFT.md",
+   "context/video_build/LOCK-U2-DRAFT.md",
+   "context/video_build/seals/U1-B001.md",
+   "context/video_build/seals/U1-B002.md",
+   "context/video_build/seals/U1-B003.md",
+   "context/video_build/seals/U1-B004.md",
+   "context/video_build/seals/U1-B005.md",
+   "context/video_build/seals/U1-B006.md",
+   "context/video_build/seals/U1-B007.md",
+   "context/video_build/seals/U1-B008.md",
+   "context/video_build/seals/U2-B011.md",
+   "context/video_build/seals/U2-B012.md",
+   "context/video_build/seals/U2-B013.md",
+   "context/video_build/seals/U2-B015.md",
+   "context/video_build/seals/U2-B016.md",
+   "context/video_build/seals/U2-B019.md",
+   "context/video_build/seals/U2-B021.md",
+   "context/video_build/verdicts/U3-B031-R9.md",
+   "context/video_build/verdicts/U3-B035-R9.md",
+   "context/video_build/verdicts/U3-B035.1-R9.md",
+   "hq/lane_wakeup/Context/20261219-2014-resp.md",
+   "hq/lane_wakeup/Context/20261219-2014.md",
+   "hq/lane_wakeup/Production/20261219-2019.md",
+   "hq/team_ravi/context-20261219-2022__context__2022.md"
+  ],
+  "deletes": [],
+  "lines_added": 356,
+  "lines_removed": 30,
+  "beat_bytes": {
+   "LOCK-U1-DRAFT.md": [
+    0,
+    4513
+   ],
+   "LOCK-U2-DRAFT.md": [
+    0,
+    5697
+   ],
+   "U1-B001.md": [
+    4179,
+    4394
+   ],
+   "U1-B002.md": [
+    4115,
+    4330
+   ],
+   "U1-B003.md": [
+    4319,
+    4534
+   ],
+   "U1-B004.md": [
+    4123,
+    4338
+   ],
+   "U1-B005.md": [
+    4198,
+    4413
+   ],
+   "U1-B006.md": [
+    4195,
+    4410
+   ],
+   "U1-B007.md": [
+    4364,
+    4560
+   ],
+   "U1-B008.md": [
+    4255,
+    4451
+   ],
+   "U2-B011.md": [
+    4309,
+    4542
+   ],
+   "U2-B012.md": [
+    4346,
+    4579
+   ],
+   "U2-B013.md": [
+    5109,
+    5342
+   ],
+   "U2-B015.md": [
+    8924,
+    9157
+   ],
+   "U2-B016.md": [
+    5203,
+    5436
+   ],
+   "U2-B019.md": [
+    4688,
+    4921
+   ],
+   "U2-B021.md": [
+    4607,
+    4840
+   ],
+   "U3-B031-R9.md": [
+    0,
+    2029
+   ],
+   "U3-B035-R9.md": [
+    0,
+    2056
+   ],
+   "U3-B035.1-R9.md": [
+    0,
+    2397
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 24 drifted text files"
+ }
+]

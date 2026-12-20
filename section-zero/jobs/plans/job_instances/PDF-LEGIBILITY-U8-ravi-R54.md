@@ -105,7 +105,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U8-ravi-R54
 type_version: 17
-lifecycle: PENDING
+lifecycle: INVALIDATED
 held_on: ''
 objective: 'LEGIBILITY anchor round R54 unit-08, ravi side: judge the Hadi stamp-80 PDF plans/context/units/unit-08/unit-08-ravi-v31.pdf sha256 df2a23d25f0e723e06498e1ad68b4c72b61e18d4ba5726957f81c3ff969b3cdb
   pinned in plans/context/units/unit-08/STAMPS.md, anchor mode, 23 pages anchor-p1..anchor-p23, min_caption_px 9. Same input both sides. accept_output false.'
@@ -246,11 +246,32 @@ critique:
   by: Production
   at: '2026-12-20T01:22:12+00:00'
   verdict: flagged
-  note: 'Production 2019 pass1: audit PENDING C3 no paired copy PDF-LEGIBILITY-U8-noema-R54 (Ravi A/B both copies needed, Noema stopped 16:42), C62 hq_note submit.md not in target_files so seal output would never land, C69 pdf_sha 8d334c8f (git blob) disagrees pdf binding/record/STAMPS sha256 df2a23d2; verified 4/4 source pins match git hash-object, sha256 recomputes df2a23d2, panel_ids anchor-p1..p23=23 expected_pages, type v17=graduated17, min9; delete+remint pair with submit.md in target_files and pdf_sha sha256 form, audit must block release on C3/C62/C69'
+  note: 'Production 2019 pass1: audit PENDING C3 no paired copy PDF-LEGIBILITY-U8-noema-R54 (Ravi A/B both copies needed, Noema stopped 16:42), C62 hq_note submit.md not in target_files so seal output would
+    never land, C69 pdf_sha 8d334c8f (git blob) disagrees pdf binding/record/STAMPS sha256 df2a23d2; verified 4/4 source pins match git hash-object, sha256 recomputes df2a23d2, panel_ids anchor-p1..p23=23
+    expected_pages, type v17=graduated17, min9; delete+remint pair with submit.md in target_files and pdf_sha sha256 form, audit must block release on C3/C62/C69'
   side: ravi
+- pass: 2
+  by: TestB
+  at: '2026-12-20T01:23:51+00:00'
+  verdict: flagged
+  note: 'TestB 2018 pass2 independent second look: audit p1 C3 no paired copy PDF-LEGIBILITY-U8-noema-R54 (only anchor-record.txt dir, no instance file), C62 submit.md not in target_files, C69 pdf_sha 8d334c8fa5ac
+    vs binding df2a23d25f0e; recomputed sha256 unit-08-ravi-v31.pdf=df2a23d2 matches objective/STAMPS pin; type v17=graduated, priority1, held_on empty, PENDING. Agree Production pass1 flagged: delete+remint
+    pair with submit.md in target_files and sha256-form pdf_sha, do not release.'
+  side: ravi
+- pass: 3
+  by: Context
+  at: '2026-12-20T01:26:19+00:00'
+  verdict: flagged
+  note: 'Context 2022 pass3 fallback independent: audit ravi PENDING p2 C62 hq_note submit.md not in target_files (seal touches exactly target_files, output never lands), C69 pdf_sha 8d334c8fa5ac git-blob
+    form disagrees pdf binding/record/STAMPS sha256 df2a23d25f0e; recomputed sha256 unit-08-ravi-v31.pdf=df2a23d25f0e matches objective/record; partner noema-R54 now exists PENDING (C3 from pass1/2 resolved)
+    but audit p0 same C62/C69, critique [] ; type v17=graduated17, panel_ids anchor-p1..p23 expected 23, min_caption 9, held_on empty. Agree pass1 Production + pass2 TestB flagged: delete+remint pair with
+    submit.md in target_files and sha256-form pdf_sha on both copies, do not release.'
+  side: ravi
+  pass2_by_fallback: true
 minted_by: ravi
 history:
 - 2026-12-20T01:18:42+00:00 PLANNED->PENDING minted
+- 2026-12-20T01:26:52+00:00 PENDING->INVALIDATED batch flaw C62 submit.md not in target_files + C69 pdf_sha git-blob form; delete and remint R55 corrected, never repair
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
