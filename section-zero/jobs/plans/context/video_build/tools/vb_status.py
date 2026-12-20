@@ -9,8 +9,10 @@ every capture sha that verdict cites still matches the current evidence frame
 (a recapture/swap voids it), and no later FAIL verdict (plans or review_line
 BEAT-<beat>.json) supersedes it. Review-line PASSes without cited frame shas
 do not add a beat (freshness unverifiable); they only supersede as FAILs.
+Waiver hole (2026-12-20): a PASS after a FAIL must cite that FAIL and list fixed findings (verdict_rules.py).
 """
-import glob, json, os, re, hashlib, subprocess
+import glob, json, os, re, hashlib, subprocess, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 H = os.environ.get('VB_STATUS_H', os.path.expanduser(
     '~/workspace/goals/section-zero-polish-through-language-space/hidden_files/video_build/'))
@@ -76,8 +78,13 @@ def counted_pass_beats(units, vd=VD, rl=RL, evidence_root=H):
         for (unit, b), (at, verdict, _ok) in latest.items():
             if b == beat and verdict == 'PASS' and _when(d.get('reviewed_est')) > at:
                 superseded.add((unit, b))
+    # R-PASS-CITES-FAIL (waiver hole, 2026-12-20): a PASS that follows a FAIL counts only when it cites that FAIL
+    # and lists the fixed findings; waiver language ("under precedent", "structural note") never counts.
+    import verdict_rules as _vr
+    ev = _vr.collect(vd, rl)
+    uncited = {k for k in latest if _vr.judge(ev.get(k, []))[0] in ('UNCITED', 'FAIL')}
     return {k for k, (_at, verdict, ok) in latest.items()
-            if verdict == 'PASS' and ok and k not in superseded}
+            if verdict == 'PASS' and ok and k not in superseded and k not in uncited}
 
 
 def main():

@@ -22,14 +22,15 @@ def main():
     with tempfile.TemporaryDirectory() as td:
         H, VD, RL = td + '/vb/', td + '/verdicts/', td + '/rl/'
         for d in (H + 'jobs', H + 'evidence/B001', H + 'evidence/B002',
-                  H + 'evidence/B003', H + 'evidence/B004', H + 'evidence/B005', VD, RL):
+                  H + 'evidence/B003', H + 'evidence/B004', H + 'evidence/B005',
+                  H + 'evidence/B006', H + 'evidence/B007', VD, RL):
             os.makedirs(d)
         shas = {}
-        for b in ('B001', 'B002', 'B003', 'B004', 'B005'):
+        for b in ('B001', 'B002', 'B003', 'B004', 'B005', 'B006', 'B007'):
             p = f"{H}evidence/{b}/00001.png"
             open(p, 'wb').write(b'frame-' + b.encode())
             shas[b] = hashlib.sha256(open(p, 'rb').read()).hexdigest()
-        json.dump({"units": {"U1": {"beats_total": 5, "scenes_total": 4}}},
+        json.dump({"units": {"U1": {"beats_total": 7, "scenes_total": 4}}},
                   open(H + 'STATUS.json', 'w'))
         json.dump({"job": "SCENE-U1", "kind": "SCENE", "unit": "U1",
                    "status": "reviewed_pass"}, open(H + 'jobs/SCENE-U1.json', 'w'))
@@ -64,20 +65,34 @@ def main():
             f"# Verdict U1-B003-R2 — PASS\n- reviewed_at: 2026-12-19 18:00 EST\n"
             f"  - `evidence/B003/00001.png` sha256 `{shas['B003']}`\n"
             "\n## Verdict U1-B003-R3 — FAIL (2026-12-19 19:00 EST)\n- note: regressed\n")
+        # B006 (planted U5 waiver): independent FAIL, then a coordinator PASS with fresh shas "under current
+        # precedent" -> NOT counted (R-PASS-CITES-FAIL)
+        open(VD + 'U1-B006.md', 'w').write(
+            "# Verdict RV-B2c-B006 \u2014 FAIL\n- reviewer: RV-B2c independent\n- reviewed_at: 2026-12-19 19:40 EST\n"
+            "\n## Verdict U56-COORD-B006 \u2014 PASS (2026-12-19 21:33 EST)\n- structural note for asset line, not a "
+            "beat-picture fail under current precedent\n"
+            f"  - `evidence/B006/00001.png` sha256 `{shas['B006']}`\n")
+        # B007: FAIL, then a re-review PASS that cites the FAIL and lists the fix -> counted
+        open(VD + 'U1-B007.md', 'w').write(
+            "# Verdict U1-B007-R1 \u2014 FAIL\n- reviewed_at: 2026-12-19 19:40 EST\n"
+            "\n## Verdict U1-B007-R2 \u2014 PASS (2026-12-19 21:40 EST)\n- supersedes U1-B007-R1 FAIL\n"
+            "- fixed_findings: R1 major 1 (arrow colour) fixed in commit abc\n"
+            f"  - `evidence/B007/00001.png` sha256 `{shas['B007']}`\n")
         env = dict(os.environ, VB_STATUS_H=H, VB_VERDICTS_DIR=VD, VB_REVIEW_LINE_DIR=RL)
         out = subprocess.run([sys.executable, VB], env=env, capture_output=True, text=True)
         assert out.returncode == 0, out.stderr
         u = json.load(open(H + 'STATUS.json'))['units']['U1']
-        assert u['beats_reviewed_pass_verdicts'] == ['B001', 'B004', 'B005'], u
-        assert u['beats_reviewed_pass'] == 3, u
+        assert u['beats_reviewed_pass_verdicts'] == ['B001', 'B004', 'B005', 'B007'], u
+        assert u['beats_reviewed_pass'] == 4, u
         assert u['beats_record_status_stale'] == ['B004'], u
-        assert u['beats_without_record'] == ['B001', 'B005'], u
-        assert u['beats_built'] == 3 and u['beats_gate_pass'] == 3, u
+        assert u['beats_without_record'] == ['B001', 'B005', 'B007'], u
+        assert u['beats_built'] == 4 and u['beats_gate_pass'] == 4, u
         assert u['scenes_refined'] == 4 and u['unit_refined'] is True, u
     print("test_vb_status: PASS (suffix PASS counts, later FAIL supersedes, "
           "stale sha excluded, appended ## re-review PASS counts, appended later FAIL "
           "supersedes, blocked-after-PASS counts built, no-record beat listed, "
-          "reviewed_pass refines 4/4 scenes + unit)")
+          "reviewed_pass refines 4/4 scenes + unit, waiver PASS after FAIL not counted, "
+          "cited-fix PASS after FAIL counted)")
 
 
 if __name__ == '__main__':

@@ -46,6 +46,12 @@ plans/context/scene_load.js (node: the player's own resolveIncludes +
 resolveSequence + Scene constructor) on load_tree/compiler/v2/player.js +
 load_tree/scenes/section-zero-b001-035.final.json. Load error -> REFUSED.
 
+VERDICT GATE (R-PASS-CITES-FAIL, 2026-12-20): the 03:37 EST live publish went out while U4-UNIT-SR2 FAIL was
+the recorded unit state. Every manifest that changes system/scenes/ must name "units": ["U4", ...] (every unit
+whose picture the change touches). For each unit, every beat, SCENE and UNIT verdict's latest state must be PASS,
+and a PASS that follows a FAIL must cite that FAIL and list fixed findings, with no waiver language
+(video_build/tools/verdict_rules.py). Any FAIL / UNCITED / missing scene or unit verdict -> REFUSED.
+
 Usage: live_promote.py check <manifest.json> | --selftest
 """
 import hashlib, json, os, re, shutil, subprocess, sys, tempfile
@@ -57,6 +63,30 @@ SHA = re.compile(r"^[0-9a-f]{7,40}$")
 HERE = os.path.dirname(os.path.abspath(__file__))
 SCENE_LOAD = os.path.join(HERE, "scene_load.js")
 SYS_PREFIX = "section-zero/muse-polish/system/"
+SCENES_PREFIX = SYS_PREFIX + "scenes/"
+for _d in (os.path.join(HERE, "video_build", "tools"), os.path.expanduser("~/workspace/section-zero/video_build")):
+    if os.path.isfile(os.path.join(_d, "verdict_rules.py")):
+        sys.path.insert(0, _d); break
+try:
+    import verdict_rules
+except ImportError:  # gate fails closed below
+    verdict_rules = None
+
+
+def verdict_errors(m, vd=None, rl=None):
+    files = m.get("files", [])
+    if not any(f.get("path", "").startswith(SCENES_PREFIX) for f in files):
+        return []
+    units = m.get("units")
+    if not units:
+        return ["scene change without \"units\" (every unit whose picture it touches); verdict gate is mandatory"]
+    if verdict_rules is None:
+        return ["verdict_rules.py not found; verdict gate cannot run (fail closed)"]
+    errs = []
+    for u in units:
+        kw = {k: v for k, v in (("vd", vd), ("rl", rl)) if v}
+        errs += ["verdict: " + x for x in verdict_rules.unit_refusals(u, **kw)]
+    return errs
 
 def load_test(tree):
     """Run the player's scene load on a local system/ tree. Returns (ok, line)."""
@@ -100,6 +130,7 @@ def check(m):
                 errs.append(f"{p}: spool==base, no-op claimed as change")
         elif f.get("new_blob_sha") and f["new_blob_sha"] == f.get("base_blob_sha"):
             errs.append(f"{p}: new==base, no-op claimed as change")
+    errs += verdict_errors(m, m.get("_vd"), m.get("_rl"))
     files = m.get("files", [])
     if files and not errs:
         tree = m.get("load_tree")
@@ -184,14 +215,34 @@ def selftest():
             cases.append(("planted 07:40 state: player without word-anchor resolver -> refused", dict(good, load_tree=C), 2))
     else:
         print("WARN: no scene_load fixture tree at", fx, "- load cases skipped (set SCENE_LOAD_FIXTURE)")
-    ok = True
+    # planted verdict cases (U4-UNIT-SR2, 03:37 publish): scene change for a unit whose latest UNIT verdict is FAIL
+    V = tempfile.mkdtemp(prefix="lp_vd_"); R = tempfile.mkdtemp(prefix="lp_rl_")
+    open(os.path.join(V, "U4-UNIT-SR2.md"), "w").write(
+        "# Verdict U4-UNIT-SR2 \u2014 FAIL (U4-S3 / B043 colour only)\n- reviewed_at: 2026-12-19 22:25 EST\n")
+    open(os.path.join(V, "U4-SCENE-SR3.md"), "w").write(
+        "# Verdict U4-SCENE-SR3 \u2014 PASS\n- reviewed_at: 2026-12-19 23:00 EST\n")
+    scn = dict(base, files=[{"path": SCENES_PREFIX + "section-zero/b041-045-tool.json", "base_blob_sha": "a" * 40,
+                             "local_file": tmp}], _vd=V + "/", _rl=R + "/")
+    vcases = [("scene change without units -> refused", bool(check(dict(scn)))),
+              ("planted U4-UNIT-SR2 FAIL latest -> refused", any("U4-UNIT-SR2" in e and "FAIL" in e for e in check(dict(scn, units=["U4"]))))]
+    open(os.path.join(V, "U4-UNIT-SR3.md"), "w").write(
+        "# Verdict U4-UNIT-SR3 \u2014 PASS (2026-12-19 23:00 EST)\n- precedent: as U3 under current precedent\n")
+    vcases.append(("U4-UNIT-SR3 PASS waiving under precedent -> refused", any("UNCITED" in e for e in check(dict(scn, units=["U4"])))))
+    open(os.path.join(V, "U4-UNIT-SR3.md"), "w").write(
+        "# Verdict U4-UNIT-SR3 \u2014 PASS\n- verdict_id: U4-UNIT-SR3 (supersedes U4-UNIT-SR2 FAIL)\n"
+        "- reviewed_at: 2026-12-19 23:00 EST\n- fix reviewed: FIX-B043-HOUSEBOAT\n")
+    ve = verdict_errors(dict(scn, units=["U4"]), V + "/", R + "/")
+    print(f"{'ok' if not ve else 'FAIL'}: U4-UNIT-SR3 PASS citing SR2 + fix -> verdict gate clear {ve}")
+    ok = not ve
+    for name, c in vcases:
+        print(f"{'ok' if c else 'FAIL'}: {name}"); ok &= c
     for name, m, want in cases:
         got = 2 if check(m) else 0
         print(f"{'ok' if got == want else 'FAIL'}: {name} -> exit {got} (want {want})")
         ok &= got == want
     # dry-run the no-op route end to end
     ok &= run(dict(base, change_id="noop-dryrun")) == 0
-    print("SELFTEST", "PASS" if ok else "FAIL", f"{len(cases)+1} cases")
+    print("SELFTEST", "PASS" if ok else "FAIL", f"{len(cases)+len(vcases)+2} cases")
     return 0 if ok else 1
 
 if __name__ == "__main__":

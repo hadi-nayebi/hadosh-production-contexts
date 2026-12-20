@@ -1,0 +1,1086 @@
+{
+ "beats": 98,
+ "fail": 37,
+ "rows": [
+  {
+   "beat": "B001",
+   "unit": "U01",
+   "pass": true,
+   "findings": []
+  },
+  {
+   "beat": "B002",
+   "unit": "U01",
+   "pass": true,
+   "findings": []
+  },
+  {
+   "beat": "B003",
+   "unit": "U01",
+   "pass": false,
+   "findings": [
+    "C1 B003: curl-arrow is a 2D stand-in for object u1-curl-arrow; render that view from its single source"
+   ]
+  },
+  {
+   "beat": "B004",
+   "unit": "U01",
+   "pass": true,
+   "findings": []
+  },
+  {
+   "beat": "B005",
+   "unit": "U01",
+   "pass": true,
+   "findings": []
+  },
+  {
+   "beat": "B006",
+   "unit": "U01",
+   "pass": true,
+   "findings": []
+  },
+  {
+   "beat": "B007",
+   "unit": "U01",
+   "pass": true,
+   "findings": []
+  },
+  {
+   "beat": "B008",
+   "unit": "U01",
+   "pass": true,
+   "findings": []
+  },
+  {
+   "beat": "B009",
+   "unit": "U02",
+   "pass": true,
+   "findings": []
+  },
+  {
+   "beat": "B010",
+   "unit": "U02",
+   "pass": true,
+   "findings": []
+  },
+  {
+   "beat": "B011",
+   "unit": "U02",
+   "pass": true,
+   "findings": []
+  },
+  {
+   "beat": "B012",
+   "unit": "U02",
+   "pass": true,
+   "findings": []
+  },
+  {
+   "beat": "B013",
+   "unit": "U02",
+   "pass": true,
+   "findings": []
+  },
+  {
+   "beat": "B014",
+   "unit": "U02",
+   "pass": true,
+   "findings": []
+  },
+  {
+   "beat": "B015",
+   "unit": "U02",
+   "pass": true,
+   "findings": []
+  },
+  {
+   "beat": "B016",
+   "unit": "U02",
+   "pass": true,
+   "findings": []
+  },
+  {
+   "beat": "B017",
+   "unit": "U02",
+   "pass": true,
+   "findings": []
+  },
+  {
+   "beat": "B018",
+   "unit": "U02",
+   "pass": true,
+   "findings": []
+  },
+  {
+   "beat": "B019",
+   "unit": "U02",
+   "pass": true,
+   "findings": []
+  },
+  {
+   "beat": "B020",
+   "unit": "U02",
+   "pass": true,
+   "findings": []
+  },
+  {
+   "beat": "B021",
+   "unit": "U03",
+   "pass": true,
+   "findings": []
+  },
+  {
+   "beat": "B022",
+   "unit": "U03",
+   "pass": true,
+   "findings": []
+  },
+  {
+   "beat": "B023",
+   "unit": "U03",
+   "pass": true,
+   "findings": []
+  },
+  {
+   "beat": "B024",
+   "unit": "U03",
+   "pass": true,
+   "findings": [
+    "WARN C1 B024: j0019-runabout is a 2D stand-in for object u3-runabout; render that view from its single source",
+    "WARN C1 B024: j0019-runabout-shadow is a 2D stand-in for object u3-runabout; render that view from its single source"
+   ]
+  },
+  {
+   "beat": "B025",
+   "unit": "U03",
+   "pass": true,
+   "findings": [
+    "WARN C1 B025: j0019-runabout is a 2D stand-in for object u3-runabout; render that view from its single source",
+    "WARN C1 B025: j0019-runabout-shadow is a 2D stand-in for object u3-runabout; render that view from its single source"
+   ]
+  },
+  {
+   "beat": "B026",
+   "unit": "U03",
+   "pass": false,
+   "findings": [
+    "WARN C1 B026: j0019-runabout is a 2D stand-in for object u3-runabout; render that view from its single source",
+    "WARN C1 B026: j0019-runabout-shadow is a 2D stand-in for object u3-runabout; render that view from its single source",
+    "C1 B026: node:arrow-galleon-head is a 2D stand-in for object u3-size-arrows; render that view from its single source",
+    "C1 B026: node:arrow-galleon-shaft is a 2D stand-in for object u3-size-arrows; render that view from its single source",
+    "C1 B026: node:arrow-runabout-head is a 2D stand-in for object u3-size-arrows; render that view from its single source",
+    "C1 B026: node:arrow-runabout-shaft is a 2D stand-in for object u3-size-arrows; render that view from its single source",
+    "C1 B026: node:arrow-yacht-head is a 2D stand-in for object u3-size-arrows; render that view from its single source",
+    "C1 B026: node:arrow-yacht-shaft is a 2D stand-in for object u3-size-arrows; render that view from its single source"
+   ]
+  },
+  {
+   "beat": "B027",
+   "unit": "U03",
+   "pass": false,
+   "findings": [
+    "WARN C1 B027: j0019-runabout is a 2D stand-in for object u3-runabout; render that view from its single source",
+    "WARN C1 B027: j0019-runabout-shadow is a 2D stand-in for object u3-runabout; render that view from its single source",
+    "C1 B027: node:arrow-galleon-head is a 2D stand-in for object u3-size-arrows; render that view from its single source",
+    "C1 B027: node:arrow-galleon-shaft is a 2D stand-in for object u3-size-arrows; render that view from its single source",
+    "C1 B027: node:arrow-runabout-head is a 2D stand-in for object u3-size-arrows; render that view from its single source",
+    "C1 B027: node:arrow-runabout-shaft is a 2D stand-in for object u3-size-arrows; render that view from its single source",
+    "C1 B027: node:arrow-yacht-head is a 2D stand-in for object u3-size-arrows; render that view from its single source",
+    "C1 B027: node:arrow-yacht-shaft is a 2D stand-in for object u3-size-arrows; render that view from its single source"
+   ]
+  },
+  {
+   "beat": "B028",
+   "unit": "U03",
+   "pass": false,
+   "findings": [
+    "WARN C1 B028: j0019-runabout is a 2D stand-in for object u3-runabout; render that view from its single source",
+    "WARN C1 B028: j0019-runabout-shadow is a 2D stand-in for object u3-runabout; render that view from its single source",
+    "C1 B028: node:arrow-canoe-head is a 2D stand-in for object u3-size-arrows; render that view from its single source",
+    "C1 B028: node:arrow-canoe-shaft is a 2D stand-in for object u3-size-arrows; render that view from its single source",
+    "C1 B028: node:arrow-galleon-head is a 2D stand-in for object u3-size-arrows; render that view from its single source",
+    "C1 B028: node:arrow-galleon-shaft is a 2D stand-in for object u3-size-arrows; render that view from its single source",
+    "C1 B028: node:arrow-kayak-head is a 2D stand-in for object u3-size-arrows; render that view from its single source",
+    "C1 B028: node:arrow-kayak-shaft is a 2D stand-in for object u3-size-arrows; render that view from its single source",
+    "C1 B028: node:arrow-runabout-head is a 2D stand-in for object u3-size-arrows; render that view from its single source",
+    "C1 B028: node:arrow-runabout-shaft is a 2D stand-in for object u3-size-arrows; render that view from its single source",
+    "C1 B028: node:arrow-yacht-head is a 2D stand-in for object u3-size-arrows; render that view from its single source",
+    "C1 B028: node:arrow-yacht-shaft is a 2D stand-in for object u3-size-arrows; render that view from its single source"
+   ]
+  },
+  {
+   "beat": "B029",
+   "unit": "U03",
+   "pass": false,
+   "findings": [
+    "WARN C1 B029: chip-runabout is a 2D stand-in for object u3-runabout; render that view from its single source",
+    "WARN C1 B029: j0019-runabout is a 2D stand-in for object u3-runabout; render that view from its single source",
+    "WARN C1 B029: j0019-runabout-shadow is a 2D stand-in for object u3-runabout; render that view from its single source",
+    "C1 B029: node:arrow-canoe-head is a 2D stand-in for object u3-size-arrows; render that view from its single source",
+    "C1 B029: node:arrow-canoe-shaft is a 2D stand-in for object u3-size-arrows; render that view from its single source",
+    "C1 B029: node:arrow-canoe-stripe is a 2D stand-in for object u3-size-arrows; render that view from its single source",
+    "C1 B029: node:arrow-galleon-head is a 2D stand-in for object u3-size-arrows; render that view from its single source",
+    "C1 B029: node:arrow-galleon-shaft is a 2D stand-in for object u3-size-arrows; render that view from its single source",
+    "C1 B029: node:arrow-kayak-head is a 2D stand-in for object u3-size-arrows; render that view from its single source",
+    "C1 B029: node:arrow-kayak-shaft is a 2D stand-in for object u3-size-arrows; render that view from its single source",
+    "C1 B029: node:arrow-kayak-stripe is a 2D stand-in for object u3-size-arrows; render that view from its single source",
+    "C1 B029: node:arrow-runabout-head is a 2D stand-in for object u3-size-arrows; render that view from its single source",
+    "C1 B029: node:arrow-runabout-shaft is a 2D stand-in for object u3-size-arrows; render that view from its single source",
+    "C1 B029: node:arrow-yacht-again-head is a 2D stand-in for object u3-size-arrows; render that view from its single source",
+    "C1 B029: node:arrow-yacht-again-shaft is a 2D stand-in for object u3-size-arrows; render that view from its single source",
+    "C1 B029: node:arrow-yacht-head is a 2D stand-in for object u3-size-arrows; render that view from its single source",
+    "C1 B029: node:arrow-yacht-shaft is a 2D stand-in for object u3-size-arrows; render that view from its single source",
+    "C1 B029: node:ray-canoe-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B029: node:ray-canoe-shaft is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B029: node:ray-coracle-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B029: node:ray-coracle-shaft is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B029: node:ray-galleon-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B029: node:ray-galleon-shaft is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B029: node:ray-kayak-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B029: node:ray-kayak-shaft is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B029: node:ray-longship-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B029: node:ray-longship-shaft is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B029: node:ray-runabout-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B029: node:ray-runabout-shaft is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B029: node:ray-yacht-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B029: node:ray-yacht-shaft is a 2D stand-in for object u3u4-boat-rays; render that view from its single source"
+   ]
+  },
+  {
+   "beat": "B030",
+   "unit": "U03",
+   "pass": false,
+   "findings": [
+    "WARN C1 B030: chip-runabout is a 2D stand-in for object u3-runabout; render that view from its single source",
+    "C1 B030: node:arrow-canoe-head is a 2D stand-in for object u3-size-arrows; render that view from its single source",
+    "C1 B030: node:arrow-canoe-shaft is a 2D stand-in for object u3-size-arrows; render that view from its single source",
+    "C1 B030: node:arrow-canoe-stripe is a 2D stand-in for object u3-size-arrows; render that view from its single source",
+    "C1 B030: node:arrow-galleon-head is a 2D stand-in for object u3-size-arrows; render that view from its single source",
+    "C1 B030: node:arrow-galleon-shaft is a 2D stand-in for object u3-size-arrows; render that view from its single source",
+    "C1 B030: node:arrow-kayak-head is a 2D stand-in for object u3-size-arrows; render that view from its single source",
+    "C1 B030: node:arrow-kayak-shaft is a 2D stand-in for object u3-size-arrows; render that view from its single source",
+    "C1 B030: node:arrow-kayak-stripe is a 2D stand-in for object u3-size-arrows; render that view from its single source",
+    "C1 B030: node:arrow-runabout-head is a 2D stand-in for object u3-size-arrows; render that view from its single source",
+    "C1 B030: node:arrow-runabout-shaft is a 2D stand-in for object u3-size-arrows; render that view from its single source",
+    "C1 B030: node:arrow-yacht-again-head is a 2D stand-in for object u3-size-arrows; render that view from its single source",
+    "C1 B030: node:arrow-yacht-again-shaft is a 2D stand-in for object u3-size-arrows; render that view from its single source",
+    "C1 B030: node:arrow-yacht-head is a 2D stand-in for object u3-size-arrows; render that view from its single source",
+    "C1 B030: node:arrow-yacht-shaft is a 2D stand-in for object u3-size-arrows; render that view from its single source",
+    "C1 B030: node:ray-canoe-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B030: node:ray-canoe-shaft is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B030: node:ray-carrack-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B030: node:ray-carrack-shaft is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B030: node:ray-coracle-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B030: node:ray-coracle-shaft is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B030: node:ray-galleon-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B030: node:ray-galleon-shaft is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B030: node:ray-houseboat-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B030: node:ray-houseboat-shaft is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B030: node:ray-hovercraft-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B030: node:ray-hovercraft-shaft is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B030: node:ray-kayak-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B030: node:ray-kayak-shaft is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B030: node:ray-longship-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B030: node:ray-longship-shaft is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B030: node:ray-runabout-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B030: node:ray-runabout-shaft is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B030: node:ray-speedboat-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B030: node:ray-speedboat-shaft is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B030: node:ray-trireme-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B030: node:ray-trireme-shaft is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B030: node:ray-yacht-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B030: node:ray-yacht-shaft is a 2D stand-in for object u3u4-boat-rays; render that view from its single source"
+   ]
+  },
+  {
+   "beat": "B031",
+   "unit": "U03",
+   "pass": false,
+   "findings": [
+    "WARN C1 B031: chip-runabout is a 2D stand-in for object u3-runabout; render that view from its single source",
+    "C1 B031: node:ray-canoe-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B031: node:ray-canoe-shaft is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B031: node:ray-carrack-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B031: node:ray-carrack-shaft is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B031: node:ray-coracle-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B031: node:ray-coracle-shaft is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B031: node:ray-galleon-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B031: node:ray-galleon-shaft is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B031: node:ray-houseboat-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B031: node:ray-houseboat-shaft is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B031: node:ray-hovercraft-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B031: node:ray-hovercraft-shaft is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B031: node:ray-kayak-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B031: node:ray-kayak-shaft is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B031: node:ray-longship-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B031: node:ray-longship-shaft is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B031: node:ray-runabout-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B031: node:ray-runabout-shaft is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B031: node:ray-speedboat-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B031: node:ray-speedboat-shaft is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B031: node:ray-trireme-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B031: node:ray-trireme-shaft is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B031: node:ray-yacht-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B031: node:ray-yacht-shaft is a 2D stand-in for object u3u4-boat-rays; render that view from its single source"
+   ]
+  },
+  {
+   "beat": "B032",
+   "unit": "U03",
+   "pass": false,
+   "findings": [
+    "WARN C1 B032: chip-runabout is a 2D stand-in for object u3-runabout; render that view from its single source",
+    "C1 B032: node:ray-canoe-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B032: node:ray-canoe-shaft is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B032: node:ray-carrack-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B032: node:ray-carrack-shaft is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B032: node:ray-coracle-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B032: node:ray-coracle-shaft is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B032: node:ray-galleon-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B032: node:ray-galleon-shaft is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B032: node:ray-houseboat-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B032: node:ray-houseboat-shaft is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B032: node:ray-houseboat-teal-core is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B032: node:ray-houseboat-teal-halo is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B032: node:ray-houseboat-teal-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B032: node:ray-houseboat-teal-ring is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B032: node:ray-hovercraft-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B032: node:ray-hovercraft-shaft is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B032: node:ray-kayak-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B032: node:ray-kayak-shaft is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B032: node:ray-longship-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B032: node:ray-longship-shaft is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B032: node:ray-runabout-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B032: node:ray-runabout-shaft is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B032: node:ray-speedboat-amber-core is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B032: node:ray-speedboat-amber-halo is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B032: node:ray-speedboat-amber-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B032: node:ray-speedboat-amber-ring is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B032: node:ray-speedboat-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B032: node:ray-speedboat-shaft is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B032: node:ray-trireme-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B032: node:ray-trireme-shaft is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B032: node:ray-yacht-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B032: node:ray-yacht-shaft is a 2D stand-in for object u3u4-boat-rays; render that view from its single source"
+   ]
+  },
+  {
+   "beat": "B033",
+   "unit": "U03",
+   "pass": false,
+   "findings": [
+    "WARN C1 B033: chip-runabout is a 2D stand-in for object u3-runabout; render that view from its single source",
+    "C1 B033: node:ray-canoe-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B033: node:ray-canoe-shaft is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B033: node:ray-carrack-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B033: node:ray-carrack-shaft is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B033: node:ray-coracle-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B033: node:ray-coracle-shaft is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B033: node:ray-galleon-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B033: node:ray-galleon-shaft is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B033: node:ray-houseboat-teal-core is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B033: node:ray-houseboat-teal-halo is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B033: node:ray-houseboat-teal-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B033: node:ray-houseboat-teal-ring is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B033: node:ray-hovercraft-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B033: node:ray-hovercraft-shaft is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B033: node:ray-kayak-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B033: node:ray-kayak-shaft is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B033: node:ray-longship-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B033: node:ray-longship-shaft is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B033: node:ray-runabout-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B033: node:ray-runabout-shaft is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B033: node:ray-speedboat-amber-core is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B033: node:ray-speedboat-amber-halo is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B033: node:ray-speedboat-amber-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B033: node:ray-speedboat-amber-ring is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B033: node:ray-trireme-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B033: node:ray-trireme-shaft is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B033: node:ray-yacht-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B033: node:ray-yacht-shaft is a 2D stand-in for object u3u4-boat-rays; render that view from its single source"
+   ]
+  },
+  {
+   "beat": "B034",
+   "unit": "U04",
+   "pass": false,
+   "findings": [
+    "WARN C1 B034: chip-runabout is a 2D stand-in for object u3-runabout; render that view from its single source",
+    "C1 B034: node:ray-canoe-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B034: node:ray-canoe-shaft is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B034: node:ray-carrack-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B034: node:ray-carrack-shaft is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B034: node:ray-coracle-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B034: node:ray-coracle-shaft is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B034: node:ray-galleon-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B034: node:ray-galleon-shaft is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B034: node:ray-houseboat-teal-core is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B034: node:ray-houseboat-teal-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B034: node:ray-hovercraft-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B034: node:ray-hovercraft-shaft is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B034: node:ray-kayak-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B034: node:ray-kayak-shaft is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B034: node:ray-longship-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B034: node:ray-longship-shaft is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B034: node:ray-runabout-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B034: node:ray-runabout-shaft is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B034: node:ray-speedboat-amber-core is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B034: node:ray-speedboat-amber-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B034: node:ray-trireme-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B034: node:ray-trireme-shaft is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B034: node:ray-yacht-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B034: node:ray-yacht-shaft is a 2D stand-in for object u3u4-boat-rays; render that view from its single source"
+   ]
+  },
+  {
+   "beat": "B035",
+   "unit": "U04",
+   "pass": false,
+   "findings": [
+    "WARN C1 B035: b036-chip-runabout is a 2D stand-in for object u3-runabout; render that view from its single source",
+    "WARN C1 B035: b036-lattice0 is a 2D stand-in for object u4-3d-diagram; render that view from its single source",
+    "WARN C1 B035: b036-lattice1 is a 2D stand-in for object u4-3d-diagram; render that view from its single source",
+    "WARN C1 B035: b036-lattice2 is a 2D stand-in for object u4-3d-diagram; render that view from its single source",
+    "WARN C1 B035: b036-lattice3 is a 2D stand-in for object u4-3d-diagram; render that view from its single source",
+    "WARN C1 B035: chip-runabout is a 2D stand-in for object u3-runabout; render that view from its single source",
+    "C1 B035: node:ray-canoe-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B035: node:ray-canoe-shaft is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B035: node:ray-carrack-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B035: node:ray-carrack-shaft is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B035: node:ray-coracle-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B035: node:ray-coracle-shaft is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B035: node:ray-galleon-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B035: node:ray-galleon-shaft is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B035: node:ray-houseboat-teal-core is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B035: node:ray-houseboat-teal-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B035: node:ray-hovercraft-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B035: node:ray-hovercraft-shaft is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B035: node:ray-kayak-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B035: node:ray-kayak-shaft is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B035: node:ray-longship-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B035: node:ray-longship-shaft is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B035: node:ray-runabout-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B035: node:ray-runabout-shaft is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B035: node:ray-speedboat-amber-core is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B035: node:ray-speedboat-amber-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B035: node:ray-trireme-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B035: node:ray-trireme-shaft is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B035: node:ray-yacht-head is a 2D stand-in for object u3u4-boat-rays; render that view from its single source",
+    "C1 B035: node:ray-yacht-shaft is a 2D stand-in for object u3u4-boat-rays; render that view from its single source"
+   ]
+  },
+  {
+   "beat": "B035.1",
+   "unit": "U04",
+   "pass": true,
+   "findings": [
+    "WARN C1 B035.1: b036-chip-runabout is a 2D stand-in for object u3-runabout; render that view from its single source",
+    "WARN C1 B035.1: b036-lattice0 is a 2D stand-in for object u4-3d-diagram; render that view from its single source",
+    "WARN C1 B035.1: b036-lattice1 is a 2D stand-in for object u4-3d-diagram; render that view from its single source",
+    "WARN C1 B035.1: b036-lattice2 is a 2D stand-in for object u4-3d-diagram; render that view from its single source",
+    "WARN C1 B035.1: b036-lattice3 is a 2D stand-in for object u4-3d-diagram; render that view from its single source"
+   ]
+  },
+  {
+   "beat": "B036",
+   "unit": "U04",
+   "pass": true,
+   "findings": [
+    "WARN C1 B036: b036-chip-runabout is a 2D stand-in for object u3-runabout; render that view from its single source",
+    "WARN C1 B036: b036-lattice0 is a 2D stand-in for object u4-3d-diagram; render that view from its single source",
+    "WARN C1 B036: b036-lattice1 is a 2D stand-in for object u4-3d-diagram; render that view from its single source",
+    "WARN C1 B036: b036-lattice2 is a 2D stand-in for object u4-3d-diagram; render that view from its single source",
+    "WARN C1 B036: b036-lattice3 is a 2D stand-in for object u4-3d-diagram; render that view from its single source"
+   ]
+  },
+  {
+   "beat": "B037",
+   "unit": "U04",
+   "pass": true,
+   "findings": [
+    "WARN C1 B037: b036-chip-runabout is a 2D stand-in for object u3-runabout; render that view from its single source",
+    "WARN C1 B037: b036-lattice0 is a 2D stand-in for object u4-3d-diagram; render that view from its single source",
+    "WARN C1 B037: b036-lattice1 is a 2D stand-in for object u4-3d-diagram; render that view from its single source",
+    "WARN C1 B037: b036-lattice2 is a 2D stand-in for object u4-3d-diagram; render that view from its single source",
+    "WARN C1 B037: b036-lattice3 is a 2D stand-in for object u4-3d-diagram; render that view from its single source",
+    "WARN C1 B037: b039-chip_runabout is a 2D stand-in for object u3-runabout; render that view from its single source",
+    "WARN C1 B037: chip-runabout is a 2D stand-in for object u3-runabout; render that view from its single source"
+   ]
+  },
+  {
+   "beat": "B038",
+   "unit": "U04",
+   "pass": true,
+   "findings": [
+    "WARN C1 B038: b036-chip-runabout is a 2D stand-in for object u3-runabout; render that view from its single source",
+    "WARN C1 B038: b036-lattice0 is a 2D stand-in for object u4-3d-diagram; render that view from its single source",
+    "WARN C1 B038: b036-lattice1 is a 2D stand-in for object u4-3d-diagram; render that view from its single source",
+    "WARN C1 B038: b036-lattice2 is a 2D stand-in for object u4-3d-diagram; render that view from its single source",
+    "WARN C1 B038: b036-lattice3 is a 2D stand-in for object u4-3d-diagram; render that view from its single source",
+    "WARN C1 B038: b039-chip_runabout is a 2D stand-in for object u3-runabout; render that view from its single source",
+    "WARN C1 B038: chip-runabout is a 2D stand-in for object u3-runabout; render that view from its single source"
+   ]
+  },
+  {
+   "beat": "B039",
+   "unit": "U04",
+   "pass": true,
+   "findings": [
+    "WARN C1 B039: b036-chip-runabout is a 2D stand-in for object u3-runabout; render that view from its single source",
+    "WARN C1 B039: b036-lattice0 is a 2D stand-in for object u4-3d-diagram; render that view from its single source",
+    "WARN C1 B039: b036-lattice1 is a 2D stand-in for object u4-3d-diagram; render that view from its single source",
+    "WARN C1 B039: b036-lattice2 is a 2D stand-in for object u4-3d-diagram; render that view from its single source",
+    "WARN C1 B039: b036-lattice3 is a 2D stand-in for object u4-3d-diagram; render that view from its single source",
+    "WARN C1 B039: b039-chip_runabout is a 2D stand-in for object u3-runabout; render that view from its single source",
+    "WARN C1 B039: chip-runabout is a 2D stand-in for object u3-runabout; render that view from its single source"
+   ]
+  },
+  {
+   "beat": "B040",
+   "unit": "U04",
+   "pass": true,
+   "findings": [
+    "WARN C1 B040: b036-chip-runabout is a 2D stand-in for object u3-runabout; render that view from its single source",
+    "WARN C1 B040: b036-lattice0 is a 2D stand-in for object u4-3d-diagram; render that view from its single source",
+    "WARN C1 B040: b036-lattice1 is a 2D stand-in for object u4-3d-diagram; render that view from its single source",
+    "WARN C1 B040: b036-lattice2 is a 2D stand-in for object u4-3d-diagram; render that view from its single source",
+    "WARN C1 B040: b036-lattice3 is a 2D stand-in for object u4-3d-diagram; render that view from its single source",
+    "WARN C1 B040: b039-chip_runabout is a 2D stand-in for object u3-runabout; render that view from its single source",
+    "WARN C1 B040: chip-runabout is a 2D stand-in for object u3-runabout; render that view from its single source"
+   ]
+  },
+  {
+   "beat": "B041",
+   "unit": "U04",
+   "pass": false,
+   "findings": [
+    "WARN C1 B041: b036-chip-runabout is a 2D stand-in for object u3-runabout; render that view from its single source",
+    "WARN C1 B041: b036-lattice0 is a 2D stand-in for object u4-3d-diagram; render that view from its single source",
+    "WARN C1 B041: b036-lattice1 is a 2D stand-in for object u4-3d-diagram; render that view from its single source",
+    "WARN C1 B041: b036-lattice2 is a 2D stand-in for object u4-3d-diagram; render that view from its single source",
+    "WARN C1 B041: b036-lattice3 is a 2D stand-in for object u4-3d-diagram; render that view from its single source",
+    "WARN C1 B041: b039-chip_runabout is a 2D stand-in for object u3-runabout; render that view from its single source",
+    "WARN C1 B041: chip-runabout is a 2D stand-in for object u3-runabout; render that view from its single source",
+    "C1 B041: node:b043-tip-glow is a 2D stand-in for object u4-b043-arrow-pair; render that view from its single source",
+    "C1 B041: node:p6-b043-arrow-pair is a 2D stand-in for object u4-b043-arrow-pair; render that view from its single source",
+    "C1 B041: node:p6-b043-tip-drop is a 2D stand-in for object u4-b043-arrow-pair; render that view from its single source"
+   ]
+  },
+  {
+   "beat": "B042",
+   "unit": "U04",
+   "pass": false,
+   "findings": [
+    "WARN C1 B042: b036-chip-runabout is a 2D stand-in for object u3-runabout; render that view from its single source",
+    "WARN C1 B042: b036-lattice0 is a 2D stand-in for object u4-3d-diagram; render that view from its single source",
+    "WARN C1 B042: b036-lattice1 is a 2D stand-in for object u4-3d-diagram; render that view from its single source",
+    "WARN C1 B042: b036-lattice2 is a 2D stand-in for object u4-3d-diagram; render that view from its single source",
+    "WARN C1 B042: b036-lattice3 is a 2D stand-in for object u4-3d-diagram; render that view from its single source",
+    "WARN C1 B042: b039-chip_runabout is a 2D stand-in for object u3-runabout; render that view from its single source",
+    "WARN C1 B042: chip-runabout is a 2D stand-in for object u3-runabout; render that view from its single source",
+    "C1 B042: node:b043-tip-glow is a 2D stand-in for object u4-b043-arrow-pair; render that view from its single source",
+    "C1 B042: node:p6-b043-arrow-pair is a 2D stand-in for object u4-b043-arrow-pair; render that view from its single source",
+    "C1 B042: node:p6-b043-tip-drop is a 2D stand-in for object u4-b043-arrow-pair; render that view from its single source"
+   ]
+  },
+  {
+   "beat": "B043",
+   "unit": "U04",
+   "pass": true,
+   "findings": [
+    "WARN C1 B043: b036-chip-runabout is a 2D stand-in for object u3-runabout; render that view from its single source",
+    "WARN C1 B043: b036-lattice0 is a 2D stand-in for object u4-3d-diagram; render that view from its single source",
+    "WARN C1 B043: b036-lattice1 is a 2D stand-in for object u4-3d-diagram; render that view from its single source",
+    "WARN C1 B043: b036-lattice2 is a 2D stand-in for object u4-3d-diagram; render that view from its single source",
+    "WARN C1 B043: b036-lattice3 is a 2D stand-in for object u4-3d-diagram; render that view from its single source",
+    "WARN C1 B043: b039-chip_runabout is a 2D stand-in for object u3-runabout; render that view from its single source",
+    "WARN C1 B043: chip-runabout is a 2D stand-in for object u3-runabout; render that view from its single source"
+   ]
+  },
+  {
+   "beat": "B044",
+   "unit": "U04",
+   "pass": true,
+   "findings": [
+    "WARN C1 B044: b036-chip-runabout is a 2D stand-in for object u3-runabout; render that view from its single source",
+    "WARN C1 B044: b036-lattice0 is a 2D stand-in for object u4-3d-diagram; render that view from its single source",
+    "WARN C1 B044: b036-lattice1 is a 2D stand-in for object u4-3d-diagram; render that view from its single source",
+    "WARN C1 B044: b036-lattice2 is a 2D stand-in for object u4-3d-diagram; render that view from its single source",
+    "WARN C1 B044: b036-lattice3 is a 2D stand-in for object u4-3d-diagram; render that view from its single source",
+    "WARN C1 B044: b039-chip_runabout is a 2D stand-in for object u3-runabout; render that view from its single source",
+    "WARN C1 B044: chip-runabout is a 2D stand-in for object u3-runabout; render that view from its single source"
+   ]
+  },
+  {
+   "beat": "B045",
+   "unit": "U04",
+   "pass": true,
+   "findings": [
+    "WARN C1 B045: b036-chip-runabout is a 2D stand-in for object u3-runabout; render that view from its single source",
+    "WARN C1 B045: b036-lattice0 is a 2D stand-in for object u4-3d-diagram; render that view from its single source",
+    "WARN C1 B045: b036-lattice1 is a 2D stand-in for object u4-3d-diagram; render that view from its single source",
+    "WARN C1 B045: b036-lattice2 is a 2D stand-in for object u4-3d-diagram; render that view from its single source",
+    "WARN C1 B045: b036-lattice3 is a 2D stand-in for object u4-3d-diagram; render that view from its single source",
+    "WARN C1 B045: b039-chip_runabout is a 2D stand-in for object u3-runabout; render that view from its single source",
+    "WARN C1 B045: chip-runabout is a 2D stand-in for object u3-runabout; render that view from its single source"
+   ]
+  },
+  {
+   "beat": "B046",
+   "unit": "U04",
+   "pass": true,
+   "findings": [
+    "WARN C1 B046: b036-chip-runabout is a 2D stand-in for object u3-runabout; render that view from its single source",
+    "WARN C1 B046: b036-lattice0 is a 2D stand-in for object u4-3d-diagram; render that view from its single source",
+    "WARN C1 B046: b036-lattice1 is a 2D stand-in for object u4-3d-diagram; render that view from its single source",
+    "WARN C1 B046: b036-lattice2 is a 2D stand-in for object u4-3d-diagram; render that view from its single source",
+    "WARN C1 B046: b036-lattice3 is a 2D stand-in for object u4-3d-diagram; render that view from its single source",
+    "WARN C1 B046: b039-chip_runabout is a 2D stand-in for object u3-runabout; render that view from its single source",
+    "WARN C1 B046: chip-runabout is a 2D stand-in for object u3-runabout; render that view from its single source"
+   ]
+  },
+  {
+   "beat": "B047",
+   "unit": "U04",
+   "pass": true,
+   "findings": [
+    "WARN C1 B047: b036-chip-runabout is a 2D stand-in for object u3-runabout; render that view from its single source",
+    "WARN C1 B047: b036-lattice0 is a 2D stand-in for object u4-3d-diagram; render that view from its single source",
+    "WARN C1 B047: b036-lattice1 is a 2D stand-in for object u4-3d-diagram; render that view from its single source",
+    "WARN C1 B047: b036-lattice2 is a 2D stand-in for object u4-3d-diagram; render that view from its single source",
+    "WARN C1 B047: b036-lattice3 is a 2D stand-in for object u4-3d-diagram; render that view from its single source",
+    "WARN C1 B047: b039-chip_runabout is a 2D stand-in for object u3-runabout; render that view from its single source",
+    "WARN C1 B047: chip-runabout is a 2D stand-in for object u3-runabout; render that view from its single source"
+   ]
+  },
+  {
+   "beat": "B048",
+   "unit": "U04",
+   "pass": true,
+   "findings": [
+    "WARN C1 B048: b036-chip-runabout is a 2D stand-in for object u3-runabout; render that view from its single source",
+    "WARN C1 B048: b036-lattice0 is a 2D stand-in for object u4-3d-diagram; render that view from its single source",
+    "WARN C1 B048: b036-lattice1 is a 2D stand-in for object u4-3d-diagram; render that view from its single source",
+    "WARN C1 B048: b036-lattice2 is a 2D stand-in for object u4-3d-diagram; render that view from its single source",
+    "WARN C1 B048: b036-lattice3 is a 2D stand-in for object u4-3d-diagram; render that view from its single source",
+    "WARN C1 B048: b039-chip_runabout is a 2D stand-in for object u3-runabout; render that view from its single source",
+    "WARN C1 B048: chip-runabout is a 2D stand-in for object u3-runabout; render that view from its single source"
+   ]
+  },
+  {
+   "beat": "B049",
+   "unit": "U05",
+   "pass": false,
+   "findings": [
+    "C1 B049: u05-p101-plate is a 2D stand-in for object u5-arrow-cluster; render that view from its single source",
+    "C1 B049: u05-p102-plate is a 2D stand-in for object u5-arrow-cluster; render that view from its single source"
+   ]
+  },
+  {
+   "beat": "B049.1",
+   "unit": "U05",
+   "pass": false,
+   "findings": [
+    "C1 B049.1: u05-p102-plate is a 2D stand-in for object u5-arrow-cluster; render that view from its single source",
+    "C1 B049.1: u05-p103-plate is a 2D stand-in for object u5-arrow-cluster; render that view from its single source",
+    "C1 B049.1: u05-p107-plate is a 2D stand-in for object u5-arrow-cluster; render that view from its single source"
+   ]
+  },
+  {
+   "beat": "B050",
+   "unit": "U05",
+   "pass": false,
+   "findings": [
+    "C1 B050: u05-p107-plate is a 2D stand-in for object u5-arrow-cluster; render that view from its single source",
+    "C1 B050: u05-p108-f2-plate is a 2D stand-in for object u5-arrow-cluster; render that view from its single source",
+    "C1 B050: u05-p108-f3-plate is a 2D stand-in for object u5-arrow-cluster; render that view from its single source",
+    "C1 B050: u05-p120-arrows is a 2D stand-in for object u5-arrow-cluster; render that view from its single source",
+    "C1 B050: u5-b050-k0 is a 2D stand-in for object u5-arrow-cluster; render that view from its single source"
+   ]
+  },
+  {
+   "beat": "B051",
+   "unit": "U05",
+   "pass": false,
+   "findings": [
+    "C1 B051: u05-p121-f1-plate is a 2D stand-in for object u5-arrow-cluster; render that view from its single source",
+    "C1 B051: u05-p121-f2-plate is a 2D stand-in for object u5-arrow-cluster; render that view from its single source",
+    "C1 B051: u05-p121-f3-plate is a 2D stand-in for object u5-arrow-cluster; render that view from its single source"
+   ]
+  },
+  {
+   "beat": "B052",
+   "unit": "U05",
+   "pass": false,
+   "findings": [
+    "C1 B052: u05-p121-f3-plate is a 2D stand-in for object u5-arrow-cluster; render that view from its single source",
+    "C1 B052: u05-p122-f1-plate is a 2D stand-in for object u5-arrow-cluster; render that view from its single source",
+    "C1 B052: u05-p122-f2-plate is a 2D stand-in for object u5-arrow-cluster; render that view from its single source",
+    "C1 B052: u05-p122-f3-plate is a 2D stand-in for object u5-arrow-cluster; render that view from its single source",
+    "C1 B052: u05-p124-f1-plate is a 2D stand-in for object u5-arrow-cluster; render that view from its single source",
+    "C1 B052: u05-p124-f2-plate is a 2D stand-in for object u5-arrow-cluster; render that view from its single source"
+   ]
+  },
+  {
+   "beat": "B052.1",
+   "unit": "U05",
+   "pass": false,
+   "findings": [
+    "C1 B052.1: u05-p12-plate is a 2D stand-in for object u5-arrow-cluster; render that view from its single source",
+    "C1 B052.1: u05-p123-plate is a 2D stand-in for object u5-arrow-cluster; render that view from its single source",
+    "C1 B052.1: u05-p124-f2-plate is a 2D stand-in for object u5-arrow-cluster; render that view from its single source",
+    "C1 B052.1: u05-p14-plate is a 2D stand-in for object u5-arrow-cluster; render that view from its single source"
+   ]
+  },
+  {
+   "beat": "B053",
+   "unit": "U05",
+   "pass": false,
+   "findings": [
+    "C1 B053: u05-p105-plate is a 2D stand-in for object u5-arrow-cluster; render that view from its single source",
+    "C1 B053: u05-p106-plate is a 2D stand-in for object u5-arrow-cluster; render that view from its single source",
+    "C1 B053: u05-p14-plate is a 2D stand-in for object u5-arrow-cluster; render that view from its single source"
+   ]
+  },
+  {
+   "beat": "B053.1",
+   "unit": "U05",
+   "pass": false,
+   "findings": [
+    "C1 B053.1: u05-p106-plate is a 2D stand-in for object u5-arrow-cluster; render that view from its single source",
+    "C1 B053.1: u05-p110-plate is a 2D stand-in for object u5-arrow-cluster; render that view from its single source",
+    "C1 B053.1: u05-p111-plate is a 2D stand-in for object u5-arrow-cluster; render that view from its single source",
+    "C1 B053.1: u05-p112-plate is a 2D stand-in for object u5-arrow-cluster; render that view from its single source",
+    "C1 B053.1: u05-p113-plate is a 2D stand-in for object u5-arrow-cluster; render that view from its single source"
+   ]
+  },
+  {
+   "beat": "B054",
+   "unit": "U05",
+   "pass": false,
+   "findings": [
+    "C1 B054: u05-p105-plate is a 2D stand-in for object u5-arrow-cluster; render that view from its single source",
+    "C1 B054: u05-p113-plate is a 2D stand-in for object u5-arrow-cluster; render that view from its single source",
+    "C1 B054: u05-p126-f1-plate is a 2D stand-in for object u5-arrow-cluster; render that view from its single source"
+   ]
+  },
+  {
+   "beat": "B055",
+   "unit": "U05",
+   "pass": false,
+   "findings": [
+    "C1 B055: u05-p105-plate is a 2D stand-in for object u5-arrow-cluster; render that view from its single source",
+    "C1 B055: u05-p109-plate is a 2D stand-in for object u5-arrow-cluster; render that view from its single source",
+    "C1 B055: u05-p134-f1-plate is a 2D stand-in for object u5-arrow-cluster; render that view from its single source",
+    "C1 B055: u05-p134-f2-plate is a 2D stand-in for object u5-arrow-cluster; render that view from its single source",
+    "C1 B055: u05-p135-plate is a 2D stand-in for object u5-arrow-cluster; render that view from its single source",
+    "C1 B055: u05-p23-plate is a 2D stand-in for object u5-arrow-cluster; render that view from its single source",
+    "C1 B055: u05-p24-plate is a 2D stand-in for object u5-arrow-cluster; render that view from its single source",
+    "WARN C1 B055: u05-wire-runabout is a 2D stand-in for object u3-runabout; render that view from its single source"
+   ]
+  },
+  {
+   "beat": "B056",
+   "unit": "U05",
+   "pass": false,
+   "findings": [
+    "C1 B056: u05-p114-plate is a 2D stand-in for object u5-arrow-cluster; render that view from its single source",
+    "C1 B056: u05-p135-plate is a 2D stand-in for object u5-arrow-cluster; render that view from its single source",
+    "C1 B056: u05-p141-plate-native1280 is a 2D stand-in for object u5-arrow-cluster; render that view from its single source"
+   ]
+  },
+  {
+   "beat": "B057",
+   "unit": "U05",
+   "pass": true,
+   "findings": []
+  },
+  {
+   "beat": "B058",
+   "unit": "U05",
+   "pass": true,
+   "findings": []
+  },
+  {
+   "beat": "B059",
+   "unit": "U05",
+   "pass": true,
+   "findings": []
+  },
+  {
+   "beat": "B059.1",
+   "unit": "U05",
+   "pass": true,
+   "findings": []
+  },
+  {
+   "beat": "B060",
+   "unit": "U05",
+   "pass": true,
+   "findings": []
+  },
+  {
+   "beat": "B061",
+   "unit": "U05",
+   "pass": true,
+   "findings": []
+  },
+  {
+   "beat": "B062",
+   "unit": "U05",
+   "pass": true,
+   "findings": []
+  },
+  {
+   "beat": "B063",
+   "unit": "U05",
+   "pass": true,
+   "findings": []
+  },
+  {
+   "beat": "B064",
+   "unit": "U05",
+   "pass": true,
+   "findings": []
+  },
+  {
+   "beat": "B065",
+   "unit": "U05",
+   "pass": true,
+   "findings": []
+  },
+  {
+   "beat": "B066",
+   "unit": "U05",
+   "pass": false,
+   "findings": [
+    "C1 B066: u07-p01-plate is a 2D stand-in for object u7-arrow-set; render that view from its single source",
+    "C1 B066: u07-p02-plate is a 2D stand-in for object u7-arrow-set; render that view from its single source",
+    "C1 B066: u07-p100-f1-plate is a 2D stand-in for object u7-arrow-set; render that view from its single source"
+   ]
+  },
+  {
+   "beat": "B067",
+   "unit": "U05",
+   "pass": false,
+   "findings": [
+    "C1 B067: u07-p02-plate is a 2D stand-in for object u7-arrow-set; render that view from its single source",
+    "C1 B067: u07-p03-plate is a 2D stand-in for object u7-arrow-set; render that view from its single source",
+    "C1 B067: u07-p04-plate is a 2D stand-in for object u7-arrow-set; render that view from its single source"
+   ]
+  },
+  {
+   "beat": "B068",
+   "unit": "U05",
+   "pass": false,
+   "findings": [
+    "C1 B068: u07-p04-plate is a 2D stand-in for object u7-arrow-set; render that view from its single source",
+    "C1 B068: u07-p05-plate is a 2D stand-in for object u7-arrow-set; render that view from its single source",
+    "C1 B068: u07-p06-plate is a 2D stand-in for object u7-arrow-set; render that view from its single source",
+    "C1 B068: u07-p103-f2-plate is a 2D stand-in for object u7-arrow-set; render that view from its single source",
+    "C1 B068: u07-p103-f3-plate is a 2D stand-in for object u7-arrow-set; render that view from its single source"
+   ]
+  },
+  {
+   "beat": "B068.1",
+   "unit": "U05",
+   "pass": false,
+   "findings": [
+    "C1 B068.1: u07-p06-plate is a 2D stand-in for object u7-arrow-set; render that view from its single source",
+    "C1 B068.1: u07-p07-plate is a 2D stand-in for object u7-arrow-set; render that view from its single source",
+    "C1 B068.1: u07-p08-plate is a 2D stand-in for object u7-arrow-set; render that view from its single source",
+    "C1 B068.1: u07-p102-f1-plate is a 2D stand-in for object u7-arrow-set; render that view from its single source",
+    "C1 B068.1: u07-p102-f2-plate is a 2D stand-in for object u7-arrow-set; render that view from its single source",
+    "C1 B068.1: u07-p102-f3-plate is a 2D stand-in for object u7-arrow-set; render that view from its single source"
+   ]
+  },
+  {
+   "beat": "B071",
+   "unit": "U05",
+   "pass": false,
+   "findings": [
+    "C1 B071: u07-p08-plate is a 2D stand-in for object u7-arrow-set; render that view from its single source",
+    "C1 B071: u07-p09-plate is a 2D stand-in for object u7-arrow-set; render that view from its single source",
+    "C1 B071: u07-p10-plate is a 2D stand-in for object u7-arrow-set; render that view from its single source",
+    "C1 B071: u07-p104-f1-plate is a 2D stand-in for object u7-arrow-set; render that view from its single source"
+   ]
+  },
+  {
+   "beat": "B076",
+   "unit": "U05",
+   "pass": false,
+   "findings": [
+    "C1 B076: u07-p10-plate is a 2D stand-in for object u7-arrow-set; render that view from its single source",
+    "C1 B076: u07-p11-plate is a 2D stand-in for object u7-arrow-set; render that view from its single source",
+    "C1 B076: u07-p12-plate is a 2D stand-in for object u7-arrow-set; render that view from its single source"
+   ]
+  },
+  {
+   "beat": "B073",
+   "unit": "U05",
+   "pass": false,
+   "findings": [
+    "C1 B073: u07-p105-f1-plate is a 2D stand-in for object u7-arrow-set; render that view from its single source",
+    "C1 B073: u07-p105-f2-plate is a 2D stand-in for object u7-arrow-set; render that view from its single source",
+    "C1 B073: u07-p105-f3-plate is a 2D stand-in for object u7-arrow-set; render that view from its single source",
+    "C1 B073: u07-p12-plate is a 2D stand-in for object u7-arrow-set; render that view from its single source",
+    "C1 B073: u07-p13-plate is a 2D stand-in for object u7-arrow-set; render that view from its single source",
+    "C1 B073: u07-p14-plate is a 2D stand-in for object u7-arrow-set; render that view from its single source"
+   ]
+  },
+  {
+   "beat": "B075.1",
+   "unit": "U05",
+   "pass": false,
+   "findings": [
+    "C1 B075.1: u07-p14-plate is a 2D stand-in for object u7-arrow-set; render that view from its single source",
+    "C1 B075.1: u07-p15-plate is a 2D stand-in for object u7-arrow-set; render that view from its single source"
+   ]
+  },
+  {
+   "beat": "B072",
+   "unit": "U05",
+   "pass": false,
+   "findings": [
+    "C1 B072: u07-p15-plate is a 2D stand-in for object u7-arrow-set; render that view from its single source",
+    "C1 B072: u07-p16-plate is a 2D stand-in for object u7-arrow-set; render that view from its single source"
+   ]
+  },
+  {
+   "beat": "B078",
+   "unit": "U06",
+   "pass": false,
+   "findings": [
+    "C1 B078: u07-p107-f1-plate is a 2D stand-in for object u7-arrow-set; render that view from its single source",
+    "C1 B078: u07-p107-f2-plate is a 2D stand-in for object u7-arrow-set; render that view from its single source",
+    "C1 B078: u07-p107-f3-plate is a 2D stand-in for object u7-arrow-set; render that view from its single source",
+    "C1 B078: u07-p16-plate is a 2D stand-in for object u7-arrow-set; render that view from its single source",
+    "C1 B078: u07-p17-plate is a 2D stand-in for object u7-arrow-set; render that view from its single source"
+   ]
+  },
+  {
+   "beat": "B081",
+   "unit": "U06",
+   "pass": false,
+   "findings": [
+    "C1 B081: u07-p17-plate is a 2D stand-in for object u7-arrow-set; render that view from its single source",
+    "C1 B081: u07-p18-plate is a 2D stand-in for object u7-arrow-set; render that view from its single source",
+    "C1 B081: u07-p19-plate is a 2D stand-in for object u7-arrow-set; render that view from its single source",
+    "C1 B081: u07-p20-plate is a 2D stand-in for object u7-arrow-set; render that view from its single source"
+   ]
+  },
+  {
+   "beat": "B082",
+   "unit": "U06",
+   "pass": false,
+   "findings": [
+    "C1 B082: u07-p20-plate is a 2D stand-in for object u7-arrow-set; render that view from its single source",
+    "C1 B082: u07-p21-plate is a 2D stand-in for object u7-arrow-set; render that view from its single source"
+   ]
+  },
+  {
+   "beat": "B079",
+   "unit": "U06",
+   "pass": false,
+   "findings": [
+    "C1 B079: u07-p106-f0-plate is a 2D stand-in for object u7-arrow-set; render that view from its single source",
+    "C1 B079: u07-p106-f1-plate is a 2D stand-in for object u7-arrow-set; render that view from its single source",
+    "C1 B079: u07-p106-f2-plate is a 2D stand-in for object u7-arrow-set; render that view from its single source",
+    "C1 B079: u07-p21-plate is a 2D stand-in for object u7-arrow-set; render that view from its single source",
+    "C1 B079: u07-p22-plate is a 2D stand-in for object u7-arrow-set; render that view from its single source",
+    "C1 B079: u07-p23-plate is a 2D stand-in for object u7-arrow-set; render that view from its single source"
+   ]
+  },
+  {
+   "beat": "B079.1",
+   "unit": "U06",
+   "pass": true,
+   "findings": []
+  },
+  {
+   "beat": "B079.2",
+   "unit": "U06",
+   "pass": true,
+   "findings": []
+  },
+  {
+   "beat": "B079.3",
+   "unit": "U06",
+   "pass": true,
+   "findings": []
+  },
+  {
+   "beat": "B079.4",
+   "unit": "U06",
+   "pass": true,
+   "findings": []
+  },
+  {
+   "beat": "B079.5",
+   "unit": "U06",
+   "pass": true,
+   "findings": []
+  },
+  {
+   "beat": "B079.6",
+   "unit": "U06",
+   "pass": true,
+   "findings": []
+  },
+  {
+   "beat": "B080",
+   "unit": "U06",
+   "pass": true,
+   "findings": []
+  },
+  {
+   "beat": "B080.1",
+   "unit": "U06",
+   "pass": true,
+   "findings": []
+  },
+  {
+   "beat": "B082.1",
+   "unit": "U06",
+   "pass": true,
+   "findings": []
+  },
+  {
+   "beat": "B082.2",
+   "unit": "U06",
+   "pass": true,
+   "findings": []
+  },
+  {
+   "beat": "B082.4",
+   "unit": "U06",
+   "pass": true,
+   "findings": []
+  },
+  {
+   "beat": "B082.5",
+   "unit": "U06",
+   "pass": true,
+   "findings": []
+  },
+  {
+   "beat": "B082.6",
+   "unit": "U06",
+   "pass": true,
+   "findings": []
+  },
+  {
+   "beat": "B082.7",
+   "unit": "U06",
+   "pass": true,
+   "findings": []
+  },
+  {
+   "beat": "B082.8",
+   "unit": "U06",
+   "pass": true,
+   "findings": []
+  }
+ ]
+}
