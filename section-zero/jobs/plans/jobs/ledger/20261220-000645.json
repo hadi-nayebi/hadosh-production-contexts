@@ -1,0 +1,53 @@
+[
+ {
+  "job_id": "ENG-seal-23580337",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U7-ravi-R57.md"
+  ],
+  "deletes": [],
+  "lines_added": 12,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-LEGIBILITY-U7-ravi-R57, checklist.j, render-1., render-10., render-11., render-12. +20 more",
+  "enqueued_at": 1797742701.1334383
+ },
+ {
+  "job_id": "SPEC-2355c406",
+  "author": "ravi",
+  "files": [
+   "core/jobs/lane_pair_check.py",
+   "core/jobs/ops_checks.py",
+   "core/jobs/stamp_seal_gate.py"
+  ],
+  "deletes": [],
+  "lines_added": 291,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C406/A-1206 stamp-vs-seal gate: lane wakeup report stamps bound to picked instance done_at/own_minutes (strict for OPS-LANE-WAKEUP picks, directional otherwise), wired into ops_checks lane-pair + lane_pair_check",
+  "enqueued_at": 1797742734.5279174
+ },
+ {
+  "job_id": "SWEEP-0006",
+  "author": "ravi",
+  "files": [
+   "hq/TIME_LEDGER.md",
+   "hq/lane_wakeup/Production/20261219-2351-resp.md",
+   "hq/team_ravi/production-20261220-0001__production__0001.md"
+  ],
+  "deletes": [],
+  "lines_added": 70,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

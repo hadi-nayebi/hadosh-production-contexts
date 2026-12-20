@@ -3157,7 +3157,18 @@ def cmd_lane_pair(a):
         got = re.findall(r"^session_id: (" + sid + r")$", read(path), re.M)
         if got != [want] or not lines or lines[0] != f"session_id: {want}":
             return fail(f"{who} session log first line must be exactly 'session_id: {want}' with no second session_id line, got {got} (copied/buried id refuses)")
-    print(f"lane-pair OK: worker {w} != agent {ag}, both session logs bound")
+    # C406/A-1206 stamp-vs-seal: report stamps must match the picked
+    # instance seal (R15 claimed submitted 03:35/own 5, seal 03:33/1.6,
+    # checks 2/2 passed). Only reports carrying a stamps: line are bound;
+    # legacy fixtures without one keep the D16-only behaviour.
+    if re.search(r"^stamps: ", t, re.M):
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import stamp_seal_gate
+        inst = stamp_seal_gate.resolve_instance(tldr, t)
+        errs = stamp_seal_gate.check(t, inst)
+        if errs:
+            return fail("; ".join(errs))
+    print(f"lane-pair OK: worker {w} != agent {ag}, both session logs bound, stamps match seal")
     return 0
 
 def cmd_condense_inputs(a):
@@ -5525,6 +5536,24 @@ def selftest():
     t(run(cmd_lane_pair, {"record": w("lp/dup.md",
         "worker_session: worker-sess-1\nworker_session: worker-sess-2\n"), "resp": lp_good}) != 0,
       "lane-pair duplicate worker_session refused")
+    # C406/A-1206 stamp-vs-seal plants (R15 shape): mismatch refuses,
+    # matching stamps pass, through cmd_lane_pair itself.
+    w("lp/hq/lane_wakeup/Context/20261219-0330.session.log", "session_id: worker-sess-1\nRUN x\n")
+    w("lp/hq/lane_wakeup/Context/20261219-0330-resp.session.log", "session_id: agent-sess-2\nRUN y\n")
+    w("lp/job_instances/OPS-LANE-WAKEUP-ravi-R99.md", "---\nclaimed_at: '2026-12-19T08:31:34+00:00'\ndone_at: '2026-12-19T08:33:12+00:00'\nown_minutes: 1.6\n---\n")
+    lp_resp2 = w("lp/hq/lane_wakeup/Context/20261219-0330-resp.md",
+                 "[WAKEUP] agent_session: agent-sess-2\nsession_log: " + os.path.join(d, "lp/hq/lane_wakeup/Context/20261219-0330.session.log") + "\n")
+    # session_log must equal derived wlog exactly; rebuild resp with it
+    lp_t2 = w("lp/hq/lane_wakeup/Context/20261219-0330.md",
+              "[WAKEUP \u00b7 Context \u00b7 STANDARD] 0330\npicked: OPS-LANE-WAKEUP-ravi-R99 (OPS-LANE-WAKEUP@v15)\nstamps: handoff-free; claimed 03:31 \u00b7 submitted 03:35 \u00b7 own 5 min \u00b7 wall 5 min\nworker_session: worker-sess-1\n")
+    lp_resp2 = w("lp/hq/lane_wakeup/Context/20261219-0330-resp.md",
+                 "agent_session: agent-sess-2\nsession_log: " + lp_t2[:-3] + ".session.log\n")
+    t(run(cmd_lane_pair, {"record": lp_t2, "resp": lp_resp2}) != 0,
+      "lane-pair R15 stamp-vs-seal mismatch refused (C406)")
+    w("lp/hq/lane_wakeup/Context/20261219-0330.md",
+      "[WAKEUP \u00b7 Context \u00b7 STANDARD] 0330\npicked: OPS-LANE-WAKEUP-ravi-R99 (OPS-LANE-WAKEUP@v15)\nstamps: handoff-free; claimed 03:31 \u00b7 submitted 03:33 \u00b7 own 1.6 min \u00b7 wall 5 min\nworker_session: worker-sess-1\n")
+    t(run(cmd_lane_pair, {"record": lp_t2, "resp": lp_resp2}) == 0,
+      "lane-pair matching stamps pass (C406)")
     print(f"ops_checks selftest {ok[0]}/{ok[1]}")
     return 0 if ok[0] == ok[1] else 1
 

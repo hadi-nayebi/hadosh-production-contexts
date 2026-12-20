@@ -124,6 +124,22 @@ def check_pair(tldr_text, resp_text, strict_session=False, exists=os.path.exists
                 errs.append(f"D16: {label} log first line is not 'session_id: {ids[0]}': {log_path}")
             if sum(1 for l in lines if l.startswith("session_id:")) != 1:
                 errs.append(f"D16: {label} log needs exactly one session_id line: {log_path}")
+    # C406/A-1206 stamp-vs-seal mirror (ops_checks lane-pair is the
+    # RESPOND deliverable path; this keeps the pair checker honest too).
+    if re.search(r"^stamps: ", tldr_text, re.M):
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import stamp_seal_gate
+        reader = read_text or _read
+        pm = stamp_seal_gate.PICKED.search(tldr_text)
+        inst = None
+        if pm and pm.group(1) != "none" and tldr_path:
+            cand = os.path.normpath(os.path.join(
+                os.path.dirname(os.path.abspath(tldr_path)),
+                "..", "..", "..", "job_instances", pm.group(1) + ".md"))
+            inst = reader(cand)
+            if inst is None:
+                inst = stamp_seal_gate.resolve_instance(tldr_path, tldr_text)
+        errs.extend(stamp_seal_gate.check(tldr_text, inst))
     return errs
 
 WAKE_RX = re.compile(r"^(\d{8}-\d{4})\.md$")
