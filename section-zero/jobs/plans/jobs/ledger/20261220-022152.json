@@ -1,0 +1,20 @@
+[
+ {
+  "job_id": "PDFSHOWN-0212",
+  "author": "ravi",
+  "files": [
+   "hq/pdf_shown_gate.py",
+   "hq/pdf_shown_ledger.jsonl",
+   "jobs/ctx/PDFSHOWN-0212.md"
+  ],
+  "deletes": [],
+  "lines_added": 292,
+  "lines_removed": 27,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "machinery",
+  "status": "done",
+  "what": "pdf-shown gate: unshown current-line only + newest scored per unit, baseline historical full-universe (99 rows)",
+  "enqueued_at": 1797751010.0868335
+ }
+]
