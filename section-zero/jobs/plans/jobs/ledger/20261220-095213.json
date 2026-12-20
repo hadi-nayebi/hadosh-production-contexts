@@ -1,0 +1,18 @@
+[
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261220-094647.json"
+  ],
+  "deletes": [],
+  "lines_added": 152,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch f63aa98 ledger (2 jobs)",
+  "enqueued_at": 1797778007.1392646
+ }
+]
