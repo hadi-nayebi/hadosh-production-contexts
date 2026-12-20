@@ -1694,13 +1694,13 @@
     "scene_id": "U6-S2",
     "audio": {
      "take": "assets/audio/voice/placeholder-ravi/B059.1_ravi.wav",
-     "take_sha256": "2877595e4590e616192f63f48b2c9140ebcb530c574ffb8f7f03d42556c88fbd",
-     "take_dur_s": 1.696708,
+     "take_sha256": "5d94c9988b092a5a9e9b45d48a2991731cc7e608efc7d19f6201ea8ef4dd5866",
+     "take_dur_s": 1.793708,
      "lead_s": 0.25,
-     "tail_s": 1.75,
+     "tail_s": 1.653,
      "transcript": "So let's choose a different three.",
      "words": {
-      "take_sha256": "2877595e4590e616192f63f48b2c9140ebcb530c574ffb8f7f03d42556c88fbd",
+      "take_sha256": "5d94c9988b092a5a9e9b45d48a2991731cc7e608efc7d19f6201ea8ef4dd5866",
       "method": "faster-whisper tiny.en word timestamps PER TAKE (54096 regen 2026-12-14; replaces concat+midpoint+shift table whose span overflowed the take). onset_beat_local_s = clip start + ASR onset on the take itself, no shift.",
       "fit": {
        "scale": 1.0,
@@ -1712,39 +1712,40 @@
         "id": "B059.1.w01",
         "w": "So",
         "t0": 0.0,
-        "t1": 0.5
+        "t1": 0.14
        },
        {
         "id": "B059.1.w02",
         "w": "let's",
-        "t0": 0.5,
-        "t1": 0.78
+        "t0": 0.14,
+        "t1": 0.6
        },
        {
         "id": "B059.1.w03",
         "w": "choose",
-        "t0": 0.78,
-        "t1": 1.06
+        "t0": 0.6,
+        "t1": 0.78
        },
        {
         "id": "B059.1.w04",
         "w": "a",
-        "t0": 1.06,
-        "t1": 1.34
+        "t0": 0.78,
+        "t1": 1.06
        },
        {
         "id": "B059.1.w05",
         "w": "different",
-        "t0": 1.34,
-        "t1": 1.42
+        "t0": 1.06,
+        "t1": 1.38
        },
        {
         "id": "B059.1.w06",
         "w": "three.",
-        "t0": 1.42,
+        "t0": 1.38,
         "t1": 1.66
        }
-      ]
+      ],
+      "reasr": "AUDIO-LANE-2238 2026-12-19: re-ASR faster-whisper base.en word timestamps on the played take, shifted so word 1 = first sample above -35 dBFS (shift 0.000 s); onsets are estimates, verify by ear/energy before anchoring a pulse."
      },
      "src": "plans/context/audio/onsets/B059.1.json + assets/audio/voice/placeholder-ravi/B059.1_ravi.wav",
      "gain": 1.2023
@@ -2488,13 +2489,13 @@
     "scene_id": "U6-S2",
     "audio": {
      "take": "assets/audio/voice/placeholder-ravi/B060_ravi.wav",
-     "take_sha256": "c487bb2987548a8e1d8de113738955992f1fcf5e7f166c319a14d334979cdb07",
-     "take_dur_s": 8.273208,
-     "lead_s": 0.25,
-     "tail_s": 0.225979,
+     "take_sha256": "6992142e4a8682221bb3546d081dd65cda9cd5b66cd6433a666cf32f46db440b",
+     "take_dur_s": 8.116875,
+     "lead_s": 0.29,
+     "tail_s": -0.25321,
      "transcript": "Try price, how much a boat can carry, and the time people spend on board. Together, they turn boats with similar uses toward similar directions.",
      "words": {
-      "take_sha256": "c487bb2987548a8e1d8de113738955992f1fcf5e7f166c319a14d334979cdb07",
+      "take_sha256": "6992142e4a8682221bb3546d081dd65cda9cd5b66cd6433a666cf32f46db440b",
       "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
       "fit": {
        "scale": 1.0352,
@@ -2507,156 +2508,158 @@
         "id": "B060.w01",
         "w": "Try",
         "t0": 0.0,
-        "t1": 0.5383
+        "t1": 0.22
        },
        {
         "id": "B060.w02",
         "w": "price,",
-        "t0": 0.5383,
-        "t1": 0.9731
+        "t0": 0.22,
+        "t1": 0.58
        },
        {
         "id": "B060.w03",
         "w": "how",
-        "t0": 1.0973,
-        "t1": 1.6977
+        "t0": 1.0,
+        "t1": 1.16
        },
        {
         "id": "B060.w04",
         "w": "much",
-        "t0": 1.6977,
-        "t1": 1.822
+        "t0": 1.16,
+        "t1": 1.3
        },
        {
         "id": "B060.w05",
         "w": "a",
-        "t0": 1.822,
-        "t1": 1.9255
+        "t0": 1.3,
+        "t1": 1.42
        },
        {
         "id": "B060.w06",
         "w": "boat",
-        "t0": 1.9255,
-        "t1": 2.0704
+        "t0": 1.42,
+        "t1": 1.6
        },
        {
         "id": "B060.w07",
         "w": "can",
-        "t0": 2.0704,
-        "t1": 2.2568
+        "t0": 1.6,
+        "t1": 1.78
        },
        {
         "id": "B060.w08",
         "w": "carry,",
-        "t0": 2.2568,
-        "t1": 2.588
+        "t0": 1.78,
+        "t1": 2.14
        },
        {
         "id": "B060.w09",
         "w": "and",
-        "t0": 2.9607,
-        "t1": 3.0849
+        "t0": 2.14,
+        "t1": 2.5
        },
        {
         "id": "B060.w10",
         "w": "the",
-        "t0": 3.0849,
-        "t1": 3.292
+        "t0": 2.5,
+        "t1": 2.72
        },
        {
         "id": "B060.w11",
         "w": "time",
-        "t0": 3.292,
-        "t1": 3.5404
+        "t0": 2.72,
+        "t1": 3.0
        },
        {
         "id": "B060.w12",
         "w": "people",
-        "t0": 3.5404,
-        "t1": 3.7682
+        "t0": 3.0,
+        "t1": 3.24
        },
        {
         "id": "B060.w13",
         "w": "spend",
-        "t0": 3.7682,
-        "t1": 4.0787
+        "t0": 3.24,
+        "t1": 3.5
        },
        {
         "id": "B060.w14",
         "w": "on",
-        "t0": 4.0787,
-        "t1": 4.2651
+        "t0": 3.5,
+        "t1": 3.66
        },
        {
         "id": "B060.w15",
         "w": "board.",
-        "t0": 4.2651,
-        "t1": 4.4928
+        "t0": 3.66,
+        "t1": 3.92
        },
        {
         "id": "B060.w16",
         "w": "Together,",
-        "t0": 5.0932,
-        "t1": 5.2796
+        "t0": 4.5,
+        "t1": 4.7
        },
        {
         "id": "B060.w17",
         "w": "they",
-        "t0": 5.6936,
-        "t1": 5.735
+        "t0": 4.7,
+        "t1": 5.1
        },
        {
         "id": "B060.w18",
         "w": "turn",
-        "t0": 5.735,
-        "t1": 5.9421
+        "t0": 5.1,
+        "t1": 5.36
        },
        {
         "id": "B060.w19",
         "w": "boats",
-        "t0": 5.9421,
-        "t1": 6.1905
+        "t0": 5.36,
+        "t1": 5.58
        },
        {
         "id": "B060.w20",
         "w": "with",
-        "t0": 6.1905,
-        "t1": 6.439
+        "t0": 5.58,
+        "t1": 5.82
        },
        {
         "id": "B060.w21",
         "w": "similar",
-        "t0": 6.439,
-        "t1": 6.8324
+        "t0": 5.82,
+        "t1": 6.12
        },
        {
         "id": "B060.w22",
         "w": "uses",
-        "t0": 6.8324,
-        "t1": 7.205
+        "t0": 6.12,
+        "t1": 6.52
        },
        {
         "id": "B060.w23",
         "w": "toward",
-        "t0": 7.205,
-        "t1": 7.557
+        "t0": 6.52,
+        "t1": 6.86
        },
        {
         "id": "B060.w24",
         "w": "similar",
-        "t0": 7.557,
-        "t1": 8.0332
+        "t0": 6.86,
+        "t1": 7.28
        },
        {
         "id": "B060.w25",
         "w": "directions.",
-        "t0": 8.0332,
-        "t1": 8.2732
+        "t0": 7.28,
+        "t1": 7.56
        }
-      ]
+      ],
+      "reasr": "AUDIO-LANE-2238 2026-12-19: re-ASR faster-whisper base.en word timestamps on the played take, shifted so word 1 = first sample above -35 dBFS (shift 0.000 s); onsets are estimates, verify by ear/energy before anchoring a pulse."
      },
      "src": "plans/context/audio/onsets/B060.json + assets/audio/voice/placeholder-ravi/B060_ravi.wav",
-     "gain": 1.0268
+     "gain": 1.0268,
+     "overrun_note": "AUDIO-LANE-2238: take file ends 0.253 s after the beat end; speech (-35 dBFS) ends 0.253 s after the beat end. Beat length kept (retiming would move every later beat and stale frame verdicts); the tail plays into the next beat lead."
     },
     "visual": {
      "camera": {
@@ -3434,7 +3437,7 @@
      "take_sha256": "9921a94be700cf3fcc62afba03d5ef1cb0226dfa7151c501421e53ba49ecfa8f",
      "take_dur_s": 7.740625,
      "lead_s": 0.25,
-     "tail_s": 0.2,
+     "tail_s": -0.118938,
      "transcript": "Some boats carry goods. Others are built for sport or patrol. A cruise ship and a houseboat both make room for people to stay aboard.",
      "words": {
       "take_sha256": "9921a94be700cf3fcc62afba03d5ef1cb0226dfa7151c501421e53ba49ecfa8f",
@@ -3598,7 +3601,8 @@
       ]
      },
      "src": "plans/context/audio/onsets/B061.json + assets/audio/voice/placeholder-ravi/B061_ravi.wav",
-     "gain": 0.7595
+     "gain": 0.7595,
+     "overrun_note": "AUDIO-LANE-2238: take file ends 0.119 s after the beat end; speech (-35 dBFS) ends 0.400 s before the beat end. Beat length kept (retiming would move every later beat and stale frame verdicts); the tail plays into the next beat lead."
     },
     "visual": {
      "camera": {
@@ -4189,13 +4193,13 @@
     "scene_id": "U6-S4",
     "audio": {
      "take": "assets/audio/voice/placeholder-ravi/B065_ravi.wav",
-     "take_sha256": "e35ff16695ef12266cc9f4a8b4e2faae9ab9676c5e333f157df8f562ca2c0f1f",
-     "take_dur_s": 6.901125,
+     "take_sha256": "b67e8c033c6fbec95d19c931b540fecb5f8812a2c4393703165dc318c7e80710",
+     "take_dur_s": 7.197333,
      "lead_s": 0.25,
-     "tail_s": 0.239188,
+     "tail_s": -0.46502,
      "transcript": "As we draw closer, the house arrow resolves into a cluster. The direction we followed was its average.",
      "words": {
-      "take_sha256": "e35ff16695ef12266cc9f4a8b4e2faae9ab9676c5e333f157df8f562ca2c0f1f",
+      "take_sha256": "b67e8c033c6fbec95d19c931b540fecb5f8812a2c4393703165dc318c7e80710",
       "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
       "fit": {
        "scale": 0.9971,
@@ -4208,114 +4212,116 @@
         "id": "B065.w01",
         "w": "As",
         "t0": 0.0,
-        "t1": 0.5584
+        "t1": 0.12
        },
        {
         "id": "B065.w02",
         "w": "we",
-        "t0": 0.5584,
-        "t1": 0.7179
+        "t0": 0.12,
+        "t1": 0.22
        },
        {
         "id": "B065.w03",
         "w": "draw",
-        "t0": 0.7179,
-        "t1": 0.9174
+        "t0": 0.22,
+        "t1": 0.42
        },
        {
         "id": "B065.w04",
         "w": "closer,",
-        "t0": 0.9174,
-        "t1": 1.3362
+        "t0": 0.42,
+        "t1": 0.82
        },
        {
         "id": "B065.w05",
         "w": "the",
-        "t0": 1.735,
-        "t1": 1.8746
+        "t0": 1.26,
+        "t1": 1.48
        },
        {
         "id": "B065.w06",
         "w": "house",
-        "t0": 1.8746,
-        "t1": 2.2535
+        "t0": 1.48,
+        "t1": 1.7
        },
        {
         "id": "B065.w07",
         "w": "arrow",
-        "t0": 2.2535,
-        "t1": 2.5925
+        "t0": 1.7,
+        "t1": 2.06
        },
        {
         "id": "B065.w08",
         "w": "resolves",
-        "t0": 2.5925,
-        "t1": 3.1111
+        "t0": 2.06,
+        "t1": 2.6
        },
        {
         "id": "B065.w09",
         "w": "into",
-        "t0": 3.1111,
-        "t1": 3.6694
+        "t0": 2.6,
+        "t1": 3.2
        },
        {
         "id": "B065.w10",
         "w": "a",
-        "t0": 3.6694,
-        "t1": 3.8888
+        "t0": 3.2,
+        "t1": 3.54
        },
        {
         "id": "B065.w11",
         "w": "cluster.",
-        "t0": 3.8888,
-        "t1": 4.2278
+        "t0": 3.54,
+        "t1": 3.84
        },
        {
         "id": "B065.w12",
         "w": "The",
-        "t0": 4.9857,
-        "t1": 5.1053
+        "t0": 4.66,
+        "t1": 4.68
        },
        {
         "id": "B065.w13",
         "w": "direction",
-        "t0": 5.1053,
-        "t1": 5.5042
+        "t0": 4.68,
+        "t1": 5.0
        },
        {
         "id": "B065.w14",
         "w": "we",
-        "t0": 5.5042,
-        "t1": 5.7435
+        "t0": 5.0,
+        "t1": 5.32
        },
        {
         "id": "B065.w15",
         "w": "followed",
-        "t0": 5.7435,
-        "t1": 6.0227
+        "t0": 5.32,
+        "t1": 5.68
        },
        {
         "id": "B065.w16",
         "w": "was",
-        "t0": 6.0227,
-        "t1": 6.4016
+        "t0": 5.68,
+        "t1": 6.08
        },
        {
         "id": "B065.w17",
         "w": "its",
-        "t0": 6.4016,
-        "t1": 6.5611
+        "t0": 6.08,
+        "t1": 6.42
        },
        {
         "id": "B065.w18",
         "w": "average.",
-        "t0": 6.5611,
-        "t1": 6.9011
+        "t0": 6.42,
+        "t1": 6.78
        }
-      ]
+      ],
+      "reasr": "AUDIO-LANE-2238 2026-12-19: re-ASR faster-whisper base.en word timestamps on the played take, shifted so word 1 = first sample above -35 dBFS (shift 0.000 s); onsets are estimates, verify by ear/energy before anchoring a pulse."
      },
      "src": "plans/context/audio/onsets/B065.json + assets/audio/voice/placeholder-ravi/B065_ravi.wav",
-     "gain": 0.9258
+     "gain": 0.9258,
+     "overrun_note": "AUDIO-LANE-2238: take file ends 0.465 s after the beat end; speech (-35 dBFS) ends 0.465 s after the beat end. Beat length kept (retiming would move every later beat and stale frame verdicts); the tail plays into the next beat lead."
     },
     "visual": {
      "camera": {

@@ -2283,14 +2283,14 @@
     "id": "B025",
     "scene_id": "U3-S2",
     "audio": {
-     "take": "assets/audio/voice/placeholder-ravi/B025_runabout_trim_ravi.wav",
-     "take_sha256": "b8a75d785896cfbe699cad49ce30bdcf05fef0da89a3bd71bb7f1812b1138f8b",
-     "take_dur_s": 7.082,
+     "take": "assets/voice/lines/placeholder-ravi/B025_where-would-you-put-a-runabout.wav",
+     "take_sha256": "5dcf784f31ce6c0dec4c9212a5e104bbd3f9171510b3b490a99b1223a6745b1e",
+     "take_dur_s": 7.206542,
      "lead_s": 0.385,
      "tail_s": 0.0,
      "transcript": "And where would you put a runabout? It's a small motorboat, so it belongs on the modern side with the yacht, over toward the smaller boats.",
      "words": {
-      "take_sha256": "b8a75d785896cfbe699cad49ce30bdcf05fef0da89a3bd71bb7f1812b1138f8b",
+      "take_sha256": "5dcf784f31ce6c0dec4c9212a5e104bbd3f9171510b3b490a99b1223a6745b1e",
       "method": "Regenerated 2026-12-13 row 30392 ESC-STAGE-B025-2215: faster-whisper small.en word timestamps on the staged ravi-b025 take alone; onset_beat_local_s = clip at (0.385, beat compartment) + ASR word onset + onset_shift_s anchoring first word to first sample above -35 dBFS (0.055 s). Beat window = compartment timing.src. ASR == locked text WER 0 (26/26, incl. leading 'And'). Corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
       "fit": {
        "scale": 1.0,
@@ -2302,159 +2302,160 @@
         "id": "B025.w01",
         "w": "And",
         "t0": 0.055,
-        "t1": 0.315
+        "t1": 0.275
        },
        {
         "id": "B025.w02",
         "w": "where",
-        "t0": 0.315,
-        "t1": 0.675
+        "t0": 0.275,
+        "t1": 0.635
        },
        {
         "id": "B025.w03",
         "w": "would",
-        "t0": 0.675,
-        "t1": 0.795
+        "t0": 0.635,
+        "t1": 0.755
        },
        {
         "id": "B025.w04",
         "w": "you",
-        "t0": 0.795,
-        "t1": 0.915
+        "t0": 0.755,
+        "t1": 0.855
        },
        {
         "id": "B025.w05",
         "w": "put",
-        "t0": 0.915,
-        "t1": 1.035
+        "t0": 0.855,
+        "t1": 0.995
        },
        {
         "id": "B025.w06",
         "w": "a",
-        "t0": 1.035,
-        "t1": 1.195
+        "t0": 0.995,
+        "t1": 1.135
        },
        {
         "id": "B025.w07",
         "w": "runabout?",
-        "t0": 1.195,
-        "t1": 1.715
+        "t0": 1.135,
+        "t1": 1.615
        },
        {
         "id": "B025.w08",
         "w": "It's",
         "t0": 1.995,
-        "t1": 2.135
+        "t1": 2.115
        },
        {
         "id": "B025.w09",
         "w": "a",
-        "t0": 2.135,
-        "t1": 2.275
+        "t0": 2.115,
+        "t1": 2.215
        },
        {
         "id": "B025.w10",
         "w": "small",
-        "t0": 2.275,
-        "t1": 2.615
+        "t0": 2.215,
+        "t1": 2.555
        },
        {
         "id": "B025.w11",
         "w": "motorboat,",
-        "t0": 2.615,
-        "t1": 3.155
+        "t0": 2.555,
+        "t1": 3.055
        },
        {
         "id": "B025.w12",
         "w": "so",
-        "t0": 3.435,
-        "t1": 3.455
+        "t0": 3.255,
+        "t1": 3.375
        },
        {
         "id": "B025.w13",
         "w": "it",
-        "t0": 3.455,
-        "t1": 3.755
+        "t0": 3.375,
+        "t1": 3.715
        },
        {
         "id": "B025.w14",
         "w": "belongs",
-        "t0": 3.755,
-        "t1": 3.975
+        "t0": 3.715,
+        "t1": 3.895
        },
        {
         "id": "B025.w15",
         "w": "on",
-        "t0": 3.975,
-        "t1": 4.175
+        "t0": 3.895,
+        "t1": 4.115
        },
        {
         "id": "B025.w16",
         "w": "the",
-        "t0": 4.175,
-        "t1": 4.275
+        "t0": 4.115,
+        "t1": 4.215
        },
        {
         "id": "B025.w17",
         "w": "modern",
-        "t0": 4.275,
-        "t1": 4.555
+        "t0": 4.215,
+        "t1": 4.495
        },
        {
         "id": "B025.w18",
         "w": "side",
-        "t0": 4.555,
-        "t1": 4.935
+        "t0": 4.495,
+        "t1": 4.875
        },
        {
         "id": "B025.w19",
         "w": "with",
-        "t0": 4.935,
-        "t1": 5.155
+        "t0": 4.875,
+        "t1": 5.115
        },
        {
         "id": "B025.w20",
         "w": "the",
-        "t0": 5.155,
-        "t1": 5.275
+        "t0": 5.115,
+        "t1": 5.235
        },
        {
         "id": "B025.w21",
         "w": "yacht",
-        "t0": 5.275,
-        "t1": 5.555
+        "t0": 5.235,
+        "t1": 5.475
        },
        {
         "id": "B025.w22",
         "w": "over",
-        "t0": 5.555,
-        "t1": 6.035
+        "t0": 5.475,
+        "t1": 5.955
        },
        {
         "id": "B025.w23",
         "w": "toward",
-        "t0": 6.035,
-        "t1": 6.215
+        "t0": 5.955,
+        "t1": 6.155
        },
        {
         "id": "B025.w24",
         "w": "the",
-        "t0": 6.215,
-        "t1": 6.415
+        "t0": 6.155,
+        "t1": 6.355
        },
        {
         "id": "B025.w25",
         "w": "smaller",
-        "t0": 6.415,
-        "t1": 6.775
+        "t0": 6.355,
+        "t1": 6.675
        },
        {
         "id": "B025.w26",
         "w": "boats.",
-        "t0": 6.775,
-        "t1": 7.035
+        "t0": 6.675,
+        "t1": 6.975
        }
-      ]
+      ],
+      "reasr": "AUDIO-LANE-2238 2026-12-19: re-ASR faster-whisper base.en word timestamps on the played take, shifted so word 1 = first sample above -35 dBFS (shift 0.055 s); onsets are estimates, verify by ear/energy before anchoring a pulse."
      },
      "src": "plans/context/audio/onsets/B025.json + assets/voice/lines/placeholder-ravi/B025_where-would-you-put-a-runabout.wav"
     },
@@ -2574,13 +2575,13 @@
     "scene_id": "U3-S2",
     "audio": {
      "take": "assets/voice/lines/placeholder-ravi/B026_size-and-history.wav",
-     "take_sha256": "0bb18a0bd23332c4061b8edf3b98408e85f89f7b0941b7224740bfd30b406b28",
-     "take_dur_s": 6.246667,
+     "take_sha256": "d081296d0ee2ed5bf34c8729f6178753effe8f360d4ee72118d9d4af30d1a387",
+     "take_dur_s": 5.827833,
      "lead_s": 0.195,
      "tail_s": 0.2,
      "transcript": "On the line, we could arrange these boats by size. On the plane, we can see how they compare both size and history.",
      "words": {
-      "take_sha256": "0bb18a0bd23332c4061b8edf3b98408e85f89f7b0941b7224740bfd30b406b28",
+      "take_sha256": "d081296d0ee2ed5bf34c8729f6178753effe8f360d4ee72118d9d4af30d1a387",
       "method": "Regenerated 2026-12-13 row 30432 ESC-STAGE-B026-2225: word table from the prior faster-whisper ASR of the identical ravi-b026 take (sha256 0bb18a0b, ASR == locked text WER 0, 23/23, no 'in' before 'both', min p 0.922; plans/context/units/unit-03/b026_audio_exec2201.md), shifted by -0.518 s to the new clip at=0.195 (s143 swap-offset-check, lead 0.25 s; energy onset re-measured 0.055 s into take, speech end 6.201 s). Beat window = compartment timing.src. onset_beat_local_s = clip at + ASR word onset + onset_shift_s. Corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
       "fit": {
        "scale": 0.988,
@@ -2592,142 +2593,143 @@
        {
         "id": "B026.w01",
         "w": "On",
-        "t0": 0.0,
-        "t1": 0.4545
+        "t0": 0.055,
+        "t1": 0.195
        },
        {
         "id": "B026.w02",
         "w": "the",
-        "t0": 0.4545,
-        "t1": 0.5533
+        "t0": 0.195,
+        "t1": 0.295
        },
        {
         "id": "B026.w03",
         "w": "line,",
-        "t0": 0.5533,
-        "t1": 0.7509
+        "t0": 0.295,
+        "t1": 0.595
        },
        {
         "id": "B026.w04",
         "w": "we",
-        "t0": 1.067,
-        "t1": 1.2844
+        "t0": 0.855,
+        "t1": 0.955
        },
        {
         "id": "B026.w05",
         "w": "could",
-        "t0": 1.2844,
-        "t1": 1.4622
+        "t0": 0.955,
+        "t1": 1.095
        },
        {
         "id": "B026.w06",
         "w": "arrange",
-        "t0": 1.4622,
-        "t1": 1.7981
+        "t0": 1.095,
+        "t1": 1.415
        },
        {
         "id": "B026.w07",
         "w": "these",
-        "t0": 1.7981,
-        "t1": 2.0155
+        "t0": 1.415,
+        "t1": 1.615
        },
        {
         "id": "B026.w08",
         "w": "boats",
-        "t0": 2.0155,
-        "t1": 2.1933
+        "t0": 1.615,
+        "t1": 1.775
        },
        {
         "id": "B026.w09",
         "w": "by",
-        "t0": 2.1933,
-        "t1": 2.3909
+        "t0": 1.775,
+        "t1": 1.975
        },
        {
         "id": "B026.w10",
         "w": "size.",
-        "t0": 2.3909,
-        "t1": 2.6478
+        "t0": 1.975,
+        "t1": 2.175
        },
        {
         "id": "B026.w11",
         "w": "On",
-        "t0": 3.1813,
-        "t1": 3.3789
+        "t0": 2.775,
+        "t1": 2.795
        },
        {
         "id": "B026.w12",
         "w": "the",
-        "t0": 3.3789,
-        "t1": 3.4777
+        "t0": 2.795,
+        "t1": 2.875
        },
        {
         "id": "B026.w13",
         "w": "plane,",
-        "t0": 3.4777,
-        "t1": 3.6753
+        "t0": 2.875,
+        "t1": 3.095
        },
        {
         "id": "B026.w14",
         "w": "we",
-        "t0": 3.8926,
-        "t1": 4.031
+        "t0": 3.375,
+        "t1": 3.475
        },
        {
         "id": "B026.w15",
         "w": "can",
-        "t0": 4.031,
-        "t1": 4.1495
+        "t0": 3.475,
+        "t1": 3.575
        },
        {
         "id": "B026.w16",
         "w": "see",
-        "t0": 4.1495,
-        "t1": 4.4261
+        "t0": 3.575,
+        "t1": 3.735
        },
        {
         "id": "B026.w17",
         "w": "how",
-        "t0": 4.4261,
-        "t1": 4.5842
+        "t0": 3.735,
+        "t1": 3.875
        },
        {
         "id": "B026.w18",
         "w": "they",
-        "t0": 4.5842,
-        "t1": 4.6633
+        "t0": 3.875,
+        "t1": 3.975
        },
        {
         "id": "B026.w19",
         "w": "compare,",
-        "t0": 4.6633,
-        "t1": 4.9201
+        "t0": 3.975,
+        "t1": 4.235
        },
        {
         "id": "B026.w20",
         "w": "both",
-        "t0": 5.1572,
-        "t1": 5.256
+        "t0": 4.235,
+        "t1": 4.595
        },
        {
         "id": "B026.w21",
         "w": "size",
-        "t0": 5.256,
-        "t1": 5.6315
+        "t0": 4.595,
+        "t1": 4.855
        },
        {
         "id": "B026.w22",
         "w": "and",
-        "t0": 5.6315,
-        "t1": 6.0267
+        "t0": 4.855,
+        "t1": 5.235
        },
        {
         "id": "B026.w23",
         "w": "history.",
-        "t0": 6.0267,
-        "t1": 6.2466
+        "t0": 5.235,
+        "t1": 5.595
        }
-      ]
+      ],
+      "reasr": "AUDIO-LANE-2238 2026-12-19: re-ASR faster-whisper base.en word timestamps on the played take, shifted so word 1 = first sample above -35 dBFS (shift 0.055 s); onsets are estimates, verify by ear/energy before anchoring a pulse."
      },
      "src": "plans/context/audio/onsets/B026.json + assets/voice/lines/placeholder-ravi/B026_size-and-history.wav",
      "pause_after_s": 0.458333
