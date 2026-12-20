@@ -1,0 +1,17 @@
+session_id: prod-20261219-2310-4075fad7
+23:09:11 step 1 RUN date; ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/core/jobs/lane_wake.py plans/hq/asks.py
+23:09:11 step 1 EXIT 0 stamp 20261219-2309, files present
+23:09:20 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md; git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+23:09:27 step 2 EXIT 0 OPS-LANE-WAKEUP v15 read; fetch exit 0 head f13c7d56222
+23:10:00 step 3 RUN python3 plans/hq/asks.py seen/open/lens --job sz-prod-lane-tldr; ls lane_wakeup/Production
+23:10:03 step 3 EXIT 0 seen ok; 42 open asks all REPEATED; lens growth; previous 2302 paired resp present
+23:10:20 step 4 RUN read plans/hq/lane_wakeup/Production/20261219-2302.md
+23:10:20 step 4 EXIT 0 previous picked ASSET-ADOPT-U8T-ravi-R19 test, production caught up
+23:10:51 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2310 --side ravi --run-kind production --claim
+23:11:00 step 5 EXIT 4 NONE claimable; SKIPPED ASSET-PLAN-U6-noema-R24 side; CLAIM REFUSED ASSET-PLAN-U6-ravi-R24 SKILL/STYLE FLOOR LINT ASSET-PLAN.skill.md:5; resp-debt 6 oldest 20261218-0110
+23:11:20 step 6 RUN census plans/job_instances/*.md lifecycle by run_kind
+23:11:22 step 6 EXIT 0 production DONE267 HELD8 CLAIMABLE0 SUBMITTED0; test CLAIMABLE2 IN_REVIEW2 (ASSET-ADOPT-U8T pair R19); PENDING0
+23:11:40 step 7 RUN sed ASSET-PLAN.skill.md; grep R24 front matter; tail asks.jsonl
+23:11:41 step 7 EXIT 0 decision line cites C415/D40 but lint refuses; same flaw already A-1584 (Context 2305), no duplicate ask
+DECIDE picked none caught up on production; graduation blocked by skill lint on R24, route via actions
+23:12:19 step 8 RUN write TLDR 20261219-2310.md; jobcommit TLDR-P2310

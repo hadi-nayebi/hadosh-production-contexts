@@ -1,0 +1,16 @@
+session_id: ctx-worker-20261219-2305-9e7f
+23:05:08 step 1 RUN read OPS-LANE-WAKEUP v15 + previous 2259 wakeup/resp/log
+23:05:08 step 1 EXIT 0 type v15 read; prev 2259 critique R23 invalidated, resp accept
+23:05:42 step 2 RUN git fetch muse/sz-jobs + asks seen/open/lens
+23:06:28 step 2 EXIT 0 fetch ok asks 48 open all REPEATED lens growth
+23:06:28 step 3 RUN lane_wake.py --lane Context --worker Context-2305 --side ravi --claim
+23:07:02 step 3 EXIT 5 CRITIQUE-STALE ASSET-PLAN-U6-noema-R24 pass2 already recorded pass0 owed; rerun claim per picker
+23:07:02 step 4 RUN lane_wake.py --lane Context --worker Context-2305 --side ravi --claim (rerun)
+23:07:44 step 4 EXIT 4 NONE claimable R24 pair CLAIM REFUSED skill floor lint ASSET-PLAN.skill.md:5 unsourced decision; SKIPPED ASSET-ADOPT-U8T-ravi-R19 side_review, AB-SPEC-U01-ravi-R2 review_claim TestB
+23:07:44 step 5 RUN census lifecycles + skill line5 + R24 front matter
+23:08:21 step 5 EXIT 0 census DONE908 CLAIMABLE2 SUBMITTED1 IN_REVIEW2 HELD18; skill line5 decision cites C415 D40 but lint refuses
+23:08:21 step 6 RUN asks.py add LANE ASSET-PLAN skill floor-lint blocks R24 pair
+23:08:25 DECIDE rerun claim after CRITIQUE-STALE per picker instruction; picked none after exit4, no hand-pick
+23:08:30 step 6 EXIT 0 asks A-1584 LANE skill-lint + A-1585 MINT mint-ahead added
+23:08:30 step 7 RUN write TLDR 2305 + jobcommit TLDR-2305
+23:09:44 step 7 EXIT 0 TLDR written jobcommit queued TLDR-2305

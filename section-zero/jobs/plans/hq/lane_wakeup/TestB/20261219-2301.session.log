@@ -1,0 +1,22 @@
+session_id: testb-worker-2301-1797739301
+23:01:56 step 1 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+23:01:56 step 1 EXIT 0 asks seen
+23:01:56 step 2 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+23:01:58 step 2 EXIT 0 asks open
+23:01:58 step 3 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+23:01:58 step 3 EXIT 0 lens
+23:02:08 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2301 --side ravi --claim
+23:03:04 step 4 EXIT 5 critique fallback ASSET-ADOPT-U8T-ravi-R19 pass2 owed, resp-debt 12
+23:03:04 DECIDE do critique pass2 then re-claim, per picker
+23:03:04 step 5 RUN python3 plans/core/jobs/mint_critique.py audit --ids ASSET-ADOPT-U8T-ravi-R19
+23:03:40 step 5 EXIT 0 audit PENDING p1 clean; inputs exist pdf sha df2a23d2 evidence 22a8ff35 registry entry absent; file already shows pass2 note (race)
+23:03:40 step 6 RUN mint_critique record pass2 fallback clean
+23:03:51 step 6 EXIT 1 pass2 already recorded race A-1044
+23:03:51 step 7 RUN lane_wake claim again
+23:04:57 step 7 EXIT 0 REVIEW AB-SPEC-U01-ravi-R2
+23:04:57 step 8 RUN jobs.py review-claim AB-SPEC-U01-ravi-R2 --by TestB-agent
+23:06:57 step 8 EXIT 0 review-claim queued ENG-review-claim-23050113
+23:06:57 step 9 RUN deliverable checks + source pins
+23:06:57 step 9 EXIT 0 checks 2/2 pins 3/3 match sample5 0 wrong
+23:06:57 DECIDE recommend yes; side_review evidence generic abcdef12 is respond finding not output fault
+23:08:05 step 10 RUN jobcommit TLDR-B2301

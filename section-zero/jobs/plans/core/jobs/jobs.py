@@ -1052,6 +1052,83 @@ def write(path, fm, body):
         _fv = fm.get("pages_files")
         if _fv is not None and _fv != "" and not (isinstance(_fv, list) and all(isinstance(_x, str) and _x.strip() for _x in _fv)):
             raise SystemExit(f"{fm.get('instance_id')}: pages_files {_fv!r} is not a path list \u2014 checks open each fill raw, so garbage crashes or voids the input proof; restamp it at mint or clear it so the path mark is readable")
+    # GAPS-2136 C314/C110: threshold/count marks readable at write().
+    # Census 2026-12-19 21:36: 1318 instances DONE901 HELD20
+    # IN_REVIEW2; min_caption_px 139 (9/36), comp/halo/seam/inset
+    # 116 each (0.5/0.15/0.45/0.75), panels_per_page 134,
+    # max_balloons 68 (1 digit-string), unit_num digit-string 37, max_panels 68, panel_count
+    # 61, pdf_pages 45, image_min_w/h/std 89, image_min_px 37
+    # [1920,1080], allowed_pages 27 "all", panel_lettering_max_rows
+    # 26 (0), unit_num 111 -- clean by convention only. Planted
+    # write() garbage in each landed 19/19: cal_verdict compares
+    # comp/halo/seam/inset raw, lettering/panel checks compare
+    # min_caption_px/max_balloons/max_panels raw, so a string
+    # crashes or a 0/negative/over-1 threshold fakes the proof
+    # (stream 3 pickup, 4 review). C314 already PARTIAL.
+    # Absent/None/empty allowed; max_balloons digit-string legacy
+    # stays readable. Repair = restamp at mint or clear.
+    if isinstance(fm, dict) and "lifecycle" in fm:
+        for _tk in ("min_caption_px", "panels_per_page", "max_panels",
+                    "panel_count", "pdf_pages", "image_min_w",
+                    "image_min_h", "image_min_std"):
+            _tv = fm.get(_tk)
+            if _tv is not None and _tv != "" and not (isinstance(_tv, int) and not isinstance(_tv, bool) and _tv > 0):
+                raise SystemExit(f"{fm.get('instance_id')}: {_tk} {_tv!r} is not a positive integer \u2014 panel/PDF checks compare it raw, so garbage fakes or voids the threshold/count proof; restamp it at mint or clear it so the mark is readable")
+        for _tk in ("max_balloons", "unit_num"):
+            _tv = fm.get(_tk)
+            if _tv is not None and _tv != "" and not ((isinstance(_tv, int) and not isinstance(_tv, bool) and _tv > 0) or (isinstance(_tv, str) and _tv.strip().isdigit() and int(_tv) > 0)):
+                raise SystemExit(f"{fm.get('instance_id')}: {_tk} {_tv!r} is not a positive integer \u2014 checks compare it raw, so garbage fakes or voids the threshold proof; restamp it at mint or clear it so the mark is readable")
+        _tv = fm.get("panel_lettering_max_rows")
+        if _tv is not None and _tv != "" and not (isinstance(_tv, int) and not isinstance(_tv, bool) and _tv >= 0):
+            raise SystemExit(f"{fm.get('instance_id')}: panel_lettering_max_rows {_tv!r} is not a non-negative integer \u2014 lettering checks compare it raw, so garbage fakes or voids the row proof; restamp it at mint or clear it so the mark is readable")
+        for _tk in ("comp_min", "halo_max", "seam_max", "inset_max"):
+            _tv = fm.get(_tk)
+            if _tv is not None and _tv != "" and not (isinstance(_tv, (int, float)) and not isinstance(_tv, bool) and 0 <= _tv <= 1):
+                raise SystemExit(f"{fm.get('instance_id')}: {_tk} {_tv!r} is not a fraction in [0,1] \u2014 cal_verdict compares it raw, so garbage fakes or voids the calibration proof; restamp it at mint or clear it so the mark is readable")
+        _tv = fm.get("image_min_px")
+        if _tv is not None and _tv != "" and not (isinstance(_tv, list) and len(_tv) == 2 and all(isinstance(_x, int) and not isinstance(_x, bool) and _x > 0 for _x in _tv)):
+            raise SystemExit(f"{fm.get('instance_id')}: image_min_px {_tv!r} is not [width,height] positive integers \u2014 image checks compare it raw, so garbage fakes or voids the size proof; restamp it at mint or clear it so the mark is readable")
+        _tv = fm.get("allowed_pages")
+        if _tv is not None and _tv != "" and not (_tv == "all" or (isinstance(_tv, list) and all(isinstance(_x, int) and not isinstance(_x, bool) and _x > 0 for _x in _tv))):
+            raise SystemExit(f"{fm.get('instance_id')}: allowed_pages {_tv!r} is not 'all' or a list of positive page numbers \u2014 page checks read it raw, so garbage fakes or voids the page proof; restamp it at mint or clear it so the mark is readable")
+    # GAPS-2236b C314/C110: id-list / reference marks readable at
+    # write(). Census 2026-12-19 22:36: 1330 instances;
+    # standards_ids 175 string, prev_segment 158, rule_ids/
+    # fix_type_ids/banned_fonts 147/147/139 string lists,
+    # drafted_by 116, style_category 116 dict, prompt_strike 78,
+    # silent_panel_ids 64, segment_ids 61, legibility_instance 57,
+    # reassign_check_evidence 48, medium 43, neighbours 36,
+    # conditional_targets 17 dict list, stamp_instance 16,
+    # reverted_reviews 4 dict list -- clean by convention only,
+    # none named in this file. Planted write() garbage in each
+    # landed 21/21: legibility/cal checks iterate rule_ids/
+    # banned_fonts/silent_panel_ids raw and compare standards_ids,
+    # so a string iterates per-character and garbage entries fake
+    # or void the proof (stream 3 pickup, 4 review). C314 already
+    # PARTIAL. Absent/None/empty allowed. Repair = restamp at
+    # mint or clear.
+    if isinstance(fm, dict) and "lifecycle" in fm:
+        for _ik in ("rule_ids", "fix_type_ids", "banned_fonts",
+                    "silent_panel_ids", "segment_ids", "prompt_strike",
+                    "reassign_check_evidence"):
+            _iv = fm.get(_ik)
+            if _iv is not None and _iv != "" and not (isinstance(_iv, list) and all(isinstance(_x, str) and _x.strip() for _x in _iv)):
+                raise SystemExit(f"{fm.get('instance_id')}: {_ik} {_iv!r} is not a list of non-empty id strings \u2014 checks iterate it raw, so a string iterates per-character and garbage fakes or voids the proof; restamp it at mint or clear it so the mark is readable")
+        for _ik in ("standards_ids", "drafted_by", "medium",
+                    "neighbours", "legibility_instance",
+                    "stamp_instance", "prev_segment"):
+            _iv = fm.get(_ik)
+            if _iv is not None and _iv != "" and not (isinstance(_iv, str) and _iv.strip()):
+                raise SystemExit(f"{fm.get('instance_id')}: {_ik} {_iv!r} is not a reference string \u2014 checks compare it raw, so garbage fakes or voids the reference proof; restamp it at mint or clear it so the mark is readable")
+        _iv = fm.get("style_category")
+        if _iv is not None and _iv != "" and not (isinstance(_iv, dict) and all(isinstance(_k, str) and _k.strip() and isinstance(_x, str) and _x.strip() for _k, _x in _iv.items())):
+            raise SystemExit(f"{fm.get('instance_id')}: style_category {_iv!r} is not a unit->category string map \u2014 style checks read it raw, so garbage fakes or voids the style proof; restamp it at mint or clear it so the mark is readable")
+        _iv = fm.get("conditional_targets")
+        if _iv is not None and _iv != "" and not (isinstance(_iv, list) and all(isinstance(_x, dict) and all(isinstance(_x.get(_f), str) and _x.get(_f).strip() for _f in ("path", "evidence_file", "present_if_regex") if _f in _x) and "path" in _x for _x in _iv)):
+            raise SystemExit(f"{fm.get('instance_id')}: conditional_targets {_iv!r} is not a list of {{path,evidence_file,present_if_regex}} records \u2014 final checks open each raw, so garbage fakes or voids the target proof; restamp it at mint or clear it so the mark is readable")
+        _iv = fm.get("reverted_reviews")
+        if _iv is not None and _iv != "" and not (isinstance(_iv, list) and all(isinstance(_x, dict) and all(isinstance(_x.get(_f), str) and _x.get(_f).strip() for _f in ("by", "verdict", "evidence", "at") if _f in _x) and "by" in _x for _x in _iv)):
+            raise SystemExit(f"{fm.get('instance_id')}: reverted_reviews {_iv!r} is not a list of verdict-stamp records \u2014 review history reads it raw, so garbage fakes or voids the revert proof; restamp it or clear it so the mark is readable")
     # GAPS-0036 C110: unknown lifecycle never lands through the engine.
     # Census 2026-12-18 00:36: 1021 instances, 1 PUSH80-BUILT
     # (PDF-ASSEMBLE-U11-ravi-PUSH80, hand-written) -- no OK_NEXT exit, so
@@ -2962,7 +3039,13 @@ S256_TOOL_KEYS = {"asset_checks.py counted-bind": ("standards_sha",),
                   # S1MINT-1555: pdf_checks apply-diff requires --before-sha
                   # full 64-hex sha256 (sha256(before-file) == before-sha);
                   # refusing it made PDF-APPLY unmintable.
-                  "pdf_checks.py apply-diff": ("before_sha",)}
+                  "pdf_checks.py apply-diff": ("before_sha",),
+                  # ASSET-PLAN R22/R23 (2026-12-19 mint stream): plan_check
+                  # binds transcript_sha as a sha256 prefix of the transcript
+                  # bytes (12-64 hex header), so the full 64-hex sha256 is
+                  # the whole C54 resolve-pin; mint refusing it left only the
+                  # 16-hex prefix, which C54 flags as a half pair.
+                  "plan_check.py": ("transcript_sha",)}
 
 def s256_keys(tfm):
     """*_sha keys the type's deliverable checks compare as full sha256 (64 hex); every other
@@ -5160,6 +5243,40 @@ def selftest():
     assert not os.path.exists(_wp42); ok += 1  # refusals wrote nothing
     write(_wp42, dict(_own, side="ravi", run_kind="test", draft_file="plans/x/draft.json", unit_dir="plans/context/units/unit-09", image_files='["a.png"]', pages_files=[], provenance_files=["a.provenance.json"]), "body"); ok += 1  # path marks land
     write(_wp42, dict(_own, side="ravi", run_kind="test", draft_file=None, unit_dir="", image_files=None), "body"); ok += 1  # absent/None/empty lands
+    # GAPS-2136 C314/C110: threshold/count marks readable at write()
+    _wp43 = os.path.join(_tf.mkdtemp(), "THRESHMARK.md")
+    for _bad in ({"min_caption_px": "9"}, {"min_caption_px": 0},
+                 {"comp_min": "0.5"}, {"comp_min": 2}, {"halo_max": -1},
+                 {"seam_max": True}, {"inset_max": []},
+                 {"panels_per_page": "4"}, {"max_balloons": 0},
+                 {"max_panels": 1.5}, {"panel_count": "10"},
+                 {"pdf_pages": -3}, {"image_min_w": "1920"},
+                 {"image_min_px": "1920x1080"}, {"image_min_px": [1920]},
+                 {"allowed_pages": 123}, {"allowed_pages": "some"},
+                 {"panel_lettering_max_rows": -1}, {"unit_num": "x"}):
+        ok += expect_fail(write, _wp43, dict(_own, side="ravi", run_kind="test", **_bad), "body")  # garbage threshold refused
+    assert not os.path.exists(_wp43); ok += 1  # refusals wrote nothing
+    write(_wp43, dict(_own, side="ravi", run_kind="test", min_caption_px=9, comp_min=0.5, halo_max=0.15, seam_max=0.45, inset_max=0.75, panels_per_page=4, max_balloons="2", max_panels=3, panel_count=10, pdf_pages=16, image_min_w=1920, image_min_h=1080, image_min_std=12, image_min_px=[1920, 1080], allowed_pages="all", panel_lettering_max_rows=0, unit_num="9"), "body"); ok += 1  # threshold marks land (incl legacy digit-string)
+    write(_wp43, dict(_own, side="ravi", run_kind="test", min_caption_px=None, comp_min="", allowed_pages=None), "body"); ok += 1  # absent/None/empty lands
+    # GAPS-2236b C314/C110: id-list/reference marks readable at write()
+    _wp44 = os.path.join(_tf.mkdtemp(), "IDLISTMARK.md")
+    for _bad in ({"rule_ids": "V5"}, {"rule_ids": [123]},
+                 {"fix_type_ids": {}}, {"banned_fonts": [None]},
+                 {"silent_panel_ids": "S1:P1"}, {"segment_ids": [1]},
+                 {"prompt_strike": "x"}, {"reassign_check_evidence": [{}]},
+                 {"standards_ids": ["T1"]}, {"drafted_by": 123},
+                 {"medium": []}, {"neighbours": {}},
+                 {"legibility_instance": 5}, {"stamp_instance": True},
+                 {"prev_segment": 9}, {"style_category": []},
+                 {"style_category": {"unit-01": 5}},
+                 {"conditional_targets": "x"},
+                 {"conditional_targets": [{"path": 5}]},
+                 {"reverted_reviews": "yes"},
+                 {"reverted_reviews": [{"by": 5}]}):
+        ok += expect_fail(write, _wp44, dict(_own, side="ravi", run_kind="test", **_bad), "body")  # garbage id-list refused
+    assert not os.path.exists(_wp44); ok += 1  # refusals wrote nothing
+    write(_wp44, dict(_own, side="ravi", run_kind="test", rule_ids=["V5"], fix_type_ids=["PDF-PANEL-IMAGE"], banned_fonts=["Helvetica"], silent_panel_ids=["S1:P1"], segment_ids=["S1"], prompt_strike=[], reassign_check_evidence=["check x exit 0"], standards_ids="T1 V5", drafted_by="Noema v11", medium="pdf", neighbours="unit-09=x.pdf@abc", legibility_instance="PDF-LEGIBILITY-U1-ravi-R1", stamp_instance="PDF-FINAL100-U1-ravi-R1", prev_segment="none", style_category={"unit-01": "WORKSHOP"}, conditional_targets=[{"path": "plans/shared/approved_units/unit-10.pdf", "evidence_file": "plans/context/units/unit-10/STAMPS.md", "present_if_regex": "FINAL"}], reverted_reviews=[{"by": "Context-agent", "verdict": "yes", "evidence": "rerun exit 0", "at": "2026-12-19T00:00:00+00:00"}]), "body"); ok += 1  # id-list marks land
+    write(_wp44, dict(_own, side="ravi", run_kind="test", rule_ids=None, standards_ids="", style_category=None), "body"); ok += 1  # absent/None/empty lands
     # C208 mint bind plants: reviewer-role round naming chain_makers in
     # do_not_pick_when refuses empty/absent at mint, passes with makers;
     # reviewer type declaring it in instance_fill (LEGIBILITY shape)
@@ -6088,6 +6205,7 @@ def selftest():
     assert s256_keys({"deliverables": [{"check": "python3 plans/core/jobs/asset_checks.py counted-bind plans/job_instances/<instance_id>.md <provenance_file> --standards <standards_file>"}]}) == {"standards_sha"}; ok += 1
     assert s256_keys({"deliverables": [{"check": "python3 plans/core/jobs/pdf_checks.py context <context_pack> --unit <scope.unit>"}]}) == set(); ok += 1
     assert s256_keys({"deliverables": [{"check": "test \"$(sha256sum < <pdf_file> | cut -c1-64)\" = <pdf_sha>"}]}) == {"pdf_sha"}; ok += 1
+    assert s256_keys({"deliverables": [{"check": "python3 plans/core/jobs/plan_check.py <asset_plan> --expect-transcript-sha <transcript_sha>"}]}) == {"transcript_sha"}; ok += 1  # ASSET-PLAN R23 C54 whole pair
     # UNBLOCK-2210: mint audit gate + self-id gate planted cases
     assert self_id_refusals("OPS-LANE-RESPOND-ravi-R11", {"type_id": "OPS-LANE-RESPOND", "deliverables": [{"path": "plans/hq/lane_wakeup/Forward/TEST-OPS-LANE-RESPOND-ravi-R8-resp.md"}]}); ok += 1
     assert not self_id_refusals("OPS-LANE-RESPOND-ravi-R11", {"type_id": "OPS-LANE-RESPOND", "deliverables": [{"path": "plans/hq/lane_wakeup/Forward/TEST-OPS-LANE-RESPOND-ravi-R11-resp.md", "check": "test -f plans/hq/lane_wakeup/Forward/OPS-LANE-WAKEUP-ravi-R9.md"}]}); ok += 1

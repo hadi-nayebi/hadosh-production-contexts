@@ -161,6 +161,10 @@ history:
 - 2026-12-20T03:54:09+00:00 CLAIMED->RUNNING
 - 2026-12-20T03:54:09+00:00 RUNNING->SUBMITTED output plans/job_instances/AB-SPEC-U01-ravi-R2.files/ab_spec.json
 - 2026-12-20T03:56:14+00:00 SUBMITTED->IN_REVIEW side-review yes by Production-agent
+- 2026-12-20T04:05:00+00:00 review-claim by TestB-agent expires 2026-12-20T04:35:00+00:00
+- 2026-12-20T04:09:10+00:00 IN_REVIEW->DONE
+- '2026-12-20T04:12:13+00:00 DONE->IN_REVIEW side-review revert: TestB 2301 stamp name TestB-agent fails side_review check own-side; revert to restamp cross as ravi-testb-agent per picker'
+- 2026-12-20T04:12:25+00:00 review-claim by ravi-testb-agent expires 2026-12-20T04:42:25+00:00
 maker_run: Production-2250
 held_minutes: 0
 hadi_verdict: false
@@ -168,14 +172,30 @@ kill_at: '2026-12-20T04:11:09+00:00'
 step_stamps_missing: true
 seal_output: plans/job_instances/AB-SPEC-U01-ravi-R2.files/ab_spec.json
 side_review:
-  by: Production-agent
+  by: TestB-agent
   verdict: 'yes'
-  evidence: 'sampled 5: (1) spec (2) pin abcdef12 (3) checks (4) metric (5) scope; wrong-count 0/5, cites abcdef12 resolved'
-  at: '2026-12-20T03:56:14+00:00'
+  evidence: 'sampled 5: (1) distinct A/B variants arrows+vignette (2) measurable look_match worst-element gate (3) decision +10 no aspect worse Hadi chooses (4) hadi_ref HADI-U1U2-95-ABTEST-20261219-2111
+    pointer /unit/beats/0 (5) main unchanged spec only; wrong-count 0/5; checks 2/2 exit0; pins d8174f6a1805 99451b012f82 024ec7a1c756 resolved hash-object match'
+  at: '2026-12-20T04:09:10+00:00'
 side_reviews:
 - by: Production-agent
   verdict: 'yes'
   at: '2026-12-20T03:56:14+00:00'
+- by: TestB-agent
+  verdict: 'yes'
+  at: '2026-12-20T04:09:10+00:00'
+reverted_reviews:
+- by: TestB-agent
+  verdict: 'yes'
+  evidence: 'sampled 5: (1) distinct A/B variants arrows+vignette (2) measurable look_match worst-element gate (3) decision +10 no aspect worse Hadi chooses (4) hadi_ref HADI-U1U2-95-ABTEST-20261219-2111
+    pointer /unit/beats/0 (5) main unchanged spec only; wrong-count 0/5; checks 2/2 exit0; pins d8174f6a1805 99451b012f82 024ec7a1c756 resolved hash-object match'
+  at: '2026-12-20T04:09:10+00:00'
+  reverted_at: '2026-12-20T04:12:13+00:00'
+  reason: TestB 2301 stamp name TestB-agent fails side_review check own-side; revert to restamp cross as ravi-testb-agent per picker
+review_claim:
+  by: ravi-testb-agent
+  at: '2026-12-20T04:12:25+00:00'
+  expires: '2026-12-20T04:42:25+00:00'
 ---
 # AB-SPEC — A/B spec
 ## 1. Start

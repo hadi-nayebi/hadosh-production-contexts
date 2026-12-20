@@ -1,0 +1,10 @@
+session_id: ctx-worker-20261219-2312-a41c
+23:12:31 step 1 RUN git fetch muse/sz-jobs + asks seen/open/lens + read OPS-LANE-WAKEUP v15 + prev 2305 pair
+23:12:32 step 1 EXIT 0 fresh f13c7d56222; 50 open asks; lens communication
+23:12:32 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2312 --side ravi --claim
+23:12:58 step 2 EXIT 4 lane_wake output in scratch
+23:13:05 step 3 RUN census lifecycle counts + SUBMITTED/IN_REVIEW list
+23:13:09 step 3 EXIT 0 census done
+23:13:33 DECIDE picked none exit4 same skill-lint block A-1584; no new ask, A-1585 covers mint-ahead
+23:13:33 step 4 RUN python3 plans/context/jobcommit.py TLDR-2312 wakeup --files TLDR+log+asks --author ravi
+23:13:37 step 4 EXIT 0 jobcommit queued TLDR-2312

@@ -3856,14 +3856,15 @@
    "definition": "Noema owns object quality, abstraction and compartments; Ravi owns supervising.",
    "source": "Hadi 12:40",
    "where": "D30",
-   "status": "DESCRIBED-ONLY",
-   "evidence": "rechecked 2026-12-19 10:36 fresh git 00ae525417 (glossary_link since 14:42Z no failures, PIPELINE.md stale 11:54Z claimable2 noema/0 ravi awaiting3 stars58/505, no new Hadi msg HADI_SHARED last 22:41, C208 anchor hole noted n-3155), status holds; rechecked 2026-12-19 11:36 fresh git ba506564f6 (glossary_link since 15:36Z no failures, PIPELINE.md stale 11:54Z claimable2 noema/0 ravi awaiting3 stars58/505, no new Hadi message in HADI_SHARED), status holds; rechecked 2026-12-19 16:36 fresh git 4925b26897d (glossary_link since 20:36Z no failures, demand ready 0+0 running 0/0 waiting-review 4+4 stars 58, census 16:33 Ravi 16 whole-video 27.2%), status holds",
+   "status": "IMPLEMENTED",
+   "evidence": "2026-12-19 23:04 fresh git muse/sz-jobs 4e0d4a04c41: core/jobs/supervision_check.py landed 12444B, orch_wake SUPERVISION block + sprint cron runs --line, planted selftest PASS, live 8 correct/3 incorrect with named fixes (R-154)",
    "aliases": "",
    "id": "C274",
-   "last_checked": "2026-12-19T16:40",
+   "last_checked": "2026-12-19T23:05",
    "spec_rules": [
     "R-154"
-   ]
+   ],
+   "last_checked_by": "ravi r-2368"
   },
   {
    "term": "Three layers per side",
@@ -6359,14 +6360,15 @@
    "definition": "Ravi's core responsibility is leaving zero bottlenecks and delivering on time, doing everything needed to minimise waiting; report work pauses when it competes with a delivery deadline.",
    "source": "Hadi 2026-12-17 22:32: \"Your core responsibility is to leave zero bottlenecks... deliver on time\"; 22:35 pause report jobs until 23:30 (done, resumed 23:30).",
    "where": "AGENTS/SOUL/IDENTITY; sprint allocation; deadline mode in wakeup jobs",
-   "status": "DESCRIBED-ONLY",
-   "evidence": "rechecked 2026-12-19 10:36 fresh git 00ae525417 (glossary_link since 14:42Z no failures, PIPELINE.md stale 11:54Z claimable2 noema/0 ravi awaiting3 stars58/505, no new Hadi msg HADI_SHARED last 22:41, C208 anchor hole noted n-3155), status holds; rechecked 2026-12-19 11:36 fresh git ba506564f6 (glossary_link since 15:36Z no failures, PIPELINE.md stale 11:54Z claimable2 noema/0 ravi awaiting3 stars58/505, no new Hadi message in HADI_SHARED), status holds; rechecked 2026-12-19 16:36 fresh git 4925b26897d (glossary_link since 20:36Z no failures, demand ready 0+0 running 0/0 waiting-review 4+4 stars 58, census 16:33 Ravi 16 whole-video 27.2%), status holds",
+   "status": "PARTIAL",
+   "evidence": "2026-12-19 23:02 fresh git muse/sz-jobs 4e0d4a04c41: hq/deadline_gate.py+DEADLINE.json+DEADLINE_MODE.md landed, selftest 19/19, report jobs REFUSE under active deadline, mint/pickup ALLOW, A-616 closed; cron hook wiring owed, PARTIAL",
    "aliases": "",
    "id": "C450",
    "spec_rules": [
     "R-112"
    ],
-   "last_checked": "2026-12-19T16:40"
+   "last_checked": "2026-12-19T23:03",
+   "last_checked_by": "ravi r-2368"
   },
   {
    "term": "PDFs made only by graduated jobs",
@@ -6591,13 +6593,13 @@
    "source": "Hadi 2026-12-18 22:34: \"When I can see the PDFs for all the versions that you are working\"",
    "where": "main-chat delivery per version; section-zero-pdfs-ravi/unit-NN STATUS.json",
    "status": "PARTIAL",
-   "evidence": "rechecked 2026-12-19 10:36 fresh git 00ae525417 (glossary_link since 14:42Z no failures, PIPELINE.md stale 11:54Z claimable2 noema/0 ravi awaiting3 stars58/505, no new Hadi msg HADI_SHARED last 22:41, C208 anchor hole noted n-3155), status holds; rechecked 2026-12-19 11:36 fresh git ba506564f6 (glossary_link since 15:36Z no failures, PIPELINE.md stale 11:54Z claimable2 noema/0 ravi awaiting3 stars58/505, no new Hadi message in HADI_SHARED), status holds; rechecked 2026-12-19 16:36 fresh git 4925b26897d (glossary_link since 20:36Z no failures, demand ready 0+0 running 0/0 waiting-review 4+4 stars 58, census 16:33 Ravi 16 whole-video 27.2%), status holds",
+   "evidence": "2026-12-19 22:58 fresh git muse/sz-jobs: hq/pdf_shown_gate.py unshown --git landed 4e0d4a04c41, live unshown 0/85 clean, planted selftest; wakeup wiring by main still owed, stays PARTIAL, A-1087 closed",
    "aliases": "",
    "id": "C464",
    "spec_rules": [
     "R-127"
    ],
-   "last_checked": "2026-12-19T16:40"
+   "last_checked": "2026-12-19T22:59"
   },
   {
    "term": "Stamp 80 freezes structure; cleanup to 99, final 100",
@@ -6623,13 +6625,13 @@
    "source": "Hadi 2026-12-18 22:41 U8 v4 zero change, older version (r-2368)",
    "where": "main-chat PDF delivery; unit-NN STATUS.json shown-version/hash ledger",
    "status": "PARTIAL",
-   "evidence": "rechecked 2026-12-19 10:36 fresh git 00ae525417 (glossary_link since 14:42Z no failures, PIPELINE.md stale 11:54Z claimable2 noema/0 ravi awaiting3 stars58/505, no new Hadi msg HADI_SHARED last 22:41, C208 anchor hole noted n-3155), status holds; rechecked 2026-12-19 11:36 fresh git ba506564f6 (glossary_link since 15:36Z no failures, PIPELINE.md stale 11:54Z claimable2 noema/0 ravi awaiting3 stars58/505, no new Hadi message in HADI_SHARED), status holds; rechecked 2026-12-19 16:36 fresh git 4925b26897d (glossary_link since 20:36Z no failures, demand ready 0+0 running 0/0 waiting-review 4+4 stars 58, census 16:33 Ravi 16 whole-video 27.2%), status holds",
+   "evidence": "2026-12-19 22:58 fresh git muse/sz-jobs: hq/pdf_shown_gate.py check/record + pdf_shown_ledger.jsonl landed 4e0d4a04c41, reshow refused planted; delivery-path wiring by main still owed, stays PARTIAL, A-1112 closed",
    "aliases": "",
    "id": "C466",
    "spec_rules": [
     "R-129"
    ],
-   "last_checked": "2026-12-19T16:40"
+   "last_checked": "2026-12-19T22:59"
   },
   {
    "term": "U8 ISS-altitude flight + Unit 5 reveal; >80 before U9",
@@ -6736,13 +6738,13 @@
    "source": "Hadi 2026-12-19 15:22 (r-2537): if you already have units assets use them especially for early units, don't remake assets if you don't have to",
    "where": "asset line builders/reviewers; assets_line STATUS reused vs new; asset registry",
    "status": "PARTIAL",
-   "evidence": "2026-12-19 16:36 fresh git 4925b26897d: reuse census local only, no reuse gate/remake-refusal in fresh git; stays PARTIAL",
+   "evidence": "2026-12-19 23:10 fresh git muse/sz-jobs f13c7d56222: core/jobs/asset_reuse_gate.py + context/line_status/assets_reuse_STATUS.json landed, A-1466 closed; mint/build wiring unproven, stays PARTIAL",
    "aliases": "",
    "id": "C473",
    "spec_rules": [
     "R-137"
    ],
-   "last_checked": "2026-12-19T16:41"
+   "last_checked": "2026-12-19T23:11"
   },
   {
    "term": "Dashboards as time series across runs, not one snapshot",

@@ -11128,3 +11128,17 @@
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-20T04:05:52Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-20T04:05:55Z"}
 {"ev": "add", "id": "A-1583", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "communication", "what": "side_review stamp evidence must cite real sampled claims/pins, refuse placeholder abcdef12 generic evidence", "evidence": "TestB 2301 cross-review AB-SPEC-U01-ravi-R2 side_review by Production-agent evidence sampled 5 generic cites abcdef12 resolved, output itself checks 2/2 pins 3/3", "concept": "C276", "ts": "2026-12-20T04:07:30Z"}
+{"ev": "add", "id": "A-1584", "job": "sz-ctx-lane-tldr", "kind": "LANE", "resp": "allocation", "what": "Fix ASSET-PLAN skill floor-lint refusal blocking CLAIMABLE R24 pair: decision line5 cites C415/D40 but lint demands sourced Hadi ruling/std id; source the line in lint-recognised form or fix lint, then R24 pair claimable", "evidence": "Context 2305 lane_wake exit4 CLAIM REFUSED both ASSET-PLAN-U6-ravi/noema-R24 SKILL/STYLE FLOOR LINT plans/job_types/_skills/ASSET-PLAN.skill.md:5; census CLAIMABLE2 only that pair, SUBMITTED1 IN_REVIEW2", "concept": "C349", "ts": "2026-12-20T04:08:22Z"}
+{"ev": "add", "id": "A-1585", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint/approve ahead for Context: only CLAIMABLE work is ASSET-PLAN-U6 R24 pair blocked by skill floor-lint A-1584, PENDING 0; mint next PDF/context rounds so lane does not idle", "evidence": "Context 2305 lane_wake exit4 NONE claimable; census DONE908 CLAIMABLE2 SUBMITTED1 IN_REVIEW2 PENDING0 HELD18", "concept": "C349", "ts": "2026-12-20T04:08:36Z"}
+{"ev": "add", "id": "A-1586", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "allocation", "what": "picker review-claim name and stamp name must match: picker says review-claim --by TestB-agent then review --by ravi-testb-agent, engine refuses mismatch", "evidence": "TestB 2301 AB-SPEC-U01-ravi-R2 review --by ravi-testb-agent exit1 claimed by TestB-agent; --by TestB-agent DONE", "concept": "C407", "ts": "2026-12-20T04:09:34Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-20T04:09:51Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-20T04:09:52Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-20T04:11:47Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-20T04:11:48Z"}
+{"ev": "add", "id": "A-1587", "job": "sz-manifesto-hourly", "kind": "WORKER", "resp": "communication", "what": "DESIGN_LOG has no 21:11 A/B-era row and CLIENT_READ no 21:11 section (owed since 22:00 manifesto, verbatim file now exists)", "evidence": "manifesto 20261219-23 worker C: DESIGN_LOG mtime 22:12 latest D-2209, CLIENT_READ mtime 19:03 ends 18:54", "concept": "NEW:design-log", "ts": "2026-12-20T04:12:49Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-20T04:13:38Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-20T04:13:38Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-20T04:15:00Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-20T04:15:01Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-20T04:15:40Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-20T04:15:41Z"}
