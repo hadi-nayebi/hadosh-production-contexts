@@ -732,3 +732,9 @@ Loop: MINT → PICK → RUN → TLDR → REVIEW (side-chat) → CROSS (leads) �
   - Hadi: A/B in-player ruling 23:08 (verbatim _hadi_feedback/HADI-AB-IN-PLAYER-UX-20261219-2308.md); region size 23:11 "smallest unit of A/B testing is seen even if one beat is updated... if multiple scene changes then the whole unit... improve every scene individually"
   - where: live/staging player (film/index.html, muse-polish system) generic ab_regions + JSON region data; A/B variant packets per unit
   - prove: `player shows countdown/A/B circles 5s before a scene region, default A, B on choice, post-region 5s jump-back to start-5s; region data in JSON not hardcoded; capture from live URL proves it`
+
+## NESS ARROW STYLING + PHANTOM ORIGINS + DEPTH (2026-12-19 23:48-23:49)
+- **R-156** Colour, opacity and texture of every arrow are deliberate so arrivals never confuse; focus always on the ridden straight line, others come and go as they join; far joining lines look straight, closer curvature steepens and more directions appear progressively, revealing the local phantom origin; depth: origin very far back, seen only when close, long approach with vectors joining is most of the screen time, near/crossing a small fraction
+  - Hadi: 23:48 arrow styling + phantom origins, 23:49 depth/approach-majority (verbatim _hadi_feedback/HADI-U9U10-NESS-ARROW-STYLE-20261219-2348.md)
+  - where: U9/U10 HADI_DESCRIPTION pinned elements, sketch round 3 STYLE.md + checker rows, Blender ness-ride scene
+  - prove: `STYLE.md spec per arrow family, >=3 approach frames per origin, checker fails a frame set where approach is not the majority; non-maker check against pinned elements`

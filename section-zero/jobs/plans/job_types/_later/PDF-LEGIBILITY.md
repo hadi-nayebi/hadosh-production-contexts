@@ -34,3 +34,5 @@ Context 1826 caption_px is em height not cap height though aspect names cap-heig
 unreadable fm scan | L×I=4
 - submit aspect label smallest-balloon vs minted reading-order aspect, checklist identical partner A-746 | L×I=4
 caption_px em vs cap repeat A-173 | L×I=6
+minor: pdftoppm rename in PDF-LEGIBILITY run 2032 | LxI=2
+- R56 U6 pair diff: no-lettering pages rule cited V5 (ravi copy) vs V43 (noema copy), verdicts/caption identical; type does not pin rule for no_lettering panels | LxI=6

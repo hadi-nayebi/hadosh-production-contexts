@@ -289,6 +289,23 @@ def picked_ids(text):
         ids += re.findall(r"[A-Z][A-Z0-9-]*-(?:ravi|noema|pool)[A-Za-z0-9-]*", v, re.I)
     return [i for i in dict.fromkeys(ids) if os.path.exists(jobs.inst_path(i))]
 
+def _fallback_done_ok(fm):
+    """A-1588: a deadline-fallback DONE (REVFALLBACK-0034/D59) is closed by
+    a non-maker lane after the 30-min review deadline; jobs.review records
+    reviewed_by_fallback '<lane> after Nm deadline'. check() ignored that
+    mark, so an own-side fallback stamp read as an own-side close to revert
+    (TestB 2324 AB-SPEC-U01-ravi-R2). Accept only an evidence-bearing yes
+    whose fallback mark names the stamper's lane and whose stamper passes
+    jobs.fallback_refusal (not maker, maker lane, or input producer) — a
+    bare or copied mark never certifies."""
+    rv = _dict(fm.get("review")); fb = fm.get("reviewed_by_fallback")
+    by = rv.get("by")
+    if _norm(rv.get("verdict")) != "yes" or not _norm(by): return False
+    if not isinstance(rv.get("evidence"), str) or len(rv["evidence"].strip()) < 10: return False
+    if not isinstance(fb, str) or not fb.strip(): return False
+    if fb.strip().split()[0].lower() not in (jobs._lane_tok(by), _norm(by)): return False
+    return jobs.fallback_refusal(fm, by) is None
+
 def check(tldr_file, resp_file):
     resp = open(resp_file).read(); tldr = open(tldr_file).read()
     if not any(_norm(v) == "accept" for v in _field_values(resp, "decision")): return []
@@ -297,6 +314,18 @@ def check(tldr_file, resp_file):
     for iid in picked_ids(tldr):
         fm, _ = jobs.read(jobs.inst_path(iid))
         lc = _lc(fm)
+        picked_line = next((v for v in _field_values(tldr, "picked") if iid in v), "")
+        # A-1580: a CRITIQUE pick (lane_wake report format `picked: CRITIQUE
+        # <iid> pass n`) critiques the minted job before it runs — on a
+        # PENDING/HELD/CLAIMABLE instance there is no run to stamp, so
+        # demanding a side_review forced a blocked resp (Context 2250/2329).
+        # Exempt only that exact shape: the critique word bound to this iid
+        # and a not-yet-run lifecycle. A SUBMITTED+ run, or a plain pick,
+        # still owes its stamp; a critique never counts as a review stamp.
+        if lc in ("PENDING", "HELD", "CLAIMABLE") and re.search(
+                r"\bCRITIQUE(?:-FALLBACK|-STALE)?\s+" + re.escape(iid) + r"\b",
+                picked_line, re.I):
+            continue
         if _kind(fm) == "production":
             if lc != "DONE": errs.append(f"{iid}: production accepted but lifecycle {fm.get('lifecycle')} — seal with jobs.py review")
             continue
@@ -304,6 +333,7 @@ def check(tldr_file, resp_file):
             errs.append(f"{iid}: run_kind {fm.get('run_kind')!r} unreadable on an accepted run — repair before certifying the resp")
             continue
         if lc == "DONE" and is_cross(fm, _dict(fm.get("review")).get("by")): continue
+        if lc == "DONE" and _fallback_done_ok(fm): continue  # A-1588
         if lc == "DONE":
             errs.append(f"{iid}: test closed DONE by own-side review {_dict(fm.get('review')).get('by')} — use side_review.py stamp; revert it")
             continue
@@ -316,7 +346,6 @@ def check(tldr_file, resp_file):
         # cross-review stamp, not side_review -- stamp() refuses the other
         # side, so naming it here sent the agent to a refusing command and
         # the accept resp landed unstamped (Context 0747/0751/0754/0759).
-        picked_line = next((v for v in _field_values(tldr, "picked") if iid in v), "")
         if re.search(r"\breview\s*$", picked_line.strip()) or (lc == "IN_REVIEW" and _norm(sr.get("verdict")) == "yes"):
             other = "noema" if "-ravi-" in iid else "ravi"
             errs.append(f"{iid}: resp accepted the cross-review but no jobs.py review stamp closed it "
@@ -569,6 +598,46 @@ def selftest():
             and fm["reverted_reviews"][-1]["by"] == "ravi-testb-agent"; ok += 1  # ineligible stamp replaced, prior kept
         try: restamp_cross("T-RC-noema-REG53", "ravi-Production-agent", "yes", "sampled 5 claims, 0/5 wrong, cite c0e021955a24"); raise AssertionError("rc-eligible")
         except SystemExit: ok += 1  # eligible DONE stamp never restamps
+        # A-1588 plant: deadline-fallback DONE by a non-maker own-side lane
+        # (reviewed_by_fallback recorded, evidence-bearing) is a closed review,
+        # not an own-side stamp to revert. Maker-lane / evidence-less /
+        # mismatched fallback marks still flag.
+        _fb = {"by": "ravi-testb-agent", "verdict": "yes",
+               "evidence": "reran checks, sampled claims vs cite c0e021955a24, 0/5 wrong",
+               "at": "2026-12-20T04:24:00+00:00"}
+        mk("T-FB-ravi-R1", lifecycle="DONE", claimed_by="Context-2300", review=dict(_fb),
+           reviewed_by_fallback="testb after 31m deadline")
+        open(tl, "w").write("picked: T-FB-ravi-R1 review fallback\n"); open(rs, "w").write("decision: accept\n")
+        assert check(tl, rs) == []; ok += 1  # A-1588: fallback DONE accepted
+        mk("T-FB-ravi-R2", lifecycle="DONE", claimed_by="TestB-2300", review=dict(_fb),
+           reviewed_by_fallback="testb after 31m deadline")
+        open(tl, "w").write("picked: T-FB-ravi-R2 review fallback\n")
+        assert check(tl, rs); ok += 1  # maker-lane fallback stamp still flags
+        mk("T-FB-ravi-R3", lifecycle="DONE", claimed_by="Context-2300",
+           review=dict(_fb, evidence="ok"), reviewed_by_fallback="testb after 31m deadline")
+        open(tl, "w").write("picked: T-FB-ravi-R3 review fallback\n")
+        assert check(tl, rs); ok += 1  # evidence-less fallback stamp still flags
+        mk("T-FB-ravi-R4", lifecycle="DONE", claimed_by="Context-2300", review=dict(_fb),
+           reviewed_by_fallback="production after 31m deadline")
+        open(tl, "w").write("picked: T-FB-ravi-R4 review fallback\n")
+        assert check(tl, rs); ok += 1  # fallback mark naming another lane still flags
+        # A-1580 plant: a CRITIQUE pick on a not-yet-run instance (PENDING/
+        # HELD/CLAIMABLE) has no run to stamp; accept resp is clean. The same
+        # pick shape on a SUBMITTED run, or a plain pick on PENDING, still flags.
+        for _lc in ("PENDING", "HELD", "CLAIMABLE"):
+            mk("T-CQ-noema-R1", lifecycle=_lc)
+            open(tl, "w").write("picked: CRITIQUE T-CQ-noema-R1 pass 1 — clean\n")
+            open(rs, "w").write("decision: accept\n")
+            assert check(tl, rs) == [], _lc; ok += 1  # A-1580: critique pick exempt
+        mk("T-CQ-noema-R2", lifecycle="PENDING")
+        open(tl, "w").write("picked: CRITIQUE-FALLBACK T-CQ-noema-R2 pass 2 — clean\n")
+        assert check(tl, rs) == []; ok += 1  # approval-deadline critique exempt too
+        mk("T-CQ-noema-R3", lifecycle="SUBMITTED")
+        open(tl, "w").write("picked: CRITIQUE T-CQ-noema-R3 pass 1 — clean\n")
+        assert check(tl, rs); ok += 1  # critique word never exempts a real run
+        mk("T-CQ-noema-R4", lifecycle="PENDING")
+        open(tl, "w").write("picked: T-CQ-noema-R4\n")
+        assert check(tl, rs); ok += 1  # plain pick on PENDING still flags (no stamp exists)
         assert by_side("Context-agent") == "ravi" and by_side("testb-1655") == "ravi" \
             and by_side("Production-agent") == "ravi" and by_side("Execute-agent") == "noema" \
             and by_side("Reviews-agent") == "" and by_side("ravi-Context-agent") == "ravi" \

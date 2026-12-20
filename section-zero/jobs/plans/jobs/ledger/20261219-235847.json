@@ -1,0 +1,230 @@
+[
+ {
+  "job_id": "GAPS-2336d",
+  "author": "ravi",
+  "files": [
+   "plan/LIFECYCLE_GAPS.md"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "row81 C110/C114 remaining reference gate (jobs.py local, ask A-1590); GAPS-2236b verified landed fresh git 5efbc18dc30",
+  "enqueued_at": 1797742061.8081548
+ },
+ {
+  "job_id": "ASSET-PLAN-U6-noema-R24",
+  "author": "ravi",
+  "files": [
+   "job_instances/ASSET-PLAN-U6-noema-R24.md"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim head for Context-2337",
+  "enqueued_at": 1797742127.8147688
+ },
+ {
+  "job_id": "SPEC-2346a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-2559.lock",
+   "hq/inbox_ravi/r-2559.md",
+   "plan/GLOSSARY.md",
+   "plan/WORKFLOW_SPEC.md",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 754,
+  "lines_removed": 713,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "glossary refresh: deviation 333",
+  "enqueued_at": 1797742207.6070414
+ },
+ {
+  "job_id": "SPECGAP-C407-0451",
+  "author": "ravi",
+  "files": [
+   "core/jobs/resp_bind_check.py"
+  ],
+  "deletes": [],
+  "lines_added": 72,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C407/A-968 resp_bind_check: truncated asks/HQ refuse unproven not invented, parsed-id existence, plants 38/38",
+  "enqueued_at": 1797742291.3348277
+ },
+ {
+  "job_id": "SRFIX-2352",
+  "author": "ravi",
+  "files": [
+   "core/jobs/side_review.py"
+  ],
+  "deletes": [],
+  "lines_added": 70,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "side_review check: accept deadline-fallback DONE (A-1588), exempt CRITIQUE picks on unrun instances (A-1580), planted tests 85/85",
+  "enqueued_at": 1797742304.2367206
+ },
+ {
+  "job_id": "ABFEEDBACK-2351",
+  "author": "ravi",
+  "files": [
+   "context/video_build/HADI-AB-IN-PLAYER-UX-20261219-2308.md",
+   "jobs/ctx/ABFEEDBACK-2351.md"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "HADI-AB-IN-PLAYER-UX-20261219-2308.md": [
+    0,
+    2553
+   ]
+  },
+  "steps": [],
+  "stage": "mint",
+  "status": "done",
+  "what": "land Hadi 23:08/23:11 in-film A/B verbatim for AB-SPEC source pin",
+  "enqueued_at": 1797742350.0195985
+ },
+ {
+  "job_id": "SPEC-2352a",
+  "author": "ravi",
+  "files": [
+   "plan/GLOSSARY.md",
+   "plan/WORKFLOW_SPEC.md",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "glossary refresh: deviation 333 R-156",
+  "enqueued_at": 1797742350.408699
+ },
+ {
+  "job_id": "ENG-review-04524212",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U6-noema-R56.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-LEGIBILITY-U6-noema-R56",
+  "enqueued_at": 1797742370.4153554
+ },
+ {
+  "job_id": "ENG-review-04530373",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U6-ravi-R56.md"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-LEGIBILITY-U6-ravi-R56",
+  "enqueued_at": 1797742392.7453024
+ },
+ {
+  "job_id": "CLAIM-Production-2351",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U7-ravi-R57.md",
+   "job_instances/PDF-LEGIBILITY-U7-ravi-R57/checklist.json",
+   "job_instances/PDF-LEGIBILITY-U7-ravi-R57/render-1.png",
+   "job_instances/PDF-LEGIBILITY-U7-ravi-R57/render-2.png",
+   "job_instances/PDF-LEGIBILITY-U7-ravi-R57/render-3.png",
+   "job_instances/PDF-LEGIBILITY-U7-ravi-R57/render-4.png",
+   "job_instances/PDF-LEGIBILITY-U7-ravi-R57/render-5.png",
+   "job_instances/PDF-LEGIBILITY-U7-ravi-R57/render-6.png",
+   "job_instances/PDF-LEGIBILITY-U7-ravi-R57/render-7.png",
+   "job_instances/PDF-LEGIBILITY-U7-ravi-R57/render-8.png",
+   "job_instances/PDF-LEGIBILITY-U7-ravi-R57/render-9.png",
+   "job_instances/PDF-LEGIBILITY-U7-ravi-R57/render-10.png",
+   "job_instances/PDF-LEGIBILITY-U7-ravi-R57/render-11.png",
+   "job_instances/PDF-LEGIBILITY-U7-ravi-R57/render-12.png",
+   "job_instances/PDF-LEGIBILITY-U7-ravi-R57/render-13.png",
+   "job_instances/PDF-LEGIBILITY-U7-ravi-R57/render-14.png",
+   "job_instances/PDF-LEGIBILITY-U7-ravi-R57/render-15.png",
+   "job_instances/PDF-LEGIBILITY-U7-ravi-R57/render-16.png",
+   "job_instances/PDF-LEGIBILITY-U7-ravi-R57/render-17.png",
+   "job_instances/PDF-LEGIBILITY-U7-ravi-R57/render-18.png",
+   "job_instances/PDF-LEGIBILITY-U7-ravi-R57/render-19.png",
+   "job_instances/PDF-LEGIBILITY-U7-ravi-R57/render-20.png",
+   "job_instances/PDF-LEGIBILITY-U7-ravi-R57/render-21.png",
+   "job_instances/PDF-LEGIBILITY-U7-ravi-R57/render-22.png",
+   "job_instances/PDF-LEGIBILITY-U7-ravi-R57.files/submit.md"
+  ],
+  "deletes": [],
+  "lines_added": 207,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-LEGIBILITY-U7-ravi-R57 by Production-2351 before work",
+  "enqueued_at": 1797742427.6118996
+ },
+ {
+  "job_id": "TLDR-2354r",
+  "author": "ravi",
+  "files": [
+   "job_types/_later/PDF-LEGIBILITY.md"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "R56 U6 legibility review findings: maker-lane side stamps A-1591, no-lettering rule ambiguity _later",
+  "enqueued_at": 1797742442.2220662
+ },
+ {
+  "job_id": "SWEEP-2358",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-2331-resp.md",
+   "hq/team_ravi/production-20261219-2351__production__2351.md"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

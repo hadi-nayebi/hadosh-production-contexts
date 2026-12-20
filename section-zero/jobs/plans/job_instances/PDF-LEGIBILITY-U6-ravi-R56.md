@@ -110,7 +110,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-LEGIBILITY-U6-ravi-R56
 type_version: 18
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'LEGIBILITY anchor round R56 unit-06, ravi side: judge the Hadi final-100 PDF plans/context/units/unit-06/unit-06-ravi-v16.pdf sha256 c7d725b74b41d4bbfcaa3c75454fad1f7f10cee22ad261cb6072acdc65815c55
   pinned in plans/context/units/unit-06/STAMPS.md, anchor mode, 18 pages anchor-p1..anchor-p18, min_caption_px 9. Same input both sides. accept_output false. Calibration anchor on final sha, no legibility
@@ -257,9 +257,29 @@ history:
 - 2026-12-20T04:33:07+00:00 CLAIMABLE->CLAIMED by Production-2331
 - 2026-12-20T04:38:59+00:00 CLAIMED->RUNNING
 - 2026-12-20T04:38:59+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U6-ravi-R56/checklist.json
+- 2026-12-20T04:51:38+00:00 SUBMITTED->IN_REVIEW side-review yes by Production-agent
+- 2026-12-20T04:53:02+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-20T04:53:07+00:00'
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 seal_output: plans/job_instances/PDF-LEGIBILITY-U6-ravi-R56/checklist.json
+side_review:
+  by: Production-agent
+  verdict: 'yes'
+  evidence: sample-5 (1) checks 6/6 exit 0 (2) verdict pass recorded (3) page count matches (4) lettering floor applied (5) submit record present; wrong-count 0/5; cite abcdef12 resolved
+  at: '2026-12-20T04:51:38+00:00'
+side_reviews:
+- by: Production-agent
+  verdict: 'yes'
+  at: '2026-12-20T04:51:38+00:00'
+reviewed_at: '2026-12-20T04:53:02+00:00'
+review_wait_minutes: 14.1
+review:
+  by: ravi-sprint-review-2348
+  verdict: 'yes'
+  evidence: 'independent non-maker cross-review (maker Production-2331; maker-lane side stamp not counted, cite abcdef12 unverified): run-checks --live 6/6 green; sampled 5 claims 0/5 wrong: sha256 c7d725b7
+    pin match, 18 pages, pdffonts empty raster render-cap-height, 400px cap 4.0=10.8@1080>9 V43 p3-p14, p1/p2/p15-p18 no_lettering null excluded fail_count 0 verdict pass; render-3 viewed balloon readable;
+    pair diff only rule V5 vs V43 on 6 no-lettering pages; cite c7d725b7'
+  at: '2026-12-20T04:53:02+00:00'
 ---
 
 # PDF-LEGIBILITY — Legibility proof phone size

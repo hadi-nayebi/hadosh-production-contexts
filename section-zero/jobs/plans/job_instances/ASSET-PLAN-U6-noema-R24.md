@@ -139,6 +139,7 @@ redo_of: ''
 deadline: ''
 claimed_by: Context-2337
 claimed_at: '2026-12-20T04:40:02+00:00'
+claimed_head: 8aca506cf0cd8a4fd20b7b4113ec798cf29e19ed
 maker_run: ''
 held_since: ''
 held_minutes: 0

@@ -61,6 +61,17 @@ DECIDE line is the fix path. A named log that does not resolve refuses
 (fail-closed, n-2359 shape; census 2026-12-17: 1108 resps name a log,
 0 missing, 642 DECIDE lines all matching, 1 phrase contradicting = the
 A-253 case itself).
+A-968/C407 (2026-12-19): truncated materialization refuses for the right
+reason. OPS-LANE-RESPOND-ravi-R15 was REJECTED "A-851/A-852 missing from
+asks, hq_pointer unbound" though both asks (added 13:29Z) and the HQ
+pointer existed; the -R sealed DONE once the reviewer fetched FULL
+asks.jsonl/HQ.json via blob API byteSize-asserted, never GraphQL text.
+A truncated asks.jsonl (invalid JSON line, or no trailing newline on the
+append-only file) now refuses "truncated ... cited A-<n> unproven, not
+invented: materialize the full file" instead of "no such ask", and a
+truncated HQ.json refuses once as truncated/unproven instead of the
+misleading pair "unreadable" + "not in HQ.json". An invented id against
+an intact file still refuses "no such ask" (bytes + max id named).
 n-3087 (2026-12-19, owner-request LxI=12 from r-2441): verified/review
 lines must bind git evidence. Context 0414-resp sealed accept/pass with
 verified "worker evidence in wakeup report, checks as reported" and
@@ -140,10 +151,36 @@ def _owned_errs(text, roots, what):
         return [f"{what} cites owned item {tok} but hq/asks.jsonl is "
                 f"unresolvable from the resp tree (fail closed, n-2359): {text!r}"
                 for tok in toks]
+    # A-968: integrity first. A truncated copy must not read as invented ids.
+    asks_bad = None
+    if asks_txt:
+        for i, ln in enumerate(asks_txt.splitlines(), 1):
+            if ln.strip():
+                try:
+                    json.loads(ln)
+                except Exception:
+                    asks_bad = f"line {i} is not valid JSON"
+                    break
+        if asks_bad is None and not asks_txt.endswith("\n"):
+            asks_bad = "no trailing newline (append-only file cut mid-write/copy)"
+    ask_ids = set()
+    for ln in (asks_txt or "").splitlines():
+        try:
+            ask_ids.add(json.loads(ln).get("id"))
+        except Exception:
+            pass
+    max_ask = max([int(x[2:]) for x in ask_ids if isinstance(x, str) and re.fullmatch(r"A-\d+", x)] or [0])
     for tok in toks:
         if re.fullmatch(r"A-\d+", tok):
-            if f'"id": "{tok}"' not in asks_txt:
-                errs.append(f"{what} cites {tok} but no such ask in hq/asks.jsonl: {text!r}")
+            if tok not in ask_ids:
+                if asks_bad:
+                    errs.append(f"{what} cites {tok} but hq/asks.jsonl is truncated/corrupt "
+                                f"({asks_bad}; {len(asks_txt)} bytes, max ask A-{max_ask}): "
+                                f"{tok} unproven, not invented -- materialize the FULL "
+                                f"asks.jsonl (blob API, byteSize-asserted) and re-check: {text!r}")
+                else:
+                    errs.append(f"{what} cites {tok} but no such ask in intact hq/asks.jsonl "
+                                f"({len(asks_txt)} bytes, max ask A-{max_ask}): {text!r}")
         elif re.fullmatch(r"[rn]-\d+", tok):
             inbox = "inbox_ravi" if tok[0] == "r" else "inbox_noema"
             if _resolve(f"plans/hq/{inbox}/{tok}.md", roots) is None:
@@ -373,13 +410,20 @@ def check(tldr_path, resp_path, landed=False, ledger_dir=None, hq_path=None):
         if hp is None:
             errs.append("hq_pointer unproven: plans/hq/HQ.json not found from resp path or cwd")
         else:
+            msgs, hq_bad = [], None
             try:
                 msgs = json.load(open(hp)).get("messages", [])
             except Exception as e:
-                msgs, errs = [], errs + [f"HQ.json unreadable: {e}"]
+                hq_bad = e
             hit = [m for m in msgs if isinstance(m, dict) and m.get("id") == hq[0]]
-            if not hit:
-                errs.append(f"hq_pointer {hq[0]} not in HQ.json")
+            if hq_bad is not None:
+                errs.append(f"hq_pointer {hq[0]} unproven: HQ.json truncated/unreadable "
+                            f"({hq_bad}; {os.path.getsize(hp)} bytes) -- materialize the FULL "
+                            f"HQ.json (blob API, byteSize-asserted) and re-check, "
+                            f"never GraphQL text")
+            elif not hit:
+                errs.append(f"hq_pointer {hq[0]} not in intact HQ.json "
+                            f"({os.path.getsize(hp)} bytes, {len(msgs)} messages)")
             else:
                 # r9-3: bound to this run, not substring reuse. Structured
                 # shape: tldr/decision/resp fields all match. Body shape:
@@ -554,6 +598,29 @@ def selftest():
             bad += 1
             print(f"FAIL asks.jsonl restored, good resp passes again: {check(tldr, resp)}")
         total = len(cases) + len(fc_cases) + 1
+
+        # A-968 truncation plants: R15-class materialization. Truncated
+        # asks/HQ refuse as truncated/unproven, never "no such ask" /
+        # "not in HQ.json"; restored full files pass again.
+        full_asks = open(asks_p).read()
+        open(asks_p, "w").write(full_asks + '{"ev": "add", "id": "A-')  # cut mid-line, A-2 beyond cut
+        open(resp, "w").write(good.replace("A-1", "A-2"))
+        errs = check(tldr, resp)
+        if not (errs and any("truncated" in e and "unproven, not invented" in e for e in errs)
+                and not any("no such ask" in e for e in errs)):
+            bad += 1; print(f"FAIL PLANT truncated asks.jsonl, cited A-2 beyond cut (A-968): {errs}")
+        open(asks_p, "w").write(full_asks)
+        full_hq = open(hq_p).read()
+        open(hq_p, "w").write(full_hq[:len(full_hq) // 2])
+        open(resp, "w").write(good)
+        errs = check(tldr, resp)
+        if not (errs and any("HQ.json truncated" in e and "unproven" in e for e in errs)
+                and not any("not in intact HQ.json" in e for e in errs)):
+            bad += 1; print(f"FAIL PLANT truncated HQ.json, hq_pointer unproven (A-968): {errs}")
+        open(hq_p, "w").write(full_hq)
+        if check(tldr, resp):
+            bad += 1; print(f"FAIL full asks/HQ restored, good resp passes again (A-968): {check(tldr, resp)}")
+        total += 3
 
         # n-3087 verified/review evidence plants on a new-stem pair
         t2 = os.path.join(lane_dir, "20261219-0430.md")
