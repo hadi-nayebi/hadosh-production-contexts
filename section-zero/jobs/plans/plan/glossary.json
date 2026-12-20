@@ -6659,14 +6659,15 @@
    "definition": "Each new unit PDF version is attached to Hadi the turn it lands, labelled version + honest score (or unscored, critic running), work in progress; never held back until it nears 80.",
    "source": "Hadi 2026-12-18 22:34: \"When I can see the PDFs for all the versions that you are working\"",
    "where": "main-chat delivery per version; section-zero-pdfs-ravi/unit-NN STATUS.json",
-   "status": "PARTIAL",
-   "evidence": "2026-12-19 22:58 fresh git muse/sz-jobs: hq/pdf_shown_gate.py unshown --git landed 4e0d4a04c41, live unshown 0/85 clean, planted selftest; wakeup wiring by main still owed, stays PARTIAL, A-1087 closed; rechecked 2026-12-19 23:40 fresh git jobs 5efbc18dc30 next c5ce4870dde polish ab13d56cd9a dash 3835dd92dba, glossary_link no failures since 03:36Z, stays PARTIAL",
+   "status": "IMPLEMENTED",
+   "evidence": "2026-12-20 01:51 muse/sz-jobs cfb3a442156 hq/wakeup_multitask_gate.py:14 pdf_shown_gate wired sz-tldr-5min+sz-dashboard-30min, planted unshown FAIL, live refuses naming unit-08-ravi-v38.pdf unshown (main attach+record)",
    "aliases": "",
    "id": "C464",
    "spec_rules": [
     "R-127"
    ],
-   "last_checked": "2026-12-19T23:44"
+   "last_checked": "2026-12-20T01:54",
+   "last_checked_by": "ravi r-2562"
   },
   {
    "term": "Stamp 80 freezes structure; cleanup to 99, final 100",
@@ -6691,14 +6692,15 @@
    "definition": "A PDF version shown to Hadi must differ from the last version he reviewed (version/hash) or be labelled unchanged; presenting a zero-change older version as current is a delivery fault.",
    "source": "Hadi 2026-12-18 22:41 U8 v4 zero change, older version (r-2368)",
    "where": "main-chat PDF delivery; unit-NN STATUS.json shown-version/hash ledger",
-   "status": "PARTIAL",
-   "evidence": "2026-12-19 22:58 fresh git muse/sz-jobs: hq/pdf_shown_gate.py check/record + pdf_shown_ledger.jsonl landed 4e0d4a04c41, reshow refused planted; delivery-path wiring by main still owed, stays PARTIAL, A-1112 closed; rechecked 2026-12-19 23:40 fresh git jobs 5efbc18dc30 next c5ce4870dde polish ab13d56cd9a dash 3835dd92dba, glossary_link no failures since 03:36Z, stays PARTIAL",
+   "status": "IMPLEMENTED",
+   "evidence": "2026-12-20 01:51 muse/sz-jobs cfb3a442156 hq/wakeup_multitask_gate.py:59 unchanged-reshow planted FAIL, labelled PASS, wired same gate",
    "aliases": "",
    "id": "C466",
    "spec_rules": [
     "R-129"
    ],
-   "last_checked": "2026-12-19T23:44"
+   "last_checked": "2026-12-20T01:54",
+   "last_checked_by": "ravi r-2562"
   },
   {
    "term": "U8 ISS-altitude flight + Unit 5 reveal; >80 before U9",
@@ -7022,13 +7024,13 @@
    "source": "Hadi 2026-12-20 00:42-00:44: you cannot stay in old style of working as we have moved on to a different version",
    "where": "cron bodies, wakeup reports, asset registry kind audit",
    "status": "PARTIAL",
-   "evidence": "2026-12-20 01:36 wakeup rewrites applied 30/30 gate, test lanes disabled, MULTITASKING.md rewritten deliverable streams; asset-kind audit still running (U7 pilot worker c272d6ab), glossary paused-tagging absent (0 concepts tagged paused), stays PARTIAL",
+   "evidence": "2026-12-20 01:54 muse/sz-jobs cfb3a442156 65/487 concepts paused:true + plan/PAUSED_CONCEPTS.md + glossary_tools paused gate selftest 40/40; wakeup bodies 30/30, lanes disabled; asset-kind audit still running, stays PARTIAL",
    "aliases": "",
    "id": "C486",
    "spec_rules": [
     "R-157"
    ],
-   "last_checked": "2026-12-20T01:41"
+   "last_checked": "2026-12-20T01:54"
   },
   {
    "term": "Per-unit completion ETA on dashboard",
