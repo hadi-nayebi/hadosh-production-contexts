@@ -1,0 +1,19 @@
+[
+ {
+  "job_id": "AUDIO-PINS-2305",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "audio/pins: U3-U6 compartment audio blocks pin the played takes (B025 B026 B041 B042 B043 B046 B047 B048 B059.1 B060 B065: sha/dur + re-ASR words; U4-U6 lead/tail recomputed to beat length, B039 B040 ",
+  "files": [
+   "system/scenes/section-zero/unit-03.json",
+   "system/scenes/section-zero/unit-04.json",
+   "system/scenes/section-zero/unit-05.json",
+   "system/scenes/section-zero/unit-06.json",
+   "system/scenes/section-zero/b056-060.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "a7ba9846ad3d737d7a33c6c6e9fcae9cfa944757"
+ }
+]

@@ -1,0 +1,108 @@
+[
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261219-230304.json"
+  ],
+  "deletes": [],
+  "lines_added": 18,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch a7ba984 ledger (1 jobs)",
+  "enqueued_at": 1797739384.6457517
+ },
+ {
+  "job_id": "TLDR-2259",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-2259.md",
+   "hq/lane_wakeup/Context/20261219-2259.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 38,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context wakeup 2259 critique ASSET-PLAN-U6-noema-R23 flagged invalidated"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup 2259 critique ASSET-PLAN-U6-noema-R23 flagged invalidated",
+  "enqueued_at": 1797739416.3538795
+ },
+ {
+  "job_id": "CLAIM-Production-2302",
+  "author": "ravi",
+  "files": [
+   "job_instances/ASSET-ADOPT-U8T-ravi-R19.md",
+   "context/assets/registry-test-ravi.json",
+   "job_instances/ASSET-ADOPT-U8T-ravi-R19.files/submit.md"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim ASSET-ADOPT-U8T-ravi-R19 by Production-2302 before work",
+  "enqueued_at": 1797739453.5760098
+ },
+ {
+  "job_id": "MINT-ASSET-PLAN-U6-ravi-R24",
+  "author": "ravi",
+  "files": [
+   "job_instances/ASSET-PLAN-U6-ravi-R24.md"
+  ],
+  "deletes": [],
+  "lines_added": 233,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  ASSET-PLAN-U6-ravi-R24",
+  "enqueued_at": 1797739457.5546875
+ },
+ {
+  "job_id": "MINT-ASSET-PLAN-U6-noema-R24",
+  "author": "noema",
+  "files": [
+   "job_instances/ASSET-PLAN-U6-noema-R24.md"
+  ],
+  "deletes": [],
+  "lines_added": 233,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  ASSET-PLAN-U6-noema-R24",
+  "enqueued_at": 1797739497.674384
+ },
+ {
+  "job_id": "SWEEP-2307",
+  "author": "ravi",
+  "files": [
+   "hq/TIME_LEDGER.md",
+   "hq/lane_wakeup/Production/20261219-2257-resp.md",
+   "hq/team_ravi/context-20261219-2304__context__2304.md",
+   "hq/team_ravi/production-20261219-2302__production__2302.md",
+   "plan/HOURLY_RATES.md",
+   "plan/coverage.json"
+  ],
+  "deletes": [],
+  "lines_added": 135,
+  "lines_removed": 16,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]

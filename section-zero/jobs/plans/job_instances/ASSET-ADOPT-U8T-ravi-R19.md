@@ -93,7 +93,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: ASSET-ADOPT-U8T-ravi-R19
 type_version: 7
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'ASSET-ADOPT v7 test round R19 (ravi): adopt Hadi-stamped unit-08 PDF plans/context/units/unit-08/unit-08-ravi-v31.pdf (passed 80 by Hadi 2026-12-19 17:19 EST) into per-side test registry plans/context/assets/registry-test-ravi.json
   as ADOPT-U8-RAVI-V31-PDF; evidence plans/context/assets/ADOPT_U6_U8_FINAL_EVIDENCE.md cites asset_path in full; remint of invalidated R14/R18 pairs under scope-lifted C8 for stamped unit-08; same input/version
@@ -127,11 +127,11 @@ redo_of: ''
 deadline: ''
 claimed_by: Production-2302
 claimed_at: '2026-12-20T04:04:03+00:00'
-maker_run: ''
+maker_run: Production-2302
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-20T04:07:13+00:00'
+own_minutes: 3.2
 attempts: 0
 side: ravi
 run_kind: test
@@ -174,7 +174,11 @@ history:
 - 2026-12-20T03:50:30+00:00 PLANNED->PENDING minted
 - 2026-12-20T04:03:57+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-20T04:04:03+00:00 CLAIMABLE->CLAIMED by Production-2302
+- 2026-12-20T04:07:13+00:00 CLAIMED->RUNNING
+- 2026-12-20T04:07:13+00:00 RUNNING->SUBMITTED output plans/context/assets/registry-test-ravi.json
 kill_at: '2026-12-20T04:14:03+00:00'
+step_stamps_missing: true
+seal_output: plans/context/assets/registry-test-ravi.json
 ---
 
 # ASSET-ADOPT — Adopt a pre-existing live asset into the registry

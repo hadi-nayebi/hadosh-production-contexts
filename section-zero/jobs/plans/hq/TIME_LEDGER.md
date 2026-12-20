@@ -4682,3 +4682,83 @@ Worker minutes (parallel, not main time): none.
 | day so far | 26.4 · 10.7% | 95.0 · 38.6% | 4.1 · 1.7% | 4.0 · 1.6% | 0.0 · 0.0% | 108.1 · 43.9% | 8.5 · 3.4% | 0.0 · 0.0% | 246.1 |
 Biggest spiral last hour: none 0 min · biggest sink: FILM · Slot machine look / renders 2.9 min
 Change I make because of it: reporting is a fifth of the last hour while mint starved, so this run filed the remint as MINT ask A-1568 instead of building new reporting
+
+### Last hour (manifesto 2026-12-19 23:00) — 2026-12-19 22:00 – 23:00 EST
+
+Wall clock 60.0 min · main active 0.1 min · 1 turns.
+
+| Category | min | % of wall clock | % of active |
+|---|---:|---:|---:|
+| CATALOG | 0.1 | 0.1 | 100.0 |
+| FILM | 0.0 | 0.0 | 0.0 |
+| SYSTEM | 0.0 | 0.0 | 0.0 |
+| SUPERVISE | 0.0 | 0.0 | 0.0 |
+| COMMS-PLUMBING | 0.0 | 0.0 | 0.0 |
+| REPORTING | 0.0 | 0.0 | 0.0 |
+| SIDE-QUEST | 0.0 | 0.0 | 0.0 |
+| SPIRAL | 0.0 | 0.0 | 0.0 |
+| IDLE | 59.9 | 99.9 | — |
+
+Spiral 0.0 min; top: none.
+Biggest sinks: CATALOG · Job-type catalog / deep review (plan-first critical path) 0.1 min.
+Worker minutes (parallel, not main time): none.
+
+### Day (manifesto 2026-12-19 23:00) — 2026-12-19 08:00 – 23:00 EST
+
+Wall clock 900.0 min · main active 246.1 min · 634 turns.
+
+| Category | min | % of wall clock | % of active |
+|---|---:|---:|---:|
+| CATALOG | 26.4 | 2.9 | 10.7 |
+| FILM | 95.0 | 10.6 | 38.6 |
+| SYSTEM | 4.1 | 0.5 | 1.7 |
+| SUPERVISE | 4.0 | 0.5 | 1.6 |
+| COMMS-PLUMBING | 0.0 | 0.0 | 0.0 |
+| REPORTING | 108.1 | 12.0 | 43.9 |
+| SIDE-QUEST | 8.5 | 0.9 | 3.4 |
+| SPIRAL | 0.0 | 0.0 | 0.0 |
+| IDLE | 653.9 | 72.7 | — |
+
+Spiral 0.0 min; top: none.
+Biggest sinks: FILM · Audio gate / ear checks / live audio 51.9 min; REPORTING · (none) 49.5 min; FILM · Unit PDFs (Unit 6/7 panels, arrows) 34.3 min.
+Worker minutes (parallel, not main time): none.
+
+### Last hour (manifesto 2026-12-19 23:01) — 2026-12-19 22:01 – 23:01 EST
+
+Wall clock 60.0 min · main active 13.7 min · 24 turns.
+
+| Category | min | % of wall clock | % of active |
+|---|---:|---:|---:|
+| CATALOG | 2.1 | 3.6 | 15.6 |
+| FILM | 9.1 | 15.2 | 66.4 |
+| SYSTEM | 0.0 | 0.0 | 0.0 |
+| SUPERVISE | 0.0 | 0.0 | 0.0 |
+| COMMS-PLUMBING | 0.0 | 0.0 | 0.0 |
+| REPORTING | 2.2 | 3.6 | 15.9 |
+| SIDE-QUEST | 0.3 | 0.5 | 2.1 |
+| SPIRAL | 0.0 | 0.0 | 0.0 |
+| IDLE | 46.3 | 77.2 | — |
+
+Spiral 0.0 min; top: none.
+Biggest sinks: FILM · Slot machine look / renders 4.0 min; FILM · Unit PDFs (Unit 6/7 panels, arrows) 3.9 min; CATALOG · delivery: sz-tldr-5min 1.9 min.
+Worker minutes (parallel, not main time): none.
+
+### Day (manifesto 2026-12-19 23:01) — 2026-12-19 08:00 – 23:01 EST
+
+Wall clock 901.0 min · main active 259.8 min · 658 turns.
+
+| Category | min | % of wall clock | % of active |
+|---|---:|---:|---:|
+| CATALOG | 28.5 | 3.2 | 11.0 |
+| FILM | 104.2 | 11.6 | 40.1 |
+| SYSTEM | 4.1 | 0.5 | 1.6 |
+| SUPERVISE | 4.0 | 0.4 | 1.6 |
+| COMMS-PLUMBING | 0.0 | 0.0 | 0.0 |
+| REPORTING | 110.3 | 12.2 | 42.4 |
+| SIDE-QUEST | 8.8 | 1.0 | 3.4 |
+| SPIRAL | 0.0 | 0.0 | 0.0 |
+| IDLE | 641.2 | 71.2 | — |
+
+Spiral 0.0 min; top: none.
+Biggest sinks: FILM · Audio gate / ear checks / live audio 53.1 min; REPORTING · (none) 49.5 min; FILM · Unit PDFs (Unit 6/7 panels, arrows) 38.1 min.
+Worker minutes (parallel, not main time): none.

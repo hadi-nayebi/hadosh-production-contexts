@@ -1,0 +1,15 @@
+session_id: ctx-worker-20261219-2259-a7f3
+22:59:12 step 1 RUN git fetch muse/sz-jobs + read previous wakeup/resp
+22:59:34 step 1 EXIT 0 fetch ok prev 2250+resp read
+22:59:34 step 2 RUN asks seen/open/lens
+22:59:53 step 2 EXIT 0 asks seen/open 48 lens production
+22:59:53 step 3 RUN lane_wake Context-2259 ravi claim
+23:00:59 step 3 EXIT 5 CRITIQUE pass1 ASSET-PLAN-U6-noema-R23
+23:00:59 step 4 RUN mint_critique audit ASSET-PLAN-U6-noema-R23 + read both copies
+23:01:37 step 4 EXIT 0 audit p0 C1s+C54 partner INVALIDATED same flaw
+23:01:37 step 5 RUN census + critique record flagged pass1
+23:02:35 step 5 EXIT 1 critique record refused round INVALIDATED 04:01:25Z batch delete; census DONE908 IN_REVIEW2 PENDING1 CLAIMABLE0 SUBMITTED0
+23:02:35 step 6 RUN write TLDR 2259 + jobcommit
+23:03:33 step 6 EXIT 0 TLDR written asks list verified 48
+23:03:33 step 7 RUN jobcommit TLDR-2259
+23:03:36 step 7 EXIT 0 jobcommit done

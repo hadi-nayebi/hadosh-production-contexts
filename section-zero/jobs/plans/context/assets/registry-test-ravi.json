@@ -293,6 +293,27 @@
         "pages": 14,
         "bytes": 8129711
       }
+    },
+    {
+      "id": "ADOPT-U8-RAVI-V31-PDF",
+      "status": "registered",
+      "origin": "adopted",
+      "medium": "pdf",
+      "role": "storyboard-pdf",
+      "unit": "unit-08",
+      "pdf_sha": "df2a23d25f0e723e06498e1ad68b4c72b61e18d4ba5726957f81c3ff969b3cdb",
+      "asset_path": "plans/context/units/unit-08/unit-08-ravi-v31.pdf",
+      "asset_sha256": "df2a23d25f0e723e06498e1ad68b4c72b61e18d4ba5726957f81c3ff969b3cdb",
+      "evidence_path": "plans/context/assets/ADOPT_U6_U8_FINAL_EVIDENCE.md",
+      "evidence_sha": "22a8ff3534e5b40eaf4a4e53b0a5bec7cc0ba07c1b1aea7855ed7bc46c35a4f7",
+      "provenance": {
+        "adopted_from": "plans/context/assets/ADOPT_U6_U8_FINAL_EVIDENCE.md",
+        "prior_use": "Unit 8 PDF v31, Hadi passed at 80 on this exact sha 2026-12-19 17:19 EST, 23 pages (evidence file); registration only, not approval"
+      },
+      "measured": {
+        "pages": 23,
+        "bytes": 5628030
+      }
     }
   ]
 }

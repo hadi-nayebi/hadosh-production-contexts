@@ -11124,3 +11124,7 @@
 {"ev": "lens", "job": "sz-manifesto-hourly", "resp": "truth", "ts": "2026-12-20T04:02:32Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-20T04:03:13Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-20T04:03:15Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "allocation", "ts": "2026-12-20T04:05:43Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-20T04:05:52Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-20T04:05:55Z"}
+{"ev": "add", "id": "A-1583", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "communication", "what": "side_review stamp evidence must cite real sampled claims/pins, refuse placeholder abcdef12 generic evidence", "evidence": "TestB 2301 cross-review AB-SPEC-U01-ravi-R2 side_review by Production-agent evidence sampled 5 generic cites abcdef12 resolved, output itself checks 2/2 pins 3/3", "concept": "C276", "ts": "2026-12-20T04:07:30Z"}
