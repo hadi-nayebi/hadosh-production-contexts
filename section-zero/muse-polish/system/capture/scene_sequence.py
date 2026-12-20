@@ -22,8 +22,14 @@ compartment whose contents are in beat-local seconds. This module DERIVES all fi
   beat layers    beat.visual.nodes: picture nodes in beat-local time (0 = beat start), drawn only during the beat.
                  unit.visual.nodes: cross-beat nodes in unit-local time (0 = unit start); times written as
                  ["@B037", 1.2] are anchors (beat start + offset) and are resolved here, so they follow the beat.
+  scenes         root scenes [{id, unit?, beats: [first, last], title?, src?, visual: {nodes}}]: a run of consecutive
+                 beats inside its unit (video -> unit -> scene -> beat); scenes never share a beat; a stored
+                 beat.scene_id must agree. scene start/end derived; scene.visual.nodes in scene-local seconds
+                 (0 = first beat start), anchors only to beats inside the scene (others refused).
+                 z-order of layers: unit < scene < beat. Without scenes nothing changes.
 """
 import copy
+import json
 
 ANCHOR = '@'
 
@@ -108,6 +114,8 @@ def resolve(spec):
         if len(bb) == 2 and bb[0] in index and bb[1] in index:
             u['start'] = index[bb[0]]['start']
             u['end'] = index[bb[1]]['end']
+    # 2b. scenes (containers between unit and beat)
+    scene_beats = _resolve_scenes(spec, beats, index)
     # 3. clips
     for c in clips:
         if 'beat' not in c:
@@ -244,33 +252,95 @@ def resolve(spec):
         sg['_at_anchor'] = at
         sg['at'] = resolved[0] if len(resolved) == 1 and not isinstance(at, list) else resolved
     # 5. beat/unit layers: resolve anchors to the compartment's local clock
+    # z-order = list order: unit layers (bottom) < scene layers < beat layers (top)
     layers = []
-    for b in beats:
-        ns = (b.get('visual') or {}).get('nodes')
-        if ns:
-            layers.append({'beat': b['id'], 'S': b['start'], 'dur': b['end'] - b['start'],
-                           'nodes': resolve_anchors(copy.deepcopy(ns), index, b['start'])})
     for u in spec.get('units', []):
         ns = (u.get('visual') or {}).get('nodes')
         if ns and u.get('start') is not None:
             layers.append({'unit': u['id'], 'S': u['start'], 'dur': u['end'] - u['start'],
                            'nodes': resolve_anchors(copy.deepcopy(ns), index, u['start'])})
+    for sc in spec.get('scenes') or []:
+        ns = (sc.get('visual') or {}).get('nodes')
+        if ns:
+            layers.append({'scene': sc['id'], 'S': sc['start'], 'dur': round(sc['end'] - sc['start'], 6),
+                           'nodes': resolve_anchors(copy.deepcopy(ns), index, sc['start'],
+                                                    scope=(sc['id'], set(scene_beats[sc['id']])))})
+    for b in beats:
+        ns = (b.get('visual') or {}).get('nodes')
+        if ns:
+            layers.append({'beat': b['id'], 'S': b['start'], 'dur': b['end'] - b['start'],
+                           'nodes': resolve_anchors(copy.deepcopy(ns), index, b['start'])})
     spec['_layers'] = layers
     return spec
 
 
-def resolve_anchors(v, index, zero):
-    """["@B037", 1.2] -> beat start + 1.2 - zero (local seconds of the compartment)."""
+def _resolve_scenes(spec, beats, index):
+    """Scenes: sets scene start/end (film s) and beat _scene; returns {scene id: [beat ids in film order]}.
+    Twin of resolveScenes in compiler/v2/player.js (same numbers, same refusals)."""
+    out = {}
+    scenes = spec.get('scenes')
+    if not scenes:
+        return out
+    if not isinstance(scenes, list):
+        raise SequenceError('scenes: must be a list')
+    order = {b['id']: i for i, b in enumerate(beats)}
+    owner = {}
+    for sc in scenes:
+        if not isinstance(sc, dict) or not isinstance(sc.get('id'), str) or not sc.get('id'):
+            raise SequenceError('scene: needs a string id')
+        sid = sc['id']
+        if sid in out:
+            raise SequenceError(f'scene {sid}: id is defined twice')
+        bb = sc.get('beats')
+        if not isinstance(bb, list) or len(bb) != 2 or bb[0] not in index or bb[1] not in index:
+            raise SequenceError(f'scene {sid}: beats must be [first beat id, last beat id] of this film')
+        i0, i1 = order[bb[0]], order[bb[1]]
+        if i0 > i1:
+            raise SequenceError(f'scene {sid}: first beat {bb[0]} comes after last beat {bb[1]}')
+        if 'unit' in sc:
+            u = next((x for x in spec.get('units', []) if x.get('id') == sc['unit']), None)
+            ub = (u or {}).get('beats')
+            if not isinstance(ub, list) or len(ub) != 2 or ub[0] not in order or ub[1] not in order:
+                raise SequenceError(f'scene {sid}: unit {json.dumps(sc["unit"])} does not exist')
+            if i0 < order[ub[0]] or i1 > order[ub[1]]:
+                raise SequenceError(f'scene {sid}: beats {bb[0]}..{bb[1]} are outside unit {sc["unit"]} ({ub[0]}..{ub[1]})')
+        ids = []
+        for b in beats[i0:i1 + 1]:
+            if b['id'] in owner:
+                raise SequenceError(f'scene {sid}: beat {b["id"]} already belongs to scene {owner[b["id"]]}')
+            if 'scene_id' in b and b['scene_id'] != sid:
+                raise SequenceError(f'scene {sid}: beat {b["id"]} says scene_id {b["scene_id"]}')
+            owner[b['id']] = sid
+            ids.append(b['id'])
+        sc['start'] = index[bb[0]]['start']
+        sc['end'] = index[bb[1]]['end']
+        out[sid] = ids
+    for b in beats:
+        if 'scene_id' in b and owner.get(b['id']) != b['scene_id']:
+            raise SequenceError(f'beat {b["id"]}: scene_id {b["scene_id"]} names no scene that holds it')
+        if b['id'] in owner:
+            b['_scene'] = owner[b['id']]
+    return out
+
+
+def resolve_anchors(v, index, zero, scope=None):
+    """["@B037", 1.2] -> beat start + 1.2 - zero (local seconds of the compartment).
+    scope = (scene id, set of beat ids): an anchor to a film beat outside that set is refused."""
+    def in_scope(bid):
+        if scope is not None and bid not in scope[1]:
+            raise SequenceError(f'scene {scope[0]} anchor @{bid}: beat is outside the scene')
     if isinstance(v, list):
         if len(v) == 2 and isinstance(v[0], str) and v[0].startswith(ANCHOR) and (isinstance(v[1], (int, float)) or v[1] == 'beat_end'):
             bid = v[0][1:]
             if bid not in index:
                 raise SequenceError(f'anchor {v[0]}: beat does not exist')
+            in_scope(bid)
             return round((index[bid]['end'] if v[1] == 'beat_end' else index[bid]['start'] + v[1]) - zero, 6)
-        return [resolve_anchors(x, index, zero) for x in v]
+        return [resolve_anchors(x, index, zero, scope) for x in v]
     if isinstance(v, dict):
-        return {k: resolve_anchors(x, index, zero) for k, x in v.items()}
+        return {k: resolve_anchors(x, index, zero, scope) for k, x in v.items()}
     if isinstance(v, str) and v.startswith(ANCHOR) and v[1:] in index:
+        in_scope(v[1:])
         return round(index[v[1:]]['start'] - zero, 6)
     return v
 

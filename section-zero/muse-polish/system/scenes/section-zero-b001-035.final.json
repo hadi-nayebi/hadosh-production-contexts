@@ -862,7 +862,220 @@
    },
    "scope": "polish pass (0:00\u20139:23.833)",
    "draft": "needs Hadi (purpose/theme wording); entrance_rule is Hadi's instruction of 2026-12-09",
-   "src_complete": true
+   "src_complete": true,
+   "visual": {
+    "nodes": [
+     {
+      "id": "u01-vignette",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       [
+        "@B008",
+        "beat_end"
+       ]
+      ],
+      "path": {
+       "d": "M 46 46 H 1234 V 674 H 46 Z",
+       "strokes": [
+        {
+         "color": "rgb(52,36,20)",
+         "width": 110,
+         "blur": 55,
+         "opacity": 1
+        }
+       ]
+      },
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         0
+        ],
+        [
+         0.6,
+         0.06,
+         "smooth"
+        ],
+        [
+         [
+          "@B008",
+          4.6
+         ],
+         0.06
+        ],
+        [
+         [
+          "@B008",
+          "beat_end"
+         ],
+         0,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "Unit background/grade wash: warm workshop family under all U1 scenes (unit<scene, so scene vignettes add on top; peaks kept low so the stack stays subtle). Root grade keys already carry the colour grade; this is the unit look handle, not a second grade.",
+      "src": "U1 APPROVED v9 p2-p5; root grade keys (workshop segment)"
+     },
+     {
+      "id": "u01-desk-pool",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B001",
+        0
+       ],
+       [
+        "@B008",
+        "beat_end"
+       ]
+      ],
+      "path": {
+       "d": "M 180 520 C 180 360 1100 360 1100 520 C 1100 680 180 680 180 520 Z",
+       "strokes": [
+        {
+         "color": "rgb(244,214,120)",
+         "width": 72,
+         "blur": 36,
+         "opacity": 1
+        }
+       ]
+      },
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "@B001",
+          0
+         ],
+         0
+        ],
+        [
+         [
+          "@B001",
+          0.6
+         ],
+         0.05,
+         "smooth"
+        ],
+        [
+         [
+          "@B008",
+          0
+         ],
+         0.05
+        ],
+        [
+         [
+          "@B008",
+          "beat_end"
+         ],
+         0.015,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "Unit carry: one desk light pool for the whole workshop unit, dimming as the table clears in B008 toward the tray handover.",
+      "src": "U1 APPROVED v9 P1-P13"
+     },
+     {
+      "id": "u01-open-fade",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       0.6
+      ],
+      "path": {
+       "d": "M 0 0 H 1280 V 720 H 0 Z",
+       "fill": {
+        "color": "#020409",
+        "opacity": 1
+       }
+      },
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         0.05
+        ],
+        [
+         0.6,
+         0,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "Unit opening handle, reduced W29 per U1-UNIT-S5: 0.18->0.05 (same as the handover dip handle); with scene u1-s1-fade-in 0.12 the t=0 stack is ~0.164, not ~0.47 against approved P1.",
+      "src": "root background #020409"
+     },
+     {
+      "id": "u01-handover-dip",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B008",
+        4.6
+       ],
+       [
+        "@B008",
+        "beat_end"
+       ]
+      ],
+      "path": {
+       "d": "M 0 0 H 1280 V 720 H 0 Z",
+       "fill": {
+        "color": "#020409",
+        "opacity": 1
+       }
+      },
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "@B008",
+          4.6
+         ],
+         0
+        ],
+        [
+         [
+          "@B008",
+          "beat_end"
+         ],
+         0.05,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "Handover frame handle to next JSON unit U02 / hinge U1-S4 (B009 tray push): shallow dip only, the push is continuous. Offset 4.6 = B008 dur 5.1 - 0.5. PDF-U1's last beat B009 lives in JSON U02, so the handover is this edge handle inside U01, not a node in U02.",
+      "src": "U1 APPROVED v9 P13-P14"
+     }
+    ]
+   }
   },
   {
    "id": "U02",
@@ -883,7 +1096,220 @@
    },
    "scope": "polish pass (0:00\u20139:23.833)",
    "draft": "needs Hadi (theme_rules partly from ChatGPT motion text / REBUILD_PLAN classes; purposes are Muse's reading)",
-   "src_complete": true
+   "src_complete": true,
+   "visual": {
+    "nodes": [
+     {
+      "id": "u02-vignette",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       [
+        "@B020",
+        "beat_end"
+       ]
+      ],
+      "path": {
+       "d": "M 46 46 H 1234 V 674 H 46 Z",
+       "strokes": [
+        {
+         "color": "rgb(24,34,38)",
+         "width": 110,
+         "blur": 55,
+         "opacity": 1
+        }
+       ]
+      },
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         0
+        ],
+        [
+         0.45,
+         0.06,
+         "smooth"
+        ],
+        [
+         [
+          "@B020",
+          8.051
+         ],
+         0.06
+        ],
+        [
+         [
+          "@B020",
+          "beat_end"
+         ],
+         0,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "Unit background/grade wash: cool tray family under hinge U1-S4 + U2-S1..S4 (unit<scene). Root grade keys carry colour (push/tilt segments); this is the unit look handle.",
+      "src": "U2 APPROVED v5 p2-p6; root grade keys (tray segment)"
+     },
+     {
+      "id": "u02-line-pool",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B009",
+        0
+       ],
+       [
+        "@B020",
+        "beat_end"
+       ]
+      ],
+      "path": {
+       "d": "M 170 545 C 170 415 1110 415 1110 545 C 1110 675 170 675 170 545 Z",
+       "strokes": [
+        {
+         "color": "rgb(244,214,120)",
+         "width": 72,
+         "blur": 36,
+         "opacity": 1
+        }
+       ]
+      },
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "@B009",
+          0
+         ],
+         0
+        ],
+        [
+         [
+          "@B009",
+          0.6
+         ],
+         0.05,
+         "smooth"
+        ],
+        [
+         [
+          "@B020",
+          0
+         ],
+         0.05
+        ],
+        [
+         [
+          "@B020",
+          "beat_end"
+         ],
+         0.015,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "Unit carry: one tray/line light pool from the push landing (B009) through the recap question (B020), under every scene carry; dims on the open question.",
+      "src": "U2 APPROVED v5 P1-P25"
+     },
+     {
+      "id": "u02-in-dip",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       0.45
+      ],
+      "path": {
+       "d": "M 0 0 H 1280 V 720 H 0 Z",
+       "fill": {
+        "color": "#020409",
+        "opacity": 1
+       }
+      },
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         0.05
+        ],
+        [
+         0.45,
+         0,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "Unit in-handle matching U01 handover dip peak 0.05 at the B008/B009 seam (stacks with U1-S4 fade-in 0.06; combined seam dip ~0.11).",
+      "src": "U1 v9 P14 + U2 v5 P1"
+     },
+     {
+      "id": "u02-handover-dip",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B020",
+        8.001
+       ],
+       [
+        "@B020",
+        "beat_end"
+       ]
+      ],
+      "path": {
+       "d": "M 0 0 H 1280 V 720 H 0 Z",
+       "fill": {
+        "color": "#020409",
+        "opacity": 1
+       }
+      },
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "@B020",
+          8.001
+         ],
+         0
+        ],
+        [
+         [
+          "@B020",
+          "beat_end"
+         ],
+         0.04,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "Handover frame handle to next JSON unit U03 / hinge U2-S5 (B021 plane tilt): shallow dip, tilt is continuous. Offset 8.001 = B020 dur 8.501 - 0.5. PDF-U2's last beat B021 lives in JSON U03, so handover is this edge handle inside U02.",
+      "src": "U2 APPROVED v5 P25-P26"
+     }
+    ]
+   }
   },
   {
    "id": "U03",
@@ -904,7 +1330,162 @@
    },
    "scope": "polish pass (0:00\u20139:23.833)",
    "draft": "needs Hadi (theme_rules partly from ChatGPT motion text / REBUILD_PLAN classes; purposes are Muse's reading)",
-   "src_complete": true
+   "src_complete": true,
+   "visual": {
+    "nodes": [
+     {
+      "id": "u3-background-wash",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       [
+        "@B033",
+        "beat_end"
+       ]
+      ],
+      "style": {
+       "background": "rgb(58,42,24)",
+       "pointerEvents": "none"
+      },
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         0
+        ],
+        [
+         [
+          "@B021",
+          1.0
+         ],
+         0.08
+        ],
+        [
+         [
+          "@B033",
+          8.867
+         ],
+         0.08
+        ],
+        [
+         [
+          "@B033",
+          "beat_end"
+         ],
+         0
+        ]
+       ]
+      },
+      "why": "Unit background/grade: one low-opacity (0.08) colour wash under every scene of the unit, so scene edge dips land on a common ground and the unit reads as one place. It is a wash, not a plate, because unit/scene layers draw over the kept legacy picture; when legacy retires this node is where the unit background plate belongs.",
+      "children": [],
+      "src": "U3 APPROVED v5 p2-p6 (UNIT-U3)"
+     },
+     {
+      "id": "u3-vignette",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       [
+        "@B033",
+        "beat_end"
+       ]
+      ],
+      "style": {
+       "background": "radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 62%, rgba(58,42,24,0.55) 100%)",
+       "pointerEvents": "none"
+      },
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         0
+        ],
+        [
+         [
+          "@B021",
+          1.0
+         ],
+         0.14
+        ],
+        [
+         [
+          "@B033",
+          8.867
+         ],
+         0.14
+        ],
+        [
+         [
+          "@B033",
+          "beat_end"
+         ],
+         0
+        ]
+       ]
+      },
+      "why": "Unit grade: held transparent-centre vignette (peak 0.14) across the whole unit, under the scene vignettes, giving one consistent falloff while each scene adds its own edge dip.",
+      "children": [],
+      "src": "U3 APPROVED v5 p2-p6 (UNIT-U3)"
+     },
+     {
+      "id": "u3-handover",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B033",
+        0
+       ],
+       [
+        "@B033",
+        "beat_end"
+       ]
+      ],
+      "style": {
+       "background": "rgb(24,38,44)",
+       "pointerEvents": "none"
+      },
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "@B033",
+          0
+         ],
+         0
+        ],
+        [
+         [
+          "@B033",
+          "beat_end"
+         ],
+         0.2
+        ]
+       ]
+      },
+      "why": "Handover to the next unit: ramp to the next unit's ground colour over the final stretch, matched by the next unit's wash fading in, so the boundary is a crossfade of ground, not a cut. Beat nodes draw above it.",
+      "children": [],
+      "src": "U3 APPROVED v5 p2-p6 (UNIT-U3)"
+     }
+    ]
+   }
   },
   {
    "id": "U04",
@@ -1076,7 +1657,215 @@
      "B048 ends inside the CRT (dark screen, one dot), reached by a continuous camera push"
     ]
    },
-   "src_complete": true
+   "src_complete": true,
+   "visual": {
+    "nodes": [
+     {
+      "id": "u4-warm-wash-out",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       [
+        "@B036",
+        "beat_end"
+       ]
+      ],
+      "style": {
+       "background": "rgb(58,42,24)",
+       "pointerEvents": "none"
+      },
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         0.08
+        ],
+        [
+         [
+          "@B036",
+          0
+         ],
+         0.08
+        ],
+        [
+         [
+          "@B036",
+          "beat_end"
+         ],
+         0
+        ]
+       ]
+      },
+      "why": "JSON unit U04 opens on PDF-U3 beats (B034-B036): the warm U3 wash holds through U3-S5 and fades out across the B036 hinge beat as a whole. The fade spans the beat, is not timed to the cast/readout swap inside it, and adds no cast/readout element, so it cannot fight Noema V8 (FIX-V8).",
+      "children": [],
+      "src": "U4 APPROVED v7 p2-p6 (UNIT-U4)"
+     },
+     {
+      "id": "u4-background-wash",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       [
+        "@B048",
+        "beat_end"
+       ]
+      ],
+      "style": {
+       "background": "rgb(24,38,44)",
+       "pointerEvents": "none"
+      },
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         0
+        ],
+        [
+         [
+          "@B036",
+          0
+         ],
+         0
+        ],
+        [
+         [
+          "@B037",
+          0
+         ],
+         0.08
+        ],
+        [
+         [
+          "@B048",
+          3.039
+         ],
+         0.08
+        ],
+        [
+         [
+          "@B048",
+          "beat_end"
+         ],
+         0
+        ]
+       ]
+      },
+      "why": "Unit background/grade: one low-opacity (0.08) colour wash under every scene of the unit, so scene edge dips land on a common ground and the unit reads as one place. It is a wash, not a plate, because unit/scene layers draw over the kept legacy picture; when legacy retires this node is where the unit background plate belongs.",
+      "children": [],
+      "src": "U4 APPROVED v7 p2-p6 (UNIT-U4)"
+     },
+     {
+      "id": "u4-vignette",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       [
+        "@B048",
+        "beat_end"
+       ]
+      ],
+      "style": {
+       "background": "radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 62%, rgba(24,38,44,0.55) 100%)",
+       "pointerEvents": "none"
+      },
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         0
+        ],
+        [
+         [
+          "@B034",
+          1.0
+         ],
+         0.14
+        ],
+        [
+         [
+          "@B048",
+          3.039
+         ],
+         0.14
+        ],
+        [
+         [
+          "@B048",
+          "beat_end"
+         ],
+         0
+        ]
+       ]
+      },
+      "why": "Unit grade: held transparent-centre vignette (peak 0.14) across the whole unit, under the scene vignettes, giving one consistent falloff while each scene adds its own edge dip.",
+      "children": [],
+      "src": "U4 APPROVED v7 p2-p6 (UNIT-U4)"
+     },
+     {
+      "id": "u4-handover",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B048",
+        2.8
+       ],
+       [
+        "@B048",
+        "beat_end"
+       ]
+      ],
+      "style": {
+       "background": "rgb(6,12,24)",
+       "pointerEvents": "none"
+      },
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "@B048",
+          2.8
+         ],
+         0
+        ],
+        [
+         [
+          "@B048",
+          "beat_end"
+         ],
+         0.35
+        ]
+       ]
+      },
+      "why": "Handover to the next unit: ramp to the next unit's ground colour over the final stretch, matched by the next unit's wash fading in, so the boundary is a crossfade of ground, not a cut. Beat nodes draw above it.",
+      "children": [],
+      "src": "U4 APPROVED v7 p2-p6 (UNIT-U4)"
+     }
+    ]
+   }
   },
   {
    "id": "U05",
@@ -1534,7 +2323,246 @@
      "side-by-side ours-vs-cut sheet at frames 330/360/400/440/480 s must show ours >= cut before going live"
     ]
    },
-   "src_complete": true
+   "src_complete": true,
+   "visual": {
+    "nodes": [
+     {
+      "id": "u5-unit-bg",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B049",
+        0
+       ],
+       [
+        "@B056",
+        "beat_end"
+       ]
+      ],
+      "style": {
+       "background": "#0a0b0e"
+      },
+      "grade": [
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0
+      ],
+      "why": "PDF-U5 unit background: panel void colour #0a0b0e (same value beat containers vb-b056-bg/vb-b057-bg use) under scenes and beats for B049-B056 only, time-boxed by anchors because the JSON unit container U05 spans B049-B072 (PDF U5+U6+most of U7). Grade is identity on purpose: the root grade keys already grade the whole stage; a second unit grade would double-apply to the underlay only and shift dissolve dips. The slot is explicit so a future unit grade has one owner.",
+      "src": "U5 APPROVED v7 void panels; #0a0b0e from b056-060.json vb-b056-bg"
+     },
+     {
+      "id": "u5-unit-void",
+      "type": "image",
+      "asset": "computer-void",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B049",
+        0
+       ],
+       [
+        "@B056",
+        "beat_end"
+       ]
+      ],
+      "why": "unit void plate (existing computer-void) over the flat background, B049-B056: one continuous inside-computer space for the whole PDF unit, under every scene/beat dissolve",
+      "src": "asset computer-void, assets/computer/void.png (b046-050.json)"
+     },
+     {
+      "id": "u5-unit-handover-p141",
+      "type": "image",
+      "asset": "vb-u5-P141",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B056",
+        5.3
+       ],
+       [
+        "@B057",
+        1.0
+       ]
+      ],
+      "why": "handover B056->U6 P1: P141 (second photograph pattern back, shafts lined up) held at unit level from where beat vb-b056-k3-P141 lands it (B056+5.3, opaque by 6.4) through B056 end and the first 1.0s of B057, where beat vb-b057-k1-P141 holds the identical still before the ghost fades (vb-u6-P1f2) and the pull-back to P2. One registered still across the PDF-unit boundary; no cut, no dip. NOTE: this node deliberately draws 1.0s into PDF U6 (still inside JSON unit U05); trim end to [@B056,beat_end] if the coordinator wants the unit layer strictly inside PDF U5 - the beat layer already carries the same frame, so trimming changes nothing visible.",
+      "src": "U5 APPROVED v7 P141 = U6 ravi v16 P1 frame 1 (beat asset vb-u5-P141, b056-060.json)"
+     },
+     {
+      "id": "unit-u6-grade",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B057",
+        0
+       ],
+       [
+        "@B065",
+        "beat_end"
+       ]
+      ],
+      "grade": [
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0
+      ],
+      "why": "Unit grade decision: identity matrix, i.e. no unit-level re-grade. U6 panel renders already carry the approved look (gold house #ffd36b, void #0a0b0e) and the root grade holds its last keys; a second matrix here would shift the gold and break the U6->U7 handover match. Grade lives on this group so the decision is in JSON, applied to the unit bed below; beat picture above is not re-graded.",
+      "children": [
+       {
+        "id": "unit-u6-bg",
+        "type": "group",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "time": [
+         [
+          "@B057",
+          0
+         ],
+         [
+          "@B065",
+          "beat_end"
+         ]
+        ],
+        "style": {
+         "background": "#0a0b0e"
+        },
+        "why": "Unit background: panel void #0a0b0e across PDF U6 (B057-B065), under scene and beat beds of the same colour, so no legacy picture or black step shows at unit entry/exit.",
+        "src": "U6 ravi v16 (accepted 2026-12-19) (UNIT-U6)"
+       },
+       {
+        "id": "unit-u6-entry-p141",
+        "type": "image",
+        "asset": "vb-u5-P141",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "time": [
+         [
+          "@B057",
+          0
+         ],
+         [
+          "@B057",
+          1.3
+         ]
+        ],
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "@B057",
+            0
+           ],
+           1
+          ],
+          [
+           [
+            "@B057",
+            1.0
+           ],
+           1
+          ],
+          [
+           [
+            "@B057",
+            1.3
+           ],
+           0
+          ]
+         ]
+        },
+        "why": "Unit entry frame: U5 P141 = U6 P1 frame 1, held under B057 opening; Unit 6 starts on Unit 5's last frame, no cut. Scene layer sits under the beat layer (unit<scene<beat): the carry is the outgoing frame itself, pixel-aligned, so it only shows through the incoming beat's dissolve or a beat gap and never ghosts a different picture.",
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31) P1 frame 1"
+       },
+       {
+        "id": "unit-u6-exit-p20-handover",
+        "type": "image",
+        "asset": "u6-b065-p20",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "time": [
+         [
+          "@B065",
+          5.2
+         ],
+         [
+          "@B065",
+          "beat_end"
+         ]
+        ],
+        "why": "Unit exit/handover frame assets/unit-06/b065/p20.jpg: gold house average + ten tagged kinds of house, held to unit end; U7 unit/scene entry carries the same asset under B066. Scene layer sits under the beat layer (unit<scene<beat): the carry is the outgoing frame itself, pixel-aligned, so it only shows through the incoming beat's dissolve or a beat gap and never ghosts a different picture.",
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31) P20 (PDF P24)"
+       }
+      ],
+      "src": "U6 ravi v16 (accepted 2026-12-19) (UNIT-U6)"
+     }
+    ]
+   }
   },
   {
    "id": "U06",
@@ -1799,7 +2827,10 @@
      "Labels >=27 px cap at 720p and contrast >=4.5:1 against void (cut labels are small; enlarge, do not copy)"
     ]
    },
-   "src_complete": true
+   "src_complete": true,
+   "visual": {
+    "nodes": []
+   }
   },
   {
    "id": "U07",
@@ -2122,7 +3153,217 @@
    "title": "The question: words into numbers (wide workshop, WORDS / ENGLISH / NUMBERS, the card)",
    "src": "U1 APPROVED v9 p2-p3 P1-P6",
    "visual": {
-    "nodes": []
+    "nodes": [
+     {
+      "id": "u1-s1-vignette",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       [
+        "@B004",
+        "beat_end"
+       ]
+      ],
+      "path": {
+       "d": "M 46 46 H 1234 V 674 H 46 Z",
+       "strokes": [
+        {
+         "color": "rgb(52,36,20)",
+         "width": 92,
+         "blur": 46,
+         "opacity": 1
+        }
+       ]
+      },
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         0
+        ],
+        [
+         0.45,
+         0.12,
+         "smooth"
+        ],
+        [
+         [
+          "@B004",
+          1.717
+         ],
+         0.12
+        ],
+        [
+         [
+          "@B004",
+          "beat_end"
+         ],
+         0.12,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "Shared workshop vignette held across B001-B004 beat cuts (one wide camera setup); ramps in/out at scene edges so the look cross-dissolves into U1-S2 instead of popping. W29/U1-SCENE-S5: holds across the scene seam (starts 0, ends 0.12) instead of ramping to 0 and rebuilding - no breathing pulse at the cut.",
+      "src": "U1 APPROVED v9 p2-p3 P1-P6"
+     },
+     {
+      "id": "u1-s1-carry",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B001",
+        0
+       ],
+       [
+        "@B004",
+        "beat_end"
+       ]
+      ],
+      "path": {
+       "d": "M 210 520 C 210 370 1070 370 1070 520 C 1070 670 210 670 210 520 Z",
+       "strokes": [
+        {
+         "color": "rgb(244,214,120)",
+         "width": 64,
+         "blur": 32,
+         "opacity": 1
+        }
+       ]
+      },
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "@B001",
+          0
+         ],
+         0
+        ],
+        [
+         [
+          "@B001",
+          0.45
+         ],
+         0.09,
+         "smooth"
+        ],
+        [
+         [
+          "@B004",
+          1.717
+         ],
+         0.09
+        ],
+        [
+         [
+          "@B004",
+          "beat_end"
+         ],
+         0.09,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "Desk light-pool carry: WORDS/ENGLISH/NUMBERS and the card all land on this table area; the pool persists while beat props come and go. W29/U1-SCENE-S5: holds across the scene seam (starts 0, ends 0.09) instead of ramping to 0 and rebuilding - no breathing pulse at the cut.",
+      "src": "U1 APPROVED v9 P1-P6"
+     },
+     {
+      "id": "u1-s1-fade-in",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       0.45
+      ],
+      "path": {
+       "d": "M 0 0 H 1280 V 720 H 0 Z",
+       "fill": {
+        "color": "#020409",
+        "opacity": 1
+       }
+      },
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         0.12
+        ],
+        [
+         0.45,
+         0,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "Opening dip, reduced W29 per U1-UNIT-S5: was 0.35 stacking with unit u01-open-fade 0.18 to ~0.47 at t=0 vs approved P1 lit workshop; now 0.12 + unit 0.05 = ~0.164 total, gone by 0.45 s.",
+      "src": "U1 APPROVED v9 P1/P6"
+     },
+     {
+      "id": "u1-s1-fade-out",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B004",
+        1.717
+       ],
+       [
+        "@B004",
+        "beat_end"
+       ]
+      ],
+      "path": {
+       "d": "M 0 0 H 1280 V 720 H 0 Z",
+       "fill": {
+        "color": "#020409",
+        "opacity": 1
+       }
+      },
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "@B004",
+          1.717
+         ],
+         0
+        ],
+        [
+         [
+          "@B004",
+          "beat_end"
+         ],
+         0.14,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "Edge dip out, matched by U1-S2 fade-in peak 0.14 (dissolve handle across the card beat cut). Offset 1.717 = current B004 dur 2.167 - 0.45 (resolver has no beat_end-minus form; anchor still follows B004 start).",
+      "src": "U1 APPROVED v9 P1/P6"
+     }
+    ]
    }
   },
   {
@@ -2136,7 +3377,217 @@
    "title": "The contract: the route forks, the next move (card fork, CRT diagram)",
    "src": "U1 APPROVED v9 p3-p4 P7-P8",
    "visual": {
-    "nodes": []
+    "nodes": [
+     {
+      "id": "u1-s2-vignette",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       [
+        "@B006",
+        "beat_end"
+       ]
+      ],
+      "path": {
+       "d": "M 46 46 H 1234 V 674 H 46 Z",
+       "strokes": [
+        {
+         "color": "rgb(52,36,20)",
+         "width": 92,
+         "blur": 46,
+         "opacity": 1
+        }
+       ]
+      },
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         0.12
+        ],
+        [
+         0.45,
+         0.13,
+         "smooth"
+        ],
+        [
+         [
+          "@B006",
+          2.815
+         ],
+         0.13
+        ],
+        [
+         [
+          "@B006",
+          "beat_end"
+         ],
+         0.13,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "Workshop vignette, a touch deeper than U1-S1: attention narrows to the card fork / CRT diagram across B005-B006. W29/U1-SCENE-S5: holds across the scene seam (starts 0.12, ends 0.13) instead of ramping to 0 and rebuilding - no breathing pulse at the cut.",
+      "src": "U1 APPROVED v9 p3-p4 P7-P8"
+     },
+     {
+      "id": "u1-s2-carry",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B005",
+        0
+       ],
+       [
+        "@B006",
+        "beat_end"
+       ]
+      ],
+      "path": {
+       "d": "M 310 560 C 310 440 970 440 970 560 C 970 680 310 680 310 560 Z",
+       "strokes": [
+        {
+         "color": "rgb(244,214,120)",
+         "width": 64,
+         "blur": 32,
+         "opacity": 1
+        }
+       ]
+      },
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "@B005",
+          0
+         ],
+         0.09
+        ],
+        [
+         [
+          "@B005",
+          0.45
+         ],
+         0.1,
+         "smooth"
+        ],
+        [
+         [
+          "@B006",
+          2.815
+         ],
+         0.1
+        ],
+        [
+         [
+          "@B006",
+          "beat_end"
+         ],
+         0.1,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "Card carry glow on the lower table where the pencil route forks; holds the card's place across the B005->B006 cut while the CRT text changes. W29/U1-SCENE-S5: holds across the scene seam (starts 0.09, ends 0.1) instead of ramping to 0 and rebuilding - no breathing pulse at the cut.",
+      "src": "U1 APPROVED v9 P7-P8"
+     },
+     {
+      "id": "u1-s2-fade-in",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       0.45
+      ],
+      "path": {
+       "d": "M 0 0 H 1280 V 720 H 0 Z",
+       "fill": {
+        "color": "#020409",
+        "opacity": 1
+       }
+      },
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         0.14
+        ],
+        [
+         0.45,
+         0,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "Matched dip in from U1-S1.",
+      "src": "U1 APPROVED v9 P7-P8"
+     },
+     {
+      "id": "u1-s2-fade-out",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B006",
+        2.815
+       ],
+       [
+        "@B006",
+        "beat_end"
+       ]
+      ],
+      "path": {
+       "d": "M 0 0 H 1280 V 720 H 0 Z",
+       "fill": {
+        "color": "#020409",
+        "opacity": 1
+       }
+      },
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "@B006",
+          2.815
+         ],
+         0
+        ],
+        [
+         [
+          "@B006",
+          "beat_end"
+         ],
+         0.14,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "Matched dip out to U1-S3 (same peak). Offset 2.815 = current B006 dur 3.265 - 0.45 (resolver has no beat_end-minus form; anchor still follows B006 start).",
+      "src": "U1 APPROVED v9 P7-P8"
+     }
+    ]
    }
   },
   {
@@ -2150,7 +3601,217 @@
    "title": "The model Google built; the table clears and the tray arrives",
    "src": "U1 APPROVED v9 p4-p5 P9-P13",
    "visual": {
-    "nodes": []
+    "nodes": [
+     {
+      "id": "u1-s3-vignette",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       [
+        "@B008",
+        "beat_end"
+       ]
+      ],
+      "path": {
+       "d": "M 46 46 H 1234 V 674 H 46 Z",
+       "strokes": [
+        {
+         "color": "rgb(52,36,20)",
+         "width": 92,
+         "blur": 46,
+         "opacity": 1
+        }
+       ]
+      },
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         0.13
+        ],
+        [
+         0.45,
+         0.13,
+         "smooth"
+        ],
+        [
+         [
+          "@B008",
+          4.65
+         ],
+         0.12
+        ],
+        [
+         [
+          "@B008",
+          "beat_end"
+         ],
+         0.12,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "Workshop vignette across the Google-model beat and the table clearing; warm bulb beat B007 keeps the U1 warm family. W29/U1-SCENE-S5: holds across the scene seam (starts 0.13, ends 0.12) instead of ramping to 0 and rebuilding - no breathing pulse at the cut.",
+      "src": "U1 APPROVED v9 p4-p5 P9-P13"
+     },
+     {
+      "id": "u1-s3-carry",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B007",
+        0
+       ],
+       [
+        "@B008",
+        "beat_end"
+       ]
+      ],
+      "path": {
+       "d": "M 210 520 C 210 370 1070 370 1070 520 C 1070 670 210 670 210 520 Z",
+       "strokes": [
+        {
+         "color": "rgb(244,214,120)",
+         "width": 64,
+         "blur": 32,
+         "opacity": 1
+        }
+       ]
+      },
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "@B007",
+          0
+         ],
+         0.1
+        ],
+        [
+         [
+          "@B007",
+          0.45
+         ],
+         0.09,
+         "smooth"
+        ],
+        [
+         [
+          "@B008",
+          0
+         ],
+         0.09
+        ],
+        [
+         [
+          "@B008",
+          "beat_end"
+         ],
+         0.03,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "Table pool carry that dims through B008 as card/props withdraw and the tray arrives, handing the eye to the tray for the U1-S4 push. W29/U1-SCENE-S5: holds across the scene seam (starts 0.1, ends 0.03) instead of ramping to 0 and rebuilding - no breathing pulse at the cut.",
+      "src": "U1 APPROVED v9 P9-P13"
+     },
+     {
+      "id": "u1-s3-fade-in",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       0.45
+      ],
+      "path": {
+       "d": "M 0 0 H 1280 V 720 H 0 Z",
+       "fill": {
+        "color": "#020409",
+        "opacity": 1
+       }
+      },
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         0.14
+        ],
+        [
+         0.45,
+         0,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "Matched dip in from U1-S2.",
+      "src": "U1 APPROVED v9 P9/P13"
+     },
+     {
+      "id": "u1-s3-fade-out",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B008",
+        4.65
+       ],
+       [
+        "@B008",
+        "beat_end"
+       ]
+      ],
+      "path": {
+       "d": "M 0 0 H 1280 V 720 H 0 Z",
+       "fill": {
+        "color": "#020409",
+        "opacity": 1
+       }
+      },
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "@B008",
+          4.65
+         ],
+         0
+        ],
+        [
+         [
+          "@B008",
+          "beat_end"
+         ],
+         0.08,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "Shallow dip out (0.08): the camera push into U1-S4 is a continuous move, so the handle must not interrupt it. Offset 4.65 = current B008 dur 5.1 - 0.45 (resolver has no beat_end-minus form; anchor still follows B008 start).",
+      "src": "U1 APPROVED v9 P9/P13"
+     }
+    ]
    }
   },
   {
@@ -2164,7 +3825,338 @@
    "title": "Hinge: the camera pushes down onto the tray, one number per word",
    "src": "U1 APPROVED v9 p5 P14 + U2 APPROVED v5 p2 P1-P3",
    "visual": {
-    "nodes": []
+    "nodes": [
+     {
+      "id": "u1-s4-warm-vignette",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       [
+        "@B009",
+        3.4
+       ]
+      ],
+      "path": {
+       "d": "M 46 46 H 1234 V 674 H 46 Z",
+       "strokes": [
+        {
+         "color": "rgb(52,36,20)",
+         "width": 92,
+         "blur": 46,
+         "opacity": 1
+        }
+       ]
+      },
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         0.14
+        ],
+        [
+         [
+          "@B009",
+          2.4
+         ],
+         0.14
+        ],
+        [
+         [
+          "@B009",
+          3.4
+         ],
+         0,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "Warm holdover W29 per U1-SCENE-S5/U1-UNIT-S5: B009 first ~3 s are still the warm wide workshop and u01 warm wash must end at B008 (unit anchor rule), so the scene layer holds warm rgb(52,36,20) at 0.14 from B009 start, crossfading to cool over B009+2.4..3.4 as the push descends (number line +2.41..3.31, overhead locked by +3.77, U1-B009-R2). Starts at S3 vignette end value family - no seam step.",
+      "src": "U1 APPROVED v9 p5 P14 + U2 APPROVED v5 p2 P1-P3"
+     },
+     {
+      "id": "u1-s4-warm-carry",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B009",
+        0
+       ],
+       [
+        "@B009",
+        3.4
+       ]
+      ],
+      "path": {
+       "d": "M 240 500 C 240 330 1040 330 1040 500 C 1040 670 240 670 240 500 Z",
+       "strokes": [
+        {
+         "color": "rgb(244,214,120)",
+         "width": 64,
+         "blur": 32,
+         "opacity": 1
+        }
+       ]
+      },
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "@B009",
+          0
+         ],
+         0.03
+        ],
+        [
+         [
+          "@B009",
+          2.4
+         ],
+         0.03
+        ],
+        [
+         [
+          "@B009",
+          3.4
+         ],
+         0,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "Warm desk-pool holdover at S3 carry end value 0.03, crossfading out B009+2.4..3.4 with the vignette as the push arrives overhead (W29, U1-SCENE-S5).",
+      "src": "U1 APPROVED v9 p5 P14 + U2 APPROVED v5 p2 P1-P3"
+     },
+     {
+      "id": "u1-s4-vignette",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B009",
+        2.4
+       ],
+       [
+        "@B009",
+        "beat_end"
+       ]
+      ],
+      "path": {
+       "d": "M 46 46 H 1234 V 674 H 46 Z",
+       "strokes": [
+        {
+         "color": "rgb(24,34,38)",
+         "width": 92,
+         "blur": 46,
+         "opacity": 1
+        }
+       ]
+      },
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "@B009",
+          2.4
+         ],
+         0
+        ],
+        [
+         [
+          "@B009",
+          3.4
+         ],
+         0.12,
+         "smooth"
+        ],
+        [
+         [
+          "@B009",
+          7.084
+         ],
+         0.12
+        ],
+        [
+         [
+          "@B009",
+          "beat_end"
+         ],
+         0.12,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "Cool tray vignette delayed W29 per U1-SCENE-S5: was ramping in at B009 start over the warm wide workshop; now crossfades in B009+2.4..3.4 with push arrival, peak 0.12 held to the B009/B010 seam ramp-out (U2-S1 starts cool 0.12 family). Residual: u02 unit vignette (U2.json) still ramps cool 0.06 from B009 start - U2 review to delay likewise. Ends held at 0.12 (no seam ramp-to-0); REQUIRES paired U2.json change: u2-s1-vignette must start at 0.12, else a step at B009/B010.",
+      "src": "U1 APPROVED v9 p5 P14 + U2 APPROVED v5 p2 P1-P3"
+     },
+     {
+      "id": "u1-s4-carry",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B009",
+        2.4
+       ],
+       [
+        "@B009",
+        "beat_end"
+       ]
+      ],
+      "path": {
+       "d": "M 240 500 C 240 330 1040 330 1040 500 C 1040 670 240 670 240 500 Z",
+       "strokes": [
+        {
+         "color": "rgb(70,140,110)",
+         "width": 64,
+         "blur": 32,
+         "opacity": 1
+        }
+       ]
+      },
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "@B009",
+          2.4
+         ],
+         0
+        ],
+        [
+         [
+          "@B009",
+          3.4
+         ],
+         0.08,
+         "smooth"
+        ],
+        [
+         [
+          "@B009",
+          7.084
+         ],
+         0.08
+        ],
+        [
+         [
+          "@B009",
+          "beat_end"
+         ],
+         0.08,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "Teal tray carry delayed with the cool vignette to push arrival B009+2.4..3.4 (W29, U1-SCENE-S5); peak 0.08 held to seam. Ends held at 0.08 (no seam ramp-to-0); REQUIRES paired U2.json change: u2-s1-carry must start at 0.08, else a step at B009/B010.",
+      "src": "U2 APPROVED v5 P1-P3"
+     },
+     {
+      "id": "u1-s4-fade-in",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       0.45
+      ],
+      "path": {
+       "d": "M 0 0 H 1280 V 720 H 0 Z",
+       "fill": {
+        "color": "#020409",
+        "opacity": 1
+       }
+      },
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         0.08
+        ],
+        [
+         0.45,
+         0,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "Seam dip matched W29 per U1-SCENE-S5: 0.06->0.08 = u1-s3-fade-out peak, so with unit dips 0.05=0.05 the stacked darkening holds ~0.126 across the B008/B009 continuous push instead of stepping to ~0.107.",
+      "src": "U1 v9 P14 + U2 v5 P1-P3"
+     },
+     {
+      "id": "u1-s4-fade-out",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B009",
+        7.084
+       ],
+       [
+        "@B009",
+        "beat_end"
+       ]
+      ],
+      "path": {
+       "d": "M 0 0 H 1280 V 720 H 0 Z",
+       "fill": {
+        "color": "#020409",
+        "opacity": 1
+       }
+      },
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "@B009",
+          7.084
+         ],
+         0
+        ],
+        [
+         [
+          "@B009",
+          "beat_end"
+         ],
+         0.08,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "Dip out matched by U2-S1 fade-in 0.08. Offset 7.084 = current B009 dur 7.534 - 0.45 (resolver has no beat_end-minus form; anchor still follows B009 start).",
+      "src": "U1 v9 P14 + U2 v5 P1-P3"
+     }
+    ]
    }
   },
   {
@@ -2178,7 +4170,217 @@
    "title": "A number as a name tag (the lookup, the green label)",
    "src": "U2 APPROVED v5 p2 P4-P5",
    "visual": {
-    "nodes": []
+    "nodes": [
+     {
+      "id": "u2-s1-vignette",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       [
+        "@B011",
+        "beat_end"
+       ]
+      ],
+      "path": {
+       "d": "M 46 46 H 1234 V 674 H 46 Z",
+       "strokes": [
+        {
+         "color": "rgb(24,34,38)",
+         "width": 92,
+         "blur": 46,
+         "opacity": 1
+        }
+       ]
+      },
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         0.12
+        ],
+        [
+         0.45,
+         0.12,
+         "smooth"
+        ],
+        [
+         [
+          "@B011",
+          3.016
+         ],
+         0.12
+        ],
+        [
+         [
+          "@B011",
+          "beat_end"
+         ],
+         0,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "Cool tray vignette inherited from hinge U1-S4, held across the lookup and name-tag beats.",
+      "src": "U2 APPROVED v5 p2 P4-P5"
+     },
+     {
+      "id": "u2-s1-carry",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B010",
+        0
+       ],
+       [
+        "@B011",
+        "beat_end"
+       ]
+      ],
+      "path": {
+       "d": "M 220 540 C 220 400 1060 400 1060 540 C 1060 680 220 680 220 540 Z",
+       "strokes": [
+        {
+         "color": "rgb(70,140,110)",
+         "width": 64,
+         "blur": 32,
+         "opacity": 1
+        }
+       ]
+      },
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "@B010",
+          0
+         ],
+         0.08
+        ],
+        [
+         [
+          "@B010",
+          0.45
+         ],
+         0.08,
+         "smooth"
+        ],
+        [
+         [
+          "@B011",
+          3.016
+         ],
+         0.08
+        ],
+        [
+         [
+          "@B011",
+          "beat_end"
+         ],
+         0,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "Tray/line carry glow under the list and the green yacht tag; the tag is tied on in B011 inside this pool.",
+      "src": "U2 APPROVED v5 P4-P5"
+     },
+     {
+      "id": "u2-s1-fade-in",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       0.45
+      ],
+      "path": {
+       "d": "M 0 0 H 1280 V 720 H 0 Z",
+       "fill": {
+        "color": "#020409",
+        "opacity": 1
+       }
+      },
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         0.08
+        ],
+        [
+         0.45,
+         0,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "Dip in matched to U1-S4 out.",
+      "src": "U2 APPROVED v5 P4-P5"
+     },
+     {
+      "id": "u2-s1-fade-out",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B011",
+        3.016
+       ],
+       [
+        "@B011",
+        "beat_end"
+       ]
+      ],
+      "path": {
+       "d": "M 0 0 H 1280 V 720 H 0 Z",
+       "fill": {
+        "color": "#020409",
+        "opacity": 1
+       }
+      },
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "@B011",
+          3.016
+         ],
+         0
+        ],
+        [
+         [
+          "@B011",
+          "beat_end"
+         ],
+         0.12,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "Dip out matched by U2-S2 in (0.12). Offset 3.016 = current B011 dur 3.466 - 0.45 (resolver has no beat_end-minus form; anchor still follows B011 start).",
+      "src": "U2 APPROVED v5 P4-P5"
+     }
+    ]
    }
   },
   {
@@ -2192,7 +4394,232 @@
    "title": "Only the numbers: \"twice\" belongs to the numbers, not the words",
    "src": "U2 APPROVED v5 p3-p4 P6-P14",
    "visual": {
-    "nodes": []
+    "nodes": [
+     {
+      "id": "u2-s2-vignette",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       [
+        "@B015",
+        "beat_end"
+       ]
+      ],
+      "path": {
+       "d": "M 46 46 H 1234 V 674 H 46 Z",
+       "strokes": [
+        {
+         "color": "rgb(24,34,38)",
+         "width": 92,
+         "blur": 46,
+         "opacity": 1
+        }
+       ]
+      },
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         0
+        ],
+        [
+         0.45,
+         0.12,
+         "smooth"
+        ],
+        [
+         [
+          "@B015",
+          14.021
+         ],
+         0.12
+        ],
+        [
+         [
+          "@B015",
+          "beat_end"
+         ],
+         0,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "Tray vignette held for the whole 35 s only-numbers argument so B012-B015 read as one setup.",
+      "src": "U2 APPROVED v5 p3-p4 P6-P14"
+     },
+     {
+      "id": "u2-s2-carry",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B012",
+        0
+       ],
+       [
+        "@B015",
+        "beat_end"
+       ]
+      ],
+      "path": {
+       "d": "M 180 556 C 180 466 1100 466 1100 556 C 1100 646 180 646 180 556 Z",
+       "strokes": [
+        {
+         "color": "rgb(244,214,120)",
+         "width": 64,
+         "blur": 32,
+         "opacity": 1
+        }
+       ]
+      },
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "@B012",
+          0
+         ],
+         0
+        ],
+        [
+         [
+          "@B012",
+          0.45
+         ],
+         0.07,
+         "smooth"
+        ],
+        [
+         [
+          "@B013",
+          1.8
+         ],
+         0.07
+        ],
+        [
+         [
+          "@B013",
+          2.3
+         ],
+         0.11,
+         "smooth"
+        ],
+        [
+         [
+          "@B015",
+          14.021
+         ],
+         0.11
+        ],
+        [
+         [
+          "@B015",
+          "beat_end"
+         ],
+         0,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "Number-line carry glow along y=556 (from beat-node geometry: twice token box [731.5,493,181,47], ink link y 548-592, numerals near x 668/976). Holds across vessels lifting away (B012), label trade (B014) and anything-swap (B015); rises when the twice token arrives in B013. Beat token nodes draw above this (beat>scene), so no duplication.",
+      "src": "U2 APPROVED v5 P6-P14"
+     },
+     {
+      "id": "u2-s2-fade-in",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       0.45
+      ],
+      "path": {
+       "d": "M 0 0 H 1280 V 720 H 0 Z",
+       "fill": {
+        "color": "#020409",
+        "opacity": 1
+       }
+      },
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         0.12
+        ],
+        [
+         0.45,
+         0,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "Matched dip in.",
+      "src": "U2 APPROVED v5 P6/P14"
+     },
+     {
+      "id": "u2-s2-fade-out",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B015",
+        14.021
+       ],
+       [
+        "@B015",
+        "beat_end"
+       ]
+      ],
+      "path": {
+       "d": "M 0 0 H 1280 V 720 H 0 Z",
+       "fill": {
+        "color": "#020409",
+        "opacity": 1
+       }
+      },
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "@B015",
+          14.021
+         ],
+         0
+        ],
+        [
+         [
+          "@B015",
+          "beat_end"
+         ],
+         0.12,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "Matched dip out to U2-S3; token itself leaves in B016 beat nodes, scene glow ending here is the seam. Offset 14.021 = current B015 dur 14.471 - 0.45 (resolver has no beat_end-minus form; anchor still follows B015 start).",
+      "src": "U2 APPROVED v5 P6/P14"
+     }
+    ]
    }
   },
   {
@@ -2206,7 +4633,217 @@
    "title": "The size line and the galleon's era: every move is a size move",
    "src": "U2 APPROVED v5 p4-p5 P15-P21",
    "visual": {
-    "nodes": []
+    "nodes": [
+     {
+      "id": "u2-s3-vignette",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       [
+        "@B018",
+        "beat_end"
+       ]
+      ],
+      "path": {
+       "d": "M 46 46 H 1234 V 674 H 46 Z",
+       "strokes": [
+        {
+         "color": "rgb(24,34,38)",
+         "width": 92,
+         "blur": 46,
+         "opacity": 1
+        }
+       ]
+      },
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         0
+        ],
+        [
+         0.45,
+         0.12,
+         "smooth"
+        ],
+        [
+         [
+          "@B018",
+          7.517
+         ],
+         0.12
+        ],
+        [
+         [
+          "@B018",
+          "beat_end"
+         ],
+         0,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "Tray vignette across size-guide, era tag and galleon slide.",
+      "src": "U2 APPROVED v5 p4-p5 P15-P21"
+     },
+     {
+      "id": "u2-s3-carry",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B016",
+        0
+       ],
+       [
+        "@B018",
+        "beat_end"
+       ]
+      ],
+      "path": {
+       "d": "M 180 556 C 180 466 1100 466 1100 556 C 1100 646 180 646 180 556 Z",
+       "strokes": [
+        {
+         "color": "rgb(244,214,120)",
+         "width": 64,
+         "blur": 32,
+         "opacity": 1
+        }
+       ]
+      },
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "@B016",
+          0
+         ],
+         0
+        ],
+        [
+         [
+          "@B016",
+          0.45
+         ],
+         0.09,
+         "smooth"
+        ],
+        [
+         [
+          "@B018",
+          7.517
+         ],
+         0.09
+        ],
+        [
+         [
+          "@B018",
+          "beat_end"
+         ],
+         0,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "Size-line carry glow on the same y=556 line as U2-S2, so the brass-rule line and wooden size guide read as the same line re-dressed; holds while the twice token/rule exit at B016 start and while the galleon label slides in B018.",
+      "src": "U2 APPROVED v5 P15-P21"
+     },
+     {
+      "id": "u2-s3-fade-in",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       0.45
+      ],
+      "path": {
+       "d": "M 0 0 H 1280 V 720 H 0 Z",
+       "fill": {
+        "color": "#020409",
+        "opacity": 1
+       }
+      },
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         0.12
+        ],
+        [
+         0.45,
+         0,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "Matched dip in.",
+      "src": "U2 APPROVED v5 P15/P21"
+     },
+     {
+      "id": "u2-s3-fade-out",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B018",
+        7.517
+       ],
+       [
+        "@B018",
+        "beat_end"
+       ]
+      ],
+      "path": {
+       "d": "M 0 0 H 1280 V 720 H 0 Z",
+       "fill": {
+        "color": "#020409",
+        "opacity": 1
+       }
+      },
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "@B018",
+          7.517
+         ],
+         0
+        ],
+        [
+         [
+          "@B018",
+          "beat_end"
+         ],
+         0.12,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "Matched dip out to recap U2-S4. Offset 7.517 = current B018 dur 7.967 - 0.45 (resolver has no beat_end-minus form; anchor still follows B018 start).",
+      "src": "U2 APPROVED v5 P15/P21"
+     }
+    ]
    }
   },
   {
@@ -2220,7 +4857,217 @@
    "title": "Recap and the open question (register, leaf and key cards)",
    "src": "U2 APPROVED v5 p6 P22-P25",
    "visual": {
-    "nodes": []
+    "nodes": [
+     {
+      "id": "u2-s4-vignette",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       [
+        "@B020",
+        "beat_end"
+       ]
+      ],
+      "path": {
+       "d": "M 46 46 H 1234 V 674 H 46 Z",
+       "strokes": [
+        {
+         "color": "rgb(24,34,38)",
+         "width": 92,
+         "blur": 46,
+         "opacity": 1
+        }
+       ]
+      },
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         0
+        ],
+        [
+         0.45,
+         0.12,
+         "smooth"
+        ],
+        [
+         [
+          "@B020",
+          8.051
+         ],
+         0.12
+        ],
+        [
+         [
+          "@B020",
+          "beat_end"
+         ],
+         0,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "Tray vignette for recap register and leaf/key cards.",
+      "src": "U2 APPROVED v5 p6 P22-P25"
+     },
+     {
+      "id": "u2-s4-carry",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B019",
+        0
+       ],
+       [
+        "@B020",
+        "beat_end"
+       ]
+      ],
+      "path": {
+       "d": "M 220 540 C 220 400 1060 400 1060 540 C 1060 680 220 680 220 540 Z",
+       "strokes": [
+        {
+         "color": "rgb(70,140,110)",
+         "width": 64,
+         "blur": 32,
+         "opacity": 1
+        }
+       ]
+      },
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "@B019",
+          0
+         ],
+         0
+        ],
+        [
+         [
+          "@B019",
+          0.45
+         ],
+         0.08,
+         "smooth"
+        ],
+        [
+         [
+          "@B020",
+          0
+         ],
+         0.08
+        ],
+        [
+         [
+          "@B020",
+          "beat_end"
+         ],
+         0.03,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "Register carry glow; dims through B020 so the open question (leaf/key, galleon keeper) ends quieter, ready for the hinge answer.",
+      "src": "U2 APPROVED v5 P22-P25"
+     },
+     {
+      "id": "u2-s4-fade-in",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       0.45
+      ],
+      "path": {
+       "d": "M 0 0 H 1280 V 720 H 0 Z",
+       "fill": {
+        "color": "#020409",
+        "opacity": 1
+       }
+      },
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         0.12
+        ],
+        [
+         0.45,
+         0,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "Matched dip in.",
+      "src": "U2 APPROVED v5 P22/P25"
+     },
+     {
+      "id": "u2-s4-fade-out",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B020",
+        8.051
+       ],
+       [
+        "@B020",
+        "beat_end"
+       ]
+      ],
+      "path": {
+       "d": "M 0 0 H 1280 V 720 H 0 Z",
+       "fill": {
+        "color": "#020409",
+        "opacity": 1
+       }
+      },
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "@B020",
+          8.051
+         ],
+         0
+        ],
+        [
+         [
+          "@B020",
+          "beat_end"
+         ],
+         0.08,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "Shallower dip out (0.08) into hinge U2-S5 tilt. Offset 8.051 = current B020 dur 8.501 - 0.45 (resolver has no beat_end-minus form; anchor still follows B020 start).",
+      "src": "U2 APPROVED v5 P22/P25"
+     }
+    ]
    }
   },
   {
@@ -2234,7 +5081,238 @@
    "title": "Hinge: \"You guessed it right\" - a second number, the plane",
    "src": "U2 APPROVED v5 p6 P26 + U3 APPROVED v5 p2 P1-P3",
    "visual": {
-    "nodes": []
+    "nodes": [
+     {
+      "id": "u2-s5-vignette",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       [
+        "@B021",
+        "beat_end"
+       ]
+      ],
+      "path": {
+       "d": "M 46 46 H 1234 V 674 H 46 Z",
+       "strokes": [
+        {
+         "color": "rgb(24,34,38)",
+         "width": 92,
+         "blur": 46,
+         "opacity": 1
+        }
+       ]
+      },
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         0
+        ],
+        [
+         0.45,
+         0.12,
+         "smooth"
+        ],
+        [
+         [
+          "@B021",
+          2.0
+         ],
+         0.12
+        ],
+        [
+         [
+          "@B021",
+          "beat_end"
+         ],
+         0.04,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "Tray vignette that opens (fades down over the beat) as the tray tilts into a plane - the look itself widens with the second number.",
+      "src": "U2 APPROVED v5 p6 P26 + U3 APPROVED v5 p2 P1-P3"
+     },
+     {
+      "id": "u2-s5-carry",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B021",
+        0
+       ],
+       [
+        "@B021",
+        "beat_end"
+       ]
+      ],
+      "path": {
+       "d": "M 210 520 C 210 350 1070 350 1070 520 C 1070 690 210 690 210 520 Z",
+       "strokes": [
+        {
+         "color": "rgb(70,140,110)",
+         "width": 64,
+         "blur": 32,
+         "opacity": 1
+        }
+       ]
+      },
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "@B021",
+          0
+         ],
+         0
+        ],
+        [
+         [
+          "@B021",
+          0.45
+         ],
+         0.08,
+         "smooth"
+        ],
+        [
+         [
+          "@B021",
+          7.484
+         ],
+         0.08
+        ],
+        [
+         [
+          "@B021",
+          "beat_end"
+         ],
+         0.02,
+         "smooth"
+        ]
+       ],
+       "scale": [
+        [
+         [
+          "@B021",
+          0
+         ],
+         1.0
+        ],
+        [
+         [
+          "@B021",
+          "beat_end"
+         ],
+         1.08,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "Plane carry glow expanding slightly (scale 1->1.08) as the line becomes a plane and the [8,-5] tag opens; hands the pool to U3.",
+      "src": "U3 APPROVED v5 P1-P3",
+      "origin": [
+       0.5,
+       0.5
+      ]
+     },
+     {
+      "id": "u2-s5-fade-in",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       0.45
+      ],
+      "path": {
+       "d": "M 0 0 H 1280 V 720 H 0 Z",
+       "fill": {
+        "color": "#020409",
+        "opacity": 1
+       }
+      },
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         0.08
+        ],
+        [
+         0.45,
+         0,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "Dip in matched to U2-S4 out.",
+      "src": "U2 v5 P26 + U3 v5 P1-P3"
+     },
+     {
+      "id": "u2-s5-fade-out",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B021",
+        7.484
+       ],
+       [
+        "@B021",
+        "beat_end"
+       ]
+      ],
+      "path": {
+       "d": "M 0 0 H 1280 V 720 H 0 Z",
+       "fill": {
+        "color": "#020409",
+        "opacity": 1
+       }
+      },
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "@B021",
+          7.484
+         ],
+         0
+        ],
+        [
+         [
+          "@B021",
+          "beat_end"
+         ],
+         0.06,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "Very shallow dip out (0.06): tilt is continuous into U3-S1. Offset 7.484 = current B021 dur 7.934 - 0.45 (resolver has no beat_end-minus form; anchor still follows B021 start).",
+      "src": "U2 v5 P26 + U3 v5 P1-P3"
+     }
+    ]
    }
   },
   {
@@ -2248,7 +5326,167 @@
    "title": "The galleon climbs: history gets the vertical axis",
    "src": "U3 APPROVED v5 p2 P4-P6",
    "visual": {
-    "nodes": []
+    "nodes": [
+     {
+      "id": "u3-s1-carry-vignette",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       [
+        "@B023",
+        "beat_end"
+       ]
+      ],
+      "style": {
+       "background": "radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 58%, rgba(58,42,24,0.55) 100%)",
+       "pointerEvents": "none"
+      },
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         0
+        ],
+        [
+         [
+          "@B022",
+          0.6
+         ],
+         0.2
+        ],
+        [
+         [
+          "@B023",
+          6.9
+         ],
+         0.2
+        ],
+        [
+         [
+          "@B023",
+          "beat_end"
+         ],
+         0
+        ]
+       ]
+      },
+      "why": "Scene-long carry: one held edge grade across B022, B023 so the kept legacy picture reads as one camera setup (galleon climbs, history axis opens); centre 58% fully transparent, nothing over the action, fades in/out at the scene edges only.",
+      "children": [],
+      "src": "U3 APPROVED v5 p2 P4-P6"
+     },
+     {
+      "id": "u3-s1-join-glow",
+      "type": "group",
+      "box": [
+       440,
+       240,
+       400,
+       240
+      ],
+      "time": [
+       0,
+       [
+        "@B023",
+        "beat_end"
+       ]
+      ],
+      "style": {
+       "background": "radial-gradient(ellipse at 50% 50%, rgba(255,196,110,0.55) 0%, rgba(0,0,0,0) 70%)",
+       "pointerEvents": "none"
+      },
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         0
+        ],
+        [
+         [
+          "@B023",
+          -0.35
+         ],
+         0
+        ],
+        [
+         [
+          "@B023",
+          0
+         ],
+         0.18
+        ],
+        [
+         [
+          "@B023",
+          0.35
+         ],
+         0
+        ]
+       ]
+      },
+      "why": "Beat-join carry span: a faint glow at the scene's continuity anchor pulses only across each internal beat join (+/-0.35 s, peak track opacity 0.18 over a 0.50-alpha gradient (effective ~0.09)), tying the beats' kept pictures together without adding imagery, labels or a second copy of any cast/readout element.",
+      "children": [],
+      "src": "U3 APPROVED v5 p2 P4-P6"
+     },
+     {
+      "id": "u3-s1-edge-transition",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       [
+        "@B023",
+        "beat_end"
+       ]
+      ],
+      "style": {
+       "background": "rgba(58,42,24,0.55)",
+       "pointerEvents": "none"
+      },
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         0.18
+        ],
+        [
+         [
+          "@B022",
+          0.5
+         ],
+         0
+        ],
+        [
+         [
+          "@B023",
+          7.0
+         ],
+         0
+        ],
+        [
+         [
+          "@B023",
+          "beat_end"
+         ],
+         0.18
+        ]
+       ]
+      },
+      "why": "Scene-edge transition: a 0.18-opacity dip to the unit colour over the first/last 0.5 s, matched by the neighbouring scene's edge node, so the join is a soft hand-over rather than a look jump; strength set by how much the camera/idea actually changes at this scene's edges (held setups get the weakest dip).",
+      "children": [],
+      "src": "U3 APPROVED v5 p2 P4-P6"
+     }
+    ]
    }
   },
   {
@@ -2262,7 +5500,188 @@
    "title": "Yacht and runabout find their places; line against plane",
    "src": "U3 APPROVED v5 p3 P7-P10",
    "visual": {
-    "nodes": []
+    "nodes": [
+     {
+      "id": "u3-s2-carry-vignette",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       [
+        "@B026",
+        "beat_end"
+       ]
+      ],
+      "style": {
+       "background": "radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 58%, rgba(58,42,24,0.55) 100%)",
+       "pointerEvents": "none"
+      },
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         0
+        ],
+        [
+         [
+          "@B024",
+          0.6
+         ],
+         0.2
+        ],
+        [
+         [
+          "@B026",
+          6.5
+         ],
+         0.2
+        ],
+        [
+         [
+          "@B026",
+          "beat_end"
+         ],
+         0
+        ]
+       ]
+      },
+      "why": "Scene-long carry: one held edge grade across B024, B025, B026 so the kept legacy picture reads as one camera setup (yacht/runabout placed; line vs plane); centre 58% fully transparent, nothing over the action, fades in/out at the scene edges only.",
+      "children": [],
+      "src": "U3 APPROVED v5 p3 P7-P10"
+     },
+     {
+      "id": "u3-s2-join-glow",
+      "type": "group",
+      "box": [
+       440,
+       240,
+       400,
+       240
+      ],
+      "time": [
+       0,
+       [
+        "@B026",
+        "beat_end"
+       ]
+      ],
+      "style": {
+       "background": "radial-gradient(ellipse at 50% 50%, rgba(255,196,110,0.55) 0%, rgba(0,0,0,0) 70%)",
+       "pointerEvents": "none"
+      },
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         0
+        ],
+        [
+         [
+          "@B025",
+          -0.35
+         ],
+         0
+        ],
+        [
+         [
+          "@B025",
+          0
+         ],
+         0.18
+        ],
+        [
+         [
+          "@B025",
+          0.35
+         ],
+         0
+        ],
+        [
+         [
+          "@B026",
+          -0.35
+         ],
+         0
+        ],
+        [
+         [
+          "@B026",
+          0
+         ],
+         0.18
+        ],
+        [
+         [
+          "@B026",
+          0.35
+         ],
+         0
+        ]
+       ]
+      },
+      "why": "Beat-join carry span: a faint glow at the scene's continuity anchor pulses only across each internal beat join (+/-0.35 s, peak track opacity 0.18 over a 0.50-alpha gradient (effective ~0.09)), tying the beats' kept pictures together without adding imagery, labels or a second copy of any cast/readout element.",
+      "children": [],
+      "src": "U3 APPROVED v5 p3 P7-P10"
+     },
+     {
+      "id": "u3-s2-edge-transition",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       [
+        "@B026",
+        "beat_end"
+       ]
+      ],
+      "style": {
+       "background": "rgba(58,42,24,0.55)",
+       "pointerEvents": "none"
+      },
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         0.08
+        ],
+        [
+         [
+          "@B024",
+          0.5
+         ],
+         0
+        ],
+        [
+         [
+          "@B026",
+          6.6
+         ],
+         0
+        ],
+        [
+         [
+          "@B026",
+          "beat_end"
+         ],
+         0.08
+        ]
+       ]
+      },
+      "why": "Scene-edge transition: a 0.08-opacity dip to the unit colour over the first/last 0.5 s, matched by the neighbouring scene's edge node, so the join is a soft hand-over rather than a look jump; strength set by how much the camera/idea actually changes at this scene's edges (held setups get the weakest dip).",
+      "children": [],
+      "src": "U3 APPROVED v5 p3 P7-P10"
+     }
+    ]
    }
   },
   {
@@ -2276,7 +5695,209 @@
    "title": "Arrows from the centre: direction says more than one number",
    "src": "U3 APPROVED v5 p4-p5 P11-P19",
    "visual": {
-    "nodes": []
+    "nodes": [
+     {
+      "id": "u3-s3-carry-vignette",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       [
+        "@B030",
+        "beat_end"
+       ]
+      ],
+      "style": {
+       "background": "radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 58%, rgba(58,42,24,0.55) 100%)",
+       "pointerEvents": "none"
+      },
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         0
+        ],
+        [
+         [
+          "@B027",
+          0.6
+         ],
+         0.2
+        ],
+        [
+         [
+          "@B030",
+          9.903
+         ],
+         0.2
+        ],
+        [
+         [
+          "@B030",
+          "beat_end"
+         ],
+         0
+        ]
+       ]
+      },
+      "why": "Scene-long carry: one held edge grade across B027, B028, B029, B030 so the kept legacy picture reads as one camera setup (arrows from the centre); centre 58% fully transparent, nothing over the action, fades in/out at the scene edges only.",
+      "children": [],
+      "src": "U3 APPROVED v5 p4-p5 P11-P19"
+     },
+     {
+      "id": "u3-s3-join-glow",
+      "type": "group",
+      "box": [
+       490,
+       260,
+       300,
+       200
+      ],
+      "time": [
+       0,
+       [
+        "@B030",
+        "beat_end"
+       ]
+      ],
+      "style": {
+       "background": "radial-gradient(ellipse at 50% 50%, rgba(255,196,110,0.55) 0%, rgba(0,0,0,0) 70%)",
+       "pointerEvents": "none"
+      },
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         0
+        ],
+        [
+         [
+          "@B028",
+          -0.35
+         ],
+         0
+        ],
+        [
+         [
+          "@B028",
+          0
+         ],
+         0.18
+        ],
+        [
+         [
+          "@B028",
+          0.35
+         ],
+         0
+        ],
+        [
+         [
+          "@B029",
+          -0.35
+         ],
+         0
+        ],
+        [
+         [
+          "@B029",
+          0
+         ],
+         0.18
+        ],
+        [
+         [
+          "@B029",
+          0.35
+         ],
+         0
+        ],
+        [
+         [
+          "@B030",
+          -0.35
+         ],
+         0
+        ],
+        [
+         [
+          "@B030",
+          0
+         ],
+         0.18
+        ],
+        [
+         [
+          "@B030",
+          0.35
+         ],
+         0
+        ]
+       ]
+      },
+      "why": "Beat-join carry span: a faint glow at the scene's continuity anchor pulses only across each internal beat join (+/-0.35 s, peak track opacity 0.18 over a 0.50-alpha gradient (effective ~0.09)), tying the beats' kept pictures together without adding imagery, labels or a second copy of any cast/readout element.",
+      "children": [],
+      "src": "U3 APPROVED v5 p4-p5 P11-P19"
+     },
+     {
+      "id": "u3-s3-edge-transition",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       [
+        "@B030",
+        "beat_end"
+       ]
+      ],
+      "style": {
+       "background": "rgba(58,42,24,0.55)",
+       "pointerEvents": "none"
+      },
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         0.1
+        ],
+        [
+         [
+          "@B027",
+          0.5
+         ],
+         0
+        ],
+        [
+         [
+          "@B030",
+          10.003
+         ],
+         0
+        ],
+        [
+         [
+          "@B030",
+          "beat_end"
+         ],
+         0.1
+        ]
+       ]
+      },
+      "why": "Scene-edge transition: a 0.10-opacity dip to the unit colour over the first/last 0.5 s, matched by the neighbouring scene's edge node, so the join is a soft hand-over rather than a look jump; strength set by how much the camera/idea actually changes at this scene's edges (held setups get the weakest dip).",
+      "children": [],
+      "src": "U3 APPROVED v5 p4-p5 P11-P19"
+     }
+    ]
    }
   },
   {
@@ -2290,7 +5911,188 @@
    "title": "The fan of vessel words; keep that picture",
    "src": "U3 APPROVED v5 p5-p6 P20-P25",
    "visual": {
-    "nodes": []
+    "nodes": [
+     {
+      "id": "u3-s4-carry-vignette",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       [
+        "@B033",
+        "beat_end"
+       ]
+      ],
+      "style": {
+       "background": "radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 58%, rgba(58,42,24,0.55) 100%)",
+       "pointerEvents": "none"
+      },
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         0
+        ],
+        [
+         [
+          "@B031",
+          0.6
+         ],
+         0.2
+        ],
+        [
+         [
+          "@B033",
+          9.267
+         ],
+         0.2
+        ],
+        [
+         [
+          "@B033",
+          "beat_end"
+         ],
+         0
+        ]
+       ]
+      },
+      "why": "Scene-long carry: one held edge grade across B031, B032, B033 so the kept legacy picture reads as one camera setup (fan of vessel words; keep that picture); centre 58% fully transparent, nothing over the action, fades in/out at the scene edges only.",
+      "children": [],
+      "src": "U3 APPROVED v5 p5-p6 P20-P25"
+     },
+     {
+      "id": "u3-s4-join-glow",
+      "type": "group",
+      "box": [
+       440,
+       220,
+       400,
+       260
+      ],
+      "time": [
+       0,
+       [
+        "@B033",
+        "beat_end"
+       ]
+      ],
+      "style": {
+       "background": "radial-gradient(ellipse at 50% 50%, rgba(255,196,110,0.55) 0%, rgba(0,0,0,0) 70%)",
+       "pointerEvents": "none"
+      },
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         0
+        ],
+        [
+         [
+          "@B032",
+          -0.35
+         ],
+         0
+        ],
+        [
+         [
+          "@B032",
+          0
+         ],
+         0.18
+        ],
+        [
+         [
+          "@B032",
+          0.35
+         ],
+         0
+        ],
+        [
+         [
+          "@B033",
+          -0.35
+         ],
+         0
+        ],
+        [
+         [
+          "@B033",
+          0
+         ],
+         0.18
+        ],
+        [
+         [
+          "@B033",
+          0.35
+         ],
+         0
+        ]
+       ]
+      },
+      "why": "Beat-join carry span: a faint glow at the scene's continuity anchor pulses only across each internal beat join (+/-0.35 s, peak track opacity 0.18 over a 0.50-alpha gradient (effective ~0.09)), tying the beats' kept pictures together without adding imagery, labels or a second copy of any cast/readout element.",
+      "children": [],
+      "src": "U3 APPROVED v5 p5-p6 P20-P25"
+     },
+     {
+      "id": "u3-s4-edge-transition",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       [
+        "@B033",
+        "beat_end"
+       ]
+      ],
+      "style": {
+       "background": "rgba(58,42,24,0.55)",
+       "pointerEvents": "none"
+      },
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         0.14
+        ],
+        [
+         [
+          "@B031",
+          0.5
+         ],
+         0
+        ],
+        [
+         [
+          "@B033",
+          9.367
+         ],
+         0
+        ],
+        [
+         [
+          "@B033",
+          "beat_end"
+         ],
+         0.14
+        ]
+       ]
+      },
+      "why": "Scene-edge transition: a 0.14-opacity dip to the unit colour over the first/last 0.5 s, matched by the neighbouring scene's edge node, so the join is a soft hand-over rather than a look jump; strength set by how much the camera/idea actually changes at this scene's edges (held setups get the weakest dip).",
+      "children": [],
+      "src": "U3 APPROVED v5 p5-p6 P20-P25"
+     }
+    ]
    }
   },
   {
@@ -2304,7 +6106,188 @@
    "title": "Speedboat vs houseboat: speed needs its own direction",
    "src": "U3 APPROVED v5 p7 P26-P30",
    "visual": {
-    "nodes": []
+    "nodes": [
+     {
+      "id": "u3-s5-carry-vignette",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       [
+        "@B035.1",
+        "beat_end"
+       ]
+      ],
+      "style": {
+       "background": "radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 58%, rgba(58,42,24,0.55) 100%)",
+       "pointerEvents": "none"
+      },
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         0
+        ],
+        [
+         [
+          "@B034",
+          0.6
+         ],
+         0.2
+        ],
+        [
+         [
+          "@B035.1",
+          5.0
+         ],
+         0.2
+        ],
+        [
+         [
+          "@B035.1",
+          "beat_end"
+         ],
+         0
+        ]
+       ]
+      },
+      "why": "Scene-long carry: one held edge grade across B034, B035, B035.1 so the kept legacy picture reads as one camera setup (speedboat vs houseboat; speed needs its own direction); centre 58% fully transparent, nothing over the action, fades in/out at the scene edges only.",
+      "children": [],
+      "src": "U3 APPROVED v5 p7 P26-P30"
+     },
+     {
+      "id": "u3-s5-join-glow",
+      "type": "group",
+      "box": [
+       520,
+       240,
+       360,
+       240
+      ],
+      "time": [
+       0,
+       [
+        "@B035.1",
+        "beat_end"
+       ]
+      ],
+      "style": {
+       "background": "radial-gradient(ellipse at 50% 50%, rgba(255,196,110,0.55) 0%, rgba(0,0,0,0) 70%)",
+       "pointerEvents": "none"
+      },
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         0
+        ],
+        [
+         [
+          "@B035",
+          -0.35
+         ],
+         0
+        ],
+        [
+         [
+          "@B035",
+          0
+         ],
+         0.18
+        ],
+        [
+         [
+          "@B035",
+          0.35
+         ],
+         0
+        ],
+        [
+         [
+          "@B035.1",
+          -0.35
+         ],
+         0
+        ],
+        [
+         [
+          "@B035.1",
+          0
+         ],
+         0.18
+        ],
+        [
+         [
+          "@B035.1",
+          0.35
+         ],
+         0
+        ]
+       ]
+      },
+      "why": "Beat-join carry span: a faint glow at the scene's continuity anchor pulses only across each internal beat join (+/-0.35 s, peak track opacity 0.18 over a 0.50-alpha gradient (effective ~0.09)), tying the beats' kept pictures together without adding imagery, labels or a second copy of any cast/readout element.",
+      "children": [],
+      "src": "U3 APPROVED v5 p7 P26-P30"
+     },
+     {
+      "id": "u3-s5-edge-transition",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       [
+        "@B035.1",
+        "beat_end"
+       ]
+      ],
+      "style": {
+       "background": "rgba(58,42,24,0.55)",
+       "pointerEvents": "none"
+      },
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         0.08
+        ],
+        [
+         [
+          "@B034",
+          0.5
+         ],
+         0
+        ],
+        [
+         [
+          "@B035.1",
+          5.1
+         ],
+         0
+        ],
+        [
+         [
+          "@B035.1",
+          "beat_end"
+         ],
+         0.08
+        ]
+       ]
+      },
+      "why": "Scene-edge transition: a 0.08-opacity dip to the unit colour over the first/last 0.5 s, matched by the neighbouring scene's edge node, so the join is a soft hand-over rather than a look jump; strength set by how much the camera/idea actually changes at this scene's edges (held setups get the weakest dip).",
+      "children": [],
+      "src": "U3 APPROVED v5 p7 P26-P30"
+     }
+    ]
    }
   },
   {
@@ -2318,7 +6301,181 @@
    "title": "Hinge: the camera drops to the low view, a third number straight up",
    "src": "U3 APPROVED v5 p7 P31 + U4 APPROVED v7 p2 P1-P2",
    "visual": {
-    "nodes": []
+    "nodes": [
+     {
+      "id": "u3-s6-carry-vignette",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       [
+        "@B036",
+        "beat_end"
+       ]
+      ],
+      "style": {
+       "background": "radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 58%, rgba(24,38,44,0.55) 100%)",
+       "pointerEvents": "none"
+      },
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         0
+        ],
+        [
+         [
+          "@B036",
+          0.6
+         ],
+         0.2
+        ],
+        [
+         [
+          "@B036",
+          5.137
+         ],
+         0.2
+        ],
+        [
+         [
+          "@B036",
+          "beat_end"
+         ],
+         0
+        ]
+       ]
+      },
+      "why": "Scene-long carry: one held edge grade across B036 so the kept legacy picture reads as one camera setup (hinge: camera drops, third number straight up); centre 58% fully transparent, nothing over the action, fades in/out at the scene edges only.",
+      "children": [],
+      "src": "U3 APPROVED v5 p7 P31 + U4 APPROVED v7 p2 P1-P2"
+     },
+     {
+      "id": "u3-s6-join-glow",
+      "type": "group",
+      "box": [
+       560,
+       120,
+       160,
+       420
+      ],
+      "time": [
+       0,
+       [
+        "@B036",
+        "beat_end"
+       ]
+      ],
+      "style": {
+       "background": "radial-gradient(ellipse at 50% 50%, rgba(255,196,110,0.55) 0%, rgba(0,0,0,0) 70%)",
+       "pointerEvents": "none"
+      },
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         0
+        ],
+        [
+         [
+          "@B036",
+          0.5
+         ],
+         0.18
+        ],
+        [
+         [
+          "@B036",
+          1.0
+         ],
+         0
+        ],
+        [
+         [
+          "@B036",
+          4.737
+         ],
+         0
+        ],
+        [
+         [
+          "@B036",
+          5.237
+         ],
+         0.18
+        ],
+        [
+         [
+          "@B036",
+          "beat_end"
+         ],
+         0
+        ]
+       ]
+      },
+      "why": "Beat-join carry span: a faint glow at the scene's continuity anchor pulses only across each internal beat join (+/-0.35 s, peak track opacity 0.18 over a 0.50-alpha gradient (effective ~0.09)), tying the beats' kept pictures together without adding imagery, labels or a second copy of any cast/readout element.",
+      "children": [],
+      "src": "U3 APPROVED v5 p7 P31 + U4 APPROVED v7 p2 P1-P2"
+     },
+     {
+      "id": "u3-s6-edge-transition",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       [
+        "@B036",
+        "beat_end"
+       ]
+      ],
+      "style": {
+       "background": "rgba(24,38,44,0.55)",
+       "pointerEvents": "none"
+      },
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         0.26
+        ],
+        [
+         [
+          "@B036",
+          0.5
+         ],
+         0
+        ],
+        [
+         [
+          "@B036",
+          5.237
+         ],
+         0
+        ],
+        [
+         [
+          "@B036",
+          "beat_end"
+         ],
+         0.26
+        ]
+       ]
+      },
+      "why": "Scene-edge transition: a 0.26-opacity dip to the unit colour over the first/last 0.5 s, matched by the neighbouring scene's edge node, so the join is a soft hand-over rather than a look jump; strength set by how much the camera/idea actually changes at this scene's edges (held setups get the weakest dip).",
+      "children": [],
+      "src": "U3 APPROVED v5 p7 P31 + U4 APPROVED v7 p2 P1-P2"
+     }
+    ]
    }
   },
   {
@@ -2332,7 +6489,167 @@
    "title": "A reference speed; the speedboat rises, its mark stays put",
    "src": "U4 APPROVED v7 p2-p3 P3-P6",
    "visual": {
-    "nodes": []
+    "nodes": [
+     {
+      "id": "u4-s1-carry-vignette",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       [
+        "@B038",
+        "beat_end"
+       ]
+      ],
+      "style": {
+       "background": "radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 58%, rgba(24,38,44,0.55) 100%)",
+       "pointerEvents": "none"
+      },
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         0
+        ],
+        [
+         [
+          "@B037",
+          0.6
+         ],
+         0.2
+        ],
+        [
+         [
+          "@B038",
+          5.549
+         ],
+         0.2
+        ],
+        [
+         [
+          "@B038",
+          "beat_end"
+         ],
+         0
+        ]
+       ]
+      },
+      "why": "Scene-long carry: one held edge grade across B037, B038 so the kept legacy picture reads as one camera setup (reference speed grid; speedboat rises, mark stays); centre 58% fully transparent, nothing over the action, fades in/out at the scene edges only.",
+      "children": [],
+      "src": "U4 APPROVED v7 p2-p3 P3-P6"
+     },
+     {
+      "id": "u4-s1-join-glow",
+      "type": "group",
+      "box": [
+       500,
+       180,
+       320,
+       320
+      ],
+      "time": [
+       0,
+       [
+        "@B038",
+        "beat_end"
+       ]
+      ],
+      "style": {
+       "background": "radial-gradient(ellipse at 50% 50%, rgba(255,196,110,0.55) 0%, rgba(0,0,0,0) 70%)",
+       "pointerEvents": "none"
+      },
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         0
+        ],
+        [
+         [
+          "@B038",
+          -0.35
+         ],
+         0
+        ],
+        [
+         [
+          "@B038",
+          0
+         ],
+         0.18
+        ],
+        [
+         [
+          "@B038",
+          0.35
+         ],
+         0
+        ]
+       ]
+      },
+      "why": "Beat-join carry span: a faint glow at the scene's continuity anchor pulses only across each internal beat join (+/-0.35 s, peak track opacity 0.18 over a 0.50-alpha gradient (effective ~0.09)), tying the beats' kept pictures together without adding imagery, labels or a second copy of any cast/readout element.",
+      "children": [],
+      "src": "U4 APPROVED v7 p2-p3 P3-P6"
+     },
+     {
+      "id": "u4-s1-edge-transition",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       [
+        "@B038",
+        "beat_end"
+       ]
+      ],
+      "style": {
+       "background": "rgba(24,38,44,0.55)",
+       "pointerEvents": "none"
+      },
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         0.18
+        ],
+        [
+         [
+          "@B037",
+          0.5
+         ],
+         0
+        ],
+        [
+         [
+          "@B038",
+          5.649
+         ],
+         0
+        ],
+        [
+         [
+          "@B038",
+          "beat_end"
+         ],
+         0.18
+        ]
+       ]
+      },
+      "why": "Scene-edge transition: a 0.18-opacity dip to the unit colour over the first/last 0.5 s, matched by the neighbouring scene's edge node, so the join is a soft hand-over rather than a look jump; strength set by how much the camera/idea actually changes at this scene's edges (held setups get the weakest dip).",
+      "children": [],
+      "src": "U4 APPROVED v7 p2-p3 P3-P6"
+     }
+    ]
    }
   },
   {
@@ -2346,7 +6663,188 @@
    "title": "The speed map: the 13-ray flower, the kept picture, the search",
    "src": "U4 APPROVED v7 p3-p4 P7-P9",
    "visual": {
-    "nodes": []
+    "nodes": [
+     {
+      "id": "u4-s2-carry-vignette",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       [
+        "@B041",
+        "beat_end"
+       ]
+      ],
+      "style": {
+       "background": "radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 58%, rgba(24,38,44,0.55) 100%)",
+       "pointerEvents": "none"
+      },
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         0
+        ],
+        [
+         [
+          "@B039",
+          0.6
+         ],
+         0.2
+        ],
+        [
+         [
+          "@B041",
+          2.157
+         ],
+         0.2
+        ],
+        [
+         [
+          "@B041",
+          "beat_end"
+         ],
+         0
+        ]
+       ]
+      },
+      "why": "Scene-long carry: one held edge grade across B039, B040, B041 so the kept legacy picture reads as one camera setup (13-ray flower, kept picture, search); centre 58% fully transparent, nothing over the action, fades in/out at the scene edges only.",
+      "children": [],
+      "src": "U4 APPROVED v7 p3-p4 P7-P9"
+     },
+     {
+      "id": "u4-s2-join-glow",
+      "type": "group",
+      "box": [
+       440,
+       200,
+       400,
+       300
+      ],
+      "time": [
+       0,
+       [
+        "@B041",
+        "beat_end"
+       ]
+      ],
+      "style": {
+       "background": "radial-gradient(ellipse at 50% 50%, rgba(150,220,190,0.50) 0%, rgba(0,0,0,0) 70%)",
+       "pointerEvents": "none"
+      },
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         0
+        ],
+        [
+         [
+          "@B040",
+          -0.35
+         ],
+         0
+        ],
+        [
+         [
+          "@B040",
+          0
+         ],
+         0.18
+        ],
+        [
+         [
+          "@B040",
+          0.35
+         ],
+         0
+        ],
+        [
+         [
+          "@B041",
+          -0.35
+         ],
+         0
+        ],
+        [
+         [
+          "@B041",
+          0
+         ],
+         0.18
+        ],
+        [
+         [
+          "@B041",
+          0.35
+         ],
+         0
+        ]
+       ]
+      },
+      "why": "Beat-join carry span: a faint glow at the scene's continuity anchor pulses only across each internal beat join (+/-0.35 s, peak track opacity 0.18 over a 0.50-alpha gradient (effective ~0.09)), tying the beats' kept pictures together without adding imagery, labels or a second copy of any cast/readout element.",
+      "children": [],
+      "src": "U4 APPROVED v7 p3-p4 P7-P9"
+     },
+     {
+      "id": "u4-s2-edge-transition",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       [
+        "@B041",
+        "beat_end"
+       ]
+      ],
+      "style": {
+       "background": "rgba(24,38,44,0.55)",
+       "pointerEvents": "none"
+      },
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         0.12
+        ],
+        [
+         [
+          "@B039",
+          0.5
+         ],
+         0
+        ],
+        [
+         [
+          "@B041",
+          2.257
+         ],
+         0
+        ],
+        [
+         [
+          "@B041",
+          "beat_end"
+         ],
+         0.12
+        ]
+       ]
+      },
+      "why": "Scene-edge transition: a 0.12-opacity dip to the unit colour over the first/last 0.5 s, matched by the neighbouring scene's edge node, so the join is a soft hand-over rather than a look jump; strength set by how much the camera/idea actually changes at this scene's edges (held setups get the weakest dip).",
+      "children": [],
+      "src": "U4 APPROVED v7 p3-p4 P7-P9"
+     }
+    ]
    }
   },
   {
@@ -2360,7 +6858,209 @@
    "title": "Houseboat and cutter: where does purpose show up?",
    "src": "U4 APPROVED v7 p4-p5 P10-P15",
    "visual": {
-    "nodes": []
+    "nodes": [
+     {
+      "id": "u4-s3-carry-vignette",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       [
+        "@B045",
+        "beat_end"
+       ]
+      ],
+      "style": {
+       "background": "radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 58%, rgba(24,38,44,0.55) 100%)",
+       "pointerEvents": "none"
+      },
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         0
+        ],
+        [
+         [
+          "@B042",
+          0.6
+         ],
+         0.2
+        ],
+        [
+         [
+          "@B045",
+          5.374
+         ],
+         0.2
+        ],
+        [
+         [
+          "@B045",
+          "beat_end"
+         ],
+         0
+        ]
+       ]
+      },
+      "why": "Scene-long carry: one held edge grade across B042, B043, B044, B045 so the kept legacy picture reads as one camera setup (houseboat and cutter; where does purpose show up?); centre 58% fully transparent, nothing over the action, fades in/out at the scene edges only.",
+      "children": [],
+      "src": "U4 APPROVED v7 p4-p5 P10-P15"
+     },
+     {
+      "id": "u4-s3-join-glow",
+      "type": "group",
+      "box": [
+       440,
+       200,
+       400,
+       300
+      ],
+      "time": [
+       0,
+       [
+        "@B045",
+        "beat_end"
+       ]
+      ],
+      "style": {
+       "background": "radial-gradient(ellipse at 50% 50%, rgba(150,220,190,0.50) 0%, rgba(0,0,0,0) 70%)",
+       "pointerEvents": "none"
+      },
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         0
+        ],
+        [
+         [
+          "@B043",
+          -0.35
+         ],
+         0
+        ],
+        [
+         [
+          "@B043",
+          0
+         ],
+         0.18
+        ],
+        [
+         [
+          "@B043",
+          0.35
+         ],
+         0
+        ],
+        [
+         [
+          "@B044",
+          -0.35
+         ],
+         0
+        ],
+        [
+         [
+          "@B044",
+          0
+         ],
+         0.18
+        ],
+        [
+         [
+          "@B044",
+          0.35
+         ],
+         0
+        ],
+        [
+         [
+          "@B045",
+          -0.35
+         ],
+         0
+        ],
+        [
+         [
+          "@B045",
+          0
+         ],
+         0.18
+        ],
+        [
+         [
+          "@B045",
+          0.35
+         ],
+         0
+        ]
+       ]
+      },
+      "why": "Beat-join carry span: a faint glow at the scene's continuity anchor pulses only across each internal beat join (+/-0.35 s, peak track opacity 0.18 over a 0.50-alpha gradient (effective ~0.09)), tying the beats' kept pictures together without adding imagery, labels or a second copy of any cast/readout element.",
+      "children": [],
+      "src": "U4 APPROVED v7 p4-p5 P10-P15"
+     },
+     {
+      "id": "u4-s3-edge-transition",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       [
+        "@B045",
+        "beat_end"
+       ]
+      ],
+      "style": {
+       "background": "rgba(24,38,44,0.55)",
+       "pointerEvents": "none"
+      },
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         0.06
+        ],
+        [
+         [
+          "@B042",
+          0.5
+         ],
+         0
+        ],
+        [
+         [
+          "@B045",
+          5.474
+         ],
+         0
+        ],
+        [
+         [
+          "@B045",
+          "beat_end"
+         ],
+         0.06
+        ]
+       ]
+      },
+      "why": "Scene-edge transition: a 0.06-opacity dip to the unit colour over the first/last 0.5 s, matched by the neighbouring scene's edge node, so the join is a soft hand-over rather than a look jump; strength set by how much the camera/idea actually changes at this scene's edges (held setups get the weakest dip).",
+      "children": [],
+      "src": "U4 APPROVED v7 p4-p5 P10-P15"
+     }
+    ]
    }
   },
   {
@@ -2374,7 +7074,167 @@
    "title": "A fourth number: no direction left in the room",
    "src": "U4 APPROVED v7 p5-p6 P16-P17",
    "visual": {
-    "nodes": []
+    "nodes": [
+     {
+      "id": "u4-s4-carry-vignette",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       [
+        "@B047",
+        "beat_end"
+       ]
+      ],
+      "style": {
+       "background": "radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 58%, rgba(24,38,44,0.55) 100%)",
+       "pointerEvents": "none"
+      },
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         0
+        ],
+        [
+         [
+          "@B046",
+          0.6
+         ],
+         0.2
+        ],
+        [
+         [
+          "@B047",
+          4.974
+         ],
+         0.2
+        ],
+        [
+         [
+          "@B047",
+          "beat_end"
+         ],
+         0
+        ]
+       ]
+      },
+      "why": "Scene-long carry: one held edge grade across B046, B047 so the kept legacy picture reads as one camera setup (fourth number; no direction left in the room); centre 58% fully transparent, nothing over the action, fades in/out at the scene edges only.",
+      "children": [],
+      "src": "U4 APPROVED v7 p5-p6 P16-P17"
+     },
+     {
+      "id": "u4-s4-join-glow",
+      "type": "group",
+      "box": [
+       480,
+       240,
+       340,
+       260
+      ],
+      "time": [
+       0,
+       [
+        "@B047",
+        "beat_end"
+       ]
+      ],
+      "style": {
+       "background": "radial-gradient(ellipse at 50% 50%, rgba(255,196,110,0.55) 0%, rgba(0,0,0,0) 70%)",
+       "pointerEvents": "none"
+      },
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         0
+        ],
+        [
+         [
+          "@B047",
+          -0.35
+         ],
+         0
+        ],
+        [
+         [
+          "@B047",
+          0
+         ],
+         0.18
+        ],
+        [
+         [
+          "@B047",
+          0.35
+         ],
+         0
+        ]
+       ]
+      },
+      "why": "Beat-join carry span: a faint glow at the scene's continuity anchor pulses only across each internal beat join (+/-0.35 s, peak track opacity 0.18 over a 0.50-alpha gradient (effective ~0.09)), tying the beats' kept pictures together without adding imagery, labels or a second copy of any cast/readout element.",
+      "children": [],
+      "src": "U4 APPROVED v7 p5-p6 P16-P17"
+     },
+     {
+      "id": "u4-s4-edge-transition",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       [
+        "@B047",
+        "beat_end"
+       ]
+      ],
+      "style": {
+       "background": "rgba(24,38,44,0.55)",
+       "pointerEvents": "none"
+      },
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         0.08
+        ],
+        [
+         [
+          "@B046",
+          0.5
+         ],
+         0
+        ],
+        [
+         [
+          "@B047",
+          5.074
+         ],
+         0
+        ],
+        [
+         [
+          "@B047",
+          "beat_end"
+         ],
+         0.08
+        ]
+       ]
+      },
+      "why": "Scene-edge transition: a 0.08-opacity dip to the unit colour over the first/last 0.5 s, matched by the neighbouring scene's edge node, so the join is a soft hand-over rather than a look jump; strength set by how much the camera/idea actually changes at this scene's edges (held setups get the weakest dip).",
+      "children": [],
+      "src": "U4 APPROVED v7 p5-p6 P16-P17"
+     }
+    ]
    }
   },
   {
@@ -2388,7 +7248,181 @@
    "title": "Step inside the computer (camera travels to the screen)",
    "src": "U4 APPROVED v7 p6 P18 + U5 APPROVED v7 p4 P1",
    "visual": {
-    "nodes": []
+    "nodes": [
+     {
+      "id": "u4-s5-carry-vignette",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       [
+        "@B048",
+        "beat_end"
+       ]
+      ],
+      "style": {
+       "background": "radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 58%, rgba(6,12,24,0.85) 100%)",
+       "pointerEvents": "none"
+      },
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         0
+        ],
+        [
+         [
+          "@B048",
+          0.6
+         ],
+         0.2
+        ],
+        [
+         [
+          "@B048",
+          3.439
+         ],
+         0.2
+        ],
+        [
+         [
+          "@B048",
+          "beat_end"
+         ],
+         0
+        ]
+       ]
+      },
+      "why": "Scene-long carry: one held edge grade across B048 so the kept legacy picture reads as one camera setup (step inside the computer); centre 58% fully transparent, nothing over the action, fades in/out at the scene edges only.",
+      "children": [],
+      "src": "U4 APPROVED v7 p6 P18 + U5 APPROVED v7 p4 P1"
+     },
+     {
+      "id": "u4-s5-join-glow",
+      "type": "group",
+      "box": [
+       490,
+       210,
+       300,
+       300
+      ],
+      "time": [
+       0,
+       [
+        "@B048",
+        "beat_end"
+       ]
+      ],
+      "style": {
+       "background": "radial-gradient(ellipse at 50% 50%, rgba(170,210,255,0.50) 0%, rgba(0,0,0,0) 70%)",
+       "pointerEvents": "none"
+      },
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         0
+        ],
+        [
+         [
+          "@B048",
+          0.5
+         ],
+         0.18
+        ],
+        [
+         [
+          "@B048",
+          1.0
+         ],
+         0
+        ],
+        [
+         [
+          "@B048",
+          3.039
+         ],
+         0
+        ],
+        [
+         [
+          "@B048",
+          3.539
+         ],
+         0.18
+        ],
+        [
+         [
+          "@B048",
+          "beat_end"
+         ],
+         0
+        ]
+       ]
+      },
+      "why": "Beat-join carry span: a faint glow at the scene's continuity anchor pulses only across each internal beat join (+/-0.35 s, peak track opacity 0.18 over a 0.50-alpha gradient (effective ~0.09)), tying the beats' kept pictures together without adding imagery, labels or a second copy of any cast/readout element.",
+      "children": [],
+      "src": "U4 APPROVED v7 p6 P18 + U5 APPROVED v7 p4 P1"
+     },
+     {
+      "id": "u4-s5-edge-transition",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       [
+        "@B048",
+        "beat_end"
+       ]
+      ],
+      "style": {
+       "background": "rgba(6,12,24,0.85)",
+       "pointerEvents": "none"
+      },
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         0.3
+        ],
+        [
+         [
+          "@B048",
+          0.5
+         ],
+         0
+        ],
+        [
+         [
+          "@B048",
+          3.539
+         ],
+         0
+        ],
+        [
+         [
+          "@B048",
+          "beat_end"
+         ],
+         0.3
+        ]
+       ]
+      },
+      "why": "Scene-edge transition: a 0.30-opacity dip to the unit colour over the first/last 0.5 s, matched by the neighbouring scene's edge node, so the join is a soft hand-over rather than a look jump; strength set by how much the camera/idea actually changes at this scene's edges (held setups get the weakest dip).",
+      "children": [],
+      "src": "U4 APPROVED v7 p6 P18 + U5 APPROVED v7 p4 P1"
+     }
+    ]
    }
   },
   {
@@ -2402,7 +7436,207 @@
    "title": "The first photograph: its arrows lift out, background stripped",
    "src": "U5 APPROVED v7 p4-p9 P100 P104 P2 P3 P101 P102 P4 P103 P107 P5",
    "visual": {
-    "nodes": []
+    "nodes": [
+     {
+      "id": "u5-s1-void",
+      "type": "image",
+      "asset": "computer-void",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       [
+        "@B049.1",
+        "beat_end"
+       ]
+      ],
+      "why": "scene background: inside-computer void under the whole scene (unit < scene < beat), so beat cross-dissolve dips and beat seams never fall to black or to the legacy fragment picture; B050/B056 beat containers have no void node of their own",
+      "src": "U5 APPROVED v7 (void panels throughout); asset reused from b046-050.json"
+     },
+     {
+      "id": "u5-s1-carry-b049",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B049",
+        7.894833
+       ],
+       [
+        "@B049",
+        9.394833
+       ]
+      ],
+      "why": "B049 closing still (paper faded, lit arrow tubes registered; beat b049-k2 scale 1.04 at end, b0491-k0 holds it at 1.04): scene carry across the B049->B049.1 seam",
+      "src": "U5 APPROVED v7 P102 (beat asset u5-b049-k2, b046-050.json)",
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "@B049",
+          7.894833
+         ],
+         0
+        ],
+        [
+         [
+          "@B049",
+          8.394833
+         ],
+         1,
+         "smooth"
+        ],
+        [
+         [
+          "@B049",
+          8.894833
+         ],
+         1,
+         "hold"
+        ],
+        [
+         [
+          "@B049",
+          9.394833
+         ],
+         0,
+         "smooth"
+        ]
+       ],
+       "scale": [
+        [
+         [
+          "@B049",
+          7.894833
+         ],
+         1.04
+        ]
+       ]
+      },
+      "children": [
+       {
+        "id": "u5-s1-carry-b049--u05-p102-plate",
+        "type": "image",
+        "asset": "u05-p102-plate",
+        "box": [
+         0.0,
+         0.0,
+         1280.0,
+         720.0
+        ],
+        "src": "plans/context/units/unit-05-APPROVED-v7.pdf :: U5 v7 P102 (page 7) :: asset line u05-p102-plate (REUSED, review-pass)"
+       }
+      ],
+      "p4_retarget": {
+       "was_asset": "u5-b049-k2",
+       "to": [
+        "u05-p102-plate"
+       ],
+       "note": "P4 2026-12-19: carry retargeted to the asset-line layers of beat node b049-k2 (b046-050.json); id/box/time/tracks unchanged"
+      }
+     },
+     {
+      "id": "u5-s1-carry-b0491",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B049.1",
+        1.5
+       ],
+       [
+        "@B049.1",
+        "beat_end"
+       ]
+      ],
+      "why": "B049.1 closing still (arrows lifted out, background stripped, scale 1.01): held to scene end; identical to U5-S2 entry carry and to beat b050-k-prev, so S1->S2 is one continuous arrow set",
+      "src": "U5 APPROVED v7 P107 (beat asset u5-b0491-k2, b046-050.json)",
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "@B049.1",
+          1.5
+         ],
+         0
+        ],
+        [
+         [
+          "@B049.1",
+          2.0
+         ],
+         1,
+         "smooth"
+        ],
+        [
+         [
+          "@B049.1",
+          "beat_end"
+         ],
+         1,
+         "hold"
+        ]
+       ],
+       "scale": [
+        [
+         [
+          "@B049.1",
+          1.5
+         ],
+         1.01
+        ]
+       ]
+      },
+      "children": [
+       {
+        "id": "u5-s1-carry-b0491--u05-p107-plate",
+        "type": "image",
+        "asset": "u05-p107-plate",
+        "box": [
+         0.0,
+         0.0,
+         1280.0,
+         720.0
+        ],
+        "src": "plans/context/units/unit-05-APPROVED-v7.pdf :: U5 v7 P107 (page 8) \u2014 P107 :: asset line u05-p107-plate (REUSED, review-pass)"
+       },
+       {
+        "id": "u5-s1-carry-b0491--u05-p107-overlay",
+        "type": "image",
+        "asset": "u05-p107-overlay",
+        "box": [
+         0.0,
+         0.0,
+         1280.0,
+         720.0
+        ],
+        "src": "plans/context/units/unit-05-APPROVED-v7.pdf :: U5 v7 P107 (page 8) \u2014 P107 :: asset line u05-p107-overlay (NEW, review-pass)"
+       }
+      ],
+      "p4_retarget": {
+       "was_asset": "u5-b0491-k2",
+       "to": [
+        "u05-p107-plate",
+        "u05-p107-overlay"
+       ],
+       "note": "P4 2026-12-19: carry retargeted to the asset-line layers of beat node b0491-k2 (b046-050.json); id/box/time/tracks unchanged"
+      }
+     }
+    ]
    }
   },
   {
@@ -2416,7 +7650,185 @@
    "title": "The speed print: speed gets its own axis, rise and sink",
    "src": "U5 APPROVED v7 p9-p11 P6 P108 P7 P120",
    "visual": {
-    "nodes": []
+    "nodes": [
+     {
+      "id": "u5-s2-void",
+      "type": "image",
+      "asset": "computer-void",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       [
+        "@B050",
+        "beat_end"
+       ]
+      ],
+      "why": "scene background: inside-computer void under the whole scene (unit < scene < beat), so beat cross-dissolve dips and beat seams never fall to black or to the legacy fragment picture; B050/B056 beat containers have no void node of their own",
+      "src": "U5 APPROVED v7 (void panels throughout); asset reused from b046-050.json"
+     },
+     {
+      "id": "u5-s2-carry-in",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       1.2
+      ],
+      "why": "entry carry = U5-S1 exit still at beat b050-k-prev scale 1.01; fades out under B050's opening keyframes once they are opaque",
+      "src": "U5 APPROVED v7 P107 (beat asset u5-b0491-k2, b046-050.json)",
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         1
+        ],
+        [
+         0.7,
+         1,
+         "hold"
+        ],
+        [
+         1.2,
+         0,
+         "smooth"
+        ]
+       ],
+       "scale": [
+        [
+         0,
+         1.01
+        ]
+       ]
+      },
+      "children": [
+       {
+        "id": "u5-s2-carry-in--u05-p107-plate",
+        "type": "image",
+        "asset": "u05-p107-plate",
+        "box": [
+         0.0,
+         0.0,
+         1280.0,
+         720.0
+        ],
+        "src": "plans/context/units/unit-05-APPROVED-v7.pdf :: U5 v7 P107 (page 8) \u2014 P107 :: asset line u05-p107-plate (REUSED, review-pass)"
+       },
+       {
+        "id": "u5-s2-carry-in--u05-p107-overlay",
+        "type": "image",
+        "asset": "u05-p107-overlay",
+        "box": [
+         0.0,
+         0.0,
+         1280.0,
+         720.0
+        ],
+        "src": "plans/context/units/unit-05-APPROVED-v7.pdf :: U5 v7 P107 (page 8) \u2014 P107 :: asset line u05-p107-overlay (NEW, review-pass)"
+       }
+      ],
+      "p4_retarget": {
+       "was_asset": "u5-b0491-k2",
+       "to": [
+        "u05-p107-plate",
+        "u05-p107-overlay"
+       ],
+       "note": "P4 2026-12-19: carry retargeted to the asset-line layers of beat node b0491-k2 (b046-050.json); id/box/time/tracks unchanged"
+      }
+     },
+     {
+      "id": "u5-s2-carry-b050",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B050",
+        5.638833
+       ],
+       [
+        "@B050",
+        "beat_end"
+       ]
+      ],
+      "why": "B050 closing still (arrows risen/sunk on the speed axis, beat b050-k6): held to scene end",
+      "src": "U5 APPROVED v7 P120 step 4 (beat asset u5-b050-k6, b046-050.json)",
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "@B050",
+          5.638833
+         ],
+         0
+        ],
+        [
+         [
+          "@B050",
+          6.138833
+         ],
+         1,
+         "smooth"
+        ],
+        [
+         [
+          "@B050",
+          "beat_end"
+         ],
+         1,
+         "hold"
+        ]
+       ]
+      },
+      "children": [
+       {
+        "id": "u5-s2-carry-b050--computer-void",
+        "type": "image",
+        "asset": "computer-void",
+        "box": [
+         0.0,
+         0.0,
+         1280.0,
+         720.0
+        ],
+        "src": "plans/context/units/unit-05-APPROVED-v7.pdf :: void colour of the approved U5 renders (computer-void under the P120 print/arrow layers, as compose_v6e.p120)"
+       },
+       {
+        "id": "u5-s2-carry-b050--u05-p120-arrows",
+        "type": "image",
+        "asset": "u05-p120-arrows",
+        "box": [
+         0.0,
+         3.33,
+         1280.0,
+         713.33
+        ],
+        "src": "plans/context/units/unit-05-APPROVED-v7.pdf :: U5 v7 P120 (page 11) \u2014 P120 frames 2-4 :: asset line u05-p120-arrows (NEW, review-pass)"
+       }
+      ],
+      "p4_retarget": {
+       "was_asset": "u5-b050-k6",
+       "to": [
+        "computer-void",
+        "u05-p120-arrows"
+       ],
+       "note": "P4 2026-12-19: carry retargeted to the asset-line layers of beat node b050-k6 (b046-050.json); id/box/time/tracks unchanged"
+      }
+     }
+    ]
    }
   },
   {
@@ -2430,7 +7842,275 @@
    "title": "One orbit, one swing head-on: one more direction, room in here",
    "src": "U5 APPROVED v7 p11-p14 P8 P121 P9 P122 P10 P124 P11",
    "visual": {
-    "nodes": []
+    "nodes": [
+     {
+      "id": "u5-s3-void",
+      "type": "image",
+      "asset": "computer-void",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       [
+        "@B052",
+        "beat_end"
+       ]
+      ],
+      "why": "scene background: inside-computer void under the whole scene (unit < scene < beat), so beat cross-dissolve dips and beat seams never fall to black or to the legacy fragment picture; B050/B056 beat containers have no void node of their own",
+      "src": "U5 APPROVED v7 (void panels throughout); asset reused from b046-050.json"
+     },
+     {
+      "id": "u5-s3-carry-in",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       1.2
+      ],
+      "why": "entry carry = B051 opening still (beat b051-k1, scale 1.0 at t=0); fades out under the beat orbit keyframes",
+      "src": "U5 APPROVED v7 P121 frame 1, PDF p12 (beat asset u5-b051-k1, b051-055.json)",
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         1
+        ],
+        [
+         0.7,
+         1,
+         "hold"
+        ],
+        [
+         1.2,
+         0,
+         "smooth"
+        ]
+       ]
+      },
+      "children": [
+       {
+        "id": "u5-s3-carry-in--u05-p121-f1-plate",
+        "type": "image",
+        "asset": "u05-p121-f1-plate",
+        "box": [
+         -384.0,
+         -216.0,
+         2044.8,
+         1150.2
+        ],
+        "src": "plans/context/units/unit-05-APPROVED-v7.pdf :: U5 v7 P121 (page 12) \u2014 P121 frame 1 :: asset line u05-p121-f1-plate (REUSED, review-pass)"
+       },
+       {
+        "id": "u5-s3-carry-in--u05-p121-f1-overlay",
+        "type": "image",
+        "asset": "u05-p121-f1-overlay",
+        "box": [
+         -384.0,
+         -216.0,
+         2044.8,
+         1150.2
+        ],
+        "src": "plans/context/units/unit-05-APPROVED-v7.pdf :: U5 v7 P121 (page 12) \u2014 P121 frame 1 :: asset line u05-p121-f1-overlay (NEW, review-pass)"
+       }
+      ],
+      "p4_retarget": {
+       "was_asset": "u5-b051-k1",
+       "to": [
+        "u05-p121-f1-plate",
+        "u05-p121-f1-overlay"
+       ],
+       "note": "P4 2026-12-19: carry retargeted to the asset-line layers of beat node b051-k1 (b051-055.json); id/box/time/tracks unchanged"
+      }
+     },
+     {
+      "id": "u5-s3-carry-b051",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B051",
+        7.710708
+       ],
+       [
+        "@B051",
+        9.210708
+       ]
+      ],
+      "why": "B051 closing still at its end state (scale 1.05, brightness 0.78; beat b052-k0 holds exactly this): scene carry across the B051->B052 seam",
+      "src": "U5 APPROVED v7 P121 frame 3, PDF p12 (beat asset u5-b051-k3, b051-055.json)",
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "@B051",
+          7.710708
+         ],
+         0
+        ],
+        [
+         [
+          "@B051",
+          8.210708
+         ],
+         1,
+         "smooth"
+        ],
+        [
+         [
+          "@B051",
+          8.710708
+         ],
+         1,
+         "hold"
+        ],
+        [
+         [
+          "@B051",
+          9.210708
+         ],
+         0,
+         "smooth"
+        ]
+       ],
+       "scale": [
+        [
+         [
+          "@B051",
+          7.710708
+         ],
+         1.05
+        ]
+       ],
+       "brightness": [
+        [
+         [
+          "@B051",
+          7.710708
+         ],
+         0.78
+        ]
+       ]
+      },
+      "children": [
+       {
+        "id": "u5-s3-carry-b051--u05-p121-f3-plate",
+        "type": "image",
+        "asset": "u05-p121-f3-plate",
+        "box": [
+         -384.0,
+         -216.0,
+         2044.8,
+         1150.2
+        ],
+        "src": "plans/context/units/unit-05-APPROVED-v7.pdf :: U5 v7 P121 (page 12) \u2014 P121 frame 3 :: asset line u05-p121-f3-plate (REUSED, review-pass)"
+       },
+       {
+        "id": "u5-s3-carry-b051--u05-p121-f3-overlay",
+        "type": "image",
+        "asset": "u05-p121-f3-overlay",
+        "box": [
+         -384.0,
+         -216.0,
+         2044.8,
+         1150.2
+        ],
+        "src": "plans/context/units/unit-05-APPROVED-v7.pdf :: U5 v7 P121 (page 12) \u2014 P121 frame 3 :: asset line u05-p121-f3-overlay (NEW, review-pass)"
+       }
+      ],
+      "p4_retarget": {
+       "was_asset": "u5-b051-k3",
+       "to": [
+        "u05-p121-f3-plate",
+        "u05-p121-f3-overlay"
+       ],
+       "note": "P4 2026-12-19: carry retargeted to the asset-line layers of beat node b051-k3 (b051-055.json); id/box/time/tracks unchanged"
+      }
+     },
+     {
+      "id": "u5-s3-carry-b052",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B052",
+        7.3395
+       ],
+       [
+        "@B052",
+        "beat_end"
+       ]
+      ],
+      "why": "B052 closing still (head-on, room in here; beat b0521-k0 holds it): held to scene end, identical to U5-S4 entry carry",
+      "src": "U5 APPROVED v7 P124 frame 2, PDF p14 (beat asset u5-b052-k5, b051-055.json)",
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "@B052",
+          7.3395
+         ],
+         0
+        ],
+        [
+         [
+          "@B052",
+          7.8395
+         ],
+         1,
+         "smooth"
+        ],
+        [
+         [
+          "@B052",
+          "beat_end"
+         ],
+         1,
+         "hold"
+        ]
+       ]
+      },
+      "children": [
+       {
+        "id": "u5-s3-carry-b052--u05-p124-f2-plate",
+        "type": "image",
+        "asset": "u05-p124-f2-plate",
+        "box": [
+         0.0,
+         0.0,
+         1280.0,
+         720.0
+        ],
+        "src": "plans/context/units/unit-05-APPROVED-v7.pdf :: U5 v7 P124 (page 14) :: asset line u05-p124-f2-plate (REUSED, review-pass)"
+       }
+      ],
+      "p4_retarget": {
+       "was_asset": "u5-b052-k5",
+       "to": [
+        "u05-p124-f2-plate"
+       ],
+       "note": "P4 2026-12-19: carry retargeted to the asset-line layers of beat node b052-k5 (b051-055.json); id/box/time/tracks unchanged"
+      }
+     }
+    ]
    }
   },
   {
@@ -2444,7 +8124,318 @@
    "title": "The far origin: pull back along the shafts, two ways to draw",
    "src": "U5 APPROVED v7 p15-p21 P12 P13 P123 P14 P105 P15 P106 P16 P110 P111 P17 P112 P18 P113",
    "visual": {
-    "nodes": []
+    "nodes": [
+     {
+      "id": "u5-s4-void",
+      "type": "image",
+      "asset": "computer-void",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       [
+        "@B053.1",
+        "beat_end"
+       ]
+      ],
+      "why": "scene background: inside-computer void under the whole scene (unit < scene < beat), so beat cross-dissolve dips and beat seams never fall to black or to the legacy fragment picture; B050/B056 beat containers have no void node of their own",
+      "src": "U5 APPROVED v7 (void panels throughout); asset reused from b046-050.json"
+     },
+     {
+      "id": "u5-s4-carry-in",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       1.2
+      ],
+      "why": "entry carry = U5-S3 exit still (beat b0521-k0); fades out under B052.1 pull-back keyframes",
+      "src": "U5 APPROVED v7 P124 frame 2, PDF p14 (beat asset u5-b052-k5, b051-055.json)",
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         1
+        ],
+        [
+         0.7,
+         1,
+         "hold"
+        ],
+        [
+         1.2,
+         0,
+         "smooth"
+        ]
+       ]
+      },
+      "children": [
+       {
+        "id": "u5-s4-carry-in--u05-p124-f2-plate",
+        "type": "image",
+        "asset": "u05-p124-f2-plate",
+        "box": [
+         0.0,
+         0.0,
+         1280.0,
+         720.0
+        ],
+        "src": "plans/context/units/unit-05-APPROVED-v7.pdf :: U5 v7 P124 (page 14) :: asset line u05-p124-f2-plate (REUSED, review-pass)"
+       }
+      ],
+      "p4_retarget": {
+       "was_asset": "u5-b052-k5",
+       "to": [
+        "u05-p124-f2-plate"
+       ],
+       "note": "P4 2026-12-19: carry retargeted to the asset-line layers of beat node b052-k5 (b051-055.json); id/box/time/tracks unchanged"
+      }
+     },
+     {
+      "id": "u5-s4-carry-b0521",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B052.1",
+        9.415833
+       ],
+       [
+        "@B052.1",
+        10.915833
+       ]
+      ],
+      "why": "B052.1 closing still (far origin revealed; beat b053-k0 holds it): scene carry across the B052.1->B053 seam",
+      "src": "U5 APPROVED v7 P14 (beat asset u5-b0521-k3, b051-055.json)",
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "@B052.1",
+          9.415833
+         ],
+         0
+        ],
+        [
+         [
+          "@B052.1",
+          9.915833
+         ],
+         1,
+         "smooth"
+        ],
+        [
+         [
+          "@B052.1",
+          10.415833
+         ],
+         1,
+         "hold"
+        ],
+        [
+         [
+          "@B052.1",
+          10.915833
+         ],
+         0,
+         "smooth"
+        ]
+       ]
+      },
+      "children": [
+       {
+        "id": "u5-s4-carry-b0521--u05-p14-plate",
+        "type": "image",
+        "asset": "u05-p14-plate",
+        "box": [
+         0.0,
+         0.0,
+         1280.0,
+         720.0
+        ],
+        "src": "plans/context/units/unit-05-APPROVED-v7.pdf :: U5 v7 P14 (page 16) :: asset line u05-p14-plate (REUSED, review-pass)"
+       }
+      ],
+      "p4_retarget": {
+       "was_asset": "u5-b0521-k3",
+       "to": [
+        "u05-p14-plate"
+       ],
+       "note": "P4 2026-12-19: carry retargeted to the asset-line layers of beat node b0521-k3 (b051-055.json); id/box/time/tracks unchanged"
+      }
+     },
+     {
+      "id": "u5-s4-carry-b053",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B053",
+        2.080958
+       ],
+       [
+        "@B053",
+        3.580958
+       ]
+      ],
+      "why": "B053 closing still (side view, shafts run together, scale 1.04; beat b0531-k0 holds it at 1.04): scene carry across the B053->B053.1 seam",
+      "src": "U5 APPROVED v7 P106 TARGET, PDF p18 (beat asset u5-b053-k2, b051-055.json)",
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "@B053",
+          2.080958
+         ],
+         0
+        ],
+        [
+         [
+          "@B053",
+          2.580958
+         ],
+         1,
+         "smooth"
+        ],
+        [
+         [
+          "@B053",
+          3.080958
+         ],
+         1,
+         "hold"
+        ],
+        [
+         [
+          "@B053",
+          3.580958
+         ],
+         0,
+         "smooth"
+        ]
+       ],
+       "scale": [
+        [
+         [
+          "@B053",
+          2.080958
+         ],
+         1.04
+        ]
+       ]
+      },
+      "children": [
+       {
+        "id": "u5-s4-carry-b053--u05-p106-plate",
+        "type": "image",
+        "asset": "u05-p106-plate",
+        "box": [
+         0.0,
+         0.0,
+         1280.0,
+         720.0
+        ],
+        "src": "plans/context/units/unit-05-APPROVED-v7.pdf :: U5 v7 P106 (page 18) :: asset line u05-p106-plate (REUSED, review-pass)"
+       }
+      ],
+      "p4_retarget": {
+       "was_asset": "u5-b053-k2",
+       "to": [
+        "u05-p106-plate"
+       ],
+       "note": "P4 2026-12-19: carry retargeted to the asset-line layers of beat node b053-k2 (b051-055.json); id/box/time/tracks unchanged"
+      }
+     },
+     {
+      "id": "u5-s4-carry-b0531",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B053.1",
+        16.321896
+       ],
+       [
+        "@B053.1",
+        "beat_end"
+       ]
+      ],
+      "why": "B053.1 closing still (straight lines kept, local view parked; beat b054-k0 holds it): held to scene end, identical to U5-S5 entry carry",
+      "src": "U5 APPROVED v7 P113 TARGET, PDF p21 (beat asset u5-b0531-k4, b051-055.json)",
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "@B053.1",
+          16.321896
+         ],
+         0
+        ],
+        [
+         [
+          "@B053.1",
+          16.821896
+         ],
+         1,
+         "smooth"
+        ],
+        [
+         [
+          "@B053.1",
+          "beat_end"
+         ],
+         1,
+         "hold"
+        ]
+       ]
+      },
+      "children": [
+       {
+        "id": "u5-s4-carry-b0531--u05-p113-plate",
+        "type": "image",
+        "asset": "u05-p113-plate",
+        "box": [
+         0.0,
+         0.0,
+         1280.0,
+         720.0
+        ],
+        "src": "plans/context/units/unit-05-APPROVED-v7.pdf :: U5 v7 P113 (page 21) :: asset line u05-p113-plate (REUSED, review-pass)"
+       }
+      ],
+      "p4_retarget": {
+       "was_asset": "u5-b0531-k4",
+       "to": [
+        "u05-p113-plate"
+       ],
+       "note": "P4 2026-12-19: carry retargeted to the asset-line layers of beat node b0531-k4 (b051-055.json); id/box/time/tracks unchanged"
+      }
+     }
+    ]
    }
   },
   {
@@ -2458,7 +8449,253 @@
    "title": "Pointing the same way all along; the average named boatness",
    "src": "U5 APPROVED v7 p22-p28 P19 P126 P20 P21 P134 P131 P22 P132 P23 P24 P133 P25 P135",
    "visual": {
-    "nodes": []
+    "nodes": [
+     {
+      "id": "u5-s5-void",
+      "type": "image",
+      "asset": "computer-void",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       [
+        "@B055",
+        "beat_end"
+       ]
+      ],
+      "why": "scene background: inside-computer void under the whole scene (unit < scene < beat), so beat cross-dissolve dips and beat seams never fall to black or to the legacy fragment picture; B050/B056 beat containers have no void node of their own",
+      "src": "U5 APPROVED v7 (void panels throughout); asset reused from b046-050.json"
+     },
+     {
+      "id": "u5-s5-carry-in",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       1.2
+      ],
+      "why": "entry carry = U5-S4 exit still (beat b054-k0); fades out under B054 keyframes",
+      "src": "U5 APPROVED v7 P113 TARGET, PDF p21 (beat asset u5-b0531-k4, b051-055.json)",
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         1
+        ],
+        [
+         0.7,
+         1,
+         "hold"
+        ],
+        [
+         1.2,
+         0,
+         "smooth"
+        ]
+       ]
+      },
+      "children": [
+       {
+        "id": "u5-s5-carry-in--u05-p113-plate",
+        "type": "image",
+        "asset": "u05-p113-plate",
+        "box": [
+         0.0,
+         0.0,
+         1280.0,
+         720.0
+        ],
+        "src": "plans/context/units/unit-05-APPROVED-v7.pdf :: U5 v7 P113 (page 21) :: asset line u05-p113-plate (REUSED, review-pass)"
+       }
+      ],
+      "p4_retarget": {
+       "was_asset": "u5-b0531-k4",
+       "to": [
+        "u05-p113-plate"
+       ],
+       "note": "P4 2026-12-19: carry retargeted to the asset-line layers of beat node b0531-k4 (b051-055.json); id/box/time/tracks unchanged"
+      }
+     },
+     {
+      "id": "u5-s5-carry-b054",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B054",
+        7.024917
+       ],
+       [
+        "@B054",
+        8.524917
+       ]
+      ],
+      "why": "B054 closing still (beat b054-k2 = u5-b053-k1 at scale 1.0; beat b055-k0 holds the same asset): scene carry across the B054->B055 seam",
+      "src": "U5 APPROVED v7 P126 frame 2 = P105 render, PDF p22 (beat asset u5-b053-k1, b051-055.json)",
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "@B054",
+          7.024917
+         ],
+         0
+        ],
+        [
+         [
+          "@B054",
+          7.524917
+         ],
+         1,
+         "smooth"
+        ],
+        [
+         [
+          "@B054",
+          8.024917
+         ],
+         1,
+         "hold"
+        ],
+        [
+         [
+          "@B054",
+          8.524917
+         ],
+         0,
+         "smooth"
+        ]
+       ]
+      },
+      "children": [
+       {
+        "id": "u5-s5-carry-b054--u05-p105-plate",
+        "type": "image",
+        "asset": "u05-p105-plate",
+        "box": [
+         0.0,
+         0.0,
+         1280.0,
+         720.0
+        ],
+        "src": "plans/context/units/unit-05-APPROVED-v7.pdf :: U5 v7 P105 (page 17) :: asset line u05-p105-plate (REUSED, review-pass)"
+       }
+      ],
+      "p4_retarget": {
+       "was_asset": "u5-b053-k1",
+       "to": [
+        "u05-p105-plate"
+       ],
+       "note": "P4 2026-12-19: carry retargeted to the asset-line layers of beat node b053-k1 (b051-055.json); id/box/time/tracks unchanged"
+      }
+     },
+     {
+      "id": "u5-s5-carry-b055",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B055",
+        23.390208
+       ],
+       [
+        "@B055",
+        "beat_end"
+       ]
+      ],
+      "why": "B055 closing still (boatness held, scale 1.02 at beat end): held to scene end; B056 opens on P114 (look back down the arrow), a real camera change mirrored at scene level",
+      "src": "U5 APPROVED v7 P135 frame 2, PDF p28 (beat asset u5-b055-k8, b051-055.json)",
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "@B055",
+          23.390208
+         ],
+         0
+        ],
+        [
+         [
+          "@B055",
+          23.890208
+         ],
+         1,
+         "smooth"
+        ],
+        [
+         [
+          "@B055",
+          "beat_end"
+         ],
+         1,
+         "hold"
+        ]
+       ],
+       "scale": [
+        [
+         [
+          "@B055",
+          23.390208
+         ],
+         1.02
+        ]
+       ]
+      },
+      "children": [
+       {
+        "id": "u5-s5-carry-b055--u05-p135-plate",
+        "type": "image",
+        "asset": "u05-p135-plate",
+        "box": [
+         -266.0,
+         -84.0,
+         1564.8,
+         880.2
+        ],
+        "src": "plans/context/units/unit-05-APPROVED-v7.pdf :: U5 v7 P135 (page 28) :: asset line u05-p135-plate (REUSED, review-pass)"
+       },
+       {
+        "id": "u5-s5-carry-b055--u05-p135-f2-overlay",
+        "type": "image",
+        "asset": "u05-p135-f2-overlay",
+        "box": [
+         -266.0,
+         -84.0,
+         1564.8,
+         880.2
+        ],
+        "src": "plans/context/units/unit-05-APPROVED-v7.pdf :: U5 v7 P135 (page 28) \u2014 P135 frame 2 :: asset line u05-p135-f2-overlay (NEW, review-pass)"
+       }
+      ],
+      "p4_retarget": {
+       "was_asset": "u5-b055-k8",
+       "to": [
+        "u05-p135-plate",
+        "u05-p135-f2-overlay"
+       ],
+       "note": "P4 2026-12-19: carry retargeted to the asset-line layers of beat node b055-k8 (b051-055.json); id/box/time/tracks unchanged"
+      }
+     }
+    ]
    }
   },
   {
@@ -2472,7 +8709,133 @@
    "title": "Back to the local origin: the second photograph returns",
    "src": "U5 APPROVED v7 p28-p30 P26 P114 P27 P141",
    "visual": {
-    "nodes": []
+    "nodes": [
+     {
+      "id": "u5-s6-void",
+      "type": "image",
+      "asset": "computer-void",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       [
+        "@B056",
+        "beat_end"
+       ]
+      ],
+      "why": "scene background: inside-computer void under the whole scene (unit < scene < beat), so beat cross-dissolve dips and beat seams never fall to black or to the legacy fragment picture; B050/B056 beat containers have no void node of their own",
+      "src": "U5 APPROVED v7 (void panels throughout); asset reused from b046-050.json"
+     },
+     {
+      "id": "u5-s6-carry-in",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       1.2
+      ],
+      "why": "entry carry = B056 opening still (beat vb-b056-k1-P114, scale 1.0 at t=0); fades out under the beat push-in",
+      "src": "U5 APPROVED v7 P114 (beat asset vb-u5-P114, b056-060.json)",
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         1
+        ],
+        [
+         0.7,
+         1,
+         "hold"
+        ],
+        [
+         1.2,
+         0,
+         "smooth"
+        ]
+       ]
+      },
+      "children": [
+       {
+        "id": "u5-s6-carry-in--u05-p114-plate",
+        "type": "image",
+        "asset": "u05-p114-plate",
+        "box": [
+         -10.0,
+         -8.0,
+         1299.2,
+         730.8
+        ],
+        "src": "plans/context/units/unit-05-APPROVED-v7.pdf :: U5 v7 P114 (page 29) :: asset line u05-p114-plate (REUSED, review-pass)"
+       }
+      ],
+      "p4_retarget": {
+       "was_asset": "vb-u5-P114",
+       "to": [
+        "u05-p114-plate"
+       ],
+       "note": "P4 2026-12-19: carry retargeted to the asset-line layers of beat node vb-b056-k1-P114 (b056-060.json); id/box/time/tracks unchanged"
+      }
+     },
+     {
+      "id": "u5-s6-carry-b056",
+      "type": "image",
+      "asset": "vb-u5-P141",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B056",
+        7.434542
+       ],
+       [
+        "@B056",
+        "beat_end"
+       ]
+      ],
+      "why": "B056 closing still P141 = U6 v16 P1 frame 1 (beat vb-b056-k3-P141, held opaque to beat end; beat vb-b057-k1-P141 opens U6 on it): held to scene end",
+      "src": "U5 APPROVED v7 P141 (beat asset vb-u5-P141, b056-060.json)",
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "@B056",
+          7.434542
+         ],
+         0
+        ],
+        [
+         [
+          "@B056",
+          7.934542
+         ],
+         1,
+         "smooth"
+        ],
+        [
+         [
+          "@B056",
+          "beat_end"
+         ],
+         1,
+         "hold"
+        ]
+       ]
+      }
+     }
+    ]
    }
   },
   {
@@ -2486,7 +8849,296 @@
    "title": "The workshop map's limit, held at the local view (houseboat, cutter, three axes)",
    "src": "U6 ravi v16 (accepted 2026-12-19) p3-p6 P1-P8",
    "visual": {
-    "nodes": []
+    "nodes": [
+     {
+      "id": "sc-u6s1-bg",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       [
+        "@B059",
+        "beat_end"
+       ]
+      ],
+      "style": {
+       "background": "#0a0b0e"
+      },
+      "why": "Scene void bed in the U6 panel void colour #0a0b0e (beat bg vb-b057-bg and panel corners), full scene, under every beat dissolve.",
+      "src": "U6 ravi v16 (accepted 2026-12-19) p3-p6 P1-P8"
+     },
+     {
+      "id": "sc-u6s1-entry-p141",
+      "type": "image",
+      "asset": "vb-u5-P141",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       [
+        "@B057",
+        1.3
+       ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         1
+        ],
+        [
+         [
+          "@B057",
+          1.0
+         ],
+         1
+        ],
+        [
+         [
+          "@B057",
+          1.3
+         ],
+         0
+        ]
+       ]
+      },
+      "why": "Entry carry: U5 P141, the frame B056 ended on and B057 opens on (U6 P1 frame 1); held under B057's pull-back so the 13-arrow fan never cuts in. Scene layer sits under the beat layer (unit<scene<beat): the carry is the outgoing frame itself, pixel-aligned, so it only shows through the incoming beat's dissolve or a beat gap and never ghosts a different picture.",
+      "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31) P1 frame 1 = U5 P141"
+     },
+     {
+      "id": "sc-u6s1-carry-b058-p3",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B058",
+        -0.4
+       ],
+       [
+        "@B058",
+        1.55
+       ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "@B058",
+          -0.4
+         ],
+         1
+        ],
+        [
+         [
+          "@B058",
+          1.3
+         ],
+         1
+        ],
+        [
+         [
+          "@B058",
+          1.55
+         ],
+         0
+        ]
+       ]
+      },
+      "why": "B057->B058 carry: P3 lit houseboat+cutter fan held under B058 while P4 (houseboat home wire) dissolves in, landing 1.3 s. Scene layer sits under the beat layer (unit<scene<beat): the carry is the outgoing frame itself, pixel-aligned, so it only shows through the incoming beat's dissolve or a beat gap and never ghosts a different picture.",
+      "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31) P3",
+      "children": [
+       {
+        "id": "sc-u6s1-carry-b058-p3--u06-p03-plate",
+        "type": "image",
+        "asset": "u06-p03-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "why": "plate layer of u06-p03 (asset line, review-pass)",
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P3 | asset line u06-p03-plate (out/unit-06/REGISTRY.json, review-pass)"
+       },
+       {
+        "id": "sc-u6s1-carry-b058-p3--u06-p03-overlay",
+        "type": "image",
+        "asset": "u06-p03-overlay",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "why": "overlay layer of u06-p03 (asset line, review-pass)",
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P3 | asset line u06-p03-overlay (out/unit-06/REGISTRY.json, review-pass)"
+       }
+      ],
+      "p4_retarget": {
+       "was_asset": "vb-u6-P3",
+       "to": [
+        "u06-p03-plate",
+        "u06-p03-overlay"
+       ],
+       "note": "P4 2026-12-19: carry retargeted to the asset-line layers of beat node vb-b057-k4-P3 (b056-060.json); id/box/time/tracks unchanged"
+      }
+     },
+     {
+      "id": "sc-u6s1-carry-b059-p6",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B059",
+        -0.4
+       ],
+       [
+        "@B059",
+        2.65
+       ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "@B059",
+          -0.4
+         ],
+         1
+        ],
+        [
+         [
+          "@B059",
+          2.4
+         ],
+         1
+        ],
+        [
+         [
+          "@B059",
+          2.65
+         ],
+         0
+        ]
+       ]
+      },
+      "why": "B058->B059 carry: P6 axes-flare frame held under B059 while P7 dissolves in, landing 2.4 s; the three axis labels stay registered. Scene layer sits under the beat layer (unit<scene<beat): the carry is the outgoing frame itself, pixel-aligned, so it only shows through the incoming beat's dissolve or a beat gap and never ghosts a different picture.",
+      "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31) P6",
+      "children": [
+       {
+        "id": "sc-u6s1-carry-b059-p6--u06-p06-plate",
+        "type": "image",
+        "asset": "u06-p06-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "why": "plate layer of u06-p06 (asset line, review-pass)",
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P6 | asset line u06-p06-plate (out/unit-06/REGISTRY.json, review-pass)"
+       },
+       {
+        "id": "sc-u6s1-carry-b059-p6--u06-p06-overlay",
+        "type": "image",
+        "asset": "u06-p06-overlay",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "why": "overlay layer of u06-p06 (asset line, review-pass)",
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P6 | asset line u06-p06-overlay (out/unit-06/REGISTRY.json, review-pass)"
+       }
+      ],
+      "p4_retarget": {
+       "was_asset": "vb-u6-P6",
+       "to": [
+        "u06-p06-plate",
+        "u06-p06-overlay"
+       ],
+       "note": "P4 2026-12-19: carry retargeted to the asset-line layers of beat node vb-b058-k3-P6 (b056-060.json); id/box/time/tracks unchanged"
+      }
+     },
+     {
+      "id": "sc-u6s1-exit-p8",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B059",
+        3.9
+       ],
+       [
+        "@B059",
+        "beat_end"
+       ]
+      ],
+      "why": "Scene exit hold: P8 (axes faded, fan held at LOCAL) from its landing at B059+3.9 to scene end; this is the frame U6-S2 entry carries, so the arrow set crosses the scene boundary unchanged. Scene layer sits under the beat layer (unit<scene<beat): the carry is the outgoing frame itself, pixel-aligned, so it only shows through the incoming beat's dissolve or a beat gap and never ghosts a different picture.",
+      "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31) P8",
+      "children": [
+       {
+        "id": "sc-u6s1-exit-p8--u06-p08-plate",
+        "type": "image",
+        "asset": "u06-p08-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "why": "plate layer of u06-p08 (asset line, review-pass)",
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P8 | asset line u06-p08-plate (out/unit-06/REGISTRY.json, review-pass)"
+       },
+       {
+        "id": "sc-u6s1-exit-p8--u06-p08-overlay",
+        "type": "image",
+        "asset": "u06-p08-overlay",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "why": "overlay layer of u06-p08 (asset line, review-pass)",
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P8 | asset line u06-p08-overlay (out/unit-06/REGISTRY.json, review-pass)"
+       }
+      ],
+      "p4_retarget": {
+       "was_asset": "vb-u6-P8",
+       "to": [
+        "u06-p08-plate",
+        "u06-p08-overlay"
+       ],
+       "note": "P4 2026-12-19: carry retargeted to the asset-line layers of beat node vb-b059-k2-P8 (b056-060.json); id/box/time/tracks unchanged"
+      }
+     }
+    ]
    }
   },
   {
@@ -2500,7 +9152,331 @@
    "title": "A different three: the slot machine, arrows swing into bundles by use",
    "src": "U6 ravi v16 (accepted 2026-12-19) p7-p10 P9-P16",
    "visual": {
-    "nodes": []
+    "nodes": [
+     {
+      "id": "sc-u6s2-bg",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       [
+        "@B061",
+        "beat_end"
+       ]
+      ],
+      "style": {
+       "background": "#0a0b0e"
+      },
+      "why": "Scene void bed #0a0b0e, full scene; the slot machine and bundle frames are opaque panels on this void.",
+      "src": "U6 ravi v16 (accepted 2026-12-19) p7-p10 P9-P16"
+     },
+     {
+      "id": "sc-u6s2-entry-p8",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       [
+        "@B059.1",
+        1.65
+       ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         1
+        ],
+        [
+         [
+          "@B059.1",
+          1.4
+         ],
+         1
+        ],
+        [
+         [
+          "@B059.1",
+          1.65
+         ],
+         0
+        ]
+       ]
+      },
+      "why": "Entry carry: U6-S1 exit P8 held under B059.1 while the slot machine P9/P10 reels arrive (beat fades P8 out 0.6-1.4 s); the fan is replaced by the machine, not cut. Scene layer sits under the beat layer (unit<scene<beat): the carry is the outgoing frame itself, pixel-aligned, so it only shows through the incoming beat's dissolve or a beat gap and never ghosts a different picture.",
+      "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31) P8",
+      "children": [
+       {
+        "id": "sc-u6s2-entry-p8--u06-p08-plate",
+        "type": "image",
+        "asset": "u06-p08-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "why": "plate layer of u06-p08 (asset line, review-pass)",
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P8 | asset line u06-p08-plate (out/unit-06/REGISTRY.json, review-pass)"
+       },
+       {
+        "id": "sc-u6s2-entry-p8--u06-p08-overlay",
+        "type": "image",
+        "asset": "u06-p08-overlay",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "why": "overlay layer of u06-p08 (asset line, review-pass)",
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P8 | asset line u06-p08-overlay (out/unit-06/REGISTRY.json, review-pass)"
+       }
+      ],
+      "p4_retarget": {
+       "was_asset": "vb-u6-P8",
+       "to": [
+        "u06-p08-plate",
+        "u06-p08-overlay"
+       ],
+       "note": "P4 2026-12-19: carry retargeted to the asset-line layers of beat node vb-b059-k2-P8 (b056-060.json); id/box/time/tracks unchanged"
+      }
+     },
+     {
+      "id": "sc-u6s2-carry-b060-p10f3",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B060",
+        -0.4
+       ],
+       [
+        "@B060",
+        0.7
+       ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "@B060",
+          -0.4
+         ],
+         1
+        ],
+        [
+         [
+          "@B060",
+          0.45
+         ],
+         1
+        ],
+        [
+         [
+          "@B060",
+          0.7
+         ],
+         0
+        ]
+       ]
+      },
+      "why": "B059.1->B060 carry: P10 frame 3 (reels landed price/carry/time-aboard) under B060's P11 dissolve, landing 0.45 s. Scene layer sits under the beat layer (unit<scene<beat): the carry is the outgoing frame itself, pixel-aligned, so it only shows through the incoming beat's dissolve or a beat gap and never ghosts a different picture.",
+      "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31) P10 frame 3",
+      "children": [
+       {
+        "id": "sc-u6s2-carry-b060-p10f3--u06-p10-f3-plate",
+        "type": "image",
+        "asset": "u06-p10-f3-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "why": "plate layer of u06-p10-f3 (asset line, review-pass)",
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P10 frame 3 | asset line u06-p10-f3-plate (out/unit-06/REGISTRY.json, review-pass)"
+       },
+       {
+        "id": "sc-u6s2-carry-b060-p10f3--u06-p10-f3-overlay",
+        "type": "image",
+        "asset": "u06-p10-f3-overlay",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "why": "overlay layer of u06-p10-f3 (asset line, review-pass)",
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P10 frame 3 | asset line u06-p10-f3-overlay (out/unit-06/REGISTRY.json, review-pass)"
+       }
+      ],
+      "p4_retarget": {
+       "was_asset": "vb-u6-P10f3",
+       "to": [
+        "u06-p10-f3-plate",
+        "u06-p10-f3-overlay"
+       ],
+       "note": "P4 2026-12-19: carry retargeted to the asset-line layers of beat node vb-b0591-k4-P10f3 (b056-060.json); id/box/time/tracks unchanged"
+      }
+     },
+     {
+      "id": "sc-u6s2-carry-b061-p12b",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B061",
+        -0.4
+       ],
+       [
+        "@B061",
+        1.45
+       ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "@B061",
+          -0.4
+         ],
+         1
+        ],
+        [
+         [
+          "@B061",
+          1.2
+         ],
+         1
+        ],
+        [
+         [
+          "@B061",
+          1.45
+         ],
+         0
+        ]
+       ]
+      },
+      "why": "B060->B061 carry: P12B settled NCAM bundle frame (arrows swung into use bundles, dashed ghosts gone) under B061, whose opening p12b is the same frame from the W4 render (mean abs diff 0.61, checked); held until P13 goods bundle lands 1.2 s. Scene layer sits under the beat layer (unit<scene<beat): the carry is the outgoing frame itself, pixel-aligned, so it only shows through the incoming beat's dissolve or a beat gap and never ghosts a different picture.",
+      "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31) P12B/P14 (code P13)",
+      "children": [
+       {
+        "id": "sc-u6s2-carry-b061-p12b--u06-p12b-plate",
+        "type": "image",
+        "asset": "u06-p12b-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "why": "plate layer of u06-p12b (asset line, review-pass)",
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P13 (code P12B) | asset line u06-p12b-plate (out/unit-06/REGISTRY.json, review-pass)"
+       },
+       {
+        "id": "sc-u6s2-carry-b061-p12b--u06-p12b-overlay",
+        "type": "image",
+        "asset": "u06-p12b-overlay",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "why": "overlay layer of u06-p12b (asset line, review-pass)",
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P13 (code P12B) | asset line u06-p12b-overlay (out/unit-06/REGISTRY.json, review-pass)"
+       }
+      ],
+      "p4_retarget": {
+       "was_asset": "vb-u6-P12B",
+       "to": [
+        "u06-p12b-plate",
+        "u06-p12b-overlay"
+       ],
+       "note": "P8 2026-12-19: carry retargeted to the asset-line layers of B060/B061 p12b (b056-060.json) after vb-u6-P12B/u6-b061-p12b entries dropped as unreferenced in fragments; id/box/time/tracks unchanged"
+      }
+     },
+     {
+      "id": "sc-u6s2-exit-p14",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B061",
+        4.65
+       ],
+       [
+        "@B061",
+        "beat_end"
+       ]
+      ],
+      "why": "Scene exit hold: P14 (cruise ship + houseboat time-aboard wires, bundles lit) from landing B061+4.65 to scene end. Next scene opens with the one planned cut (CHOREOGRAPHY CUT), so this hold ends at the boundary and is not dissolved into U6-S3. Scene layer sits under the beat layer (unit<scene<beat): the carry is the outgoing frame itself, pixel-aligned, so it only shows through the incoming beat's dissolve or a beat gap and never ghosts a different picture.",
+      "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31) P16 (code P14)",
+      "children": [
+       {
+        "id": "sc-u6s2-exit-p14--u06-p14-plate",
+        "type": "image",
+        "asset": "u06-p14-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf P16 (code P14) + transcript B061 \"A cruise ship and a houseboat...\" | asset line u06-p14-plate (out/unit-06/REGISTRY.json, review-pass)",
+        "why": "plate layer of u06-p14 (asset line, review-pass)"
+       },
+       {
+        "id": "sc-u6s2-exit-p14--u06-p14-overlay",
+        "type": "image",
+        "asset": "u06-p14-overlay",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf P16 (code P14) + transcript B061 \"A cruise ship and a houseboat...\" | asset line u06-p14-overlay (out/unit-06/REGISTRY.json, review-pass)",
+        "why": "overlay layer of u06-p14 (asset line, review-pass)"
+       }
+      ],
+      "p4_retarget": {
+       "was_asset": "u6-b061-p14",
+       "to": [
+        "u06-p14-plate",
+        "u06-p14-overlay"
+       ],
+       "note": "P4 2026-12-19: carry retargeted to the asset-line layers of beat node b061-k-p14 (b061-065.json); id/box/time/tracks unchanged"
+      }
+     }
+    ]
    }
   },
   {
@@ -2514,7 +9490,191 @@
    "title": "The little step and its copy: it points toward house",
    "src": "U6 ravi v16 (accepted 2026-12-19) p11-p13 P17-P22",
    "visual": {
-    "nodes": []
+    "nodes": [
+     {
+      "id": "sc-u6s3-bg",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       [
+        "@B064",
+        "beat_end"
+       ]
+      ],
+      "style": {
+       "background": "#0a0b0e"
+      },
+      "why": "Scene void bed #0a0b0e, full scene, under the views pushes.",
+      "src": "U6 ravi v16 (accepted 2026-12-19) p11-p13 P17-P22"
+     },
+     {
+      "id": "sc-u6s3-entry-p15",
+      "type": "image",
+      "asset": "u6-b062-p15",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       [
+        "@B062",
+        1.65
+       ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         1
+        ],
+        [
+         [
+          "@B062",
+          1.4
+         ],
+         1
+        ],
+        [
+         [
+          "@B062",
+          1.65
+         ],
+         0
+        ]
+       ]
+      },
+      "why": "Entry bed is the scene's own opening frame P15 (far side view, boatness + bundle), NOT U6-S2's P14: CHOREOGRAPHY's one planned cut on 'Look at the houseboat' is preserved. Held under B062 views pose 0 until the push starts 1.4 s. Scene layer sits under the beat layer (unit<scene<beat): the carry is the outgoing frame itself, pixel-aligned, so it only shows through the incoming beat's dissolve or a beat gap and never ghosts a different picture.",
+      "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31) P15"
+     },
+     {
+      "id": "sc-u6s3-carry-b063-p16",
+      "type": "image",
+      "asset": "u6-b062-p16",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B063",
+        -0.4
+       ],
+       [
+        "@B063",
+        0.85
+       ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "@B063",
+          -0.4
+         ],
+         1
+        ],
+        [
+         [
+          "@B063",
+          0.55
+         ],
+         1
+        ],
+        [
+         [
+          "@B063",
+          0.85
+         ],
+         0
+        ]
+       ]
+      },
+      "why": "B062->B063 carry: P16 (dashed little step at the houseboat tip) under B063 views pose 0, which is this same asset; released as the pull-back copy move starts 0.55 s. Scene layer sits under the beat layer (unit<scene<beat): the carry is the outgoing frame itself, pixel-aligned, so it only shows through the incoming beat's dissolve or a beat gap and never ghosts a different picture.",
+      "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31) P16"
+     },
+     {
+      "id": "sc-u6s3-carry-b064-p17b",
+      "type": "image",
+      "asset": "u6-b063-p17b",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B064",
+        -0.4
+       ],
+       [
+        "@B064",
+        0.65
+       ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "@B064",
+          -0.4
+         ],
+         1
+        ],
+        [
+         [
+          "@B064",
+          0.35
+         ],
+         1
+        ],
+        [
+         [
+          "@B064",
+          0.65
+         ],
+         0
+        ]
+       ]
+      },
+      "why": "B063->B064 carry: P17B (gold copy grown at the origin, pointing house-ward) under B064 views pose 0, same asset; released as the grow starts 0.35 s. Scene layer sits under the beat layer (unit<scene<beat): the carry is the outgoing frame itself, pixel-aligned, so it only shows through the incoming beat's dissolve or a beat gap and never ghosts a different picture.",
+      "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31) P17B"
+     },
+     {
+      "id": "sc-u6s3-exit-p18b",
+      "type": "image",
+      "asset": "u6-b064-p18b",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B064",
+        3.5
+       ],
+       [
+        "@B064",
+        "beat_end"
+       ]
+      ],
+      "why": "Scene exit hold: P18B (house dimmed, step glowing beside the houseboat wire, 'house' tag landed) from B064+3.5 to scene end; U6-S4 entry carries this exact frame into the push. Scene layer sits under the beat layer (unit<scene<beat): the carry is the outgoing frame itself, pixel-aligned, so it only shows through the incoming beat's dissolve or a beat gap and never ghosts a different picture.",
+      "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31) P18B"
+     }
+    ]
    }
   },
   {
@@ -2528,7 +9688,95 @@
    "title": "Closer: the house arrow resolves into a cluster, its average",
    "src": "U6 ravi v16 (accepted 2026-12-19) p14 P23-P24",
    "visual": {
-    "nodes": []
+    "nodes": [
+     {
+      "id": "sc-u6s4-bg",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       [
+        "@B065",
+        "beat_end"
+       ]
+      ],
+      "style": {
+       "background": "#0a0b0e"
+      },
+      "why": "Scene void bed #0a0b0e, full scene.",
+      "src": "U6 ravi v16 (accepted 2026-12-19) p14 P23-P24"
+     },
+     {
+      "id": "sc-u6s4-entry-p18b",
+      "type": "image",
+      "asset": "u6-b064-p18b",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       [
+        "@B065",
+        0.6
+       ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         1
+        ],
+        [
+         [
+          "@B065",
+          0.3
+         ],
+         1
+        ],
+        [
+         [
+          "@B065",
+          0.6
+         ],
+         0
+        ]
+       ]
+      },
+      "why": "Entry carry: U6-S3 exit P18B under B065 views pose 0 (same asset) until the push along the gold house arrow starts 0.3 s. Scene layer sits under the beat layer (unit<scene<beat): the carry is the outgoing frame itself, pixel-aligned, so it only shows through the incoming beat's dissolve or a beat gap and never ghosts a different picture.",
+      "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31) P18B"
+     },
+     {
+      "id": "sc-u6s4-exit-p20-handover",
+      "type": "image",
+      "asset": "u6-b065-p20",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B065",
+        5.2
+       ],
+       [
+        "@B065",
+        "beat_end"
+       ]
+      ],
+      "why": "Scene/unit exit hold: P20 handover frame (thick gold house average among ten thin kinds-of-house arrows, cream tags cottage..villa) from landing B065+5.2 to scene end. U7-S1 entry and the U7 unit entry carry this same asset, so Unit 7 opens with no cut. Scene layer sits under the beat layer (unit<scene<beat): the carry is the outgoing frame itself, pixel-aligned, so it only shows through the incoming beat's dissolve or a beat gap and never ghosts a different picture.",
+      "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31) P20 (PDF P24, handover to U7)"
+     }
+    ]
    }
   },
   {

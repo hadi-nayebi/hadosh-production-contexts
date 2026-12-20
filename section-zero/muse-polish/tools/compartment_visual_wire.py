@@ -45,7 +45,12 @@ MARKER = 'VC-WIRE-VALIDATOR'
 
 
 def _opted_in(unit, beats_by_id, ids):
-    if isinstance(unit.get('visual'), dict) and unit['visual']:
+    # W29: unit.visual == {"nodes": [...]} is the scene-container unit layer
+    # (player.js/scene_sequence.py units[i].visual.nodes), NOT a
+    # visual-compartments/2 opt-in. Opt-in needs a compartment key
+    # (src/background/material/layers/...), not just container nodes.
+    if isinstance(unit.get('visual'), dict) and \
+            set(unit['visual']) - {'nodes'}:
         return True
     bb = unit.get('beats') or []
     if len(bb) == 2 and bb[0] in beats_by_id and bb[1] in beats_by_id and bb[0] in ids and bb[1] in ids:

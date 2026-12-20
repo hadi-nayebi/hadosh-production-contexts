@@ -95,6 +95,14 @@
  *   File paths are relative to the ROOT scene file, in fragments too (asset srcs likewise). Fragments may
  *   include further fragments. A scene without "$include" is returned unchanged.
  *
+ * Containers (root "sequence"; nested video -> unit -> scene -> beat, each with visual.nodes in its own clock):
+ *   beat   beats[i].visual.nodes   beat-local s (0 = beat start), drawn only during the beat
+ *   scene  scenes [{id, unit?, beats: [first, last], title?, src?, visual: {nodes}}]  a run of consecutive
+ *          beats (film order) inside its unit; scenes never share a beat; a beat may say scene_id (must agree).
+ *          Nodes in scene-local s (0 = first beat start); ["@B", off] / ["@B", "beat_end"] anchors resolve only
+ *          to beats inside the scene (any other beat is refused). Drawn only during the scene.
+ *   unit   units[i].visual.nodes   unit-local s, "@beat" anchors
+ *   z-order: unit < scene < beat. A scene without visual.nodes draws nothing (frames unchanged).
  * Variants (generic A/B versions of one stretch; full doc compiler/v2/VARIANTS.md):
  *   variants {<group id>: {fork_beat, rejoin_beat, default, decided?, options: [
  *   scope: "unit" + unit: "<unit id>" makes the stretch a whole unit: fork_beat = the unit's
@@ -1565,6 +1573,8 @@
       const bb = u.beats || [];
       if (bb.length === 2 && index[bb[0]] && index[bb[1]]) { u.start = index[bb[0]].start; u.end = index[bb[1]].end; }
     }
+    // scene containers (see header "Scenes"): a run of consecutive beats inside one unit
+    const sceneBeats = resolveScenes(spec, beats, index, R6);
     for (const c of clips) {
       if (!('beat' in c)) throw Error('audio clip ' + c.id + ': no beat (every clip lives in a beat)');
       const b = index[c.beat];
@@ -1701,25 +1711,39 @@
     }
     for (const a of (mus.plan || {}).anchors || []) if (Array.isArray(a.at))
       a._at_s = R6(index[a.at[0]].start + a.at[1]);
-    const anchors = (v, zero) => {
+    // scope (scene layers only): {id, set} -- an anchor to a film beat outside the scene is refused
+    const anchors = (v, zero, scope) => {
+      const inScope = id => { if (scope && !scope.set.has(id)) throw Error('scene ' + scope.id + ' anchor @' + id + ': beat is outside the scene'); };
       if (Array.isArray(v)) {
         if (v.length === 2 && typeof v[0] === 'string' && v[0][0] === '@' && (typeof v[1] === 'number' || v[1] === 'beat_end')) {
           const bb = index[v[0].slice(1)];
           if (!bb) throw Error('anchor ' + v[0] + ': beat does not exist');
+          inScope(bb.id);
           return R6((v[1] === 'beat_end' ? bb.end : bb.start + v[1]) - zero);
         }
-        return v.map(x => anchors(x, zero));
+        return v.map(x => anchors(x, zero, scope));
       }
-      if (v && typeof v === 'object') { const o = {}; for (const [k, x] of Object.entries(v)) o[k] = anchors(x, zero); return o; }
-      if (typeof v === 'string' && v[0] === '@' && index[v.slice(1)]) return R6(index[v.slice(1)].start - zero);
+      if (v && typeof v === 'object') { const o = {}; for (const [k, x] of Object.entries(v)) o[k] = anchors(x, zero, scope); return o; }
+      if (typeof v === 'string' && v[0] === '@' && index[v.slice(1)]) { inScope(v.slice(1)); return R6(index[v.slice(1)].start - zero); }
       return v;
     };
     const layers = [];
-    const withVisual = (ns, vis, zero, words) => anchors(JSON.parse(JSON.stringify(ns)), zero).map(n => {
+    const withVisual = (ns, vis, zero, words, scope) => anchors(JSON.parse(JSON.stringify(ns)), zero, scope).map(n => {
       if (n.type === 'space3d' && vis && (vis.camera || vis.layers))
         n._visual = { camera: vis.camera || null, layers: vis.layers || [], words: words || {} };
       return n;
     });
+    // z-order = build order: unit layers (bottom) < scene layers < beat layers (top)
+    for (const u of spec.units || []) {
+      const ns = u.visual && u.visual.nodes;
+      if (ns && ns.length && u.start !== undefined) layers.push({ unit: u.id, S: u.start,
+        dur: R6(u.end - u.start), nodes: withVisual(ns, u.visual, u.start, {}) });
+    }
+    for (const sc of spec.scenes || []) {
+      const ns = sc.visual && sc.visual.nodes;
+      if (ns && ns.length) layers.push({ scene: sc.id, S: sc.start, dur: R6(sc.end - sc.start),
+        nodes: withVisual(ns, sc.visual, sc.start, {}, { id: sc.id, set: new Set(sceneBeats[sc.id]) }) });
+    }
     for (const b of beats) {
       const ns = b.visual && b.visual.nodes;
       if (ns && ns.length) {
@@ -1730,13 +1754,50 @@
           nodes: withVisual(ns, b.visual, b.start, words) });
       }
     }
-    for (const u of spec.units || []) {
-      const ns = u.visual && u.visual.nodes;
-      if (ns && ns.length && u.start !== undefined) layers.push({ unit: u.id, S: u.start,
-        dur: R6(u.end - u.start), nodes: withVisual(ns, u.visual, u.start, {}) });
-    }
     spec._layers = layers;
     return spec;
+  }
+  // Scenes (generic; Python twin scene_sequence._resolve_scenes gives identical numbers and errors).
+  // Sets scene.start/end (film s) and beat._scene; returns {scene id: [beat ids in film order]}.
+  function resolveScenes(spec, beats, index, R6) {
+    const out = {};
+    if (!spec.scenes) return out;
+    if (!Array.isArray(spec.scenes)) throw Error('scenes: must be a list');
+    const order = {}; beats.forEach((b, i) => { order[b.id] = i; });
+    const owner = {};
+    for (const sc of spec.scenes) {
+      if (!sc || typeof sc !== 'object' || typeof sc.id !== 'string' || !sc.id) throw Error('scene: needs a string id');
+      if (out[sc.id]) throw Error('scene ' + sc.id + ': id is defined twice');
+      const bb = sc.beats;
+      if (!Array.isArray(bb) || bb.length !== 2 || !index[bb[0]] || !index[bb[1]])
+        throw Error('scene ' + sc.id + ': beats must be [first beat id, last beat id] of this film');
+      const i0 = order[bb[0]], i1 = order[bb[1]];
+      if (i0 > i1) throw Error('scene ' + sc.id + ': first beat ' + bb[0] + ' comes after last beat ' + bb[1]);
+      if (sc.unit !== undefined) {
+        const u = (spec.units || []).find(x => x.id === sc.unit);
+        const ub = u && u.beats;
+        if (!ub || ub.length !== 2 || order[ub[0]] === undefined || order[ub[1]] === undefined)
+          throw Error('scene ' + sc.id + ': unit ' + JSON.stringify(sc.unit) + ' does not exist');
+        if (i0 < order[ub[0]] || i1 > order[ub[1]])
+          throw Error('scene ' + sc.id + ': beats ' + bb[0] + '..' + bb[1] + ' are outside unit ' + sc.unit + ' (' + ub[0] + '..' + ub[1] + ')');
+      }
+      const ids = [];
+      for (let i = i0; i <= i1; i++) {
+        const b = beats[i];
+        if (owner[b.id]) throw Error('scene ' + sc.id + ': beat ' + b.id + ' already belongs to scene ' + owner[b.id]);
+        if (b.scene_id !== undefined && b.scene_id !== sc.id)
+          throw Error('scene ' + sc.id + ': beat ' + b.id + ' says scene_id ' + b.scene_id);
+        owner[b.id] = sc.id; ids.push(b.id);
+      }
+      sc.start = index[bb[0]].start; sc.end = index[bb[1]].end;
+      out[sc.id] = ids;
+    }
+    for (const b of beats) {
+      if (b.scene_id !== undefined && owner[b.id] !== b.scene_id)
+        throw Error('beat ' + b.id + ': scene_id ' + b.scene_id + ' names no scene that holds it');
+      if (owner[b.id]) b._scene = owner[b.id];
+    }
+    return out;
   }
   // film time -> legacy picture source time (null: this beat shows no legacy picture)
   function contentTime(seq, F) {
@@ -1890,7 +1951,7 @@
     const seqBeats = spec.sequence && spec.sequence._beats;
     const layerDraws = [];
     for (const L of spec._layers || []) {
-      const d = await scene.build({ id: 'layer-' + (L.beat || L.unit), children: L.nodes }, host);
+      const d = await scene.build({ id: 'layer-' + (L.beat || L.scene || L.unit), children: L.nodes }, host);
       layerDraws.push({ draw: d, el: host.lastChild, S: L.S, dur: L.dur });
     }
     // variant containers: built lazily, only when an option is actually chosen and on screen, on its own
