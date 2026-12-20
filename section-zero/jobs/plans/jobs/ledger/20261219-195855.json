@@ -1,0 +1,83 @@
+[
+ {
+  "job_id": "TLDR-1950",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-1950-resp.md",
+   "hq/lane_wakeup/Context/20261219-1950-resp.session.log",
+   "hq/lane_wakeup/Context/20261219-1950.md",
+   "hq/lane_wakeup/Context/20261219-1950.session.log",
+   "hq/lane_wakeup/TestB/20261219-1949-resp.md",
+   "hq/lane_wakeup/TestB/20261219-1949-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 130,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB response 1949 blocked",
+   "catalog/done: Context 1950 picked none critique pass3 duplicate offer"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1950",
+  "enqueued_at": 1797728104.950982
+ },
+ {
+  "job_id": "SPEC-1953a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2555.lock",
+   "hq/inbox_ravi/_alloc/r-2556.lock",
+   "hq/inbox_ravi/_alloc/r-2557.lock"
+  ],
+  "deletes": [],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "glossary refresh: deviation 332, C423 implemented C458 partial C479 wired",
+  "enqueued_at": 1797728190.6418378
+ },
+ {
+  "job_id": "ENG-critique-19564943",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-ASSEMBLE-U10-pool-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-ASSEMBLE-U10-pool-PROD",
+  "enqueued_at": 1797728217.26477
+ },
+ {
+  "job_id": "SWEEP-1958",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-1944-resp.md",
+   "hq/lane_wakeup/Production/20261219-1944.md",
+   "hq/lane_wakeup/TestB/20261219-1949.md",
+   "hq/team_ravi/context-20261219-1955__context__1955.md",
+   "hq/team_ravi/production-20261219-1954__production__1954.md",
+   "hq/team_ravi/testb-20261219-1954__testb__1954.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 103,
+  "lines_removed": 15,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 7 drifted text files"
+ }
+]

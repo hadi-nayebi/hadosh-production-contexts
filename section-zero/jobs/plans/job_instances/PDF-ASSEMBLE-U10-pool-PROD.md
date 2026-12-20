@@ -224,6 +224,13 @@ held_since: '2026-12-17T18:05:18+00:00'
 held_count: 1
 history:
 - 2026-12-17T18:05:18+00:00 PLANNED->HELD minted
+critique:
+- pass: 1
+  by: Production
+  at: '2026-12-20T00:56:48+00:00'
+  verdict: flagged
+  note: 'Production 1954 pass1: audit p0 clean, deps 7/7 DONE, 7/8 source pins match, score_source sha hashes pinned JSON; FLAGGED stale mint: instance type_version14/graduated12 vs current PDF-ASSEMBLE v16 graduated16, objective still v13-vs-v12; STANDARDS.draft.json pin 51d0bd7672ca != current 02ed877b55a3 (A-185 class); panel_map target dir absent, no pre-created {panel_id:null} map (A-140 class); HELD C173 calibration + Hadi 2026-12-19 18:27 U10 rejected under10/U10 paused, score pin is stale v3 75.8 and objective says lead re-pins at mint-on-claim contradicting pin-at-mint; delete+remint at v16 on current U9-first-approved inputs only after hold release, never release as-is'
+  side: ravi
 ---
 # PDF-ASSEMBLE — Assemble unit PDF
 ## 1. Start

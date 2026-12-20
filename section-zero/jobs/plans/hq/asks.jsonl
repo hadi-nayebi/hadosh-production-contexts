@@ -10862,3 +10862,5 @@
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-20T00:56:35Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-20T00:56:37Z"}
 {"ev": "add", "id": "A-1533", "job": "sz-prod-lane-tldr", "kind": "MINT", "resp": "production", "what": "delete+remint PDF-ASSEMBLE-U10-pool-PROD at current v16 only after C173 hold release and U10 unpaused: instance v14/graduated12, STANDARDS pin drifted, panel_map dir absent, stale v3 score pin; audit must flag type_version behind graduated_version and missing panel_map pre-create", "evidence": "Production 1954 critique pass1 flagged ENG-critique-19564943: audit p0 clean but type v16 graduated16 vs instance14, STANDARDS pin 51d0bd7672ca vs current 02ed877b55a3, target dir absent, Hadi 18:27 U10 under10 paused", "concept": "C316", "ts": "2026-12-20T00:57:34Z"}
+{"ev": "seen", "job": "sz-manifesto-hourly", "ts": "2026-12-20T00:59:11Z"}
+{"ev": "lens", "job": "sz-manifesto-hourly", "resp": "allocation", "ts": "2026-12-20T00:59:13Z"}
