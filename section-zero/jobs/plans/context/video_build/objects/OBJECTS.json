@@ -5,11 +5,11 @@
    "id": "u5-arrow-cluster",
    "kind": "blender",
    "units": [
-    "U5"
+    "U5",
+    "U6"
    ],
-   "source": null,
-   "source_sha256": null,
-   "seed": "plans/context/units/unit-05/v6cwork/fit_p120.json tips3d+origin (13 tips, cutter fit poor) via v7work/scene_u05_v7.py kind custom; see U5_CLUSTER_SOURCE.md and ~/workspace/scratch/u5-rootcause/ROOTCAUSE.md",
+   "source": "hidden_files/assets_line/objects/u5-arrow-cluster/register.json (13 tips + origin, registered 0.25 px to the print / 2.9 px to the speed photo) built from ChatGPT-era assets-intake/computer/world.json; rendered only by objects/u5-arrow-cluster/u05_cluster.py",
+   "source_sha256": "ee09e3edd922660e2b28d18e2a42e89acaf250c4eb5e4f164bd7b43f04d4306c",
    "stand_ins": [
     "u05-p04-plate",
     "u05-p05-plate",
@@ -73,7 +73,13 @@
    "stand_in_patterns": [
     "^u5-b0(49|5[0-6])\\d*-k\\d+$"
    ],
-   "note": "stand_ins = U5_3D_REGISTRATION rows that depict the 13-arrow cluster (scene-render shot kinds straight/custom/fan/speed/phantom/bend across 6 scene lineages, plus composite plates) and the W2 PDF keyframe crops. Fill source/source_sha256 when the single Blender object is frozen; tag its renders object=u5-arrow-cluster, kind=blender, source_sha256=<same>."
+   "note": "stand_ins = U5_3D_REGISTRATION rows that depict the 13-arrow cluster (scene-render shot kinds straight/custom/fan/speed/phantom/bend across 6 scene lineages, plus composite plates) and the W2 PDF keyframe crops. Fill source/source_sha256 when the single Blender object is frozen; tag its renders object=u5-arrow-cluster, kind=blender, source_sha256=<same>.",
+   "origin_sha256": "c744d14289c255209c7b4c18954a32ff12cdae805a5f1bdad288cca4261cc5e3",
+   "origin": "section-zero/assets-intake/computer/world.json (ChatGPT era, Dec 4-7)",
+   "retired_seed": "plans/context/units/unit-05/v6cwork/fit_p120.json tips3d+origin (13 tips, cutter fit poor) via v7work/scene_u05_v7.py kind custom; see U5_CLUSTER_SOURCE.md and ~/workspace/scratch/u5-rootcause/ROOTCAUSE.md",
+   "retired_note": "fit_p120 retired by main 2026-12-20 05:25; u5-3dreg-b051 render is not this object and never enters staging",
+   "frozen_est": "2026-12-20 05:35",
+   "note_u6": "U6 rebuild 2026-12-20 (7810512d): same frozen cluster continues through B057-B065 via arrow factory specs scratch/u6-fix/specs/u6-shot-{a,b}.json; assets u06-fix-b057..b065 tagged object=u5-arrow-cluster."
   },
   {
    "id": "u8-gender-arrow",
@@ -85,7 +91,12 @@
    "source_sha256": "83a3754d36900c213f627452bd9c53cc01b6e900da7d6115b59e3336857ea51c",
    "stand_ins": [],
    "stand_in_patterns": [],
-   "note": "U8 sky arrow, one Blender library object; layer renders tagged object/kind/source_sha256 (maker a6cc4c19, G8)"
+   "note": "U8 sky arrow, one Blender library object; layer renders tagged object/kind/source_sha256 (maker a6cc4c19, G8)",
+   "kind_reason": "long arrow in the sky that passes behind the camera by P21",
+   "used_in": [
+    "B082.1",
+    "B082.2"
+   ]
   },
   {
    "id": "u8-plural-arrow",
@@ -97,7 +108,11 @@
    "source_sha256": "83a3754d36900c213f627452bd9c53cc01b6e900da7d6115b59e3336857ea51c",
    "stand_ins": [],
    "stand_in_patterns": [],
-   "note": "U8 sky arrow, one Blender library object; layer renders tagged object/kind/source_sha256 (maker a6cc4c19, G8)"
+   "note": "U8 sky arrow, one Blender library object; layer renders tagged object/kind/source_sha256 (maker a6cc4c19, G8)",
+   "kind_reason": "long arrow parallel to the steps (P21)",
+   "used_in": [
+    "B082.2"
+   ]
   },
   {
    "id": "u1-curl-arrow",
@@ -105,12 +120,10 @@
    "units": [
     "U1"
    ],
-   "source": null,
-   "source_sha256": null,
-   "stand_ins": [
-    "curl-arrow"
-   ],
-   "note": "U1 B003 curl arrow is a flat atlas image (assets/opening/.../curl-arrow). Per R-ARROWS-BLENDER it must be a Blender object; U1 is at 95 (A/B era) so the replacement is an A/B variant, or Ravi adds an arrow_exempt entry citing Hadi."
+   "source": "section-zero/muse-polish/tools/blender/make_curl_arrow.py (+ pack_atlas.py)",
+   "source_sha256": "1c7cdd9d51441dab7f9fcf513b795da1fceaffa4869d6ba85e6caf889536889d",
+   "stand_ins": [],
+   "note": "U1 B003 curl arrow IS a Blender render: make_curl_arrow.py builds a glossy teal extruded ribbon + arrowhead, renders 32 growth poses with shadow catcher, REGION=(470,415,150,195) = live node box; atlas assets/opening/muse/curl-arrow-atlas.webp sha256 65bd58d6. Registered 2026-12-20 (main approved objective fix, AB_RULES 5, zero pixels; proposal scratch/ab-era/U1-B003-CURL-PROPOSAL-20261220.md). AB-U1-S1 B (wordslook) is a derivative restyle of the same centreline. Optional proof re-render unapproved."
   },
   {
    "id": "u3-size-arrows",
@@ -123,7 +136,15 @@
    "node_patterns": [
     "^arrow-(galleon|yacht|runabout|kayak|canoe)(-again)?-(head|shaft|stripe)$"
    ],
-   "note": "U3 size/history arrows from origin to each boat (B026-B030) drawn as 2D vector paths in the legacy picture."
+   "note": "U3 size/history arrows from origin to each boat (B026-B030) drawn as 2D vector paths in the legacy picture.",
+   "kind_reason": "origin-to-boat size arrows B026-B030 under moving camera; arrow = Blender object (R-ARROWS-BLENDER), factory build in progress, not yet passed",
+   "used_in": [
+    "B026",
+    "B027",
+    "B028",
+    "B029",
+    "B030"
+   ]
   },
   {
    "id": "u3u4-boat-rays",
@@ -137,7 +158,11 @@
    "node_patterns": [
     "^ray-[a-z]+(-teal|-amber)?-(head|shaft|core|halo|ring)$"
    ],
-   "note": "Origin->boat ray arrows (B029-B048, 13 boats) drawn as 2D vector paths; the same arrows recur through U3 and U4, so they are one Blender object set. pins (ray-*-pin) are not arrows and are not matched."
+   "note": "Origin->boat ray arrows (B029-B048, 13 boats) drawn as 2D vector paths; the same arrows recur through U3 and U4, so they are one Blender object set. pins (ray-*-pin) are not arrows and are not matched.",
+   "kind_reason": "origin-to-boat rays recur B029-B048 across U3+U4 under moving camera; one Blender arrow set (R-ARROWS-BLENDER/R-CONTINUITY), build in progress, not yet passed",
+   "used_in": [
+    "B029-B048"
+   ]
   },
   {
    "id": "u4-b043-arrow-pair",
@@ -176,13 +201,8 @@
     "U5"
    ],
    "enforce": "warn",
-   "source": null,
-   "source_sha256": null,
-   "source_candidate": {
-    "path": "workspace/section-zero/assets_line/out/unit-03/u03-j0019-runabout-film.blend",
-    "sha256_observed": "ccb95846045475f80118ef2580259eb8fbfc0ccc6a53e52bc52c18ccce59307a",
-    "observed_utc": "2026-12-20T10:0x (mtime 09:51Z, v5 rebuild in progress, ticket u3runabout-v5)"
-   },
+   "source": "workspace/section-zero/assets_line/out/unit-03/u03-j0019-runabout-film.blend",
+   "source_sha256": "ccb95846045475f80118ef2580259eb8fbfc0ccc6a53e52bc52c18ccce59307a",
    "stand_ins": [
     "j0019-runabout",
     "j0019-runabout-shadow",
@@ -191,7 +211,34 @@
     "b039-chip_runabout",
     "u05-wire-runabout"
    ],
-   "note": "Same runabout drawn by 6 different 2D images across B024-B055. warn until v5 lands; then freeze source_sha256, tag renders, enforce block."
+   "note": "Same runabout drawn by 6 different 2D images across B024-B055. warn until v5 lands; then freeze source_sha256, tag renders, enforce block.",
+   "kind_reason": "main-character boat seen under camera tilt/drop across B025-B048; one Blender hull re-rendered per view (v5 film variant PASS, reviews/U3-runabout-film-review-v5-20261220.md)",
+   "used_in": [
+    "B025",
+    "B026",
+    "B027",
+    "B028",
+    "B029",
+    "B030",
+    "B031",
+    "B032",
+    "B033",
+    "B034",
+    "B035",
+    "B036",
+    "B037",
+    "B038",
+    "B039",
+    "B040",
+    "B041",
+    "B042",
+    "B043",
+    "B044",
+    "B045",
+    "B046",
+    "B047",
+    "B048"
+   ]
   },
   {
    "id": "u6-slot-machine",
@@ -257,7 +304,11 @@
     "u07-p22-plate",
     "u07-p23-plate"
    ],
-   "note": "The 13 arrows. U7_3D_REGISTRATION: plates are \"keyframe pixel/composition target only, not the film asset\" -> stand-ins in film. Camera-facing homes cards (u07-pNN-homes) are allowed (Hadi 02:25, U7 only) and are NOT stand-ins; overlays are text/labels."
+   "note": "The 13 arrows. U7_3D_REGISTRATION: plates are \"keyframe pixel/composition target only, not the film asset\" -> stand-ins in film. Camera-facing homes cards (u07-pNN-homes) are allowed (Hadi 02:25, U7 only) and are NOT stand-ins; overlays are text/labels.",
+   "kind_reason": "the 13 arrows recur through every U7 beat under one continuous camera path (B066-B079); one Blender scene, plates are keyframe targets only",
+   "used_in": [
+    "B066-B079"
+   ]
   },
   {
    "id": "u8-library",
@@ -276,7 +327,23 @@
     "^u08-p\\d+(-f\\d+)?-plate$",
     "^u8-crop-"
    ],
-   "note": "Sphere, library arrows (lib-arrow-tube, lib-thirteen, lib-language-shafts, lib-gold-english, lib-rising-column, lib-flower...). Per-object entries u8-gender-arrow / u8-plural-arrow registered separately. Freeze source_sha256 when LIB_MANIFEST v38 lands."
+   "note": "Sphere, library arrows (lib-arrow-tube, lib-thirteen, lib-language-shafts, lib-gold-english, lib-rising-column, lib-flower...). Per-object entries u8-gender-arrow / u8-plural-arrow registered separately. Freeze source_sha256 when LIB_MANIFEST v38 lands.",
+   "kind_reason": "shared U8 Blender library (sphere, thirteen, shafts, flower, steps) under one continuous camera B079.1-B082.8; per-object rows below",
+   "used_in": [
+    "B079.2",
+    "B079.4",
+    "B079.5",
+    "B079.6",
+    "B080",
+    "B080.1",
+    "B082.1",
+    "B082.2",
+    "B082.4",
+    "B082.5",
+    "B082.6",
+    "B082.7",
+    "B082.8"
+   ]
   },
   {
    "id": "u9-ness-arrow",
@@ -2412,6 +2479,138 @@
     3
    ],
    "note": "recurring asset family (>=2 beats, sz-next c1dd85579c0): pinned against replacement (C5). Asset kind by need is reviewed separately."
+  },
+  {
+   "id": "lib-sphere-dots",
+   "kind": "blender",
+   "units": [
+    "U8"
+   ],
+   "enforce": "warn",
+   "source": "your_files/section-zero-pdfs-ravi/unit-08/build/lib/u08_scene_lib.json object lib-sphere-dots",
+   "source_sha256": null,
+   "kind_reason": "THE persistent main character U8-U10: whole sphere, ISS altitude, reveal; must stay consistent",
+   "used_in": [
+    "B079.2",
+    "B079.4",
+    "B079.5",
+    "B079.6",
+    "B080",
+    "B080.1",
+    "B082.1",
+    "B082.2",
+    "B082.4",
+    "B082.5",
+    "B082.6",
+    "B082.7",
+    "B082.8"
+   ],
+   "stand_ins": [],
+   "stand_in_patterns": [],
+   "note": "registered 2026-12-20 09:38 EST (asset-3d-registration): review-pass asset, object row added; enforce=warn until beat owners tag renders object=lib-sphere-dots with source sha, then block",
+   "source_observed": {
+    "u08_scene_lib.json": "31728104fd758bf854c127b15c7d94654a4f8d3c5b706d5b80100d9fa53f9ad0 (observed 2026-12-20 09:38 EST, lib regeneration in progress by U8 owners; freeze source_sha256 when they land)"
+   }
+  },
+  {
+   "id": "lib-flower",
+   "kind": "blender",
+   "units": [
+    "U8"
+   ],
+   "enforce": "warn",
+   "source": "your_files/section-zero-pdfs-ravi/unit-08/build/lib/u08_scene_lib.json object lib-flower",
+   "source_sha256": null,
+   "kind_reason": "risen arrows bend into local directions seen from changing altitude (P15-P22)",
+   "used_in": [
+    "B080.1",
+    "B082.1",
+    "B082.2",
+    "B082.4"
+   ],
+   "stand_ins": [],
+   "stand_in_patterns": [],
+   "note": "registered 2026-12-20 09:38 EST (asset-3d-registration): review-pass asset, object row added; enforce=warn until beat owners tag renders object=lib-flower with source sha, then block",
+   "source_observed": {
+    "u08_scene_lib.json": "31728104fd758bf854c127b15c7d94654a4f8d3c5b706d5b80100d9fa53f9ad0 (observed 2026-12-20 09:38 EST, lib regeneration in progress by U8 owners; freeze source_sha256 when they land)"
+   }
+  },
+  {
+   "id": "u08-gender-step",
+   "kind": "blender",
+   "units": [
+    "U8"
+   ],
+   "enforce": "warn",
+   "source": "your_files/section-zero-pdfs-ravi/unit-08/build/lib/u08_scene_lib.json object u08-gender-step",
+   "source_sha256": null,
+   "kind_reason": "one world vector repeated parallel on three flowers; parallelism only reads in 3D",
+   "used_in": [
+    "B080.1",
+    "B082.1",
+    "B082.2"
+   ],
+   "stand_ins": [],
+   "stand_in_patterns": [],
+   "note": "registered 2026-12-20 09:38 EST (asset-3d-registration): review-pass asset, object row added; enforce=warn until beat owners tag renders object=u08-gender-step with source sha, then block",
+   "source_observed": {
+    "u08_scene_lib.json": "31728104fd758bf854c127b15c7d94654a4f8d3c5b706d5b80100d9fa53f9ad0 (observed 2026-12-20 09:38 EST, lib regeneration in progress by U8 owners; freeze source_sha256 when they land)"
+   }
+  },
+  {
+   "id": "u08-plural-step",
+   "kind": "blender",
+   "units": [
+    "U8"
+   ],
+   "enforce": "warn",
+   "source": "your_files/section-zero-pdfs-ravi/unit-08/build/lib/u08_scene_lib.json object u08-plural-step",
+   "source_sha256": null,
+   "kind_reason": "world vector repeated on two flowers (P20-P21)",
+   "used_in": [
+    "B082.2"
+   ],
+   "stand_ins": [],
+   "stand_in_patterns": [],
+   "note": "registered 2026-12-20 09:38 EST (asset-3d-registration): review-pass asset, object row added; enforce=warn until beat owners tag renders object=u08-plural-step with source sha, then block",
+   "source_observed": {
+    "u08_scene_lib.json": "31728104fd758bf854c127b15c7d94654a4f8d3c5b706d5b80100d9fa53f9ad0 (observed 2026-12-20 09:38 EST, lib regeneration in progress by U8 owners; freeze source_sha256 when they land)"
+   }
+  },
+  {
+   "id": "u08-unit2-photo",
+   "kind": "image",
+   "units": [
+    "U8",
+    "U2"
+   ],
+   "enforce": "warn",
+   "source": "your_files/section-zero-pdfs-ravi/unit-08/build/lib/u08-unit2-photo.png",
+   "source_sha256": "15ee613ae5839282a32d9c6566b8b462f8d5dfa62dd4345305a4ab051861767f",
+   "kind_reason": "photograph card shown face-on as a memory (P5-P6); flat by nature. If the camera keeps moving while it shows, place it as a 2.5D card plane, never rebuild it in 3D",
+   "used_in": [
+    "B079.3"
+   ],
+   "stand_ins": [],
+   "stand_in_patterns": [],
+   "note": "registered 2026-12-20 09:38 EST (asset-3d-registration): review-pass asset, object row added; enforce=warn until beat owners tag renders object=u08-unit2-photo with source sha, then block"
+  },
+  {
+   "id": "u7-homes-cards",
+   "kind": "image",
+   "units": [
+    "U7"
+   ],
+   "enforce": "warn",
+   "source": "workspace/section-zero/assets_line/work-u7kind/ (117 camera-facing cards, HANDOVER.md 2026-12-20 09:20)",
+   "source_sha256": null,
+   "kind_reason": "model homes always face-on cards re-projected per frame (Hadi 2026-12-20 02:25, U7 only); 2D by need, never a plate for the arrows",
+   "used_in": [
+    "B066-B079"
+   ],
+   "stand_ins": [],
+   "stand_in_patterns": [],
+   "note": "registered 2026-12-20 09:38 EST (asset-3d-registration): review-pass asset, object row added; enforce=warn until beat owners tag renders object=u7-homes-cards with source sha, then block"
   }
  ],
  "arrow_exempt": {},
@@ -2419,6 +2618,7 @@
   "by": "G8 coverage worker 2026-12-20 ~05:10 EST",
   "snapshot": "sz-next c1dd85579c0",
   "scope": "B001..B082.8",
-  "enforce": "objects default block; enforce=warn reports WARN lines only; pinned families block only on C5 replacement"
+  "enforce": "objects default block; enforce=warn reports WARN lines only; pinned families block only on C5 replacement",
+  "registration_pass": "2026-12-20 09:38 EST: kind_reason+used_in on passed U3/U7/U8 rows; +6 object rows (lib-sphere-dots, lib-flower, u08-gender-step, u08-plural-step, u08-unit2-photo, u7-homes-cards) enforce=warn; u3-runabout source frozen (v5 PASS)"
  }
 }

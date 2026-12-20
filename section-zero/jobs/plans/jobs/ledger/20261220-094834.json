@@ -1,0 +1,17 @@
+[
+ {
+  "job_id": "SWEEP-0948",
+  "author": "ravi",
+  "files": [
+   "context/video_build/objects/OBJECTS.json"
+  ],
+  "deletes": [],
+  "lines_added": 227,
+  "lines_removed": 27,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
