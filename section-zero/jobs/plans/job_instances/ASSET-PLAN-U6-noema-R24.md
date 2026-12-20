@@ -100,7 +100,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: ASSET-PLAN-U6-noema-R24
 type_version: 21
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'ASSET-PLAN v21 test round R24 (noema): list every asset the FINAL unit-06 PDF plans/context/units/unit-06/unit-06-ravi-v16.pdf needs, one row per unique asset, cite every occurrence, panels_walked
   + empty_panels closed; same pinned input both copies, the other copy runs the same input; a v21 pair DONE + cross-review pass proves v21 and releases HELD U6/U7/U8 production plans; test output never
@@ -137,8 +137,8 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Context-2337
+claimed_at: '2026-12-20T04:40:02+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
@@ -168,7 +168,7 @@ skill_path: plans/job_types/_skills/ASSET-PLAN.skill.md
 standards_sha: 02ed877b55a3918d22303713c825040800d81cb2
 transcript: plans/context/units/unit-06/TRANSCRIPT_LOCKED.md
 input_sha: 1f945d9913cf421f5098aa4ec33819d67a1d3f08
-skill_sha: d2f94bff96d89d6e0bfa999a85bcf3da4c0a5988492b9ca7e5a9559716d675dd
+skill_sha: 5b9ac0911af4f677aee84e2045e36eb6fad1a9200153ada5ffa5f8fdcaa6ec92
 critique:
 - pass: 1
   by: mintstream-critic1
@@ -188,7 +188,11 @@ minted_by: ravi
 history:
 - 2026-12-20T04:04:49+00:00 PLANNED->PENDING minted
 - 2026-12-20T04:07:26+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-20T04:40:02+00:00 CLAIMABLE->CLAIMED by Context-2337
+kill_at: '2026-12-20T05:20:02+00:00'
+run_by_other_side: ravi-Context Ravi-only second copy (Hadi 2026-12-19 16:42), claimable 32m
+paired_makers:
+- Context
 ---
 
 # ASSET-PLAN — List every asset a stamped unit PDF needs, one row per asset with its producing type

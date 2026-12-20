@@ -726,3 +726,9 @@ Loop: MINT → PICK → RUN → TLDR → REVIEW (side-chat) → CROSS (leads) �
   - Hadi: "Is there anything that you are doing objectively in a correct way or incorrect way in your supervising and orchestrating different lanes of workers? to build the PDFs to improve them to build the assets from them, to build the JSON layer and the live video" 2026-12-19 ~22:27
   - where: wakeup/sprint supervision check (core/jobs gate + report line); concepts C274/C227/C209/C471
   - prove: `supervision check runs on fresh census/lane numbers, planted under-capacity/starved-lane case refused/flagged with named fix, report carries correct-vs-incorrect lines`
+
+## A/B INSIDE THE MAIN VIDEO (2026-12-19 23:08-23:11)
+- **R-155** A/B testing is delivered inside the main video, never as separate links: region = a scene packet (smallest A/B = one scene even if one beat changed; multi-scene change = whole unit; default one scene at a time, every scene improved individually); 5 s before the region a bottom-corner control of three circles appears (countdown + A + B), default A, B plays if chosen; after the region the circles return with a 5 s countdown to jump back to region start -5 s and watch the other version, else continue. Generic `ab_regions` in the player, region data in JSON. Hadi makes no A/B choices until built this way
+  - Hadi: A/B in-player ruling 23:08 (verbatim _hadi_feedback/HADI-AB-IN-PLAYER-UX-20261219-2308.md); region size 23:11 "smallest unit of A/B testing is seen even if one beat is updated... if multiple scene changes then the whole unit... improve every scene individually"
+  - where: live/staging player (film/index.html, muse-polish system) generic ab_regions + JSON region data; A/B variant packets per unit
+  - prove: `player shows countdown/A/B circles 5s before a scene region, default A, B on choice, post-region 5s jump-back to start-5s; region data in JSON not hardcoded; capture from live URL proves it`

@@ -110,7 +110,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-LEGIBILITY-U6-noema-R56
 type_version: 18
-lifecycle: CLAIMABLE
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'LEGIBILITY anchor round R56 unit-06, noema side: judge the Hadi final-100 PDF plans/context/units/unit-06/unit-06-ravi-v16.pdf sha256 c7d725b74b41d4bbfcaa3c75454fad1f7f10cee22ad261cb6072acdc65815c55
   pinned in plans/context/units/unit-06/STAMPS.md, anchor mode, 18 pages anchor-p1..anchor-p18, min_caption_px 9. Same input both sides. accept_output false. Calibration anchor on final sha, no legibility
@@ -163,13 +163,13 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-maker_run: approved-anchor
+claimed_by: TestB-2335
+claimed_at: '2026-12-20T04:36:41+00:00'
+maker_run: TestB-2335
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-20T04:40:40+00:00'
+own_minutes: 4.0
 attempts: 0
 writer: ''
 reviewer_writer: ''
@@ -251,7 +251,28 @@ minted_by: noema
 history:
 - 2026-12-20T04:27:20+00:00 PLANNED->PENDING minted
 - 2026-12-20T04:33:00+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-20T04:36:41+00:00 CLAIMABLE->CLAIMED by TestB-2335
+- 2026-12-20T04:40:40+00:00 CLAIMED->RUNNING
+- 2026-12-20T04:40:40+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U6-noema-R56/checklist.json
+- 2026-12-20T04:43:33+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
+kill_at: '2026-12-20T04:56:41+00:00'
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+run_by_other_side: ravi-TestB Ravi-only second copy (Hadi 2026-12-19 16:42), claimable 3m
+paired_makers:
+- TestB
+- Production
+step_stamps_missing: true
+seal_output: plans/job_instances/PDF-LEGIBILITY-U6-noema-R56/checklist.json
+side_review:
+  by: TestB-agent
+  verdict: 'yes'
+  evidence: 'checks 6/6 18 pages FINAL c7d725b7 render-10 viewed P13/P14 readable 8/10 sampled 5 claims: (1) unit06 v16 (2) 18 pages (3) checks green (4) renders queued (5) SUBMITTED; wrong 0/5; cite c7d725b7
+    blob ba80e725'
+  at: '2026-12-20T04:43:33+00:00'
+side_reviews:
+- by: TestB-agent
+  verdict: 'yes'
+  at: '2026-12-20T04:43:33+00:00'
 ---
 
 # PDF-LEGIBILITY — Legibility proof phone size

@@ -1,0 +1,20 @@
+session_id: testb-worker-20261219-2335-34727-1797741352
+23:36:03 step 1 RUN git fetch muse/sz-jobs; asks seen/open/lens; read OPS-LANE-WAKEUP v15 + prev 2324 pair
+23:36:03 step 1 EXIT 0 fresh head fetched; 51 open asks; lens growth
+23:36:03 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2335 --side ravi --claim
+23:37:01 step 2 EXIT 0 lane_wake output in scratch
+23:40:29 step 3 RUN read instructions file + 6 history files; verify source shas (hash-object 4/4 match), pdffonts empty, pdfinfo 18pp
+23:40:29 step 3 EXIT 0 sources at pinned shas; raster anchor
+23:40:29 step 4 RUN pdftoppm -png -scale-to-x 400 unit-06-ravi-v16.pdf render; rename render-0N to render-N; view 3 contact sheets + zooms p3,p7,p10,p12
+23:40:29 step 4 EXIT 0 18 renders 400px; balloons p3-p14 cap 4px (10.8 norm), text p1,p2,p15-p18 no balloon
+23:40:29 step 5 DECIDE verdict pass fail_count 0; no-lettering pages use v18 marker, not invented numbers (A-1552 lesson)
+23:40:29 step 6 RUN write checklist.json + submit.md
+23:40:29 step 6 EXIT 0 written
+23:41:31 step 7 RUN jobs.py seal (first without --output exit2, then --output checklist.json)
+23:41:31 step 7 EXIT 0 SUBMITTED ENG-seal-23404099 queued 22 files
+23:41:31 step 8 RUN jobs.py run-checks PDF-LEGIBILITY-U6-noema-R56
+23:41:31 step 8 EXIT 0 checks 6/6 GREEN
+23:41:31 step 9 RUN asks.py add target_files omission
+23:41:31 step 9 EXIT 0 A-1589
+23:41:52 step 10 RUN write TLDR 20261219-2335.md; jobcommit TLDR-B2335
+23:42:12 step 10 EXIT 0 jobcommit retry with instance+deliverables

@@ -110,7 +110,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-LEGIBILITY-U6-ravi-R56
 type_version: 18
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'LEGIBILITY anchor round R56 unit-06, ravi side: judge the Hadi final-100 PDF plans/context/units/unit-06/unit-06-ravi-v16.pdf sha256 c7d725b74b41d4bbfcaa3c75454fad1f7f10cee22ad261cb6072acdc65815c55
   pinned in plans/context/units/unit-06/STAMPS.md, anchor mode, 18 pages anchor-p1..anchor-p18, min_caption_px 9. Same input both sides. accept_output false. Calibration anchor on final sha, no legibility
@@ -165,11 +165,11 @@ redo_of: ''
 deadline: ''
 claimed_by: Production-2331
 claimed_at: '2026-12-20T04:33:07+00:00'
-maker_run: approved-anchor
+maker_run: Production-2331
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-20T04:38:59+00:00'
+own_minutes: 5.9
 attempts: 0
 writer: ''
 reviewer_writer: ''
@@ -255,8 +255,11 @@ history:
 - 2026-12-20T04:24:44+00:00 PLANNED->PENDING minted
 - 2026-12-20T04:33:00+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-20T04:33:07+00:00 CLAIMABLE->CLAIMED by Production-2331
+- 2026-12-20T04:38:59+00:00 CLAIMED->RUNNING
+- 2026-12-20T04:38:59+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U6-ravi-R56/checklist.json
 kill_at: '2026-12-20T04:53:07+00:00'
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+seal_output: plans/job_instances/PDF-LEGIBILITY-U6-ravi-R56/checklist.json
 ---
 
 # PDF-LEGIBILITY — Legibility proof phone size
