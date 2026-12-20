@@ -1,0 +1,249 @@
+{
+ "updated_est": "2026-12-19 22:15",
+ "folder_build": "~/workspace/section-zero/assets_line/out/unit-0N/",
+ "folder_after_pass": "TREE/system/scenes/assets/unit-0N/lib/",
+ "units": {
+  "U1": {
+   "assets_needed": 597,
+   "built": 597,
+   "reviewed_pass": 597,
+   "failed": 0,
+   "landed": 0,
+   "builders_running": [
+    "AB6"
+   ],
+   "reviewers_running": [
+    "AR2"
+   ],
+   "assets_needed_table_rows": 597,
+   "assets_needed_partial": false,
+   "registered": 597,
+   "assets_needed_label": "597",
+   "reused": 597,
+   "new_built": 0,
+   "registry_entries": 597,
+   "lock_sweep": "PASS non-maker reviews/LOCK-U1-U2-table-review.md",
+   "asset_layer_ready_for_lock": true,
+   "lock_flags": "JSON+manifest sha stale for upright-language-models(-warm): video line to update"
+  },
+  "U2": {
+   "assets_needed": 769,
+   "built": 769,
+   "reviewed_pass": 769,
+   "failed": 0,
+   "landed": 0,
+   "builders_running": [
+    "AB6"
+   ],
+   "reviewers_running": [
+    "AR2"
+   ],
+   "assets_needed_table_rows": 769,
+   "assets_needed_partial": false,
+   "registered": 769,
+   "assets_needed_label": "769",
+   "reused": 768,
+   "new_built": 1,
+   "registry_entries": 769,
+   "lock_sweep": "PASS non-maker reviews/U2-asset-review-20261219.md (1068/1068 rows incl. shared; 769/769 first-needed)",
+   "asset_layer_ready_for_lock": true,
+   "lock_flags": "resolved 2026-12-19 20:35 verified in fresh git: twice-token 3 files on muse/sz-next (c49da5fafb8, sha256 match LOCK-U2-DRAFT pins, still at head a8bcb70a4df); manifest section-zero-b001-035.final.assets.manifest.json refreshed ae20cd6430b count 1578 sha256 c21ba5cfb95d838e24aedec67e4f6f47349ac87d88cf1f3baf705864f8fb2f84 incl. twice-token rows; B021 capture/review done (U2-B021-R3 + U2-SCENE-SR/U2-UNIT-SR PASS). Asset layer ready; unit NOT locked (U1 first + Hadi approval). landed=0 field is the generic per-unit counter, not this flag.",
+   "counting_correction_20261219": "was 4/1067: denominator counted all table rows incl. 299 shared with U1 (registered u01-) while numerator counted only 4-entry registry. Now denominator = first-needed-in-U2 distinct assets 769 (765 existing + 4 NEW twice-token), as U3/U4; table incl. shared 1068 rows, 1068 pass, reused/shared 299. Counting correction, not progress."
+  },
+  "U3": {
+   "assets_needed": 25,
+   "built": 25,
+   "reviewed_pass": 22,
+   "failed": 3,
+   "landed": 0,
+   "builders_running": [
+    "AB6"
+   ],
+   "reviewers_running": [
+    "AR2"
+   ],
+   "assets_needed_table_rows": 25,
+   "assets_needed_partial": false,
+   "registered": 25,
+   "assets_needed_label": "25",
+   "reused": 24,
+   "new_built": 1,
+   "registry_entries": 25
+  },
+  "U4": {
+   "assets_needed": 100,
+   "built": 100,
+   "reviewed_pass": 98,
+   "failed": 2,
+   "landed": 0,
+   "builders_running": [
+    "AB6"
+   ],
+   "reviewers_running": [
+    "AR2"
+   ],
+   "assets_needed_table_rows": 100,
+   "assets_needed_partial": false,
+   "registered": 100,
+   "assets_needed_label": "100",
+   "reused": 97,
+   "new_built": 3,
+   "registry_entries": 100
+  },
+  "U5": {
+   "assets_needed": 124,
+   "built": 124,
+   "reviewed_pass": 124,
+   "failed": 0,
+   "landed": 0,
+   "builders_running": [
+    "AB5"
+   ],
+   "reviewers_running": [
+    "AR1"
+   ],
+   "assets_needed_table_rows": 144,
+   "assets_needed_partial": false,
+   "registered": 128,
+   "assets_needed_label": "124",
+   "reused": 75,
+   "new_built": 53,
+   "registry_entries": 128,
+   "assets_needed_rows_raw": 144,
+   "built_registry_raw": 128,
+   "reviewed_pass_registry_raw": 128,
+   "denominator_note": "144 table rows = 124 distinct needed (+15 stacked-layer, +4 duplicate-of, +1 cross-unit); distinct review-pass 124/124. Counting correction, not new progress."
+  },
+  "U6": {
+   "assets_needed": 83,
+   "built": 83,
+   "reviewed_pass": 83,
+   "failed": 0,
+   "landed": 0,
+   "builders_running": [
+    "AB1",
+    "AB2"
+   ],
+   "reviewers_running": [
+    "AR1"
+   ],
+   "assets_needed_table_rows": 90,
+   "assets_needed_partial": false,
+   "registered": 86,
+   "assets_needed_label": "83",
+   "reused": 2,
+   "new_built": 84,
+   "registry_entries": 86,
+   "assets_needed_rows_raw": 90,
+   "built_registry_raw": 86,
+   "reviewed_pass_registry_raw": 86,
+   "denominator_note": "90 table rows = 83 distinct needed (+4 stacked-layer, +3 duplicate-of); distinct review-pass 83/83. Counting correction, not new progress."
+  },
+  "U7": {
+   "assets_needed": 114,
+   "built": 114,
+   "reviewed_pass": 114,
+   "failed": 0,
+   "landed": 0,
+   "builders_running": [
+    "AB3",
+    "AB4"
+   ],
+   "reviewers_running": [
+    "AR2"
+   ],
+   "assets_needed_table_rows": 120,
+   "assets_needed_partial": false,
+   "registered": 119,
+   "assets_needed_label": "114",
+   "reused": 42,
+   "new_built": 77,
+   "registry_entries": 119,
+   "assets_needed_rows_raw": 120,
+   "built_registry_raw": 119,
+   "reviewed_pass_registry_raw": 119,
+   "denominator_note": "120 table rows = 114 distinct needed (+1 stacked-layer, +5 duplicate-of); distinct review-pass 114/114. Counting correction, not new progress."
+  },
+  "U8": {
+   "assets_needed": 32,
+   "assets_needed_table_rows": 32,
+   "assets_needed_label": "32",
+   "assets_needed_partial": false,
+   "built": 12,
+   "reviewed_pass": 0,
+   "failed": 0,
+   "landed": 0,
+   "registered": 0,
+   "reused": 0,
+   "new_built": 53,
+   "denominator_note": "32 needs rows: 12 REUSED pins (built), 20 NEW not review-passed on the needs-table basis; u08-inset-frame NOT NEEDED (libfix 20:08); CP1 sheet build/CP1-assets.png vs v36.",
+   "lib_assets": 52,
+   "lib_not_needed": [
+    "u08-inset-frame"
+   ],
+   "lib_review": "24 PASS / 3 FAIL on the 27-asset manifest (non-maker review reviews/U8-asset-review-20261219-2006.md, 20:06 EST); manifest has since grown, re-review owed before any pass is counted here",
+   "cp1_sheet": "unit-08/build/CP1-assets.png (vs v36)"
+  }
+ },
+ "blender_lock": "hidden_files/assets_line/blender.lock",
+ "last_landed_commit": null,
+ "workers": {
+  "builders": 6,
+  "reviewers": 2,
+  "launched_est": "2026-12-19 13:59"
+ },
+ "counts_source": "status_update.py: needs-table rows, out/unit-0N/*.png, REGISTRY.json statuses; U5/U6/U7 distinct denominators from reconciliation_20261219; U8 from ASSET_NEEDS-U8.json",
+ "reuse_rule": "Hadi 2026-12-19 15:22: reuse existing assets first; REUSED pins existing path+sha",
+ "registry_entries_per_unit": {
+  "U1": 597,
+  "U2": 769,
+  "U3": 25,
+  "U4": 100,
+  "U5": 128,
+  "U6": 86,
+  "U7": 119,
+  "U8": 0
+ },
+ "registry_total": 1824,
+ "registry_pending_outside_repo": 204,
+ "reconciliation_20261219": {
+  "U5": {
+   "rows": 144,
+   "stacked_layer": 15,
+   "cross_unit": 1,
+   "duplicate_of": 4,
+   "real_distinct_needed": 124,
+   "review_pass_distinct": 124,
+   "built_unreviewed_distinct": 0,
+   "genuinely_missing": 0,
+   "asset_layer_100": true,
+   "landed_in_repo": false,
+   "review_20261219": "2026-12-19 16:56 EST: RV1/RV2/RV3 non-maker, 61/61 entries PASS (58 distinct + 3 duplicate-of); reviews/U5-REVIEW-RV1..3.md; evidence plans/context/assets/U5_REVIEW_EVIDENCE.md",
+   "note_cross_unit": "u05-p100 belongs to U4 (B048 = Unit 4 hinge); not counted in U5"
+  },
+  "U6": {
+   "rows": 90,
+   "stacked_layer": 4,
+   "duplicate_of": 3,
+   "real_distinct_needed": 83,
+   "review_pass_distinct": 83,
+   "genuinely_missing": 0,
+   "asset_layer_100": true,
+   "landed_in_repo": false
+  },
+  "U7": {
+   "rows": 120,
+   "stacked_layer": 1,
+   "duplicate_of": 5,
+   "real_distinct_needed": 114,
+   "review_pass_distinct": 114,
+   "genuinely_missing": 0,
+   "asset_layer_100": true,
+   "landed_in_repo": false
+  },
+  "files": "ASSET_NEEDS-U5.md ASSET_NEEDS-U6.md ASSET_NEEDS-U7.md",
+  "registry_adopted_U6_U7": 205
+ },
+ "owner": "assets line: whoever builds/reviews/lands/reclassifies assets rewrites this file in the same run (ASSET_BRIEF.md); refresh_loop.sh + dashboard census are the backstop",
+ "refresh_rule": "run python3 hidden_files/assets_line/status_update.py on every count change; never hand-edit counts or updated_est"
+}

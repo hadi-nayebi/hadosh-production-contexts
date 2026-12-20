@@ -1,0 +1,52 @@
+[
+ {
+  "job_id": "TLDR-B2211",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-2207-resp.md",
+   "hq/lane_wakeup/TestB/20261219-2207-resp.session.log",
+   "jobs/ctx/TLDR-B2211.md"
+  ],
+  "deletes": [],
+  "lines_added": 45,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB resp 2207 accept pass picked none",
+  "enqueued_at": 1797736387.360841
+ },
+ {
+  "job_id": "SWEEP-2221",
+  "author": "ravi",
+  "files": [
+   "context/line_status/README.md",
+   "context/line_status/assets_STATUS.snapshot.json",
+   "context/line_status/assets_status_update.py",
+   "context/line_status/pdf_STATUS.snapshot.json",
+   "context/line_status/pdf_status_update.py",
+   "hq/lane_wakeup/Production/20261219-2212.md",
+   "plan/DESIGN_LOG.md",
+   "plan/DEVIATION_TOP10.md",
+   "plan/DEVIATION_TOP10_ravi.md",
+   "plan/GLOSSARY.md",
+   "plan/deviation_queue.json"
+  ],
+  "deletes": [],
+  "lines_added": 909,
+  "lines_removed": 24,
+  "beat_bytes": {
+   "README.md": [
+    0,
+    687
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 11 drifted text files"
+ }
+]

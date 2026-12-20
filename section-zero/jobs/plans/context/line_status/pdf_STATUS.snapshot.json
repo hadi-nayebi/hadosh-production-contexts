@@ -1,0 +1,352 @@
+{
+ "updated_at": "2026-12-19 22:15 EST",
+ "updated_est": "2026-12-19 22:15",
+ "line": "U1-U5 approved 100; U6/U7 accepted final; U8 v36 cleanup 83/82 (Hadi stamp 80 on v31), PDF settled, camera work in Blender build; U9 PDF SUPERSEDED (Hadi under 20, sketch-pending, no PDF build); U10 full-v2 Hadi-rejected <10 + paused; U11 v9 77/77 paused; U12-U14 structure only",
+ "source": "status_update.py: sha256/bytes/pages re-hashed from disk, blind scores sha-bound from dashboard/blind_scores.json, stamps from plans/context/units/unit-NN/STAMPS.md, U9 sketch state from unit-09 sketch folder",
+ "units": {
+  "U1": {
+   "version": "v9",
+   "pdf": "plans/context/units/unit-01/unit-01-APPROVED-v9.pdf",
+   "sha256": "3900601ba7b6d3c8253f286332244753ce9d2b51b32db0f2bba6cb902ee13d98",
+   "pages": 16,
+   "bytes": 11137388,
+   "score": 100,
+   "score_kind": "Hadi approved final",
+   "state": "approved 100; do not reopen",
+   "scores": {
+    "hadi": "approved final 100",
+    "hadi_live_video": "95 on live video 2026-12-19 21:11; not locked, A/B era"
+   },
+   "stamps": [
+    {
+     "sha256": "3900601ba7b6d3c8253f286332244753ce9d2b51b32db0f2bba6cb902ee13d98",
+     "stage": "100",
+     "score": "100",
+     "verdict": "FINAL",
+     "at": "2026-12-12 18:26"
+    }
+   ]
+  },
+  "U2": {
+   "version": "v5",
+   "pdf": "plans/context/units/unit-02-APPROVED-v5.pdf",
+   "sha256": "b07e4a918420ea08b0b6bae0efc36868c1f1562a592e41d0c106d6c34620e1fe",
+   "pages": 16,
+   "bytes": 12016835,
+   "score": 100,
+   "score_kind": "Hadi approved final",
+   "state": "approved 100; do not reopen",
+   "scores": {
+    "hadi": "approved final 100",
+    "hadi_live_video": "95 on live video 2026-12-19 21:11; not locked, A/B era"
+   },
+   "stamps": [
+    {
+     "sha256": "b07e4a918420ea08b0b6bae0efc36868c1f1562a592e41d0c106d6c34620e1fe",
+     "stage": "100",
+     "score": "100",
+     "verdict": "FINAL",
+     "at": "2026-12-13 21:48"
+    }
+   ]
+  },
+  "U3": {
+   "version": "v5",
+   "pdf": "plans/context/units/unit-03-APPROVED-v5.pdf",
+   "sha256": "550d38bdc50109416dad65339834aeb5cb2f8643b87f800014c85169a8eef721",
+   "pages": 19,
+   "bytes": 14105484,
+   "score": 100,
+   "score_kind": "Hadi approved final",
+   "state": "approved 100; do not reopen",
+   "scores": {
+    "hadi": "approved final 100"
+   },
+   "stamps": [
+    {
+     "sha256": "550d38bdc50109416dad65339834aeb5cb2f8643b87f800014c85169a8eef721",
+     "stage": "100",
+     "score": "100",
+     "verdict": "FINAL",
+     "at": "2026-12-13 21:27"
+    }
+   ]
+  },
+  "U4": {
+   "version": "v7",
+   "pdf": "plans/context/units/unit-04-APPROVED-v7.pdf",
+   "sha256": "f9f8d28dd1d788b00c9641c1e940ccb118d544d31b97c6a2aadde23155c18044",
+   "pages": 29,
+   "bytes": 20775243,
+   "score": 100,
+   "score_kind": "Hadi approved final",
+   "state": "approved 100; do not reopen",
+   "scores": {
+    "hadi": "approved final 100"
+   },
+   "stamps": [
+    {
+     "sha256": "f9f8d28dd1d788b00c9641c1e940ccb118d544d31b97c6a2aadde23155c18044",
+     "stage": "100",
+     "score": "100",
+     "verdict": "FINAL",
+     "at": "2026-12-14 03:44"
+    }
+   ]
+  },
+  "U5": {
+   "version": "v7",
+   "pdf": "plans/context/units/unit-05-APPROVED-v7.pdf",
+   "sha256": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+   "pages": 37,
+   "bytes": 20849056,
+   "score": 100,
+   "score_kind": "Hadi approved final",
+   "state": "approved 100; do not reopen",
+   "scores": {
+    "hadi": "approved final 100"
+   },
+   "stamps": [
+    {
+     "sha256": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+     "stage": "100",
+     "score": "100",
+     "verdict": "FINAL",
+     "at": "2026-12-14 06:05"
+    }
+   ]
+  },
+  "U6": {
+   "version": "v16",
+   "pdf": "unit-06/unit-06-ravi-v16.pdf",
+   "sha256": "c7d725b74b41d4bbfcaa3c75454fad1f7f10cee22ad261cb6072acdc65815c55",
+   "pages": 18,
+   "bytes": 14035276,
+   "scores": {
+    "non_maker": 98,
+    "blind": 91,
+    "hadi": "stamp 80 on v6 2026-12-18 22:38; accepted final v16 2026-12-19 13:31"
+   },
+   "score": 98,
+   "score_kind": "non-maker",
+   "review": "unit-06/SCORE-v16.md",
+   "state": "accepted final (Hadi 2026-12-19 13:31); do not reopen",
+   "newer_version_files": [],
+   "stamps": [
+    {
+     "sha256": "1dc50f4c64af119fe479d5dbcc70604e6c9babdfa5d8b1fa458ef5c6d79a74aa",
+     "stage": "80",
+     "score": "80",
+     "verdict": "STAMP",
+     "at": "2026-12-18 22:38"
+    },
+    {
+     "sha256": "c7d725b74b41d4bbfcaa3c75454fad1f7f10cee22ad261cb6072acdc65815c55",
+     "stage": "100",
+     "score": "100",
+     "verdict": "FINAL",
+     "at": "2026-12-19 13:31"
+    }
+   ]
+  },
+  "U7": {
+   "version": "v17",
+   "pdf": "unit-07/unit-07-ravi-v17.pdf",
+   "sha256": "b9b91e981e420c1c3e021e1c129ce268b75adb7c58b014c8c4fda1f680420248",
+   "pages": 22,
+   "bytes": 11766467,
+   "scores": {
+    "non_maker": 96,
+    "blind": 85,
+    "hadi": "stamp 80 on v4 2026-12-18 22:40; accepted final v17 2026-12-19 13:31"
+   },
+   "score": 96,
+   "score_kind": "non-maker",
+   "review": "unit-07/unit-07-ravi-v17-score.md",
+   "state": "accepted final (Hadi 2026-12-19 13:31); do not reopen",
+   "newer_version_files": [],
+   "stamps": [
+    {
+     "sha256": "7161ca30eea06d417a6c411f05753ee692ae95b01a90b2b07b0dc053ec8540a8",
+     "stage": "80",
+     "score": "80",
+     "verdict": "STAMP",
+     "at": "2026-12-18 22:40"
+    },
+    {
+     "sha256": "b9b91e981e420c1c3e021e1c129ce268b75adb7c58b014c8c4fda1f680420248",
+     "stage": "100",
+     "score": "100",
+     "verdict": "FINAL",
+     "at": "2026-12-19 13:31"
+    }
+   ]
+  },
+  "U8": {
+   "version": "v36",
+   "pdf": "unit-08/unit-08-ravi-v36.pdf",
+   "sha256": "ddefabbab49b97157212eb3d720b9cfdb67926883e618292ae14477ad07045cd",
+   "pages": 20,
+   "bytes": 4941590,
+   "scores": {
+    "non_maker": 83,
+    "blind": 82,
+    "hadi": "stamp 80 on v31 2026-12-19 17:19:59"
+   },
+   "score": 83,
+   "score_kind": "non-maker (all G1-G9 PASS; blind 82)",
+   "review": "unit-08/score-v36.md",
+   "blind_review": "unit-08/blind-score-v36.md",
+   "state": "v36 cleanup landed 422c0c65, tip objects removed P20/P23/P30, fan kept; PDF reference settled absent Hadi direction, remaining camera items in Blender build; Hadi stamp stands on v31",
+   "newer_version_files": [],
+   "stamps": [
+    {
+     "sha256": "df2a23d25f0e723e06498e1ad68b4c72b61e18d4ba5726957f81c3ff969b3cdb",
+     "stage": "80",
+     "score": "80",
+     "verdict": "STAMP",
+     "at": "2026-12-19 17:19"
+    }
+   ]
+  },
+  "U9": {
+   "version": "v9 (superseded)",
+   "pdf": "unit-09/unit-09-ravi-v9.pdf",
+   "sha256": "ccc321398a67114ea446957ac1faba7b59971230cec6a873da90f9f3217b2335",
+   "pages": 18,
+   "bytes": 4040608,
+   "scores": {
+    "non_maker_description_checked": 25,
+    "blind": 28,
+    "hadi": "under 20 on v7 2026-12-19 18:52/18:53"
+   },
+   "score": 25,
+   "score_kind": "non-maker description-checked (G0-capped; blind 28)",
+   "review": "unit-09/score-v9.md",
+   "blind_review": "unit-09/blind-score-v9.md",
+   "state": "SUPERSEDED: no PDF build until Hadi confirms ness-ride concept; WIP sketch frames A-F shown 21:13 EST, Hadi camera direction 21:26 EST, corrected Blender set pending",
+   "structure": {
+    "version": "structure v3",
+    "pdf": "unit-09/structure/unit-09-ravi-structure-v3.pdf",
+    "sha256": "4688547c61fb9a14aeeb010a6d2d619ec4366e9c5eb1243b9be2e40f09d9754c",
+    "pages": 18,
+    "scores": {
+     "non_maker": null
+    },
+    "note": "structure v2 scored 89 non-maker (review-v2.md); v3 unscored (structure/STATUS.json score null)"
+   },
+   "newer_version_files": [],
+   "sketch": {
+    "state": "sketch-pending: no PDF build until Hadi confirms the ness-ride concept/framing",
+    "wip_frames": [
+     "frame-A.png",
+     "frame-B.png",
+     "frame-C.png",
+     "frame-D.png",
+     "frame-E.png",
+     "frame-F.png"
+    ],
+    "wip_sheet_shown": "u9-nessride-wip-sheet-20261219-2113.jpg shown to Hadi 2026-12-19 21:13 EST",
+    "blender_set": "not yet on disk",
+    "hadi_direction_latest": "2026-12-19 21:26 EST: reduce camera-to-line angle, camera close following on the shoulder of the ness arrow, walk along it; joining arrows come from all different directions"
+   }
+  },
+  "U10": {
+   "version": "full-v2",
+   "pdf": "unit-10/unit-10-ravi-full-v2.pdf",
+   "sha256": "53bd97ee88866b9bf5fe947fe8e7f5b4641031c02e794a34a966a927eeae7869",
+   "pages": 31,
+   "bytes": 6287636,
+   "scores": {
+    "non_maker": 91,
+    "blind": 81,
+    "hadi": "REJECTED <10 2026-12-19 18:27"
+   },
+   "score": 91,
+   "score_kind": "non-maker (superseded by Hadi rejection)",
+   "review": "unit-10/score-full-v2.md",
+   "state": "HADI REJECTED 18:27 (<10, completely different from what he described); PAUSED until U9 stabilized; counts at structure floor 20",
+   "newer_version_files": []
+  },
+  "U11": {
+   "version": "v9",
+   "pdf": "unit-11/unit-11-ravi-v9.pdf",
+   "sha256": "ae7e7e5e52a00952c393a386bb713d42eae29a24aaf77e318078cb24bee24830",
+   "pages": 19,
+   "bytes": 3052236,
+   "scores": {
+    "non_maker": 77,
+    "blind": 77,
+    "hadi": null
+   },
+   "score": 77,
+   "score_kind": "non-maker",
+   "review": "unit-11/score-v9.md",
+   "state": "full v9 77/77 below 80; PAUSED (U9 first); P27 tag word vs bank is Hadi call; refreshed 20:48 from unit-11/STATUS.json, sha re-hashed match",
+   "blind_review": "unit-11/blind-score-v9.md",
+   "newer_version_files": []
+  },
+  "U12": {
+   "version": "structure v3",
+   "pdf": "unit-12/structure/unit-12-ravi-structure-v3.pdf",
+   "sha256": "44ab8f271a56eb83aecc7a0d111ec3db771c109b8197ee693327a78fd3c01892",
+   "pages": 29,
+   "bytes": 4739523,
+   "scores": {
+    "non_maker": 91,
+    "blind": null,
+    "hadi": null
+   },
+   "score": 91,
+   "score_kind": "non-maker (structure)",
+   "review": "unit-12/structure/review-v3.md",
+   "state": "structure passed; images not started",
+   "newer_version_files": []
+  },
+  "U13": {
+   "version": "structure v3",
+   "pdf": "unit-13/structure/unit-13-ravi-structure-v3.pdf",
+   "sha256": "0dffa7c02cd74ff3a3533f86706e6a1eea3414672a96f4afd2755c24b04713e5",
+   "pages": 28,
+   "bytes": 5411109,
+   "scores": {
+    "non_maker": 93,
+    "blind": null,
+    "hadi": null
+   },
+   "score": 93,
+   "score_kind": "non-maker (structure)",
+   "review": "unit-13/structure/review-v3.md",
+   "state": "structure passed; images not started",
+   "newer_version_files": []
+  },
+  "U14": {
+   "version": "structure v2",
+   "pdf": "unit-14/structure/unit-14-ravi-structure-v2.pdf",
+   "sha256": "e4d22692b41788dfb0ea5cb1bc08125bba09ddf7784a18b5c77b84cc3b3e9786",
+   "pages": 20,
+   "bytes": 288864,
+   "scores": {
+    "non_maker": 88,
+    "blind": null,
+    "hadi": null
+   },
+   "score": 88,
+   "score_kind": "non-maker (structure)",
+   "review": "unit-14/structure/review-v2.md",
+   "state": "structure passed; images not started",
+   "newer_version_files": []
+  }
+ },
+ "seam_decisions": {
+  "U12-U13": "arcs above row; U12 colours; dial mid-link; links from last real word (coordinator 14:58)",
+  "U9-U10": "U10 P1 = U9 P25 (low over dotted English sphere, flower open, boatness lights in silent B087); English sphere = dotted shell (coordinator 15:02)",
+  "U10-U11": "U10 P26 holds at P25 distance, same geometry as U11 P1 (whole dotted sphere far, road up-right, boat sphere along road, word-spheres lower-right empty space); no zoom back in (coordinator 15:11)",
+  "U12-U13-geometry": "U12 v2 P22 is reference; U13 P1-P3 redrawn in U12 geometry with pixel check (coordinator 15:39)",
+  "U11->U12": "U12 v2 P1 (passed 90, done) is the reference; U11 P27 redrawn to match it exactly (pixel check); one distance written into U11 HANDOVER from U12's built numbers. U11 P1 frozen (U10 v3 is copying it).",
+  "U12_doc_note": "U12 CHOREOGRAPHY/P1 notes say D 0.35 but build uses 2.9 slot-units; build value is canonical.",
+  "U11->U12_colour": "U12 P1 adopts U11's real word colours/directions/cream frame + ghost at 'a' own 112.8deg; U12 docs D 0.35 -> 2.9u; U11 rebuilt v4 via import, seam re-diffed."
+ },
+ "owner": "pdf line: whoever builds/scores/stamps a unit PDF rewrites this file in the same run (BUILDER_BRIEF.md / REVIEWER_BRIEF.md); dashboard census is the backstop",
+ "refresh_rule": "run python3 hidden_files/pdf_line/status_update.py on every version/score/stamp change; never hand-edit hashes or updated_est"
+}
