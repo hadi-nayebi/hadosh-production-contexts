@@ -41,10 +41,6 @@
       "why": "UPDF-APPLY-U04-B046 P16: home houseboat held on tray at B044/B045 position"
      },
      {
-      "layer": "b046-corner-glow",
-      "why": "P16 orange corner glow on 'fourth number'"
-     },
-     {
       "layer": "b046-axis-size",
       "why": "P16 teal size axis from houseboat corner"
      },
@@ -142,10 +138,6 @@
      {
       "layer": "b047-trial-3",
       "why": "P17 dashed orange trial arrow across the tray, fades on 'perpendicular to all three'"
-     },
-     {
-      "layer": "b047-corner",
-      "why": "existing space3d corner strokes + right-angle marks drawn on 'perpendicular' (kept, ending.py:94-113)"
      }
     ],
     "camera": {
@@ -189,10 +181,10 @@
       },
       {
        "mention": "perpendicular",
-       "target": "b047-corner + b047-right-angles",
+       "target": "b046-right-angles + b047-trial-1..3 (fade)",
        "word_id": "B047.w14",
        "pulse": "none",
-       "why": "the corner axis strokes drawing from 'perpendicular'-0.16 with the right-angle marks, and the trial arrows fading, ARE that mention's cue; a pulse peak at onset-20ms would sit 0.14 s from the draw start, under the >=0.5 s rule, so no second cue stacks on the draw"
+       "why": "the corner axis strokes drawing from 'perpendicular'-0.16 with the right-angle marks, and the trial arrows fading, ARE that mention's cue; a pulse peak at onset-20ms would sit 0.14 s from the draw start, under the >=0.5 s rule, so no second cue stacks on the draw | U4-STRETCH1 (c98870b6, Hadi 13:56 R-U4-NO-EXTRA): b047-corner removed (not in P17); the cue is the trial arrows fading against the P16/P17 right-angle marks already on the houseboat corner."
       },
       {
        "mention": "all three",
@@ -249,12 +241,8 @@
       "why": "held flower; galleon/carrack plates drift out upper left as the camera tracks right (PDF P18)"
      },
      {
-      "layer": "b048-screen-void",
-      "why": "screen interior -> computer void handoff"
-     },
-     {
-      "layer": "b048-dot",
-      "why": "screen dot handoff to B049"
+      "layer": "b048-crt",
+      "why": "U4 stretch 1: ONE Blender camera into the ChatGPT CRT; screen fills the frame and hands the dot to B049"
      }
     ],
     "nodes": [],
@@ -1824,48 +1812,6 @@
     "_why_r3": "U4-FIX-0450 r3 (review U4-FIX-0450-r2 FAIL 76, major B046->B047 double exposure; R-CONTINUITY): one object B046->B047 (the b047 copy at another scale/axis length was dissolved over it = two houseboats/axes); held unchanged, leaves with the B047 exit fade"
    },
    {
-    "id": "b046-corner-glow",
-    "type": "path",
-    "time": [
-     304.162734,
-     307.650047
-    ],
-    "path": {
-     "d": "M 690 645 a 110 42 0 1 0 220 0 a 110 42 0 1 0 -220 0",
-     "strokes": [],
-     "fill": {
-      "color": "rgba(255,140,40,0.30)"
-     }
-    },
-    "tracks": {
-     "opacity": [
-      [
-       304.162734,
-       0
-      ],
-      [
-       306.612734,
-       0
-      ],
-      [
-       307.062734,
-       1,
-       "smoothstep"
-      ],
-      [
-       307.35004699999996,
-       0.85
-      ],
-      [
-       307.650047,
-       0,
-       "smoothstep"
-      ]
-     ]
-    },
-    "why": "UPDF-APPLY-U04-B046 row 11181, P16: warm glow blooms at the houseboat corner on 'fourth number', same orange as the bracket '?', marking where the missing fourth direction would go."
-   },
-   {
     "id": "b046-axis-size",
     "type": "path",
     "time": [
@@ -2263,312 +2209,6 @@
      ]
     },
     "why": "UPDF-APPLY-U04-B047 P17: third dashed orange trial arrow leans away across the tray between speed and size, fades with the others on 'perpendicular to all three' = no direction left in this room. W12 2026-12-19: tip moved from legacy (648,708) - under the subtitle band - to (688,612) per unit-04.json P17 trial-lines geometry (REVIEW-11191 caveat fix, approved P17); wings kept above y=628. W20 2026-12-19 retime (playing take, see b047-trial-1): fade-in beat-local 1.30-1.75 (was 2.05-2.50, i.e. full only during 'no direction'); all three trial lines now land across 'Where could its arrow go?' and are full by the end of 'go?' (beat-local ~1.81); fade-out unchanged."
-   },
-   {
-    "id": "b047-corner",
-    "type": "space3d",
-    "space": "b036",
-    "box": [
-     0,
-     0,
-     1280,
-     720
-    ],
-    "time": [
-     311.320047,
-     313.20413
-    ],
-    "tracks": {
-     "opacity": [
-      [
-       311.320047,
-       0
-      ],
-      [
-       311.570047,
-       1,
-       "smoothstep"
-      ],
-      [
-       312.55413,
-       1
-      ],
-      [
-       313.20413,
-       0,
-       "smoothstep"
-      ]
-     ]
-    },
-    "prims": [
-     {
-      "id": "b047-corner-axis0",
-      "kind": "line",
-      "from": [
-       0.33644,
-       -1.10585,
-       2.20977
-      ],
-      "to": [
-       0.96644,
-       -1.10585,
-       2.20977
-      ],
-      "color": "#4e7870",
-      "width": 3,
-      "tracks": {
-       "draw": [
-        [
-         311.320047,
-         0
-        ],
-        [
-         311.770047,
-         1,
-         "smoothstep"
-        ]
-       ]
-      },
-      "_why": "ending.py:100-107 corner(): axis 0 stroke length 0.63 from origin (a[2]=2.20977), drawn 0.45 s, stagger 0.15 s x0; BGR(112,120,78) w3 = RGB(78,120,112) single muted green (B047.md OPEN-1 closed: cut wins)"
-     },
-     {
-      "id": "b047-corner-axis1",
-      "kind": "line",
-      "from": [
-       0.33644,
-       -1.10585,
-       2.20977
-      ],
-      "to": [
-       0.33644,
-       -0.34585,
-       2.20977
-      ],
-      "color": "#4e7870",
-      "width": 3,
-      "tracks": {
-       "draw": [
-        [
-         311.470047,
-         0
-        ],
-        [
-         311.920047,
-         1,
-         "smoothstep"
-        ]
-       ]
-      },
-      "_why": "ending.py:100-107 corner(): axis 1 stroke length 0.76 from origin (a[2]=2.20977), drawn 0.45 s, stagger 0.15 s x1; BGR(112,120,78) w3 = RGB(78,120,112) single muted green (B047.md OPEN-1 closed: cut wins)"
-     },
-     {
-      "id": "b047-corner-axis2",
-      "kind": "line",
-      "from": [
-       0.33644,
-       -1.10585,
-       2.20977
-      ],
-      "to": [
-       0.33644,
-       -1.10585,
-       2.70977
-      ],
-      "color": "#4e7870",
-      "width": 3,
-      "tracks": {
-       "draw": [
-        [
-         311.620047,
-         0
-        ],
-        [
-         312.070047,
-         1,
-         "smoothstep"
-        ]
-       ]
-      },
-      "_why": "ending.py:100-107 corner(): axis 2 stroke length 0.5 from origin (a[2]=2.20977), drawn 0.45 s, stagger 0.15 s x2; BGR(112,120,78) w3 = RGB(78,120,112) single muted green (B047.md OPEN-1 closed: cut wins)"
-     },
-     {
-      "id": "b047-corner-right0",
-      "kind": "polyline",
-      "points": [
-       [
-        0.49644,
-        -1.10585,
-        2.20977
-       ],
-       [
-        0.49644,
-        -1.10585,
-        2.36977
-       ],
-       [
-        0.33644,
-        -1.10585,
-        2.36977
-       ]
-      ],
-      "color": "#5e8d87",
-      "width": 2,
-      "tracks": {
-       "draw": [
-        [
-         311.720047,
-         0
-        ],
-        [
-         312.240047,
-         1,
-         "smoothstep"
-        ]
-       ]
-      },
-      "_why": "ending.py:108-112: right-angle mark size .16 between axis 0 and the up axis, start+.40 -> start+.92, BGR(135,141,94) w2 = RGB(94,141,135); one continuous trimmed draw of the same final square corner (smooth, no step)"
-     },
-     {
-      "id": "b047-corner-right1",
-      "kind": "polyline",
-      "points": [
-       [
-        0.33644,
-        -0.94585,
-        2.20977
-       ],
-       [
-        0.33644,
-        -0.94585,
-        2.36977
-       ],
-       [
-        0.33644,
-        -1.10585,
-        2.36977
-       ]
-      ],
-      "color": "#5e8d87",
-      "width": 2,
-      "tracks": {
-       "draw": [
-        [
-         311.720047,
-         0
-        ],
-        [
-         312.240047,
-         1,
-         "smoothstep"
-        ]
-       ]
-      },
-      "_why": "ending.py:108-112: right-angle mark size .16 between axis 1 and the up axis, start+.40 -> start+.92, BGR(135,141,94) w2 = RGB(94,141,135); one continuous trimmed draw of the same final square corner (smooth, no step)"
-     }
-    ],
-    "why": "LAYER-B047-2 (row 3158, ARC-4): corner() recall of the three existing axes at the common origin on 'perpendicular' (ending.py:94-113; B047.md PICTURE rows, cut 298.47-300.88 first stroke -> gone). Clock: start = word('perpendicular') - 0.16; our word onset = voice-b047 clip start film 305.451563 + 3.58 s (faster-whisper small.en word timestamp in B047_ravi.wav) = film 309.031563 -> node 306.73823 (film - 2.133333). End = entry_start - 0.15 where entry_start = B047 end + 0.13 (cut 300.90 -> 301.03, entry.py:85) -> node 308.622313. Fade in 0.25 s, out last 0.65 s (ending.py:113), all eased. Same space/camera as the held flower, camera fixed (b046-050.style.md rule 1); no labels, no boat names, no pulse."
-   },
-   {
-    "id": "b048-screen-void",
-    "type": "image",
-    "asset": "computer-void",
-    "box": [
-     0,
-     0,
-     1280,
-     720
-    ],
-    "time": [
-     313.22413,
-     317.263255
-    ],
-    "tracks": {
-     "opacity": [
-      [
-       313.22413,
-       0
-      ],
-      [
-       316.3,
-       0
-      ],
-      [
-       316.58,
-       1,
-       "smoothstep"
-      ],
-      [
-       317.263255,
-       1
-      ]
-     ]
-    },
-    "why": "U4-FIX-0450 (Hadi 2026-12-20 04:04-04:12): the screen interior fills the frame at the end of the push; the void fades in over it so U5 B049 (computer-void) starts on the same picture",
-    "_why_r3": "U4-FIX-0450 r3 (review U4-FIX-0450-r2 minors): void takes over once the screen fills the frame (film 326.2-326.5), covering the rendered dot and its tail -> one dot only"
-   },
-   {
-    "id": "b048-dot",
-    "type": "path",
-    "box": [
-     634,
-     354,
-     12,
-     12
-    ],
-    "origin": [
-     0.5,
-     0.5
-    ],
-    "time": [
-     313.22413,
-     317.263255
-    ],
-    "path": {
-     "d": "M 6 0 A 6 6 0 1 1 5.9 0 Z",
-     "strokes": [],
-     "fill": {
-      "color": "rgb(240,238,220)",
-      "opacity": 1.0
-     }
-    },
-    "tracks": {
-     "opacity": [
-      [
-       313.22413,
-       0
-      ],
-      [
-       316.22,
-       0
-      ],
-      [
-       316.5,
-       1,
-       "smoothstep"
-      ],
-      [
-       317.263255,
-       1
-      ]
-     ],
-     "scale": [
-      [
-       313.22413,
-       4.5
-      ],
-      [
-       316.5,
-       4.5
-      ],
-      [
-       317.263255,
-       5.0,
-       "smoothstep"
-      ]
-     ]
-    },
-    "why": "U4-FIX-0450 (Hadi 2026-12-20 04:04-04:12): the screen dot, matched to B049 b049-dot (same box, scale 5 at the join)",
-    "_why_r3": "U4-FIX-0450 r3 (review U4-FIX-0450-r2 minors): dot appears on top of the rendered screen dot before the void covers it (no doubled disc); same cream as B049 dot"
    }
   ]
  },

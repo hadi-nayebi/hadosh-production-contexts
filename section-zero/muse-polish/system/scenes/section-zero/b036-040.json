@@ -4201,35 +4201,6 @@
        ]
       },
       "_why": "speedboat values chip from the cut (CP-O1); cross-fades 0.2 s between values; no houseboat chip (cut has none) | hangs just below the speedboat as in the cut (off the book corner), rides with it on the lift | B039: fades as the 13-ray map grows, as in cut 260-263 (speedboat leaves, its lift becomes the map's stem) | EXEC-B037-PARITY J4b: [6,2,3] from film 259.99 (cut 248.04), chip gone 262.02-262.52 (plan J4b)"
-     },
-     {
-      "id": "b048-computer",
-      "kind": "sprite",
-      "at": [
-       8.0,
-       1.0,
-       0.0
-      ],
-      "asset": "u04-b048-computer-r",
-      "size": 3.564,
-      "anchor": [
-       0.5,
-       1.0
-      ],
-      "tracks": {
-       "opacity": [
-        [
-         280.0,
-         0
-        ],
-        [
-         280.1,
-         1
-        ]
-       ]
-      },
-      "_why": "U4-FIX-0450 (Hadi 2026-12-20 04:04-04:12): PDF P18 cream retro computer on the table right of the tray; reached by ONE continuous camera move (Hadi 04:12:52 \"should be a continuous move, right now it's jumping\"); off-frame until the move",
-      "_why_r2": "U4-FIX-0450 r2 (review U4-FIX-0450-r1 FAIL 72 + REVERDICT U4-B048-R15): real right-side Blender render, size matched to the earlier hero framing (content width 1.685 world units)"
      }
     ]
    },
@@ -7788,6 +7759,509 @@
       ]
      ]
     }
+   },
+   {
+    "id": "b048-crt",
+    "type": "sequence",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     313.235288,
+     317.263255
+    ],
+    "frames": [
+     [
+      313.235288,
+      "u04-crt-f000"
+     ],
+     [
+      313.268622,
+      "u04-crt-f001"
+     ],
+     [
+      313.301955,
+      "u04-crt-f002"
+     ],
+     [
+      313.335288,
+      "u04-crt-f003"
+     ],
+     [
+      313.368622,
+      "u04-crt-f004"
+     ],
+     [
+      313.401955,
+      "u04-crt-f005"
+     ],
+     [
+      313.435288,
+      "u04-crt-f006"
+     ],
+     [
+      313.468622,
+      "u04-crt-f007"
+     ],
+     [
+      313.501955,
+      "u04-crt-f008"
+     ],
+     [
+      313.535288,
+      "u04-crt-f009"
+     ],
+     [
+      313.568622,
+      "u04-crt-f010"
+     ],
+     [
+      313.601955,
+      "u04-crt-f011"
+     ],
+     [
+      313.635288,
+      "u04-crt-f012"
+     ],
+     [
+      313.668622,
+      "u04-crt-f013"
+     ],
+     [
+      313.701955,
+      "u04-crt-f014"
+     ],
+     [
+      313.735288,
+      "u04-crt-f015"
+     ],
+     [
+      313.768622,
+      "u04-crt-f016"
+     ],
+     [
+      313.801955,
+      "u04-crt-f017"
+     ],
+     [
+      313.835288,
+      "u04-crt-f018"
+     ],
+     [
+      313.868622,
+      "u04-crt-f019"
+     ],
+     [
+      313.901955,
+      "u04-crt-f020"
+     ],
+     [
+      313.935288,
+      "u04-crt-f021"
+     ],
+     [
+      313.968622,
+      "u04-crt-f022"
+     ],
+     [
+      314.001955,
+      "u04-crt-f023"
+     ],
+     [
+      314.035288,
+      "u04-crt-f024"
+     ],
+     [
+      314.068622,
+      "u04-crt-f025"
+     ],
+     [
+      314.101955,
+      "u04-crt-f026"
+     ],
+     [
+      314.135288,
+      "u04-crt-f027"
+     ],
+     [
+      314.168622,
+      "u04-crt-f028"
+     ],
+     [
+      314.201955,
+      "u04-crt-f029"
+     ],
+     [
+      314.235288,
+      "u04-crt-f030"
+     ],
+     [
+      314.268622,
+      "u04-crt-f031"
+     ],
+     [
+      314.301955,
+      "u04-crt-f032"
+     ],
+     [
+      314.335288,
+      "u04-crt-f033"
+     ],
+     [
+      314.368622,
+      "u04-crt-f034"
+     ],
+     [
+      314.401955,
+      "u04-crt-f035"
+     ],
+     [
+      314.435288,
+      "u04-crt-f036"
+     ],
+     [
+      314.468622,
+      "u04-crt-f037"
+     ],
+     [
+      314.501955,
+      "u04-crt-f038"
+     ],
+     [
+      314.535288,
+      "u04-crt-f039"
+     ],
+     [
+      314.568622,
+      "u04-crt-f040"
+     ],
+     [
+      314.601955,
+      "u04-crt-f041"
+     ],
+     [
+      314.635288,
+      "u04-crt-f042"
+     ],
+     [
+      314.668622,
+      "u04-crt-f043"
+     ],
+     [
+      314.701955,
+      "u04-crt-f044"
+     ],
+     [
+      314.735288,
+      "u04-crt-f045"
+     ],
+     [
+      314.768622,
+      "u04-crt-f046"
+     ],
+     [
+      314.801955,
+      "u04-crt-f047"
+     ],
+     [
+      314.835288,
+      "u04-crt-f048"
+     ],
+     [
+      314.868622,
+      "u04-crt-f049"
+     ],
+     [
+      314.901955,
+      "u04-crt-f050"
+     ],
+     [
+      314.935288,
+      "u04-crt-f051"
+     ],
+     [
+      314.968622,
+      "u04-crt-f052"
+     ],
+     [
+      315.001955,
+      "u04-crt-f053"
+     ],
+     [
+      315.035288,
+      "u04-crt-f054"
+     ],
+     [
+      315.068622,
+      "u04-crt-f055"
+     ],
+     [
+      315.101955,
+      "u04-crt-f056"
+     ],
+     [
+      315.135288,
+      "u04-crt-f057"
+     ],
+     [
+      315.168622,
+      "u04-crt-f058"
+     ],
+     [
+      315.201955,
+      "u04-crt-f059"
+     ],
+     [
+      315.235288,
+      "u04-crt-f060"
+     ],
+     [
+      315.268622,
+      "u04-crt-f061"
+     ],
+     [
+      315.301955,
+      "u04-crt-f062"
+     ],
+     [
+      315.335288,
+      "u04-crt-f063"
+     ],
+     [
+      315.368622,
+      "u04-crt-f064"
+     ],
+     [
+      315.401955,
+      "u04-crt-f065"
+     ],
+     [
+      315.435288,
+      "u04-crt-f066"
+     ],
+     [
+      315.468622,
+      "u04-crt-f067"
+     ],
+     [
+      315.501955,
+      "u04-crt-f068"
+     ],
+     [
+      315.535288,
+      "u04-crt-f069"
+     ],
+     [
+      315.568622,
+      "u04-crt-f070"
+     ],
+     [
+      315.601955,
+      "u04-crt-f071"
+     ],
+     [
+      315.635288,
+      "u04-crt-f072"
+     ],
+     [
+      315.668622,
+      "u04-crt-f073"
+     ],
+     [
+      315.701955,
+      "u04-crt-f074"
+     ],
+     [
+      315.735288,
+      "u04-crt-f075"
+     ],
+     [
+      315.768622,
+      "u04-crt-f076"
+     ],
+     [
+      315.801955,
+      "u04-crt-f077"
+     ],
+     [
+      315.835288,
+      "u04-crt-f078"
+     ],
+     [
+      315.868622,
+      "u04-crt-f079"
+     ],
+     [
+      315.901955,
+      "u04-crt-f080"
+     ],
+     [
+      315.935288,
+      "u04-crt-f081"
+     ],
+     [
+      315.968622,
+      "u04-crt-f082"
+     ],
+     [
+      316.001955,
+      "u04-crt-f083"
+     ],
+     [
+      316.035288,
+      "u04-crt-f084"
+     ],
+     [
+      316.068622,
+      "u04-crt-f085"
+     ],
+     [
+      316.101955,
+      "u04-crt-f086"
+     ],
+     [
+      316.135288,
+      "u04-crt-f087"
+     ],
+     [
+      316.168622,
+      "u04-crt-f088"
+     ],
+     [
+      316.201955,
+      "u04-crt-f089"
+     ],
+     [
+      316.235288,
+      "u04-crt-f090"
+     ],
+     [
+      316.268622,
+      "u04-crt-f091"
+     ],
+     [
+      316.301955,
+      "u04-crt-f092"
+     ],
+     [
+      316.335288,
+      "u04-crt-f093"
+     ],
+     [
+      316.368622,
+      "u04-crt-f094"
+     ],
+     [
+      316.401955,
+      "u04-crt-f095"
+     ],
+     [
+      316.435288,
+      "u04-crt-f096"
+     ],
+     [
+      316.468622,
+      "u04-crt-f097"
+     ],
+     [
+      316.501955,
+      "u04-crt-f098"
+     ],
+     [
+      316.535288,
+      "u04-crt-f099"
+     ],
+     [
+      316.568622,
+      "u04-crt-f100"
+     ],
+     [
+      316.601955,
+      "u04-crt-f101"
+     ],
+     [
+      316.635288,
+      "u04-crt-f102"
+     ],
+     [
+      316.668622,
+      "u04-crt-f103"
+     ],
+     [
+      316.701955,
+      "u04-crt-f104"
+     ],
+     [
+      316.735288,
+      "u04-crt-f105"
+     ],
+     [
+      316.768622,
+      "u04-crt-f106"
+     ],
+     [
+      316.801955,
+      "u04-crt-f107"
+     ],
+     [
+      316.835288,
+      "u04-crt-f108"
+     ],
+     [
+      316.868622,
+      "u04-crt-f108"
+     ],
+     [
+      316.901955,
+      "u04-crt-f108"
+     ],
+     [
+      316.935288,
+      "u04-crt-f108"
+     ],
+     [
+      316.968622,
+      "u04-crt-f108"
+     ],
+     [
+      317.001955,
+      "u04-crt-f108"
+     ],
+     [
+      317.035288,
+      "u04-crt-f108"
+     ],
+     [
+      317.068622,
+      "u04-crt-f108"
+     ],
+     [
+      317.101955,
+      "u04-crt-f108"
+     ],
+     [
+      317.135288,
+      "u04-crt-f108"
+     ],
+     [
+      317.168622,
+      "u04-crt-f108"
+     ],
+     [
+      317.201955,
+      "u04-crt-f108"
+     ],
+     [
+      317.235288,
+      "u04-crt-f108"
+     ]
+    ],
+    "role": "object",
+    "src": "scratch/u4-one/blend/u4one_scene.py + assets-intake/workshop/crt.blend",
+    "why": "U4 stretch 1: the ChatGPT-era Blender CRT (not a flat image) seen through the ONE scene camera, one rendered frame per film frame, keyed 4 ms ahead of each frame; screen interior = assets/computer/void.png window-mapped, cream dot rgb(240,238,220) r30 at (640,360) on the last frame = U5 B049 first frame. Replaces the b048-computer sprite and the b048-screen-void/b048-dot fade (Hadi 13:53 \"you are still using an image\")."
    }
   ]
  },
@@ -8469,6 +8943,987 @@
    "src": "assets/unit-04/u04-b048-computer-r.png",
    "sha256": "c2bc3e0259e7c44b9d0d2d18705fcc647cd4f919e9327f0ad65e429593ed9592",
    "note": "U4-FIX-0450 r2 (review U4-FIX-0450-r1 FAIL 72 + REVERDICT U4-B048-R15): rendered from the reviewed Blender source out/unit-04/u04-b048-computer.blend (axes hidden, camera + key/fill mirrored to x=+3.6 so the screen faces the tray as in PDF P18; geometry NOT mirrored), cropped to the base; replaces the mirrored-file flip"
+  },
+  "u04-crt-f000": {
+   "src": "assets/unit-04/u4one-crt/f0000.webp",
+   "sha256": "4341647ec21554cc6f377fccfdeced47bd931445b0326e738319d9a455970507",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f001": {
+   "src": "assets/unit-04/u4one-crt/f0001.webp",
+   "sha256": "4341647ec21554cc6f377fccfdeced47bd931445b0326e738319d9a455970507",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f002": {
+   "src": "assets/unit-04/u4one-crt/f0002.webp",
+   "sha256": "4341647ec21554cc6f377fccfdeced47bd931445b0326e738319d9a455970507",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f003": {
+   "src": "assets/unit-04/u4one-crt/f0003.webp",
+   "sha256": "4341647ec21554cc6f377fccfdeced47bd931445b0326e738319d9a455970507",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f004": {
+   "src": "assets/unit-04/u4one-crt/f0004.webp",
+   "sha256": "4341647ec21554cc6f377fccfdeced47bd931445b0326e738319d9a455970507",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f005": {
+   "src": "assets/unit-04/u4one-crt/f0005.webp",
+   "sha256": "8284419d1e3513c9b01f49e96c1ea2a32387acf62eda9c34d2d302e44546a497",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f006": {
+   "src": "assets/unit-04/u4one-crt/f0006.webp",
+   "sha256": "40cbbe4eba61d1efa79f7807300fc5e027aae1fc23f05031e0971dacd61c71d1",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f007": {
+   "src": "assets/unit-04/u4one-crt/f0007.webp",
+   "sha256": "74f1d06e27da625ee04ef256f655e6b7cfdb1069a6aad324ef0cc7b92397ad49",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f008": {
+   "src": "assets/unit-04/u4one-crt/f0008.webp",
+   "sha256": "3184bbfa60b6ed5aa71888c4339a884bdf8c0dbe1bacfecebaf5254cb37984cc",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f009": {
+   "src": "assets/unit-04/u4one-crt/f0009.webp",
+   "sha256": "cd4ec7f020d9851a20cd0b209be20f1e303c1eba900e350e7fe4292947a3218b",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f010": {
+   "src": "assets/unit-04/u4one-crt/f0010.webp",
+   "sha256": "d829ae17dd59e854dc7f95e2ca8bb6585558297a8e7acaa4613f53bf8b3ae12d",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f011": {
+   "src": "assets/unit-04/u4one-crt/f0011.webp",
+   "sha256": "640e42714285839c0d64de4f2205fb1843e5dd46fcb22b3e1077d09b8116c506",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f012": {
+   "src": "assets/unit-04/u4one-crt/f0012.webp",
+   "sha256": "090b50bd10f60bc316f8e57d34cd9e38a13a66817164c1670f1b5b5c41587d95",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f013": {
+   "src": "assets/unit-04/u4one-crt/f0013.webp",
+   "sha256": "51744205919efa81ac617c98da8b06347569fd28099eb688a952e059db7458a2",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f014": {
+   "src": "assets/unit-04/u4one-crt/f0014.webp",
+   "sha256": "a71519f194e51516664f8938f318ef93f0d64cbe46b4971de1ac011178483590",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f015": {
+   "src": "assets/unit-04/u4one-crt/f0015.webp",
+   "sha256": "69d264a60845a2aebd81c5d4b965b09f9144c3857ed23fc0ceb2830ae0b227bc",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f016": {
+   "src": "assets/unit-04/u4one-crt/f0016.webp",
+   "sha256": "0cfec05f0a5c70cf78e9b6089d2422100a5be66571b58bd1e9c4691b4dd98f71",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f017": {
+   "src": "assets/unit-04/u4one-crt/f0017.webp",
+   "sha256": "18fea41824488378fb717cef8947da3f364f45e796da98aea082e02380af7365",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f018": {
+   "src": "assets/unit-04/u4one-crt/f0018.webp",
+   "sha256": "0ffebd57e5d4ee204ae7390344416cbe1a8a840b8a46dbe8651d53484412dfa0",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f019": {
+   "src": "assets/unit-04/u4one-crt/f0019.webp",
+   "sha256": "22f6b0f9b745f29f05b72f81570d7d3765a41e3c2e79fdca5dfb0927a983a0ac",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f020": {
+   "src": "assets/unit-04/u4one-crt/f0020.webp",
+   "sha256": "5a7cdeec877633fbe70f9e395e88fd7161cb3eb273b982b1e2d8b2dbce9b73ac",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f021": {
+   "src": "assets/unit-04/u4one-crt/f0021.webp",
+   "sha256": "f0899ea7f22bae7e0c76e6180644d75cf5eae7e4e4b3ed3255daae8523fe9909",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f022": {
+   "src": "assets/unit-04/u4one-crt/f0022.webp",
+   "sha256": "32f27b4acdcbba898740a8c3cdd2c46e74a812f4f6e9b98584c956d86e98c1f7",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f023": {
+   "src": "assets/unit-04/u4one-crt/f0023.webp",
+   "sha256": "ecde57ea552642569da569f098d7e5556e103f80e1cb88ece48ec7040d206912",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f024": {
+   "src": "assets/unit-04/u4one-crt/f0024.webp",
+   "sha256": "a37b88a0084eb095ee82be03d62dd291d9fd91bd6334097918dd1a61267f5ce2",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f025": {
+   "src": "assets/unit-04/u4one-crt/f0025.webp",
+   "sha256": "25d101324ce2f6dbc34a22b3e5e81276da95babd38954dc7781574359307d68d",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f026": {
+   "src": "assets/unit-04/u4one-crt/f0026.webp",
+   "sha256": "56cbc776e0664889cacbd7bcc895b547e5ac9f6ed6fadb1da4e5a67ec2e3763a",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f027": {
+   "src": "assets/unit-04/u4one-crt/f0027.webp",
+   "sha256": "70d07325c9a20a5df19f67d7a1b198ded596355058911ff5c096e3886b769c44",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f028": {
+   "src": "assets/unit-04/u4one-crt/f0028.webp",
+   "sha256": "94a63a4b334bee8c9e32c6fffb13c73b5ce16eae573836afe56d015a968c52f9",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f029": {
+   "src": "assets/unit-04/u4one-crt/f0029.webp",
+   "sha256": "674d5cb3a080a6474f719968c9c09217f9f8af69c89cca9ad91ad2785d71a010",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f030": {
+   "src": "assets/unit-04/u4one-crt/f0030.webp",
+   "sha256": "2c2c84e0185a32f896892d32c07af0084cc6de1637d644f9e0dfabc3afc3d195",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f031": {
+   "src": "assets/unit-04/u4one-crt/f0031.webp",
+   "sha256": "0a1fdce13e2ec28d24ff1b753037bd22451df76420c11e90a396f2b58a9e620e",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f032": {
+   "src": "assets/unit-04/u4one-crt/f0032.webp",
+   "sha256": "5e92c5c5d73a768fcd87eb6b938841290fb1e342a3e152fc66b6bd115d9622af",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f033": {
+   "src": "assets/unit-04/u4one-crt/f0033.webp",
+   "sha256": "611de223a2a979f265fdfe4a98d7b76de3c5a4e7492746f59a0fd02fad0d2397",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f034": {
+   "src": "assets/unit-04/u4one-crt/f0034.webp",
+   "sha256": "1e6ca24aa66bdd63b6637523246fdd14dd87fa8bdd116d6774c2c2feee850ff3",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f035": {
+   "src": "assets/unit-04/u4one-crt/f0035.webp",
+   "sha256": "7245a943346fdb5c32b854dae624dbcc4e9cdd0a4c7281d1be6d2b377f05d7f9",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f036": {
+   "src": "assets/unit-04/u4one-crt/f0036.webp",
+   "sha256": "d0928d20db37835966608593894eefbacf2abb707d48ef5208e90e89c1a42721",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f037": {
+   "src": "assets/unit-04/u4one-crt/f0037.webp",
+   "sha256": "e16d4ad1efc994913b9b672e6f2fceaecdcd14f39ea24e2af9ee9e36bdcbd9a9",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f038": {
+   "src": "assets/unit-04/u4one-crt/f0038.webp",
+   "sha256": "65e6b354c6e2398d3b64881156c6ce19425879521ad7fabcd60e42cf16983d68",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f039": {
+   "src": "assets/unit-04/u4one-crt/f0039.webp",
+   "sha256": "7bbc010f46627218ccbf7355c58e5d5c3dc9ffb1edc531266723c1c0473f5e2a",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f040": {
+   "src": "assets/unit-04/u4one-crt/f0040.webp",
+   "sha256": "cb96483d9d286b8f25a42d416838e790dd7068633db75435b70d84e110fee0bc",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f041": {
+   "src": "assets/unit-04/u4one-crt/f0041.webp",
+   "sha256": "f003600a2f34f79ef9e05f935592d5eadd1f1d3865d94b470a8b02e101c53755",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f042": {
+   "src": "assets/unit-04/u4one-crt/f0042.webp",
+   "sha256": "7b09fb87827966badefeb07364cca12037b4baf67245b6a4f369c151d18d9c11",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f043": {
+   "src": "assets/unit-04/u4one-crt/f0043.webp",
+   "sha256": "1a6d92e9c8dbdcdd8a8be1df94cbbb98d56790c935c7c4daf960cce969cfb1d6",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f044": {
+   "src": "assets/unit-04/u4one-crt/f0044.webp",
+   "sha256": "fc61c02466b23d9880b9d08ab84dcf7fd2000fa3d231ddc08c1a9c521febcac8",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f045": {
+   "src": "assets/unit-04/u4one-crt/f0045.webp",
+   "sha256": "06d57cc94f1209200879011341fe0c4e28fd49d81f4ad094c9145cf5901cb40f",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f046": {
+   "src": "assets/unit-04/u4one-crt/f0046.webp",
+   "sha256": "85f931c042d29d58e85df50e5ce2b438282f496ef891ba0dc497a1931a37eed5",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f047": {
+   "src": "assets/unit-04/u4one-crt/f0047.webp",
+   "sha256": "3e2cae1bdc552faba100c9d7db42bebc5cbf0d536db2e33c74004080be74c198",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f048": {
+   "src": "assets/unit-04/u4one-crt/f0048.webp",
+   "sha256": "fd196ac4d84dc345a4479966cd5ff9423096a582181afc7c244c72887a621eb8",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f049": {
+   "src": "assets/unit-04/u4one-crt/f0049.webp",
+   "sha256": "e51a2c6aec96f070b0232dc1311b37ef16f88f426d86af508e9b3b064bb5b6ee",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f050": {
+   "src": "assets/unit-04/u4one-crt/f0050.webp",
+   "sha256": "eefa845c738a976e72b697832f792c41675da8ff72cb99186a8dbe3ff32d3eea",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f051": {
+   "src": "assets/unit-04/u4one-crt/f0051.webp",
+   "sha256": "57f19fba29bd8cd810afa8dcb776b3de6df5a353ac267c000969b42d3d91d64b",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f052": {
+   "src": "assets/unit-04/u4one-crt/f0052.webp",
+   "sha256": "69bb38398be10dbc26fa286547f5166472c6f8b31390dd04e4202ad198c10479",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f053": {
+   "src": "assets/unit-04/u4one-crt/f0053.webp",
+   "sha256": "eb09f3ff80edabef4a1a68c0fe20bf7acdd119d17c5a0dc3829ef49a2d253fd5",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f054": {
+   "src": "assets/unit-04/u4one-crt/f0054.webp",
+   "sha256": "052bb7112091eec04cadde893e733748e6545916ab66478d8a1c0151ff73346d",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f055": {
+   "src": "assets/unit-04/u4one-crt/f0055.webp",
+   "sha256": "6f6c42541e3194ee8f482921e8154ed9ea1505384d9f34671a9cefc876124a69",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f056": {
+   "src": "assets/unit-04/u4one-crt/f0056.webp",
+   "sha256": "ede60482ba7a940aabf72a1857a237ea16b7e030a4d524ff269bf3895bec0a91",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f057": {
+   "src": "assets/unit-04/u4one-crt/f0057.webp",
+   "sha256": "a6e45c19dbacdf7900a2baa9dc9063921398bc8112dbd65a10997b1de8209c69",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f058": {
+   "src": "assets/unit-04/u4one-crt/f0058.webp",
+   "sha256": "ddb812498d54febe607a9cb4720a8f862269d760e51022cd6be67ebb8acd06ef",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f059": {
+   "src": "assets/unit-04/u4one-crt/f0059.webp",
+   "sha256": "7f333b561192d1b5d7e3e5742336de9dcc3d125a415d58a463c9571bbb0991d9",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f060": {
+   "src": "assets/unit-04/u4one-crt/f0060.webp",
+   "sha256": "63430736d8f1aff43775b3822633062715059367140f59eb2e6fdd8a3bf3cf3c",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f061": {
+   "src": "assets/unit-04/u4one-crt/f0061.webp",
+   "sha256": "4dcf8910d6f1458e781da5b99a386fb5be60d6d1cc37c6b38a4b2468a5c099e7",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f062": {
+   "src": "assets/unit-04/u4one-crt/f0062.webp",
+   "sha256": "760b643372e22011d0c843428e5bb72cbde6336c9d3d5468f774340e2bc23065",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f063": {
+   "src": "assets/unit-04/u4one-crt/f0063.webp",
+   "sha256": "754dac88c9b4482e4e0f8eaaca1906bfe8dd031c0a46490ebe3c1b059b7e7e67",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f064": {
+   "src": "assets/unit-04/u4one-crt/f0064.webp",
+   "sha256": "d97beb290d7740d4b52fd228571bdc070b42cbec75beaee563d72c37c9896911",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f065": {
+   "src": "assets/unit-04/u4one-crt/f0065.webp",
+   "sha256": "035239efdc56e97995f0c7e78c1656bf3b0a9688e716dd7bdc75546b7fb8445e",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f066": {
+   "src": "assets/unit-04/u4one-crt/f0066.webp",
+   "sha256": "3a1c16b0c43c5d79bca05e5caa65b752ed2c13a4fd9b18ebb01eaa7eaadaf0bf",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f067": {
+   "src": "assets/unit-04/u4one-crt/f0067.webp",
+   "sha256": "cba05a4a3ebd173efe256319fcfac349b4a9412e534af0e24d6ce70d623d3ee8",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f068": {
+   "src": "assets/unit-04/u4one-crt/f0068.webp",
+   "sha256": "875c5c5fc8161d1c09efbfc032513c8bd104bcdbab55a3d24614f1a238bca043",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f069": {
+   "src": "assets/unit-04/u4one-crt/f0069.webp",
+   "sha256": "cbfb2fa913d082648fe3ce58fb0d6874e1796562e35dc8cc20d701a60e4c5ec4",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f070": {
+   "src": "assets/unit-04/u4one-crt/f0070.webp",
+   "sha256": "41bc0158104061a8ef154d3827377e6e18a106071887c174f2adac4bdf544180",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f071": {
+   "src": "assets/unit-04/u4one-crt/f0071.webp",
+   "sha256": "c11d5c887f0876e1c121dcad2e9c0eac550ac05e9d833b103eb11e8b60ec90e6",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f072": {
+   "src": "assets/unit-04/u4one-crt/f0072.webp",
+   "sha256": "0f1a06ebd5035e4a31c36c2b20320ee33699a6dc125265125135519da1de4139",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f073": {
+   "src": "assets/unit-04/u4one-crt/f0073.webp",
+   "sha256": "cf3bc5dbcd2ac45a81eb4b24adb5907398312648b6eb97e9d2a0a216a5950a1e",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f074": {
+   "src": "assets/unit-04/u4one-crt/f0074.webp",
+   "sha256": "f7b0cb127fda1c45814619016a6a8b982d118ca9cdd7696cc909ea7a19a8e737",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f075": {
+   "src": "assets/unit-04/u4one-crt/f0075.webp",
+   "sha256": "e50940d7ff342e86ac29146464ccfa7b6831c557740e5b6161a38d4ec2abe93a",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f076": {
+   "src": "assets/unit-04/u4one-crt/f0076.webp",
+   "sha256": "52266aa3703f0599ebac01149e4e9aab35957d60a7e82543108da1806c9d49a7",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f077": {
+   "src": "assets/unit-04/u4one-crt/f0077.webp",
+   "sha256": "2b6be75fec64fd1fbcbccba0e31577dec33191ae34acdbda22bd107de63359f6",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f078": {
+   "src": "assets/unit-04/u4one-crt/f0078.webp",
+   "sha256": "b6fd8f28c98183ba12e2b046397085c5fede54a0174666c2cf2f874365b76297",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f079": {
+   "src": "assets/unit-04/u4one-crt/f0079.webp",
+   "sha256": "cb27e1b5cb951611ec40462418d50c283e3c6d48b7f6d3c9940921e97fff775e",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f080": {
+   "src": "assets/unit-04/u4one-crt/f0080.webp",
+   "sha256": "bc4f7acd640ad17d2331f83de4e081436722900ef397c792a227053290e8fcb7",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f081": {
+   "src": "assets/unit-04/u4one-crt/f0081.webp",
+   "sha256": "8b6b7ba6f749ae3e70c1796e4c32dc94e0e7c4da0a7a9550c3e5c83520038ef9",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f082": {
+   "src": "assets/unit-04/u4one-crt/f0082.webp",
+   "sha256": "44b35c5985385cf8a590e8ca44f6a137df10faecae0e55e2292194b576a9c834",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f083": {
+   "src": "assets/unit-04/u4one-crt/f0083.webp",
+   "sha256": "0692059b57a6fe329d3a5e731db15d3e32d6f99ceb1dd0550b2aa4fe2d1da843",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f084": {
+   "src": "assets/unit-04/u4one-crt/f0084.webp",
+   "sha256": "f5c926025563d788113df09f6e0aee5ec7715a56408c06cdfadecdb30e492580",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f085": {
+   "src": "assets/unit-04/u4one-crt/f0085.webp",
+   "sha256": "c12a16c7a2de2a6988df76325943ebe940d5856b1696fd5bb78b52c1e509cc17",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f086": {
+   "src": "assets/unit-04/u4one-crt/f0086.webp",
+   "sha256": "4d53c40de787a60a3fc863cde7749b7fa6139a980d1956848d90b77fce27687e",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f087": {
+   "src": "assets/unit-04/u4one-crt/f0087.webp",
+   "sha256": "8f97dfffad9240880d27e585a48323c9854b3f2cdaeb8884c06570248d29817e",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f088": {
+   "src": "assets/unit-04/u4one-crt/f0088.webp",
+   "sha256": "1a734e87c075cdd5372e165e9a7dfcba049d6bcb78d7a8b3676f285f1e3c6889",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f089": {
+   "src": "assets/unit-04/u4one-crt/f0089.webp",
+   "sha256": "7120ac4df26d92ac4d94ad60a14e19eac24c2fb44a5293392183a44d6d8ed0ff",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f090": {
+   "src": "assets/unit-04/u4one-crt/f0090.webp",
+   "sha256": "af4c4dc2bb5c2ea4c7ccd6737235764973f261ad38bca7eeb7e9ca5bcafa0802",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f091": {
+   "src": "assets/unit-04/u4one-crt/f0091.webp",
+   "sha256": "69d59e0254c1d6ffa55394daad31e069c3bafe8d2ff9eee76c826d13c8f30adc",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f092": {
+   "src": "assets/unit-04/u4one-crt/f0092.webp",
+   "sha256": "6358c37437f9e74e3cd6e212c150904b23fab993b3b4fcbfab9e719e620dd636",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f093": {
+   "src": "assets/unit-04/u4one-crt/f0093.webp",
+   "sha256": "cd11020de4a9667cc286748ec300c0109a2ec8713f9605585f46e420e80cbe8a",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f094": {
+   "src": "assets/unit-04/u4one-crt/f0094.webp",
+   "sha256": "701ea2ee414747ae059fcc051aec9f22ef92bc63566982d0f526f96389f97884",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f095": {
+   "src": "assets/unit-04/u4one-crt/f0095.webp",
+   "sha256": "128bff6158403bbb7f75034f926c3ec7450a14a18cd7dda98008cca18e334ba7",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f096": {
+   "src": "assets/unit-04/u4one-crt/f0096.webp",
+   "sha256": "95eba9c124768d5ce2b2a95fa3381d904a7c9398018743b8520bb7bf6546cdc2",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f097": {
+   "src": "assets/unit-04/u4one-crt/f0097.webp",
+   "sha256": "bdaf94b4b3875b5386fb58febf58ed6965c8c75c1db69b4303be2be035eda153",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f098": {
+   "src": "assets/unit-04/u4one-crt/f0098.webp",
+   "sha256": "587ccc706694ea6a6cebdffc4abbfa103fdf45441b8c29c3eb9f48b397af533e",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f099": {
+   "src": "assets/unit-04/u4one-crt/f0099.webp",
+   "sha256": "f5727383bf7d42fe4fa976d77f46e64ddcd8e615ea723b3a7bb49cf347c8fc10",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f100": {
+   "src": "assets/unit-04/u4one-crt/f0100.webp",
+   "sha256": "1ea012495fa4362ef8d28fa514d727a139f252335b47648e816482c98d7a651c",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f101": {
+   "src": "assets/unit-04/u4one-crt/f0101.webp",
+   "sha256": "d5a352f844a2592f7c7e7958e6570fe5f0661858b73c1a677921eecce3ca0d63",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f102": {
+   "src": "assets/unit-04/u4one-crt/f0102.webp",
+   "sha256": "ff126a8078dc3142b15dabf1eea6badaf3395a07f6b6de77b47cf665a0804ef1",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f103": {
+   "src": "assets/unit-04/u4one-crt/f0103.webp",
+   "sha256": "ff126a8078dc3142b15dabf1eea6badaf3395a07f6b6de77b47cf665a0804ef1",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f104": {
+   "src": "assets/unit-04/u4one-crt/f0104.webp",
+   "sha256": "bd7e758d4f4b53c97650a710603367b9f21b08d1aec8ae6663dd210dc1cedf2e",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f105": {
+   "src": "assets/unit-04/u4one-crt/f0105.webp",
+   "sha256": "bd7e758d4f4b53c97650a710603367b9f21b08d1aec8ae6663dd210dc1cedf2e",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f106": {
+   "src": "assets/unit-04/u4one-crt/f0106.webp",
+   "sha256": "bd7e758d4f4b53c97650a710603367b9f21b08d1aec8ae6663dd210dc1cedf2e",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f107": {
+   "src": "assets/unit-04/u4one-crt/f0107.webp",
+   "sha256": "bd7e758d4f4b53c97650a710603367b9f21b08d1aec8ae6663dd210dc1cedf2e",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "u04-crt-f108": {
+   "src": "assets/unit-04/u4one-crt/f0108.webp",
+   "sha256": "bd7e758d4f4b53c97650a710603367b9f21b08d1aec8ae6663dd210dc1cedf2e",
+   "object": "u4-crt",
+   "kind": "blender",
+   "source": "u4one_scene.py",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
   }
  },
  "audio_runs": {
@@ -8810,7 +10265,7 @@
         ]
        ],
        [
-        321.00746,
+        320.968621,
         [
          19.3118,
          -16.32233,
@@ -8818,7 +10273,7 @@
         ]
        ],
        [
-        321.25746,
+        321.001955,
         [
          19.3118,
          -16.32233,
@@ -8826,299 +10281,963 @@
         ]
        ],
        [
-        321.35746,
+        321.035288,
         [
-         19.31913,
-         -16.32366,
-         4.28108
+         19.3118,
+         -16.32233,
+         4.28158
         ]
        ],
        [
-        321.45746,
+        321.068621,
         [
-         19.36676,
-         -16.33229,
-         4.27786
+         19.3118,
+         -16.32233,
+         4.28158
         ]
        ],
        [
-        321.55746,
+        321.101955,
         [
-         19.48519,
-         -16.35376,
-         4.26986
+         19.3118,
+         -16.32233,
+         4.28158
         ]
        ],
        [
-        321.65746,
+        321.135288,
         [
-         19.6952,
-         -16.39182,
-         4.25566
+         19.31424,
+         -16.31949,
+         4.28128
         ]
        ],
        [
-        321.75746,
+        321.168621,
         [
-         20.00874,
-         -16.44864,
-         4.23446
+         19.31911,
+         -16.3138,
+         4.28068
         ]
        ],
        [
-        321.85746,
+        321.201955,
         [
-         20.42996,
-         -16.52498,
-         4.20598
+         19.3288,
+         -16.30241,
+         4.27946
         ]
        ],
        [
-        321.95746,
+        321.235288,
         [
-         20.95618,
-         -16.62036,
-         4.1704
+         19.34558,
+         -16.28244,
+         4.27729
         ]
        ],
        [
-        322.05746,
+        321.268621,
         [
-         21.57885,
-         -16.73321,
-         4.1283
+         19.36683,
+         -16.25669,
+         4.27443
         ]
        ],
        [
-        322.15746,
+        321.301955,
         [
-         22.28455,
-         -16.86111,
-         4.08059
+         19.39459,
+         -16.22223,
+         4.2705
         ]
        ],
        [
-        322.25746,
+        321.335288,
         [
-         23.0245,
-         -16.97385,
-         4.02481
+         19.43059,
+         -16.17607,
+         4.26505
         ]
        ],
        [
-        322.35746,
+        321.368621,
         [
-         23.63676,
-         -16.9458,
-         3.94597
+         19.47397,
+         -16.11802,
+         4.25791
         ]
        ],
        [
-        322.45746,
+        321.401955,
         [
-         23.97177,
-         -16.6633,
-         3.83088
+         19.5257,
+         -16.0449,
+         4.24847
         ]
        ],
        [
-        322.55746,
+        321.435288,
         [
-         23.93616,
-         -16.06172,
-         3.67301
+         19.58224,
+         -15.95934,
+         4.23681
         ]
        ],
        [
-        322.65746,
+        321.468621,
         [
-         23.49827,
-         -15.12958,
-         3.47294
+         19.64386,
+         -15.85801,
+         4.22219
         ]
        ],
        [
-        322.75746,
+        321.501955,
         [
-         22.68498,
-         -13.90512,
-         3.23784
+         19.70997,
+         -15.73743,
+         4.20371
         ]
        ],
        [
-        322.85746,
+        321.535288,
         [
-         21.56876,
-         -12.4645,
-         2.9798
+         19.77621,
+         -15.60003,
+         4.18129
         ]
        ],
        [
-        322.95746,
+        321.568621,
         [
-         20.24797,
-         -10.9042,
-         2.71334
+         19.84221,
+         -15.43902,
+         4.1533
         ]
        ],
        [
-        323.05746,
+        321.601955,
         [
-         18.82589,
-         -9.32226,
-         2.45285
+         19.90276,
+         -15.25667,
+         4.11954
         ]
        ],
        [
-        323.15746,
+        321.635288,
         [
-         17.3938,
-         -7.80306,
-         2.21041
+         19.95326,
+         -15.05539,
+         4.07993
         ]
        ],
        [
-        323.25746,
+        321.668621,
         [
-         16.02127,
-         -6.40832,
-         1.99457
+         19.99079,
+         -14.83126,
+         4.03319
         ]
        ],
        [
-        323.35746,
+        321.701955,
         [
-         14.75427,
-         -5.17481,
-         1.80986
+         20.01095,
+         -14.58675,
+         3.97936
         ]
        ],
        [
-        323.45746,
+        321.735288,
         [
-         13.61936,
-         -4.11725,
-         1.65716
+         20.01052,
+         -14.328,
+         3.91949
         ]
        ],
        [
-        323.55746,
+        321.768621,
         [
-         12.63121,
-         -3.23417,
-         1.53436
+         19.98732,
+         -14.05125,
+         3.85251
         ]
        ],
        [
-        323.65746,
+        321.801955,
         [
-         11.80105,
-         -2.51449,
-         1.43718
+         19.94018,
+         -13.76307,
+         3.77991
         ]
        ],
        [
-        323.75746,
+        321.835288,
         [
-         11.13595,
-         -1.94189,
-         1.3604
+         19.86836,
+         -13.46341,
+         3.70171
         ]
        ],
        [
-        323.85746,
+        321.868621,
         [
-         10.61574,
-         -1.49404,
-         1.30035
+         19.77242,
+         -13.15583,
+         3.61893
         ]
        ],
        [
-        323.95746,
+        321.901955,
         [
-         10.21446,
-         -1.14857,
-         1.25402
+         19.65257,
+         -12.84046,
+         3.53178
         ]
        ],
        [
-        324.05746,
+        321.935288,
         [
-         9.90933,
-         -0.88588,
-         1.2188
+         19.51258,
+         -12.52486,
+         3.4426
         ]
        ],
        [
-        324.15746,
+        321.968621,
         [
-         9.68134,
-         -0.6896,
-         1.19248
+         19.35023,
+         -12.20197,
+         3.34964
         ]
        ],
        [
-        324.25746,
+        322.001955,
         [
-         9.51515,
-         -0.54653,
-         1.17329
+         19.17247,
+         -11.88328,
+         3.25648
         ]
        ],
        [
-        324.35746,
+        322.035288,
         [
-         9.39855,
-         -0.44614,
-         1.15983
+         18.97677,
+         -11.56169,
+         3.16134
         ]
        ],
        [
-        324.45746,
+        322.068621,
         [
-         9.32171,
-         -0.37999,
-         1.15096
+         18.76411,
+         -11.23748,
+         3.06451
         ]
        ],
        [
-        324.55746,
+        322.101955,
         [
-         9.27637,
-         -0.34096,
-         1.14573
+         18.54101,
+         -10.91863,
+         2.96865
         ]
        ],
        [
-        324.65746,
+        322.135288,
         [
-         9.25478,
-         -0.32237,
-         1.14323
+         18.30651,
+         -10.60169,
+         2.87295
         ]
        ],
        [
-        324.75746,
+        322.168621,
         [
-         9.24867,
-         -0.31711,
-         1.14253
+         18.06197,
+         -10.28697,
+         2.77774
         ]
        ],
        [
-        324.85746,
+        322.201955,
         [
-         9.24843,
-         -0.3169,
-         1.1425
+         17.8087,
+         -9.97476,
+         2.6833
         ]
        ],
        [
-        324.95746,
+        322.235288,
         [
-         9.24843,
-         -0.3169,
-         1.1425
+         17.54794,
+         -9.66535,
+         2.58991
+        ]
+       ],
+       [
+        322.268621,
+        [
+         17.28432,
+         -9.36294,
+         2.499
+        ]
+       ],
+       [
+        322.301955,
+        [
+         17.0157,
+         -9.06384,
+         2.40961
+        ]
+       ],
+       [
+        322.335288,
+        [
+         16.74676,
+         -8.77223,
+         2.32312
+        ]
+       ],
+       [
+        322.368621,
+        [
+         16.47494,
+         -8.48436,
+         2.23852
+        ]
+       ],
+       [
+        322.401955,
+        [
+         16.20112,
+         -8.20042,
+         2.15599
+        ]
+       ],
+       [
+        322.435288,
+        [
+         15.93001,
+         -7.92452,
+         2.0768
+        ]
+       ],
+       [
+        322.468621,
+        [
+         15.66255,
+         -7.65678,
+         2.00102
+        ]
+       ],
+       [
+        322.501955,
+        [
+         15.39556,
+         -7.39341,
+         1.92763
+        ]
+       ],
+       [
+        322.535288,
+        [
+         15.12967,
+         -7.1345,
+         1.85672
+        ]
+       ],
+       [
+        322.568621,
+        [
+         14.86953,
+         -6.88408,
+         1.78941
+        ]
+       ],
+       [
+        322.601955,
+        [
+         14.61574,
+         -6.64219,
+         1.7257
+        ]
+       ],
+       [
+        322.635288,
+        [
+         14.36472,
+         -6.405,
+         1.66457
+        ]
+       ],
+       [
+        322.668621,
+        [
+         14.12101,
+         -6.17643,
+         1.60702
+        ]
+       ],
+       [
+        322.701955,
+        [
+         13.88502,
+         -5.95648,
+         1.553
+        ]
+       ],
+       [
+        322.735288,
+        [
+         13.65294,
+         -5.74131,
+         1.50152
+        ]
+       ],
+       [
+        322.768621,
+        [
+         13.42918,
+         -5.53477,
+         1.45346
+        ]
+       ],
+       [
+        322.801955,
+        [
+         13.20984,
+         -5.33302,
+         1.40789
+        ]
+       ],
+       [
+        322.835288,
+        [
+         13.0034,
+         -5.14364,
+         1.36641
+        ]
+       ],
+       [
+        322.868621,
+        [
+         12.79761,
+         -4.95522,
+         1.32646
+        ]
+       ],
+       [
+        322.901955,
+        [
+         12.60495,
+         -4.77905,
+         1.29038
+        ]
+       ],
+       [
+        322.935288,
+        [
+         12.41728,
+         -4.60755,
+         1.25648
+        ]
+       ],
+       [
+        322.968621,
+        [
+         12.23469,
+         -4.44071,
+         1.22472
+        ]
+       ],
+       [
+        323.001955,
+        [
+         12.06127,
+         -4.28218,
+         1.19572
+        ]
+       ],
+       [
+        323.035288,
+        [
+         11.89701,
+         -4.13187,
+         1.16934
+        ]
+       ],
+       [
+        323.068621,
+        [
+         11.73787,
+         -3.98606,
+         1.14481
+        ]
+       ],
+       [
+        323.101955,
+        [
+         11.58781,
+         -3.84833,
+         1.12267
+        ]
+       ],
+       [
+        323.135288,
+        [
+         11.44284,
+         -3.71498,
+         1.1022
+        ]
+       ],
+       [
+        323.168621,
+        [
+         11.30293,
+         -3.58597,
+         1.08336
+        ]
+       ],
+       [
+        323.201955,
+        [
+         11.17574,
+         -3.46838,
+         1.06704
+        ]
+       ],
+       [
+        323.235288,
+        [
+         11.04963,
+         -3.35144,
+         1.05163
+        ]
+       ],
+       [
+        323.268621,
+        [
+         10.93219,
+         -3.2422,
+         1.03802
+        ]
+       ],
+       [
+        323.301955,
+        [
+         10.81953,
+         -3.13704,
+         1.02566
+        ]
+       ],
+       [
+        323.335288,
+        [
+         10.7153,
+         -3.03942,
+         1.01485
+        ]
+       ],
+       [
+        323.368621,
+        [
+         10.61567,
+         -2.94577,
+         1.0051
+        ]
+       ],
+       [
+        323.401955,
+        [
+         10.52058,
+         -2.85605,
+         0.99635
+        ]
+       ],
+       [
+        323.435288,
+        [
+         10.42994,
+         -2.7702,
+         0.98853
+        ]
+       ],
+       [
+        323.468621,
+        [
+         10.34727,
+         -2.69161,
+         0.98187
+        ]
+       ],
+       [
+        323.501955,
+        [
+         10.26886,
+         -2.61677,
+         0.97597
+        ]
+       ],
+       [
+        323.535288,
+        [
+         10.19464,
+         -2.54566,
+         0.97078
+        ]
+       ],
+       [
+        323.568621,
+        [
+         10.12452,
+         -2.47823,
+         0.96624
+        ]
+       ],
+       [
+        323.601955,
+        [
+         10.06191,
+         -2.41779,
+         0.96249
+        ]
+       ],
+       [
+        323.635288,
+        [
+         9.99978,
+         -2.35759,
+         0.95907
+        ]
+       ],
+       [
+        323.668621,
+        [
+         9.94495,
+         -2.30428,
+         0.95631
+        ]
+       ],
+       [
+        323.701955,
+        [
+         9.89051,
+         -2.25116,
+         0.9538
+        ]
+       ],
+       [
+        323.735288,
+        [
+         9.84321,
+         -2.20484,
+         0.95183
+        ]
+       ],
+       [
+        323.768621,
+        [
+         9.79621,
+         -2.15867,
+         0.95006
+        ]
+       ],
+       [
+        323.801955,
+        [
+         9.75617,
+         -2.11922,
+         0.94871
+        ]
+       ],
+       [
+        323.835288,
+        [
+         9.71637,
+         -2.07987,
+         0.9475
+        ]
+       ],
+       [
+        323.868621,
+        [
+         9.68337,
+         -2.04717,
+         0.94662
+        ]
+       ],
+       [
+        323.901955,
+        [
+         9.65055,
+         -2.01455,
+         0.94584
+        ]
+       ],
+       [
+        323.935288,
+        [
+         9.62114,
+         -1.98526,
+         0.94523
+        ]
+       ],
+       [
+        323.968621,
+        [
+         9.59512,
+         -1.95928,
+         0.94476
+        ]
+       ],
+       [
+        324.001955,
+        [
+         9.56921,
+         -1.93335,
+         0.94436
+        ]
+       ],
+       [
+        324.035288,
+        [
+         9.54984,
+         -1.91393,
+         0.9441
+        ]
+       ],
+       [
+        324.068621,
+        [
+         9.53054,
+         -1.89455,
+         0.94388
+        ]
+       ],
+       [
+        324.101955,
+        [
+         9.5113,
+         -1.87519,
+         0.94371
+        ]
+       ],
+       [
+        324.135288,
+        [
+         9.49851,
+         -1.8623,
+         0.94361
+        ]
+       ],
+       [
+        324.168621,
+        [
+         9.48574,
+         -1.84943,
+         0.94353
+        ]
+       ],
+       [
+        324.201955,
+        [
+         9.473,
+         -1.83657,
+         0.94347
+        ]
+       ],
+       [
+        324.235288,
+        [
+         9.46347,
+         -1.82693,
+         0.94343
+        ]
+       ],
+       [
+        324.268621,
+        [
+         9.45712,
+         -1.82051,
+         0.94342
+        ]
+       ],
+       [
+        324.301955,
+        [
+         9.45078,
+         -1.81409,
+         0.9434
+        ]
+       ],
+       [
+        324.335288,
+        [
+         9.44445,
+         -1.80767,
+         0.94339
+        ]
+       ],
+       [
+        324.368621,
+        [
+         9.44128,
+         -1.80447,
+         0.94339
+        ]
+       ],
+       [
+        324.401955,
+        [
+         9.44128,
+         -1.80447,
+         0.94339
+        ]
+       ],
+       [
+        324.435288,
+        [
+         9.43812,
+         -1.80126,
+         0.94339
+        ]
+       ],
+       [
+        324.468621,
+        [
+         9.43812,
+         -1.80126,
+         0.94339
+        ]
+       ],
+       [
+        324.501955,
+        [
+         9.43812,
+         -1.80126,
+         0.94339
+        ]
+       ],
+       [
+        324.535288,
+        [
+         9.43812,
+         -1.80126,
+         0.94339
+        ]
+       ],
+       [
+        324.568621,
+        [
+         9.43812,
+         -1.80126,
+         0.94339
+        ]
+       ],
+       [
+        324.601955,
+        [
+         9.43812,
+         -1.80126,
+         0.94339
+        ]
+       ],
+       [
+        324.635288,
+        [
+         9.43812,
+         -1.80126,
+         0.94339
+        ]
+       ],
+       [
+        324.668621,
+        [
+         9.43812,
+         -1.80126,
+         0.94339
+        ]
+       ],
+       [
+        324.701955,
+        [
+         9.43812,
+         -1.80126,
+         0.94339
+        ]
+       ],
+       [
+        324.735288,
+        [
+         9.43812,
+         -1.80126,
+         0.94339
+        ]
+       ],
+       [
+        324.768621,
+        [
+         9.43812,
+         -1.80126,
+         0.94339
+        ]
+       ],
+       [
+        324.801955,
+        [
+         9.43812,
+         -1.80126,
+         0.94339
+        ]
+       ],
+       [
+        324.835288,
+        [
+         9.43812,
+         -1.80126,
+         0.94339
+        ]
+       ],
+       [
+        324.868621,
+        [
+         9.43812,
+         -1.80126,
+         0.94339
+        ]
+       ],
+       [
+        324.901955,
+        [
+         9.43812,
+         -1.80126,
+         0.94339
+        ]
+       ],
+       [
+        324.935288,
+        [
+         9.43812,
+         -1.80126,
+         0.94339
+        ]
+       ],
+       [
+        324.968621,
+        [
+         9.43812,
+         -1.80126,
+         0.94339
+        ]
+       ],
+       [
+        324.996588,
+        [
+         9.43812,
+         -1.80126,
+         0.94339
         ]
        ]
       ]
@@ -9295,315 +11414,979 @@
         ]
        ],
        [
-        321.00746,
+        320.968621,
         [
-         -2.92155,
-         2.81867,
-         1.71487
+         11.76221,
+         -9.82278,
+         3.41002
         ]
        ],
        [
-        321.25746,
+        321.001955,
         [
-         -2.92155,
-         2.81867,
-         1.71487
+         11.76221,
+         -9.82278,
+         3.41002
         ]
        ],
        [
-        321.35746,
+        321.035288,
         [
-         -2.91422,
-         2.81734,
-         1.71437
+         11.76221,
+         -9.82278,
+         3.41002
         ]
        ],
        [
-        321.45746,
+        321.068621,
         [
-         -2.86659,
-         2.80871,
-         1.71115
+         11.76221,
+         -9.82278,
+         3.41002
         ]
        ],
        [
-        321.55746,
+        321.101955,
         [
-         -2.74816,
-         2.78724,
-         1.70315
+         11.76221,
+         -9.82278,
+         3.41002
         ]
        ],
        [
-        321.65746,
+        321.135288,
         [
-         -2.53815,
-         2.74918,
-         1.68895
+         11.76465,
+         -9.81994,
+         3.40972
         ]
        ],
        [
-        321.75746,
+        321.168621,
         [
-         -2.22461,
-         2.69236,
-         1.66775
+         11.76953,
+         -9.81425,
+         3.40912
         ]
        ],
        [
-        321.85746,
+        321.201955,
         [
-         -1.80339,
-         2.61602,
-         1.63927
+         11.77921,
+         -9.80286,
+         3.4079
         ]
        ],
        [
-        321.95746,
+        321.235288,
         [
-         -1.27717,
-         2.52064,
-         1.60369
+         11.79599,
+         -9.78289,
+         3.40573
         ]
        ],
        [
-        322.05746,
+        321.268621,
         [
-         -0.6545,
-         2.40779,
-         1.56159
+         11.81724,
+         -9.75714,
+         3.40287
         ]
        ],
        [
-        322.15746,
+        321.301955,
         [
-         0.0512,
-         2.27989,
-         1.51388
+         11.845,
+         -9.72269,
+         3.39894
         ]
        ],
        [
-        322.25746,
+        321.335288,
         [
-         0.82258,
-         2.14009,
-         1.46173
+         11.881,
+         -9.67652,
+         3.3935
         ]
        ],
        [
-        322.35746,
+        321.368621,
         [
-         1.63937,
-         1.99205,
-         1.4065
+         11.92439,
+         -9.61846,
+         3.38635
         ]
        ],
        [
-        322.45746,
+        321.401955,
         [
-         2.47937,
-         1.83981,
-         1.34971
+         11.97613,
+         -9.54533,
+         3.3769
         ]
        ],
        [
-        322.55746,
+        321.435288,
         [
-         3.31936,
-         1.68757,
-         1.29292
+         12.0327,
+         -9.45975,
+         3.36523
         ]
        ],
        [
-        322.65746,
+        321.468621,
         [
-         4.13616,
-         1.53953,
-         1.2377
+         12.09436,
+         -9.35837,
+         3.35059
         ]
        ],
        [
-        322.75746,
+        321.501955,
         [
-         4.90754,
-         1.39973,
-         1.18554
+         12.16054,
+         -9.23771,
+         3.33207
         ]
        ],
        [
-        322.85746,
+        321.535288,
         [
-         5.61324,
-         1.27183,
-         1.13783
+         12.22689,
+         -9.10019,
+         3.30958
         ]
        ],
        [
-        322.95746,
+        321.568621,
         [
-         6.23591,
-         1.15898,
-         1.09573
+         12.29308,
+         -8.93898,
+         3.28149
         ]
        ],
        [
-        323.05746,
+        321.601955,
         [
-         6.76213,
-         1.0636,
-         1.06015
+         12.3539,
+         -8.75634,
+         3.24755
         ]
        ],
        [
-        323.15746,
+        321.635288,
         [
-         7.18335,
-         0.98726,
-         1.03168
+         12.40479,
+         -8.55464,
+         3.2077
         ]
        ],
        [
-        323.25746,
+        321.668621,
         [
-         7.49689,
-         0.93044,
-         1.01048
+         12.44285,
+         -8.32993,
+         3.16061
         ]
        ],
        [
-        323.35746,
+        321.701955,
         [
-         7.7069,
-         0.89237,
-         0.99628
+         12.46373,
+         -8.08466,
+         3.10628
         ]
        ],
        [
-        323.45746,
+        321.735288,
         [
-         7.82533,
-         0.87091,
-         0.98827
+         12.46424,
+         -7.82491,
+         3.04574
         ]
        ],
        [
-        323.55746,
+        321.768621,
         [
-         7.87296,
-         0.86228,
-         0.98505
+         12.44222,
+         -7.5469,
+         2.97788
         ]
        ],
        [
-        323.65746,
+        321.801955,
         [
-         7.88029,
-         0.86095,
-         0.98456
+         12.39656,
+         -7.25717,
+         2.90415
         ]
        ],
        [
-        323.75746,
+        321.835288,
         [
-         7.88029,
-         0.86095,
-         0.98456
+         12.32654,
+         -6.95561,
+         2.82453
         ]
        ],
        [
-        323.85746,
+        321.868621,
         [
-         7.88029,
-         0.86095,
-         0.98456
+         12.23277,
+         -6.64575,
+         2.74002
         ]
        ],
        [
-        323.95746,
+        321.901955,
         [
-         7.88029,
-         0.86095,
-         0.98456
+         12.11546,
+         -6.32771,
+         2.6508
         ]
        ],
        [
-        324.05746,
+        321.935288,
         [
-         7.88029,
-         0.86095,
-         0.98456
+         11.97846,
+         -6.00899,
+         2.55918
         ]
        ],
        [
-        324.15746,
+        321.968621,
         [
-         7.88029,
-         0.86095,
-         0.98456
+         11.81952,
+         -5.68253,
+         2.46346
         ]
        ],
        [
-        324.25746,
+        322.001955,
         [
-         7.88029,
-         0.86095,
-         0.98456
+         11.64567,
+         -5.35976,
+         2.3672
         ]
        ],
        [
-        324.35746,
+        322.035288,
         [
-         7.88029,
-         0.86095,
-         0.98456
+         11.45435,
+         -5.03358,
+         2.26867
         ]
        ],
        [
-        324.45746,
+        322.068621,
         [
-         7.88029,
-         0.86095,
-         0.98456
+         11.24656,
+         -4.70424,
+         2.1683
         ]
        ],
        [
-        324.55746,
+        322.101955,
         [
-         7.88029,
-         0.86095,
-         0.98456
+         11.02886,
+         -4.37968,
+         2.06877
         ]
        ],
        [
-        324.65746,
+        322.135288,
         [
-         7.88029,
-         0.86095,
-         0.98456
+         10.8003,
+         -4.05642,
+         1.96946
         ]
        ],
        [
-        324.75746,
+        322.168621,
         [
-         7.88029,
-         0.86095,
-         0.98456
+         10.56223,
+         -3.73475,
+         1.87084
         ]
        ],
        [
-        324.85746,
+        322.201955,
         [
-         7.88029,
-         0.86095,
-         0.98456
+         10.31598,
+         -3.41493,
+         1.77343
         ]
        ],
        [
-        324.95746,
+        322.235288,
         [
-         7.88029,
-         0.86095,
-         0.98456
+         10.06279,
+         -3.09721,
+         1.67775
+        ]
+       ],
+       [
+        322.268621,
+        [
+         9.80733,
+         -2.78571,
+         1.58542
+        ]
+       ],
+       [
+        322.301955,
+        [
+         9.54744,
+         -2.47673,
+         1.49582
+        ]
+       ],
+       [
+        322.335288,
+        [
+         9.28784,
+         -2.17437,
+         1.41055
+        ]
+       ],
+       [
+        322.368621,
+        [
+         9.02596,
+         -1.87487,
+         1.32898
+        ]
+       ],
+       [
+        322.401955,
+        [
+         8.76268,
+         -1.57836,
+         1.25161
+        ]
+       ],
+       [
+        322.435288,
+        [
+         8.50276,
+         -1.2889,
+         1.17983
+        ]
+       ],
+       [
+        322.468621,
+        [
+         8.24715,
+         -1.0066,
+         1.11395
+        ]
+       ],
+       [
+        322.501955,
+        [
+         7.99264,
+         -0.72765,
+         1.05332
+        ]
+       ],
+       [
+        322.535288,
+        [
+         7.73985,
+         -0.45217,
+         0.99822
+        ]
+       ],
+       [
+        322.568621,
+        [
+         7.49346,
+         -0.1842,
+         0.94965
+        ]
+       ],
+       [
+        322.601955,
+        [
+         7.25403,
+         0.07614,
+         0.90759
+        ]
+       ],
+       [
+        322.635288,
+        [
+         7.01794,
+         0.33262,
+         0.87128
+        ]
+       ],
+       [
+        322.668621,
+        [
+         6.78967,
+         0.58117,
+         0.84128
+        ]
+       ],
+       [
+        322.701955,
+        [
+         6.56955,
+         0.82162,
+         0.81729
+        ]
+       ],
+       [
+        322.735288,
+        [
+         6.3537,
+         1.05773,
+         0.79846
+        ]
+       ],
+       [
+        322.768621,
+        [
+         6.14641,
+         1.28537,
+         0.78492
+        ]
+       ],
+       [
+        322.801955,
+        [
+         5.9437,
+         1.50828,
+         0.77578
+        ]
+       ],
+       [
+        322.835288,
+        [
+         5.75374,
+         1.71845,
+         0.77121
+        ]
+       ],
+       [
+        322.868621,
+        [
+         5.5644,
+         1.92741,
+         0.76973
+        ]
+       ],
+       [
+        322.901955,
+        [
+         5.38771,
+         2.12329,
+         0.77155
+        ]
+       ],
+       [
+        322.935288,
+        [
+         5.21558,
+         2.31375,
+         0.77561
+        ]
+       ],
+       [
+        322.968621,
+        [
+         5.04798,
+         2.49866,
+         0.78147
+        ]
+       ],
+       [
+        323.001955,
+        [
+         4.88873,
+         2.67404,
+         0.78868
+        ]
+       ],
+       [
+        323.035288,
+        [
+         4.73768,
+         2.83987,
+         0.79669
+        ]
+       ],
+       [
+        323.068621,
+        [
+         4.59088,
+         3.00001,
+         0.80512
+        ]
+       ],
+       [
+        323.101955,
+        [
+         4.45207,
+         3.15065,
+         0.81358
+        ]
+       ],
+       [
+        323.135288,
+        [
+         4.31743,
+         3.29573,
+         0.82192
+        ]
+       ],
+       [
+        323.168621,
+        [
+         4.18698,
+         3.43536,
+         0.83001
+        ]
+       ],
+       [
+        323.201955,
+        [
+         4.06804,
+         3.56211,
+         0.83746
+        ]
+       ],
+       [
+        323.235288,
+        [
+         3.94969,
+         3.6876,
+         0.84479
+        ]
+       ],
+       [
+        323.268621,
+        [
+         3.83927,
+         3.80449,
+         0.85173
+        ]
+       ],
+       [
+        323.301955,
+        [
+         3.73326,
+         3.91682,
+         0.85867
+        ]
+       ],
+       [
+        323.335288,
+        [
+         3.63525,
+         4.02107,
+         0.86547
+        ]
+       ],
+       [
+        323.368621,
+        [
+         3.54159,
+         4.12103,
+         0.8723
+        ]
+       ],
+       [
+        323.401955,
+        [
+         3.4522,
+         4.21674,
+         0.87908
+        ]
+       ],
+       [
+        323.435288,
+        [
+         3.36698,
+         4.30821,
+         0.88573
+        ]
+       ],
+       [
+        323.468621,
+        [
+         3.28919,
+         4.39185,
+         0.89191
+        ]
+       ],
+       [
+        323.501955,
+        [
+         3.21534,
+         4.47137,
+         0.89782
+        ]
+       ],
+       [
+        323.535288,
+        [
+         3.14534,
+         4.54679,
+         0.90342
+        ]
+       ],
+       [
+        323.568621,
+        [
+         3.0791,
+         4.61816,
+         0.90867
+        ]
+       ],
+       [
+        323.601955,
+        [
+         3.01984,
+         4.68199,
+         0.91328
+        ]
+       ],
+       [
+        323.635288,
+        [
+         2.9609,
+         4.74541,
+         0.91775
+        ]
+       ],
+       [
+        323.668621,
+        [
+         2.90877,
+         4.80142,
+         0.92157
+        ]
+       ],
+       [
+        323.701955,
+        [
+         2.85686,
+         4.85707,
+         0.92521
+        ]
+       ],
+       [
+        323.735288,
+        [
+         2.81163,
+         4.90546,
+         0.92823
+        ]
+       ],
+       [
+        323.768621,
+        [
+         2.76655,
+         4.95355,
+         0.93106
+        ]
+       ],
+       [
+        323.801955,
+        [
+         2.72804,
+         4.99451,
+         0.93331
+        ]
+       ],
+       [
+        323.835288,
+        [
+         2.68962,
+         5.03524,
+         0.9354
+        ]
+       ],
+       [
+        323.868621,
+        [
+         2.65769,
+         5.06898,
+         0.93699
+        ]
+       ],
+       [
+        323.901955,
+        [
+         2.62581,
+         5.10254,
+         0.93843
+        ]
+       ],
+       [
+        323.935288,
+        [
+         2.59717,
+         5.13259,
+         0.9396
+        ]
+       ],
+       [
+        323.968621,
+        [
+         2.57175,
+         5.15916,
+         0.94052
+        ]
+       ],
+       [
+        324.001955,
+        [
+         2.54636,
+         5.18561,
+         0.94133
+        ]
+       ],
+       [
+        324.035288,
+        [
+         2.52733,
+         5.20536,
+         0.94186
+        ]
+       ],
+       [
+        324.068621,
+        [
+         2.50832,
+         5.22503,
+         0.94231
+        ]
+       ],
+       [
+        324.101955,
+        [
+         2.48932,
+         5.24463,
+         0.94269
+        ]
+       ],
+       [
+        324.135288,
+        [
+         2.47666,
+         5.25765,
+         0.9429
+        ]
+       ],
+       [
+        324.168621,
+        [
+         2.46401,
+         5.27063,
+         0.94307
+        ]
+       ],
+       [
+        324.201955,
+        [
+         2.45136,
+         5.28358,
+         0.94321
+        ]
+       ],
+       [
+        324.235288,
+        [
+         2.44187,
+         5.29327,
+         0.94329
+        ]
+       ],
+       [
+        324.268621,
+        [
+         2.43555,
+         5.29972,
+         0.94333
+        ]
+       ],
+       [
+        324.301955,
+        [
+         2.42923,
+         5.30615,
+         0.94336
+        ]
+       ],
+       [
+        324.335288,
+        [
+         2.42291,
+         5.31258,
+         0.94338
+        ]
+       ],
+       [
+        324.368621,
+        [
+         2.41975,
+         5.31579,
+         0.94339
+        ]
+       ],
+       [
+        324.401955,
+        [
+         2.41975,
+         5.31579,
+         0.94339
+        ]
+       ],
+       [
+        324.435288,
+        [
+         2.41659,
+         5.319,
+         0.94339
+        ]
+       ],
+       [
+        324.468621,
+        [
+         2.41659,
+         5.319,
+         0.94339
+        ]
+       ],
+       [
+        324.501955,
+        [
+         2.41659,
+         5.319,
+         0.94339
+        ]
+       ],
+       [
+        324.535288,
+        [
+         2.41659,
+         5.319,
+         0.94339
+        ]
+       ],
+       [
+        324.568621,
+        [
+         2.41659,
+         5.319,
+         0.94339
+        ]
+       ],
+       [
+        324.601955,
+        [
+         2.41659,
+         5.319,
+         0.94339
+        ]
+       ],
+       [
+        324.635288,
+        [
+         2.41659,
+         5.319,
+         0.94339
+        ]
+       ],
+       [
+        324.668621,
+        [
+         2.41659,
+         5.319,
+         0.94339
+        ]
+       ],
+       [
+        324.701955,
+        [
+         2.41659,
+         5.319,
+         0.94339
+        ]
+       ],
+       [
+        324.735288,
+        [
+         2.41659,
+         5.319,
+         0.94339
+        ]
+       ],
+       [
+        324.768621,
+        [
+         2.41659,
+         5.319,
+         0.94339
+        ]
+       ],
+       [
+        324.801955,
+        [
+         2.41659,
+         5.319,
+         0.94339
+        ]
+       ],
+       [
+        324.835288,
+        [
+         2.41659,
+         5.319,
+         0.94339
+        ]
+       ],
+       [
+        324.868621,
+        [
+         2.41659,
+         5.319,
+         0.94339
+        ]
+       ],
+       [
+        324.901955,
+        [
+         2.41659,
+         5.319,
+         0.94339
+        ]
+       ],
+       [
+        324.935288,
+        [
+         2.41659,
+         5.319,
+         0.94339
+        ]
+       ],
+       [
+        324.968621,
+        [
+         2.41659,
+         5.319,
+         0.94339
+        ]
+       ],
+       [
+        324.996588,
+        [
+         2.41659,
+         5.319,
+         0.94339
         ]
        ]
       ]
@@ -9696,159 +12479,491 @@
         4047.935
        ],
        [
-        321.00746,
+        320.968621,
         4047.935
        ],
        [
-        321.25746,
+        321.001955,
         4047.935
        ],
        [
-        321.35746,
+        321.035288,
         4047.935
        ],
        [
-        321.45746,
+        321.068621,
         4047.935
        ],
        [
-        321.55746,
+        321.101955,
         4047.935
        ],
        [
-        321.65746,
+        321.135288,
         4047.935
        ],
        [
-        321.75746,
+        321.168621,
         4047.935
        ],
        [
-        321.85746,
+        321.201955,
         4047.935
        ],
        [
-        321.95746,
+        321.235288,
         4047.935
        ],
        [
-        322.05746,
+        321.268621,
         4047.935
        ],
        [
-        322.15746,
+        321.301955,
         4047.935
        ],
        [
-        322.25746,
+        321.335288,
         4047.935
        ],
        [
-        322.35746,
+        321.368621,
         4047.935
        ],
        [
-        322.45746,
+        321.401955,
         4047.935
        ],
        [
-        322.55746,
+        321.435288,
         4047.935
        ],
        [
-        322.65746,
+        321.468621,
         4047.935
        ],
        [
-        322.75746,
+        321.501955,
         4047.935
        ],
        [
-        322.85746,
+        321.535288,
         4047.935
        ],
        [
-        322.95746,
+        321.568621,
         4047.935
        ],
        [
-        323.05746,
+        321.601955,
         4047.935
        ],
        [
-        323.15746,
+        321.635288,
         4047.935
        ],
        [
-        323.25746,
+        321.668621,
         4047.935
        ],
        [
-        323.35746,
+        321.701955,
         4047.935
        ],
        [
-        323.45746,
+        321.735288,
         4047.935
        ],
        [
-        323.55746,
+        321.768621,
         4047.935
        ],
        [
-        323.65746,
+        321.801955,
         4047.935
        ],
        [
-        323.75746,
+        321.835288,
         4047.935
        ],
        [
-        323.85746,
+        321.868621,
         4047.935
        ],
        [
-        323.95746,
+        321.901955,
         4047.935
        ],
        [
-        324.05746,
+        321.935288,
         4047.935
        ],
        [
-        324.15746,
+        321.968621,
         4047.935
        ],
        [
-        324.25746,
+        322.001955,
         4047.935
        ],
        [
-        324.35746,
+        322.035288,
         4047.935
        ],
        [
-        324.45746,
+        322.068621,
         4047.935
        ],
        [
-        324.55746,
+        322.101955,
         4047.935
        ],
        [
-        324.65746,
+        322.135288,
         4047.935
        ],
        [
-        324.75746,
+        322.168621,
         4047.935
        ],
        [
-        324.85746,
+        322.201955,
         4047.935
        ],
        [
-        324.95746,
+        322.235288,
+        4047.935
+       ],
+       [
+        322.268621,
+        4047.935
+       ],
+       [
+        322.301955,
+        4047.935
+       ],
+       [
+        322.335288,
+        4047.935
+       ],
+       [
+        322.368621,
+        4047.935
+       ],
+       [
+        322.401955,
+        4047.935
+       ],
+       [
+        322.435288,
+        4047.935
+       ],
+       [
+        322.468621,
+        4047.935
+       ],
+       [
+        322.501955,
+        4047.935
+       ],
+       [
+        322.535288,
+        4047.935
+       ],
+       [
+        322.568621,
+        4047.935
+       ],
+       [
+        322.601955,
+        4047.935
+       ],
+       [
+        322.635288,
+        4047.935
+       ],
+       [
+        322.668621,
+        4047.935
+       ],
+       [
+        322.701955,
+        4047.935
+       ],
+       [
+        322.735288,
+        4047.935
+       ],
+       [
+        322.768621,
+        4047.935
+       ],
+       [
+        322.801955,
+        4047.935
+       ],
+       [
+        322.835288,
+        4047.935
+       ],
+       [
+        322.868621,
+        4047.935
+       ],
+       [
+        322.901955,
+        4047.935
+       ],
+       [
+        322.935288,
+        4047.935
+       ],
+       [
+        322.968621,
+        4047.935
+       ],
+       [
+        323.001955,
+        4047.935
+       ],
+       [
+        323.035288,
+        4047.935
+       ],
+       [
+        323.068621,
+        4047.935
+       ],
+       [
+        323.101955,
+        4047.935
+       ],
+       [
+        323.135288,
+        4047.935
+       ],
+       [
+        323.168621,
+        4047.935
+       ],
+       [
+        323.201955,
+        4047.935
+       ],
+       [
+        323.235288,
+        4047.935
+       ],
+       [
+        323.268621,
+        4047.935
+       ],
+       [
+        323.301955,
+        4047.935
+       ],
+       [
+        323.335288,
+        4047.935
+       ],
+       [
+        323.368621,
+        4047.935
+       ],
+       [
+        323.401955,
+        4047.935
+       ],
+       [
+        323.435288,
+        4047.935
+       ],
+       [
+        323.468621,
+        4047.935
+       ],
+       [
+        323.501955,
+        4047.935
+       ],
+       [
+        323.535288,
+        4047.935
+       ],
+       [
+        323.568621,
+        4047.935
+       ],
+       [
+        323.601955,
+        4047.935
+       ],
+       [
+        323.635288,
+        4047.935
+       ],
+       [
+        323.668621,
+        4047.935
+       ],
+       [
+        323.701955,
+        4047.935
+       ],
+       [
+        323.735288,
+        4047.935
+       ],
+       [
+        323.768621,
+        4047.935
+       ],
+       [
+        323.801955,
+        4047.935
+       ],
+       [
+        323.835288,
+        4047.935
+       ],
+       [
+        323.868621,
+        4047.935
+       ],
+       [
+        323.901955,
+        4047.935
+       ],
+       [
+        323.935288,
+        4047.935
+       ],
+       [
+        323.968621,
+        4047.935
+       ],
+       [
+        324.001955,
+        4047.935
+       ],
+       [
+        324.035288,
+        4047.935
+       ],
+       [
+        324.068621,
+        4047.935
+       ],
+       [
+        324.101955,
+        4047.935
+       ],
+       [
+        324.135288,
+        4047.935
+       ],
+       [
+        324.168621,
+        4047.935
+       ],
+       [
+        324.201955,
+        4047.935
+       ],
+       [
+        324.235288,
+        4047.935
+       ],
+       [
+        324.268621,
+        4047.935
+       ],
+       [
+        324.301955,
+        4047.935
+       ],
+       [
+        324.335288,
+        4047.935
+       ],
+       [
+        324.368621,
+        4047.935
+       ],
+       [
+        324.401955,
+        4047.935
+       ],
+       [
+        324.435288,
+        4047.935
+       ],
+       [
+        324.468621,
+        4047.935
+       ],
+       [
+        324.501955,
+        4047.935
+       ],
+       [
+        324.535288,
+        4047.935
+       ],
+       [
+        324.568621,
+        4047.935
+       ],
+       [
+        324.601955,
+        4047.935
+       ],
+       [
+        324.635288,
+        4047.935
+       ],
+       [
+        324.668621,
+        4047.935
+       ],
+       [
+        324.701955,
+        4047.935
+       ],
+       [
+        324.735288,
+        4047.935
+       ],
+       [
+        324.768621,
+        4047.935
+       ],
+       [
+        324.801955,
+        4047.935
+       ],
+       [
+        324.835288,
+        4047.935
+       ],
+       [
+        324.868621,
+        4047.935
+       ],
+       [
+        324.901955,
+        4047.935
+       ],
+       [
+        324.935288,
+        4047.935
+       ],
+       [
+        324.968621,
+        4047.935
+       ],
+       [
+        324.996588,
         4047.935
        ]
       ]
@@ -10004,273 +13119,854 @@
         ]
        ],
        [
-        321.00746,
+        320.968621,
         [
          640,
          247.146
         ]
        ],
        [
-        321.25746,
+        321.001955,
         [
          640,
          247.146
         ]
        ],
        [
-        321.35746,
+        321.035288,
         [
          640,
-         247.223
+         247.146
         ]
        ],
        [
-        321.45746,
+        321.068621,
         [
          640,
-         247.72
+         247.146
         ]
        ],
        [
-        321.55746,
+        321.101955,
         [
          640,
-         248.958
+         247.146
         ]
        ],
        [
-        321.65746,
+        321.135288,
         [
          640,
-         251.152
+         247.146
         ]
        ],
        [
-        321.75746,
+        321.168621,
         [
          640,
-         254.427
+         247.146
         ]
        ],
        [
-        321.85746,
+        321.201955,
         [
          640,
-         258.828
+         247.146
         ]
        ],
        [
-        321.95746,
+        321.235288,
         [
          640,
-         264.326
+         247.146
         ]
        ],
        [
-        322.05746,
+        321.268621,
         [
          640,
-         270.831
+         247.146
         ]
        ],
        [
-        322.15746,
+        321.301955,
         [
          640,
-         278.204
+         247.146
         ]
        ],
        [
-        322.25746,
+        321.335288,
         [
          640,
-         286.263
+         247.146
         ]
        ],
        [
-        322.35746,
+        321.368621,
         [
          640,
-         294.797
+         247.147
         ]
        ],
        [
-        322.45746,
+        321.401955,
         [
          640,
-         303.573
+         247.148
         ]
        ],
        [
-        322.55746,
+        321.435288,
         [
          640,
-         312.349
+         247.149
         ]
        ],
        [
-        322.65746,
+        321.468621,
         [
          640,
-         320.883
+         247.153
         ]
        ],
        [
-        322.75746,
+        321.501955,
         [
          640,
-         328.942
+         247.159
         ]
        ],
        [
-        322.85746,
+        321.535288,
         [
          640,
-         336.315
+         247.17
         ]
        ],
        [
-        322.95746,
+        321.568621,
         [
          640,
-         342.82
+         247.187
         ]
        ],
        [
-        323.05746,
+        321.601955,
         [
          640,
-         348.318
+         247.214
         ]
        ],
        [
-        323.15746,
+        321.635288,
         [
          640,
-         352.719
+         247.255
         ]
        ],
        [
-        323.25746,
+        321.668621,
         [
          640,
-         355.994
+         247.315
         ]
        ],
        [
-        323.35746,
+        321.701955,
         [
          640,
-         358.188
+         247.402
         ]
        ],
        [
-        323.45746,
+        321.735288,
         [
          640,
-         359.426
+         247.523
         ]
        ],
        [
-        323.55746,
+        321.768621,
         [
          640,
-         359.923
+         247.689
         ]
        ],
        [
-        323.65746,
+        321.801955,
+        [
+         640,
+         247.912
+        ]
+       ],
+       [
+        321.835288,
+        [
+         640,
+         248.204
+        ]
+       ],
+       [
+        321.868621,
+        [
+         640,
+         248.583
+        ]
+       ],
+       [
+        321.901955,
+        [
+         640,
+         249.064
+        ]
+       ],
+       [
+        321.935288,
+        [
+         640,
+         249.667
+        ]
+       ],
+       [
+        321.968621,
+        [
+         640,
+         250.412
+        ]
+       ],
+       [
+        322.001955,
+        [
+         640,
+         251.318
+        ]
+       ],
+       [
+        322.035288,
+        [
+         640,
+         252.408
+        ]
+       ],
+       [
+        322.068621,
+        [
+         640,
+         253.701
+        ]
+       ],
+       [
+        322.101955,
+        [
+         640,
+         255.219
+        ]
+       ],
+       [
+        322.135288,
+        [
+         640,
+         256.979
+        ]
+       ],
+       [
+        322.168621,
+        [
+         640,
+         258.998
+        ]
+       ],
+       [
+        322.201955,
+        [
+         640,
+         261.29
+        ]
+       ],
+       [
+        322.235288,
+        [
+         640,
+         263.863
+        ]
+       ],
+       [
+        322.268621,
+        [
+         640,
+         266.726
+        ]
+       ],
+       [
+        322.301955,
+        [
+         640,
+         269.877
+        ]
+       ],
+       [
+        322.335288,
+        [
+         640,
+         273.314
+        ]
+       ],
+       [
+        322.368621,
+        [
+         640,
+         277.025
+        ]
+       ],
+       [
+        322.401955,
+        [
+         640,
+         280.995
+        ]
+       ],
+       [
+        322.435288,
+        [
+         640,
+         285.202
+        ]
+       ],
+       [
+        322.468621,
+        [
+         640,
+         289.619
+        ]
+       ],
+       [
+        322.501955,
+        [
+         640,
+         294.212
+        ]
+       ],
+       [
+        322.535288,
+        [
+         640,
+         298.943
+        ]
+       ],
+       [
+        322.568621,
+        [
+         640,
+         303.769
+        ]
+       ],
+       [
+        322.601955,
+        [
+         640,
+         308.644
+        ]
+       ],
+       [
+        322.635288,
+        [
+         640,
+         313.518
+        ]
+       ],
+       [
+        322.668621,
+        [
+         640,
+         318.341
+        ]
+       ],
+       [
+        322.701955,
+        [
+         640,
+         323.063
+        ]
+       ],
+       [
+        322.735288,
+        [
+         640,
+         327.634
+        ]
+       ],
+       [
+        322.768621,
+        [
+         640,
+         332.006
+        ]
+       ],
+       [
+        322.801955,
+        [
+         640,
+         336.134
+        ]
+       ],
+       [
+        322.835288,
+        [
+         640,
+         339.981
+        ]
+       ],
+       [
+        322.868621,
+        [
+         640,
+         343.511
+        ]
+       ],
+       [
+        322.901955,
+        [
+         640,
+         346.701
+        ]
+       ],
+       [
+        322.935288,
+        [
+         640,
+         349.529
+        ]
+       ],
+       [
+        322.968621,
+        [
+         640,
+         351.987
+        ]
+       ],
+       [
+        323.001955,
+        [
+         640,
+         354.074
+        ]
+       ],
+       [
+        323.035288,
+        [
+         640,
+         355.795
+        ]
+       ],
+       [
+        323.068621,
+        [
+         640,
+         357.169
+        ]
+       ],
+       [
+        323.101955,
+        [
+         640,
+         358.22
+        ]
+       ],
+       [
+        323.135288,
+        [
+         640,
+         358.98
+        ]
+       ],
+       [
+        323.168621,
+        [
+         640,
+         359.49
+        ]
+       ],
+       [
+        323.201955,
+        [
+         640,
+         359.795
+        ]
+       ],
+       [
+        323.235288,
+        [
+         640,
+         359.945
+        ]
+       ],
+       [
+        323.268621,
+        [
+         640,
+         359.995
+        ]
+       ],
+       [
+        323.301955,
         [
          640,
          360.0
         ]
        ],
        [
-        323.75746,
+        323.335288,
         [
          640,
          360.0
         ]
        ],
        [
-        323.85746,
+        323.368621,
         [
          640,
          360.0
         ]
        ],
        [
-        323.95746,
+        323.401955,
         [
          640,
          360.0
         ]
        ],
        [
-        324.05746,
+        323.435288,
         [
          640,
          360.0
         ]
        ],
        [
-        324.15746,
+        323.468621,
         [
          640,
          360.0
         ]
        ],
        [
-        324.25746,
+        323.501955,
         [
          640,
          360.0
         ]
        ],
        [
-        324.35746,
+        323.535288,
         [
          640,
          360.0
         ]
        ],
        [
-        324.45746,
+        323.568621,
         [
          640,
          360.0
         ]
        ],
        [
-        324.55746,
+        323.601955,
         [
          640,
          360.0
         ]
        ],
        [
-        324.65746,
+        323.635288,
         [
          640,
          360.0
         ]
        ],
        [
-        324.75746,
+        323.668621,
         [
          640,
          360.0
         ]
        ],
        [
-        324.85746,
+        323.701955,
         [
          640,
          360.0
         ]
        ],
        [
-        324.95746,
+        323.735288,
+        [
+         640,
+         360.0
+        ]
+       ],
+       [
+        323.768621,
+        [
+         640,
+         360.0
+        ]
+       ],
+       [
+        323.801955,
+        [
+         640,
+         360.0
+        ]
+       ],
+       [
+        323.835288,
+        [
+         640,
+         360.0
+        ]
+       ],
+       [
+        323.868621,
+        [
+         640,
+         360.0
+        ]
+       ],
+       [
+        323.901955,
+        [
+         640,
+         360.0
+        ]
+       ],
+       [
+        323.935288,
+        [
+         640,
+         360.0
+        ]
+       ],
+       [
+        323.968621,
+        [
+         640,
+         360.0
+        ]
+       ],
+       [
+        324.001955,
+        [
+         640,
+         360.0
+        ]
+       ],
+       [
+        324.035288,
+        [
+         640,
+         360.0
+        ]
+       ],
+       [
+        324.068621,
+        [
+         640,
+         360.0
+        ]
+       ],
+       [
+        324.101955,
+        [
+         640,
+         360.0
+        ]
+       ],
+       [
+        324.135288,
+        [
+         640,
+         360.0
+        ]
+       ],
+       [
+        324.168621,
+        [
+         640,
+         360.0
+        ]
+       ],
+       [
+        324.201955,
+        [
+         640,
+         360.0
+        ]
+       ],
+       [
+        324.235288,
+        [
+         640,
+         360.0
+        ]
+       ],
+       [
+        324.268621,
+        [
+         640,
+         360.0
+        ]
+       ],
+       [
+        324.301955,
+        [
+         640,
+         360.0
+        ]
+       ],
+       [
+        324.335288,
+        [
+         640,
+         360.0
+        ]
+       ],
+       [
+        324.368621,
+        [
+         640,
+         360.0
+        ]
+       ],
+       [
+        324.401955,
+        [
+         640,
+         360.0
+        ]
+       ],
+       [
+        324.435288,
+        [
+         640,
+         360.0
+        ]
+       ],
+       [
+        324.468621,
+        [
+         640,
+         360.0
+        ]
+       ],
+       [
+        324.501955,
+        [
+         640,
+         360.0
+        ]
+       ],
+       [
+        324.535288,
+        [
+         640,
+         360.0
+        ]
+       ],
+       [
+        324.568621,
+        [
+         640,
+         360.0
+        ]
+       ],
+       [
+        324.601955,
+        [
+         640,
+         360.0
+        ]
+       ],
+       [
+        324.635288,
+        [
+         640,
+         360.0
+        ]
+       ],
+       [
+        324.668621,
+        [
+         640,
+         360.0
+        ]
+       ],
+       [
+        324.701955,
+        [
+         640,
+         360.0
+        ]
+       ],
+       [
+        324.735288,
+        [
+         640,
+         360.0
+        ]
+       ],
+       [
+        324.768621,
+        [
+         640,
+         360.0
+        ]
+       ],
+       [
+        324.801955,
+        [
+         640,
+         360.0
+        ]
+       ],
+       [
+        324.835288,
+        [
+         640,
+         360.0
+        ]
+       ],
+       [
+        324.868621,
+        [
+         640,
+         360.0
+        ]
+       ],
+       [
+        324.901955,
+        [
+         640,
+         360.0
+        ]
+       ],
+       [
+        324.935288,
+        [
+         640,
+         360.0
+        ]
+       ],
+       [
+        324.968621,
+        [
+         640,
+         360.0
+        ]
+       ],
+       [
+        324.996588,
         [
          640,
          360.0
@@ -10279,8 +13975,7 @@
       ]
      }
     },
-    "why_u4fix": "U4-FIX-0450 (Hadi 2026-12-20 04:04-04:12): B048 keys appended: one continuous eased move from the held B039-B047 pose, truck right along the table (smootherstep 0.30-2.70 s) overlapped with a log-distance push into the computer screen (1.20-3.75 s), hold; no cut, no image swaps. Target = screen dot of the computer sprite; centre eases to frame centre so the dot lands where U5 B049 starts.",
-    "why_u4fix_r2": "U4-FIX-0450 r2 (review U4-FIX-0450-r1 FAIL 72 + REVERDICT U4-B048-R15): keys recomputed for the right-side render; push ends with the screen ~1.2x frame width (r1 #8: stopped at ~80% with bezel), same single eased move"
+    "why_u4one": "U4 stretch 1 (Hadi 2026-12-20 13:53/13:56/13:59/14:03, R-U4-ONE-SCENE, R-MOTION-LEVEL): ONE camera move authored as Blender camera keyframes in scratch/u4-one/blend/u4one_scene.py (truck right along the table, then onto the screen normal of the ChatGPT CRT and in until the glass fills the frame) and read back per film frame (30 fps) from the evaluated Blender camera; the same camera renders the CRT (node b048-crt), so player-drawn room/map and the CRT stay registered. Held pose until B048 \"Let's\"+0.10 s, eased (smootherstep) to rest 3.60 s later; dot lands at (640,360) r30 = U5 B049 first frame."
    },
    "points": {
     "sbBase": {
