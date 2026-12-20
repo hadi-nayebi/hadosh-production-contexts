@@ -2175,7 +2175,7 @@
    "source": "Hadi 2026-12-16 12:40",
    "where": "plan/gap_reviews/README.md",
    "status": "PARTIAL",
-   "evidence": "rechecked 2026-12-19 10:36 fresh git 00ae525417 (glossary_link since 14:42Z no failures, PIPELINE.md stale 11:54Z claimable2 noema/0 ravi awaiting3 stars58/505, no new Hadi msg HADI_SHARED last 22:41, C208 anchor hole noted n-3155), status holds; rechecked 2026-12-19 11:36 fresh git ba506564f6 (glossary_link since 15:36Z no failures, PIPELINE.md stale 11:54Z claimable2 noema/0 ravi awaiting3 stars58/505, no new Hadi message in HADI_SHARED), status holds; rechecked 2026-12-19 16:36 fresh git 4925b26897d (glossary_link since 20:36Z no failures, demand ready 0+0 running 0/0 waiting-review 4+4 stars 58, census 16:33 Ravi 16 whole-video 27.2%), status holds; rechecked 2026-12-19 23:40 fresh git jobs 5efbc18dc30 next c5ce4870dde polish ab13d56cd9a dash 3835dd92dba, glossary_link no failures since 03:36Z, stays PARTIAL",
+   "evidence": "2026-12-20 GAP-10 written+landed GAP10-0120 batch bdaee53ae41 plan/gap_reviews/GAP-10.md decision 0 new types; PARTIAL both-leads form impossible Noema stopped, Ravi-only substituted, next trigger graduated=20",
    "aliases": "",
    "id": "C158",
    "spec_rules": [
@@ -2184,7 +2184,7 @@
    "spec_prove": {
     "R-37": "CATALOG GAP REVIEW DUE prints at 10"
    },
-   "last_checked": "2026-12-19T23:44"
+   "last_checked": "2026-12-20T01:21"
   },
   {
    "term": "Skill",

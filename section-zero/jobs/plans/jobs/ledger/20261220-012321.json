@@ -1,0 +1,19 @@
+[
+ {
+  "job_id": "GAP10-0122",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "close A-1442 GAP-10 landed; C158 evidence refreshed PARTIAL Ravi-only",
+  "enqueued_at": 1797747713.633004
+ }
+]

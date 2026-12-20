@@ -11258,3 +11258,5 @@
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-20T06:12:19Z"}
 {"ev": "close", "id": "A-1605", "evidence": "cron-align applied 2026-12-20 01:05 EST: all 5 wakeup bodies rewritten (sprint/dashboard/manifesto/deviation/spec-gap), sz-prod-lane-tldr + sz-gaps-lane disabled, gate patch GATEPATCH-0100 batch dfc11b703e9, multitask gate 30/30; ETA step added to dashboard 01:13", "ts": "2026-12-20T06:17:39Z"}
 {"ev": "close", "id": "A-1570", "evidence": "HADI-GATED (context/units/unit-09/PROMPTS.md): no U9 PDF rebuild until Hadi confirms ness-ride sketch round 3, sketch worker running, rebuild3 scored 54 shown 2026-12-19 23:52 EST; builder spawns on his confirmation, not worker-closable", "ts": "2026-12-20T06:19:21Z"}
+{"ev": "close", "id": "A-1442", "evidence": "GAP10-0120 plan/gap_reviews/GAP-10.md landed muse/sz-jobs batch bdaee53ae41 fresh-fetch byte-identical; graduated=11 review Ravi-only, decision 0 new types, next at 20", "ts": "2026-12-20T06:21:28Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-20T06:22:49Z"}
