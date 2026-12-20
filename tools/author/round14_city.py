@@ -27,7 +27,7 @@ for pl in W['plates']:
 if not any(pl['id'] == 'facade_w' for pl in W['plates']):
     base = next(pl for pl in W['plates'] if pl['id'] == 'facade')
     fw = dict(base); fw['id'] = 'facade_w'; fw['asset'] = 'hero_facade_warm'; fw['at'] = [base['at'][0], base['at'][1], base['at'][2] + 0.02]
-    fw['opacity'] = [[0, 0], ["@power.Electricity", 0], ["@power.energy:end", 1, "inout"]]
+    fw['opacity'] = [[0, 0], ["@power.electron", 0], ["@power.energy:end", 1, "inout"]]
     fw['why'] = ("round 15 (r14 review B3 fix 4: the blue-grey shop facade stood beside the rendered plaster city at 56.5-58.5 s): the same facade in "
                  "the rendered street's plaster tone, 2 cm in front, fading in over 'Electricity became a general kind of energy' as the street's light changes, "
                  "so from 55 s the shop building is one more block of the same street")
@@ -41,7 +41,7 @@ for pl in W['plates']:
         pl['opacity_why'] = "round 15: from 55 s the 2017 study is part of the rendered backdrop (tools/blender/room2017.py), so the engine's own room plates step aside; the page plates stay, drawn over it"
 # round 15 (Hadi, Dec 19: "your background, where the scene is being developed, and the visual assets that are the characters of the scene
 # ... should not be competing"): the figure-ground rule, one grade for the whole place (engine/world.js STAGE), none for the characters
-W['stage'] = {"saturation": 0.38, "contrast": 0.45, "mid": "#4a4258", "knee": 0.30, "kneeSlope": 0.15, "soften": [[0, 2.6], ["@stream.Tokens", 2.6], ["@stream.Tokens+1.2", 3.0, "sine"], ["@minds:end+0.85", 3.0], ["@minds:end+0.851", 2.6, "hold"], ["@hope.People", 2.6], ["@hope.hoped", 3.6, "sine"], ["@named.They", 3.6], ["@named.learn", 2.8, "sine"]],
+W['stage'] = {"saturation": 0.38, "contrast": 0.45, "mid": "#4a4258", "knee": 0.30, "kneeSlope": 0.15, "soften": [[0, 2.6], ["@stream.token", 2.6], ["@stream.token+1.2", 3.0, "sine"], ["@minds:end+0.85", 3.0], ["@minds:end+0.851", 2.6, "hold"], ["@hope.By", 2.6], ["@hope.long", 3.6, "sine"], ["@named.The", 3.6], ["@named.learn", 2.8, "sine"]],
   "soften_why": "round 15 (stills at 63-68 s: over the wide city the lit window grid was the busiest texture in frame, under the two captions and the stream): 3.0 from 'Tokens' to the cut (3.4 turned the windows into visible blocks), so the city reads as light, not specks, while the act's last captions are read, and back to 2.6 on the cut into the study; a mip bias on the rendered backdrop (2.6: about a sixth of its detail, so window grids read as light on walls, not as specks); 3.6 while the page is read in the study, so the room falls out of focus behind the page the way a lens would, and 2.8 when the room itself is shown whole",
   "why": ("figure and ground: everything that is the place (sky, ground, city, the rendered city and study, every plate not marked figure) "
           "keeps 38% of its saturation, its values pulled to 45% of their distance from one dusk mid tone, and highlights above 0.30 linear rise at 15% "
@@ -53,7 +53,7 @@ for pl in W['plates']:
         pl['figure'] = True
         pl['figure_why'] = "round 15: a character of its shot (the page being written; the shop room whose job is shown), so it is never graded with the place"
 LG = W['city']['lights']
-LG['gain'] = [[0, 0.12], ["@power.Electricity", 0.12], ["@power.energy:end", 0.45, "inout"], ["@power.factory:end", 0.45], ["@stream.stream:end", 0.12, "sine"]]
+LG['gain'] = [[0, 0.12], ["@power.electron", 0.12], ["@power.energy:end", 0.45, "inout"], ["@power.energy:end", 0.45], ["@stream.stream:end", 0.12, "sine"]]
 LG['gain_why'] = ("round 15 (figure and ground): the street lights are a character only while electricity is the subject, so they rise to 0.45 over "
                   "'Electricity became a general kind of energy' and hold while it lights rooms and runs factories; the rest of the film they are part of "
                   "the place at 0.12 (was 0.25 and 0.3), a quiet row of lamps instead of blue dots across every street")

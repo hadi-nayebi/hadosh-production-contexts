@@ -56,7 +56,7 @@
     -260
    ],
    "in": {
-    "at": "@growth.In",
+    "at": "@growth.Its",
     "dur": "std",
     "preset": "fade"
    },
@@ -260,7 +260,7 @@
     "preset": "fade"
    },
    "out": {
-    "at": "@google.just-0.05",
+    "at": "@google.alone-0.05",
     "dur": 0.3
    },
    "pinned": [
@@ -303,7 +303,7 @@
     "preset": "fade"
    },
    "out": {
-    "at": "@google.just-0.05",
+    "at": "@google.alone-0.05",
     "dur": 0.3
    },
    "pinned": [
@@ -346,7 +346,7 @@
     "preset": "fade"
    },
    "out": {
-    "at": "@google.just-0.05",
+    "at": "@google.alone-0.05",
     "dur": 0.3
    },
    "pinned": [
@@ -453,7 +453,7 @@
     "preset": "fade"
    },
    "out": {
-    "at": "@google.just-0.05",
+    "at": "@google.alone-0.05",
     "dur": 0.3
    },
    "pinned": [
@@ -496,7 +496,7 @@
     "preset": "fade"
    },
    "out": {
-    "at": "@google.just-0.05",
+    "at": "@google.alone-0.05",
     "dur": 0.3
    },
    "pinned": [
@@ -560,7 +560,7 @@
     "preset": "fade"
    },
    "out": {
-    "at": "@google.just-0.05",
+    "at": "@google.alone-0.05",
     "dur": 0.3
    },
    "pinned": [

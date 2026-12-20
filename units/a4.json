@@ -4,7 +4,7 @@
  "chapter": "The series",
  "time": [
   "@series:start",
-  155.5
+  153.2
  ],
  "children": [
   {
@@ -21,7 +21,7 @@
     "preset": "rise"
    },
    "out": {
-    "at": 131.673,
+    "at": 130.996,
     "dur": "std"
    },
    "pinned": [
@@ -95,7 +95,7 @@
       0,
       -62
      ],
-     "text": "predicting a word",
+     "text": "predicting the next word",
      "style": {
       "align": "center"
      },
@@ -105,307 +105,7 @@
      }
     }
    ],
-   "why": "S26: 'predicting a word', anchored on the river at the year it became common (the first GPT (June 2018) was trained only to predict the next word). The river is the film's time line, 111 m per year; the words stand one row above the line, next to their own dot"
-  },
-  {
-   "type": "pin",
-   "id": "st2",
-   "at3d": [
-    -11.11,
-    9.0,
-    0.0
-   ],
-   "in": {
-    "at": "@series.writing",
-    "dur": "std",
-    "preset": "rise"
-   },
-   "out": {
-    "at": 132.999,
-    "dur": "std"
-   },
-   "pinned": [
-    {
-     "type": "rect",
-     "box": [
-      -24,
-      -24,
-      48,
-      48
-     ],
-     "radius": 24,
-     "fill": "rgba(255,207,122,0.40)",
-     "shadow": [
-      "rgba(255,190,100,0.55)",
-      26,
-      0
-     ],
-     "tracks": {
-      "opacity": [
-       [
-        0,
-        0
-       ],
-       [
-        "@series.writing",
-        0
-       ],
-       [
-        "@series.writing+0.25",
-        1,
-        "out"
-       ],
-       [
-        "@series.writing+1.6",
-        0.2,
-        "inout"
-       ]
-      ]
-     },
-     "why": "round 10 (r9 review B4): the river lights at the stage's year as it is named, a soft honey glow that swells and settles, so each stage is an event on the line, not text fading onto a still one"
-    },
-    {
-     "type": "rect",
-     "box": [
-      -8,
-      -8,
-      16,
-      16
-     ],
-     "radius": 8,
-     "fill": "#e9bb7f",
-     "why": "a small honey dot on the river marks the stage's year"
-    },
-    {
-     "type": "rect",
-     "box": [
-      -2,
-      8,
-      4,
-      34
-     ],
-     "radius": 2,
-     "fill": "rgba(233,187,127,0.55)",
-     "why": "a 4 px honey stem from the dot to the word (secondary-stroke minimum), at half strength so it joins without competing with the words"
-    },
-    {
-     "type": "text",
-     "tier": "must",
-     "at": [
-      0,
-      88
-     ],
-     "text": "writing",
-     "style": {
-      "align": "center"
-     },
-     "backing": {
-      "fill": "rgba(22,18,30,0.64)",
-      "feather": 40.5
-     }
-    }
-   ],
-   "why": "S26: 'writing', anchored on the river at the year it became common (GPT-2 (February 2019) and GPT-3 (2020) wrote whole passages). The river is the film's time line, 111 m per year; the words stand one row below the line, next to their own dot"
-  },
-  {
-   "type": "pin",
-   "id": "st3",
-   "at3d": [
-    355.56,
-    9.0,
-    0.0
-   ],
-   "in": {
-    "at": "@series.conversation",
-    "dur": "std",
-    "preset": "rise"
-   },
-   "out": {
-    "at": "@along.Along+0.3",
-    "dur": "std"
-   },
-   "pinned": [
-    {
-     "type": "rect",
-     "box": [
-      -24,
-      -24,
-      48,
-      48
-     ],
-     "radius": 24,
-     "fill": "rgba(255,207,122,0.40)",
-     "shadow": [
-      "rgba(255,190,100,0.55)",
-      26,
-      0
-     ],
-     "tracks": {
-      "opacity": [
-       [
-        0,
-        0
-       ],
-       [
-        "@series.conversation",
-        0
-       ],
-       [
-        "@series.conversation+0.25",
-        1,
-        "out"
-       ],
-       [
-        "@series.conversation+1.6",
-        0.2,
-        "inout"
-       ]
-      ]
-     },
-     "why": "round 10 (r9 review B4): the river lights at the stage's year as it is named, a soft honey glow that swells and settles, so each stage is an event on the line, not text fading onto a still one"
-    },
-    {
-     "type": "rect",
-     "box": [
-      -8,
-      -8,
-      16,
-      16
-     ],
-     "radius": 8,
-     "fill": "#e9bb7f",
-     "why": "a small honey dot on the river marks the stage's year"
-    },
-    {
-     "type": "rect",
-     "box": [
-      -2,
-      -44,
-      4,
-      36
-     ],
-     "radius": 2,
-     "fill": "rgba(233,187,127,0.55)",
-     "why": "a 4 px honey stem from the dot to the word (secondary-stroke minimum), at half strength so it joins without competing with the words"
-    },
-    {
-     "type": "text",
-     "tier": "must",
-     "at": [
-      0,
-      -62
-     ],
-     "text": "conversation",
-     "style": {
-      "align": "center"
-     },
-     "backing": {
-      "fill": "rgba(22,18,30,0.64)",
-      "feather": 40.5
-     }
-    }
-   ],
-   "why": "S26: 'conversation', anchored on the river at the year it became common (ChatGPT (November 2022) made it a conversation). The river is the film's time line, 111 m per year; the words stand one row above the line, next to their own dot"
-  },
-  {
-   "type": "pin",
-   "id": "st4",
-   "at3d": [
-    455.56,
-    9.0,
-    0.0
-   ],
-   "in": {
-    "at": "@series.using",
-    "dur": "std",
-    "preset": "rise"
-   },
-   "out": {
-    "at": "@along.Along+0.3",
-    "dur": "std"
-   },
-   "pinned": [
-    {
-     "type": "rect",
-     "box": [
-      -24,
-      -24,
-      48,
-      48
-     ],
-     "radius": 24,
-     "fill": "rgba(255,207,122,0.40)",
-     "shadow": [
-      "rgba(255,190,100,0.55)",
-      26,
-      0
-     ],
-     "tracks": {
-      "opacity": [
-       [
-        0,
-        0
-       ],
-       [
-        "@series.using",
-        0
-       ],
-       [
-        "@series.using+0.25",
-        1,
-        "out"
-       ],
-       [
-        "@series.using+1.6",
-        0.2,
-        "inout"
-       ]
-      ]
-     },
-     "why": "round 10 (r9 review B4): the river lights at the stage's year as it is named, a soft honey glow that swells and settles, so each stage is an event on the line, not text fading onto a still one"
-    },
-    {
-     "type": "rect",
-     "box": [
-      -8,
-      -8,
-      16,
-      16
-     ],
-     "radius": 8,
-     "fill": "#e9bb7f",
-     "why": "a small honey dot on the river marks the stage's year"
-    },
-    {
-     "type": "rect",
-     "box": [
-      -2,
-      8,
-      4,
-      34
-     ],
-     "radius": 2,
-     "fill": "rgba(233,187,127,0.55)",
-     "why": "a 4 px honey stem from the dot to the word (secondary-stroke minimum), at half strength so it joins without competing with the words"
-    },
-    {
-     "type": "text",
-     "tier": "must",
-     "at": [
-      0,
-      88
-     ],
-     "text": "using tools",
-     "style": {
-      "align": "center"
-     },
-     "backing": {
-      "fill": "rgba(22,18,30,0.64)",
-      "feather": 40.5
-     }
-    }
-   ],
-   "why": "S26: 'using tools', anchored on the river at the year it became common (function calling and plugins (2023) let models use tools). The river is the film's time line, 111 m per year; the words stand one row below the line, next to their own dot"
+   "why": "S26: 'predicting the next word', anchored on the river at the year it became common (his words; the first GPT (June 2018) was trained only to predict the next word). The river is the film's time line, 111 m per year; the words stand one row above the line, next to their own dot"
   },
   {
    "type": "pin",
@@ -416,12 +116,12 @@
     0.0
    ],
    "in": {
-    "at": "@series.agents",
+    "at": "@series.agentic",
     "dur": "std",
     "preset": "rise"
    },
    "out": {
-    "at": "@along.Along+0.3",
+    "at": "@along.We+0.3",
     "dur": "std"
    },
    "pinned": [
@@ -447,16 +147,16 @@
         0
        ],
        [
-        "@series.agents",
+        "@series.agentic",
         0
        ],
        [
-        "@series.agents+0.25",
+        "@series.agentic+0.25",
         1,
         "out"
        ],
        [
-        "@series.agents+1.6",
+        "@series.agentic+1.6",
         0.2,
         "inout"
        ]
@@ -480,9 +180,9 @@
      "type": "rect",
      "box": [
       -2,
-      -152,
+      8,
       4,
-      144
+      34
      ],
      "radius": 2,
      "fill": "rgba(233,187,127,0.55)",
@@ -493,9 +193,9 @@
      "tier": "amber",
      "at": [
       0,
-      -170
+      88
      ],
-     "text": "agents doing whole jobs",
+     "text": "agentic systems doing jobs",
      "style": {
       "align": "center"
      },
@@ -505,7 +205,7 @@
      }
     }
    ],
-   "why": "S26: 'agents doing whole jobs', anchored on the river at the year it became common (agents that carry out whole tasks became common in 2025). The river is the film's time line, 111 m per year; the words stand one row above the line, next to their own dot"
+   "why": "S26: 'agentic systems doing jobs', anchored on the river at the year it became common (his words; agents that carry out whole tasks became common in 2025). The river is the film's time line, 111 m per year; the words stand one row below the line, next to their own dot"
   },
   {
    "type": "pin",
@@ -521,7 +221,7 @@
     "preset": "fade"
    },
    "out": {
-    "at": 131.473,
+    "at": 130.996,
     "dur": "std"
    },
    "pinned": [
@@ -546,48 +246,9 @@
   },
   {
    "type": "pin",
-   "id": "al1",
-   "at3d": [
-    33.33,
-    9.0,
-    0.0
-   ],
-   "in": {
-    "at": "@along.how",
-    "dur": "std",
-    "preset": "rise"
-   },
-   "out": {
-    "at": "@along:end+0.35",
-    "dur": 0.4,
-    "ease": "sine"
-   },
-   "pinned": [
-    {
-     "type": "text",
-     "tier": "must",
-     "at": [
-      0,
-      -150
-     ],
-     "text": "how it works",
-     "style": {
-      "align": "center"
-     },
-     "backing": {
-      "fill": "rgba(22,18,30,0.64)",
-      "feather": 40.5
-     }
-    }
-   ],
-   "why": "S27: what the series gives the viewer, as it is said, over the river near 2017, where the design began",
-   "out_why": "round 15 (r14 review B5: the last phrase was at full strength 0.85 s): the phrases hold 0.35 s past the last word and fade over 0.4 s into the cut, now at @along:end+0.75; round 14 (r13 review B5: the round 13 fade started 0.3 s before the line ended, so 'how to live alongside it' faded while 'alongside it' was said and was full for only 0.8 s): the fade starts as the last word ends and finishes at the cut (@along:end+0.3), 0.35 s on a sine ease; round 13: the default accelerating exit ease made the round 12 fade read as a cut"
-  },
-  {
-   "type": "pin",
    "id": "al2",
    "at3d": [
-    322.22,
+    200.0,
     9.0,
     0.0
    ],
@@ -609,7 +270,7 @@
       0,
       150
      ],
-     "text": "how to use it well",
+     "text": "how to use it",
      "style": {
       "align": "center"
      },
@@ -619,8 +280,8 @@
      }
     }
    ],
-   "why": "S27: the second part, under the river in its middle years (writing, conversation)",
-   "out_why": "round 15 (r14 review B5: the last phrase was at full strength 0.85 s): the phrases hold 0.35 s past the last word and fade over 0.4 s into the cut, now at @along:end+0.75; round 14 (r13 review B5: the round 13 fade started 0.3 s before the line ended, so 'how to live alongside it' faded while 'alongside it' was said and was full for only 0.8 s): the fade starts as the last word ends and finishes at the cut (@along:end+0.3), 0.35 s on a sine ease; round 13: the default accelerating exit ease made the round 12 fade read as a cut"
+   "why": "S27 (round 16, his words in v6): the first thing the series gives the viewer, under the river, as it is said",
+   "out_why": "round 15 (r14 review B5): the phrases hold 0.35 s past the last word and fade over 0.4 s into the cut"
   },
   {
    "type": "pin",
@@ -631,7 +292,7 @@
     0.0
    ],
    "in": {
-    "at": "@along.and",
+    "at": "@along.how#3",
     "dur": "std",
     "preset": "rise"
    },
@@ -648,7 +309,7 @@
       0,
       -150
      ],
-     "text": "how to live alongside it",
+     "text": "how to live through it",
      "style": {
       "align": "center"
      },
@@ -658,8 +319,8 @@
      }
     }
    ],
-   "why": "S27: the third part, over the river near today, as the city's rooms brighten",
-   "out_why": "round 15 (r14 review B5: the last phrase was at full strength 0.85 s): the phrases hold 0.35 s past the last word and fade over 0.4 s into the cut, now at @along:end+0.75; round 14 (r13 review B5: the round 13 fade started 0.3 s before the line ended, so 'how to live alongside it' faded while 'alongside it' was said and was full for only 0.8 s): the fade starts as the last word ends and finishes at the cut (@along:end+0.3), 0.35 s on a sine ease; round 13: the default accelerating exit ease made the round 12 fade read as a cut"
+   "why": "S27 (round 16, his words in v6): the second, over the river near today, as the city's rooms brighten",
+   "out_why": "round 15 (r14 review B5): the phrases hold 0.35 s past the last word and fade over 0.4 s into the cut"
   },
   {
    "type": "text",
@@ -673,59 +334,59 @@
    "words": [
     {
      "text": "How",
-     "t": 145.902
+     "t": 143.517
     },
     {
      "text": "could",
-     "t": 146.082
+     "t": 143.717
     },
     {
      "text": "a",
-     "t": 146.242
+     "t": 143.898
     },
     {
      "text": "computer",
-     "t": 146.322
+     "t": 143.978
     },
     {
      "text": "turn",
-     "t": 146.822
+     "t": 144.419
     },
     {
      "text": "a",
-     "t": 147.042
+     "t": 144.64
     },
     {
      "text": "word",
-     "t": 147.122
+     "t": 144.72
     },
     {
      "text": "into",
-     "t": 147.422
+     "t": 145.082
     },
     {
      "text": "numbers,",
-     "t": 147.722
+     "t": 145.342
     },
     {
      "text": "and",
-     "t": 148.382
+     "t": 146.105
     },
     {
      "text": "still",
-     "t": 148.542
+     "t": 146.245
     },
     {
      "text": "keep",
-     "t": 148.842
+     "t": 146.546
     },
     {
      "text": "its",
-     "t": 149.082
+     "t": 146.767
     },
     {
      "text": "meaning?",
-     "t": 149.262
+     "t": 146.927
     }
    ],
    "wrap": 1500,
@@ -738,7 +399,7 @@
     "preset": "rise"
    },
    "out": {
-    "at": 155.1,
+    "at": 152.79999999999998,
     "dur": "slow"
    },
    "why": "S29: the next film's question, each word as it is spoken, top centre above the token: it is the one thing left in the frame"
@@ -757,7 +418,7 @@
     "preset": "fade"
    },
    "out": {
-    "at": 155.1,
+    "at": 152.79999999999998,
     "dur": "slow"
    },
    "pinned": [
@@ -800,7 +461,7 @@
     "preset": "rise"
    },
    "out": {
-    "at": 155.1,
+    "at": 152.79999999999998,
     "dur": "slow"
    },
    "why": "the invitation: the title of the series' next film (Section Zero, Chapter 0), which starts from this question"

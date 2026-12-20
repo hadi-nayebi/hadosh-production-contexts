@@ -20,7 +20,7 @@
      ]
     ],
     [
-     96.837,
+     108.353,
      [
       -299.662,
       6.563,
@@ -28,7 +28,7 @@
      ]
     ],
     [
-     97.737,
+     109.253,
      [
       -299.662,
       12.963,
@@ -54,27 +54,27 @@
      "words": [
       {
        "text": "The",
-       "t": 81.213
+       "t": 91.344
       },
       {
        "text": "cat",
-       "t": 81.303
+       "t": 91.434
       },
       {
        "text": "sat",
-       "t": 81.393
+       "t": 91.524
       },
       {
        "text": "on",
-       "t": 81.483
+       "t": 91.614
       },
       {
        "text": "the",
-       "t": 81.573
+       "t": 91.704
       },
       {
        "text": "mat.",
-       "t": 81.663
+       "t": 91.794
       }
      ],
      "wrap": 1400
@@ -123,20 +123,20 @@
       1
      ],
      [
-      "@team.A+0.10",
+      "@team.team+0.10",
       1
      ],
      [
-      "@team.A+0.30",
+      "@team.team+0.30",
       0,
       "inout"
      ],
      [
-      "@lookback.Before+0.62",
+      "@lookback.It+0.62",
       0
      ],
      [
-      "@lookback.Before+0.88",
+      "@lookback.It+0.88",
       1,
       "out"
      ]
@@ -157,7 +157,7 @@
      ]
     ],
     [
-     96.837,
+     108.353,
      [
       -301.225,
       4.824,
@@ -165,7 +165,7 @@
      ]
     ],
     [
-     97.737,
+     109.253,
      [
       -301.225,
       11.224,
@@ -176,7 +176,7 @@
    ],
    "scaleWithDepth": 6.0,
    "out": {
-    "at": "@lookback.Before+0.3",
+    "at": "@lookback.It+0.3",
     "dur": "quick"
    },
    "pinned": [
@@ -191,15 +191,15 @@
      "words": [
       {
        "text": "Once",
-       "t": 85.082
+       "t": 95.125
       },
       {
        "text": "upon",
-       "t": 85.242
+       "t": 95.285
       },
       {
        "text": "a",
-       "t": 85.402
+       "t": 95.445
       }
      ],
      "wrap": 1400
@@ -220,7 +220,7 @@
       0
      ],
      "in": {
-      "at": 86.262,
+      "at": 96.371,
       "dur": "quick",
       "preset": "fade"
      },
@@ -238,7 +238,7 @@
      "words": [
       {
        "text": "time",
-       "t": 86.262
+       "t": 96.371
       }
      ],
      "wrap": 400
@@ -252,20 +252,20 @@
       1
      ],
      [
-      "@team.A+0.25",
+      "@team.team+0.25",
       1
      ],
      [
-      "@team.A+0.45",
+      "@team.team+0.45",
       0,
       "in"
      ],
      [
-      "@lookback.Before+0.5",
+      "@lookback.It+0.5",
       0
      ],
      [
-      "@lookback.Before+0.8",
+      "@lookback.It+0.8",
       1,
       "out"
      ]
@@ -286,7 +286,7 @@
      ]
     ],
     [
-     96.837,
+     108.353,
      [
       -301.225,
       4.824,
@@ -294,7 +294,7 @@
      ]
     ],
     [
-     97.737,
+     109.253,
      [
       -301.225,
       11.224,
@@ -319,7 +319,7 @@
      "text": "Once upon a time",
      "wrap": 1400,
      "in": {
-      "at": "@lookback.Before",
+      "at": "@lookback.It",
       "dur": "std",
       "preset": "fade"
      }
@@ -335,7 +335,7 @@
      "radius": 4,
      "fill": "#6a2c00",
      "in": {
-      "at": "@lookback.Before+0.3",
+      "at": "@lookback.It+0.3",
       "dur": "std",
       "preset": "fade"
      }
@@ -356,7 +356,7 @@
       0
      ],
      "in": {
-      "at": 95.473,
+      "at": 106.109,
       "dur": "quick",
       "preset": "fade"
      },
@@ -374,7 +374,7 @@
      "words": [
       {
        "text": "there",
-       "t": 95.473
+       "t": 106.109
       }
      ],
      "wrap": 400
@@ -424,11 +424,11 @@
         0
        ],
        [
-        93.53300000000002,
+        103.68,
         0
        ],
        [
-        94.43300000000002,
+        104.58000000000001,
         1,
         "inout"
        ]
@@ -444,7 +444,7 @@
         ]
        ],
        [
-        95.11300000000001,
+        104.98500000000001,
         [
          0.45,
          0.45,
@@ -453,7 +453,7 @@
         ]
        ],
        [
-        96.01300000000002,
+        105.88500000000002,
         [
          0.6,
          0.4,
@@ -465,7 +465,7 @@
       ]
      },
      "in": {
-      "at": 93.53300000000002,
+      "at": 103.68,
       "dur": "quick",
       "preset": "fade"
      },
@@ -510,7 +510,7 @@
    ],
    "why": "S22: the same sentence, now whole, and the blank after it; arcs from each earlier word into the blank, widest from the words that matter most; it lifts away with its page on 'Try it' (written in ink on the paper's page 1)",
    "in": {
-    "at": "@lookback.Before",
+    "at": "@lookback.It",
     "dur": "std",
     "preset": "fade"
    },
@@ -521,20 +521,20 @@
       1
      ],
      [
-      "@team.A+0.25",
+      "@team.team+0.25",
       1
      ],
      [
-      "@team.A+0.45",
+      "@team.team+0.45",
       0,
       "in"
      ],
      [
-      "@lookback.Before+0.5",
+      "@lookback.It+0.5",
       0
      ],
      [
-      "@lookback.Before+0.8",
+      "@lookback.It+0.8",
       1,
       "out"
      ]
@@ -555,7 +555,7 @@
      ]
     ],
     [
-     108.703,
+     115.92,
      [
       -301.39,
       4.986,
@@ -563,7 +563,7 @@
      ]
     ],
     [
-     109.603,
+     116.82,
      [
       -301.39,
       11.386,
@@ -574,7 +574,7 @@
    ],
    "scaleWithDepth": 6.0,
    "out": {
-    "at": "@tested.Tested",
+    "at": "@named.The",
     "dur": "quick"
    },
    "pinned": [
@@ -594,7 +594,7 @@
       0
      ],
      "in": {
-      "at": "@dock.boat",
+      "at": "@dock.dock",
       "dur": "quick",
       "preset": "fade"
      },
@@ -643,13 +643,13 @@
       0
      ],
      "in": {
-      "at": 101.742,
+      "at": 112.208,
       "dur": "quick",
       "preset": "fade"
      },
      "why": "the model's word sits on a soft amber wash, like a highlighter: the token colour on paper",
      "out": {
-      "at": 105.342,
+      "at": 112.773,
       "dur": "quick"
      }
     },
@@ -669,7 +669,7 @@
       0
      ],
      "in": {
-      "at": 107.282,
+      "at": 115.008,
       "dur": "quick",
       "preset": "fade"
      },
@@ -686,15 +686,15 @@
      "words": [
       {
        "text": "I",
-       "t": 97.737
+       "t": 109.253
       },
       {
        "text": "tied",
-       "t": 97.897
+       "t": 109.374
       },
       {
        "text": "my",
-       "t": 98.197
+       "t": 109.696
       }
      ],
      "wrap": 1400,
@@ -711,7 +711,7 @@
      "words": [
       {
        "text": "boat",
-       "t": 98.397
+       "t": 109.878
       }
      ],
      "wrap": 400,
@@ -749,11 +749,11 @@
      "words": [
       {
        "text": "at",
-       "t": 98.737
+       "t": 110.201
       },
       {
        "text": "the",
-       "t": 98.897
+       "t": 110.322
       }
      ],
      "wrap": 400,
@@ -869,12 +869,12 @@
      "words": [
       {
        "text": "dock",
-       "t": 101.742
+       "t": 112.208
       }
      ],
      "wrap": 400,
      "out": {
-      "at": 105.342,
+      "at": 112.773,
       "dur": "quick"
      }
     },
@@ -890,7 +890,7 @@
      "words": [
       {
        "text": "post",
-       "t": 107.282
+       "t": 115.008
       }
      ],
      "wrap": 400
@@ -948,11 +948,11 @@
         0
        ],
        [
-        99.347,
+        110.77199999999999,
         0
        ],
        [
-        100.247,
+        111.672,
         1,
         "inout"
        ]
@@ -970,7 +970,7 @@
         ]
        ],
        [
-        103.34299999999999,
+        112.208,
         [
          0.367,
          0.367,
@@ -981,7 +981,7 @@
         ]
        ],
        [
-        104.243,
+        113.108,
         [
          0.111,
          0.333,
@@ -995,7 +995,7 @@
       ]
      },
      "in": {
-      "at": 99.347,
+      "at": 110.77199999999999,
       "dur": "quick",
       "preset": "fade"
      },
@@ -1059,11 +1059,11 @@
         0
        ],
        [
-        106.142,
+        113.538,
         0
        ],
        [
-        106.842,
+        114.238,
         1,
         "inout"
        ]
@@ -1081,7 +1081,7 @@
         ]
        ],
        [
-        106.152,
+        113.548,
         [
          0.367,
          0.367,
@@ -1092,7 +1092,7 @@
         ]
        ],
        [
-        107.052,
+        114.44800000000001,
         [
          0.111,
          0.444,
@@ -1106,7 +1106,7 @@
       ]
      },
      "in": {
-      "at": 106.142,
+      "at": 113.538,
       "dur": "quick",
       "preset": "fade"
      },
@@ -1124,7 +1124,7 @@
       "align": "center"
      },
      "in": {
-      "at": "@dock.The",
+      "at": "@dock.dock",
       "dur": "std",
       "preset": "fade"
      },
@@ -1142,7 +1142,7 @@
       "align": "center"
      },
      "in": {
-      "at": "@dock.The",
+      "at": "@dock.dock",
       "dur": "std",
       "preset": "fade"
      },
@@ -1150,173 +1150,6 @@
     }
    ],
    "why": "S22: 'Try it': typed as it is read and 'dock' written as it is said; then 'change boat to horse': only that word changes, the rest of the line makes room, the arcs move with it, and 'post' is written; it lifts away with its page on 'Tested' (written in ink on the paper's page 3)"
-  },
-  {
-   "type": "pin",
-   "id": "trans",
-   "at3d": [
-    -299.662,
-    5.35,
-    -29.49
-   ],
-   "scaleWithDepth": 6.0,
-   "out": {
-    "at": "@named.They-0.3",
-    "dur": "quick"
-   },
-   "pinned": [
-    {
-     "type": "text",
-     "tier": "ink",
-     "at": [
-      0,
-      -330
-     ],
-     "text": "The cat sat on the mat.",
-     "in": {
-      "at": "@tested.translation",
-      "dur": "std",
-      "preset": "fade"
-     }
-    },
-    {
-     "type": "text",
-     "tier": "ink",
-     "color": "#6a2c00",
-     "at": [
-      0,
-      -228
-     ],
-     "text": "Die Katze saß auf der Matte.",
-     "words": [
-      {
-       "text": "Die",
-       "t": 110.743
-      },
-      {
-       "text": "Katze",
-       "t": 110.813
-      },
-      {
-       "text": "saß",
-       "t": 110.883
-      },
-      {
-       "text": "auf",
-       "t": 110.953
-      },
-      {
-       "text": "der",
-       "t": 111.023
-      },
-      {
-       "text": "Matte.",
-       "t": 111.093
-      }
-     ],
-     "wrap": 560,
-     "why": "two lines ('Die Katze saß' / 'auf der Matte.', wrap 560 px): on one line (943 px) it nearly filled the page"
-    },
-    {
-     "type": "text",
-     "tier": "inkS",
-     "at": [
-      0,
-      -48
-     ],
-     "text": "translation score 28.4",
-     "in": {
-      "at": "@tested.records",
-      "dur": "std",
-      "preset": "fade"
-     }
-    },
-    {
-     "type": "text",
-     "tier": "inkS",
-     "at": [
-      0,
-      4
-     ],
-     "text": "a new record",
-     "in": {
-      "at": "@tested.records",
-      "dur": "std",
-      "preset": "fade"
-     }
-    },
-    {
-     "type": "text",
-     "tier": "ink",
-     "color": "#6a2c00",
-     "at": [
-      0,
-      105
-     ],
-     "text": "Le chat était assis sur le tapis.",
-     "words": [
-      {
-       "text": "Le",
-       "t": 111.243
-      },
-      {
-       "text": "chat",
-       "t": 111.313
-      },
-      {
-       "text": "était",
-       "t": 111.383
-      },
-      {
-       "text": "assis",
-       "t": 111.453
-      },
-      {
-       "text": "sur",
-       "t": 111.523
-      },
-      {
-       "text": "le",
-       "t": 111.593
-      },
-      {
-       "text": "tapis.",
-       "t": 111.663
-      }
-     ],
-     "wrap": 600,
-     "why": "two lines ('Le chat était assis' / 'sur le tapis.', wrap 600 px)"
-    },
-    {
-     "type": "text",
-     "tier": "inkS",
-     "at": [
-      0,
-      262
-     ],
-     "text": "translation score 41.8",
-     "in": {
-      "at": "@tested.records+0.25",
-      "dur": "std",
-      "preset": "fade"
-     }
-    },
-    {
-     "type": "text",
-     "tier": "inkS",
-     "at": [
-      0,
-      314
-     ],
-     "text": "a new single-model record",
-     "in": {
-      "at": "@tested.records+0.25",
-      "dur": "std",
-      "preset": "fade"
-     }
-    }
-   ],
-   "why": "S23: S19's sentence, now written in German and French (amber ink: the model writes them) as each is named; the paper's two scores in plain words, 'translation score' (arXiv 1706.03762 abstract: 28.4 BLEU English-German, 41.8 English-French single model) on 'set new records'; each score on two short lines under its sentence (written in ink on the paper's first sheet, under the pages)"
   },
   {
    "type": "counter",
@@ -1341,82 +1174,82 @@
       "hold"
      ],
      [
-      71.902,
-      2025.991,
+      82.089,
+      2025.992,
       "linear"
      ],
      [
-      72.177,
-      2025.931,
+      82.343,
+      2025.935,
       "linear"
      ],
      [
-      72.453,
-      2025.78,
+      82.597,
+      2025.79,
       "linear"
      ],
      [
-      72.729,
-      2025.519,
+      82.85,
+      2025.535,
       "linear"
      ],
      [
-      73.005,
-      2025.154,
+      83.104,
+      2025.165,
       "linear"
      ],
      [
-      73.28,
-      2024.715,
+      83.358,
+      2024.699,
       "linear"
      ],
      [
-      73.556,
-      2024.238,
+      83.612,
+      2024.174,
       "linear"
      ],
      [
-      73.832,
-      2023.725,
+      83.866,
+      2023.614,
       "linear"
      ],
      [
-      74.108,
-      2023.17,
+      84.12,
+      2023.015,
       "linear"
      ],
      [
-      74.383,
-      2022.564,
+      84.374,
+      2022.371,
       "linear"
      ],
      [
-      74.659,
-      2021.9,
+      84.628,
+      2021.676,
       "linear"
      ],
      [
-      74.935,
-      2021.163,
+      84.882,
+      2020.921,
       "linear"
      ],
      [
-      75.211,
-      2020.336,
+      85.135,
+      2020.093,
       "linear"
      ],
      [
-      75.486,
-      2019.394,
+      85.389,
+      2019.179,
       "linear"
      ],
      [
-      75.762,
-      2018.301,
+      85.643,
+      2018.157,
       "linear"
      ],
      [
-      76.038,
+      85.897,
       2017.0,
       "linear"
      ]
@@ -1446,7 +1279,7 @@
      ]
     ],
     [
-     80.313,
+     90.444,
      [
       -299.909,
       6.038,
@@ -1454,7 +1287,7 @@
      ]
     ],
     [
-     81.213,
+     91.344,
      [
       -299.909,
       12.438,
@@ -1463,7 +1296,7 @@
      "inout"
     ],
     [
-     87.25,
+     99.733,
      [
       -299.909,
       12.438,
@@ -1471,7 +1304,7 @@
      ]
     ],
     [
-     88.15,
+     100.633,
      [
       -299.909,
       6.038,
@@ -1480,7 +1313,7 @@
      "inout"
     ],
     [
-     91.673,
+     103.379,
      [
       -299.909,
       6.038,
@@ -1488,7 +1321,7 @@
      ]
     ],
     [
-     92.573,
+     104.279,
      [
       -299.909,
       12.438,
@@ -1504,7 +1337,7 @@
     "preset": "fade"
    },
    "out": {
-    "at": "@lookback.Before",
+    "at": "@lookback.It",
     "dur": "quick"
    },
    "pinned": [
@@ -1537,7 +1370,7 @@
    ],
    "scaleWithDepth": 8.0,
    "out": {
-    "at": "@inside.That+0.3",
+    "at": "@tee.The+0.3",
     "dur": "quick"
    },
    "pinned": [
@@ -1557,7 +1390,7 @@
       0
      ],
      "in": {
-      "at": 114.092,
+      "at": 116.061,
       "dur": "quick",
       "preset": "fade"
      },
@@ -1575,7 +1408,7 @@
      "words": [
       {
        "text": "Transformer",
-       "t": 114.092
+       "t": 116.061
       }
      ],
      "wrap": 900
@@ -1608,7 +1441,7 @@
      "words": [
       {
        "text": "ChatGP",
-       "t": 122.291
+       "t": 122.032
       }
      ],
      "wrap": 1400,
@@ -1632,7 +1465,7 @@
      "words": [
       {
        "text": "T",
-       "t": 121.931
+       "t": 121.449
       }
      ],
      "wrap": 300
@@ -1721,7 +1554,7 @@
     "preset": "fade"
    },
    "out": {
-    "at": "@inside.That",
+    "at": "@tee.The",
     "dur": "quick"
    },
    "pinned": [

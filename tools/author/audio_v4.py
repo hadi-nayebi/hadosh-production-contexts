@@ -30,16 +30,29 @@ P2 = [36.76, 116.40]          # repeats 5.5 bars from bar 10 (harmony match 0.93
 P3 = [129.07, 150.0]          # skips 3.5 bars (harmony match 0.97) into the score's last section
 # the score starts where its own stop (source 80.5-81.5 s) lands in the middle of the pause after "I tied my boat at the..."
 _pause_mid = (W['tryit']['words'][-1]['e'] + W['dock']['words'][0]['s']) / 2 + LEAD
-START = round(_pause_mid - 81.0 - (P1[1] - P1[0]) + XF + P2[0], 2)
+BAR = 3.62
+# round 16 (script v6 is longer before the pause and shorter after it): the repeat starts whole bars earlier (k) so the stop still lands
+# in the pause, and the second piece ends on a half bar (m) chosen so the score's last chord ends with the film. Both are on the
+# score's own bar grid; the chroma match of the new splice points is re-measured when the v6 take lands (the timing is bridged until then)
+for _k in range(0, 8):
+    P2 = [round(36.76 - _k*BAR, 2), P2[1]]
+    START = round(_pause_mid - 81.0 - (P1[1] - P1[0]) + XF + P2[0], 2)
+    if -2.0 <= START <= 0.0: break
 assert -2.0 <= START <= 0.0, START   # the film opens inside the score's first bar, under the fade-in
-# where things land in the film (each splice overlaps the previous piece by the crossfade)
 off2 = START + (P1[1] - P1[0]) - XF - P2[0]
+_best = None
+for _j in range(0, 80):
+    _m = round(0.56 + _j*BAR/2, 2)
+    if _m <= 82.0 or _m > 129.07: continue
+    _end = 149.5 + off2 + _m - XF - P3[0]
+    if _end <= V['duration'] and (_best is None or V['duration'] - _end < V['duration'] - _best[1]): _best = (_m, _end)
+P2 = [P2[0], _best[0]]
 off3 = off2 + P2[1] - XF - P3[0]
 stop_film = [80.5 + off2, 81.5 + off2]
 pause = [last('tryit'), first('dock')]
 assert pause[0] - 0.05 <= stop_film[0] and stop_film[1] <= pause[1], (stop_film, pause)
 end_film = 149.5 + off3
-assert V['duration'] - 0.6 <= end_film <= V['duration'], end_film
+assert V['duration'] - 2.0 <= end_film <= V['duration'], end_film   # round 16: within 2 s (a half-bar grid); the close holds in the chord's decay
 
 V['audio'] = {
   "sampleRate": 48000,

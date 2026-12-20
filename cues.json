@@ -1,315 +1,88 @@
 {
- "about": "The cue sheet (v4): one continuous take in Hadi's cloned voice, cut into lines only so the film can refer to them. Each line plays its span of the take at the take's own time, so pace and pauses are exactly as spoken. Built by tools/author/cues_v4.py.",
- "provisional": false,
- "take_duration": 148.222,
+ "about": "The cue sheet (v6): one continuous take in Hadi's cloned voice, cut into lines only so the film can refer to them. Each line plays its span of the take at the take's own time, so pace and pauses are exactly as spoken. Built by tools/author/cues_v6.py. PROVISIONAL: the take requested in HQ s-claude-q4-007 has not landed; word times come from a reading model calibrated on the v3 take, so the acts can be choreographed now. The real take replaces only this file.",
+ "provisional": true,
+ "take_duration": 146.228,
  "transcript": {
-  "published_words": 336,
-  "v4_words": 400,
-  "why": "v4 softens the script (plan/SOFT.md): it talks with the viewer, explains before it impresses, and ends on the next film's question"
+  "published_words": 345,
+  "v6_words": 410,
+  "why": "v6 keeps every word of the published narration in order and adds four things a general viewer needs (plan/TRANSCRIPT-r16.md)"
  },
- "pacing": {
-  "why": "re-paced by meaning from take01: only digital silence between phrases is resized; every spoken sound is the original sample for sample",
-  "edits": [
-   {
-    "after": "know|Every",
-    "was": 0.57,
-    "now": 0.75,
-    "why": "a question to the viewer: a beat to wonder before the answer"
-   },
-   {
-    "after": "processed|A",
-    "was": 0.562,
-    "now": 0.95,
-    "why": "the headline number lands before the definition starts"
-   },
-   {
-    "after": "one|And",
-    "was": 0.56,
-    "now": 0.6,
-    "why": "the definition flows into whose count it is"
-   },
-   {
-    "after": "count|In",
-    "was": 0.56,
-    "now": 0.6,
-    "why": "one thought continues: whose count, then how fast"
-   },
-   {
-    "after": "times|How",
-    "was": 0.568,
-    "now": 0.85,
-    "why": "three hundred times should land before the yardstick question"
-   },
-   {
-    "after": "that|All",
-    "was": 0.56,
-    "now": 0.75,
-    "why": "a question to the viewer: a beat to wonder"
-   },
-   {
-    "after": "tokens|So",
-    "was": 0.56,
-    "now": 0.85,
-    "why": "three hundred trillion lands before the comparison"
-   },
-   {
-    "after": "that|Much",
-    "was": 0.561,
-    "now": 0.85,
-    "why": "ten times that lands before the honest caveat"
-   },
-   {
-    "after": "again|So",
-    "was": 1.199,
-    "now": 1.2,
-    "why": "end of act 1 (a written break)"
-   },
-   {
-    "after": "go|Each",
-    "was": 0.562,
-    "now": 0.75,
-    "why": "a question to the viewer: a beat to wonder"
-   },
-   {
-    "after": "job|A",
-    "was": 0.56,
-    "now": 0.6,
-    "why": "the general idea, then its first example"
-   },
-   {
-    "after": "answer|A",
-    "was": 0.561,
-    "now": 1.3,
-    "why": "round 7: each job now has its own window along the street; the pause is the walk to the next window (1.3 s, so the camera moves under 0.8 of its distance per second)"
-   },
-   {
-    "after": "text|a#2",
-    "inserted": 0.8,
-    "why": "round 7: 'A voice becomes text; [breath] a long document, a summary': the semicolon gets a list breath, the walk from the voice's window to the document's"
-   },
-   {
-    "after": "summary|A",
-    "was": 0.56,
-    "now": 1.3,
-    "why": "round 7: the walk to the last window, the language one (as after 'answer')"
-   },
-   {
-    "after": "another|Electricity",
-    "was": 0.57,
-    "now": 0.85,
-    "why": "the list ends; a new idea, the comparison, begins"
-   },
-   {
-    "after": "factory|Tokens",
-    "was": 0.56,
-    "now": 0.6,
-    "why": "the comparison continues on the other side"
-   },
-   {
-    "after": "work|If",
-    "was": 0.56,
-    "now": 0.6,
-    "why": "the comparison leads into its meaning"
-   },
-   {
-    "after": "minds|How",
-    "was": 1.206,
-    "now": 1.2,
-    "why": "end of act 2 (a written break)"
-   },
-   {
-    "after": "begin|The",
-    "was": 0.56,
-    "now": 0.75,
-    "why": "a question to the viewer: a beat to wonder"
-   },
-   {
-    "after": "Need|People",
-    "was": 0.56,
-    "now": 0.85,
-    "why": "the paper's title lands"
-   },
-   {
-    "after": "language|One",
-    "was": 0.56,
-    "now": 0.6,
-    "why": "the hope, then the way in"
-   },
-   {
-    "after": "word|A",
-    "was": 0.561,
-    "now": 0.6,
-    "why": "the way in, then the team"
-   },
-   {
-    "after": "attention|Before",
-    "was": 0.56,
-    "now": 0.85,
-    "why": "the one idea, attention, lands before it is explained"
-   },
-   {
-    "after": "most|Try",
-    "was": 0.56,
-    "now": 0.6,
-    "why": "the explanation turns straight into the example"
-   },
-   {
-    "after": "the|You",
-    "was": 1.003,
-    "now": 1.0,
-    "why": "SOFT.md: a real pause after 'I tied my boat at the...' so the viewer can answer"
-   },
-   {
-    "after": "dock|The",
-    "was": 0.565,
-    "now": 0.6,
-    "why": "the answer, then why"
-   },
-   {
-    "after": "boat|led",
-    "was": 2.165,
-    "now": 0.3,
-    "why": "inside one sentence: a slight stress on 'boat', not a stop (was a 2.16 s hole)"
-   },
-   {
-    "after": "there|Change",
-    "was": 0.56,
-    "now": 0.6,
-    "why": "the example continues with one word changed"
-   },
-   {
-    "after": "post|Tested",
-    "was": 0.56,
-    "now": 0.95,
-    "why": "the example ends; back to the story of the paper"
-   },
-   {
-    "after": "records|They",
-    "was": 0.559,
-    "now": 0.6,
-    "why": "the result, then the name"
-   },
-   {
-    "after": "text|That",
-    "was": 0.57,
-    "now": 0.85,
-    "why": "from 2017 to today: a step in time"
-   },
-   {
-    "after": "today|The",
-    "was": 0.563,
-    "now": 0.55,
-    "why": "the T in ChatGPT is the punchline of the same thought"
-   },
-   {
-    "after": "Transformer|In",
-    "was": 1.2,
-    "now": 1.2,
-    "why": "end of act 3 (a written break)"
-   },
-   {
-    "after": "jobs|Along",
-    "was": 0.56,
-    "now": 0.85,
-    "why": "the long series line lands before what the viewer gets"
-   },
-   {
-    "after": "it|And",
-    "was": 0.568,
-    "now": 0.85,
-    "why": "a turn towards the next film"
-   },
-   {
-    "after": "simple|how",
-    "was": 0.806,
-    "now": 1.0,
-    "why": "SOFT.md: a real pause before the last question"
-   }
-  ],
-  "duration_was": 143.096,
-  "duration_now": 148.222,
-  "words_per_second": 2.7
- },
+ "pacing": null,
  "lines": [
   {
    "id": "hook",
-   "text": "Did you know? Every month, about three point two quadrillion tokens are processed.",
+   "text": "Did you know? Three point two quadrillion tokens are processed every month.",
    "why": "the fact",
-   "clip": "assets/voice/Quadrillion-v4-take01-paced.flac",
+   "clip": "assets/voice/v6-provisional-silence.wav",
    "span": [
-    0.0,
-    5.092
+    0.015,
+    5.023
    ],
    "source": "take",
    "place": {
-    "at": 1.6,
+    "at": 1.735,
     "why": "where it falls in the continuous take (+1.6 s lead): the speaker's own pause, unchanged"
    },
    "words": [
     {
      "w": "Did",
-     "s": 0.0,
-     "e": 0.125
+     "s": 0.135,
+     "e": 0.298
     },
     {
      "w": "you",
-     "s": 0.18,
-     "e": 0.245
+     "s": 0.379,
+     "e": 0.48
     },
     {
      "w": "know",
-     "s": 0.28,
-     "e": 0.525
+     "s": 0.541,
+     "e": 0.887
     },
     {
-     "w": "Every",
-     "s": 1.397,
-     "e": 1.582
-    },
-    {
-     "w": "month",
-     "s": 1.637,
-     "e": 1.842
-    },
-    {
-     "w": "about",
-     "s": 2.117,
-     "e": 2.322
-    },
-    {
-     "w": "three",
-     "s": 2.397,
-     "e": 2.582
+     "w": "Three",
+     "s": 1.497,
+     "e": 1.718
     },
     {
      "w": "point",
-     "s": 2.637,
-     "e": 2.842
+     "s": 1.799,
+     "e": 2.0
     },
     {
      "w": "two",
-     "s": 2.897,
-     "e": 3.002
+     "s": 2.1,
+     "e": 2.241
     },
     {
      "w": "quadrillion",
-     "s": 3.077,
-     "e": 3.622
+     "s": 2.382,
+     "e": 2.884
     },
     {
      "w": "tokens",
-     "s": 3.697,
-     "e": 4.062
+     "s": 2.965,
+     "e": 3.367
     },
     {
      "w": "are",
-     "s": 4.117,
-     "e": 4.182
+     "s": 3.507,
+     "e": 3.588
     },
     {
      "w": "processed",
-     "s": 4.237,
-     "e": 4.742
+     "s": 3.648,
+     "e": 4.11
+    },
+    {
+     "w": "every",
+     "s": 4.231,
+     "e": 4.392
+    },
+    {
+     "w": "month",
+     "s": 4.472,
+     "e": 4.673
     }
    ]
   },
@@ -317,608 +90,702 @@
    "id": "token",
    "text": "A token is a small piece of text: a short word, or part of a longer one.",
    "why": "what a token is",
-   "clip": "assets/voice/Quadrillion-v4-take01-paced.flac",
+   "clip": "assets/voice/v6-provisional-silence.wav",
    "span": [
-    5.747,
-    10.182
+    5.163,
+    10.131
    ],
    "source": "take",
    "place": {
-    "at": 7.467,
+    "at": 6.883,
     "why": "where it falls in the continuous take (+1.6 s lead): the speaker's own pause, unchanged"
    },
    "words": [
     {
      "w": "A",
-     "s": 5.867,
-     "e": 5.892
+     "s": 5.283,
+     "e": 5.303
     },
     {
      "w": "token",
-     "s": 5.967,
-     "e": 6.252
+     "s": 5.364,
+     "e": 5.685
     },
     {
      "w": "is",
-     "s": 6.327,
-     "e": 6.392
+     "s": 5.906,
+     "e": 5.966
     },
     {
      "w": "a",
-     "s": 6.467,
-     "e": 6.492
+     "s": 6.046,
+     "e": 6.066
     },
     {
      "w": "small",
-     "s": 6.567,
-     "e": 6.832
+     "s": 6.147,
+     "e": 6.408
     },
     {
      "w": "piece",
-     "s": 6.907,
-     "e": 7.092
+     "s": 6.468,
+     "e": 6.669
     },
     {
      "w": "of",
-     "s": 7.167,
-     "e": 7.212
+     "s": 6.729,
+     "e": 6.769
     },
     {
      "w": "text",
-     "s": 7.267,
-     "e": 7.532
+     "s": 6.87,
+     "e": 7.231
     },
     {
      "w": "a",
-     "s": 7.927,
-     "e": 7.952
+     "s": 7.693,
+     "e": 7.713
     },
     {
      "w": "short",
-     "s": 8.027,
-     "e": 8.232
+     "s": 7.773,
+     "e": 7.994
     },
     {
      "w": "word",
-     "s": 8.347,
-     "e": 8.552
+     "s": 8.054,
+     "e": 8.295
     },
     {
      "w": "or",
-     "s": 8.747,
-     "e": 8.812
+     "s": 8.717,
+     "e": 8.777
     },
     {
      "w": "part",
-     "s": 8.887,
-     "e": 9.092
+     "s": 8.858,
+     "e": 9.018
     },
     {
      "w": "of",
-     "s": 9.147,
-     "e": 9.192
+     "s": 9.058,
+     "e": 9.099
     },
     {
      "w": "a",
-     "s": 9.267,
-     "e": 9.292
+     "s": 9.159,
+     "e": 9.179
     },
     {
      "w": "longer",
-     "s": 9.327,
-     "e": 9.612
+     "s": 9.239,
+     "e": 9.5
     },
     {
      "w": "one",
-     "s": 9.747,
-     "e": 9.832
+     "s": 9.641,
+     "e": 9.781
     }
    ]
   },
   {
    "id": "google",
-   "text": "And that is just Google, by its own count.",
+   "text": "And that is Google alone, by Google's own count.",
    "why": "whose count",
-   "clip": "assets/voice/Quadrillion-v4-take01-paced.flac",
+   "clip": "assets/voice/v6-provisional-silence.wav",
    "span": [
-    10.43,
-    13.045
+    10.271,
+    13.518
    ],
    "source": "take",
    "place": {
-    "at": 12.15,
+    "at": 11.991,
     "why": "where it falls in the continuous take (+1.6 s lead): the speaker's own pause, unchanged"
    },
    "words": [
     {
      "w": "And",
-     "s": 10.55,
-     "e": 10.615
+     "s": 10.391,
+     "e": 10.472
     },
     {
      "w": "that",
-     "s": 10.67,
-     "e": 10.815
+     "s": 10.532,
+     "e": 10.693
     },
     {
      "w": "is",
-     "s": 10.89,
-     "e": 10.955
-    },
-    {
-     "w": "just",
-     "s": 11.03,
-     "e": 11.215
+     "s": 10.794,
+     "e": 10.834
     },
     {
      "w": "Google",
-     "s": 11.27,
-     "e": 11.615
+     "s": 10.955,
+     "e": 11.257
+    },
+    {
+     "w": "alone",
+     "s": 11.397,
+     "e": 11.719
     },
     {
      "w": "by",
-     "s": 11.87,
-     "e": 11.975
+     "s": 12.041,
+     "e": 12.142
     },
     {
-     "w": "its",
-     "s": 12.07,
-     "e": 12.175
+     "w": "Google's",
+     "s": 12.222,
+     "e": 12.604
     },
     {
      "w": "own",
-     "s": 12.25,
-     "e": 12.355
+     "s": 12.705,
+     "e": 12.806
     },
     {
      "w": "count",
-     "s": 12.45,
-     "e": 12.695
+     "s": 12.886,
+     "e": 13.168
     }
    ]
   },
   {
    "id": "growth",
-   "text": "In two years, that monthly number grew more than three hundred times.",
+   "text": "Its monthly processing grew by more than three hundred times in two years.",
    "why": "how fast it grew",
-   "clip": "assets/voice/Quadrillion-v4-take01-paced.flac",
+   "clip": "assets/voice/v6-provisional-silence.wav",
    "span": [
-    13.349,
-    17.144
+    13.658,
+    17.865
    ],
    "source": "take",
    "place": {
-    "at": 15.069,
+    "at": 15.378,
     "why": "where it falls in the continuous take (+1.6 s lead): the speaker's own pause, unchanged"
    },
    "words": [
     {
-     "w": "In",
-     "s": 13.469,
-     "e": 13.514
-    },
-    {
-     "w": "two",
-     "s": 13.629,
-     "e": 13.754
-    },
-    {
-     "w": "years",
-     "s": 13.849,
-     "e": 14.114
-    },
-    {
-     "w": "that",
-     "s": 14.449,
-     "e": 14.614
+     "w": "Its",
+     "s": 13.778,
+     "e": 13.878
     },
     {
      "w": "monthly",
-     "s": 14.709,
-     "e": 15.014
+     "s": 13.959,
+     "e": 14.26
     },
     {
-     "w": "number",
-     "s": 15.069,
-     "e": 15.294
+     "w": "processing",
+     "s": 14.32,
+     "e": 14.843
     },
     {
      "w": "grew",
-     "s": 15.369,
-     "e": 15.534
+     "s": 14.903,
+     "e": 15.064
+    },
+    {
+     "w": "by",
+     "s": 15.144,
+     "e": 15.245
     },
     {
      "w": "more",
-     "s": 15.629,
-     "e": 15.774
+     "s": 15.325,
+     "e": 15.486
     },
     {
      "w": "than",
-     "s": 15.809,
-     "e": 15.934
+     "s": 15.526,
+     "e": 15.647
     },
     {
      "w": "three",
-     "s": 16.009,
-     "e": 16.194
+     "s": 15.727,
+     "e": 15.908
     },
     {
      "w": "hundred",
-     "s": 16.229,
-     "e": 16.434
+     "s": 15.968,
+     "e": 16.209
     },
     {
      "w": "times",
-     "s": 16.489,
-     "e": 16.794
+     "s": 16.29,
+     "e": 16.631
+    },
+    {
+     "w": "in",
+     "s": 16.772,
+     "e": 16.812
+    },
+    {
+     "w": "two",
+     "s": 16.913,
+     "e": 17.053
+    },
+    {
+     "w": "years",
+     "s": 17.154,
+     "e": 17.515
     }
    ]
   },
   {
    "id": "howmuch",
-   "text": "How much is that? All the usable public text people have ever written is estimated at about three hundred trillion tokens.",
-   "why": "the yardstick: all usable public text",
-   "clip": "assets/voice/Quadrillion-v4-take01-paced.flac",
+   "text": "To understand the scale, consider this: the usable public text written by people is estimated at three hundred trillion tokens.",
+   "why": "the yardstick: text written by people",
+   "clip": "assets/voice/v6-provisional-silence.wav",
    "span": [
-    17.67,
-    25.238
+    18.005,
+    25.373
    ],
    "source": "take",
    "place": {
-    "at": 19.39,
+    "at": 19.725,
     "why": "where it falls in the continuous take (+1.6 s lead): the speaker's own pause, unchanged"
    },
    "words": [
     {
-     "w": "How",
-     "s": 17.79,
-     "e": 17.895
+     "w": "To",
+     "s": 18.125,
+     "e": 18.185
     },
     {
-     "w": "much",
-     "s": 17.99,
-     "e": 18.175
-    },
-    {
-     "w": "is",
-     "s": 18.35,
-     "e": 18.415
-    },
-    {
-     "w": "that",
-     "s": 18.49,
-     "e": 18.675
-    },
-    {
-     "w": "All",
-     "s": 19.703,
-     "e": 19.808
+     "w": "understand",
+     "s": 18.286,
+     "e": 18.707
     },
     {
      "w": "the",
-     "s": 19.883,
-     "e": 19.948
+     "s": 18.767,
+     "e": 18.827
+    },
+    {
+     "w": "scale",
+     "s": 18.887,
+     "e": 19.208
+    },
+    {
+     "w": "consider",
+     "s": 19.389,
+     "e": 19.75
+    },
+    {
+     "w": "this",
+     "s": 19.81,
+     "e": 19.99
+    },
+    {
+     "w": "the",
+     "s": 20.592,
+     "e": 20.672
     },
     {
      "w": "usable",
-     "s": 20.063,
-     "e": 20.388
+     "s": 20.812,
+     "e": 21.113
     },
     {
      "w": "public",
-     "s": 20.463,
-     "e": 20.748
+     "s": 21.193,
+     "e": 21.474
     },
     {
      "w": "text",
-     "s": 20.803,
-     "e": 21.048
-    },
-    {
-     "w": "people",
-     "s": 21.123,
-     "e": 21.388
-    },
-    {
-     "w": "have",
-     "s": 21.463,
-     "e": 21.588
-    },
-    {
-     "w": "ever",
-     "s": 21.663,
-     "e": 21.808
+     "s": 21.574,
+     "e": 21.835
     },
     {
      "w": "written",
-     "s": 21.863,
-     "e": 22.128
+     "s": 21.915,
+     "e": 22.136
+    },
+    {
+     "w": "by",
+     "s": 22.176,
+     "e": 22.276
+    },
+    {
+     "w": "people",
+     "s": 22.376,
+     "e": 22.697
     },
     {
      "w": "is",
-     "s": 22.363,
-     "e": 22.428
+     "s": 22.858,
+     "e": 22.918
     },
     {
      "w": "estimated",
-     "s": 22.543,
-     "e": 22.988
+     "s": 23.058,
+     "e": 23.479
     },
     {
      "w": "at",
-     "s": 23.103,
-     "e": 23.148
-    },
-    {
-     "w": "about",
-     "s": 23.203,
-     "e": 23.408
+     "s": 23.579,
+     "e": 23.62
     },
     {
      "w": "three",
-     "s": 23.483,
-     "e": 23.668
+     "s": 23.7,
+     "e": 23.88
     },
     {
      "w": "hundred",
-     "s": 23.743,
-     "e": 23.968
+     "s": 23.92,
+     "e": 24.141
     },
     {
      "w": "trillion",
-     "s": 24.063,
-     "e": 24.388
+     "s": 24.201,
+     "e": 24.522
     },
     {
      "w": "tokens",
-     "s": 24.483,
-     "e": 24.888
+     "s": 24.602,
+     "e": 25.023
+    }
+   ]
+  },
+  {
+   "id": "tenth",
+   "text": "That's about a tenth of Google's monthly volume.",
+   "why": "the comparison: a tenth",
+   "clip": "assets/voice/v6-provisional-silence.wav",
+   "span": [
+    25.513,
+    28.079
+   ],
+   "source": "take",
+   "place": {
+    "at": 27.233,
+    "why": "where it falls in the continuous take (+1.6 s lead): the speaker's own pause, unchanged"
+   },
+   "words": [
+    {
+     "w": "That's",
+     "s": 25.633,
+     "e": 25.835
+    },
+    {
+     "w": "about",
+     "s": 25.875,
+     "e": 26.056
+    },
+    {
+     "w": "a",
+     "s": 26.117,
+     "e": 26.137
+    },
+    {
+     "w": "tenth",
+     "s": 26.218,
+     "e": 26.439
+    },
+    {
+     "w": "of",
+     "s": 26.5,
+     "e": 26.54
+    },
+    {
+     "w": "Google's",
+     "s": 26.621,
+     "e": 26.943
+    },
+    {
+     "w": "monthly",
+     "s": 27.004,
+     "e": 27.286
+    },
+    {
+     "w": "volume",
+     "s": 27.367,
+     "e": 27.729
+    }
+   ]
+  },
+  {
+   "id": "sayagain",
+   "text": "Let me say that again.",
+   "why": "his emphasis beat",
+   "clip": "assets/voice/v6-provisional-silence.wav",
+   "span": [
+    28.219,
+    29.662
+   ],
+   "source": "take",
+   "place": {
+    "at": 29.939,
+    "why": "where it falls in the continuous take (+1.6 s lead): the speaker's own pause, unchanged"
+   },
+   "words": [
+    {
+     "w": "Let",
+     "s": 28.339,
+     "e": 28.441
+    },
+    {
+     "w": "me",
+     "s": 28.481,
+     "e": 28.562
+    },
+    {
+     "w": "say",
+     "s": 28.623,
+     "e": 28.765
+    },
+    {
+     "w": "that",
+     "s": 28.806,
+     "e": 28.927
+    },
+    {
+     "w": "again",
+     "s": 28.988,
+     "e": 29.312
     }
    ]
   },
   {
    "id": "tenfold",
-   "text": "So in one month, Google alone works through more than ten times that.",
-   "why": "the comparison",
-   "clip": "assets/voice/Quadrillion-v4-take01-paced.flac",
+   "text": "Every month, Google alone processes more than ten times the estimated usable public text written by people.",
+   "why": "ten times, every month",
+   "clip": "assets/voice/v6-provisional-silence.wav",
    "span": [
-    25.821,
-    29.696
+    29.973,
+    36.901
    ],
    "source": "take",
    "place": {
-    "at": 27.541,
+    "at": 31.693,
     "why": "where it falls in the continuous take (+1.6 s lead): the speaker's own pause, unchanged"
    },
    "words": [
     {
-     "w": "So",
-     "s": 25.941,
-     "e": 26.026
-    },
-    {
-     "w": "in",
-     "s": 26.141,
-     "e": 26.186
-    },
-    {
-     "w": "one",
-     "s": 26.321,
-     "e": 26.406
+     "w": "Every",
+     "s": 30.093,
+     "e": 30.253
     },
     {
      "w": "month",
-     "s": 26.481,
-     "e": 26.666
+     "s": 30.333,
+     "e": 30.574
     },
     {
      "w": "Google",
-     "s": 26.961,
-     "e": 27.286
+     "s": 31.075,
+     "e": 31.416
     },
     {
      "w": "alone",
-     "s": 27.341,
-     "e": 27.626
+     "s": 31.517,
+     "e": 31.797
     },
     {
-     "w": "works",
-     "s": 27.741,
-     "e": 27.946
-    },
-    {
-     "w": "through",
-     "s": 27.981,
-     "e": 28.166
+     "w": "processes",
+     "s": 31.898,
+     "e": 32.419
     },
     {
      "w": "more",
-     "s": 28.201,
-     "e": 28.346
+     "s": 32.499,
+     "e": 32.64
     },
     {
      "w": "than",
-     "s": 28.381,
-     "e": 28.486
+     "s": 32.68,
+     "e": 32.8
     },
     {
      "w": "ten",
-     "s": 28.581,
-     "e": 28.746
+     "s": 32.88,
+     "e": 33.041
     },
     {
      "w": "times",
-     "s": 28.841,
-     "e": 29.106
+     "s": 33.161,
+     "e": 33.502
     },
     {
-     "w": "that",
-     "s": 29.181,
-     "e": 29.346
+     "w": "the",
+     "s": 33.602,
+     "e": 33.683
+    },
+    {
+     "w": "estimated",
+     "s": 33.823,
+     "e": 34.264
+    },
+    {
+     "w": "usable",
+     "s": 34.445,
+     "e": 34.766
+    },
+    {
+     "w": "public",
+     "s": 34.846,
+     "e": 35.127
+    },
+    {
+     "w": "text",
+     "s": 35.227,
+     "e": 35.548
+    },
+    {
+     "w": "written",
+     "s": 35.709,
+     "e": 35.949
+    },
+    {
+     "w": "by",
+     "s": 35.989,
+     "e": 36.09
+    },
+    {
+     "w": "people",
+     "s": 36.19,
+     "e": 36.551
     }
    ]
   },
   {
    "id": "again",
-   "text": "Much of it is the same text, passing through again and again.",
-   "why": "the honest caveat: much is repeated",
-   "clip": "assets/voice/Quadrillion-v4-take01-paced.flac",
+   "text": "The same words, passing through again and again.",
+   "why": "the same words again and again",
+   "clip": "assets/voice/v6-provisional-silence.wav",
    "span": [
-    30.167,
-    33.762
+    37.041,
+    39.947
    ],
    "source": "take",
    "place": {
-    "at": 31.887,
+    "at": 38.761,
     "why": "where it falls in the continuous take (+1.6 s lead): the speaker's own pause, unchanged"
    },
    "words": [
     {
-     "w": "Much",
-     "s": 30.287,
-     "e": 30.452
-    },
-    {
-     "w": "of",
-     "s": 30.507,
-     "e": 30.552
-    },
-    {
-     "w": "it",
-     "s": 30.627,
-     "e": 30.672
-    },
-    {
-     "w": "is",
-     "s": 30.747,
-     "e": 30.812
-    },
-    {
-     "w": "the",
-     "s": 30.867,
-     "e": 30.952
+     "w": "The",
+     "s": 37.161,
+     "e": 37.242
     },
     {
      "w": "same",
-     "s": 31.007,
-     "e": 31.212
+     "s": 37.302,
+     "e": 37.503
     },
     {
-     "w": "text",
-     "s": 31.307,
-     "e": 31.572
+     "w": "words",
+     "s": 37.584,
+     "e": 37.886
     },
     {
      "w": "passing",
-     "s": 31.987,
-     "e": 32.352
+     "s": 38.208,
+     "e": 38.57
     },
     {
      "w": "through",
-     "s": 32.387,
-     "e": 32.592
+     "s": 38.61,
+     "e": 38.812
     },
     {
      "w": "again",
-     "s": 32.667,
-     "e": 32.912
+     "s": 38.872,
+     "e": 39.053
     },
     {
      "w": "and",
-     "s": 32.967,
-     "e": 33.072
+     "s": 39.114,
+     "e": 39.214
     },
     {
      "w": "again",
-     "s": 33.107,
-     "e": 33.412
+     "s": 39.234,
+     "e": 39.597
     }
    ]
   },
   {
    "id": "where",
-   "text": "So where does it all go? Each token is part of a small job.",
-   "why": "act 2 opens: where it goes",
-   "clip": "assets/voice/Quadrillion-v4-take01-paced.flac",
+   "text": "And here is what it does: every token of it goes to work.",
+   "why": "act 2 opens: every token goes to work",
+   "clip": "assets/voice/v6-provisional-silence.wav",
    "span": [
-    34.654,
-    39.184
+    40.677,
+    44.162
    ],
    "source": "take",
    "place": {
-    "at": 36.374,
+    "at": 42.397,
     "why": "where it falls in the continuous take (+1.6 s lead): the speaker's own pause, unchanged"
    },
    "words": [
     {
-     "w": "So",
-     "s": 34.774,
-     "e": 34.879
+     "w": "And",
+     "s": 40.797,
+     "e": 40.877
     },
     {
-     "w": "where",
-     "s": 34.934,
-     "e": 35.099
-    },
-    {
-     "w": "does",
-     "s": 35.154,
-     "e": 35.299
-    },
-    {
-     "w": "it",
-     "s": 35.374,
-     "e": 35.419
-    },
-    {
-     "w": "all",
-     "s": 35.534,
-     "e": 35.639
-    },
-    {
-     "w": "go",
-     "s": 35.714,
-     "e": 35.979
-    },
-    {
-     "w": "Each",
-     "s": 36.829,
-     "e": 36.994
-    },
-    {
-     "w": "token",
-     "s": 37.109,
-     "e": 37.434
+     "w": "here",
+     "s": 40.938,
+     "e": 41.098
     },
     {
      "w": "is",
-     "s": 37.509,
-     "e": 37.594
+     "s": 41.159,
+     "e": 41.219
     },
     {
-     "w": "part",
-     "s": 37.669,
-     "e": 37.874
+     "w": "what",
+     "s": 41.259,
+     "e": 41.36
+    },
+    {
+     "w": "it",
+     "s": 41.44,
+     "e": 41.48
+    },
+    {
+     "w": "does",
+     "s": 41.541,
+     "e": 41.782
+    },
+    {
+     "w": "every",
+     "s": 42.365,
+     "e": 42.566
+    },
+    {
+     "w": "token",
+     "s": 42.626,
+     "e": 42.908
     },
     {
      "w": "of",
-     "s": 37.929,
-     "e": 37.974
+     "s": 42.988,
+     "e": 43.028
     },
     {
-     "w": "a",
-     "s": 38.029,
-     "e": 38.054
+     "w": "it",
+     "s": 43.129,
+     "e": 43.169
     },
     {
-     "w": "small",
-     "s": 38.129,
-     "e": 38.434
+     "w": "goes",
+     "s": 43.229,
+     "e": 43.431
     },
     {
-     "w": "job",
-     "s": 38.549,
-     "e": 38.834
+     "w": "to",
+     "s": 43.491,
+     "e": 43.571
+    },
+    {
+     "w": "work",
+     "s": 43.652,
+     "e": 43.812
     }
    ]
   },
@@ -926,56 +793,56 @@
    "id": "search",
    "text": "A search comes back as a written answer.",
    "why": "job 1",
-   "clip": "assets/voice/Quadrillion-v4-take01-paced.flac",
+   "clip": "assets/voice/v6-provisional-silence.wav",
    "span": [
-    39.474,
-    42.129
+    44.327,
+    46.673
    ],
    "source": "take",
    "place": {
-    "at": 41.194,
+    "at": 46.047,
     "why": "where it falls in the continuous take (+1.6 s lead): the speaker's own pause, unchanged"
    },
    "words": [
     {
      "w": "A",
-     "s": 39.594,
-     "e": 39.619
+     "s": 44.447,
+     "e": 44.467
     },
     {
      "w": "search",
-     "s": 39.694,
-     "e": 39.919
+     "s": 44.568,
+     "e": 44.79
     },
     {
      "w": "comes",
-     "s": 40.014,
-     "e": 40.239
+     "s": 44.871,
+     "e": 45.072
     },
     {
      "w": "back",
-     "s": 40.314,
-     "e": 40.539
+     "s": 45.153,
+     "e": 45.355
     },
     {
      "w": "as",
-     "s": 40.774,
-     "e": 40.839
+     "s": 45.536,
+     "e": 45.597
     },
     {
      "w": "a",
-     "s": 40.954,
-     "e": 40.979
+     "s": 45.678,
+     "e": 45.698
     },
     {
      "w": "written",
-     "s": 41.034,
-     "e": 41.339
+     "s": 45.738,
+     "e": 45.98
     },
     {
      "w": "answer",
-     "s": 41.474,
-     "e": 41.779
+     "s": 46.061,
+     "e": 46.323
     }
    ]
   },
@@ -983,874 +850,1067 @@
    "id": "voice",
    "text": "A voice becomes text; a long document, a summary.",
    "why": "jobs 2 and 3",
-   "clip": "assets/voice/Quadrillion-v4-take01-paced.flac",
+   "clip": "assets/voice/v6-provisional-silence.wav",
    "span": [
-    43.14,
-    47.435
+    46.813,
+    50.52
    ],
    "source": "take",
    "place": {
-    "at": 44.86,
+    "at": 48.533,
     "why": "where it falls in the continuous take (+1.6 s lead): the speaker's own pause, unchanged"
    },
    "words": [
     {
      "w": "A",
-     "s": 43.26,
-     "e": 43.285
+     "s": 46.933,
+     "e": 46.953
     },
     {
      "w": "voice",
-     "s": 43.34,
-     "e": 43.585
+     "s": 47.034,
+     "e": 47.275
     },
     {
      "w": "becomes",
-     "s": 43.64,
-     "e": 43.965
+     "s": 47.335,
+     "e": 47.657
     },
     {
      "w": "text",
-     "s": 44.06,
-     "e": 44.325
+     "s": 47.757,
+     "e": 48.079
     },
     {
      "w": "a",
-     "s": 45.44,
-     "e": 45.465
+     "s": 48.501,
+     "e": 48.521
     },
     {
      "w": "long",
-     "s": 45.54,
-     "e": 45.765
+     "s": 48.581,
+     "e": 48.762
     },
     {
      "w": "document",
-     "s": 45.84,
-     "e": 46.325
+     "s": 48.843,
+     "e": 49.325
     },
     {
      "w": "a",
-     "s": 46.62,
-     "e": 46.645
+     "s": 49.727,
+     "e": 49.747
     },
     {
      "w": "summary",
-     "s": 46.72,
-     "e": 47.085
+     "s": 49.808,
+     "e": 50.17
+    }
+   ]
+  },
+  {
+   "id": "hours",
+   "text": "Millions of hours of speech become text.",
+   "why": "job 2, multiplied",
+   "clip": "assets/voice/v6-provisional-silence.wav",
+   "span": [
+    50.66,
+    52.961
+   ],
+   "source": "take",
+   "place": {
+    "at": 52.38,
+    "why": "where it falls in the continuous take (+1.6 s lead): the speaker's own pause, unchanged"
+   },
+   "words": [
+    {
+     "w": "Millions",
+     "s": 50.78,
+     "e": 50.981
+    },
+    {
+     "w": "of",
+     "s": 51.051,
+     "e": 51.253
+    },
+    {
+     "w": "hours",
+     "s": 51.323,
+     "e": 51.524
+    },
+    {
+     "w": "of",
+     "s": 51.594,
+     "e": 51.796
+    },
+    {
+     "w": "speech",
+     "s": 51.866,
+     "e": 52.068
+    },
+    {
+     "w": "become",
+     "s": 52.138,
+     "e": 52.339
+    },
+    {
+     "w": "text",
+     "s": 52.409,
+     "e": 52.611
+    }
+   ]
+  },
+  {
+   "id": "billions",
+   "text": "Billions of searches are answered in written words.",
+   "why": "job 1, multiplied",
+   "clip": "assets/voice/v6-provisional-silence.wav",
+   "span": [
+    53.101,
+    55.674
+   ],
+   "source": "take",
+   "place": {
+    "at": 54.821,
+    "why": "where it falls in the continuous take (+1.6 s lead): the speaker's own pause, unchanged"
+   },
+   "words": [
+    {
+     "w": "Billions",
+     "s": 53.221,
+     "e": 53.422
+    },
+    {
+     "w": "of",
+     "s": 53.492,
+     "e": 53.694
+    },
+    {
+     "w": "searches",
+     "s": 53.764,
+     "e": 53.966
+    },
+    {
+     "w": "are",
+     "s": 54.036,
+     "e": 54.237
+    },
+    {
+     "w": "answered",
+     "s": 54.307,
+     "e": 54.509
+    },
+    {
+     "w": "in",
+     "s": 54.579,
+     "e": 54.78
+    },
+    {
+     "w": "written",
+     "s": 54.85,
+     "e": 55.052
+    },
+    {
+     "w": "words",
+     "s": 55.122,
+     "e": 55.324
     }
    ]
   },
   {
    "id": "lang",
-   "text": "A sentence written in one language is read in another.",
+   "text": "Words written in one language are read in another.",
    "why": "job 4",
-   "clip": "assets/voice/Quadrillion-v4-take01-paced.flac",
+   "clip": "assets/voice/v6-provisional-silence.wav",
    "span": [
-    48.453,
-    51.688
+    56.424,
+    59.389
    ],
    "source": "take",
    "place": {
-    "at": 50.173,
+    "at": 58.144,
     "why": "where it falls in the continuous take (+1.6 s lead): the speaker's own pause, unchanged"
    },
    "words": [
     {
-     "w": "A",
-     "s": 48.573,
-     "e": 48.598
-    },
-    {
-     "w": "sentence",
-     "s": 48.653,
-     "e": 49.038
+     "w": "Words",
+     "s": 56.544,
+     "e": 56.785
     },
     {
      "w": "written",
-     "s": 49.093,
-     "e": 49.378
+     "s": 56.865,
+     "e": 57.067
     },
     {
      "w": "in",
-     "s": 49.433,
-     "e": 49.478
+     "s": 57.107,
+     "e": 57.147
     },
     {
      "w": "one",
-     "s": 49.653,
-     "e": 49.738
+     "s": 57.288,
+     "e": 57.369
     },
     {
      "w": "language",
-     "s": 49.793,
-     "e": 50.178
+     "s": 57.429,
+     "e": 57.811
     },
     {
-     "w": "is",
-     "s": 50.273,
-     "e": 50.378
+     "w": "are",
+     "s": 58.113,
+     "e": 58.194
     },
     {
      "w": "read",
-     "s": 50.473,
-     "e": 50.698
+     "s": 58.254,
+     "e": 58.435
     },
     {
      "w": "in",
-     "s": 50.893,
-     "e": 50.938
+     "s": 58.556,
+     "e": 58.596
     },
     {
      "w": "another",
-     "s": 51.033,
-     "e": 51.338
+     "s": 58.676,
+     "e": 59.039
     }
    ]
   },
   {
    "id": "power",
-   "text": "Electricity became a general kind of energy: one current could light a room or run a factory.",
-   "why": "the electricity comparison",
-   "clip": "assets/voice/Quadrillion-v4-take01-paced.flac",
+   "text": "If the electron stream was a general form of energy,",
+   "why": "the electron stream",
+   "clip": "assets/voice/v6-provisional-silence.wav",
    "span": [
-    52.233,
-    57.989
+    59.529,
+    62.366
    ],
    "source": "take",
    "place": {
-    "at": 53.953,
-    "why": "where it falls in the continuous take (+1.6 s lead): the speaker's own pause, unchanged"
-   },
-   "words": [
-    {
-     "w": "Electricity",
-     "s": 52.353,
-     "e": 52.919
-    },
-    {
-     "w": "became",
-     "s": 53.014,
-     "e": 53.338
-    },
-    {
-     "w": "a",
-     "s": 53.394,
-     "e": 53.419
-    },
-    {
-     "w": "general",
-     "s": 53.514,
-     "e": 53.819
-    },
-    {
-     "w": "kind",
-     "s": 53.913,
-     "e": 54.118
-    },
-    {
-     "w": "of",
-     "s": 54.173,
-     "e": 54.218
-    },
-    {
-     "w": "energy",
-     "s": 54.313,
-     "e": 54.639
-    },
-    {
-     "w": "one",
-     "s": 55.353,
-     "e": 55.459
-    },
-    {
-     "w": "current",
-     "s": 55.533,
-     "e": 55.819
-    },
-    {
-     "w": "could",
-     "s": 55.894,
-     "e": 56.059
-    },
-    {
-     "w": "light",
-     "s": 56.093,
-     "e": 56.279
-    },
-    {
-     "w": "a",
-     "s": 56.334,
-     "e": 56.358
-    },
-    {
-     "w": "room",
-     "s": 56.413,
-     "e": 56.599
-    },
-    {
-     "w": "or",
-     "s": 56.773,
-     "e": 56.858
-    },
-    {
-     "w": "run",
-     "s": 56.913,
-     "e": 57.059
-    },
-    {
-     "w": "a",
-     "s": 57.114,
-     "e": 57.139
-    },
-    {
-     "w": "factory",
-     "s": 57.194,
-     "e": 57.639
-    }
-   ]
-  },
-  {
-   "id": "stream",
-   "text": "Tokens are becoming something like that for language: one stream, many kinds of work.",
-   "why": "tokens as a general current",
-   "clip": "assets/voice/Quadrillion-v4-take01-paced.flac",
-   "span": [
-    58.213,
-    63.068
-   ],
-   "source": "take",
-   "place": {
-    "at": 59.933,
-    "why": "where it falls in the continuous take (+1.6 s lead): the speaker's own pause, unchanged"
-   },
-   "words": [
-    {
-     "w": "Tokens",
-     "s": 58.333,
-     "e": 58.718
-    },
-    {
-     "w": "are",
-     "s": 58.773,
-     "e": 58.858
-    },
-    {
-     "w": "becoming",
-     "s": 58.913,
-     "e": 59.278
-    },
-    {
-     "w": "something",
-     "s": 59.353,
-     "e": 59.678
-    },
-    {
-     "w": "like",
-     "s": 59.733,
-     "e": 59.878
-    },
-    {
-     "w": "that",
-     "s": 59.933,
-     "e": 60.078
-    },
-    {
-     "w": "for",
-     "s": 60.153,
-     "e": 60.278
-    },
-    {
-     "w": "language",
-     "s": 60.353,
-     "e": 60.738
-    },
-    {
-     "w": "one",
-     "s": 61.133,
-     "e": 61.218
-    },
-    {
-     "w": "stream",
-     "s": 61.313,
-     "e": 61.598
-    },
-    {
-     "w": "many",
-     "s": 61.853,
-     "e": 62.058
-    },
-    {
-     "w": "kinds",
-     "s": 62.113,
-     "e": 62.358
-    },
-    {
-     "w": "of",
-     "s": 62.433,
-     "e": 62.478
-    },
-    {
-     "w": "work",
-     "s": 62.573,
-     "e": 62.718
-    }
-   ]
-  },
-  {
-   "id": "minds",
-   "text": "If machines multiplied the strength of our hands, this may be the start of something that multiplies the reach of our minds.",
-   "why": "hands to minds",
-   "clip": "assets/voice/Quadrillion-v4-take01-paced.flac",
-   "span": [
-    63.291,
-    69.526
-   ],
-   "source": "take",
-   "place": {
-    "at": 65.011,
+    "at": 61.249,
     "why": "where it falls in the continuous take (+1.6 s lead): the speaker's own pause, unchanged"
    },
    "words": [
     {
      "w": "If",
-     "s": 63.411,
-     "e": 63.456
+     "s": 59.649,
+     "e": 59.689
+    },
+    {
+     "w": "the",
+     "s": 59.729,
+     "e": 59.809
+    },
+    {
+     "w": "electron",
+     "s": 59.869,
+     "e": 60.271
+    },
+    {
+     "w": "stream",
+     "s": 60.351,
+     "e": 60.612
+    },
+    {
+     "w": "was",
+     "s": 60.692,
+     "e": 60.792
+    },
+    {
+     "w": "a",
+     "s": 60.853,
+     "e": 60.873
+    },
+    {
+     "w": "general",
+     "s": 60.933,
+     "e": 61.214
+    },
+    {
+     "w": "form",
+     "s": 61.294,
+     "e": 61.475
+    },
+    {
+     "w": "of",
+     "s": 61.535,
+     "e": 61.575
+    },
+    {
+     "w": "energy",
+     "s": 61.695,
+     "e": 62.016
+    }
+   ]
+  },
+  {
+   "id": "stream",
+   "text": "the token stream is a general form of intelligence.",
+   "why": "the token stream",
+   "clip": "assets/voice/v6-provisional-silence.wav",
+   "span": [
+    62.358,
+    64.967
+   ],
+   "source": "take",
+   "place": {
+    "at": 64.078,
+    "why": "where it falls in the continuous take (+1.6 s lead): the speaker's own pause, unchanged"
+   },
+   "words": [
+    {
+     "w": "the",
+     "s": 62.478,
+     "e": 62.578
+    },
+    {
+     "w": "token",
+     "s": 62.639,
+     "e": 62.919
+    },
+    {
+     "w": "stream",
+     "s": 63.0,
+     "e": 63.261
+    },
+    {
+     "w": "is",
+     "s": 63.331,
+     "e": 63.532
+    },
+    {
+     "w": "a",
+     "s": 63.233,
+     "e": 63.253
+    },
+    {
+     "w": "general",
+     "s": 63.313,
+     "e": 63.594
+    },
+    {
+     "w": "form",
+     "s": 63.654,
+     "e": 63.855
+    },
+    {
+     "w": "of",
+     "s": 63.935,
+     "e": 63.975
+    },
+    {
+     "w": "intelligence",
+     "s": 64.056,
+     "e": 64.617
+    }
+   ]
+  },
+  {
+   "id": "humanity",
+   "text": "So humanity, with its machines, is now processing language at this scale.",
+   "why": "at this scale",
+   "clip": "assets/voice/v6-provisional-silence.wav",
+   "span": [
+    65.107,
+    70.215
+   ],
+   "source": "take",
+   "place": {
+    "at": 66.827,
+    "why": "where it falls in the continuous take (+1.6 s lead): the speaker's own pause, unchanged"
+   },
+   "words": [
+    {
+     "w": "So",
+     "s": 65.227,
+     "e": 65.348
+    },
+    {
+     "w": "humanity",
+     "s": 65.468,
+     "e": 65.99
+    },
+    {
+     "w": "with",
+     "s": 66.432,
+     "e": 66.572
+    },
+    {
+     "w": "its",
+     "s": 66.633,
+     "e": 66.753
     },
     {
      "w": "machines",
-     "s": 63.571,
-     "e": 63.916
+     "s": 66.813,
+     "e": 67.275
     },
     {
-     "w": "multiplied",
-     "s": 63.971,
-     "e": 64.516
+     "w": "is",
+     "s": 67.897,
+     "e": 67.958
     },
     {
-     "w": "the",
-     "s": 64.751,
-     "e": 64.836
+     "w": "now",
+     "s": 68.018,
+     "e": 68.138
     },
     {
-     "w": "strength",
-     "s": 64.871,
-     "e": 65.176
+     "w": "processing",
+     "s": 68.239,
+     "e": 68.72
     },
     {
-     "w": "of",
-     "s": 65.211,
-     "e": 65.256
+     "w": "language",
+     "s": 68.801,
+     "e": 69.162
     },
     {
-     "w": "our",
-     "s": 65.331,
-     "e": 65.416
-    },
-    {
-     "w": "hands",
-     "s": 65.451,
-     "e": 65.736
+     "w": "at",
+     "s": 69.242,
+     "e": 69.282
     },
     {
      "w": "this",
-     "s": 66.151,
-     "e": 66.276
+     "s": 69.343,
+     "e": 69.483
     },
     {
-     "w": "may",
-     "s": 66.311,
-     "e": 66.416
+     "w": "scale",
+     "s": 69.523,
+     "e": 69.865
+    }
+   ]
+  },
+  {
+   "id": "think",
+   "text": "Think about it.",
+   "why": "his beat",
+   "clip": "assets/voice/v6-provisional-silence.wav",
+   "span": [
+    70.355,
+    71.457
+   ],
+   "source": "take",
+   "place": {
+    "at": 72.075,
+    "why": "where it falls in the continuous take (+1.6 s lead): the speaker's own pause, unchanged"
+   },
+   "words": [
+    {
+     "w": "Think",
+     "s": 70.475,
+     "e": 70.638
+    },
+    {
+     "w": "about",
+     "s": 70.74,
+     "e": 70.944
+    },
+    {
+     "w": "it",
+     "s": 71.025,
+     "e": 71.107
+    }
+   ]
+  },
+  {
+   "id": "minds",
+   "text": "If industrialization multiplied humanity's physical power, this could be the start of an era that multiplies humanity's cognitive power.",
+   "why": "physical to cognitive power",
+   "clip": "assets/voice/v6-provisional-silence.wav",
+   "span": [
+    71.767,
+    79.735
+   ],
+   "source": "take",
+   "place": {
+    "at": 73.487,
+    "why": "where it falls in the continuous take (+1.6 s lead): the speaker's own pause, unchanged"
+   },
+   "words": [
+    {
+     "w": "If",
+     "s": 71.887,
+     "e": 71.927
+    },
+    {
+     "w": "industrialization",
+     "s": 72.027,
+     "e": 72.99
+    },
+    {
+     "w": "multiplied",
+     "s": 73.09,
+     "e": 73.631
+    },
+    {
+     "w": "humanity's",
+     "s": 73.711,
+     "e": 74.273
+    },
+    {
+     "w": "physical",
+     "s": 74.333,
+     "e": 74.694
+    },
+    {
+     "w": "power",
+     "s": 74.774,
+     "e": 75.095
+    },
+    {
+     "w": "this",
+     "s": 75.656,
+     "e": 75.776
+    },
+    {
+     "w": "could",
+     "s": 75.837,
+     "e": 75.997
     },
     {
      "w": "be",
-     "s": 66.471,
-     "e": 66.536
+     "s": 76.037,
+     "e": 76.097
     },
     {
      "w": "the",
-     "s": 66.591,
-     "e": 66.656
+     "s": 76.177,
+     "e": 76.257
     },
     {
      "w": "start",
-     "s": 66.691,
-     "e": 66.936
+     "s": 76.298,
+     "e": 76.538
     },
     {
      "w": "of",
-     "s": 66.991,
-     "e": 67.036
+     "s": 76.598,
+     "e": 76.638
     },
     {
-     "w": "something",
-     "s": 67.111,
-     "e": 67.436
+     "w": "an",
+     "s": 76.719,
+     "e": 76.759
+    },
+    {
+     "w": "era",
+     "s": 76.879,
+     "e": 77.019
     },
     {
      "w": "that",
-     "s": 67.471,
-     "e": 67.576
+     "s": 77.1,
+     "e": 77.2
     },
     {
      "w": "multiplies",
-     "s": 67.631,
-     "e": 68.176
+     "s": 77.28,
+     "e": 77.861
     },
     {
-     "w": "the",
-     "s": 68.231,
-     "e": 68.316
+     "w": "humanity's",
+     "s": 77.942,
+     "e": 78.483
     },
     {
-     "w": "reach",
-     "s": 68.371,
-     "e": 68.556
+     "w": "cognitive",
+     "s": 78.563,
+     "e": 79.044
     },
     {
-     "w": "of",
-     "s": 68.611,
-     "e": 68.656
-    },
-    {
-     "w": "our",
-     "s": 68.751,
-     "e": 68.836
-    },
-    {
-     "w": "minds",
-     "s": 68.891,
-     "e": 69.176
+     "w": "power",
+     "s": 79.104,
+     "e": 79.385
     }
    ]
   },
   {
    "id": "begin",
-   "text": "How did it begin? The trail leads back to a paper from twenty seventeen: Attention Is All You Need.",
+   "text": "What set this in motion? The trail leads back to a paper from twenty seventeen: Attention Is All You Need.",
    "why": "act 3 opens: the 2017 paper",
-   "clip": "assets/voice/Quadrillion-v4-take01-paced.flac",
+   "clip": "assets/voice/v6-provisional-silence.wav",
    "span": [
-    70.399,
-    76.833
+    80.465,
+    87.197
    ],
    "source": "take",
    "place": {
-    "at": 72.119,
+    "at": 82.185,
     "why": "where it falls in the continuous take (+1.6 s lead): the speaker's own pause, unchanged"
    },
    "words": [
     {
-     "w": "How",
-     "s": 70.519,
-     "e": 70.664
+     "w": "What",
+     "s": 80.585,
+     "e": 80.707
     },
     {
-     "w": "did",
-     "s": 70.739,
-     "e": 70.864
+     "w": "set",
+     "s": 80.788,
+     "e": 80.95
     },
     {
-     "w": "it",
-     "s": 70.939,
-     "e": 70.984
+     "w": "this",
+     "s": 80.99,
+     "e": 81.112
     },
     {
-     "w": "begin",
-     "s": 71.059,
-     "e": 71.364
+     "w": "in",
+     "s": 81.193,
+     "e": 81.234
+    },
+    {
+     "w": "motion",
+     "s": 81.315,
+     "e": 81.619
     },
     {
      "w": "The",
-     "s": 72.298,
-     "e": 72.383
+     "s": 82.229,
+     "e": 82.309
     },
     {
      "w": "trail",
-     "s": 72.438,
-     "e": 72.683
+     "s": 82.389,
+     "e": 82.67
     },
     {
      "w": "leads",
-     "s": 72.738,
-     "e": 72.923
+     "s": 82.731,
+     "e": 82.931
     },
     {
      "w": "back",
-     "s": 73.018,
-     "e": 73.183
+     "s": 82.992,
+     "e": 83.152
     },
     {
      "w": "to",
-     "s": 73.278,
-     "e": 73.343
+     "s": 83.212,
+     "e": 83.293
     },
     {
      "w": "a",
-     "s": 73.438,
-     "e": 73.463
+     "s": 83.373,
+     "e": 83.393
     },
     {
      "w": "paper",
-     "s": 73.518,
-     "e": 73.823
+     "s": 83.433,
+     "e": 83.714
     },
     {
      "w": "from",
-     "s": 73.898,
-     "e": 74.003
+     "s": 83.775,
+     "e": 83.895
     },
     {
      "w": "twenty",
-     "s": 74.138,
-     "e": 74.363
+     "s": 83.975,
+     "e": 84.216
     },
     {
      "w": "seventeen",
-     "s": 74.438,
-     "e": 74.963
+     "s": 84.297,
+     "e": 84.799
     },
     {
      "w": "Attention",
-     "s": 75.298,
-     "e": 75.723
+     "s": 85.762,
+     "e": 86.164
     },
     {
      "w": "Is",
-     "s": 75.818,
-     "e": 75.883
+     "s": 86.264,
+     "e": 86.304
     },
     {
      "w": "All",
-     "s": 75.998,
-     "e": 76.103
+     "s": 86.385,
+     "e": 86.505
     },
     {
      "w": "You",
-     "s": 76.158,
-     "e": 76.243
+     "s": 86.545,
+     "e": 86.626
     },
     {
      "w": "Need",
-     "s": 76.298,
-     "e": 76.483
+     "s": 86.686,
+     "e": 86.847
     }
    ]
   },
   {
    "id": "hope",
-   "text": "People had long hoped for machines that could understand and translate language.",
-   "why": "the old hope",
-   "clip": "assets/voice/Quadrillion-v4-take01-paced.flac",
+   "text": "By then, building AI models that could understand and translate language had long been a holy grail.",
+   "why": "the holy grail",
+   "clip": "assets/voice/v6-provisional-silence.wav",
    "span": [
-    77.373,
-    81.548
+    87.337,
+    93.265
    ],
    "source": "take",
    "place": {
-    "at": 79.093,
+    "at": 89.057,
     "why": "where it falls in the continuous take (+1.6 s lead): the speaker's own pause, unchanged"
    },
    "words": [
     {
-     "w": "People",
-     "s": 77.493,
-     "e": 77.738
+     "w": "By",
+     "s": 87.457,
+     "e": 87.557
     },
     {
-     "w": "had",
-     "s": 77.773,
-     "e": 77.878
+     "w": "then",
+     "s": 87.657,
+     "e": 87.858
     },
     {
-     "w": "long",
-     "s": 77.973,
-     "e": 78.178
+     "w": "building",
+     "s": 88.279,
+     "e": 88.58
     },
     {
-     "w": "hoped",
-     "s": 78.253,
-     "e": 78.478
+     "w": "AI",
+     "s": 88.721,
+     "e": 88.901
     },
     {
-     "w": "for",
-     "s": 78.533,
-     "e": 78.638
-    },
-    {
-     "w": "machines",
-     "s": 78.713,
-     "e": 79.098
+     "w": "models",
+     "s": 89.002,
+     "e": 89.323
     },
     {
      "w": "that",
-     "s": 79.213,
-     "e": 79.338
+     "s": 89.383,
+     "e": 89.483
     },
     {
      "w": "could",
-     "s": 79.393,
-     "e": 79.538
+     "s": 89.523,
+     "e": 89.664
     },
     {
      "w": "understand",
-     "s": 79.613,
-     "e": 80.058
+     "s": 89.744,
+     "e": 90.246
     },
     {
      "w": "and",
-     "s": 80.153,
-     "e": 80.218
+     "s": 90.366,
+     "e": 90.447
     },
     {
      "w": "translate",
-     "s": 80.273,
-     "e": 80.738
+     "s": 90.527,
+     "e": 91.029
     },
     {
      "w": "language",
-     "s": 80.813,
-     "e": 81.198
+     "s": 91.089,
+     "e": 91.49
+    },
+    {
+     "w": "had",
+     "s": 91.611,
+     "e": 91.731
+    },
+    {
+     "w": "long",
+     "s": 91.811,
+     "e": 92.032
+    },
+    {
+     "w": "been",
+     "s": 92.112,
+     "e": 92.253
+    },
+    {
+     "w": "a",
+     "s": 92.293,
+     "e": 92.313
+    },
+    {
+     "w": "holy",
+     "s": 92.353,
+     "e": 92.594
+    },
+    {
+     "w": "grail",
+     "s": 92.654,
+     "e": 92.915
     }
    ]
   },
   {
    "id": "predict",
-   "text": "One way in was simple: learn to predict the next word.",
+   "text": "Learning to predict the next word offered a way into the patterns of language.",
    "why": "the way in",
-   "clip": "assets/voice/Quadrillion-v4-take01-paced.flac",
+   "clip": "assets/voice/v6-provisional-silence.wav",
    "span": [
-    81.902,
-    85.277
+    93.405,
+    97.511
    ],
    "source": "take",
    "place": {
-    "at": 83.622,
+    "at": 95.125,
     "why": "where it falls in the continuous take (+1.6 s lead): the speaker's own pause, unchanged"
    },
    "words": [
     {
-     "w": "One",
-     "s": 82.022,
-     "e": 82.127
-    },
-    {
-     "w": "way",
-     "s": 82.182,
-     "e": 82.327
-    },
-    {
-     "w": "in",
-     "s": 82.482,
-     "e": 82.547
-    },
-    {
-     "w": "was",
-     "s": 82.662,
-     "e": 82.767
-    },
-    {
-     "w": "simple",
-     "s": 82.842,
-     "e": 83.187
-    },
-    {
-     "w": "learn",
-     "s": 83.482,
-     "e": 83.667
+     "w": "Learning",
+     "s": 93.525,
+     "e": 93.786
     },
     {
      "w": "to",
-     "s": 83.742,
-     "e": 83.807
+     "s": 93.847,
+     "e": 93.907
     },
     {
      "w": "predict",
-     "s": 83.862,
-     "e": 84.167
+     "s": 93.987,
+     "e": 94.288
     },
     {
      "w": "the",
-     "s": 84.222,
-     "e": 84.307
+     "s": 94.349,
+     "e": 94.409
     },
     {
      "w": "next",
-     "s": 84.362,
-     "e": 84.567
+     "s": 94.489,
+     "e": 94.69
     },
     {
      "w": "word",
-     "s": 84.662,
-     "e": 84.927
+     "s": 94.771,
+     "e": 95.012
+    },
+    {
+     "w": "offered",
+     "s": 95.233,
+     "e": 95.494
+    },
+    {
+     "w": "a",
+     "s": 95.554,
+     "e": 95.574
+    },
+    {
+     "w": "way",
+     "s": 95.635,
+     "e": 95.795
+    },
+    {
+     "w": "into",
+     "s": 95.936,
+     "e": 96.076
+    },
+    {
+     "w": "the",
+     "s": 96.137,
+     "e": 96.197
+    },
+    {
+     "w": "patterns",
+     "s": 96.257,
+     "e": 96.619
+    },
+    {
+     "w": "of",
+     "s": 96.679,
+     "e": 96.719
+    },
+    {
+     "w": "language",
+     "s": 96.78,
+     "e": 97.161
     }
    ]
   },
   {
    "id": "team",
-   "text": "A team at Google built a new design around one idea: attention.",
+   "text": "So a team at Google built a new architecture around attention.",
    "why": "the idea: attention",
-   "clip": "assets/voice/Quadrillion-v4-take01-paced.flac",
+   "clip": "assets/voice/v6-provisional-silence.wav",
    "span": [
-    85.53,
-    89.465
+    97.651,
+    101.519
    ],
    "source": "take",
    "place": {
-    "at": 87.25,
+    "at": 99.371,
     "why": "where it falls in the continuous take (+1.6 s lead): the speaker's own pause, unchanged"
    },
    "words": [
     {
-     "w": "A",
-     "s": 85.65,
-     "e": 85.675
-    },
-    {
-     "w": "team",
-     "s": 85.73,
-     "e": 85.895
-    },
-    {
-     "w": "at",
-     "s": 85.97,
-     "e": 86.015
-    },
-    {
-     "w": "Google",
-     "s": 86.09,
-     "e": 86.435
-    },
-    {
-     "w": "built",
-     "s": 86.49,
-     "e": 86.675
+     "w": "So",
+     "s": 97.771,
+     "e": 97.912
     },
     {
      "w": "a",
-     "s": 86.77,
-     "e": 86.795
+     "s": 98.053,
+     "e": 98.073
+    },
+    {
+     "w": "team",
+     "s": 98.133,
+     "e": 98.354
+    },
+    {
+     "w": "at",
+     "s": 98.435,
+     "e": 98.495
+    },
+    {
+     "w": "Google",
+     "s": 98.596,
+     "e": 98.957
+    },
+    {
+     "w": "built",
+     "s": 99.058,
+     "e": 99.259
+    },
+    {
+     "w": "a",
+     "s": 99.379,
+     "e": 99.4
     },
     {
      "w": "new",
-     "s": 86.83,
-     "e": 86.975
+     "s": 99.48,
+     "e": 99.581
     },
     {
-     "w": "design",
-     "s": 87.03,
-     "e": 87.355
+     "w": "architecture",
+     "s": 99.721,
+     "e": 100.304
     },
     {
      "w": "around",
-     "s": 87.45,
-     "e": 87.675
-    },
-    {
-     "w": "one",
-     "s": 87.85,
-     "e": 87.955
-    },
-    {
-     "w": "idea",
-     "s": 88.01,
-     "e": 88.315
+     "s": 100.425,
+     "e": 100.686
     },
     {
      "w": "attention",
-     "s": 88.63,
-     "e": 89.115
+     "s": 100.766,
+     "e": 101.169
     }
    ]
   },
   {
    "id": "lookback",
-   "text": "Before guessing the next word, it could look back at which earlier words mattered most.",
+   "text": "It could learn which earlier words mattered, and pay more attention to them when predicting the next word.",
    "why": "what attention does",
-   "clip": "assets/voice/Quadrillion-v4-take01-paced.flac",
+   "clip": "assets/voice/v6-provisional-silence.wav",
    "span": [
-    89.953,
-    94.468
+    101.659,
+    106.667
    ],
    "source": "take",
    "place": {
-    "at": 91.673,
+    "at": 103.379,
     "why": "where it falls in the continuous take (+1.6 s lead): the speaker's own pause, unchanged"
    },
    "words": [
     {
-     "w": "Before",
-     "s": 90.073,
-     "e": 90.378
-    },
-    {
-     "w": "guessing",
-     "s": 90.453,
-     "e": 90.738
-    },
-    {
-     "w": "the",
-     "s": 90.793,
-     "e": 90.878
-    },
-    {
-     "w": "next",
-     "s": 90.913,
-     "e": 91.118
-    },
-    {
-     "w": "word",
-     "s": 91.213,
-     "e": 91.398
-    },
-    {
-     "w": "it",
-     "s": 91.653,
-     "e": 91.698
+     "w": "It",
+     "s": 101.779,
+     "e": 101.819
     },
     {
      "w": "could",
-     "s": 91.753,
-     "e": 91.898
+     "s": 101.879,
+     "e": 102.019
     },
     {
-     "w": "look",
-     "s": 91.933,
-     "e": 92.078
-    },
-    {
-     "w": "back",
-     "s": 92.173,
-     "e": 92.338
-    },
-    {
-     "w": "at",
-     "s": 92.433,
-     "e": 92.478
+     "w": "learn",
+     "s": 102.08,
+     "e": 102.26
     },
     {
      "w": "which",
-     "s": 92.553,
-     "e": 92.718
+     "s": 102.341,
+     "e": 102.501
     },
     {
      "w": "earlier",
-     "s": 92.853,
-     "e": 93.138
+     "s": 102.642,
+     "e": 102.983
     },
     {
      "w": "words",
-     "s": 93.193,
-     "e": 93.438
+     "s": 103.064,
+     "e": 103.305
     },
     {
      "w": "mattered",
-     "s": 93.513,
-     "e": 93.798
+     "s": 103.385,
+     "e": 103.726
     },
     {
-     "w": "most",
-     "s": 93.873,
-     "e": 94.118
+     "w": "and",
+     "s": 103.987,
+     "e": 104.047
+    },
+    {
+     "w": "pay",
+     "s": 104.108,
+     "e": 104.248
+    },
+    {
+     "w": "more",
+     "s": 104.329,
+     "e": 104.469
+    },
+    {
+     "w": "attention",
+     "s": 104.509,
+     "e": 104.851
+    },
+    {
+     "w": "to",
+     "s": 104.911,
+     "e": 104.951
+    },
+    {
+     "w": "them",
+     "s": 104.991,
+     "e": 105.112
+    },
+    {
+     "w": "when",
+     "s": 105.152,
+     "e": 105.252
+    },
+    {
+     "w": "predicting",
+     "s": 105.312,
+     "e": 105.694
+    },
+    {
+     "w": "the",
+     "s": 105.754,
+     "e": 105.814
+    },
+    {
+     "w": "next",
+     "s": 105.875,
+     "e": 106.076
+    },
+    {
+     "w": "word",
+     "s": 106.136,
+     "e": 106.317
     }
    ]
   },
@@ -1858,123 +1918,93 @@
    "id": "tryit",
    "text": "Try it: I tied my boat at the...",
    "why": "the viewer's own guess",
-   "clip": "assets/voice/Quadrillion-v4-take01-paced.flac",
+   "clip": "assets/voice/v6-provisional-silence.wav",
    "span": [
-    94.777,
-    97.792
+    106.807,
+    109.193
    ],
    "source": "take",
    "place": {
-    "at": 96.497,
+    "at": 108.527,
     "why": "where it falls in the continuous take (+1.6 s lead): the speaker's own pause, unchanged"
    },
    "words": [
     {
      "w": "Try",
-     "s": 94.897,
-     "e": 95.082
+     "s": 106.927,
+     "e": 107.148
     },
     {
      "w": "it",
-     "s": 95.177,
-     "e": 95.242
+     "s": 107.229,
+     "e": 107.31
     },
     {
      "w": "I",
-     "s": 96.137,
-     "e": 96.162
+     "s": 107.653,
+     "e": 107.673
     },
     {
      "w": "tied",
-     "s": 96.297,
-     "e": 96.542
+     "s": 107.774,
+     "e": 108.036
     },
     {
      "w": "my",
-     "s": 96.597,
-     "e": 96.702
+     "s": 108.096,
+     "e": 108.177
     },
     {
      "w": "boat",
-     "s": 96.797,
-     "e": 97.002
+     "s": 108.278,
+     "e": 108.48
     },
     {
      "w": "at",
-     "s": 97.137,
-     "e": 97.182
+     "s": 108.601,
+     "e": 108.641
     },
     {
      "w": "the",
-     "s": 97.297,
-     "e": 97.442
+     "s": 108.722,
+     "e": 108.843
     }
    ]
   },
   {
    "id": "dock",
-   "text": "You probably thought dock. The word boat led you there.",
-   "why": "the answer, and why",
-   "clip": "assets/voice/Quadrillion-v4-take01-paced.flac",
+   "text": "You probably thought dock.",
+   "why": "the answer",
+   "clip": "assets/voice/v6-provisional-silence.wav",
    "span": [
-    98.542,
-    103.373
+    109.723,
+    111.123
    ],
    "source": "take",
    "place": {
-    "at": 100.262,
+    "at": 111.443,
     "why": "where it falls in the continuous take (+1.6 s lead): the speaker's own pause, unchanged"
    },
    "words": [
     {
      "w": "You",
-     "s": 98.662,
-     "e": 98.727
+     "s": 109.843,
+     "e": 109.924
     },
     {
      "w": "probably",
-     "s": 98.822,
-     "e": 99.227
+     "s": 109.993,
+     "e": 110.195
     },
     {
      "w": "thought",
-     "s": 99.302,
-     "e": 99.607
+     "s": 110.326,
+     "e": 110.548
     },
     {
      "w": "dock",
-     "s": 100.142,
-     "e": 100.447
-    },
-    {
-     "w": "The",
-     "s": 101.243,
-     "e": 101.308
-    },
-    {
-     "w": "word",
-     "s": 101.383,
-     "e": 101.588
-    },
-    {
-     "w": "boat",
-     "s": 101.743,
-     "e": 101.968
-    },
-    {
-     "w": "led",
-     "s": 102.478,
-     "e": 102.643
-    },
-    {
-     "w": "you",
-     "s": 102.698,
-     "e": 102.783
-    },
-    {
-     "w": "there",
-     "s": 102.838,
-     "e": 103.023
+     "s": 110.608,
+     "e": 110.871
     }
    ]
   },
@@ -1982,292 +2012,153 @@
    "id": "horse",
    "text": "Change boat to horse, and you'd think post.",
    "why": "change one word",
-   "clip": "assets/voice/Quadrillion-v4-take01-paced.flac",
+   "clip": "assets/voice/v6-provisional-silence.wav",
    "span": [
-    103.622,
-    106.337
+    111.053,
+    114.06
    ],
    "source": "take",
    "place": {
-    "at": 105.342,
+    "at": 112.773,
     "why": "where it falls in the continuous take (+1.6 s lead): the speaker's own pause, unchanged"
    },
    "words": [
     {
      "w": "Change",
-     "s": 103.742,
-     "e": 104.027
+     "s": 111.173,
+     "e": 111.435
     },
     {
      "w": "boat",
-     "s": 104.102,
-     "e": 104.287
+     "s": 111.556,
+     "e": 111.737
     },
     {
      "w": "to",
-     "s": 104.362,
-     "e": 104.447
+     "s": 111.777,
+     "e": 111.858
     },
     {
      "w": "horse",
-     "s": 104.542,
-     "e": 104.807
+     "s": 111.938,
+     "e": 112.261
     },
     {
      "w": "and",
-     "s": 105.122,
-     "e": 105.187
+     "s": 112.784,
+     "e": 112.865
     },
     {
      "w": "you'd",
-     "s": 105.222,
-     "e": 105.367
+     "s": 112.925,
+     "e": 113.066
     },
     {
      "w": "think",
-     "s": 105.402,
-     "e": 105.547
+     "s": 113.106,
+     "e": 113.267
     },
     {
      "w": "post",
-     "s": 105.682,
-     "e": 105.987
-    }
-   ]
-  },
-  {
-   "id": "tested",
-   "text": "Tested on translation, English into German and French, it set new records.",
-   "why": "the proof",
-   "clip": "assets/voice/Quadrillion-v4-take01-paced.flac",
-   "span": [
-    106.983,
-    111.478
-   ],
-   "source": "take",
-   "place": {
-    "at": 108.703,
-    "why": "where it falls in the continuous take (+1.6 s lead): the speaker's own pause, unchanged"
-   },
-   "words": [
-    {
-     "w": "Tested",
-     "s": 107.103,
-     "e": 107.408
-    },
-    {
-     "w": "on",
-     "s": 107.483,
-     "e": 107.528
-    },
-    {
-     "w": "translation",
-     "s": 107.603,
-     "e": 108.228
-    },
-    {
-     "w": "English",
-     "s": 108.583,
-     "e": 108.848
-    },
-    {
-     "w": "into",
-     "s": 108.903,
-     "e": 109.088
-    },
-    {
-     "w": "German",
-     "s": 109.143,
-     "e": 109.448
-    },
-    {
-     "w": "and",
-     "s": 109.503,
-     "e": 109.568
-    },
-    {
-     "w": "French",
-     "s": 109.643,
-     "e": 109.928
-    },
-    {
-     "w": "it",
-     "s": 110.163,
-     "e": 110.208
-    },
-    {
-     "w": "set",
-     "s": 110.303,
-     "e": 110.468
-    },
-    {
-     "w": "new",
-     "s": 110.543,
-     "e": 110.668
-    },
-    {
-     "w": "records",
-     "s": 110.743,
-     "e": 111.128
+     "s": 113.408,
+     "e": 113.71
     }
    ]
   },
   {
    "id": "named",
-   "text": "They called it the Transformer, and it could learn from huge collections of text.",
-   "why": "the name",
-   "clip": "assets/voice/Quadrillion-v4-take01-paced.flac",
+   "text": "The Transformer was born: a model of language that could learn from vast collections of text.",
+   "why": "the Transformer was born",
+   "clip": "assets/voice/v6-provisional-silence.wav",
    "span": [
-    111.732,
-    115.807
+    114.2,
+    119.408
    ],
    "source": "take",
    "place": {
-    "at": 113.452,
+    "at": 115.92,
     "why": "where it falls in the continuous take (+1.6 s lead): the speaker's own pause, unchanged"
    },
    "words": [
     {
-     "w": "They",
-     "s": 111.852,
-     "e": 111.957
-    },
-    {
-     "w": "called",
-     "s": 112.012,
-     "e": 112.217
-    },
-    {
-     "w": "it",
-     "s": 112.272,
-     "e": 112.317
-    },
-    {
-     "w": "the",
-     "s": 112.352,
-     "e": 112.437
+     "w": "The",
+     "s": 114.32,
+     "e": 114.4
     },
     {
      "w": "Transformer",
-     "s": 112.492,
-     "e": 113.137
+     "s": 114.461,
+     "e": 115.023
     },
     {
-     "w": "and",
-     "s": 113.372,
-     "e": 113.437
+     "w": "was",
+     "s": 115.103,
+     "e": 115.224
     },
     {
-     "w": "it",
-     "s": 113.512,
-     "e": 113.557
+     "w": "born",
+     "s": 115.324,
+     "e": 115.585
     },
     {
-     "w": "could",
-     "s": 113.592,
-     "e": 113.737
+     "w": "a",
+     "s": 116.026,
+     "e": 116.046
     },
     {
-     "w": "learn",
-     "s": 113.772,
-     "e": 113.957
-    },
-    {
-     "w": "from",
-     "s": 114.032,
-     "e": 114.157
-    },
-    {
-     "w": "huge",
-     "s": 114.292,
-     "e": 114.517
-    },
-    {
-     "w": "collections",
-     "s": 114.572,
-     "e": 115.037
+     "w": "model",
+     "s": 116.127,
+     "e": 116.368
     },
     {
      "w": "of",
-     "s": 115.092,
-     "e": 115.137
+     "s": 116.448,
+     "e": 116.488
+    },
+    {
+     "w": "language",
+     "s": 116.568,
+     "e": 116.95
+    },
+    {
+     "w": "that",
+     "s": 117.01,
+     "e": 117.13
+    },
+    {
+     "w": "could",
+     "s": 117.171,
+     "e": 117.311
+    },
+    {
+     "w": "learn",
+     "s": 117.351,
+     "e": 117.512
+    },
+    {
+     "w": "from",
+     "s": 117.592,
+     "e": 117.713
+    },
+    {
+     "w": "vast",
+     "s": 117.793,
+     "e": 118.014
+    },
+    {
+     "w": "collections",
+     "s": 118.074,
+     "e": 118.536
+    },
+    {
+     "w": "of",
+     "s": 118.596,
+     "e": 118.636
     },
     {
      "w": "text",
-     "s": 115.212,
-     "e": 115.457
-    }
-   ]
-  },
-  {
-   "id": "inside",
-   "text": "That design is still inside the AI you hear about today.",
-   "why": "it is still inside today's AI",
-   "clip": "assets/voice/Quadrillion-v4-take01-paced.flac",
-   "span": [
-    116.33,
-    119.825
-   ],
-   "source": "take",
-   "place": {
-    "at": 118.05,
-    "why": "where it falls in the continuous take (+1.6 s lead): the speaker's own pause, unchanged"
-   },
-   "words": [
-    {
-     "w": "That",
-     "s": 116.45,
-     "e": 116.615
-    },
-    {
-     "w": "design",
-     "s": 116.67,
-     "e": 117.015
-    },
-    {
-     "w": "is",
-     "s": 117.11,
-     "e": 117.155
-    },
-    {
-     "w": "still",
-     "s": 117.21,
-     "e": 117.455
-    },
-    {
-     "w": "inside",
-     "s": 117.53,
-     "e": 117.875
-    },
-    {
-     "w": "the",
-     "s": 117.95,
-     "e": 118.015
-    },
-    {
-     "w": "AI",
-     "s": 118.13,
-     "e": 118.375
-    },
-    {
-     "w": "you",
-     "s": 118.47,
-     "e": 118.575
-    },
-    {
-     "w": "hear",
-     "s": 118.67,
-     "e": 118.815
-    },
-    {
-     "w": "about",
-     "s": 118.91,
-     "e": 119.095
-    },
-    {
-     "w": "today",
-     "s": 119.17,
-     "e": 119.475
+     "s": 118.736,
+     "e": 119.058
     }
    ]
   },
@@ -2275,382 +2166,387 @@
    "id": "tee",
    "text": "The T in ChatGPT stands for Transformer.",
    "why": "the T in ChatGPT",
-   "clip": "assets/voice/Quadrillion-v4-take01-paced.flac",
+   "clip": "assets/voice/v6-provisional-silence.wav",
    "span": [
-    120.051,
-    123.306
+    119.548,
+    123.115
    ],
    "source": "take",
    "place": {
-    "at": 121.771,
+    "at": 121.268,
     "why": "where it falls in the continuous take (+1.6 s lead): the speaker's own pause, unchanged"
    },
    "words": [
     {
      "w": "The",
-     "s": 120.171,
-     "e": 120.236
+     "s": 119.668,
+     "e": 119.768
     },
     {
      "w": "T",
-     "s": 120.331,
-     "e": 120.356
+     "s": 119.849,
+     "e": 119.869
     },
     {
      "w": "in",
-     "s": 120.551,
-     "e": 120.596
+     "s": 120.251,
+     "e": 120.291
     },
     {
      "w": "ChatGPT",
-     "s": 120.691,
-     "e": 121.516
+     "s": 120.432,
+     "e": 121.257
     },
     {
      "w": "stands",
-     "s": 121.771,
-     "e": 122.056
+     "s": 121.599,
+     "e": 121.9
     },
     {
      "w": "for",
-     "s": 122.111,
-     "e": 122.236
+     "s": 121.96,
+     "e": 122.061
     },
     {
      "w": "Transformer",
-     "s": 122.311,
-     "e": 122.956
+     "s": 122.141,
+     "e": 122.765
     }
    ]
   },
   {
    "id": "series",
-   "text": "In this series, we'll follow how one ability grew into the next: from predicting a word, to writing, to conversation, to using tools, to agents doing whole jobs.",
-   "why": "act 4: where the series goes",
-   "clip": "assets/voice/Quadrillion-v4-take01-paced.flac",
+   "text": "In this series, we will learn how one ability grew into another: how predicting the next word became agentic systems doing jobs.",
+   "why": "act 4: one ability grew into another",
+   "clip": "assets/voice/v6-provisional-silence.wav",
    "span": [
-    124.156,
-    134.191
+    123.845,
+    131.693
    ],
    "source": "take",
    "place": {
-    "at": 125.876,
+    "at": 125.565,
     "why": "where it falls in the continuous take (+1.6 s lead): the speaker's own pause, unchanged"
    },
    "words": [
     {
      "w": "In",
-     "s": 124.276,
-     "e": 124.321
+     "s": 123.965,
+     "e": 124.005
     },
     {
      "w": "this",
-     "s": 124.396,
-     "e": 124.541
+     "s": 124.085,
+     "e": 124.206
     },
     {
      "w": "series",
-     "s": 124.616,
-     "e": 124.961
+     "s": 124.286,
+     "e": 124.667
     },
     {
-     "w": "we'll",
-     "s": 125.276,
-     "e": 125.501
+     "w": "we",
+     "s": 124.968,
+     "e": 125.048
     },
     {
-     "w": "follow",
-     "s": 125.576,
-     "e": 125.861
+     "w": "will",
+     "s": 125.088,
+     "e": 125.248
+    },
+    {
+     "w": "learn",
+     "s": 125.288,
+     "e": 125.489
     },
     {
      "w": "how",
-     "s": 125.916,
-     "e": 126.021
+     "s": 125.589,
+     "e": 125.709
     },
     {
      "w": "one",
-     "s": 126.196,
-     "e": 126.301
+     "s": 125.87,
+     "e": 125.97
     },
     {
      "w": "ability",
-     "s": 126.356,
-     "e": 126.781
+     "s": 126.03,
+     "e": 126.431
     },
     {
      "w": "grew",
-     "s": 126.856,
-     "e": 127.041
+     "s": 126.531,
+     "e": 126.732
     },
     {
      "w": "into",
-     "s": 127.096,
-     "e": 127.281
+     "s": 126.852,
+     "e": 127.033
     },
     {
-     "w": "the",
-     "s": 127.336,
-     "e": 127.421
+     "w": "another",
+     "s": 127.133,
+     "e": 127.434
     },
     {
-     "w": "next",
-     "s": 127.476,
-     "e": 127.681
-    },
-    {
-     "w": "from",
-     "s": 128.236,
-     "e": 128.361
+     "w": "how",
+     "s": 128.015,
+     "e": 128.115
     },
     {
      "w": "predicting",
-     "s": 128.456,
-     "e": 128.921
+     "s": 128.196,
+     "e": 128.577
     },
     {
-     "w": "a",
-     "s": 128.976,
-     "e": 129.001
+     "w": "the",
+     "s": 128.637,
+     "e": 128.697
+    },
+    {
+     "w": "next",
+     "s": 128.757,
+     "e": 128.937
     },
     {
      "w": "word",
-     "s": 129.076,
-     "e": 129.301
+     "s": 128.998,
+     "e": 129.198
     },
     {
-     "w": "to",
-     "s": 129.536,
-     "e": 129.641
+     "w": "became",
+     "s": 129.278,
+     "e": 129.619
     },
     {
-     "w": "writing",
-     "s": 129.716,
-     "e": 130.041
+     "w": "agentic",
+     "s": 129.78,
+     "e": 130.14
     },
     {
-     "w": "to",
-     "s": 130.236,
-     "e": 130.321
-    },
-    {
-     "w": "conversation",
-     "s": 130.376,
-     "e": 131.041
-    },
-    {
-     "w": "to",
-     "s": 131.276,
-     "e": 131.341
-    },
-    {
-     "w": "using",
-     "s": 131.496,
-     "e": 131.701
-    },
-    {
-     "w": "tools",
-     "s": 131.796,
-     "e": 132.121
-    },
-    {
-     "w": "to",
-     "s": 132.356,
-     "e": 132.441
-    },
-    {
-     "w": "agents",
-     "s": 132.576,
-     "e": 132.881
+     "w": "systems",
+     "s": 130.241,
+     "e": 130.621
     },
     {
      "w": "doing",
-     "s": 132.916,
-     "e": 133.141
-    },
-    {
-     "w": "whole",
-     "s": 133.216,
-     "e": 133.401
+     "s": 130.682,
+     "e": 130.922
     },
     {
      "w": "jobs",
-     "s": 133.476,
-     "e": 133.841
+     "s": 130.982,
+     "e": 131.343
     }
    ]
   },
   {
    "id": "along",
-   "text": "Along the way, we'll learn how it works, how to use it well, and how to live alongside it.",
+   "text": "We will trace how it matured from twenty seventeen to today, and build an intuitive understanding of it: how to use it, and how to live through it.",
    "why": "what the viewer gets",
-   "clip": "assets/voice/Quadrillion-v4-take01-paced.flac",
+   "clip": "assets/voice/v6-provisional-silence.wav",
    "span": [
-    134.784,
-    140.039
+    131.833,
+    139.122
    ],
    "source": "take",
    "place": {
-    "at": 136.504,
+    "at": 133.553,
     "why": "where it falls in the continuous take (+1.6 s lead): the speaker's own pause, unchanged"
    },
    "words": [
     {
-     "w": "Along",
-     "s": 134.904,
-     "e": 135.129
+     "w": "We",
+     "s": 131.953,
+     "e": 132.013
     },
     {
-     "w": "the",
-     "s": 135.204,
-     "e": 135.289
+     "w": "will",
+     "s": 132.054,
+     "e": 132.214
     },
     {
-     "w": "way",
-     "s": 135.344,
-     "e": 135.509
-    },
-    {
-     "w": "we'll",
-     "s": 135.864,
-     "e": 136.069
-    },
-    {
-     "w": "learn",
-     "s": 136.104,
-     "e": 136.289
+     "w": "trace",
+     "s": 132.274,
+     "e": 132.515
     },
     {
      "w": "how",
-     "s": 136.364,
-     "e": 136.469
+     "s": 132.575,
+     "e": 132.655
     },
     {
      "w": "it",
-     "s": 136.564,
-     "e": 136.609
+     "s": 132.715,
+     "e": 132.775
     },
     {
-     "w": "works",
-     "s": 136.704,
-     "e": 136.949
+     "w": "matured",
+     "s": 132.816,
+     "e": 133.177
     },
     {
-     "w": "how",
-     "s": 137.204,
-     "e": 137.309
+     "w": "from",
+     "s": 133.217,
+     "e": 133.317
+    },
+    {
+     "w": "twenty",
+     "s": 133.377,
+     "e": 133.598
+    },
+    {
+     "w": "seventeen",
+     "s": 133.658,
+     "e": 134.119
     },
     {
      "w": "to",
-     "s": 137.384,
-     "e": 137.449
+     "s": 134.199,
+     "e": 134.28
     },
     {
-     "w": "use",
-     "s": 137.604,
-     "e": 137.709
-    },
-    {
-     "w": "it",
-     "s": 137.764,
-     "e": 137.809
-    },
-    {
-     "w": "well",
-     "s": 137.884,
-     "e": 138.109
+     "w": "today",
+     "s": 134.34,
+     "e": 134.661
     },
     {
      "w": "and",
-     "s": 138.384,
-     "e": 138.449
+     "s": 135.162,
+     "e": 135.242
     },
     {
-     "w": "how",
-     "s": 138.524,
-     "e": 138.609
+     "w": "build",
+     "s": 135.282,
+     "e": 135.443
     },
     {
-     "w": "to",
-     "s": 138.684,
-     "e": 138.769
+     "w": "an",
+     "s": 135.503,
+     "e": 135.543
     },
     {
-     "w": "live",
-     "s": 138.824,
-     "e": 138.989
+     "w": "intuitive",
+     "s": 135.623,
+     "e": 136.024
     },
     {
-     "w": "alongside",
-     "s": 139.044,
-     "e": 139.569
+     "w": "understanding",
+     "s": 136.064,
+     "e": 136.566
+    },
+    {
+     "w": "of",
+     "s": 136.626,
+     "e": 136.666
     },
     {
      "w": "it",
-     "s": 139.644,
-     "e": 139.689
+     "s": 136.746,
+     "e": 136.806
+    },
+    {
+     "w": "how",
+     "s": 137.167,
+     "e": 137.248
+    },
+    {
+     "w": "to",
+     "s": 137.308,
+     "e": 137.348
+    },
+    {
+     "w": "use",
+     "s": 137.488,
+     "e": 137.608
+    },
+    {
+     "w": "it",
+     "s": 137.689,
+     "e": 137.749
+    },
+    {
+     "w": "and",
+     "s": 137.869,
+     "e": 137.95
+    },
+    {
+     "w": "how",
+     "s": 137.99,
+     "e": 138.07
+    },
+    {
+     "w": "to",
+     "s": 138.11,
+     "e": 138.17
+    },
+    {
+     "w": "live",
+     "s": 138.21,
+     "e": 138.371
+    },
+    {
+     "w": "through",
+     "s": 138.391,
+     "e": 138.611
+    },
+    {
+     "w": "it",
+     "s": 138.651,
+     "e": 138.772
     }
    ]
   },
   {
    "id": "simple",
-   "text": "And we'll begin with a question that sounds simple:",
+   "text": "And we'll begin with a simple question:",
    "why": "the turn to the next film",
-   "clip": "assets/voice/Quadrillion-v4-take01-paced.flac",
+   "clip": "assets/voice/v6-provisional-silence.wav",
    "span": [
-    140.596,
-    143.551
+    139.452,
+    141.467
    ],
    "source": "take",
    "place": {
-    "at": 142.316,
+    "at": 141.172,
     "why": "where it falls in the continuous take (+1.6 s lead): the speaker's own pause, unchanged"
    },
    "words": [
     {
      "w": "And",
-     "s": 140.716,
-     "e": 140.801
+     "s": 139.572,
+     "e": 139.632
     },
     {
      "w": "we'll",
-     "s": 140.856,
-     "e": 141.061
+     "s": 139.672,
+     "e": 139.812
     },
     {
      "w": "begin",
-     "s": 141.136,
-     "e": 141.401
+     "s": 139.853,
+     "e": 140.093
     },
     {
      "w": "with",
-     "s": 141.496,
-     "e": 141.621
+     "s": 140.154,
+     "e": 140.274
     },
     {
      "w": "a",
-     "s": 141.696,
-     "e": 141.721
-    },
-    {
-     "w": "question",
-     "s": 141.796,
-     "e": 142.201
-    },
-    {
-     "w": "that",
-     "s": 142.276,
-     "e": 142.401
-    },
-    {
-     "w": "sounds",
-     "s": 142.516,
-     "e": 142.801
+     "s": 140.354,
+     "e": 140.374
     },
     {
      "w": "simple",
-     "s": 142.876,
-     "e": 143.201
+     "s": 140.434,
+     "e": 140.695
+    },
+    {
+     "w": "question",
+     "s": 140.755,
+     "e": 141.117
     }
    ]
   },
@@ -2658,86 +2554,86 @@
    "id": "question",
    "text": "how could a computer turn a word into numbers, and still keep its meaning?",
    "why": "the next film's question",
-   "clip": "assets/voice/Quadrillion-v4-take01-paced.flac",
+   "clip": "assets/voice/v6-provisional-silence.wav",
    "span": [
-    144.182,
-    148.277
+    141.797,
+    145.978
    ],
    "source": "take",
    "place": {
-    "at": 145.902,
+    "at": 143.517,
     "why": "where it falls in the continuous take (+1.6 s lead): the speaker's own pause, unchanged"
    },
    "words": [
     {
      "w": "how",
-     "s": 144.302,
-     "e": 144.407
+     "s": 141.917,
+     "e": 142.037
     },
     {
      "w": "could",
-     "s": 144.482,
-     "e": 144.607
+     "s": 142.117,
+     "e": 142.258
     },
     {
      "w": "a",
-     "s": 144.642,
-     "e": 144.687
+     "s": 142.298,
+     "e": 142.318
     },
     {
      "w": "computer",
-     "s": 144.722,
-     "e": 145.147
+     "s": 142.378,
+     "e": 142.759
     },
     {
      "w": "turn",
-     "s": 145.222,
-     "e": 145.387
+     "s": 142.819,
+     "e": 142.98
     },
     {
      "w": "a",
-     "s": 145.442,
-     "e": 145.487
+     "s": 143.04,
+     "e": 143.06
     },
     {
      "w": "word",
-     "s": 145.522,
-     "e": 145.727
+     "s": 143.12,
+     "e": 143.341
     },
     {
      "w": "into",
-     "s": 145.822,
-     "e": 146.007
+     "s": 143.482,
+     "e": 143.662
     },
     {
      "w": "numbers",
-     "s": 146.122,
-     "e": 146.507
+     "s": 143.742,
+     "e": 144.083
     },
     {
      "w": "and",
-     "s": 146.782,
-     "e": 146.867
+     "s": 144.505,
+     "e": 144.585
     },
     {
      "w": "still",
-     "s": 146.942,
-     "e": 147.167
+     "s": 144.645,
+     "e": 144.866
     },
     {
      "w": "keep",
-     "s": 147.242,
-     "e": 147.407
+     "s": 144.946,
+     "e": 145.087
     },
     {
      "w": "its",
-     "s": 147.482,
-     "e": 147.587
+     "s": 145.167,
+     "e": 145.267
     },
     {
      "w": "meaning",
-     "s": 147.662,
-     "e": 147.927
+     "s": 145.327,
+     "e": 145.628
     }
    ]
   }

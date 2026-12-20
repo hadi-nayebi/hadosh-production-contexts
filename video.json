@@ -376,7 +376,7 @@
    "src": "assets/fonts/Lora-SemiBold.ttf"
   }
  ],
- "duration": 155.5,
+ "duration": 153.2,
  "assets": {
   "room_search": {
    "src": "assets/world/room_search.webp"
@@ -721,15 +721,15 @@
    ],
    "stems_why": "the pulse stem is left out: it is a low beat (3.5 hits a second, crest 21 dB), and a beat under a calm explanation tells the viewer to hurry, which is the sharpness Hadi asked us to remove",
    "edit": {
-    "start": -0.66,
+    "start": -0.23,
     "pieces": [
      [
       0.56,
       56.67
      ],
      [
-      36.76,
-      116.4
+      25.9,
+      101.92
      ],
      [
       129.07,
@@ -737,7 +737,7 @@
      ]
     ],
     "xfade": 0.04,
-    "why": "The score is placed so that its own full stop (source 80.5-81.5 s) falls at 99.15-100.15 s, inside the pause after 'I tied my boat at the...' (99.04-100.26 s): the music goes quiet exactly while the viewer is invited to answer, and comes back with 'You probably thought dock'. To get there, 5.5 bars play twice (spliced on a half bar where the harmony matches, 0.93, at the same level). After the stop, 3.5 bars are skipped (116.40 -> 129.07, harmony match 0.97) so the score's last section, the brightest one, begins at 135.05 s, at the end of the series promise, carries the invitation, and its last chord dies away at 155.44 s, as the film ends (155.5 s). The film starts 1.22 s into the score; the fade-in covers that."
+    "why": "The score is placed so that its own full stop (source 80.5-81.5 s) falls at 110.44-111.44 s, inside the pause after 'I tied my boat at the...' (110.44-111.44 s): the music goes quiet exactly while the viewer is invited to answer, and comes back with 'You probably thought dock'. To get there, 5.5 bars play twice (spliced on a half bar where the harmony matches, 0.93, at the same level). After the stop, 3.5 bars are skipped (116.40 -> 129.07, harmony match 0.97) so the score's last section, the brightest one, begins at 131.86 s, at the end of the series promise, carries the invitation, and its last chord dies away at 152.25 s, as the film ends (153.2 s). The film starts 0.79 s into the score; the fade-in covers that."
    },
    "under_voice_db": 24.7,
    "under_voice_why": "round 8 (r7 review note 4: the quietest tenth of ten lines fell under 20 dB over the music, the lowest 'tee' at 17.4 dB with a 22 dB mean): the line with the least margin now sits 24.7 dB over the music, inside the 20-25 dB explainer range, which lifts every line's quietest tenth by 2.7 dB, so 'tee' measures about 20.1 dB and no line is under 20",
@@ -757,11 +757,11 @@
      0
     ],
     [
-     154.7,
+     152.4,
      0
     ],
     [
-     155.5,
+     153.2,
      -40
     ]
    ],
