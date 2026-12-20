@@ -1,0 +1,26 @@
+session_id: testb-worker-2324-1797740683
+23:24:54 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=12 FETCH_HEAD
+23:25:01 step 1 EXIT 0 8d1123834299 
+23:25:01 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+23:25:01 step 2 EXIT 0 seen 
+23:25:01 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+23:25:03 step 3 EXIT 0 🔴 REPEATED A-51 LANE · Trim HISTORY injection to relevant files (34 files, mostly picked-none lane TLDRs, for one fresh-check) · evidence: TestB 1919 INJECTED history(3 lines, 34 files); 20+ are 
+23:25:03 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+23:25:03 step 4 EXIT 0 production 
+23:25:13 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2324 --side ravi --claim
+23:26:06 step 5 EXIT 0 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none RAVI-ONLY second copies claimable by lane TestB: ['ASSET-PLAN-U6-noema-R24'] ESCALATION resp-debt TestB debt=12 oldest 20261218-1603: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-on
+23:26:19 DECIDE review pick AB-SPEC-U01-ravi-R2 deadline fallback; worker reruns checks, agent stamps
+23:26:19 step 6 RUN python3 plans/core/jobs/jobs.py review-claim AB-SPEC-U01-ravi-R2 --by TestB-agent
+23:26:21 step 6 EXIT 1 review-claim refused: AB-SPEC-U01-ravi-R2 already review-claimed by ravi-testb-agent until 2026-12-20T04:42:25+00:00 (MAIN-2022l, C110/C194) — one reviewer at a time 
+23:26:35 step 7 RUN jq -e --arg ref HADI-U1U2-95-ABTEST-20261219-2111 .hadi_ref==$ref and (.variants|length>=2) and (.variants|all(.[];type=="string" and length>0)) and (.variants|length==(unique|length)) and (.metric|type=="string" and length>=3) and (.decision_rule|type=="string" and length>=8) and (.pointer|type=="string" and test("^/unit/(beats|scenes)/[0-9]+(/|$)")) plans/job_instances/AB-SPEC-U01-ravi-R2.files/ab_spec.json
+23:26:35 step 7 EXIT 0 true 
+23:26:35 step 8 RUN python3 plans/core/jobs/asset_checks.py note plans/job_instances/AB-SPEC-U01-ravi-R2.files/submit.md --instance AB-SPEC-U01-ravi-R2 --require result
+23:26:36 step 8 EXIT 0 OK note names AB-SPEC-U01-ravi-R2 with 1 keys 
+23:26:36 step 9 RUN bash -c for p in plans/context/video_build/HADI-U1U2-95-ABTEST-20261219-2111.md plans/context/units/unit-01/unit-01-APPROVED-v9.pdf plans/context/STANDARDS.json; do echo "$p $(git hash-object $p)"; done
+23:26:36 step 9 EXIT 0 plans/context/video_build/HADI-U1U2-95-ABTEST-20261219-2111.md d8174f6a1805c4ad1d9be47c94d12e66debc5471 plans/context/units/unit-01/unit-01-APPROVED-v9.pdf 99451b012f82a01683fd78cfeff7a1b435e1dbc7 plans/context/STANDARDS.json 024ec7a1c75647eeef722216
+23:26:53 step 10 RUN sed -n '1,12p' plans/job_types/_skills/ASSET-PLAN.skill.md; grep -E '^(lifecycle|claimed_by):' plans/job_instances/ASSET-PLAN-U6-noema-R24.md plans/job_instances/ASSET-PLAN-U6-ravi-R24.md
+23:26:53 step 10 EXIT 0 R24 state read
+23:28:05 step 11 RUN python3 plans/context/jobcommit.py TLDR-B2324 TestB-2324-review-AB-SPEC-U01-ravi-R2 --files plans/hq/lane_wakeup/TestB/20261219-2324.md plans/hq/lane_wakeup/TestB/20261219-2324.session.log plans/hq/asks.jsonl --author ravi
+23:28:06 step 11 EXIT 35 jobcommit: REFUSED TLDR-B2324 - hq/lane_wakeup/TestB/20261219-2324.md claims submitted for AB-SPEC-U01-ravi-R2 but job_instances/AB-SPEC-U01-ravi-R2.md is not in --files; the seal would not land (Context 0508). Add the instance + deliverables + submi
+23:28:16 step 12 RUN python3 plans/context/jobcommit.py TLDR-B2324 with instance+deliverables added
+23:28:21 step 12 EXIT 0 2026-12-19 23:28:21 QUEUED TLDR-B2324 catalog/done (rowless): TestB 2324 review AB-SPEC-U01-ravi-R2 (6 files, depth 4) 

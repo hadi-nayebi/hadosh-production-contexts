@@ -1,0 +1,18 @@
+session_id: prod-20261219-2323-68869080
+23:24:05 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+23:24:13 step 1 EXIT 0 7a8e170b343 batch 23:20:48: 2 jobs (+121 -1 lines, 11 files)
+23:24:25 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+23:24:26 step 2 EXIT 0 seen
+23:24:41 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+23:24:42 step 3 EXIT 0 42 open asks, 42 REPEATED lines
+23:24:49 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+23:24:50 step 4 EXIT 0 truth
+23:25:01 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2323 --side ravi --run-kind production --claim
+23:25:57 step 5 EXIT 4 NONE claimable: every eligible candidate refused (see CLAIM REFUSED).
+23:26:09 step 6 RUN python3 census plans/job_instances run_kind/lifecycle CLAIMABLE IN_REVIEW PENDING SUBMITTED
+23:26:11 step 6 EXIT 0 SUBMITTED []
+23:26:23 DECIDE production caught up DONE267 HELD8 CLAIMABLE0 SUBMITTED0, no production MINT ask; R24 lint flaw already A-1584, no duplicate ask; PENDING2 new since 2318
+23:26:48 step 7 RUN python3 tldr_shape_check plans/hq/lane_wakeup/Production/20261219-2323.md
+23:26:48 step 7 EXIT 0 tldr_shape_ok
+23:26:58 step 8 RUN python3 plans/context/jobcommit.py TLDR-P2323 Production wakeup 2323 picked none caught up R24 lint-blocked --files plans/hq/lane_wakeup/Production/20261219-2323.md plans/hq/lane_wakeup/Production/20261219-2323.session.log plans/hq/asks.jsonl --author ravi
+23:27:01 step 8 EXIT 0 2026-12-19 23:27:01 QUEUED TLDR-P2323 catalog/done (rowless): Production wakeup 2323 picked none caught up R24 lint-blocked (3 files, depth 6)

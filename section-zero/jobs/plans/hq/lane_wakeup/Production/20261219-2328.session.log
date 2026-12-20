@@ -1,0 +1,18 @@
+session_id: prod-20261219-2328-8b302d9e
+23:28:17 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo) + log FETCH_HEAD
+23:28:22 step 1 EXIT 0 FETCH_HEAD 8f690ce624d72e8cd1dedc19e0ff218cb3ba75e7 batch 23:27:19
+23:28:30 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+23:28:30 step 2 EXIT 0 seen
+23:28:30 step 3 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+23:28:30 step 3 EXIT 0 production
+23:28:40 step 4 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+23:28:41 step 4 EXIT 0 42 open, all REPEATED
+23:28:50 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2328 --side ravi --run-kind production --claim
+23:29:17 step 5 EXIT 4 NONE claimable; resp-debt 6 oldest 20261218-0110; ASSET-PLAN-U6-ravi-R24 CLAIM REFUSED skill floor-lint ASSET-PLAN.skill.md:5, noema copy side-skipped
+23:29:22 step 6 RUN census plans/job_instances lifecycle x run_kind
+23:29:22 step 6 EXIT 0 production DONE267 HELD8 CLAIMABLE0 SUBMITTED0; test CLAIMABLE2 IN_REVIEW2 PENDING4
+23:29:35 step 7 RUN grep lifecycle AB-SPEC-U01-ravi-R2 ASSET-ADOPT-U8T R19 PDF-LEGIBILITY R56/R57
+23:29:35 step 7 EXIT 0 AB-SPEC DONE; ASSET-ADOPT R19 pair IN_REVIEW; PDF-LEGIBILITY U6 R56 + U7 R57 both copies PENDING
+23:29:45 step 8 RUN grep A-1584 asks + sed ASSET-PLAN.skill.md:1-8
+23:29:45 step 8 EXIT 0 A-1584 not in this job's open list (tracked elsewhere per 2323); skill line 5 decision cites C415/D40 in text but lint refuses
+DECIDE production caught up, no MINT ask; lint flaw already tracked, no duplicate ask; reviews owed go in actions for PART B

@@ -93,7 +93,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: ASSET-ADOPT-U8T-noema-R19
 type_version: 7
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'ASSET-ADOPT v7 test round R19 (noema): adopt Hadi-stamped unit-08 PDF plans/context/units/unit-08/unit-08-ravi-v31.pdf (passed 80 by Hadi 2026-12-19 17:19 EST) into per-side test registry plans/context/assets/registry-test-noema.json
   as ADOPT-U8-RAVI-V31-PDF; evidence plans/context/assets/ADOPT_U6_U8_FINAL_EVIDENCE.md cites asset_path in full; remint of invalidated R14/R18 pairs under scope-lifted C8 for stamped unit-08; same input/version
@@ -177,6 +177,8 @@ history:
 - 2026-12-20T03:58:31+00:00 CLAIMED->RUNNING
 - 2026-12-20T03:58:31+00:00 RUNNING->SUBMITTED output plans/context/assets/registry-test-noema.json
 - 2026-12-20T04:00:58+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
+- 2026-12-20T04:29:17+00:00 review-claim by ravi-sprintreview-agent expires 2026-12-20T04:59:17+00:00
+- 2026-12-20T04:29:56+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-20T04:05:39+00:00'
 run_by_other_side: ravi-TestB Ravi-only second copy (Hadi 2026-12-19 16:42), claimable 0m
 paired_makers:
@@ -192,6 +194,16 @@ side_reviews:
 - by: TestB-agent
   verdict: 'yes'
   at: '2026-12-20T04:00:58+00:00'
+reviewed_at: '2026-12-20T04:29:56+00:00'
+review_wait_minutes: 31.4
+review:
+  by: ravi-sprintreview-agent
+  verdict: 'yes'
+  evidence: 'independent non-maker cross-review (maker TestB-2251, pair maker Production, reviewer ran neither): sampled 5: (1) entry ADOPT-U8-RAVI-V31-PDF once in registry-test-noema.json status registered
+    origin adopted (2) asset_sha256 df2a23d25f0e recomputed matches PDF bytes 5628030 (3) measured pages 23 recomputed pdf-pages exit0 (4) evidence 22a8ff3534e5 cites asset_path verbatim (5) submit note
+    result+plan_row, registration only not approval, canonical untouched; wrong-count 0/5; deliverable checks registry_entry+hq_note rerun exit0; session TestB 2251 UNCLEAR0 BLOCKED0 SKIP0, findings already
+    routed A-1044/A-1355'
+  at: '2026-12-20T04:29:56+00:00'
 ---
 
 # ASSET-ADOPT — Adopt a pre-existing live asset into the registry

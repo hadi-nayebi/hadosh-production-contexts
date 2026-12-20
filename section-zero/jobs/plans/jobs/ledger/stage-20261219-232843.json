@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "U1-AB-O2",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "U1 A/B worker O2: stop including skeleton alt-u01-1/2/3 (worse than main; non-maker review PASS)",
+  "files": [
+   "system/scenes/section-zero-b001-035.final.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "c5ce4870ddec51757c5cb568d4bcf22c0843edb1"
+ }
+]

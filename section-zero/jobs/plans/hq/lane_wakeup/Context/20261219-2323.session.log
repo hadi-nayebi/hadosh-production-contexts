@@ -1,0 +1,14 @@
+session_id: ctx-worker-20261219-2323-6916
+23:23:35 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP + prev 2319 pair
+23:24:12 step 1 EXIT 0 fetch muse/sz-jobs ok on retry; first rev-parse FETCH_HEAD failed 128
+23:24:12 DECIDE worker PART A only; agent PART B is separate session
+23:24:25 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2323 --side ravi --claim
+23:24:50 step 3 RUN python3 plans/hq/asks.py seen/open/lens --job sz-ctx-lane-tldr
+23:24:53 step 3 EXIT 0 asks/lens captured
+23:25:54 step 2 EXIT 4 REVIEW-DEADLINE AB-SPEC-U01-ravi-R2: reassigned -> fallback-lane
+23:26:06 step 4 RUN census lifecycle counts + IN_REVIEW/SUBMITTED/CLAIMABLE list
+23:26:08 step 4 EXIT 0 census captured
+23:26:35 step 5 RUN write TLDR 20261219-2323.md picked-none exit4 + TLDR shape check
+23:27:42 step 5 EXIT 0 TLDR written, deliverable check1 exit 0
+23:27:42 step 6 RUN python3 plans/context/jobcommit.py TLDR-2323 Context wakeup picked-none --files TLDR session-log --author ravi
+23:28:03 step 6 EXIT 0 jobcommit TLDR-2323 queued depth 1

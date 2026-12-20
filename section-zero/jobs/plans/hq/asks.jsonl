@@ -11159,3 +11159,9 @@
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-20T04:28:27Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-20T04:28:27Z"}
 {"ev": "close", "id": "A-560", "evidence": "BLINDGATE-A560-2318 landed batch 8f690ce624d72e8cd1dedc19e0ff218cb3ba75e7 muse/sz-jobs: chain_makers+scorer recorded and checked in pdf_fresh_check direct() and pdfscore; planted maker refused/clean passes; selftests 158/158 + PDFSCORE-TEST PASS; fresh-git byte-identical", "ts": "2026-12-20T04:29:57Z"}
+{"ev": "close", "id": "A-1581", "evidence": "R22 pair ASSET-PLAN-U6-ravi/noema-R22 INVALIDATED whole 2026-12-20T03:48Z C54+C66 batch flaw, R23 pair also invalidated C54 half-pin, reminted R24 pair CLAIMABLE critique pass1+pass2 clean C54 transcript/transcript_sha 64-hex whole pair + C66 side-normalised objective identical, landed fresh git FETCH_HEAD 8f690ce R22 INVALIDATED/R24 CLAIMABLE verified; gate mint_critique C54/C66 plants + jobs.py s256_keys shared rule + MINTCRIT 2-pass before CLAIMABLE; R24 claim floor-lint is separate A-1584", "ts": "2026-12-20T04:31:16Z"}
+{"ev": "add", "id": "A-1588", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "allocation", "what": "side_review.py check must accept deadline-fallback DONE with reviewed_by_fallback recorded, not demand revert of own-side stamp", "evidence": "TestB 2324 AB-SPEC-U01-ravi-R2 DONE yes by ravi-testb-agent reviewed_by_fallback testb, side_review check exit1 own-side DONE revert it", "concept": "C276", "ts": "2026-12-20T04:32:09Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-20T04:32:17Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-20T04:32:18Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-20T04:32:20Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-20T04:32:21Z"}

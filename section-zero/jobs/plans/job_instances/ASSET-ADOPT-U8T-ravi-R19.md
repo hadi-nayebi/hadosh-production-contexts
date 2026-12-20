@@ -93,7 +93,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: ASSET-ADOPT-U8T-ravi-R19
 type_version: 7
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'ASSET-ADOPT v7 test round R19 (ravi): adopt Hadi-stamped unit-08 PDF plans/context/units/unit-08/unit-08-ravi-v31.pdf (passed 80 by Hadi 2026-12-19 17:19 EST) into per-side test registry plans/context/assets/registry-test-ravi.json
   as ADOPT-U8-RAVI-V31-PDF; evidence plans/context/assets/ADOPT_U6_U8_FINAL_EVIDENCE.md cites asset_path in full; remint of invalidated R14/R18 pairs under scope-lifted C8 for stamped unit-08; same input/version
@@ -177,6 +177,8 @@ history:
 - 2026-12-20T04:07:13+00:00 CLAIMED->RUNNING
 - 2026-12-20T04:07:13+00:00 RUNNING->SUBMITTED output plans/context/assets/registry-test-ravi.json
 - 2026-12-20T04:09:18+00:00 SUBMITTED->IN_REVIEW side-review yes by Production-agent
+- 2026-12-20T04:29:24+00:00 review-claim by ravi-sprintreview-agent expires 2026-12-20T04:59:24+00:00
+- 2026-12-20T04:30:04+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-20T04:14:03+00:00'
 step_stamps_missing: true
 seal_output: plans/context/assets/registry-test-ravi.json
@@ -189,6 +191,16 @@ side_reviews:
 - by: Production-agent
   verdict: 'yes'
   at: '2026-12-20T04:09:18+00:00'
+reviewed_at: '2026-12-20T04:30:04+00:00'
+review_wait_minutes: 22.9
+review:
+  by: ravi-sprintreview-agent
+  verdict: 'yes'
+  evidence: 'independent non-maker cross-review (maker Production-2302, pair maker TestB, reviewer ran neither): sampled 5: (1) entry ADOPT-U8-RAVI-V31-PDF once in registry-test-ravi.json status registered
+    origin adopted (2) asset_sha256 df2a23d25f0e recomputed matches PDF bytes 5628030 (3) measured pages 23 recomputed pdf-pages exit0 (4) evidence 22a8ff3534e5 cites asset_path verbatim (5) submit note
+    result+plan_row, registration only not approval, canonical untouched; wrong-count 0/5; deliverable checks registry_entry+hq_note rerun exit0; session Production 2302 UNCLEAR0 BLOCKED0 SKIP0, findings
+    already routed A-135/A-1044 class; side_review evidence generic sampled labels = A-1583 class already routed, output itself verified'
+  at: '2026-12-20T04:30:04+00:00'
 ---
 
 # ASSET-ADOPT — Adopt a pre-existing live asset into the registry

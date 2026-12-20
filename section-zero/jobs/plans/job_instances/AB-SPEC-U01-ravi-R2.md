@@ -56,7 +56,7 @@ git_schema: {}
 written_by: Noema
 instance_id: AB-SPEC-U01-ravi-R2
 type_version: 3
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'AB-SPEC v3 test round R2 (ravi): Unit 1 added-asset A/B: A = current main (added arrows and scene vignette/wash as-is), B = same elements restyled/removed to match existing Unit 1 asset look;
   spec must define measurable look-match metric and decision rule, variant equal or better in every aspect, Hadi chooses with/without. Hadi prompt 2026-12-19 21:11 EST (U1/U2 scored 95, not locked, A/B
@@ -165,6 +165,9 @@ history:
 - 2026-12-20T04:09:10+00:00 IN_REVIEW->DONE
 - '2026-12-20T04:12:13+00:00 DONE->IN_REVIEW side-review revert: TestB 2301 stamp name TestB-agent fails side_review check own-side; revert to restamp cross as ravi-testb-agent per picker'
 - 2026-12-20T04:12:25+00:00 review-claim by ravi-testb-agent expires 2026-12-20T04:42:25+00:00
+- '2026-12-20T04:25:27+00:00 IN_REVIEW->IN_REVIEW review reassigned noema-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-20T03:54:09+00:00, age 31m, no cross-review stamp
+  (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+- 2026-12-20T04:28:32+00:00 IN_REVIEW->DONE
 maker_run: Production-2250
 held_minutes: 0
 hadi_verdict: false
@@ -192,10 +195,20 @@ reverted_reviews:
   at: '2026-12-20T04:09:10+00:00'
   reverted_at: '2026-12-20T04:12:13+00:00'
   reason: TestB 2301 stamp name TestB-agent fails side_review check own-side; revert to restamp cross as ravi-testb-agent per picker
-review_claim:
+reassigned_from: noema-cross-review
+reassigned_to: fallback-lane
+reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-20T03:54:09+00:00, age 31m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+reassigned_at: '2026-12-20T04:25:27+00:00'
+reviewed_at: '2026-12-20T04:28:32+00:00'
+reviewed_by_fallback: testb after ?m deadline
+review_wait_minutes: 34.4
+review:
   by: ravi-testb-agent
-  at: '2026-12-20T04:12:25+00:00'
-  expires: '2026-12-20T04:42:25+00:00'
+  verdict: 'yes'
+  evidence: 'sampled 5: (1) distinct A/B variants arrows+vignette restyle-or-remove (2) measurable look_match formula worst-element+sub-penalties (3) decision +10 no aspect worse Hadi chooses (4) hadi_ref
+    HADI-U1U2-95-ABTEST-20261219-2111 pointer /unit/beats/0 (5) main unchanged spec only; wrong-count 0/5; checks 2/2 exit0; pins d8174f6a1805 99451b012f82 024ec7a1c756 hash-object match; deadline fallback
+    drains, no star'
+  at: '2026-12-20T04:28:32+00:00'
 ---
 # AB-SPEC — A/B spec
 ## 1. Start
