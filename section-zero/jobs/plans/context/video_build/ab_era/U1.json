@@ -1,0 +1,20 @@
+{
+  "unit": "U1",
+  "hadi_score": 95,
+  "era": "ab",
+  "entered": "2026-12-19T21:11",
+  "source": "Hadi 2026-12-19 21:11: U1 and U2 score 95 on live, NOT locked; enter A/B era (one A/B worker per unit, one A/B at a time, propose-only, objective fix vs taste variant equal-or-better in every aspect, shown with/without). Verbatim: _hadi_feedback/HADI-U1U2-95-ABTEST-20261219-2111.md",
+  "concepts": ["C453", "C483"],
+  "alignment": {
+    "pdf": "plans/context/units/unit-01/unit-01-APPROVED-v9.pdf (sha256 3900601ba7b6d3c8253f286332244753ce9d2b51b32db0f2bba6cb902ee13d98, LOCK-U1-DRAFT.md)",
+    "transcript": "locked transcript B001-B009 (staging JSON matches, doneness audit 2026-12-17)",
+    "live": "muse/section-zero-polish 2f1a2d6d5ae, plays B001-B021 (2026-12-19 20:45)",
+    "last_checked": "2026-12-19T21:48",
+    "drift": []
+  },
+  "problems": [
+    {"id": "U1-P1", "what": "New assets must match the look of existing assets; foreign-look arrows in U1 read as imported, not native (Hadi 2026-12-19 21:11)", "kind": "taste", "status": "proposed"}
+  ],
+  "variants": [],
+  "main_changes": []
+}

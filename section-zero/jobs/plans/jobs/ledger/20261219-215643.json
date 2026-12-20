@@ -1,0 +1,126 @@
+[
+ {
+  "job_id": "TLDR-B2143",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/lane_wakeup/TestB/20261219-2143-resp.md",
+   "hq/lane_wakeup/TestB/20261219-2143-resp.session.log",
+   "hq/lane_wakeup/TestB/20261219-2143.session.log",
+   "jobs/ctx/TLDR-B2143.md"
+  ],
+  "deletes": [],
+  "lines_added": 42,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB 2143 picked none exit4 barred xrev"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 2143 team+hq",
+  "enqueued_at": 1797734787.841891
+ },
+ {
+  "job_id": "SWEEP-2156",
+  "author": "ravi",
+  "files": [
+   "context/video_build/ab_era/U1.json",
+   "context/video_build/ab_era/U2.json",
+   "context/video_build/ab_era/UNIT-ALIGN-CRON.md",
+   "context/video_build/verdicts/U6-scene.md",
+   "context/video_build/verdicts/U6-unit.md",
+   "context/video_build/verdicts/U7-B066.md",
+   "context/video_build/verdicts/U7-B067.md",
+   "context/video_build/verdicts/U7-B068.1.md",
+   "context/video_build/verdicts/U7-B068.md",
+   "context/video_build/verdicts/U7-B071.md",
+   "context/video_build/verdicts/U7-B072.md",
+   "context/video_build/verdicts/U7-B073.md",
+   "context/video_build/verdicts/U7-B075.1.md",
+   "context/video_build/verdicts/U7-B076.md",
+   "context/video_build/verdicts/U7-B079.md",
+   "context/video_build/verdicts/U7-scene.md",
+   "context/video_build/verdicts/U7-unit.md",
+   "hq/HADI_QUEUE.json",
+   "hq/HADI_QUEUE.md",
+   "hq/lane_wakeup/Context/20261219-2143-resp.md",
+   "hq/lane_wakeup/Context/20261219-2143.md",
+   "hq/lane_wakeup/TestB/20261219-2148-resp.md",
+   "hq/lane_wakeup/TestB/20261219-2148.md",
+   "hq/team_ravi/context-20261219-2149__context__2149.md",
+   "hq/team_ravi/testb-20261219-2151__testb__2151.md",
+   "plan/GLOSSARY.md",
+   "plan/LIFECYCLE_GAPS.md"
+  ],
+  "deletes": [],
+  "lines_added": 539,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "UNIT-ALIGN-CRON.md": [
+    0,
+    1978
+   ],
+   "U6-scene.md": [
+    0,
+    3593
+   ],
+   "U6-unit.md": [
+    0,
+    1128
+   ],
+   "U7-B066.md": [
+    0,
+    1175
+   ],
+   "U7-B067.md": [
+    0,
+    1130
+   ],
+   "U7-B068.1.md": [
+    0,
+    1127
+   ],
+   "U7-B068.md": [
+    0,
+    1174
+   ],
+   "U7-B071.md": [
+    0,
+    1128
+   ],
+   "U7-B072.md": [
+    0,
+    1124
+   ],
+   "U7-B073.md": [
+    0,
+    1122
+   ],
+   "U7-B075.1.md": [
+    0,
+    1132
+   ],
+   "U7-B076.md": [
+    0,
+    1125
+   ],
+   "U7-B079.md": [
+    0,
+    1313
+   ],
+   "U7-scene.md": [
+    0,
+    2796
+   ],
+   "U7-unit.md": [
+    0,
+    1044
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 27 drifted text files"
+ }
+]

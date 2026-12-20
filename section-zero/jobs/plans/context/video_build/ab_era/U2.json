@@ -1,0 +1,21 @@
+{
+  "unit": "U2",
+  "hadi_score": 95,
+  "era": "ab",
+  "entered": "2026-12-19T21:11",
+  "source": "Hadi 2026-12-19 21:11: U1 and U2 score 95 on live, NOT locked; enter A/B era (one A/B worker per unit, one A/B at a time, propose-only, objective fix vs taste variant equal-or-better in every aspect, shown with/without). Verbatim: _hadi_feedback/HADI-U1U2-95-ABTEST-20261219-2111.md",
+  "concepts": ["C453", "C483"],
+  "alignment": {
+    "pdf": "approved U2 PDF (100% canonical reference, doneness audit 2026-12-17; LOCK-U2-DRAFT.md pins)",
+    "transcript": "locked transcript B010-B021 (staging JSON matches, doneness audit 2026-12-17)",
+    "live": "muse/section-zero-polish 2f1a2d6d5ae, plays B001-B021 (2026-12-19 20:45)",
+    "last_checked": "2026-12-19T21:48",
+    "drift": ["U2 P24-P26 still differ from PDF (doneness audit, open)"]
+  },
+  "problems": [
+    {"id": "U2-P1", "what": "The twice-token image looks foreign against existing U2 assets (Hadi 2026-12-19 21:11)", "kind": "taste", "status": "proposed"},
+    {"id": "U2-P2", "what": "The black arrow in U2 looks foreign against existing arrows (Hadi 2026-12-19 21:11)", "kind": "taste", "status": "proposed"}
+  ],
+  "variants": [],
+  "main_changes": []
+}

@@ -1,0 +1,23 @@
+{
+ "concept": "C306",
+ "history": [
+  {
+   "answer": "Correction, not approval (R-152): camera rides the shoulder of the ness arrow -- reduce the angle between camera and line, come very close to the arrow tip in the first move, then walk along its shoulder; joining arrows come from all different directions; prove it in the rendering. Revised sketch not yet shown, so nothing is open: it opens here only when shown with its artifact pinned.",
+   "answered_at": "2026-12-19T21:26:00-05:00",
+   "artifact": {
+    "note": "shown in main chat after Hadi's 21:12 ask, before this queue existed; path/hash were not recorded then -- the gap R-153 closes. Every item opened through core/jobs/hadi_queue.py must pin path+sha256+shown_at.",
+    "path": null,
+    "sha256": null,
+    "shown_at": null
+   },
+   "choice": "confirm the ness-ride sketch, or correct it",
+   "id": "hq-20261219-u9-ness-sketch",
+   "opened_at": null,
+   "status": "answered",
+   "title": "Unit 9 ness-ride sketch confirmation"
+  }
+ ],
+ "open": null,
+ "rule": "R-153",
+ "source": "Hadi 2026-12-19 21:12: \"I haven't seen the Unit 9 sketch yet what else I need to approve.\" / \"One at a time.\""
+}
