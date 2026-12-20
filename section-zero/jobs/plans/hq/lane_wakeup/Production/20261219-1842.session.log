@@ -1,0 +1,8 @@
+session_id: prod-1842-102685-1797723792
+18:43:57 step 1 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1842 --side ravi --run-kind production --claim
+18:43:00 step 1 EXIT 3 NONE claimable resp-debt debt=6 oldest 20261218-0110
+18:44:00 step 2 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+18:44:10 step 2 EXIT 0 27 open repeated, lens allocation
+18:45:00 step 3 RUN production census + REG53 pair state
+18:45:25 step 3 EXIT 0 production DONE267 HELD37 CLAIMABLE0 SUBMITTED0; noema REG53 DONE (ravi-testb-agent yes 23:43Z), ravi REG53 IN_REVIEW maker Production-1826
+18:45:30 DECIDE picked none caught up, not mint fault; xrev owed 1 routed to Context/TestB (maker lane cannot stamp)

@@ -1,0 +1,15 @@
+session_id: ctx-worker-80689bd6bde9
+18:19:04 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short FETCH_HEAD
+18:19:25 step 1 EXIT 0 fetched 33b55cae5a6
+18:19:25 step 2 RUN python3 plans/hq/asks.py seen/open/lens --job sz-ctx-lane-tldr
+18:19:42 step 2 EXIT 0 open asks printed, lens allocation
+18:19:42 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1818 --side ravi --claim
+18:20:45 step 3 EXIT 5 critique pass3 ASSET-ADOPT-U12T-noema-R13
+18:20:45 step 4 RUN python3 plans/core/jobs/mint_critique.py audit --ids ASSET-ADOPT-U12T-noema-R13
+18:21:03 step 4 EXIT 0 audit p2 C1s C3 C45 C49 C66
+18:21:03 DECIDE critique verdict flagged: audit p2, HELD asset-layer under PDF focus, paired inputs/objective diverge, role storyboard-pdf not routing role
+18:21:03 step 5 RUN python3 plans/core/jobs/jobs.py critique ASSET-ADOPT-U12T-noema-R13 --pass 3 --by Context --side ravi --verdict flagged
+18:22:41 step 5 EXIT 0 CRITIQUE pass3 flagged queued ENG-critique-18210927
+18:22:41 step 6 RUN python3 plans/hq/asks.py add --job sz-ctx-lane-tldr --kind MINT ASSET-ADOPT R13 pair
+18:23:24 step 6 EXIT 0 A-1508
+18:23:24 step 7 RUN python3 plans/context/jobcommit.py TLDR-1818

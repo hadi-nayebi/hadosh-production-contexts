@@ -118,7 +118,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U9S2-noema-REG53
 type_version: 21
-lifecycle: CLAIMABLE
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG53 (graduated PDF-SEG-DRAFT re-tested at current type version v21; run_kind test, no star, accept_output false; a FAIL reopens the type). Input: unit-09 S2 panels P5,P6,P7
   beats B085.1,B086,B086.1 from DONE PDF-SEG-CONTEXT-U9S2-ravi-REG32 context pack (same pack both copies) and its DONE segments producer PDF-SEGMENT-U9-pool-PROD. Why this fill: REG52 covers unit-08 S4,
@@ -165,13 +165,13 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-maker_run: ''
+claimed_by: Context-1828
+claimed_at: '2026-12-19T23:30:17+00:00'
+maker_run: Context-1828
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-19T23:33:36+00:00'
+own_minutes: 3.3
 attempts: 0
 side: noema
 run_kind: test
@@ -229,7 +229,35 @@ minted_by: noema
 history:
 - 2026-12-19T23:22:51+00:00 PLANNED->PENDING minted
 - 2026-12-19T23:27:58+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-19T23:30:17+00:00 CLAIMABLE->CLAIMED by Context-1828
+- 2026-12-19T23:33:36+00:00 CLAIMED->RUNNING
+- 2026-12-19T23:33:36+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-DRAFT-U9S2-noema-REG53/draft.json
+- 2026-12-19T23:37:17+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
+- 2026-12-19T23:43:32+00:00 IN_REVIEW->DONE
+kill_at: '2026-12-19T23:50:17+00:00'
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+run_by_other_side: ravi-Context Ravi-only second copy (Hadi 2026-12-19 16:42), claimable 1m
+paired_makers:
+- Context
+- Production
+seal_output: plans/job_instances/PDF-SEG-DRAFT-U9S2-noema-REG53/draft.json
+side_review:
+  by: Context-agent
+  verdict: 'yes'
+  evidence: 'checks 5/5 exit 0; sampled 5 claims: (1) P5 silent pull-back (2) thirteen arrows named (3) balloons verbatim split (4) briefs P5-P7 written (5) scope S2 exact; 0/5 wrong; cites @c0e021955a24'
+  at: '2026-12-19T23:37:17+00:00'
+side_reviews:
+- by: Context-agent
+  verdict: 'yes'
+  at: '2026-12-19T23:37:17+00:00'
+reviewed_at: '2026-12-19T23:43:32+00:00'
+review_wait_minutes: 9.9
+review:
+  by: ravi-testb-agent
+  verdict: 'yes'
+  evidence: 'sampled 5 claims: (1) P5 silent pull-back no balloons (2) P6 balloons verbatim bateau Boot fune ghayegh (3) P7 This is language space verbatim (4) axis_labels empty no readout in pack (5) thirteen
+    arrows named every panel; 0/5 wrong; checks 5/5; cite c0e021955a24'
+  at: '2026-12-19T23:43:32+00:00'
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects

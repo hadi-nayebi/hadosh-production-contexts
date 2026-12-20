@@ -536,12 +536,18 @@ def check_review_ok(a):
     return any(r['by'].lower().strip() == 'check-review'
                and r['verdict'].lower().strip() in ('yes', 'pass')
                for r in a['reviews'])
+LANE_SIDE = {'context': 'ravi', 'testb': 'ravi', 'teamwork': 'ravi',
+             'production': 'ravi', 'execute': 'noema', 'forward': 'noema'}
 def other_side_ok(a):
     other = 'noema' if a['side'] == 'ravi' else 'ravi'
     def valid(r):
         by = r['by'].lower().strip()
-        return (bool(REVIEW_BY.match(by)) and by.split('-')[0] == other
-                and r['verdict'].lower().strip() in REVIEW_VERDICTS)
+        # REG53: a bare side-unique lane agent (TestB-agent = ravi,
+        # Execute-agent = noema) proves its side like the prefixed form
+        # (jobs.reviewer_side / side_review.by_side A-1428).
+        bare = bool(re.match(r'^[a-z]+-agent$', by)) and LANE_SIDE.get(by.split('-')[0]) == other
+        return ((bool(REVIEW_BY.match(by)) and by.split('-')[0] == other) or bare) \
+            and r['verdict'].lower().strip() in REVIEW_VERDICTS
     return any(valid(r) and r['verdict'].lower().strip() in ('yes', 'pass')
                for r in a['reviews'])
 def _stream_tok(x):
@@ -558,14 +564,26 @@ def maker_lane(a):
         return tok
     m = re.match(r'\s*(?:ravi|noema)-([a-z]+)', str(a.get('run_by_other_side') or '').lower())
     return m.group(1) if m else ''
+# A-1505: the Ravi-only reinterpretation is prospective only. Applied
+# retroactively it manufactured 5 OPS-LANE-RESPOND stars (58 -> 63, no new
+# star_at): R8's ravi copy was reviewed by its own side
+# (ravi-sprint1804-sidereview) and R12/R13/R15/R16's noema-labelled copies
+# were claim-deadline drains run by Ravi lanes -- one side made both copies
+# under the D64 rule then in force. Rounds completed before the ruling keep
+# the rules they ran under; earned stars stand, unearned ones never appear.
+RAVI_ONLY_CUTOFF = ts('2026-12-19T21:42:00Z')  # 2026-12-19 16:42 EST
+
+
 def lane_cross_ok(a):
     """RAVI-ONLY cross-review (Hadi 2026-12-19 16:42 Noema stopped;
     Context=A, Reviews/TestB=B): a ravi-side copy closes by an
-    independent Ravi stream -- by=ravi-<stream>... whose stream is
+    independent Ravi stream -- by=ravi-<stream>... or a bare Ravi-unique
+    '<Lane>-agent' (Context/TestB/Production, REG53) whose stream is
     neither the maker lane nor the side-review lane (mirror of
-    jobs._review_gate single-lead stamp). Bare 'ravi' and bare
-    '<Lane>-agent' prove no distinct stream and never count; maker
-    unproven never counts."""
+    jobs._review_gate single-lead stamp). Bare 'ravi' and bare ambiguous
+    lanes (Reviews/Learning) prove no distinct stream and never count;
+    maker unproven never counts. The stamp must postdate RAVI_ONLY_CUTOFF
+    (A-1505): before it, only the other side's stamp closed a copy."""
     if a.get('side') != 'ravi':
         return False
     maker = maker_lane(a)
@@ -575,11 +593,15 @@ def lane_cross_ok(a):
     sr_tok = _stream_tok(sr.get('by')) if isinstance(sr, dict) else ''
     for r in a['reviews']:
         by = r['by'].lower().strip()
-        if not re.match(r'^ravi-[a-z0-9]+(-[a-z0-9]+)*$', by):
+        if not (re.match(r'^ravi-[a-z0-9]+(-[a-z0-9]+)*$', by)
+                or (re.match(r'^[a-z]+-agent$', by)
+                    and LANE_SIDE.get(by.split('-')[0]) == 'ravi')):
             continue
         tok = _stream_tok(by)
         if tok in (maker, sr_tok) or not tok:
             continue
+        if not r.get('at') or r['at'] < RAVI_ONLY_CUTOFF:
+            continue  # A-1505: pre-ruling own-side stamp is not a cross-review
         if r['verdict'].lower().strip() in ('yes', 'pass'):
             return True
     return False
@@ -692,8 +714,12 @@ def one_sided(a, pair=None):
     unproven on either copy -> legacy D64 evidence decides, fail closed:
     run_by_other_side present, claimed_by leading side token != instance
     side, or paired_makers naming one maker side for both.
-    Single-copy (pair=None, pairing preference only): legacy evidence."""
-    if pair is not None:
+    Single-copy (pair=None, pairing preference only): legacy evidence.
+    The lane-pair reading applies only to rounds both copies completed
+    at/after RAVI_ONLY_CUTOFF (A-1505): a pre-ruling claim-deadline drain
+    was one side running both copies, whatever lanes it used."""
+    if pair is not None and a.get('done') and pair.get('done') \
+            and min(a['done'], pair['done']) >= RAVI_ONLY_CUTOFF:
         la, lb = maker_lane(a), maker_lane(pair)
         if la and lb:
             return la == lb
@@ -915,6 +941,15 @@ def build(attempts_by_job, versions_by_job, reviews_by_job, now, load=None, tota
         pending_v = sorted(v for v in vfirst if proven_v and v > max(proven_v)) \
             if proven_v else sorted(v for v, t in vfirst.items()
                                     if prev_t and t and t > prev_t)
+        # A-1505 graduated_version: the highest version a counted both-pass
+        # round proved (confirmation/regression rounds included), NOT the
+        # 5th star's version -- stars[] caps at five, so stars[-1] lagged
+        # the type files' graduated_version stamp on 7 of 11 graduated
+        # types (CONTEXT stamp 12 vs 5th star v9, ASSEMBLE 16 vs v11, ...).
+        # Emitted explicitly so consumers stop re-deriving it from stars[].
+        graduated_v = max(proven_v) if proven_v else None
+        is_graduated = len(stars) >= STARS_TO_GRADUATE and any(
+            confirmation_round(r) for r in counted)
         jobs.append({'job': num, 'type': typ, 'first_mint': first_mint.isoformat() if first_mint else None,
                      'runs': [{'instance': a['instance'], 'side': a['side'], 'version': a['version'],
                                'lifecycle': a['lifecycle'], 'own_minutes': a['own_minutes'],
@@ -932,8 +967,9 @@ def build(attempts_by_job, versions_by_job, reviews_by_job, now, load=None, tota
                      # round must be a lane-pair confirmation with skill pinned.
                      # A HELD round confirms nothing.
                      'confirmation': any(confirmation_round(r) for r in counted),
-                     'graduated': len(stars) >= STARS_TO_GRADUATE and any(
-                         confirmation_round(r) for r in counted),
+                     'graduated': is_graduated,
+                     'graduated_version': graduated_v if is_graduated else None,
+                     'proven_version': graduated_v,
                      'current_version': cur_v, 'versions_since_last_star': pending_v,
                      'review_files': [(n, t.isoformat()) for n, t in reviews_by_job.get(typ, [])]})
         all_stars += stars; all_runs += atts
@@ -1898,8 +1934,53 @@ def selftest():
           [x['result'] for x in rounds_for([_rx_self, _ry])], ['pending-review'])
     _rx_bare = A('T-U7S5-ravi-REG48', '20', 'x', '2026-12-19T22:05:00Z', 'Context-agent')
     _rx_bare['claimed_by'] = 'TestB-1655'
-    check('RAVI-ONLY bare lane-agent stamp never counts (jobs gate refuses it)',
-          [x['result'] for x in rounds_for([_rx_bare, _ry])], ['pending-review'])
+    _rx_bare['side_review'] = {'by': 'TestB-agent', 'verdict': 'yes', 'at': None}
+    check('REG53 bare Ravi-unique lane-agent cross-review counts',
+          [x['result'] for x in rounds_for([_rx_bare, _ry])], ['star'])
+    _rx_bare_maker = A('T-U7S5-ravi-REG48', '20', 'x', '2026-12-19T22:05:00Z', 'TestB-agent')
+    _rx_bare_maker['claimed_by'] = 'TestB-1655'
+    _rx_bare_maker['side_review'] = {'by': 'TestB-agent', 'verdict': 'yes', 'at': None}
+    check('REG53 bare maker lane-agent stamp never counts',
+          [x['result'] for x in rounds_for([_rx_bare_maker, _ry])], ['pending-review'])
+    # A-1505 plants: the same shapes BEFORE the 2026-12-19 16:42 EST ruling
+    # earn nothing (OPS-LANE-RESPOND R8/R12/R13/R15/R16, 58 -> 63 recount).
+    _px = A('T-ravi-R8', '15', 'x', '2026-12-17T22:30:00Z', 'ravi-sprint1804-sidereview')
+    _px['claimed_by'] = 'Context-1727'
+    _px['side_review'] = {'by': 'Context-agent', 'verdict': 'yes', 'at': None}
+    _py = A('T-noema-R8', '15', 'x', '2026-12-18T01:54:00Z', 'ravi-Production-agent')
+    _py['claimed_by'] = 'noema-pipeline-next2300'
+    check('A-1505 pre-ruling own-side review never stars (RESPOND R8)',
+          [x['result'] for x in rounds_for([_px, _py])], ['pending-review'])
+    _qx = A('T-ravi-R12', '15', 'x', '2026-12-17T22:38:00Z', 'noema-pipeline-exec-next12')
+    _qx['claimed_by'] = 'Context-1733'
+    _qy = A('T-noema-R12', '15', 'x', '2026-12-18T05:52:00Z', 'ravi-TestB-agent')
+    _qy['claimed_by'] = 'Production-0050'
+    _qy['run_by_other_side'] = 'ravi-Production after 30m claim deadline'
+    _qy['paired_makers'] = ['Production', 'Context']
+    check('A-1505 pre-ruling claim-deadline drain is one-sided (RESPOND R12)',
+          [x['result'] for x in rounds_for([_qx, _qy])], ['one-sided'])
+    # A-1505 graduated_version plant: 5th star v5, confirmation proves v6;
+    # graduated_version is the highest proven version, never stars[-1].
+    _saved_jobs = JOBS
+    JOBS = [('1', 'T', 'g')]
+    _gv_atts = []
+    for _rn in range(1, 6):
+        _gv_atts += [A(f'T-ravi-r{_rn}', '5', f'i{_rn}', f'2026-12-16T0{_rn}:00:00Z', 'noema'),
+                     A(f'T-noema-r{_rn}', '5', f'i{_rn}', f'2026-12-16T0{_rn}:01:00Z', 'ravi')]
+    _gv_atts += [A('T-ravi-c1', '6', 'c', '2026-12-16T06:00:00Z', 'noema',
+                   by='Context-0600', skill='abc'),
+                 A('T-noema-c1', '6', 'c', '2026-12-16T06:01:00Z', 'ravi',
+                   by='Execute-0600', skill='abc')]
+    _Lgv = build({'T': _gv_atts}, {'T': {5: ts('2026-12-16T00:00:00Z'),
+                                         6: ts('2026-12-16T05:30:00Z'),
+                                         7: ts('2026-12-16T06:30:00Z')}},
+                 {}, ts('2026-12-16T07:00:00Z'))
+    check('A-1505 graduated_version = highest proven, not 5th star',
+          (_Lgv['jobs'][0]['graduated'], _Lgv['jobs'][0]['graduated_version'],
+           _Lgv['jobs'][0]['stars'][-1]['version_ravi'],
+           _Lgv['jobs'][0]['versions_since_last_star']),
+          (True, 6, '5', [7]))
+    JOBS = _saved_jobs
     # WAKEUP rename plants (D61): legacy id canonicalises, is never 'untracked', and its reviews keep the type counted
     check('WAKEUP canon legacy id', canon_type('OPS-LANE-TLDR'), 'OPS-LANE-WAKEUP')
     check('WAKEUP canon other id unchanged', canon_type('PDF-SEGMENT'), 'PDF-SEGMENT')

@@ -1,0 +1,16 @@
+session_id: sz-testb-20261219-1825-cac01d94385f
+18:26:30 step 0 RUN read OPS-LANE-WAKEUP v15 + prev TLDR/resp 1820 + git fetch muse/sz-jobs
+18:26:56 step 0 EXIT 0 type v15 read, prev 1820 critique REG53 ineligible, fresh head 33b55cae5a63
+18:27:33 step 1 RUN asks.py seen/open/lens --job sz-testb-lane-tldr
+18:27:51 step 1 EXIT 0 asks open 34 (33 repeated) lens truth
+18:27:51 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1825 --side ravi --claim
+18:29:31 step 2 EXIT 4 NONE claimable, SKIPPED PDF-SEG-DRAFT-U9S2-noema-REG53 side noema, resp-debt 12 oldest 20261218-1603
+18:29:31 step 3 RUN census REG53 pair + queue lifecycles + owed reviews
+18:30:44 step 3 EXIT 0 census CLAIMABLE 1 (noema REG53 side-blocked) CLAIMED 1 (ravi REG53 Production-1826 23:28:06Z) SUBMITTED 0 IN_REVIEW 0 PENDING 0; fresh head 8da4aae8f822, REG53 pair not on FETCH_HEAD
+18:30:44 DECIDE picked none honest: no ravi claimable, no owed review/xrev/pass2; starvation repeats A-1482/A-1491, no new ask reworded
+18:30:44 step 4 RUN write TLDR 20261219-1825.md picked-none shape checks 1/1
+18:30:44 step 4 EXIT 0 TLDR written
+18:31:01 step 5 RUN python3 plans/context/jobcommit.py TLDR-B1825 --files TLDR session.log asks.jsonl --author ravi
+18:31:31 step 5 EXIT 0 QUEUED TLDR-B1825 depth 16
+18:31:31 step 6 RUN verify TLDR bound lines + session counts
+18:31:31 step 6 EXIT 0 bound lines 9 RUN 7 DECIDE 1 queued TLDR-B1825

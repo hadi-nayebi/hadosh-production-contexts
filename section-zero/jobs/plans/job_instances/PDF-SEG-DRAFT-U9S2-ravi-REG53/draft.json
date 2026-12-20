@@ -1,0 +1,60 @@
+{
+ "instance": "PDF-SEG-DRAFT-U9S2-ravi-REG53",
+ "unit": "unit-09",
+ "segment": "S2",
+ "panels": [
+  {
+   "panel_id": "P5",
+   "beat_ids": [
+    "B085.1"
+   ],
+   "balloons": [],
+   "purpose": "pull back, local clusters fade into averages",
+   "panel_brief": "Single full-frame generated image, one continuous scene, no sub-panels, no collage: dark computer-space void, camera pulling back from two neighbouring thirteen-arrow local objects as their dense point clusters soften and fade into smooth average glows, more thirteen-arrow local objects appearing around them in loose family groupings, small blank points popping out between the objects, every surface blank with no readable marks; pull back, local clusters fade into averages.",
+   "effect": "Camera pulls back in silence; dense local clusters fade into average glows while more thirteen-arrow local objects appear and group into families.",
+   "axis_labels": [],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U9S2-ravi-REG53/briefs/P5.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U9S2-ravi-REG53/briefs/P5.prompt.txt"
+  },
+  {
+   "panel_id": "P6",
+   "beat_ids": [
+    "B086"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P6",
+     "text": "Every language has a direction of its own,"
+    },
+    {
+     "panel_id": "P6",
+     "text": "and the same idea waits in each of them: bateau, Boot, fune, ghayegh."
+    }
+   ],
+   "purpose": "the same idea waiting in each",
+   "panel_brief": "Single full-frame generated image, one continuous scene, no sub-panels, no collage: dark computer-space void holding a ring of thirteen-arrow local objects, each object tilted along its own distinct direction, one small plain boat silhouette glowing at the matching arrow tip of several objects at once, the same boat shape repeated unchanged, every other surface blank with no readable marks; the same idea waiting in each.",
+   "effect": "Each thirteen-arrow local object points its own way while the same small boat silhouette lights at the matching tip of several objects in turn.",
+   "axis_labels": [],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U9S2-ravi-REG53/briefs/P6.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U9S2-ravi-REG53/briefs/P6.prompt.txt"
+  },
+  {
+   "panel_id": "P7",
+   "beat_ids": [
+    "B086.1"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P7",
+     "text": "This is language space."
+    }
+   ],
+   "purpose": "the wide reveal of the whole arrangement",
+   "panel_brief": "Single full-frame generated image, one continuous scene, no sub-panels, no collage: dark computer-space void in the widest view, the whole arrangement of many thirteen-arrow local objects held in one calm field, each object tilted along its own direction, one small plain boat silhouette resting at a matching tip near the centre, generous empty darkness around the field, every surface blank with no readable marks; the wide reveal of the whole arrangement.",
+   "effect": "The camera settles into the wide reveal; the whole field of thirteen-arrow local objects holds still in the dark.",
+   "axis_labels": [],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U9S2-ravi-REG53/briefs/P7.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U9S2-ravi-REG53/briefs/P7.prompt.txt"
+  }
+ ]
+}

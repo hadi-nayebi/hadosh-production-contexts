@@ -1,0 +1,20 @@
+session_id: sz-testb-20261219-1832-41ce6986e815
+18:32:18 step 0 RUN read OPS-LANE-WAKEUP v15 + prev TLDR 1825/1820
+18:32:18 step 0 EXIT 0 type v15 read, prev 1825 picked none exit4 REG53 side-blocked
+18:32:30 step 1 RUN git fetch muse/sz-jobs + asks.py seen/open/lens --job sz-testb-lane-tldr
+18:32:45 step 1 EXIT 0 fresh head 8da4aae8f822, asks open 34 repeated, lens production
+18:33:01 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1832 --side ravi --claim
+18:33:10 step 2 EXIT 4 NONE claimable, SKIPPED both REG53 copies awaiting side_review, resp-debt 12 oldest 20261218-1603
+18:34:00 step 3 RUN census queue lifecycles + REG53 pair fm
+18:34:20 step 3 EXIT 0 CLAIMABLE 0 PENDING 0 SUBMITTED 1 noema REG53 Context-1828 IN_REVIEW 1 ravi REG53 Production-1826
+18:34:20 step 4 RUN read REG53 submit.md files + fresh git fetch muse/sz-jobs ls-tree REG53 pair
+18:34:40 step 4 EXIT 1 fresh head 8fd8767d232, neither REG53 copy on FETCH_HEAD, submit files present local
+18:34:40 step 5 RUN grep side_review/verdict REG53 pair fm
+18:34:50 step 5 EXIT 0 ravi REG53 side_review yes by Production-agent 23:34:04Z despite picker awaiting-side_review skip; noema copy no side_review yet
+18:34:50 DECIDE picked none honest: nothing CLAIMABLE, xrev owed ravi REG53 and own-side stamp owed noema REG53 listed for agent, starvation repeats A-1491 no new ask reworded
+18:35:17 step 6 RUN write TLDR 20261219-1832.md picked-none shape checks 1/1, critique twice bound lines/stamps/commit/session
+18:35:30 step 6 EXIT 0 TLDR written, bound lines once each
+18:36:00 step 7 RUN python3 plans/context/jobcommit.py TLDR-B1832 --files TLDR session.log asks.jsonl --author ravi
+18:36:30 step 7 EXIT 0 QUEUED TLDR-B1832
+18:36:30 step 8 RUN verify TLDR bound lines + session counts vs log
+18:36:40 step 8 EXIT 0 bound lines 9 RUN 9 DECIDE 1 queued TLDR-B1832

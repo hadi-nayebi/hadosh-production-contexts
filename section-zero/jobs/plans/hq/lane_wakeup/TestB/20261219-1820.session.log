@@ -1,0 +1,24 @@
+session_id: sz-testb-20261219-1820-54f58b923863
+18:20:30 step 0 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15 + prev TLDR 1810
+18:20:31 step 0 EXIT 0 fetch ok, type v15 read, prev 1810 review REG52-noema
+18:20:31 step 1 RUN asks.py seen/open/lens --job sz-testb-lane-tldr
+18:20:44 step 1 EXIT 0 asks open 33 (31 repeated) lens allocation
+18:20:44 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1820 --side ravi --claim
+18:22:04 step 2 EXIT 5 CRITIQUE pass1 PDF-SEG-DRAFT-U9S2-ravi-REG53 resp-debt 12
+18:22:04 step 3 RUN mint_critique.py audit --ids PDF-SEG-DRAFT-U9S2-ravi-REG53 + read instance fm
+18:23:08 step 3 EXIT 0 audit C3 no paired copy; pins 4/4 git-blob match, scope S2, P5-P7/B085.1,B086,B086.1 match segments, producers DONE
+18:23:08 DECIDE verdict flagged: objective promises both copies, only ravi copy exists
+18:23:08 step 4 RUN jobs.py critique PDF-SEG-DRAFT-U9S2-ravi-REG53 --pass 1 --by TestB --side ravi --verdict flagged
+18:23:28 step 4 EXIT 1 pass1 already recorded, pass2 owed (picker offered stale pass1, repeats A-1347)
+18:23:28 step 5 RUN jobs.py critique PDF-SEG-DRAFT-U9S2-ravi-REG53 --pass 2 --by TestB --side ravi --verdict flagged
+18:23:49 step 5 EXIT 1 pass2 refused TestB produced input REG32 TestB-0850, distinct-stream critic needed; picker offered ineligible critique
+18:23:49 step 6 RUN owed-review census + fresh head
+18:24:28 step 6 EXIT 0 queue CLAIMABLE0 SUBMITTED0 IN_REVIEW0 PENDING2 REG53 pair now both minted; fresh head 33b55cae5a63
+18:24:28 step 7 RUN asks.py add picker critique eligibility
+18:24:40 step 7 EXIT 0 ask A-1510 added
+18:24:40 step 8 RUN write TLDR 20261219-1820.md
+18:25:15 step 8 EXIT 0 TLDR written
+18:25:15 step 9 RUN python3 plans/context/jobcommit.py TLDR-B1820 --files TLDR session.log asks.jsonl --author ravi
+18:25:43 step 9 EXIT 0 QUEUED TLDR-B1820 depth 5
+18:25:43 step 10 RUN verify TLDR bound lines + session counts
+18:25:43 step 10 EXIT 0 RUN 11 DECIDE 1 bound lines present

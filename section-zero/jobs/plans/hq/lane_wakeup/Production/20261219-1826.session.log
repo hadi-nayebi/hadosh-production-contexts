@@ -1,0 +1,20 @@
+session_id: prod-worker-20261219-1826-c7e1
+18:26:00 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15 + previous 1820 pair
+18:26:00 step 1 EXIT 0 FETCH_HEAD 33b55cae5a63; previous picked none caught up resp-debt 6
+18:26:10 step 2 DECIDE run asks seen/open/lens then lane_wake claim Production-1826 production
+18:27:09 step 3 RUN python3 plans/hq/asks.py seen/open/lens --job sz-prod-lane-tldr
+18:27:09 step 3 EXIT 0 seen; open 27 asks 26 REPEATED oldest A-135 age949; lens production
+18:27:09 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1826 --side ravi --run-kind production --claim
+18:29:27 step 4 EXIT 0 CLAIMED PDF-SEG-DRAFT-U9S2-ravi-REG53 test regression (production empty); resp-debt 6; INJECTED history 2 lines 6 files
+18:29:40 step 5 RUN read instructions file history + REG52 draft + _later + TestB1810 + context pack + transcript + skill; git hash-object 4 sources
+18:29:40 step 5 EXIT 0 pins bd0c6ae8/58959399/c0e02195/02ed877b match; P5 silent, P6/P7 balloons exact
+18:30:20 step 6 DECIDE draft P5-P7 thirteen-arrow local objects, purpose pack-verbatim in brief, no speech/language wording in brief/effect/prompt, axis_labels []
+18:31:00 step 7 RUN write draft.json + briefs/prompts P5-P7 + submit.md
+18:31:00 step 7 EXIT 0 written
+18:31:00 step 8 RUN python3 plans/core/jobs/jobs.py run-checks --live PDF-SEG-DRAFT-U9S2-ravi-REG53
+18:31:18 step 8 EXIT 0 checks 5/5 green live
+18:31:18 step 9 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-DRAFT-U9S2-ravi-REG53 --by Production-1826 --output <draft>
+18:31:52 step 9 EXIT 0 SUBMITTED ENG-seal-18312142 queued own 3.2m
+18:31:52 step 10 RUN census raw instances production/test
+18:31:52 step 10 EXIT 0 production DONE267 HELD37 CLAIMABLE0 SUBMITTED0; test PENDING/CLAIMABLE pair REG53
+18:32:14 step 11 RUN write TLDR 20261219-1826.md + jobcommit TLDR-P1826

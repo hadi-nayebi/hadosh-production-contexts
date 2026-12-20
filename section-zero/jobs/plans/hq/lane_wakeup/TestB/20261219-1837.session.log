@@ -1,0 +1,15 @@
+session_id: worker-TestB-1837-1797723519
+18:38:51 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP/RESPOND
+18:38:59 step 1 EXIT 0 fetch done
+18:39:15 step 2 RUN ls lane_wakeup/TestB tail + asks seen/open/lens
+18:39:25 step 2 EXIT 0 asks+prev listed
+18:39:42 step 3 RUN lane_wake --lane TestB --worker TestB-1837 --side ravi --claim
+18:40:35 step 3 EXIT 0 lane_wake done see scratch
+18:40:51 step 4 RUN inspect REG53 instance+draft+partner
+18:40:51 step 4 EXIT 0 inspected
+18:41:21 step 5 RUN jobs.py check? + draft read
+18:41:36 step 6 RUN jobs.py run-checks REG53-noema + transcript grep + partner diff summary
+18:41:41 step 6 EXIT 0 checks+sample done
+18:42:07 DECIDE review pick pass evidence: checks5/5 balloons verbatim P5 silent axis empty no readout; partner P6 split differs legitimately
+18:42:31 step 7 RUN jobcommit TLDR-B1837
+18:42:46 step 7 EXIT 0 queued TLDR-B1837

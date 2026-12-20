@@ -1,0 +1,34 @@
+session_id: prod-worker-20261219-1820-b41c
+18:20:04 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+18:20:04 step 1 EXIT 0 type v15 read
+18:20:10 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+18:20:10 step 2 EXIT 0 seen
+18:20:11 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+18:20:11 step 3 EXIT 0 26 open, oldest A-135
+18:20:12 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+18:20:12 step 4 EXIT 0 lens truth
+18:20:20 step 5 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+18:20:33 step 5 EXIT 0 FETCH_HEAD 33b55cae5a63
+18:20:40 step 6 RUN cat plans/hq/lane_wakeup/Production/20261219-1813.md and -resp.md
+18:20:40 step 6 EXIT 0 previous picked none caught up
+18:20:59 step 7 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1820 --side ravi --run-kind production --claim
+18:21:48 step 7 EXIT 5 CRITIQUE PDF-SEG-DRAFT-U9S2-ravi-REG53 pass 1; resp-debt 6
+18:21:55 step 8 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-SEG-DRAFT-U9S2-ravi-REG53
+18:21:58 step 8 EXIT 0 PENDING p0 C3 no paired copy
+18:22:05 step 9 RUN sed instance front matter + raw census python
+18:22:10 step 9 EXIT 0 production DONE267 HELD37 CLAIMABLE0; test PENDING1
+18:22:20 step 10 RUN sed -n 120,260p instance
+18:22:20 step 10 EXIT 0 scope S2 segment S2 panels P5,P6,P7
+18:22:35 step 11 RUN git hash-object 4 sources + dep lifecycle
+18:22:36 step 11 EXIT 0 4/4 pins match, dep REG32 DONE
+18:22:45 step 12 RUN grep CRITIQUE previous Production wakes
+18:22:47 step 12 EXIT 0 picked-none critique shape confirmed
+18:22:50 step 12 DECIDE flagged pass1: only flaw missing pair copy, all inputs pass
+18:23:03 step 13 RUN python3 plans/core/jobs/jobs.py critique PDF-SEG-DRAFT-U9S2-ravi-REG53 --pass 1 --by Production --side ravi --verdict flagged
+18:23:29 step 13 EXIT 0 ENG-critique-18231056 queued
+18:23:52 step 14 RUN python3 plans/hq/asks.py add --job sz-prod-lane-tldr --kind MINT --resp production --concept C313
+18:23:53 step 14 EXIT 0 A-1509
+18:24:00 step 15 RUN write 20261219-1820.md and session log
+18:24:00 step 15 EXIT 0 written
+18:24:10 step 16 RUN python3 plans/context/jobcommit.py TLDR-P1820 critique-flagged --files TLDR session-log asks.jsonl instance --author ravi
+18:24:10 step 16 EXIT 0 queued (see TLDR commit line)

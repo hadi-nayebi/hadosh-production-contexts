@@ -1,0 +1,9 @@
+session_id: prod-72c7b985433b
+18:39:07 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo); asks.py seen/open/lens --job sz-prod-lane-tldr
+18:39:07 step 1 EXIT 0 FETCH_HEAD 8fd8767d232; asks open 27, oldest A-135 age 951 runs; lens communication
+18:39:30 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1839 --side ravi --run-kind production --claim
+18:40:17 step 2 EXIT 3 NONE claimable; ESCALATION resp-debt debt=6 oldest 20261218-0110; Review instead (non-maker): PDF-SEG-DRAFT-U9S2-noema-REG53
+18:40:30 step 3 RUN census run_kind/lifecycle + REG53 stamps grep
+18:40:59 step 3 EXIT 0 production DONE267 HELD37 CLAIMABLE0 SUBMITTED0; test IN_REVIEW2 (REG53 pair, both side-stamped yes)
+18:41:00 DECIDE picked none exit3 production caught up, no MINT ask; cross-reviews owed 2 listed for agent, picker offers noema copy to Production
+18:41:00 step 4 RUN write TLDR 20261219-1839.md + jobcommit TLDR-P1839

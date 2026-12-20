@@ -118,7 +118,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U9S2-ravi-REG53
 type_version: 21
-lifecycle: CLAIMED
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG53 (graduated PDF-SEG-DRAFT re-tested at current type version v21; run_kind test, no star, accept_output false; a FAIL reopens the type). Input: unit-09 S2 panels P5,P6,P7
   beats B085.1,B086,B086.1 from DONE PDF-SEG-CONTEXT-U9S2-ravi-REG32 context pack (same pack both copies) and its DONE segments producer PDF-SEGMENT-U9-pool-PROD. Why this fill: REG52 covers unit-08 S4,
@@ -167,11 +167,11 @@ redo_of: ''
 deadline: ''
 claimed_by: Production-1826
 claimed_at: '2026-12-19T23:28:06+00:00'
-maker_run: ''
+maker_run: Production-1826
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-19T23:31:21+00:00'
+own_minutes: 3.2
 attempts: 0
 side: ravi
 run_kind: test
@@ -231,8 +231,29 @@ history:
 - 2026-12-19T23:21:38+00:00 PLANNED->PENDING minted
 - 2026-12-19T23:27:58+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-19T23:28:06+00:00 CLAIMABLE->CLAIMED by Production-1826
+- 2026-12-19T23:31:21+00:00 CLAIMED->RUNNING
+- 2026-12-19T23:31:21+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-DRAFT-U9S2-ravi-REG53/draft.json
+- 2026-12-19T23:34:04+00:00 SUBMITTED->IN_REVIEW side-review yes by Production-agent
+- 2026-12-19T23:45:24+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-19T23:48:06+00:00'
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+seal_output: plans/job_instances/PDF-SEG-DRAFT-U9S2-ravi-REG53/draft.json
+side_review:
+  by: Production-agent
+  verdict: 'yes'
+  evidence: sampled (1) P5 B085.1 silent (2) P6 B086 verbatim balloons (3) P7 B086.1 (4) purpose briefs (5) checks 5/5; wrong 0/5; cites @ebec009fc4c8 blobs resolved
+  at: '2026-12-19T23:34:04+00:00'
+side_reviews:
+- by: Production-agent
+  verdict: 'yes'
+  at: '2026-12-19T23:34:04+00:00'
+reviewed_at: '2026-12-19T23:45:24+00:00'
+review_wait_minutes: 14.1
+review:
+  by: ravi-Context-agent
+  verdict: 'yes'
+  evidence: 'checks 5/5 exit 0; sampled 5 claims: (1) P5 silent (2) thirteen arrows named (3) balloons verbatim (4) briefs written (5) scope S2 exact; 0/5 wrong; cites @8fd8767d'
+  at: '2026-12-19T23:45:24+00:00'
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects

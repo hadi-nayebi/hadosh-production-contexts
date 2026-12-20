@@ -1,0 +1,33 @@
+[
+ {
+  "job_id": "SCENE-MERGE-U1",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "vbuild/SCENE-MERGE-U1: merge scene_nodes U1 into unit-01 compartment (4 scenes, beat scene_id, unit nodes; build_gate PASS)",
+  "files": [
+   "system/scenes/section-zero/unit-01.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "1a5f025aa03e32d0b35587a53676986c186ecff0"
+ },
+ {
+  "job_id": "SCENE-MERGE-U2-U7",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "vbuild/SCENE-MERGE-U2-U7: merge scene_nodes U2-U7 into unit compartments (31 scenes, beat scene_id, unit nodes; build_gate PASS all)",
+  "files": [
+   "system/scenes/section-zero/unit-02.json",
+   "system/scenes/section-zero/unit-03.json",
+   "system/scenes/section-zero/unit-04.json",
+   "system/scenes/section-zero/unit-05.json",
+   "system/scenes/section-zero/unit-06.json",
+   "system/scenes/section-zero/unit-07.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "1a5f025aa03e32d0b35587a53676986c186ecff0"
+ }
+]

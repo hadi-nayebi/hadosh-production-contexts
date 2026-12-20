@@ -958,6 +958,42 @@ def write(path, fm, body):
             _sv = fm.get(_sk2)
             if _sv is not None and _sv != "" and not (isinstance(_sv, str) and _sv.strip()):
                 raise SystemExit(f"{fm.get('instance_id')}: {_sk2} {_sv!r} is not a readable string mark \u2014 mint/critique read it raw, so garbage fakes the input, exception or reviewer it names; restamp it at mint or clear it so the mark is readable")
+    # GAPS-1836 C163/C120/C110: the sha-pin marks copied onto the
+    # instance, when present, must be readable at write(). Census
+    # 2026-12-19 18:36: 1271 instances DONE895 HELD40 IN_REVIEW2,
+    # 20 *_sha/*_sha256 fill fields (transcript_sha 396,
+    # standards_sha 159, pdf_sha256 141, video_json_sha 128,
+    # segments_sha 119, composition_ref_sha 103, panel_map_sha 85,
+    # assemble_record_sha 85, pdf_sha 75, score_source_sha256 55,
+    # registry_sha 42, +9 smaller) = 1677 marks, every one lower
+    # hex of length 16/40/64 (*_sha256 always 64); skill_sha 831 +
+    # style_sha 263 (64-hex) were string-checked only -- clean by
+    # convention only. Planted write() transcript_sha
+    # banana/123/abc123, standards_sha [], pdf_sha256 xyz/40-hex,
+    # segments_sha {}, registry_sha not-hex, skill_sha/style_sha
+    # banana, source_sha 123, video_json_sha g*40,
+    # composition_ref_sha a*17 all landed 13/13: mint pin-form
+    # gates and mint_critique audit only some fields on open test
+    # rounds, while seal/review/asset checks compare the pins raw,
+    # so garbage fakes the pinned transcript/standards/PDF/skill
+    # or voids the comparison (stream 1 mint, 2 approve, 4
+    # review, 6 stars). C163 was IMPLEMENTED, contradicted.
+    # Absent/None/empty allowed. Repair = restamp from the mint
+    # fill, or clear the mark.
+    if isinstance(fm, dict) and "lifecycle" in fm:
+        for _pk, _pv in fm.items():
+            if not isinstance(_pk, str) or _pv is None or _pv == "":
+                continue
+            if _pk.endswith("_sha256"):
+                _ok_pin = isinstance(_pv, str) and re.fullmatch(r"[0-9a-f]{64}", _pv.strip())
+                _want = "a 64-hex sha256 pin"
+            elif _pk.endswith("_sha"):
+                _ok_pin = isinstance(_pv, str) and re.fullmatch(r"[0-9a-f]{16}|[0-9a-f]{40}|[0-9a-f]{64}", _pv.strip())
+                _want = "a 16/40/64-hex sha pin"
+            else:
+                continue
+            if not _ok_pin:
+                raise SystemExit(f"{fm.get('instance_id')}: {_pk} {_pv!r} is not {_want} \u2014 seal/review compare it raw, so garbage fakes or voids the pinned input; restamp it at mint or clear it so the mark is readable")
     # GAPS-0036 C110: unknown lifecycle never lands through the engine.
     # Census 2026-12-18 00:36: 1021 instances, 1 PUSH80-BUILT
     # (PDF-ASSEMBLE-U11-ravi-PUSH80, hand-written) -- no OK_NEXT exit, so
@@ -2216,9 +2252,10 @@ def mint(tid, fill):
     if _skill: fm["skill_path"], fm["skill_sha"] = _skill
     else: fm.pop("skill_path", None); fm.pop("skill_sha", None)
     # MINTCRIT (Hadi 2026-12-17 01:30 "every minted job ... iterated twice ... create once, then
-    # iterate"): a test round carries critique passes; readiness keeps it off CLAIMABLE until
-    # mint_critique.critique_ok (>=2 passes, pass 2+ by a non-minting-side critic).
-    if str(fm.get("run_kind") or "").strip() == "test":
+    # iterate"): a minted job carries critique passes; readiness keeps it off CLAIMABLE until
+    # >=2 passes (right_first_time, production included since 18:10). Production stamps the
+    # same critique/minted_by as test so lane_wake can offer its passes (Ravi 2026-12-19).
+    if str(fm.get("run_kind") or "").strip() in ("test", "production"):
         fm.setdefault("critique", [])
         # n-3095 action 4 (Noema, agreed): minted_by = the PHYSICAL minter of
         # this copy, so pass2 ownership matches who actually minted (proof:
@@ -2666,7 +2703,10 @@ def readiness(root="."):
     return out
 
 def critique_gate_ok(fm):
-    """True when a round may become CLAIMABLE as far as critique is concerned (production: always)."""
+    """Critique pre-check for readiness/claim. Production True here is the
+    already-CLAIMABLE grandfather (claim/pickable); the PENDING/HELD flip is
+    gated strict by right_first_time_errs right after this in readiness,
+    and critique owed is mint_critique.critique_needed (production strict)."""
     try:
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         import mint_critique
@@ -3257,6 +3297,26 @@ def _lane_tok(x):
     if len(t) > 1 and t[0] in ("ravi", "noema"): t = t[1:]
     return t[0] if t else ""
 
+# REG53 (2026-12-19 18:32-18:34): lanes unique to one side prove that side
+# bare (Context/TestB/Production = Ravi, Execute/Forward = Noema; mirror of
+# side_review.LANE_SIDE A-1428). The cross-review gate recognised only a
+# ravi-/noema- prefix, so a bare TestB-agent/Context-agent stamp -- a valid
+# identity everywhere else -- was refused "other-side rule" on both REG53
+# copies (ravi copy run by Production, noema-named copy run by Context).
+# Reviews/Learning exist on both sides: bare stays unattributable, stamp
+# as ravi-Reviews-agent. Contradictory prefix+lane attributes to neither.
+LANE_SIDE = {"context": "ravi", "testb": "ravi", "teamwork": "ravi",
+             "production": "ravi", "execute": "noema", "forward": "noema"}
+
+def reviewer_side(by):
+    """Side a reviewer id provably belongs to, or '' (mirror side_review.by_side)."""
+    toks = [p for p in str(by or "").lower().split("-") if p]
+    if not toks: return ""
+    if toks[0] in ("ravi", "noema"):
+        lane_side = LANE_SIDE.get(toks[1], "") if len(toks) > 1 else ""
+        return toks[0] if lane_side in ("", toks[0]) else ""
+    return LANE_SIDE.get(toks[0], "")
+
 def input_producer_lanes(fm, reader=None):
     """Lane tokens that produced this instance's inputs (depends_on_instances claimed_by).
     Unreadable dependency = unknown producer, skipped (never invents a lane)."""
@@ -3496,23 +3556,43 @@ def _review_gate(fm, by, verdict, evidence=None):
         s = (fm.get("side") or "").lower()
         if s not in ("ravi", "noema"):
             _m = re.search(r"-(ravi|noema)(-|$)", fm.get("instance_id", "")); s = _m.group(1) if _m else ""
-        t = (by or "").split("-")[0].lower()
+        t = reviewer_side(by)
+        _bt, _mt = _lane_tok(by), _lane_tok(fm.get("claimed_by"))
+        _srt = _lane_tok((fm.get("side_review") or {}).get("by")) if isinstance(fm.get("side_review"), dict) else ""
         # SINGLE-LEAD CROSS-REVIEW (Hadi 2026-12-19 16:42: Noema stopped,
         # Ravi runs everything including reviews; sprint rewrite 16:49):
-        # a ravi-side test run closes by an independent Ravi stream that
-        # is neither the maker lane, nor the side-review lane, nor an
-        # input-producer lane (fallback_refusal). Unproven maker (no
+        # a Ravi-run test copy -- ravi-labelled, or the noema-named second
+        # copy a Ravi lane ran (REG53: Context-1828) -- closes by ANY
+        # independent Ravi lane/worker stream (ravi-<stream>, or a bare
+        # Ravi-unique <Lane>-agent: Context/TestB/Production, REG53 fix)
+        # that is neither the maker lane, nor the side-review lane, nor
+        # an input-producer lane (fallback_refusal). Unproven maker (no
         # claimed_by) stays refused: independence must be provable.
-        if s == "ravi" and t == "ravi":
-            _bt, _mt = _lane_tok(by), _lane_tok(fm.get("claimed_by"))
-            _srt = _lane_tok((fm.get("side_review") or {}).get("by")) if isinstance(fm.get("side_review"), dict) else ""
-            if _bt and _mt and _bt not in (_mt, _srt) and not fallback_refusal(fm, by):
+        if t == "ravi" and (s == "ravi" or LANE_SIDE.get(_mt) == "ravi"):
+            if _bt and _bt not in ("ravi", "noema") and _mt and _bt not in (_mt, _srt) and not fallback_refusal(fm, by):
                 return
-        if s in ("ravi", "noema") and t != ("noema" if s == "ravi" else "ravi"):
-            raise SystemExit(f"review refused: test run {fm.get('instance_id')} ({s} side) closes DONE only by the "
-                             f"other side's cross-review (--by {'noema' if s == 'ravi' else 'ravi'}-...); the side chat's "
-                             f"own review is: python3 plans/core/jobs/side_review.py stamp {fm.get('instance_id')} "
-                             f"--by <Lane>-agent --verdict yes --evidence ...")
+            _why = fallback_refusal(fm, by) or (
+                f"reviewer lane {_bt} is the side-review lane" if _bt and _bt == _srt
+                else "bare lead id names no distinct stream" if _bt in ("ravi", "noema")
+                else "maker lane unproven (no claimed_by), independence unprovable")
+            raise SystemExit(f"review refused: {fm.get('instance_id')} cross-review by {by} — {_why}; "
+                             f"any other non-maker, non-input-producer Ravi lane/worker may stamp "
+                             f"(--by ravi-<Lane>-agent / <Context|TestB|Production>-agent / ravi-<stream>)")
+        # Classic other-side cross-review, same attribution: a bare
+        # Execute-agent proves noema just as noema-... does. Maker/input-
+        # producer lanes refuse here too (paired_maker_refusal above only
+        # fires on claim-deadline rounds).
+        if s in ("ravi", "noema") and t == ("noema" if s == "ravi" else "ravi"):
+            _why = fallback_refusal(fm, by)
+            if _why:
+                raise SystemExit(f"review refused: {fm.get('instance_id')} cross-review by {by} — {_why}")
+            return
+        if s in ("ravi", "noema"):
+            raise SystemExit(f"review refused: test run {fm.get('instance_id')} ({s} side) closes DONE only by an "
+                             f"independent cross-review (other side, or a non-maker Ravi lane/worker: "
+                             f"--by ravi-<Lane>-agent / <Context|TestB|Production>-agent / ravi-<stream>); "
+                             f"the side chat's own review is: python3 plans/core/jobs/side_review.py stamp "
+                             f"{fm.get('instance_id')} --by <Lane>-agent --verdict yes --evidence ...")
 
 # A-87 sourced (r-1349): 30m = the agreed claim/expiry TTL (n-2318
 # expiry agreement, same bound as workclaim locks) -- one reviewer
@@ -3986,6 +4066,51 @@ def selftest():
             if os.path.isdir(_p): snap[_p + "/"] = None
         return snap
     _before = _planted_snapshot()
+    # RFT-FIXTURE (C446/A-483 gate landed f62becd5, tightened 2c94fc95,
+    # after these plants were written): a real type carries owner and a
+    # real round -- redo rounds included -- carries two independent
+    # critique passes before readiness may flip it CLAIMABLE. The planted
+    # fixtures predate that gate, so readiness() refused every plant
+    # (selftest AssertionError [] at "B held on A"). Give each planted
+    # round what a real one carries -- owner from the type vocab, passes
+    # 1+2 by two distinct critics in record()'s entry shape, judged by the
+    # real critique_ok/right_first_time path -- so the
+    # dependency/lifecycle plants test what they name. The gate is
+    # untouched; CRIT* plants (they test the critique gate itself) and
+    # rounds already carrying passes stay as minted.
+    def _fixture_crit(_iid):
+        if not isinstance(_iid, str) or not os.path.exists(inst_path(_iid)):
+            return
+        try:
+            _fm, _bd = read(inst_path(_iid))
+        except Exception:
+            return
+        if _iid.startswith("CRIT") or (_fm.get("critique") or []):
+            return
+        if not _fm.get("owner"):
+            _fm["owner"] = "lane"; write(inst_path(_iid), _fm, _bd)
+        import mint_critique as _mc
+        # pass entries in the exact record() shape; pass 1 at the round's
+        # own creation for redos (A-987 own_passes) else two minutes ago,
+        # pass 2 61 s later (GATE4 <60s rule); critique_ok judges them.
+        _t1 = _mc.redo_created_at(_fm) or (dt.datetime.now(dt.timezone.utc) - dt.timedelta(minutes=2))
+        _t2 = _t1 + dt.timedelta(seconds=61)
+        _fm["critique"] = [
+            {"pass": 1, "by": "selftest-critic-a", "at": _t1.isoformat(timespec="seconds"),
+             "verdict": "clean", "note": "selftest fixture pass 1"},
+            {"pass": 2, "by": "selftest-critic-b", "at": _t2.isoformat(timespec="seconds"),
+             "verdict": "clean", "note": "selftest fixture pass 2"}]
+        write(inst_path(_iid), _fm, _bd)
+    _mint_raw, _readiness_raw = globals()["mint"], globals()["readiness"]
+    def mint(tid, fill):
+        _iid = _mint_raw(tid, fill); _fixture_crit(_iid); return _iid
+    def readiness(*a, **k):
+        # engine-made redo rounds (review no -> <id>-R) start with no
+        # passes (A-987); a real redo is critiqued before it is offered,
+        # so the fixture critiques open redos just before readiness reads.
+        for _p in glob.glob(os.path.join(INST, "*-R*.md")):
+            _fixture_crit(os.path.basename(_p)[:-3])
+        return _readiness_raw(*a, **k)
     os.chdir(d)
     os.makedirs(os.path.join(TYPES, "json"))
     write(os.path.join(TYPES, "json", "T-FILL.md"), {"type_id": "T-FILL", "version": 1, "kind": "atomic", "subgroup": "audio-line",
@@ -4905,6 +5030,19 @@ def selftest():
     assert not os.path.exists(_wp39); ok += 1  # refusals wrote nothing
     write(_wp39, dict(_own, side="ravi", run_kind="test", version=12, git_schema={}, input_sha="a"*40, transcript="plans/context/units/unit-06/TRANSCRIPT_LOCKED.md", hadi_exception="Hadi 2026-12-17 mint-all", input_space="unit-06 whole-unit PDF", reviewed_by=""), "body"); ok += 1  # schema/input marks land
     write(_wp39, dict(_own, side="ravi", run_kind="test", version=None, git_schema=None, input_sha="", transcript=None, hadi_exception="", input_space=None), "body"); ok += 1  # absent/None/empty lands
+    # GAPS-1836 C163/C120/C110: sha-pin marks readable at write()
+    _wp40 = os.path.join(_tf.mkdtemp(), "SHAMARK.md")
+    for _bad in ({"transcript_sha": "banana"}, {"transcript_sha": 123},
+                 {"transcript_sha": "abc123"}, {"standards_sha": []},
+                 {"pdf_sha256": "xyz"}, {"pdf_sha256": "a"*40},
+                 {"segments_sha": {}}, {"registry_sha": "not-hex!"},
+                 {"skill_sha": "banana"}, {"style_sha": "banana"},
+                 {"source_sha": 123}, {"video_json_sha": "g"*40},
+                 {"composition_ref_sha": "a"*17}):
+        ok += expect_fail(write, _wp40, dict(_own, side="ravi", run_kind="test", **_bad), "body")  # garbage sha pin refused
+    assert not os.path.exists(_wp40); ok += 1  # refusals wrote nothing
+    write(_wp40, dict(_own, side="ravi", run_kind="test", transcript_sha="a"*40, standards_sha="b"*64, pdf_sha256="c"*64, registry_sha="d"*16, skill_sha="e"*64), "body"); ok += 1  # sha pins land
+    write(_wp40, dict(_own, side="ravi", run_kind="test", transcript_sha=None, pdf_sha256="", skill_sha=None), "body"); ok += 1  # absent/None/empty lands
     # C208 mint bind plants: reviewer-role round naming chain_makers in
     # do_not_pick_when refuses empty/absent at mint, passes with makers;
     # reviewer type declaring it in instance_fill (LEGIBILITY shape)
@@ -5374,8 +5512,20 @@ def selftest():
     for _t, _v in (("RT-A", 3), ("RT-B", 1)):
         write(os.path.join(TYPES, "rel", _t + ".md"), {"type_id": _t, "version": _v}, "# t\n")
     def _held(iid, t, v, **kw):
+        # RFT fixture: a real HELD production mint carries owner/lane, a real
+        # source, flaw_checks and (since critique is owed on production too)
+        # two critique passes before readiness may flip it CLAIMABLE; this
+        # plant writes the instance directly, so give it the mint shape.
+        # The release/readiness assertions below are unchanged.
         f = {"instance_id": iid, "type_id": t, "type_version": v, "lifecycle": "HELD", "run_kind": "production", "side": "pool",  # GAPS-1036 fixture ownership mark
-             "held_on": f"{t} not graduated (star ledger)", "release_when": f"graduated:{t}", "source": []}
+             "owner": "lane", "default_lane": "builder",
+             "held_on": f"{t} not graduated (star ledger)", "release_when": f"graduated:{t}",
+             "source": [{"path": os.path.join(d, "src", "t.md")}],
+             "flaw_checks": [], "flaw_condition": "none-recorded",
+             "critique": [{"pass": 1, "by": "selftest-critic-a", "at": "2026-12-19T00:00:00+00:00",
+                           "verdict": "clean", "note": "selftest fixture pass 1"},
+                          {"pass": 2, "by": "selftest-critic-b", "at": "2026-12-19T00:01:01+00:00",
+                           "verdict": "clean", "note": "selftest fixture pass 2"}]}
         f.update(kw); write(inst_path(iid), f, "# b\n")
     _held("REL-A", "RT-A", 3); _held("REL-B", "RT-B", 1); _held("REL-STALE", "RT-A", 2)
     _held("REL-LEG", "RT-A", 3, release_when="")
@@ -5485,7 +5635,8 @@ def selftest():
     assert _cf.get("critique") == [] and _cf.get("minted_by") == "ravi"; ok += 1            # mint writes critique: [] + minted_by on test rounds
     _cp = mint("T-FILL", {"instance_id": "CRIT-PROD", "objective": "c", "source": [{"path": _src}], "target_files": ["c2.json"],
                           "target_paths": ["/c2"], "scope": {"unit": "u92"}, "run_kind": "production", "side": "ravi"})
-    assert "critique" not in read(inst_path(_cp))[0]; ok += 1                                  # production mints carry no critique gate
+    _cpf = read(inst_path(_cp))[0]
+    assert _cpf.get("critique") == [] and _cpf.get("minted_by") == "ravi"; ok += 1            # production mints stamp critique: [] + minted_by like test (critique owed, Ravi 2026-12-19)
     # n-3095 plant: paired copies minted by different physical minters carry
     # different minted_by even when each fill carries the OTHER side's stale
     # template stamp; pass2 by the other side records clean, pass2 by the
@@ -5511,7 +5662,7 @@ def selftest():
         else: os.environ["SZ_AUTHOR"] = _env0
     _un = readiness("/")
     assert "CRIT-ravi-R1" not in _un and read(inst_path(_ct))[0]["lifecycle"] in ("PENDING", "HELD"); ok += 1  # 0 passes: inputs ready, refused CLAIMABLE
-    assert critique_gate_ok(read(inst_path(_cp))[0]) and not critique_gate_ok(read(inst_path(_ct))[0]); ok += 1  # gate binds test rounds only (production held by graduation, not critique)
+    assert critique_gate_ok(read(inst_path(_cp))[0]) and not critique_gate_ok(read(inst_path(_ct))[0]); ok += 1  # claim grandfather: CLAIMABLE production claimable; test gate binds (flip gated strict by right_first_time)
     critique(_ct, 1, "MINTCRIT", "pass1 clean", side="ravi")
     _bf, _bb = read(inst_path(_ct)); _bf["critique"][0]["at"] = iso(now() - dt.timedelta(seconds=180)); write(inst_path(_ct), _bf, _bb)  # GAPS-1436: GATE4-1415 refuses pass>=2 <60s after pass1; plant backdates pass1 (a real second look)
     assert "CRIT-ravi-R1" not in readiness("/"); ok += 1                                        # 1 pass still refused
@@ -5605,6 +5756,26 @@ def selftest():
     assert not _rg(_sl, "TestB-agent", "yes"); ok += 1              # side-review lane is not the cross-review
     assert not _rg(dict(_sl, claimed_by=""), "ravi-sprint1703-cross", "yes"); ok += 1  # unproven maker: independence unprovable
     assert _rg(_tn, "ravi-Context-agent", "yes"); ok += 1           # ravi lane agent cross-reviews noema run
+    # REG53 plants (2026-12-19 18:32): bare Ravi-unique lane-agent identities
+    # cross-review; maker / side-review / input-producer lanes still refused.
+    _r53a = dict(_sl, instance_id="PDF-SEG-DRAFT-U9S2-ravi-REG53", claimed_by="Production-1826",
+                 side_review={"by": "Production-agent", "verdict": "yes", "evidence": "checks 5/5", "at": "2026-12-19T23:34:04+00:00"},
+                 depends_on_instances=["PDF-SEG-CONTEXT-U9S2-ravi-REG32"])  # input claimed TestB-0850
+    assert _rg(_r53a, "Context-agent", "yes"); ok += 1               # bare non-maker Ravi lane: allowed (was other-side refusal)
+    assert _rg(_r53a, "ravi-independent-reviewer", "yes"); ok += 1   # independent worker stream: allowed
+    assert not _rg(_r53a, "Production-agent", "yes"); ok += 1        # maker + side-review lane: refused
+    assert not _rg(_r53a, "ravi-Production-agent", "yes"); ok += 1   # maker lane prefixed: refused
+    assert not _rg(_r53a, "TestB-agent", "yes"); ok += 1             # input-producer lane (REG32 TestB-0850): refused
+    assert not _rg(_r53a, "ravi-TestB-agent", "yes"); ok += 1        # input-producer prefixed: refused
+    _r53b = dict(_r53a, instance_id="PDF-SEG-DRAFT-U9S2-noema-REG53", side="noema", claimed_by="Context-1828",
+                 side_review={"by": "Context-agent", "verdict": "yes", "evidence": "checks 5/5", "at": "2026-12-19T23:37:17+00:00"},
+                 run_by_other_side="ravi-Context Ravi-only second copy (Hadi 2026-12-19 16:42), claimable 1m",
+                 paired_makers=["Context", "Production"], depends_on_instances=[])
+    assert _rg(_r53b, "TestB-agent", "yes"); ok += 1                 # noema-named Ravi-run copy, bare lane that ran neither: allowed
+    assert not _rg(_r53b, "Context-agent", "yes"); ok += 1           # maker/paired lane: refused
+    assert not _rg(_r53b, "Production-agent", "yes"); ok += 1        # paired-copy lane: refused
+    assert reviewer_side("TestB-agent") == "ravi" and reviewer_side("Execute-agent") == "noema" \
+        and reviewer_side("Reviews-agent") == "" and reviewer_side("ravi-Execute-agent") == ""; ok += 1  # attribution table
     assert _rg(_tr, "Context-agent", "no"); ok += 1                 # own-side FAIL path stays open (reject + -R)
     assert not _rg(_tn, "ravi-Context-1942", "yes"); ok += 1        # worker claim id never reviews
     assert not _rg({"instance_id": "P-pool-PROD", "run_kind": "production"}, "Production-1913", "yes"); ok += 1  # worker never seals production

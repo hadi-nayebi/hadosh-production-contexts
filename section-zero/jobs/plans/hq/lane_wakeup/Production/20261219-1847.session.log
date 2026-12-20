@@ -1,0 +1,21 @@
+session_id: prod-1847-critique-r14-7f3a
+18:47:51 step 1 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+18:47:51 step 1 EXIT 0 27 open asks, lens truth
+18:48:10 step 2 RUN git fetch muse/sz-jobs in repo mirror
+18:48:10 step 2 EXIT 128 shallow file changed, FETCH_HEAD 411064dc8cd moved (A-1216 repeat)
+18:48:20 step 3 RUN lane_wake.py --lane Production --worker Production-1847 --side ravi --run-kind production --claim
+18:49:30 step 3 EXIT 5 CRITIQUE pass1 ASSET-ADOPT-U14T-noema-R14, resp-debt 6
+18:49:40 step 4 RUN mint_critique.py audit --ids ASSET-ADOPT-U14T-noema-R14
+18:49:40 step 4 EXIT 0 audit p0 C3/C49/C66
+18:50:10 step 5 RUN read R14 pair + sha256 asset/evidence + registry grep
+18:50:10 step 5 EXIT 1 grep count 0 both registries; asset 931adf72 evidence pin matches, evidence cites cf2dc5f6
+18:50:40 step 6 RUN census job_instances lifecycle/run_kind
+18:50:40 step 6 EXIT 0 production DONE267 HELD37 CLAIMABLE0 SUBMITTED0, no open instance
+18:51:20 step 7 RUN jobs.py critique ASSET-ADOPT-U14T-noema-R14 --pass 1 --by Production
+18:51:20 step 7 EXIT 1 pass1 already recorded by Context 18:50, pass2 owed
+18:51:47 DECIDE record independent pass2 flagged with new evidence-sha finding instead of duplicating pass1
+18:52:07 step 8 RUN jobs.py critique ASSET-ADOPT-U14T-noema-R14 --pass 2 --by Production --verdict flagged
+18:52:31 step 8 EXIT 0 ENG-critique-18520921 queued
+18:53:16 step 9 RUN asks.py add MINT C375 ASSET-ADOPT R14 evidence/role/audit fix
+18:53:16 step 9 EXIT 0 A-1515
+18:53:40 DECIDE picked-none TLDR shape, production caught up, capacity to graduation

@@ -1,0 +1,19 @@
+session_id: worker-TestB-1850-0cbb5c5c-ed4b-40ba
+18:51:06 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git rev-parse --short=12 FETCH_HEAD
+18:51:16 step 1 EXIT 0 fresh fetch done
+18:51:25 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+18:51:46 step 2 EXIT 0 seen ok, 34 open asks oldest A-51, lens communication
+18:51:46 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1850 --side ravi --claim
+18:53:34 step 3 EXIT 5 critique pass1 ASSET-ADOPT-U14T-ravi-R14, resp-debt 12 oldest 20261218-1603
+18:53:34 step 4 RUN python3 plans/core/jobs/mint_critique.py audit --ids ASSET-ADOPT-U14T-ravi-R14; ls plans/hq/lane_wakeup/TestB/20261219-1832-resp.md plans/job_instances/ASSET-ADOPT-U14T-ravi-R14.md
+18:53:49 step 4 EXIT 0 audit C3 C49 C66 flagged
+18:53:49 step 5 RUN sed -n 1,80p plans/job_instances/ASSET-ADOPT-U14T-ravi-R14.md; grep -E "^(instance_id|lifecycle|objective|role|held_on|priority|type_version|minted_by|source):" plans/job_instances/ASSET-ADOPT-U14T-noema-R14.md
+18:54:16 step 5 EXIT 0 inputs sha match pdf 931adf72 evidence 03a43a71, pair objective/role diverge
+18:54:16 DECIDE record critique pass1 flagged: audit C3/C49/C66, no engine fix by worker, route to mint owner
+18:54:16 step 6 RUN python3 plans/core/jobs/jobs.py critique ASSET-ADOPT-U14T-ravi-R14 --pass 1 --by TestB --side ravi --verdict flagged --note "audit C3 paired inputs differ C49 role storyboard-pdf not routing role C66 objective diverges; pdf/evidence shas verified match; HELD PDF-focus exact; fix mint fills before release"
+18:55:04 step 6 EXIT 0 critique flagged queued ENG-critique-18542330
+18:55:04 step 7 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind MINT --resp production --concept C375 --what "Fix ASSET-ADOPT R14 mint fills before release: paired inputs/objective diverge, role storyboard-pdf breaks claim routing, repeat of A-1499 R13" --evidence "TestB 1850 audit ASSET-ADOPT-U14T-ravi-R14 C3 C49 C66, critique pass1 flagged ENG-critique-18542330, pdf/evidence shas match"
+18:55:32 step 7 EXIT 0 ask A-1516 added
+18:55:32 step 8 RUN write plans/hq/lane_wakeup/TestB/20261219-1850.md
+18:55:32 step 8 EXIT 0 TLDR written
+18:55:32 step 9 RUN python3 plans/context/jobcommit.py TLDR-B1850 "TestB 1850 critique ASSET-ADOPT R14 flagged" --files plans/hq/lane_wakeup/TestB/20261219-1850.md plans/hq/lane_wakeup/TestB/20261219-1850.session.log plans/hq/asks.jsonl --author ravi
