@@ -2657,6 +2657,11 @@ def readiness(root="."):
             # C446/A-483: inputs/one-owner/critique/flaw-check not all proven
             # -> stays PENDING/HELD, never CLAIMABLE garbage to fix later.
             continue
+        if best_output_errs(fm):
+            # C452/A-615: unit-PDF mint on a provably stale draft (older/
+            # worse than _best_drafts.json best-so-far) stays PENDING/HELD;
+            # remint on the best draft. Unprovable cases never block.
+            continue
         fm["held_on"] = ""; move(fm, "CLAIMABLE", "inputs ready", via_readiness=True); write(p, fm, body); out.append(fm["instance_id"])
     return out
 
@@ -2699,6 +2704,38 @@ def right_first_time_errs(fm, root="."):
         fm,
         lambda p: os.path.exists(os.path.join(root, p)) or os.path.exists(p),
         contents)
+
+def best_output_errs(fm):
+    """C452/A-615 gate errors for the CLAIMABLE flip ([] = may flip).
+
+    Local-tree adapter for best_output.errors: a unit-PDF job whose
+    draft input is provably older/worse than the recorded best-so-far
+    (_best_drafts.json) is refused; anything unprovable passes so
+    minting/approving/pickup never pause (C439). Fail open on a missing
+    module only for non-PDF types -- a PDF type with no gate is the
+    DESCRIBED-ONLY hole this closes, so it fails closed."""
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import best_output
+    except Exception:
+        if str(fm.get("type_id") or "").startswith(("PDF-", "UNIT-PDF")):
+            return [f"best-output-carries-forward: {fm.get('instance_id')} "
+                    f"gate module unavailable (fail closed)"]
+        return []
+    return best_output.errors(fm)
+
+def best_output_record_pass(fm):
+    """C452/A-615: passing round carries its best output forward --
+    update _best_drafts.json when the DONE output is a unit draft PDF
+    not provably worse than the recorded best. Best-effort: a registry
+    write failure never un-passes a reviewed round (batch_gate rule 44
+    still refuses stale mints against the landed pointer)."""
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import best_output
+        return best_output.record_pass(fm, at=iso(now()))
+    except Exception:
+        return None
 
 def critique(iid, n, by, note, verdict="clean", fixes=None, side=""):
     """Append critique pass n to a round (jobs.py critique). Refusals come from mint_critique.may_record."""
@@ -3740,7 +3777,9 @@ def review(iid, by, verdict, evidence, hold=""):
         fm["review_wait_minutes"] = round((t - parse_t(fm["done_at"])).total_seconds() / 60, 1)
     fm["review"] = {"by": by, "verdict": verdict, "evidence": evidence, "at": fm["reviewed_at"]}
     if verdict == "yes":
-        move(fm, "DONE", via_review=True); write(p, fm, body); return None
+        move(fm, "DONE", via_review=True); write(p, fm, body)
+        best_output_record_pass(fm)  # C452/A-615 carry best output forward
+        return None
     move(fm, "REJECTED", evidence, via_review=True); write(p, fm, body)
     if iid.endswith("-R"):
         return f"ESCALATE {iid}: second failure — diagnose type vs input, no third blind retry"
@@ -3878,7 +3917,7 @@ def reactivate(iid, change):
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         import right_first_time as _rft_mod
         _rft_mod.stamp(fm)
-    _rft = [] if (miss or srcs) else right_first_time_errs(fm)
+    _rft = [] if (miss or srcs) else right_first_time_errs(fm) + best_output_errs(fm)
     if miss or srcs:
         move(fm, "HELD", "waiting " + ",".join(miss + srcs), held_on=",".join(miss + srcs))
     elif _rft:
@@ -3886,7 +3925,7 @@ def reactivate(iid, change):
         # first time (inputs pin-pass, one owner/lane, critique >=2,
         # flaw check carried); otherwise HELD on the named fault.
         move(fm, "HELD", "right-first-time: " + "; ".join(_rft),
-             held_on="right-first-time")
+             held_on="right-first-time/best-output")
     else:
         fm["held_on"] = ""
     write(p, fm, body)

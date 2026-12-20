@@ -2116,6 +2116,48 @@ _FLAW_REASON_RX = re.compile(
     r"flaw|mint[- ]fault|delete[^.]*batch|batch[^.]*delete", re.I)
 _UPSTREAM_RX = re.compile(r"upstream\b.*\b(invalidated|cancelled)\b", re.I)
 
+def best_output_errs(paths, existing, contents, existing_contents=None):
+    """Rule 44 (C452/A-615): best output carries forward.
+
+    Hadi 2026-12-17 22:39 (r-2116): minted test rounds must update the
+    unit PDF, starting from its best-so-far draft. An instance ENTERING
+    CLAIMABLE whose unit-PDF draft input is provably older/worse than
+    core/jobs/_best_drafts.json is refused (best_output.errors; the
+    manifest copy of the registry binds when it rides the landing, so a
+    pointer update and the mint on the new best land together). A
+    _best_drafts.json landing that deletes or moves a pointer backward
+    is refused. Unprovable cases pass (C439: streams never pause);
+    jobs.readiness/reactivate bind locally, jobs.review(yes) records
+    the carry-forward; this binds hand/batch flips bypassing jobs.py."""
+    errs = []
+    mod = _load_sibling("best_output")
+    pathset = {p for p in paths if isinstance(p, str)}
+    registry = None
+    for q in pathset:
+        if q.endswith("core/jobs/_best_drafts.json") \
+                and (contents or {}).get(q) is not None and mod is not None:
+            registry = mod.load_registry(contents[q])
+            old = (existing_contents or {}).get(q)
+            if old is not None:
+                for e in mod.pointer_regressions(old, contents[q]):
+                    errs.append(f"best-output-carries-forward (rule 44): "
+                                f"{q}: {e}")
+    for p in paths:
+        if not isinstance(p, str) or not INSTANCE_RX.search(p):
+            continue
+        fm, entering = _entering(p, existing, contents,
+                                 existing_contents, ("CLAIMABLE",))
+        if not entering or not fm.get("instance_id") or not fm.get("type_id"):
+            continue
+        if mod is None:
+            if str(fm.get("type_id") or "").startswith(("PDF-", "UNIT-PDF")):
+                errs.append(f"best-output-carries-forward unproven "
+                            f"(rule 44): {p} best_output module unloadable")
+            continue
+        for e in mod.errors(fm, registry):
+            errs.append(e + f" (rule 44): {p}")
+    return errs
+
 def flaw_registry_errs(paths, existing, contents, existing_contents=None):
     """Rule 43 (Hadi 2026-12-17 14:52): flawed-batch deletion lands only
     with its flaw condition added to the registry in the same commit.
@@ -2341,6 +2383,7 @@ def validate(paths, existing=None, contents=None, existing_contents=None, now=No
     errs += skill_pin_errs(paths, existing, contents, existing_contents)
     errs += right_first_time_errs(paths, existing, contents, existing_contents)
     errs += flaw_registry_errs(paths, existing, contents, existing_contents)
+    errs += best_output_errs(paths, existing, contents, existing_contents)
     # split seal: new instance output/submit note must carry its instance
     pathset = {p for p in paths if isinstance(p, str)}
     for p in pathset:
@@ -3232,6 +3275,38 @@ def selftest():
     assert not any("rule 42" in e for e in
                    _rft_val(_rft_inst(kind="production"))); ok += 1  # production with critique >=2 passes
 
+
+    # Rule 44 best-output plants (C452/A-615): stale-draft CLAIMABLE mint
+    # refuses, best-draft mint passes, pointer moving backward refuses.
+    # _best_drafts.json rides the manifest.
+    _bo_p = ("section-zero/jobs/plans/job_instances/"
+             "PDF-RAISE10-U8-ravi-R9.md")
+    _bo_reg = "section-zero/jobs/plans/core/jobs/_best_drafts.json"
+    _bo_best = {"units": {"unit-08": {
+        "path": "plans/context/units/unit-08/unit-08-ravi-v31.pdf",
+        "sha": "8d334c8f", "version": 31, "score": 80}}}
+    def _bo_inst(v):
+        return ("---\ninstance_id: PDF-RAISE10-U8-ravi-R9\n"
+                "type_id: PDF-RAISE10\nlifecycle: CLAIMABLE\n"
+                "scope:\n  unit: unit-08\n"
+                "source:\n- path: plans/context/units/unit-08/"
+                f"unit-08-ravi-v{v}.pdf\n  sha: aa\n---\n")
+    def _bo_val(inst, reg=None, old=None):
+        return best_output_errs(
+            [_bo_p, _bo_reg], {_bo_p, _bo_reg},
+            {_bo_p: inst, _bo_reg: json.dumps(reg or _bo_best)},
+            {_bo_p: _bo_inst(31).replace("CLAIMABLE", "PENDING"),
+             _bo_reg: old} if old else
+            {_bo_p: _bo_inst(31).replace("CLAIMABLE", "PENDING")})
+    assert any("best-output-carries-forward" in e and "rule 44" in e
+               for e in _bo_val(_bo_inst(29))); ok += 1  # stale draft refused
+    assert _bo_val(_bo_inst(31)) == []; ok += 1  # best draft passes
+    assert _bo_val(_bo_inst(33)) == []; ok += 1  # newer draft passes
+    _bo_back = {"units": {"unit-08": {
+        "path": "plans/context/units/unit-08/unit-08-ravi-v29.pdf",
+        "version": 29, "score": 79}}}
+    assert any("moved backward" in e and "rule 44" in e for e in _bo_val(
+        _bo_inst(29), reg=_bo_back, old=json.dumps(_bo_best))); ok += 1
 
     # Rule 43 flaw-registry upkeep plants: batch of open instances deleted
     # as flawed refuses unless _flaw_conditions.json gains a row for the

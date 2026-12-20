@@ -1,0 +1,31 @@
+{
+ "units": {
+  "unit-06": {
+   "evidence": "Hadi accepted final 2026-12-19 13:31 (U6 v16); seed for C452/A-615",
+   "instance_id": "",
+   "path": "plans/context/units/unit-06/unit-06-ravi-v16.pdf",
+   "score": null,
+   "sha": "49c5a87606f306df931e97a4630d12494b54a75f",
+   "updated_at": "2026-12-19T18:49",
+   "version": 16
+  },
+  "unit-07": {
+   "evidence": "Hadi accepted final 2026-12-19 13:31 (U7 v17); seed for C452/A-615",
+   "instance_id": "",
+   "path": "plans/context/units/unit-07/unit-07-ravi-v17.pdf",
+   "score": null,
+   "sha": "4bd907fab27804ded6cbb361217468f4e500d9a8",
+   "updated_at": "2026-12-19T18:49",
+   "version": 17
+  },
+  "unit-08": {
+   "evidence": "Hadi passed U8 at 80 on v31 2026-12-19 17:19:59; seed for C452/A-615",
+   "instance_id": "",
+   "path": "plans/context/units/unit-08/unit-08-ravi-v31.pdf",
+   "score": 80,
+   "sha": "8d334c8fa5ac1085450f674fc3329865849a3d47",
+   "updated_at": "2026-12-19T18:49",
+   "version": 31
+  }
+ }
+}
