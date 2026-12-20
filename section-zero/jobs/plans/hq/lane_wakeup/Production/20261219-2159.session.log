@@ -1,0 +1,35 @@
+session_id: prod-worker-20261219-2159-a1
+22:00:36 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=11 FETCH_HEAD
+22:00:43 step 1 EXIT 0 ed352d2636d 
+22:00:43 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+22:00:45 step 2 EXIT 0 seen 
+22:00:45 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+22:00:48 step 3 EXIT 0 🔴 REPEATED A-135 LANE · ratify or stop Production lane claiming run_kind test rounds: picker claimed PDF-LEGIBILITY-U10-ravi-R8 (test, accept_output false) on Production-2347 while lane body says 
+22:00:48 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+22:00:50 step 4 EXIT 0 growth 
+22:00:50 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2159 --side ravi --run-kind production --claim
+22:01:51 step 5 EXIT 3 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Production debt=6 oldest 20261218-0110: builder pick NOT blocked 
+22:02:13 step 6 RUN python3 -c 
+import glob,re,collections
+c=collections.Counter(); held=[]
+for f in glob.glob('plans/job_instances/*.md'):
+ t=open(f,errors='ignore').read()
+ if 'run_kind: production' not in t[:4000]: continue
+ m=re.search(r'^lifecycle: (\S+)',t,re.M)
+ if m: c[m.group(1)]+=1
+ if m and m.group(1)=='HELD': held.append(f.split('/')[-1][:-3])
+print('production',dict(c)); print('HELD',held)
+c2=collections.Counter()
+for f in glob.glob('plans/job_instances/*.md'):
+ t=open(f,errors='ignore').read(); m=re.search(r'^lifecycle: (\S+)',t,re.M)
+ if m and m.group(1) in ('SUBMITTED','IN_REVIEW','CLAIMABLE','CLAIMED'): c2[m.group(1)]+=1; print(m.group(1),f.split('/')[-1])
+print('open',dict(c2))
+
+22:02:16 step 6 EXIT 0 production {} HELD [] open {} 
+22:02:16 step 7 RUN bash -c cd ~/workspace/section-zero/repo && git grep -l "^lifecycle: IN_REVIEW" FETCH_HEAD -- "*job_instances*" 2>/dev/null | head -20; echo ---; git grep -h "^lifecycle:" FETCH_HEAD -- "*job_instances*" 2>/dev/null | sort | uniq -c | head
+22:02:51 step 7 EXIT 0 FETCH_HEAD:section-zero/jobs/plans/job_instances/PDF-LEGIBILITY-U8-ravi-R55.md FETCH_HEAD:section-zero/jobs/plans/job_instances/PDF-SEG-DRAFT-U8S3-noema-REG51.md ---      34 lifecycle: CANCELLED     900 lifecycle: DONE      20 lifecycle: HELD     302 lifecycle: INVALIDATED       2 lifecycle: IN_REVI
+22:03:26 step 8 RUN census-production+fresh-git-open
+22:03:55 step 8 EXIT 0 census done
+22:04:10 step 9 RUN git-show-open-instances EXIT 0
+22:05:04 DECIDE picked-none caught-up graduation/calibration, no MINT ask
+22:05:04 step 10 RUN python3 plans/context/jobcommit.py TLDR-P2159 wakeup --files plans/hq/lane_wakeup/Production/20261219-2159.md plans/hq/lane_wakeup/Production/20261219-2159.session.log --author ravi

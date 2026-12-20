@@ -1,0 +1,13 @@
+session_id: testb-2202-747de5bf037b
+22:02:38 step 1 RUN git fetch fresh muse/sz-jobs; asks seen/open/lens
+22:02:48 step 1 EXIT 0 fetch done
+22:02:54 step 2 EXIT 0 asks+lens recorded in scratch
+22:03:16 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2202 --side ravi --claim
+22:04:36 step 3 EXIT 3 lane_wake claim
+22:04:51 step 4 RUN queue census lifecycle counts + prev tldr/resp head
+22:04:53 step 4 EXIT 0 census done
+22:05:41 step 5 RUN write TLDR 20261219-2202.md picked none
+22:05:41 DECIDE picked none is truthful: census 0 CLAIMABLE/SUBMITTED/IN_REVIEW/PENDING, HELD 20; no owed review/xrev/pass2 offered
+22:05:41 step 5 EXIT 0 TLDR written
+22:05:41 step 6 RUN jobcommit TLDR-B2202
+22:05:50 step 6 EXIT 0 jobcommit queued TLDR-B2202

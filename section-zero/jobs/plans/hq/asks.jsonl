@@ -11047,3 +11047,13 @@
 {"ev": "close", "id": "A-1054", "evidence": "a1515b17e99+ed352d2636d SPEC-C458-2158: 21/21 notes scope-tagged, mint_critique C76 wired, selftests 17/17+602/602", "ts": "2026-12-20T03:05:21Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-20T03:07:32Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-20T03:07:35Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-20T03:07:51Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-20T03:07:55Z"}
+{"ev": "add", "id": "A-1568", "job": "sz-manifesto-hourly", "kind": "MINT", "resp": "production", "what": "Remint clean PDF-chain test rounds: mint 3 held-only 21-22h, CLAIMABLE 0, pickup starved after 32 stale reservoir jobs deleted whole with no remint", "evidence": "manifesto 20261219-22 streams: mint 3 held, picked 1, end CLAIMABLE 0 RUNNING 0", "concept": "NEW:mint-reservoir", "ts": "2026-12-20T03:09:07Z"}
+{"ev": "add", "id": "A-1569", "job": "sz-manifesto-hourly", "kind": "WORKER", "resp": "truth", "what": "Pass-2 critique called 15 reservoir jobs clean 21:15-21:17 that audit invalidated minutes later (C1e/C75/C70/C6); add those checks to pass-2 gate with planted test", "evidence": "manifesto 20261219-22: approve 22 clean, 15 invalidated same hour", "concept": "NEW:pass2-critique", "ts": "2026-12-20T03:09:08Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-20T03:09:10Z"}
+{"ev": "add", "id": "A-1570", "job": "sz-manifesto-hourly", "kind": "WORKER", "resp": "production", "what": "U9 rebuild PDF still does not exist (newest U9 PDF Dec 18, only HADI_DESCRIPTION 21:54); ness-ride sketch awaiting Hadi, builder needed once sketch approved", "evidence": "manifesto 20261219-22 catalog/film worker", "concept": "NEW:unit-pdf", "ts": "2026-12-20T03:09:11Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-20T03:09:13Z"}
+{"ev": "seen", "job": "sz-deviation-top10", "ts": "2026-12-20T03:10:25Z"}
+{"ev": "lens", "job": "sz-deviation-top10", "resp": "truth", "ts": "2026-12-20T03:10:30Z"}
+{"ev": "add", "id": "A-1571", "job": "sz-deviation-top10", "kind": "WORKER", "resp": "growth", "what": "Close one top-10 gap next round: DONE 0/10 two rounds running while deviation rose 333->337 on new concepts", "evidence": "round40 fresh git 13306488fa5 deviation 337/484 vs round39 335/482, registry still 925, stars 58", "concept": "C418", "ts": "2026-12-20T03:12:14Z"}
