@@ -1842,216 +1842,1447 @@
     "narration": "Now add every concept we know, each with a direction of its own."
    },
    "visual": {
-    "src": "your_files/section-zero-pdfs-ravi/unit-08/unit-08-ravi-v36.pdf P1/P2 (page 3) + locked line \"Now add every concept we know, each with a direction of its own.\"",
-    "layers": [],
     "nodes": [
      {
-      "id": "b079.1-clip",
-      "type": "sequence",
+      "id": "b079.1-bg",
+      "type": "image",
+      "asset": "u07w6-bg-b076-080",
       "box": [
        0,
        0,
        1280,
        720
       ],
+      "origin": [
+       0.5,
+       0.5
+      ],
       "time": [
        0,
        4.705
       ],
-      "frames": [
-       [
-        0,
-        "u07w6-b079-p108"
-       ],
-       [
-        0.25,
-        "u08-b0791-f000"
-       ],
-       [
-        0.375,
-        "u08-b0791-f001"
-       ],
-       [
-        0.5,
-        "u08-b0791-f002"
-       ],
-       [
-        0.625,
-        "u08-b0791-f003"
-       ],
-       [
-        0.75,
-        "u08-b0791-f004"
-       ],
-       [
-        0.875,
-        "u08-b0791-f005"
-       ],
-       [
-        1.0,
-        "u08-b0791-f006"
-       ],
-       [
-        1.125,
-        "u08-b0791-f007"
-       ],
-       [
-        1.25,
-        "u08-b0791-f008"
-       ],
-       [
-        1.375,
-        "u08-b0791-f009"
-       ],
-       [
-        1.5,
-        "u08-b0791-f010"
-       ],
-       [
-        1.625,
-        "u08-b0791-f011"
-       ],
-       [
-        1.75,
-        "u08-b0791-f012"
-       ],
-       [
-        1.875,
-        "u08-b0791-f013"
-       ],
-       [
-        2.0,
-        "u08-b0791-f014"
-       ],
-       [
-        2.125,
-        "u08-b0791-f015"
-       ],
-       [
-        2.25,
-        "u08-b0791-f016"
-       ],
-       [
-        2.375,
-        "u08-b0791-f017"
-       ],
-       [
-        2.5,
-        "u08-b0791-f018"
-       ],
-       [
-        2.625,
-        "u08-b0791-f019"
-       ],
-       [
-        2.75,
-        "u08-b0791-f020"
-       ],
-       [
-        2.875,
-        "u08-b0791-f021"
-       ],
-       [
-        3.0,
-        "u08-b0791-f022"
-       ],
-       [
-        3.125,
-        "u08-b0791-f023"
-       ],
-       [
-        3.25,
-        "u08-b0791-f024"
-       ],
-       [
-        3.375,
-        "u08-b0791-f025"
-       ],
-       [
-        3.5,
-        "u08-b0791-f026"
-       ],
-       [
-        3.625,
-        "u08-b0791-f027"
-       ],
-       [
-        3.75,
-        "u08-b0791-f028"
-       ],
-       [
-        3.875,
-        "u08-b0791-f029"
-       ],
-       [
-        4.0,
-        "u08-b0791-f030"
-       ],
-       [
-        4.125,
-        "u08-b0791-f031"
-       ],
-       [
-        4.25,
-        "u08-b0791-f032"
-       ],
-       [
-        4.375,
-        "u08-b0791-f033"
-       ],
-       [
-        4.5,
-        "u08-b0791-f034"
-       ],
-       [
-        4.625,
-        "u08-b0791-f035"
-       ]
+      "why": "panel void RGB(12,15,18), reused U7 void plate",
+      "src": "unit-08-ravi-v38.pdf P1-P4 (pages 3-4); unit-08/build/lib/u08_scene_lib.json; u08_camera_path.json"
+     },
+     {
+      "id": "b079.1-burst-k1",
+      "type": "image",
+      "asset": "u08-b0791-burst-k1",
+      "box": [
+       0,
+       0,
+       1280,
+       720
       ],
-      "why": "P1 held U7 handover still 0-0.25 s, then Blender sequence from shared U8 library + u08_camera_path: thirteen held, ~170 concept arrows grow on \"every\" (1.15 s), man/king/music named a moment, dolly back to P2 pose on \"direction\" (3.59 s); cone heads only, no spheres on arrow tips",
-      "src": "unit-08-ravi-v36.pdf P1/P2 (page 3); unit-08/build/u08_camera_path.json; unit-08/build/lib (lib-origin, lib-origin-halo, lib-thirteen, lib-concept-burst)"
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "time": [
+       1.15,
+       4.625
+      ],
+      "why": "P2 lib-concept-burst n170 grows from origin on \"every\" 1.15 (scale from centre + fade), dolly to P2 pose",
+      "src": "unit-08-ravi-v38.pdf P1-P4 (pages 3-4); unit-08/build/lib/u08_scene_lib.json; u08_camera_path.json",
+      "tracks": {
+       "opacity": [
+        [
+         1.15,
+         0
+        ],
+        [
+         2.5,
+         1,
+         "smooth"
+        ],
+        [
+         2.5,
+         1,
+         "hold"
+        ],
+        [
+         4.625,
+         0,
+         "smooth"
+        ]
+       ],
+       "scale": [
+        [
+         1.15,
+         1.0423
+        ],
+        [
+         2.5,
+         1.0,
+         "smooth"
+        ],
+        [
+         4.625,
+         0.9547,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b079.1-burst-k2",
+      "type": "image",
+      "asset": "u08-b0791-burst-k2",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "time": [
+       2.5,
+       4.705
+      ],
+      "why": "P2 burst held at end pose after \"direction\" 3.59",
+      "src": "unit-08-ravi-v38.pdf P1-P4 (pages 3-4); unit-08/build/lib/u08_scene_lib.json; u08_camera_path.json",
+      "tracks": {
+       "opacity": [
+        [
+         2.5,
+         0
+        ],
+        [
+         4.625,
+         1,
+         "smooth"
+        ],
+        [
+         4.705,
+         1,
+         "hold"
+        ]
+       ],
+       "scale": [
+        [
+         2.5,
+         1.0474
+        ],
+        [
+         4.625,
+         1.0,
+         "smooth"
+        ],
+        [
+         4.705,
+         1.0,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b079.1-thirteen-k0",
+      "type": "image",
+      "asset": "u08-b0791-thirteen-k0",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "time": [
+       0,
+       2.5
+      ],
+      "why": "P1 thirteen held (U7 handover), crossfades as burst grows",
+      "src": "unit-08-ravi-v38.pdf P1-P4 (pages 3-4); unit-08/build/lib/u08_scene_lib.json; u08_camera_path.json",
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         1
+        ],
+        [
+         0.25,
+         1,
+         "hold"
+        ],
+        [
+         2.5,
+         0,
+         "smooth"
+        ]
+       ],
+       "scale": [
+        [
+         0,
+         1.0
+        ],
+        [
+         0.25,
+         1.0,
+         "smooth"
+        ],
+        [
+         2.5,
+         0.9594,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b079.1-thirteen-k1",
+      "type": "image",
+      "asset": "u08-b0791-thirteen-k1",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "time": [
+       1.15,
+       4.625
+      ],
+      "why": "thirteen among burst, P2",
+      "src": "unit-08-ravi-v38.pdf P1-P4 (pages 3-4); unit-08/build/lib/u08_scene_lib.json; u08_camera_path.json",
+      "tracks": {
+       "opacity": [
+        [
+         1.15,
+         0
+        ],
+        [
+         2.5,
+         1,
+         "smooth"
+        ],
+        [
+         2.5,
+         1,
+         "hold"
+        ],
+        [
+         4.625,
+         0,
+         "smooth"
+        ]
+       ],
+       "scale": [
+        [
+         1.15,
+         1.0423
+        ],
+        [
+         2.5,
+         1.0,
+         "smooth"
+        ],
+        [
+         4.625,
+         0.9547,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b079.1-thirteen-k2",
+      "type": "image",
+      "asset": "u08-b0791-thirteen-k2",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "time": [
+       2.5,
+       4.705
+      ],
+      "why": "thirteen P2 end pose",
+      "src": "unit-08-ravi-v38.pdf P1-P4 (pages 3-4); unit-08/build/lib/u08_scene_lib.json; u08_camera_path.json",
+      "tracks": {
+       "opacity": [
+        [
+         2.5,
+         0
+        ],
+        [
+         4.625,
+         1,
+         "smooth"
+        ],
+        [
+         4.705,
+         1,
+         "hold"
+        ]
+       ],
+       "scale": [
+        [
+         2.5,
+         1.0474
+        ],
+        [
+         4.625,
+         1.0,
+         "smooth"
+        ],
+        [
+         4.705,
+         1.0,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b079.1-origin-k0",
+      "type": "image",
+      "asset": "u08-b0791-origin-k0",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "time": [
+       0,
+       2.5
+      ],
+      "why": "lib-origin+halo P1",
+      "src": "unit-08-ravi-v38.pdf P1-P4 (pages 3-4); unit-08/build/lib/u08_scene_lib.json; u08_camera_path.json",
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         1
+        ],
+        [
+         0.25,
+         1,
+         "hold"
+        ],
+        [
+         2.5,
+         0,
+         "smooth"
+        ]
+       ],
+       "scale": [
+        [
+         0,
+         1.0
+        ],
+        [
+         0.25,
+         1.0,
+         "smooth"
+        ],
+        [
+         2.5,
+         0.9594,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b079.1-origin-k1",
+      "type": "image",
+      "asset": "u08-b0791-origin-k1",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "time": [
+       1.15,
+       4.625
+      ],
+      "why": "lib-origin+halo P2",
+      "src": "unit-08-ravi-v38.pdf P1-P4 (pages 3-4); unit-08/build/lib/u08_scene_lib.json; u08_camera_path.json",
+      "tracks": {
+       "opacity": [
+        [
+         1.15,
+         0
+        ],
+        [
+         2.5,
+         1,
+         "smooth"
+        ],
+        [
+         2.5,
+         1,
+         "hold"
+        ],
+        [
+         4.625,
+         0,
+         "smooth"
+        ]
+       ],
+       "scale": [
+        [
+         1.15,
+         1.0423
+        ],
+        [
+         2.5,
+         1.0,
+         "smooth"
+        ],
+        [
+         4.625,
+         0.9547,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b079.1-origin-k2",
+      "type": "image",
+      "asset": "u08-b0791-origin-k2",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "time": [
+       2.5,
+       4.705
+      ],
+      "why": "lib-origin+halo end",
+      "src": "unit-08-ravi-v38.pdf P1-P4 (pages 3-4); unit-08/build/lib/u08_scene_lib.json; u08_camera_path.json",
+      "tracks": {
+       "opacity": [
+        [
+         2.5,
+         0
+        ],
+        [
+         4.625,
+         1,
+         "smooth"
+        ],
+        [
+         4.705,
+         1,
+         "hold"
+        ]
+       ],
+       "scale": [
+        [
+         2.5,
+         1.0474
+        ],
+        [
+         4.625,
+         1.0,
+         "smooth"
+        ],
+        [
+         4.705,
+         1.0,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b079.1-tag-size",
+      "type": "image",
+      "asset": "u08-b079-tag-size",
+      "box": [
+       552.4,
+       67.1,
+       72.0,
+       33.6
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "time": [
+       0,
+       4.705
+      ],
+      "why": "lib-tag-card \"size\" pinned to lib-thirteen tip, re-projected per keyframe (2D card, image kind)",
+      "src": "unit-08-ravi-v38.pdf P1-P4 (pages 3-4); unit-08/build/lib/u08_scene_lib.json; u08_camera_path.json",
+      "tracks": {
+       "x": [
+        [
+         0,
+         0.0,
+         "smooth"
+        ],
+        [
+         2.5,
+         0.9,
+         "smooth"
+        ],
+        [
+         4.705,
+         2.0,
+         "smooth"
+        ]
+       ],
+       "y": [
+        [
+         0,
+         0.0,
+         "smooth"
+        ],
+        [
+         2.5,
+         9.4,
+         "smooth"
+        ],
+        [
+         4.705,
+         19.4,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         0,
+         1
+        ],
+        [
+         4.705,
+         1,
+         "hold"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b079.1-tag-stone",
+      "type": "image",
+      "asset": "u08-b079-tag-stone",
+      "box": [
+       616.5,
+       103.0,
+       96.8,
+       32.0
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "time": [
+       0,
+       4.705
+      ],
+      "why": "lib-tag-card \"stone\" pinned to lib-thirteen tip, re-projected per keyframe (2D card, image kind)",
+      "src": "unit-08-ravi-v38.pdf P1-P4 (pages 3-4); unit-08/build/lib/u08_scene_lib.json; u08_camera_path.json",
+      "tracks": {
+       "x": [
+        [
+         0,
+         0.0,
+         "smooth"
+        ],
+        [
+         2.5,
+         -12.2,
+         "smooth"
+        ],
+        [
+         4.705,
+         -25.1,
+         "smooth"
+        ]
+       ],
+       "y": [
+        [
+         0,
+         0.0,
+         "smooth"
+        ],
+        [
+         2.5,
+         12.3,
+         "smooth"
+        ],
+        [
+         4.705,
+         26.0,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         0,
+         1
+        ],
+        [
+         4.705,
+         1,
+         "hold"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b079.1-tag-speed",
+      "type": "image",
+      "asset": "u08-b079-tag-speed",
+      "box": [
+       766.9,
+       91.9,
+       102.4,
+       40.8
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "time": [
+       0,
+       4.705
+      ],
+      "why": "lib-tag-card \"speed\" pinned to lib-thirteen tip, re-projected per keyframe (2D card, image kind)",
+      "src": "unit-08-ravi-v38.pdf P1-P4 (pages 3-4); unit-08/build/lib/u08_scene_lib.json; u08_camera_path.json",
+      "tracks": {
+       "x": [
+        [
+         0,
+         0.0,
+         "smooth"
+        ],
+        [
+         2.5,
+         -11.3,
+         "smooth"
+        ],
+        [
+         4.705,
+         -23.3,
+         "smooth"
+        ]
+       ],
+       "y": [
+        [
+         0,
+         0.0,
+         "smooth"
+        ],
+        [
+         2.5,
+         6.1,
+         "smooth"
+        ],
+        [
+         4.705,
+         13.2,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         0,
+         1
+        ],
+        [
+         4.705,
+         1,
+         "hold"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b079.1-tag-sport",
+      "type": "image",
+      "asset": "u08-b079-tag-sport",
+      "box": [
+       804.6,
+       170.1,
+       92.8,
+       39.2
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "time": [
+       0,
+       4.705
+      ],
+      "why": "lib-tag-card \"sport\" pinned to lib-thirteen tip, re-projected per keyframe (2D card, image kind)",
+      "src": "unit-08-ravi-v38.pdf P1-P4 (pages 3-4); unit-08/build/lib/u08_scene_lib.json; u08_camera_path.json",
+      "tracks": {
+       "x": [
+        [
+         0,
+         0.0,
+         "smooth"
+        ],
+        [
+         2.5,
+         -15.2,
+         "smooth"
+        ],
+        [
+         4.705,
+         -31.2,
+         "smooth"
+        ]
+       ],
+       "y": [
+        [
+         0,
+         0.0,
+         "smooth"
+        ],
+        [
+         2.5,
+         5.6,
+         "smooth"
+        ],
+        [
+         4.705,
+         12.4,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         0,
+         1
+        ],
+        [
+         4.705,
+         1,
+         "hold"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b079.1-tag-age",
+      "type": "image",
+      "asset": "u08-b079-tag-age",
+      "box": [
+       896.2,
+       234.2,
+       71.2,
+       35.2
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "time": [
+       0,
+       4.705
+      ],
+      "why": "lib-tag-card \"age\" pinned to lib-thirteen tip, re-projected per keyframe (2D card, image kind)",
+      "src": "unit-08-ravi-v38.pdf P1-P4 (pages 3-4); unit-08/build/lib/u08_scene_lib.json; u08_camera_path.json",
+      "tracks": {
+       "x": [
+        [
+         0,
+         0.0,
+         "smooth"
+        ],
+        [
+         2.5,
+         -14.6,
+         "smooth"
+        ],
+        [
+         4.705,
+         -30.3,
+         "smooth"
+        ]
+       ],
+       "y": [
+        [
+         0,
+         0.0,
+         "smooth"
+        ],
+        [
+         2.5,
+         -1.5,
+         "smooth"
+        ],
+        [
+         4.705,
+         -2.0,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         0,
+         1
+        ],
+        [
+         4.705,
+         1,
+         "hold"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b079.1-tag-wood",
+      "type": "image",
+      "asset": "u08-b079-tag-wood",
+      "box": [
+       886.3,
+       403.6,
+       96.0,
+       33.6
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "time": [
+       0,
+       4.705
+      ],
+      "why": "lib-tag-card \"wood\" pinned to lib-thirteen tip, re-projected per keyframe (2D card, image kind)",
+      "src": "unit-08-ravi-v38.pdf P1-P4 (pages 3-4); unit-08/build/lib/u08_scene_lib.json; u08_camera_path.json",
+      "tracks": {
+       "x": [
+        [
+         0,
+         0.0,
+         "smooth"
+        ],
+        [
+         2.5,
+         -11.0,
+         "smooth"
+        ],
+        [
+         4.705,
+         -23.0,
+         "smooth"
+        ]
+       ],
+       "y": [
+        [
+         0,
+         0.0,
+         "smooth"
+        ],
+        [
+         2.5,
+         -6.1,
+         "smooth"
+        ],
+        [
+         4.705,
+         -11.6,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         0,
+         1
+        ],
+        [
+         4.705,
+         1,
+         "hold"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b079.1-tag-transport",
+      "type": "image",
+      "asset": "u08-b079-tag-transport",
+      "box": [
+       880.9,
+       481.1,
+       149.6,
+       39.2
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "time": [
+       0,
+       4.705
+      ],
+      "why": "lib-tag-card \"transport\" pinned to lib-thirteen tip, re-projected per keyframe (2D card, image kind)",
+      "src": "unit-08-ravi-v38.pdf P1-P4 (pages 3-4); unit-08/build/lib/u08_scene_lib.json; u08_camera_path.json",
+      "tracks": {
+       "x": [
+        [
+         0,
+         0.0,
+         "smooth"
+        ],
+        [
+         2.5,
+         -4.8,
+         "smooth"
+        ],
+        [
+         4.705,
+         -10.8,
+         "smooth"
+        ]
+       ],
+       "y": [
+        [
+         0,
+         0.0,
+         "smooth"
+        ],
+        [
+         2.5,
+         -13.8,
+         "smooth"
+        ],
+        [
+         4.705,
+         -27.9,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         0,
+         1
+        ],
+        [
+         4.705,
+         1,
+         "hold"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b079.1-tag-patrol",
+      "type": "image",
+      "asset": "u08-b079-tag-patrol",
+      "box": [
+       749.0,
+       581.8,
+       102.4,
+       40.8
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "time": [
+       0,
+       4.705
+      ],
+      "why": "lib-tag-card \"patrol\" pinned to lib-thirteen tip, re-projected per keyframe (2D card, image kind)",
+      "src": "unit-08-ravi-v38.pdf P1-P4 (pages 3-4); unit-08/build/lib/u08_scene_lib.json; u08_camera_path.json",
+      "tracks": {
+       "x": [
+        [
+         0,
+         0.0,
+         "smooth"
+        ],
+        [
+         2.5,
+         -0.9,
+         "smooth"
+        ],
+        [
+         4.705,
+         -2.3,
+         "smooth"
+        ]
+       ],
+       "y": [
+        [
+         0,
+         0.0,
+         "smooth"
+        ],
+        [
+         2.5,
+         -9.6,
+         "smooth"
+        ],
+        [
+         4.705,
+         -19.7,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         0,
+         1
+        ],
+        [
+         4.705,
+         1,
+         "hold"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b079.1-tag-brick",
+      "type": "image",
+      "asset": "u08-b079-tag-brick",
+      "box": [
+       355.7,
+       546.3,
+       88.0,
+       33.6
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "time": [
+       0,
+       4.705
+      ],
+      "why": "lib-tag-card \"brick\" pinned to lib-thirteen tip, re-projected per keyframe (2D card, image kind)",
+      "src": "unit-08-ravi-v38.pdf P1-P4 (pages 3-4); unit-08/build/lib/u08_scene_lib.json; u08_camera_path.json",
+      "tracks": {
+       "x": [
+        [
+         0,
+         0.0,
+         "smooth"
+        ],
+        [
+         2.5,
+         9.6,
+         "smooth"
+        ],
+        [
+         4.705,
+         20.2,
+         "smooth"
+        ]
+       ],
+       "y": [
+        [
+         0,
+         0.0,
+         "smooth"
+        ],
+        [
+         2.5,
+         0.8,
+         "smooth"
+        ],
+        [
+         4.705,
+         0.6,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         0,
+         1
+        ],
+        [
+         4.705,
+         1,
+         "hold"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b079.1-tag-house",
+      "type": "image",
+      "asset": "u08-b079-tag-house",
+      "box": [
+       291.4,
+       473.3,
+       104.8,
+       33.6
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "time": [
+       0,
+       4.705
+      ],
+      "why": "lib-tag-card \"house\" pinned to lib-thirteen tip, re-projected per keyframe (2D card, image kind)",
+      "src": "unit-08-ravi-v38.pdf P1-P4 (pages 3-4); unit-08/build/lib/u08_scene_lib.json; u08_camera_path.json",
+      "tracks": {
+       "x": [
+        [
+         0,
+         0.0,
+         "smooth"
+        ],
+        [
+         2.5,
+         15.8,
+         "smooth"
+        ],
+        [
+         4.705,
+         33.0,
+         "smooth"
+        ]
+       ],
+       "y": [
+        [
+         0,
+         0.0,
+         "smooth"
+        ],
+        [
+         2.5,
+         -2.2,
+         "smooth"
+        ],
+        [
+         4.705,
+         -6.0,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         0,
+         1
+        ],
+        [
+         4.705,
+         1,
+         "hold"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b079.1-tag-boats",
+      "type": "image",
+      "asset": "u08-b079-tag-boats",
+      "box": [
+       265.0,
+       280.5,
+       96.8,
+       33.6
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "time": [
+       0,
+       4.705
+      ],
+      "why": "lib-tag-card \"boats\" pinned to lib-thirteen tip, re-projected per keyframe (2D card, image kind)",
+      "src": "unit-08-ravi-v38.pdf P1-P4 (pages 3-4); unit-08/build/lib/u08_scene_lib.json; u08_camera_path.json",
+      "tracks": {
+       "x": [
+        [
+         0,
+         0.0,
+         "smooth"
+        ],
+        [
+         2.5,
+         7.0,
+         "smooth"
+        ],
+        [
+         4.705,
+         15.2,
+         "smooth"
+        ]
+       ],
+       "y": [
+        [
+         0,
+         0.0,
+         "smooth"
+        ],
+        [
+         2.5,
+         9.2,
+         "smooth"
+        ],
+        [
+         4.705,
+         18.1,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         0,
+         1
+        ],
+        [
+         4.705,
+         1,
+         "hold"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b079.1-tag-man",
+      "type": "image",
+      "asset": "u08-b079-tag-man",
+      "box": [
+       522.1,
+       192.3,
+       82.4,
+       28.0
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "time": [
+       1.9,
+       4.705
+      ],
+      "why": "lib-tag-card \"man\" named a moment in burst (P2), fades in 1.90 out 3.95-4.40",
+      "src": "unit-08-ravi-v38.pdf P1-P4 (pages 3-4); unit-08/build/lib/u08_scene_lib.json; u08_camera_path.json",
+      "tracks": {
+       "x": [
+        [
+         1.9,
+         0
+        ],
+        [
+         4.625,
+         -12.8,
+         "smooth"
+        ]
+       ],
+       "y": [
+        [
+         1.9,
+         0
+        ],
+        [
+         4.625,
+         14.5,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         1.9,
+         0
+        ],
+        [
+         2.25,
+         1,
+         "smooth"
+        ],
+        [
+         3.95,
+         1,
+         "hold"
+        ],
+        [
+         4.4,
+         0,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b079.1-tag-king",
+      "type": "image",
+      "asset": "u08-b079-tag-king",
+      "box": [
+       1012.1,
+       79.6,
+       80.0,
+       40.8
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "time": [
+       1.9,
+       4.705
+      ],
+      "why": "lib-tag-card \"king\" named a moment in burst (P2), fades in 1.90 out 3.95-4.40",
+      "src": "unit-08-ravi-v38.pdf P1-P4 (pages 3-4); unit-08/build/lib/u08_scene_lib.json; u08_camera_path.json",
+      "tracks": {
+       "x": [
+        [
+         1.9,
+         0
+        ],
+        [
+         4.625,
+         -17.3,
+         "smooth"
+        ]
+       ],
+       "y": [
+        [
+         1.9,
+         0
+        ],
+        [
+         4.625,
+         7.1,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         1.9,
+         0
+        ],
+        [
+         2.25,
+         1,
+         "smooth"
+        ],
+        [
+         3.95,
+         1,
+         "hold"
+        ],
+        [
+         4.4,
+         0,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b079.1-tag-music",
+      "type": "image",
+      "asset": "u08-b079-tag-music",
+      "box": [
+       942.2,
+       148.6,
+       101.6,
+       33.6
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "time": [
+       1.9,
+       4.705
+      ],
+      "why": "lib-tag-card \"music\" named a moment in burst (P2), fades in 1.90 out 3.95-4.40",
+      "src": "unit-08-ravi-v38.pdf P1-P4 (pages 3-4); unit-08/build/lib/u08_scene_lib.json; u08_camera_path.json",
+      "tracks": {
+       "x": [
+        [
+         1.9,
+         0
+        ],
+        [
+         4.625,
+         -17.6,
+         "smooth"
+        ]
+       ],
+       "y": [
+        [
+         1.9,
+         0
+        ],
+        [
+         4.625,
+         5.3,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         1.9,
+         0
+        ],
+        [
+         2.25,
+         1,
+         "smooth"
+        ],
+        [
+         3.95,
+         1,
+         "hold"
+        ],
+        [
+         4.4,
+         0,
+         "smooth"
+        ]
+       ]
+      }
      }
     ],
-    "build": {
-     "job": "BEAT-B079.1",
-     "worker": "U8 B079.1 CP2 builder (subagent 1df6182b)",
-     "source": "your_files/section-zero-pdfs-ravi/unit-08/unit-08-ravi-v36.pdf sha256 ddefabbab49b97157212eb3d720b9cfdb67926883e618292ae14477ad07045cd (settled cleanup; Hadi stamp 80 on v31 df2a23d2)",
-     "panels": [
-      "P1 (page 3) handover hold 0-0.25 s",
-      "P2 (page 3) Now 0.25, every 1.15 arrows grow, direction 3.59"
-     ],
-     "camera_path": "unit-08/build/u08_camera_path.json sample_beat(B079.1, t), one continuous dolly-back d21.5->23, no cuts; 8 fps sequence frames f000-f035 at beat-local 0.25-4.625 s after held U7 still at 0",
-     "anchors": {
-      "P1 hold": "0-0.25 s U7 handover still u07w6-b079-p108 (reused id+sha)",
-      "Now B079.1.w01": "0.25 s dolly-back starts (f000)",
-      "every B079.1.w03": "1.15 s lib-concept-burst 170 arrows grow (growth window 1.10-2.50 s, staggered)",
-      "direction B079.1.w10": "3.59 s P2 keyframe pose",
-      "named tags": "man/king/music fade in 1.90-2.25, out 3.95-4.40 (v36 P2; river dropped)"
+    "layers": [
+     {
+      "layer": "b079.1-thirteen",
+      "why": "P1 thirteen held, burst grows on every 1.15"
      },
-     "assets_reused": [
-      "u07w6-b079-p108 (U7 handover still, one id+sha)",
-      "lib-origin",
-      "lib-origin-halo",
-      "lib-thirteen (U7 thirteen, depth weights)",
-      "lib-concept-burst n170",
-      "lib-tag-card style (U7 sans, C2 taste open)"
-     ],
-     "asset_kind": "blender (main-character arrows seen from moving camera; rendered sequence, not flat stills faking a move)",
-     "library_shas_at_render": {
-      "u08_scene_lib.json": "8f9d489293f6826c8703b52b2f5d7de7b9f94b1cb3e5c5139bb042ee85caec74",
-      "u08_lib_assemble.py": "58956fe5c0da0f1c20ffc6e9755b56019e2bd1c467efd5ace13088fd7c22143c",
-      "u08_render_core.py": "e55fce100a62a7eae02212919217ab4ac69a44dd15249c2cb36dd504643b201e"
-     },
-     "render": "Blender 4.2 Cycles 960x540 10 spp denoise per frame, composed 1280x720 JPEG q92; no spheres/blobs on arrow tips (cone heads only, origin sphere at centre)",
-     "note": "CP2 first U8 beat; independent non-maker review owed, not self-passed. Legacy b079.1-* + skel-cap-b079.1 film nodes deleted in this edit; skel-black kept."
-    }
+     {
+      "layer": "b079.1-burst",
+      "why": "P2 170 concept arrows + man/king/music named, direction 3.59"
+     }
+    ]
    },
    "skeleton": {
     "job": "TX-U08-LOCK",
     "context": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md",
     "plan_ready": "no",
     "maturity": "built",
-    "next": "independent non-maker Ravi review (CP2 seal in review_queue/BEAT-B079.1.md)"
+    "next": "independent non-maker Ravi review (review_queue/BEAT-B079.1.md); layered rebuild replacing baked sequence (R-SYSTEM FAIL lane-reviews-0203)"
    },
    "timing": {
     "src": [
@@ -2071,10 +3302,1378 @@
     "narration": "Together, they shape a ball. Not an ordinary ball: a hypersphere."
    },
    "visual": {
+    "nodes": [
+     {
+      "id": "b079.2-bg",
+      "type": "image",
+      "asset": "u07w6-bg-b076-080",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "time": [
+       0,
+       5.055
+      ],
+      "why": "panel void RGB(12,15,18), reused U7 void plate",
+      "src": "unit-08-ravi-v38.pdf P1-P4 (pages 3-4); unit-08/build/lib/u08_scene_lib.json; u08_camera_path.json"
+     },
+     {
+      "id": "b079.2-burst-k0",
+      "type": "image",
+      "asset": "u08-b0792-burst-k0",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "time": [
+       0,
+       1.9
+      ],
+      "why": "entry burst n170 = B079.1 end, densifies on \"Together\" 0.25",
+      "src": "unit-08-ravi-v38.pdf P1-P4 (pages 3-4); unit-08/build/lib/u08_scene_lib.json; u08_camera_path.json",
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         1
+        ],
+        [
+         0.0,
+         1,
+         "hold"
+        ],
+        [
+         1.9,
+         0,
+         "smooth"
+        ]
+       ],
+       "scale": [
+        [
+         0,
+         1.0
+        ],
+        [
+         0.0,
+         1.0,
+         "smooth"
+        ],
+        [
+         1.9,
+         0.9604,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b079.2-burst-k1",
+      "type": "image",
+      "asset": "u08-b0792-burst-k1",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "time": [
+       0.25,
+       4.54
+      ],
+      "why": "P3 burst n430 tips trace a ball on \"ball\" 1.90",
+      "src": "unit-08-ravi-v38.pdf P1-P4 (pages 3-4); unit-08/build/lib/u08_scene_lib.json; u08_camera_path.json",
+      "tracks": {
+       "opacity": [
+        [
+         0.25,
+         0
+        ],
+        [
+         1.9,
+         1,
+         "smooth"
+        ],
+        [
+         1.9,
+         1,
+         "hold"
+        ],
+        [
+         4.54,
+         0,
+         "smooth"
+        ]
+       ],
+       "scale": [
+        [
+         0.25,
+         1.0413
+        ],
+        [
+         1.9,
+         1.0,
+         "smooth"
+        ],
+        [
+         4.54,
+         0.9422,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b079.2-burst-k2",
+      "type": "image",
+      "asset": "u08-b0792-burst-k2",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "time": [
+       2.86,
+       5.055
+      ],
+      "why": "P4 burst n720 denser from \"not\" 2.86, whole ball in frame",
+      "src": "unit-08-ravi-v38.pdf P1-P4 (pages 3-4); unit-08/build/lib/u08_scene_lib.json; u08_camera_path.json",
+      "tracks": {
+       "opacity": [
+        [
+         2.86,
+         0
+        ],
+        [
+         4.54,
+         1,
+         "smooth"
+        ],
+        [
+         5.055,
+         1,
+         "hold"
+        ]
+       ],
+       "scale": [
+        [
+         2.86,
+         1.0614
+        ],
+        [
+         4.54,
+         1.0,
+         "smooth"
+        ],
+        [
+         5.055,
+         1.0,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b079.2-shell-k2",
+      "type": "image",
+      "asset": "u08-b0792-shell-k2",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "time": [
+       4.05,
+       5.055
+      ],
+      "why": "P4 shell of tips brightens on \"hypersphere\" 4.54 (lib-sphere-dots)",
+      "src": "unit-08-ravi-v38.pdf P1-P4 (pages 3-4); unit-08/build/lib/u08_scene_lib.json; u08_camera_path.json",
+      "tracks": {
+       "opacity": [
+        [
+         4.05,
+         0
+        ],
+        [
+         4.65,
+         1,
+         "smooth"
+        ],
+        [
+         5.055,
+         1,
+         "hold"
+        ]
+       ],
+       "scale": [
+        [
+         4.05,
+         1.0
+        ],
+        [
+         4.65,
+         1.0,
+         "smooth"
+        ],
+        [
+         5.055,
+         1.0,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b079.2-thirteen-k0",
+      "type": "image",
+      "asset": "u08-b0792-thirteen-k0",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "time": [
+       0,
+       1.9
+      ],
+      "why": "thirteen entry",
+      "src": "unit-08-ravi-v38.pdf P1-P4 (pages 3-4); unit-08/build/lib/u08_scene_lib.json; u08_camera_path.json",
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         1
+        ],
+        [
+         0.0,
+         1,
+         "hold"
+        ],
+        [
+         1.9,
+         0,
+         "smooth"
+        ]
+       ],
+       "scale": [
+        [
+         0,
+         1.0
+        ],
+        [
+         0.0,
+         1.0,
+         "smooth"
+        ],
+        [
+         1.9,
+         0.9604,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b079.2-thirteen-k1",
+      "type": "image",
+      "asset": "u08-b0792-thirteen-k1",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "time": [
+       0.25,
+       4.54
+      ],
+      "why": "thirteen k0.9 among ball P3",
+      "src": "unit-08-ravi-v38.pdf P1-P4 (pages 3-4); unit-08/build/lib/u08_scene_lib.json; u08_camera_path.json",
+      "tracks": {
+       "opacity": [
+        [
+         0.25,
+         0
+        ],
+        [
+         1.9,
+         1,
+         "smooth"
+        ],
+        [
+         1.9,
+         1,
+         "hold"
+        ],
+        [
+         4.54,
+         0,
+         "smooth"
+        ]
+       ],
+       "scale": [
+        [
+         0.25,
+         1.0413
+        ],
+        [
+         1.9,
+         1.0,
+         "smooth"
+        ],
+        [
+         4.54,
+         0.9422,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b079.2-thirteen-k2",
+      "type": "image",
+      "asset": "u08-b0792-thirteen-k2",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "time": [
+       2.86,
+       5.055
+      ],
+      "why": "thirteen k0.8 P4",
+      "src": "unit-08-ravi-v38.pdf P1-P4 (pages 3-4); unit-08/build/lib/u08_scene_lib.json; u08_camera_path.json",
+      "tracks": {
+       "opacity": [
+        [
+         2.86,
+         0
+        ],
+        [
+         4.54,
+         1,
+         "smooth"
+        ],
+        [
+         5.055,
+         1,
+         "hold"
+        ]
+       ],
+       "scale": [
+        [
+         2.86,
+         1.0614
+        ],
+        [
+         4.54,
+         1.0,
+         "smooth"
+        ],
+        [
+         5.055,
+         1.0,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b079.2-origin-k0",
+      "type": "image",
+      "asset": "u08-b0792-origin-k0",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "time": [
+       0,
+       1.9
+      ],
+      "why": "lib-origin+halo entry",
+      "src": "unit-08-ravi-v38.pdf P1-P4 (pages 3-4); unit-08/build/lib/u08_scene_lib.json; u08_camera_path.json",
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         1
+        ],
+        [
+         0.0,
+         1,
+         "hold"
+        ],
+        [
+         1.9,
+         0,
+         "smooth"
+        ]
+       ],
+       "scale": [
+        [
+         0,
+         1.0
+        ],
+        [
+         0.0,
+         1.0,
+         "smooth"
+        ],
+        [
+         1.9,
+         0.9604,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b079.2-origin-k1",
+      "type": "image",
+      "asset": "u08-b0792-origin-k1",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "time": [
+       0.25,
+       4.54
+      ],
+      "why": "lib-origin+halo P3",
+      "src": "unit-08-ravi-v38.pdf P1-P4 (pages 3-4); unit-08/build/lib/u08_scene_lib.json; u08_camera_path.json",
+      "tracks": {
+       "opacity": [
+        [
+         0.25,
+         0
+        ],
+        [
+         1.9,
+         1,
+         "smooth"
+        ],
+        [
+         1.9,
+         1,
+         "hold"
+        ],
+        [
+         4.54,
+         0,
+         "smooth"
+        ]
+       ],
+       "scale": [
+        [
+         0.25,
+         1.0413
+        ],
+        [
+         1.9,
+         1.0,
+         "smooth"
+        ],
+        [
+         4.54,
+         0.9422,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b079.2-origin-k2",
+      "type": "image",
+      "asset": "u08-b0792-origin-k2",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "time": [
+       2.86,
+       5.055
+      ],
+      "why": "lib-origin+halo P4",
+      "src": "unit-08-ravi-v38.pdf P1-P4 (pages 3-4); unit-08/build/lib/u08_scene_lib.json; u08_camera_path.json",
+      "tracks": {
+       "opacity": [
+        [
+         2.86,
+         0
+        ],
+        [
+         4.54,
+         1,
+         "smooth"
+        ],
+        [
+         5.055,
+         1,
+         "hold"
+        ]
+       ],
+       "scale": [
+        [
+         2.86,
+         1.0614
+        ],
+        [
+         4.54,
+         1.0,
+         "smooth"
+        ],
+        [
+         5.055,
+         1.0,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b079.2-note-same",
+      "type": "image",
+      "asset": "u08-b0792-note-same-length",
+      "box": [
+       760,
+       92,
+       435,
+       44
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "time": [
+       2.0,
+       3.9
+      ],
+      "why": "P3 note card: every arrow the same length",
+      "src": "unit-08-ravi-v38.pdf P1-P4 (pages 3-4); unit-08/build/lib/u08_scene_lib.json; u08_camera_path.json",
+      "tracks": {
+       "opacity": [
+        [
+         2.0,
+         0
+        ],
+        [
+         2.35,
+         1,
+         "smooth"
+        ],
+        [
+         3.55,
+         1,
+         "hold"
+        ],
+        [
+         3.9,
+         0,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b079.2-note-shell",
+      "type": "image",
+      "asset": "u08-b0792-note-shell-tips",
+      "box": [
+       760,
+       92,
+       468,
+       45
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "time": [
+       4.3,
+       5.055
+      ],
+      "why": "P4 note card: the shell of tips: a hypersphere",
+      "src": "unit-08-ravi-v38.pdf P1-P4 (pages 3-4); unit-08/build/lib/u08_scene_lib.json; u08_camera_path.json",
+      "tracks": {
+       "opacity": [
+        [
+         4.3,
+         0
+        ],
+        [
+         4.6,
+         1,
+         "smooth"
+        ],
+        [
+         5.055,
+         1,
+         "hold"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b079.2-tag-size",
+      "type": "image",
+      "asset": "u08-b079-tag-size",
+      "box": [
+       554.4,
+       86.8,
+       72.0,
+       33.6
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "time": [
+       0,
+       2.1
+      ],
+      "why": "lib-tag-card \"size\" pinned to lib-thirteen tip, re-projected per keyframe (2D card, image kind)",
+      "src": "unit-08-ravi-v38.pdf P1-P4 (pages 3-4); unit-08/build/lib/u08_scene_lib.json; u08_camera_path.json",
+      "tracks": {
+       "x": [
+        [
+         0,
+         0.0,
+         "smooth"
+        ],
+        [
+         2.1,
+         0.9,
+         "smooth"
+        ]
+       ],
+       "y": [
+        [
+         0,
+         0.0,
+         "smooth"
+        ],
+        [
+         2.1,
+         8.5,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         0,
+         1
+        ],
+        [
+         1.55,
+         1,
+         "hold"
+        ],
+        [
+         2.1,
+         0,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b079.2-tag-stone",
+      "type": "image",
+      "asset": "u08-b079-tag-stone",
+      "box": [
+       591.0,
+       129.5,
+       96.8,
+       32.0
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "time": [
+       0,
+       2.1
+      ],
+      "why": "lib-tag-card \"stone\" pinned to lib-thirteen tip, re-projected per keyframe (2D card, image kind)",
+      "src": "unit-08-ravi-v38.pdf P1-P4 (pages 3-4); unit-08/build/lib/u08_scene_lib.json; u08_camera_path.json",
+      "tracks": {
+       "x": [
+        [
+         0,
+         0.0,
+         "smooth"
+        ],
+        [
+         2.1,
+         -11.8,
+         "smooth"
+        ]
+       ],
+       "y": [
+        [
+         0,
+         0.0,
+         "smooth"
+        ],
+        [
+         2.1,
+         11.6,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         0,
+         1
+        ],
+        [
+         1.55,
+         1,
+         "hold"
+        ],
+        [
+         2.1,
+         0,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b079.2-tag-speed",
+      "type": "image",
+      "asset": "u08-b079-tag-speed",
+      "box": [
+       743.2,
+       105.4,
+       102.4,
+       40.8
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "time": [
+       0,
+       2.1
+      ],
+      "why": "lib-tag-card \"speed\" pinned to lib-thirteen tip, re-projected per keyframe (2D card, image kind)",
+      "src": "unit-08-ravi-v38.pdf P1-P4 (pages 3-4); unit-08/build/lib/u08_scene_lib.json; u08_camera_path.json",
+      "tracks": {
+       "x": [
+        [
+         0,
+         0.0,
+         "smooth"
+        ],
+        [
+         2.1,
+         -10.4,
+         "smooth"
+        ]
+       ],
+       "y": [
+        [
+         0,
+         0.0,
+         "smooth"
+        ],
+        [
+         2.1,
+         6.4,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         0,
+         1
+        ],
+        [
+         1.55,
+         1,
+         "hold"
+        ],
+        [
+         2.1,
+         0,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b079.2-tag-sport",
+      "type": "image",
+      "asset": "u08-b079-tag-sport",
+      "box": [
+       772.9,
+       182.8,
+       92.8,
+       39.2
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "time": [
+       0,
+       2.1
+      ],
+      "why": "lib-tag-card \"sport\" pinned to lib-thirteen tip, re-projected per keyframe (2D card, image kind)",
+      "src": "unit-08-ravi-v38.pdf P1-P4 (pages 3-4); unit-08/build/lib/u08_scene_lib.json; u08_camera_path.json",
+      "tracks": {
+       "x": [
+        [
+         0,
+         0.0,
+         "smooth"
+        ],
+        [
+         2.1,
+         -14.1,
+         "smooth"
+        ]
+       ],
+       "y": [
+        [
+         0,
+         0.0,
+         "smooth"
+        ],
+        [
+         2.1,
+         5.9,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         0,
+         1
+        ],
+        [
+         1.55,
+         1,
+         "hold"
+        ],
+        [
+         2.1,
+         0,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b079.2-tag-age",
+      "type": "image",
+      "asset": "u08-b079-tag-age",
+      "box": [
+       865.3,
+       232.2,
+       71.2,
+       35.2
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "time": [
+       0,
+       2.1
+      ],
+      "why": "lib-tag-card \"age\" pinned to lib-thirteen tip, re-projected per keyframe (2D card, image kind)",
+      "src": "unit-08-ravi-v38.pdf P1-P4 (pages 3-4); unit-08/build/lib/u08_scene_lib.json; u08_camera_path.json",
+      "tracks": {
+       "x": [
+        [
+         0,
+         0.0,
+         "smooth"
+        ],
+        [
+         2.1,
+         -13.6,
+         "smooth"
+        ]
+       ],
+       "y": [
+        [
+         0,
+         0.0,
+         "smooth"
+        ],
+        [
+         2.1,
+         0.1,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         0,
+         1
+        ],
+        [
+         1.55,
+         1,
+         "hold"
+        ],
+        [
+         2.1,
+         0,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b079.2-tag-wood",
+      "type": "image",
+      "asset": "u08-b079-tag-wood",
+      "box": [
+       862.8,
+       391.8,
+       96.0,
+       33.6
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "time": [
+       0,
+       2.1
+      ],
+      "why": "lib-tag-card \"wood\" pinned to lib-thirteen tip, re-projected per keyframe (2D card, image kind)",
+      "src": "unit-08-ravi-v38.pdf P1-P4 (pages 3-4); unit-08/build/lib/u08_scene_lib.json; u08_camera_path.json",
+      "tracks": {
+       "x": [
+        [
+         0,
+         0.0,
+         "smooth"
+        ],
+        [
+         2.1,
+         -10.6,
+         "smooth"
+        ]
+       ],
+       "y": [
+        [
+         0,
+         0.0,
+         "smooth"
+        ],
+        [
+         2.1,
+         -4.5,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         0,
+         1
+        ],
+        [
+         1.55,
+         1,
+         "hold"
+        ],
+        [
+         2.1,
+         0,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b079.2-tag-transport",
+      "type": "image",
+      "asset": "u08-b079-tag-transport",
+      "box": [
+       869.9,
+       452.8,
+       149.6,
+       39.2
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "time": [
+       0,
+       2.1
+      ],
+      "why": "lib-tag-card \"transport\" pinned to lib-thirteen tip, re-projected per keyframe (2D card, image kind)",
+      "src": "unit-08-ravi-v38.pdf P1-P4 (pages 3-4); unit-08/build/lib/u08_scene_lib.json; u08_camera_path.json",
+      "tracks": {
+       "x": [
+        [
+         0,
+         0.0,
+         "smooth"
+        ],
+        [
+         2.1,
+         -5.4,
+         "smooth"
+        ]
+       ],
+       "y": [
+        [
+         0,
+         0.0,
+         "smooth"
+        ],
+        [
+         2.1,
+         -11.6,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         0,
+         1
+        ],
+        [
+         1.55,
+         1,
+         "hold"
+        ],
+        [
+         2.1,
+         0,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b079.2-tag-patrol",
+      "type": "image",
+      "asset": "u08-b079-tag-patrol",
+      "box": [
+       746.6,
+       561.8,
+       102.4,
+       40.8
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "time": [
+       0,
+       2.1
+      ],
+      "why": "lib-tag-card \"patrol\" pinned to lib-thirteen tip, re-projected per keyframe (2D card, image kind)",
+      "src": "unit-08-ravi-v38.pdf P1-P4 (pages 3-4); unit-08/build/lib/u08_scene_lib.json; u08_camera_path.json",
+      "tracks": {
+       "x": [
+        [
+         0,
+         0.0,
+         "smooth"
+        ],
+        [
+         2.1,
+         -1.3,
+         "smooth"
+        ]
+       ],
+       "y": [
+        [
+         0,
+         0.0,
+         "smooth"
+        ],
+        [
+         2.1,
+         -8.9,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         0,
+         1
+        ],
+        [
+         1.55,
+         1,
+         "hold"
+        ],
+        [
+         2.1,
+         0,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b079.2-tag-brick",
+      "type": "image",
+      "asset": "u08-b079-tag-brick",
+      "box": [
+       376.3,
+       546.8,
+       88.0,
+       33.6
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "time": [
+       0,
+       2.1
+      ],
+      "why": "lib-tag-card \"brick\" pinned to lib-thirteen tip, re-projected per keyframe (2D card, image kind)",
+      "src": "unit-08-ravi-v38.pdf P1-P4 (pages 3-4); unit-08/build/lib/u08_scene_lib.json; u08_camera_path.json",
+      "tracks": {
+       "x": [
+        [
+         0,
+         0.0,
+         "smooth"
+        ],
+        [
+         2.1,
+         9.8,
+         "smooth"
+        ]
+       ],
+       "y": [
+        [
+         0,
+         0.0,
+         "smooth"
+        ],
+        [
+         2.1,
+         -0.7,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         0,
+         1
+        ],
+        [
+         1.55,
+         1,
+         "hold"
+        ],
+        [
+         2.1,
+         0,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b079.2-tag-house",
+      "type": "image",
+      "asset": "u08-b079-tag-house",
+      "box": [
+       325.0,
+       467.1,
+       104.8,
+       33.6
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "time": [
+       0,
+       2.1
+      ],
+      "why": "lib-tag-card \"house\" pinned to lib-thirteen tip, re-projected per keyframe (2D card, image kind)",
+      "src": "unit-08-ravi-v38.pdf P1-P4 (pages 3-4); unit-08/build/lib/u08_scene_lib.json; u08_camera_path.json",
+      "tracks": {
+       "x": [
+        [
+         0,
+         0.0,
+         "smooth"
+        ],
+        [
+         2.1,
+         15.5,
+         "smooth"
+        ]
+       ],
+       "y": [
+        [
+         0,
+         0.0,
+         "smooth"
+        ],
+        [
+         2.1,
+         -3.4,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         0,
+         1
+        ],
+        [
+         1.55,
+         1,
+         "hold"
+        ],
+        [
+         2.1,
+         0,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b079.2-tag-boats",
+      "type": "image",
+      "asset": "u08-b079-tag-boats",
+      "box": [
+       280.5,
+       298.9,
+       96.8,
+       33.6
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "time": [
+       0,
+       2.1
+      ],
+      "why": "lib-tag-card \"boats\" pinned to lib-thirteen tip, re-projected per keyframe (2D card, image kind)",
+      "src": "unit-08-ravi-v38.pdf P1-P4 (pages 3-4); unit-08/build/lib/u08_scene_lib.json; u08_camera_path.json",
+      "tracks": {
+       "x": [
+        [
+         0,
+         0.0,
+         "smooth"
+        ],
+        [
+         2.1,
+         7.2,
+         "smooth"
+        ]
+       ],
+       "y": [
+        [
+         0,
+         0.0,
+         "smooth"
+        ],
+        [
+         2.1,
+         7.3,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         0,
+         1
+        ],
+        [
+         1.55,
+         1,
+         "hold"
+        ],
+        [
+         2.1,
+         0,
+         "smooth"
+        ]
+       ]
+      }
+     }
+    ],
     "layers": [
      {
-      "layer": "skel-cap-b079.2",
-      "why": "skeleton caption card on black (placeholder); locked Unit 8 concept-sphere beat, picture is a later LAYER job (TX-U08-LOCK row 11021)"
+      "layer": "b079.2-ball",
+      "why": "P3 burst densifies 170->430, names drop, tips trace ball (ball 1.90)"
+     },
+     {
+      "layer": "b079.2-hypersphere",
+      "why": "P4 burst 720 + shell of tips brightens (hypersphere 4.54)"
      }
     ]
    },
@@ -2082,8 +4681,8 @@
     "job": "TX-U08-LOCK",
     "context": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md",
     "plan_ready": "no",
-    "maturity": "skeleton",
-    "next": "LAYER B079.2 picture"
+    "maturity": "built",
+    "next": "independent non-maker Ravi review (review_queue/BEAT-B079.2.md); layered build (R-SYSTEM)"
    },
    "timing": {
     "src": [
@@ -2091,7 +4690,7 @@
      588.414899
     ]
    },
-   "src": "plans/context/units/unit-06/TRANSCRIPT_LOCKED.md#B079.2",
+   "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md#B079.2",
    "scene_id": "U8-S1"
   },
   {
@@ -7522,22 +10121,6 @@
     "src": "plans/context/b076-080.style.md:11 + plans/context/B079.md:85 + b078-label-speed (row 3338)"
    },
    {
-    "id": "skel-cap-b079.2",
-    "type": "image",
-    "asset": "skel-cap-b079.2",
-    "box": [
-     0,
-     0,
-     1280,
-     720
-    ],
-    "time": [
-     575.876399,
-     580.931566
-    ],
-    "why": "skeleton caption card B079.2 = locked Unit 8 words (TX-U08-LOCK row 11021)"
-   },
-   {
     "id": "skel-cap-b079.5",
     "type": "image",
     "asset": "skel-cap-b079.5",
@@ -7779,11 +10362,6 @@
     4.59
    ]
   },
-  "skel-cap-b079.2": {
-   "src": "assets/skeleton/captions/B079.2.png",
-   "sha256": "a477dd423b5c24eafc91c6700a96f45917de05cb700c3e5cd02e8509397cd751",
-   "note": "skeleton caption card (placeholder, replaced by picture layers); TX-U08-LOCK row 11021 locked words"
-  },
   "ravi-b079.3": {
    "src": "assets/audio/voice/placeholder-ravi/B079.3_ravi.wav",
    "sha256": "b8da011f9502edae7f327b0c57aaef7c994b6ab1c897258007712f6814ffa063",
@@ -8014,186 +10592,6 @@
    "sha256": "ce95c3e9bb629e5e1d9c294fe1ae5857333dec4152d1825a62e41650da47fdd8",
    "note": "asset line u07-p106-f0-plate (REUSED, builder AB4, review-pass by AR2): U7 v17 P106 frame 1 (page 17, strip cell 590x332); pinned render /home/hatch/workspace/scratch/u07/rv13/k106_0.png copied unchanged; 1920x1080 shown in the same 1280x720 stage box as sibling orbit frames (FIX-B079-ORBIT restores dropped frame 1)"
   },
-  "u08-b0791-f000": {
-   "src": "assets/unit-08/b079.1/f000.jpg",
-   "sha256": "8c0818eb468e513bdd59f9a5d67a488cc5cf74dfee648fbd1400ee973d9f4ba2",
-   "note": "U8 B079.1 frame f000, beat-local 0.250 s: shared U8 library (lib-origin, lib-origin-halo, lib-thirteen, lib-concept-burst n170, growth max 0.00) rendered from u08_camera_path.json sample_beat(B079.1, 0.250) by u08_render_core (Blender 4.2 Cycles 960x540 10 spp denoise), lettered U7 handover tag style (named man/king/music per v36 P2), 1280x720 JPEG q92"
-  },
-  "u08-b0791-f001": {
-   "src": "assets/unit-08/b079.1/f001.jpg",
-   "sha256": "6ec81bdb4649f6e9f92321301d24baef01e8edccce6fb7a57602cefb0243b36a",
-   "note": "U8 B079.1 frame f001, beat-local 0.375 s: shared U8 library (lib-origin, lib-origin-halo, lib-thirteen, lib-concept-burst n170, growth max 0.00) rendered from u08_camera_path.json sample_beat(B079.1, 0.375) by u08_render_core (Blender 4.2 Cycles 960x540 10 spp denoise), lettered U7 handover tag style (named man/king/music per v36 P2), 1280x720 JPEG q92"
-  },
-  "u08-b0791-f002": {
-   "src": "assets/unit-08/b079.1/f002.jpg",
-   "sha256": "ed4a727fed46f63d02da538095cbdafb0aca4513201f34119302a3bb18c5eb2b",
-   "note": "U8 B079.1 frame f002, beat-local 0.500 s: shared U8 library (lib-origin, lib-origin-halo, lib-thirteen, lib-concept-burst n170, growth max 0.00) rendered from u08_camera_path.json sample_beat(B079.1, 0.500) by u08_render_core (Blender 4.2 Cycles 960x540 10 spp denoise), lettered U7 handover tag style (named man/king/music per v36 P2), 1280x720 JPEG q92"
-  },
-  "u08-b0791-f003": {
-   "src": "assets/unit-08/b079.1/f003.jpg",
-   "sha256": "528ebe4c8c1e8ded39c348f8427b61e97c06c66754e899bbcabaf5680783a8a0",
-   "note": "U8 B079.1 frame f003, beat-local 0.625 s: shared U8 library (lib-origin, lib-origin-halo, lib-thirteen, lib-concept-burst n170, growth max 0.00) rendered from u08_camera_path.json sample_beat(B079.1, 0.625) by u08_render_core (Blender 4.2 Cycles 960x540 10 spp denoise), lettered U7 handover tag style (named man/king/music per v36 P2), 1280x720 JPEG q92"
-  },
-  "u08-b0791-f004": {
-   "src": "assets/unit-08/b079.1/f004.jpg",
-   "sha256": "c499f5739a659338823ac4a014a5617f55623fedb952a441903aabacb4cb411e",
-   "note": "U8 B079.1 frame f004, beat-local 0.750 s: shared U8 library (lib-origin, lib-origin-halo, lib-thirteen, lib-concept-burst n170, growth max 0.00) rendered from u08_camera_path.json sample_beat(B079.1, 0.750) by u08_render_core (Blender 4.2 Cycles 960x540 10 spp denoise), lettered U7 handover tag style (named man/king/music per v36 P2), 1280x720 JPEG q92"
-  },
-  "u08-b0791-f005": {
-   "src": "assets/unit-08/b079.1/f005.jpg",
-   "sha256": "2f61b5682594db39a2ae5dc111d1d740ccc719070dbda984950755be3e580ace",
-   "note": "U8 B079.1 frame f005, beat-local 0.875 s: shared U8 library (lib-origin, lib-origin-halo, lib-thirteen, lib-concept-burst n170, growth max 0.00) rendered from u08_camera_path.json sample_beat(B079.1, 0.875) by u08_render_core (Blender 4.2 Cycles 960x540 10 spp denoise), lettered U7 handover tag style (named man/king/music per v36 P2), 1280x720 JPEG q92"
-  },
-  "u08-b0791-f006": {
-   "src": "assets/unit-08/b079.1/f006.jpg",
-   "sha256": "989cb121710473cf5400b66084928f442c47549b39f519028bf3186dcab3af4a",
-   "note": "U8 B079.1 frame f006, beat-local 1.000 s: shared U8 library (lib-origin, lib-origin-halo, lib-thirteen, lib-concept-burst n170, growth max 0.00) rendered from u08_camera_path.json sample_beat(B079.1, 1.000) by u08_render_core (Blender 4.2 Cycles 960x540 10 spp denoise), lettered U7 handover tag style (named man/king/music per v36 P2), 1280x720 JPEG q92"
-  },
-  "u08-b0791-f007": {
-   "src": "assets/unit-08/b079.1/f007.jpg",
-   "sha256": "74420ed2bd6dbd5cf1a6791b52ac660486312d3ff96b29e9f3d53db7b6e63d59",
-   "note": "U8 B079.1 frame f007, beat-local 1.125 s: shared U8 library (lib-origin, lib-origin-halo, lib-thirteen, lib-concept-burst n170, growth max 0.00) rendered from u08_camera_path.json sample_beat(B079.1, 1.125) by u08_render_core (Blender 4.2 Cycles 960x540 10 spp denoise), lettered U7 handover tag style (named man/king/music per v36 P2), 1280x720 JPEG q92"
-  },
-  "u08-b0791-f008": {
-   "src": "assets/unit-08/b079.1/f008.jpg",
-   "sha256": "4939958fe7c2cdb12c486cfc79ee90dc1f3448e0db76c94f74c0a63ba6e0cb73",
-   "note": "U8 B079.1 frame f008, beat-local 1.250 s: shared U8 library (lib-origin, lib-origin-halo, lib-thirteen, lib-concept-burst n170, growth max 0.04) rendered from u08_camera_path.json sample_beat(B079.1, 1.250) by u08_render_core (Blender 4.2 Cycles 960x540 10 spp denoise), lettered U7 handover tag style (named man/king/music per v36 P2), 1280x720 JPEG q92"
-  },
-  "u08-b0791-f009": {
-   "src": "assets/unit-08/b079.1/f009.jpg",
-   "sha256": "78f775dfe6339c8a6bc4e996a70f6e0cbee773d3de7196253b05ee0e960827bb",
-   "note": "U8 B079.1 frame f009, beat-local 1.375 s: shared U8 library (lib-origin, lib-origin-halo, lib-thirteen, lib-concept-burst n170, growth max 0.20) rendered from u08_camera_path.json sample_beat(B079.1, 1.375) by u08_render_core (Blender 4.2 Cycles 960x540 10 spp denoise), lettered U7 handover tag style (named man/king/music per v36 P2), 1280x720 JPEG q92"
-  },
-  "u08-b0791-f010": {
-   "src": "assets/unit-08/b079.1/f010.jpg",
-   "sha256": "3617476b734912a48163035121260ad366430f8cc7cf297d668f38697dfc4a32",
-   "note": "U8 B079.1 frame f010, beat-local 1.500 s: shared U8 library (lib-origin, lib-origin-halo, lib-thirteen, lib-concept-burst n170, growth max 0.45) rendered from u08_camera_path.json sample_beat(B079.1, 1.500) by u08_render_core (Blender 4.2 Cycles 960x540 10 spp denoise), lettered U7 handover tag style (named man/king/music per v36 P2), 1280x720 JPEG q92"
-  },
-  "u08-b0791-f011": {
-   "src": "assets/unit-08/b079.1/f011.jpg",
-   "sha256": "7cfe61b92bfb011f83cdcfe92757941e8b52d38fe085119015f6f29b689a41c4",
-   "note": "U8 B079.1 frame f011, beat-local 1.625 s: shared U8 library (lib-origin, lib-origin-halo, lib-thirteen, lib-concept-burst n170, growth max 0.71) rendered from u08_camera_path.json sample_beat(B079.1, 1.625) by u08_render_core (Blender 4.2 Cycles 960x540 10 spp denoise), lettered U7 handover tag style (named man/king/music per v36 P2), 1280x720 JPEG q92"
-  },
-  "u08-b0791-f012": {
-   "src": "assets/unit-08/b079.1/f012.jpg",
-   "sha256": "2ef39dc61047ceeebf29229e864bd4a17b01321f40dc9a5d3b079ff8a1ecac61",
-   "note": "U8 B079.1 frame f012, beat-local 1.750 s: shared U8 library (lib-origin, lib-origin-halo, lib-thirteen, lib-concept-burst n170, growth max 0.91) rendered from u08_camera_path.json sample_beat(B079.1, 1.750) by u08_render_core (Blender 4.2 Cycles 960x540 10 spp denoise), lettered U7 handover tag style (named man/king/music per v36 P2), 1280x720 JPEG q92"
-  },
-  "u08-b0791-f013": {
-   "src": "assets/unit-08/b079.1/f013.jpg",
-   "sha256": "287dfe6d8e7977d753d04a9295f30043543ac77c6a3851749c4c43f4c3b447a7",
-   "note": "U8 B079.1 frame f013, beat-local 1.875 s: shared U8 library (lib-origin, lib-origin-halo, lib-thirteen, lib-concept-burst n170, growth max 0.99) rendered from u08_camera_path.json sample_beat(B079.1, 1.875) by u08_render_core (Blender 4.2 Cycles 960x540 10 spp denoise), lettered U7 handover tag style (named man/king/music per v36 P2), 1280x720 JPEG q92"
-  },
-  "u08-b0791-f014": {
-   "src": "assets/unit-08/b079.1/f014.jpg",
-   "sha256": "470d7bf9e0a65d4ee995e5eb0cb036dde0c3550b3504babd22553778a11bd02c",
-   "note": "U8 B079.1 frame f014, beat-local 2.000 s: shared U8 library (lib-origin, lib-origin-halo, lib-thirteen, lib-concept-burst n170, growth max 1.00) rendered from u08_camera_path.json sample_beat(B079.1, 2.000) by u08_render_core (Blender 4.2 Cycles 960x540 10 spp denoise), lettered U7 handover tag style (named man/king/music per v36 P2), 1280x720 JPEG q92"
-  },
-  "u08-b0791-f015": {
-   "src": "assets/unit-08/b079.1/f015.jpg",
-   "sha256": "3ce38b1395e9bd96816b4961884d99743293d1b10aa8e98847a3a68630c6e60e",
-   "note": "U8 B079.1 frame f015, beat-local 2.125 s: shared U8 library (lib-origin, lib-origin-halo, lib-thirteen, lib-concept-burst n170, growth max 1.00) rendered from u08_camera_path.json sample_beat(B079.1, 2.125) by u08_render_core (Blender 4.2 Cycles 960x540 10 spp denoise), lettered U7 handover tag style (named man/king/music per v36 P2), 1280x720 JPEG q92"
-  },
-  "u08-b0791-f016": {
-   "src": "assets/unit-08/b079.1/f016.jpg",
-   "sha256": "3a6deae0a8106e825168de094a9d626ed2343c7202bc069124ff18ecfe23db85",
-   "note": "U8 B079.1 frame f016, beat-local 2.250 s: shared U8 library (lib-origin, lib-origin-halo, lib-thirteen, lib-concept-burst n170, growth max 1.00) rendered from u08_camera_path.json sample_beat(B079.1, 2.250) by u08_render_core (Blender 4.2 Cycles 960x540 10 spp denoise), lettered U7 handover tag style (named man/king/music per v36 P2), 1280x720 JPEG q92"
-  },
-  "u08-b0791-f017": {
-   "src": "assets/unit-08/b079.1/f017.jpg",
-   "sha256": "30312efb96fc0d1db9f81dcf9e153fe23b338e7c12d1d0c3895f5846f49f0eee",
-   "note": "U8 B079.1 frame f017, beat-local 2.375 s: shared U8 library (lib-origin, lib-origin-halo, lib-thirteen, lib-concept-burst n170, growth max 1.00) rendered from u08_camera_path.json sample_beat(B079.1, 2.375) by u08_render_core (Blender 4.2 Cycles 960x540 10 spp denoise), lettered U7 handover tag style (named man/king/music per v36 P2), 1280x720 JPEG q92"
-  },
-  "u08-b0791-f018": {
-   "src": "assets/unit-08/b079.1/f018.jpg",
-   "sha256": "4afbef1338dfc0124b312bfd2a451e4a064899a83d2f1322e967f8b88ad43c8e",
-   "note": "U8 B079.1 frame f018, beat-local 2.500 s: shared U8 library (lib-origin, lib-origin-halo, lib-thirteen, lib-concept-burst n170, growth max 1.00) rendered from u08_camera_path.json sample_beat(B079.1, 2.500) by u08_render_core (Blender 4.2 Cycles 960x540 10 spp denoise), lettered U7 handover tag style (named man/king/music per v36 P2), 1280x720 JPEG q92"
-  },
-  "u08-b0791-f019": {
-   "src": "assets/unit-08/b079.1/f019.jpg",
-   "sha256": "7eccbbbb208be42763e2bb582c067f9fcd2c92240dcca8f295de10daf952fe2f",
-   "note": "U8 B079.1 frame f019, beat-local 2.625 s: shared U8 library (lib-origin, lib-origin-halo, lib-thirteen, lib-concept-burst n170, growth max 1.00) rendered from u08_camera_path.json sample_beat(B079.1, 2.625) by u08_render_core (Blender 4.2 Cycles 960x540 10 spp denoise), lettered U7 handover tag style (named man/king/music per v36 P2), 1280x720 JPEG q92"
-  },
-  "u08-b0791-f020": {
-   "src": "assets/unit-08/b079.1/f020.jpg",
-   "sha256": "53ee2d0119c42cf8dab5c7ef084d126ea221cc3a33e10a95a0a05a225a79d637",
-   "note": "U8 B079.1 frame f020, beat-local 2.750 s: shared U8 library (lib-origin, lib-origin-halo, lib-thirteen, lib-concept-burst n170, growth max 1.00) rendered from u08_camera_path.json sample_beat(B079.1, 2.750) by u08_render_core (Blender 4.2 Cycles 960x540 10 spp denoise), lettered U7 handover tag style (named man/king/music per v36 P2), 1280x720 JPEG q92"
-  },
-  "u08-b0791-f021": {
-   "src": "assets/unit-08/b079.1/f021.jpg",
-   "sha256": "131c9e0728ccfec2dcf24485b309e0d742e4cae7c44ab0247a2a19039678be4e",
-   "note": "U8 B079.1 frame f021, beat-local 2.875 s: shared U8 library (lib-origin, lib-origin-halo, lib-thirteen, lib-concept-burst n170, growth max 1.00) rendered from u08_camera_path.json sample_beat(B079.1, 2.875) by u08_render_core (Blender 4.2 Cycles 960x540 10 spp denoise), lettered U7 handover tag style (named man/king/music per v36 P2), 1280x720 JPEG q92"
-  },
-  "u08-b0791-f022": {
-   "src": "assets/unit-08/b079.1/f022.jpg",
-   "sha256": "687b13fb12ed45166f9b0b0cc2b3556c8ef6911a51621efa2d59be780c92c49a",
-   "note": "U8 B079.1 frame f022, beat-local 3.000 s: shared U8 library (lib-origin, lib-origin-halo, lib-thirteen, lib-concept-burst n170, growth max 1.00) rendered from u08_camera_path.json sample_beat(B079.1, 3.000) by u08_render_core (Blender 4.2 Cycles 960x540 10 spp denoise), lettered U7 handover tag style (named man/king/music per v36 P2), 1280x720 JPEG q92"
-  },
-  "u08-b0791-f023": {
-   "src": "assets/unit-08/b079.1/f023.jpg",
-   "sha256": "80ffbec99dd03ba86915ab401a0ffb081898bf231ac58f87fc34f52ed0028999",
-   "note": "U8 B079.1 frame f023, beat-local 3.125 s: shared U8 library (lib-origin, lib-origin-halo, lib-thirteen, lib-concept-burst n170, growth max 1.00) rendered from u08_camera_path.json sample_beat(B079.1, 3.125) by u08_render_core (Blender 4.2 Cycles 960x540 10 spp denoise), lettered U7 handover tag style (named man/king/music per v36 P2), 1280x720 JPEG q92"
-  },
-  "u08-b0791-f024": {
-   "src": "assets/unit-08/b079.1/f024.jpg",
-   "sha256": "3ba00d0ebbbfad82efcd56bab017b78203a17db61877c704bd22a11abac33fef",
-   "note": "U8 B079.1 frame f024, beat-local 3.250 s: shared U8 library (lib-origin, lib-origin-halo, lib-thirteen, lib-concept-burst n170, growth max 1.00) rendered from u08_camera_path.json sample_beat(B079.1, 3.250) by u08_render_core (Blender 4.2 Cycles 960x540 10 spp denoise), lettered U7 handover tag style (named man/king/music per v36 P2), 1280x720 JPEG q92"
-  },
-  "u08-b0791-f025": {
-   "src": "assets/unit-08/b079.1/f025.jpg",
-   "sha256": "19eb91f328afe46a88bb2b1bc2c3e2b6a12a88f6087e23584126cf0cc473e684",
-   "note": "U8 B079.1 frame f025, beat-local 3.375 s: shared U8 library (lib-origin, lib-origin-halo, lib-thirteen, lib-concept-burst n170, growth max 1.00) rendered from u08_camera_path.json sample_beat(B079.1, 3.375) by u08_render_core (Blender 4.2 Cycles 960x540 10 spp denoise), lettered U7 handover tag style (named man/king/music per v36 P2), 1280x720 JPEG q92"
-  },
-  "u08-b0791-f026": {
-   "src": "assets/unit-08/b079.1/f026.jpg",
-   "sha256": "a4e3fd7b78f6bb986363b388b05fe22c668bc43ec9812ef506a230a0e431ff7e",
-   "note": "U8 B079.1 frame f026, beat-local 3.500 s: shared U8 library (lib-origin, lib-origin-halo, lib-thirteen, lib-concept-burst n170, growth max 1.00) rendered from u08_camera_path.json sample_beat(B079.1, 3.500) by u08_render_core (Blender 4.2 Cycles 960x540 10 spp denoise), lettered U7 handover tag style (named man/king/music per v36 P2), 1280x720 JPEG q92"
-  },
-  "u08-b0791-f027": {
-   "src": "assets/unit-08/b079.1/f027.jpg",
-   "sha256": "e1559e33e03eab4d28ac973a5edf8c229f9f598f9488c596dc35d8ba37a3ab04",
-   "note": "U8 B079.1 frame f027, beat-local 3.625 s: shared U8 library (lib-origin, lib-origin-halo, lib-thirteen, lib-concept-burst n170, growth max 1.00) rendered from u08_camera_path.json sample_beat(B079.1, 3.625) by u08_render_core (Blender 4.2 Cycles 960x540 10 spp denoise), lettered U7 handover tag style (named man/king/music per v36 P2), 1280x720 JPEG q92"
-  },
-  "u08-b0791-f028": {
-   "src": "assets/unit-08/b079.1/f028.jpg",
-   "sha256": "80494d5a93e31d515f842533c51664e403aa7f219cf4c6b282e8a7c9f063c4d9",
-   "note": "U8 B079.1 frame f028, beat-local 3.750 s: shared U8 library (lib-origin, lib-origin-halo, lib-thirteen, lib-concept-burst n170, growth max 1.00) rendered from u08_camera_path.json sample_beat(B079.1, 3.750) by u08_render_core (Blender 4.2 Cycles 960x540 10 spp denoise), lettered U7 handover tag style (named man/king/music per v36 P2), 1280x720 JPEG q92"
-  },
-  "u08-b0791-f029": {
-   "src": "assets/unit-08/b079.1/f029.jpg",
-   "sha256": "bce06a7b2ae6810b125f4017d8c30f461de77ca2fe8e03486391cc8bac29fc40",
-   "note": "U8 B079.1 frame f029, beat-local 3.875 s: shared U8 library (lib-origin, lib-origin-halo, lib-thirteen, lib-concept-burst n170, growth max 1.00) rendered from u08_camera_path.json sample_beat(B079.1, 3.875) by u08_render_core (Blender 4.2 Cycles 960x540 10 spp denoise), lettered U7 handover tag style (named man/king/music per v36 P2), 1280x720 JPEG q92"
-  },
-  "u08-b0791-f030": {
-   "src": "assets/unit-08/b079.1/f030.jpg",
-   "sha256": "337d6da7d119ca5a3f9a6bf25f0de38b90842cdb056c0caa751394a75c705039",
-   "note": "U8 B079.1 frame f030, beat-local 4.000 s: shared U8 library (lib-origin, lib-origin-halo, lib-thirteen, lib-concept-burst n170, growth max 1.00) rendered from u08_camera_path.json sample_beat(B079.1, 4.000) by u08_render_core (Blender 4.2 Cycles 960x540 10 spp denoise), lettered U7 handover tag style (named man/king/music per v36 P2), 1280x720 JPEG q92"
-  },
-  "u08-b0791-f031": {
-   "src": "assets/unit-08/b079.1/f031.jpg",
-   "sha256": "cf47bf671259a1341b57683c1e946a7111c26759406152ab612eec3e825afcf0",
-   "note": "U8 B079.1 frame f031, beat-local 4.125 s: shared U8 library (lib-origin, lib-origin-halo, lib-thirteen, lib-concept-burst n170, growth max 1.00) rendered from u08_camera_path.json sample_beat(B079.1, 4.125) by u08_render_core (Blender 4.2 Cycles 960x540 10 spp denoise), lettered U7 handover tag style (named man/king/music per v36 P2), 1280x720 JPEG q92"
-  },
-  "u08-b0791-f032": {
-   "src": "assets/unit-08/b079.1/f032.jpg",
-   "sha256": "7e681c4a1908bb6b6afcceeaaecd8ac6625815445966746616e700515c5dad48",
-   "note": "U8 B079.1 frame f032, beat-local 4.250 s: shared U8 library (lib-origin, lib-origin-halo, lib-thirteen, lib-concept-burst n170, growth max 1.00) rendered from u08_camera_path.json sample_beat(B079.1, 4.250) by u08_render_core (Blender 4.2 Cycles 960x540 10 spp denoise), lettered U7 handover tag style (named man/king/music per v36 P2), 1280x720 JPEG q92"
-  },
-  "u08-b0791-f033": {
-   "src": "assets/unit-08/b079.1/f033.jpg",
-   "sha256": "65a781314573e3bbaec887f65e53ad5f445368ebba18b722299d062213e2c4dd",
-   "note": "U8 B079.1 frame f033, beat-local 4.375 s: shared U8 library (lib-origin, lib-origin-halo, lib-thirteen, lib-concept-burst n170, growth max 1.00) rendered from u08_camera_path.json sample_beat(B079.1, 4.375) by u08_render_core (Blender 4.2 Cycles 960x540 10 spp denoise), lettered U7 handover tag style (named man/king/music per v36 P2), 1280x720 JPEG q92"
-  },
-  "u08-b0791-f034": {
-   "src": "assets/unit-08/b079.1/f034.jpg",
-   "sha256": "4846689962d0d47a0ebfe747ae9a3da59bc8b2713b675471519480491f81b08a",
-   "note": "U8 B079.1 frame f034, beat-local 4.500 s: shared U8 library (lib-origin, lib-origin-halo, lib-thirteen, lib-concept-burst n170, growth max 1.00) rendered from u08_camera_path.json sample_beat(B079.1, 4.500) by u08_render_core (Blender 4.2 Cycles 960x540 10 spp denoise), lettered U7 handover tag style (named man/king/music per v36 P2), 1280x720 JPEG q92"
-  },
-  "u08-b0791-f035": {
-   "src": "assets/unit-08/b079.1/f035.jpg",
-   "sha256": "268fd72a33ba931f1cf89b8b7d7a0f7c4ce85637b33ead15c2f8bb735619f33e",
-   "note": "U8 B079.1 frame f035, beat-local 4.625 s: shared U8 library (lib-origin, lib-origin-halo, lib-thirteen, lib-concept-burst n170, growth max 1.00) rendered from u08_camera_path.json sample_beat(B079.1, 4.625) by u08_render_core (Blender 4.2 Cycles 960x540 10 spp denoise), lettered U7 handover tag style (named man/king/music per v36 P2), 1280x720 JPEG q92"
-  },
   "u08-b0793-burst-p5": {
    "src": "assets/unit-08/b079.3/burst-p5.png",
    "sha256": "955962a49805d8bf25384e5d1efb35ebd899668e334075e255093fd498241e1f",
@@ -8268,6 +10666,176 @@
    "src": "assets/unit-08/b079.4/note-one-point.png",
    "sha256": "8f87be6ff12068c799fba7586b234a7f427e76bca50628221b7e972f5c057973",
    "note": "U8 B079.4 P9 note card layer: lib-tag-card style note (image kind), alpha render 1280x720 Cycles 10spp from shared library + u08_camera_path anchor; JSON node carries camera/opacity (R-SYSTEM extracted asset, swappable)"
+  },
+  "u08-b0791-origin-k0": {
+   "src": "assets/unit-08/b079.1/b0791-origin-k0.png",
+   "sha256": "88a9ebce1c535090aa557de485a5aa63413e3c0674a53d2478c112e41fbcce9a",
+   "note": "U8 P1 layer: lib-origin+lib-origin-halo, alpha render 1280x720 Cycles 10spp from shared library + u08_camera_path anchor; JSON node carries camera/opacity (R-SYSTEM extracted asset, swappable)"
+  },
+  "u08-b0791-thirteen-k0": {
+   "src": "assets/unit-08/b079.1/b0791-thirteen-k0.png",
+   "sha256": "e72cb285f1a1f6619ec077ccd1ebdcd8da3f66aabfea043274e9e1b41e8aa1f9",
+   "note": "U8 P1 layer: lib-thirteen(k1), alpha render 1280x720 Cycles 10spp from shared library + u08_camera_path anchor; JSON node carries camera/opacity (R-SYSTEM extracted asset, swappable)"
+  },
+  "u08-b0791-origin-k1": {
+   "src": "assets/unit-08/b079.1/b0791-origin-k1.png",
+   "sha256": "b80debe68bf3ba28fcba26222a88a3b68a8e8f55cf8b91ffe78e7a3a7ab7d3d0",
+   "note": "U8 P2 layer: lib-origin+lib-origin-halo, alpha render 1280x720 Cycles 10spp from shared library + u08_camera_path anchor; JSON node carries camera/opacity (R-SYSTEM extracted asset, swappable)"
+  },
+  "u08-b0791-thirteen-k1": {
+   "src": "assets/unit-08/b079.1/b0791-thirteen-k1.png",
+   "sha256": "6dc3537f22285e0fc3df7a0f3f7fc18806f5ce82c19c1f69b3d76935511e6f9e",
+   "note": "U8 P2 layer: lib-thirteen(k1), alpha render 1280x720 Cycles 10spp from shared library + u08_camera_path anchor; JSON node carries camera/opacity (R-SYSTEM extracted asset, swappable)"
+  },
+  "u08-b0791-burst-k1": {
+   "src": "assets/unit-08/b079.1/b0791-burst-k1.png",
+   "sha256": "7f858e6974493c81a9ff5f5b9a6695d1c3529e2a084ebfb0aeb967fff2f7c9f0",
+   "note": "U8 P2 layer: lib-concept-burst(n170), alpha render 1280x720 Cycles 10spp from shared library + u08_camera_path anchor; JSON node carries camera/opacity (R-SYSTEM extracted asset, swappable)"
+  },
+  "u08-b0791-origin-k2": {
+   "src": "assets/unit-08/b079.1/b0791-origin-k2.png",
+   "sha256": "1baf0f8e87455c74a20c337814858b64d45cbd87319f32d2453556202168fea5",
+   "note": "U8 P2 layer: lib-origin+lib-origin-halo, alpha render 1280x720 Cycles 10spp from shared library + u08_camera_path anchor; JSON node carries camera/opacity (R-SYSTEM extracted asset, swappable)"
+  },
+  "u08-b0791-thirteen-k2": {
+   "src": "assets/unit-08/b079.1/b0791-thirteen-k2.png",
+   "sha256": "dec7c4c649ea64628a78b85a1b7fb96b1be76e0a8ccbf351bb58ddce9fea2bf0",
+   "note": "U8 P2 layer: lib-thirteen(k1), alpha render 1280x720 Cycles 10spp from shared library + u08_camera_path anchor; JSON node carries camera/opacity (R-SYSTEM extracted asset, swappable)"
+  },
+  "u08-b0791-burst-k2": {
+   "src": "assets/unit-08/b079.1/b0791-burst-k2.png",
+   "sha256": "25a762404401e1688bb8e663e159ba062d2730aa4fed5162c50eb431a1b7b440",
+   "note": "U8 P2 layer: lib-concept-burst(n170), alpha render 1280x720 Cycles 10spp from shared library + u08_camera_path anchor; JSON node carries camera/opacity (R-SYSTEM extracted asset, swappable)"
+  },
+  "u08-b0792-origin-k0": {
+   "src": "assets/unit-08/b079.2/b0792-origin-k0.png",
+   "sha256": "7fe0d725225f2c279fa19682c71bd854eb5103ad2ed0654cdf33e483c943eee7",
+   "note": "U8 P2/P3 seam layer: lib-origin+lib-origin-halo, alpha render 1280x720 Cycles 10spp from shared library + u08_camera_path anchor; JSON node carries camera/opacity (R-SYSTEM extracted asset, swappable)"
+  },
+  "u08-b0792-thirteen-k0": {
+   "src": "assets/unit-08/b079.2/b0792-thirteen-k0.png",
+   "sha256": "133268059b17d297baa6709995aa30c20b369312c27cd87911adf6b67c8346fd",
+   "note": "U8 P2/P3 seam layer: lib-thirteen(k1), alpha render 1280x720 Cycles 10spp from shared library + u08_camera_path anchor; JSON node carries camera/opacity (R-SYSTEM extracted asset, swappable)"
+  },
+  "u08-b0792-burst-k0": {
+   "src": "assets/unit-08/b079.2/b0792-burst-k0.png",
+   "sha256": "62cf683be026bf786e2f569fb344e7922c23f920c4245ea22d0e583cc256c731",
+   "note": "U8 P2/P3 seam layer: lib-concept-burst(n170), alpha render 1280x720 Cycles 10spp from shared library + u08_camera_path anchor; JSON node carries camera/opacity (R-SYSTEM extracted asset, swappable)"
+  },
+  "u08-b0792-origin-k1": {
+   "src": "assets/unit-08/b079.2/b0792-origin-k1.png",
+   "sha256": "60a77c0da43d3d54601f32583a8c9e2b3adee550208d7d87feb70f888f49217f",
+   "note": "U8 P3 layer: lib-origin+lib-origin-halo, alpha render 1280x720 Cycles 10spp from shared library + u08_camera_path anchor; JSON node carries camera/opacity (R-SYSTEM extracted asset, swappable)"
+  },
+  "u08-b0792-thirteen-k1": {
+   "src": "assets/unit-08/b079.2/b0792-thirteen-k1.png",
+   "sha256": "a8298756efb4a86390bcd0eaf733b34d024a907fc03f3555fc5c11f91afcf287",
+   "note": "U8 P3 layer: lib-thirteen(k0.9), alpha render 1280x720 Cycles 10spp from shared library + u08_camera_path anchor; JSON node carries camera/opacity (R-SYSTEM extracted asset, swappable)"
+  },
+  "u08-b0792-burst-k1": {
+   "src": "assets/unit-08/b079.2/b0792-burst-k1.png",
+   "sha256": "c75dc986196a8691483f8d987d78b283cfed24fb542a182e19bade37035b0861",
+   "note": "U8 P3 layer: lib-concept-burst(n430), alpha render 1280x720 Cycles 10spp from shared library + u08_camera_path anchor; JSON node carries camera/opacity (R-SYSTEM extracted asset, swappable)"
+  },
+  "u08-b0792-origin-k2": {
+   "src": "assets/unit-08/b079.2/b0792-origin-k2.png",
+   "sha256": "7e2fe66caa1e67e201227808a1832d2bb1292651a00724c47ba4584a582fdcf1",
+   "note": "U8 P4 layer: lib-origin+lib-origin-halo, alpha render 1280x720 Cycles 10spp from shared library + u08_camera_path anchor; JSON node carries camera/opacity (R-SYSTEM extracted asset, swappable)"
+  },
+  "u08-b0792-thirteen-k2": {
+   "src": "assets/unit-08/b079.2/b0792-thirteen-k2.png",
+   "sha256": "8041ef93710f601e5dafd68c120c76710f217db08b7b93b36725fe28d61c4b28",
+   "note": "U8 P4 layer: lib-thirteen(k0.8), alpha render 1280x720 Cycles 10spp from shared library + u08_camera_path anchor; JSON node carries camera/opacity (R-SYSTEM extracted asset, swappable)"
+  },
+  "u08-b0792-burst-k2": {
+   "src": "assets/unit-08/b079.2/b0792-burst-k2.png",
+   "sha256": "a90b5406d1db2f56a6f336611be393e0fe1185e2c5f56e66b0ef5b9f85e48881",
+   "note": "U8 P4 layer: lib-concept-burst(n720,r0.012,st1.25), alpha render 1280x720 Cycles 10spp from shared library + u08_camera_path anchor; JSON node carries camera/opacity (R-SYSTEM extracted asset, swappable)"
+  },
+  "u08-b0792-shell-k2": {
+   "src": "assets/unit-08/b079.2/b0792-shell-k2.png",
+   "sha256": "83feae267163b255f6b2358313cb70e0baee351e6ddf357fdfab09b2828c318b",
+   "note": "U8 P4 layer: lib-sphere-dots(raw,step2,st2.4,glow0.15), alpha render 1280x720 Cycles 10spp from shared library + u08_camera_path anchor; JSON node carries camera/opacity (R-SYSTEM extracted asset, swappable)"
+  },
+  "u08-b0792-note-same-length": {
+   "src": "assets/unit-08/b079.2/u08-note-same-length.png",
+   "sha256": "bb045bb1cb5953eed4918560bad226c419b95f435c900240d4bb6df431035f59",
+   "note": "U8 P3 note card: lib-tag-card style note (image kind), PIL card in lib-tag-card style; JSON node carries position/opacity (R-SYSTEM extracted asset, swappable)"
+  },
+  "u08-b0792-note-shell-tips": {
+   "src": "assets/unit-08/b079.2/u08-note-shell-tips.png",
+   "sha256": "c1d2caa1eeb8c1ac8fa64c0ee5164da875ec164756e78d07bb15ee3315e89a92",
+   "note": "U8 P4 note card: lib-tag-card style note (image kind), PIL card in lib-tag-card style; JSON node carries position/opacity (R-SYSTEM extracted asset, swappable)"
+  },
+  "u08-b079-tag-size": {
+   "src": "assets/unit-08/b079.1/u08-tag-size.png",
+   "sha256": "1eb261731a4259769b29aaa7aeff8da8c23f6a274bf2f0f03acadebca9f40571",
+   "note": "lib-tag-card word card \"size\" (image kind, U7 sans C2), 2D node pinned to projected 3D arrow tip"
+  },
+  "u08-b079-tag-stone": {
+   "src": "assets/unit-08/b079.1/u08-tag-stone.png",
+   "sha256": "cf1fc69d60fb2373c54487f68592b2bce67e6f2a1e0692c26dcda764237dc239",
+   "note": "lib-tag-card word card \"stone\" (image kind, U7 sans C2), 2D node pinned to projected 3D arrow tip"
+  },
+  "u08-b079-tag-speed": {
+   "src": "assets/unit-08/b079.1/u08-tag-speed.png",
+   "sha256": "e84c84febbdfecf991f6b3c2bfdf72c0cd30cc2c154422b5bfded3c75a54dbf3",
+   "note": "lib-tag-card word card \"speed\" (image kind, U7 sans C2), 2D node pinned to projected 3D arrow tip"
+  },
+  "u08-b079-tag-sport": {
+   "src": "assets/unit-08/b079.1/u08-tag-sport.png",
+   "sha256": "f98aa22f75a74b50fc7c72f69c5711c4fe453ca554344378bfc1ea3456b8610d",
+   "note": "lib-tag-card word card \"sport\" (image kind, U7 sans C2), 2D node pinned to projected 3D arrow tip"
+  },
+  "u08-b079-tag-age": {
+   "src": "assets/unit-08/b079.1/u08-tag-age.png",
+   "sha256": "68ba469ff0786870a6035a0bd0db7f861a4bef75c1538323571dcb2ddc150498",
+   "note": "lib-tag-card word card \"age\" (image kind, U7 sans C2), 2D node pinned to projected 3D arrow tip"
+  },
+  "u08-b079-tag-wood": {
+   "src": "assets/unit-08/b079.1/u08-tag-wood.png",
+   "sha256": "41410419ef7c1ebb59a8adb2d56ced995ad3ac96c5350c4cda38b0f79dca713a",
+   "note": "lib-tag-card word card \"wood\" (image kind, U7 sans C2), 2D node pinned to projected 3D arrow tip"
+  },
+  "u08-b079-tag-transport": {
+   "src": "assets/unit-08/b079.1/u08-tag-transport.png",
+   "sha256": "97714f8a43197036353b4ee58d0743006774d8937252066f452f0e3ea462f636",
+   "note": "lib-tag-card word card \"transport\" (image kind, U7 sans C2), 2D node pinned to projected 3D arrow tip"
+  },
+  "u08-b079-tag-patrol": {
+   "src": "assets/unit-08/b079.1/u08-tag-patrol.png",
+   "sha256": "78c8fa3d9b6add1ed5c6639f4b1c460ffa6920d5e480ad22c280a2ca69377074",
+   "note": "lib-tag-card word card \"patrol\" (image kind, U7 sans C2), 2D node pinned to projected 3D arrow tip"
+  },
+  "u08-b079-tag-brick": {
+   "src": "assets/unit-08/b079.1/u08-tag-brick.png",
+   "sha256": "92bee12aea4f883d5b0dd57a2ce728b0b418a5bc7e5d9fc9da7c386871a4e04c",
+   "note": "lib-tag-card word card \"brick\" (image kind, U7 sans C2), 2D node pinned to projected 3D arrow tip"
+  },
+  "u08-b079-tag-house": {
+   "src": "assets/unit-08/b079.1/u08-tag-house.png",
+   "sha256": "288d01946c2dd8dcb89274970f80b15b226f96fc4fff65359a6a661b8328556d",
+   "note": "lib-tag-card word card \"house\" (image kind, U7 sans C2), 2D node pinned to projected 3D arrow tip"
+  },
+  "u08-b079-tag-boats": {
+   "src": "assets/unit-08/b079.1/u08-tag-boats.png",
+   "sha256": "00bc95e3255951a9c2d02d49019e97502df4de1b8d12585bc4aa0617d98447b1",
+   "note": "lib-tag-card word card \"boats\" (image kind, U7 sans C2), 2D node pinned to projected 3D arrow tip"
+  },
+  "u08-b079-tag-man": {
+   "src": "assets/unit-08/b079.1/u08-tag-man.png",
+   "sha256": "b011b4956b0f7b31e7dc82a684130ea44b9382b5127a5616c4a229a19a78c478",
+   "note": "lib-tag-card word card \"man\" (image kind, U7 sans C2), 2D node pinned to projected 3D arrow tip"
+  },
+  "u08-b079-tag-king": {
+   "src": "assets/unit-08/b079.1/u08-tag-king.png",
+   "sha256": "c30c3cf75cca5e11fe05071618deea56e65cce7525a3cda90456f614584da3a8",
+   "note": "lib-tag-card word card \"king\" (image kind, U7 sans C2), 2D node pinned to projected 3D arrow tip"
+  },
+  "u08-b079-tag-music": {
+   "src": "assets/unit-08/b079.1/u08-tag-music.png",
+   "sha256": "2496ac528c1554a71fde9781d8dd8943f42c0b27523ecc3cec7038bf0cb6a795",
+   "note": "lib-tag-card word card \"music\" (image kind, U7 sans C2), 2D node pinned to projected 3D arrow tip"
   }
  },
  "audio_runs": {
