@@ -1,0 +1,46 @@
+[
+ {
+  "job_id": "MANIFESTO-1811",
+  "author": "ravi",
+  "files": [
+   "hq/TIME_LEDGER_HISTORY.jsonl",
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "manifesto 18:00 streams + time ledger + asks",
+  "enqueued_at": 1797721950.4689536
+ },
+ {
+  "job_id": "SWEEP-1859",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261219-1846-resp.md",
+   "hq/lane_wakeup/Context/20261219-1846.md",
+   "hq/lane_wakeup/Production/20261219-1847-resp.md",
+   "hq/lane_wakeup/Production/20261219-1847.md",
+   "hq/team_ravi/context-20261219-1855__context__1855.md",
+   "hq/team_ravi/production-20261219-1856__production__1856.md",
+   "plan/DESIGN_LOG.md",
+   "plan/DEVIATION_TOP10.md",
+   "plan/DEVIATION_TOP10_ravi.md",
+   "plan/GLOSSARY.md",
+   "plan/LIFECYCLE_GAPS.md",
+   "plan/deviation_queue.json",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 169,
+  "lines_removed": 53,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 13 drifted text files"
+ }
+]

@@ -646,10 +646,10 @@
    "source": "decided 2026-12-15 01:08",
    "where": "context/video.json -> muse/section-zero-polish:section-zero/muse-polish/system/scenes/section-zero-b001-035.final.json",
    "status": "IMPLEMENTED",
-   "evidence": "context/video.json:2 schema video-root/1, :15 live root, :57 units U1-U14; core/jobs/build_gate.py:238 check_video --video real run PASS 75 pointers exist on branches, selftest 18/18; core/jobs/live_verify.py:129 load_video_root resolves live root from context/video.json, CONFIG must match, selftest 12/12; muse-scene/2 root is the video level per Ravi ruling 2026-12-19",
+   "evidence": "2026-12-19 18:36 fresh git sz-jobs 8fd8767d232: context/video.json landed, gates read it bf4a1aa26ff (build_gate --video pointer check 75 pointers, live_verify resolves live root), selftests 18/18+12/12; sz-next video.json + polish film/video.json present",
    "aliases": "",
    "id": "C050",
-   "last_checked": "2026-12-19T18:08",
+   "last_checked": "2026-12-19T18:47",
    "last_checked_by": "ravi r-2552"
   },
   {
@@ -2250,8 +2250,8 @@
    "definition": "The exact skill version is pinned when a job is claimed.",
    "source": "D18",
    "where": "lane_wake inj_skill",
-   "status": "IMPLEMENTED",
-   "evidence": "rechecked 2026-12-19 10:36 fresh git 00ae525417 (glossary_link since 14:42Z no failures, PIPELINE.md stale 11:54Z claimable2 noema/0 ravi awaiting3 stars58/505, no new Hadi msg HADI_SHARED last 22:41, C208 anchor hole noted n-3155), status holds; rechecked 2026-12-19 11:36 fresh git ba506564f6 (glossary_link since 15:36Z no failures, PIPELINE.md stale 11:54Z claimable2 noema/0 ravi awaiting3 stars58/505, no new Hadi message in HADI_SHARED), status holds; rechecked 2026-12-19 16:36 fresh git 4925b26897d (glossary_link since 20:36Z no failures, demand ready 0+0 running 0/0 waiting-review 4+4 stars 58, census 16:33 Ravi 16 whole-video 27.2%), status holds",
+   "status": "PARTIAL",
+   "evidence": "GAPS-1836 2026-12-19 18:36: skill_sha/style_sha string-checked only at write(), planted skill_sha=banana landed pre-fix (census 1271, skill_sha 831 64-hex); write() sha-pin gate added, landing unverified",
    "aliases": "",
    "id": "C163",
    "spec_rules": [
@@ -2260,7 +2260,7 @@
    "spec_prove": {
     "R-32": "skill_sha non-empty+equal"
    },
-   "last_checked": "2026-12-19T16:40"
+   "last_checked": "2026-12-19T18:50"
   },
   {
    "term": "Style examples injection",
@@ -6285,14 +6285,15 @@
    "definition": "Before minting, launching, building or reporting, settle the objectively correct form first: inputs exist and pass, one owner, the gate blocking the known flaw already in place, output moves finished jobs or stars. If it cannot be made right yet, do not make it; fix the cause first. Fewer, finished, correct things beat many started ones. Persona, soul and identity carry the rule.",
    "source": "Hadi 2026-12-17 16:56 (r-2001): \"Update your fucking persona soul and identity file... Do the things in the first time right the in the first time in the most objectively correct way. Stop fucking producing garbage to fix later.\"",
    "where": "SOUL.md/IDENTITY.md/AGENTS.md; mint/launch/report gates",
-   "status": "DESCRIBED-ONLY",
-   "evidence": "2026-12-19 16:36 fresh git 4925b26897d: no right-first-time gate sampled; ready 0 running 0 waiting-review 8; stays DESCRIBED-ONLY",
+   "status": "IMPLEMENTED",
+   "evidence": "2026-12-19 18:36 fresh git sz-jobs 8fd8767d232: core/jobs/right_first_time.py landed f62becd5361+2c94fc95b4b, selftest 14/14, readiness/batch_gate refuse CLAIMABLE without inputs+owner+critique>=2+flaw-condition",
    "aliases": "",
    "id": "C446",
    "spec_rules": [
     "R-106"
    ],
-   "last_checked": "2026-12-19T16:40"
+   "last_checked": "2026-12-19T18:48",
+   "last_checked_by": "ravi r-2553"
   },
   {
    "term": "Clear every blocked object continuously",
@@ -6515,7 +6516,8 @@
    "aliases": "",
    "id": "C460",
    "spec_rules": [
-    "R-123"
+    "R-123",
+    "R-144"
    ],
    "last_checked": "2026-12-19T16:40"
   },
@@ -6565,7 +6567,8 @@
    "spec_rules": [
     "R-126",
     "R-133",
-    "R-136"
+    "R-136",
+    "R-146"
    ],
    "last_checked": "2026-12-19T16:40"
   },
@@ -6786,13 +6789,13 @@
    "source": "Hadi 2026-12-19 17:19 'Pass Unit 8 at 80, start Unit 9'; 17:22 build rule",
    "where": "video_build STATUS; staging JSON; shared asset registry",
    "status": "PARTIAL",
-   "evidence": "2026-12-19 17:36 dashboard census: beats built 73/83 passed 0/83, U8 v31 stamped 80; no checkpoint/early-watch gate in fresh git 8e94c987826",
+   "evidence": "2026-12-19 18:36 fresh git sz-jobs 8fd8767d232: core/jobs/build_gate.py landed fefccebf67f (beat-scene-unit cover, shared asset id+path+sha pin, CP1-CP4 evidence claims), selftest 18/18; beats passed 39/83, checkpoints/early-watch not yet all claimed, stays PARTIAL",
    "aliases": [],
    "id": "C477",
    "spec_rules": [
     "R-141"
    ],
-   "last_checked": "2026-12-19"
+   "last_checked": "2026-12-19T18:47"
   },
   {
    "term": "Build into the live page; live always playable",
@@ -6802,11 +6805,28 @@
    "source": "Hadi 2026-12-19 17:29 'We already have a live page' / 'Build into it'",
    "where": "sz-next → muse/section-zero-polish publish; live URL capture",
    "status": "PARTIAL",
-   "evidence": "2026-12-19 17:36: rule in AGENTS/memory, beats passed 0/83 so nothing yet published under it; no live-capture gate sampled in fresh git 8e94c987826",
+   "evidence": "2026-12-19 18:36 fresh git sz-jobs 8fd8767d232 polish cac05d6c46e: core/jobs/live_verify.py landed fefccebf67f+bf4a1aa26ff (live CONFIG vs context/video.json, expected ids in served scene, --early notice), selftest 12/12; BUT live still serves Dec-14 cut, reviewed U1/U2 unpublished (Hadi 18:32), stays PARTIAL",
    "aliases": [],
    "id": "C478",
    "spec_rules": [
-    "R-142"
+    "R-142",
+    "R-145"
+   ],
+   "last_checked": "2026-12-19T18:47"
+  },
+  {
+   "term": "Scorers judge against Hadi's description, not our structure",
+   "level": "system",
+   "group": "unit PDFs",
+   "definition": "Every unit PDF scorer checks the draft against Hadi's own description of that unit (per-unit HADI_DESCRIPTION) plus the approved collection; a scorer pass on a draft Hadi would call completely different is a scorer fault. Current unit is consolidated/stabilized before the next unit's PDF work expands.",
+   "source": "Hadi 2026-12-19 18:27 'The unit 10 PDF is completely garbage... completely different than what I've described... finish and stabilize unit nine before we do too much on unit 10'; 18:29 'Unit nine needs to be consolidated before we do the unit 10'",
+   "where": "plans/context/units/unit-NN/HADI_DESCRIPTION.md; PDF scorer briefs/verdicts; mint gate for next-unit PDF work",
+   "status": "PARTIAL",
+   "evidence": "2026-12-19 18:36 fresh git sz-jobs 8fd8767d232: no HADI_DESCRIPTION.md landed for any unit (ls-tree context/units), U10 v2 scorer 91/81 vs Hadi <10, U10/U11 paused by main, U9 sole PDF focus; no scorer gate sampled",
+   "aliases": [],
+   "id": "C479",
+   "spec_rules": [
+    "R-143"
    ],
    "last_checked": "2026-12-19"
   }

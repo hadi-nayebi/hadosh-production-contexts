@@ -1,13 +1,12 @@
 {
- "t": "2026-12-19T16:32-05:00",
- "source": "round37 re-rank; round36 DONE 0/10, C092 STUCK->IN PROGRESS (registry 76 entries U2-U5), Noema round-4 keep-order confirms 10/10, deviation 327/474 up 7, 0 closures",
+ "t": "2026-12-19T18:50-05:00",
+ "source": "round38 re-rank; round37 DONE 1/10 C050 IMPLEMENTED video.json landed 34f25d8ec09a, C260 refill, deviation 333/479 up 6, registry 882",
  "hadi_gated_excluded": [
   "C223",
   "C018"
  ],
  "queue": [
   "C173",
-  "C050",
   "C419",
   "C092",
   "C225",
