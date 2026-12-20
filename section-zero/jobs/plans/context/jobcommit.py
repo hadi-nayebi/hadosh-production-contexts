@@ -1804,6 +1804,33 @@ def inbox_batch_gate_errors(rels, existing=None, local_rels=None, contents=None,
             _c = _content(r)
             if _c is not None:
                 _cmap[PRE + r] = _c
+        # Rule 46 (C475/A-1480): unit lock enforcement at enqueue. Supply
+        # lock-record text (manifest copy via _cmap, else local, else
+        # landed) for every unit touched, so batch_gate can refuse a
+        # fake LOCKED record and direct edits to a locked unit without an
+        # A/B record; draft units (U1/U2 A/B era) pass untouched.
+        _ul_units = set()
+        for r in rels:
+            _m = re.search(r'(?:context/units/(unit-\d+)/|context/locks/(unit-\d+)\.)', r)
+            if _m:
+                _ul_units.add(_m.group(1) or _m.group(2))
+        if _ul_units:
+            _ul_ec = {}
+            for _u in sorted(_ul_units):
+                _lr = f'context/locks/{_u}.LOCK.json'
+                if PRE + _lr not in _cmap:
+                    _c = _content(_lr)
+                    if _c is not None:
+                        _cmap[PRE + _lr] = _c
+                if existing_contents is not None and _lr in existing_contents:
+                    _ul_ec[PRE + _lr] = existing_contents[_lr]
+                elif existing_contents is None:
+                    _old = _landed_content(_lr)
+                    if _old is not None:
+                        _ul_ec[PRE + _lr] = _old
+            mirror_errs += [e.replace(PRE, 'plans/') for e in
+                            bg.unit_lock_errs(manifest, _existing(), _cmap,
+                                              _ul_ec or None)]
         if _locks or _registries or any(r in _singleton_rels for r in rels):
             _ec = {}
             for r in _locks + _registries:

@@ -1,0 +1,26 @@
+session_id: prod-worker-20261220-0048-a1
+00:48:52 step 1 RUN date + ls OPS-LANE-WAKEUP.md lane_wake.py asks.py + ls Production lane_wakeup tail
+00:48:52 step 1 EXIT 0 stamp 20261220-0048; previous wake 0039 present, no 0039-resp
+00:49:00 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md (v15) + cat 20261220-0039.md + 20261220-0028-resp.md
+00:49:00 step 2 EXIT 0 0039 sealed ASSET-ADOPT test R20 pre-pause; F4/A-1602 graduation paused 00:42-00:44
+00:49:30 step 3 RUN read plans/AGENTS.md + plans/job_types/AGENTS.md
+00:49:30 step 3 EXIT 0 house rules read
+00:50:00 step 4 RUN python3 plans/core/jobs/lane_wake.py --help; python3 plans/hq/asks.py --help
+00:50:00 step 4 EXIT 0 --top previews candidates without claiming
+DECIDE preview with --top before --claim: graduation paused (Hadi 00:42-00:44) and A-135 picker test-claim flaw mean a blind --claim could claim a test round this lane must never pick
+00:50:10 step 5 RUN timeout 120 python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0048 --side ravi --run-kind production --top 10
+00:51:12 step 5 EXIT 0 resp-debt debt=6 oldest 20261218-0110; sole CANDIDATE PDF-SEGMENT-U5-ravi-REG14
+00:51:15 step 6 RUN grep front matter PDF-SEGMENT-U5-ravi-REG14.md
+00:51:15 step 6 EXIT 0 run_kind test, lifecycle CLAIMABLE, regression REG14 accept_output false — not production
+00:51:20 step 7 RUN python3 front-matter census plans/job_instances/*.md by lifecycle x run_kind
+00:51:25 step 7 EXIT 0 production CLAIMABLE 0 (DONE 267, HELD 8); CLAIMABLE total 1 test REG14; SUBMITTED 3 test; IN_REVIEW 6 test
+DECIDE picked none: no production instance claimable, sole candidate is a test regression round, graduation paused; claiming it would repeat A-135/A-1602. Production caught up, capacity to deliverable movement / owed reviews.
+00:51:25 step 8 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+00:51:25 step 8 EXIT 0 seen; lens communication
+00:51:30 step 9 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+00:51:30 step 9 EXIT 0 45 open, 44 REPEATED, newest A-1602
+00:51:40 step 10 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+00:51:47 step 10 EXIT 0 FETCH_HEAD b4e38d172f8 batch 00:49:06
+00:52:00 step 11 RUN write 20261220-0048.md + this session log; jobcommit TLDR-P0048
+00:52:00 step 11 EXIT 0 queued, see TLDR commit line
+SKIP 0 — no step skipped; --claim deliberately not run, DECIDE above is the reason

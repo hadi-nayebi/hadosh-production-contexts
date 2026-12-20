@@ -1,0 +1,89 @@
+[
+ {
+  "job_id": "TLDR-P0048",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261220-0048.md",
+   "hq/lane_wakeup/Production/20261220-0048.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 43,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 0048 picked none production caught up",
+  "enqueued_at": 1797745980.217963
+ },
+ {
+  "job_id": "C475-LOCKGATE-0052",
+  "author": "ravi",
+  "files": [
+   "context/jobcommit.py",
+   "core/jobs/batch_gate.py",
+   "core/jobs/unit_lock_gate.py"
+  ],
+  "deletes": [],
+  "lines_added": 317,
+  "lines_removed": 17,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C475/A-1480 unit lock gate rule46: refuse LOCKED unless PDF+JSON+assets 100%+Hadi stamp, locked-unit direct edits need A/B record; U1 draft 100x3 stamp missing, U2 json/assets blocked",
+  "enqueued_at": 1797746016.030843
+ },
+ {
+  "job_id": "SPEC-C476-0055",
+  "author": "ravi",
+  "files": [
+   "core/jobs/noema_route_check.py",
+   "core/jobs/supervision_check.py",
+   "hq/asks.py",
+   "hq/census/noema.json",
+   "jobs/ctx/SPEC-C476-0055.md"
+  ],
+  "deletes": [],
+  "lines_added": 329,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "fix",
+  "status": "done",
+  "what": "C476 noema_route_check gate + supervision wiring + asks NOEMA refusal + census stopped",
+  "enqueued_at": 1797746041.0094907
+ },
+ {
+  "job_id": "PRODHOLD-0045",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/PRODHOLD-0045.md"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "A-1597 closed with landed evidence 6a87fa2ca1a",
+  "enqueued_at": 1797746070.946236
+ },
+ {
+  "job_id": "SWEEP-0057",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261220-0048-resp.md",
+   "hq/team_ravi/production-20261220-0054__production__0054.md"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

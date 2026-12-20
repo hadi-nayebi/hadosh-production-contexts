@@ -2,7 +2,7 @@
 """asks.py — TLDR ASK ledger (Hadi 2026-12-16 17:56, D49; spec hq/ASK_CONTRACT.md).
 
 Append-only event ledger hq/asks.jsonl. Every scheduled TLDR job turns problems it
-cannot fix itself into asks for Ravi-main (MINT|WORKER|NOEMA|LANE|HADI), tagged with
+cannot fix itself into asks for Ravi-main (MINT|WORKER|LANE|HADI; NOEMA refused since 2026-12-19 16:42, Noema stopped, Ravi runs everything), tagged with
 the supervising responsibility that failed. Main closes an ask only with an action id.
 
   asks.py add --job J --kind K --resp R --what "..." --evidence "..." --concept C###|NEW:<term>  (required, strict)  -> A-<n>
@@ -28,7 +28,7 @@ import glob, json, os, re, subprocess, sys, statistics, tempfile
 from datetime import datetime, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-KINDS = ["MINT", "WORKER", "NOEMA", "LANE", "HADI"]
+KINDS = ["MINT", "WORKER", "LANE", "HADI"]  # NOEMA removed C476: Noema stopped 2026-12-19 16:42, Ravi runs everything incl. reviews
 RESPS = ["production", "growth", "communication", "allocation", "truth"]
 REPEAT_RUNS = 2
 WEASEL = re.compile(r"^\s*(noted|verifying|verify|will\b|will do|todo|later|ack|acknowledged|ok|looking|checking|tbd|pending)", re.I)
@@ -170,6 +170,9 @@ def norm(s):
 
 def cmd_add(job, kind, resp, what, evidence, concept=None):
     kind, resp = kind.upper(), resp.lower()
+    if kind == "NOEMA":
+        raise SystemExit("REFUSED kind NOEMA: Noema stopped 2026-12-19 "
+                         "16:42 (C476); route to a Ravi WORKER/LANE ask")
     if kind not in KINDS:
         raise SystemExit("REFUSED kind %s not in %s" % (kind, KINDS))
     if resp not in RESPS:

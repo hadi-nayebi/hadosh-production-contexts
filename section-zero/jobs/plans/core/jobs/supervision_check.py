@@ -115,6 +115,17 @@ def audit(state):
                           f"({reviewers} reviewers vs {builders} builders, "
                           "no self-review in recent instances)"))
 
+    waits = state.get("noema_waits")
+    if waits:
+        out.append((False, "incorrect: work waits on Noema (stopped "
+                           "2026-12-19 16:42, C476): "
+                           + "; ".join(waits[:3])
+                           + " -> fix: reassign to Ravi workers/lanes, "
+                             "noema_route_check.py must pass"))
+    elif waits is not None:
+        out.append((True, "correct: nothing waits on Noema "
+                          "(noema_route_check clean)"))
+
     earliest = state.get("earliest_unpassed_unit")
     ahead = [u for u in state.get("json_builder_units", [])
              if earliest and u > earliest + 1]
@@ -133,6 +144,11 @@ def audit(state):
 def collect(now=None):
     now = now or dt.datetime.now(dt.timezone.utc)
     state = {"lanes": {}, "self_reviews": []}
+    try:
+        import noema_route_check
+        state["noema_waits"] = noema_route_check.scan()
+    except Exception as e:
+        state["noema_waits"] = [f"noema_route_check unreadable: {e}"]
     cpath = os.path.join(PLANS, "hq", "census", "ravi.json")
     try:
         c = json.load(open(cpath))
@@ -226,12 +242,14 @@ def selftest():
                                  "picked_none_share": 0.8,
                                  "median_own_min": 1.0, "interval_min": 10}},
            "self_reviews": ["X-ravi-R1.md"],
+           "noema_waits": ["ask A-1: open NOEMA-kind ask"],
            "earliest_unpassed_unit": 3, "json_builder_units": [7]}
     lines = audit(bad)
     text = "\n".join(l for _, l in lines)
     assert all(not ok for ok, _ in lines), lines
     for needle in ("capacity 12", "starved", "pace", "maker reviewed",
-                   "story order", "unassigned", "census 300"):
+                   "story order", "unassigned", "census 300",
+                   "waits on Noema"):
         assert needle in text, needle
     assert text.count("-> fix:") == len(lines)
     good = {"census": {"working": 30, "builders": 18, "reviewers": 9,
@@ -240,7 +258,8 @@ def selftest():
             "lanes": {"Context": {"silence_min": 2, "wakes": 8,
                                   "picked_none_share": 0.1,
                                   "median_own_min": 2.0, "interval_min": 3}},
-            "self_reviews": [], "earliest_unpassed_unit": 3,
+            "self_reviews": [], "noema_waits": [],
+            "earliest_unpassed_unit": 3,
             "json_builder_units": [3, 4]}
     lines = audit(good)
     assert all(ok for ok, _ in lines), lines

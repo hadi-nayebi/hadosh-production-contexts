@@ -2349,7 +2349,7 @@ def flaw_registry_errs(paths, existing, contents, existing_contents=None):
 
 
 def unit_lock_errs(paths, existing, contents, existing_contents=None):
-    """Rule 45 (C475/A-1480): unit lock enforcement (unit_lock_gate.py).
+    """Rule 46 (C475/A-1480): unit lock enforcement (unit_lock_gate.py).
 
     Hadi 2026-12-19 16:18: a unit locks only at PDF+JSON+assets all 100%
     with his stamp, then changes only via A/B variant; U1/U2 at 95 are in
@@ -2363,7 +2363,7 @@ def unit_lock_errs(paths, existing, contents, existing_contents=None):
     lock records + unit files: mint/approve/pickup never pause (C439)."""
     mod = _load_sibling("unit_lock_gate")
     if mod is None:
-        return ["unit lock (rule 45): unit_lock_gate module unloadable"]
+        return ["unit lock (rule 46): unit_lock_gate module unloadable"]
     errs = []
     contents = contents or {}; existing_contents = existing_contents or {}
     pathset = {q for q in paths if isinstance(q, str)}
@@ -2375,24 +2375,24 @@ def unit_lock_errs(paths, existing, contents, existing_contents=None):
                 try:
                     locks[m.group(2)] = mod.load_record(text, q)
                 except Exception as e:
-                    errs.append(f"unit lock (rule 45): unreadable lock record {q}: {e}")
+                    errs.append(f"unit lock (rule 46): unreadable lock record {q}: {e}")
     for q in sorted(pathset):
         m = mod.LOCK_RX.search(q)
         if not m:
             continue
         text = contents.get(q)
         if text is None:
-            errs.append(f"unit lock (rule 45) unproven (no content given): {q}")
+            errs.append(f"unit lock (rule 46) unproven (no content given): {q}")
             continue
         try:
             rec = mod.load_record(text, q)
         except Exception as e:
-            errs.append(f"unit lock (rule 45): unreadable lock record {q}: {e}")
+            errs.append(f"unit lock (rule 46): unreadable lock record {q}: {e}")
             continue
         if rec.get("unit") != m.group(2):
-            errs.append(f"unit lock (rule 45): record unit {rec.get('unit')!r} "
+            errs.append(f"unit lock (rule 46): record unit {rec.get('unit')!r} "
                         f"!= path unit {m.group(2)}: {q}")
-        errs += [f"{e} (rule 45): {q}" for e in mod.lock_record_errs(rec)]
+        errs += [f"{e} (rule 46): {q}" for e in mod.lock_record_errs(rec)]
         old_text = existing_contents.get(q)
         if old_text is not None:
             try:
@@ -2400,7 +2400,7 @@ def unit_lock_errs(paths, existing, contents, existing_contents=None):
             except Exception:
                 old = None
             if old is not None and mod.is_locked(old) and not mod.is_locked(rec):
-                errs.append(f"unit lock (rule 45): unlocking landed locked "
+                errs.append(f"unit lock (rule 46): unlocking landed locked "
                             f"{m.group(2)} refused: {q}")
     ab_texts = [contents[q] for q in pathset
                 if mod.AB_PATH_RX.search(q) and contents.get(q) is not None]
@@ -2415,10 +2415,10 @@ def unit_lock_errs(paths, existing, contents, existing_contents=None):
                          if mod.LOCK_RX.search(x or "")
                          and mod.LOCK_RX.search(x).group(2) == unit]
             if lock_path:
-                errs.append(f"unit lock (rule 45) unproven (landed lock text "
+                errs.append(f"unit lock (rule 46) unproven (landed lock text "
                             f"not supplied for {unit}): {q}")
             continue
-        errs += [f"{e} (rule 45)" for e in mod.edit_errs([q], locks, ab_texts)]
+        errs += [f"{e} (rule 46)" for e in mod.edit_errs([q], locks, ab_texts)]
     return errs
 
 def shell_parse_errs(paths, existing, contents, existing_contents=None):
@@ -3654,7 +3654,7 @@ def selftest():
         _fr_ps, set(_fr_ps), _fr_up, _fr_old)); ok += 1  # upstream cascade exempt
 
 
-    # rule 45 (C475): locked record must prove 100%x3+stamp; locked unit
+    # rule 46 (C475): locked record must prove 100%x3+stamp; locked unit
     # direct edit refused, A/B record passes, draft unit editable.
     _ul_lock = "section-zero/jobs/plans/context/locks/unit-99.LOCK.json"
     _ul_full = {"unit": "unit-99", "status": "locked", "hadi_stamp": "msg-1",
@@ -3666,22 +3666,22 @@ def selftest():
                 "assets": [{"id": "a1", "sha256": "b" * 64,
                             "exists_sha_ok_now": True, "status": "review-pass"}]}
     _ul_unit = "section-zero/jobs/plans/context/units/unit-99/unit-99.json"
-    assert not any("rule 45" in e for e in validate(
+    assert not any("rule 46" in e for e in validate(
         [_ul_lock], set(), {_ul_lock: json.dumps(_ul_full)})); ok += 1
     _ul_bad = dict(_ul_full, hadi_stamp=None)
-    assert any("rule 45" in e for e in validate(
+    assert any("rule 46" in e for e in validate(
         [_ul_lock], set(), {_ul_lock: json.dumps(_ul_bad)})); ok += 1
-    assert any("rule 45" in e for e in validate(
+    assert any("rule 46" in e for e in validate(
         [_ul_unit], {_ul_lock}, {_ul_lock: json.dumps(_ul_full)})); ok += 1
     _ul_ab = "section-zero/jobs/plans/context/units/unit-99/ab_regions.json"
-    assert not any("rule 45" in e for e in validate(
+    assert not any("rule 46" in e for e in validate(
         [_ul_unit, _ul_ab], {_ul_lock},
         {_ul_lock: json.dumps(_ul_full),
          _ul_ab: '{"ab_regions": [{"unit": "unit-99"}]}'})); ok += 1
     _ul_draft = dict(_ul_full, status="draft", hadi_stamp=None)
-    assert not any("rule 45" in e for e in validate(
+    assert not any("rule 46" in e for e in validate(
         [_ul_unit], {_ul_lock}, {_ul_lock: json.dumps(_ul_draft)})); ok += 1
-    assert any("rule 45" in e for e in validate(
+    assert any("rule 46" in e for e in validate(
         [_ul_lock], {_ul_lock}, {_ul_lock: json.dumps(_ul_draft)},
         {_ul_lock: json.dumps(_ul_full)})); ok += 1  # unlock refused
 
