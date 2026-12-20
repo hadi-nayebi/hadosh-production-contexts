@@ -1,0 +1,50 @@
+[
+ {
+  "job_id": "TLDR-B1844",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/lane_wakeup/TestB/20261219-1837-resp.session.log",
+   "jobs/ctx/TLDR-B1844.md"
+  ],
+  "deletes": [],
+  "lines_added": 34,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 1837 resp cross-review REG53 DONE",
+  "enqueued_at": 1797724024.6993458
+ },
+ {
+  "job_id": "SWEEP-1947",
+  "author": "ravi",
+  "files": [
+   "context/video_build/verdicts/U4-B043-R7.md",
+   "context/video_build/verdicts/U4-B045-R7.md",
+   "hq/lane_wakeup/Production/20261219-1932-resp.md",
+   "hq/lane_wakeup/Production/20261219-1932.md",
+   "hq/team_ravi/production-20261219-1944__production__1944.md",
+   "plan/GLOSSARY.md",
+   "plan/LIFECYCLE_GAPS.md"
+  ],
+  "deletes": [],
+  "lines_added": 120,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "U4-B043-R7.md": [
+    0,
+    4223
+   ],
+   "U4-B045-R7.md": [
+    0,
+    4191
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 7 drifted text files"
+ }
+]
