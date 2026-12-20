@@ -1,0 +1,60 @@
+[
+ {
+  "job_id": "SYNC-MERGE-2016",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2018",
+  "author": "ravi",
+  "files": [
+   "context/locks/unit-01.LOCK.json",
+   "context/pusher.py",
+   "context/video_build/verdicts/U1-SCENE-R8.md",
+   "context/video_build/verdicts/U1-UNIT-R8.md",
+   "hq/lane_wakeup/Context/20261219-2000-resp.md",
+   "hq/lane_wakeup/Context/20261219-2000.md",
+   "hq/lane_wakeup/Context/20261219-2005.md",
+   "hq/lane_wakeup/Production/20261219-2003-resp.md",
+   "hq/lane_wakeup/Production/20261219-2003.md",
+   "hq/lane_wakeup/TestB/20261219-1958-resp.md",
+   "hq/lane_wakeup/TestB/20261219-1958.md",
+   "hq/lane_wakeup/TestB/20261219-2004-resp.md",
+   "hq/lane_wakeup/TestB/20261219-2004.md",
+   "hq/team_ravi/context-20261219-2005__context__2005.md",
+   "hq/team_ravi/context-20261219-2014__context__2014.md",
+   "hq/team_ravi/manifesto-20261219-2005__manifesto__2005.md",
+   "hq/team_ravi/production-20261219-2011__production__2011.md",
+   "hq/team_ravi/testb-20261219-2007__testb__2007.md",
+   "hq/team_ravi/testb-20261219-2011__testb__2011.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 1190,
+  "lines_removed": 893,
+  "beat_bytes": {
+   "U1-SCENE-R8.md": [
+    0,
+    5566
+   ],
+   "U1-UNIT-R8.md": [
+    0,
+    3604
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 20 drifted text files"
+ }
+]

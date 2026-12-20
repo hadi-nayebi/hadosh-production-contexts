@@ -2866,6 +2866,14 @@ def main(a):
         if adaptive: log_line(f'START adaptive interval: share {BUDGET_SHARE:.0%}, floor {INTERVAL_MIN}s, ceiling {INTERVAL_MAX}s, idle {INTERVAL_IDLE}s, pause under {FLOOR}')
         while True:
             t0 = time.time()
+            # ENG-PUSHER-RACE-1955: pidfile self-heal. A concurrent
+            # restart_if_stale rm deleted the new loop's pidfile, so the
+            # watchdog saw 'none' and spawned refused duplicates every poll.
+            try:
+                if open(HID + 'pusher.pid').read().strip() != str(os.getpid()):
+                    open(HID + 'pusher.pid', 'w').write(str(os.getpid()))
+            except OSError:
+                open(HID + 'pusher.pid', 'w').write(str(os.getpid()))
             open(HID + 'heartbeat', 'w').write(now_ny().isoformat())   # A-628: cycle start = alive
             try: cycle()
             except Exception as ex: log_line(f'LOOP ERROR {type(ex).__name__}: {ex}')
