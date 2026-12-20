@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "U8-B079-TAGXY",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/built: U8 B079.1/B079.2 tag x/y tracks absolute (player overrides box; G6 frame showed cards stacked top-left)",
+  "files": [
+   "system/scenes/section-zero/b076-080.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "0afa9a5892405e8a61366c5854e5397c597272ff"
+ }
+]
