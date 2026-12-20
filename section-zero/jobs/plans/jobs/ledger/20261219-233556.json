@@ -1,0 +1,67 @@
+[
+ {
+  "job_id": "MINT-A1581-2331",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "job_types/_claims/locks/ASSET-PLAN.fix.v21.lock.released-20261220T043123"
+  ],
+  "deletes": [],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "close A-1581: R22 pair invalidated whole, R24 remint CLAIMABLE critique2 C54/C66 clean landed",
+  "enqueued_at": 1797741123.4301724
+ },
+ {
+  "job_id": "ENG-critique-04331646",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U7-ravi-R57.md"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-LEGIBILITY-U7-ravi-R57",
+  "enqueued_at": 1797741203.4286485
+ },
+ {
+  "job_id": "ENG-critique-04332743",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U7-noema-R57.md"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-LEGIBILITY-U7-noema-R57",
+  "enqueued_at": 1797741211.722928
+ },
+ {
+  "job_id": "SWEEP-2335",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-2328-resp.md",
+   "hq/team_ravi/production-20261219-2331__production__2331.md"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

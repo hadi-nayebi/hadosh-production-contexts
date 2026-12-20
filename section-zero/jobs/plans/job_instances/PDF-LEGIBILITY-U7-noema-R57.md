@@ -110,7 +110,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-LEGIBILITY-U7-noema-R57
 type_version: 18
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'LEGIBILITY anchor round R57 unit-07, noema side: judge the Hadi final-100 PDF plans/context/units/unit-07/unit-07-ravi-v17.pdf sha256 b9b91e981e420c1c3e021e1c129ce268b75adb7c58b014c8c4fda1f680420248
   pinned in plans/context/units/unit-07/STAMPS.md, anchor mode, 22 pages anchor-p1..anchor-p22, min_caption_px 9. Same input both sides. accept_output false. Calibration anchor on final sha, no legibility
@@ -252,10 +252,15 @@ critique:
   by: critic-a1568-p2
   at: '2026-12-20T04:33:27+00:00'
   verdict: clean
-  note: 'pass2 independent: audit p1 clean; recomputed sha256 unit-07-ravi-v17.pdf=b9b91e98..248 matches pdf_sha256/pdf_sha/objective/own anchor-record.txt (byte-identical to ravi side, blob 0c79e60c) and STAMPS.md FINAL 100 row; pdfinfo 22pp = expected_pages 22 = 22 panel_ids anchor-p1..p22 (panel_ids.txt identical both sides); source list raw-identical to ravi R57, all 4 source blob pins match git hash-object; objective identical except side word; target_files 25 all under own id (md+checklist+render-1..22+submit), deliverables id-normalised identical to pair; v18 test PENDING accept_output false held_on empty depends_on [] maker approved-anchor chain []; no stale unit/version/round refs (only unit-07/v17/R57)'
+  note: 'pass2 independent: audit p1 clean; recomputed sha256 unit-07-ravi-v17.pdf=b9b91e98..248 matches pdf_sha256/pdf_sha/objective/own anchor-record.txt (byte-identical to ravi side, blob 0c79e60c) and
+    STAMPS.md FINAL 100 row; pdfinfo 22pp = expected_pages 22 = 22 panel_ids anchor-p1..p22 (panel_ids.txt identical both sides); source list raw-identical to ravi R57, all 4 source blob pins match git
+    hash-object; objective identical except side word; target_files 25 all under own id (md+checklist+render-1..22+submit), deliverables id-normalised identical to pair; v18 test PENDING accept_output false
+    held_on empty depends_on [] maker approved-anchor chain []; no stale unit/version/round refs (only unit-07/v17/R57)'
 minted_by: noema
 history:
 - 2026-12-20T04:28:00+00:00 PLANNED->PENDING minted
+- 2026-12-20T04:35:21+00:00 PENDING->CLAIMABLE inputs ready
+kill_at: ''
 ---
 
 # PDF-LEGIBILITY — Legibility proof phone size
