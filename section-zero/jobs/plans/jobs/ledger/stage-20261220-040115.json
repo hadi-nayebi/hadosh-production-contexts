@@ -1,0 +1,27 @@
+[
+ {
+  "job_id": "BEAT-B079.3",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "vbuild/BEAT-B079.3: U8 P5-P8 layered build (13 extracted-asset nodes, gate G1-G7 pass, review r2 pending)",
+  "files": [
+   "system/scenes/section-zero/b076-080.json",
+   "system/scenes/assets/unit-08/b079.3/axes-star-p6.png",
+   "system/scenes/assets/unit-08/b079.3/burst-p5.png",
+   "system/scenes/assets/unit-08/b079.3/corner-p7.png",
+   "system/scenes/assets/unit-08/b079.3/shell-entry.png",
+   "system/scenes/assets/unit-08/b079.3/shell-p6.png",
+   "system/scenes/assets/unit-08/b079.3/shell-p7.png",
+   "system/scenes/assets/unit-08/b079.3/shell-p8.png",
+   "system/scenes/assets/unit-08/b079.3/triad-p6.png",
+   "system/scenes/assets/unit-08/b079.3/triad-p7.png",
+   "system/scenes/assets/unit-08/b079.3/u08-note-shell-tips.png",
+   "system/scenes/assets/unit-08/b079.3/u08-note-tips-remain.png",
+   "system/scenes/assets/unit-08/b079.3/u08-unit2-photo.png"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "cd6ef6751946b7aa0674b5c6eb38e913123a2db3"
+ }
+]
