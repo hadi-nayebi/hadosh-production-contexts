@@ -1,0 +1,18 @@
+[
+ {
+  "job_id": "BEAT-B079.4",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "vbuild/BEAT-B079.4: U8 P9 layered, shell-p8 seam + tips card carried, dots raster, review PASS 82",
+  "files": [
+   "system/scenes/section-zero/b076-080.json",
+   "system/scenes/assets/unit-08/b079.4/dots-single.png",
+   "system/scenes/assets/unit-08/b079.4/dots-surface.png",
+   "system/scenes/assets/unit-08/b079.4/note-one-point.png"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "94acbc5bcdd777be4b08c8ff094693ac7e506255"
+ }
+]

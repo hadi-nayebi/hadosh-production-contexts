@@ -1,0 +1,18 @@
+[
+ {
+  "job_id": "U3-FIX-0410",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "vbuild/U3-FIX-0410: remove P054 value marks not in approved U3 v5 (B027/B029/B030), chevron held per P18, [8,-5] chip off in B023 (P6), runabout same-box repoint to reviewed Blender film v5; non-maker",
+  "files": [
+   "system/scenes/section-zero/b021-025.json",
+   "system/scenes/section-zero/b026-030.json",
+   "system/scenes/assets/opening/muse/b021-025/J0019-runabout-film.png",
+   "system/scenes/assets/opening/muse/b021-025/J0019-runabout-film-shadow.png"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "431549d99b2e993641fab02bcad8fdc02f6dd3ea"
+ }
+]
