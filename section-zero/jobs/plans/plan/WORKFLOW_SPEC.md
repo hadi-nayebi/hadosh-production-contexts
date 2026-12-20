@@ -744,3 +744,9 @@ Loop: MINT → PICK → RUN → TLDR → REVIEW (side-chat) → CROSS (leads) �
   - Hadi: "you cannot stay in old style of working as we have moved on to a different version" 2026-12-20 00:42-00:44
   - where: cron bodies (test lanes disabled), wakeup report lines, asset registry kind decision + audit
   - prove: `test-lane crons disabled, wakeup reports carry deliverable movement (video %, beats/assets passed, units live) with no star/mint headline, asset kinds carry need-based justification`
+
+## PER-UNIT COMPLETION ETA (2026-12-20 00:58)
+- **R-158** Dashboard carries a per-unit completion estimate from measured completion rates (units and assets), accounting for parallel workers on multiple lanes, sequential layers per unit and shared bottlenecks (single Blender lock); Hadi gates shown as "after <gate> + Xh"
+  - Hadi: "Do you have a rate at which you're completing the units and the assets and based on that can you dashboard start to include an estimate for when each unit will be completed considering that you are working in parallel with multiple workers" 2026-12-20 00:58
+  - where: hidden_files/dashboard/eta.py feeding sz-dashboard-30min Board A, landed in git (muse/sz-jobs or muse/sz-dashboard)
+  - prove: `eta.py in fresh git with planted selftest (parallel lanes shorten, Blender lock serialises, gate-bound unit shows after-gate), dashboard board carries per-unit ETA line from it`

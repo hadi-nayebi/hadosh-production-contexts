@@ -11,6 +11,14 @@ Usage:
   python3 wakeup_multitask_gate.py [--crons-dir DIR]   # census + gate
   python3 wakeup_multitask_gate.py --selftest          # planted cases
 
+Also wired here (C464+C466, Hadi 2026-12-18 22:34/22:41): every run
+checks hq/pdf_shown_gate.py against landed PDFs on origin/muse/sz-jobs
+-- unshown landed version, or a shown-hash reshow not labelled
+unchanged, refuses (exit 2) -- so the gate fires on the enabled
+sz-tldr-5min / sz-dashboard-30min wakes that invoke this file, not
+only when someone remembers to run it. --skip-pdf-shown is for the
+planted census selftest only; no cron body passes it.
+
 Scope: recurring bodies only (hourly/ + minutely/ under the goal crons
 dir). runonce/ bodies are past one-offs, not wakeup jobs. Disabled
 recurring bodies are checked too: re-enabling must not revive a body
@@ -48,6 +56,33 @@ def check_body(text):
     return missing
 
 
+def pdf_shown_failures(pdfs, rows):
+    """C464 unshown landed + C466 unlabelled unchanged reshow -> failures."""
+    sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
+    import pdf_shown_gate as psg
+    fails = ["C464 UNSHOWN %s · %s -- attach to Hadi with its label, "
+             "then pdf_shown_gate.py record" % (u["path"], u["score"])
+             for u in psg.unshown(pdfs, rows)]
+    seen = set()
+    for r in rows:
+        if r.get("kind") in ("shown", "reshow-unchanged") and r.get("sha256"):
+            if (r["kind"] == "shown" and r["sha256"] in seen
+                    and r.get("label") != "unchanged"):
+                fails.append("C466 RESHOW %s sha256 %s already shown, "
+                             "not labelled unchanged"
+                             % (r.get("path"), r["sha256"][:12]))
+            seen.add(r["sha256"])
+    return fails
+
+
+def pdf_shown_live():
+    sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
+    import pdf_shown_gate as psg
+    rows = psg.load_ledger()
+    pdfs = psg.git_pdfs(rows=rows)
+    return pdf_shown_failures(pdfs, rows), len(pdfs)
+
+
 def census(crons_dir):
     files = sorted(glob.glob(os.path.join(crons_dir, "hourly", "*.md"))
                    + glob.glob(os.path.join(crons_dir, "minutely", "*.md")))
@@ -72,6 +107,18 @@ def main(argv):
               + (f" missing: {', '.join(m)}" if m else ""))
     print(f"wakeup multitask gate: {len(rows) - len(bad)}/{len(rows)} "
           f"recurring bodies compliant")
+    pdf_fails = []
+    if "--skip-pdf-shown" not in argv:
+        pdf_fails, n_landed = pdf_shown_live()
+        for f in pdf_fails:
+            print("FAIL " + f)
+        print(f"pdf-shown gate (C464/C466): {n_landed} landed PDFs, "
+              f"{len(pdf_fails)} failure(s)"
+              + ("" if pdf_fails else " (clean)"))
+    if pdf_fails:
+        print("REFUSED: PDF version(s) landed but not shown to Hadi, or "
+              "unchanged reshow (C464/C466)", file=sys.stderr)
+        return 2
     if bad:
         print("REFUSED: wakeup cron bodies lacking the multitasking "
               "block/streams line (C443)", file=sys.stderr)
@@ -117,9 +164,32 @@ def selftest():
             fh.write("---\nid: bad\nenabled: true\n---\nno block here\n")
         with open(os.path.join(d, "minutely", "good__interval@5m.md"), "w") as fh:
             fh.write("---\nid: good\nenabled: true\n---\n" + GOOD)
-        rc = main(["--crons-dir", d])
+        rc = main(["--crons-dir", d, "--skip-pdf-shown"])
         print(f"{'PASS' if rc == 2 else 'FAIL'} planted census refuses bad body (rc={rc})")
         failed += rc != 2
+    # C464/C466 planted: unshown landed + unlabelled reshow fail, clean passes
+    pdf = {"path": "context/units/unit-08/unit-08-ravi-v99.pdf",
+           "file": "/nonexistent.pdf", "sha256": "a" * 64, "git_blob": "b1"}
+    f = pdf_shown_failures([pdf], [])
+    ok = len(f) == 1 and f[0].startswith("C464 UNSHOWN")
+    print(f"{'PASS' if ok else 'FAIL'} planted: unshown landed PDF fails wired check -> {f}")
+    failed += not ok
+    shown = [{"kind": "shown", "path": pdf["path"], "sha256": "a" * 64,
+              "git_blob": "b1", "label": "new version"}]
+    f = pdf_shown_failures([pdf], shown)
+    print(f"{'PASS' if f == [] else 'FAIL'} planted: clean tree passes wired check -> {f}")
+    failed += f != []
+    reshow = shown + [{"kind": "shown", "path": pdf["path"],
+                       "sha256": "a" * 64, "label": "new version"}]
+    f = pdf_shown_failures([pdf], reshow)
+    ok = len(f) == 1 and f[0].startswith("C466 RESHOW")
+    print(f"{'PASS' if ok else 'FAIL'} planted: unchanged reshow fails wired check -> {f}")
+    failed += not ok
+    labelled = shown + [{"kind": "reshow-unchanged", "path": pdf["path"],
+                         "sha256": "a" * 64, "label": "unchanged"}]
+    f = pdf_shown_failures([pdf], labelled)
+    print(f"{'PASS' if f == [] else 'FAIL'} planted: labelled unchanged reshow passes -> {f}")
+    failed += f != []
     print("selftest " + ("PASS" if not failed else f"FAIL ({failed})"))
     return 1 if failed else 0
 

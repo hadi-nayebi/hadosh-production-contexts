@@ -15,7 +15,7 @@ Commands
   count [--log]  print deviation = PARTIAL + DESCRIBED-ONLY; --log appends to history jsonl.
   chart       time-series line chart of deviation (+ stacked status composition) from history.
   pdf         rebuild the glossary PDF (charts -> .src/build.py -> render_audit.mjs).
-  selftest    planted tests.
+  selftest    planted tests (incl. paused-concept gate, C486).
 """
 import json, os, re, glob, sys, collections, subprocess, datetime, shutil, tempfile, copy
 from zoneinfo import ZoneInfo
@@ -23,6 +23,7 @@ NY = ZoneInfo('America/New_York')
 
 P = os.path.expanduser('~/workspace/section-zero/polish/plans')
 GJ = P + '/plan/glossary.json'
+PAUSED_MD = P + '/plan/PAUSED_CONCEPTS.md'  # C486: graduation-paused concept list, gated vs glossary tags
 SG = P + '/plan/spec_gaps.json'
 GOAL = os.path.expanduser('~/workspace/goals/section-zero-polish-through-language-space')
 HIST = GOAL + '/hidden_files/specgap/glossary_history.jsonl'
@@ -49,8 +50,10 @@ CONCEPT_FIELDS = {
  'spec_prove': 'R-xx -> how to prove it', 'status_before_fold': 'status before a stricter fold',
  'last_checked': 'when set/refresh last verified this concept; absent = never checked',
  'last_checked_by': 'who checked it, "<lead> <note-id>" e.g. "ravi r-1128"; absent = not recorded',
+ 'paused': 'true iff concept exists only for graduation/minting/stars/test rounds/Noema co-design '
+           '(Hadi 2026-12-20 00:42-00:44 graduation paused); absent = not paused; listed in PAUSED_CONCEPTS.md',
 }
-OPTIONAL_FIELDS = {'spec_rules', 'spec_prove', 'status_before_fold', 'last_checked', 'last_checked_by'}
+OPTIONAL_FIELDS = {'spec_rules', 'spec_prove', 'status_before_fold', 'last_checked', 'last_checked_by', 'paused'}
 LAST_CHECKED_FMT = '%Y-%m-%dT%H:%M'
 LEAD_NOTE_PREFIX = {'ravi': 'r', 'noema': 'n'}  # hq/inbox_ravi r-####, hq/inbox_noema n-####
 LAST_CHECKED_BY_RE = re.compile(r'^(ravi r|noema n)-[0-9]+$')
@@ -124,10 +127,53 @@ def validate(d):
                 datetime.datetime.strptime(c['last_checked'], LAST_CHECKED_FMT)
             except (TypeError, ValueError):
                 errs.append(f"{c.get('id')}: bad last_checked {c['last_checked']!r}")
+        if 'paused' in c and c['paused'] is not True:
+            errs.append(f"{c.get('id')}: bad paused {c['paused']!r} (only true; absent = not paused)")
         if 'last_checked_by' in c and not LAST_CHECKED_BY_RE.match(str(c['last_checked_by'])):
             errs.append(f"{c.get('id')}: bad last_checked_by {c['last_checked_by']!r} "
                         f'(want "ravi r-####" or "noema n-####")')
     return errs
+
+
+PAUSE_DATE = '2026-12-20'  # Hadi 2026-12-20 00:42-00:44: graduation paused, capacity to deliverables
+GRAD_EVIDENCE_RE = re.compile(r'graduat|\bstar|mint|test round', re.I)
+DATE_RE = re.compile(r'20\d\d-\d\d-\d\d')
+
+
+def paused_md_ids(md_text):
+    """Ids in PAUSED_CONCEPTS.md's '## Paused' table (the untagged/doubt section is not counted)."""
+    ids, in_paused = [], False
+    for line in md_text.splitlines():
+        if line.startswith('## '):
+            in_paused = line.startswith('## Paused')
+        elif in_paused:
+            m = re.match(r'\|\s*(C\d{3})\s*\|', line)
+            if m:
+                ids.append(m.group(1))
+    return ids
+
+
+def paused_errors(d, md_text):
+    """C486 gate: PAUSED_CONCEPTS.md and glossary `paused` tags must agree exactly, and no
+    paused concept may be IMPLEMENTED on post-pause graduation/star/mint/test-round evidence
+    (a paused gap closed by graduation work after 2026-12-20; pre-pause IMPLEMENTED paused
+    concepts keep their true status, per the audit body)."""
+    errs = []
+    tagged = [c['id'] for c in d['concepts'] if c.get('paused') is True]
+    listed = paused_md_ids(md_text)
+    if len(listed) != len(set(listed)):
+        errs.append('PAUSED_CONCEPTS.md: duplicate ids in Paused table')
+    for cid in sorted(set(tagged) - set(listed)):
+        errs.append(f'{cid}: paused in glossary.json but not in PAUSED_CONCEPTS.md')
+    for cid in sorted(set(listed) - set(tagged)):
+        errs.append(f'{cid}: in PAUSED_CONCEPTS.md but not tagged paused in glossary.json')
+    for c in d['concepts']:
+        if c.get('paused') is True and c.get('status') == 'IMPLEMENTED':
+            ev = str(c.get('evidence', ''))
+            if GRAD_EVIDENCE_RE.search(ev) and any(t >= PAUSE_DATE for t in DATE_RE.findall(ev)):
+                errs.append(f"{c['id']}: paused but IMPLEMENTED on post-pause graduation evidence")
+    return errs
+
 
 # rule -> existing concept id, chosen by meaning (2026-12-16 14:3x, Ravi). None = new concept below.
 MAP = {
@@ -432,8 +478,22 @@ def selftest():
         assert len(validate(d)) == 1, bad
     ok += 1                                                                            # bad last_checked_by formats caught
     shutil.rmtree(tmp)
+    # C486 paused gate: clean agrees, planted mismatch fails, post-pause graduation
+    # IMPLEMENTED fails, and the real glossary.json/PAUSED_CONCEPTS.md agree.
+    md_clean = '## Paused (tagged)\n\n| C001 | A | PARTIAL | star rule |\n\n## Left untagged\n\n- C002: doubt\n'
+    d = fresh('PARTIAL', paused=True)
+    assert paused_errors(d, md_clean) == []; ok += 1                          # clean paused passes
+    assert paused_errors(d, md_clean.replace('C001', 'C009')); ok += 1        # planted mismatch fails
+    d = fresh('IMPLEMENTED', paused=True,
+              evidence='2026-12-21 fifth star landed, type graduated')
+    assert paused_errors(d, md_clean); ok += 1                                # post-pause graduation IMPLEMENTED fails
+    d = fresh('IMPLEMENTED', paused=True, evidence='star ledger landed 2026-12-17')
+    assert paused_errors(d, md_clean) == []; ok += 1                          # pre-pause IMPLEMENTED keeps true status
+    real = load()
+    assert paused_errors(real, open(PAUSED_MD).read()) == []; ok += 1         # real list and tags agree
+    assert sum(1 for c in real['concepts'] if c.get('paused') is True) > 0; ok += 1  # tagging actually present
     ok += chart_selftest()                                                    # 1pt + 3pt: bars drawn, ticks distinct
-    print(f'selftest {ok}/34 PASS'); return 0 if ok == 34 else 1
+    print(f'selftest {ok}/40 PASS'); return 0 if ok == 40 else 1
 
 
 if __name__ == '__main__':
@@ -455,11 +515,12 @@ if __name__ == '__main__':
         print(cid, old, '->', st, 'last_checked', c['last_checked'],
               'last_checked_by', c.get('last_checked_by', '-'))
     elif a[0] == 'check':
-        d = load(); errs = validate(d)
+        d = load(); errs = validate(d) + paused_errors(d, open(PAUSED_MD).read())
         checked = sum(1 for c in d['concepts'] if 'last_checked' in c)
         checked_by = sum(1 for c in d['concepts'] if 'last_checked_by' in c)
+        paused_n = sum(1 for c in d['concepts'] if c.get('paused') is True)
         print(f"check {len(d['concepts'])} concepts, {checked} with last_checked, "
-              f"{checked_by} with last_checked_by, {len(errs)} errors")
+              f"{checked_by} with last_checked_by, {paused_n} paused, {len(errs)} errors")
         for e in errs:
             print(' ', e)
         sys.exit(1 if errs else 0)

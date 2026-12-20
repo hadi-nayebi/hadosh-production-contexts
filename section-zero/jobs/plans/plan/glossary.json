@@ -1383,7 +1383,8 @@
    "evidence": "o failures since 23:36Z, no landed gate closing it sampled, stays PARTIAL; rechecked 2026-12-19 00:40 fresh git 272c45d2fd, glossary_link no failures since 2026-12-19T04:42Z, commits since 3a1eb544a5 sampled (PDF versions/inbox/lane_tldr/checks) no landed gate closing or regressing it, stays PARTIAL; rechecked 2026-12-19 12:36 fresh git b12cac96e7 (glossary_link since 16:36Z no failures, PIPELINE 16:59Z claimable0 all lanes awaiting1 stars58/505, no new Hadi in HADI_SHARED), status holds; rechecked 2026-12-19 15:36 fresh git 6bbe5e821c7 (glossary_link since 19:36Z no failures, demand_stat ready 2+2 running 0/0 stars 58, census 15:33 Ravi 22 whole-video 28.7%), status holds",
    "aliases": "",
    "id": "C105",
-   "last_checked": "2026-12-19T15:42"
+   "last_checked": "2026-12-19T15:42",
+   "paused": true
   },
   {
    "term": "ASSIGNMENT table",
@@ -1606,7 +1607,8 @@
    "evidence": "GAPS-1136b 2026-12-19 11:36: graduated_version/graduated_at pair clean by convention only (329 pairs census), planted half/garbage pair landed 10/10 through write() pre-fix; mint_critique C55 audits open test rounds only, production/closed exempt; write() gate added local, landing queued; rechecked 2026-12-19 15:36 fresh git 6bbe5e821c7 (glossary_link since 19:36Z no failures, demand_stat ready 2+2 running 0/0 stars 58, census 15:33 Ravi 22 whole-video 28.7%), status holds",
    "aliases": "",
    "id": "C121",
-   "last_checked": "2026-12-19T15:42"
+   "last_checked": "2026-12-19T15:42",
+   "paused": true
   },
   {
    "term": "A/B role",
@@ -1800,7 +1802,8 @@
    "spec_prove": {
     "R-26": "STAR_LEDGER 'Same input' column"
    },
-   "last_checked": "2026-12-19T23:44"
+   "last_checked": "2026-12-19T23:44",
+   "paused": true
   },
   {
    "term": "Ambiguity detector",
@@ -1813,7 +1816,8 @@
    "evidence": "rechecked 2026-12-19 10:36 fresh git 00ae525417 (glossary_link since 14:42Z no failures, PIPELINE.md stale 11:54Z claimable2 noema/0 ravi awaiting3 stars58/505, no new Hadi msg HADI_SHARED last 22:41, C208 anchor hole noted n-3155), status holds; rechecked 2026-12-19 13:36 fresh git 8e31040770 (glossary_link since 17:38Z no failures, PIPELINE stale 16:59Z claimable0 awaiting1 stars58/505, Hadi 13:31 r-2521 two lines), status holds; rechecked 2026-12-19 16:36 fresh git 4925b26897d (glossary_link since 20:36Z no failures, demand ready 0+0 running 0/0 waiting-review 4+4 stars 58, census 16:33 Ravi 16 whole-video 27.2%), status holds",
    "aliases": "",
    "id": "C136",
-   "last_checked": "2026-12-19T16:41"
+   "last_checked": "2026-12-19T16:41",
+   "paused": true
   },
   {
    "term": "Star",
@@ -1827,7 +1831,8 @@
    "aliases": "",
    "id": "C137",
    "last_checked": "2026-12-19T16:41",
-   "last_checked_by": "ravi r-1468"
+   "last_checked_by": "ravi r-1468",
+   "paused": true
   },
   {
    "term": "Five stars to graduate",
@@ -1840,7 +1845,8 @@
    "evidence": "rechecked 2026-12-19 10:36 fresh git 00ae525417 (glossary_link since 14:42Z no failures, PIPELINE.md stale 11:54Z claimable2 noema/0 ravi awaiting3 stars58/505, no new Hadi msg HADI_SHARED last 22:41, C208 anchor hole noted n-3155), status holds; rechecked 2026-12-19 13:36 fresh git 8e31040770 (glossary_link since 17:38Z no failures, PIPELINE stale 16:59Z claimable0 awaiting1 stars58/505, Hadi 13:31 r-2521 two lines), status holds; rechecked 2026-12-19 16:36 fresh git 4925b26897d (glossary_link since 20:36Z no failures, demand ready 0+0 running 0/0 waiting-review 4+4 stars 58, census 16:33 Ravi 16 whole-video 27.2%), status holds",
    "aliases": "",
    "id": "C138",
-   "last_checked": "2026-12-19T16:41"
+   "last_checked": "2026-12-19T16:41",
+   "paused": true
   },
   {
    "term": "Star hold",
@@ -1859,7 +1865,8 @@
    "spec_prove": {
     "R-29": "held ASSEMBLE R5 not counted"
    },
-   "last_checked": "2026-12-19T23:44"
+   "last_checked": "2026-12-19T23:44",
+   "paused": true
   },
   {
    "term": "Real-path confirmation",
@@ -1878,7 +1885,8 @@
    "spec_prove": {
     "R-31": "graduated requires lane_pair_run both"
    },
-   "last_checked": "2026-12-19T23:44"
+   "last_checked": "2026-12-19T23:44",
+   "paused": true
   },
   {
    "term": "No star loops",
@@ -1897,7 +1905,8 @@
    "spec_prove": {
     "R-30": "round_check exit 0"
    },
-   "last_checked": "2026-12-19T23:44"
+   "last_checked": "2026-12-19T23:44",
+   "paused": true
   },
   {
    "term": "Two failed rounds → park",
@@ -1910,7 +1919,8 @@
    "evidence": "rechecked 2026-12-19 10:36 fresh git 00ae525417 (glossary_link since 14:42Z no failures, PIPELINE.md stale 11:54Z claimable2 noema/0 ravi awaiting3 stars58/505, no new Hadi msg HADI_SHARED last 22:41, C208 anchor hole noted n-3155), status holds; rechecked 2026-12-19 13:36 fresh git 8e31040770 (glossary_link since 17:38Z no failures, PIPELINE stale 16:59Z claimable0 awaiting1 stars58/505, Hadi 13:31 r-2521 two lines), status holds; rechecked 2026-12-19 16:36 fresh git 4925b26897d (glossary_link since 20:36Z no failures, demand ready 0+0 running 0/0 waiting-review 4+4 stars 58, census 16:33 Ravi 16 whole-video 27.2%), status holds",
    "aliases": "",
    "id": "C142",
-   "last_checked": "2026-12-19T16:41"
+   "last_checked": "2026-12-19T16:41",
+   "paused": true
   },
   {
    "term": "Vary the input",
@@ -1931,7 +1941,8 @@
     "R-08": "consecutive rounds' input_sha differ"
    },
    "last_checked": "2026-12-19T23:44",
-   "last_checked_by": "ravi r-1293"
+   "last_checked_by": "ravi r-1293",
+   "paused": true
   },
   {
    "term": "Test output is real film material",
@@ -1944,7 +1955,8 @@
    "evidence": "rechecked 2026-12-19 10:36 fresh git 00ae525417 (glossary_link since 14:42Z no failures, PIPELINE.md stale 11:54Z claimable2 noema/0 ravi awaiting3 stars58/505, no new Hadi msg HADI_SHARED last 22:41, C208 anchor hole noted n-3155), status holds; rechecked 2026-12-19 13:36 fresh git 8e31040770 (glossary_link since 17:38Z no failures, PIPELINE stale 16:59Z claimable0 awaiting1 stars58/505, Hadi 13:31 r-2521 two lines), status holds; rechecked 2026-12-19 16:36 fresh git 4925b26897d (glossary_link since 20:36Z no failures, demand ready 0+0 running 0/0 waiting-review 4+4 stars 58, census 16:33 Ravi 16 whole-video 27.2%), status holds",
    "aliases": "",
    "id": "C144",
-   "last_checked": "2026-12-19T16:41"
+   "last_checked": "2026-12-19T16:41",
+   "paused": true
   },
   {
    "term": "Divergent pair gate",
@@ -1964,7 +1976,8 @@
     "R-28": "planted divergent pair refused"
    },
    "last_checked": "2026-12-19T23:44",
-   "last_checked_by": "noema n-2223"
+   "last_checked_by": "noema n-2223",
+   "paused": true
   },
   {
    "term": "Test slots (3 + lanes)",
@@ -1984,7 +1997,8 @@
    "spec_prove": {
     "R-02": "pipeline.py TEST SLOTS OPEN line == 0"
    },
-   "last_checked": "2026-12-19T23:44"
+   "last_checked": "2026-12-19T23:44",
+   "paused": true
   },
   {
    "term": "Mint ahead",
@@ -2005,7 +2019,8 @@
    "spec_prove": {
     "R-01": "grep MINT_AHEAD core/jobs/pipeline.py; claimable per test lane >0"
    },
-   "last_checked": "2026-12-19T23:44"
+   "last_checked": "2026-12-19T23:44",
+   "paused": true
   },
   {
    "term": "Rolling refill",
@@ -2021,7 +2036,8 @@
    "spec_rules": [
     "R-53"
    ],
-   "last_checked": "2026-12-19T23:44"
+   "last_checked": "2026-12-19T23:44",
+   "paused": true
   },
   {
    "term": "Starved lane = minting fault",
@@ -2034,7 +2050,8 @@
    "evidence": "rechecked 2026-12-19 10:36 fresh git 00ae525417 (glossary_link since 14:42Z no failures, PIPELINE.md stale 11:54Z claimable2 noema/0 ravi awaiting3 stars58/505, no new Hadi msg HADI_SHARED last 22:41, C208 anchor hole noted n-3155), status holds; rechecked 2026-12-19 13:36 fresh git 8e31040770 (glossary_link since 17:38Z no failures, PIPELINE stale 16:59Z claimable0 awaiting1 stars58/505, Hadi 13:31 r-2521 two lines), status holds; rechecked 2026-12-19 16:36 fresh git 4925b26897d (glossary_link since 20:36Z no failures, demand ready 0+0 running 0/0 waiting-review 4+4 stars 58, census 16:33 Ravi 16 whole-video 27.2%), status holds",
    "aliases": "",
    "id": "C149",
-   "last_checked": "2026-12-19T16:41"
+   "last_checked": "2026-12-19T16:41",
+   "paused": true
   },
   {
    "term": "Graduated production",
@@ -2047,7 +2064,8 @@
    "evidence": "rechecked 2026-12-19 10:36 fresh git 00ae525417 (glossary_link since 14:42Z no failures, PIPELINE.md stale 11:54Z claimable2 noema/0 ravi awaiting3 stars58/505, no new Hadi msg HADI_SHARED last 22:41, C208 anchor hole noted n-3155), status holds; rechecked 2026-12-19 13:36 fresh git 8e31040770 (glossary_link since 17:38Z no failures, PIPELINE stale 16:59Z claimable0 awaiting1 stars58/505, Hadi 13:31 r-2521 two lines), status holds; rechecked 2026-12-19 16:36 fresh git 4925b26897d (glossary_link since 20:36Z no failures, demand ready 0+0 running 0/0 waiting-review 4+4 stars 58, census 16:33 Ravi 16 whole-video 27.2%), status holds",
    "aliases": "",
    "id": "C150",
-   "last_checked": "2026-12-19T16:41"
+   "last_checked": "2026-12-19T16:41",
+   "paused": true
   },
   {
    "term": "Follow-on minting",
@@ -2067,7 +2085,8 @@
    "spec_prove": {
     "R-04": "every graduated type has production minted"
    },
-   "last_checked": "2026-12-19T23:44"
+   "last_checked": "2026-12-19T23:44",
+   "paused": true
   },
   {
    "term": "One production pool",
@@ -2086,7 +2105,8 @@
    "spec_prove": {
     "R-03": "lane_wake.py --selftest 39/39"
    },
-   "last_checked": "2026-12-19T23:44"
+   "last_checked": "2026-12-19T23:44",
+   "paused": true
   },
   {
    "term": "Pool conflict",
@@ -2099,7 +2119,8 @@
    "evidence": "rechecked 2026-12-19 10:36 fresh git 00ae525417 (glossary_link since 14:42Z no failures, PIPELINE.md stale 11:54Z claimable2 noema/0 ravi awaiting3 stars58/505, no new Hadi msg HADI_SHARED last 22:41, C208 anchor hole noted n-3155), status holds; rechecked 2026-12-19 13:36 fresh git 8e31040770 (glossary_link since 17:38Z no failures, PIPELINE stale 16:59Z claimable0 awaiting1 stars58/505, Hadi 13:31 r-2521 two lines), status holds; rechecked 2026-12-19 16:36 fresh git 4925b26897d (glossary_link since 20:36Z no failures, demand ready 0+0 running 0/0 waiting-review 4+4 stars 58, census 16:33 Ravi 16 whole-video 27.2%), status holds",
    "aliases": "",
    "id": "C153",
-   "last_checked": "2026-12-19T16:41"
+   "last_checked": "2026-12-19T16:41",
+   "paused": true
   },
   {
    "term": "Duplicate production",
@@ -2118,7 +2139,8 @@
    "spec_prove": {
     "R-05": "coverage.json duplicates == 0"
    },
-   "last_checked": "2026-12-19T23:44"
+   "last_checked": "2026-12-19T23:44",
+   "paused": true
   },
   {
    "term": "Graduated coverage",
@@ -2131,7 +2153,8 @@
    "evidence": "rechecked 2026-12-19 10:36 fresh git 00ae525417 (glossary_link since 14:42Z no failures, PIPELINE.md stale 11:54Z claimable2 noema/0 ravi awaiting3 stars58/505, no new Hadi msg HADI_SHARED last 22:41, C208 anchor hole noted n-3155), status holds; rechecked 2026-12-19 13:36 fresh git 8e31040770 (glossary_link since 17:38Z no failures, PIPELINE stale 16:59Z claimable0 awaiting1 stars58/505, Hadi 13:31 r-2521 two lines), status holds; rechecked 2026-12-19 16:36 fresh git 4925b26897d (glossary_link since 20:36Z no failures, demand ready 0+0 running 0/0 waiting-review 4+4 stars 58, census 16:33 Ravi 16 whole-video 27.2%), status holds",
    "aliases": "",
    "id": "C155",
-   "last_checked": "2026-12-19T16:41"
+   "last_checked": "2026-12-19T16:41",
+   "paused": true
   },
   {
    "term": "NEXT-TO-TEST ranking",
@@ -2152,7 +2175,8 @@
     "R-06": "pipeline.json next[].unlocks not null"
    },
    "last_checked": "2026-12-19T23:44",
-   "last_checked_by": "ravi r-1216"
+   "last_checked_by": "ravi r-1216",
+   "paused": true
   },
   {
    "term": "Two flows",
@@ -2165,7 +2189,8 @@
    "evidence": "rechecked 2026-12-19 10:36 fresh git 00ae525417 (glossary_link since 14:42Z no failures, PIPELINE.md stale 11:54Z claimable2 noema/0 ravi awaiting3 stars58/505, no new Hadi msg HADI_SHARED last 22:41, C208 anchor hole noted n-3155), status holds; rechecked 2026-12-19 13:36 fresh git 8e31040770 (glossary_link since 17:38Z no failures, PIPELINE stale 16:59Z claimable0 awaiting1 stars58/505, Hadi 13:31 r-2521 two lines), status holds; rechecked 2026-12-19 16:36 fresh git 4925b26897d (glossary_link since 20:36Z no failures, demand ready 0+0 running 0/0 waiting-review 4+4 stars 58, census 16:33 Ravi 16 whole-video 27.2%), status holds",
    "aliases": "",
    "id": "C157",
-   "last_checked": "2026-12-19T16:41"
+   "last_checked": "2026-12-19T16:41",
+   "paused": true
   },
   {
    "term": "Gap review every 10 graduations",
@@ -2184,7 +2209,8 @@
    "spec_prove": {
     "R-37": "CATALOG GAP REVIEW DUE prints at 10"
    },
-   "last_checked": "2026-12-20T01:21"
+   "last_checked": "2026-12-20T01:21",
+   "paused": true
   },
   {
    "term": "Skill",
@@ -2425,7 +2451,8 @@
    "aliases": "",
    "id": "C173",
    "last_checked": "2026-12-20T00:31",
-   "last_checked_by": "ravi r-1481"
+   "last_checked_by": "ravi r-1481",
+   "paused": true
   },
   {
    "term": "Explainer",
@@ -2446,7 +2473,8 @@
     "R-33": "explainer file per graduated type"
    },
    "last_checked": "2026-12-19T23:44",
-   "last_checked_by": "ravi r-1163"
+   "last_checked_by": "ravi r-1163",
+   "paused": true
   },
   {
    "term": "Measured minutes replace estimates",
@@ -3186,7 +3214,8 @@
    "evidence": "sampled, stays PARTIAL; rechecked 2026-12-18 17:36 fresh git 4c491fb485, glossary_link no failures since 21:41Z, no landed gate closing it sampled, stays PARTIAL; rechecked 2026-12-18 23:36 fresh git 3a1eb544a5, glossary_link no failures since 03:40Z, no landed gate closing it sampled, stays PARTIAL; rechecked 2026-12-19 11:36 fresh git ba506564f6 (glossary_link since 15:36Z no failures, PIPELINE.md stale 11:54Z claimable2 noema/0 ravi awaiting3 stars58/505, no new Hadi message in HADI_SHARED), status holds; rechecked 2026-12-19 15:36 fresh git 6bbe5e821c7 (glossary_link since 19:36Z no failures, demand_stat ready 2+2 running 0/0 stars 58, census 15:33 Ravi 22 whole-video 28.7%), status holds",
    "aliases": "",
    "id": "C226",
-   "last_checked": "2026-12-19T15:41"
+   "last_checked": "2026-12-19T15:41",
+   "paused": true
   },
   {
    "term": "Full capacity, no arbitrary caps",
@@ -3215,7 +3244,8 @@
    "evidence": "sampled, stays PARTIAL; rechecked 2026-12-18 17:36 fresh git 4c491fb485, glossary_link no failures since 21:41Z, no landed gate closing it sampled, stays PARTIAL; rechecked 2026-12-18 23:36 fresh git 3a1eb544a5, glossary_link no failures since 03:40Z, no landed gate closing it sampled, stays PARTIAL; rechecked 2026-12-19 11:36 fresh git ba506564f6 (glossary_link since 15:36Z no failures, PIPELINE.md stale 11:54Z claimable2 noema/0 ravi awaiting3 stars58/505, no new Hadi message in HADI_SHARED), status holds; rechecked 2026-12-19 15:36 fresh git 6bbe5e821c7 (glossary_link since 19:36Z no failures, demand_stat ready 2+2 running 0/0 stars 58, census 15:33 Ravi 22 whole-video 28.7%), status holds",
    "aliases": "",
    "id": "C228",
-   "last_checked": "2026-12-19T15:42"
+   "last_checked": "2026-12-19T15:42",
+   "paused": true
   },
   {
    "term": "Bottleneck list",
@@ -3333,7 +3363,8 @@
    "evidence": "ys IMPLEMENTED; rechecked 2026-12-18 17:36 fresh git 4c491fb485, glossary_link no failures since 21:41Z, no landed gate closing it sampled, stays IMPLEMENTED; rechecked 2026-12-18 23:36 fresh git 3a1eb544a5, glossary_link no failures since 03:40Z, no landed gate closing it sampled, stays IMPLEMENTED; rechecked 2026-12-19 11:36 fresh git ba506564f6 (glossary_link since 15:36Z no failures, PIPELINE.md stale 11:54Z claimable2 noema/0 ravi awaiting3 stars58/505, no new Hadi message in HADI_SHARED), status holds; rechecked 2026-12-19 15:36 fresh git 6bbe5e821c7 (glossary_link since 19:36Z no failures, demand_stat ready 2+2 running 0/0 stars 58, census 15:33 Ravi 22 whole-video 28.7%), status holds",
    "aliases": "",
    "id": "C236",
-   "last_checked": "2026-12-19T15:42"
+   "last_checked": "2026-12-19T15:42",
+   "paused": true
   },
   {
    "term": "Star ledger",
@@ -3346,7 +3377,8 @@
    "evidence": "sampled, stays PARTIAL; rechecked 2026-12-18 17:36 fresh git 4c491fb485, glossary_link no failures since 21:41Z, no landed gate closing it sampled, stays PARTIAL; rechecked 2026-12-18 23:36 fresh git 3a1eb544a5, glossary_link no failures since 03:40Z, no landed gate closing it sampled, stays PARTIAL; rechecked 2026-12-19 11:36 fresh git ba506564f6 (glossary_link since 15:36Z no failures, PIPELINE.md stale 11:54Z claimable2 noema/0 ravi awaiting3 stars58/505, no new Hadi message in HADI_SHARED), status holds; rechecked 2026-12-19 15:36 fresh git 6bbe5e821c7 (glossary_link since 19:36Z no failures, demand_stat ready 2+2 running 0/0 stars 58, census 15:33 Ravi 22 whole-video 28.7%), status holds",
    "aliases": "",
    "id": "C237",
-   "last_checked": "2026-12-19T15:42"
+   "last_checked": "2026-12-19T15:42",
+   "paused": true
   },
   {
    "term": "One numbers source",
@@ -3496,7 +3528,8 @@
    "spec_prove": {
     "R-42": "share_hadi.py check ids -> 0 unshared"
    },
-   "last_checked": "2026-12-19T23:44"
+   "last_checked": "2026-12-19T23:44",
+   "paused": true
   },
   {
    "term": "Placeholder ID refusal",
@@ -3676,7 +3709,8 @@
     "R-43": "SETTLED rows cite n-id"
    },
    "last_checked": "2026-12-20T00:31",
-   "last_checked_by": "ravi r-1462"
+   "last_checked_by": "ravi r-1462",
+   "paused": true
   },
   {
    "term": "Never keep Noema in the dark",
@@ -3689,7 +3723,8 @@
    "evidence": "ys IMPLEMENTED; rechecked 2026-12-18 17:36 fresh git 4c491fb485, glossary_link no failures since 21:41Z, no landed gate closing it sampled, stays IMPLEMENTED; rechecked 2026-12-18 23:36 fresh git 3a1eb544a5, glossary_link no failures since 03:40Z, no landed gate closing it sampled, stays IMPLEMENTED; rechecked 2026-12-19 11:36 fresh git ba506564f6 (glossary_link since 15:36Z no failures, PIPELINE.md stale 11:54Z claimable2 noema/0 ravi awaiting3 stars58/505, no new Hadi message in HADI_SHARED), status holds; rechecked 2026-12-19 15:36 fresh git 6bbe5e821c7 (glossary_link since 19:36Z no failures, demand_stat ready 2+2 running 0/0 stars 58, census 15:33 Ravi 22 whole-video 28.7%), status holds",
    "aliases": "",
    "id": "C261",
-   "last_checked": "2026-12-19T15:42"
+   "last_checked": "2026-12-19T15:42",
+   "paused": true
   },
   {
    "term": "Design log",
@@ -3702,7 +3737,8 @@
    "evidence": "sampled, stays PARTIAL; rechecked 2026-12-18 17:36 fresh git 4c491fb485, glossary_link no failures since 21:41Z, no landed gate closing it sampled, stays PARTIAL; rechecked 2026-12-18 23:36 fresh git 3a1eb544a5, glossary_link no failures since 03:40Z, no landed gate closing it sampled, stays PARTIAL; rechecked 2026-12-19 11:36 fresh git ba506564f6 (glossary_link since 15:36Z no failures, PIPELINE.md stale 11:54Z claimable2 noema/0 ravi awaiting3 stars58/505, no new Hadi message in HADI_SHARED), status holds; rechecked 2026-12-19 15:36 fresh git 6bbe5e821c7 (glossary_link since 19:36Z no failures, demand_stat ready 2+2 running 0/0 stars 58, census 15:33 Ravi 22 whole-video 28.7%), status holds",
    "aliases": "",
    "id": "C262",
-   "last_checked": "2026-12-19T15:42"
+   "last_checked": "2026-12-19T15:42",
+   "paused": true
   },
   {
    "term": "Client read",
@@ -3715,7 +3751,8 @@
    "evidence": "sampled, stays PARTIAL; rechecked 2026-12-18 17:36 fresh git 4c491fb485, glossary_link no failures since 21:41Z, no landed gate closing it sampled, stays PARTIAL; rechecked 2026-12-18 23:36 fresh git 3a1eb544a5, glossary_link no failures since 03:40Z, no landed gate closing it sampled, stays PARTIAL; rechecked 2026-12-19 11:36 fresh git ba506564f6 (glossary_link since 15:36Z no failures, PIPELINE.md stale 11:54Z claimable2 noema/0 ravi awaiting3 stars58/505, no new Hadi message in HADI_SHARED), status holds; rechecked 2026-12-19 15:36 fresh git 6bbe5e821c7 (glossary_link since 19:36Z no failures, demand_stat ready 2+2 running 0/0 stars 58, census 15:33 Ravi 22 whole-video 28.7%), status holds",
    "aliases": "",
    "id": "C263",
-   "last_checked": "2026-12-19T15:42"
+   "last_checked": "2026-12-19T15:42",
+   "paused": true
   },
   {
    "term": "Debate before building",
@@ -3728,7 +3765,8 @@
    "evidence": "sampled, stays PARTIAL; rechecked 2026-12-18 17:36 fresh git 4c491fb485, glossary_link no failures since 21:41Z, no landed gate closing it sampled, stays PARTIAL; rechecked 2026-12-18 23:36 fresh git 3a1eb544a5, glossary_link no failures since 03:40Z, no landed gate closing it sampled, stays PARTIAL; rechecked 2026-12-19 11:36 fresh git ba506564f6 (glossary_link since 15:36Z no failures, PIPELINE.md stale 11:54Z claimable2 noema/0 ravi awaiting3 stars58/505, no new Hadi message in HADI_SHARED), status holds; rechecked 2026-12-19 15:36 fresh git 6bbe5e821c7 (glossary_link since 19:36Z no failures, demand_stat ready 2+2 running 0/0 stars 58, census 15:33 Ravi 22 whole-video 28.7%), status holds",
    "aliases": "",
    "id": "C264",
-   "last_checked": "2026-12-19T15:42"
+   "last_checked": "2026-12-19T15:42",
+   "paused": true
   },
   {
    "term": "Why jobs exist",
@@ -3741,7 +3779,8 @@
    "evidence": "ys IMPLEMENTED; rechecked 2026-12-18 17:36 fresh git 4c491fb485, glossary_link no failures since 21:41Z, no landed gate closing it sampled, stays IMPLEMENTED; rechecked 2026-12-18 23:36 fresh git 3a1eb544a5, glossary_link no failures since 03:40Z, no landed gate closing it sampled, stays IMPLEMENTED; rechecked 2026-12-19 11:36 fresh git ba506564f6 (glossary_link since 15:36Z no failures, PIPELINE.md stale 11:54Z claimable2 noema/0 ravi awaiting3 stars58/505, no new Hadi message in HADI_SHARED), status holds; rechecked 2026-12-19 15:36 fresh git 6bbe5e821c7 (glossary_link since 19:36Z no failures, demand_stat ready 2+2 running 0/0 stars 58, census 15:33 Ravi 22 whole-video 28.7%), status holds",
    "aliases": "",
    "id": "C265",
-   "last_checked": "2026-12-19T15:42"
+   "last_checked": "2026-12-19T15:42",
+   "paused": true
   },
   {
    "term": "Git inboxes",
@@ -3754,7 +3793,8 @@
    "evidence": "GAPS-1636 census 2026-12-19 16:36: lead_inbox on 1095 instances (inbox_ravi640 inbox_noema452 legacy ravi3) clean by convention only; planted write() lead_inbox path/banana/123 landed pre-fix (16/16 allocation marks), gate added core/jobs/jobs.py GAPS-1636, selftest 1203/1203; landing not yet verified in fresh git",
    "aliases": "",
    "id": "C266",
-   "last_checked": "2026-12-19T16:48"
+   "last_checked": "2026-12-19T16:48",
+   "paused": true
   },
   {
    "term": "GitHub issues for threads",
@@ -3837,7 +3877,8 @@
    "spec_prove": {
     "R-44": "peer_to_noema.md each run; her audit note"
    },
-   "last_checked": "2026-12-19T23:44"
+   "last_checked": "2026-12-19T23:44",
+   "paused": true
   },
   {
    "term": "Could we have done 10 instead of 5?",
@@ -3866,7 +3907,8 @@
    "spec_rules": [
     "R-154"
    ],
-   "last_checked_by": "ravi r-2368"
+   "last_checked_by": "ravi r-2368",
+   "paused": true
   },
   {
    "term": "Three layers per side",
@@ -3879,7 +3921,8 @@
    "evidence": "es since 22:04Z, no landed gate closing it sampled, stays IMPLEMENTED; rechecked 2026-12-19 00:40 fresh git 272c45d2fd, glossary_link no failures since 2026-12-19T04:42Z, commits since 3a1eb544a5 sampled (PDF versions/inbox/lane_tldr/checks) no landed gate closing or regressing it, stays IMPLEMENTED; rechecked 2026-12-19 12:36 fresh git b12cac96e7 (glossary_link since 16:36Z no failures, PIPELINE 16:59Z claimable0 all lanes awaiting1 stars58/505, no new Hadi in HADI_SHARED), status holds; rechecked 2026-12-19 16:36 fresh git 4925b26897d (glossary_link since 20:36Z no failures, demand ready 0+0 running 0/0 waiting-review 4+4 stars 58, census 16:33 Ravi 16 whole-video 27.2%), status holds",
    "aliases": "",
    "id": "C275",
-   "last_checked": "2026-12-19T16:41"
+   "last_checked": "2026-12-19T16:41",
+   "paused": true
   },
   {
    "term": "Side-chat agent",
@@ -3933,7 +3976,8 @@
     "R-27": "reviewed_at on both instances"
    },
    "last_checked": "2026-12-19T23:44",
-   "last_checked_by": "ravi r-1664"
+   "last_checked_by": "ravi r-1664",
+   "paused": true
   },
   {
    "term": "Ready for use",
@@ -3946,7 +3990,8 @@
    "evidence": "o failures since 22:04Z, no landed gate closing it sampled, stays PARTIAL; rechecked 2026-12-19 00:40 fresh git 272c45d2fd, glossary_link no failures since 2026-12-19T04:42Z, commits since 3a1eb544a5 sampled (PDF versions/inbox/lane_tldr/checks) no landed gate closing or regressing it, stays PARTIAL; rechecked 2026-12-19 12:36 fresh git b12cac96e7 (glossary_link since 16:36Z no failures, PIPELINE 16:59Z claimable0 all lanes awaiting1 stars58/505, no new Hadi in HADI_SHARED), status holds; rechecked 2026-12-19 16:36 fresh git 4925b26897d (glossary_link since 20:36Z no failures, demand ready 0+0 running 0/0 waiting-review 4+4 stars 58, census 16:33 Ravi 16 whole-video 27.2%), status holds",
    "aliases": "",
    "id": "C279",
-   "last_checked": "2026-12-19T16:41"
+   "last_checked": "2026-12-19T16:41",
+   "paused": true
   },
   {
    "term": "Lessons board",
@@ -3972,7 +4017,8 @@
    "evidence": "es since 22:04Z, no landed gate closing it sampled, stays IMPLEMENTED; rechecked 2026-12-19 00:40 fresh git 272c45d2fd, glossary_link no failures since 2026-12-19T04:42Z, commits since 3a1eb544a5 sampled (PDF versions/inbox/lane_tldr/checks) no landed gate closing or regressing it, stays IMPLEMENTED; rechecked 2026-12-19 12:36 fresh git b12cac96e7 (glossary_link since 16:36Z no failures, PIPELINE 16:59Z claimable0 all lanes awaiting1 stars58/505, no new Hadi in HADI_SHARED), status holds; rechecked 2026-12-19 16:36 fresh git 4925b26897d (glossary_link since 20:36Z no failures, demand ready 0+0 running 0/0 waiting-review 4+4 stars 58, census 16:33 Ravi 16 whole-video 27.2%), status holds",
    "aliases": "",
    "id": "C281",
-   "last_checked": "2026-12-19T16:41"
+   "last_checked": "2026-12-19T16:41",
+   "paused": true
   },
   {
    "term": "Mistakes log",
@@ -4154,7 +4200,8 @@
    "evidence": "es since 22:04Z, no landed gate closing it sampled, stays IMPLEMENTED; rechecked 2026-12-19 00:40 fresh git 272c45d2fd, glossary_link no failures since 2026-12-19T04:42Z, commits since 3a1eb544a5 sampled (PDF versions/inbox/lane_tldr/checks) no landed gate closing or regressing it, stays IMPLEMENTED; rechecked 2026-12-19 12:36 fresh git b12cac96e7 (glossary_link since 16:36Z no failures, PIPELINE 16:59Z claimable0 all lanes awaiting1 stars58/505, no new Hadi in HADI_SHARED), status holds; rechecked 2026-12-19 16:36 fresh git 4925b26897d (glossary_link since 20:36Z no failures, demand ready 0+0 running 0/0 waiting-review 4+4 stars 58, census 16:33 Ravi 16 whole-video 27.2%), status holds",
    "aliases": "",
    "id": "C294",
-   "last_checked": "2026-12-19T16:41"
+   "last_checked": "2026-12-19T16:41",
+   "paused": true
   },
   {
    "term": "Burn-up to stage target",
@@ -4258,7 +4305,8 @@
    "evidence": "rechecked 2026-12-19 10:36 fresh git 00ae525417 (glossary_link since 14:42Z no failures, PIPELINE.md stale 11:54Z claimable2 noema/0 ravi awaiting3 stars58/505, no new Hadi msg HADI_SHARED last 22:41, C208 anchor hole noted n-3155), status holds; rechecked 2026-12-19 13:36 fresh git 8e31040770 (glossary_link since 17:38Z no failures, PIPELINE stale 16:59Z claimable0 awaiting1 stars58/505, Hadi 13:31 r-2521 two lines), status holds; rechecked 2026-12-19 23:40 fresh git jobs 5efbc18dc30 next c5ce4870dde polish ab13d56cd9a dash 3835dd92dba, glossary_link no failures since 03:36Z, stays IMPLEMENTED",
    "aliases": "",
    "id": "C302",
-   "last_checked": "2026-12-19T23:44"
+   "last_checked": "2026-12-19T23:44",
+   "paused": true
   },
   {
    "term": "Time-of-day ledger",
@@ -4326,7 +4374,8 @@
    "evidence": "rechecked 2026-12-19 10:36 fresh git 00ae525417 (glossary_link since 14:42Z no failures, PIPELINE.md stale 11:54Z claimable2 noema/0 ravi awaiting3 stars58/505, no new Hadi msg HADI_SHARED last 22:41, C208 anchor hole noted n-3155), status holds; rechecked 2026-12-19 14:36 fresh git 2ddb45ff302 (glossary_link since 18:36Z no failures, census 38 workers, two boards 14:37), status holds; rechecked 2026-12-19 23:40 fresh git jobs 5efbc18dc30 next c5ce4870dde polish ab13d56cd9a dash 3835dd92dba, glossary_link no failures since 03:36Z, stays PARTIAL",
    "aliases": "",
    "id": "C307",
-   "last_checked": "2026-12-19T23:44"
+   "last_checked": "2026-12-19T23:44",
+   "paused": true
   },
   {
    "term": "Interrupt only for a ready plan",
@@ -5560,7 +5609,8 @@
    "evidence": "glossary_link no failures since 23:36Z, no landed gate closing it sampled, stays PARTIAL; rechecked 2026-12-19 03:36 fresh git 2a411a2d03, glossary_link no failures since 2026-12-19T07:55Z, PIPELINE 08:27Z claimable0 all lanes pending4 stars55/505, no new Hadi msg (HADI_SHARED last 22:41), no landed gate closing or regressing it sampled, stays PARTIAL; rechecked 2026-12-19 09:36 fresh git 3612961100 (68 commits since 06b3f88cab, glossary_link since 13:39Z no failures, PIPELINE.md stale 11:54Z claimable2 noema/0 ravi stars58/505), status holds; rechecked 2026-12-19 13:36 fresh git 8e31040770 (glossary_link since 17:38Z no failures, PIPELINE stale 16:59Z claimable0 awaiting1 stars58/505, Hadi 13:31 r-2521 two lines), status holds; rechecked 2026-12-19 23:40 fresh git jobs 5efbc18dc30 next c5ce4870dde polish ab13d56cd9a dash 3835dd92dba, glossary_link no failures since 03:36Z, stays PARTIAL",
    "aliases": "",
    "id": "C402",
-   "last_checked": "2026-12-19T23:44"
+   "last_checked": "2026-12-19T23:44",
+   "paused": true
   },
   {
    "term": "OPS-SELF-MAINT",
@@ -5907,7 +5957,8 @@
    "spec_rules": [
     "R-69"
    ],
-   "last_checked": "2026-12-19T23:44"
+   "last_checked": "2026-12-19T23:44",
+   "paused": true
   },
   {
    "term": "No ownership lines; root-cause fix",
@@ -6004,7 +6055,8 @@
    "spec_rules": [
     "R-76"
    ],
-   "last_checked": "2026-12-19T23:44"
+   "last_checked": "2026-12-19T23:44",
+   "paused": true
   },
   {
    "term": "Mint lands in git (no local-only jobs)",
@@ -6020,7 +6072,8 @@
    "spec_rules": [
     "R-77"
    ],
-   "last_checked": "2026-12-19T23:44"
+   "last_checked": "2026-12-19T23:44",
+   "paused": true
   },
   {
    "term": "Create-criticize-update twice",
@@ -6059,7 +6112,8 @@
    "spec_prove": {
     "R-81": "minted->picked->reviewed->passed + lessons now vs later from instance files"
    },
-   "last_checked": "2026-12-19T23:44"
+   "last_checked": "2026-12-19T23:44",
+   "paused": true
   },
   {
    "term": "Do now, no timelines",
@@ -6095,7 +6149,8 @@
     "R-85",
     "R-90"
    ],
-   "last_checked": "2026-12-19T23:44"
+   "last_checked": "2026-12-19T23:44",
+   "paused": true
   },
   {
    "term": "Cross-approve minted jobs; same mint strategy",
@@ -6111,7 +6166,8 @@
    "spec_rules": [
     "R-86"
    ],
-   "last_checked": "2026-12-19T23:44"
+   "last_checked": "2026-12-19T23:44",
+   "paused": true
   },
   {
    "term": "Jobs right first time; placeholder is a dependency",
@@ -6143,7 +6199,8 @@
    "spec_rules": [
     "R-88"
    ],
-   "last_checked": "2026-12-19T23:44"
+   "last_checked": "2026-12-19T23:44",
+   "paused": true
   },
   {
    "term": "Landing by plain git push",
@@ -6192,7 +6249,8 @@
    "spec_rules": [
     "R-93"
    ],
-   "last_checked": "2026-12-19T23:44"
+   "last_checked": "2026-12-19T23:44",
+   "paused": true
   },
   {
    "term": "Jobs are file transformations, never paperwork",
@@ -6289,7 +6347,8 @@
    "spec_rules": [
     "R-105"
    ],
-   "last_checked": "2026-12-19T23:44"
+   "last_checked": "2026-12-19T23:44",
+   "paused": true
   },
   {
    "term": "Right first time, never garbage to fix later",
@@ -6387,7 +6446,8 @@
    "spec_rules": [
     "R-113"
    ],
-   "last_checked": "2026-12-19T23:44"
+   "last_checked": "2026-12-19T23:44",
+   "paused": true
   },
   {
    "term": "Best output carries forward from test rounds",
@@ -6404,7 +6464,8 @@
     "R-114"
    ],
    "last_checked": "2026-12-19T23:44",
-   "last_checked_by": "ravi r-2554"
+   "last_checked_by": "ravi r-2554",
+   "paused": true
   },
   {
    "term": "Per-unit alignment wakeup for 100% units; video changes only via A/B",
@@ -6469,7 +6530,8 @@
     "R-118",
     "R-120"
    ],
-   "last_checked": "2026-12-19T23:44"
+   "last_checked": "2026-12-19T23:44",
+   "paused": true
   },
   {
    "term": "Flat schematic panels cap below 50; illustrated panels required",
@@ -6551,7 +6613,8 @@
    "spec_rules": [
     "R-124"
    ],
-   "last_checked": "2026-12-19T23:44"
+   "last_checked": "2026-12-19T23:44",
+   "paused": true
   },
   {
    "term": "Noema notes land direct same turn, not behind pusher queue",
@@ -6567,7 +6630,8 @@
    "spec_rules": [
     "R-125"
    ],
-   "last_checked": "2026-12-19T23:44"
+   "last_checked": "2026-12-19T23:44",
+   "paused": true
   },
   {
    "term": "Dashboard up to date with current focus",
@@ -6682,7 +6746,8 @@
    "spec_rules": [
     "R-132"
    ],
-   "last_checked": "2026-12-19T23:44"
+   "last_checked": "2026-12-19T23:44",
+   "paused": true
   },
   {
    "term": "U9-U14 structure now (choreography + panel table + structure PDF)",
@@ -6957,13 +7022,29 @@
    "source": "Hadi 2026-12-20 00:42-00:44: you cannot stay in old style of working as we have moved on to a different version",
    "where": "cron bodies, wakeup reports, asset registry kind audit",
    "status": "PARTIAL",
-   "evidence": "2026-12-20 00:44 test lanes sz-ctx-lane-tldr/sz-testb-lane-tldr disabled, mint-ahead/ASSET-ADOPT/star-ledger workers stopped, wakeup bodies being rewritten + asset-kind audit running (main line); new bodies not yet landed/proven in fresh git",
+   "evidence": "2026-12-20 01:36 wakeup rewrites applied 30/30 gate, test lanes disabled, MULTITASKING.md rewritten deliverable streams; asset-kind audit still running (U7 pilot worker c272d6ab), glossary paused-tagging absent (0 concepts tagged paused), stays PARTIAL",
    "aliases": "",
    "id": "C486",
    "spec_rules": [
     "R-157"
    ],
-   "last_checked": "2026-12-20T00:47"
+   "last_checked": "2026-12-20T01:41"
+  },
+  {
+   "term": "Per-unit completion ETA on dashboard",
+   "level": "SYSTEM",
+   "group": "production",
+   "definition": "Dashboard shows, per unit, an estimated completion time from measured per-layer rates, layers sequential per unit, parallel workers/lanes and the single Blender lock accounted for; Hadi gates shown as after-gate plus hours, never a bare date hiding a gate.",
+   "source": "Hadi 2026-12-20 00:58: \"Do you have a rate at which you're completing the units and the assets and based on that can you dashboard start to include an estimate for when each unit will be completed considering that you are working in parallel with multiple workers\"",
+   "where": "hidden_files/dashboard/eta.py feeding sz-dashboard-30min Board A; landed in git",
+   "status": "PARTIAL",
+   "evidence": "2026-12-20 01:36 eta.py exists local only (hidden_files/dashboard/eta.py 23448B, selftest pass, dashboard cron ETA step added 01:13 first applies 01:31); searched all four branches fresh git jobs c3c303e088e next 50d68564f15 polish ab13d56cd9a dash 3835dd92dba: no eta.py in git, local-only never counts implemented",
+   "aliases": "",
+   "id": "C487",
+   "spec_rules": [
+    "R-158"
+   ],
+   "last_checked": "2026-12-20T01:36"
   }
  ],
  "flows": [

@@ -76,7 +76,7 @@ def local_pdfs(units=UNITS):
                             'sha256': sha256_file(p), 'git_blob': None})
     return out
 
-def git_pdfs(repo=REPO):
+def git_pdfs(repo=REPO, rows=None):
     out = subprocess.run(
         ['git', '-C', repo, 'ls-tree', '-r', 'origin/muse/sz-jobs', '--',
          GIT_PREFIX], capture_output=True, text=True)
@@ -90,7 +90,11 @@ def git_pdfs(repo=REPO):
         blob = meta.split()[2]
         rel = path[len('section-zero/jobs/plans/'):]
         local = os.path.join(PLANS, rel)
-        digest = sha256_file(local) if os.path.exists(local) else None
+        # blob-first: a landed blob already in the ledger needs no hash
+        # (wired wakeup check stays fast; identity is the blob, C466)
+        known = rows is not None and any(r.get('git_blob') == blob for r in rows)
+        digest = None if known else (sha256_file(local)
+                                     if os.path.exists(local) else None)
         pdfs.append({'path': rel, 'file': local, 'sha256': digest,
                      'git_blob': blob})
     return pdfs
@@ -211,7 +215,7 @@ def main(argv):
     cmd = argv[0] if argv else ''
     rows = load_ledger()
     if cmd == 'unshown':
-        pdfs = git_pdfs() if use_git else local_pdfs()
+        pdfs = git_pdfs(rows=rows) if use_git else local_pdfs()
         u = unshown(pdfs, rows)
         for pdf in u:
             print('UNSHOWN %s · %s' % (pdf['path'], pdf['score']))
@@ -219,7 +223,7 @@ def main(argv):
               ' (clean)' if not u else ' — attach each to Hadi, then record'))
         return 0 if not u else 1
     if cmd == 'baseline':
-        pdfs = git_pdfs() if use_git else local_pdfs()
+        pdfs = git_pdfs(rows=rows) if use_git else local_pdfs()
         print('baseline rows added: %d' % baseline(pdfs, rows))
         return 0
     if cmd in ('check', 'record'):

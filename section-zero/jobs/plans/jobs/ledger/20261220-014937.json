@@ -1,0 +1,42 @@
+[
+ {
+  "job_id": "SPEC-0142a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "plan/GLOSSARY.md",
+   "plan/WORKFLOW_SPEC.md",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 171,
+  "lines_removed": 72,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "glossary refresh: deviation 334",
+  "enqueued_at": 1797748970.2305105
+ },
+ {
+  "job_id": "SWEEP-0149",
+  "author": "ravi",
+  "files": [
+   "hq/FOCUS.md",
+   "hq/pdf_shown_gate.py",
+   "hq/wakeup_multitask_gate.py",
+   "plan/HOURLY_RATES.md",
+   "plan/PAUSED_CONCEPTS.md",
+   "plan/dashboard_eta.py",
+   "plan/glossary_tools.py"
+  ],
+  "deletes": [],
+  "lines_added": 756,
+  "lines_removed": 25,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 7 drifted text files"
+ }
+]
