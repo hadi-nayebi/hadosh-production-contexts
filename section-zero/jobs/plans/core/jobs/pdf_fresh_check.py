@@ -31,6 +31,14 @@
       non-positive = standard_missing, job STOPs), each panel verdict weighs 1, so many easy panel PASSes
       cannot dilute a critical standard FAIL (Noema r2); done 1.0 only with off empty; and when the PDF is the unit's newest
       storyboard, pdfscore reads this exact file (fresh_same_pdf true, not 'unverified').
+  C479: when the PDF's unit has a HADI_DESCRIPTION.md (unit derived from the
+      PDF/report paths, description found beside them or at
+      context/units/unit-NN/HADI_DESCRIPTION.md; --description/--unit override),
+      the report must end with `## HADI_DESCRIPTION checks`, one
+      `- DNN-NN: PASS|FAIL|NOT SHOWN — <evidence>` line per element
+      (description_check.py); missing/incomplete checks refuse, and a
+      FAIL/NOT SHOWN element enters status `off`/`done` as desc:DNN-NN, so
+      fresh PASS (done 1.0) is impossible while Hadi's description is missed.
 Exit 0 = pass, 1 = findings. --selftest plants every refusal named in the review plus good cases.
 """
 import sys, os, re, json, glob, argparse, hashlib, subprocess, tempfile, shutil, math, unicodedata
@@ -38,6 +46,7 @@ import sys, os, re, json, glob, argparse, hashlib, subprocess, tempfile, shutil,
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from review_checks import _fold_key_name  # shared identity canonicalisation
+import description_check  # C479 scorer-vs-Hadi's-description gate
 STD_LINE = re.compile(r"^-\s+(\S+)\s+(PASS|FAIL)\s+(p\d+(?:,\s*p\d+)*)\s*:\s*(\S.*)$")
 STD_NA_LINE = re.compile(r"^-\s+(\S+)\s+N/A\s*:\s*(\S.*)$")  # v12 A-137: standards only, no pages
 NA_PASS = re.compile(r"^\W*(n\s*/\s*a\b|na\b|not\s+applicable\b|does\s+not\s+apply\b)", re.I)
@@ -683,7 +692,7 @@ def assemble_pages(panel_map_file, record_file, stdp, pdf):
 
 def parse_report(path, pdf, stdp, groups, panels_file=None, panels_sha=None,
                  panel_map_file=None, panel_map_sha=None,
-                 record_file=None, record_sha=None):
+                 record_file=None, record_sha=None, description=None, unit=None):
     errs = []; verdicts = {}
     text = open(path).read(); n = pages(pdf)
     if n is None: return ["PDF page count unreadable (pdfinfo)"], verdicts
@@ -699,7 +708,14 @@ def parse_report(path, pdf, stdp, groups, panels_file=None, panels_sha=None,
     # r7: extra ## Banana section with contradictory FAILs and prose before
     # Standards passed; exact shape only, in order, exact case.
     exact_heads = [h.strip() for h in re.findall(r"^##\s+(.+?)\s*$", text, re.M)]
-    want_heads = ["Standards", "Panels", "Panels without a visual"]
+    # C479: a unit with HADI_DESCRIPTION.md must carry per-element checks
+    # as the final section; auto-derived from paths so minted report
+    # commands refuse a structure-only verdict with no new flag.
+    desc_path = description_check.find_description([pdf, path], explicit=description, unit=unit)
+    if description and not desc_path:
+        errs.append(f"HADI_DESCRIPTION: --description {description!r} unreadable/missing")
+    want_heads = ["Standards", "Panels", "Panels without a visual"] + \
+        (["HADI_DESCRIPTION checks"] if desc_path else [])
     if exact_heads != want_heads:
         errs.append(f"report sections {exact_heads} != exact shape {want_heads} "
                     f"(extra, missing, duplicate, reordered or capitalised sections refuse)")
@@ -825,18 +841,35 @@ def parse_report(path, pdf, stdp, groups, panels_file=None, panels_sha=None,
             seen_novis.add(pid)
             if pid not in panels: errs.append(f"panel without visual {pid} is not a described panel")
             elif panels[pid] != "FAIL": errs.append(f"panel {pid} has no visual but is marked PASS")
-    verdicts = {**{f"std:{k}": v for k, v in got.items()}, **{f"panel:{k}": v for k, v in panels.items()}}
+    desc_verdicts = {}
+    if desc_path:
+        try:
+            desc_text = open(desc_path).read()
+        except OSError as e:
+            errs.append(f"HADI_DESCRIPTION: {desc_path} unreadable: {e}"); desc_text = None
+        if desc_text is not None:
+            for f in description_check.check(desc_text, text):
+                errs.append(f"HADI_DESCRIPTION ({os.path.basename(os.path.dirname(desc_path))}): {f}")
+            # FAIL/NOT SHOWN elements are FAIL verdicts: they enter status
+            # off/done, so fresh PASS cannot ride over a missed description.
+            for eid, v, _ev in description_check.CHECK.findall(text):
+                desc_verdicts[f"desc:{eid}"] = "PASS" if v == "PASS" else "FAIL"
+    verdicts = {**{f"std:{k}": v for k, v in got.items()},
+                **{f"panel:{k}": v for k, v in panels.items()}, **desc_verdicts}
     return errs, verdicts
 
 
 def report(path, pdf, stdp, groups, panels_file=None, panels_sha=None,
-           panel_map_file=None, panel_map_sha=None, record_file=None, record_sha=None):
+           panel_map_file=None, panel_map_sha=None, record_file=None, record_sha=None,
+           description=None, unit=None):
     return parse_report(path, pdf, stdp, groups, panels_file, panels_sha,
-                        panel_map_file, panel_map_sha, record_file, record_sha)[0]
+                        panel_map_file, panel_map_sha, record_file, record_sha,
+                        description, unit)[0]
 
 
 def status(path, pdf, rep, stdp=None, groups=None, panels_file=None, panels_sha=None,
-           panel_map_file=None, panel_map_sha=None, record_file=None, record_sha=None):
+           panel_map_file=None, panel_map_sha=None, record_file=None, record_sha=None,
+           description=None, unit=None):
     errs = []
     try: st = load_json_strict(path)
     except Exception as e: return [f"fresh_status unreadable (duplicate JSON keys refuse): {e}"]
@@ -853,7 +886,7 @@ def status(path, pdf, rep, stdp=None, groups=None, panels_file=None, panels_sha=
     if stdp:
         rerr, v = parse_report(rep, pdf, stdp, groups or ["transcript", "visual", "structure"],
                                panels_file, panels_sha, panel_map_file, panel_map_sha,
-                               record_file, record_sha)
+                               record_file, record_sha, description, unit)
         try:
             w = std_weight(stdp)
         except Exception as e:
@@ -1234,6 +1267,11 @@ def selftest():
         for pid in pids:
             lines.append(f"- {pid} p{page_of(pid, pids, seg)} PASS: panel visual described here")
         lines += ["## Panels without a visual", "none"]
+        _dp = description_check.find_description([pdf_path])
+        if _dp:  # C479: honest report checks every Hadi-description element
+            lines.append("## HADI_DESCRIPTION checks")
+            lines += [f"- {eid}: PASS — element seen as described here"
+                      for eid in description_check.elements(open(_dp).read())]
         return w(os.path.join(t, f"real_{unit}_{page_of.__name__}.md"), "\n".join(lines) + "\n")
     def honest(pid, pids, seg): return 2 + pids.index(pid) // 4
     def seg_index(pid, pids, seg):
@@ -1320,6 +1358,23 @@ def selftest():
     bad(report(R2, P, stmust, G), "must-apply")
     assert must_apply_ids(stmust) == {"T1", "S1"}, must_apply_ids(stmust); n += 1
     assert must_apply_ids(st) == set(); n += 1
+    # C479 planted: verdict without per-element HADI_DESCRIPTION checks
+    # refused automatically; compliant report passes; FAIL element enters
+    # status off (fresh PASS impossible over a missed description).
+    descf = w(os.path.join(t, "HADI_DESCRIPTION.md"),
+              "# U7\n- [D07-01] alpha thing described\n- [D07-02] beta thing described\n")
+    bad(report(R3, P, st, G, description=descf), "HADI_DESCRIPTION")
+    good_desc = w(os.path.join(t, "rdesc.md"), open(R3).read() +
+                  "## HADI_DESCRIPTION checks\n"
+                  "- D07-01: PASS — alpha seen on page one\n"
+                  "- D07-02: PASS — beta seen on page two\n")
+    assert report(good_desc, P, st, G, description=descf) == [], \
+        report(good_desc, P, st, G, description=descf); n += 1
+    fail_desc = w(os.path.join(t, "rdescfail.md"), open(good_desc).read().replace(
+        "- D07-02: PASS", "- D07-02: FAIL"))
+    assert report(fail_desc, P, st, G, description=descf) == []; n += 1  # honest FAIL report is well-formed
+    _e, _v = parse_report(fail_desc, P, st, G, description=descf)
+    assert _v.get("desc:D07-02") == "FAIL" and _v.get("desc:D07-01") == "PASS", _v; n += 1
     shutil.rmtree(t)
     print(f"pdf_fresh_check selftest PASS {n}/{n}")
 
@@ -1336,17 +1391,21 @@ if __name__ == "__main__":
     x.add_argument("--panel-map", required=True); x.add_argument("--panel-map-sha", required=True)
     x.add_argument("--assemble-record", required=True); x.add_argument("--assemble-record-sha", required=True)
     x.add_argument("--groups", default="transcript,visual,structure")
+    x.add_argument("--description"); x.add_argument("--unit", type=int)
     x = s.add_parser("status"); x.add_argument("file"); x.add_argument("--pdf", required=True); x.add_argument("--report", required=True)
     x.add_argument("--standards", required=True); x.add_argument("--groups", default="transcript,visual,structure"); x.add_argument("--panels", required=True); x.add_argument("--panels-sha", required=True)
     x.add_argument("--panel-map", required=True); x.add_argument("--panel-map-sha", required=True)
     x.add_argument("--assemble-record", required=True); x.add_argument("--assemble-record-sha", required=True)
+    x.add_argument("--description"); x.add_argument("--unit", type=int)
     x = s.add_parser("note"); x.add_argument("file"); x.add_argument("--instance", required=True); x.add_argument("--status", required=True)
     a = ap.parse_args()
     if a.cmd == "blind": e = blind(a.instance, a.instances_dir,
                                    minted=[(a.pdf, a.sha), (a.transcript, a.transcript_sha), (a.video_json, a.video_json_sha)])
     elif a.cmd == "report": e = report(a.file, a.pdf, a.standards, a.groups.split(","), a.panels, a.panels_sha,
-                                       a.panel_map, a.panel_map_sha, a.assemble_record, a.assemble_record_sha)
+                                       a.panel_map, a.panel_map_sha, a.assemble_record, a.assemble_record_sha,
+                                       a.description, a.unit)
     elif a.cmd == "note": e = note(a.file, a.instance, a.status)
     else: e = status(a.file, a.pdf, a.report, a.standards, a.groups.split(","), a.panels, a.panels_sha,
-                     a.panel_map, a.panel_map_sha, a.assemble_record, a.assemble_record_sha)
+                     a.panel_map, a.panel_map_sha, a.assemble_record, a.assemble_record_sha,
+                     a.description, a.unit)
     print("\n".join(e) or "PASS"); sys.exit(1 if e else 0)

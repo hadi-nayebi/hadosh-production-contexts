@@ -31,13 +31,16 @@ Usage:
   description_check.py selftest
 Exit 0 pass, 1 refused, 2 usage/unreadable.
 
-Hook (named, not yet wired — needs the PDF coordinator, because scorer
-verdict commands are pinned at mint): run this in pdf_fresh_check.py
-`report` and in stamp_check.py `packet`/`ready-pdf` before accepting any
-score for a unit that has a HADI_DESCRIPTION.md, passing that unit number.
-Until wired, the coordinator runs it by hand on every scorer verdict.
+Wired (C479 closure, 2026-12-19): pdf_fresh_check.py `report`/`status`
+and stamp_check.py `packet`/`ready-pdf` call check() automatically —
+the unit is derived from the PDF/report/packet/stamps paths
+(unit-NN / U<NN> component) and the description is found beside those
+paths or at plans/context/units/unit-NN/HADI_DESCRIPTION.md, so minted
+commands need no new flag; --description/--unit override when paths
+carry no unit. A verdict for such a unit without per-element checks
+is refused by those gates, not run by hand.
 """
-import re, sys, tempfile
+import os, re, sys, tempfile
 from pathlib import Path
 
 ELEM = re.compile(r"^- \[(D\d{2}-\d{2})\]", re.M)
@@ -50,8 +53,50 @@ def elements(desc_text):
     if len(set(ids)) != len(ids): raise ValueError("duplicate element ids in description")
     return ids
 
-def check(desc_text, verdict_text):
-    """Return list of findings; empty = pass."""
+UNIT_RX = re.compile(r"(?:unit[-_]?|(?<![A-Za-z])U)0*(\d{1,2})(?!\d)", re.I)
+
+def unit_from_paths(paths):
+    """Unit number named by the first path that names one (filename
+    component wins over its directories), else None. Real scorer paths
+    carry it: context/units/unit-10/..., PDF-FRESH-CHECK-U10-...,
+    unit-10.pdf. A path naming no unit yields None (gate then needs an
+    explicit --description/--unit from the caller)."""
+    for p in paths:
+        if not p: continue
+        for comp in reversed(Path(str(p)).parts):
+            m = UNIT_RX.search(comp)
+            if m and 1 <= int(m.group(1)) <= 99:
+                return int(m.group(1))
+    return None
+
+def find_description(paths, explicit=None, unit=None):
+    """HADI_DESCRIPTION.md governing these paths, or None when the unit
+    has none (gate does not apply). Explicit path wins; then a
+    HADI_DESCRIPTION.md beside any named path or its ancestors; then
+    plans/context/units/unit-NN/ relative to this file for the unit
+    derived from the paths."""
+    if explicit:
+        return explicit if os.path.isfile(explicit) else None
+    for p in paths:
+        if not p: continue
+        d = Path(str(p)).resolve()
+        d = d if d.is_dir() else d.parent
+        for anc in (d, *d.parents):
+            cand = anc / "HADI_DESCRIPTION.md"
+            if cand.is_file(): return str(cand)
+            if anc.name in ("plans", "workspace") or anc.parent == anc: break
+    # Minted commands may name files relative to the unit dir; cwd is
+    # the fallback unit source when no named path carries one.
+    u = unit if unit is not None else unit_from_paths([*paths, os.getcwd()])
+    if u is not None:
+        cand = (Path(__file__).resolve().parents[2] / "context" / "units"
+                / f"unit-{int(u):02d}" / "HADI_DESCRIPTION.md")
+        if cand.is_file(): return str(cand)
+    return None
+
+def check(desc_text, verdict_text, score=None):
+    """Return list of findings; empty = pass. `score` (the gate's own
+    bound score) overrides any score line inside the verdict text."""
     try: ids = elements(desc_text)
     except ValueError as e: return [str(e)]
     if "HADI_DESCRIPTION checks" not in verdict_text:
@@ -69,8 +114,9 @@ def check(desc_text, verdict_text):
         if len(evidence.strip()) < 10: out.append(f"element {i}: evidence under 10 chars")
         if verdict != "PASS": bad.append(i)
     m = SCORE.search(verdict_text)
-    if bad and m and int(m.group(1)) >= 80:
-        out.append(f"score {m.group(1)} >= 80 but elements not PASS: {', '.join(bad)}")
+    eff = score if score is not None else (int(m.group(1)) if m else None)
+    if bad and eff is not None and eff >= 80:
+        out.append(f"score {eff} >= 80 but elements not PASS: {', '.join(bad)}")
     return out
 
 def selftest():
@@ -91,6 +137,17 @@ def selftest():
         got = bool(check(desc, verdict))
         assert got == refused, f"{name}: refused={got}, findings={check(desc, verdict)}"
         n += 1; print(f"  ok {name}")
+    # wiring helpers: unit derivation, description discovery, bound score
+    assert unit_from_paths(["plans/context/units/unit-10/x.pdf"]) == 10; n += 1
+    assert unit_from_paths(["job_instances/PDF-FRESH-CHECK-U9-ravi-R1/fresh.md"]) == 9; n += 1
+    assert unit_from_paths(["scratch/banana.pdf"]) is None; n += 1
+    assert unit_from_paths([None, "u/unit-07-storyboard-v2.pdf"]) == 7; n += 1
+    print("  ok unit_from_paths derives unit from scorer paths, None when unnamed")
+    # bound score from the calling gate overrides a missing/low score line
+    fail_low = good.replace("score: 85", "score: 40").replace("D99-02: PASS", "D99-02: FAIL")
+    assert check(desc, fail_low, score=91), "bound score 91 + FAIL must refuse"; n += 1
+    assert not check(desc, fail_low, score=40); n += 1
+    print("  ok bound score param: FAIL at gate score >=80 refused")
     # real descriptions on disk must parse
     here = Path(__file__).resolve()
     for unit in ("09", "10"):
@@ -98,6 +155,10 @@ def selftest():
         if p.exists():
             ids = elements(p.read_text()); n += 1
             print(f"  ok unit-{unit} HADI_DESCRIPTION.md parses: {len(ids)} elements")
+    found = find_description(["job_instances/PDF-ASSEMBLE-U10-ravi-R4/unit-10.pdf"])
+    assert found and found.endswith("unit-10/HADI_DESCRIPTION.md"), found; n += 1
+    print(f"  ok find_description auto-discovers unit-10 description from PDF path")
+    assert find_description(["scratch/banana.pdf"]) is None; n += 1
     print(f"description_check selftest PASS {n}/{n}")
 
 def main(argv):

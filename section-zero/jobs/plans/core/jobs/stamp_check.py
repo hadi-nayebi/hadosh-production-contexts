@@ -33,13 +33,24 @@ Formats this tool defines (the contract the four gate types write to):
 
 Usage (exit 0 pass · 1 finding · 2 usage/unreadable):
   ready-pdf  --pdf P --sha S --stage 80|100 --stamps F --score-json J|- (--prev-stamps F | --first-unit)
+             [--description F] [--verdict F]
+             C479: when the unit has a HADI_DESCRIPTION.md (derived from
+             --pdf/--stamps paths, or --description), ready-pdf requires a
+             scorer verdict checking every element (description_check.py):
+             --verdict, else fresh_check_<sha>.md beside the PDF/STAMPS;
+             no verdict or incomplete checks refuse, FAIL/NOT SHOWN at
+             raw >= 80 refuses.
   ready-unit --unit-file U --sha S --stage 80|100 --score-file F (--prev-unit-file P | --first-unit)
              [--live-ref R]
   pdf-row    --stamps F --sha S --stage 80|100 --base-rev REV --feedback F
   unit-approval --unit-file U --sha S --stage 80|100 --base-rev REV --feedback F [--live-ref R]
   feedback   --file F
   packet     --file F --kind pdf|unit --sha S --max-questions N [--stage 80|100 --score-file F]
-             [--stamps F]
+             [--stamps F] [--description F]
+             C479: a pdf packet for a unit with HADI_DESCRIPTION.md must
+             carry `## HADI_DESCRIPTION checks` (one line per element);
+             missing/incomplete checks, or FAIL/NOT SHOWN at packet
+             score >= 80, refuse.
              with --stage/--score-file (UNIT-STAMP80/UNIT-FINAL100): packet score == the score
              file's `score:` and >= the stage floor (80 / 99); voice_note mp3 must exist non-empty
              with --stamps (PDF-STAMP80, kind pdf): last_seen_sha == the newest STAMPS row's
@@ -60,8 +71,10 @@ Usage (exit 0 pass · 1 finding · 2 usage/unreadable):
                                                second JSON file in the unit dir with the same unit.id: refused
   --selftest
 """
-import sys, os, re, json, hashlib, subprocess, argparse, tempfile, shutil, datetime, unicodedata
+import sys, os, re, json, glob, hashlib, subprocess, argparse, tempfile, shutil, datetime, unicodedata
 from collections import Counter
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import description_check  # C479 scorer-vs-Hadi's-description gate
 
 SHA_RE = {"pdf": re.compile(r"^[0-9a-f]{64}$"), "unit": re.compile(r"^[0-9a-f]{40}$")}
 REF_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:-]{7,127}$")
@@ -402,7 +415,7 @@ def cmd_feedback(path, expect=None, kind=None, sha=None, stage_want=None, standa
     return 0
 
 
-def cmd_packet(path, kind, sha, maxq, stage=None, score_file=None, stamps=None, last_seen_sha=None, expect_change_lines=None, live_url=None, standards_ids=None):
+def cmd_packet(path, kind, sha, maxq, stage=None, score_file=None, stamps=None, last_seen_sha=None, expect_change_lines=None, live_url=None, standards_ids=None, description=None):
     where = f"packet {os.path.basename(path)}"
     need(os.path.isfile(path), f"{where}: missing")
     text = open(path).read()
@@ -414,13 +427,16 @@ def cmd_packet(path, kind, sha, maxq, stage=None, score_file=None, stamps=None, 
     # every packet line is a header key, a tagged change, a Q line,
     # blank, or a plain heading.
     for ln in text.splitlines():
+        if description_check.CHECK.match(ln):
+            continue  # C479 per-element check line, validated below
         if not ln.strip() or _item_like(ln) or _question_like(ln) or _key_like(ln):
             continue
         need(_clean(ln).lstrip().startswith("#"),
              f"{where}: prose line in packet (header/change/Q lines only): "
              f"{ln.strip()[:60]!r}")
     h = strict_keys([ln for ln in text.splitlines()
-                     if not _item_like(ln) and not _question_like(ln)],
+                     if not _item_like(ln) and not _question_like(ln)
+                     and not description_check.CHECK.match(ln)],
                     {"sha", "last_seen_sha", "score", "voice_note", "link"}
                     | ({"live_ref"} if kind == "unit" else set()),
                     where, allow_prose=True)
@@ -488,6 +504,19 @@ def cmd_packet(path, kind, sha, maxq, stage=None, score_file=None, stamps=None, 
         need(int(m.group(1)) >= floor, f"{where}: score file score {m.group(1)} < stage-{stage} floor {floor}")
         need(int(h["score"]) == int(m.group(1)),
              f"{where}: packet score {h['score']} != score file score {m.group(1)}")
+    if kind == "pdf":
+        # C479: packet score may not ride over Hadi's description. Unit
+        # derived from packet/score/stamps paths; --description overrides.
+        desc_path = description_check.find_description(
+            [path, score_file, stamps], explicit=description)
+        need(not description or desc_path,
+             f"{where}: --description {description!r} unreadable/missing")
+        if desc_path or "HADI_DESCRIPTION checks" in text:
+            need(desc_path, f"{where}: HADI_DESCRIPTION checks present but no "
+                            f"description found for this unit (pass --description)")
+            findings = description_check.check(
+                open(desc_path).read(), text, score=int(h["score"]))
+            need(not findings, f"{where}: HADI_DESCRIPTION: {'; '.join(findings)}")
     need(h.get("voice_note", "").endswith(".mp3"), f"{where}: voice_note is not an .mp3 path")
     # PDF-FINAL100 r3 d1: /nonexistent/nope.mp3 + example.invalid link passed.
     base = os.path.dirname(os.path.abspath(path))
@@ -539,9 +568,10 @@ def cmd_packet(path, kind, sha, maxq, stage=None, score_file=None, stamps=None, 
         need(exists(link), f"{where}: link {link!r} is not an existing file")
     # r8: indented extra change lines and q:/indented Q:/Q:no-space extra
     # questions passed the exact counts. Count every form.
-    ch = [ln.strip() for ln in text.splitlines() if _item_like(ln)]
+    ch = [ln.strip() for ln in text.splitlines()
+          if _item_like(ln) and not description_check.CHECK.match(ln)]
     for ln in text.splitlines():
-        if _item_like(ln):
+        if _item_like(ln) and not description_check.CHECK.match(ln):
             need(re.match(r"^- \[S:([TAVS]\d+|none)\] \S", ln),
                  f"{where}: change line not in canonical '- [S:<id>|none] ...' form: {ln.strip()[:60]!r}")
     need(ch, f"{where}: no change lines")
@@ -596,6 +626,35 @@ def cmd_ready_pdf(a):
     need(isinstance(sj.get("raw"), (int, float)) and not isinstance(sj.get("raw"), bool)
          and sj["raw"] == sj["raw"] and abs(sj["raw"]) != float("inf")
          and sj["raw"] >= floor, f"ready-pdf: raw score {sj.get('raw')!r} < {floor}")
+    # C479: no stamp-ready score without a verdict that checked every
+    # element of Hadi's description for this unit.
+    desc_path = description_check.find_description(
+        [a.pdf, a.stamps], explicit=getattr(a, "description", None))
+    need(not getattr(a, "description", None) or desc_path,
+         f"ready-pdf: --description {getattr(a, 'description', None)!r} unreadable/missing")
+    verdict = getattr(a, "verdict", None)
+    if desc_path or verdict:
+        need(desc_path, "ready-pdf: --verdict given but no HADI_DESCRIPTION "
+                        "found for this unit (pass --description)")
+        if not verdict:
+            for d in {os.path.dirname(os.path.abspath(a.pdf)),
+                      os.path.dirname(os.path.abspath(a.stamps))}:
+                cand = os.path.join(d, f"fresh_check_{a.sha}.md")
+                if os.path.isfile(cand):
+                    verdict = cand; break
+                for cand in sorted(glob.glob(os.path.join(d, "fresh_check_*.md"))):
+                    try:
+                        if open(cand).readline().strip() == f"sha256: {a.sha}":
+                            verdict = cand; break
+                    except OSError:
+                        pass
+                if verdict: break
+        need(verdict and os.path.isfile(verdict),
+             f"ready-pdf: unit has HADI_DESCRIPTION ({desc_path}) but no scorer "
+             f"verdict with per-element checks found; pass --verdict <fresh_check report>")
+        findings = description_check.check(
+            open(desc_path).read(), open(verdict).read(), score=int(sj["raw"]))
+        need(not findings, f"ready-pdf: HADI_DESCRIPTION: {'; '.join(findings)}")
     rows = verdict_rows(open(a.stamps).read() if os.path.exists(a.stamps) else "", "ready-pdf STAMPS")
     need(not any(r["sha256"] == a.sha and r["stage"] == a.stage for r in rows), f"ready-pdf: sha already judged at stage {a.stage}")
     need(not any(r["verdict"] == "FINAL" for r in rows), "ready-pdf: unit already FINAL 100")
@@ -1269,6 +1328,20 @@ def selftest():
         W("u/STAMPS.md", hdr)
         pv = os.path.join(T, "p/STAMPS.md")
         run(["ready-pdf", "--pdf", pdf, "--sha", S, "--stage", "80", "--stamps", st, "--score-json", "-", "--prev-stamps", pv], 0, good_score)
+        # C479 planted: description unit, verdict without per-element
+        # checks refused; no verdict refused; compliant verdict passes.
+        desc99 = W("u/desc99.md", "# U\n- [D99-01] alpha thing\n- [D99-02] beta thing\n")
+        vbad = W("u/verdict99.md", "score: 91\nstructure coherent, looks great\n")
+        rp = ["ready-pdf", "--pdf", pdf, "--sha", S, "--stage", "80", "--stamps", st,
+              "--score-json", "-", "--prev-stamps", pv, "--description", desc99]
+        run(rp + ["--verdict", vbad], 1, good_score)
+        run(rp, 1, good_score)  # no verdict discoverable
+        vgood = W("u/verdict99.md", "## HADI_DESCRIPTION checks\n"
+                  "- D99-01: PASS — alpha seen clearly here\n"
+                  "- D99-02: PASS — beta seen clearly here\n")
+        run(rp + ["--verdict", vgood], 0, good_score)
+        vfail = W("u/verdict99.md", open(vgood).read().replace("D99-02: PASS", "D99-02: FAIL"))
+        run(rp + ["--verdict", vfail], 1, good_score)  # FAIL at raw 81 refused
         run(["ready-pdf", "--pdf", pdf, "--sha", S, "--stage", "80", "--stamps", st, "--score-json", "-", "--prev-stamps", pv], 1,
             json.dumps({"raw": 81.4, "fresh": "stale (other PDF)", "fresh_same_pdf": False}))
         run(["ready-pdf", "--pdf", pdf, "--sha", S, "--stage", "80", "--stamps", st, "--score-json", "-", "--prev-stamps", st], 1, good_score)  # prev unstamped
@@ -1290,6 +1363,19 @@ def selftest():
         W(f"u/packet-{S[:12]}.pdf", "%PDF-fake")
         pk = W("u/HADI_PACKET.md", f"sha: {S}\nlast_seen_sha: none\nscore: 81\nvoice_note: voice/x.mp3\nlink: unit.pdf\n- [S:V7] grid fixed\nQ: colours ok?\n")
         run(["packet", "--file", pk, "--kind", "pdf", "--sha", S, "--max-questions", "1"], 0)
+        # C479 planted: packet without HADI_DESCRIPTION checks refused for
+        # a description unit; compliant packet passes; FAIL at 81 refused.
+        run(["packet", "--file", pk, "--kind", "pdf", "--sha", S, "--max-questions", "1",
+             "--description", desc99], 1)
+        pkd = W("u/HADI_PACKET-desc.md", open(pk).read() +
+                "## HADI_DESCRIPTION checks\n"
+                "- D99-01: PASS — alpha seen clearly here\n"
+                "- D99-02: PASS — beta seen clearly here\n")
+        run(["packet", "--file", pkd, "--kind", "pdf", "--sha", S, "--max-questions", "1",
+             "--description", desc99], 0)
+        W("u/HADI_PACKET-desc.md", open(pkd).read().replace("D99-02: PASS", "D99-02: FAIL"))
+        run(["packet", "--file", pkd, "--kind", "pdf", "--sha", S, "--max-questions", "1",
+             "--description", desc99], 1)
         # PDF-STAMP80 r4/r5 planted: invented last_seen_sha c*64 passed exit 0
         # (format-only, packet took no STAMPS argument). Bind to newest prior row.
         sc81 = W(f"u/pdf_score_{S}.md", f"sha: {S}\nscore: 81\n")
@@ -1813,6 +1899,7 @@ def main(argv):
     x = s.add_parser("ready-pdf"); x.add_argument("--pdf", required=True); x.add_argument("--sha", required=True)
     x.add_argument("--stage", type=int, choices=[80, 100], required=True); x.add_argument("--stamps", required=True)
     x.add_argument("--score-json", required=True); x.add_argument("--prev-stamps"); x.add_argument("--first-unit", action="store_true")
+    x.add_argument("--description"); x.add_argument("--verdict")
     x = s.add_parser("ready-unit"); x.add_argument("--unit-file", required=True); x.add_argument("--sha", required=True)
     x.add_argument("--stage", type=int, choices=[80, 100], required=True); x.add_argument("--score-file", required=True)
     x.add_argument("--prev-unit-file"); x.add_argument("--first-unit", action="store_true"); x.add_argument("--live-ref")
@@ -1830,6 +1917,7 @@ def main(argv):
     x.add_argument("--stage", type=int, choices=[80, 100]); x.add_argument("--score-file")
     x.add_argument("--stamps"); x.add_argument("--last-seen-sha")
     x.add_argument("--expect-change-lines", type=int); x.add_argument("--live-url"); x.add_argument("--standards-ids")
+    x.add_argument("--description")
     x = s.add_parser("unit-note"); x.add_argument("--file", required=True); x.add_argument("--instance", required=True)
     x.add_argument("--unit-file", required=True); x.add_argument("--sha", required=True)
     x.add_argument("--stage", type=int, choices=[80, 100], required=True); x.add_argument("--strict-note", action="store_true")
@@ -1855,7 +1943,7 @@ def main(argv):
         if a.cmd == "pdf-row": return cmd_pdf_row(a)
         if a.cmd == "unit-approval": return cmd_unit_approval(a)
         if a.cmd == "feedback": return cmd_feedback(a.file, None, a.kind, a.sha, a.stage, set(a.standards_ids.split(",")) if a.standards_ids else None)
-        if a.cmd == "packet": return cmd_packet(a.file, a.kind, a.sha, a.max_questions, a.stage, a.score_file, a.stamps, a.last_seen_sha, a.expect_change_lines, a.live_url, set(a.standards_ids.split(",")) if a.standards_ids else None)
+        if a.cmd == "packet": return cmd_packet(a.file, a.kind, a.sha, a.max_questions, a.stage, a.score_file, a.stamps, a.last_seen_sha, a.expect_change_lines, a.live_url, set(a.standards_ids.split(",")) if a.standards_ids else None, a.description)
         if a.cmd == "unit-note": return cmd_unit_note(a.file, a.instance, a.unit_file, a.sha, a.stage, a.strict_note)
         if a.cmd == "pdf-note": return cmd_pdf_note(a.file, a.instance, a.stamps, a.sha, a.stage, a.pack_file_name)
         if a.cmd == "trailer": return cmd_trailer(a)
