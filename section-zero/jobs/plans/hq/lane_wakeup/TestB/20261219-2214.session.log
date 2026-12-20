@@ -1,0 +1,21 @@
+session_id: testb-2214-46479b8c
+22:14:55 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git rev-parse --short=12 FETCH_HEAD
+22:15:24 step 1 EXIT 0 fresh head 45c230eee02f
+22:15:25 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+22:15:56 step 2 EXIT 0 seen/open/lens growth, open asks listed
+22:15:56 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2214 --side ravi --claim
+22:17:36 step 3 EXIT 5 CRITIQUE pass1 ASSET-ADOPT-U8T-ravi-R14, resp-debt12
+22:17:36 step 4 RUN python3 plans/core/jobs/mint_critique.py audit --ids ASSET-ADOPT-U8T-ravi-R14
+22:17:48 step 4 EXIT 0 audit C3 no paired copy, C8 ASSET during PDF focus
+22:17:48 step 5 RUN sed -n 1,120p plans/job_instances/ASSET-ADOPT-U8T-ravi-R14.md; ls plans/job_instances/ASSET-ADOPT-U8T-*
+22:17:59 step 5 EXIT 0 read R14 objective/sources/targets; no noema-R14 file
+22:17:59 step 6 RUN sha256sum pdf+evidence; jq registry entry check; grep version ASSET-ADOPT type
+22:18:14 step 6 EXIT 0 pdf/evidence sha256 match checks, registry entry absent, type v7 current, 46 open asks
+22:18:14 DECIDE critique flagged: C3 no paired noema-R14/B copy despite objective naming it; C8 audit asset during PDF focus; pins/entry otherwise clean, leave flag for mint owner
+22:18:14 step 7 RUN python3 plans/core/jobs/jobs.py critique ASSET-ADOPT-U8T-ravi-R14 --pass 1 --by TestB --side ravi --verdict flagged --note "..."
+22:18:27 step 7 EXIT 0 critique pass1 flagged ENG-critique-22181626 queued
+22:18:27 step 8 RUN grep -h ^lifecycle: plans/job_instances/*.md | sort | uniq -c
+22:19:24 step 8 EXIT 0 census PENDING6 HELD20, 0 CLAIMABLE/SUBMITTED/IN_REVIEW
+22:19:24 step 9 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind MINT --resp production --concept C375 --what "Mint paired B copy for ASSET-ADOPT-U8T-ravi-R14 or delete+remint Ravi-only pair; objective names noema-labelled lane-B copy that does not exist" --evidence "TestB 2214 audit C3 no paired copy, C8 asset during PDF focus, critique pass1 flagged ENG-critique-22181626, pins clean"
+22:19:57 step 9 EXIT 0 ask A-1573 added
+22:19:57 step 10 RUN python3 plans/context/jobcommit.py TLDR-B2214 "TestB 2214 critique ASSET-ADOPT-U8T-ravi-R14 pass1 flagged" --files plans/hq/lane_wakeup/TestB/20261219-2214.md plans/hq/lane_wakeup/TestB/20261219-2214.session.log plans/hq/asks.jsonl --author ravi

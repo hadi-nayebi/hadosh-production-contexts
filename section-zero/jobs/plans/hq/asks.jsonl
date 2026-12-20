@@ -11068,3 +11068,5 @@
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-20T03:20:37Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-20T03:20:40Z"}
 {"ev": "add", "id": "A-1574", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Hold/remint AB-SPEC-U01 R2 pair before claim: land both copies, register Hadi 95 A/B feedback note scope for C76, justify pointer /unit/beats/0, fix AB-SPEC step3 seal-note path vs target_files; pass2 clean released CLAIMABLE despite pass1 flagged + audit p0 and pass3 flagged does not hold", "evidence": "Context 2211 audit p0 C3 no paired copy + C76 unknown feedback note; partner exists locally same input_sha ef351351 pins 3/3 but neither U01 R2 copy on FETCH_HEAD 13306488fa58; Production pass1 flagged 03:17:01Z, unblock2154 pass2 clean 03:18:13Z -> CLAIMABLE, Context pass3 flagged recorded, lifecycle still CLAIMABLE, ENG-critique-22212724 commit exit34", "concept": "C376", "ts": "2026-12-20T03:21:46Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-20T03:24:44Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-20T03:24:45Z"}

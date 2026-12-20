@@ -56,7 +56,7 @@ git_schema: {}
 written_by: Noema
 instance_id: AB-SPEC-U02-ravi-R1
 type_version: 3
-lifecycle: PENDING
+lifecycle: CLAIMED
 held_on: ''
 objective: 'AB-SPEC v3 test round R1 (ravi): Unit 2 added-asset restyle A/B: A = current main (twice token/pulse/link images, added arrows and the black arrow as-is), B = same assets restyled to match existing
   Unit 1/Unit 2 asset look (line weight, palette, texture, lettering); spec must define measurable look-match metric and decision rule, variant equal or better in every aspect, Hadi chooses with/without.
@@ -90,8 +90,8 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Production-2219
+claimed_at: '2026-12-20T03:22:02+00:00'
 done_at: ''
 own_minutes: ''
 attempts: 0
@@ -114,13 +114,23 @@ critique:
   by: unblock2154-critic1
   at: '2026-12-20T03:17:14+00:00'
   verdict: clean
-  note: 'pass1: Hadi 21:11 prompt record in source at blob sha, approved/storyboard PDF + STANDARDS pinned, same input_sha both copies, distinct objective per round (U2 restyle R1, U1 restyle R2), spec_file/hadi_ref/pointer filled, target note in inbox_ravi, no held_on (input exists now)'
+  note: 'pass1: Hadi 21:11 prompt record in source at blob sha, approved/storyboard PDF + STANDARDS pinned, same input_sha both copies, distinct objective per round (U2 restyle R1, U1 restyle R2), spec_file/hadi_ref/pointer
+    filled, target note in inbox_ravi, no held_on (input exists now)'
+- pass: 2
+  by: unblock2154-critic2
+  at: '2026-12-20T03:19:02+00:00'
+  verdict: clean
+  note: 'pass2 distinct critic: paired copy exists same input_sha (R1 d67d0d04, R2 ef351351), Hadi prompt record in source pinned, objective distinct scoped A/B era, deliverable check binds spec variants/metric/decision_rule/hadi_ref/pointer,
+    ready_when met, release to CLAIMABLE'
 held_since: ''
 history:
 - 2026-12-20T03:11:30+00:00 PLANNED->PENDING minted
+- 2026-12-20T03:20:45+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-20T03:22:02+00:00 CLAIMABLE->CLAIMED by Production-2219
 maker_run: ''
 held_minutes: 0
 hadi_verdict: false
+kill_at: '2026-12-20T03:42:02+00:00'
 ---
 # AB-SPEC — A/B spec
 ## 1. Start

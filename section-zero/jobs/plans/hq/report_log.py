@@ -57,6 +57,15 @@ REFUSED (exit 2, nothing logged) by core/jobs/ownership_scan.py, loaded
 from ../core/jobs/. Quoting/prohibiting the phrase is exempt. If the
 scan module is absent the gate warns and continues, so landing this file
 alone cannot brick reporting; a hit never passes.
+
+ASK GATE (C418, Hadi 2026-12-16 17:56 D49; A-1571 2026-12-19: deviation
+top-10 DONE 0/10 two rounds, C418 closest to done -- contract + ledger ran
+in manifesto/spec-gap/deviation/lanes, but dashboard had no ask block at
+all and nothing refused a report that skipped it). Every main wakeup job
+in JOB_TAGS must carry a `🔍 lens: <RESP> — <finding|clean>` line and
+either a routed `🎯 A-<n> <KIND> · ...` ask line or an explicit
+`🎯 asks: none` line. Missing either -> exit 2, nothing logged, so the
+run adds the flaw->action lines before delivering, never after.
 """
 import argparse, datetime, fcntl, hashlib, json, os, re, sys
 
@@ -185,6 +194,27 @@ def _epoch(iso):
     if dt.tzinfo is None:
         dt = dt.replace(tzinfo=datetime.timezone.utc)
     return dt.timestamp()
+
+
+ASK_JOBS = set(JOB_TAGS)
+_LENS_RE = re.compile(r"^🔍 lens: (production|growth|communication|allocation|truth)\b", re.M)
+_ASK_RE = re.compile(r"^🎯 (?:A-\d+ (?:MINT|WORKER|NOEMA|LANE|HADI)\b|asks: none\b)", re.M)
+
+
+def ask_problem(job, body):
+    """C418: main wakeup reports carry lens + routed ask (or explicit none)."""
+    if job not in ASK_JOBS:
+        return None
+    if not _LENS_RE.search(body):
+        return ("no '🔍 lens: <RESP> — <finding|clean>' line (C418 ask "
+                "contract): run asks.py lens --job " + job + " --next, "
+                "check that lens, and print the line")
+    if not _ASK_RE.search(body):
+        return ("no '🎯 A-<n> <KIND> · <what> · evidence · flaw: <RESP>' "
+                "ask line and no explicit '🎯 asks: none' (C418): every "
+                "flaw this run found becomes a routed ask via asks.py add, "
+                "or the report states none")
+    return None
 
 
 def citation_flags(body, report_epoch, inbox=None):
@@ -380,6 +410,11 @@ def main(argv=None):
         print(f"report_log: SHAPE GATE refused, nothing logged: {problem}. "
               f"Fix the report file and rerun; deliver it verbatim.", file=sys.stderr)
         return 2
+    problem = ask_problem(a.job, body)
+    if problem:
+        print(f"report_log: ASK GATE refused, nothing logged: {problem}. "
+              f"Fix the report file and rerun; deliver it verbatim.", file=sys.stderr)
+        return 2
     problem = ownership_problem(body)
     if problem:
         print(f"report_log: OWNERSHIP GATE refused, nothing logged (C423):\n"
@@ -445,7 +480,8 @@ def selftest():
           "   Noema 83 minted · 65 approved · 60 ready to pick · 1 running\n"
           "   ⭐ stars 37 · graduated 7/101\n"
           "🚧 Blocker: 121 jobs ready, 1 running: lanes are not picking · Did: restarted the Context lane, it claimed 2\n"
-          "— audit (Noema/Ravi) —\nr-1930 A-368 c7a3db770 lane_wake.py exit 5\n")
+          "— audit (Noema/Ravi) —\nr-1930 A-368 c7a3db770 lane_wake.py exit 5\n"
+          "🔍 lens: truth — clean\n🎯 A-1 WORKER · fix x · evidence y · flaw: truth\n")
     def run(job, tier, body, fix=False):
         with tempfile.TemporaryDirectory() as td:
             hist, bf = os.path.join(td, "H.jsonl"), os.path.join(td, "r.txt")
@@ -464,9 +500,9 @@ def selftest():
     assert run("sz-spec-gap-audit", "STANDARD", "Spec-gap audit 14:36 run completed. Deviation: 238")[:2] == (2, False)
     # correct tags pass and log
     assert run("sz-tldr-5min", "STANDARD", "[TLDR · SPRINT · STANDARD]" + OK)[:2] == (0, True)
-    assert run("sz-spec-gap-audit", "MINIMAL", "[TLDR · SPEC-GAP · MINIMAL] deviation 238")[:2] == (0, True)
-    assert run("sz-noema-liaison", "MINIMAL", "[TLDR · LIAISON · MINIMAL] Noema: 0 unanswered")[:2] == (0, True)
-    assert run("sz-deviation-top10", "STANDARD", "[TLDR · DEVIATION · STANDARD] deviation 238")[:2] == (0, True)
+    assert run("sz-spec-gap-audit", "MINIMAL", "[TLDR · SPEC-GAP · MINIMAL] deviation 238\n🔍 lens: truth — clean\n🎯 asks: none")[:2] == (0, True)
+    assert run("sz-noema-liaison", "MINIMAL", "[TLDR · LIAISON · MINIMAL] Noema: 0 unanswered\n🔍 lens: communication — clean\n🎯 asks: none")[:2] == (0, True)
+    assert run("sz-deviation-top10", "STANDARD", "[TLDR · DEVIATION · STANDARD] deviation 238\n🔍 lens: growth — clean\n🎯 asks: none")[:2] == (0, True)
     # wrong shapes refuse: no job name, tier mismatch, tag not first, wrong name
     assert run("sz-tldr-5min", "STANDARD", "[TLDR · STANDARD] links...")[0] == 2
     assert run("sz-tldr-5min", "FULL", "[TLDR · SPRINT · STANDARD] x")[0] == 2
@@ -476,10 +512,10 @@ def selftest():
     assert run("sz-noema-liaison", "MINIMAL", "[LIAISON · MINIMAL] x")[0] == 2  # TLDR form required since 14:12
     # --fix repairs a tagless body-file in place, then logs; wrong tag not guessed
     rc, logged, fixed = run("sz-spec-gap-audit", "STANDARD",
-                            "deviation 238 (unchanged)", fix=True)
+                            "deviation 238 (unchanged)\n🔍 lens: truth — clean\n🎯 asks: none", fix=True)
     assert (rc, logged) == (0, True) and fixed.startswith("[WAKEUP · SPEC-GAP · STANDARD]\ndeviation"), fixed
     assert run("sz-tldr-5min", "STANDARD", "[TLDR · STANDARD] x", fix=True)[0] == 2
-    rc, logged, fixed = run("sz-deviation-top10", "MINIMAL", "deviation 238", fix=True)
+    rc, logged, fixed = run("sz-deviation-top10", "MINIMAL", "deviation 238\n🔍 lens: growth — clean\n🎯 asks: none", fix=True)
     assert (rc, logged) == (0, True) and fixed.startswith("[WAKEUP · DEVIATION · MINIMAL]\ndeviation"), fixed
     # unknown job: generic tag at position 0 passes, summary refuses
     assert run("sz-new-job", "FULL", "[TLDR · NEWJOB · FULL] x")[:2] == (0, True)
@@ -489,10 +525,10 @@ def selftest():
                "[WAKEUP · SPEC-GAP · STANDARD] deviation 3. That's on me.")[0] == 2
     assert run("sz-spec-gap-audit", "STANDARD",
                "[WAKEUP · SPEC-GAP · STANDARD] deviation 3. Queue stalled: "
-               "root cause picker cap; fix landed abc123.")[0] == 0
+               "root cause picker cap; fix landed abc123.\n🔍 lens: truth — clean\n🎯 asks: none")[0] == 0
     # WAKEUP cutover (Hadi 22:19-22:22): new form passes, legacy still passes, WAKE (no UP) refuses
     assert run("sz-tldr-5min", "STANDARD", "[WAKEUP · SPRINT · STANDARD]" + OK)[:2] == (0, True)
-    assert run("sz-noema-liaison", "MINIMAL", "[WAKEUP · LIAISON · MINIMAL] x")[:2] == (0, True)
+    assert run("sz-noema-liaison", "MINIMAL", "[WAKEUP · LIAISON · MINIMAL] x\n🔍 lens: communication — clean\n🎯 asks: none")[:2] == (0, True)
     assert run("sz-tldr-5min", "STANDARD", "[WAKE · SPRINT · STANDARD] x")[0] == 2
     assert run("sz-tldr-5min", "FULL", "[WAKEUP · SPRINT · STANDARD] x")[0] == 2
     # D61 both-prefix: WAKEUP+TLDR, TLDR+WAKEUP and doubled WAKEUP refuse
@@ -532,7 +568,7 @@ def selftest():
     assert run("sz-tldr-5min", "STANDARD", W + OK.replace("   Noema 83 minted · 65 approved · 60 ready to pick · 1 running\n", ""))[0] == 2  # one side only
     assert run("sz-tldr-5min", "STANDARD", W + OK.replace("— audit", "✅ a\n✅ b\n✅ c\n✅ d\n✅ e\n— audit"))[0] == 2  # too long
     assert run("sz-tldr-5min", "STANDARD", W + OK)[:2] == (0, True)                    # ids below marker fine
-    assert run("sz-spec-gap-audit", "STANDARD", "[WAKEUP · SPEC-GAP · STANDARD] r-1930 c7a3db770")[:2] == (0, True)  # other jobs unaffected
+    assert run("sz-spec-gap-audit", "STANDARD", "[WAKEUP · SPEC-GAP · STANDARD] r-1930 c7a3db770\n🔍 lens: truth — clean\n🎯 asks: none")[:2] == (0, True)  # other jobs unaffected
     # A-442 citation gate: old note flagged in HISTORY, fresh note passes,
     # missing note flagged; flagging never refuses the log itself.
     import time as _time
@@ -557,7 +593,7 @@ def selftest():
                            "--tier", "MINIMAL", "--body-file", bf,
                            "--history", hist, "--at", at, "--inbox", inbox])
             return rc, json.loads(open(hist).read())
-    B = "[WAKEUP · LIAISON · MINIMAL] [RAVI → LIAISON] found: x did: y noema: r-7"
+    B = "[WAKEUP · LIAISON · MINIMAL] [RAVI → LIAISON] found: x did: y noema: r-7\n🔍 lens: communication — clean\n🎯 asks: none"
     rc, rec = run_cite(B, note_age_s=3600)            # note 1h before report
     assert rc == 0 and rec["citation_flags"][0]["reason"] == "stale_citation" \
         and rec["citation_flags"][0]["note"] == "r-7", rec
@@ -565,7 +601,7 @@ def selftest():
     assert rc == 0 and "citation_flags" not in rec, rec
     rc, rec = run_cite(B, note_age_s=None)            # cited note does not exist
     assert rc == 0 and rec["citation_flags"][0]["reason"] == "missing", rec
-    rc, rec = run_cite("[WAKEUP · LIAISON · MINIMAL] no citation", note_age_s=3600)
+    rc, rec = run_cite("[WAKEUP · LIAISON · MINIMAL] no citation\n🔍 lens: communication — clean\n🎯 asks: none", note_age_s=3600)
     assert rc == 0 and "citation_flags" not in rec, rec
     # C219 REPEATED-WARNING GATE: first warning logs, the same warning
     # again (no intervening fix) refuses and logs nothing, `fixed:`
@@ -586,7 +622,7 @@ def selftest():
                     if os.path.exists(hist) else 0
                 out.append((rc, logged))
             return out
-    D = "[WAKEUP · DEVIATION · MINIMAL] "
+    D = "[WAKEUP · DEVIATION · MINIMAL]\n🔍 lens: growth — clean\n🎯 asks: none\n"
     assert run_seq([("sz-deviation-top10", D + "\nwarning: noema-stale stale"),
                     ("sz-deviation-top10", D + "\nwarning: noema-stale still stale")]) \
         == [(0, 1), (2, 1)]                                     # repeat refuses, nothing logged
@@ -598,7 +634,7 @@ def selftest():
                      D + "\nwarning: k a\nwarning: k b")]) == [(2, 0)]  # twice in one report
     assert run_seq([("sz-deviation-top10", D + "\nwarning: k a"),
                     ("sz-noema-liaison",
-                     "[WAKEUP · LIAISON · MINIMAL]\nwarning: k a")]) \
+                     "[WAKEUP · LIAISON · MINIMAL]\n🔍 lens: communication — clean\n🎯 asks: none\nwarning: k a")]) \
         == [(0, 1), (0, 2)]                                     # namespaced per job
     assert run_seq([("sz-deviation-top10", D + "\nwarning: k a"),
                     ("sz-deviation-top10", D + "\nno warning here")]) \
@@ -608,7 +644,19 @@ def selftest():
     assert run_seq([("sz-deviation-top10", D + "warning: k a"),
                     ("sz-deviation-top10", D + "warning: k again")]) \
         == [(0, 1), (2, 1)]                                     # warning on the tag line counts
-    print("report_log selftest 50/50 OK")
+    # C418 ASK GATE: no lens refuses, lens without ask/none refuses,
+    # lens + explicit none passes, lens + routed ask passes, unknown job exempt
+    assert run("sz-dashboard-30min", "STANDARD",
+               "[WAKEUP · DASHBOARD · STANDARD] whole video 41%")[:2] == (2, False)
+    assert run("sz-dashboard-30min", "STANDARD",
+               "[WAKEUP · DASHBOARD · STANDARD] x\n🔍 lens: allocation — workers 14<29")[:2] == (2, False)
+    assert run("sz-dashboard-30min", "STANDARD",
+               "[WAKEUP · DASHBOARD · STANDARD] x\n🔍 lens: allocation — clean\n🎯 asks: none")[:2] == (0, True)
+    assert run("sz-dashboard-30min", "STANDARD",
+               "[WAKEUP · DASHBOARD · STANDARD] x\n🔍 lens: allocation — workers 14<29\n🎯 A-9 WORKER · relaunch weakest layer · evidence census · flaw: allocation")[:2] == (0, True)
+    assert run("sz-dashboard-30min", "STANDARD",
+               "[WAKEUP · DASHBOARD · STANDARD] x\n🔍 lens: bogus — clean\n🎯 asks: none")[0] == 2
+    print("report_log selftest 55/55 OK")
     return 0
 
 

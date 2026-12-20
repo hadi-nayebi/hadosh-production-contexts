@@ -1,0 +1,18 @@
+[
+ {
+  "job_id": "FIX-B079-ORBIT",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "vbuild/FIX-B079-ORBIT: pause 0.35->2.85, P106 orbit + P108 hold, music_fill same commit, U8 derived +2.50 ack",
+  "files": [
+   "system/scenes/section-zero/b076-080.json",
+   "system/scenes/section-zero-b001-035.final.json",
+   "system/scenes/section-zero/unit-07.json",
+   "system/scenes/assets/unit-07/lib/u07-p106-f0-plate.png"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "d8e9c429ecf3522880672dd07ebd1f537ca44283"
+ }
+]
