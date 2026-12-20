@@ -1,0 +1,41 @@
+[
+ {
+  "job_id": "TLDR-B2310",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/asks.jsonl",
+   "jobs/ctx/TLDR-B2310.md"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 2301 resp blocked stamp gate A-1586",
+  "enqueued_at": 1797740063.733154
+ },
+ {
+  "job_id": "SWEEP-2320",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261219-2314.md",
+   "hq/lane_wakeup/Production/20261219-2314-resp.md",
+   "hq/lane_wakeup/TestB/20261219-2315-resp.md",
+   "hq/team_ravi/production-20261219-2318__production__2318.md",
+   "hq/team_ravi/testb-20261219-2318__testb__2318.md",
+   "plan/CLIENT_READ.md",
+   "plan/DESIGN_LOG.md"
+  ],
+  "deletes": [],
+  "lines_added": 93,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 7 drifted text files"
+ }
+]
