@@ -431,6 +431,9 @@
   const STAGE_GLSL = `uniform float uSSat; uniform float uSCon; uniform vec3 uSMid; uniform float uSKnee; uniform float uSSlope;
     vec3 stageGrade(vec3 c){ float l = dot(c, vec3(0.2126, 0.7152, 0.0722)); c = mix(vec3(l), c, uSSat); c = uSMid + (c - uSMid)*uSCon;
       vec3 k = vec3(uSKnee); return mix(c, k + (c - k)*uSSlope, step(k, c)); }`;
+  // a pass that only ADDS light over the rendered backdrop (the street's lamp pools, uOnly) takes the grade's saturation and contrast scale but
+  // not its mid-tone offset: round 15 review B9, the offset added uSMid*(1-contrast) to every street pixel and laid a lavender veil over the render
+  const stagedAdd = fs => STAGE_GLSL + '\n' + fs.replace('void main(){', 'void main0(){').replace('void main() {', 'void main0(){') + '\nvoid main(){ main0(); if (uOnly > 0.5) { float l = dot(gl_FragColor.rgb, vec3(0.2126, 0.7152, 0.0722)); gl_FragColor.rgb = mix(vec3(l), gl_FragColor.rgb, uSSat)*uSCon; } else gl_FragColor.rgb = stageGrade(gl_FragColor.rgb); }';
   const staged = fs => STAGE_GLSL + '\n' + fs.replace('void main(){', 'void main0(){').replace('void main() {', 'void main0(){') + '\nvoid main(){ main0(); gl_FragColor.rgb = stageGrade(gl_FragColor.rgb); }';
   const BD_V = 'varying vec2 vU; void main(){ vU = uv; gl_Position = vec4(position.xy, 0.9999, 1.0); }';
   // the backdrop drawn as a full-frame quad instead of scene.background, so it takes the stage grade and a little softness (uSSoft px):
@@ -480,7 +483,7 @@
       const m = new T.Mesh(new T.SphereGeometry(10000, 32, 16), new T.ShaderMaterial({vertexShader: SKY_V, fragmentShader: staged(SKY_F), uniforms: Object.assign(this.skyU, STAGE), side: T.BackSide, depthWrite: false}));
       m.renderOrder = -10; m.frustumCulled = false; this.scene.add(m); this.sky = m; }
     buildGround() { const g = this.n.ground || {}; this.groundU = {uCol: {value: col(g.color || '#05080f')}, uFogC: {value: this.fogC}, uFog: {value: 0}, uGrid: {value: new T.Vector4(0, 1e6, 0, 1e6)}, uPoolC: {value: col(g.poolColor || '#000000')}, uPool: {value: 0}, uLamp: {value: new T.Vector4(14, 1, 1e6, 1e6)}, uLampO: {value: new T.Vector2(0, 0)}, uAv: {value: new T.Vector2(0, -1)}, uOnly: {value: 0}};
-      const m = new T.Mesh(new T.PlaneGeometry(20000, 20000), new T.ShaderMaterial({vertexShader: GROUND_V, fragmentShader: staged(GROUND_F), uniforms: Object.assign(this.groundU, STAGE)}));
+      const m = new T.Mesh(new T.PlaneGeometry(20000, 20000), new T.ShaderMaterial({vertexShader: GROUND_V, fragmentShader: stagedAdd(GROUND_F), uniforms: Object.assign(this.groundU, STAGE)}));
       m.rotation.x = -Math.PI/2; m.position.y = g.y || 0; m.renderOrder = -6; this.scene.add(m); this.groundM = m.material; }
     // the city: a block grid; lots and heights follow the JSON rules; a seeded hash only varies lot splits and height around the rule
     buildCity(c) {
@@ -511,7 +514,7 @@
       const w = c.windows || {};
       this.cityU = {uWall: {value: col(c.wall || '#0b1224')}, uRoof: {value: col(c.roof || '#070b16')}, uWin: {value: col(w.color || '#ffd9a0')}, uWinB: {value: col(w.cold || '#8fb3ff')}, uFogC: {value: this.fogC}, uFog: {value: 0},
         uLit: {value: 0.3}, uWave: {value: new T.Vector4(0, 0, -1, 0)}, uWinGain: {value: 1}, uDistGain: {value: new T.Vector4(1, 1, 0, 0)}, uSeed: {value: seed}, uTint: {value: col('#000000')}, uTintZone: {value: new T.Vector4(0, 0, 0, 0)}, uTintGain: {value: 0}, uWaveCold: {value: 0}, uOnly: {value: 0}, uLitK: {value: 1}};
-      const m = new T.Mesh(g, new T.ShaderMaterial({vertexShader: CITY_V, fragmentShader: staged(CITY_F), uniforms: Object.assign(this.cityU, STAGE)})); m.frustumCulled = false; m.renderOrder = -5; this.scene.add(m); this.cityM = m.material;   // first after the sky, so over a backdrop its depth is in place before motes and plates
+      const m = new T.Mesh(g, new T.ShaderMaterial({vertexShader: CITY_V, fragmentShader: stagedAdd(CITY_F), uniforms: Object.assign(this.cityU, STAGE)})); m.frustumCulled = false; m.renderOrder = -5; this.scene.add(m); this.cityM = m.material;   // first after the sky, so over a backdrop its depth is in place before motes and plates
       this.cityCount = info.length/4; this.buildings = []; for (let k = 0; k < info.length/4; k++) this.buildings.push({x: boxes[k*4], z: boxes[k*4+1], w: boxes[k*4+2], d: boxes[k*4+3], h: info[k*4]});
       // the street lights: one light every 'spacing' metres along every street, as static motes (the electric grid)
       if (c.lights) { const L = c.lights, pts = []; const sp = L.spacing || 14, y = L.y || 6;
@@ -582,7 +585,8 @@
         this.bdU = Object.assign({tMap: {value: this.bdTex}}, STAGE);
         this.bdQuad = new T.Mesh(new T.PlaneGeometry(2, 2), new T.ShaderMaterial({vertexShader: BD_V, fragmentShader: staged(BD_F), uniforms: this.bdU, depthTest: false, depthWrite: false}));
         this.bdQuad.frustumCulled = false; this.bdQuad.renderOrder = -20; this.scene.add(this.bdQuad); }
-      if (bd) { if (this.bdTex.image !== bd._img) { this.bdTex.image = bd._img; this.bdTex.needsUpdate = true; } this.bdQuad.visible = true; }
+      if (bd) { if (this.bdTex.image !== bd._img) { const o = this.bdTex.image; if (o && (o.width !== bd._img.width || o.height !== bd._img.height)) this.bdTex.dispose();   // round 15 review B8: the GPU keeps the first frame's size, so a frame of another size was drawn wrong until the next fresh start; a size change re-allocates
+        this.bdTex.image = bd._img; this.bdTex.needsUpdate = true; } this.bdQuad.visible = true; }
       else if (this.bdQuad) this.bdQuad.visible = false;
       this.scene.background = null;
       const only = bd ? 1 : 0; this.sky.visible = !bd;
