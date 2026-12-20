@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "UNITFIX-U2WOOD",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "unit-fix/built: U2 B021 two-workshop hidden until tilt move (smeared ChatGPT tilt stills 008-009 covered sharp table 128.9-137.2s)",
+  "files": [
+   "system/scenes/section-zero/b021-025.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "e10e83daf1016b8800fdea004783378a3a02aec9"
+ }
+]
