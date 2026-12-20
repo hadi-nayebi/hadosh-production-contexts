@@ -1,0 +1,43 @@
+[
+ {
+  "job_id": "SPEC-0009a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "plan/GLOSSARY.md",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 43,
+  "lines_removed": 37,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "glossary: C407 A-968 closed 35a9c55fe04",
+  "enqueued_at": 1797743446.208561
+ },
+ {
+  "job_id": "SWEEP-0039",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-2560.md",
+   "hq/inbox_ravi/r-2561.md",
+   "hq/lane_wakeup/Context/20261220-0022.md",
+   "hq/lane_wakeup/TestB/20261220-0024.md",
+   "hq/team_ravi/testb-20261220-0036__testb__0036.md",
+   "plan/DESIGN_LOG.md",
+   "plan/DEVIATION_TOP10.md",
+   "plan/DEVIATION_TOP10_ravi.md",
+   "plan/deviation_queue.json"
+  ],
+  "deletes": [],
+  "lines_added": 86,
+  "lines_removed": 23,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 9 drifted text files"
+ }
+]
