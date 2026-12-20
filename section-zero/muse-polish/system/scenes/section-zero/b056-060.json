@@ -1380,12 +1380,22 @@
        0.2,
        3.697
       ],
-      "why": "U6 v16 P9 OPEN on \"So let's choose a different three\" (0.25-1.67 s): one ease right into open space reveals the machine (frame slides in from +180 px)",
+      "why": "U56PASS2-C 2026-12-19 fix (maker, not reviewer): U6 v16 P9 OPEN pre-registered under P8 at (+186,-65) so the fan/arrows coincide; after P8 fades out in place (labels first), P9 alone eases (186,-65)->(0,0) 0.65-1.5 into OPEN, overlay labels fade back 1.0-1.45. Was: two stills sliding relative (180px, no y) cross-dissolving out of register, doubled diagram ~0.6-1.4s.",
       "tracks": {
        "x": [
         [
-         0.2,
-         180
+         0.65,
+         186
+        ],
+        [
+         1.5,
+         0
+        ]
+       ],
+       "y": [
+        [
+         0.65,
+         -65
         ],
         [
          1.5,
@@ -1419,7 +1429,19 @@
          720
         ],
         "why": "overlay layer of u06-p09 (asset line, review-pass)",
-        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P9 | asset line u06-p09-overlay (out/unit-06/REGISTRY.json, review-pass)"
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P9 | asset line u06-p09-overlay (out/unit-06/REGISTRY.json, review-pass)",
+        "tracks": {
+         "opacity": [
+          [
+           1.0,
+           0
+          ],
+          [
+           1.45,
+           1
+          ]
+         ]
+        }
        }
       ],
       "w28_swap": {
@@ -1442,31 +1464,9 @@
       ],
       "time": [
        0,
-       1.5
+       0.8
       ],
-      "why": "U6 v16 P8 held from B059, then the camera eases right (frame slides -180 px) and dissolves into P9",
-      "tracks": {
-       "opacity": [
-        [
-         0.6,
-         1
-        ],
-        [
-         1.4,
-         0
-        ]
-       ],
-       "x": [
-        [
-         0.2,
-         0
-        ],
-        [
-         1.5,
-         -180
-        ]
-       ]
-      },
+      "why": "U56PASS2-C 2026-12-19 fix (maker, not reviewer): U6 v16 P8 held from B059, static: overlay labels fade out 0.25-0.55, plate fades out 0.4-0.75 over the registered P9 plate beneath (single fan, machine fades in). No slide.",
       "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P8",
       "children": [
        {
@@ -1480,7 +1480,19 @@
          720
         ],
         "why": "plate layer of u06-p08 (asset line, review-pass)",
-        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P8 | asset line u06-p08-plate (out/unit-06/REGISTRY.json, review-pass)"
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P8 | asset line u06-p08-plate (out/unit-06/REGISTRY.json, review-pass)",
+        "tracks": {
+         "opacity": [
+          [
+           0.4,
+           1
+          ],
+          [
+           0.75,
+           0
+          ]
+         ]
+        }
        },
        {
         "id": "vb-b0591-k0-P8-overlay",
@@ -1493,7 +1505,19 @@
          720
         ],
         "why": "overlay layer of u06-p08 (asset line, review-pass)",
-        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P8 | asset line u06-p08-overlay (out/unit-06/REGISTRY.json, review-pass)"
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P8 | asset line u06-p08-overlay (out/unit-06/REGISTRY.json, review-pass)",
+        "tracks": {
+         "opacity": [
+          [
+           0.25,
+           1
+          ],
+          [
+           0.55,
+           0
+          ]
+         ]
+        }
        }
       ],
       "w28_swap": {
@@ -1768,9 +1792,9 @@
       ],
       "time": [
        0,
-       0.6
+       0.55
       ],
-      "why": "U6 v16 P10 frame 3 held from B059.1",
+      "why": "U56PASS2-C 2026-12-19 fix (maker, not reviewer): U6 v16 P10f3 held from B059.1; overlay labels fade out first 0-0.2, plate crossfades registered under P11 plate. Was: whole-frame dissolve doubling labels ~0.3s.",
       "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P10 frame 3",
       "children": [
        {
@@ -1797,7 +1821,19 @@
          720
         ],
         "why": "overlay layer of u06-p10-f3 (asset line, review-pass)",
-        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P10 frame 3 | asset line u06-p10-f3-overlay (out/unit-06/REGISTRY.json, review-pass)"
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P10 frame 3 | asset line u06-p10-f3-overlay (out/unit-06/REGISTRY.json, review-pass)",
+        "tracks": {
+         "opacity": [
+          [
+           0,
+           1
+          ],
+          [
+           0.2,
+           0
+          ]
+         ]
+        }
        }
       ],
       "w28_swap": {
@@ -1822,19 +1858,7 @@
        0.15,
        5.9
       ],
-      "why": "U6 v16 P11 on \"Try price, how much a boat can carry, and the time people spend on board\" (0.29-4.56 s): reel 3 lands time aboard, OPEN camera held",
-      "tracks": {
-       "opacity": [
-        [
-         0.15,
-         0
-        ],
-        [
-         0.45,
-         1
-        ]
-       ]
-      },
+      "why": "U56PASS2-C 2026-12-19 fix (maker, not reviewer): U6 v16 P11: plate fades in registered 0.15-0.5, overlay labels fade in after P10f3 labels are gone, 0.3-0.55. Endpoint unchanged.",
       "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P11",
       "children": [
        {
@@ -1848,7 +1872,19 @@
          720
         ],
         "why": "plate layer of u06-p11 (asset line, review-pass)",
-        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P11 | asset line u06-p11-plate (out/unit-06/REGISTRY.json, review-pass)"
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P11 | asset line u06-p11-plate (out/unit-06/REGISTRY.json, review-pass)",
+        "tracks": {
+         "opacity": [
+          [
+           0.15,
+           0
+          ],
+          [
+           0.5,
+           1
+          ]
+         ]
+        }
        },
        {
         "id": "vb-b060-k1-P11-overlay",
@@ -1861,7 +1897,19 @@
          720
         ],
         "why": "overlay layer of u06-p11 (asset line, review-pass)",
-        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P11 | asset line u06-p11-overlay (out/unit-06/REGISTRY.json, review-pass)"
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P11 | asset line u06-p11-overlay (out/unit-06/REGISTRY.json, review-pass)",
+        "tracks": {
+         "opacity": [
+          [
+           0.3,
+           0
+          ],
+          [
+           0.55,
+           1
+          ]
+         ]
+        }
        }
       ],
       "w28_swap": {
@@ -2070,9 +2118,9 @@
       ],
       "time": [
        6.95,
-       7.6
+       7.85
       ],
-      "why": "U6 v16 P12 move on \"Together, they turn boats with similar uses toward similar directions\" (5.38 s on): camera eases OPEN->NCAM, machine slides out right, arrows finish their swing; keyframe t100 of 5 (W24 2026-12-19: strip compressed to 5.15-7.35 so P12B, the PDF's own B060 frame, lands on \"toward similar directions\")",
+      "why": "U56PASS2-C 2026-12-19 fix (maker, not reviewer): U6 v16 P12 t=1: group fade-in unchanged 6.95-7.35; overlay labels fade out 7.15-7.4 before P12B labels arrive; plate stays registered under P12B plate until 7.85. Was: unregistered whole-frame hand-off doubling tags 7.2-7.55.",
       "tracks": {
        "opacity": [
         [
@@ -2111,7 +2159,19 @@
          720
         ],
         "why": "overlay layer of u06-p12-f3 (asset line, review-pass)",
-        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P12 t=1.00 | asset line u06-p12-f3-overlay (out/unit-06/REGISTRY.json, review-pass)"
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P12 t=1.00 | asset line u06-p12-f3-overlay (out/unit-06/REGISTRY.json, review-pass)",
+        "tracks": {
+         "opacity": [
+          [
+           7.15,
+           1
+          ],
+          [
+           7.4,
+           0
+          ]
+         ]
+        }
        }
       ],
       "w28_swap": {
@@ -2136,18 +2196,6 @@
        7.2,
        8.154
       ],
-      "tracks": {
-       "opacity": [
-        [
-         7.2,
-         0
-        ],
-        [
-         7.55,
-         1
-        ]
-       ]
-      },
       "children": [
        {
         "id": "vb-b060-k7-P12B-plate",
@@ -2160,7 +2208,19 @@
          720
         ],
         "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P13 (code P12B) | asset line u06-p12b-plate (out/unit-06/REGISTRY.json, review-pass)",
-        "why": "P12B plate (picture, no lettering) layer of the landed P12B frame"
+        "why": "P12B plate (picture, no lettering) layer of the landed P12B frame",
+        "tracks": {
+         "opacity": [
+          [
+           7.3,
+           0
+          ],
+          [
+           7.7,
+           1
+          ]
+         ]
+        }
        },
        {
         "id": "vb-b060-k7-P12B-overlay",
@@ -2173,10 +2233,22 @@
          720
         ],
         "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P13 (code P12B) | asset line u06-p12b-overlay (out/unit-06/REGISTRY.json, review-pass)",
-        "why": "P12B overlay (axis words, tags, leaders) layer of the landed P12B frame"
+        "why": "P12B overlay (axis words, tags, leaders) layer of the landed P12B frame",
+        "tracks": {
+         "opacity": [
+          [
+           7.55,
+           0
+          ],
+          [
+           7.9,
+           1
+          ]
+         ]
+        }
        }
       ],
-      "why": "U6 v16 P13 (code P12B) belongs to B060: CHOREOGRAPHY v5 'New full frame P13 (code P12B) lands \"Together, they turn...\"', settled NCAM after the P12 ease; lands on \"toward\" (B060.w23 7.205), fully in by 7.55 and held to the beat end (~0.6 s) = the frame B061 carries in. Asset line plate+overlay (composite vs W3 still vb-u6-P12B mean diff 0.10/255).",
+      "why": "U56PASS2-C 2026-12-19 fix (maker, not reviewer): U6 v16 P13 (code P12B) landing on 'toward': plate fades in registered (same origin/scale, shift 0 measured) 7.3-7.7, overlay labels fade in 7.55-7.9 after P12f3 labels are gone; full hold 7.9-8.154 into B061 carry-in. Endpoint unchanged.",
       "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P13 (code P12B)"
      }
     ]
