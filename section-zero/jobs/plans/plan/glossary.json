@@ -5822,8 +5822,8 @@
    "definition": "Every TLDR makes a supervising flaw visible with evidence and asks for a routed action (mint a job, launch a worker, discuss with Noema, lane or Hadi decision); open asks re-print until main closes them with an action id; each run checks one new responsibility lens.",
    "source": "Hadi 2026-12-16 17:56 \"their reporting makes visible your flaws in your supervising abilities and request for changing a strategy... ask for a job to be minted for it a worker to be assigned\" (r-1253, D49)",
    "where": "hq/ASK_CONTRACT.md + hq/asks.py + all 9 sz cron bodies",
-   "status": "PARTIAL",
-   "evidence": "round39 21:01 fresh git a4695398174: IN PROGRESS open asks 0 this run, allocation lens finding routed as ask; stays PARTIAL",
+   "status": "IMPLEMENTED",
+   "evidence": "A-1571 2026-12-19 22:25 fresh git 845ece433a4: hq/report_log.py:204 ask_problem ASK GATE refuses main wakeup report without lens + routed ask/explicit none (planted 55/55, byte-identical remote); ASK CONTRACT in all active wakeup bodies (dashboard+sprint added 22:22); asks ledger+score running",
    "aliases": "",
    "id": "C418",
    "spec_rules": [
@@ -5833,7 +5833,8 @@
    "spec_prove": {
     "R-58": "every sz report carries asks/lens lines; repeated asks re-print"
    },
-   "last_checked": "2026-12-19T21:06"
+   "last_checked": "2026-12-19T22:26",
+   "last_checked_by": "ravi r-2558"
   },
   {
    "term": "Sourced ranges, never arbitrary numbers",

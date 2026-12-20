@@ -1,0 +1,107 @@
+[
+ {
+  "job_id": "TLDR-B2222",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/lane_wakeup/TestB/20261219-2214-resp.md",
+   "hq/lane_wakeup/TestB/20261219-2214-resp.session.log",
+   "jobs/ctx/TLDR-B2222.md"
+  ],
+  "deletes": [],
+  "lines_added": 38,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 2214 resp blocked critique flagged A-1573",
+  "enqueued_at": 1797737044.3717878
+ },
+ {
+  "job_id": "SWEEP-2231",
+  "author": "ravi",
+  "files": [
+   "context/video_build/verdicts/U3-SCENE-SR2.md",
+   "context/video_build/verdicts/U3-UNIT-SR2.md",
+   "context/video_build/verdicts/U4-B043-R14.md",
+   "context/video_build/verdicts/U4-B044-R14.md",
+   "context/video_build/verdicts/U4-B045-R14.md",
+   "context/video_build/verdicts/U4-B046-R13.md",
+   "context/video_build/verdicts/U4-B047-R13.md",
+   "context/video_build/verdicts/U4-B048-R13.md",
+   "context/video_build/verdicts/U4-SCENE-SR2.md",
+   "context/video_build/verdicts/U4-UNIT-SR2.md",
+   "context/video_build/verdicts/U7-B079-R2.md",
+   "context/video_build/verdicts/U7-scene-R2.md",
+   "context/video_build/verdicts/U7-unit-R2.md",
+   "hq/inbox_ravi/r-2558.md",
+   "hq/lane_wakeup/Production/20261219-2219.md",
+   "hq/team_ravi/production-20261219-2228__production__2228.md",
+   "hq/team_ravi/testb-20261219-2225__testb__2225.md",
+   "plan/GLOSSARY.md",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 315,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "U3-SCENE-SR2.md": [
+    0,
+    748
+   ],
+   "U3-UNIT-SR2.md": [
+    0,
+    575
+   ],
+   "U4-B043-R14.md": [
+    0,
+    1843
+   ],
+   "U4-B044-R14.md": [
+    0,
+    1727
+   ],
+   "U4-B045-R14.md": [
+    0,
+    1165
+   ],
+   "U4-B046-R13.md": [
+    0,
+    3550
+   ],
+   "U4-B047-R13.md": [
+    0,
+    3863
+   ],
+   "U4-B048-R13.md": [
+    0,
+    3268
+   ],
+   "U4-SCENE-SR2.md": [
+    0,
+    806
+   ],
+   "U4-UNIT-SR2.md": [
+    0,
+    446
+   ],
+   "U7-B079-R2.md": [
+    0,
+    4391
+   ],
+   "U7-scene-R2.md": [
+    0,
+    2428
+   ],
+   "U7-unit-R2.md": [
+    0,
+    2412
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 19 drifted text files"
+ }
+]
