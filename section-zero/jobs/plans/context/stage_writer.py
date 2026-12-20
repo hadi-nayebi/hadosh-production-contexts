@@ -22,6 +22,12 @@ then ENQUEUE:
 The writer (run by the pusher supervisor or by hand; serialized by a lock):
 
   stage_writer.py --once | --loop 300 | --dry-run | --status
+  stage_writer.py --staging-drift [--fix]
+      LOCAL-ONLY (MACH-STAGEREFRESH 2026-12-20): staging tree (env STAGE_TREE) vs state.json rem.
+      Lists missing / stale (equals a former head blob) / local (another worker's unlanded edit).
+      --fix rewrites missing+stale from the repo mirror (env STAGE_MIRROR), never local edits,
+      never paths queued for landing. Exit 0 = no missing/stale left, 3 = drift left.
+      Every landing also refreshes staging itself (refresh_staging).
   stage_writer.py --head-check [--head <sha>] [--head-source <text>] [--head-time <iso>]
       LOCAL-ONLY (DASH-STAGE-HEAD, row 5778): compares the stage LOG's last BATCH sha with the
       sz-next head already on disk (state.json 'head', written by the writer's last cycle; or an
@@ -417,7 +423,15 @@ def main_cycle(dry=False):
             put_back(entries); journal_clear(); save_state(st); log(f'NOT LANDED (head moved twice) {len(entries)} entries back in queue | calls {n[0]}')
             return 'not landed'
         landed = True
-        for rel, (d, _) in by_path.items(): st['rem'][rel] = gsha(d)
+        prev = {rel: st['rem'].get(rel) for rel in by_path}
+        bases = {}
+        for e in entries:
+            for f in e['files']:
+                if f.get('base'): bases.setdefault(f['rel'], set()).add(f['base'])
+        for rel, (d, _) in by_path.items():
+            note_history(st, rel, prev.get(rel)); st['rem'][rel] = gsha(d)
+        try: refresh_staging(by_path, bases, prev)   # STAGING-REFRESH: local tree follows every landing
+        except Exception as ex: log(f'STAGING-REFRESH FAILED {type(ex).__name__}: {ex} (landing stands; drift_check will report)')
         st['head'] = sha; st['tree'] = globals().get('_last_tree', st.get('tree'))
         record_conflicts(conflicts)
         led = write_ledger(sha, batch)
@@ -449,6 +463,86 @@ def main_cycle(dry=False):
         except Exception: pass
         log(f'ERROR {type(ex).__name__}: {ex} | {restored}/{len(entries)} entries back in queue | calls {n[0]}')
         return f'ERROR {type(ex).__name__}: {ex} ({restored} entries back in queue)'
+
+
+# STAGING-REFRESH (2026-12-20, MACH-STAGEREFRESH): the writer landed spool snapshots on sz-next but
+# never touched the shared local staging tree (STAGE_TREE). Staging only stayed current when a
+# worker edited it in place and enqueued with --root <staging>. Workers that built in scratch
+# (U3 arrows 2cbded27a13, 78 files; U8 B079.1/B079.2 layers) left staging on the old copy, so every
+# default vb_gate run judged a stale tree (false G8 FAIL B026-B030). Now: after every landing the
+# landed bytes are written into staging where the staging copy is missing, equals the job's base or
+# equals the pre-landing head blob (= nobody else edited it). A staging copy that differs from all
+# of those is another worker's unlanded edit: kept, logged DRIFT-KEPT. Writes replace the file
+# (new inode) so hardlinked pristine/mirror copies are never altered. drift_check() (--staging-drift)
+# compares staging with state.json rem (local, no GitHub) and --fix resyncs missing/known-stale paths.
+STAGE_TREE = os.environ.get('STAGE_TREE') or os.path.expanduser('~/workspace/section-zero/video_build/staging/section-zero/muse-polish')
+HIST_N = 8
+
+
+def _blob(p):
+    try: return gsha(open(p, 'rb').read())
+    except FileNotFoundError: return None
+
+
+def _replace(p, d):
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    tmp = p + '.sw-refresh-tmp'
+    with open(tmp, 'wb') as f: f.write(d)
+    os.replace(tmp, p)
+
+
+def note_history(st, rel, old):
+    """Remember former head blobs of rel, so drift_check can tell a stale copy from a local edit."""
+    if not old: return
+    h = st.setdefault('hist', {}).setdefault(rel, [])
+    if old not in h: h.append(old); del h[:-HIST_N]
+
+
+def refresh_staging(by_path, bases, prev, tree=None):
+    """Write landed bytes into the local staging tree. by_path rel->(data, job); bases rel->set of
+    worker base blobs; prev rel->head blob before this landing. Returns (written, kept)."""
+    tree = tree or STAGE_TREE
+    if not os.path.isdir(tree): return [], []
+    written, kept = [], []
+    for rel, (d, job) in sorted(by_path.items()):
+        p = os.path.join(tree, rel); cur = _blob(p); new = gsha(d)
+        if cur == new: continue
+        if cur is None or cur in bases.get(rel, set()) or cur == prev.get(rel):
+            _replace(p, d); written.append(rel)
+        else:
+            kept.append(rel)
+    if written or kept:
+        log(f'STAGING-REFRESH wrote {len(written)} kept {len(kept)}'
+            + (' DRIFT-KEPT (local unlanded edits): ' + ', '.join(kept)[:400] if kept else ''))
+    return written, kept
+
+
+def drift_check(fix=False, tree=None, st=None):
+    """Compare the local staging tree with the sz-next head blobs in state.json (no GitHub).
+    missing = absent locally; stale = local equals a former head blob; local = unknown blob
+    (another worker's unlanded edit, never overwritten). --fix rewrites missing+stale from the
+    local repo mirror, skipping paths queued/journaled for landing."""
+    import subprocess
+    tree = tree or STAGE_TREE; st = st or load_state(); rem = st.get('rem', {}); hist = st.get('hist', {})
+    out = {'head': st.get('head'), 'tree': tree, 'checked': len(rem), 'missing': [], 'stale': [], 'local': [], 'fixed': [], 'fix_failed': []}
+    if not os.path.isdir(tree): out['error'] = 'no staging tree'; return out
+    for rel, sha in sorted(rem.items()):
+        cur = _blob(os.path.join(tree, rel))
+        if cur == sha: continue
+        if cur is None: out['missing'].append(rel)
+        elif cur in hist.get(rel, []): out['stale'].append(rel)
+        else: out['local'].append(rel)
+    if fix and (out['missing'] or out['stale']):
+        busy = set(queued_heads())
+        mirror = os.environ.get('STAGE_MIRROR') or os.path.expanduser('~/workspace/section-zero/repo')
+        for rel in out['missing'] + out['stale']:
+            if rel in busy: continue
+            r = subprocess.run(['git', '-C', mirror, 'cat-file', 'blob', rem[rel]], capture_output=True)
+            if r.returncode != 0 or gsha(r.stdout) != rem[rel]: out['fix_failed'].append(rel); continue
+            _replace(os.path.join(tree, rel), r.stdout); out['fixed'].append(rel)
+        if out['fixed']: log(f"STAGING-DRIFT fixed {len(out['fixed'])} (missing/stale) failed {len(out['fix_failed'])}")
+    out['drift'] = len(out['missing']) + len(out['stale']) - len(out['fixed'])
+    return out
 
 
 RESERVE = 7   # ref GET (+commit GET +tree GET if moved) + tree POST + commit POST + PATCH + 1 spare
@@ -495,6 +589,8 @@ def read_head(api, st, force=False):
     code2, t = api('GET', f"{R}/git/trees/{c['tree']['sha']}?recursive=1")
     if code2 != 200 or t.get('truncated'): raise Stop('tree read failed/truncated')
     rem = {x['path'][len(PRE):]: x['sha'] for x in t['tree'] if x['type'] == 'blob' and x['path'].startswith(PRE)}
+    for rel, old in (st.get('rem') or {}).items():   # head moved by someone else: keep former blobs
+        if rem.get(rel) != old: note_history(st, rel, old)
     st.update(head=head, tree=c['tree']['sha'], rem=rem)
     return head, c['tree']['sha'], rem
 
@@ -596,6 +692,11 @@ def main(a):
         q = sum(1 for _ in open(QUEUE)) if os.path.exists(QUEUE) else 0
         j = sum(1 for _ in open(JOURNAL)) if os.path.exists(JOURNAL) else 0
         print(json.dumps({'queue': q, 'journal': j, 'head': st.get('head'), 'calls_last_hour': len([t for t in st.get('calls', []) if t > time.time() - 3600]), 'head_check': head_check()}, indent=1)); return 0
+    if a[0] == '--staging-drift':   # local only: staging tree vs state.json rem (exit 0 clean, 3 drift left)
+        r = drift_check(fix='--fix' in a)
+        brief = {k: (len(v) if isinstance(v, list) else v) for k, v in r.items()}
+        brief['examples'] = {k: r[k][:5] for k in ('missing', 'stale', 'local', 'fix_failed') if r.get(k)}
+        print(json.dumps(brief, indent=1)); return 0 if r.get('drift', 1) == 0 else 3
     if a[0] == '--dry-run': print(main_cycle(dry=True)); return 0
     os.makedirs(HID, exist_ok=True)
     os.environ['GH_CALLER'] = 'stage-writer'

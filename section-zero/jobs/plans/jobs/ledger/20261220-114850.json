@@ -1,0 +1,20 @@
+[
+ {
+  "job_id": "MACH-STAGEREFRESH-1150",
+  "author": "ravi",
+  "files": [
+   "context/pusher_supervise.sh",
+   "context/stage_writer.py",
+   "context/tests/test_stage_writer_refresh.py"
+  ],
+  "deletes": [],
+  "lines_added": 163,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "fix: stage_writer refreshes local staging tree on every landing + --staging-drift check wired into pusher_supervise wake (planted test tests/test_stage_writer_refresh.py)",
+  "enqueued_at": 1797785143.8684344
+ }
+]

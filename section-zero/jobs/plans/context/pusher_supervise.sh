@@ -46,7 +46,11 @@ keep_render_loops() {
     fi
   fi
   if [ -z "$_a" ]; then
-    (cd "$AL" && setsid nohup python3 "$AL/blender_lock.py" ager >/dev/null 2>&1 < /dev/null 8>&- 9>&- &)
+    # MACH-STAGEREFRESH 2026-12-20 11:47: `8>&- 9>&-` on the backgrounded command made bash SAVE fd 9 (watch.lock)
+    # to fd 12 in the forked parent of the ager; that bash lived as long as the ager and held the watcher lock, so
+    # after a stale-code watcher restart every new watcher exited ("another watcher holds the lock"). Close the
+    # lock fds with a bare `exec` (no save) before anything forks.
+    ( exec 8>&- 9>&-; cd "$AL" && exec setsid nohup python3 "$AL/blender_lock.py" ager >/dev/null 2>&1 < /dev/null ) &
     sleep 0.5
   fi
   echo "queue ager: $(pgrep -f "$AGER_PAT" >/dev/null && echo "alive pid $(pgrep -of "$AGER_PAT")" || echo FAILED)"
@@ -253,8 +257,14 @@ if [ "$1" = "--selftest-render-loops" ]; then
   keep_render_loops > "$T/out4" 2>&1
   a2=$(pgrep -of "$AGER_PAT")
   [ -n "$a2" ] && [ "$a2" != "$a1" ] || { echo "FAIL 6 stale-code ager not restarted ($a1 -> ${a2:-none})"; cat "$T/out4"; fail=1; }
+  pkill -f "$AGER_PAT" 2>/dev/null; sleep 0.5
+  # 7 (MACH-STAGEREFRESH): the watcher holds watch.lock on fd 9; a started ager (or any bash parent of it) must not
+  # inherit it, or a restarted watcher can never take the lock again.
+  ( exec 9>"$T/watch.lock"; flock -n 9; keep_render_loops > "$T/out5" 2>&1 )
+  sleep 0.5
+  flock -n "$T/watch.lock" true || { echo "FAIL 7 watch.lock still held after the watcher-side shell exited (fd leaked into ager tree)"; fail=1; }
   pkill -f "$AGER_PAT" 2>/dev/null
-  [ "$fail" = 0 ] && echo "render loops selftest PASS 6/6 (absent ager started, no-spec idle, planted reboot -> runner started, fresh ager kept, no double start, stale-code ager restarted)" \
+  [ "$fail" = 0 ] && echo "render loops selftest PASS 7/7 (absent ager started, no-spec idle, planted reboot -> runner started, fresh ager kept, no double start, stale-code ager restarted, watch.lock never leaked)" \
     || echo "render loops selftest FAIL"
   rm -rf "$T"; exit $fail
 fi
@@ -377,6 +387,10 @@ if ! { [ -f "$SW/writer.pid" ] && kill -0 "$(cat "$SW/writer.pid")" 2>/dev/null;
   echo $! > "$SW/writer.pid"; echo "stage writer started pid $!"
 fi
 heal_pidfile   # SPRINT-2041: identity first, or restart_if_stale no-ops on a lost pidfile
+# MACH-STAGEREFRESH 2026-12-20: local staging tree vs sz-next head (state.json rem, no GitHub);
+# missing/stale copies rewritten from the repo mirror, other workers' unlanded edits never touched.
+timeout 180 python3 ~/workspace/section-zero/polish/plans/context/stage_writer.py --staging-drift --fix > "$SW/drift.json" 2>&1 \
+  && echo "staging drift: clean" || echo "staging drift: LEFT (see $SW/drift.json)"
 restart_if_stale "$HID/pusher.pid" "$P"
 # PUSHER-INCOMPLETEREAD-0405 (row 38284): pusher imports branchsync once; a
 # branchsync-only fix never reaches the running loop unless it also restarts.
