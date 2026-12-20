@@ -11176,3 +11176,9 @@
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-20T04:44:16Z"}
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "truth", "ts": "2026-12-20T04:44:17Z"}
 {"ev": "add", "id": "A-1590", "job": "sz-gaps-lane", "kind": "WORKER", "resp": "truth", "what": "land core/jobs/jobs.py GAPS-2336b remaining-reference gate (copy scratch/gaps/jobs.py.gaps2336b) when jobs-engine work-claim frees; lock in same manifest; close row81 only after fresh-git verify", "evidence": "LIFECYCLE_GAPS row81; planted 12/12 landed pre-fix, 12 refuse + 2 land post-fix; jobs selftest 1355/1355; GAPS-2236b verified landed fresh git 5efbc18dc30", "concept": "C110", "ts": "2026-12-20T04:46:48Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-20T04:49:32Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-20T04:50:01Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-20T04:50:02Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-20T04:52:04Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-20T04:52:06Z"}
+{"ev": "add", "id": "A-1591", "job": "sz-tldr-5min", "kind": "LANE", "resp": "allocation", "what": "PDF-LEGIBILITY U6 R56 both copies side_review stamped by maker lane (Production-agent over Production-2331, TestB-agent over TestB-2335); stamps not counted as independent evidence, cross-review done by ravi-sprint-review-2348 both DONE. Engine side_review.py REG53 allows maker-lane stamp; gate should refuse maker-lane or label it non-independent so star counting cannot rest on it. Production stamp evidence also cites unverified hex abcdef12.", "evidence": "instance front matter PDF-LEGIBILITY-U6-ravi/noema-R56 history+side_review 2026-12-20T04:43/04:51Z; LxI=12", "concept": "NEW:maker-lane-side-review", "ts": "2026-12-20T04:53:39Z"}

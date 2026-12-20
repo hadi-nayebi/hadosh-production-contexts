@@ -1,0 +1,79 @@
+[
+ {
+  "job_id": "TLDR-2336",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-2335-resp.md",
+   "hq/lane_wakeup/TestB/20261219-2335-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 2335 accept",
+  "enqueued_at": 1797741837.0055475
+ },
+ {
+  "job_id": "REVIEWLINE-STATUS-2341",
+  "author": "ravi",
+  "files": [
+   "context/line_status/README.md",
+   "context/line_status/refresh_loop.sh",
+   "context/line_status/review_STATUS.snapshot.json",
+   "context/line_status/review_status.py",
+   "jobs/ctx/REVIEWLINE-STATUS-2341.md"
+  ],
+  "deletes": [],
+  "lines_added": 618,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "README.md": [
+    687,
+    1515
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "review_line status refresher: loop restarted + review_status in cycle",
+  "enqueued_at": 1797742011.2340012
+ },
+ {
+  "job_id": "U8-EVIDENCE-RESTORE-2345",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-08/direct_score_ddefabbab49b97157212eb3d720b9cfdb67926883e618292ae14477ad07045cd.json",
+   "jobs/ctx/x-U8-EVIDENCE-RESTORE-2345.md"
+  ],
+  "deletes": [],
+  "lines_added": 43,
+  "lines_removed": 22,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "U8 v36 direct_score evidence restored under A-560 blind gate: chain_makers recorded, fresh independent nonmaker 88 + blind 78 (raw 78, fresh PASS); original 83/82 identities unprovable",
+  "enqueued_at": 1797742027.2669978
+ },
+ {
+  "job_id": "SWEEP-2354",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261219-2343__testb__2343.md",
+   "plan/HOURLY_RATES.md",
+   "plan/coverage.json"
+  ],
+  "deletes": [],
+  "lines_added": 38,
+  "lines_removed": 15,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

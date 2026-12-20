@@ -1,0 +1,411 @@
+{
+ "updated_est": "2026-12-19 23:43",
+ "reviewers_running": [],
+ "items_in_queue": 100,
+ "items_reviewed": 140,
+ "pass": 114,
+ "fail": 26,
+ "fallback_count": 0,
+ "by_level": {
+  "beat": 88,
+  "scene": 8,
+  "unit": 7,
+  "pdf": 36,
+  "fix": 1
+ },
+ "per_unit": {
+  "U1": {
+   "queued": 11,
+   "reviewed": 13,
+   "pass": 13,
+   "fail": 0,
+   "unreviewed": 0
+  },
+  "U1-U7": {
+   "queued": 1,
+   "reviewed": 1,
+   "pass": 1,
+   "fail": 0,
+   "unreviewed": 0
+  },
+  "U2": {
+   "queued": 14,
+   "reviewed": 15,
+   "pass": 15,
+   "fail": 0,
+   "unreviewed": 0
+  },
+  "U3": {
+   "queued": 16,
+   "reviewed": 18,
+   "pass": 17,
+   "fail": 1,
+   "unreviewed": 0
+  },
+  "U4": {
+   "queued": 14,
+   "reviewed": 15,
+   "pass": 10,
+   "fail": 5,
+   "unreviewed": 0
+  },
+  "U5": {
+   "queued": 15,
+   "reviewed": 15,
+   "pass": 3,
+   "fail": 12,
+   "unreviewed": 0
+  },
+  "U6": {
+   "queued": 12,
+   "reviewed": 12,
+   "pass": 9,
+   "fail": 3,
+   "unreviewed": 0
+  },
+  "U7": {
+   "queued": 16,
+   "reviewed": 15,
+   "pass": 13,
+   "fail": 2,
+   "unreviewed": 1
+  },
+  "U8": {
+   "queued": 0,
+   "reviewed": 15,
+   "pass": 14,
+   "fail": 1,
+   "unreviewed": 0
+  },
+  "U8-U9": {
+   "queued": 0,
+   "reviewed": 1,
+   "pass": 1,
+   "fail": 0,
+   "unreviewed": 0
+  },
+  "U9": {
+   "queued": 0,
+   "reviewed": 7,
+   "pass": 6,
+   "fail": 1,
+   "unreviewed": 0
+  },
+  "U10": {
+   "queued": 0,
+   "reviewed": 3,
+   "pass": 2,
+   "fail": 1,
+   "unreviewed": 0
+  },
+  "U11": {
+   "queued": 0,
+   "reviewed": 4,
+   "pass": 4,
+   "fail": 0,
+   "unreviewed": 0
+  },
+  "U12": {
+   "queued": 0,
+   "reviewed": 2,
+   "pass": 2,
+   "fail": 0,
+   "unreviewed": 0
+  },
+  "U13": {
+   "queued": 0,
+   "reviewed": 3,
+   "pass": 3,
+   "fail": 0,
+   "unreviewed": 0
+  },
+  "U14": {
+   "queued": 0,
+   "reviewed": 1,
+   "pass": 1,
+   "fail": 0,
+   "unreviewed": 0
+  },
+  "other": {
+   "queued": 1,
+   "reviewed": 0,
+   "pass": 0,
+   "fail": 0,
+   "unreviewed": 1
+  }
+ },
+ "unreviewed_count": 2,
+ "unreviewed": [
+  "FIX-B079-ORBIT",
+  "FIX-U3U4-S3"
+ ],
+ "unreviewed_detail": [
+  {
+   "job": "FIX-B079-ORBIT",
+   "queue_est": "2026-12-19 22:20",
+   "age_min": 82.8,
+   "plans_verdict_mentions": [
+    "U7-B079-R2.md",
+    "U7-B079.md",
+    "U7-scene-R2.md",
+    "U7-scene.md",
+    "U7-unit-R2.md",
+    "U7-unit.md"
+   ]
+  },
+  {
+   "job": "FIX-U3U4-S3",
+   "queue_est": "2026-12-19 22:20",
+   "age_min": 83.2,
+   "plans_verdict_mentions": []
+  }
+ ],
+ "oldest_unreviewed": {
+  "job": "FIX-U3U4-S3",
+  "queue_est": "2026-12-19 22:20",
+  "age_min": 83.2,
+  "prior_verdict": null
+ },
+ "oldest_unreviewed_min": 83.2,
+ "routed_fixes": [
+  {
+   "job": "FIX-U6-B0591-B060-DOUBLED",
+   "status": "review_pass",
+   "worker": "video line \u2014 U5/U6 worker c5c83e03 if still running (do not duplicate its beats); otherwise next video-line worker"
+  },
+  {
+   "job": "FIX-U6-B061-B064-B065-RECAPTURE",
+   "status": "review_pass",
+   "worker": "video line \u2014 U5/U6 worker c5c83e03 if still running (do not duplicate its beats); otherwise next video-line worker"
+  }
+ ],
+ "vb_status": {
+  "units": {
+   "U1": {
+    "beats_total": 9,
+    "beats_built": 9,
+    "beats_landed": 9,
+    "beats_reviewed_pass": 9,
+    "scenes_refined": 4,
+    "scenes_total": 4,
+    "unit_refined": true
+   },
+   "U2": {
+    "beats_total": 12,
+    "beats_built": 12,
+    "beats_landed": 12,
+    "beats_reviewed_pass": 12,
+    "scenes_refined": 5,
+    "scenes_total": 5,
+    "unit_refined": true
+   },
+   "U3": {
+    "beats_total": 16,
+    "beats_built": 16,
+    "beats_landed": 16,
+    "beats_reviewed_pass": 16,
+    "scenes_refined": 6,
+    "scenes_total": 6,
+    "unit_refined": true
+   },
+   "U4": {
+    "beats_total": 12,
+    "beats_built": 12,
+    "beats_landed": 12,
+    "beats_reviewed_pass": 12,
+    "scenes_refined": 5,
+    "scenes_total": 5,
+    "unit_refined": true
+   },
+   "U5": {
+    "beats_total": 11,
+    "beats_built": 11,
+    "beats_landed": 11,
+    "beats_reviewed_pass": 11,
+    "scenes_refined": 6,
+    "scenes_total": 6,
+    "unit_refined": true
+   },
+   "U6": {
+    "beats_total": 10,
+    "beats_built": 10,
+    "beats_landed": 10,
+    "beats_reviewed_pass": 10,
+    "scenes_refined": 4,
+    "scenes_total": 4,
+    "unit_refined": true
+   },
+   "U7": {
+    "beats_total": 13,
+    "beats_built": 13,
+    "beats_landed": 13,
+    "beats_reviewed_pass": 13,
+    "scenes_refined": 5,
+    "scenes_total": 5,
+    "unit_refined": true
+   }
+  },
+  "beats_passed": 83,
+  "beats_total": 83
+ },
+ "plans_verdicts": {
+  "files": 145,
+  "newest": "U2-B021.md",
+  "newest_est": "2026-12-19 23:25",
+  "source": "local mirror of muse/sz-jobs plans/context/video_build/verdicts"
+ },
+ "jobs_waiting_review": {
+  "count": 2,
+  "instances": [
+   {
+    "instance": "PDF-LEGIBILITY-U6-ravi-R56",
+    "lifecycle": "SUBMITTED",
+    "side": "ravi",
+    "age_min": 4.7
+   },
+   {
+    "instance": "PDF-LEGIBILITY-U6-noema-R56",
+    "lifecycle": "IN_REVIEW",
+    "side": "noema",
+    "age_min": 0.2
+   }
+  ],
+  "source": "local plans/job_instances (demand_stat fresh-git is sprint authority)"
+ },
+ "refresh": {
+  "owner": "verdict writer runs review_status.py same run (REVIEWER_BRIEF.md)",
+  "backstop": "assets_line/refresh_loop.sh every ~3 min (flock singleton + heartbeat)"
+ },
+ "fails": [
+  {
+   "job": "PDF-U10-structure-v1",
+   "reviewer": "RV-P2",
+   "why": "Unplanned look jump at the unit's first cut: the English-sphere dotted surface and the low ISS-style horizon vanish between P1 and P2 although CHOREOGRAPHY/HANDOVER call P1->P2 'held seam framing, slight settle'. P2-P4 show the boat flower on bare black from the side; the world the viewer was in (inside the English language sphere, U9 P23-P25) disappears without a named move."
+  },
+  {
+   "job": "SCENE-U5",
+   "reviewer": "RV-C1",
+   "why": "U5-S2->U5-S3 seam B050->B051 is a look jump: B050 last frame (t=344.89) still shows the blurred workshop photograph + tray behind ghost labels; B051 first (t=345.49) is clean void with labels ~2x size. PDF U5 v7 P120 says the print is shown then DISSOLVED with arrows kept, and CHOREOGRAPHY_v7 says backgrounds are stripped from B048 on. Scene entry carry u5-s3-carry-in does not hide it."
+  },
+  {
+   "job": "UNIT-U7",
+   "reviewer": "RV-C1",
+   "why": "U7 ending does not land the handover frame. B079 is the last U7 beat (SCENES.md U7-S5). Frame at B079 end-0.3 s (t=581.87, frame 17456) shows the 13 arrows double-exposed (two arrow sets offset, doubled heads), with NO tags, on pure black. The reference unit-07/handover-to-u08-last-frame-tagged-v9.png (\"Held: the last frame of the orbit. Unit 8 opens on exactly this frame.\") is one clean set with 13 tags (size, stone, speed, sport, age, boats, wood, house, transport, brick, patrol...) on #0c0f12. The exit carry asset u07w6-b079-p108 matches the reference (mean abs diff 0.6/255) but sits under the beat layer, so it does not show. A held last frame must already match 0.3 s before the end."
+  },
+  {
+   "job": "UNIT-U4",
+   "reviewer": "RV-C1",
+   "why": "U3->U4 handover (D97 V8 cast + readout-owner continuity) jumps: between B036 last (t=271.47) and B037 first (t=272.07) the table, tray and window are identical (camera holds) but the speedboat teleports from low-left to high-left, the houseboat from centre to centre-right/up, the grid plane lifts ~60 px and the [6, 2, 0] readout jumps from lower-left (x~110,y~190 of 480) to upper-left (x~590-480=110,y~125). Objects move ~10% of frame in 0.6 s with no motion path = unplanned jump at the unit seam."
+  },
+  {
+   "job": "SCENE-U4",
+   "reviewer": "RV-C1",
+   "why": "U4-S4->U4-S5 seam B047->B048: B048 first frame (t=323.42) is a muddy double exposure - the whole tagged workshop scene at ~50%, a transparent tray slab, oversized stray \"carrack\"/\"galleon\" tags floating at the top edge and a computer monitor entering at right. Looks wrong at phone size; U5 CHOREOGRAPHY_v7 wants the physical backgrounds to fall away cleanly into a minimal void at B048-B049. (Same root as BEAT-B048 FAIL; it breaks this scene exit too.)"
+  },
+  {
+   "job": "PDF-U09-v5",
+   "reviewer": "RV-P1",
+   "why": "P1 placeholder instead of real U8 final frame"
+  },
+  {
+   "job": "BEAT-B027",
+   "reviewer": "RV-B1b",
+   "why": "Arrows late: at the P12 moment (film 182.49, our mid frame 182.53) the three arrows to galleon/yacht/runabout have not drawn - only one partial brown line; they are complete only near beat end (~188.4). The line that names them is spoken over an empty plane. Fix: draw the three arrows on the P12 line (179.57-182.71) so they are complete by 182.49"
+  },
+  {
+   "job": "PDF-U8-v34",
+   "reviewer": "RV-P1",
+   "why": "Sphere still on English tip P26-P30 vs Hadi 18:23"
+  },
+  {
+   "job": "BEAT-B079",
+   "reviewer": "RV-OLD-U7",
+   "why": "U7 ending does not land/hold the tagged handover frame within B079: end-0.3s shows untagged double-exposed 13 arrows on black with no tags; tagged P108 (asset u07w6-b079-p108, itself equal to handover ref) only reaches full opacity at 4.82s, 0.07s before beat end 4.892s. Fix: timing job - pause after B079 / bring P108 in earlier so tagged frame is held (PDF P106 orbit ~3s compressed to ~0.4s), or extend beat; confirms UNIT-U7 RV-C1 FAIL on fresh G6"
+  },
+  {
+   "job": "BEAT-B043",
+   "reviewer": "RV-B1b",
+   "why": "P12's picture is 'two strong arrows nearly parallel, tips glowing where they almost touch'. On screen the two arrows are a merged wedge, ~3x the panel's stroke width, with no arrowheads, ending in a two-lobed glow on top of the cutter plate. It reads as one thick green ribbon, not two arrows almost touching, so the line 'it comes close to the houseboat' has no visible pair. Fix: draw them at the panel's stroke width, with arrowheads, as two distinct shafts a few px apart, tips ending above the plates as in p12"
+  },
+  {
+   "job": "BEAT-B049",
+   "reviewer": "RV-B2c",
+   "why": "NOT FIXED: opening dot still cut by the print's dark rectangle. At 0.41 s the cream dot is a hard-edged half-moon right of the tiny print (k0 still's dark box drawn over its left half)."
+  },
+  {
+   "job": "BEAT-B049.1",
+   "reviewer": "RV-B2c",
+   "why": "The tilt from top-down to low oblique is a cross-dissolve between two unregistered stills: at 1.25 s two complete fans are on screen at different scales/angles - thin top-down arrows over large glowing oblique arrows, origins ~40 px apart, faint doubled tags (coracle/canoe/longship/yacht). Violates the line-up-before-cross-fade rule (previous PASS predates the rule)."
+  },
+  {
+   "job": "BEAT-B050",
+   "reviewer": "RV-B2c",
+   "why": "NOT FIXED: speed axis + label still doubled: two vertical axes and two 'speed' words stacked (tips y~65 and y~180 at 800 px scale) while the overlay axis and the baked k2 axis overlap."
+  },
+  {
+   "job": "BEAT-B051",
+   "reviewer": "RV-B2c",
+   "why": "NOT FIXED: B050->B051 seam jump. B050 last frame = small untagged fan left-centre; B051 first frame = same pose ~1.6x larger, shifted right/down, five cream tags popped in on the cut. P121 says open on P120's end view."
+  },
+  {
+   "job": "BEAT-B052.1",
+   "reviewer": "RV-B2c",
+   "why": "Three cross-dissolves of unregistered stills, each a fully doubled picture: 0.29 s tilted frame + fan over a head-on fan at another scale; 4.13 s oblique fan over the stretched side bundle; 8.53 s stretched shafts over the converged bundle (two sets of arrowheads)."
+  },
+  {
+   "job": "BEAT-B052",
+   "reviewer": "RV-B2c",
+   "why": "Swing to head-on is two cross-dissolves between unregistered stills: at 1.43-1.60 s a large fan and a ghost fan at another angle overlap (doubled arrows), then the fan jumps smaller; again at 2.83-3.00 s doubled fans."
+  },
+  {
+   "job": "BEAT-B048",
+   "reviewer": "RV-OLDEST2",
+   "why": "Beat opening is a muddy double exposure, not the one continuous camera track P17->P18 / U5 P1 'camera has slid along the table': at +0.3s the whole tagged flower/tray scene sits at ~50% over the table/computer plate - two trays (one transparent slab), duplicated 'carrack' (solid top-centre + ghost right) and 'galleon' tags, oversized stray tags at top edge, computer entering at right. Reads wrong at phone size; same root as SCENE-U4 FAIL (RV-C1). Fix: register/line up before any fade or make it a real camera move along the table so tags/tray leave frame once, never doubled."
+  },
+  {
+   "job": "BEAT-B044",
+   "reviewer": "RV-B1c",
+   "why": "The two toys vanish and come back at BOTH ends of B044. P12->P13->P14 keep the pair on the tray continuously, but B043 fades its boats 1->0 over its last 0.38 s and B044 fades its own boats 0->1 over its first 0.4 s, so the tray is empty for ~0.8 s across the B043/B044 cut; at the end B044 fades its boats 1->0 over 0.38 s and B045 then pops its boats in at opacity 1 (an empty tray, then a hard pop). It reads as an unplanned blink at both handovers. Fix: hold b044-houseboat-home/b044-cutter at opacity 1 from the first frame (crossfade the plain houseboat into the home version in place, instead of dipping through zero) and drop the end fade so B045's opacity-1 boats continue it; match B044's end pose to B045's start (end x587,y513, box 160x107 vs b045-houseboat 600,510, box 150x100)"
+  },
+  {
+   "job": "BEAT-B053",
+   "reviewer": "RV-B2c",
+   "why": "NOT FIXED: mid-dolly the incoming P106 close-up is drawn below full scale: its left edge is a hard vertical line at x~190 (1280 px) where all 13 shafts are chopped, with the blurred P105 bundle continuing left of it and doubled arrowheads at right."
+  },
+  {
+   "job": "BEAT-B053.1",
+   "reviewer": "RV-B2c",
+   "why": "NOT FIXED: the P112 close-up is still an inset box: hard vertical edges near x~70 and x~1235 with bright shaft stubs of the up-scaled P111 still outside both edges, through the 'from the one' close-up."
+  },
+  {
+   "job": "BEAT-B054",
+   "reviewer": "RV-B2c",
+   "why": "Both view changes are cross-dissolves of unregistered stills: at 0.61 s the flat side bundle and the angled tray view are on screen together (two sets of arrows, two sets of heads); at 6.14 s the same in reverse."
+  },
+  {
+   "job": "BEAT-B055",
+   "reviewer": "RV-B2c",
+   "why": "NOT FULLY FIXED: move into the P23 aside shows still edges: at 8.55-8.72 s the incoming still's left edge is a hard vertical cut at x~30 (shafts chopped) with a cream tag fragment in the top-left corner and coloured stubs outside the edge; at 8.38 s the giant semi-transparent 'boatness' tag and the flat bundle sit over the angled bundle (doubled picture)."
+  },
+  {
+   "job": "BEAT-B056",
+   "reviewer": "RV-B2c",
+   "why": "Turn from the side bundle to head-on is a cross-dissolve of unregistered stills: 0.52-1.06 s the side bundle (horizontal shafts, all 13 tags, big 'boatness' tag) and the head-on fan are on screen together, every tag ghosted."
+  },
+  {
+   "job": "BEAT-B057",
+   "reviewer": "RV-B2c",
+   "why": "Hand-over from the U5 photograph to the U6 axes shows the outgoing still's edges: at 0.89-1.09 s the photo plate is dark with its rectangle cut visible - bright stubs at the right edge (x~1255), a tick at the top (x~640) and a bar at bottom-left, tags turned into black ghost boxes."
+  },
+  {
+   "job": "BEAT-B059.1",
+   "reviewer": "RV-B2c",
+   "why": "The U56PASS2-C 'pre-registered' P8->P9 hand-over is still doubled: at 0.56 s two copies of the fan and both axes are on screen offset ~10-15 px (pink, purple, orange shafts and the size axis drawn twice). Named B059.1 finding not fixed."
+  },
+  {
+   "job": "BEAT-B060",
+   "reviewer": "RV-B2c",
+   "why": "Machine slide-out is a dissolve of two stills: at 5.76-5.90 s the slot machine and the whole diagram are drawn twice (second machine ghost offset left)."
+  }
+ ]
+}

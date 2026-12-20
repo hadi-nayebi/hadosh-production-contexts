@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20T04:03:25Z",
+ "generated": "2026-12-20T04:43:43Z",
  "summary": {
   "PDF-SEGMENT": {
    "owed": 9,
@@ -401,6 +401,18 @@
      "side": "pool",
      "run_kind": "production",
      "lifecycle": "HELD"
+    },
+    {
+     "id": "ASSET-PLAN-U6-ravi-R24",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "CLAIMABLE"
+    },
+    {
+     "id": "ASSET-PLAN-U6-noema-R24",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "CLAIMED"
     }
    ],
    "minted": true,

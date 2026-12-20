@@ -1,33 +1,33 @@
-THROUGHPUT (last 60 min): production 0/h ✅ caught up → graduation is the bottleneck · graduation 6/h · gap/side-quest 0/h
-# HOURLY RATES — generated 2026-12-20T04:03:25Z by core/jobs/hourly_rates.py; do not hand-edit
+THROUGHPUT (last 60 min): production 0/h ✅ caught up → graduation is the bottleneck · graduation 9/h · gap/side-quest 0/h
+# HOURLY RATES — generated 2026-12-20T04:43:43Z by core/jobs/hourly_rates.py; do not hand-edit
 
-Window: last 60 min (03:03–04:03 UTC). Source: job_instances history stamps.
+Window: last 60 min (03:43–04:43 UTC). Source: job_instances history stamps.
 Buckets: production = run_kind production · graduation = run_kind test (star attempts) · adopted separate.
 Production state: production caught up: coverage gaps 0, 5 held-for-calibration (coverage.py live); idle production capacity → graduation
 
 | bucket | side | claimed | submitted | done | rejected | claimable now | claimed now |
 |---|---|---:|---:|---:|---:|---:|---:|
-| graduation | noema | 4 | 4 | 4 | 0 | 0 | 0 |
-| graduation | ravi | 3 | 3 | 2 | 0 | 0 | 0 |
+| graduation | noema | 3 | 2 | 4 | 0 | 1 | 1 |
+| graduation | ravi | 3 | 3 | 5 | 0 | 2 | 0 |
 | **production total** | both | 0 | 0 | 0 | 0 | 0 | 0 |
-| **graduation total** | both | 7 | 7 | 6 | 0 | 0 | 0 |
+| **graduation total** | both | 6 | 5 | 9 | 0 | 3 | 1 |
 
-PARALLEL: claimed now 0 held by 0 named claimer(s) · distinct named claimers claiming in window 7 · peak concurrent active instances in window 2 (12 stale open interval(s) excluded: non-active lifecycle, no end stamp) (active = claim stamp to submit/block/done stamp; claimed_by is last claimer, so claimer counts are a floor)
-RED malformed history stamps (unparseable or naive, not counted): 651
-SUPERVISING (current vs prior 60 min): production done 0 vs 0 = · graduation done 6 vs 5 ↑ · gap units 0 vs 0 = · starts 7 vs 0 ↑ · peak parallel 2 vs 1 ↑ — improved in 3/5 angles
-Buckets done/h by side: production ravi 0 noema 0 · graduation ravi 2 noema 4 · gap ravi 0 noema 0 unknown 0
+PARALLEL: claimed now 1 held by 1 named claimer(s) · distinct named claimers claiming in window 6 · peak concurrent active instances in window 2 (12 stale open interval(s) excluded: non-active lifecycle, no end stamp) (active = claim stamp to submit/block/done stamp; claimed_by is last claimer, so claimer counts are a floor)
+RED malformed history stamps (unparseable or naive, not counted): 653
+SUPERVISING (current vs prior 60 min): production done 0 vs 0 = · graduation done 9 vs 3 ↑ · gap units 0 vs 0 = · starts 6 vs 5 ↑ · peak parallel 2 vs 2 = — improved in 2/5 angles
+Buckets done/h by side: production ravi 0 noema 0 · graduation ravi 5 noema 4 · gap ravi 0 noema 0 unknown 0
 
-DONE by type in window: AB-SPEC (graduation) 3, ASSET-ADOPT (graduation) 2, PDF-SEG-DRAFT (graduation) 1
+DONE by type in window: AB-SPEC (graduation) 5, ASSET-ADOPT (graduation) 4
 
 By worker side (claimed_by, n-2265: instance side != worker side;
 claimed_by is the last claimer, Reviews/Learning claimers are ambiguous):
 | bucket | worker side | claimed | submitted | done | rejected |
 |---|---|---:|---:|---:|---:|
-| graduation | ravi | 7 | 7 | 6 | 0 |
-Cross-side claims in window (instance side -> worker side): graduation noema->ravi 4
+| graduation | ravi | 6 | 5 | 9 | 0 |
+Cross-side claims in window (instance side -> worker side): graduation noema->ravi 3
 
 GAP / SIDE-QUEST (hq/gap_stamps.jsonl): 0 units, 0 worker-min in window · by side: noema 0, ravi 0, unknown 0
-Proxy (lane TLDR files in window, NOT gap units): Context resp 7, Context wake 8, Production resp 8, Production wake 8, TestB resp 7, TestB wake 7
+Proxy (lane TLDR files in window, NOT gap units): Context resp 8, Context wake 8, Production resp 9, Production wake 10, TestB resp 7, TestB wake 7
 
 Reading: claimed = started in window; done = cross-reviewed in window (work may predate it).
 Production claimable 0 with coverage complete/held is not starvation; graduation claimable
