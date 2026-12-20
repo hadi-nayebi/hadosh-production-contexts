@@ -1,0 +1,33 @@
+[
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261220-095228.json"
+  ],
+  "deletes": [],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 25f96a7 ledger (1 jobs)",
+  "enqueued_at": 1797778348.8110015
+ },
+ {
+  "job_id": "SWEEP-0954",
+  "author": "ravi",
+  "files": [
+   "context/stage_writer.py"
+  ],
+  "deletes": [],
+  "lines_added": 117,
+  "lines_removed": 16,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

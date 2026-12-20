@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "U1-B003-CURL-REG",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "ab-era: register u1-curl-arrow Blender source, tag curl-arrow asset (G8 B003, zero pixels)",
+  "files": [
+   "system/scenes/section-zero-b001-035.final.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "25f96a771a935621fba6598933423fb01fa85a4c"
+ }
+]
