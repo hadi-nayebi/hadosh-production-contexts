@@ -15,7 +15,7 @@
     6.563,
     -29.445
    ],
-   "scaleWithDepth": 6.0,
+   "scaleWithDepth": 6.720000000000001,
    "out": {
     "at": "@named:end+0.6",
     "dur": "quick"
@@ -55,7 +55,8 @@
        "t": 92.146
       }
      ],
-     "wrap": 1400
+     "wrap": 1400,
+     "readUntil": "@named:end"
     },
     {
      "type": "text",
@@ -73,7 +74,8 @@
       "dur": "std",
       "preset": "fade"
      },
-     "why": "the goal not yet reached, in the film's own sign for a missing word: the underlined blank (r7 review B6: 'in French: …' read as an unfilled placeholder)"
+     "why": "the goal not yet reached, in the film's own sign for a missing word: the underlined blank (r7 review B6: 'in French: …' read as an unfilled placeholder)",
+     "readUntil": "@named:end"
     },
     {
      "type": "rect",
@@ -103,7 +105,7 @@
     4.824,
     -29.445
    ],
-   "scaleWithDepth": 6.0,
+   "scaleWithDepth": 6.720000000000001,
    "out": {
     "at": "@lookback.It+0.3",
     "dur": "quick"
@@ -131,7 +133,8 @@
        "t": 95.586
       }
      ],
-     "wrap": 1400
+     "wrap": 1400,
+     "readUntil": "@named:end"
     },
     {
      "type": "rect",
@@ -170,7 +173,8 @@
        "t": 96.512
       }
      ],
-     "wrap": 400
+     "wrap": 400,
+     "readUntil": "@named:end"
     }
    ],
    "why": "S20: 'learn to predict the next word': a sentence a person began (dark ink) and the next word the model writes (amber ink), on 'next word', under the hope on the same page; the title page comes down over it for the team, and as it lifts again the line becomes the look-back sentence in place (written in ink on the paper's page 1)"
@@ -183,7 +187,7 @@
     4.824,
     -29.445
    ],
-   "scaleWithDepth": 6.0,
+   "scaleWithDepth": 6.720000000000001,
    "out": {
     "at": "@named:end+0.6",
     "dur": "quick"
@@ -202,7 +206,8 @@
       "at": "@team.attention",
       "dur": "std",
       "preset": "fade"
-     }
+     },
+     "readUntil": "@named:end"
     },
     {
      "type": "rect",
@@ -257,7 +262,8 @@
        "t": 105.979
       }
      ],
-     "wrap": 400
+     "wrap": 400,
+     "readUntil": "@named:end"
     },
     {
      "lift": 40,
@@ -481,7 +487,7 @@
     3.611,
     -29.445
    ],
-   "scaleWithDepth": 8.0,
+   "scaleWithDepth": 8.96,
    "out": {
     "at": "@named:end+0.6",
     "dur": "quick"
@@ -524,7 +530,8 @@
        "t": 108.507
       }
      ],
-     "wrap": 900
+     "wrap": 900,
+     "readUntil": "@named:end"
     }
    ],
    "why": "S24: the model's name, as it is said, in amber ink (it is the token machine); round 17 review N3: it has gone before 'The T in ChatGPT' writes the name over the same spot (written in ink on the paper's page 1)"
@@ -537,7 +544,7 @@
     3.085,
     -29.445
    ],
-   "scaleWithDepth": 8.0,
+   "scaleWithDepth": 8.96,
    "out": {
     "at": "@named:end+0.6",
     "dur": "quick"
@@ -560,7 +567,8 @@
        "t": 110.922
       }
      ],
-     "wrap": 900
+     "wrap": 900,
+     "readUntil": "@named:end"
     },
     {
      "type": "text",
@@ -580,7 +588,8 @@
        "t": 110.38
       }
      ],
-     "wrap": 300
+     "wrap": 300,
+     "readUntil": "@named:end"
     }
    ],
    "why": "S25: 'the T in ChatGPT': the T in the token colour, as 'T' is said, the rest as 'ChatGPT' is said, under the model's name (written in ink on the paper's page 1)"

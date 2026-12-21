@@ -56,6 +56,7 @@
       }
      ],
      "wrap": 700,
+     "readUntil": "@voice",
      "backing": {
       "fill": "rgba(22,18,30,0.66)",
       "pad": [
@@ -113,6 +114,7 @@
       }
      ],
      "wrap": 700,
+     "readUntil": "@voice",
      "backing": {
       "fill": "rgba(22,18,30,0.66)",
       "pad": [
@@ -567,6 +569,7 @@
       }
      ],
      "wrap": 700,
+     "readUntil": "@voice.text:end+0.45",
      "backing": {
       "fill": "rgba(22,18,30,0.66)",
       "pad": [
@@ -612,6 +615,7 @@
       }
      ],
      "wrap": 700,
+     "readUntil": "@hours:start+0.1",
      "backing": {
       "fill": "rgba(22,18,30,0.66)",
       "pad": [
@@ -657,6 +661,7 @@
       }
      ],
      "wrap": 700,
+     "readUntil": "@hours:start+0.1",
      "backing": {
       "fill": "rgba(22,18,30,0.66)",
       "pad": [
@@ -714,6 +719,7 @@
       }
      ],
      "wrap": 700,
+     "readUntil": "@hours:start+0.1",
      "backing": {
       "fill": "rgba(22,18,30,0.66)",
       "pad": [
@@ -763,6 +769,7 @@
       }
      ],
      "wrap": 700,
+     "readUntil": "@hours:start+0.1",
      "backing": {
       "fill": "rgba(22,18,30,0.66)",
       "pad": [
@@ -820,6 +827,7 @@
       }
      ],
      "wrap": 700,
+     "readUntil": "@onestream+0.6",
      "backing": {
       "fill": "rgba(22,18,30,0.66)",
       "pad": [
@@ -881,6 +889,7 @@
       }
      ],
      "wrap": 700,
+     "readUntil": "@onestream+0.6",
      "backing": {
       "fill": "rgba(22,18,30,0.66)",
       "pad": [

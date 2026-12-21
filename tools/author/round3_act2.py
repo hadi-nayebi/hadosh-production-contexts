@@ -436,11 +436,14 @@ json.dump(world, open(ROOT + 'units/world.json', 'w'), indent=1)
 # ---------------- act 2 words ----------------
 REF = CAM_D
 OUT = "@power.electron-0.1"     # the last shop's words stay until "Electricity" is said (round 7: and leave quickly, before the fly-back has taken them under 63 px) (the earlier shops' words fade as the camera walks on); the camera pulls away only after they have gone
+# round 19 text check: as the walk trucks on and the camera pulls back, each shop's words ride out with their window; the narration has
+# left them by then (shop 1 at 'A voice', shop 4 at 'One stream'), so their read window ends there and they are checked only for overlap after it
+READ_UNTIL = {0: "@voice", 3: "@onestream+0.6"}
 def glass(id, k, dy, tier, words, why, wrap=700, t_out=OUT):
     x, y = WINS[k]
     return {"type": "pin", "id": id, "at3d": [x, round(y + dy, 3), GLASS_Z + 0.1], "scaleWithDepth": REF, "out": {"at": t_out, "dur": "quick"},   # quick: a shop's words are gone before the walk takes them to the frame edge (text check)
      
-      "pinned": [{"type": "text", "tier": tier, "at": [0, 0], "text": " ".join(w[0] for w in words), "words": [{"text": w[0], "t": w[1]} for w in words], "wrap": wrap,
+      "pinned": [{"type": "text", "tier": tier, "at": [0, 0], "text": " ".join(w[0] for w in words), "words": [{"text": w[0], "t": w[1]} for w in words], "wrap": wrap, "readUntil": READ_UNTIL.get(k, t_out),
                   "backing": {"fill": "rgba(6,8,14,0.62)", "pad": [30, 16], "feather": 22}}],
       "why": why + " (written on the glass: it scales with the window as the camera moves)"}
 def typed(text, t0, rate=0.11):

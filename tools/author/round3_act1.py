@@ -245,8 +245,8 @@ amber = {
      "why": "S2: the number is made of the cloud's own tokens: the 2,300 motes nearest the number's place (the cloud's front face) leave it, arrive on damped springs in 0.6 s and sway"},
     {"id": "num_back", "at": "@token.A", "mode": "form", "agents": {"phase": "num"}, "shape": CLOUD, "arrive": 1.0, "sway": 1.2, "swayRate": 0.2, "spin": 0.04, "alpha": 1,
      "why": "the number goes back into the cloud as the next line begins (one move, released along the glyphs' edges)"},
-    {"id": "tiles", "at": "@token.is", "mode": "form", "agents": {"nearest": at_r(0), "n": 4}, "shape": {"kind": "points", "points": tiles_pts, "right": [round(x, 4) for x in r3], "up": [round(x, 4) for x in u3]},
-     "order": {"by": "distance", "from": at_r(0)}, "stagger": 0.3, "arrive": 0.9, "sway": 0.06, "swayRate": 0.4, "alpha": 1,
+    {"id": "tiles", "at": "@token", "mode": "form", "agents": {"nearest": at_r(0), "n": 4}, "shape": {"kind": "points", "points": tiles_pts, "right": [round(x, 4) for x in r3], "up": [round(x, 4) for x in u3]},
+     "order": {"by": "distance", "from": at_r(0)}, "stagger": 0.2, "arrive": 0.7, "sway": 0.06, "arrive_why": "round 19 text check (7.5 s: the word tile was 19 px as it was named): the tiles start forward on 'A token' and arrive in 0.7 s, so each is at reading size when its word is said", "swayRate": 0.4, "alpha": 1,
      "why": "S3: six tokens nearest the camera come forward into a row and become the tiles 'a', 'short', 'word' and 'hamburger' (three tokens)"},
     {"id": "split", "at": "@token.piece", "mode": "form", "agents": {"phase": "tiles"}, "shape": {"kind": "points", "points": split_pts, "right": [round(x, 4) for x in r3], "up": [round(x, 4) for x in u3]},
      "arrive": 0.45, "sway": 0.06, "swayRate": 0.4, "alpha": 1,
@@ -349,13 +349,14 @@ a1 = {"type": "group", "id": "a1", "chapter": "Scale", "time": [0, "@where:end"]
     dict(label("a1-2026", "amber", add(R, [0, 78, 0]), "more than 300×", "@growth.three", "@growth.times:end+0.6", "S5: the growth the narration states, in the place the swarm's name stood"),
          pinned=[{"type": "text", "tier": "amber", "at": [0, 0], "text": "more than 300×", "backing": {"fill": "rgba(6,8,14,0.62)", "pad": [30, 16], "feather": 22},
                   "why": "the same soft backing as the name it replaces, so the swarm's top edge never shows through the words"}]),
-    label("a1-people", "must", unproject(C6, T6, 380, 90, project(C6, T6, CREAM)[2]), "usable public text written by people", "@howmuch.usable", "@howmuch:end", "S6: names the cream swarm beside it, to its right (round 6 stills: placed above it, the swarm gathers onto the words, because the swarm settles 300 px under the frame top and is about 400 px tall). The right third is the one region no rising mote crosses: the motes climb from the windows lower right toward the swarm's centre, left of x 1000 above y 400; two short centred lines keep the block 270 px tall",
+    label("a1-people", "must", unproject(C6, T6, 380, 150, project(C6, T6, CREAM)[2]), "usable public text written by people", "@howmuch.usable", "@howmuch:end", "S6: names the cream swarm beside it, to its right (round 6 stills: placed above it, the swarm gathers onto the words, because the swarm settles 300 px under the frame top and is about 400 px tall). The right third is the one region no rising mote crosses: the motes climb from the windows lower right toward the swarm's centre, left of x 1000 above y 400; two short centred lines keep the block 270 px tall",
           extra=[{"type": "text", "tier": "source", "at": [0, 228], "text": "≈ 300 trillion tokens", "in": {"at": "@howmuch.three", "dur": "std", "preset": "fade"}, "why": "written as the number is said (round 8, r7 review note 2: on 'estimated' it came about 1 s before the number)"}]),
     label("a1-10x", "amber", [round(ac[0], 1), round(ac[1] - side_a/2 - 6, 1), round(ac[2] + side_a/2, 1)], "more than 10× that, every month", "@tenfold.ten", "@again.again#2:end-0.4", "S9: the multiple the narration says ('more than ten times that'), over the cube that is filling"),
     ]}
 for c_ in a1["children"]:
     if c_["id"] == "a1-10x":   # round 19 previews (over the cube's top the rising band crossed it; left of it, it ran off the frame): centred under the cube, where the band has already left
         c_["pinned"][0]["style"] = {"align": "center"}; c_["pinned"][0]["at"] = [0, 60]
+        c_["pinned"][0]["wrap"] = 760; c_["pinned"][0]["words"] = [{"text": w_, "t": -1e9} for w_ in c_["pinned"][0]["text"].split()]   # round 19 text check (37 s: 1,081 px wide, its right end past title-safe as the camera turned): two lines
     if c_["id"] == "a1-people":   # 'public text' / 'written by people' and '≈ 300 trillion tokens' / '(an estimate)': the engine wraps between words, so the words are listed
         for tx_, wrap_ in ((c_["pinned"][0], 560), (c_["pinned"][1], 520)):   # round 19 stills (22.6 s): 560 px, so the caption ends left of the column of rising writing (x 700 up)
           # round 19: '(an estimate)' removed (Hadi Dec 21: no side notes; the narration says 'estimated')
@@ -399,7 +400,8 @@ a1["children"].append({"type": "pin", "id": "a1-same", "at3d": {"pop": "cream", 
   "why": "beat 12, 'The same words': the band carries the first line of writing seen rising from the windows (beat 7), the same words each time it passes through"})
 # the tiles go back into the swarm on "And" ('tiles_back'), as the camera starts to pull back; they scale with their motes' depth
 # (designed size at 30 m), so in their 0.3 s fade they recede with the motes instead of sliding into each other (round 5 review, 11.3-11.5 s)
-TOUT = "@google.alone-0.05"   # gone just as "And" starts, before the pull-back recedes them under the reading size (round 5 text check: 61 px at 11.75 s)
+TOUT = "@google.alone-0.3"   # round 19 text check (10.5 s: the tiles were still 80% opaque at 30 px as they went back): gone 0.05 s before the tiles leave for the cloud
+TOUT_OLD = "@google.alone-0.05"   # gone just as "And" starts, before the pull-back recedes them under the reading size (round 5 text check: 61 px at 11.75 s)
 a1["children"] += [
     tile("t-word", 0, "tiles", "word", "@token.word", TOUT, TW["word"]),
     {**tile("t-hamburger", 2, "tiles", "hamburger", "@token.or", "@token.piece", TW["hamburger"]), "id": "t-hamburger",

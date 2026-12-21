@@ -272,7 +272,7 @@ kids.append({"type": "pin", "id": "y17b", "at3d": [XY(2017), RIVER_Y, 0.0], "in"
              "pinned": [{"type": "text", "tier": "source", "at": [0, 70], "text": "2017", "style": {"align": "center"}, "backing": "rgba(6,8,14,0.6)"}],
              "why": "round 18: the camera was at the river's head for the jobs, so 2017 had left the frame; it is dated again as 'twenty seventeen' is said and the whole line is back in the frame"})
 kids.append({"type": "pin", "id": "y26", "at3d": [X26, RIVER_Y, 0.0], "in": {"at": "@along.today", "dur": "std", "preset": "fade"}, "out": {"at": "@along:end+0.2", "dur": "std"},
-             "pinned": [{"type": "text", "tier": "source", "at": [0, 70], "text": "today", "style": {"align": "center"}, "backing": "rgba(6,8,14,0.6)"}],
+             "pinned": [{"type": "text", "tier": "source", "at": [0, 70], "text": "today", "style": {"align": "center"}, "backing": "rgba(6,8,14,0.6)", "readUntil": "@along.intuitive"}],
              "why": "beat 36 (round 16): 'from twenty seventeen to today': the river's east end is dated as 'today' is said, under the river's head where it splits into the jobs"})
 kids += [
   # round 9 (r8 review note 5: the three lines sat as a bullet list in the upper left over a frozen aerial for 9 s): 'Along the way'

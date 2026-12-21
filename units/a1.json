@@ -300,9 +300,9 @@
    "type": "pin",
    "id": "a1-people",
    "at3d": [
-    485.2,
-    344.6,
-    -122.2
+    485.6,
+    321.6,
+    -123.9
    ],
    "in": {
     "at": "@howmuch.usable",
@@ -415,7 +415,34 @@
      "text": "more than 10× that, every month",
      "style": {
       "align": "center"
-     }
+     },
+     "wrap": 760,
+     "words": [
+      {
+       "text": "more",
+       "t": -1000000000.0
+      },
+      {
+       "text": "than",
+       "t": -1000000000.0
+      },
+      {
+       "text": "10×",
+       "t": -1000000000.0
+      },
+      {
+       "text": "that,",
+       "t": -1000000000.0
+      },
+      {
+       "text": "every",
+       "t": -1000000000.0
+      },
+      {
+       "text": "month",
+       "t": -1000000000.0
+      }
+     ]
     }
    ],
    "why": "S9: the multiple the narration says ('more than ten times that'), over the cube that is filling (pinned to a point in the world, so it moves with the camera like the thing it names)"
@@ -886,7 +913,7 @@
     "preset": "fade"
    },
    "out": {
-    "at": "@google.alone-0.05",
+    "at": "@google.alone-0.3",
     "dur": 0.3
    },
    "pinned": [
@@ -972,7 +999,7 @@
     "preset": "fade"
    },
    "out": {
-    "at": "@google.alone-0.05",
+    "at": "@google.alone-0.3",
     "dur": 0.3
    },
    "pinned": [
@@ -1015,7 +1042,7 @@
     "preset": "fade"
    },
    "out": {
-    "at": "@google.alone-0.05",
+    "at": "@google.alone-0.3",
     "dur": 0.3
    },
    "pinned": [
@@ -1058,7 +1085,7 @@
     "preset": "fade"
    },
    "out": {
-    "at": "@google.alone-0.05",
+    "at": "@google.alone-0.3",
     "dur": 0.3
    },
    "pinned": [

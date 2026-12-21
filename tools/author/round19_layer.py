@@ -181,8 +181,8 @@ ST_P, ST_T = [805.0, 32.0, 115.0], [725.0, 8.0, -18.0]          # over the stree
 RN_P, RN_T = [830.0, 120.0, 420.0], [790.0, 130.0, -60.0]      # risen: the cloud's base at the top, the street and its wires at the bottom
 WIDE_P, WIDE_T = [140.0, 480.0, 1250.0], [150.0, 110.0, -250.0]   # the plant (x 225 px) and the cloud (x 1625-1912 px) in one frame
 key(P_, "@power.energy:end", ST_P, "glide", "dolly", [784.3, 6.0, -20.5]); key(G_, "@power.energy:end", ST_T, "sine")
-_ta, _tb = a2, T("@power.energy:end"); key(G_, round(_ta + 0.15*(_tb - _ta), 3), [784.3, 6.0, -20.5], "sine")   # the look stays on the shop until the camera is back, then turns west along the street
-key(P_, "@stream.intelligence", RN_P, "sine"); key(G_, "@stream.intelligence", RN_T, "sine")
+_ta, _tb = a2, T("@power.energy:end"); key(G_, round(_ta + 0.45*(_tb - _ta), 3), [784.3, 6.0, -20.5], "sine")   # the look stays on the shop until the camera is back, then turns west along the street
+key(P_, "@stream.intelligence:end+0.3", RN_P, "sine"); key(G_, "@stream.intelligence:end+0.3", RN_T, "sine")   # round 19: lands after the line (the turn up to the cloud took 40 degrees a second when it landed on "intelligence")
 key(P_, "@humanity:end", WIDE_P, "sine"); key(G_, "@humanity:end", WIDE_T, "sine")
 def orbit(deg, dr):   # WIDE_P turned deg degrees about the wide's target (vertical axis), dr metres nearer
     a = math.radians(deg); v = [WIDE_P[0] - WIDE_T[0], WIDE_P[2] - WIDE_T[2]]; L = math.hypot(*v); k = (L - dr)/L
