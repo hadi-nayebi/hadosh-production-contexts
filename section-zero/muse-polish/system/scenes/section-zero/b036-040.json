@@ -463,7 +463,7 @@
         ],
         [
          261.18285,
-         3.0,
+         4.5,
          "smooth"
         ]
        ]
@@ -505,7 +505,7 @@
         ],
         [
          261.18285,
-         3.0,
+         4.5,
          "smooth"
         ]
        ]
@@ -2158,7 +2158,7 @@
       "tracks": {
        "opacity": [
         [
-         256.43585,
+         256.93585,
          0
         ],
         [
@@ -2168,7 +2168,8 @@
         ]
        ]
       },
-      "_why": "EXEC-B036-PARITY I4: History axis word, handwritten ink on the tray (Hadi 02:27 rule, P048), right of the axis tip as in cut 239.0 | EXEC-B037-PARITY J2a: ink rides the lifted lattice (corner points lift film 257.29-258.29)"
+      "_why": "EXEC-B036-PARITY I4: History axis word, handwritten ink on the tray (Hadi 02:27 rule, P048), right of the axis tip as in cut 239.0 | EXEC-B037-PARITY J2a: ink rides the lifted lattice (corner points lift film 257.29-258.29)",
+      "_why_seam": "U4-E9-SEAM (Hadi E9 20:24): stays 0 until the baked B035 plate b036-b035 has dissolved, so its baked Size/History ink and this live ink never show together"
      },
      {
       "id": "ink-size",
@@ -2184,7 +2185,7 @@
       "tracks": {
        "opacity": [
         [
-         256.43585,
+         256.93585,
          0
         ],
         [
@@ -2194,7 +2195,8 @@
         ]
        ]
       },
-      "_why": "EXEC-B036-PARITY I4: Size axis word, handwritten ink on the tray below the axis tip (cut 239.0) | EXEC-B037-PARITY J2a: ink rides the lifted lattice (corner points lift film 257.29-258.29)"
+      "_why": "EXEC-B036-PARITY I4: Size axis word, handwritten ink on the tray below the axis tip (cut 239.0) | EXEC-B037-PARITY J2a: ink rides the lifted lattice (corner points lift film 257.29-258.29)",
+      "_why_seam": "U4-E9-SEAM (Hadi E9 20:24): stays 0 until the baked B035 plate b036-b035 has dissolved, so its baked Size/History ink and this live ink never show together"
      },
      {
       "id": "vec-speedboat-halo",
@@ -4016,11 +4018,11 @@
       "tracks": {
        "opacity": [
         [
-         263.72285,
+         263.87285,
          0
         ],
         [
-         263.92285,
+         264.07285,
          1,
          "standard"
         ],
@@ -4035,7 +4037,7 @@
         ]
        ]
       },
-      "_why": "speedboat values chip from the cut (CP-O1); cross-fades 0.2 s between values; no houseboat chip (cut has none) | hangs just below the speedboat as in the cut (off the book corner), rides with it on the lift | B039: fades as the 13-ray map grows, as in cut 260-263 (speedboat leaves, its lift becomes the map's stem) | EXEC-B037-PARITY J4b: [6,2,3] from film 259.99 (cut 248.04), chip gone 262.02-262.52 (plan J4b)"
+      "_why": "speedboat values chip from the cut (CP-O1); cross-fades 0.2 s between values; no houseboat chip (cut has none) | hangs just below the speedboat as in the cut (off the book corner), rides with it on the lift | B039: fades as the 13-ray map grows, as in cut 260-263 (speedboat leaves, its lift becomes the map's stem) | EXEC-B037-PARITY J4b: [6,2,3] from film 259.99 (cut 248.04), chip gone 262.02-262.52 (plan J4b) | G01b (Hadi lock 21:23; ghost [6, 2, 8] = 0/2 and 3 glyphs overlapping in the crossfade): readout swap sequenced, no crossfade - chip-c622 1->0 by node 263.72285, chip-c623 0->1 from 263.87285 (0.15 s gap)"
      }
     ]
    },

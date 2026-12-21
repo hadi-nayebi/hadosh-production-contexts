@@ -1,8 +1,8 @@
 {
  "scene": "section-zero-b001-035.final.json",
  "note": "Binary assets referenced by the scene, all on the branch under system/scenes/assets/ (Hadi 2026-12-10: the branch is the full deliverable). sha256 pins the exact files.",
- "count": 1580,
- "total_bytes": 77546586,
+ "count": 1691,
+ "total_bytes": 106618189,
  "files": {
   "assets/opening/muse/final/anything-word-glazed.webp": {
    "asset": "anything-word-glazed",
@@ -7963,6 +7963,672 @@
    "asset": "u02-twice-token",
    "sha256": "3d6e416d24d4fbd775d13b2c6791b184b0f34d32c1361d87319640c996c92d8d",
    "bytes": 5533
+  },
+  "assets/unit-04/u4one-crt/f0000.webp": {
+   "asset": "u04-crt-f000",
+   "sha256": "4341647ec21554cc6f377fccfdeced47bd931445b0326e738319d9a455970507",
+   "bytes": 45180,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0001.webp": {
+   "asset": "u04-crt-f001",
+   "sha256": "4341647ec21554cc6f377fccfdeced47bd931445b0326e738319d9a455970507",
+   "bytes": 45180,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0002.webp": {
+   "asset": "u04-crt-f002",
+   "sha256": "4341647ec21554cc6f377fccfdeced47bd931445b0326e738319d9a455970507",
+   "bytes": 45180,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0003.webp": {
+   "asset": "u04-crt-f003",
+   "sha256": "4341647ec21554cc6f377fccfdeced47bd931445b0326e738319d9a455970507",
+   "bytes": 45180,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0004.webp": {
+   "asset": "u04-crt-f004",
+   "sha256": "4341647ec21554cc6f377fccfdeced47bd931445b0326e738319d9a455970507",
+   "bytes": 45180,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0005.webp": {
+   "asset": "u04-crt-f005",
+   "sha256": "8284419d1e3513c9b01f49e96c1ea2a32387acf62eda9c34d2d302e44546a497",
+   "bytes": 45098,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0006.webp": {
+   "asset": "u04-crt-f006",
+   "sha256": "40cbbe4eba61d1efa79f7807300fc5e027aae1fc23f05031e0971dacd61c71d1",
+   "bytes": 44978,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0007.webp": {
+   "asset": "u04-crt-f007",
+   "sha256": "74f1d06e27da625ee04ef256f655e6b7cfdb1069a6aad324ef0cc7b92397ad49",
+   "bytes": 45262,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0008.webp": {
+   "asset": "u04-crt-f008",
+   "sha256": "3184bbfa60b6ed5aa71888c4339a884bdf8c0dbe1bacfecebaf5254cb37984cc",
+   "bytes": 45306,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0009.webp": {
+   "asset": "u04-crt-f009",
+   "sha256": "cd4ec7f020d9851a20cd0b209be20f1e303c1eba900e350e7fe4292947a3218b",
+   "bytes": 45250,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0010.webp": {
+   "asset": "u04-crt-f010",
+   "sha256": "d829ae17dd59e854dc7f95e2ca8bb6585558297a8e7acaa4613f53bf8b3ae12d",
+   "bytes": 46060,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0011.webp": {
+   "asset": "u04-crt-f011",
+   "sha256": "640e42714285839c0d64de4f2205fb1843e5dd46fcb22b3e1077d09b8116c506",
+   "bytes": 46506,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0012.webp": {
+   "asset": "u04-crt-f012",
+   "sha256": "090b50bd10f60bc316f8e57d34cd9e38a13a66817164c1670f1b5b5c41587d95",
+   "bytes": 47212,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0013.webp": {
+   "asset": "u04-crt-f013",
+   "sha256": "51744205919efa81ac617c98da8b06347569fd28099eb688a952e059db7458a2",
+   "bytes": 47800,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0014.webp": {
+   "asset": "u04-crt-f014",
+   "sha256": "a71519f194e51516664f8938f318ef93f0d64cbe46b4971de1ac011178483590",
+   "bytes": 48618,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0015.webp": {
+   "asset": "u04-crt-f015",
+   "sha256": "69d264a60845a2aebd81c5d4b965b09f9144c3857ed23fc0ceb2830ae0b227bc",
+   "bytes": 51712,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0016.webp": {
+   "asset": "u04-crt-f016",
+   "sha256": "0cfec05f0a5c70cf78e9b6089d2422100a5be66571b58bd1e9c4691b4dd98f71",
+   "bytes": 57054,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0017.webp": {
+   "asset": "u04-crt-f017",
+   "sha256": "18fea41824488378fb717cef8947da3f364f45e796da98aea082e02380af7365",
+   "bytes": 63948,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0018.webp": {
+   "asset": "u04-crt-f018",
+   "sha256": "0ffebd57e5d4ee204ae7390344416cbe1a8a840b8a46dbe8651d53484412dfa0",
+   "bytes": 70614,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0019.webp": {
+   "asset": "u04-crt-f019",
+   "sha256": "22f6b0f9b745f29f05b72f81570d7d3765a41e3c2e79fdca5dfb0927a983a0ac",
+   "bytes": 77030,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0020.webp": {
+   "asset": "u04-crt-f020",
+   "sha256": "5a7cdeec877633fbe70f9e395e88fd7161cb3eb273b982b1e2d8b2dbce9b73ac",
+   "bytes": 83846,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0021.webp": {
+   "asset": "u04-crt-f021",
+   "sha256": "f0899ea7f22bae7e0c76e6180644d75cf5eae7e4e4b3ed3255daae8523fe9909",
+   "bytes": 91000,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0022.webp": {
+   "asset": "u04-crt-f022",
+   "sha256": "32f27b4acdcbba898740a8c3cdd2c46e74a812f4f6e9b98584c956d86e98c1f7",
+   "bytes": 98258,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0023.webp": {
+   "asset": "u04-crt-f023",
+   "sha256": "ecde57ea552642569da569f098d7e5556e103f80e1cb88ece48ec7040d206912",
+   "bytes": 105736,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0024.webp": {
+   "asset": "u04-crt-f024",
+   "sha256": "a37b88a0084eb095ee82be03d62dd291d9fd91bd6334097918dd1a61267f5ce2",
+   "bytes": 113652,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0025.webp": {
+   "asset": "u04-crt-f025",
+   "sha256": "25d101324ce2f6dbc34a22b3e5e81276da95babd38954dc7781574359307d68d",
+   "bytes": 123240,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0026.webp": {
+   "asset": "u04-crt-f026",
+   "sha256": "56cbc776e0664889cacbd7bcc895b547e5ac9f6ed6fadb1da4e5a67ec2e3763a",
+   "bytes": 133192,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0027.webp": {
+   "asset": "u04-crt-f027",
+   "sha256": "70d07325c9a20a5df19f67d7a1b198ded596355058911ff5c096e3886b769c44",
+   "bytes": 144980,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0028.webp": {
+   "asset": "u04-crt-f028",
+   "sha256": "94a63a4b334bee8c9e32c6fffb13c73b5ce16eae573836afe56d015a968c52f9",
+   "bytes": 159542,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0029.webp": {
+   "asset": "u04-crt-f029",
+   "sha256": "674d5cb3a080a6474f719968c9c09217f9f8af69c89cca9ad91ad2785d71a010",
+   "bytes": 171788,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0030.webp": {
+   "asset": "u04-crt-f030",
+   "sha256": "2c2c84e0185a32f896892d32c07af0084cc6de1637d644f9e0dfabc3afc3d195",
+   "bytes": 180354,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0031.webp": {
+   "asset": "u04-crt-f031",
+   "sha256": "0a1fdce13e2ec28d24ff1b753037bd22451df76420c11e90a396f2b58a9e620e",
+   "bytes": 186518,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0032.webp": {
+   "asset": "u04-crt-f032",
+   "sha256": "5e92c5c5d73a768fcd87eb6b938841290fb1e342a3e152fc66b6bd115d9622af",
+   "bytes": 192222,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0033.webp": {
+   "asset": "u04-crt-f033",
+   "sha256": "611de223a2a979f265fdfe4a98d7b76de3c5a4e7492746f59a0fd02fad0d2397",
+   "bytes": 197984,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0034.webp": {
+   "asset": "u04-crt-f034",
+   "sha256": "1e6ca24aa66bdd63b6637523246fdd14dd87fa8bdd116d6774c2c2feee850ff3",
+   "bytes": 202166,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0035.webp": {
+   "asset": "u04-crt-f035",
+   "sha256": "7245a943346fdb5c32b854dae624dbcc4e9cdd0a4c7281d1be6d2b377f05d7f9",
+   "bytes": 209198,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0036.webp": {
+   "asset": "u04-crt-f036",
+   "sha256": "d0928d20db37835966608593894eefbacf2abb707d48ef5208e90e89c1a42721",
+   "bytes": 212840,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0037.webp": {
+   "asset": "u04-crt-f037",
+   "sha256": "e16d4ad1efc994913b9b672e6f2fceaecdcd14f39ea24e2af9ee9e36bdcbd9a9",
+   "bytes": 221364,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0038.webp": {
+   "asset": "u04-crt-f038",
+   "sha256": "65e6b354c6e2398d3b64881156c6ce19425879521ad7fabcd60e42cf16983d68",
+   "bytes": 228412,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0039.webp": {
+   "asset": "u04-crt-f039",
+   "sha256": "7bbc010f46627218ccbf7355c58e5d5c3dc9ffb1edc531266723c1c0473f5e2a",
+   "bytes": 235390,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0040.webp": {
+   "asset": "u04-crt-f040",
+   "sha256": "cb96483d9d286b8f25a42d416838e790dd7068633db75435b70d84e110fee0bc",
+   "bytes": 244068,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0041.webp": {
+   "asset": "u04-crt-f041",
+   "sha256": "f003600a2f34f79ef9e05f935592d5eadd1f1d3865d94b470a8b02e101c53755",
+   "bytes": 252212,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0042.webp": {
+   "asset": "u04-crt-f042",
+   "sha256": "7b09fb87827966badefeb07364cca12037b4baf67245b6a4f369c151d18d9c11",
+   "bytes": 260510,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0043.webp": {
+   "asset": "u04-crt-f043",
+   "sha256": "1a6d92e9c8dbdcdd8a8be1df94cbbb98d56790c935c7c4daf960cce969cfb1d6",
+   "bytes": 267556,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0044.webp": {
+   "asset": "u04-crt-f044",
+   "sha256": "fc61c02466b23d9880b9d08ab84dcf7fd2000fa3d231ddc08c1a9c521febcac8",
+   "bytes": 275122,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0045.webp": {
+   "asset": "u04-crt-f045",
+   "sha256": "06d57cc94f1209200879011341fe0c4e28fd49d81f4ad094c9145cf5901cb40f",
+   "bytes": 286502,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0046.webp": {
+   "asset": "u04-crt-f046",
+   "sha256": "85f931c042d29d58e85df50e5ce2b438282f496ef891ba0dc497a1931a37eed5",
+   "bytes": 294748,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0047.webp": {
+   "asset": "u04-crt-f047",
+   "sha256": "3e2cae1bdc552faba100c9d7db42bebc5cbf0d536db2e33c74004080be74c198",
+   "bytes": 304600,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0048.webp": {
+   "asset": "u04-crt-f048",
+   "sha256": "fd196ac4d84dc345a4479966cd5ff9423096a582181afc7c244c72887a621eb8",
+   "bytes": 312436,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0049.webp": {
+   "asset": "u04-crt-f049",
+   "sha256": "e51a2c6aec96f070b0232dc1311b37ef16f88f426d86af508e9b3b064bb5b6ee",
+   "bytes": 313848,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0050.webp": {
+   "asset": "u04-crt-f050",
+   "sha256": "eefa845c738a976e72b697832f792c41675da8ff72cb99186a8dbe3ff32d3eea",
+   "bytes": 318296,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0051.webp": {
+   "asset": "u04-crt-f051",
+   "sha256": "57f19fba29bd8cd810afa8dcb776b3de6df5a353ac267c000969b42d3d91d64b",
+   "bytes": 324888,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0052.webp": {
+   "asset": "u04-crt-f052",
+   "sha256": "69bb38398be10dbc26fa286547f5166472c6f8b31390dd04e4202ad198c10479",
+   "bytes": 327284,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0053.webp": {
+   "asset": "u04-crt-f053",
+   "sha256": "eb09f3ff80edabef4a1a68c0fe20bf7acdd119d17c5a0dc3829ef49a2d253fd5",
+   "bytes": 334244,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0054.webp": {
+   "asset": "u04-crt-f054",
+   "sha256": "052bb7112091eec04cadde893e733748e6545916ab66478d8a1c0151ff73346d",
+   "bytes": 335872,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0055.webp": {
+   "asset": "u04-crt-f055",
+   "sha256": "6f6c42541e3194ee8f482921e8154ed9ea1505384d9f34671a9cefc876124a69",
+   "bytes": 336268,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0056.webp": {
+   "asset": "u04-crt-f056",
+   "sha256": "ede60482ba7a940aabf72a1857a237ea16b7e030a4d524ff269bf3895bec0a91",
+   "bytes": 331690,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0057.webp": {
+   "asset": "u04-crt-f057",
+   "sha256": "a6e45c19dbacdf7900a2baa9dc9063921398bc8112dbd65a10997b1de8209c69",
+   "bytes": 333434,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0058.webp": {
+   "asset": "u04-crt-f058",
+   "sha256": "ddb812498d54febe607a9cb4720a8f862269d760e51022cd6be67ebb8acd06ef",
+   "bytes": 338088,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0059.webp": {
+   "asset": "u04-crt-f059",
+   "sha256": "7f333b561192d1b5d7e3e5742336de9dcc3d125a415d58a463c9571bbb0991d9",
+   "bytes": 343702,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0060.webp": {
+   "asset": "u04-crt-f060",
+   "sha256": "63430736d8f1aff43775b3822633062715059367140f59eb2e6fdd8a3bf3cf3c",
+   "bytes": 352300,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0061.webp": {
+   "asset": "u04-crt-f061",
+   "sha256": "4dcf8910d6f1458e781da5b99a386fb5be60d6d1cc37c6b38a4b2468a5c099e7",
+   "bytes": 360576,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0062.webp": {
+   "asset": "u04-crt-f062",
+   "sha256": "760b643372e22011d0c843428e5bb72cbde6336c9d3d5468f774340e2bc23065",
+   "bytes": 358304,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0063.webp": {
+   "asset": "u04-crt-f063",
+   "sha256": "754dac88c9b4482e4e0f8eaaca1906bfe8dd031c0a46490ebe3c1b059b7e7e67",
+   "bytes": 350922,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0064.webp": {
+   "asset": "u04-crt-f064",
+   "sha256": "d97beb290d7740d4b52fd228571bdc070b42cbec75beaee563d72c37c9896911",
+   "bytes": 348822,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0065.webp": {
+   "asset": "u04-crt-f065",
+   "sha256": "035239efdc56e97995f0c7e78c1656bf3b0a9688e716dd7bdc75546b7fb8445e",
+   "bytes": 347886,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0066.webp": {
+   "asset": "u04-crt-f066",
+   "sha256": "3a1c16b0c43c5d79bca05e5caa65b752ed2c13a4fd9b18ebb01eaa7eaadaf0bf",
+   "bytes": 345208,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0067.webp": {
+   "asset": "u04-crt-f067",
+   "sha256": "cba05a4a3ebd173efe256319fcfac349b4a9412e534af0e24d6ce70d623d3ee8",
+   "bytes": 340298,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0068.webp": {
+   "asset": "u04-crt-f068",
+   "sha256": "875c5c5fc8161d1c09efbfc032513c8bd104bcdbab55a3d24614f1a238bca043",
+   "bytes": 333944,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0069.webp": {
+   "asset": "u04-crt-f069",
+   "sha256": "cbfb2fa913d082648fe3ce58fb0d6874e1796562e35dc8cc20d701a60e4c5ec4",
+   "bytes": 320822,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0070.webp": {
+   "asset": "u04-crt-f070",
+   "sha256": "41bc0158104061a8ef154d3827377e6e18a106071887c174f2adac4bdf544180",
+   "bytes": 311704,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0071.webp": {
+   "asset": "u04-crt-f071",
+   "sha256": "c11d5c887f0876e1c121dcad2e9c0eac550ac05e9d833b103eb11e8b60ec90e6",
+   "bytes": 301066,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0072.webp": {
+   "asset": "u04-crt-f072",
+   "sha256": "0f1a06ebd5035e4a31c36c2b20320ee33699a6dc125265125135519da1de4139",
+   "bytes": 293918,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0073.webp": {
+   "asset": "u04-crt-f073",
+   "sha256": "cf3bc5dbcd2ac45a81eb4b24adb5907398312648b6eb97e9d2a0a216a5950a1e",
+   "bytes": 285160,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0074.webp": {
+   "asset": "u04-crt-f074",
+   "sha256": "f7b0cb127fda1c45814619016a6a8b982d118ca9cdd7696cc909ea7a19a8e737",
+   "bytes": 280004,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0075.webp": {
+   "asset": "u04-crt-f075",
+   "sha256": "e50940d7ff342e86ac29146464ccfa7b6831c557740e5b6161a38d4ec2abe93a",
+   "bytes": 273194,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0076.webp": {
+   "asset": "u04-crt-f076",
+   "sha256": "52266aa3703f0599ebac01149e4e9aab35957d60a7e82543108da1806c9d49a7",
+   "bytes": 260920,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0077.webp": {
+   "asset": "u04-crt-f077",
+   "sha256": "2b6be75fec64fd1fbcbccba0e31577dec33191ae34acdbda22bd107de63359f6",
+   "bytes": 253008,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0078.webp": {
+   "asset": "u04-crt-f078",
+   "sha256": "b6fd8f28c98183ba12e2b046397085c5fede54a0174666c2cf2f874365b76297",
+   "bytes": 252078,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0079.webp": {
+   "asset": "u04-crt-f079",
+   "sha256": "cb27e1b5cb951611ec40462418d50c283e3c6d48b7f6d3c9940921e97fff775e",
+   "bytes": 252396,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0080.webp": {
+   "asset": "u04-crt-f080",
+   "sha256": "bc4f7acd640ad17d2331f83de4e081436722900ef397c792a227053290e8fcb7",
+   "bytes": 253556,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0081.webp": {
+   "asset": "u04-crt-f081",
+   "sha256": "8b6b7ba6f749ae3e70c1796e4c32dc94e0e7c4da0a7a9550c3e5c83520038ef9",
+   "bytes": 253160,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0082.webp": {
+   "asset": "u04-crt-f082",
+   "sha256": "44b35c5985385cf8a590e8ca44f6a137df10faecae0e55e2292194b576a9c834",
+   "bytes": 252890,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0083.webp": {
+   "asset": "u04-crt-f083",
+   "sha256": "0692059b57a6fe329d3a5e731db15d3e32d6f99ceb1dd0550b2aa4fe2d1da843",
+   "bytes": 253930,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0084.webp": {
+   "asset": "u04-crt-f084",
+   "sha256": "f5c926025563d788113df09f6e0aee5ec7715a56408c06cdfadecdb30e492580",
+   "bytes": 253950,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0085.webp": {
+   "asset": "u04-crt-f085",
+   "sha256": "c12a16c7a2de2a6988df76325943ebe940d5856b1696fd5bb78b52c1e509cc17",
+   "bytes": 253968,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0086.webp": {
+   "asset": "u04-crt-f086",
+   "sha256": "4d53c40de787a60a3fc863cde7749b7fa6139a980d1956848d90b77fce27687e",
+   "bytes": 252908,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0087.webp": {
+   "asset": "u04-crt-f087",
+   "sha256": "8f97dfffad9240880d27e585a48323c9854b3f2cdaeb8884c06570248d29817e",
+   "bytes": 254010,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0088.webp": {
+   "asset": "u04-crt-f088",
+   "sha256": "1a734e87c075cdd5372e165e9a7dfcba049d6bcb78d7a8b3676f285f1e3c6889",
+   "bytes": 253806,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0089.webp": {
+   "asset": "u04-crt-f089",
+   "sha256": "7120ac4df26d92ac4d94ad60a14e19eac24c2fb44a5293392183a44d6d8ed0ff",
+   "bytes": 252928,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0090.webp": {
+   "asset": "u04-crt-f090",
+   "sha256": "af4c4dc2bb5c2ea4c7ccd6737235764973f261ad38bca7eeb7e9ca5bcafa0802",
+   "bytes": 254180,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0091.webp": {
+   "asset": "u04-crt-f091",
+   "sha256": "69d59e0254c1d6ffa55394daad31e069c3bafe8d2ff9eee76c826d13c8f30adc",
+   "bytes": 252432,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0092.webp": {
+   "asset": "u04-crt-f092",
+   "sha256": "6358c37437f9e74e3cd6e212c150904b23fab993b3b4fcbfab9e719e620dd636",
+   "bytes": 253992,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0093.webp": {
+   "asset": "u04-crt-f093",
+   "sha256": "cd11020de4a9667cc286748ec300c0109a2ec8713f9605585f46e420e80cbe8a",
+   "bytes": 253658,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0094.webp": {
+   "asset": "u04-crt-f094",
+   "sha256": "701ea2ee414747ae059fcc051aec9f22ef92bc63566982d0f526f96389f97884",
+   "bytes": 253124,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0095.webp": {
+   "asset": "u04-crt-f095",
+   "sha256": "128bff6158403bbb7f75034f926c3ec7450a14a18cd7dda98008cca18e334ba7",
+   "bytes": 252062,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0096.webp": {
+   "asset": "u04-crt-f096",
+   "sha256": "95eba9c124768d5ce2b2a95fa3381d904a7c9398018743b8520bb7bf6546cdc2",
+   "bytes": 252352,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0097.webp": {
+   "asset": "u04-crt-f097",
+   "sha256": "bdaf94b4b3875b5386fb58febf58ed6965c8c75c1db69b4303be2be035eda153",
+   "bytes": 253044,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0098.webp": {
+   "asset": "u04-crt-f098",
+   "sha256": "587ccc706694ea6a6cebdffc4abbfa103fdf45441b8c29c3eb9f48b397af533e",
+   "bytes": 252766,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0099.webp": {
+   "asset": "u04-crt-f099",
+   "sha256": "f5727383bf7d42fe4fa976d77f46e64ddcd8e615ea723b3a7bb49cf347c8fc10",
+   "bytes": 253436,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0100.webp": {
+   "asset": "u04-crt-f100",
+   "sha256": "1ea012495fa4362ef8d28fa514d727a139f252335b47648e816482c98d7a651c",
+   "bytes": 254584,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0101.webp": {
+   "asset": "u04-crt-f101",
+   "sha256": "d5a352f844a2592f7c7e7958e6570fe5f0661858b73c1a677921eecce3ca0d63",
+   "bytes": 253056,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0102.webp": {
+   "asset": "u04-crt-f102",
+   "sha256": "ff126a8078dc3142b15dabf1eea6badaf3395a07f6b6de77b47cf665a0804ef1",
+   "bytes": 253262,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0103.webp": {
+   "asset": "u04-crt-f103",
+   "sha256": "ff126a8078dc3142b15dabf1eea6badaf3395a07f6b6de77b47cf665a0804ef1",
+   "bytes": 253262,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0104.webp": {
+   "asset": "u04-crt-f104",
+   "sha256": "bd7e758d4f4b53c97650a710603367b9f21b08d1aec8ae6663dd210dc1cedf2e",
+   "bytes": 253470,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0105.webp": {
+   "asset": "u04-crt-f105",
+   "sha256": "bd7e758d4f4b53c97650a710603367b9f21b08d1aec8ae6663dd210dc1cedf2e",
+   "bytes": 253470,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0106.webp": {
+   "asset": "u04-crt-f106",
+   "sha256": "bd7e758d4f4b53c97650a710603367b9f21b08d1aec8ae6663dd210dc1cedf2e",
+   "bytes": 253470,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0107.webp": {
+   "asset": "u04-crt-f107",
+   "sha256": "bd7e758d4f4b53c97650a710603367b9f21b08d1aec8ae6663dd210dc1cedf2e",
+   "bytes": 253470,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-04/u4one-crt/f0108.webp": {
+   "asset": "u04-crt-f108",
+   "sha256": "bd7e758d4f4b53c97650a710603367b9f21b08d1aec8ae6663dd210dc1cedf2e",
+   "bytes": 253470,
+   "note": "U4 stretch 1: ChatGPT-era CRT (assets-intake/workshop/crt.blend, 77 parts) rendered RGBA by the ONE Blender camera of scratch/u4-one/blend/u4one_scene.py; frame k = film frame 9694+k"
+  },
+  "assets/unit-05/fix-0410/s1.webp": {
+   "asset": "u05-cluster-s1",
+   "sha256": "a050a72754cc45ddcad1eb3519e271d83ef89f70d1d7250d349b73a1cc7d5760",
+   "bytes": 4195862,
+   "note": "U5 B049-B050 stretch-1 (maker d9665503, local staging build)"
+  },
+  "assets/unit-05/fix-0410/print-photo.png": {
+   "asset": "u05-print-photo",
+   "sha256": "6872ff7203caa64585564628b5378d6404e801c2ecdcf87e085f6c0cb947cbe7",
+   "bytes": 870147,
+   "note": "U5 B049-B050 stretch-1 (maker d9665503, local staging build)"
   }
  }
 }
