@@ -1195,6 +1195,20 @@
         const cm = document.createElementNS(ns, 'feColorMatrix'); cm.setAttribute('type', 'matrix'); cm.setAttribute('values', n.grade.join(' '));
         fl.append(cm); svg.append(fl); this.stage.append(svg); gradeUrl = 'url(#' + gid + ')';
       }
+      let markUrl = '';
+      if (n._markOnly) try {  // ab_regions mark: halo-only overlay (glow outside the item's own alpha; the art itself is not drawn)
+        const ns = 'http://www.w3.org/2000/svg', gid = 'muse-ab-mark-' + (this.markCount = (this.markCount || 0) + 1), m = n._markOnly;
+        const svg = document.createElementNS(ns, 'svg'); svg.setAttribute('width', '0'); svg.setAttribute('height', '0'); svg.style.position = 'absolute';
+        const fl = document.createElementNS(ns, 'filter'); fl.id = gid; fl.setAttribute('color-interpolation-filters', 'sRGB');
+        for (const [k, v] of [['filterUnits', 'userSpaceOnUse'], ['x', '-4000'], ['y', '-4000'], ['width', '8000'], ['height', '8000']]) fl.setAttribute(k, v);
+        const fe = (t, a) => { const e = document.createElementNS(ns, t); for (const [k, v] of Object.entries(a)) e.setAttribute(k, v); fl.append(e); };
+        fe('feFlood', { 'flood-color': m.color, 'flood-opacity': String(m.opacity), result: 'c' });
+        fe('feComposite', { in: 'c', in2: 'SourceAlpha', operator: 'in', result: 's' });
+        fe('feMorphology', { in: 's', operator: 'dilate', radius: String(m.spread), result: 'd' });
+        fe('feGaussianBlur', { in: 'd', stdDeviation: String(m.blur), result: 'g' });
+        fe('feComposite', { in: 'g', in2: 'SourceAlpha', operator: 'out' });
+        svg.append(fl); this.stage.append(svg); markUrl = 'url(#' + gid + ')';
+      } catch (e) { markUrl = 'opacity(0)'; console.warn('ab mark halo off: ' + e); }  // never let a marker break the film
       const hasReveal = ['revealUp', 'revealRight', 'revealDown', 'revealLeft'].some(k => tr[k] !== undefined);
       let content = null;
       if (n.type === 'image' || n.type === 'sequence') {
@@ -1489,6 +1503,7 @@
         if (tr.blur !== undefined) f.push('blur(' + Math.max(0, v('blur', 0)).toFixed(3) + 'px)');
         if (tr.brightness !== undefined) f.push('brightness(' + v('brightness', 1).toFixed(4) + ')');
         if (gradeUrl) f.unshift(gradeUrl);
+        if (markUrl) f.push(markUrl);
         if (f.length) el.style.filter = f.join(' '); else if (baseFilter) el.style.filter = baseFilter;
         if (content) await content(t);
         for (const k of kids) await k(t, G);
@@ -1847,23 +1862,62 @@
       }
     }
     const done = new Set();
-    const walk = v => {
+    // nested overrides: a B node inside an overridden ancestor of the same region takes its B fields inside the
+    // ancestor's B clone (gated by that clone) and keeps its A fields inside the A original - no extra clone.
+    const nestB = (k, r) => { for (const ch of k.children || []) {
+      if (ch && typeof ch.id === 'string' && over.has(ch.id) && over.get(ch.id).r === r) Object.assign(ch, JSON.parse(JSON.stringify(over.get(ch.id).o)));
+      nestB(ch, r); } };
+    const walk = (v, inR) => {
       if (Array.isArray(v)) {
         for (let i = 0; i < v.length; i++) {
           const n = v[i];
           if (n && typeof n === 'object' && !Array.isArray(n) && typeof n.id === 'string' && over.has(n.id) && !n._ab) {
             const { r, o } = over.get(n.id);
-            const c = Object.assign(JSON.parse(JSON.stringify(n)), JSON.parse(JSON.stringify(o)));
-            c.id = n.id + '~ab-' + r; c._ab = { r, s: 'B' }; n._ab = { r, s: 'A' };
             if (done.has(n.id)) throw Error('ab_regions: node id ' + n.id + ' appears twice in the film');
-            done.add(n.id); v.splice(i + 1, 0, c); walk(n); i++; continue;
+            done.add(n.id);
+            if (r === inR) { walk(n, inR); continue; }
+            const c = Object.assign(JSON.parse(JSON.stringify(n)), JSON.parse(JSON.stringify(o)));
+            c.id = n.id + '~ab-' + r; c._ab = { r, s: 'B' }; n._ab = { r, s: 'A' }; nestB(c, r);
+            v.splice(i + 1, 0, c); walk(n, r); i++; continue;
           }
-          walk(n);
+          walk(n, inR);
         }
-      } else if (v && typeof v === 'object') { for (const k of Object.keys(v)) if (k !== 'ab_regions' && k !== 'assets') walk(v[k]); }
+      } else if (v && typeof v === 'object') { for (const k of Object.keys(v)) if (k !== 'ab_regions' && k !== 'assets') walk(v[k], inR); }
     };
-    walk(spec);
+    walk(spec, null);
     for (const nid of over.keys()) if (!done.has(nid)) throw Error('ab_regions ' + over.get(nid).r + ': node ' + nid + ' not found in the film');
+    // mark (optional, generic): region.mark = [node ids] -> each marked node (and its B clone) gets a halo-only overlay
+    // node "<id>~mark" drawn right before it, same timing/box/tracks and same A/B side, so the viewer sees exactly
+    // which items the A/B tests while the region exists in the root; deciding the A/B removes the region and the halo.
+    const marks = new Map();
+    for (const r of spec.ab_regions) {
+      if (r.mark === undefined) continue;
+      if (!Array.isArray(r.mark) || !r.mark.every(x => typeof x === 'string' && x)) throw Error('ab_regions ' + r.id + ': mark must be an array of node ids');
+      const st = Object.assign({ color: '#ff2bd6', opacity: 0.9, spread: 2, blur: 7 }, r.mark_style || {});
+      for (const id of r.mark) { if (marks.has(id)) throw Error('ab_regions: node ' + id + ' marked twice'); marks.set(id, { r: r.id, st }); }
+    }
+    if (marks.size) {
+      const seen = new Set();
+      const mwalk = v => {
+        if (Array.isArray(v)) {
+          for (let i = 0; i < v.length; i++) {
+            const n = v[i];
+            if (n && typeof n === 'object' && !Array.isArray(n) && typeof n.id === 'string' && !n._markOnly) {
+              const base = n.id.split('~ab-')[0], m = marks.get(base);
+              if (m && (n.id === base || n.id === base + '~ab-' + m.r)) {
+                const c = JSON.parse(JSON.stringify(n));
+                c.id = n.id + '~mark'; c._markOnly = m.st; if (c.style) delete c.style.filter;
+                const ren = k => { for (const ch of k.children || []) { if (typeof ch.id === 'string') ch.id += '~mark'; ren(ch); } }; ren(c);
+                seen.add(base); v.splice(i, 0, c); i++; mwalk(n.children || []); continue;
+              }
+            }
+            mwalk(n);
+          }
+        } else if (v && typeof v === 'object') { for (const k of Object.keys(v)) if (k !== 'ab_regions' && k !== 'assets') mwalk(v[k]); }
+      };
+      mwalk(spec);
+      for (const id of marks.keys()) if (!seen.has(id)) throw Error('ab_regions ' + marks.get(id).r + ': mark node ' + id + ' not found in the film');
+    }
     spec._abApplied = true;
     return spec;
   }
