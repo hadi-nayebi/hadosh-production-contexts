@@ -271,6 +271,20 @@ def load_test(tree):
     first = (r.stdout.strip().splitlines() or [r.stderr.strip()[:200]])[0]
     return r.returncode == 0 and first.startswith("OK"), first
 
+def object_gate(tree, base_sha):
+    """Object continuity (Hadi E13 2026-12-20 20:37): one identity per object, no stale baked copies, no swap at some
+    references only. plans/core/checks/object_continuity.py; the tree is read with the live base as fallback for
+    unchanged fragments, and the live base itself is the O4 comparison. Fail closed if the check cannot run."""
+    try:
+        sys.path.insert(0, os.path.join(os.path.dirname(HERE), "core", "checks"))
+        import object_continuity as oc
+        new = oc.resolve(ROOT, oc.reader_tree(tree, base_sha))
+        base = oc.resolve(ROOT, oc.reader_sha(base_sha))
+        e, w = oc.check(new, base)
+    except Exception as x:
+        return [f"object-continuity gate could not run ({x}) - fail closed"], ""
+    return ["object-continuity: " + x for x in e], f"object continuity PASS ({len(w)} inventory warnings)"
+
 def gsha(data): return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
 
 def check(m):
@@ -330,6 +344,10 @@ def check(m):
                     if aerr: errs += ["asset-ref: " + e for e in aerr[:25]] + ([f"asset-ref: +{len(aerr)-25} more"] if len(aerr) > 25 else [])
                     else: m["_assetref_line"] = f"{an} asset refs in {af} scene files all present"
             if not errs:
+                oerr, oline = object_gate(tree, str(m.get("base_live_sha", "")))
+                if oerr: errs += oerr
+                else: m["_object_line"] = oline
+            if not errs:
                 ok, line = load_test(tree)
                 if not ok: errs.append("player scene load FAILED: " + line)
                 else: m["_load_line"] = line
@@ -342,7 +360,7 @@ def run(m):
     n = len(m.get("files", []))
     print(f"PASS {m['change_id']}: curated live commit allowed for main, "
           f"{n} file(s) on base {m['base_live_sha']}, full-tree validated; "
-          f"player load: {m.get('_load_line', 'n/a (no-op)')}; asset refs: {m.get('_assetref_line', 'n/a')}; "
+          f"player load: {m.get('_load_line', 'n/a (no-op)')}; asset refs: {m.get('_assetref_line', 'n/a')}; {m.get('_object_line', 'object continuity n/a')}; "
           f"no merge/rebase/cherry-pick")
     return 0
 
