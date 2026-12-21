@@ -25,3 +25,46 @@ s.render.image_settings.file_format='PNG'
 s.render.image_settings.color_mode='RGB'
 s.render.filepath=str(work/'reopened.png')
 bpy.ops.render.render(write_still=True)
+
+# Motion regressions in the opening. Keep these checks when regenerating the unit.
+from math import pi
+from mathutils import Vector
+book=bpy.data.objects["Dictionary | lift or move this root"]
+hinge=bpy.data.objects["B008 | closing hinge"]
+cover=bpy.data.objects["Dictionary | Left board"]
+tray=bpy.data.objects["B008 | Tray • fluted stoneware"]
+card=bpy.data.objects["B004 | Prompt card"]
+pencil=next(o for o in bpy.data.objects if o.name.startswith("B004 | Pencil"))
+line=bpy.data.objects["B004 | A single idea"]
+junction=bpy.data.objects["B005 | Junction"]
+points=line.data.splines[0].points
+keyboard=bpy.data.objects["Workshop | CRT terminal and keyboard"]
+anchor={};ang=[];z=[];camera=[];err=[];dist=[]
+for f in range(1,1265):
+ s.frame_set(f)
+ for fixed in (book,cover,keyboard):
+  transform=tuple(v for row in fixed.matrix_world for v in row)
+  anchor.setdefault(fixed.name,transform)
+  assert transform==anchor[fixed.name], (fixed.name,f)
+ ang.append(-hinge.rotation_euler.y)
+ if f>=1107:z.append(tray.matrix_world.translation.z)
+ camera.append(s.camera.matrix_world.translation.copy())
+ if 492<=f<=571:
+  pos=Vector(points[f-492].co[:3])
+  err.append((pencil.location-pos).length)
+  assert abs(line.data.bevel_factor_end-(f-492)/79)<1e-5
+ if 626<=f<=1006:
+  for o in [bpy.data.objects["B005 | Alternative 1.6"],bpy.data.objects["B005 | Alternative 2.6"]]:
+   dist.append((pencil.location-Vector(o.data.splines[0].points[-1].co[:3])).length)
+ if 1089<=f<=1264:assert abs(ang[-1]-pi)<1e-4
+ if 474<=f<=1010:
+  paper=bpy.data.objects["Paper"]
+  assert min((paper.matrix_world@Vector(v)).z for v in paper.bound_box)>0
+assert max(err)<.0011 and min(dist)>.30
+assert min(b-a for a,b in zip(ang,ang[1:]))>=-1.e-5
+assert max(b-a for a,b in zip(z,z[1:]))<=.00001
+assert min(z)>.0005 and max(z[58:])-min(z[58:])<1e-6
+assert all(p==camera[0] for p in camera[:1208])
+steps=[(b-a).length for a,b in zip(camera[1207:],camera[1208:])]
+assert min(steps)>0 and steps[0]<.01 and steps[-1]>.09
+print("REGRESSION PASS",len(ang),"frames | max lead error",max(err),"| min parked fork clearance",min(dist),"| first, last step",steps[0],steps[-1])

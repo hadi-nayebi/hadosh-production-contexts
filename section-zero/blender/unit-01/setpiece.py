@@ -5,12 +5,12 @@ def wood():
  m=mat('Bench | planed cherry','#bb7546')
  n=m.node_tree.nodes;l=m.node_tree.links.new
  coord=n.new('ShaderNodeTexCoord');coord.location=(-1300,100)
- scale=n.new('ShaderNodeVectorMath');scale.operation='MULTIPLY';scale.location=(-1120,80);scale.inputs[1].default_value=(.65,11,9)
+ scale=n.new('ShaderNodeVectorMath');scale.operation='MULTIPLY';scale.location=(-1120,80);scale.inputs[1].default_value=(.73,6.8,8)
  l(coord.outputs['Object'],scale.inputs[0])
- tex=n.new('ShaderNodeTexNoise');tex.location=(-915,140);tex.inputs['Scale'].default_value=1.5;tex.inputs['Detail'].default_value=3.4;tex.inputs['Roughness'].default_value=.52;tex.inputs['Distortion'].default_value=.52;l(scale.outputs[0],tex.inputs[0])
+ tex=n.new('ShaderNodeTexNoise');tex.location=(-915,140);tex.inputs['Scale'].default_value=1.5;tex.inputs['Detail'].default_value=2.45;tex.inputs['Roughness'].default_value=.52;tex.inputs['Distortion'].default_value=.52;l(scale.outputs[0],tex.inputs[0])
  r=n.new('ShaderNodeValToRGB');r.location=(-640,140)
- r.color_ramp.elements[0].position=.19;r.color_ramp.elements[0].color=color('#874324');r.color_ramp.elements[1].position=.79;r.color_ramp.elements[1].color=color('#d19864')
- r.color_ramp.elements.new(.39).color=color('#a76037');r.color_ramp.elements.new(.52).color=color('#bd7d4c')
+ r.color_ramp.elements[0].position=.19;r.color_ramp.elements[0].color=color('#91512f');r.color_ramp.elements[1].position=.79;r.color_ramp.elements[1].color=color('#c68b5c')
+ r.color_ramp.elements.new(.39).color=color('#a56542');r.color_ramp.elements.new(.52).color=color('#b7764c')
  l(tex.outputs[0],r.inputs[0])
  for k in ['Body','Bounce']:l(r.outputs[0],n[k].inputs[0])
  return m
@@ -55,7 +55,7 @@ def tray():
  vs=[];fs=[];ids=[]
  profile=[(0,.08,0),(.015,.024,0),(.08,0,0),(.16,.0,0),(.195,.018,0),(.199,.045,1),(.194,.085,1),(.19,.105,2),(.178,.14,0),(.145,.19,0),(.11,.24,0),(.086,.33,3),(.084,.35,0),(.082,.39,0)]
  for i,(z,b,k) in enumerate(profile):
-  pts=corners(4.55-b,3.02-b,max(.09,.26-b/3),z)
+  pts=corners(4.34-b,3.02-b,max(.09,.26-b/3),z)
   N=len(pts)
   if i:
    for j in range(N):

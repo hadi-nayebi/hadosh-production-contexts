@@ -2,7 +2,7 @@
 
 Open **Atelier.blend** in Blender 4.3.2. This is the complete editable picture for the workshop opening. Fonts, animation and the cue guide are packed. It opens on frame 119. Press Shift + Left Arrow to return to the beginning. The default Solid view is for layout. Use F12 for the final camera view with animated materials, CRT lettering and lighting.
 
-The separate **Section-Zero-Unit-01.blend** master adds the nine narration strips and score. All its sounds are packed. Keep this master and the recordings off the public branch. No browser player, manifest or add-on is required to open either scene. Use the packed master for picture and audio changes together.
+The separate **Section-Zero-Unit-01-v2.blend** master adds the nine narration strips and score. All its sounds are packed. Keep this master and the recordings off the public branch. No browser player, manifest or add-on is required to open either scene. Use the packed master for picture and audio changes together.
 
 ## Find a moment
 
@@ -29,7 +29,7 @@ Save a new copy of the master. Select the prop's parent to move its children tog
 For a simple bounded offset, the following example moves the card, pencil and ink 0.24 local units to the right during frames 601–640. It leaves the original file alone. The guard frames are 600 and 641. Use a new destination name each time.
 
 ```sh
-blender -b Section-Zero-Unit-01.blend --python-exit-code 1 -P offset.py -- 'B004 | Prompt card' 601 640 0.24 0 0 B005-study.blend
+blender -b Section-Zero-Unit-01-v2.blend --python-exit-code 1 -P offset.py -- 'B004 | Prompt card' 601 640 0.24 0 0 B005-study.blend
 blender -b B005-study.blend -o //review/edited-#### -F PNG -f 600,620,641
 ```
 
@@ -50,12 +50,16 @@ The following commands require the private project audio. Extract it from a copy
 
 ```sh
 blender -b Atelier.blend --python-exit-code 1 -P master.py
-blender -b Section-Zero-Unit-01.blend --python-exit-code 1 -P verify.py
+blender -b Section-Zero-Unit-01-v2.blend --python-exit-code 1 -P verify.py
 ffmpeg -framerate 30 -start_number 1 -i frames/%04d.png -i editor-mix.wav -af atrim=end_sample=2022400 -frames:v 1264 -c:v libx264 -crf 15 -pix_fmt yuv420p -c:a aac -b:a 256k -ar 48000 -movflags +faststart review.mp4
 ```
 
-The master build recreates Section-Zero-Unit-01.blend. Verification checks the frame range, markers, packed media and exact audio strip boundaries, then renders frame 119 and a stereo WAV. The standalone cut uses 2,022,400 samples per channel. The Blender mixdown can add a partial buffer at the end. Music ducking and fade are in the stereo score. Each mono voice strip compensates for Blender's center pan. Avoid applying a second normalization pass.
+The master build recreates Section-Zero-Unit-01-v2.blend. Verification checks the frame range, markers, packed media and exact audio strip boundaries, then renders frame 119 and a stereo WAV. The standalone cut uses 2,022,400 samples per channel. The Blender mixdown can add a partial buffer at the end. Music ducking and fade are in the stereo score. Each mono voice strip compensates for Blender's center pan. Avoid applying a second normalization pass.
 
 ## Sources
 
 The native scene is built by studio.py, decor.py, book.py, crt.py, setpiece.py and choreography.py. cues.py contains the original timings and guide. For authoring after the build, the saved Blender file is authoritative. Font licenses for DM Mono, Fraunces and Oswald are in fonts/ and embedded in the scene. No recorded audio is embedded in this branch's picture project.
+
+## Revision 2
+
+This is the candidate for review. The original cut remains in commit d50d4d39daf6760eef2f9791446b2fba6cabd534. The voice, music, order of ideas, camera endpoint and frame count are unchanged. The hinge, lettering, ink, light, tray and camera motions have been refined. All timed changes and instructions for repeating the motion checks are in [qa/](qa/README.md). The release check holds the dictionary base fixed and rejects any cover rebound, an important constraint when retiming the exit.

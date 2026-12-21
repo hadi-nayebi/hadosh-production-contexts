@@ -46,4 +46,4 @@ for snd in bpy.data.sounds:
  snd.filepath="//u1audio/"+str(Path(snd.filepath).relative_to(media))
 for face in bpy.data.fonts:
  if face.filepath!='<builtin>':assert face.packed_file,face.name
-bpy.ops.wm.save_as_mainfile(filepath=str(root/'Section-Zero-Unit-01.blend'),compress=True)
+bpy.ops.wm.save_as_mainfile(filepath=str(root/'Section-Zero-Unit-01-v2.blend'),compress=True)

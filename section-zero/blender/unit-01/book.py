@@ -23,7 +23,7 @@ def build_book(h):
     hinge = .354
     parent = h.empty('B008 | closing hinge',(0,0,hinge),parent=root)
     near = h.empty('Dictionary | recto',(0,0,-hinge),parent=parent)
-    for t,ang in [(35.22,0),(35.48,.225),(35.91,1.96),(36.27,pi),(36.37,pi-.057),(36.52,pi)]:
+    for t,ang in [(35.22,0),(35.48,.225),(35.91,1.91),(36.18,2.91),(36.27,pi)]:
         h.key(parent,'rotation_euler',t,(0,-ang,0))
     # A simple indexed surface keeps the folded paper, gilded edges and printed
     # rules together without creating an object for each line of print.
@@ -146,7 +146,7 @@ def build_book(h):
     # Turning sheets use shape keys evaluated in native Blender. Their curved
     # cross-sections are integrated by arc length so the outer edges trail.
     for ix in range(3):
-        t0=6.52+.46*ix
+        t0=6.16+.29*ix
         s=Surface()
         for j in range(24):
             stripe(s,1.538*j/24,1.538*(j+1)/24,-.936,.936,0,paper2 if ix%2 else paper)
@@ -169,9 +169,9 @@ def build_book(h):
                 point.co=profile(p,*params)
             for key,val in ([(j-1,0),(j,1),(j+1,0)] if j!=9 else [(j-1,0),(j,1)]):
                 sk.value=val
-                sk.keyframe_insert('value',frame=round((t0+key*.085)*30)+1)
+                sk.keyframe_insert('value',frame=round((t0+key*.07)*30)+1)
         for cu in leaf.data.shape_keys.animation_data.action.fcurves:
             for key in cu.keyframe_points:key.interpolation='LINEAR'
-        for t,v in [(t0-.041,.0001),(t0,1),(t0+.765,1),(t0+.806,.0001)]:
+        for t,v in [(t0-.041,.0001),(t0,1),(t0+.63,1),(t0+.671,.0001)]:
             h.key(leaf,'scale',t,(v,v,v))
     return root
