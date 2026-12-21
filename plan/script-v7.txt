@@ -24,9 +24,6 @@ By then, building AI models that could understand and translate language had lon
 And learning to predict the next word offered a way into the patterns of language.
 So a team at Google built a new architecture around attention.
 It could learn which earlier words mattered, and pay more attention to them when predicting the next word.
-Try it: I tied my boat at the...
-You probably thought dock. Change boat to horse, and you'd think post.
-That's attention at work.
 The Transformer was born, the T in ChatGPT: a model of language that could learn from vast collections of text.
 [break]
 In this series, we will learn how one ability grew into another: how predicting the next word became agentic systems doing jobs.
