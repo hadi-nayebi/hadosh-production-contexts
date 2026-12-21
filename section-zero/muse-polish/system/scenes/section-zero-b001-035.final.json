@@ -120575,7 +120575,13 @@
        ],
        "scale": 1
       },
-      "_why": "houseboat stays on the tray (cut defect: it floated) | R2: hull at pin -/+1.09*camera right (scene.py:179), cut framing | EXEC-B037-PARITY J3: floats at grid height film 258.29, drops below to z1.07 by 263.95 (cut 245.54 / 249.10-252.11) | EXEC-B039-PARITY J7a: houseboat fade-out added film 272.85-273.85 (was missing; cut 260.6-261.6)"
+      "_why": "houseboat stays on the tray (cut defect: it floated) | R2: hull at pin -/+1.09*camera right (scene.py:179), cut framing | EXEC-B037-PARITY J3: floats at grid height film 258.29, drops below to z1.07 by 263.95 (cut 245.54 / 249.10-252.11) | EXEC-B039-PARITY J7a: houseboat fade-out added film 272.85-273.85 (was missing; cut 260.6-261.6) | B037-CONTRAST (Hadi 2026-12-20 21:11: speedboat up / houseboat down hard to see): edge light in the boat's own glare colour (houseboat blue #4fb3e0 as B042; speedboat amber #f29a4a, the U3 amber ray hue ~26-29 deg lifted for contrast) + value lift filter; no new element.",
+      "glow": {
+       "color": "#4fb3e0",
+       "blur": 10,
+       "passes": 2
+      },
+      "filter": "brightness(1.1) contrast(1.18) saturate(1.1)"
      },
      {
       "id": "speedboat",
@@ -120678,7 +120684,13 @@
        ],
        "scale": 1
       },
-      "_why": "speedboat lifts on SPEED to [6,2,3] by 248 (one eased move) | B039: fades as the 13-ray map grows, as in cut 260-263 (speedboat leaves, its lift becomes the map's stem) | R2: hull at pin -/+1.09*camera right (scene.py:179), cut framing | EXEC-B037-PARITY J3: lift moved into B037, z0.13->2.30 film 257.29-258.29 with the grid, ->2.99 by 262.55 (cut 245.04-250.71); +0.30 to tip-speedboat is plan J5a (B038) | EXEC-B038-PARITY J5a: +0.30 extra rise film 263.43-264.61 (cut 251.18-252.36, spatial.py extra) to tip-speedboat z3.28977 | EXEC-B039-PARITY J7a: exits with the boats film 272.85-273.85 (cut 260.6-261.6)"
+      "_why": "speedboat lifts on SPEED to [6,2,3] by 248 (one eased move) | B039: fades as the 13-ray map grows, as in cut 260-263 (speedboat leaves, its lift becomes the map's stem) | R2: hull at pin -/+1.09*camera right (scene.py:179), cut framing | EXEC-B037-PARITY J3: lift moved into B037, z0.13->2.30 film 257.29-258.29 with the grid, ->2.99 by 262.55 (cut 245.04-250.71); +0.30 to tip-speedboat is plan J5a (B038) | EXEC-B038-PARITY J5a: +0.30 extra rise film 263.43-264.61 (cut 251.18-252.36, spatial.py extra) to tip-speedboat z3.28977 | EXEC-B039-PARITY J7a: exits with the boats film 272.85-273.85 (cut 260.6-261.6) | B037-CONTRAST (Hadi 2026-12-20 21:11: speedboat up / houseboat down hard to see): edge light in the boat's own glare colour (houseboat blue #4fb3e0 as B042; speedboat amber #f29a4a, the U3 amber ray hue ~26-29 deg lifted for contrast) + value lift filter; no new element.",
+      "glow": {
+       "color": "#f29a4a",
+       "blur": 10,
+       "passes": 2
+      },
+      "filter": "brightness(1.1) contrast(1.18) saturate(1.1)"
      },
      {
       "id": "chip-c62",
