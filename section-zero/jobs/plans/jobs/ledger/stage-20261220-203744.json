@@ -1,0 +1,16 @@
+[
+ {
+  "job_id": "FIX-U4-P36-DISCOVERY-PAUSE",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "vbuild/FIX-U4-P36-DISCOVERY-PAUSE: Hadi 20:24 discovery pause: B035.1 pause_after_s 1.5 (question 'Can you find it?' -> answer 'You guessed it again.' gap ~0.4s -> ~1.9s); music_fill re-anchored; dura",
+  "files": [
+   "system/scenes/section-zero/b031-035.json",
+   "system/scenes/section-zero-b001-035.final.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "50ecd9712720bb0b56a2839bd6e99c4a05350c15"
+ }
+]
