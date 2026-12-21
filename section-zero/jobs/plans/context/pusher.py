@@ -19,6 +19,7 @@ limit is never hit). Nobody else commits to this branch: jobcommit.py only enque
   pusher.py --selftest-noema-pull   planted-fixture test of the Noema row pull (no GitHub)
   pusher.py --selftest-eof-retry    planted A-528 replay: bounded retry on transient URLError/SSL EOF (no GitHub)
   pusher.py --selftest-blob-size    planted A-973 replay: >512k blob whole, truncated refused, small unchanged (no GitHub)
+  pusher.py --selftest-drift-scope   planted PLANS-DRIFT-0210: core/ sweeps, unswept tracked folders named each cycle
   pusher.py --selftest-unit-pdf-pull planted A-666: context/units/**/*.pdf pull-down only, size+sweep guards (no GitHub)
   pusher.py --selftest-admit-after-conflict planted A-1427: conflict-held group never takes first slot, oversize admitted alone (no GitHub)
 
@@ -74,7 +75,16 @@ NOEMA_PULL_MAX_BLOBS = 40       # cache-miss blob GETs per cycle for that pull (
 MAX_COMMITS = 8                 # FIX-2220: was 40; a 19-commit chain took ~40 s to build while
                                 # the other writer moved the head, then merge failed 3x: 76 calls,
                                 # 0 landed (22:27). 8 builds in ~16 s; failure waste is capped.
-FOLDERS = ['jobs/ctx/', 'context/', 'playbooks/', 'knowledge/', 'hq/', 'plan/', 'condensed/', 'stage_inbox/']  # STAGE-INBOX: records sweep up
+FOLDERS = ['jobs/ctx/', 'context/', 'playbooks/', 'knowledge/', 'hq/', 'plan/', 'condensed/', 'stage_inbox/', 'core/']  # STAGE-INBOX: records sweep up
+# PLANS-DRIFT-0210 (2026-12-21 02:10 EST): core/ (CHANGE_STANDARD, checks/, edit_ops/, jobs/) became the
+# system's code home on 2026-12-19/20 but was never added here, so drift() never globbed it: structure_gate.py,
+# supervision_check.py, review_deadline.py and _flaw_conditions.json sat local-only (some since 12-19) while the log
+# said "queue 0", because files outside FOLDERS were not even counted. core/ now sweeps, and OUTSIDE_DRIFT names any
+# remote-tracked text file that differs locally in a folder NOT swept, every cycle in the BATCH line, so a new
+# code folder can never go silently local-only again (--selftest-drift-scope).
+OUTSIDE_IGNORE = ('jobs/', 'job_instances/', '_archive', 'archive/')   # job files: house rule, never swept or flagged
+OUTSIDE_DRIFT = []      # rels, refreshed by drift() each cycle
+_OUT_SHA = {}           # (rel, mtime, size) -> blob sha cache, keeps the outside scan cheap
 EXT = {'.md', '.json', '.csv', '.py', '.txt', '.yaml', '.yml'}
 # MAIN-1858x: append-only JSONL ledgers both leads write. '.jsonl' was outside EXT, so
 # hq/gap_stamps.jsonl (Noema watchdog stamps) never reached this tree and
@@ -761,7 +771,63 @@ def drift(rem, skip):
         if sweepable(rel): out.append(rel)
         elif fm_only(rel, rem.get(PRE + rel)): out.append(rel)   # beat front matter recomputed, body unchanged
         else: unowned += 1
+    OUTSIDE_DRIFT[:] = outside_drift(rem, skip, nowt)
     return sorted(out), unowned
+
+
+def outside_drift(rem, skip=(), nowt=None):
+    """PLANS-DRIFT-0210: remote-tracked in-scope text files in folders drift() does not sweep, differing locally."""
+    nowt = nowt or time.time(); res = []
+    for full in rem:
+        if not full.startswith(PRE): continue
+        rel = full[len(PRE):]
+        if '/' not in rel or rel.startswith(OUTSIDE_IGNORE) or any(rel.startswith(f) for f in FOLDERS): continue
+        if rel in skip or UNIT_PDF_RE.match(rel) or not in_scope(rel): continue
+        p = L + rel
+        try: st_ = os.stat(p)
+        except OSError: continue
+        if st_.st_size > 1_000_000 or nowt - st_.st_mtime < 120: continue
+        k = (rel, st_.st_mtime, st_.st_size)
+        if k not in _OUT_SHA:
+            try: _OUT_SHA[k] = blob_sha(open(p, 'rb').read())
+            except OSError: continue
+        if _OUT_SHA[k] != rem[full]: res.append(rel)
+    return sorted(res)
+
+
+def selftest_drift_scope():
+    """Planted PLANS-DRIFT-0210: a settled local edit under core/ sweeps; an old file under an unswept
+    remote-tracked folder is named in OUTSIDE_DRIFT (never swept); jobs/ stays silent; fresh (<2 min) edits wait."""
+    global L
+    why = []
+    if 'core/' not in FOLDERS: why.append('core/ not in FOLDERS')
+    with tempfile.TemporaryDirectory(dir=os.path.expanduser('~/workspace/scratch')) as d:
+        oldL = L; L = d + '/'
+        try:
+            old = time.time() - 3600
+            def w(rel, body, t=old):
+                os.makedirs(os.path.dirname(L + rel), exist_ok=True)
+                open(L + rel, 'w').write(body); os.utime(L + rel, (t, t))
+            w('core/checks/structure_gate.py', 'local S5 allowance\n')
+            w('core/jobs/fresh.py', 'mid-edit\n', time.time())
+            w('manifesto/x.md', 'local\n')
+            w('jobs/J1/job.md', 'local\n')
+            rem = {PRE + r: blob_sha(b'remote\n') for r in
+                   ('core/checks/structure_gate.py', 'core/jobs/fresh.py', 'manifesto/x.md', 'jobs/J1/job.md')}
+            out, _ = drift(rem, set())
+            if 'core/checks/structure_gate.py' not in out: why.append(f'core edit not swept out={out}')
+            if 'core/jobs/fresh.py' in out: why.append('fresh core edit swept before 2 min')
+            if 'manifesto/x.md' in out: why.append('unswept folder swept')
+            if OUTSIDE_DRIFT != ['manifesto/x.md']: why.append(f'OUTSIDE_DRIFT={OUTSIDE_DRIFT}')
+            w('core/checks/structure_gate.py', 'remote\n')
+            out, _ = drift(rem, set())
+            if out: why.append(f'equal core file swept {out}')
+            out, _ = drift(rem, {'manifesto/x.md'})
+            if OUTSIDE_DRIFT: why.append('queued path flagged outside')
+        finally:
+            L = oldL
+    ok = not why
+    print('pusher drift-scope selftest', 'PASS 8/8' if ok else 'FAIL ' + '; '.join(why)); return 0 if ok else 1
 
 
 def build_commit(api, parent, tree, rem, job_id, msgs, author, rels, overlay, deletes=()):
@@ -2616,6 +2682,7 @@ def _cycle(dry=False):
     hour = len([t for t in st['calls'] if t > max(time.time() - 3600, REGIME_START)])
     summary = (f'BATCH {sha[:7] if sha else "-"} jobs {landed} ({", ".join(e["job_id"] for e in ledger)[:500]}) | calls {api.n} | '
                f'own last hr {hour}/{own_cap(st)} | remaining ~{remaining - api.n} | queue {gitq.depth()} | unowned drift {unowned}'
+               + (f' | OUT-OF-SCOPE DRIFT {len(OUTSIDE_DRIFT)} (PLANS-DRIFT-0210, not swept): {", ".join(OUTSIDE_DRIFT[:8])}' if OUTSIDE_DRIFT else '')
                + (f' | {"; ".join(notes)}' if notes else ''))
     if sha or notes or entries: log_line(summary)
     return summary
@@ -2924,6 +2991,7 @@ def main(a):
     if '--selftest-blob-size' in a: return selftest_blob_size()
     if '--selftest-unit-pdf-pull' in a: return selftest_unit_pdf_pull()
     if '--selftest-admit-after-conflict' in a: return selftest_admit_after_conflict()
+    if '--selftest-drift-scope' in a: return selftest_drift_scope()
     if '--dry-run' in a: print(cycle(dry=True)); return 0
     print(cycle()); return 0
 
