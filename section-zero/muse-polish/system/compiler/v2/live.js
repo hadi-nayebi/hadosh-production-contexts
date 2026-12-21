@@ -106,6 +106,13 @@ window.MuseLive = {
     for (const ev of ['timeupdate', 'progress', 'play', 'pause', 'seeked', 'loadedmetadata', 'durationchange']) v.addEventListener(ev, draw);
     const t = parseFloat(o.t); if (t > 0) v.addEventListener('loadedmetadata', () => { v.currentTime = t; }, {once: true});
     window.__wv = v;                                   // for the phone test
+    if (q.get('dbg') === '1') {                         // a line of media state for testing seeks on a phone
+      const dl = document.createElement('pre'); dl.style.cssText = 'font:11px monospace;color:#9f9;white-space:pre-wrap;margin:6px'; d.append(dl);
+      const rs = r => { const a = []; for (let i = 0; i < r.length; i++) a.push(r.start(i).toFixed(1) + '-' + r.end(i).toFixed(1)); return a.join(','); };
+      const log = []; const orig = Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype, 'currentTime');
+      Object.defineProperty(v, 'currentTime', {get() { return orig.get.call(this); }, set(x) { log.push('set ' + (+x).toFixed(1) + ' by ' + ((new Error).stack.split('\n')[2] || '').trim().slice(0, 60)); log.splice(0, log.length - 6); orig.set.call(this, x); }});
+      setInterval(() => { dl.textContent = 't=' + orig.get.call(v).toFixed(2) + ' rs=' + v.readyState + ' ns=' + v.networkState + ' err=' + (v.error && v.error.code) + ' seekable=' + rs(v.seekable) + ' buf=' + rs(v.buffered) + ' src=' + v.currentSrc.slice(0, 90) + '\n' + log.join('\n'); }, 300);
+    }
     return {video: v};
   },
   async live(o) {
