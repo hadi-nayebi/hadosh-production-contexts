@@ -74,7 +74,14 @@ def resolve(spec, root_path):
 
     for rnd in range(18):
         refs = _refs(spec, [])
-        if not refs: return spec
+        if not refs:
+            if isinstance(spec, dict) and spec.get('composition') is not None:
+                if __package__:
+                    from .compose_units import compose
+                else:
+                    from compose_units import compose
+                return compose(spec)
+            return spec
         for f in {file_of(r) for r in refs}:
             if f not in files: files[f] = json.loads(f.read_text())
         spec = expand(spec)
@@ -85,7 +92,10 @@ def load(path):
     path = pathlib.Path(path)
     spec = resolve(json.loads(path.read_text()), path)
     if spec.get('sequence'):            # beat compartments: derive every film time (scene_sequence.py)
-        import scene_sequence
+        if __package__:
+            from . import scene_sequence
+        else:
+            import scene_sequence
         spec = scene_sequence.resolve(spec)
     return spec
 

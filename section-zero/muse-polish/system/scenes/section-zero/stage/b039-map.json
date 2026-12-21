@@ -1,0 +1,2116 @@
+[
+ {
+  "type": "space3d",
+  "space": "b036",
+  "box": [
+   0,
+   0,
+   1280,
+   720
+  ],
+  "time": [
+   274.287184,
+   1000000000.0
+  ],
+  "id": "b039-map",
+  "prims": [
+   {
+    "id": "map-stem",
+    "kind": "line",
+    "from": "originBase",
+    "to": "origin",
+    "color": "#1c5c3e",
+    "width": 3,
+    "tracks": {
+     "opacity": [
+      [
+       274.537284,
+       0
+      ],
+      [
+       274.937284,
+       1,
+       "standard"
+      ],
+      [
+       290.153755,
+       1
+      ],
+      [
+       293.430151,
+       1,
+       "smoothstep"
+      ]
+     ],
+     "width": 3
+    },
+    "_why": "cut 263-266: green stem from the tray origin up to the map centre, so the map visibly stands on the tray | EXEC-B039-PARITY J6: stem pulses on B039 \"map\" 274.15 | P16: vertical houseboat/cutter pair (+halos/tipdots/leaders/map-stem) opacity 1->0 node-t 290.153755-290.453755 as diagonal pair (p6-b043-arrow-pair, P12) arrives, held 0 through B043 end capture, back 0->1 node-t 293.100151-293.430151 (B044/P13, full by B044 start+0.3); B039-B042 and B044+ unchanged | U4-E17 (Hadi 21:18): P16 dip removed, stays at 1 through B043 (stand-in pair deleted)."
+   },
+   {
+    "id": "ray-speedboat",
+    "kind": "arrow",
+    "from": "origin",
+    "to": "tip-speedboat",
+    "color": "#93461f",
+    "width": 10,
+    "head": {
+     "length": 20,
+     "width": 18
+    },
+    "tracks": {
+     "draw": [
+      [
+       274.537284,
+       1
+      ]
+     ],
+     "opacity": [
+      [
+       274.287184,
+       1
+      ],
+      [
+       285.140151,
+       1
+      ],
+      [
+       285.820151,
+       0.26,
+       "smoothstep"
+      ],
+      [
+       298.188651,
+       0.26
+      ],
+      [
+       298.488651,
+       1,
+       "smoothstep"
+      ]
+     ],
+     "width": 10
+    },
+    "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B038-PARITY J7b/D7: ray colour #6d3c0d (cut (109,60,13)), continuous with the B037/B038 arrow | EXEC-B039-PARITY J7b: opacity 1 from film 273.217, no double-fade (carried from B038) | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042) | EXEC-B042 J2 (PLN-B042 D3/D6, ARC-4): non-pair dims on the one focus ease film 284.07->284.75 (node 281.936667->282.616667) to ray alpha 0.26 / tag alpha 0.30 (flower.py:40,47); alpha only, all 13 rays+tags stay | ATOM-SPACE3D-LINES2-B036-B040: width 8->10 px at 720p, tracks.width.base/gain 8->10 (SPACE3D.md line_weight rays >=10; phone 3.22 px)"
+   },
+   {
+    "id": "tipdot-speedboat",
+    "kind": "dots",
+    "names": [
+     "tip-speedboat"
+    ],
+    "dotPx": 3,
+    "color": "#27535b",
+    "tracks": {
+     "opacity": [
+      [
+       274.287184,
+       1
+      ],
+      [
+       285.140151,
+       1
+      ],
+      [
+       285.820151,
+       0.26,
+       "smoothstep"
+      ],
+      [
+       298.188651,
+       0.26
+      ],
+      [
+       298.488651,
+       1,
+       "smoothstep"
+      ]
+     ]
+    },
+    "_why": " | EXEC-B039-PARITY J7b: opacity 1 from film 273.217, no double-fade (carried from B038)"
+   },
+   {
+    "id": "leader-speedboat",
+    "kind": "line",
+    "from": "tip-speedboat",
+    "to": "chipedge-speedboat",
+    "color": "#27535b",
+    "width": 4,
+    "alpha": 0.86,
+    "tracks": {
+     "draw": [
+      [
+       274.920184,
+       0
+      ],
+      [
+       275.420184,
+       1,
+       "smoothstep"
+      ]
+     ],
+     "opacity": [
+      [
+       285.140151,
+       1
+      ],
+      [
+       285.820151,
+       0.35,
+       "smoothstep"
+      ],
+      [
+       298.188651,
+       0.35
+      ],
+      [
+       298.488651,
+       0,
+       "smoothstep"
+      ]
+     ]
+    },
+    "_why": "EXEC-B039-PARITY J7a: leader tip -> name plate edge, grows as the plate fades in after the picture is gone | ATOM-SPACE3D-LINES-B036-B040: width 2->3 px at 720p (SPACE3D.md line_weight: leaders >=3, axes >=4; phone 0.97 px) | ATOM-SPACE3D-LINES2-B036-B040: width 3->4 px at 720p (SPACE3D.md line_weight leaders >=4; phone 1.29 px)"
+   },
+   {
+    "id": "chip-speedboat",
+    "kind": "sprite",
+    "at": "chip-speedboat",
+    "asset": "b039-chip_speedboat",
+    "size": 1.3,
+    "anchor": [
+     0.5,
+     0.5
+    ],
+    "tracks": {
+     "opacity": [
+      [
+       274.920184,
+       0
+      ],
+      [
+       275.420184,
+       1,
+       "smoothstep"
+      ],
+      [
+       285.140151,
+       1
+      ],
+      [
+       285.820151,
+       0.3,
+       "smoothstep"
+      ]
+     ]
+    },
+    "_why": "EXEC-B039-PARITY J7a: name plate fades in film 273.85-274.35, only after the boat picture has faded (Hadi 10:15); 13 labels on 13 rays like the cut | EXEC-B042 J2 (PLN-B042 D3/D6, ARC-4): non-pair dims on the one focus ease film 284.07->284.75 (node 281.936667->282.616667) to ray alpha 0.26 / tag alpha 0.30 (flower.py:40,47); alpha only, all 13 rays+tags stay"
+   },
+   {
+    "id": "ray-houseboat",
+    "kind": "arrow",
+    "from": "origin",
+    "to": "tip-houseboat",
+    "color": "#288055",
+    "width": 10,
+    "head": {
+     "length": 20,
+     "width": 18
+    },
+    "tracks": {
+     "draw": [
+      [
+       274.537284,
+       1
+      ]
+     ],
+     "opacity": [
+      [
+       274.287184,
+       1
+      ],
+      [
+       290.153755,
+       1
+      ],
+      [
+       293.430151,
+       1,
+       "smoothstep"
+      ]
+     ],
+     "width": [
+      [
+       285.140151,
+       10
+      ],
+      [
+       285.820151,
+       15,
+       "smoothstep"
+      ]
+     ],
+     "color": [
+      [
+       285.140151,
+       "#288055"
+      ],
+      [
+       285.820151,
+       "#4fb3e0",
+       "smoothstep"
+      ]
+     ]
+    },
+    "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | BA-B039: pair stays teal until B042 names it | EXEC-B039-PARITY J7b: opacity 1 from film 273.217, no double-fade (carried from B038) | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042) | EXEC-B042 J3 (PLN-B042 D3, ARC-4): pair ray eases to green (32,95,77) at 1.5x width on the one focus ease film 284.07->284.75 (node 281.936667->282.616667); entry colour eases, never snaps | ATOM-SPACE3D-LINES2-B036-B040: width 8->10 px at 720p, tracks.width.base/gain 8->10 (SPACE3D.md line_weight rays >=10; phone 3.22 px) | P16: vertical houseboat/cutter pair (+halos/tipdots/leaders/map-stem) opacity 1->0 node-t 290.153755-290.453755 as diagonal pair (p6-b043-arrow-pair, P12) arrives, held 0 through B043 end capture, back 0->1 node-t 293.100151-293.430151 (B044/P13, full by B044 start+0.3); B039-B042 and B044+ unchanged | U4-E17 (Hadi 21:18): P16 dip removed, stays at 1 through B043 (stand-in pair deleted).",
+    "_why_e12_colour": "U4-E12-GLARE-COLOURS (Hadi E12 2026-12-20 20:29, E19 21:20): houseboat/cutter existing arrow recoloured to two distinguishable colours (#4fb3e0) on the existing B042 focus ease, replacing the shared dark green #205f4d"
+   },
+   {
+    "id": "tipdot-houseboat",
+    "kind": "dots",
+    "names": [
+     "tip-houseboat"
+    ],
+    "dotPx": 3,
+    "color": "#27535b",
+    "tracks": {
+     "opacity": [
+      [
+       274.287184,
+       1
+      ],
+      [
+       290.153755,
+       1
+      ],
+      [
+       293.430151,
+       1,
+       "smoothstep"
+      ]
+     ]
+    },
+    "_why": " | EXEC-B039-PARITY J7b: opacity 1 from film 273.217, no double-fade (carried from B038) | P16: vertical houseboat/cutter pair (+halos/tipdots/leaders/map-stem) opacity 1->0 node-t 290.153755-290.453755 as diagonal pair (p6-b043-arrow-pair, P12) arrives, held 0 through B043 end capture, back 0->1 node-t 293.100151-293.430151 (B044/P13, full by B044 start+0.3); B039-B042 and B044+ unchanged | U4-E17 (Hadi 21:18): P16 dip removed, stays at 1 through B043 (stand-in pair deleted)."
+   },
+   {
+    "id": "leader-houseboat",
+    "kind": "line",
+    "from": "tip-houseboat",
+    "to": "chipedge-houseboat",
+    "color": "#27535b",
+    "width": 4,
+    "alpha": 0.86,
+    "tracks": {
+     "draw": [
+      [
+       274.920184,
+       0
+      ],
+      [
+       275.420184,
+       1,
+       "smoothstep"
+      ]
+     ],
+     "opacity": [
+      [
+       290.153755,
+       1
+      ],
+      [
+       293.430151,
+       1,
+       "smoothstep"
+      ]
+     ]
+    },
+    "_why": "EXEC-B039-PARITY J7a: leader tip -> name plate edge, grows as the plate fades in after the picture is gone | ATOM-SPACE3D-LINES-B036-B040: width 2->3 px at 720p (SPACE3D.md line_weight: leaders >=3, axes >=4; phone 0.97 px) | ATOM-SPACE3D-LINES2-B036-B040: width 3->4 px at 720p (SPACE3D.md line_weight leaders >=4; phone 1.29 px) | P16: vertical houseboat/cutter pair (+halos/tipdots/leaders/map-stem) opacity 1->0 node-t 290.153755-290.453755 as diagonal pair (p6-b043-arrow-pair, P12) arrives, held 0 through B043 end capture, back 0->1 node-t 293.100151-293.430151 (B044/P13, full by B044 start+0.3); B039-B042 and B044+ unchanged | U4-E17 (Hadi 21:18): P16 dip removed, stays at 1 through B043 (stand-in pair deleted)."
+   },
+   {
+    "id": "chip-houseboat",
+    "kind": "sprite",
+    "at": "chip-houseboat",
+    "asset": "b039-chip_houseboat",
+    "size": 1.28,
+    "anchor": [
+     0.5,
+     0.5
+    ],
+    "tracks": {
+     "opacity": [
+      [
+       274.920184,
+       0
+      ],
+      [
+       275.420184,
+       1,
+       "smoothstep"
+      ],
+      [
+       285.140151,
+       1
+      ],
+      [
+       285.820151,
+       0,
+       "smoothstep"
+      ]
+     ]
+    },
+    "_why": "EXEC-B039-PARITY J7a: name plate fades in film 273.85-274.35, only after the boat picture has faded (Hadi 10:15); 13 labels on 13 rays like the cut | EXEC-B042 J3 (PLN-B042 D3/D4, ARC-4): cream plate crossfades to the active light-green plate on the focus ease (no threshold pop)"
+   },
+   {
+    "id": "ray-canoe",
+    "kind": "arrow",
+    "from": "origin",
+    "to": "tip-canoe",
+    "color": "#27535b",
+    "width": 10,
+    "head": {
+     "length": 20,
+     "width": 18
+    },
+    "tracks": {
+     "draw": [
+      [
+       274.437284,
+       0
+      ],
+      [
+       275.487284,
+       1,
+       "smoothstep"
+      ]
+     ],
+     "opacity": [
+      [
+       274.437284,
+       0
+      ],
+      [
+       274.487284,
+       1
+      ],
+      [
+       285.140151,
+       1
+      ],
+      [
+       285.820151,
+       0.26,
+       "smoothstep"
+      ]
+     ],
+     "width": 10
+    },
+    "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042) | EXEC-B042 J2 (PLN-B042 D3/D6, ARC-4): non-pair dims on the one focus ease film 284.07->284.75 (node 281.936667->282.616667) to ray alpha 0.26 / tag alpha 0.30 (flower.py:40,47); alpha only, all 13 rays+tags stay | ATOM-SPACE3D-LINES2-B036-B040: width 8->10 px at 720p, tracks.width.base/gain 8->10 (SPACE3D.md line_weight rays >=10; phone 3.22 px)"
+   },
+   {
+    "id": "tipdot-canoe",
+    "kind": "dots",
+    "names": [
+     "tip-canoe"
+    ],
+    "dotPx": 3,
+    "color": "#27535b",
+    "tracks": {
+     "opacity": [
+      [
+       275.337284,
+       0
+      ],
+      [
+       275.487284,
+       1
+      ],
+      [
+       285.140151,
+       1
+      ],
+      [
+       285.820151,
+       0.26,
+       "smoothstep"
+      ]
+     ]
+    }
+   },
+   {
+    "id": "leader-canoe",
+    "kind": "line",
+    "from": "tip-canoe",
+    "to": "chipedge-canoe",
+    "color": "#27535b",
+    "width": 4,
+    "alpha": 0.86,
+    "tracks": {
+     "draw": [
+      [
+       274.907284,
+       0
+      ],
+      [
+       275.487284,
+       1,
+       "smoothstep"
+      ]
+     ],
+     "opacity": [
+      [
+       285.140151,
+       1
+      ],
+      [
+       285.820151,
+       0.35,
+       "smoothstep"
+      ]
+     ]
+    },
+    "_why": "leader tip -> nearest chip edge (never through the name) | ATOM-SPACE3D-LINES-B036-B040: width 2->3 px at 720p (SPACE3D.md line_weight: leaders >=3, axes >=4; phone 0.97 px) | ATOM-SPACE3D-LINES2-B036-B040: width 3->4 px at 720p (SPACE3D.md line_weight leaders >=4; phone 1.29 px)"
+   },
+   {
+    "id": "chip-canoe",
+    "kind": "sprite",
+    "at": "chip-canoe",
+    "asset": "b039-chip_canoe",
+    "size": 0.92901,
+    "anchor": [
+     0.5,
+     0.5
+    ],
+    "tracks": {
+     "opacity": [
+      [
+       275.117284,
+       0
+      ],
+      [
+       275.637284,
+       1,
+       "smoothstep"
+      ],
+      [
+       285.140151,
+       1
+      ],
+      [
+       285.820151,
+       0.3,
+       "smoothstep"
+      ]
+     ]
+    },
+    "_why": "F3-A2 chip at 0.8 -> cap 27.2px @720p (>=27); staggered from cut spot to clear neighbours, inside 5% safe area | EXEC-B042 J2 (PLN-B042 D3/D6, ARC-4): non-pair dims on the one focus ease film 284.07->284.75 (node 281.936667->282.616667) to ray alpha 0.26 / tag alpha 0.30 (flower.py:40,47); alpha only, all 13 rays+tags stay"
+   },
+   {
+    "id": "ray-galleon",
+    "kind": "arrow",
+    "from": "origin",
+    "to": "tip-galleon",
+    "color": "#27535b",
+    "width": 10,
+    "head": {
+     "length": 20,
+     "width": 18
+    },
+    "tracks": {
+     "draw": [
+      [
+       274.752284,
+       0
+      ],
+      [
+       275.802284,
+       1,
+       "smoothstep"
+      ]
+     ],
+     "opacity": [
+      [
+       274.752284,
+       0
+      ],
+      [
+       274.802284,
+       1
+      ],
+      [
+       285.140151,
+       1
+      ],
+      [
+       285.820151,
+       0.26,
+       "smoothstep"
+      ]
+     ],
+     "width": 10
+    },
+    "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042) | EXEC-B042 J2 (PLN-B042 D3/D6, ARC-4): non-pair dims on the one focus ease film 284.07->284.75 (node 281.936667->282.616667) to ray alpha 0.26 / tag alpha 0.30 (flower.py:40,47); alpha only, all 13 rays+tags stay | ATOM-SPACE3D-LINES2-B036-B040: width 8->10 px at 720p, tracks.width.base/gain 8->10 (SPACE3D.md line_weight rays >=10; phone 3.22 px)"
+   },
+   {
+    "id": "tipdot-galleon",
+    "kind": "dots",
+    "names": [
+     "tip-galleon"
+    ],
+    "dotPx": 3,
+    "color": "#27535b",
+    "tracks": {
+     "opacity": [
+      [
+       275.652284,
+       0
+      ],
+      [
+       275.802284,
+       1
+      ],
+      [
+       285.140151,
+       1
+      ],
+      [
+       285.820151,
+       0.26,
+       "smoothstep"
+      ]
+     ]
+    }
+   },
+   {
+    "id": "leader-galleon",
+    "kind": "line",
+    "from": "tip-galleon",
+    "to": "chipedge-galleon",
+    "color": "#27535b",
+    "width": 4,
+    "alpha": 0.86,
+    "tracks": {
+     "draw": [
+      [
+       275.222284,
+       0
+      ],
+      [
+       275.802284,
+       1,
+       "smoothstep"
+      ]
+     ],
+     "opacity": [
+      [
+       285.140151,
+       1
+      ],
+      [
+       285.820151,
+       0.35,
+       "smoothstep"
+      ]
+     ]
+    },
+    "_why": "leader tip -> nearest chip edge (never through the name) | ATOM-SPACE3D-LINES-B036-B040: width 2->3 px at 720p (SPACE3D.md line_weight: leaders >=3, axes >=4; phone 0.97 px) | ATOM-SPACE3D-LINES2-B036-B040: width 3->4 px at 720p (SPACE3D.md line_weight leaders >=4; phone 1.29 px)"
+   },
+   {
+    "id": "chip-galleon",
+    "kind": "sprite",
+    "at": "chip-galleon",
+    "asset": "b039-chip_galleon",
+    "size": 1.01815,
+    "anchor": [
+     0.5,
+     0.5
+    ],
+    "tracks": {
+     "opacity": [
+      [
+       275.432284,
+       0
+      ],
+      [
+       275.952284,
+       1,
+       "smoothstep"
+      ],
+      [
+       285.140151,
+       1
+      ],
+      [
+       285.820151,
+       0.3,
+       "smoothstep"
+      ]
+     ]
+    },
+    "_why": "F3-A2 chip at 0.8 -> cap 27.2px @720p (>=27); staggered from cut spot to clear neighbours, inside 5% safe area | EXEC-B042 J2 (PLN-B042 D3/D6, ARC-4): non-pair dims on the one focus ease film 284.07->284.75 (node 281.936667->282.616667) to ray alpha 0.26 / tag alpha 0.30 (flower.py:40,47); alpha only, all 13 rays+tags stay"
+   },
+   {
+    "id": "ray-yacht",
+    "kind": "arrow",
+    "from": "origin",
+    "to": "tip-yacht",
+    "color": "#27535b",
+    "width": 10,
+    "head": {
+     "length": 20,
+     "width": 18
+    },
+    "tracks": {
+     "draw": [
+      [
+       275.067284,
+       0
+      ],
+      [
+       276.117284,
+       1,
+       "smoothstep"
+      ]
+     ],
+     "opacity": [
+      [
+       275.067284,
+       0
+      ],
+      [
+       275.117284,
+       1
+      ],
+      [
+       285.140151,
+       1
+      ],
+      [
+       285.820151,
+       0.26,
+       "smoothstep"
+      ]
+     ],
+     "width": 10
+    },
+    "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042) | EXEC-B042 J2 (PLN-B042 D3/D6, ARC-4): non-pair dims on the one focus ease film 284.07->284.75 (node 281.936667->282.616667) to ray alpha 0.26 / tag alpha 0.30 (flower.py:40,47); alpha only, all 13 rays+tags stay | ATOM-SPACE3D-LINES2-B036-B040: width 8->10 px at 720p, tracks.width.base/gain 8->10 (SPACE3D.md line_weight rays >=10; phone 3.22 px)"
+   },
+   {
+    "id": "tipdot-yacht",
+    "kind": "dots",
+    "names": [
+     "tip-yacht"
+    ],
+    "dotPx": 3,
+    "color": "#27535b",
+    "tracks": {
+     "opacity": [
+      [
+       275.967284,
+       0
+      ],
+      [
+       276.117284,
+       1
+      ],
+      [
+       285.140151,
+       1
+      ],
+      [
+       285.820151,
+       0.26,
+       "smoothstep"
+      ]
+     ]
+    }
+   },
+   {
+    "id": "leader-yacht",
+    "kind": "line",
+    "from": "tip-yacht",
+    "to": "chipedge-yacht",
+    "color": "#27535b",
+    "width": 4,
+    "alpha": 0.86,
+    "tracks": {
+     "draw": [
+      [
+       275.537284,
+       0
+      ],
+      [
+       276.117284,
+       1,
+       "smoothstep"
+      ]
+     ],
+     "opacity": [
+      [
+       285.140151,
+       1
+      ],
+      [
+       285.820151,
+       0.35,
+       "smoothstep"
+      ]
+     ]
+    },
+    "_why": "leader tip -> nearest chip edge (never through the name) | ATOM-SPACE3D-LINES-B036-B040: width 2->3 px at 720p (SPACE3D.md line_weight: leaders >=3, axes >=4; phone 0.97 px) | ATOM-SPACE3D-LINES2-B036-B040: width 3->4 px at 720p (SPACE3D.md line_weight leaders >=4; phone 1.29 px)"
+   },
+   {
+    "id": "chip-yacht",
+    "kind": "sprite",
+    "at": "chip-yacht",
+    "asset": "b039-chip_yacht",
+    "size": 0.77474,
+    "anchor": [
+     0.5,
+     0.5
+    ],
+    "tracks": {
+     "opacity": [
+      [
+       275.747284,
+       0
+      ],
+      [
+       276.267284,
+       1,
+       "smoothstep"
+      ],
+      [
+       285.140151,
+       1
+      ],
+      [
+       285.820151,
+       0.3,
+       "smoothstep"
+      ]
+     ]
+    },
+    "_why": "F3-A2 chip at 0.8 -> cap 27.2px @720p (>=27); staggered from cut spot to clear neighbours, inside 5% safe area | EXEC-B042 J2 (PLN-B042 D3/D6, ARC-4): non-pair dims on the one focus ease film 284.07->284.75 (node 281.936667->282.616667) to ray alpha 0.26 / tag alpha 0.30 (flower.py:40,47); alpha only, all 13 rays+tags stay"
+   },
+   {
+    "id": "ray-kayak",
+    "kind": "arrow",
+    "from": "origin",
+    "to": "tip-kayak",
+    "color": "#27535b",
+    "width": 10,
+    "head": {
+     "length": 20,
+     "width": 18
+    },
+    "tracks": {
+     "draw": [
+      [
+       275.382284,
+       0
+      ],
+      [
+       276.432284,
+       1,
+       "smoothstep"
+      ]
+     ],
+     "opacity": [
+      [
+       275.382284,
+       0
+      ],
+      [
+       275.432284,
+       1
+      ],
+      [
+       285.140151,
+       1
+      ],
+      [
+       285.820151,
+       0.26,
+       "smoothstep"
+      ]
+     ],
+     "width": 10
+    },
+    "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042) | EXEC-B042 J2 (PLN-B042 D3/D6, ARC-4): non-pair dims on the one focus ease film 284.07->284.75 (node 281.936667->282.616667) to ray alpha 0.26 / tag alpha 0.30 (flower.py:40,47); alpha only, all 13 rays+tags stay | ATOM-SPACE3D-LINES2-B036-B040: width 8->10 px at 720p, tracks.width.base/gain 8->10 (SPACE3D.md line_weight rays >=10; phone 3.22 px)"
+   },
+   {
+    "id": "tipdot-kayak",
+    "kind": "dots",
+    "names": [
+     "tip-kayak"
+    ],
+    "dotPx": 3,
+    "color": "#27535b",
+    "tracks": {
+     "opacity": [
+      [
+       276.282284,
+       0
+      ],
+      [
+       276.432284,
+       1
+      ],
+      [
+       285.140151,
+       1
+      ],
+      [
+       285.820151,
+       0.26,
+       "smoothstep"
+      ]
+     ]
+    }
+   },
+   {
+    "id": "leader-kayak",
+    "kind": "line",
+    "from": "tip-kayak",
+    "to": "chipedge-kayak",
+    "color": "#27535b",
+    "width": 4,
+    "alpha": 0.86,
+    "tracks": {
+     "draw": [
+      [
+       275.852284,
+       0
+      ],
+      [
+       276.432284,
+       1,
+       "smoothstep"
+      ]
+     ],
+     "opacity": [
+      [
+       285.140151,
+       1
+      ],
+      [
+       285.820151,
+       0.35,
+       "smoothstep"
+      ]
+     ]
+    },
+    "_why": "leader tip -> nearest chip edge (never through the name) | ATOM-SPACE3D-LINES-B036-B040: width 2->3 px at 720p (SPACE3D.md line_weight: leaders >=3, axes >=4; phone 0.97 px) | ATOM-SPACE3D-LINES2-B036-B040: width 3->4 px at 720p (SPACE3D.md line_weight leaders >=4; phone 1.29 px)"
+   },
+   {
+    "id": "chip-kayak",
+    "kind": "sprite",
+    "at": "chip-kayak",
+    "asset": "b039-chip_kayak",
+    "size": 0.94709,
+    "anchor": [
+     0.5,
+     0.5
+    ],
+    "tracks": {
+     "opacity": [
+      [
+       276.062284,
+       0
+      ],
+      [
+       276.582284,
+       1,
+       "smoothstep"
+      ],
+      [
+       285.140151,
+       1
+      ],
+      [
+       285.820151,
+       0.3,
+       "smoothstep"
+      ]
+     ]
+    },
+    "_why": "F3-A2 chip at 0.8 -> cap 27.2px @720p (>=27); staggered from cut spot to clear neighbours, inside 5% safe area | EXEC-B042 J2 (PLN-B042 D3/D6, ARC-4): non-pair dims on the one focus ease film 284.07->284.75 (node 281.936667->282.616667) to ray alpha 0.26 / tag alpha 0.30 (flower.py:40,47); alpha only, all 13 rays+tags stay"
+   },
+   {
+    "id": "ray-runabout",
+    "kind": "arrow",
+    "from": "origin",
+    "to": "tip-runabout",
+    "color": "#27535b",
+    "width": 10,
+    "head": {
+     "length": 20,
+     "width": 18
+    },
+    "tracks": {
+     "draw": [
+      [
+       275.697284,
+       0
+      ],
+      [
+       276.747284,
+       1,
+       "smoothstep"
+      ]
+     ],
+     "opacity": [
+      [
+       275.697284,
+       0
+      ],
+      [
+       275.747284,
+       1
+      ],
+      [
+       285.140151,
+       1
+      ],
+      [
+       285.820151,
+       0.26,
+       "smoothstep"
+      ]
+     ],
+     "width": 10
+    },
+    "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042) | EXEC-B042 J2 (PLN-B042 D3/D6, ARC-4): non-pair dims on the one focus ease film 284.07->284.75 (node 281.936667->282.616667) to ray alpha 0.26 / tag alpha 0.30 (flower.py:40,47); alpha only, all 13 rays+tags stay | ATOM-SPACE3D-LINES2-B036-B040: width 8->10 px at 720p, tracks.width.base/gain 8->10 (SPACE3D.md line_weight rays >=10; phone 3.22 px)"
+   },
+   {
+    "id": "tipdot-runabout",
+    "kind": "dots",
+    "names": [
+     "tip-runabout"
+    ],
+    "dotPx": 3,
+    "color": "#27535b",
+    "tracks": {
+     "opacity": [
+      [
+       276.597284,
+       0
+      ],
+      [
+       276.747284,
+       1
+      ],
+      [
+       285.140151,
+       1
+      ],
+      [
+       285.820151,
+       0.26,
+       "smoothstep"
+      ]
+     ]
+    }
+   },
+   {
+    "id": "leader-runabout",
+    "kind": "line",
+    "from": "tip-runabout",
+    "to": "chipedge-runabout",
+    "color": "#27535b",
+    "width": 4,
+    "alpha": 0.86,
+    "tracks": {
+     "draw": [
+      [
+       276.167284,
+       0
+      ],
+      [
+       276.747284,
+       1,
+       "smoothstep"
+      ]
+     ],
+     "opacity": [
+      [
+       285.140151,
+       1
+      ],
+      [
+       285.820151,
+       0.35,
+       "smoothstep"
+      ]
+     ]
+    },
+    "_why": "leader tip -> nearest chip edge (never through the name) | ATOM-SPACE3D-LINES-B036-B040: width 2->3 px at 720p (SPACE3D.md line_weight: leaders >=3, axes >=4; phone 0.97 px) | ATOM-SPACE3D-LINES2-B036-B040: width 3->4 px at 720p (SPACE3D.md line_weight leaders >=4; phone 1.29 px)"
+   },
+   {
+    "id": "chip-runabout",
+    "kind": "sprite",
+    "at": "chip-runabout",
+    "object_id": "u3-runabout",
+    "object_state": "name-plate",
+    "size": 1.31775,
+    "anchor": [
+     0.5,
+     0.5
+    ],
+    "tracks": {
+     "opacity": [
+      [
+       276.377284,
+       0
+      ],
+      [
+       276.897284,
+       1,
+       "smoothstep"
+      ],
+      [
+       285.140151,
+       1
+      ],
+      [
+       285.820151,
+       0.3,
+       "smoothstep"
+      ]
+     ]
+    },
+    "_why": "F3-A2 chip at 0.8 -> cap 27.2px @720p (>=27); staggered from cut spot to clear neighbours, inside 5% safe area | EXEC-B042 J2 (PLN-B042 D3/D6, ARC-4): non-pair dims on the one focus ease film 284.07->284.75 (node 281.936667->282.616667) to ray alpha 0.26 / tag alpha 0.30 (flower.py:40,47); alpha only, all 13 rays+tags stay"
+   },
+   {
+    "id": "ray-longship",
+    "kind": "arrow",
+    "from": "origin",
+    "to": "tip-longship",
+    "color": "#27535b",
+    "width": 10,
+    "head": {
+     "length": 20,
+     "width": 18
+    },
+    "tracks": {
+     "draw": [
+      [
+       276.012284,
+       0
+      ],
+      [
+       277.062284,
+       1,
+       "smoothstep"
+      ]
+     ],
+     "opacity": [
+      [
+       276.012284,
+       0
+      ],
+      [
+       276.062284,
+       1
+      ],
+      [
+       285.140151,
+       1
+      ],
+      [
+       285.820151,
+       0.26,
+       "smoothstep"
+      ]
+     ],
+     "width": 10
+    },
+    "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042) | EXEC-B042 J2 (PLN-B042 D3/D6, ARC-4): non-pair dims on the one focus ease film 284.07->284.75 (node 281.936667->282.616667) to ray alpha 0.26 / tag alpha 0.30 (flower.py:40,47); alpha only, all 13 rays+tags stay | ATOM-SPACE3D-LINES2-B036-B040: width 8->10 px at 720p, tracks.width.base/gain 8->10 (SPACE3D.md line_weight rays >=10; phone 3.22 px)"
+   },
+   {
+    "id": "tipdot-longship",
+    "kind": "dots",
+    "names": [
+     "tip-longship"
+    ],
+    "dotPx": 3,
+    "color": "#27535b",
+    "tracks": {
+     "opacity": [
+      [
+       276.912284,
+       0
+      ],
+      [
+       277.062284,
+       1
+      ],
+      [
+       285.140151,
+       1
+      ],
+      [
+       285.820151,
+       0.26,
+       "smoothstep"
+      ]
+     ]
+    }
+   },
+   {
+    "id": "leader-longship",
+    "kind": "line",
+    "from": "tip-longship",
+    "to": "chipedge-longship",
+    "color": "#27535b",
+    "width": 4,
+    "alpha": 0.86,
+    "tracks": {
+     "draw": [
+      [
+       276.482284,
+       0
+      ],
+      [
+       277.062284,
+       1,
+       "smoothstep"
+      ]
+     ],
+     "opacity": [
+      [
+       285.140151,
+       1
+      ],
+      [
+       285.820151,
+       0.35,
+       "smoothstep"
+      ]
+     ]
+    },
+    "_why": "leader tip -> nearest chip edge (never through the name) | ATOM-SPACE3D-LINES-B036-B040: width 2->3 px at 720p (SPACE3D.md line_weight: leaders >=3, axes >=4; phone 0.97 px) | ATOM-SPACE3D-LINES2-B036-B040: width 3->4 px at 720p (SPACE3D.md line_weight leaders >=4; phone 1.29 px)"
+   },
+   {
+    "id": "chip-longship",
+    "kind": "sprite",
+    "at": "chip-longship",
+    "asset": "b039-chip_longship",
+    "size": 1.20433,
+    "anchor": [
+     0.5,
+     0.5
+    ],
+    "tracks": {
+     "opacity": [
+      [
+       276.692284,
+       0
+      ],
+      [
+       277.212284,
+       1,
+       "smoothstep"
+      ],
+      [
+       285.140151,
+       1
+      ],
+      [
+       285.820151,
+       0.3,
+       "smoothstep"
+      ]
+     ]
+    },
+    "_why": "F3-A2 chip at 0.8 -> cap 27.2px @720p (>=27); staggered from cut spot to clear neighbours, inside 5% safe area | EXEC-B042 J2 (PLN-B042 D3/D6, ARC-4): non-pair dims on the one focus ease film 284.07->284.75 (node 281.936667->282.616667) to ray alpha 0.26 / tag alpha 0.30 (flower.py:40,47); alpha only, all 13 rays+tags stay"
+   },
+   {
+    "id": "ray-coracle",
+    "kind": "arrow",
+    "from": "origin",
+    "to": "tip-coracle",
+    "color": "#27535b",
+    "width": 10,
+    "head": {
+     "length": 20,
+     "width": 18
+    },
+    "tracks": {
+     "draw": [
+      [
+       276.327284,
+       0
+      ],
+      [
+       277.377284,
+       1,
+       "smoothstep"
+      ]
+     ],
+     "opacity": [
+      [
+       276.327284,
+       0
+      ],
+      [
+       276.377284,
+       1
+      ],
+      [
+       285.140151,
+       1
+      ],
+      [
+       285.820151,
+       0.26,
+       "smoothstep"
+      ]
+     ],
+     "width": 10
+    },
+    "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042) | EXEC-B042 J2 (PLN-B042 D3/D6, ARC-4): non-pair dims on the one focus ease film 284.07->284.75 (node 281.936667->282.616667) to ray alpha 0.26 / tag alpha 0.30 (flower.py:40,47); alpha only, all 13 rays+tags stay | ATOM-SPACE3D-LINES2-B036-B040: width 8->10 px at 720p, tracks.width.base/gain 8->10 (SPACE3D.md line_weight rays >=10; phone 3.22 px)"
+   },
+   {
+    "id": "tipdot-coracle",
+    "kind": "dots",
+    "names": [
+     "tip-coracle"
+    ],
+    "dotPx": 3,
+    "color": "#27535b",
+    "tracks": {
+     "opacity": [
+      [
+       277.227284,
+       0
+      ],
+      [
+       277.377284,
+       1
+      ],
+      [
+       285.140151,
+       1
+      ],
+      [
+       285.820151,
+       0.26,
+       "smoothstep"
+      ]
+     ]
+    }
+   },
+   {
+    "id": "leader-coracle",
+    "kind": "line",
+    "from": "tip-coracle",
+    "to": "chipedge-coracle",
+    "color": "#27535b",
+    "width": 4,
+    "alpha": 0.86,
+    "tracks": {
+     "draw": [
+      [
+       276.797284,
+       0
+      ],
+      [
+       277.377284,
+       1,
+       "smoothstep"
+      ]
+     ],
+     "opacity": [
+      [
+       285.140151,
+       1
+      ],
+      [
+       285.820151,
+       0.35,
+       "smoothstep"
+      ]
+     ]
+    },
+    "_why": "leader tip -> nearest chip edge (never through the name) | ATOM-SPACE3D-LINES-B036-B040: width 2->3 px at 720p (SPACE3D.md line_weight: leaders >=3, axes >=4; phone 0.97 px) | ATOM-SPACE3D-LINES2-B036-B040: width 3->4 px at 720p (SPACE3D.md line_weight leaders >=4; phone 1.29 px)"
+   },
+   {
+    "id": "chip-coracle",
+    "kind": "sprite",
+    "at": "chip-coracle",
+    "asset": "b039-chip_coracle",
+    "size": 1.11419,
+    "anchor": [
+     0.5,
+     0.5
+    ],
+    "tracks": {
+     "opacity": [
+      [
+       277.007284,
+       0
+      ],
+      [
+       277.527284,
+       1,
+       "smoothstep"
+      ],
+      [
+       285.140151,
+       1
+      ],
+      [
+       285.820151,
+       0.3,
+       "smoothstep"
+      ]
+     ]
+    },
+    "_why": "F3-A2 chip at 0.8 -> cap 27.2px @720p (>=27); staggered from cut spot to clear neighbours, inside 5% safe area | EXEC-B042 J2 (PLN-B042 D3/D6, ARC-4): non-pair dims on the one focus ease film 284.07->284.75 (node 281.936667->282.616667) to ray alpha 0.26 / tag alpha 0.30 (flower.py:40,47); alpha only, all 13 rays+tags stay"
+   },
+   {
+    "id": "ray-carrack",
+    "kind": "arrow",
+    "from": "origin",
+    "to": "tip-carrack",
+    "color": "#27535b",
+    "width": 10,
+    "head": {
+     "length": 20,
+     "width": 18
+    },
+    "tracks": {
+     "draw": [
+      [
+       276.642284,
+       0
+      ],
+      [
+       277.692284,
+       1,
+       "smoothstep"
+      ]
+     ],
+     "opacity": [
+      [
+       276.642284,
+       0
+      ],
+      [
+       276.692284,
+       1
+      ],
+      [
+       285.140151,
+       1
+      ],
+      [
+       285.820151,
+       0.26,
+       "smoothstep"
+      ]
+     ],
+     "width": 10
+    },
+    "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042) | EXEC-B042 J2 (PLN-B042 D3/D6, ARC-4): non-pair dims on the one focus ease film 284.07->284.75 (node 281.936667->282.616667) to ray alpha 0.26 / tag alpha 0.30 (flower.py:40,47); alpha only, all 13 rays+tags stay | ATOM-SPACE3D-LINES2-B036-B040: width 8->10 px at 720p, tracks.width.base/gain 8->10 (SPACE3D.md line_weight rays >=10; phone 3.22 px)"
+   },
+   {
+    "id": "tipdot-carrack",
+    "kind": "dots",
+    "names": [
+     "tip-carrack"
+    ],
+    "dotPx": 3,
+    "color": "#27535b",
+    "tracks": {
+     "opacity": [
+      [
+       277.542284,
+       0
+      ],
+      [
+       277.692284,
+       1
+      ],
+      [
+       285.140151,
+       1
+      ],
+      [
+       285.820151,
+       0.26,
+       "smoothstep"
+      ]
+     ]
+    }
+   },
+   {
+    "id": "leader-carrack",
+    "kind": "line",
+    "from": "tip-carrack",
+    "to": "chipedge-carrack",
+    "color": "#27535b",
+    "width": 4,
+    "alpha": 0.86,
+    "tracks": {
+     "draw": [
+      [
+       277.112284,
+       0
+      ],
+      [
+       277.692284,
+       1,
+       "smoothstep"
+      ]
+     ],
+     "opacity": [
+      [
+       285.140151,
+       1
+      ],
+      [
+       285.820151,
+       0.35,
+       "smoothstep"
+      ]
+     ]
+    },
+    "_why": "leader tip -> nearest chip edge (never through the name) | ATOM-SPACE3D-LINES-B036-B040: width 2->3 px at 720p (SPACE3D.md line_weight: leaders >=3, axes >=4; phone 0.97 px) | ATOM-SPACE3D-LINES2-B036-B040: width 3->4 px at 720p (SPACE3D.md line_weight leaders >=4; phone 1.29 px)"
+   },
+   {
+    "id": "chip-carrack",
+    "kind": "sprite",
+    "at": "chip-carrack",
+    "asset": "b039-chip_carrack",
+    "size": 1.04474,
+    "anchor": [
+     0.5,
+     0.5
+    ],
+    "tracks": {
+     "opacity": [
+      [
+       277.322284,
+       0
+      ],
+      [
+       277.842284,
+       1,
+       "smoothstep"
+      ],
+      [
+       285.140151,
+       1
+      ],
+      [
+       285.820151,
+       0.3,
+       "smoothstep"
+      ]
+     ]
+    },
+    "_why": "F3-A2 chip at 0.8 -> cap 27.2px @720p (>=27); staggered from cut spot to clear neighbours, inside 5% safe area | EXEC-B042 J2 (PLN-B042 D3/D6, ARC-4): non-pair dims on the one focus ease film 284.07->284.75 (node 281.936667->282.616667) to ray alpha 0.26 / tag alpha 0.30 (flower.py:40,47); alpha only, all 13 rays+tags stay"
+   },
+   {
+    "id": "ray-trireme",
+    "kind": "arrow",
+    "from": "origin",
+    "to": "tip-trireme",
+    "color": "#27535b",
+    "width": 10,
+    "head": {
+     "length": 20,
+     "width": 18
+    },
+    "tracks": {
+     "draw": [
+      [
+       276.957284,
+       0
+      ],
+      [
+       278.007284,
+       1,
+       "smoothstep"
+      ]
+     ],
+     "opacity": [
+      [
+       276.957284,
+       0
+      ],
+      [
+       277.007284,
+       1
+      ],
+      [
+       285.140151,
+       1
+      ],
+      [
+       285.820151,
+       0.26,
+       "smoothstep"
+      ]
+     ],
+     "width": 10
+    },
+    "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042) | EXEC-B042 J2 (PLN-B042 D3/D6, ARC-4): non-pair dims on the one focus ease film 284.07->284.75 (node 281.936667->282.616667) to ray alpha 0.26 / tag alpha 0.30 (flower.py:40,47); alpha only, all 13 rays+tags stay | ATOM-SPACE3D-LINES2-B036-B040: width 8->10 px at 720p, tracks.width.base/gain 8->10 (SPACE3D.md line_weight rays >=10; phone 3.22 px)"
+   },
+   {
+    "id": "tipdot-trireme",
+    "kind": "dots",
+    "names": [
+     "tip-trireme"
+    ],
+    "dotPx": 3,
+    "color": "#27535b",
+    "tracks": {
+     "opacity": [
+      [
+       277.857284,
+       0
+      ],
+      [
+       278.007284,
+       1
+      ],
+      [
+       285.140151,
+       1
+      ],
+      [
+       285.820151,
+       0.26,
+       "smoothstep"
+      ]
+     ]
+    }
+   },
+   {
+    "id": "leader-trireme",
+    "kind": "line",
+    "from": "tip-trireme",
+    "to": "chipedge-trireme",
+    "color": "#27535b",
+    "width": 4,
+    "alpha": 0.86,
+    "tracks": {
+     "draw": [
+      [
+       277.427284,
+       0
+      ],
+      [
+       278.007284,
+       1,
+       "smoothstep"
+      ]
+     ],
+     "opacity": [
+      [
+       285.140151,
+       1
+      ],
+      [
+       285.820151,
+       0.35,
+       "smoothstep"
+      ]
+     ]
+    },
+    "_why": "leader tip -> nearest chip edge (never through the name) | ATOM-SPACE3D-LINES-B036-B040: width 2->3 px at 720p (SPACE3D.md line_weight: leaders >=3, axes >=4; phone 0.97 px) | ATOM-SPACE3D-LINES2-B036-B040: width 3->4 px at 720p (SPACE3D.md line_weight leaders >=4; phone 1.29 px)"
+   },
+   {
+    "id": "chip-trireme",
+    "kind": "sprite",
+    "at": "chip-trireme",
+    "asset": "b039-chip_trireme",
+    "size": 1.06678,
+    "anchor": [
+     0.5,
+     0.5
+    ],
+    "tracks": {
+     "opacity": [
+      [
+       277.637284,
+       0
+      ],
+      [
+       278.157284,
+       1,
+       "smoothstep"
+      ],
+      [
+       285.140151,
+       1
+      ],
+      [
+       285.820151,
+       0.3,
+       "smoothstep"
+      ]
+     ]
+    },
+    "_why": "F3-A2 chip at 0.8 -> cap 27.2px @720p (>=27); staggered from cut spot to clear neighbours, inside 5% safe area | EXEC-B042 J2 (PLN-B042 D3/D6, ARC-4): non-pair dims on the one focus ease film 284.07->284.75 (node 281.936667->282.616667) to ray alpha 0.26 / tag alpha 0.30 (flower.py:40,47); alpha only, all 13 rays+tags stay"
+   },
+   {
+    "id": "ray-hovercraft",
+    "kind": "arrow",
+    "from": "origin",
+    "to": "tip-hovercraft",
+    "color": "#27535b",
+    "width": 10,
+    "head": {
+     "length": 20,
+     "width": 18
+    },
+    "tracks": {
+     "draw": [
+      [
+       277.272284,
+       0
+      ],
+      [
+       277.772284,
+       1,
+       "smoothstep"
+      ]
+     ],
+     "opacity": [
+      [
+       277.272284,
+       0
+      ],
+      [
+       277.322284,
+       1
+      ],
+      [
+       285.140151,
+       1
+      ],
+      [
+       285.820151,
+       0.26,
+       "smoothstep"
+      ]
+     ],
+     "width": 10
+    },
+    "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042) | EXEC-B042 J2 (PLN-B042 D3/D6, ARC-4): non-pair dims on the one focus ease film 284.07->284.75 (node 281.936667->282.616667) to ray alpha 0.26 / tag alpha 0.30 (flower.py:40,47); alpha only, all 13 rays+tags stay | ATOM-SPACE3D-LINES2-B036-B040: width 8->10 px at 720p, tracks.width.base/gain 8->10 (SPACE3D.md line_weight rays >=10; phone 3.22 px)"
+   },
+   {
+    "id": "tipdot-hovercraft",
+    "kind": "dots",
+    "names": [
+     "tip-hovercraft"
+    ],
+    "dotPx": 3,
+    "color": "#27535b",
+    "tracks": {
+     "opacity": [
+      [
+       277.622284,
+       0
+      ],
+      [
+       277.772284,
+       1
+      ],
+      [
+       285.140151,
+       1
+      ],
+      [
+       285.820151,
+       0.26,
+       "smoothstep"
+      ]
+     ]
+    }
+   },
+   {
+    "id": "leader-hovercraft",
+    "kind": "line",
+    "from": "tip-hovercraft",
+    "to": "chipedge-hovercraft",
+    "color": "#27535b",
+    "width": 4,
+    "alpha": 0.86,
+    "tracks": {
+     "draw": [
+      [
+       277.442284,
+       0
+      ],
+      [
+       277.772284,
+       1,
+       "smoothstep"
+      ]
+     ],
+     "opacity": [
+      [
+       285.140151,
+       1
+      ],
+      [
+       285.820151,
+       0.35,
+       "smoothstep"
+      ]
+     ]
+    },
+    "_why": "leader tip -> nearest chip edge (never through the name) | ATOM-SPACE3D-LINES-B036-B040: width 2->3 px at 720p (SPACE3D.md line_weight: leaders >=3, axes >=4; phone 0.97 px) | ATOM-SPACE3D-LINES2-B036-B040: width 3->4 px at 720p (SPACE3D.md line_weight leaders >=4; phone 1.29 px)"
+   },
+   {
+    "id": "chip-hovercraft",
+    "kind": "sprite",
+    "at": "chip-hovercraft",
+    "asset": "b039-chip_hovercraft",
+    "size": 1.29046,
+    "anchor": [
+     0.5,
+     0.5
+    ],
+    "tracks": {
+     "opacity": [
+      [
+       277.472284,
+       0
+      ],
+      [
+       277.802284,
+       1,
+       "smoothstep"
+      ],
+      [
+       285.140151,
+       1
+      ],
+      [
+       285.820151,
+       0.3,
+       "smoothstep"
+      ]
+     ]
+    },
+    "_why": "F3-A2 chip at 0.8 -> cap 27.2px @720p (>=27); staggered from cut spot to clear neighbours, inside 5% safe area | EXEC-B042 J2 (PLN-B042 D3/D6, ARC-4): non-pair dims on the one focus ease film 284.07->284.75 (node 281.936667->282.616667) to ray alpha 0.26 / tag alpha 0.30 (flower.py:40,47); alpha only, all 13 rays+tags stay"
+   },
+   {
+    "id": "ray-cutter",
+    "kind": "arrow",
+    "from": "origin",
+    "to": "tip-cutter",
+    "color": "#c18324",
+    "width": 10,
+    "head": {
+     "length": 20,
+     "width": 18
+    },
+    "tracks": {
+     "draw": [
+      [
+       277.587284,
+       0
+      ],
+      [
+       278.637284,
+       1,
+       "smoothstep"
+      ]
+     ],
+     "opacity": [
+      [
+       277.587284,
+       0
+      ],
+      [
+       277.637284,
+       1
+      ],
+      [
+       290.153755,
+       1
+      ],
+      [
+       293.430151,
+       1,
+       "smoothstep"
+      ]
+     ],
+     "width": [
+      [
+       285.140151,
+       10
+      ],
+      [
+       285.820151,
+       15,
+       "smoothstep"
+      ]
+     ],
+     "color": [
+      [
+       285.140151,
+       "#c18324"
+      ],
+      [
+       285.820151,
+       "#ffb43c",
+       "smoothstep"
+      ]
+     ]
+    },
+    "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | BA-B039: pair stays teal until B042 names it | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042) | EXEC-B042 J3 (PLN-B042 D3, ARC-4): pair ray eases to green (32,95,77) at 1.5x width on the one focus ease film 284.07->284.75 (node 281.936667->282.616667); entry colour eases, never snaps | ATOM-SPACE3D-LINES2-B036-B040: width 8->10 px at 720p, tracks.width.base/gain 8->10 (SPACE3D.md line_weight rays >=10; phone 3.22 px) | P16: vertical houseboat/cutter pair (+halos/tipdots/leaders/map-stem) opacity 1->0 node-t 290.153755-290.453755 as diagonal pair (p6-b043-arrow-pair, P12) arrives, held 0 through B043 end capture, back 0->1 node-t 293.100151-293.430151 (B044/P13, full by B044 start+0.3); B039-B042 and B044+ unchanged | U4-E17 (Hadi 21:18): P16 dip removed, stays at 1 through B043 (stand-in pair deleted).",
+    "_why_e12_colour": "U4-E12-GLARE-COLOURS (Hadi E12 2026-12-20 20:29, E19 21:20): houseboat/cutter existing arrow recoloured to two distinguishable colours (#ffb43c) on the existing B042 focus ease, replacing the shared dark green #205f4d"
+   },
+   {
+    "id": "tipdot-cutter",
+    "kind": "dots",
+    "names": [
+     "tip-cutter"
+    ],
+    "dotPx": 3,
+    "color": "#27535b",
+    "tracks": {
+     "opacity": [
+      [
+       278.487284,
+       0
+      ],
+      [
+       278.637284,
+       1
+      ],
+      [
+       290.153755,
+       1
+      ],
+      [
+       293.430151,
+       1,
+       "smoothstep"
+      ]
+     ]
+    },
+    "_why": " | P16: vertical houseboat/cutter pair (+halos/tipdots/leaders/map-stem) opacity 1->0 node-t 290.153755-290.453755 as diagonal pair (p6-b043-arrow-pair, P12) arrives, held 0 through B043 end capture, back 0->1 node-t 293.100151-293.430151 (B044/P13, full by B044 start+0.3); B039-B042 and B044+ unchanged | U4-E17 (Hadi 21:18): P16 dip removed, stays at 1 through B043 (stand-in pair deleted)."
+   },
+   {
+    "id": "leader-cutter",
+    "kind": "line",
+    "from": "tip-cutter",
+    "to": "chipedge-cutter",
+    "color": "#27535b",
+    "width": 4,
+    "alpha": 0.86,
+    "tracks": {
+     "draw": [
+      [
+       278.057284,
+       0
+      ],
+      [
+       278.637284,
+       1,
+       "smoothstep"
+      ]
+     ],
+     "opacity": [
+      [
+       290.153755,
+       1
+      ],
+      [
+       293.430151,
+       1,
+       "smoothstep"
+      ]
+     ]
+    },
+    "_why": "leader tip -> nearest chip edge (never through the name) | ATOM-SPACE3D-LINES-B036-B040: width 2->3 px at 720p (SPACE3D.md line_weight: leaders >=3, axes >=4; phone 0.97 px) | ATOM-SPACE3D-LINES2-B036-B040: width 3->4 px at 720p (SPACE3D.md line_weight leaders >=4; phone 1.29 px) | P16: vertical houseboat/cutter pair (+halos/tipdots/leaders/map-stem) opacity 1->0 node-t 290.153755-290.453755 as diagonal pair (p6-b043-arrow-pair, P12) arrives, held 0 through B043 end capture, back 0->1 node-t 293.100151-293.430151 (B044/P13, full by B044 start+0.3); B039-B042 and B044+ unchanged | U4-E17 (Hadi 21:18): P16 dip removed, stays at 1 through B043 (stand-in pair deleted)."
+   },
+   {
+    "id": "chip-cutter",
+    "kind": "sprite",
+    "at": "chip-cutter",
+    "asset": "b039-chip_cutter",
+    "size": 0.86786,
+    "anchor": [
+     0.5,
+     0.5
+    ],
+    "tracks": {
+     "opacity": [
+      [
+       278.267284,
+       0
+      ],
+      [
+       278.787284,
+       1,
+       "smoothstep"
+      ],
+      [
+       285.140151,
+       1
+      ],
+      [
+       285.820151,
+       0,
+       "smoothstep"
+      ]
+     ]
+    },
+    "_why": "F3-A2 chip at 0.8 -> cap 27.2px @720p (>=27); staggered from cut spot to clear neighbours, inside 5% safe area | EXEC-B042 J3 (PLN-B042 D3/D4, ARC-4): cream plate crossfades to the active light-green plate on the focus ease (no threshold pop)"
+   },
+   {
+    "id": "origin-dot",
+    "kind": "dots",
+    "names": [
+     "origin"
+    ],
+    "dotPx": 5,
+    "color": "#234e49",
+    "tracks": {
+     "scale": 1
+    },
+    "_why": "EXEC-B041 J4 (PLN-B041 D5, ARC-4): origin dot pulses +10% with the 13 rays on \"arrows\", peak onset-20ms; plates do not pulse"
+   },
+   {
+    "id": "chip-cutter-active",
+    "kind": "sprite",
+    "at": "chip-cutter",
+    "asset": "b042-chip_cutter_active",
+    "size": 1.0,
+    "anchor": [
+     0.5,
+     0.5
+    ],
+    "tracks": {
+     "opacity": [
+      [
+       285.140151,
+       0
+      ],
+      [
+       285.820151,
+       1,
+       "smoothstep"
+      ]
+     ]
+    },
+    "_why": "EXEC-B042 J3/J6 (PLN-B042 D3/D4/D8, ARC-4): active plate (cut-measured light green 171,201,169, Regular cap34) crossfades in on the focus ease and holds into B043; no boat picture on screen, tag stands (Hadi no-duplicate-words) | ATOM-B046-CROWD-R (row 12295, redo of 6227): chip-cutter point moved +130px screen-right at the held b036 camera (chipedge-cutter same delta, leader preserved) so the active cutter plate clears houseboat by >=1 cap-height (plate-edge gap -47px -> +83px at 720p) and coracle by +40px; cap/size/opacity unchanged, houseboat unmoved | FILM-U04-TAGS-V7 (row 30025): plate points match Unit 4 v7 PDF (plans/context/units/unit-04/unit-04-storyboard-v7.pdf P8-P11,P13-P17): cutter back by the row-12295 delta to its stamped-art pole-leader spot, houseboat 62px screen-left at held b036 camera; chipedge points same deltas, leaders preserved | W23: chip-cutter/chipedge-cutter points nudged +27px right / -27px up in screen space at held camera (projected centre 493,517 -> 520,490 = P8 cutter tag centre, row 30025)."
+   },
+   {
+    "id": "ring-cutter",
+    "kind": "dots",
+    "names": [
+     "tip-cutter"
+    ],
+    "dotPx": 4,
+    "color": "#ffb43c",
+    "fill": "rgba(0,0,0,0)",
+    "ring": {
+     "color": "#ffb43c",
+     "width": 3
+    },
+    "tracks": {
+     "opacity": {
+      "base": 0,
+      "add": [
+       {
+        "signal": "pulse-cutter-b042",
+        "out": "glow",
+        "gain": 1,
+        "requires_beat": "B042"
+       }
+      ]
+     },
+     "scale": {
+      "base": 1,
+      "add": [
+       {
+        "signal": "pulse-cutter-b042",
+        "out": "glow",
+        "gain": 1.75,
+        "requires_beat": "B042"
+       }
+      ]
+     }
+    },
+    "_why": "EXEC-B042 J4/J5 (PLN-B042 D2, ARC-4): tip ring IS the pulse on \"cutter\" - peak film 285.62 = stressed onset 285.64 -20ms (attack 0.15/release 0.20, r=4+7alpha px, outline 255,231,151 w3, cut look re-timed; cut ring trailed the name and bled into B043, this ends 285.82)",
+    "_why_e12_colour": "U4-E12-GLARE-COLOURS (Hadi E12 2026-12-20 20:29, E19 21:20): houseboat/cutter existing arrow recoloured to two distinguishable colours (#ffb43c) on the existing B042 focus ease, replacing the shared dark green #205f4d"
+   },
+   {
+    "id": "chip-houseboat-active",
+    "kind": "sprite",
+    "at": "chip-houseboat",
+    "asset": "b042-chip_houseboat_active",
+    "size": 1.28,
+    "anchor": [
+     0.5,
+     0.5
+    ],
+    "tracks": {
+     "opacity": [
+      [
+       285.140151,
+       0
+      ],
+      [
+       285.820151,
+       1,
+       "smoothstep"
+      ]
+     ]
+    },
+    "_why": "EXEC-B042 J3/J6 (PLN-B042 D3/D4/D8, ARC-4): active plate (cut-measured light green 171,201,169, Regular cap34) crossfades in on the focus ease and holds into B043; no boat picture on screen, tag stands (Hadi no-duplicate-words)"
+   },
+   {
+    "id": "ring-houseboat",
+    "kind": "dots",
+    "names": [
+     "tip-houseboat"
+    ],
+    "dotPx": 4,
+    "color": "#4fb3e0",
+    "fill": "rgba(0,0,0,0)",
+    "ring": {
+     "color": "#4fb3e0",
+     "width": 3
+    },
+    "tracks": {
+     "opacity": {
+      "base": 0,
+      "add": [
+       {
+        "signal": "pulse-houseboat-b042",
+        "out": "glow",
+        "gain": 1,
+        "requires_beat": "B042"
+       }
+      ]
+     },
+     "scale": {
+      "base": 1,
+      "add": [
+       {
+        "signal": "pulse-houseboat-b042",
+        "out": "glow",
+        "gain": 1.75,
+        "requires_beat": "B042"
+       }
+      ]
+     }
+    },
+    "_why": "EXEC-B042 J4/J5 (PLN-B042 D2, ARC-4): tip ring IS the pulse on \"houseboat\" - peak film 284.44 = stressed onset 284.46 -20ms (attack 0.15/release 0.20, r=4+7alpha px, outline 255,231,151 w3, cut look re-timed; cut ring trailed the name and bled into B043, this ends 284.64)",
+    "_why_e12_colour": "U4-E12-GLARE-COLOURS (Hadi E12 2026-12-20 20:29, E19 21:20): houseboat/cutter existing arrow recoloured to two distinguishable colours (#4fb3e0) on the existing B042 focus ease, replacing the shared dark green #205f4d"
+   }
+  ],
+  "why": "B039 \"What would our map look like if we gave every vessel a number for speed?\": 13 rays lift above the tray in turn, cut settled camera, no camera move; speedboat/houseboat plates appear only after their pictures fade (film 273.85-274.35)"
+ }
+]

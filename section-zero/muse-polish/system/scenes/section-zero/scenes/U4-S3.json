@@ -1,0 +1,520 @@
+[
+ {
+  "id": "U4-S3",
+  "pdf_unit": "U4",
+  "beats": [
+   {
+    "id": "B042",
+    "arc": "ARC-4",
+    "written": {
+     "narration": "Look at the houseboat and the cutter.",
+     "caption": "Look at the houseboat and the cutter."
+    },
+    "visual": {
+     "layers": [
+      {
+       "layer": "b039-map",
+       "why": "EXEC-B042 J1-J6 (PLN-B042 D1-D8, ARC-4): settled 13-ray flower, fixed camera; one focus ease film 284.07->284.75 dims non-pair rays to 0.26/tags to 0.30, houseboat+cutter rays to green (32,95,77) 1.5x, active light-green Regular plates crossfade; tip rings peak houseboat 284.44 / cutter 285.62 (onset-20ms); 13 rays+13 tags throughout, no boat picture under tags"
+      }
+     ],
+     "nodes": [
+      {
+       "id": "b042-picture",
+       "type": "group",
+       "src": "plans/context/B042.md:18",
+       "why": "ATOM-B042-2-X: B042 compartment picture node; settled-flower picture holds on one fixed camera for the whole beat, no move",
+       "camera_track": [
+        {
+         "at": [
+          "@B042",
+          0
+         ],
+         "pose": {
+          "yaw": 0.86,
+          "dist": 29.44975,
+          "pitch_deg": 5,
+          "focal": 4047.93,
+          "look": [
+           -2.92,
+           2.82,
+           1.71
+          ]
+         },
+         "hold": true,
+         "why": "fixed settled-flower camera, constant t=1 — src plans/context/B042.md:18 (flower/pair.py L2; flower/flower.py L10; flower/scene/scene.py L14-19)",
+         "src": "plans/context/B042.md:18"
+        }
+       ],
+       "children": []
+      }
+     ],
+     "keep_legacy_picture": true,
+     "keep_reason": "U4 v7 (plans/context/units/unit-04-APPROVED-v7.pdf, panels_v7) P10: one focus ease, other 11 rays/tags dim, houseboat and cutter rays dark green with light-green tags, ring at each tip as its name is spoken, keepsake card leaves first PROVISIONAL: matched from the panel text only, legacy frames NOT yet compared (capture OOM 2026-12-19 19:1x-19:41); confirm on G6 frames before landing."
+    },
+    "built": {
+     "job": "EXEC-B042",
+     "source": "plans/plan/PLN-B042.md (reviewed plan, row 5432)",
+     "maturity": "parity-selection",
+     "next": "VERIFY-B042 measured 0.5s sheet vs cut + sync census; R1 render owed if blocked; B043 strip next, end state holds"
+    },
+    "_why": "EXEC-B042 picture layers as built; SKEL-FIX-B042-PACE (row 5853): new Ravi take speed 115, pace 5.05 syl/s speech-only -35dBFS d=0.05 (9 hand syl), onset 283.998, gaps in/out 0.650/0.650; ring peaks 284.44/285.62 predate this take, VERIFY-B042 sync census to re-check",
+    "timing": {
+     "src": [
+      292.733171,
+      295.487088
+     ],
+     "follow": {
+      "clip_id": "voice-b042",
+      "tail_s": 0.683917
+     }
+    },
+    "src": "plans/context/units/unit-04/TRANSCRIPT_LOCKED.md#B042",
+    "clips": [
+     {
+      "id": "voice-b042",
+      "asset": "ravi-b042",
+      "gain": 0.7236,
+      "why": "B042 line, Ravi placeholder, SKEL-FIX-B042-PACE: clip pinned so speech onset 283.998 = B041 speech end 283.348 + 0.650 gap; B043 onset 286.684 = B042 speech end 286.034 + 0.650. Gain = -1 dB rule.",
+      "voices": {
+       "hadi": null,
+       "ravi": "ravi-b042",
+       "previous": null
+      },
+      "at": 0.06,
+      "markers": [
+       {
+        "id": "B042.w01",
+        "word": "Look",
+        "offset_s": 0.0
+       },
+       {
+        "id": "B042.w02",
+        "word": "at",
+        "offset_s": 0.16
+       },
+       {
+        "id": "B042.w03",
+        "word": "the",
+        "offset_s": 0.24
+       },
+       {
+        "id": "B042.w04",
+        "word": "houseboat",
+        "offset_s": 0.4
+       },
+       {
+        "id": "B042.w05",
+        "word": "and",
+        "offset_s": 1.02
+       },
+       {
+        "id": "B042.w06",
+        "word": "the",
+        "offset_s": 1.48
+       },
+       {
+        "id": "B042.w07",
+        "word": "cutter.",
+        "offset_s": 1.68
+       }
+      ]
+     }
+    ],
+    "signals": {
+     "pulse-houseboat-b042": {
+      "type": "pulse",
+      "at": {
+       "beat": "B042",
+       "word_id": "B042.w04",
+       "offset_s": 0.145013
+      },
+      "amount": 0.1,
+      "attack": 0.15,
+      "release": 0.2,
+      "mention": "B042 \"houseboat\" (HOUSE /h/ aspiration onset) stressed onset 284.0897 on the voice clock of this file (voice-b042 @283.464687 + file 0.625s ±10 ms, 5 ms Hann scan of placed B042_ravi.wav, both voice modes, hadi null; rows 6166/6170; ASR word ID only)",
+      "sync": "peak = at+attack = 284.0697 = onset -20 ms (row 6170, retimed +0.0947 from -114.7 ms); ring r 4->11px + alpha envelope, one pulse per mention, peaks 1.20s apart"
+     },
+     "pulse-cutter-b042": {
+      "type": "pulse",
+      "at": {
+       "beat": "B042",
+       "word_id": "B042.w07",
+       "offset_s": 0.065013
+      },
+      "amount": 0.1,
+      "attack": 0.15,
+      "release": 0.2,
+      "mention": "B042 \"cutter\" (CUT /k/ burst after closure 1.757-1.822) stressed onset 285.2897 on the voice clock of this file (voice-b042 @283.464687 + file 1.825s ±3 ms, 5 ms Hann scan of placed B042_ravi.wav, both voice modes, hadi null; rows 6166/6170; ASR word ID only)",
+      "sync": "peak = at+attack = 285.2697 = onset -20 ms (row 6170, retimed +0.1147 from -134.7 ms); ring r 4->11px + alpha envelope, one pulse per mention, peaks 1.20s apart"
+     }
+    }
+   },
+   {
+    "id": "B043",
+    "arc": "ARC-4",
+    "written": {
+     "narration": "This cutter patrols the coast. On our map, it comes close to the houseboat in size, history, and speed.",
+     "caption": "This cutter patrols the coast. On our map, it comes close to the houseboat in size, history, and speed."
+    },
+    "visual": {
+     "layers": [
+      {
+       "layer": "b036-world",
+       "why": "LAYER-B043-1 (row 3133) background/space: the shared tray/room 3D space holds through B043 under the selected-pair flower, camera still, no skeleton black; cutter glides along the tray front rim in this space (approved Unit 4 PDF panels P11/P12; plans/context/B043.md:20 UNIT anchor; plans/context/b041-045.style.md:6 camera fixed through B045); AUDIO-BASE-100 still pending (Hadi ears owed 46354/19720/45051/34787) so staging only, no live promotion"
+      },
+      {
+       "layer": "b039-map-halo",
+       "why": "LAYER-B043-1 (row 3133): cream halos (248,231,198) under the 13 ink rays hold through B043, selected houseboat+cutter pair lit green over them, other rays dimmed (approved Unit 4 PDF panels P11/P12 selected-pair flower stays lit; plans/context/b041-045.style.md:7-9 ray ink/halo + selection colour + dimming)"
+      },
+      {
+       "layer": "b039-map",
+       "why": "UPDF-APPLY-U04-B043: settled selected-pair 13-arrow flower holds (EXEC-B042 end state), black skeleton card removed; LAYER-B043-1 (row 3133): background/space declaration completed above it (b036-world + b039-map-halo), picture/timing unchanged"
+      }
+     ],
+     "camera": {
+      "track": [
+       {
+        "at": [
+         "@B043",
+         0
+        ],
+        "pose": "inherited",
+        "hold": true,
+        "why": "LAYER-B043-3 (row 3135) camera: one static pose key at beat entry, pose inherited, hold true, no interpolation and no camera-move key inside B043 - camera still in P11 while the cutter glides along the tray front rim, camera held in P12 while the toys rest side by side and the arrow-tip glow carries 'close'; only assets animate, no coordinate strip in B043 (approved Unit 4 PDF panels P11/P12; plans/context/B043.md:20 UNIT anchor, :302 DECIDED camera; plans/context/b041-045.style.md:6 camera fixed through B045); AUDIO-BASE-100 still pending (Hadi ears owed 46354/19720/45051/34787) so staging only, no live promotion",
+        "src": "plans/context/units/unit-04/desc_v7.json panels 11-12 (approved Unit 4 v7, plans/context/units/unit-04/APPROVED.md) + plans/context/B043.md:20,302 + plans/context/b041-045.style.md:6"
+       }
+      ]
+     },
+     "pulses": [
+      {
+       "mention": "map",
+       "object": "b039-map leader-houseboat/leader-cutter",
+       "pulse": "none",
+       "why": "LAYER-B043-4 (row 3136) pulses: no separate 'map' pulse - on 'On our map' the dashed leaders appear from the houseboat/cutter tags down to the two toys (P12), tying the tray pair to the held selected-pair flower; that appearance is the cue, a whole-map pulse would compete with it and re-cue the settled selection | U4-E17 (Hadi 21:18): stand-in deleted; the existing b039-map fan arrows (ray/tipdot/leader houseboat+cutter) carry it.",
+       "src": "plans/context/units/unit-04/desc_v7.json panels 11-12 (approved Unit 4 v7, plans/context/units/unit-04/APPROVED.md) + plans/context/B043.md:20 (P12 dashed lines up to their tags, camera held)"
+      },
+      {
+       "mention": "size",
+       "object": "b039-map tipdot-houseboat/tipdot-cutter",
+       "pulse": "none",
+       "why": "LAYER-B043-4 (row 3136) pulses: 'size' is cued by the first b043-tip-glow lighting of both selected arrow tips where they almost touch (P12: close in size, history and speed), one cue per mention and never two at once, no coordinate strip in B043; no separate pulse signal is added on top of the glow. Word-onset sync/spacing of the size/history/speed trio against the current take is VERIFY-owed (cut onsets were >=0.5 s apart, plans/context/B043.md aud.pulse_sync; AUDIO-BASE-100 ears still owed), staging only | U4-E17 (Hadi 21:18): stand-in deleted; the existing b039-map fan arrows (ray/tipdot/leader houseboat+cutter) carry it.",
+       "src": "plans/context/units/unit-04/desc_v7.json panels 11-12 (approved Unit 4 v7, plans/context/units/unit-04/APPROVED.md) + plans/context/B043.md:20,237 aud.pulse_sync (strip superseded by P12 tip glow, bracket first in B045 P14)"
+      },
+      {
+       "mention": "history",
+       "object": "b039-map tipdot-houseboat/tipdot-cutter",
+       "pulse": "none",
+       "why": "LAYER-B043-4 (row 3136) pulses: 'history' is cued by the second b043-tip-glow lighting in turn, same both-tips glow as 'size' so the pair reads close on this axis too; sequential with size/speed, never simultaneous, no separate pulse signal. Sync/spacing VERIFY-owed as on 'size' | U4-E17 (Hadi 21:18): stand-in deleted; the existing b039-map fan arrows (ray/tipdot/leader houseboat+cutter) carry it.",
+       "src": "plans/context/units/unit-04/desc_v7.json panels 11-12 (approved Unit 4 v7, plans/context/units/unit-04/APPROVED.md) + plans/context/B043.md:20,237 aud.pulse_sync"
+      },
+      {
+       "mention": "speed",
+       "object": "b039-map tipdot-houseboat/tipdot-cutter",
+       "pulse": "none",
+       "why": "LAYER-B043-4 (row 3136) pulses: 'speed' is cued by the third b043-tip-glow lighting in turn, completing size/history/speed on both arrow tips before B044 asks where purpose shows up; sequential, never simultaneous, no separate pulse signal. Sync/spacing VERIFY-owed as on 'size' | U4-E17 (Hadi 21:18): stand-in deleted; the existing b039-map fan arrows (ray/tipdot/leader houseboat+cutter) carry it.",
+       "src": "plans/context/units/unit-04/desc_v7.json panels 11-12 (approved Unit 4 v7, plans/context/units/unit-04/APPROVED.md) + plans/context/B043.md:20,237 aud.pulse_sync"
+      }
+     ],
+     "keep_legacy_picture": true,
+     "keep_reason": "U4 v7 P11-P12 + W23 fix: boat pair shrunk to panel tray scale (houseboat 150x100@(625,535) visible ~118px teal-cream, cutter 170x113 glide 865->800 visible ~140px), wake/leaders/tip-glow retargeted to new boxes/tips. Awaiting G6."
+    },
+    "built": {
+     "job": "UPDF-APPLY-U04-B043 row 11151",
+     "source": "plans/context/units/unit-04 panels_v5 p11/p12 (Hadi stamp 2026-12-13 02:46 v4, art unchanged v5) + desc_v5.json",
+     "maturity": "apply-picture",
+     "next": "VERIFY by a different worker vs P11/P12; B044 home cue row 11161"
+    },
+    "timing": {
+     "src": [
+      295.487088,
+      300.963484
+     ],
+     "follow": {
+      "clip_id": "voice-b043",
+      "tail_s": 0.176396
+     }
+    },
+    "src": "plans/context/units/unit-04/TRANSCRIPT_LOCKED.md#B043",
+    "clips": [
+     {
+      "id": "voice-b043",
+      "asset": "ravi-b043",
+      "gain": 0.7456,
+      "why": "B043 line, Ravi placeholder, SKEL-FIX-B043: new Ravi TTS take (speed 132, same final_script words, not time-stretched), clip at beat start shifted earlier so gap after B042 speech <=0.8 s. Gain = -1 dB rule.",
+      "voices": {
+       "hadi": null,
+       "ravi": "ravi-b043",
+       "previous": null
+      },
+      "at": 0.0
+     }
+    ]
+   },
+   {
+    "id": "B044",
+    "arc": "ARC-4",
+    "written": {
+     "narration": "But the houseboat was designed to be a home. Where does that purpose show up?",
+     "caption": "But the houseboat was designed to be a home. Where does that purpose show up?"
+    },
+    "visual": {
+     "layers": [
+      {
+       "layer": "b039-map",
+       "why": "UPDF-APPLY-U04-B044: settled selected-pair 13-arrow flower holds behind the pair, skeleton caption removed"
+      }
+     ],
+     "keep_legacy_picture": true,
+     "keep_reason": "U4 v7 P13 + W23 keep-reject fix: pair shrunk to panel scale (home 160x107@(615,505), cutter 170x113@(800,515)), home-glow shrunk inside cabin (90x56@(675,545), opacity max .55, off cutter tag). Awaiting G6."
+    },
+    "built": {
+     "job": "UPDF-APPLY-U04-B044 row 11161",
+     "source": "plans/context/units/unit-04 panels_v5 p13 (Hadi stamp 2026-12-13 02:46 v4, art unchanged v5) + desc_v5.json + ASSET-U04-HOUSEBOAT-HOME row 13158",
+     "maturity": "apply-picture",
+     "next": "VERIFY by a different worker vs P13; B045 moves row 11171"
+    },
+    "timing": {
+     "src": [
+      300.963484,
+      305.921984
+     ],
+     "pause_after_s": 1.3,
+     "follow": {
+      "clip_id": "voice-b044",
+      "tail_s": 0.7185
+     }
+    },
+    "src": "plans/context/units/unit-04/TRANSCRIPT_LOCKED.md#B044",
+    "clips": [
+     {
+      "id": "voice-b044",
+      "asset": "ravi-b044",
+      "gain": 0.975,
+      "why": "B044 line, Ravi placeholder, SKEL-FIX-B044: new Ravi TTS take (speed 125, same final_script words, not time-stretched), clip at beat start shifted earlier so gap after B043 speech <=0.8 s. Gain = -1 dB rule. TX-U04-LOCK (row 9551, 2026-12-13): new Ravi TTS take of the LOCKED words (speed 120, not time-stretched, lead/trail 0 at -35 dBFS), 4.308500 s, 18 syl, pace 4.962 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match (faster-whisper small.en). src: plans/context/units/unit-04/TRANSCRIPT_LOCKED.md (Hadi locked Unit 4 transcript 2026-12-12 21:03 EST).",
+      "voices": {
+       "hadi": null,
+       "ravi": "ravi-b044",
+       "previous": null
+      },
+      "at": 0.0
+     }
+    ]
+   },
+   {
+    "id": "B045",
+    "arc": "ARC-4",
+    "written": {
+     "narration": "Move it this way, and its size changes. This way changes its history. Lift it, and its speed changes.",
+     "caption": "Move it this way, and its size changes. This way changes its history. Lift it, and its speed changes."
+    },
+    "visual": {
+     "layers": [
+      {
+       "layer": "b039-map",
+       "why": "LAYER-B045-2 (row 3146) main asset: settled selected-pair 13-arrow flower (houseboat+cutter green, others dimmed) holds behind the tray through B045, camera fixed; node b039-map in b036-040.json (never edited here), continuous from B044. approved Unit 4 PDF v7 panels P14/P15 govern (plans/context/B045.md UNIT anchor; plans/context/units/unit-04/APPROVED.md, Hadi 2026-12-14 03:44 EST 100%); picture built by UPDF-APPLY-U04-B045 row 11171, landed staging 961fcc6, reviewed effective yes; plans/context/b041-045.style.md:6. Owed, not claimed here: houseboat/cutter tag placement row 30025 FILM-U04-TAGS-V7 parked behind AUDIO-BASE-100. AUDIO-BASE-100 still pending (Hadi ears owed 46354/19720/45051/34787) so staging only, no live promotion"
+      },
+      {
+       "layer": "b045-coords",
+       "why": "LAYER-B045-2 (row 3146) main asset: handwritten bracket [ size, history, speed ] below the green tags, kept through the three moves (P14/P15). approved Unit 4 PDF v7 panels P14/P15 govern (plans/context/B045.md UNIT anchor; plans/context/units/unit-04/APPROVED.md, Hadi 2026-12-14 03:44 EST 100%); picture built by UPDF-APPLY-U04-B045 row 11171, landed staging 961fcc6, reviewed effective yes"
+      }
+     ],
+     "camera": {
+      "track": [
+       {
+        "at": [
+         "@B045",
+         0
+        ],
+        "pose": "inherited",
+        "hold": true,
+        "why": "LAYER-B045-3 (row 3147) camera: camera HELD for all of B045, one static pose key inherited at B045 entry from the B044 orbit-end tray framing, no interpolation and no camera-move key inside B045; only the houseboat acts the three moves (size slide, history slide, speed lift, returning between) while the selected-pair flower, tray axes, ghosts and bracket hold in the same framing (approved Unit 4 PDF v7 panels P14/P15; plans/context/B045.md UNIT anchor + HADI camera fixed, no camera move, only the houseboat moves; plans/context/b041-045.style.md:6 camera fixed through B045). AUDIO-BASE-100 still pending (Hadi ears owed 46354/19720/45051/34787) so staging only, no live promotion",
+        "src": "plans/context/units/unit-04/desc_v7.json panels 14-15 (approved Unit 4 v7, plans/context/units/unit-04/APPROVED.md, Hadi 2026-12-14 03:44 EST 100%) + plans/context/B045.md UNIT anchor, HADI (Hadi 2026-12-11 10:21 camera fixed) + plans/context/b041-045.style.md:6"
+       }
+      ]
+     },
+     "pulses": [],
+     "keep_legacy_picture": true,
+     "keep_reason": "U4 v7 P14-P15 + W23 keep-reject fix: handwritten Size (1140,480) / History (860,380) / SPEED (712,398) labels from existing asset-u04-tray-axes, ghosts at slide ends (880,455 s.62 / 790,385 s.55) held through P14, lift raised to (590,235) s1.45 with dashed drop x700 to ring + tray ghost; unlabelled speed tray arrow removed. Awaiting G6."
+    },
+    "built": {
+     "job": "UPDF-APPLY-U04-B045 row 11171",
+     "source": "plans/context/units/unit-04 panels_v5 p14+p15 (Hadi stamp 2026-12-13 02:46 v4, art unchanged v5) + desc_v5.json",
+     "maturity": "apply-picture",
+     "next": "VERIFY by a different worker vs P14/P15"
+    },
+    "timing": {
+     "src": [
+      305.921984,
+      311.896067
+     ],
+     "follow": {
+      "clip_id": "voice-b045",
+      "tail_s": 0.654083
+     }
+    },
+    "src": "plans/context/units/unit-04/TRANSCRIPT_LOCKED.md#B045",
+    "clips": [
+     {
+      "id": "voice-b045",
+      "asset": "ravi-b045",
+      "gain": 0.7161,
+      "why": "B045 line, Ravi placeholder, SKEL-FIX-B045-PACE: new Ravi TTS take (speed 134, same final_script words, not time-stretched), clip centred between fixed B044 speech end 295.555167 and B046 onset 301.399583 so gaps balance 0.260/0.260 s (0.650 each unreachable with the slower in-band take). Gain = -1 dB rule. SKEL-FIX-B045-GAPS (row 5931, 2026-12-12): clip moved +0.389833 s to [296.205167, 301.52925] so gaps B044->B045 and B045->B046 are 0.650/0.650 s (-35 dBFS d=0.05); B046+ shifted +0.779667 s across later fragments. No re-take, no stretch.",
+      "voices": {
+       "hadi": null,
+       "ravi": "ravi-b045",
+       "previous": null
+      },
+      "at": 0.0
+     }
+    ]
+   }
+  ],
+  "title": "Houseboat and cutter: where does purpose show up?",
+  "src": "U4 APPROVED v7 p4-p5 P10-P15",
+  "visual": {
+   "nodes": [
+    {
+     "id": "u4-s3-carry-vignette",
+     "type": "group",
+     "box": [
+      0,
+      0,
+      1280,
+      720
+     ],
+     "time": [
+      0,
+      "@scene_end"
+     ],
+     "style": {
+      "background": "radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 58%, rgba(24,38,44,0.55) 100%)",
+      "pointerEvents": "none"
+     },
+     "tracks": {
+      "opacity": [
+       [
+        0,
+        0
+       ],
+       [
+        [
+         "@scene_first",
+         0.6
+        ],
+        0.2
+       ],
+       [
+        [
+         "@scene_last",
+         "beat_end",
+         -0.600083
+        ],
+        0.2
+       ],
+       [
+        "@scene_end",
+        0
+       ]
+      ]
+     },
+     "why": "Scene-long carry: one held edge grade across B042, B043, B044, B045 so the kept legacy picture reads as one camera setup (houseboat and cutter; where does purpose show up?); centre 58% fully transparent, nothing over the action, fades in/out at the scene edges only.",
+     "children": [],
+     "src": "U4 APPROVED v7 p4-p5 P10-P15"
+    },
+    {
+     "id": "u4-s3-join-glow",
+     "type": "group",
+     "box": [
+      440,
+      200,
+      400,
+      300
+     ],
+     "time": [
+      0,
+      "@scene_end"
+     ],
+     "style": {
+      "background": "radial-gradient(ellipse at 50% 50%, rgba(150,220,190,0.50) 0%, rgba(0,0,0,0) 70%)",
+      "pointerEvents": "none"
+     },
+     "tracks": {
+      "opacity": {
+       "$joins": [
+        [
+         -0.35,
+         0
+        ],
+        [
+         0,
+         0.18
+        ],
+        [
+         0.35,
+         0
+        ]
+       ],
+       "initial": [
+        [
+         0,
+         0
+        ]
+       ]
+      }
+     },
+     "why": "Beat-join carry span: a faint glow at the scene's continuity anchor pulses only across each internal beat join (+/-0.35 s, peak track opacity 0.18 over a 0.50-alpha gradient (effective ~0.09)), tying the beats' kept pictures together without adding imagery, labels or a second copy of any cast/readout element.",
+     "children": [],
+     "src": "U4 APPROVED v7 p4-p5 P10-P15"
+    },
+    {
+     "id": "u4-s3-edge-transition",
+     "type": "group",
+     "box": [
+      0,
+      0,
+      1280,
+      720
+     ],
+     "time": [
+      0,
+      "@scene_end"
+     ],
+     "style": {
+      "background": "rgba(24,38,44,0.55)",
+      "pointerEvents": "none"
+     },
+     "tracks": {
+      "opacity": [
+       [
+        0,
+        0.06
+       ],
+       [
+        [
+         "@scene_first",
+         0.5
+        ],
+        0
+       ],
+       [
+        [
+         "@scene_last",
+         "beat_end",
+         -0.500083
+        ],
+        0
+       ],
+       [
+        "@scene_end",
+        0.06
+       ]
+      ]
+     },
+     "why": "Scene-edge transition: a 0.06-opacity dip to the unit colour over the first/last 0.5 s, matched by the neighbouring scene's edge node, so the join is a soft hand-over rather than a look jump; strength set by how much the camera/idea actually changes at this scene's edges (held setups get the weakest dip).",
+     "children": [],
+     "src": "U4 APPROVED v7 p4-p5 P10-P15"
+    }
+   ]
+  }
+ }
+]

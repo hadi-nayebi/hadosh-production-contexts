@@ -1,0 +1,6959 @@
+{
+ "units": [
+  {
+   "id": "U05",
+   "name": "Inside the computer: boatness and house",
+   "purpose": "In concept space, recall the workshop maps, find what the boat arrows share (boatness), and read the steps off its tip: house (houseboat) and patrol (cutter), then the house cluster and its own local properties (area, age, materials).",
+   "serves_objective": "Shows that shared meaning is a direction and differences are small steps toward other concepts.",
+   "beats": [
+    "B049",
+    "B072"
+   ],
+   "theme_rules": {
+    "motion_style": "calm, precise vector motion: origin moves back, shafts line up, copies of steps travel to the common origin",
+    "entrance_ease": "smooth ease-in-out (no bounce in concept space)",
+    "camera": "slow orbit/pull-back in dark space; dives toward clusters and pulls back",
+    "look": "dark vector space, coloured line arrows, axis labels, wireframe vessel icons, house sprites, framed workshop photo insets (B049)",
+    "build_class": "3D-simple + photo insets",
+    "emphasis": "pulse on spoken mention (see story.emphasis_rule)"
+   },
+   "scope": "polish pass (0:00–9:23.833)",
+   "draft": "needs Hadi (theme_rules partly from ChatGPT motion text / REBUILD_PLAN classes; purposes are Muse's reading)",
+   "beats_planned": [
+    "B049",
+    "B072"
+   ],
+   "status": "Hadi 09:02: removed for rebuild from ChatGPT's original assets (matched to the cut).",
+   "visual_story": {
+    "objective": "Inside the computer, the workshop properties become glowing directions from one origin; shared meaning = one direction (boatness), differences = small steps (house, patrol) that open their own local maps.",
+    "camera": [
+     {
+      "beats": "B049-B050",
+      "cut_time": "308-325 s",
+      "move": "fixed on floating prints in void",
+      "why": "recall before transform"
+     },
+     {
+      "beats": "B051-B056",
+      "cut_time": "325-363 s",
+      "move": "slow orbit around glowing origin, then slide to side view; bundle lines up",
+      "why": "reveal directions and their shared heading"
+     },
+     {
+      "beats": "B057-B066",
+      "cut_time": "363-435 s",
+      "move": "orbit + regroup; follow step copy to origin; dive into house tip",
+      "why": "steps as directions; zoom opens local map"
+     },
+     {
+      "beats": "B067-B077",
+      "cut_time": "435-513 s",
+      "move": "pull back, re-orbit, fans open",
+      "why": "zoom out to concept-level view, hand-off to U06"
+     }
+    ],
+    "spaces": [
+     "dark void (near-black, faint vignette) = concept space inside the computer",
+     "local house map inside the house cluster (B065-B068)"
+    ],
+    "look": {
+     "background": "near-black void, subtle radial falloff (cut frames 330-480 s)",
+     "arrows": "thin glowing coloured 3D shafts with cone heads, soft additive glow; palette pink, violet, teal, yellow, green, blue by group (identities.py)",
+     "origin": "glowing white-yellow point with halo",
+     "labels": "small light sans labels with thin leader lines; group names coloured to match arrows",
+     "objects": "wireframe vessels (computer/fleet), ceramic house sprites (computer/ceramics)",
+     "no": "no beige stage, no brown arrows, no slates, no plaques"
+    },
+    "motifs": [
+     "photograph/print recall of workshop maps (B049)",
+     "boatness = long bundle of aligned shafts with label above (planted B055)",
+     "step from a tip, copied back to origin (B062-B063, B073-B074)",
+     "zoom into a tip opens a local map (house)",
+     "material progression: inside computer = wireframes/glow"
+    ],
+    "beats": [
+     {
+      "id": "B049",
+      "picture": "workshop 2D radial map shown again as a film-strip print floating in the dark void (recall the photograph)",
+      "camera": "fixed",
+      "assets": [
+       "section-zero/assets-intake/radial/Radial-map-snapshot.png",
+       "section-zero/assets-intake/radial/pins.json",
+       "section-zero/assets-intake/computer/Computer-void-start.png"
+      ],
+      "why": "recall the workshop map before leaving it; same data now inside the computer",
+      "cut_time": "~308-316 s (PLN; frames not on sheet: unverified)"
+     },
+     {
+      "id": "B050",
+      "picture": "second print: the 3D radial snapshot (speed lifted as third axis)",
+      "camera": "fixed",
+      "assets": [
+       "section-zero/assets-intake/computer/Radial-3D-snapshot.png"
+      ],
+      "why": "third number = third axis; bridge from tray to concept space",
+      "cut_time": "~316-325 s (unverified frame)"
+     },
+     {
+      "id": "B051",
+      "picture": "glowing coloured 3D arrows (pink/violet/teal/yellow/green, 13 boats) from one glowing origin in dark void",
+      "camera": "slow orbit around origin",
+      "assets": [
+       "section-zero/assets-intake/computer/world.json",
+       "section-zero/assets-intake/computer/pins.json",
+       "section-zero/assets-intake/computer/projected-pair.json",
+       "section-zero/assets-intake/computer/identities.py"
+      ],
+      "why": "same three properties, now as directions in concept space",
+      "cut_time": "330 s frame c2_330"
+     },
+     {
+      "id": "B052",
+      "picture": "tips stay, origin/shafts move back",
+      "camera": "slow orbit continues",
+      "assets": [
+       "section-zero/assets-intake/computer/world.json",
+       "section-zero/assets-intake/computer/pins.json",
+       "section-zero/assets-intake/computer/projected-pair.json",
+       "section-zero/assets-intake/computer/identities.py",
+       "section-zero/assets-intake/computer/reveal.py"
+      ],
+      "why": "show that moving the origin keeps the tips: directions, not dots",
+      "cut_time": "~333-340 s (unverified)"
+     },
+     {
+      "id": "B053",
+      "picture": "same arrows seen from the side; tips spread",
+      "camera": "slide to side view",
+      "assets": [
+       "section-zero/assets-intake/computer/world.json",
+       "section-zero/assets-intake/computer/pins.json",
+       "section-zero/assets-intake/computer/projected-pair.json",
+       "section-zero/assets-intake/computer/identities.py"
+      ],
+      "why": "side view reveals arrows share one general direction",
+      "cut_time": "unverified"
+     },
+     {
+      "id": "B054",
+      "picture": "from the side the far-apart arrowheads are close",
+      "camera": "side view hold",
+      "assets": [
+       "section-zero/assets-intake/computer/world.json",
+       "section-zero/assets-intake/computer/pins.json",
+       "section-zero/assets-intake/computer/projected-pair.json",
+       "section-zero/assets-intake/computer/identities.py"
+      ],
+      "why": "contrast with workshop tile where they looked far apart",
+      "cut_time": "unverified"
+     },
+     {
+      "id": "B055",
+      "picture": "middle arrow = average, labelled 'boatness'; long bundle of shafts lining up",
+      "camera": "side view, bundle runs left→right",
+      "assets": [
+       "section-zero/assets-intake/computer/world.json",
+       "section-zero/assets-intake/computer/pins.json",
+       "section-zero/assets-intake/computer/projected-pair.json",
+       "section-zero/assets-intake/computer/identities.py"
+      ],
+      "why": "name the shared direction (plant 'boatness, a word you rarely hear')",
+      "cut_time": "360 s frame c2_360"
+     },
+     {
+      "id": "B056",
+      "picture": "shafts line up along boatness; 5 wireframe boats in a row above the bundle",
+      "camera": "hold/slow drift",
+      "assets": [
+       "section-zero/assets-intake/computer/world.json",
+       "section-zero/assets-intake/computer/pins.json",
+       "section-zero/assets-intake/computer/projected-pair.json",
+       "section-zero/assets-intake/computer/identities.py",
+       "section-zero/assets-intake/computer/fleet/canoe.png",
+       "section-zero/assets-intake/computer/fleet/kayak.png",
+       "section-zero/assets-intake/computer/fleet/longship.png",
+       "section-zero/assets-intake/computer/fleet/tugboat.png",
+       "section-zero/assets-intake/computer/fleet/yacht.png"
+      ],
+      "why": "pattern of the boats sits along boatness; wireframe = inside-computer material",
+      "cut_time": "360 s frame c2_360 (which 5 fleet PNGs: unverified)"
+     },
+     {
+      "id": "B057",
+      "picture": "workshop-map limit: houseboat vs cutter called out among the arrows",
+      "camera": "unverified",
+      "assets": [
+       "section-zero/assets-intake/computer/world.json",
+       "section-zero/assets-intake/computer/pins.json",
+       "section-zero/assets-intake/computer/projected-pair.json",
+       "section-zero/assets-intake/computer/identities.py",
+       "section-zero/assets-intake/computer/ceramics/houseboat.png"
+      ],
+      "why": "set up the two boats the map could not separate",
+      "cut_time": "unverified"
+     },
+     {
+      "id": "B058",
+      "picture": "houseboat (home) vs cutter (patrol) contrasted",
+      "camera": "unverified",
+      "assets": [
+       "section-zero/assets-intake/computer/world.json",
+       "section-zero/assets-intake/computer/pins.json",
+       "section-zero/assets-intake/computer/projected-pair.json",
+       "section-zero/assets-intake/computer/identities.py"
+      ],
+      "why": "purpose is a property the map lacked",
+      "cut_time": "unverified"
+     },
+     {
+      "id": "B059",
+      "picture": "more properties possible; arrows keep same look",
+      "camera": "unverified",
+      "assets": [
+       "section-zero/assets-intake/computer/world.json",
+       "section-zero/assets-intake/computer/pins.json",
+       "section-zero/assets-intake/computer/projected-pair.json",
+       "section-zero/assets-intake/computer/identities.py"
+      ],
+      "why": "bridge to choosing a different view",
+      "cut_time": "unverified"
+     },
+     {
+      "id": "B060",
+      "picture": "arrows regrouped by purpose: Patrol (blue: cutter, longship, trireme), Sport (pink: canoe, kayak, runabout, speedboat, yacht), Transport (green: carrack, coracle, galleon, hovercraft), Staying aboard (yellow: houseboat, cruise ship); column lists with leader lines",
+      "camera": "orbit + regroup, names dissolve",
+      "assets": [
+       "section-zero/assets-intake/computer/world.json",
+       "section-zero/assets-intake/computer/pins.json",
+       "section-zero/assets-intake/computer/projected-pair.json",
+       "section-zero/assets-intake/computer/identities.py",
+       "section-zero/assets-intake/computer/purpose_return.py"
+      ],
+      "why": "a different view of the same space: group by purpose",
+      "cut_time": "400 s frame c2_400"
+     },
+     {
+      "id": "B061",
+      "picture": "purpose groups held; some carry goods, others sport/patrol",
+      "camera": "hold",
+      "assets": [
+       "section-zero/assets-intake/computer/world.json",
+       "section-zero/assets-intake/computer/pins.json",
+       "section-zero/assets-intake/computer/projected-pair.json",
+       "section-zero/assets-intake/computer/identities.py"
+      ],
+      "why": "read groups",
+      "cut_time": "unverified"
+     },
+     {
+      "id": "B062",
+      "picture": "small step from tip of boatness to houseboat highlighted",
+      "camera": "zoom toward houseboat tip",
+      "assets": [
+       "section-zero/assets-intake/computer/world.json",
+       "section-zero/assets-intake/computer/pins.json",
+       "section-zero/assets-intake/computer/projected-pair.json",
+       "section-zero/assets-intake/computer/identities.py"
+      ],
+      "why": "differences are small steps",
+      "cut_time": "unverified"
+     },
+     {
+      "id": "B063",
+      "picture": "copy of the step slides back to common origin",
+      "camera": "follow copy to origin",
+      "assets": [
+       "section-zero/assets-intake/computer/world.json",
+       "section-zero/assets-intake/computer/pins.json",
+       "section-zero/assets-intake/computer/projected-pair.json",
+       "section-zero/assets-intake/computer/identities.py",
+       "section-zero/assets-intake/computer/direction_details.py"
+      ],
+      "why": "steps are directions too, comparable from one origin",
+      "cut_time": "unverified"
+     },
+     {
+      "id": "B064",
+      "picture": "step points toward 'house'",
+      "camera": "hold",
+      "assets": [
+       "section-zero/assets-intake/computer/world.json",
+       "section-zero/assets-intake/computer/pins.json",
+       "section-zero/assets-intake/computer/projected-pair.json",
+       "section-zero/assets-intake/computer/identities.py"
+      ],
+      "why": "the step = idea of a house",
+      "cut_time": "unverified"
+     },
+     {
+      "id": "B065",
+      "picture": "house arrow resolves into a cluster of arrows",
+      "camera": "dive toward house tip",
+      "assets": [
+       "section-zero/assets-intake/computer/world.json",
+       "section-zero/assets-intake/computer/pins.json",
+       "section-zero/assets-intake/computer/projected-pair.json",
+       "section-zero/assets-intake/computer/identities.py",
+       "section-zero/assets-intake/computer/home_space.py"
+      ],
+      "why": "zoom into a concept reveals its own local map",
+      "cut_time": "unverified"
+     },
+     {
+      "id": "B066",
+      "picture": "local house map: ceramic timber cabin '48 sq m, 75 yr' left, stone manor '284 sq m, 135 yr' top right, axis 'floor area (sq m)', warm yellow arrows from glowing origin",
+      "camera": "hold inside house cluster",
+      "assets": [
+       "section-zero/assets-intake/computer/world.json",
+       "section-zero/assets-intake/computer/pins.json",
+       "section-zero/assets-intake/computer/projected-pair.json",
+       "section-zero/assets-intake/computer/identities.py",
+       "section-zero/assets-intake/computer/ceramics/timber-cabin.png",
+       "section-zero/assets-intake/computer/ceramics/stone-manor.png",
+       "section-zero/assets-intake/computer/home_space.py"
+      ],
+      "why": "local map again with its own properties",
+      "cut_time": "440 s frame c2_440"
+     },
+     {
+      "id": "B067",
+      "picture": "asks for third house property (after speed for boats)",
+      "camera": "unverified",
+      "assets": [
+       "section-zero/assets-intake/computer/home_space.py"
+      ],
+      "why": "parallel to speed lift",
+      "cut_time": "unverified"
+     },
+     {
+      "id": "B068",
+      "picture": "material dots wood/brick/stone sorted by price/age; age/material-cost axes",
+      "camera": "unverified",
+      "assets": [
+       "section-zero/assets-intake/computer/home_space.py"
+      ],
+      "why": "materials as a local axis",
+      "cut_time": "unverified"
+     },
+     {
+      "id": "B071",
+      "picture": "homes' arrows draw together again",
+      "camera": "pull back",
+      "assets": [
+       "section-zero/assets-intake/computer/world.json",
+       "section-zero/assets-intake/computer/pins.json",
+       "section-zero/assets-intake/computer/projected-pair.json",
+       "section-zero/assets-intake/computer/identities.py"
+      ],
+      "why": "from far, homes merge into 'house'",
+      "cut_time": "unverified"
+     },
+     {
+      "id": "B072",
+      "picture": "individual homes almost overlap",
+      "camera": "pull back hold",
+      "assets": [
+       "section-zero/assets-intake/computer/world.json",
+       "section-zero/assets-intake/computer/pins.json",
+       "section-zero/assets-intake/computer/projected-pair.json",
+       "section-zero/assets-intake/computer/identities.py"
+      ],
+      "why": "one direction = house",
+      "cut_time": "unverified"
+     },
+     {
+      "id": "B073",
+      "picture": "cutter's step points a different way (patrol); multicolour step arrows from origin",
+      "camera": "re-orbit",
+      "assets": [
+       "section-zero/assets-intake/computer/world.json",
+       "section-zero/assets-intake/computer/pins.json",
+       "section-zero/assets-intake/computer/projected-pair.json",
+       "section-zero/assets-intake/computer/identities.py"
+      ],
+      "why": "second example of a step",
+      "cut_time": "480 s frame c2_480 (beat mapping unverified)"
+     },
+     {
+      "id": "B074",
+      "picture": "cutter step at the same origin points toward patrol",
+      "camera": "hold",
+      "assets": [
+       "section-zero/assets-intake/computer/world.json",
+       "section-zero/assets-intake/computer/pins.json",
+       "section-zero/assets-intake/computer/projected-pair.json",
+       "section-zero/assets-intake/computer/identities.py"
+      ],
+      "why": "steps comparable at one origin",
+      "cut_time": "~480 s (unverified)"
+     },
+     {
+      "id": "B075",
+      "picture": "other boats' steps: sport, transport…",
+      "camera": "unverified",
+      "assets": [
+       "section-zero/assets-intake/computer/world.json",
+       "section-zero/assets-intake/computer/pins.json",
+       "section-zero/assets-intake/computer/projected-pair.json",
+       "section-zero/assets-intake/computer/identities.py"
+      ],
+      "why": "generalise steps",
+      "cut_time": "unverified"
+     },
+     {
+      "id": "B075.1",
+      "picture": "smaller directions inside one category",
+      "camera": "unverified",
+      "assets": [
+       "section-zero/assets-intake/computer/world.json",
+       "section-zero/assets-intake/computer/pins.json",
+       "section-zero/assets-intake/computer/projected-pair.json",
+       "section-zero/assets-intake/computer/identities.py"
+      ],
+      "why": "categories contain sub-directions",
+      "cut_time": "unverified"
+     },
+     {
+      "id": "B076",
+      "picture": "house map read the same way: timber cabin vs stone manor",
+      "camera": "unverified",
+      "assets": [
+       "section-zero/assets-intake/computer/world.json",
+       "section-zero/assets-intake/computer/pins.json",
+       "section-zero/assets-intake/computer/projected-pair.json",
+       "section-zero/assets-intake/computer/identities.py",
+       "section-zero/assets-intake/computer/ceramics/timber-cabin.png",
+       "section-zero/assets-intake/computer/ceramics/stone-manor.png"
+      ],
+      "why": "same reading on house side",
+      "cut_time": "unverified"
+     },
+     {
+      "id": "B077",
+      "picture": "materials set them apart; pull back toward concept radial with translucent local fans (patrol/sport/transport/house/boatness rays)",
+      "camera": "pull back, fans open",
+      "assets": [
+       "section-zero/assets-intake/computer/world.json",
+       "section-zero/assets-intake/computer/pins.json",
+       "section-zero/assets-intake/computer/projected-pair.json",
+       "section-zero/assets-intake/computer/identities.py",
+       "section-zero/assets-intake/computer/local_surface.py",
+       "section-zero/assets-intake/computer/concept_map.py"
+      ],
+      "why": "hand-off to U06 concept map (cut frame 515 s already shows the radial)",
+      "cut_time": "~505-514 s; 515 s frame c2_515 is next unit"
+     }
+    ],
+    "must_match_cut": [
+     "every U05 frame has dark void background, no workshop room visible after B050",
+     "arrows start from one visible glowing origin",
+     "arrows glow and use the multicolour palette, not single brown/teal flat lines",
+     "camera is never static for a whole beat in B051-B077 (orbit, slide, dive or pull-back present)",
+     "B055-B056 show 'boatness' label above a long aligned bundle; B056 shows a row of 5 wireframe boats from computer/fleet",
+     "B060 shows four purpose groups Patrol/Sport/Transport/Staying aboard with member lists matching c2_400",
+     "B066 shows timber-cabin.png and stone-manor.png with '48 sq m, 75 yr' and '284 sq m, 135 yr' and 'floor area (sq m)' axis",
+     "B077 ends opening translucent fans that continue into U06 radial (c2_515)",
+     "side-by-side ours-vs-cut sheet at frames 330/360/400/440/480 s must show ours >= cut before going live"
+    ]
+   },
+   "src_complete": true,
+   "visual": {
+    "nodes": [
+     {
+      "id": "u5-unit-bg",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B049",
+        0
+       ],
+       [
+        "@B056",
+        "beat_end"
+       ]
+      ],
+      "style": {
+       "background": "#0a0b0e"
+      },
+      "grade": [
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0
+      ],
+      "why": "PDF-U5 unit background: panel void colour #0a0b0e (same value beat containers vb-b056-bg/vb-b057-bg use) under scenes and beats for B049-B056 only, time-boxed by anchors because the JSON unit container U05 spans B049-B072 (PDF U5+U6+most of U7). Grade is identity on purpose: the root grade keys already grade the whole stage; a second unit grade would double-apply to the underlay only and shift dissolve dips. The slot is explicit so a future unit grade has one owner.",
+      "src": "U5 APPROVED v7 void panels; #0a0b0e from b056-060.json vb-b056-bg"
+     },
+     {
+      "id": "u5-unit-void",
+      "type": "image",
+      "asset": "computer-void",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B049",
+        0
+       ],
+       [
+        "@B056",
+        "beat_end"
+       ]
+      ],
+      "why": "unit void plate (existing computer-void) over the flat background, B049-B056: one continuous inside-computer space for the whole PDF unit, under every scene/beat dissolve",
+      "src": "asset computer-void, assets/computer/void.png (b046-050.json)"
+     },
+     {
+      "id": "u5-cluster",
+      "type": "atlas",
+      "asset": "u05-cluster-s1",
+      "grid": [
+       16,
+       18
+      ],
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "time": [
+       [
+        "@B049",
+        0
+       ],
+       [
+        "@B051",
+        1.5
+       ]
+      ],
+      "tracks": {
+       "pose": [
+        [
+         [
+          "@B049",
+          0
+         ],
+         0
+        ],
+        [
+         [
+          "@B049.1",
+          0
+         ],
+         0,
+         "hold"
+        ],
+        [
+         [
+          "@B049.1",
+          2.5
+         ],
+         75,
+         "linear"
+        ],
+        [
+         [
+          "@B050",
+          6.633333
+         ],
+         274,
+         "linear"
+        ]
+       ],
+       "scale": {
+        "interp": "spline",
+        "keys": [
+         [
+          [
+           "@B049",
+           0.0
+          ],
+          0.046875
+         ],
+         [
+          [
+           "@B049",
+           0.1
+          ],
+          0.047085
+         ],
+         [
+          [
+           "@B049",
+           0.2
+          ],
+          0.047707
+         ],
+         [
+          [
+           "@B049",
+           0.3
+          ],
+          0.048739
+         ],
+         [
+          [
+           "@B049",
+           0.4
+          ],
+          0.050185
+         ],
+         [
+          [
+           "@B049",
+           0.5
+          ],
+          0.052062
+         ],
+         [
+          [
+           "@B049",
+           0.6
+          ],
+          0.054391
+         ],
+         [
+          [
+           "@B049",
+           0.7
+          ],
+          0.057203
+         ],
+         [
+          [
+           "@B049",
+           0.8
+          ],
+          0.060537
+         ],
+         [
+          [
+           "@B049",
+           0.9
+          ],
+          0.064441
+         ],
+         [
+          [
+           "@B049",
+           1.0
+          ],
+          0.068971
+         ],
+         [
+          [
+           "@B049",
+           1.1
+          ],
+          0.074193
+         ],
+         [
+          [
+           "@B049",
+           1.2
+          ],
+          0.08018
+         ],
+         [
+          [
+           "@B049",
+           1.3
+          ],
+          0.087019
+         ],
+         [
+          [
+           "@B049",
+           1.4
+          ],
+          0.094802
+         ],
+         [
+          [
+           "@B049",
+           1.5
+          ],
+          0.103636
+         ],
+         [
+          [
+           "@B049",
+           1.6
+          ],
+          0.113637
+         ],
+         [
+          [
+           "@B049",
+           1.7
+          ],
+          0.124929
+         ],
+         [
+          [
+           "@B049",
+           1.8
+          ],
+          0.137648
+         ],
+         [
+          [
+           "@B049",
+           1.9
+          ],
+          0.151937
+         ],
+         [
+          [
+           "@B049",
+           2.0
+          ],
+          0.167947
+         ],
+         [
+          [
+           "@B049",
+           2.1
+          ],
+          0.18583
+         ],
+         [
+          [
+           "@B049",
+           2.2
+          ],
+          0.205742
+         ],
+         [
+          [
+           "@B049",
+           2.3
+          ],
+          0.227834
+         ],
+         [
+          [
+           "@B049",
+           2.4
+          ],
+          0.252246
+         ],
+         [
+          [
+           "@B049",
+           2.5
+          ],
+          0.279106
+         ],
+         [
+          [
+           "@B049",
+           2.6
+          ],
+          0.308515
+         ],
+         [
+          [
+           "@B049",
+           2.7
+          ],
+          0.340543
+         ],
+         [
+          [
+           "@B049",
+           2.8
+          ],
+          0.375213
+         ],
+         [
+          [
+           "@B049",
+           2.9
+          ],
+          0.412499
+         ],
+         [
+          [
+           "@B049",
+           3.0
+          ],
+          0.452303
+         ],
+         [
+          [
+           "@B049",
+           3.1
+          ],
+          0.494451
+         ],
+         [
+          [
+           "@B049",
+           3.2
+          ],
+          0.538678
+         ],
+         [
+          [
+           "@B049",
+           3.3
+          ],
+          0.584619
+         ],
+         [
+          [
+           "@B049",
+           3.4
+          ],
+          0.631799
+         ],
+         [
+          [
+           "@B049",
+           3.5
+          ],
+          0.67963
+         ],
+         [
+          [
+           "@B049",
+           3.6
+          ],
+          0.727408
+         ],
+         [
+          [
+           "@B049",
+           3.7
+          ],
+          0.77432
+         ],
+         [
+          [
+           "@B049",
+           3.8
+          ],
+          0.819456
+         ],
+         [
+          [
+           "@B049",
+           3.9
+          ],
+          0.861822
+         ],
+         [
+          [
+           "@B049",
+           4.0
+          ],
+          0.900372
+         ],
+         [
+          [
+           "@B049",
+           4.1
+          ],
+          0.934035
+         ],
+         [
+          [
+           "@B049",
+           4.2
+          ],
+          0.96176
+         ],
+         [
+          [
+           "@B049",
+           4.3
+          ],
+          0.982556
+         ],
+         [
+          [
+           "@B049",
+           4.4
+          ],
+          0.995543
+         ],
+         [
+          [
+           "@B049",
+           4.5
+          ],
+          1.0
+         ],
+         [
+          [
+           "@B049.1",
+           0
+          ],
+          1.0
+         ],
+         [
+          [
+           "@B050",
+           0.0479
+          ],
+          1.0
+         ],
+         [
+          [
+           "@B050",
+           0.0812
+          ],
+          1.0
+         ],
+         [
+          [
+           "@B050",
+           0.1146
+          ],
+          1.0
+         ],
+         [
+          [
+           "@B050",
+           0.1479
+          ],
+          1.00001
+         ],
+         [
+          [
+           "@B050",
+           0.1812
+          ],
+          1.00002
+         ],
+         [
+          [
+           "@B050",
+           0.2146
+          ],
+          1.00003
+         ],
+         [
+          [
+           "@B050",
+           0.2479
+          ],
+          1.00004
+         ],
+         [
+          [
+           "@B050",
+           0.2812
+          ],
+          1.00005
+         ],
+         [
+          [
+           "@B050",
+           0.3146
+          ],
+          1.00003
+         ],
+         [
+          [
+           "@B050",
+           0.3479
+          ],
+          0.99999
+         ],
+         [
+          [
+           "@B050",
+           0.3812
+          ],
+          0.99994
+         ],
+         [
+          [
+           "@B050",
+           0.4146
+          ],
+          0.99991
+         ],
+         [
+          [
+           "@B050",
+           0.4479
+          ],
+          0.99992
+         ],
+         [
+          [
+           "@B050",
+           0.4812
+          ],
+          0.99981
+         ],
+         [
+          [
+           "@B050",
+           0.5146
+          ],
+          0.9994
+         ],
+         [
+          [
+           "@B050",
+           0.5479
+          ],
+          0.99864
+         ],
+         [
+          [
+           "@B050",
+           0.5812
+          ],
+          0.99772
+         ],
+         [
+          [
+           "@B050",
+           0.6146
+          ],
+          0.99688
+         ],
+         [
+          [
+           "@B050",
+           0.6479
+          ],
+          0.99618
+         ],
+         [
+          [
+           "@B050",
+           0.6812
+          ],
+          0.99553
+         ],
+         [
+          [
+           "@B050",
+           0.7146
+          ],
+          0.99487
+         ],
+         [
+          [
+           "@B050",
+           0.7479
+          ],
+          0.99426
+         ],
+         [
+          [
+           "@B050",
+           0.7812
+          ],
+          0.9938
+         ],
+         [
+          [
+           "@B050",
+           0.8146
+          ],
+          0.99346
+         ],
+         [
+          [
+           "@B050",
+           0.8479
+          ],
+          0.99311
+         ],
+         [
+          [
+           "@B050",
+           0.8812
+          ],
+          0.99269
+         ],
+         [
+          [
+           "@B050",
+           0.9146
+          ],
+          0.99223
+         ],
+         [
+          [
+           "@B050",
+           0.9479
+          ],
+          0.99179
+         ],
+         [
+          [
+           "@B050",
+           0.9812
+          ],
+          0.9914
+         ],
+         [
+          [
+           "@B050",
+           1.0146
+          ],
+          0.99099
+         ],
+         [
+          [
+           "@B050",
+           1.0479
+          ],
+          0.99048
+         ],
+         [
+          [
+           "@B050",
+           1.0812
+          ],
+          0.98988
+         ],
+         [
+          [
+           "@B050",
+           1.1146
+          ],
+          0.98928
+         ],
+         [
+          [
+           "@B050",
+           1.1479
+          ],
+          0.98876
+         ],
+         [
+          [
+           "@B050",
+           1.1812
+          ],
+          0.98829
+         ],
+         [
+          [
+           "@B050",
+           1.2146
+          ],
+          0.98783
+         ],
+         [
+          [
+           "@B050",
+           1.2479
+          ],
+          0.98737
+         ],
+         [
+          [
+           "@B050",
+           1.2812
+          ],
+          0.98696
+         ],
+         [
+          [
+           "@B050",
+           1.3146
+          ],
+          0.98665
+         ],
+         [
+          [
+           "@B050",
+           1.3479
+          ],
+          0.98645
+         ],
+         [
+          [
+           "@B050",
+           1.3812
+          ],
+          0.98635
+         ],
+         [
+          [
+           "@B050",
+           1.4146
+          ],
+          0.98636
+         ],
+         [
+          [
+           "@B050",
+           1.4479
+          ],
+          0.98643
+         ],
+         [
+          [
+           "@B050",
+           1.4812
+          ],
+          0.98656
+         ],
+         [
+          [
+           "@B050",
+           1.5146
+          ],
+          0.98673
+         ],
+         [
+          [
+           "@B050",
+           1.5479
+          ],
+          0.98695
+         ],
+         [
+          [
+           "@B050",
+           1.5812
+          ],
+          0.98719
+         ],
+         [
+          [
+           "@B050",
+           1.6146
+          ],
+          0.98744
+         ],
+         [
+          [
+           "@B050",
+           1.6479
+          ],
+          0.98769
+         ],
+         [
+          [
+           "@B050",
+           1.6812
+          ],
+          0.98795
+         ],
+         [
+          [
+           "@B050",
+           1.7146
+          ],
+          0.98822
+         ],
+         [
+          [
+           "@B050",
+           1.7479
+          ],
+          0.98849
+         ],
+         [
+          [
+           "@B050",
+           1.7812
+          ],
+          0.98876
+         ],
+         [
+          [
+           "@B050",
+           1.8146
+          ],
+          0.98903
+         ],
+         [
+          [
+           "@B050",
+           1.8479
+          ],
+          0.98933
+         ],
+         [
+          [
+           "@B050",
+           1.8812
+          ],
+          0.98967
+         ],
+         [
+          [
+           "@B050",
+           1.9146
+          ],
+          0.99003
+         ],
+         [
+          [
+           "@B050",
+           1.9479
+          ],
+          0.99037
+         ],
+         [
+          [
+           "@B050",
+           1.9812
+          ],
+          0.99066
+         ],
+         [
+          [
+           "@B050",
+           2.0146
+          ],
+          0.99092
+         ],
+         [
+          [
+           "@B050",
+           2.0479
+          ],
+          0.99116
+         ],
+         [
+          [
+           "@B050",
+           2.0812
+          ],
+          0.99138
+         ],
+         [
+          [
+           "@B050",
+           2.1146
+          ],
+          0.99157
+         ],
+         [
+          [
+           "@B050",
+           2.1479
+          ],
+          0.99173
+         ],
+         [
+          [
+           "@B050",
+           2.1812
+          ],
+          0.9919
+         ],
+         [
+          [
+           "@B050",
+           2.2146
+          ],
+          0.99209
+         ],
+         [
+          [
+           "@B050",
+           2.2479
+          ],
+          0.99231
+         ],
+         [
+          [
+           "@B050",
+           2.2812
+          ],
+          0.99256
+         ],
+         [
+          [
+           "@B050",
+           2.3146
+          ],
+          0.99286
+         ],
+         [
+          [
+           "@B050",
+           2.3479
+          ],
+          0.99321
+         ],
+         [
+          [
+           "@B050",
+           2.3812
+          ],
+          0.99363
+         ],
+         [
+          [
+           "@B050",
+           2.4146
+          ],
+          0.99411
+         ],
+         [
+          [
+           "@B050",
+           2.4479
+          ],
+          0.99467
+         ],
+         [
+          [
+           "@B050",
+           2.4812
+          ],
+          0.99529
+         ],
+         [
+          [
+           "@B050",
+           2.5146
+          ],
+          0.99592
+         ],
+         [
+          [
+           "@B050",
+           2.5479
+          ],
+          0.9965
+         ],
+         [
+          [
+           "@B050",
+           2.5812
+          ],
+          0.99706
+         ],
+         [
+          [
+           "@B050",
+           2.6146
+          ],
+          0.99771
+         ],
+         [
+          [
+           "@B050",
+           2.6479
+          ],
+          0.99867
+         ],
+         [
+          [
+           "@B050",
+           2.6812
+          ],
+          1.0001
+         ],
+         [
+          [
+           "@B050",
+           2.7146
+          ],
+          1.00187
+         ],
+         [
+          [
+           "@B050",
+           2.7479
+          ],
+          1.00363
+         ],
+         [
+          [
+           "@B050",
+           2.7812
+          ],
+          1.00524
+         ],
+         [
+          [
+           "@B050",
+           2.8146
+          ],
+          1.00676
+         ],
+         [
+          [
+           "@B050",
+           2.8479
+          ],
+          1.00824
+         ],
+         [
+          [
+           "@B050",
+           2.8812
+          ],
+          1.00962
+         ],
+         [
+          [
+           "@B050",
+           2.9146
+          ],
+          1.01087
+         ],
+         [
+          [
+           "@B050",
+           2.9479
+          ],
+          1.01202
+         ],
+         [
+          [
+           "@B050",
+           2.9812
+          ],
+          1.01324
+         ],
+         [
+          [
+           "@B050",
+           3.0146
+          ],
+          1.01472
+         ],
+         [
+          [
+           "@B050",
+           3.0479
+          ],
+          1.01653
+         ],
+         [
+          [
+           "@B050",
+           3.0812
+          ],
+          1.01854
+         ],
+         [
+          [
+           "@B050",
+           3.1146
+          ],
+          1.02051
+         ],
+         [
+          [
+           "@B050",
+           3.1479
+          ],
+          1.02249
+         ],
+         [
+          [
+           "@B050",
+           3.1812
+          ],
+          1.0249
+         ],
+         [
+          [
+           "@B050",
+           3.2146
+          ],
+          1.02811
+         ],
+         [
+          [
+           "@B050",
+           3.2479
+          ],
+          1.03193
+         ],
+         [
+          [
+           "@B050",
+           3.2812
+          ],
+          1.03585
+         ],
+         [
+          [
+           "@B050",
+           3.3146
+          ],
+          1.03952
+         ],
+         [
+          [
+           "@B050",
+           3.3479
+          ],
+          1.04293
+         ],
+         [
+          [
+           "@B050",
+           3.3812
+          ],
+          1.04622
+         ],
+         [
+          [
+           "@B050",
+           3.4146
+          ],
+          1.04925
+         ],
+         [
+          [
+           "@B050",
+           3.4479
+          ],
+          1.05174
+         ],
+         [
+          [
+           "@B050",
+           3.4812
+          ],
+          1.05379
+         ],
+         [
+          [
+           "@B050",
+           3.5146
+          ],
+          1.05583
+         ],
+         [
+          [
+           "@B050",
+           3.5479
+          ],
+          1.05809
+         ],
+         [
+          [
+           "@B050",
+           3.5812
+          ],
+          1.06058
+         ],
+         [
+          [
+           "@B050",
+           3.6146
+          ],
+          1.06324
+         ],
+         [
+          [
+           "@B050",
+           3.6479
+          ],
+          1.06624
+         ],
+         [
+          [
+           "@B050",
+           3.6812
+          ],
+          1.06976
+         ],
+         [
+          [
+           "@B050",
+           3.7146
+          ],
+          1.07387
+         ],
+         [
+          [
+           "@B050",
+           3.7479
+          ],
+          1.07833
+         ],
+         [
+          [
+           "@B050",
+           3.7812
+          ],
+          1.08271
+         ],
+         [
+          [
+           "@B050",
+           3.8146
+          ],
+          1.08672
+         ],
+         [
+          [
+           "@B050",
+           3.8479
+          ],
+          1.0903
+         ],
+         [
+          [
+           "@B050",
+           3.8812
+          ],
+          1.09352
+         ],
+         [
+          [
+           "@B050",
+           3.9146
+          ],
+          1.09647
+         ],
+         [
+          [
+           "@B050",
+           3.9479
+          ],
+          1.09928
+         ],
+         [
+          [
+           "@B050",
+           3.9812
+          ],
+          1.10197
+         ],
+         [
+          [
+           "@B050",
+           4.0146
+          ],
+          1.10444
+         ],
+         [
+          [
+           "@B050",
+           4.0479
+          ],
+          1.10663
+         ],
+         [
+          [
+           "@B050",
+           4.0812
+          ],
+          1.10852
+         ],
+         [
+          [
+           "@B050",
+           4.1146
+          ],
+          1.11019
+         ],
+         [
+          [
+           "@B050",
+           4.1479
+          ],
+          1.1117
+         ],
+         [
+          [
+           "@B050",
+           4.1812
+          ],
+          1.11307
+         ],
+         [
+          [
+           "@B050",
+           4.2146
+          ],
+          1.11425
+         ],
+         [
+          [
+           "@B050",
+           4.2479
+          ],
+          1.11523
+         ],
+         [
+          [
+           "@B050",
+           4.2812
+          ],
+          1.11606
+         ],
+         [
+          [
+           "@B050",
+           4.3146
+          ],
+          1.11676
+         ],
+         [
+          [
+           "@B050",
+           4.3479
+          ],
+          1.11734
+         ],
+         [
+          [
+           "@B050",
+           4.3812
+          ],
+          1.11781
+         ],
+         [
+          [
+           "@B050",
+           4.4146
+          ],
+          1.11821
+         ],
+         [
+          [
+           "@B050",
+           4.4479
+          ],
+          1.11856
+         ],
+         [
+          [
+           "@B050",
+           4.4812
+          ],
+          1.11886
+         ],
+         [
+          [
+           "@B050",
+           4.5146
+          ],
+          1.1191
+         ],
+         [
+          [
+           "@B050",
+           4.5479
+          ],
+          1.11928
+         ],
+         [
+          [
+           "@B050",
+           4.5812
+          ],
+          1.11941
+         ],
+         [
+          [
+           "@B050",
+           4.6146
+          ],
+          1.11952
+         ],
+         [
+          [
+           "@B050",
+           4.6479
+          ],
+          1.11964
+         ],
+         [
+          [
+           "@B050",
+           4.6812
+          ],
+          1.11977
+         ],
+         [
+          [
+           "@B050",
+           4.7146
+          ],
+          1.1199
+         ],
+         [
+          [
+           "@B050",
+           4.7479
+          ],
+          1.12004
+         ],
+         [
+          [
+           "@B050",
+           4.7812
+          ],
+          1.12022
+         ],
+         [
+          [
+           "@B050",
+           4.8146
+          ],
+          1.12045
+         ],
+         [
+          [
+           "@B050",
+           4.8479
+          ],
+          1.12071
+         ],
+         [
+          [
+           "@B050",
+           4.8812
+          ],
+          1.12098
+         ],
+         [
+          [
+           "@B050",
+           4.9146
+          ],
+          1.12133
+         ],
+         [
+          [
+           "@B050",
+           4.9479
+          ],
+          1.12179
+         ],
+         [
+          [
+           "@B050",
+           4.9812
+          ],
+          1.12215
+         ],
+         [
+          [
+           "@B050",
+           5.0146
+          ],
+          1.122
+         ],
+         [
+          [
+           "@B050",
+           5.0479
+          ],
+          1.12126
+         ],
+         [
+          [
+           "@B050",
+           5.0812
+          ],
+          1.12042
+         ],
+         [
+          [
+           "@B050",
+           5.1146
+          ],
+          1.12028
+         ],
+         [
+          [
+           "@B050",
+           5.1479
+          ],
+          1.12132
+         ],
+         [
+          [
+           "@B050",
+           5.1812
+          ],
+          1.12338
+         ],
+         [
+          [
+           "@B050",
+           5.2146
+          ],
+          1.12595
+         ],
+         [
+          [
+           "@B050",
+           5.2479
+          ],
+          1.12847
+         ],
+         [
+          [
+           "@B050",
+           5.2812
+          ],
+          1.13064
+         ],
+         [
+          [
+           "@B050",
+           5.3146
+          ],
+          1.13264
+         ],
+         [
+          [
+           "@B050",
+           5.3479
+          ],
+          1.13492
+         ],
+         [
+          [
+           "@B050",
+           5.3812
+          ],
+          1.13741
+         ],
+         [
+          [
+           "@B050",
+           5.4146
+          ],
+          1.13939
+         ],
+         [
+          [
+           "@B050",
+           5.4479
+          ],
+          1.14093
+         ],
+         [
+          [
+           "@B050",
+           5.4812
+          ],
+          1.14348
+         ],
+         [
+          [
+           "@B050",
+           5.5146
+          ],
+          1.14807
+         ],
+         [
+          [
+           "@B050",
+           5.5479
+          ],
+          1.15361
+         ],
+         [
+          [
+           "@B050",
+           5.5812
+          ],
+          1.15739
+         ],
+         [
+          [
+           "@B050",
+           5.6146
+          ],
+          1.15711
+         ],
+         [
+          [
+           "@B050",
+           5.6479
+          ],
+          1.15247
+         ],
+         [
+          [
+           "@B050",
+           5.6812
+          ],
+          1.14485
+         ],
+         [
+          [
+           "@B050",
+           5.7146
+          ],
+          1.13614
+         ],
+         [
+          [
+           "@B050",
+           5.7479
+          ],
+          1.12792
+         ],
+         [
+          [
+           "@B050",
+           5.7812
+          ],
+          1.12103
+         ],
+         [
+          [
+           "@B050",
+           5.8146
+          ],
+          1.11549
+         ],
+         [
+          [
+           "@B050",
+           5.8479
+          ],
+          1.1107
+         ],
+         [
+          [
+           "@B050",
+           5.8812
+          ],
+          1.10584
+         ],
+         [
+          [
+           "@B050",
+           5.9146
+          ],
+          1.10058
+         ],
+         [
+          [
+           "@B050",
+           5.9479
+          ],
+          1.09517
+         ],
+         [
+          [
+           "@B050",
+           5.9812
+          ],
+          1.09005
+         ],
+         [
+          [
+           "@B050",
+           6.0146
+          ],
+          1.08591
+         ],
+         [
+          [
+           "@B050",
+           6.0479
+          ],
+          1.083354
+         ],
+         [
+          [
+           "@B050",
+           6.0812
+          ],
+          1.080342
+         ],
+         [
+          [
+           "@B050",
+           6.1146
+          ],
+          1.075731
+         ],
+         [
+          [
+           "@B050",
+           6.1479
+          ],
+          1.069129
+         ],
+         [
+          [
+           "@B050",
+           6.1812
+          ],
+          1.060441
+         ],
+         [
+          [
+           "@B050",
+           6.2146
+          ],
+          1.049737
+         ],
+         [
+          [
+           "@B050",
+           6.2479
+          ],
+          1.037075
+         ],
+         [
+          [
+           "@B050",
+           6.2812
+          ],
+          1.022625
+         ],
+         [
+          [
+           "@B050",
+           6.3146
+          ],
+          1.007074
+         ],
+         [
+          [
+           "@B050",
+           6.3479
+          ],
+          0.991432
+         ],
+         [
+          [
+           "@B050",
+           6.3812
+          ],
+          0.97617
+         ],
+         [
+          [
+           "@B050",
+           6.4146
+          ],
+          0.961437
+         ],
+         [
+          [
+           "@B050",
+           6.4479
+          ],
+          0.947557
+         ],
+         [
+          [
+           "@B050",
+           6.4812
+          ],
+          0.934886
+         ],
+         [
+          [
+           "@B050",
+           6.5146
+          ],
+          0.923798
+         ],
+         [
+          [
+           "@B050",
+           6.5479
+          ],
+          0.91475
+         ],
+         [
+          [
+           "@B050",
+           6.5812
+          ],
+          0.908094
+         ],
+         [
+          [
+           "@B050",
+           6.6146
+          ],
+          0.904184
+         ],
+         [
+          [
+           "@B050",
+           6.6388
+          ],
+          0.903306
+         ]
+        ]
+       },
+       "opacity": [
+        [
+         [
+          "@B049",
+          0
+         ],
+         0
+        ],
+        [
+         [
+          "@B049",
+          0.07
+         ],
+         0
+        ],
+        [
+         [
+          "@B049",
+          0.52
+         ],
+         1
+        ],
+        [
+         [
+          "@B050",
+          "beat_end"
+         ],
+         1
+        ],
+        [
+         [
+          "@B051",
+          0
+         ],
+         1
+        ],
+        [
+         [
+          "@B051",
+          0.25
+         ],
+         0
+        ]
+       ],
+       "x": [
+        [
+         [
+          "@B050",
+          6.0388
+         ],
+         0
+        ],
+        [
+         [
+          "@B050",
+          6.6388
+         ],
+         -24,
+         "smooth"
+        ],
+        [
+         [
+          "@B051",
+          1.5
+         ],
+         -24,
+         "hold"
+        ]
+       ],
+       "y": [
+        [
+         [
+          "@B050",
+          6.0388
+         ],
+         0
+        ],
+        [
+         [
+          "@B050",
+          6.6388
+         ],
+         20,
+         "smooth"
+        ],
+        [
+         [
+          "@B051",
+          1.5
+         ],
+         20,
+         "hold"
+        ]
+       ]
+      },
+      "why": "ONE Blender arrow cluster for the whole U5 opening move: grows from the U4 dot with the print (same scale/opacity keys as b049-grow), print background fades leaving these arrows, then the same object keeps moving through B049.1 and B050 in one continuous 24fps camera; fades under B051 cluster (identical frame) at the stretch boundary (Hadi 13:59/14:03); seam fix 2026-12-20 23:20 review: last 0.6 s of B050 eases scale x0.83 + x-24/y+20 to match B051 entry plate framing (no one-frame pop); seam row 3c 2026-12-21: cluster fades B051+0->+0.25 with the 0.25 s void/k1 crossfade (was +1.5; 0.45 s crossfade double-imaged at 354.500, static cluster under orbiting plate)",
+      "src": "hidden_files/assets_line/objects/u5-arrow-cluster/register.json; _hadi_feedback/HADI-SMOOTH-CAMERA-DETECTION-20261220-1359.md"
+     },
+     {
+      "id": "u5-unit-handover-p141",
+      "type": "image",
+      "asset": "vb-u5-P141",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B056",
+        5.3
+       ],
+       [
+        "@B057",
+        1.0
+       ]
+      ],
+      "why": "handover B056->U6 P1: P141 (second photograph pattern back, shafts lined up) held at unit level from where beat vb-b056-k3-P141 lands it (B056+5.3, opaque by 6.4) through B056 end and the first 1.0s of B057, where beat vb-b057-k1-P141 holds the identical still before the ghost fades (vb-u6-P1f2) and the pull-back to P2. One registered still across the PDF-unit boundary; no cut, no dip. NOTE: this node deliberately draws 1.0s into PDF U6 (still inside JSON unit U05); trim end to [@B056,beat_end] if the coordinator wants the unit layer strictly inside PDF U5 - the beat layer already carries the same frame, so trimming changes nothing visible.",
+      "src": "U5 APPROVED v7 P141 = U6 ravi v16 P1 frame 1 (beat asset vb-u5-P141, b056-060.json)"
+     },
+     {
+      "id": "unit-u6-grade",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B057",
+        0
+       ],
+       [
+        "@B065",
+        "beat_end"
+       ]
+      ],
+      "grade": [
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0
+      ],
+      "why": "Unit grade decision: identity matrix, i.e. no unit-level re-grade. U6 panel renders already carry the approved look (gold house #ffd36b, void #0a0b0e) and the root grade holds its last keys; a second matrix here would shift the gold and break the U6->U7 handover match. Grade lives on this group so the decision is in JSON, applied to the unit bed below; beat picture above is not re-graded.",
+      "children": [
+       {
+        "id": "unit-u6-bg",
+        "type": "group",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "time": [
+         [
+          "@B057",
+          0
+         ],
+         [
+          "@B065",
+          "beat_end"
+         ]
+        ],
+        "style": {
+         "background": "#0a0b0e"
+        },
+        "why": "Unit background: panel void #0a0b0e across PDF U6 (B057-B065), under scene and beat beds of the same colour, so no legacy picture or black step shows at unit entry/exit.",
+        "src": "U6 ravi v16 (accepted 2026-12-19) (UNIT-U6)"
+       },
+       {
+        "id": "unit-u6-entry-p141",
+        "type": "image",
+        "asset": "vb-u5-P141",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "time": [
+         [
+          "@B057",
+          0
+         ],
+         [
+          "@B057",
+          1.3
+         ]
+        ],
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "@B057",
+            0
+           ],
+           1
+          ],
+          [
+           [
+            "@B057",
+            1.0
+           ],
+           1
+          ],
+          [
+           [
+            "@B057",
+            1.3
+           ],
+           0
+          ]
+         ]
+        },
+        "why": "Unit entry frame: U5 P141 = U6 P1 frame 1, held under B057 opening; Unit 6 starts on Unit 5's last frame, no cut. Scene layer sits under the beat layer (unit<scene<beat): the carry is the outgoing frame itself, pixel-aligned, so it only shows through the incoming beat's dissolve or a beat gap and never ghosts a different picture.",
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31) P1 frame 1"
+       },
+       {
+        "id": "unit-u6-exit-p20-handover",
+        "type": "image",
+        "asset": "u6-b065-p20",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "time": [
+         [
+          "@B065",
+          5.2
+         ],
+         [
+          "@B065",
+          "beat_end"
+         ]
+        ],
+        "why": "Unit exit/handover frame assets/unit-06/b065/p20.jpg: gold house average + ten tagged kinds of house, held to unit end; U7 unit/scene entry carries the same asset under B066. Scene layer sits under the beat layer (unit<scene<beat): the carry is the outgoing frame itself, pixel-aligned, so it only shows through the incoming beat's dissolve or a beat gap and never ghosts a different picture.",
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31) P20 (PDF P24)"
+       }
+      ],
+      "src": "U6 ravi v16 (accepted 2026-12-19) (UNIT-U6)"
+     },
+     {
+      "id": "unit-u7-grade-a",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B066",
+        0
+       ],
+       [
+        "@B072",
+        "beat_end"
+       ]
+      ],
+      "grade": [
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0
+      ],
+      "why": "Unit grade decision (part A, B066-B072): identity matrix, no unit re-grade; U7 renders carry the approved look and root grade holds. Same decision as U6 so the handover gold matches across the boundary.",
+      "children": [
+       {
+        "id": "unit-u7-bg-a",
+        "type": "group",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "time": [
+         [
+          "@B066",
+          0
+         ],
+         [
+          "@B072",
+          "beat_end"
+         ]
+        ],
+        "style": {
+         "background": "#0c0f12"
+        },
+        "why": "Unit background part A: panel void #0c0f12 (b066-071-void solid) under U7-S1..S4.",
+        "src": "U7 ravi v17 (accepted 2026-12-19) (UNIT-U7)"
+       },
+       {
+        "id": "unit-u7-entry-p20-handover",
+        "type": "image",
+        "asset": "u6-b065-p20",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "time": [
+         [
+          "@B066",
+          0
+         ],
+         [
+          "@B066",
+          1.9
+         ]
+        ],
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "@B066",
+            0
+           ],
+           1
+          ],
+          [
+           [
+            "@B066",
+            1.6
+           ],
+           1
+          ],
+          [
+           [
+            "@B066",
+            1.9
+           ],
+           0
+          ]
+         ]
+        },
+        "why": "Unit entry/handover frame assets/unit-06/b065/p20.jpg held under B066 P100 arrival: Unit 7 opens on Unit 6's last frame, no cut. Scene layer sits under the beat layer (unit<scene<beat): the carry is the outgoing frame itself, pixel-aligned, so it only shows through the incoming beat's dissolve or a beat gap and never ghosts a different picture.",
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf (Hadi accepted 2026-12-19 13:31) P100 = U6 P20"
+       }
+      ],
+      "src": "U7 ravi v17 (accepted 2026-12-19) (UNIT-U7)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "U06",
+   "name": "The concept map and language space",
+   "purpose": "Name the concept space, say a language model learns these directions from text, group concept families, then show the same idea is found from another language (boat to barco).",
+   "serves_objective": "Connects the hand-built map to what a real language model learns, and separates the idea from the word.",
+   "beats": [
+    "B078",
+    "B086.6"
+   ],
+   "theme_rules": {
+    "motion_style": "calm vector motion; families regroup; language neighbourhoods grow from a shared origin",
+    "entrance_ease": "smooth ease-in-out",
+    "camera": "pull back to the wide atlas; close-up on English + Spanish; second wide reveal ends the polish scope at 9:23.833",
+    "look": "dark vector space, faceted language atlases (twelve languages in the cut, #29)",
+    "build_class": "3D-simple",
+    "emphasis": "pulse on spoken mention (see story.emphasis_rule)"
+   },
+   "scope": "polish pass (0:00–9:23.833)",
+   "draft": "needs Hadi (theme_rules partly from ChatGPT motion text / REBUILD_PLAN classes; purposes are Muse's reading)",
+   "beats_planned": [
+    "B078",
+    "B086.5"
+   ],
+   "status": "Hadi 09:02: removed for rebuild from ChatGPT's original assets (matched to the cut).",
+   "visual_story": {
+    "objective": "Inside the computer, turn the hand-built maps into one concept space of glowing directions, group it into families, then show each language has the same structure so boat and barco reach the same idea.",
+    "camera": [
+     {
+      "beats": "B078-B080",
+      "cut_time": "513-540",
+      "move": "slow turn around the 12-ray radial, then frontal wide for family regroup",
+      "why": "reveal depth of the concept space, then read the groups"
+     },
+     {
+      "beats": "B081-B083",
+      "cut_time": "540-555",
+      "move": "collapse to the English fan, fly out across language fans to English then Spanish",
+      "why": "the radial becomes one language; compare boat/barco up close"
+     },
+     {
+      "beats": "B084",
+      "cut_time": "~560",
+      "move": "pull back to wide 12-language atlas",
+      "why": "second wide reveal"
+     },
+     {
+      "beats": "B085-B086",
+      "cut_time": "567-575",
+      "move": "static two-panel (dictionary left, fan right)",
+      "why": "set up dictionary test"
+     }
+    ],
+    "spaces": [
+     "dark void inside the computer, faint perspective floor glow",
+     "concept radial: 12 concept rays from one origin",
+     "language radial: 12 language fans from one origin"
+    ],
+    "look": {
+     "background": "near-black blue-green void",
+     "rays": "thin glowing lines, family colours made (237,208,155) activity (151,204,237) natural (158,216,131) property (220,159,213) RGB per concept_map.py COLORS",
+     "heads": "translucent faceted cones/fans (local_surface.py)",
+     "labels": "small sans labels in ray colour beside heads; family titles in corners in green/cream/pink",
+     "panels": "dark olive translucent panel with thin rule (dictionary, B085+)",
+     "no": "no beige stage, no wood-tag plaques, no brown arrows"
+    },
+    "motifs": [
+     "one glowing origin with radiating directions",
+     "translucent fan = local neighbourhood",
+     "boat → barco same direction across languages",
+     "families: Found in nature / Things we make / Things we do / Properties"
+    ],
+    "beats": [
+     {
+      "id": "B078",
+      "cut_time": 517.5,
+      "picture": "Dark void. Full 3D concept radial of 12 rays from one glowing origin: wood, brick, house, speed, boatness, size, transport, age, location, sport, stone, patrol. Rays coloured by family (green natural, cream made, blue activity, pink property), translucent cone/fan heads. Small detail tags beside house ('floor area · age · material cost') and boatness ('purpose').",
+      "camera": "slow turn (PLN §2); dark perspective floor glow below",
+      "assets": [
+       "assets-intake/computer/concept_map.py",
+       "assets-intake/computer/local_surface.py",
+       "assets-intake/computer/identities.py",
+       "assets-intake/computer/Radial-3D-snapshot.png",
+       "assets-intake/computer/Radial-map-snapshot.png",
+       "assets-intake/computer/pins.json"
+      ],
+      "why": "Names the concept space: the hand-built maps become one shared space of concept directions."
+     },
+     {
+      "id": "B079",
+      "cut_time": 524.4,
+      "picture": "Same 12-ray radial, labels dimmer; house/boatness tags fading.",
+      "camera": "continues slow turn",
+      "assets": [
+       "assets-intake/computer/concept_map.py",
+       "assets-intake/computer/local_surface.py",
+       "assets-intake/computer/identities.py"
+      ],
+      "why": "Holds the map while narration says the model learns these directions from text (exact narration: unverified)."
+     },
+     {
+      "id": "B080",
+      "cut_time": 532.4,
+      "picture": "Rays regroup into four families with corner titles: 'Found in nature' (wood / stone), 'Things we make' (boatness / house / brick), 'Properties' (size / age / location / speed); activity group (patrol/sport/transport) cream-yellow lower left. Fans/cones gone, thin coloured rays.",
+      "camera": "wide, frontal",
+      "assets": [
+       "assets-intake/computer/language_space.py",
+       "assets-intake/computer/concept_map.py",
+       "assets-intake/computer/identities.py"
+      ],
+      "why": "Concept families: directions of similar ideas sit near each other."
+     },
+     {
+      "id": "B081",
+      "cut_time": 540.4,
+      "picture": "Almost empty void; a single long ray to a small 'English' fan bundle at right.",
+      "camera": "collapse to one language fan (unverified exact move)",
+      "assets": [
+       "assets-intake/computer/language_space.py",
+       "assets-intake/overlay/language_space.py"
+      ],
+      "why": "The whole concept radial is one language's map: English."
+     },
+     {
+      "id": "B082",
+      "cut_time": 547.1,
+      "picture": "Language radial grows: rays to fans labelled Swahili, German, English (+'boat'), Spanish, Portuguese; each fan a translucent wedge with coloured inner rays.",
+      "camera": "close, flying across fans (PLN §2)",
+      "assets": [
+       "assets-intake/computer/language_space.py",
+       "assets-intake/overlay/language_space.py",
+       "assets-intake/computer/local_surface.py"
+      ],
+      "why": "Every language has its own neighbourhood of the same concepts."
+     },
+     {
+      "id": "B083",
+      "cut_time": 553.9,
+      "picture": "Close on English fan 'boat' and Spanish fan 'barco'; German above, others cropped.",
+      "camera": "fly to English fan then Spanish (PLN §2)",
+      "assets": [
+       "assets-intake/computer/language_space.py",
+       "assets-intake/overlay/language_space.py",
+       "assets-intake/computer/local_surface.py"
+      ],
+      "why": "boat and barco land on the same idea: the idea is separate from the word."
+     },
+     {
+      "id": "B084",
+      "cut_time": 560.7,
+      "picture": "Wide 12-language radial, all labelled: Swahili, German, English(boat), Spanish(barco), Portuguese, French, Arabic, Japanese, Mandarin Chinese, Bengali, Hindi, Persian.",
+      "camera": "pull back to wide atlas",
+      "assets": [
+       "assets-intake/computer/language_space.py",
+       "assets-intake/overlay/language_space.py",
+       "assets-intake/computer/local_surface.py"
+      ],
+      "why": "Second wide reveal: the same structure across twelve languages."
+     },
+     {
+      "id": "B085",
+      "cut_time": 567.8,
+      "picture": "Dark olive 'Dictionary' panel left with 'boat'; single fan with glowing cream arrow at right.",
+      "camera": "static, two-panel layout",
+      "assets": [
+       "unverified: dictionary panel asset/recipe not located in this job"
+      ],
+      "why": "Transition to the dictionary test (bridge into U07)."
+     },
+     {
+      "id": "B086",
+      "cut_time": 574.3,
+      "picture": "Dictionary panel 'boat' + definition 'A vessel made to travel on water.'; fan with arrow at right.",
+      "camera": "static",
+      "assets": [
+       "unverified: dictionary panel asset/recipe not located in this job"
+      ],
+      "why": "A phrase can reach the same direction as the word (sets up U07)."
+     },
+     {
+      "id": "B082.1",
+      "cut_time": null,
+      "picture": "unverified: new line, not in cut; per PLN S7/S8 drawn on the same radial/fans in cut look",
+      "camera": "unverified",
+      "assets": [],
+      "why": "unverified"
+     },
+     {
+      "id": "B082.2",
+      "cut_time": null,
+      "picture": "unverified: new line, not in cut; per PLN S7/S8 drawn on the same radial/fans in cut look",
+      "camera": "unverified",
+      "assets": [],
+      "why": "unverified"
+     },
+     {
+      "id": "B082.3",
+      "cut_time": null,
+      "picture": "unverified: new line, not in cut; per PLN S7/S8 drawn on the same radial/fans in cut look",
+      "camera": "unverified",
+      "assets": [],
+      "why": "unverified"
+     },
+     {
+      "id": "B082.4",
+      "cut_time": null,
+      "picture": "unverified: new line, not in cut; per PLN S7/S8 drawn on the same radial/fans in cut look",
+      "camera": "unverified",
+      "assets": [],
+      "why": "unverified"
+     },
+     {
+      "id": "B086.1",
+      "cut_time": null,
+      "picture": "unverified: new line, not in cut; per PLN S7/S8 drawn on the same radial/fans in cut look",
+      "camera": "unverified",
+      "assets": [],
+      "why": "unverified"
+     },
+     {
+      "id": "B086.2",
+      "cut_time": null,
+      "picture": "unverified: new line, not in cut; per PLN S7/S8 drawn on the same radial/fans in cut look",
+      "camera": "unverified",
+      "assets": [],
+      "why": "unverified"
+     },
+     {
+      "id": "B086.3",
+      "cut_time": null,
+      "picture": "unverified: new line, not in cut; per PLN S7/S8 drawn on the same radial/fans in cut look",
+      "camera": "unverified",
+      "assets": [],
+      "why": "unverified"
+     },
+     {
+      "id": "B086.4",
+      "cut_time": null,
+      "picture": "unverified: new line, not in cut; per PLN S7/S8 drawn on the same radial/fans in cut look",
+      "camera": "unverified",
+      "assets": [],
+      "why": "unverified"
+     },
+     {
+      "id": "B086.5",
+      "cut_time": null,
+      "picture": "unverified: new line, not in cut; per PLN S7/S8 drawn on the same radial/fans in cut look",
+      "camera": "unverified",
+      "assets": [],
+      "why": "unverified"
+     }
+    ],
+    "must_match_cut": [
+     "B078-B086 background is dark void, never beige",
+     "B078 shows exactly 12 concept rays with labels wood, brick, house, speed, boatness, size, transport, age, location, sport, stone, patrol",
+     "Rays use the four family colours from concept_map.py COLORS",
+     "B080 shows family titles 'Found in nature', 'Things we make', 'Properties' with member lists",
+     "B082-B084 language fans are translucent wedges at ray tips, labelled with language names",
+     "B084 shows all 12 languages: English, Spanish, Portuguese, French, Arabic, Persian, Hindi, Bengali, Mandarin Chinese, Japanese, German, Swahili",
+     "'boat' labelled at English fan and 'barco' at Spanish fan in B083-B084",
+     "Camera moves continuously B078-B084 (turn, fly, pull back); no static flat 2D framing",
+     "Labels >=27 px cap at 720p and contrast >=4.5:1 against void (cut labels are small; enlarge, do not copy)"
+    ]
+   },
+   "src_complete": true,
+   "visual": {
+    "nodes": [
+     {
+      "id": "unit-u7-grade-b",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B078",
+        0
+       ],
+       [
+        "@B079",
+        "beat_end"
+       ]
+      ],
+      "grade": [
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0
+      ],
+      "why": "Unit grade decision (part B, B078-B079): identity matrix, no unit re-grade, matching part A; the concept-space family colours and P108 tags stay as rendered for the U8 handover.",
+      "children": [
+       {
+        "id": "unit-u7-bg-b",
+        "type": "group",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "time": [
+         [
+          "@B078",
+          0
+         ],
+         [
+          "@B079",
+          "beat_end"
+         ]
+        ],
+        "style": {
+         "background": "#0c0f12"
+        },
+        "why": "Unit background part B: panel void #0c0f12 under U7-S5; continuous with part A (B072 end = B078 start in film order, no gap).",
+        "src": "U7 ravi v17 (accepted 2026-12-19) (UNIT-U7)"
+       },
+       {
+        "id": "unit-u7-exit-p108-handover",
+        "type": "image",
+        "asset": "u07w6-b079-p108",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "time": [
+         [
+          "@B079",
+          4.82
+         ],
+         [
+          "@B079",
+          "beat_end"
+         ]
+        ],
+        "why": "Unit exit/handover frame assets/unit-07/b079-p108.png held to unit end: 13 tagged directions, Unit 8 opening frame. Not extended into unbuilt B079.1. Scene layer sits under the beat layer (unit<scene<beat): the carry is the outgoing frame itself, pixel-aligned, so it only shows through the incoming beat's dissolve or a beat gap and never ghosts a different picture.",
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf (Hadi accepted 2026-12-19 13:31) P108"
+       }
+      ],
+      "src": "U7 ravi v17 (accepted 2026-12-19) (UNIT-U7)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "U07",
+   "name": "The dictionary and text calculator",
+   "purpose": "Show that a phrase can reach the same direction as a word (dictionary test), introduce tokens (boat + ness), and build up the text calculator from phrase to sentence to paragraph to chapter to book.",
+   "serves_objective": "Generalises word directions to text of any length. Hadi is not yet convinced this concept lands; open for later iteration.",
+   "beats": [
+    "B087",
+    "B094.1"
+   ],
+   "theme_rules": {
+    "motion_style": "panel-based: word chips combine, arrows fan and sum",
+    "entrance_ease": "unspecified in sources",
+    "camera": "mostly locked on panels",
+    "look": "dictionary and token panels, text-calculator panels with word chips, boatness arrow fan",
+    "build_class": "2D panels + 3D-simple fan (rebuild as-is)",
+    "emphasis": "pulse on spoken mention (see story.emphasis_rule)"
+   },
+   "scope": "rebuild as-is, open for later iteration",
+   "draft": "needs Hadi (theme_rules partly from ChatGPT motion text / REBUILD_PLAN classes; purposes are Muse's reading)",
+   "beats_planned": [
+    "B087",
+    "B099"
+   ],
+   "status": "Hadi 09:02: removed for rebuild from ChatGPT's original assets (matched to the cut).",
+   "visual_story": {
+    "objective": "Show that a definition, tokens and sentences reach a direction near boatness: a fixed 2D dictionary/sentence panel at left, the 3D boatness fan at right, the arrow responding as each text is read (text calculator).",
+    "sources": "plans/jobs/J0240-cmp/cmp_07.jpg (cut right column); PLN-CUTPARITY.md rows 20-23,44-46,61",
+    "camera": [
+     {
+      "beats": "B086-B095",
+      "cut_time": "574.3-645.3 s (cut clock)",
+      "move": "locked: no camera move observed in sampled frames; panel left-centre, fan upper right",
+      "why": "Viewer compares text (left) with its direction (right) without distraction; PLN row 44 'Fixed 2D panel + 3D fan at right'"
+     },
+     {
+      "beats": "B096-B099",
+      "cut_time": "unverified",
+      "move": "unverified (assumed same locked layout, PLN row 46 'Same')",
+      "why": "unverified"
+     }
+    ],
+    "spaces": [
+     "dark void inside the computer (near-black teal-grey background), continuing U06"
+    ],
+    "look": {
+     "background": "near-black dark teal void",
+     "panel": "dark-olive rectangular card with thin lighter border; small grey header 'Dictionary'; headword in cream; words in small cream sans",
+     "glyphs": "small circular wire-sphere icons under each word, each a distinct hue/orientation",
+     "fan": "translucent dark-olive radial fan of thin rays, upper right of frame, yellow-cream boatness arrow from its origin",
+     "secondary_arrows": "pink 'container' arrow (B092 cut frame); lighter green/teal result arrow beside boatness (B087, B094, B095)",
+     "labels": "'boatness' cream above fan from B089; 'container' pink",
+     "text_scale_note": "cut panel word text is small; must meet our >=27 px floor at 720p (cut is floor for look, not for legibility defects)"
+    },
+    "motifs": [
+     "boatness arrow (planted U05) as the constant reference",
+     "word = symbol (glyph) callback to number-as-name",
+     "same visual operation reused: pieces -> one summary arrow near boatness"
+    ],
+    "beats": [
+     {
+      "id": "B086",
+      "picture": "Dictionary panel 'boat / A vessel made to travel on water.' + fan with boatness arrow",
+      "camera": "locked",
+      "assets": [],
+      "why": "definition as a second input aiming at boatness",
+      "cut_time": 574.3
+     },
+     {
+      "id": "B087",
+      "picture": "Same panel, glyph under each word, bracket line under words; second teal arrow appears in fan near boatness",
+      "camera": "locked",
+      "assets": [
+       "section-zero/assets-intake/overlay/text_calculator.py",
+       "section-zero/assets-intake/overlay/language_space.py"
+      ],
+      "why": "definition's summed direction lands close to boatness",
+      "cut_time": 581.2
+     },
+     {
+      "id": "B088",
+      "picture": "Same panel with glyphs, fan single boatness arrow",
+      "camera": "locked",
+      "assets": [],
+      "why": "hold for reading",
+      "cut_time": 588.4
+     },
+     {
+      "id": "B089",
+      "picture": "Panel gone; token glyphs 'boat' and 'ness' centre; label 'boatness' above fan",
+      "camera": "locked",
+      "assets": [
+       "section-zero/assets-intake/overlay/text-calculator-plan.md"
+      ],
+      "why": "tokens: boatness splits into boat|ness pieces each with a symbol",
+      "cut_time": 595.4
+     },
+     {
+      "id": "B090-B091",
+      "picture": "unverified (retired IDs in our script)",
+      "camera": "unverified",
+      "assets": [],
+      "why": "unverified"
+     },
+     {
+      "id": "B092",
+      "picture": "'the concept of boatness' + glyph above; panel 'a vessel made to store water' ('store' highlighted yellow) with glyphs and one pink summary glyph; fan shows boatness plus pink 'container' arrow",
+      "camera": "locked",
+      "assets": [],
+      "why": "changing one word swings the direction away (store -> container)",
+      "cut_time": 620.8
+     },
+     {
+      "id": "B093",
+      "picture": "Panel 'The boat crossed the lake' with glyphs, two group brackets and two summary glyphs below; fan boatness",
+      "camera": "locked",
+      "assets": [],
+      "why": "words combine into phrase units",
+      "cut_time": 629.3
+     },
+     {
+      "id": "B094",
+      "picture": "Same sentence, single summary glyph; fan shows boatness + lighter result arrow beside it",
+      "camera": "locked",
+      "assets": [],
+      "why": "sentence direction lands near but not on boatness (text calculator)",
+      "cut_time": 637.5
+     },
+     {
+      "id": "B095",
+      "picture": "Panel with two sentence rows: 'A lantern was waiting on the far shore.' and highlighted 'The boat crossed the lake before dawn to bring the keeper home.' each with glyph; fan boatness + green result arrow",
+      "camera": "locked",
+      "assets": [],
+      "why": "sentences nest toward paragraph",
+      "cut_time": 645.3
+     },
+     {
+      "id": "B096-B099",
+      "picture": "Per PLN row 23: sentence panels '...before dawn to bring the keeper home', lantern, 'Home along the coast / up the river', next to the fan; frames not inspected in this job",
+      "camera": "unverified",
+      "assets": [],
+      "why": "paragraph/book compression; unverified"
+     }
+    ],
+    "must_match_cut": [
+     "Every U07 frame has the dark void background, never beige/workshop/rough card",
+     "Boatness fan present upper right in every sampled beat B086-B095 with the cream boatness arrow",
+     "Text lives in a dark-olive bordered panel left/centre, not floating chips",
+     "Each word in panel has its own circular glyph beneath it from B087 on",
+     "Camera locked B086-B095 (no drift) unless cut proves otherwise",
+     "B092 shows pink 'container' arrow diverging from boatness when 'store' replaces 'travel'",
+     "Result arrows land near, not on, boatness for definition/sentence",
+     "Panel text >=27 px cap at 720p and contrast >=4.5:1 (fix cut's small text, keep its layout)"
+    ],
+    "unverified": [
+     "B090-B091, B096-B099 frames",
+     "exact cut beat times beyond sampled frame (cut clock drifts up to ~12 s from B083)",
+     "any camera micro-motion between samples"
+    ]
+   },
+   "src_complete": true
+  },
+  {
+   "id": "U08",
+   "name": "The concept map, workshop and river (context question)",
+   "purpose": "Return to the concept map (houseboat as boat and home, a wooden boat borrowing two directions), admit there are more directions than we can show (12,288 in the largest GPT-3), then pose the next problem: can context change a word's direction (bank at the computer vs by the river).",
+   "serves_objective": "Closes this section and hands off to the next one with an open question.",
+   "beats": [
+    "B095",
+    "B107.4"
+   ],
+   "theme_rules": {
+    "motion_style": "unspecified in sources",
+    "entrance_ease": "unspecified in sources",
+    "camera": "pull back from the screen into a low-poly computer room, then a low-poly river with a boat (B106–B107)",
+    "look": "neighbourhood insets; low-poly room and river",
+    "build_class": "2D/3D-simple; 3D low-poly for B106–B107",
+    "emphasis": "pulse on spoken mention (see story.emphasis_rule)"
+   },
+   "scope": "rebuild as-is, open for later iteration",
+   "draft": "needs Hadi (theme_rules partly from ChatGPT motion text / REBUILD_PLAN classes; purposes are Muse's reading)",
+   "beats_planned": [
+    "B102",
+    "B109"
+   ],
+   "status": "Hadi 09:02: removed for rebuild from ChatGPT's original assets (matched to the cut).",
+   "visual_story": {
+    "objective": "Close the section: return to the established concept map in the dark void (houseboat sits between house and boat neighbourhoods, wooden boat borrows directions), admit far more directions exist (12,288, largest GPT-3), then physically pull out of the computer into the low-poly workshop and through the window to a low-poly river with a wooden boat, setting up the context question.",
+    "camera": [
+     {
+      "beats": "B102-B105",
+      "cut_time": "~686-718 s",
+      "move": "Locked/near-static 2D framing on the void concept radial with two inset panels at right; no visible camera move across 688-712 s frames",
+      "why": "Viewer re-reads the established map; change comes from labels/insets/number appearing, not camera"
+     },
+     {
+      "beats": "B106-B107 (planned B108-B109 in new script)",
+      "cut_time": "~720-736 s",
+      "move": "One long eased pull back: from CRT screen out into the low-poly workshop room (CRT on desk showing the radial + '12,288'), toward/through the open window, ending low over the river on the wooden boat",
+      "why": "Leave the computer and ground the next question (bank at computer vs by the river) in a real place; one continuous move per PLN-CUTPARITY ('One long eased pull')"
+     }
+    ],
+    "spaces": [
+     {
+      "id": "void_concept_map",
+      "beats": "B102-B105",
+      "desc": "Near-black teal-tinted void; radial of ~13 thin coloured arrows from one glowing origin, word labels at tips (wood, brick, house, speed, patrol, stone, sport, location, age, transport, boatness, purpose, size); two small 3D wireframe boat/house glyphs on rays"
+     },
+     {
+      "id": "workshop_room",
+      "beats": "B106",
+      "desc": "Low-poly warm workshop: shelves of ceramic pots, open wooden window shutters, cream CRT computer + keyboard on wooden desk, teal-rimmed tray at left; CRT shows the concept radial and '12,288'"
+     },
+     {
+      "id": "river_exterior",
+      "beats": "B106-B107",
+      "desc": "Low-poly green trees, still teal river/pond with soft reflections, wooden rowing boat; potted plants on window sill frame the first view"
+     }
+    ],
+    "look": {
+     "void_bg": "near-black with slight teal",
+     "rays": "thin pastel coloured lines (green, lilac, cyan, peach) with cone heads, faint glow",
+     "labels": "small white/cream sans text at ray tips",
+     "insets": "dark olive panels with thin light border, title 'House neighborhood' / 'Boat neighborhood', each a small 3-axis gizmo (house: floor area, age, material cost -> later location; boat: size, age, speed), thin leader lines from radial to panel",
+     "highlight_tag": "'houseboat' cream/yellow tag between the two panels with leaders to both",
+     "big_number": "'12,288' large cream bold, 'dimensions' below, 'Largest GPT-3' small grey, top-left",
+     "room_and_river": "stylised low-poly 3D, warm wood + teal palette, soft daylight; matches earlier workshop/CRT assets",
+     "fades": "unverified (frames only sampled every 4-8 s)"
+    },
+    "motifs": [
+     "concept radial (payoff of the map built inside the computer)",
+     "houseboat as boat AND home (two neighbourhoods)",
+     "wooden boat borrowing two directions (wood + boat)",
+     "CRT screen as the window between workshop and concept space",
+     "workshop -> window -> river (return to the real world; setup for 'bank' context)"
+    ],
+    "beats": [
+     {
+      "id": "B102",
+      "picture": "Void radial with House neighborhood (floor area/age/material cost) and Boat neighborhood (size/age/speed) insets, leaders from rays",
+      "camera": "static",
+      "assets": [
+       "assets-intake/grounded/assets/established-concept-map.png",
+       "assets-intake/grounded/conceptual_scenes.py",
+       "assets-intake/continuity/rel/assets/wood.wav"
+      ],
+      "why": "Re-establish the map and the two neighbourhoods"
+     },
+     {
+      "id": "B103-B104",
+      "picture": "'houseboat' label appears faint between panels then becomes a highlighted tag with leaders to both insets; 'wooden boat' label on boat ray; house inset axis 'material cost' becomes 'location' by 704 s",
+      "camera": "static",
+      "assets": [
+       "assets-intake/grounded/prior_scenes.py",
+       "assets-intake/grounded/vector_art.py",
+       "assets-intake/grounded/takes/voice90.wav"
+      ],
+      "why": "Houseboat belongs to both neighbourhoods; wooden boat borrows directions. NOTE B103/B104 retired in new locked arc; content to be refit"
+     },
+     {
+      "id": "B105",
+      "picture": "'12,288 dimensions / Largest GPT-3' appears top-left over the same map",
+      "camera": "static",
+      "assets": [
+       "assets-intake/grounded/takes/voice91.wav"
+      ],
+      "why": "More directions than can be drawn"
+     },
+     {
+      "id": "B106",
+      "picture": "Pull out of CRT into low-poly workshop; CRT shows radial + 12,288; open window with river view",
+      "camera": "long eased pull back toward window",
+      "assets": [
+       "assets-intake/grounded/assets/mesh.npz",
+       "assets-intake/grounded/assets/stage.jpg",
+       "assets-intake/grounded/assets/room-extension.jpg",
+       "assets-intake/grounded/assets/world.json",
+       "assets-intake/grounded/grounded_exit.py",
+       "assets-intake/grounded/takes/voice92.wav"
+      ],
+      "why": "Leave the computer, keep its content visible on the screen"
+     },
+     {
+      "id": "B107",
+      "picture": "Through window to low-poly river; ends on wooden rowing boat on the water",
+      "camera": "continues same pull, ends low over the water on the boat",
+      "assets": [
+       "assets-intake/grounded/assets/river-exterior.jpg",
+       "assets-intake/grounded/assets/river-ambience.mp3",
+       "assets-intake/grounded/assets/void_scene.py"
+      ],
+      "why": "Ground the context question (bank by the river); final image of the section"
+     }
+    ],
+    "must_match_cut": [
+     "B102-B105 background is the dark void (never beige/cream stage)",
+     "Concept radial has >=12 coloured rays from one origin with word labels at tips",
+     "Two inset panels titled 'House neighborhood' and 'Boat neighborhood', each with a 3-axis gizmo and leader lines to the radial",
+     "'houseboat' tag sits between the two insets with leaders to both",
+     "'12,288 / dimensions / Largest GPT-3' shown top-left, legible on phone (>=27 px cap at 720p)",
+     "Exit is ONE continuous eased camera pull: CRT screen -> workshop room -> window -> river; no cut, no stop-start",
+     "CRT in the room shows the same radial and 12,288 as the void just left",
+     "Workshop and river are low-poly 3D (not flat cards); final frame holds the wooden boat on the river",
+     "Assets come from assets-intake/grounded (mesh, stage, room-extension, river-exterior, river-ambience); no frames grabbed from the cut MP4",
+     "Inset fade/entrance timing: unverified, must be measured from cut before build"
+    ]
+   },
+   "src_complete": true
+  }
+ ],
+ "scenes": [
+  {
+   "id": "U5-S1",
+   "unit": "U05",
+   "pdf_unit": "U5",
+   "beats": [
+    "B049",
+    "B049.1"
+   ],
+   "title": "The first photograph: its arrows lift out, background stripped",
+   "src": "U5 APPROVED v7 p4-p9 P100 P104 P2 P3 P101 P102 P4 P103 P107 P5",
+   "visual": {
+    "nodes": []
+   }
+  },
+  {
+   "id": "U5-S2",
+   "unit": "U05",
+   "pdf_unit": "U5",
+   "beats": [
+    "B050",
+    "B050"
+   ],
+   "title": "The speed print: speed gets its own axis, rise and sink",
+   "src": "U5 APPROVED v7 p9-p11 P6 P108 P7 P120",
+   "visual": {
+    "nodes": []
+   }
+  },
+  {
+   "id": "U5-S3",
+   "unit": "U05",
+   "pdf_unit": "U5",
+   "beats": [
+    "B051",
+    "B052"
+   ],
+   "title": "One orbit, one swing head-on: one more direction, room in here",
+   "src": "U5 APPROVED v7 p11-p14 P8 P121 P9 P122 P10 P124 P11",
+   "visual": {
+    "nodes": [
+     {
+      "id": "u5-s3-void",
+      "type": "image",
+      "asset": "computer-void",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       [
+        "@B052",
+        "beat_end"
+       ]
+      ],
+      "why": "scene background: inside-computer void under the whole scene (unit < scene < beat), so beat cross-dissolve dips and beat seams never fall to black or to the legacy fragment picture; B050/B056 beat containers have no void node of their own; seam row 3b 2026-12-21: scene void crossfades in 0->0.25 s with b051-void+b051-k1 over the eased u5-cluster (instant opaque scene void masked the cluster = blink-to-black)",
+      "src": "U5 APPROVED v7 (void panels throughout); asset reused from b046-050.json",
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         0
+        ],
+        [
+         0.25,
+         1,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "u5-s3-carry-in",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       1.2
+      ],
+      "why": "entry carry = B051 opening still (beat b051-k1, scale 1.0 at t=0); fades out under the beat orbit keyframes; suppressed by stretch 1 seam fix 2026-12-20 23:51: duplicate of b051-k1 plate, the eased u5-cluster is the carry-in now",
+      "src": "U5 APPROVED v7 P121 frame 1, PDF p12 (beat asset u5-b051-k1, b051-055.json)",
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         0
+        ],
+        [
+         1.2,
+         0,
+         "hold"
+        ]
+       ]
+      },
+      "children": [
+       {
+        "id": "u5-s3-carry-in--u05-p121-f1-plate",
+        "type": "image",
+        "asset": "u05-p121-f1-plate",
+        "box": [
+         -384.0,
+         -216.0,
+         2044.8,
+         1150.2
+        ],
+        "src": "plans/context/units/unit-05-APPROVED-v7.pdf :: U5 v7 P121 (page 12) — P121 frame 1 :: asset line u05-p121-f1-plate (REUSED, review-pass)"
+       },
+       {
+        "id": "u5-s3-carry-in--u05-p121-f1-overlay",
+        "type": "image",
+        "asset": "u05-p121-f1-overlay",
+        "box": [
+         -384.0,
+         -216.0,
+         2044.8,
+         1150.2
+        ],
+        "src": "plans/context/units/unit-05-APPROVED-v7.pdf :: U5 v7 P121 (page 12) — P121 frame 1 :: asset line u05-p121-f1-overlay (NEW, review-pass)"
+       }
+      ],
+      "p4_retarget": {
+       "was_asset": "u5-b051-k1",
+       "to": [
+        "u05-p121-f1-plate",
+        "u05-p121-f1-overlay"
+       ],
+       "note": "P4 2026-12-19: carry retargeted to the asset-line layers of beat node b051-k1 (b051-055.json); id/box/time/tracks unchanged"
+      }
+     },
+     {
+      "id": "u5-s3-carry-b051",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B051",
+        7.710708
+       ],
+       [
+        "@B051",
+        9.210708
+       ]
+      ],
+      "why": "B051 closing still at its end state (scale 1.05, brightness 0.78; beat b052-k0 holds exactly this): scene carry across the B051->B052 seam",
+      "src": "U5 APPROVED v7 P121 frame 3, PDF p12 (beat asset u5-b051-k3, b051-055.json)",
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "@B051",
+          7.710708
+         ],
+         0
+        ],
+        [
+         [
+          "@B051",
+          8.210708
+         ],
+         1,
+         "smooth"
+        ],
+        [
+         [
+          "@B051",
+          8.710708
+         ],
+         1,
+         "hold"
+        ],
+        [
+         [
+          "@B051",
+          9.210708
+         ],
+         0,
+         "smooth"
+        ]
+       ],
+       "scale": [
+        [
+         [
+          "@B051",
+          7.710708
+         ],
+         1.05
+        ]
+       ],
+       "brightness": [
+        [
+         [
+          "@B051",
+          7.710708
+         ],
+         0.78
+        ]
+       ]
+      },
+      "children": [
+       {
+        "id": "u5-s3-carry-b051--u05-p121-f3-plate",
+        "type": "image",
+        "asset": "u05-p121-f3-plate",
+        "box": [
+         -384.0,
+         -216.0,
+         2044.8,
+         1150.2
+        ],
+        "src": "plans/context/units/unit-05-APPROVED-v7.pdf :: U5 v7 P121 (page 12) — P121 frame 3 :: asset line u05-p121-f3-plate (REUSED, review-pass)"
+       },
+       {
+        "id": "u5-s3-carry-b051--u05-p121-f3-overlay",
+        "type": "image",
+        "asset": "u05-p121-f3-overlay",
+        "box": [
+         -384.0,
+         -216.0,
+         2044.8,
+         1150.2
+        ],
+        "src": "plans/context/units/unit-05-APPROVED-v7.pdf :: U5 v7 P121 (page 12) — P121 frame 3 :: asset line u05-p121-f3-overlay (NEW, review-pass)"
+       }
+      ],
+      "p4_retarget": {
+       "was_asset": "u5-b051-k3",
+       "to": [
+        "u05-p121-f3-plate",
+        "u05-p121-f3-overlay"
+       ],
+       "note": "P4 2026-12-19: carry retargeted to the asset-line layers of beat node b051-k3 (b051-055.json); id/box/time/tracks unchanged"
+      }
+     },
+     {
+      "id": "u5-s3-carry-b052",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B052",
+        7.3395
+       ],
+       [
+        "@B052",
+        "beat_end"
+       ]
+      ],
+      "why": "B052 closing still (head-on, room in here; beat b0521-k0 holds it): held to scene end, identical to U5-S4 entry carry",
+      "src": "U5 APPROVED v7 P124 frame 2, PDF p14 (beat asset u5-b052-k5, b051-055.json)",
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "@B052",
+          7.3395
+         ],
+         0
+        ],
+        [
+         [
+          "@B052",
+          7.8395
+         ],
+         1,
+         "smooth"
+        ],
+        [
+         [
+          "@B052",
+          "beat_end"
+         ],
+         1,
+         "hold"
+        ]
+       ]
+      },
+      "children": [
+       {
+        "id": "u5-s3-carry-b052--u05-p124-f2-plate",
+        "type": "image",
+        "asset": "u05-p124-f2-plate",
+        "box": [
+         0.0,
+         0.0,
+         1280.0,
+         720.0
+        ],
+        "src": "plans/context/units/unit-05-APPROVED-v7.pdf :: U5 v7 P124 (page 14) :: asset line u05-p124-f2-plate (REUSED, review-pass)"
+       }
+      ],
+      "p4_retarget": {
+       "was_asset": "u5-b052-k5",
+       "to": [
+        "u05-p124-f2-plate"
+       ],
+       "note": "P4 2026-12-19: carry retargeted to the asset-line layers of beat node b052-k5 (b051-055.json); id/box/time/tracks unchanged"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "U5-S4",
+   "unit": "U05",
+   "pdf_unit": "U5",
+   "beats": [
+    "B052.1",
+    "B053.1"
+   ],
+   "title": "The far origin: pull back along the shafts, two ways to draw",
+   "src": "U5 APPROVED v7 p15-p21 P12 P13 P123 P14 P105 P15 P106 P16 P110 P111 P17 P112 P18 P113",
+   "visual": {
+    "nodes": [
+     {
+      "id": "u5-s4-void",
+      "type": "image",
+      "asset": "computer-void",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       [
+        "@B053.1",
+        "beat_end"
+       ]
+      ],
+      "why": "scene background: inside-computer void under the whole scene (unit < scene < beat), so beat cross-dissolve dips and beat seams never fall to black or to the legacy fragment picture; B050/B056 beat containers have no void node of their own",
+      "src": "U5 APPROVED v7 (void panels throughout); asset reused from b046-050.json"
+     },
+     {
+      "id": "u5-s4-carry-in",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       1.2
+      ],
+      "why": "entry carry = U5-S3 exit still (beat b0521-k0); fades out under B052.1 pull-back keyframes",
+      "src": "U5 APPROVED v7 P124 frame 2, PDF p14 (beat asset u5-b052-k5, b051-055.json)",
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         1
+        ],
+        [
+         0.7,
+         1,
+         "hold"
+        ],
+        [
+         1.2,
+         0,
+         "smooth"
+        ]
+       ]
+      },
+      "children": [
+       {
+        "id": "u5-s4-carry-in--u05-p124-f2-plate",
+        "type": "image",
+        "asset": "u05-p124-f2-plate",
+        "box": [
+         0.0,
+         0.0,
+         1280.0,
+         720.0
+        ],
+        "src": "plans/context/units/unit-05-APPROVED-v7.pdf :: U5 v7 P124 (page 14) :: asset line u05-p124-f2-plate (REUSED, review-pass)"
+       }
+      ],
+      "p4_retarget": {
+       "was_asset": "u5-b052-k5",
+       "to": [
+        "u05-p124-f2-plate"
+       ],
+       "note": "P4 2026-12-19: carry retargeted to the asset-line layers of beat node b052-k5 (b051-055.json); id/box/time/tracks unchanged"
+      }
+     },
+     {
+      "id": "u5-s4-carry-b0521",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B052.1",
+        9.415833
+       ],
+       [
+        "@B052.1",
+        10.915833
+       ]
+      ],
+      "why": "B052.1 closing still (far origin revealed; beat b053-k0 holds it): scene carry across the B052.1->B053 seam",
+      "src": "U5 APPROVED v7 P14 (beat asset u5-b0521-k3, b051-055.json)",
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "@B052.1",
+          9.415833
+         ],
+         0
+        ],
+        [
+         [
+          "@B052.1",
+          9.915833
+         ],
+         1,
+         "smooth"
+        ],
+        [
+         [
+          "@B052.1",
+          10.415833
+         ],
+         1,
+         "hold"
+        ],
+        [
+         [
+          "@B052.1",
+          10.915833
+         ],
+         0,
+         "smooth"
+        ]
+       ]
+      },
+      "children": [
+       {
+        "id": "u5-s4-carry-b0521--u05-p14-plate",
+        "type": "image",
+        "asset": "u05-p14-plate",
+        "box": [
+         0.0,
+         0.0,
+         1280.0,
+         720.0
+        ],
+        "src": "plans/context/units/unit-05-APPROVED-v7.pdf :: U5 v7 P14 (page 16) :: asset line u05-p14-plate (REUSED, review-pass)"
+       }
+      ],
+      "p4_retarget": {
+       "was_asset": "u5-b0521-k3",
+       "to": [
+        "u05-p14-plate"
+       ],
+       "note": "P4 2026-12-19: carry retargeted to the asset-line layers of beat node b0521-k3 (b051-055.json); id/box/time/tracks unchanged"
+      }
+     },
+     {
+      "id": "u5-s4-carry-b053",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B053",
+        2.080958
+       ],
+       [
+        "@B053",
+        3.580958
+       ]
+      ],
+      "why": "B053 closing still (side view, shafts run together, scale 1.04; beat b0531-k0 holds it at 1.04): scene carry across the B053->B053.1 seam",
+      "src": "U5 APPROVED v7 P106 TARGET, PDF p18 (beat asset u5-b053-k2, b051-055.json)",
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "@B053",
+          2.080958
+         ],
+         0
+        ],
+        [
+         [
+          "@B053",
+          2.580958
+         ],
+         1,
+         "smooth"
+        ],
+        [
+         [
+          "@B053",
+          3.080958
+         ],
+         1,
+         "hold"
+        ],
+        [
+         [
+          "@B053",
+          3.580958
+         ],
+         0,
+         "smooth"
+        ]
+       ],
+       "scale": [
+        [
+         [
+          "@B053",
+          2.080958
+         ],
+         1.04
+        ]
+       ]
+      },
+      "children": [
+       {
+        "id": "u5-s4-carry-b053--u05-p106-plate",
+        "type": "image",
+        "asset": "u05-p106-plate",
+        "box": [
+         0.0,
+         0.0,
+         1280.0,
+         720.0
+        ],
+        "src": "plans/context/units/unit-05-APPROVED-v7.pdf :: U5 v7 P106 (page 18) :: asset line u05-p106-plate (REUSED, review-pass)"
+       }
+      ],
+      "p4_retarget": {
+       "was_asset": "u5-b053-k2",
+       "to": [
+        "u05-p106-plate"
+       ],
+       "note": "P4 2026-12-19: carry retargeted to the asset-line layers of beat node b053-k2 (b051-055.json); id/box/time/tracks unchanged"
+      }
+     },
+     {
+      "id": "u5-s4-carry-b0531",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B053.1",
+        16.321896
+       ],
+       [
+        "@B053.1",
+        "beat_end"
+       ]
+      ],
+      "why": "B053.1 closing still (straight lines kept, local view parked; beat b054-k0 holds it): held to scene end, identical to U5-S5 entry carry",
+      "src": "U5 APPROVED v7 P113 TARGET, PDF p21 (beat asset u5-b0531-k4, b051-055.json)",
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "@B053.1",
+          16.321896
+         ],
+         0
+        ],
+        [
+         [
+          "@B053.1",
+          16.821896
+         ],
+         1,
+         "smooth"
+        ],
+        [
+         [
+          "@B053.1",
+          "beat_end"
+         ],
+         1,
+         "hold"
+        ]
+       ]
+      },
+      "children": [
+       {
+        "id": "u5-s4-carry-b0531--u05-p113-plate",
+        "type": "image",
+        "asset": "u05-p113-plate",
+        "box": [
+         0.0,
+         0.0,
+         1280.0,
+         720.0
+        ],
+        "src": "plans/context/units/unit-05-APPROVED-v7.pdf :: U5 v7 P113 (page 21) :: asset line u05-p113-plate (REUSED, review-pass)"
+       }
+      ],
+      "p4_retarget": {
+       "was_asset": "u5-b0531-k4",
+       "to": [
+        "u05-p113-plate"
+       ],
+       "note": "P4 2026-12-19: carry retargeted to the asset-line layers of beat node b0531-k4 (b051-055.json); id/box/time/tracks unchanged"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "U5-S5",
+   "unit": "U05",
+   "pdf_unit": "U5",
+   "beats": [
+    "B054",
+    "B055"
+   ],
+   "title": "Pointing the same way all along; the average named boatness",
+   "src": "U5 APPROVED v7 p22-p28 P19 P126 P20 P21 P134 P131 P22 P132 P23 P24 P133 P25 P135",
+   "visual": {
+    "nodes": [
+     {
+      "id": "u5-s5-void",
+      "type": "image",
+      "asset": "computer-void",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       [
+        "@B055",
+        "beat_end"
+       ]
+      ],
+      "why": "scene background: inside-computer void under the whole scene (unit < scene < beat), so beat cross-dissolve dips and beat seams never fall to black or to the legacy fragment picture; B050/B056 beat containers have no void node of their own",
+      "src": "U5 APPROVED v7 (void panels throughout); asset reused from b046-050.json"
+     },
+     {
+      "id": "u5-s5-carry-in",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       1.2
+      ],
+      "why": "entry carry = U5-S4 exit still (beat b054-k0); fades out under B054 keyframes",
+      "src": "U5 APPROVED v7 P113 TARGET, PDF p21 (beat asset u5-b0531-k4, b051-055.json)",
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         1
+        ],
+        [
+         0.7,
+         1,
+         "hold"
+        ],
+        [
+         1.2,
+         0,
+         "smooth"
+        ]
+       ]
+      },
+      "children": [
+       {
+        "id": "u5-s5-carry-in--u05-p113-plate",
+        "type": "image",
+        "asset": "u05-p113-plate",
+        "box": [
+         0.0,
+         0.0,
+         1280.0,
+         720.0
+        ],
+        "src": "plans/context/units/unit-05-APPROVED-v7.pdf :: U5 v7 P113 (page 21) :: asset line u05-p113-plate (REUSED, review-pass)"
+       }
+      ],
+      "p4_retarget": {
+       "was_asset": "u5-b0531-k4",
+       "to": [
+        "u05-p113-plate"
+       ],
+       "note": "P4 2026-12-19: carry retargeted to the asset-line layers of beat node b0531-k4 (b051-055.json); id/box/time/tracks unchanged"
+      }
+     },
+     {
+      "id": "u5-s5-carry-b054",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B054",
+        7.024917
+       ],
+       [
+        "@B054",
+        8.524917
+       ]
+      ],
+      "why": "B054 closing still (beat b054-k2 = u5-b053-k1 at scale 1.0; beat b055-k0 holds the same asset): scene carry across the B054->B055 seam",
+      "src": "U5 APPROVED v7 P126 frame 2 = P105 render, PDF p22 (beat asset u5-b053-k1, b051-055.json)",
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "@B054",
+          7.024917
+         ],
+         0
+        ],
+        [
+         [
+          "@B054",
+          7.524917
+         ],
+         1,
+         "smooth"
+        ],
+        [
+         [
+          "@B054",
+          8.024917
+         ],
+         1,
+         "hold"
+        ],
+        [
+         [
+          "@B054",
+          8.524917
+         ],
+         0,
+         "smooth"
+        ]
+       ]
+      },
+      "children": [
+       {
+        "id": "u5-s5-carry-b054--u05-p105-plate",
+        "type": "image",
+        "asset": "u05-p105-plate",
+        "box": [
+         0.0,
+         0.0,
+         1280.0,
+         720.0
+        ],
+        "src": "plans/context/units/unit-05-APPROVED-v7.pdf :: U5 v7 P105 (page 17) :: asset line u05-p105-plate (REUSED, review-pass)"
+       }
+      ],
+      "p4_retarget": {
+       "was_asset": "u5-b053-k1",
+       "to": [
+        "u05-p105-plate"
+       ],
+       "note": "P4 2026-12-19: carry retargeted to the asset-line layers of beat node b053-k1 (b051-055.json); id/box/time/tracks unchanged"
+      }
+     },
+     {
+      "id": "u5-s5-carry-b055",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B055",
+        23.390208
+       ],
+       [
+        "@B055",
+        "beat_end"
+       ]
+      ],
+      "why": "B055 closing still (boatness held, scale 1.02 at beat end): held to scene end; B056 opens on P114 (look back down the arrow), a real camera change mirrored at scene level",
+      "src": "U5 APPROVED v7 P135 frame 2, PDF p28 (beat asset u5-b055-k8, b051-055.json)",
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "@B055",
+          23.390208
+         ],
+         0
+        ],
+        [
+         [
+          "@B055",
+          23.890208
+         ],
+         1,
+         "smooth"
+        ],
+        [
+         [
+          "@B055",
+          "beat_end"
+         ],
+         1,
+         "hold"
+        ]
+       ],
+       "scale": [
+        [
+         [
+          "@B055",
+          23.390208
+         ],
+         1.02
+        ]
+       ]
+      },
+      "children": [
+       {
+        "id": "u5-s5-carry-b055--u05-p135-plate",
+        "type": "image",
+        "asset": "u05-p135-plate",
+        "box": [
+         -266.0,
+         -84.0,
+         1564.8,
+         880.2
+        ],
+        "src": "plans/context/units/unit-05-APPROVED-v7.pdf :: U5 v7 P135 (page 28) :: asset line u05-p135-plate (REUSED, review-pass)"
+       },
+       {
+        "id": "u5-s5-carry-b055--u05-p135-f2-overlay",
+        "type": "image",
+        "asset": "u05-p135-f2-overlay",
+        "box": [
+         -266.0,
+         -84.0,
+         1564.8,
+         880.2
+        ],
+        "src": "plans/context/units/unit-05-APPROVED-v7.pdf :: U5 v7 P135 (page 28) — P135 frame 2 :: asset line u05-p135-f2-overlay (NEW, review-pass)"
+       }
+      ],
+      "p4_retarget": {
+       "was_asset": "u5-b055-k8",
+       "to": [
+        "u05-p135-plate",
+        "u05-p135-f2-overlay"
+       ],
+       "note": "P4 2026-12-19: carry retargeted to the asset-line layers of beat node b055-k8 (b051-055.json); id/box/time/tracks unchanged"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "U5-S6",
+   "unit": "U05",
+   "pdf_unit": "U5",
+   "beats": [
+    "B056",
+    "B056"
+   ],
+   "title": "Back to the local origin: the second photograph returns",
+   "src": "U5 APPROVED v7 p28-p30 P26 P114 P27 P141",
+   "visual": {
+    "nodes": [
+     {
+      "id": "u5-s6-void",
+      "type": "image",
+      "asset": "computer-void",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       [
+        "@B056",
+        "beat_end"
+       ]
+      ],
+      "why": "scene background: inside-computer void under the whole scene (unit < scene < beat), so beat cross-dissolve dips and beat seams never fall to black or to the legacy fragment picture; B050/B056 beat containers have no void node of their own",
+      "src": "U5 APPROVED v7 (void panels throughout); asset reused from b046-050.json"
+     },
+     {
+      "id": "u5-s6-carry-in",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       1.2
+      ],
+      "why": "entry carry = B056 opening still (beat vb-b056-k1-P114, scale 1.0 at t=0); fades out under the beat push-in",
+      "src": "U5 APPROVED v7 P114 (beat asset vb-u5-P114, b056-060.json)",
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         1
+        ],
+        [
+         0.7,
+         1,
+         "hold"
+        ],
+        [
+         1.2,
+         0,
+         "smooth"
+        ]
+       ]
+      },
+      "children": [
+       {
+        "id": "u5-s6-carry-in--u05-p114-plate",
+        "type": "image",
+        "asset": "u05-p114-plate",
+        "box": [
+         -10.0,
+         -8.0,
+         1299.2,
+         730.8
+        ],
+        "src": "plans/context/units/unit-05-APPROVED-v7.pdf :: U5 v7 P114 (page 29) :: asset line u05-p114-plate (REUSED, review-pass)"
+       }
+      ],
+      "p4_retarget": {
+       "was_asset": "vb-u5-P114",
+       "to": [
+        "u05-p114-plate"
+       ],
+       "note": "P4 2026-12-19: carry retargeted to the asset-line layers of beat node vb-b056-k1-P114 (b056-060.json); id/box/time/tracks unchanged"
+      }
+     },
+     {
+      "id": "u5-s6-carry-b056",
+      "type": "image",
+      "asset": "vb-u5-P141",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B056",
+        7.434542
+       ],
+       [
+        "@B056",
+        "beat_end"
+       ]
+      ],
+      "why": "B056 closing still P141 = U6 v16 P1 frame 1 (beat vb-b056-k3-P141, held opaque to beat end; beat vb-b057-k1-P141 opens U6 on it): held to scene end",
+      "src": "U5 APPROVED v7 P141 (beat asset vb-u5-P141, b056-060.json)",
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "@B056",
+          7.434542
+         ],
+         0
+        ],
+        [
+         [
+          "@B056",
+          7.934542
+         ],
+         1,
+         "smooth"
+        ],
+        [
+         [
+          "@B056",
+          "beat_end"
+         ],
+         1,
+         "hold"
+        ]
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "U6-S1",
+   "unit": "U05",
+   "pdf_unit": "U6",
+   "beats": [
+    "B057",
+    "B059"
+   ],
+   "title": "The workshop map's limit, held at the local view (houseboat, cutter, three axes)",
+   "src": "U6 ravi v16 (accepted 2026-12-19) p3-p6 P1-P8",
+   "visual": {
+    "nodes": [
+     {
+      "id": "sc-u6s1-bg",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       [
+        "@B059",
+        "beat_end"
+       ]
+      ],
+      "style": {
+       "background": "#0a0b0e"
+      },
+      "why": "Scene void bed in the U6 panel void colour #0a0b0e (beat bg vb-b057-bg and panel corners), full scene, under every beat dissolve.",
+      "src": "U6 ravi v16 (accepted 2026-12-19) p3-p6 P1-P8"
+     },
+     {
+      "id": "sc-u6s1-entry-p141",
+      "type": "image",
+      "asset": "vb-u5-P141",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       [
+        "@B057",
+        1.3
+       ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         1
+        ],
+        [
+         [
+          "@B057",
+          1.0
+         ],
+         1
+        ],
+        [
+         [
+          "@B057",
+          1.3
+         ],
+         0
+        ]
+       ]
+      },
+      "why": "Entry carry: U5 P141, the frame B056 ended on and B057 opens on (U6 P1 frame 1); held under B057's pull-back so the 13-arrow fan never cuts in. Scene layer sits under the beat layer (unit<scene<beat): the carry is the outgoing frame itself, pixel-aligned, so it only shows through the incoming beat's dissolve or a beat gap and never ghosts a different picture.",
+      "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31) P1 frame 1 = U5 P141"
+     },
+     {
+      "id": "sc-u6s1-carry-b058-p3",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B058",
+        -0.4
+       ],
+       [
+        "@B058",
+        1.55
+       ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "@B058",
+          -0.4
+         ],
+         1
+        ],
+        [
+         [
+          "@B058",
+          1.3
+         ],
+         1
+        ],
+        [
+         [
+          "@B058",
+          1.55
+         ],
+         0
+        ]
+       ]
+      },
+      "why": "B057->B058 carry: P3 lit houseboat+cutter fan held under B058 while P4 (houseboat home wire) dissolves in, landing 1.3 s. Scene layer sits under the beat layer (unit<scene<beat): the carry is the outgoing frame itself, pixel-aligned, so it only shows through the incoming beat's dissolve or a beat gap and never ghosts a different picture.",
+      "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31) P3",
+      "children": [
+       {
+        "id": "sc-u6s1-carry-b058-p3--u06-p03-plate",
+        "type": "image",
+        "asset": "u06-p03-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "why": "plate layer of u06-p03 (asset line, review-pass)",
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P3 | asset line u06-p03-plate (out/unit-06/REGISTRY.json, review-pass)"
+       },
+       {
+        "id": "sc-u6s1-carry-b058-p3--u06-p03-overlay",
+        "type": "image",
+        "asset": "u06-p03-overlay",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "why": "overlay layer of u06-p03 (asset line, review-pass)",
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P3 | asset line u06-p03-overlay (out/unit-06/REGISTRY.json, review-pass)"
+       }
+      ],
+      "p4_retarget": {
+       "was_asset": "vb-u6-P3",
+       "to": [
+        "u06-p03-plate",
+        "u06-p03-overlay"
+       ],
+       "note": "P4 2026-12-19: carry retargeted to the asset-line layers of beat node vb-b057-k4-P3 (b056-060.json); id/box/time/tracks unchanged"
+      }
+     },
+     {
+      "id": "sc-u6s1-carry-b059-p6",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B059",
+        -0.4
+       ],
+       [
+        "@B059",
+        2.65
+       ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "@B059",
+          -0.4
+         ],
+         1
+        ],
+        [
+         [
+          "@B059",
+          2.4
+         ],
+         1
+        ],
+        [
+         [
+          "@B059",
+          2.65
+         ],
+         0
+        ]
+       ]
+      },
+      "why": "B058->B059 carry: P6 axes-flare frame held under B059 while P7 dissolves in, landing 2.4 s; the three axis labels stay registered. Scene layer sits under the beat layer (unit<scene<beat): the carry is the outgoing frame itself, pixel-aligned, so it only shows through the incoming beat's dissolve or a beat gap and never ghosts a different picture.",
+      "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31) P6",
+      "children": [
+       {
+        "id": "sc-u6s1-carry-b059-p6--u06-p06-plate",
+        "type": "image",
+        "asset": "u06-p06-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "why": "plate layer of u06-p06 (asset line, review-pass)",
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P6 | asset line u06-p06-plate (out/unit-06/REGISTRY.json, review-pass)"
+       },
+       {
+        "id": "sc-u6s1-carry-b059-p6--u06-p06-overlay",
+        "type": "image",
+        "asset": "u06-p06-overlay",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "why": "overlay layer of u06-p06 (asset line, review-pass)",
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P6 | asset line u06-p06-overlay (out/unit-06/REGISTRY.json, review-pass)"
+       }
+      ],
+      "p4_retarget": {
+       "was_asset": "vb-u6-P6",
+       "to": [
+        "u06-p06-plate",
+        "u06-p06-overlay"
+       ],
+       "note": "P4 2026-12-19: carry retargeted to the asset-line layers of beat node vb-b058-k3-P6 (b056-060.json); id/box/time/tracks unchanged"
+      }
+     },
+     {
+      "id": "sc-u6s1-exit-p8",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B059",
+        3.9
+       ],
+       [
+        "@B059",
+        "beat_end"
+       ]
+      ],
+      "why": "Scene exit hold: P8 (axes faded, fan held at LOCAL) from its landing at B059+3.9 to scene end; this is the frame U6-S2 entry carries, so the arrow set crosses the scene boundary unchanged. Scene layer sits under the beat layer (unit<scene<beat): the carry is the outgoing frame itself, pixel-aligned, so it only shows through the incoming beat's dissolve or a beat gap and never ghosts a different picture.",
+      "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31) P8",
+      "children": [
+       {
+        "id": "sc-u6s1-exit-p8--u06-p08-plate",
+        "type": "image",
+        "asset": "u06-p08-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "why": "plate layer of u06-p08 (asset line, review-pass)",
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P8 | asset line u06-p08-plate (out/unit-06/REGISTRY.json, review-pass)"
+       },
+       {
+        "id": "sc-u6s1-exit-p8--u06-p08-overlay",
+        "type": "image",
+        "asset": "u06-p08-overlay",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "why": "overlay layer of u06-p08 (asset line, review-pass)",
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P8 | asset line u06-p08-overlay (out/unit-06/REGISTRY.json, review-pass)"
+       }
+      ],
+      "p4_retarget": {
+       "was_asset": "vb-u6-P8",
+       "to": [
+        "u06-p08-plate",
+        "u06-p08-overlay"
+       ],
+       "note": "P4 2026-12-19: carry retargeted to the asset-line layers of beat node vb-b059-k2-P8 (b056-060.json); id/box/time/tracks unchanged"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "U6-S2",
+   "unit": "U05",
+   "pdf_unit": "U6",
+   "beats": [
+    "B059.1",
+    "B061"
+   ],
+   "title": "A different three: the slot machine, arrows swing into bundles by use",
+   "src": "U6 ravi v16 (accepted 2026-12-19) p7-p10 P9-P16",
+   "visual": {
+    "nodes": [
+     {
+      "id": "sc-u6s2-bg",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       [
+        "@B061",
+        "beat_end"
+       ]
+      ],
+      "style": {
+       "background": "#0a0b0e"
+      },
+      "why": "Scene void bed #0a0b0e, full scene; the slot machine and bundle frames are opaque panels on this void.",
+      "src": "U6 ravi v16 (accepted 2026-12-19) p7-p10 P9-P16"
+     },
+     {
+      "id": "sc-u6s2-entry-p8",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       [
+        "@B059.1",
+        1.65
+       ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         1
+        ],
+        [
+         [
+          "@B059.1",
+          1.4
+         ],
+         1
+        ],
+        [
+         [
+          "@B059.1",
+          1.65
+         ],
+         0
+        ]
+       ]
+      },
+      "why": "Entry carry: U6-S1 exit P8 held under B059.1 while the slot machine P9/P10 reels arrive (beat fades P8 out 0.6-1.4 s); the fan is replaced by the machine, not cut. Scene layer sits under the beat layer (unit<scene<beat): the carry is the outgoing frame itself, pixel-aligned, so it only shows through the incoming beat's dissolve or a beat gap and never ghosts a different picture.",
+      "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31) P8",
+      "children": [
+       {
+        "id": "sc-u6s2-entry-p8--u06-p08-plate",
+        "type": "image",
+        "asset": "u06-p08-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "why": "plate layer of u06-p08 (asset line, review-pass)",
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P8 | asset line u06-p08-plate (out/unit-06/REGISTRY.json, review-pass)"
+       },
+       {
+        "id": "sc-u6s2-entry-p8--u06-p08-overlay",
+        "type": "image",
+        "asset": "u06-p08-overlay",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "why": "overlay layer of u06-p08 (asset line, review-pass)",
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P8 | asset line u06-p08-overlay (out/unit-06/REGISTRY.json, review-pass)"
+       }
+      ],
+      "p4_retarget": {
+       "was_asset": "vb-u6-P8",
+       "to": [
+        "u06-p08-plate",
+        "u06-p08-overlay"
+       ],
+       "note": "P4 2026-12-19: carry retargeted to the asset-line layers of beat node vb-b059-k2-P8 (b056-060.json); id/box/time/tracks unchanged"
+      }
+     },
+     {
+      "id": "sc-u6s2-carry-b060-p10f3",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B060",
+        -0.4
+       ],
+       [
+        "@B060",
+        0.7
+       ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "@B060",
+          -0.4
+         ],
+         1
+        ],
+        [
+         [
+          "@B060",
+          0.45
+         ],
+         1
+        ],
+        [
+         [
+          "@B060",
+          0.7
+         ],
+         0
+        ]
+       ]
+      },
+      "why": "B059.1->B060 carry: P10 frame 3 (reels landed price/carry/time-aboard) under B060's P11 dissolve, landing 0.45 s. Scene layer sits under the beat layer (unit<scene<beat): the carry is the outgoing frame itself, pixel-aligned, so it only shows through the incoming beat's dissolve or a beat gap and never ghosts a different picture.",
+      "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31) P10 frame 3",
+      "children": [
+       {
+        "id": "sc-u6s2-carry-b060-p10f3--u06-p10-f3-plate",
+        "type": "image",
+        "asset": "u06-p10-f3-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "why": "plate layer of u06-p10-f3 (asset line, review-pass)",
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P10 frame 3 | asset line u06-p10-f3-plate (out/unit-06/REGISTRY.json, review-pass)"
+       },
+       {
+        "id": "sc-u6s2-carry-b060-p10f3--u06-p10-f3-overlay",
+        "type": "image",
+        "asset": "u06-p10-f3-overlay",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "why": "overlay layer of u06-p10-f3 (asset line, review-pass)",
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P10 frame 3 | asset line u06-p10-f3-overlay (out/unit-06/REGISTRY.json, review-pass)"
+       }
+      ],
+      "p4_retarget": {
+       "was_asset": "vb-u6-P10f3",
+       "to": [
+        "u06-p10-f3-plate",
+        "u06-p10-f3-overlay"
+       ],
+       "note": "P4 2026-12-19: carry retargeted to the asset-line layers of beat node vb-b0591-k4-P10f3 (b056-060.json); id/box/time/tracks unchanged"
+      }
+     },
+     {
+      "id": "sc-u6s2-carry-b061-p12b",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B061",
+        -0.4
+       ],
+       [
+        "@B061",
+        1.45
+       ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "@B061",
+          -0.4
+         ],
+         1
+        ],
+        [
+         [
+          "@B061",
+          1.2
+         ],
+         1
+        ],
+        [
+         [
+          "@B061",
+          1.45
+         ],
+         0
+        ]
+       ]
+      },
+      "why": "B060->B061 carry: P12B settled NCAM bundle frame (arrows swung into use bundles, dashed ghosts gone) under B061, whose opening p12b is the same frame from the W4 render (mean abs diff 0.61, checked); held until P13 goods bundle lands 1.2 s. Scene layer sits under the beat layer (unit<scene<beat): the carry is the outgoing frame itself, pixel-aligned, so it only shows through the incoming beat's dissolve or a beat gap and never ghosts a different picture.",
+      "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31) P12B/P14 (code P13)",
+      "children": [
+       {
+        "id": "sc-u6s2-carry-b061-p12b--u06-p12b-plate",
+        "type": "image",
+        "asset": "u06-p12b-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "why": "plate layer of u06-p12b (asset line, review-pass)",
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P13 (code P12B) | asset line u06-p12b-plate (out/unit-06/REGISTRY.json, review-pass)"
+       },
+       {
+        "id": "sc-u6s2-carry-b061-p12b--u06-p12b-overlay",
+        "type": "image",
+        "asset": "u06-p12b-overlay",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "why": "overlay layer of u06-p12b (asset line, review-pass)",
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P13 (code P12B) | asset line u06-p12b-overlay (out/unit-06/REGISTRY.json, review-pass)"
+       }
+      ],
+      "p4_retarget": {
+       "was_asset": "vb-u6-P12B",
+       "to": [
+        "u06-p12b-plate",
+        "u06-p12b-overlay"
+       ],
+       "note": "P8 2026-12-19: carry retargeted to the asset-line layers of B060/B061 p12b (b056-060.json) after vb-u6-P12B/u6-b061-p12b entries dropped as unreferenced in fragments; id/box/time/tracks unchanged"
+      }
+     },
+     {
+      "id": "sc-u6s2-exit-p14",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B061",
+        4.65
+       ],
+       [
+        "@B061",
+        "beat_end"
+       ]
+      ],
+      "why": "Scene exit hold: P14 (cruise ship + houseboat time-aboard wires, bundles lit) from landing B061+4.65 to scene end. Next scene opens with the one planned cut (CHOREOGRAPHY CUT), so this hold ends at the boundary and is not dissolved into U6-S3. Scene layer sits under the beat layer (unit<scene<beat): the carry is the outgoing frame itself, pixel-aligned, so it only shows through the incoming beat's dissolve or a beat gap and never ghosts a different picture.",
+      "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31) P16 (code P14)",
+      "children": [
+       {
+        "id": "sc-u6s2-exit-p14--u06-p14-plate",
+        "type": "image",
+        "asset": "u06-p14-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf P16 (code P14) + transcript B061 \"A cruise ship and a houseboat...\" | asset line u06-p14-plate (out/unit-06/REGISTRY.json, review-pass)",
+        "why": "plate layer of u06-p14 (asset line, review-pass)"
+       },
+       {
+        "id": "sc-u6s2-exit-p14--u06-p14-overlay",
+        "type": "image",
+        "asset": "u06-p14-overlay",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf P16 (code P14) + transcript B061 \"A cruise ship and a houseboat...\" | asset line u06-p14-overlay (out/unit-06/REGISTRY.json, review-pass)",
+        "why": "overlay layer of u06-p14 (asset line, review-pass)"
+       }
+      ],
+      "p4_retarget": {
+       "was_asset": "u6-b061-p14",
+       "to": [
+        "u06-p14-plate",
+        "u06-p14-overlay"
+       ],
+       "note": "P4 2026-12-19: carry retargeted to the asset-line layers of beat node b061-k-p14 (b061-065.json); id/box/time/tracks unchanged"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "U6-S3",
+   "unit": "U05",
+   "pdf_unit": "U6",
+   "beats": [
+    "B062",
+    "B064"
+   ],
+   "title": "The little step and its copy: it points toward house",
+   "src": "U6 ravi v16 (accepted 2026-12-19) p11-p13 P17-P22",
+   "visual": {
+    "nodes": [
+     {
+      "id": "sc-u6s3-bg",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       [
+        "@B064",
+        "beat_end"
+       ]
+      ],
+      "style": {
+       "background": "#0a0b0e"
+      },
+      "why": "Scene void bed #0a0b0e, full scene, under the views pushes.",
+      "src": "U6 ravi v16 (accepted 2026-12-19) p11-p13 P17-P22"
+     },
+     {
+      "id": "sc-u6s3-entry-p15",
+      "type": "image",
+      "asset": "u6-b062-p15",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       [
+        "@B062",
+        1.65
+       ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         1
+        ],
+        [
+         [
+          "@B062",
+          1.4
+         ],
+         1
+        ],
+        [
+         [
+          "@B062",
+          1.65
+         ],
+         0
+        ]
+       ]
+      },
+      "why": "Entry bed is the scene's own opening frame P15 (far side view, boatness + bundle), NOT U6-S2's P14: CHOREOGRAPHY's one planned cut on 'Look at the houseboat' is preserved. Held under B062 views pose 0 until the push starts 1.4 s. Scene layer sits under the beat layer (unit<scene<beat): the carry is the outgoing frame itself, pixel-aligned, so it only shows through the incoming beat's dissolve or a beat gap and never ghosts a different picture.",
+      "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31) P15"
+     },
+     {
+      "id": "sc-u6s3-carry-b063-p16",
+      "type": "image",
+      "asset": "u6-b062-p16",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B063",
+        -0.4
+       ],
+       [
+        "@B063",
+        0.85
+       ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "@B063",
+          -0.4
+         ],
+         1
+        ],
+        [
+         [
+          "@B063",
+          0.55
+         ],
+         1
+        ],
+        [
+         [
+          "@B063",
+          0.85
+         ],
+         0
+        ]
+       ]
+      },
+      "why": "B062->B063 carry: P16 (dashed little step at the houseboat tip) under B063 views pose 0, which is this same asset; released as the pull-back copy move starts 0.55 s. Scene layer sits under the beat layer (unit<scene<beat): the carry is the outgoing frame itself, pixel-aligned, so it only shows through the incoming beat's dissolve or a beat gap and never ghosts a different picture.",
+      "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31) P16"
+     },
+     {
+      "id": "sc-u6s3-carry-b064-p17b",
+      "type": "image",
+      "asset": "u6-b063-p17b",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B064",
+        -0.4
+       ],
+       [
+        "@B064",
+        0.65
+       ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "@B064",
+          -0.4
+         ],
+         1
+        ],
+        [
+         [
+          "@B064",
+          0.35
+         ],
+         1
+        ],
+        [
+         [
+          "@B064",
+          0.65
+         ],
+         0
+        ]
+       ]
+      },
+      "why": "B063->B064 carry: P17B (gold copy grown at the origin, pointing house-ward) under B064 views pose 0, same asset; released as the grow starts 0.35 s. Scene layer sits under the beat layer (unit<scene<beat): the carry is the outgoing frame itself, pixel-aligned, so it only shows through the incoming beat's dissolve or a beat gap and never ghosts a different picture.",
+      "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31) P17B"
+     },
+     {
+      "id": "sc-u6s3-exit-p18b",
+      "type": "image",
+      "asset": "u6-b064-p18b",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B064",
+        3.5
+       ],
+       [
+        "@B064",
+        "beat_end"
+       ]
+      ],
+      "why": "Scene exit hold: P18B (house dimmed, step glowing beside the houseboat wire, 'house' tag landed) from B064+3.5 to scene end; U6-S4 entry carries this exact frame into the push. Scene layer sits under the beat layer (unit<scene<beat): the carry is the outgoing frame itself, pixel-aligned, so it only shows through the incoming beat's dissolve or a beat gap and never ghosts a different picture.",
+      "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31) P18B"
+     }
+    ]
+   }
+  },
+  {
+   "id": "U6-S4",
+   "unit": "U05",
+   "pdf_unit": "U6",
+   "beats": [
+    "B065",
+    "B065"
+   ],
+   "title": "Closer: the house arrow resolves into a cluster, its average",
+   "src": "U6 ravi v16 (accepted 2026-12-19) p14 P23-P24",
+   "visual": {
+    "nodes": [
+     {
+      "id": "sc-u6s4-bg",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       [
+        "@B065",
+        "beat_end"
+       ]
+      ],
+      "style": {
+       "background": "#0a0b0e"
+      },
+      "why": "Scene void bed #0a0b0e, full scene.",
+      "src": "U6 ravi v16 (accepted 2026-12-19) p14 P23-P24"
+     },
+     {
+      "id": "sc-u6s4-entry-p18b",
+      "type": "image",
+      "asset": "u6-b064-p18b",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       [
+        "@B065",
+        0.6
+       ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         1
+        ],
+        [
+         [
+          "@B065",
+          0.3
+         ],
+         1
+        ],
+        [
+         [
+          "@B065",
+          0.6
+         ],
+         0
+        ]
+       ]
+      },
+      "why": "Entry carry: U6-S3 exit P18B under B065 views pose 0 (same asset) until the push along the gold house arrow starts 0.3 s. Scene layer sits under the beat layer (unit<scene<beat): the carry is the outgoing frame itself, pixel-aligned, so it only shows through the incoming beat's dissolve or a beat gap and never ghosts a different picture.",
+      "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31) P18B"
+     },
+     {
+      "id": "sc-u6s4-exit-p20-handover",
+      "type": "image",
+      "asset": "u6-b065-p20",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B065",
+        5.2
+       ],
+       [
+        "@B065",
+        "beat_end"
+       ]
+      ],
+      "why": "Scene/unit exit hold: P20 handover frame (thick gold house average among ten thin kinds-of-house arrows, cream tags cottage..villa) from landing B065+5.2 to scene end. U7-S1 entry and the U7 unit entry carry this same asset, so Unit 7 opens with no cut. Scene layer sits under the beat layer (unit<scene<beat): the carry is the outgoing frame itself, pixel-aligned, so it only shows through the incoming beat's dissolve or a beat gap and never ghosts a different picture.",
+      "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31) P20 (PDF P24, handover to U7)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "U7-S1",
+   "unit": "U05",
+   "pdf_unit": "U7",
+   "beats": [
+    "B066",
+    "B067"
+   ],
+   "title": "House local map: floor area and age, two look-alikes",
+   "src": "U7 ravi v17 (accepted 2026-12-19) p3-p5 P100 P1-P4",
+   "visual": {
+    "nodes": [
+     {
+      "id": "sc-u7s1-bg",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       [
+        "@B067",
+        "beat_end"
+       ]
+      ],
+      "style": {
+       "background": "#0c0f12"
+      },
+      "why": "Scene void bed #0c0f12, the U7 panel void (asset b066-071-void is solid #0c0f12), full scene under the beat void plates.",
+      "src": "U7 ravi v17 (accepted 2026-12-19) p3-p5 P100 P1-P4"
+     },
+     {
+      "id": "sc-u7s1-entry-p20-handover",
+      "type": "image",
+      "asset": "u6-b065-p20",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       [
+        "@B066",
+        1.9
+       ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         1
+        ],
+        [
+         [
+          "@B066",
+          1.6
+         ],
+         1
+        ],
+        [
+         [
+          "@B066",
+          1.9
+         ],
+         0
+        ]
+       ]
+      },
+      "why": "Entry carry: U6 handover frame assets/unit-06/b065/p20.jpg (gold house average, ten kind tags) under B066 P100 arrival; B066 opening b066-k100-0 is the same composition (mean abs diff 1.01, checked), so Unit 7 opens on Unit 6's last frame with no cut, then the camera travels down the house arrow. Scene layer sits under the beat layer (unit<scene<beat): the carry is the outgoing frame itself, pixel-aligned, so it only shows through the incoming beat's dissolve or a beat gap and never ghosts a different picture.",
+      "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf (Hadi accepted 2026-12-19 13:31) P100 frame 1 = U6 P20 handover"
+     },
+     {
+      "id": "sc-u7s1-carry-b067-p02",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B067",
+        -0.4
+       ],
+       [
+        "@B067",
+        1.25
+       ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "@B067",
+          -0.4
+         ],
+         1
+        ],
+        [
+         [
+          "@B067",
+          1.0
+         ],
+         1
+        ],
+        [
+         [
+          "@B067",
+          1.25
+         ],
+         0
+        ]
+       ]
+      },
+      "why": "B066->B067 carry: P2 house local map with floor area + age axis labels held under B067 while P3 (cabin/cottage look-alikes) dissolves in, landing 1.0 s; axis labels stay registered. Scene layer sits under the beat layer (unit<scene<beat): the carry is the outgoing frame itself, pixel-aligned, so it only shows through the incoming beat's dissolve or a beat gap and never ghosts a different picture.",
+      "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf (Hadi accepted 2026-12-19 13:31) P2",
+      "children": [
+       {
+        "id": "sc-u7s1-carry-b067-p02--u07-p02-plate",
+        "type": "image",
+        "asset": "u07-p02-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P2 + unit-07/CHOREOGRAPHY.md | asset line u07-p02-plate (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "plate layer of u07-p02 (asset line, review-pass)"
+       },
+       {
+        "id": "sc-u7s1-carry-b067-p02--u07-p02-homes",
+        "type": "image",
+        "asset": "u07-p02-homes",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P2 + unit-07/CHOREOGRAPHY.md | asset line u07-p02-homes (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "homes layer of u07-p02 (asset line, review-pass)"
+       },
+       {
+        "id": "sc-u7s1-carry-b067-p02--u07-p02-overlay",
+        "type": "image",
+        "asset": "u07-p02-overlay",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P2 + unit-07/CHOREOGRAPHY.md | asset line u07-p02-overlay (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "overlay layer of u07-p02 (asset line, review-pass)"
+       }
+      ],
+      "p4_retarget": {
+       "was_asset": "b066-p02",
+       "to": [
+        "u07-p02-plate",
+        "u07-p02-homes",
+        "u07-p02-overlay"
+       ],
+       "note": "P4 2026-12-19: carry retargeted to the asset-line layers of beat node b066-kf3-b066-p02 (b066-071.json); id/box/time/tracks unchanged"
+      }
+     },
+     {
+      "id": "sc-u7s1-exit-p04",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B067",
+        5.2
+       ],
+       [
+        "@B067",
+        "beat_end"
+       ]
+      ],
+      "why": "Scene exit hold: P4 (timber cabin and stone cottage close together, same size/age) from landing B067+5.2 to scene end; U7-S2 entry carries it into the material question. Scene layer sits under the beat layer (unit<scene<beat): the carry is the outgoing frame itself, pixel-aligned, so it only shows through the incoming beat's dissolve or a beat gap and never ghosts a different picture.",
+      "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf (Hadi accepted 2026-12-19 13:31) P4",
+      "children": [
+       {
+        "id": "sc-u7s1-exit-p04--u07-p04-plate",
+        "type": "image",
+        "asset": "u07-p04-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P4 + unit-07/CHOREOGRAPHY.md | asset line u07-p04-plate (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "plate layer of u07-p04 (asset line, review-pass)"
+       },
+       {
+        "id": "sc-u7s1-exit-p04--u07-p04-homes",
+        "type": "image",
+        "asset": "u07-p04-homes",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P4 + unit-07/CHOREOGRAPHY.md | asset line u07-p04-homes (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "homes layer of u07-p04 (asset line, review-pass)"
+       },
+       {
+        "id": "sc-u7s1-exit-p04--u07-p04-overlay",
+        "type": "image",
+        "asset": "u07-p04-overlay",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P4 + unit-07/CHOREOGRAPHY.md | asset line u07-p04-overlay (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "overlay layer of u07-p04 (asset line, review-pass)"
+       }
+      ],
+      "p4_retarget": {
+       "was_asset": "b067-p04",
+       "to": [
+        "u07-p04-plate",
+        "u07-p04-homes",
+        "u07-p04-overlay"
+       ],
+       "note": "P4 2026-12-19: carry retargeted to the asset-line layers of beat node b067-kf2-b067-p04 (b066-071.json); id/box/time/tracks unchanged"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "U7-S2",
+   "unit": "U05",
+   "pdf_unit": "U7",
+   "beats": [
+    "B068",
+    "B068.1"
+   ],
+   "title": "A third number: material pulls the cabin and cottage apart",
+   "src": "U7 ravi v17 (accepted 2026-12-19) p5-p8 P103 P5 P6 P102 P7 P8",
+   "visual": {
+    "nodes": [
+     {
+      "id": "sc-u7s2-bg",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       [
+        "@B068.1",
+        "beat_end"
+       ]
+      ],
+      "style": {
+       "background": "#0c0f12"
+      },
+      "why": "Scene void bed #0c0f12, full scene.",
+      "src": "U7 ravi v17 (accepted 2026-12-19) p5-p8 P103 P5 P6 P102 P7 P8"
+     },
+     {
+      "id": "sc-u7s2-entry-p04",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       [
+        "@B068",
+        1.1
+       ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         1
+        ],
+        [
+         [
+          "@B068",
+          0.85
+         ],
+         1
+        ],
+        [
+         [
+          "@B068",
+          1.1
+         ],
+         0
+        ]
+       ]
+      },
+      "why": "Entry carry: U7-S1 exit P4 under B068 while the third-axis strip P103 arrives (beat fades P4 by 0.85 s). Scene layer sits under the beat layer (unit<scene<beat): the carry is the outgoing frame itself, pixel-aligned, so it only shows through the incoming beat's dissolve or a beat gap and never ghosts a different picture.",
+      "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf (Hadi accepted 2026-12-19 13:31) P4",
+      "children": [
+       {
+        "id": "sc-u7s2-entry-p04--u07-p04-plate",
+        "type": "image",
+        "asset": "u07-p04-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P4 + unit-07/CHOREOGRAPHY.md | asset line u07-p04-plate (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "plate layer of u07-p04 (asset line, review-pass)"
+       },
+       {
+        "id": "sc-u7s2-entry-p04--u07-p04-homes",
+        "type": "image",
+        "asset": "u07-p04-homes",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P4 + unit-07/CHOREOGRAPHY.md | asset line u07-p04-homes (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "homes layer of u07-p04 (asset line, review-pass)"
+       },
+       {
+        "id": "sc-u7s2-entry-p04--u07-p04-overlay",
+        "type": "image",
+        "asset": "u07-p04-overlay",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P4 + unit-07/CHOREOGRAPHY.md | asset line u07-p04-overlay (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "overlay layer of u07-p04 (asset line, review-pass)"
+       }
+      ],
+      "p4_retarget": {
+       "was_asset": "b067-p04",
+       "to": [
+        "u07-p04-plate",
+        "u07-p04-homes",
+        "u07-p04-overlay"
+       ],
+       "note": "P4 2026-12-19: carry retargeted to the asset-line layers of beat node b067-kf2-b067-p04 (b066-071.json); id/box/time/tracks unchanged"
+      }
+     },
+     {
+      "id": "sc-u7s2-carry-b0681-p06",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B068.1",
+        -0.4
+       ],
+       [
+        "@B068.1",
+        0.85
+       ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "@B068.1",
+          -0.4
+         ],
+         1
+        ],
+        [
+         [
+          "@B068.1",
+          0.6
+         ],
+         1
+        ],
+        [
+         [
+          "@B068.1",
+          0.85
+         ],
+         0
+        ]
+       ]
+      },
+      "why": "B068->B068.1 carry: P6 material-coloured arrows (wood/brick/stone tags) under B068.1 while P102 lift strip starts, landing 0.6 s; material tags stay registered as cabin and cottage pull apart. Scene layer sits under the beat layer (unit<scene<beat): the carry is the outgoing frame itself, pixel-aligned, so it only shows through the incoming beat's dissolve or a beat gap and never ghosts a different picture.",
+      "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf (Hadi accepted 2026-12-19 13:31) P6",
+      "children": [
+       {
+        "id": "sc-u7s2-carry-b0681-p06--u07-p06-plate",
+        "type": "image",
+        "asset": "u07-p06-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P6 + unit-07/CHOREOGRAPHY.md | asset line u07-p06-plate (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "plate layer of u07-p06 (asset line, review-pass)"
+       },
+       {
+        "id": "sc-u7s2-carry-b0681-p06--u07-p06-overlay",
+        "type": "image",
+        "asset": "u07-p06-overlay",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P6 + unit-07/CHOREOGRAPHY.md | asset line u07-p06-overlay (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "overlay layer of u07-p06 (asset line, review-pass)"
+       }
+      ],
+      "p4_retarget": {
+       "was_asset": "b068-p06",
+       "to": [
+        "u07-p06-plate",
+        "u07-p06-overlay"
+       ],
+       "note": "P4 2026-12-19: carry retargeted to the asset-line layers of beat node b068-kf4-b068-p06 (b066-071.json); id/box/time/tracks unchanged"
+      }
+     },
+     {
+      "id": "sc-u7s2-exit-p08",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B068.1",
+        4.4
+       ],
+       [
+        "@B068.1",
+        "beat_end"
+       ]
+      ],
+      "why": "Scene exit hold: P8 three material bundles (wood low, brick middle, stone high) from landing B068.1+4.4 to scene end; U7-S3 entry carries the bundles into the pull-back. Scene layer sits under the beat layer (unit<scene<beat): the carry is the outgoing frame itself, pixel-aligned, so it only shows through the incoming beat's dissolve or a beat gap and never ghosts a different picture.",
+      "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf (Hadi accepted 2026-12-19 13:31) P8",
+      "children": [
+       {
+        "id": "sc-u7s2-exit-p08--u07-p08-plate",
+        "type": "image",
+        "asset": "u07-p08-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P8 + unit-07/CHOREOGRAPHY.md | asset line u07-p08-plate (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "plate layer of u07-p08 (asset line, review-pass)"
+       },
+       {
+        "id": "sc-u7s2-exit-p08--u07-p08-overlay",
+        "type": "image",
+        "asset": "u07-p08-overlay",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P8 + unit-07/CHOREOGRAPHY.md | asset line u07-p08-overlay (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "overlay layer of u07-p08 (asset line, review-pass)"
+       }
+      ],
+      "p4_retarget": {
+       "was_asset": "b0681-p08",
+       "to": [
+        "u07-p08-plate",
+        "u07-p08-overlay"
+       ],
+       "note": "P4 2026-12-19: carry retargeted to the asset-line layers of beat node b068.1-kf5-b0681-p08 (b066-071.json); id/box/time/tracks unchanged"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "U7-S3",
+   "unit": "U05",
+   "pdf_unit": "U7",
+   "beats": [
+    "B071",
+    "B076"
+   ],
+   "title": "Pull back: the shared direction for house, the material steps",
+   "src": "U7 ravi v17 (accepted 2026-12-19) p8-p10 P104 P9-P12",
+   "visual": {
+    "nodes": [
+     {
+      "id": "sc-u7s3-bg",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       [
+        "@B076",
+        "beat_end"
+       ]
+      ],
+      "style": {
+       "background": "#0c0f12"
+      },
+      "why": "Scene void bed #0c0f12, full scene (B076 beat plate u07w6-bg is the same void asset).",
+      "src": "U7 ravi v17 (accepted 2026-12-19) p8-p10 P104 P9-P12"
+     },
+     {
+      "id": "sc-u7s3-entry-p08",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       [
+        "@B071",
+        1.25
+       ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         1
+        ],
+        [
+         [
+          "@B071",
+          1.0
+         ],
+         1
+        ],
+        [
+         [
+          "@B071",
+          1.25
+         ],
+         0
+        ]
+       ]
+      },
+      "why": "Entry carry: U7-S2 exit P8 material bundles under B071 while P104 pull-back strip arrives, landing 1.0 s. Scene layer sits under the beat layer (unit<scene<beat): the carry is the outgoing frame itself, pixel-aligned, so it only shows through the incoming beat's dissolve or a beat gap and never ghosts a different picture.",
+      "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf (Hadi accepted 2026-12-19 13:31) P8",
+      "children": [
+       {
+        "id": "sc-u7s3-entry-p08--u07-p08-plate",
+        "type": "image",
+        "asset": "u07-p08-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P8 + unit-07/CHOREOGRAPHY.md | asset line u07-p08-plate (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "plate layer of u07-p08 (asset line, review-pass)"
+       },
+       {
+        "id": "sc-u7s3-entry-p08--u07-p08-overlay",
+        "type": "image",
+        "asset": "u07-p08-overlay",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P8 + unit-07/CHOREOGRAPHY.md | asset line u07-p08-overlay (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "overlay layer of u07-p08 (asset line, review-pass)"
+       }
+      ],
+      "p4_retarget": {
+       "was_asset": "b0681-p08",
+       "to": [
+        "u07-p08-plate",
+        "u07-p08-overlay"
+       ],
+       "note": "P4 2026-12-19: carry retargeted to the asset-line layers of beat node b068.1-kf5-b0681-p08 (b066-071.json); id/box/time/tracks unchanged"
+      }
+     },
+     {
+      "id": "sc-u7s3-carry-b076-p10",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B076",
+        -0.4
+       ],
+       [
+        "@B076",
+        0.9
+       ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "@B076",
+          -0.4
+         ],
+         1
+        ],
+        [
+         [
+          "@B076",
+          0.65
+         ],
+         1
+        ],
+        [
+         [
+          "@B076",
+          0.9
+         ],
+         0
+        ]
+       ]
+      },
+      "why": "B071->B076 carry: P10 shared house direction (bundle drawn together on the gold shaft) under B076; B076 opening u07w6-b071-p10 is the same file assets/unit-07/b071-p10.png. Released when P11 material steps land 0.65 s. Scene layer sits under the beat layer (unit<scene<beat): the carry is the outgoing frame itself, pixel-aligned, so it only shows through the incoming beat's dissolve or a beat gap and never ghosts a different picture.",
+      "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf (Hadi accepted 2026-12-19 13:31) P10",
+      "children": [
+       {
+        "id": "sc-u7s3-carry-b076-p10--u07-p10-plate",
+        "type": "image",
+        "asset": "u07-p10-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P10 + unit-07/CHOREOGRAPHY.md | asset line u07-p10-plate (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "plate layer of u07-p10 (asset line, review-pass)"
+       },
+       {
+        "id": "sc-u7s3-carry-b076-p10--u07-p10-overlay",
+        "type": "image",
+        "asset": "u07-p10-overlay",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P10 + unit-07/CHOREOGRAPHY.md | asset line u07-p10-overlay (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "overlay layer of u07-p10 (asset line, review-pass)"
+       }
+      ],
+      "p4_retarget": {
+       "was_asset": "b071-p10",
+       "to": [
+        "u07-p10-plate",
+        "u07-p10-overlay"
+       ],
+       "note": "P4 2026-12-19: carry retargeted to the asset-line layers of beat node b071-kf3-b071-p10 (b066-071.json); id/box/time/tracks unchanged"
+      }
+     },
+     {
+      "id": "sc-u7s3-exit-p12",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B076",
+        4.15
+       ],
+       [
+        "@B076",
+        "beat_end"
+       ]
+      ],
+      "why": "Scene exit hold: P12 material steps (wood, brick, stone directions grown from the origin, one tag each) from landing B076+4.15 to scene end; U7-S4 entry carries the step tags into the boat steps. Scene layer sits under the beat layer (unit<scene<beat): the carry is the outgoing frame itself, pixel-aligned, so it only shows through the incoming beat's dissolve or a beat gap and never ghosts a different picture.",
+      "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf (Hadi accepted 2026-12-19 13:31) P12",
+      "children": [
+       {
+        "id": "sc-u7s3-exit-p12--u07-p12-plate",
+        "type": "image",
+        "asset": "u07-p12-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf#P12 (page 10) | asset line u07-p12-plate (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "plate layer of u07-p12 (asset line, review-pass)"
+       },
+       {
+        "id": "sc-u7s3-exit-p12--u07-p12-overlay",
+        "type": "image",
+        "asset": "u07-p12-overlay",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf#P12 (page 10) | asset line u07-p12-overlay (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "overlay layer of u07-p12 (asset line, review-pass)"
+       }
+      ],
+      "p4_retarget": {
+       "was_asset": "u07w6-b076-p12",
+       "to": [
+        "u07-p12-plate",
+        "u07-p12-overlay"
+       ],
+       "note": "P4 2026-12-19: carry retargeted to the asset-line layers of beat node b076-p12 (b072-075a.json); id/box/time/tracks unchanged"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "U7-S4",
+   "unit": "U05",
+   "pdf_unit": "U7",
+   "beats": [
+    "B073",
+    "B072"
+   ],
+   "title": "The boat steps sort kinds; boats and houses trace back to one origin",
+   "src": "U7 ravi v17 (accepted 2026-12-19) p11-p13 P105 P13-P16",
+   "visual": {
+    "nodes": [
+     {
+      "id": "sc-u7s4-bg",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       [
+        "@B072",
+        "beat_end"
+       ]
+      ],
+      "style": {
+       "background": "#0c0f12"
+      },
+      "why": "Scene void bed #0c0f12, full scene.",
+      "src": "U7 ravi v17 (accepted 2026-12-19) p11-p13 P105 P13-P16"
+     },
+     {
+      "id": "sc-u7s4-entry-p12",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       [
+        "@B073",
+        0.65
+       ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         1
+        ],
+        [
+         [
+          "@B073",
+          0.4
+         ],
+         1
+        ],
+        [
+         [
+          "@B073",
+          0.65
+         ],
+         0
+        ]
+       ]
+      },
+      "why": "Entry carry: U7-S3 exit P12 material steps under B073 while P105 strip opens the boat arrows, landing 0.4 s. Scene layer sits under the beat layer (unit<scene<beat): the carry is the outgoing frame itself, pixel-aligned, so it only shows through the incoming beat's dissolve or a beat gap and never ghosts a different picture.",
+      "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf (Hadi accepted 2026-12-19 13:31) P12",
+      "children": [
+       {
+        "id": "sc-u7s4-entry-p12--u07-p12-plate",
+        "type": "image",
+        "asset": "u07-p12-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf#P12 (page 10) | asset line u07-p12-plate (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "plate layer of u07-p12 (asset line, review-pass)"
+       },
+       {
+        "id": "sc-u7s4-entry-p12--u07-p12-overlay",
+        "type": "image",
+        "asset": "u07-p12-overlay",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf#P12 (page 10) | asset line u07-p12-overlay (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "overlay layer of u07-p12 (asset line, review-pass)"
+       }
+      ],
+      "p4_retarget": {
+       "was_asset": "u07w6-b076-p12",
+       "to": [
+        "u07-p12-plate",
+        "u07-p12-overlay"
+       ],
+       "note": "P4 2026-12-19: carry retargeted to the asset-line layers of beat node b076-p12 (b072-075a.json); id/box/time/tracks unchanged"
+      }
+     },
+     {
+      "id": "sc-u7s4-carry-b0751-p14",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B075.1",
+        -0.4
+       ],
+       [
+        "@B075.1",
+        0.8
+       ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "@B075.1",
+          -0.4
+         ],
+         1
+        ],
+        [
+         [
+          "@B075.1",
+          0.55
+         ],
+         1
+        ],
+        [
+         [
+          "@B075.1",
+          0.8
+         ],
+         0
+        ]
+       ]
+      },
+      "why": "B073->B075.1 carry: P14 purpose steps (cutter->patrol, others->sport/transport tags) under B075.1 while P15 kinds frame lands 0.55 s; purpose tags stay registered. Scene layer sits under the beat layer (unit<scene<beat): the carry is the outgoing frame itself, pixel-aligned, so it only shows through the incoming beat's dissolve or a beat gap and never ghosts a different picture.",
+      "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf (Hadi accepted 2026-12-19 13:31) P14",
+      "children": [
+       {
+        "id": "sc-u7s4-carry-b0751-p14--u07-p14-plate",
+        "type": "image",
+        "asset": "u07-p14-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf#P14 (page 12) | asset line u07-p14-plate (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "plate layer of u07-p14 (asset line, review-pass)"
+       },
+       {
+        "id": "sc-u7s4-carry-b0751-p14--u07-p14-overlay",
+        "type": "image",
+        "asset": "u07-p14-overlay",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf#P14 (page 12) | asset line u07-p14-overlay (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "overlay layer of u07-p14 (asset line, review-pass)"
+       }
+      ],
+      "p4_retarget": {
+       "was_asset": "u07w6-b073-p14",
+       "to": [
+        "u07-p14-plate",
+        "u07-p14-overlay"
+       ],
+       "note": "P4 2026-12-19: carry retargeted to the asset-line layers of beat node b073-p14 (b072-075a.json); id/box/time/tracks unchanged"
+      }
+     },
+     {
+      "id": "sc-u7s4-carry-b072-p15",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B072",
+        -0.4
+       ],
+       [
+        "@B072",
+        0.75
+       ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "@B072",
+          -0.4
+         ],
+         1
+        ],
+        [
+         [
+          "@B072",
+          0.5
+         ],
+         1
+        ],
+        [
+         [
+          "@B072",
+          0.75
+         ],
+         0
+        ]
+       ]
+      },
+      "why": "B075.1->B072 carry: P15 smaller directions sort kinds, under B072 while P16 one-origin frame lands 0.5 s. Scene layer sits under the beat layer (unit<scene<beat): the carry is the outgoing frame itself, pixel-aligned, so it only shows through the incoming beat's dissolve or a beat gap and never ghosts a different picture.",
+      "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf (Hadi accepted 2026-12-19 13:31) P15",
+      "children": [
+       {
+        "id": "sc-u7s4-carry-b072-p15--u07-p15-plate",
+        "type": "image",
+        "asset": "u07-p15-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf#P15 (page 12) | asset line u07-p15-plate (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "plate layer of u07-p15 (asset line, review-pass)"
+       },
+       {
+        "id": "sc-u7s4-carry-b072-p15--u07-p15-overlay",
+        "type": "image",
+        "asset": "u07-p15-overlay",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf#P15 (page 12) | asset line u07-p15-overlay (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "overlay layer of u07-p15 (asset line, review-pass)"
+       }
+      ],
+      "p4_retarget": {
+       "was_asset": "u07w6-b0751-p15",
+       "to": [
+        "u07-p15-plate",
+        "u07-p15-overlay"
+       ],
+       "note": "P4 2026-12-19: carry retargeted to the asset-line layers of beat node b075.1-p15 (b072-075a.json); id/box/time/tracks unchanged"
+      }
+     },
+     {
+      "id": "sc-u7s4-exit-p16",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B072",
+        0.5
+       ],
+       [
+        "@B072",
+        "beat_end"
+       ]
+      ],
+      "why": "Scene exit hold: P16 boats and houses trace back to one origin (house + boats tags, origin bright) from landing B072+0.5 to scene end; U7-S5 entry carries this frame (B078 opening is the same file) into concept space. Scene layer sits under the beat layer (unit<scene<beat): the carry is the outgoing frame itself, pixel-aligned, so it only shows through the incoming beat's dissolve or a beat gap and never ghosts a different picture.",
+      "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf (Hadi accepted 2026-12-19 13:31) P16",
+      "children": [
+       {
+        "id": "sc-u7s4-exit-p16--u07-p16-plate",
+        "type": "image",
+        "asset": "u07-p16-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf#P16 (page 13) | asset line u07-p16-plate (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "plate layer of u07-p16 (asset line, review-pass)"
+       },
+       {
+        "id": "sc-u7s4-exit-p16--u07-p16-overlay",
+        "type": "image",
+        "asset": "u07-p16-overlay",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf#P16 (page 13) | asset line u07-p16-overlay (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "overlay layer of u07-p16 (asset line, review-pass)"
+       }
+      ],
+      "p4_retarget": {
+       "was_asset": "u07w6-b072-p16",
+       "to": [
+        "u07-p16-plate",
+        "u07-p16-overlay"
+       ],
+       "note": "P4 2026-12-19: carry retargeted to the asset-line layers of beat node b072-p16 (b072-075a.json); id/box/time/tracks unchanged"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "U7-S5",
+   "unit": "U06",
+   "pdf_unit": "U7",
+   "beats": [
+    "B078",
+    "B079"
+   ],
+   "title": "Concept space: the directions regroup into families, room for many more",
+   "src": "U7 ravi v17 (accepted 2026-12-19) p13-p18 P107 P17-P23 P106 P108",
+   "visual": {
+    "nodes": [
+     {
+      "id": "sc-u7s5-bg",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       [
+        "@B079",
+        "beat_end"
+       ]
+      ],
+      "style": {
+       "background": "#0c0f12"
+      },
+      "why": "Scene void bed #0c0f12, full scene.",
+      "src": "U7 ravi v17 (accepted 2026-12-19) p13-p18 P107 P17-P23 P106 P108"
+     },
+     {
+      "id": "sc-u7s5-entry-p16",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       [
+        "@B078",
+        0.6
+       ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         1
+        ],
+        [
+         [
+          "@B078",
+          0.35
+         ],
+         1
+        ],
+        [
+         [
+          "@B078",
+          0.6
+         ],
+         0
+        ]
+       ]
+      },
+      "why": "Entry carry: U7-S4 exit P16 one-origin frame under B078 (opening u07w6-b078-from-p16 is the same file assets/unit-07/b072-p16.png) while P107 strip adds size/age/speed, landing 0.35 s. Scene layer sits under the beat layer (unit<scene<beat): the carry is the outgoing frame itself, pixel-aligned, so it only shows through the incoming beat's dissolve or a beat gap and never ghosts a different picture.",
+      "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf (Hadi accepted 2026-12-19 13:31) P16",
+      "children": [
+       {
+        "id": "sc-u7s5-entry-p16--u07-p16-plate",
+        "type": "image",
+        "asset": "u07-p16-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf#P16 (page 13) | asset line u07-p16-plate (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "plate layer of u07-p16 (asset line, review-pass)"
+       },
+       {
+        "id": "sc-u7s5-entry-p16--u07-p16-overlay",
+        "type": "image",
+        "asset": "u07-p16-overlay",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf#P16 (page 13) | asset line u07-p16-overlay (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "overlay layer of u07-p16 (asset line, review-pass)"
+       }
+      ],
+      "p4_retarget": {
+       "was_asset": "u07w6-b072-p16",
+       "to": [
+        "u07-p16-plate",
+        "u07-p16-overlay"
+       ],
+       "note": "P4 2026-12-19: carry retargeted to the asset-line layers of beat node b072-p16 (b072-075a.json); id/box/time/tracks unchanged"
+      }
+     },
+     {
+      "id": "sc-u7s5-carry-b081-p17",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B081",
+        -0.4
+       ],
+       [
+        "@B081",
+        0.8
+       ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "@B081",
+          -0.4
+         ],
+         1
+        ],
+        [
+         [
+          "@B081",
+          0.55
+         ],
+         1
+        ],
+        [
+         [
+          "@B081",
+          0.8
+         ],
+         0
+        ]
+       ]
+      },
+      "why": "B078->B081 carry: P17 size/age/speed joined (tags size, age, speed) under B081 while P18 first family label 'from nature' (wood, stone) lands 0.55 s. Scene layer sits under the beat layer (unit<scene<beat): the carry is the outgoing frame itself, pixel-aligned, so it only shows through the incoming beat's dissolve or a beat gap and never ghosts a different picture.",
+      "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf (Hadi accepted 2026-12-19 13:31) P17",
+      "children": [
+       {
+        "id": "sc-u7s5-carry-b081-p17--u07-p17-plate",
+        "type": "image",
+        "asset": "u07-p17-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P17 (page 14) | asset line u07-p17-plate (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "plate layer of u07-p17 (asset line, review-pass)"
+       },
+       {
+        "id": "sc-u7s5-carry-b081-p17--u07-p17-overlay",
+        "type": "image",
+        "asset": "u07-p17-overlay",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P17 (page 14) | asset line u07-p17-overlay (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "overlay layer of u07-p17 (asset line, review-pass)"
+       }
+      ],
+      "p4_retarget": {
+       "was_asset": "u07w6-b078-p17",
+       "to": [
+        "u07-p17-plate",
+        "u07-p17-overlay"
+       ],
+       "note": "P4 2026-12-19: carry retargeted to the asset-line layers of beat node b078-p17 (b076-080.json); id/box/time/tracks unchanged"
+      }
+     },
+     {
+      "id": "sc-u7s5-carry-b082-p20",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B082",
+        -0.4
+       ],
+       [
+        "@B082",
+        0.75
+       ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "@B082",
+          -0.4
+         ],
+         1
+        ],
+        [
+         [
+          "@B082",
+          0.5
+         ],
+         1
+        ],
+        [
+         [
+          "@B082",
+          0.75
+         ],
+         0
+        ]
+       ]
+      },
+      "why": "B081->B082 carry: P20 third family labelled (size/age/speed = how we describe them; nature and things-people-make labels already placed in P18/P19) under B082 while P21 fourth family (patrol/sport/transport, things people do) lands 0.5 s. Family labels accumulate across the boundary, never reset. Scene layer sits under the beat layer (unit<scene<beat): the carry is the outgoing frame itself, pixel-aligned, so it only shows through the incoming beat's dissolve or a beat gap and never ghosts a different picture.",
+      "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf (Hadi accepted 2026-12-19 13:31) P20",
+      "children": [
+       {
+        "id": "sc-u7s5-carry-b082-p20--u07-p20-plate",
+        "type": "image",
+        "asset": "u07-p20-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P20 (page 15) | asset line u07-p20-plate (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "plate layer of u07-p20 (asset line, review-pass)"
+       },
+       {
+        "id": "sc-u7s5-carry-b082-p20--u07-p20-overlay",
+        "type": "image",
+        "asset": "u07-p20-overlay",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P20 (page 15) | asset line u07-p20-overlay (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "overlay layer of u07-p20 (asset line, review-pass)"
+       }
+      ],
+      "p4_retarget": {
+       "was_asset": "u07w6-b081-p20",
+       "to": [
+        "u07-p20-plate",
+        "u07-p20-overlay"
+       ],
+       "note": "P4 2026-12-19: carry retargeted to the asset-line layers of beat node b081-p20 (b076-080.json); id/box/time/tracks unchanged"
+      }
+     },
+     {
+      "id": "sc-u7s5-carry-b079-p21",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B079",
+        -0.4
+       ],
+       [
+        "@B079",
+        0.75
+       ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "@B079",
+          -0.4
+         ],
+         1
+        ],
+        [
+         [
+          "@B079",
+          0.5
+         ],
+         1
+        ],
+        [
+         [
+          "@B079",
+          0.75
+         ],
+         0
+        ]
+       ]
+      },
+      "why": "B082->B079 carry: P21 all four family regions labelled under B079 while P22 concept-space frame (family names fade, six tags) lands 0.5 s. Scene layer sits under the beat layer (unit<scene<beat): the carry is the outgoing frame itself, pixel-aligned, so it only shows through the incoming beat's dissolve or a beat gap and never ghosts a different picture.",
+      "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf (Hadi accepted 2026-12-19 13:31) P21",
+      "children": [
+       {
+        "id": "sc-u7s5-carry-b079-p21--u07-p21-plate",
+        "type": "image",
+        "asset": "u07-p21-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P21 (page 16) | asset line u07-p21-plate (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "plate layer of u07-p21 (asset line, review-pass)"
+       },
+       {
+        "id": "sc-u7s5-carry-b079-p21--u07-p21-overlay",
+        "type": "image",
+        "asset": "u07-p21-overlay",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf P21 (page 16) | asset line u07-p21-overlay (out/unit-07/REGISTRY.json, review-pass)",
+        "why": "overlay layer of u07-p21 (asset line, review-pass)"
+       }
+      ],
+      "p4_retarget": {
+       "was_asset": "u07w6-b082-p21",
+       "to": [
+        "u07-p21-plate",
+        "u07-p21-overlay"
+       ],
+       "note": "P4 2026-12-19: carry retargeted to the asset-line layers of beat node b082-p21 (b076-080.json); id/box/time/tracks unchanged"
+      }
+     },
+     {
+      "id": "sc-u7s5-exit-p108-handover",
+      "type": "image",
+      "asset": "u07w6-b079-p108",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B079",
+        4.82
+       ],
+       [
+        "@B079",
+        "beat_end"
+       ]
+      ],
+      "why": "Scene/unit exit hold: P108 handover frame assets/unit-07/b079-p108.png (13 equal-length directions from one origin, 11 cream tags: size, stone, speed, sport, age, boats, house, brick, wood, transport, patrol) from landing B079+4.82 to scene end. This is Unit 8's opening frame (HANDOVER.md); U8 entry should carry this asset. Not extended into B079.1, which is unbuilt U8 scope. Scene layer sits under the beat layer (unit<scene<beat): the carry is the outgoing frame itself, pixel-aligned, so it only shows through the incoming beat's dissolve or a beat gap and never ghosts a different picture.",
+      "src": "your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v17.pdf (Hadi accepted 2026-12-19 13:31) P108 (handover to U8)"
+     }
+    ]
+   }
+  }
+ ],
+ "beats": [
+  {
+   "$include": "section-zero/b046-050.json#/beats"
+  },
+  {
+   "$include": "section-zero/b051-055.json#/beats"
+  },
+  {
+   "$include": "section-zero/b056-060.json#/beats"
+  },
+  {
+   "$include": "section-zero/b061-065.json#/beats"
+  },
+  {
+   "$include": "section-zero/b066-071.json#/beats"
+  },
+  {
+   "$include": "section-zero/b072-075a.json#/beats"
+  },
+  {
+   "$include": "section-zero/b076-080.json#/beats"
+  },
+  {
+   "$include": "section-zero/b081-082d.json#/beats"
+  },
+  {
+   "$include": "section-zero/b083-086a.json#/beats"
+  },
+  {
+   "$include": "section-zero/b086b-087.json#/beats"
+  },
+  {
+   "$include": "section-zero/b088-092b.json#/beats"
+  },
+  {
+   "$include": "section-zero/b093-094d.json#/beats"
+  },
+  {
+   "$include": "section-zero/b094e-094j.json#/beats"
+  },
+  {
+   "$include": "section-zero/b095-099.json#/beats"
+  },
+  {
+   "$include": "section-zero/b102-109.json#/beats"
+  }
+ ],
+ "audio": [
+  {
+   "$include": "section-zero/b046-050.json#/audio_runs/audio-skel-b046-050"
+  },
+  {
+   "$include": "section-zero/b051-055.json#/audio_runs/audio-skel-b051-055"
+  },
+  {
+   "$include": "section-zero/b056-060.json#/audio_runs/audio-skel-b056-060"
+  },
+  {
+   "$include": "section-zero/b061-065.json#/audio_runs/audio-skel-b061-065"
+  },
+  {
+   "$include": "section-zero/b066-071.json#/audio_runs/audio-skel-b066-071"
+  },
+  {
+   "$include": "section-zero/b072-075a.json#/audio_runs/audio-skel-b072-075a"
+  },
+  {
+   "$include": "section-zero/b076-080.json#/audio_runs/audio-skel-b076-080"
+  },
+  {
+   "$include": "section-zero/b081-082d.json#/audio_runs/audio-skel-b081-082d"
+  },
+  {
+   "$include": "section-zero/b083-086a.json#/audio_runs/audio-skel-b083-086a"
+  },
+  {
+   "$include": "section-zero/b086b-087.json#/audio_runs/audio-skel-b086b-087"
+  },
+  {
+   "$include": "section-zero/b088-092b.json#/audio_runs/audio-skel-b088-092b"
+  },
+  {
+   "$include": "section-zero/b093-094d.json#/audio_runs/audio-skel-b093-094d"
+  },
+  {
+   "$include": "section-zero/b094e-094j.json#/audio_runs/audio-skel-b094e-094j"
+  },
+  {
+   "$include": "section-zero/b095-099.json#/audio_runs/audio-skel-b095-099"
+  },
+  {
+   "$include": "section-zero/b102-109.json#/audio_runs/audio-skel-b102-109"
+  }
+ ],
+ "words": {
+  "$include": [
+   "section-zero/b051-055.json#/words"
+  ]
+ }
+}
