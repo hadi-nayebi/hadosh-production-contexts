@@ -1,0 +1,22 @@
+{
+  "u3-ray-houseboat-shaft": {
+    "level": "unit",
+    "unit": "U03",
+    "asset": "bl-ray-houseboat-shaft",
+    "default_state": "plain",
+    "accepted": "plain brown Blender ray shaft (B031-B035 word map, u3u4_arrows.py)",
+    "why": "One identity for the houseboat ray shaft (Hadi 2026-12-20 20:37): the plain brown shaft and its teal state (Hadi 21:18 colour pair, teal state from B032 film ~230.2) are one object; beats only add movement, emphasis, timing, or the declared state below. The teal halo and ring (nodes ray-houseboat-teal-halo / ray-houseboat-teal-ring) are declared emphasis parts of this object, not separate objects.",
+    "states": {
+      "teal": "bl-ray-houseboat-teal-core"
+    },
+    "emphasis_parts": ["bl-ray-houseboat-teal-halo", "bl-ray-houseboat-teal-ring"],
+    "state_changes": [
+      {
+        "from": "plain",
+        "to": "teal",
+        "where": "B032 film ~230.2 (b031-035.json node ray-houseboat-teal-core, reveal 226.316 src on; plain ray-houseboat group fades 226.283-227.616 src)",
+        "why": "the ray takes the teal colour of the houseboat/speedboat pair Hadi asked for at 21:18; the picture really changes"
+      }
+    ]
+  }
+}

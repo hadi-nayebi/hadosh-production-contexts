@@ -1,0 +1,21 @@
+{
+  "u3-ray-houseboat-head": {
+    "level": "unit",
+    "unit": "U03",
+    "asset": "bl-ray-houseboat-head",
+    "default_state": "plain",
+    "accepted": "plain brown Blender ray arrowhead (B031-B035 word map, u3u4_arrows.py)",
+    "why": "One identity for the houseboat ray arrowhead (Hadi 2026-12-20 20:37): the plain brown head and its teal state (Hadi 21:18 colour pair, teal state from B032 film ~230.2) are one object; beats only add movement, emphasis, timing, or the declared state below.",
+    "states": {
+      "teal": "bl-ray-houseboat-teal-head"
+    },
+    "state_changes": [
+      {
+        "from": "plain",
+        "to": "teal",
+        "where": "B032 film ~230.2 (b031-035.json node ray-houseboat-teal-head, 227.049 src on, settles 227.616 src; plain ray-houseboat group fades 226.283-227.616 src)",
+        "why": "the arrowhead takes the teal colour of the houseboat/speedboat pair Hadi asked for at 21:18; the picture really changes"
+      }
+    ]
+  }
+}

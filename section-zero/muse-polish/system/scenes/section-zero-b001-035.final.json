@@ -35,7 +35,7 @@
   1280,
   720
  ],
- "duration": 1214.568859,
+ "duration": 1216.348859,
  "background": "#020409",
  "title": "Section Zero - Beats 001-035 (0:00.000-4:00.145), faithful rebuild of the current cut",
  "objective": {
@@ -8060,6 +8060,42 @@
   "$include": "objects/_index.json"
  },
  "assets": {
+  "bl-ray-houseboat-shaft": {
+   "src": "assets/unit-03/arrows-blender/bl-ray-houseboat-shaft.png",
+   "sha256": "2a019497200546c61ee7f13d194def4b373e809c3efdd2096d6894b92df2a3a5",
+   "object": "u3u4-boat-rays",
+   "kind": "blender",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
+   "source": "u3u4_arrows.py",
+   "note": "Blender render (arrow factory, flat emission) of ray-houseboat-shaft"
+  },
+  "bl-ray-houseboat-head": {
+   "src": "assets/unit-03/arrows-blender/bl-ray-houseboat-head.png",
+   "sha256": "576c40b68c5069cdc0984269940eaf2432ac182e7ef5801476b4435d2d0f1b0e",
+   "object": "u3u4-boat-rays",
+   "kind": "blender",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
+   "source": "u3u4_arrows.py",
+   "note": "Blender render (arrow factory, flat emission) of ray-houseboat-head"
+  },
+  "bl-ray-houseboat-teal-core": {
+   "src": "assets/unit-03/arrows-blender/bl-ray-houseboat-teal-core.png",
+   "sha256": "4813c715c04b6e484f51be6dc4d29a46b63a988a7bacaf47f5984eccb7151d69",
+   "object": "u3u4-boat-rays",
+   "kind": "blender",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
+   "source": "u3u4_arrows.py",
+   "note": "Blender render (arrow factory, flat emission) of ray-houseboat-teal-core"
+  },
+  "bl-ray-houseboat-teal-head": {
+   "src": "assets/unit-03/arrows-blender/bl-ray-houseboat-teal-head.png",
+   "sha256": "7a386e7779841a2257e75dc3fb69dee1e068b6e3a4de57caf2b2d79eb4006492",
+   "object": "u3u4-boat-rays",
+   "kind": "blender",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
+   "source": "u3u4_arrows.py",
+   "note": "Blender render (arrow factory, flat emission) of ray-houseboat-teal-head"
+  },
   "arithmetic-voice-15": {
    "src": "assets/opening/assets/arithmetic-first/voice-15.wav",
    "sha256": "377ab7c2e8458f0b939b00dfb034a949e0b53173cd185c0861790ff2d5fd75ce"
@@ -15296,6 +15332,42 @@
    "src": "assets/unit-04/grid/u04-grid-glare.png",
    "sha256": "5aa329866628042fa28f3d7a077b77b7e73f2decdf3d5ac9ad22f3b8b9aa7f6e",
    "note": "HADI-GRID 2026-12-20 20:26: warm glare ring, Blender 4.2 Cycles emission render 512x512 RGBA (scratch/u4-grid/blender/glare.py), mapped on a plane in space b036"
+  },
+  "bl-ray-speedboat-shaft": {
+   "src": "assets/unit-03/arrows-blender/bl-ray-speedboat-shaft.png",
+   "sha256": "fa4b165e47a8a906ef2b2416870d56e17fc32b183323f0b7c2c4029f0c96ac6c",
+   "object": "u3u4-boat-rays",
+   "kind": "blender",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
+   "source": "u3u4_arrows.py",
+   "note": "Blender render (arrow factory, flat emission) of ray-speedboat-shaft"
+  },
+  "bl-ray-speedboat-head": {
+   "src": "assets/unit-03/arrows-blender/bl-ray-speedboat-head.png",
+   "sha256": "78421d469cb1330f9470bde7e04f30ea1e48cd7469aa94c69f2833a8ccc8bb52",
+   "object": "u3u4-boat-rays",
+   "kind": "blender",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
+   "source": "u3u4_arrows.py",
+   "note": "Blender render (arrow factory, flat emission) of ray-speedboat-head"
+  },
+  "bl-ray-speedboat-amber-core": {
+   "src": "assets/unit-03/arrows-blender/bl-ray-speedboat-amber-core.png",
+   "sha256": "1832ce2bc2b0f74ba0b87ff7fddc2dfe36033a9c8cd6c47e8b08c9d89e0f9a3b",
+   "object": "u3u4-boat-rays",
+   "kind": "blender",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
+   "source": "u3u4_arrows.py",
+   "note": "Blender render (arrow factory, flat emission) of ray-speedboat-amber-core"
+  },
+  "bl-ray-speedboat-amber-head": {
+   "src": "assets/unit-03/arrows-blender/bl-ray-speedboat-amber-head.png",
+   "sha256": "f4e3cfb7ea836fe395cde34b2aba984b8057e1eee9bed09de31459cde21b77b8",
+   "object": "u3u4-boat-rays",
+   "kind": "blender",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
+   "source": "u3u4_arrows.py",
+   "note": "Blender render (arrow factory, flat emission) of ray-speedboat-amber-head"
   }
  },
  "cues": {
@@ -110174,6 +110246,15 @@
              203.978878,
              1.0,
              "smooth"
+            ],
+            [
+             227.116,
+             1.0
+            ],
+            [
+             228.283,
+             0.0,
+             "smooth"
             ]
            ]
           },
@@ -110182,7 +110263,7 @@
            {
             "id": "ray-speedboat-shaft",
             "type": "image",
-            "asset": "bl-ray-speedboat-shaft",
+            "object_id": "u3-ray-speedboat-shaft",
             "box": [
              683.89,
              485.32,
@@ -110194,7 +110275,7 @@
            {
             "id": "ray-speedboat-head",
             "type": "image",
-            "asset": "bl-ray-speedboat-head",
+            "object_id": "u3-ray-speedboat-head",
             "box": [
              734.8541,
              540.2217,
@@ -110218,7 +110299,20 @@
               "color": "rgb(46,80,56)"
              }
             },
-            "why": "the word's point: a small dark-green dot"
+            "why": "the word's point: a small dark-green dot",
+            "tracks": {
+             "opacity": [
+              [
+               227.45,
+               1.0
+              ],
+              [
+               227.483,
+               0.0,
+               "linear"
+              ]
+             ]
+            }
            }
           ]
          },
@@ -110239,6 +110333,15 @@
              204.365847,
              1.0,
              "smooth"
+            ],
+            [
+             226.283,
+             1.0
+            ],
+            [
+             227.616,
+             0.0,
+             "smooth"
             ]
            ]
           },
@@ -110247,7 +110350,7 @@
            {
             "id": "ray-houseboat-shaft",
             "type": "image",
-            "asset": "bl-ray-houseboat-shaft",
+            "object_id": "u3-ray-houseboat-shaft",
             "box": [
              684.2,
              484.99,
@@ -110259,7 +110362,7 @@
            {
             "id": "ray-houseboat-head",
             "type": "image",
-            "asset": "bl-ray-houseboat-head",
+            "object_id": "u3-ray-houseboat-head",
             "box": [
              758.5823,
              546.6359,
@@ -111929,7 +112032,8 @@
          {
           "id": "ray-houseboat-teal-core",
           "type": "image",
-          "asset": "bl-ray-houseboat-teal-core",
+          "object_id": "u3-ray-houseboat-shaft",
+          "object_state": "teal",
           "box": [
            -3.0,
            -7.0,
@@ -112144,7 +112248,8 @@
          {
           "id": "ray-houseboat-teal-head",
           "type": "image",
-          "asset": "bl-ray-houseboat-teal-head",
+          "object_id": "u3-ray-houseboat-head",
+          "object_state": "teal",
           "box": [
            -14.9,
            -14.4,
@@ -112584,7 +112689,8 @@
          {
           "id": "ray-speedboat-amber-core",
           "type": "image",
-          "asset": "bl-ray-speedboat-amber-core",
+          "object_id": "u3-ray-speedboat-shaft",
+          "object_state": "amber",
           "box": [
            -3.0,
            -7.0,
@@ -112996,7 +113102,8 @@
          {
           "id": "ray-speedboat-amber-head",
           "type": "image",
-          "asset": "bl-ray-speedboat-amber-head",
+          "object_id": "u3-ray-speedboat-head",
+          "object_state": "amber",
           "box": [
            -14.9,
            -14.4,
@@ -127193,7 +127300,7 @@
     ],
     "at": [
      "B033",
-     7.29015
+     5.51015
     ],
     "xfade_beats": 1,
     "seam": 0.648,
@@ -127211,14 +127318,14 @@
     "cue": {
      "out_from": [
       "B048",
-      3.269737
+      1.489737
      ],
      "in_s": 0.01,
      "clip": "voice-b049",
      "onset_s": 0.0
     },
     "seam": 0.36,
-    "why": "cue: bar 9 downbeat ON voice-b049 voice onset (336.375 s; B049 beat start 336.125); outgoing bar 52 fades from its downbeat 335.355 to 0 at the cue - SKEL 2026-12-11: U05 (inside the computer) starts a score section on its first beat, so the longer film repeats the score in whole sections and never jumps back to bar 1 (bar 1 has no pre-roll for a crossfade: the player failed with a negative source offset) | SKEL-FIX-MUSIC-B049-ANCHOR row6014: CUE edit (MUSIC-EXT §0.3): no grid downbeat lies near the B049 onset (snapped downbeat was -1.353 s), so bar 9's downbeat is placed exactly on the voice onset and the outgoing segment fades from its own downbeat to zero there."
+    "why": "cue: bar 9 downbeat ON voice-b049 voice onset (338.155 s; B049 beat start 337.905); outgoing bar 52 fades from its downbeat 335.355 to 0 at the cue - SKEL 2026-12-11: U05 (inside the computer) starts a score section on its first beat, so the longer film repeats the score in whole sections and never jumps back to bar 1 (bar 1 has no pre-roll for a crossfade: the player failed with a negative source offset) | SKEL-FIX-MUSIC-B049-ANCHOR row6014: CUE edit (MUSIC-EXT §0.3): no grid downbeat lies near the B049 onset (snapped downbeat was -1.353 s), so bar 9's downbeat is placed exactly on the voice onset and the outgoing segment fades from its own downbeat to zero there."
    },
    {
     "bars": [
@@ -127252,7 +127359,7 @@
      "onset_s": 0.210708
     },
     "seam": -0.159,
-    "why": "cue: bar 45 downbeat ON voice-b078 voice onset (570.675 s; B078 beat start 570.214); outgoing bar 55 fades from its downbeat 569.337 to 0 at the cue - SKEL 2026-12-11: U06 concept map / language space starts the bar-45 section"
+    "why": "cue: bar 45 downbeat ON voice-b078 voice onset (572.455 s; B078 beat start 571.994); outgoing bar 55 fades from its downbeat 571.117 to 0 at the cue - SKEL 2026-12-11: U06 concept map / language space starts the bar-45 section"
    },
    {
     "bars": [
@@ -127286,7 +127393,7 @@
      "onset_s": 0.0
     },
     "seam": 0.461,
-    "why": "cue: bar 9 downbeat ON voice-b087.1 voice onset (763.512 s; B087.1 beat start 763.262); outgoing bar 67 fades from its downbeat 761.281 to 0 at the cue - SKEL 2026-12-11: U07 dictionary / text calculator restarts the bar-9 section | TX-U10-LOCK row 11762: anchor beat B087 -> B087.1 (B087 silent in locked Unit 10)."
+    "why": "cue: bar 9 downbeat ON voice-b087.1 voice onset (765.292 s; B087.1 beat start 765.042); outgoing bar 67 fades from its downbeat 763.061 to 0 at the cue - SKEL 2026-12-11: U07 dictionary / text calculator restarts the bar-9 section | TX-U10-LOCK row 11762: anchor beat B087 -> B087.1 (B087 silent in locked Unit 10)."
    },
    {
     "bars": [
@@ -127320,7 +127427,7 @@
      "onset_s": 0.0
     },
     "seam": 1.0,
-    "why": "cue: bar 45 downbeat ON voice-b095.1 voice onset (876.427 s; B095.1 beat start 876.177); outgoing bar 44 fades from its downbeat 872.934 to 0 at the cue - SKEL 2026-12-11: U08 story / attention starts the bar-45 section | TX-U11-LOCK row 11822: anchor beat B095 -> B095.1 (B095 silent in locked Unit 11, revertible)."
+    "why": "cue: bar 45 downbeat ON voice-b095.1 voice onset (878.207 s; B095.1 beat start 877.957); outgoing bar 44 fades from its downbeat 874.714 to 0 at the cue - SKEL 2026-12-11: U08 story / attention starts the bar-45 section | TX-U11-LOCK row 11822: anchor beat B095 -> B095.1 (B095 silent in locked Unit 11, revertible)."
    },
    {
     "bars": [

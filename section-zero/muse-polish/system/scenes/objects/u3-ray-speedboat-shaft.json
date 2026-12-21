@@ -1,0 +1,21 @@
+{
+  "u3-ray-speedboat-shaft": {
+    "level": "unit",
+    "unit": "U03",
+    "asset": "bl-ray-speedboat-shaft",
+    "default_state": "brown",
+    "accepted": "brown Blender ray shaft (B031-B035 word map, node ray-speedboat-shaft)",
+    "why": "One identity for the speedboat ray shaft (Hadi 2026-12-20 20:37): the brown shaft and its amber state (Hadi 21:18 colour pair) are one object; beats only add movement, emphasis, timing, or the declared state below. The amber halo/ring nodes stay emphasis on the amber group, not separate objects. The brown group fades out 227.116-228.283 under the amber ray so it no longer separates on the B035 slide.",
+    "states": {
+      "amber": "bl-ray-speedboat-amber-core"
+    },
+    "state_changes": [
+      {
+        "from": "brown",
+        "to": "amber",
+        "where": "B034/B035 (b031-035.json node ray-speedboat-amber-core, group ray-speedboat-amber 227.116 on)",
+        "why": "the ray takes the amber colour of the houseboat/speedboat pair Hadi asked for at 21:18; the picture really changes"
+      }
+    ]
+  }
+}

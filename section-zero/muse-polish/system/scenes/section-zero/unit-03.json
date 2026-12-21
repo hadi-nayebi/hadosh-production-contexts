@@ -1390,8 +1390,8 @@
    "purpose": "Place the runabout — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
-    "narration": "And where would you put a runabout? It’s a small motorboat, so it belongs on the modern side with the yacht, over toward the smaller boats.",
-    "caption": "And where would you put a runabout? It's a small motorboat, so it belongs on the modern side with the yacht, over toward the smaller boats.",
+    "narration": "And where would you put a runabout?",
+    "caption": "And where would you put a runabout?",
     "on_screen_text": [],
     "on_screen_text_note": "draft: needs Hadi - read from the cut frames"
    },
@@ -1430,101 +1430,6 @@
      "id": "B025.w07",
      "word": "runabout?",
      "onset_s": 1.415
-    },
-    {
-     "id": "B025.w08",
-     "word": "It’s",
-     "onset_s": 2.275
-    },
-    {
-     "id": "B025.w09",
-     "word": "a",
-     "onset_s": 2.395
-    },
-    {
-     "id": "B025.w10",
-     "word": "small",
-     "onset_s": 2.495
-    },
-    {
-     "id": "B025.w11",
-     "word": "motorboat,",
-     "onset_s": 2.835
-    },
-    {
-     "id": "B025.w12",
-     "word": "so",
-     "onset_s": 3.535
-    },
-    {
-     "id": "B025.w13",
-     "word": "it",
-     "onset_s": 3.655
-    },
-    {
-     "id": "B025.w14",
-     "word": "belongs",
-     "onset_s": 3.995
-    },
-    {
-     "id": "B025.w15",
-     "word": "on",
-     "onset_s": 4.175
-    },
-    {
-     "id": "B025.w16",
-     "word": "the",
-     "onset_s": 4.395
-    },
-    {
-     "id": "B025.w17",
-     "word": "modern",
-     "onset_s": 4.495
-    },
-    {
-     "id": "B025.w18",
-     "word": "side",
-     "onset_s": 4.775
-    },
-    {
-     "id": "B025.w19",
-     "word": "with",
-     "onset_s": 5.135
-    },
-    {
-     "id": "B025.w20",
-     "word": "the",
-     "onset_s": 5.395
-    },
-    {
-     "id": "B025.w21",
-     "word": "yacht,",
-     "onset_s": 5.515
-    },
-    {
-     "id": "B025.w22",
-     "word": "over",
-     "onset_s": 5.755
-    },
-    {
-     "id": "B025.w23",
-     "word": "toward",
-     "onset_s": 6.235
-    },
-    {
-     "id": "B025.w24",
-     "word": "the",
-     "onset_s": 6.435
-    },
-    {
-     "id": "B025.w25",
-     "word": "smaller",
-     "onset_s": 6.635
-    },
-    {
-     "id": "B025.w26",
-     "word": "boats.",
-     "onset_s": 6.955
     }
    ],
    "visual": {
@@ -1562,10 +1467,169 @@
    "timing": {
     "src": [
      160.46115,
+     162.60615
+    ],
+    "pause_after_s": 1.78
+   },
+   "src": "plans/context/units/unit-03/TRANSCRIPT_LOCKED.md#B025",
+   "split_to": {
+    "beat": "B025.1",
+    "why": "E25 (Hadi 2026-12-20 22:54): question and answer shared one Ravi take; split into two beats with a discovery pause (silence 0.217 s in take + pause_after_s 1.78 = 2.0 s, same as E15). Audio file untouched; clone voice swaps later."
+   }
+  },
+  {
+   "id": "B025.1",
+   "title": "Place the runabout (answer)",
+   "unit": "U03",
+   "scene_id": "U3-S2",
+   "purpose": "Place the runabout — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [],
+   "written": {
+    "narration": "It’s a small motorboat, so it belongs on the modern side with the yacht, over toward the smaller boats.",
+    "caption": "It's a small motorboat, so it belongs on the modern side with the yacht, over toward the smaller boats.",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi - read from the cut frames"
+   },
+   "words": [
+    {
+     "id": "B025.w08",
+     "word": "It’s",
+     "onset_s": 0.13
+    },
+    {
+     "id": "B025.w09",
+     "word": "a",
+     "onset_s": 0.25
+    },
+    {
+     "id": "B025.w10",
+     "word": "small",
+     "onset_s": 0.35
+    },
+    {
+     "id": "B025.w11",
+     "word": "motorboat,",
+     "onset_s": 0.69
+    },
+    {
+     "id": "B025.w12",
+     "word": "so",
+     "onset_s": 1.39
+    },
+    {
+     "id": "B025.w13",
+     "word": "it",
+     "onset_s": 1.51
+    },
+    {
+     "id": "B025.w14",
+     "word": "belongs",
+     "onset_s": 1.85
+    },
+    {
+     "id": "B025.w15",
+     "word": "on",
+     "onset_s": 2.03
+    },
+    {
+     "id": "B025.w16",
+     "word": "the",
+     "onset_s": 2.25
+    },
+    {
+     "id": "B025.w17",
+     "word": "modern",
+     "onset_s": 2.35
+    },
+    {
+     "id": "B025.w18",
+     "word": "side",
+     "onset_s": 2.63
+    },
+    {
+     "id": "B025.w19",
+     "word": "with",
+     "onset_s": 2.99
+    },
+    {
+     "id": "B025.w20",
+     "word": "the",
+     "onset_s": 3.25
+    },
+    {
+     "id": "B025.w21",
+     "word": "yacht,",
+     "onset_s": 3.37
+    },
+    {
+     "id": "B025.w22",
+     "word": "over",
+     "onset_s": 3.61
+    },
+    {
+     "id": "B025.w23",
+     "word": "toward",
+     "onset_s": 4.09
+    },
+    {
+     "id": "B025.w24",
+     "word": "the",
+     "onset_s": 4.29
+    },
+    {
+     "id": "B025.w25",
+     "word": "smaller",
+     "onset_s": 4.49
+    },
+    {
+     "id": "B025.w26",
+     "word": "boats.",
+     "onset_s": 4.81
+    }
+   ],
+   "visual": {
+    "notes": "Bring the small motorboat onto the modern side and move it left toward smaller boats. Give the hull a short highlight on “small motorboat.”",
+    "layers": [
+     {
+      "layer": "two-numbers",
+      "why": "a small motorboat lands on the modern side and drops to the yacht's history row",
+      "props": [
+       "vessels/runabout-set"
+      ]
+     },
+     {
+      "layer": "two-numbers",
+      "why": "a dashed row joins it to the yacht: same history, different size",
+      "props": [
+       "plane-marks/recent-row"
+      ]
+     }
+    ],
+    "keep_legacy_picture": true,
+    "keep_reason": "Legacy picture compared with U3 v5 P9a-P9 (approved PDF panels are frames of our own player, VISUAL_NARRATION appendix): runabout glides from the centre to lower-left, yacht drops about one grid row, dashed horizontal guide joins runabout to yacht; triangle galleon/yacht/runabout. Kept: no TARGET item for this beat in the approved panel text; G6 frames in hidden_files/video_build/evidence/B025/ (G6 start+0.3 / mid / end-0.3) checked by eye against the panel by W7 before landing.",
+    "keep_panels": "U3 v5 P9a-P9"
+   },
+   "audio": {
+    "voice": "clean voice-only file(s), one per line: assets/voice/lines/B025_where-would-you-put-a-runabout.wav",
+    "music": "the real score (assets/audio/score/workshop-score.mp3); no stand-in beds",
+    "sfx": [],
+    "sfx_note": "no sound effects (Hadi, 2026-12-10)",
+    "clips": [
+     "voice-025-1"
+    ]
+   },
+   "status": "built in system (batch 5, section-zero-b001-025.json; awaiting Hadi review)",
+   "timing": {
+    "src": [
+     162.60615,
      167.92815
     ]
    },
-   "src": "plans/context/units/unit-03/TRANSCRIPT_LOCKED.md#B025"
+   "src": "plans/context/units/unit-03/TRANSCRIPT_LOCKED.md#B025",
+   "split_from": {
+    "beat": "B025",
+    "why": "E25 (Hadi 2026-12-20 22:54): question and answer shared one Ravi take; split into two beats with a discovery pause (silence 0.217 s in take + pause_after_s 1.78 = 2.0 s, same as E15). Audio file untouched; clone voice swaps later."
+   }
   },
   {
    "id": "B026",
@@ -2660,9 +2724,37 @@
     "fadeOut": 0.02,
     "fadeCurve": "linear",
     "voices": {
-     "hadi_held": "line-b025",
+     "hadi_held": {
+      "asset": "line-b025",
+      "len": 1.81
+     },
      "ravi": {
       "asset": "ravi-b025",
+      "gain": 0.7236,
+      "fadeIn": 0.01,
+      "fadeOut": 0.02,
+      "fadeCurve": "linear",
+      "len": 1.81
+     },
+     "previous": null
+    },
+    "voices_why": "Hadi 2026-12-11 02:32: iterated part plays Ravi until final clone swap",
+    "beat": "B025",
+    "at": 0.385,
+    "len": 1.81,
+    "why_e25": "E25 (Hadi 2026-12-20 22:54): question and answer shared one Ravi take; split into two beats with a discovery pause (silence 0.217 s in take + pause_after_s 1.78 = 2.0 s, same as E15). Audio file untouched; clone voice swaps later. Question = asset 0-1.81 s; answer in clip voice-025-1."
+   },
+   {
+    "id": "voice-025-1",
+    "asset": "ravi-b025-1",
+    "why": "E25 (Hadi 2026-12-20 22:54): question and answer shared one Ravi take; split into two beats with a discovery pause (silence 0.217 s in take + pause_after_s 1.78 = 2.0 s, same as E15). Audio file untouched; clone voice swaps later. Answer half: asset ravi-b025-1.",
+    "gain": 0.7236,
+    "fadeIn": 0.01,
+    "fadeOut": 0.02,
+    "fadeCurve": "linear",
+    "voices": {
+     "ravi": {
+      "asset": "ravi-b025-1",
       "gain": 0.7236,
       "fadeIn": 0.01,
       "fadeOut": 0.02,
@@ -2671,8 +2763,8 @@
      "previous": null
     },
     "voices_why": "Hadi 2026-12-11 02:32: iterated part plays Ravi until final clone swap",
-    "beat": "B025",
-    "at": 0.385
+    "beat": "B025.1",
+    "at": 0.107
    }
   ],
   "audio-6": [
@@ -3064,6 +3156,16 @@
     7.18
    ],
    "sha256": "5dcf784f31ce6c0dec4c9212a5e104bbd3f9171510b3b490a99b1223a6745b1e"
+  },
+  "ravi-b025-1": {
+   "src": "assets/voice/lines/placeholder-ravi/B025.1_ravi.wav",
+   "sha256": "8b037344c24d017ccf9bdd8ccceae15f15092cbdec29bb085cedde183a9e2470",
+   "dur_s": 5.396542,
+   "speech_s": [
+    0.107,
+    5.37
+   ],
+   "note": "E25 answer half of ravi-b025 (assets/voice/lines/placeholder-ravi/B025_where-would-you-put-a-runabout.wav), cut at 1.81 s inside the measured silence after the question, same Ravi take, not re-voiced or stretched (24-bit 48 kHz mono). Clone swap later replaces it one-for-one."
   },
   "ravi-b026": {
    "src": "assets/voice/lines/placeholder-ravi/B026_size-and-history.wav",
@@ -3778,42 +3880,6 @@
    "source": "u3u4_arrows.py",
    "note": "Blender render (arrow factory, flat emission) of ray-carrack-head"
   },
-  "bl-ray-speedboat-shaft": {
-   "src": "assets/unit-03/arrows-blender/bl-ray-speedboat-shaft.png",
-   "sha256": "fa4b165e47a8a906ef2b2416870d56e17fc32b183323f0b7c2c4029f0c96ac6c",
-   "object": "u3u4-boat-rays",
-   "kind": "blender",
-   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
-   "source": "u3u4_arrows.py",
-   "note": "Blender render (arrow factory, flat emission) of ray-speedboat-shaft"
-  },
-  "bl-ray-speedboat-head": {
-   "src": "assets/unit-03/arrows-blender/bl-ray-speedboat-head.png",
-   "sha256": "78421d469cb1330f9470bde7e04f30ea1e48cd7469aa94c69f2833a8ccc8bb52",
-   "object": "u3u4-boat-rays",
-   "kind": "blender",
-   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
-   "source": "u3u4_arrows.py",
-   "note": "Blender render (arrow factory, flat emission) of ray-speedboat-head"
-  },
-  "bl-ray-houseboat-shaft": {
-   "src": "assets/unit-03/arrows-blender/bl-ray-houseboat-shaft.png",
-   "sha256": "2a019497200546c61ee7f13d194def4b373e809c3efdd2096d6894b92df2a3a5",
-   "object": "u3u4-boat-rays",
-   "kind": "blender",
-   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
-   "source": "u3u4_arrows.py",
-   "note": "Blender render (arrow factory, flat emission) of ray-houseboat-shaft"
-  },
-  "bl-ray-houseboat-head": {
-   "src": "assets/unit-03/arrows-blender/bl-ray-houseboat-head.png",
-   "sha256": "576c40b68c5069cdc0984269940eaf2432ac182e7ef5801476b4435d2d0f1b0e",
-   "object": "u3u4-boat-rays",
-   "kind": "blender",
-   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
-   "source": "u3u4_arrows.py",
-   "note": "Blender render (arrow factory, flat emission) of ray-houseboat-head"
-  },
   "bl-ray-hovercraft-shaft": {
    "src": "assets/unit-03/arrows-blender/bl-ray-hovercraft-shaft.png",
    "sha256": "ec642761085a7e71021b5b2b37847c64649284a514ce4927fe67a4917c645c7c",
@@ -3841,15 +3907,6 @@
    "source": "u3u4_arrows.py",
    "note": "Blender render (arrow factory, flat emission) of ray-houseboat-teal-halo"
   },
-  "bl-ray-houseboat-teal-core": {
-   "src": "assets/unit-03/arrows-blender/bl-ray-houseboat-teal-core.png",
-   "sha256": "4813c715c04b6e484f51be6dc4d29a46b63a988a7bacaf47f5984eccb7151d69",
-   "object": "u3u4-boat-rays",
-   "kind": "blender",
-   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
-   "source": "u3u4_arrows.py",
-   "note": "Blender render (arrow factory, flat emission) of ray-houseboat-teal-core"
-  },
   "bl-ray-houseboat-teal-ring": {
    "src": "assets/unit-03/arrows-blender/bl-ray-houseboat-teal-ring.png",
    "sha256": "beb966a3d1ca28417a6e2e9dd7302a47372dc13a664bdddcec4143ae3ebee9db",
@@ -3858,15 +3915,6 @@
    "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
    "source": "u3u4_arrows.py",
    "note": "Blender render (arrow factory, flat emission) of ray-houseboat-teal-ring"
-  },
-  "bl-ray-houseboat-teal-head": {
-   "src": "assets/unit-03/arrows-blender/bl-ray-houseboat-teal-head.png",
-   "sha256": "7a386e7779841a2257e75dc3fb69dee1e068b6e3a4de57caf2b2d79eb4006492",
-   "object": "u3u4-boat-rays",
-   "kind": "blender",
-   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
-   "source": "u3u4_arrows.py",
-   "note": "Blender render (arrow factory, flat emission) of ray-houseboat-teal-head"
   },
   "bl-ray-speedboat-amber-halo": {
    "src": "assets/unit-03/arrows-blender/bl-ray-speedboat-amber-halo.png",
@@ -3877,15 +3925,6 @@
    "source": "u3u4_arrows.py",
    "note": "Blender render (arrow factory, flat emission) of ray-speedboat-amber-halo"
   },
-  "bl-ray-speedboat-amber-core": {
-   "src": "assets/unit-03/arrows-blender/bl-ray-speedboat-amber-core.png",
-   "sha256": "1832ce2bc2b0f74ba0b87ff7fddc2dfe36033a9c8cd6c47e8b08c9d89e0f9a3b",
-   "object": "u3u4-boat-rays",
-   "kind": "blender",
-   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
-   "source": "u3u4_arrows.py",
-   "note": "Blender render (arrow factory, flat emission) of ray-speedboat-amber-core"
-  },
   "bl-ray-speedboat-amber-ring": {
    "src": "assets/unit-03/arrows-blender/bl-ray-speedboat-amber-ring.png",
    "sha256": "784302aacab1c87f5293728c2057b91f6c434bb7a4e8a19a36e919d4c11e22b7",
@@ -3894,15 +3933,6 @@
    "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
    "source": "u3u4_arrows.py",
    "note": "Blender render (arrow factory, flat emission) of ray-speedboat-amber-ring"
-  },
-  "bl-ray-speedboat-amber-head": {
-   "src": "assets/unit-03/arrows-blender/bl-ray-speedboat-amber-head.png",
-   "sha256": "f4e3cfb7ea836fe395cde34b2aba984b8057e1eee9bed09de31459cde21b77b8",
-   "object": "u3u4-boat-rays",
-   "kind": "blender",
-   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
-   "source": "u3u4_arrows.py",
-   "note": "Blender render (arrow factory, flat emission) of ray-speedboat-amber-head"
   }
  },
  "cues": {
@@ -4088,7 +4118,7 @@
   "pulse-yacht-b025": {
    "type": "pulse",
    "at": {
-    "beat": "B025",
+    "beat": "B025.1",
     "word_id": "B025.w21",
     "offset_s": 0.0558
    },

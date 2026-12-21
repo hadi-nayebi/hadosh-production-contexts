@@ -1,0 +1,21 @@
+{
+  "u3-ray-speedboat-head": {
+    "level": "unit",
+    "unit": "U03",
+    "asset": "bl-ray-speedboat-head",
+    "default_state": "brown",
+    "accepted": "brown Blender ray arrowhead (B031-B035 word map, node ray-speedboat-head)",
+    "why": "One identity for the speedboat ray arrowhead (Hadi 2026-12-20 20:37): the brown head and its amber state (Hadi 21:18 colour pair) are one object; beats only add movement, emphasis, timing, or the declared state below. Amber carries the only B035 speedboat swing; its angle/stretch/arrowhead tracks are untouched by this row.",
+    "states": {
+      "amber": "bl-ray-speedboat-amber-head"
+    },
+    "state_changes": [
+      {
+        "from": "brown",
+        "to": "amber",
+        "where": "B035 (b031-035.json node ray-speedboat-amber-head, 227.649 on)",
+        "why": "the arrowhead takes the amber colour of the houseboat/speedboat pair Hadi asked for at 21:18; the picture really changes"
+      }
+    ]
+  }
+}
