@@ -30,7 +30,7 @@
        8.710708
       ],
       "src": "plans/context/units/unit-05-APPROVED-v7.pdf :: void colour of the approved U5 renders (rgb 12,15,19)",
-      "why": "unit 5 void (rgb 12,15,19) under the stills, so a still scaled below 1 never shows the legacy layer W12 2026-12-19 reuse: existing assets/computer/void.png (the inside-computer void B049/B050/U6 already use) graded +7.7/+5.1/+6.9 levels to the approved-render void rgb 12,15,19 instead of the new flat u5-void.jpg.",
+      "why": "unit 5 void (rgb 12,15,19) under the stills, so a still scaled below 1 never shows the legacy layer W12 2026-12-19 reuse: existing assets/computer/void.png (the inside-computer void B049/B050/U6 already use) graded +7.7/+5.1/+6.9 levels to the approved-render void rgb 12,15,19 instead of the new flat u5-void.jpg.; seam row 3 2026-12-21: void crossfades in 0->0.25 s with b051-k1 over the eased u5-cluster (instant opaque void masked the cluster = blink-to-black at 354.367)",
       "grade": [
        1,
        0,
@@ -52,7 +52,20 @@
        0,
        1,
        0
-      ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         0
+        ],
+        [
+         0.25,
+         1,
+         "smooth"
+        ]
+       ]
+      }
      },
      {
       "id": "b051-k1",
@@ -75,7 +88,12 @@
        "opacity": [
         [
          0,
-         1
+         0
+        ],
+        [
+         0.25,
+         1,
+         "smooth"
         ],
         [
          1.06,
@@ -127,7 +145,7 @@
         ]
        ]
       },
-      "why": "P121 f1 = P120 end view with tags (hands in from B050). Orbit starts on w02 \"each\" 0.81",
+      "why": "P121 f1 = P120 end view with tags (hands in from B050). Orbit starts on w02 \"each\" 0.81; seam row 3 2026-12-21: plate crossfades in 0->0.25 s WITH b051-void over the eased u5-cluster (k1-only crossfade blinked to black, full-opacity k1 popped 3.35->6.46)",
       "src": "plans/context/units/unit-05-APPROVED-v7.pdf :: U5 v7 P121 frame 1 (PDF p12)",
       "style": {
        "overflow": "hidden"

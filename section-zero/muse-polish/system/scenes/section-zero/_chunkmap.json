@@ -2041,7 +2041,7 @@
    "style": {
     "indent": 1,
     "ensure_ascii": false,
-    "newline": true
+    "newline": false
    },
    "fate": "deleted",
    "template": {
@@ -2074,7 +2074,7 @@
        "ptr": "/nodes/film",
        "slice": [
         0,
-        2
+        3
        ]
       }
      ]
@@ -2548,6 +2548,551 @@
       "$phaseA": 1,
       "src": "section-zero/unit-04.json",
       "ptr": "/assets/b042-chip_houseboat_active"
+     },
+     "u04-crt-f000": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f000"
+     },
+     "u04-crt-f001": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f001"
+     },
+     "u04-crt-f002": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f002"
+     },
+     "u04-crt-f003": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f003"
+     },
+     "u04-crt-f004": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f004"
+     },
+     "u04-crt-f005": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f005"
+     },
+     "u04-crt-f006": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f006"
+     },
+     "u04-crt-f007": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f007"
+     },
+     "u04-crt-f008": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f008"
+     },
+     "u04-crt-f009": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f009"
+     },
+     "u04-crt-f010": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f010"
+     },
+     "u04-crt-f011": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f011"
+     },
+     "u04-crt-f012": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f012"
+     },
+     "u04-crt-f013": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f013"
+     },
+     "u04-crt-f014": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f014"
+     },
+     "u04-crt-f015": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f015"
+     },
+     "u04-crt-f016": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f016"
+     },
+     "u04-crt-f017": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f017"
+     },
+     "u04-crt-f018": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f018"
+     },
+     "u04-crt-f019": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f019"
+     },
+     "u04-crt-f020": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f020"
+     },
+     "u04-crt-f021": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f021"
+     },
+     "u04-crt-f022": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f022"
+     },
+     "u04-crt-f023": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f023"
+     },
+     "u04-crt-f024": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f024"
+     },
+     "u04-crt-f025": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f025"
+     },
+     "u04-crt-f026": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f026"
+     },
+     "u04-crt-f027": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f027"
+     },
+     "u04-crt-f028": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f028"
+     },
+     "u04-crt-f029": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f029"
+     },
+     "u04-crt-f030": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f030"
+     },
+     "u04-crt-f031": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f031"
+     },
+     "u04-crt-f032": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f032"
+     },
+     "u04-crt-f033": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f033"
+     },
+     "u04-crt-f034": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f034"
+     },
+     "u04-crt-f035": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f035"
+     },
+     "u04-crt-f036": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f036"
+     },
+     "u04-crt-f037": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f037"
+     },
+     "u04-crt-f038": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f038"
+     },
+     "u04-crt-f039": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f039"
+     },
+     "u04-crt-f040": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f040"
+     },
+     "u04-crt-f041": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f041"
+     },
+     "u04-crt-f042": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f042"
+     },
+     "u04-crt-f043": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f043"
+     },
+     "u04-crt-f044": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f044"
+     },
+     "u04-crt-f045": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f045"
+     },
+     "u04-crt-f046": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f046"
+     },
+     "u04-crt-f047": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f047"
+     },
+     "u04-crt-f048": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f048"
+     },
+     "u04-crt-f049": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f049"
+     },
+     "u04-crt-f050": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f050"
+     },
+     "u04-crt-f051": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f051"
+     },
+     "u04-crt-f052": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f052"
+     },
+     "u04-crt-f053": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f053"
+     },
+     "u04-crt-f054": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f054"
+     },
+     "u04-crt-f055": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f055"
+     },
+     "u04-crt-f056": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f056"
+     },
+     "u04-crt-f057": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f057"
+     },
+     "u04-crt-f058": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f058"
+     },
+     "u04-crt-f059": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f059"
+     },
+     "u04-crt-f060": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f060"
+     },
+     "u04-crt-f061": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f061"
+     },
+     "u04-crt-f062": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f062"
+     },
+     "u04-crt-f063": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f063"
+     },
+     "u04-crt-f064": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f064"
+     },
+     "u04-crt-f065": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f065"
+     },
+     "u04-crt-f066": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f066"
+     },
+     "u04-crt-f067": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f067"
+     },
+     "u04-crt-f068": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f068"
+     },
+     "u04-crt-f069": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f069"
+     },
+     "u04-crt-f070": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f070"
+     },
+     "u04-crt-f071": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f071"
+     },
+     "u04-crt-f072": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f072"
+     },
+     "u04-crt-f073": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f073"
+     },
+     "u04-crt-f074": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f074"
+     },
+     "u04-crt-f075": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f075"
+     },
+     "u04-crt-f076": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f076"
+     },
+     "u04-crt-f077": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f077"
+     },
+     "u04-crt-f078": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f078"
+     },
+     "u04-crt-f079": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f079"
+     },
+     "u04-crt-f080": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f080"
+     },
+     "u04-crt-f081": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f081"
+     },
+     "u04-crt-f082": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f082"
+     },
+     "u04-crt-f083": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f083"
+     },
+     "u04-crt-f084": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f084"
+     },
+     "u04-crt-f085": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f085"
+     },
+     "u04-crt-f086": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f086"
+     },
+     "u04-crt-f087": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f087"
+     },
+     "u04-crt-f088": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f088"
+     },
+     "u04-crt-f089": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f089"
+     },
+     "u04-crt-f090": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f090"
+     },
+     "u04-crt-f091": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f091"
+     },
+     "u04-crt-f092": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f092"
+     },
+     "u04-crt-f093": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f093"
+     },
+     "u04-crt-f094": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f094"
+     },
+     "u04-crt-f095": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f095"
+     },
+     "u04-crt-f096": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f096"
+     },
+     "u04-crt-f097": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f097"
+     },
+     "u04-crt-f098": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f098"
+     },
+     "u04-crt-f099": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f099"
+     },
+     "u04-crt-f100": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f100"
+     },
+     "u04-crt-f101": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f101"
+     },
+     "u04-crt-f102": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f102"
+     },
+     "u04-crt-f103": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f103"
+     },
+     "u04-crt-f104": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f104"
+     },
+     "u04-crt-f105": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f105"
+     },
+     "u04-crt-f106": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f106"
+     },
+     "u04-crt-f107": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f107"
+     },
+     "u04-crt-f108": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u04-crt-f108"
      }
     },
     "audio_runs": {
@@ -2765,7 +3310,7 @@
        "ptr": "/nodes/film.b046-050",
        "slice": [
         0,
-        17
+        9
        ]
       }
      ]
@@ -2818,7 +3363,7 @@
      },
      "computer-void": {
       "$phaseA": 1,
-      "src": "section-zero/unit-04.json",
+      "src": "section-zero/b046-050.json",
       "ptr": "/assets/computer-void"
      },
      "skel-cap-b049.1": {
@@ -2848,62 +3393,62 @@
      },
      "u05-p101-plate": {
       "$phaseA": 1,
-      "src": "section-zero/b046-050.json",
+      "src": "section-zero/unit-04.json",
       "ptr": "/assets/u05-p101-plate"
      },
      "u05-p102-plate": {
       "$phaseA": 1,
-      "src": "section-zero/b046-050.json",
+      "src": "section-zero/unit-04.json",
       "ptr": "/assets/u05-p102-plate"
      },
      "u05-p103-plate": {
       "$phaseA": 1,
-      "src": "section-zero/b046-050.json",
+      "src": "section-zero/unit-04.json",
       "ptr": "/assets/u05-p103-plate"
      },
      "u05-p104-plate": {
       "$phaseA": 1,
-      "src": "section-zero/b046-050.json",
+      "src": "section-zero/unit-04.json",
       "ptr": "/assets/u05-p104-plate"
      },
      "u05-p107-overlay": {
       "$phaseA": 1,
-      "src": "section-zero/b046-050.json",
+      "src": "section-zero/unit-04.json",
       "ptr": "/assets/u05-p107-overlay"
      },
      "u05-p107-plate": {
       "$phaseA": 1,
-      "src": "section-zero/b046-050.json",
+      "src": "section-zero/unit-04.json",
       "ptr": "/assets/u05-p107-plate"
      },
      "u05-p108-f2-overlay": {
       "$phaseA": 1,
-      "src": "section-zero/b046-050.json",
+      "src": "section-zero/unit-04.json",
       "ptr": "/assets/u05-p108-f2-overlay"
      },
      "u05-p108-f2-plate": {
       "$phaseA": 1,
-      "src": "section-zero/b046-050.json",
+      "src": "section-zero/unit-04.json",
       "ptr": "/assets/u05-p108-f2-plate"
      },
      "u05-p108-f3-overlay": {
       "$phaseA": 1,
-      "src": "section-zero/b046-050.json",
+      "src": "section-zero/unit-04.json",
       "ptr": "/assets/u05-p108-f3-overlay"
      },
      "u05-p108-f3-plate": {
       "$phaseA": 1,
-      "src": "section-zero/b046-050.json",
+      "src": "section-zero/unit-04.json",
       "ptr": "/assets/u05-p108-f3-plate"
      },
      "u05-p120-arrows": {
       "$phaseA": 1,
-      "src": "section-zero/b046-050.json",
+      "src": "section-zero/unit-04.json",
       "ptr": "/assets/u05-p120-arrows"
      },
      "u05-print-speed": {
       "$phaseA": 1,
-      "src": "section-zero/b046-050.json",
+      "src": "section-zero/unit-04.json",
       "ptr": "/assets/u05-print-speed"
      },
      "u04-p18-plate": {
@@ -2935,6 +3480,16 @@
       "$phaseA": 1,
       "src": "section-zero/unit-04.json",
       "ptr": "/assets/u04-b048-computer-pushin-3"
+     },
+     "u05-cluster-s1": {
+      "$phaseA": 1,
+      "src": "section-zero/unit-04.json",
+      "ptr": "/assets/u05-cluster-s1"
+     },
+     "u05-print-photo": {
+      "$phaseA": 1,
+      "src": "section-zero/b046-050.json",
+      "ptr": "/assets/u05-print-photo"
      }
     },
     "audio_runs": {
