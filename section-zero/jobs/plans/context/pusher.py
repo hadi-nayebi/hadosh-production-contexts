@@ -20,6 +20,7 @@ limit is never hit). Nobody else commits to this branch: jobcommit.py only enque
   pusher.py --selftest-eof-retry    planted A-528 replay: bounded retry on transient URLError/SSL EOF (no GitHub)
   pusher.py --selftest-blob-size    planted A-973 replay: >512k blob whole, truncated refused, small unchanged (no GitHub)
   pusher.py --selftest-drift-scope   planted PLANS-DRIFT-0210: core/ sweeps, unswept tracked folders named each cycle
+  pusher.py --selftest-reexec   planted PUSHER-REEXEC-0228: loop re-execs itself between cycles on code mtime change (no GitHub)
   pusher.py --selftest-unit-pdf-pull planted A-666: context/units/**/*.pdf pull-down only, size+sweep guards (no GitHub)
   pusher.py --selftest-admit-after-conflict planted A-1427: conflict-held group never takes first slot, oversize admitted alone (no GitHub)
 
@@ -2690,6 +2691,64 @@ def _cycle(dry=False):
 
 CYCLE_LOCK = HID + 'pusher-cycle.lock'
 LOOP_LOCK = HID + 'pusher-loop.lock'
+
+# PUSHER-REEXEC-0228 (2026-12-21): the loop only picked up its own code fixes when an agent turn ran
+# pusher_supervise.sh restart_if_stale; the 15 s watchdog never compares code mtime, so a landed fix could stay
+# unloaded for hours (same class as the train's TG-1 05:28 miss). Like pubtrain.code_changed(): between cycles
+# (cycle() returned, nothing in flight) the loop re-execs itself on fresh code with the same argv.
+_HERE = os.path.dirname(os.path.realpath(__file__))
+CODE_FILES = [os.path.join(_HERE, f) for f in ('pusher.py', 'pusher_git.py', 'gittransport.py', 'branchsync.py', 'gitq.py', 'gh.py')]
+LOOP_STARTED = time.time()
+
+def code_changed(files=None, started=None):
+    """Pure-ish (selftested): list of code files whose mtime is newer than the loop start (+1 s margin)."""
+    files = CODE_FILES if files is None else files
+    started = LOOP_STARTED if started is None else started
+    return [f for f in files if os.path.exists(f) and os.path.getmtime(f) > started + 1]
+
+def reexec_if_code_changed(execv=None):
+    """Called only between cycles. Releases the loop lock, then execv with the same interpreter + argv."""
+    ch = code_changed()
+    if not ch: return False
+    log_line('REEXEC code changed on disk (' + ','.join(os.path.basename(f) for f in ch) + '): re-exec between cycles, nothing in flight')
+    if execv is not None: execv(ch); return True
+    try:
+        fd = globals().get('_LOOP_FD')
+        if fd: fcntl.flock(fd, fcntl.LOCK_UN); fd.close()
+    except Exception: pass
+    os.execv(sys.executable, [sys.executable, '-u'] + sys.argv)
+
+def selftest_reexec():
+    """Planted PUSHER-REEXEC-0228: fresh code -> no re-exec; touched file -> re-exec once, named; missing file ignored."""
+    ok, why = True, []
+    d = tempfile.mkdtemp(prefix='pusher-reexec-', dir=os.path.join(HID, 'tmp') if os.path.isdir(os.path.join(HID, 'tmp')) else None)
+    try:
+        a, b = os.path.join(d, 'a.py'), os.path.join(d, 'b.py')
+        for p in (a, b): open(p, 'w').write('x')
+        t0 = time.time()
+        os.utime(a, (t0 - 10, t0 - 10)); os.utime(b, (t0 - 10, t0 - 10))
+        if code_changed([a, b, os.path.join(d, 'gone.py')], t0) != []: ok = False; why.append('fresh code flagged')
+        os.utime(b, (t0 + 5, t0 + 5))
+        if code_changed([a, b], t0) != [b]: ok = False; why.append('touched file not flagged')
+        os.utime(b, (t0 + 0.5, t0 + 0.5))
+        if code_changed([a, b], t0) != []: ok = False; why.append('1 s margin not honoured')
+        global CODE_FILES, LOOP_STARTED
+        saved = (CODE_FILES, LOOP_STARTED, globals()['log_line'])
+        calls = []
+        try:
+            globals()['log_line'] = lambda s: None
+            CODE_FILES, LOOP_STARTED = [a, b], t0
+            if reexec_if_code_changed(execv=lambda ch: calls.append(ch)) is not False or calls: ok = False; why.append('re-exec on fresh code')
+            os.utime(a, (t0 + 9, t0 + 9))
+            if reexec_if_code_changed(execv=lambda ch: calls.append(ch)) is not True or calls != [[a]]: ok = False; why.append(f're-exec not fired {calls}')
+        finally:
+            CODE_FILES, LOOP_STARTED, globals()['log_line'] = saved
+        real = code_changed(CODE_FILES, time.time() + 3600)
+        if real: ok = False; why.append(f'real code files future-dated {real}')
+        if not all(os.path.exists(f) for f in CODE_FILES[:2]): ok = False; why.append('real CODE_FILES missing pusher.py/pusher_git.py')
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+    print('pusher reexec selftest', 'PASS 7/7' if ok else 'FAIL ' + '; '.join(why)); return 0 if ok else 1
 _LOOP_FD = None   # held for the whole --loop lifetime (singleton loop)
 
 
@@ -2945,6 +3004,7 @@ def main(a):
             try: cycle()
             except Exception as ex: log_line(f'LOOP ERROR {type(ex).__name__}: {ex}')
             open(HID + 'heartbeat', 'w').write(now_ny().isoformat())
+            reexec_if_code_changed()   # PUSHER-REEXEC-0228: cycle() returned, nothing in flight
             st = load_state(); pu = st.get('paused_until') or 0
             if adaptive:
                 rl = st.get('rl') or {}
@@ -2964,11 +3024,14 @@ def main(a):
                     # 1200s heartbeat bound; heartbeat through the wait so the
                     # watchdog never kill-restarts a correctly paused loop.
                     open(HID + 'heartbeat', 'w').write(now_ny().isoformat())
+                    reexec_if_code_changed()   # PUSHER-REEXEC-0228: idle wait between cycles, nothing in flight
                     if why.startswith('idle') and gitq.depth() > 0: break
                 continue
             wait = max(5, every - (time.time() - t0))
             if pu and pu > time.time(): wait = max(wait, min(pu - time.time() + 5, 900))
             time.sleep(wait)
+            reexec_if_code_changed()   # PUSHER-REEXEC-0228: fixed-interval loop, between cycles
+    if '--selftest-reexec' in a: return selftest_reexec()
     if '--selftest-adaptive' in a: return selftest_adaptive()
     if '--selftest-content-pace' in a: return selftest_content_pace()
     if '--selftest-push-retry' in a: return selftest_push_retry()

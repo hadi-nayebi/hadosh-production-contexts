@@ -335,7 +335,10 @@ def run_rules(film, scope):
             if n.get('asset') and not n.get('object_id'): add('S4', tgt[0], f'legacy: node {nid} bare asset {n["asset"]} (no object_id)')
             nlit = sum(1 for v in tv + kv if isinstance(v, (int, float)) and not isinstance(v, bool))
             if nlit: add('S5', tgt[0], f'legacy node {nid} {nlit} source-clock literal(s)', n=nlit, node=nid,
-                         keys=[float(v) for v in kv if isinstance(v, (int, float)) and not isinstance(v, bool)])
+                         # keys must list every counted literal (time window tv + track keys kv):
+                         # a declared new_keys allowance can only match what is listed here
+                         # (U1-B-4 time [36.6, 38.3794] counted +2 but was unmatchable, 2026-12-21).
+                         keys=[float(v) for v in tv + kv if isinstance(v, (int, float)) and not isinstance(v, bool)])
         for ch in n.get('children') or []: rwalk(ch, win, False)
     root = film.spec.get('root')
     if isinstance(root, dict):
@@ -654,6 +657,20 @@ def selftest(cfg, capture_src):
         good = w == want and tc['S5'] == tk['S5'] + 4
         ok &= good
         print(('PASS' if good else 'FAIL') + f" no-regress new_keys allowance: {name} (S5 {tk['S5']}->{tc['S5']} allow {allow} worse {w})")
+    # declared time-window literals (U1-B-4): node gains time [2,3]; both declared -> pass, one -> fail
+    def legacy_tw(r, u, x, tw=None):
+        srcs(r, u, x)
+        node = {'id': 'legacy-ray', 'type': 'group', 'tracks': {'opacity': [[1.0, 1.0]]}}
+        if tw: node['time'] = tw
+        r['root']['children'].append(node)
+    Fb, _, tb, _ = evaluate_b(_film(os.path.join(base, 'tw-base'), cfg, lambda r, u, x: legacy_tw(r, u, x)), cfg, {1, 2})
+    Fw, _, tw_, _ = evaluate_b(_film(os.path.join(base, 'tw-cand'), cfg, lambda r, u, x: legacy_tw(r, u, x, [2.0, 3.0])), cfg, {1, 2})
+    for name, decl, want in [('declared time window 2 -> pass', [{'node': 'legacy-ray', 't': 2.0}, {'node': 'legacy-ray', 't': 3.0}], []),
+                             ('declared time window 1 of 2 -> fail', [{'node': 'legacy-ray', 't': 2.0}], ['S5'])]:
+        allow = new_keys_allow(Fw, Fb, decl); w = compare(tw_, tb, allow)
+        good = w == want and tw_['S5'] == tb['S5'] + 2
+        ok &= good
+        print(('PASS' if good else 'FAIL') + f" no-regress new_keys allowance: {name} (S5 {tb['S5']}->{tw_['S5']} allow {allow} worse {w})")
     strict_ok = tc['S5'] > 0   # strict mode never applies the allowance: the candidate still has S5 findings
     ok &= strict_ok
     print(('PASS' if strict_ok else 'FAIL') + f" strict unchanged: candidate S5={tc['S5']} still fails strict")
