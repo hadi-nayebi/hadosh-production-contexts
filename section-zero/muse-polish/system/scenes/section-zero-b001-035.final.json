@@ -15303,13 +15303,13 @@
   },
   "upright-language-models": {
    "src": "assets/opening/muse/final/upright-language-models.webp",
-   "sha256": "0ab4d775baff79e9e5646194e5de9881a502c0613b52d7edfffc088586824b98",
-   "note": "Muse final round 2026-12-10 (remade asset, replaces assets/opening/assets/tabletop-polish/rear-title.webp). scratch-final/assets/scripts/sign_blender.py -- \"LANGUAGE MODELS\" ... (text is a parameter; materials/bevel/camera of the original sign, yaw 3, pitch -1.5, 300%, 48 samples) then scratch-final/assets/scripts/sign_finish.py (same crop as the original sign render, colour fitted to rear-title.webp); sources: oned/Transformer.blend (rendered only, --disable-autoexec, own script); font: DejaVu Serif Bold (matches the TRANSFORMER mesh). Final wording LANGUAGE MODELS (Hadi approved 2026-12-10)."
+   "sha256": "ad72abbb1bf042b6e48cf75c51ce6805c47fd85893dfc9b007733a9cb48fb550",
+   "note": "Muse final round 2026-12-10 (remade asset, replaces assets/opening/assets/tabletop-polish/rear-title.webp). scratch-final/assets/scripts/sign_blender.py -- \"LANGUAGE MODELS\" ... (text is a parameter; materials/bevel/camera of the original sign, yaw 3, pitch -1.5, 300%, 48 samples) then scratch-final/assets/scripts/sign_finish.py (same crop as the original sign render, colour fitted to rear-title.webp); sources: oned/Transformer.blend (rendered only, --disable-autoexec, own script); font: DejaVu Serif Bold (matches the TRANSFORMER mesh). Final wording LANGUAGE MODELS (Hadi approved 2026-12-10). | Hadi E2 2026-12-20 19:26 (live efb5ab5a6dd 19:32): re-rendered, smoother anti-aliased edges, Noto Serif Bold wider gaps, higher contrast; same path/size/position."
   },
   "upright-language-models-warm": {
    "src": "assets/opening/muse/final/upright-language-models-warm.webp",
-   "sha256": "3fc4e45f469beb740ded8c274fdeaf93797553392c382d2a7b9f3651f6a92df9",
-   "note": "Muse final round 2026-12-10 (remade asset, replaces assets/opening/muse-derived/upright-transformer-warm.webp). scratch-final/assets/scripts/sign_finish.py: same per-channel mapping as rear-title -> upright-transformer-warm (fit err 0.0)"
+   "sha256": "71788679e6bcbf432e4ed211f4416b1f72fa4413dc43c9663f3501c7281319c3",
+   "note": "Muse final round 2026-12-10 (remade asset, replaces assets/opening/muse-derived/upright-transformer-warm.webp). scratch-final/assets/scripts/sign_finish.py: same per-channel mapping as rear-title -> upright-transformer-warm (fit err 0.0) | Hadi E2 2026-12-20 19:26 (live efb5ab5a6dd 19:32): re-rendered, smoother anti-aliased edges, Noto Serif Bold wider gaps, higher contrast; same path/size/position."
   },
   "label-size": {
    "src": "assets/opening/muse/b021-025/J0013-label-size.webp",
@@ -17484,6 +17484,16 @@
   "workshop-score-analysis": {
    "src": "assets/audio/score/workshop-score.analysis.json",
    "note": "Bar analysis of workshop-score (measured grid, reserved outro bars, bar self-similarity). Data read by tools/music_fill.py to generate music.edits; the player never loads it."
+  },
+  "recap-key-green-light": {
+   "src": "assets/opening/assets/word-and-order/key-green-light.png",
+   "sha256": "797d1f303c2cae60c8a7770456a2a807517fac952076c600fb4a8c878b44ccdf",
+   "note": "Hadi E3 2026-12-20 19:29: light step of the three-key teal ramp (recoloured from key-green.png teal fill only; brass rim unchanged)"
+  },
+  "recap-key-green-dark": {
+   "src": "assets/opening/assets/word-and-order/key-green-dark.png",
+   "sha256": "3deaf74443eddcc21ef456ace0a11e52559abda1b0aeb3fc17b0749938cbefb9",
+   "note": "Hadi E3 2026-12-20 19:29: dark step of the three-key teal ramp (recoloured from key-green.png teal fill only; brass rim unchanged)"
   }
  },
  "cues": {

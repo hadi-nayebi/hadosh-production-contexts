@@ -1,8 +1,8 @@
 {
  "scene": "section-zero-b001-035.final.json",
  "note": "Binary assets referenced by the scene, all on the branch under system/scenes/assets/ (Hadi 2026-12-10: the branch is the full deliverable). sha256 pins the exact files.",
- "count": 1578,
- "total_bytes": 75855611,
+ "count": 1580,
+ "total_bytes": 75904410,
  "files": {
   "assets/opening/muse/final/anything-word-glazed.webp": {
    "asset": "anything-word-glazed",
@@ -6095,6 +6095,18 @@
    "sha256": "713fd5d3adf07b90be82cff25767773219c4c013303b2b38fe19b05fe2fbdf8e",
    "bytes": 713
   },
+  "assets/opening/assets/word-and-order/key-green-dark.png": {
+   "asset": "recap-key-green-dark",
+   "sha256": "3deaf74443eddcc21ef456ace0a11e52559abda1b0aeb3fc17b0749938cbefb9",
+   "bytes": 714,
+   "note": "Hadi E3 teal ramp"
+  },
+  "assets/opening/assets/word-and-order/key-green-light.png": {
+   "asset": "recap-key-green-light",
+   "sha256": "797d1f303c2cae60c8a7770456a2a807517fac952076c600fb4a8c878b44ccdf",
+   "bytes": 717,
+   "note": "Hadi E3 teal ramp"
+  },
   "assets/opening/assets/word-and-order/key-well.png": {
    "asset": "recap-key-well",
    "sha256": "eefb270defab98f7fd89e20cf9f433161dd948adf3f062a0152be707ad3f1415",
@@ -6324,14 +6336,14 @@
   },
   "assets/opening/muse/final/upright-language-models.webp": {
    "asset": "upright-language-models",
-   "sha256": "0ab4d775baff79e9e5646194e5de9881a502c0613b52d7edfffc088586824b98",
-   "bytes": 91988,
+   "sha256": "ad72abbb1bf042b6e48cf75c51ce6805c47fd85893dfc9b007733a9cb48fb550",
+   "bytes": 86056,
    "note": "Muse final round 2026-12-10 (remade asset, replaces assets/opening/assets/tabletop-polish/rear-title.webp). scratch-final/assets/scripts/sign_blender.py -- \"LANGUAGE MODELS\" ... (text is a parameter; materials/bevel/camera of the original sign, yaw 3, pitch -1.5, 300%, 48 samples) then scratch-final/assets/scripts/sign_finish.py (same crop as the original sign render, colour fitted to rear-title.webp); sources: oned/Transformer.blend (rendered only, --disable-autoexec, own script); font: DejaVu Serif Bold (matches the TRANSFORMER mesh). Final wording LANGUAGE MODELS (Hadi approved 2026-12-10)."
   },
   "assets/opening/muse/final/upright-language-models-warm.webp": {
    "asset": "upright-language-models-warm",
-   "sha256": "3fc4e45f469beb740ded8c274fdeaf93797553392c382d2a7b9f3651f6a92df9",
-   "bytes": 40642,
+   "sha256": "71788679e6bcbf432e4ed211f4416b1f72fa4413dc43c9663f3501c7281319c3",
+   "bytes": 93942,
    "note": "Muse final round 2026-12-10 (remade asset, replaces assets/opening/muse-derived/upright-transformer-warm.webp). scratch-final/assets/scripts/sign_finish.py: same per-channel mapping as rear-title -> upright-transformer-warm (fit err 0.0)"
   },
   "assets/opening/assets/voice-01.wav": {
