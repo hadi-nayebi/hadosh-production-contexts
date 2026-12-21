@@ -1,0 +1,32 @@
+[
+ {
+  "job_id": "MIRROR-E10-C4A1BE6",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "mirror/ready: live c4a1be6a853 U4-E10-GRID delta to staging chunk form (b036-040 prims/points, root glare asset, objects/u04-grid-glare + _index, glare PNG); staging tail/signals/extra assets kept",
+  "files": [
+   "system/scenes/section-zero/b036-040.json",
+   "system/scenes/section-zero-b001-035.final.json",
+   "system/scenes/objects/_index.json",
+   "system/scenes/objects/u04-grid-glare.json",
+   "system/scenes/assets/unit-04/grid/u04-grid-glare.png"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "47ca175b7baa3c91fc4c5b4188a17a30752b6884"
+ },
+ {
+  "job_id": "MIRROR-B045-96EEF42",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "mirror/ready: live 96eef423a316 U4-B045-MOVES-RETIME delta to staging chunk form (tip-speedboat point keys + ray/halo/tipdot/leader opacity 298.19/298.49 -> 317.05/317.35 in b036-040)",
+  "files": [
+   "system/scenes/section-zero/b036-040.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "47ca175b7baa3c91fc4c5b4188a17a30752b6884"
+ }
+]

@@ -294,7 +294,7 @@ def run_rules(film, scope):
         uid = film.beat_unit[b['id']]
         layer((b.get('visual') or {}).get('nodes'), f"beat {b['id']}", uid, b['start'], b['end'], {b['id']})
         if isinstance((b.get('timing') or {}).get('src'), list):
-            add('S5', uid, f"beat {b['id']} timing.src window (source-clock literal)")
+            add('S5', uid, f"beat {b['id']} timing.src window (source-clock literal)", src_beat=b['id'])
     for s in film.spec.get('scenes') or []:
         if not isinstance(s, dict): continue
         bb = s.get('beats') or []
@@ -334,7 +334,8 @@ def run_rules(film, scope):
             add('S3', tgt[0], f'legacy root picture node {nid} (unowned; shown via beat timing.src)', units=us)
             if n.get('asset') and not n.get('object_id'): add('S4', tgt[0], f'legacy: node {nid} bare asset {n["asset"]} (no object_id)')
             nlit = sum(1 for v in tv + kv if isinstance(v, (int, float)) and not isinstance(v, bool))
-            if nlit: add('S5', tgt[0], f'legacy node {nid} {nlit} source-clock literal(s)', n=nlit)
+            if nlit: add('S5', tgt[0], f'legacy node {nid} {nlit} source-clock literal(s)', n=nlit, node=nid,
+                         keys=[float(v) for v in kv if isinstance(v, (int, float)) and not isinstance(v, bool)])
         for ch in n.get('children') or []: rwalk(ch, win, False)
     root = film.spec.get('root')
     if isinstance(root, dict):
@@ -427,20 +428,74 @@ def extract(sha, cfg, dest=None):
 
 
 def evaluate(scenes_dir, cfg, scope, capdir=None):
-    film = Film(scenes_dir, cfg, capdir); F = run_rules(film, scope); c, tot = counts(F)
+    F, c, tot, _ = evaluate_b(scenes_dir, cfg, scope, capdir)
     return F, c, tot
 
 
-def compare(tot, base_tot):
-    return [r for r in RULES if tot[r] > base_tot[r]]
+def evaluate_b(scenes_dir, cfg, scope, capdir=None):
+    """evaluate + the set of beat ids in the film (no-regress needs the base's ids for the new-beat S5 allowance)."""
+    film = Film(scenes_dir, cfg, capdir); F = run_rules(film, scope); c, tot = counts(F)
+    return F, c, tot, {b.get('id') for b in film.beats}
 
 
-def overlay_check(head_sha, files, scope, cfg=None):
+def new_beat_allow(F, base_beat_ids):
+    """2026-12-21: a declared beat split/insert (B025 -> B025 + B025.1) adds a beat that carries its own timing.src
+    window, i.e. exactly one more S5 source-clock literal per new beat, until the held Phase B timing conversion
+    removes timing.src everywhere. Allowance = the in-scope S5 'timing.src window' findings on beats whose id is
+    absent at base, and nothing else; any other S5 rise still fails. Strict mode never uses this."""
+    if base_beat_ids is None: return {}
+    n = sum(f['n'] for f in F if f['rule'] == 'S5' and f.get('in_scope') and f.get('src_beat')
+            and f['src_beat'] not in base_beat_ids)
+    return {'S5': n} if n else {}
+
+
+def new_keys_allow(F, base_F, declared):
+    """2026-12-21 (U3-R-2b): a row that must stamp fade/retire keys on a LEGACY-tree node has no anchor form
+    available -- player ["@B",off] anchors do not resolve in the legacy tree and the timing conversion is held
+    Phase B -- so its new source-clock key literals are unavoidable until then. Allowance = declared keys
+    (spec "new_keys": [{"node": id, "t": key_time}, ...]) that match the candidate's EXCESS legacy key
+    literals vs base, as a multiset of (node, t). A declared key already present at base earns nothing (no
+    banking allowance for a stray), an undeclared rise still fails, strict mode never uses this."""
+    if not declared: return {}
+    from collections import Counter
+    def bag(FF):
+        return Counter((f['node'], t) for f in FF if f['rule'] == 'S5' and f.get('in_scope') and f.get('keys')
+                       for t in f['keys'])
+    decl = Counter()
+    for d in declared:
+        try:
+            node, t = (d['node'], d['t']) if isinstance(d, dict) else (d[0], d[1])
+            decl[(str(node), float(t))] += 1
+        except Exception:
+            continue
+    n = sum(((bag(F) - bag(base_F)) & decl).values())
+    return {'S5': n} if n else {}
+
+
+def merge_allow(*allows):
+    out = {}
+    for a in allows:
+        for r, n in (a or {}).items(): out[r] = out.get(r, 0) + n
+    return out
+
+
+def compare(tot, base_tot, allow=None):
+    allow = allow or {}
+    return [r for r in RULES if tot[r] > base_tot[r] + allow.get(r, 0)]
+
+
+def _nr_line(worse, tot, base_tot, allow, tail):
+    a = (' allow ' + json.dumps(allow) + ' (declared: new-beat timing.src / new_keys)') if allow else ''
+    return ('structure_gate no-regress ' + ('FAIL ' + ','.join(f'{r} {base_tot[r]}->{tot[r]}' for r in worse) if worse else 'PASS')
+            + a + tail + ' cand ' + json.dumps(tot))
+
+
+def overlay_check(head_sha, files, scope, cfg=None, declared_new_keys=None):
     """Train/promote hook. files: {repo path: bytes or None(delete)} applied on head. No-regress vs head.
     Returns (ok, line, worse_findings)."""
     cfg = cfg or load_cfg()
     base_sd = extract(head_sha, cfg)
-    base_F, _, base_tot = evaluate(base_sd, cfg, scope)
+    base_F, _, base_tot, base_ids = evaluate_b(base_sd, cfg, scope)
     touched = {p: d for p, d in files.items() if p.startswith(cfg['repo_scenes'] + '/') or p.startswith(cfg['repo_capture'] + '/')}
     if not touched:
         return True, f"structure_gate no-regress PASS (no scene files changed) head {head_sha[:11]} " + json.dumps(base_tot), []
@@ -458,25 +513,25 @@ def overlay_check(head_sha, files, scope, cfg=None):
         F, _, tot = evaluate(os.path.join(cand, cfg['repo_scenes']), cfg, scope)
     finally:
         shutil.rmtree(cand, ignore_errors=True)
-    worse = compare(tot, base_tot)
+    allow = merge_allow(new_beat_allow(F, base_ids), new_keys_allow(F, base_F, declared_new_keys))
+    worse = compare(tot, base_tot, allow)
     bkeys = {(f['rule'], f['what'], f.get('file')) for f in base_F}
     new = [f for f in F if f['in_scope'] and f['rule'] in worse and (f['rule'], f['what'], f.get('file')) not in bkeys]
-    line = ('structure_gate no-regress ' + ('FAIL ' + ','.join(f'{r} {base_tot[r]}->{tot[r]}' for r in worse) if worse else 'PASS')
-            + f' vs head {head_sha[:11]} cand ' + json.dumps(tot))
+    line = _nr_line(worse, tot, base_tot, allow, f' vs head {head_sha[:11]}')
     return not worse, line, new
 
 
-def tree_check(scenes_dir, base_sha, scope, cfg=None):
+def tree_check(scenes_dir, base_sha, scope, cfg=None, declared_new_keys=None):
     """live_promote hook: a local candidate scenes dir vs the live base sha, no-regress. -> (ok, line, new findings)"""
     cfg = cfg or load_cfg()
     base_sd = extract(base_sha, cfg)
-    base_F, _, base_tot = evaluate(base_sd, cfg, scope)
+    base_F, _, base_tot, base_ids = evaluate_b(base_sd, cfg, scope)
     F, _, tot = evaluate(scenes_dir, cfg, scope, capdir=os.path.join(base_sd, cfg['capture_rel']))
-    worse = compare(tot, base_tot)
+    allow = merge_allow(new_beat_allow(F, base_ids), new_keys_allow(F, base_F, declared_new_keys))
+    worse = compare(tot, base_tot, allow)
     bkeys = {(f['rule'], f['what'], f.get('file')) for f in base_F}
     new = [f for f in F if f['in_scope'] and f['rule'] in worse and (f['rule'], f['what'], f.get('file')) not in bkeys]
-    line = ('structure_gate no-regress ' + ('FAIL ' + ','.join(f'{r} {base_tot[r]}->{tot[r]}' for r in worse) if worse else 'PASS')
-            + f' vs base {base_sha[:11]} cand ' + json.dumps(tot))
+    line = _nr_line(worse, tot, base_tot, allow, f' vs base {base_sha[:11]}')
     return not worse, line, new
 
 
@@ -560,6 +615,48 @@ def selftest(cfg, capture_src):
     print(('PASS' if nr1 else 'FAIL') + ' no-regress: unchanged bad film passes vs itself')
     print(('PASS' if nr2 else 'FAIL') + f' no-regress: added finding fails (worse={compare(tw, tb)})')
     ok &= nr1 and nr2
+    # no-regress new-beat S5 allowance (2026-12-21, E25 split): base = correct film with timing.src on every beat
+    def srcs(r, u, x):
+        for uu in u.values():
+            for b in uu['beats']: b['timing'] = {'src': [1.0, 3.0]}
+    def split(r, u, x):   # B002 -> B002 + B002.1, new beat carries its own timing.src
+        srcs(r, u, x); nb = json.loads(json.dumps(u['01']['beats'][1])); nb['id'] = 'B002.1'
+        nb['visual']['nodes'][0]['id'] = 'n2.1'; u['01']['beats'].insert(2, nb)
+        u['01']['unit'][0]['beats'] = ['B001', 'B002.1']; u['01']['scenes'][0]['beats'] = ['B001', 'B002.1']
+    def stray(r, u, x):   # scene-owned node with an owner-clock literal (one more S5, not a beat)
+        u['01']['scenes'][0].setdefault('visual', {})['nodes'] = [{'id': 'stray', 'type': 'group', 'time': [0, 1.5]}]
+    def extra_src(r, u, x):   # no new beat, one more literal on an existing beat node's key
+        srcs(r, u, x); stray(r, u, x)
+    Fs, _, ts, ids_s = evaluate_b(_film(os.path.join(base, 'nb-base'), cfg, srcs), cfg, {1, 2})
+    cases_nr = [('split adds 1 -> pass', split, []), ('split + stray literal -> fail', lambda r, u, x: (split(r, u, x), stray(r, u, x)), ['S5']),
+                ('no new beat +1 -> fail', extra_src, ['S5'])]
+    for name, mut, want in cases_nr:
+        Fc, _, tc, _ = evaluate_b(_film(os.path.join(base, 'nb-' + str(len(name))), cfg, mut), cfg, {1, 2})
+        allow = new_beat_allow(Fc, ids_s); w = compare(tc, ts, allow)
+        good = w == want and tc['S5'] > ts['S5']
+        ok &= good
+        print(('PASS' if good else 'FAIL') + f" no-regress new-beat allowance: {name} (S5 {ts['S5']}->{tc['S5']} allow {allow} worse {w})")
+    # no-regress declared new_keys allowance (2026-12-21, U3-R-2b): fade/retire keys stamped on a legacy node
+    def legacy(r, u, x, extra=()):
+        srcs(r, u, x)
+        r['root']['children'].append({'id': 'legacy-ray', 'type': 'group', 'time': [0, 30],
+                                      'tracks': {'opacity': [[1.0, 1.0]] + [[t, v] for t, v in extra]}})
+    four = [(10.0, 1.0), (11.0, 0.0), (12.0, 1.0), (13.0, 0.0)]
+    decl4 = [{'node': 'legacy-ray', 't': t} for t, _ in four]
+    Fk, _, tk, _ = evaluate_b(_film(os.path.join(base, 'nk-base'), cfg, lambda r, u, x: legacy(r, u, x)), cfg, {1, 2})
+    Fc, _, tc, _ = evaluate_b(_film(os.path.join(base, 'nk-cand'), cfg, lambda r, u, x: legacy(r, u, x, four)), cfg, {1, 2})
+    cases_nk = [('declared 4 -> pass', decl4, []),
+                ('declared 3 + 1 stray -> fail', decl4[:3], ['S5']),
+                ('no declaration -> fail', None, ['S5']),
+                ('declared pre-existing key banks nothing -> fail', decl4[:3] + [{'node': 'legacy-ray', 't': 1.0}], ['S5'])]
+    for name, decl, want in cases_nk:
+        allow = new_keys_allow(Fc, Fk, decl); w = compare(tc, tk, allow)
+        good = w == want and tc['S5'] == tk['S5'] + 4
+        ok &= good
+        print(('PASS' if good else 'FAIL') + f" no-regress new_keys allowance: {name} (S5 {tk['S5']}->{tc['S5']} allow {allow} worse {w})")
+    strict_ok = tc['S5'] > 0   # strict mode never applies the allowance: the candidate still has S5 findings
+    ok &= strict_ok
+    print(('PASS' if strict_ok else 'FAIL') + f" strict unchanged: candidate S5={tc['S5']} still fails strict")
     shutil.rmtree(base, ignore_errors=True)
     print('SELFTEST ' + ('PASS' if ok else 'FAIL')); return 0 if ok else 1
 
@@ -570,6 +667,7 @@ def main():
     ap.add_argument('--config'); ap.add_argument('--scenes'); ap.add_argument('--sha')
     ap.add_argument('--units', default='1-4'); ap.add_argument('--strict', action='store_true')
     ap.add_argument('--no-regress', dest='base'); ap.add_argument('--selftest', action='store_true')
+    ap.add_argument('--new-keys', help='JSON list of declared new legacy key literals [{"node":id,"t":time}] (no-regress only)')
     ap.add_argument('--limit', type=int, default=200, help='max finding lines printed (counts are always complete)')
     ap.add_argument('--counts-only', action='store_true')
     a = ap.parse_args()
@@ -587,10 +685,12 @@ def main():
     if not a.counts_only:
         for f in [f for f in F if f['in_scope']][:a.limit]: print(json.dumps(f))
     if a.base:
-        _, _, btot = evaluate(extract(a.base, cfg), cfg, scope)
-        worse = compare(tot, btot)
+        bF, _, btot, bids = evaluate_b(extract(a.base, cfg), cfg, scope)
+        allow = merge_allow(new_beat_allow(F, bids),
+                            new_keys_allow(F, bF, json.loads(a.new_keys) if a.new_keys else None))
+        worse = compare(tot, btot, allow)
         print(json.dumps({'summary': 'structure_gate', 'mode': 'no-regress', 'base': a.base, 'scope': a.units,
-                          'in_scope_totals': tot, 'base_totals': btot, 'worse': worse, 'per_unit': c, 'fail': bool(worse)}))
+                          'in_scope_totals': tot, 'base_totals': btot, 'allow': allow, 'worse': worse, 'per_unit': c, 'fail': bool(worse)}))
         return 1 if worse else 0
     fail = any(tot.values())
     print(json.dumps({'summary': 'structure_gate', 'mode': 'strict', 'scope': a.units, 'in_scope_totals': tot,

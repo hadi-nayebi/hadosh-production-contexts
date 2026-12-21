@@ -5,7 +5,9 @@ Hadi 2026-12-19 ~22:27: "Is there anything that you are doing objectively
 in a correct way or incorrect way in your supervising and orchestrating
 different lanes of workers? to build the PDFs... assets... JSON layer and
 the live video". This check answers from numbers, every wake, instead of
-prose: capacity vs the 29-of-36 target (Hadi 2026-12-19 14:03), census
+prose: capacity vs the standing ALLOCATION target-now (gate-open lane
+targets via orchestrate.py; 80%-of-36 line 29 named, Hadi 2026-12-19
+14:03; flat-29 judging hid the real shortfall, A-1695), census
 freshness (30-min dashboard cadence), starved lanes and lane pace vs job
 length (Hadi 2026-12-16 03:48), review independence (non-maker reviewer,
 Hadi 2026-12-19 16:42 Ravi-only), story order for the JSON/video build
@@ -56,17 +58,25 @@ def audit(state):
     """state -> [(ok: bool, line: str)] pure, planted-testable."""
     out = []
     c = state.get("census") or {}
-    working = c.get("working")
-    if working is None:
+    # Capacity is judged against the standing ALLOCATION target-now (sum of
+    # gate-open lane targets, orchestrate.py's number), not the flat 29:
+    # lanes cut to 0 with a documented target_why are a decision, not drift,
+    # so "5 working < 29" every wake hid the real shortfall (A-1695).
+    # The 80%-of-36 line is still named. Fallback: 29 when no allocation.
+    target = c.get("target_now") or TARGET_WORKING
+    running = c.get("running", c.get("working"))
+    if running is None:
         out.append((False, "incorrect: capacity unknown, no census -> "
                            "fix: run a fresh worker census this wake"))
-    elif working >= TARGET_WORKING:
-        out.append((True, f"correct: capacity {working} working >= "
-                          f"{TARGET_WORKING} target (80% of 36)"))
+    elif running >= target:
+        out.append((True, f"correct: capacity {running} running >= "
+                          f"{target} allocation target-now "
+                          f"(80% line {TARGET_WORKING})"))
     else:
-        out.append((False, f"incorrect: capacity {working} working < "
-                           f"{TARGET_WORKING} target -> fix: launch "
-                           f"{TARGET_WORKING - working} more workers on "
+        out.append((False, f"incorrect: capacity {running} running < "
+                           f"{target} allocation target-now "
+                           f"(80% line {TARGET_WORKING}) -> fix: launch "
+                           f"{target - running} more workers on "
                            "the thinnest lane this wake"))
     age = state.get("census_age_min")
     if age is not None and age > CENSUS_MAX_AGE_MIN:
@@ -188,14 +198,32 @@ def collect(now=None):
         by = c.get("by_type") or {}
         def n_of(pred):
             return sum(v.get("n", 0) for t, v in by.items() if pred(t.lower()))
+        # Allocation truth from orchestrate.py itself (same matching the
+        # sprint spawns from): target_now = gate-open lane targets;
+        # unassigned = workers matched to NO lane. Census by_type
+        # "unassigned" means "no unit" -- a multi/review reviewer and a
+        # multi/other coordinator are assigned, and counting them flagged
+        # 2 phantom unassigned every wake (A-1695).
+        target_now, unmatched = None, None
+        try:
+            sys.path.insert(0, os.path.join(goal, "hidden_files",
+                                            "orchestration"))
+            import orchestrate
+            alloc = orchestrate.load(os.path.join(
+                goal, "hidden_files", "orchestration", "ALLOCATION.json"))
+            p = orchestrate.plan(alloc, c)
+            target_now, unmatched = p["target_now"], len(p["unmatched"])
+        except Exception:
+            pass
         state["census"] = {
             "working": c.get("ravi_working"),
+            "running": c.get("ravi_total", len(c.get("workers", []))),
+            "target_now": target_now,
             "builders": n_of(lambda t: "builder" in t or "fixer" in t),
             "reviewers": n_of(lambda t: "reviewer" in t),
-            # "Other" = census classifier unmatched (A-1634), not a worker
-            # without a job; only typed workers count as unassigned.
-            "unassigned": sum(v.get("unassigned", 0)
-                              for t, v in by.items() if t != "Other"),
+            "unassigned": unmatched if unmatched is not None else sum(
+                v.get("unassigned", 0)
+                for t, v in by.items() if t != "Other"),
         }
         state["reviewers_recent"] = sum(
             v.get("finished_30") or 0 for t, v in by.items()
@@ -329,8 +357,23 @@ def selftest():
     assert all(ok for ok, _ in lines), lines
     gtext = "\n".join(l for _, l in lines)
     # A-1616 planted: fresh census passes capacity + freshness lines
-    assert "capacity 30 working >= 29" in gtext, gtext
+    assert "capacity 30 running >= 29 allocation target-now" in gtext, gtext
     assert "census fresh (10 min old)" in gtext, gtext
+    # A-1695 planted: capacity judged on ALLOCATION target-now, not flat
+    # 29 -- 7 running vs target-now 11 flags a 4-worker shortfall (never
+    # "launch 22"); 11 running vs target-now 11 is correct under the
+    # 80% line, because the cut lanes carry documented target_why.
+    alloc_bad = dict(good)
+    alloc_bad["census"] = dict(good["census"], working=5, running=7,
+                               target_now=11)
+    atext = "\n".join(l for _, l in audit(alloc_bad))
+    assert "capacity 7 running < 11 allocation target-now" in atext, atext
+    assert "launch 4 more workers" in atext, atext
+    alloc_good = dict(good)
+    alloc_good["census"] = dict(good["census"], working=9, running=11,
+                                target_now=11)
+    agtext = "\n".join(l for _, l in audit(alloc_good))
+    assert "correct: capacity 11 running >= 11 allocation" in agtext, agtext
     # A-1616 planted: disabled graduation lane silent 675 min is named
     # disabled and correct; an enabled lane silent 90 min still flags.
     mixed = dict(good)

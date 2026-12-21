@@ -303,6 +303,7 @@ def selftest():
     def mk(iid, tid, done, check="true", **kw):
         fm = {"instance_id": iid, "type_id": tid, "lifecycle": "IN_REVIEW",
               "side": "ravi", "run_kind": "test", "claimed_by": "TestB-1957",
+              "maker_run": "TestB-1957",  # GAPS-1036: IN_REVIEW write gate (GAPS-0536) requires the maker mark
               "side_review": {"by": "Context-agent", "verdict": "yes",
                               "evidence": "own checks rerun ok", "at": done},
               "done_at": done, "seal_output": "out/reg.json",

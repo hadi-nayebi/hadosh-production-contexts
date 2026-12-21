@@ -1,0 +1,37 @@
+[
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261221-020723.json"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 47ca175 ledger (2 jobs)",
+  "enqueued_at": 1797836843.5832336
+ },
+ {
+  "job_id": "PLANS-DRIFT-0210",
+  "author": "ravi",
+  "files": [
+   "core/checks/structure_gate.py",
+   "core/jobs/_flaw_conditions.json",
+   "core/jobs/review_deadline.py",
+   "core/jobs/supervision_check.py"
+  ],
+  "deletes": [],
+  "lines_added": 218,
+  "lines_removed": 38,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "core",
+  "status": "sync",
+  "what": "land local-only core edits the drift sweep missed (structure_gate S5 allowance, supervision_check target-now, review_deadline maker_run, _flaw_conditions PDF-PANEL-IMAGE)",
+  "enqueued_at": 1797836972.7013981
+ }
+]
