@@ -4,7 +4,7 @@
  "chapter": "Origin",
  "time": [
   "@minds:end",
-  "@tee:end+4.45"
+  "@named:end+4.3"
  ],
  "children": [
   {
@@ -20,7 +20,7 @@
      ]
     ],
     [
-     110.284,
+     102.765,
      [
       -299.662,
       6.563,
@@ -28,7 +28,7 @@
      ]
     ],
     [
-     111.184,
+     103.665,
      [
       -299.662,
       12.963,
@@ -39,7 +39,7 @@
    ],
    "scaleWithDepth": 6.0,
    "out": {
-    "at": "@tryit.i",
+    "at": "@named.The",
     "dur": "quick"
    },
    "pinned": [
@@ -54,27 +54,27 @@
      "words": [
       {
        "text": "The",
-       "t": 93.257
+       "t": 86.414
       },
       {
        "text": "cat",
-       "t": 93.347
+       "t": 86.504
       },
       {
        "text": "sat",
-       "t": 93.437
+       "t": 86.594
       },
       {
        "text": "on",
-       "t": 93.527
+       "t": 86.684
       },
       {
        "text": "the",
-       "t": 93.617
+       "t": 86.774
       },
       {
        "text": "mat.",
-       "t": 93.707
+       "t": 86.864
       }
      ],
      "wrap": 1400
@@ -157,7 +157,7 @@
      ]
     ],
     [
-     110.284,
+     102.765,
      [
       -301.225,
       4.824,
@@ -165,7 +165,7 @@
      ]
     ],
     [
-     111.184,
+     103.665,
      [
       -301.225,
       11.224,
@@ -191,15 +191,15 @@
      "words": [
       {
        "text": "Once",
-       "t": 97.243
+       "t": 90.238
       },
       {
        "text": "upon",
-       "t": 97.403
+       "t": 90.398
       },
       {
        "text": "a",
-       "t": 97.563
+       "t": 90.558
       }
      ],
      "wrap": 1400
@@ -220,7 +220,7 @@
       0
      ],
      "in": {
-      "at": 98.429,
+      "at": 91.423,
       "dur": "quick",
       "preset": "fade"
      },
@@ -238,7 +238,7 @@
      "words": [
       {
        "text": "time",
-       "t": 98.429
+       "t": 91.423
       }
      ],
      "wrap": 400
@@ -286,7 +286,7 @@
      ]
     ],
     [
-     110.284,
+     102.765,
      [
       -301.225,
       4.824,
@@ -294,7 +294,7 @@
      ]
     ],
     [
-     111.184,
+     103.665,
      [
       -301.225,
       11.224,
@@ -305,7 +305,7 @@
    ],
    "scaleWithDepth": 6.0,
    "out": {
-    "at": "@tryit.i-0.9",
+    "at": "@named.The",
     "dur": "quick"
    },
    "pinned": [
@@ -356,7 +356,7 @@
       0
      ],
      "in": {
-      "at": 107.733,
+      "at": 100.197,
       "dur": "quick",
       "preset": "fade"
      },
@@ -374,7 +374,7 @@
      "words": [
       {
        "text": "there",
-       "t": 107.733
+       "t": 100.197
       }
      ],
      "wrap": 400
@@ -424,11 +424,11 @@
         0
        ],
        [
-        105.184,
+        97.72999999999999,
         0
        ],
        [
-        106.084,
+        98.63,
         1,
         "inout"
        ]
@@ -444,7 +444,7 @@
         ]
        ],
        [
-        106.46799999999999,
+        98.994,
         [
          0.45,
          0.45,
@@ -453,7 +453,7 @@
         ]
        ],
        [
-        107.368,
+        99.894,
         [
          0.6,
          0.4,
@@ -465,7 +465,7 @@
       ]
      },
      "in": {
-      "at": 105.184,
+      "at": 97.72999999999999,
       "dur": "quick",
       "preset": "fade"
      },
@@ -507,579 +507,6 @@
    "cover_why": "hidden while the title page lies on page 1 (see COVER)"
   },
   {
-   "type": "pin",
-   "id": "attB",
-   "at3d": [
-    [
-     0,
-     [
-      -301.39,
-      4.986,
-      -29.465
-     ]
-    ],
-    [
-     118.546,
-     [
-      -301.39,
-      4.986,
-      -29.465
-     ]
-    ],
-    [
-     119.446,
-     [
-      -301.39,
-      11.386,
-      -28.965
-     ],
-     "inout"
-    ]
-   ],
-   "scaleWithDepth": 6.0,
-   "out": {
-    "at": "@named.The-0.4",
-    "dur": "quick"
-   },
-   "pinned": [
-    {
-     "type": "rect",
-     "box": [
-      297.5,
-      -62,
-      172.8,
-      84
-     ],
-     "radius": 16,
-     "fill": "rgba(242,166,74,0.28)",
-     "shadow": [
-      "rgba(242,166,74,0.35)",
-      18,
-      0
-     ],
-     "in": {
-      "at": "@dock.dock",
-      "dur": "quick",
-      "preset": "fade"
-     },
-     "why": "'The word boat led you there': the attention colour gathers on 'boat' as it is said",
-     "out": {
-      "at": "@horse.boat",
-      "dur": "quick",
-      "preset": "fade"
-     }
-    },
-    {
-     "type": "rect",
-     "box": [
-      297.5,
-      -62,
-      214.5,
-      84
-     ],
-     "radius": 16,
-     "fill": "rgba(242,166,74,0.28)",
-     "shadow": [
-      "rgba(242,166,74,0.35)",
-      18,
-      0
-     ],
-     "in": {
-      "at": "@horse.horse",
-      "dur": "quick",
-      "preset": "fade"
-     },
-     "why": "the new word takes the light as it is said"
-    },
-    {
-     "type": "rect",
-     "box": [
-      676.6,
-      -62,
-      186.7,
-      84
-     ],
-     "radius": 16,
-     "fill": "rgba(242,166,74,0.28)",
-     "shadow": [
-      "rgba(242,166,74,0.35)",
-      18,
-      0
-     ],
-     "in": {
-      "at": 114.614,
-      "dur": "quick",
-      "preset": "fade"
-     },
-     "why": "the model's word sits on a soft amber wash, like a highlighter: the token colour on paper",
-     "out": {
-      "at": 115.559,
-      "dur": "quick"
-     }
-    },
-    {
-     "type": "rect",
-     "box": [
-      725.8,
-      -62,
-      171.8,
-      84
-     ],
-     "radius": 16,
-     "fill": "rgba(242,166,74,0.28)",
-     "shadow": [
-      "rgba(242,166,74,0.35)",
-      18,
-      0
-     ],
-     "in": {
-      "at": 117.552,
-      "dur": "quick",
-      "preset": "fade"
-     },
-     "why": "the model's word sits on a soft amber wash, like a highlighter: the token colour on paper"
-    },
-    {
-     "type": "text",
-     "tier": "inkL",
-     "at": [
-      0,
-      0
-     ],
-     "text": "I tied my",
-     "words": [
-      {
-       "text": "I",
-       "t": 111.184
-      },
-      {
-       "text": "tied",
-       "t": 111.325
-      },
-      {
-       "text": "my",
-       "t": 111.587
-      }
-     ],
-     "wrap": 1400,
-     "why": "the words both sentences share stay put"
-    },
-    {
-     "type": "text",
-     "tier": "inkL",
-     "at": [
-      311.5,
-      0
-     ],
-     "text": "boat",
-     "words": [
-      {
-       "text": "boat",
-       "t": 111.769
-      }
-     ],
-     "wrap": 400,
-     "out": {
-      "at": "@horse.boat",
-      "dur": "quick",
-      "preset": "fade"
-     },
-     "why": "the word the narration changes, leaving as it is named"
-    },
-    {
-     "type": "text",
-     "tier": "inkL",
-     "at": [
-      311.5,
-      0
-     ],
-     "text": "horse",
-     "wrap": 400,
-     "in": {
-      "at": "@horse.horse",
-      "dur": "quick",
-      "preset": "fade"
-     },
-     "why": "written in the same place as 'horse' is said"
-    },
-    {
-     "type": "text",
-     "tier": "inkL",
-     "at": [
-      474.7,
-      0
-     ],
-     "text": "at the",
-     "words": [
-      {
-       "text": "at",
-       "t": 112.112
-      },
-      {
-       "text": "the",
-       "t": 112.233
-      }
-     ],
-     "wrap": 400,
-     "out": {
-      "at": "@horse.boat",
-      "dur": "quick",
-      "ease": "inout",
-      "preset": "fade",
-      "to": {
-       "x": 41.7
-      }
-     },
-     "why": "slides right by the extra width of 'horse'"
-    },
-    {
-     "type": "text",
-     "tier": "inkL",
-     "at": [
-      516.4,
-      0
-     ],
-     "text": "at the",
-     "wrap": 400,
-     "in": {
-      "at": "@horse.boat",
-      "dur": "quick",
-      "ease": "inout",
-      "preset": "fade",
-      "from": {
-       "x": -41.7
-      }
-     },
-     "why": "the same words, arriving where the outgoing copy goes"
-    },
-    {
-     "type": "rect",
-     "box": [
-      684.9,
-      14,
-      170,
-      8
-     ],
-     "radius": 4,
-     "fill": "#6a2c00",
-     "in": {
-      "at": "@tryit.the:end",
-      "dur": "std",
-      "preset": "fade"
-     },
-     "out": {
-      "at": "@horse.boat",
-      "dur": "quick",
-      "ease": "inout",
-      "preset": "fade",
-      "to": {
-       "x": 41.7
-      }
-     },
-     "tracks": {
-      "opacity": [
-       [
-        0,
-        1
-       ],
-       [
-        "@tryit.the:end+0.5",
-        1
-       ],
-       [
-        "@dock.You-0.45",
-        0.45,
-        "inout"
-       ],
-       [
-        "@dock.You",
-        1,
-        "inout"
-       ]
-      ]
-     },
-     "why": "the blank, sliding with 'at the'; in the pause it dims and returns once, like a cursor waiting for the viewer's answer"
-    },
-    {
-     "type": "rect",
-     "box": [
-      726.6,
-      14,
-      170,
-      8
-     ],
-     "radius": 4,
-     "fill": "#6a2c00",
-     "in": {
-      "at": "@horse.boat",
-      "dur": "quick",
-      "ease": "inout",
-      "preset": "fade",
-      "from": {
-       "x": -41.7
-      }
-     },
-     "why": "the blank after the slide"
-    },
-    {
-     "type": "text",
-     "tier": "inkL",
-     "color": "#6a2c00",
-     "at": [
-      690.6,
-      0
-     ],
-     "text": "dock",
-     "words": [
-      {
-       "text": "dock",
-       "t": 114.614
-      }
-     ],
-     "wrap": 400,
-     "out": {
-      "at": 115.559,
-      "dur": "quick"
-     }
-    },
-    {
-     "type": "text",
-     "tier": "inkL",
-     "color": "#6a2c00",
-     "at": [
-      739.8,
-      0
-     ],
-     "text": "post",
-     "words": [
-      {
-       "text": "post",
-       "t": 117.552
-      }
-     ],
-     "wrap": 400
-    },
-    {
-     "lift": 40,
-     "liftK": 0.15,
-     "minWidth": 3,
-     "maxWidth": 11,
-     "color": "#9a4a10",
-     "glow": 0,
-     "strokeAlpha": 0.85,
-     "beads": {
-      "per": 5,
-      "rate": 0.45,
-      "size": 10.0,
-      "grow": 6.0,
-      "color": "#d9822a"
-     },
-     "type": "arcs",
-     "from": [
-      [
-       13.0,
-       -85
-      ],
-      [
-       109.1,
-       -85
-      ],
-      [
-       242.7,
-       -85
-      ],
-      [
-       383.9,
-       -85
-      ],
-      [
-       506.9,
-       -85
-      ],
-      [
-       612.0,
-       -85
-      ]
-     ],
-     "to": [
-      769.9,
-      -85
-     ],
-     "tracks": {
-      "draw": [
-       [
-        0,
-        0
-       ],
-       [
-        112.68299999999999,
-        0
-       ],
-       [
-        113.583,
-        1,
-        "inout"
-       ]
-      ],
-      "weights": [
-       [
-        0,
-        [
-         0.367,
-         0.367,
-         0.367,
-         0.367,
-         0.367,
-         0.367
-        ]
-       ],
-       [
-        114.61399999999999,
-        [
-         0.367,
-         0.367,
-         0.367,
-         0.367,
-         0.367,
-         0.367
-        ]
-       ],
-       [
-        115.514,
-        [
-         0.111,
-         0.333,
-         0.111,
-         1.0,
-         0.222,
-         0.111
-        ],
-        "inout"
-       ]
-      ]
-     },
-     "in": {
-      "at": 112.68299999999999,
-      "dur": "quick",
-      "preset": "fade"
-     },
-     "out": {
-      "at": "@horse.boat",
-      "dur": "quick",
-      "preset": "fade"
-     },
-     "why": "N29: in the pause after 'I tied my boat at the', while the viewer guesses, the blank looks back at every word (the arcs are drawn and honey tokens run along all of them evenly: round 9, r8 review B1, the pause read as a freeze); on 'boat' the arcs part and the widest runs from 'boat'; arc lift 40 px + 0.15 of its span: each arc stands clear of its neighbours; drawn in amber ink with no glow (ink on paper does not glow); beads are the film's honey tokens on paper (round 8, r7 review B1: at 3.5 px in the arc's own colour they read as ink dots; round 10, r9 review B1: at 6 px they were too small to carry the pause): 10 px, growing 6 px with weight, a brighter honey amber than the arc, so the eye sees tokens carried along each line; beads cross an arc in 2.2 s (0.45 a second), slower than reading, so they drift like a current rather than flick"
-    },
-    {
-     "lift": 40,
-     "liftK": 0.15,
-     "minWidth": 3,
-     "maxWidth": 11,
-     "color": "#9a4a10",
-     "glow": 0,
-     "strokeAlpha": 0.85,
-     "beads": {
-      "per": 5,
-      "rate": 0.45,
-      "size": 10.0,
-      "grow": 6.0,
-      "color": "#d9822a"
-     },
-     "type": "arcs",
-     "from": [
-      [
-       13.0,
-       -85
-      ],
-      [
-       109.1,
-       -85
-      ],
-      [
-       242.7,
-       -85
-      ],
-      [
-       404.8,
-       -85
-      ],
-      [
-       548.6,
-       -85
-      ],
-      [
-       653.7,
-       -85
-      ]
-     ],
-     "to": [
-      811.6,
-      -85
-     ],
-     "tracks": {
-      "draw": [
-       [
-        0,
-        0
-       ],
-       [
-        116.324,
-        0
-       ],
-       [
-        117.024,
-        1,
-        "inout"
-       ]
-      ],
-      "weights": [
-       [
-        0,
-        [
-         0.367,
-         0.367,
-         0.367,
-         0.367,
-         0.367,
-         0.367
-        ]
-       ],
-       [
-        116.334,
-        [
-         0.367,
-         0.367,
-         0.367,
-         0.367,
-         0.367,
-         0.367
-        ]
-       ],
-       [
-        117.23400000000001,
-        [
-         0.111,
-         0.444,
-         0.111,
-         1.0,
-         0.222,
-         0.111
-        ],
-        "inout"
-       ]
-      ]
-     },
-     "in": {
-      "at": 116.324,
-      "dur": "quick",
-      "preset": "fade"
-     },
-     "why": "'Change boat to horse': the arcs are drawn again from the new blank; 'horse' is widest and 'tied' gains (one ties a horse to a post); arc lift 40 px + 0.15 of its span: each arc stands clear of its neighbours; drawn in amber ink with no glow (ink on paper does not glow); beads are the film's honey tokens on paper (round 8, r7 review B1: at 3.5 px in the arc's own colour they read as ink dots; round 10, r9 review B1: at 6 px they were too small to carry the pause): 10 px, growing 6 px with weight, a brighter honey amber than the arc, so the eye sees tokens carried along each line; beads cross an arc in 2.2 s (0.45 a second), slower than reading, so they drift like a current rather than flick"
-    }
-   ],
-   "why": "S22: 'Try it': typed as it is read and 'dock' written as it is said; then 'change boat to horse': only that word changes, the rest of the line makes room, the arcs move with it, and 'post' is written; it lifts away with its page on 'Tested' (written in ink on the paper's page 3)"
-  },
-  {
    "type": "counter",
    "id": "yearc",
    "tier": "title",
@@ -1102,82 +529,82 @@
       "hold"
      ],
      [
-      84.355,
+      78.492,
       2025.991,
       "linear"
      ],
      [
-      84.615,
+      78.712,
       2025.932,
       "linear"
      ],
      [
-      84.875,
-      2025.782,
+      78.933,
+      2025.783,
       "linear"
      ],
      [
-      85.134,
-      2025.522,
+      79.154,
+      2025.524,
       "linear"
      ],
      [
-      85.394,
-      2025.153,
+      79.374,
+      2025.154,
       "linear"
      ],
      [
-      85.654,
-      2024.702,
+      79.595,
+      2024.699,
       "linear"
      ],
      [
-      85.914,
-      2024.207,
+      79.816,
+      2024.199,
       "linear"
      ],
      [
-      86.174,
-      2023.677,
+      80.036,
+      2023.664,
       "linear"
      ],
      [
-      86.434,
-      2023.105,
+      80.257,
+      2023.088,
       "linear"
      ],
      [
-      86.694,
-      2022.486,
+      80.478,
+      2022.464,
       "linear"
      ],
      [
-      86.954,
-      2021.81,
+      80.699,
+      2021.785,
       "linear"
      ],
      [
-      87.214,
-      2021.066,
+      80.919,
+      2021.039,
       "linear"
      ],
      [
-      87.473,
-      2020.239,
+      81.14,
+      2020.211,
       "linear"
      ],
      [
-      87.733,
-      2019.307,
+      81.361,
+      2019.283,
       "linear"
      ],
      [
-      87.993,
-      2018.242,
+      81.581,
+      2018.226,
       "linear"
      ],
      [
-      88.253,
+      81.802,
       2017.0,
       "linear"
      ]
@@ -1207,7 +634,7 @@
      ]
     ],
     [
-     92.357,
+     85.514,
      [
       -299.909,
       6.038,
@@ -1215,7 +642,7 @@
      ]
     ],
     [
-     93.257,
+     86.414,
      [
       -299.909,
       12.438,
@@ -1224,7 +651,7 @@
      "inout"
     ],
     [
-     101.759,
+     94.475,
      [
       -299.909,
       12.438,
@@ -1232,7 +659,7 @@
      ]
     ],
     [
-     102.659,
+     95.375,
      [
       -299.909,
       6.038,
@@ -1241,7 +668,7 @@
      "inout"
     ],
     [
-     104.902,
+     97.449,
      [
       -299.909,
       6.038,
@@ -1249,7 +676,7 @@
      ]
     ],
     [
-     105.802,
+     98.349,
      [
       -299.909,
       12.438,
@@ -1298,7 +725,7 @@
    ],
    "scaleWithDepth": 8.0,
    "out": {
-    "at": "@tee.The-0.35",
+    "at": "@named.the#2-0.2",
     "dur": "quick"
    },
    "pinned": [
@@ -1318,7 +745,7 @@
       0
      ],
      "in": {
-      "at": 118.687,
+      "at": 102.905,
       "dur": "quick",
       "preset": "fade"
      },
@@ -1336,7 +763,7 @@
      "words": [
       {
        "text": "Transformer",
-       "t": 118.687
+       "t": 102.905
       }
      ],
      "wrap": 900
@@ -1359,7 +786,7 @@
      "words": [
       {
        "text": "ChatGP",
-       "t": 124.839
+       "t": 105.152
       }
      ],
      "wrap": 1400,
@@ -1372,7 +799,7 @@
       "feather": 29.7
      },
      "out": {
-      "at": "@tee:end+0.9",
+      "at": "@named.learn",
       "dur": "quick"
      }
     },
@@ -1387,90 +814,21 @@
      "words": [
       {
        "text": "T",
-       "t": 124.356
+       "t": 104.603
       }
      ],
      "wrap": 300,
      "out": {
-      "at": "@tee:end+0.9",
+      "at": "@named.learn",
       "dur": "quick"
      }
     }
    ],
    "time": [
-    "@tee",
-    "@tee:end+1.4"
+    "@named",
+    "@named.learn+0.6"
    ],
    "why": "S25: 'the T in ChatGPT': the amber T is written first, as 'T' is said, and the rest of the name forms around it as 'ChatGPT' is said"
-  },
-  {
-   "type": "group",
-   "id": "gptx",
-   "children": [
-    {
-     "type": "text",
-     "tier": "source",
-     "at": [
-      960,
-      760
-     ],
-     "text": "Generative Pre-trained",
-     "style": {
-      "align": "center"
-     },
-     "backing": {
-      "fill": "rgba(22,18,30,0.80)",
-      "pad": [
-       30,
-       16
-      ],
-      "feather": 29.7
-     },
-     "in": {
-      "at": "@tee.stands",
-      "dur": "std",
-      "preset": "fade"
-     },
-     "out": {
-      "at": "@tee:end+0.9",
-      "dur": "quick"
-     }
-    },
-    {
-     "type": "text",
-     "tier": "amber",
-     "at": [
-      960,
-      845
-     ],
-     "text": "Transformer",
-     "style": {
-      "align": "center"
-     },
-     "backing": {
-      "fill": "rgba(22,18,30,0.80)",
-      "pad": [
-       30,
-       16
-      ],
-      "feather": 29.7
-     },
-     "in": {
-      "at": "@tee.Transformer",
-      "dur": "std",
-      "preset": "fade"
-     },
-     "out": {
-      "at": "@tee:end+0.9",
-      "dur": "quick"
-     }
-    }
-   ],
-   "time": [
-    "@tee",
-    "@tee:end+1.4"
-   ],
-   "why": "S25: what GPT stands for; 'Transformer' in amber as it is said, low in the frame, under the window"
   }
  ],
  "why": "Act 3 words: the year markers, then what is written on the 2017 window's glass (cream: people's text; amber: what the model writes)."

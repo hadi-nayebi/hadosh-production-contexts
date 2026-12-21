@@ -4,7 +4,7 @@
  "chapter": "The series",
  "time": [
   "@series:start",
-  157.0
+  135.9
  ],
  "children": [
   {
@@ -21,7 +21,7 @@
     "preset": "rise"
    },
    "out": {
-    "at": 133.747,
+    "at": 114.314,
     "dur": "quick",
     "why": "round 18: the camera leaves 2018 for the river's head, so the label fades quickly once read, before its left edge reaches title-safe"
    },
@@ -117,7 +117,7 @@
     0.0
    ],
    "in": {
-    "at": 135.172,
+    "at": 115.538,
     "dur": "std",
     "preset": "rise"
    },
@@ -223,7 +223,7 @@
     "preset": "fade"
    },
    "out": {
-    "at": 133.747,
+    "at": 114.314,
     "dur": "quick"
    },
    "pinned": [
@@ -260,7 +260,7 @@
     "preset": "fade"
    },
    "out": {
-    "at": 139.265,
+    "at": 119.426,
     "dur": "std"
    },
    "pinned": [
@@ -410,59 +410,59 @@
    "words": [
     {
      "text": "How",
-     "t": 146.916
+     "t": 126.114
     },
     {
      "text": "could",
-     "t": 147.137
+     "t": 126.335
     },
     {
      "text": "a",
-     "t": 147.318
+     "t": 126.516
     },
     {
      "text": "computer",
-     "t": 147.398
+     "t": 126.596
     },
     {
      "text": "turn",
-     "t": 147.901
+     "t": 127.098
     },
     {
      "text": "a",
-     "t": 148.162
+     "t": 127.36
     },
     {
      "text": "word",
-     "t": 148.242
+     "t": 127.44
     },
     {
      "text": "into",
-     "t": 148.604
+     "t": 127.781
     },
     {
      "text": "numbers,",
-     "t": 148.865
+     "t": 128.042
     },
     {
      "text": "and",
-     "t": 149.789
+     "t": 128.703
     },
     {
      "text": "still",
-     "t": 149.929
+     "t": 128.844
     },
     {
      "text": "keep",
-     "t": 150.19
+     "t": 129.105
     },
     {
      "text": "its",
-     "t": 150.411
+     "t": 129.326
     },
     {
      "text": "meaning?",
-     "t": 150.612
+     "t": 129.527
     }
    ],
    "wrap": 1500,
@@ -475,7 +475,7 @@
     "preset": "rise"
    },
    "out": {
-    "at": 156.6,
+    "at": 135.5,
     "dur": "slow"
    },
    "why": "S29: the next film's question, each word as it is spoken, top centre above the token: it is the one thing left in the frame"
@@ -494,7 +494,7 @@
     "preset": "fade"
    },
    "out": {
-    "at": 156.6,
+    "at": 135.5,
     "dur": "slow"
    },
    "pinned": [
@@ -537,7 +537,7 @@
     "preset": "rise"
    },
    "out": {
-    "at": 156.6,
+    "at": 135.5,
     "dur": "slow"
    },
    "why": "the invitation: the title of the series' next film, which starts from this question. Round 18 (r18 review N6): no chapter number, because the series repo calls that film Chapter 0 while Hadi calls this film Chapter 0 (Dec 14); the title alone is right either way"

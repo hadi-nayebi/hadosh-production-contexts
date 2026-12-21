@@ -12,9 +12,9 @@
    "type": "pin",
    "id": "a1-google",
    "at3d": [
-    950,
-    418,
-    -250
+    880,
+    408,
+    -90
    ],
    "in": {
     "at": "@google:end",
@@ -51,9 +51,9 @@
    "type": "pin",
    "id": "a1-d0",
    "at3d": [
-    800,
-    374,
-    -260
+    740,
+    364,
+    -100
    ],
    "in": {
     "at": "@growth.Its",
@@ -81,9 +81,9 @@
    "type": "pin",
    "id": "a1-d1",
    "at3d": [
-    800,
-    374,
-    -260
+    740,
+    364,
+    -100
    ],
    "in": {
     "at": "@growth.grew+0.31",
@@ -111,9 +111,9 @@
    "type": "pin",
    "id": "a1-d2",
    "at3d": [
-    800,
-    374,
-    -260
+    740,
+    364,
+    -100
    ],
    "in": {
     "at": "@growth.grew+0.59",
@@ -141,9 +141,9 @@
    "type": "pin",
    "id": "a1-d3",
    "at3d": [
-    800,
-    374,
-    -260
+    740,
+    364,
+    -100
    ],
    "in": {
     "at": "@growth.grew+0.87",
@@ -171,9 +171,9 @@
    "type": "pin",
    "id": "a1-d4",
    "at3d": [
-    800,
-    374,
-    -260
+    740,
+    364,
+    -100
    ],
    "in": {
     "at": "@growth.grew+1.15",
@@ -201,9 +201,9 @@
    "type": "pin",
    "id": "a1-d5",
    "at3d": [
-    800,
-    374,
-    -260
+    740,
+    364,
+    -100
    ],
    "in": {
     "at": "@growth.grew+1.43",
@@ -231,9 +231,9 @@
    "type": "pin",
    "id": "a1-d6",
    "at3d": [
-    800,
-    374,
-    -260
+    740,
+    364,
+    -100
    ],
    "in": {
     "at": "@growth.grew+1.71",
@@ -261,9 +261,9 @@
    "type": "pin",
    "id": "a1-2026",
    "at3d": [
-    950,
-    418,
-    -250
+    880,
+    408,
+    -90
    ],
    "in": {
     "at": "@growth.three",
@@ -300,9 +300,9 @@
    "type": "pin",
    "id": "a1-people",
    "at3d": [
-    924.4,
-    147.9,
-    -184.1
+    777.4,
+    155.7,
+    49.4
    ],
    "in": {
     "at": "@howmuch.usable",
@@ -424,37 +424,37 @@
     [
      0,
      [
-      723.3,
-      120.8,
-      -140.5
+      653.3,
+      110.8,
+      19.5
      ]
     ],
     [
-     22.761,
+     19.9,
      [
-      723.3,
-      120.8,
-      -140.5
+      653.3,
+      110.8,
+      19.5
      ]
     ],
     [
-     24.211,
+     21.35,
      [
-      746.0,
-      122.3,
-      -162.9
+      658.5,
+      162.3,
+      -5.4
      ],
      "out"
     ]
    ],
    "scaleWithDepth": 180.0,
    "in": {
-    "at": 22.761,
+    "at": 19.9,
     "dur": 0.3,
     "preset": "fade"
    },
    "out": {
-    "at": 23.761,
+    "at": 20.9,
     "dur": 0.45
    },
    "pinned": [
@@ -481,37 +481,37 @@
     [
      0,
      [
-      826.1,
-      118.6,
-      -85.8
+      756.1,
+      108.6,
+      74.2
      ]
     ],
     [
-     23.081,
+     20.22,
      [
-      826.1,
-      118.6,
-      -85.8
+      756.1,
+      108.6,
+      74.2
      ]
     ],
     [
-     24.531,
+     21.67,
      [
-      824.1,
-      120.7,
-      -121.8
+      736.6,
+      160.7,
+      35.7
      ],
      "out"
     ]
    ],
    "scaleWithDepth": 180.0,
    "in": {
-    "at": 23.081,
+    "at": 20.22,
     "dur": 0.3,
     "preset": "fade"
    },
    "out": {
-    "at": 24.081,
+    "at": 21.22,
     "dur": 0.45
    },
    "pinned": [
@@ -538,37 +538,37 @@
     [
      0,
      [
-      718.9,
-      104.0,
-      -134.8
+      648.9,
+      94.0,
+      25.2
      ]
     ],
     [
-     23.401,
+     20.54,
      [
-      718.9,
-      104.0,
-      -134.8
+      648.9,
+      94.0,
+      25.2
      ]
     ],
     [
-     24.851,
+     21.99,
      [
-      744.7,
-      109.8,
-      -158.6
+      657.2,
+      149.8,
+      -1.1
      ],
      "out"
     ]
    ],
    "scaleWithDepth": 180.0,
    "in": {
-    "at": 23.401,
+    "at": 20.54,
     "dur": 0.3,
     "preset": "fade"
    },
    "out": {
-    "at": 24.401,
+    "at": 21.54,
     "dur": 0.45
    },
    "pinned": [
@@ -595,37 +595,37 @@
     [
      0,
      [
-      821.7,
-      101.8,
-      -80.0
+      751.7,
+      91.8,
+      80.0
      ]
     ],
     [
-     23.721,
+     20.86,
      [
-      821.7,
-      101.8,
-      -80.0
+      751.7,
+      91.8,
+      80.0
      ]
     ],
     [
-     25.171,
+     22.31,
      [
-      822.8,
-      108.1,
-      -117.5
+      735.3,
+      148.1,
+      40.0
      ],
      "out"
     ]
    ],
    "scaleWithDepth": 180.0,
    "in": {
-    "at": 23.721,
+    "at": 20.86,
     "dur": 0.3,
     "preset": "fade"
    },
    "out": {
-    "at": 24.721,
+    "at": 21.86,
     "dur": 0.45
    },
    "pinned": [
@@ -652,37 +652,37 @@
     [
      0,
      [
-      717.8,
-      87.3,
-      -127.3
+      647.8,
+      77.3,
+      32.7
      ]
     ],
     [
-     24.041,
+     21.18,
      [
-      717.8,
-      87.3,
-      -127.3
+      647.8,
+      77.3,
+      32.7
      ]
     ],
     [
-     25.491,
+     22.63,
      [
-      741.8,
-      98.7,
-      -153.0
+      654.3,
+      138.7,
+      4.5
      ],
      "out"
     ]
    ],
    "scaleWithDepth": 180.0,
    "in": {
-    "at": 24.041,
+    "at": 21.18,
     "dur": 0.3,
     "preset": "fade"
    },
    "out": {
-    "at": 25.041,
+    "at": 22.18,
     "dur": 0.45
    },
    "pinned": [
@@ -709,37 +709,37 @@
     [
      0,
      [
-      817.6,
-      86.2,
-      -74.7
+      747.6,
+      76.2,
+      85.3
      ]
     ],
     [
-     24.361,
+     21.5,
      [
-      817.6,
-      86.2,
-      -74.7
+      747.6,
+      76.2,
+      85.3
      ]
     ],
     [
-     25.811,
+     22.95,
      [
-      817.7,
-      97.9,
-      -113.5
+      730.2,
+      137.9,
+      44.0
      ],
      "out"
     ]
    ],
    "scaleWithDepth": 180.0,
    "in": {
-    "at": 24.361,
+    "at": 21.5,
     "dur": 0.3,
     "preset": "fade"
    },
    "out": {
-    "at": 25.361,
+    "at": 22.5,
     "dur": 0.45
    },
    "pinned": [
@@ -763,9 +763,9 @@
    "type": "pin",
    "id": "a1-tenth",
    "at3d": [
-    918.8,
+    848.8,
     305.3,
-    -222.8
+    -62.8
    ],
    "in": {
     "at": "@tenth.tenth+0.5",
@@ -870,97 +870,11 @@
   },
   {
    "type": "pin",
-   "id": "t-a",
-   "at3d": {
-    "pop": "amber",
-    "phase": "tiles",
-    "k": 0
-   },
-   "scaleWithDepth": 30.0,
-   "in": {
-    "at": "@token.a#3",
-    "dur": 0.35,
-    "preset": "fade"
-   },
-   "out": {
-    "at": "@google.alone-0.05",
-    "dur": 0.3
-   },
-   "pinned": [
-    {
-     "type": "rect",
-     "box": [
-      -45.0,
-      -46,
-      90,
-      92
-     ],
-     "radius": 14,
-     "fill": "#e9bb7f",
-     "fill_why": "a word tile in soft honey, like a glazed clay tile, with dark brown type"
-    },
-    {
-     "type": "text",
-     "tier": "tile",
-     "at": [
-      0,
-      23
-     ],
-     "text": "a"
-    }
-   ],
-   "why": "a token, seen close, is a piece of text: the tile sits on its mote"
-  },
-  {
-   "type": "pin",
-   "id": "t-short",
-   "at3d": {
-    "pop": "amber",
-    "phase": "tiles",
-    "k": 1
-   },
-   "scaleWithDepth": 30.0,
-   "in": {
-    "at": "@token.short",
-    "dur": 0.35,
-    "preset": "fade"
-   },
-   "out": {
-    "at": "@google.alone-0.05",
-    "dur": 0.3
-   },
-   "pinned": [
-    {
-     "type": "rect",
-     "box": [
-      -112.5,
-      -46,
-      225,
-      92
-     ],
-     "radius": 14,
-     "fill": "#e9bb7f",
-     "fill_why": "a word tile in soft honey, like a glazed clay tile, with dark brown type"
-    },
-    {
-     "type": "text",
-     "tier": "tile",
-     "at": [
-      0,
-      23
-     ],
-     "text": "short"
-    }
-   ],
-   "why": "a token, seen close, is a piece of text: the tile sits on its mote"
-  },
-  {
-   "type": "pin",
    "id": "t-word",
    "at3d": {
     "pop": "amber",
     "phase": "tiles",
-    "k": 2
+    "k": 0
    },
    "scaleWithDepth": 30.0,
    "in": {
@@ -1003,7 +917,7 @@
    "at3d": {
     "pop": "amber",
     "phase": "tiles",
-    "k": 4
+    "k": 2
    },
    "scaleWithDepth": 30.0,
    "in": {
@@ -1012,7 +926,7 @@
     "preset": "fade"
    },
    "out": {
-    "at": "@token.longer",
+    "at": "@token.piece",
     "dur": 0.08
    },
    "pinned": [
@@ -1038,7 +952,7 @@
      "text": "hamburger"
     }
    ],
-   "why": "'part of a longer one': one tile over three motes packed edge to edge, the whole word, so at the split nothing jumps"
+   "why": "'or a piece of one': one tile over three motes packed edge to edge, the whole word, so at the split nothing jumps"
   },
   {
    "type": "pin",
@@ -1046,11 +960,11 @@
    "at3d": {
     "pop": "amber",
     "phase": "split",
-    "k": 3
+    "k": 1
    },
    "scaleWithDepth": 30.0,
    "in": {
-    "at": "@token.longer",
+    "at": "@token.piece",
     "dur": 0.08,
     "preset": "fade"
    },
@@ -1089,11 +1003,11 @@
    "at3d": {
     "pop": "amber",
     "phase": "split",
-    "k": 4
+    "k": 2
    },
    "scaleWithDepth": 30.0,
    "in": {
-    "at": "@token.longer",
+    "at": "@token.piece",
     "dur": 0.08,
     "preset": "fade"
    },
@@ -1132,11 +1046,11 @@
    "at3d": {
     "pop": "amber",
     "phase": "split",
-    "k": 5
+    "k": 3
    },
    "scaleWithDepth": 30.0,
    "in": {
-    "at": "@token.longer",
+    "at": "@token.piece",
     "dur": 0.08,
     "preset": "fade"
    },

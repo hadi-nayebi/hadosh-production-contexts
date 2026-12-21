@@ -57,7 +57,7 @@ A4p = [A4t[0], RIVER_Y + 260*math.sin(EL4), A4t[2] + 260*math.cos(EL4)]
 Q4 = [X17, RIVER_Y, 0.0]; K4 = 330.0/260.0
 A4p = [Q4[i] + K4*(A4p[i] - Q4[i]) for i in range(3)]; A4t = [Q4[i] + K4*(A4t[i] - Q4[i]) for i in range(3)]
 def dist(a, b): return math.sqrt(sum((a[i]-b[i])**2 for i in range(3)))
-CUT4 = "@tee:end+4.45"   # round 7: the cut comes after act 3 has backed out to the river (see round3_act3.py, PB_T)
+CUT4 = "@named:end+4.3"   # round 7: the cut comes after act 3 has backed out to the river (see round3_act3.py, PB_T)
 key(pos, CUT4, A4p, "hold"); key(tgt, CUT4, A4t, "hold")
 # round 10 (r9 review B4: the stages and the three lines sat on a frozen aerial for 9 s, a list on a still time line): the camera now
 # travels the time line. It pulls out to 800 m (two thirds of the old height) centred just after

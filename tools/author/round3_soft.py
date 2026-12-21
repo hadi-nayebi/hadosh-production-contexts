@@ -20,7 +20,7 @@ W['ground'] = {"color": "#1b1d2b", "why": "a dark slate street, lifted like the 
   "poolColor": "#2a3350", "pool": 1.6, "poolRadius": 5.5,
   "pool_why": "round 10 (r9 review B3: the lamp rows read as rails over a flat void): each street light throws a soft pool on the road below it, so the rows read as lamps lighting a street; the pools rise and fall with the lamps' own gain",
   "poolColor_why": "the pools are the lamps' cool lavender-grey, much dimmer than the lamp itself, as light on asphalt is; radius 5.5 m, about a lamp's height"}
-W['bloom'] = {"strength": [[0, 0.55], ["@begin.seventeen", 0.55], ["@begin.Need:end", 0.1, "inout"], ["@tee.The", 0.1], ["@tee:end", 0.25, "inout"], ["@tee:end+4.45", 0.55, "hold"]], "radius": 0.8, "threshold": 0.45,
+W['bloom'] = {"strength": [[0, 0.55], ["@begin.seventeen", 0.55], ["@begin.Need:end", 0.1, "inout"], ["@named:end", 0.1], ["@named:end+0.6", 0.25, "inout"], ["@named:end+4.3", 0.55, "hold"]], "radius": 0.8, "threshold": 0.45,
               "why": "a wide, low glow only around real lights (windows, motes): light spreads into the air the way it does at dusk, and nothing flares to white. "
                      "Round 7: inside the 2017 room the lit paper fills most of the frame and is a surface, not a light, so the glow eases down to 0.1 as the camera comes in "
                      "(at 0.55 the page flared to white and the ink lost its contrast), to 0.25 while the lit page is seen from the street through the glass "
@@ -119,6 +119,8 @@ for vf in ['scratch.video.json', 'video.json']:
     T['hand'] = {"family": "Lora", "weight": 500, "size": 54, "color": "#efd9ae", "align": "center", "shadow": ["rgba(16,12,24,0.65)", 22, 2], "reveal": 0, "rise": 0,
                  "why": "round 16, beat 7: lines of people's writing (a letter, a recipe, the news): the cream of people's text, printed serif at 54 px when nearest, shrinking with distance as they rise; marked texture where used"}
     v['assets']['window_frame_shop'] = {"src": "assets/world/window_frame_shop.png", "why": "act 2's one-pane shop window frame (tools/author/shop_frame.py)"}
+    v['assets']['cloud_amber'] = {"src": "assets/world/cloud_amber.png", "why": "round 19: the token cloud's body, a volumetric cumulus rendered in Blender (tools/blender/token_cloud.py amber)"}
+    v['assets']['cloud_cream'] = {"src": "assets/world/cloud_cream.png", "why": "round 19: people's text, counted: the same cumulus in cream (tools/blender/token_cloud.py cream)"}
     v['assets']['glow_cold'] = {"src": "assets/world/glow_cold.png", "why": "a soft cold-blue glow, drawn in code (round 7): a horizontal band that is brightest on the district skyline and fades upward (exponential, 16% of its height) and toward both ends; a band, not a disc, so it reads as lit haze and not as an object in the sky"}
     R17 = {"room_2017_blank": ("webp", "the 2017 desk with its front sheet blank and lit 1.3x by the lamp (tools/author/room2017_pages.py, round 7)"),
            "page_2017": ("webp", "one blank page of the 2017 paper, cut from the same render: it lifts off the stack when the next idea begins (round 7)"),

@@ -29,12 +29,13 @@ P1 = [0.56, 56.67]            # bars 0-15 and a half of the score
 P2 = [36.76, 116.40]          # repeats 5.5 bars from bar 10 (harmony match 0.93), then runs through the score's own stop to bar 32
 P3 = [129.07, 150.0]          # skips 3.5 bars (harmony match 0.97) into the score's last section
 # the score starts where its own stop (source 80.5-81.5 s) lands in the middle of the pause after "I tied my boat at the..."
-_pause_mid = (W['tryit']['words'][-1]['e'] + W['dock']['words'][0]['s']) / 2 + LEAD
+# round 19 (the boat example is cut): the score's own stop lands on the paragraph break before 'What set this in motion?' (act 3's turn back in time)
+_pause_mid = (W['minds']['words'][-1]['e'] + W['begin']['words'][0]['s']) / 2 + LEAD
 BAR = 3.62
 # round 16 (script v6 is longer before the pause and shorter after it): the repeat starts whole bars earlier (k) so the stop still lands
 # in the pause, and the second piece ends on a half bar (m) chosen so the score's last chord ends with the film. Both are on the
 # score's own bar grid; the chroma match of the new splice points is re-measured when the v6 take lands (the timing is bridged until then)
-for _k in range(0, 8):
+for _k in range(-8, 8):   # round 19: the stop now comes earlier in the film, so the repeat may start later in the score
     P2 = [round(36.76 - _k*BAR, 2), P2[1]]
     START = round(_pause_mid - 81.0 - (P1[1] - P1[0]) + XF + P2[0], 2)
     if -2.0 <= START <= 0.0: break
@@ -49,8 +50,8 @@ for _j in range(0, 80):
 P2 = [P2[0], _best[0]]
 off3 = off2 + P2[1] - XF - P3[0]
 stop_film = [80.5 + off2, 81.5 + off2]
-pause = [last('tryit'), first('dock')]
-assert pause[0] - 0.05 <= stop_film[0] and stop_film[1] <= pause[1], (stop_film, pause)
+pause = [last('minds'), first('begin')]
+assert abs((stop_film[0] + stop_film[1])/2 - (pause[0] + pause[1])/2) < 0.05, (stop_film, pause)   # round 19: centred on the 0.8 s break
 end_film = 149.5 + off3
 assert V['duration'] - 2.0 <= end_film <= V['duration'], end_film   # round 16: within 2 s (a half-bar grid); the close holds in the chord's decay
 

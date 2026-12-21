@@ -32,26 +32,52 @@ def unproject(cam, tgt, sx, sy, z):
 
 
 # ---------------- places ----------------
-R = [950, 340, -250]          # the month's roost: the sky over the east district
-CREAM = [820, 130, -230]      # people's text: west of (left of) and below the month: written earlier, and it rises from the city
-PAST = [800, 350, -260]       # May 2024: left of the month (earlier is left)
+# round 19 (plan/CHOREOGRAPHY-r19.md; Hadi, Dec 21: the token source is "a literal cloud on the sky"): the month's tokens are a cloud
+# over the east district, low enough over the shop street (x 765-784, z -20.5) that its rain falls straight down into the shop windows
+# (act 2), and the camera keys of this act moved with it (D, below)
+R = [880, 330, -90]           # the cloud's centre: over the east district, its west part over the shop street
+D = [-70, -10, 160]           # how far the cloud moved from round 18's roost ([950, 340, -250]); the act's absolute framings move by the same
+CREAM = [680, 320, -80]       # people's text: a small cream cloud west of (left of) the month: written earlier; it rises from the city into it
+PAST = [740, 340, -100]       # May 2024: left of the month (earlier is left)
+# the cloud's shape: the puffs of the cloud body (tools/blender/token_cloud.py, the same list) in its units, 21 m to a unit, so the
+# motes fill the same cumulus as the plate: a base row, a middle row and a crown on a flat base
+CLOUD_S = 21.0
+PUFFS = [(-3.6, 1.0, 1.3), (-2.2, 1.3, 1.7), (-0.5, 1.5, 2.0), (1.3, 1.4, 1.8), (2.9, 1.1, 1.4), (4.1, 0.8, 1.0),
+         (-1.6, 2.9, 1.5), (0.2, 3.3, 1.8), (1.8, 2.8, 1.4), (-0.3, 4.6, 1.2), (0.9, 4.4, 1.0)]
+def cloud_points(n, c, k=1.0, seed=19):
+    # n points filling the cumulus at scale k (1 = the month), centred on c; each puff gets points in proportion to its volume, spread
+    # by a fixed seed (19) so the cloud is not a lattice; denser toward the puffs' outer shells (a cloud reads by its edge)
+    import random
+    rnd = random.Random(seed); vol = [r**3 for _, _, r in PUFFS]; tot = sum(vol); pts = []
+    for (x, z, r), v in zip(PUFFS, vol):
+        m = round(n*v/tot)
+        for _ in range(m):
+            while True:
+                a, b, d = rnd.uniform(-1, 1), rnd.uniform(-1, 1), rnd.uniform(-1, 1)
+                q = a*a + b*b + d*d
+                if q <= 1 and q > 0.25*rnd.random() and z + b*r*0.9 >= 0.2: break   # inside the puff, outer shells favoured, above the flat base
+            px = (x - 0.2 + a*r)*CLOUD_S*k; py = (z - 2.75 + b*r*0.9)*CLOUD_S*k; pz = d*r*0.8*CLOUD_S*k
+            pts.append([round(c[0] + px, 1), round(c[1] + py, 1), round(c[2] + pz, 1)])
+    while len(pts) < n: pts.append(pts[len(pts) % max(1, len(pts))])
+    return pts[:n]
+CLOUD_BASE_Y = round(R[1] + (0.2 - 2.75)*CLOUD_S, 1)
 
 # ---------------- camera keys (pos, target), each with its reason ----------------
 C2 = add(R, [-150, -40, 230]); T2 = add(R, [0, 25, 0])
 C1 = add(R, mul(sub(C2, R), 0.42)); T1 = R
 f2, r2, u2 = basis(C2, T2)
-C3 = add(R, [-70, -10, 100]); T3 = add(R, [-5, -4, 0])
+C3 = add(R, [-60, -92, 150]); T3 = add(R, [-10, -70, 0])   # round 19: under the cloud's base, looking up a little: the tiles drop out of the cloud toward the lens, the cloud above them
 C4 = add(R, [-150, -70, 250]); T4 = add(R, [-60, 20, 0])    # wide, trucked right and back: room on the left for 2024
-T6 = [820, 90, -200]; C6 = [700, 200, 30]    # 282 m from the windows the cream rises from, looking down 23 deg: the rise fills the frame height
-T7 = [925, 322, -250]; C7 = [858, 337, -116]   # 150 m from the two cubes: the pair spans about half the frame width
+T6 = add([820, 90, -200], D); C6 = add([700, 200, 30], D)    # 282 m from the windows the cream rises from, looking down 23 deg: the rise fills the frame height
+T7 = add([925, 322, -250], D); C7 = add([858, 337, -116], D)   # 150 m from the two cubes: the pair spans about half the frame width
 # Moves (Dec 14 soft rule): every move is an orbit-dolly (distance changes geometrically, so the scene's apparent speed stays even)
 # with sine easing, long enough that nothing in frame moves faster than about 0.8 of its distance per second or turns over 25 deg/s.
 # Each move starts on the word that ends the last idea and lands on the word that needs the new view.
 cam_pos = [
-  [0, r1(add(R, mul(sub(C2, R), 0.15)))],                        # 42 m from one token
+  [0, r1(add(add(R, [-22, -84, 34]), [-6, -12, 88]))],               # round 19: 90 m from the first token, which glides down out of the cloud's base, the cloud's base in the frame's top third
   ["@hook:end", r1(C2), "sine", "dolly"],                        # the whole hook is one pull-back: the token divides into the month as we leave it
   ["@token.token", r1(add(C2, [1.5, 0, -1.5])), "sine"],         # breath while the number returns to the swarm
-  ["@token.a#3", r1(C3), "sine", "dolly"],                       # into the swarm, arriving as the first tile is spoken
+  ["@token.a#2", r1(C3), "sine", "dolly"],                       # into the swarm, arriving as the first tile is spoken
   ["@google.alone+0.12", r1(add(C3, [-1.0, 0, 1.0])), "sine"],         # held on the tiles until they go back into the swarm on "just" (round 7: held 0.5 s longer than round 6 so the split and whose split it is can be read for 2 s; the pull-back to "In" is then 2.6 s, under 0.8 of its depth per second)
   ["@growth.Its+0.3", r1(C4), "sine", "dolly"],                   # out to the wide view while Google is named, landing just after "In May 2024", which needs the wide view (round 7: 2.6 s, under 0.8 of its depth per second)
   ["@growth.times:end+0.3", r1(add(C4, [-4, 0, 6])), "sine"],
@@ -61,8 +87,8 @@ cam_pos = [
   ["@again.again#2:end", r1(add(C7, [10, 5, -8])), "sine"],     # round 17 (B4: 29-34 s read as frozen): a slow drift around the two volumes through 'Let me say that again' and the ten steps, so the parallax keeps the hold alive
 ]
 cam_tgt = [
-  [0, r1(T1)], ["@hook:end", r1(T2), "sine"], ["@token.token", r1(T2)],
-  ["@token.a#3", r1(T3), "sine"], ["@google.alone+0.12", r1(T3)],
+  [0, r1(add(R, [-22, -62, 30]))], ["@hook.three", r1(add(R, [-22, -70, 32])), "sine"], ["@hook:end", r1(T2), "sine"], ["@token.token", r1(T2)],
+  ["@token.a#2", r1(T3), "sine"], ["@google.alone+0.12", r1(T3)],
   ["@growth.Its+0.3", r1(T4), "sine"], ["@growth.times:end+0.3", r1(T4)],
   ["@howmuch.usable", r1(T6), "sine"], ["@howmuch:end", r1(T6)],
   ["@tenth.tenth+0.7", r1(T7), "sine"], ["@again.again#2:end", r1(T7)],
@@ -92,16 +118,16 @@ PXM1 = 49.4
 # word is cut differs between tokenizers, so the film shows a documented split and says whose it is, instead of an invented one
 # ('longer' -> 'long' + 'er' could not be checked here and is most likely one token in common tokenizers).
 TW = {"a": 90, "short": 225, "word": 218, "hamburger": 415, "ham": 191, "bur": 164, "ger": 157}
-ROW = ["a", "short", "word", "ham", "bur", "ger"]
-_x = -(90 + 30 + 225 + 30 + 218 + 30 + 191 + 30 + 164 + 30 + 157)/2; _cs = []   # the row after the split: every gap 30 px, centred
+ROW = ["word", "ham", "bur", "ger"]   # round 19 (v7: "A token is a word, or a piece of one."): one whole word, then one word in pieces
+_x = -(sum(TW[w] for w in ROW) + 30*(len(ROW) - 1))/2; _cs = []   # the row after the split: every gap 30 px, centred
 for _w in ROW:
     _cs.append(_x + TW[_w]/2); _x += TW[_w] + 30
-_c = _cs[:3] + [_cs[3] + 30, _cs[4], _cs[5] - 30]       # before it: the three pieces packed edge to edge around 'bur' (so the gap
+_c = _cs[:1] + [_cs[1] + 30, _cs[2], _cs[3] - 30]       # before the split: the three pieces packed edge to edge around 'bur'
                                                          # before the whole word is 60 px), and the split opens 30 px each side of 'bur'
 tiles_pts = [at_r(round(c/PXM1, 2)) for c in _c]
 split_pts = [at_r(round(c/PXM1, 2)) for c in _cs]
-HB_SPAN = (_c[3] - TW["ham"]/2, _c[5] + TW["ger"]/2)    # the whole word's tile, edge to edge over its three motes (px on the row)
-SPLIT_MID = ((_cs[3] - TW["ham"]/2) + (_cs[5] + TW["ger"]/2))/2 - _cs[4]   # the three pieces' centre, from 'bur' after the split
+HB_SPAN = (_c[1] - TW["ham"]/2, _c[3] + TW["ger"]/2)    # the whole word's tile, edge to edge over its three motes (px on the row)
+SPLIT_MID = ((_cs[1] - TW["ham"]/2) + (_cs[3] + TW["ger"]/2))/2 - _cs[2]   # the three pieces' centre, from 'bur' after the split
 
 # ---------------- cubes (L05): equal lattice spacing, so volume is true to the count ----------------
 AMB_N, CRM_N, PAST_N = 6000, 562, 18     # 3.2e15 : 3.0e14 : 9.7e12  ->  6000 : 562 : 18
@@ -110,7 +136,7 @@ side_a = round(sp*AMB_N**(1/3), 1); side_c = round(sp*CRM_N**(1/3), 1)
 f7, r7, u7 = basis(C7, T7)
 cube_a = {"kind": "box", "center": [R[0], 330, R[2]], "size": [side_a]*3, "fill": "solid"}
 # the cream cube stands on the same floor and at the same depth as the amber one, 15 m to its left: equal depth means equal scale, so the eye can compare
-cube_c = {"kind": "box", "center": [round(950 - side_a/2 - 15 - side_c/2, 1), round(330 - (side_a - side_c)/2, 1), -250], "size": [side_c]*3, "fill": "solid"}
+cube_c = {"kind": "box", "center": [round(R[0] - side_a/2 - 15 - side_c/2, 1), round(330 - (side_a - side_c)/2, 1), R[2]], "size": [side_c]*3, "fill": "solid"}
 
 # ---------------- the loop (N10): people's text passes through the month again and again ----------------
 ac = cube_a['center']; cc = cube_c['center']
@@ -186,46 +212,52 @@ band_phases += [
   {"id": "band_home", "at": round(cue_t('again', 'again', 2, end=True) + 0.35, 3), "mode": "form", "agents": [0, CRM_N], "shape": dict(cube_c, right=[1, 0, 0], up=[0, 1, 0]),
    "arrive": 1.0, "sway": 0.15, "swayRate": 0.25, "alpha": 1, "fade": 0.4, "why": "the measure is done: people's text goes back to its own cube beside the month"}]
 
+CLOUD = {"kind": "points", "points": cloud_points(AMB_N, R), "center": R, "right": [1, 0, 0], "up": [0, 1, 0]}
+NUM_C = r1(num_c)
+ONE = r1(add(R, [-22, -84, 34]))   # where the first token comes to rest: 42 m in front of the first camera, under the cloud's base
 amber = {
-  "id": "amber", "count": AMB_N, "color": "#f2a64a", "hot": "#ffcf7a", "size": 0.8, "streak": 0.12, "maxStreak": 5, "gain": [[0, 0.65], ["@hook.three", 0.65], ["@hook.three+0.3", 0.3, "inout"], ["@hook.three+1.6", 0.3], ["@hook.tokens", 0.65, "inout"], ["@hook.processed:end", 0.45, "inout"], ["@token.A", 0.45], ["@token.small", 0.36, "inout"], ["@google.alone", 0.36], ["@google.alone+1.2", 0.65, "inout"], ["@growth.Its", 0.65], ["@growth.monthly:end", 0.07, "inout"], ["@growth.grew+0.3", 0.07], ["@growth.grew+1.71", 0.65, "in"], ["@tenth", 0.65], ["@tenth+1.5", 0.38, "inout"], ["@where.And", 0.38], ["@where.And+1.5", 0.65, "inout"]], "gain_why": "round 15 (stills: at 4.5 s the copies leaving the first token stacked into a clipped white triangle with a square bloom): while the swarm is born at one point the gain dips to 0.3 for 1.3 s, so the birth reads as amber copies pouring out, never a white blot; round 15 (figure and ground): while the six tiles are read ('small' to 'just') the swarm behind them is the context, at 0.36, so the tiles are the figure; round 9 (r8 review note 2: the swarm condensed under the number clipped to white, 12,308 px at 250 or more at 7.0 s): it eases to 0.45 from the end of the first line until 'small', while it is packed tight behind the number; 0.65: 6,000 motes overlap in the swarm; higher gain blooms the dense core to white and the amber is lost. Packed into the cube (3 m apart, seen from 150 m) they overlap far more, so the gain eases to 0.38 while the cube stands (round 5 review: the month cube clipped to white)",
+  "id": "amber", "count": AMB_N, "color": "#f2a64a", "hot": "#ffcf7a", "size": 0.8, "streak": 0.12, "maxStreak": 5, "gain": [[0, 0.65], ["@hook.three", 0.65], ["@hook.tokens", 0.6, "inout"], ["@hook.processed:end", 0.45, "inout"], ["@token.A", 0.45], ["@token.is", 0.36, "inout"], ["@google.alone", 0.36], ["@google.alone+1.2", 0.65, "inout"], ["@growth.Its", 0.65], ["@growth.monthly:end", 0.07, "inout"], ["@growth.grew+0.3", 0.07], ["@growth.grew+1.71", 0.65, "in"], ["@tenth", 0.65], ["@tenth+1.5", 0.38, "inout"], ["@where.And", 0.38], ["@where.And+1.5", 0.65, "inout"]], "gain_why": "round 15 (stills: at 4.5 s the copies leaving the first token stacked into a clipped white triangle with a square bloom): while the swarm is born at one point the gain dips to 0.3 for 1.3 s, so the birth reads as amber copies pouring out, never a white blot; round 15 (figure and ground): while the six tiles are read ('small' to 'just') the swarm behind them is the context, at 0.36, so the tiles are the figure; round 9 (r8 review note 2: the swarm condensed under the number clipped to white, 12,308 px at 250 or more at 7.0 s): it eases to 0.45 from the end of the first line until 'small', while it is packed tight behind the number; 0.65: 6,000 motes overlap in the swarm; higher gain blooms the dense core to white and the amber is lost. Packed into the cube (3 m apart, seen from 150 m) they overlap far more, so the gain eases to 0.38 while the cube stands (round 5 review: the month cube clipped to white)",
   "why": "The film's one character: a token is a warm amber mote with a short streak along its direction of travel. Same size at the same depth in every shot.",
-  "start": {"kind": "ball", "center": R, "radius": 0.6, "alpha": 0, "why": "every token of the month starts inside the one token the film opens on"},
+  "start": {"kind": "points", "points": CLOUD["points"], "alpha": 0, "why": "round 19: every token of the month starts in its place in the cloud"},
   "t0": -1.0,
   "flock": {"k": 7, "cell": 9, "speed": [10, 15], "turn": 2.2, "separate": 30, "align": 2.6, "cohere": 0.1, "centroid": -0.01, "flat": 1.0, "bound": 0.8, "sep": 11.0,
     "tune_why": "round 8 (r7 review B5: a dense crest band rode on a sparse body, about 10:1 in 60 px blocks at 16 and 18 s, read as two objects): with 4.5-6 m spacing and a soft bound the motes piled up against the top of the bounding ellipsoid. Spacing 11 m held three times as firmly and a slightly firmer bound (0.8, on a 92 x 36 x 50 m ellipsoid so the swarm keeps its size in frame) spread them evenly: the block p90/median fell from 3.4 to 2.1 in stills at 16 and 18 s, 9 settings tried (/home/claude/q4/r8 notes)",
     "why": "Murmuration model (Ballerini 2008; Hemelrijk 2015): each mote aligns with and moves toward its 7 nearest neighbours and keeps about 11 m apart; speed 10-15 m/s; turn rate at most 2.2 rad/s. A weak pull to the flock's own centre keeps one body (without it the flock breaks into groups of eight). These numbers never change in the film, so the swarm always behaves the same way."},
   "phases": [
-    {"id": "one", "at": -1.0, "mode": "form", "agents": [0, 1], "shape": {"kind": "points", "points": [R]}, "alpha": 1, "fade": 0.8, "arrive": 1.0, "sway": 0.25, "size": 6, "size_why": "the first token is seen close: drawn 6 times a mote (about 40 px) so it is the subject of the frame",
-     "why": "S1: one token, alone, centre of frame, while 'did you know' is spoken"},
-    {"id": "divide", "at": "@hook.three", "mode": "form", "agents": [0, AMB_N], "order": {"by": "index"}, "stagger": 1.6, "alpha": 1, "fade": 2.4,
-     "shape": {"kind": "spiralball", "center": R, "radius": [92, 36, 50]}, "match": "rank", "arrive": 0.9, "spin": 0.12, "sway": 0.4, "swayRate": 0.3, "size": 1, "sizeFade": 1.0,
-     "shape_why": "round 16 (beat 2; Hadi, Dec 20: motion graphics random, not tied to the words): the copies pour out of the one token in an even spiral, each copy one token; the ball's points run from its centre outward along a golden spiral, and the copy that leaves first takes the first point (match 'rank'), so the month grows out of the token ring by ring as 'three point two quadrillion' is said, never as a burst or a fan",
-     "spin_why": "beat 3, 'are processed every month': the whole body turns slowly about its own axis (0.12 rad/s, 11 m/s at its edge), one loop in steady motion: tokens going through, not sitting; the camera holds while the number is read",
-     "fade_why": "each copy brightens over 2.4 s as it leaves, and the swarm's gain dips while it is born, so the centre never clips to a white blot",
-     "why": "S2: on 'three point two quadrillion' the one token becomes the month's swarm, poured out from its centre in an even spiral"},
-    {"id": "num", "at": "@hook.quadrillion", "mode": "form", "agents": [0, 2300], "agents_why": "round 16: the first 2,300 copies poured out, the swarm's core, write the number, so the turning body keeps its whole outline (taking the nearest emptied its top into a lens)", "order": {"by": "distance", "from": r1(num_c)}, "stagger": 0.7,
-     "shape": num_shape, "arrive": 0.6, "sway": 0.12, "swayRate": 0.6, "alpha": 1, "release": 7,
-     "why": "S2: the number is made of the swarm's own tokens: the 2,300 motes nearest the number's place leave first (nearest first), arrive on damped springs in 0.6 s and sway; it is complete as 'tokens' is spoken"},
-    {"id": "num_back", "at": "@token.A", "mode": "flock", "agents": {"phase": "num"}, "center": R, "radius": [92, 36, 50], "alpha": 1,
-     "why": "the number returns into the swarm along its glyph edges (impulse 7 m/s along the edge) as the next line begins ('A'), before the camera starts to move on 'token' (round 9, r8 review note 3: leaving during the move, the number skewed and flew off the top), so it stays whole for 2.2 s, the reading time of two words (round 5 review: readable only about 1.5 s)"},
-    {"id": "gather", "at": "@token.A", "mode": "flock", "agents": [0, AMB_N], "center": add(R, [30, 25, -60]), "radius": [30, 12, 18], "alpha": 0.5, "fade": 0.8,
-     "why": "round 15 (Hadi, Dec 19: the swarm's density and number of dots were not right in places; r14 and r15 stills at 9.5-12.5 s: seen from 122 m, the 92 m swarm filled the whole frame with even dots behind the word tiles): while 'a token' is defined, the month folds into one smaller murmuration up and 60 m behind the tiles (30 x 12 x 18 m) at half strength, so it reads as one body and the tiles stand on clear sky; it opens again on 'just Google'"},
-    {"id": "tiles", "at": "@token.small", "mode": "form", "agents": {"nearest": at_r(0), "n": 6}, "shape": {"kind": "points", "points": tiles_pts, "right": [round(x, 4) for x in r3], "up": [round(x, 4) for x in u3]},
+    # round 19 (plan/CHOREOGRAPHY-r19.md rows 1-2): the month is a cloud. It hangs over the city from the first frame, dim; one token
+    # drops out of its base and glides down into the frame's centre while "Did you know?" is said; on "three point two quadrillion" the
+    # cloud lights from inside (every mote in it is a token like the one we followed) and the one token rises back into it. The cloud
+    # then billows in place: its motes keep their places in the cumulus and turn slowly with it (one turn in about 160 s) with a slow
+    # sway, so it is alive without ever spraying, smearing or flying apart (round 18's early swarm faults).
+    {"id": "one0", "at": -1.0, "mode": "form", "agents": [0, 1], "shape": {"kind": "points", "points": [[R[0], CLOUD_BASE_Y, R[2]]]}, "alpha": 1, "fade": 0.6, "arrive": 0.3, "size": 6,
+     "size_why": "the first token is seen close: drawn 6 times a mote (about 40 px) so it is one clear light, not a speck",
+     "why": "S1: one token, at the cloud's base, before the film starts"},
+    {"id": "one", "at": 0.0, "mode": "form", "agents": [0, 1], "shape": {"kind": "points", "points": [ONE]}, "alpha": 1, "arrive": 0.9, "sway": 0.25, "size": 6,
+     "why": "S1: it glides down out of the cloud's base into the centre of the frame (one damped move, about 2.5 s), while 'Did you know?' is said"},
+    {"id": "cloud0", "at": -1.0, "mode": "form", "agents": [1, AMB_N], "shape": CLOUD, "alpha": 0.12, "arrive": 0.4, "sway": 1.2, "swayRate": 0.2, "spin": 0.04, "size": 1,
+     "why": "the cloud before it is named: its motes faint, the cloud's body (a plate) carries it"},
+    {"id": "divide", "at": "@hook.three", "mode": "form", "agents": [0, AMB_N], "shape": CLOUD, "alpha": 1, "fade": 1.6, "arrive": 1.2, "sway": 1.2, "swayRate": 0.2, "spin": 0.04, "size": 1, "sizeFade": 1.0,
+     "spin_why": "beat 3, 'are processed every month': the cloud turns slowly about its own axis (0.04 rad/s), a body circulating in place: tokens going through, not sitting",
+     "fade_why": "the motes brighten over about 1.6 s from 'three' to 'quadrillion': the cloud lights from inside",
+     "why": "S2: on 'three point two quadrillion' the cloud lights from inside; the one token rises back into it"},
+    {"id": "num", "at": "@hook.quadrillion", "mode": "form", "agents": {"nearest": NUM_C, "n": 2300}, "shape": num_shape, "arrive": 0.6, "sway": 0.12, "swayRate": 0.6, "alpha": 1, "release": 7,
+     "why": "S2: the number is made of the cloud's own tokens: the 2,300 motes nearest the number's place (the cloud's front face) leave it, arrive on damped springs in 0.6 s and sway"},
+    {"id": "num_back", "at": "@token.A", "mode": "form", "agents": {"phase": "num"}, "shape": CLOUD, "arrive": 1.0, "sway": 1.2, "swayRate": 0.2, "spin": 0.04, "alpha": 1,
+     "why": "the number goes back into the cloud as the next line begins (one move, released along the glyphs' edges)"},
+    {"id": "tiles", "at": "@token.is", "mode": "form", "agents": {"nearest": at_r(0), "n": 4}, "shape": {"kind": "points", "points": tiles_pts, "right": [round(x, 4) for x in r3], "up": [round(x, 4) for x in u3]},
      "order": {"by": "distance", "from": at_r(0)}, "stagger": 0.3, "arrive": 0.9, "sway": 0.06, "swayRate": 0.4, "alpha": 1,
      "why": "S3: six tokens nearest the camera come forward into a row and become the tiles 'a', 'short', 'word' and 'hamburger' (three tokens)"},
-    {"id": "split", "at": "@token.longer", "mode": "form", "agents": {"phase": "tiles"}, "shape": {"kind": "points", "points": split_pts, "right": [round(x, 4) for x in r3], "up": [round(x, 4) for x in u3]},
+    {"id": "split", "at": "@token.piece", "mode": "form", "agents": {"phase": "tiles"}, "shape": {"kind": "points", "points": split_pts, "right": [round(x, 4) for x in r3], "up": [round(x, 4) for x in u3]},
      "arrive": 0.45, "sway": 0.06, "swayRate": 0.4, "alpha": 1,
      "why": "S3: on 'longer', 'hamburger' parts into 'ham', 'bur' and 'ger': three tokens, each part of a longer word"},
-    {"id": "spread", "at": "@google.alone", "mode": "flock", "agents": [0, AMB_N], "center": R, "radius": [92, 36, 50], "alpha": 1,
-     "why": "round 15: the month opens back to its full place as 'just Google, by its own count' is said, the swarm the next shots measure"},
-    {"id": "tiles_back", "at": "@google.alone", "mode": "flock", "agents": {"phase": "tiles"}, "center": R, "radius": [92, 36, 50], "alpha": 1,
-     "why": "the tiles go back into the swarm as the camera pulls back"},
+    {"id": "tiles_back", "at": "@google.alone", "mode": "form", "agents": {"phase": "tiles"}, "shape": CLOUD, "arrive": 1.0, "sway": 1.2, "swayRate": 0.2, "spin": 0.04, "alpha": 1,
+     "why": "the tiles fold back into motes and return to the cloud as the camera pulls back"},
     {"id": "cube", "at": "@howmuch:end", "mode": "form", "agents": [0, AMB_N], "shape": dict(cube_a, right=[1, 0, 0], up=[0, 1, 0]), "order": {"by": "distance", "from": cube_a['center']}, "stagger": 1.2,
      "arrive": 1.0, "sway": 0.6, "swayRate": 0.2, "alpha": 1, "release": 5,
      "stagger_why": "round 17 (r16 review B4: the swarm burst across the frame at 17.4 per frame): the month gathers into its cube from the end of 'How much' over about 2.2 s, nearest motes first, so it is mostly formed as 'a tenth' is said and the camera arrives; a slow sway keeps the cube alive through the hold",
      "why": "S7: to compare two amounts the eye needs two shapes of the same kind: the month gathers into a cube (6,000 motes, 3 m apart)"},
-    {"id": "cube_back", "at": "@where.And", "mode": "flock", "agents": [0, AMB_N], "center": R, "radius": [92, 36, 50], "alpha": 1,
-     "why": "the comparison is over: the month is an amount again (a swarm) for one breath, before it goes to work"},
+    {"id": "cube_back", "at": "@where.And", "mode": "form", "agents": [0, AMB_N], "shape": CLOUD, "arrive": 1.2, "sway": 1.2, "swayRate": 0.2, "spin": 0.04, "alpha": 1,
+     "why": "the comparison is over: the cube loosens back into the cloud (one move) before it rains into the city"},
     {"id": "work", "at": "@where.every", "mode": "stream", "agents": [0, AMB_N], "order": {"by": "axis", "axis": [0, -1, 0]}, "paths": paths, "lanes": 19, "radius": 2.2, "speed": 42, "join": "fly", "arrive": 0.7, "alpha": 1,
      "why": "S10: 'every token of it goes to work': the swarm drains from its lower edge (lowest motes first) into twelve streams that run down into the city's windows. Streams are laminar: each mote keeps its lane, 42 m/s for every stream."},
   ]}
@@ -238,7 +270,7 @@ cream = {
   "flock": dict(amber["flock"], align=1.2, cohere=0.5, centroid=0.12, speed=[7, 10], sep=5.0,
     why="the same murmuration rules as the month's swarm, with a stronger pull to its own centre (0.06, cohesion 0.35): 562 motes are too few to hold one body on the month's looser settings; round 7 review r6 (24.5-27.5 s): the cream flock left as a funnel column, so it now turns as one wide cloud at the month's own speed"),
   "phases": [
-    {"id": "rise", "at": "@howmuch.people", "mode": "form", "agents": [0, CRM_N], "shape": {"kind": "box", "center": CREAM, "size": [64, 34, 64], "fill": "solid", "right": [1, 0, 0], "up": [0, 1, 0]},
+    {"id": "rise", "at": "@howmuch.people", "mode": "form", "agents": [0, CRM_N], "shape": {"kind": "points", "points": cloud_points(CRM_N, CREAM, round((CRM_N/AMB_N)**(1/3), 3), seed=23), "center": CREAM, "right": [1, 0, 0], "up": [0, 1, 0]}, "spin": 0.04, "shape_why": "round 19: people's text gathers into a small cream cloud beside the month (its volume a tenth of the month's, so its size is a tenth to the cube root), the same kind of thing, smaller",
      "order": {"by": "distance", "from": CREAM}, "stagger": 0.0, "arrive": 1.6, "sway": 3.0, "swayRate": 0.12, "alpha": 1, "fade": 0.6,
      "round16_why": "beats 7-8: as each line of writing rises it is counted: it fades halfway up and its grains appear where the lines are going; by 'estimated at three hundred trillion tokens' the writing is all grains, it turns into cream grains, one per token, that open into a cloud of its volume where the lines met",
      "why": ("S6: people's public text rises out of the windows and gathers as one loose cloud west of (left of) the month: it was written earlier. "
@@ -261,7 +293,7 @@ past = {
   "why": "May 2024: the same count two years earlier, 18 motes for the month's 6,000 (9.7 trillion : 3.2 quadrillion, about 1 : 330)",
   "start": {"kind": "ball", "center": PAST, "radius": 6, "alpha": 0}, "t0": -1.0, "flock": amber["flock"],
   "phases": [
-    {"id": "p_in", "at": "@growth.Its", "mode": "flock", "center": PAST, "radius": [10, 6, 10], "alpha": 1, "fade": 0.5, "why": "S5: a small swarm, left of the month (earlier is left)"},
+    {"id": "p_in", "at": "@growth.Its", "mode": "form", "shape": {"kind": "points", "points": cloud_points(PAST_N, PAST, 0.15, seed=29), "center": PAST}, "arrive": 0.6, "sway": 0.6, "swayRate": 0.3, "alpha": 1, "fade": 0.5, "why": "S5: a small swarm, left of the month (earlier is left)"},
     ] + [{"id": "p_grow%d" % _k, "at": "@growth.grew+%.3f" % (_k*1.68/24), "mode": "form",
           "shape": {"kind": "ball", "center": r1([PAST[i] + (R[i] - PAST[i])*(0.5 - 0.5*math.cos(math.pi*(_k + 1)/24)) for i in range(3)]), "radius": round(10 + 18*(_k + 1)/24, 2)},
           "arrive": 0.35, "alpha": 1, "fade": 0.5,
@@ -360,15 +392,15 @@ a1["children"].append({"type": "pin", "id": "a1-same", "at3d": {"pop": "cream", 
 # (designed size at 30 m), so in their 0.3 s fade they recede with the motes instead of sliding into each other (round 5 review, 11.3-11.5 s)
 TOUT = "@google.alone-0.05"   # gone just as "And" starts, before the pull-back recedes them under the reading size (round 5 text check: 61 px at 11.75 s)
 a1["children"] += [
-    tile("t-a", 0, "tiles", "a", "@token.a#3", TOUT, TW["a"]), tile("t-short", 1, "tiles", "short", "@token.short", TOUT, TW["short"]), tile("t-word", 2, "tiles", "word", "@token.word", TOUT, TW["word"]),
-    {**tile("t-hamburger", 4, "tiles", "hamburger", "@token.or", "@token.longer", TW["hamburger"]), "id": "t-hamburger",
-      "out": {"at": "@token.longer", "dur": 0.08},
-      "pinned": [{"type": "rect", "box": [round(HB_SPAN[0] - _c[4], 1), -46, round(HB_SPAN[1] - HB_SPAN[0], 1), 92], "radius": 14, "fill": "#f2a64a"},
-                 {"type": "text", "tier": "tile", "at": [round((HB_SPAN[0] + HB_SPAN[1])/2 - _c[4], 1), 23], "text": "hamburger"}],
-      "why": "'part of a longer one': one tile over three motes packed edge to edge, the whole word, so at the split nothing jumps"},
-    {**tile("t-ham", 3, "split", "ham", "@token.longer", TOUT, TW["ham"]), "in": {"at": "@token.longer", "dur": 0.08, "preset": "fade"}},
-    {**tile("t-bur", 4, "split", "bur", "@token.longer", TOUT, TW["bur"]), "in": {"at": "@token.longer", "dur": 0.08, "preset": "fade"}},
-    {**tile("t-ger", 5, "split", "ger", "@token.longer", TOUT, TW["ger"]), "in": {"at": "@token.longer", "dur": 0.08, "preset": "fade"}},
+    tile("t-word", 0, "tiles", "word", "@token.word", TOUT, TW["word"]),
+    {**tile("t-hamburger", 2, "tiles", "hamburger", "@token.or", "@token.piece", TW["hamburger"]), "id": "t-hamburger",
+      "out": {"at": "@token.piece", "dur": 0.08},
+      "pinned": [{"type": "rect", "box": [round(HB_SPAN[0] - _c[2], 1), -46, round(HB_SPAN[1] - HB_SPAN[0], 1), 92], "radius": 14, "fill": "#f2a64a"},
+                 {"type": "text", "tier": "tile", "at": [round((HB_SPAN[0] + HB_SPAN[1])/2 - _c[2], 1), 23], "text": "hamburger"}],
+      "why": "'or a piece of one': one tile over three motes packed edge to edge, the whole word, so at the split nothing jumps"},
+    {**tile("t-ham", 1, "split", "ham", "@token.piece", TOUT, TW["ham"]), "in": {"at": "@token.piece", "dur": 0.08, "preset": "fade"}},
+    {**tile("t-bur", 2, "split", "bur", "@token.piece", TOUT, TW["bur"]), "in": {"at": "@token.piece", "dur": 0.08, "preset": "fade"}},
+    {**tile("t-ger", 3, "split", "ger", "@token.piece", TOUT, TW["ger"]), "in": {"at": "@token.piece", "dur": 0.08, "preset": "fade"}},
   ]
 # the source of the split, under the word from the moment it appears (2.1 s on screen), on a dark backing so it reads over the motes
 # behind it (round 6 review: 0.5 s, 1.7:1 over the motes)

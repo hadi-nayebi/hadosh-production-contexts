@@ -563,6 +563,7 @@
       if (!p.figure) m.material.onBeforeCompile = sh => { Object.assign(sh.uniforms, STAGE); sh.fragmentShader = STAGE_GLSL + '\n' + sh.fragmentShader.replace('#include <dithering_fragment>', '#include <dithering_fragment>\n  gl_FragColor.rgb = stageGrade(gl_FragColor.rgb);'); };
       m.scale.set(p.size[0], p.size[1], 1); m.position.set(...p.at);
       // yaw turns the plate about the vertical; pitch tilts it about its own horizontal axis (90: faces down, a ceiling; -90: faces up, a roof)
+      if (p.order != null) m.renderOrder = p.order;   // order: draw before (negative) or after other see-through things (a cloud's body drawn under the motes inside it)
       m.rotation.order = 'YXZ'; if (p.yaw) m.rotation.y = p.yaw*Math.PI/180; if (p.pitch) m.rotation.x = p.pitch*Math.PI/180; this.scene.add(m); return {spec: p, mesh: m};
     }
     update(t) {
@@ -602,7 +603,12 @@
       const only = bd ? 1 : 0; this.sky.visible = !bd;
       if (this.cityU && this.cityU.uOnly.value !== only) { this.cityU.uOnly.value = only; this.cityM.colorWrite = !bd; this.cityM.needsUpdate = true; }   // the render carries the lit rooms (the same JSON tracks drive them in Blender); the city here keeps only its depth
       if (this.groundU.uOnly.value !== only) { this.groundU.uOnly.value = only; this.groundM.blending = bd ? T.AdditiveBlending : T.NormalBlending; this.groundM.transparent = !!bd; this.groundM.needsUpdate = true; }
-      for (const L of this.plates) { const s = L.spec; const o = sample(s.opacity, t, 1); L.mesh.visible = o > 0.003; L.mesh.material.opacity = o; if (s.tracks && s.tracks.at) L.mesh.position.set(...sample(s.tracks.at, t)); }
+      for (const L of this.plates) { const s = L.spec; const o = sample(s.opacity, t, 1); L.mesh.visible = o > 0.003; L.mesh.material.opacity = o; if (s.tracks && s.tracks.at) L.mesh.position.set(...sample(s.tracks.at, t));
+        // tracks.size [[t, [w, h]], ...]: a plate that grows or shrinks (a cloud swelling); billboard: true turns it to face the camera
+        // every frame (a soft body with no sides, such as a cloud, seen from anywhere), keeping its own up as the world's up
+        if (s.tracks && s.tracks.size) { const z = sample(s.tracks.size, t); L.mesh.scale.set(z[0], z[1], 1); }
+        if (s.billboard && L.mesh.visible) { const cp = this.cam.position, mp = L.mesh.position; L.mesh.rotation.set(0, Math.atan2(cp.x - mp.x, cp.z - mp.z), 0, 'YXZ');
+          if (s.billboard === 'full') L.mesh.rotation.x = -Math.atan2(cp.y - mp.y, Math.hypot(cp.x - mp.x, cp.z - mp.z)); } }
     }
     render(t) { this.update(t); this.composer.render(); }
     project(q) { const v = new T.Vector3(...q).project(this.cam); const z = new T.Vector3(...q).applyMatrix4(this.cam.matrixWorldInverse).z;
