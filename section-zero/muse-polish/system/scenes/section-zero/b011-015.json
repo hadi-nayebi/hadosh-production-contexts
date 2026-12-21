@@ -4192,98 +4192,47 @@
            }
           ],
           "tracks": {
-           "angle": {
-            "use": "brass-unfold-angle"
-           }
-          }
+           "angle": [
+            [
+             "fold-measure-twice",
+             0
+            ],
+            [
+             "fold-open",
+             180
+            ]
+           ]
+          },
+          "why": "HADI-E11 2026-12-20 20:29 ('directly make the changes… rather than creating AB versions'): AB-U2-3 B made the main film; A/B and magenta glare removed."
          }
         ],
         "tracks": {
          "x": [
           [
            "fold-look-eight",
-           8
-          ],
-          [
-           "fold-seated",
            1.2
-          ],
-          [
-           "size-numbers",
-           1.2
-          ],
-          [
-           [
-            "size-more",
-            0.16
-           ],
-           7
           ]
          ],
          "y": [
           [
            "fold-look-eight",
-           18
-          ],
-          [
-           "fold-seated",
            2.5
-          ],
-          [
-           "size-numbers",
-           2.5
-          ],
-          [
-           [
-            "size-more",
-            0.16
-           ],
-           13
           ]
          ],
          "blur": [
           [
            "fold-look-eight",
-           5.4
-          ],
-          [
-           "fold-seated",
            1.2
-          ],
-          [
-           "size-numbers",
-           1.2
-          ],
-          [
-           [
-            "size-more",
-            0.16
-           ],
-           5.3
           ]
          ],
          "opacity": [
           [
            "fold-look-eight",
-           0.3
-          ],
-          [
-           "fold-seated",
            0.65
-          ],
-          [
-           "size-numbers",
-           0.65
-          ],
-          [
-           [
-            "size-more",
-            0.16
-           ],
-           0.43
           ]
          ]
-        }
+        },
+        "why": "HADI-E11 2026-12-20 20:29 ('directly make the changes… rather than creating AB versions'): AB-U2-3 B made the main film; A/B and magenta glare removed."
        },
        {
         "id": "brass-fixed",
@@ -4780,10 +4729,18 @@
          }
         ],
         "tracks": {
-         "angle": {
-          "use": "brass-unfold-angle"
-         }
-        }
+         "angle": [
+          [
+           "fold-measure-twice",
+           0
+          ],
+          [
+           "fold-open",
+           180
+          ]
+         ]
+        },
+        "why": "HADI-E11 2026-12-20 20:29 ('directly make the changes… rather than creating AB versions'): AB-U2-3 B made the main film; A/B and magenta glare removed."
        },
        {
         "id": "brass-equal-span-1",
@@ -5030,20 +4987,35 @@
        }
       ],
       "tracks": {
-       "y": {
-        "use": "brass-rule-height"
-       },
+       "y": [
+        [
+         "fold-look-eight",
+         419
+        ]
+       ],
        "opacity": [
         [
-         86.9571333,
+         "fold-look-eight",
+         0
+        ],
+        [
+         [
+          "fold-look-eight",
+          0.35
+         ],
          1
         ],
         [
-         87.2071333,
+         "size-maybe",
+         1
+        ],
+        [
+         "size-numbers",
          0
         ]
        ]
-      }
+      },
+      "why": "HADI-E11 2026-12-20 20:29 ('directly make the changes… rather than creating AB versions'): AB-U2-3 B made the main film; A/B and magenta glare removed."
      },
      {
       "id": "measure-tick-0",

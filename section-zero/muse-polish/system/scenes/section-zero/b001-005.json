@@ -2622,108 +2622,13 @@
       "frames": [
        [
         0,
-        "polish-book1-shadow"
-       ],
-       [
-        1.5135,
-        "polish-book30-shadow"
-       ],
-       [
-        1.53345,
-        "polish-book31-shadow"
-       ],
-       [
-        1.55335,
-        "polish-book32-shadow"
-       ],
-       [
-        1.57325,
-        "polish-book33-shadow"
-       ],
-       [
-        1.5932,
-        "polish-book34-shadow"
-       ],
-       [
-        1.608733333,
-        "polish-book35-shadow"
-       ],
-       [
-        1.622,
-        "polish-book36-shadow"
-       ],
-       [
-        1.635266667,
-        "polish-book37-shadow"
-       ],
-       [
-        1.648566667,
-        "polish-book38-shadow"
-       ],
-       [
-        1.661833333,
-        "polish-book39-shadow"
-       ],
-       [
-        1.6751,
-        "polish-book40-shadow"
-       ],
-       [
-        1.6884,
-        "polish-book41-shadow"
-       ],
-       [
-        1.703750938,
-        "polish-book42-shadow"
-       ],
-       [
-        1.729782446,
-        "polish-book43-shadow"
-       ],
-       [
-        1.755888972,
-        "polish-book44-shadow"
-       ],
-       [
-        1.78192048,
-        "polish-book45-shadow"
-       ],
-       [
-        1.8106,
-        "polish-book46-shadow"
-       ],
-       [
-        1.8454,
-        "polish-book47-shadow"
-       ],
-       [
-        5.291788929,
-        "polish-book47-shadow"
-       ],
-       [
-        9.6667,
-        "polish-book47-shadow"
-       ],
-       [
-        14.8667,
-        "polish-book47-shadow"
-       ],
-       [
-        15.4467,
-        "polish-book47-shadow"
-       ],
-       [
-        16.4,
-        "polish-book47-shadow"
-       ],
-       [
-        19.9,
         "polish-book47-shadow"
        ]
       ],
       "tracks": {
        "opacity": 0.73
-      }
+      },
+      "why": "HADI-E11 2026-12-20 20:29 ('directly make the changes… rather than creating AB versions'): AB-U1-2 B made the main film; A/B and magenta glare removed."
      },
      {
       "id": "dictionary",
@@ -2741,105 +2646,10 @@
       "frames": [
        [
         0,
-        "book1"
-       ],
-       [
-        1.5135,
-        "book30"
-       ],
-       [
-        1.53345,
-        "book31"
-       ],
-       [
-        1.55335,
-        "book32"
-       ],
-       [
-        1.57325,
-        "book33"
-       ],
-       [
-        1.5932,
-        "book34"
-       ],
-       [
-        1.608733333,
-        "book35"
-       ],
-       [
-        1.622,
-        "book36"
-       ],
-       [
-        1.635266667,
-        "book37"
-       ],
-       [
-        1.648566667,
-        "book38"
-       ],
-       [
-        1.661833333,
-        "book39"
-       ],
-       [
-        1.6751,
-        "book40"
-       ],
-       [
-        1.6884,
-        "book41"
-       ],
-       [
-        1.703750938,
-        "book42"
-       ],
-       [
-        1.729782446,
-        "book43"
-       ],
-       [
-        1.755888972,
-        "book44"
-       ],
-       [
-        1.78192048,
-        "book45"
-       ],
-       [
-        1.8106,
-        "book46"
-       ],
-       [
-        1.8454,
-        "book47"
-       ],
-       [
-        5.291788929,
-        "book47"
-       ],
-       [
-        9.6667,
-        "book47"
-       ],
-       [
-        14.8667,
-        "book47"
-       ],
-       [
-        15.4467,
-        "book47"
-       ],
-       [
-        16.4,
-        "book47"
-       ],
-       [
-        19.9,
         "book47"
        ]
-      ]
+      ],
+      "why": "HADI-E11 2026-12-20 20:29 ('directly make the changes… rather than creating AB versions'): AB-U1-2 B made the main film; A/B and magenta glare removed."
      },
      {
       "id": "turning-page-1",
@@ -12385,32 +12195,20 @@
           "id": "handoff-writing-set",
           "type": "group",
           "tracks": {
-           "x": [
+           "x": 0,
+           "y": 0,
+           "opacity": [
             [
              31.433266667,
-             0
+             1
             ],
             [
              31.683266667,
-             0
+             1
             ],
             [
              32.733266667,
-             22
-            ]
-           ],
-           "y": [
-            [
-             31.433266667,
              0
-            ],
-            [
-             31.683266667,
-             0
-            ],
-            [
-             32.733266667,
-             148
             ]
            ]
           },
@@ -12610,7 +12408,8 @@
           "time": [
            31.433266667,
            32.7666
-          ]
+          ],
+          "why": "HADI-E11 2026-12-20 20:29 ('directly make the changes… rather than creating AB versions'): AB-U1-2 B made the main film; A/B and magenta glare removed."
          }
         ]
        }
