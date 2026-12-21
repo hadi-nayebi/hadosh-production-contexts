@@ -3,7 +3,7 @@ import bpy, os, sys
 from pathlib import Path
 root=Path(__file__).resolve().parent
 sys.path.insert(0,str(root))
-from cues import TAKES
+from cues import TAKES,LEAD
 media=Path(os.environ.get("UNIT_AUDIO",str(root/"u1audio")))
 sc=bpy.context.scene
 assert len(sc.timeline_markers)==9 and (not sc.sequence_editor or len(sc.sequence_editor.sequences)==0)
@@ -17,7 +17,7 @@ def sound(name,path,ch,f,gain):
  s.select=False
  return s
 score=sound("Workshop  •  music","score.wav",1,1,1)
-assert (score.frame_final_start,score.frame_final_end)==(1,1265)
+assert (score.frame_final_start,score.frame_final_end)==(1,sc.frame_end+1)
 for beat,start,end,line,words in TAKES:
  strip=sound(beat+"   /   "+" ".join(line.split()[:5]),"takes/"+beat+".wav",2,start,2**.5)
  strip['script']=line
@@ -35,7 +35,7 @@ sc.render.filepath='//exports/Unit-01-'
 sc.sync_mode='AUDIO_SYNC'
 sc.use_audio_scrub=True
 sc.use_audio=True
-sc.frame_set(119)
+sc.frame_set(119+LEAD)
 st=next(t for t in bpy.data.texts if t.name.startswith('START HERE'))
 st.write('\nAUDIO\nSwitch an area to Video Sequencer (Shift F8). Channel 1 is music,\nchannel 2 holds the nine voice takes. The WAVs and fonts are packed.\n')
 bpy.context.preferences.filepaths.save_version=0
@@ -46,4 +46,4 @@ for snd in bpy.data.sounds:
  snd.filepath="//u1audio/"+str(Path(snd.filepath).relative_to(media))
 for face in bpy.data.fonts:
  if face.filepath!='<builtin>':assert face.packed_file,face.name
-bpy.ops.wm.save_as_mainfile(filepath=str(root/'Section-Zero-Unit-01-v2.blend'),compress=True)
+bpy.ops.wm.save_as_mainfile(filepath=str(root/'Section-Zero-Unit-01-v3.blend'),compress=True)

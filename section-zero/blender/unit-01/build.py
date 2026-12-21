@@ -6,6 +6,7 @@ sys.path.insert(0,str(R))
 import choreography
 sc=choreography.build()
 import cues
+cues.apply_lead(sc)
 cues.attach(sc)
 sc.render.image_settings.file_format='PNG'
 sc.render.image_settings.color_mode='RGB'
@@ -21,7 +22,7 @@ for a in bpy.context.screen.areas:
   a.spaces.active.shading.show_cavity=True
   a.spaces.active.shading.show_shadows=True
   a.spaces.active.region_3d.view_camera_zoom=10
-sc.frame_set(119)
+sc.frame_set(119+cues.LEAD)
 bpy.context.preferences.filepaths.save_version=0
 bpy.ops.file.pack_all()
 for face in bpy.data.fonts:

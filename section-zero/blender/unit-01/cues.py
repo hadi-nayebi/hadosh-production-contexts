@@ -1,6 +1,7 @@
 """Unit 1 editorial placements. Native scene markers remain editable after build."""
 # Starts are exact for this 30 fps cut. Word onsets are estimates.
-TAKES = [
+LEAD = 26
+BASE_TAKES = [
   ('B001', 1, 147, 'Have you ever wondered how a language model turns words into numbers without losing their meaning?', [(2, 'Have'), (7, 'you'), (10, 'ever'), (15, 'wondered'), (26, 'how'), (35, 'a'), (40, 'language'), (47, 'model'), (59, 'turns'), (69, 'words'), (79, 'into'), (88, 'numbers'), (100, 'without'), (117, 'losing'), (127, 'their'), (133, 'meaning?')]),
   ('B002', 190, 302, 'Suppose I gave you every word in English, and asked you to do one thing.', [(191, 'Suppose'), (200, 'I'), (207, 'gave'), (211, 'you'), (216, 'every'), (225, 'word'), (233, 'in'), (238, 'English,'), (247, 'and'), (264, 'asked'), (270, 'you'), (275, 'to'), (279, 'do'), (283, 'one'), (290, 'thing.')]),
   ('B003', 319, 463, 'Turn each word into numbers in such a way that a computer could understand what they mean.', [(320, 'Turn'), (326, 'each'), (334, 'word'), (342, 'into'), (349, 'numbers'), (359, 'in'), (370, 'such'), (376, 'a'), (381, 'way'), (388, 'that'), (401, 'a'), (404, 'computer'), (413, 'could'), (421, 'understand'), (437, 'what'), (448, 'they'), (452, 'mean.')]),
@@ -11,12 +12,34 @@ TAKES = [
   ('B008', 1045, 1178, 'And the picture you develop here will be one of our tools throughout the rest of the series.', [(1047, 'And'), (1057, 'the'), (1067, 'picture'), (1075, 'you'), (1080, 'develop'), (1088, 'here'), (1099, 'will'), (1109, 'be'), (1114, 'one'), (1120, 'of'), (1123, 'our'), (1127, 'tools'), (1136, 'throughout'), (1146, 'the'), (1151, 'rest'), (1156, 'of'), (1162, 'the'), (1165, 'series.')]),
   ('B009', 1195, 1247, 'Let’s try the simplest thing.', [(1202, 'Let’s'), (1211, 'try'), (1217, 'the'), (1221, 'simplest'), (1235, 'thing.')]),
 ]
+TAKES=[(beat,start+LEAD,end+LEAD,line,[(n+LEAD,word) for n,word in words])
+       for beat,start,end,line,words in BASE_TAKES]
+
+def apply_lead(sc):
+ """Shift the complete voice-relative edit as one. Never stretch a take."""
+ import bpy
+ if 'lead_frames' in sc:raise ValueError('Editorial timing already applied')
+ for act in bpy.data.actions:
+  for curve in act.fcurves:
+   for k in curve.keyframe_points:
+    k.co_ui.x+=LEAD
+   curve.update()
+ for o in sc.objects:
+  for prop in ('arrival_frame','launch_frame'):
+   if prop in o:o[prop]+=LEAD
+  if 'contact_frames' in o:o['contact_frames']=[f+LEAD for f in o['contact_frames']]
+ sc['lead_frames']=LEAD
+ sc.frame_end+=LEAD
+
 def attach(sc):
  import bpy
  guide=bpy.data.texts.new("START HERE • Unit 1")
  guide.write("""DIRECTION    /    SECTION ZERO    /    01     •     THE WORKSHOP
 
-42.133 s   /   30 fps   /   frames 1–1264
+43 s   /   30 fps   /   frames 1–1290
+Music leads for 26 frames. Spoken strips and picture cues share that offset.
+The four tabletop labels rebound three times. The sign settles in two.
+Find each parent’s contact_frames under Custom Properties.
 This file opens at the first paired word landing. Shift + Left returns to frame 1.
 Use the camera view and F12 for final lighting. Solid mode is a layout preview.
 The timeline flags are the starts of the nine recording strips.

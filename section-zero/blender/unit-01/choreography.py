@@ -5,7 +5,7 @@ from studio import *
 from pathlib import Path
 from mathutils import Vector
 from math import pi, sin, cos
-import decor,book,crt,setpiece
+import decor,book,crt,setpiece,lettering,entrance
 def font(family,stem):
  fn=stem+'.ttf'
  for path in (R/'fonts'/fn,Path('/usr/share/fonts/truetype/artifacts')/family/fn):
@@ -30,23 +30,11 @@ def block(label,word,width,face,back,fn,tilt=64):
  child=empty(label+' | profile',parent=group)
  t,(y0,y1)=width_text(label+' | sides',word,(0,0,0),width,back,child,(0,0,0),fn,.072,.012)
  s=t.scale.x
- if word=='ENGLISH':t.data.bevel_depth=.016
- f=text(label+' | enamel',word,(0,0,(.075 if word=='ENGLISH' else .067)*s),1,face,child,(0,0,0),fn,.012,.006)
+ f=text(label+' | enamel',word,(0,0,.067*s),1,face,child,(0,0,0),fn,.012,.006)
  f.scale=t.scale
  child.rotation_euler=(rad(tilt),0,0)
  child.location.z=-y0*sin(rad(tilt))+.085*s*cos(rad(tilt))+.003
  return group
-def fly(o,start,finish,emit_t,land,spin,arc=.78):
- a=Vector(start);b=Vector(finish)
- for u in [0,.15,.35,.50,.72,.88,1]:
-  t=emit_t+(land-emit_t)*u
-  p=a.lerp(b,u);p.z+=4*u*(1-u)*arc
-  if o.name=='B002 | English':p.x+=1.62*(1-u)**1.48*sin(pi*u);p.y-=.32*sin(pi*u)
-  key(o,'location',t,p);key(o,'rotation_euler',t,(rad(-2+2*u),rad(.45*spin*(1-u)),rad(-.5*spin*(1-u))))
- # A fired letter comes to rest on contact. Keep its lane stable through the hold.
- key(o,'location',land+.10,b)
- scale_keys(o,[(emit_t-.04,0),(emit_t,0),(land-(land-emit_t)*.62,.63),(land-.06,1),(land,1)])
- o['arrival_frame']=frame(land)
 def withdraw(o,a,b):
  # Scale into the foot of the title. No backwards tumble into the desk.
  scale_keys(o,[(a,1),(b,0)])
@@ -142,20 +130,20 @@ def tube():
  value(hot.node_tree.nodes['Glow'].inputs[1],[(31.94,2.10),(32.4,.73)])
  scale_keys(lamp,[(28.84,0),(29.26,1),(33.56,1),(34.12,0)])
  area_glow('B007 | Amber spill',(-.62,-.34,2.6),.18,46,[(28.95,0),(29.4,1),(31.94,1),(32.38,0)],'#ffb641',terminal)
- sign=block('B007 | On the back bench','LANGUAGE MODELS',4.48,ivory,mahogany,displayfont,83)
- sign.location=(0,4.22,.552)
- scale_keys(sign,[(30.32,0),(30.81,1),(34.76,1),(35.19,0)])
+ sign=lettering.nameboard(displayfont)
+ entrance.travel(sign,(0,4.22,.552),(0,4.22,.552),906,927,.31,1.0,14,hops=(6,4),acceleration=.023)
+ withdraw(sign,34.76,35.19)
  return terminal
 def concept():
  coll('07  •  B001–03   /   The task')
  words=block('B001 | Words','WORDS',2.79,mint,teal,serif)
- fly(words,(-2.28,1.14,.38),(-2.65,-1.28,.002),1.68,2.26,-8,.73)
+ entrance.travel(words,(-2.65,1.12,.38),(-2.65,-1.28,.002),50,69,.79,1.54,14)
  pulse(words,27.44);withdraw(words,34.36,34.84)
- nums=block('B001 | Numbers','NUMBERS',2.54,ivory,mahogany,serif)
- fly(nums,(3.35,.768,1.24),(.925,.49,.002),2.41,2.94,11,.48)
+ nums=lettering.casting('B001 | Numbers','NUMBERS',displayfont,2.53,.536,'#102946','#F0BE60','#36243A',1.085)
+ entrance.travel(nums,(2.70,.79,1.12),(.925,.49,.002),71,88,.54,2.40,14)
  withdraw(nums,6.48,7.07)
- en=block('B002 | English','ENGLISH',3.05,ivory,mahogany,serif)
- fly(en,(-1.28,.63,.41),(1.18,-1.25,.002),7.25,7.90,-4,.52)
+ en=lettering.casting('B002 | English','ENGLISH',font('lora','Lora_700Bold'),3.04,.554,'#073738','#E4B867','#202836',1.095)
+ entrance.travel(en,(-1.28,.63,.41),(1.18,-1.25,.002),216,238,.42,1.84,21)
  withdraw(en,10.6,11.04)
  # An animated ceramic highlight follows the recorded word “numbers”.
  glaze=gold.copy();glaze.name='B007 | Numeral glint'
@@ -170,17 +158,17 @@ def concept():
  curveval.inputs[3].default_value=2.6;curveval.inputs[4].default_value=.36
  l(curveval.outputs[0],n['Bounce'].inputs[1])
  count=block('B003 | First numbers','1, 2, 3…',2.54,glaze,mahogany,serif)
- fly(count,(3.32,.76,1.25),(.925,.49,.004),11.02,11.63,8,.42)
+ entrance.travel(count,(2.70,.79,1.12),(.925,.49,.004),332,349,.54,2.40,14)
  withdraw(count,34.36,34.84)
  # a single hand-drawn swash in 3D
  arrow=empty('B003 | Curl')
  pts=[(-1.09,-1.12,.091),(-.60,-.94,.13),(-.11,-1.36,.10),(-.32,-1.62,.095),(-.64,-1.26,.156),(-.46,-.86,.152),(-.16,-.63,.152),(.13,-.39,.146)]
  body=curve('From words to numbers',pts,.059,mat('Arrow | malachite','#11836e'),arrow,True)
- key(body.data,'bevel_factor_end',10.94,0.0);key(body.data,'bevel_factor_end',11.68,1.)
- key(body.data,'bevel_factor_start',12.1,0.0);key(body.data,'bevel_factor_start',12.55,1.)
+ key(body.data,'bevel_factor_end',10.94,0.0);key(body.data,'bevel_factor_end',11.60,1.)
+ key(body.data,'bevel_factor_start',12.24,0.0);key(body.data,'bevel_factor_start',12.55,1.)
  tip=h.mesh('Direction | head',[(-.191,-.1,0),(.191,-.1,0),(0,.24,0),(-.191,-.1,.052),(.191,-.1,.052),(0,.24,.052)],[(2,1,0),(3,4,5),(0,1,4,3),(1,2,5,4),(2,0,3,5)],pts[-1],body.data.materials[0],arrow,(0,0,rad(-47)))
  bevelobj(tip,.018)
- scale_keys(tip,[(11.55,0),(11.68,1),(12.46,1),(12.6,0)])
+ scale_keys(tip,[(11.48,0),(11.60,1),(12.46,1),(12.6,0)])
  return words
 def writing():
  coll('08  •  B004–06   /   Where to begin')
