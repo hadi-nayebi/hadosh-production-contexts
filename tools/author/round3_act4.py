@@ -31,8 +31,8 @@ def XY(year): return X17 + (year - 2017)*(X26 - X17)/9.0
 RIVER_Y = 9.0
 R = [880, 330, -90]                      # round 19: the token cloud (round3_act1.py), where the film's first token came from
 CBASE = [R[0] - 20.0, round(R[1] + (0.2 - 2.75)*21.0, 1), R[2] + 40.0]   # a point of its flat base, toward the camera
-OPEN = add(R, [-40.0, -105.0, 200.0])    # round 19: the last camera place, under the cloud looking up at its base, 230 m from its centre
-LTOK = add(OPEN, mul(sub(CBASE, OPEN), 42.0/math.dist(CBASE, OPEN)))   # the last token comes to rest 42 m in front of the lens, as the first did
+OPEN = add(R, [-40.0, -150.0, 380.0])    # round 19 second preview (r19/prev2 125-133 s: from 230 m the cloud filled the frame as a blurred band behind the question): 410 m out, so the whole cloud stands in the frame's upper half, the token under it at the centre and the question below it over the dark city
+LTOK = add(OPEN, mul(sub(CBASE, OPEN), 130.0/math.dist(CBASE, OPEN)))   # the last token comes to rest 130 m in front of the lens, on the line to the cloud's base (drawn 3 times larger than the swarm's motes, so it reads at that distance)
 
 # ---------------- camera ----------------
 cam = world['camera']; pos, tgt = cam['pos'], cam['target']
@@ -111,7 +111,7 @@ riv['gain'] = riv['gain'] + [["@series.In", 0.4], ["@series.predicting", 0.8, "i
 riv['gain_why'] += "; act 4: seen from 1.2 km it is drawn twice as bright while it stands for the series' time line, then quietens for the last question"
 
 # ---------------- the last token ----------------
-last = {"id": "last", "count": 1, "color": "#f2a64a", "hot": "#ffcf7a", "size": 0.8, "streak": 0.12, "maxStreak": 5, "gain": 0.65,
+last = {"id": "last", "count": 1, "color": "#f2a64a", "hot": "#ffcf7a", "size": 2.4, "streak": 0.12, "maxStreak": 5, "gain": 0.65,
   "why": "the film's first token again: one amber mote, alone, where the film began",
   "start": {"kind": "ball", "center": CBASE, "radius": 0.1, "alpha": 0}, "t0": round(s('simple', 'And') - 1.0, 2),
   "flock": next(p for p in world['populations'] if p['id'] == 'amber')['flock'],
@@ -296,7 +296,7 @@ Q = "How could a computer turn a word into numbers, and still keep its meaning?"
 qw = Q.split(); spoken = [w['w'] for w in LT['question']['words']]
 assert [nrm(w) for w in qw] == [nrm(w) for w in spoken], (qw, spoken)
 qt = [round(LT['question']['at'] - LT['question']['s0'] + w['s'], 3) for w in LT['question']['words']]
-kids.append({"type": "text", "id": "q", "tier": "titleL", "at": [960, 175], "text": Q, "words": [{"text": w, "t": t} for w, t in zip(qw, qt)], "wrap": 1500, "style": {"align": "center"},
+kids.append({"type": "text", "id": "q", "tier": "titleL", "at": [960, 690], "text": Q, "words": [{"text": w, "t": t} for w, t in zip(qw, qt)], "wrap": 1500, "style": {"align": "center"},
              "in": {"at": "@question.how", "dur": "std", "preset": "rise"}, "out": {"at": END - 0.5, "dur": 0.5}, "backing": {"fill": "rgba(6,8,14,0.62)", "pad": [30, 16], "feather": 22},
              "why": "S29: the next film's question, each word as it is spoken, top centre above the token: it is the one thing left in the frame"})
 kids.append({"type": "pin", "id": "lastword", "at3d": {"pop": "last", "phase": "p", "k": 0}, "in": {"at": "@question.word", "dur": "std", "preset": "fade"}, "out": {"at": END - 0.5, "dur": 0.5},

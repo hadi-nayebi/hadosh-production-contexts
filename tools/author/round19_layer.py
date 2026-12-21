@@ -184,9 +184,15 @@ key(P_, "@power.energy:end", ST_P, "glide", "dolly", [784.3, 6.0, -20.5]); key(G
 _ta, _tb = a2, T("@power.energy:end"); key(G_, round(_ta + 0.15*(_tb - _ta), 3), [784.3, 6.0, -20.5], "sine")   # the look stays on the shop until the camera is back, then turns west along the street
 key(P_, "@stream.intelligence", RN_P, "sine"); key(G_, "@stream.intelligence", RN_T, "sine")
 key(P_, "@humanity:end", WIDE_P, "sine"); key(G_, "@humanity:end", WIDE_T, "sine")
-key(P_, "@think:end", add(WIDE_P, [0, -10, -60]), "sine"); key(G_, "@think:end", WIDE_T, "sine")
-key(P_, "@minds.physical:end", add(WIDE_P, [-70, -10, -90]), "sine"); key(G_, "@minds.physical:end", add(WIDE_T, [-90, 0, 0]), "sine")
-key(P_, "@minds:end", add(WIDE_P, [70, -10, -120]), "sine"); key(G_, "@minds:end", add(WIDE_T, [90, 0, 0]), "sine")
+def orbit(deg, dr):   # WIDE_P turned deg degrees about the wide's target (vertical axis), dr metres nearer
+    a = math.radians(deg); v = [WIDE_P[0] - WIDE_T[0], WIDE_P[2] - WIDE_T[2]]; L = math.hypot(*v); k = (L - dr)/L
+    return [WIDE_T[0] + k*(v[0]*math.cos(a) - v[1]*math.sin(a)), WIDE_P[1] - dr*0.3, WIDE_T[2] + k*(v[0]*math.sin(a) + v[1]*math.cos(a))]
+# round 19 second preview (r19/prev2 68-77 s: a 60 m push over 1.5 km read as a still frame for 4 s): one slow orbit about the city's
+# middle, 12 degrees toward the west over 'Think about it' and the industrial line, easing back 100 m, so the near blocks slide past the far ones
+# (parallax) the whole time, and the plant and the cloud stay in the frame
+key(P_, "@think:end", orbit(4, -30), "sine"); key(G_, "@think:end", WIDE_T, "sine")
+key(P_, "@minds.physical:end", orbit(8, -65), "sine"); key(G_, "@minds.physical:end", WIDE_T, "sine")
+key(P_, "@minds:end", orbit(12, -100), "sine"); key(G_, "@minds:end", WIDE_T, "sine")
 # 3. act 2 to act 3: from the wide, one orbit-dolly about the 2017 paper, west along the avenue (the trail back), down and through the 2017
 #    window into the study, landing as the paper's title is said (was a cut to an aerial at 2019)
 drop(P_, T("@minds:end") + 0.01, T("@begin.Need:end") - 0.01); drop(G_, T("@minds:end") + 0.01, T("@begin.Need:end") + 0.01)
@@ -196,8 +202,8 @@ _ta, _tb = T("@minds:end"), T("@begin.Need:end+0.5"); key(G_, round(_ta + 0.6*(_
 drop(P_, T("@named:end+4.3") + 0.01, 1e9); drop(G_, T("@named:end+4.3") + 0.01, 1e9)
 key(P_, "@along.intuitive", [-60.0, 300.0, 380.0], "sine", "dolly"); key(G_, "@along.intuitive", [160.0, 9.0, -60.0], "sine")   # round 19: sine, not glide (the glide front-loaded the climb: 1.04 of its depth a second at 114.6 s)
 # 5. the end: up into the cloud's base, where one token falls out of it toward the camera (was a cut back to the sky)
-OPEN = add(R, [-40.0, -105.0, 200.0]); CB = [R[0] - 20.0, round(R[1] + (0.2 - 2.75)*21.0, 1), R[2] + 40.0]
-LT = add(OPEN, [(CB[i] - OPEN[i])*42.0/math.dist(CB, OPEN) for i in range(3)])
+OPEN = add(R, [-40.0, -150.0, 380.0]); CB = [R[0] - 20.0, round(R[1] + (0.2 - 2.75)*21.0, 1), R[2] + 40.0]   # the same places as round3_act4.py
+LT = add(OPEN, [(CB[i] - OPEN[i])*130.0/math.dist(CB, OPEN) for i in range(3)])
 # round 19 preview (the swing from the avenue to the cloud turned at 76 degrees a second): first the look turns right and up to the
 # token under the cloud while the camera only rises a little ('how to live through it'), then the camera dollies straight in along
 # that look as the question begins, arriving at the opening's framing 2.6 s into it (under 0.8 of its depth a second)

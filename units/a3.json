@@ -11,35 +11,13 @@
    "type": "pin",
    "id": "grail",
    "at3d": [
-    [
-     0,
-     [
-      -299.662,
-      6.563,
-      -29.445
-     ]
-    ],
-    [
-     102.765,
-     [
-      -299.662,
-      6.563,
-      -29.445
-     ]
-    ],
-    [
-     103.665,
-     [
-      -299.662,
-      12.963,
-      -28.945
-     ],
-     "inout"
-    ]
+    -299.662,
+    6.563,
+    -29.445
    ],
    "scaleWithDepth": 6.0,
    "out": {
-    "at": "@named.The",
+    "at": "@named.ChatGPT-0.4",
     "dur": "quick"
    },
    "pinned": [
@@ -121,31 +99,9 @@
    "type": "pin",
    "id": "once",
    "at3d": [
-    [
-     0,
-     [
-      -301.225,
-      4.824,
-      -29.445
-     ]
-    ],
-    [
-     102.765,
-     [
-      -301.225,
-      4.824,
-      -29.445
-     ]
-    ],
-    [
-     103.665,
-     [
-      -301.225,
-      11.224,
-      -28.945
-     ],
-     "inout"
-    ]
+    -301.225,
+    4.824,
+    -29.445
    ],
    "scaleWithDepth": 6.0,
    "out": {
@@ -223,35 +179,13 @@
    "type": "pin",
    "id": "attA",
    "at3d": [
-    [
-     0,
-     [
-      -301.225,
-      4.824,
-      -29.445
-     ]
-    ],
-    [
-     102.765,
-     [
-      -301.225,
-      4.824,
-      -29.445
-     ]
-    ],
-    [
-     103.665,
-     [
-      -301.225,
-      11.224,
-      -28.945
-     ],
-     "inout"
-    ]
+    -301.225,
+    4.824,
+    -29.445
    ],
    "scaleWithDepth": 6.0,
    "out": {
-    "at": "@named.The",
+    "at": "@named.ChatGPT-0.4",
     "dur": "quick"
    },
    "pinned": [
@@ -544,8 +478,8 @@
    "id": "tfname",
    "at3d": [
     -299.662,
-    5.35,
-    -29.49
+    3.611,
+    -29.445
    ],
    "scaleWithDepth": 8.0,
    "out": {
@@ -593,7 +527,7 @@
      "wrap": 900
     }
    ],
-   "why": "S24: the model's name, as it is said, in amber ink (it is the token machine); round 17 review N3: it has gone before 'The T in ChatGPT' writes the name over the same spot (written in ink on the paper's first sheet, under the pages)"
+   "why": "S24: the model's name, as it is said, in amber ink (it is the token machine); round 17 review N3: it has gone before 'The T in ChatGPT' writes the name over the same spot (written in ink on the paper's page 1)"
   },
   {
    "type": "group",

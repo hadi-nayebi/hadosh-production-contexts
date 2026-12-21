@@ -351,11 +351,11 @@ a1 = {"type": "group", "id": "a1", "chapter": "Scale", "time": [0, "@where:end"]
                   "why": "the same soft backing as the name it replaces, so the swarm's top edge never shows through the words"}]),
     label("a1-people", "must", unproject(C6, T6, 470, 90, project(C6, T6, CREAM)[2]), "usable public text written by people", "@howmuch.usable", "@howmuch:end", "S6: names the cream swarm beside it, to its right (round 6 stills: placed above it, the swarm gathers onto the words, because the swarm settles 300 px under the frame top and is about 400 px tall). The right third is the one region no rising mote crosses: the motes climb from the windows lower right toward the swarm's centre, left of x 1000 above y 400; two short centred lines keep the block 270 px tall",
           extra=[{"type": "text", "tier": "source", "at": [0, 146], "text": "≈ 300 trillion tokens", "in": {"at": "@howmuch.three", "dur": "std", "preset": "fade"}, "why": "written as the number is said (round 8, r7 review note 2: on 'estimated' it came about 1 s before the number)"}]),
-    label("a1-10x", "amber", [round(ac[0] - side_a/2 - 4, 1), round(ac[1] + side_a/4, 1), round(ac[2] + side_a/2, 1)], "more than 10× that, every month", "@tenfold.ten", "@again.again#2:end-0.4", "S9: the multiple the narration says ('more than ten times that'), over the cube that is filling"),
+    label("a1-10x", "amber", [round(ac[0], 1), round(ac[1] - side_a/2 - 6, 1), round(ac[2] + side_a/2, 1)], "more than 10× that, every month", "@tenfold.ten", "@again.again#2:end-0.4", "S9: the multiple the narration says ('more than ten times that'), over the cube that is filling"),
     ]}
 for c_ in a1["children"]:
-    if c_["id"] == "a1-10x":   # round 19 preview (r19/prev 31-35 s: over the cube's top the rising band crossed it): left of the cube, right-aligned, where "about a tenth" stood
-        c_["pinned"][0]["style"] = {"align": "right"}; c_["pinned"][0]["at"] = [-40, 0]
+    if c_["id"] == "a1-10x":   # round 19 previews (over the cube's top the rising band crossed it; left of it, it ran off the frame): centred under the cube, where the band has already left
+        c_["pinned"][0]["style"] = {"align": "center"}; c_["pinned"][0]["at"] = [0, 60]
     if c_["id"] == "a1-people":   # 'public text' / 'written by people' and '≈ 300 trillion tokens' / '(an estimate)': the engine wraps between words, so the words are listed
         for tx_, wrap_ in ((c_["pinned"][0], 640), (c_["pinned"][1], 520)):   # round 19: '(an estimate)' removed (Hadi Dec 21: no side notes; the narration says 'estimated')
             tx_["wrap"] = wrap_; tx_["words"] = [{"text": w_, "t": -1e9} for w_ in tx_["text"].split()]
@@ -377,12 +377,14 @@ WRITING = [("Dear Maria, thank you!", 480, 620), ("Chapter One. It rained.", 144
 _w0 = cue_t('howmuch', 'text') - 0.35; _w1 = cue_t('howmuch', 'estimated')
 for i_, (txt_, sx_, sy_) in enumerate(WRITING):
     t_in = round(_w0 + 0.32*i_, 3); t_end = round(t_in + 1.45, 3)
-    # round 19: the camera is 500 m out (it was 180), so each line starts over the windows at their own depth and rises 60% of the way
-    # into the cream cloud over 2.2 s, fading over its last 0.6 s (Hadi, Dec 21: the words go up into the cloud)
+    # round 19: the camera is 500 m out (it was 180). Second preview (r19/prev2 20-23 s): lines converging from two columns crossed each
+    # other, so every line now rises on one vertical path, straight up from the windows under the cream cloud into it, at an even speed
+    # (linear: a steady current), 0.32 s apart, so consecutive lines are about 95 px apart and never touch; each fades as it enters the cloud
     t_end = round(t_in + 2.2, 3)
-    p0 = r1(unproject(C6, T6, sx_, sy_, 500.0)); pT = add(CREAM, [(-6 + 12*(i_ % 4)/3), (-3 + 6*(i_ // 4)), 0]); p1 = r1([p0[j] + 0.6*(pT[j] - p0[j]) for j in range(3)])
-    a1["children"].append({"type": "pin", "id": "wr%d" % i_, "at3d": [[0, p0], [t_in, p0], [t_end, p1, "out"]], "scaleWithDepth": 500.0,
-      "in": {"at": t_in, "dur": 0.3, "preset": "fade"}, "out": {"at": round(t_in + 1.6, 3), "dur": 0.6},
+    _cx, _cy = project(C6, T6, CREAM)[0], project(C6, T6, CREAM)[1]
+    p0 = r1(unproject(C6, T6, _cx, 960, 500.0)); p1 = r1(unproject(C6, T6, _cx, _cy + 40, 500.0))
+    a1["children"].append({"type": "pin", "id": "wr%d" % i_, "at3d": [[0, p0], [t_in, p0], [t_end, p1, "linear"]], "scaleWithDepth": 500.0,
+      "in": {"at": t_in, "dur": 0.3, "preset": "fade"}, "out": {"at": round(t_in + 1.7, 3), "dur": 0.5},
       "pinned": [{"type": "text", "tier": "hand", "at": [0, 0], "text": txt_, "texture": True, "style": {"align": "center"}}],
       "why": "beat 7: one line of people's writing lifts from the windows where it was written toward the place where people's text gathers; beat 8: it is counted on the way (it fades as its grains appear there)"})
 a1["children"].append(label("a1-tenth", "must", [round(ac[0] - side_a/2 - 4, 1), round(_bot + BAND_H/2, 1), round(ac[2] + side_a/2, 1)], "about a tenth", "@tenth.tenth+0.5", "@tenfold",

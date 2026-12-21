@@ -73,10 +73,11 @@ def flip_tracks(base, events):
         op += ([[round(t + 0.55, 3), 1], [round(t + FLIP_T, 3), 0, "in"]] if go_up else [[round(t, 3), 0], [round(t + 0.35, 3), 1, "out"]])
     return at, op
 PAGES = {   # front to back: the title page, then three blank pages, then the sheet in the render itself
-  "title": (0.06, "title_2017", [("@hope.understand-0.9", True)],   # round 19 preview (r19/prev 93-96 s): the title page came back down for the team and lifted again, so the pages flipped title, line, title, line; it now lifts once and the team line is told on page 1 (the blank appears after the sentence on "attention")
+  "title": (0.06, "title_2017", [("@hope.understand-0.5", True)],   # round 19 second preview (r19/prev2 86 s: a blank sheet showed for a second before the sentence): lifts 0.5 s before "understand", as the sentence starts; round 19 preview (r19/prev 93-96 s): the title page came back down for the team and lifted again, so the pages flipped title, line, title, line; it now lifts once and the team line is told on page 1 (the blank appears after the sentence on "attention")
  
             "the paper's first page (its title, authors, abstract): read as it is named; it lifts during 'People had long hoped', ending as the page under it is written on (round 8, r7 review B1: a lift at the line's start showed a blank page for 1.5 s), comes back down for 'A team at Google built...' (the team and its idea are on it) and lifts again for 'look back'"),
-  "p1": (0.05, "page_2017", [("@named.The", True)], "page 1: the hope (understand and translate) at the top, then, under it, the way in (predict the next word) and, after the title page has come and gone for the team, the same sentence looking back (round 9, r8 review B1: one sentence per page turned the page on every line; now lines gather on one page and it turns only when the idea changes, at 'Try it')"),
+  "p1": (0.05, "page_2017", [],   # round 19 preview (r19/prev 103-109 s: on "The Transformer" page 1 lifted to a blank sheet with one small word): page 1 stays, so the sentence and its arcs stay beside the model forming on the desk, and the name is written under them
+  "page 1: the hope (understand and translate) at the top, then, under it, the way in (predict the next word) and, after the title page has come and gone for the team, the same sentence looking back (round 9, r8 review B1: one sentence per page turned the page on every line; now lines gather on one page and it turns only when the idea changes, at 'Try it')"),
   "p4": (0.012, "page_2017", [], "round 15 (stills at 111 s: with the engine's room plate stepped aside for the rendered study, the last sheet, where the translation and the Transformer are written, was the render's own sheet, so the stage grade turned it grey and it read as part of the room, not the page): the last page is the paper plate again, a figure like the pages above it, at full cream"),
 }
 POFF = {}
@@ -124,16 +125,16 @@ def river_paths(born):
     for yk, n in enumerate(PER_YEAR):
         year = 2017 + yk
         for j in range(n):
-            oz, oy = ring(i)
+            oz, oy = ring(i); oz = abs(oz)   # round 19 second preview (r19/prev2 112-116 s): tributaries from the north face crossed the street's power line (north curb, z -16); every lane now lies on the river's south half and every tributary comes from the south face, so none crosses the wire
             if year == 2017:
                 if born:
-                    pts = [[STACK_C[0], 5.7, STACK_C[2]], [STACK_C[0] - 0.6, 8.0, STACK_C[2] + 2.0], [X17 + 2.0, 7.4, GLASS_Z + 0.5], [X17 + 16, 7.5, -10.0], [X17 + 45, RIVER_Y + oy, oz]]
+                    pts = [[STACK_C[0], 5.7, STACK_C[2]], [STACK_C[0] - 0.6, 8.0, STACK_C[2] + 2.0], [X17 + 2.0, 7.4, GLASS_Z + 0.5], [X17 + 10, 13.0, -16.0], [X17 + 22, 9.0, -6.0], [X17 + 45, RIVER_Y + oy, oz]]   # round 19: it arches 4.5 m over the street's power line (the wire at 8.5 m on the north curb) on its way to the river, so it passes over the current, not through it
                     why = "the first thread: born at the Transformer on the desk, it rises under the ceiling, leaves through the top of the 2017 window and turns east into the avenue"
                 else:
-                    pts = [[X17 + 2.0, 7.4, GLASS_Z + 0.5], [X17 + 16, 7.5, -10.0], [X17 + 45, RIVER_Y + oy, oz]]
+                    pts = [[X17 + 2.0, 7.4, GLASS_Z + 0.5], [X17 + 10, 13.0, -16.0], [X17 + 22, 9.0, -6.0], [X17 + 45, RIVER_Y + oy, oz]]
                     why = "the first thread: out of the 2017 window, east along the avenue"
             else:
-                side = 1 if oz >= 0 else -1                    # round 19 preview (r19/prev 116 s: a north window joined a lane on the river's south edge and crossed it): a tributary comes from the face of the avenue on its own lane's side, so it joins the river's edge without crossing it
+                side = 1                    # (see above) round 19 preview (r19/prev 116 s: a north window joined a lane on the river's south edge and crossed it): a tributary comes from the face of the avenue on its own lane's side, so it joins the river's edge without crossing it
                 sx = XY(year) + (-30 + 60*(j + 0.5)/n)          # spread evenly across the year's 111 m
                 sy = 8.0 + 10.0*((j*0.618) % 1.0)               # window heights by the golden ratio: even, not random
                 src = [sx, sy, side*20.5]
@@ -211,7 +212,7 @@ kids.append(ppin("grail", "p1", (0, -300), [words_node("ink", typed("The cat sat
    "why": "the goal not yet reached, in the film's own sign for a missing word: the underlined blank (r7 review B6: 'in French: …' read as an unfilled placeholder)"},
   {"type": "rect", "box": [10, 90, 150, 6], "radius": 3, "fill": INK_A, "in": {"at": "@hope.translate+0.2", "dur": "std", "preset": "fade"},
    "why": "the blank where the French will go, the same amber underline as the blanks on pages 2 and 3"}],
-  "@named.The", "S19: an English sentence (understand) and the empty place where its French should be (translate): the goal, not yet reached; the same sentence is translated in S23"))
+  "@named.ChatGPT-0.4", "S19: an English sentence (understand) and the empty place where its French should be (translate): the goal, not yet reached; the same sentence is translated in S23"))
 
 # S22 and S29: attention, drawn on the page: one arc from the blank back to every earlier word, then an even stream of beads along
 # every arc from the word to the blank, on one phase grid. An arc's width and its number of beads are that word's weight. The weights
@@ -266,7 +267,7 @@ kids.append(ppin("attA", "p1", (x0A, YS1), [
   arcs_node(layA, bA - x0A, A_wts, s('lookback', 'learn'), s('lookback', 'mattered'),
             "S22: on 'look back' the blank looks back at every earlier word (the arcs are drawn from it); on 'mattered most' they part: 'time' and 'Once' carry the most"),
   ],   # round 19 (Hadi Dec 21: no side notes): the "an illustration · a thicker line" note is gone
-  "@named.The", "S22: the same sentence, now whole, and the blank after it; arcs from each earlier word into the blank, widest from the words that matter most; it lifts away with its page on 'Try it'",
+  "@named.ChatGPT-0.4", "S22: the same sentence, now whole, and the blank after it; arcs from each earlier word into the blank, widest from the words that matter most; it lifts away with its page on 'Try it'",
   t_in="@team.attention"))
 # round 19: the boat and horse example is cut (Hadi, Dec 21: no build-up, the delivery and the pause did not work; plan/TRANSCRIPT-r19.md)
 # N30 removed in round 16: the translation-score page went with its line ('Tested on translation, it set new records.' is not in script v6;
@@ -486,7 +487,7 @@ _hl = plate_pt(810.2, 282, 0.065)    # 'Attention' in the title (Liberation Seri
 _k = PM*FP                            # screen px per render px at the reading distance
 # round 19: the title page no longer comes back for the team, so the wash over "Attention" on it is gone
 # S24: the name, written in amber ink on the sheet under the pages as it is said (sized for the step back to 8 m)
-kids.append(ppin("tfname", "base", (0, 0), [wash(round(-tw('Transformer')/2, 1), tw('Transformer'), round(s('named', 'transformer'), 3)),
+kids.append(ppin("tfname", "p1", (0, 430), [wash(round(-tw('Transformer')/2, 1), tw('Transformer'), round(s('named', 'transformer'), 3)),
   {"type": "text", "tier": "ink", "color": INK_A, "at": [0, 0], "text": "Transformer", "words": [{"text": "Transformer", "t": round(s('named', 'transformer'), 3)}], "wrap": 900}],
   "@named.the#2-0.2", "S24: the model's name, as it is said, in amber ink (it is the token machine); round 17 review N3: it has gone before 'The T in ChatGPT' writes the name over the same spot", ref=8.0))
 # S25: the T in ChatGPT, on the 2017 window's glass, seen from the street
