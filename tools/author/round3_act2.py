@@ -270,8 +270,8 @@ def geo_move(ra, rb, pA, gA, pB, gB):
         lbl = round(ta + (tb - ta)*k/n, 3)   # film time from the word refs (the authoring re-runs when the take changes)
         key(pos, lbl, pp if k < n else pB, "linear"); key(tgt, lbl, gg if k < n else gB, "linear")
 geo_move("@hours:start-0.1", "@hours:end+0.4", add(P(2), [0, 0, -0.2]), T(2), WIDE_F, WIDE_FT)
-key(pos, "@billions:end-0.55", add(WIDE_F, [0, 0, -0.6]), "sine"); key(tgt, "@billions:end-0.55", WIDE_FT, "sine")
-geo_move("@billions:end-0.55", "@lang.written+0.25", add(WIDE_F, [0, 0, -0.6]), WIDE_FT, P(3), T(3))
+key(pos, "@billions:end-0.9", add(WIDE_F, [0, 0, -0.6]), "sine"); key(tgt, "@billions:end-0.9", WIDE_FT, "sine")
+geo_move("@billions:end-0.9", "@lang.written+0.25", add(WIDE_F, [0, 0, -0.6]), WIDE_FT, P(3), T(3))
 # round 7 (review B3: the old pull-back ended looking east, so the factory that 'one current could run' was never in frame).
 # Electricity is shown as the avenue: its street lights are the grid, and they run west, out of the lit street, to the old factory
 # district on the horizon. The camera leaves the last shop by flying back along the avenue: it steps out to the avenue's middle
