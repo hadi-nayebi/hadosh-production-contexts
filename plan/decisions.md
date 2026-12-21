@@ -50,3 +50,16 @@ Each line: date, round, decision, reason. The full reasoning for every visual ch
 - **Study.** One page turn per line, no repeated pages, no caption.
 - **City edges.** Rim light on rooflines and corners, a roof/wall tonal step, contact shadows, about 30% of windows lit.
 - **Stillness.** Every hold is a slow drift; the end card is 2.5 s.
+
+### Round 19: what the three motion previews found, and what was decided (Dec 21, 20:30-22:20 UTC)
+Each preview was the whole film at 10 fps with no painted city, read as a 1 frame/s contact sheet plus full-size frames at every doubt.
+- Rain from the cloud ended at the shop windows and swooped across the neighbouring glass and the jobs written there: every stream now falls straight down onto a roof (four onto the shops' building, one onto each building under the cloud). Tokens come from the sky, current at street level.
+- "The electron stream" was said over a foggy facade and the wide held a single wire for 7 s with the plant and the cloud cut off: the pull-back now starts on "One stream does all of this", stands over the street looking west along the poles on "electron stream", rises to the cloud's base and its rain on "token stream", and reaches a frame holding the plant (left) and the cloud (right) on "And so humanity", then orbits 12 degrees west while the two eras are named.
+- The title page came down again for "a team at Google" (pages flipped title, line, title, line): it lifts once; page 1 keeps the whole thread (the hope, the guess, attention, then "Transformer" and "ChatGPT" written under it) as the camera backs out.
+- Tributaries of the river crossed the river and the street's power line: each new lane lies south of every older one and comes from the south face; the first thread arches 4.5 m over the wire.
+- People's writing rose toward a cloud 1,000 px above the frame and, later, crossed itself: the camera stands 500 m out so the windows, the cream cloud and the month's cloud share the frame, and the lines rise one above the other in a single column into the cream cloud at an even speed.
+- The number formed above the frame's top: the look rises to the cloud's middle as "quadrillion" is said.
+- Captions crossed by streams ("more than 10x", "how to use it"): moved under the cube and to the screen's top centre.
+- The end held a still cloud for 3 s after the question faded, and the question sat on the blurred cloud: the camera ends 410 m out with the whole cloud above the token, the question in two lines under it and "Next" under that, all on screen to the last frame while the camera keeps pushing in.
+- The camera came to rest at every key (each segment eased on its own): keys where the move goes on within 60 degrees are passed through at matched speed (tools/author/camsmooth.py); the cloud's breath was keyed at its mid-swell and paused there (now keyed at crest and trough). tools/qa/stopstart_json.py checks camera rests, plate keys and swarm steps from the JSON: 0 failures.
+- The v7 take (Codex, s-claude-q4-010) replaced the bridge: 2:19 of narration, no gap over 0.8 s (reviews/r19-pauses.md); film 2:24.
