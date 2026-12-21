@@ -1,0 +1,430 @@
+[
+ {
+  "id": "U3-S1",
+  "pdf_unit": "U3",
+  "beats": [
+   {
+    "id": "B022",
+    "title": "A place for galleon",
+    "purpose": "A place for galleon — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+    "motifs": [
+     "M05"
+    ],
+    "written": {
+     "narration": "Think about the galleon. On our line, we had a place for it among the larger boats. Where could we move it to show its history?",
+     "caption": "Think about the galleon. On our line, we had a place for it among the larger boats. Where could we move it to show its history?",
+     "on_screen_text": [
+      "Size"
+     ],
+     "on_screen_text_note": "draft: needs Hadi - read from the cut frames"
+    },
+    "visual": {
+     "notes": "Isolate the ceramic galleon at the large end of the horizontal size line. Keep its width position fixed while the question points toward the available depth.",
+     "layers": [
+      {
+       "layer": "two-numbers",
+       "why": "canoe and yacht step aside so only the galleon is discussed",
+       "props": [
+        "vessels"
+       ]
+      },
+      {
+       "layer": "two-numbers",
+       "why": "the horizontal axis is named Size",
+       "props": [
+        "plane-labels/label-size"
+       ]
+      },
+      {
+       "layer": "two-numbers",
+       "why": "the galleon's size is traced, then a dashed column shows every place with that same size",
+       "props": [
+        "plane-marks/size-axis-galleon",
+        "plane-marks/size-column-*"
+       ]
+      },
+      {
+       "layer": "two-numbers",
+       "why": "the galleon circles its place among the larger boats inside an amber ring drawn with it (Hadi 03:41; P122 100x40 px orbit, 1.72 s, readable on a phone)",
+       "props": [
+        "galleon",
+        "plane-marks/galleon-circle"
+       ]
+      }
+     ],
+     "keep_legacy_picture": true,
+     "keep_reason": "Legacy picture compared with U3 v5 P4-P5 (approved PDF panels are frames of our own player, VISUAL_NARRATION appendix): low oblique camera locked; canoe, yacht and readout fade, galleon alone at the right end of the teal line beside \"Size\", brown loop around its base; dashed teal vertical guide through the galleon on \"show its history\". Kept: no TARGET item for this beat in the approved panel text; G6 frames in hidden_files/video_build/evidence/B022/ (G6 start+0.3 / mid / end-0.3) checked by eye against the panel by W7 before landing.",
+     "keep_panels": "U3 v5 P4-P5"
+    },
+    "audio": {
+     "voice": "clean voice-only file(s), one per line: assets/voice/lines/B022_think-about-the-galleon.wav",
+     "music": "the real score (assets/audio/score/workshop-score.mp3); no stand-in beds",
+     "sfx": [],
+     "sfx_note": "no sound effects (Hadi, 2026-12-10)",
+     "clips": [
+      "voice-022"
+     ]
+    },
+    "status": "built in system (batch 5, section-zero-b001-025.json; awaiting Hadi review)",
+    "timing": {
+     "src": [
+      139.32815,
+      147.06115
+     ],
+     "pause_after_s": 0.6,
+     "follow": {
+      "clip_id": "voice-022",
+      "tail_s": 1.175
+     }
+    },
+    "src": "plans/context/units/unit-03/TRANSCRIPT_LOCKED.md#B022",
+    "clips": [
+     {
+      "id": "voice-022",
+      "asset": "line-b022",
+      "why": "Voices (J0128): Hadi take of unchanged wording (default, mixed mode); Ravi take length-matched ±3% for Ravi-only mode. B022 Ravi placeholder take (tts speed 117, 5.3 syl/s), speech onset 131.795 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS.",
+      "gain": 0.871,
+      "voices": {
+       "hadi_held": "line-b022",
+       "ravi": {
+        "asset": "ravi-b022",
+        "gain": 0.7674,
+        "fadeIn": 0.01,
+        "fadeOut": 0.02,
+        "fadeCurve": "linear"
+       },
+       "previous": null
+      },
+      "voices_why": "Hadi 2026-12-11 02:32: iterated part plays Ravi until final clone swap",
+      "at": 0.288,
+      "markers": [
+       {
+        "id": "B022.w01",
+        "word": "Think",
+        "offset_s": 0.0
+       },
+       {
+        "id": "B022.w02",
+        "word": "about",
+        "offset_s": 0.13
+       },
+       {
+        "id": "B022.w03",
+        "word": "the",
+        "offset_s": 0.33
+       },
+       {
+        "id": "B022.w04",
+        "word": "galleon.",
+        "offset_s": 0.49
+       },
+       {
+        "id": "B022.w05",
+        "word": "On",
+        "offset_s": 1.43
+       },
+       {
+        "id": "B022.w06",
+        "word": "our",
+        "offset_s": 1.45
+       },
+       {
+        "id": "B022.w07",
+        "word": "line,",
+        "offset_s": 1.57
+       },
+       {
+        "id": "B022.w08",
+        "word": "we",
+        "offset_s": 1.81
+       },
+       {
+        "id": "B022.w09",
+        "word": "had",
+        "offset_s": 2.25
+       },
+       {
+        "id": "B022.w10",
+        "word": "a",
+        "offset_s": 2.37
+       },
+       {
+        "id": "B022.w11",
+        "word": "place",
+        "offset_s": 2.43
+       },
+       {
+        "id": "B022.w12",
+        "word": "for",
+        "offset_s": 2.65
+       },
+       {
+        "id": "B022.w13",
+        "word": "it",
+        "offset_s": 2.87
+       },
+       {
+        "id": "B022.w14",
+        "word": "among",
+        "offset_s": 3.01
+       },
+       {
+        "id": "B022.w15",
+        "word": "the",
+        "offset_s": 3.17
+       },
+       {
+        "id": "B022.w16",
+        "word": "larger",
+        "offset_s": 3.47
+       },
+       {
+        "id": "B022.w17",
+        "word": "boats.",
+        "offset_s": 3.65
+       },
+       {
+        "id": "B022.w18",
+        "word": "Where",
+        "offset_s": 4.59
+       },
+       {
+        "id": "B022.w19",
+        "word": "could",
+        "offset_s": 4.67
+       },
+       {
+        "id": "B022.w20",
+        "word": "we",
+        "offset_s": 4.81
+       },
+       {
+        "id": "B022.w21",
+        "word": "move",
+        "offset_s": 4.93
+       },
+       {
+        "id": "B022.w22",
+        "word": "it",
+        "offset_s": 5.17
+       },
+       {
+        "id": "B022.w23",
+        "word": "to",
+        "offset_s": 5.31
+       },
+       {
+        "id": "B022.w24",
+        "word": "show",
+        "offset_s": 5.47
+       },
+       {
+        "id": "B022.w25",
+        "word": "its",
+        "offset_s": 5.69
+       },
+       {
+        "id": "B022.w26",
+        "word": "history?",
+        "offset_s": 5.83
+       }
+      ]
+     }
+    ],
+    "signals": {
+     "pulse-galleon-b022": {
+      "type": "pulse",
+      "at": {
+       "beat": "B022",
+       "word_id": "B022.w04",
+       "offset_s": 0.2326
+      },
+      "amount": 0.1,
+      "attack": 0.15,
+      "release": 0.2,
+      "mention": "B022 \"the GALleon\" /g/ burst waveform onset 132.5426 on playing take ravi-b022 (MIXED + RAVI ONLY) @131.7951, burst 0.7475 s ±5 ms after voiced closure 0.645-0.745 (row 6153; was 132.110 on hadi line-b022)",
+      "sync": "peak = at + attack = 132.5226, -20 ms vs onset; Hadi take: re-measure on swap"
+     }
+    }
+   },
+   {
+    "id": "B023",
+    "title": "A direction for history",
+    "purpose": "A direction for history — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+    "motifs": [
+     "M05"
+    ],
+    "written": {
+     "narration": "Let’s use the space above the line for boats whose designs go back a long way, and the space below for more recent designs.",
+     "caption": "Let's use the space above the line for boats whose designs go back a long way, and the space below for more recent designs.",
+     "on_screen_text": [
+      "Longer history",
+      "More recent designs",
+      "[8, −5]"
+     ],
+     "on_screen_text_note": "draft: needs Hadi - read from the cut frames"
+    },
+    "visual": {
+     "notes": "Move galleon toward the longer-history part of the grid. The guide returns from its new position to the same size mark. The opposing labels identify longer history and more recent designs.",
+     "layers": [
+      {
+       "layer": "two-numbers",
+       "why": "a second axis: up for longer history, down for recent designs",
+       "props": [
+        "history-axis"
+       ]
+      },
+      {
+       "layer": "two-numbers",
+       "why": "each half is shaded as it is named",
+       "props": [
+        "plane-marks/tint-history",
+        "plane-marks/tint-recent"
+       ]
+      },
+      {
+       "layer": "two-numbers",
+       "why": "the galleon rises along its size column into the longer-history half",
+       "props": [
+        "vessels/galleon"
+       ]
+      },
+      {
+       "layer": "coordinate-tags",
+       "why": "its tag rides up with it",
+       "props": [
+        "tag-galleon-risen"
+       ]
+      }
+     ],
+     "keep_legacy_picture": true,
+     "keep_reason": "Legacy picture compared with U3 v5 P6 (approved PDF panels are frames of our own player, VISUAL_NARRATION appendix): galleon lifts up its guide to top-right, vertical axis draws through the grid, \"Longer history\" / \"More recent designs\" write on. Kept: no TARGET item for this beat in the approved panel text; G6 frames in hidden_files/video_build/evidence/B023/ (G6 start+0.3 / mid / end-0.3) checked by eye against the panel by W7 before landing.",
+     "keep_panels": "U3 v5 P6"
+    },
+    "audio": {
+     "voice": "clean voice-only file(s), one per line: assets/voice/lines/B023_above-and-below-the-line.wav",
+     "music": "the real score (assets/audio/score/workshop-score.mp3); no stand-in beds",
+     "sfx": [],
+     "sfx_note": "no sound effects (Hadi, 2026-12-10)",
+     "clips": [
+      "voice-023"
+     ]
+    },
+    "status": "built in system (batch 5, section-zero-b001-025.json; awaiting Hadi review)",
+    "timing": {
+     "src": [
+      147.06115,
+      154.56115
+     ],
+     "follow": {
+      "clip_id": "voice-023",
+      "tail_s": 0.685
+     }
+    },
+    "src": "plans/context/units/unit-03/TRANSCRIPT_LOCKED.md#B023",
+    "clips": [
+     {
+      "id": "voice-023",
+      "asset": "line-b023",
+      "why": "Voices (J0128): Hadi take of unchanged wording (default, mixed mode); Ravi take length-matched ±3% for Ravi-only mode. B023 Ravi placeholder take (tts speed 114, 5.03 syl/s), speech onset 139.470 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS.",
+      "gain": 0.8765,
+      "voices": {
+       "hadi_held": "line-b023",
+       "ravi": {
+        "asset": "ravi-b023",
+        "gain": 0.7194,
+        "fadeIn": 0.01,
+        "fadeOut": 0.02,
+        "fadeCurve": "linear"
+       },
+       "previous": null
+      },
+      "voices_why": "Hadi 2026-12-11 02:32: iterated part plays Ravi until final clone swap",
+      "at": 0.225
+     }
+    ]
+   }
+  ],
+  "title": "The galleon climbs: history gets the vertical axis",
+  "src": "U3 APPROVED v5 p2 P4-P6",
+  "visual": {
+   "nodes": [
+    {
+     "id": "u3-s1-carry-vignette",
+     "type": "group",
+     "box": [
+      0,
+      0,
+      1280,
+      720
+     ],
+     "time": [
+      0,
+      "@scene_end"
+     ],
+     "style": {
+      "background": "radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 58%, rgba(58,42,24,0.55) 100%)",
+      "pointerEvents": "none"
+     },
+     "tracks": {
+      "opacity": [
+       [
+        0,
+        0
+       ],
+       [
+        [
+         "@scene_first",
+         0.6
+        ],
+        0.2,
+        "smooth"
+       ],
+       [
+        "@scene_end",
+        0.2
+       ]
+      ]
+     },
+     "why": "Scene-long carry: one held edge grade across B022, B023 so the kept legacy picture reads as one camera setup (galleon climbs, history axis opens); centre 58% fully transparent, nothing over the action, fades in/out at the scene edges only. | U3-PERFECT-1430: held at 0.2 across scene joins (no 0.2->0->0.2 breathing at each join); fades in only at the unit start (B022) and out only at B035.1 end.",
+     "children": [],
+     "src": "U3 APPROVED v5 p2 P4-P6"
+    },
+    {
+     "id": "u3-s1-edge-transition",
+     "type": "group",
+     "box": [
+      0,
+      0,
+      1280,
+      720
+     ],
+     "time": [
+      0,
+      0.45
+     ],
+     "style": {
+      "background": "#020409",
+      "pointerEvents": "none"
+     },
+     "tracks": {
+      "opacity": [
+       [
+        0,
+        0.06
+       ],
+       [
+        0.45,
+        0,
+        "smooth"
+       ]
+      ]
+     },
+     "why": "U3-PERFECT-1430 (U3-UNIT-R16 minor \"wash/vignette hard-starts at B022\"): in-dip only, same colour and value (#020409, 0.06) the U2-S5 fade-out ends on at B021 end, easing to 0 over 0.45 s, so the B021->B022 seam has no step; the scene-edge dips inside the locked U3 camera are removed.",
+     "children": [],
+     "src": "U3 APPROVED v5 p2 P4-P6"
+    }
+   ]
+  }
+ }
+]

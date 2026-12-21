@@ -68,8 +68,10 @@
       const pre = e.pre_s ?? (k ? e.at - fin[0] : 0);
       const t0 = e.at - pre, tj = e.at + (fb - fa), nx = E[k + 1];
       const fout = !nx ? null : nx.cue ? [nx.cue.out_from, nx.at] : [tj - xf[k + 1] / 2, tj + xf[k + 1] / 2];
-      const t1 = fout ? fout[1] : dur;
-      out.push({ t0, t1, f0: fa - pre, fin, fout });
+      // A preview can end before later score edits. Clip only the playable span,
+      // leaving the original crossfade envelopes unchanged at the cut.
+      const t1 = Math.min(dur, fout ? fout[1] : dur), f0 = fa - pre;
+      if (t1 > Math.max(0, t0, t0 - f0)) out.push({ t0, t1, f0, fin, fout });
     });
     return out;
   }

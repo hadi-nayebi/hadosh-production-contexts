@@ -1,0 +1,599 @@
+[
+ {
+  "id": "U2-S5",
+  "pdf_unit": "U2",
+  "beats": [
+   {
+    "id": "B021",
+    "title": "One more number",
+    "purpose": "One more number — final: approved U2 v5 P26 -> U3 v5 P2",
+    "motifs": [
+     "M01",
+     "M06"
+    ],
+    "written": {
+     "narration": "You guessed it right. You can add one more number to every word. With two numbers, we can now place every word at a point on a plane.",
+     "caption": "You guessed it right. You can add one more number to every word. With two numbers, we can now place every word at a point on a plane.",
+     "on_screen_text": [
+      "[8, −5]"
+     ],
+     "on_screen_text_note": "final: as on approved U2 v5 P26 -> U3 v5 P2"
+    },
+    "visual": {
+     "notes": "Current cut. The three vessels stay as one copy each as the tray lifts. Their original plaques clear while the galleon’s bracket stays registered. Earlier cut. Re-time the approach into the flatter view while retaining the original camera angles, tray registration and galleon bracket. Smooth the approach through the existing projected tray positions, retaining the bracket and landing composition.",
+     "layers": [
+      {
+       "layer": "coordinate-tags",
+       "why": "the galleon's tag [8] opens and gains a second number, [8, -5]: one more number per word - final: approved U2 v5 P26 -> U3 v5 P2"
+      },
+      {
+       "layer": "teaching-handoff",
+       "why": "the overhead line tray hands over to the lowering camera"
+      },
+      {
+       "layer": "two-numbers",
+       "why": "the camera lowers and the tray tilts toward the viewer so a second direction can exist",
+       "props": [
+        "tilt-set"
+       ]
+      },
+      {
+       "layer": "two-numbers",
+       "why": "a square grid lands: the line becomes a plane",
+       "props": [
+        "plane-marks"
+       ]
+      }
+     ],
+     "keep_legacy_picture": true,
+     "keep_panels": "U2 v5 P26 / U3 v5 P1-P3",
+     "keep_reason": "D97 V4 (FIX-V4). Approved: U2 v5 P26 readout [8] on 'You guessed it right'; U3 v5 P2 readout widens to [8,-5] on 'one more number'; U3 v5 P3 camera tilts from overhead to the low oblique on 'With two numbers...plane'. The legacy picture of this fragment holds the pieces (coordinate-tags/tag-galleon second slot, tilt-set two-guide driven by root track tilt-pose, plane-marks); the hinge record was missing from both unit files and is now carried by the landings below and unit-02.json B021. Render timing to be confirmed on G6 frames (see job FIX-V4).",
+     "landings": [
+      {
+       "id": "readout-widen",
+       "word": "B021.w09",
+       "at": 1.907,
+       "panel": "U3 v5 P2",
+       "what": "galleon readout [8] -> [8,-5]"
+      },
+      {
+       "id": "camera-tilt",
+       "word": "B021.w14",
+       "at": 3.827,
+       "panel": "U3 v5 P3",
+       "what": "overhead -> low oblique, tray reads as a plane by 'plane' (w28 6.727)"
+      }
+     ],
+     "landings_note": "at = beat-local word onset from this fragment's words table.",
+     "nodes": [
+      {
+       "id": "b021-carry-leaf-key",
+       "type": "group",
+       "box": [
+        19,
+        336,
+        218,
+        213
+       ],
+       "time": [
+        0,
+        3.8
+       ],
+       "why": "Seam carry (coordinator 16:49, U2 v5 P26): leaf + key cards held from B021 frame 0 at the exact geometry B020 ends on (W22 b020-leaf-key-cards: [19,336,218x213], angle -3.2, cover open, key page turned 0), so they do not drop at the B020/B021 cut. Shadows mirror the legacy shadow (0.46, blur 2.1) for the first frames, then fade 0.7-1.0 once the legacy B021 picture (enters ~0.22) carries its own; cards fade 3.4-3.8, before the tilt on 'With' (B021.w14 3.827), so the flat overlay never sits on the tilted tray. Existing assets only.",
+       "tracks": {
+        "angle": -3.2,
+        "opacity": [
+         [
+          0,
+          1
+         ],
+         [
+          3.4,
+          1
+         ],
+         [
+          3.8,
+          0,
+          "smooth"
+         ]
+        ]
+       },
+       "children": [
+        {
+         "id": "b021-carry-shadow-leaf",
+         "type": "image",
+         "asset": "closing-leaf-page-shadow",
+         "box": [
+          2.4,
+          3,
+          109,
+          213
+         ],
+         "time": [
+          0,
+          3.8
+         ],
+         "tracks": {
+          "opacity": [
+           [
+            0,
+            0.46
+           ],
+           [
+            0.7,
+            0.46
+           ],
+           [
+            1.0,
+            0,
+            "smooth"
+           ]
+          ],
+          "blur": 2.1
+         },
+         "src": "plans/context/units/unit-02-APPROVED-v5.pdf P26 (leaf+key cards, keeper, ribbon present) + B020 W22/W26 end geometry (b016-020.json b020-leaf-key-cards / b020-keeper-ribbon); W7 seam carry"
+        },
+        {
+         "id": "b021-carry-shadow-key",
+         "type": "image",
+         "asset": "closing-key-page-shadow",
+         "box": [
+          111.1,
+          2.7,
+          109,
+          213
+         ],
+         "time": [
+          0,
+          3.8
+         ],
+         "tracks": {
+          "opacity": [
+           [
+            0,
+            0.46
+           ],
+           [
+            0.7,
+            0.46
+           ],
+           [
+            1.0,
+            0,
+            "smooth"
+           ]
+          ],
+          "blur": 2.1
+         },
+         "src": "plans/context/units/unit-02-APPROVED-v5.pdf P26 (leaf+key cards, keeper, ribbon present) + B020 W22/W26 end geometry (b016-020.json b020-leaf-key-cards / b020-keeper-ribbon); W7 seam carry"
+        },
+        {
+         "id": "b021-carry-leaf",
+         "type": "image",
+         "asset": "closing-leaf-page",
+         "box": [
+          0,
+          0,
+          109,
+          213
+         ],
+         "time": [
+          0,
+          3.8
+         ],
+         "tracks": {},
+         "src": "plans/context/units/unit-02-APPROVED-v5.pdf P26 (leaf+key cards, keeper, ribbon present) + B020 W22/W26 end geometry (b016-020.json b020-leaf-key-cards / b020-keeper-ribbon); W7 seam carry"
+        },
+        {
+         "id": "b021-carry-key",
+         "type": "image",
+         "asset": "closing-key-page",
+         "box": [
+          109,
+          0,
+          109,
+          213
+         ],
+         "time": [
+          0,
+          3.8
+         ],
+         "tracks": {},
+         "src": "plans/context/units/unit-02-APPROVED-v5.pdf P26 (leaf+key cards, keeper, ribbon present) + B020 W22/W26 end geometry (b016-020.json b020-leaf-key-cards / b020-keeper-ribbon); W7 seam carry"
+        },
+        {
+         "id": "b021-carry-spine",
+         "type": "image",
+         "asset": "closing-spine",
+         "box": [
+          103.4,
+          0.2,
+          11,
+          212.5
+         ],
+         "time": [
+          0,
+          3.8
+         ],
+         "tracks": {},
+         "src": "plans/context/units/unit-02-APPROVED-v5.pdf P26 (leaf+key cards, keeper, ribbon present) + B020 W22/W26 end geometry (b016-020.json b020-leaf-key-cards / b020-keeper-ribbon); W7 seam carry"
+        }
+       ],
+       "src": "plans/context/units/unit-02-APPROVED-v5.pdf P26 (leaf+key cards, keeper, ribbon present) + B020 W22/W26 end geometry (b016-020.json b020-leaf-key-cards / b020-keeper-ribbon); W7 seam carry"
+      },
+      {
+       "id": "b021-carry-keeper-ribbon",
+       "type": "group",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        0,
+        3.8
+       ],
+       "why": "Seam carry: brass keeper (landed, pitch 0) and red ribbon (stretchY 1) held from B021 frame 0 at the W26 end geometry (keeper [920,472,76x47], cap recap-reader [933.5,458.5,49x35], ribbon [864.3,150.5,23x41], hinge era-hinge [862,124,28x39]) so the legacy ribbon re-drop ~0.22 s into B021 is covered (no blink/re-drop at the seam). Keeper shadow omitted (W26 faded it to 0 by B020 end); ribbon shadow 0.48 fades 0.7-1.0 after the legacy ribbon has landed. Group fades 3.4-3.8 before the tilt. Existing assets only.",
+       "tracks": {
+        "opacity": [
+         [
+          0,
+          1
+         ],
+         [
+          3.4,
+          1
+         ],
+         [
+          3.8,
+          0,
+          "smooth"
+         ]
+        ]
+       },
+       "children": [
+        {
+         "id": "b021-carry-keeper",
+         "type": "image",
+         "asset": "closing-keeper",
+         "box": [
+          920,
+          472,
+          76,
+          47
+         ],
+         "time": [
+          0,
+          3.8
+         ],
+         "origin": [
+          0.5,
+          0
+         ],
+         "tracks": {},
+         "src": "plans/context/units/unit-02-APPROVED-v5.pdf P26 (leaf+key cards, keeper, ribbon present) + B020 W22/W26 end geometry (b016-020.json b020-leaf-key-cards / b020-keeper-ribbon); W7 seam carry"
+        },
+        {
+         "id": "b021-carry-keeper-cap",
+         "type": "image",
+         "asset": "recap-reader",
+         "box": [
+          933.5,
+          458.5,
+          49,
+          35
+         ],
+         "time": [
+          0,
+          3.8
+         ],
+         "tracks": {},
+         "src": "plans/context/units/unit-02-APPROVED-v5.pdf P26 (leaf+key cards, keeper, ribbon present) + B020 W22/W26 end geometry (b016-020.json b020-leaf-key-cards / b020-keeper-ribbon); W7 seam carry"
+        },
+        {
+         "id": "b021-carry-ribbon-shadow",
+         "type": "image",
+         "asset": "closing-ribbon-shadow",
+         "box": [
+          865.8,
+          152,
+          23,
+          41
+         ],
+         "time": [
+          0,
+          3.8
+         ],
+         "origin": [
+          0.5,
+          0
+         ],
+         "tracks": {
+          "opacity": [
+           [
+            0,
+            0.48
+           ],
+           [
+            0.7,
+            0.48
+           ],
+           [
+            1.0,
+            0,
+            "smooth"
+           ]
+          ],
+          "blur": 1.2
+         },
+         "src": "plans/context/units/unit-02-APPROVED-v5.pdf P26 (leaf+key cards, keeper, ribbon present) + B020 W22/W26 end geometry (b016-020.json b020-leaf-key-cards / b020-keeper-ribbon); W7 seam carry"
+        },
+        {
+         "id": "b021-carry-ribbon",
+         "type": "image",
+         "asset": "closing-ribbon",
+         "box": [
+          864.3,
+          150.5,
+          23,
+          41
+         ],
+         "time": [
+          0,
+          3.8
+         ],
+         "origin": [
+          0.5,
+          0
+         ],
+         "tracks": {},
+         "src": "plans/context/units/unit-02-APPROVED-v5.pdf P26 (leaf+key cards, keeper, ribbon present) + B020 W22/W26 end geometry (b016-020.json b020-leaf-key-cards / b020-keeper-ribbon); W7 seam carry"
+        },
+        {
+         "id": "b021-carry-ribbon-hinge",
+         "type": "image",
+         "asset": "era-hinge",
+         "box": [
+          862,
+          124,
+          28,
+          39
+         ],
+         "time": [
+          0,
+          3.8
+         ],
+         "tracks": {},
+         "src": "plans/context/units/unit-02-APPROVED-v5.pdf P26 (leaf+key cards, keeper, ribbon present) + B020 W22/W26 end geometry (b016-020.json b020-leaf-key-cards / b020-keeper-ribbon); W7 seam carry"
+        }
+       ],
+       "src": "plans/context/units/unit-02-APPROVED-v5.pdf P26 (leaf+key cards, keeper, ribbon present) + B020 W22/W26 end geometry (b016-020.json b020-leaf-key-cards / b020-keeper-ribbon); W7 seam carry"
+      }
+     ],
+     "seam_carry": {
+      "assets_checked": [
+       "closing-leaf-page",
+       "closing-leaf-page-shadow",
+       "closing-key-page",
+       "closing-key-page-shadow",
+       "closing-spine",
+       "closing-keeper",
+       "recap-reader",
+       "closing-ribbon",
+       "closing-ribbon-shadow",
+       "era-hinge"
+      ],
+      "reuse": "all (same ids as b016-020 W22/W26 overlays)",
+      "new_assets": []
+     }
+    },
+    "audio": {
+     "voice": "clean voice-only file(s), one per line: assets/voice/lines/B021_add-one-more-number.wav",
+     "music": "the real score (assets/audio/score/workshop-score.mp3); no stand-in beds",
+     "sfx": [],
+     "sfx_note": "no sound effects (Hadi, 2026-12-10)",
+     "clips": [
+      "voice-021"
+     ]
+    },
+    "status": "built in system (batch 5, section-zero-b001-025.json; awaiting Hadi review)",
+    "timing": {
+     "src": [
+      131.39415,
+      139.32815
+     ],
+     "follow": {
+      "clip_id": "voice-021",
+      "tail_s": 0.687
+     }
+    },
+    "src": "plans/context/units/unit-03/TRANSCRIPT_LOCKED.md#B021",
+    "clips": [
+     {
+      "id": "voice-021",
+      "asset": "line-b021",
+      "why": "Voices (J0128): Hadi take of unchanged wording (default, mixed mode); Ravi take length-matched ±3% for Ravi-only mode. B021 Ravi placeholder take (tts speed 118, 4.91 syl/s), speech onset 123.980 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS.",
+      "gain": 0.8736,
+      "voices": {
+       "hadi_held": "line-b021",
+       "ravi": {
+        "asset": "ravi-b021",
+        "gain": 0.7745,
+        "fadeIn": 0.01,
+        "fadeOut": 0.02,
+        "fadeCurve": "linear"
+       },
+       "previous": null
+      },
+      "voices_why": "Hadi 2026-12-11 02:32: iterated part plays Ravi until final clone swap",
+      "at": 0.397,
+      "markers": [
+       {
+        "id": "B021.w01",
+        "word": "You",
+        "offset_s": 0.0
+       },
+       {
+        "id": "B021.w02",
+        "word": "guessed",
+        "offset_s": 0.09
+       },
+       {
+        "id": "B021.w03",
+        "word": "it",
+        "offset_s": 0.23
+       },
+       {
+        "id": "B021.w04",
+        "word": "right.",
+        "offset_s": 0.39
+       },
+       {
+        "id": "B021.w05",
+        "word": "You",
+        "offset_s": 0.77
+       },
+       {
+        "id": "B021.w06",
+        "word": "can",
+        "offset_s": 0.85
+       },
+       {
+        "id": "B021.w07",
+        "word": "add",
+        "offset_s": 0.97
+       },
+       {
+        "id": "B021.w08",
+        "word": "one",
+        "offset_s": 1.17
+       },
+       {
+        "id": "B021.w09",
+        "word": "more",
+        "offset_s": 1.51
+       },
+       {
+        "id": "B021.w10",
+        "word": "number",
+        "offset_s": 1.73
+       },
+       {
+        "id": "B021.w11",
+        "word": "to",
+        "offset_s": 1.99
+       },
+       {
+        "id": "B021.w12",
+        "word": "every",
+        "offset_s": 2.19
+       },
+       {
+        "id": "B021.w13",
+        "word": "word.",
+        "offset_s": 2.61
+       },
+       {
+        "id": "B021.w14",
+        "word": "With",
+        "offset_s": 3.43
+       },
+       {
+        "id": "B021.w15",
+        "word": "two",
+        "offset_s": 3.51
+       },
+       {
+        "id": "B021.w16",
+        "word": "numbers,",
+        "offset_s": 3.71
+       },
+       {
+        "id": "B021.w17",
+        "word": "we",
+        "offset_s": 4.37
+       },
+       {
+        "id": "B021.w18",
+        "word": "can",
+        "offset_s": 4.41
+       },
+       {
+        "id": "B021.w19",
+        "word": "now",
+        "offset_s": 4.51
+       },
+       {
+        "id": "B021.w20",
+        "word": "place",
+        "offset_s": 4.65
+       },
+       {
+        "id": "B021.w21",
+        "word": "every",
+        "offset_s": 4.83
+       },
+       {
+        "id": "B021.w22",
+        "word": "word",
+        "offset_s": 5.15
+       },
+       {
+        "id": "B021.w23",
+        "word": "at",
+        "offset_s": 5.53
+       },
+       {
+        "id": "B021.w24",
+        "word": "a",
+        "offset_s": 5.73
+       },
+       {
+        "id": "B021.w25",
+        "word": "point",
+        "offset_s": 5.79
+       },
+       {
+        "id": "B021.w26",
+        "word": "on",
+        "offset_s": 6.05
+       },
+       {
+        "id": "B021.w27",
+        "word": "a",
+        "offset_s": 6.27
+       },
+       {
+        "id": "B021.w28",
+        "word": "plane.",
+        "offset_s": 6.33
+       }
+      ]
+     }
+    ],
+    "signals": {
+     "pulse-numbers-b021": {
+      "type": "pulse",
+      "at": {
+       "beat": "B021",
+       "word_id": "B021.w16",
+       "offset_s": 0.14
+      },
+      "amount": 0.1,
+      "attack": 0.15,
+      "release": 0.2,
+      "mention": "numbers: second \"two NUM-bers\" /n/ nasal onset 127.380 on playing take ravi-b021 (hadi line-b021 held; ravi plays in MIXED + RAVI ONLY) @123.5151, onset 3.865 s ±10 ms (row 6204; was 127.810 on hadi take)",
+      "sync": "peak = at + attack = 127.360, -20 ms vs onset (row 6208, at +0.035); Hadi take: re-measure on swap"
+     }
+    }
+   }
+  ],
+  "title": "Hinge: \"You guessed it right\" - a second number, the plane",
+  "src": "U2 APPROVED v5 p6 P26 + U3 APPROVED v5 p2 P1-P3",
+  "visual": {
+   "nodes": []
+  },
+  "live_note": "scene vignette/carry nodes held off live: U1/U2 scored 95 (Hadi 2026-12-19 21:11), taste changes go through in-video A/B"
+ }
+]

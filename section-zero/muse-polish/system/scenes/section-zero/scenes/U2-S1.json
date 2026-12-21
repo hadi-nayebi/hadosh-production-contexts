@@ -1,0 +1,257 @@
+[
+ {
+  "id": "U2-S1",
+  "pdf_unit": "U2",
+  "beats": [
+   {
+    "id": "B010",
+    "title": "Decode four",
+    "purpose": "Decode four — final: approved U2 v5 P4",
+    "motifs": [],
+    "written": {
+     "narration": "Give the computer a four and this list, and it can look up the word yacht.",
+     "caption": "Give the computer a four and this list, and it can look up the word yacht.",
+     "on_screen_text": [
+      "4",
+      "yacht"
+     ],
+     "on_screen_text_note": "final: labels as on approved U2 v5 P4"
+    },
+    "visual": {
+     "notes": "Emphasize the four and then its paired yacht plaque and vessel. Keep the other two assignments visible so the viewer can read the correspondence.",
+     "layers": [
+      {
+       "layer": "teaching",
+       "why": "a counter carrying \"4\" arrives, the 4 swells, a stroke runs from the 4 up the list, and yacht lights up - final: approved U2 v5 P4"
+      }
+     ],
+     "keep_legacy_picture": true,
+     "keep_reason": "Legacy picture compared with U2 v5 P4 (approved PDF panels are frames of our own player, VISUAL_NARRATION appendix): camera locked overhead; only the lookup moves: dark-green \"4\" counter arrives under the printed 4 and a thin brass stroke runs up to the yacht label; boats, labels, line and 2/4/8 hold. Kept: no TARGET item for this beat in the approved panel text; G6 frames in hidden_files/video_build/evidence/B010/ (G6 start+0.3 / mid / end-0.3) checked by eye against the panel by W7 before landing.",
+     "keep_panels": "U2 v5 P4"
+    },
+    "audio": {
+     "voice": "clean voice-only file(s), one per line: assets/opening/review-source/voice-10-revised.wav",
+     "music": "the real score (assets/audio/score/workshop-score.mp3); no stand-in beds",
+     "sfx": [],
+     "sfx_note": "no sound effects (Hadi, 2026-12-10)",
+     "clips": [
+      "voice-10"
+     ]
+    },
+    "status": "built in system (batch 2, section-zero-b001-010.json; awaiting Hadi review)",
+    "timing": {
+     "src": [
+      46.112,
+      50.812
+     ],
+     "pause_after_s": 0.08,
+     "follow": {
+      "clip_id": "voice-10",
+      "tail_s": 0.1553
+     }
+    },
+    "src": "plans/context/units/unit-02/TRANSCRIPT_v1.md#B010",
+    "clips": [
+     {
+      "id": "voice-10",
+      "asset": "ravi-b010",
+      "gain": 0.7807,
+      "why": "B010 line (revised take that is in the cut). Micro-fades (linear, 10-30 ms, room tone only) remove the edge click of the take's hard start/end. Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS. | row34693 AUDIO-VALIDATOR-17ERR-FIX: ravi head silence trimmed sourceStart=0.0753 (onset 0.1647 unchanged), clip no longer starts 0.075s before B010.",
+      "fadeIn": 0.01,
+      "fadeCurve": "linear",
+      "voices": {
+       "hadi": null,
+       "ravi": {
+        "asset": "ravi-b010",
+        "len": 4.775,
+        "sourceStart": 0.0753
+       },
+       "previous": null
+      },
+      "why_voice": "AUDIO-ASR-WORDS row 24722 decision: hadi take says 'a four IN this list' (locked AND), ASR base+small confirmed; no clone voice until FINAL-RUN, so hadi variant dropped and MIXED falls back to the Ravi take (ASR exact 'and'; four onset +0.057 s vs hadi, pulse-four-b010 within 0.2 s). Restore hadi at FINAL-RUN clone.",
+      "at": 0.1647,
+      "len": 4.775,
+      "sourceStart": 0.0753,
+      "markers": [
+       {
+        "id": "B010.w01",
+        "word": "Give",
+        "offset_s": 0.0003
+       },
+       {
+        "id": "B010.w02",
+        "word": "the",
+        "offset_s": 0.2003
+       },
+       {
+        "id": "B010.w03",
+        "word": "computer",
+        "offset_s": 0.3203
+       },
+       {
+        "id": "B010.w04",
+        "word": "a",
+        "offset_s": 0.5603
+       },
+       {
+        "id": "B010.w05",
+        "word": "four",
+        "offset_s": 0.8203
+       },
+       {
+        "id": "B010.w06",
+        "word": "and",
+        "offset_s": 1.1803
+       },
+       {
+        "id": "B010.w07",
+        "word": "this",
+        "offset_s": 1.6003
+       },
+       {
+        "id": "B010.w08",
+        "word": "list,",
+        "offset_s": 1.9603
+       },
+       {
+        "id": "B010.w09",
+        "word": "and",
+        "offset_s": 2.2603
+       },
+       {
+        "id": "B010.w10",
+        "word": "it",
+        "offset_s": 2.8003
+       },
+       {
+        "id": "B010.w11",
+        "word": "can",
+        "offset_s": 3.0403
+       },
+       {
+        "id": "B010.w12",
+        "word": "look",
+        "offset_s": 3.1403
+       },
+       {
+        "id": "B010.w13",
+        "word": "up",
+        "offset_s": 3.3203
+       },
+       {
+        "id": "B010.w14",
+        "word": "the",
+        "offset_s": 3.4603
+       },
+       {
+        "id": "B010.w15",
+        "word": "word",
+        "offset_s": 3.6203
+       },
+       {
+        "id": "B010.w16",
+        "word": "yacht.",
+        "offset_s": 3.7803
+       }
+      ]
+     }
+    ],
+    "signals": {
+     "pulse-four-b010": {
+      "type": "pulse",
+      "at": {
+       "beat": "B010",
+       "word_id": "B010.w05",
+       "offset_s": 0.023
+      },
+      "amount": 0.16,
+      "attack": 0.08,
+      "release": 0.35,
+      "mention": "B010: \"four\" — peak = at+attack 0.08 = 47.120 = /f/ frication onset 47.140 − 20 ms (MIXED take hadi voice-10-revised.wav @46.0567, file 1.083 ±10 ms, 5 ms spectral scan; faster-whisper four 1.10 locate only; ATOM-B010-PULSE-SYNC row 6140)"
+     }
+    }
+   },
+   {
+    "id": "B011",
+    "title": "A name tag",
+    "purpose": "A name tag — final: approved U2 v5 P5",
+    "motifs": [],
+    "written": {
+     "narration": "So one number can serve as a name tag.",
+     "caption": "So one number can serve as a name tag.",
+     "on_screen_text": [
+      "canoe",
+      "yacht",
+      "galleon",
+      "2",
+      "4",
+      "8",
+      "4"
+     ],
+     "on_screen_text_note": "final: labels as on approved U2 v5 P5"
+    },
+    "visual": {
+     "notes": "Hold the yacht and its highlighted four. The numeral and the separate plaque remain distinct.",
+     "layers": [
+      {
+       "layer": "teaching",
+       "why": "the 4 counter slides up to the yacht plaque and a linen loop ties it on like a name tag (cord node between tag-eye and tag-stud) - final: approved U2 v5 P5"
+      }
+     ],
+     "keep_legacy_picture": true,
+     "keep_reason": "U2 v5 (plans/context/units/unit-02-APPROVED-v5.pdf, panels_v5) P5: yacht tag turns dark green, the small 4 counter rises and is tied beside the yacht tag (name tag) - staging frames 1573-1681 match."
+    },
+    "audio": {
+     "voice": "clean voice-only file(s), one per line: assets/opening/review-source/voice-11-revised.wav",
+     "music": "the real score (assets/audio/score/workshop-score.mp3); no stand-in beds",
+     "sfx": [],
+     "sfx_note": "no sound effects (Hadi, 2026-12-10)",
+     "clips": [
+      "voice-11"
+     ]
+    },
+    "status": "built in system (batch 3, section-zero-b001-015.json; awaiting Hadi review)",
+    "timing": {
+     "src": [
+      50.812,
+      54.278
+     ],
+     "follow": {
+      "clip_id": "voice-11",
+      "tail_s": 1.131333
+     }
+    },
+    "src": "plans/context/units/unit-02/TRANSCRIPT_v1.md#B011",
+    "clips": [
+     {
+      "id": "voice-11",
+      "asset": "voice-11-revised",
+      "gain": 0.7021,
+      "why": "Voices (J0196): Hadi take of unchanged wording (default, mixed mode); Ravi take length-matched ±3% for Ravi-only mode. B011 line (revised take that is in the cut). Micro-fades (linear, 10-30 ms, room tone only) remove the edge click of the take's hard start/end. Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
+      "fadeIn": 0.01,
+      "fadeCurve": "linear",
+      "voices": {
+       "hadi_held": "voice-11-revised",
+       "ravi": {
+        "asset": "ravi-b011",
+        "gain": 0.717,
+        "fadeIn": 0.01,
+        "fadeOut": 0.02,
+        "fadeCurve": "linear"
+       },
+       "previous": null
+      },
+      "voices_why": "Hadi 2026-12-11 02:32: iterated part plays Ravi until final clone swap",
+      "at": 0.294667
+     }
+    ]
+   }
+  ],
+  "title": "A number as a name tag (the lookup, the green label)",
+  "src": "U2 APPROVED v5 p2 P4-P5",
+  "visual": {
+   "nodes": []
+  },
+  "live_note": "scene vignette/carry nodes held off live: U1/U2 scored 95 (Hadi 2026-12-19 21:11), taste changes go through in-video A/B"
+ }
+]

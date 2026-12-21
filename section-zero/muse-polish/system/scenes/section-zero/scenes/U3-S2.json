@@ -1,0 +1,552 @@
+[
+ {
+  "id": "U3-S2",
+  "pdf_unit": "U3",
+  "beats": [
+   {
+    "id": "B024",
+    "title": "Place a modern yacht",
+    "purpose": "Place a modern yacht — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+    "motifs": [],
+    "written": {
+     "narration": "What about a yacht? Picture one with a modern design, about as big as the galleon. Where would it go?",
+     "caption": "What about a yacht? Picture one with a modern design, about as big as the galleon. Where would it go?",
+     "on_screen_text": [],
+     "on_screen_text_note": "draft: needs Hadi - read from the cut frames"
+    },
+    "visual": {
+     "notes": "Set the ceramic yacht lower on the history axis but near galleon’s horizontal size coordinate. Give its independent position room to settle.",
+     "layers": [
+      {
+       "layer": "two-numbers",
+       "why": "a modern yacht returns, slides to the galleon's size and drops below the line",
+       "props": [
+        "vessels/motor-yacht-set"
+       ]
+      },
+      {
+       "layer": "two-numbers",
+       "why": "the column shows it shares the galleon's size",
+       "props": [
+        "plane-marks/size-column-down"
+       ]
+      }
+     ],
+     "keep_legacy_picture": true,
+     "keep_reason": "Legacy picture compared with U3 v5 P7-P8 (approved PDF panels are frames of our own player, VISUAL_NARRATION appendix): white yacht arrives directly below the galleon on the dashed vertical guide, then a complete hold through \"Where would it go?\". Kept: no TARGET item for this beat in the approved panel text; G6 frames in hidden_files/video_build/evidence/B024/ (G6 start+0.3 / mid / end-0.3) checked by eye against the panel by W7 before landing.",
+     "keep_panels": "U3 v5 P7-P8"
+    },
+    "audio": {
+     "voice": "clean voice-only file(s), one per line: assets/voice/lines/B024_what-about-a-yacht.wav",
+     "music": "the real score (assets/audio/score/workshop-score.mp3); no stand-in beds",
+     "sfx": [],
+     "sfx_note": "no sound effects (Hadi, 2026-12-10)",
+     "clips": [
+      "voice-024"
+     ]
+    },
+    "status": "built in system (batch 5, section-zero-b001-025.json; awaiting Hadi review)",
+    "timing": {
+     "src": [
+      154.56115,
+      160.46115
+     ],
+     "pause_after_s": 1.0,
+     "follow": {
+      "clip_id": "voice-024",
+      "tail_s": 0.635
+     }
+    },
+    "src": "plans/context/units/unit-03/TRANSCRIPT_LOCKED.md#B024",
+    "clips": [
+     {
+      "id": "voice-024",
+      "asset": "line-b024",
+      "why": "Voices (J0128): Hadi take of unchanged wording (default, mixed mode); Ravi take length-matched ±3% for Ravi-only mode. B024 Ravi placeholder take (tts speed 122, 5.07 syl/s), speech onset 147.126 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS.",
+      "gain": 0.867,
+      "voices": {
+       "hadi_held": "line-b024",
+       "ravi": {
+        "asset": "ravi-b024",
+        "gain": 0.743,
+        "fadeIn": 0.01,
+        "fadeOut": 0.02,
+        "fadeCurve": "linear"
+       },
+       "previous": null
+      },
+      "voices_why": "Hadi 2026-12-11 02:32: iterated part plays Ravi until final clone swap",
+      "at": 0.385,
+      "markers": [
+       {
+        "id": "B024.w01",
+        "word": "What",
+        "offset_s": 0.0
+       },
+       {
+        "id": "B024.w02",
+        "word": "about",
+        "offset_s": 0.11
+       },
+       {
+        "id": "B024.w03",
+        "word": "a",
+        "offset_s": 0.25
+       },
+       {
+        "id": "B024.w04",
+        "word": "yacht?",
+        "offset_s": 0.39
+       },
+       {
+        "id": "B024.w05",
+        "word": "Picture",
+        "offset_s": 1.13
+       },
+       {
+        "id": "B024.w06",
+        "word": "one",
+        "offset_s": 1.17
+       },
+       {
+        "id": "B024.w07",
+        "word": "with",
+        "offset_s": 1.43
+       },
+       {
+        "id": "B024.w08",
+        "word": "a",
+        "offset_s": 1.59
+       },
+       {
+        "id": "B024.w09",
+        "word": "modern",
+        "offset_s": 1.71
+       },
+       {
+        "id": "B024.w10",
+        "word": "design,",
+        "offset_s": 1.97
+       },
+       {
+        "id": "B024.w11",
+        "word": "about",
+        "offset_s": 2.71
+       },
+       {
+        "id": "B024.w12",
+        "word": "as",
+        "offset_s": 2.83
+       },
+       {
+        "id": "B024.w13",
+        "word": "big",
+        "offset_s": 2.95
+       },
+       {
+        "id": "B024.w14",
+        "word": "as",
+        "offset_s": 3.11
+       },
+       {
+        "id": "B024.w15",
+        "word": "the",
+        "offset_s": 3.25
+       },
+       {
+        "id": "B024.w16",
+        "word": "galleon.",
+        "offset_s": 3.35
+       },
+       {
+        "id": "B024.w17",
+        "word": "Where",
+        "offset_s": 4.11
+       },
+       {
+        "id": "B024.w18",
+        "word": "would",
+        "offset_s": 4.35
+       },
+       {
+        "id": "B024.w19",
+        "word": "it",
+        "offset_s": 4.47
+       },
+       {
+        "id": "B024.w20",
+        "word": "go?",
+        "offset_s": 4.55
+       }
+      ]
+     }
+    ],
+    "signals": {
+     "pulse-galleon-b024": {
+      "type": "pulse",
+      "at": {
+       "beat": "B024",
+       "word_id": "B024.w16",
+       "offset_s": 0.089
+      },
+      "amount": 0.1,
+      "attack": 0.15,
+      "release": 0.2,
+      "mention": "galleon: \"GAL-leon /g/ burst\" waveform onset 150.589 on playing take ravi-b024 (MIXED + RAVI ONLY) @147.1262, burst 3.463 s ±10 ms (row 6144; was 150.597 on hadi line-b024)",
+      "sync": "peak = at + attack = 150.569, -20 ms vs onset; Hadi take: re-measure on swap"
+     }
+    }
+   },
+   {
+    "id": "B025",
+    "title": "Place the runabout",
+    "purpose": "Place the runabout — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+    "motifs": [],
+    "written": {
+     "narration": "And where would you put a runabout? It’s a small motorboat, so it belongs on the modern side with the yacht, over toward the smaller boats.",
+     "caption": "And where would you put a runabout? It's a small motorboat, so it belongs on the modern side with the yacht, over toward the smaller boats.",
+     "on_screen_text": [],
+     "on_screen_text_note": "draft: needs Hadi - read from the cut frames"
+    },
+    "visual": {
+     "notes": "Bring the small motorboat onto the modern side and move it left toward smaller boats. Give the hull a short highlight on “small motorboat.”",
+     "layers": [
+      {
+       "layer": "two-numbers",
+       "why": "a small motorboat lands on the modern side and drops to the yacht's history row",
+       "props": [
+        "vessels/runabout-set"
+       ]
+      },
+      {
+       "layer": "two-numbers",
+       "why": "a dashed row joins it to the yacht: same history, different size",
+       "props": [
+        "plane-marks/recent-row"
+       ]
+      }
+     ],
+     "keep_legacy_picture": true,
+     "keep_reason": "Legacy picture compared with U3 v5 P9a-P9 (approved PDF panels are frames of our own player, VISUAL_NARRATION appendix): runabout glides from the centre to lower-left, yacht drops about one grid row, dashed horizontal guide joins runabout to yacht; triangle galleon/yacht/runabout. Kept: no TARGET item for this beat in the approved panel text; G6 frames in hidden_files/video_build/evidence/B025/ (G6 start+0.3 / mid / end-0.3) checked by eye against the panel by W7 before landing.",
+     "keep_panels": "U3 v5 P9a-P9"
+    },
+    "audio": {
+     "voice": "clean voice-only file(s), one per line: assets/voice/lines/B025_where-would-you-put-a-runabout.wav",
+     "music": "the real score (assets/audio/score/workshop-score.mp3); no stand-in beds",
+     "sfx": [],
+     "sfx_note": "no sound effects (Hadi, 2026-12-10)",
+     "clips": [
+      "voice-025"
+     ]
+    },
+    "status": "built in system (batch 5, section-zero-b001-025.json; awaiting Hadi review)",
+    "timing": {
+     "src": [
+      160.46115,
+      167.92815
+     ],
+     "follow": {
+      "clip_id": "voice-025",
+      "tail_s": -0.048
+     }
+    },
+    "src": "plans/context/units/unit-03/TRANSCRIPT_LOCKED.md#B025",
+    "clips": [
+     {
+      "id": "voice-025",
+      "asset": "ravi-b025",
+      "why": "B025 line, Ravi placeholder take plays in every mode (ESC-STAGE-B025-2215 row 30392, 2026-12-13: live/staging clone asset line-b025 drops 'And' vs locked wording, Unit 3 APPROVED.md defect; clone held as voices.hadi_held, never plays, re-take parked FINAL-RUN row 28177). Ravi take ravi-b025 (tts speed 113, 5.16 syl/s) ASR == locked text incl. leading 'And'; asset == default-mode pick per VOICE_MODES.md. Gain 0.7236 = voices.ravi gain (-23 LUFS adj, row 24762).",
+      "gain": 0.7236,
+      "fadeIn": 0.01,
+      "fadeOut": 0.02,
+      "fadeCurve": "linear",
+      "voices": {
+       "hadi_held": "line-b025",
+       "ravi": {
+        "asset": "ravi-b025",
+        "gain": 0.7236,
+        "fadeIn": 0.01,
+        "fadeOut": 0.02,
+        "fadeCurve": "linear"
+       },
+       "previous": null
+      },
+      "voices_why": "Hadi 2026-12-11 02:32: iterated part plays Ravi until final clone swap",
+      "at": 0.385,
+      "markers": [
+       {
+        "id": "B025.w01",
+        "word": "And",
+        "offset_s": 0.0
+       },
+       {
+        "id": "B025.w02",
+        "word": "where",
+        "offset_s": 0.17
+       },
+       {
+        "id": "B025.w03",
+        "word": "would",
+        "offset_s": 0.53
+       },
+       {
+        "id": "B025.w04",
+        "word": "you",
+        "offset_s": 0.65
+       },
+       {
+        "id": "B025.w05",
+        "word": "put",
+        "offset_s": 0.75
+       },
+       {
+        "id": "B025.w06",
+        "word": "a",
+        "offset_s": 0.89
+       },
+       {
+        "id": "B025.w07",
+        "word": "runabout?",
+        "offset_s": 1.03
+       },
+       {
+        "id": "B025.w08",
+        "word": "It’s",
+        "offset_s": 1.89
+       },
+       {
+        "id": "B025.w09",
+        "word": "a",
+        "offset_s": 2.01
+       },
+       {
+        "id": "B025.w10",
+        "word": "small",
+        "offset_s": 2.11
+       },
+       {
+        "id": "B025.w11",
+        "word": "motorboat,",
+        "offset_s": 2.45
+       },
+       {
+        "id": "B025.w12",
+        "word": "so",
+        "offset_s": 3.15
+       },
+       {
+        "id": "B025.w13",
+        "word": "it",
+        "offset_s": 3.27
+       },
+       {
+        "id": "B025.w14",
+        "word": "belongs",
+        "offset_s": 3.61
+       },
+       {
+        "id": "B025.w15",
+        "word": "on",
+        "offset_s": 3.79
+       },
+       {
+        "id": "B025.w16",
+        "word": "the",
+        "offset_s": 4.01
+       },
+       {
+        "id": "B025.w17",
+        "word": "modern",
+        "offset_s": 4.11
+       },
+       {
+        "id": "B025.w18",
+        "word": "side",
+        "offset_s": 4.39
+       },
+       {
+        "id": "B025.w19",
+        "word": "with",
+        "offset_s": 4.75
+       },
+       {
+        "id": "B025.w20",
+        "word": "the",
+        "offset_s": 5.01
+       },
+       {
+        "id": "B025.w21",
+        "word": "yacht,",
+        "offset_s": 5.13
+       },
+       {
+        "id": "B025.w22",
+        "word": "over",
+        "offset_s": 5.37
+       },
+       {
+        "id": "B025.w23",
+        "word": "toward",
+        "offset_s": 5.85
+       },
+       {
+        "id": "B025.w24",
+        "word": "the",
+        "offset_s": 6.05
+       },
+       {
+        "id": "B025.w25",
+        "word": "smaller",
+        "offset_s": 6.25
+       },
+       {
+        "id": "B025.w26",
+        "word": "boats.",
+        "offset_s": 6.57
+       }
+      ]
+     }
+    ],
+    "signals": {
+     "pulse-yacht-b025": {
+      "type": "pulse",
+      "at": {
+       "beat": "B025",
+       "word_id": "B025.w21",
+       "offset_s": 0.0558
+      },
+      "amount": 0.1,
+      "attack": 0.15,
+      "release": 0.2,
+      "mention": "B025: \"yacht\" /j/ waveform onset 158.236 on playing take ravi-b025 (MIXED + RAVI ONLY) @153.0358, palatal F2 onset 5.200 s ±20 ms (row 6144; was 158.380 on hadi line-b025)",
+      "sync": "peak = at + attack = 158.2158, -20 ms vs onset; Hadi take: re-measure on swap"
+     }
+    }
+   },
+   {
+    "id": "B026",
+    "title": "From a line to a plane",
+    "purpose": "From a line to a plane — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+    "motifs": [],
+    "written": {
+     "narration": "On the line, we could arrange these boats by size. On the plane, we can see how they compare both size and history.",
+     "caption": "On the line, we could arrange these boats by size. On the plane, we can see how they compare both size and history.",
+     "on_screen_text": [
+      "Size",
+      "Longer history",
+      "More recent designs"
+     ],
+     "on_screen_text_note": "draft: needs Hadi - read from the cut frames"
+    },
+    "visual": {
+     "notes": "Use the horizontal and vertical projections on the tray to compare size and history. Keep the three vessel locations visible together.",
+     "layers": [
+      {
+       "layer": "two-numbers",
+       "why": "the runabout finishes sliding left",
+       "props": [
+        "vessels/runabout-set"
+       ]
+      },
+      {
+       "layer": "two-numbers",
+       "why": "'on the plane': the galleon-yacht dashed column darkens in place (same size), the yacht row extends to the runabout and darkens (same history)",
+       "props": [
+        "plane-marks/size-column-up",
+        "plane-marks/size-column-down",
+        "plane-marks/recent-row"
+       ]
+      }
+     ],
+     "keep_legacy_picture": true,
+     "keep_reason": "U3 v5 (plans/context/units/unit-03-APPROVED-v5.pdf, panels_v5) P10a-P10: size line highlights (boats by size on the line), then dashed guides turn solid comparing size and history on the plane PROVISIONAL: matched from the panel text only, legacy frames NOT yet compared (capture OOM 2026-12-19 19:1x-19:41); confirm on G6 frames before landing."
+    },
+    "audio": {
+     "voice": "clean voice-only file(s), one per line: assets/voice/lines/B025_where-would-you-put-a-runabout.wav, assets/voice/lines/B026_size-and-history.wav",
+     "music": "the real score (assets/audio/score/workshop-score.mp3); no stand-in beds",
+     "sfx": [],
+     "sfx_note": "no sound effects (Hadi, 2026-12-10)",
+     "clips": [
+      "voice-025",
+      "voice-026"
+     ]
+    },
+    "status": "built in system (batch 6, section-zero-b001-030.json; awaiting Hadi review)",
+    "timing": {
+     "src": [
+      167.92815,
+      175.02815
+     ],
+     "follow": {
+      "clip_id": "voice-026",
+      "tail_s": 1.245
+     }
+    },
+    "src": "plans/context/units/unit-03/TRANSCRIPT_LOCKED.md#B026",
+    "clips": [
+     {
+      "id": "voice-026",
+      "asset": "ravi-b026",
+      "why": "Row 30432 ESC-STAGE-B026-2225 (2026-12-13): clone line-b026 says 'compare in both' vs locked 'compare both' (ASR, plans/context/units/unit-03/b026_audio_exec2201.md), so the clip asset is the Ravi take of the exact locked wording until FINAL-RUN (row 28177); clone held in voices.hadi_held, never plays. Shifted earlier per s143 swap-offset-check: at 1.003 -> 0.195, speech lead 0.25 s (energy onset 0.055 s into take), speech end 6.40 s, tail 0.70 s of the 7.10 s beat (was lead 1.06 / tail -0.11). Gain/fades = voices.ravi.",
+      "gain": 0.7525,
+      "fadeIn": 0.01,
+      "fadeOut": 0.02,
+      "fadeCurve": "linear",
+      "voices": {
+       "hadi_held": "line-b026",
+       "ravi": {
+        "asset": "ravi-b026",
+        "gain": 0.7525,
+        "fadeIn": 0.01,
+        "fadeOut": 0.02,
+        "fadeCurve": "linear"
+       },
+       "previous": null
+      },
+      "voices_why": "Hadi 2026-12-11 02:32: iterated part plays Ravi until final clone swap",
+      "at": 0.195
+     }
+    ]
+   }
+  ],
+  "title": "Yacht and runabout find their places; line against plane",
+  "src": "U3 APPROVED v5 p3 P7-P10",
+  "visual": {
+   "nodes": [
+    {
+     "id": "u3-s2-carry-vignette",
+     "type": "group",
+     "box": [
+      0,
+      0,
+      1280,
+      720
+     ],
+     "time": [
+      0,
+      "@scene_end"
+     ],
+     "style": {
+      "background": "radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 58%, rgba(58,42,24,0.55) 100%)",
+      "pointerEvents": "none"
+     },
+     "tracks": {
+      "opacity": [
+       [
+        0,
+        0.2
+       ],
+       [
+        "@scene_end",
+        0.2
+       ]
+      ]
+     },
+     "why": "Scene-long carry: one held edge grade across B024, B025, B026 so the kept legacy picture reads as one camera setup (yacht/runabout placed; line vs plane); centre 58% fully transparent, nothing over the action, fades in/out at the scene edges only. | U3-PERFECT-1430: held at 0.2 across scene joins (no 0.2->0->0.2 breathing at each join); fades in only at the unit start (B022) and out only at B035.1 end.",
+     "children": [],
+     "src": "U3 APPROVED v5 p3 P7-P10"
+    }
+   ]
+  }
+ }
+]

@@ -1,0 +1,454 @@
+[
+ {
+  "id": "U1-S3",
+  "pdf_unit": "U1",
+  "beats": [
+   {
+    "id": "B007",
+    "title": "Words, numbers and language models",
+    "purpose": "Words, numbers and the Transformer — final: approved U1 v9 P09-P11",
+    "motifs": [
+     "M03"
+    ],
+    "written": {
+     "narration": "Starting with what you already know about words and numbers, you can discover some of the reasoning behind the language model that researchers at Google built.",
+     "caption": "Starting with what you already know about words and numbers, you can discover some of the reasoning behind the language model that researchers at Google built.",
+     "on_screen_text": [
+      "LANGUAGE MODELS",
+      "Google"
+     ],
+     "on_screen_text_note": "verified against unit-01 storyboard v9 frames P09-P11 (anchor_v9.md); LANGUAGE MODELS, Google",
+     "narration_source": "Ravi placeholder B007_ravi.wav (Hadi revert 2026-12-11 02:35; plays until the clone take)"
+    },
+    "visual": {
+     "notes": "Keep the workshop wide. Warm the existing Transformer lettering and lift contrast around the bulb as the CRT and bench hold their positions. The approved B lighting gives the bulb a warm spill on the computer lid while the existing lettering stays readable.",
+     "layers": [
+      {
+       "layer": "title",
+       "why": "LANGUAGE MODELS rises on the back bench on the spoken \"language models\"; warmed by the bulb"
+      },
+      {
+       "layer": "lamp",
+       "why": "warm bulb on the computer only in this beat (unit rule): the idea \"switches on\" - final: approved U1 v9 P09-P11"
+      },
+      {
+       "layer": "crt-text",
+       "why": "fork diagram fades, Google appears on the screen - final: approved U1 v9 P09-P11"
+      },
+      {
+       "layer": "words",
+       "why": "WORDS pulses once (the input of the model) - final: approved U1 v9 P09-P11"
+      },
+      {
+       "layer": "count",
+       "why": "\"1, 2, 3...\" pulses with a glaze sweep (the output side) - final: approved U1 v9 P09-P11"
+      },
+      {
+       "layer": "writing",
+       "why": "held - final: approved U1 v9 P09-P11"
+      },
+      {
+       "layer": "computer",
+       "why": "held - final: approved U1 v9 P09-P11"
+      },
+      {
+       "layer": "book",
+       "why": "held - final: approved U1 v9 P09-P11"
+      }
+     ],
+     "keep_legacy_picture": true,
+     "keep_reason": "Legacy picture compared with U1 v9 P9-P11 (approved PDF panels are frames of our own player, VISUAL_NARRATION appendix): WORDS pulse on \"words\", \"1, 2, 3...\" brightens on \"numbers\", fork fades from the CRT, bulb on the CRT lights, LANGUAGE MODELS sign settles on the back bench, Google wipes onto the screen after it is spoken; camera wide and still. Kept: no TARGET item for this beat in the approved panel text; G6 frames in hidden_files/video_build/evidence/B007/ (G6 start+0.3 / mid / end-0.3) checked by eye against the panel by W7 before landing.",
+     "keep_panels": "U1 v9 P9-P11"
+    },
+    "audio": {
+     "voice": "clean voice-only file(s), one per line: assets/voice/lines/B007_voice_language-models.wav",
+     "music": "the real score (assets/audio/score/workshop-score.mp3); no stand-in beds",
+     "sfx": [],
+     "sfx_note": "no sound effects (Hadi, 2026-12-10)",
+     "clips": [
+      "voice-07"
+     ]
+    },
+    "status": "built in system (batch 2, section-zero-b001-010.json; awaiting Hadi review)",
+    "timing": {
+     "src": [
+      23.565,
+      33.478
+     ],
+     "follow": {
+      "clip_id": "voice-07",
+      "tail_s": 1.893
+     }
+    },
+    "src": "plans/context/units/unit-01/transcript-beats.md#B007",
+    "clips": [
+     {
+      "id": "voice-07",
+      "asset": "ravi-b007",
+      "gain": 0.7551,
+      "why": "B007 line (final take). Starts 0.35 s after B006's speech ends. The take is longer than the old one, so every clip after it moves by delta_after_b007 = 2.145 s (see b007_formula). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS. | row34693 AUDIO-VALIDATOR-17ERR-FIX: speech onset was -0.225 beat-local (head trim would cut speech), so B006/B007 boundary moved 0.335s earlier (src 23.9->23.565 both sides, picture continuous, total duration and all absolute onsets unchanged); at -0.225->0.11, file now starts exactly at B007 start.",
+      "voices": {
+       "hadi": null,
+       "ravi": "ravi-b007",
+       "previous": "voice-07-take"
+      },
+      "why_voice": "P110: B007 wording is final (\"…the language model that researchers at Google built.\"); the only Hadi recording says the rejected \"transformers\" line, so both modes play the Ravi take until Hadi's clone of the ticked wording arrives (HQ m-muse-012).",
+      "at": 0.11,
+      "markers": [
+       {
+        "id": "B007.w01",
+        "word": "Starting",
+        "offset_s": 0.0
+       },
+       {
+        "id": "B007.w02",
+        "word": "with",
+        "offset_s": 0.21
+       },
+       {
+        "id": "B007.w03",
+        "word": "what",
+        "offset_s": 0.49
+       },
+       {
+        "id": "B007.w04",
+        "word": "you",
+        "offset_s": 0.75
+       },
+       {
+        "id": "B007.w05",
+        "word": "already",
+        "offset_s": 0.89
+       },
+       {
+        "id": "B007.w06",
+        "word": "know",
+        "offset_s": 1.17
+       },
+       {
+        "id": "B007.w07",
+        "word": "about",
+        "offset_s": 1.55
+       },
+       {
+        "id": "B007.w08",
+        "word": "words",
+        "offset_s": 1.83
+       },
+       {
+        "id": "B007.w09",
+        "word": "and",
+        "offset_s": 2.23
+       },
+       {
+        "id": "B007.w10",
+        "word": "numbers,",
+        "offset_s": 2.49
+       },
+       {
+        "id": "B007.w11",
+        "word": "you",
+        "offset_s": 2.83
+       },
+       {
+        "id": "B007.w12",
+        "word": "can",
+        "offset_s": 3.33
+       },
+       {
+        "id": "B007.w13",
+        "word": "discover",
+        "offset_s": 3.45
+       },
+       {
+        "id": "B007.w14",
+        "word": "some",
+        "offset_s": 3.75
+       },
+       {
+        "id": "B007.w15",
+        "word": "of",
+        "offset_s": 4.07
+       },
+       {
+        "id": "B007.w16",
+        "word": "the",
+        "offset_s": 4.15
+       },
+       {
+        "id": "B007.w17",
+        "word": "reasoning",
+        "offset_s": 4.25
+       },
+       {
+        "id": "B007.w18",
+        "word": "behind",
+        "offset_s": 4.73
+       },
+       {
+        "id": "B007.w19",
+        "word": "the",
+        "offset_s": 5.15
+       },
+       {
+        "id": "B007.w20",
+        "word": "language",
+        "offset_s": 5.43
+       },
+       {
+        "id": "B007.w21",
+        "word": "model",
+        "offset_s": 5.81
+       },
+       {
+        "id": "B007.w22",
+        "word": "that",
+        "offset_s": 6.23
+       },
+       {
+        "id": "B007.w23",
+        "word": "researchers",
+        "offset_s": 6.45
+       },
+       {
+        "id": "B007.w24",
+        "word": "at",
+        "offset_s": 6.83
+       },
+       {
+        "id": "B007.w25",
+        "word": "Google",
+        "offset_s": 7.25
+       },
+       {
+        "id": "B007.w26",
+        "word": "built.",
+        "offset_s": 7.39
+       }
+      ]
+     }
+    ],
+    "signals": {
+     "pulse-words-b007": {
+      "type": "pulse",
+      "at": {
+       "beat": "B007",
+       "word_id": "B007.w08",
+       "offset_s": 0.06
+      },
+      "amount": 0.125,
+      "attack": 0.08,
+      "release": 0.35,
+      "mention": "B007: \"words\" — peak = at+attack 0.08 = 25.565 = WORDS onset 25.585 − 20 ms (captions.json ASR; UPDF-APPLY-U01-7 row 7180, replaces b8-words base pulse peaking 25.767)"
+     },
+     "pulse-numbers-b007": {
+      "type": "pulse",
+      "at": {
+       "beat": "B007",
+       "word_id": "B007.w10",
+       "offset_s": 0.02
+      },
+      "amount": 0.14,
+      "attack": 0.08,
+      "release": 0.35,
+      "mention": "B007: \"numbers\" — peak = at+attack 0.08 = 26.185 = NUM onset 26.205 − 20 ms (Ravi take B007_ravi.wav @23.565, file 2.640 = midpoint of \"and numbers\" nasal murmur 2.575–2.705; faster-whisper numbers 2.660; ATOM-B007-SYNC-107MS)"
+     }
+    }
+   },
+   {
+    "id": "B008",
+    "title": "A tool for the series",
+    "purpose": "A tool for the series — final: approved U1 v9 P12-P13",
+    "motifs": [
+     "M14"
+    ],
+    "written": {
+     "narration": "And the picture you develop here will be one of our tools throughout the rest of the series.",
+     "caption": "And the picture you develop here will be one of our tools throughout the rest of the series.",
+     "on_screen_text": [],
+     "on_screen_text_note": "verified against unit-01 storyboard v9 frames P12-P13 (anchor_v9.md); no on-screen text"
+    },
+    "visual": {
+     "notes": "Let the wide workshop settle. Withdraw the fork sheet and opening props as the small ceramic tray enters beside the fixed CRT.",
+     "layers": [
+      {
+       "layer": "writing",
+       "why": "card and pencil withdraw: the opening contract is done - final: approved U1 v9 P12-P13"
+      },
+      {
+       "layer": "words",
+       "why": "WORDS shrinks away - final: approved U1 v9 P12-P13"
+      },
+      {
+       "layer": "count",
+       "why": "numbers shrink away - final: approved U1 v9 P12-P13"
+      },
+      {
+       "layer": "book",
+       "why": "the dictionary closes and slides aside - final: approved U1 v9 P12-P13"
+      },
+      {
+       "layer": "title",
+       "why": "TRANSFORMER and its light withdraw - final: approved U1 v9 P12-P13"
+      },
+      {
+       "layer": "crt-text",
+       "why": "Google fades, screen goes dark - final: approved U1 v9 P12-P13"
+      },
+      {
+       "layer": "tray",
+       "why": "the ceramic tray lands beside the computer: the new work surface - final: approved U1 v9 P12-P13"
+      },
+      {
+       "layer": "computer",
+       "why": "stays on the table, as in the cut - final: approved U1 v9 P12-P13"
+      }
+     ],
+     "keep_legacy_picture": true,
+     "keep_reason": "Legacy picture compared with U1 v9 P12-P13 (approved PDF panels are frames of our own player, VISUAL_NARRATION appendix): table front clears (words, card, pencil gone, dictionary closes), sign leaves the bench, screen goes dark, pale ceramic tray with teal rim drops onto the table centre; camera wide and still. Kept: no TARGET item for this beat in the approved panel text; G6 frames in hidden_files/video_build/evidence/B008/ (G6 start+0.3 / mid / end-0.3) checked by eye against the panel by W7 before landing.",
+     "keep_panels": "U1 v9 P12-P13"
+    },
+    "audio": {
+     "voice": "clean voice-only file(s), one per line: assets/opening/assets/voice-08.wav, assets/opening/assets/one-number/voice-09.wav",
+     "music": "the real score (assets/audio/score/workshop-score.mp3); no stand-in beds",
+     "sfx": [],
+     "sfx_note": "no sound effects (Hadi, 2026-12-10)",
+     "clips": [
+      "voice-08",
+      "voice-09"
+     ]
+    },
+    "status": "built in system (batch 2, section-zero-b001-010.json; awaiting Hadi review)",
+    "timing": {
+     "src": [
+      33.478,
+      38.578
+     ],
+     "follow": {
+      "clip_id": "voice-08",
+      "tail_s": 0.6297
+     }
+    },
+    "src": "plans/context/units/unit-01/transcript-beats.md#B008",
+    "clips": [
+     {
+      "id": "voice-08",
+      "asset": "voice-08",
+      "gain": 0.749,
+      "why": "B008 line. Micro-fades (linear, 10-30 ms, room tone only) remove the edge click of the take's hard start/end. Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
+      "fadeIn": 0.01,
+      "fadeOut": 0.02,
+      "fadeCurve": "linear",
+      "voices": {
+       "hadi": {
+        "asset": "voice-08",
+        "gain": 0.877
+       },
+       "ravi": "ravi-b008",
+       "previous": null
+      },
+      "at": 0.1403,
+      "markers": [
+       {
+        "id": "B008.w01",
+        "word": "And",
+        "offset_s": 0.0
+       },
+       {
+        "id": "B008.w02",
+        "word": "the",
+        "offset_s": 0.32
+       },
+       {
+        "id": "B008.w03",
+        "word": "picture",
+        "offset_s": 0.68
+       },
+       {
+        "id": "B008.w04",
+        "word": "you",
+        "offset_s": 0.94
+       },
+       {
+        "id": "B008.w05",
+        "word": "develop",
+        "offset_s": 1.1
+       },
+       {
+        "id": "B008.w06",
+        "word": "here",
+        "offset_s": 1.38
+       },
+       {
+        "id": "B008.w07",
+        "word": "will",
+        "offset_s": 1.74
+       },
+       {
+        "id": "B008.w08",
+        "word": "be",
+        "offset_s": 2.08
+       },
+       {
+        "id": "B008.w09",
+        "word": "one",
+        "offset_s": 2.22
+       },
+       {
+        "id": "B008.w10",
+        "word": "of",
+        "offset_s": 2.42
+       },
+       {
+        "id": "B008.w11",
+        "word": "our",
+        "offset_s": 2.54
+       },
+       {
+        "id": "B008.w12",
+        "word": "tools",
+        "offset_s": 2.66
+       },
+       {
+        "id": "B008.w13",
+        "word": "throughout",
+        "offset_s": 2.96
+       },
+       {
+        "id": "B008.w14",
+        "word": "the",
+        "offset_s": 3.3
+       },
+       {
+        "id": "B008.w15",
+        "word": "rest",
+        "offset_s": 3.48
+       },
+       {
+        "id": "B008.w16",
+        "word": "of",
+        "offset_s": 3.64
+       },
+       {
+        "id": "B008.w17",
+        "word": "the",
+        "offset_s": 3.82
+       },
+       {
+        "id": "B008.w18",
+        "word": "series.",
+        "offset_s": 3.92
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "title": "The model Google built; the table clears and the tray arrives",
+  "src": "U1 APPROVED v9 p4-p5 P9-P13",
+  "visual": {
+   "nodes": []
+  },
+  "live_note": "scene vignette/carry nodes held off live: U1/U2 scored 95 (Hadi 2026-12-19 21:11), taste changes go through in-video A/B"
+ }
+]
