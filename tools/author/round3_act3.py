@@ -181,8 +181,8 @@ def ride(page, p):   # a point on a page follows the page when it lifts
     return [[x[0], r3(add(p, x[1]))] + x[2:] for x in POFF[page]] if len(POFF[page]) > 1 else r3(p)
 def ppin(id, page, at_px, children, t_out, why, ref=REFP, t_in=None):
     dz = PAGES[page][0] + 0.005 if page != "base" else 0.01
-    if page == "p1":   # round 19 text check (101-116 s: read from 7-8 m as the room shows, page 1's lines fell to 58-61 px): drawn 12% larger, and read until the camera backs out
-        ref = ref*1.12
+    if page == "p1":   # round 19 text check (101-116 s: read from 7-8 m as the room shows, page 1's lines fell to 58-61 px): drawn 20% larger, and read until the camera backs out
+        ref = ref*1.2
         for c_ in children:
             if c_.get("type") == "text": c_.setdefault("readUntil", "@named:end")
     n = {"type": "pin", "id": id, "at3d": ride(page, ppt(at_px[0], at_px[1], dz)), "scaleWithDepth": ref, "out": {"at": t_out, "dur": "quick"}, "pinned": children,
@@ -443,7 +443,7 @@ def PGO(D, deg): a = math.radians(deg); c = PGT(0.0); return [c[0] + D*math.sin(
 # sheet stands in the room and turns against the window and the street's lights behind it; at 26 degrees the words keep 90% of their width.
 # It ends 16 degrees right so the return to square for 'Tested' (2 s) stays slow.
 # S24: the camera steps back and to the right as the name is said, so the Transformer forming on the desk beside the paper shares the frame
-ROOMW = [PX + 2.0, YT + 0.3, PL_Z + 8.0]; ROOMWt = [PX + 2.0, 4.4, PL_Z]   # round 19 text check (108-116 s: the page's top line sat 49 px from the frame top): aimed 0.4 m higher;   # aimed low enough that the desk under the towers and their label are in the frame
+ROOMW = [PX + 2.0, YT + 0.3, PL_Z + 8.0]; ROOMWt = [PX + 2.0, 4.6, PL_Z]   # round 19 text check (108-116 s: the page's top line sat 49 px from the frame top): aimed 0.4 m higher;   # aimed low enough that the desk under the towers and their label are in the frame
 # round 16 (script v6: the translation line and its page are gone; their keys had been re-anchored into this line out of order, so the
 # camera sat 5.6 m from a blank sheet through the whole of 'The Transformer was born ... text', r16 stills 116-121 s): from the guess,
 # the camera steps back to the desk as 'The Transformer' is said, landing 1.3 s after the name, so the stacks are seen forming, and
