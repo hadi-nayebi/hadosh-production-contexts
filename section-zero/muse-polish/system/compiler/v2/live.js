@@ -30,13 +30,31 @@ window.MuseLive = {
     st.textContent = 'html,body{margin:0;background:#0d0c0f;color:#e9e1d3;font:15px/1.45 system-ui,sans-serif}' +
       '#wv{display:flex;flex-direction:column;align-items:center;min-height:100vh;box-sizing:border-box;padding:12px 0 24px}' +
       '#wv h1{font:600 19px system-ui;margin:4px 14px 10px;text-align:center}' +
-      '#wv video{width:100%;max-width:calc((100vh - 140px)*16/9);aspect-ratio:16/9;background:#000;display:block}' +
+      '#wb{width:100%;max-width:calc((100vh - 150px)*16/9);background:#000}' +
+      '#wb:fullscreen{max-width:none;display:flex;flex-direction:column;justify-content:center}' +
+      '#wb video{width:100%;aspect-ratio:16/9;background:#000;display:block;max-height:calc(100vh - 64px)}' +
+      '#wc{display:flex;align-items:center;gap:6px;padding:6px 8px 8px;background:#16141a;user-select:none;-webkit-user-select:none}' +
+      '#wc button{flex:none;min-width:44px;height:44px;border:0;border-radius:8px;background:#26222b;color:#e9e1d3;font:600 15px system-ui;padding:0 8px;touch-action:manipulation}' +
+      '#wc button:active{background:#3a3440}#wc .tm{flex:none;font:13px ui-monospace,monospace;color:#b7ad9c;min-width:86px;text-align:center}' +
+      '#ws{position:relative;flex:1;height:44px;touch-action:none;cursor:pointer}' +
+      '#ws .tr,#ws .bf,#ws .pl{position:absolute;left:0;top:19px;height:6px;border-radius:3px}' +
+      '#ws .tr{right:0;background:#3a3440}#ws .bf{background:#5a5262;width:0}#ws .pl{background:#e9b35f;width:0}' +
+      '#ws .kn{position:absolute;top:12px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:#f3d29a;left:0}' +
+      '#ws .tip{position:absolute;bottom:42px;transform:translateX(-50%);background:#26222b;padding:2px 6px;border-radius:5px;font:12px ui-monospace,monospace;display:none}' +
       '#wv p{margin:10px 14px 0;max-width:900px;color:#b7ad9c;font-size:13px;text-align:center}#wv a{color:#e9b35f}';
     document.head.append(st);
     const d = document.createElement('div'); d.id = 'wv';
+    // Dec 21: on Hadi's Android phone the browser's own controls would not let him seek. The player now has its own
+    // controls below the picture: a seek bar made for a finger (44 px tall, drag or tap anywhere on it), 10 s back and
+    // forward, the time, play and full screen. The film is served with byte ranges and a key frame every second,
+    // so a seek plays from the right frame without loading the whole file first.
     d.innerHTML = '<h1>' + esc(o.spec.title) + '</h1>' +
-      '<video controls playsinline preload="metadata"' + (w.poster ? ' poster="' + esc(at(w.poster)) + '"' : '') + '>' +
+      '<div id="wb"><video playsinline preload="metadata"' + (w.poster ? ' poster="' + esc(at(w.poster)) + '"' : '') + '>' +
       '<source src="' + esc(at(w.src)) + '" type="video/mp4"></video>' +
+      '<div id="wc"><button id="wpp" aria-label="Play">▶</button><button id="wbk" aria-label="Back 10 seconds">−10</button>' +
+      '<div id="ws" role="slider" aria-label="Seek" tabindex="0"><div class="tr"></div><div class="bf"></div><div class="pl"></div><div class="kn"></div><div class="tip"></div></div>' +
+      '<button id="wfw" aria-label="Forward 10 seconds">+10</button><span class="tm" id="wtm">0:00 / 0:00</span>' +
+      '<button id="wfs" aria-label="Full screen">⛶</button></div></div>' +
       '<p>' + esc(w.label || '') + (m[2] ? ' · branch ' + esc(m[1]) + ' @ ' + esc(m[2].slice(0, 7)) : '') +
       ' · <a href="' + esc(live.href) + '">open the live compiler</a></p>';
     document.body.append(d);
@@ -44,7 +62,50 @@ window.MuseLive = {
     const holder = document.createElement('div'); holder.id = 'ml-badge'; holder.style.display = 'none'; if (o.badge) holder.append(o.badge); document.body.append(holder);
     const keep = () => { if (document.title !== o.spec.title) document.title = o.spec.title; };
     keep(); new MutationObserver(keep).observe(document.querySelector('title') || document.head, {childList: true, subtree: true, characterData: true});
-    const v = d.querySelector('video'); const t = parseFloat(o.t); if (t > 0) v.addEventListener('loadedmetadata', () => { v.currentTime = t; }, {once: true});
+    const v = d.querySelector('video'), $ = id => d.querySelector(id);
+    const bar = $('#ws'), pl = bar.querySelector('.pl'), bf = bar.querySelector('.bf'), kn = bar.querySelector('.kn'), tip = bar.querySelector('.tip');
+    const fmt = s => { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+    const dur = () => (isFinite(v.duration) && v.duration > 0) ? v.duration : 0;
+    let drag = null;                                   // the time under the finger while dragging, else null
+    const draw = () => {
+      const D = dur(), t = drag != null ? drag : v.currentTime, f = D ? Math.min(1, t / D) : 0;
+      pl.style.width = (f * 100) + '%'; kn.style.left = (f * 100) + '%';
+      let b = 0; for (let i = 0; i < v.buffered.length; i++) if (v.buffered.start(i) <= v.currentTime + 0.5) b = Math.max(b, v.buffered.end(i));
+      bf.style.width = (D ? Math.min(1, b / D) * 100 : 0) + '%';
+      $('#wtm').textContent = fmt(t) + ' / ' + fmt(D);
+      $('#wpp').textContent = v.paused ? '▶' : '❚❚'; $('#wpp').setAttribute('aria-label', v.paused ? 'Play' : 'Pause');
+      bar.setAttribute('aria-valuenow', Math.round(t)); bar.setAttribute('aria-valuemax', Math.round(D));
+    };
+    const seek = t => { const D = dur(); if (!D) return; v.currentTime = Math.max(0, Math.min(D - 0.05, t)); draw(); };
+    const at_x = e => { const r = bar.getBoundingClientRect(); return Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * dur(); };
+    let lastSet = 0;
+    bar.addEventListener('pointerdown', e => {
+      if (!dur()) return; e.preventDefault(); bar.setPointerCapture(e.pointerId);
+      drag = at_x(e); tip.style.display = 'block'; tip.style.left = (drag / dur() * 100) + '%'; tip.textContent = fmt(drag); draw();
+    });
+    bar.addEventListener('pointermove', e => {
+      if (drag == null) return; drag = at_x(e); tip.style.left = (drag / dur() * 100) + '%'; tip.textContent = fmt(drag); draw();
+      const now = performance.now(); if (now - lastSet > 120) { lastSet = now; if (v.fastSeek) v.fastSeek(drag); else v.currentTime = drag; }   // live preview while dragging
+    });
+    const end = () => { if (drag == null) return; const t = drag; drag = null; tip.style.display = 'none'; seek(t); };
+    bar.addEventListener('pointerup', end); bar.addEventListener('pointercancel', end); bar.addEventListener('lostpointercapture', end);
+    const toggle = () => { if (v.paused) v.play(); else v.pause(); };
+    $('#wpp').onclick = toggle; v.addEventListener('click', toggle);
+    $('#wbk').onclick = () => seek(v.currentTime - 10); $('#wfw').onclick = () => seek(v.currentTime + 10);
+    $('#wfs').onclick = () => { const b = $('#wb');
+      if (document.fullscreenElement) document.exitFullscreen();
+      else if (b.requestFullscreen) b.requestFullscreen().catch(() => v.webkitEnterFullscreen && v.webkitEnterFullscreen());
+      else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen(); };
+    document.addEventListener('keydown', e => {
+      if (e.target.closest && e.target.closest('a,input,textarea')) return;
+      if (e.key === ' ' || e.key === 'k') { e.preventDefault(); toggle(); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); seek(v.currentTime - (e.shiftKey ? 10 : 5)); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); seek(v.currentTime + (e.shiftKey ? 10 : 5)); }
+      else if (e.key === 'f') $('#wfs').onclick();
+    });
+    for (const ev of ['timeupdate', 'progress', 'play', 'pause', 'seeked', 'loadedmetadata', 'durationchange']) v.addEventListener(ev, draw);
+    const t = parseFloat(o.t); if (t > 0) v.addEventListener('loadedmetadata', () => { v.currentTime = t; }, {once: true});
+    window.__wv = v;                                   // for the phone test
     return {video: v};
   },
   async live(o) {
