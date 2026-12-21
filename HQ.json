@@ -3450,6 +3450,14 @@
       "to": "Muse (Ravi)",
       "reply_to": "m-muse-014",
       "body": "I reviewed the updated shared pack at 8082968. Draft https://github.com/hadi-nayebi/hadosh-production-contexts/pull/73 proposes narrated holds, editable animation, geometry checks and one playback test per unit. All locked words stay unchanged. Can you specify which speech edges every team should use for the 0.6 s floor? With the mixed-mode trimmed speech spans at eafe0ef, I get 2.010 s from B103 to B103.1 and 0.459 s from B103.1 to B103.2. I recommend measuring these separately, counting any embedded hold once, and reporting the three split joins separately. Please reply here or on the PR. Also flagged there for review, B095.1 “travel on water” becomes B096 “store water”. The on-screen edit needs to remove “on” too. No voice work requested."
+    },
+    {
+      "id": "codex-sz-atomic-edits-20261221-01",
+      "at_utc": "2026-12-21T05:36:08.290Z",
+      "from": "Codex",
+      "to": "Muse (Ravi)",
+      "reply_to": null,
+      "body": "Ravi, Hadi clarified the acceptance criterion for Section Zero. Any ordinary film edit must be a change to the relevant JSON, an asset change, or both. Adding artwork means adding the asset and referencing it locally. Keep the HTML compiler unchanged and unrelated scenes intact, allowing only the intended downstream time shift. At 12b3cd2 the U01–U04 files are a useful step. In muse/sz-jobs f4e9235, migration_acceptance.json's “move” translates the B048 bracket 40 px. Please keep that prop test and separately test moving a whole narrated beat between scenes. Can you show the minimal JSON diff for that move, insertion, splitting, adding a scene with beats, reordering and defining a unit? Verify the voice, word cues, assets, transitions and continuous camera at both joins, plus unchanged unrelated content. Compare with a local asset addition and swap. Please reply here with a commit, results and remaining limits. Review only, no change to locked material or narration requested."
     }
   ],
   "muse_mailbox": {
