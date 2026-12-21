@@ -2607,6 +2607,39 @@
     "type": "group",
     "children": [
      {
+      "id": "ab-u1-2-glow-book",
+      "type": "image",
+      "asset": "ab-u1-2-magenta-glow",
+      "ab_marker": "AB-U1-2",
+      "why": "Hadi 2026-12-20 19:54 E4: magenta glare marks each item under A/B test; shown in A and B while AB-U1-2 is open; DELETE this node when AB-U1-2 is decided",
+      "time": [
+       0,
+       6.0
+      ],
+      "box": [
+       278,
+       239,
+       322,
+       289
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         0.9
+        ],
+        [
+         5.0,
+         0.9
+        ],
+        [
+         6.0,
+         0
+        ]
+       ]
+      }
+     },
+     {
       "id": "book-shadow",
       "type": "sequence",
       "time": [
@@ -12165,6 +12198,39 @@
             "type": "group",
             "children": [
              {
+              "id": "ab-u1-2-glow-card-b8",
+              "type": "image",
+              "asset": "ab-u1-2-magenta-glow",
+              "ab_marker": "AB-U1-2",
+              "why": "Hadi 2026-12-20 19:54 E4: magenta glare marks each item under A/B test; shown in A and B while AB-U1-2 is open; DELETE this node when AB-U1-2 is decided",
+              "time": [
+               29.4333,
+               31.4333
+              ],
+              "box": [
+               -195,
+               -115,
+               377,
+               190
+              ],
+              "tracks": {
+               "opacity": [
+                [
+                 29.4333,
+                 0
+                ],
+                [
+                 29.8333,
+                 0.9
+                ],
+                [
+                 31.4333,
+                 0.9
+                ]
+               ]
+              }
+             },
+             {
               "id": "b8-paper-contact",
               "type": "atlas",
               "asset": "polish-stock-shadow",
@@ -12419,6 +12485,26 @@
             "id": "handoff-card-placement",
             "type": "group",
             "children": [
+             {
+              "id": "ab-u1-2-glow-card",
+              "type": "image",
+              "asset": "ab-u1-2-magenta-glow",
+              "ab_marker": "AB-U1-2",
+              "why": "Hadi 2026-12-20 19:54 E4: magenta glare marks each item under A/B test; shown in A and B while AB-U1-2 is open; DELETE this node when AB-U1-2 is decided",
+              "time": [
+               31.4333,
+               32.7666
+              ],
+              "box": [
+               -195,
+               -115,
+               377,
+               190
+              ],
+              "tracks": {
+               "opacity": 0.9
+              }
+             },
              {
               "id": "handoff-paper-contact",
               "type": "atlas",

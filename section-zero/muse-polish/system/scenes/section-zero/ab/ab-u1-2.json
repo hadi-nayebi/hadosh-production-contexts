@@ -1,0 +1,76 @@
+{
+ "_readme": "A/B region played INSIDE the live film (Hadi 2026-12-19 23:08 + 23:11). Schema: compiler/v2/AB_REGIONS.md. Region starts at film 0: per AB_REGIONS.md rule 5 the countdown runs over the film's first 5 s, visible from the first frame (also while paused); a pick switches the version at once. Magenta glare markers (Hadi 19:54) are separate main-film nodes with ab_marker AB-U1-2 (ids in 'markers'); their asset is declared here, so on decision remove the include AND the marker nodes in one commit.",
+ "regions": [
+  {
+   "id": "AB-U1-2",
+   "kind": "unit",
+   "unit": "U1",
+   "scenes": [
+    "U1-S1",
+    "U1-S2",
+    "U1-S3",
+    "U1-S4"
+   ],
+   "from": "B001",
+   "to": "B008",
+   "lead_s": 5,
+   "title": "Unit 1: book open from the first frame + card/pencil set fades out in place",
+   "why_unit": "Two changes in two scenes (book in B001, card exit in B008), so per Hadi 23:11 the whole unit is the region.",
+   "ruling": "Hadi 2026-12-20 19:53 'Do all four as AB testing' (items 1-2 of Ravi's 19:50 list for Unit 1; items 3-4 are Unit 2) + 19:54 magenta glare on each tested item.",
+   "a": "main film (live), unchanged except the magenta glare markers shown on both sides",
+   "markers": [
+    "ab-u1-2-glow-book",
+    "ab-u1-2-glow-card-b8",
+    "ab-u1-2-glow-card"
+   ],
+   "b": {
+    "note": "dictionary + book-shadow hold the open pose book47 from film 0 (approved U1 v9 PDF P1 open) instead of book1 closed -> opening by 1.85 s; handoff-writing-set (card, mark, fork, pencil) stays in place and fades 1->0 over the same window instead of sliding off the bottom edge. Every other node, timing, camera, audio identical to A.",
+    "assets": {
+     "ab-u1-2-magenta-glow": {
+      "src": "assets/unit-01/ab/ab-u1-2-magenta-glow.png",
+      "sha256": "d0a02017ee693819007a28f9571ee08029687f472d42883e74a1e76f2ad927b3",
+      "note": "Hadi 2026-12-20 19:54 E4: magenta glare marks each item under A/B test; shown in A and B while AB-U1-2 is open; DELETE this node when AB-U1-2 is decided (soft radial magenta halo, 512x512, built by hadi-e4/build.py)"
+     }
+    },
+    "nodes": {
+     "dictionary": {
+      "frames": [
+       [
+        0,
+        "book47"
+       ]
+      ]
+     },
+     "book-shadow": {
+      "frames": [
+       [
+        0,
+        "polish-book47-shadow"
+       ]
+      ]
+     },
+     "handoff-writing-set": {
+      "tracks": {
+       "x": 0,
+       "y": 0,
+       "opacity": [
+        [
+         31.433266667,
+         1
+        ],
+        [
+         31.683266667,
+         1
+        ],
+        [
+         32.733266667,
+         0
+        ]
+       ]
+      }
+     }
+    }
+   }
+  }
+ ]
+}
