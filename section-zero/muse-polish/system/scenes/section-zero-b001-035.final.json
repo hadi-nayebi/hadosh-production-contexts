@@ -19015,6 +19015,11 @@
    "src": "assets/opening/assets/word-and-order/key-green-dark.png",
    "sha256": "3deaf74443eddcc21ef456ace0a11e52559abda1b0aeb3fc17b0749938cbefb9",
    "note": "Hadi E3 2026-12-20 19:29: dark step of the three-key teal ramp (recoloured from key-green.png teal fill only; brass rim unchanged)"
+  },
+  "u04-grid-glare": {
+   "src": "assets/unit-04/grid/u04-grid-glare.png",
+   "sha256": "5aa329866628042fa28f3d7a077b77b7e73f2decdf3d5ac9ad22f3b8b9aa7f6e",
+   "note": "HADI-GRID 2026-12-20 20:26: warm glare ring, Blender 4.2 Cycles emission render 512x512 RGBA (scratch/u4-grid/blender/glare.py), mapped on a plane in space b036"
   }
  },
  "cues": {
