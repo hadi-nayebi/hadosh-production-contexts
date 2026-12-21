@@ -308,10 +308,10 @@ key(pos, CUT, B0, "hold"); key(tgt, CUT, add(GRID, [0, 6.0, 0]), "hold")   # rou
 P = lambda k: [WINS[k][0], WIN_Y + 0.35, GLASS_Z + CAM_D]
 T = lambda k: [WINS[k][0], WIN_Y, GLASS_Z]
 key(pos, "@search.back+0.1", P(0), "sine", "dolly", r1(T(0))); key(tgt, "@search.back+0.1", T(0), "sine")   # 2.3 s from the cut: arrives as the question finishes typing, under 0.8 of depth per second
-key(pos, "@search.answer:end+0.35", add(P(0), [0, 0, -0.25]), "sine"); key(tgt, "@search.answer:end+0.35", T(0), "sine")
-key(pos, "@voice.voice+0.3", P(1), "sine"); key(tgt, "@voice.voice+0.3", T(1), "sine")
-key(pos, "@voice.text:end+0.45", add(P(1), [0, 0, -0.2]), "sine"); key(tgt, "@voice.text:end+0.45", T(1), "sine")
-key(pos, "@voice.document+0.45", P(2), "sine"); key(tgt, "@voice.document+0.45", T(2), "sine")
+key(pos, "@search.answer:end-0.25", add(P(0), [0, 0, -0.25]), "sine"); key(tgt, "@search.answer:end-0.25", T(0), "sine")   # round 19 (v7 has no paced gaps between the jobs): the walks start as each job's last word is said and take 1.3-1.4 s on a glide (even speed, eased ends)
+key(pos, "@voice.becomes+0.2", P(1), "glide"); key(tgt, "@voice.becomes+0.2", T(1), "glide")
+key(pos, "@voice.text:end-0.1", add(P(1), [0, 0, -0.2]), "sine"); key(tgt, "@voice.text:end-0.1", T(1), "sine")
+key(pos, "@voice.summary", P(2), "glide"); key(tgt, "@voice.summary", T(2), "glide")
 key(pos, "@hours:start-0.1", add(P(2), [0, 0, -0.2]), "sine"); key(tgt, "@hours:start-0.1", T(2), "sine")
 # round 16 (Hadi, Dec 20: the motion graphics must play along with the words; script v6 adds 'Millions of hours of speech become text.
 # Billions of searches are answered in written words.'): one job, multiplied. The camera steps back from shop 3 over the whole of
@@ -330,8 +330,8 @@ def geo_move(ra, rb, pA, gA, pB, gB):
         lbl = round(ta + (tb - ta)*k/n, 3)   # film time from the word refs (the authoring re-runs when the take changes)
         key(pos, lbl, pp if k < n else pB, "linear"); key(tgt, lbl, gg if k < n else gB, "linear")
 geo_move("@hours:start-0.1", "@hours:end+0.4", add(P(2), [0, 0, -0.2]), T(2), WIDE_F, WIDE_FT)
-key(pos, "@billions:end-0.9", add(WIDE_F, [0, 0, -0.6]), "sine"); key(tgt, "@billions:end-0.9", WIDE_FT, "sine")
-geo_move("@billions:end-0.9", "@lang.written+0.25", add(WIDE_F, [0, 0, -0.6]), WIDE_FT, P(3), T(3))
+key(pos, "@billions:end-1.5", add(WIDE_F, [0, 0, -0.6]), "sine"); key(tgt, "@billions:end-1.5", WIDE_FT, "sine")
+geo_move("@billions:end-1.5", "@lang.written+0.6", add(WIDE_F, [0, 0, -0.6]), WIDE_FT, P(3), T(3))
 # round 7 (review B3: the old pull-back ended looking east, so the factory that 'one current could run' was never in frame).
 # Electricity is shown as the avenue: its street lights are the grid, and they run west, out of the lit street, to the old factory
 # district on the horizon. The camera leaves the last shop by flying back along the avenue: it steps out to the avenue's middle

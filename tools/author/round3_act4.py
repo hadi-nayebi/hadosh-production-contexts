@@ -29,9 +29,10 @@ def project(cam, tgt, p):
 X17, X26 = -300.0, 700.0
 def XY(year): return X17 + (year - 2017)*(X26 - X17)/9.0
 RIVER_Y = 9.0
-R = [950, 340, -250]                     # the month's roost: where the film's first token was
-C2 = add(R, [-150, -40, 230])
-OPEN = add(R, mul(sub(C2, R), 0.15))     # the film's first camera position, 42 m from the first token
+R = [880, 330, -90]                      # round 19: the token cloud (round3_act1.py), where the film's first token came from
+CBASE = [R[0] - 20.0, round(R[1] + (0.2 - 2.75)*21.0, 1), R[2] + 40.0]   # a point of its flat base, toward the camera
+OPEN = add(R, [-40.0, -105.0, 200.0])    # round 19: the last camera place, under the cloud looking up at its base, 230 m from its centre
+LTOK = add(OPEN, mul(sub(CBASE, OPEN), 42.0/math.dist(CBASE, OPEN)))   # the last token comes to rest 42 m in front of the lens, as the first did
 
 # ---------------- camera ----------------
 cam = world['camera']; pos, tgt = cam['pos'], cam['target']
@@ -91,25 +92,9 @@ key(pos, "@along:end+0.7", SIDE2p, "sine"); key(tgt, "@along:end+0.7", SIDE2t, "
 # S28-S29: the bookend. A cut in the pause after 'alongside it' back to the sky over the east district where the film began, 130 m from
 # the one token left there, on the same line of sight as the opening frame; the camera comes in to the opening's 42 m framing over
 # 'And we'll begin with a question that sounds simple', so the film ends where it began, as the next film's question is asked.
-CUT5 = "@along:end+0.75"   # round 15 (r14 review B5: the last phrase was full for 0.85 s): the cut sits 0.75 s after "alongside it", 0.28 s before "And we'll begin", inside the speaker's own 1 s pause
-u0 = mul(sub(OPEN, R), 1/dist(OPEN, R))
-# round 10 (r9 review B4: after the cut one mote sat on still sky for 4.7 s, and the cut jumped +19% in brightness): the camera starts 30 m
-# higher on the same approach, looking down a little more, so the lit east district fills the bottom of the frame at the cut (closer in tone
-# to the dark river aerial it cuts from) and slides down past the token as the camera descends to the opening framing: the approach is felt
-# round 11 (r10 review B4: the cut was unmatched, a horizontal line on an aerial to one mote on the horizon): the river shot ends with the river's
-# head (today, x 760) at a point on the screen; the sky shot opens with the last token at that same point (the camera aims off it), and the move to
-# the opening framing brings the token to the centre. The bright point is the shared element: the line's head becomes the token.
-C5 = add(add(R, mul(u0, 130)), [0.0, 30.0, 0.0])
-HEAD = project(SIDE2p, SIDE2t, [760.0, RIVER_Y, 0.0])[:2]
-_T5 = list(R)
-for _i in range(40):   # aim so that R lands on HEAD (Newton steps in the camera's right/up plane)
-    _f, _r, _u = basis(C5, _T5); _s = project(C5, _T5, R); _k = dist(C5, _T5)/Fpx
-    _T5 = add(_T5, add(mul(_r, (_s[0] - HEAD[0])*_k), mul(_u, -(_s[1] - HEAD[1])*_k)))
-print('cut5: head at', [round(v) for v in HEAD], 'token at', [round(v) for v in project(C5, _T5, R)[:2]])
-key(pos, CUT5, C5, "hold"); key(tgt, CUT5, _T5, "hold")
-key(pos, "@question.how", OPEN, "sine", "dolly"); key(tgt, "@question.how", R, "sine")
-END = round(s('question', 'meaning', end=True) + 6.0, 1)
-key(pos, END, add(OPEN, mul(sub(R, OPEN), 0.25)), "sine", "dolly"); key(tgt, END, R, "sine")
+CUT5 = "@simple.And"   # round 19 (no cuts): not a cut any more; the moment the last token leaves the cloud (the camera's rise into it is in round19_layer.py)
+END = round(s('question', 'meaning', end=True) + 4.0, 1)   # round 19 preview (r19/prev: the question faded 0.4 s before a still end, and 'Next' showed for under a second): 4.0 s after the last word, the question, the word and the next film's title stay to the last frame while the camera keeps pushing in; round 19 (Hadi, Dec 21: no still stretch over about 3 s): the end card holds 2.5 s, with a slow push
+
 cam['why'] += (" Act 4: a cut to over the river just east of 2017, seen from the south side of the avenue; it pulls out until the river runs across the frame from 2017 (left) to today (right) while the series' "
   "stages are named along it; then a cut back to the sky where the film began, 130 m from one token, and it comes in to the opening's 42 m framing as the next film's question is asked.")
 
@@ -128,11 +113,11 @@ riv['gain_why'] += "; act 4: seen from 1.2 km it is drawn twice as bright while 
 # ---------------- the last token ----------------
 last = {"id": "last", "count": 1, "color": "#f2a64a", "hot": "#ffcf7a", "size": 0.8, "streak": 0.12, "maxStreak": 5, "gain": 0.65,
   "why": "the film's first token again: one amber mote, alone, where the film began",
-  "start": {"kind": "ball", "center": R, "radius": 0.1, "alpha": 0}, "t0": round(s('simple', 'And') - 1.0, 2),
+  "start": {"kind": "ball", "center": CBASE, "radius": 0.1, "alpha": 0}, "t0": round(s('simple', 'And') - 1.0, 2),
   "flock": next(p for p in world['populations'] if p['id'] == 'amber')['flock'],
-  "phases": [{"id": "park", "at": round(s('simple', 'And') - 1.0, 2), "mode": "form", "agents": [0, 1], "shape": {"kind": "points", "points": [R]}, "alpha": 0, "fade": 0.1, "arrive": 1.0, "sway": 0.25,
+  "phases": [{"id": "park", "at": round(s('simple', 'And') - 1.0, 2), "mode": "form", "agents": [0, 1], "shape": {"kind": "points", "points": [CBASE]}, "alpha": 0, "fade": 0.1, "arrive": 1.0, "sway": 0.25,
               "why": "the token waits, unseen, exactly where it will appear: it is never carried off by the start swirl, so it fades in still instead of flying back as a streak"},
-             {"id": "p", "at": CUT5, "mode": "form", "agents": [0, 1], "shape": {"kind": "points", "points": [R]}, "alpha": 1, "fade": 0.12, "fade_why": "round 11: full brightness within about 0.3 s of the cut, where the river's bright head was (r11 stills: with 0.8 it was faint at the cut and the match was lost)", "arrive": 1.0, "sway": 0.25, "size": 6,
+             {"id": "p", "at": CUT5, "mode": "form", "agents": [0, 1], "shape": {"kind": "points", "points": [r2(LTOK)]}, "alpha": 1, "fade": 0.12, "arrive": 1.2, "arrive_why": "round 19: it glides down out of the cloud's base to 42 m in front of the lens (one damped move, about 3 s), as the first one did", "fade_why": "round 11: full brightness within about 0.3 s of the cut, where the river's bright head was (r11 stills: with 0.8 it was faint at the cut and the match was lost)", "arrive": 1.0, "sway": 0.25, "size": 6,
               "why": "S28: from the cut itself (round 6: fading in on 'begin' left the sky empty for the first 0.8 s after the cut; the river shot ends on the stream's bright head, so the cut lands on one bright token, alone) one token is there again, drawn as large as in the opening frame (6 times a mote), so the film ends where it began"}]}
 world['populations'] = [p for p in world['populations'] if p['id'] != 'last'] + [last]
 # ---------------- round 16, beat 35: 'how predicting the next word became agentic systems doing jobs' ----------------
@@ -298,21 +283,27 @@ kids += [
   dict(pin("al2", [XY(2023.0), RIVER_Y, 0.0], "must", "how to use it", "@along.how#2", "@along:end+0.2", "S27 (round 16, his words in v6): the first thing the series gives the viewer, under the river, as it is said"), **{"out": {"at": "@along:end+0.35", "dur": 0.4, "ease": "sine"}, "out_why": "round 15 (r14 review B5): the phrases hold 0.35 s past the last word and fade over 0.4 s into the cut"}),
   dict(pin("al3", [XY(2023.0), RIVER_Y, 0.0], "must", "how to live through it", "@along.how#3", "@along:end+0.2", "S27 (round 16, his words in v6): the second, over the river near today, as the city's rooms brighten"), **{"out": {"at": "@along:end+0.35", "dur": 0.4, "ease": "sine"}, "out_why": "round 15 (r14 review B5): the phrases hold 0.35 s past the last word and fade over 0.4 s into the cut"}),
 ]
-for _k in kids:
-    if _k.get("id") in ("al2", "al3"): _k["pinned"][0]["at"] = [0, 150 if _k["id"] == "al2" else 245]   # round 17 (r16 review B6: the job streams crossed 'how to live through it' above the line): 'how to use it' above the line over 2021, 'how to live through it' below it before today, clear of the jobs, which run north-east of the head
+# round 19 preview (r19/prev 121-123 s: with the camera now rising over the avenue, the river and the wires ran through both phrases):
+# the two phrases are fixed to the screen at the top centre, over the sky and the far city, where no stream runs at that time
+for _i, _k in enumerate(kids):
+    if _k.get("id") in ("al2", "al3"):
+        _t = dict(_k["pinned"][0]); _t["at"] = [960, 150 if _k["id"] == "al2" else 235]; _t["id"] = _k["id"]
+        _t["in"] = _k["in"]; _t["out"] = _k["out"]; _t["why"] = _k["why"] + "; round 19: on the screen's top centre, clear of every stream"
+        _t["backing"] = {"fill": "rgba(6,8,14,0.62)", "pad": [30, 16], "feather": 22}
+        kids[_i] = _t
 
 Q = "How could a computer turn a word into numbers, and still keep its meaning?"
 qw = Q.split(); spoken = [w['w'] for w in LT['question']['words']]
 assert [nrm(w) for w in qw] == [nrm(w) for w in spoken], (qw, spoken)
 qt = [round(LT['question']['at'] - LT['question']['s0'] + w['s'], 3) for w in LT['question']['words']]
 kids.append({"type": "text", "id": "q", "tier": "titleL", "at": [960, 175], "text": Q, "words": [{"text": w, "t": t} for w, t in zip(qw, qt)], "wrap": 1500, "style": {"align": "center"},
-             "in": {"at": "@question.how", "dur": "std", "preset": "rise"}, "out": {"at": END - 0.4, "dur": "slow"},
+             "in": {"at": "@question.how", "dur": "std", "preset": "rise"}, "out": {"at": END - 0.5, "dur": 0.5}, "backing": {"fill": "rgba(6,8,14,0.62)", "pad": [30, 16], "feather": 22},
              "why": "S29: the next film's question, each word as it is spoken, top centre above the token: it is the one thing left in the frame"})
-kids.append({"type": "pin", "id": "lastword", "at3d": {"pop": "last", "phase": "p", "k": 0}, "in": {"at": "@question.word", "dur": "std", "preset": "fade"}, "out": {"at": END - 0.4, "dur": "slow"},
+kids.append({"type": "pin", "id": "lastword", "at3d": {"pop": "last", "phase": "p", "k": 0}, "in": {"at": "@question.word", "dur": "std", "preset": "fade"}, "out": {"at": END - 0.5, "dur": 0.5},
   "pinned": [{"type": "rect", "box": [-105, -46, 210, 92], "radius": 14, "fill": "#f2a64a"}, {"type": "text", "tier": "tile", "at": [0, 23], "text": "word"}],
   "why": "S29: the token becomes a word on 'a word' and stays a word: the question is asked, not answered. Round 15 (Hadi, Dec 19: 'don't reveal the answer by showing multiple numbers'): the row of numbers that appeared under it on 'into numbers' is gone, so the next film keeps its answer"})
-kids.append({"type": "text", "id": "next", "tier": "source", "at": [960, 975], "text": "Next: How would you turn a word into numbers?",
-             "in": {"at": "@question.meaning:end+1.2", "dur": "slow", "preset": "rise"}, "out": {"at": END - 0.4, "dur": "slow"},
+kids.append({"type": "text", "id": "next", "tier": "must", "at": [960, 960], "text": "Next: How would you turn a word into numbers?", "backing": {"fill": "rgba(6,8,14,0.62)", "pad": [30, 16], "feather": 22},
+             "in": {"at": "@question.meaning:end+0.6", "dur": "slow", "preset": "rise"}, "out": {"at": END - 0.5, "dur": 0.5},
              "why": "the invitation: the title of the series' next film, which starts from this question. Round 18 (r18 review N6): no chapter number, because the series repo calls that film Chapter 0 while Hadi calls this film Chapter 0 (Dec 14); the title alone is right either way"})
 a4 = {"type": "group", "id": "a4", "chapter": "The series", "time": ["@series:start", END], "children": kids,
       "why": "Act 4 words: the series' stages along the river as they are named, what the viewer will get, and the next film's question."}

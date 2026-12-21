@@ -115,34 +115,7 @@
      "why": "the blank where the French will go, the same amber underline as the blanks on pages 2 and 3"
     }
    ],
-   "why": "S19: an English sentence (understand) and the empty place where its French should be (translate): the goal, not yet reached; the same sentence is translated in S23 (written in ink on the paper's page 1)",
-   "tracks": {
-    "opacity": [
-     [
-      0,
-      1
-     ],
-     [
-      "@team.team+0.10",
-      1
-     ],
-     [
-      "@team.team+0.30",
-      0,
-      "inout"
-     ],
-     [
-      "@lookback.It+0.62",
-      0
-     ],
-     [
-      "@lookback.It+0.88",
-      1,
-      "out"
-     ]
-    ]
-   },
-   "cover_why": "hidden while the title page lies on page 1 (see COVER)"
+   "why": "S19: an English sentence (understand) and the empty place where its French should be (translate): the goal, not yet reached; the same sentence is translated in S23 (written in ink on the paper's page 1)"
   },
   {
    "type": "pin",
@@ -244,34 +217,7 @@
      "wrap": 400
     }
    ],
-   "why": "S20: 'learn to predict the next word': a sentence a person began (dark ink) and the next word the model writes (amber ink), on 'next word', under the hope on the same page; the title page comes down over it for the team, and as it lifts again the line becomes the look-back sentence in place (written in ink on the paper's page 1)",
-   "tracks": {
-    "opacity": [
-     [
-      0,
-      1
-     ],
-     [
-      "@team.team+0.25",
-      1
-     ],
-     [
-      "@team.team+0.45",
-      0,
-      "in"
-     ],
-     [
-      "@lookback.It+0.5",
-      0
-     ],
-     [
-      "@lookback.It+0.8",
-      1,
-      "out"
-     ]
-    ]
-   },
-   "cover_why": "hidden while the title page lies on page 1 (see COVER)"
+   "why": "S20: 'learn to predict the next word': a sentence a person began (dark ink) and the next word the model writes (amber ink), on 'next word', under the hope on the same page; the title page comes down over it for the team, and as it lifts again the line becomes the look-back sentence in place (written in ink on the paper's page 1)"
   },
   {
    "type": "pin",
@@ -319,7 +265,7 @@
      "text": "Once upon a time",
      "wrap": 1400,
      "in": {
-      "at": "@lookback.It",
+      "at": "@team.attention",
       "dur": "std",
       "preset": "fade"
      }
@@ -335,7 +281,7 @@
      "radius": 4,
      "fill": "#6a2c00",
      "in": {
-      "at": "@lookback.It+0.3",
+      "at": "@team.attention+0.3",
       "dur": "std",
       "preset": "fade"
      }
@@ -474,37 +420,10 @@
    ],
    "why": "S22: the same sentence, now whole, and the blank after it; arcs from each earlier word into the blank, widest from the words that matter most; it lifts away with its page on 'Try it' (written in ink on the paper's page 1)",
    "in": {
-    "at": "@lookback.It",
+    "at": "@team.attention",
     "dur": "std",
     "preset": "fade"
-   },
-   "tracks": {
-    "opacity": [
-     [
-      0,
-      1
-     ],
-     [
-      "@team.team+0.25",
-      1
-     ],
-     [
-      "@team.team+0.45",
-      0,
-      "in"
-     ],
-     [
-      "@lookback.It+0.5",
-      0
-     ],
-     [
-      "@lookback.It+0.8",
-      1,
-      "out"
-     ]
-    ]
-   },
-   "cover_why": "hidden while the title page lies on page 1 (see COVER)"
+   }
   },
   {
    "type": "counter",
@@ -524,83 +443,82 @@
       2026
      ],
      [
-      "@minds:end+0.85",
-      2026,
-      "hold"
+      77.421,
+      2026
      ],
      [
-      78.492,
-      2025.991,
+      77.695,
+      2025.985,
       "linear"
      ],
      [
-      78.712,
-      2025.932,
+      77.969,
+      2025.886,
       "linear"
      ],
      [
-      78.933,
-      2025.783,
+      78.242,
+      2025.639,
       "linear"
      ],
      [
-      79.154,
-      2025.524,
+      78.516,
+      2025.219,
       "linear"
      ],
      [
-      79.374,
-      2025.154,
+      78.79,
+      2024.644,
       "linear"
      ],
      [
-      79.595,
-      2024.699,
+      79.064,
+      2023.971,
       "linear"
      ],
      [
-      79.816,
-      2024.199,
+      79.338,
+      2023.274,
       "linear"
      ],
      [
-      80.036,
-      2023.664,
+      79.612,
+      2022.577,
       "linear"
      ],
      [
-      80.257,
-      2023.088,
+      79.885,
+      2021.88,
       "linear"
      ],
      [
-      80.478,
-      2022.464,
+      80.159,
+      2021.183,
       "linear"
      ],
      [
-      80.699,
-      2021.785,
+      80.433,
+      2020.485,
       "linear"
      ],
      [
-      80.919,
-      2021.039,
+      80.707,
+      2019.788,
       "linear"
      ],
      [
-      81.14,
-      2020.211,
+      80.981,
+      2019.091,
       "linear"
      ],
      [
-      81.361,
-      2019.283,
+      81.254,
+      2018.394,
       "linear"
      ],
      [
-      81.581,
-      2018.226,
+      81.528,
+      2017.697,
       "linear"
      ],
      [
@@ -611,7 +529,7 @@
     ]
    },
    "in": {
-    "at": "@minds:end+0.85",
+    "at": "@minds:end+0.3",
     "dur": "quick",
     "preset": "fade"
    },
@@ -620,100 +538,6 @@
     "dur": "quick"
    },
    "why": "S18: the trail leads back from today: the year counts down from 2026 to 2017 with the camera's descent to the 2017 window (sampled every sixteenth of the move)"
-  },
-  {
-   "type": "pin",
-   "id": "attn_hl",
-   "at3d": [
-    [
-     0,
-     [
-      -299.909,
-      6.038,
-      -29.435
-     ]
-    ],
-    [
-     85.514,
-     [
-      -299.909,
-      6.038,
-      -29.435
-     ]
-    ],
-    [
-     86.414,
-     [
-      -299.909,
-      12.438,
-      -28.935
-     ],
-     "inout"
-    ],
-    [
-     94.475,
-     [
-      -299.909,
-      12.438,
-      -28.935
-     ]
-    ],
-    [
-     95.375,
-     [
-      -299.909,
-      6.038,
-      -29.435
-     ],
-     "inout"
-    ],
-    [
-     97.449,
-     [
-      -299.909,
-      6.038,
-      -29.435
-     ]
-    ],
-    [
-     98.349,
-     [
-      -299.909,
-      12.438,
-      -28.935
-     ],
-     "inout"
-    ]
-   ],
-   "scaleWithDepth": 6.0,
-   "in": {
-    "at": "@team.attention",
-    "dur": "std",
-    "preset": "fade"
-   },
-   "out": {
-    "at": "@lookback.It",
-    "dur": "quick"
-   },
-   "pinned": [
-    {
-     "type": "rect",
-     "box": [
-      -276.4,
-      -68.3,
-      552.8,
-      136.5
-     ],
-     "radius": 24,
-     "fill": "rgba(242,166,74,0.28)",
-     "shadow": [
-      "rgba(242,166,74,0.35)",
-      22,
-      0
-     ]
-    }
-   ],
-   "why": "L21: 'a new design around one idea, attention': the word in the paper's own title is marked in the token colour as it is said; it lifts away with the title page"
   },
   {
    "type": "pin",

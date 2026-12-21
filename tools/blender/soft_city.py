@@ -312,6 +312,51 @@ if ROOM:
     import room2017
     room2017.build(S, b3, N, L, math_, haze, simple, link_mesh)
 
+# ---------------- round 19: the electric grid (world.grid, written by tools/author/round19_layer.py) ----------------
+# the power station's hall, a high-voltage line on four lattice pylons, the street poles along the avenue's north curb, the wires between
+# them and the service drops into the buildings: the same points the current (population 'electron') runs along, so it always runs on a
+# wire that is there. Steel and wood in the city's own darks; the wires a little thicker than life (0.12 m) so they read at 640 px.
+G = world.get('grid')
+if G:
+    steel = bpy.data.materials.new('steel'); steel.diffuse_color = (0.16, 0.16, 0.18, 1); steel.use_nodes = True
+    steel.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (0.16, 0.16, 0.18, 1); steel.node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value = 0.6
+    wood = bpy.data.materials.new('wood'); wood.use_nodes = True; wood.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (0.20, 0.14, 0.10, 1)
+    def rod(a, b, r, mat):   # a cylinder from a to b (three.js coords)
+        A, Bv = b3(a), b3(b); d = Bv - A; L = d.length
+        bpy.ops.mesh.primitive_cylinder_add(vertices=6, radius=r, depth=L, location=(A + Bv)/2)
+        o = bpy.context.object; o.rotation_euler = d.to_track_quat('Z', 'Y').to_euler(); o.data.materials.append(mat); return o
+    def wire(pts, r=0.12):
+        cu = bpy.data.curves.new('w', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = r; cu.bevel_resolution = 1
+        sp = cu.splines.new('POLY'); sp.points.add(len(pts) - 1)
+        for k, q in enumerate(pts): v = b3(q); sp.points[k].co = (v.x, v.y, v.z, 1)
+        o = bpy.data.objects.new('w', cu); o.data.materials.append(steel); S.collection.objects.link(o); return o
+    def sagp(a, b, d, n=8): return [[a[0] + (b[0]-a[0])*k/n, a[1] + (b[1]-a[1])*k/n - d*4*(k/n)*(1-k/n), a[2] + (b[2]-a[2])*k/n] for k in range(n + 1)]
+    H = G['plant']['hall']
+    bpy.ops.mesh.primitive_cube_add(size=1, location=b3([H['x'], H['h']/2, H['z']])); hall = bpy.context.object; hall.scale = (H['w'], H['d'], H['h']); hall.data.materials.append(steel)
+    PH = G['pylonHeight']; tops = []
+    for q in G['pylons']:
+        x, z = q[0], q[2]
+        for sx, sz in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
+            rod([x + sx*4.0, 0, z + sz*4.0], [x + sx*1.0, PH, z + sz*1.0], 0.35, steel)
+        for hh in (10, 20, 30):   # braces
+            w = 4.0 - 3.0*hh/PH
+            for (ax, az), (bx, bz) in (((-w, -w), (w, -w)), ((w, -w), (w, w)), ((w, w), (-w, w)), ((-w, w), (-w, -w))):
+                rod([x + ax, hh, z + az], [x + bx, hh, z + bz], 0.2, steel)
+        rod([x - 8.0, PH - 4, z], [x + 8.0, PH - 4, z], 0.3, steel)   # the cross-arm (across the line's direction is close to x here)
+        tops.append([x, PH - 2.0, z])
+    sub = G['substation']; prev = [sub[0], 14.0, sub[2]]
+    for t in tops:
+        for off in (-6.0, 0.0, 6.0):
+            wire(sagp([prev[0] + off, prev[1], prev[2]], [t[0] + off, t[1], t[2]], 0 if prev[1] == 14.0 else 3.0))
+        prev = t
+    POH = G['poleHeight']; pts = []
+    for q in G['poles']:
+        rod([q[0], 0, q[2]], [q[0], POH + 0.4, q[2]], 0.18, wood); rod([q[0] - 0.9, POH, q[2]], [q[0] + 0.9, POH, q[2]], 0.08, wood)
+        pts.append([q[0], POH, q[2]])
+    wire(sagp(prev, pts[0], 2.0))
+    for a, b in zip(pts, pts[1:]): wire(sagp(a, b, 0.5, 6), 0.06)
+    for d in G['drops']: wire(d['points'], 0.04)
+
 # ---------------- sky and light: the engine's own sky (engine/world.js SKY_F, JSON sky), so the cut between engine and render is invisible ----------------
 sky = world['sky']; gd = sky['glowDir']; GD = b3(gd).normalized()
 wd = bpy.data.worlds.new('sky'); S.world = wd; wt = wd.node_tree; wt.nodes.clear()

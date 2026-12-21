@@ -48,7 +48,7 @@ def cloud_points(n, c, k=1.0, seed=19):
     # n points filling the cumulus at scale k (1 = the month), centred on c; each puff gets points in proportion to its volume, spread
     # by a fixed seed (19) so the cloud is not a lattice; denser toward the puffs' outer shells (a cloud reads by its edge)
     import random
-    rnd = random.Random(seed); vol = [r**3 for _, _, r in PUFFS]; tot = sum(vol); pts = []
+    rnd = random.Random(seed); vol = [r**2 for _, _, r in PUFFS]; tot = sum(vol); pts = []   # round 19 preview (r19/prev 5-7 s: the motes sat in the lower half, under a bare pale top): points per puff by its surface (r squared), not its volume, so the small upper puffs are as full as the body
     for (x, z, r), v in zip(PUFFS, vol):
         m = round(n*v/tot)
         for _ in range(m):
@@ -66,10 +66,11 @@ CLOUD_BASE_Y = round(R[1] + (0.2 - 2.75)*CLOUD_S, 1)
 C2 = add(R, [-150, -40, 230]); T2 = add(R, [0, 25, 0])
 C1 = add(R, mul(sub(C2, R), 0.42)); T1 = R
 f2, r2, u2 = basis(C2, T2)
-C3 = add(R, [-60, -92, 150]); T3 = add(R, [-10, -70, 0])   # round 19: under the cloud's base, looking up a little: the tiles drop out of the cloud toward the lens, the cloud above them
+C3 = add(C2, mul(sub(T2, C2), 0.12)); T3 = add(T2, [0, -22, 0])   # round 19: v7's token line is 2.4 s long, so the camera only leans in from the wide (12% closer, the look 22 m lower) and the tiles come forward out of the cloud in front of it   # round 19: under the cloud's base, looking up a little: the tiles drop out of the cloud toward the lens, the cloud above them
 C4 = add(R, [-150, -70, 250]); T4 = add(R, [-60, 20, 0])    # wide, trucked right and back: room on the left for 2024
-T6 = add([820, 90, -200], D); C6 = add([700, 200, 30], D)    # 282 m from the windows the cream rises from, looking down 23 deg: the rise fills the frame height
-T7 = add([925, 322, -250], D); C7 = add([858, 337, -116], D)   # 150 m from the two cubes: the pair spans about half the frame width
+C6, T6 = [580, 130, 470], [700, 170, -60]   # round 19 preview (r19/prev 19-24 s: the cream cloud the writing rises into was 1,000 px above the frame): back 500 m and level, so the city's windows (bottom, y 955-1005 px), the small cream cloud (898, 154) and the month's cloud (1361, 174) share the frame: the writing is seen rising from the windows into its cloud
+T7 = add([925, 322, -250], D); C7 = add([858, 337, -116], D)
+C7 = add(T7, mul(sub(C7, T7), 1.25))   # round 19: 25% farther (188 m), so the move in from the 570 m city view stays under 0.8 of its depth a second   # 150 m from the two cubes: the pair spans about half the frame width
 # Moves (Dec 14 soft rule): every move is an orbit-dolly (distance changes geometrically, so the scene's apparent speed stays even)
 # with sine easing, long enough that nothing in frame moves faster than about 0.8 of its distance per second or turns over 25 deg/s.
 # Each move starts on the word that ends the last idea and lands on the word that needs the new view.
@@ -83,15 +84,15 @@ cam_pos = [
   ["@growth.times:end+0.3", r1(add(C4, [-4, 0, 6])), "sine"],
   ["@howmuch.usable", r1(C6), "sine"],                            # round 16: tilt down to the windows during "to understand the scale, consider this", landing as "usable public text" begins, so the writing rises in a still frame
   ["@howmuch:end", r1(add(C6, [2, 0, -3])), "sine"],
-  ["@tenth.tenth+0.7", r1(C7), "sine"],                              # round 17 (r16 review B4: the 1.2 s move on 'a tenth' was the fastest in the film): up to the two volumes over the whole of "That's about a tenth of Google's monthly volume" (2.7 s)
+  ["@tenth:end+0.6", r1(C7), "sine"],                              # round 17 (r16 review B4: the 1.2 s move on 'a tenth' was the fastest in the film): up to the two volumes over the whole of "That's about a tenth of Google's monthly volume" (2.7 s)
   ["@again.again#2:end", r1(add(C7, [10, 5, -8])), "sine"],     # round 17 (B4: 29-34 s read as frozen): a slow drift around the two volumes through 'Let me say that again' and the ten steps, so the parallax keeps the hold alive
 ]
-cam_tgt = [
-  [0, r1(add(R, [-22, -62, 30]))], ["@hook.three", r1(add(R, [-22, -70, 32])), "sine"], ["@hook:end", r1(T2), "sine"], ["@token.token", r1(T2)],
+cam_tgt = [   # round 19 preview (r19/prev 4.5 s: the number formed above the frame's top while the look was still under the cloud): the look rises to the cloud's middle as "quadrillion" is said, so the number forms in the frame
+  [0, r1(add(R, [-22, -62, 30]))], ["@hook.three", r1(add(R, [-22, -70, 32])), "sine"], ["@hook.quadrillion+0.6", r1(add(R, [-14, 0, 22])), "sine"], ["@hook:end", r1(T2), "sine"], ["@token.token", r1(T2)],
   ["@token.a#2", r1(T3), "sine"], ["@google.alone+0.12", r1(T3)],
   ["@growth.Its+0.3", r1(T4), "sine"], ["@growth.times:end+0.3", r1(T4)],
   ["@howmuch.usable", r1(T6), "sine"], ["@howmuch:end", r1(T6)],
-  ["@tenth.tenth+0.7", r1(T7), "sine"], ["@again.again#2:end", r1(T7)],
+  ["@tenth:end+0.6", r1(T7), "sine"], ["@again.again#2:end", r1(T7)],
 ]
 cam_why = ("One camera; each act is one continuous shot, and acts are joined by a soft cut matched on a shared element (into act 2 on 'a small job', on the falling streams; into acts 3 and 4 on the paragraph break, on the river; the closing question back on the one token). Act 1: it starts 42 m from one token (the frame's subject, centred, the city below), pulls back while the token divides "
   "into the month's swarm (the scale is revealed by the pull-back), pushes inside the swarm to see single tokens (N02), "
@@ -348,11 +349,13 @@ a1 = {"type": "group", "id": "a1", "chapter": "Scale", "time": [0, "@where:end"]
     dict(label("a1-2026", "amber", add(R, [0, 78, 0]), "more than 300×", "@growth.three", "@growth.times:end+0.6", "S5: the growth the narration states, in the place the swarm's name stood"),
          pinned=[{"type": "text", "tier": "amber", "at": [0, 0], "text": "more than 300×", "backing": {"fill": "rgba(6,8,14,0.62)", "pad": [30, 16], "feather": 22},
                   "why": "the same soft backing as the name it replaces, so the swarm's top edge never shows through the words"}]),
-    label("a1-people", "must", unproject(C6, T6, 1470, 200, project(C6, T6, CREAM)[2]), "usable public text written by people", "@howmuch.usable", "@howmuch:end", "S6: names the cream swarm beside it, to its right (round 6 stills: placed above it, the swarm gathers onto the words, because the swarm settles 300 px under the frame top and is about 400 px tall). The right third is the one region no rising mote crosses: the motes climb from the windows lower right toward the swarm's centre, left of x 1000 above y 400; two short centred lines keep the block 270 px tall",
+    label("a1-people", "must", unproject(C6, T6, 470, 90, project(C6, T6, CREAM)[2]), "usable public text written by people", "@howmuch.usable", "@howmuch:end", "S6: names the cream swarm beside it, to its right (round 6 stills: placed above it, the swarm gathers onto the words, because the swarm settles 300 px under the frame top and is about 400 px tall). The right third is the one region no rising mote crosses: the motes climb from the windows lower right toward the swarm's centre, left of x 1000 above y 400; two short centred lines keep the block 270 px tall",
           extra=[{"type": "text", "tier": "source", "at": [0, 146], "text": "≈ 300 trillion tokens", "in": {"at": "@howmuch.three", "dur": "std", "preset": "fade"}, "why": "written as the number is said (round 8, r7 review note 2: on 'estimated' it came about 1 s before the number)"}]),
-    label("a1-10x", "amber", [925, round(330 - side_a/2 - 14, 1), -250], "more than 10× that, every month", "@tenfold.ten", "@again.again#2:end-0.4", "S9: the multiple the narration says ('more than ten times that'), over the cube that is filling"),
+    label("a1-10x", "amber", [round(ac[0] - side_a/2 - 4, 1), round(ac[1] + side_a/4, 1), round(ac[2] + side_a/2, 1)], "more than 10× that, every month", "@tenfold.ten", "@again.again#2:end-0.4", "S9: the multiple the narration says ('more than ten times that'), over the cube that is filling"),
     ]}
 for c_ in a1["children"]:
+    if c_["id"] == "a1-10x":   # round 19 preview (r19/prev 31-35 s: over the cube's top the rising band crossed it): left of the cube, right-aligned, where "about a tenth" stood
+        c_["pinned"][0]["style"] = {"align": "right"}; c_["pinned"][0]["at"] = [-40, 0]
     if c_["id"] == "a1-people":   # 'public text' / 'written by people' and '≈ 300 trillion tokens' / '(an estimate)': the engine wraps between words, so the words are listed
         for tx_, wrap_ in ((c_["pinned"][0], 640), (c_["pinned"][1], 520)):   # round 19: '(an estimate)' removed (Hadi Dec 21: no side notes; the narration says 'estimated')
             tx_["wrap"] = wrap_; tx_["words"] = [{"text": w_, "t": -1e9} for w_ in tx_["text"].split()]
@@ -374,9 +377,12 @@ WRITING = [("Dear Maria, thank you!", 480, 620), ("Chapter One. It rained.", 144
 _w0 = cue_t('howmuch', 'text') - 0.35; _w1 = cue_t('howmuch', 'estimated')
 for i_, (txt_, sx_, sy_) in enumerate(WRITING):
     t_in = round(_w0 + 0.32*i_, 3); t_end = round(t_in + 1.45, 3)
-    p0 = r1(unproject(C6, T6, sx_, sy_, 180.0)); pT = add(CREAM, [(-6 + 12*(i_ % 4)/3), (-3 + 6*(i_ // 4)), 0]); p1 = r1([p0[j] + 0.25*(pT[j] - p0[j]) for j in range(3)])
-    a1["children"].append({"type": "pin", "id": "wr%d" % i_, "at3d": [[0, p0], [t_in, p0], [t_end, p1, "out"]], "scaleWithDepth": 180.0,
-      "in": {"at": t_in, "dur": 0.3, "preset": "fade"}, "out": {"at": round(t_in + 1.0, 3), "dur": 0.45},
+    # round 19: the camera is 500 m out (it was 180), so each line starts over the windows at their own depth and rises 60% of the way
+    # into the cream cloud over 2.2 s, fading over its last 0.6 s (Hadi, Dec 21: the words go up into the cloud)
+    t_end = round(t_in + 2.2, 3)
+    p0 = r1(unproject(C6, T6, sx_, sy_, 500.0)); pT = add(CREAM, [(-6 + 12*(i_ % 4)/3), (-3 + 6*(i_ // 4)), 0]); p1 = r1([p0[j] + 0.6*(pT[j] - p0[j]) for j in range(3)])
+    a1["children"].append({"type": "pin", "id": "wr%d" % i_, "at3d": [[0, p0], [t_in, p0], [t_end, p1, "out"]], "scaleWithDepth": 500.0,
+      "in": {"at": t_in, "dur": 0.3, "preset": "fade"}, "out": {"at": round(t_in + 1.6, 3), "dur": 0.6},
       "pinned": [{"type": "text", "tier": "hand", "at": [0, 0], "text": txt_, "texture": True, "style": {"align": "center"}}],
       "why": "beat 7: one line of people's writing lifts from the windows where it was written toward the place where people's text gathers; beat 8: it is counted on the way (it fades as its grains appear there)"})
 a1["children"].append(label("a1-tenth", "must", [round(ac[0] - side_a/2 - 4, 1), round(_bot + BAND_H/2, 1), round(ac[2] + side_a/2, 1)], "about a tenth", "@tenth.tenth+0.5", "@tenfold",

@@ -5,7 +5,7 @@
   1920,
   1080
  ],
- "fps": 30,
+ "fps": 10,
  "cues": "cues.json",
  "style": {
   "idea": "Token light at dusk. A token is a small, soft honey mote, the film's one recurring character. It lives over a city at the blue hour (humanity, whose language it is); every amount in the film is a count of these motes at one physical scale. People's text is cream; the industrial past is a muted cold blue. Nothing else gets a colour.",
@@ -391,7 +391,7 @@
    "src": "assets/fonts/Lora-SemiBold.ttf"
   }
  ],
- "duration": 135.9,
+ "duration": 133.9,
  "assets": {
   "room_search": {
    "src": "assets/world/room_search.webp"
@@ -761,7 +761,7 @@
      ],
      [
       58.48,
-      118.21
+      116.4
      ],
      [
       129.07,
@@ -769,7 +769,7 @@
      ]
     ],
     "xfade": 0.04,
-    "why": "The score is placed so that its own full stop (source 80.5-81.5 s) falls at 77.32-78.32 s, inside the pause after 'I tied my boat at the...' (77.42-78.22 s): the music goes quiet exactly while the viewer is invited to answer, and comes back with 'You probably thought dock'. To get there, 5.5 bars play twice (spliced on a half bar where the harmony matches, 0.93, at the same level). After the stop, 3.5 bars are skipped (116.40 -> 129.07, harmony match 0.97) so the score's last section, the brightest one, begins at 115.03 s, at the end of the series promise, carries the invitation, and its last chord dies away at 135.42 s, as the film ends (135.9 s). The film starts 1.33 s into the score; the fade-in covers that."
+    "why": "The score is placed so that its own full stop (source 80.5-81.5 s) falls at 77.32-78.32 s, inside the pause after 'I tied my boat at the...' (77.42-78.22 s): the music goes quiet exactly while the viewer is invited to answer, and comes back with 'You probably thought dock'. To get there, 5.5 bars play twice (spliced on a half bar where the harmony matches, 0.93, at the same level). After the stop, 3.5 bars are skipped (116.40 -> 129.07, harmony match 0.97) so the score's last section, the brightest one, begins at 113.22 s, at the end of the series promise, carries the invitation, and its last chord dies away at 133.61 s, as the film ends (133.9 s). The film starts 1.33 s into the score; the fade-in covers that."
    },
    "under_voice_db": 24.7,
    "under_voice_why": "round 8 (r7 review note 4: the quietest tenth of ten lines fell under 20 dB over the music, the lowest 'tee' at 17.4 dB with a 22 dB mean): the line with the least margin now sits 24.7 dB over the music, inside the 20-25 dB explainer range, which lifts every line's quietest tenth by 2.7 dB, so 'tee' measures about 20.1 dB and no line is under 20",
@@ -789,11 +789,11 @@
      0
     ],
     [
-     135.1,
+     133.1,
      0
     ],
     [
-     135.9,
+     133.9,
      -40
     ]
    ],

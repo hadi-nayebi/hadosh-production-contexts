@@ -73,7 +73,8 @@ def flip_tracks(base, events):
         op += ([[round(t + 0.55, 3), 1], [round(t + FLIP_T, 3), 0, "in"]] if go_up else [[round(t, 3), 0], [round(t + 0.35, 3), 1, "out"]])
     return at, op
 PAGES = {   # front to back: the title page, then three blank pages, then the sheet in the render itself
-  "title": (0.06, "title_2017", [("@hope.understand-0.9", True), ("@team.team", False), ("@lookback.It", True)],
+  "title": (0.06, "title_2017", [("@hope.understand-0.9", True)],   # round 19 preview (r19/prev 93-96 s): the title page came back down for the team and lifted again, so the pages flipped title, line, title, line; it now lifts once and the team line is told on page 1 (the blank appears after the sentence on "attention")
+ 
             "the paper's first page (its title, authors, abstract): read as it is named; it lifts during 'People had long hoped', ending as the page under it is written on (round 8, r7 review B1: a lift at the line's start showed a blank page for 1.5 s), comes back down for 'A team at Google built...' (the team and its idea are on it) and lifts again for 'look back'"),
   "p1": (0.05, "page_2017", [("@named.The", True)], "page 1: the hope (understand and translate) at the top, then, under it, the way in (predict the next word) and, after the title page has come and gone for the team, the same sentence looking back (round 9, r8 review B1: one sentence per page turned the page on every line; now lines gather on one page and it turns only when the idea changes, at 'Try it')"),
   "p4": (0.012, "page_2017", [], "round 15 (stills at 111 s: with the engine's room plate stepped aside for the rendered study, the last sheet, where the translation and the Transformer are written, was the render's own sheet, so the stage grade turned it grey and it read as part of the room, not the page): the last page is the paper plate again, a figure like the pages above it, at full cream"),
@@ -132,7 +133,7 @@ def river_paths(born):
                     pts = [[X17 + 2.0, 7.4, GLASS_Z + 0.5], [X17 + 16, 7.5, -10.0], [X17 + 45, RIVER_Y + oy, oz]]
                     why = "the first thread: out of the 2017 window, east along the avenue"
             else:
-                side = -1 if (i % 2) else 1                    # alternate north and south faces of the avenue
+                side = 1 if oz >= 0 else -1                    # round 19 preview (r19/prev 116 s: a north window joined a lane on the river's south edge and crossed it): a tributary comes from the face of the avenue on its own lane's side, so it joins the river's edge without crossing it
                 sx = XY(year) + (-30 + 60*(j + 0.5)/n)          # spread evenly across the year's 111 m
                 sy = 8.0 + 10.0*((j*0.618) % 1.0)               # window heights by the golden ratio: even, not random
                 src = [sx, sy, side*20.5]
@@ -258,15 +259,15 @@ kids.append(ppin("once", "p1", (x0A, YS1), [
   {"type": "text", "tier": "inkL", "color": INK_A, "at": [round(once_w + tw(' '), 1), 0], "text": "time", "words": [{"text": "time", "t": round(s('predict', 'word'), 3)}], "wrap": 400}],
   "@lookback.It+0.3", "S20: 'learn to predict the next word': a sentence a person began (dark ink) and the next word the model writes (amber ink), on 'next word', under the hope on the same page; the title page comes down over it for the team, and as it lifts again the line becomes the look-back sentence in place"))
 kids.append(ppin("attA", "p1", (x0A, YS1), [
-  {"type": "text", "tier": "inkL", "at": [0, 0], "text": "Once upon a time", "wrap": 1400, "in": {"at": "@lookback.It", "dur": "std", "preset": "fade"}},
-  {"type": "rect", "box": [round(bA - x0A - 85, 1), 14, 170, 8], "radius": 4, "fill": INK_A, "in": {"at": "@lookback.It+0.3", "dur": "std", "preset": "fade"}},
+  {"type": "text", "tier": "inkL", "at": [0, 0], "text": "Once upon a time", "wrap": 1400, "in": {"at": "@team.attention", "dur": "std", "preset": "fade"}},
+  {"type": "rect", "box": [round(bA - x0A - 85, 1), 14, 170, 8], "radius": 4, "fill": INK_A, "in": {"at": "@team.attention+0.3", "dur": "std", "preset": "fade"}},
   wash(round(bA - x0A - tw('there')/2, 1), tw('there'), round(s('lookback', 'attention'), 3)),
   {"type": "text", "tier": "inkL", "color": INK_A, "at": [round(bA - x0A - tw('there')/2, 1), 0], "text": "there", "words": [{"text": "there", "t": round(s('lookback', 'attention'), 3)}], "wrap": 400},
   arcs_node(layA, bA - x0A, A_wts, s('lookback', 'learn'), s('lookback', 'mattered'),
             "S22: on 'look back' the blank looks back at every earlier word (the arcs are drawn from it); on 'mattered most' they part: 'time' and 'Once' carry the most"),
   ],   # round 19 (Hadi Dec 21: no side notes): the "an illustration · a thicker line" note is gone
   "@named.The", "S22: the same sentence, now whole, and the blank after it; arcs from each earlier word into the blank, widest from the words that matter most; it lifts away with its page on 'Try it'",
-  t_in="@lookback.It"))
+  t_in="@team.attention"))
 # round 19: the boat and horse example is cut (Hadi, Dec 21: no build-up, the delivery and the pause did not work; plan/TRANSCRIPT-r19.md)
 # N30 removed in round 16: the translation-score page went with its line ('Tested on translation, it set new records.' is not in script v6;
 # plan/BEATS-r16.md beat 32: nothing on screen without its words)
@@ -393,7 +394,7 @@ _sx, _sy = _sx - 196.0, _sy - 115.0
 # while 'People had long hoped' begins, and glides in to the reading distance only as the hope is written on the page
 IN_T = [PX, PAPER[1] + 0.25, PL_Z + 8.8]
 key(pos, CUT3, R3, "hold"); key(tgt, CUT3, _aim(R3, PAPER, _sx, _sy), "hold")
-key(pos, "@begin.Need:end", IN_T, "glide", "dolly", r3(PAPER))
+key(pos, "@begin.Need:end+0.5", IN_T, "glide", "dolly", r3(PAPER))   # round 19: lands 0.5 s after the title is said (the move from the city wide takes 6.6 s)
 _a, _b = camsim.resolve(CUT3), camsim.resolve("@begin.Need:end")
 _Pd, _ = camsim.track([[_a, R3], [_b, IN_T, "glide", "dolly", PAPER]])
 _N3 = int(round((_b - _a)/0.15))
@@ -421,9 +422,9 @@ key(pos, "@predict.word:end", PG(5.6, RD, P1_DY), "sine"); key(tgt, "@predict.wo
 # round 12 (r11 review B4: Act 3 is one cream page at a time for 36 s and the room is never seen as a place): on 'A team at Google built a
 # new design' the camera steps back to 9 m and a metre right, so the desk, the window over the street and the lamp (top right of the room
 # render) frame the title page: the paper is seen lying in a room where people worked, then the camera returns to the writing line on 'Before'
-TTW = [PX + 1.0, PAPER[1] + 0.35, PL_Z + 9.0]; TTWt = [PX + 1.0, PAPER[1] - 0.35, PL_Z]
+TTW = [PX + 1.0, PAPER[1] + 0.35, PL_Z + 7.5]; TTWt = [PX + 1.0, PAPER[1] - 0.2, PL_Z]   # round 19: 7.5 m (was 9): page 1 stays on top now, and its lines must still read while the room shows
 key(pos, "@team.team+0.4", PG(5.3, 2*RD, P1_DY), "sine"); key(tgt, "@team.team+0.4", PGT(2*RD, P1_DY), "sine")   # round 17 (r16 review B3: 98.8-101.9 s was 3 s of identical frames): the reading truck continues slowly right and in while 'offered a way into the patterns of language' is said   # held until the title page has replaced the line page (r12 text check: the line page's words shrank under 63 px as they faded)
-key(pos, "@team.architecture+0.5", TTW, "sine"); key(tgt, "@team.architecture+0.5", TTWt, "sine")              # up to the title as the title page comes back
+key(pos, "@team.architecture+0.5", TTW, "sine"); key(tgt, "@team.architecture+0.5", TTWt, "sine")              # round 19: steps back to show the room around page 1 (the title page no longer comes back)
 key(pos, "@team:end", add(TTW, [-0.2, 0, -0.3]), "sine"); key(tgt, "@team:end", add(TTWt, [-0.2, 0, 0]), "sine")
 key(pos, "@lookback.It+0.6", PG(6.0, -RD, P1_DY), "sine"); key(tgt, "@lookback.It+0.6", PGT(-RD, P1_DY), "sine")
 key(pos, "@lookback.attention:end", PG(5.6, RD, P1_DY), "sine"); key(tgt, "@lookback.attention:end", PGT(RD, P1_DY), "sine")
@@ -455,17 +456,10 @@ PB_T = "@named:end+4.3"                 # 3.55 s: the move also turns about 35 d
 _el = math.radians(28); _f = [0.0, -math.sin(_el), -math.cos(_el)]
 PB_p = [X17 + 20.0, RIVER_Y + 25*math.tan(math.radians(28 + math.degrees(math.atan(124/Fpx)))), 25.0]   # 25 m south of the river
 PB_t = add(PB_p, mul(_f, 49.0))
-key(pos, PB_T, PB_p, "glide", "dolly", r3(TWOt))
+key(pos, PB_T, PB_p, "glide", "dolly", r3(PAGE_C)); key(tgt, PB_T, r3(PAGE_C), "sine")   # round 19: the camera backs straight out from the desk, through the window, looking at the paper all the way (no turn while it is close)
 # the look during the move: a lookAt that eased straight from the window to the end view swung the window left to x 222 px and back to
 # 356 (round 7 stills); instead the aim is solved every 0.15 s so the window slides one way only, from the centre to its end place,
 # on the same glide as the move itself, and the look tilts down with it
-_t0, _t1 = camsim.resolve("@named:end"), camsim.resolve(PB_T)
-_Pt, _ = camsim.track([[_t0, add(ROOMW, [0, 0, -0.6])], [_t1, PB_p, "glide", "dolly", TWOt]])
-_ex, _ey = _proj(PB_p, PB_t, TWOt)
-_N = int(round((_t1 - _t0)/0.15))
-for _i in range(1, _N + 1):
-    _t = _t0 + (_t1 - _t0)*_i/_N; _e = camsim.EASE['glide'](_i/_N)
-    key(tgt, round(_t, 3), _aim(_Pt(_t, lambda _x: TWOt), TWOt, 960 + (_ex - 960)*_e, 540 + (_ey - 540)*_e), "linear")
 cam['why'] += (" Act 3: a cut on the paragraph break to high over the river near 2019, looking west along it to 2017 (the trail); one move comes down the trail, "
   "through the 2017 window and into the lamp-lit room, landing on the paper as its title is said (L18); each idea is read on its own page with one slow push, "
   "the title page coming back for the team (L21); it steps back so the Transformer forming on the desk shares the frame (L23), then backs out through the window to the street for the name (N32).")
@@ -490,10 +484,7 @@ x0 = -(ct1 + ct2)/2
 # L21: the team's one idea: an amber wash over 'Attention' in the paper's title, like a highlighter, as 'attention' is said (title page)
 _hl = plate_pt(810.2, 282, 0.065)    # 'Attention' in the title (Liberation Serif Bold 58 at px 692-928, 261-303 on the render)
 _k = PM*FP                            # screen px per render px at the reading distance
-kids.append({"type": "pin", "id": "attn_hl", "at3d": ride("title", _hl), "scaleWithDepth": REFP,
-  "in": {"at": "@team.attention", "dur": "std", "preset": "fade"}, "out": {"at": "@lookback.It", "dur": "quick"},
-  "pinned": [{"type": "rect", "box": [round(-251*_k/2, 1), round(-62*_k/2, 1), round(251*_k, 1), round(62*_k, 1)], "radius": 24, "fill": WASH, "shadow": ["rgba(242,166,74,0.35)", 22, 0]}],
-  "why": "L21: 'a new design around one idea, attention': the word in the paper's own title is marked in the token colour as it is said; it lifts away with the title page"})
+# round 19: the title page no longer comes back for the team, so the wash over "Attention" on it is gone
 # S24: the name, written in amber ink on the sheet under the pages as it is said (sized for the step back to 8 m)
 kids.append(ppin("tfname", "base", (0, 0), [wash(round(-tw('Transformer')/2, 1), tw('Transformer'), round(s('named', 'transformer'), 3)),
   {"type": "text", "tier": "ink", "color": INK_A, "at": [0, 0], "text": "Transformer", "words": [{"text": "Transformer", "t": round(s('named', 'transformer'), 3)}], "wrap": 900}],
@@ -528,7 +519,7 @@ COVER = [[0, 1], ["@team.team+0.25", 1], ["@team.team+0.45", 0, "in"], ["@lookba
 # fades over +0.10 to +0.30 s with a symmetric ease, so it is gone a frame before the edge arrives; page 1's lower lines keep COVER
 COVER_TOP = [[0, 1], ["@team.team+0.10", 1], ["@team.team+0.30", 0, "inout"], ["@lookback.It+0.62", 0], ["@lookback.It+0.88", 1, "out"]]
 for _n in kids:
-    if _n.get("id") in ("grail", "once", "attA"):
+    if _n.get("id") in ():   # round 19: no title page falls on page 1 any more
         # the hope sits highest on the page, so the lifting page uncovers it last (r9 stills: at +0.53 s its lower edge still crossed the hope line)
         _n["tracks"] = dict(_n.get("tracks", {}), opacity=(COVER_TOP if _n["id"] == "grail" else COVER))
         _n["cover_why"] = "hidden while the title page lies on page 1 (see COVER)"
