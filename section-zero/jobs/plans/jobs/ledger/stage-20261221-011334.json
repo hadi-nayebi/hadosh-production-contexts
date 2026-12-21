@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "STAGE-DEL-AB-U2-3",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "mirror live 2708c809266: delete unused A/B file ab-u2-3.json (removed on live by U4-E17, main 21:20; unreferenced in staging)",
+  "files": [
+   "system/scenes/section-zero/ab/ab-u2-3.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "36eb7f724960a5ff1193c95ebcb81072c34b10ab"
+ }
+]
