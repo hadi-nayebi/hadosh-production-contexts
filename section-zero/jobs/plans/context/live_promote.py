@@ -609,6 +609,8 @@ def playercheck(sha, timeout_s=900, frame=None, reload=True):
             cacheable = "raw.githubusercontent.com" in u
             h = {"access-control-allow-origin": "*"}
             if u.split("?")[0].endswith(".json"): h["content-type"] = "application/json"
+            elif u.split("?")[0].lower().endswith(".svg"): h["content-type"] = "image/svg+xml"   # cached hits carry no headers;
+            # an SVG served without its type does not decode (crt-llm notLoaded on a cached reload, E13 21:30)
             try:
                 if cacheable and os.path.isfile(key):
                     body, st = open(key, "rb").read(), 200

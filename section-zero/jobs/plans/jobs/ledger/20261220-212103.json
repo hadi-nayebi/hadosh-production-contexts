@@ -1,0 +1,17 @@
+[
+ {
+  "job_id": "SWEEP-2121",
+  "author": "ravi",
+  "files": [
+   "context/live_promote.py"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
