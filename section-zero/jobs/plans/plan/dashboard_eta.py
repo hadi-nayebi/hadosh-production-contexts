@@ -4,7 +4,9 @@ the units and the assets and based on that can you dashboard start to include an
 will be completed considering that you are working in parallel with multiple workers on multiple lanes?").
 
 Model (every number below is measured from files; assumptions are named in the output):
-  * RATES per layer from dated evidence, over the last 6 h and the last 2 h, with denominators:
+  * RATES per layer from dated evidence, over the last 6 h and the last 2 h, with denominators;
+    if the 6 h window measured nothing the window widens to 24 h then 72 h (named in the
+    output) before any unit may read no_rate, and unknown totals are None, never 0h:
       beats  = independent beat verdicts (review_line/verdicts/*.json `reviewed_est` + plans
                context/video_build/verdicts/*.md `reviewed_at`); a beat counts as passed while its latest
                verdict is PASS (net, so a re-review FAIL takes it back off). A counting-rule step
@@ -233,11 +235,45 @@ def clean_step_bins(bins):
     return [b for i, b in enumerate(bins) if i not in drop], steps
 
 
-def rate_block(bins_6, amt_2h, workers_scale, hours_2h=2.0):
+def rate_block(bins_6, amt_2h, workers_scale, hours_2h=2.0, window_h=6):
     r6 = sum(bins_6) / max(1, len(bins_6))
     r2 = amt_2h / hours_2h if hours_2h else 0.0
-    return {"per_h_6h": round(r6, 2), "per_h_2h": round(r2, 2), "bins_6h": bins_6,
+    return {"per_h_6h": round(r6, 2), "per_h": round(r6, 2), "window_h": window_h,
+            "per_h_2h": round(r2, 2), "bins_6h": bins_6, "bins": bins_6,
             "scale": round(workers_scale, 2), "per_h_used": round(r6 * workers_scale, 2)}
+
+
+RATE_WINDOWS_H = (6, 24, 72)
+
+
+def measured_bins(bin_fn, now):
+    """(window_h, raw_bins, clean_bins, steps) at the shortest measured window
+    with a positive net rate.
+
+    Root cause of the 2026-12-21 00:38 all-no_rate ETA: the fixed 6 h window
+    had aged out the last beat move (17:52, 6.8 h earlier) and the last asset
+    move (15:33), so both rates read 0.0/h and every unit printed no_rate /
+    0h while 24 h of verdict + census evidence measured beats 0.71/h and
+    assets 1.25/h. A zero in the shortest window is a window that is too
+    short, not proof the line never moves: widen 6 -> 24 -> 72 h, name the
+    window used, and only report no rate when even 72 h measured nothing.
+    """
+    raw = clean = steps = None
+    for h in RATE_WINDOWS_H:
+        raw = hourly_bins(bin_fn, now, h)
+        clean, steps = clean_step_bins(raw)
+        if sum(clean) > 0:
+            return h, raw, clean, steps
+    return RATE_WINDOWS_H[-1], raw, clean, steps
+
+
+def fmt_h_range(lo, hi):
+    """Hours range text; remaining work never prints as 0h."""
+    if lo is None or hi is None:
+        return "unknown (no measured rate)"
+    if hi < 0.5:
+        return "<1h"
+    return f"{max(1, round(lo))}–{max(1, round(hi))}h"
 
 
 def boot_hours(remaining, bins, scale, n=2000, seed=7):
@@ -306,14 +342,16 @@ def compute(census, now, hist=None, ev=None):
     elif w_mean and w_now is not None:
         scale = min(2.0, max(0.5, w_now / w_mean))
 
-    # beats (counting-rule step bins excluded, A-1628; named below, never silent)
-    b_bins_raw = hourly_bins(lambda a, b: passed_at(ev, b) - passed_at(ev, a), now, 6)
-    b_bins, b_steps = clean_step_bins(b_bins_raw)
+    # beats (counting-rule step bins excluded, A-1628; named below, never silent;
+    # window widens past 6 h when 6 h measured nothing, see measured_bins)
+    b_win, b_bins_raw, b_bins, b_steps = measured_bins(
+        lambda a, b: passed_at(ev, b) - passed_at(ev, a), now)
     b_2h_clean, _ = clean_step_bins(b_bins_raw[-2:])
-    beats = rate_block(b_bins, sum(b_2h_clean), scale, hours_2h=len(b_2h_clean))
+    beats = rate_block(b_bins, sum(b_2h_clean), scale, hours_2h=len(b_2h_clean), window_h=b_win)
     beats["bins_6h_raw"] = b_bins_raw
     beats["step_excluded"] = b_steps
     beats["denominator"] = (f"{passed_at(ev, now)} beats passed by verdict files ({len(ev)} beat verdicts)"
+                            f"; rate window {b_win}h"
                             + (f"; counting-rule step bin(s) {[(s['bin'], s['delta']) for s in b_steps]} "
                                f"excluded from rate" if b_steps else ""))
     bser = sorted(set((t, passed_at(ev, t)) for t, _, _ in ev))
@@ -321,10 +359,13 @@ def compute(census, now, hist=None, ev=None):
 
     # assets
     ad = asset_deltas(hist)
-    a_bins = hourly_bins(lambda a, b: sum(d for t, d in ad if a < t <= b), now, 6)
+    a_win, _a_raw, a_bins, a_steps = measured_bins(
+        lambda a, b: sum(d for t, d in ad if a < t <= b), now)
     a_2h = sum(d for t, d in ad if now - 7200 < t <= now)
-    assets = rate_block(a_bins, a_2h, scale)
-    assets["denominator"] = f"{len(ad)} clean run-to-run deltas (counting-rule steps excluded)"
+    assets = rate_block(a_bins, a_2h, scale, window_h=a_win)
+    assets["step_excluded"] = a_steps
+    assets["denominator"] = (f"{len(ad)} clean run-to-run deltas (counting-rule steps excluded)"
+                             f"; rate window {a_win}h")
     aser = [(r["ts"], r["assets_passed"]) for r in hist if r.get("assets_passed") is not None]
     assets["last_move_est"] = est(last_move(aser)).strftime("%H:%M") if last_move(aser) else None
 
@@ -375,9 +416,9 @@ def compute(census, now, hist=None, ev=None):
         elif (a_rem if ha[0] is None else 0) + (b_rem if hb[0] is None else 0):
             stalled = []
             if ha[0] is None and a_rem:
-                stalled.append(f"assets (no rate: line stalled since {assets['last_move_est'] or '?'})")
+                stalled.append(f"assets (no measured rate in {assets['window_h']}h; last move {assets['last_move_est'] or '?'})")
             if hb[0] is None and b_rem:
-                stalled.append(f"beats (no rate: line stalled since {beats['last_move_est'] or '?'})")
+                stalled.append(f"beats (no measured rate in {beats['window_h']}h; last move {beats['last_move_est'] or '?'})")
             row.update(status="no_rate", eta_text="no rate", binding="; ".join(stalled))
         else:
             work50 = ha[0] + hb[0] + rv[0]
@@ -388,7 +429,8 @@ def compute(census, now, hist=None, ev=None):
                 q50, q80 = start50, start80
             else:
                 q50 = q80 = 0.0
-            row["build_hours"] = [round(work50, 1), round(work80, 1)]
+            row["build_hours"] = [max(0.1, round(work50, 1)) if work50 > 0 else 0.0,
+                                  max(0.1, round(work80, 1)) if work80 > 0 else 0.0]
             row["blender_queue_hours"] = [round(q50, 1), round(q80, 1)]
             bind = "assets" if ha[0] >= hb[0] else "beats"
             if a_await and rv[0] >= max(ha[0], hb[0]):
@@ -398,13 +440,13 @@ def compute(census, now, hist=None, ev=None):
             gates = row["gates"]
             if n >= 9:                                   # PDF not yet at 80: add measured PDF iteration
                 work50 += PDF_TO_80_H; work80 += PDF_TO_80_H
-                row["build_hours"] = [round(work50, 1), round(work80, 1)]
+                row["build_hours"] = [max(0.1, round(work50, 1)), max(0.1, round(work80, 1))]
             t50, t80 = now + (q50 + work50) * 3600, now + (q80 + work80) * 3600
             if gates and n >= 9:
                 tot50, tot80 = q50 + work50, q80 + work80
                 row.update(status="hadi_gate", binding=f"Hadi: {gates[0]}",
-                           eta_text=f"after Hadi's {gates[0]} + {tot50:.0f}–{tot80:.0f}h"
-                           + (f" (incl. {q50:.0f}h Blender queue if cleared now)" if q50 >= 1 else ""))
+                           eta_text=f"after Hadi's {gates[0]} + {fmt_h_range(tot50, tot80)}"
+                           + (f" (incl. {fmt_h_range(q50, q50)} Blender queue if cleared now)" if q50 >= 1 else ""))
             else:
                 row.update(status="estimated", binding=bind, eta_p50=int(t50), eta_p80=int(t80),
                            eta_text=f"{est(t50):%a %H:%M}–{est(t80):%a %H:%M}")
@@ -431,15 +473,28 @@ def compute(census, now, hist=None, ev=None):
         pass
     gated = [k for k, r in out_units.items() if r["status"] in ("hadi_gate",) or r.get("gates")]
     ung = [r for r in out_units.values() if r["status"] == "estimated"]
+    # Unknown is not zero: any unit with remaining work but no measured rate
+    # makes the totals unknown (None), never 0h (2026-12-21 00:38 board
+    # printed "build work alone 0-0h" over 10 unfinished units).
+    unknown = [k for k, r in out_units.items() if r["status"] == "no_rate"]
     whole = {"text": ("after Hadi's gates on " + ", ".join(gated) if gated else
                       (max((est(r["eta_p80"]) for r in ung)).strftime("%a %H:%M") if ung else "?")),
-             "blender_queue_hours": [round(blender_clock[0], 1), round(blender_clock[1], 1)]}
-    whole["build_only_hours"] = [round(sum(r.get("build_hours", [0, 0])[0] for r in out_units.values()), 1),
-                                 round(sum(r.get("build_hours", [0, 0])[1] for r in out_units.values()), 1)]
+             "no_rate_units": unknown,
+             "blender_queue_hours": ([None, None] if any(
+                 out_units[f"U{n}"]["status"] == "no_rate" for n in BLENDER_UNITS)
+                 else [round(blender_clock[0], 1), round(blender_clock[1], 1)])}
+    whole["build_only_hours"] = ([None, None] if unknown else
+        [round(sum(r.get("build_hours", [0, 0])[0] for r in out_units.values()), 1),
+         round(sum(r.get("build_hours", [0, 0])[1] for r in out_units.values()), 1)])
+    whole["build_only_text"] = fmt_h_range(*whole["build_only_hours"])
     return {"ts": now, "time_est": est(now).strftime("%Y-%m-%d %H:%M"), "census_ts": census["ts"],
             "workers_now": w_now, "workers_mean_6h": round(w_mean, 1) if w_mean else None,
             "rates": {"beats": beats, "assets": assets, "review_latency_h": lat},
-            "units": out_units, "whole_video": whole, "u8_pace_so_far": u8p, "notes": [x for x in [vb_note] if x],
+            "units": out_units, "whole_video": whole, "u8_pace_so_far": u8p,
+            "notes": [x for x in [vb_note] if x] + [
+                f"{name} rate measured over {blk['window_h']}h (6h window measured nothing; "
+                f"last move {blk['last_move_est']})"
+                for name, blk in (("beats", beats), ("assets", assets)) if blk["window_h"] > 6],
             "assumptions": [
                 f"U9-U14 assets estimated at U8 ratio {U8_ASSETS_PER_BEAT:.2f}/beat (no needs tables yet)",
                 f"PDF to Hadi-80 = {PDF_TO_80_H:.1f}h worker time, measured on U8 (Hadi looks in between)",
@@ -545,7 +600,27 @@ def selftest():
     assert r["units"]["U9"]["blender_queue_hours"][0] > 0, "U9 must queue behind U8 on the Blender lock"
     hist0 = [dict(x, assets_passed=100) for x in hist]
     r0 = compute(c, now, hist0, ev)
-    assert r0["units"]["U8"]["status"] == "no_rate" and "no rate" in r0["units"]["U8"]["binding"], r0["units"]["U8"]
+    assert r0["units"]["U8"]["status"] == "no_rate" and "no measured rate" in r0["units"]["U8"]["binding"], r0["units"]["U8"]
+    # planted 2026-12-21 00:38: last moves aged out of the 6 h window (beats
+    # 17:52, assets 15:33) -> every unit no_rate and build work printed 0-0h,
+    # while 24 h evidence measured a real rate. Window must widen, not zero.
+    ev_aged = [(now - 20 * 3600 + i * 600, f"B{3000+i}", "PASS") for i in range(10)]
+    hist_aged = [{"ts": now - 24 * 3600, "ravi_total": 10, "assets_passed": 100, "assets_needed": 500},
+                 {"ts": now - 20 * 3600, "ravi_total": 10, "assets_passed": 130, "assets_needed": 500}] + \
+                [{"ts": now - k * 3600, "ravi_total": 10, "assets_passed": 130, "assets_needed": 500}
+                 for k in range(19, -1, -1)]
+    r_aged = compute(c, now, hist_aged, ev_aged)
+    assert r_aged["rates"]["beats"]["window_h"] == 24 and r_aged["rates"]["beats"]["per_h_used"] > 0, r_aged["rates"]["beats"]
+    assert r_aged["rates"]["assets"]["window_h"] == 24 and r_aged["rates"]["assets"]["per_h_used"] > 0, r_aged["rates"]["assets"]
+    assert r_aged["units"]["U8"]["status"] == "estimated", r_aged["units"]["U8"]
+    assert any("rate measured over 24h" in n for n in r_aged["notes"]), r_aged["notes"]
+    # unknown is never 0h: no measured rate at any window -> totals None
+    r_none = compute(c, now, hist0, [])
+    assert r_none["whole_video"]["build_only_hours"] == [None, None], r_none["whole_video"]
+    assert r_none["whole_video"]["build_only_text"] == "unknown (no measured rate)"
+    assert r_none["whole_video"]["blender_queue_hours"] == [None, None]
+    assert fmt_h_range(None, None) == "unknown (no measured rate)"
+    assert fmt_h_range(0.2, 0.4) == "<1h" and fmt_h_range(0.6, 2.4) == "1–2h"
     t = trend(r, {"units": {"U8": {"eta_p50": r["units"]["U8"]["eta_p50"] - 7200}}})
     assert t["U8"] == 2.0, t
     # planted A-1622: workers=0 census/history ignored, never scaled by
@@ -579,7 +654,7 @@ def selftest():
     assert r_par["units"]["U8"]["build_hours"][0] < r["units"]["U8"]["build_hours"][0]
     assert r["units"]["U10"]["blender_queue_hours"][0] > r["units"]["U9"]["blender_queue_hours"][0] > 0
     assert re.search(r"^after Hadi's .+ \+ \d+–\d+h", r["units"]["U9"]["eta_text"]), r["units"]["U9"]["eta_text"]
-    print("eta selftest OK (9 checks + A-1622 workers=0 + A-1624 derived gates + A-1628 step exclusion + C487 parallel/serial/gate)")
+    print("eta selftest OK (9 checks + A-1622 workers=0 + A-1624 derived gates + A-1628 step exclusion + C487 parallel/serial/gate + 2026-12-21 aged-out window widening, unknown != 0h)")
 
 
 def check_cron():
