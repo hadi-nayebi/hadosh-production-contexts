@@ -80,9 +80,7 @@ class SpeechTest(unittest.TestCase):
     def test_held_picture_cannot_reach_late_word_pulse(self):
         spec = json.loads(FILM.read_text())
         mount = spec['composition']['units'][3]
-        source = mount['source'] = json.loads((FILM.parent / mount['source']['$include']).read_text())
-        source['scenes'] = [s for entry in source['scenes']
-                            for s in json.loads((FILM.parent / entry['$include']).read_text())]
+        source = mount['source'] = scene_include.resolve(mount['source'], FILM)
         beat = next(b for s in source['scenes'] for b in s['beats'] if b['id'] == 'B042')
         clip = next(c for c in beat['clips'] if c['id'] == 'voice-b042')
         # A short move follows speech and shifts the next beat once. A long move

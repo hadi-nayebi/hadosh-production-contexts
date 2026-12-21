@@ -1,114 +1,80 @@
 {
- "unit": {
-  "id": "U03",
-  "name": "Two numbers and a flat map",
-  "purpose": "Add a second number (history), place vessels on a plane, draw arrows from one center and show that direction groups similar words (canoe/kayak) and can separate words that are both boats (canoe/hovercraft).",
-  "serves_objective": "Introduces direction as the carrier of meaning.",
-  "theme_rules": {
-   "motion_style": "tabletop-physical; arrows draw from a shared center",
-   "entrance_ease": "bounce for prop entrances; plaques arrive one by one (#14)",
-   "camera": "overhead tips to an oblique tray in B021/B022, then held",
-   "look": "oblique tray with plane grid in perspective, ship sprites, label chips",
-   "build_class": "2.5D (plane layer)",
-   "emphasis": "pulse on spoken mention (see story.emphasis_rule)"
-  },
-  "scope": "polish pass (0:00–9:23.833)",
-  "draft": "needs Hadi (theme_rules partly from ChatGPT motion text / REBUILD_PLAN classes; purposes are Muse's reading)",
-  "src_complete": true,
-  "visual": {
-   "nodes": [
-    {
-     "id": "u3-background-wash",
-     "type": "group",
-     "box": [
-      0,
-      0,
-      1280,
-      720
-     ],
-     "time": [
-      0,
-      "@unit_end"
-     ],
-     "style": {
-      "background": "rgb(58,42,24)",
-      "pointerEvents": "none"
-     },
-     "tracks": {
-      "opacity": [
-       [
-        0,
-        0
-       ],
-       [
-        1.0,
-        0.08
-       ],
-       [
-        "@unit_end",
-        0.08
-       ]
+  "unit": {
+    "id": "U03",
+    "name": "Two numbers and a flat map",
+    "purpose": "Add a second number (history), place vessels on a plane, draw arrows from one center and show that direction groups similar words (canoe/kayak) and can separate words that are both boats (canoe/hovercraft).",
+    "serves_objective": "Introduces direction as the carrier of meaning.",
+    "theme_rules": {
+      "motion_style": "tabletop-physical; arrows draw from a shared center",
+      "entrance_ease": "bounce for prop entrances; plaques arrive one by one (#14)",
+      "camera": "overhead tips to an oblique tray in B021/B022, then held",
+      "look": "oblique tray with plane grid in perspective, ship sprites, label chips",
+      "build_class": "2.5D (plane layer)",
+      "emphasis": "pulse on spoken mention (see story.emphasis_rule)"
+    },
+    "scope": "polish pass (0:00–9:23.833)",
+    "draft": "needs Hadi (theme_rules partly from ChatGPT motion text / REBUILD_PLAN classes; purposes are Muse's reading)",
+    "src_complete": true,
+    "visual": {
+      "nodes": [
+        {
+          "id": "u3-background-wash",
+          "type": "group",
+          "box": [0, 0, 1280, 720],
+          "time": [0, "@unit_end"],
+          "style": {
+            "background": "rgb(58,42,24)",
+            "pointerEvents": "none"
+          },
+          "tracks": {
+            "opacity": [
+              [0, 0],
+              [["@unit_first", 1], 0.08],
+              ["@unit_end", 0.08]
+            ]
+          },
+          "why": "Unit background/grade: one low-opacity (0.08) colour wash under every scene of the unit, so scene edge dips land on a common ground and the unit reads as one place. It is a wash, not a plate, because unit/scene layers draw over the kept legacy picture; when legacy retires this node is where the unit background plate belongs. | U3-PERFECT-1430: holds 0.08 to B033 end (no fade-down), meeting u4-warm-wash-out 0.08 at B034 start: no dip at the B033->B034 join.",
+          "children": [],
+          "src": "U3 APPROVED v5 p2-p6 (UNIT-U3)"
+        },
+        {
+          "id": "u3-vignette",
+          "type": "group",
+          "box": [0, 0, 1280, 720],
+          "time": [0, "@unit_end"],
+          "style": {
+            "background": "radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 62%, rgba(58,42,24,0.55) 100%)",
+            "pointerEvents": "none"
+          },
+          "tracks": {
+            "opacity": [
+              [0, 0],
+              [["@unit_first", 1], 0.14],
+              ["@unit_end", 0.14]
+            ]
+          },
+          "why": "Unit grade: held transparent-centre vignette (peak 0.14) across the whole unit, under the scene vignettes, giving one consistent falloff while each scene adds its own edge dip. | U3-PERFECT-1430: holds 0.14 to B033 end, meeting u4-vignette 0.14 at B034 start (no 0.14->0->0.14 breathing).",
+          "children": [],
+          "src": "U3 APPROVED v5 p2-p6 (UNIT-U3)"
+        }
       ]
-     },
-     "why": "Unit background/grade: one low-opacity (0.08) colour wash under every scene of the unit, so scene edge dips land on a common ground and the unit reads as one place. It is a wash, not a plate, because unit/scene layers draw over the kept legacy picture; when legacy retires this node is where the unit background plate belongs. | U3-PERFECT-1430: holds 0.08 to B033 end (no fade-down), meeting u4-warm-wash-out 0.08 at B034 start: no dip at the B033->B034 join.",
-     "children": [],
-     "src": "U3 APPROVED v5 p2-p6 (UNIT-U3)"
+    }
+  },
+  "scenes": [
+    {
+      "$include": "section-zero/scenes/U2-S5.json"
     },
     {
-     "id": "u3-vignette",
-     "type": "group",
-     "box": [
-      0,
-      0,
-      1280,
-      720
-     ],
-     "time": [
-      0,
-      "@unit_end"
-     ],
-     "style": {
-      "background": "radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 62%, rgba(58,42,24,0.55) 100%)",
-      "pointerEvents": "none"
-     },
-     "tracks": {
-      "opacity": [
-       [
-        0,
-        0
-       ],
-       [
-        1.0,
-        0.14
-       ],
-       [
-        "@unit_end",
-        0.14
-       ]
-      ]
-     },
-     "why": "Unit grade: held transparent-centre vignette (peak 0.14) across the whole unit, under the scene vignettes, giving one consistent falloff while each scene adds its own edge dip. | U3-PERFECT-1430: holds 0.14 to B033 end, meeting u4-vignette 0.14 at B034 start (no 0.14->0->0.14 breathing).",
-     "children": [],
-     "src": "U3 APPROVED v5 p2-p6 (UNIT-U3)"
+      "$include": "section-zero/scenes/U3-S1.json"
+    },
+    {
+      "$include": "section-zero/scenes/U3-S2.json"
+    },
+    {
+      "$include": "section-zero/scenes/U3-S3.json"
+    },
+    {
+      "$include": "section-zero/scenes/U3-S4.json"
     }
-   ]
-  }
- },
- "scenes": [
-  {
-   "$include": "section-zero/scenes/U2-S5.json"
-  },
-  {
-   "$include": "section-zero/scenes/U3-S1.json"
-  },
-  {
-   "$include": "section-zero/scenes/U3-S2.json"
-  },
-  {
-   "$include": "section-zero/scenes/U3-S3.json"
-  },
-  {
-   "$include": "section-zero/scenes/U3-S4.json"
-  }
- ]
+  ]
 }

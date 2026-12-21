@@ -178,12 +178,14 @@ def _anchors(value, clocks, beats, trimmed_words):
     return bind(value)
 
 
-def _unit_end(value, last):
-    """Bind the end of the current unit after the edit has chosen its last beat."""
+def _unit_boundaries(value, first, last):
+    """Bind the current unit boundaries after an edit chooses its first and last beats."""
     if isinstance(value, dict):
-        return {k: _unit_end(v, last) for k, v in value.items()}
+        return {k: _unit_boundaries(v, first, last) for k, v in value.items()}
     if isinstance(value, list):
-        return [_unit_end(v, last) for v in value]
+        return [_unit_boundaries(v, first, last) for v in value]
+    if value == '@unit_first':
+        return '@' + first
     if value == '@unit_last':
         return '@' + last
     return ['@' + last, 'beat_end'] if value == '@unit_end' else value
@@ -267,9 +269,9 @@ def _valid_adjustment(prop, value):
     return True
 
 
-def _check_adjustments(spec, beats):
+def _check_adjustments(spec, arrays):
     """Only unique, mounted targets can accept a beat's local overrides."""
-    modified = [beat for beat in beats if beat.get('visual', {}).get('adjust')]
+    modified = [beat for beat in arrays['beats'] if beat.get('visual', {}).get('adjust')]
     if not modified:
         return
     targets = {}
@@ -284,6 +286,10 @@ def _check_adjustments(spec, beats):
             index(child)
 
     index(spec.get('root'))
+    for kind in ('units', 'scenes', 'beats'):
+        for row in arrays[kind]:
+            for node in row.get('visual', {}).get('nodes', []):
+                index(node)
     for beat in modified:
         bid = beat['id']
         for name, props in beat['visual']['adjust'].items():
@@ -447,15 +453,40 @@ def prepare_shots(spec, required_motion):
             if not scene.get('beats'):
                 raise ValueError(f'{scene["id"]}: empty scene')
             beats = []
+            held_frame = None
             for beat in scene['beats']:
                 for name, hit in beat.pop('hits', {}).items():
                     if name not in pulses:
                         raise ValueError(f'{beat["id"]}: unknown pulse {name}')
                     events.setdefault(name, []).append({**hit, 'beat': beat['id']})
+                vis = beat.get('visual') or {}
+                changes = vis.get('adjust') or {}
+                for key, props in list(changes.items()):
+                    links = list(plan.get('attachments', {}).get(key, []))
+                    links.extend(n.get('id') for n in vis.get('nodes', []) if n.get('relative_to') == key)
+                    for other in links:
+                        if not other or key == other or other in ('__proto__', 'constructor', 'prototype'):
+                            raise ValueError(f"{beat['id']}: invalid attachment {other}")
+                        for prop in ('x', 'y', 'opacity'):
+                            if prop in props:
+                                target = changes.setdefault(other, {})
+                                if prop in target:
+                                    raise ValueError(f"{beat['id']}: conflicting attachment {other}")
+                                target[prop] = props[prop]
                 shot = beat.get('visual', {}).get('shot')
                 if shot is not None:
                     beats.extend(bridges(beat['id'], shot.get('from')))
                     place(beat, shot, False)
+                    step = min(1e-6, shot['duration_s'])
+                    held_frame = rounded(last + (step if shot.get('reverse') else -step))
+                else:
+                    tm = beat.get('timing') or {}
+                    if (plan.get('hold_previous') and held_frame is not None and 'hold_s' in tm
+                            and 'visual' not in beat and not beat.get('clips')
+                            and not set(tm) - {'hold_s', 'pause_after_s'}):
+                        tm.update(src=[held_frame, held_frame], dur_s=pos(tm.pop('hold_s'), beat['id']))
+                    else:
+                        held_frame = None
                 beats.append(beat)
             scene['beats'] = beats
         if mount is units[-1] and plan.get('exit'):
@@ -555,6 +586,19 @@ def compose(spec):
             for beat in beats:
                 append('beats', beat)
                 beat.update(unit=unit['id'], scene_id=scene['id'])
+                nodes = beat.get('visual', {}).get('nodes') or []
+                for node in nodes:
+                    if 'relative_to' not in node:
+                        continue
+                    matches = [p for p in nodes if p.get('id') == node['relative_to']]
+                    if (len(matches) != 1 or 'relative_to' in matches[0]
+                            or any('relative_to' in p and p['relative_to'] == node.get('id') for p in nodes)
+                            or not all(isinstance(p.get('box'), list) and len(p['box']) == 4
+                                       and all(_finite(x) for x in p['box']) for p in [matches[0], node])):
+                        raise ValueError(f"{beat['id']}: invalid local box anchor {node['relative_to']}")
+                    for i in (0, 1):
+                        node['box'][i] += matches[0]['box'][i]
+                    del node['relative_to']
                 clips, words = {}, []
                 for clip in beat.pop('clips', []):
                     append('audio', clip)
@@ -594,12 +638,12 @@ def compose(spec):
         _hold(arrays['beats'][-1], entry.get('hold_after_s', 0))
         unit['beats'] = [scenes[0]['beats'][0], scenes[-1]['beats'][1]]
         if 'visual' in unit:
-            unit['visual'] = _unit_end(unit['visual'], unit['beats'][1])
+            unit['visual'] = _unit_boundaries(unit['visual'], *unit['beats'])
     for key, rows in arrays.items():
         spec[key] = rows + spec.get(key, [])
     _mount(spec.get('root'), slots, seen['units'], set())
     _check_stage(spec, spec.get('root'), seen)
-    _check_adjustments(spec, arrays['beats'])
+    _check_adjustments(spec, arrays)
     if trimmed_words:
         for name, signal in spec.get('signals', {}).items():
             if signal.get('type') != 'pulse':

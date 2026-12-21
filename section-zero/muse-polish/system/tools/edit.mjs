@@ -5,6 +5,7 @@ import {runInNewContext} from 'node:vm';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {createHash} from 'node:crypto';
 import {isDeepStrictEqual} from 'node:util';
+import {stringify} from './canon.mjs';
 
 const check = (ok, message) => { if (!ok) throw Error(message); };
 const text = file => fs.readFileSync(file, 'utf8');
@@ -12,60 +13,22 @@ const seconds = n => Math.round(n * 1e6) / 1e6;
 const identifier = s => typeof s === 'string' && s && s === s.trim() && !Object.hasOwn(Object.prototype,s);
 const compiler = new URL('../compiler/v2/', import.meta.url);
 
-// Retain original JSON tokens (including e.g. 1.0 and 1e-05) outside the
-// changed collection. JSON.parse has already checked the grammar.
-function remember(raw, data, layout) {
-  const tokens = raw.matchAll(/"(?:[^"\\]|\\.)*"|[^\s{}[\],:"]+|[{}[\]]/g);
-  const next = () => tokens.next().value;
-  function visit(value) {
-    const token = next(), start = token.index;
-    if (!value || typeof value !== 'object') return {start, end:start + token[0].length, value};
-    const fields = new Map(), array = Array.isArray(value);
-    for (let i = 0, n = Object.keys(value).length; i < n; ++i) {
-      const name = array ? null : next();
-      const k = array ? String(i) : JSON.parse(name[0]);
-      check(!fields.has(k), 'duplicate field ' + k);
-      fields.set(k, visit(value[k]));
+// JSON.parse accepts duplicate keys and silently drops earlier values.
+// Check authored records before a canonical rewrite could lose such work.
+function checkKeys(raw,name) {
+  const stack = [];
+  for (const [token] of raw.matchAll(/"(?:[^"\\]|\\.)*"(?:\s*:)?|[{}]/g)) {
+    if (token === '{') stack.push(new Set());
+    else if (token === '}') stack.pop();
+    else if (token.endsWith(':')) {
+      const key = JSON.parse(token.slice(0,-1));
+      check(!stack.at(-1).has(key), name + ': duplicate field ' + key);
+      stack.at(-1).add(key);
     }
-    const close = next();
-    check(close?.[0] === (array ? ']' : '}'), 'duplicate field or unexpected JSON structure');
-    const record = {raw, start, end:close.index + 1, fields, value};
-    layout.set(value, record);
-    return record;
   }
-  visit(data);
 }
 
-function render(file, layout) {
-  const indent = file.raw.match(/\n([ \t]+)\S/)?.[1] || ' ';
-  const newline = file.raw.includes('\r\n') ? '\r\n' : '\n';
-  function print(v, depth, prev, raw) {
-    if (!v || typeof v !== 'object')
-      return prev && Object.is(v, prev.value) ? raw.slice(prev.start, prev.end) : JSON.stringify(v);
-    const rec = layout.get(v);
-    const keys = Object.keys(v), pad = indent.repeat(depth);
-    if (rec && keys.length === rec.fields.size && keys.every(k => rec.fields.has(k))) {
-      let output = '', pos = rec.start;
-      for (const [key, old] of rec.fields) {
-        output += rec.raw.slice(pos, old.start) + print(v[key], depth + 1, old, rec.raw);
-        pos = old.end;
-      }
-      return output + rec.raw.slice(pos, rec.end);
-    }
-    const [left, right] = Array.isArray(v) ? '[]' : '{}';
-    if (!keys.length) return left + right;
-    const rows = keys.map(k => pad + indent + (left === '[' ? '' : JSON.stringify(k) + ': ') +
-      print(v[k], depth + 1, rec?.fields.get(k), rec?.raw));
-    return left + newline + rows.join(',' + newline) + newline + pad + right;
-  }
-  const root = layout.get(file.data);
-  const output = file.raw.slice(0,root.start) + print(file.data,0) + file.raw.slice(root.end);
-  check(isDeepStrictEqual(JSON.parse(output),file.data), 'unsafe serialization in ' + file.name);
-  return output;
-}
-
-// Index the authored prefix only. A scene include moves as a reference.
-// Its child beats are read and edited in the file which actually owns them.
+// Index scene files by identity. Small productions can inline scenes and units.
 function index(root, load) {
   const units = root.composition?.units;
   check(Array.isArray(units), 'expected composition.units in entry file');
@@ -144,17 +107,11 @@ function partition(original, parts, film, audio) {
 
 const version = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 
-// Keep original object identities for included roots and unchanged token
-// spelling. This is a full replacement, so absent fields disappear.
+// Keep the owning record in place, including when it is a file root.
+// A full replacement drops fields which the editor deliberately omitted.
 function replaceRecord(record,value) {
-  for (const k of Object.keys(record)) if (!Object.hasOwn(value,k)) delete record[k];
-  for (const [k,v] of Object.entries(value)) {
-    const old = Object.hasOwn(record,k) && record[k];
-    if (old && v && typeof old === 'object' && typeof v === 'object' && Array.isArray(old) === Array.isArray(v))
-      replaceRecord(old,v);
-    else Object.defineProperty(record,k,{value:v,enumerable:true,writable:true,configurable:true});
-  }
-  if (Array.isArray(value)) record.length = value.length;
+  for (const k of Object.keys(record)) delete record[k];
+  Object.defineProperties(record,Object.getOwnPropertyDescriptors(value));
 }
 
 function change(root, rows, step, film, audio) {
@@ -349,7 +306,7 @@ function commit(entry, files, changed) {
 
 function openSource(manifest) {
   const entry = fs.realpathSync(manifest), dir = path.dirname(entry), url = pathToFileURL(entry);
-  const layout = new WeakMap(), files = new Map(), live = new Set();
+  const files = new Map(), live = new Set();
   function load(ref, editable=false) {
     const file = fileURLToPath(new URL(ref,url)), name = path.relative(dir,file);
     check(!name.startsWith('..' + path.sep) && !path.isAbsolute(name) &&
@@ -359,11 +316,14 @@ function openSource(manifest) {
       files.set(file,{name,path:file,raw,data:JSON.parse(raw)});
     }
     const f = files.get(file);
-    if (editable && !layout.has(f.data)) remember(f.raw,f.data,layout);
+    if (editable && !f.editable) {
+      checkKeys(f.raw,name);
+      f.editable = true;
+    }
     live.add(file);
     return f.data;
   }
-  return {entry,url,layout,files,live,load,root:load(url,true)};
+  return {entry,url,files,live,load,root:load(url,true)};
 }
 
 export function replacement(manifest,kind,id) {
@@ -376,7 +336,7 @@ export function replacement(manifest,kind,id) {
 
 export async function edit(manifest, operations, {apply=false,expect}={}) {
   check(Array.isArray(operations) && operations.length,'expected a nonempty array of edits');
-  const {entry,url,layout,files,live,load,root} = openSource(manifest);
+  const {entry,url,files,live,load,root} = openSource(manifest);
   const g = {window:{},URL,location:{href:url.href}};
   const digest = createHash('sha256').update(JSON.stringify(operations));
   for (const script of ['player.js','audio.js']) {
@@ -408,9 +368,12 @@ export async function edit(manifest, operations, {apply=false,expect}={}) {
   const changed = [];
   for (const f of files.values()) {
     digest.update(f.name).update(f.raw);
-    if (!layout.has(f.data) || isDeepStrictEqual(f.data,JSON.parse(f.raw))) continue;
+    if (!f.editable || isDeepStrictEqual(f.data,JSON.parse(f.raw))) continue;
     check(live.has(f.path), 'edit would write a detached file ' + f.name);
-    f.output = render(f,layout);
+    f.output = stringify(f.data);
+    check(f.output.endsWith('\n') && isDeepStrictEqual(JSON.parse(f.output),f.data),
+      'unsafe canonical serialization in ' + f.name);
+    digest.update(f.output);
     changed.push(f);
   }
   const revision = digest.digest('hex');

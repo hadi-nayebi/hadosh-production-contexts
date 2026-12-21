@@ -5,8 +5,16 @@
     "beats": [
       {
         "id": "DS-near",
-        "written": {"narration": "The canoe and kayak pointed almost the same way."},
-        "timing": {"follow": {"clip_id": "say-near","tail_s": 0.72},"pause_after_s": 0.16},
+        "written": {
+          "narration": "The canoe and kayak pointed almost the same way."
+        },
+        "timing": {
+          "follow": {
+            "clip_id": "say-near",
+            "tail_s": 0.72
+          },
+          "pause_after_s": 0.16
+        },
         "clips": [
           {
             "id": "say-near",
@@ -15,22 +23,53 @@
             "len": 2.57,
             "gain": 0.7413,
             "voices": {
-              "hadi": {"asset": "study-line-b032-01","len": 2.57,"gain": 0.7889},
-              "ravi": {"asset": "study-ravi-b032-01","len": 2.75,"fadeOut": 0.08}
+              "hadi": {
+                "asset": "study-line-b032-01",
+                "len": 2.57,
+                "gain": 0.7889
+              },
+              "ravi": {
+                "asset": "study-ravi-b032-01",
+                "len": 2.75,
+                "fadeOut": 0.08
+              }
             },
             "markers": [
-              {"id": "ds-near-canoe","word": "canoe","offset_s": 0.05},
-              {"id": "ds-near-kayak","word": "kayak","offset_s": 0.37},
-              {"id": "ds-near-pointed","word": "pointed","offset_s": 0.71},
-              {"id": "ds-near-same","word": "same","offset_s": 1.41}
+              {
+                "id": "ds-near-canoe",
+                "word": "canoe",
+                "offset_s": 0.05
+              },
+              {
+                "id": "ds-near-kayak",
+                "word": "kayak",
+                "offset_s": 0.37
+              },
+              {
+                "id": "ds-near-pointed",
+                "word": "pointed",
+                "offset_s": 0.71
+              },
+              {
+                "id": "ds-near-same",
+                "word": "same",
+                "offset_s": 1.41
+              }
             ]
           }
         ]
       },
       {
         "id": "DS-clue",
-        "written": {"narration": "Their direction gave us a clue to their meaning."},
-        "timing": {"follow": {"clip_id": "say-clue","tail_s": 0.59}},
+        "written": {
+          "narration": "Their direction gave us a clue to their meaning."
+        },
+        "timing": {
+          "follow": {
+            "clip_id": "say-clue",
+            "tail_s": 0.59
+          }
+        },
         "clips": [
           {
             "id": "say-clue",
@@ -40,12 +79,29 @@
             "len": 2.03,
             "gain": 0.7269,
             "voices": {
-              "hadi": {"asset": "study-line-b032-02","len": 2.03,"gain": 0.7551,"sourceStart": 0.5},
-              "ravi": {"asset": "study-ravi-b032-02","len": 2.5,"sourceStart": 0.07}
+              "hadi": {
+                "asset": "study-line-b032-02",
+                "len": 2.03,
+                "gain": 0.7551,
+                "sourceStart": 0.5
+              },
+              "ravi": {
+                "asset": "study-ravi-b032-02",
+                "len": 2.5,
+                "sourceStart": 0.07
+              }
             },
             "markers": [
-              {"id": "ds-clue-direction","word": "direction","offset_s": 0.05},
-              {"id": "ds-clue-clue","word": "clue","offset_s": 0.99}
+              {
+                "id": "ds-clue-direction",
+                "word": "direction",
+                "offset_s": 0.05
+              },
+              {
+                "id": "ds-clue-clue",
+                "word": "clue",
+                "offset_s": 0.99
+              }
             ]
           }
         ]
@@ -57,18 +113,50 @@
         {
           "id": "ds-near-camera",
           "tracks": {
-            "scale": [[0,1.025],[["@DS-clue",{"word_id": "ds-clue-clue","offset_s": 0.26}],1.025],[["@scene_last","beat_end",-0.04],1]],
-            "x": [[0,168],[["@DS-clue",{"word_id": "ds-clue-clue","offset_s": 0.26}],168],[["@scene_last","beat_end",-0.04],0]],
+            "scale": [
+              [0, 1.025],
+              [
+                [
+                  "@DS-clue",
+                  {
+                    "word_id": "ds-clue-clue",
+                    "offset_s": 0.26
+                  }
+                ],
+                1.025
+              ],
+              [["@scene_last", "beat_end", -0.04], 1]
+            ],
+            "x": [
+              [0, 168],
+              [
+                [
+                  "@DS-clue",
+                  {
+                    "word_id": "ds-clue-clue",
+                    "offset_s": 0.26
+                  }
+                ],
+                168
+              ],
+              [["@scene_last", "beat_end", -0.04], 0]
+            ],
             "y": 0
           },
-          "origin": [0.5,0.5],
+          "origin": [0.5, 0.5],
           "children": [
             {
               "id": "ds-near-rings",
               "type": "path",
               "path": {
                 "d": "M716 360a76 76 0 1 0 -152 0a76 76 0 1 0 152 0M800 360a160 160 0 1 0 -320 0a160 160 0 1 0 320 0M884 360a244 244 0 1 0 -488 0a244 244 0 1 0 488 0M944 360a304 304 0 1 0 -608 0a304 304 0 1 0 608 0M951 360a311 311 0 1 0 -622 0a311 311 0 1 0 622 0",
-                "strokes": [{"color": "#a0cec4","width": 1.5,"opacity": 0.28}]
+                "strokes": [
+                  {
+                    "color": "#a0cec4",
+                    "width": 1.5,
+                    "opacity": 0.28
+                  }
+                ]
               }
             },
             {
@@ -76,60 +164,194 @@
               "type": "path",
               "path": {
                 "d": "M925 360L944 360M934.9 385.8L942.8 386.5M931.5 411.4L939.4 412.8M925.9 436.6L933.6 438.7M918.1 461.2L925.7 464M908.3 485.1L915.5 488.5M886.8 502.5L903.3 512M882.5 529.8L889 534.4M866.7 550.3L872.9 555.4M849.3 569.3L855 575M830.3 586.7L835.4 592.9M809.8 602.5L814.4 609M782.5 606.8L792 623.3M765.1 628.3L768.5 635.5M741.2 638.1L744 645.7M716.6 645.9L718.7 653.6M691.4 651.5L692.8 659.4M665.8 654.9L666.5 662.8M640 645L640 664M614.2 654.9L613.5 662.8M588.6 651.5L587.2 659.4M563.4 645.9L561.3 653.6M538.8 638.1L536 645.7M514.9 628.3L511.5 635.5M497.5 606.8L488 623.3M470.2 602.5L465.6 609M449.7 586.7L444.6 592.9M430.7 569.3L425 575M413.3 550.3L407.1 555.4M397.5 529.8L391 534.4M393.2 502.5L376.7 512M371.7 485.1L364.5 488.5M361.9 461.2L354.3 464M354.1 436.6L346.4 438.7M348.5 411.4L340.6 412.8M345.1 385.8L337.2 386.5M355 360L336 360M345.1 334.2L337.2 333.5M348.5 308.6L340.6 307.2M354.1 283.4L346.4 281.3M361.9 258.8L354.3 256M371.7 234.9L364.5 231.5M393.2 217.5L376.7 208M397.5 190.2L391 185.6M413.3 169.7L407.1 164.6M430.7 150.7L425 145M449.7 133.3L444.6 127.1M470.2 117.5L465.6 111M497.5 113.2L488 96.7M514.9 91.7L511.5 84.5M538.8 81.9L536 74.3M563.4 74.1L561.3 66.4M588.6 68.5L587.2 60.6M614.2 65.1L613.5 57.2M640 75L640 56M665.8 65.1L666.5 57.2M691.4 68.5L692.8 60.6M716.6 74.1L718.7 66.4M741.2 81.9L744 74.3M765.1 91.7L768.5 84.5M782.5 113.2L792 96.7M809.8 117.5L814.4 111M830.3 133.3L835.4 127.1M849.3 150.7L855 145M866.7 169.7L872.9 164.6M882.5 190.2L889 185.6M886.8 217.5L903.3 208M908.3 234.9L915.5 231.5M918.1 258.8L925.7 256M925.9 283.4L933.6 281.3M931.5 308.6L939.4 307.2M934.9 334.2L942.8 333.5",
-                "strokes": [{"color": "#d0e4d7","width": 2,"opacity": 0.55}]
+                "strokes": [
+                  {
+                    "color": "#d0e4d7",
+                    "width": 2,
+                    "opacity": 0.55
+                  }
+                ]
               }
             },
             {
               "id": "ds-near-cross",
               "type": "path",
-              "path": {"d": "M290 360H990 M640 42V678","strokes": [{"color": "#9fd1c6","width": 1.4,"opacity": 0.4,"dash": "5 8"}]}
+              "path": {
+                "d": "M290 360H990 M640 42V678",
+                "strokes": [
+                  {
+                    "color": "#9fd1c6",
+                    "width": 1.4,
+                    "opacity": 0.4,
+                    "dash": "5 8"
+                  }
+                ]
+              }
             },
             {
               "id": "ds-near-pins",
               "type": "path",
-              "path": {"d": "M640 66v-18M933 360h19M640 654v18M347 360h-19","strokes": [{"color": "#eac690","width": 3,"opacity": 0.8}]}
+              "path": {
+                "d": "M640 66v-18M933 360h19M640 654v18M347 360h-19",
+                "strokes": [
+                  {
+                    "color": "#eac690",
+                    "width": 3,
+                    "opacity": 0.8
+                  }
+                ]
+              }
             },
             {
               "id": "ds-sliver",
               "tracks": {
                 "opacity": [
-                  [["@DS-near",{"word_id": "ds-near-same","offset_s": -0.32}],0],
-                  [["@DS-near",{"word_id": "ds-near-same","offset_s": 0.15}],0.22],
-                  [["@DS-near",{"word_id": "ds-near-same","offset_s": 0.95}],0.085],
-                  [["@DS-clue",{"word_id": "ds-clue-clue","offset_s": -0.42}],0.085],
-                  [["@DS-clue",{"word_id": "ds-clue-clue"}],0.3],
-                  [["@DS-clue",{"word_id": "ds-clue-clue","offset_s": 0.72}],0.12],
-                  [["@scene_last","beat_end",-0.87],0.12],
-                  [["@scene_last","beat_end",-0.24],0]
+                  [
+                    [
+                      "@DS-near",
+                      {
+                        "word_id": "ds-near-same",
+                        "offset_s": -0.32
+                      }
+                    ],
+                    0
+                  ],
+                  [
+                    [
+                      "@DS-near",
+                      {
+                        "word_id": "ds-near-same",
+                        "offset_s": 0.15
+                      }
+                    ],
+                    0.22
+                  ],
+                  [
+                    [
+                      "@DS-near",
+                      {
+                        "word_id": "ds-near-same",
+                        "offset_s": 0.95
+                      }
+                    ],
+                    0.085
+                  ],
+                  [
+                    [
+                      "@DS-clue",
+                      {
+                        "word_id": "ds-clue-clue",
+                        "offset_s": -0.42
+                      }
+                    ],
+                    0.085
+                  ],
+                  [
+                    [
+                      "@DS-clue",
+                      {
+                        "word_id": "ds-clue-clue"
+                      }
+                    ],
+                    0.3
+                  ],
+                  [
+                    [
+                      "@DS-clue",
+                      {
+                        "word_id": "ds-clue-clue",
+                        "offset_s": 0.72
+                      }
+                    ],
+                    0.12
+                  ],
+                  [["@scene_last", "beat_end", -0.87], 0.12],
+                  [["@scene_last", "beat_end", -0.24], 0]
                 ]
               },
               "type": "path",
-              "path": {"d": "M640 360L352.8 288.4A296 296 0 0 1 378.6 221Z","fill": {"color": "#ffebac"}}
+              "path": {
+                "d": "M640 360L352.8 288.4A296 296 0 0 1 378.6 221Z",
+                "fill": {
+                  "color": "#ffebac"
+                }
+              }
             },
             {
               "id": "ds-near-canoe-ray",
               "tracks": {
                 "angle": 208,
                 "stretchX": [
-                  [["@DS-near",{"word_id": "ds-near-pointed","offset_s": -0.22}],0],
-                  [["@DS-near",{"word_id": "ds-near-pointed","offset_s": 0.21}],1]
+                  [
+                    [
+                      "@DS-near",
+                      {
+                        "word_id": "ds-near-pointed",
+                        "offset_s": -0.22
+                      }
+                    ],
+                    0
+                  ],
+                  [
+                    [
+                      "@DS-near",
+                      {
+                        "word_id": "ds-near-pointed",
+                        "offset_s": 0.21
+                      }
+                    ],
+                    1
+                  ]
                 ],
                 "opacity": [
-                  [["@DS-near",{"word_id": "ds-near-pointed","offset_s": -0.22}],0],
-                  [["@DS-near",{"word_id": "ds-near-pointed","offset_s": 0.21}],1]
+                  [
+                    [
+                      "@DS-near",
+                      {
+                        "word_id": "ds-near-pointed",
+                        "offset_s": -0.22
+                      }
+                    ],
+                    0
+                  ],
+                  [
+                    [
+                      "@DS-near",
+                      {
+                        "word_id": "ds-near-pointed",
+                        "offset_s": 0.21
+                      }
+                    ],
+                    1
+                  ]
                 ]
               },
-              "origin": [0.5,0.5],
+              "origin": [0.5, 0.5],
               "children": [
                 {
                   "id": "ds-near-canoe-ray-trace",
                   "type": "path",
-                  "path": {"d": "M640 360H932","strokes": [{"color": "#82eddf","width": 7,"opacity": 1,"cap": "round"}]}
+                  "path": {
+                    "d": "M640 360H932",
+                    "strokes": [
+                      {
+                        "color": "#82eddf",
+                        "width": 7,
+                        "opacity": 1,
+                        "cap": "round"
+                      }
+                    ]
+                  }
                 },
                 {
                   "id": "ds-near-canoe-ray-point",
                   "type": "path",
-                  "path": {"d": "M950 360l-32 -14 6 14-6 14z","fill": {"color": "#82eddf"}}
+                  "path": {
+                    "d": "M950 360l-32 -14 6 14-6 14z",
+                    "fill": {
+                      "color": "#82eddf"
+                    }
+                  }
                 }
               ]
             },
@@ -138,27 +360,78 @@
               "tracks": {
                 "angle": 194,
                 "stretchX": [
-                  [["@DS-near",{"word_id": "ds-near-pointed","offset_s": -0.03}],0],
-                  [["@DS-near",{"word_id": "ds-near-pointed","offset_s": 0.46}],1]
+                  [
+                    [
+                      "@DS-near",
+                      {
+                        "word_id": "ds-near-pointed",
+                        "offset_s": -0.03
+                      }
+                    ],
+                    0
+                  ],
+                  [
+                    [
+                      "@DS-near",
+                      {
+                        "word_id": "ds-near-pointed",
+                        "offset_s": 0.46
+                      }
+                    ],
+                    1
+                  ]
                 ],
                 "opacity": [
-                  [["@DS-near",{"word_id": "ds-near-pointed","offset_s": -0.03}],0],
-                  [["@DS-near",{"word_id": "ds-near-pointed","offset_s": 0.46}],1],
-                  [["@scene_last","beat_end",-0.87],1],
-                  [["@scene_last","beat_end",-0.24],0]
+                  [
+                    [
+                      "@DS-near",
+                      {
+                        "word_id": "ds-near-pointed",
+                        "offset_s": -0.03
+                      }
+                    ],
+                    0
+                  ],
+                  [
+                    [
+                      "@DS-near",
+                      {
+                        "word_id": "ds-near-pointed",
+                        "offset_s": 0.46
+                      }
+                    ],
+                    1
+                  ],
+                  [["@scene_last", "beat_end", -0.87], 1],
+                  [["@scene_last", "beat_end", -0.24], 0]
                 ]
               },
-              "origin": [0.5,0.5],
+              "origin": [0.5, 0.5],
               "children": [
                 {
                   "id": "ds-near-kayak-ray-trace",
                   "type": "path",
-                  "path": {"d": "M640 360H932","strokes": [{"color": "#ffd892","width": 7,"opacity": 1,"cap": "round"}]}
+                  "path": {
+                    "d": "M640 360H932",
+                    "strokes": [
+                      {
+                        "color": "#ffd892",
+                        "width": 7,
+                        "opacity": 1,
+                        "cap": "round"
+                      }
+                    ]
+                  }
                 },
                 {
                   "id": "ds-near-kayak-ray-point",
                   "type": "path",
-                  "path": {"d": "M950 360l-32 -14 6 14-6 14z","fill": {"color": "#ffd892"}}
+                  "path": {
+                    "d": "M950 360l-32 -14 6 14-6 14z",
+                    "fill": {
+                      "color": "#ffd892"
+                    }
+                  }
                 }
               ]
             },
@@ -166,63 +439,219 @@
               "id": "ds-near-angle",
               "tracks": {
                 "draw": [
-                  [["@DS-near",{"word_id": "ds-near-same","offset_s": -0.22}],0],
-                  [["@DS-near",{"word_id": "ds-near-same","offset_s": 0.24}],1]
+                  [
+                    [
+                      "@DS-near",
+                      {
+                        "word_id": "ds-near-same",
+                        "offset_s": -0.22
+                      }
+                    ],
+                    0
+                  ],
+                  [
+                    [
+                      "@DS-near",
+                      {
+                        "word_id": "ds-near-same",
+                        "offset_s": 0.24
+                      }
+                    ],
+                    1
+                  ]
                 ],
                 "opacity": [
-                  [["@DS-near",{"word_id": "ds-near-same","offset_s": -0.22}],0],
-                  [["@DS-near",{"word_id": "ds-near-same","offset_s": 0.18}],1],
-                  [["@scene_last","beat_end",-0.87],1],
-                  [["@scene_last","beat_end",-0.24],0]
+                  [
+                    [
+                      "@DS-near",
+                      {
+                        "word_id": "ds-near-same",
+                        "offset_s": -0.22
+                      }
+                    ],
+                    0
+                  ],
+                  [
+                    [
+                      "@DS-near",
+                      {
+                        "word_id": "ds-near-same",
+                        "offset_s": 0.18
+                      }
+                    ],
+                    1
+                  ],
+                  [["@scene_last", "beat_end", -0.87], 1],
+                  [["@scene_last", "beat_end", -0.24], 0]
                 ]
               },
               "type": "path",
-              "path": {"d": "M457.2 262.8A207 207 0 0 0 439.1 309.9","strokes": [{"color": "#f8efd6","width": 3,"opacity": 0.9}]}
+              "path": {
+                "d": "M457.2 262.8A207 207 0 0 0 439.1 309.9",
+                "strokes": [
+                  {
+                    "color": "#f8efd6",
+                    "width": 3,
+                    "opacity": 0.9
+                  }
+                ]
+              }
             },
             {
               "id": "ds-near-canoe",
-              "box": [206.5,115.5,175,71],
-              "style": {"filter": "drop-shadow(0 9px 8px #0009)"},
+              "box": [206.5, 115.5, 175, 71],
+              "style": {
+                "filter": "drop-shadow(0 9px 8px #0009)"
+              },
               "tracks": {
                 "scale": [
-                  [["@DS-near",{"word_id": "ds-near-canoe","offset_s": -0.18}],1],
-                  [["@DS-near",{"word_id": "ds-near-canoe"}],1.105],
-                  [["@DS-near",{"word_id": "ds-near-canoe","offset_s": 0.43}],1]
+                  [
+                    [
+                      "@DS-near",
+                      {
+                        "word_id": "ds-near-canoe",
+                        "offset_s": -0.18
+                      }
+                    ],
+                    1
+                  ],
+                  [
+                    [
+                      "@DS-near",
+                      {
+                        "word_id": "ds-near-canoe"
+                      }
+                    ],
+                    1.105
+                  ],
+                  [
+                    [
+                      "@DS-near",
+                      {
+                        "word_id": "ds-near-canoe",
+                        "offset_s": 0.43
+                      }
+                    ],
+                    1
+                  ]
                 ],
                 "brightness": [
-                  [["@DS-near",{"word_id": "ds-near-canoe","offset_s": -0.12}],1],
-                  [["@DS-near",{"word_id": "ds-near-canoe"}],1.23],
-                  [["@DS-near",{"word_id": "ds-near-canoe","offset_s": 0.45}],1]
+                  [
+                    [
+                      "@DS-near",
+                      {
+                        "word_id": "ds-near-canoe",
+                        "offset_s": -0.12
+                      }
+                    ],
+                    1
+                  ],
+                  [
+                    [
+                      "@DS-near",
+                      {
+                        "word_id": "ds-near-canoe"
+                      }
+                    ],
+                    1.23
+                  ],
+                  [
+                    [
+                      "@DS-near",
+                      {
+                        "word_id": "ds-near-canoe",
+                        "offset_s": 0.45
+                      }
+                    ],
+                    1
+                  ]
                 ]
               },
-              "origin": [0.5,0.5],
+              "origin": [0.5, 0.5],
               "type": "image",
               "asset": "study-chip-canoe"
             },
             {
               "id": "ds-near-kayak",
-              "box": [154.0,227.5,170,71],
-              "style": {"filter": "drop-shadow(0 9px 8px #0009)"},
+              "box": [154, 227.5, 170, 71],
+              "style": {
+                "filter": "drop-shadow(0 9px 8px #0009)"
+              },
               "tracks": {
                 "scale": [
-                  [["@DS-near",{"word_id": "ds-near-kayak","offset_s": -0.18}],1],
-                  [["@DS-near",{"word_id": "ds-near-kayak"}],1.105],
-                  [["@DS-near",{"word_id": "ds-near-kayak","offset_s": 0.43}],1]
+                  [
+                    [
+                      "@DS-near",
+                      {
+                        "word_id": "ds-near-kayak",
+                        "offset_s": -0.18
+                      }
+                    ],
+                    1
+                  ],
+                  [
+                    [
+                      "@DS-near",
+                      {
+                        "word_id": "ds-near-kayak"
+                      }
+                    ],
+                    1.105
+                  ],
+                  [
+                    [
+                      "@DS-near",
+                      {
+                        "word_id": "ds-near-kayak",
+                        "offset_s": 0.43
+                      }
+                    ],
+                    1
+                  ]
                 ],
                 "brightness": [
-                  [["@DS-near",{"word_id": "ds-near-kayak","offset_s": -0.12}],1],
-                  [["@DS-near",{"word_id": "ds-near-kayak"}],1.23],
-                  [["@DS-near",{"word_id": "ds-near-kayak","offset_s": 0.45}],1]
+                  [
+                    [
+                      "@DS-near",
+                      {
+                        "word_id": "ds-near-kayak",
+                        "offset_s": -0.12
+                      }
+                    ],
+                    1
+                  ],
+                  [
+                    [
+                      "@DS-near",
+                      {
+                        "word_id": "ds-near-kayak"
+                      }
+                    ],
+                    1.23
+                  ],
+                  [
+                    [
+                      "@DS-near",
+                      {
+                        "word_id": "ds-near-kayak",
+                        "offset_s": 0.45
+                      }
+                    ],
+                    1
+                  ]
                 ],
-                "opacity": [[["@scene_last","beat_end",-0.87],1],[["@scene_last","beat_end",-0.24],0]]
+                "opacity": [
+                  [["@scene_last", "beat_end", -0.87], 1],
+                  [["@scene_last", "beat_end", -0.24], 0]
+                ]
               },
-              "origin": [0.5,0.5],
+              "origin": [0.5, 0.5],
               "type": "image",
               "asset": "study-chip-kayak"
             },
             {
               "id": "ds-near-origin",
-              "box": [621,341,38,38],
+              "box": [621, 341, 38, 38],
               "style": {
                 "borderRadius": "50%",
                 "background": "radial-gradient(circle at 37% 28%,#ffefc8 0%,#e7bc7d 43%,#8c6439 75%,#513e27 90%)",
@@ -231,20 +660,82 @@
             },
             {
               "id": "ds-guide-canoe",
-              "tracks": {"angle": 208},
-              "origin": [0.5,0.5],
+              "tracks": {
+                "angle": 208
+              },
+              "origin": [0.5, 0.5],
               "children": [
                 {
                   "id": "ds-traveller-canoe",
-                  "box": [0,354,12,12],
-                  "style": {"background": "#fffefa","borderRadius": "50%","boxShadow": "0 0 13px 4px #fff3ce99"},
+                  "box": [0, 354, 12, 12],
+                  "style": {
+                    "background": "#fffefa",
+                    "borderRadius": "50%",
+                    "boxShadow": "0 0 13px 4px #fff3ce99"
+                  },
                   "tracks": {
-                    "x": [[["@DS-clue",{"word_id": "ds-clue-direction"}],661],[["@DS-clue",{"word_id": "ds-clue-direction","offset_s": 1}],921]],
+                    "x": [
+                      [
+                        [
+                          "@DS-clue",
+                          {
+                            "word_id": "ds-clue-direction"
+                          }
+                        ],
+                        661
+                      ],
+                      [
+                        [
+                          "@DS-clue",
+                          {
+                            "word_id": "ds-clue-direction",
+                            "offset_s": 1
+                          }
+                        ],
+                        921
+                      ]
+                    ],
                     "opacity": [
-                      [["@DS-clue",{"word_id": "ds-clue-direction","offset_s": -0.1}],0],
-                      [["@DS-clue",{"word_id": "ds-clue-direction","offset_s": 0.1}],1],
-                      [["@DS-clue",{"word_id": "ds-clue-direction","offset_s": 0.86}],1],
-                      [["@DS-clue",{"word_id": "ds-clue-direction","offset_s": 1}],0]
+                      [
+                        [
+                          "@DS-clue",
+                          {
+                            "word_id": "ds-clue-direction",
+                            "offset_s": -0.1
+                          }
+                        ],
+                        0
+                      ],
+                      [
+                        [
+                          "@DS-clue",
+                          {
+                            "word_id": "ds-clue-direction",
+                            "offset_s": 0.1
+                          }
+                        ],
+                        1
+                      ],
+                      [
+                        [
+                          "@DS-clue",
+                          {
+                            "word_id": "ds-clue-direction",
+                            "offset_s": 0.86
+                          }
+                        ],
+                        1
+                      ],
+                      [
+                        [
+                          "@DS-clue",
+                          {
+                            "word_id": "ds-clue-direction",
+                            "offset_s": 1
+                          }
+                        ],
+                        0
+                      ]
                     ]
                   }
                 }
@@ -252,20 +743,82 @@
             },
             {
               "id": "ds-guide-kayak",
-              "tracks": {"angle": 194},
-              "origin": [0.5,0.5],
+              "tracks": {
+                "angle": 194
+              },
+              "origin": [0.5, 0.5],
               "children": [
                 {
                   "id": "ds-traveller-kayak",
-                  "box": [0,354,12,12],
-                  "style": {"background": "#fffefa","borderRadius": "50%","boxShadow": "0 0 13px 4px #fff3ce99"},
+                  "box": [0, 354, 12, 12],
+                  "style": {
+                    "background": "#fffefa",
+                    "borderRadius": "50%",
+                    "boxShadow": "0 0 13px 4px #fff3ce99"
+                  },
                   "tracks": {
-                    "x": [[["@DS-clue",{"word_id": "ds-clue-direction"}],661],[["@DS-clue",{"word_id": "ds-clue-direction","offset_s": 1}],921]],
+                    "x": [
+                      [
+                        [
+                          "@DS-clue",
+                          {
+                            "word_id": "ds-clue-direction"
+                          }
+                        ],
+                        661
+                      ],
+                      [
+                        [
+                          "@DS-clue",
+                          {
+                            "word_id": "ds-clue-direction",
+                            "offset_s": 1
+                          }
+                        ],
+                        921
+                      ]
+                    ],
                     "opacity": [
-                      [["@DS-clue",{"word_id": "ds-clue-direction","offset_s": -0.1}],0],
-                      [["@DS-clue",{"word_id": "ds-clue-direction","offset_s": 0.1}],1],
-                      [["@DS-clue",{"word_id": "ds-clue-direction","offset_s": 0.86}],1],
-                      [["@DS-clue",{"word_id": "ds-clue-direction","offset_s": 1}],0]
+                      [
+                        [
+                          "@DS-clue",
+                          {
+                            "word_id": "ds-clue-direction",
+                            "offset_s": -0.1
+                          }
+                        ],
+                        0
+                      ],
+                      [
+                        [
+                          "@DS-clue",
+                          {
+                            "word_id": "ds-clue-direction",
+                            "offset_s": 0.1
+                          }
+                        ],
+                        1
+                      ],
+                      [
+                        [
+                          "@DS-clue",
+                          {
+                            "word_id": "ds-clue-direction",
+                            "offset_s": 0.86
+                          }
+                        ],
+                        1
+                      ],
+                      [
+                        [
+                          "@DS-clue",
+                          {
+                            "word_id": "ds-clue-direction",
+                            "offset_s": 1
+                          }
+                        ],
+                        0
+                      ]
                     ]
                   }
                 }

@@ -1519,16 +1519,23 @@
           plane = css3(M);
         }
         if (moves) {
+          const priorPath = n.type === 'path' && el.style.transform;
+          const scaledTurn = n.type === 'group' && tr.angle !== undefined &&
+            this.stage.style.transform && this.stage.style.transform !== 'scale(1)' && el.style.transform;
           const [fx, fy, fa] = follow ? follow(v('pathProgress', 0)) : [0, 0, 0];
           const bx0 = anc ? anc.x + (tr.x !== undefined ? v('x', 0) : 0) : (planeAt ? (tr.x !== undefined ? v('x', 0) : 0) : v('x', x));
           const by0 = anc ? anc.y + (tr.y !== undefined ? v('y', 0) : 0) : (planeAt ? (tr.y !== undefined ? v('y', 0) : 0) : v('y', y));
           el.style.transform = cam + warp + plane + 'translate(' + (bx0 + fx).toFixed(3) + 'px,' + (by0 + fy).toFixed(3) + 'px) rotate(' + (v('angle', 0) + fa).toFixed(3) +
             'deg) scale(' + (v('scale', 1) * (anc ? anc.k : 1)).toFixed(5) + ') scale(' + v('stretchX', 1).toFixed(6) + ',' + v('stretchY', 1).toFixed(6) +
             ') rotateY(' + v('turn', 0).toFixed(3) + 'deg)' + (tr.pitch !== undefined ? ' rotateX(' + v('pitch', 0).toFixed(3) + 'deg)' : '');
+          // Subpixel SVG motion can leave the previous antialiased edge.
+          if (priorPath && priorPath !== el.style.transform) invalidatePaint(el);
+          if (scaledTurn && scaledTurn !== el.style.transform) invalidatePaint(parent);
         }
         if (tr.opacity !== undefined) {
           const alpha = v('opacity', 1).toFixed(4);
-          if (+alpha === 1 && +el.style.opacity > 0 && +el.style.opacity < 1) invalidatePaint(n.type === 'path' ? parent : el);
+          if (n.type === 'path' && +alpha > 0 && el.style.opacity && +alpha !== +el.style.opacity) invalidatePaint(parent);
+          else if (+alpha === 1 && +el.style.opacity > 0 && +el.style.opacity < 1) invalidatePaint(el);
           el.style.opacity = alpha;
         }
         if (n.type === 'path' && tr.draw !== undefined) {
@@ -2245,15 +2252,46 @@
       }
       for (const sc of s.scenes) {
         if (!sc.beats?.length) throw Error(sc.id + ': empty scene');
+        let heldFrame;
         sc.beats = sc.beats.flatMap(b => {
           for (const [name, hit] of Object.entries(b.hits || {})) {
             if (!Object.hasOwn(plan.pulses || {},name)) throw Error(b.id + ': unknown pulse ' + name);
             (events[name] ||= []).push({...hit,beat:b.id});
           }
           delete b.hits;
+          // A contact shadow shares its object's local displacement. Resolve
+          // once, leaving a single authored set of keys on the primary node.
+          const changes = b.visual?.adjust;
+          if (changes) for (const [id,props] of Object.entries(changes)) {
+            const links = [...(plan.attachments?.[id] || []),
+              ...(b.visual.nodes || []).filter(n=>n.relative_to===id).map(n=>n.id)];
+            for (const link of links) {
+              if (link===id || !link || Object.hasOwn(Object.prototype,link))
+                throw Error(b.id + ': invalid attachment ' + link);
+              for (const k of ['x','y','opacity']) if (Object.hasOwn(props,k)) {
+                const target = changes[link] ??= {};
+                if (Object.hasOwn(target,k)) throw Error(b.id + ': conflicting attachment ' + link);
+                target[k] = props[k];
+              }
+            }
+          }
           const shot = b.visual?.shot;
-          if (!shot) return [b];
-          return [...bridges(b.id,shot.from),place(b,shot,false)];
+          if (!shot) {
+            // A plain silent insert inside a shot holds its last visible sample.
+            // An authored drawing, an explicit source or a new scene starts fresh.
+            const tm = b.timing;
+            if (plan.hold_previous && heldFrame != null && tm && 'hold_s' in tm &&
+                !b.visual && !b.clips?.length && Object.keys(tm).every(k =>
+                  ['hold_s','pause_after_s'].includes(k))) {
+              tm.src = [heldFrame,heldFrame];
+              tm.dur_s = pos(tm.hold_s,b.id);
+              delete tm.hold_s;
+            } else heldFrame = null;
+            return [b];
+          }
+          const group = [...bridges(b.id,shot.from),place(b,shot,false)];
+          heldFrame = round(last + (shot.reverse ? 1 : -1) * Math.min(1e-6,shot.duration_s));
+          return group;
         });
       }
       if (mount === units.at(-1) && plan.exit) {
@@ -2410,9 +2448,8 @@
     function boundaries(v, first, last, beats) {
       if (v === (beats ? '@scene_end' : '@unit_end')) return ['@' + last, 'beat_end'];
       if (beats && v === '@scene_start') return ['@' + first, 0];
-      if (beats && v === '@scene_first') return '@' + first;
-      if (!beats && v === '@unit_last') return '@' + last;
-      if (beats && v === '@scene_last') return '@' + last;
+      if (v === (beats ? '@scene_first' : '@unit_first')) return '@' + first;
+      if (v === (beats ? '@scene_last' : '@unit_last')) return '@' + last;
       if (!v || typeof v !== 'object') return v;
       if (beats && '$joins' in v) {
         if (!Array.isArray(v.$joins) || !v.$joins.length || !Array.isArray(v.initial || []))
@@ -2481,6 +2518,18 @@
           add('beats', b);
           b.unit = s.unit.id;
           b.scene_id = sc.id;
+          // A beat-local overlay may share its sibling's origin, e.g. a label and its glow.
+          const nodes = b.visual?.nodes || [];
+          for (const n of nodes) if (n.relative_to !== undefined) {
+            const targets = nodes.filter(p => p.id === n.relative_to);
+            const origin = targets[0];
+            if (targets.length !== 1 || origin.relative_to !== undefined ||
+                ![origin,n].every(p => Array.isArray(p.box) && p.box.length === 4 && p.box.every(Number.isFinite)) ||
+                nodes.some(p => p.relative_to === n.id))
+              throw Error(b.id + ': invalid local box anchor ' + n.relative_to);
+            for (const i of [0,1]) n.box[i] += origin.box[i];
+            delete n.relative_to;
+          }
           const words = [], clips = b.clips || [];
           for (const c of clips) {
             add('audio', c);
@@ -2571,6 +2620,8 @@
         for (const c of node?.children || []) index(c);
       }
       index(spec.root);
+      for (const rows of [prefix.units,prefix.scenes,prefix.beats])
+        for (const row of rows) for (const node of row.visual?.nodes || []) index(node);
       for (const beat of modified) for (const [id, props] of Object.entries(beat.visual.adjust)) {
         const node = byId.get(id);
         if (!node) throw Error(beat.id + ': unknown or ambiguous stage target ' + id);
@@ -2784,10 +2835,14 @@
         const prev = {translate:style.translate, scale:style.scale, rotate:style.rotate, opacity:style.opacity};
         owner.propReset.push(() => Object.assign(style,prev));
         const value = (k,d) => typeof props[k] === 'number' ? props[k] : sample(props[k],t-entry.S,d);
-        if ('x' in props || 'y' in props) style.translate = value('x',0) + 'px ' + value('y',0) + 'px';
-        if ('scale' in props) style.scale = String(value('scale',1));
-        if ('angle' in props) style.rotate = value('angle',0) + 'deg';
-        if ('opacity' in props) style.opacity = String(value('opacity',1) * Number(prev.opacity || 1));
+        const x = value('x',0), y = value('y',0), scale = value('scale',1);
+        const angle = value('angle',0), alpha = value('opacity',1);
+        // Identity transforms can create a new compositing layer. Leave the
+        // original styles completely untouched outside a local interval.
+        if (x || y) style.translate = x + 'px ' + y + 'px';
+        if (scale !== 1) style.scale = String(scale);
+        if (angle) style.rotate = angle + 'deg';
+        if (alpha !== 1) style.opacity = String(alpha * Number(prev.opacity || 1));
         if (props.asset) {
           const img = el.querySelector(':scope > img'), replacement = await owner.image(props.asset);
           const old = img.src;
@@ -2872,6 +2927,7 @@
       titleFade(scene,ease(clamp01(u*3-2)));
       el.style.opacity = String(1-ease(u));
     }
+    let paintedAt;
     const film = {
       get spec() { return view; }, base: spec, fps, get frames() { return Math.round(view.duration * fps); },
       // A/B: groups on the viewer timeline (fork/rejoin in viewer seconds) and the current pick
@@ -2886,10 +2942,13 @@
       toBase: v => P.toBase(v), toViewer: t => P.toViewer(t),
       async renderTime(v) {
         const t = P.act.length ? P.toBase(v) : v;
-        // A discontinuous jump must not reuse stale compositor tiles.
+        // A large or backward seek must not reuse the previous graded
+        // surface. Normal forward playback keeps its incremental paint.
         const current = seqBeats?.findLast(e => e.S <= t);
-        if (gradeCM && outgoing && current?.blend_s && t < current.S + current.blend_s)
+        const jumped = paintedAt != null && (v < paintedAt || v - paintedAt > 2 / fps + 1e-6);
+        if (gradeCM && (jumped || (outgoing && current?.blend_s && t < current.S + current.blend_s)))
           invalidatePaint(host);
+        paintedAt = v;
         scene.post = []; scene.geom = {};
         if (seqBeats) {
           resetProps(scene);
@@ -2919,5 +2978,5 @@
     };
     return film;
   }
-  window.MuseScene = { voiceSignals, auditSpeech, _space3d: { Space3D, curveSamples, bundleRoads }, load, sample, mapClock, resolveIncludes, variantPlan, variantView, parseAlt, formatAlt, resolveSequence, contentTime, applyAB, abRegions };
+  window.MuseScene = { createSampler: (spec,base,voice) => new Scene(spec,base,null,voice), voiceSignals, auditSpeech, _space3d: { Space3D, curveSamples, bundleRoads }, load, sample, mapClock, resolveIncludes, variantPlan, variantView, parseAlt, formatAlt, resolveSequence, contentTime, applyAB, abRegions };
 })();

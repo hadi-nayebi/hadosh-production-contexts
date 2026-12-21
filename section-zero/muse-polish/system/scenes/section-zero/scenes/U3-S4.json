@@ -1,935 +1,863 @@
 [
- {
-  "id": "U3-S4",
-  "pdf_unit": "U3",
-  "beats": [
-   {
-    "id": "B031",
-    "title": "More vessel words",
-    "purpose": "More vessel words — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
-    "motifs": [],
-    "written": {
-     "narration": "Let’s add a few more vessel words.",
-     "caption": "Let's add a few more vessel words.",
-     "on_screen_text": [
-      "Longer history",
-      "Size",
-      "More recent designs",
-      "galleon",
-      "yacht",
-      "runabout",
-      "kayak",
-      "canoe",
-      "coracle",
-      "longship",
-      "trireme",
-      "carrack",
-      "speedboat",
-      "houseboat",
-      "hovercraft"
-     ],
-     "on_screen_text_note": "draft: needs Hadi - read from the cut frames"
-    },
-    "visual": {
-     "notes": "The five known boats return as word tags, then the seven new vessel words (coracle, longship, trireme, carrack, speedboat, houseboat, hovercraft) arrive one at a time at one even interval through B031 into the first half-second of B032, completing the twelve-tag fan (P21) just before 'canoe'. All thin rays stay the same brown; the word being talked about gets the brass highlight (E14, Hadi 20:40).",
-     "layers": [
+  {
+    "id": "U3-S4",
+    "pdf_unit": "U3",
+    "beats": [
       {
-       "layer": "two-numbers",
-       "why": "the ceramic boats, thick arrows and rings fade out; the half-plane names come back to full strength and glide to the word map's places",
-       "props": [
-        "vessels",
-        "arrows/arrow-*",
-        "pulses",
-        "plane-marks/recent-row*",
-        "plane-marks/size-column-*",
-        "plane-labels"
-       ]
+        "id": "B031",
+        "title": "More vessel words",
+        "purpose": "More vessel words — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+        "motifs": [],
+        "written": {
+          "narration": "Let’s add a few more vessel words.",
+          "caption": "Let's add a few more vessel words.",
+          "on_screen_text": ["Longer history", "Size", "More recent designs", "galleon", "yacht", "runabout", "kayak", "canoe", "coracle", "longship", "trireme", "carrack", "speedboat", "houseboat", "hovercraft"],
+          "on_screen_text_note": "draft: needs Hadi - read from the cut frames"
+        },
+        "visual": {
+          "notes": "The five known boats return as word tags, then the seven new vessel words (coracle, longship, trireme, carrack, speedboat, houseboat, hovercraft) arrive one at a time at one even interval through B031 into the first half-second of B032, completing the twelve-tag fan (P21) just before 'canoe'. All thin rays stay the same brown; the word being talked about gets the brass highlight (E14, Hadi 20:40).",
+          "layers": [
+            {
+              "layer": "two-numbers",
+              "why": "the ceramic boats, thick arrows and rings fade out; the half-plane names come back to full strength and glide to the word map's places",
+              "props": ["vessels", "arrows/arrow-*", "pulses", "plane-marks/recent-row*", "plane-marks/size-column-*", "plane-labels"]
+            },
+            {
+              "layer": "wordmap-names",
+              "why": "the \"Longer history\" and \"More recent designs\" names stay where they are written on the tray (P048: ink does not move; the old plaque copies and their glide are gone)",
+              "props": ["plane-labels/label-longer-history", "plane-labels/label-more-recent"]
+            },
+            {
+              "layer": "word-map",
+              "why": "the five known boats return as word chips with thin rays, then coracle and longship arrive (P20 seven tags); the five P21 words arrive at B032 start (P5 fix U3-B031-R4)",
+              "props": ["word-rays", "word-leaders", "word-chips"]
+            }
+          ],
+          "keep_legacy_picture": true,
+          "keep_reason": "Legacy picture compared with U3 v5 P20 (seven tags) and P21 (twelve, B032). P5 fix for verdict U3-B031-R4 FAIL: (1) B030 pair-loop (pulses/pair-ellipse, b026-030), dashed size/history drops (comp-canoe/kayak-size/history, bar-pair-size/history) and thick arrows (arrow-*) now fade out with the boat models, src214.139-215.139 (their T_v212.006-213.006; they were authored a clock late and persisted through B031); (2) coracle/longship arrivals shifted -0.45 s so the longship tag is fully legible by mid-beat and the P20 seven-tag keyframe holds clean to the beat end; (3) trireme, carrack, speedboat, houseboat, hovercraft arrivals held to B032 start (T_w204.36-204.90, complete before the 'canoe' word), so B031 ends on clean P20 and B032 opens on the twelve-tag P21 fan. No new assets; existing chip/ray assets reused (image kind, flat tags seen from one camera).",
+          "keep_panels": "U3 v5 P20",
+          "shot": {
+            "rig": "inventory",
+            "at_s": 0,
+            "duration_s": 2.687,
+            "from": "plane",
+            "to": "plane"
+          }
+        },
+        "audio": {
+          "voice": "clean voice-only file(s), one per line: assets/voice/lines/B031_add-more-vessel-words.wav",
+          "music": "the real score (assets/audio/score/workshop-score.mp3); no stand-in beds",
+          "sfx": [],
+          "sfx_note": "no sound effects (Hadi, 2026-12-10)",
+          "clips": ["voice-031"]
+        },
+        "status": "built in system (batch 7, section-zero-b001-035.json; awaiting Hadi review)",
+        "timing": {
+          "follow": {
+            "clip_id": "voice-031",
+            "tail_s": 0.851658
+          }
+        },
+        "src": "plans/context/units/unit-03/TRANSCRIPT_LOCKED.md#B031",
+        "clips": [
+          {
+            "id": "voice-031",
+            "asset": "line-b031",
+            "why": "Voices (J0128): Hadi take of unchanged wording (default, mixed mode); Ravi take length-matched ±3% for Ravi-only mode. B031 Ravi placeholder take (tts speed 151, 3.49 syl/s), speech onset 206.499 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS.",
+            "gain": 0.877,
+            "voices": {
+              "hadi_held": "line-b031",
+              "ravi": {
+                "asset": "ravi-b031",
+                "gain": 0.7186,
+                "fadeIn": 0.01,
+                "fadeOut": 0.02,
+                "fadeCurve": "linear"
+              },
+              "previous": null
+            },
+            "voices_why": "Hadi 2026-12-11 02:32: iterated part plays Ravi until final clone swap",
+            "at": 0.045342,
+            "markers": [
+              {
+                "id": "B031.w01",
+                "word": "Let’s",
+                "offset_s": 0
+              },
+              {
+                "id": "B031.w02",
+                "word": "add",
+                "offset_s": 0.28
+              },
+              {
+                "id": "B031.w03",
+                "word": "a",
+                "offset_s": 0.5
+              },
+              {
+                "id": "B031.w04",
+                "word": "few",
+                "offset_s": 0.64
+              },
+              {
+                "id": "B031.w05",
+                "word": "more",
+                "offset_s": 0.82
+              },
+              {
+                "id": "B031.w06",
+                "word": "vessel",
+                "offset_s": 1.18
+              },
+              {
+                "id": "B031.w07",
+                "word": "words.",
+                "offset_s": 1.46
+              }
+            ]
+          }
+        ]
       },
       {
-       "layer": "wordmap-names",
-       "why": "the \"Longer history\" and \"More recent designs\" names stay where they are written on the tray (P048: ink does not move; the old plaque copies and their glide are gone)",
-       "props": [
-        "plane-labels/label-longer-history",
-        "plane-labels/label-more-recent"
-       ]
+        "id": "B032",
+        "title": "Canoe, kayak and hovercraft",
+        "purpose": "Canoe, kayak and hovercraft — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+        "motifs": [],
+        "written": {
+          "narration": "The canoe and kayak pointed almost the same way. Their direction gave us a clue to their meaning. Now look at the canoe and the hovercraft. Their arrows point almost opposite ways. Yet both are boats.",
+          "caption": "The canoe and kayak pointed almost the same way. Their direction gave us a clue to their meaning. Now look at the canoe and the hovercraft. Their arrows point almost opposite ways. Yet both are boats.",
+          "on_screen_text": ["(word map as in B031)"],
+          "on_screen_text_note": "draft: needs Hadi - read from the cut frames"
+        },
+        "visual": {
+          "notes": "In the expanded word map, cue canoe and kayak in order. Then trace the contrasting canoe and hovercraft rays from the shared origin, keeping the wider pattern visible.",
+          "layers": [
+            {
+              "layer": "word-map",
+              "why": "canoe and kayak rays light up as green capsules (same direction), fade, then canoe and hovercraft light up (opposite directions)",
+              "props": ["capsules-alike", "capsules-opposite"]
+            }
+          ],
+          "keep_legacy_picture": true,
+          "keep_panels": "U3 v5 P21-P22",
+          "keep_reason": "D97 V2 (FIX-V2). Legacy picture compared with U3 v5 P21 (twelve tags fan, kayak+canoe lines glow green) and P22 (wedge clears, green bar canoe->centre->hovercraft lit through 'Yet both are boats'). The copy that RENDERS is this fragment: in-film-7 capsules-alike / capsules-opposite (the B032 canoe chip pulse was removed by U3-PULSE-AUDIT 21:40). Computed through contentTime + film clock (-2.133333) + held-after-two-numbers clock (-10.49): capsule-canoe draws from beat-local 0.55, capsule-kayak 1.22, capsule-canoe-again 6.35, capsule-hovercraft 6.95 vs words canoe 0.62 / kayak 0.94 / canoe 6.155 / hovercraft 7.015 - all inside the voice (lead 0.57 already included because the fragment word table is beat-local). The lead-less copy (pulse at 0.15/1.353 = take-local t0) was the descriptive compartment unit-03.json B032 layers word-tags-twelve / canoe-hovercraft-bar; fixed there (+lead_s 0.57 -> 0.72 / 1.923, lead_s unchanged). G6 frames checked by eye against P21/P22 by W7. P5 (U3-B031-R4): the five P21 tags (trireme, carrack, speedboat, houseboat, hovercraft) now arrive in the first ~0.6 s of this beat, completing the twelve-tag fan before the 'canoe' word and its capsule draw.",
+          "shot": {
+            "rig": "inventory",
+            "at_s": 2.687,
+            "duration_s": 11.233,
+            "from": "plane",
+            "to": "plane"
+          }
+        },
+        "audio": {
+          "voice": "clean voice-only file(s), one per line: assets/voice/lines/B032-01_voice.wav, assets/voice/lines/B032-02_voice.wav, assets/voice/lines/B032-03_voice.wav, assets/voice/lines/B032-04_voice.wav, assets/voice/lines/B032-05_voice.wav",
+          "music": "the real score (assets/audio/score/workshop-score.mp3); no stand-in beds",
+          "sfx": [],
+          "sfx_note": "no sound effects (Hadi, 2026-12-10)",
+          "clips": ["voice-b032-01", "voice-b032-02", "voice-b032-03", "voice-b032-04", "voice-b032-05"]
+        },
+        "status": "built in system (batch 7, section-zero-b001-035.json; awaiting Hadi review)",
+        "timing": {
+          "pause_after_s": 0.648,
+          "follow": {
+            "clip_id": "voice-b032-05",
+            "tail_s": -0.552
+          }
+        },
+        "src": "plans/context/units/unit-03/TRANSCRIPT_LOCKED.md#B032",
+        "clips": [
+          {
+            "id": "voice-b032-01",
+            "asset": "line-b032-01",
+            "gain": 0.7413,
+            "why": "B032 sentence: centred so 'canoe'/'kayak' land at 197.15/197.51 (capsule draws 197.07/197.73) (old-timeline times; +2.145 s). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS. | ESC-STAGE-B032-2220 row30632: head/tail trim to speech+-0.05 (energy-verified speech_s), onset at unchanged; ravi-01 len capped at next onset 3.06 (real speech overlap ~0.08, fadeOut 0.08) so overlaps=0. | row34693 AUDIO-VALIDATOR-17ERR-FIX: ravi window len 2.56->2.75 (speech_end+0.05) un-cuts 0.140s of real speech (peak -4.1dBFS measured past old cap); sentence onsets re-spaced below so no overlap.",
+            "voices": {
+              "hadi": {
+                "asset": "line-b032-01",
+                "len": 2.57,
+                "gain": 0.7889
+              },
+              "ravi": {
+                "asset": "ravi-b032-01",
+                "len": 2.75,
+                "fadeOut": 0.08
+              },
+              "previous": null
+            },
+            "at": 0.57,
+            "len": 2.57,
+            "markers": [
+              {
+                "id": "B032.w01",
+                "word": "The",
+                "offset_s": 0,
+                "take_offsets_s": {
+                  "ravi-b032-01": 0
+                }
+              },
+              {
+                "id": "B032.w02",
+                "word": "canoe",
+                "offset_s": 0.05,
+                "take_offsets_s": {
+                  "ravi-b032-01": 0.26
+                }
+              },
+              {
+                "id": "B032.w03",
+                "word": "and",
+                "offset_s": 0.19,
+                "take_offsets_s": {
+                  "ravi-b032-01": 0.54
+                }
+              },
+              {
+                "id": "B032.w04",
+                "word": "kayak",
+                "offset_s": 0.37,
+                "take_offsets_s": {
+                  "ravi-b032-01": 0.66
+                }
+              },
+              {
+                "id": "B032.w05",
+                "word": "pointed",
+                "offset_s": 0.71,
+                "take_offsets_s": {
+                  "ravi-b032-01": 1.06
+                }
+              },
+              {
+                "id": "B032.w06",
+                "word": "almost",
+                "offset_s": 0.91,
+                "take_offsets_s": {
+                  "ravi-b032-01": 1.64
+                }
+              },
+              {
+                "id": "B032.w07",
+                "word": "the",
+                "offset_s": 1.25,
+                "take_offsets_s": {
+                  "ravi-b032-01": 2
+                }
+              },
+              {
+                "id": "B032.w08",
+                "word": "same",
+                "offset_s": 1.41,
+                "take_offsets_s": {
+                  "ravi-b032-01": 2.12
+                }
+              },
+              {
+                "id": "B032.w09",
+                "word": "way.",
+                "offset_s": 1.61,
+                "take_offsets_s": {
+                  "ravi-b032-01": 2.38
+                }
+              }
+            ]
+          },
+          {
+            "id": "voice-b032-02",
+            "asset": "line-b032-02",
+            "gain": 0.7269,
+            "why": "B032 sentence: 0.50 s breath after S1 (old-timeline times; +2.145 s). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS. | ESC-STAGE-B032-2220 row30632: head/tail trim to speech+-0.05 (energy-verified speech_s), onset at unchanged; ravi-01 len capped at next onset 3.06 (real speech overlap ~0.08, fadeOut 0.08) so overlaps=0. | row34693 AUDIO-VALIDATOR-17ERR-FIX: at 3.06->3.2 re-spaced after B032-01 ravi un-cut (ravi speech gaps stay >=0.05s, hadi larger; B032-05 and beat duration unchanged).",
+            "voices": {
+              "hadi": {
+                "asset": "line-b032-02",
+                "len": 2.03,
+                "gain": 0.7551,
+                "sourceStart": 0.5
+              },
+              "ravi": {
+                "asset": "ravi-b032-02",
+                "len": 2.5,
+                "sourceStart": 0.07
+              },
+              "previous": null
+            },
+            "at": 3.2,
+            "len": 2.03,
+            "sourceStart": 0.5,
+            "markers": [
+              {
+                "id": "B032.w10",
+                "word": "Their",
+                "offset_s": 0,
+                "take_offsets_s": {
+                  "ravi-b032-02": 0
+                }
+              },
+              {
+                "id": "B032.w11",
+                "word": "direction",
+                "offset_s": 0.05,
+                "take_offsets_s": {
+                  "ravi-b032-02": 0.3
+                }
+              },
+              {
+                "id": "B032.w12",
+                "word": "gave",
+                "offset_s": 0.25,
+                "take_offsets_s": {
+                  "ravi-b032-02": 0.92
+                }
+              },
+              {
+                "id": "B032.w13",
+                "word": "us",
+                "offset_s": 0.71,
+                "take_offsets_s": {
+                  "ravi-b032-02": 1.14
+                }
+              },
+              {
+                "id": "B032.w14",
+                "word": "a",
+                "offset_s": 0.91,
+                "take_offsets_s": {
+                  "ravi-b032-02": 1.26
+                }
+              },
+              {
+                "id": "B032.w15",
+                "word": "clue",
+                "offset_s": 0.99,
+                "take_offsets_s": {
+                  "ravi-b032-02": 1.4
+                }
+              },
+              {
+                "id": "B032.w16",
+                "word": "to",
+                "offset_s": 1.19,
+                "take_offsets_s": {
+                  "ravi-b032-02": 1.76
+                }
+              },
+              {
+                "id": "B032.w17",
+                "word": "their",
+                "offset_s": 1.41,
+                "take_offsets_s": {
+                  "ravi-b032-02": 1.88
+                }
+              },
+              {
+                "id": "B032.w18",
+                "word": "meaning.",
+                "offset_s": 1.53,
+                "take_offsets_s": {
+                  "ravi-b032-02": 2.06
+                }
+              }
+            ]
+          },
+          {
+            "id": "voice-b032-03",
+            "asset": "line-b032-03",
+            "gain": 0.7137,
+            "why": "B032 sentence: centred so 'canoe'/'hovercraft' land at 202.63/203.50 (capsule draws 202.87/203.47) (old-timeline times; +2.145 s). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS. | ESC-STAGE-B032-2220 row30632: head/tail trim to speech+-0.05 (energy-verified speech_s), onset at unchanged; ravi-01 len capped at next onset 3.06 (real speech overlap ~0.08, fadeOut 0.08) so overlaps=0. | row34693 AUDIO-VALIDATOR-17ERR-FIX: at 5.625->5.715 re-spaced after B032-01 ravi un-cut (ravi speech gaps stay >=0.05s, hadi larger; B032-05 and beat duration unchanged).",
+            "voices": {
+              "hadi": {
+                "asset": "line-b032-03",
+                "len": 2.2,
+                "gain": 0.7595,
+                "sourceStart": 0.47
+              },
+              "ravi": {
+                "asset": "ravi-b032-03",
+                "len": 2.25,
+                "sourceStart": 0.36
+              },
+              "previous": null
+            },
+            "at": 5.715,
+            "len": 2.2,
+            "sourceStart": 0.47,
+            "markers": [
+              {
+                "id": "B032.w19",
+                "word": "Now",
+                "offset_s": 0,
+                "take_offsets_s": {
+                  "ravi-b032-03": 0
+                }
+              },
+              {
+                "id": "B032.w20",
+                "word": "look",
+                "offset_s": 0.06,
+                "take_offsets_s": {
+                  "ravi-b032-03": 0.43
+                }
+              },
+              {
+                "id": "B032.w21",
+                "word": "at",
+                "offset_s": 0.24,
+                "take_offsets_s": {
+                  "ravi-b032-03": 0.57
+                }
+              },
+              {
+                "id": "B032.w22",
+                "word": "the",
+                "offset_s": 0.34,
+                "take_offsets_s": {
+                  "ravi-b032-03": 0.65
+                }
+              },
+              {
+                "id": "B032.w23",
+                "word": "canoe",
+                "offset_s": 0.44,
+                "take_offsets_s": {
+                  "ravi-b032-03": 0.75
+                }
+              },
+              {
+                "id": "B032.w24",
+                "word": "and",
+                "offset_s": 0.74,
+                "take_offsets_s": {
+                  "ravi-b032-03": 1.35
+                }
+              },
+              {
+                "id": "B032.w25",
+                "word": "the",
+                "offset_s": 1.2,
+                "take_offsets_s": {
+                  "ravi-b032-03": 1.53
+                }
+              },
+              {
+                "id": "B032.w26",
+                "word": "hovercraft.",
+                "offset_s": 1.3,
+                "take_offsets_s": {
+                  "ravi-b032-03": 1.63
+                }
+              }
+            ]
+          },
+          {
+            "id": "voice-b032-04",
+            "asset": "line-b032-04",
+            "gain": 0.7269,
+            "why": "B032 sentence: 0.40 s breath after S3 (old-timeline times; +2.145 s). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS. | ESC-STAGE-B032-2220 row30632: head/tail trim to speech+-0.05 (energy-verified speech_s), onset at unchanged; ravi-01 len capped at next onset 3.06 (real speech overlap ~0.08, fadeOut 0.08) so overlaps=0. | row34693 AUDIO-VALIDATOR-17ERR-FIX: at 8.135->8.18 re-spaced after B032-01 ravi un-cut (ravi speech gaps stay >=0.05s, hadi larger; B032-05 and beat duration unchanged).",
+            "voices": {
+              "hadi": {
+                "asset": "line-b032-04",
+                "len": 2.2,
+                "gain": 0.6361,
+                "sourceStart": 0.46
+              },
+              "ravi": {
+                "asset": "ravi-b032-04",
+                "len": 2.24,
+                "sourceStart": 0.48
+              },
+              "previous": null
+            },
+            "at": 8.18,
+            "len": 2.2,
+            "sourceStart": 0.46,
+            "markers": [
+              {
+                "id": "B032.w27",
+                "word": "Their",
+                "offset_s": 0,
+                "take_offsets_s": {
+                  "ravi-b032-04": 0
+                }
+              },
+              {
+                "id": "B032.w28",
+                "word": "arrows",
+                "offset_s": 0.07,
+                "take_offsets_s": {
+                  "ravi-b032-04": 0.37
+                }
+              },
+              {
+                "id": "B032.w29",
+                "word": "point",
+                "offset_s": 0.35,
+                "take_offsets_s": {
+                  "ravi-b032-04": 0.65
+                }
+              },
+              {
+                "id": "B032.w30",
+                "word": "almost",
+                "offset_s": 0.69,
+                "take_offsets_s": {
+                  "ravi-b032-04": 1.03
+                }
+              },
+              {
+                "id": "B032.w31",
+                "word": "opposite",
+                "offset_s": 1.01,
+                "take_offsets_s": {
+                  "ravi-b032-04": 1.47
+                }
+              },
+              {
+                "id": "B032.w32",
+                "word": "ways.",
+                "offset_s": 1.41,
+                "take_offsets_s": {
+                  "ravi-b032-04": 1.83
+                }
+              }
+            ]
+          },
+          {
+            "id": "voice-b032-05",
+            "asset": "ravi-b032-05",
+            "gain": 0.7194,
+            "why": "B032 sentence: 0.40 s breath after S4 (old-timeline times; +2.145 s). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS. | ESC-STAGE-B032-2220 row30632: head/tail trim to speech+-0.05 (energy-verified speech_s), onset at unchanged; ravi-01 len capped at next onset 3.06 (real speech overlap ~0.08, fadeOut 0.08) so overlaps=0.",
+            "voices": {
+              "hadi": null,
+              "ravi": {
+                "asset": "ravi-b032-05",
+                "len": 1.39
+              },
+              "previous": null
+            },
+            "why_voice": "AUDIO-ASR-WORDS row 24722 decision: hadi take says 'Yeah, both are boats' (locked Yet), ASR base+small confirmed; no clone voice until FINAL-RUN, so hadi variant dropped and MIXED falls back to the Ravi take (ASR exact 'Yet'). Restore hadi at FINAL-RUN clone.",
+            "at": 10.495,
+            "sourceStart": 0.31,
+            "len": 1.39,
+            "markers": [
+              {
+                "id": "B032.w33",
+                "word": "Yet",
+                "offset_s": 0
+              },
+              {
+                "id": "B032.w34",
+                "word": "both",
+                "offset_s": 0.38
+              },
+              {
+                "id": "B032.w35",
+                "word": "are",
+                "offset_s": 0.56
+              },
+              {
+                "id": "B032.w36",
+                "word": "boats.",
+                "offset_s": 0.74
+              }
+            ]
+          }
+        ]
       },
       {
-       "layer": "word-map",
-       "why": "the five known boats return as word chips with thin rays, then coracle and longship arrive (P20 seven tags); the five P21 words arrive at B032 start (P5 fix U3-B031-R4)",
-       "props": [
-        "word-rays",
-        "word-leaders",
-        "word-chips"
-       ]
+        "id": "B033",
+        "title": "Keep the flat pattern",
+        "purpose": "Keep the flat pattern — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+        "motifs": ["M08", "M14"],
+        "written": {
+          "narration": "Let's keep that picture for later. Now, back to the tray. Can you spot another pair whose arrows point in similar directions?",
+          "caption": "Let's keep that picture for later. Now, back to the tray. Can you spot another pair whose arrows point in similar directions?",
+          "on_screen_text": ["(word map as in B031)"],
+          "on_screen_text_note": "draft: needs Hadi - read from the cut frames"
+        },
+        "visual": {
+          "notes": "Capture the 2D pattern with a shutter and flash. Captured as memory, leaves: the print shrinks toward the upper left and fades out right after the line (Hadi D2 2026-12-20 22:00; Unit 5 recalls it). Recover the tray and allow a search before revealing the next pair.",
+          "layers": [
+            {
+              "layer": "word-map",
+              "why": "the canoe-hovercraft capsules fade",
+              "props": ["capsules-opposite"]
+            },
+            {
+              "layer": "snapshot",
+              "why": "\"Let's keep that picture for later\": shutter sound + flash, a print of the map shrinks toward the upper-left, captured as memory, leaves (fades out right after the line; Hadi D2 22:00)",
+              "props": ["flash", "print"]
+            }
+          ],
+          "keep_legacy_picture": true,
+          "keep_reason": "Legacy picture compared with U3 v5 P24-P25 (approved PDF panels are frames of our own player, VISUAL_NARRATION appendix): shutter snaps, small photo thumbnail of the fan pins top-left over the book; full twelve-tag fan stays on the tray and holds still through the question. Kept: no TARGET item for this beat in the approved panel text; G6 frames in hidden_files/video_build/evidence/B033/ (G6 start+0.3 / mid / end-0.3) checked by eye against the panel by W7 before landing.",
+          "keep_panels": "U3 v5 P24-P25",
+          "shot": {
+            "rig": "inventory",
+            "at_s": 13.92,
+            "duration_s": 9.867,
+            "from": "plane",
+            "to": "plane"
+          }
+        },
+        "audio": {
+          "voice": "clean voice-only file(s), one per line: assets/audio/voice/placeholder-ravi/B033-01_voice.wav (Ravi placeholder until Hadi clone m-muse-013), assets/voice/lines/B033-02_voice.wav, assets/voice/lines/B033b_back-to-the-tray.wav (B032-05 tail overlaps the beat start)",
+          "music": "the real score (assets/audio/score/workshop-score.mp3); no stand-in beds",
+          "sfx": [],
+          "sfx_note": "one sound effect: the camera shutter (clip sfx-shutter-b033, asset camera-shutter; Hadi kept it 2026-12-10 21:35, D2 2026-12-20 22:00)",
+          "clips": ["voice-b032-05", "voice-b033-01", "voice-b033-02", "voice-033b"],
+          "voice_note": "\"Now, back to the tray.\" restored 2026-12-11 (P053): Codex take B033-02 (m-muse-005). B033b holds only \"Can you spot another pair whose arrows point in similar directions?\". B033-01 re-take pending (P050)."
+        },
+        "status": "built in system (batch 7, section-zero-b001-035.json; awaiting Hadi review)",
+        "timing": {
+          "follow": {
+            "clip_id": "voice-033b",
+            "tail_s": 1.049158
+          }
+        },
+        "src": "plans/context/units/unit-03/TRANSCRIPT_LOCKED.md#B033",
+        "clips": [
+          {
+            "id": "voice-b033-01",
+            "asset": "line-b033-01-ravi",
+            "gain": 0.7211,
+            "why": "B033 sentence 1 \"Let's keep that picture for later.\" (Ravi placeholder, P093): speech 211.06-212.715 (file 0.05-1.705 s), same speech start as the old take (just after the shutter flash 210.80); gain -> -21.4 LUFS like B033-02 (incl. -1 dB rule).",
+            "voices": {
+              "hadi": null,
+              "ravi": "line-b033-01-ravi",
+              "previous": null
+            },
+            "at": 1.202,
+            "markers": [
+              {
+                "id": "B033.w01",
+                "word": "Let's",
+                "offset_s": 0
+              },
+              {
+                "id": "B033.w02",
+                "word": "keep",
+                "offset_s": 0.31
+              },
+              {
+                "id": "B033.w03",
+                "word": "that",
+                "offset_s": 0.51
+              },
+              {
+                "id": "B033.w04",
+                "word": "picture",
+                "offset_s": 0.69
+              },
+              {
+                "id": "B033.w05",
+                "word": "for",
+                "offset_s": 0.99
+              },
+              {
+                "id": "B033.w06",
+                "word": "later.",
+                "offset_s": 1.35
+              }
+            ]
+          },
+          {
+            "id": "voice-b033-02",
+            "asset": "line-b033-02",
+            "gain": 0.7253,
+            "why": "B033 sentence 2 \"Now, back to the tray.\": speech 213.331-214.598 (file 0.349-1.616 s); 0.62 s after \"Let's keep that picture for later.\" (speech ends 212.715) and 0.65 s before B033b's question. Shifted +0.30 s by P093 (longer sentence 1), absorbed in the 1.79 s pause before B034, no global time insert.",
+            "voices": {
+              "hadi": {
+                "asset": "line-b033-02",
+                "gain": 0.6531
+              },
+              "ravi": "ravi-b033-02",
+              "previous": null
+            },
+            "at": 3.444,
+            "markers": [
+              {
+                "id": "B033.w07",
+                "word": "Now,",
+                "offset_s": 0,
+                "take_offsets_s": {
+                  "ravi-b033-02": 0
+                }
+              },
+              {
+                "id": "B033.w08",
+                "word": "back",
+                "offset_s": 0.56,
+                "take_offsets_s": {
+                  "ravi-b033-02": 0.41
+                }
+              },
+              {
+                "id": "B033.w09",
+                "word": "to",
+                "offset_s": 0.76,
+                "take_offsets_s": {
+                  "ravi-b033-02": 0.63
+                }
+              },
+              {
+                "id": "B033.w10",
+                "word": "the",
+                "offset_s": 0.88,
+                "take_offsets_s": {
+                  "ravi-b033-02": 0.77
+                }
+              },
+              {
+                "id": "B033.w11",
+                "word": "tray.",
+                "offset_s": 1,
+                "take_offsets_s": {
+                  "ravi-b033-02": 0.91
+                }
+              }
+            ]
+          },
+          {
+            "id": "sfx-shutter-b033",
+            "asset": "camera-shutter",
+            "gain": 0.47,
+            "why": "B033 \"Keep that picture for later\": the one sound effect Hadi kept (2026-12-10 21:35). The first click (file 0.0891 s) lands 10 ms before the flash's first bright frame (210.800 s global = film-local 208.666667 + clock offset), so sound never trails picture (ITU-R BT.1359). It sits in the gap between B032-05 speech end (210.50 s) and B033-01 speech start (211.07 s), so no word is covered. Gain 0.47 (-6.6 dB): momentary loudness ~10 LU under the B033 voice, peak below voice peaks.",
+            "at": 0.8229
+          },
+          {
+            "id": "voice-033b",
+            "asset": "line-b033b",
+            "gain": 0.7789,
+            "why": "B033b line: clean per-line file placed at clean-dialogue time 197.2875 s + offset 15.233342 s (same cut time as the previous stem placement, verified by cross-correlation). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS. Shifted +0.30 s by P093 with B033-02 (keeps the 0.65 s turn); speech now ends 218.694, 1.49 s before B034 speech (220.181).",
+            "voices": {
+              "hadi": {
+                "asset": "line-b033b",
+                "gain": 0.7727
+              },
+              "ravi": {
+                "asset": "ravi-b033b",
+                "len": 4.035
+              },
+              "previous": null
+            },
+            "at": 5.367842,
+            "markers": [
+              {
+                "id": "B033.w12",
+                "word": "Can",
+                "offset_s": 0,
+                "take_offsets_s": {
+                  "ravi-b033b": 0
+                }
+              },
+              {
+                "id": "B033.w13",
+                "word": "you",
+                "offset_s": 0.16,
+                "take_offsets_s": {
+                  "ravi-b033b": 0.15
+                }
+              },
+              {
+                "id": "B033.w14",
+                "word": "spot",
+                "offset_s": 0.32,
+                "take_offsets_s": {
+                  "ravi-b033b": 0.45
+                }
+              },
+              {
+                "id": "B033.w15",
+                "word": "another",
+                "offset_s": 0.64,
+                "take_offsets_s": {
+                  "ravi-b033b": 0.81
+                }
+              },
+              {
+                "id": "B033.w16",
+                "word": "pair",
+                "offset_s": 1,
+                "take_offsets_s": {
+                  "ravi-b033b": 1.13
+                }
+              },
+              {
+                "id": "B033.w17",
+                "word": "whose",
+                "offset_s": 1.3,
+                "take_offsets_s": {
+                  "ravi-b033b": 1.45
+                }
+              },
+              {
+                "id": "B033.w18",
+                "word": "arrows",
+                "offset_s": 1.6,
+                "take_offsets_s": {
+                  "ravi-b033b": 1.81
+                }
+              },
+              {
+                "id": "B033.w19",
+                "word": "point",
+                "offset_s": 1.94,
+                "take_offsets_s": {
+                  "ravi-b033b": 2.09
+                }
+              },
+              {
+                "id": "B033.w20",
+                "word": "in",
+                "offset_s": 2.26,
+                "take_offsets_s": {
+                  "ravi-b033b": 2.37
+                }
+              },
+              {
+                "id": "B033.w21",
+                "word": "similar",
+                "offset_s": 2.4,
+                "take_offsets_s": {
+                  "ravi-b033b": 2.65
+                }
+              },
+              {
+                "id": "B033.w22",
+                "word": "directions?",
+                "offset_s": 2.78,
+                "take_offsets_s": {
+                  "ravi-b033b": 2.93
+                }
+              }
+            ]
+          }
+        ]
       }
-     ],
-     "keep_legacy_picture": true,
-     "keep_reason": "Legacy picture compared with U3 v5 P20 (seven tags) and P21 (twelve, B032). P5 fix for verdict U3-B031-R4 FAIL: (1) B030 pair-loop (pulses/pair-ellipse, b026-030), dashed size/history drops (comp-canoe/kayak-size/history, bar-pair-size/history) and thick arrows (arrow-*) now fade out with the boat models, src214.139-215.139 (their T_v212.006-213.006; they were authored a clock late and persisted through B031); (2) coracle/longship arrivals shifted -0.45 s so the longship tag is fully legible by mid-beat and the P20 seven-tag keyframe holds clean to the beat end; (3) trireme, carrack, speedboat, houseboat, hovercraft arrivals held to B032 start (T_w204.36-204.90, complete before the 'canoe' word), so B031 ends on clean P20 and B032 opens on the twelve-tag P21 fan. No new assets; existing chip/ray assets reused (image kind, flat tags seen from one camera).",
-     "keep_panels": "U3 v5 P20",
-     "shot": {
-      "rig": "inventory",
-      "at_s": 0.0,
-      "duration_s": 2.687,
-      "from": "plane",
-      "to": "plane"
-     }
-    },
-    "audio": {
-     "voice": "clean voice-only file(s), one per line: assets/voice/lines/B031_add-more-vessel-words.wav",
-     "music": "the real score (assets/audio/score/workshop-score.mp3); no stand-in beds",
-     "sfx": [],
-     "sfx_note": "no sound effects (Hadi, 2026-12-10)",
-     "clips": [
-      "voice-031"
-     ]
-    },
-    "status": "built in system (batch 7, section-zero-b001-035.json; awaiting Hadi review)",
-    "timing": {
-     "follow": {
-      "clip_id": "voice-031",
-      "tail_s": 0.851658
-     }
-    },
-    "src": "plans/context/units/unit-03/TRANSCRIPT_LOCKED.md#B031",
-    "clips": [
-     {
-      "id": "voice-031",
-      "asset": "line-b031",
-      "why": "Voices (J0128): Hadi take of unchanged wording (default, mixed mode); Ravi take length-matched ±3% for Ravi-only mode. B031 Ravi placeholder take (tts speed 151, 3.49 syl/s), speech onset 206.499 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS.",
-      "gain": 0.877,
-      "voices": {
-       "hadi_held": "line-b031",
-       "ravi": {
-        "asset": "ravi-b031",
-        "gain": 0.7186,
-        "fadeIn": 0.01,
-        "fadeOut": 0.02,
-        "fadeCurve": "linear"
-       },
-       "previous": null
-      },
-      "voices_why": "Hadi 2026-12-11 02:32: iterated part plays Ravi until final clone swap",
-      "at": 0.045342,
-      "markers": [
-       {
-        "id": "B031.w01",
-        "word": "Let’s",
-        "offset_s": 0.0
-       },
-       {
-        "id": "B031.w02",
-        "word": "add",
-        "offset_s": 0.28
-       },
-       {
-        "id": "B031.w03",
-        "word": "a",
-        "offset_s": 0.5
-       },
-       {
-        "id": "B031.w04",
-        "word": "few",
-        "offset_s": 0.64
-       },
-       {
-        "id": "B031.w05",
-        "word": "more",
-        "offset_s": 0.82
-       },
-       {
-        "id": "B031.w06",
-        "word": "vessel",
-        "offset_s": 1.18
-       },
-       {
-        "id": "B031.w07",
-        "word": "words.",
-        "offset_s": 1.46
-       }
-      ]
-     }
-    ]
-   },
-   {
-    "id": "B032",
-    "title": "Canoe, kayak and hovercraft",
-    "purpose": "Canoe, kayak and hovercraft — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
-    "motifs": [],
-    "written": {
-     "narration": "The canoe and kayak pointed almost the same way. Their direction gave us a clue to their meaning. Now look at the canoe and the hovercraft. Their arrows point almost opposite ways. Yet both are boats.",
-     "caption": "The canoe and kayak pointed almost the same way. Their direction gave us a clue to their meaning. Now look at the canoe and the hovercraft. Their arrows point almost opposite ways. Yet both are boats.",
-     "on_screen_text": [
-      "(word map as in B031)"
-     ],
-     "on_screen_text_note": "draft: needs Hadi - read from the cut frames"
-    },
-    "visual": {
-     "notes": "In the expanded word map, cue canoe and kayak in order. Then trace the contrasting canoe and hovercraft rays from the shared origin, keeping the wider pattern visible.",
-     "layers": [
-      {
-       "layer": "word-map",
-       "why": "canoe and kayak rays light up as green capsules (same direction), fade, then canoe and hovercraft light up (opposite directions)",
-       "props": [
-        "capsules-alike",
-        "capsules-opposite"
-       ]
-      }
-     ],
-     "keep_legacy_picture": true,
-     "keep_panels": "U3 v5 P21-P22",
-     "keep_reason": "D97 V2 (FIX-V2). Legacy picture compared with U3 v5 P21 (twelve tags fan, kayak+canoe lines glow green) and P22 (wedge clears, green bar canoe->centre->hovercraft lit through 'Yet both are boats'). The copy that RENDERS is this fragment: in-film-7 capsules-alike / capsules-opposite (the B032 canoe chip pulse was removed by U3-PULSE-AUDIT 21:40). Computed through contentTime + film clock (-2.133333) + held-after-two-numbers clock (-10.49): capsule-canoe draws from beat-local 0.55, capsule-kayak 1.22, capsule-canoe-again 6.35, capsule-hovercraft 6.95 vs words canoe 0.62 / kayak 0.94 / canoe 6.155 / hovercraft 7.015 - all inside the voice (lead 0.57 already included because the fragment word table is beat-local). The lead-less copy (pulse at 0.15/1.353 = take-local t0) was the descriptive compartment unit-03.json B032 layers word-tags-twelve / canoe-hovercraft-bar; fixed there (+lead_s 0.57 -> 0.72 / 1.923, lead_s unchanged). G6 frames checked by eye against P21/P22 by W7. P5 (U3-B031-R4): the five P21 tags (trireme, carrack, speedboat, houseboat, hovercraft) now arrive in the first ~0.6 s of this beat, completing the twelve-tag fan before the 'canoe' word and its capsule draw.",
-     "shot": {
-      "rig": "inventory",
-      "at_s": 2.687,
-      "duration_s": 11.233,
-      "from": "plane",
-      "to": "plane"
-     }
-    },
-    "audio": {
-     "voice": "clean voice-only file(s), one per line: assets/voice/lines/B032-01_voice.wav, assets/voice/lines/B032-02_voice.wav, assets/voice/lines/B032-03_voice.wav, assets/voice/lines/B032-04_voice.wav, assets/voice/lines/B032-05_voice.wav",
-     "music": "the real score (assets/audio/score/workshop-score.mp3); no stand-in beds",
-     "sfx": [],
-     "sfx_note": "no sound effects (Hadi, 2026-12-10)",
-     "clips": [
-      "voice-b032-01",
-      "voice-b032-02",
-      "voice-b032-03",
-      "voice-b032-04",
-      "voice-b032-05"
-     ]
-    },
-    "status": "built in system (batch 7, section-zero-b001-035.json; awaiting Hadi review)",
-    "timing": {
-     "pause_after_s": 0.648,
-     "follow": {
-      "clip_id": "voice-b032-05",
-      "tail_s": -0.552
-     }
-    },
-    "src": "plans/context/units/unit-03/TRANSCRIPT_LOCKED.md#B032",
-    "clips": [
-     {
-      "id": "voice-b032-01",
-      "asset": "line-b032-01",
-      "gain": 0.7413,
-      "why": "B032 sentence: centred so 'canoe'/'kayak' land at 197.15/197.51 (capsule draws 197.07/197.73) (old-timeline times; +2.145 s). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS. | ESC-STAGE-B032-2220 row30632: head/tail trim to speech+-0.05 (energy-verified speech_s), onset at unchanged; ravi-01 len capped at next onset 3.06 (real speech overlap ~0.08, fadeOut 0.08) so overlaps=0. | row34693 AUDIO-VALIDATOR-17ERR-FIX: ravi window len 2.56->2.75 (speech_end+0.05) un-cuts 0.140s of real speech (peak -4.1dBFS measured past old cap); sentence onsets re-spaced below so no overlap.",
-      "voices": {
-       "hadi": {
-        "asset": "line-b032-01",
-        "len": 2.57,
-        "gain": 0.7889
-       },
-       "ravi": {
-        "asset": "ravi-b032-01",
-        "len": 2.75,
-        "fadeOut": 0.08
-       },
-       "previous": null
-      },
-      "at": 0.57,
-      "len": 2.57,
-      "markers": [
-       {
-        "id": "B032.w01",
-        "word": "The",
-        "offset_s": 0.0,
-        "take_offsets_s": {
-         "ravi-b032-01": 0.0
-        }
-       },
-       {
-        "id": "B032.w02",
-        "word": "canoe",
-        "offset_s": 0.05,
-        "take_offsets_s": {
-         "ravi-b032-01": 0.26
-        }
-       },
-       {
-        "id": "B032.w03",
-        "word": "and",
-        "offset_s": 0.19,
-        "take_offsets_s": {
-         "ravi-b032-01": 0.54
-        }
-       },
-       {
-        "id": "B032.w04",
-        "word": "kayak",
-        "offset_s": 0.37,
-        "take_offsets_s": {
-         "ravi-b032-01": 0.66
-        }
-       },
-       {
-        "id": "B032.w05",
-        "word": "pointed",
-        "offset_s": 0.71,
-        "take_offsets_s": {
-         "ravi-b032-01": 1.06
-        }
-       },
-       {
-        "id": "B032.w06",
-        "word": "almost",
-        "offset_s": 0.91,
-        "take_offsets_s": {
-         "ravi-b032-01": 1.64
-        }
-       },
-       {
-        "id": "B032.w07",
-        "word": "the",
-        "offset_s": 1.25,
-        "take_offsets_s": {
-         "ravi-b032-01": 2.0
-        }
-       },
-       {
-        "id": "B032.w08",
-        "word": "same",
-        "offset_s": 1.41,
-        "take_offsets_s": {
-         "ravi-b032-01": 2.12
-        }
-       },
-       {
-        "id": "B032.w09",
-        "word": "way.",
-        "offset_s": 1.61,
-        "take_offsets_s": {
-         "ravi-b032-01": 2.38
-        }
-       }
-      ]
-     },
-     {
-      "id": "voice-b032-02",
-      "asset": "line-b032-02",
-      "gain": 0.7269,
-      "why": "B032 sentence: 0.50 s breath after S1 (old-timeline times; +2.145 s). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS. | ESC-STAGE-B032-2220 row30632: head/tail trim to speech+-0.05 (energy-verified speech_s), onset at unchanged; ravi-01 len capped at next onset 3.06 (real speech overlap ~0.08, fadeOut 0.08) so overlaps=0. | row34693 AUDIO-VALIDATOR-17ERR-FIX: at 3.06->3.2 re-spaced after B032-01 ravi un-cut (ravi speech gaps stay >=0.05s, hadi larger; B032-05 and beat duration unchanged).",
-      "voices": {
-       "hadi": {
-        "asset": "line-b032-02",
-        "len": 2.03,
-        "gain": 0.7551,
-        "sourceStart": 0.5
-       },
-       "ravi": {
-        "asset": "ravi-b032-02",
-        "len": 2.5,
-        "sourceStart": 0.07
-       },
-       "previous": null
-      },
-      "at": 3.2,
-      "len": 2.03,
-      "sourceStart": 0.5,
-      "markers": [
-       {
-        "id": "B032.w10",
-        "word": "Their",
-        "offset_s": 0.0,
-        "take_offsets_s": {
-         "ravi-b032-02": 0.0
-        }
-       },
-       {
-        "id": "B032.w11",
-        "word": "direction",
-        "offset_s": 0.05,
-        "take_offsets_s": {
-         "ravi-b032-02": 0.3
-        }
-       },
-       {
-        "id": "B032.w12",
-        "word": "gave",
-        "offset_s": 0.25,
-        "take_offsets_s": {
-         "ravi-b032-02": 0.92
-        }
-       },
-       {
-        "id": "B032.w13",
-        "word": "us",
-        "offset_s": 0.71,
-        "take_offsets_s": {
-         "ravi-b032-02": 1.14
-        }
-       },
-       {
-        "id": "B032.w14",
-        "word": "a",
-        "offset_s": 0.91,
-        "take_offsets_s": {
-         "ravi-b032-02": 1.26
-        }
-       },
-       {
-        "id": "B032.w15",
-        "word": "clue",
-        "offset_s": 0.99,
-        "take_offsets_s": {
-         "ravi-b032-02": 1.4
-        }
-       },
-       {
-        "id": "B032.w16",
-        "word": "to",
-        "offset_s": 1.19,
-        "take_offsets_s": {
-         "ravi-b032-02": 1.76
-        }
-       },
-       {
-        "id": "B032.w17",
-        "word": "their",
-        "offset_s": 1.41,
-        "take_offsets_s": {
-         "ravi-b032-02": 1.88
-        }
-       },
-       {
-        "id": "B032.w18",
-        "word": "meaning.",
-        "offset_s": 1.53,
-        "take_offsets_s": {
-         "ravi-b032-02": 2.06
-        }
-       }
-      ]
-     },
-     {
-      "id": "voice-b032-03",
-      "asset": "line-b032-03",
-      "gain": 0.7137,
-      "why": "B032 sentence: centred so 'canoe'/'hovercraft' land at 202.63/203.50 (capsule draws 202.87/203.47) (old-timeline times; +2.145 s). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS. | ESC-STAGE-B032-2220 row30632: head/tail trim to speech+-0.05 (energy-verified speech_s), onset at unchanged; ravi-01 len capped at next onset 3.06 (real speech overlap ~0.08, fadeOut 0.08) so overlaps=0. | row34693 AUDIO-VALIDATOR-17ERR-FIX: at 5.625->5.715 re-spaced after B032-01 ravi un-cut (ravi speech gaps stay >=0.05s, hadi larger; B032-05 and beat duration unchanged).",
-      "voices": {
-       "hadi": {
-        "asset": "line-b032-03",
-        "len": 2.2,
-        "gain": 0.7595,
-        "sourceStart": 0.47
-       },
-       "ravi": {
-        "asset": "ravi-b032-03",
-        "len": 2.25,
-        "sourceStart": 0.36
-       },
-       "previous": null
-      },
-      "at": 5.715,
-      "len": 2.2,
-      "sourceStart": 0.47,
-      "markers": [
-       {
-        "id": "B032.w19",
-        "word": "Now",
-        "offset_s": 0.0,
-        "take_offsets_s": {
-         "ravi-b032-03": 0.0
-        }
-       },
-       {
-        "id": "B032.w20",
-        "word": "look",
-        "offset_s": 0.06,
-        "take_offsets_s": {
-         "ravi-b032-03": 0.43
-        }
-       },
-       {
-        "id": "B032.w21",
-        "word": "at",
-        "offset_s": 0.24,
-        "take_offsets_s": {
-         "ravi-b032-03": 0.57
-        }
-       },
-       {
-        "id": "B032.w22",
-        "word": "the",
-        "offset_s": 0.34,
-        "take_offsets_s": {
-         "ravi-b032-03": 0.65
-        }
-       },
-       {
-        "id": "B032.w23",
-        "word": "canoe",
-        "offset_s": 0.44,
-        "take_offsets_s": {
-         "ravi-b032-03": 0.75
-        }
-       },
-       {
-        "id": "B032.w24",
-        "word": "and",
-        "offset_s": 0.74,
-        "take_offsets_s": {
-         "ravi-b032-03": 1.35
-        }
-       },
-       {
-        "id": "B032.w25",
-        "word": "the",
-        "offset_s": 1.2,
-        "take_offsets_s": {
-         "ravi-b032-03": 1.53
-        }
-       },
-       {
-        "id": "B032.w26",
-        "word": "hovercraft.",
-        "offset_s": 1.3,
-        "take_offsets_s": {
-         "ravi-b032-03": 1.63
-        }
-       }
-      ]
-     },
-     {
-      "id": "voice-b032-04",
-      "asset": "line-b032-04",
-      "gain": 0.7269,
-      "why": "B032 sentence: 0.40 s breath after S3 (old-timeline times; +2.145 s). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS. | ESC-STAGE-B032-2220 row30632: head/tail trim to speech+-0.05 (energy-verified speech_s), onset at unchanged; ravi-01 len capped at next onset 3.06 (real speech overlap ~0.08, fadeOut 0.08) so overlaps=0. | row34693 AUDIO-VALIDATOR-17ERR-FIX: at 8.135->8.18 re-spaced after B032-01 ravi un-cut (ravi speech gaps stay >=0.05s, hadi larger; B032-05 and beat duration unchanged).",
-      "voices": {
-       "hadi": {
-        "asset": "line-b032-04",
-        "len": 2.2,
-        "gain": 0.6361,
-        "sourceStart": 0.46
-       },
-       "ravi": {
-        "asset": "ravi-b032-04",
-        "len": 2.24,
-        "sourceStart": 0.48
-       },
-       "previous": null
-      },
-      "at": 8.18,
-      "len": 2.2,
-      "sourceStart": 0.46,
-      "markers": [
-       {
-        "id": "B032.w27",
-        "word": "Their",
-        "offset_s": 0.0,
-        "take_offsets_s": {
-         "ravi-b032-04": 0.0
-        }
-       },
-       {
-        "id": "B032.w28",
-        "word": "arrows",
-        "offset_s": 0.07,
-        "take_offsets_s": {
-         "ravi-b032-04": 0.37
-        }
-       },
-       {
-        "id": "B032.w29",
-        "word": "point",
-        "offset_s": 0.35,
-        "take_offsets_s": {
-         "ravi-b032-04": 0.65
-        }
-       },
-       {
-        "id": "B032.w30",
-        "word": "almost",
-        "offset_s": 0.69,
-        "take_offsets_s": {
-         "ravi-b032-04": 1.03
-        }
-       },
-       {
-        "id": "B032.w31",
-        "word": "opposite",
-        "offset_s": 1.01,
-        "take_offsets_s": {
-         "ravi-b032-04": 1.47
-        }
-       },
-       {
-        "id": "B032.w32",
-        "word": "ways.",
-        "offset_s": 1.41,
-        "take_offsets_s": {
-         "ravi-b032-04": 1.83
-        }
-       }
-      ]
-     },
-     {
-      "id": "voice-b032-05",
-      "asset": "ravi-b032-05",
-      "gain": 0.7194,
-      "why": "B032 sentence: 0.40 s breath after S4 (old-timeline times; +2.145 s). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS. | ESC-STAGE-B032-2220 row30632: head/tail trim to speech+-0.05 (energy-verified speech_s), onset at unchanged; ravi-01 len capped at next onset 3.06 (real speech overlap ~0.08, fadeOut 0.08) so overlaps=0.",
-      "voices": {
-       "hadi": null,
-       "ravi": {
-        "asset": "ravi-b032-05",
-        "len": 1.39
-       },
-       "previous": null
-      },
-      "why_voice": "AUDIO-ASR-WORDS row 24722 decision: hadi take says 'Yeah, both are boats' (locked Yet), ASR base+small confirmed; no clone voice until FINAL-RUN, so hadi variant dropped and MIXED falls back to the Ravi take (ASR exact 'Yet'). Restore hadi at FINAL-RUN clone.",
-      "at": 10.495,
-      "sourceStart": 0.31,
-      "len": 1.39,
-      "markers": [
-       {
-        "id": "B032.w33",
-        "word": "Yet",
-        "offset_s": 0.0
-       },
-       {
-        "id": "B032.w34",
-        "word": "both",
-        "offset_s": 0.38
-       },
-       {
-        "id": "B032.w35",
-        "word": "are",
-        "offset_s": 0.56
-       },
-       {
-        "id": "B032.w36",
-        "word": "boats.",
-        "offset_s": 0.74
-       }
-      ]
-     }
-    ]
-   },
-   {
-    "id": "B033",
-    "title": "Keep the flat pattern",
-    "purpose": "Keep the flat pattern — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
-    "motifs": [
-     "M08",
-     "M14"
     ],
-    "written": {
-     "narration": "Let's keep that picture for later. Now, back to the tray. Can you spot another pair whose arrows point in similar directions?",
-     "caption": "Let's keep that picture for later. Now, back to the tray. Can you spot another pair whose arrows point in similar directions?",
-     "on_screen_text": [
-      "(word map as in B031)"
-     ],
-     "on_screen_text_note": "draft: needs Hadi - read from the cut frames"
-    },
+    "title": "The fan of vessel words; keep that picture",
+    "src": "U3 APPROVED v5 p5-p6 P20-P25",
     "visual": {
-     "notes": "Capture the 2D pattern with a shutter and flash. Captured as memory, leaves: the print shrinks toward the upper left and fades out right after the line (Hadi D2 2026-12-20 22:00; Unit 5 recalls it). Recover the tray and allow a search before revealing the next pair.",
-     "layers": [
-      {
-       "layer": "word-map",
-       "why": "the canoe-hovercraft capsules fade",
-       "props": [
-        "capsules-opposite"
-       ]
-      },
-      {
-       "layer": "snapshot",
-       "why": "\"Let's keep that picture for later\": shutter sound + flash, a print of the map shrinks toward the upper-left, captured as memory, leaves (fades out right after the line; Hadi D2 22:00)",
-       "props": [
-        "flash",
-        "print"
-       ]
-      }
-     ],
-     "keep_legacy_picture": true,
-     "keep_reason": "Legacy picture compared with U3 v5 P24-P25 (approved PDF panels are frames of our own player, VISUAL_NARRATION appendix): shutter snaps, small photo thumbnail of the fan pins top-left over the book; full twelve-tag fan stays on the tray and holds still through the question. Kept: no TARGET item for this beat in the approved panel text; G6 frames in hidden_files/video_build/evidence/B033/ (G6 start+0.3 / mid / end-0.3) checked by eye against the panel by W7 before landing.",
-     "keep_panels": "U3 v5 P24-P25",
-     "shot": {
-      "rig": "inventory",
-      "at_s": 13.92,
-      "duration_s": 9.867,
-      "from": "plane",
-      "to": "plane"
-     }
-    },
-    "audio": {
-     "voice": "clean voice-only file(s), one per line: assets/audio/voice/placeholder-ravi/B033-01_voice.wav (Ravi placeholder until Hadi clone m-muse-013), assets/voice/lines/B033-02_voice.wav, assets/voice/lines/B033b_back-to-the-tray.wav (B032-05 tail overlaps the beat start)",
-     "music": "the real score (assets/audio/score/workshop-score.mp3); no stand-in beds",
-     "sfx": [],
-     "sfx_note": "one sound effect: the camera shutter (clip sfx-shutter-b033, asset camera-shutter; Hadi kept it 2026-12-10 21:35, D2 2026-12-20 22:00)",
-     "clips": [
-      "voice-b032-05",
-      "voice-b033-01",
-      "voice-b033-02",
-      "voice-033b"
-     ],
-     "voice_note": "\"Now, back to the tray.\" restored 2026-12-11 (P053): Codex take B033-02 (m-muse-005). B033b holds only \"Can you spot another pair whose arrows point in similar directions?\". B033-01 re-take pending (P050)."
-    },
-    "status": "built in system (batch 7, section-zero-b001-035.json; awaiting Hadi review)",
-    "timing": {
-     "follow": {
-      "clip_id": "voice-033b",
-      "tail_s": 1.049158
-     }
-    },
-    "src": "plans/context/units/unit-03/TRANSCRIPT_LOCKED.md#B033",
-    "clips": [
-     {
-      "id": "voice-b033-01",
-      "asset": "line-b033-01-ravi",
-      "gain": 0.7211,
-      "why": "B033 sentence 1 \"Let's keep that picture for later.\" (Ravi placeholder, P093): speech 211.06-212.715 (file 0.05-1.705 s), same speech start as the old take (just after the shutter flash 210.80); gain -> -21.4 LUFS like B033-02 (incl. -1 dB rule).",
-      "voices": {
-       "hadi": null,
-       "ravi": "line-b033-01-ravi",
-       "previous": null
-      },
-      "at": 1.202,
-      "markers": [
-       {
-        "id": "B033.w01",
-        "word": "Let's",
-        "offset_s": 0.0
-       },
-       {
-        "id": "B033.w02",
-        "word": "keep",
-        "offset_s": 0.31
-       },
-       {
-        "id": "B033.w03",
-        "word": "that",
-        "offset_s": 0.51
-       },
-       {
-        "id": "B033.w04",
-        "word": "picture",
-        "offset_s": 0.69
-       },
-       {
-        "id": "B033.w05",
-        "word": "for",
-        "offset_s": 0.99
-       },
-       {
-        "id": "B033.w06",
-        "word": "later.",
-        "offset_s": 1.35
-       }
+      "nodes": [
+        {
+          "id": "u3-s4-carry-vignette",
+          "type": "group",
+          "box": [0, 0, 1280, 720],
+          "time": [0, "@scene_end"],
+          "style": {
+            "background": "radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 58%, rgba(58,42,24,0.55) 100%)",
+            "pointerEvents": "none"
+          },
+          "tracks": {
+            "opacity": [
+              [0, 0.2],
+              ["@scene_end", 0.2]
+            ]
+          },
+          "why": "Scene-long carry: one held edge grade across B031, B032, B033 so the kept legacy picture reads as one camera setup (fan of vessel words; keep that picture); centre 58% fully transparent, nothing over the action, fades in/out at the scene edges only. | U3-PERFECT-1430: held at 0.2 across scene joins (no 0.2->0->0.2 breathing at each join); fades in only at the unit start (B022) and out only at B035.1 end.",
+          "children": [],
+          "src": "U3 APPROVED v5 p5-p6 P20-P25"
+        }
       ]
-     },
-     {
-      "id": "voice-b033-02",
-      "asset": "line-b033-02",
-      "gain": 0.7253,
-      "why": "B033 sentence 2 \"Now, back to the tray.\": speech 213.331-214.598 (file 0.349-1.616 s); 0.62 s after \"Let's keep that picture for later.\" (speech ends 212.715) and 0.65 s before B033b's question. Shifted +0.30 s by P093 (longer sentence 1), absorbed in the 1.79 s pause before B034, no global time insert.",
-      "voices": {
-       "hadi": {
-        "asset": "line-b033-02",
-        "gain": 0.6531
-       },
-       "ravi": "ravi-b033-02",
-       "previous": null
-      },
-      "at": 3.444,
-      "markers": [
-       {
-        "id": "B033.w07",
-        "word": "Now,",
-        "offset_s": 0.0,
-        "take_offsets_s": {
-         "ravi-b033-02": 0.0
-        }
-       },
-       {
-        "id": "B033.w08",
-        "word": "back",
-        "offset_s": 0.56,
-        "take_offsets_s": {
-         "ravi-b033-02": 0.41
-        }
-       },
-       {
-        "id": "B033.w09",
-        "word": "to",
-        "offset_s": 0.76,
-        "take_offsets_s": {
-         "ravi-b033-02": 0.63
-        }
-       },
-       {
-        "id": "B033.w10",
-        "word": "the",
-        "offset_s": 0.88,
-        "take_offsets_s": {
-         "ravi-b033-02": 0.77
-        }
-       },
-       {
-        "id": "B033.w11",
-        "word": "tray.",
-        "offset_s": 1.0,
-        "take_offsets_s": {
-         "ravi-b033-02": 0.91
-        }
-       }
-      ]
-     },
-     {
-      "id": "sfx-shutter-b033",
-      "asset": "camera-shutter",
-      "gain": 0.47,
-      "why": "B033 \"Keep that picture for later\": the one sound effect Hadi kept (2026-12-10 21:35). The first click (file 0.0891 s) lands 10 ms before the flash's first bright frame (210.800 s global = film-local 208.666667 + clock offset), so sound never trails picture (ITU-R BT.1359). It sits in the gap between B032-05 speech end (210.50 s) and B033-01 speech start (211.07 s), so no word is covered. Gain 0.47 (-6.6 dB): momentary loudness ~10 LU under the B033 voice, peak below voice peaks.",
-      "at": 0.8229
-     },
-     {
-      "id": "voice-033b",
-      "asset": "line-b033b",
-      "gain": 0.7789,
-      "why": "B033b line: clean per-line file placed at clean-dialogue time 197.2875 s + offset 15.233342 s (same cut time as the previous stem placement, verified by cross-correlation). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS. Shifted +0.30 s by P093 with B033-02 (keeps the 0.65 s turn); speech now ends 218.694, 1.49 s before B034 speech (220.181).",
-      "voices": {
-       "hadi": {
-        "asset": "line-b033b",
-        "gain": 0.7727
-       },
-       "ravi": {
-        "asset": "ravi-b033b",
-        "len": 4.035
-       },
-       "previous": null
-      },
-      "at": 5.367842,
-      "markers": [
-       {
-        "id": "B033.w12",
-        "word": "Can",
-        "offset_s": 0.0,
-        "take_offsets_s": {
-         "ravi-b033b": 0.0
-        }
-       },
-       {
-        "id": "B033.w13",
-        "word": "you",
-        "offset_s": 0.16,
-        "take_offsets_s": {
-         "ravi-b033b": 0.15
-        }
-       },
-       {
-        "id": "B033.w14",
-        "word": "spot",
-        "offset_s": 0.32,
-        "take_offsets_s": {
-         "ravi-b033b": 0.45
-        }
-       },
-       {
-        "id": "B033.w15",
-        "word": "another",
-        "offset_s": 0.64,
-        "take_offsets_s": {
-         "ravi-b033b": 0.81
-        }
-       },
-       {
-        "id": "B033.w16",
-        "word": "pair",
-        "offset_s": 1.0,
-        "take_offsets_s": {
-         "ravi-b033b": 1.13
-        }
-       },
-       {
-        "id": "B033.w17",
-        "word": "whose",
-        "offset_s": 1.3,
-        "take_offsets_s": {
-         "ravi-b033b": 1.45
-        }
-       },
-       {
-        "id": "B033.w18",
-        "word": "arrows",
-        "offset_s": 1.6,
-        "take_offsets_s": {
-         "ravi-b033b": 1.81
-        }
-       },
-       {
-        "id": "B033.w19",
-        "word": "point",
-        "offset_s": 1.94,
-        "take_offsets_s": {
-         "ravi-b033b": 2.09
-        }
-       },
-       {
-        "id": "B033.w20",
-        "word": "in",
-        "offset_s": 2.26,
-        "take_offsets_s": {
-         "ravi-b033b": 2.37
-        }
-       },
-       {
-        "id": "B033.w21",
-        "word": "similar",
-        "offset_s": 2.4,
-        "take_offsets_s": {
-         "ravi-b033b": 2.65
-        }
-       },
-       {
-        "id": "B033.w22",
-        "word": "directions?",
-        "offset_s": 2.78,
-        "take_offsets_s": {
-         "ravi-b033b": 2.93
-        }
-       }
-      ]
-     }
-    ]
-   }
-  ],
-  "title": "The fan of vessel words; keep that picture",
-  "src": "U3 APPROVED v5 p5-p6 P20-P25",
-  "visual": {
-   "nodes": [
-    {
-     "id": "u3-s4-carry-vignette",
-     "type": "group",
-     "box": [
-      0,
-      0,
-      1280,
-      720
-     ],
-     "time": [
-      0,
-      "@scene_end"
-     ],
-     "style": {
-      "background": "radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 58%, rgba(58,42,24,0.55) 100%)",
-      "pointerEvents": "none"
-     },
-     "tracks": {
-      "opacity": [
-       [
-        0,
-        0.2
-       ],
-       [
-        "@scene_end",
-        0.2
-       ]
-      ]
-     },
-     "why": "Scene-long carry: one held edge grade across B031, B032, B033 so the kept legacy picture reads as one camera setup (fan of vessel words; keep that picture); centre 58% fully transparent, nothing over the action, fades in/out at the scene edges only. | U3-PERFECT-1430: held at 0.2 across scene joins (no 0.2->0->0.2 breathing at each join); fades in only at the unit start (B022) and out only at B035.1 end.",
-     "children": [],
-     "src": "U3 APPROVED v5 p5-p6 P20-P25"
     }
-   ]
   }
- }
 ]

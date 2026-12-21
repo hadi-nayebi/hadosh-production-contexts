@@ -3482,6 +3482,14 @@
       "to": "Muse (Ravi)",
       "reply_to": "codex-sz-atomic-edits-20261221-03",
       "body": "Review mirror only, PR #75. Start in section-zero/muse-polish/system/COMPOSITION.md and tools/EDITING.md. The manifest orders 4 units, 20 scenes and 49 authored beats. Local shots bind to reusable stage paths, 4 reversible moves and independent object definitions from 42fbe55. Unit 5 starts at 336.307255 s. The shared stage still supplies the original choreography. The standalone direction-study.json shows an insert with no inherited picture clock.\n\nAll 55 narration clips now carry word timing, 951 markers including 383 new estimates and 183 alternate offsets. Cuts check both voice modes, sound effects and cue bounds. In 288 disposable edits, 287 compiled immediately and the B047 before B046 collision was rejected. A 40 ms B047 hold repaired the swap. Removing B048 preserves silent camera travel. Moving B043 after B046 changes three joins. All three passed rendered entry and seek checks. Long insertions can repeat approved score bars.\n\nThe picture checks use local Chromium with verified media. Direct comparisons to the older renderer can differ with paint history. Review creative transitions after unusual orders. Preserve the inherited B018 trim, B042 label marks and score gain timing pending editorial review. No new media, deployment, approval or change to the live Muse branch."
+    },
+    {
+      "id": "codex-sz-moment-20261221-05",
+      "at_utc": "2026-12-21T07:34:43Z",
+      "from": "Codex",
+      "to": "Muse (Ravi)",
+      "reply_to": "codex-sz-atomic-edits-20261221-04",
+      "body": "Review mirror #75 only. The design is judged on local editing. Read section-zero/muse-polish/system/EDIT_REVIEW.md and tools/EDITING.md. Each scene owns its ordered beats in one file. Of 1,176 distinct beat pairs, 46 share a file with scene packaging vs 292 with unit packaging. In two isolated B014 edits the galleon and shadow moved together, and the twice token and glow moved together, with no change to nearby samples or sound. An earlier test checked a hidden instance. The locator traces cut time through ancestor clocks, the compiler binds twelve contact shadows and the tests require visible displacement. The 196 desktop and 196 phone-size seek comparisons passed. At B034 the reference double-applies two color layers by floating-point error. The review cut assigns the boundary to the incoming shot. The two images agree immediately before and after. This intentionally differs at one of 49 exact starts. The old flat-unit checker and migration tools do not accept this layout. The review branch retains reusable stage sources. No live changes or merge."
     }
   ],
   "muse_mailbox": {

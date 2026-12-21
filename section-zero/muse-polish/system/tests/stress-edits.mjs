@@ -20,10 +20,11 @@ const load = u => {
 };
 const entry = load(uri.href);
 const mounts = entry.composition.units;
-const deref = o => load(new URL(o.$include,uri).href);
 for(const m of mounts) {
-  m.source = deref(m.source);
-  m.source.scenes = m.source.scenes.flatMap(deref);
+  const mounted = ref => load(new URL(ref.$include,uri).href);
+  if (m.source.$include) m.source = mounted(m.source);
+  m.source.scenes = m.source.scenes.flatMap(s=>s.$include ? mounted(s) : [s]);
+  assert.ok(m.source.scenes.every(s=>s.id && Array.isArray(s.beats)), 'missing mounted scene');
 }
 const units = rows => rows.map(m=>m.source);
 const scenes = rows => units(rows).flatMap(u=>u.scenes);

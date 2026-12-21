@@ -1,40 +1,40 @@
 {
- "unit": {
-  "id": "U02",
-  "name": "One number on the tray",
-  "purpose": "Try the simplest encoding (one number per word), show it works as a name tag and, ordered by size, carries one aspect of meaning, then break it with the galleon's era.",
-  "serves_objective": "First guess and first obstacle: one number cannot hold two independent properties.",
-  "theme_rules": {
-   "motion_style": "tabletop-physical: ceramic vessels, plaques, brass and wooden rulers slide and settle on the tray",
-   "entrance_ease": "bounce for tabletop prop entrances; ease-in-out for slides",
-   "camera": "B009 push from the wide room down onto the top-down tray: views layer \"camera\" driven by the shared track camera-push-pose (Hadi-locked even speed, 36.600-38.967 s), then locked top-down",
-   "look": "top-down ceramic tray on blurred desk; numerals and plaques stay distinct",
-   "build_class": "3D-photoreal push in B009, then 2D (proven by B018)",
-   "emphasis": "pulse on spoken mention (see story.emphasis_rule)"
+  "unit": {
+    "id": "U02",
+    "name": "One number on the tray",
+    "purpose": "Try the simplest encoding (one number per word), show it works as a name tag and, ordered by size, carries one aspect of meaning, then break it with the galleon's era.",
+    "serves_objective": "First guess and first obstacle: one number cannot hold two independent properties.",
+    "theme_rules": {
+      "motion_style": "tabletop-physical: ceramic vessels, plaques, brass and wooden rulers slide and settle on the tray",
+      "entrance_ease": "bounce for tabletop prop entrances; ease-in-out for slides",
+      "camera": "B009 push from the wide room down onto the top-down tray: views layer \"camera\" driven by the shared track camera-push-pose (Hadi-locked even speed, 36.600-38.967 s), then locked top-down",
+      "look": "top-down ceramic tray on blurred desk; numerals and plaques stay distinct",
+      "build_class": "3D-photoreal push in B009, then 2D (proven by B018)",
+      "emphasis": "pulse on spoken mention (see story.emphasis_rule)"
+    },
+    "scope": "polish pass (0:00–9:23.833)",
+    "draft": "needs Hadi (theme_rules partly from ChatGPT motion text / REBUILD_PLAN classes; purposes are Muse's reading)",
+    "src_complete": true,
+    "visual": {
+      "nodes": []
+    },
+    "live_note": "unit nodes held off live: U1/U2 scored 95, taste changes go through in-video A/B"
   },
-  "scope": "polish pass (0:00–9:23.833)",
-  "draft": "needs Hadi (theme_rules partly from ChatGPT motion text / REBUILD_PLAN classes; purposes are Muse's reading)",
-  "src_complete": true,
-  "visual": {
-   "nodes": []
-  },
-  "live_note": "unit nodes held off live: U1/U2 scored 95, taste changes go through in-video A/B"
- },
- "scenes": [
-  {
-   "$include": "section-zero/scenes/U1-S4.json"
-  },
-  {
-   "$include": "section-zero/scenes/U2-S1.json"
-  },
-  {
-   "$include": "section-zero/scenes/U2-S2.json"
-  },
-  {
-   "$include": "section-zero/scenes/U2-S3.json"
-  },
-  {
-   "$include": "section-zero/scenes/U2-S4.json"
-  }
- ]
+  "scenes": [
+    {
+      "$include": "section-zero/scenes/U1-S4.json"
+    },
+    {
+      "$include": "section-zero/scenes/U2-S1.json"
+    },
+    {
+      "$include": "section-zero/scenes/U2-S2.json"
+    },
+    {
+      "$include": "section-zero/scenes/U2-S3.json"
+    },
+    {
+      "$include": "section-zero/scenes/U2-S4.json"
+    }
+  ]
 }

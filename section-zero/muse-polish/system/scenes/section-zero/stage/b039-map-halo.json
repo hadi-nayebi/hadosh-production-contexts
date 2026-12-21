@@ -1,629 +1,354 @@
 [
- {
-  "type": "space3d",
-  "space": "b036",
-  "box": [
-   0,
-   0,
-   1280,
-   720
-  ],
-  "time": [
-   274.287184,
-   1000000000.0
-  ],
-  "id": "b039-map-halo",
-  "prims": [
-   {
-    "id": "ray-speedboat-halo",
-    "kind": "arrow",
-    "from": "origin",
-    "to": "tip-speedboat",
-    "color": "#f8e7c6",
-    "width": 15,
-    "head": {
-     "length": 24,
-     "width": 22
-    },
-    "tracks": {
-     "draw": [
-      [
-       274.537284,
-       1
-      ]
-     ],
-     "opacity": [
-      [
-       274.287184,
-       1
-      ],
-      [
-       285.140151,
-       1
-      ],
-      [
-       285.820151,
-       0.26,
-       "smoothstep"
-      ],
-      [
-       298.188651,
-       0.26
-      ],
-      [
-       298.488651,
-       1,
-       "smoothstep"
-      ]
-     ],
-     "width": 15
-    },
-    "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b: opacity 1 from film 273.217, no double-fade (carried from B038) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22 | ATOM-SPACE3D-LINES2-B036-B040: halo width 12->15 px, tracks.width.base/gain scaled with ray (halo:ray ratio 1.5 kept)"
-   },
-   {
-    "id": "ray-houseboat-halo",
-    "kind": "arrow",
-    "from": "origin",
-    "to": "tip-houseboat",
-    "color": "#f8e7c6",
-    "width": 15,
-    "head": {
-     "length": 24,
-     "width": 22
-    },
-    "tracks": {
-     "draw": [
-      [
-       274.537284,
-       1
-      ]
-     ],
-     "opacity": [
-      [
-       274.287184,
-       1
-      ],
-      [
-       290.153755,
-       1
-      ],
-      [
-       293.430151,
-       1,
-       "smoothstep"
-      ]
-     ],
-     "width": [
-      [
-       285.140151,
-       15
-      ],
-      [
-       285.820151,
-       20,
-       "smoothstep"
-      ]
-     ]
-    },
-    "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b: opacity 1 from film 273.217, no double-fade (carried from B038) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22 | ATOM-SPACE3D-LINES2-B036-B040: halo width 12->15 px, tracks.width.base/gain scaled with ray (halo:ray ratio 1.5 kept) | P16: vertical houseboat/cutter pair (+halos/tipdots/leaders/map-stem) opacity 1->0 node-t 290.153755-290.453755 as diagonal pair (p6-b043-arrow-pair, P12) arrives, held 0 through B043 end capture, back 0->1 node-t 293.100151-293.430151 (B044/P13, full by B044 start+0.3); B039-B042 and B044+ unchanged | U4-E17 (Hadi 21:18): P16 dip removed, stays at 1 through B043 (stand-in pair deleted)."
-   },
-   {
-    "id": "ray-canoe-halo",
-    "kind": "arrow",
-    "from": "origin",
-    "to": "tip-canoe",
-    "color": "#f8e7c6",
-    "width": 15,
-    "head": {
-     "length": 24,
-     "width": 22
-    },
-    "tracks": {
-     "draw": [
-      [
-       274.437284,
-       0
-      ],
-      [
-       275.487284,
-       1,
-       "smoothstep"
-      ]
-     ],
-     "opacity": [
-      [
-       274.437284,
-       0
-      ],
-      [
-       274.487284,
-       1
-      ],
-      [
-       285.140151,
-       1
-      ],
-      [
-       285.820151,
-       0.26,
-       "smoothstep"
-      ]
-     ],
-     "width": 15
-    },
-    "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22 | ATOM-SPACE3D-LINES2-B036-B040: halo width 12->15 px, tracks.width.base/gain scaled with ray (halo:ray ratio 1.5 kept)"
-   },
-   {
-    "id": "ray-galleon-halo",
-    "kind": "arrow",
-    "from": "origin",
-    "to": "tip-galleon",
-    "color": "#f8e7c6",
-    "width": 15,
-    "head": {
-     "length": 24,
-     "width": 22
-    },
-    "tracks": {
-     "draw": [
-      [
-       274.752284,
-       0
-      ],
-      [
-       275.802284,
-       1,
-       "smoothstep"
-      ]
-     ],
-     "opacity": [
-      [
-       274.752284,
-       0
-      ],
-      [
-       274.802284,
-       1
-      ],
-      [
-       285.140151,
-       1
-      ],
-      [
-       285.820151,
-       0.26,
-       "smoothstep"
-      ]
-     ],
-     "width": 15
-    },
-    "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22 | ATOM-SPACE3D-LINES2-B036-B040: halo width 12->15 px, tracks.width.base/gain scaled with ray (halo:ray ratio 1.5 kept)"
-   },
-   {
-    "id": "ray-yacht-halo",
-    "kind": "arrow",
-    "from": "origin",
-    "to": "tip-yacht",
-    "color": "#f8e7c6",
-    "width": 15,
-    "head": {
-     "length": 24,
-     "width": 22
-    },
-    "tracks": {
-     "draw": [
-      [
-       275.067284,
-       0
-      ],
-      [
-       276.117284,
-       1,
-       "smoothstep"
-      ]
-     ],
-     "opacity": [
-      [
-       275.067284,
-       0
-      ],
-      [
-       275.117284,
-       1
-      ],
-      [
-       285.140151,
-       1
-      ],
-      [
-       285.820151,
-       0.26,
-       "smoothstep"
-      ]
-     ],
-     "width": 15
-    },
-    "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22 | ATOM-SPACE3D-LINES2-B036-B040: halo width 12->15 px, tracks.width.base/gain scaled with ray (halo:ray ratio 1.5 kept)"
-   },
-   {
-    "id": "ray-kayak-halo",
-    "kind": "arrow",
-    "from": "origin",
-    "to": "tip-kayak",
-    "color": "#f8e7c6",
-    "width": 15,
-    "head": {
-     "length": 24,
-     "width": 22
-    },
-    "tracks": {
-     "draw": [
-      [
-       275.382284,
-       0
-      ],
-      [
-       276.432284,
-       1,
-       "smoothstep"
-      ]
-     ],
-     "opacity": [
-      [
-       275.382284,
-       0
-      ],
-      [
-       275.432284,
-       1
-      ],
-      [
-       285.140151,
-       1
-      ],
-      [
-       285.820151,
-       0.26,
-       "smoothstep"
-      ]
-     ],
-     "width": 15
-    },
-    "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22 | ATOM-SPACE3D-LINES2-B036-B040: halo width 12->15 px, tracks.width.base/gain scaled with ray (halo:ray ratio 1.5 kept)"
-   },
-   {
-    "id": "ray-runabout-halo",
-    "kind": "arrow",
-    "from": "origin",
-    "to": "tip-runabout",
-    "color": "#f8e7c6",
-    "width": 15,
-    "head": {
-     "length": 24,
-     "width": 22
-    },
-    "tracks": {
-     "draw": [
-      [
-       275.697284,
-       0
-      ],
-      [
-       276.747284,
-       1,
-       "smoothstep"
-      ]
-     ],
-     "opacity": [
-      [
-       275.697284,
-       0
-      ],
-      [
-       275.747284,
-       1
-      ],
-      [
-       285.140151,
-       1
-      ],
-      [
-       285.820151,
-       0.26,
-       "smoothstep"
-      ]
-     ],
-     "width": 15
-    },
-    "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22 | ATOM-SPACE3D-LINES2-B036-B040: halo width 12->15 px, tracks.width.base/gain scaled with ray (halo:ray ratio 1.5 kept)"
-   },
-   {
-    "id": "ray-longship-halo",
-    "kind": "arrow",
-    "from": "origin",
-    "to": "tip-longship",
-    "color": "#f8e7c6",
-    "width": 15,
-    "head": {
-     "length": 24,
-     "width": 22
-    },
-    "tracks": {
-     "draw": [
-      [
-       276.012284,
-       0
-      ],
-      [
-       277.062284,
-       1,
-       "smoothstep"
-      ]
-     ],
-     "opacity": [
-      [
-       276.012284,
-       0
-      ],
-      [
-       276.062284,
-       1
-      ],
-      [
-       285.140151,
-       1
-      ],
-      [
-       285.820151,
-       0.26,
-       "smoothstep"
-      ]
-     ],
-     "width": 15
-    },
-    "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22 | ATOM-SPACE3D-LINES2-B036-B040: halo width 12->15 px, tracks.width.base/gain scaled with ray (halo:ray ratio 1.5 kept)"
-   },
-   {
-    "id": "ray-coracle-halo",
-    "kind": "arrow",
-    "from": "origin",
-    "to": "tip-coracle",
-    "color": "#f8e7c6",
-    "width": 15,
-    "head": {
-     "length": 24,
-     "width": 22
-    },
-    "tracks": {
-     "draw": [
-      [
-       276.327284,
-       0
-      ],
-      [
-       277.377284,
-       1,
-       "smoothstep"
-      ]
-     ],
-     "opacity": [
-      [
-       276.327284,
-       0
-      ],
-      [
-       276.377284,
-       1
-      ],
-      [
-       285.140151,
-       1
-      ],
-      [
-       285.820151,
-       0.26,
-       "smoothstep"
-      ]
-     ],
-     "width": 15
-    },
-    "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22 | ATOM-SPACE3D-LINES2-B036-B040: halo width 12->15 px, tracks.width.base/gain scaled with ray (halo:ray ratio 1.5 kept)"
-   },
-   {
-    "id": "ray-carrack-halo",
-    "kind": "arrow",
-    "from": "origin",
-    "to": "tip-carrack",
-    "color": "#f8e7c6",
-    "width": 15,
-    "head": {
-     "length": 24,
-     "width": 22
-    },
-    "tracks": {
-     "draw": [
-      [
-       276.642284,
-       0
-      ],
-      [
-       277.692284,
-       1,
-       "smoothstep"
-      ]
-     ],
-     "opacity": [
-      [
-       276.642284,
-       0
-      ],
-      [
-       276.692284,
-       1
-      ],
-      [
-       285.140151,
-       1
-      ],
-      [
-       285.820151,
-       0.26,
-       "smoothstep"
-      ]
-     ],
-     "width": 15
-    },
-    "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22 | ATOM-SPACE3D-LINES2-B036-B040: halo width 12->15 px, tracks.width.base/gain scaled with ray (halo:ray ratio 1.5 kept)"
-   },
-   {
-    "id": "ray-trireme-halo",
-    "kind": "arrow",
-    "from": "origin",
-    "to": "tip-trireme",
-    "color": "#f8e7c6",
-    "width": 15,
-    "head": {
-     "length": 24,
-     "width": 22
-    },
-    "tracks": {
-     "draw": [
-      [
-       276.957284,
-       0
-      ],
-      [
-       278.007284,
-       1,
-       "smoothstep"
-      ]
-     ],
-     "opacity": [
-      [
-       276.957284,
-       0
-      ],
-      [
-       277.007284,
-       1
-      ],
-      [
-       285.140151,
-       1
-      ],
-      [
-       285.820151,
-       0.26,
-       "smoothstep"
-      ]
-     ],
-     "width": 15
-    },
-    "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22 | ATOM-SPACE3D-LINES2-B036-B040: halo width 12->15 px, tracks.width.base/gain scaled with ray (halo:ray ratio 1.5 kept)"
-   },
-   {
-    "id": "ray-hovercraft-halo",
-    "kind": "arrow",
-    "from": "origin",
-    "to": "tip-hovercraft",
-    "color": "#f8e7c6",
-    "width": 15,
-    "head": {
-     "length": 24,
-     "width": 22
-    },
-    "tracks": {
-     "draw": [
-      [
-       277.272284,
-       0
-      ],
-      [
-       277.772284,
-       1,
-       "smoothstep"
-      ]
-     ],
-     "opacity": [
-      [
-       277.272284,
-       0
-      ],
-      [
-       277.322284,
-       1
-      ],
-      [
-       285.140151,
-       1
-      ],
-      [
-       285.820151,
-       0.26,
-       "smoothstep"
-      ]
-     ],
-     "width": 15
-    },
-    "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22 | ATOM-SPACE3D-LINES2-B036-B040: halo width 12->15 px, tracks.width.base/gain scaled with ray (halo:ray ratio 1.5 kept)"
-   },
-   {
-    "id": "ray-cutter-halo",
-    "kind": "arrow",
-    "from": "origin",
-    "to": "tip-cutter",
-    "color": "#f8e7c6",
-    "width": 15,
-    "head": {
-     "length": 24,
-     "width": 22
-    },
-    "tracks": {
-     "draw": [
-      [
-       277.587284,
-       0
-      ],
-      [
-       278.637284,
-       1,
-       "smoothstep"
-      ]
-     ],
-     "opacity": [
-      [
-       277.587284,
-       0
-      ],
-      [
-       277.637284,
-       1
-      ],
-      [
-       290.153755,
-       1
-      ],
-      [
-       293.430151,
-       1,
-       "smoothstep"
-      ]
-     ],
-     "width": [
-      [
-       285.140151,
-       15
-      ],
-      [
-       285.820151,
-       20,
-       "smoothstep"
-      ]
-     ]
-    },
-    "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22 | ATOM-SPACE3D-LINES2-B036-B040: halo width 12->15 px, tracks.width.base/gain scaled with ray (halo:ray ratio 1.5 kept) | P16: vertical houseboat/cutter pair (+halos/tipdots/leaders/map-stem) opacity 1->0 node-t 290.153755-290.453755 as diagonal pair (p6-b043-arrow-pair, P12) arrives, held 0 through B043 end capture, back 0->1 node-t 293.100151-293.430151 (B044/P13, full by B044 start+0.3); B039-B042 and B044+ unchanged | U4-E17 (Hadi 21:18): P16 dip removed, stays at 1 through B043 (stand-in pair deleted)."
-   }
-  ],
-  "why": "B039: cream halos of the 13-ray map, drawn under all ink (cut 260-266 s look)"
- }
+  {
+    "type": "space3d",
+    "space": "b036",
+    "box": [0, 0, 1280, 720],
+    "time": [274.287184, 1000000000],
+    "id": "b039-map-halo",
+    "prims": [
+      {
+        "id": "ray-speedboat-halo",
+        "kind": "arrow",
+        "from": "origin",
+        "to": "tip-speedboat",
+        "color": "#f8e7c6",
+        "width": 15,
+        "head": {
+          "length": 24,
+          "width": 22
+        },
+        "tracks": {
+          "draw": [
+            [274.537284, 1]
+          ],
+          "opacity": [
+            [274.287184, 1],
+            [285.140151, 1],
+            [285.820151, 0.26, "smoothstep"],
+            [298.188651, 0.26],
+            [298.488651, 1, "smoothstep"]
+          ],
+          "width": 15
+        },
+        "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b: opacity 1 from film 273.217, no double-fade (carried from B038) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22 | ATOM-SPACE3D-LINES2-B036-B040: halo width 12->15 px, tracks.width.base/gain scaled with ray (halo:ray ratio 1.5 kept)"
+      },
+      {
+        "id": "ray-houseboat-halo",
+        "kind": "arrow",
+        "from": "origin",
+        "to": "tip-houseboat",
+        "color": "#f8e7c6",
+        "width": 15,
+        "head": {
+          "length": 24,
+          "width": 22
+        },
+        "tracks": {
+          "draw": [
+            [274.537284, 1]
+          ],
+          "opacity": [
+            [274.287184, 1],
+            [290.153755, 1],
+            [293.430151, 1, "smoothstep"]
+          ],
+          "width": [
+            [285.140151, 15],
+            [285.820151, 20, "smoothstep"]
+          ]
+        },
+        "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b: opacity 1 from film 273.217, no double-fade (carried from B038) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22 | ATOM-SPACE3D-LINES2-B036-B040: halo width 12->15 px, tracks.width.base/gain scaled with ray (halo:ray ratio 1.5 kept) | P16: vertical houseboat/cutter pair (+halos/tipdots/leaders/map-stem) opacity 1->0 node-t 290.153755-290.453755 as diagonal pair (p6-b043-arrow-pair, P12) arrives, held 0 through B043 end capture, back 0->1 node-t 293.100151-293.430151 (B044/P13, full by B044 start+0.3); B039-B042 and B044+ unchanged | U4-E17 (Hadi 21:18): P16 dip removed, stays at 1 through B043 (stand-in pair deleted)."
+      },
+      {
+        "id": "ray-canoe-halo",
+        "kind": "arrow",
+        "from": "origin",
+        "to": "tip-canoe",
+        "color": "#f8e7c6",
+        "width": 15,
+        "head": {
+          "length": 24,
+          "width": 22
+        },
+        "tracks": {
+          "draw": [
+            [274.437284, 0],
+            [275.487284, 1, "smoothstep"]
+          ],
+          "opacity": [
+            [274.437284, 0],
+            [274.487284, 1],
+            [285.140151, 1],
+            [285.820151, 0.26, "smoothstep"]
+          ],
+          "width": 15
+        },
+        "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22 | ATOM-SPACE3D-LINES2-B036-B040: halo width 12->15 px, tracks.width.base/gain scaled with ray (halo:ray ratio 1.5 kept)"
+      },
+      {
+        "id": "ray-galleon-halo",
+        "kind": "arrow",
+        "from": "origin",
+        "to": "tip-galleon",
+        "color": "#f8e7c6",
+        "width": 15,
+        "head": {
+          "length": 24,
+          "width": 22
+        },
+        "tracks": {
+          "draw": [
+            [274.752284, 0],
+            [275.802284, 1, "smoothstep"]
+          ],
+          "opacity": [
+            [274.752284, 0],
+            [274.802284, 1],
+            [285.140151, 1],
+            [285.820151, 0.26, "smoothstep"]
+          ],
+          "width": 15
+        },
+        "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22 | ATOM-SPACE3D-LINES2-B036-B040: halo width 12->15 px, tracks.width.base/gain scaled with ray (halo:ray ratio 1.5 kept)"
+      },
+      {
+        "id": "ray-yacht-halo",
+        "kind": "arrow",
+        "from": "origin",
+        "to": "tip-yacht",
+        "color": "#f8e7c6",
+        "width": 15,
+        "head": {
+          "length": 24,
+          "width": 22
+        },
+        "tracks": {
+          "draw": [
+            [275.067284, 0],
+            [276.117284, 1, "smoothstep"]
+          ],
+          "opacity": [
+            [275.067284, 0],
+            [275.117284, 1],
+            [285.140151, 1],
+            [285.820151, 0.26, "smoothstep"]
+          ],
+          "width": 15
+        },
+        "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22 | ATOM-SPACE3D-LINES2-B036-B040: halo width 12->15 px, tracks.width.base/gain scaled with ray (halo:ray ratio 1.5 kept)"
+      },
+      {
+        "id": "ray-kayak-halo",
+        "kind": "arrow",
+        "from": "origin",
+        "to": "tip-kayak",
+        "color": "#f8e7c6",
+        "width": 15,
+        "head": {
+          "length": 24,
+          "width": 22
+        },
+        "tracks": {
+          "draw": [
+            [275.382284, 0],
+            [276.432284, 1, "smoothstep"]
+          ],
+          "opacity": [
+            [275.382284, 0],
+            [275.432284, 1],
+            [285.140151, 1],
+            [285.820151, 0.26, "smoothstep"]
+          ],
+          "width": 15
+        },
+        "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22 | ATOM-SPACE3D-LINES2-B036-B040: halo width 12->15 px, tracks.width.base/gain scaled with ray (halo:ray ratio 1.5 kept)"
+      },
+      {
+        "id": "ray-runabout-halo",
+        "kind": "arrow",
+        "from": "origin",
+        "to": "tip-runabout",
+        "color": "#f8e7c6",
+        "width": 15,
+        "head": {
+          "length": 24,
+          "width": 22
+        },
+        "tracks": {
+          "draw": [
+            [275.697284, 0],
+            [276.747284, 1, "smoothstep"]
+          ],
+          "opacity": [
+            [275.697284, 0],
+            [275.747284, 1],
+            [285.140151, 1],
+            [285.820151, 0.26, "smoothstep"]
+          ],
+          "width": 15
+        },
+        "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22 | ATOM-SPACE3D-LINES2-B036-B040: halo width 12->15 px, tracks.width.base/gain scaled with ray (halo:ray ratio 1.5 kept)"
+      },
+      {
+        "id": "ray-longship-halo",
+        "kind": "arrow",
+        "from": "origin",
+        "to": "tip-longship",
+        "color": "#f8e7c6",
+        "width": 15,
+        "head": {
+          "length": 24,
+          "width": 22
+        },
+        "tracks": {
+          "draw": [
+            [276.012284, 0],
+            [277.062284, 1, "smoothstep"]
+          ],
+          "opacity": [
+            [276.012284, 0],
+            [276.062284, 1],
+            [285.140151, 1],
+            [285.820151, 0.26, "smoothstep"]
+          ],
+          "width": 15
+        },
+        "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22 | ATOM-SPACE3D-LINES2-B036-B040: halo width 12->15 px, tracks.width.base/gain scaled with ray (halo:ray ratio 1.5 kept)"
+      },
+      {
+        "id": "ray-coracle-halo",
+        "kind": "arrow",
+        "from": "origin",
+        "to": "tip-coracle",
+        "color": "#f8e7c6",
+        "width": 15,
+        "head": {
+          "length": 24,
+          "width": 22
+        },
+        "tracks": {
+          "draw": [
+            [276.327284, 0],
+            [277.377284, 1, "smoothstep"]
+          ],
+          "opacity": [
+            [276.327284, 0],
+            [276.377284, 1],
+            [285.140151, 1],
+            [285.820151, 0.26, "smoothstep"]
+          ],
+          "width": 15
+        },
+        "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22 | ATOM-SPACE3D-LINES2-B036-B040: halo width 12->15 px, tracks.width.base/gain scaled with ray (halo:ray ratio 1.5 kept)"
+      },
+      {
+        "id": "ray-carrack-halo",
+        "kind": "arrow",
+        "from": "origin",
+        "to": "tip-carrack",
+        "color": "#f8e7c6",
+        "width": 15,
+        "head": {
+          "length": 24,
+          "width": 22
+        },
+        "tracks": {
+          "draw": [
+            [276.642284, 0],
+            [277.692284, 1, "smoothstep"]
+          ],
+          "opacity": [
+            [276.642284, 0],
+            [276.692284, 1],
+            [285.140151, 1],
+            [285.820151, 0.26, "smoothstep"]
+          ],
+          "width": 15
+        },
+        "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22 | ATOM-SPACE3D-LINES2-B036-B040: halo width 12->15 px, tracks.width.base/gain scaled with ray (halo:ray ratio 1.5 kept)"
+      },
+      {
+        "id": "ray-trireme-halo",
+        "kind": "arrow",
+        "from": "origin",
+        "to": "tip-trireme",
+        "color": "#f8e7c6",
+        "width": 15,
+        "head": {
+          "length": 24,
+          "width": 22
+        },
+        "tracks": {
+          "draw": [
+            [276.957284, 0],
+            [278.007284, 1, "smoothstep"]
+          ],
+          "opacity": [
+            [276.957284, 0],
+            [277.007284, 1],
+            [285.140151, 1],
+            [285.820151, 0.26, "smoothstep"]
+          ],
+          "width": 15
+        },
+        "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22 | ATOM-SPACE3D-LINES2-B036-B040: halo width 12->15 px, tracks.width.base/gain scaled with ray (halo:ray ratio 1.5 kept)"
+      },
+      {
+        "id": "ray-hovercraft-halo",
+        "kind": "arrow",
+        "from": "origin",
+        "to": "tip-hovercraft",
+        "color": "#f8e7c6",
+        "width": 15,
+        "head": {
+          "length": 24,
+          "width": 22
+        },
+        "tracks": {
+          "draw": [
+            [277.272284, 0],
+            [277.772284, 1, "smoothstep"]
+          ],
+          "opacity": [
+            [277.272284, 0],
+            [277.322284, 1],
+            [285.140151, 1],
+            [285.820151, 0.26, "smoothstep"]
+          ],
+          "width": 15
+        },
+        "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22 | ATOM-SPACE3D-LINES2-B036-B040: halo width 12->15 px, tracks.width.base/gain scaled with ray (halo:ray ratio 1.5 kept)"
+      },
+      {
+        "id": "ray-cutter-halo",
+        "kind": "arrow",
+        "from": "origin",
+        "to": "tip-cutter",
+        "color": "#f8e7c6",
+        "width": 15,
+        "head": {
+          "length": 24,
+          "width": 22
+        },
+        "tracks": {
+          "draw": [
+            [277.587284, 0],
+            [278.637284, 1, "smoothstep"]
+          ],
+          "opacity": [
+            [277.587284, 0],
+            [277.637284, 1],
+            [290.153755, 1],
+            [293.430151, 1, "smoothstep"]
+          ],
+          "width": [
+            [285.140151, 15],
+            [285.820151, 20, "smoothstep"]
+          ]
+        },
+        "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22 | ATOM-SPACE3D-LINES2-B036-B040: halo width 12->15 px, tracks.width.base/gain scaled with ray (halo:ray ratio 1.5 kept) | P16: vertical houseboat/cutter pair (+halos/tipdots/leaders/map-stem) opacity 1->0 node-t 290.153755-290.453755 as diagonal pair (p6-b043-arrow-pair, P12) arrives, held 0 through B043 end capture, back 0->1 node-t 293.100151-293.430151 (B044/P13, full by B044 start+0.3); B039-B042 and B044+ unchanged | U4-E17 (Hadi 21:18): P16 dip removed, stays at 1 through B043 (stand-in pair deleted)."
+      }
+    ],
+    "why": "B039: cream halos of the 13-ray map, drawn under all ink (cut 260-266 s look)"
+  }
 ]

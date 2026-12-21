@@ -5,8 +5,15 @@
     "beats": [
       {
         "id": "DS-pair",
-        "written": {"narration": "Now look at the canoe and the hovercraft."},
-        "timing": {"follow": {"clip_id": "say-pair","tail_s": 0.19}},
+        "written": {
+          "narration": "Now look at the canoe and the hovercraft."
+        },
+        "timing": {
+          "follow": {
+            "clip_id": "say-pair",
+            "tail_s": 0.19
+          }
+        },
         "clips": [
           {
             "id": "say-pair",
@@ -16,20 +23,45 @@
             "len": 2.2,
             "gain": 0.7137,
             "voices": {
-              "hadi": {"asset": "study-line-b032-03","len": 2.2,"gain": 0.7595,"sourceStart": 0.47},
-              "ravi": {"asset": "study-ravi-b032-03","len": 2.25,"sourceStart": 0.36}
+              "hadi": {
+                "asset": "study-line-b032-03",
+                "len": 2.2,
+                "gain": 0.7595,
+                "sourceStart": 0.47
+              },
+              "ravi": {
+                "asset": "study-ravi-b032-03",
+                "len": 2.25,
+                "sourceStart": 0.36
+              }
             },
             "markers": [
-              {"id": "ds-pair-canoe","word": "canoe","offset_s": 0.44},
-              {"id": "ds-pair-hovercraft","word": "hovercraft.","offset_s": 1.3}
+              {
+                "id": "ds-pair-canoe",
+                "word": "canoe",
+                "offset_s": 0.44
+              },
+              {
+                "id": "ds-pair-hovercraft",
+                "word": "hovercraft.",
+                "offset_s": 1.3
+              }
             ]
           }
         ]
       },
       {
         "id": "DS-apart",
-        "written": {"narration": "Their arrows point almost opposite ways."},
-        "timing": {"follow": {"clip_id": "say-apart","tail_s": 0.27},"pause_after_s": 0.16},
+        "written": {
+          "narration": "Their arrows point almost opposite ways."
+        },
+        "timing": {
+          "follow": {
+            "clip_id": "say-apart",
+            "tail_s": 0.27
+          },
+          "pause_after_s": 0.16
+        },
         "clips": [
           {
             "id": "say-apart",
@@ -39,20 +71,44 @@
             "len": 2.2,
             "gain": 0.7269,
             "voices": {
-              "hadi": {"asset": "study-line-b032-04","len": 2.2,"gain": 0.6361,"sourceStart": 0.46},
-              "ravi": {"asset": "study-ravi-b032-04","len": 2.24,"sourceStart": 0.48}
+              "hadi": {
+                "asset": "study-line-b032-04",
+                "len": 2.2,
+                "gain": 0.6361,
+                "sourceStart": 0.46
+              },
+              "ravi": {
+                "asset": "study-ravi-b032-04",
+                "len": 2.24,
+                "sourceStart": 0.48
+              }
             },
             "markers": [
-              {"id": "ds-apart-point","word": "point","offset_s": 0.35},
-              {"id": "ds-apart-opposite","word": "opposite","offset_s": 1.01}
+              {
+                "id": "ds-apart-point",
+                "word": "point",
+                "offset_s": 0.35
+              },
+              {
+                "id": "ds-apart-opposite",
+                "word": "opposite",
+                "offset_s": 1.01
+              }
             ]
           }
         ]
       },
       {
         "id": "DS-both",
-        "written": {"narration": "Yet both are boats."},
-        "timing": {"follow": {"clip_id": "say-both","tail_s": 0.25}},
+        "written": {
+          "narration": "Yet both are boats."
+        },
+        "timing": {
+          "follow": {
+            "clip_id": "say-both",
+            "tail_s": 0.25
+          }
+        },
         "clips": [
           {
             "id": "say-both",
@@ -61,27 +117,52 @@
             "sourceStart": 0.31,
             "len": 1.39,
             "gain": 0.7194,
-            "voices": {"ravi": {"asset": "study-ravi-b032-05","len": 1.39}},
-            "markers": [{"id": "ds-both-both","word": "both","offset_s": 0.38},{"id": "ds-both-boats","word": "boats.","offset_s": 0.74}]
+            "voices": {
+              "ravi": {
+                "asset": "study-ravi-b032-05",
+                "len": 1.39
+              }
+            },
+            "markers": [
+              {
+                "id": "ds-both-both",
+                "word": "both",
+                "offset_s": 0.38
+              },
+              {
+                "id": "ds-both-boats",
+                "word": "boats.",
+                "offset_s": 0.74
+              }
+            ]
           }
         ]
       },
       {
         "id": "DS-keep",
-        "written": {"narration": "Let's keep that picture for later."},
-        "timing": {"follow": {"clip_id": "say-keep","tail_s": 0.98}},
+        "written": {
+          "narration": "Let's keep that picture for later."
+        },
+        "timing": {
+          "follow": {
+            "clip_id": "say-keep",
+            "tail_s": 0.98
+          }
+        },
         "clips": [
           {
             "id": "say-keep",
             "asset": "study-line-b033-01-ravi",
             "at": 0.28,
             "gain": 0.7211,
-            "voices": {"ravi": "study-line-b033-01-ravi"}
+            "voices": {
+              "ravi": "study-line-b033-01-ravi"
+            }
           },
           {
             "id": "ds-shutter",
             "asset": "study-camera-shutter",
-            "at": 2.0,
+            "at": 2,
             "gain": 0.37,
             "credit": "assets/audio/sfx/camera-shutter.CREDIT.txt"
           }
@@ -94,20 +175,44 @@
           "id": "ds-wide-camera",
           "tracks": {
             "scale": [
-              [["@DS-keep",{"clip_id": "ds-shutter","offset_s": -0.1}],1],
-              [["@DS-keep",{"clip_id": "ds-shutter","offset_s": 0.39}],0.92]
+              [
+                [
+                  "@DS-keep",
+                  {
+                    "clip_id": "ds-shutter",
+                    "offset_s": -0.1
+                  }
+                ],
+                1
+              ],
+              [
+                [
+                  "@DS-keep",
+                  {
+                    "clip_id": "ds-shutter",
+                    "offset_s": 0.39
+                  }
+                ],
+                0.92
+              ]
             ],
             "x": 0,
             "y": 0
           },
-          "origin": [0.5,0.5],
+          "origin": [0.5, 0.5],
           "children": [
             {
               "id": "ds-wide-rings",
               "type": "path",
               "path": {
                 "d": "M716 360a76 76 0 1 0 -152 0a76 76 0 1 0 152 0M800 360a160 160 0 1 0 -320 0a160 160 0 1 0 320 0M884 360a244 244 0 1 0 -488 0a244 244 0 1 0 488 0M944 360a304 304 0 1 0 -608 0a304 304 0 1 0 608 0M951 360a311 311 0 1 0 -622 0a311 311 0 1 0 622 0",
-                "strokes": [{"color": "#a0cec4","width": 1.5,"opacity": 0.28}]
+                "strokes": [
+                  {
+                    "color": "#a0cec4",
+                    "width": 1.5,
+                    "opacity": 0.28
+                  }
+                ]
               }
             },
             {
@@ -115,45 +220,119 @@
               "type": "path",
               "path": {
                 "d": "M925 360L944 360M934.9 385.8L942.8 386.5M931.5 411.4L939.4 412.8M925.9 436.6L933.6 438.7M918.1 461.2L925.7 464M908.3 485.1L915.5 488.5M886.8 502.5L903.3 512M882.5 529.8L889 534.4M866.7 550.3L872.9 555.4M849.3 569.3L855 575M830.3 586.7L835.4 592.9M809.8 602.5L814.4 609M782.5 606.8L792 623.3M765.1 628.3L768.5 635.5M741.2 638.1L744 645.7M716.6 645.9L718.7 653.6M691.4 651.5L692.8 659.4M665.8 654.9L666.5 662.8M640 645L640 664M614.2 654.9L613.5 662.8M588.6 651.5L587.2 659.4M563.4 645.9L561.3 653.6M538.8 638.1L536 645.7M514.9 628.3L511.5 635.5M497.5 606.8L488 623.3M470.2 602.5L465.6 609M449.7 586.7L444.6 592.9M430.7 569.3L425 575M413.3 550.3L407.1 555.4M397.5 529.8L391 534.4M393.2 502.5L376.7 512M371.7 485.1L364.5 488.5M361.9 461.2L354.3 464M354.1 436.6L346.4 438.7M348.5 411.4L340.6 412.8M345.1 385.8L337.2 386.5M355 360L336 360M345.1 334.2L337.2 333.5M348.5 308.6L340.6 307.2M354.1 283.4L346.4 281.3M361.9 258.8L354.3 256M371.7 234.9L364.5 231.5M393.2 217.5L376.7 208M397.5 190.2L391 185.6M413.3 169.7L407.1 164.6M430.7 150.7L425 145M449.7 133.3L444.6 127.1M470.2 117.5L465.6 111M497.5 113.2L488 96.7M514.9 91.7L511.5 84.5M538.8 81.9L536 74.3M563.4 74.1L561.3 66.4M588.6 68.5L587.2 60.6M614.2 65.1L613.5 57.2M640 75L640 56M665.8 65.1L666.5 57.2M691.4 68.5L692.8 60.6M716.6 74.1L718.7 66.4M741.2 81.9L744 74.3M765.1 91.7L768.5 84.5M782.5 113.2L792 96.7M809.8 117.5L814.4 111M830.3 133.3L835.4 127.1M849.3 150.7L855 145M866.7 169.7L872.9 164.6M882.5 190.2L889 185.6M886.8 217.5L903.3 208M908.3 234.9L915.5 231.5M918.1 258.8L925.7 256M925.9 283.4L933.6 281.3M931.5 308.6L939.4 307.2M934.9 334.2L942.8 333.5",
-                "strokes": [{"color": "#d0e4d7","width": 2,"opacity": 0.55}]
+                "strokes": [
+                  {
+                    "color": "#d0e4d7",
+                    "width": 2,
+                    "opacity": 0.55
+                  }
+                ]
               }
             },
             {
               "id": "ds-wide-cross",
               "type": "path",
-              "path": {"d": "M290 360H990 M640 42V678","strokes": [{"color": "#9fd1c6","width": 1.4,"opacity": 0.4,"dash": "5 8"}]}
+              "path": {
+                "d": "M290 360H990 M640 42V678",
+                "strokes": [
+                  {
+                    "color": "#9fd1c6",
+                    "width": 1.4,
+                    "opacity": 0.4,
+                    "dash": "5 8"
+                  }
+                ]
+              }
             },
             {
               "id": "ds-wide-pins",
               "type": "path",
-              "path": {"d": "M640 66v-18M933 360h19M640 654v18M347 360h-19","strokes": [{"color": "#eac690","width": 3,"opacity": 0.8}]}
+              "path": {
+                "d": "M640 66v-18M933 360h19M640 654v18M347 360h-19",
+                "strokes": [
+                  {
+                    "color": "#eac690",
+                    "width": 3,
+                    "opacity": 0.8
+                  }
+                ]
+              }
             },
             {
               "id": "ds-wide-angle-field",
               "tracks": {
                 "opacity": [
-                  [["@DS-apart",{"word_id": "ds-apart-opposite","offset_s": -0.4}],0],
-                  [["@DS-apart",{"word_id": "ds-apart-opposite","offset_s": 0.2}],0.14],
-                  [["@DS-apart",{"word_id": "ds-apart-opposite","offset_s": 0.9}],0.035]
+                  [
+                    [
+                      "@DS-apart",
+                      {
+                        "word_id": "ds-apart-opposite",
+                        "offset_s": -0.4
+                      }
+                    ],
+                    0
+                  ],
+                  [
+                    [
+                      "@DS-apart",
+                      {
+                        "word_id": "ds-apart-opposite",
+                        "offset_s": 0.2
+                      }
+                    ],
+                    0.14
+                  ],
+                  [
+                    [
+                      "@DS-apart",
+                      {
+                        "word_id": "ds-apart-opposite",
+                        "offset_s": 0.9
+                      }
+                    ],
+                    0.035
+                  ]
                 ]
               },
               "type": "path",
-              "path": {"d": "M640 360L426.3 246.4A242 242 0 0 1 865.9 446.7Z","fill": {"color": "#fff1c1"}}
+              "path": {
+                "d": "M640 360L426.3 246.4A242 242 0 0 1 865.9 446.7Z",
+                "fill": {
+                  "color": "#fff1c1"
+                }
+              }
             },
             {
               "id": "ds-wide-canoe-ray",
-              "tracks": {"angle": 208},
-              "origin": [0.5,0.5],
+              "tracks": {
+                "angle": 208
+              },
+              "origin": [0.5, 0.5],
               "children": [
                 {
                   "id": "ds-wide-canoe-ray-trace",
                   "type": "path",
-                  "path": {"d": "M640 360H932","strokes": [{"color": "#82eddf","width": 7,"opacity": 1,"cap": "round"}]}
+                  "path": {
+                    "d": "M640 360H932",
+                    "strokes": [
+                      {
+                        "color": "#82eddf",
+                        "width": 7,
+                        "opacity": 1,
+                        "cap": "round"
+                      }
+                    ]
+                  }
                 },
                 {
                   "id": "ds-wide-canoe-ray-point",
                   "type": "path",
-                  "path": {"d": "M950 360l-32 -14 6 14-6 14z","fill": {"color": "#82eddf"}}
+                  "path": {
+                    "d": "M950 360l-32 -14 6 14-6 14z",
+                    "fill": {
+                      "color": "#82eddf"
+                    }
+                  }
                 }
               ]
             },
@@ -162,25 +341,76 @@
               "tracks": {
                 "angle": 21,
                 "stretchX": [
-                  [["@DS-pair",{"word_id": "ds-pair-hovercraft","offset_s": -0.21}],0],
-                  [["@DS-pair",{"word_id": "ds-pair-hovercraft","offset_s": 0.22}],1]
+                  [
+                    [
+                      "@DS-pair",
+                      {
+                        "word_id": "ds-pair-hovercraft",
+                        "offset_s": -0.21
+                      }
+                    ],
+                    0
+                  ],
+                  [
+                    [
+                      "@DS-pair",
+                      {
+                        "word_id": "ds-pair-hovercraft",
+                        "offset_s": 0.22
+                      }
+                    ],
+                    1
+                  ]
                 ],
                 "opacity": [
-                  [["@DS-pair",{"word_id": "ds-pair-hovercraft","offset_s": -0.21}],0],
-                  [["@DS-pair",{"word_id": "ds-pair-hovercraft","offset_s": 0.22}],1]
+                  [
+                    [
+                      "@DS-pair",
+                      {
+                        "word_id": "ds-pair-hovercraft",
+                        "offset_s": -0.21
+                      }
+                    ],
+                    0
+                  ],
+                  [
+                    [
+                      "@DS-pair",
+                      {
+                        "word_id": "ds-pair-hovercraft",
+                        "offset_s": 0.22
+                      }
+                    ],
+                    1
+                  ]
                 ]
               },
-              "origin": [0.5,0.5],
+              "origin": [0.5, 0.5],
               "children": [
                 {
                   "id": "ds-wide-hovercraft-ray-trace",
                   "type": "path",
-                  "path": {"d": "M640 360H932","strokes": [{"color": "#ffd892","width": 7,"opacity": 1,"cap": "round"}]}
+                  "path": {
+                    "d": "M640 360H932",
+                    "strokes": [
+                      {
+                        "color": "#ffd892",
+                        "width": 7,
+                        "opacity": 1,
+                        "cap": "round"
+                      }
+                    ]
+                  }
                 },
                 {
                   "id": "ds-wide-hovercraft-ray-point",
                   "type": "path",
-                  "path": {"d": "M950 360l-32 -14 6 14-6 14z","fill": {"color": "#ffd892"}}
+                  "path": {
+                    "d": "M950 360l-32 -14 6 14-6 14z",
+                    "fill": {
+                      "color": "#ffd892"
+                    }
+                  }
                 }
               ]
             },
@@ -188,72 +418,315 @@
               "id": "ds-wide-angle",
               "tracks": {
                 "draw": [
-                  [["@DS-apart",{"word_id": "ds-apart-point","offset_s": -0.11}],0],
-                  [["@DS-apart",{"word_id": "ds-apart-point","offset_s": 0.87}],1]
+                  [
+                    [
+                      "@DS-apart",
+                      {
+                        "word_id": "ds-apart-point",
+                        "offset_s": -0.11
+                      }
+                    ],
+                    0
+                  ],
+                  [
+                    [
+                      "@DS-apart",
+                      {
+                        "word_id": "ds-apart-point",
+                        "offset_s": 0.87
+                      }
+                    ],
+                    1
+                  ]
                 ],
                 "opacity": [
-                  [["@DS-apart",{"word_id": "ds-apart-point","offset_s": -0.12}],0],
-                  [["@DS-apart",{"word_id": "ds-apart-point","offset_s": 0.18}],1],
-                  [["@DS-both",{"word_id": "ds-both-both","offset_s": -0.3}],1],
-                  [["@DS-both",{"word_id": "ds-both-both","offset_s": -0.07}],0]
+                  [
+                    [
+                      "@DS-apart",
+                      {
+                        "word_id": "ds-apart-point",
+                        "offset_s": -0.12
+                      }
+                    ],
+                    0
+                  ],
+                  [
+                    [
+                      "@DS-apart",
+                      {
+                        "word_id": "ds-apart-point",
+                        "offset_s": 0.18
+                      }
+                    ],
+                    1
+                  ],
+                  [
+                    [
+                      "@DS-both",
+                      {
+                        "word_id": "ds-both-both",
+                        "offset_s": -0.3
+                      }
+                    ],
+                    1
+                  ],
+                  [
+                    [
+                      "@DS-both",
+                      {
+                        "word_id": "ds-both-both",
+                        "offset_s": -0.07
+                      }
+                    ],
+                    0
+                  ]
                 ]
               },
               "type": "path",
-              "path": {"d": "M462.5 265.6A201 201 0 0 1 827.6 432","strokes": [{"color": "#f8efd6","width": 3,"opacity": 0.9}]}
+              "path": {
+                "d": "M462.5 265.6A201 201 0 0 1 827.6 432",
+                "strokes": [
+                  {
+                    "color": "#f8efd6",
+                    "width": 3,
+                    "opacity": 0.9
+                  }
+                ]
+              }
             },
             {
               "id": "ds-wide-canoe",
-              "box": [206.5,115.5,175,71],
-              "style": {"filter": "drop-shadow(0 9px 8px #0009)"},
+              "box": [206.5, 115.5, 175, 71],
+              "style": {
+                "filter": "drop-shadow(0 9px 8px #0009)"
+              },
               "tracks": {
                 "scale": [
-                  [["@DS-pair",{"word_id": "ds-pair-canoe","offset_s": -0.18}],1],
-                  [["@DS-pair",{"word_id": "ds-pair-canoe"}],1.105],
-                  [["@DS-pair",{"word_id": "ds-pair-canoe","offset_s": 0.43}],1],
-                  [["@DS-both",{"word_id": "ds-both-boats","offset_s": -0.2}],1],
-                  [["@DS-both",{"word_id": "ds-both-boats","offset_s": 0.03}],1.11],
-                  [["@DS-both",{"word_id": "ds-both-boats","offset_s": 0.48}],1]
+                  [
+                    [
+                      "@DS-pair",
+                      {
+                        "word_id": "ds-pair-canoe",
+                        "offset_s": -0.18
+                      }
+                    ],
+                    1
+                  ],
+                  [
+                    [
+                      "@DS-pair",
+                      {
+                        "word_id": "ds-pair-canoe"
+                      }
+                    ],
+                    1.105
+                  ],
+                  [
+                    [
+                      "@DS-pair",
+                      {
+                        "word_id": "ds-pair-canoe",
+                        "offset_s": 0.43
+                      }
+                    ],
+                    1
+                  ],
+                  [
+                    [
+                      "@DS-both",
+                      {
+                        "word_id": "ds-both-boats",
+                        "offset_s": -0.2
+                      }
+                    ],
+                    1
+                  ],
+                  [
+                    [
+                      "@DS-both",
+                      {
+                        "word_id": "ds-both-boats",
+                        "offset_s": 0.03
+                      }
+                    ],
+                    1.11
+                  ],
+                  [
+                    [
+                      "@DS-both",
+                      {
+                        "word_id": "ds-both-boats",
+                        "offset_s": 0.48
+                      }
+                    ],
+                    1
+                  ]
                 ],
                 "brightness": [
-                  [["@DS-pair",{"word_id": "ds-pair-canoe","offset_s": -0.12}],1],
-                  [["@DS-pair",{"word_id": "ds-pair-canoe"}],1.23],
-                  [["@DS-pair",{"word_id": "ds-pair-canoe","offset_s": 0.45}],1]
+                  [
+                    [
+                      "@DS-pair",
+                      {
+                        "word_id": "ds-pair-canoe",
+                        "offset_s": -0.12
+                      }
+                    ],
+                    1
+                  ],
+                  [
+                    [
+                      "@DS-pair",
+                      {
+                        "word_id": "ds-pair-canoe"
+                      }
+                    ],
+                    1.23
+                  ],
+                  [
+                    [
+                      "@DS-pair",
+                      {
+                        "word_id": "ds-pair-canoe",
+                        "offset_s": 0.45
+                      }
+                    ],
+                    1
+                  ]
                 ]
               },
-              "origin": [0.5,0.5],
+              "origin": [0.5, 0.5],
               "type": "image",
               "asset": "study-chip-canoe"
             },
             {
               "id": "ds-wide-hovercraft",
-              "box": [945.0,493.5,270,71],
-              "style": {"filter": "drop-shadow(0 9px 8px #0009)"},
+              "box": [945, 493.5, 270, 71],
+              "style": {
+                "filter": "drop-shadow(0 9px 8px #0009)"
+              },
               "tracks": {
                 "scale": [
-                  [["@DS-pair",{"word_id": "ds-pair-hovercraft","offset_s": -0.18}],1],
-                  [["@DS-pair",{"word_id": "ds-pair-hovercraft"}],1.105],
-                  [["@DS-pair",{"word_id": "ds-pair-hovercraft","offset_s": 0.43}],1],
-                  [["@DS-both",{"word_id": "ds-both-boats","offset_s": -0.2}],1],
-                  [["@DS-both",{"word_id": "ds-both-boats","offset_s": 0.03}],1.11],
-                  [["@DS-both",{"word_id": "ds-both-boats","offset_s": 0.48}],1]
+                  [
+                    [
+                      "@DS-pair",
+                      {
+                        "word_id": "ds-pair-hovercraft",
+                        "offset_s": -0.18
+                      }
+                    ],
+                    1
+                  ],
+                  [
+                    [
+                      "@DS-pair",
+                      {
+                        "word_id": "ds-pair-hovercraft"
+                      }
+                    ],
+                    1.105
+                  ],
+                  [
+                    [
+                      "@DS-pair",
+                      {
+                        "word_id": "ds-pair-hovercraft",
+                        "offset_s": 0.43
+                      }
+                    ],
+                    1
+                  ],
+                  [
+                    [
+                      "@DS-both",
+                      {
+                        "word_id": "ds-both-boats",
+                        "offset_s": -0.2
+                      }
+                    ],
+                    1
+                  ],
+                  [
+                    [
+                      "@DS-both",
+                      {
+                        "word_id": "ds-both-boats",
+                        "offset_s": 0.03
+                      }
+                    ],
+                    1.11
+                  ],
+                  [
+                    [
+                      "@DS-both",
+                      {
+                        "word_id": "ds-both-boats",
+                        "offset_s": 0.48
+                      }
+                    ],
+                    1
+                  ]
                 ],
                 "brightness": [
-                  [["@DS-pair",{"word_id": "ds-pair-hovercraft","offset_s": -0.12}],1],
-                  [["@DS-pair",{"word_id": "ds-pair-hovercraft"}],1.23],
-                  [["@DS-pair",{"word_id": "ds-pair-hovercraft","offset_s": 0.45}],1]
+                  [
+                    [
+                      "@DS-pair",
+                      {
+                        "word_id": "ds-pair-hovercraft",
+                        "offset_s": -0.12
+                      }
+                    ],
+                    1
+                  ],
+                  [
+                    [
+                      "@DS-pair",
+                      {
+                        "word_id": "ds-pair-hovercraft"
+                      }
+                    ],
+                    1.23
+                  ],
+                  [
+                    [
+                      "@DS-pair",
+                      {
+                        "word_id": "ds-pair-hovercraft",
+                        "offset_s": 0.45
+                      }
+                    ],
+                    1
+                  ]
                 ],
                 "opacity": [
-                  [["@DS-pair",{"word_id": "ds-pair-hovercraft","offset_s": -0.49}],0],
-                  [["@DS-pair",{"word_id": "ds-pair-hovercraft","offset_s": -0.13}],1]
+                  [
+                    [
+                      "@DS-pair",
+                      {
+                        "word_id": "ds-pair-hovercraft",
+                        "offset_s": -0.49
+                      }
+                    ],
+                    0
+                  ],
+                  [
+                    [
+                      "@DS-pair",
+                      {
+                        "word_id": "ds-pair-hovercraft",
+                        "offset_s": -0.13
+                      }
+                    ],
+                    1
+                  ]
                 ]
               },
-              "origin": [0.5,0.5],
+              "origin": [0.5, 0.5],
               "type": "image",
               "asset": "study-chip-hovercraft"
             },
             {
               "id": "ds-wide-origin",
-              "box": [621,341,38,38],
+              "box": [621, 341, 38, 38],
               "style": {
                 "borderRadius": "50%",
                 "background": "radial-gradient(circle at 37% 28%,#ffefc8 0%,#e7bc7d 43%,#8c6439 75%,#513e27 90%)",
@@ -264,18 +737,60 @@
               "id": "ds-shared-oval",
               "tracks": {
                 "opacity": [
-                  [["@DS-both",{"word_id": "ds-both-both","offset_s": -0.12}],0],
-                  [["@DS-both",{"word_id": "ds-both-both","offset_s": 0.2}],1]
+                  [
+                    [
+                      "@DS-both",
+                      {
+                        "word_id": "ds-both-both",
+                        "offset_s": -0.12
+                      }
+                    ],
+                    0
+                  ],
+                  [
+                    [
+                      "@DS-both",
+                      {
+                        "word_id": "ds-both-both",
+                        "offset_s": 0.2
+                      }
+                    ],
+                    1
+                  ]
                 ],
                 "draw": [
-                  [["@DS-both",{"word_id": "ds-both-both","offset_s": -0.16}],0],
-                  [["@DS-both",{"word_id": "ds-both-both","offset_s": 0.83}],1]
+                  [
+                    [
+                      "@DS-both",
+                      {
+                        "word_id": "ds-both-both",
+                        "offset_s": -0.16
+                      }
+                    ],
+                    0
+                  ],
+                  [
+                    [
+                      "@DS-both",
+                      {
+                        "word_id": "ds-both-both",
+                        "offset_s": 0.83
+                      }
+                    ],
+                    1
+                  ]
                 ]
               },
               "type": "path",
               "path": {
                 "d": "M294 87C569 87 1244 322 1244 529C1244 746 171 423 171 151Q171 87 294 87Z",
-                "strokes": [{"color": "#f8efd6","width": 3,"opacity": 0.85}]
+                "strokes": [
+                  {
+                    "color": "#f8efd6",
+                    "width": 3,
+                    "opacity": 0.85
+                  }
+                ]
               }
             }
           ]
@@ -284,37 +799,128 @@
           "id": "ds-viewfinder",
           "tracks": {
             "opacity": [
-              [["@DS-keep",{"clip_id": "say-keep"}],0],
-              [["@DS-keep",{"clip_id": "say-keep","offset_s": 0.33}],1],
-              [["@DS-keep",{"clip_id": "ds-shutter","offset_s": -0.08}],1],
-              [["@DS-keep",{"clip_id": "ds-shutter","offset_s": 0.25}],0]
+              [
+                [
+                  "@DS-keep",
+                  {
+                    "clip_id": "say-keep"
+                  }
+                ],
+                0
+              ],
+              [
+                [
+                  "@DS-keep",
+                  {
+                    "clip_id": "say-keep",
+                    "offset_s": 0.33
+                  }
+                ],
+                1
+              ],
+              [
+                [
+                  "@DS-keep",
+                  {
+                    "clip_id": "ds-shutter",
+                    "offset_s": -0.08
+                  }
+                ],
+                1
+              ],
+              [
+                [
+                  "@DS-keep",
+                  {
+                    "clip_id": "ds-shutter",
+                    "offset_s": 0.25
+                  }
+                ],
+                0
+              ]
             ]
           },
           "type": "path",
           "path": {
             "d": "M69 131V63H137M1143 63H1211V131M1211 599V667H1143M137 667H69V599",
-            "strokes": [{"color": "#f8efd6","width": 5,"opacity": 0.92}]
+            "strokes": [
+              {
+                "color": "#f8efd6",
+                "width": 5,
+                "opacity": 0.92
+              }
+            ]
           }
         },
         {
           "id": "ds-print-frame",
-          "box": [45,26,1190,668],
-          "style": {"border": "9px solid #eae7d1","boxShadow": "0 6px 22px #061314cf","borderRadius": "10px"},
+          "box": [45, 26, 1190, 668],
+          "style": {
+            "border": "9px solid #eae7d1",
+            "boxShadow": "0 6px 22px #061314cf",
+            "borderRadius": "10px"
+          },
           "tracks": {
             "opacity": [
-              [["@DS-keep",{"clip_id": "ds-shutter","offset_s": 0.03}],0],
-              [["@DS-keep",{"clip_id": "ds-shutter","offset_s": 0.33}],1]
+              [
+                [
+                  "@DS-keep",
+                  {
+                    "clip_id": "ds-shutter",
+                    "offset_s": 0.03
+                  }
+                ],
+                0
+              ],
+              [
+                [
+                  "@DS-keep",
+                  {
+                    "clip_id": "ds-shutter",
+                    "offset_s": 0.33
+                  }
+                ],
+                1
+              ]
             ]
           }
         },
         {
           "id": "ds-flash",
-          "style": {"background": "radial-gradient(ellipse,#fffdf1,#ffedcc)"},
+          "style": {
+            "background": "radial-gradient(ellipse,#fffdf1,#ffedcc)"
+          },
           "tracks": {
             "opacity": [
-              [["@DS-keep",{"clip_id": "ds-shutter"}],0],
-              [["@DS-keep",{"clip_id": "ds-shutter","offset_s": 0.06}],0.79],
-              [["@DS-keep",{"clip_id": "ds-shutter","offset_s": 0.29}],0]
+              [
+                [
+                  "@DS-keep",
+                  {
+                    "clip_id": "ds-shutter"
+                  }
+                ],
+                0
+              ],
+              [
+                [
+                  "@DS-keep",
+                  {
+                    "clip_id": "ds-shutter",
+                    "offset_s": 0.06
+                  }
+                ],
+                0.79
+              ],
+              [
+                [
+                  "@DS-keep",
+                  {
+                    "clip_id": "ds-shutter",
+                    "offset_s": 0.29
+                  }
+                ],
+                0
+              ]
             ]
           }
         }

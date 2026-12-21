@@ -1,422 +1,264 @@
 {
- "voice_modes": {
-  "default": "mixed",
-  "why": "Hadi 2026-12-11 02:57: two voice modes on the live player. MIXED = Hadi's cloned voice wherever a take of the CURRENT wording exists, Ravi's voice where it doesn't. RAVI ONLY = Ravi's voice for every line. 'previous' = an older take of different wording, played only until a current take exists in either voice. One timeline serves both modes: Ravi takes are length-matched to the Hadi take (±3 %), never time-stretched (compiler/v2/VOICE_MODES.md).",
-  "modes": {
-   "mixed": {
-    "label": "My voice + Ravi",
-    "order": [
-     "hadi",
-     "ravi",
-     "previous"
+  "voice_modes": {
+    "default": "mixed",
+    "why": "Hadi 2026-12-11 02:57: two voice modes on the live player. MIXED = Hadi's cloned voice wherever a take of the CURRENT wording exists, Ravi's voice where it doesn't. RAVI ONLY = Ravi's voice for every line. 'previous' = an older take of different wording, played only until a current take exists in either voice. One timeline serves both modes: Ravi takes are length-matched to the Hadi take (±3 %), never time-stretched (compiler/v2/VOICE_MODES.md).",
+    "modes": {
+      "mixed": {
+        "label": "My voice + Ravi",
+        "order": ["hadi", "ravi", "previous"],
+        "expect": "hadi"
+      },
+      "ravi": {
+        "label": "Ravi only",
+        "order": ["ravi", "hadi", "previous"],
+        "expect": "ravi"
+      }
+    }
+  },
+  "music": {
+    "asset": "workshop-score",
+    "gain": 0.06,
+    "gainKeys": [
+      [["B049", 0.245029], 1.0],
+      [["B049", 0.250029], 0.7079],
+      [["B049", 7.309529], 1.0],
+      [["B079.3", 11.294059], 1.0],
+      [["B079.3", 11.299059], 0.3548],
+      [["B079.4", 1.555767], 1.0],
+      [["B087.1", 0.244969], 1.0],
+      [["B087.1", 0.249969], 0.7079],
+      [["B087.2", 2.022072], 1.0]
     ],
-    "expect": "hadi"
-   },
-   "ravi": {
-    "label": "Ravi only",
-    "order": [
-     "ravi",
-     "hadi",
-     "previous"
+    "gainKeys_why_9221": "row 9221 TX-B035-BRIDGE: B035.1 inserted 5.6 s at 256.1738 (time_insert); level-ride keys after 256.1738 moved +5.6 with the edits they ride (time_insert does not shift gainKeys)",
+    "gainKeysWhy": "SKEL-FIX-MUSIC-B049-ANCHOR row6014 (supersedes SKEL-FIX-MUSIC-B048 row5307 keys at 313.7356/314.618/321.6775): the U05 bar-9 join is now a CUE edit at 315.5298 s = voice-b049 onset (B049 beat start 315.280), outgoing bar 46 fades from its downbeat 314.1768 to 0 at the cue. Incoming bar 9 enters -3.0 dB (step 5 ms before the cue, while the outgoing fade is already ~-45 dB) and recovers linearly over 2 bars under the B049 line: 1 s RMS jump at the join +1.78 dB (score bus, no duck; without the dip +5.1 dB). Keys are absolute film times = music.edits[cue].at - 0.005 / at / at + 2 bars: whenever music_fill moves this cue, move the keys with it. | SKEL-FIX-MUSIC-JOIN-LEVELS row6043: the two fill loop seams (bar 68 -> 25 at 240.0523 s, B036; bar 68 -> 45 at 587.9211 s) enter at full level right after bar 68's 2 s decay, a +10.5/+9.6 LU step (K-weighted 400 ms either side; +9.4/+9.3 LU over 1 s). Same ride as B049: incoming enters -9.0 dB (0.3548; step 5 ms before the join, mid-crossfade) and recovers linearly over 2 bars -> steps +2.1/+1.2 LU (400 ms), +1.5/+1.6 LU (1 s). Keys = edits[fill].at - 0.005 / at / at + 2 bars: if music_fill moves these joins, move the keys with them. | ATOM-MUSIC-JOIN-B087 row6209: the U07 bar-9 CUE edit at 611.8237 s (voice-b087 onset; outgoing bar 52 fades from its downbeat 608.5003 to 0 at the cue) entered +3.54 dB over the outgoing's level before its fade (music bus, 1 s RMS: [out_from-1,out_from] vs [at,at+1]; a literal 1 s either side reads the planned fade to silence, ~15.7 dB). Same ride as B049: incoming bar 9 enters -3.0 dB (0.7079; step 5 ms before the cue, outgoing fade already near silence) and recovers linearly over 2 bars under the B087 line. Keys = edits[cue].at - 0.005 / at / at + 2 bars: if music_fill moves this cue, move the keys with it. | row 5330-R: U06 bar-45 cue at 499.0784 needs no ride; stereo 1 s RMS [out_from-1,out_from] vs [at,at+1] = -0.67 dB (K -0.67 LU), inside <=3 dB. | SKEL-FIX-MUSIC-240 row5363 (2026-12-13): the 240.0523 seam ride had drifted +7.811 s to 247.863/247.868/254.928 (beat-clock shifts moved the keys, the grid seam did not move), restoring the +9.30 dB raw RMS 1 s jump at 240.0523 and dipping the score -9 dB at 247.87 where no seam is; triplet restored to edits[1].at-0.005/at/at+2 bars = 240.0473/240.0523/247.1118, value 0.3548 unchanged.",
+    "grid": {
+      "bpm": 67.994,
+      "beats_per_bar": 4,
+      "beat_s": 0.882435,
+      "bar_s": 3.529739,
+      "downbeat_s": 0.03,
+      "phrase_bars": 4,
+      "sections_at_bars": [9, 45, 65, 69],
+      "measured_by": "tools/measure_music_grid.py (spectral-flux onsets, autocorrelation tempo, least-squares bar-line fit; 63 bars, offset IQR -10.0..+3.6 ms, drift -6.3 ms)"
+    },
+    "plan": {
+      "analysis": "workshop-score-analysis",
+      "start_bar": 1,
+      "anchors": [
+        {
+          "beat": "B049",
+          "bar": 9,
+          "why": "SKEL 2026-12-11: U05 (inside the computer) starts a score section on its first beat, so the longer film repeats the score in whole sections and never jumps back to bar 1 (bar 1 has no pre-roll for a crossfade: the player failed with a negative source offset) | SKEL-FIX-MUSIC-B049-ANCHOR row6014: CUE edit (MUSIC-EXT §0.3): no grid downbeat lies near the B049 onset (snapped downbeat was -1.353 s), so bar 9's downbeat is placed exactly on the voice onset and the outgoing segment fades from its own downbeat to zero there.",
+          "cue": {
+            "clip": "voice-b049",
+            "onset_s": 0.0,
+            "onset_asset": "ravi-b049",
+            "measured": "ffmpeg silencedetect noise=-35dB d=0.05 on assets/audio/voice/placeholder-ravi/B049_ravi.wav: speech from file t=0.000 (no lead silence); re-measure if the clip's take changes (e.g. hadi clone)",
+            "tail_join": true,
+            "tail_join_why": "TX-U04-LOCK row 9551: Unit 4 locked takes moved B049 -3.699 s, so the outgoing fade now spans 2 bars (out_from 307.12 -> onset 311.37) and the untailed fill ended on bar 68 with its fade playing past the body (music_fill exit); tail_join keeps the fading bars inside the body and scores the heard join, as row6117 did for B095."
+          }
+        },
+        {
+          "beat": "B078",
+          "bar": 45,
+          "why": "SKEL 2026-12-11: U06 concept map / language space starts the bar-45 section",
+          "cue": {
+            "clip": "voice-b078",
+            "onset_s": 0.210708,
+            "onset_asset": "ravi-b078",
+            "measured": "ffmpeg silencedetect noise=-35dB d=0.05 on assets/audio/voice/placeholder-ravi/B078_ravi.wav: speech from file t=0.210708 s (film 503.207427); re-measure if the clip's take changes (e.g. hadi clone)"
+          }
+        },
+        {
+          "beat": "B087.1",
+          "bar": 9,
+          "why": "SKEL 2026-12-11: U07 dictionary / text calculator restarts the bar-9 section | TX-U10-LOCK row 11762: anchor beat B087 -> B087.1 (B087 silent in locked Unit 10).",
+          "cue": {
+            "clip": "voice-b087.1",
+            "onset_s": 0.0,
+            "onset_asset": "ravi-b087.1",
+            "measured": "ffmpeg silencedetect noise=-35dB d=0.05 on assets/audio/voice/placeholder-ravi/B087.1_ravi.wav: speech from file t=0.000 (no lead silence); TX-U10-LOCK row 11762: B087 is now silent (~4 s), so the bar-9 section cue re-anchors to the first spoken line B087.1 (revertible)",
+            "tail_join": true,
+            "tail_join_why": "TX-U08-LOCK row 11021: Unit 8 locked span +53.096 s makes B078->B087 fill end past last body bar 68; tail_join (same fix as B049/B095 anchors) counts fade bars in bar choice."
+          }
+        },
+        {
+          "beat": "B095.1",
+          "bar": 45,
+          "why": "SKEL 2026-12-11: U08 story / attention starts the bar-45 section | TX-U11-LOCK row 11822: anchor beat B095 -> B095.1 (B095 silent in locked Unit 11, revertible).",
+          "cue": {
+            "clip": "voice-b095.1",
+            "onset_s": 0.0,
+            "onset_asset": "ravi-b095.1",
+            "tail_join": true,
+            "measured": "ffmpeg silencedetect noise=-35dB d=0.05 on assets/audio/voice/placeholder-ravi/B095.1_ravi.wav: speech from file t=0.000 (no lead silence); TX-U11-LOCK row 11822: B095 is now silent (~4 s), so the bar-45 section cue re-anchors to the first spoken line B095.1 (revertible)",
+            "tail_join_why": "SKEL-FIX-MUSIC-CUE-TAILJOIN-B095 row6117: without it the fill ends on bar 44, the fading tail plays bar 45 and the cue restarts bar 45 ~3.3 s later (section opener heard twice); tail_join scores the heard join (last fading bar -> 45)."
+          }
+        }
+      ],
+      "ending": {
+        "bars": [69, 74],
+        "why": "SKEL 2026-12-11: film continues through B109 (skeleton); the score's own outro closes on its downbeat after the last line, no fade."
+      },
+      "xfade": {
+        "seam_hi": 0.7,
+        "seam_lo": 0.4,
+        "beats": [1, 1, 2]
+      },
+      "fill": {
+        "jump": 0.25,
+        "off_phrase": 0.6,
+        "backward": 0.15,
+        "prefer_late": 1.0,
+        "cue_seam_weight": 1.0,
+        "why": "J0196 (P051-M2 +10.49 s at B027/B030): with the default 0.5 the fill put the 3 extra bars as a bar 7->1 loop at 0:24.7, re-cutting the music under approved Beats 1-5. 1.0 keeps bars 1-62 straight exactly as before and takes the repeat late (bar 62->56, ~3:39), where the new lines added time."
+      },
+      "rule": "The score stays on its own grid. Keep the first fill and its original gain ride together. If an edit exhausts the source, repeat bars 25–68 at the same bar 68 to 25 join with a one-beat equal-power crossfade. The receiving cue and its outgoing fade follow the beat. Check the resulting join in both voice modes.",
+      "cue": {
+        "min_fade_beats": 1.0,
+        "in_s": 0.01,
+        "why": "cue edit: outgoing equal-power fade from the last own downbeat >= 1 beat before the cue; incoming 10 ms quarter-sine fade-in centred on its downbeat (no click, attack kept)."
+      }
+    },
+    "duck": {
+      "source": "voice",
+      "depth_db": -6,
+      "attack_s": 0.04,
+      "preroll_s": 0.12,
+      "release_s": 0.6,
+      "hold_s": 1.0,
+      "rate_hz": 100,
+      "why": "Player-computed sidechain duck from the clip spans (no hand keys). STANDARDS §7: attack 20-50 ms, release 500-750 ms, hold through gaps < 1 s; preroll so the first syllable is clean. Voice already sits ~25 dB over the music, so -6 dB only lets the music breathe in pauses."
+    },
+    "why": "ONE continuous score for the whole film (Hadi 13:55 2026-12-10: one music bed, edits only on bar lines / phrase boundaries, short equal-power crossfades, auto-duck). Replaces the 7 hand-placed clips that copied ChatGPT's sub-bar retimes and its off-grid 4.73-bar jump at 212.2 s. workshop-score.mp3 is the only score (no stems, no lossless), so the extension past 4:22 reuses its own bars on its own grid.",
+    "edits": [
+      {
+        "bars": [1, 68],
+        "at": 0.03,
+        "pre_s": 0.03,
+        "why": "score from its first bar on the film grid"
+      },
+      {
+        "bars": [25, 52],
+        "at": 240.0523,
+        "xfade_beats": 1,
+        "seam": 0.648,
+        "why": "fill: loop seam 0.65 (bar 68 -> 25)",
+        "fill": {
+          "levels": [
+            [4.973, 1],
+            [4.978, 0.3548],
+            [13.0375, 1]
+          ],
+          "source_limit_s": 262,
+          "repeat": {
+            "through_bar": 68,
+            "xfade_beats": 1,
+            "levels": [
+              [-0.005, 1],
+              [0, 0.3548],
+              [7.059478, 1]
+            ]
+          }
+        }
+      },
+      {
+        "bars": [9, 68],
+        "at": ["B049", 0.250012],
+        "cue": {
+          "out_from": ["B049", -0.769388],
+          "in_s": 0.01,
+          "clip": "voice-b049",
+          "onset_s": 0.0
+        },
+        "seam": 0.36,
+        "why": "cue: bar 9 downbeat ON voice-b049 voice onset (336.375 s; B049 beat start 336.125); outgoing bar 52 fades from its downbeat 335.355 to 0 at the cue - SKEL 2026-12-11: U05 (inside the computer) starts a score section on its first beat, so the longer film repeats the score in whole sections and never jumps back to bar 1 (bar 1 has no pre-roll for a crossfade: the player failed with a negative source offset) | SKEL-FIX-MUSIC-B049-ANCHOR row6014: CUE edit (MUSIC-EXT §0.3): no grid downbeat lies near the B049 onset (snapped downbeat was -1.353 s), so bar 9's downbeat is placed exactly on the voice onset and the outgoing segment fades from its own downbeat to zero there."
+      },
+      {
+        "bars": [49, 55],
+        "at": ["B076", 3.452022],
+        "xfade_beats": 1,
+        "seam": 0.789,
+        "why": "fill: loop seam 0.79 (bar 68 -> 49)"
+      },
+      {
+        "bars": [45, 60],
+        "at": ["B078", 0.460681],
+        "cue": {
+          "out_from": ["B072", 2.451439],
+          "in_s": 0.01,
+          "clip": "voice-b078",
+          "onset_s": 0.210708
+        },
+        "seam": -0.159,
+        "why": "cue: bar 45 downbeat ON voice-b078 voice onset (570.675 s; B078 beat start 570.214); outgoing bar 55 fades from its downbeat 569.337 to 0 at the cue - SKEL 2026-12-11: U06 concept map / language space starts the bar-45 section"
+      },
+      {
+        "bars": [29, 67],
+        "at": ["B079.5", 2.156854],
+        "xfade_beats": 1,
+        "seam": 0.637,
+        "why": "fill: loop seam 0.64 (bar 60 -> 29)"
+      },
+      {
+        "bars": [9, 36],
+        "at": ["B087.1", 0.250047],
+        "cue": {
+          "out_from": ["B087", 2.018747],
+          "in_s": 0.01,
+          "clip": "voice-b087.1",
+          "onset_s": 0.0
+        },
+        "seam": 0.461,
+        "why": "cue: bar 9 downbeat ON voice-b087.1 voice onset (763.512 s; B087.1 beat start 763.262); outgoing bar 67 fades from its downbeat 761.281 to 0 at the cue - SKEL 2026-12-11: U07 dictionary / text calculator restarts the bar-9 section | TX-U10-LOCK row 11762: anchor beat B087 -> B087.1 (B087 silent in locked Unit 10)."
+      },
+      {
+        "bars": [41, 44],
+        "at": ["B088.6", 4.213205],
+        "xfade_beats": 1,
+        "seam": 0.644,
+        "why": "fill: loop seam 0.64 (bar 36 -> 41)"
+      },
+      {
+        "bars": [45, 66],
+        "at": ["B095.1", 0.250038],
+        "cue": {
+          "out_from": ["B095", 0.756738],
+          "in_s": 0.01,
+          "clip": "voice-b095.1",
+          "onset_s": 0.0
+        },
+        "seam": 1.0,
+        "why": "cue: bar 45 downbeat ON voice-b095.1 voice onset (876.427 s; B095.1 beat start 876.177); outgoing bar 44 fades from its downbeat 872.934 to 0 at the cue - SKEL 2026-12-11: U08 story / attention starts the bar-45 section | TX-U11-LOCK row 11822: anchor beat B095 -> B095.1 (B095 silent in locked Unit 11, revertible)."
+      },
+      {
+        "bars": [1, 74],
+        "at": ["B098.3", 3.13092],
+        "xfade_beats": 1,
+        "seam": 0.415,
+        "why": "fill: loop seam 0.41 (bar 66 -> 1)"
+      }
     ],
-    "expect": "ravi"
-   }
+    "generated": {
+      "by": "tools/music_fill.py",
+      "times": "scene",
+      "note": "derived: end = last beat end; closing downbeat = last edit anchor + its bars"
+    },
+    "publish_note": "U3-U7 publish 2026-12-20: edits restored through B079 (5 kept); 5 later edits (at ['B079.5', 'B087.1', 'B088.6', 'B095.1', 'B098.3']) sit past playUntil and stay off until playUntil advances."
+  },
+  "master": {
+    "target": {
+      "integrated_lufs": -14.0,
+      "true_peak_dbtp": -1.0,
+      "standard": "ITU-R BS.1770-4 / EBU R128"
+    },
+    "gain_db": 4.8,
+    "limiter": {
+      "ceiling_db": -1.5,
+      "attack_ms": 5,
+      "release_ms": 50,
+      "oversample": 4
+    },
+    "why": "Whole-mix loudness to the YouTube/streaming standard: -14 LUFS integrated (ITU-R BS.1770 / EBU R128), true peak <= -1 dBTP. gain_db = measured two-pass loudness normalisation of the JSON mix (capture2 --audio-only); the 4x-oversampled brick-wall limiter only catches the loudest speech peaks. Re-measure and update gain_db whenever clip gains change (tools: polish/audio-fix/meas.py). Row 24762 AUDIO-LOUDNESS (2026-12-13): per-take clip/voice gains normalized to -23.0 LUFS gain-adjusted (ffmpeg loudnorm integrated, whole take), true-peak capped at -1.0 dBTP; master gain_db unchanged (duration-weighted voice energy shift -0.06 dB mixed / -0.08 dB ravi-only, inside the 0.1 dB gain_db resolution)."
   }
- },
- "music": {
-  "asset": "workshop-score",
-  "gain": 0.06,
-  "gainKeys": [
-   [
-    [
-     "B049",
-     0.245029
-    ],
-    1.0
-   ],
-   [
-    [
-     "B049",
-     0.250029
-    ],
-    0.7079
-   ],
-   [
-    [
-     "B049",
-     7.309529
-    ],
-    1.0
-   ],
-   [
-    [
-     "B079.3",
-     11.294059
-    ],
-    1.0
-   ],
-   [
-    [
-     "B079.3",
-     11.299059
-    ],
-    0.3548
-   ],
-   [
-    [
-     "B079.4",
-     1.555767
-    ],
-    1.0
-   ],
-   [
-    [
-     "B087.1",
-     0.244969
-    ],
-    1.0
-   ],
-   [
-    [
-     "B087.1",
-     0.249969
-    ],
-    0.7079
-   ],
-   [
-    [
-     "B087.2",
-     2.022072
-    ],
-    1.0
-   ]
-  ],
-  "gainKeys_why_9221": "row 9221 TX-B035-BRIDGE: B035.1 inserted 5.6 s at 256.1738 (time_insert); level-ride keys after 256.1738 moved +5.6 with the edits they ride (time_insert does not shift gainKeys)",
-  "gainKeysWhy": "SKEL-FIX-MUSIC-B049-ANCHOR row6014 (supersedes SKEL-FIX-MUSIC-B048 row5307 keys at 313.7356/314.618/321.6775): the U05 bar-9 join is now a CUE edit at 315.5298 s = voice-b049 onset (B049 beat start 315.280), outgoing bar 46 fades from its downbeat 314.1768 to 0 at the cue. Incoming bar 9 enters -3.0 dB (step 5 ms before the cue, while the outgoing fade is already ~-45 dB) and recovers linearly over 2 bars under the B049 line: 1 s RMS jump at the join +1.78 dB (score bus, no duck; without the dip +5.1 dB). Keys are absolute film times = music.edits[cue].at - 0.005 / at / at + 2 bars: whenever music_fill moves this cue, move the keys with it. | SKEL-FIX-MUSIC-JOIN-LEVELS row6043: the two fill loop seams (bar 68 -> 25 at 240.0523 s, B036; bar 68 -> 45 at 587.9211 s) enter at full level right after bar 68's 2 s decay, a +10.5/+9.6 LU step (K-weighted 400 ms either side; +9.4/+9.3 LU over 1 s). Same ride as B049: incoming enters -9.0 dB (0.3548; step 5 ms before the join, mid-crossfade) and recovers linearly over 2 bars -> steps +2.1/+1.2 LU (400 ms), +1.5/+1.6 LU (1 s). Keys = edits[fill].at - 0.005 / at / at + 2 bars: if music_fill moves these joins, move the keys with them. | ATOM-MUSIC-JOIN-B087 row6209: the U07 bar-9 CUE edit at 611.8237 s (voice-b087 onset; outgoing bar 52 fades from its downbeat 608.5003 to 0 at the cue) entered +3.54 dB over the outgoing's level before its fade (music bus, 1 s RMS: [out_from-1,out_from] vs [at,at+1]; a literal 1 s either side reads the planned fade to silence, ~15.7 dB). Same ride as B049: incoming bar 9 enters -3.0 dB (0.7079; step 5 ms before the cue, outgoing fade already near silence) and recovers linearly over 2 bars under the B087 line. Keys = edits[cue].at - 0.005 / at / at + 2 bars: if music_fill moves this cue, move the keys with it. | row 5330-R: U06 bar-45 cue at 499.0784 needs no ride; stereo 1 s RMS [out_from-1,out_from] vs [at,at+1] = -0.67 dB (K -0.67 LU), inside <=3 dB. | SKEL-FIX-MUSIC-240 row5363 (2026-12-13): the 240.0523 seam ride had drifted +7.811 s to 247.863/247.868/254.928 (beat-clock shifts moved the keys, the grid seam did not move), restoring the +9.30 dB raw RMS 1 s jump at 240.0523 and dipping the score -9 dB at 247.87 where no seam is; triplet restored to edits[1].at-0.005/at/at+2 bars = 240.0473/240.0523/247.1118, value 0.3548 unchanged.",
-  "grid": {
-   "bpm": 67.994,
-   "beats_per_bar": 4,
-   "beat_s": 0.882435,
-   "bar_s": 3.529739,
-   "downbeat_s": 0.03,
-   "phrase_bars": 4,
-   "sections_at_bars": [
-    9,
-    45,
-    65,
-    69
-   ],
-   "measured_by": "tools/measure_music_grid.py (spectral-flux onsets, autocorrelation tempo, least-squares bar-line fit; 63 bars, offset IQR -10.0..+3.6 ms, drift -6.3 ms)"
-  },
-  "plan": {
-   "analysis": "workshop-score-analysis",
-   "start_bar": 1,
-   "anchors": [
-    {
-     "beat": "B049",
-     "bar": 9,
-     "why": "SKEL 2026-12-11: U05 (inside the computer) starts a score section on its first beat, so the longer film repeats the score in whole sections and never jumps back to bar 1 (bar 1 has no pre-roll for a crossfade: the player failed with a negative source offset) | SKEL-FIX-MUSIC-B049-ANCHOR row6014: CUE edit (MUSIC-EXT §0.3): no grid downbeat lies near the B049 onset (snapped downbeat was -1.353 s), so bar 9's downbeat is placed exactly on the voice onset and the outgoing segment fades from its own downbeat to zero there.",
-     "cue": {
-      "clip": "voice-b049",
-      "onset_s": 0.0,
-      "onset_asset": "ravi-b049",
-      "measured": "ffmpeg silencedetect noise=-35dB d=0.05 on assets/audio/voice/placeholder-ravi/B049_ravi.wav: speech from file t=0.000 (no lead silence); re-measure if the clip's take changes (e.g. hadi clone)",
-      "tail_join": true,
-      "tail_join_why": "TX-U04-LOCK row 9551: Unit 4 locked takes moved B049 -3.699 s, so the outgoing fade now spans 2 bars (out_from 307.12 -> onset 311.37) and the untailed fill ended on bar 68 with its fade playing past the body (music_fill exit); tail_join keeps the fading bars inside the body and scores the heard join, as row6117 did for B095."
-     }
-    },
-    {
-     "beat": "B078",
-     "bar": 45,
-     "why": "SKEL 2026-12-11: U06 concept map / language space starts the bar-45 section",
-     "cue": {
-      "clip": "voice-b078",
-      "onset_s": 0.210708,
-      "onset_asset": "ravi-b078",
-      "measured": "ffmpeg silencedetect noise=-35dB d=0.05 on assets/audio/voice/placeholder-ravi/B078_ravi.wav: speech from file t=0.210708 s (film 503.207427); re-measure if the clip's take changes (e.g. hadi clone)"
-     }
-    },
-    {
-     "beat": "B087.1",
-     "bar": 9,
-     "why": "SKEL 2026-12-11: U07 dictionary / text calculator restarts the bar-9 section | TX-U10-LOCK row 11762: anchor beat B087 -> B087.1 (B087 silent in locked Unit 10).",
-     "cue": {
-      "clip": "voice-b087.1",
-      "onset_s": 0.0,
-      "onset_asset": "ravi-b087.1",
-      "measured": "ffmpeg silencedetect noise=-35dB d=0.05 on assets/audio/voice/placeholder-ravi/B087.1_ravi.wav: speech from file t=0.000 (no lead silence); TX-U10-LOCK row 11762: B087 is now silent (~4 s), so the bar-9 section cue re-anchors to the first spoken line B087.1 (revertible)",
-      "tail_join": true,
-      "tail_join_why": "TX-U08-LOCK row 11021: Unit 8 locked span +53.096 s makes B078->B087 fill end past last body bar 68; tail_join (same fix as B049/B095 anchors) counts fade bars in bar choice."
-     }
-    },
-    {
-     "beat": "B095.1",
-     "bar": 45,
-     "why": "SKEL 2026-12-11: U08 story / attention starts the bar-45 section | TX-U11-LOCK row 11822: anchor beat B095 -> B095.1 (B095 silent in locked Unit 11, revertible).",
-     "cue": {
-      "clip": "voice-b095.1",
-      "onset_s": 0.0,
-      "onset_asset": "ravi-b095.1",
-      "tail_join": true,
-      "measured": "ffmpeg silencedetect noise=-35dB d=0.05 on assets/audio/voice/placeholder-ravi/B095.1_ravi.wav: speech from file t=0.000 (no lead silence); TX-U11-LOCK row 11822: B095 is now silent (~4 s), so the bar-45 section cue re-anchors to the first spoken line B095.1 (revertible)",
-      "tail_join_why": "SKEL-FIX-MUSIC-CUE-TAILJOIN-B095 row6117: without it the fill ends on bar 44, the fading tail plays bar 45 and the cue restarts bar 45 ~3.3 s later (section opener heard twice); tail_join scores the heard join (last fading bar -> 45)."
-     }
-    }
-   ],
-   "ending": {
-    "bars": [
-     69,
-     74
-    ],
-    "why": "SKEL 2026-12-11: film continues through B109 (skeleton); the score's own outro closes on its downbeat after the last line, no fade."
-   },
-   "xfade": {
-    "seam_hi": 0.7,
-    "seam_lo": 0.4,
-    "beats": [
-     1,
-     1,
-     2
-    ]
-   },
-   "fill": {
-    "jump": 0.25,
-    "off_phrase": 0.6,
-    "backward": 0.15,
-    "prefer_late": 1.0,
-    "cue_seam_weight": 1.0,
-    "why": "J0196 (P051-M2 +10.49 s at B027/B030): with the default 0.5 the fill put the 3 extra bars as a bar 7->1 loop at 0:24.7, re-cutting the music under approved Beats 1-5. 1.0 keeps bars 1-62 straight exactly as before and takes the repeat late (bar 62->56, ~3:39), where the new lines added time."
-   },
-   "rule": "The score stays on its own grid. Keep the first fill and its original gain ride together. If an edit exhausts the source, repeat bars 25–68 at the same bar 68 to 25 join with a one-beat equal-power crossfade. The receiving cue and its outgoing fade follow the beat. Check the resulting join in both voice modes.",
-   "cue": {
-    "min_fade_beats": 1.0,
-    "in_s": 0.01,
-    "why": "cue edit: outgoing equal-power fade from the last own downbeat >= 1 beat before the cue; incoming 10 ms quarter-sine fade-in centred on its downbeat (no click, attack kept)."
-   }
-  },
-  "duck": {
-   "source": "voice",
-   "depth_db": -6,
-   "attack_s": 0.04,
-   "preroll_s": 0.12,
-   "release_s": 0.6,
-   "hold_s": 1.0,
-   "rate_hz": 100,
-   "why": "Player-computed sidechain duck from the clip spans (no hand keys). STANDARDS §7: attack 20-50 ms, release 500-750 ms, hold through gaps < 1 s; preroll so the first syllable is clean. Voice already sits ~25 dB over the music, so -6 dB only lets the music breathe in pauses."
-  },
-  "why": "ONE continuous score for the whole film (Hadi 13:55 2026-12-10: one music bed, edits only on bar lines / phrase boundaries, short equal-power crossfades, auto-duck). Replaces the 7 hand-placed clips that copied ChatGPT's sub-bar retimes and its off-grid 4.73-bar jump at 212.2 s. workshop-score.mp3 is the only score (no stems, no lossless), so the extension past 4:22 reuses its own bars on its own grid.",
-  "edits": [
-   {
-    "bars": [
-     1,
-     68
-    ],
-    "at": 0.03,
-    "pre_s": 0.03,
-    "why": "score from its first bar on the film grid"
-   },
-   {
-    "bars": [
-     25,
-     52
-    ],
-    "at": 240.0523,
-    "xfade_beats": 1,
-    "seam": 0.648,
-    "why": "fill: loop seam 0.65 (bar 68 -> 25)",
-    "fill": {
-     "levels": [
-      [
-       4.973,
-       1
-      ],
-      [
-       4.978,
-       0.3548
-      ],
-      [
-       13.0375,
-       1
-      ]
-     ],
-     "source_limit_s": 262,
-     "repeat": {
-      "through_bar": 68,
-      "xfade_beats": 1,
-      "levels": [
-       [
-        -0.005,
-        1
-       ],
-       [
-        0,
-        0.3548
-       ],
-       [
-        7.059478,
-        1
-       ]
-      ]
-     }
-    }
-   },
-   {
-    "bars": [
-     9,
-     68
-    ],
-    "at": [
-     "B049",
-     0.250012
-    ],
-    "cue": {
-     "out_from": [
-      "B049",
-      -0.769388
-     ],
-     "in_s": 0.01,
-     "clip": "voice-b049",
-     "onset_s": 0.0
-    },
-    "seam": 0.36,
-    "why": "cue: bar 9 downbeat ON voice-b049 voice onset (336.375 s; B049 beat start 336.125); outgoing bar 52 fades from its downbeat 335.355 to 0 at the cue - SKEL 2026-12-11: U05 (inside the computer) starts a score section on its first beat, so the longer film repeats the score in whole sections and never jumps back to bar 1 (bar 1 has no pre-roll for a crossfade: the player failed with a negative source offset) | SKEL-FIX-MUSIC-B049-ANCHOR row6014: CUE edit (MUSIC-EXT §0.3): no grid downbeat lies near the B049 onset (snapped downbeat was -1.353 s), so bar 9's downbeat is placed exactly on the voice onset and the outgoing segment fades from its own downbeat to zero there."
-   },
-   {
-    "bars": [
-     49,
-     55
-    ],
-    "at": [
-     "B076",
-     3.452022
-    ],
-    "xfade_beats": 1,
-    "seam": 0.789,
-    "why": "fill: loop seam 0.79 (bar 68 -> 49)"
-   },
-   {
-    "bars": [
-     45,
-     60
-    ],
-    "at": [
-     "B078",
-     0.460681
-    ],
-    "cue": {
-     "out_from": [
-      "B072",
-      2.451439
-     ],
-     "in_s": 0.01,
-     "clip": "voice-b078",
-     "onset_s": 0.210708
-    },
-    "seam": -0.159,
-    "why": "cue: bar 45 downbeat ON voice-b078 voice onset (570.675 s; B078 beat start 570.214); outgoing bar 55 fades from its downbeat 569.337 to 0 at the cue - SKEL 2026-12-11: U06 concept map / language space starts the bar-45 section"
-   },
-   {
-    "bars": [
-     29,
-     67
-    ],
-    "at": [
-     "B079.5",
-     2.156854
-    ],
-    "xfade_beats": 1,
-    "seam": 0.637,
-    "why": "fill: loop seam 0.64 (bar 60 -> 29)"
-   },
-   {
-    "bars": [
-     9,
-     36
-    ],
-    "at": [
-     "B087.1",
-     0.250047
-    ],
-    "cue": {
-     "out_from": [
-      "B087",
-      2.018747
-     ],
-     "in_s": 0.01,
-     "clip": "voice-b087.1",
-     "onset_s": 0.0
-    },
-    "seam": 0.461,
-    "why": "cue: bar 9 downbeat ON voice-b087.1 voice onset (763.512 s; B087.1 beat start 763.262); outgoing bar 67 fades from its downbeat 761.281 to 0 at the cue - SKEL 2026-12-11: U07 dictionary / text calculator restarts the bar-9 section | TX-U10-LOCK row 11762: anchor beat B087 -> B087.1 (B087 silent in locked Unit 10)."
-   },
-   {
-    "bars": [
-     41,
-     44
-    ],
-    "at": [
-     "B088.6",
-     4.213205
-    ],
-    "xfade_beats": 1,
-    "seam": 0.644,
-    "why": "fill: loop seam 0.64 (bar 36 -> 41)"
-   },
-   {
-    "bars": [
-     45,
-     66
-    ],
-    "at": [
-     "B095.1",
-     0.250038
-    ],
-    "cue": {
-     "out_from": [
-      "B095",
-      0.756738
-     ],
-     "in_s": 0.01,
-     "clip": "voice-b095.1",
-     "onset_s": 0.0
-    },
-    "seam": 1.0,
-    "why": "cue: bar 45 downbeat ON voice-b095.1 voice onset (876.427 s; B095.1 beat start 876.177); outgoing bar 44 fades from its downbeat 872.934 to 0 at the cue - SKEL 2026-12-11: U08 story / attention starts the bar-45 section | TX-U11-LOCK row 11822: anchor beat B095 -> B095.1 (B095 silent in locked Unit 11, revertible)."
-   },
-   {
-    "bars": [
-     1,
-     74
-    ],
-    "at": [
-     "B098.3",
-     3.13092
-    ],
-    "xfade_beats": 1,
-    "seam": 0.415,
-    "why": "fill: loop seam 0.41 (bar 66 -> 1)"
-   }
-  ],
-  "generated": {
-   "by": "tools/music_fill.py",
-   "times": "scene",
-   "note": "derived: end = last beat end; closing downbeat = last edit anchor + its bars"
-  },
-  "publish_note": "U3-U7 publish 2026-12-20: edits restored through B079 (5 kept); 5 later edits (at ['B079.5', 'B087.1', 'B088.6', 'B095.1', 'B098.3']) sit past playUntil and stay off until playUntil advances."
- },
- "master": {
-  "target": {
-   "integrated_lufs": -14.0,
-   "true_peak_dbtp": -1.0,
-   "standard": "ITU-R BS.1770-4 / EBU R128"
-  },
-  "gain_db": 4.8,
-  "limiter": {
-   "ceiling_db": -1.5,
-   "attack_ms": 5,
-   "release_ms": 50,
-   "oversample": 4
-  },
-  "why": "Whole-mix loudness to the YouTube/streaming standard: -14 LUFS integrated (ITU-R BS.1770 / EBU R128), true peak <= -1 dBTP. gain_db = measured two-pass loudness normalisation of the JSON mix (capture2 --audio-only); the 4x-oversampled brick-wall limiter only catches the loudest speech peaks. Re-measure and update gain_db whenever clip gains change (tools: polish/audio-fix/meas.py). Row 24762 AUDIO-LOUDNESS (2026-12-13): per-take clip/voice gains normalized to -23.0 LUFS gain-adjusted (ffmpeg loudnorm integrated, whole take), true-peak capped at -1.0 dBTP; master gain_db unchanged (duration-weighted voice energy shift -0.06 dB mixed / -0.08 dB ravi-only, inside the 0.1 dB gain_db resolution)."
- }
 }

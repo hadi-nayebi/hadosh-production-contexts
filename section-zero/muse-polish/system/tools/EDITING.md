@@ -2,6 +2,36 @@
 
 Run from the system directory with Node 18 or newer. Keep a clean copy or a branch for review. Use the film's own compiler beside this tool. No package install is needed.
 
+## Start from a moment
+
+Suppose the request is “At 1:09.392, move the picture of the galleon 40 pixels right for 0.8 seconds. Leave the label where it is.”
+
+```sh
+film=scenes/section-zero-b001-035.final.json
+node tools/locate.mjs "$film" 1:09.392 > location.json
+node tools/at.mjs "$film" 1:09.392 0.8 comparison-galleon-print '{"x":40}' > plan.json
+node tools/edit.mjs "$film" plan.json > preview.json
+```
+
+The lookup follows the picture clock, nested group clocks and visibility. It returns U02 → U2-S2 → B014, 1.25 seconds into the beat. The plate on screen is `comparison-galleon-print`. The similarly named `rank-print-galleon` is inactive and the plan generator rejects it. The contact shadow follows the image through the stage plan’s attachment list. The label is independent. A node can be active behind another object, so check the rendered result.
+
+The generator translates the original timestamp into a local interval of 0.85–1.65 s. It eases in and out over 0.1 s. The resulting plan contains a guarded replacement of B014. The only file changed on apply is [U2-S2.json](../scenes/section-zero/scenes/U2-S2.json). The visual change moves with the beat if it is subsequently reordered. Keep the plan outside the live cut. Read the preview, then use the apply command below.
+
+The time is the centre of the window. Values for `x`, `y` and `angle` are offsets. Values for `scale` and `opacity` are multipliers. A request crossing a beat boundary requires explicit changes to each affected beat. The generator refuses to overwrite an overlapping adjustment. A positional change to the “twice” token carries its attached glow. The same rule applies to twelve image and contact-shadow pairs. A shared camera or a new pose belongs in the stage plan.
+
+Use `--voice ravi` with the locator to check a different reading. Its word is the last indexed onset within the current spoken clip. For an effect that must follow a word after a new recording, use a word ID as described in [WORD_TIMING.md](../WORD_TIMING.md).
+
+## Split one recorded line
+
+For one shared recording and a stationary shot use a cut measured in the original recording.
+
+```sh
+node tools/split.mjs "$film" B047 B047.1 1.49 1.77 > split.json
+node tools/edit.mjs "$film" split.json > split-preview.json
+```
+
+Here 1.49 s in the WAV corresponds to 1.92 s of picture. B047 keeps five words and B047.1 gets the other twelve. The 1.77 s pause moves B048 and later beats exactly once. Only [U4-S4.json](../scenes/section-zero/scenes/U4-S4.json) changes. For several takes or a moving camera, use the explicit two-record split described below.
+
 ## Preview a move
 
 Save this array as `plan.json`. It moves B043 after B046 and keeps its shot, narration, words and beat effects together.

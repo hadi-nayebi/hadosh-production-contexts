@@ -134,6 +134,36 @@ class CompositionTest(unittest.TestCase):
         self.check_timeline(player(json.loads(FILM.read_text())), py)
         self.assertEqual(py['duration'], py['beats'][-1]['end'])
 
+    def test_stage_insert_and_local_glow(self):
+        spec = json.loads(FILM.read_text())
+        for i in (1, 3):
+            mount = spec['composition']['units'][i]
+            unit = scene_include.resolve(mount['source'], FILM)
+            mount['source'] = unit
+            for sc in unit['scenes']:
+                for j, b in enumerate(sc['beats']):
+                    if b['id'] == 'B043':
+                        sc['beats'].insert(j+1, {'id':'B043.1', 'timing':{'hold_s':1}})
+                    if b['id'] == 'B014':
+                        token = next(n for n in b['visual']['nodes'] if n['id']=='u2-twice-token-b014')
+                        token['box'][0] += 40
+                        b['visual']['adjust'] = {
+                            'comparison-galleon-print': {'x': [[0, 0], [1, 50]], 'opacity': .8},
+                            'u2-twice-token-b014': {'x': 40}}
+        js, py = player(spec), capture(copy.deepcopy(spec))
+        self.check_timeline(js, py)
+        by_id = {b['id']: b for b in py['beats']}
+        hold = by_id['B043.1']
+        self.assertAlmostEqual(hold['end']-hold['start'], 1)
+        self.assertAlmostEqual(hold['timing']['src'][0], by_id['B043']['timing']['src'][1]-1e-6)
+        self.assertEqual(hold['timing']['src'][0], hold['timing']['src'][1])
+        self.assertEqual(by_id['B049']['start'], 337.307255)
+        glow = next(n for n in by_id['B014']['visual']['nodes'] if n['id']=='u2-twice-pulse-b014')
+        self.assertEqual(glow['box'][0], 40)
+        linked = by_id['B014']['visual']['adjust']
+        self.assertEqual(linked['comparison-galleon-print-contact-shadow'],linked['comparison-galleon-print'])
+        self.assertEqual(linked['u2-twice-pulse-b014'],linked['u2-twice-token-b014'])
+
     def test_holds_and_unit_end(self):
         for extra in (False, True):
             spec = fixture()

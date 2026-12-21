@@ -11,6 +11,15 @@ File paths are relative to the ROOT scene file (in fragments too; asset srcs lik
 """
 import copy, json, pathlib
 
+# Tools may remove the capture directory from sys.path before resolve().
+# The structure gate's non-composition fixtures ship only the two legacy modules.
+compose = None
+if pathlib.Path(__file__).with_name('compose_units.py').is_file():
+    if __package__:
+        from .compose_units import compose
+    else:
+        from compose_units import compose
+
 INC = '$include'
 
 
@@ -76,10 +85,8 @@ def resolve(spec, root_path):
         refs = _refs(spec, [])
         if not refs:
             if isinstance(spec, dict) and spec.get('composition') is not None:
-                if __package__:
-                    from .compose_units import compose
-                else:
-                    from compose_units import compose
+                if compose is None:
+                    raise ImportError('composition requires capture/compose_units.py')
                 return compose(spec)
             return spec
         for f in {file_of(r) for r in refs}:

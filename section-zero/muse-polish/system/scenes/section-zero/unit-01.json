@@ -1,41 +1,41 @@
 {
- "unit": {
-  "id": "U01",
-  "name": "Workshop opening (hook and teaching contract)",
-  "purpose": "Pose the question (how a language model turns words into numbers without losing meaning), set the scope (every word in English), and set the contract: we stop where an idea runs into trouble and the viewer tries the next move first.",
-  "serves_objective": "Gives the viewer the problem and their role before any answer appears.",
-  "theme_rules": {
-   "motion_style": "bouncy-physical: props drop in on a shallow arc, touch down and rebound once; exit by tipping edge-first away from the camera and withdrawing behind the tipping edge (from ChatGPT cues.json/motion-plan.json direction text)",
-   "entrance_ease": "bounce (single rebound)",
-   "camera": "static wide workshop with soft drifts; no cuts until the tray handoff",
-   "look": "photoreal Blender workshop room, desk, CRT, dictionary; floating 3D word props (WORDS, ENGLISH, NUMBERS); warm bulb only in B007",
-   "build_class": "3D-photoreal (REBUILD_PLAN); mix decision = photoreal still + JSON props for static shots",
-   "entrance_rule": {
-    "applies_to": "every word prop that comes out of the book or the computer",
-    "signal_type": "bounce",
-    "min_hops": 1,
-    "max_hops": 2,
-    "why": "Hadi 2026-12-09: \"bounce like one or two times... then resting, in a natural way\"; physical, not cartoonish"
-   },
-   "emphasis": "pulse on spoken mention (see story.emphasis_rule)"
+  "unit": {
+    "id": "U01",
+    "name": "Workshop opening (hook and teaching contract)",
+    "purpose": "Pose the question (how a language model turns words into numbers without losing meaning), set the scope (every word in English), and set the contract: we stop where an idea runs into trouble and the viewer tries the next move first.",
+    "serves_objective": "Gives the viewer the problem and their role before any answer appears.",
+    "theme_rules": {
+      "motion_style": "bouncy-physical: props drop in on a shallow arc, touch down and rebound once; exit by tipping edge-first away from the camera and withdrawing behind the tipping edge (from ChatGPT cues.json/motion-plan.json direction text)",
+      "entrance_ease": "bounce (single rebound)",
+      "camera": "static wide workshop with soft drifts; no cuts until the tray handoff",
+      "look": "photoreal Blender workshop room, desk, CRT, dictionary; floating 3D word props (WORDS, ENGLISH, NUMBERS); warm bulb only in B007",
+      "build_class": "3D-photoreal (REBUILD_PLAN); mix decision = photoreal still + JSON props for static shots",
+      "entrance_rule": {
+        "applies_to": "every word prop that comes out of the book or the computer",
+        "signal_type": "bounce",
+        "min_hops": 1,
+        "max_hops": 2,
+        "why": "Hadi 2026-12-09: \"bounce like one or two times... then resting, in a natural way\"; physical, not cartoonish"
+      },
+      "emphasis": "pulse on spoken mention (see story.emphasis_rule)"
+    },
+    "scope": "polish pass (0:00–9:23.833)",
+    "draft": "needs Hadi (purpose/theme wording); entrance_rule is Hadi's instruction of 2026-12-09",
+    "src_complete": true,
+    "visual": {
+      "nodes": []
+    },
+    "live_note": "unit nodes held off live: U1/U2 scored 95, taste changes go through in-video A/B"
   },
-  "scope": "polish pass (0:00–9:23.833)",
-  "draft": "needs Hadi (purpose/theme wording); entrance_rule is Hadi's instruction of 2026-12-09",
-  "src_complete": true,
-  "visual": {
-   "nodes": []
-  },
-  "live_note": "unit nodes held off live: U1/U2 scored 95, taste changes go through in-video A/B"
- },
- "scenes": [
-  {
-   "$include": "section-zero/scenes/U1-S1.json"
-  },
-  {
-   "$include": "section-zero/scenes/U1-S2.json"
-  },
-  {
-   "$include": "section-zero/scenes/U1-S3.json"
-  }
- ]
+  "scenes": [
+    {
+      "$include": "section-zero/scenes/U1-S1.json"
+    },
+    {
+      "$include": "section-zero/scenes/U1-S2.json"
+    },
+    {
+      "$include": "section-zero/scenes/U1-S3.json"
+    }
+  ]
 }

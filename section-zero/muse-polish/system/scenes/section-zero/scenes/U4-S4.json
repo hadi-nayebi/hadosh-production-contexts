@@ -1,416 +1,413 @@
 [
- {
-  "id": "U4-S4",
-  "pdf_unit": "U4",
-  "beats": [
-   {
-    "id": "B046",
-    "arc": "ARC-4",
-    "written": {
-     "narration": "To give purpose a direction of its own, we’d need a fourth number.",
-     "caption": "To give purpose a direction of its own, we'd need a fourth number."
-    },
-    "visual": {
-     "layers": [
+  {
+    "id": "U4-S4",
+    "pdf_unit": "U4",
+    "beats": [
       {
-       "layer": "b036-world",
-       "why": "LAYER-B046-1 (ARC-4): background/space = the shared B036-B045 3D room + tray, held unchanged; camera fixed, no move (style b046-050 rule 1 'camera fixed, flower held'; cut@292.5/296.5 same pose as B041-B045; ending.py:115-136 endframe static, enter() gated to B048 :135). No restyle/re-grade at the collection edge (B046.md HANDOFF collection-boundary row)."
+        "id": "B046",
+        "arc": "ARC-4",
+        "written": {
+          "narration": "To give purpose a direction of its own, we’d need a fourth number.",
+          "caption": "To give purpose a direction of its own, we'd need a fourth number."
+        },
+        "visual": {
+          "layers": [
+            {
+              "layer": "b036-world",
+              "why": "LAYER-B046-1 (ARC-4): background/space = the shared B036-B045 3D room + tray, held unchanged; camera fixed, no move (style b046-050 rule 1 'camera fixed, flower held'; cut@292.5/296.5 same pose as B041-B045; ending.py:115-136 endframe static, enter() gated to B048 :135). No restyle/re-grade at the collection edge (B046.md HANDOFF collection-boundary row)."
+            },
+            {
+              "layer": "b039-map-halo",
+              "why": "LAYER-B046-1: cream ray halos under the ink, held from B045 (same shared space, identity hand-off ending.py:88,130)."
+            },
+            {
+              "layer": "b039-map",
+              "why": "LAYER-B046-1: settled 13-ray flower + 13 Regular plates, houseboat+cutter selection state from EXEC-B042 held unchanged (cut 291.633-295.433 0 px change outside the bracket, B046.md EVENTS); 13 arrows kept (13-arrow rule); no boat pictures under the tags."
+            },
+            {
+              "layer": "b045-coords",
+              "why": "LAYER-B046-1: B045's tray-ink bracket [ size, history, speed ] continues unbroken through B046 at opacity 1 (ending.py:131-133 vis; b045-coords node ends 303.06823 = B046 end); the fourth-slot slide on the heard 'fourth' is LAYER-B046-2 (main asset), not this layer."
+            },
+            {
+              "layer": "b046-houseboat",
+              "why": "UPDF-APPLY-U04-B046 P16: home houseboat held on tray at B044/B045 position"
+            },
+            {
+              "layer": "b046-axis-size",
+              "why": "P16 teal size axis from houseboat corner"
+            },
+            {
+              "layer": "b046-axis-history",
+              "why": "P16 teal history axis from same corner"
+            },
+            {
+              "layer": "b046-axis-speed",
+              "why": "P16 teal speed axis up from same corner"
+            },
+            {
+              "layer": "b046-right-angles",
+              "why": "P16 right-angle marks at the corner"
+            },
+            {
+              "layer": "b046-coords-q",
+              "why": "P16 bracket opens fourth slot '[ size, history, speed, ? ]', orange '?', on 'fourth number'"
+            }
+          ],
+          "nodes": [],
+          "keep_legacy_picture": true,
+          "keep_reason": "W12 ASSET REUSE (Hadi 2026-12-19 15:22 reuse ruling): P16 is drawn by the existing film layers of this beat - b036-world 3D room/tray, b039-map flower + chips, b046-houseboat (assets/unit-04/asset-u04-houseboat-home/houseboat_home18.png), the three teal axis paths + right-angle marks + corner glow, and b046-coords-q (assets/cut-parity/b041-045/coords_ink_q.png) whose '?' crossfade +2.45..+2.85 s lands on 'fourth' (film-take onset 2.60). The W1 flattened P16 stills (w1-u4-b046-k0.jpg, w1-u4-b046-q.jpg) remade those pixels and are retired; asset line AB6 15:10: 'B046: all pieces exist'.",
+          "shot": {
+            "rig": "purpose",
+            "at_s": 0,
+            "duration_s": 3.487313,
+            "from": "table",
+            "to": "table"
+          }
+        },
+        "skeleton": {
+          "job": "UPDF-APPLY-U04-B046 row 11181",
+          "context": "plans/context/units/unit-04 panels_v5 p16 (Hadi stamp 2026-12-13 02:46 v4, art unchanged v5) + desc_v5.json",
+          "plan_ready": "yes",
+          "maturity": "built",
+          "next": "Noema review of the W1 build (review_queue)",
+          "built": "2026-12-19 W1 VIDEO BUILD: beat container from plans/context/units/unit-04-APPROVED-v7.pdf; see visual.nodes why/src"
+        },
+        "timing": {
+          "follow": {
+            "clip_id": "voice-b046",
+            "tail_s": 0.137313
+          }
+        },
+        "src": "plans/context/units/unit-04/TRANSCRIPT_LOCKED.md#B046",
+        "clips": [
+          {
+            "id": "voice-b046",
+            "asset": "ravi-b046",
+            "gain": 0.717,
+            "why": "B046 line, Ravi placeholder, SKEL-FIX-B046: new Ravi TTS take (speed 122, same final_script words, not time-stretched), clip at beat start shifted earlier so gap after B045 speech = 0.65 s. Gain = -1 dB rule.",
+            "voices": {
+              "hadi": null,
+              "ravi": "ravi-b046",
+              "previous": null
+            },
+            "at": 0,
+            "markers": [
+              {
+                "id": "B046.w01",
+                "word": "To",
+                "offset_s": 0
+              },
+              {
+                "id": "B046.w02",
+                "word": "give",
+                "offset_s": 0.1
+              },
+              {
+                "id": "B046.w03",
+                "word": "purpose",
+                "offset_s": 0.34
+              },
+              {
+                "id": "B046.w04",
+                "word": "a",
+                "offset_s": 0.8
+              },
+              {
+                "id": "B046.w05",
+                "word": "direction",
+                "offset_s": 0.96
+              },
+              {
+                "id": "B046.w06",
+                "word": "of",
+                "offset_s": 1.42
+              },
+              {
+                "id": "B046.w07",
+                "word": "its",
+                "offset_s": 1.52
+              },
+              {
+                "id": "B046.w08",
+                "word": "own,",
+                "offset_s": 1.7
+              },
+              {
+                "id": "B046.w09",
+                "word": "we’d",
+                "offset_s": 2.06
+              },
+              {
+                "id": "B046.w10",
+                "word": "need",
+                "offset_s": 2.26
+              },
+              {
+                "id": "B046.w11",
+                "word": "a",
+                "offset_s": 2.56
+              },
+              {
+                "id": "B046.w12",
+                "word": "fourth",
+                "offset_s": 2.76
+              },
+              {
+                "id": "B046.w13",
+                "word": "number.",
+                "offset_s": 3.06
+              }
+            ]
+          }
+        ]
       },
       {
-       "layer": "b039-map-halo",
-       "why": "LAYER-B046-1: cream ray halos under the ink, held from B045 (same shared space, identity hand-off ending.py:88,130)."
-      },
-      {
-       "layer": "b039-map",
-       "why": "LAYER-B046-1: settled 13-ray flower + 13 Regular plates, houseboat+cutter selection state from EXEC-B042 held unchanged (cut 291.633-295.433 0 px change outside the bracket, B046.md EVENTS); 13 arrows kept (13-arrow rule); no boat pictures under the tags."
-      },
-      {
-       "layer": "b045-coords",
-       "why": "LAYER-B046-1: B045's tray-ink bracket [ size, history, speed ] continues unbroken through B046 at opacity 1 (ending.py:131-133 vis; b045-coords node ends 303.06823 = B046 end); the fourth-slot slide on the heard 'fourth' is LAYER-B046-2 (main asset), not this layer."
-      },
-      {
-       "layer": "b046-houseboat",
-       "why": "UPDF-APPLY-U04-B046 P16: home houseboat held on tray at B044/B045 position"
-      },
-      {
-       "layer": "b046-axis-size",
-       "why": "P16 teal size axis from houseboat corner"
-      },
-      {
-       "layer": "b046-axis-history",
-       "why": "P16 teal history axis from same corner"
-      },
-      {
-       "layer": "b046-axis-speed",
-       "why": "P16 teal speed axis up from same corner"
-      },
-      {
-       "layer": "b046-right-angles",
-       "why": "P16 right-angle marks at the corner"
-      },
-      {
-       "layer": "b046-coords-q",
-       "why": "P16 bracket opens fourth slot '[ size, history, speed, ? ]', orange '?', on 'fourth number'"
+        "id": "B047",
+        "arc": "ARC-4",
+        "written": {
+          "narration": "Where could its arrow go? There’s no direction left in this room that’s perpendicular to all three.",
+          "caption": "Where could its arrow go? There's no direction left in this room that's perpendicular to all three."
+        },
+        "visual": {
+          "layers": [
+            {
+              "layer": "b036-world",
+              "why": "shared B036-B045 room + tray held unchanged, camera still (kept)"
+            },
+            {
+              "layer": "b039-map-halo",
+              "why": "cream ray halos held under the ink (kept)"
+            },
+            {
+              "layer": "b039-map",
+              "why": "settled 13-ray flower held, houseboat+cutter selection (kept)"
+            },
+            {
+              "layer": "b045-coords",
+              "why": "UPDF-APPLY-U04-B047 P17: bracket back to '[ size, history, speed ]' - the held b045-coords ink (node in b040-045.json, runs to B047 end 313.224) shows through again once B046's '[ ..., ? ]' overlay fades at the beat edge; no fourth slot exists in this room"
+            },
+            {
+              "layer": "b046-houseboat",
+              "why": "U4-FIX-0450 r3 (review U4-FIX-0450-r2 FAIL 76, major B046->B047 double exposure; R-CONTINUITY): same object held from B046"
+            },
+            {
+              "layer": "b046-axis-size",
+              "why": "U4-FIX-0450 r3 (review U4-FIX-0450-r2 FAIL 76, major B046->B047 double exposure; R-CONTINUITY): same object held from B046"
+            },
+            {
+              "layer": "b046-axis-history",
+              "why": "U4-FIX-0450 r3 (review U4-FIX-0450-r2 FAIL 76, major B046->B047 double exposure; R-CONTINUITY): same object held from B046"
+            },
+            {
+              "layer": "b046-axis-speed",
+              "why": "U4-FIX-0450 r3 (review U4-FIX-0450-r2 FAIL 76, major B046->B047 double exposure; R-CONTINUITY): same object held from B046"
+            },
+            {
+              "layer": "b046-right-angles",
+              "why": "U4-FIX-0450 r3 (review U4-FIX-0450-r2 FAIL 76, major B046->B047 double exposure; R-CONTINUITY): same object held from B046"
+            },
+            {
+              "layer": "b047-trial-1",
+              "why": "P17 dashed orange trial arrow between size and history, fades on 'perpendicular to all three'"
+            },
+            {
+              "layer": "b047-trial-2",
+              "why": "P17 dashed orange trial arrow between history and speed, fades on 'perpendicular to all three'"
+            },
+            {
+              "layer": "b047-trial-3",
+              "why": "P17 dashed orange trial arrow across the tray, fades on 'perpendicular to all three'"
+            }
+          ],
+          "camera": {
+            "track": [
+              {
+                "at": ["@B047", 0],
+                "pose": "inherited",
+                "hold": true,
+                "why": "LAYER-B047-3 camera layer verified 2026-12-14: camera fixed for all of B047 (no pan/tilt/zoom/dolly, no new pose; B048 turn starts only after B047), one static inherited pose key at beat entry with hold, never broken into parts; AUDIO-BASE-100 still pending (Hadi ears owed) so staging only, no live promotion. ATOM-B047-1-X: camera static for all of B047, one static pose key, pose inherited unchanged at B047 entry, hold/no interpolation and no camera-move key inside B047; flower/bracket held, camera still, '?' stays, B048 turn starts only after B047",
+                "src": "plans/context/B047.md STATE DECIDED camera (fixed, inherited settled flower pose held static) + plans/context/b046-050.style.md rules 1-2 (B046-B047 camera fixed; B048 only camera move) + approved Unit 4 PDF P17 same camera/layout as P16 (plans/context/units/unit-04/APPROVED.md) + plans/context/B047.md:24 (static/camera-still line :31, no-camera-move line :34) + plans/context/units/unit-04/TRANSCRIPT_LOCKED.md:20"
+              }
+            ]
+          },
+          "pulses": {
+            "rule": "LAYER-B047-4 (row 3160) pulses declaration: one pulse per spoken mention of an on-screen object, peak 20 ms before the stressed-syllable onset, >=0.5 s apart, never two at once; brighten/scale amount 0.10 attack 0.15 release 0.20. Word-anchored only ({beat B047, word_id, offset_s -0.02}): no peak second is stored, because plans/context/audio/onsets/B047.json was measured on a longer beat window than this compartment now holds, so onsets must be re-measured on the locked take at final audio lock and any entry then <0.5 s from a neighbouring cue dropped or merged. Declaration only on staging: AUDIO-BASE-100 still pending (Hadi ears owed 46354/19720/45051/34787), so no live promotion and no signal node wired from this row. No absolute film second stored; camera, layers, timing and picture unchanged.",
+            "src": "plans/context/B047.md UNIT anchor + approved Unit 4 PDF panel P17 (plans/context/units/unit-04/APPROVED.md; trial arrows, three teal axes + right-angle mark, bracket [ size, history, speed ]) + plans/context/B047.md aud.pulse_sync/handoff.in.question-mark-unpulsed (corner draw on 'perpendicular', no pulse on the undecided slot) + plans/context/b046-050.style.md rules 1-2 (B046-B047 nothing moves except bracket edge and corner axes, camera fixed) + plans/context/units/unit-04/TRANSCRIPT_LOCKED.md:20 (locked B047 wording) + plans/context/audio/onsets/B047.json (word ids only; onsets superseded, re-measure at audio lock)",
+            "mentions": [
+              {
+                "mention": "arrow",
+                "target": "b047-trial-1 + b047-trial-2 + b047-trial-3",
+                "word_id": "B047.w04",
+                "pulse": "none",
+                "why": "the three dashed orange trial arrows arriving staggered on 'Where could its arrow go?' ARE that mention's cue (P17 trial directions for a fourth arrow); a separate pulse would stack a second cue on the arrivals"
+              },
+              {
+                "mention": "direction",
+                "target": "b047-trial-1 + b047-trial-2 + b047-trial-3",
+                "word_id": "B047.w08",
+                "offset_s": -0.02,
+                "why": "'no direction left': the already-visible trial directions are what is being judged and found wanting, so they pulse once as a set on 'direction', before they fade on 'perpendicular to all three'"
+              },
+              {
+                "mention": "room",
+                "target": "b036-world",
+                "word_id": "B047.w12",
+                "pulse": "none",
+                "why": "'in this room' names the whole held room/tray frame, no single on-screen object; the static held picture is the point (camera fixed, style rule 1), so no room pulse"
+              },
+              {
+                "mention": "perpendicular",
+                "target": "b046-right-angles + b047-trial-1..3 (fade)",
+                "word_id": "B047.w14",
+                "pulse": "none",
+                "why": "the corner axis strokes drawing from 'perpendicular'-0.16 with the right-angle marks, and the trial arrows fading, ARE that mention's cue; a pulse peak at onset-20ms would sit 0.14 s from the draw start, under the >=0.5 s rule, so no second cue stacks on the draw | U4-STRETCH1 (c98870b6, Hadi 13:56 R-U4-NO-EXTRA): b047-corner removed (not in P17); the cue is the trial arrows fading against the P16/P17 right-angle marks already on the houseboat corner."
+              },
+              {
+                "mention": "all three",
+                "target": "b047-axis-size + b047-axis-history + b047-axis-speed",
+                "word_id": "B047.w17",
+                "offset_s": -0.02,
+                "why": "'perpendicular to all three': the three held teal axes pulse once together as the set a fourth direction would have to be perpendicular to, peak 20 ms before 'three'; verify >=0.5 s from the corner-draw cue on the locked take, else drop"
+              }
+            ]
+          },
+          "nodes": [],
+          "keep_legacy_picture": true,
+          "keep_reason": "W12 ASSET REUSE (Hadi 2026-12-19 15:22): P17 is drawn by the existing film layers - b036-world room/tray, b039-map, b047-houseboat (houseboat_home18.png), teal axis paths, right-angle marks, three dashed orange trial paths, b047-corner space3d, bracket b045-coords (coords_ink.png, held from B045). The W1 flattened P17 still (w1-u4-b047-k1.jpg) and the u4-b046-k0/-q hand-over copies remade those pixels and are retired. b047-trial-3 tip moved to the unit-04 compartment P17 geometry (688,612), above the subtitle band (REVIEW-11191).",
+          "shot": {
+            "rig": "purpose",
+            "at_s": 3.487313,
+            "duration_s": 5.574083,
+            "from": "table",
+            "to": "table"
+          }
+        },
+        "built": {
+          "job": "UPDF-APPLY-U04-B047 row 11191",
+          "source": "plans/context/units/unit-04 panels_v5 p17 (Hadi stamp 2026-12-13 02:46 v4, art unchanged v5) + desc_v5.json",
+          "maturity": "apply-picture",
+          "next": "VERIFY by a different worker vs P17"
+        },
+        "timing": {
+          "follow": {
+            "clip_id": "voice-b047",
+            "tail_s": -0.035917
+          }
+        },
+        "src": "plans/context/units/unit-04/TRANSCRIPT_LOCKED.md#B047",
+        "skeleton": {
+          "maturity": "built",
+          "built": "2026-12-19 W1 VIDEO BUILD: beat container from plans/context/units/unit-04-APPROVED-v7.pdf; see visual.nodes why/src",
+          "next": "Noema review of the W1 build (review_queue)"
+        },
+        "clips": [
+          {
+            "id": "voice-b047",
+            "asset": "ravi-b047",
+            "gain": 0.7621,
+            "why": "B047 line, Ravi placeholder, SKEL-FIX-B047: existing take kept (pace in band), clip shifted earlier by 4.640104 so onset (clip start + 0.266437 lead) = 305.403333, gap after B046 speech = 0.65 s. Gain = -1 dB rule.",
+            "voices": {
+              "hadi": null,
+              "ravi": "ravi-b047",
+              "previous": null
+            },
+            "at": 0.51,
+            "markers": [
+              {
+                "id": "B047.w01",
+                "word": "Where",
+                "offset_s": 0
+              },
+              {
+                "id": "B047.w02",
+                "word": "could",
+                "offset_s": 0.34
+              },
+              {
+                "id": "B047.w03",
+                "word": "its",
+                "offset_s": 0.54
+              },
+              {
+                "id": "B047.w04",
+                "word": "arrow",
+                "offset_s": 0.76
+              },
+              {
+                "id": "B047.w05",
+                "word": "go?",
+                "offset_s": 1.04
+              },
+              {
+                "id": "B047.w06",
+                "word": "There’s",
+                "offset_s": 1.5
+              },
+              {
+                "id": "B047.w07",
+                "word": "no",
+                "offset_s": 1.9
+              },
+              {
+                "id": "B047.w08",
+                "word": "direction",
+                "offset_s": 2.14
+              },
+              {
+                "id": "B047.w09",
+                "word": "left",
+                "offset_s": 2.62
+              },
+              {
+                "id": "B047.w10",
+                "word": "in",
+                "offset_s": 2.84
+              },
+              {
+                "id": "B047.w11",
+                "word": "this",
+                "offset_s": 2.92
+              },
+              {
+                "id": "B047.w12",
+                "word": "room",
+                "offset_s": 3.1
+              },
+              {
+                "id": "B047.w13",
+                "word": "that’s",
+                "offset_s": 3.32
+              },
+              {
+                "id": "B047.w14",
+                "word": "perpendicular",
+                "offset_s": 3.66
+              },
+              {
+                "id": "B047.w15",
+                "word": "to",
+                "offset_s": 4.38
+              },
+              {
+                "id": "B047.w16",
+                "word": "all",
+                "offset_s": 4.56
+              },
+              {
+                "id": "B047.w17",
+                "word": "three.",
+                "offset_s": 4.76
+              }
+            ]
+          }
+        ]
       }
-     ],
-     "nodes": [],
-     "keep_legacy_picture": true,
-     "keep_reason": "W12 ASSET REUSE (Hadi 2026-12-19 15:22 reuse ruling): P16 is drawn by the existing film layers of this beat - b036-world 3D room/tray, b039-map flower + chips, b046-houseboat (assets/unit-04/asset-u04-houseboat-home/houseboat_home18.png), the three teal axis paths + right-angle marks + corner glow, and b046-coords-q (assets/cut-parity/b041-045/coords_ink_q.png) whose '?' crossfade +2.45..+2.85 s lands on 'fourth' (film-take onset 2.60). The W1 flattened P16 stills (w1-u4-b046-k0.jpg, w1-u4-b046-q.jpg) remade those pixels and are retired; asset line AB6 15:10: 'B046: all pieces exist'.",
-     "shot": {
-      "rig": "purpose",
-      "at_s": 0.0,
-      "duration_s": 3.487313,
-      "from": "table",
-      "to": "table"
-     }
-    },
-    "skeleton": {
-     "job": "UPDF-APPLY-U04-B046 row 11181",
-     "context": "plans/context/units/unit-04 panels_v5 p16 (Hadi stamp 2026-12-13 02:46 v4, art unchanged v5) + desc_v5.json",
-     "plan_ready": "yes",
-     "maturity": "built",
-     "next": "Noema review of the W1 build (review_queue)",
-     "built": "2026-12-19 W1 VIDEO BUILD: beat container from plans/context/units/unit-04-APPROVED-v7.pdf; see visual.nodes why/src"
-    },
-    "timing": {
-     "follow": {
-      "clip_id": "voice-b046",
-      "tail_s": 0.137313
-     }
-    },
-    "src": "plans/context/units/unit-04/TRANSCRIPT_LOCKED.md#B046",
-    "clips": [
-     {
-      "id": "voice-b046",
-      "asset": "ravi-b046",
-      "gain": 0.717,
-      "why": "B046 line, Ravi placeholder, SKEL-FIX-B046: new Ravi TTS take (speed 122, same final_script words, not time-stretched), clip at beat start shifted earlier so gap after B045 speech = 0.65 s. Gain = -1 dB rule.",
-      "voices": {
-       "hadi": null,
-       "ravi": "ravi-b046",
-       "previous": null
-      },
-      "at": 0.0,
-      "markers": [
-       {
-        "id": "B046.w01",
-        "word": "To",
-        "offset_s": 0.0
-       },
-       {
-        "id": "B046.w02",
-        "word": "give",
-        "offset_s": 0.1
-       },
-       {
-        "id": "B046.w03",
-        "word": "purpose",
-        "offset_s": 0.34
-       },
-       {
-        "id": "B046.w04",
-        "word": "a",
-        "offset_s": 0.8
-       },
-       {
-        "id": "B046.w05",
-        "word": "direction",
-        "offset_s": 0.96
-       },
-       {
-        "id": "B046.w06",
-        "word": "of",
-        "offset_s": 1.42
-       },
-       {
-        "id": "B046.w07",
-        "word": "its",
-        "offset_s": 1.52
-       },
-       {
-        "id": "B046.w08",
-        "word": "own,",
-        "offset_s": 1.7
-       },
-       {
-        "id": "B046.w09",
-        "word": "we’d",
-        "offset_s": 2.06
-       },
-       {
-        "id": "B046.w10",
-        "word": "need",
-        "offset_s": 2.26
-       },
-       {
-        "id": "B046.w11",
-        "word": "a",
-        "offset_s": 2.56
-       },
-       {
-        "id": "B046.w12",
-        "word": "fourth",
-        "offset_s": 2.76
-       },
-       {
-        "id": "B046.w13",
-        "word": "number.",
-        "offset_s": 3.06
-       }
-      ]
-     }
-    ]
-   },
-   {
-    "id": "B047",
-    "arc": "ARC-4",
-    "written": {
-     "narration": "Where could its arrow go? There’s no direction left in this room that’s perpendicular to all three.",
-     "caption": "Where could its arrow go? There's no direction left in this room that's perpendicular to all three."
-    },
+    ],
+    "title": "A fourth number: no direction left in the room",
+    "src": "U4 APPROVED v7 p5-p6 P16-P17",
     "visual": {
-     "layers": [
-      {
-       "layer": "b036-world",
-       "why": "shared B036-B045 room + tray held unchanged, camera still (kept)"
-      },
-      {
-       "layer": "b039-map-halo",
-       "why": "cream ray halos held under the ink (kept)"
-      },
-      {
-       "layer": "b039-map",
-       "why": "settled 13-ray flower held, houseboat+cutter selection (kept)"
-      },
-      {
-       "layer": "b045-coords",
-       "why": "UPDF-APPLY-U04-B047 P17: bracket back to '[ size, history, speed ]' - the held b045-coords ink (node in b040-045.json, runs to B047 end 313.224) shows through again once B046's '[ ..., ? ]' overlay fades at the beat edge; no fourth slot exists in this room"
-      },
-      {
-       "layer": "b046-houseboat",
-       "why": "U4-FIX-0450 r3 (review U4-FIX-0450-r2 FAIL 76, major B046->B047 double exposure; R-CONTINUITY): same object held from B046"
-      },
-      {
-       "layer": "b046-axis-size",
-       "why": "U4-FIX-0450 r3 (review U4-FIX-0450-r2 FAIL 76, major B046->B047 double exposure; R-CONTINUITY): same object held from B046"
-      },
-      {
-       "layer": "b046-axis-history",
-       "why": "U4-FIX-0450 r3 (review U4-FIX-0450-r2 FAIL 76, major B046->B047 double exposure; R-CONTINUITY): same object held from B046"
-      },
-      {
-       "layer": "b046-axis-speed",
-       "why": "U4-FIX-0450 r3 (review U4-FIX-0450-r2 FAIL 76, major B046->B047 double exposure; R-CONTINUITY): same object held from B046"
-      },
-      {
-       "layer": "b046-right-angles",
-       "why": "U4-FIX-0450 r3 (review U4-FIX-0450-r2 FAIL 76, major B046->B047 double exposure; R-CONTINUITY): same object held from B046"
-      },
-      {
-       "layer": "b047-trial-1",
-       "why": "P17 dashed orange trial arrow between size and history, fades on 'perpendicular to all three'"
-      },
-      {
-       "layer": "b047-trial-2",
-       "why": "P17 dashed orange trial arrow between history and speed, fades on 'perpendicular to all three'"
-      },
-      {
-       "layer": "b047-trial-3",
-       "why": "P17 dashed orange trial arrow across the tray, fades on 'perpendicular to all three'"
-      }
-     ],
-     "camera": {
-      "track": [
-       {
-        "at": [
-         "@B047",
-         0
-        ],
-        "pose": "inherited",
-        "hold": true,
-        "why": "LAYER-B047-3 camera layer verified 2026-12-14: camera fixed for all of B047 (no pan/tilt/zoom/dolly, no new pose; B048 turn starts only after B047), one static inherited pose key at beat entry with hold, never broken into parts; AUDIO-BASE-100 still pending (Hadi ears owed) so staging only, no live promotion. ATOM-B047-1-X: camera static for all of B047, one static pose key, pose inherited unchanged at B047 entry, hold/no interpolation and no camera-move key inside B047; flower/bracket held, camera still, '?' stays, B048 turn starts only after B047",
-        "src": "plans/context/B047.md STATE DECIDED camera (fixed, inherited settled flower pose held static) + plans/context/b046-050.style.md rules 1-2 (B046-B047 camera fixed; B048 only camera move) + approved Unit 4 PDF P17 same camera/layout as P16 (plans/context/units/unit-04/APPROVED.md) + plans/context/B047.md:24 (static/camera-still line :31, no-camera-move line :34) + plans/context/units/unit-04/TRANSCRIPT_LOCKED.md:20"
-       }
-      ]
-     },
-     "pulses": {
-      "rule": "LAYER-B047-4 (row 3160) pulses declaration: one pulse per spoken mention of an on-screen object, peak 20 ms before the stressed-syllable onset, >=0.5 s apart, never two at once; brighten/scale amount 0.10 attack 0.15 release 0.20. Word-anchored only ({beat B047, word_id, offset_s -0.02}): no peak second is stored, because plans/context/audio/onsets/B047.json was measured on a longer beat window than this compartment now holds, so onsets must be re-measured on the locked take at final audio lock and any entry then <0.5 s from a neighbouring cue dropped or merged. Declaration only on staging: AUDIO-BASE-100 still pending (Hadi ears owed 46354/19720/45051/34787), so no live promotion and no signal node wired from this row. No absolute film second stored; camera, layers, timing and picture unchanged.",
-      "src": "plans/context/B047.md UNIT anchor + approved Unit 4 PDF panel P17 (plans/context/units/unit-04/APPROVED.md; trial arrows, three teal axes + right-angle mark, bracket [ size, history, speed ]) + plans/context/B047.md aud.pulse_sync/handoff.in.question-mark-unpulsed (corner draw on 'perpendicular', no pulse on the undecided slot) + plans/context/b046-050.style.md rules 1-2 (B046-B047 nothing moves except bracket edge and corner axes, camera fixed) + plans/context/units/unit-04/TRANSCRIPT_LOCKED.md:20 (locked B047 wording) + plans/context/audio/onsets/B047.json (word ids only; onsets superseded, re-measure at audio lock)",
-      "mentions": [
-       {
-        "mention": "arrow",
-        "target": "b047-trial-1 + b047-trial-2 + b047-trial-3",
-        "word_id": "B047.w04",
-        "pulse": "none",
-        "why": "the three dashed orange trial arrows arriving staggered on 'Where could its arrow go?' ARE that mention's cue (P17 trial directions for a fourth arrow); a separate pulse would stack a second cue on the arrivals"
-       },
-       {
-        "mention": "direction",
-        "target": "b047-trial-1 + b047-trial-2 + b047-trial-3",
-        "word_id": "B047.w08",
-        "offset_s": -0.02,
-        "why": "'no direction left': the already-visible trial directions are what is being judged and found wanting, so they pulse once as a set on 'direction', before they fade on 'perpendicular to all three'"
-       },
-       {
-        "mention": "room",
-        "target": "b036-world",
-        "word_id": "B047.w12",
-        "pulse": "none",
-        "why": "'in this room' names the whole held room/tray frame, no single on-screen object; the static held picture is the point (camera fixed, style rule 1), so no room pulse"
-       },
-       {
-        "mention": "perpendicular",
-        "target": "b046-right-angles + b047-trial-1..3 (fade)",
-        "word_id": "B047.w14",
-        "pulse": "none",
-        "why": "the corner axis strokes drawing from 'perpendicular'-0.16 with the right-angle marks, and the trial arrows fading, ARE that mention's cue; a pulse peak at onset-20ms would sit 0.14 s from the draw start, under the >=0.5 s rule, so no second cue stacks on the draw | U4-STRETCH1 (c98870b6, Hadi 13:56 R-U4-NO-EXTRA): b047-corner removed (not in P17); the cue is the trial arrows fading against the P16/P17 right-angle marks already on the houseboat corner."
-       },
-       {
-        "mention": "all three",
-        "target": "b047-axis-size + b047-axis-history + b047-axis-speed",
-        "word_id": "B047.w17",
-        "offset_s": -0.02,
-        "why": "'perpendicular to all three': the three held teal axes pulse once together as the set a fourth direction would have to be perpendicular to, peak 20 ms before 'three'; verify >=0.5 s from the corner-draw cue on the locked take, else drop"
-       }
-      ]
-     },
-     "nodes": [],
-     "keep_legacy_picture": true,
-     "keep_reason": "W12 ASSET REUSE (Hadi 2026-12-19 15:22): P17 is drawn by the existing film layers - b036-world room/tray, b039-map, b047-houseboat (houseboat_home18.png), teal axis paths, right-angle marks, three dashed orange trial paths, b047-corner space3d, bracket b045-coords (coords_ink.png, held from B045). The W1 flattened P17 still (w1-u4-b047-k1.jpg) and the u4-b046-k0/-q hand-over copies remade those pixels and are retired. b047-trial-3 tip moved to the unit-04 compartment P17 geometry (688,612), above the subtitle band (REVIEW-11191).",
-     "shot": {
-      "rig": "purpose",
-      "at_s": 3.487313,
-      "duration_s": 5.574083,
-      "from": "table",
-      "to": "table"
-     }
-    },
-    "built": {
-     "job": "UPDF-APPLY-U04-B047 row 11191",
-     "source": "plans/context/units/unit-04 panels_v5 p17 (Hadi stamp 2026-12-13 02:46 v4, art unchanged v5) + desc_v5.json",
-     "maturity": "apply-picture",
-     "next": "VERIFY by a different worker vs P17"
-    },
-    "timing": {
-     "follow": {
-      "clip_id": "voice-b047",
-      "tail_s": -0.035917
-     }
-    },
-    "src": "plans/context/units/unit-04/TRANSCRIPT_LOCKED.md#B047",
-    "skeleton": {
-     "maturity": "built",
-     "built": "2026-12-19 W1 VIDEO BUILD: beat container from plans/context/units/unit-04-APPROVED-v7.pdf; see visual.nodes why/src",
-     "next": "Noema review of the W1 build (review_queue)"
-    },
-    "clips": [
-     {
-      "id": "voice-b047",
-      "asset": "ravi-b047",
-      "gain": 0.7621,
-      "why": "B047 line, Ravi placeholder, SKEL-FIX-B047: existing take kept (pace in band), clip shifted earlier by 4.640104 so onset (clip start + 0.266437 lead) = 305.403333, gap after B046 speech = 0.65 s. Gain = -1 dB rule.",
-      "voices": {
-       "hadi": null,
-       "ravi": "ravi-b047",
-       "previous": null
-      },
-      "at": 0.51,
-      "markers": [
-       {
-        "id": "B047.w01",
-        "word": "Where",
-        "offset_s": 0.0
-       },
-       {
-        "id": "B047.w02",
-        "word": "could",
-        "offset_s": 0.34
-       },
-       {
-        "id": "B047.w03",
-        "word": "its",
-        "offset_s": 0.54
-       },
-       {
-        "id": "B047.w04",
-        "word": "arrow",
-        "offset_s": 0.76
-       },
-       {
-        "id": "B047.w05",
-        "word": "go?",
-        "offset_s": 1.04
-       },
-       {
-        "id": "B047.w06",
-        "word": "There’s",
-        "offset_s": 1.5
-       },
-       {
-        "id": "B047.w07",
-        "word": "no",
-        "offset_s": 1.9
-       },
-       {
-        "id": "B047.w08",
-        "word": "direction",
-        "offset_s": 2.14
-       },
-       {
-        "id": "B047.w09",
-        "word": "left",
-        "offset_s": 2.62
-       },
-       {
-        "id": "B047.w10",
-        "word": "in",
-        "offset_s": 2.84
-       },
-       {
-        "id": "B047.w11",
-        "word": "this",
-        "offset_s": 2.92
-       },
-       {
-        "id": "B047.w12",
-        "word": "room",
-        "offset_s": 3.1
-       },
-       {
-        "id": "B047.w13",
-        "word": "that’s",
-        "offset_s": 3.32
-       },
-       {
-        "id": "B047.w14",
-        "word": "perpendicular",
-        "offset_s": 3.66
-       },
-       {
-        "id": "B047.w15",
-        "word": "to",
-        "offset_s": 4.38
-       },
-       {
-        "id": "B047.w16",
-        "word": "all",
-        "offset_s": 4.56
-       },
-       {
-        "id": "B047.w17",
-        "word": "three.",
-        "offset_s": 4.76
-       }
-      ]
-     }
-    ]
-   }
-  ],
-  "title": "A fourth number: no direction left in the room",
-  "src": "U4 APPROVED v7 p5-p6 P16-P17",
-  "visual": {
-   "nodes": [],
-   "why_u4fix": "U4-FIX-0450 (Hadi 2026-12-20 04:04-04:12): scene-edge vignette swells, join glows at every beat join and edge washes removed (not in PDF or older U4; the U4-S5 edge wash made a 0.4 s dark dip at the B047->B048 join)"
+      "nodes": [],
+      "why_u4fix": "U4-FIX-0450 (Hadi 2026-12-20 04:04-04:12): scene-edge vignette swells, join glows at every beat join and edge washes removed (not in PDF or older U4; the U4-S5 edge wash made a 0.4 s dark dip at the B047->B048 join)"
+    }
   }
- }
 ]

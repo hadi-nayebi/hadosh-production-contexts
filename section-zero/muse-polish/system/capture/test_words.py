@@ -15,15 +15,40 @@ class WordTimingTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.film = scene_include.load(FILM)
-        cls.js = player(json.loads(FILM.read_text()))
+        entry = json.loads(FILM.read_text())
+        cls.js = player(entry)
         cls.beats = {b['id']: b for b in cls.film['beats'] if b.get('unit') in ('U01', 'U02', 'U03', 'U04')}
         cls.files = {}
-        for path in sorted((FILM.parent / 'section-zero/scenes').glob('*.json')):
-            for scene in json.loads(path.read_text()):
+        cls.units = [scene_include.resolve(mount['source'], FILM)
+                     for mount in entry['composition']['units']]
+        for source in cls.units:
+            for scene in source['scenes']:
                 for b in scene['beats']:
                     if b['id'] in cls.files:
                         raise ValueError('Duplicate beat ' + b['id'])
                     cls.files[b['id']] = b
+
+    def test_mounted_scene_order(self):
+        self.assertEqual([s['unit']['id'] for s in self.units], ['U01', 'U02', 'U03', 'U04'])
+        scenes = [scene for unit in self.units for scene in unit['scenes']]
+        self.assertEqual(len(scenes), 20)
+        self.assertTrue(all('$include' not in scene and scene['beats'] for scene in scenes))
+        self.assertEqual([s['id'] for s in scenes], [s['id'] for s in self.film['scenes'][:20]])
+        self.assertEqual(list(self.files), list(self.beats))
+
+    def test_independent_scene_files(self):
+        """In this cut each scene has one file and one mounting unit."""
+        paths = set()
+        mounts = json.loads(FILM.read_text())['composition']['units']
+        for mount, source in zip(mounts, self.units):
+            unit = json.loads((FILM.parent / mount['source']['$include']).read_text())
+            for entry, scene in zip(unit['scenes'], source['scenes'], strict=True):
+                path = (FILM.parent / entry['$include']).resolve()
+                self.assertNotIn(path, paths)
+                paths.add(path)
+                record, = json.loads(path.read_text())
+                self.assertEqual(record['id'], scene['id'])
+        self.assertEqual(len(paths), 20)
 
     def test_default_take_coverage(self):
         """The reference cut has 55 narrated clips and 951 words in 49 beats."""

@@ -1,1126 +1,952 @@
 [
- {
-  "id": "U2-S2",
-  "pdf_unit": "U2",
-  "beats": [
-   {
-    "id": "B012",
-    "title": "What the numbers tell us",
-    "purpose": "What the numbers tell us — final: approved U2 v5 P6",
-    "motifs": [],
-    "written": {
-     "narration": "But suppose you only had the numbers. What could they tell you about the meanings of the words?",
-     "caption": "But suppose you only had the numbers. What could they tell you about the meanings of the words?",
-     "on_screen_text": [
-      "2",
-      "4",
-      "8"
-     ],
-     "on_screen_text_note": "final: labels as on approved U2 v5 P6"
-    },
-    "visual": {
-     "notes": "Take away the vessels and plaques to leave the numbered line. Hold the bare 2, 4 and 8 through the question.",
-     "layers": [
+  {
+    "id": "U2-S2",
+    "pdf_unit": "U2",
+    "beats": [
       {
-       "layer": "teaching",
-       "why": "the plaques and vessels lift away on a clear slip, leaving the bare 2, 4, 8 on the line; a glint scans each numeral as the question is asked - final: approved U2 v5 P6"
-      }
-     ],
-     "keep_legacy_picture": true,
-     "keep_reason": "U2 v5 (plans/context/units/unit-02-APPROVED-v5.pdf, panels_v5) P6: boats and labels lift away, bare line with 2, 4, 8 holds through the question - staging frames 1715-1813 match.",
-     "shot": {
-      "rig": "ratios",
-      "at_s": 0.0,
-      "duration_s": 5.234,
-      "from": "overhead",
-      "to": "overhead"
-     }
-    },
-    "audio": {
-     "voice": "clean voice-only file(s), one per line: assets/opening/assets/numbers-only/voice-12.wav",
-     "music": "the real score (assets/audio/score/workshop-score.mp3); no stand-in beds",
-     "sfx": [],
-     "sfx_note": "no sound effects (Hadi, 2026-12-10)",
-     "clips": [
-      "voice-12"
-     ]
-    },
-    "status": "built in system (batch 3, section-zero-b001-015.json; awaiting Hadi review)",
-    "timing": {
-     "follow": {
-      "clip_id": "voice-12",
-      "tail_s": 0.623667
-     }
-    },
-    "src": "plans/context/units/unit-02/TRANSCRIPT_v1.md#B012",
-    "clips": [
-     {
-      "id": "voice-12",
-      "asset": "voice-12",
-      "gain": 0.8785,
-      "why": "Voices (J0196): Hadi take of unchanged wording (default, mixed mode); Ravi take length-matched ±3% for Ravi-only mode. B012 line. Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS. | row34693 AUDIO-VALIDATOR-17ERR-FIX: head silence trimmed (ravi sourceStart=0.119667, held hadi 0.099667; onset 0.060333 unchanged), ravi clip no longer starts 0.120s before B012.",
-      "voices": {
-       "hadi_held": {
-        "asset": "voice-12",
-        "sourceStart": 0.099667
-       },
-       "ravi": {
-        "asset": "ravi-b012",
-        "gain": 0.7328,
-        "fadeIn": 0.01,
-        "fadeOut": 0.02,
-        "fadeCurve": "linear",
-        "sourceStart": 0.119667
-       },
-       "previous": null
-      },
-      "voices_why": "Hadi 2026-12-11 02:32: iterated part plays Ravi until final clone swap",
-      "at": 0.060333,
-      "sourceStart": 0.099667,
-      "markers": [
-       {
-        "id": "B012.w01",
-        "word": "But",
-        "offset_s": -0.000333
-       },
-       {
-        "id": "B012.w02",
-        "word": "suppose",
-        "offset_s": 0.339667
-       },
-       {
-        "id": "B012.w03",
-        "word": "you",
-        "offset_s": 0.579667
-       },
-       {
-        "id": "B012.w04",
-        "word": "only",
-        "offset_s": 0.759667
-       },
-       {
-        "id": "B012.w05",
-        "word": "had",
-        "offset_s": 1.019667
-       },
-       {
-        "id": "B012.w06",
-        "word": "the",
-        "offset_s": 1.299667
-       },
-       {
-        "id": "B012.w07",
-        "word": "numbers.",
-        "offset_s": 1.399667
-       },
-       {
-        "id": "B012.w08",
-        "word": "What",
-        "offset_s": 2.259667
-       },
-       {
-        "id": "B012.w09",
-        "word": "could",
-        "offset_s": 2.379667
-       },
-       {
-        "id": "B012.w10",
-        "word": "they",
-        "offset_s": 2.499667
-       },
-       {
-        "id": "B012.w11",
-        "word": "tell",
-        "offset_s": 2.639667
-       },
-       {
-        "id": "B012.w12",
-        "word": "you",
-        "offset_s": 2.859667
-       },
-       {
-        "id": "B012.w13",
-        "word": "about",
-        "offset_s": 2.999667
-       },
-       {
-        "id": "B012.w14",
-        "word": "the",
-        "offset_s": 3.179667
-       },
-       {
-        "id": "B012.w15",
-        "word": "meanings",
-        "offset_s": 3.319667
-       },
-       {
-        "id": "B012.w16",
-        "word": "of",
-        "offset_s": 3.719667
-       },
-       {
-        "id": "B012.w17",
-        "word": "the",
-        "offset_s": 3.979667
-       },
-       {
-        "id": "B012.w18",
-        "word": "words?",
-        "offset_s": 4.059667
-       }
-      ]
-     }
-    ]
-   },
-   {
-    "id": "B013",
-    "title": "Twice a yacht?",
-    "purpose": "Twice a yacht? — final: approved U2 v5 P8-P9",
-    "motifs": [],
-    "written": {
-     "narration": "Look at four and eight. Eight is twice four. Was there anything in the word galleon that meant twice a yacht?",
-     "caption": "Look at four and eight. Eight is twice four. Was there anything in the word galleon that meant twice a yacht?",
-     "on_screen_text": [
-      "2",
-      "4",
-      "8",
-      "galleon",
-      "yacht"
-     ],
-     "on_screen_text_note": "final: labels as on approved U2 v5 P8-P9"
-    },
-    "visual": {
-     "notes": "Bring in the brass measuring pieces and let the span from four to eight read. Cue eight and four on their respective words, then bring yacht and galleon back into the comparison.",
-     "layers": [
-      {
-       "layer": "teaching",
-       "why": "a folding brass rule measures 0-4, unfolds to 0-8 (twice four); 4 and 8 glint on their words; the galleon card, then the yacht card, drop back in - final: approved U2 v5 P8-P9"
-      }
-     ],
-     "nodes": [
-      {
-       "id": "u2-twice-pulse-b013",
-       "type": "image",
-       "asset": "u02-twice-pulse-overlay",
-       "box": [
-        0,
-        0,
-        1280,
-        720
-       ],
-       "time": [
-        2.106,
-        2.756
-       ],
-       "tracks": {
-        "opacity": [
-         [
-          2.106,
-          0.0
-         ],
-         [
-          2.256,
-          1.0,
-          "smooth"
-         ],
-         [
-          2.706,
-          0.0,
-          "smooth"
-         ]
+        "id": "B012",
+        "title": "What the numbers tell us",
+        "purpose": "What the numbers tell us — final: approved U2 v5 P6",
+        "motifs": [],
+        "written": {
+          "narration": "But suppose you only had the numbers. What could they tell you about the meanings of the words?",
+          "caption": "But suppose you only had the numbers. What could they tell you about the meanings of the words?",
+          "on_screen_text": ["2", "4", "8"],
+          "on_screen_text_note": "final: labels as on approved U2 v5 P6"
+        },
+        "visual": {
+          "notes": "Take away the vessels and plaques to leave the numbered line. Hold the bare 2, 4 and 8 through the question.",
+          "layers": [
+            {
+              "layer": "teaching",
+              "why": "the plaques and vessels lift away on a clear slip, leaving the bare 2, 4, 8 on the line; a glint scans each numeral as the question is asked - final: approved U2 v5 P6"
+            }
+          ],
+          "keep_legacy_picture": true,
+          "keep_reason": "U2 v5 (plans/context/units/unit-02-APPROVED-v5.pdf, panels_v5) P6: boats and labels lift away, bare line with 2, 4, 8 holds through the question - staging frames 1715-1813 match.",
+          "shot": {
+            "rig": "ratios",
+            "at_s": 0,
+            "duration_s": 5.234,
+            "from": "overhead",
+            "to": "overhead"
+          }
+        },
+        "audio": {
+          "voice": "clean voice-only file(s), one per line: assets/opening/assets/numbers-only/voice-12.wav",
+          "music": "the real score (assets/audio/score/workshop-score.mp3); no stand-in beds",
+          "sfx": [],
+          "sfx_note": "no sound effects (Hadi, 2026-12-10)",
+          "clips": ["voice-12"]
+        },
+        "status": "built in system (batch 3, section-zero-b001-015.json; awaiting Hadi review)",
+        "timing": {
+          "follow": {
+            "clip_id": "voice-12",
+            "tail_s": 0.623667
+          }
+        },
+        "src": "plans/context/units/unit-02/TRANSCRIPT_v1.md#B012",
+        "clips": [
+          {
+            "id": "voice-12",
+            "asset": "voice-12",
+            "gain": 0.8785,
+            "why": "Voices (J0196): Hadi take of unchanged wording (default, mixed mode); Ravi take length-matched ±3% for Ravi-only mode. B012 line. Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS. | row34693 AUDIO-VALIDATOR-17ERR-FIX: head silence trimmed (ravi sourceStart=0.119667, held hadi 0.099667; onset 0.060333 unchanged), ravi clip no longer starts 0.120s before B012.",
+            "voices": {
+              "hadi_held": {
+                "asset": "voice-12",
+                "sourceStart": 0.099667
+              },
+              "ravi": {
+                "asset": "ravi-b012",
+                "gain": 0.7328,
+                "fadeIn": 0.01,
+                "fadeOut": 0.02,
+                "fadeCurve": "linear",
+                "sourceStart": 0.119667
+              },
+              "previous": null
+            },
+            "voices_why": "Hadi 2026-12-11 02:32: iterated part plays Ravi until final clone swap",
+            "at": 0.060333,
+            "sourceStart": 0.099667,
+            "markers": [
+              {
+                "id": "B012.w01",
+                "word": "But",
+                "offset_s": -0.000333
+              },
+              {
+                "id": "B012.w02",
+                "word": "suppose",
+                "offset_s": 0.339667
+              },
+              {
+                "id": "B012.w03",
+                "word": "you",
+                "offset_s": 0.579667
+              },
+              {
+                "id": "B012.w04",
+                "word": "only",
+                "offset_s": 0.759667
+              },
+              {
+                "id": "B012.w05",
+                "word": "had",
+                "offset_s": 1.019667
+              },
+              {
+                "id": "B012.w06",
+                "word": "the",
+                "offset_s": 1.299667
+              },
+              {
+                "id": "B012.w07",
+                "word": "numbers.",
+                "offset_s": 1.399667
+              },
+              {
+                "id": "B012.w08",
+                "word": "What",
+                "offset_s": 2.259667
+              },
+              {
+                "id": "B012.w09",
+                "word": "could",
+                "offset_s": 2.379667
+              },
+              {
+                "id": "B012.w10",
+                "word": "they",
+                "offset_s": 2.499667
+              },
+              {
+                "id": "B012.w11",
+                "word": "tell",
+                "offset_s": 2.639667
+              },
+              {
+                "id": "B012.w12",
+                "word": "you",
+                "offset_s": 2.859667
+              },
+              {
+                "id": "B012.w13",
+                "word": "about",
+                "offset_s": 2.999667
+              },
+              {
+                "id": "B012.w14",
+                "word": "the",
+                "offset_s": 3.179667
+              },
+              {
+                "id": "B012.w15",
+                "word": "meanings",
+                "offset_s": 3.319667
+              },
+              {
+                "id": "B012.w16",
+                "word": "of",
+                "offset_s": 3.719667
+              },
+              {
+                "id": "B012.w17",
+                "word": "the",
+                "offset_s": 3.979667
+              },
+              {
+                "id": "B012.w18",
+                "word": "words?",
+                "offset_s": 4.059667
+              }
+            ]
+          }
         ]
-       },
-       "why": "P8/P11/P13 brass glow + emphasis ticks behind the token, peak 2.256 = stressed \"twice\" onset -20 ms (W9 timing kept); asset line u02-twice-pulse-overlay replaces W9's glow/ticks paths.",
-       "src": "U2 v5 PDF P8-P14 via asset line (out/unit-02/REGISTRY.json, AB6 built, AR2 review-pass 15:21; W24 swap 2026-12-19)"
       },
       {
-       "id": "u2-twice-token-b013",
-       "type": "image",
-       "asset": "u02-twice-token",
-       "box": [
-        731.5,
-        493,
-        181,
-        47
-       ],
-       "origin": [
-        0.5,
-        1
-       ],
-       "time": [
-        1.8,
-        7.3
-       ],
-       "tracks": {
-        "opacity": [
-         [
-          1.8,
-          0.0
-         ],
-         [
-          2.05,
-          1.0,
-          "smooth"
-         ]
+        "id": "B013",
+        "title": "Twice a yacht?",
+        "purpose": "Twice a yacht? — final: approved U2 v5 P8-P9",
+        "motifs": [],
+        "written": {
+          "narration": "Look at four and eight. Eight is twice four. Was there anything in the word galleon that meant twice a yacht?",
+          "caption": "Look at four and eight. Eight is twice four. Was there anything in the word galleon that meant twice a yacht?",
+          "on_screen_text": ["2", "4", "8", "galleon", "yacht"],
+          "on_screen_text_note": "final: labels as on approved U2 v5 P8-P9"
+        },
+        "visual": {
+          "notes": "Bring in the brass measuring pieces and let the span from four to eight read. Cue eight and four on their respective words, then bring yacht and galleon back into the comparison.",
+          "layers": [
+            {
+              "layer": "teaching",
+              "why": "a folding brass rule measures 0-4, unfolds to 0-8 (twice four); 4 and 8 glint on their words; the galleon card, then the yacht card, drop back in - final: approved U2 v5 P8-P9"
+            }
+          ],
+          "nodes": [
+            {
+              "id": "u2-twice-pulse-b013",
+              "type": "image",
+              "asset": "u02-twice-pulse-overlay",
+              "box": [-731.5, -493, 1280, 720],
+              "time": [2.106, 2.756],
+              "tracks": {
+                "opacity": [
+                  [2.106, 0],
+                  [2.256, 1, "smooth"],
+                  [2.706, 0, "smooth"]
+                ]
+              },
+              "why": "P8/P11/P13 brass glow + emphasis ticks behind the token, peak 2.256 = stressed \"twice\" onset -20 ms (W9 timing kept); asset line u02-twice-pulse-overlay replaces W9's glow/ticks paths.",
+              "src": "U2 v5 PDF P8-P14 via asset line (out/unit-02/REGISTRY.json, AB6 built, AR2 review-pass 15:21; W24 swap 2026-12-19)",
+              "relative_to": "u2-twice-token-b013"
+            },
+            {
+              "id": "u2-twice-token-b013",
+              "type": "image",
+              "asset": "u02-twice-token",
+              "box": [731.5, 493, 181, 47],
+              "origin": [0.5, 1],
+              "time": [1.8, 7.3],
+              "tracks": {
+                "opacity": [
+                  [1.8, 0],
+                  [2.05, 1, "smooth"]
+                ],
+                "scale": [
+                  [2.106, 1],
+                  [2.256, 1.12, "smooth"],
+                  [2.606, 1, "smooth"]
+                ]
+              },
+              "why": "P8: token appears between 4 and 8 as the rule arm swings toward 8, pulses ~20 ms before stressed \"twice\" (w08 2.276); P9: stays, no pulse on \"meant twice a yacht\". plans/context/units/unit-02-APPROVED-v5.pdf P8-P14 + unit-02/desc_v5.json",
+              "src": "plans/context/units/unit-02-APPROVED-v5.pdf P8-P14 (APPROVED.md: quoted \"twice\" token on the number line between 4 and 8) | asset line u02-twice-token (PDF ink 20,54,40)"
+            }
+          ],
+          "keep_legacy_picture": true,
+          "keep_reason": "U2 v5 (plans/context/units/unit-02-APPROVED-v5.pdf, panels_v5) P8-P9: brass rule folds 0-4 then unfolds 0-8, yacht and galleon drop back over 4/8 - legacy matches (frames 1843-2027); the quoted \"twice\" token the PDF adds is built as beat nodes over it (gap U2-TWICE).",
+          "shot": {
+            "rig": "ratios",
+            "at_s": 5.234,
+            "duration_s": 7.3,
+            "from": "overhead",
+            "to": "overhead"
+          }
+        },
+        "audio": {
+          "voice": "clean voice-only file(s), one per line: assets/opening/assets/twice-four/voice-13.wav",
+          "music": "the real score (assets/audio/score/workshop-score.mp3); no stand-in beds",
+          "sfx": [],
+          "sfx_note": "no sound effects (Hadi, 2026-12-10)",
+          "clips": ["voice-13"]
+        },
+        "status": "built in system (batch 3, section-zero-b001-015.json; awaiting Hadi review)",
+        "timing": {
+          "follow": {
+            "clip_id": "voice-13",
+            "tail_s": 0.983667
+          }
+        },
+        "src": "plans/context/units/unit-02/TRANSCRIPT_v1.md#B013",
+        "clips": [
+          {
+            "id": "voice-13",
+            "asset": "fold-voice-13",
+            "why": "Voices (J0128): Hadi take of unchanged wording (default, mixed mode); Ravi take length-matched ±3% for Ravi-only mode. B013 Ravi placeholder take (tts speed 125, 5.13 syl/s), speech onset 60.218 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS.",
+            "gain": 0.8741,
+            "fadeIn": 0.01,
+            "fadeCurve": "linear",
+            "voices": {
+              "hadi_held": "fold-voice-13",
+              "ravi": {
+                "asset": "ravi-b013",
+                "gain": 0.7396,
+                "fadeIn": 0.01,
+                "fadeOut": 0.02,
+                "fadeCurve": "linear"
+              },
+              "previous": null
+            },
+            "voices_why": "Hadi 2026-12-11 02:32: iterated part plays Ravi until final clone swap",
+            "at": 0.706333,
+            "markers": [
+              {
+                "id": "B013.w01",
+                "word": "Look",
+                "offset_s": -0.000333
+              },
+              {
+                "id": "B013.w02",
+                "word": "at",
+                "offset_s": 0.069667
+              },
+              {
+                "id": "B013.w03",
+                "word": "four",
+                "offset_s": 0.169667
+              },
+              {
+                "id": "B013.w04",
+                "word": "and",
+                "offset_s": 0.429667
+              },
+              {
+                "id": "B013.w05",
+                "word": "eight.",
+                "offset_s": 0.669667
+              },
+              {
+                "id": "B013.w06",
+                "word": "Eight",
+                "offset_s": 1.349667
+              },
+              {
+                "id": "B013.w07",
+                "word": "is",
+                "offset_s": 1.349667
+              },
+              {
+                "id": "B013.w08",
+                "word": "twice",
+                "offset_s": 1.569667
+              },
+              {
+                "id": "B013.w09",
+                "word": "four.",
+                "offset_s": 1.849667
+              },
+              {
+                "id": "B013.w10",
+                "word": "Was",
+                "offset_s": 2.629667
+              },
+              {
+                "id": "B013.w11",
+                "word": "there",
+                "offset_s": 2.769667
+              },
+              {
+                "id": "B013.w12",
+                "word": "anything",
+                "offset_s": 2.909667
+              },
+              {
+                "id": "B013.w13",
+                "word": "in",
+                "offset_s": 3.169667
+              },
+              {
+                "id": "B013.w14",
+                "word": "the",
+                "offset_s": 3.429667
+              },
+              {
+                "id": "B013.w15",
+                "word": "word",
+                "offset_s": 3.469667
+              },
+              {
+                "id": "B013.w16",
+                "word": "galleon",
+                "offset_s": 3.609667
+              },
+              {
+                "id": "B013.w17",
+                "word": "that",
+                "offset_s": 4.189667
+              },
+              {
+                "id": "B013.w18",
+                "word": "meant",
+                "offset_s": 4.329667
+              },
+              {
+                "id": "B013.w19",
+                "word": "twice",
+                "offset_s": 4.509667
+              },
+              {
+                "id": "B013.w20",
+                "word": "a",
+                "offset_s": 4.969667
+              },
+              {
+                "id": "B013.w21",
+                "word": "yacht?",
+                "offset_s": 5.209667
+              }
+            ]
+          }
         ],
-        "scale": [
-         [
-          2.106,
-          1.0
-         ],
-         [
-          2.256,
-          1.12,
-          "smooth"
-         ],
-         [
-          2.606,
-          1.0,
-          "smooth"
-         ]
-        ]
-       },
-       "why": "P8: token appears between 4 and 8 as the rule arm swings toward 8, pulses ~20 ms before stressed \"twice\" (w08 2.276); P9: stays, no pulse on \"meant twice a yacht\". plans/context/units/unit-02-APPROVED-v5.pdf P8-P14 + unit-02/desc_v5.json",
-       "src": "plans/context/units/unit-02-APPROVED-v5.pdf P8-P14 (APPROVED.md: quoted \"twice\" token on the number line between 4 and 8) | asset line u02-twice-token (PDF ink 20,54,40)"
+        "signals": {
+          "pulse-4-b012-13": {
+            "type": "pulse",
+            "at": {
+              "beat": "B013",
+              "word_id": "B013.w03",
+              "offset_s": 0.0975
+            },
+            "amount": 0.1,
+            "attack": 0.15,
+            "release": 0.2,
+            "mention": "B013 \"Look at FOUR\" (B012 \"numbers\" firing removed: one pulse per mention, row 6035)",
+            "sync": "peak = at+attack = 60.4855 = onset - 20 ms. Plays Ravi take ravi-b013 (placeholder-ravi/voice-13.wav, clip at 60.2185) in both modes (voices has hadi_held, no hadi key). Onset = /f/ frication of FOUR on the waveform, 0.287 s in clip (>3 kHz share 0.24->0.51 at 0.2875, >=0.71 from 0.290) -> film 60.5055 (row 6124). Hadi take: re-measure on swap."
+          }
+        },
+        "hits": {
+          "pulse-8-b012-15": {
+            "word_id": "B013.w06",
+            "offset_s": -0.0735
+          }
+        }
+      },
+      {
+        "id": "B014",
+        "title": "Trade two labels",
+        "purpose": "Trade two labels — final: approved U2 v5 P10-P11",
+        "motifs": [],
+        "written": {
+          "narration": "Watch what happens if we trade two labels. Now a canoe is twice a yacht. Did we just discover something about canoes?",
+          "caption": "Watch what happens if we trade two labels. Now a canoe is twice a yacht. Did we just discover something about canoes?",
+          "on_screen_text": ["canoe", "yacht", "galleon", "2", "4", "8"],
+          "on_screen_text_note": "final: labels as on approved U2 v5 P10-P11"
+        },
+        "visual": {
+          "notes": "Exchange the canoe and galleon positions while the numeral ticks stay fixed. Keep yacht held above four and let the swapped comparison settle.",
+          "layers": [
+            {
+              "layer": "teaching",
+              "why": "the canoe card joins; canoe and galleon lift and trade places while the numbers stay put, so the canoe now sits over 8 - final: approved U2 v5 P10-P11"
+            }
+          ],
+          "nodes": [
+            {
+              "id": "u2-twice-pulse-b014",
+              "type": "image",
+              "asset": "u02-twice-pulse-overlay",
+              "box": [-731.5, -493, 1280, 720],
+              "time": [3.563, 4.213],
+              "tracks": {
+                "opacity": [
+                  [3.563, 0],
+                  [3.713, 1, "smooth"],
+                  [4.163, 0, "smooth"]
+                ]
+              },
+              "why": "P8/P11/P13 brass glow + emphasis ticks behind the token, peak 3.713 = stressed \"twice\" onset -20 ms (W9 timing kept); asset line u02-twice-pulse-overlay replaces W9's glow/ticks paths.",
+              "src": "U2 v5 PDF P8-P14 via asset line (out/unit-02/REGISTRY.json, AB6 built, AR2 review-pass 15:21; W24 swap 2026-12-19)",
+              "relative_to": "u2-twice-token-b014"
+            },
+            {
+              "id": "u2-twice-token-b014",
+              "type": "image",
+              "asset": "u02-twice-token",
+              "box": [731.5, 493, 181, 47],
+              "origin": [0.5, 1],
+              "time": [0, 8.133],
+              "tracks": {
+                "opacity": 1,
+                "scale": [
+                  [3.563, 1],
+                  [3.713, 1.12, "smooth"],
+                  [4.063, 1, "smooth"]
+                ]
+              },
+              "why": "P10/P11: token stays put while the labels trade; pulses once on \"Now a canoe is twice a yacht\" (w13 3.733). plans/context/units/unit-02-APPROVED-v5.pdf P8-P14 + unit-02/desc_v5.json",
+              "src": "plans/context/units/unit-02-APPROVED-v5.pdf P8-P14 (APPROVED.md: quoted \"twice\" token on the number line between 4 and 8) | asset line u02-twice-token (PDF ink 20,54,40)"
+            }
+          ],
+          "keep_legacy_picture": true,
+          "keep_reason": "U2 v5 (plans/context/units/unit-02-APPROVED-v5.pdf, panels_v5) P10-P11: labels trade (galleon over 2, canoe over 8) while numbers and rule stay - legacy matches (frames 2064-2269); token + its pulse on \"Now a canoe is twice a yacht\" built as beat nodes (U2-TWICE).",
+          "shot": {
+            "rig": "ratios",
+            "at_s": 12.534,
+            "duration_s": 8.133,
+            "from": "overhead",
+            "to": "overhead"
+          }
+        },
+        "audio": {
+          "voice": "clean voice-only file(s), one per line: assets/opening/assets/trade-labels/voice-14.wav",
+          "music": "the real score (assets/audio/score/workshop-score.mp3); no stand-in beds",
+          "sfx": [],
+          "sfx_note": "no sound effects (Hadi, 2026-12-10)",
+          "clips": ["voice-14"]
+        },
+        "status": "built in system (batch 3, section-zero-b001-015.json; awaiting Hadi review)",
+        "timing": {
+          "follow": {
+            "clip_id": "voice-14",
+            "tail_s": 0.92
+          }
+        },
+        "src": "plans/context/units/unit-02/TRANSCRIPT_v1.md#B014",
+        "clips": [
+          {
+            "id": "voice-14",
+            "asset": "swap-voice-14",
+            "why": "Voices (J0128): Hadi take of unchanged wording (default, mixed mode); Ravi take length-matched ±3% for Ravi-only mode. B014 Ravi placeholder take (tts speed 106, 5.06 syl/s), speech onset 67.099 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS.",
+            "gain": 0.8705,
+            "fadeIn": 0.01,
+            "fadeCurve": "linear",
+            "voices": {
+              "hadi_held": "swap-voice-14",
+              "ravi": {
+                "asset": "ravi-b014",
+                "gain": 0.77,
+                "fadeIn": 0.01,
+                "fadeOut": 0.02,
+                "fadeCurve": "linear"
+              },
+              "previous": null
+            },
+            "voices_why": "Hadi 2026-12-11 02:32: iterated part plays Ravi until final clone swap",
+            "at": 0.283,
+            "markers": [
+              {
+                "id": "B014.w01",
+                "word": "Watch",
+                "offset_s": 0
+              },
+              {
+                "id": "B014.w02",
+                "word": "what",
+                "offset_s": 0.29
+              },
+              {
+                "id": "B014.w03",
+                "word": "happens",
+                "offset_s": 0.43
+              },
+              {
+                "id": "B014.w04",
+                "word": "if",
+                "offset_s": 0.61
+              },
+              {
+                "id": "B014.w05",
+                "word": "we",
+                "offset_s": 0.89
+              },
+              {
+                "id": "B014.w06",
+                "word": "trade",
+                "offset_s": 0.99
+              },
+              {
+                "id": "B014.w07",
+                "word": "two",
+                "offset_s": 1.19
+              },
+              {
+                "id": "B014.w08",
+                "word": "labels.",
+                "offset_s": 1.59
+              },
+              {
+                "id": "B014.w09",
+                "word": "Now",
+                "offset_s": 2.55
+              },
+              {
+                "id": "B014.w10",
+                "word": "a",
+                "offset_s": 2.79
+              },
+              {
+                "id": "B014.w11",
+                "word": "canoe",
+                "offset_s": 2.81
+              },
+              {
+                "id": "B014.w12",
+                "word": "is",
+                "offset_s": 2.99
+              },
+              {
+                "id": "B014.w13",
+                "word": "twice",
+                "offset_s": 3.45
+              },
+              {
+                "id": "B014.w14",
+                "word": "a",
+                "offset_s": 3.71
+              },
+              {
+                "id": "B014.w15",
+                "word": "yacht.",
+                "offset_s": 4.03
+              },
+              {
+                "id": "B014.w16",
+                "word": "Did",
+                "offset_s": 4.87
+              },
+              {
+                "id": "B014.w17",
+                "word": "we",
+                "offset_s": 4.91
+              },
+              {
+                "id": "B014.w18",
+                "word": "just",
+                "offset_s": 5.03
+              },
+              {
+                "id": "B014.w19",
+                "word": "discover",
+                "offset_s": 5.19
+              },
+              {
+                "id": "B014.w20",
+                "word": "something",
+                "offset_s": 5.65
+              },
+              {
+                "id": "B014.w21",
+                "word": "about",
+                "offset_s": 6.05
+              },
+              {
+                "id": "B014.w22",
+                "word": "canoes?",
+                "offset_s": 6.31
+              }
+            ]
+          }
+        ],
+        "signals": {
+          "pulse-canoe-b014": {
+            "type": "pulse",
+            "at": {
+              "beat": "B014",
+              "word_id": "B014.w22",
+              "offset_s": 0.1677
+            },
+            "amount": 0.1,
+            "attack": 0.15,
+            "release": 0.2,
+            "mention": "B014 \"about caNOES?\" (stress on 2nd syllable)",
+            "sync": "peak = at+attack = 73.5727 = onset - 20 ms. Plays Ravi take ravi-b014 (placeholder-ravi/voice-14.wav, clip at 67.0987) in both modes. Onset = nasal /n/ of NOES on the waveform, 6.494 s in clip (/k/ burst 6.448, schwa to 6.492, <400 Hz share >=0.88 from 6.4975, vowel ~6.613) -> film 73.5927 (row 6124). Hadi take: re-measure on swap."
+          }
+        }
+      },
+      {
+        "id": "B015",
+        "title": "Anything over eight",
+        "purpose": "Anything over eight — final: approved U2 v5 P12-P14",
+        "motifs": [],
+        "written": {
+          "narration": "We could give anything twice yacht's number by putting its name over eight. That \"twice\" belongs to the numbers, not to the words. The arithmetic relationship was there before we put a single word on the line.",
+          "caption": "We could give anything twice yacht's number by putting its name over eight. That \"twice\" belongs to the numbers, not to the words. The arithmetic relationship was there before we put a single word on the line.",
+          "on_screen_text": ["galleon", "yacht", "anything", "2", "4", "8"],
+          "on_screen_text_note": "final: labels as on approved U2 v5 P12-P14"
+        },
+        "visual": {
+          "notes": "The marker over eight becomes “anything.” The vessel labels clear and the brass span and numbers can be read on their own.",
+          "layers": [
+            {
+              "layer": "teaching",
+              "why": "a setting tool swaps the canoe label for \"anything\" over 8; the brass rule glints 0-4 and 4-8; the cards clear, leaving the rule and numbers - final: approved U2 v5 P12-P14"
+            }
+          ],
+          "nodes": [
+            {
+              "id": "u2-twice-pulse-b015",
+              "type": "image",
+              "asset": "u02-twice-pulse-overlay",
+              "box": [-731.5, -493, 1280, 720],
+              "time": [4.422, 5.072],
+              "tracks": {
+                "opacity": [
+                  [4.422, 0],
+                  [4.572, 1, "smooth"],
+                  [5.022, 0, "smooth"]
+                ]
+              },
+              "why": "P8/P11/P13 brass glow + emphasis ticks behind the token, peak 4.572 = stressed \"twice\" onset -20 ms (W9 timing kept); asset line u02-twice-pulse-overlay replaces W9's glow/ticks paths.",
+              "src": "U2 v5 PDF P8-P14 via asset line (out/unit-02/REGISTRY.json, AB6 built, AR2 review-pass 15:21; W24 swap 2026-12-19)",
+              "relative_to": "u2-twice-token-b015"
+            },
+            {
+              "id": "u2-twice-token-b015",
+              "type": "image",
+              "asset": "u02-twice-token",
+              "box": [731.5, 493, 181, 47],
+              "origin": [0.5, 1],
+              "time": [0, 14.471],
+              "tracks": {
+                "opacity": 1,
+                "scale": [
+                  [4.422, 1],
+                  [4.572, 1.12, "smooth"],
+                  [4.922, 1, "smooth"]
+                ]
+              },
+              "why": "P12: token stays while \"anything\" is set over 8; P13: pulses on \"That twice belongs to the numbers\" (w15 4.592); P14: holds through the line. plans/context/units/unit-02-APPROVED-v5.pdf P8-P14 + unit-02/desc_v5.json",
+              "src": "plans/context/units/unit-02-APPROVED-v5.pdf P8-P14 (APPROVED.md: quoted \"twice\" token on the number line between 4 and 8) | asset line u02-twice-token (PDF ink 20,54,40)"
+            },
+            {
+              "id": "u2-twice-link-b015",
+              "type": "image",
+              "asset": "u02-twice-link-overlay",
+              "box": [0, 0, 1280, 720],
+              "time": [4.45, 14.471],
+              "tracks": {
+                "revealRight": [
+                  [4.45, 0.5125],
+                  [5.05, 0.773, "smooth"]
+                ]
+              },
+              "why": "P13/P14: ink link 4->8 reveals left-to-right under the numerals on \"That twice belongs to the numbers\" (same window 4.45-5.05 as W9's drawn path; link x 656-989 of 1280 -> revealRight 0.5125-0.773), holds through P14. Asset line u02-twice-link-overlay replaces the hand path.",
+              "src": "U2 v5 PDF P8-P14 via asset line (out/unit-02/REGISTRY.json, AB6 built, AR2 review-pass 15:21; W24 swap 2026-12-19)"
+            }
+          ],
+          "keep_legacy_picture": true,
+          "keep_reason": "U2 v5 (plans/context/units/unit-02-APPROVED-v5.pdf, panels_v5) P12-P14: setting tool lowers \"anything\" over 8, cards then clear leaving rule and numbers - legacy matches (frames 2323-2688); token pulse + 4->8 ink link built as beat nodes (U2-TWICE). Not matched: P13 slight dim of the word cards (legacy station nodes, not changed).",
+          "shot": {
+            "rig": "ratios",
+            "at_s": 20.667,
+            "duration_s": 14.4708,
+            "from": "overhead",
+            "to": "overhead"
+          }
+        },
+        "audio": {
+          "voice": "clean voice-only file(s), one per line: assets/opening/assets/arithmetic-first/voice-15.wav",
+          "music": "the real score (assets/audio/score/workshop-score.mp3); no stand-in beds",
+          "sfx": [],
+          "sfx_note": "no sound effects (Hadi, 2026-12-10)",
+          "clips": ["voice-15"]
+        },
+        "status": "built in system (batch 3, section-zero-b001-015.json; awaiting Hadi review)",
+        "timing": {
+          "follow": {
+            "clip_id": "voice-15",
+            "tail_s": 2.4287
+          }
+        },
+        "src": "plans/context/units/unit-02/TRANSCRIPT_v1.md#B015",
+        "clips": [
+          {
+            "id": "voice-15",
+            "asset": "ravi-b015",
+            "gain": 1.1092,
+            "fadeIn": 0.01,
+            "fadeOut": 0.02,
+            "fadeCurve": "linear",
+            "why": "B015 Ravi placeholder take of the LOCKED Unit 2 wording incl. restored arithmetic sentence (TX-B015-ARITH row 8954, 2026-12-13; tts speed 100, 52 syl, pace 5.253 syl/s speech-only -35dB d=0.05, 11.9525 s, not time-stretched, ASR word-for-word match faster-whisper small.en), speech onset 75.037 kept, later beats +6.0038 s. Gain -1.2 dB so the mix peaks below -1 dBFS. Voices: wording locked, Ravi take only until a Hadi clone of this wording exists (clone owed). src: plans/context/units/unit-02/TRANSCRIPT_v1.md:12 (Hadi locked 2026-12-12 19:19 EST).",
+            "voices": {
+              "hadi": null,
+              "ravi": "ravi-b015",
+              "previous": null
+            },
+            "at": 0.0921,
+            "markers": [
+              {
+                "id": "B015.w01",
+                "word": "We",
+                "offset_s": -0.0001
+              },
+              {
+                "id": "B015.w02",
+                "word": "could",
+                "offset_s": 0.1599
+              },
+              {
+                "id": "B015.w03",
+                "word": "give",
+                "offset_s": 0.2999
+              },
+              {
+                "id": "B015.w04",
+                "word": "anything",
+                "offset_s": 0.4799
+              },
+              {
+                "id": "B015.w05",
+                "word": "twice",
+                "offset_s": 0.8199
+              },
+              {
+                "id": "B015.w06",
+                "word": "yacht's",
+                "offset_s": 1.3199
+              },
+              {
+                "id": "B015.w07",
+                "word": "number",
+                "offset_s": 1.9599
+              },
+              {
+                "id": "B015.w08",
+                "word": "by",
+                "offset_s": 2.1999
+              },
+              {
+                "id": "B015.w09",
+                "word": "putting",
+                "offset_s": 2.4799
+              },
+              {
+                "id": "B015.w10",
+                "word": "its",
+                "offset_s": 2.7999
+              },
+              {
+                "id": "B015.w11",
+                "word": "name",
+                "offset_s": 3.0199
+              },
+              {
+                "id": "B015.w12",
+                "word": "over",
+                "offset_s": 3.1999
+              },
+              {
+                "id": "B015.w13",
+                "word": "eight.",
+                "offset_s": 3.4799
+              },
+              {
+                "id": "B015.w14",
+                "word": "That",
+                "offset_s": 4.2199
+              },
+              {
+                "id": "B015.w15",
+                "word": "\"twice\"",
+                "offset_s": 4.4999
+              },
+              {
+                "id": "B015.w16",
+                "word": "belongs",
+                "offset_s": 4.9999
+              },
+              {
+                "id": "B015.w17",
+                "word": "to",
+                "offset_s": 5.5999
+              },
+              {
+                "id": "B015.w18",
+                "word": "the",
+                "offset_s": 5.8999
+              },
+              {
+                "id": "B015.w19",
+                "word": "numbers,",
+                "offset_s": 5.9999
+              },
+              {
+                "id": "B015.w20",
+                "word": "not",
+                "offset_s": 6.3799
+              },
+              {
+                "id": "B015.w21",
+                "word": "to",
+                "offset_s": 6.6999
+              },
+              {
+                "id": "B015.w22",
+                "word": "the",
+                "offset_s": 6.9399
+              },
+              {
+                "id": "B015.w23",
+                "word": "words.",
+                "offset_s": 7.0399
+              },
+              {
+                "id": "B015.w24",
+                "word": "The",
+                "offset_s": 7.7999
+              },
+              {
+                "id": "B015.w25",
+                "word": "arithmetic",
+                "offset_s": 8.0799
+              },
+              {
+                "id": "B015.w26",
+                "word": "relationship",
+                "offset_s": 8.3799
+              },
+              {
+                "id": "B015.w27",
+                "word": "was",
+                "offset_s": 9.1599
+              },
+              {
+                "id": "B015.w28",
+                "word": "there",
+                "offset_s": 9.4399
+              },
+              {
+                "id": "B015.w29",
+                "word": "before",
+                "offset_s": 9.6399
+              },
+              {
+                "id": "B015.w30",
+                "word": "we",
+                "offset_s": 10.0399
+              },
+              {
+                "id": "B015.w31",
+                "word": "put",
+                "offset_s": 10.3999
+              },
+              {
+                "id": "B015.w32",
+                "word": "a",
+                "offset_s": 10.5199
+              },
+              {
+                "id": "B015.w33",
+                "word": "single",
+                "offset_s": 10.6399
+              },
+              {
+                "id": "B015.w34",
+                "word": "word",
+                "offset_s": 10.9599
+              },
+              {
+                "id": "B015.w35",
+                "word": "on",
+                "offset_s": 11.3199
+              },
+              {
+                "id": "B015.w36",
+                "word": "the",
+                "offset_s": 11.4999
+              },
+              {
+                "id": "B015.w37",
+                "word": "line.",
+                "offset_s": 11.5999
+              }
+            ]
+          }
+        ],
+        "hits": {
+          "pulse-8-b012-15": {
+            "word_id": "B015.w13",
+            "offset_s": 0.1001
+          }
+        }
       }
-     ],
-     "keep_legacy_picture": true,
-     "keep_reason": "U2 v5 (plans/context/units/unit-02-APPROVED-v5.pdf, panels_v5) P8-P9: brass rule folds 0-4 then unfolds 0-8, yacht and galleon drop back over 4/8 - legacy matches (frames 1843-2027); the quoted \"twice\" token the PDF adds is built as beat nodes over it (gap U2-TWICE).",
-     "shot": {
-      "rig": "ratios",
-      "at_s": 5.234,
-      "duration_s": 7.3,
-      "from": "overhead",
-      "to": "overhead"
-     }
-    },
-    "audio": {
-     "voice": "clean voice-only file(s), one per line: assets/opening/assets/twice-four/voice-13.wav",
-     "music": "the real score (assets/audio/score/workshop-score.mp3); no stand-in beds",
-     "sfx": [],
-     "sfx_note": "no sound effects (Hadi, 2026-12-10)",
-     "clips": [
-      "voice-13"
-     ]
-    },
-    "status": "built in system (batch 3, section-zero-b001-015.json; awaiting Hadi review)",
-    "timing": {
-     "follow": {
-      "clip_id": "voice-13",
-      "tail_s": 0.983667
-     }
-    },
-    "src": "plans/context/units/unit-02/TRANSCRIPT_v1.md#B013",
-    "clips": [
-     {
-      "id": "voice-13",
-      "asset": "fold-voice-13",
-      "why": "Voices (J0128): Hadi take of unchanged wording (default, mixed mode); Ravi take length-matched ±3% for Ravi-only mode. B013 Ravi placeholder take (tts speed 125, 5.13 syl/s), speech onset 60.218 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS.",
-      "gain": 0.8741,
-      "fadeIn": 0.01,
-      "fadeCurve": "linear",
-      "voices": {
-       "hadi_held": "fold-voice-13",
-       "ravi": {
-        "asset": "ravi-b013",
-        "gain": 0.7396,
-        "fadeIn": 0.01,
-        "fadeOut": 0.02,
-        "fadeCurve": "linear"
-       },
-       "previous": null
-      },
-      "voices_why": "Hadi 2026-12-11 02:32: iterated part plays Ravi until final clone swap",
-      "at": 0.706333,
-      "markers": [
-       {
-        "id": "B013.w01",
-        "word": "Look",
-        "offset_s": -0.000333
-       },
-       {
-        "id": "B013.w02",
-        "word": "at",
-        "offset_s": 0.069667
-       },
-       {
-        "id": "B013.w03",
-        "word": "four",
-        "offset_s": 0.169667
-       },
-       {
-        "id": "B013.w04",
-        "word": "and",
-        "offset_s": 0.429667
-       },
-       {
-        "id": "B013.w05",
-        "word": "eight.",
-        "offset_s": 0.669667
-       },
-       {
-        "id": "B013.w06",
-        "word": "Eight",
-        "offset_s": 1.349667
-       },
-       {
-        "id": "B013.w07",
-        "word": "is",
-        "offset_s": 1.349667
-       },
-       {
-        "id": "B013.w08",
-        "word": "twice",
-        "offset_s": 1.569667
-       },
-       {
-        "id": "B013.w09",
-        "word": "four.",
-        "offset_s": 1.849667
-       },
-       {
-        "id": "B013.w10",
-        "word": "Was",
-        "offset_s": 2.629667
-       },
-       {
-        "id": "B013.w11",
-        "word": "there",
-        "offset_s": 2.769667
-       },
-       {
-        "id": "B013.w12",
-        "word": "anything",
-        "offset_s": 2.909667
-       },
-       {
-        "id": "B013.w13",
-        "word": "in",
-        "offset_s": 3.169667
-       },
-       {
-        "id": "B013.w14",
-        "word": "the",
-        "offset_s": 3.429667
-       },
-       {
-        "id": "B013.w15",
-        "word": "word",
-        "offset_s": 3.469667
-       },
-       {
-        "id": "B013.w16",
-        "word": "galleon",
-        "offset_s": 3.609667
-       },
-       {
-        "id": "B013.w17",
-        "word": "that",
-        "offset_s": 4.189667
-       },
-       {
-        "id": "B013.w18",
-        "word": "meant",
-        "offset_s": 4.329667
-       },
-       {
-        "id": "B013.w19",
-        "word": "twice",
-        "offset_s": 4.509667
-       },
-       {
-        "id": "B013.w20",
-        "word": "a",
-        "offset_s": 4.969667
-       },
-       {
-        "id": "B013.w21",
-        "word": "yacht?",
-        "offset_s": 5.209667
-       }
-      ]
-     }
     ],
-    "signals": {
-     "pulse-4-b012-13": {
-      "type": "pulse",
-      "at": {
-       "beat": "B013",
-       "word_id": "B013.w03",
-       "offset_s": 0.0975
-      },
-      "amount": 0.1,
-      "attack": 0.15,
-      "release": 0.2,
-      "mention": "B013 \"Look at FOUR\" (B012 \"numbers\" firing removed: one pulse per mention, row 6035)",
-      "sync": "peak = at+attack = 60.4855 = onset - 20 ms. Plays Ravi take ravi-b013 (placeholder-ravi/voice-13.wav, clip at 60.2185) in both modes (voices has hadi_held, no hadi key). Onset = /f/ frication of FOUR on the waveform, 0.287 s in clip (>3 kHz share 0.24->0.51 at 0.2875, >=0.71 from 0.290) -> film 60.5055 (row 6124). Hadi take: re-measure on swap."
-     }
-    },
-    "hits": {
-     "pulse-8-b012-15": {
-      "word_id": "B013.w06",
-      "offset_s": -0.0735
-     }
-    }
-   },
-   {
-    "id": "B014",
-    "title": "Trade two labels",
-    "purpose": "Trade two labels — final: approved U2 v5 P10-P11",
-    "motifs": [],
-    "written": {
-     "narration": "Watch what happens if we trade two labels. Now a canoe is twice a yacht. Did we just discover something about canoes?",
-     "caption": "Watch what happens if we trade two labels. Now a canoe is twice a yacht. Did we just discover something about canoes?",
-     "on_screen_text": [
-      "canoe",
-      "yacht",
-      "galleon",
-      "2",
-      "4",
-      "8"
-     ],
-     "on_screen_text_note": "final: labels as on approved U2 v5 P10-P11"
-    },
+    "title": "Only the numbers: \"twice\" belongs to the numbers, not the words",
+    "src": "U2 APPROVED v5 p3-p4 P6-P14",
     "visual": {
-     "notes": "Exchange the canoe and galleon positions while the numeral ticks stay fixed. Keep yacht held above four and let the swapped comparison settle.",
-     "layers": [
-      {
-       "layer": "teaching",
-       "why": "the canoe card joins; canoe and galleon lift and trade places while the numbers stay put, so the canoe now sits over 8 - final: approved U2 v5 P10-P11"
-      }
-     ],
-     "nodes": [
-      {
-       "id": "u2-twice-pulse-b014",
-       "type": "image",
-       "asset": "u02-twice-pulse-overlay",
-       "box": [
-        0,
-        0,
-        1280,
-        720
-       ],
-       "time": [
-        3.563,
-        4.213
-       ],
-       "tracks": {
-        "opacity": [
-         [
-          3.563,
-          0.0
-         ],
-         [
-          3.713,
-          1.0,
-          "smooth"
-         ],
-         [
-          4.163,
-          0.0,
-          "smooth"
-         ]
-        ]
-       },
-       "why": "P8/P11/P13 brass glow + emphasis ticks behind the token, peak 3.713 = stressed \"twice\" onset -20 ms (W9 timing kept); asset line u02-twice-pulse-overlay replaces W9's glow/ticks paths.",
-       "src": "U2 v5 PDF P8-P14 via asset line (out/unit-02/REGISTRY.json, AB6 built, AR2 review-pass 15:21; W24 swap 2026-12-19)"
-      },
-      {
-       "id": "u2-twice-token-b014",
-       "type": "image",
-       "asset": "u02-twice-token",
-       "box": [
-        731.5,
-        493,
-        181,
-        47
-       ],
-       "origin": [
-        0.5,
-        1
-       ],
-       "time": [
-        0.0,
-        8.133
-       ],
-       "tracks": {
-        "opacity": 1.0,
-        "scale": [
-         [
-          3.563,
-          1.0
-         ],
-         [
-          3.713,
-          1.12,
-          "smooth"
-         ],
-         [
-          4.063,
-          1.0,
-          "smooth"
-         ]
-        ]
-       },
-       "why": "P10/P11: token stays put while the labels trade; pulses once on \"Now a canoe is twice a yacht\" (w13 3.733). plans/context/units/unit-02-APPROVED-v5.pdf P8-P14 + unit-02/desc_v5.json",
-       "src": "plans/context/units/unit-02-APPROVED-v5.pdf P8-P14 (APPROVED.md: quoted \"twice\" token on the number line between 4 and 8) | asset line u02-twice-token (PDF ink 20,54,40)"
-      }
-     ],
-     "keep_legacy_picture": true,
-     "keep_reason": "U2 v5 (plans/context/units/unit-02-APPROVED-v5.pdf, panels_v5) P10-P11: labels trade (galleon over 2, canoe over 8) while numbers and rule stay - legacy matches (frames 2064-2269); token + its pulse on \"Now a canoe is twice a yacht\" built as beat nodes (U2-TWICE).",
-     "shot": {
-      "rig": "ratios",
-      "at_s": 12.534,
-      "duration_s": 8.133,
-      "from": "overhead",
-      "to": "overhead"
-     }
+      "nodes": []
     },
-    "audio": {
-     "voice": "clean voice-only file(s), one per line: assets/opening/assets/trade-labels/voice-14.wav",
-     "music": "the real score (assets/audio/score/workshop-score.mp3); no stand-in beds",
-     "sfx": [],
-     "sfx_note": "no sound effects (Hadi, 2026-12-10)",
-     "clips": [
-      "voice-14"
-     ]
-    },
-    "status": "built in system (batch 3, section-zero-b001-015.json; awaiting Hadi review)",
-    "timing": {
-     "follow": {
-      "clip_id": "voice-14",
-      "tail_s": 0.92
-     }
-    },
-    "src": "plans/context/units/unit-02/TRANSCRIPT_v1.md#B014",
-    "clips": [
-     {
-      "id": "voice-14",
-      "asset": "swap-voice-14",
-      "why": "Voices (J0128): Hadi take of unchanged wording (default, mixed mode); Ravi take length-matched ±3% for Ravi-only mode. B014 Ravi placeholder take (tts speed 106, 5.06 syl/s), speech onset 67.099 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS.",
-      "gain": 0.8705,
-      "fadeIn": 0.01,
-      "fadeCurve": "linear",
-      "voices": {
-       "hadi_held": "swap-voice-14",
-       "ravi": {
-        "asset": "ravi-b014",
-        "gain": 0.77,
-        "fadeIn": 0.01,
-        "fadeOut": 0.02,
-        "fadeCurve": "linear"
-       },
-       "previous": null
-      },
-      "voices_why": "Hadi 2026-12-11 02:32: iterated part plays Ravi until final clone swap",
-      "at": 0.283,
-      "markers": [
-       {
-        "id": "B014.w01",
-        "word": "Watch",
-        "offset_s": 0.0
-       },
-       {
-        "id": "B014.w02",
-        "word": "what",
-        "offset_s": 0.29
-       },
-       {
-        "id": "B014.w03",
-        "word": "happens",
-        "offset_s": 0.43
-       },
-       {
-        "id": "B014.w04",
-        "word": "if",
-        "offset_s": 0.61
-       },
-       {
-        "id": "B014.w05",
-        "word": "we",
-        "offset_s": 0.89
-       },
-       {
-        "id": "B014.w06",
-        "word": "trade",
-        "offset_s": 0.99
-       },
-       {
-        "id": "B014.w07",
-        "word": "two",
-        "offset_s": 1.19
-       },
-       {
-        "id": "B014.w08",
-        "word": "labels.",
-        "offset_s": 1.59
-       },
-       {
-        "id": "B014.w09",
-        "word": "Now",
-        "offset_s": 2.55
-       },
-       {
-        "id": "B014.w10",
-        "word": "a",
-        "offset_s": 2.79
-       },
-       {
-        "id": "B014.w11",
-        "word": "canoe",
-        "offset_s": 2.81
-       },
-       {
-        "id": "B014.w12",
-        "word": "is",
-        "offset_s": 2.99
-       },
-       {
-        "id": "B014.w13",
-        "word": "twice",
-        "offset_s": 3.45
-       },
-       {
-        "id": "B014.w14",
-        "word": "a",
-        "offset_s": 3.71
-       },
-       {
-        "id": "B014.w15",
-        "word": "yacht.",
-        "offset_s": 4.03
-       },
-       {
-        "id": "B014.w16",
-        "word": "Did",
-        "offset_s": 4.87
-       },
-       {
-        "id": "B014.w17",
-        "word": "we",
-        "offset_s": 4.91
-       },
-       {
-        "id": "B014.w18",
-        "word": "just",
-        "offset_s": 5.03
-       },
-       {
-        "id": "B014.w19",
-        "word": "discover",
-        "offset_s": 5.19
-       },
-       {
-        "id": "B014.w20",
-        "word": "something",
-        "offset_s": 5.65
-       },
-       {
-        "id": "B014.w21",
-        "word": "about",
-        "offset_s": 6.05
-       },
-       {
-        "id": "B014.w22",
-        "word": "canoes?",
-        "offset_s": 6.31
-       }
-      ]
-     }
-    ],
-    "signals": {
-     "pulse-canoe-b014": {
-      "type": "pulse",
-      "at": {
-       "beat": "B014",
-       "word_id": "B014.w22",
-       "offset_s": 0.1677
-      },
-      "amount": 0.1,
-      "attack": 0.15,
-      "release": 0.2,
-      "mention": "B014 \"about caNOES?\" (stress on 2nd syllable)",
-      "sync": "peak = at+attack = 73.5727 = onset - 20 ms. Plays Ravi take ravi-b014 (placeholder-ravi/voice-14.wav, clip at 67.0987) in both modes. Onset = nasal /n/ of NOES on the waveform, 6.494 s in clip (/k/ burst 6.448, schwa to 6.492, <400 Hz share >=0.88 from 6.4975, vowel ~6.613) -> film 73.5927 (row 6124). Hadi take: re-measure on swap."
-     }
-    }
-   },
-   {
-    "id": "B015",
-    "title": "Anything over eight",
-    "purpose": "Anything over eight — final: approved U2 v5 P12-P14",
-    "motifs": [],
-    "written": {
-     "narration": "We could give anything twice yacht's number by putting its name over eight. That \"twice\" belongs to the numbers, not to the words. The arithmetic relationship was there before we put a single word on the line.",
-     "caption": "We could give anything twice yacht's number by putting its name over eight. That \"twice\" belongs to the numbers, not to the words. The arithmetic relationship was there before we put a single word on the line.",
-     "on_screen_text": [
-      "galleon",
-      "yacht",
-      "anything",
-      "2",
-      "4",
-      "8"
-     ],
-     "on_screen_text_note": "final: labels as on approved U2 v5 P12-P14"
-    },
-    "visual": {
-     "notes": "The marker over eight becomes “anything.” The vessel labels clear and the brass span and numbers can be read on their own.",
-     "layers": [
-      {
-       "layer": "teaching",
-       "why": "a setting tool swaps the canoe label for \"anything\" over 8; the brass rule glints 0-4 and 4-8; the cards clear, leaving the rule and numbers - final: approved U2 v5 P12-P14"
-      }
-     ],
-     "nodes": [
-      {
-       "id": "u2-twice-pulse-b015",
-       "type": "image",
-       "asset": "u02-twice-pulse-overlay",
-       "box": [
-        0,
-        0,
-        1280,
-        720
-       ],
-       "time": [
-        4.422,
-        5.072
-       ],
-       "tracks": {
-        "opacity": [
-         [
-          4.422,
-          0.0
-         ],
-         [
-          4.572,
-          1.0,
-          "smooth"
-         ],
-         [
-          5.022,
-          0.0,
-          "smooth"
-         ]
-        ]
-       },
-       "why": "P8/P11/P13 brass glow + emphasis ticks behind the token, peak 4.572 = stressed \"twice\" onset -20 ms (W9 timing kept); asset line u02-twice-pulse-overlay replaces W9's glow/ticks paths.",
-       "src": "U2 v5 PDF P8-P14 via asset line (out/unit-02/REGISTRY.json, AB6 built, AR2 review-pass 15:21; W24 swap 2026-12-19)"
-      },
-      {
-       "id": "u2-twice-token-b015",
-       "type": "image",
-       "asset": "u02-twice-token",
-       "box": [
-        731.5,
-        493,
-        181,
-        47
-       ],
-       "origin": [
-        0.5,
-        1
-       ],
-       "time": [
-        0.0,
-        14.471
-       ],
-       "tracks": {
-        "opacity": 1.0,
-        "scale": [
-         [
-          4.422,
-          1.0
-         ],
-         [
-          4.572,
-          1.12,
-          "smooth"
-         ],
-         [
-          4.922,
-          1.0,
-          "smooth"
-         ]
-        ]
-       },
-       "why": "P12: token stays while \"anything\" is set over 8; P13: pulses on \"That twice belongs to the numbers\" (w15 4.592); P14: holds through the line. plans/context/units/unit-02-APPROVED-v5.pdf P8-P14 + unit-02/desc_v5.json",
-       "src": "plans/context/units/unit-02-APPROVED-v5.pdf P8-P14 (APPROVED.md: quoted \"twice\" token on the number line between 4 and 8) | asset line u02-twice-token (PDF ink 20,54,40)"
-      },
-      {
-       "id": "u2-twice-link-b015",
-       "type": "image",
-       "asset": "u02-twice-link-overlay",
-       "box": [
-        0,
-        0,
-        1280,
-        720
-       ],
-       "time": [
-        4.45,
-        14.471
-       ],
-       "tracks": {
-        "revealRight": [
-         [
-          4.45,
-          0.5125
-         ],
-         [
-          5.05,
-          0.773,
-          "smooth"
-         ]
-        ]
-       },
-       "why": "P13/P14: ink link 4->8 reveals left-to-right under the numerals on \"That twice belongs to the numbers\" (same window 4.45-5.05 as W9's drawn path; link x 656-989 of 1280 -> revealRight 0.5125-0.773), holds through P14. Asset line u02-twice-link-overlay replaces the hand path.",
-       "src": "U2 v5 PDF P8-P14 via asset line (out/unit-02/REGISTRY.json, AB6 built, AR2 review-pass 15:21; W24 swap 2026-12-19)"
-      }
-     ],
-     "keep_legacy_picture": true,
-     "keep_reason": "U2 v5 (plans/context/units/unit-02-APPROVED-v5.pdf, panels_v5) P12-P14: setting tool lowers \"anything\" over 8, cards then clear leaving rule and numbers - legacy matches (frames 2323-2688); token pulse + 4->8 ink link built as beat nodes (U2-TWICE). Not matched: P13 slight dim of the word cards (legacy station nodes, not changed).",
-     "shot": {
-      "rig": "ratios",
-      "at_s": 20.667,
-      "duration_s": 14.4708,
-      "from": "overhead",
-      "to": "overhead"
-     }
-    },
-    "audio": {
-     "voice": "clean voice-only file(s), one per line: assets/opening/assets/arithmetic-first/voice-15.wav",
-     "music": "the real score (assets/audio/score/workshop-score.mp3); no stand-in beds",
-     "sfx": [],
-     "sfx_note": "no sound effects (Hadi, 2026-12-10)",
-     "clips": [
-      "voice-15"
-     ]
-    },
-    "status": "built in system (batch 3, section-zero-b001-015.json; awaiting Hadi review)",
-    "timing": {
-     "follow": {
-      "clip_id": "voice-15",
-      "tail_s": 2.4287
-     }
-    },
-    "src": "plans/context/units/unit-02/TRANSCRIPT_v1.md#B015",
-    "clips": [
-     {
-      "id": "voice-15",
-      "asset": "ravi-b015",
-      "gain": 1.1092,
-      "fadeIn": 0.01,
-      "fadeOut": 0.02,
-      "fadeCurve": "linear",
-      "why": "B015 Ravi placeholder take of the LOCKED Unit 2 wording incl. restored arithmetic sentence (TX-B015-ARITH row 8954, 2026-12-13; tts speed 100, 52 syl, pace 5.253 syl/s speech-only -35dB d=0.05, 11.9525 s, not time-stretched, ASR word-for-word match faster-whisper small.en), speech onset 75.037 kept, later beats +6.0038 s. Gain -1.2 dB so the mix peaks below -1 dBFS. Voices: wording locked, Ravi take only until a Hadi clone of this wording exists (clone owed). src: plans/context/units/unit-02/TRANSCRIPT_v1.md:12 (Hadi locked 2026-12-12 19:19 EST).",
-      "voices": {
-       "hadi": null,
-       "ravi": "ravi-b015",
-       "previous": null
-      },
-      "at": 0.0921,
-      "markers": [
-       {
-        "id": "B015.w01",
-        "word": "We",
-        "offset_s": -0.0001
-       },
-       {
-        "id": "B015.w02",
-        "word": "could",
-        "offset_s": 0.1599
-       },
-       {
-        "id": "B015.w03",
-        "word": "give",
-        "offset_s": 0.2999
-       },
-       {
-        "id": "B015.w04",
-        "word": "anything",
-        "offset_s": 0.4799
-       },
-       {
-        "id": "B015.w05",
-        "word": "twice",
-        "offset_s": 0.8199
-       },
-       {
-        "id": "B015.w06",
-        "word": "yacht's",
-        "offset_s": 1.3199
-       },
-       {
-        "id": "B015.w07",
-        "word": "number",
-        "offset_s": 1.9599
-       },
-       {
-        "id": "B015.w08",
-        "word": "by",
-        "offset_s": 2.1999
-       },
-       {
-        "id": "B015.w09",
-        "word": "putting",
-        "offset_s": 2.4799
-       },
-       {
-        "id": "B015.w10",
-        "word": "its",
-        "offset_s": 2.7999
-       },
-       {
-        "id": "B015.w11",
-        "word": "name",
-        "offset_s": 3.0199
-       },
-       {
-        "id": "B015.w12",
-        "word": "over",
-        "offset_s": 3.1999
-       },
-       {
-        "id": "B015.w13",
-        "word": "eight.",
-        "offset_s": 3.4799
-       },
-       {
-        "id": "B015.w14",
-        "word": "That",
-        "offset_s": 4.2199
-       },
-       {
-        "id": "B015.w15",
-        "word": "\"twice\"",
-        "offset_s": 4.4999
-       },
-       {
-        "id": "B015.w16",
-        "word": "belongs",
-        "offset_s": 4.9999
-       },
-       {
-        "id": "B015.w17",
-        "word": "to",
-        "offset_s": 5.5999
-       },
-       {
-        "id": "B015.w18",
-        "word": "the",
-        "offset_s": 5.8999
-       },
-       {
-        "id": "B015.w19",
-        "word": "numbers,",
-        "offset_s": 5.9999
-       },
-       {
-        "id": "B015.w20",
-        "word": "not",
-        "offset_s": 6.3799
-       },
-       {
-        "id": "B015.w21",
-        "word": "to",
-        "offset_s": 6.6999
-       },
-       {
-        "id": "B015.w22",
-        "word": "the",
-        "offset_s": 6.9399
-       },
-       {
-        "id": "B015.w23",
-        "word": "words.",
-        "offset_s": 7.0399
-       },
-       {
-        "id": "B015.w24",
-        "word": "The",
-        "offset_s": 7.7999
-       },
-       {
-        "id": "B015.w25",
-        "word": "arithmetic",
-        "offset_s": 8.0799
-       },
-       {
-        "id": "B015.w26",
-        "word": "relationship",
-        "offset_s": 8.3799
-       },
-       {
-        "id": "B015.w27",
-        "word": "was",
-        "offset_s": 9.1599
-       },
-       {
-        "id": "B015.w28",
-        "word": "there",
-        "offset_s": 9.4399
-       },
-       {
-        "id": "B015.w29",
-        "word": "before",
-        "offset_s": 9.6399
-       },
-       {
-        "id": "B015.w30",
-        "word": "we",
-        "offset_s": 10.0399
-       },
-       {
-        "id": "B015.w31",
-        "word": "put",
-        "offset_s": 10.3999
-       },
-       {
-        "id": "B015.w32",
-        "word": "a",
-        "offset_s": 10.5199
-       },
-       {
-        "id": "B015.w33",
-        "word": "single",
-        "offset_s": 10.6399
-       },
-       {
-        "id": "B015.w34",
-        "word": "word",
-        "offset_s": 10.9599
-       },
-       {
-        "id": "B015.w35",
-        "word": "on",
-        "offset_s": 11.3199
-       },
-       {
-        "id": "B015.w36",
-        "word": "the",
-        "offset_s": 11.4999
-       },
-       {
-        "id": "B015.w37",
-        "word": "line.",
-        "offset_s": 11.5999
-       }
-      ]
-     }
-    ],
-    "hits": {
-     "pulse-8-b012-15": {
-      "word_id": "B015.w13",
-      "offset_s": 0.1001
-     }
-    }
-   }
-  ],
-  "title": "Only the numbers: \"twice\" belongs to the numbers, not the words",
-  "src": "U2 APPROVED v5 p3-p4 P6-P14",
-  "visual": {
-   "nodes": []
-  },
-  "live_note": "scene vignette/carry nodes held off live: U1/U2 scored 95 (Hadi 2026-12-19 21:11), taste changes go through in-video A/B"
- }
+    "live_note": "scene vignette/carry nodes held off live: U1/U2 scored 95 (Hadi 2026-12-19 21:11), taste changes go through in-video A/B"
+  }
 ]

@@ -1,1010 +1,939 @@
 [
- {
-  "id": "U3-S3",
-  "pdf_unit": "U3",
-  "beats": [
-   {
-    "id": "B027",
-    "title": "Draw from one center",
-    "purpose": "Draw from one center — final: approved U3 v5 P11-P13",
-    "motifs": [
-     "M04",
-     "M07"
-    ],
-    "written": {
-     "narration": "Now draw an arrow from the center to each word. Unlike a single number, two numbers start to point in a direction. And a direction fits words and their meanings better than a single value.",
-     "caption": "Now draw an arrow from the center to each word. Unlike a single number, two numbers start to point in a direction. And a direction fits words and their meanings better than a single value.",
-     "on_screen_text": [
-      "galleon",
-      "yacht",
-      "runabout"
-     ],
-     "on_screen_text_note": "word tags handwritten on the tray in P048 ink (p054bc); no other text"
-    },
-    "visual": {
-     "notes": "Draw the shafts from the same center toward the marked vessel positions. Their endpoints stay registered to the objects.",
-     "layers": [
+  {
+    "id": "U3-S3",
+    "pdf_unit": "U3",
+    "beats": [
       {
-       "layer": "two-numbers",
-       "why": "an arrow is drawn from the centre to each boat: galleon, yacht, runabout - final: approved U3 v5 P11-P13",
-       "props": [
-        "arrows/arrow-galleon",
-        "arrows/arrow-yacht",
-        "arrows/arrow-runabout"
-       ]
+        "id": "B027",
+        "title": "Draw from one center",
+        "purpose": "Draw from one center — final: approved U3 v5 P11-P13",
+        "motifs": ["M04", "M07"],
+        "written": {
+          "narration": "Now draw an arrow from the center to each word. Unlike a single number, two numbers start to point in a direction. And a direction fits words and their meanings better than a single value.",
+          "caption": "Now draw an arrow from the center to each word. Unlike a single number, two numbers start to point in a direction. And a direction fits words and their meanings better than a single value.",
+          "on_screen_text": ["galleon", "yacht", "runabout"],
+          "on_screen_text_note": "word tags handwritten on the tray in P048 ink (p054bc); no other text"
+        },
+        "visual": {
+          "notes": "Draw the shafts from the same center toward the marked vessel positions. Their endpoints stay registered to the objects.",
+          "layers": [
+            {
+              "layer": "two-numbers",
+              "why": "an arrow is drawn from the centre to each boat: galleon, yacht, runabout - final: approved U3 v5 P11-P13",
+              "props": ["arrows/arrow-galleon", "arrows/arrow-yacht", "arrows/arrow-runabout"]
+            },
+            {
+              "layer": "two-numbers",
+              "by": "p054bc",
+              "why": "P054b: centre named -> (no word labels while boat images show, Hadi 10:15) -> the galleon's single value, then its second value -> its arrow grows out of the two numbers on 'direction' -> yacht and runabout arrows -> the value marks step back on 'single value'",
+              "props": ["arrows/origin-dot", "value-marks/comp-galleon-size", "value-marks/comp-galleon-history", "arrows/arrow-galleon", "arrows/arrow-yacht", "arrows/arrow-runabout"]
+            },
+            {
+              "layer": "held-opening",
+              "by": "p054bc",
+              "why": "hold wrapper: the opening/tray subtrees stay frozen while the inserted narration plays (P051 insert, made explicit by p054bc)"
+            },
+            {
+              "layer": "held-after-two-numbers",
+              "by": "p054bc",
+              "why": "hold wrapper: the later film subtrees stay frozen while the inserted narration plays (P051 inserts)"
+            }
+          ],
+          "keep_legacy_picture": true,
+          "keep_reason": "U3 v5 P11-P13: centre dot, three brown arrows draw to galleon/yacht/runabout complete by film 182.49 (P12 moment), dashed projections fade on 'single value' (P13). FIX 2026-12-19: arrow/value-mark nodes used film-time w27-* cues under the film clock so they drew late; retimed to L-w27-* local cues (w27-3.733333, verified on G6 mid-frame 5476).",
+          "shot": {
+            "rig": "fleet",
+            "at_s": 0,
+            "duration_s": 12.333,
+            "from": "plane",
+            "to": "plane"
+          }
+        },
+        "audio": {
+          "voice": "clean voice-only file(s), one per line: assets/voice/lines/B026_size-and-history.wav, assets/voice/lines/B027_draw-an-arrow.wav",
+          "music": "the real score (assets/audio/score/workshop-score.mp3); no stand-in beds",
+          "sfx": [],
+          "sfx_note": "no sound effects (Hadi, 2026-12-10)",
+          "clips": ["voice-026", "voice-027"]
+        },
+        "status": "built in system (batch 6, section-zero-b001-030.json; awaiting Hadi review)",
+        "timing": {
+          "follow": {
+            "clip_id": "voice-027",
+            "tail_s": 1.1093
+          }
+        },
+        "src": "plans/context/units/unit-03/TRANSCRIPT_LOCKED.md#B027",
+        "clips": [
+          {
+            "id": "voice-027",
+            "asset": "ravi-b027",
+            "gain": 0.7379,
+            "fadeIn": 0.01,
+            "fadeOut": 0.02,
+            "fadeCurve": "linear",
+            "why": "B027 Ravi placeholder take (tts speed 117, 5.14 syl/s), speech onset 168.246 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS. Voices (J0128): wording changed, Ravi take only until a clone of this wording exists.",
+            "voices": {
+              "hadi": null,
+              "ravi": "ravi-b027",
+              "previous": null
+            },
+            "at": 1.0837,
+            "markers": [
+              {
+                "id": "B027.w01",
+                "word": "Now",
+                "offset_s": 0
+              },
+              {
+                "id": "B027.w02",
+                "word": "draw",
+                "offset_s": 0.49
+              },
+              {
+                "id": "B027.w03",
+                "word": "an",
+                "offset_s": 0.71
+              },
+              {
+                "id": "B027.w04",
+                "word": "arrow",
+                "offset_s": 0.93
+              },
+              {
+                "id": "B027.w05",
+                "word": "from",
+                "offset_s": 1.21
+              },
+              {
+                "id": "B027.w06",
+                "word": "the",
+                "offset_s": 1.37
+              },
+              {
+                "id": "B027.w07",
+                "word": "center",
+                "offset_s": 1.49
+              },
+              {
+                "id": "B027.w08",
+                "word": "to",
+                "offset_s": 1.93
+              },
+              {
+                "id": "B027.w09",
+                "word": "each",
+                "offset_s": 2.17
+              },
+              {
+                "id": "B027.w10",
+                "word": "word.",
+                "offset_s": 2.35
+              },
+              {
+                "id": "B027.w11",
+                "word": "Unlike",
+                "offset_s": 2.99
+              },
+              {
+                "id": "B027.w12",
+                "word": "a",
+                "offset_s": 3.25
+              },
+              {
+                "id": "B027.w13",
+                "word": "single",
+                "offset_s": 3.45
+              },
+              {
+                "id": "B027.w14",
+                "word": "number,",
+                "offset_s": 3.71
+              },
+              {
+                "id": "B027.w15",
+                "word": "two",
+                "offset_s": 4.29
+              },
+              {
+                "id": "B027.w16",
+                "word": "numbers",
+                "offset_s": 4.47
+              },
+              {
+                "id": "B027.w17",
+                "word": "start",
+                "offset_s": 4.83
+              },
+              {
+                "id": "B027.w18",
+                "word": "to",
+                "offset_s": 5.07
+              },
+              {
+                "id": "B027.w19",
+                "word": "point",
+                "offset_s": 5.29
+              },
+              {
+                "id": "B027.w20",
+                "word": "in",
+                "offset_s": 5.57
+              },
+              {
+                "id": "B027.w21",
+                "word": "a",
+                "offset_s": 5.65
+              },
+              {
+                "id": "B027.w22",
+                "word": "direction.",
+                "offset_s": 5.75
+              },
+              {
+                "id": "B027.w23",
+                "word": "And",
+                "offset_s": 6.65
+              },
+              {
+                "id": "B027.w24",
+                "word": "a",
+                "offset_s": 6.89
+              },
+              {
+                "id": "B027.w25",
+                "word": "direction",
+                "offset_s": 6.95
+              },
+              {
+                "id": "B027.w26",
+                "word": "fits",
+                "offset_s": 7.39
+              },
+              {
+                "id": "B027.w27",
+                "word": "words",
+                "offset_s": 7.65
+              },
+              {
+                "id": "B027.w28",
+                "word": "and",
+                "offset_s": 8.01
+              },
+              {
+                "id": "B027.w29",
+                "word": "their",
+                "offset_s": 8.11
+              },
+              {
+                "id": "B027.w30",
+                "word": "meanings",
+                "offset_s": 8.27
+              },
+              {
+                "id": "B027.w31",
+                "word": "better",
+                "offset_s": 8.79
+              },
+              {
+                "id": "B027.w32",
+                "word": "than",
+                "offset_s": 9.11
+              },
+              {
+                "id": "B027.w33",
+                "word": "a",
+                "offset_s": 9.33
+              },
+              {
+                "id": "B027.w34",
+                "word": "single",
+                "offset_s": 9.49
+              },
+              {
+                "id": "B027.w35",
+                "word": "value.",
+                "offset_s": 9.77
+              }
+            ]
+          }
+        ]
       },
       {
-       "layer": "two-numbers",
-       "by": "p054bc",
-       "why": "P054b: centre named -> (no word labels while boat images show, Hadi 10:15) -> the galleon's single value, then its second value -> its arrow grows out of the two numbers on 'direction' -> yacht and runabout arrows -> the value marks step back on 'single value'",
-       "props": [
-        "arrows/origin-dot",
-        "value-marks/comp-galleon-size",
-        "value-marks/comp-galleon-history",
-        "arrows/arrow-galleon",
-        "arrows/arrow-yacht",
-        "arrows/arrow-runabout"
-       ]
+        "id": "B028",
+        "title": "Canoe and kayak",
+        "purpose": "Canoe and kayak — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+        "motifs": ["M07"],
+        "written": {
+          "narration": "Think about a canoe and a kayak. Both are small boats with long histories. Which way would their arrows point?",
+          "caption": "Think about a canoe and a kayak. Both are small boats with long histories. Which way would their arrows point?",
+          "on_screen_text": [],
+          "on_screen_text_note": "draft: needs Hadi - read from the cut frames"
+        },
+        "visual": {
+          "notes": "Bring in the canoe and kayak high and left on the plane. Keep their two objects and their endpoints distinct even though they sit close together.",
+          "layers": [
+            {
+              "layer": "two-numbers",
+              "why": "a canoe, then a kayak, appear on the size line and rise together into the longer-history half",
+              "props": ["vessels/canoe-set", "vessels/kayak-set"]
+            }
+          ],
+          "keep_legacy_picture": true,
+          "keep_reason": "U3 v5 (plans/context/units/unit-03-APPROVED-v5.pdf, panels_v5) P14-P15: teal kayak and red-brown canoe arrive upper-left on dotted tethers and lift a little on the question PROVISIONAL: matched from the panel text only, legacy frames NOT yet compared (capture OOM 2026-12-19 19:1x-19:41); confirm on G6 frames before landing.",
+          "shot": {
+            "rig": "fleet",
+            "at_s": 12.333,
+            "duration_s": 7.067,
+            "from": "plane",
+            "to": "plane"
+          }
+        },
+        "audio": {
+          "voice": "clean voice-only file(s), one per line: assets/voice/lines/B028_canoe-and-kayak.wav",
+          "music": "the real score (assets/audio/score/workshop-score.mp3); no stand-in beds",
+          "sfx": [],
+          "sfx_note": "no sound effects (Hadi, 2026-12-10)",
+          "clips": ["voice-028"]
+        },
+        "status": "built in system (batch 6, section-zero-b001-030.json; awaiting Hadi review)",
+        "timing": {
+          "pause_after_s": 0.65,
+          "follow": {
+            "clip_id": "voice-028",
+            "tail_s": 0.947
+          }
+        },
+        "src": "plans/context/units/unit-03/TRANSCRIPT_LOCKED.md#B028",
+        "clips": [
+          {
+            "id": "voice-028",
+            "asset": "line-b028",
+            "why": "Voices (J0128): Hadi take of unchanged wording (default, mixed mode); Ravi take length-matched ±3% for Ravi-only mode. B028 Ravi placeholder take (tts speed 123, 5.17 syl/s), speech onset 180.007 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS.",
+            "gain": 0.8745,
+            "voices": {
+              "hadi_held": "line-b028",
+              "ravi": {
+                "asset": "ravi-b028",
+                "gain": 0.7516,
+                "fadeIn": 0.01,
+                "fadeOut": 0.02,
+                "fadeCurve": "linear"
+              },
+              "previous": null
+            },
+            "voices_why": "Hadi 2026-12-11 02:32: iterated part plays Ravi until final clone swap",
+            "at": 0.47,
+            "markers": [
+              {
+                "id": "B028.w01",
+                "word": "Think",
+                "offset_s": 0
+              },
+              {
+                "id": "B028.w02",
+                "word": "about",
+                "offset_s": 0.14
+              },
+              {
+                "id": "B028.w03",
+                "word": "a",
+                "offset_s": 0.42
+              },
+              {
+                "id": "B028.w04",
+                "word": "canoe",
+                "offset_s": 0.62
+              },
+              {
+                "id": "B028.w05",
+                "word": "and",
+                "offset_s": 1.1
+              },
+              {
+                "id": "B028.w06",
+                "word": "a",
+                "offset_s": 1.2
+              },
+              {
+                "id": "B028.w07",
+                "word": "kayak.",
+                "offset_s": 1.28
+              },
+              {
+                "id": "B028.w08",
+                "word": "Both",
+                "offset_s": 1.96
+              },
+              {
+                "id": "B028.w09",
+                "word": "are",
+                "offset_s": 2.22
+              },
+              {
+                "id": "B028.w10",
+                "word": "small",
+                "offset_s": 2.5
+              },
+              {
+                "id": "B028.w11",
+                "word": "boats",
+                "offset_s": 2.78
+              },
+              {
+                "id": "B028.w12",
+                "word": "with",
+                "offset_s": 3.04
+              },
+              {
+                "id": "B028.w13",
+                "word": "long",
+                "offset_s": 3.18
+              },
+              {
+                "id": "B028.w14",
+                "word": "histories.",
+                "offset_s": 3.44
+              },
+              {
+                "id": "B028.w15",
+                "word": "Which",
+                "offset_s": 4.32
+              },
+              {
+                "id": "B028.w16",
+                "word": "way",
+                "offset_s": 4.52
+              },
+              {
+                "id": "B028.w17",
+                "word": "would",
+                "offset_s": 4.62
+              },
+              {
+                "id": "B028.w18",
+                "word": "their",
+                "offset_s": 4.76
+              },
+              {
+                "id": "B028.w19",
+                "word": "arrows",
+                "offset_s": 4.98
+              },
+              {
+                "id": "B028.w20",
+                "word": "point?",
+                "offset_s": 5.34
+              }
+            ]
+          }
+        ]
       },
       {
-       "layer": "held-opening",
-       "by": "p054bc",
-       "why": "hold wrapper: the opening/tray subtrees stay frozen while the inserted narration plays (P051 insert, made explicit by p054bc)"
+        "id": "B029",
+        "title": "Two arrows point almost alike",
+        "purpose": "Two arrows point almost alike — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+        "motifs": [],
+        "written": {
+          "narration": "They point almost the same way. Now look at the yacht. It’s larger, and its design is more recent. Its arrow points a different way.",
+          "caption": "They point almost the same way. Now look at the yacht. It's larger, and its design is more recent. Its arrow points a different way.",
+          "on_screen_text": [],
+          "on_screen_text_note": "draft: needs Hadi - read from the cut frames"
+        },
+        "visual": {
+          "notes": "Hold the close canoe and kayak rays. Then emphasize the yacht and its contrasting heading on the same grid.",
+          "layers": [
+            {
+              "layer": "two-numbers",
+              "why": "the old arrows dim; two arrows reach the kayak and canoe and point almost the same way",
+              "props": ["arrows/arrow-kayak", "arrows/arrow-canoe"]
+            },
+            {
+              "layer": "two-numbers",
+              "why": "the yacht's point pulses, the yacht swells once ('larger'), and its arrow is drawn again",
+              "props": ["vessels/motor-yacht-set", "arrows/arrow-yacht-again"]
+            }
+          ],
+          "keep_legacy_picture": true,
+          "keep_reason": "U3 v5 (plans/context/units/unit-03-APPROVED-v5.pdf, panels_v5) P16-P17: two arrows to kayak and canoe almost the same way, older arrows dim; yacht arrow darkens pointing a different way PROVISIONAL: matched from the panel text only, legacy frames NOT yet compared (capture OOM 2026-12-19 19:1x-19:41); confirm on G6 frames before landing.",
+          "shot": {
+            "rig": "fleet",
+            "at_s": 19.4,
+            "duration_s": 9.333,
+            "from": "plane",
+            "to": "plane"
+          }
+        },
+        "audio": {
+          "voice": "clean voice-only file(s), one per line: assets/voice/lines/B029_almost-the-same-way.wav",
+          "music": "the real score (assets/audio/score/workshop-score.mp3); no stand-in beds",
+          "sfx": [],
+          "sfx_note": "no sound effects (Hadi, 2026-12-10)",
+          "clips": ["voice-029"]
+        },
+        "status": "built in system (batch 6, section-zero-b001-030.json; awaiting Hadi review)",
+        "timing": {
+          "follow": {
+            "clip_id": "voice-029",
+            "tail_s": 0.9025
+          }
+        },
+        "src": "plans/context/units/unit-03/TRANSCRIPT_LOCKED.md#B029",
+        "clips": [
+          {
+            "id": "voice-029",
+            "asset": "line-b029",
+            "why": "Voices (J0128): Hadi take of unchanged wording (default, mixed mode); Ravi take length-matched ±3% for Ravi-only mode. B029 Ravi placeholder take (tts speed 104, 5.14 syl/s), speech onset 187.006 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS.",
+            "gain": 0.8737,
+            "voices": {
+              "hadi_held": "line-b029",
+              "ravi": {
+                "asset": "ravi-b029",
+                "gain": 0.7482,
+                "fadeIn": 0.01,
+                "fadeOut": 0.02,
+                "fadeCurve": "linear"
+              },
+              "previous": null
+            },
+            "voices_why": "Hadi 2026-12-11 02:32: iterated part plays Ravi until final clone swap",
+            "at": 0.3905,
+            "markers": [
+              {
+                "id": "B029.w01",
+                "word": "They",
+                "offset_s": 0.0005
+              },
+              {
+                "id": "B029.w02",
+                "word": "point",
+                "offset_s": 0.1295
+              },
+              {
+                "id": "B029.w03",
+                "word": "almost",
+                "offset_s": 0.3305
+              },
+              {
+                "id": "B029.w04",
+                "word": "the",
+                "offset_s": 0.8895
+              },
+              {
+                "id": "B029.w05",
+                "word": "same",
+                "offset_s": 1.1095
+              },
+              {
+                "id": "B029.w06",
+                "word": "way.",
+                "offset_s": 1.3295
+              },
+              {
+                "id": "B029.w07",
+                "word": "Now",
+                "offset_s": 1.9905
+              },
+              {
+                "id": "B029.w08",
+                "word": "look",
+                "offset_s": 1.9905
+              },
+              {
+                "id": "B029.w09",
+                "word": "at",
+                "offset_s": 2.4095
+              },
+              {
+                "id": "B029.w10",
+                "word": "the",
+                "offset_s": 2.5105
+              },
+              {
+                "id": "B029.w11",
+                "word": "yacht.",
+                "offset_s": 2.6105
+              },
+              {
+                "id": "B029.w12",
+                "word": "It’s",
+                "offset_s": 3.3495
+              },
+              {
+                "id": "B029.w13",
+                "word": "larger,",
+                "offset_s": 3.4305
+              },
+              {
+                "id": "B029.w14",
+                "word": "and",
+                "offset_s": 3.7295
+              },
+              {
+                "id": "B029.w15",
+                "word": "its",
+                "offset_s": 4.3295
+              },
+              {
+                "id": "B029.w16",
+                "word": "design",
+                "offset_s": 4.6695
+              },
+              {
+                "id": "B029.w17",
+                "word": "is",
+                "offset_s": 4.9895
+              },
+              {
+                "id": "B029.w18",
+                "word": "more",
+                "offset_s": 5.1905
+              },
+              {
+                "id": "B029.w19",
+                "word": "recent.",
+                "offset_s": 5.3505
+              },
+              {
+                "id": "B029.w20",
+                "word": "Its",
+                "offset_s": 6.4505
+              },
+              {
+                "id": "B029.w21",
+                "word": "arrow",
+                "offset_s": 6.4505
+              },
+              {
+                "id": "B029.w22",
+                "word": "points",
+                "offset_s": 6.6905
+              },
+              {
+                "id": "B029.w23",
+                "word": "a",
+                "offset_s": 7.0505
+              },
+              {
+                "id": "B029.w24",
+                "word": "different",
+                "offset_s": 7.3295
+              },
+              {
+                "id": "B029.w25",
+                "word": "way.",
+                "offset_s": 7.5505
+              }
+            ]
+          }
+        ],
+        "signals": {
+          "pulse-yacht-b029": {
+            "type": "pulse",
+            "at": {
+              "beat": "B029",
+              "word_id": "B029.w11",
+              "offset_s": 0.0635
+            },
+            "amount": 0.1,
+            "attack": 0.15,
+            "release": 0.2,
+            "mention": "B029 \"Now look at the YACHT\": /j/ onset 189.6965 scene on playing take ravi-b029 (placeholder-ravi/B029_almost-the-same-way.wav, MIXED + RAVI ONLY, Hadi take held) @187.0065, file 2.690 s ±25 ms: schwa F2 ~1.8 kHz, F1 drops to ~190 Hz at 2.665, F2 palatal plateau ~2.37-2.45 kHz from 2.690, vowel F1 rise 2.795 (row 6153; was 189.7265 = file 2.720, the 400-2500 Hz floor). Replaces the ring node pulse-yacht and drops pulse-origin (arrows not on screen yet). ATOM-PULSE-P4P5-B029-B035",
+            "sync": "peak = at + attack = 189.6765 = onset - 20 ms (Hadi pulse rule; PLN-PULSE-RETIME P4). Re-measure if the Hadi clone take replaces the Ravi take."
+          }
+        }
       },
       {
-       "layer": "held-after-two-numbers",
-       "by": "p054bc",
-       "why": "hold wrapper: the later film subtrees stay frozen while the inserted narration plays (P051 inserts)"
+        "id": "B030",
+        "title": "Why directions help",
+        "purpose": "Why directions help — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+        "motifs": ["M07"],
+        "written": {
+          "narration": "With one number, we could only say bigger or smaller. With a direction, we can see that the canoe and kayak are alike in more than one way: in size and in history.",
+          "caption": "With one number, we could only say bigger or smaller. With a direction, we can see that the canoe and kayak are alike in more than one way: in size and in history.",
+          "on_screen_text": ["Size", "Longer history", "More recent designs"],
+          "on_screen_text_note": "draft: needs Hadi - read from the cut frames"
+        },
+        "visual": {
+          "notes": "Hold the canoe and kayak directions through the approved comparison. The next beat brings in coracle first.",
+          "layers": [
+            {
+              "layer": "two-numbers",
+              "why": "the kayak and canoe points pulse and a dashed ring gathers them: alike in more than one way",
+              "props": ["pulses/pair-ellipse"]
+            },
+            {
+              "layer": "two-numbers",
+              "why": "at the splice the half-plane names dim, leading into the next vessel words",
+              "props": ["plane-labels"]
+            },
+            {
+              "layer": "held-opening",
+              "by": "p054bc",
+              "why": "hold wrapper: the opening/tray subtrees stay frozen while the inserted narration plays (P051 insert, made explicit by p054bc)"
+            },
+            {
+              "layer": "held-after-two-numbers",
+              "by": "p054bc",
+              "why": "hold wrapper: the later film subtrees stay frozen while the inserted narration plays (P051 inserts)"
+            },
+            {
+              "layer": "two-numbers",
+              "by": "p054bc",
+              "why": "P054c 2b-2c: 'one number' = ghosts drop onto the size line (history axis, boats and bright arrows step back), chevron right on 'bigger' and left on 'smaller'; 'direction' restores the plane; one pulse on the pair at 'kayak'; ring on 'alike'; size components + amber bar on 'size'; history components + amber bar on 'history'",
+              "props": ["value-marks/comp-canoe-size", "value-marks/comp-kayak-size", "value-marks/order-chevron", "signal p054c-pulse-pair (kayak, canoe)", "pulses/pair-ellipse", "value-marks/comp-canoe-history", "value-marks/comp-kayak-history"]
+            }
+          ],
+          "keep_legacy_picture": true,
+          "keep_reason": "U3 v5 (plans/context/units/unit-03-APPROVED-v5.pdf, panels_v5) P18-P19: everything dims except dashed drops to the size axis with a double chevron; brown loop circles kayak+canoe with drops to size and a line across to history PROVISIONAL: matched from the panel text only, legacy frames NOT yet compared (capture OOM 2026-12-19 19:1x-19:41); confirm on G6 frames before landing.",
+          "shot": {
+            "rig": "fleet",
+            "at_s": 28.733,
+            "duration_s": 10.503,
+            "from": "plane",
+            "to": "plane"
+          }
+        },
+        "audio": {
+          "voice": "clean voice-only file(s), one per line: assets/opening/cost-and-phrase-source/cont-takes/30.wav, assets/voice/lines/B031_add-more-vessel-words.wav",
+          "music": "the real score (assets/audio/score/workshop-score.mp3); no stand-in beds",
+          "sfx": [],
+          "sfx_note": "no sound effects (Hadi, 2026-12-10)",
+          "clips": ["take-30", "voice-031"]
+        },
+        "status": "built in system (batch 6, section-zero-b001-030.json; awaiting Hadi review)",
+        "timing": {
+          "follow": {
+            "clip_id": "take-30",
+            "tail_s": 1.4257
+          }
+        },
+        "src": "plans/context/units/unit-03/TRANSCRIPT_LOCKED.md#B030",
+        "clips": [
+          {
+            "id": "take-30",
+            "asset": "ravi-b030",
+            "gain": 0.7371,
+            "fadeIn": 0.01,
+            "fadeOut": 0.02,
+            "fadeCurve": "linear",
+            "why": "B030 Ravi placeholder take (tts speed 121, 5.1 syl/s), speech onset 196.432 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS. Voices (J0128): wording changed, Ravi take only until a clone of this wording exists.",
+            "voices": {
+              "hadi": null,
+              "ravi": "ravi-b030",
+              "previous": null
+            },
+            "at": 0.5373,
+            "markers": [
+              {
+                "id": "B030.w01",
+                "word": "With",
+                "offset_s": -0.0003
+              },
+              {
+                "id": "B030.w02",
+                "word": "one",
+                "offset_s": 0.1097
+              },
+              {
+                "id": "B030.w03",
+                "word": "number,",
+                "offset_s": 0.2897
+              },
+              {
+                "id": "B030.w04",
+                "word": "we",
+                "offset_s": 0.8097
+              },
+              {
+                "id": "B030.w05",
+                "word": "could",
+                "offset_s": 0.8697
+              },
+              {
+                "id": "B030.w06",
+                "word": "only",
+                "offset_s": 0.9497
+              },
+              {
+                "id": "B030.w07",
+                "word": "say",
+                "offset_s": 1.0697
+              },
+              {
+                "id": "B030.w08",
+                "word": "bigger",
+                "offset_s": 1.2697
+              },
+              {
+                "id": "B030.w09",
+                "word": "or",
+                "offset_s": 1.6297
+              },
+              {
+                "id": "B030.w10",
+                "word": "smaller.",
+                "offset_s": 2.0297
+              },
+              {
+                "id": "B030.w11",
+                "word": "With",
+                "offset_s": 3.0097
+              },
+              {
+                "id": "B030.w12",
+                "word": "a",
+                "offset_s": 3.0297
+              },
+              {
+                "id": "B030.w13",
+                "word": "direction,",
+                "offset_s": 3.1297
+              },
+              {
+                "id": "B030.w14",
+                "word": "we",
+                "offset_s": 3.8497
+              },
+              {
+                "id": "B030.w15",
+                "word": "can",
+                "offset_s": 3.9497
+              },
+              {
+                "id": "B030.w16",
+                "word": "see",
+                "offset_s": 4.0697
+              },
+              {
+                "id": "B030.w17",
+                "word": "that",
+                "offset_s": 4.2297
+              },
+              {
+                "id": "B030.w18",
+                "word": "the",
+                "offset_s": 4.4097
+              },
+              {
+                "id": "B030.w19",
+                "word": "canoe",
+                "offset_s": 4.5897
+              },
+              {
+                "id": "B030.w20",
+                "word": "and",
+                "offset_s": 4.7497
+              },
+              {
+                "id": "B030.w21",
+                "word": "kayak",
+                "offset_s": 5.0697
+              },
+              {
+                "id": "B030.w22",
+                "word": "are",
+                "offset_s": 5.4497
+              },
+              {
+                "id": "B030.w23",
+                "word": "alike",
+                "offset_s": 5.5897
+              },
+              {
+                "id": "B030.w24",
+                "word": "in",
+                "offset_s": 5.7497
+              },
+              {
+                "id": "B030.w25",
+                "word": "more",
+                "offset_s": 5.9897
+              },
+              {
+                "id": "B030.w26",
+                "word": "than",
+                "offset_s": 6.2097
+              },
+              {
+                "id": "B030.w27",
+                "word": "one",
+                "offset_s": 6.3897
+              },
+              {
+                "id": "B030.w28",
+                "word": "way:",
+                "offset_s": 6.6097
+              },
+              {
+                "id": "B030.w29",
+                "word": "in",
+                "offset_s": 7.1097
+              },
+              {
+                "id": "B030.w30",
+                "word": "size",
+                "offset_s": 7.2097
+              },
+              {
+                "id": "B030.w31",
+                "word": "and",
+                "offset_s": 7.5297
+              },
+              {
+                "id": "B030.w32",
+                "word": "in",
+                "offset_s": 7.9697
+              },
+              {
+                "id": "B030.w33",
+                "word": "history.",
+                "offset_s": 8.1097
+              }
+            ]
+          }
+        ],
+        "signals": {
+          "p054c-pulse-pair": {
+            "type": "pulse",
+            "at": {
+              "beat": "B030",
+              "word_id": "B030.w21",
+              "offset_s": 0.0123
+            },
+            "amount": 0.1,
+            "attack": 0.15,
+            "release": 0.2,
+            "mention": "B030 \"the canoe and KAY-ak\": ca-NOE /n/ and KAY /k/ are 0.387 s apart (< 0.5 s), so ONE pulse on the pair at KAY-ak (PLN-P054c step 8 fallback); replaces the simultaneous pulse-kayak + pulse-canoe rings",
+            "sync": "peak = at + attack = kayak onset - 20 ms"
+          }
+        }
       }
-     ],
-     "keep_legacy_picture": true,
-     "keep_reason": "U3 v5 P11-P13: centre dot, three brown arrows draw to galleon/yacht/runabout complete by film 182.49 (P12 moment), dashed projections fade on 'single value' (P13). FIX 2026-12-19: arrow/value-mark nodes used film-time w27-* cues under the film clock so they drew late; retimed to L-w27-* local cues (w27-3.733333, verified on G6 mid-frame 5476).",
-     "shot": {
-      "rig": "fleet",
-      "at_s": 0.0,
-      "duration_s": 12.333,
-      "from": "plane",
-      "to": "plane"
-     }
-    },
-    "audio": {
-     "voice": "clean voice-only file(s), one per line: assets/voice/lines/B026_size-and-history.wav, assets/voice/lines/B027_draw-an-arrow.wav",
-     "music": "the real score (assets/audio/score/workshop-score.mp3); no stand-in beds",
-     "sfx": [],
-     "sfx_note": "no sound effects (Hadi, 2026-12-10)",
-     "clips": [
-      "voice-026",
-      "voice-027"
-     ]
-    },
-    "status": "built in system (batch 6, section-zero-b001-030.json; awaiting Hadi review)",
-    "timing": {
-     "follow": {
-      "clip_id": "voice-027",
-      "tail_s": 1.1093
-     }
-    },
-    "src": "plans/context/units/unit-03/TRANSCRIPT_LOCKED.md#B027",
-    "clips": [
-     {
-      "id": "voice-027",
-      "asset": "ravi-b027",
-      "gain": 0.7379,
-      "fadeIn": 0.01,
-      "fadeOut": 0.02,
-      "fadeCurve": "linear",
-      "why": "B027 Ravi placeholder take (tts speed 117, 5.14 syl/s), speech onset 168.246 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS. Voices (J0128): wording changed, Ravi take only until a clone of this wording exists.",
-      "voices": {
-       "hadi": null,
-       "ravi": "ravi-b027",
-       "previous": null
-      },
-      "at": 1.0837,
-      "markers": [
-       {
-        "id": "B027.w01",
-        "word": "Now",
-        "offset_s": 0.0
-       },
-       {
-        "id": "B027.w02",
-        "word": "draw",
-        "offset_s": 0.49
-       },
-       {
-        "id": "B027.w03",
-        "word": "an",
-        "offset_s": 0.71
-       },
-       {
-        "id": "B027.w04",
-        "word": "arrow",
-        "offset_s": 0.93
-       },
-       {
-        "id": "B027.w05",
-        "word": "from",
-        "offset_s": 1.21
-       },
-       {
-        "id": "B027.w06",
-        "word": "the",
-        "offset_s": 1.37
-       },
-       {
-        "id": "B027.w07",
-        "word": "center",
-        "offset_s": 1.49
-       },
-       {
-        "id": "B027.w08",
-        "word": "to",
-        "offset_s": 1.93
-       },
-       {
-        "id": "B027.w09",
-        "word": "each",
-        "offset_s": 2.17
-       },
-       {
-        "id": "B027.w10",
-        "word": "word.",
-        "offset_s": 2.35
-       },
-       {
-        "id": "B027.w11",
-        "word": "Unlike",
-        "offset_s": 2.99
-       },
-       {
-        "id": "B027.w12",
-        "word": "a",
-        "offset_s": 3.25
-       },
-       {
-        "id": "B027.w13",
-        "word": "single",
-        "offset_s": 3.45
-       },
-       {
-        "id": "B027.w14",
-        "word": "number,",
-        "offset_s": 3.71
-       },
-       {
-        "id": "B027.w15",
-        "word": "two",
-        "offset_s": 4.29
-       },
-       {
-        "id": "B027.w16",
-        "word": "numbers",
-        "offset_s": 4.47
-       },
-       {
-        "id": "B027.w17",
-        "word": "start",
-        "offset_s": 4.83
-       },
-       {
-        "id": "B027.w18",
-        "word": "to",
-        "offset_s": 5.07
-       },
-       {
-        "id": "B027.w19",
-        "word": "point",
-        "offset_s": 5.29
-       },
-       {
-        "id": "B027.w20",
-        "word": "in",
-        "offset_s": 5.57
-       },
-       {
-        "id": "B027.w21",
-        "word": "a",
-        "offset_s": 5.65
-       },
-       {
-        "id": "B027.w22",
-        "word": "direction.",
-        "offset_s": 5.75
-       },
-       {
-        "id": "B027.w23",
-        "word": "And",
-        "offset_s": 6.65
-       },
-       {
-        "id": "B027.w24",
-        "word": "a",
-        "offset_s": 6.89
-       },
-       {
-        "id": "B027.w25",
-        "word": "direction",
-        "offset_s": 6.95
-       },
-       {
-        "id": "B027.w26",
-        "word": "fits",
-        "offset_s": 7.39
-       },
-       {
-        "id": "B027.w27",
-        "word": "words",
-        "offset_s": 7.65
-       },
-       {
-        "id": "B027.w28",
-        "word": "and",
-        "offset_s": 8.01
-       },
-       {
-        "id": "B027.w29",
-        "word": "their",
-        "offset_s": 8.11
-       },
-       {
-        "id": "B027.w30",
-        "word": "meanings",
-        "offset_s": 8.27
-       },
-       {
-        "id": "B027.w31",
-        "word": "better",
-        "offset_s": 8.79
-       },
-       {
-        "id": "B027.w32",
-        "word": "than",
-        "offset_s": 9.11
-       },
-       {
-        "id": "B027.w33",
-        "word": "a",
-        "offset_s": 9.33
-       },
-       {
-        "id": "B027.w34",
-        "word": "single",
-        "offset_s": 9.49
-       },
-       {
-        "id": "B027.w35",
-        "word": "value.",
-        "offset_s": 9.77
-       }
-      ]
-     }
-    ]
-   },
-   {
-    "id": "B028",
-    "title": "Canoe and kayak",
-    "purpose": "Canoe and kayak — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
-    "motifs": [
-     "M07"
     ],
-    "written": {
-     "narration": "Think about a canoe and a kayak. Both are small boats with long histories. Which way would their arrows point?",
-     "caption": "Think about a canoe and a kayak. Both are small boats with long histories. Which way would their arrows point?",
-     "on_screen_text": [],
-     "on_screen_text_note": "draft: needs Hadi - read from the cut frames"
-    },
+    "title": "Arrows from the centre: direction says more than one number",
+    "src": "U3 APPROVED v5 p4-p5 P11-P19",
     "visual": {
-     "notes": "Bring in the canoe and kayak high and left on the plane. Keep their two objects and their endpoints distinct even though they sit close together.",
-     "layers": [
-      {
-       "layer": "two-numbers",
-       "why": "a canoe, then a kayak, appear on the size line and rise together into the longer-history half",
-       "props": [
-        "vessels/canoe-set",
-        "vessels/kayak-set"
-       ]
-      }
-     ],
-     "keep_legacy_picture": true,
-     "keep_reason": "U3 v5 (plans/context/units/unit-03-APPROVED-v5.pdf, panels_v5) P14-P15: teal kayak and red-brown canoe arrive upper-left on dotted tethers and lift a little on the question PROVISIONAL: matched from the panel text only, legacy frames NOT yet compared (capture OOM 2026-12-19 19:1x-19:41); confirm on G6 frames before landing.",
-     "shot": {
-      "rig": "fleet",
-      "at_s": 12.333,
-      "duration_s": 7.067,
-      "from": "plane",
-      "to": "plane"
-     }
-    },
-    "audio": {
-     "voice": "clean voice-only file(s), one per line: assets/voice/lines/B028_canoe-and-kayak.wav",
-     "music": "the real score (assets/audio/score/workshop-score.mp3); no stand-in beds",
-     "sfx": [],
-     "sfx_note": "no sound effects (Hadi, 2026-12-10)",
-     "clips": [
-      "voice-028"
-     ]
-    },
-    "status": "built in system (batch 6, section-zero-b001-030.json; awaiting Hadi review)",
-    "timing": {
-     "pause_after_s": 0.65,
-     "follow": {
-      "clip_id": "voice-028",
-      "tail_s": 0.947
-     }
-    },
-    "src": "plans/context/units/unit-03/TRANSCRIPT_LOCKED.md#B028",
-    "clips": [
-     {
-      "id": "voice-028",
-      "asset": "line-b028",
-      "why": "Voices (J0128): Hadi take of unchanged wording (default, mixed mode); Ravi take length-matched ±3% for Ravi-only mode. B028 Ravi placeholder take (tts speed 123, 5.17 syl/s), speech onset 180.007 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS.",
-      "gain": 0.8745,
-      "voices": {
-       "hadi_held": "line-b028",
-       "ravi": {
-        "asset": "ravi-b028",
-        "gain": 0.7516,
-        "fadeIn": 0.01,
-        "fadeOut": 0.02,
-        "fadeCurve": "linear"
-       },
-       "previous": null
-      },
-      "voices_why": "Hadi 2026-12-11 02:32: iterated part plays Ravi until final clone swap",
-      "at": 0.47,
-      "markers": [
-       {
-        "id": "B028.w01",
-        "word": "Think",
-        "offset_s": 0.0
-       },
-       {
-        "id": "B028.w02",
-        "word": "about",
-        "offset_s": 0.14
-       },
-       {
-        "id": "B028.w03",
-        "word": "a",
-        "offset_s": 0.42
-       },
-       {
-        "id": "B028.w04",
-        "word": "canoe",
-        "offset_s": 0.62
-       },
-       {
-        "id": "B028.w05",
-        "word": "and",
-        "offset_s": 1.1
-       },
-       {
-        "id": "B028.w06",
-        "word": "a",
-        "offset_s": 1.2
-       },
-       {
-        "id": "B028.w07",
-        "word": "kayak.",
-        "offset_s": 1.28
-       },
-       {
-        "id": "B028.w08",
-        "word": "Both",
-        "offset_s": 1.96
-       },
-       {
-        "id": "B028.w09",
-        "word": "are",
-        "offset_s": 2.22
-       },
-       {
-        "id": "B028.w10",
-        "word": "small",
-        "offset_s": 2.5
-       },
-       {
-        "id": "B028.w11",
-        "word": "boats",
-        "offset_s": 2.78
-       },
-       {
-        "id": "B028.w12",
-        "word": "with",
-        "offset_s": 3.04
-       },
-       {
-        "id": "B028.w13",
-        "word": "long",
-        "offset_s": 3.18
-       },
-       {
-        "id": "B028.w14",
-        "word": "histories.",
-        "offset_s": 3.44
-       },
-       {
-        "id": "B028.w15",
-        "word": "Which",
-        "offset_s": 4.32
-       },
-       {
-        "id": "B028.w16",
-        "word": "way",
-        "offset_s": 4.52
-       },
-       {
-        "id": "B028.w17",
-        "word": "would",
-        "offset_s": 4.62
-       },
-       {
-        "id": "B028.w18",
-        "word": "their",
-        "offset_s": 4.76
-       },
-       {
-        "id": "B028.w19",
-        "word": "arrows",
-        "offset_s": 4.98
-       },
-       {
-        "id": "B028.w20",
-        "word": "point?",
-        "offset_s": 5.34
-       }
+      "nodes": [
+        {
+          "id": "u3-s3-carry-vignette",
+          "type": "group",
+          "box": [0, 0, 1280, 720],
+          "time": [0, "@scene_end"],
+          "style": {
+            "background": "radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 58%, rgba(58,42,24,0.55) 100%)",
+            "pointerEvents": "none"
+          },
+          "tracks": {
+            "opacity": [
+              [0, 0.2],
+              ["@scene_end", 0.2]
+            ]
+          },
+          "why": "Scene-long carry: one held edge grade across B027, B028, B029, B030 so the kept legacy picture reads as one camera setup (arrows from the centre); centre 58% fully transparent, nothing over the action, fades in/out at the scene edges only. | U3-PERFECT-1430: held at 0.2 across scene joins (no 0.2->0->0.2 breathing at each join); fades in only at the unit start (B022) and out only at B035.1 end.",
+          "children": [],
+          "src": "U3 APPROVED v5 p4-p5 P11-P19"
+        }
       ]
-     }
-    ]
-   },
-   {
-    "id": "B029",
-    "title": "Two arrows point almost alike",
-    "purpose": "Two arrows point almost alike — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
-    "motifs": [],
-    "written": {
-     "narration": "They point almost the same way. Now look at the yacht. It’s larger, and its design is more recent. Its arrow points a different way.",
-     "caption": "They point almost the same way. Now look at the yacht. It's larger, and its design is more recent. Its arrow points a different way.",
-     "on_screen_text": [],
-     "on_screen_text_note": "draft: needs Hadi - read from the cut frames"
-    },
-    "visual": {
-     "notes": "Hold the close canoe and kayak rays. Then emphasize the yacht and its contrasting heading on the same grid.",
-     "layers": [
-      {
-       "layer": "two-numbers",
-       "why": "the old arrows dim; two arrows reach the kayak and canoe and point almost the same way",
-       "props": [
-        "arrows/arrow-kayak",
-        "arrows/arrow-canoe"
-       ]
-      },
-      {
-       "layer": "two-numbers",
-       "why": "the yacht's point pulses, the yacht swells once ('larger'), and its arrow is drawn again",
-       "props": [
-        "vessels/motor-yacht-set",
-        "arrows/arrow-yacht-again"
-       ]
-      }
-     ],
-     "keep_legacy_picture": true,
-     "keep_reason": "U3 v5 (plans/context/units/unit-03-APPROVED-v5.pdf, panels_v5) P16-P17: two arrows to kayak and canoe almost the same way, older arrows dim; yacht arrow darkens pointing a different way PROVISIONAL: matched from the panel text only, legacy frames NOT yet compared (capture OOM 2026-12-19 19:1x-19:41); confirm on G6 frames before landing.",
-     "shot": {
-      "rig": "fleet",
-      "at_s": 19.4,
-      "duration_s": 9.333,
-      "from": "plane",
-      "to": "plane"
-     }
-    },
-    "audio": {
-     "voice": "clean voice-only file(s), one per line: assets/voice/lines/B029_almost-the-same-way.wav",
-     "music": "the real score (assets/audio/score/workshop-score.mp3); no stand-in beds",
-     "sfx": [],
-     "sfx_note": "no sound effects (Hadi, 2026-12-10)",
-     "clips": [
-      "voice-029"
-     ]
-    },
-    "status": "built in system (batch 6, section-zero-b001-030.json; awaiting Hadi review)",
-    "timing": {
-     "follow": {
-      "clip_id": "voice-029",
-      "tail_s": 0.9025
-     }
-    },
-    "src": "plans/context/units/unit-03/TRANSCRIPT_LOCKED.md#B029",
-    "clips": [
-     {
-      "id": "voice-029",
-      "asset": "line-b029",
-      "why": "Voices (J0128): Hadi take of unchanged wording (default, mixed mode); Ravi take length-matched ±3% for Ravi-only mode. B029 Ravi placeholder take (tts speed 104, 5.14 syl/s), speech onset 187.006 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS.",
-      "gain": 0.8737,
-      "voices": {
-       "hadi_held": "line-b029",
-       "ravi": {
-        "asset": "ravi-b029",
-        "gain": 0.7482,
-        "fadeIn": 0.01,
-        "fadeOut": 0.02,
-        "fadeCurve": "linear"
-       },
-       "previous": null
-      },
-      "voices_why": "Hadi 2026-12-11 02:32: iterated part plays Ravi until final clone swap",
-      "at": 0.3905,
-      "markers": [
-       {
-        "id": "B029.w01",
-        "word": "They",
-        "offset_s": 0.0005
-       },
-       {
-        "id": "B029.w02",
-        "word": "point",
-        "offset_s": 0.1295
-       },
-       {
-        "id": "B029.w03",
-        "word": "almost",
-        "offset_s": 0.3305
-       },
-       {
-        "id": "B029.w04",
-        "word": "the",
-        "offset_s": 0.8895
-       },
-       {
-        "id": "B029.w05",
-        "word": "same",
-        "offset_s": 1.1095
-       },
-       {
-        "id": "B029.w06",
-        "word": "way.",
-        "offset_s": 1.3295
-       },
-       {
-        "id": "B029.w07",
-        "word": "Now",
-        "offset_s": 1.9905
-       },
-       {
-        "id": "B029.w08",
-        "word": "look",
-        "offset_s": 1.9905
-       },
-       {
-        "id": "B029.w09",
-        "word": "at",
-        "offset_s": 2.4095
-       },
-       {
-        "id": "B029.w10",
-        "word": "the",
-        "offset_s": 2.5105
-       },
-       {
-        "id": "B029.w11",
-        "word": "yacht.",
-        "offset_s": 2.6105
-       },
-       {
-        "id": "B029.w12",
-        "word": "It’s",
-        "offset_s": 3.3495
-       },
-       {
-        "id": "B029.w13",
-        "word": "larger,",
-        "offset_s": 3.4305
-       },
-       {
-        "id": "B029.w14",
-        "word": "and",
-        "offset_s": 3.7295
-       },
-       {
-        "id": "B029.w15",
-        "word": "its",
-        "offset_s": 4.3295
-       },
-       {
-        "id": "B029.w16",
-        "word": "design",
-        "offset_s": 4.6695
-       },
-       {
-        "id": "B029.w17",
-        "word": "is",
-        "offset_s": 4.9895
-       },
-       {
-        "id": "B029.w18",
-        "word": "more",
-        "offset_s": 5.1905
-       },
-       {
-        "id": "B029.w19",
-        "word": "recent.",
-        "offset_s": 5.3505
-       },
-       {
-        "id": "B029.w20",
-        "word": "Its",
-        "offset_s": 6.4505
-       },
-       {
-        "id": "B029.w21",
-        "word": "arrow",
-        "offset_s": 6.4505
-       },
-       {
-        "id": "B029.w22",
-        "word": "points",
-        "offset_s": 6.6905
-       },
-       {
-        "id": "B029.w23",
-        "word": "a",
-        "offset_s": 7.0505
-       },
-       {
-        "id": "B029.w24",
-        "word": "different",
-        "offset_s": 7.3295
-       },
-       {
-        "id": "B029.w25",
-        "word": "way.",
-        "offset_s": 7.5505
-       }
-      ]
-     }
-    ],
-    "signals": {
-     "pulse-yacht-b029": {
-      "type": "pulse",
-      "at": {
-       "beat": "B029",
-       "word_id": "B029.w11",
-       "offset_s": 0.0635
-      },
-      "amount": 0.1,
-      "attack": 0.15,
-      "release": 0.2,
-      "mention": "B029 \"Now look at the YACHT\": /j/ onset 189.6965 scene on playing take ravi-b029 (placeholder-ravi/B029_almost-the-same-way.wav, MIXED + RAVI ONLY, Hadi take held) @187.0065, file 2.690 s ±25 ms: schwa F2 ~1.8 kHz, F1 drops to ~190 Hz at 2.665, F2 palatal plateau ~2.37-2.45 kHz from 2.690, vowel F1 rise 2.795 (row 6153; was 189.7265 = file 2.720, the 400-2500 Hz floor). Replaces the ring node pulse-yacht and drops pulse-origin (arrows not on screen yet). ATOM-PULSE-P4P5-B029-B035",
-      "sync": "peak = at + attack = 189.6765 = onset - 20 ms (Hadi pulse rule; PLN-PULSE-RETIME P4). Re-measure if the Hadi clone take replaces the Ravi take."
-     }
     }
-   },
-   {
-    "id": "B030",
-    "title": "Why directions help",
-    "purpose": "Why directions help — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
-    "motifs": [
-     "M07"
-    ],
-    "written": {
-     "narration": "With one number, we could only say bigger or smaller. With a direction, we can see that the canoe and kayak are alike in more than one way: in size and in history.",
-     "caption": "With one number, we could only say bigger or smaller. With a direction, we can see that the canoe and kayak are alike in more than one way: in size and in history.",
-     "on_screen_text": [
-      "Size",
-      "Longer history",
-      "More recent designs"
-     ],
-     "on_screen_text_note": "draft: needs Hadi - read from the cut frames"
-    },
-    "visual": {
-     "notes": "Hold the canoe and kayak directions through the approved comparison. The next beat brings in coracle first.",
-     "layers": [
-      {
-       "layer": "two-numbers",
-       "why": "the kayak and canoe points pulse and a dashed ring gathers them: alike in more than one way",
-       "props": [
-        "pulses/pair-ellipse"
-       ]
-      },
-      {
-       "layer": "two-numbers",
-       "why": "at the splice the half-plane names dim, leading into the next vessel words",
-       "props": [
-        "plane-labels"
-       ]
-      },
-      {
-       "layer": "held-opening",
-       "by": "p054bc",
-       "why": "hold wrapper: the opening/tray subtrees stay frozen while the inserted narration plays (P051 insert, made explicit by p054bc)"
-      },
-      {
-       "layer": "held-after-two-numbers",
-       "by": "p054bc",
-       "why": "hold wrapper: the later film subtrees stay frozen while the inserted narration plays (P051 inserts)"
-      },
-      {
-       "layer": "two-numbers",
-       "by": "p054bc",
-       "why": "P054c 2b-2c: 'one number' = ghosts drop onto the size line (history axis, boats and bright arrows step back), chevron right on 'bigger' and left on 'smaller'; 'direction' restores the plane; one pulse on the pair at 'kayak'; ring on 'alike'; size components + amber bar on 'size'; history components + amber bar on 'history'",
-       "props": [
-        "value-marks/comp-canoe-size",
-        "value-marks/comp-kayak-size",
-        "value-marks/order-chevron",
-        "signal p054c-pulse-pair (kayak, canoe)",
-        "pulses/pair-ellipse",
-        "value-marks/comp-canoe-history",
-        "value-marks/comp-kayak-history"
-       ]
-      }
-     ],
-     "keep_legacy_picture": true,
-     "keep_reason": "U3 v5 (plans/context/units/unit-03-APPROVED-v5.pdf, panels_v5) P18-P19: everything dims except dashed drops to the size axis with a double chevron; brown loop circles kayak+canoe with drops to size and a line across to history PROVISIONAL: matched from the panel text only, legacy frames NOT yet compared (capture OOM 2026-12-19 19:1x-19:41); confirm on G6 frames before landing.",
-     "shot": {
-      "rig": "fleet",
-      "at_s": 28.733,
-      "duration_s": 10.503,
-      "from": "plane",
-      "to": "plane"
-     }
-    },
-    "audio": {
-     "voice": "clean voice-only file(s), one per line: assets/opening/cost-and-phrase-source/cont-takes/30.wav, assets/voice/lines/B031_add-more-vessel-words.wav",
-     "music": "the real score (assets/audio/score/workshop-score.mp3); no stand-in beds",
-     "sfx": [],
-     "sfx_note": "no sound effects (Hadi, 2026-12-10)",
-     "clips": [
-      "take-30",
-      "voice-031"
-     ]
-    },
-    "status": "built in system (batch 6, section-zero-b001-030.json; awaiting Hadi review)",
-    "timing": {
-     "follow": {
-      "clip_id": "take-30",
-      "tail_s": 1.4257
-     }
-    },
-    "src": "plans/context/units/unit-03/TRANSCRIPT_LOCKED.md#B030",
-    "clips": [
-     {
-      "id": "take-30",
-      "asset": "ravi-b030",
-      "gain": 0.7371,
-      "fadeIn": 0.01,
-      "fadeOut": 0.02,
-      "fadeCurve": "linear",
-      "why": "B030 Ravi placeholder take (tts speed 121, 5.1 syl/s), speech onset 196.432 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS. Voices (J0128): wording changed, Ravi take only until a clone of this wording exists.",
-      "voices": {
-       "hadi": null,
-       "ravi": "ravi-b030",
-       "previous": null
-      },
-      "at": 0.5373,
-      "markers": [
-       {
-        "id": "B030.w01",
-        "word": "With",
-        "offset_s": -0.0003
-       },
-       {
-        "id": "B030.w02",
-        "word": "one",
-        "offset_s": 0.1097
-       },
-       {
-        "id": "B030.w03",
-        "word": "number,",
-        "offset_s": 0.2897
-       },
-       {
-        "id": "B030.w04",
-        "word": "we",
-        "offset_s": 0.8097
-       },
-       {
-        "id": "B030.w05",
-        "word": "could",
-        "offset_s": 0.8697
-       },
-       {
-        "id": "B030.w06",
-        "word": "only",
-        "offset_s": 0.9497
-       },
-       {
-        "id": "B030.w07",
-        "word": "say",
-        "offset_s": 1.0697
-       },
-       {
-        "id": "B030.w08",
-        "word": "bigger",
-        "offset_s": 1.2697
-       },
-       {
-        "id": "B030.w09",
-        "word": "or",
-        "offset_s": 1.6297
-       },
-       {
-        "id": "B030.w10",
-        "word": "smaller.",
-        "offset_s": 2.0297
-       },
-       {
-        "id": "B030.w11",
-        "word": "With",
-        "offset_s": 3.0097
-       },
-       {
-        "id": "B030.w12",
-        "word": "a",
-        "offset_s": 3.0297
-       },
-       {
-        "id": "B030.w13",
-        "word": "direction,",
-        "offset_s": 3.1297
-       },
-       {
-        "id": "B030.w14",
-        "word": "we",
-        "offset_s": 3.8497
-       },
-       {
-        "id": "B030.w15",
-        "word": "can",
-        "offset_s": 3.9497
-       },
-       {
-        "id": "B030.w16",
-        "word": "see",
-        "offset_s": 4.0697
-       },
-       {
-        "id": "B030.w17",
-        "word": "that",
-        "offset_s": 4.2297
-       },
-       {
-        "id": "B030.w18",
-        "word": "the",
-        "offset_s": 4.4097
-       },
-       {
-        "id": "B030.w19",
-        "word": "canoe",
-        "offset_s": 4.5897
-       },
-       {
-        "id": "B030.w20",
-        "word": "and",
-        "offset_s": 4.7497
-       },
-       {
-        "id": "B030.w21",
-        "word": "kayak",
-        "offset_s": 5.0697
-       },
-       {
-        "id": "B030.w22",
-        "word": "are",
-        "offset_s": 5.4497
-       },
-       {
-        "id": "B030.w23",
-        "word": "alike",
-        "offset_s": 5.5897
-       },
-       {
-        "id": "B030.w24",
-        "word": "in",
-        "offset_s": 5.7497
-       },
-       {
-        "id": "B030.w25",
-        "word": "more",
-        "offset_s": 5.9897
-       },
-       {
-        "id": "B030.w26",
-        "word": "than",
-        "offset_s": 6.2097
-       },
-       {
-        "id": "B030.w27",
-        "word": "one",
-        "offset_s": 6.3897
-       },
-       {
-        "id": "B030.w28",
-        "word": "way:",
-        "offset_s": 6.6097
-       },
-       {
-        "id": "B030.w29",
-        "word": "in",
-        "offset_s": 7.1097
-       },
-       {
-        "id": "B030.w30",
-        "word": "size",
-        "offset_s": 7.2097
-       },
-       {
-        "id": "B030.w31",
-        "word": "and",
-        "offset_s": 7.5297
-       },
-       {
-        "id": "B030.w32",
-        "word": "in",
-        "offset_s": 7.9697
-       },
-       {
-        "id": "B030.w33",
-        "word": "history.",
-        "offset_s": 8.1097
-       }
-      ]
-     }
-    ],
-    "signals": {
-     "p054c-pulse-pair": {
-      "type": "pulse",
-      "at": {
-       "beat": "B030",
-       "word_id": "B030.w21",
-       "offset_s": 0.0123
-      },
-      "amount": 0.1,
-      "attack": 0.15,
-      "release": 0.2,
-      "mention": "B030 \"the canoe and KAY-ak\": ca-NOE /n/ and KAY /k/ are 0.387 s apart (< 0.5 s), so ONE pulse on the pair at KAY-ak (PLN-P054c step 8 fallback); replaces the simultaneous pulse-kayak + pulse-canoe rings",
-      "sync": "peak = at + attack = kayak onset - 20 ms"
-     }
-    }
-   }
-  ],
-  "title": "Arrows from the centre: direction says more than one number",
-  "src": "U3 APPROVED v5 p4-p5 P11-P19",
-  "visual": {
-   "nodes": [
-    {
-     "id": "u3-s3-carry-vignette",
-     "type": "group",
-     "box": [
-      0,
-      0,
-      1280,
-      720
-     ],
-     "time": [
-      0,
-      "@scene_end"
-     ],
-     "style": {
-      "background": "radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 58%, rgba(58,42,24,0.55) 100%)",
-      "pointerEvents": "none"
-     },
-     "tracks": {
-      "opacity": [
-       [
-        0,
-        0.2
-       ],
-       [
-        "@scene_end",
-        0.2
-       ]
-      ]
-     },
-     "why": "Scene-long carry: one held edge grade across B027, B028, B029, B030 so the kept legacy picture reads as one camera setup (arrows from the centre); centre 58% fully transparent, nothing over the action, fades in/out at the scene edges only. | U3-PERFECT-1430: held at 0.2 across scene joins (no 0.2->0->0.2 breathing at each join); fades in only at the unit start (B022) and out only at B035.1 end.",
-     "children": [],
-     "src": "U3 APPROVED v5 p4-p5 P11-P19"
-    }
-   ]
   }
- }
 ]

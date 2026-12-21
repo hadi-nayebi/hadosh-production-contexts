@@ -1,830 +1,780 @@
 {
- "_readme": [
-  "Section Zero, Beats 001-035 (0:00.000-4:00.145). This one file is the directorial/editorial layer: every decision about the video lives here.",
-  "How to read it, from the top down (higher levels give the reasons for the lower ones):",
-  "  objective  - what the whole video must achieve, for whom, core idea, tone.",
-  "  story      - the arc, and motifs: things set up early and paid off later (setups -> payoffs, by beat).",
-  "  units      - chapters (opening, tabletop, camera lift, inside the computer, language space, text calculator...): purpose, how each serves the objective, beat range, and theme rules (e.g. U01 motion style: bouncy, physical).",
-  "  beats      - the atomic unit, B001-B107 for the whole film. Each beat weaves three strands: written (narration + on-screen text), visual (notes + the layers it uses, each with a why), audio (voice, music, sfx). Only B001-B020 have layers in this file.",
-  "  variants - A/B versions of a stretch (compiler/v2/VARIANTS.md): {group: {fork_beat, rejoin_beat, fork, rejoin, options [one inline = the timeline as it is; others = complete containers with own beats/nodes/audio on their own clock], default, decided}}. The live player offers them with a 3-2-1 countdown before the fork; final render plays only inline content (default).",
-  "Anything marked \"draft: needs Hadi\" was inferred by Muse and waits for Hadi.",
-  "Rendering sections (the only part the HTML player reads; it ignores everything above):",
-  "  set     - the Blender set this shot was built on (camera, tabletop plane, lights), exported by tools/blender/export_set.py. Reference for perspective; the player does not read .blend files.",
-  "  assets  - every image, video and sound, by id -> file under assets/ (sha256 pins the exact file).",
-  "  cues    - named moments in seconds (e.g. words-land). Times anywhere can use a cue name.",
-  "  signals - reusable motion curves, e.g. a bounce (height of first hop, how much each next hop shrinks, gravity). Tracks add them on top of their base keys.",
-  "  tracks  - shared animation curves used by several layers.",
-  "  audio   - each voice line, sound effect and the music bed, with its start/end time and gain.",
-  "  grade   - the colour grade over the whole picture.",
-  "  root    - the layers, painted back to front: room -> table -> camera (B009 push: ChatGPT-rendered 3D views, pose from a JSON track) -> title -> computer -> lamp -> crt-text -> crt-light -> book -> words -> numbers -> english -> count -> arrow -> writing -> tray -> teaching. Each layer holds its whole 0-121.433 s timeline; a layer clock maps film time to the time its animation was authored in.",
-  "Track keys are [time, value, ease]; ease names how the motion ARRIVES at that key: smooth (default), linear, hold.",
-  "Edit rule: every change is made either here (JSON) or by re-rendering an asset. Nothing about this video lives in the HTML.",
-  "Camera: a \"views\" layer holds registered stills along a camera path; its pose track is the camera. Layers with follow {views: id} ride that camera. Any asset marked STAND-IN in its note is a placeholder lifted from the review cut and must be replaced by a rendered asset.",
-  "SPLIT (2026-12-10): this ROOT file holds the film-wide parts (objective, story, units, set, grade, warps, cameras, master, score, shared assets/cues/tracks, the shared room/table and the shell groups). Each five-beat stretch lives in section-zero/<stretch>.json (its beats, the render subtrees it owns, its voice clips, its signals/cues, and NEW assets/cues/tracks it adds). The generic $include (player.js MuseScene.resolveIncludes; system/capture/scene_include.py) joins them into one film. Ownership: tools/split_config.section-zero.json.",
-  "TX-U09-LOCK (row 11236, 2026-12-13): Unit 9 locked beats inserted at B083; later film +28.773621 s via time_insert at 715.21511, clock hold removed and later node local times shifted so captions advance through the new beats (local = global - 60.829333).",
-  "TX-U10-LOCK (row 11762, 2026-12-13): Unit 10 locked beats B087-B094.1 (25 beats, locked order) replace the pre-lock span at 743.988731; later film +10.147478 s via time_insert at 846.756462, clock hold removed and later node local times shifted (local = global - 60.829333). Retired-beat alt groups alt-b087/b089/b092a/b093/b094a/b094e/b094g/b094i un-included from variants (pre-lock wording; files kept, revertible by re-adding the $include lines). U07 beat span now B087-B094.1.",
-  "TX-U10-LOCK row 11762: music bar-9 cue anchor B087 -> B087.1 (B087 silent); gainKeys ride moved to the regenerated cue.",
-  "TX-U11-LOCK (row 11822, 2026-12-13): Unit 11 locked beats B095-B098.3 (16 beats, locked order) replace the pre-lock span at 856.90394; later film +52.780918 s via time_insert at 887.610232, clock hold removed and later node local times shifted (local = global - 60.829333). Pre-lock alt groups alt-b095/alt-b097 un-included from variants (pre-lock wording; files kept, revertible by re-adding the $include lines). Music anchor B095 -> B095.1 (B095 silent). U08 end fixed to runtime.",
-  "TX-U12-LOCK (row 12810, 2026-12-13): Unit 12 locked beats B099-B102.3 (16 beats, locked order) replace the pre-lock B099+B102 span at 940.39115; later film +84.56748 s via time_insert at 957.05817, clock hold removed and later node local times shifted (local = global - 60.829333). Pre-lock alt group alt-b099 un-included from variants (pre-lock wording; file kept, revertible by re-adding the $include line). U08 end fixed to runtime.",
-  "TX-U13-LOCK (row 12560, 2026-12-13): Unit 13 locked beats B103-B104.6 (17 beats, locked order) replace retired pre-lock B105 at 1041.62565; later film +99.083228 s via time_insert at 1046.325713, clock hold removed and later node local times shifted (local = global - 60.829333). B103 pause_after 2.0 s silent blank hold in JSON. Retired alt group alt-b105 un-included from variants/assets (file kept, revertible by re-adding the $include lines). U08 end fixed to runtime.",
-  "TX-U14-LOCK (row 12840, 2026-12-13): Unit 14 locked beats B106-B107.4 (11 beats, locked order) replace pre-lock B106-B109 tail at 1145.408941; film end +23.225396 s via time_insert at 1176.593858, clock hold removed (local = global - 60.829333). Retired B108/B109 removed from the runtime. U08 end/beats fixed to runtime."
- ],
- "objective": {
-  "title": "How would you turn a word into numbers?",
-  "audience": "Curious general viewers of Hadosh Academy with no machine-learning background; draft: needs Hadi",
-  "goal": "Let the viewer discover, step by step, why a language model represents each word as many numbers (a direction in a high-dimensional concept space), so similar meanings point similar ways and the idea survives a change of word or language; leave them with a tool (the picture) for the rest of the series and a question about context. draft: needs Hadi",
-  "core_idea": "Turn each word into numbers in such a way that a computer could understand what they mean: meaning lives in directions, not single numbers. (first half quoted from Beat 003; second half draft: needs Hadi)",
-  "tone": "Calm, curious, second-person workshop guide; question, hold, reveal; the viewer tries the next move before the answer appears. draft: needs Hadi",
-  "theme": "Discovery by doing: physical workshop props on a tray turn into arrows inside the computer. draft: needs Hadi",
-  "status": "Review cut 12:16.033 exists (ChatGPT, OpenCV chain). System rebuild in progress: B001–005 built (awaiting review), B018 proof, B009 camera curve. Polish scope 0:00–9:23.833 (B001–B086). B087+ open for later iteration; Hadi not yet convinced the text calculator lands. Two further sections not yet built.",
-  "draft": "needs Hadi"
- },
- "story": {
-  "arc": [
-   "Act 1 (B001–B008): the question and the contract: turn every English word into numbers a computer could understand; we stop where ideas run into trouble. draft: needs Hadi",
-   "Act 2 (B009–B020): one number per word works as a name tag and as an order by size, but cannot also show the galleon's era. draft: needs Hadi",
-   "Act 3 (B021–B033): two numbers make a plane; arrows from one center show similar words point similar ways. draft: needs Hadi",
-   "Act 4 (B034–B048): speed needs a third axis straight up; purpose (home vs patrol) needs a fourth, and the room has no direction left, so we step inside the computer. draft: needs Hadi",
-   "Act 5 (B049–B077): in concept space the boat arrows share boatness; small steps from its tip point toward house and patrol; the house cluster has its own local map. draft: needs Hadi",
-   "Act 6 (B078–B086): this is the concept space a language model learns from text; the idea of a boat survives the change from boat to barco. draft: needs Hadi",
-   "Act 7 (B087–B099): phrases and tokens reach the same directions; the text calculator builds sentence, paragraph, chapter, book. Open: Hadi not yet convinced. draft: needs Hadi",
-   "Act 8 (B100–B107): back to the map, more dimensions than we can show (12,288), and the hand-off question: can context change a word's direction (bank)? draft: needs Hadi",
-   "Acts 9–10: two sections not yet built (content unknown). draft: needs Hadi"
-  ],
-  "motifs": [
-   {
-    "id": "M01",
-    "name": "Words to numbers",
-    "description": "The central conversion: a word becomes one, then two, then three, then thousands of numbers, and the numbers become a direction.",
-    "setups": [
-     {
-      "beat": "B001",
-      "how": "The opening question: how does a language model turn words into numbers without losing their meaning?"
-     },
-     {
-      "beat": "B003",
-      "how": "Loop arrow carries WORDS into a grouped number result."
-     }
-    ],
-    "payoffs": [
-     {
-      "beat": "B009",
-      "how": "First attempt: one number for every word."
-     },
-     {
-      "beat": "B021",
-      "how": "Two numbers place every word at a point on a plane."
-     }
-    ],
-    "draft": "needs Hadi",
-    "payoffs_planned": [
-     {
-      "beat": "B036",
-      "how": "A third number, straight up from the tray."
-     },
-     {
-      "beat": "B092.2",
-      "how": "GPT-3 uses 12,288 coordinates per position. (was B104, retired in arc v4; carried by B092b)"
-     }
-    ],
-    "status": "Hadi 09:02: beats after B035 removed for rebuild; *_planned items return when rebuilt."
-   },
-   {
-    "id": "M04",
-    "name": "The curl / loop arrow",
-    "description": "The looping arrow in B003 turns the conversion into an action.",
-    "setups": [
-     {
-      "beat": "B003",
-      "how": "Loop arrow from WORDS to the grouped numbers."
-     }
-    ],
-    "payoffs": [
-     {
-      "beat": "B027",
-      "how": "Tentative: arrows return as the shafts drawn from one center to each word; the arrow becomes the representation itself. draft: needs Hadi — no explicit payoff found in the sources."
-     }
-    ],
+  "_readme": ["Section Zero, Beats 001-035 (0:00.000-4:00.145). This one file is the directorial/editorial layer: every decision about the video lives here.", "How to read it, from the top down (higher levels give the reasons for the lower ones):", "  objective  - what the whole video must achieve, for whom, core idea, tone.", "  story      - the arc, and motifs: things set up early and paid off later (setups -> payoffs, by beat).", "  units      - chapters (opening, tabletop, camera lift, inside the computer, language space, text calculator...): purpose, how each serves the objective, beat range, and theme rules (e.g. U01 motion style: bouncy, physical).", "  beats      - the atomic unit, B001-B107 for the whole film. Each beat weaves three strands: written (narration + on-screen text), visual (notes + the layers it uses, each with a why), audio (voice, music, sfx). Only B001-B020 have layers in this file.", "  variants - A/B versions of a stretch (compiler/v2/VARIANTS.md): {group: {fork_beat, rejoin_beat, fork, rejoin, options [one inline = the timeline as it is; others = complete containers with own beats/nodes/audio on their own clock], default, decided}}. The live player offers them with a 3-2-1 countdown before the fork; final render plays only inline content (default).", "Anything marked \"draft: needs Hadi\" was inferred by Muse and waits for Hadi.", "Rendering sections (the only part the HTML player reads; it ignores everything above):", "  set     - the Blender set this shot was built on (camera, tabletop plane, lights), exported by tools/blender/export_set.py. Reference for perspective; the player does not read .blend files.", "  assets  - every image, video and sound, by id -> file under assets/ (sha256 pins the exact file).", "  cues    - named moments in seconds (e.g. words-land). Times anywhere can use a cue name.", "  signals - reusable motion curves, e.g. a bounce (height of first hop, how much each next hop shrinks, gravity). Tracks add them on top of their base keys.", "  tracks  - shared animation curves used by several layers.", "  audio   - each voice line, sound effect and the music bed, with its start/end time and gain.", "  grade   - the colour grade over the whole picture.", "  root    - the layers, painted back to front: room -> table -> camera (B009 push: ChatGPT-rendered 3D views, pose from a JSON track) -> title -> computer -> lamp -> crt-text -> crt-light -> book -> words -> numbers -> english -> count -> arrow -> writing -> tray -> teaching. Each layer holds its whole 0-121.433 s timeline; a layer clock maps film time to the time its animation was authored in.", "Track keys are [time, value, ease]; ease names how the motion ARRIVES at that key: smooth (default), linear, hold.", "Edit rule: every change is made either here (JSON) or by re-rendering an asset. Nothing about this video lives in the HTML.", "Camera: a \"views\" layer holds registered stills along a camera path; its pose track is the camera. Layers with follow {views: id} ride that camera. Any asset marked STAND-IN in its note is a placeholder lifted from the review cut and must be replaced by a rendered asset.", "SPLIT (2026-12-10): this ROOT file holds the film-wide parts (objective, story, units, set, grade, warps, cameras, master, score, shared assets/cues/tracks, the shared room/table and the shell groups). Each five-beat stretch lives in section-zero/<stretch>.json (its beats, the render subtrees it owns, its voice clips, its signals/cues, and NEW assets/cues/tracks it adds). The generic $include (player.js MuseScene.resolveIncludes; system/capture/scene_include.py) joins them into one film. Ownership: tools/split_config.section-zero.json.", "TX-U09-LOCK (row 11236, 2026-12-13): Unit 9 locked beats inserted at B083; later film +28.773621 s via time_insert at 715.21511, clock hold removed and later node local times shifted so captions advance through the new beats (local = global - 60.829333).", "TX-U10-LOCK (row 11762, 2026-12-13): Unit 10 locked beats B087-B094.1 (25 beats, locked order) replace the pre-lock span at 743.988731; later film +10.147478 s via time_insert at 846.756462, clock hold removed and later node local times shifted (local = global - 60.829333). Retired-beat alt groups alt-b087/b089/b092a/b093/b094a/b094e/b094g/b094i un-included from variants (pre-lock wording; files kept, revertible by re-adding the $include lines). U07 beat span now B087-B094.1.", "TX-U10-LOCK row 11762: music bar-9 cue anchor B087 -> B087.1 (B087 silent); gainKeys ride moved to the regenerated cue.", "TX-U11-LOCK (row 11822, 2026-12-13): Unit 11 locked beats B095-B098.3 (16 beats, locked order) replace the pre-lock span at 856.90394; later film +52.780918 s via time_insert at 887.610232, clock hold removed and later node local times shifted (local = global - 60.829333). Pre-lock alt groups alt-b095/alt-b097 un-included from variants (pre-lock wording; files kept, revertible by re-adding the $include lines). Music anchor B095 -> B095.1 (B095 silent). U08 end fixed to runtime.", "TX-U12-LOCK (row 12810, 2026-12-13): Unit 12 locked beats B099-B102.3 (16 beats, locked order) replace the pre-lock B099+B102 span at 940.39115; later film +84.56748 s via time_insert at 957.05817, clock hold removed and later node local times shifted (local = global - 60.829333). Pre-lock alt group alt-b099 un-included from variants (pre-lock wording; file kept, revertible by re-adding the $include line). U08 end fixed to runtime.", "TX-U13-LOCK (row 12560, 2026-12-13): Unit 13 locked beats B103-B104.6 (17 beats, locked order) replace retired pre-lock B105 at 1041.62565; later film +99.083228 s via time_insert at 1046.325713, clock hold removed and later node local times shifted (local = global - 60.829333). B103 pause_after 2.0 s silent blank hold in JSON. Retired alt group alt-b105 un-included from variants/assets (file kept, revertible by re-adding the $include lines). U08 end fixed to runtime.", "TX-U14-LOCK (row 12840, 2026-12-13): Unit 14 locked beats B106-B107.4 (11 beats, locked order) replace pre-lock B106-B109 tail at 1145.408941; film end +23.225396 s via time_insert at 1176.593858, clock hold removed (local = global - 60.829333). Retired B108/B109 removed from the runtime. U08 end/beats fixed to runtime."],
+  "objective": {
+    "title": "How would you turn a word into numbers?",
+    "audience": "Curious general viewers of Hadosh Academy with no machine-learning background; draft: needs Hadi",
+    "goal": "Let the viewer discover, step by step, why a language model represents each word as many numbers (a direction in a high-dimensional concept space), so similar meanings point similar ways and the idea survives a change of word or language; leave them with a tool (the picture) for the rest of the series and a question about context. draft: needs Hadi",
+    "core_idea": "Turn each word into numbers in such a way that a computer could understand what they mean: meaning lives in directions, not single numbers. (first half quoted from Beat 003; second half draft: needs Hadi)",
+    "tone": "Calm, curious, second-person workshop guide; question, hold, reveal; the viewer tries the next move before the answer appears. draft: needs Hadi",
+    "theme": "Discovery by doing: physical workshop props on a tray turn into arrows inside the computer. draft: needs Hadi",
+    "status": "Review cut 12:16.033 exists (ChatGPT, OpenCV chain). System rebuild in progress: B001–005 built (awaiting review), B018 proof, B009 camera curve. Polish scope 0:00–9:23.833 (B001–B086). B087+ open for later iteration; Hadi not yet convinced the text calculator lands. Two further sections not yet built.",
     "draft": "needs Hadi"
-   },
-   {
-    "id": "M05",
-    "name": "The galleon (size and era)",
-    "description": "One vessel carries the argument from one number to two.",
-    "setups": [
-     {
-      "beat": "B009",
-      "how": "Galleon is eight."
-     },
-     {
-      "beat": "B017",
-      "how": "The date tag: a galleon brings to mind an earlier era."
-     },
-     {
-      "beat": "B018",
-      "how": "Moving it left or right only changes size."
-     }
+  },
+  "story": {
+    "arc": ["Act 1 (B001–B008): the question and the contract: turn every English word into numbers a computer could understand; we stop where ideas run into trouble. draft: needs Hadi", "Act 2 (B009–B020): one number per word works as a name tag and as an order by size, but cannot also show the galleon's era. draft: needs Hadi", "Act 3 (B021–B033): two numbers make a plane; arrows from one center show similar words point similar ways. draft: needs Hadi", "Act 4 (B034–B048): speed needs a third axis straight up; purpose (home vs patrol) needs a fourth, and the room has no direction left, so we step inside the computer. draft: needs Hadi", "Act 5 (B049–B077): in concept space the boat arrows share boatness; small steps from its tip point toward house and patrol; the house cluster has its own local map. draft: needs Hadi", "Act 6 (B078–B086): this is the concept space a language model learns from text; the idea of a boat survives the change from boat to barco. draft: needs Hadi", "Act 7 (B087–B099): phrases and tokens reach the same directions; the text calculator builds sentence, paragraph, chapter, book. Open: Hadi not yet convinced. draft: needs Hadi", "Act 8 (B100–B107): back to the map, more dimensions than we can show (12,288), and the hand-off question: can context change a word's direction (bank)? draft: needs Hadi", "Acts 9–10: two sections not yet built (content unknown). draft: needs Hadi"],
+    "motifs": [
+      {
+        "id": "M01",
+        "name": "Words to numbers",
+        "description": "The central conversion: a word becomes one, then two, then three, then thousands of numbers, and the numbers become a direction.",
+        "setups": [
+          {
+            "beat": "B001",
+            "how": "The opening question: how does a language model turn words into numbers without losing their meaning?"
+          },
+          {
+            "beat": "B003",
+            "how": "Loop arrow carries WORDS into a grouped number result."
+          }
+        ],
+        "payoffs": [
+          {
+            "beat": "B009",
+            "how": "First attempt: one number for every word."
+          },
+          {
+            "beat": "B021",
+            "how": "Two numbers place every word at a point on a plane."
+          }
+        ],
+        "draft": "needs Hadi",
+        "payoffs_planned": [
+          {
+            "beat": "B036",
+            "how": "A third number, straight up from the tray."
+          },
+          {
+            "beat": "B092.2",
+            "how": "GPT-3 uses 12,288 coordinates per position. (was B104, retired in arc v4; carried by B092b)"
+          }
+        ],
+        "status": "Hadi 09:02: beats after B035 removed for rebuild; *_planned items return when rebuilt."
+      },
+      {
+        "id": "M04",
+        "name": "The curl / loop arrow",
+        "description": "The looping arrow in B003 turns the conversion into an action.",
+        "setups": [
+          {
+            "beat": "B003",
+            "how": "Loop arrow from WORDS to the grouped numbers."
+          }
+        ],
+        "payoffs": [
+          {
+            "beat": "B027",
+            "how": "Tentative: arrows return as the shafts drawn from one center to each word; the arrow becomes the representation itself. draft: needs Hadi — no explicit payoff found in the sources."
+          }
+        ],
+        "draft": "needs Hadi"
+      },
+      {
+        "id": "M05",
+        "name": "The galleon (size and era)",
+        "description": "One vessel carries the argument from one number to two.",
+        "setups": [
+          {
+            "beat": "B009",
+            "how": "Galleon is eight."
+          },
+          {
+            "beat": "B017",
+            "how": "The date tag: a galleon brings to mind an earlier era."
+          },
+          {
+            "beat": "B018",
+            "how": "Moving it left or right only changes size."
+          }
+        ],
+        "payoffs": [
+          {
+            "beat": "B020",
+            "how": "Question: size and era independently?"
+          },
+          {
+            "beat": "B022",
+            "how": "A place for galleon on the plane."
+          },
+          {
+            "beat": "B023",
+            "how": "It moves toward the longer-history side while its size mark stays."
+          }
+        ],
+        "draft": "needs Hadi"
+      },
+      {
+        "id": "M06",
+        "name": "Question, hold, reveal (\"find the next move\")",
+        "description": "The teaching contract: stop where an idea runs into trouble, let the viewer guess, then reveal.",
+        "setups": [
+          {
+            "beat": "B004",
+            "how": "\"Where would you begin?\""
+          },
+          {
+            "beat": "B005",
+            "how": "We will stop where the idea runs into trouble."
+          },
+          {
+            "beat": "B006",
+            "how": "\"Before the answer appears, try to find the next move.\""
+          }
+        ],
+        "payoffs": [
+          {
+            "beat": "B021",
+            "how": "\"You guessed it right.\""
+          }
+        ],
+        "draft": "needs Hadi",
+        "payoffs_planned": [
+          {
+            "beat": "B036",
+            "how": "\"You guessed it. We need a third number.\""
+          },
+          {
+            "beat": "B047",
+            "how": "No direction left in the room."
+          }
+        ],
+        "status": "Hadi 09:02: beats after B035 removed for rebuild; *_planned items return when rebuilt."
+      },
+      {
+        "id": "M07",
+        "name": "Arrows and direction as meaning",
+        "description": "Similar words point in similar directions.",
+        "setups": [
+          {
+            "beat": "B027",
+            "how": "Arrows from one center to each boat."
+          },
+          {
+            "beat": "B028",
+            "how": "Canoe and kayak: which way would their arrows point?"
+          }
+        ],
+        "payoffs": [
+          {
+            "beat": "B030",
+            "how": "Directions show when words are alike in more than one way."
+          }
+        ],
+        "draft": "needs Hadi",
+        "payoffs_planned": [
+          {
+            "beat": "B055",
+            "how": "The average direction is boatness."
+          },
+          {
+            "beat": "B089",
+            "how": "A phrase points back toward the same idea."
+          }
+        ],
+        "status": "Hadi 09:02: beats after B035 removed for rebuild; *_planned items return when rebuilt."
+      },
+      {
+        "id": "M14",
+        "name": "The tray",
+        "description": "The ceramic tray is the workshop's map surface.",
+        "setups": [
+          {
+            "beat": "B008",
+            "how": "The small ceramic tray enters beside the CRT."
+          }
+        ],
+        "payoffs": [
+          {
+            "beat": "B033",
+            "how": "\"Now, back to the tray.\""
+          }
+        ],
+        "draft": "needs Hadi",
+        "payoffs_planned": [
+          {
+            "beat": "B036",
+            "how": "Third direction straight up from the tray."
+          },
+          {
+            "beat": "B099",
+            "how": "\"Our tray gave us three ways to compare boats.\" (was B100, retired in arc v4; carried by B099)"
+          }
+        ],
+        "status": "Hadi 09:02: beats after B035 removed for rebuild; *_planned items return when rebuilt."
+      }
     ],
-    "payoffs": [
-     {
-      "beat": "B020",
-      "how": "Question: size and era independently?"
-     },
-     {
-      "beat": "B022",
-      "how": "A place for galleon on the plane."
-     },
-     {
-      "beat": "B023",
-      "how": "It moves toward the longer-history side while its size mark stays."
-     }
+    "emphasis_rule": "emphasis = pulse on spoken mention: when the narration names a prop that is on screen and not already moving or landing, it swells once (signal type \"pulse\", x1.12-1.18, attack ~0.08 s, release ~0.35 s) at the word onset (cue say-<word>-<beat>). A pulse never replaces an entrance and never overlaps a bounce or a move of the same prop.",
+    "rules": ["EMPHASIS RULE (Hadi 2026-12-10 20:00, applies to every unit): pulse ONLY when the narration names an object that is on screen and the viewer must look at it now (Mayer signaling/coherence; Schneider et al. 2018: cue what the narration points to, decoration hurts). One pulse per mention; never two cues on one moment; no pulse on an object that is moving/entering; pulses >= 0.5 s apart, else only the object the sentence is about. Timing (ITU-R BT.1359-1: sound leading >45 ms / lagging >125 ms is detectable): pulse PEAK on the stressed-syllable onset, -40..0 ms (picture never later than sound), rise ~150 ms before. Onsets from forced alignment of the placed clean voice clip refined to the waveform onset. Shape: scale +10 %, attack 0.15 s, release 0.20 s, eased, no colour change.", "MATERIAL PROGRESSION (Hadi 2026-12-10 20:16, story level, governs every unit): 1D (one number) = flat sticker images with tight sticker shadows; 2D (two numbers, from the B021 camera lift) = 3D objects; 3D (lift into the third dimension) = more refined, higher-quality 3D objects, possibly glass-like; inside the computer = forms may alternate (e.g. wireframe), decided per unit later. Assets in every unit must match their stage.", "Sound effects: none, except the camera shutter at the photo moments (B033 print; later the second photograph). Hadi 2026-12-10 21:35."],
+    "motifs_planned": [
+      {
+        "id": "M02",
+        "name": "The book / dictionary",
+        "description": "The leather dictionary stands for \"every word in English\" and later for definitions and whole texts.",
+        "setups": [
+          {
+            "beat": "B001",
+            "how": "The dictionary opens in the first shot."
+          },
+          {
+            "beat": "B002",
+            "how": "Leaves turn on \"every word in English\"."
+          }
+        ],
+        "payoffs": [
+          {
+            "beat": "B087",
+            "how": "The dictionary test (doc: starts at 9:23.833): a definition phrase reaches the same idea as the word."
+          },
+          {
+            "beat": "B099",
+            "how": "\"That's what the book is about\": the text calculator builds a whole book from one crossing."
+          },
+          {
+            "beat": "B099",
+            "how": "Doc lists Beat 100 as \"book to houseboat\" (open). (was B100, retired in arc v4; carried by B099)"
+          }
+        ],
+        "draft": "needs Hadi"
+      },
+      {
+        "id": "M03",
+        "name": "The computer / CRT / LLM",
+        "description": "The CRT on the bench is the language model the viewer will eventually step inside.",
+        "setups": [
+          {
+            "beat": "B001",
+            "how": "A reflection sweeps across the CRT on \"language model\" and reveals LLM."
+          },
+          {
+            "beat": "B007",
+            "how": "Transformer lettering and the bulb on the computer lid."
+          }
+        ],
+        "payoffs": [
+          {
+            "beat": "B048",
+            "how": "\"Let's step inside the computer.\""
+          },
+          {
+            "beat": "B080",
+            "how": "\"A language model learns directions like these from patterns in its training text.\""
+          },
+          {
+            "beat": "B106",
+            "how": "Bank at the computer: the camera pulls back from the screen into the computer room."
+          }
+        ],
+        "draft": "needs Hadi"
+      },
+      {
+        "id": "M08",
+        "name": "Workshop photographs (\"keep that picture\")",
+        "description": "Workshop maps are saved as pictures and recalled inside the computer.",
+        "setups": [
+          {
+            "beat": "B033",
+            "how": "\"Keep that picture for later.\""
+          },
+          {
+            "beat": "B040",
+            "how": "\"Let's keep a picture of this pattern, too.\""
+          }
+        ],
+        "payoffs": [
+          {
+            "beat": "B049",
+            "how": "\"Remember this photograph?\""
+          },
+          {
+            "beat": "B054",
+            "how": "\"On the workshop tile...\""
+          },
+          {
+            "beat": "B056",
+            "how": "The pattern from our second workshop photograph comes back into view."
+          }
+        ],
+        "draft": "needs Hadi"
+      },
+      {
+        "id": "M09",
+        "name": "The houseboat (boat and home)",
+        "description": "A vessel that is also a home exposes a property the room cannot hold.",
+        "setups": [
+          {
+            "beat": "B034",
+            "how": "Houseboat and speedboat."
+          },
+          {
+            "beat": "B044",
+            "how": "The houseboat was designed to be a home."
+          }
+        ],
+        "payoffs": [
+          {
+            "beat": "B062",
+            "how": "The little step from the tip of boatness."
+          },
+          {
+            "beat": "B064",
+            "how": "That step points toward the idea of a house."
+          },
+          {
+            "beat": "B099",
+            "how": "\"It's a boat and it's a home.\" (was B100, retired in arc v4; carried by B099)"
+          }
+        ],
+        "draft": "needs Hadi"
+      },
+      {
+        "id": "M10",
+        "name": "The cutter (patrol)",
+        "description": "A near-twin of the houseboat on size, history and speed with a different job.",
+        "setups": [
+          {
+            "beat": "B042",
+            "how": "Look at the houseboat and the cutter."
+          },
+          {
+            "beat": "B043",
+            "how": "This cutter patrols the coast."
+          }
+        ],
+        "payoffs": [
+          {
+            "beat": "B058",
+            "how": "One built to patrol."
+          },
+          {
+            "beat": "B073",
+            "how": "Where does the cutter's step point?"
+          },
+          {
+            "beat": "B073",
+            "how": "Toward patrol."
+          }
+        ],
+        "draft": "needs Hadi"
+      },
+      {
+        "id": "M11",
+        "name": "Limit of the room / more dimensions",
+        "description": "Physical space runs out at three directions; the model has many more.",
+        "setups": [
+          {
+            "beat": "B046",
+            "how": "A fourth number for purpose."
+          },
+          {
+            "beat": "B047",
+            "how": "No direction left in this room perpendicular to all three."
+          }
+        ],
+        "payoffs": [
+          {
+            "beat": "B048",
+            "how": "Step inside the computer."
+          },
+          {
+            "beat": "B059",
+            "how": "We chose three because we can picture three."
+          },
+          {
+            "beat": "B079",
+            "how": "The concept space has room for many more."
+          },
+          {
+            "beat": "B102",
+            "how": "The model has many more coordinates than we can show. (was B103, retired in arc v4; carried by B102)"
+          },
+          {
+            "beat": "B092.2",
+            "how": "12,288 dimensions. (was B104, retired in arc v4; carried by B092b)"
+          }
+        ],
+        "draft": "needs Hadi"
+      },
+      {
+        "id": "M12",
+        "name": "Boatness",
+        "description": "The shared direction of all boat words.",
+        "setups": [
+          {
+            "beat": "B055",
+            "how": "The average arrow is named boatness."
+          }
+        ],
+        "payoffs": [
+          {
+            "beat": "B087",
+            "how": "The word boat points us toward boatness."
+          },
+          {
+            "beat": "B092",
+            "how": "Split boatness into tokens: boat + ness. (was B090, retired in arc v4; carried by B092)"
+          },
+          {
+            "beat": "B092",
+            "how": "A second route to boatness."
+          }
+        ],
+        "draft": "needs Hadi"
+      },
+      {
+        "id": "M13",
+        "name": "English and other languages",
+        "description": "The idea is separate from the English word.",
+        "setups": [
+          {
+            "beat": "B002",
+            "how": "ENGLISH lands on \"every word in English\"."
+          },
+          {
+            "beat": "B080",
+            "how": "\"These are a few examples from English.\""
+          }
+        ],
+        "payoffs": [
+          {
+            "beat": "B083",
+            "how": "Change the word you hear: can you still find the idea?"
+          },
+          {
+            "beat": "B085",
+            "how": "From boat to barco."
+          },
+          {
+            "beat": "B086",
+            "how": "Follow one meaning from one language to another."
+          }
+        ],
+        "draft": "needs Hadi"
+      },
+      {
+        "id": "M15",
+        "name": "Text calculator",
+        "description": "Change what goes in, and the direction that comes out changes; text builds up to a book.",
+        "setups": [
+          {
+            "beat": "B093",
+            "how": "A vessel made to store water describes a container."
+          },
+          {
+            "beat": "B094",
+            "how": "\"We can think of this as a text calculator.\""
+          }
+        ],
+        "payoffs": [
+          {
+            "beat": "B099",
+            "how": "\"We got there by adding to one crossing.\" draft: needs Hadi — Hadi is not yet convinced this concept lands."
+          }
+        ],
+        "draft": "needs Hadi"
+      },
+      {
+        "id": "M16",
+        "name": "Context changes direction (bank)",
+        "description": "The closing question that leads to the next section.",
+        "setups": [
+          {
+            "beat": "B105",
+            "how": "Could context change the direction? (flagged Weak; comment #21 deferred)"
+          }
+        ],
+        "payoffs": [
+          {
+            "beat": "B107",
+            "how": "\"Meet me at the bank\" by the river. draft: needs Hadi — full payoff presumably in the not-yet-built sections."
+          }
+        ],
+        "draft": "needs Hadi"
+      }
     ],
-    "draft": "needs Hadi"
-   },
-   {
-    "id": "M06",
-    "name": "Question, hold, reveal (\"find the next move\")",
-    "description": "The teaching contract: stop where an idea runs into trouble, let the viewer guess, then reveal.",
-    "setups": [
-     {
-      "beat": "B004",
-      "how": "\"Where would you begin?\""
-     },
-     {
-      "beat": "B005",
-      "how": "We will stop where the idea runs into trouble."
-     },
-     {
-      "beat": "B006",
-      "how": "\"Before the answer appears, try to find the next move.\""
-     }
+    "motifs_planned_why": "Hadi 2026-12-11 09:02: everything after B035 removed from the film for rebuild from ChatGPT's original assets. Motifs that set up or pay off only in removed beats wait here unchanged until those beats return.",
+    "visual_spine": [
+      {
+        "units": "U01",
+        "beats": "B001–B008",
+        "space": "Photoreal Blender workshop room: desk, CRT computer, dictionary",
+        "camera": "Static wide workshop with soft drifts; no cuts until the tray handoff",
+        "material": "Floating 3D word/number letter props (WORDS, ENGLISH, NUMBERS, 1,2,3); outside the material progression",
+        "why": "Pose the question (words into numbers without losing meaning) and the contract: stop where an idea runs into trouble"
+      },
+      {
+        "units": "U02",
+        "beats": "B009–B020",
+        "space": "Top-down ceramic tray on the blurred desk",
+        "camera": "B009 even-speed push from the wide room down onto the top-down tray (track camera-push-pose 36.600–38.967 s), then locked top-down",
+        "material": "1D: flat sticker-like vessel prints (canoe, galleon, yacht), plaques, brass/wooden rulers. Rule says thick die-cut stickers; built prints are glazed-ceramic renders, die-cut look unverified",
+        "why": "One number per word works as name tag and size order, then breaks on the galleon's era"
+      },
+      {
+        "units": "U03",
+        "beats": "B021–B033",
+        "space": "Same tray, now a plane with a perspective grid, hand-inked axis labels (Longer history / More recent designs / Size)",
+        "camera": "Overhead tips to an oblique tray at B021/B022, then held; B031–B033 gentle shared-camera drift; snapshot print on its own small camera",
+        "material": "2D: ship sprites/3D-looking objects, label chips, arrows drawn from one shared center",
+        "why": "Two numbers make a plane; arrows from one center show direction groups similar words (canoe/kayak) and separates boats (canoe/hovercraft)"
+      },
+      {
+        "units": "U04",
+        "beats": "B034–B035 (live); B036–B040 (cut, ~238–268 s)",
+        "space": "Workshop table seen low across the tray, windows blurred behind",
+        "camera": "B036: one continuous eased drop from overhead tray to a low 3/4 angle (~25° above table), dolly toward the window side; B037–B038 holds low, slight push and tilt up; B039–B040 slow tilt up as the map lifts above the tray",
+        "material": "3D refined: ceramic speedboat + houseboat (hull-view atlas), tags [6, 2, …]→[6,2,3], vertical green/brown SPEED axis, speedboat rises with footprint ring left on tray, 13-ray 3D map of teal shafts with cone heads above the tray; two prints slide in bottom-left",
+        "why": "The plane misses speed; a third number goes straight up out of the tray"
+      },
+      {
+        "units": "U04",
+        "beats": "B041–B047 (cut ~268–300 s)",
+        "space": "Same low table view, 3D map above tray",
+        "camera": "Nearly locked, small drift",
+        "material": "Teal 3D shafts + cones, small chip labels, houseboat + cutter highlighted green, other rays dim, houseboat ceramic cabin, tag [size, history, speed, ?]",
+        "why": "Purpose (home vs patrol) needs a fourth direction the room cannot hold"
+      },
+      {
+        "units": "U04→U05",
+        "beats": "B048 (cut ~301–308 s)",
+        "space": "The cream CRT computer at right of the table",
+        "camera": "Continuous dolly into the CRT screen until the screen edge passes the frame",
+        "material": "Dark screen, one glowing dot",
+        "why": "The room has no direction left, so we step inside the computer"
+      },
+      {
+        "units": "U05",
+        "beats": "B049–B050 (cut ~308–325 s)",
+        "space": "Dark void inside the computer",
+        "camera": "Fixed",
+        "material": "Workshop maps returning as film-strip prints (radial map snapshot, then 3D snapshot), coloured chips",
+        "why": "Recall the workshop pictures ('keep that picture') before leaving them"
+      },
+      {
+        "units": "U05",
+        "beats": "B051–B056 (cut ~325–363 s)",
+        "space": "Void concept space around a glowing origin",
+        "camera": "Slow orbit around the origin, then slide to a side view",
+        "material": "Glowing coloured 3D arrows (pink/violet/teal/yellow/green) for the 13 boats; origin moves; mean = long boatness bundle; 5 wireframe boats above",
+        "why": "The boat arrows share a direction: boatness"
+      },
+      {
+        "units": "U05",
+        "beats": "B057–B066 (cut ~363–435 s)",
+        "space": "Void",
+        "camera": "Orbit plus regroup; zoom into the house tip",
+        "material": "Purpose groups with column lists (Patrol / Sport / Transport / Staying aboard), name dissolve; houseboat step copy slides to origin → house; house cluster with ceramic timber cabin '48 sq m, 75 yr' and stone manor '284 sq m, 135 yr', floor-area axis",
+        "why": "Small steps from the boatness tip point to house and patrol; the house cluster has its own local map"
+      },
+      {
+        "units": "U05",
+        "beats": "B067–B077 (cut ~435–513 s)",
+        "space": "Void",
+        "camera": "Pull back, re-orbit",
+        "material": "Material dots wood/brick/stone, age/material-cost axes; patrol/sport/transport/house/boatness rays; concept radial with translucent local fans opening",
+        "why": "Every concept has its local space; pull back to the concept means"
+      },
+      {
+        "units": "U06",
+        "beats": "B078–B082d (cut ~513–550 s)",
+        "space": "Void concept-space radial",
+        "camera": "Slow turn",
+        "material": "Radial of 12 concepts (wood, brick, house, speed, boatness, size, transport, age, location, sport, stone, patrol) with fans; groups 'Found in nature / Things we make / Properties'",
+        "why": "This is the concept space a language model learns from text"
+      },
+      {
+        "units": "U06",
+        "beats": "B083–B086e (cut ~550–575 s, ±12 s)",
+        "space": "Void language space",
+        "camera": "Camera flight to the English fan, then the Spanish fan",
+        "material": "12-language radial (Swahili…Arabic), each with a translucent fan; boat → barco",
+        "why": "The idea of a boat survives the change of language"
+      },
+      {
+        "units": "U07",
+        "beats": "B087–B094.4 (cut ~575–640 s, ±12 s)",
+        "space": "Fixed 2D panel beside a 3D fan in the void",
+        "camera": "Mostly locked on panels",
+        "material": "Dark-olive dictionary card 'boat / A vessel made to travel on water' with word-glyph icons; token glyphs boat + ness; yellow boatness arrow swinging on a translucent fan; 'store water' with pink container arrow",
+        "why": "A phrase reaches the same direction as a word; tokens; text calculator begins"
+      },
+      {
+        "units": "U07",
+        "beats": "B094.5–B094.10",
+        "space": "unverified (no cut equivalent; new boatness ride to be drawn in the void language)",
+        "camera": "unverified",
+        "material": "unverified; must use void/glowing-arrow language",
+        "why": "Boatness payoff (boat+ness → houseness → things people make → inventions → -ness)"
+      },
+      {
+        "units": "U07",
+        "beats": "B095–B099 (cut ~640–690 s, ±12 s)",
+        "space": "Panels + fan in the void",
+        "camera": "Locked; line by line",
+        "material": "Sentence panels 'The boat crossed the lake', 'before dawn to bring the keeper home', lantern, 'Home along the coast / up the river' with glyphs",
+        "why": "Text calculator builds sentence and paragraph"
+      },
+      {
+        "units": "U08",
+        "beats": "B102–B107 (cut ~690–720 s, ±12 s)",
+        "space": "Void concept space",
+        "camera": "Pull back",
+        "material": "Concept radial + House neighbourhood / Boat neighbourhood 3-axis insets popping in with leaders, houseboat / wooden boat, '12,288 dimensions — Largest GPT-3'",
+        "why": "More directions than we can show"
+      },
+      {
+        "units": "U08",
+        "beats": "B108–B109 (cut ~720–736 s)",
+        "space": "Out of the CRT into the low-poly workshop room (CRT showing the radial), out through the window to a low-poly 3D river with a wooden boat",
+        "camera": "One long eased pull out of the CRT, through the room, out of the window",
+        "material": "Low-poly room mesh, river exterior, river ambience audio",
+        "why": "Ending: step back out of the computer to set up attention/context"
+      }
     ],
-    "payoffs": [
-     {
-      "beat": "B021",
-      "how": "\"You guessed it right.\""
-     }
+    "material_progression_cut": [
+      {
+        "stage": 1,
+        "dimension": "1D, one number",
+        "beats": "B009–B020",
+        "material": "Flat sticker images with tight sticker shadows (Hadi rule: thick die-cut, cream edge, ~2 poker chips, slightly floating)",
+        "status": "built as glazed-ceramic prints; die-cut sticker look not yet matched"
+      },
+      {
+        "stage": 2,
+        "dimension": "2D, two numbers",
+        "beats": "B021–B035",
+        "material": "3D objects on the plane",
+        "status": "live"
+      },
+      {
+        "stage": 3,
+        "dimension": "3D, third number",
+        "beats": "B036–B048",
+        "material": "Refined 3D ceramic vessels (hull-view atlas), teal shafts with cone heads, possibly glass-like",
+        "status": "in cut; to rebuild"
+      },
+      {
+        "stage": 4,
+        "dimension": "inside the computer",
+        "beats": "B049–B107",
+        "material": "Alternating: glowing coloured arrows from glowing origin, wireframe boats, ceramic cabin/manor, translucent fans, dark-olive panels with glyph icons",
+        "status": "in cut; to rebuild"
+      },
+      {
+        "stage": 5,
+        "dimension": "back outside",
+        "beats": "B108–B109",
+        "material": "Low-poly room and river, wooden boat",
+        "status": "in cut; to rebuild"
+      }
     ],
-    "draft": "needs Hadi",
-    "payoffs_planned": [
-     {
-      "beat": "B036",
-      "how": "\"You guessed it. We need a third number.\""
-     },
-     {
-      "beat": "B047",
-      "how": "No direction left in the room."
-     }
+    "visual_motifs_cut": [
+      {
+        "id": "M01",
+        "setup_beat": "B001/B003",
+        "payoff_beat": "B009, B021, B036, B092.2",
+        "what": "Words to numbers: one, two, three, then 12,288 numbers becoming a direction",
+        "why": "The central conversion"
+      },
+      {
+        "id": "M02",
+        "setup_beat": "B001–B008 (dictionary on desk)",
+        "payoff_beat": "B087 dictionary card",
+        "what": "The book / dictionary",
+        "why": "Definition phrase reaches the same direction as the word"
+      },
+      {
+        "id": "M03",
+        "setup_beat": "B001–B008 (CRT on desk)",
+        "payoff_beat": "B048 dolly into CRT; B108–B109 pull out of CRT",
+        "what": "The computer / CRT",
+        "why": "Frames the inside-the-computer journey in and out"
+      },
+      {
+        "id": "M04",
+        "setup_beat": "B003 loop arrow",
+        "payoff_beat": "B027 (tentative, unverified)",
+        "what": "The curl / loop arrow",
+        "why": "Arrow becomes the representation"
+      },
+      {
+        "id": "M05",
+        "setup_beat": "B009–B015",
+        "payoff_beat": "B016–B020 era breaks one number",
+        "what": "The galleon (size and era)",
+        "why": "Carries the argument from one number to two"
+      },
+      {
+        "id": "M07",
+        "setup_beat": "B027 arrows from one center",
+        "payoff_beat": "B051 glowing arrows in the void",
+        "what": "Arrows and direction as meaning",
+        "why": "Same shape, workshop to concept space"
+      },
+      {
+        "id": "M08",
+        "setup_beat": "B033 snapshot print (shutter)",
+        "payoff_beat": "B040 prints; B049–B050 film-strip prints in the void",
+        "what": "Workshop photographs ('keep that picture')",
+        "why": "Carries the workshop maps into the computer"
+      },
+      {
+        "id": "M09",
+        "setup_beat": "B036 ceramic houseboat",
+        "payoff_beat": "B057–B066 houseboat step → house; B102–B107 houseboat as boat and home",
+        "what": "The houseboat",
+        "why": "Bridge from boats to homes"
+      },
+      {
+        "id": "M10",
+        "setup_beat": "B041–B047 cutter highlighted",
+        "payoff_beat": "B057–B066 patrol step",
+        "what": "The cutter (patrol)",
+        "why": "Purpose as a direction"
+      },
+      {
+        "id": "M11",
+        "setup_beat": "B041–B047 '[size, history, speed, ?]'",
+        "payoff_beat": "B048 enter computer; B102–B107 '12,288 dimensions'",
+        "what": "Limit of the room / more dimensions",
+        "why": "Motivates leaving the room"
+      },
+      {
+        "id": "M12",
+        "setup_beat": "B051–B056 boatness bundle; B055 'a word you rarely hear'",
+        "payoff_beat": "B087–B092 boat+ness tokens; B094.5–B094.10",
+        "what": "Boatness",
+        "why": "What the boat arrows share"
+      },
+      {
+        "id": "M13",
+        "setup_beat": "B001–B008 'every word in English'",
+        "payoff_beat": "B083–B086e 12-language radial, boat → barco",
+        "what": "English and other languages",
+        "why": "Meaning survives language change"
+      },
+      {
+        "id": "M14",
+        "setup_beat": "B009 tray",
+        "payoff_beat": "B036 tray seen low, map lifts above it",
+        "what": "The tray",
+        "why": "The ground of the workshop maps"
+      },
+      {
+        "id": "M15",
+        "setup_beat": "B087",
+        "payoff_beat": "B095–B099",
+        "what": "Text calculator",
+        "why": "Phrase → sentence → paragraph"
+      },
+      {
+        "id": "M16",
+        "setup_beat": "unverified",
+        "payoff_beat": "B108–B109 ending (attention/context)",
+        "what": "Context changes direction",
+        "why": "Hand-off to attention"
+      }
     ],
-    "status": "Hadi 09:02: beats after B035 removed for rebuild; *_planned items return when rebuilt."
-   },
-   {
-    "id": "M07",
-    "name": "Arrows and direction as meaning",
-    "description": "Similar words point in similar directions.",
-    "setups": [
-     {
-      "beat": "B027",
-      "how": "Arrows from one center to each boat."
-     },
-     {
-      "beat": "B028",
-      "how": "Canoe and kayak: which way would their arrows point?"
-     }
-    ],
-    "payoffs": [
-     {
-      "beat": "B030",
-      "how": "Directions show when words are alike in more than one way."
-     }
-    ],
-    "draft": "needs Hadi",
-    "payoffs_planned": [
-     {
-      "beat": "B055",
-      "how": "The average direction is boatness."
-     },
-     {
-      "beat": "B089",
-      "how": "A phrase points back toward the same idea."
-     }
-    ],
-    "status": "Hadi 09:02: beats after B035 removed for rebuild; *_planned items return when rebuilt."
-   },
-   {
-    "id": "M14",
-    "name": "The tray",
-    "description": "The ceramic tray is the workshop's map surface.",
-    "setups": [
-     {
-      "beat": "B008",
-      "how": "The small ceramic tray enters beside the CRT."
-     }
-    ],
-    "payoffs": [
-     {
-      "beat": "B033",
-      "how": "\"Now, back to the tray.\""
-     }
-    ],
-    "draft": "needs Hadi",
-    "payoffs_planned": [
-     {
-      "beat": "B036",
-      "how": "Third direction straight up from the tray."
-     },
-     {
-      "beat": "B099",
-      "how": "\"Our tray gave us three ways to compare boats.\" (was B100, retired in arc v4; carried by B099)"
-     }
-    ],
-    "status": "Hadi 09:02: beats after B035 removed for rebuild; *_planned items return when rebuilt."
-   }
-  ],
-  "emphasis_rule": "emphasis = pulse on spoken mention: when the narration names a prop that is on screen and not already moving or landing, it swells once (signal type \"pulse\", x1.12-1.18, attack ~0.08 s, release ~0.35 s) at the word onset (cue say-<word>-<beat>). A pulse never replaces an entrance and never overlaps a bounce or a move of the same prop.",
-  "rules": [
-   "EMPHASIS RULE (Hadi 2026-12-10 20:00, applies to every unit): pulse ONLY when the narration names an object that is on screen and the viewer must look at it now (Mayer signaling/coherence; Schneider et al. 2018: cue what the narration points to, decoration hurts). One pulse per mention; never two cues on one moment; no pulse on an object that is moving/entering; pulses >= 0.5 s apart, else only the object the sentence is about. Timing (ITU-R BT.1359-1: sound leading >45 ms / lagging >125 ms is detectable): pulse PEAK on the stressed-syllable onset, -40..0 ms (picture never later than sound), rise ~150 ms before. Onsets from forced alignment of the placed clean voice clip refined to the waveform onset. Shape: scale +10 %, attack 0.15 s, release 0.20 s, eased, no colour change.",
-   "MATERIAL PROGRESSION (Hadi 2026-12-10 20:16, story level, governs every unit): 1D (one number) = flat sticker images with tight sticker shadows; 2D (two numbers, from the B021 camera lift) = 3D objects; 3D (lift into the third dimension) = more refined, higher-quality 3D objects, possibly glass-like; inside the computer = forms may alternate (e.g. wireframe), decided per unit later. Assets in every unit must match their stage.",
-   "Sound effects: none, except the camera shutter at the photo moments (B033 print; later the second photograph). Hadi 2026-12-10 21:35."
-  ],
-  "motifs_planned": [
-   {
-    "id": "M02",
-    "name": "The book / dictionary",
-    "description": "The leather dictionary stands for \"every word in English\" and later for definitions and whole texts.",
-    "setups": [
-     {
-      "beat": "B001",
-      "how": "The dictionary opens in the first shot."
-     },
-     {
-      "beat": "B002",
-      "how": "Leaves turn on \"every word in English\"."
-     }
-    ],
-    "payoffs": [
-     {
-      "beat": "B087",
-      "how": "The dictionary test (doc: starts at 9:23.833): a definition phrase reaches the same idea as the word."
-     },
-     {
-      "beat": "B099",
-      "how": "\"That's what the book is about\": the text calculator builds a whole book from one crossing."
-     },
-     {
-      "beat": "B099",
-      "how": "Doc lists Beat 100 as \"book to houseboat\" (open). (was B100, retired in arc v4; carried by B099)"
-     }
-    ],
-    "draft": "needs Hadi"
-   },
-   {
-    "id": "M03",
-    "name": "The computer / CRT / LLM",
-    "description": "The CRT on the bench is the language model the viewer will eventually step inside.",
-    "setups": [
-     {
-      "beat": "B001",
-      "how": "A reflection sweeps across the CRT on \"language model\" and reveals LLM."
-     },
-     {
-      "beat": "B007",
-      "how": "Transformer lettering and the bulb on the computer lid."
-     }
-    ],
-    "payoffs": [
-     {
-      "beat": "B048",
-      "how": "\"Let's step inside the computer.\""
-     },
-     {
-      "beat": "B080",
-      "how": "\"A language model learns directions like these from patterns in its training text.\""
-     },
-     {
-      "beat": "B106",
-      "how": "Bank at the computer: the camera pulls back from the screen into the computer room."
-     }
-    ],
-    "draft": "needs Hadi"
-   },
-   {
-    "id": "M08",
-    "name": "Workshop photographs (\"keep that picture\")",
-    "description": "Workshop maps are saved as pictures and recalled inside the computer.",
-    "setups": [
-     {
-      "beat": "B033",
-      "how": "\"Keep that picture for later.\""
-     },
-     {
-      "beat": "B040",
-      "how": "\"Let's keep a picture of this pattern, too.\""
-     }
-    ],
-    "payoffs": [
-     {
-      "beat": "B049",
-      "how": "\"Remember this photograph?\""
-     },
-     {
-      "beat": "B054",
-      "how": "\"On the workshop tile...\""
-     },
-     {
-      "beat": "B056",
-      "how": "The pattern from our second workshop photograph comes back into view."
-     }
-    ],
-    "draft": "needs Hadi"
-   },
-   {
-    "id": "M09",
-    "name": "The houseboat (boat and home)",
-    "description": "A vessel that is also a home exposes a property the room cannot hold.",
-    "setups": [
-     {
-      "beat": "B034",
-      "how": "Houseboat and speedboat."
-     },
-     {
-      "beat": "B044",
-      "how": "The houseboat was designed to be a home."
-     }
-    ],
-    "payoffs": [
-     {
-      "beat": "B062",
-      "how": "The little step from the tip of boatness."
-     },
-     {
-      "beat": "B064",
-      "how": "That step points toward the idea of a house."
-     },
-     {
-      "beat": "B099",
-      "how": "\"It's a boat and it's a home.\" (was B100, retired in arc v4; carried by B099)"
-     }
-    ],
-    "draft": "needs Hadi"
-   },
-   {
-    "id": "M10",
-    "name": "The cutter (patrol)",
-    "description": "A near-twin of the houseboat on size, history and speed with a different job.",
-    "setups": [
-     {
-      "beat": "B042",
-      "how": "Look at the houseboat and the cutter."
-     },
-     {
-      "beat": "B043",
-      "how": "This cutter patrols the coast."
-     }
-    ],
-    "payoffs": [
-     {
-      "beat": "B058",
-      "how": "One built to patrol."
-     },
-     {
-      "beat": "B073",
-      "how": "Where does the cutter's step point?"
-     },
-     {
-      "beat": "B073",
-      "how": "Toward patrol."
-     }
-    ],
-    "draft": "needs Hadi"
-   },
-   {
-    "id": "M11",
-    "name": "Limit of the room / more dimensions",
-    "description": "Physical space runs out at three directions; the model has many more.",
-    "setups": [
-     {
-      "beat": "B046",
-      "how": "A fourth number for purpose."
-     },
-     {
-      "beat": "B047",
-      "how": "No direction left in this room perpendicular to all three."
-     }
-    ],
-    "payoffs": [
-     {
-      "beat": "B048",
-      "how": "Step inside the computer."
-     },
-     {
-      "beat": "B059",
-      "how": "We chose three because we can picture three."
-     },
-     {
-      "beat": "B079",
-      "how": "The concept space has room for many more."
-     },
-     {
-      "beat": "B102",
-      "how": "The model has many more coordinates than we can show. (was B103, retired in arc v4; carried by B102)"
-     },
-     {
-      "beat": "B092.2",
-      "how": "12,288 dimensions. (was B104, retired in arc v4; carried by B092b)"
-     }
-    ],
-    "draft": "needs Hadi"
-   },
-   {
-    "id": "M12",
-    "name": "Boatness",
-    "description": "The shared direction of all boat words.",
-    "setups": [
-     {
-      "beat": "B055",
-      "how": "The average arrow is named boatness."
-     }
-    ],
-    "payoffs": [
-     {
-      "beat": "B087",
-      "how": "The word boat points us toward boatness."
-     },
-     {
-      "beat": "B092",
-      "how": "Split boatness into tokens: boat + ness. (was B090, retired in arc v4; carried by B092)"
-     },
-     {
-      "beat": "B092",
-      "how": "A second route to boatness."
-     }
-    ],
-    "draft": "needs Hadi"
-   },
-   {
-    "id": "M13",
-    "name": "English and other languages",
-    "description": "The idea is separate from the English word.",
-    "setups": [
-     {
-      "beat": "B002",
-      "how": "ENGLISH lands on \"every word in English\"."
-     },
-     {
-      "beat": "B080",
-      "how": "\"These are a few examples from English.\""
-     }
-    ],
-    "payoffs": [
-     {
-      "beat": "B083",
-      "how": "Change the word you hear: can you still find the idea?"
-     },
-     {
-      "beat": "B085",
-      "how": "From boat to barco."
-     },
-     {
-      "beat": "B086",
-      "how": "Follow one meaning from one language to another."
-     }
-    ],
-    "draft": "needs Hadi"
-   },
-   {
-    "id": "M15",
-    "name": "Text calculator",
-    "description": "Change what goes in, and the direction that comes out changes; text builds up to a book.",
-    "setups": [
-     {
-      "beat": "B093",
-      "how": "A vessel made to store water describes a container."
-     },
-     {
-      "beat": "B094",
-      "how": "\"We can think of this as a text calculator.\""
-     }
-    ],
-    "payoffs": [
-     {
-      "beat": "B099",
-      "how": "\"We got there by adding to one crossing.\" draft: needs Hadi — Hadi is not yet convinced this concept lands."
-     }
-    ],
-    "draft": "needs Hadi"
-   },
-   {
-    "id": "M16",
-    "name": "Context changes direction (bank)",
-    "description": "The closing question that leads to the next section.",
-    "setups": [
-     {
-      "beat": "B105",
-      "how": "Could context change the direction? (flagged Weak; comment #21 deferred)"
-     }
-    ],
-    "payoffs": [
-     {
-      "beat": "B107",
-      "how": "\"Meet me at the bank\" by the river. draft: needs Hadi — full payoff presumably in the not-yet-built sections."
-     }
-    ],
-    "draft": "needs Hadi"
-   }
-  ],
-  "motifs_planned_why": "Hadi 2026-12-11 09:02: everything after B035 removed from the film for rebuild from ChatGPT's original assets. Motifs that set up or pay off only in removed beats wait here unchanged until those beats return.",
-  "visual_spine": [
-   {
-    "units": "U01",
-    "beats": "B001–B008",
-    "space": "Photoreal Blender workshop room: desk, CRT computer, dictionary",
-    "camera": "Static wide workshop with soft drifts; no cuts until the tray handoff",
-    "material": "Floating 3D word/number letter props (WORDS, ENGLISH, NUMBERS, 1,2,3); outside the material progression",
-    "why": "Pose the question (words into numbers without losing meaning) and the contract: stop where an idea runs into trouble"
-   },
-   {
-    "units": "U02",
-    "beats": "B009–B020",
-    "space": "Top-down ceramic tray on the blurred desk",
-    "camera": "B009 even-speed push from the wide room down onto the top-down tray (track camera-push-pose 36.600–38.967 s), then locked top-down",
-    "material": "1D: flat sticker-like vessel prints (canoe, galleon, yacht), plaques, brass/wooden rulers. Rule says thick die-cut stickers; built prints are glazed-ceramic renders, die-cut look unverified",
-    "why": "One number per word works as name tag and size order, then breaks on the galleon's era"
-   },
-   {
-    "units": "U03",
-    "beats": "B021–B033",
-    "space": "Same tray, now a plane with a perspective grid, hand-inked axis labels (Longer history / More recent designs / Size)",
-    "camera": "Overhead tips to an oblique tray at B021/B022, then held; B031–B033 gentle shared-camera drift; snapshot print on its own small camera",
-    "material": "2D: ship sprites/3D-looking objects, label chips, arrows drawn from one shared center",
-    "why": "Two numbers make a plane; arrows from one center show direction groups similar words (canoe/kayak) and separates boats (canoe/hovercraft)"
-   },
-   {
-    "units": "U04",
-    "beats": "B034–B035 (live); B036–B040 (cut, ~238–268 s)",
-    "space": "Workshop table seen low across the tray, windows blurred behind",
-    "camera": "B036: one continuous eased drop from overhead tray to a low 3/4 angle (~25° above table), dolly toward the window side; B037–B038 holds low, slight push and tilt up; B039–B040 slow tilt up as the map lifts above the tray",
-    "material": "3D refined: ceramic speedboat + houseboat (hull-view atlas), tags [6, 2, …]→[6,2,3], vertical green/brown SPEED axis, speedboat rises with footprint ring left on tray, 13-ray 3D map of teal shafts with cone heads above the tray; two prints slide in bottom-left",
-    "why": "The plane misses speed; a third number goes straight up out of the tray"
-   },
-   {
-    "units": "U04",
-    "beats": "B041–B047 (cut ~268–300 s)",
-    "space": "Same low table view, 3D map above tray",
-    "camera": "Nearly locked, small drift",
-    "material": "Teal 3D shafts + cones, small chip labels, houseboat + cutter highlighted green, other rays dim, houseboat ceramic cabin, tag [size, history, speed, ?]",
-    "why": "Purpose (home vs patrol) needs a fourth direction the room cannot hold"
-   },
-   {
-    "units": "U04→U05",
-    "beats": "B048 (cut ~301–308 s)",
-    "space": "The cream CRT computer at right of the table",
-    "camera": "Continuous dolly into the CRT screen until the screen edge passes the frame",
-    "material": "Dark screen, one glowing dot",
-    "why": "The room has no direction left, so we step inside the computer"
-   },
-   {
-    "units": "U05",
-    "beats": "B049–B050 (cut ~308–325 s)",
-    "space": "Dark void inside the computer",
-    "camera": "Fixed",
-    "material": "Workshop maps returning as film-strip prints (radial map snapshot, then 3D snapshot), coloured chips",
-    "why": "Recall the workshop pictures ('keep that picture') before leaving them"
-   },
-   {
-    "units": "U05",
-    "beats": "B051–B056 (cut ~325–363 s)",
-    "space": "Void concept space around a glowing origin",
-    "camera": "Slow orbit around the origin, then slide to a side view",
-    "material": "Glowing coloured 3D arrows (pink/violet/teal/yellow/green) for the 13 boats; origin moves; mean = long boatness bundle; 5 wireframe boats above",
-    "why": "The boat arrows share a direction: boatness"
-   },
-   {
-    "units": "U05",
-    "beats": "B057–B066 (cut ~363–435 s)",
-    "space": "Void",
-    "camera": "Orbit plus regroup; zoom into the house tip",
-    "material": "Purpose groups with column lists (Patrol / Sport / Transport / Staying aboard), name dissolve; houseboat step copy slides to origin → house; house cluster with ceramic timber cabin '48 sq m, 75 yr' and stone manor '284 sq m, 135 yr', floor-area axis",
-    "why": "Small steps from the boatness tip point to house and patrol; the house cluster has its own local map"
-   },
-   {
-    "units": "U05",
-    "beats": "B067–B077 (cut ~435–513 s)",
-    "space": "Void",
-    "camera": "Pull back, re-orbit",
-    "material": "Material dots wood/brick/stone, age/material-cost axes; patrol/sport/transport/house/boatness rays; concept radial with translucent local fans opening",
-    "why": "Every concept has its local space; pull back to the concept means"
-   },
-   {
-    "units": "U06",
-    "beats": "B078–B082d (cut ~513–550 s)",
-    "space": "Void concept-space radial",
-    "camera": "Slow turn",
-    "material": "Radial of 12 concepts (wood, brick, house, speed, boatness, size, transport, age, location, sport, stone, patrol) with fans; groups 'Found in nature / Things we make / Properties'",
-    "why": "This is the concept space a language model learns from text"
-   },
-   {
-    "units": "U06",
-    "beats": "B083–B086e (cut ~550–575 s, ±12 s)",
-    "space": "Void language space",
-    "camera": "Camera flight to the English fan, then the Spanish fan",
-    "material": "12-language radial (Swahili…Arabic), each with a translucent fan; boat → barco",
-    "why": "The idea of a boat survives the change of language"
-   },
-   {
-    "units": "U07",
-    "beats": "B087–B094.4 (cut ~575–640 s, ±12 s)",
-    "space": "Fixed 2D panel beside a 3D fan in the void",
-    "camera": "Mostly locked on panels",
-    "material": "Dark-olive dictionary card 'boat / A vessel made to travel on water' with word-glyph icons; token glyphs boat + ness; yellow boatness arrow swinging on a translucent fan; 'store water' with pink container arrow",
-    "why": "A phrase reaches the same direction as a word; tokens; text calculator begins"
-   },
-   {
-    "units": "U07",
-    "beats": "B094.5–B094.10",
-    "space": "unverified (no cut equivalent; new boatness ride to be drawn in the void language)",
-    "camera": "unverified",
-    "material": "unverified; must use void/glowing-arrow language",
-    "why": "Boatness payoff (boat+ness → houseness → things people make → inventions → -ness)"
-   },
-   {
-    "units": "U07",
-    "beats": "B095–B099 (cut ~640–690 s, ±12 s)",
-    "space": "Panels + fan in the void",
-    "camera": "Locked; line by line",
-    "material": "Sentence panels 'The boat crossed the lake', 'before dawn to bring the keeper home', lantern, 'Home along the coast / up the river' with glyphs",
-    "why": "Text calculator builds sentence and paragraph"
-   },
-   {
-    "units": "U08",
-    "beats": "B102–B107 (cut ~690–720 s, ±12 s)",
-    "space": "Void concept space",
-    "camera": "Pull back",
-    "material": "Concept radial + House neighbourhood / Boat neighbourhood 3-axis insets popping in with leaders, houseboat / wooden boat, '12,288 dimensions — Largest GPT-3'",
-    "why": "More directions than we can show"
-   },
-   {
-    "units": "U08",
-    "beats": "B108–B109 (cut ~720–736 s)",
-    "space": "Out of the CRT into the low-poly workshop room (CRT showing the radial), out through the window to a low-poly 3D river with a wooden boat",
-    "camera": "One long eased pull out of the CRT, through the room, out of the window",
-    "material": "Low-poly room mesh, river exterior, river ambience audio",
-    "why": "Ending: step back out of the computer to set up attention/context"
-   }
-  ],
-  "material_progression_cut": [
-   {
-    "stage": 1,
-    "dimension": "1D, one number",
-    "beats": "B009–B020",
-    "material": "Flat sticker images with tight sticker shadows (Hadi rule: thick die-cut, cream edge, ~2 poker chips, slightly floating)",
-    "status": "built as glazed-ceramic prints; die-cut sticker look not yet matched"
-   },
-   {
-    "stage": 2,
-    "dimension": "2D, two numbers",
-    "beats": "B021–B035",
-    "material": "3D objects on the plane",
-    "status": "live"
-   },
-   {
-    "stage": 3,
-    "dimension": "3D, third number",
-    "beats": "B036–B048",
-    "material": "Refined 3D ceramic vessels (hull-view atlas), teal shafts with cone heads, possibly glass-like",
-    "status": "in cut; to rebuild"
-   },
-   {
-    "stage": 4,
-    "dimension": "inside the computer",
-    "beats": "B049–B107",
-    "material": "Alternating: glowing coloured arrows from glowing origin, wireframe boats, ceramic cabin/manor, translucent fans, dark-olive panels with glyph icons",
-    "status": "in cut; to rebuild"
-   },
-   {
-    "stage": 5,
-    "dimension": "back outside",
-    "beats": "B108–B109",
-    "material": "Low-poly room and river, wooden boat",
-    "status": "in cut; to rebuild"
-   }
-  ],
-  "visual_motifs_cut": [
-   {
-    "id": "M01",
-    "setup_beat": "B001/B003",
-    "payoff_beat": "B009, B021, B036, B092.2",
-    "what": "Words to numbers: one, two, three, then 12,288 numbers becoming a direction",
-    "why": "The central conversion"
-   },
-   {
-    "id": "M02",
-    "setup_beat": "B001–B008 (dictionary on desk)",
-    "payoff_beat": "B087 dictionary card",
-    "what": "The book / dictionary",
-    "why": "Definition phrase reaches the same direction as the word"
-   },
-   {
-    "id": "M03",
-    "setup_beat": "B001–B008 (CRT on desk)",
-    "payoff_beat": "B048 dolly into CRT; B108–B109 pull out of CRT",
-    "what": "The computer / CRT",
-    "why": "Frames the inside-the-computer journey in and out"
-   },
-   {
-    "id": "M04",
-    "setup_beat": "B003 loop arrow",
-    "payoff_beat": "B027 (tentative, unverified)",
-    "what": "The curl / loop arrow",
-    "why": "Arrow becomes the representation"
-   },
-   {
-    "id": "M05",
-    "setup_beat": "B009–B015",
-    "payoff_beat": "B016–B020 era breaks one number",
-    "what": "The galleon (size and era)",
-    "why": "Carries the argument from one number to two"
-   },
-   {
-    "id": "M07",
-    "setup_beat": "B027 arrows from one center",
-    "payoff_beat": "B051 glowing arrows in the void",
-    "what": "Arrows and direction as meaning",
-    "why": "Same shape, workshop to concept space"
-   },
-   {
-    "id": "M08",
-    "setup_beat": "B033 snapshot print (shutter)",
-    "payoff_beat": "B040 prints; B049–B050 film-strip prints in the void",
-    "what": "Workshop photographs ('keep that picture')",
-    "why": "Carries the workshop maps into the computer"
-   },
-   {
-    "id": "M09",
-    "setup_beat": "B036 ceramic houseboat",
-    "payoff_beat": "B057–B066 houseboat step → house; B102–B107 houseboat as boat and home",
-    "what": "The houseboat",
-    "why": "Bridge from boats to homes"
-   },
-   {
-    "id": "M10",
-    "setup_beat": "B041–B047 cutter highlighted",
-    "payoff_beat": "B057–B066 patrol step",
-    "what": "The cutter (patrol)",
-    "why": "Purpose as a direction"
-   },
-   {
-    "id": "M11",
-    "setup_beat": "B041–B047 '[size, history, speed, ?]'",
-    "payoff_beat": "B048 enter computer; B102–B107 '12,288 dimensions'",
-    "what": "Limit of the room / more dimensions",
-    "why": "Motivates leaving the room"
-   },
-   {
-    "id": "M12",
-    "setup_beat": "B051–B056 boatness bundle; B055 'a word you rarely hear'",
-    "payoff_beat": "B087–B092 boat+ness tokens; B094.5–B094.10",
-    "what": "Boatness",
-    "why": "What the boat arrows share"
-   },
-   {
-    "id": "M13",
-    "setup_beat": "B001–B008 'every word in English'",
-    "payoff_beat": "B083–B086e 12-language radial, boat → barco",
-    "what": "English and other languages",
-    "why": "Meaning survives language change"
-   },
-   {
-    "id": "M14",
-    "setup_beat": "B009 tray",
-    "payoff_beat": "B036 tray seen low, map lifts above it",
-    "what": "The tray",
-    "why": "The ground of the workshop maps"
-   },
-   {
-    "id": "M15",
-    "setup_beat": "B087",
-    "payoff_beat": "B095–B099",
-    "what": "Text calculator",
-    "why": "Phrase → sentence → paragraph"
-   },
-   {
-    "id": "M16",
-    "setup_beat": "unverified",
-    "payoff_beat": "B108–B109 ending (attention/context)",
-    "what": "Context changes direction",
-    "why": "Hand-off to attention"
-   }
-  ],
-  "visual_rules": [
-   "The cut is the floor: every stretch from B036 on matches ChatGPT's cut in space, camera move, material and 3D before it goes live; a below-cut build never goes live and is replaced, not polished.",
-   "Camera is continuous: one eased path per move; no still over ~3 s in the 3D/void units; props on a surface lock to that surface.",
-   "Build from ChatGPT's original assets in assets-intake (entry/world.json camera + 13 points, hull-view atlases, crt.blend/mesh.npz, computer/fleet wireframes, ceramics, pins.json, language_space recipe, grounded exit); cut MP4 frames are never plates.",
-   "Inside the computer the look is dark void + glowing coloured arrows from a glowing origin, wireframes, translucent fans, dark-olive panels; no beige stage, brown arrows or slates.",
-   "New beats with no cut equivalent (B082a–d, B086a–e, B092a–b, B094a–j, B108–B109 attention) are drawn in the cut's visual language of their unit.",
-   "Material follows dimension: 1D stickers → 2D 3D objects → 3D refined ceramic → inside computer glowing/wireframe/alternating → low-poly exit."
-  ],
-  "visual_anchor_source": "J0250 (Hadi 2026-12-11 09:20): established from ChatGPT's cut review-cut-2e35928 + assets-intake; 'unverified' = not seen in cut frames. The cut is the floor."
- },
- "provenance": "Props, poses and motion converted from ChatGPT 1D-Approved timeline.json (read as data); clocks measured against the review cut; crt-llm, curl-arrow authored by Muse to match the cut. Edit round 2026-12-09: tidied to one entry per prop (tools/tidy_scene.py), bounce signals, Blender curl arrow, room/table split (tools/make_room_table.py). Numbers clock straightened 2026-12-09 (approved by Hadi 2026-12-09 21:49): bent 7-knot clock replaced by one straight run [0,0]->[2.9333,3.4]; nothing else changed. Batch 5 (B021-B025, 2026-12-10): tilt stills from ChatGPT Ceramic-Direction (registered views, read as data), motor yacht from 3D-continuation, runabout and shadows from the ceramic atlas; plane marks, tags and every time measured on the review cut (tools/data_b021_025_measured.json, tools/assemble_b021_025.py). The Dec-3-evening 2D revision that the cut shows has no editable package (MP4 only), so its layout was re-authored from measurements. Batch 6 (B026-B030, 2026-12-10): kayak and shadows from the ceramic atlas, canoe = ChatGPT's tilt-end canoe still cropped to the hull, take 30 from Cost-and-Phrase-Source; arrows, rings, projection lines, moves and every time measured on the review cut (tools/measure_b026_030.py -> tools/data_b026_030_measured.json, tools/assemble_b026_030.py). Batch 7 (B031-B035, 2026-12-10): the chip word map has no package art, so the 14 chips are STAND-IN crops of the review cut; rays, pins, leaders, capsules, coloured rays, guides, flash, print frame and every time measured on the review cut (tools/measure_b031_035.py -> tools/data_b031_035_measured.json, tools/assemble_b031_035.py); the print shows the system's own frame 6258 (tools/snapshot_b031_035.py). | final round: tools/final_round_fixes.py (motion/defect fixes, see section-zero-b001-035.final.NOTES.md) Final round 2026-12-10: motion/defect fixes (tools/final_round_fixes.py), then remade image assets, clean per-line voice + real score, B007 final take with a root clock (+2.145 s), snapshot from the final scene (tools/integrate_final.py)."
+    "visual_rules": ["The cut is the floor: every stretch from B036 on matches ChatGPT's cut in space, camera move, material and 3D before it goes live; a below-cut build never goes live and is replaced, not polished.", "Camera is continuous: one eased path per move; no still over ~3 s in the 3D/void units; props on a surface lock to that surface.", "Build from ChatGPT's original assets in assets-intake (entry/world.json camera + 13 points, hull-view atlases, crt.blend/mesh.npz, computer/fleet wireframes, ceramics, pins.json, language_space recipe, grounded exit); cut MP4 frames are never plates.", "Inside the computer the look is dark void + glowing coloured arrows from a glowing origin, wireframes, translucent fans, dark-olive panels; no beige stage, brown arrows or slates.", "New beats with no cut equivalent (B082a–d, B086a–e, B092a–b, B094a–j, B108–B109 attention) are drawn in the cut's visual language of their unit.", "Material follows dimension: 1D stickers → 2D 3D objects → 3D refined ceramic → inside computer glowing/wireframe/alternating → low-poly exit."],
+    "visual_anchor_source": "J0250 (Hadi 2026-12-11 09:20): established from ChatGPT's cut review-cut-2e35928 + assets-intake; 'unverified' = not seen in cut frames. The cut is the floor."
+  },
+  "provenance": "Props, poses and motion converted from ChatGPT 1D-Approved timeline.json (read as data); clocks measured against the review cut; crt-llm, curl-arrow authored by Muse to match the cut. Edit round 2026-12-09: tidied to one entry per prop (tools/tidy_scene.py), bounce signals, Blender curl arrow, room/table split (tools/make_room_table.py). Numbers clock straightened 2026-12-09 (approved by Hadi 2026-12-09 21:49): bent 7-knot clock replaced by one straight run [0,0]->[2.9333,3.4]; nothing else changed. Batch 5 (B021-B025, 2026-12-10): tilt stills from ChatGPT Ceramic-Direction (registered views, read as data), motor yacht from 3D-continuation, runabout and shadows from the ceramic atlas; plane marks, tags and every time measured on the review cut (tools/data_b021_025_measured.json, tools/assemble_b021_025.py). The Dec-3-evening 2D revision that the cut shows has no editable package (MP4 only), so its layout was re-authored from measurements. Batch 6 (B026-B030, 2026-12-10): kayak and shadows from the ceramic atlas, canoe = ChatGPT's tilt-end canoe still cropped to the hull, take 30 from Cost-and-Phrase-Source; arrows, rings, projection lines, moves and every time measured on the review cut (tools/measure_b026_030.py -> tools/data_b026_030_measured.json, tools/assemble_b026_030.py). Batch 7 (B031-B035, 2026-12-10): the chip word map has no package art, so the 14 chips are STAND-IN crops of the review cut; rays, pins, leaders, capsules, coloured rays, guides, flash, print frame and every time measured on the review cut (tools/measure_b031_035.py -> tools/data_b031_035_measured.json, tools/assemble_b031_035.py); the print shows the system's own frame 6258 (tools/snapshot_b031_035.py). | final round: tools/final_round_fixes.py (motion/defect fixes, see section-zero-b001-035.final.NOTES.md) Final round 2026-12-10: motion/defect fixes (tools/final_round_fixes.py), then remade image assets, clean per-line voice + real score, B007 final take with a root clock (+2.145 s), snapshot from the final scene (tools/integrate_final.py)."
 }

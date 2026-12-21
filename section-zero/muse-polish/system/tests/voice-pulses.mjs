@@ -14,12 +14,14 @@ const compile = spec => MuseScene.resolveIncludes(spec,entry,read);
 let authored;
 const film = await MuseScene.resolveIncludes(read(entry),entry,url=>{
   const data = read(url);
-  if (Array.isArray(data)) for (const sc of data) {
-    const b = sc.beats?.find(b=>b.id==='B009');
+  const scenes = data.unit ? data.scenes : Array.isArray(data) ? data : [];
+  for (const sc of scenes) {
+    const b = sc?.beats?.find(b=>b.id==='B009');
     if (b) authored = structuredClone(b);
   }
   return data;
 });
+assert.ok(authored,'B009 must be mounted in the authored cut');
 for (const mode of ['mixed','ravi']) assert.deepEqual(MuseScene.voiceSignals(film,mode),film.signals);
 const beat = film.beats.find(b=>b.id==='B009');
 const {voice_modes, assets} = film;

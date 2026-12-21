@@ -7,8 +7,10 @@
       "nodes": [
         {
           "id": "ds-slate",
-          "style": {"background": "radial-gradient(ellipse at 46% 46%,#204a4b 0%,#102f33 57%,#07181f 100%)"},
-          "time": [0,"@unit_end"]
+          "style": {
+            "background": "radial-gradient(ellipse at 46% 46%,#204a4b 0%,#102f33 57%,#07181f 100%)"
+          },
+          "time": [0, "@unit_end"]
         },
         {
           "id": "ds-grid",
@@ -21,79 +23,90 @@
         },
         {
           "id": "ds-edge",
-          "box": [18,18,1244,684],
-          "style": {"borderRadius": "29px","border": "2px solid #a9c4b52b","boxShadow": "0 4px 28px #0004,inset 0 2px 5px #0002"}
+          "box": [18, 18, 1244, 684],
+          "style": {
+            "borderRadius": "29px",
+            "border": "2px solid #a9c4b52b",
+            "boxShadow": "0 4px 28px #0004,inset 0 2px 5px #0002"
+          }
         }
       ]
     }
   },
-  "scenes": [{"$include": "direction-study/near.json"},{"$include": "direction-study/apart.json"}],
+  "scenes": [
+    {
+      "$include": "direction-study/near.json"
+    },
+    {
+      "$include": "direction-study/apart.json"
+    }
+  ],
   "assets": {
     "study-line-b032-01": {
       "src": "assets/voice/lines/B032-01_voice.wav",
       "sha256": "3fe1712fa5b99e074df6203be8c6ddf3d0024d575d417faef429de65a66364fe",
       "dur_s": 2.96,
-      "speech_s": [0.55,2.52]
+      "speech_s": [0.55, 2.52]
     },
     "study-ravi-b032-01": {
       "src": "assets/audio/voice/placeholder-ravi/B032-01_ravi.wav",
       "sha256": "0b7461f8a7cccab5efd2ce133eaf45cb1e475ed60f52cb3eb92d7b639e38e1bd",
       "dur_s": 2.96,
-      "speech_s": [0.12,2.7]
+      "speech_s": [0.12, 2.7]
     },
     "study-line-b032-02": {
       "src": "assets/voice/lines/B032-02_voice.wav",
       "sha256": "6a31a3199a526a1df1171358bd10d222865bfcfe5a52cfbbfa46dc439204e3db",
       "dur_s": 2.76,
-      "speech_s": [0.55,2.48]
+      "speech_s": [0.55, 2.48]
     },
     "study-ravi-b032-02": {
       "src": "assets/audio/voice/placeholder-ravi/B032-02_ravi.wav",
       "sha256": "898ec7c736a39f70ccb256d9c3ae574471ad5af2c0176e29172b568d0a3a6808",
       "dur_s": 2.76,
-      "speech_s": [0.12,2.52]
+      "speech_s": [0.12, 2.52]
     },
     "study-line-b032-03": {
       "src": "assets/voice/lines/B032-03_voice.wav",
       "sha256": "00aa51236d25c04435e4b7e3d5a644c99ad824ee7c80afc2b368da846ffdfec6",
       "dur_s": 3,
-      "speech_s": [0.52,2.62]
+      "speech_s": [0.52, 2.62]
     },
     "study-ravi-b032-03": {
       "src": "assets/audio/voice/placeholder-ravi/B032-03_ravi.wav",
       "sha256": "f7a25d2e22b4d5e114d8840d049148b5ae4f74311d6331ed57430d3e7e6b712b",
       "dur_s": 2.999792,
-      "speech_s": [0.41,2.56]
+      "speech_s": [0.41, 2.56]
     },
     "study-line-b032-04": {
       "src": "assets/voice/lines/B032-04_voice.wav",
       "sha256": "0433dc33956047fda13bbab8af9ec5eaf5fab1dbc3ba2717ab6dd33dad6b0e48",
       "dur_s": 3.16,
-      "speech_s": [0.51,2.61]
+      "speech_s": [0.51, 2.61]
     },
     "study-ravi-b032-04": {
       "src": "assets/audio/voice/placeholder-ravi/B032-04_ravi.wav",
       "sha256": "94ccc3fa5f34516a177bb544de891e0ec3dc16f34a1907c700546f74096cbc2a",
       "dur_s": 3.160375,
-      "speech_s": [0.53,2.67]
+      "speech_s": [0.53, 2.67]
     },
     "study-ravi-b032-05": {
       "src": "assets/audio/voice/placeholder-ravi/B032-05_ravi.wav",
       "sha256": "a2fd7419d8904cadc558f5d8ab0069479eb6c7de2425e3a54ef03a617bea39fe",
       "dur_s": 1.99975,
-      "speech_s": [0.36,1.65]
+      "speech_s": [0.36, 1.65]
     },
     "study-line-b033-01-ravi": {
       "src": "assets/audio/voice/placeholder-ravi/B033-01_voice.wav",
       "sha256": "faf6698967e31eef7725762e3fadc7f51637b1d9149c97e62324c65685454656",
       "dur_s": 1.755125,
-      "speech_s": [0.07,1.71]
+      "speech_s": [0.07, 1.71]
     },
     "study-camera-shutter": {
       "src": "assets/audio/sfx/camera-shutter.wav",
       "sha256": "fda7927e4c50b47c0ef3a500c7bcb40034687333980f4c6a7a6e37d7ccfa5aff",
       "dur_s": 0.872229,
-      "speech_s": [0.06,0.37]
+      "speech_s": [0.06, 0.37]
     },
     "study-chip-canoe": {
       "src": "assets/opening/muse/final/chip-canoe.webp",

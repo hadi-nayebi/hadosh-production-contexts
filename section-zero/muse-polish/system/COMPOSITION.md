@@ -2,6 +2,12 @@
 
 The playable entry is [section-zero-b001-035.final.json](scenes/section-zero-b001-035.final.json). Its historical filename does not cap the film at beat 35. It mounts **four units, 20 scenes and 49 authored beats**. Unit 5 begins at 336.307255 s in the reference edit. The [continuation](scenes/section-zero/continuation.json) retains the existing format for Units 5–14.
 
+The [editing review](EDIT_REVIEW.md) gives the comparison baseline, results and remaining limits.
+
+## Start at the requested moment
+
+Run `node tools/locate.mjs scenes/section-zero-b001-035.final.json 1:09.392`. The [worked example](tools/EDITING.md) changes only the visible galleon in a 0.8-second interval. The same guide covers guarded replacements, simple recording splits and recovery. Nothing in a plan is written until the apply step.
+
 ## Make a first edit
 
 Preview changes on a working copy. From the system directory, put the following array in a new file called `plan.json`.
@@ -58,16 +64,16 @@ To move the shared galleon only in B014, merge this example into that beat's `vi
 ```json
 {
   "adjust": {
-    "rank-print-galleon": {"x": [[0,0],[1,50]], "opacity": 0.8}
+    "comparison-galleon-print": {"x": [[0,0],[1,50]], "opacity": 0.8}
   }
 }
 ```
 
-The horizontal offset reaches 50 pixels after one second. The opacity multiplies the original. The adjustment resets on exit and on a backward seek. The same mechanism supports vertical offset, angle, scale and replacement of a single-image node's asset. A new image still needs an asset declaration. A missing or ambiguous target rejects the edit. An internal 3D primitive belongs in its space definition.
+The horizontal offset reaches 50 pixels after one second. A declared contact shadow follows the image. The opacity multiplies the original. The adjustment resets on exit and on a backward seek. The same mechanism supports vertical offset, angle, scale and replacement of a single-image node's asset. A new image still needs an asset declaration. Use the locator to choose an active instance. Check that both the object and its shadow move in a rendered frame, then confirm nearby frames are unchanged. A style check alone can pass for a hidden element. A missing or ambiguous target rejects the edit. An internal 3D primitive belongs in its space definition.
 
 When nonadjacent windows meet, a short dissolve uses one interpolated camera in the configured spaces. The named coordinate labels leave before the other set arrives. When poses differ, the compiler finds the shortest route by number of declared moves. It inserts silent travel and reports the extra duration. A path can run backward only when declared reversible. An unreachable pose stops the edit. A unit wash can follow a named motion, including an automatically inserted one. Deleting U4-S5 removes B048's voice while preserving the 4.039125-second screen entry into B049. Moving B043 after B046 changes three joins but adds no film time.
 
-For a split, supply two complete records. Partition the shot, text, local effects, marker IDs and every selected audio source. The [B047 example](tests/edit-cli.mjs) splits 1.49 seconds into the WAV, 1.92 seconds into the shot. If the new cut is inside a traveling move, first declare the intermediate pose and the two paths. A new viewpoint or prop arrangement still needs an editorial decision.
+For a single shared take with a stationary view, [generate a split](tools/EDITING.md#split-one-recorded-line) from the WAV cut. For more complex splits, supply two complete records. Partition the shot, text, local effects, marker IDs and every selected audio source. The [B047 example](tests/edit-cli.mjs) splits 1.49 seconds into the WAV, 1.92 seconds into the shot. If the new cut is inside a traveling move, first declare the intermediate pose and the two paths. A new viewpoint or prop arrangement still needs an editorial decision.
 
 ## Reproduce the checks
 
@@ -76,6 +82,9 @@ Use Node 18+ and Python 3.10+ in this directory. The browser checks need Playwri
 ```sh
 node tests/editing.mjs
 node tests/edit-cli.mjs
+node tests/locate.mjs
+node tests/at.mjs
+node tests/split.mjs
 node tests/stress-edits.mjs
 node tests/voice-pulses.mjs
 node tests/preview.cjs
@@ -83,10 +92,20 @@ node tests/direction-study.mjs
 python3 -B -m unittest discover -s capture -p 'test_*.py'
 python3 tests/score-seek.py
 python3 tests/joins.py
-python3 tests/seek.py
-python3 tests/seek.py --phone
+python3 tests/moment.py
+python3 tests/seek.py --all-joins
+python3 tests/seek.py --phone --all-joins
 ```
 
 For a reference comparison, run `node tests/editing.mjs /path/to/reference/system` against Muse's 3e59ba8 cut or its 42fbe55 object reorganization. The comparison preserves timings, original editorial markers, assets, signals, score, rendered layer definitions and camera curves. New word tables and the removal of two unreachable animation keys are tested explicitly. The CLI writes only when given an apply command. Its tests use temporary copies.
+
+To compare actual images and stereo sound, point the following commands to the unmodified reference system directory. Use the same Chromium build on both sides. The first command refreshes only the reference to avoid stale pixels after a jump. The candidate uses its normal paint path.
+
+```sh
+python3 tests/motion.py --reference /path/to/reference/system --repaint-reference-only
+python3 tests/mix.py --reference /path/to/reference/system
+```
+
+Run `python3 tests/motion.py --reference /path/to/reference/system --starts --repaint-reference-only` separately for a strict boundary comparison. It reports the single double-exposure difference at B034 described in the [review](EDIT_REVIEW.md). Keep this check strict. The two neighboring control samples distinguish a rounding defect from a changed shot.
 
 The browser tests accept `--assets` for an offline media subset and verify the files used at sampled instants. Use `--out` on the picture tests to retain screenshots. Inspect both sides of every changed join, hear both voice modes, and seek back to the same instant. A clean schedule cannot judge whether a new story order makes sense.

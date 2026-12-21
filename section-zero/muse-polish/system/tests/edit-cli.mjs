@@ -4,18 +4,22 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {edit,replacement} from '../tools/edit.mjs';
+import {stringify} from '../tools/canon.mjs';
 
 const base = fs.mkdtempSync(path.resolve('.edit-test-'));
 const entry = 'section-zero-b001-035.final.json';
 const target = path.join(base,entry);
-const src = name => fs.readFileSync(path.join('scenes',name),'utf8');
+const originals = new Map();
+const src = name => originals.get(name);
 const dest = name => fs.readFileSync(path.join(base,name),'utf8');
-const scene = id => 'section-zero/scenes/' + id + '.json';
 const unit = n => 'section-zero/unit-0' + n + '.json';
-const readScene = id => JSON.parse(dest(scene(id)))[0];
+const unitFiles = [1,2,3,4].map(unit);
+const scene = id => 'section-zero/scenes/' + id + '.json';
+const mounts = (read=dest) => unitFiles.flatMap(f => JSON.parse(read(f)).scenes.map(sc => sc.$include));
+const readScene = (id,read=dest) => mounts(read).includes(scene(id)) ? JSON.parse(read(scene(id)))[0] : undefined;
 const reset = report => { for (const name of report.files) fs.writeFileSync(path.join(base,name),src(name)); };
 const assertUnchanged = () => {
-  for (const name of [entry,unit(1),unit(2),unit(3),unit(4),scene('U4-S3'),scene('U4-S4')])
+  for (const name of originals.keys())
     assert.equal(dest(name),src(name),name);
   assert.ok(!fs.existsSync(target + '.edit-lock'));
 };
@@ -30,7 +34,24 @@ const denied = async (plan,pattern) => {
 };
 
 try {
-  fs.cpSync('scenes',base,{recursive:true,filter:f => !fs.statSync(f).isFile() || f.endsWith('.json')});
+  fs.cpSync('scenes',base,{recursive:true,filter:f => {
+    if (fs.statSync(f).isDirectory()) return true;
+    if (!f.endsWith('.json')) return false;
+    originals.set(path.relative('scenes',f),fs.readFileSync(f,'utf8'));
+    return true;
+  }});
+  const onlyChanged = files => assert.deepEqual(
+    [...originals.keys()].filter(name => dest(name) !== src(name)).sort(), [...files].sort());
+  for (const name of unitFiles) {
+    const scenes = JSON.parse(dest(name)).scenes;
+    assert.ok(scenes.length,name);
+    for (const mount of scenes) {
+      assert.deepEqual(Object.keys(mount),['$include']);
+      const records = JSON.parse(dest(mount.$include));
+      assert.ok(Array.isArray(records) && records.length === 1 && records[0].beats.length,mount.$include);
+      assert.equal(mount.$include,scene(records[0].id));
+    }
+  }
   const plan = path.join(base,'plan.json');
   fs.writeFileSync(plan,JSON.stringify([hold]));
   const preview = JSON.parse(execFileSync(process.execPath,['tools/edit.mjs',target,plan]));
@@ -46,12 +67,16 @@ try {
   assert.equal(preview.shifted[0].delta_s,0.5);
   const saved = await edit(target,[hold],{...apply,expect:preview.revision});
   assert.equal(readScene('U4-S3').beats[0].timing.pause_after_s,0.5);
-  const raw = dest(scene('U4-S3'));
-  assert.equal(raw.replace(/,\n +"pause_after_s": 0.5/,''),src(scene('U4-S3')));
+  assert.deepEqual(saved.files,preview.files);
+  onlyChanged(saved.files);
+  const raw = dest(scene('U4-S3')), expected = JSON.parse(src(scene('U4-S3')));
+  expected[0].beats[0].timing.pause_after_s = 0.5;
+  assert.equal(raw,stringify(expected));
   await assert.rejects(edit(target,[hold],{...apply,expect:preview.revision}),/stale preview/);
   assert.equal(dest(scene('U4-S3')),raw);
+  onlyChanged(saved.files);
   reset(saved);
-  console.log('Dry-run, both modes, cues, exact pause, token preservation and stale preview passed.');
+  console.log('Dry-run, both modes, cues, exact pause, canonical scene output and stale preview passed.');
 
   const [line] = JSON.parse(execFileSync(process.execPath,['tools/edit.mjs',target,'--prepare-replace','beat','B042']));
   const shot = replacement(target,'scene','U4-S4');
@@ -68,10 +93,15 @@ try {
   fs.writeFileSync(path.join(base,scene('U4-S3')),neighbor);
   const replaced = await edit(target,revisions,apply);
   assert.deepEqual(replaced.files.sort(),[unit(3),scene('U4-S3'),scene('U4-S4')].sort());
+  onlyChanged(replaced.files);
   assert.equal(dest(entry),src(entry));
-  assert.equal(dest(unit(4)),src(unit(4)));
-  assert.equal(dest(unit(3)),src(unit(3)).replace(oldTitle,'Replacement title'));
-  assert.equal(dest(scene('U4-S3')),neighbor.replace('"at": 0.06,','"at": 0.26,'));
+  assert.equal(dest(unit(3)),stringify(JSON.parse(src(unit(3)).replace(oldTitle,'Replacement title'))));
+  const wanted = JSON.parse(neighbor);
+  wanted[0].beats[0].clips[0].at = 0.26;
+  assert.equal(dest(scene('U4-S3')),stringify(wanted));
+  const updatedShot = JSON.parse(src(scene('U4-S4')));
+  updatedShot[0].hold_after_s = 0.25;
+  assert.equal(dest(scene('U4-S4')),stringify(updatedShot));
   assert.equal(readScene('U4-S4').hold_after_s,0.25);
   assert.equal(replaced.duration.delta_s,0.45);
   await assert.rejects(edit(target,revisions,apply),/stale replacement for B042/);
@@ -89,22 +119,34 @@ try {
 
   const moved = await edit(target,[move],apply);
   assert.deepEqual(moved.files.sort(),[scene('U4-S3'),scene('U4-S4')]);
+  onlyChanged(moved.files);
   assert.equal(moved.duration.delta_s,0);
-  assert.deepEqual(readScene('U4-S4').beats[0],JSON.parse(src(scene('U4-S3')))[0].beats.at(-1));
+  assert.deepEqual(readScene('U4-S4').beats[0],readScene('U4-S3',src).beats.at(-1));
   assert.equal(readScene('U4-S3').beats.at(-1).id,'B044');
   reset(moved);
+  const cross = {op:'move',kind:'beat',id:'B034',to:'U3-S4',after:'B033'};
+  const transferred = await edit(target,[cross],apply);
+  assert.deepEqual(transferred.files.sort(),[scene('U3-S4'),scene('U3-S5')]);
+  onlyChanged(transferred.files);
+  assert.deepEqual(readScene('U3-S4').beats.at(-1),readScene('U3-S5',src).beats[0]);
+  assert.ok(!readScene('U3-S5').beats.some(b => b.id === 'B034'));
+  assert.equal(transferred.duration.delta_s,0);
+  for (const file of transferred.files) assert.equal(dest(file),stringify(JSON.parse(dest(file))));
+  reset(transferred);
   const rename = fs.renameSync;
   let attempts = 0;
   fs.renameSync = (...args) => {
     if (++attempts === 2) throw Error('injected second rename failure');
     return rename(...args);
   };
-  try { await denied([move],/injected second rename failure/); }
+  try { await denied([cross],/injected second rename failure/); }
   finally { fs.renameSync = rename; }
   assert.equal(attempts,3);
   console.log('Cross-file move and recovery from second rename failure passed.');
 
   const jump = await edit(target,[{op:'move',kind:'beat',id:'B043',to:'U4-S4',after:'B046'}],apply);
+  assert.deepEqual(jump.files.sort(),[scene('U4-S3'),scene('U4-S4')]);
+  onlyChanged(jump.files);
   assert.deepEqual(jump.joins.filter(c => 'after_s' in c).map(c => [c.from,c.to]),[
     ['B042','B044'], ['B046','B043'], ['B043','B047']
   ]);
@@ -115,12 +157,16 @@ try {
   assert.equal(carried.shot.rig,'contrast');
   assert.deepEqual(carried.clips,['voice-b043']);
   assert.equal(carried.words.length,19);
-  assert.deepEqual(readScene('U4-S4').beats[1],JSON.parse(src(scene('U4-S3')))[0].beats[1]);
+  assert.deepEqual(readScene('U4-S4').beats[1],readScene('U4-S3',src).beats[1]);
   reset(jump);
 
   const exit = await edit(target,[{op:'remove',kind:'beat',id:'B048',prune:true}],apply);
   assert.deepEqual(exit.files,[unit(4)]);
-  assert.equal(dest(scene('U4-S5')),src(scene('U4-S5')));
+  assert.equal(readScene('U4-S5'),undefined);
+  const pruned = JSON.parse(src(unit(4)));
+  pruned.scenes = pruned.scenes.filter(sc => sc.$include !== scene('U4-S5'));
+  onlyChanged(exit.files);
+  assert.equal(dest(unit(4)),stringify(pruned));
   assert.equal(exit.modes.ravi.clips,194);
   assert.equal(exit.modes.mixed.clips,194);
   const bridge = exit.dependencies.after.find(b => b.bridge);
@@ -151,12 +197,14 @@ try {
     {op:'remove',kind:'unit',id:'extra'}
   ],apply);
   assert.equal(batch.duration.delta_s,-removed.duration.delta_s);
+  assert.equal(dest(entry),stringify(JSON.parse(src(entry))));
+  reset(removed);
   assertUnchanged();
   console.log('Ordered batch with inserts, holds, moves, reorders and removals at all levels passed.');
 
   const b = readScene('U4-S4').beats.find(b => b.id === 'B047');
   const a = b.clips[0], c = structuredClone(a);
-  const next = {id:'B047b',timing:{},clips:[c]};
+  const next = {id:'B047.1',timing:{},clips:[c]};
   next.written = {};
   for (const k of ['narration','caption']) {
     const [first,second] = b.written[k].split('? ');
@@ -185,12 +233,14 @@ try {
   pulses.mentions = pulses.mentions.filter(m => !movedWords.has(m.word_id));
   const split = {op:'split',kind:'beat',id:b.id,value:[b,next]};
   const result = await edit(target,[split],apply);
+  assert.deepEqual(result.files,[scene('U4-S4')]);
+  onlyChanged(result.files);
   assert.equal(result.duration.delta_s,0);
   const parts = result.dependencies.after.filter(d => d.beat.startsWith('B047'));
   assert.deepEqual(parts.map(d => d.words.length),[5,12]);
   assert.equal(result.modes.ravi.clips,196);
   assert.equal(result.modes.mixed.clips,196);
-  assert.deepEqual(readScene('U4-S4').beats.slice(-2).map(b => b.id),['B047','B047b']);
+  assert.deepEqual(readScene('U4-S4').beats.slice(-2).map(b => b.id),['B047','B047.1']);
   reset(result);
   const orphan = structuredClone(split);
   orphan.value[0].visual.pulses.mentions.push(orphan.value[1].visual.pulses.mentions[0]);
