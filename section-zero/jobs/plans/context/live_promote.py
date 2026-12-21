@@ -285,6 +285,18 @@ def object_gate(tree, base_sha):
         return [f"object-continuity gate could not run ({x}) - fail closed"], ""
     return ["object-continuity: " + x for x in e], f"object continuity PASS ({len(w)} inventory warnings)"
 
+DOUBLE_LOAD = os.path.join(HERE, "double_load.js")
+def double_load_test(tree):
+    """Resolve the root scene twice through the tree's player.js exactly as live.js does (resolve, JSON, resolve).
+    E13 21:00: a single-resolve test passed while the live page threw on the second pass."""
+    player = os.path.join(tree, "compiler/v2/player.js"); scene = os.path.join(tree, "scenes", ROOT)
+    try:
+        r = subprocess.run(["node", DOUBLE_LOAD, player, scene], capture_output=True, text=True, timeout=180)
+    except Exception as e:
+        return False, f"double_load could not run: {e}"
+    line = (r.stdout.strip().splitlines() or [r.stderr.strip()[:200]])[0]
+    return r.returncode == 0 and line.startswith("OK"), line
+
 def gsha(data): return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
 
 def check(m):
@@ -351,6 +363,19 @@ def check(m):
                 ok, line = load_test(tree)
                 if not ok: errs.append("player scene load FAILED: " + line)
                 else: m["_load_line"] = line
+            if not errs:   # both loader paths: live.js resolves, then load() resolves the resolved JSON again (E13)
+                ok, line = double_load_test(tree)
+                if not ok: errs.append("double-load (live.js path) FAILED: " + line)
+                else: m["_double_line"] = line
+            if not errs:   # HARD GATE (Hadi 2026-12-20 21:00): the real page at the candidate sha, cold + one reload
+                cs = str(m.get("candidate_sha", ""))
+                if not SHA.match(cs):
+                    errs.append("missing candidate_sha: create the commit (no ref update), then the real-browser startup "
+                                "check runs on it; publish = PATCH the ref to exactly that sha")
+                else:
+                    rc = (m.get("_playercheck") or playercheck)(cs)
+                    if rc != 0: errs.append(f"real-browser startup check REFUSED at candidate {cs[:11]} (cold load + reload)")
+                    else: m["_browser_line"] = f"real browser PASS at {cs[:11]} (cold + reload, 0 missing, no startup error)"
     return errs
 
 def run(m):
@@ -360,7 +385,7 @@ def run(m):
     n = len(m.get("files", []))
     print(f"PASS {m['change_id']}: curated live commit allowed for main, "
           f"{n} file(s) on base {m['base_live_sha']}, full-tree validated; "
-          f"player load: {m.get('_load_line', 'n/a (no-op)')}; asset refs: {m.get('_assetref_line', 'n/a')}; {m.get('_object_line', 'object continuity n/a')}; "
+          f"player load: {m.get('_load_line', 'n/a (no-op)')}; asset refs: {m.get('_assetref_line', 'n/a')}; {m.get('_object_line', 'object continuity n/a')}; {m.get('_double_line', 'double-load n/a')}; {m.get('_browser_line', 'real browser n/a')}; "
           f"no merge/rebase/cherry-pick")
     return 0
 
@@ -378,11 +403,13 @@ def selftest():
         shutil.copy(os.path.join(fx, "compiler/v2/player.js"), os.path.join(T, "compiler/v2/player.js"))
         shutil.copy(os.path.join(fx, "scenes", ROOT), os.path.join(T, "scenes", ROOT))
         shutil.copytree(os.path.join(fx, "scenes/section-zero"), os.path.join(T, "scenes/section-zero"))
-    good = dict(base, load_tree=T, _exists=lambda rel: True, files=[{"path": "section-zero/muse-polish/tools/music_fill.py",
+    good = dict(base, load_tree=T, _exists=lambda rel: True, candidate_sha="c" * 40, _playercheck=lambda s: 0, files=[{"path": "section-zero/muse-polish/tools/music_fill.py",
                               "base_blob_sha": "a" * 40, "local_file": tmp}])
     if have_fx:
         cases.append(("curated tool file + current live tree loads -> passes", good, 0))
         cases.append(("no load_tree -> refused", dict(good, load_tree=None), 2))
+        cases.append(("no candidate_sha (real-browser gate cannot run) -> refused", dict(good, candidate_sha=""), 2))
+        cases.append(("real browser refuses the candidate (startup throw / missing) -> refused", dict(good, _playercheck=lambda s: 2), 2))
     bad = [
         ("no base_live_sha", dict(base, base_live_sha="")),
         ("not full-tree validated", dict(base, full_tree_validated=False)),
@@ -437,6 +464,22 @@ def selftest():
         e, n, f = res
         c = len(e) == want and (want == 0 or all("J0019-runabout-film" in x for x in e))
         print(f"{'ok' if c else 'FAIL'}: real tree {sha}: {len(e)} missing of {n} refs (want {want}) {e[:2]}"); ok_ar &= c
+    # real regression E13 (2026-12-20 21:00): live 37bc648 threw on the live.js second resolve; 8a7fa72 starts
+    for sha, want in (("37bc64898b2", False), ("8a7fa7238b1", True)):
+        D = tempfile.mkdtemp(prefix="lp_dl_", dir=os.path.expanduser("~/workspace/scratch"))
+        try:
+            ls = subprocess.run(["git", "-C", MIRROR, "ls-tree", "-r", "--name-only", sha, SYS_PREFIX + "scenes", SYS_PREFIX + "compiler/v2/player.js"],
+                                capture_output=True, text=True)
+            fl = [f for f in ls.stdout.split() if f.endswith((".json", ".js")) and "/assets/" not in f]
+            a = subprocess.run(["git", "-C", MIRROR, "archive", sha] + fl, capture_output=True) if ls.returncode == 0 and fl else None
+            if not a or a.returncode != 0:
+                print(f"WARN: mirror lacks {sha}; double-load regression skipped"); continue
+            subprocess.run(["tar", "-x", "-C", D], input=a.stdout, check=True)
+            okd, line = double_load_test(os.path.join(D, SYS_PREFIX))
+            c = okd == want and (want or "has both" in line)
+            print(f"{'ok' if c else 'FAIL'}: real tree {sha} double-load (live.js path) -> {line[:120]} (want {'OK' if want else 'FAIL'})"); ok_ar &= c
+        finally:
+            shutil.rmtree(D, ignore_errors=True)
     # planted verdict cases (U4-UNIT-SR2, 03:37 publish): scene change for a unit whose latest UNIT verdict is FAIL
     V = tempfile.mkdtemp(prefix="lp_vd_"); R = tempfile.mkdtemp(prefix="lp_rl_")
     open(os.path.join(V, "U4-UNIT-SR2.md"), "w").write(
@@ -541,7 +584,7 @@ def assetrefs_sha(sha):
     finally:
         shutil.rmtree(D, ignore_errors=True)
 
-def playercheck(sha, timeout_s=900, frame=None):
+def playercheck(sha, timeout_s=900, frame=None, reload=True):
     """Real player on the public launcher pinned to sha; 0 only if museLive.ready with 0 missing/notLoaded/failed.
     frame=(t, out.png) also captures the stage at t. Takes the shared capture lock."""
     import fcntl, time, urllib.request, urllib.error
@@ -598,6 +641,23 @@ def playercheck(sha, timeout_s=900, frame=None):
                     if time.time() > deadline:
                         raise TimeoutError(f"player not ready in {timeout_s}s ({nreq[0]} requests)")
                     p.wait_for_timeout(20000)
+                def startup_text():
+                    return p.evaluate("(() => { const t = (document.body && document.body.innerText) || ''; const m = t.match(/could not start[^\\n]*/i); return m ? m[0] : null; })()")
+                st0 = startup_text()
+                if st0: errs.append("startup: " + st0)
+                if reload and not st["err"] and not st0:   # Hadi reloads: the second load must start too (E13 21:00)
+                    p.reload(timeout=300000, wait_until="commit")
+                    deadline = time.time() + timeout_s
+                    while True:
+                        st = p.evaluate("(() => { const s = window.museLive || {}; return {ready: !!s.ready,"
+                                        " err: window.museError ? String(window.museError) : null, assets: s.assets}; })()")
+                        print(f"playercheck reload poll: ready {st['ready']} assets {st['assets']}", flush=True)
+                        if st["ready"] or st["err"]: break
+                        if time.time() > deadline:
+                            raise TimeoutError(f"player not ready after reload in {timeout_s}s")
+                        p.wait_for_timeout(15000)
+                    st1 = startup_text()
+                    if st1: errs.append("startup after reload: " + st1)
                 if frame:
                     t, out = frame
                     p.evaluate('window.museLive.dismiss && window.museLive.dismiss()'); p.wait_for_timeout(800)
@@ -616,12 +676,12 @@ def playercheck(sha, timeout_s=900, frame=None):
             print(f"REFUSED playercheck {sha}: player did not load: {str(e).splitlines()[0][:300]}"); return 2
     finally:
         fcntl.flock(lk, fcntl.LOCK_UN); lk.close()
-    bad = info["err"] or info["missing"] or info["notLoaded"] or info["failed"]
+    bad = info["err"] or info["missing"] or info["notLoaded"] or info["failed"] or errs
     a404 = [f for f in fails if f.startswith("404") and re.search(r"\.(png|webp|jpe?g|gif|svg|mp3|wav|ogg|m4a|json)(\?|$)", f)]
     line = (f"{sha}: assets {info['assets']} load {info.get('loadSeconds') or 0:.0f}s missing {len(info['missing'])} "
             f"notLoaded {len(info['notLoaded'])} failed {info['failed']} err {info['err']} asset404 {len(a404)}")
     if bad:
-        print("REFUSED playercheck " + line + " :: " + json.dumps({"missing": info["missing"][:20], "notLoaded": info["notLoaded"][:20], "404": a404[:10]}))
+        print("REFUSED playercheck " + line + " :: " + json.dumps({"missing": info["missing"][:20], "notLoaded": info["notLoaded"][:20], "404": a404[:10], "pageErrors": [str(x)[:300] for x in errs[:5]]}))
         return 2
     print("PASS playercheck " + line); return 0
 
