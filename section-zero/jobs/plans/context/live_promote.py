@@ -625,9 +625,11 @@ def _blob_key(u):
     except Exception:
         return None
 
+LAST_INFRA = False
 def playercheck(sha, timeout_s=900, frame=None, reload=True):
     """Real player on the public launcher pinned to sha; 0 only if museLive.ready with 0 missing/notLoaded/failed.
     frame=(t, out.png) also captures the stage at t. Takes the shared capture lock."""
+    global LAST_INFRA; LAST_INFRA = False
     import fcntl, time, urllib.request, urllib.error
     try:
         from playwright.sync_api import sync_playwright
@@ -748,6 +750,7 @@ def playercheck(sha, timeout_s=900, frame=None, reload=True):
                                   " loadSeconds: s.loadSeconds}; })()")
                 b.close()
         except Exception as e:
+            LAST_INFRA = True   # browser never got the page going: infrastructure, not the candidate
             print(f"REFUSED playercheck {sha}: player did not load: {str(e).splitlines()[0][:300]}"); return 2
     finally:
         _slot.release()

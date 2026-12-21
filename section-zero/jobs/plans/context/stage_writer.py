@@ -21,6 +21,11 @@ then ENQUEUE:
 
 The writer (run by the pusher supervisor or by hand; serialized by a lock):
 
+  stage_writer.py enqueue-delete <JOB-ID> --msg "..." --base <rel>=<blob> <rel> [...]
+      STAGE-DELETE (2026-12-21): delete paths on staging; lands as tree entry sha:null in the ONE batch
+      commit. --base REQUIRED per path = current copy (queued or staging). Refused: 5 stale base,
+      6 absent path / no base, 7 writer loop runs code older than this file. Selftest: --selftest-delete.
+
   stage_writer.py --once | --loop 300 | --dry-run | --status
   stage_writer.py --staging-drift [--fix]
       LOCAL-ONLY (MACH-STAGEREFRESH 2026-12-20): staging tree (env STAGE_TREE) vs state.json rem.
@@ -257,6 +262,59 @@ def enqueue(job_id, root, msg, rels, author='ravi', bases=None, base_from=None, 
                       'note': 'the staging writer lands it in its next batch; do not call GitHub'}))
 
 
+def _writer_runs_current_code():
+    """STAGE-DELETE guard: a writer loop started before this file's mtime runs old code, and old
+    plan() silently DROPS a delete entry (no spool file -> skipped -> journal cleared). Refuse a
+    delete unless no loop runs (next start loads this code) or the loop started after the edit."""
+    pidf = HID + 'writer.pid'
+    try: pid = int(open(pidf).read().strip())
+    except Exception: return True, 'no writer pid file (next writer start loads current code)'
+    try: os.kill(pid, 0)
+    except OSError: return True, f'writer pid {pid} not running'
+    try: start = os.stat(f'/proc/{pid}').st_mtime
+    except OSError: return True, 'cannot stat writer'
+    mt = os.stat(os.path.abspath(__file__)).st_mtime
+    if mt > start: return False, f'writer pid {pid} started before stage_writer.py was edited (runs old code that drops deletes); restart it first (pusher_supervise.sh restart_if_stale)'
+    return True, f'writer pid {pid} runs current code'
+
+
+def enqueue_delete(job_id, msg, rels, bases, author='ravi'):
+    """STAGE-DELETE (2026-12-21): queue deletion of paths on muse/sz-next. Lands as a tree entry
+    {sha: null} inside the writer's ONE batch commit. --base <rel>=<blob> is REQUIRED for every path
+    and must equal the current copy (newest queued, else staging): you delete exactly what you
+    checked, never a copy someone changed since. A path absent from staging and queue -> REFUSED
+    (nothing to delete). Exit 5 stale base, 6 missing base/absent path, 7 writer on old code."""
+    ok, why = _writer_runs_current_code()
+    if not ok:
+        print('REFUSED ' + why, file=sys.stderr); raise Refused(7)
+    norm = []
+    for rel in rels:
+        rel = rel.lstrip('/'); rel = rel[len(PRE):] if rel.startswith(PRE) else rel; norm.append(rel)
+    bs = {}
+    for k, v in (bases or {}).items():
+        k2 = k.lstrip('/'); bs[k2[len(PRE):] if k2.startswith(PRE) else k2] = v
+    st = load_state(); rem = st.get('rem', {})
+    os.makedirs(HID, exist_ok=True)
+    with open(QLOCK, 'a') as lf:
+        fcntl.flock(lf, fcntl.LOCK_EX)
+        qh = queued_heads(); refused = []; files = []
+        for rel in norm:
+            cur = qh[rel][0] if rel in qh else rem.get(rel)
+            b = bs.get(rel)
+            if not cur: refused.append(f'ABSENT {rel}: not on staging and not queued -> nothing to delete'); continue
+            if not b: refused.append(f'NO BASE {rel}: pass --base {rel}={cur} after checking that copy is the one to delete'); continue
+            if b != cur: refused.append(f'STALE BASE {rel}: you checked {b} but current is {cur}'); continue
+            files.append({'rel': rel, 'sha': None, 'base': b, 'delete': True})
+        if refused:
+            for r in refused: print('REFUSED ' + r, file=sys.stderr)
+            raise Refused(5 if any(r.startswith('STALE') for r in refused) else 6)
+        eid = f'{int(time.time() * 1000)}-{job_id}'
+        e = {'ts': time.time(), 'id': eid, 'job_id': job_id, 'msg': msg, 'author': author, 'files': files}
+        with open(QUEUE, 'a') as q: q.write(json.dumps(e) + '\n')
+    print(json.dumps({'queued': eid, 'deletes': len(files), 'note': 'lands as sha:null in the next staging batch'}))
+    return eid
+
+
 def _fsync_dir():
     try:
         fd = os.open(HID, os.O_RDONLY)
@@ -432,7 +490,9 @@ def main_cycle(dry=False):
             for f in e['files']:
                 if f.get('base'): bases.setdefault(f['rel'], set()).add(f['base'])
         for rel, (d, _) in by_path.items():
-            note_history(st, rel, prev.get(rel)); st['rem'][rel] = gsha(d)
+            note_history(st, rel, prev.get(rel))
+            if d is None: st['rem'].pop(rel, None)
+            else: st['rem'][rel] = gsha(d)
         try: refresh_staging(by_path, bases, prev)   # STAGING-REFRESH: local tree follows every landing
         except Exception as ex: log(f'STAGING-REFRESH FAILED {type(ex).__name__}: {ex} (landing stands; drift_check will report)')
         st['head'] = sha; st['tree'] = globals().get('_last_tree', st.get('tree'))
@@ -508,7 +568,16 @@ def refresh_staging(by_path, bases, prev, tree=None):
     if not os.path.isdir(tree): return [], []
     written, kept = [], []
     for rel, (d, job) in sorted(by_path.items()):
-        p = os.path.join(tree, rel); cur = _blob(p); new = gsha(d)
+        p = os.path.join(tree, rel); cur = _blob(p)
+        if d is None:   # STAGE-DELETE: remove the local copy only if nobody edited it
+            if cur is None: continue
+            if cur in bases.get(rel, set()) or cur == prev.get(rel):
+                try: os.replace(p, p + '.sw-deleted')
+                except OSError: pass
+                written.append(rel)
+            else: kept.append(rel)
+            continue
+        new = gsha(d)
         if cur == new: continue
         if cur is None or cur in bases.get(rel, set()) or cur == prev.get(rel):
             _replace(p, d); written.append(rel)
@@ -566,6 +635,7 @@ def entry_cost(e, rem):
     """Blob POSTs this entry needs: binary files whose spool content differs from staging."""
     n = 0
     for f in e['files']:
+        if f.get('delete'): continue
         if _is_bin(f['rel']) and rem.get(f['rel']) != f.get('sha'): n += 1
     return n
 
@@ -581,7 +651,7 @@ def budget_split(entries, budget, rem):
         if not rest and spent + c <= budget:
             take.append(e); spent += c; continue
         if not take and not rest and min(budget, CHUNK_MAX) >= MIN_CHUNK:   # first in line, over budget: land binaries in parts
-            pend = [f for f in e['files'] if _is_bin(f['rel']) and rem.get(f['rel']) != f.get('sha')]
+            pend = [f for f in e['files'] if not f.get('delete') and _is_bin(f['rel']) and rem.get(f['rel']) != f.get('sha')]
             part = dict(e, files=pend[:min(budget, CHUNK_MAX)], _partial=True)
             take.append(part)
             rest.append(e)   # whole entry stays queued; landed files are skipped next cycle (same sha)
@@ -651,6 +721,16 @@ def plan(entries, rem):
     for e in entries:
         for f in e['files']:
             rel = f['rel']; p = SPOOL + e['id'] + '/' + rel
+            if f.get('delete'):   # STAGE-DELETE: data None = tree entry sha:null
+                cur = rem.get(rel)
+                if cur is None: by_path.pop(rel, None); owner.pop(rel, None); continue   # not on staging (or only added in this batch): net nothing
+                if f.get('base') and f['base'] != cur and owner.get(rel) is None:
+                    conflicts.append({'job_id': e['job_id'], 'rel': rel, 'base': f['base'], 'head_blob': cur, 'ts': time.time(), 'delete': True})
+                    continue
+                by_path[rel] = (None, e['job_id']); owner[rel] = e['job_id']
+                j = batch.setdefault(e['job_id'], {'job_id': e['job_id'], 'author': e.get('author', 'ravi'), 'msg': e.get('msg', ''), 'files': []})
+                if rel not in j['files']: j['files'].append(rel)
+                continue
             if not os.path.exists(p): continue
             d = open(p, 'rb').read()
             cur = rem.get(rel)
@@ -668,6 +748,8 @@ def plan(entries, rem):
 def commit_and_patch(api, head, tree, by_path, batch):
     items = []
     for rel, (d, _) in sorted(by_path.items()):
+        if d is None:   # STAGE-DELETE
+            items.append({'path': PRE + rel, 'mode': '100644', 'type': 'blob', 'sha': None}); continue
         if rel.endswith(TEXT):
             try:
                 items.append({'path': PRE + rel, 'mode': '100644', 'type': 'blob', 'content': d.decode()}); continue
@@ -678,6 +760,8 @@ def commit_and_patch(api, head, tree, by_path, batch):
     code, t = api('POST', f'{R}/git/trees', {'base_tree': tree, 'tree': items})
     if code not in (200, 201): raise Stop(f'tree failed {code}')
     lines = [f"{j['job_id']} {j['msg'][:140]} ({' '.join(os.path.basename(x) for x in j['files'])[:200]})" for j in batch]
+    dels = [rel for rel, (d, _) in by_path.items() if d is None]
+    if dels: lines.append('deleted: ' + ' '.join(dels)[:400])
     msg = f'staging batch {now():%H:%M:%S}: {len(batch)} jobs, {len(by_path)} files\n\n' + '\n'.join(lines) + \
           '\n\nwritten-by: stage_writer.py (FIX-2235, the one staging writer)'
     ts = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
@@ -732,6 +816,18 @@ def main(a):
         try: enqueue(job, root, msg, rels, author=author, bases=bases, base_from=base_from, known_errors=known)
         except Refused as r: return r.code
         return 0
+    if a[0] == 'enqueue-delete':   # STAGE-DELETE: enqueue-delete <JOB> --msg "..." --base <rel>=<blob> <rel> ...
+        job = a[1]; msg = 'delete: staging file'; bases = {}; rels = []; author = 'ravi'; i = 2
+        while i < len(a):
+            if a[i] == '--msg': msg = a[i + 1]; i += 2
+            elif a[i] == '--author': author = a[i + 1]; i += 2
+            elif a[i] == '--base':
+                k, v = a[i + 1].rsplit('=', 1); bases[k] = v.strip(); i += 2
+            else: rels.append(a[i]); i += 1
+        try: enqueue_delete(job, msg, rels, bases, author=author)
+        except Refused as r: return r.code
+        return 0
+    if a[0] == '--selftest-delete': return selftest_delete()
     if a[0] == '--head-check':
         kw = {}
         for flag, key in (('--head', 'head'), ('--head-source', 'head_source'), ('--head-time', 'head_time')):
@@ -764,6 +860,61 @@ def main(a):
                 except Exception as ex: log(f'LOOP ERROR {type(ex).__name__}: {ex}')
                 time.sleep(max(30, every - (time.time() - t0)))
     print(__doc__); return 1
+
+
+def selftest_delete():
+    """Planted test for STAGE-DELETE: enqueue guards, plan, tree entry sha:null, state, local refresh, cost."""
+    import tempfile
+    g = globals(); saved = {k: g[k] for k in ('HID', 'QUEUE', 'JOURNAL', 'SPOOL', 'STATE', 'QLOCK', 'LOG', 'CONFL')}
+    d = tempfile.mkdtemp(prefix='sw-del-', dir=os.path.expanduser('~/workspace/scratch/u1u4lock'))
+    ok, fails = 0, []
+    def chk(name, cond):
+        nonlocal ok
+        if cond: ok += 1
+        else: fails.append(name)
+    try:
+        h = d + '/'
+        g.update(HID=h, QUEUE=h + 'Q.jsonl', JOURNAL=h + 'J.jsonl', SPOOL=h + 'spool/', STATE=h + 'state.json', QLOCK=h + 'q.lock', LOG=h + 'LOG.md', CONFL=h + 'C.jsonl')
+        rel = 'system/scenes/section-zero/ab/ab-u2-3.json'; blob = 'a' * 40
+        json.dump({'rem': {rel: blob, 'keep.json': 'b' * 40}, 'calls': []}, open(g['STATE'], 'w'))
+        def code(fn):
+            try: fn(); return 0
+            except Refused as r: return r.code
+        chk('absent refused 6', code(lambda: enqueue_delete('T', 'm', ['nope.json'], {'nope.json': blob})) == 6)
+        chk('no base refused 6', code(lambda: enqueue_delete('T', 'm', [rel], {})) == 6)
+        chk('stale base refused 5', code(lambda: enqueue_delete('T', 'm', [rel], {rel: 'c' * 40})) == 5)
+        chk('nothing queued after refusals', not os.path.exists(g['QUEUE']))
+        chk('valid enqueued', code(lambda: enqueue_delete('T', 'm', [PRE + rel], {rel: blob})) == 0)
+        es = [json.loads(l) for l in open(g['QUEUE'])]
+        chk('entry marks delete', es[0]['files'][0] == {'rel': rel, 'sha': None, 'base': blob, 'delete': True})
+        chk('delete costs no blob', entry_cost(es[0], {rel: blob}) == 0)
+        batch, conf, by_path = plan(es, {rel: blob})
+        chk('plan data None', by_path.get(rel, (1,))[0] is None and not conf and batch[0]['files'] == [rel])
+        chk('already gone -> nothing', plan(es, {})[2] == {})
+        chk('moved head -> conflict', len(plan(es, {rel: 'd' * 40})[1]) == 1)
+        calls = []
+        def api(m, p_, body=None):
+            calls.append((m, p_, body))
+            if p_.endswith('/git/trees'): return 201, {'sha': 't' * 40}
+            if p_.endswith('/git/commits'): return 201, {'sha': 'c' * 40}
+            return 200, {}
+        sha, landed = commit_and_patch(api, 'h' * 40, 'T' * 40, by_path, batch)
+        tree_body = [b for m, p_, b in calls if p_.endswith('/git/trees')][0]
+        chk('tree entry sha null', tree_body['tree'] == [{'path': PRE + rel, 'mode': '100644', 'type': 'blob', 'sha': None}])
+        chk('one commit one patch', landed and sum(1 for m, *_ in calls if m == 'PATCH') == 1 and 'deleted: ' + rel in [b for m, p_, b in calls if p_.endswith('/git/commits')][0]['message'])
+        tree = d + '/tree'; os.makedirs(os.path.dirname(os.path.join(tree, rel)), exist_ok=True)
+        data = b'{"x":1}\n'; open(os.path.join(tree, rel), 'wb').write(data)
+        w, k = refresh_staging(by_path, {rel: {gsha(data)}}, {rel: gsha(data)}, tree=tree)
+        chk('local copy removed', w == [rel] and not os.path.exists(os.path.join(tree, rel)))
+        open(os.path.join(tree, rel), 'wb').write(b'local edit')
+        w, k = refresh_staging(by_path, {rel: {blob}}, {rel: blob}, tree=tree)
+        chk('local edit kept', k == [rel] and os.path.exists(os.path.join(tree, rel)))
+        rem = {rel: blob}; rem.pop(rel, None)
+        chk('journal treats as landed', all(rem.get(f['rel']) == f.get('sha') for f in es[0]['files']))
+    finally:
+        g.update(saved); shutil.rmtree(d, ignore_errors=True)
+    print(f'stage_writer delete selftest: {ok}/{ok + len(fails)} PASS' + ('' if not fails else ' FAIL: ' + ', '.join(fails)))
+    return 0 if not fails else 1
 
 
 if __name__ == '__main__':
