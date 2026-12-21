@@ -1,0 +1,21 @@
+[
+ {
+  "job_id": "HADI-E1E2E3-MIRROR",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "staging/mirror: Hadi E1-E3 live fixes (E2 U1 B007 sign webps live efb5ab5 + sha256/bytes synced; E3 U2 B019 teal-ramp keys live fa37224, 2 PNGs + b016-020 asset swaps + root/manifest entries; E1 live ",
+  "files": [
+   "system/scenes/section-zero-b001-035.final.json",
+   "system/scenes/section-zero-b001-035.final.assets.manifest.json",
+   "system/scenes/section-zero/b016-020.json",
+   "system/scenes/assets/opening/muse/final/upright-language-models.webp",
+   "system/scenes/assets/opening/muse/final/upright-language-models-warm.webp",
+   "system/scenes/assets/opening/assets/word-and-order/key-green-light.png",
+   "system/scenes/assets/opening/assets/word-and-order/key-green-dark.png"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "42445b771268109892caae43ff681b95a1c0a209"
+ }
+]
