@@ -1,0 +1,19 @@
+[
+ {
+  "job_id": "LIVE-MIRROR-C094",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/ready: staging mirror of live 8b7c091e0f2..c094dfdd6e5 (D2-B040 G02a-f G06a G03 G01b U4-B-1 U4-E12 U4-E9 U4-E17 E24-BLUR U4-B045-MOVES) 3-way onto sz-next 1fc66459836",
+  "files": [
+   "system/scenes/section-zero-b001-035.final.json",
+   "system/scenes/section-zero/b021-025.json",
+   "system/scenes/section-zero/b031-035.json",
+   "system/scenes/section-zero/b036-040.json",
+   "system/scenes/section-zero/b040-045.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "6656c1325088d4af7516962aef22491042a54d80"
+ }
+]
