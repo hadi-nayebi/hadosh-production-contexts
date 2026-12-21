@@ -545,7 +545,7 @@ kids.append({"type": "pin", "id": "attn_hl", "at3d": ride("title", _hl), "scaleW
 # S24: the name, written in amber ink on the sheet under the pages as it is said (sized for the step back to 8 m)
 kids.append(ppin("tfname", "base", (0, 0), [wash(round(-tw('Transformer')/2, 1), tw('Transformer'), round(s('named', 'transformer'), 3)),
   {"type": "text", "tier": "ink", "color": INK_A, "at": [0, 0], "text": "Transformer", "words": [{"text": "Transformer", "t": round(s('named', 'transformer'), 3)}], "wrap": 900}],
-  "@tee.The+0.3", "S24: the model's name, as it is said, in amber ink (it is the token machine)", ref=8.0))
+  "@tee.The-0.35", "S24: the model's name, as it is said, in amber ink (it is the token machine); round 17 review N3: it has gone before 'The T in ChatGPT' writes the name over the same spot", ref=8.0))
 # S25: the T in ChatGPT, on the 2017 window's glass, seen from the street
 REF2 = 10.0   # the camera is 10 m from the glass in this shot
 def G(px, py, ref): f = Fpx/ref; return [round(X17 + px/f, 3), round(WIN_Y - py/f, 3), round(GLASS_Z + 0.1, 3)]

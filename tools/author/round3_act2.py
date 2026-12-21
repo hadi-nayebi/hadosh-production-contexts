@@ -163,8 +163,8 @@ cream['phases'] = [p for p in cream['phases'] if p['id'] != 'cback'] + [
    "why": "the comparison is over: people's text holds its cube and fades out (0.2 s time constant, gone in about 0.6 s, before the first drop reaches the street), so the only thing that moves is the month going to work"}]
 amber['near'] = [[0, [6, 16]], ["@howmuch:end-0.5", [6, 16]], ["@howmuch:end", [40, 90], "sine"], ["@tenth:end+0.4", [40, 90]], ["@tenth:end+1.4", [6, 16], "sine"], ["@search.A-0.4", [6, 16]], ["@search.A", [2.0, 4.0], "sine"], ["@lang:end+0.2", [2.0, 4.0]], ["@power.electron", [6, 16], "sine"]]
 amber['near_why'] = "round 17 (r16 review B4: as the camera rose to the cube on 'a tenth', the gathering motes passed the lens and filled the frame): motes nearer than 40-90 m fade from the end of 'How much' until the cube has formed; r14 and r15 stills at 9.5-12.5 s: with the camera inside the 92 m swarm for the token line, motes filled every part of the frame as even noise behind the word tiles): while the token is defined the motes nearer than 40-75 m fade, so the swarm shows as one body in the distance and the tiles stand on clear ground; motes closer than 6-16 m fade (inside a swarm they would be blurred blobs at the lens); at the windows the camera is 8 m from the glass, so the fade moves to 2-4 m there and the streams stay seen"
-amber['gain'] = amber['gain'] + [["@lang:end+0.45", 0.65], ["@power.electron", 0.25, "inout"], ["@stream.token", 0.25], ["@stream.token+0.8", 0.5, "inout"], ["@stream.stream:end", 0.55, "inout"], ["@minds.cognitive", 0.55], ["@minds:end+0.85", 0.85, "inout"]]   # round 12 (r11 review B2: the cut into the 2026 street lost the stream as the element the two shots share): the stream brightens again over the held wide frame, after both captions are on (seen from 800 m its core no longer clips), so it is the brightest moving thing in the frame at the cut and the street shot picks it up   # round 11 (r10 review B2: the stream cores still clipped to white over the lit city): 0.55   # round 9 (r8 review B2: as the camera flew back past the falling streams, their cores clipped to white at 58.9 s): the streams ease to 0.42 while the camera is close to them, and rise once it has landed high over the city   # act 1's keys (the cube's easing) stay
-amber['gain_why'] = "round 16 review B2: while 'the electron stream' is said the token streams dim to 0.25 so the cold current is the one stream that reads, and they come back on 'token'; 0.65 keeps the dense swarm from blooming white; the streams brighten from 'Tokens' to 'one stream' because that line names them"
+amber['gain'] = amber['gain'] + [["@lang:end+0.45", 0.65], ["@power.electron+0.3", 0.05, "inout"], ["@stream.token", 0.05], ["@stream.token+0.8", 0.5, "inout"], ["@stream.stream:end", 0.55, "inout"], ["@minds.cognitive", 0.55], ["@minds:end+0.85", 0.85, "inout"]]   # round 12 (r11 review B2: the cut into the 2026 street lost the stream as the element the two shots share): the stream brightens again over the held wide frame, after both captions are on (seen from 800 m its core no longer clips), so it is the brightest moving thing in the frame at the cut and the street shot picks it up   # round 11 (r10 review B2: the stream cores still clipped to white over the lit city): 0.55   # round 9 (r8 review B2: as the camera flew back past the falling streams, their cores clipped to white at 58.9 s): the streams ease to 0.42 while the camera is close to them, and rise once it has landed high over the city   # act 1's keys (the cube's easing) stay
+amber['gain_why'] = "round 18 (r17 review N1: at 0.25 the near shop streams still read at full strength and crossed the electron caption): 0.05 while the electron stream is named; round 16 review B2: while 'the electron stream' is said the token streams dim to 0.25 so the cold current is the one stream that reads, and they come back on 'token'; 0.65 keeps the dense swarm from blooming white; the streams brighten from 'Tokens' to 'one stream' because that line names them"
 
 # ---------------- light: the grid, the windows, the two eras ----------------
 city['lights']['gain'] = [[0, 0.25], ["@power.electron", 0.25], ["@power.energy:end", 0.45, "inout"], ["@power.energy:end", 0.45], ["@stream.stream:end", 0.3, "sine"]]; city['lights']['size'] = 1.9; city['lights']['avenueStep'] = 1.0; city['lights']['avenueStep_why'] = "round 9 (r8 B3): the avenue's two middle rows had a lamp every 7 m, so from the air they merged into two bright rails; one every 14 m, as on the side streets, reads as a row of lamps"; city['lights']['size_why'] = "round 9 (r8 review B3: the avenue's rows of lights read as white rails): each light is a larger, softer mote at about half the brightness, so a row reads as a feathered current of light along the street; the rise on 'Electricity' is still a doubling"   # round 8: peak 0.9 (was 1.5: the lamp rows read as laser lanes, r7 review B3); the rise is still a doubling, so the grid still visibly brightens on 'Electricity'
@@ -207,7 +207,7 @@ sys.path.insert(0, ROOT + "tools/author"); import camsim
 _te0, _te1 = camsim.resolve("@power.electron"), camsim.resolve("@power.energy")
 _eL = sum(dist(_epaths[0]['points'][i], _epaths[0]['points'][i+1]) for i in range(3))
 electron = {"id": "electron", "count": 2400, "color": "#b9c9ea", "hot": "#e6eeff", "size": 1.0, "streak": 0.06, "maxStreak": 8.0,
-  "gain": [[0, 0], ["@power.electron", 0], ["@power.electron+0.3", 0.5, "sine"], ["@humanity.scale:end", 0.5], ["@think", 0, "sine"]],
+  "gain": [[0, 0], ["@power.electron", 0], ["@power.electron+0.3", 0.5, "sine"], ["@minds.physical:end+0.3", 0.5], ["@minds.era", 0, "sine"]],
   "gain_why": "on with the line that names it; it stays lit, beside the token stream, through 'So humanity, with its machines, is now processing language at this scale' (round 16 review B2: it died at 69.7 s), and goes as 'Think about it' is said",
   "t0": round(_te0 - 0.2, 2), "near": [[0, [14.0, 30.0]]], "near_why": "r16 stills (63.4 s): the current passed 12 m from the lens as the camera left the street, a blurred white bar at the frame edge; motes nearer than 14-30 m fade", "start": {"kind": "ball", "center": _ES, "radius": 2, "alpha": 0},
   "phases": [{"id": "current", "at": "@power.electron", "mode": "stream", "agents": [0, 2400], "paths": _epaths, "lanes": 5, "radius": 1.2,
@@ -217,6 +217,21 @@ electron = {"id": "electron", "count": 2400, "color": "#b9c9ea", "hot": "#e6eeff
   "core": 0.3, "soft": 0.8,
   "why": "beat 19, 'the electron stream': a current, drawn with the same stream grammar as the tokens but in the cold colour of electricity, from the power station into every street"}
 world['populations'] = [p for p in world['populations'] if p['id'] != 'electron'] + [electron]
+# round 18 (r17 review N1: while 'the electron stream' is said the camera is still at shop 4's glass and the current is out of frame until
+# 'energy'): the same current also runs along the shop street itself, along the sills of the hero windows in front of the lens, west to east
+# from where the avenue's trunk ends, so a cold current is in the frame from the word 'electron'; it fades as the camera leaves the street
+# and the trunk down the avenue takes over
+_esh = [[700.0, 7.0, 0.0], [735.0, 5.0, -16.0], [760.0, 4.3, -19.8], [800.0, 4.3, -19.8], [860.0, 4.3, -19.8]]
+eshop = {"id": "eshop", "count": 2600, "color": "#b9c9ea", "hot": "#e6eeff", "size": 0.3, "streak": 0.3, "maxStreak": 14.0,
+  "gain": [[0, 0], ["@power.electron", 0], ["@power.electron+0.25", 0.6, "sine"], ["@power.energy", 0.6], ["@power.energy:end+0.4", 0, "sine"]],
+  "t0": round(_te0 - 6.0, 2), "near": [[0, [1.5, 3.0]]], "near_why": "it passes 6-9 m from the lens at the glass; only motes nearer than 1.5-3 m fade",
+  "start": {"kind": "ball", "center": _esh[0], "radius": 1, "alpha": 0},
+  "phases": [{"id": "street", "at": round(_te0 - 5.5, 2), "mode": "stream", "agents": [0, 2600], "paths": [{"points": _esh, "why": "from the trunk's end along the shop windows' sills, west to east"}], "lanes": 3, "radius": 0.15,
+              "speed": 40.0, "loop": True, "edge": 0.02, "arrive": 0.15, "alpha": 1,
+              "why": "already flowing (it starts 5.5 s before the word, unseen, the time its front takes to run the 175 m street at 40 m/s, so the street is full of current when it fades in on 'electron')"}],
+  "flock": electron["flock"], "core": 0.3, "soft": 0.8,
+  "why": "beat 19, 'the electron stream': the cold current in the street the camera is in, as it is named"}
+world['populations'] = [p for p in world['populations'] if p['id'] != 'eshop'] + [eshop]
 _fg = next(pl for pl in plates if pl['id'] == 'factory_glow')
 _fg['opacity'] = [[0, 0], ["@power.electron", 0], ["@power.electron+0.8", 0.55, "inout"], ["@stream.token+1.0", 0.55], ["@stream:end", 0, "inout"]]
 _fg['opacity_why'] = "round 16: the power station's sky glows as the current leaves it, on 'electron'"
@@ -261,6 +276,8 @@ west_pop = era_pop("era_old", west_pts, "#b9c9ea", "#e6eeff", "@minds.industrial
   "beat 23: the industrial revolution, physical power: %d windows of the old district light in the cold colour of electricity, outward from the power station" % len(west_pts))
 east_pop = era_pop("era_new", east_pts, "#f2a64a", "#ffcf7a", "@minds.era", "@minds.cognitive:end",
   "beat 24: an era that multiplies cognitive power: %d windows of the east district light in amber (the token colour), outward from where the token streams went" % len(east_pts))
+west_pop.update({"size": 3.2, "minPx": 3.5, "maxPx": 9, "size_why": "round 18 (r17 review N2: the old district's windows read as outline dots): from 1 km each lit window is drawn at least 3.5 px, so the district reads as lit windows"})
+east_pop.update({"minPx": 3.0, "maxPx": 9})
 world['populations'] = [p for p in world['populations'] if p['id'] not in ('era_old', 'era_new')] + [west_pop, east_pop]
 print('era windows: old', len(west_pts), 'new', len(east_pts))
 # ---------------- camera ----------------
@@ -395,7 +412,19 @@ for _k in range(1, _m + 1):
         if _TY: _g[1] = CUt[1] + (WIDEt[1] - CUt[1])*_u   # round 15 (r14 review B1 fix 1): the look-at point stays on the ground while the camera climbs
     key(pos, _lbl, _p if _k < _m else WIDEp, "linear")
     key(tgt, _lbl, _g if _k < _m else WIDEt, "linear")
-key(pos, "@minds.power#2:end+0.3", add(WIDEp, [-6.0, -2.0, -8.0]), "sine"); key(tgt, "@minds.power#2:end+0.3", WIDEt, "sine")   # round 16: a 10 m push over the two eras (a third of a percent of the depth per second), so the held frame stays alive while it is read
+# round 18 (r17 review N2: "physical power" was a 480 x 110 px dotted silhouette on the horizon, 2.3 km away in haze, while "cognitive
+# power" lit the near east district: a big warm present beside a ghost of a past): the camera now flies over the city from the past to
+# the present with the sentence. As 'industrial' is said it travels west to 1 km from the old district, which fills about half the frame
+# as its windows light in cold light ('physical power' lands as it arrives); after 'physical power' it flies east along the city to
+# 0.9 km from the east district, arriving as 'cognitive power' is said while the amber spreads. Each district is seen as large as the
+# other, one after the other, as the sentence compares them.
+WESTt = [-800.0, 30.0, -430.0]; WESTp = add(WESTt, [650.0, 380.0, 700.0])
+EASTt = [1050.0, 30.0, -260.0]; EASTp = add(EASTt, [350.0, 390.0, 780.0])
+key(pos, "@minds.industrial-0.2", WIDEp, "sine"); key(tgt, "@minds.industrial-0.2", WIDEt, "sine")
+key(pos, "@minds.physical", WESTp, "sine", "dolly"); key(tgt, "@minds.physical", WESTt, "sine")
+key(pos, "@minds.physical:end+0.4", add(WESTp, [8.0, -3.0, -10.0]), "sine"); key(tgt, "@minds.physical:end+0.4", WESTt, "sine")
+key(pos, "@minds.cognitive", EASTp, "sine", "dolly"); key(tgt, "@minds.cognitive", EASTt, "sine")
+key(pos, "@minds.power#2:end+0.3", add(EASTp, [-6.0, -3.0, -8.0]), "sine"); key(tgt, "@minds.power#2:end+0.3", EASTt, "sine")
 cam['why'] = cam['why'] + (" Act 2: it tilts down from the month as the streams fall, cuts late in the paragraph break to 22 m from the block of four windows as the streams fall into the frame beside them, and comes in to it, "
   "holds still while the four jobs are written one after another, pulls up and back while electricity lights the rooms around the street and the old factory district, "
   "drifts over the lit city while tokens are compared to that current, and rises slowly over the whole of 'Tokens are becoming...' to the widest frame, so both eras are in one frame for 'hands' and 'minds'. "
@@ -509,12 +538,19 @@ def _screenfix(n):
         for k in ('children', 'entities'):
             for i, c in enumerate(n.get(k, [])):
                 if isinstance(c, dict) and c.get('id') in ('s17-phys', 's17-cog') and c.get('type') == 'pin':
-                    x, y, _z = project(WIDEp, WIDEt, c['at3d']); t = c['pinned'][0]
+                    _fp, _ft = (WESTp, WESTt) if c['id'] == 's17-phys' else (EASTp, EASTt)   # round 18: each caption is placed in its own district's framing
+                    x, y, _z = project(_fp, _ft, c['at3d']); t = c['pinned'][0]
                     n[k][i] = {"type": "text", "id": c['id'], "tier": t['tier'], "at": [round(x), round(y)], "text": t['text'], "style": t.get('style', {"align": "center"}),
                                "backing": ({"fill": t["backing"]} if isinstance(t.get("backing"), str) else t.get("backing")), "in": c["in"], "out": c['out'],
                                "at_why": "round 15: fixed to the screen at the point where %s stands in the landed wide frame (was a 3D pin that drifted while read, r14 review B1)" % (c['at3d'],),
                                "why": c['why']}
                 else: _screenfix(c)
 _screenfix(a2)
+# round 18: in the new district framings each district fills the lower two thirds of the frame, so each caption stands above its district,
+# in the haze over the far city (clear of the lit windows), the cold one left of centre, the amber one right of it, on the same line;
+# 'physical power' leaves as the camera starts east, so each caption is read over its own district
+for _c in a2['children']:
+    if _c.get('id') == 's17-phys': _c['at'] = [640, 250]; _c['out'] = {"at": "@minds.physical:end+0.45", "dur": "quick"}; _c['at_why'] = "round 18: above the old district in its framing (the district spans 280-1640 px across and 374-994 px down)"
+    if _c.get('id') == 's17-cog': _c['at'] = [1280, 250]; _c['at_why'] = "round 18: above the east district in its framing (the lit disc reaches up to 358 px)"
 json.dump(a2, open(ROOT + 'units/a2.json', 'w'), indent=1, ensure_ascii=False)
 print('speed', SPEED, 'L1', round(L1), 'start', T_START)

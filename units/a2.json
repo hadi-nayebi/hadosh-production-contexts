@@ -19419,8 +19419,8 @@
    "id": "s17-phys",
    "tier": "cold",
    "at": [
-    544,
-    539
+    640,
+    250
    ],
    "text": "physical power",
    "style": {
@@ -19436,10 +19436,10 @@
     "preset": "fade"
    },
    "out": {
-    "at": "@minds.power#2:end+0.3",
+    "at": "@minds.physical:end+0.45",
     "dur": "quick"
    },
-   "at_why": "round 15: fixed to the screen at the point where [-291, 0, -232] stands in the landed wide frame (was a 3D pin that drifted while read, r14 review B1)",
+   "at_why": "round 18: above the old district in its framing (the district spans 280-1640 px across and 374-994 px down)",
    "why": "S17: a caption on the near edge of the old industrial district (where the current ran the factories), as 'the strength of our hands' is said. Round 7: both S17 captions follow one rule, ground level on the same street line (z 120) under their own district, so they read as a left/right pair (past/present) with 70 px between them instead of floating over the sky and nearly touching"
   },
   {
@@ -19447,8 +19447,8 @@
    "id": "s17-cog",
    "tier": "amber",
    "at": [
-    1373,
-    715
+    1280,
+    250
    ],
    "text": "cognitive power",
    "style": {
@@ -19467,7 +19467,7 @@
     "at": "@minds.power#2:end+0.3",
     "dur": "quick"
    },
-   "at_why": "round 15: fixed to the screen at the point where [699, 0, -418] stands in the landed wide frame (was a 3D pin that drifted while read, r14 review B1)",
+   "at_why": "round 18: above the east district in its framing (the lit disc reaches up to 358 px)",
    "why": "S17: the caption on the near edge of the east district the token streams went into, as 'the reach of our minds' is said; same street line as the hands caption (see s17-phys)"
   }
  ],
