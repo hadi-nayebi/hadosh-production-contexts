@@ -1,0 +1,38 @@
+[
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261220-225722.json",
+   "jobs/ledger/stage-20261220-232214.json"
+  ],
+  "deletes": [],
+  "lines_added": 67,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "sync/done: staging batch e7167de ledger (1 jobs)"
+  ],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 1fc6645 ledger (4 jobs)",
+  "enqueued_at": 1797825442.6509778
+ },
+ {
+  "job_id": "SWEEP-2326",
+  "author": "ravi",
+  "files": [
+   "hq/agents_archive/AGENTS-20261220-2300.md",
+   "hq/soul_archive/IDENTITY-20261220-2305.md",
+   "hq/soul_archive/SOUL-20261220-2305.md"
+  ],
+  "deletes": [],
+  "lines_added": 242,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

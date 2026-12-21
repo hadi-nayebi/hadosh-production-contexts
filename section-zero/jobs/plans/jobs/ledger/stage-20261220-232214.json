@@ -1,0 +1,54 @@
+[
+ {
+  "job_id": "U3-AUDIT-1",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "U3-AUDIT-1/live-mirror: remove runabout-size-ring (mirror of live 7ad9797f526)",
+  "files": [
+   "system/scenes/section-zero/b021-025.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "1fc66459836b506167dde5a3f6216540d8417d10"
+ },
+ {
+  "job_id": "U3-AUDIT-2",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "U3-AUDIT-2/live-mirror: flatten leftover motor-yacht bob B029 (mirror of live 7ad9797f526)",
+  "files": [
+   "system/scenes/section-zero/b021-025.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "1fc66459836b506167dde5a3f6216540d8417d10"
+ },
+ {
+  "job_id": "U3-AUDIT-3",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "U3-AUDIT-3/live-mirror: remove kayak/canoe arrow stripes + stale layer props (mirror of live 7ad9797f526)",
+  "files": [
+   "system/scenes/section-zero/b026-030.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "1fc66459836b506167dde5a3f6216540d8417d10"
+ },
+ {
+  "job_id": "U3-AUDIT-4",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "U3-AUDIT-4/live-mirror: remove pulse-canoe-b032 (mirror of live 7ad9797f526)",
+  "files": [
+   "system/scenes/section-zero/b031-035.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "1fc66459836b506167dde5a3f6216540d8417d10"
+ }
+]

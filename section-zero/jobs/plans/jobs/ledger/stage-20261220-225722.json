@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "D2-B033",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "json/done: D2-B033 mirror of live 7ad9797f526 (Hadi 22:00) - B033 print captured as memory then leaves (opacity 1->0 218.48-218.98, print/snapshot end 218.98; existing shutter SFX + flash)",
+  "files": [
+   "system/scenes/section-zero/b031-035.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "e7167de345b528c99005016e272f02ae93991ace"
+ }
+]
