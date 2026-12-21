@@ -67769,7 +67769,10 @@
      {
       "id": "runabout",
       "type": "image",
-      "asset": "j0019-runabout",
+      "object_id": "u3-runabout",
+      "style": {
+       "filter": "drop-shadow(0 0 1.5px rgba(110,70,35,.95)) drop-shadow(0 0 3px rgba(110,70,35,.6))"
+      },
       "box": [
        0,
        0,

@@ -53,7 +53,7 @@
      },
      {
       "layer": "print-b040",
-      "why": "LAYER-B040-2 (row 3116) main asset: cream-bordered snapshot print of the 13-ray map fills the frame, shrinks toward the lower right and settles as the keepsake card, held into B041-B042 (held BA-B040; EXEC-B040-REPLACE-SKEL; approved Unit 4 PDF panel P8; plans/context/B040.md UNIT anchor)"
+      "why": "LAYER-B040-2 (row 3116) main asset: cream-bordered snapshot print of the 13-ray map fills the frame, shrinks toward the lower right and settles as a card, then leaves (fade 281.85->282.24, gone before B041): captured as a memory, never stays on; Unit 5 recalls it (D2-B040, Hadi 2026-12-20 22:00) (held BA-B040; EXEC-B040-REPLACE-SKEL; approved Unit 4 PDF panel P8; plans/context/B040.md UNIT anchor)"
      }
     ],
     "camera": {
@@ -188,10 +188,6 @@
      {
       "layer": "b039-map",
       "why": "LAYER-B041-2 (row 3122) main asset: settled 13-ray flower held still through the search question - 13 ink rays from one origin, 13 cream name plates all equal (houseboat and cutter plates present and unselected, no pair-green, dim, rings, sweep or camera move; that selection is B042), boat pictures opacity 0 so name tags stay (Hadi no-duplicate-words). Node b039-map in b036-040.json (never edited here), continuous through B041; verified 58 prims = 13 arrows + 13 chips + leaders/tipdots. Approved Unit 4 PDF panel P9 governs (plans/context/B041.md UNIT anchor + style.plate_unselected_b041/style.selection_dim_not_yet_b041/style.motion_b041; plans/context/b041-045.style.md:6-7). Owed, not claimed here: houseboat/cutter tag placement correction is row 30025 FILM-U04-TAGS-V7, parked AUDIO-BASE-100. AUDIO-BASE-100 still pending (Hadi ears owed 46354/19720/45051/34787) so staging only, no live promotion"
-     },
-     {
-      "layer": "print-b040",
-      "why": "LAYER-B041-2 (row 3122) main asset: single keepsake card (cream-bordered snapshot of the 13-ray map) held opaque at lower right through B041 and the deliberate search silence; depart belongs to B042. Node print-b040 in b036-040.json (never edited here), continuous through B041. Approved Unit 4 PDF panel P9 governs (plans/context/B041.md UNIT anchor). Owed, not claimed here: second 2D radial card (A2 partial, r2-D6 from EXEC-B040). AUDIO-BASE-100 still pending (Hadi ears owed 46354/19720/45051/34787) so staging only, no live promotion"
      }
     ],
     "camera": {
@@ -293,10 +289,6 @@
      {
       "layer": "b039-map",
       "why": "EXEC-B042 J1-J6 (PLN-B042 D1-D8, ARC-4): settled 13-ray flower, fixed camera; one focus ease film 284.07->284.75 dims non-pair rays to 0.26/tags to 0.30, houseboat+cutter rays to green (32,95,77) 1.5x, active light-green Regular plates crossfade; tip rings peak houseboat 284.44 / cutter 285.62 (onset-20ms); 13 rays+13 tags throughout, no boat picture under tags"
-     },
-     {
-      "layer": "print-b040",
-      "why": "EXEC-B042 J1/D5: keepsake card departs film 283.41->283.94, gone before the pair is named"
      }
     ],
     "nodes": [
@@ -387,52 +379,31 @@
     },
     "pulses": [
      {
-      "mention": "cutter",
-      "object": "b043-cutter/b043-wake",
-      "pulse": "none",
-      "why": "LAYER-B043-4 (row 3136) pulses: no separate 'cutter' pulse signal - the ceramic cutter toy itself glides left along the tray front rim with its pale wake on 'patrols the coast' (P11), which is the one cue for this mention; a second pulse peak would double-cue it and compete with the glide. AUDIO-BASE-100 still pending (Hadi ears owed 46354/19720/45051/34787) so staging only, no live promotion",
-      "src": "plans/context/units/unit-04/desc_v7.json panels 11-12 (approved Unit 4 v7, plans/context/units/unit-04/APPROVED.md) + plans/context/B043.md:20 UNIT anchor (P11 cutter glide/wake, camera still)"
-     },
-     {
-      "mention": "coast",
-      "object": "b043-wake (tray front rim)",
-      "pulse": "none",
-      "why": "LAYER-B043-4 (row 3136) pulses: no 'coast' pulse - there is no coast object on screen in P11, the tray front rim plus wake carry 'patrols the coast'; pulsing an invented coast object would add a picture the approved panel does not have",
-      "src": "plans/context/units/unit-04/desc_v7.json panels 11-12 (approved Unit 4 v7, plans/context/units/unit-04/APPROVED.md) + plans/context/B043.md:20 (no coordinate strip/coast object in P11/P12)"
-     },
-     {
       "mention": "map",
-      "object": "b039-map/b043-leaders",
+      "object": "b039-map leader-houseboat/leader-cutter",
       "pulse": "none",
-      "why": "LAYER-B043-4 (row 3136) pulses: no separate 'map' pulse - on 'On our map' the dashed leaders appear from the houseboat/cutter tags down to the two toys (P12), tying the tray pair to the held selected-pair flower; that appearance is the cue, a whole-map pulse would compete with it and re-cue the settled selection",
+      "why": "LAYER-B043-4 (row 3136) pulses: no separate 'map' pulse - on 'On our map' the dashed leaders appear from the houseboat/cutter tags down to the two toys (P12), tying the tray pair to the held selected-pair flower; that appearance is the cue, a whole-map pulse would compete with it and re-cue the settled selection | U4-E17 (Hadi 21:18): stand-in deleted; the existing b039-map fan arrows (ray/tipdot/leader houseboat+cutter) carry it.",
       "src": "plans/context/units/unit-04/desc_v7.json panels 11-12 (approved Unit 4 v7, plans/context/units/unit-04/APPROVED.md) + plans/context/B043.md:20 (P12 dashed lines up to their tags, camera held)"
      },
      {
-      "mention": "houseboat",
-      "object": "b043-houseboat",
-      "pulse": "none",
-      "why": "LAYER-B043-4 (row 3136) pulses: no 'houseboat' pulse - the ceramic houseboat rests beside the cutter at almost the same length through P12 and the leaders already point to it on the map line; its own glow cue is reserved for B044 'designed to be a home', so pulsing it here would spend that reveal early",
-      "src": "plans/context/units/unit-04/desc_v7.json panels 11-12 (approved Unit 4 v7, plans/context/units/unit-04/APPROVED.md) + plans/context/B043.md:20 (P12 toys side by side almost the same length)"
-     },
-     {
       "mention": "size",
-      "object": "b043-tip-glow (both selected arrow tips)",
-      "pulse": "b043-tip-glow",
-      "why": "LAYER-B043-4 (row 3136) pulses: 'size' is cued by the first b043-tip-glow lighting of both selected arrow tips where they almost touch (P12: close in size, history and speed), one cue per mention and never two at once, no coordinate strip in B043; no separate pulse signal is added on top of the glow. Word-onset sync/spacing of the size/history/speed trio against the current take is VERIFY-owed (cut onsets were >=0.5 s apart, plans/context/B043.md aud.pulse_sync; AUDIO-BASE-100 ears still owed), staging only",
+      "object": "b039-map tipdot-houseboat/tipdot-cutter",
+      "pulse": "none",
+      "why": "LAYER-B043-4 (row 3136) pulses: 'size' is cued by the first b043-tip-glow lighting of both selected arrow tips where they almost touch (P12: close in size, history and speed), one cue per mention and never two at once, no coordinate strip in B043; no separate pulse signal is added on top of the glow. Word-onset sync/spacing of the size/history/speed trio against the current take is VERIFY-owed (cut onsets were >=0.5 s apart, plans/context/B043.md aud.pulse_sync; AUDIO-BASE-100 ears still owed), staging only | U4-E17 (Hadi 21:18): stand-in deleted; the existing b039-map fan arrows (ray/tipdot/leader houseboat+cutter) carry it.",
       "src": "plans/context/units/unit-04/desc_v7.json panels 11-12 (approved Unit 4 v7, plans/context/units/unit-04/APPROVED.md) + plans/context/B043.md:20,237 aud.pulse_sync (strip superseded by P12 tip glow, bracket first in B045 P14)"
      },
      {
       "mention": "history",
-      "object": "b043-tip-glow (both selected arrow tips)",
-      "pulse": "b043-tip-glow",
-      "why": "LAYER-B043-4 (row 3136) pulses: 'history' is cued by the second b043-tip-glow lighting in turn, same both-tips glow as 'size' so the pair reads close on this axis too; sequential with size/speed, never simultaneous, no separate pulse signal. Sync/spacing VERIFY-owed as on 'size'",
+      "object": "b039-map tipdot-houseboat/tipdot-cutter",
+      "pulse": "none",
+      "why": "LAYER-B043-4 (row 3136) pulses: 'history' is cued by the second b043-tip-glow lighting in turn, same both-tips glow as 'size' so the pair reads close on this axis too; sequential with size/speed, never simultaneous, no separate pulse signal. Sync/spacing VERIFY-owed as on 'size' | U4-E17 (Hadi 21:18): stand-in deleted; the existing b039-map fan arrows (ray/tipdot/leader houseboat+cutter) carry it.",
       "src": "plans/context/units/unit-04/desc_v7.json panels 11-12 (approved Unit 4 v7, plans/context/units/unit-04/APPROVED.md) + plans/context/B043.md:20,237 aud.pulse_sync"
      },
      {
       "mention": "speed",
-      "object": "b043-tip-glow (both selected arrow tips)",
-      "pulse": "b043-tip-glow",
-      "why": "LAYER-B043-4 (row 3136) pulses: 'speed' is cued by the third b043-tip-glow lighting in turn, completing size/history/speed on both arrow tips before B044 asks where purpose shows up; sequential, never simultaneous, no separate pulse signal. Sync/spacing VERIFY-owed as on 'size'",
+      "object": "b039-map tipdot-houseboat/tipdot-cutter",
+      "pulse": "none",
+      "why": "LAYER-B043-4 (row 3136) pulses: 'speed' is cued by the third b043-tip-glow lighting in turn, completing size/history/speed on both arrow tips before B044 asks where purpose shows up; sequential, never simultaneous, no separate pulse signal. Sync/spacing VERIFY-owed as on 'size' | U4-E17 (Hadi 21:18): stand-in deleted; the existing b039-map fan arrows (ray/tipdot/leader houseboat+cutter) carry it.",
       "src": "plans/context/units/unit-04/desc_v7.json panels 11-12 (approved Unit 4 v7, plans/context/units/unit-04/APPROVED.md) + plans/context/B043.md:20,237 aud.pulse_sync"
      }
     ],
@@ -519,36 +490,7 @@
       }
      ]
     },
-    "pulses": [
-     {
-      "mention": "it (the houseboat)",
-      "object": "b045-houseboat",
-      "pulse": "none",
-      "why": "LAYER-B045-4 (row 3148) pulses: no separate pulse on 'it' - the ceramic houseboat itself is the thing being moved and acts all three moves at tray centre (P14/P15), so its motion is the cue for the pronoun; a glow pulse on top would double-cue it and compete with the axis lighting. AUDIO-BASE-100 still pending (Hadi ears owed 46354/19720/45051/34787) so staging only, no live promotion",
-      "src": "plans/context/units/unit-04/desc_v7.json panels 14-15 (approved Unit 4 v7, plans/context/units/unit-04/APPROVED.md, Hadi 2026-12-14 03:44 EST 100%) + plans/context/B045.md UNIT anchor"
-     },
-     {
-      "mention": "size",
-      "object": "b045-axis-size (+ b045-coords bracket word)",
-      "pulse": "b045-axis-size",
-      "why": "LAYER-B045-4 (row 3148) pulses: 'size' is cued by the Size tray axis lighting from dim to full only during the houseboat's size slide and return (P14), with the [ size, history, speed ] bracket already naming the axis; one cue per mention, never two at once, no separate pulse signal added on top of the axis light. Word-onset sync/spacing of the size/history/speed trio against the current take is VERIFY-owed (cut onsets >=0.5 s apart, plans/context/B045.md CLOCK; AUDIO-BASE-100 ears still owed), staging only",
-      "src": "plans/context/units/unit-04/desc_v7.json panels 14-15 (approved Unit 4 v7, plans/context/units/unit-04/APPROVED.md, Hadi 2026-12-14 03:44 EST 100%) + plans/context/B045.md UNIT anchor + plans/context/B045.md CLOCK cut word onsets"
-     },
-     {
-      "mention": "history",
-      "object": "b045-axis-history (+ b045-coords bracket word)",
-      "pulse": "b045-axis-history",
-      "why": "LAYER-B045-4 (row 3148) pulses: 'history' is cued by the History tray axis lighting only during the history slide and return (P14), sequential after size and before speed, never simultaneous; no separate pulse signal. Sync/spacing VERIFY-owed as on 'size'",
-      "src": "plans/context/units/unit-04/desc_v7.json panels 14-15 (approved Unit 4 v7, plans/context/units/unit-04/APPROVED.md, Hadi 2026-12-14 03:44 EST 100%) + plans/context/B045.md UNIT anchor + plans/context/B045.md CLOCK cut word onsets"
-     },
-     {
-      "mention": "speed",
-      "object": "b045-axis-speed (+ b045-lift-ring/b045-lift-dash)",
-      "pulse": "b045-axis-speed",
-      "why": "LAYER-B045-4 (row 3148) pulses: 'speed' is cued by the SPEED axis lighting only during the lift (P15), with the ring and dashed drop line appearing under the lifted houseboat; sequential, never simultaneous, no separate pulse signal. Sync/spacing VERIFY-owed as on 'size'",
-      "src": "plans/context/units/unit-04/desc_v7.json panels 14-15 (approved Unit 4 v7, plans/context/units/unit-04/APPROVED.md, Hadi 2026-12-14 03:44 EST 100%) + plans/context/B045.md UNIT anchor + plans/context/B045.md CLOCK cut word onsets"
-     }
-    ],
+    "pulses": [],
     "keep_legacy_picture": true,
     "keep_reason": "U4 v7 P14-P15 + W23 keep-reject fix: handwritten Size (1140,480) / History (860,380) / SPEED (712,398) labels from existing asset-u04-tray-axes, ghosts at slide ends (880,455 s.62 / 790,385 s.55) held through P14, lift raised to (590,235) s1.45 with dashed drop x700 to ring + tray ghost; unlabelled speed tray arrow removed. Awaiting G6."
    },
@@ -574,7 +516,7 @@
     "type": "image",
     "asset": "b045-coords-ink",
     "box": [
-     268,
+     222,
      558,
      340,
      44
