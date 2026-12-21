@@ -354,7 +354,7 @@ if G:
         rod([q[0], 0, q[2]], [q[0], POH + 0.4, q[2]], 0.18, wood); rod([q[0] - 0.9, POH, q[2]], [q[0] + 0.9, POH, q[2]], 0.08, wood)
         pts.append([q[0], POH, q[2]])
     wire(sagp(prev, pts[0], 2.0))
-    for a, b in zip(pts, pts[1:]): wire(sagp(a, b, 0.5, 6), 0.06)
+    for a, b in zip(pts, pts[1:]): wire(sagp(a, b, 0.5, 12), 0.06)   # round 19: 12 segments a span (6 showed kinks from close by)
     for d in G['drops']: wire(d['points'], 0.04)
 
 # ---------------- sky and light: the engine's own sky (engine/world.js SKY_F, JSON sky), so the cut between engine and render is invisible ----------------

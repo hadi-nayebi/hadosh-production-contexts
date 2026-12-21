@@ -56,11 +56,11 @@ drops = []
 for x in SHOPX:   # into each shop: from the pole at x 780 (the shop street's pole) to the window's top right corner, then in to its machine
     p = min(poles, key=lambda q: abs(q[0] - x)); top = [p[0], PO_H, p[2]]
     entry = [x + SWIN/2 - 0.5, WIN_Y + HWIN/2 + 0.5, GZ + 0.3]
-    drops.append({"to": "shop", "x": x, "points": sag(top, entry, 0.4, 4) + [r1([x + 0.8, WIN_Y - 0.2, GZ - 1.0])],
+    drops.append({"to": "shop", "x": x, "points": sag(top, entry, 0.4, 12) + [r1([x + 0.8, WIN_Y - 0.2, GZ - 1.0])],
                   "why": "a service drop from the street pole into the shop over its window's right corner, down to the machine inside (the token rain comes in on the window's left)"})
 for k in range(2, 30, 4):   # into the avenue's buildings on the way: every fourth pole, a drop to the facade across the curb, into a window
     p = poles[k]; top = [p[0], PO_H, p[2]]; entry = [p[0] + 6.0, 9.0, -21.0]
-    drops.append({"to": "building", "x": p[0], "points": sag(top, entry, 0.3, 4) + [r1([p[0] + 6.0, 8.0, -24.0])],
+    drops.append({"to": "building", "x": p[0], "points": sag(top, entry, 0.3, 12) + [r1([p[0] + 6.0, 8.0, -24.0])],
                   "why": "a service drop into a building on the avenue: the current reaches every street, and goes into the buildings"})
 world['grid'] = {"substation": SUB, "pylons": pylons, "pylonHeight": PY_H, "poles": poles, "poleHeight": PO_H, "drops": drops,
   "plant": {"hall": {"x": -690.0, "z": -465.0, "w": 40.0, "d": 240.0, "h": 28.0}, "why": "the power station's turbine hall, beside its four stacks"},
@@ -76,7 +76,7 @@ for d in drops:
     pole_i = min(range(len(poles)), key=lambda i: abs(poles[i][0] - d["points"][0][0]))
     line = list(trunk); pv = first_pole
     for q in poles[1:pole_i + 1]:
-        top = [q[0], PO_H, q[2]]; line += sag(pv, top, 0.5, 3)[1:]; pv = top
+        top = [q[0], PO_H, q[2]]; line += sag(pv, top, 0.5, 8)[1:]; pv = top
     line += d["points"][1:]
     epaths.append({"points": line, "share": 4 if d["to"] == "shop" else 1, "why": "plant, pylons, street poles, " + d["why"]})
 def plen(ps): return sum(math.dist(ps[i], ps[i + 1]) for i in range(len(ps) - 1))
