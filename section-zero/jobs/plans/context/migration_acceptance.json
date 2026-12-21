@@ -1,0 +1,11 @@
+{
+ "_readme": "Per-video cases for plans/core/checks/migration_acceptance.py (Hadi 2026-12-20 23:49: does the unit form make splitting/adding beats easy and atomic?). Ids live here, never in the tool.",
+ "tree": "~/workspace/scratch/u1u4lock/structure/phaseA/after/scenes",
+ "work": "~/workspace/scratch/u1u4lock/structure/accept/work",
+ "report_json": "~/workspace/scratch/u1u4lock/structure/accept/results.json",
+ "cases": {
+  "split": {"kind": "split", "beat": "B047", "cut_s": 1.49, "pause_s": 1.77, "new_id": "B047.1"},
+  "insert": {"kind": "insert", "after": "B043", "new_id": "B043.1", "hold_s": 1.0},
+  "move": {"kind": "move", "beat": "B048", "node": "b048-bracket", "dx": 40, "dy": 0}
+ }
+}
