@@ -131,13 +131,13 @@
    "units": [
     "U3"
    ],
-   "source": null,
-   "source_sha256": null,
+   "source": "hidden_files/assets_line/objects/u3u4-arrows/u3u4_arrows.py (single source for U3+U4; U3 factory specs u3a-stills/u3a-morph, flat emission, top-down 1 unit = 1 px; scratch ~/workspace/scratch/u3u4-arrows; U4 section added 2026-12-20, sha moved dc76c94c -> 56b053e2, U3 code untouched, U3 asset tags re-tagged to the new sha) | U3-PERFECT-1430 correction 2026-12-20 15:44 EST: HEADS table added in u3u4_arrows.py, source sha 56b053e2 -> 1634ad0b. Registry was bumped before the staging batch (sequencing fault). U4 rendering code is byte-identical by function diff (u4_frames/u4_specs/u4_apply unchanged; shared helpers change only U3 arrow-/ray-*-head geometry), so the 424 U4 asset tags in staging b036-040.json were re-tagged to 1634ad0b with no re-render. U3 heads + B031 morph were re-rendered (factory u3fix-heads/u3fix-morph) and re-tagged only in the edited scratch tree; staging b026-030/b031-035 still carry 56b053e2 until the reviewed U3 batch lands, so U3 G8 remains blocked in staging until then. Rule: registry bump and staging re-tag/re-render land in the same batch, never registry first. Backup u3u4_arrows.py.bak-56b053e2.",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
    "node_patterns": [
     "^arrow-(galleon|yacht|runabout|kayak|canoe)(-again)?-(head|shaft|stripe)$"
    ],
    "note": "U3 size/history arrows from origin to each boat (B026-B030) drawn as 2D vector paths in the legacy picture.",
-   "kind_reason": "origin-to-boat size arrows B026-B030 under moving camera; arrow = Blender object (R-ARROWS-BLENDER), factory build in progress, not yet passed",
+   "kind_reason": "origin-to-boat size arrows B026-B030 under moving camera; arrow = Blender object (R-ARROWS-BLENDER), factory Blender build registered 2026-12-20 10:35 EST by owner 5a74695c",
    "used_in": [
     "B026",
     "B027",
@@ -153,13 +153,13 @@
     "U3",
     "U4"
    ],
-   "source": null,
-   "source_sha256": null,
+   "source": "hidden_files/assets_line/objects/u3u4-arrows/u3u4_arrows.py (single source for U3+U4; U3 specs u3a-stills/u3a-morph; U4 specs u4r-rays/u4r-halos rendered under the b036 lookat camera, camera match proof ~/workspace/scratch/u4-rays/proof, worst 0.0017 px in Blender; scratch ~/workspace/scratch/u4-rays/src) | U3-PERFECT-1430 correction 2026-12-20 15:44 EST: HEADS table added in u3u4_arrows.py, source sha 56b053e2 -> 1634ad0b. Registry was bumped before the staging batch (sequencing fault). U4 rendering code is byte-identical by function diff (u4_frames/u4_specs/u4_apply unchanged; shared helpers change only U3 arrow-/ray-*-head geometry), so the 424 U4 asset tags in staging b036-040.json were re-tagged to 1634ad0b with no re-render. U3 heads + B031 morph were re-rendered (factory u3fix-heads/u3fix-morph) and re-tagged only in the edited scratch tree; staging b026-030/b031-035 still carry 56b053e2 until the reviewed U3 batch lands, so U3 G8 remains blocked in staging until then. Rule: registry bump and staging re-tag/re-render land in the same batch, never registry first. Backup u3u4_arrows.py.bak-56b053e2.",
+   "source_sha256": "1634ad0bbee9d030aff963dbfe65c322b9776f80021e5f241db3c1ebaca8064b",
    "node_patterns": [
     "^ray-[a-z]+(-teal|-amber)?-(head|shaft|core|halo|ring)$"
    ],
    "note": "Origin->boat ray arrows (B029-B048, 13 boats) drawn as 2D vector paths; the same arrows recur through U3 and U4, so they are one Blender object set. pins (ray-*-pin) are not arrows and are not matched.",
-   "kind_reason": "origin-to-boat rays recur B029-B048 across U3+U4 under moving camera; one Blender arrow set (R-ARROWS-BLENDER/R-CONTINUITY), build in progress, not yet passed",
+   "kind_reason": "origin-to-boat rays recur B029-B048 across U3+U4 under moving camera; one Blender arrow set (R-ARROWS-BLENDER/R-CONTINUITY), Blender build registered 2026-12-20 10:35 EST by owner 5a74695c (U3 parts); U4 B039-B048 space3d rays converted 2026-12-20 (agent 560c3744): 212-frame Blender sequences b039-map-halo + b039-map-rays, assets/unit-04/rays-blender",
    "used_in": [
     "B029-B048"
    ]
@@ -2611,6 +2611,16 @@
    "stand_ins": [],
    "stand_in_patterns": [],
    "note": "registered 2026-12-20 09:38 EST (asset-3d-registration): review-pass asset, object row added; enforce=warn until beat owners tag renders object=u7-homes-cards with source sha, then block"
+  },
+  {
+   "id": "u4-crt",
+   "kind": "blender",
+   "units": [
+    "U4"
+   ],
+   "source": "hidden_files/assets_line/objects/u4-crt/u4one_scene.py + params_full.json + assets-intake/workshop/crt.blend (ChatGPT-era CRT, 77 parts); one Blender camera, push B048 -> U5 seam; source_sha256 = sha256(script|params|crt.blend)",
+   "source_sha256": "d52bbf39080ba8cf36e967a770b3bdf781a2976f18a3d6e015691b79a200f992",
+   "note": "U4 stretch 1 (c98870b6): the computer is the Blender CRT re-rendered per film frame (R-U4-COMPUTER-BLENDER), never a zoomed still; node b048-crt in b036-040.json, frames assets/unit-04/u4one-crt/f####.webp, frame k = film frame 9694+k."
   }
  ],
  "arrow_exempt": {},
