@@ -1,0 +1,46 @@
+{
+  "u3-runabout": {
+    "id": "u3-runabout",
+    "level": "film",
+    "asset": "j0019-runabout",
+    "default_state": "sticker",
+    "accepted": "sticker = U3-FIX-0410 reviewed Blender film runabout v5 (asset j0019-runabout note, review PASS)",
+    "why": "One identity for the runabout across Unit 3 (Hadi 2026-12-20 20:37 one identity per object; gap G06a): the boat sticker placed on the plane (B025-B030) and the word chip it becomes (B031 on) are one object. Beats only add movement, emphasis, timing, or one of the declared states below; a state is used only where the picture really changes. | level film 2026-12-21: used B025-B048 across U3/U4 (anatomy review).",
+    "states": {
+      "chip": "chip-runabout",
+      "chip-tray": "b036-chip-runabout",
+      "name-plate": "b039-chip_runabout"
+    },
+    "state_changes": [
+      {
+        "from": "sticker",
+        "to": "chip",
+        "where": "B031-B035 word map (b031-035.json node chip-runabout)",
+        "why": "the boat picture becomes the raised stoneware word chip \"runabout\": the picture really changes"
+      },
+      {
+        "from": "chip",
+        "to": "chip-tray",
+        "where": "B035-B036 tray drop (b036-040.json film prim, plane texture)",
+        "why": "the same stoneware chip as a 296x84 plane texture lying on the tray (re-registered copy of the chip, not a new look)"
+      },
+      {
+        "from": "chip-tray",
+        "to": "name-plate",
+        "where": "B039 on (b036-040.json sprite chip-runabout)",
+        "why": "the flat Noto Sans Regular name plate set (EXEC-B041 A1): the picture really changes"
+      }
+    ],
+    "kind": "3D",
+    "source": {
+      "blend": null,
+      "render": null,
+      "outputs": {
+        "chip": "chip-runabout",
+        "chip-tray": "b036-chip-runabout",
+        "name-plate": "b039-chip_runabout"
+      },
+      "note": "Blender film runabout v5 (see accepted); .blend path and render settings not recorded yet - fill them here so a re-render is one change (Blender source owned for 18% of objects)"
+    }
+  }
+}
