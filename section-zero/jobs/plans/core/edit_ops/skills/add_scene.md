@@ -27,3 +27,18 @@
 5. **Record.** Timing line, ledger row and LIVE_LOG.
 
 Generic: every id is an argument. Per-video paths come from `plans/context/structure.json`. Planted test ids come from `plans/context/edit_ops_cases.json` (`tests/run_tests.py`).
+
+## Codex PR #74 facts (tested, folded 2026-12-21)
+
+- Scene `beats` are two inclusive endpoints (`["X1","X1"]` for one beat);
+  a scene spans a contiguous run inside its unit and cannot anchor outside
+  itself (the Python twin accepting an outside anchor is a known twin bug —
+  the player refuses).
+- PDF label is not playback ownership: U3-S6 cites the original PDF and
+  holds B036, whose playback owner is U04. Preserve that mapping; numeric
+  scene labels follow PDF numbering in four places (U1-S4, U2-S5, U3-S5,
+  U3-S6) until the SCENE-IDS row.
+- Put a shared background, camera or prop on the narrowest parent spanning
+  its use. Scene times are relative to scene start; `["@X2","beat_end"]`
+  follows X2. Preserve object identity and camera pose/velocity across
+  both joins.

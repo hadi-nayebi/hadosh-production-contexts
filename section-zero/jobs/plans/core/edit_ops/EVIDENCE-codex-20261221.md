@@ -203,3 +203,49 @@ B045|B046 U4-S3>U4-S4 src= timed-legacy-spanning=78 cams={'push': 19, 'drift-b03
 B046|B047 U4-S4 src= timed-legacy-spanning=77 cams={'push': 19, 'drift-b031': 3, 'space:b036': 3} layer-nodes=['U04:u4-background-wash', 'U04:u4-vignette', 'U4-S4:u4-s4-carry-vignette', 'U4-S4:u4-s4-join-glow', 'U4-S4:u4-s4-edge-transition']
 B047|B048 U4-S4>U4-S5 src= timed-legacy-spanning=68 cams={'push': 19, 'drift-b031': 3, 'space:b036': 3} layer-nodes=['U04:u4-background-wash', 'U04:u4-vignette']
 ```
+
+## PR #74 (2026-12-21, head 60db5451d3a)
+
+ChatGPT/Codex PR #74, "Teach atomic edits to units, scenes, beats, narration
+and assets": 1 commit, 7 files, +406/-0, based on the LIVE branch. Reviewed
+by a non-maker (`structure/CODEX-PR74-REVIEW.md` in the lock scratch).
+Verdict: do not merge as filed (docs inside the live film tree, parallel
+skill set, no train/canon route); adopt the checker adapted, fold the tested
+facts into the existing skills here, reject `system/AGENTS.md` on live.
+Hadi ordered ChatGPT's correct skill work merged 2026-12-21 00:43 EST; this
+adoption lands on `muse/sz-jobs` only, never live. No PR comment posted.
+
+Checker runs (read-only, export-only copies, Node v24.22.1, ~4 s):
+
+| Head | rc | Duration | Beats (sel U01-U04) | Assets | Problems |
+|---|---|---|---|---|---|
+| 42fbe55c581 (OBJ-0) | 1 | 1214.28869 | 195 (49) | 2691 | 1 |
+| c4a1be6a853 (E10) | 1 | 1214.28869 | 195 (49) | 2688 | 1 |
+
+The single problem is real and live on both heads:
+`root/film/b036-world/origin-dot-lifted descending opacity at 274.287184`
+(fade to 0 by 274.890184, then keys stepping back to 274.287184; two rows
+each appending a fade). `keys_check.py` misses it: it scans unit/scene/beat
+layers only, never the root picture tree, so its earlier "base 0 findings"
+was a coverage gap. Fix row owed (resolve with the U3-A-5/U4-D-4/U4-A-11b
+decision, frames ~273-275.5 s); warn-mode train wiring waits for it.
+
+Planted tests on c4a1be6a853 (`tests/test_check_edit.py`, 4/4 PASS):
+deleted signal `words-bounce` caught (2 missing-signal paths); undeclared
+`object_id` reported as `missing object ...` with a parseable summary (the
+PR checker crashed in the resolver); `origin-dot-lifted` descending keys
+caught on current live; `--baseline` compare exits 0 with only the known
+finding. Adaptations vs the PR checker: `--system DIR` folder argument,
+summary digests cover `spaces` and `objects/`, missing object/state
+reported not a crash, baseline compare. Known gaps kept: no
+cues/music/story/A-B reference check; track order checked only where keys
+are numeric; keygate still owns fragment/space-local key clocks (a shifted
+`spaces.b036` camera changes the spaces digest but is not itself flagged).
+
+Facts folded into skills (split_beat, delete_beat, reorder_beats, move_beat,
+retime_to_word, swap_asset, add_unit, add_scene), each as a "Codex PR #74
+facts" section. Rejected from the PR: hand `timing.src` recut as the split
+route (legacy-only until Phase B), new asset id for one use of a shared
+object (declared object state instead), node-level `src` duplicate, stale
+"root objects" wording (now `objects/<id>.json` + `_index.json`), literal
+film times pinned to 12b3cd29891 (already stale), `/tmp` snapshot route.

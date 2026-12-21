@@ -27,3 +27,14 @@
 5. **Record.** Timing line, ledger row and LIVE_LOG.
 
 Generic: every id is an argument. Per-video paths come from `plans/context/structure.json`. Planted test ids come from `plans/context/edit_ops_cases.json` (`tests/run_tests.py`).
+
+## Codex PR #74 facts (tested, folded 2026-12-21)
+
+- Deleting B007 in a trial left exactly 5 visual consumers of its two
+  pulse signals (`b8-words-shadow`, `b8-words`, `b8-numbers-shadow`,
+  `b8-numbers`, `numeral-reflection`): a compiled timeline can carry
+  unresolved visual references, so trace consumers in signals, music, cues,
+  story, A/B and the root picture tree before retiring any id, and check
+  the next beat's entry (B008 still needs what it borrows).
+- If the delete empties a scene, remove or replace the scene record and
+  resolve its carries in the same row.

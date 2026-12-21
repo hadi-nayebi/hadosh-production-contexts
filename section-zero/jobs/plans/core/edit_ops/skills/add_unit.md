@@ -27,3 +27,18 @@
 5. **Record.** Timing line, ledger row and LIVE_LOG.
 
 Generic: every id is an argument. Per-video paths come from `plans/context/structure.json`. Planted test ids come from `plans/context/edit_ops_cases.json` (`tests/run_tests.py`).
+
+## Codex PR #74 facts (tested, folded 2026-12-21)
+
+- Root containers a full unit mounts into (8 rows + `spaces` when used):
+  `units`, `scenes`, `beats` array includes; `audio` run include;
+  `assets.$include`, `signals.$include`, `cues.$include`, `tracks.$include`
+  map pointers. An array pointer must select an array; a map pointer an
+  object with unique keys. Include each run once. This is the LOAD-1 cost:
+  one root line per unit is the Phase B proposal, not current form.
+- Unit and scene `beats` are two inclusive endpoints, even for one beat.
+  The expanded `beats` array defines playback order; labels and description
+  order cannot reorder it. Legacy `nodes` blocks are mounted inside the
+  root picture tree — copying one into a new file alone does not mount it.
+- Before/after proof with `check_edit.mjs`: the planted exercise added one
+  unit, one scene, two beats and exactly 1.000 s, marker spanning the join.

@@ -27,3 +27,20 @@
 5. **Record.** Timing line, ledger row and LIVE_LOG.
 
 Generic: every id is an argument. Per-video paths come from `plans/context/structure.json`. Planted test ids come from `plans/context/edit_ops_cases.json` (`tests/run_tests.py`).
+
+## Codex PR #74 facts (tested, folded 2026-12-21)
+
+- Word onset in beat seconds:
+  `word.onset_s = clip.time[0] - beat.start + file_word_s - sourceStart`
+  (absent `sourceStart` = 0), from the clip selected after applying the
+  voice mode. Recompute after any audio change; a shared first onset does
+  not guarantee identical internal pacing across voices.
+- The compiler subtracts a pulse's attack once: B042 "houseboat" word at
+  0.46 s, desired peak 0.605013 s, offset +0.145013 s, attack 0.15 s, pulse
+  begins 0.455013 s. A word table alone animates nothing; the pulse/key must
+  point at the word.
+- Measure speech edges, don't guess: B042 take is 48 kHz mono, 2.240917 s,
+  stored speech interval [0.07, 2.08] s. Silence detection gives outer
+  limits only; inspect quiet consonants and listen. New/split takes are
+  regenerated with the Ravi voice (Hadi 2026-12-20 22:54); never edit audio
+  by hand. Verify both voice modes (`mixed`, `ravi`) at the joins.

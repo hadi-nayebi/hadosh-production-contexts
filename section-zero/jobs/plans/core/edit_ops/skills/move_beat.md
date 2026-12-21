@@ -27,3 +27,14 @@
 5. **Record.** Timing line, ledger row and LIVE_LOG.
 
 Generic: every id is an argument. Per-video paths come from `plans/context/structure.json`. Planted test ids come from `plans/context/edit_ops_cases.json` (`tests/run_tests.py`).
+
+## Codex PR #74 facts (tested, folded 2026-12-21)
+
+- Moving B043 after B046 does not compile in the player (the Python twin
+  silently accepts it — trust the player, `check_edit.mjs`). Its glow keys
+  move from U4-S3 to U4-S4 before B047's keys; narration follows the beat
+  id. Review the camera path at the old gap and both new joins: position,
+  heading, velocity and lighting carry across.
+- Cross-unit transfer also updates `unit`, both unit ranges, audio
+  ownership and private assets; shared resources stay available to every
+  consumer. A scene cannot anchor outside itself.

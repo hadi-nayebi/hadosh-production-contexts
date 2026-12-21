@@ -21,12 +21,14 @@ Hadi 2026-12-21 00:43 EST (`plans/_hadi_feedback/HADI-CODEX-EDITOPS-SKILLS-20261
 | object state | [skills/add_object_state.md](skills/add_object_state.md) | PASS ×3 | OBJ rows |
 | retime to word | [skills/retime_to_word.md](skills/retime_to_word.md) | PASS ×2 | word anchors on any node (Phase B) |
 | camera key | [skills/camera_key.md](skills/camera_key.md) | BLOCKED | Phase B B0.4 |
-| gate: keys ascend | [skills/keys_check.md](skills/keys_check.md) | PASS | wire into train after validator |
+| gate: keys ascend | [skills/keys_check.md](skills/keys_check.md) | PASS | layers only; root tree covered by check_edit. Wire into train after validator |
+| gate: verify edit (dangling refs + root-tree key order + voice-window len) | [skills/verify_edit.md](skills/verify_edit.md) | PASS ×4 (`tests/test_check_edit.py`) | warn-mode train wiring after the origin-dot-lifted fix lands |
 
 **Tests:**
 - `python3 edit_ops/tests/run_tests.py` covers the structural ops (12 PASS, 2 BLOCKED).
 - `python3 edit_ops/tests/test_content_ops.py` covers the content ops (15 PASS, 1 BLOCKED).
 - Both run on a fresh copy of the live tree.
+- `python3 edit_ops/tests/test_check_edit.py` covers `check_edit.mjs` (4 PASS on c4a1be6a853: deleted signal caught, missing object reported, origin-dot-lifted descending keys caught on current live, baseline compare).
 - Ids come from `plans/context/edit_ops_cases.json` and `plans/context/edit_ops_content_cases.json`.
 
 **Open:**

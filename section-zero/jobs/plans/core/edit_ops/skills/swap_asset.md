@@ -27,3 +27,21 @@
 5. **Record.** Timing line, ledger row and LIVE_LOG.
 
 Generic: every id is an argument. Per-video paths come from `plans/context/structure.json`. Planted test ids come from `plans/context/edit_ops_cases.json` (`tests/run_tests.py`).
+
+## Codex PR #74 facts (tested, folded 2026-12-21)
+
+- Find the node that actually paints before swapping: trace the root
+  `$include` chain, search every loaded fragment for the id and path, and
+  check image nodes, masks, frame sequences, views, object states, variants
+  and the legacy root tree. A beat's written description may name a shared
+  node drawn elsewhere.
+- `computer-void` is declared in Unit 04 but consumed by Unit 05
+  (`u5-unit-void`) as well as B048's screen: changing only one use of a
+  shared object is a declared object state of that identity
+  (`add_object_state.md`), never a fresh asset id, and never a node carrying
+  both `object_id` and `asset`/`src`. Objects live in `objects/<id>.json`
+  + `objects/_index.json` (OBJ-0), not a root `objects` entry.
+- Check `baked_into` consumers and regenerate affected stills from the new
+  artwork before recording the digest: a hash edit alone does not change
+  pixels. Verify cold-cache reload, decoded dimensions, transparency and
+  byte digest; confirm untouched consumers keep their URL and digest.

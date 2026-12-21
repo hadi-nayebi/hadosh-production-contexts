@@ -27,3 +27,13 @@
 5. **Record.** Timing line, ledger row and LIVE_LOG.
 
 Generic: every id is an argument. Per-video paths come from `plans/context/structure.json`. Planted test ids come from `plans/context/edit_ops_cases.json` (`tests/run_tests.py`).
+
+## Codex PR #74 facts (tested, folded 2026-12-21)
+
+- A B043/B044 swap resolves cleanly but leaves the join glow at opacity 0
+  instead of 0.18: sequence validity is not join validity. Rebuild affected
+  join keys in actual playback order and check pre-roll, overlapping motion,
+  visual focus and word accents at both joins, not only key order.
+- Timing form travels with the beat: a `timing.src` source window is kept
+  on a pure move; on a source window the picture clock holds at its end, so
+  check the end pose including layers expiring at that boundary.
