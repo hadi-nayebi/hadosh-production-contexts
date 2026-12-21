@@ -1,4 +1,4 @@
-"""Unit 2, second cut. All events use local frames from the existing narration."""
+"""Unit 2, third cut. All events use local frames from the existing narration."""
 from motifs import *
 import stage
 X={2:-1.10,4:-.30,8:1.30}
@@ -52,8 +52,10 @@ def print_boat(p,kind,x,width,name):
 
 def float_in(o,f,d,dist=.14):
  x,y,z=o.location
- loc(o,(f,(x,y+dist,z+.037)),(f+d,(x,y,z)))
- scl(o,(f,0),(f+4,.74),(f+d,1))
+ loc(o,(f,(x,y+dist*.47,z)),(f+d,(x,y,z)))
+ scl(o,(f,.93),(f+d,1))
+ if bpy.context.scene.get('unit')==2:
+  fade(o,f,f+11,enter=True)
 def examples(p,nums):
  slip=empty('B009 | Transparent carrier',(0,0,0),p)
  cards=[]
@@ -61,8 +63,11 @@ def examples(p,nums):
   a=empty('Assignment | '+k,(X[n],0,0),slip)
   pl,face,ink=tile(a,k,0,prefix='ID')
   art,_=print_boat(a,k,0,w,'ID')
-  float_in(art,t,12)
-  float_in(pl,t+4,12,.062)
+  for obj,start,dy in [(art,t,.055),(pl,t+4,.032)]:
+   xx,yy,zz=obj.location
+   loc(obj,(start,(xx,yy+dy,zz)),(start+14,(xx,yy,zz)))
+   scl(obj,(start,.93),(start+14,1))
+   fade(obj,t,t+9,enter=True)
   on(nums[n],u-6,10)
   cards.append((a,pl,art,face,ink))
  return slip,cards
@@ -77,12 +82,11 @@ def trace(p):
  c=counter(p,'B010 | Carry the four')
  loc(c,(175,(-.30,-1.024,.012)),(196,(-.30,-.799,.018)))
  on(c,175,14);tap(c,196,21,1.06)
- for y1,y2,f,d in [(-.639,-.403,229,14),(-.146,.060,250,14)]:
-  g=empty('B010 | Trace',(-.30,y1,.042),p)
-  rod(g,'B010 | Brass inlay',(0,0,0),(0,y2-y1,0),.012,GOLD)
-  pin(g,(0,y2-y1,.006),.021,GOLD)
-  scl(g,(f-1,0));sweep(g,f,d,1)
-  off(g,305,13)
+ # Pass attention to the existing 4 without drawing over the axis.
+ answer=empty('B010 | Match the lookup',(-.30,-.269,.003),p)
+ plate(answer,'B010 | Matched number',(0,0,.002),.224,.213,'#F6BF63',.051,.003)
+ on(answer,228,11)
+ off(answer,274,13)
  return c
 
 def glaze(mat,*keys):
@@ -97,41 +101,39 @@ def select_card(tiledata,first,last):
  glaze(ink,(first-1,INK),(first,IVORY),(last,IVORY),(last+1,INK))
  lip=empty('Recognition | glint',(0,.096,.049),pl)
  rod(lip,'Glaze | highlight',(-.24,0,0),(.24,0,0),.0056,'#FFD694')
- sweep(lip,first,10);off(lip,first+23,9)
+ scl(lip,(first-1,0));sweep(lip,first,10);off(lip,first+23,9)
 
 def tie(p,x,f):
  # Two strands share their endpoints. The stud, liner, and thread sit above the glaze.
  stud=empty('Name tag | brass eye',(x+.296,.155,.082),p)
  for z,rad,col in [(0,.034,BRONZE),(.006,.026,'#F6CB78'),(.010,.013,INK)]:
   pin(stud,(0,0,z),rad,col,.006)
- yarn=empty('Name tag | linen loop',(x+.296,.155,.116),p)
+ yarn=empty('Name tag | linen loop',(x+.296,.155,.091),p)
  for sign in (-1,1):
-  pts=[(.270*t,sign*.054*sin(pi*t)-.018*t,.005*sin(2*pi*t)) for t in [i/24 for i in range(25)]]
+  pts=[(.274*t,sign*.046*sin(pi*t)-.018*t,.005*sin(pi*t)-.006*t) for t in [i/24 for i in range(25)]]
   stroke(yarn,'Thread | shadow',pts,.012,'#804722')
   stroke(yarn,'Thread | twist',[(a,b,c+.008) for a,b,c in pts],.007,'#F7D798')
  on(stud,f-5,8)
  scl(yarn,(f-1,0));sweep(yarn,f,11)
  return stud,yarn
 def tag(c,p):
+ socket=empty('B011 | Fit the eye',(-.113,0,0),c)
  for z,r,color in [(.044,.030,GOLD),(.051,.017,INK)]:
-  pin(c,(-.113,0,z),r,color,.008)
- loc(c,(312,(-.30,-.799,.018)),(329,(.215,-.615,.067)),
-     (353,(.449,.047,.065)),(364,(.375,.137,.033)),(373,(.383,.137,.033)))
- for f,a in [(312,0),(330,-.134),(351,.131),(365,-.065),(379,0)]:
-  key(c,'rotation_euler',f,(0,0,a))
- tie(p,-.30,360)
+  pin(socket,(0,0,z),r,color,.008)
+ on(socket,347,11)
+ # A single cubic bend clears the glyph before crossing the empty interval.
+ for f in range(312,358):
+  u=(f-312)/45
+  t=u*u*(3-2*u)
+  r=1-t
+  x=-.30*r**3+3*r*r*t*.165+3*r*t*t*.383+t**3*.383
+  y=-.799*r**3-3*r*r*t*.799-3*r*t*t*.319+t**3*.137
+  key(c,'location',f,(x,y,.018+.015*t),'LINEAR')
+ tie(p,-.30,362)
 
 def withdraw(slip):
- # A clear acetate edge catches light as the whole row pivots back and lifts.
- edge=empty('B012 | Carrier edge',(0,.012,.012),slip)
- for x,sign in ((-1.645,1),(1.863,-1)):
-  stroke(edge,'Slip | corners',[(x,.17,0),(x,.04,0),(x+.03*sign,.01,.002),(x+.205*sign,.01,.002)],.008,'#AB9977')
-  stroke(edge,'Slip | reflected light',[(x+.013*sign,.18,0),(x+.013*sign,.038,0),(x+.24*sign,.018,0)],.005,IVORY)
- on(edge,412,10)
- loc(slip,(419,(0,0,0)),(431,(0,.043,.041)),(448,(0,.854,.071)),(455,(0,1.15,.135)))
- key(slip,'rotation_euler',419,(0,0,0))
- key(slip,'rotation_euler',454,(1.55,0,0))
- off(slip,453,2)
+ # The whole card layer dissolves as one exposure. Numeric engraving stays fixed.
+ fade(slip,419,455)
 
 def signal(nums):
  for n,events in [(2,[465]),(4,[482,590,656]),(8,[499,606,638])]:
@@ -147,7 +149,7 @@ def build(s):
  a,nums=numeral_line(p);baseline(a);signal(nums)
  slip,cards=examples(p,nums)
  c=trace(slip);tag(c,slip)
- select_card((cards[1][1],*cards[1][3:]),267,462)
+ select_card((cards[1][1],*cards[1][3:]),269,462)
  withdraw(slip)
  q=group('02.02   /   Twice belongs to the numbers')
  calipers.build(q)
@@ -172,22 +174,41 @@ def compare_cards(p):
   assigns.append((a,pl,art,face,ink))
  return pack,assigns
 
+def exchange_path(card,first,from_left,height,bias,clearance,minimum):
+ # A single arch with a vertical tangent on each end. Equal increments
+ # of progress cover equal distances, independent of the bend's curvature.
+ from bisect import bisect_left
+ samples=[]
+ distance=[0.]
+ for i in range(125):
+  theta=i*pi/124
+  co=cos(theta)
+  si=sin(theta)
+  x=.10-1.2*co*(1+clearance*si**2)
+  y=height*si*(1+bias*co)
+  scale=1-(1-minimum)*si**.82
+  samples.append(Vector((x,y,scale)))
+  if i:distance.append(distance[-1]+(samples[-1].xy-samples[-2].xy).length)
+ for i in range(60):
+  t=(i if from_left else 59-i)/59
+  u=distance[-1]*t*t*(3-2*t)
+  j=min(124,max(1,bisect_left(distance,u)))
+  v=(u-distance[j-1])/(distance[j]-distance[j-1])
+  x,y,scale=samples[j-1].lerp(samples[j],v)
+  key(card,'location',first+i,(x,y,0),'LINEAR')
+  key(card,'scale',first+i,(scale,)*3,'LINEAR')
+
 def trade(sets):
  canoe,yacht,gal=[d[0] for d in sets]
- # Clockwise transfer. Each print clears the fixed yacht before entering the opposite slot.
- loc(canoe,(812,(-1.1,0,0)),(826,(-1.10,.702,.054)),(850,(1.30,.702,.054)),
-     (857,(1.30,.702,.054)),(873,(1.30,0,0)))
- scl(canoe,(812,1),(826,.718),(857,.718),(873,1))
- loc(gal,(828,(1.30,0,0)),(841,(.517,.035,.027)),(849,(.517,.035,.027)),
-     (859,(.456,.690,.047)),(875,(-1.10,.690,.047)),(890,(-1.10,0,0)))
- scl(gal,(828,1),(841,.69),(849,.69),(859,.514),(875,.514),(890,.928))
- tap(canoe,881,23,1.08)
- tap(canoe,971,21,1.05)
+ # The canoe clears the taller ship. Neither pair leaves the plane.
+ exchange_path(canoe,812,True,1.017,-.16,.355,.55)
+ exchange_path(gal,820,False,.667,.435,.48,.418)
+ select_card((sets[0][1],*sets[0][3:]),884,1008)
 
 def setter(parent,assigns):
  a=assigns[0][0]
- loc(a,(1037,(1.30,0,0)),(1051,(1.30,.083,.065)),(1064,(.976,.607,.032)))
- off(a,1048,16)
+ fade(a,1037,1063)
+ scl(a,(1063,1),(1064,0))
  tileobj,face,ink=tile(parent,'anything',1.3,prefix='B015')
  loc(tileobj,(1064,(1.30,.737,.040)),(1082,(1.30,.663,.038)),(1111,(1.30,.153,.005)))
  on(tileobj,1064,13)
@@ -213,14 +234,9 @@ def connect(p,pack,tiles,extra):
  for x in [0,1.6]:
   pin(link,(x,0,0),.024,TEAL,.013)
   pin(link,(x,0,.008),.012,GOLD,.005)
- scl(link,(1165,0));sweep(link,1166,26);off(link,1402,18)
- for face,ink in [extra]+[d[3:] for d in tiles[1:]]:
-  glaze(face,(1194,'#F8E8C6'),(1218,'#E6D7BC'))
-  glaze(ink,(1194,INK),(1218,'#83725C'))
- loc(pack,(1228,(0,0,0)),(1258,(0,.770,.037)))
- key(pack,'rotation_euler',1228,(0,0,0))
- key(pack,'rotation_euler',1258,(1.53,0,0))
- off(pack,1254,6)
+ scl(link,(1165,0));sweep(link,1166,26);fade(link,1434,1469)
+ # Hold full ink through the last noun and leave only the comparison.
+ fade(pack,1228,1260)
 
 def date_ticket(p):
  ticket=empty('B017 | Era ticket',(1.336,.935,.021),p)
@@ -242,8 +258,12 @@ def date_ticket(p):
  pin(rose,(0,0,.007),.018,GOLD,.004)
  typ(paper,'c. 1600',(-.401,.003,.041),.128,INK,'book',.608)
  loc(ticket,(1752,(1.336,1.093,.048)),(1769,(1.336,1.04,.021)))
- on(ticket,1752,10)
- scl(paper,(1762,0),(1763,(.005,1,1)),(1789,1))
+ if bpy.context.scene.get('unit')==2:
+  fade(ticket,1752,1777,enter=True)
+ else:
+  # Preserve the independent plane scene's editable paper scale channel.
+  on(ticket,1752,10)
+  scl(paper,(1762,0),(1763,(.005,1,1)),(1789,1))
  return ticket
 
 def size_scene(p):
@@ -270,9 +290,8 @@ def recall(p,row):
   pin(c,(-.113,0,z),r,col,.008)
  on(c,2187,13)
  loc(c,(2187,(.709,.137,.033)),(2212,(.683,.137,.033)))
- tie(hook,0,2203)
- loc(hook,(2269,(0,0,0)),(2281,(.296,.155,0)))
- off(hook,2269,12)
+ tie(hook,0,2213)
+ fade(hook,2269,2281)
 
 def question(p):
  book=empty('B020 | Other words',(-1.282,-.803,.018),p)
@@ -316,10 +335,13 @@ def question(p):
 
 def size_scale(p):
  scale=empty('B016 | Qualitative size',(0,-.921,.005),p)
- typ(scale,'SIZE',(0,0,.012),.119,TEAL,'label')
+ typ(scale,'SIZE',(0,0,.012),.134,TEAL,'label')
  for side,word in [(-1,'smaller'),(1,'larger')]:
-  typ(scale,word,(side*1.30,0,.012),.105,TEAL,'book')
-  rod(scale,'Order | leader',(.229*side,0,.012),(.981*side,0,.012),.005,'#9F784B')
-  pin(scale,(.981*side,0,.012),.016,BRONZE)
+  mat=h.mat('Size | '+word,TEAL)
+  typ(scale,word,(side*1.30,0,.012),.121,mat,'book')
+  a,b=(1957,2023) if side<0 else (2040,2090)
+  glaze(mat,(a,TEAL),(a+10,'#A33513'),(b,'#A33513'),(b+11,TEAL))
+  rod(scale,'Order | leader',(.229*side,0,.012),(.916*side,0,.012),.005,'#9F784B')
+  pin(scale,(.916*side,0,.012),.016,BRONZE)
  on(scale,1600,19)
- off(scale,2464,17)
+ fade(scale,2464,2481)

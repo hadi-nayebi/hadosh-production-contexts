@@ -51,12 +51,14 @@ def build(p):
     g=empty('B037 | Suspended XY',(0,0,LOW),system)
     for fr in range(128,191):
         key(g,'location',fr,(0,0,lift(fr)),'LINEAR')
-    shade=lit('Grid',[(75,'#296763'),(130,'#296763'),(166,'#91CBC4'),(191,'#93D3CC'),
-                      (487,'#93D3CC'),(530,'#607875')])
-    for k in range(-7,8):
-        if k:thread(g,True,k*.293,shade)
-    for k in range(-11,12):
-        if k:thread(g,False,k*.279,shade)
+    # Dim outer parallels with distance. The central measures remain
+    # readable without drawing a frame around the floating plane.
+    for along,number,pitch in [(True,7,.293),(False,11,.279)]:
+        for k in range(1,number+1):
+            shade=lit('Grid',[(75,'#296763'),(130,'#296763'),(166,'#91CBC4'),
+                (191,'#93D3CC'),(487,'#93D3CC'),(530,'#607875')])
+            shade.node_tree.nodes['Glow'].inputs[1].default_value=.85-.66*(k/number)**1.25
+            for sign in (-1,1):thread(g,along,sign*k*pitch,shade)
     center=empty('B037 | Fulcrum',(0,0,0),g)
     ball('B037 | Pivot',(0,0,0),.062,m(INK),center)
     ball('B037 | Brass stud',(0,-.041,.006),.040,m(WARM),center)
@@ -120,7 +122,9 @@ def square(g,start,stop):
     # True XZ plane perpendicular to the reference surface.
     glint=h.emit('B047 | Square corner '+str(start),'#FFDB87')
     q=empty('B047 | Right angle',(0,-.021,0),g)
-    stroke(q,'Right angle',[(.184,0,0),(.184,0,.184),(0,0,.184)],.010,glint)
+    border=h.emit('B047 | Square outline '+str(start),'#09383B')
+    for depth,weight,shade in [(0,.019,border),(-.013,.0115,glint)]:
+        stroke(q,'Right angle',[(.217,depth,0),(.217,depth,.217),(0,depth,.217)],weight,shade)
     on(q,start,13)
     off(q,stop-12,12)
 
@@ -133,12 +137,17 @@ def accents(g):
     light=h.emit("Corner light","#FFDA8D")
     for d in [(.499,0,0),(0,0,.493)]:
         rod(corner,"Corner extension",(0,0,0),d,.0085,light)
+    depth=h.emit('Corner | Receding leg','#60E7D2')
+    rod(corner,'Corner | History',(0,0,0),(0,1.65,0),.011,depth)
+    for j in range(1,4):
+        y=.50*j
+        rod(corner,'Corner | Receding tick',(-.080,y,0),(.080,y,0),.008,depth)
     on(corner,1710,14)
     off(corner,1771,12)
     # An accent travels along each of the three already registered axes.
-    for label,lo,hi,tip,color in [('size',1337,1399,(1.7,0,0),'#F8BA60'),
-                                  ('history',1402,1450,(0,1.903,0),'#7ED7D5'),
-                                  ('speed',1454,1515,(0,0,.866),'#FFE0A4')]:
+    for label,lo,hi,tip,color in [('size',1337,1399,(1.54,0,0),'#9EC9FF'),
+                                  ('history',1402,1450,(0,1.903,0),'#60E7D2'),
+                                  ('speed',1454,1515,(0,0,.866),'#FFD18A')]:
         hot=lit(label,[(lo,'#71817A'),(lo+11,color),(hi-11,color),(hi,'#71817A')])
         o=empty('B045 | '+label,(0,0,0),g)
         arm=Vector(tip)

@@ -11,15 +11,19 @@ def placed(x, y, depth=DEPTH):
     return Vector((x*u, y*u*cos(ANG)-depth*sin(ANG),
                    1.30+y*u*sin(ANG)+depth*cos(ANG)))
 
-BASE = placed(-1.05,-1.066)
+BASE = placed(-1.153,-1.192)
+# Use a bright dash on the dark register and deeper tones on the warm tray.
+CUE={'SIZE':('#9EC9FF','#2D5088'),
+     'HISTORY':('#60E7D2','#006858'),
+     'SPEED':('#FFD18A','#A25110')}
 
 def vessels(root):
     # The cutter's red side stripe stays visible as its hull turns.
-    patrol=empty('B043 | Patrol course',placed(1.225,-1.046),root)
+    patrol=empty('B043 | Patrol course',placed(1.456,-1.19),root)
     cutter=boats.make('cutter',patrol)
     cutter.scale=(.46,)*3
-    loc(patrol,(985,placed(1.225,-1.046)),(1001,placed(1.373,-1.046)),
-        (1028,placed(1.817,-1.046)),(1040,placed(1.83,-1.046)))
+    loc(patrol,(985,placed(1.456,-1.19)),(1001,placed(1.56,-1.19)),
+        (1028,placed(1.81,-1.19)),(1040,placed(1.83,-1.19)))
     for t,a in [(985,-.19),(1008,.05),(1032,.19)]:
         key(patrol,'rotation_euler',t,(0,0,a))
     on(patrol,985,10)
@@ -48,8 +52,8 @@ def vessels(root):
             box('Home | Reflector',(.031*side,-.005,.024),(.045,.003,.024),m('#FFFDB1'),parent=panes)
         on(panes,1206+j*3,9)
     for name,origin,dest,start in [
-        ('Home',(-.014,-1.016),(-.703,-1.016),1176),
-        ('Patrol',(1.224,-.80),(1.566,-.973),1021)]:
+        ('Home',(-.014,-1.016),(-.805,-1.134),1176),
+        ('Patrol',(1.224,-.80),(1.566,-1.105),1021)]:
         a,b=placed(*origin),placed(*dest)
         thread=empty('Function | '+name,a,root)
         rod(thread,'Connection | '+name,(0,0,0),b-a,.0049,'#05544C')
@@ -61,7 +65,7 @@ def vessels(root):
 def bracket(parent):
     # In front of the other objects, using the same camera basis as the map.
     depth=2.18
-    rig=empty('B045 | Three independent values',placed(0,-1.321,depth),parent)
+    rig=empty('B045 | Three independent values',placed(0,-1.431,depth),parent)
     rig.rotation_euler.x=ANG
     rig.scale=(1-depth/DIST,)*3
     rack=empty('Coordinate register',(0,0,0),rig)
@@ -78,7 +82,7 @@ def bracket(parent):
         (.654,'SPEED',.486,1454,1512)]):
         typ(row,title,(x,0,.006),.141,PAPER,'label',width)
         emphasis=empty('B045 | '+title,(x,-.105,.008),row)
-        rod(emphasis,'Brass indicator',(-width*.46,0,0),(width*.46,0,0),.012,HONEY)
+        rod(emphasis,'Indicator | '+title,(-width*.46,0,0),(width*.46,0,0),.013,h.emit('Cue | '+title,CUE[title][0]))
         on(emphasis,start,8)
         off(emphasis,stop-7,7)
         on(emphasis,1746+i*6,7)
@@ -102,6 +106,13 @@ def stroke_arrow(study,d,colour,when,shade):
     w=.018 if vec.y==0 else .029
     tip=vec+vec.normalized()*s
     shaft=rod(axis,shade+' | Rail',(0,0,0),vec,.0075,colour)
+    if shade=='Speed':
+        rod(axis,'Speed | Starting mark',(-.059,0,0),(.059,0,0),.007,colour)
+    if shade=='History':
+        for j in range(1,4):
+            # Receding in world Y naturally tapers the projected spacing.
+            y=vec.y*j*.231
+            rod(axis,'History | Depth notch',(-.032,y,0),(.032,y,0),.0055,colour)
     base=vec-vec.normalized()*s
     mesh(shade+' | Arrow',[base+right*w,base-right*w,tip],[(0,1,2)],(0,0,0),m(colour),axis)
     on(axis,when,17)
@@ -110,18 +121,18 @@ def stroke_arrow(study,d,colour,when,shade):
 def trials(parent,home):
     # This origin sits at the lower starboard corner of the model at rest.
     # A fresh trial always starts with the same position and heading.
-    origin=BASE+Vector((.215,0,.008))
+    origin=BASE+Vector((.296,0,.008))
     study=empty('B045 | Shared corner',origin,parent)
-    scl(home,(1305,1),(1330,.85))
+    scl(home,(1305,1),(1330,.80),(1768,.80))
     pivot=ball('Corner | Copper rivet',(0,0,0),.019,m(HONEY),study)
     on(pivot,1328,9)
     for d,start,apex,pause,stop,title in [
         ((.506,0,0),1337,1363,1381,1399,'Size'),
-        ((0,.530,0),1403,1424,1436,1451,'History'),
-        ((0,0,.173),1453,1478,1490,1512,'Speed')]:
+        ((0,.731,0),1403,1424,1436,1451,'History'),
+        ((0,0,.223),1453,1478,1490,1512,'Speed')]:
         v=Vector(d)
         loc(home,(start,BASE),(apex,BASE+v),(pause,BASE+v),(stop,BASE))
-        stroke_arrow(study,v,TEAL,start,title)
+        stroke_arrow(study,v,CUE[title.upper()][1],start,title)
     # Show the right angle at the meeting of the three true world axes.
     corner=empty('B046 | Right angle witness',(0,0,0),study)
     stroke(corner,'Corner',[(0,0,.05),(.05,0,.05),(.05,0,0)],.005,TEAL)
@@ -130,9 +141,9 @@ def trials(parent,home):
     tap(corner,1733,26,1.27)
     # One dotted probe tests several positions in the existing space.
     probe=empty('B047 | Trial direction',(0,0,0),study)
-    for i in range(6):
-        rod(probe,'Trial | Segment',(.064*i+.024,0,0),(.064*i+.058,0,0),.009,COPPER)
-    mesh('Trial | Point',[(.38,0,-.025),(.38,0,.025),(.43,0,0)],[(0,1,2)],(0,0,0),m(COPPER),probe)
+    for i in range(7):
+        rod(probe,'Trial | Segment',(.070*i+.019,0,0),(.070*i+.062,0,0),.011,COPPER)
+    mesh('Trial | Point',[(.474,0,-.038),(.474,0,.038),(.549,0,0)],[(0,1,2)],(0,0,0),m(COPPER),probe)
     on(probe,1636,15)
     for t,azimuth,elevation in [(1637,.42,-.20),(1661,.42,-.20),
                                 (1685,1.01,-.155),(1700,1.01,-.155),

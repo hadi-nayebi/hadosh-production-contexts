@@ -86,3 +86,21 @@ def labelboat(p,k,x,y,length,w,when=0):
  boat=fleet(a,k,(0,.236,.009),length)
  if when:on(a,when,14)
  return a
+
+# Fade geometry as a single photographic layer, including its contact shadow.
+# Only a true dimensional reveal ever needs to rotate a print.
+def fade(parent,first,last,enter=False):
+ assert first<last
+ for ob in [parent,*parent.children_recursive]:
+  if ob.type not in {'FONT','MESH','CURVE'}:continue
+  if not enter and ob.get("dissolves") and not ob["dissolves"][-1]:continue
+  seq=list(ob.get('dissolves',[]))+[first,last,int(enter)]
+  ob['dissolves']=seq
+  for frame,opacity in [(first,int(not enter)),(last,int(enter))]:
+   ob.color[3]=opacity
+   ob.keyframe_insert(data_path='color',index=3,frame=frame,group='Dissolve')
+  for k in next(c for c in ob.animation_data.action.fcurves if c.data_path=='color' and c.array_index==3).keyframe_points:
+   k.interpolation='BEZIER';k.handle_left_type=k.handle_right_type='AUTO_CLAMPED'
+  for frame,hidden in ([(first,True),(first+1,False)] if enter else [(last-1,False),(last,True)]):
+   ob.hide_render=hidden
+   ob.keyframe_insert('hide_render',frame=frame)

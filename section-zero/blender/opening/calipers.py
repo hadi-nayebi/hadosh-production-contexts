@@ -44,23 +44,26 @@ def turn(fold,*poses):
 
 def build(parent):
     a=empty('B013 | Folding rule',(PIVOT,HEIGHT,.037),parent)
-    on(a,598,22)
+    # Stay flat. Start at the datum and expose two equal lengths in turn.
+    # The left tip remains pinned while its far edge reaches the 4.
     left=leaf(a,-1)
-    relief=empty('B013 | Relief plane',(0,0,0),a)
-    right=leaf(relief,1)
-    # Shallow relief keeps the moving shadow clear of the two numerals.
-    for f,v in [(629,1),(634,.185),(652,.185),(657,1)]:
-        key(relief,'scale',f,(1,1,v))
-    turn(right,(629,-pi),(657,0))
-    pin(a,(0,0,.002),.055,DARK,.075)
-    pin(a,(0,0,.041),.051,GOLD,.005)
-    pin(a,(0,0,.045),.036,TEAL,.005)
-    pin(a,(0,0,.048),.016,GOLD,.002)
+    right=leaf(a,1)
+    sweep(left,598,22)
+    scl(left,(597,0))
+    loc(left,(598,(-LENGTH,0,0)),(620,(0,0,0)))
+    sweep(right,629,28)
+    scl(right,(628,0))
+    pivot=empty("B013 | Hinge",(0,0,0),a)
+    on(pivot,615,7)
+    pin(pivot,(0,0,.002),.055,DARK,.075)
+    pin(pivot,(0,0,.041),.051,GOLD,.005)
+    pin(pivot,(0,0,.045),.036,TEAL,.005)
+    pin(pivot,(0,0,.048),.016,GOLD,.002)
     # The word hangs from the common pivot, independent of the assignments.
     link=empty('B013 | Keeper',(0,-.06,-.023),a)
     box('Brass tie',(0,-.068,0),(.072,.137,.012),m(DARK),parent=link)
     box('Polished tie',(0,-.068,.008),(.045,.137,.005),m(GOLD),parent=link)
-    sweep(link,644,8,1)
+    scl(link,(643,0));sweep(link,644,8,1)
     token=empty('B013 | Twice',(0,-.294,-.022),a)
     plate(token,'Brass case',(0,0,0),.923,.289,DARK,.087,.022)
     plate(token,'Polished rim',(0,0,.013),.907,.277,GOLD,.082,.007)
@@ -68,10 +71,10 @@ def build(parent):
     typ(token,'twice',(0,.011,.028),.130,PAPER,'book',.622)
     for x in [-.377,.377]:
         pin(token,(x,0,.027),.014,HONEY,.003)
-    scl(token,(642,0),(655,1.108),(664,1))
+    scl(token,(642,0),(655,1.042),(664,1))
     for f in [746,903,1064,1168]:
-        tap(token, f-9,19,1.108)
-    # Sweep each matching interval in the same direction, then refold the rule.
+        tap(token, f-9,19,1.038)
+    # Sweep each matching interval in the same direction.
     for side,start in [(-1,1263),(1,1309)]:
         scan=empty('B015 | Specular',(0,0,0),a)
         for x,w,col in [(-.043,.005,GOLD),(0,.014,'#FFF9D4'),(.038,.004,PAPER)]:
@@ -80,9 +83,5 @@ def build(parent):
         loc(scan,(start,(base-.73,0,.008)),(start+40,(base+.73,0,.008)))
         on(scan,start,6)
         off(scan,start+34,6)
-    off(token,1415,12)
-    off(link,1423,6)
-    turn(right,(1428,0),(1460,-pi))
-    for f,v in [(1428,1),(1433,.185),(1455,.185),(1460,1)]:
-        key(relief,'scale',f,(1,1,v))
-    off(a,1460,17)
+    # Release both spans and the hanging word as one layer.
+    fade(a,1434,1469)

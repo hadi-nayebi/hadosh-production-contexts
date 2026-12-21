@@ -82,10 +82,11 @@ def _prediction(p,features,palette,pointers):
   dot=placement.pin_root(p,k,x,y)
   label=plane.tag(p,k,(-1.336,1.158,.052) if k=='canoe' else (-.630,1.158,.055),.606)
   model=empty('B028 | Boat '+k,(x,y,0),p)
-  dx=-.391 if side<0 else .214
-  rod(model,'Strut | '+k,(0,0,.038),(dx,.006,.120),.009,'#764021')
-  pin(model,(dx,.006,.120),.043,HONEY,.016)
-  fleet(model,k,(dx,.006,.126),.55,-.72)
+  dx=.328*side
+  rod(model,'Strut | '+k,(0,0,.038),(dx,.006,.120),.006,'#764021')
+  pin(model,(dx,.006,.120),.021,HONEY,.013)
+  hull=fleet(model,k,(dx,.006,.126),.551,-.25)
+  hull.rotation_euler.z=-.34
   on(dot,t,10);on(model,t+2,16);on(label,t+5,15)
   features[k]=(dot,label,model)
   mat=palette[k]=tone(k,'line',GREEN)
@@ -135,14 +136,17 @@ def _dot(p,k,mat):
 def _fan(p,features,palette,pointers):
  chips={}
  for k,(d,t,b) in features.items():
-  off(b,2494,16)
-  off(t,2499,13)
-  off(d,2502,11)
+  # Hand over in two waves so that the five directions are never
+  # anonymous at once. Keep the comparison pair in place the longest.
+  handover=2508 if k in ('canoe','kayak') else 2490
+  off(b,handover-28,23)
+  off(t,handover-13,13)
+  off(d,2497,13)
   dot=_dot(p,k,palette[k])
-  on(dot,2504,10)
-  chips[k]=_letter(p,k,2510)
+  on(dot,2497,13)
+  chips[k]=_letter(p,k,handover)
  for i,k in enumerate(NEW):
-  f=2518+i*10
+  f=2519+i*10
   mat=palette[k]=tone(k,'line',DARK)
   pointers[k]=pointer(p,k,f,mat)
   dx,dy=XY[k]

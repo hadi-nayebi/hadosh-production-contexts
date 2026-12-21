@@ -37,26 +37,37 @@ def slot(p):
  num=empty('B021 | New slot',(0,0,0),pair)
  typ(num,'−5',(.316,0,.026),.135,revision.IVORY,'mono')
  on(comma,26,5);on(num,32,11)
- loc(pair,(90,(1.30,-.668,.012)),(146,(1.175,-.332,.031)))
- key(pair,'rotation_euler',90,(0,0,0));key(pair,'rotation_euler',162,(.457,0,0))
+ loc(pair,(90,(1.30,-.668,.012)),(155,(.964,-.739,.132)))
+ plane.follow_lens(pair,169)
  off(pair,177,16)
 
 def lift(p):
  shelf=placement.handoff(p)
  for j,k in enumerate(revision.NAMES):
-  t=119+3*j
+  t=129+4*j
   root=bpy.data.objects['Rank | print '+k]
   x,y,z=root.location
-  loc(root,(82,(x,y,z)),(t-9,(x,.165,.067)),(t,(x,.085,.109)))
-  for f,a in [(85,.0),(t-11,.84),(t,1.759+.024*j)]:
-   key(root,'rotation_euler',f,(a,0,0))
+  # Hinge the bottom edge of the print up to the upright profile.
+  # Rotate through 90 degrees relative to the tray. Rolling farther
+  # makes the old print disappear edge-on to the moving lens.
+  loc(root,(86,(x,y,z)),(t,(x,.068,.162)))
+  key(root,'rotation_euler',87,(0,0,0))
+  key(root,'rotation_euler',t,(pi/2,0,0))
   scl(root,(t,1),(t+1,0))
   boat=shelf[k]
-  # Increase the raised boat's depth as its paper profile turns edge-on.
-  scl(boat,(t,0),(t+1,(1,.125,.13)),(t+23,(1,1,1)))
+  # The keel stays put. Reveal beam, never crush the hull height.
   xx=placement.FIRST[k]
-  loc(boat,(t+1,(xx,.065,.087)),(t+23,(xx,0,0)))
-  scl(boat,(194,1),(195,0))
+  loc(boat,(t+1,(xx,0,0)),(194,(xx,0,0)))
+  scl(boat,(t,0),(t+1,1),(194,1),(195,0))
+  physical=next(o for o in boat.children_recursive if o.name.startswith('Model | '))
+  yaw=physical.rotation_euler.z
+  key(physical,'rotation_euler',t+1,(0,0,0))
+  key(physical,'rotation_euler',t+31,(0,0,yaw))
+  scl(physical,(t+1,(1,.084,1)),(t+28,1))
+  for o in boat.children_recursive:
+   if o.name.startswith(('B022 | Stud','Porcelain pin')):
+    home=o.scale.copy()
+    scl(o,(t,0),(t+13,home))
   a=bpy.data.objects['Ordinal | '+k+' plaque']
   off(a,73+j*3,17)
  for name in ['B017 | Era ticket','B020 | Other words','B020 | Era bookmark','B020 | Keep size']:
@@ -95,7 +106,7 @@ def check_lift(s):
  # A model is placed in tray space, while the print starts in local label space.
  # Check the world-space center on both sides of each change of representation.
  for j,k in enumerate(revision.NAMES):
-  t=119+3*j
+  t=129+4*j
   s.frame_set(t)
   at=bpy.data.objects['Rank | print '+k].matrix_world.translation.x
   for frame in (t+1,t+15,194):

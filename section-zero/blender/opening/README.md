@@ -10,14 +10,19 @@ Keep the sibling folders **opening** and **unit-01** together. Open [Direction-P
 
 | Chapter | Opening frames at 30 fps | Editable picture | What changes |
 | --- | ---: | --- | --- |
-| 1 · Workshop | 1–1,290 | [Atelier.blend](../unit-01/Atelier.blend) | The dictionary closes and the camera starts its push toward the tray. |
+| 1 · Workshop | 1–1,290 | [Atelier.blend](workshop/Atelier.blend) | The dictionary closes and the camera starts its push toward the tray. |
 | 2 · One number | 1,291–4,072 | [Picture-02.blend](Picture-02.blend) | A fixed number line separates a name from a measurement. |
 | 3 · Size and history | 4,073–8,217 | [Picture-03.blend](Picture-03.blend) | The line opens into a plane. Twelve directions meet at one origin. |
 | 4 · Speed and purpose | 8,218–10,125 | [Picture-04.blend](Picture-04.blend) | The fleet lifts off the plane. The camera enters the computer and stops on the first light. |
 
-The timeline spans 5 minutes 37.5 seconds. Chapter 1 uses the [original V3 workshop](../unit-01/). Its last frame is in motion. The next scene picks up at the unused camera key immediately after the cut. The two photographs in the story are cues B033 and B040. To see the compositions after each flash, open Unit 3 at frame 3018 and Unit 4 at frame 730. The crossing is B048. The next lesson begins after this timeline.
+The timeline spans 5 minutes 37.5 seconds. Chapter 1 uses a [separate workshop study](workshop/). The [approved V3](../unit-01/) remains available. Its last frame is in motion. The next scene picks up at the unused camera key immediately after the cut. The two photographs in the story are cues B033 and B040. To see the compositions after each flash, open Unit 3 at frame 3018 and Unit 4 at frame 730. The crossing is B048. The next lesson begins after this timeline.
 
 ## Follow a comparison
+
+At frame 373 in Unit 2 the cord ties the counter to the side of the yacht. At 437 and 1244 the artwork and shadows dissolve together. The two outer prints follow individual arcs from 812 through 884. They pass at different heights while the yacht stays put. The [dissolve compositor](dissolve.py) uses a second view layer with linked copies so a group and its shadows can disappear together. Check the finished fade with F12. The solid viewport only shows the geometry.
+
+Unit 3 holds the camera at 30° above the tray from frames 169 to 1314. Pause at 945 to compare the exposed decks and contact points. The camera returns to a higher view when the lesson needs distances on the plane. Unit 4 gives each direction a lighter color as its speed changes. Inactive arrows keep a muted trace of their own color.
+
 
 The three paper boats carry 2, 4 and 8. Watch the 4 latch onto the yacht. A sliding wooden cover then hides the numbers, leaving only the order. As the camera turns, each paper edge gives way to the hull of its model.
 
@@ -50,6 +55,8 @@ for unit in 2 3 4; do
 done
 blender -b --factory-startup --app-template Video_Editing --python-exit-code 1 -P public_edit.py
 blender -b Direction-Picture.blend --python-exit-code 1 -P verify_opening.py
+blender -b Picture-02.blend --python-exit-code 1 -P verify_tray.py
+blender -b Picture-03.blend --python-exit-code 1 -P verify_plane.py
 blender -b Picture-04.blend --python-exit-code 1 -P verify_labels.py
 ```
 

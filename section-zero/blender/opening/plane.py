@@ -6,6 +6,20 @@ XY={'galleon':(1.116,.633),'yacht':(1.116,-.484),'runabout':(-1.12,-.626),
     'canoe':(-1.022,.485),'kayak':(-1.456,.789),'hovercraft':(1.477,-.81),
     'speedboat':(.414,-.716),'houseboat':(.208,-.413),'cutter':(.550,-.685),
     'trireme':(.262,.84),'coracle':(-1.536,.156),'longship':(-.495,.843),'carrack':(.68,.744)}
+def camera_angle(f):
+ # The tilt is animated on the camera. Read its actual key values so
+ # the nameplates follow the lens throughout both camera moves.
+ cam=bpy.context.scene.camera
+ return cam.animation_data.action.fcurves.find('rotation_euler',index=0).evaluate(f)
+
+def follow_lens(obj,until=1385,flat=False):
+ for f in [*range(84,170),*range(1314,1386)]:
+  if f>until:break
+  a=camera_angle(f)
+  if flat and f>=1314:
+   a*=1.-move.ease((f-1314)/71)
+  key(obj,'rotation_euler',f,(a,0,0),'LINEAR')
+
 def grid(p,start=None):
  g=empty('Grid • size and history',(0,0,.002),p)
  lines=empty('Grid • divisions',(0,0,0),g)
@@ -27,6 +41,20 @@ def grid(p,start=None):
  origin=empty('Origin',(0,0,.046),g)
  pin(origin,(0,0,0),.057,INK,.027);pin(origin,(0,0,.016),.029,HONEY,.01)
  if start:
+  # Stand the names on the rim of the plane while it is seen at 30°.
+  for obj,xyz in [(sz,(1.858,.167,.104)),(small,(-1.812,-.238,.055)),
+                  (old,(0,1.228,.102)),(new,(0,-1.281,.094))]:
+   home=tuple(obj.location)
+   follow_lens(obj,flat=True)
+   # Keep the ship's stern clear of the scale while all three boats
+   # share one line. The label comes in after the ship moves up.
+   if obj==sz:
+    loc(obj,(84,home),(138,(1.949,.082,.100)),(475,(1.949,.082,.100)),
+        (552,xyz),(1314,xyz),(1385,home))
+   elif obj==small:
+    loc(obj,(84,home),(160,xyz),(1332,xyz),(1385,home))
+   else:
+    loc(obj,(84,home),(160,xyz),(1314,xyz),(1385,home))
   on(sz,113,13)
   scl(small,(113,0),(126,tuple(small.scale)))
   sweep(lines,start,65,1);on(hx,start,17);sweep(hy,start+10,62,1)

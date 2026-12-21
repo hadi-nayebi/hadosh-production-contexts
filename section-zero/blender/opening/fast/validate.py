@@ -42,3 +42,21 @@ near=r.render()
 assert near!=blank and len(near)==len(blank)
 r.close()
 print('Geometry, hold, disappearance and near clip pass.')
+
+# Texture and type must disappear together, including their shadows.
+a.rotation_euler.y=0
+a.location=(0,0,.12)
+a.scale=(1,1,1)
+for obj in (a,word):obj['dissolves']=[1,31,0]
+bpy.context.view_layer.update()
+r=fast.Renderer(s,[a,word],blank)
+def exposure(t):
+ for obj in (a,word):obj.color[3]=t
+ bpy.context.view_layer.update()
+ return r.render()
+full,half,none=map(exposure,(1.,.5,0.))
+assert full!=half and half!=none and none==blank
+assert all(min(x,z)<=y<=max(x,z) for x,y,z in zip(full,half,none))
+assert exposure(1.)==full
+r.close()
+print('Dissolve, clearance of lettering, shadow and return passed.')

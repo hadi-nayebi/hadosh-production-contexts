@@ -19,7 +19,7 @@ def load():
         subprocess.run(['g++','-std=c++17','-O3','-ffast-math','-fPIC','-shared','-march=native',str(src),'-lz','-o',str(tmp)],check=True)
         tmp.replace(dest)
     L=ct.CDLL(str(dest)); V,I,F=ct.c_void_p,ct.c_int,ct.c_float
-    for name,ret,params in [('make',V,[I,I,F]),('bgdata',None,[V,V]),('geometry',None,[V,V,I,V,I]),('draw',V,[V,V,V,V,V,F]),('savepng',I,[V,ct.c_char_p]),('destroy',None,[V])]:
+    for name,ret,params in [('make',V,[I,I,F]),('bgdata',None,[V,V]),('geometry',None,[V,V,I,V,I]),('draw',V,[V,V,V,V,V,F]),('savepng',I,[V,ct.c_char_p]),('destroy',None,[V]),('dissolve',V,[V,V,V])]:
         fn=getattr(L,name);fn.argtypes=params;fn.restype=ret
     _lib=L
     return L
@@ -62,6 +62,8 @@ class Renderer:
                 self.lib.geometry(self.ptr,xyz.ctypes.data,nv,faces.ctypes.data,nt)
                 self.actors.append(obj)
             finally:ev.to_mesh_clear()
+        self.fade_ids=[(j,o) for j,o in enumerate(self.actors) if o.get('dissolves')]
+        self.coverage=np.ones(len(self.actors),dtype='f4')
         self.xf=np.empty((len(self.actors),4,4),dtype='f4')
         self.mat=np.empty((len(self.materials),6),dtype='f4')
         self.N=3*self.w*self.h
@@ -97,6 +99,13 @@ class Renderer:
                 continue
             self.xf[j]=ev.matrix_world
             if not ev.visible_shadow:self.xf[j,3,3]=2
+        partial=False
+        for idx,o in self.fade_ids:
+            alpha=o.color[3]
+            self.coverage[idx]=alpha
+            if alpha<=.000001:self.xf[idx,3,3]=0
+            elif alpha<.999999 and self.xf[idx,3,3]>0:partial=True
         out=self.lib.draw(self.ptr,self.xf.ctypes.data,vp.ctypes.data,self.mat.ctypes.data,eye.ctypes.data,cam.data.clip_start)
+        if partial:out=self.lib.dissolve(self.ptr,self.xf.ctypes.data,self.coverage.ctypes.data)
         if outputfile is None:return ct.string_at(out,self.N)
         if self.lib.savepng(self.ptr,os.fsencode(outputfile)):raise OSError(outputfile)

@@ -19,14 +19,14 @@ t=bpy.data.texts.new('START HERE • Picture')
 t.write('DIRECTION    /    SECTION ZERO\n\nThe first four units\n30 fps     05:37.500\n\nThis is the picture timeline.\nIt links four editable scenes.\nThe recordings are separate.\n\nChoose a marker and press F12\nto render a camera frame.\nOpen each file for keyframes,\ntext, lighting and models.\n\n')
 f=1
 for i,n in enumerate([1290,2782,4145,1908],1):
- p=root.parent/'unit-01/Atelier.blend' if i==1 else root/f'Picture-0{i}.blend'
+ p=root/'workshop/Atelier.blend' if i==1 else root/f'Picture-0{i}.blend'
  with bpy.data.libraries.load(str(p),link=True) as (src,dst):
   assert len(src.scenes)==1
   dst.scenes=list(src.scenes)
  scene=dst.scenes[0];assert scene.frame_end==n
  strip=ed.sequences.new_scene(f'0{i}   /   '+['Workshop','One number','The plane','The third number'][i-1],scene,1,f)
  strip.scene_input='CAMERA'
- strip.lock=i==1;strip.select=False;strip.color_tag=['COLOR_04','COLOR_05','COLOR_03','COLOR_02'][i-1]
+ strip.lock=False;strip.select=False;strip.color_tag=['COLOR_04','COLOR_05','COLOR_03','COLOR_02'][i-1]
  assert strip.frame_final_end==f+n
  s.timeline_markers.new('0%d'%i,frame=f)
  t.write(f'0{i}   {f}–{f+n-1}\n{p.name}\n\n')

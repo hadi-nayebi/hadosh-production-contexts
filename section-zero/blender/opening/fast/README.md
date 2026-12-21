@@ -18,7 +18,7 @@ The test checks motion, restoring a pose, hiding an object through its parent sc
 
 ```py
 import fast
-actors = [o for o in scene.objects if o.get('lesson') == scene['unit']]
+actors = [o for o in scene.objects if o.get('lesson') == scene['unit'] and not o.get('background')]
 renderer = fast.Renderer(scene, actors, bare_workshop_png, ground=.083)
 scene.frame_set(frame)
 renderer.render('proof.png')
@@ -29,3 +29,5 @@ renderer.close()
 Omit the output filename to obtain RGB24 bytes suitable for piping to FFmpeg. When the camera changes, call `renderer.background(path)` with that frame’s empty workshop before drawing its actors. A background can also be passed as RGB24 bytes. Its size must match the scene resolution.
 
 The mesh cache stores topology, local vertex coordinates and material slot assignments. Recreate the renderer after changing a mesh, font body, material assignment or curve geometry. Object transforms, render visibility, camera projection and the studio material nodes update on each frame. Opaque faces receive flat shading. The backdrop is a color image with one planar shadow receiver, so it cannot occlude actors in front of the plane. Use native Cycles for moving surface geometry, transparency, custom materials, scenes that cross the tray rim or the camera move through the screen.
+
+The tray dissolves use object alpha as a common control across the objects of one group. The accelerated pass renders the affected geometry twice, with and without that group, then mixes the result in linear light. In native Blender, the matching effect uses the compositor and two view layers. Keep their duplicate objects out of the accelerated render. Stagger independent fades so only one opacity is in flight at a time. Check both the print and its shadow on a frame inside the fade.

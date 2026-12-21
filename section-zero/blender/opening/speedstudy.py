@@ -9,7 +9,8 @@ def eased(f,a,b):
     return u*u*(3.-2.*u)
 
 def height(f,k):
-    extra=.568*eased(f,213,240)+.456*eased(f,330,368) if k=='speedboat' else -.62*eased(f,264,302)
+    # Each unit of speed corresponds to the same vertical displacement.
+    extra=.768*eased(f,213,240)+.256*eased(f,330,368) if k=='speedboat' else -.62*eased(f,264,302)
     return lattice.lift(f)+extra
 
 def plate3(p):
@@ -31,16 +32,16 @@ def plate3(p):
             tap(b,71,21,1.25)
             # Zero on the reference plane. The first climb introduces
             # a positive value, and only the third digit varies thereafter.
-            off(b,225,1)
+            off(b,234,1)
             first=empty('Third slot | 3',(x,.006,.026),root)
             typ(first,'3',(0,0,0),.087,HONEY,'mono')
-            on(first,225,1)
-            tap(first,226,13,1.16)
-            off(first,349,1)
+            on(first,234,1)
+            tap(first,235,12,1.15)
+            off(first,361,1)
             faster=empty('Third slot | 4',(x,.006,.026),root)
             typ(faster,'4',(0,0,0),.087,HONEY,'mono')
-            on(faster,349,1)
-            tap(faster,350,15,1.19)
+            on(faster,361,1)
+            tap(faster,362,13,1.17)
             tap(faster,435,21,1.25)
     scl(root,(8,0),(9,1),(20,1),(58,1.10),(502,1.10),(518,0))
     for f in list(range(9,99))+list(range(128,191))+list(range(213,241))+list(range(330,369)):
@@ -57,8 +58,8 @@ def example(p,k):
     quick=k=='speedboat'
     x,y=(SPEED if quick else HOUSE)
     a=empty('B037 | Lift '+k,(.748,y,0),p)
-    b=fleet(a,k,(0,0,.047),.502 if quick else .490,angle=-.127)
-    b.rotation_euler.z=.087 if quick else -.138
+    b=fleet(a,k,(0,0,.047),.502 if quick else .490,angle=-.34 if quick else -.31)
+    b.rotation_euler.z=.48 if quick else -.43
     on(a,206 if quick else 269,17)
     for f in ([206]+list(range(213,241))+list(range(330,369)) if quick else range(264,303)):
         key(a,'location',f,(.748,y,height(f,k)),'LINEAR')
@@ -68,8 +69,8 @@ def example(p,k):
 def projection(p):
     x,y=SPEED
     foot=empty('B038 | Size and history stay fixed',(x,y,.013),p)
-    edge=h.emit('B038 | Ground mark','#682E19')
-    light=h.emit('B038 | Warm light','#FFB637')
+    edge=h.emit('B038 | Ground mark','#522714')
+    light=h.emit('B038 | Warm light','#FFC657')
     rim(foot,.111,edge,z=.0,weight=.012)
     rim(foot,.109,light,z=.009,weight=.006)
     pin(foot,(0,0,.005),.029,COPPER,.008)
@@ -80,8 +81,8 @@ def projection(p):
     sight=empty('B038 | Plumb line',(x,y,.024),p)
     for i in range(21):
         a=i/21.
-        rod(sight,'Drop | warm core',(0,0,a),(0,0,a+.023),.011,light)
-        rod(sight,'Drop | warm edge',(0,.004,a),(0,.004,a+.023),.013,edge)
+        rod(sight,'Drop | warm core',(0,0,a),(0,0,a+.023),.010,light)
+        rod(sight,'Drop | warm edge',(0,.008,a),(0,.008,a+.023),.0158,edge)
     for f in list(range(128,191))+list(range(213,241))+list(range(330,369)):
         key(sight,'scale',f,(1,1,max(.0001,height(f,'speedboat')-.055)),'LINEAR')
     scl(sight,(127,0),(502,(1,1,height(502,'speedboat')-.055)),(518,0))

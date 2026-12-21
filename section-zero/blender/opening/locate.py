@@ -39,4 +39,4 @@ if __name__ == '__main__':
     print('Cue spans local frames', c['Local first'], 'through', c['Local last'])
     print(c['Words'])
     if c['Unit'] == '1':
-        print('Unit 1 V3 is locked.')
+        print('Unit 1 is a separate study. The original V3 remains locked.')

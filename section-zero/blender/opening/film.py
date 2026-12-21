@@ -6,7 +6,7 @@ import sys,os,bpy,subprocess as sp,time
 from pathlib import Path
 root=Path(__file__).resolve().parent
 sys.path.insert(0,str(root))
-import fast,focus
+import fast,focus,move
 s=bpy.context.scene
 u=s['unit']
 work=Path(os.environ.get('CACHE','/tmp/opening'));out=work/('u%d'%u);out.mkdir(exist_ok=True,parents=True)
@@ -16,8 +16,7 @@ def read(path):
 def bg(f):
  if u==2 and f<59:return out/f'cam{f:04}.png',f<39
  if u==3 and f>=84:
-  if f<169:return out/f'cam{f:04}.png',False
-  return out/'cam0169.png',False
+  return out/f'cam{move.workshop_pose(f):04}.png',False
  if u==4:
   if f<97:return out/f'cam{f:04}.png',False
   if f>=1788:return out/f'full{f:04}.png',f>=1859

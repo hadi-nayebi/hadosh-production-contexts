@@ -39,11 +39,10 @@ def _stock(p):
   box('Screw | slot',(x,.003,.089),(.043,.008,.003),m('#965223'),parent=a,rot=(0,0,.59))
  for w,h,z,t in [(3.485,.104,.077,RUSSET),(3.466,.091,.080,HILITE),(3.455,.075,.083,'#0D3133'),(3.421,.038,.086,GREEN)]:
   plate(a,'Walnut | inset rail',(0,0,z),w,h,t,.051,.003)
- # A narrow brass lip appears first, then the cover rolls flat and slides home.
- loc(a,(1478,(0,-1.026,.053)),(1494,(0,-.874,.125)),(1503,(0,-.715,.128)),(1529,(0,Y,.008)),(1535,(0,Y,0)))
- for f,angle in ((1478,1.51),(1494,.99),(1513,.18),(1529,0)):
-  key(a,'rotation_euler',f,(angle,0,0))
- scl(a,(1477,0),(1478,(1,.00001,.00001)),(1494,(1,.50,.50)),(1513,1))
+ # Keep the bevel parallel to the tray as the cover masks the inlay.
+ loc(a,(1478,(0,-1.042,0)),(1535,(0,Y,0)))
+ if bpy.context.scene.get('unit')==2:
+  fade(a,1478,1493,enter=True)
  return a
 
 def build(parent):
@@ -80,7 +79,8 @@ def _index(parent):
  scl(shaft,(1646,(.03,.40,1)),(1686,1))
  loc(head,(1646,(.0738,0,.008)),(1686,(2.46,0,.008)))
  scl(head,(1646,.42),(1686,1.12))
- scl(a,(1707,1),(1720,(1,.00001,.00001)),(1721,0))
+ if bpy.context.scene.get('unit')==2:fade(a,1704,1721)
+ else:off(a,1704,17)
  return stops
 
 def _wings(parent,slider):

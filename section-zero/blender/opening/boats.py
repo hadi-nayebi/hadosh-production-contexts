@@ -91,14 +91,15 @@ def make(kind,parent=None):
                 before=now
     if k in ('canoe','kayak','coracle'):
         if k=='canoe':
-            hull(RUST,BUTTER,.113,.122,.098,'narrow',OAK,True)
-            for x in (-.21,0,.21):block(x,.11,.044,.19,.022,LINEN)
+            hull(RUST,BUTTER,.113,.142,.098,'narrow','#532810',True)
+            for x in (-.21,0,.21):block(x,.11,.057,.201,.022,LINEN)
             rod((-.33,-.046,.143),(.17,.072,.143),.019,DARK)
             oval(.225,.132,.15,.058,.021,TAN,.08)
         elif k=='kayak':
             hull(SEA,LINEN,.109,.108,.034,'narrow',GOLD)
-            oval(-.044,.11,.32,.179,.023,SEA)
-            oval(-.044,.133,.263,.129,.008,INK)
+            oval(-.044,.11,.364,.186,.023,WHITE)
+            oval(-.044,.133,.305,.144,.008,INK)
+            block(-.12,.135,.025,.135,.03,RUST)
             rod((-.285,-.134,.132),(.285,.134,.164),.019,WHITE)
             for s in (-1,1):oval(.3*s,.137+.017*s,.125,.066,.022,RUST,.14*s)
         else:
@@ -112,14 +113,14 @@ def make(kind,parent=None):
         walnut='#502421'
         oak='#8C4228'
         navy='#102C42'
-        brass='#F5B84C'
+        brass='#FFC259'
         # At either end the sheer line rises above the centre of the hull.
         stations=[(-.50,.54,.079),(-.452,.84,.053),(-.31,.97,.022),
                   (-.16,1,.003),(.03,.99,0),(.19,.91,.014),
                   (.34,.72,.051),(.434,.42,.094),(.482,.052,.129)]
         outline=[(x,-y,h) for x,y,h in stations]+stations[::-1]
         rings=[(.000,.68,.49,.26,walnut),(.038,.795,.68,.32,walnut),
-               (.061,.842,.80,.40,oak),(.075,.875,.88,.46,brass),
+               (.061,.842,.80,.40,oak),(.081,.875,.88,.46,brass),
                (.094,.924,.95,.56,walnut),(.170,.968,1,.73,navy),
                (.185,.979,1,.80,brass),(.207,.994,.97,.91,oak),
                (.222,1,1,1,walnut),(.235,1,1,1,brass),(.235,.91,.82,1,oak),
@@ -149,13 +150,13 @@ def make(kind,parent=None):
             oval(x+.017,top-.023,.045,.045,.021,brass)
         for x,z,xx,zz in [(-.471,.318,-.322,.506),(-.322,.50,-.048,.679),
                           (-.049,.676,.247,.555),(.247,.555,.508,.356)]:
-            rod((x,.019,z),(xx,.019,zz),.008,walnut,4)
+            rod((x,.019,z),(xx,.019,zz),.014,walnut,6)
         # A stitched perimeter, a curved belly and a lighter central panel
         # keep each sail readable from both the top and the lowered camera.
         def canvas(cx,z,width,height,yaw=.055):
             def point(q,t):
                 x=cx+width*q*(1-.13*t)-.037*sin(pi*t)
-                y=-.043+yaw*q-.040*sin(pi*t)-.015*(1-4*q*q)
+                y=-.043+yaw*q-.046*sin(pi*t)-.022*(1-4*q*q)
                 zz=z+t*height+.018*(1-4*q*q)-.024*q
                 return x,y,zz
             prev=None
@@ -167,7 +168,7 @@ def make(kind,parent=None):
                         color=(walnut if i in (1,7) or j in (1,7) else
                                '#CB7633' if i==4 else
                                '#ECA651' if i==6 or j==2 else
-                               '#FFEEB8' if i==3 else '#FFD18B')
+                               '#FFFAE5' if i==3 else '#FFDE9D')
                         face([prev[i-1],prev[i],now[i],now[i-1]],color)
                 prev=now
             rod(point(-.56,1),point(.56,1),.023,walnut)
@@ -219,12 +220,18 @@ def make(kind,parent=None):
                 rod((.468,0,.18),(.499,0,.323),.043,OAK)
                 rod((.483,0,.32),(.55,0,.338),.052,OAK)
     elif k=='yacht':
-        hull(INK,LINEN,.15,.156,.045)
+        hull(INK,'#D99742',.15,.164,.045,deck='#B07440')
         side([(-.394,.147),(.29,.147),(.19,.239),(-.327,.239)],.25,WHITE)
         side([(-.26,.195),(.26,.195),(.194,.233),(-.252,.233)],.265,GLASS)
-        block(-.038,.237,.59,.274,.021,LINEN)
+        for x in (-.18,-.08,.02,.12):block(x,.185,.012,.269,.049,WHITE)
+        block(-.038,.234,.604,.281,.011,INK)
+        block(-.038,.245,.59,.274,.018,LINEN)
         side([(-.235,.25),(.124,.25),(.028,.332),(-.205,.332)],.181,GLASS)
-        block(-.113,.331,.342,.21,.023,WHITE)
+        block(-.113,.327,.356,.22,.014,INK)
+        block(-.113,.341,.342,.21,.019,WHITE)
+        block(-.130,.361,.206,.117,.008,GLASS)
+        for i in range(2):
+            block(-.166+.082*i,.361,.011,.122,.009,LINEN)
         block(-.18,.35,.03,.028,.066,TAN)
         oval(-.164,.404,.084,.046,.027,WHITE)
         dots([-.287,-.184,-.081,.022],.116,.017,.153,BUTTER)
@@ -235,7 +242,7 @@ def make(kind,parent=None):
             rod((-.355,y,.208),(-.434,y,.208),.012,GOLD)
     elif k in ('runabout','speedboat'):
         fast=k=='speedboat'
-        hull(RUST if fast else WATER,WHITE,.111 if fast else .155,.147,.031)
+        hull(RUST if fast else '#127D77',WHITE,.111 if fast else .157,.147 if fast else .199,.031,deck=LINEN if fast else '#D38548')
         h=.111 if fast else .155
         oval(-.119,h,.504 if fast else .385,.225,.03,INK)
         for x in ([-.29,-.128] if fast else [-.213]):block(x,h+.026,.055,.199,.056,TAN)
@@ -243,7 +250,14 @@ def make(kind,parent=None):
         block(.273,h+.014,.275,.052,.017,RUST if fast else SEA)
         if not fast:
             block(-.474,.04,.119,.135,.177,INK)
-            block(-.481,.206,.124,.136,.026,RUST)
+            block(-.481,.206,.124,.136,.046,RUST)
+            block(-.484,.254,.096,.098,.007,LINEN)
+            block(-.198,.193,.116,.218,.039,LINEN)
+            block(.041,h+.122,.059,.239,.013,INK)
+            for y in (-.116,.116):
+                rod((.129,y,h+.016),(.07,y,h+.123),.016,WHITE)
+                block(-.153,h+.006,.391,.029,.037,INK,y*1.35)
+            block(.227,.166,.134,.143,.014,LINEN)
     elif k=='houseboat':
         hull(SEA,GOLD,.114,.188,0,'broad')
         block(-.031,.114,.872,.372,.027,OAK)

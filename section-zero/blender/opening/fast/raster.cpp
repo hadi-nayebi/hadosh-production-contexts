@@ -225,3 +225,19 @@ extern "C" {
  }
  void destroy(Renderer*r){delete r;}
 }
+
+// One coverage per assembly. Merge the clean and occupied passes in linear
+// light, after resolving the individual shadow and surface contributions.
+extern "C" const B* dissolve(Renderer*r, const float *trans, const float*coverage) {
+ const B*active=r->out.data();
+ vector<B> full(active,active+r->out.size());
+ vector<float> clean(trans,trans+16*r->m.size());
+ float mix=1.f;
+ for(size_t i=0;i<r->m.size();i++)if(coverage[i]<.999999f && clean[i*16+15]>0.f){
+  clean[i*16+15]=0;mix=coverage[i];
+ }
+ r->process(clean.data());r->resolve();
+ for(size_t j=0;j<full.size();j++)if(full[j]!=r->out[j])
+  r->out[j]=r->srgb(r->inv[full[j]]*mix+r->inv[r->out[j]]*(1.f-mix));
+ return r->out.data();
+}

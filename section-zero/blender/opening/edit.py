@@ -7,12 +7,12 @@ from pathlib import Path
 import bpy, hashlib, os
 
 root = Path(os.getenv('OPENING_DIR', str(Path(__file__).resolve().parent))).resolve()
-out = root/'Direction-Opening-R2.blend'
+out = root/'Direction-Opening-R3.blend'
 rows = [
-    ('Section-Zero-Unit-01-v3.mp4', 1290, 'Workshop'),
-    ('Direction-02-R2.mp4', 2782, 'One number'),
-    ('Direction-03-R2.mp4', 4145, 'Plane and direction'),
-    ('Direction-04-R2.mp4', 1908, 'A third number'),
+    ('Direction-01-R3.mp4', 1290, 'Workshop'),
+    ('Direction-02-R3.mp4', 2782, 'One number'),
+    ('Direction-03-R3.mp4', 4145, 'Plane and direction'),
+    ('Direction-04-R3.mp4', 1908, 'A third number'),
 ]
 s = bpy.context.scene
 s.name = 'Direction • Opening'
@@ -35,7 +35,7 @@ s.view_settings.exposure, s.view_settings.gamma = 0, 1
 s.sequencer_colorspace_settings.name = 'sRGB'
 s.sync_mode = 'AUDIO_SYNC'
 s.use_audio = s.use_audio_scrub = True
-s['Approved through'] = rows[0][1]
+s["Cut"] = "R3 review"
 s['Playback rate'] = '30 fps'
 s['Master audio rate'] = '48000 Hz'
 txt = bpy.data.texts.new('START HERE • Direction')
@@ -46,7 +46,7 @@ for u, (name, count, title) in enumerate(rows, 1):
     path = root/name
     with path.open('rb') as src:
         checksum = hashlib.file_digest(src, 'sha256').hexdigest()
-    status = 'V3 LOCKED' if u == 1 else 'REVIEW'
+    status = 'V4 STUDY' if u == 1 else 'REVIEW'
     label = f'{u:02}   {title}   /   {status}'
     video = ed.sequences.new_movie(label, str(path), 2, start)
     sound = ed.sequences.new_sound(f'{u:02}   Mix   /   {status}', str(path), 1, start)
@@ -55,7 +55,7 @@ for u, (name, count, title) in enumerate(rows, 1):
     for a in (video, sound):
         a.frame_final_duration = count
         a['status'], a['unit'], a['source_sha256'] = status, u, checksum
-        a.lock, a.select = u == 1, False
+        a.lock, a.select = False, False
         a.color_tag = 'COLOR_04' if u == 1 else ('COLOR_05' if a == video else 'COLOR_06')
         assert a.frame_final_start == start and a.frame_final_end == start+count
     sound.show_waveform = True
@@ -67,7 +67,7 @@ assert start == s.frame_end+1 and len(ed.sequences) == 8
 ed.channels[1].name = 'Mix'
 ed.channels[2].name = 'Picture'
 s.frame_set(1)
-txt.write('The first picture and mix are locked.\n\nEdit a unit in its native scene. Replace the matching movie and reload it in the Sequencer. If a duration changes, update the frame totals and rebuild the assembly.\n\nSubtract the first frame of a unit and add 1 to find the frame in that unit.\n')
+txt.write('This study preserves the approved V3 original separately.\n\nEdit a unit in its native scene. Replace the matching movie and reload it in the Sequencer. If a duration changes, update the frame totals and rebuild the assembly.\n\nSubtract the first frame of a unit and add 1 to find the frame in that unit.\n')
 txt.cursor_set(0, character=0)
 for area in bpy.context.screen.areas:
     if area.type == 'FILE_BROWSER':

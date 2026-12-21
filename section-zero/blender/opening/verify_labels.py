@@ -12,6 +12,7 @@ assert len(targets)==20
 def rectangle(objects,view):
     points=[]
     for o in objects:
+        if o.type not in {"MESH","FONT","CURVE"}:continue
         if o.hide_render or o.matrix_world.to_scale().length_squared<1e-6:continue
         matrix=view@o.matrix_world
         for p in o.bound_box:
@@ -36,3 +37,18 @@ for f in range(1,1789):
         assert gap>=3,(f,first,second,gap)
         pairs+=1
 print('Pairs checked',pairs,'Closest gap in pixels, frame, names',near)
+
+# During the origin wave and hand-off the word passes the grid and axis.
+# Keep the face nearer the camera than the forward end of the grid.
+name=bpy.data.objects['Word | houseboat']
+for f in range(150,265):
+    s.frame_set(f)
+    depth=-(s.camera.matrix_world.normalized().inverted()@name.matrix_world.translation).z
+    assert depth < 3.92,(f,depth)
+    if 218<=f<=256:
+        view=s.camera.calc_matrix_camera(bpy.context.evaluated_depsgraph_get(),x=1280,y=720)@s.camera.matrix_world.normalized().inverted()
+        r=rectangle(targets[name.name],view)
+        tip=bpy.data.objects['Map pin | houseboat']
+        pin=rectangle([tip,*tip.children_recursive],view)
+        assert r and pin and r[2]>pin[3]+8,(f,r,pin)
+print('Houseboat name clears the moving pin and sits in front of the grid.')
