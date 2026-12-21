@@ -1,0 +1,252 @@
+{
+ "_readme": "Per-video planted cases for plans/core/edit_ops/tests/run_tests.py (Hadi 2026-12-21 00:43: Units 1-4 edits become video-agnostic tools later units reuse). Ids live here, never in the tools. expect: apply | refuse. blocked_by: the Phase B row an apply case honestly waits for (reported BLOCKED, not faked PASS).",
+ "source_commit": "12b3cd29891",
+ "source_scenes": "section-zero/muse-polish/system/scenes",
+ "extract_paths": [
+  "section-zero/muse-polish/system/scenes",
+  "section-zero/muse-polish/system/capture",
+  "section-zero/muse-polish/system/compiler"
+ ],
+ "work": "~/workspace/scratch/u1u4lock/editops-struct/tests",
+ "report_json": "~/workspace/scratch/u1u4lock/editops-struct/tests/results.json",
+ "cases": {
+  "add_unit": {
+   "op": "add_unit",
+   "args": [
+    "--id",
+    "U15",
+    "--name",
+    "edit_ops test unit (planted)"
+   ],
+   "expect": "apply",
+   "files": [
+    "@root",
+    "@unit:U15"
+   ],
+   "edited": []
+  },
+  "add_unit_refuse_inline": {
+   "op": "add_unit",
+   "args": [
+    "--id",
+    "U05",
+    "--name",
+    "x"
+   ],
+   "expect": "refuse",
+   "refuse_has": "inline"
+  },
+  "add_scene": {
+   "op": "add_scene",
+   "args": [
+    "--id",
+    "U1-S2b",
+    "--first",
+    "B006",
+    "--last",
+    "B006",
+    "--title",
+    "planted"
+   ],
+   "expect": "apply",
+   "files": [
+    "@beat:B006"
+   ],
+   "edited": [
+    "B006",
+    "U1-S2",
+    "U1-S2b"
+   ]
+  },
+  "add_scene_refuse_anchored": {
+   "op": "add_scene",
+   "args": [
+    "--id",
+    "U3-S5b",
+    "--first",
+    "B035.1",
+    "--last",
+    "B035.1"
+   ],
+   "expect": "refuse",
+   "refuse_has": "still point"
+  },
+  "insert_beat": {
+   "op": "insert_beat",
+   "args": [
+    "--after",
+    "B043",
+    "--new-id",
+    "B043.1",
+    "--hold-s",
+    "1.0",
+    "--declare-visible",
+    "u4-s3-carry-vignette"
+   ],
+   "expect": "apply",
+   "files": [
+    "@beat:B043"
+   ],
+   "point": [
+    "B043",
+    "end",
+    1.0
+   ],
+   "new": {
+    "B043.1": "B043"
+   },
+   "edited": [
+    "B043.1"
+   ],
+   "blocked_by": "Phase B row legacy->layers (legacy picture blank during a hold beat)"
+  },
+  "insert_beat_refuse_legacy": {
+   "op": "insert_beat",
+   "args": [
+    "--after",
+    "B043",
+    "--new-id",
+    "B043.1",
+    "--hold-s",
+    "1.0"
+   ],
+   "expect": "refuse",
+   "refuse_has": "legacy-only"
+  },
+  "split_beat": {
+   "op": "split_beat",
+   "args": [
+    "--beat",
+    "B047",
+    "--cut-s",
+    "1.49",
+    "--pause-s",
+    "1.77",
+    "--new-id",
+    "B047.1",
+    "--fixture-ok"
+   ],
+   "expect": "apply",
+   "files": [
+    "@beat:B047"
+   ],
+   "point": [
+    "B047",
+    1.49,
+    1.77
+   ],
+   "new": {
+    "B047.1": "B047"
+   },
+   "edited": [
+    "B047",
+    "B047.1"
+   ],
+   "blocked_by": "Phase B rows legacy->layers + times->anchors (timing.src hand re-cut, S5 +1) and a regenerated Ravi second-half take"
+  },
+  "split_beat_refuse_no_audio": {
+   "op": "split_beat",
+   "args": [
+    "--beat",
+    "B047",
+    "--cut-s",
+    "1.49",
+    "--pause-s",
+    "1.77",
+    "--new-id",
+    "B047.1"
+   ],
+   "expect": "refuse",
+   "refuse_has": "Ravi take"
+  },
+  "move_beat": {
+   "op": "move_beat",
+   "args": [
+    "--beat",
+    "B006",
+    "--to-scene",
+    "U1-S3"
+   ],
+   "expect": "apply",
+   "files": [
+    "@beat:B006"
+   ],
+   "edited": [
+    "B006",
+    "U1-S2",
+    "U1-S3"
+   ]
+  },
+  "move_beat_refuse_anchored": {
+   "op": "move_beat",
+   "args": [
+    "--beat",
+    "B045",
+    "--to-scene",
+    "U4-S4"
+   ],
+   "expect": "refuse",
+   "refuse_has": "still point"
+  },
+  "move_beat_refuse_noncontig": {
+   "op": "move_beat",
+   "args": [
+    "--beat",
+    "B043",
+    "--to-scene",
+    "U4-S4"
+   ],
+   "expect": "refuse",
+   "refuse_has": "non-contiguous"
+  },
+  "reorder_beats": {
+   "op": "reorder_beats",
+   "args": [
+    "--beat",
+    "B004",
+    "--after",
+    "B002"
+   ],
+   "expect": "apply",
+   "files": [
+    "@beat:B004"
+   ],
+   "edited": [
+    "B003",
+    "B004"
+   ]
+  },
+  "reorder_beats_refuse_keys": {
+   "op": "reorder_beats",
+   "args": [
+    "--beat",
+    "B044",
+    "--after",
+    "B042"
+   ],
+   "expect": "refuse",
+   "refuse_has": "u4-s3-join-glow"
+  },
+  "delete_beat_refuse_consumers": {
+   "op": "delete_beat",
+   "args": [
+    "--beat",
+    "B007"
+   ],
+   "expect": "refuse",
+   "refuse_has": "via signal pulse-numbers-b007"
+  },
+  "keys_check_planted_swap": {
+   "op": "keys_check_planted",
+   "expect": "findings",
+   "finding_has": "u4-s3-join-glow",
+   "fixture_base": "~/workspace/scratch/u1u4lock/codex-verify/work/base0/A.json",
+   "fixture_swap": "~/workspace/scratch/u1u4lock/codex-verify/work/swap_b043_b044/player_resolved.json",
+   "swap": [
+    "B043",
+    "B044"
+   ]
+  }
+ },
+ "fixtures_readme": "Per-case resolved copies from the Codex verifier (codex-verify/work/<case>/player_resolved.json) are reused as fixtures; the planted runner also re-makes each edit with the op on a fresh copy."
+}
