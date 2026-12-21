@@ -95,6 +95,14 @@
  *   File paths are relative to the ROOT scene file, in fragments too (asset srcs likewise). Fragments may
  *   include further fragments. A scene without "$include" is returned unchanged.
  *
+ * Objects (generic; one identity per visual object, declared once at its accepted level):
+ *   root "objects": {"<object id>": {"asset": "<asset id>", "states": {"<name>": "<asset id>"}, ...}}
+ *   A node draws an object with "object_id": "<object id>" (optional "object_state": "<name>") instead of "asset";
+ *   resolveIncludes fills its asset from the registry, so changing the object's asset in ONE place changes every
+ *   beat, scene and unit that shows it. A node may not carry both "object_id" and "asset" (one owner); an unknown
+ *   object or state is an error. Resolution is idempotent: the filled node is marked "_object_filled", so a scene
+ *   resolved twice (live.js, then load()) resolves the same way. Other registry keys (level, baked_into, superseded, why) are for the checker.
+ *
  * Containers (root "sequence"; nested video -> unit -> scene -> beat, each with visual.nodes in its own clock):
  *   beat   beats[i].visual.nodes   beat-local s (0 = beat start), drawn only during the beat
  *   scene  scenes [{id, unit?, beats: [first, last], title?, src?, visual: {nodes}}]  a run of consecutive
@@ -1932,6 +1940,26 @@
     });
   }
 
+  function resolveObjects(spec) {                                // "object_id" refs -> asset (see header: Objects)
+    const reg = spec && spec.objects; if (!reg || typeof reg !== 'object') return spec;
+    const walk = v => {
+      if (Array.isArray(v)) { v.forEach(walk); return; }
+      if (!v || typeof v !== 'object') return;
+      if (typeof v.object_id === 'string') {
+        const o = reg[v.object_id]; if (!o || typeof o !== 'object') throw Error('object ' + v.object_id + ': not declared in root "objects"');
+        // Idempotent by design: a node this pass filled carries _object_filled (== its asset). Loaders may resolve a scene
+        // twice (live.js resolves, then hands the resolved JSON to load(), which resolves again); a filled node is
+        // re-filled from the registry, never an error. Only an asset written by hand beside object_id is refused.
+        if ('asset' in v && v._object_filled !== v.asset) throw Error('node ' + (v.id || '?') + ': has both "object_id" and "asset" (one owner)');
+        const st = v.object_state; const a = st ? (o.states || {})[st] : o.asset;
+        if (typeof a !== 'string') throw Error('object ' + v.object_id + (st ? ' state ' + st : '') + ': no asset');
+        v.asset = a; v._object_filled = a;
+      }
+      for (const [k, x] of Object.entries(v)) if (k !== 'assets' && k !== 'objects') walk(x);
+    };
+    walk(spec); return spec;
+  }
+
   async function resolveIncludes(spec, sceneUrl, fetchJson) {
     const base = new URL(sceneUrl, location.href);
     const files = new Map();                                     // absolute url -> parsed JSON
@@ -1970,7 +1998,7 @@
     const get = fetchJson || (async u => { const r = await fetch(u); if (!r.ok) throw Error('include ' + u + ' ' + r.status); return r.json(); });
     for (let round = 0; ; round++) {
       const refs = collectIncludes(spec, new Set());
-      if (!refs.size) return resolveSequence(applyAB(spec));
+      if (!refs.size) return resolveSequence(applyAB(resolveObjects(spec)));
       if (round > 16) throw Error('includes nested too deep (a loop?)');
       await Promise.all([...new Set([...refs].map(fileOf))].filter(u => !files.has(u)).map(async u => files.set(u, await get(u))));
       spec = expand(spec);
