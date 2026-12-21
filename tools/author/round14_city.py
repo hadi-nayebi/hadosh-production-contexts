@@ -14,10 +14,14 @@ ROOT = '/home/claude/q4/wt/'
 # rendered city starts there (it is re-rendered from that time on the v6 camera; frames are named by film time, round(t x 30))
 import sys as _sys; _sys.path.insert(0, ROOT + "tools/author"); import camsim as _cs
 BD0 = round(_cs.resolve("@lang:end+0.45"), 3)
-SHOTS = [("city_e", "assets/world/city/E/f{n}.webp", BD0, "@along:end+0.75",
-          "from the lift-out over the avenue to the closing cut: the city, the old-town street, the 2017 study and the river of years")]
+# round 19: one camera with no cuts, so the render runs from the lift-out to the last frame (the closing turn to the cloud included);
+# re-rendered for the round 19 camera into a new folder (G), named by round(t x 30) as before
+_END = json.load(open(ROOT + 'video.json'))['duration']
+SHOTS = [("city_g", "assets/world/city/G/f{n}.webp", BD0, _END,
+          "from the lift-out over the avenue to the last frame: the city and its grid, the cloud's rain on the roofs, the old-town street, the 2017 study, the river of years and the turn back to the cloud")]
 for vf in ['scratch.video.json', 'video.json']:
     v = json.load(open(ROOT + vf))
+    v['assets'].pop('city_e', None)   # round 19: replaced by city_g (the round 18 camera's frames are not used)
     for aid, src, t0, t1, why in SHOTS:
         v['assets'][aid] = {"kind": "sequence", "src": src, "first": 0, "pad": 5, "count": 5000, "fps": 30,
                             "why": "the soft city rendered in Blender (tools/blender/soft_city.py) from the film camera, 1280x720, one frame per film frame, named by round(t x 30): " + why}

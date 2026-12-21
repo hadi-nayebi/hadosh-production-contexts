@@ -212,6 +212,15 @@ key(P_, "@question.how+2.6", OPEN, "glide", "dolly", r1(LT)); key(G_, "@question
 END = round(T("@question.meaning:end") + 4.0, 1)
 key(P_, END, add(OPEN, [(LT[i] - OPEN[i])*0.25 for i in range(3)]), "sine", "dolly"); key(G_, END, LT, "sine")
 P_.sort(key=lambda k: T(k[0])); G_.sort(key=lambda k: T(k[0]))
+# no stop-start (Hadi, Dec 21): every key where the move goes on in the same direction is passed through at speed (tools/author/camsmooth.py)
+import camsmooth
+# (the act 2 window walk keeps its rests: each comes where the truck along the row turns into a slow push at a window, while its words are written)
+_G2, _nG = camsmooth.smooth(G_); _Tg, _ = camsim.track(_G2); _P2, _nP = camsmooth.smooth(P_, _Tg)
+G_[:] = _G2; P_[:] = _P2
+cam['smooth_why'] = ("round 19: the engine eases each segment between two keys on its own, so with 'sine' the camera came to rest at every key, even mid-move "
+  "(move, stop, move). Keys where the move continues within 60 degrees are now passed through at matched speed: %d look keys and %d position keys "
+  "(those segments are written as one key a frame, sampled from a cubic Hermite easing); keys where a move ends or reverses keep their rest" % (_nG, _nP))
+print('camera smooth: continuing keys, look', _nG, 'position', _nP)
 cam['why'] = ("round 19: one camera, one continuous move from the first frame to the last, with no cuts (Hadi, Dec 21). It starts under the token "
   "cloud, pulls back as the cloud lights, goes under it for the tokens, wide for the growth, down to the windows people write from and up to "
   "the two volumes; descends with the rain to the shop windows and walks them; pulls back up the rain to the whole city (the plant and the "
