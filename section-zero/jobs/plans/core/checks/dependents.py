@@ -7,6 +7,8 @@ two places, while migration_acceptance's move case passed because it only checke
 
 A node D depends on target N when any of these hold (video-agnostic: reads only node shape, no ids):
   ref        D holds N's id as a reference value (any key except D's own `id`; "@<id>" anchors; {"$ref": id}).
+  copy       D draws the same asset or sits in the identical (non-full-frame) box anywhere in the unit/film files;
+             overlays coincident with a copy are dependents too.
   coincident D shares >= 2 track key times with N (|dt| <= TOL s), its time window overlaps N's, and its box covers
              or overlaps N's box (a full-frame overlay covers everything). That is a baked overlay or companion
              emphasis timed to N, so moving or retiming N alone leaves it behind.
@@ -49,6 +51,9 @@ def _num_window(n):
 def _box(n):
     b = n.get('box')
     return b if isinstance(b, list) and len(b) == 4 and all(isinstance(x, (int, float)) for x in b) else None
+
+def _fullframe(b, W=1280, H=720):
+    return b[0] <= 0 and b[1] <= 0 and b[0] + b[2] >= W and b[1] + b[3] >= H
 
 def _overlap(a, b):
     return a[0] < b[0] + b[2] and b[0] < a[0] + a[2] and a[1] < b[1] + b[3] and b[1] < a[1] + a[3]
@@ -102,6 +107,25 @@ def find(scenes, nid):
                 if tp != p: continue          # coincidence is judged inside the file that owns the node
                 c = _coincident(n, x)
                 if c: out.append({'id': x['id'], 'file': os.path.relpath(p, scenes), 'why': c}); break
+    # copies (scope correction 2026-12-21 01:30): the same picture drawn again anywhere in the unit or film, matched by
+    # asset id or identical box (u2-twice-token-b013/14/15/16 share one box; B016 is in another scene), and then the
+    # overlays coincident with each copy (u2-twice-pulse-b013/15). Editing one copy alone splits the picture.
+    tgt = [n for _, n in targets]
+    tasset = {n.get('asset') for n in tgt if isinstance(n.get('asset'), str)}
+    tbox = {tuple(_box(n)) for n in tgt if _box(n)}
+    copies = []
+    for p, d in docs.items():
+        for x in _nodes(d, []):
+            if x.get('id') == nid: continue
+            if (isinstance(x.get('asset'), str) and x['asset'] in tasset) or (_box(x) and tuple(_box(x)) in tbox
+                                                                              and not _fullframe(_box(x))):
+                why = 'copy: same asset ' + x['asset'] if x.get('asset') in tasset else f'copy: same box {_box(x)}'
+                out.append({'id': x['id'], 'file': os.path.relpath(p, scenes), 'why': why}); copies.append((p, x))
+    for cp, c in copies:
+        for x in _nodes(docs[cp], []):
+            if x.get('id') in (nid, c['id']): continue
+            co = _coincident(c, x)
+            if co: out.append({'id': x['id'], 'file': os.path.relpath(cp, scenes), 'why': f'overlay of copy {c["id"]}: ' + co})
     seen = set(); res = []
     for r in out:
         k = (r['id'], r['file'])

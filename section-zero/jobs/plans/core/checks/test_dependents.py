@@ -51,6 +51,22 @@ def both(o):
     if o['id'] == PUL: o.setdefault('offset', [40, 0])
 a = tree('both'); edit(a, both)
 chk('4 token + pulse moved together: pulse not left behind', not any(x['id'] == PUL for x in dep.left_behind(base, a, TOK)))
+# scope correction 01:30: the token is drawn 4x (b013/14/15/16, B016 in another scene) with 3 glow overlays
+ids = {x['id'] for x in f}
+chk('6 find(token b014) names copy b016 in another scene', 'u2-twice-token-b016' in ids)
+chk('6 find(token b014) names all copies b013/b015/b016', {'u2-twice-token-b013', 'u2-twice-token-b015', 'u2-twice-token-b016'} <= ids)
+chk('6 find(token b014) names the copies\' overlays pulse-b013/b015', {'u2-twice-pulse-b013', 'u2-twice-pulse-b015'} <= ids)
+a = tree('move'); edit(a, lambda o: o['id'] == TOK and o['box'].__setitem__(0, o['box'][0] + 40))
+chk('7 lone b014 move leaves copy b016 behind', any(x['id'] == 'u2-twice-token-b016' for x in dep.left_behind(base, a, TOK)))
+def every(o):
+    pass
+p2 = os.path.join(tree('all'), U); jj = json.load(open(p2))
+for x in dep._nodes(jj, []):
+    if x['id'].startswith('u2-twice-token-b01'): x['box'][0] += 40
+    if x['id'].startswith(('u2-twice-pulse-b01', 'u2-twice-link-b01')): x.setdefault('offset', [40, 0])
+json.dump(jj, open(p2, 'w'), indent=1)
+left = [x['id'] for x in dep.left_behind(base, os.path.dirname(os.path.dirname(p2)), TOK) if 'keyed override' not in x['why']]
+chk('8 all copies + overlays moved together: nothing left behind in the unit', not left, left)
 j = json.load(open(os.path.join(base, U)))
 others = [x for x in dep._nodes(j, []) if x['id'] not in (TOK, PUL) and not dep._key_times(x)]
 chk('5 an untimed unrelated node has no coincident dependents',

@@ -13,8 +13,9 @@ Every change is one row in the ledger or lock plan, filled in before anyone edit
 
 ## 2. Investigate, ≤5 min
 One worker, one row, read-only. It writes the exact field, old value and new value, then stops.
-Before writing them, the worker runs `checks/dependents.py <scenes> <node>` on every node the row changes. Each dependent it finds goes into the row with its own old and new value, or into a written reason that it stays. The check finds three kinds of dependent:
-- a baked overlay or companion that shares ≥2 key times and overlaps the node's box;
+Before writing them, the worker runs `checks/dependents.py <scenes> <node>` on every node the row changes. Each dependent it finds goes into the row with its own old and new value, or into a written reason that it stays. It searches the whole unit and film files, not just the beat and its neighbours. The check finds four kinds of dependent:
+- a copy of the same picture: same asset id or identical box anywhere, e.g. `u2-twice-token-b013/14/15/16`, where B016 is in U2-S3;
+- a baked overlay or companion that shares ≥2 key times and overlaps the box of the node or of any copy;
 - a `$ref`, `@anchor` or id-valued consumer;
 - an A/B override keyed by the node's id.
 
