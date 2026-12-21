@@ -576,6 +576,15 @@
    "count": 5000,
    "fps": 30,
    "why": "the soft city rendered in Blender (tools/blender/soft_city.py) from the film camera, 1280x720, one frame per film frame, named by round(t x 30): from the lift-out over the avenue to the closing cut: the city, the old-town street, the 2017 study and the river of years"
+  },
+  "city_e": {
+   "kind": "sequence",
+   "src": "assets/world/city/E/f{n}.webp",
+   "first": 0,
+   "pad": 5,
+   "count": 5000,
+   "fps": 30,
+   "why": "the soft city rendered in Blender (tools/blender/soft_city.py) from the film camera, 1280x720, one frame per film frame, named by round(t x 30): from the lift-out over the avenue to the closing cut: the city, the old-town street, the 2017 study and the river of years"
   }
  },
  "units": [

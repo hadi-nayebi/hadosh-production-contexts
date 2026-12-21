@@ -14,7 +14,7 @@ ROOT = '/home/claude/q4/wt/'
 # rendered city starts there (it is re-rendered from that time on the v6 camera; frames are named by film time, round(t x 30))
 import sys as _sys; _sys.path.insert(0, ROOT + "tools/author"); import camsim as _cs
 BD0 = round(_cs.resolve("@lang:end+0.45"), 3)
-SHOTS = [("city_d", "assets/world/city/D/f{n}.webp", BD0, "@along:end+0.75",
+SHOTS = [("city_e", "assets/world/city/E/f{n}.webp", BD0, "@along:end+0.75",
           "from the lift-out over the avenue to the closing cut: the city, the old-town street, the 2017 study and the river of years")]
 for vf in ['scratch.video.json', 'video.json']:
     v = json.load(open(ROOT + vf))
