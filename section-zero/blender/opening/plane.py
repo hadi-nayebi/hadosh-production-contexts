@@ -119,7 +119,7 @@ def snapshot(p,peak,number,local=False):
  small=pill(a,'0'+str(number),(-w+.317,ht,.006),.25,.17,INK,PAPER,'mono',sz=.096)
  for c in a.children_recursive:
   c.visible_shadow=False
- on(a,peak-20,15);off(a,peak+46,14)
+ on(a,peak-20,15);off(a,peak,1)
  flash=empty('Flash',(0,0,-4.6),cam)
  # The cream shutter sweeps in and out in six frames, revealing the same held view.
  light=h.emit('Paper white '+str(number),'#FFF6DC',1.1)

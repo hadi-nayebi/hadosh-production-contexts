@@ -30,6 +30,7 @@ def prior(s):
         o=bpy.data.objects[nm]
         if 'coordinates' in nm:off(o,8,1)
         elif nm=='B035 | Tether':scl(o,(23,tuple(o.scale)),(47,0))
+        elif nm=='Leader | carrack':fade(o,3,19)
         elif 'Leader' in nm:off(o,23,24)
         elif 'Grid' in nm:scl(o,(53,1),(88,(1,.19,.05)),(94,0))
         else:off(o,75,17)
@@ -66,10 +67,6 @@ WORD=dict(longship=(-.77,1.125),kayak=(-1.22,.741),canoe=(-1.501,.414),
           speedboat=(.852,1.175),trireme=(.838,-.409),carrack=(1.415,.871),
           galleon=(1.855,.442),yacht=(2.014,.102),hovercraft=(1.866,-.282),
           houseboat=(.423,-1.016),cutter=(.944,-.71))
-FOLD=dict(longship=(-1.932,.893),kayak=(-1.932,.57),canoe=(-1.932,.247),
-          coracle=(-1.932,-.076),runabout=(-1.932,-.399),
-          trireme=(2.219,1.00),carrack=(2.464,.689),galleon=(2.408,.378),
-          yacht=(2.408,.067),hovercraft=(2.408,-.244))
 def projected(x,y,z):
     w=D/(D+C*y-S*(z-1.30))
     return Vector((x*w,(S*y+C*(z-1.3))*w))
@@ -147,6 +144,17 @@ def depth_witness(p,k):
         key(line,'scale',f,(max(.00001,gauge),max(.00001,gauge),max(.00001,v)),'LINEAR')
     scl(line,(start+48,0))
 
+def depth_width(k,frame):
+    """Only the transverse dimensions change. World coordinates remain data."""
+    x,y=XY[k]
+    dz=at(frame,k)-lattice.lift(frame)
+    facing=Vector((x,y,dz)).normalized().dot(Vector((0.,-C,S)))
+    # Ease in with the third coordinate. The high, receding longship is
+    # thin, while a low, approaching houseboat is thick.
+    amount=speedstudy.eased(frame,492,585)
+    gain=amount*facing*(.46 if facing>0 else .34)
+    return 1.+gain,1.+.52*gain
+
 def liftword(p,k):
     a,b,c,dot,word=stem(p,k)
     dress(k)
@@ -161,42 +169,46 @@ def liftword(p,k):
     orig=word.location.copy()
     end=position(*WORD[k],.738)
     start=Vector((0,0,0))
-    if k!='cutter':
+    if not active:
+        # Fade at the inherited position. Reposition only while invisible.
+        back=564+15*(CLIMB.index(k)//3)
+        if k!='cutter':
+            fade(word,3,19)
+            for attr in ('location','rotation_euler','scale'):
+                key(word,attr,1,tuple(getattr(word,attr)),'CONSTANT')
+        key(word,'location',21,end,'CONSTANT')
+        key(word,'rotation_euler',21,(lattice.VIEW,0,0),'CONSTANT')
+        key(word,'scale',21,(1e-5,)*3,'CONSTANT')
+        key(word,'scale',back,(.774,)*3,'CONSTANT')
+        fade(word,back,back+14,enter=True)
+    else:
         frames=list(range(1,98,4))+[97]
-        if active:
-            frames+=list(range(128,191,2))+list(range(213,261,2))+[240]+list(range(264,303,2))+list(range(330,369,2))
+        frames+=list(range(128,191,2))+list(range(203,261,2))+[240]+list(range(264,303,2))+list(range(330,369,2))
         if k=='houseboat':frames+=list(range(98,129,2))+[128,490]+list(range(492,517,2))
         for f in sorted(set(frames)):
             u=move.ease(min(1,(f-1)/96))
-            slide=speedstudy.eased(f,11 if k=='carrack' else 31 if k=='trireme' else 16,78 if not active else 87)
-            if active:
-                sx=1.597
-                sy=projected(x,y,at(f,k))[1]
-                if k=='speedboat':sy+=.180*(1-speedstudy.eased(f,213,240))
-                else:
-                    sx=-.704+2.301*speedstudy.eased(f,218,256)
-                    sy-=(.165+.211*speedstudy.eased(f,152,190))*(1-speedstudy.eased(f,260,287))
-                sy=max(-1.244,sy)
-            else:sx,sy=FOLD[k]
-            q=.755 if active else .678
+            slide=speedstudy.eased(f,16,87)
+            sx=1.597
+            sy=projected(x,y,at(f,k))[1]
+            if k=='speedboat':sy+=.180*(1-speedstudy.eased(f,213,240))
+            else:
+                sx=-.23+1.10*speedstudy.eased(f,203,253)
+                sy-=.376
+            sy=max(-1.244 if k=='speedboat' else -1.566,sy)
+            q=.755
             start=position(sx,sy,.745)
-            # Bring the name in front of the nearest grid thread along its
-            # camera ray. The projected position and size stay unchanged.
             zfac=1.
             if k=='houseboat':
-                zfac-=.30*speedstudy.eased(f,97,128)*(1-speedstudy.eased(f,490,516))
+                zfac-=.30*speedstudy.eased(f,55,97)*(1-speedstudy.eased(f,490,516))
                 eye=Vector((0,-D*C,move.TARGET[2]+D*S))
                 start=eye+(start-eye)*zfac
             key(word,'location',f,orig.lerp(start,slide),'LINEAR')
             key(word,'rotation_euler',f,(.457+(lattice.VIEW-.457)*u,0,0),'LINEAR')
             key(word,'scale',f,((1+slide*(q-1))*zfac,)*3,'LINEAR')
-        if k=='trireme':
-            loc(word,(500,start),(540,position(1.310,.575,.745)),(575,position(.803,.006,.745)),(610,end))
-        else:loc(word,(516,start),(603,end))
+        loc(word,(516,start),(603,end))
         scl(word,(516,q),(603,.774))
-    else:
-        word.location=end;word.rotation_euler.x=lattice.VIEW;scl(word,(departure(k)+6,0),(departure(k)+26,.774))
     frames=[1,36,66,97]+list(range(128,191,2))+[213,240,264,302,330,368,517,616]
+    frames+=list(range(492,618,4))+[585,616]
     if active:frames+=list(range(213,241,2))+list(range(264,303,2))+list(range(330,369,2))
     else:frames+=list(range(departure(k),departure(k)+33))
     for f in sorted(set(frames)):
@@ -209,7 +221,9 @@ def liftword(p,k):
         length=Vector((x,y,z-origin)).length
         key(a,'location',f,(0,0,origin),'LINEAR')
         key(a,'rotation_euler',f,(0,-atan2(z-origin,hypot(x,y)),atan2(y,x)),'LINEAR')
-        key(b,'scale',f,(length-.091,1,1),'LINEAR')
+        width,head=depth_width(k,f)
+        key(b,'scale',f,(length-.091,width,width),'LINEAR')
+        key(c,'scale',f,(1.,head,head),'LINEAR')
         key(c,'location',f,(length-.096,0,0),'LINEAR')
         key(dot,'location',f,(x,y,z-.005),'LINEAR')
         key(dot,'rotation_euler',f,(lattice.VIEW*speedstudy.eased(f,23,96),0,0),'LINEAR')
@@ -222,12 +236,15 @@ def liftword(p,k):
         endp=position(tip.x+t*dx,tip.y+t*dy,.751)
         arm=empty('B039 | Fine leader '+k,a0,p)
         rod(arm,'Filament | '+k,(0,0,0),endp-a0,.004,bpy.data.materials['Map | '+k+' | line']).visible_shadow=False
-        on(arm,612 if k=='cutter' else 597,12)
+        if active:on(arm,597,12)
+        else:fade(arm,back,back+14,enter=True)
     if k=='cutter':on(a,departure(k)-25,25)
-    if k not in ('houseboat','cutter'):
-        scl(b,(901,(length-.091,1,1)),(940,(length-.091,.78,.78)))
-    else:
-        scl(b,(901,(length-.091,1,1)),(940,(length-.091,1.41,1.41)))
+    # Do not pulse the depth cue at the shutter. Later, focus changes
+    # the width within each class, without making the far rays vanish.
+    width,head=depth_width(k,616)
+    highlight=k in ('houseboat','cutter')
+    selected=min(1.63,1.28*width) if highlight else max(.64,.84*width)
+    scl(b,(901,(length-.091,width,width)),(940,(length-.091,selected,selected)))
 
 
 def lesson(p):
@@ -239,10 +256,6 @@ def lesson(p):
 def reserve_lanes(s):
     """One smooth detour per crossing on the way to the resting positions."""
     lanes={
-        'galleon':[(10,0,0),(21,0,11),(39,0,11),(49,0,0)],
-        'trireme':[(40,0,0),(60,0,-44),(65,0,-44),(78,0,0),
-                   (313,0,0),(350,32,0),(496,32,0),(513,25,6),(526,0,6),(540,0,0)],
-        'carrack':[(493,0,0),(513,0,18),(526,0,18),(547,0,0)],
         'speedboat':[(24,0,0),(43,0,-15),(47,0,-15),(64,105,-15),(70,100,-10),
                      (96,26,0),(128,32,0),(155,6,16),(217,6,16),(240,0,0),
                      (321,0,0),(350,-12,0),(492,-12,0),(511,-12,-12),(518,-12,-12),(530,0,0)]}

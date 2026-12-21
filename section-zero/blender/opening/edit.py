@@ -7,12 +7,12 @@ from pathlib import Path
 import bpy, hashlib, os
 
 root = Path(os.getenv('OPENING_DIR', str(Path(__file__).resolve().parent))).resolve()
-out = root/'Direction-Opening-R3.blend'
+out = root/'Direction-Opening-R4.blend'
 rows = [
     ('Direction-01-R3.mp4', 1290, 'Workshop'),
-    ('Direction-02-R3.mp4', 2782, 'One number'),
-    ('Direction-03-R3.mp4', 4145, 'Plane and direction'),
-    ('Direction-04-R3.mp4', 1908, 'A third number'),
+    ('Direction-02-R4.mp4', 2782, 'One number'),
+    ('Direction-03-R4.mp4', 4145, 'Plane and direction'),
+    ('Direction-04-R4.mp4', 1908, 'A third number'),
 ]
 s = bpy.context.scene
 s.name = 'Direction • Opening'
@@ -35,7 +35,7 @@ s.view_settings.exposure, s.view_settings.gamma = 0, 1
 s.sequencer_colorspace_settings.name = 'sRGB'
 s.sync_mode = 'AUDIO_SYNC'
 s.use_audio = s.use_audio_scrub = True
-s["Cut"] = "R3 review"
+s["Cut"] = "R4 review"
 s['Playback rate'] = '30 fps'
 s['Master audio rate'] = '48000 Hz'
 txt = bpy.data.texts.new('START HERE • Direction')

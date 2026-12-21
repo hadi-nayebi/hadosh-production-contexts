@@ -210,20 +210,6 @@ def _lighting(features,palette,chips,pointers):
 
 def _memory(p):
  plane.snapshot(p,2976,1)
- # A small print of the direction pattern travels into the left margin.
- cam=bpy.context.scene.camera
- card=empty('B033 | Saved directions',(-1.916,.846,-4.8),cam)
- plate(card,'Photo | paper',(0,0,0),.737,.426,'#FFF9D5',.007,.007)
- plate(card,'Photo | film',(0,.016,.006),.666,.342,'#E4C99A',.003,.003)
- for k,(x,y) in XY.items():
-  rod(card,'Photo | '+k,(0,.016,.013),(x*.18,y*.143+.016,.013),.0036,DARK)
-  pin(card,(x*.18,y*.143+.016,.015),.011,GREEN,.004)
- pin(card,(0,.016,.017),.019,INK,.003)
- for c in card.children_recursive:c.visible_shadow=False
- loc(card,(2981,(-1.930,.577,-4.8)),(3013,(-2.040,.788,-4.8)),(3029,(-2.040,.799,-4.8)),(3066,(-2.294,1.245,-4.8)))
- scl(card,(2980,0),(2990,1.02),(3013,.89),(3031,.89),(3066,0))
- key(card,'rotation_euler',2980,(0,0,0))
- key(card,'rotation_euler',3013,(0,0,.094))
 
 def _compare(p):
  for k,t,x,y in [('houseboat',3273,-.293,-.652),('speedboat',3301,.664,-.747)]:

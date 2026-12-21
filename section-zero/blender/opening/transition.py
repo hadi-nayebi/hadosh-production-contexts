@@ -42,36 +42,44 @@ def slot(p):
  off(pair,177,16)
 
 def lift(p):
+ import keel
  shelf=placement.handoff(p)
+ prints=[]
+ start,end=keel.FIRST,keel.LAST
  for j,k in enumerate(revision.NAMES):
-  t=129+4*j
   root=bpy.data.objects['Rank | print '+k]
+  prints.append(root)
   x,y,z=root.location
-  # Hinge the bottom edge of the print up to the upright profile.
-  # Rotate through 90 degrees relative to the tray. Rolling farther
-  # makes the old print disappear edge-on to the moving lens.
-  loc(root,(86,(x,y,z)),(t,(x,.068,.162)))
+  # Allow for the .018 paper stock. The ink ends at the keel's centreline.
+  loc(root,(86,(x,y,z)),(start,(x,.086,.162)))
   key(root,'rotation_euler',87,(0,0,0))
-  key(root,'rotation_euler',t,(pi/2,0,0))
-  scl(root,(t,1),(t+1,0))
+  key(root,'rotation_euler',start,(pi/2,0,0))
+  # The canoe drawing has a taller rim. Bring it gently down to the
+  # physical profile so there is only one gunwale during the dissolve.
+  art=next(o for o in root.children if o.name.startswith('Sticker | '))
+  height={'canoe':.1085,'yacht':.2823,'galleon':.5501}[k]
+  target=(placement.WIDTH[k]/art['art_width'],height/art['art_height'],1)
+  scl(root,(103,1),(start+8,target),(end,target),(end+1,0))
   boat=shelf[k]
-  # The keel stays put. Reveal beam, never crush the hull height.
   xx=placement.FIRST[k]
-  loc(boat,(t+1,(xx,0,0)),(194,(xx,0,0)))
-  scl(boat,(t,0),(t+1,1),(194,1),(195,0))
+  loc(boat,(start,(xx,0,0)),(194,(xx,0,0)))
+  scl(boat,(start-1,0),(start,1),(194,1),(195,0))
   physical=next(o for o in boat.children_recursive if o.name.startswith('Model | '))
   yaw=physical.rotation_euler.z
-  key(physical,'rotation_euler',t+1,(0,0,0))
-  key(physical,'rotation_euler',t+31,(0,0,yaw))
-  scl(physical,(t+1,(1,.084,1)),(t+28,1))
+  key(physical,'rotation_euler',start+12,(0,0,0))
+  key(physical,'rotation_euler',165+2*j,(0,0,yaw))
+  scl(physical,(start+8,(1,.215,1)),(161+2*j,1))
   for o in boat.children_recursive:
    if o.name.startswith(('B022 | Stud','Porcelain pin')):
     home=o.scale.copy()
-    scl(o,(t,0),(t+13,home))
+    scl(o,(start+3,0),(end,home))
   a=bpy.data.objects['Ordinal | '+k+' plaque']
   off(a,73+j*3,17)
  for name in ['B017 | Era ticket','B020 | Other words','B020 | Era bookmark','B020 | Keep size']:
   a=bpy.data.objects[name];off(a,72,20)
+
+ if bpy.context.scene.get('unit')==3:
+  keel.compose(bpy.context.scene,prints,shelf.values())
 
 def continue_rule(p):
  # The groove travels to the horizontal center before the equally registered grid opens.
@@ -103,13 +111,10 @@ def build(s):
   maproom.build(s,features)
 
 def check_lift(s):
- # A model is placed in tray space, while the print starts in local label space.
- # Check the world-space center on both sides of each change of representation.
- for j,k in enumerate(revision.NAMES):
-  t=129+4*j
-  s.frame_set(t)
-  at=bpy.data.objects['Rank | print '+k].matrix_world.translation.x
-  for frame in (t+1,t+15,194):
-   s.frame_set(frame)
-   x=bpy.data.objects['B021 | Shelf '+k].matrix_world.translation.x
-   assert abs(at-x)<1.e-4,(frame,k,at,x)
+ import keel
+ for frame in range(keel.FIRST,keel.LAST+1):
+  s.frame_set(frame)
+  for k in revision.NAMES:
+   ink=bpy.data.objects['Rank | print '+k].matrix_world @ Vector((0,0,.018))
+   hull=bpy.data.objects['Model | '+k].matrix_world @ Vector((0,0,.006))
+   assert (ink-hull).length<1.e-4,(frame,k,ink,hull)

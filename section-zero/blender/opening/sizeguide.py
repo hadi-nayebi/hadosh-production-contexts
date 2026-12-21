@@ -1,6 +1,7 @@
 """The physical size guide replaces arbitrary numeric labels with a single path."""
 from motifs import *
 
+TRAVEL=[(1951,1.30),(1998,.85),(2036,.85),(2078,1.49),(2110,1.49),(2152,1.30)]
 STOPS=(-1.30,0.,1.30)
 Y=-.220
 BRASS='#EAA749'
@@ -103,8 +104,7 @@ def _wings(parent,slider):
 
 def _carriage(parent,slider,wings):
  # The paired plaque has these same keys in tray coordinates.
- poses=[(1951,1.30),(1998,.85),(2036,.85),(2078,1.49),(2110,1.49),(2152,1.30)]
- loc(slider,*[(f,(x,Y,0)) for f,x in poses])
+ loc(slider,*[(f,(x,Y,0)) for f,x in TRAVEL])
  spring=empty('B018 | Carriage jaw',(0,.072,.102),slider)
  plate(spring,'Carriage | stem',(0,.071,.003),.046,.136,RUSSET,.015,.005)
  plate(spring,'Carriage | stem inset',(0,.065,.007),.025,.115,BRASS,.009,.003)

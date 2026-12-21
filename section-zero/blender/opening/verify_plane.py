@@ -45,3 +45,33 @@ for frame in (169,395,945,1160,1314):
  s.frame_set(frame)
  assert abs(90-math.degrees(s.camera.rotation_euler[0])-30)<0.001,frame
 assert minima and min(v[0] for v in minima.values())>=3.9
+
+# Both representations must be present in their respective views for every
+# transition frame, with the same projected keel, a common clock and no pop.
+paper=s.view_layers['Paper profile']
+hull=s.view_layers['Solid hull']
+mix=s.node_tree.nodes['Crossfade']
+assert paper.use and hull.use
+assert [mix.inputs[i].links[0].from_node.layer for i in (1,2)]==[paper.name,hull.name]
+for obj in s.objects:
+ role=obj.get('crossfade_view')
+ if not role:continue
+ assert (obj.name in paper.objects)==(role=='paper'),obj.name
+ assert (obj.name in hull.objects)==(role=='hull'),obj.name
+samples=[]
+for frame in range(125,148):
+ s.frame_set(frame)
+ u=max(0,min(1,(frame-126)/20))
+ weight=mix.inputs[0].default_value
+ samples.append(weight)
+ assert abs(weight-u*u*(3-2*u))<.00001,(frame,weight)
+ if not 126<=frame<=146:continue
+ for k in ('canoe','yacht','galleon'):
+  mark=s.objects['Rank | print '+k]
+  model=s.objects['Model | '+k]
+  assert mark.matrix_world.to_scale().x>.94 and model.matrix_world.to_scale().x>.94
+  ink=mark.matrix_world @ mathutils.Vector((0,0,.018))
+  keel=model.matrix_world @ mathutils.Vector((0,0,.006))
+  assert (ink-keel).length<1.e-4,(frame,k,ink,keel)
+assert all(0.<d<.075 for d in np.diff(samples[1:-1]))
+print('Crossfade f126–146: all 63 paired keels registered. Max per-frame change',max(np.diff(samples)))

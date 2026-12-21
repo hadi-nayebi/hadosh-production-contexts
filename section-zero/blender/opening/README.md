@@ -15,7 +15,15 @@ Keep the sibling folders **opening** and **unit-01** together. Open [Direction-P
 | 3 · Size and history | 4,073–8,217 | [Picture-03.blend](Picture-03.blend) | The line opens into a plane. Twelve directions meet at one origin. |
 | 4 · Speed and purpose | 8,218–10,125 | [Picture-04.blend](Picture-04.blend) | The fleet lifts off the plane. The camera enters the computer and stops on the first light. |
 
-The timeline spans 5 minutes 37.5 seconds. Chapter 1 uses a [separate workshop study](workshop/). The [approved V3](../unit-01/) remains available. Its last frame is in motion. The next scene picks up at the unused camera key immediately after the cut. The two photographs in the story are cues B033 and B040. To see the compositions after each flash, open Unit 3 at frame 3018 and Unit 4 at frame 730. The crossing is B048. The next lesson begins after this timeline.
+The timeline spans 5 minutes 37.5 seconds. Chapter 1 uses a [separate workshop study](workshop/). The [approved V3](../unit-01/) remains available. Its last frame is in motion. The next scene picks up at the unused camera key immediately after the cut. The two photographs in the story are cues B033 and B040. Each uses the complete last clear frame before the shutter. The packed photographs are independent of the live map. To see the compositions after each flash, open Unit 3 at frame 3018 and Unit 4 at frame 730. The crossing is B048. The next lesson begins after this timeline.
+
+## What to watch
+
+- During the trade, the galleon name stays larger relative to its sticker. During the size demonstration, the sticker, name, date clip and brass slider follow the same horizontal positions.
+- At Unit 3 frames 126–146 the camera sees a mix of two complete views. The paper and hull share a keel position throughout the dissolve. The composited F12 view shows the blend.
+- At Unit 4 frames 3–19 ten background names fade at their original positions. During the lift, both comparison names remain. As speed is added, the other names return in small groups beside their own tips from frames 564–623.
+- A shaft that points toward the camera thickens. A receding shaft narrows. The camera-facing component controls the shaft radius, independent of the height that encodes speed. The width holds across the photograph and all tips stay put.
+- The fourth slot stays open from frame 1597. The camera carries the register out of view on its way into the screen.
 
 ## Follow a comparison
 
@@ -47,17 +55,21 @@ Compare with the same three frames of Picture-03.blend. Frames 830 and 861 shoul
 
 ## Rebuild from source
 
-The saved scenes are ready to edit. Run the following in a fresh copy of this folder to regenerate them. This overwrites the generated pictures and linked timeline. Keep hand edits in separate files.
+The saved scenes are ready to edit. Before rebuilding from source, run the camera cache commands in Render paths through chamber.py and keep CACHE set in the same shell. The exposure step below packs the fully rendered shutter frames. Run the following in a fresh copy of this folder to regenerate them. This overwrites the generated pictures and linked timeline. Keep hand edits in separate files.
 
 ```sh
 for unit in 2 3 4; do
   UNIT=$unit blender -b ../unit-01/Atelier.blend --python-exit-code 1 -P build.py
 done
+for unit in 3 4; do
+  blender -b Picture-0$unit.blend --python-exit-code 1 -P exposure.py
+  blender -b Picture-0$unit.blend --python-exit-code 1 -P verify_print.py
+done
 blender -b --factory-startup --app-template Video_Editing --python-exit-code 1 -P public_edit.py
 blender -b Direction-Picture.blend --python-exit-code 1 -P verify_opening.py
 blender -b Picture-02.blend --python-exit-code 1 -P verify_tray.py
 blender -b Picture-03.blend --python-exit-code 1 -P verify_plane.py
-blender -b Picture-04.blend --python-exit-code 1 -P verify_labels.py
+blender -b Picture-04.blend --python-exit-code 1 -P verify_labels.py -P verify_slot.py -P check_depth.py -- depthref.json
 ```
 
 The checks cover the workshop file, all four scene links, the frame index and projected label clearance during the lift and comparisons. The cue sheets in sound/ are build inputs. Blender can open and render the saved scenes without running a script.
@@ -84,6 +96,8 @@ for unit in 2 3 4; do
   blender -b Picture-0$unit.blend --python-exit-code 1 -P film.py
 done
 ```
+
+A map, camera or lighting edit that changes a shutter frame also changes its photo. Run exposure.py and verify_print.py on the affected silent picture before exporting it again. The check compares the packed photo with the capture, then compares the image on the card at three frames with a 256 × 144 area reduction. The commands above use the accelerated tabletop render. Native Cycles will keep displaying the same packed photograph.
 
 With this cache, set LO, HI and OUT for a shorter test. For example, `LO=831 HI=860 OUT=yacht.mp4 blender -b Yacht-study.blend --python-exit-code 1 -P film.py` uses the study made above. Refresh the workshop views if the camera, lights or set change.
 

@@ -19,7 +19,7 @@ def load():
         subprocess.run(['g++','-std=c++17','-O3','-ffast-math','-fPIC','-shared','-march=native',str(src),'-lz','-o',str(tmp)],check=True)
         tmp.replace(dest)
     L=ct.CDLL(str(dest)); V,I,F=ct.c_void_p,ct.c_int,ct.c_float
-    for name,ret,params in [('make',V,[I,I,F]),('bgdata',None,[V,V]),('geometry',None,[V,V,I,V,I]),('draw',V,[V,V,V,V,V,F]),('savepng',I,[V,ct.c_char_p]),('destroy',None,[V]),('dissolve',V,[V,V,V])]:
+    for name,ret,params in [('make',V,[I,I,F]),('bgdata',None,[V,V]),('setprint',None,[V,I,I,I,V]),('geometry',None,[V,V,I,V,I]),('draw',V,[V,V,V,V,V,F]),('savepng',I,[V,ct.c_char_p]),('destroy',None,[V]),('dissolve',V,[V,V,V]),('crossfade',V,[V,V,F])]:
         fn=getattr(L,name);fn.argtypes=params;fn.restype=ret
     _lib=L
     return L
@@ -62,7 +62,22 @@ class Renderer:
                 self.lib.geometry(self.ptr,xyz.ctypes.data,nv,faces.ctypes.data,nt)
                 self.actors.append(obj)
             finally:ev.to_mesh_clear()
+        prints=[(j,m) for j,(m,*_) in enumerate(self.materials) if m and 'print_size' in m]
+        if prints:
+            assert len(prints)==1
+            j,m=prints[0]
+            w,h=m['print_size']
+            data=m.node_tree.nodes['Exposure'].image.packed_file.data
+            pixels=subprocess.check_output(['ffmpeg','-nostdin','-v','error','-threads','1','-i','pipe:0',
+                '-vf',f'scale={w}:{h}:flags=area','-pix_fmt','rgb24','-f','rawvideo','-'],input=data)
+            assert len(pixels)==w*h*3
+            self.lib.setprint(self.ptr,j,w,h,pixels)
         self.fade_ids=[(j,o) for j,o in enumerate(self.actors) if o.get('dissolves')]
+        self.cross=None
+        if scene.use_nodes and scene.node_tree.nodes.get('Crossfade'):
+            self.cross=scene.node_tree.nodes['Crossfade'].inputs[0]
+            self.paper=[j for j,o in enumerate(self.actors) if o.get('crossfade_view')=='paper']
+            self.hull=[j for j,o in enumerate(self.actors) if o.get('crossfade_view')=='hull']
         self.coverage=np.ones(len(self.actors),dtype='f4')
         self.xf=np.empty((len(self.actors),4,4),dtype='f4')
         self.mat=np.empty((len(self.materials),6),dtype='f4')
@@ -105,7 +120,17 @@ class Renderer:
             self.coverage[idx]=alpha
             if alpha<=.000001:self.xf[idx,3,3]=0
             elif alpha<.999999 and self.xf[idx,3,3]>0:partial=True
+        alternate=None
+        if self.cross is not None:
+            t=self.cross.default_value
+            if 0.<t<1.:
+                alternate=self.xf.copy()
+                alternate[self.paper,3,3]=0
+            self.xf[self.paper if t>=1. else self.hull,3,3]=0
         out=self.lib.draw(self.ptr,self.xf.ctypes.data,vp.ctypes.data,self.mat.ctypes.data,eye.ctypes.data,cam.data.clip_start)
+        if alternate is not None:
+            assert not partial
+            out=self.lib.crossfade(self.ptr,alternate.ctypes.data,t)
         if partial:out=self.lib.dissolve(self.ptr,self.xf.ctypes.data,self.coverage.ctypes.data)
         if outputfile is None:return ct.string_at(out,self.N)
         if self.lib.savepng(self.ptr,os.fsencode(outputfile)):raise OSError(outputfile)

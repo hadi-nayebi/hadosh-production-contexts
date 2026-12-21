@@ -13,7 +13,7 @@ def rectangle(objects,view):
     points=[]
     for o in objects:
         if o.type not in {"MESH","FONT","CURVE"}:continue
-        if o.hide_render or o.matrix_world.to_scale().length_squared<1e-6:continue
+        if o.get('background') or o.hide_render or o.matrix_world.to_scale().length_squared<1e-6:continue
         matrix=view@o.matrix_world
         for p in o.bound_box:
             q=matrix@Vector((*p,1))
@@ -29,6 +29,9 @@ for f in range(1,1789):
     s.frame_set(f)
     view=s.camera.calc_matrix_camera(bpy.context.evaluated_depsgraph_get(),x=1280,y=720)@s.camera.matrix_world.normalized().inverted()
     boxes={name:r for name,obs in targets.items() if (r:=rectangle(obs,view))}
+    names={n[7:] for n in boxes if n.startswith('Word | ')}
+    if 20<=f<=564:assert names=={'houseboat','speedboat'},(f,names)
+    if 623<=f<=901:assert len(names)==13,(f,names)
     for name,r in boxes.items():
         assert min(r[0],r[2],1280-r[1],720-r[3])>=2,(f,name,r)
     for (first,a),(second,b) in itertools.combinations(boxes.items(),2):

@@ -70,11 +70,12 @@ def bracket(parent):
     rig.scale=(1-depth/DIST,)*3
     rack=empty('Coordinate register',(0,0,0),rig)
     on(rack,1315,19)
-    off(rack,1769,14)
+    # Leave with the camera as a single 4-slot register.
+    off(rack,1848,1)
     enamel=plate(rack,'Coordinate ink',(0,0,.006),2.25,.304,INK,.061,.022)
-    scl(enamel,(1580,1),(1596,(1.18,1,1)),(1622,(1.18,1,1)),(1636,1))
+    scl(enamel,(1580,1),(1596,(1.18,1,1)))
     row=empty('B046 | Make room',(0,0,.023),rack)
-    loc(row,(1580,(0,0,.023)),(1596,(-.20,0,.023)),(1622,(-.20,0,.023)),(1636,(0,0,.023)))
+    loc(row,(1580,(0,0,.023)),(1596,(-.20,0,.023)))
     for x,char in [(-.469,','),(.347,',')]:
         typ(row,char,(x,0,.005),.14,HONEY,'mono')
     for i,(x,title,width,start,stop) in enumerate([
@@ -82,19 +83,20 @@ def bracket(parent):
         (.654,'SPEED',.486,1454,1512)]):
         typ(row,title,(x,0,.006),.141,PAPER,'label',width)
         emphasis=empty('B045 | '+title,(x,-.105,.008),row)
-        rod(emphasis,'Indicator | '+title,(-width*.46,0,0),(width*.46,0,0),.013,h.emit('Cue | '+title,CUE[title][0]))
+        half_width=width*(.37 if title=='SPEED' else .46)
+        rod(emphasis,'Indicator | '+title,(-half_width,0,0),(half_width,0,0),.013,h.emit('Cue | '+title,CUE[title][0]))
         on(emphasis,start,8)
         off(emphasis,stop-7,7)
         on(emphasis,1746+i*6,7)
     for side in (-1,1):
         arm=empty('Register jaw',(side*1.001,0,.025),rack)
         stroke(arm,'Bracket',[(-.049*side,.092,0),(0,.092,0),(0,-.092,0),(-.049*side,-.092,0)],.009,HONEY)
-        loc(arm,*[(t,(x*side,0,.025)) for t,x in [(1580,1.001),(1596,1.201),(1622,1.201),(1636,1.001)]])
+        loc(arm,*[(t,(x*side,0,.025)) for t,x in [(1580,1.001),(1596,1.201)]])
     last=empty('B046 | A fourth value',(.869,0,.026),rack)
     typ(last,',',(-.163,0,.005),.14,HONEY,'mono')
     typ(last,'?',(.064,0,.005),.17,'#FFAD40','label')
     on(last,1587,10)
-    off(last,1621,9)
+
 
 
 def stroke_arrow(study,d,colour,when,shade):

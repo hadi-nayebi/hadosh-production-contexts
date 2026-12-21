@@ -22,7 +22,7 @@ inline float mul(const float *m,V a){return m[0]*a.x+m[1]*a.y+m[2]*a.z+m[3];}
 struct Face {int a,b,c,m;};
 struct Mesh {vector<V> xyz;vector<Face> f;};
 struct Material {V fill,direct;};
-struct Pt {V p; float x,y,iz,w,shx,shy,chw;};
+struct Pt {V p; float x,y,iz,w,shx,shy,chw,tu=0,tv=0;};
 struct Pixel {V shade;};
 static inline float fmin3(float x,float y,float z){return min(x,min(y,z));}
 static inline float fmax3(float x,float y,float z){return max(x,max(y,z));}
@@ -35,7 +35,12 @@ struct Renderer {
  vector<Pt> pts;
  vector<B> out,original,dirty;
  int tiles;
- vector<V> bg;
+ vector<V> bg,texture;
+ int printed=-1,tw=0,th=0;
+ void setprint(int mat,int sw,int sh,const B *p) {
+   printed=mat;tw=sw;th=sh;texture.resize(tw*th);
+   for(auto &v:texture){v={inv[p[0]],inv[p[1]],inv[p[2]]};p+=3;}
+ }
  B lut[16385]; float inv[256];
  const float *vp;
  const Material *mats;
@@ -122,7 +127,13 @@ struct Renderer {
              if(d>bias)amount=0.f;
            }
          }
-         colors[i].shade=fill+direct*amount;
+         if(mat==printed){
+           // Camera-parallel UV card. Its source is already downsampled
+           // to the displayed size, so this sample preserves every texel.
+           float tx=a.tu+u*(b.tu-a.tu)+v*(c.tu-a.tu);
+           float ty=a.tv+u*(b.tv-a.tv)+v*(c.tv-a.tv);
+           colors[i].shade=texture[clamp(int(ty*th),0,th-1)*tw+clamp(int(tx*tw),0,tw-1)];
+         }else colors[i].shade=fill+direct*amount;
        }
      }
    }
@@ -152,6 +163,10 @@ struct Renderer {
      count+=mesh.xyz.size();
      for(size_t k=0;k<mesh.xyz.size();k++){
        V p=mesh.xyz[k];base[k]=project({mul(a,p),mul(a+4,p),mul(a+8,p)});
+     }
+     if(printed>=0 && mesh.xyz.size()==4 && mesh.f.front().m==printed){
+       base[1].tu=base[2].tu=1.f;
+       base[0].tv=base[1].tv=1.f;
      }
      if(a[15]>1.5f)continue;
      for(auto &f:mesh.f)triangle<false>(base[f.a],base[f.b],base[f.c],f.m);
@@ -228,16 +243,21 @@ extern "C" {
 
 // One coverage per assembly. Merge the clean and occupied passes in linear
 // light, after resolving the individual shadow and surface contributions.
+extern "C" const B* crossfade(Renderer*r,const float *other,float t) {
+ vector<B> first(r->out);
+ r->process(other);r->resolve();
+ for(size_t j=0;j<first.size();j++)if(first[j]!=r->out[j])
+  r->out[j]=r->srgb(r->inv[first[j]]*(1.f-t)+r->inv[r->out[j]]*t);
+ return r->out.data();
+}
+
 extern "C" const B* dissolve(Renderer*r, const float *trans, const float*coverage) {
- const B*active=r->out.data();
- vector<B> full(active,active+r->out.size());
  vector<float> clean(trans,trans+16*r->m.size());
  float mix=1.f;
  for(size_t i=0;i<r->m.size();i++)if(coverage[i]<.999999f && clean[i*16+15]>0.f){
   clean[i*16+15]=0;mix=coverage[i];
  }
- r->process(clean.data());r->resolve();
- for(size_t j=0;j<full.size();j++)if(full[j]!=r->out[j])
-  r->out[j]=r->srgb(r->inv[full[j]]*mix+r->inv[r->out[j]]*(1.f-mix));
- return r->out.data();
+ return crossfade(r,clean.data(),1.f-mix);
 }
+
+extern "C" void setprint(Renderer*r,int mat,int w,int h,const B *p){r->setprint(mat,w,h,p);}

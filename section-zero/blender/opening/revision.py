@@ -1,4 +1,4 @@
-"""Unit 2, third cut. All events use local frames from the existing narration."""
+"""Unit 2, fourth cut. All events use local frames from the existing narration."""
 from motifs import *
 import stage
 X={2:-1.10,4:-.30,8:1.30}
@@ -201,8 +201,15 @@ def exchange_path(card,first,from_left,height,bias,clearance,minimum):
 def trade(sets):
  canoe,yacht,gal=[d[0] for d in sets]
  # The canoe clears the taller ship. Neither pair leaves the plane.
- exchange_path(canoe,812,True,1.017,-.16,.355,.55)
- exchange_path(gal,820,False,.667,.435,.48,.418)
+ exchange_path(canoe,812,True,1.0034,-.2463,.4948,.55)
+ exchange_path(gal,820,False,.6979,.55,.4066,.418)
+ # Compensate the name as the taller print passes under the canoe.
+ name=sets[2][1]
+ for f in range(820,880):
+  t=(f-820)/59
+  zoom=sin(pi*t)**2
+  key(name,'scale',f,(1+.164*zoom,1+.145*zoom,1.),'LINEAR')
+  key(name,'location',f,(0,.153-.0173*zoom,.005),'LINEAR')
  select_card((sets[0][1],*sets[0][3:]),884,1008)
 
 def setter(parent,assigns):
@@ -276,9 +283,12 @@ def size_scene(p):
   sticker,_=print_boat(base,k,0,w,'Rank')
   float_in(base,t,17,.098)
   row.append((a,face,ink))
- g=row[2][0]
- loc(g,*[(f,(x-1.3,.153,.005)) for f,x in [(1951,1.30),(1998,.85),(2036,.85),(2078,1.49),(2110,1.49),(2152,1.30)]])
- date_ticket(p)
+ # The ship, label and clipped ticket all travel with the carriage.
+ ticket=date_ticket(p)
+ # Use the existing base for the print and its title to preserve their spacing.
+ for frame,x in sizeguide.TRAVEL:
+  key(base,'location',frame,(x,0,0))
+  key(ticket,'location',frame,(x+.036,1.04,.021))
  coordinate(p)
  return row
 

@@ -62,3 +62,13 @@ for first,last,group in [(419,455,'B009 | Transparent carrier'),(1037,1063,'B013
    if pos(a)!=start[a]:changed.add(a.name)
  print(first,last,len(active),'active members. Moved',sorted(changed),'visible at finish',sum(not a.hide_render for a in active))
  assert active and not changed and all(a.hide_render for a in active)
+
+# The plaque, artwork, ticket clip and slider must follow the same course.
+for f in range(1951,2153):
+ s.frame_set(f)
+ def xpos(n):
+  return bpy.data.objects[n].matrix_world.translation.x
+ xs=[xpos(n) for n in ('Rank | print galleon','Ordinal | galleon plaque','B016 | Stop 3')]
+ xs.append(xpos('B017 | Era ticket')-.036)
+ assert max(xs)-min(xs)<1e-5,(f,xs)
+print('Galleon carriage registered for 202 frames.')

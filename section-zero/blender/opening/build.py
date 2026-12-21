@@ -11,7 +11,7 @@ s.frame_end=cue['frames'];s.name=['','','02 • One number','03 • Plane and di
 s['unit']=u;s['preceding frames']=[0,0,1290,4072,8217][u]
 objs=set(bpy.data.objects)
 importlib.import_module({2:'revision',3:'transition',4:'spatial'}[u]).build(s)
-if u==2:
+if u in (2,4):
  import dissolve
  dissolve.assemble(s)
 new=set(bpy.data.objects)-objs
