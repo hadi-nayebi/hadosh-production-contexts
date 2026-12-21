@@ -1,0 +1,68 @@
+[
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261220-212852.json",
+   "jobs/ledger/stage-20261220-213124.json",
+   "jobs/ledger/stage-20261220-225218.json"
+  ],
+  "deletes": [],
+  "lines_added": 99,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "sync/done: staging batch cb764de ledger (1 jobs)",
+   "sync/done: staging batch 9d8dea6 ledger (1 jobs)"
+  ],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 3de1f56 ledger (1 jobs)",
+  "enqueued_at": 1797820132.7852688
+ },
+ {
+  "job_id": "HADI-E13-GATE",
+  "author": "ravi",
+  "files": [
+   "context/double_load.js",
+   "context/live_promote.py",
+   "context/reports/HADI-E13-GATE.md",
+   "core/checks/object_continuity.py",
+   "jobs/ctx/HADI-E13-GATE.md"
+  ],
+  "deletes": [],
+  "lines_added": 439,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "HADI-E13-GATE.md": [
+    0,
+    680
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "E13: object-continuity gate, double-load check, real-browser cold+reload startup gate in live_promote check (Hadi 20:37/21:00)",
+  "enqueued_at": 1797820170.488148
+ },
+ {
+  "job_id": "SWEEP-2259",
+  "author": "ravi",
+  "files": [
+   "context/assets/ADOPT_SWEEP_EVIDENCE.md"
+  ],
+  "deletes": [],
+  "lines_added": 46,
+  "lines_removed": 46,
+  "beat_bytes": {
+   "ADOPT_SWEEP_EVIDENCE.md": [
+    375368,
+    375368
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

@@ -1,0 +1,17 @@
+[
+ {
+  "job_id": "U4-SPEED-E8E12E16E17",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "staging/U4: B035.1 seam, B037 boat edge light, B041 dup plates removed, B042 glares, houseboat/cutter arrows recoloured, B043-B045 stand-ins removed, B045 moves on speedboat's own arrow (Hadi 20:24/20",
+  "files": [
+   "system/scenes/section-zero/b036-040.json",
+   "system/scenes/section-zero/b040-045.json",
+   "system/compiler/v2/player.js"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "9d8dea6e004a40c3ff52ce66470815a2da75e15c"
+ }
+]

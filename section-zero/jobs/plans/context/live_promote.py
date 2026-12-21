@@ -584,6 +584,27 @@ def assetrefs_sha(sha):
     finally:
         shutil.rmtree(D, ignore_errors=True)
 
+_BLOBMAPS = {}
+def _blob_key(u):
+    import urllib.parse
+    """raw.githubusercontent.com/<owner>/<repo>/<sha>/<path> -> 'blob-<git blob id>' from the mirror, else None."""
+    try:
+        m = re.match(r"https://raw\.githubusercontent\.com/[^/]+/[^/]+/([0-9a-f]{40})/([^?#]+)", u)
+        if not m: return None
+        sha, path = m.group(1), urllib.parse.unquote(m.group(2))
+        if sha not in _BLOBMAPS:
+            out = subprocess.run(["git", "-C", MIRROR, "ls-tree", "-r", sha], capture_output=True, text=True).stdout
+            mp = {}
+            for line in out.splitlines():
+                meta, _, pth = line.partition("\t")
+                parts = meta.split()
+                if len(parts) == 3: mp[pth] = parts[2]
+            _BLOBMAPS[sha] = mp
+        b = _BLOBMAPS[sha].get(path)
+        return ("blob-" + b) if b else None
+    except Exception:
+        return None
+
 def playercheck(sha, timeout_s=900, frame=None, reload=True):
     """Real player on the public launcher pinned to sha; 0 only if museLive.ready with 0 missing/notLoaded/failed.
     frame=(t, out.png) also captures the stage at t. Takes the shared capture lock."""
@@ -594,9 +615,22 @@ def playercheck(sha, timeout_s=900, frame=None, reload=True):
         print("REFUSED playercheck: playwright missing - run with ~/workspace/tools/venv-capture/bin/python"); return 2
     full = subprocess.run(["git", "-C", MIRROR, "rev-parse", sha], capture_output=True, text=True).stdout.strip()
     if SHA.match(full or ""): sha = full
-    lockp = os.path.expanduser("~/workspace/section-zero/video_build/capture.lock")  # shared lock (motion_check, vr3)
-    lk = open(lockp, "w"); w = time.time(); fcntl.flock(lk, fcntl.LOCK_EX)
-    print(f"capture lock after {time.time()-w:.0f}s", flush=True)
+    # Pass memo (gatespeed 2026-12-20 22:58): a sha-pinned load is immutable, yet after each publish 5 workers ran a full
+    # cold+reload playercheck of the SAME live sha just to grab one frame each (10 x ~2400-request loads on 1.5 CPUs ->
+    # load 17-30; one cached cold load measured 49 s at load 2.5 vs 250 s at load 17-30). Once a sha has PASSED cold+reload
+    # (<1 h), a repeat check returns that PASS without Chromium and a frame grab does one load (no reload). Gates on a new
+    # candidate sha are unchanged (no memo yet). Kill switch: LP_NO_PASSMEMO=1.
+    _memo = os.path.join(os.path.expanduser("~/workspace/scratch/livepub4/pubcache"), "passed-%s.json" % sha)
+    if SHA.match(sha) and len(sha) == 40 and not os.environ.get("LP_NO_PASSMEMO") and os.path.isfile(_memo) \
+            and time.time() - os.path.getmtime(_memo) < 3600:
+        if not frame:
+            print("PASS playercheck (memo, cold+reload proven %ds ago) %s" % (time.time() - os.path.getmtime(_memo),
+                  open(_memo).read().strip()[:300])); return 0
+        reload = False
+    # N capture slots (capture_slots.py; slot 1 = the old capture.lock path). frames_dir lets capwatch.py kill a stalled holder.
+    sys.path.insert(0, os.path.expanduser("~/workspace/section-zero/video_build")); import capture_slots
+    _slot = capture_slots.acquire(f"playercheck {sha[:11]}")   # no frames_dir: frames come only after load, capwatch uses the CPU rule
+    lk = _slot.fd
     try:
         fails = []; errs = []; nreq = [0]
         CACHE = os.path.expanduser("~/workspace/scratch/livepub4/pubcache"); os.makedirs(CACHE, exist_ok=True)
@@ -606,6 +640,9 @@ def playercheck(sha, timeout_s=900, frame=None, reload=True):
             u = route.request.url; nreq[0] += 1
             if not u.startswith("http"): return route.continue_()
             key = os.path.join(CACHE, hashlib.sha1(u.encode()).hexdigest())
+            bk = _blob_key(u)   # content-addressed: a new candidate sha reuses every unchanged file (5-min edits, Hadi 21:18)
+            if bk:
+                key = os.path.join(CACHE, bk)
             cacheable = "raw.githubusercontent.com" in u
             h = {"access-control-allow-origin": "*"}
             if u.split("?")[0].endswith(".json"): h["content-type"] = "application/json"
@@ -642,7 +679,7 @@ def playercheck(sha, timeout_s=900, frame=None, reload=True):
                     if st["ready"] or st["err"]: break
                     if time.time() > deadline:
                         raise TimeoutError(f"player not ready in {timeout_s}s ({nreq[0]} requests)")
-                    p.wait_for_timeout(20000)
+                    p.wait_for_timeout(2000)
                 def startup_text():
                     return p.evaluate("(() => { const t = (document.body && document.body.innerText) || ''; const m = t.match(/could not start[^\\n]*/i); return m ? m[0] : null; })()")
                 st0 = startup_text()
@@ -657,7 +694,7 @@ def playercheck(sha, timeout_s=900, frame=None, reload=True):
                         if st["ready"] or st["err"]: break
                         if time.time() > deadline:
                             raise TimeoutError(f"player not ready after reload in {timeout_s}s")
-                        p.wait_for_timeout(15000)
+                        p.wait_for_timeout(2000)
                     st1 = startup_text()
                     if st1: errs.append("startup after reload: " + st1)
                 if frame:
@@ -677,7 +714,7 @@ def playercheck(sha, timeout_s=900, frame=None, reload=True):
         except Exception as e:
             print(f"REFUSED playercheck {sha}: player did not load: {str(e).splitlines()[0][:300]}"); return 2
     finally:
-        fcntl.flock(lk, fcntl.LOCK_UN); lk.close()
+        _slot.release()
     bad = info["err"] or info["missing"] or info["notLoaded"] or info["failed"] or errs
     a404 = [f for f in fails if f.startswith("404") and re.search(r"\.(png|webp|jpe?g|gif|svg|mp3|wav|ogg|m4a|json)(\?|$)", f)]
     line = (f"{sha}: assets {info['assets']} load {info.get('loadSeconds') or 0:.0f}s missing {len(info['missing'])} "
@@ -685,6 +722,9 @@ def playercheck(sha, timeout_s=900, frame=None, reload=True):
     if bad:
         print("REFUSED playercheck " + line + " :: " + json.dumps({"missing": info["missing"][:20], "notLoaded": info["notLoaded"][:20], "404": a404[:10], "pageErrors": [str(x)[:300] for x in errs[:5]]}))
         return 2
+    if reload and len(sha) == 40:
+        try: open(_memo, "w").write(json.dumps({"sha": sha, "line": line, "time": time.strftime("%FT%T%z")}))
+        except OSError: pass
     print("PASS playercheck " + line); return 0
 
 

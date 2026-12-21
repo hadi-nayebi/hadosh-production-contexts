@@ -1,0 +1,3 @@
+consumer-check: python3 plans/context/live_promote.py --selftest
+output (2026-12-20 21:16 EST): "ok: real tree 37bc64898b2 double-load (live.js path) -> FAIL pass 2 ... node recap-green-canoe: has both \"object_id\" and \"asset\" (want FAIL)"; "ok: real tree 8a7fa7238b1 double-load -> OK double-load: 2580 assets, resolve x2 identical"; "ok: no candidate_sha (real-browser gate cannot run) -> refused"; "ok: real browser refuses the candidate -> refused"; SELFTEST PASS 33 cases.
+Real browser: playercheck 37bc648 REFUSED "Could not start: node recap-green-canoe..."; candidate 0a302b361ca PASS cold+reload 2343 assets 0 missing; live 0a302b361ca PASS again after the ref moved.

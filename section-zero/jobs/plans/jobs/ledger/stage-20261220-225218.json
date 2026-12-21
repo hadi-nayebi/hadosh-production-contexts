@@ -1,0 +1,21 @@
+[
+ {
+  "job_id": "E15-PAUSES-U1U4",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "live-mirror/E15: Hadi 21:11 U1-U4 discovery pauses ~2.0 s (B017 .35 B022 .6 B024 1.0 B028 .65 B033 .4 B034 1.0 B035.1 1.6 [was 1.5, replaced not added] B039 .9 B041 1.35 B044 1.3); duration resolved +",
+  "files": [
+   "system/scenes/section-zero/b016-020.json",
+   "system/scenes/section-zero/b021-025.json",
+   "system/scenes/section-zero/b026-030.json",
+   "system/scenes/section-zero/b031-035.json",
+   "system/scenes/section-zero/b036-040.json",
+   "system/scenes/section-zero/b040-045.json",
+   "system/scenes/section-zero-b001-035.final.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "3de1f56a7975608f4ff428c00272b46b15e83c83"
+ }
+]
