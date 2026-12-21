@@ -1,0 +1,12 @@
+{
+  "_readme": "Per-video ids for plans/core/edit_ops/tests/test_content_ops.py (content edit-ops: swap_asset, add_asset, add_object, add_object_state, retime_to_word, camera_key). The ops and the test are video-agnostic; every id lives here. Real Section Zero Units 1-4 ids; owners are derived from the tree (computer-void moved unit-04 -> b046-050 chunk at 3e59ba8293c), never stored here.",
+  "base_ref": "refs/remotes/origin/muse/section-zero-polish",
+  "swap_unit": {"asset": "u02-twice-pulse-overlay"},
+  "swap_shared": {"asset": "computer-void"},
+  "add_asset_unit": {"id": "edop-test-u04-card", "owner": "U04"},
+  "add_asset_film": {"id": "edop-test-film-card"},
+  "add_object": {"id": "u2-twice-token", "asset": "u02-twice-token", "state": "token", "unit": "U02", "kind": "2D", "unit_file": "section-zero/unit-02.json", "probe_node": "u2-twice-token-b013"},
+  "add_object_state": {"state": "lit", "new_asset": "edop-test-u02-token-lit", "unit": "U02", "node": "u2-twice-token-b016", "in": "B016"},
+  "retime": {"in": "B013", "node": "u2-twice-pulse-b013", "track": "opacity", "key": 1, "word": "B013.w08", "offset": -0.02, "unit_file": "section-zero/unit-02.json", "film_literal": 61.788},
+  "camera": {"camera": "push", "beat": "B040", "offset": 0.5}
+}

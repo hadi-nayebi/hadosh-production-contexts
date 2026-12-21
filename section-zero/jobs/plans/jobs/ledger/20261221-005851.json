@@ -1,0 +1,17 @@
+[
+ {
+  "job_id": "SWEEP-0058",
+  "author": "ravi",
+  "files": [
+   "context/edit_ops_content_cases.json"
+  ],
+  "deletes": [],
+  "lines_added": 12,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
