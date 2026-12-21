@@ -1,0 +1,20 @@
+[
+ {
+  "job_id": "MIRROR-OBJ0",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "mirror/live: OBJ-0 objects/ folder + root objects pointer from live 42fbe55c581",
+  "files": [
+   "system/scenes/section-zero-b001-035.final.json",
+   "system/scenes/objects/_index.json",
+   "system/scenes/objects/u02-size-key-canoe.json",
+   "system/scenes/objects/u02-size-key-galleon.json",
+   "system/scenes/objects/u02-size-key-yacht.json",
+   "system/scenes/objects/u3-runabout.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "60138cb0c701f65ea25f5a59a1c72eda3c72762d"
+ }
+]
