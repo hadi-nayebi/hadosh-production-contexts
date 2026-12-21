@@ -959,6 +959,7 @@
         //  anchor [ax, ay] (0..1 of image, default [0.5, 1] bottom centre), az0 (deg, azimuth of atlas[0]), azDir (+1 | -1)}
         // atlas may also be {frames, atlasAz, atlasEl, pick:'nearest', hysteresisDeg} (T5, non-even views; see atlasPick)
         // tracks: opacity, scale. Atlas view i covers azimuth az0 + i*360/N (nearest), azimuth = eye seen from the point.
+        // optional contrast: glow {color, blur px, passes} = edge light around the silhouette; filter = canvas filter string.
         const P = Array.isArray(p.at) ? p.at : space.point(p.at, G), imgs = p._imgs || [];
         push([P], () => {
           const z = space.project(C, P); if (z[2] <= C.near || !imgs.length) return;
@@ -973,7 +974,14 @@
           const R = C.right || [1, 0, 0], z2 = space.project(C, V3.add(P, V3.mul(R, p.size || 1)));
           const wpx = (Math.abs(z2[0] - z[0]) || im.naturalWidth) * s, hpx = wpx * im.naturalHeight / im.naturalWidth;
           const [ax, ay] = p.anchor || [0.5, 1];
-          ctx.save(); ctx.globalAlpha = alpha; ctx.drawImage(im, z[0] - ax * wpx, z[1] - ay * hpx, wpx, hpx); ctx.restore();
+          const gl = p.glow, dx = z[0] - ax * wpx, dy = z[1] - ay * hpx;
+          ctx.save(); ctx.globalAlpha = alpha; if (p.filter) ctx.filter = p.filter;
+          if (gl && gl.color) {  // edge light: the sprite's own silhouette blurred in the glow colour, drawn under it
+            ctx.shadowColor = gl.color; ctx.shadowBlur = gl.blur === undefined ? 8 : gl.blur; ctx.shadowOffsetX = 0; ctx.shadowOffsetY = 0;
+            for (let k = 0; k < (gl.passes || 1); k++) ctx.drawImage(im, dx, dy, wpx, hpx);
+            ctx.shadowColor = 'rgba(0,0,0,0)'; ctx.shadowBlur = 0;
+          }
+          ctx.drawImage(im, dx, dy, wpx, hpx); ctx.restore();
         });
       } else throw Error('space3d ' + n.id + ': unknown prim kind ' + p.kind);
       return out;
