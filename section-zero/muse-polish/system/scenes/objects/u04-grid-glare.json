@@ -1,0 +1,17 @@
+{
+  "u04-grid-glare": {
+    "id": "u04-grid-glare",
+    "level": "unit",
+    "unit": "U04",
+    "asset": "u04-grid-glare",
+    "kind": "2D",
+    "accepted": "Hadi 2026-12-20 20:26 grid glare pulse from the centre on \"grid\" (E10); declared in objects/ 2026-12-21 (S8 rebuild), b036 grid-glare prim references object_id",
+    "source": {
+      "blend": null,
+      "render": "Blender 4.2 Cycles emission render 512x512 RGBA (glare.py, goal hidden_files/video_build/evidence/u4-grid/)",
+      "outputs": {
+        "default": "u04-grid-glare"
+      }
+    }
+  }
+}

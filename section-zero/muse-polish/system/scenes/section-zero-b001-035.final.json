@@ -15291,6 +15291,11 @@
    "src": "assets/opening/assets/word-and-order/key-green-dark.png",
    "sha256": "3deaf74443eddcc21ef456ace0a11e52559abda1b0aeb3fc17b0749938cbefb9",
    "note": "Hadi E3 2026-12-20 19:29: dark step of the three-key teal ramp (recoloured from key-green.png teal fill only; brass rim unchanged)"
+  },
+  "u04-grid-glare": {
+   "src": "assets/unit-04/grid/u04-grid-glare.png",
+   "sha256": "5aa329866628042fa28f3d7a077b77b7e73f2decdf3d5ac9ad22f3b8b9aa7f6e",
+   "note": "HADI-GRID 2026-12-20 20:26: warm glare ring, Blender 4.2 Cycles emission render 512x512 RGBA (scratch/u4-grid/blender/glare.py), mapped on a plane in space b036"
   }
  },
  "cues": {
@@ -113414,7 +113419,7 @@
      256.41585,
      1000000000.0
     ],
-    "why": "B036-B040 picture: drop world + boats/chips/SPEED in one shared 3D space; starts on B036 voice, continuous from B035's last frame.",
+    "why": "B036-B040 picture: drop world + boats/chips/SPEED in one shared 3D space; starts on B036 voice, continuous from B035's last frame. | HADI-GRID 2026-12-20 20:26: grid lift rebuilt - even calm rise 268.919-272.098 src (3.18 s, was 2.54 s burst), tray lines lift off and grow out from the axes, in-between lines build up during the rise, one warm glare pulse from the centre on \"grid\", lines retract outer-first at the exit; blue checker lattice + 4 flash pulses removed; boats ride the grid by height remap.",
     "prims": [
      {
       "id": "room-floor",
@@ -114339,11 +114344,11 @@
          "smooth"
         ],
         [
-         260.18285,
+         262.39837,
          0.47
         ],
         [
-         260.78285,
+         262.99837,
          0,
          "smooth"
         ]
@@ -114380,11 +114385,11 @@
          "smooth"
         ],
         [
-         260.18285,
+         262.03933,
          0.47
         ],
         [
-         260.78285,
+         262.63933,
          0,
          "smooth"
         ]
@@ -114421,11 +114426,11 @@
          "smooth"
         ],
         [
-         260.18285,
+         261.68029,
          0.47
         ],
         [
-         260.78285,
+         262.28029,
          0,
          "smooth"
         ]
@@ -114462,11 +114467,11 @@
          "smooth"
         ],
         [
-         260.18285,
+         261.50077,
          0.47
         ],
         [
-         260.78285,
+         262.10077,
          0,
          "smooth"
         ]
@@ -114503,11 +114508,11 @@
          "smooth"
         ],
         [
-         260.18285,
+         261.77005,
          0.47
         ],
         [
-         260.78285,
+         262.37005,
          0,
          "smooth"
         ]
@@ -114544,11 +114549,11 @@
          "smooth"
         ],
         [
-         260.18285,
+         262.12909,
          0.47
         ],
         [
-         260.78285,
+         262.72909,
          0,
          "smooth"
         ]
@@ -114585,11 +114590,11 @@
          "smooth"
         ],
         [
-         260.18285,
+         262.48813,
          0.47
         ],
         [
-         260.78285,
+         263.08813,
          0,
          "smooth"
         ]
@@ -114626,11 +114631,11 @@
          "smooth"
         ],
         [
-         260.18285,
+         262.75741,
          0.47
         ],
         [
-         260.78285,
+         263.35741,
          0,
          "smooth"
         ]
@@ -114667,11 +114672,11 @@
          "smooth"
         ],
         [
-         260.18285,
+         262.84717,
          0.47
         ],
         [
-         260.78285,
+         263.44717,
          0,
          "smooth"
         ]
@@ -114708,11 +114713,11 @@
          "smooth"
         ],
         [
-         260.18285,
+         262.93693,
          0.47
         ],
         [
-         260.78285,
+         263.53693,
          0,
          "smooth"
         ]
@@ -114749,11 +114754,11 @@
          "smooth"
         ],
         [
-         260.18285,
+         262.57789,
          0.47
         ],
         [
-         260.78285,
+         263.17789,
          0,
          "smooth"
         ]
@@ -114790,11 +114795,11 @@
          "smooth"
         ],
         [
-         260.18285,
+         262.21885,
          0.47
         ],
         [
-         260.78285,
+         262.81885,
          0,
          "smooth"
         ]
@@ -114831,11 +114836,11 @@
          "smooth"
         ],
         [
-         260.18285,
+         261.85981,
          0.47
         ],
         [
-         260.78285,
+         262.45981,
          0,
          "smooth"
         ]
@@ -114872,11 +114877,11 @@
          "smooth"
         ],
         [
-         260.18285,
+         261.41101,
          0.47
         ],
         [
-         260.78285,
+         262.01101,
          0,
          "smooth"
         ]
@@ -114913,11 +114918,11 @@
          "smooth"
         ],
         [
-         260.18285,
+         261.59053,
          0.47
         ],
         [
-         260.78285,
+         262.19053,
          0,
          "smooth"
         ]
@@ -114954,11 +114959,11 @@
          "smooth"
         ],
         [
-         260.18285,
+         261.94957,
          0.47
         ],
         [
-         260.78285,
+         262.54957,
          0,
          "smooth"
         ]
@@ -114995,11 +115000,11 @@
          "smooth"
         ],
         [
-         260.18285,
+         262.30861,
          0.47
         ],
         [
-         260.78285,
+         262.90861,
          0,
          "smooth"
         ]
@@ -115036,11 +115041,11 @@
          "smooth"
         ],
         [
-         260.18285,
+         262.66765,
          0.47
         ],
         [
-         260.78285,
+         263.26765,
          0,
          "smooth"
         ]
@@ -115077,11 +115082,11 @@
          "smooth"
         ],
         [
-         260.18285,
+         261.28385,
          0.67
         ],
         [
-         260.78285,
+         261.63385,
          0,
          "smooth"
         ]
@@ -115118,11 +115123,11 @@
          "smooth"
         ],
         [
-         260.18285,
+         261.28385,
          0.67
         ],
         [
-         260.78285,
+         261.63385,
          0,
          "smooth"
         ]
@@ -115159,11 +115164,11 @@
          "smooth"
         ],
         [
-         260.18285,
+         261.28385,
          0.67
         ],
         [
-         260.78285,
+         261.63385,
          0,
          "smooth"
         ]
@@ -115172,144 +115177,4062 @@
       "_why": "history-axis-down traced from live B021 plane-marks onto z0.13 | EXEC-B036-PARITY I3: scene.py colour + fade voice+0.02..+1.62 | EXEC-B037-PARITY J1: flat grid fades film 256.25-256.85 (cut 244.0-244.6) before the lift"
      },
      {
-      "id": "lattice-wave0",
-      "kind": "plane",
-      "asset": "b036-lattice0",
-      "corners": [
-       "latTL",
-       "latTR",
-       "latBR",
-       "latBL"
+      "id": "glift-axis-h-0a",
+      "kind": "polyline",
+      "points": [
+       {
+        "add": [
+         "origin",
+         [
+          0.0,
+          0.0,
+          0
+         ]
+        ]
+       },
+       {
+        "add": [
+         "origin",
+         [
+          -3.1237,
+          -0.00474,
+          0
+         ]
+        ]
+       }
       ],
-      "subdiv": 16,
+      "color": "rgb(37,87,69)",
+      "width": 2,
+      "widthMode": "depth",
       "tracks": {
-       "opacity": [
+       "draw": [
         [
-         261.22285,
+         260.68385,
          0
         ],
         [
-         261.47285,
+         261.28385,
          1,
          "smooth"
         ],
         [
-         261.72285,
+         274.49018,
          1
         ],
         [
-         261.97285,
+         274.89018,
          0,
          "smooth"
         ]
-       ]
-      },
-      "_why": "EXEC-B037-PARITY J2a/A1: cyan lattice (scene.py glow 59,166,231 + core 10,76,103) on the flat-grid footprint, rises z0.13->2.20977 film 257.29-258.29 (cut 245.04-246.04); wave highlight frame 0 of 3, crossfaded for the travelling wave (Hadi Doc 2026-12-07)"
-     },
-     {
-      "id": "lattice-wave1",
-      "kind": "plane",
-      "asset": "b036-lattice1",
-      "corners": [
-       "latTL",
-       "latTR",
-       "latBR",
-       "latBL"
-      ],
-      "subdiv": 16,
-      "tracks": {
+       ],
        "opacity": [
         [
-         261.47285,
+         260.68385,
+         0.75
+        ],
+        [
+         274.89018,
+         0.75
+        ],
+        [
+         274.94018,
          0
-        ],
-        [
-         261.72285,
-         1,
-         "smooth"
-        ],
-        [
-         261.97285,
-         1
-        ],
-        [
-         262.22285,
-         0,
-         "smooth"
         ]
        ]
       },
-      "_why": "EXEC-B037-PARITY J2a/A1: cyan lattice (scene.py glow 59,166,231 + core 10,76,103) on the flat-grid footprint, rises z0.13->2.20977 film 257.29-258.29 (cut 245.04-246.04); wave highlight frame 1 of 3, crossfaded for the travelling wave (Hadi Doc 2026-12-07)"
+      "_why": "HADI-GRID-2026-12-20 20:26: lifting grid line, rides origin; grows out from the axis as the grid rises, retracts toward it at the exit"
      },
      {
-      "id": "lattice-wave2",
-      "kind": "plane",
-      "asset": "b036-lattice2",
-      "corners": [
-       "latTL",
-       "latTR",
-       "latBR",
-       "latBL"
+      "id": "glift-axis-h-0b",
+      "kind": "polyline",
+      "points": [
+       {
+        "add": [
+         "origin",
+         [
+          0.0,
+          0.0,
+          0
+         ]
+        ]
+       },
+       {
+        "add": [
+         "origin",
+         [
+          3.46841,
+          -0.00369,
+          0
+         ]
+        ]
+       }
       ],
-      "subdiv": 16,
+      "color": "rgb(37,87,69)",
+      "width": 2,
+      "widthMode": "depth",
       "tracks": {
-       "opacity": [
+       "draw": [
         [
-         261.72285,
+         260.68385,
          0
         ],
         [
-         261.97285,
+         261.28385,
          1,
          "smooth"
         ],
         [
-         262.22285,
+         274.49018,
          1
         ],
+        [
+         274.89018,
+         0,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         260.68385,
+         0.75
+        ],
+        [
+         274.89018,
+         0.75
+        ],
+        [
+         274.94018,
+         0
+        ]
+       ]
+      },
+      "_why": "HADI-GRID-2026-12-20 20:26: lifting grid line, rides origin; grows out from the axis as the grid rises, retracts toward it at the exit"
+     },
+     {
+      "id": "glift-axis-v-1",
+      "kind": "polyline",
+      "points": [
+       {
+        "add": [
+         "origin",
+         [
+          -0.00044,
+          -0.00422,
+          0
+         ]
+        ]
+       },
+       {
+        "add": [
+         "origin",
+         [
+          0.03503,
+          2.07426,
+          0
+         ]
+        ]
+       }
+      ],
+      "color": "rgb(37,87,69)",
+      "width": 2,
+      "widthMode": "depth",
+      "tracks": {
+       "draw": [
+        [
+         260.68385,
+         0
+        ],
+        [
+         261.28385,
+         1,
+         "smooth"
+        ],
+        [
+         274.49018,
+         1
+        ],
+        [
+         274.89018,
+         0,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         260.68385,
+         0.75
+        ],
+        [
+         274.89018,
+         0.75
+        ],
+        [
+         274.94018,
+         0
+        ]
+       ]
+      },
+      "_why": "HADI-GRID-2026-12-20 20:26: lifting grid line, rides origin; grows out from the axis as the grid rises, retracts toward it at the exit"
+     },
+     {
+      "id": "glift-axis-v-2",
+      "kind": "polyline",
+      "points": [
+       {
+        "add": [
+         "origin",
+         [
+          -0.00044,
+          -0.00422,
+          0
+         ]
+        ]
+       },
+       {
+        "add": [
+         "origin",
+         [
+          -0.01632,
+          -0.93167,
+          0
+         ]
+        ]
+       }
+      ],
+      "color": "rgb(37,87,69)",
+      "width": 2,
+      "widthMode": "depth",
+      "tracks": {
+       "draw": [
+        [
+         260.68385,
+         0
+        ],
+        [
+         261.28385,
+         1,
+         "smooth"
+        ],
+        [
+         274.49018,
+         1
+        ],
+        [
+         274.89018,
+         0,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         260.68385,
+         0.75
+        ],
+        [
+         274.89018,
+         0.75
+        ],
+        [
+         274.94018,
+         0
+        ]
+       ]
+      },
+      "_why": "HADI-GRID-2026-12-20 20:26: lifting grid line, rides origin; grows out from the axis as the grid rises, retracts toward it at the exit"
+     },
+     {
+      "id": "glift-g00a",
+      "kind": "polyline",
+      "points": [
+       {
+        "add": [
+         "origin",
+         [
+          -0.7018,
+          -0.0,
+          0
+         ]
+        ]
+       },
+       {
+        "add": [
+         "origin",
+         [
+          -0.72644,
+          -0.93193,
+          0
+         ]
+        ]
+       }
+      ],
+      "color": "rgb(38,95,82)",
+      "width": 2,
+      "widthMode": "depth",
+      "tracks": {
+       "draw": [
+        [
+         261.41101,
+         0
+        ],
+        [
+         262.01101,
+         1,
+         "smooth"
+        ],
+        [
+         274.39018,
+         1
+        ],
+        [
+         274.79018,
+         0,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         261.41101,
+         0.75
+        ],
+        [
+         274.79018,
+         0.75
+        ],
+        [
+         274.84018,
+         0
+        ]
+       ]
+      },
+      "_why": "HADI-GRID-2026-12-20 20:26: lifting grid line, rides origin; grows out from the axis as the grid rises, retracts toward it at the exit"
+     },
+     {
+      "id": "glift-g00b",
+      "kind": "polyline",
+      "points": [
+       {
+        "add": [
+         "origin",
+         [
+          -0.7018,
+          -0.0,
+          0
+         ]
+        ]
+       },
+       {
+        "add": [
+         "origin",
+         [
+          -0.64695,
+          2.07445,
+          0
+         ]
+        ]
+       }
+      ],
+      "color": "rgb(38,95,82)",
+      "width": 2,
+      "widthMode": "depth",
+      "tracks": {
+       "draw": [
+        [
+         261.41101,
+         0
+        ],
+        [
+         262.01101,
+         1,
+         "smooth"
+        ],
+        [
+         274.39018,
+         1
+        ],
+        [
+         274.79018,
+         0,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         261.41101,
+         0.75
+        ],
+        [
+         274.79018,
+         0.75
+        ],
+        [
+         274.84018,
+         0
+        ]
+       ]
+      },
+      "_why": "HADI-GRID-2026-12-20 20:26: lifting grid line, rides origin; grows out from the axis as the grid rises, retracts toward it at the exit"
+     },
+     {
+      "id": "glift-g01a",
+      "kind": "polyline",
+      "points": [
+       {
+        "add": [
+         "origin",
+         [
+          0.00506,
+          0.2999,
+          0
+         ]
+        ]
+       },
+       {
+        "add": [
+         "origin",
+         [
+          -3.10586,
+          0.29961,
+          0
+         ]
+        ]
+       }
+      ],
+      "color": "rgb(38,95,82)",
+      "width": 2,
+      "widthMode": "depth",
+      "tracks": {
+       "draw": [
+        [
+         261.50077,
+         0
+        ],
+        [
+         262.10077,
+         1,
+         "smooth"
+        ],
+        [
+         274.35783,
+         1
+        ],
+        [
+         274.75783,
+         0,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         261.50077,
+         0.728
+        ],
+        [
+         274.75783,
+         0.728
+        ],
+        [
+         274.80783,
+         0
+        ]
+       ]
+      },
+      "_why": "HADI-GRID-2026-12-20 20:26: lifting grid line, rides origin; grows out from the axis as the grid rises, retracts toward it at the exit"
+     },
+     {
+      "id": "glift-g01b",
+      "kind": "polyline",
+      "points": [
+       {
+        "add": [
+         "origin",
+         [
+          0.00506,
+          0.2999,
+          0
+         ]
+        ]
+       },
+       {
+        "add": [
+         "origin",
+         [
+          3.4596,
+          0.30023,
+          0
+         ]
+        ]
+       }
+      ],
+      "color": "rgb(38,95,82)",
+      "width": 2,
+      "widthMode": "depth",
+      "tracks": {
+       "draw": [
+        [
+         261.50077,
+         0
+        ],
+        [
+         262.10077,
+         1,
+         "smooth"
+        ],
+        [
+         274.35783,
+         1
+        ],
+        [
+         274.75783,
+         0,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         261.50077,
+         0.728
+        ],
+        [
+         274.75783,
+         0.728
+        ],
+        [
+         274.80783,
+         0
+        ]
+       ]
+      },
+      "_why": "HADI-GRID-2026-12-20 20:26: lifting grid line, rides origin; grows out from the axis as the grid rises, retracts toward it at the exit"
+     },
+     {
+      "id": "glift-g02a",
+      "kind": "polyline",
+      "points": [
+       {
+        "add": [
+         "origin",
+         [
+          0.70079,
+          0.0,
+          0
+         ]
+        ]
+       },
+       {
+        "add": [
+         "origin",
+         [
+          0.69355,
+          -0.9314,
+          0
+         ]
+        ]
+       }
+      ],
+      "color": "rgb(38,95,82)",
+      "width": 2,
+      "widthMode": "depth",
+      "tracks": {
+       "draw": [
+        [
+         261.59053,
+         0
+        ],
+        [
+         262.19053,
+         1,
+         "smooth"
+        ],
+        [
+         274.32548,
+         1
+        ],
+        [
+         274.72548,
+         0,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         261.59053,
+         0.706
+        ],
+        [
+         274.72548,
+         0.706
+        ],
+        [
+         274.77548,
+         0
+        ]
+       ]
+      },
+      "_why": "HADI-GRID-2026-12-20 20:26: lifting grid line, rides origin; grows out from the axis as the grid rises, retracts toward it at the exit"
+     },
+     {
+      "id": "glift-g02b",
+      "kind": "polyline",
+      "points": [
+       {
+        "add": [
+         "origin",
+         [
+          0.70079,
+          0.0,
+          0
+         ]
+        ]
+       },
+       {
+        "add": [
+         "origin",
+         [
+          0.71691,
+          2.07406,
+          0
+         ]
+        ]
+       }
+      ],
+      "color": "rgb(38,95,82)",
+      "width": 2,
+      "widthMode": "depth",
+      "tracks": {
+       "draw": [
+        [
+         261.59053,
+         0
+        ],
+        [
+         262.19053,
+         1,
+         "smooth"
+        ],
+        [
+         274.32548,
+         1
+        ],
+        [
+         274.72548,
+         0,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         261.59053,
+         0.706
+        ],
+        [
+         274.72548,
+         0.706
+        ],
+        [
+         274.77548,
+         0
+        ]
+       ]
+      },
+      "_why": "HADI-GRID-2026-12-20 20:26: lifting grid line, rides origin; grows out from the axis as the grid rises, retracts toward it at the exit"
+     },
+     {
+      "id": "glift-g03a",
+      "kind": "polyline",
+      "points": [
+       {
+        "add": [
+         "origin",
+         [
+          0.0,
+          -0.31086,
+          0
+         ]
+        ]
+       },
+       {
+        "add": [
+         "origin",
+         [
+          -3.14174,
+          -0.31155,
+          0
+         ]
+        ]
+       }
+      ],
+      "color": "rgb(38,95,82)",
+      "width": 2,
+      "widthMode": "depth",
+      "tracks": {
+       "draw": [
+        [
+         261.68029,
+         0
+        ],
+        [
+         262.28029,
+         1,
+         "smooth"
+        ],
+        [
+         274.29313,
+         1
+        ],
+        [
+         274.69313,
+         0,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         261.68029,
+         0.684
+        ],
+        [
+         274.69313,
+         0.684
+        ],
+        [
+         274.74313,
+         0
+        ]
+       ]
+      },
+      "_why": "HADI-GRID-2026-12-20 20:26: lifting grid line, rides origin; grows out from the axis as the grid rises, retracts toward it at the exit"
+     },
+     {
+      "id": "glift-g03b",
+      "kind": "polyline",
+      "points": [
+       {
+        "add": [
+         "origin",
+         [
+          0.0,
+          -0.31086,
+          0
+         ]
+        ]
+       },
+       {
+        "add": [
+         "origin",
+         [
+          3.47731,
+          -0.3101,
+          0
+         ]
+        ]
+       }
+      ],
+      "color": "rgb(38,95,82)",
+      "width": 2,
+      "widthMode": "depth",
+      "tracks": {
+       "draw": [
+        [
+         261.68029,
+         0
+        ],
+        [
+         262.28029,
+         1,
+         "smooth"
+        ],
+        [
+         274.29313,
+         1
+        ],
+        [
+         274.69313,
+         0,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         261.68029,
+         0.684
+        ],
+        [
+         274.69313,
+         0.684
+        ],
+        [
+         274.74313,
+         0
+        ]
+       ]
+      },
+      "_why": "HADI-GRID-2026-12-20 20:26: lifting grid line, rides origin; grows out from the axis as the grid rises, retracts toward it at the exit"
+     },
+     {
+      "id": "glift-g04a",
+      "kind": "polyline",
+      "points": [
+       {
+        "add": [
+         "origin",
+         [
+          0.01016,
+          0.60159,
+          0
+         ]
+        ]
+       },
+       {
+        "add": [
+         "origin",
+         [
+          -3.08815,
+          0.60151,
+          0
+         ]
+        ]
+       }
+      ],
+      "color": "rgb(38,95,82)",
+      "width": 2,
+      "widthMode": "depth",
+      "tracks": {
+       "draw": [
+        [
+         261.77005,
+         0
+        ],
+        [
+         262.37005,
+         1,
+         "smooth"
+        ],
+        [
+         274.26077,
+         1
+        ],
+        [
+         274.66077,
+         0,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         261.77005,
+         0.662
+        ],
+        [
+         274.66077,
+         0.662
+        ],
+        [
+         274.71077,
+         0
+        ]
+       ]
+      },
+      "_why": "HADI-GRID-2026-12-20 20:26: lifting grid line, rides origin; grows out from the axis as the grid rises, retracts toward it at the exit"
+     },
+     {
+      "id": "glift-g04b",
+      "kind": "polyline",
+      "points": [
+       {
+        "add": [
+         "origin",
+         [
+          0.01016,
+          0.60159,
+          0
+         ]
+        ]
+       },
+       {
+        "add": [
+         "origin",
+         [
+          3.45084,
+          0.60167,
+          0
+         ]
+        ]
+       }
+      ],
+      "color": "rgb(38,95,82)",
+      "width": 2,
+      "widthMode": "depth",
+      "tracks": {
+       "draw": [
+        [
+         261.77005,
+         0
+        ],
+        [
+         262.37005,
+         1,
+         "smooth"
+        ],
+        [
+         274.26077,
+         1
+        ],
+        [
+         274.66077,
+         0,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         261.77005,
+         0.662
+        ],
+        [
+         274.66077,
+         0.662
+        ],
+        [
+         274.71077,
+         0
+        ]
+       ]
+      },
+      "_why": "HADI-GRID-2026-12-20 20:26: lifting grid line, rides origin; grows out from the axis as the grid rises, retracts toward it at the exit"
+     },
+     {
+      "id": "glift-g05a",
+      "kind": "polyline",
+      "points": [
+       {
+        "add": [
+         "origin",
+         [
+          -1.40345,
+          0.0,
+          0
+         ]
+        ]
+       },
+       {
+        "add": [
+         "origin",
+         [
+          -1.43679,
+          -0.9322,
+          0
+         ]
+        ]
+       }
+      ],
+      "color": "rgb(38,95,82)",
+      "width": 2,
+      "widthMode": "depth",
+      "tracks": {
+       "draw": [
+        [
+         261.85981,
+         0
+        ],
+        [
+         262.45981,
+         1,
+         "smooth"
+        ],
+        [
+         274.22842,
+         1
+        ],
+        [
+         274.62842,
+         0,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         261.85981,
+         0.64
+        ],
+        [
+         274.62842,
+         0.64
+        ],
+        [
+         274.67842,
+         0
+        ]
+       ]
+      },
+      "_why": "HADI-GRID-2026-12-20 20:26: lifting grid line, rides origin; grows out from the axis as the grid rises, retracts toward it at the exit"
+     },
+     {
+      "id": "glift-g05b",
+      "kind": "polyline",
+      "points": [
+       {
+        "add": [
+         "origin",
+         [
+          -1.40345,
+          0.0,
+          0
+         ]
+        ]
+       },
+       {
+        "add": [
+         "origin",
+         [
+          -1.32926,
+          2.07473,
+          0
+         ]
+        ]
+       }
+      ],
+      "color": "rgb(38,95,82)",
+      "width": 2,
+      "widthMode": "depth",
+      "tracks": {
+       "draw": [
+        [
+         261.85981,
+         0
+        ],
+        [
+         262.45981,
+         1,
+         "smooth"
+        ],
+        [
+         274.22842,
+         1
+        ],
+        [
+         274.62842,
+         0,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         261.85981,
+         0.64
+        ],
+        [
+         274.62842,
+         0.64
+        ],
+        [
+         274.67842,
+         0
+        ]
+       ]
+      },
+      "_why": "HADI-GRID-2026-12-20 20:26: lifting grid line, rides origin; grows out from the axis as the grid rises, retracts toward it at the exit"
+     },
+     {
+      "id": "glift-g06a",
+      "kind": "polyline",
+      "points": [
+       {
+        "add": [
+         "origin",
+         [
+          1.40177,
+          0.0,
+          0
+         ]
+        ]
+       },
+       {
+        "add": [
+         "origin",
+         [
+          1.40326,
+          -0.93113,
+          0
+         ]
+        ]
+       }
+      ],
+      "color": "rgb(38,95,82)",
+      "width": 2,
+      "widthMode": "depth",
+      "tracks": {
+       "draw": [
+        [
+         261.94957,
+         0
+        ],
+        [
+         262.54957,
+         1,
+         "smooth"
+        ],
+        [
+         274.19607,
+         1
+        ],
+        [
+         274.59607,
+         0,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         261.94957,
+         0.618
+        ],
+        [
+         274.59607,
+         0.618
+        ],
+        [
+         274.64607,
+         0
+        ]
+       ]
+      },
+      "_why": "HADI-GRID-2026-12-20 20:26: lifting grid line, rides origin; grows out from the axis as the grid rises, retracts toward it at the exit"
+     },
+     {
+      "id": "glift-g06b",
+      "kind": "polyline",
+      "points": [
+       {
+        "add": [
+         "origin",
+         [
+          1.40177,
+          0.0,
+          0
+         ]
+        ]
+       },
+       {
+        "add": [
+         "origin",
+         [
+          1.39846,
+          2.07378,
+          0
+         ]
+        ]
+       }
+      ],
+      "color": "rgb(38,95,82)",
+      "width": 2,
+      "widthMode": "depth",
+      "tracks": {
+       "draw": [
+        [
+         261.94957,
+         0
+        ],
+        [
+         262.54957,
+         1,
+         "smooth"
+        ],
+        [
+         274.19607,
+         1
+        ],
+        [
+         274.59607,
+         0,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         261.94957,
+         0.618
+        ],
+        [
+         274.59607,
+         0.618
+        ],
+        [
+         274.64607,
+         0
+        ]
+       ]
+      },
+      "_why": "HADI-GRID-2026-12-20 20:26: lifting grid line, rides origin; grows out from the axis as the grid rises, retracts toward it at the exit"
+     },
+     {
+      "id": "glift-g07a",
+      "kind": "polyline",
+      "points": [
+       {
+        "add": [
+         "origin",
+         [
+          0.0,
+          -0.62,
+          0
+         ]
+        ]
+       },
+       {
+        "add": [
+         "origin",
+         [
+          -3.15988,
+          -0.62096,
+          0
+         ]
+        ]
+       }
+      ],
+      "color": "rgb(38,95,82)",
+      "width": 2,
+      "widthMode": "depth",
+      "tracks": {
+       "draw": [
+        [
+         262.03933,
+         0
+        ],
+        [
+         262.63933,
+         1,
+         "smooth"
+        ],
+        [
+         274.16371,
+         1
+        ],
+        [
+         274.56371,
+         0,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         262.03933,
+         0.596
+        ],
+        [
+         274.56371,
+         0.596
+        ],
+        [
+         274.61371,
+         0
+        ]
+       ]
+      },
+      "_why": "HADI-GRID-2026-12-20 20:26: lifting grid line, rides origin; grows out from the axis as the grid rises, retracts toward it at the exit"
+     },
+     {
+      "id": "glift-g07b",
+      "kind": "polyline",
+      "points": [
+       {
+        "add": [
+         "origin",
+         [
+          0.0,
+          -0.62,
+          0
+         ]
+        ]
+       },
+       {
+        "add": [
+         "origin",
+         [
+          3.48627,
+          -0.61894,
+          0
+         ]
+        ]
+       }
+      ],
+      "color": "rgb(38,95,82)",
+      "width": 2,
+      "widthMode": "depth",
+      "tracks": {
+       "draw": [
+        [
+         262.03933,
+         0
+        ],
+        [
+         262.63933,
+         1,
+         "smooth"
+        ],
+        [
+         274.16371,
+         1
+        ],
+        [
+         274.56371,
+         0,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         262.03933,
+         0.596
+        ],
+        [
+         274.56371,
+         0.596
+        ],
+        [
+         274.61371,
+         0
+        ]
+       ]
+      },
+      "_why": "HADI-GRID-2026-12-20 20:26: lifting grid line, rides origin; grows out from the axis as the grid rises, retracts toward it at the exit"
+     },
+     {
+      "id": "glift-g08a",
+      "kind": "polyline",
+      "points": [
+       {
+        "add": [
+         "origin",
+         [
+          0.01522,
+          0.90086,
+          0
+         ]
+        ]
+       },
+       {
+        "add": [
+         "origin",
+         [
+          -3.07056,
+          0.90106,
+          0
+         ]
+        ]
+       }
+      ],
+      "color": "rgb(38,95,82)",
+      "width": 2,
+      "widthMode": "depth",
+      "tracks": {
+       "draw": [
+        [
+         262.12909,
+         0
+        ],
+        [
+         262.72909,
+         1,
+         "smooth"
+        ],
+        [
+         274.13136,
+         1
+        ],
+        [
+         274.53136,
+         0,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         262.12909,
+         0.574
+        ],
+        [
+         274.53136,
+         0.574
+        ],
+        [
+         274.58136,
+         0
+        ]
+       ]
+      },
+      "_why": "HADI-GRID-2026-12-20 20:26: lifting grid line, rides origin; grows out from the axis as the grid rises, retracts toward it at the exit"
+     },
+     {
+      "id": "glift-g08b",
+      "kind": "polyline",
+      "points": [
+       {
+        "add": [
+         "origin",
+         [
+          0.01522,
+          0.90086,
+          0
+         ]
+        ]
+       },
+       {
+        "add": [
+         "origin",
+         [
+          3.44212,
+          0.90064,
+          0
+         ]
+        ]
+       }
+      ],
+      "color": "rgb(38,95,82)",
+      "width": 2,
+      "widthMode": "depth",
+      "tracks": {
+       "draw": [
+        [
+         262.12909,
+         0
+        ],
+        [
+         262.72909,
+         1,
+         "smooth"
+        ],
+        [
+         274.13136,
+         1
+        ],
+        [
+         274.53136,
+         0,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         262.12909,
+         0.574
+        ],
+        [
+         274.53136,
+         0.574
+        ],
+        [
+         274.58136,
+         0
+        ]
+       ]
+      },
+      "_why": "HADI-GRID-2026-12-20 20:26: lifting grid line, rides origin; grows out from the axis as the grid rises, retracts toward it at the exit"
+     },
+     {
+      "id": "glift-g09a",
+      "kind": "polyline",
+      "points": [
+       {
+        "add": [
+         "origin",
+         [
+          -2.10533,
+          0.0,
+          0
+         ]
+        ]
+       },
+       {
+        "add": [
+         "origin",
+         [
+          -2.14739,
+          -0.93247,
+          0
+         ]
+        ]
+       }
+      ],
+      "color": "rgb(38,95,82)",
+      "width": 2,
+      "widthMode": "depth",
+      "tracks": {
+       "draw": [
+        [
+         262.21885,
+         0
+        ],
+        [
+         262.81885,
+         1,
+         "smooth"
+        ],
+        [
+         274.09901,
+         1
+        ],
+        [
+         274.49901,
+         0,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         262.21885,
+         0.551
+        ],
+        [
+         274.49901,
+         0.551
+        ],
+        [
+         274.54901,
+         0
+        ]
+       ]
+      },
+      "_why": "HADI-GRID-2026-12-20 20:26: lifting grid line, rides origin; grows out from the axis as the grid rises, retracts toward it at the exit"
+     },
+     {
+      "id": "glift-g09b",
+      "kind": "polyline",
+      "points": [
+       {
+        "add": [
+         "origin",
+         [
+          -2.10533,
+          0.0,
+          0
+         ]
+        ]
+       },
+       {
+        "add": [
+         "origin",
+         [
+          -2.01175,
+          2.07493,
+          0
+         ]
+        ]
+       }
+      ],
+      "color": "rgb(38,95,82)",
+      "width": 2,
+      "widthMode": "depth",
+      "tracks": {
+       "draw": [
+        [
+         262.21885,
+         0
+        ],
+        [
+         262.81885,
+         1,
+         "smooth"
+        ],
+        [
+         274.09901,
+         1
+        ],
+        [
+         274.49901,
+         0,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         262.21885,
+         0.551
+        ],
+        [
+         274.49901,
+         0.551
+        ],
+        [
+         274.54901,
+         0
+        ]
+       ]
+      },
+      "_why": "HADI-GRID-2026-12-20 20:26: lifting grid line, rides origin; grows out from the axis as the grid rises, retracts toward it at the exit"
+     },
+     {
+      "id": "glift-g10a",
+      "kind": "polyline",
+      "points": [
+       {
+        "add": [
+         "origin",
+         [
+          2.10252,
+          0.0,
+          0
+         ]
+        ]
+       },
+       {
+        "add": [
+         "origin",
+         [
+          2.11266,
+          -0.93086,
+          0
+         ]
+        ]
+       }
+      ],
+      "color": "rgb(38,95,82)",
+      "width": 2,
+      "widthMode": "depth",
+      "tracks": {
+       "draw": [
+        [
+         262.30861,
+         0
+        ],
+        [
+         262.90861,
+         1,
+         "smooth"
+        ],
+        [
+         274.06665,
+         1
+        ],
+        [
+         274.46665,
+         0,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         262.30861,
+         0.529
+        ],
+        [
+         274.46665,
+         0.529
+        ],
+        [
+         274.51665,
+         0
+        ]
+       ]
+      },
+      "_why": "HADI-GRID-2026-12-20 20:26: lifting grid line, rides origin; grows out from the axis as the grid rises, retracts toward it at the exit"
+     },
+     {
+      "id": "glift-g10b",
+      "kind": "polyline",
+      "points": [
+       {
+        "add": [
+         "origin",
+         [
+          2.10252,
+          0.0,
+          0
+         ]
+        ]
+       },
+       {
+        "add": [
+         "origin",
+         [
+          2.07992,
+          2.07358,
+          0
+         ]
+        ]
+       }
+      ],
+      "color": "rgb(38,95,82)",
+      "width": 2,
+      "widthMode": "depth",
+      "tracks": {
+       "draw": [
+        [
+         262.30861,
+         0
+        ],
+        [
+         262.90861,
+         1,
+         "smooth"
+        ],
+        [
+         274.06665,
+         1
+        ],
+        [
+         274.46665,
+         0,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         262.30861,
+         0.529
+        ],
+        [
+         274.46665,
+         0.529
+        ],
+        [
+         274.51665,
+         0
+        ]
+       ]
+      },
+      "_why": "HADI-GRID-2026-12-20 20:26: lifting grid line, rides origin; grows out from the axis as the grid rises, retracts toward it at the exit"
+     },
+     {
+      "id": "glift-g11a",
+      "kind": "polyline",
+      "points": [
+       {
+        "add": [
+         "origin",
+         [
+          0.0,
+          -0.93169,
+          0
+         ]
+        ]
+       },
+       {
+        "add": [
+         "origin",
+         [
+          -3.17816,
+          -0.93287,
+          0
+         ]
+        ]
+       }
+      ],
+      "color": "rgb(38,95,82)",
+      "width": 2,
+      "widthMode": "depth",
+      "tracks": {
+       "draw": [
+        [
+         262.39837,
+         0
+        ],
+        [
+         262.99837,
+         1,
+         "smooth"
+        ],
+        [
+         274.0343,
+         1
+        ],
+        [
+         274.4343,
+         0,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         262.39837,
+         0.507
+        ],
+        [
+         274.4343,
+         0.507
+        ],
+        [
+         274.4843,
+         0
+        ]
+       ]
+      },
+      "_why": "HADI-GRID-2026-12-20 20:26: lifting grid line, rides origin; grows out from the axis as the grid rises, retracts toward it at the exit"
+     },
+     {
+      "id": "glift-g11b",
+      "kind": "polyline",
+      "points": [
+       {
+        "add": [
+         "origin",
+         [
+          0.0,
+          -0.93169,
+          0
+         ]
+        ]
+       },
+       {
+        "add": [
+         "origin",
+         [
+          3.49537,
+          -0.93039,
+          0
+         ]
+        ]
+       }
+      ],
+      "color": "rgb(38,95,82)",
+      "width": 2,
+      "widthMode": "depth",
+      "tracks": {
+       "draw": [
+        [
+         262.39837,
+         0
+        ],
+        [
+         262.99837,
+         1,
+         "smooth"
+        ],
+        [
+         274.0343,
+         1
+        ],
+        [
+         274.4343,
+         0,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         262.39837,
+         0.507
+        ],
+        [
+         274.4343,
+         0.507
+        ],
+        [
+         274.4843,
+         0
+        ]
+       ]
+      },
+      "_why": "HADI-GRID-2026-12-20 20:26: lifting grid line, rides origin; grows out from the axis as the grid rises, retracts toward it at the exit"
+     },
+     {
+      "id": "glift-g12a",
+      "kind": "polyline",
+      "points": [
+       {
+        "add": [
+         "origin",
+         [
+          0.02023,
+          1.19772,
+          0
+         ]
+        ]
+       },
+       {
+        "add": [
+         "origin",
+         [
+          -3.05319,
+          1.19809,
+          0
+         ]
+        ]
+       }
+      ],
+      "color": "rgb(38,95,82)",
+      "width": 2,
+      "widthMode": "depth",
+      "tracks": {
+       "draw": [
+        [
+         262.48813,
+         0
+        ],
+        [
+         263.08813,
+         1,
+         "smooth"
+        ],
+        [
+         274.00195,
+         1
+        ],
+        [
+         274.40195,
+         0,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         262.48813,
+         0.485
+        ],
+        [
+         274.40195,
+         0.485
+        ],
+        [
+         274.45195,
+         0
+        ]
+       ]
+      },
+      "_why": "HADI-GRID-2026-12-20 20:26: lifting grid line, rides origin; grows out from the axis as the grid rises, retracts toward it at the exit"
+     },
+     {
+      "id": "glift-g12b",
+      "kind": "polyline",
+      "points": [
+       {
+        "add": [
+         "origin",
+         [
+          0.02023,
+          1.19772,
+          0
+         ]
+        ]
+       },
+       {
+        "add": [
+         "origin",
+         [
+          3.43349,
+          1.19731,
+          0
+         ]
+        ]
+       }
+      ],
+      "color": "rgb(38,95,82)",
+      "width": 2,
+      "widthMode": "depth",
+      "tracks": {
+       "draw": [
+        [
+         262.48813,
+         0
+        ],
+        [
+         263.08813,
+         1,
+         "smooth"
+        ],
+        [
+         274.00195,
+         1
+        ],
+        [
+         274.40195,
+         0,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         262.48813,
+         0.485
+        ],
+        [
+         274.40195,
+         0.485
+        ],
+        [
+         274.45195,
+         0
+        ]
+       ]
+      },
+      "_why": "HADI-GRID-2026-12-20 20:26: lifting grid line, rides origin; grows out from the axis as the grid rises, retracts toward it at the exit"
+     },
+     {
+      "id": "glift-g13a",
+      "kind": "polyline",
+      "points": [
+       {
+        "add": [
+         "origin",
+         [
+          -2.80742,
+          0.0,
+          0
+         ]
+        ]
+       },
+       {
+        "add": [
+         "origin",
+         [
+          -2.85822,
+          -0.93274,
+          0
+         ]
+        ]
+       }
+      ],
+      "color": "rgb(38,95,82)",
+      "width": 2,
+      "widthMode": "depth",
+      "tracks": {
+       "draw": [
+        [
+         262.57789,
+         0
+        ],
+        [
+         263.17789,
+         1,
+         "smooth"
+        ],
+        [
+         273.9696,
+         1
+        ],
+        [
+         274.3696,
+         0,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         262.57789,
+         0.463
+        ],
+        [
+         274.3696,
+         0.463
+        ],
+        [
+         274.4196,
+         0
+        ]
+       ]
+      },
+      "_why": "HADI-GRID-2026-12-20 20:26: lifting grid line, rides origin; grows out from the axis as the grid rises, retracts toward it at the exit"
+     },
+     {
+      "id": "glift-g13b",
+      "kind": "polyline",
+      "points": [
+       {
+        "add": [
+         "origin",
+         [
+          -2.80742,
+          0.0,
+          0
+         ]
+        ]
+       },
+       {
+        "add": [
+         "origin",
+         [
+          -2.69441,
+          2.07512,
+          0
+         ]
+        ]
+       }
+      ],
+      "color": "rgb(38,95,82)",
+      "width": 2,
+      "widthMode": "depth",
+      "tracks": {
+       "draw": [
+        [
+         262.57789,
+         0
+        ],
+        [
+         263.17789,
+         1,
+         "smooth"
+        ],
+        [
+         273.9696,
+         1
+        ],
+        [
+         274.3696,
+         0,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         262.57789,
+         0.463
+        ],
+        [
+         274.3696,
+         0.463
+        ],
+        [
+         274.4196,
+         0
+        ]
+       ]
+      },
+      "_why": "HADI-GRID-2026-12-20 20:26: lifting grid line, rides origin; grows out from the axis as the grid rises, retracts toward it at the exit"
+     },
+     {
+      "id": "glift-g14a",
+      "kind": "polyline",
+      "points": [
+       {
+        "add": [
+         "origin",
+         [
+          2.80306,
+          0.0,
+          0
+         ]
+        ]
+       },
+       {
+        "add": [
+         "origin",
+         [
+          2.82188,
+          -0.9306,
+          0
+         ]
+        ]
+       }
+      ],
+      "color": "rgb(38,95,82)",
+      "width": 2,
+      "widthMode": "depth",
+      "tracks": {
+       "draw": [
+        [
+         262.66765,
+         0
+        ],
+        [
+         263.26765,
+         1,
+         "smooth"
+        ],
+        [
+         273.93724,
+         1
+        ],
+        [
+         274.33724,
+         0,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         262.66765,
+         0.441
+        ],
+        [
+         274.33724,
+         0.441
+        ],
+        [
+         274.38724,
+         0
+        ]
+       ]
+      },
+      "_why": "HADI-GRID-2026-12-20 20:26: lifting grid line, rides origin; grows out from the axis as the grid rises, retracts toward it at the exit"
+     },
+     {
+      "id": "glift-g14b",
+      "kind": "polyline",
+      "points": [
+       {
+        "add": [
+         "origin",
+         [
+          2.80306,
+          0.0,
+          0
+         ]
+        ]
+       },
+       {
+        "add": [
+         "origin",
+         [
+          2.76112,
+          2.07339,
+          0
+         ]
+        ]
+       }
+      ],
+      "color": "rgb(38,95,82)",
+      "width": 2,
+      "widthMode": "depth",
+      "tracks": {
+       "draw": [
+        [
+         262.66765,
+         0
+        ],
+        [
+         263.26765,
+         1,
+         "smooth"
+        ],
+        [
+         273.93724,
+         1
+        ],
+        [
+         274.33724,
+         0,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         262.66765,
+         0.441
+        ],
+        [
+         274.33724,
+         0.441
+        ],
+        [
+         274.38724,
+         0
+        ]
+       ]
+      },
+      "_why": "HADI-GRID-2026-12-20 20:26: lifting grid line, rides origin; grows out from the axis as the grid rises, retracts toward it at the exit"
+     },
+     {
+      "id": "glift-g15a",
+      "kind": "polyline",
+      "points": [
+       {
+        "add": [
+         "origin",
+         [
+          0.02521,
+          1.49223,
+          0
+         ]
+        ]
+       },
+       {
+        "add": [
+         "origin",
+         [
+          -3.03584,
+          1.49278,
+          0
+         ]
+        ]
+       }
+      ],
+      "color": "rgb(38,95,82)",
+      "width": 2,
+      "widthMode": "depth",
+      "tracks": {
+       "draw": [
+        [
+         262.75741,
+         0
+        ],
+        [
+         263.35741,
+         1,
+         "smooth"
+        ],
+        [
+         273.90489,
+         1
+        ],
+        [
+         274.30489,
+         0,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         262.75741,
+         0.419
+        ],
+        [
+         274.30489,
+         0.419
+        ],
+        [
+         274.35489,
+         0
+        ]
+       ]
+      },
+      "_why": "HADI-GRID-2026-12-20 20:26: lifting grid line, rides origin; grows out from the axis as the grid rises, retracts toward it at the exit"
+     },
+     {
+      "id": "glift-g15b",
+      "kind": "polyline",
+      "points": [
+       {
+        "add": [
+         "origin",
+         [
+          0.02521,
+          1.49223,
+          0
+         ]
+        ]
+       },
+       {
+        "add": [
+         "origin",
+         [
+          3.42495,
+          1.49161,
+          0
+         ]
+        ]
+       }
+      ],
+      "color": "rgb(38,95,82)",
+      "width": 2,
+      "widthMode": "depth",
+      "tracks": {
+       "draw": [
+        [
+         262.75741,
+         0
+        ],
+        [
+         263.35741,
+         1,
+         "smooth"
+        ],
+        [
+         273.90489,
+         1
+        ],
+        [
+         274.30489,
+         0,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         262.75741,
+         0.419
+        ],
+        [
+         274.30489,
+         0.419
+        ],
+        [
+         274.35489,
+         0
+        ]
+       ]
+      },
+      "_why": "HADI-GRID-2026-12-20 20:26: lifting grid line, rides origin; grows out from the axis as the grid rises, retracts toward it at the exit"
+     },
+     {
+      "id": "glift-g16a",
+      "kind": "polyline",
+      "points": [
+       {
+        "add": [
+         "origin",
+         [
+          0.03015,
+          1.78438,
+          0
+         ]
+        ]
+       },
+       {
+        "add": [
+         "origin",
+         [
+          -3.01868,
+          1.78517,
+          0
+         ]
+        ]
+       }
+      ],
+      "color": "rgb(38,95,82)",
+      "width": 2,
+      "widthMode": "depth",
+      "tracks": {
+       "draw": [
+        [
+         262.84717,
+         0
+        ],
+        [
+         263.44717,
+         1,
+         "smooth"
+        ],
+        [
+         273.87254,
+         1
+        ],
+        [
+         274.27254,
+         0,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         262.84717,
+         0.397
+        ],
+        [
+         274.27254,
+         0.397
+        ],
+        [
+         274.32254,
+         0
+        ]
+       ]
+      },
+      "_why": "HADI-GRID-2026-12-20 20:26: lifting grid line, rides origin; grows out from the axis as the grid rises, retracts toward it at the exit"
+     },
+     {
+      "id": "glift-g16b",
+      "kind": "polyline",
+      "points": [
+       {
+        "add": [
+         "origin",
+         [
+          0.03015,
+          1.78438,
+          0
+         ]
+        ]
+       },
+       {
+        "add": [
+         "origin",
+         [
+          3.41646,
+          1.7835,
+          0
+         ]
+        ]
+       }
+      ],
+      "color": "rgb(38,95,82)",
+      "width": 2,
+      "widthMode": "depth",
+      "tracks": {
+       "draw": [
+        [
+         262.84717,
+         0
+        ],
+        [
+         263.44717,
+         1,
+         "smooth"
+        ],
+        [
+         273.87254,
+         1
+        ],
+        [
+         274.27254,
+         0,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         262.84717,
+         0.397
+        ],
+        [
+         274.27254,
+         0.397
+        ],
+        [
+         274.32254,
+         0
+        ]
+       ]
+      },
+      "_why": "HADI-GRID-2026-12-20 20:26: lifting grid line, rides origin; grows out from the axis as the grid rises, retracts toward it at the exit"
+     },
+     {
+      "id": "glift-g17a",
+      "kind": "polyline",
+      "points": [
+       {
+        "add": [
+         "origin",
+         [
+          0.03505,
+          2.07426,
+          0
+         ]
+        ]
+       },
+       {
+        "add": [
+         "origin",
+         [
+          -3.0017,
+          2.07521,
+          0
+         ]
+        ]
+       }
+      ],
+      "color": "rgb(38,95,82)",
+      "width": 2,
+      "widthMode": "depth",
+      "tracks": {
+       "draw": [
+        [
+         262.93693,
+         0
+        ],
+        [
+         263.53693,
+         1,
+         "smooth"
+        ],
+        [
+         273.84018,
+         1
+        ],
+        [
+         274.24018,
+         0,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         262.93693,
+         0.375
+        ],
+        [
+         274.24018,
+         0.375
+        ],
+        [
+         274.29018,
+         0
+        ]
+       ]
+      },
+      "_why": "HADI-GRID-2026-12-20 20:26: lifting grid line, rides origin; grows out from the axis as the grid rises, retracts toward it at the exit"
+     },
+     {
+      "id": "glift-g17b",
+      "kind": "polyline",
+      "points": [
+       {
+        "add": [
+         "origin",
+         [
+          0.03505,
+          2.07426,
+          0
+         ]
+        ]
+       },
+       {
+        "add": [
+         "origin",
+         [
+          3.408,
+          2.0732,
+          0
+         ]
+        ]
+       }
+      ],
+      "color": "rgb(38,95,82)",
+      "width": 2,
+      "widthMode": "depth",
+      "tracks": {
+       "draw": [
+        [
+         262.93693,
+         0
+        ],
+        [
+         263.53693,
+         1,
+         "smooth"
+        ],
+        [
+         273.84018,
+         1
+        ],
+        [
+         274.24018,
+         0,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         262.93693,
+         0.375
+        ],
+        [
+         274.24018,
+         0.375
+        ],
+        [
+         274.29018,
+         0
+        ]
+       ]
+      },
+      "_why": "HADI-GRID-2026-12-20 20:26: lifting grid line, rides origin; grows out from the axis as the grid rises, retracts toward it at the exit"
+     },
+     {
+      "id": "glift-m00a",
+      "kind": "polyline",
+      "points": [
+       {
+        "add": [
+         "origin",
+         [
+          -0.00039,
+          0.0,
+          0
+         ]
+        ]
+       },
+       {
+        "add": [
+         "origin",
+         [
+          -0.00838,
+          -0.46795,
+          0
+         ]
+        ]
+       }
+      ],
+      "color": "rgb(52,110,94)",
+      "width": 1.6,
+      "widthMode": "depth",
+      "tracks": {
+       "draw": [
+        [
+         262.61903,
+         0
+        ],
+        [
+         263.21903,
+         1,
+         "smooth"
+        ],
+        [
+         273.94018,
+         1
+        ],
+        [
+         274.29018,
+         0,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         262.61903,
+         0.55
+        ],
+        [
+         274.29018,
+         0.55
+        ],
+        [
+         274.34018,
+         0
+        ]
+       ]
+      },
+      "_why": "HADI-GRID-2026-12-20 20:26: lifting grid line, rides origin; grows out from the axis as the grid rises, retracts toward it at the exit"
+     },
+     {
+      "id": "glift-m00b",
+      "kind": "polyline",
+      "points": [
+       {
+        "add": [
+         "origin",
+         [
+          -0.00039,
+          0.0,
+          0
+         ]
+        ]
+       },
+       {
+        "add": [
+         "origin",
+         [
+          0.0173,
+          1.03502,
+          0
+         ]
+        ]
+       }
+      ],
+      "color": "rgb(52,110,94)",
+      "width": 1.6,
+      "widthMode": "depth",
+      "tracks": {
+       "draw": [
+        [
+         262.61903,
+         0
+        ],
+        [
+         263.21903,
+         1,
+         "smooth"
+        ],
+        [
+         273.94018,
+         1
+        ],
+        [
+         274.29018,
+         0,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         262.61903,
+         0.55
+        ],
+        [
+         274.29018,
+         0.55
+        ],
+        [
+         274.34018,
+         0
+        ]
+       ]
+      },
+      "_why": "HADI-GRID-2026-12-20 20:26: lifting grid line, rides origin; grows out from the axis as the grid rises, retracts toward it at the exit"
+     },
+     {
+      "id": "glift-m01a",
+      "kind": "polyline",
+      "points": [
+       {
+        "add": [
+         "origin",
+         [
+          0.35197,
+          0.0,
+          0
+         ]
+        ]
+       },
+       {
+        "add": [
+         "origin",
+         [
+          0.34656,
+          -0.46781,
+          0
+         ]
+        ]
+       }
+      ],
+      "color": "rgb(52,110,94)",
+      "width": 1.6,
+      "widthMode": "depth",
+      "tracks": {
+       "draw": [
+        [
+         262.77798,
+         0
+        ],
+        [
+         263.37798,
+         1,
+         "smooth"
+        ],
+        [
+         273.87143,
+         1
+        ],
+        [
+         274.22143,
+         0,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         262.77798,
+         0.516
+        ],
+        [
+         274.22143,
+         0.516
+        ],
+        [
+         274.27143,
+         0
+        ]
+       ]
+      },
+      "_why": "HADI-GRID-2026-12-20 20:26: lifting grid line, rides origin; grows out from the axis as the grid rises, retracts toward it at the exit"
+     },
+     {
+      "id": "glift-m01b",
+      "kind": "polyline",
+      "points": [
+       {
+        "add": [
+         "origin",
+         [
+          0.35197,
+          0.0,
+          0
+         ]
+        ]
+       },
+       {
+        "add": [
+         "origin",
+         [
+          0.37597,
+          2.07416,
+          0
+         ]
+        ]
+       }
+      ],
+      "color": "rgb(52,110,94)",
+      "width": 1.6,
+      "widthMode": "depth",
+      "tracks": {
+       "draw": [
+        [
+         262.77798,
+         0
+        ],
+        [
+         263.37798,
+         1,
+         "smooth"
+        ],
+        [
+         273.87143,
+         1
+        ],
+        [
+         274.22143,
+         0,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         262.77798,
+         0.516
+        ],
+        [
+         274.22143,
+         0.516
+        ],
+        [
+         274.27143,
+         0
+        ]
+       ]
+      },
+      "_why": "HADI-GRID-2026-12-20 20:26: lifting grid line, rides origin; grows out from the axis as the grid rises, retracts toward it at the exit"
+     },
+     {
+      "id": "glift-m02a",
+      "kind": "polyline",
+      "points": [
+       {
+        "add": [
+         "origin",
+         [
+          -0.34879,
+          0.0,
+          0
+         ]
+        ]
+       },
+       {
+        "add": [
+         "origin",
+         [
+          -0.37138,
+          -0.9318,
+          0
+         ]
+        ]
+       }
+      ],
+      "color": "rgb(52,110,94)",
+      "width": 1.6,
+      "widthMode": "depth",
+      "tracks": {
+       "draw": [
+        [
+         262.93693,
+         0
+        ],
+        [
+         263.53693,
+         1,
+         "smooth"
+        ],
+        [
+         273.80268,
+         1
+        ],
+        [
+         274.15268,
+         0,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         262.93693,
+         0.481
+        ],
+        [
+         274.15268,
+         0.481
+        ],
+        [
+         274.20268,
+         0
+        ]
+       ]
+      },
+      "_why": "HADI-GRID-2026-12-20 20:26: lifting grid line, rides origin; grows out from the axis as the grid rises, retracts toward it at the exit"
+     },
+     {
+      "id": "glift-m02b",
+      "kind": "polyline",
+      "points": [
+       {
+        "add": [
+         "origin",
+         [
+          -0.34879,
+          0.0,
+          0
+         ]
+        ]
+       },
+       {
+        "add": [
+         "origin",
+         [
+          -0.3237,
+          1.03512,
+          0
+         ]
+        ]
+       }
+      ],
+      "color": "rgb(52,110,94)",
+      "width": 1.6,
+      "widthMode": "depth",
+      "tracks": {
+       "draw": [
+        [
+         262.93693,
+         0
+        ],
+        [
+         263.53693,
+         1,
+         "smooth"
+        ],
+        [
+         273.80268,
+         1
+        ],
+        [
+         274.15268,
+         0,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         262.93693,
+         0.481
+        ],
+        [
+         274.15268,
+         0.481
+        ],
+        [
+         274.20268,
+         0
+        ]
+       ]
+      },
+      "_why": "HADI-GRID-2026-12-20 20:26: lifting grid line, rides origin; grows out from the axis as the grid rises, retracts toward it at the exit"
+     },
+     {
+      "id": "glift-m03a",
+      "kind": "polyline",
+      "points": [
+       {
+        "add": [
+         "origin",
+         [
+          1.05128,
+          0.0,
+          0
+         ]
+        ]
+       },
+       {
+        "add": [
+         "origin",
+         [
+          1.0484,
+          -0.93127,
+          0
+         ]
+        ]
+       }
+      ],
+      "color": "rgb(52,110,94)",
+      "width": 1.6,
+      "widthMode": "depth",
+      "tracks": {
+       "draw": [
+        [
+         263.09588,
+         0
+        ],
+        [
+         263.69588,
+         1,
+         "smooth"
+        ],
+        [
+         273.73393,
+         1
+        ],
+        [
+         274.08393,
+         0,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         263.09588,
+         0.447
+        ],
+        [
+         274.08393,
+         0.447
+        ],
+        [
+         274.13393,
+         0
+        ]
+       ]
+      },
+      "_why": "HADI-GRID-2026-12-20 20:26: lifting grid line, rides origin; grows out from the axis as the grid rises, retracts toward it at the exit"
+     },
+     {
+      "id": "glift-m03b",
+      "kind": "polyline",
+      "points": [
+       {
+        "add": [
+         "origin",
+         [
+          1.05128,
+          0.0,
+          0
+         ]
+        ]
+       },
+       {
+        "add": [
+         "origin",
+         [
+          1.05768,
+          2.07392,
+          0
+         ]
+        ]
+       }
+      ],
+      "color": "rgb(52,110,94)",
+      "width": 1.6,
+      "widthMode": "depth",
+      "tracks": {
+       "draw": [
+        [
+         263.09588,
+         0
+        ],
+        [
+         263.69588,
+         1,
+         "smooth"
+        ],
+        [
+         273.73393,
+         1
+        ],
+        [
+         274.08393,
+         0,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         263.09588,
+         0.447
+        ],
+        [
+         274.08393,
+         0.447
+        ],
+        [
+         274.13393,
+         0
+        ]
+       ]
+      },
+      "_why": "HADI-GRID-2026-12-20 20:26: lifting grid line, rides origin; grows out from the axis as the grid rises, retracts toward it at the exit"
+     },
+     {
+      "id": "glift-m04a",
+      "kind": "polyline",
+      "points": [
+       {
+        "add": [
+         "origin",
+         [
+          -1.05263,
+          0.0,
+          0
+         ]
+        ]
+       },
+       {
+        "add": [
+         "origin",
+         [
+          -1.08161,
+          -0.93206,
+          0
+         ]
+        ]
+       }
+      ],
+      "color": "rgb(52,110,94)",
+      "width": 1.6,
+      "widthMode": "depth",
+      "tracks": {
+       "draw": [
+        [
+         263.25483,
+         0
+        ],
+        [
+         263.85483,
+         1,
+         "smooth"
+        ],
+        [
+         273.66518,
+         1
+        ],
+        [
+         274.01518,
+         0,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         263.25483,
+         0.413
+        ],
+        [
+         274.01518,
+         0.413
+        ],
+        [
+         274.06518,
+         0
+        ]
+       ]
+      },
+      "_why": "HADI-GRID-2026-12-20 20:26: lifting grid line, rides origin; grows out from the axis as the grid rises, retracts toward it at the exit"
+     },
+     {
+      "id": "glift-m04b",
+      "kind": "polyline",
+      "points": [
+       {
+        "add": [
+         "origin",
+         [
+          -1.05263,
+          0.0,
+          0
+         ]
+        ]
+       },
+       {
+        "add": [
+         "origin",
+         [
+          -0.98811,
+          2.07459,
+          0
+         ]
+        ]
+       }
+      ],
+      "color": "rgb(52,110,94)",
+      "width": 1.6,
+      "widthMode": "depth",
+      "tracks": {
+       "draw": [
+        [
+         263.25483,
+         0
+        ],
+        [
+         263.85483,
+         1,
+         "smooth"
+        ],
+        [
+         273.66518,
+         1
+        ],
+        [
+         274.01518,
+         0,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         263.25483,
+         0.413
+        ],
+        [
+         274.01518,
+         0.413
+        ],
+        [
+         274.06518,
+         0
+        ]
+       ]
+      },
+      "_why": "HADI-GRID-2026-12-20 20:26: lifting grid line, rides origin; grows out from the axis as the grid rises, retracts toward it at the exit"
+     },
+     {
+      "id": "glift-m05a",
+      "kind": "polyline",
+      "points": [
+       {
+        "add": [
+         "origin",
+         [
+          1.75214,
+          0.0,
+          0
+         ]
+        ]
+       },
+       {
+        "add": [
+         "origin",
+         [
+          1.75796,
+          -0.93099,
+          0
+         ]
+        ]
+       }
+      ],
+      "color": "rgb(52,110,94)",
+      "width": 1.6,
+      "widthMode": "depth",
+      "tracks": {
+       "draw": [
+        [
+         263.41378,
+         0
+        ],
+        [
+         264.01378,
+         1,
+         "smooth"
+        ],
+        [
+         273.59643,
+         1
+        ],
+        [
+         273.94643,
+         0,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         263.41378,
+         0.378
+        ],
+        [
+         273.94643,
+         0.378
+        ],
+        [
+         273.99643,
+         0
+        ]
+       ]
+      },
+      "_why": "HADI-GRID-2026-12-20 20:26: lifting grid line, rides origin; grows out from the axis as the grid rises, retracts toward it at the exit"
+     },
+     {
+      "id": "glift-m05b",
+      "kind": "polyline",
+      "points": [
+       {
+        "add": [
+         "origin",
+         [
+          1.75214,
+          0.0,
+          0
+         ]
+        ]
+       },
+       {
+        "add": [
+         "origin",
+         [
+          1.73919,
+          2.07368,
+          0
+         ]
+        ]
+       }
+      ],
+      "color": "rgb(52,110,94)",
+      "width": 1.6,
+      "widthMode": "depth",
+      "tracks": {
+       "draw": [
+        [
+         263.41378,
+         0
+        ],
+        [
+         264.01378,
+         1,
+         "smooth"
+        ],
+        [
+         273.59643,
+         1
+        ],
+        [
+         273.94643,
+         0,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         263.41378,
+         0.378
+        ],
+        [
+         273.94643,
+         0.378
+        ],
+        [
+         273.99643,
+         0
+        ]
+       ]
+      },
+      "_why": "HADI-GRID-2026-12-20 20:26: lifting grid line, rides origin; grows out from the axis as the grid rises, retracts toward it at the exit"
+     },
+     {
+      "id": "glift-m06a",
+      "kind": "polyline",
+      "points": [
+       {
+        "add": [
+         "origin",
+         [
+          -1.75439,
+          0.0,
+          0
+         ]
+        ]
+       },
+       {
+        "add": [
+         "origin",
+         [
+          -1.79209,
+          -0.93234,
+          0
+         ]
+        ]
+       }
+      ],
+      "color": "rgb(52,110,94)",
+      "width": 1.6,
+      "widthMode": "depth",
+      "tracks": {
+       "draw": [
+        [
+         263.57273,
+         0
+        ],
+        [
+         264.17273,
+         1,
+         "smooth"
+        ],
+        [
+         273.52768,
+         1
+        ],
+        [
+         273.87768,
+         0,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         263.57273,
+         0.344
+        ],
+        [
+         273.87768,
+         0.344
+        ],
+        [
+         273.92768,
+         0
+        ]
+       ]
+      },
+      "_why": "HADI-GRID-2026-12-20 20:26: lifting grid line, rides origin; grows out from the axis as the grid rises, retracts toward it at the exit"
+     },
+     {
+      "id": "glift-m06b",
+      "kind": "polyline",
+      "points": [
+       {
+        "add": [
+         "origin",
+         [
+          -1.75439,
+          0.0,
+          0
+         ]
+        ]
+       },
+       {
+        "add": [
+         "origin",
+         [
+          -1.67051,
+          2.07483,
+          0
+         ]
+        ]
+       }
+      ],
+      "color": "rgb(52,110,94)",
+      "width": 1.6,
+      "widthMode": "depth",
+      "tracks": {
+       "draw": [
+        [
+         263.57273,
+         0
+        ],
+        [
+         264.17273,
+         1,
+         "smooth"
+        ],
+        [
+         273.52768,
+         1
+        ],
+        [
+         273.87768,
+         0,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         263.57273,
+         0.344
+        ],
+        [
+         273.87768,
+         0.344
+        ],
+        [
+         273.92768,
+         0
+        ]
+       ]
+      },
+      "_why": "HADI-GRID-2026-12-20 20:26: lifting grid line, rides origin; grows out from the axis as the grid rises, retracts toward it at the exit"
+     },
+     {
+      "id": "glift-m07a",
+      "kind": "polyline",
+      "points": [
+       {
+        "add": [
+         "origin",
+         [
+          2.45279,
+          0.0,
+          0
+         ]
+        ]
+       },
+       {
+        "add": [
+         "origin",
+         [
+          2.46727,
+          -0.93073,
+          0
+         ]
+        ]
+       }
+      ],
+      "color": "rgb(52,110,94)",
+      "width": 1.6,
+      "widthMode": "depth",
+      "tracks": {
+       "draw": [
+        [
+         263.73168,
+         0
+        ],
+        [
+         264.33168,
+         1,
+         "smooth"
+        ],
+        [
+         273.45893,
+         1
+        ],
+        [
+         273.80893,
+         0,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         263.73168,
+         0.309
+        ],
+        [
+         273.80893,
+         0.309
+        ],
+        [
+         273.85893,
+         0
+        ]
+       ]
+      },
+      "_why": "HADI-GRID-2026-12-20 20:26: lifting grid line, rides origin; grows out from the axis as the grid rises, retracts toward it at the exit"
+     },
+     {
+      "id": "glift-m07b",
+      "kind": "polyline",
+      "points": [
+       {
+        "add": [
+         "origin",
+         [
+          2.45279,
+          0.0,
+          0
+         ]
+        ]
+       },
+       {
+        "add": [
+         "origin",
+         [
+          2.42052,
+          2.07348,
+          0
+         ]
+        ]
+       }
+      ],
+      "color": "rgb(52,110,94)",
+      "width": 1.6,
+      "widthMode": "depth",
+      "tracks": {
+       "draw": [
+        [
+         263.73168,
+         0
+        ],
+        [
+         264.33168,
+         1,
+         "smooth"
+        ],
+        [
+         273.45893,
+         1
+        ],
+        [
+         273.80893,
+         0,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         263.73168,
+         0.309
+        ],
+        [
+         273.80893,
+         0.309
+        ],
+        [
+         273.85893,
+         0
+        ]
+       ]
+      },
+      "_why": "HADI-GRID-2026-12-20 20:26: lifting grid line, rides origin; grows out from the axis as the grid rises, retracts toward it at the exit"
+     },
+     {
+      "id": "glift-m08a",
+      "kind": "polyline",
+      "points": [
+       {
+        "add": [
+         "origin",
+         [
+          -2.45638,
+          -0.0,
+          0
+         ]
+        ]
+       },
+       {
+        "add": [
+         "origin",
+         [
+          -2.5028,
+          -0.9326,
+          0
+         ]
+        ]
+       }
+      ],
+      "color": "rgb(52,110,94)",
+      "width": 1.6,
+      "widthMode": "depth",
+      "tracks": {
+       "draw": [
+        [
+         263.89063,
+         0
+        ],
+        [
+         264.49063,
+         1,
+         "smooth"
+        ],
+        [
+         273.39018,
+         1
+        ],
+        [
+         273.74018,
+         0,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         263.89063,
+         0.275
+        ],
+        [
+         273.74018,
+         0.275
+        ],
+        [
+         273.79018,
+         0
+        ]
+       ]
+      },
+      "_why": "HADI-GRID-2026-12-20 20:26: lifting grid line, rides origin; grows out from the axis as the grid rises, retracts toward it at the exit"
+     },
+     {
+      "id": "glift-m08b",
+      "kind": "polyline",
+      "points": [
+       {
+        "add": [
+         "origin",
+         [
+          -2.45638,
+          -0.0,
+          0
+         ]
+        ]
+       },
+       {
+        "add": [
+         "origin",
+         [
+          -2.35308,
+          2.07503,
+          0
+         ]
+        ]
+       }
+      ],
+      "color": "rgb(52,110,94)",
+      "width": 1.6,
+      "widthMode": "depth",
+      "tracks": {
+       "draw": [
+        [
+         263.89063,
+         0
+        ],
+        [
+         264.49063,
+         1,
+         "smooth"
+        ],
+        [
+         273.39018,
+         1
+        ],
+        [
+         273.74018,
+         0,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         263.89063,
+         0.275
+        ],
+        [
+         273.74018,
+         0.275
+        ],
+        [
+         273.79018,
+         0
+        ]
+       ]
+      },
+      "_why": "HADI-GRID-2026-12-20 20:26: lifting grid line, rides origin; grows out from the axis as the grid rises, retracts toward it at the exit"
+     },
+     {
+      "id": "grid-glare",
+      "kind": "plane",
+      "object_id": "u04-grid-glare",
+      "corners": [
+       "glareTL",
+       "glareTR",
+       "glareBR",
+       "glareBL"
+      ],
+      "subdiv": 12,
+      "tracks": {
+       "opacity": [
         [
          262.47285,
-         0,
-         "smooth"
-        ]
-       ]
-      },
-      "_why": "EXEC-B037-PARITY J2a/A1: cyan lattice (scene.py glow 59,166,231 + core 10,76,103) on the flat-grid footprint, rises z0.13->2.20977 film 257.29-258.29 (cut 245.04-246.04); wave highlight frame 2 of 3, crossfaded for the travelling wave (Hadi Doc 2026-12-07)"
-     },
-     {
-      "id": "lattice-wave3",
-      "kind": "plane",
-      "asset": "b036-lattice3",
-      "corners": [
-       "latTL",
-       "latTR",
-       "latBR",
-       "latBL"
-      ],
-      "subdiv": 16,
-      "tracks": {
-       "opacity": [
-        [
-         261.97285,
          0
         ],
         [
-         262.47285,
-         1,
-         "smooth"
+         262.507,
+         0.2374,
+         "linear"
         ],
         [
-         273.390184,
-         1
+         262.54114,
+         0.4617,
+         "linear"
         ],
         [
-         274.890184,
-         0,
-         "smooth"
+         262.57529,
+         0.673,
+         "linear"
+        ],
+        [
+         262.60944,
+         0.8714,
+         "linear"
+        ],
+        [
+         262.64358,
+         0.8667,
+         "linear"
+        ],
+        [
+         262.67773,
+         0.8403,
+         "linear"
+        ],
+        [
+         262.71187,
+         0.8139,
+         "linear"
+        ],
+        [
+         262.74602,
+         0.7876,
+         "linear"
+        ],
+        [
+         262.78017,
+         0.7614,
+         "linear"
+        ],
+        [
+         262.81431,
+         0.7353,
+         "linear"
+        ],
+        [
+         262.84846,
+         0.7092,
+         "linear"
+        ],
+        [
+         262.88261,
+         0.6832,
+         "linear"
+        ],
+        [
+         262.91675,
+         0.6574,
+         "linear"
+        ],
+        [
+         262.9509,
+         0.6316,
+         "linear"
+        ],
+        [
+         262.98505,
+         0.6059,
+         "linear"
+        ],
+        [
+         263.01919,
+         0.5803,
+         "linear"
+        ],
+        [
+         263.05334,
+         0.5548,
+         "linear"
+        ],
+        [
+         263.08748,
+         0.5295,
+         "linear"
+        ],
+        [
+         263.12163,
+         0.5042,
+         "linear"
+        ],
+        [
+         263.15578,
+         0.479,
+         "linear"
+        ],
+        [
+         263.18992,
+         0.454,
+         "linear"
+        ],
+        [
+         263.22407,
+         0.4291,
+         "linear"
+        ],
+        [
+         263.25822,
+         0.4043,
+         "linear"
+        ],
+        [
+         263.29236,
+         0.3797,
+         "linear"
+        ],
+        [
+         263.32651,
+         0.3552,
+         "linear"
+        ],
+        [
+         263.36065,
+         0.3309,
+         "linear"
+        ],
+        [
+         263.3948,
+         0.3067,
+         "linear"
+        ],
+        [
+         263.42895,
+         0.2827,
+         "linear"
+        ],
+        [
+         263.46309,
+         0.2588,
+         "linear"
+        ],
+        [
+         263.49724,
+         0.2352,
+         "linear"
+        ],
+        [
+         263.53139,
+         0.2118,
+         "linear"
+        ],
+        [
+         263.56553,
+         0.1886,
+         "linear"
+        ],
+        [
+         263.59968,
+         0.1657,
+         "linear"
+        ],
+        [
+         263.63383,
+         0.1431,
+         "linear"
+        ],
+        [
+         263.66797,
+         0.1208,
+         "linear"
+        ],
+        [
+         263.70212,
+         0.0988,
+         "linear"
+        ],
+        [
+         263.73626,
+         0.0773,
+         "linear"
+        ],
+        [
+         263.77041,
+         0.0563,
+         "linear"
+        ],
+        [
+         263.80456,
+         0.0361,
+         "linear"
+        ],
+        [
+         263.8387,
+         0.0168,
+         "linear"
+        ],
+        [
+         263.87285,
+         0.0,
+         "linear"
+        ],
+        [
+         263.92285,
+         0
         ]
        ]
       },
-      "_why": "EXEC-B037-PARITY J2a/A1: cyan lattice (scene.py glow 59,166,231 + core 10,76,103) on the flat-grid footprint, rises z0.13->2.20977 film 257.29-258.29 (cut 245.04-246.04); plain lattice, stays as the reference-speed plane, exits film 272.32-273.82"
+      "_why": "HADI-GRID-2026-12-20 20:26 (\"a pulse of glare propagate from its centre\"): one warm ring rendered in Blender (u04-grid-glare.png), on the rising grid plane, expands from the origin on \"grid\" and fades before the edges; camera-exact because it is a plane in the same space"
      },
      {
       "id": "ink-history",
