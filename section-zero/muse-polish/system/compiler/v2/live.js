@@ -111,7 +111,8 @@ window.MuseLive = {
       const rs = r => { const a = []; for (let i = 0; i < r.length; i++) a.push(r.start(i).toFixed(1) + '-' + r.end(i).toFixed(1)); return a.join(','); };
       const log = []; const orig = Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype, 'currentTime');
       Object.defineProperty(v, 'currentTime', {get() { return orig.get.call(this); }, set(x) { log.push('set ' + (+x).toFixed(1) + ' by ' + ((new Error).stack.split('\n')[2] || '').trim().slice(0, 60)); log.splice(0, log.length - 6); orig.set.call(this, x); }});
-      setInterval(() => { dl.textContent = 't=' + orig.get.call(v).toFixed(2) + ' rs=' + v.readyState + ' ns=' + v.networkState + ' err=' + (v.error && v.error.code) + ' seekable=' + rs(v.seekable) + ' buf=' + rs(v.buffered) + ' src=' + v.currentSrc.slice(0, 90) + '\n' + log.join('\n'); }, 300);
+      let probe = 'probe…'; fetch(v.currentSrc || at(w.src), {headers: {Range: 'bytes=1000-1099'}}).then(r => { probe = 'fetch range -> ' + r.status + ' ' + (r.headers.get('content-range') || ''); }).catch(e => { probe = 'fetch err ' + e; });
+      setInterval(() => { dl.textContent = 'sw=' + (navigator.serviceWorker && navigator.serviceWorker.controller ? navigator.serviceWorker.controller.scriptURL : 'none') + ' ' + probe + '\nt=' + orig.get.call(v).toFixed(2) + ' rs=' + v.readyState + ' ns=' + v.networkState + ' err=' + (v.error && v.error.code) + ' seekable=' + rs(v.seekable) + ' buf=' + rs(v.buffered) + ' src=' + v.currentSrc.slice(0, 90) + '\n' + log.join('\n'); }, 300);
     }
     return {video: v};
   },
