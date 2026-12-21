@@ -265,7 +265,7 @@ kids.append(ppin("attA", "p1", (x0A, YS1), [
   {"type": "text", "tier": "inkL", "color": INK_A, "at": [round(bA - x0A - tw('there')/2, 1), 0], "text": "there", "words": [{"text": "there", "t": round(s('lookback', 'attention'), 3)}], "wrap": 400},
   arcs_node(layA, bA - x0A, A_wts, s('lookback', 'learn'), s('lookback', 'mattered'),
             "S22: on 'look back' the blank looks back at every earlier word (the arcs are drawn from it); on 'mattered most' they part: 'time' and 'Once' carry the most"),
-  *note_nodes((bA - x0A + 85)/2, "@lookback.mattered")],
+  ],   # round 19 (Hadi Dec 21: no side notes): the "an illustration · a thicker line" note is gone
   "@tryit.i-0.9", "S22: the same sentence, now whole, and the blank after it; arcs from each earlier word into the blank, widest from the words that matter most; it lifts away with its page on 'Try it'",
   t_in="@lookback.It"))
 # N29: I tied my boat at the -> dock; boat -> horse -> post (page 3)
@@ -310,7 +310,7 @@ kids.append(ppin("attB", "p3", (xB, YS), [
   arcs_node(layC, bC - xB, C_wts, s('horse', 'horse'), s('horse', 'horse') + 0.01,
             "'Change boat to horse': the arcs are drawn again from the new blank; 'horse' is widest and 'tied' gains (one ties a horse to a post)",
             draw_dur=0.7),
-  *note_nodes((bB - xB + 85)/2, "@dock.dock", {"at": "@named.The-0.75", "dur": "quick", "why": "round 17 text check: gone before the page pulls back and its 48 px lines shrink below the minimum"})],
+  ],   # round 19: the illustration note is gone (no side notes)
   "@named.The-0.4", "S22: 'Try it': typed as it is read and 'dock' written as it is said; then 'change boat to horse': only that word changes, the rest of the line makes room, the arcs move with it, and 'post' is written; it lifts away with its page on 'Tested'"))
 # N30 removed in round 16: the translation-score page went with its line ('Tested on translation, it set new records.' is not in script v6;
 # plan/BEATS-r16.md beat 32: nothing on screen without its words)
@@ -568,12 +568,7 @@ kids.append({"type": "group", "id": "gptx", "children": [
   {"type": "text", "tier": "amber", "at": [960, 845], "text": "Transformer", "style": {"align": "center"}, "backing": BACK, "in": {"at": "@tee.Transformer", "dur": "std", "preset": "fade"}, "out": {"at": "@tee:end+0.9", "dur": "quick"}}],
   "time": ["@tee", "@tee:end+1.4"],
   "why": "S25: what GPT stands for; 'Transformer' in amber as it is said, low in the frame, under the window"})
-kids.append({"type": "pin", "id": "towers", "at3d": [STACK_C[0], round(STACK_C[1] - 1.8, 3), STACK_C[2]],   # 0.34 m under the towers' lowest layer, so no mote crosses the words
-  "in": {"at": "@named.Transformer+1.0", "dur": "std", "preset": "fade"}, "out": {"at": "@tee.The", "dur": "quick"},
-  "pinned": [{"type": "text", "tier": "source", "at": [0, 0], "text": "two stacks of six layers,", "style": {"align": "center"}, "backing": {"fill": "rgba(6,8,14,0.62)", "pad": [26, 12], "feather": 20}},
-             {"type": "text", "tier": "source", "at": [0, 56], "text": "as in the 2017 paper", "style": {"align": "center"}, "backing": {"fill": "rgba(6,8,14,0.62)", "pad": [26, 12], "feather": 20}}],
-  "pinned_why": "round 16 review B8: dark ink on the lavender room measured 2.6:1; now the cream caption tier on the dark halo every other caption uses",
-  "why": "S24: says what the two towers are: the paper's encoder and decoder are each a stack of N = 6 identical layers (section 3.1), drawn as six layers of motes each; on the desk under the towers, in ink, once they have formed"})
+# round 19 (Hadi Dec 21: no side notes): the "two stacks of six layers, as in the 2017 paper" caption is gone
 
 # round 9: page 1's ink is drawn as an overlay, so it does not know when the title page lies on top of it; while the title page is
 # down for 'A team at Google' (it falls from 'team.A' and is opaque within 0.35 s), page 1's lines fade with it and come back as it

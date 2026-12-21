@@ -470,42 +470,6 @@
       "preset": "fade"
      },
      "why": "S22: on 'look back' the blank looks back at every earlier word (the arcs are drawn from it); on 'mattered most' they part: 'time' and 'Once' carry the most; arc lift 40 px + 0.15 of its span: each arc stands clear of its neighbours; drawn in amber ink with no glow (ink on paper does not glow); beads are the film's honey tokens on paper (round 8, r7 review B1: at 3.5 px in the arc's own colour they read as ink dots; round 10, r9 review B1: at 6 px they were too small to carry the pause): 10 px, growing 6 px with weight, a brighter honey amber than the arc, so the eye sees tokens carried along each line; beads cross an arc in 2.2 s (0.45 a second), slower than reading, so they drift like a current rather than flick"
-    },
-    {
-     "type": "text",
-     "tier": "inkS",
-     "at": [
-      386.5,
-      120
-     ],
-     "text": "an illustration · a thicker line",
-     "style": {
-      "align": "center"
-     },
-     "in": {
-      "at": "@lookback.mattered",
-      "dur": "std",
-      "preset": "fade"
-     },
-     "why": "the weights are an illustration (plan/facts.md), so the page says so, in two short lines under the sentence"
-    },
-    {
-     "type": "text",
-     "tier": "inkS",
-     "at": [
-      386.5,
-      180
-     ],
-     "text": "means that word counts more",
-     "style": {
-      "align": "center"
-     },
-     "in": {
-      "at": "@lookback.mattered",
-      "dur": "std",
-      "preset": "fade"
-     },
-     "why": "the weights are an illustration (plan/facts.md), so the page says so, in two short lines under the sentence"
     }
    ],
    "why": "S22: the same sentence, now whole, and the blank after it; arcs from each earlier word into the blank, widest from the words that matter most; it lifts away with its page on 'Try it' (written in ink on the paper's page 1)",
@@ -1111,52 +1075,6 @@
       "preset": "fade"
      },
      "why": "'Change boat to horse': the arcs are drawn again from the new blank; 'horse' is widest and 'tied' gains (one ties a horse to a post); arc lift 40 px + 0.15 of its span: each arc stands clear of its neighbours; drawn in amber ink with no glow (ink on paper does not glow); beads are the film's honey tokens on paper (round 8, r7 review B1: at 3.5 px in the arc's own colour they read as ink dots; round 10, r9 review B1: at 6 px they were too small to carry the pause): 10 px, growing 6 px with weight, a brighter honey amber than the arc, so the eye sees tokens carried along each line; beads cross an arc in 2.2 s (0.45 a second), slower than reading, so they drift like a current rather than flick"
-    },
-    {
-     "type": "text",
-     "tier": "inkS",
-     "at": [
-      427.5,
-      120
-     ],
-     "text": "an illustration · a thicker line",
-     "style": {
-      "align": "center"
-     },
-     "in": {
-      "at": "@dock.dock",
-      "dur": "std",
-      "preset": "fade"
-     },
-     "why": "the weights are an illustration (plan/facts.md), so the page says so, in two short lines under the sentence",
-     "out": {
-      "at": "@named.The-0.75",
-      "dur": "quick",
-      "why": "round 17 text check: gone before the page pulls back and its 48 px lines shrink below the minimum"
-     }
-    },
-    {
-     "type": "text",
-     "tier": "inkS",
-     "at": [
-      427.5,
-      180
-     ],
-     "text": "means that word counts more",
-     "style": {
-      "align": "center"
-     },
-     "in": {
-      "at": "@dock.dock",
-      "dur": "std",
-      "preset": "fade"
-     },
-     "why": "the weights are an illustration (plan/facts.md), so the page says so, in two short lines under the sentence",
-     "out": {
-      "at": "@named.The-0.75",
-      "dur": "quick",
-      "why": "round 17 text check: gone before the page pulls back and its 48 px lines shrink below the minimum"
-     }
     }
    ],
    "why": "S22: 'Try it': typed as it is read and 'dock' written as it is said; then 'change boat to horse': only that word changes, the rest of the line makes room, the arcs move with it, and 'post' is written; it lifts away with its page on 'Tested' (written in ink on the paper's page 3)"
@@ -1553,68 +1471,6 @@
     "@tee:end+1.4"
    ],
    "why": "S25: what GPT stands for; 'Transformer' in amber as it is said, low in the frame, under the window"
-  },
-  {
-   "type": "pin",
-   "id": "towers",
-   "at3d": [
-    -296.2615625,
-    2.6,
-    -28.3
-   ],
-   "in": {
-    "at": "@named.Transformer+1.0",
-    "dur": "std",
-    "preset": "fade"
-   },
-   "out": {
-    "at": "@tee.The",
-    "dur": "quick"
-   },
-   "pinned": [
-    {
-     "type": "text",
-     "tier": "source",
-     "at": [
-      0,
-      0
-     ],
-     "text": "two stacks of six layers,",
-     "style": {
-      "align": "center"
-     },
-     "backing": {
-      "fill": "rgba(22,18,30,0.66)",
-      "pad": [
-       26,
-       12
-      ],
-      "feather": 27.0
-     }
-    },
-    {
-     "type": "text",
-     "tier": "source",
-     "at": [
-      0,
-      56
-     ],
-     "text": "as in the 2017 paper",
-     "style": {
-      "align": "center"
-     },
-     "backing": {
-      "fill": "rgba(22,18,30,0.66)",
-      "pad": [
-       26,
-       12
-      ],
-      "feather": 27.0
-     }
-    }
-   ],
-   "pinned_why": "round 16 review B8: dark ink on the lavender room measured 2.6:1; now the cream caption tier on the dark halo every other caption uses",
-   "why": "S24: says what the two towers are: the paper's encoder and decoder are each a stack of N = 6 identical layers (section 3.1), drawn as six layers of motes each; on the desk under the towers, in ink, once they have formed"
   }
  ],
  "why": "Act 3 words: the year markers, then what is written on the 2017 window's glass (cream: people's text; amber: what the model writes)."

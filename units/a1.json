@@ -357,7 +357,7 @@
       0,
       146
      ],
-     "text": "≈ 300 trillion tokens (an estimate)",
+     "text": "≈ 300 trillion tokens",
      "in": {
       "at": "@howmuch.three",
       "dur": "std",
@@ -380,14 +380,6 @@
       },
       {
        "text": "tokens",
-       "t": -1000000000.0
-      },
-      {
-       "text": "(an",
-       "t": -1000000000.0
-      },
-      {
-       "text": "estimate)",
        "t": -1000000000.0
       }
      ]
@@ -1044,27 +1036,6 @@
       23
      ],
      "text": "hamburger"
-    },
-    {
-     "type": "text",
-     "tier": "source",
-     "at": [
-      -17.0,
-      118
-     ],
-     "style": {
-      "align": "center"
-     },
-     "text": "split as in OpenAI's own example",
-     "backing": {
-      "fill": "rgba(22,18,30,0.76)",
-      "pad": [
-       24,
-       12
-      ],
-      "feather": 24.3
-     },
-     "why": "whose split this is: tokenizers cut words differently, and this is the split OpenAI's guide gives for 'hamburger'"
     }
    ],
    "why": "'part of a longer one': one tile over three motes packed edge to edge, the whole word, so at the split nothing jumps"
@@ -1151,27 +1122,6 @@
       23
      ],
      "text": "bur"
-    },
-    {
-     "type": "text",
-     "tier": "source",
-     "at": [
-      -17.0,
-      118
-     ],
-     "style": {
-      "align": "center"
-     },
-     "text": "split as in OpenAI's own example",
-     "backing": {
-      "fill": "rgba(22,18,30,0.76)",
-      "pad": [
-       24,
-       12
-      ],
-      "feather": 24.3
-     },
-     "why": "the same line, carried on by the middle piece after the split, centred under the three pieces"
     }
    ],
    "why": "a token, seen close, is a piece of text: the tile sits on its mote"

@@ -158,9 +158,15 @@ def _bandshape(k):
     return {"kind": "points", "points": band(y0, hgt), "right": [1, 0, 0], "up": [0, 1, 0]}
 band_phases = [{"id": "band0", "at": round(cue_t('tenth', 'tenth'), 3), "mode": "form", "agents": [0, CRM_N], "shape": _bandshape(0), "arrive": 0.8, "sway": 0.05, "swayRate": 0.25, "alpha": 1,
   "why": "beat 9, 'a tenth': people's text wraps the bottom of the month's cube as one band of the same volume, one slab of the cube's ten"}]
-for k in range(1, 11):
-    band_phases.append({"id": "band%d" % k, "at": round(_T0 + k*_dt, 3), "mode": "form", "agents": [0, CRM_N], "shape": _bandshape(k), "arrive": 0.28, "sway": 0.05, "swayRate": 0.25, "alpha": 1,
-      "why": ("beat 11: the band steps up one band-height (%d of 10.7) as 'more than ten times' is said" % (k + 1)) if k < 10 else "beat 11: the last 0.7 of a band, at the top: 10.7 bands fill the month's cube as the line ends"})
+# round 19 (Hadi Dec 21: stop-start motion is objectively wrong): the band rises up the cube in one continuous move from 'ten' to the line's
+# end, at an even speed (it counts the tens by passing them, it does not stop at each); 40 targets a quarter band apart, each reached in
+# 0.6 of the time between two bands, so it never settles on the way
+_NB = 40
+for j in range(1, _NB + 1):
+    _y = _bot + (side_a - BAND_H)*j/_NB
+    band_phases.append({"id": "band%d" % j, "at": round(_T0 + (_T1 - _T0)*j/_NB, 3), "mode": "form", "agents": [0, CRM_N],
+      "shape": {"kind": "points", "points": band(_y, BAND_H), "right": [1, 0, 0], "up": [0, 1, 0]}, "arrive": round(1.8*(_T1 - _T0)/_NB, 3), "sway": 0.05, "swayRate": 0.25, "alpha": 1,
+      "why": "beat 11: the band rises continuously up the month's cube as 'more than ten times' is said (%d of %d)" % (j, _NB)})
 _top = {"kind": "points", "points": band(_bot + side_a + BAND_H*1.5, BAND_H), "right": [1, 0, 0], "up": [0, 1, 0]}
 band_phases += [
   {"id": "exit0", "at": round(_T1 + 0.1, 3), "mode": "form", "agents": [0, CRM_N], "shape": _top, "arrive": 0.4, "sway": 0.05, "swayRate": 0.25, "alpha": 0, "fade": 0.3,
@@ -256,10 +262,10 @@ past = {
   "start": {"kind": "ball", "center": PAST, "radius": 6, "alpha": 0}, "t0": -1.0, "flock": amber["flock"],
   "phases": [
     {"id": "p_in", "at": "@growth.Its", "mode": "flock", "center": PAST, "radius": [10, 6, 10], "alpha": 1, "fade": 0.5, "why": "S5: a small swarm, left of the month (earlier is left)"},
-    ] + [{"id": "p_grow%d" % _k, "at": "@growth.grew+%.2f" % (_k*0.28), "mode": "form",
-          "shape": {"kind": "ball", "center": r1([PAST[0] + (R[0] - PAST[0])*(_k + 1)/6, PAST[1] + (R[1] - PAST[1])*(_k + 1)/6, PAST[2] + (R[2] - PAST[2])*(_k + 1)/6]), "radius": 10 + 3*_k},
-          "arrive": 0.2, "alpha": 1, "fade": 0.5,
-          "why": "S5: the small swarm moves right (later is right) one step for each date the ticker shows, so it travels with the clock and reaches the month on '2026' (round 16: as a flock at 6-9 m/s it never left its place in the line's 2 s)"} for _k in range(6)] + [
+    ] + [{"id": "p_grow%d" % _k, "at": "@growth.grew+%.3f" % (_k*1.68/24), "mode": "form",
+          "shape": {"kind": "ball", "center": r1([PAST[i] + (R[i] - PAST[i])*(0.5 - 0.5*math.cos(math.pi*(_k + 1)/24)) for i in range(3)]), "radius": round(10 + 18*(_k + 1)/24, 2)},
+          "arrive": 0.35, "alpha": 1, "fade": 0.5,
+          "why": "S5 (round 19, Hadi Dec 21: the swarm moved and stopped four times, objectively wrong): the small swarm travels right (later is right) in one continuous eased move from 'grew' to the month, 1.68 s; 24 targets 0.07 s apart, each reached in 0.35 s, so it never settles between them (speed never drops to zero), eased in and out along the path, and it grows as it goes"} for _k in range(24)] + [
     {"id": "p_gone", "at": "@growth.grew+1.68", "mode": "form", "shape": {"kind": "ball", "center": R, "radius": 60}, "arrive": 0.8, "alpha": 0, "fade": 0.4,
      "why": "S5: arrived, it is lost in the month's swarm, which has swollen back to full around it"},
   ]}
@@ -311,12 +317,12 @@ a1 = {"type": "group", "id": "a1", "chapter": "Scale", "time": [0, "@where:end"]
          pinned=[{"type": "text", "tier": "amber", "at": [0, 0], "text": "more than 300×", "backing": {"fill": "rgba(6,8,14,0.62)", "pad": [30, 16], "feather": 22},
                   "why": "the same soft backing as the name it replaces, so the swarm's top edge never shows through the words"}]),
     label("a1-people", "must", unproject(C6, T6, 1470, 200, project(C6, T6, CREAM)[2]), "usable public text written by people", "@howmuch.usable", "@howmuch:end", "S6: names the cream swarm beside it, to its right (round 6 stills: placed above it, the swarm gathers onto the words, because the swarm settles 300 px under the frame top and is about 400 px tall). The right third is the one region no rising mote crosses: the motes climb from the windows lower right toward the swarm's centre, left of x 1000 above y 400; two short centred lines keep the block 270 px tall",
-          extra=[{"type": "text", "tier": "source", "at": [0, 146], "text": "≈ 300 trillion tokens (an estimate)", "in": {"at": "@howmuch.three", "dur": "std", "preset": "fade"}, "why": "written as the number is said (round 8, r7 review note 2: on 'estimated' it came about 1 s before the number)"}]),
+          extra=[{"type": "text", "tier": "source", "at": [0, 146], "text": "≈ 300 trillion tokens", "in": {"at": "@howmuch.three", "dur": "std", "preset": "fade"}, "why": "written as the number is said (round 8, r7 review note 2: on 'estimated' it came about 1 s before the number)"}]),
     label("a1-10x", "amber", [925, round(330 - side_a/2 - 14, 1), -250], "more than 10× that, every month", "@tenfold.ten", "@again.again#2:end-0.4", "S9: the multiple the narration says ('more than ten times that'), over the cube that is filling"),
     ]}
 for c_ in a1["children"]:
     if c_["id"] == "a1-people":   # 'public text' / 'written by people' and '≈ 300 trillion tokens' / '(an estimate)': the engine wraps between words, so the words are listed
-        for tx_, wrap_ in ((c_["pinned"][0], 640), (c_["pinned"][1], 520)):
+        for tx_, wrap_ in ((c_["pinned"][0], 640), (c_["pinned"][1], 520)):   # round 19: '(an estimate)' removed (Hadi Dec 21: no side notes; the narration says 'estimated')
             tx_["wrap"] = wrap_; tx_["words"] = [{"text": w_, "t": -1e9} for w_ in tx_["text"].split()]
 a1["children"][-1]["pinned"][0]["at"] = [0, 72]   # 72 px under its point: the text check found the caption 27 px from the top edge (title-safe starts at 54), and 49 px as the camera tilts down on "So where"
 # ---------------- beat 7 (round 16): text written by people, shown as people's writing ----------------
@@ -366,13 +372,6 @@ a1["children"] += [
   ]
 # the source of the split, under the word from the moment it appears (2.1 s on screen), on a dark backing so it reads over the motes
 # behind it (round 6 review: 0.5 s, 1.7:1 over the motes)
-_hb = next(c for c in a1["children"] if c.get("id") == "t-hamburger")
-_hb["pinned"].append({"type": "text", "tier": "source", "at": [round((HB_SPAN[0] + HB_SPAN[1])/2 - _c[4], 1), 118], "style": {"align": "center"},
-    "text": "split as in OpenAI's own example", "backing": {"fill": "rgba(6,8,14,0.72)", "pad": [24, 12], "feather": 18},
-    "why": "whose split this is: tokenizers cut words differently, and this is the split OpenAI's guide gives for 'hamburger'"})
-_bur = next(c for c in a1["children"] if c.get("id") == "t-bur")
-_bur["pinned"].append({"type": "text", "tier": "source", "at": [round(SPLIT_MID, 1), 118], "style": {"align": "center"},
-    "text": "split as in OpenAI's own example", "backing": {"fill": "rgba(6,8,14,0.72)", "pad": [24, 12], "feather": 18},
-    "why": "the same line, carried on by the middle piece after the split, centred under the three pieces"})
+# round 19 (Hadi Dec 21: side notes are not video-level content): the "split as in OpenAI's own example" source line is gone; the source stays in plan/facts.md
 json.dump(a1, open('/home/claude/q4/wt/units/a1.json', 'w'), indent=1, ensure_ascii=False)
 print('cube sides', side_a, side_c, 'C2', r1(C2), 'num', r1(num_c))
