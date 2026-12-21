@@ -3560,7 +3560,8 @@
      },
      {
       "kind": "plane",
-      "asset": "b036-chip-runabout",
+      "object_id": "u3-runabout",
+      "object_state": "chip-tray",
       "corners": [
        [
         -2.14488,
@@ -4149,17 +4150,17 @@
          "standard"
         ],
         [
-         263.72285,
+         263.57285,
          1
         ],
         [
-         263.92285,
+         263.72285,
          0,
          "standard"
         ]
        ]
       },
-      "_why": "EXEC-B037-PARITY J4b: [6,2,2] chip state (cut 247.54-248.04), generated from c620 glyphs"
+      "_why": "EXEC-B037-PARITY J4b: [6,2,2] chip state (cut 247.54-248.04), generated from c620 glyphs | G01b (Hadi lock 21:23; ghost [6, 2, 8] = 0/2 and 3 glyphs overlapping in the crossfade): readout swap sequenced, no crossfade - chip-c622 1->0 by node 263.72285, chip-c623 0->1 from 263.87285 (0.15 s gap)"
      },
      {
       "id": "chip-c623",
@@ -4174,11 +4175,11 @@
       "tracks": {
        "opacity": [
         [
-         263.72285,
+         263.87285,
          0
         ],
         [
-         263.92285,
+         264.07285,
          1,
          "standard"
         ],
@@ -4193,7 +4194,7 @@
         ]
        ]
       },
-      "_why": "speedboat values chip from the cut (CP-O1); cross-fades 0.2 s between values; no houseboat chip (cut has none) | hangs just below the speedboat as in the cut (off the book corner), rides with it on the lift | B039: fades as the 13-ray map grows, as in cut 260-263 (speedboat leaves, its lift becomes the map's stem) | EXEC-B037-PARITY J4b: [6,2,3] from film 259.99 (cut 248.04), chip gone 262.02-262.52 (plan J4b)"
+      "_why": "speedboat values chip from the cut (CP-O1); cross-fades 0.2 s between values; no houseboat chip (cut has none) | hangs just below the speedboat as in the cut (off the book corner), rides with it on the lift | B039: fades as the 13-ray map grows, as in cut 260-263 (speedboat leaves, its lift becomes the map's stem) | EXEC-B037-PARITY J4b: [6,2,3] from film 259.99 (cut 248.04), chip gone 262.02-262.52 (plan J4b) | G01b (Hadi lock 21:23; ghost [6, 2, 8] = 0/2 and 3 glyphs overlapping in the crossfade): readout swap sequenced, no crossfade - chip-c622 1->0 by node 263.72285, chip-c623 0->1 from 263.87285 (0.15 s gap)"
      }
     ]
    },
@@ -6080,7 +6081,8 @@
       "id": "chip-runabout",
       "kind": "sprite",
       "at": "chip-runabout",
-      "asset": "b039-chip_runabout",
+      "object_id": "u3-runabout",
+      "object_state": "name-plate",
       "size": 1.31775,
       "anchor": [
        0.5,
@@ -10035,9 +10037,9 @@
      1.57274
     ],
     "chip-canoe": [
-     -1.05666,
-     -0.53977,
-     1.25318
+     -1.05552,
+     -0.54073,
+     1.24048
     ],
     "tip-galleon": [
      1.92882,
@@ -10140,9 +10142,9 @@
      0.83025
     ],
     "chipedge-canoe": [
-     -0.95246,
-     -0.39309,
-     1.44439
+     -0.95139,
+     -0.39399,
+     1.43167
     ],
     "chipedge-galleon": [
      2.04411,
