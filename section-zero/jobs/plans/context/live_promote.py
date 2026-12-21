@@ -285,6 +285,19 @@ def object_gate(tree, base_sha):
         return [f"object-continuity gate could not run ({x}) - fail closed"], ""
     return ["object-continuity: " + x for x in e], f"object continuity PASS ({len(w)} inventory warnings)"
 
+def structure_gate(tree, base_sha):
+    """Structure (Hadi 2026-12-20 23:21/23:30: one file per unit, scenes + beats, same form for every unit).
+    plans/core/checks/structure_gate.py in no-regress mode: the candidate tree may not make any rule (S1-S6) worse
+    than the live base for the configured units (plans/context/structure.json gate_units). Fail closed."""
+    try:
+        sys.path.insert(0, os.path.join(os.path.dirname(HERE), "core", "checks"))
+        import structure_gate as sg
+        cfg = sg.load_cfg()
+        ok, line, new = sg.tree_check(os.path.join(tree, "scenes"), base_sha, sg.parse_units(cfg.get("gate_units", "1-4")), cfg)
+    except Exception as x:
+        return [f"structure gate could not run ({x}) - fail closed"], ""
+    return ([] if ok else ["structure: " + line] + ["structure: " + json.dumps(f) for f in new[:10]]), line
+
 DOUBLE_LOAD = os.path.join(HERE, "double_load.js")
 def double_load_test(tree):
     """Resolve the root scene twice through the tree's player.js exactly as live.js does (resolve, JSON, resolve).
@@ -359,6 +372,10 @@ def check(m):
                 oerr, oline = object_gate(tree, str(m.get("base_live_sha", "")))
                 if oerr: errs += oerr
                 else: m["_object_line"] = oline
+            if not errs:   # structure no-regress vs live base (one file per unit; plans/core/checks/structure_gate.py)
+                serr, sline = (m.get("_structure") or structure_gate)(tree, str(m.get("base_live_sha", "")))
+                if serr: errs += serr
+                else: m["_structure_line"] = sline
             if not errs:
                 ok, line = load_test(tree)
                 if not ok: errs.append("player scene load FAILED: " + line)
@@ -385,7 +402,7 @@ def run(m):
     n = len(m.get("files", []))
     print(f"PASS {m['change_id']}: curated live commit allowed for main, "
           f"{n} file(s) on base {m['base_live_sha']}, full-tree validated; "
-          f"player load: {m.get('_load_line', 'n/a (no-op)')}; asset refs: {m.get('_assetref_line', 'n/a')}; {m.get('_object_line', 'object continuity n/a')}; {m.get('_double_line', 'double-load n/a')}; {m.get('_browser_line', 'real browser n/a')}; "
+          f"player load: {m.get('_load_line', 'n/a (no-op)')}; asset refs: {m.get('_assetref_line', 'n/a')}; {m.get('_object_line', 'object continuity n/a')}; {m.get('_structure_line', 'structure n/a')}; {m.get('_double_line', 'double-load n/a')}; {m.get('_browser_line', 'real browser n/a')}; "
           f"no merge/rebase/cherry-pick")
     return 0
 
@@ -403,13 +420,16 @@ def selftest():
         shutil.copy(os.path.join(fx, "compiler/v2/player.js"), os.path.join(T, "compiler/v2/player.js"))
         shutil.copy(os.path.join(fx, "scenes", ROOT), os.path.join(T, "scenes", ROOT))
         shutil.copytree(os.path.join(fx, "scenes/section-zero"), os.path.join(T, "scenes/section-zero"))
-    good = dict(base, load_tree=T, _exists=lambda rel: True, candidate_sha="c" * 40, _playercheck=lambda s: 0, files=[{"path": "section-zero/muse-polish/tools/music_fill.py",
+    good = dict(base, load_tree=T, _exists=lambda rel: True, candidate_sha="c" * 40, _playercheck=lambda s: 0,
+                _structure=lambda t, b: ([], "structure stub (own selftest: structure_gate.py --selftest)"), files=[{"path": "section-zero/muse-polish/tools/music_fill.py",
                               "base_blob_sha": "a" * 40, "local_file": tmp}])
     if have_fx:
         cases.append(("curated tool file + current live tree loads -> passes", good, 0))
         cases.append(("no load_tree -> refused", dict(good, load_tree=None), 2))
         cases.append(("no candidate_sha (real-browser gate cannot run) -> refused", dict(good, candidate_sha=""), 2))
         cases.append(("real browser refuses the candidate (startup throw / missing) -> refused", dict(good, _playercheck=lambda s: 2), 2))
+        cases.append(("structure gate: a rule got worse vs live base -> refused",
+                      dict(good, _structure=lambda t, b: (["structure: structure_gate no-regress FAIL S2 49->50"], "")), 2))
     bad = [
         ("no base_live_sha", dict(base, base_live_sha="")),
         ("not full-tree validated", dict(base, full_tree_validated=False)),

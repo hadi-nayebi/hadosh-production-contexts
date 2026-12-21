@@ -1,0 +1,25 @@
+{
+ "_readme": "Per-video config for plans/core/checks/structure_gate.py (Hadi 2026-12-20 23:21/23:30: one file per unit, scenes[] + beats[], same form for every unit). Video-specific paths live here, never in the gate.",
+ "repo_scenes": "section-zero/muse-polish/system/scenes",
+ "repo_capture": "section-zero/muse-polish/system/capture",
+ "live_branch": "muse/section-zero-polish",
+ "mirror": "~/workspace/section-zero/repo",
+ "root": "section-zero-b001-035.final.json",
+ "unit_file": "section-zero/unit-{nn}.json",
+ "archive_dir": "_archive",
+ "skip_dirs": ["assets", "_archive", "tests", "ab"],
+ "legacy_globs": [
+  "section-zero-b001-0[0-3][0-9].json",
+  "section-zero-b001-0[0-3][0-9].match.json",
+  "section-zero-b001-0[0-3][0-9].NOTES.md",
+  "section-zero-b001-0[0-3][0-9].assets.manifest.json",
+  "section-zero-b001-035.final.NOTES.md",
+  "section-zero-b001-035.final.fixlog.json",
+  "opening-1d-source*.json",
+  "beat-018*.json",
+  "beat-009.camera.json",
+  "live-latency-test.json"
+ ],
+ "gate_units": "1-4",
+ "work_dir": "~/workspace/scratch/u1u4lock/structure/gate/cache"
+}
