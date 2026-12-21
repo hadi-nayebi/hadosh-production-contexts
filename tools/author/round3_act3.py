@@ -125,7 +125,7 @@ def river_paths(born):
     for yk, n in enumerate(PER_YEAR):
         year = 2017 + yk
         for j in range(n):
-            oz, oy = ring(i); oz = abs(oz)   # round 19 second preview (r19/prev2 112-116 s): tributaries from the north face crossed the street's power line (north curb, z -16); every lane now lies on the river's south half and every tributary comes from the south face, so none crosses the wire
+            oz, oy = 1.4*math.sqrt(i), 0.25*math.sin(i*GOLD)   # round 19 third preview (121 s: a tributary still crossed older lanes, because the ring's |z| does not grow with i): each new lane lies south of every older one (z grows with i), so a tributary from the south face meets only the river's edge   # round 19 second preview (r19/prev2 112-116 s): tributaries from the north face crossed the street's power line (north curb, z -16); every lane now lies on the river's south half and every tributary comes from the south face, so none crosses the wire
             if year == 2017:
                 if born:
                     pts = [[STACK_C[0], 5.7, STACK_C[2]], [STACK_C[0] - 0.6, 8.0, STACK_C[2] + 2.0], [X17 + 2.0, 7.4, GLASS_Z + 0.5], [X17 + 10, 13.0, -16.0], [X17 + 22, 9.0, -6.0], [X17 + 45, RIVER_Y + oy, oz]]   # round 19: it arches 4.5 m over the street's power line (the wire at 8.5 m on the north curb) on its way to the river, so it passes over the current, not through it
@@ -212,7 +212,7 @@ kids.append(ppin("grail", "p1", (0, -300), [words_node("ink", typed("The cat sat
    "why": "the goal not yet reached, in the film's own sign for a missing word: the underlined blank (r7 review B6: 'in French: …' read as an unfilled placeholder)"},
   {"type": "rect", "box": [10, 90, 150, 6], "radius": 3, "fill": INK_A, "in": {"at": "@hope.translate+0.2", "dur": "std", "preset": "fade"},
    "why": "the blank where the French will go, the same amber underline as the blanks on pages 2 and 3"}],
-  "@named.ChatGPT-0.4", "S19: an English sentence (understand) and the empty place where its French should be (translate): the goal, not yet reached; the same sentence is translated in S23"))
+  "@named:end+0.6", "S19: an English sentence (understand) and the empty place where its French should be (translate): the goal, not yet reached; the same sentence is translated in S23"))
 
 # S22 and S29: attention, drawn on the page: one arc from the blank back to every earlier word, then an even stream of beads along
 # every arc from the word to the blank, on one phase grid. An arc's width and its number of beads are that word's weight. The weights
@@ -267,7 +267,7 @@ kids.append(ppin("attA", "p1", (x0A, YS1), [
   arcs_node(layA, bA - x0A, A_wts, s('lookback', 'learn'), s('lookback', 'mattered'),
             "S22: on 'look back' the blank looks back at every earlier word (the arcs are drawn from it); on 'mattered most' they part: 'time' and 'Once' carry the most"),
   ],   # round 19 (Hadi Dec 21: no side notes): the "an illustration · a thicker line" note is gone
-  "@named.ChatGPT-0.4", "S22: the same sentence, now whole, and the blank after it; arcs from each earlier word into the blank, widest from the words that matter most; it lifts away with its page on 'Try it'",
+  "@named:end+0.6", "S22: the same sentence, now whole, and the blank after it; arcs from each earlier word into the blank, widest from the words that matter most; it lifts away with its page on 'Try it'",
   t_in="@team.attention"))
 # round 19: the boat and horse example is cut (Hadi, Dec 21: no build-up, the delivery and the pause did not work; plan/TRANSCRIPT-r19.md)
 # N30 removed in round 16: the translation-score page went with its line ('Tested on translation, it set new records.' is not in script v6;
@@ -489,7 +489,7 @@ _k = PM*FP                            # screen px per render px at the reading d
 # S24: the name, written in amber ink on the sheet under the pages as it is said (sized for the step back to 8 m)
 kids.append(ppin("tfname", "p1", (0, 430), [wash(round(-tw('Transformer')/2, 1), tw('Transformer'), round(s('named', 'transformer'), 3)),
   {"type": "text", "tier": "ink", "color": INK_A, "at": [0, 0], "text": "Transformer", "words": [{"text": "Transformer", "t": round(s('named', 'transformer'), 3)}], "wrap": 900}],
-  "@named.the#2-0.2", "S24: the model's name, as it is said, in amber ink (it is the token machine); round 17 review N3: it has gone before 'The T in ChatGPT' writes the name over the same spot", ref=8.0))
+  "@named:end+0.6", "S24: the model's name, as it is said, in amber ink (it is the token machine); round 17 review N3: it has gone before 'The T in ChatGPT' writes the name over the same spot", ref=8.0))
 # S25: the T in ChatGPT, on the 2017 window's glass, seen from the street
 REF2 = 10.0   # the camera is 10 m from the glass in this shot
 def G(px, py, ref): f = Fpx/ref; return [round(X17 + px/f, 3), round(WIN_Y - py/f, 3), round(GLASS_Z + 0.1, 3)]
@@ -501,11 +501,14 @@ ct1, ct2 = tw("ChatGP", 104), tw("T", 104)
 x0 = -(ct1 + ct2)/2
 # round 16 review B5: written on the glass while the camera was still inside the room, 'ChatGPT' entered 2,661 px tall and cropped; the name
 # and its expansion are now fixed to the screen at reading size, over the window as the camera backs out through it, each word as it is said
-kids.append({"type": "group", "id": "gpt", "children": [
-  {"type": "text", "tier": "titleL", "at": [round(960 + x0, 1), 330], "text": "ChatGP", "words": [{"text": "ChatGP", "t": round(s('named', 'ChatGPT'), 3)}], "wrap": 1400, "backing": BACK, "out": {"at": "@named.learn", "dur": "quick"}},
-  {"type": "text", "tier": "titleAmberL", "at": [round(960 + x0 + ct1, 1), 330], "text": "T", "words": [{"text": "T", "t": round(s('named', 't'), 3)}], "wrap": 300, "out": {"at": "@named.learn", "dur": "quick"}}],
-  "time": ["@named", "@named.learn+0.6"],
-  "why": "S25: 'the T in ChatGPT': the amber T is written first, as 'T' is said, and the rest of the name forms around it as 'ChatGPT' is said"})
+# round 19 third preview (r19/prev3 110-117 s: with the name fixed to the screen, the sheet beside it was blank for 6 s): the name is
+# written on page 1 in ink under "Transformer", the amber T first as "T" is said and the rest as "ChatGPT" is said, so the page holds
+# the whole thread (the hope, the guess, attention, the model and the name) as the camera backs out
+_c1, _c2 = tw("ChatGP"), tw("T"); _x0 = -(_c1 + _c2)/2
+kids.append(ppin("gptp", "p1", (0, 560), [
+  {"type": "text", "tier": "ink", "at": [round(_x0, 1), 0], "text": "ChatGP", "style": {"align": "left"}, "words": [{"text": "ChatGP", "t": round(s('named', 'ChatGPT'), 3)}], "wrap": 900},
+  {"type": "text", "tier": "ink", "color": INK_A, "at": [round(_x0 + _c1, 1), 0], "text": "T", "style": {"align": "left"}, "words": [{"text": "T", "t": round(s('named', 't'), 3)}], "wrap": 300}],
+  "@named:end+0.6", "S25: 'the T in ChatGPT': the T in the token colour, as 'T' is said, the rest as 'ChatGPT' is said, under the model's name", ref=8.0))
 # round 19: "Generative Pre-trained Transformer" is gone with the line that spelled it out (v7 says only "the T in ChatGPT")
 # round 19 (Hadi Dec 21: no side notes): the "two stacks of six layers, as in the 2017 paper" caption is gone
 

@@ -229,6 +229,6 @@ def yr(t): return round(2017 + 9.0*max(0.0, math.log(max(math.dist(Pc(t), PAPER)
 for n in a3['children']:
     if n.get('id') == 'yearc':
         n['tracks']['value'] = [[0, 2026], [round(t0c, 3), 2026]] + [[round(t0c + (t1c - t0c)*i/16, 3), yr(t0c + (t1c - t0c)*i/16), "linear"] for i in range(1, 17)]
-        n['in'] = {"at": "@minds:end+0.3", "dur": "quick", "preset": "fade"}
+        n['in'] = {"at": "@minds:end+0.9", "dur": "quick", "preset": "fade"}   # round 19 third preview (81 s): at +0.3 it sat on the fading "cognitive power"
 json.dump(a3, open(ROOT + 'units/a3.json', 'w'), indent=1, ensure_ascii=False)
 print('camera: pos keys', len(P_), 'target keys', len(G_), 'end', END)

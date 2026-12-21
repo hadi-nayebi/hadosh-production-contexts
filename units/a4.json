@@ -387,10 +387,10 @@
   {
    "type": "text",
    "id": "q",
-   "tier": "titleL",
+   "tier": "must",
    "at": [
     960,
-    650
+    725
    ],
    "text": "How could a computer turn a word into numbers, and still keep its meaning?",
    "words": [
@@ -514,7 +514,7 @@
    "tier": "must",
    "at": [
     960,
-    960
+    975
    ],
    "text": "Next: How would you turn a word into numbers?",
    "backing": {

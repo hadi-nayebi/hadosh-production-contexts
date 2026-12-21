@@ -300,9 +300,9 @@
    "type": "pin",
    "id": "a1-people",
    "at3d": [
-    500.3,
+    485.2,
     344.6,
-    -118.8
+    -122.2
    ],
    "in": {
     "at": "@howmuch.usable",
@@ -355,7 +355,7 @@
      "tier": "source",
      "at": [
       0,
-      146
+      228
      ],
      "text": "≈ 300 trillion tokens",
      "in": {

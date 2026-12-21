@@ -296,13 +296,14 @@ Q = "How could a computer turn a word into numbers, and still keep its meaning?"
 qw = Q.split(); spoken = [w['w'] for w in LT['question']['words']]
 assert [nrm(w) for w in qw] == [nrm(w) for w in spoken], (qw, spoken)
 qt = [round(LT['question']['at'] - LT['question']['s0'] + w['s'], 3) for w in LT['question']['words']]
-kids.append({"type": "text", "id": "q", "tier": "titleL", "at": [960, 650], "text": Q, "words": [{"text": w, "t": t} for w, t in zip(qw, qt)], "wrap": 1720, "style": {"align": "center"},
+kids.append({"type": "text", "id": "q", "tier": "must", "at": [960, 725],   # round 19 third preview (r19/prev3 134-143 s: at 104 px it ran to three lines, touching the word tile above and the next film's title below): the must-read size, two lines under the tile
+             "text": Q, "words": [{"text": w, "t": t} for w, t in zip(qw, qt)], "wrap": 1720, "style": {"align": "center"},
              "in": {"at": "@question.how", "dur": "std", "preset": "rise"}, "out": {"at": END - 0.5, "dur": 0.5},
              "why": "S29: the next film's question, each word as it is spoken, top centre above the token: it is the one thing left in the frame"})
 kids.append({"type": "pin", "id": "lastword", "at3d": {"pop": "last", "phase": "p", "k": 0}, "in": {"at": "@question.word", "dur": "std", "preset": "fade"}, "out": {"at": END - 0.5, "dur": 0.5},
   "pinned": [{"type": "rect", "box": [-105, -46, 210, 92], "radius": 14, "fill": "#f2a64a"}, {"type": "text", "tier": "tile", "at": [0, 23], "text": "word"}],
   "why": "S29: the token becomes a word on 'a word' and stays a word: the question is asked, not answered. Round 15 (Hadi, Dec 19: 'don't reveal the answer by showing multiple numbers'): the row of numbers that appeared under it on 'into numbers' is gone, so the next film keeps its answer"})
-kids.append({"type": "text", "id": "next", "tier": "must", "at": [960, 960], "text": "Next: How would you turn a word into numbers?", "backing": {"fill": "rgba(6,8,14,0.62)", "pad": [30, 16], "feather": 22},
+kids.append({"type": "text", "id": "next", "tier": "must", "at": [960, 975], "text": "Next: How would you turn a word into numbers?", "backing": {"fill": "rgba(6,8,14,0.62)", "pad": [30, 16], "feather": 22},
              "in": {"at": "@question.meaning:end+0.6", "dur": "slow", "preset": "rise"}, "out": {"at": END - 0.5, "dur": 0.5},
              "why": "the invitation: the title of the series' next film, which starts from this question. Round 18 (r18 review N6): no chapter number, because the series repo calls that film Chapter 0 while Hadi calls this film Chapter 0 (Dec 14); the title alone is right either way"})
 a4 = {"type": "group", "id": "a4", "chapter": "The series", "time": ["@series:start", END], "children": kids,

@@ -17,7 +17,7 @@
    ],
    "scaleWithDepth": 6.0,
    "out": {
-    "at": "@named.ChatGPT-0.4",
+    "at": "@named:end+0.6",
     "dur": "quick"
    },
    "pinned": [
@@ -185,7 +185,7 @@
    ],
    "scaleWithDepth": 6.0,
    "out": {
-    "at": "@named.ChatGPT-0.4",
+    "at": "@named:end+0.6",
     "dur": "quick"
    },
    "pinned": [
@@ -463,7 +463,7 @@
     ]
    },
    "in": {
-    "at": "@minds:end+0.3",
+    "at": "@minds:end+0.9",
     "dur": "quick",
     "preset": "fade"
    },
@@ -483,7 +483,7 @@
    ],
    "scaleWithDepth": 8.0,
    "out": {
-    "at": "@named.the#2-0.2",
+    "at": "@named:end+0.6",
     "dur": "quick"
    },
    "pinned": [
@@ -530,63 +530,60 @@
    "why": "S24: the model's name, as it is said, in amber ink (it is the token machine); round 17 review N3: it has gone before 'The T in ChatGPT' writes the name over the same spot (written in ink on the paper's page 1)"
   },
   {
-   "type": "group",
-   "id": "gpt",
-   "children": [
+   "type": "pin",
+   "id": "gptp",
+   "at3d": [
+    -299.662,
+    3.085,
+    -29.445
+   ],
+   "scaleWithDepth": 8.0,
+   "out": {
+    "at": "@named:end+0.6",
+    "dur": "quick"
+   },
+   "pinned": [
     {
      "type": "text",
-     "tier": "titleL",
+     "tier": "ink",
      "at": [
-      738.8,
-      330
+      -148.9,
+      0
      ],
      "text": "ChatGP",
+     "style": {
+      "align": "left"
+     },
      "words": [
       {
        "text": "ChatGP",
        "t": 110.922
       }
      ],
-     "wrap": 1400,
-     "backing": {
-      "fill": "rgba(22,18,30,0.80)",
-      "pad": [
-       30,
-       16
-      ],
-      "feather": 29.7
-     },
-     "out": {
-      "at": "@named.learn",
-      "dur": "quick"
-     }
+     "wrap": 900
     },
     {
      "type": "text",
-     "tier": "titleAmberL",
+     "tier": "ink",
+     "color": "#6a2c00",
      "at": [
-      1113.9,
-      330
+      103.6,
+      0
      ],
      "text": "T",
+     "style": {
+      "align": "left"
+     },
      "words": [
       {
        "text": "T",
        "t": 110.38
       }
      ],
-     "wrap": 300,
-     "out": {
-      "at": "@named.learn",
-      "dur": "quick"
-     }
+     "wrap": 300
     }
    ],
-   "time": [
-    "@named",
-    "@named.learn+0.6"
-   ],
-   "why": "S25: 'the T in ChatGPT': the amber T is written first, as 'T' is said, and the rest of the name forms around it as 'ChatGPT' is said"
+   "why": "S25: 'the T in ChatGPT': the T in the token colour, as 'T' is said, the rest as 'ChatGPT' is said, under the model's name (written in ink on the paper's page 1)"
   }
  ],
  "why": "Act 3 words: the year markers, then what is written on the 2017 window's glass (cream: people's text; amber: what the model writes)."
