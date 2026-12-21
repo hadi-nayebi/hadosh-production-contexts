@@ -361,6 +361,40 @@ S.render.engine = 'CYCLES'; S.cycles.device = 'CPU'; S.cycles.samples = SPP; S.c
 S.cycles.max_bounces = 3; S.cycles.diffuse_bounces = 1; S.cycles.glossy_bounces = 1; S.cycles.transmission_bounces = 0; S.cycles.volume_bounces = 0
 S.render.resolution_x = W; S.render.resolution_y = H; S.render.resolution_percentage = 100
 S.view_settings.view_transform = 'Standard'; S.view_settings.look = 'None'; S.view_settings.exposure = env('SC_EXP', 0.0)
+# round 19 (Hadi, Dec 21: "show the edges of the buildings so that the buildings look like buildings ... right now it just looks a sea
+# of windows"): a soft light line on every building's silhouette, roofline and corner, found where the surface normal turns (an edge
+# pass on the render's normals, so window panes, which share their wall's normal, draw none) and where depth jumps (a roof against the
+# street behind it). The line is a light warm stone tone, not black (soft, not the sharpest contrast), and fades with distance as the
+# haze does: full up to SC_EDGE_NEAR, gone by SC_EDGE_FAR, so the near blocks read as buildings and the far city stays air.
+# (Freestyle was tried first: its far strokes left dark specks along the skyline.)  SC_EDGE sets the strength (0 = off).
+EDGE = env('SC_EDGE', 0.32)
+if EDGE > 0:   # Blender 5 compositor: a node group set as the scene's compositing group
+    vl = S.view_layers[0]; vl.use_pass_normal = True; vl.use_pass_z = True
+    ng = bpy.data.node_groups.new('edges', 'CompositorNodeTree'); S.compositing_node_group = ng
+    ng.interface.new_socket('Image', in_out='OUTPUT', socket_type='NodeSocketColor')
+    N = ng.nodes.new; Lk = ng.links.new
+    rl = N('CompositorNodeRLayers'); rl.scene = S; out = N('NodeGroupOutput')
+    def math(op, a, b=None, clamp=False):
+        m = N('ShaderNodeMath'); m.operation = op; m.use_clamp = clamp
+        (Lk(a, m.inputs[0]) if not isinstance(a, (int, float)) else setattr(m.inputs[0], 'default_value', a))
+        if b is not None: (Lk(b, m.inputs[1]) if not isinstance(b, (int, float)) else setattr(m.inputs[1], 'default_value', b))
+        return m.outputs[0]
+    def rng(v, a, b, c, d):
+        m = N('ShaderNodeMapRange'); m.clamp = True; Lk(v, m.inputs['Value'])
+        m.inputs['From Min'].default_value = a; m.inputs['From Max'].default_value = b; m.inputs['To Min'].default_value = c; m.inputs['To Max'].default_value = d
+        return m.outputs['Result']
+    def sobel(img):
+        f = N('CompositorNodeFilter'); f.inputs['Type'].default_value = 'Sobel'; Lk(img, f.inputs['Image'])
+        g = N('CompositorNodeRGBToBW'); Lk(f.outputs['Image'], g.inputs['Image']); return g.outputs['Val']
+    en = sobel(rl.outputs['Normal'])
+    ez = math('MULTIPLY', sobel(math('LOGARITHM', rl.outputs['Depth'], 2.718281828)), env('SC_EDGE_Z', 1.5))
+    e = rng(math('MAXIMUM', en, ez), env('SC_EDGE_LO', 0.25), env('SC_EDGE_HI', 2.0), 0.0, 1.0)
+    fade = rng(rl.outputs['Depth'], env('SC_EDGE_NEAR', 150.0), env('SC_EDGE_FAR', 1100.0), 1.0, 0.0)
+    fac = math('MULTIPLY', math('MULTIPLY', e, fade), EDGE, clamp=True)
+    mx = N('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MIX'
+    Lk(fac, mx.inputs[0]); Lk(rl.outputs['Image'], mx.inputs[6])
+    mx.inputs[7].default_value = (env('SC_EDGE_R', 0.93), env('SC_EDGE_G', 0.84), env('SC_EDGE_B', 0.70), 1)
+    Lk(mx.outputs[2], out.inputs[0])
 S.render.image_settings.file_format = 'PNG'; S.render.use_persistent_data = True   # the city is built once; only the camera moves between frames
 os.makedirs(OUT, exist_ok=True)
 n = 0; t = T0
