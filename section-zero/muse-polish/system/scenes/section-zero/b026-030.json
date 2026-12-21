@@ -33,10 +33,9 @@
      },
      {
       "layer": "two-numbers",
-      "why": "'on the line': the size line is drawn again and a ring marks the runabout's size",
+      "why": "'on the line': the size line is drawn again",
       "props": [
-       "plane-marks/size-line",
-       "plane-marks/runabout-size-ring"
+       "plane-marks/size-line"
       ]
      },
      {
@@ -172,11 +171,6 @@
        "vessels/canoe-set",
        "vessels/kayak-set"
       ]
-     },
-     {
-      "layer": "two-numbers",
-      "why": "the centre pulses as the question is asked",
-      "props": []
      }
     ],
     "keep_legacy_picture": true,
@@ -358,12 +352,6 @@
        "vessels/motor-yacht-set",
        "arrows/arrow-yacht-again"
       ]
-     },
-     {
-      "layer": "two-numbers",
-      "by": "p054bc",
-      "why": "P054c 2a: the yacht's two values as amber runs from the centre (size on 'larger', history on 'more recent') + its dashed history component, gone before its arrow redraws",
-      "props": []
      }
     ],
     "keep_legacy_picture": true,
@@ -604,9 +592,6 @@
       "by": "p054bc",
       "why": "P054c 2b-2c: 'one number' = ghosts drop onto the size line (history axis, boats and bright arrows step back), chevron right on 'bigger' and left on 'smaller'; 'direction' restores the plane; one pulse on the pair at 'kayak'; ring on 'alike'; size components + amber bar on 'size'; history components + amber bar on 'history'",
       "props": [
-       "value-marks/size-line-echo",
-       "value-marks/ghost-canoe",
-       "value-marks/ghost-kayak",
        "value-marks/comp-canoe-size",
        "value-marks/comp-kayak-size",
        "value-marks/order-chevron",
@@ -2048,157 +2033,6 @@
         "why": "shaft: solid dark brown | U3U4-ARROWS-BL (Hadi 2026-12-20 R-ARROWS-BLENDER/R-CONTINUITY): this part is now a Blender render of the same geometry from the single source u3u4_arrows.py (object family u3-size-arrows/u3u4-boat-rays); tracks unchanged (draw -> revealRight, same keys), look = the approved flat brown stroke."
        },
        {
-        "id": "arrow-kayak-stripe",
-        "type": "image",
-        "asset": "bl-arrow-kayak-stripe",
-        "box": [
-         -6.9,
-         -6.9,
-         360,
-         220
-        ],
-        "tracks": {
-         "opacity": [
-          [
-           202.51615,
-           0.0
-          ],
-          [
-           202.782817,
-           1.0,
-           "linear"
-          ]
-         ],
-         "revealRight": [
-          [
-           192.782817,
-           0.019167
-          ],
-          [
-           192.81615,
-           0.019167,
-           "linear"
-          ],
-          [
-           192.849483,
-           0.03266,
-           "linear"
-          ],
-          [
-           192.882817,
-           0.051519,
-           "linear"
-          ],
-          [
-           192.91615,
-           0.059568,
-           "linear"
-          ],
-          [
-           192.949483,
-           0.078427,
-           "linear"
-          ],
-          [
-           192.982817,
-           0.089158,
-           "linear"
-          ],
-          [
-           193.082817,
-           0.14037,
-           "linear"
-          ],
-          [
-           193.282817,
-           0.153784,
-           "linear"
-          ],
-          [
-           193.349483,
-           0.204996,
-           "linear"
-          ],
-          [
-           193.449483,
-           0.293847,
-           "linear"
-          ],
-          [
-           193.482817,
-           0.320833,
-           "linear"
-          ],
-          [
-           193.51615,
-           0.353107,
-           "linear"
-          ],
-          [
-           193.549483,
-           0.380014,
-           "linear"
-          ],
-          [
-           193.649483,
-           0.476993,
-           "linear"
-          ],
-          [
-           193.71615,
-           0.530887,
-           "linear"
-          ],
-          [
-           193.782817,
-           0.590068,
-           "linear"
-          ],
-          [
-           193.849483,
-           0.646646,
-           "linear"
-          ],
-          [
-           193.91615,
-           0.697857,
-           "linear"
-          ],
-          [
-           193.949483,
-           0.713955,
-           "linear"
-          ],
-          [
-           193.982817,
-           0.738258,
-           "linear"
-          ],
-          [
-           194.049483,
-           0.773215,
-           "linear"
-          ],
-          [
-           194.11615,
-           0.79744,
-           "linear"
-          ],
-          [
-           194.149483,
-           0.805567,
-           "linear"
-          ],
-          [
-           194.51615,
-           0.80825,
-           "linear"
-          ]
-         ]
-        },
-        "why": "a light centre stripe fades in on the shaft late in B029 | U3U4-ARROWS-BL (Hadi 2026-12-20 R-ARROWS-BLENDER/R-CONTINUITY): this part is now a Blender render of the same geometry from the single source u3u4_arrows.py (object family u3-size-arrows/u3u4-boat-rays); tracks unchanged (draw -> revealRight, same keys), look = the approved flat brown stroke."
-       },
-       {
         "id": "arrow-kayak-head",
         "type": "image",
         "asset": "bl-arrow-kayak-head",
@@ -2653,102 +2487,6 @@
          ]
         },
         "why": "shaft: solid dark brown | U3U4-ARROWS-BL (Hadi 2026-12-20 R-ARROWS-BLENDER/R-CONTINUITY): this part is now a Blender render of the same geometry from the single source u3u4_arrows.py (object family u3-size-arrows/u3u4-boat-rays); tracks unchanged (draw -> revealRight, same keys), look = the approved flat brown stroke."
-       },
-       {
-        "id": "arrow-canoe-stripe",
-        "type": "image",
-        "asset": "bl-arrow-canoe-stripe",
-        "box": [
-         -6.9,
-         -6.23,
-         360,
-         220
-        ],
-        "tracks": {
-         "opacity": [
-          [
-           202.51615,
-           0.0
-          ],
-          [
-           202.782817,
-           1.0,
-           "linear"
-          ]
-         ],
-         "revealRight": [
-          [
-           192.782817,
-           0.019167
-          ],
-          [
-           192.81615,
-           0.027132,
-           "linear"
-          ],
-          [
-           192.949483,
-           0.088073,
-           "linear"
-          ],
-          [
-           193.149483,
-           0.212612,
-           "linear"
-          ],
-          [
-           193.21615,
-           0.26034,
-           "linear"
-          ],
-          [
-           193.249483,
-           0.281519,
-           "linear"
-          ],
-          [
-           193.282817,
-           0.310662,
-           "linear"
-          ],
-          [
-           193.449483,
-           0.429891,
-           "linear"
-          ],
-          [
-           193.549483,
-           0.496142,
-           "linear"
-          ],
-          [
-           193.71615,
-           0.583634,
-           "linear"
-          ],
-          [
-           193.782817,
-           0.612778,
-           "linear"
-          ],
-          [
-           193.81615,
-           0.623336,
-           "linear"
-          ],
-          [
-           193.91615,
-           0.636611,
-           "linear"
-          ],
-          [
-           194.51615,
-           0.636611,
-           "linear"
-          ]
-         ]
-        },
-        "why": "a light centre stripe fades in on the shaft late in B029 | U3U4-ARROWS-BL (Hadi 2026-12-20 R-ARROWS-BLENDER/R-CONTINUITY): this part is now a Blender render of the same geometry from the single source u3u4_arrows.py (object family u3-size-arrows/u3u4-boat-rays); tracks unchanged (draw -> revealRight, same keys), look = the approved flat brown stroke."
        },
        {
         "id": "arrow-canoe-head",

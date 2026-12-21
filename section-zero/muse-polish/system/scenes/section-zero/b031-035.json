@@ -298,7 +298,7 @@
     ],
     "keep_legacy_picture": true,
     "keep_panels": "U3 v5 P21-P22",
-    "keep_reason": "D97 V2 (FIX-V2). Legacy picture compared with U3 v5 P21 (twelve tags fan, kayak+canoe lines glow green) and P22 (wedge clears, green bar canoe->centre->hovercraft lit through 'Yet both are boats'). The copy that RENDERS is this fragment: in-film-7 capsules-alike / capsules-opposite + signal pulse-canoe-b032 (word anchor B032.w02 +0.102 = beat-local 0.722). Computed through contentTime + film clock (-2.133333) + held-after-two-numbers clock (-10.49): capsule-canoe draws from beat-local 0.55, capsule-kayak 1.22, capsule-canoe-again 6.35, capsule-hovercraft 6.95 vs words canoe 0.62 / kayak 0.94 / canoe 6.155 / hovercraft 7.015 - all inside the voice (lead 0.57 already included because the fragment word table is beat-local). The lead-less copy (pulse at 0.15/1.353 = take-local t0) was the descriptive compartment unit-03.json B032 layers word-tags-twelve / canoe-hovercraft-bar; fixed there (+lead_s 0.57 -> 0.72 / 1.923, lead_s unchanged). G6 frames checked by eye against P21/P22 by W7. P5 (U3-B031-R4): the five P21 tags (trireme, carrack, speedboat, houseboat, hovercraft) now arrive in the first ~0.6 s of this beat, completing the twelve-tag fan before the 'canoe' word and its capsule draw."
+    "keep_reason": "D97 V2 (FIX-V2). Legacy picture compared with U3 v5 P21 (twelve tags fan, kayak+canoe lines glow green) and P22 (wedge clears, green bar canoe->centre->hovercraft lit through 'Yet both are boats'). The copy that RENDERS is this fragment: in-film-7 capsules-alike / capsules-opposite (the B032 canoe chip pulse was removed by U3-PULSE-AUDIT 21:40). Computed through contentTime + film clock (-2.133333) + held-after-two-numbers clock (-10.49): capsule-canoe draws from beat-local 0.55, capsule-kayak 1.22, capsule-canoe-again 6.35, capsule-hovercraft 6.95 vs words canoe 0.62 / kayak 0.94 / canoe 6.155 / hovercraft 7.015 - all inside the voice (lead 0.57 already included because the fragment word table is beat-local). The lead-less copy (pulse at 0.15/1.353 = take-local t0) was the descriptive compartment unit-03.json B032 layers word-tags-twelve / canoe-hovercraft-bar; fixed there (+lead_s 0.57 -> 0.72 / 1.923, lead_s unchanged). G6 frames checked by eye against P21/P22 by W7. P5 (U3-B031-R4): the five P21 tags (trireme, carrack, speedboat, houseboat, hovercraft) now arrive in the first ~0.6 s of this beat, completing the twelve-tag fan before the 'canoe' word and its capsule draw."
    },
    "audio": {
     "voice": "clean voice-only file(s), one per line: assets/voice/lines/B032-01_voice.wav, assets/voice/lines/B032-02_voice.wav, assets/voice/lines/B032-03_voice.wav, assets/voice/lines/B032-04_voice.wav, assets/voice/lines/B032-05_voice.wav",
@@ -2624,18 +2624,9 @@
            "linear"
           ]
          ],
-         "scale": {
-          "base": 1,
-          "add": [
-           {
-            "signal": "pulse-canoe-b032",
-            "out": "scale",
-            "gain": 1
-           }
-          ]
-         }
+         "scale": 1
         },
-        "why": "the \"canoe\" word chip. Remade asset (final round 2026-12-10).",
+        "why": "the \"canoe\" word chip. Remade asset (final round 2026-12-10). U3-PULSE-AUDIT: the B032 \"ca-NOE\" chip pulse removed - the canoe capsule (E14 brass) already lands that word; one highlight per mention (Hadi: highlight only when talked about).",
         "origin": [
          0.5,
          0.5
@@ -21912,19 +21903,6 @@
   ]
  },
  "signals": {
-  "pulse-canoe-b032": {
-   "type": "pulse",
-   "at": {
-    "beat": "B032",
-    "word_id": "B032.w02",
-    "offset_s": 0.102
-   },
-   "amount": 0.1,
-   "attack": 0.15,
-   "release": 0.2,
-   "mention": "B032 \"the ca-NOE and kayak\": stressed /n/ onset 209.877 scene (B032-01_voice.wav file 0.722 s ±15 ms: MF 400-2500 Hz drops into the nasal murmur at 0.722 after the /k/ burst 0.645; clip voice-b032-01 at 209.155, mixed-mode default voice), ATOM-PULSE-P4P5-B029-B035",
-   "sync": "peak = at + attack = 209.857 = onset - 20 ms (Hadi pulse rule; PLN-PULSE-RETIME P5)"
-  },
   "pulse-speedboat-b035": {
    "type": "pulse",
    "at": {
