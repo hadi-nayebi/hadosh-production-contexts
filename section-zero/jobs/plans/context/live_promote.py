@@ -78,7 +78,7 @@ publish runs it after the push; a non-zero exit means live is broken -> fix forw
 
 Usage: live_promote.py check <manifest.json> | assetrefs <system_dir> [<live_sha>] | assetrefs-sha <live_sha> | playercheck <live_sha> [--frame <t> <out.png>] | --selftest
 """
-import hashlib, json, os, re, shutil, subprocess, sys, tempfile
+import hashlib, json, os, re, shutil, subprocess, sys, tempfile, time, urllib.error, urllib.request
 
 FRAGMENT = re.compile(r"(unit-\d+|b\d{3}[a-z]?-\d{3}[a-z]?)\.json$")
 ROOT = "section-zero-b001-035.final.json"
@@ -625,6 +625,23 @@ def _blob_key(u):
     except Exception:
         return None
 
+def fetch_retry(u, accept="*/*", tries=3, timeout=20):
+    """Gate proxy fetch. 3 tries, 20 s per socket op: the egress proxy sometimes truncates a body (IncompleteRead
+    06:18 on the launcher) or stalls, and one failed fetch of the 2.9 MB root scene made the gate refuse OBJ-0
+    at 06:31 with its own 599. HTTP errors pass through (a real 404 must stay a 404); transport failures retry.
+    Returns (body, status, content_type|None). Raises the last transport error; the caller marks it infra.
+    Planted test: scratch/u1u4lock/train/test_fetch599.py"""
+    for i in range(tries):
+        try:
+            r = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0", "Accept": accept}),
+                                       timeout=timeout)
+            return r.read(), r.status, r.headers.get("content-type")
+        except urllib.error.HTTPError:
+            raise
+        except Exception:
+            if i == tries - 1: raise
+            time.sleep(1 + i)
+
 LAST_INFRA = False
 LAUNCHER = os.path.expanduser('~/workspace/scratch/livepub4/launcher.html')
 def playercheck(sha, timeout_s=900, frame=None, reload=True):
@@ -691,20 +708,8 @@ def playercheck(sha, timeout_s=900, frame=None, reload=True):
                 if cacheable and os.path.isfile(key):
                     body, st = open(key, "rb").read(), 200
                 else:
-                    # 3 tries, 20 s per socket op: the egress proxy sometimes truncates a body (IncompleteRead seen
-                    # 06:18 on the launcher) or stalls; a 599 on the 3 MB root scene refused OBJ-0 at 06:31 (11 s).
-                    for _try in range(3):
-                        try:
-                            r = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0",
-                                "Accept": route.request.headers.get("accept", "*/*")}), timeout=20)
-                            body, st = r.read(), r.status
-                            break
-                        except urllib.error.HTTPError:
-                            raise
-                        except Exception:
-                            if _try == 2: raise
-                            time.sleep(1 + _try)
-                    if r.headers.get("content-type"): h["content-type"] = r.headers["content-type"]
+                    body, st, _ct = fetch_retry(u, route.request.headers.get("accept", "*/*"))
+                    if _ct: h["content-type"] = _ct
                     if cacheable and st == 200: open(key, "wb").write(body)
                 if launcher and st == 200:
                     try: open(lkey, "wb").write(body)

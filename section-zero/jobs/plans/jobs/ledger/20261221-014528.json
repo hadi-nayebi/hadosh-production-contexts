@@ -1,0 +1,18 @@
+[
+ {
+  "job_id": "PHASEB-LP599-0145",
+  "author": "ravi-phaseB",
+  "files": [
+   "context/live_promote.py"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 15,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "?",
+  "what": "live_promote fetch_retry (3 tries) + 599 refusal = infra; root cause of f847a88e069 refusal; test_fetch599 5/5",
+  "enqueued_at": 1797835442.9770436
+ }
+]
