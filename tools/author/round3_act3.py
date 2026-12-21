@@ -212,7 +212,7 @@ kids = []
 # L18: the paper's own title is read on its title page as it is named (the camera arrives in the room on 'Attention Is All You Need')
 # S19: the hope, on page 1: an English sentence (understand) and the empty place where its French should be (translate)
 kids.append(ppin("grail", "p1", (0, -300), [words_node("ink", typed("The cat sat on the mat.", s('hope', 'understand'), 0.09)),
-  {"type": "text", "tier": "inkS", "at": [-10, 80], "text": "in French:", "style": {"align": "right"}, "in": {"at": "@hope.translate", "dur": "std", "preset": "fade"},
+  {"type": "text", "tier": "inkS", "at": [-10, 80], "text": "in French:", "style": {"align": "right"}, "readUntil": "@named.Transformer", "readUntil_why": "round 19 text check: the small label is read with the hope; when the camera steps back to show the model forming it is 47 px and the narration has moved on", "in": {"at": "@hope.translate", "dur": "std", "preset": "fade"},
    "why": "the goal not yet reached, in the film's own sign for a missing word: the underlined blank (r7 review B6: 'in French: …' read as an unfilled placeholder)"},
   {"type": "rect", "box": [10, 90, 150, 6], "radius": 3, "fill": INK_A, "in": {"at": "@hope.translate+0.2", "dur": "std", "preset": "fade"},
    "why": "the blank where the French will go, the same amber underline as the blanks on pages 2 and 3"}],

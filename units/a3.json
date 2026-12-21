@@ -69,13 +69,14 @@
      "style": {
       "align": "right"
      },
+     "readUntil": "@named.Transformer",
+     "readUntil_why": "round 19 text check: the small label is read with the hope; when the camera steps back to show the model forming it is 47 px and the narration has moved on",
      "in": {
       "at": "@hope.translate",
       "dur": "std",
       "preset": "fade"
      },
-     "why": "the goal not yet reached, in the film's own sign for a missing word: the underlined blank (r7 review B6: 'in French: …' read as an unfilled placeholder)",
-     "readUntil": "@named:end"
+     "why": "the goal not yet reached, in the film's own sign for a missing word: the underlined blank (r7 review B6: 'in French: …' read as an unfilled placeholder)"
     },
     {
      "type": "rect",

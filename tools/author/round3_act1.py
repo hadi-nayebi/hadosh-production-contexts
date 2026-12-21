@@ -403,7 +403,7 @@ a1["children"].append({"type": "pin", "id": "a1-same", "at3d": {"pop": "cream", 
 TOUT = "@google.alone-0.3"   # round 19 text check (10.5 s: the tiles were still 80% opaque at 30 px as they went back): gone 0.05 s before the tiles leave for the cloud
 TOUT_OLD = "@google.alone-0.05"   # gone just as "And" starts, before the pull-back recedes them under the reading size (round 5 text check: 61 px at 11.75 s)
 a1["children"] += [
-    tile("t-word", 0, "tiles", "word", "@token.word+0.15", TOUT, TW["word"]),
+    tile("t-word", 0, "tiles", "word", "@token.word+0.3", TOUT, TW["word"]),
     {**tile("t-hamburger", 2, "tiles", "hamburger", "@token.or", "@token.piece", TW["hamburger"]), "id": "t-hamburger",
       "out": {"at": "@token.piece", "dur": 0.08},
       "pinned": [{"type": "rect", "box": [round(HB_SPAN[0] - _c[2], 1), -46, round(HB_SPAN[1] - HB_SPAN[0], 1), 92], "radius": 14, "fill": "#f2a64a"},
