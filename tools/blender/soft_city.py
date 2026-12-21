@@ -331,8 +331,8 @@ if G:
         for k, q in enumerate(pts): v = b3(q); sp.points[k].co = (v.x, v.y, v.z, 1)
         o = bpy.data.objects.new('w', cu); o.data.materials.append(steel); S.collection.objects.link(o); return o
     def sagp(a, b, d, n=8): return [[a[0] + (b[0]-a[0])*k/n, a[1] + (b[1]-a[1])*k/n - d*4*(k/n)*(1-k/n), a[2] + (b[2]-a[2])*k/n] for k in range(n + 1)]
-    H = G['plant']['hall']
-    bpy.ops.mesh.primitive_cube_add(size=1, location=b3([H['x'], H['h']/2, H['z']])); hall = bpy.context.object; hall.scale = (H['w'], H['d'], H['h']); hall.data.materials.append(steel)
+    HL = G['plant']['hall']
+    bpy.ops.mesh.primitive_cube_add(size=1, location=b3([HL['x'], HL['h']/2, HL['z']])); hall = bpy.context.object; hall.scale = (HL['w'], HL['d'], HL['h']); hall.data.materials.append(steel)
     PH = G['pylonHeight']; tops = []
     for q in G['pylons']:
         x, z = q[0], q[2]

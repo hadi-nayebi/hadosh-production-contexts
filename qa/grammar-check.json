@@ -2,22 +2,19 @@
  "issues": [
   "population era_old colour #a9bce2 is not in the palette",
   "population electron colour #a9bce2 is not in the palette",
-  "a1: pin wr0 enters at a clock time (19.9), not on a spoken word",
-  "a1: pin wr1 enters at a clock time (20.22), not on a spoken word",
-  "a1: pin wr2 enters at a clock time (20.54), not on a spoken word",
-  "a1: pin wr3 enters at a clock time (20.86), not on a spoken word",
-  "a1: pin wr4 enters at a clock time (21.18), not on a spoken word",
-  "a1: pin wr5 enters at a clock time (21.5), not on a spoken word",
+  "a1: pin wr0 enters at a clock time (20.73), not on a spoken word",
+  "a1: pin wr1 enters at a clock time (21.05), not on a spoken word",
+  "a1: pin wr2 enters at a clock time (21.37), not on a spoken word",
+  "a1: pin wr3 enters at a clock time (21.69), not on a spoken word",
+  "a1: pin wr4 enters at a clock time (22.01), not on a spoken word",
+  "a1: pin wr5 enters at a clock time (22.33), not on a spoken word",
   "a3: text ? has no why",
   "a3: text ? has no why",
-  "a4: pin st5 enters at a clock time (115.538), not on a spoken word"
+  "a4: pin st5 enters at a clock time (123.666), not on a spoken word"
  ],
  "fast_camera": [
-  "from 34.84 s: 0.92/s of its depth, turning 33 deg/s (worst at 38.17 s)",
-  "from 55.73 s: 0.85/s of its depth, turning 34 deg/s (worst at 56.83 s)",
-  "from 60.26 s: 0.85/s of its depth, turning 25 deg/s (worst at 61.00 s)",
-  "from 77.42 s: 0.99/s of its depth, turning 25 deg/s (worst at 82.43 s)",
-  "from 113.09 s: 0.87/s of its depth, turning 9 deg/s (worst at 115.07 s)",
-  "from 120.33 s: 0.02/s of its depth, turning 25 deg/s (worst at 121.90 s)"
+  "from 36.37 s: 0.85/s of its depth, turning 30 deg/s (worst at 40.00 s)",
+  "from 58.94 s: 0.84/s of its depth, turning 34 deg/s (worst at 60.03 s)",
+  "from 81.70 s: 0.89/s of its depth, turning 23 deg/s (worst at 87.30 s)"
  ]
 }

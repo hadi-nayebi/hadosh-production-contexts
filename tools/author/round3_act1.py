@@ -349,7 +349,7 @@ a1 = {"type": "group", "id": "a1", "chapter": "Scale", "time": [0, "@where:end"]
     dict(label("a1-2026", "amber", add(R, [0, 78, 0]), "more than 300×", "@growth.three", "@growth.times:end+0.6", "S5: the growth the narration states, in the place the swarm's name stood"),
          pinned=[{"type": "text", "tier": "amber", "at": [0, 0], "text": "more than 300×", "backing": {"fill": "rgba(6,8,14,0.62)", "pad": [30, 16], "feather": 22},
                   "why": "the same soft backing as the name it replaces, so the swarm's top edge never shows through the words"}]),
-    label("a1-people", "must", unproject(C6, T6, 470, 90, project(C6, T6, CREAM)[2]), "usable public text written by people", "@howmuch.usable", "@howmuch:end", "S6: names the cream swarm beside it, to its right (round 6 stills: placed above it, the swarm gathers onto the words, because the swarm settles 300 px under the frame top and is about 400 px tall). The right third is the one region no rising mote crosses: the motes climb from the windows lower right toward the swarm's centre, left of x 1000 above y 400; two short centred lines keep the block 270 px tall",
+    label("a1-people", "must", unproject(C6, T6, 420, 90, project(C6, T6, CREAM)[2]), "usable public text written by people", "@howmuch.usable", "@howmuch:end", "S6: names the cream swarm beside it, to its right (round 6 stills: placed above it, the swarm gathers onto the words, because the swarm settles 300 px under the frame top and is about 400 px tall). The right third is the one region no rising mote crosses: the motes climb from the windows lower right toward the swarm's centre, left of x 1000 above y 400; two short centred lines keep the block 270 px tall",
           extra=[{"type": "text", "tier": "source", "at": [0, 146], "text": "≈ 300 trillion tokens", "in": {"at": "@howmuch.three", "dur": "std", "preset": "fade"}, "why": "written as the number is said (round 8, r7 review note 2: on 'estimated' it came about 1 s before the number)"}]),
     label("a1-10x", "amber", [round(ac[0], 1), round(ac[1] - side_a/2 - 6, 1), round(ac[2] + side_a/2, 1)], "more than 10× that, every month", "@tenfold.ten", "@again.again#2:end-0.4", "S9: the multiple the narration says ('more than ten times that'), over the cube that is filling"),
     ]}
@@ -357,7 +357,8 @@ for c_ in a1["children"]:
     if c_["id"] == "a1-10x":   # round 19 previews (over the cube's top the rising band crossed it; left of it, it ran off the frame): centred under the cube, where the band has already left
         c_["pinned"][0]["style"] = {"align": "center"}; c_["pinned"][0]["at"] = [0, 60]
     if c_["id"] == "a1-people":   # 'public text' / 'written by people' and '≈ 300 trillion tokens' / '(an estimate)': the engine wraps between words, so the words are listed
-        for tx_, wrap_ in ((c_["pinned"][0], 640), (c_["pinned"][1], 520)):   # round 19: '(an estimate)' removed (Hadi Dec 21: no side notes; the narration says 'estimated')
+        for tx_, wrap_ in ((c_["pinned"][0], 560), (c_["pinned"][1], 520)):   # round 19 stills (22.6 s): 560 px, so the caption ends left of the column of rising writing (x 700 up)
+          # round 19: '(an estimate)' removed (Hadi Dec 21: no side notes; the narration says 'estimated')
             tx_["wrap"] = wrap_; tx_["words"] = [{"text": w_, "t": -1e9} for w_ in tx_["text"].split()]
 a1["children"][-1]["pinned"][0]["at"] = [0, 72]   # 72 px under its point: the text check found the caption 27 px from the top edge (title-safe starts at 54), and 49 px as the camera tilts down on "So where"
 # ---------------- beat 7 (round 16): text written by people, shown as people's writing ----------------

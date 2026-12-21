@@ -296,8 +296,8 @@ Q = "How could a computer turn a word into numbers, and still keep its meaning?"
 qw = Q.split(); spoken = [w['w'] for w in LT['question']['words']]
 assert [nrm(w) for w in qw] == [nrm(w) for w in spoken], (qw, spoken)
 qt = [round(LT['question']['at'] - LT['question']['s0'] + w['s'], 3) for w in LT['question']['words']]
-kids.append({"type": "text", "id": "q", "tier": "titleL", "at": [960, 690], "text": Q, "words": [{"text": w, "t": t} for w, t in zip(qw, qt)], "wrap": 1500, "style": {"align": "center"},
-             "in": {"at": "@question.how", "dur": "std", "preset": "rise"}, "out": {"at": END - 0.5, "dur": 0.5}, "backing": {"fill": "rgba(6,8,14,0.62)", "pad": [30, 16], "feather": 22},
+kids.append({"type": "text", "id": "q", "tier": "titleL", "at": [960, 650], "text": Q, "words": [{"text": w, "t": t} for w, t in zip(qw, qt)], "wrap": 1720, "style": {"align": "center"},
+             "in": {"at": "@question.how", "dur": "std", "preset": "rise"}, "out": {"at": END - 0.5, "dur": 0.5},
              "why": "S29: the next film's question, each word as it is spoken, top centre above the token: it is the one thing left in the frame"})
 kids.append({"type": "pin", "id": "lastword", "at3d": {"pop": "last", "phase": "p", "k": 0}, "in": {"at": "@question.word", "dur": "std", "preset": "fade"}, "out": {"at": END - 0.5, "dur": 0.5},
   "pinned": [{"type": "rect", "box": [-105, -46, 210, 92], "radius": 14, "fill": "#f2a64a"}, {"type": "text", "tier": "tile", "at": [0, 23], "text": "word"}],
