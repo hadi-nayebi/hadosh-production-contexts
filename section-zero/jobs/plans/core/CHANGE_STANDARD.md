@@ -12,7 +12,13 @@ Every change is one row in the ledger or lock plan, filled in before anyone edit
 - **anchor:** the word or audio pointer it times to
 
 ## 2. Investigate, ≤5 min
-One worker, one row, read-only. It writes the exact field, old value and new value, then stops. If the row turns out to be more than one change, split it into several rows. A worker that goes over 5 min stops and logs the cause.
+One worker, one row, read-only. It writes the exact field, old value and new value, then stops.
+Before writing them, the worker runs `checks/dependents.py <scenes> <node>` on every node the row changes. Each dependent it finds goes into the row with its own old and new value, or into a written reason that it stays. The check finds three kinds of dependent:
+- a baked overlay or companion that shares ≥2 key times and overlaps the node's box;
+- a `$ref`, `@anchor` or id-valued consumer;
+- an A/B override keyed by the node's id.
+
+A change that leaves a dependent behind comes apart in two places. Anatomy a5 N1 found this case: moving `u2-twice-token-b014` 40 px left `u2-twice-pulse-b014` behind. On U1–U4, 18 of 43 layer nodes have such a companion, all real pairs: token/pulse, keeper/shadow, token/link. `migration_acceptance.py` fails any case that leaves a dependent untouched (check a2). If the row turns out to be more than one change, split it into several rows. A worker that goes over 5 min stops and logs the cause.
 
 ## 3. Change, ≤5 min
 One queue item per row, never a batch. Each item has a small builder script (`builder.py in out`) that applies only its own field change to the fresh live head, so one conflict blocks only its own row.

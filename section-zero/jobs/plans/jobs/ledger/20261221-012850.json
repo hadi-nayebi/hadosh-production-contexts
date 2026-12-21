@@ -1,0 +1,21 @@
+[
+ {
+  "job_id": "PHASEB-GATES-0126",
+  "author": "ravi-phaseB",
+  "files": [
+   "core/CHANGE_STANDARD.md",
+   "core/checks/dependents.py",
+   "core/checks/migration_acceptance.py",
+   "core/checks/test_dependents.py"
+  ],
+  "deletes": [],
+  "lines_added": 209,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "?",
+  "what": "Phase B coord: dependents check (anatomy a5 N1: B014 token/pulse left behind) + CHANGE_STANDARD step 2 + migration_acceptance a2; live_promote dead-start root cause (pages-host fetch stall via egress proxy -> local copy, per-navigation request count, 10 s fetch timeout, LAST_INFRA)",
+  "enqueued_at": 1797834363.5260222
+ }
+]

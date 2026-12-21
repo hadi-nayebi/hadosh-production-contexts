@@ -470,6 +470,15 @@ def run_case(name, c, base_scenes, work, cfg, base_res):
     unit_rel = os.path.relpath(Tree(cs, cfg).find_beat(c.get('beat') or c.get('after'))[0], cs)
     others = [f for f in fd if f['file'] != unit_rel]
     log['a_files'] = {'changed': fd, 'owning_unit_file': unit_rel, 'others': others, 'pass': not others and len(fd) == 1}
+    # (a2) dependents (anatomy a5 N1, 2026-12-21): one-file locality is not enough. A changed node whose dependents
+    # (baked overlays sharing its key times over its box, $ref/anchor/keyed-override consumers) stay untouched has
+    # come apart in two places, e.g. u2-twice-token-b014 moved while u2-twice-pulse-b014 stays behind.
+    if c.get('node'):
+        dep = imp('dependents', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'dependents.py'))
+        lb = dep.left_behind(base_scenes, cs, c['node'])
+        log['a2_dependents'] = {'node': c['node'], 'found': dep.find(base_scenes, c['node']), 'left_behind': lb, 'pass': not lb}
+    else:
+        log['a2_dependents'] = {'pass': True, 'note': 'no node edit'}
     # (b) python
     pyb, jsb = base_res
     pya = py_resolve(cs, cfg)
@@ -524,7 +533,7 @@ def run_case(name, c, base_scenes, work, cfg, base_res):
     # (d)
     log['d_gate'] = gate(cs, cfg, base_scenes)
     log['seconds'] = round(time.time() - t0, 1)
-    log['verdict'] = 'PASS' if (log['a_files']['pass'] and log['b_python']['pass_by_calculation'] and log['c_player'].get('pass')
+    log['verdict'] = 'PASS' if (log['a_files']['pass'] and log['a2_dependents']['pass'] and log['b_python']['pass_by_calculation'] and log['c_player'].get('pass')
                                 and log['d_gate']['pass'] and not hand and not blank) else 'FAIL'
     return log
 
@@ -548,7 +557,7 @@ def main():
             continue
         L = run_case(name, c, base, work, cfg, base_res); logs.append(L)
         print(json.dumps({'case': name, 'verdict': L['verdict'], 'a': L['a_files']['pass'], 'b': L['b_python']['pass_by_calculation'],
-                          'c': L['c_player'].get('pass'), 'd': L['d_gate']['pass'], 'hand': L['b_python']['hand_cut'],
+                          'c': L['c_player'].get('pass'), 'd': L['d_gate']['pass'], 'deps_left': [x['id'] for x in L['a2_dependents'].get('left_behind', [])], 'hand': L['b_python']['hand_cut'],
                           'blank': L['b_python']['legacy_picture_blank_in_new_beat'], 's': L['seconds']}))
     out = a.report or cases.get('report_json')
     if out:
