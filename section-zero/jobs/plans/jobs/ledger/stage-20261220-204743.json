@@ -1,0 +1,28 @@
+[
+ {
+  "job_id": "HADI-E14-VESSEL-WORDS-MIRROR",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "mirror/done: Hadi E14 20:40 live 67963f471ad - Unit 3 B031-B032 vessel words at one even 0.387 s cadence; B032 capsules brass not olive green",
+  "files": [
+   "system/scenes/section-zero/b031-035.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "6a6753a7a75ad3523d41f2582a80afc9232b0d87"
+ },
+ {
+  "job_id": "HADI-E14-VESSEL-WORDS-MIRROR-2",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "mirror/done: Hadi E14 live 67963f471ad - same edit, staging formatting (utf-8) preserved; supersedes -MIRROR",
+  "files": [
+   "system/scenes/section-zero/b031-035.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "6a6753a7a75ad3523d41f2582a80afc9232b0d87"
+ }
+]
