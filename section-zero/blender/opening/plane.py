@@ -27,6 +27,8 @@ def grid(p,start=None):
  origin=empty('Origin',(0,0,.046),g)
  pin(origin,(0,0,0),.057,INK,.027);pin(origin,(0,0,.016),.029,HONEY,.01)
  if start:
+  on(sz,113,13)
+  scl(small,(113,0),(126,tuple(small.scale)))
   sweep(lines,start,65,1);on(hx,start,17);sweep(hy,start+10,62,1)
   on(origin,start+32,15)
   scl(old,(1,0),(460,0),(481,1));scl(new,(1,0),(574,0),(599,1))

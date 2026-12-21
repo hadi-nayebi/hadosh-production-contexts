@@ -10,7 +10,7 @@ s=stage.workshop()
 s.frame_end=cue['frames'];s.name=['','','02 • One number','03 • Plane and direction','04 • A third number'][u]
 s['unit']=u;s['preceding frames']=[0,0,1290,4072,8217][u]
 objs=set(bpy.data.objects)
-importlib.import_module({2:'line',3:'plane',4:'volume'}[u]).build(s)
+importlib.import_module({2:'revision',3:'transition',4:'spatial'}[u]).build(s)
 new=set(bpy.data.objects)-objs
 for o in new:o['lesson']=u
 guide=bpy.data.texts.new('START HERE • Direction')

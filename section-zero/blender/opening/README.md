@@ -17,16 +17,24 @@ Keep the sibling folders **opening** and **unit-01** together. Open [Direction-P
 
 The timeline spans 5 minutes 37.5 seconds. Chapter 1 uses the [original V3 workshop](../unit-01/). Its last frame is in motion. The next scene picks up at the unused camera key immediately after the cut. The two photographs in the story are cues B033 and B040. To see the compositions after each flash, open Unit 3 at frame 3018 and Unit 4 at frame 730. The crossing is B048. The next lesson begins after this timeline.
 
+## Follow a comparison
+
+The three paper boats carry 2, 4 and 8. Watch the 4 latch onto the yacht. A sliding wooden cover then hides the numbers, leaving only the order. As the camera turns, each paper edge gives way to the hull of its model.
+
+On the plane, compare the canoe and kayak at frame 1970 of Unit 3. [maproom.py](maproom.py) compensates for camera tilt so the two arrows have the same apparent length. At frame 3500, compare the houseboat and speedboat. Their neighbors remain visible. The camera then descends to 8° below horizontal in Unit 4. The origin rises with the horizontal grid. The speedboat climbs, but its projection onto the tray stays put.
+
+At frame 820 of Unit 4, pause and try to find two nearly parallel arrows. At 950 the houseboat and cutter stand out. At 1200, compare the patrol craft and the floating home. Their coordinates are close even though they serve different purposes. The final gesture makes room for a fourth number.
+
 ## Edit a moment
 
 Use [Edit-index.csv](Edit-index.csv) to find a phrase. The Picture column names the scene here. The Master column identifies a separate production copy with sound. Frames are numbered from 1. Cue intervals include the breath before the next cue. Their start times round up to the first millisecond inside the interval.
 
 From this directory, try `python3 locate.py --at 02:40` or `python3 locate.py --frame 4801`. Both give Unit 3, local frame 729, cue B024. The Text Editor in each scene has a START HERE guide with the words and their approximate positions. Move to the marker and use the Dope Sheet to edit the parent of the prop. Check the frames on either side of the change.
 
-For a one-second experiment, shift the yacht label and model in a new file.
+For a one-second experiment, shift the yacht label in a new file.
 
 ```sh
-blender -b Picture-03.blend --python-exit-code 1 -P ../unit-01/offset.py -- 'Caption | yacht' 831 860 0.08 0 0 Yacht-study.blend
+blender -b Picture-03.blend --python-exit-code 1 -P ../unit-01/offset.py -- 'B022 | Label yacht' 831 860 0.08 0 0 Yacht-study.blend
 blender -b Yacht-study.blend -o //study/shot-#### -F PNG -f 830,845,861
 ```
 
@@ -42,17 +50,18 @@ for unit in 2 3 4; do
 done
 blender -b --factory-startup --app-template Video_Editing --python-exit-code 1 -P public_edit.py
 blender -b Direction-Picture.blend --python-exit-code 1 -P verify_opening.py
+blender -b Picture-04.blend --python-exit-code 1 -P verify_labels.py
 ```
 
-The verifier checks the original workshop file, all four scene links and the index covering every frame. The cue sheets in sound/ are build inputs. Blender can open and render the saved scenes without running a script.
+The checks cover the workshop file, all four scene links, the frame index and projected label clearance during the lift and comparisons. The cue sheets in sound/ are build inputs. Blender can open and render the saved scenes without running a script.
 
 - [boats.py](boats.py) builds the thirteen miniatures. [motifs.py](motifs.py) gives the labels, pins and lettering their shared materials and proportions.
-- [line.py](line.py), [plane.py](plane.py) and [volume.py](volume.py) stage the three lessons. The speedboat rises while its position on the tray stays fixed.
+- [revision.py](revision.py), [transition.py](transition.py) and [spatial.py](spatial.py) stage the three lessons. The speedboat rises while its position on the tray stays fixed.
 - [stage.py](stage.py) and [move.py](move.py) carry the workshop and camera through the cuts. [portal.py](portal.py) tracks the camera relative to the face of the computer. It keeps the light centered as the camera crosses the glass.
 
 ## Render paths
 
-For a native Blender frame use F12, or run `blender -b Picture-03.blend -o //study/plane-#### -F PNG -f 3018`. The viewing copy uses Cycles for the workshop and screen entry, with an [accelerated CPU pass](fast/README.md) for the tabletop meshes. Shadows, fine edges and noise can differ between these two paths. Use the same path across a shot.
+For a native Blender frame use F12, or run `blender -b Picture-03.blend -o //study/plane-#### -F PNG -f 3018`. The viewing copy uses Cycles for the workshop and screen entry, with an [accelerated CPU pass](fast/README.md) for the tabletop meshes. Native Blender uses physical depth of field. The viewing copy softens the room independently of the labels. Shadows, fine edges, focus and noise can differ between the two render paths. Use the same path across a shot.
 
 For the accelerated export use Blender 4.3.2 on Linux with FFmpeg, g++ and zlib development headers. Start with a writable cache. The camera passes create the workshop views before the last loop writes the silent movies.
 
@@ -63,7 +72,7 @@ blender -b ../unit-01/Atelier.blend --python-exit-code 1 -P go.py -- stage.py
 for unit in 3 4; do
   UNIT=$unit blender -b ../unit-01/Atelier.blend --python-exit-code 1 -P go.py -- move.py
 done
-blender -b Picture-04.blend --python-exit-code 1 -P native.py
+blender -b ../unit-01/Atelier.blend --python-exit-code 1 -P chamber.py
 for unit in 2 3 4; do
   blender -b Picture-0$unit.blend --python-exit-code 1 -P film.py
 done

@@ -7,12 +7,12 @@ from pathlib import Path
 import bpy, hashlib, os
 
 root = Path(os.getenv('OPENING_DIR', str(Path(__file__).resolve().parent))).resolve()
-out = root/'Direction-Opening.blend'
+out = root/'Direction-Opening-R2.blend'
 rows = [
     ('Section-Zero-Unit-01-v3.mp4', 1290, 'Workshop'),
-    ('Direction-Unit-02.mp4', 2782, 'One number'),
-    ('Direction-Unit-03.mp4', 4145, 'Plane and direction'),
-    ('Direction-Unit-04.mp4', 1908, 'A third number'),
+    ('Direction-02-R2.mp4', 2782, 'One number'),
+    ('Direction-03-R2.mp4', 4145, 'Plane and direction'),
+    ('Direction-04-R2.mp4', 1908, 'A third number'),
 ]
 s = bpy.context.scene
 s.name = 'Direction • Opening'

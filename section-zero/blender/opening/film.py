@@ -6,21 +6,21 @@ import sys,os,bpy,subprocess as sp,time
 from pathlib import Path
 root=Path(__file__).resolve().parent
 sys.path.insert(0,str(root))
-import fast
+import fast,focus
 s=bpy.context.scene
 u=s['unit']
 work=Path(os.environ.get('CACHE','/tmp/opening'));out=work/('u%d'%u);out.mkdir(exist_ok=True,parents=True)
-actors=[o for o in s.objects if o.get('lesson')==u]
+actors=[o for o in s.objects if o.get('lesson')==u and not o.get('background')]
 def read(path):
  return sp.check_output(['ffmpeg','-v','error','-threads','1','-i',str(path),'-frames:v','1','-pix_fmt','rgb24','-f','rawvideo','-'])
 def bg(f):
- if u==2 and f<59:return out/f'cam{f:04}.png',True
+ if u==2 and f<59:return out/f'cam{f:04}.png',f<39
  if u==3 and f>=84:
   if f<169:return out/f'cam{f:04}.png',False
   return out/'cam0169.png',False
  if u==4:
   if f<97:return out/f'cam{f:04}.png',False
-  if f>=1745:return out/f'full{f:04}.png',True
+  if f>=1788:return out/f'full{f:04}.png',f>=1859
   return out/'cam0097.png',False
  return work/'u2/cam0059.png',False
 lo=int(os.environ.get('LO',1));hi=int(os.environ.get('HI',s.frame_end))
@@ -37,8 +37,8 @@ try:
   if state!=last:
    if complete:rgb=read(path)
    else:
-    if r is None:r=fast.Renderer(s,actors,path)
-    elif lastbg!=path:r.background(path)
+    if r is None:r=fast.Renderer(s,actors,focus.plate(path) if u==4 else path)
+    elif lastbg!=path:r.background(focus.plate(path) if u==4 else path)
     lastbg=path
     s.frame_set(f)
     rgb=r.render()

@@ -21,7 +21,7 @@ def clip(i):
     n=frames[i]
     v=work/f'u{i}/picture.mp4'
     wav=R/f'sound/u{i}.wav'
-    out=folder/f'Direction-Unit-{i:02}.mp4'
+    out=folder/f'Direction-{i:02}-R2.mp4'
     check(v,n)
     ff('-i',v,'-i',wav,'-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a','256k','-ar','48000','-movflags','+faststart','-metadata',f'title=Direction • Section Zero • Unit {i}',out)
     check(out,n)
@@ -37,7 +37,7 @@ def opening():
     for p in waves:args+=['-i',p]
     fx=''.join(f'[{i}:a]atrim=end_sample={frames[i]*1600},asetpts=PTS-STARTPTS[a{i}];' for i in range(1,5))
     fx+='[a1][a2][a3][a4]concat=n=4:v=0:a=1[a]'
-    out=folder/'Direction-Opening-01-04.mp4'
+    out=folder/'Direction-Opening-R2.mp4'
     ff(*args,'-filter_complex',fx,'-map','0:v','-map','[a]','-c:v','copy','-c:a','aac','-b:a','256k','-ar','48000','-movflags','+faststart','-metadata','title=Direction • Section Zero • Opening',out)
     check(out,sum(frames))
 if __name__=='__main__':

@@ -71,8 +71,9 @@ def build(scene,start,end):
     front=-.018
     center=mat @ Vector((0,front,0))
     normal=mat.to_quaternion() @ Vector((0,-1,0))
-    eye=Vector((.10,-5.10,3.50))
-    aim=Vector((.10,-.58,.78))
+    import move
+    eye=Vector(move.LOW)
+    aim=Vector(move.TARGET)
     d0=normal.dot(eye-center)
     offset=eye-center-d0*normal
     depth=1.29

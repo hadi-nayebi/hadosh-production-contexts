@@ -1,6 +1,6 @@
 """UNIT=2 blender -b Picture-02.blend --python-exit-code 1 -P mix.py
 
-Creates Direction-Unit-02.blend beside the picture. UNIT_SOUND can point
+Creates Direction-02-R2.blend beside the picture. UNIT_SOUND can point
 at a different private sound directory. All voices and music are packed.
 """
 from pathlib import Path
@@ -84,6 +84,6 @@ for font in bpy.data.fonts:
     if font.filepath != '<builtin>':
         assert font.packed_file, font.name
         font.filepath = '//fonts/'+Path(font.filepath).name
-out = base/f'Direction-Unit-{u:02}.blend'
+out = base/f'Direction-{u:02}-R2.blend'
 bpy.ops.wm.save_as_mainfile(filepath=str(out), compress=True, relative_remap=False)
 print('PACKED', out.name, s.frame_end, len(ed.sequences), out.stat().st_size)

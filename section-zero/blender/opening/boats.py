@@ -106,26 +106,104 @@ def make(kind,parent=None):
             block(0,.219,.114,.57,.035,LINEN)
             rod((-.34,.16,.247),(.23,-.15,.247),.024,DARK)
             oval(.28,.234,.21,.092,.03,BUTTER,-.175)
-    elif k in ('galleon','carrack','longship','trireme'):
-        if k in ('galleon','carrack'):
-            hull(OAK if k=='galleon' else SEA,GOLD,.19,.157,.065,'motor',TAN)
-            block(-.374,.20,.215,.24,.096,OAK if k=='galleon' else SEA)
+    elif k=='galleon':
+        # The die cut becomes a small glazed model. The same navy gun deck,
+        # gold-rimmed ports, linen under ochre seams and forked pennant remain.
+        walnut='#502421'
+        oak='#8C4228'
+        navy='#102C42'
+        brass='#F5B84C'
+        # At either end the sheer line rises above the centre of the hull.
+        stations=[(-.50,.54,.079),(-.452,.84,.053),(-.31,.97,.022),
+                  (-.16,1,.003),(.03,.99,0),(.19,.91,.014),
+                  (.34,.72,.051),(.434,.42,.094),(.482,.052,.129)]
+        outline=[(x,-y,h) for x,y,h in stations]+stations[::-1]
+        rings=[(.000,.68,.49,.26,walnut),(.038,.795,.68,.32,walnut),
+               (.061,.842,.80,.40,oak),(.075,.875,.88,.46,brass),
+               (.094,.924,.95,.56,walnut),(.170,.968,1,.73,navy),
+               (.185,.979,1,.80,brass),(.207,.994,.97,.91,oak),
+               (.222,1,1,1,walnut),(.235,1,1,1,brass),(.235,.91,.82,1,oak),
+               (.207,.89,.80,.84,walnut)]
+        prev=None
+        for level,sx,sy,tilt,hue in rings:
+            row=verts([(x*sx,y*sy*.15,level+tilt*rise) for x,y,rise in outline])
+            if prev:band(prev,row,hue)
+            else:face(row[::-1],hue)
+            prev=row
+        centre=verts([(0,0,.207)])[0]
+        for i,b in enumerate(prev):face([centre,prev[i-1],b],TAN)
+        # Concentric rings follow the sides of the hull on both faces.
+        for x,y,z in [(-.33,.144,.153),(-.235,.149,.141),(-.14,.15,.134),
+                      (-.045,.149,.132),(.05,.147,.132),(.145,.14,.14),(.24,.125,.151)]:
+            dots([x],z,.028,y+.004,brass,12)
+            dots([x],z,.016,y+.006,navy,10)
+        side([(-.472,.268),(-.244,.234),(-.282,.292),(-.462,.338)],.254,oak)
+        side([(-.463,.320),(-.282,.274),(-.269,.292),(-.475,.342)],.265,brass)
+        for x,w in [(-.427,.276),(-.367,.289),(-.307,.299)]:
+            block(x,.246-(x+.365)*.22,.031,w,.035,navy)
+        rod((.30,0,.23),(.533,0,.37),.024,oak)
+        oval(.519,.35,.033,.032,.026,brass)
+        # Fine stays remain behind the three masts and never cross the print.
+        for x,top in [(-.339,.548),(-.064,.738),(.231,.606)]:
+            rod((x,0,.19),(x+.017,0,top),.022,walnut)
+            oval(x+.017,top-.023,.045,.045,.021,brass)
+        for x,z,xx,zz in [(-.471,.318,-.322,.506),(-.322,.50,-.048,.679),
+                          (-.049,.676,.247,.555),(.247,.555,.508,.356)]:
+            rod((x,.019,z),(xx,.019,zz),.008,walnut,4)
+        # A stitched perimeter, a curved belly and a lighter central panel
+        # keep each sail readable from both the top and the lowered camera.
+        def canvas(cx,z,width,height,yaw=.055):
+            def point(q,t):
+                x=cx+width*q*(1-.13*t)-.037*sin(pi*t)
+                y=-.043+yaw*q-.040*sin(pi*t)-.015*(1-4*q*q)
+                zz=z+t*height+.018*(1-4*q*q)-.024*q
+                return x,y,zz
+            prev=None
+            cols=[-.5,-.451,-.34,-.08,-.057,.34,.451,.5]
+            for j,t in enumerate([0,.058,.17,.40,.66,.87,.94,1]):
+                now=verts([point(q,t) for q in cols])
+                if prev:
+                    for i in range(1,len(cols)):
+                        color=(walnut if i in (1,7) or j in (1,7) else
+                               '#CB7633' if i==4 else
+                               '#ECA651' if i==6 or j==2 else
+                               '#FFEEB8' if i==3 else '#FFD18B')
+                        face([prev[i-1],prev[i],now[i],now[i-1]],color)
+                prev=now
+            rod(point(-.56,1),point(.56,1),.023,walnut)
+            a,b=point(-.54,1),point(.54,1)
+            rod((a[0],a[1]-.008,a[2]+.006),(b[0],b[1]-.008,b[2]+.006),.008,brass)
+        canvas(-.324,.320,.219,.163)
+        canvas(.247,.304,.188,.20,.035)
+        canvas(-.048,.245,.319,.194,.034)
+        canvas(-.046,.461,.282,.168,.037)
+        side([(.362,.327),(.481,.361),(.346,.475)],.022,'#ECA251')
+        rod((.348,0,.475),(.48,0,.361),.011,walnut)
+        rod((.348,0,.475),(.36,0,.327),.012,walnut)
+        for x,z,length in [(-.051,.727,.10),(.248,.594,.16)]:
+            side([(x,z-.056),(x+length*.34,z-.055),(x+length,z-.08),
+                  (x+length*.85,z-.044),(x+length,z-.022),
+                  (x+length*.38,z+.004),(x,z)],.016,'#C5371E')
+    elif k in ('carrack','longship','trireme'):
+        if k=='carrack':
+            hull(SEA,GOLD,.19,.157,.065,'motor',TAN)
+            block(-.374,.20,.215,.24,.096,SEA)
             block(-.374,.296,.233,.252,.024,GOLD)
             for x in (-.435,-.372,-.309):block(x,.242,.033,.248,.038,LINEN)
             dots([-.34,-.244,-.148,-.052,.044,.14],.147,.019,.153,DARK)
             rod((.31,0,.165),(.534,0,.33),.025,OAK)
             for j,(x,top) in enumerate([(-.332,.568),(-.052,.704),(.215,.611)]):
                 rod((x,0,.169),(x,0,top),.023,DARK)
-                flag(x,top,RUST if k=='galleon' else SEA)
+                flag(x,top,SEA)
                 z=.34 if not j else .235
                 h=top-z-.093
                 if j==1:
-                    square(x,z,.264,h*.60,WHITE,k=='galleon')
-                    square(x,z+h*.64,.196,h*.36,BUTTER if k=='carrack' else LINEN)
-                else:square(x,z,.174 if j==0 else .203,h,LINEN,j==2 and k=='carrack')
+                    square(x,z,.264,h*.60,WHITE)
+                    square(x,z+h*.64,.196,h*.36,BUTTER)
+                else:square(x,z,.174 if j==0 else .203,h,LINEN,j==2)
             for p,q in [((-.463,0,.311),(-.332,0,.511)),((.21,0,.557),(.5,0,.31)),((-.332,0,.49),(-.05,0,.657)),((-.05,0,.657),(.213,0,.536))]:
                 rod(p,q,.009,DARK,4)
-            side([(.317,.292),(.47,.319),(.309,.462)],.012,BUTTER if k=='carrack' else WHITE)
+            side([(.317,.292),(.47,.319),(.309,.462)],.012,BUTTER)
         else:
             hull(DARK if k=='longship' else OAK,GOLD,.124,.13,.134,'narrow',TAN,True)
             rod((0,0,.095),(0,0,.617),.025,OAK)

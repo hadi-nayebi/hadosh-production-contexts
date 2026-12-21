@@ -4,7 +4,10 @@ from mathutils import Vector
 from math import atan2
 def sight(eye,aim):
  return (Vector(aim)-Vector(eye)).to_track_quat('-Z','Y').to_euler()
-LOW=(.1,-5.10,3.50); TARGET=(.1,-.58,.78)
+TARGET=(.1,-.58,1.384)
+SLOPE=8*pi/180
+DIST=6.28
+LOW=(.1,-.58-DIST*cos(SLOPE),1.384+DIST*sin(SLOPE))
 def orbit(ang,dist,high):
  return (.1,-.58-dist*sin(ang),high+dist*cos(ang)),(ang,0,0)
 TILT=orbit(.457,5.49,.086)
@@ -19,7 +22,7 @@ def volume(s):
  # Tilt down and pull out just enough to leave headroom for speed.
  for n in range(1,98):
   t=ease((n-1)/96)
-  a,r=orbit(.457+(atan2(4.52,2.72)-.457)*t,5.49+((4.52**2+2.72**2)**.5-5.49)*t,.086+(.78-.086)*t)
+  a,r=orbit(.457+((pi/2-SLOPE)-.457)*t,5.49+(DIST-5.49)*t,.086+(TARGET[2]-.086)*t)
   camera(s.camera,n,a,r)
  linear(s.camera)
 if __name__=='__main__':
