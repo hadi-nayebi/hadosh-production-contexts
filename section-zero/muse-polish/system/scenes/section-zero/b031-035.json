@@ -298,7 +298,7 @@
     ],
     "keep_legacy_picture": true,
     "keep_panels": "U3 v5 P21-P22",
-    "keep_reason": "D97 V2 (FIX-V2). Legacy picture compared with U3 v5 P21 (twelve tags fan, kayak+canoe lines glow green) and P22 (wedge clears, green bar canoe->centre->hovercraft lit through 'Yet both are boats'). The copy that RENDERS is this fragment: in-film-7 capsules-alike / capsules-opposite + signal pulse-canoe-b032 (word anchor B032.w02 +0.102 = beat-local 0.722). Computed through contentTime + film clock (-2.133333) + held-after-two-numbers clock (-10.49): capsule-canoe draws from beat-local 0.55, capsule-kayak 1.22, capsule-canoe-again 6.35, capsule-hovercraft 6.95 vs words canoe 0.62 / kayak 0.94 / canoe 6.155 / hovercraft 7.015 - all inside the voice (lead 0.57 already included because the fragment word table is beat-local). The lead-less copy (pulse at 0.15/1.353 = take-local t0) was the descriptive compartment unit-03.json B032 layers word-tags-twelve / canoe-hovercraft-bar; fixed there (+lead_s 0.57 -> 0.72 / 1.923, lead_s unchanged). G6 frames checked by eye against P21/P22 by W7. P5 (U3-B031-R4): the five P21 tags (trireme, carrack, speedboat, houseboat, hovercraft) now arrive in the first ~0.6 s of this beat, completing the twelve-tag fan before the 'canoe' word and its capsule draw."
+    "keep_reason": "D97 V2 (FIX-V2). Legacy picture compared with U3 v5 P21 (twelve tags fan, kayak+canoe lines glow green) and P22 (wedge clears, green bar canoe->centre->hovercraft lit through 'Yet both are boats'). The copy that RENDERS is this fragment: in-film-7 capsules-alike / capsules-opposite (the B032 canoe chip pulse was removed by U3-PULSE-AUDIT 21:40). Computed through contentTime + film clock (-2.133333) + held-after-two-numbers clock (-10.49): capsule-canoe draws from beat-local 0.55, capsule-kayak 1.22, capsule-canoe-again 6.35, capsule-hovercraft 6.95 vs words canoe 0.62 / kayak 0.94 / canoe 6.155 / hovercraft 7.015 - all inside the voice (lead 0.57 already included because the fragment word table is beat-local). The lead-less copy (pulse at 0.15/1.353 = take-local t0) was the descriptive compartment unit-03.json B032 layers word-tags-twelve / canoe-hovercraft-bar; fixed there (+lead_s 0.57 -> 0.72 / 1.923, lead_s unchanged). G6 frames checked by eye against P21/P22 by W7. P5 (U3-B031-R4): the five P21 tags (trireme, carrack, speedboat, houseboat, hovercraft) now arrive in the first ~0.6 s of this beat, completing the twelve-tag fan before the 'canoe' word and its capsule draw."
    },
    "audio": {
     "voice": "clean voice-only file(s), one per line: assets/voice/lines/B032-01_voice.wav, assets/voice/lines/B032-02_voice.wav, assets/voice/lines/B032-03_voice.wav, assets/voice/lines/B032-04_voice.wav, assets/voice/lines/B032-05_voice.wav",
@@ -341,7 +341,7 @@
     "on_screen_text_note": "draft: needs Hadi - read from the cut frames"
    },
    "visual": {
-    "notes": "Capture the 2D pattern with a shutter and flash. Its print settles at the upper left. Recover the tray and allow a search before revealing the next pair.",
+    "notes": "Capture the 2D pattern with a shutter and flash. Captured as memory, leaves: the print shrinks toward the upper left and fades out right after the line (Hadi D2 2026-12-20 22:00; Unit 5 recalls it). Recover the tray and allow a search before revealing the next pair.",
     "layers": [
      {
       "layer": "word-map",
@@ -352,7 +352,7 @@
      },
      {
       "layer": "snapshot",
-      "why": "\"Let's keep that picture for later\": shutter flash, a print of the map shrinks to the upper-left corner and stays",
+      "why": "\"Let's keep that picture for later\": shutter sound + flash, a print of the map shrinks toward the upper-left, captured as memory, leaves (fades out right after the line; Hadi D2 22:00)",
       "props": [
        "flash",
        "print"
@@ -367,7 +367,7 @@
     "voice": "clean voice-only file(s), one per line: assets/audio/voice/placeholder-ravi/B033-01_voice.wav (Ravi placeholder until Hadi clone m-muse-013), assets/voice/lines/B033-02_voice.wav, assets/voice/lines/B033b_back-to-the-tray.wav (B032-05 tail overlaps the beat start)",
     "music": "the real score (assets/audio/score/workshop-score.mp3); no stand-in beds",
     "sfx": [],
-    "sfx_note": "no sound effects (Hadi, 2026-12-10)",
+    "sfx_note": "one sound effect: the camera shutter (clip sfx-shutter-b033, asset camera-shutter; Hadi kept it 2026-12-10 21:35, D2 2026-12-20 22:00)",
     "clips": [
      "voice-b032-05",
      "voice-b033-01",
@@ -754,9 +754,9 @@
       "type": "group",
       "time": [
        204.849483,
-       210.91615
+       216.41615
       ],
-      "why": "\"The canoe and kayak pointed almost the same way\": both rays light up as green capsules (B032)",
+      "why": "\"The canoe and kayak pointed almost the same way\": both rays light up as green capsules (B032) | DUP-REMOVAL row 9 (Hadi 21:18/21:20): the group now lasts to the end of capsules-opposite so capsule-canoe itself lights again for 'Now look at the canoe and the hovercraft' instead of the byte-identical copy 'capsule-canoe-again' (deleted). capsule-kayak is at 0 from 210.02, unchanged.",
       "children": [
        {
         "id": "capsule-canoe",
@@ -850,6 +850,80 @@
            205.349483,
            1.0,
            "linear"
+          ],
+          [
+           210.6,
+           1.0,
+           "linear"
+          ],
+          [
+           210.649483,
+           0.0,
+           "linear"
+          ],
+          [
+           210.682817,
+           0.0
+          ],
+          [
+           210.71615,
+           0.22,
+           "linear"
+          ],
+          [
+           210.749483,
+           0.288,
+           "linear"
+          ],
+          [
+           210.782817,
+           0.39,
+           "linear"
+          ],
+          [
+           210.81615,
+           0.475,
+           "linear"
+          ],
+          [
+           210.849483,
+           0.559,
+           "linear"
+          ],
+          [
+           210.882817,
+           0.661,
+           "linear"
+          ],
+          [
+           210.91615,
+           0.746,
+           "linear"
+          ],
+          [
+           210.949483,
+           0.814,
+           "linear"
+          ],
+          [
+           210.982817,
+           0.881,
+           "linear"
+          ],
+          [
+           211.01615,
+           0.932,
+           "linear"
+          ],
+          [
+           211.049483,
+           0.966,
+           "linear"
+          ],
+          [
+           211.082817,
+           1.0,
+           "linear"
           ]
          ],
          "opacity": [
@@ -886,10 +960,43 @@
            210.01615,
            0.0,
            "smooth"
+          ],
+          [
+           210.649483,
+           0.0
+          ],
+          [
+           210.682817,
+           1.0,
+           "linear"
+          ],
+          [
+           215.849483,
+           1.0
+          ],
+          [
+           215.982817,
+           0.805,
+           "linear"
+          ],
+          [
+           216.149483,
+           0.36,
+           "linear"
+          ],
+          [
+           216.31615,
+           0.013,
+           "linear"
+          ],
+          [
+           216.382817,
+           0.0,
+           "linear"
           ]
          ]
         },
-        "why": "the canoe's ray lights up first | E14 Hadi 20:40 'thicknesses are good but the colour choices are not': highlight = warm brass (existing brass/key-trim palette) over a dark brown edge, replacing olive green; no other colours while adding vessels"
+        "why": "the canoe's ray lights up first | E14 Hadi 20:40 'thicknesses are good but the colour choices are not': highlight = warm brass (existing brass/key-trim palette) over a dark brown edge, replacing olive green; no other colours while adding vessels | second highlight (B032 'canoe and the hovercraft', E14) on this same node: draw re-runs on the removed copy's keys from 210.68, fades with capsules-opposite 215.85-216.38."
        },
        {
         "id": "capsule-kayak",
@@ -911,7 +1018,7 @@
         },
         "time": [
          205.51615,
-         1000000000.0
+         210.91615
         ],
         "tracks": {
          "draw": [
@@ -1063,98 +1170,6 @@
       },
       "why": "\"Now look at the canoe and the hovercraft. Their arrows point almost opposite ways.\" (B032)",
       "children": [
-       {
-        "id": "capsule-canoe-again",
-        "type": "path",
-        "path": {
-         "d": "M 687.95 489.20 L 505.22 396.09",
-         "strokes": [
-          {
-           "color": "rgb(92,64,30)",
-           "width": 9.5,
-           "cap": "round"
-          },
-          {
-           "color": "rgb(226,188,108)",
-           "width": 6.0,
-           "cap": "round"
-          }
-         ]
-        },
-        "time": [
-         210.649483,
-         1000000000.0
-        ],
-        "tracks": {
-         "draw": [
-          [
-           210.682817,
-           0.0
-          ],
-          [
-           210.71615,
-           0.22,
-           "linear"
-          ],
-          [
-           210.749483,
-           0.288,
-           "linear"
-          ],
-          [
-           210.782817,
-           0.39,
-           "linear"
-          ],
-          [
-           210.81615,
-           0.475,
-           "linear"
-          ],
-          [
-           210.849483,
-           0.559,
-           "linear"
-          ],
-          [
-           210.882817,
-           0.661,
-           "linear"
-          ],
-          [
-           210.91615,
-           0.746,
-           "linear"
-          ],
-          [
-           210.949483,
-           0.814,
-           "linear"
-          ],
-          [
-           210.982817,
-           0.881,
-           "linear"
-          ],
-          [
-           211.01615,
-           0.932,
-           "linear"
-          ],
-          [
-           211.049483,
-           0.966,
-           "linear"
-          ],
-          [
-           211.082817,
-           1.0,
-           "linear"
-          ]
-         ]
-        },
-        "why": "the canoe's ray lights up again | E14 Hadi 20:40 'thicknesses are good but the colour choices are not': highlight = warm brass (existing brass/key-trim palette) over a dark brown edge, replacing olive green; no other colours while adding vessels"
-       },
        {
         "id": "capsule-hovercraft",
         "type": "path",
@@ -2624,18 +2639,9 @@
            "linear"
           ]
          ],
-         "scale": {
-          "base": 1,
-          "add": [
-           {
-            "signal": "pulse-canoe-b032",
-            "out": "scale",
-            "gain": 1
-           }
-          ]
-         }
+         "scale": 1
         },
-        "why": "the \"canoe\" word chip. Remade asset (final round 2026-12-10).",
+        "why": "the \"canoe\" word chip. Remade asset (final round 2026-12-10). U3-PULSE-AUDIT: the B032 \"ca-NOE\" chip pulse removed - the canoe capsule (E14 brass) already lands that word; one highlight per mention (Hadi: highlight only when talked about).",
         "origin": [
          0.5,
          0.5
@@ -5035,18 +5041,31 @@
     "type": "group",
     "time": [
      216.449483,
-     227.082817
+     218.98
     ],
-    "why": "B033: \"Let's keep that picture for later\" - shutter flash and a print of the flat word map",
+    "why": "B033: \"Let's keep that picture for later\" - shutter flash and a print of the flat word map, captured as memory, leaves (Hadi D2 22:00)",
     "children": [
      {
       "id": "print",
       "type": "group",
       "time": [
        216.46615,
-       227.049483
+       218.98
       ],
-      "why": "\"Let's keep that picture for later\": a snapshot print of the map shrinks to the upper-left corner and stays through B033; it slides away at the start of B034",
+      "tracks": {
+       "opacity": [
+        [
+         218.48,
+         1.0
+        ],
+        [
+         218.98,
+         0.0,
+         "linear"
+        ]
+       ]
+      },
+      "why": "\"Let's keep that picture for later\": captured as a memory (shutter sound sfx-shutter-b033 + flash), the print shrinks toward the upper-left, then LEAVES: it fades out over 0.5 s right after the line ends (speech end ~218.48), before \"Now, back to the tray\". It never stays on; Unit 5 recalls it (\"Remember this photograph?\"). Hadi D2 2026-12-20 22:00",
       "children": [
        {
         "id": "print-shadow",
@@ -22693,19 +22712,6 @@
   ]
  },
  "signals": {
-  "pulse-canoe-b032": {
-   "type": "pulse",
-   "at": {
-    "beat": "B032",
-    "word_id": "B032.w02",
-    "offset_s": 0.102
-   },
-   "amount": 0.1,
-   "attack": 0.15,
-   "release": 0.2,
-   "mention": "B032 \"the ca-NOE and kayak\": stressed /n/ onset 209.877 scene (B032-01_voice.wav file 0.722 s \u00b115 ms: MF 400-2500 Hz drops into the nasal murmur at 0.722 after the /k/ burst 0.645; clip voice-b032-01 at 209.155, mixed-mode default voice), ATOM-PULSE-P4P5-B029-B035",
-   "sync": "peak = at + attack = 209.857 = onset - 20 ms (Hadi pulse rule; PLN-PULSE-RETIME P5)"
-  },
   "pulse-speedboat-b035": {
    "type": "pulse",
    "at": {

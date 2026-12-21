@@ -4015,22 +4015,6 @@
            0.09
           ],
           1
-         ],
-         [
-          43.7667,
-          1
-         ],
-         [
-          43.9,
-          1.07
-         ],
-         [
-          44.3,
-          1.07
-         ],
-         [
-          44.5667,
-          1
          ]
         ],
         "add": [
@@ -4820,153 +4804,6 @@
          0
         ],
         "why": "removed (emphasis rule): decorative glint, or a second cue on a moment that already has a pulse"
-       },
-       {
-        "id": "matching-brass-span-1",
-        "type": "image",
-        "box": [
-         -339,
-         -16,
-         350,
-         32
-        ],
-        "time": [
-         [
-          "arithmetic-arithmetic",
-          0.1
-         ],
-         [
-          "arithmetic-relation",
-          0.47
-         ]
-        ],
-        "asset": "swap-ruler-reflection",
-        "tracks": {
-         "opacity": [
-          [
-           [
-            "arithmetic-arithmetic",
-            0.1
-           ],
-           0
-          ],
-          [
-           [
-            "arithmetic-arithmetic",
-            0.26
-           ],
-           0.76
-          ],
-          [
-           [
-            "arithmetic-relation",
-            0.32
-           ],
-           0.76
-          ],
-          [
-           [
-            "arithmetic-relation",
-            0.47
-           ],
-           0
-          ]
-         ],
-         "sweep": [
-          [
-           [
-            "arithmetic-arithmetic",
-            0.1
-           ],
-           -0.42
-          ],
-          [
-           [
-            "arithmetic-relation",
-            0.47
-           ],
-           1.42
-          ]
-         ]
-        },
-        "origin": [
-         0.9685714285714285,
-         0
-        ]
-       },
-       {
-        "id": "matching-brass-span-2",
-        "type": "image",
-        "box": [
-         -339,
-         -16,
-         350,
-         32
-        ],
-        "time": [
-         [
-          "arithmetic-arithmetic",
-          0.1
-         ],
-         [
-          "arithmetic-relation",
-          0.47
-         ]
-        ],
-        "asset": "swap-ruler-reflection",
-        "tracks": {
-         "opacity": [
-          [
-           [
-            "arithmetic-arithmetic",
-            0.1
-           ],
-           0
-          ],
-          [
-           [
-            "arithmetic-arithmetic",
-            0.26
-           ],
-           0.76
-          ],
-          [
-           [
-            "arithmetic-relation",
-            0.32
-           ],
-           0.76
-          ],
-          [
-           [
-            "arithmetic-relation",
-            0.47
-           ],
-           0
-          ]
-         ],
-         "stretchX": -1,
-         "sweep": [
-          [
-           [
-            "arithmetic-arithmetic",
-            0.1
-           ],
-           1.42
-          ],
-          [
-           [
-            "arithmetic-relation",
-            0.47
-           ],
-           -0.42
-          ]
-         ]
-        },
-        "origin": [
-         0.9685714285714285,
-         0
-        ]
        },
        {
         "id": "registered-pin",
@@ -5972,28 +5809,19 @@
          0
         ]
        ],
-       "scale": {
-        "base": [
+       "scale": [
+        [
+         "value-2",
+         0.9
+        ],
+        [
          [
           "value-2",
-          0.9
+          0.09
          ],
-         [
-          [
-           "value-2",
-           0.09
-          ],
-          1
-         ]
-        ],
-        "add": [
-         {
-          "signal": "pulse-2-b012",
-          "out": "scale",
-          "gain": 1
-         }
+         1
         ]
-       }
+       ]
       },
       "children": []
      },
@@ -9868,19 +9696,6 @@
   ]
  },
  "signals": {
-  "pulse-2-b012": {
-   "type": "pulse",
-   "at": {
-    "beat": "B012",
-    "word_id": "B012.w07",
-    "offset_s": 0.025
-   },
-   "amount": 0.1,
-   "attack": 0.15,
-   "release": 0.2,
-   "mention": "B012 \"NUM-bers\" (the ONE pulse for this mention; pulse-4/pulse-8 firings on the same word removed, ATOM-B012-PULSE-SPACING row 6035)",
-   "sync": "peak = at+attack = 55.763 = stressed-syllable onset - 20 ms. Onset 55.783 = nasal /n/ onset of NUM measured on the waveform of the take that plays (voices has no 'hadi' key -> Ravi take ravi-b012, placeholder-ravi/voice-12.wav, in both modes): 1.605 s in clip (schwa 1.570-1.600, <400 Hz share >=0.89 from 1.605, vowel 1.670; re-measured row 6126), clip at 54.178333. Hadi take voice-12 onset is 55.608 (clip 1.43): when a Hadi take replaces the Ravi take, re-measure its waveform onset and reset at."
-  },
   "pulse-4-b012-13": {
    "type": "pulse",
    "at": {

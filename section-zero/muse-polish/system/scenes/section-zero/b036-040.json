@@ -4047,17 +4047,17 @@
          "standard"
         ],
         [
-         257.71585,
+         257.56585,
          1
         ],
         [
-         257.91585,
+         257.71585,
          0,
          "standard"
         ]
        ]
       },
-      "_why": "speedboat values chip from the cut (CP-O1); cross-fades 0.2 s between values; no houseboat chip (cut has none) | hangs just below the speedboat as in the cut (off the book corner), rides with it on the lift"
+      "_why": "speedboat values chip from the cut (CP-O1); cross-fades 0.2 s between values; no houseboat chip (cut has none) | hangs just below the speedboat as in the cut (off the book corner), rides with it on the lift | G01 (Hadi lock 21:23): readout swap sequenced, no crossfade - chip-c62 1->0 by node 257.71585, chip-c62e 0->1 from 257.86585 (0.15 s gap)"
      },
      {
       "id": "chip-c62e",
@@ -4072,11 +4072,11 @@
       "tracks": {
        "opacity": [
         [
-         257.71585,
+         257.86585,
          0
         ],
         [
-         257.91585,
+         258.06585,
          1,
          "standard"
         ],
@@ -4091,7 +4091,7 @@
         ]
        ]
       },
-      "_why": "speedboat values chip from the cut (CP-O1); cross-fades 0.2 s between values; no houseboat chip (cut has none) | hangs just below the speedboat as in the cut (off the book corner), rides with it on the lift"
+      "_why": "speedboat values chip from the cut (CP-O1); cross-fades 0.2 s between values; no houseboat chip (cut has none) | hangs just below the speedboat as in the cut (off the book corner), rides with it on the lift | G01 (Hadi lock 21:23): readout swap sequenced, no crossfade - chip-c62 1->0 by node 257.71585, chip-c62e 0->1 from 257.86585 (0.15 s gap)"
      },
      {
       "id": "chip-c620",
