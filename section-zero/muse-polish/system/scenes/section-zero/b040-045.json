@@ -53,7 +53,7 @@
      },
      {
       "layer": "print-b040",
-      "why": "LAYER-B040-2 (row 3116) main asset: cream-bordered snapshot print of the 13-ray map fills the frame, shrinks toward the lower right and settles as the keepsake card, held into B041-B042 (held BA-B040; EXEC-B040-REPLACE-SKEL; approved Unit 4 PDF panel P8; plans/context/B040.md UNIT anchor)"
+      "why": "LAYER-B040-2 (row 3116) main asset: cream-bordered snapshot print of the 13-ray map fills the frame, shrinks toward the lower right and settles as a card, then leaves (fade 281.85->282.24, gone before B041): captured as a memory, never stays on; Unit 5 recalls it (D2-B040, Hadi 2026-12-20 22:00) (held BA-B040; EXEC-B040-REPLACE-SKEL; approved Unit 4 PDF panel P8; plans/context/B040.md UNIT anchor)"
      }
     ],
     "camera": {
@@ -188,10 +188,6 @@
      {
       "layer": "b039-map",
       "why": "LAYER-B041-2 (row 3122) main asset: settled 13-ray flower held still through the search question - 13 ink rays from one origin, 13 cream name plates all equal (houseboat and cutter plates present and unselected, no pair-green, dim, rings, sweep or camera move; that selection is B042), boat pictures opacity 0 so name tags stay (Hadi no-duplicate-words). Node b039-map in b036-040.json (never edited here), continuous through B041; verified 58 prims = 13 arrows + 13 chips + leaders/tipdots. Approved Unit 4 PDF panel P9 governs (plans/context/B041.md UNIT anchor + style.plate_unselected_b041/style.selection_dim_not_yet_b041/style.motion_b041; plans/context/b041-045.style.md:6-7). Owed, not claimed here: houseboat/cutter tag placement correction is row 30025 FILM-U04-TAGS-V7, parked AUDIO-BASE-100. AUDIO-BASE-100 still pending (Hadi ears owed 46354/19720/45051/34787) so staging only, no live promotion"
-     },
-     {
-      "layer": "print-b040",
-      "why": "LAYER-B041-2 (row 3122) main asset: single keepsake card (cream-bordered snapshot of the 13-ray map) held opaque at lower right through B041 and the deliberate search silence; depart belongs to B042. Node print-b040 in b036-040.json (never edited here), continuous through B041. Approved Unit 4 PDF panel P9 governs (plans/context/B041.md UNIT anchor). Owed, not claimed here: second 2D radial card (A2 partial, r2-D6 from EXEC-B040). AUDIO-BASE-100 still pending (Hadi ears owed 46354/19720/45051/34787) so staging only, no live promotion"
      }
     ],
     "camera": {
@@ -293,10 +289,6 @@
      {
       "layer": "b039-map",
       "why": "EXEC-B042 J1-J6 (PLN-B042 D1-D8, ARC-4): settled 13-ray flower, fixed camera; one focus ease film 284.07->284.75 dims non-pair rays to 0.26/tags to 0.30, houseboat+cutter rays to green (32,95,77) 1.5x, active light-green Regular plates crossfade; tip rings peak houseboat 284.44 / cutter 285.62 (onset-20ms); 13 rays+13 tags throughout, no boat picture under tags"
-     },
-     {
-      "layer": "print-b040",
-      "why": "EXEC-B042 J1/D5: keepsake card departs film 283.41->283.94, gone before the pair is named"
      }
     ],
     "nodes": [
@@ -655,7 +647,7 @@
     "asset": "b039-chip_carrack",
     "box": [
      852,
-     340,
+     344,
      186,
      64
     ],
@@ -692,7 +684,7 @@
     "type": "image",
     "asset": "b039-chip_coracle",
     "box": [
-     334,
+     276,
      424,
      152,
      54

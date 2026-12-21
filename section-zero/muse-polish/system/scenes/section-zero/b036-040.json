@@ -7231,7 +7231,7 @@
     "type": "group",
     "time": [
      279.903484,
-     1000000000.0
+     282.25
     ],
     "box": [
      0,
@@ -7243,7 +7243,7 @@
      0,
      0
     ],
-    "why": "EXEC-B040-REPLACE-SKEL: held BA-B040 print (muse/sz-beat-B040@6bcf6c5, wt5) transplanted onto current staging clock; snapshot of the 13-ray map appears at the flash, shrinks along one eased path to the right side and stays. No picture pulse: the flash is the 'picture' cue (PLN-B040-043-v2 r2-D2). Known remaining vs cut: 1 card bottom-right, no 2D radial card (r2-D6 owed). | EXEC-B042 J1/D5 (ARC-4): keepsake card departs film V-0.66->V-0.13 (283.41->283.94, node keys) so no card/boat picture sits under the name tags when B042 names the pair; cut cards gone by 271.87=V | W23 KEEP-REJECT FIX (W18 audit P8): shrink retimed 280.19->281.65 and end resized scale .15@(1005,410) -> .203@(953,333) so settled card bbox =[945,325,260,148] matching panels_v7/p08.png keepsake card; held into B041 at that bbox. | P10 KEEPSAKE FIX 2026-12-19 (P6 recorded root edit): B041 leg 282.243->282.5 shrinks card scale .203->.117 (140x90), x953.1->1045, y333.1->405 = U4 P9 lower-right, occluding no plate; opacity held to 285.0 (B041 end) then fade 285.0-285.53 departing in B042. B040/P8 settle at 281.65 kept unchanged.",
+    "why": "EXEC-B040-REPLACE-SKEL: held BA-B040 print (muse/sz-beat-B040@6bcf6c5, wt5) transplanted onto current staging clock; snapshot of the 13-ray map appears at the flash, shrinks along one eased path to the right side, captured as a memory, then leaves (D2-B040). No picture pulse: the flash is the 'picture' cue (PLN-B040-043-v2 r2-D2). Known remaining vs cut: 1 card bottom-right, no 2D radial card (r2-D6 owed). | EXEC-B042 J1/D5 (ARC-4): keepsake card departs film V-0.66->V-0.13 (283.41->283.94, node keys) so no card/boat picture sits under the name tags when B042 names the pair; cut cards gone by 271.87=V | W23 KEEP-REJECT FIX (W18 audit P8): shrink retimed 280.19->281.65 and end resized scale .15@(1005,410) -> .203@(953,333) so settled card bbox =[945,325,260,148] matching panels_v7/p08.png keepsake card; held into B041 at that bbox. | P10 KEEPSAKE FIX 2026-12-19 (P6 recorded root edit): B041 leg 282.243->282.5 shrinks card scale .203->.117 (140x90), x953.1->1045, y333.1->405 = U4 P9 lower-right, occluding no plate; opacity held to 285.0 (B041 end) then fade 285.0-285.53 departing in B042. B040/P8 settle at 281.65 kept unchanged. | D2-B040 (Hadi 2026-12-20 22:00): the picture is captured as a memory - shutter + flash on 'picture' (flash-b040, sfx-shutter-b040 unchanged), snapshot shrinks to the card, then LEAVES the screen: opacity fade 281.85->282.24 (B040 speech end -> B041 start), node ends 282.25; the B041 lower-right leg and the B042 depart are removed. It never stays on; Unit 5 'Remember this photograph?' recalls it.",
     "tracks": {
      "opacity": [
       [
@@ -7255,11 +7255,11 @@
        1.0
       ],
       [
-       285.0,
+       281.85,
        1.0
       ],
       [
-       285.53,
+       282.24,
        0.0,
        "smoothstep"
       ]
@@ -7373,16 +7373,6 @@
        281.65,
        953.1,
        "linear"
-      ],
-      [
-       282.243151,
-       953.1,
-       "linear"
-      ],
-      [
-       282.5,
-       1045,
-       "smoothstep"
       ]
      ],
      "y": [
@@ -7494,16 +7484,6 @@
        281.65,
        333.1,
        "linear"
-      ],
-      [
-       282.243151,
-       333.1,
-       "linear"
-      ],
-      [
-       282.5,
-       405,
-       "smoothstep"
       ]
      ],
      "scale": [
@@ -7615,16 +7595,6 @@
        281.65,
        0.203,
        "linear"
-      ],
-      [
-       282.243151,
-       0.203,
-       "linear"
-      ],
-      [
-       282.5,
-       0.117,
-       "smoothstep"
       ]
      ]
     },
@@ -10075,9 +10045,9 @@
      2.01785
     ],
     "chip-galleon": [
-     2.37986,
-     0.39247,
-     1.94245
+     2.38073,
+     0.39171,
+     1.93072
     ],
     "tip-yacht": [
      2.04085,
@@ -10105,9 +10075,9 @@
      3.02977
     ],
     "chip-runabout": [
-     -1.63704,
-     -1.88587,
-     3.06723
+     -1.73927,
+     -2.03414,
+     3.06815
     ],
     "tip-longship": [
      0.69644,
@@ -10125,9 +10095,9 @@
      1.2891
     ],
     "chip-coracle": [
-     -1.91427,
-     -0.03428,
-     0.57961
+     -2.14898,
+     -0.33946,
+     0.58255
     ],
     "tip-carrack": [
      1.82103,
@@ -10135,9 +10105,9 @@
      1.70977
     ],
     "chip-carrack": [
-     2.22089,
-     0.84931,
-     1.5151
+     2.22293,
+     0.84749,
+     1.49125
     ],
     "tip-trireme": [
      1.2882,
@@ -10155,9 +10125,9 @@
      3.14977
     ],
     "chip-hovercraft": [
-     1.97388,
-     -1.72425,
-     3.19354
+     2.11097,
+     -1.56144,
+     3.19343
     ],
     "tip-cutter": [
      1.00688,
@@ -10175,9 +10145,9 @@
      1.44439
     ],
     "chipedge-galleon": [
-     2.04326,
-     0.01052,
-     2.00977
+     2.04411,
+     0.00978,
+     1.99804
     ],
     "chipedge-yacht": [
      2.06265,
@@ -10190,9 +10160,9 @@
      1.80977
     ],
     "chipedge-runabout": [
-     -1.2576,
-     -1.45015,
-     3.02977
+     -1.31599,
+     -1.53087,
+     3.03019
     ],
     "chipedge-longship": [
      0.74504,
@@ -10200,14 +10170,14 @@
      2.30977
     ],
     "chipedge-coracle": [
-     -1.8064,
-     0.11758,
-     0.77781
+     -1.84726,
+     0.06518,
+     0.77823
     ],
     "chipedge-carrack": [
-     1.86818,
-     0.46368,
-     1.69454
+     1.8701,
+     0.46199,
+     1.67066
     ],
     "chipedge-trireme": [
      1.35702,
@@ -10971,14 +10941,14 @@
      3.30977
     ],
     "chip-houseboat": [
-     0.17767,
-     -2.60104,
-     0.71977
+     0.18587,
+     -2.60758,
+     0.65053
     ],
     "chipedge-houseboat": [
-     0.67767,
-     -2.04104,
-     1.01977
+     0.6851,
+     -2.04717,
+     0.95047
     ]
    },
    "why": "Cut's established B036 move (ChatGPT scene.py camera(u)), placed on the B036 voice; no other camera move (Hadi 10:14/10:21)."
