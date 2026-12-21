@@ -8621,60 +8621,6 @@
   ],
   "why": "one grade per continuous shot; only smooth transitions at the camera push (36.6-38.967 s) and the hand-off/tilt (125.867-127.667 s). The cut's splice-point brightness steps are not copied."
  },
- "objects": {
-  "_readme": "One identity per visual object at its accepted level (Hadi 2026-12-20 20:37: assets continuous across units, scenes, beats; each part only adds movement, emphasis, timing). Nodes draw an object with \"object_id\": id; the player fills the asset from here. baked_into lists every pre-rendered picture that contains the object, with the sha256 of the object asset it was baked/recoloured from; the publish gate (plans/core/checks/object_continuity.py) fails when a bake is stale, when a node draws an object-owned asset directly, or when an asset is swapped at some references while others keep the old file.",
-  "u02-size-key-canoe": {
-   "level": "unit",
-   "unit": "U02",
-   "asset": "recap-key-green-light",
-   "accepted": "Hadi E3 2026-12-20 19:29 light step of the size ramp (canoe)",
-   "superseded": [
-    "recap-key-green"
-   ],
-   "baked_into": [
-    {
-     "node": "two-size-rail",
-     "assets_prefix": "cer-b21-size-rail",
-     "position": "left key",
-     "baked_from_sha256": "797d1f303c2cae60c8a7770456a2a807517fac952076c600fb4a8c878b44ccdf",
-     "how": "E13 2026-12-20 20:46: B021 tilt frames recoloured with the exact E3 palette map"
-    }
-   ]
-  },
-  "u02-size-key-yacht": {
-   "level": "unit",
-   "unit": "U02",
-   "asset": "recap-key-green",
-   "accepted": "Hadi E3 2026-12-20 19:29 medium step (yacht, original teal)",
-   "baked_into": [
-    {
-     "node": "two-size-rail",
-     "assets_prefix": "cer-b21-size-rail",
-     "position": "middle key",
-     "baked_from_sha256": "713fd5d3adf07b90be82cff25767773219c4c013303b2b38fe19b05fe2fbdf8e",
-     "how": "ceramic-direction tilt render, original teal"
-    }
-   ]
-  },
-  "u02-size-key-galleon": {
-   "level": "unit",
-   "unit": "U02",
-   "asset": "recap-key-green-dark",
-   "accepted": "Hadi E3 2026-12-20 19:29 dark step of the size ramp (galleon)",
-   "superseded": [
-    "recap-key-green"
-   ],
-   "baked_into": [
-    {
-     "node": "two-size-rail",
-     "assets_prefix": "cer-b21-size-rail",
-     "position": "right key (under keeper)",
-     "baked_from_sha256": "3deaf74443eddcc21ef456ace0a11e52559abda1b0aeb3fc17b0749938cbefb9",
-     "how": "E13 2026-12-20 20:46: B021 tilt frames recoloured with the exact E3 palette map"
-    }
-   ]
-  }
- },
  "assets": {
   "arithmetic-voice-15": {
    "src": "assets/opening/assets/arithmetic-first/voice-15.wav",
