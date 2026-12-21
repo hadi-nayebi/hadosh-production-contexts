@@ -250,11 +250,11 @@ for _m in _moves:
     _mc = f'{HOME}/workspace/goals/section-zero-polish-through-language-space/hidden_files/review_line/motion_check.py'
     _h.update(open(_mc, 'rb').read() if os.path.isfile(_mc) else b'<no checker>')
     _h.update(json.dumps(_m, sort_keys=True).encode())
-    # declared hand-overs between consecutive subject nodes ('at' = first beat of the new node, or 't' film seconds)
+    # declared hand-overs between consecutive subject nodes ('at' = first beat of the new node [+ 'offset' s], or 't' film seconds)
     _hos = []
     for _ho in _m.get('handover', []) or []:
         _ht = _ho.get('t')
-        if _ht is None and _ho.get('at') in _order: _ht = rspec['beats'][_order.index(_ho['at'])]['start']
+        if _ht is None and _ho.get('at') in _order: _ht = rspec['beats'][_order.index(_ho['at'])]['start'] + float(_ho.get('offset', 0.0))   # 'offset' s after that beat start (beat-relative, survives timeline shifts)
         if _ht is None: continue
         _hos += ['--handover', f"{_ho['from']}:{_ho['to']}:{float(_ht):.3f}:{float(_ho.get('tol', 0.25)):.3f}"]
     _ev = f'{HOME}/workspace/goals/section-zero-polish-through-language-space/hidden_files/video_build/evidence/motion/{_m["id"]}-{_h.hexdigest()[:12]}'
