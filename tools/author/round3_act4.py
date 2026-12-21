@@ -165,7 +165,7 @@ def _windows(sel, origin, every, seed):
     return pts
 _jobwin = _windows(lambda x, z: math.hypot(x - X26, z) < 320 and z < -60 and x > 360, (X26, 0.0), 3, 23)   # z < -60: the first row by the river, east of the head, read as the line running on past today
 jobs = {"id": "jobs", "count": len(_jobwin), "color": "#f2a64a", "hot": "#ffcf7a", "size": 3.4, "minPx": 4.5, "maxPx": 12, "size_why": "round 18 (r17 review N4: read as glitter): each window drawn at least 4.5 px, a lit window, not a point", "streak": 0, "maxStreak": 0,
-  "gain": [[0, 0], ["@series.agentic", 0.95], ["@along:end+0.6", 0.95], ["@along:end+0.75", 0, "sine"]], "t0": round(s('series', 'agentic') - 0.5, 2),
+  "gain": [[0, 0], ["@series.agentic", 0.95], ["@along:end+0.74", 0.95], ["@along:end+0.76", 0]], "gain_why": "round 18 (r18 review note 3: they blinked out over the last 4 frames before the cut): lit to the cut, gone with the river shot", "t0": round(s('series', 'agentic') - 0.5, 2),
   "start": {"kind": "points", "points": _jobwin, "alpha": 0},
   "phases": [{"id": "light", "at": "@series.agentic", "mode": "form", "agents": [0, len(_jobwin)], "order": {"by": "index"}, "match": "rank",
               "stagger": round(s('series', 'jobs', end=True) - s('series', 'agentic'), 2), "shape": {"kind": "points", "points": _jobwin}, "arrive": 0.3, "alpha": 1, "fade": 0.35,
@@ -311,9 +311,9 @@ kids.append({"type": "text", "id": "q", "tier": "titleL", "at": [960, 175], "tex
 kids.append({"type": "pin", "id": "lastword", "at3d": {"pop": "last", "phase": "p", "k": 0}, "in": {"at": "@question.word", "dur": "std", "preset": "fade"}, "out": {"at": END - 0.4, "dur": "slow"},
   "pinned": [{"type": "rect", "box": [-105, -46, 210, 92], "radius": 14, "fill": "#f2a64a"}, {"type": "text", "tier": "tile", "at": [0, 23], "text": "word"}],
   "why": "S29: the token becomes a word on 'a word' and stays a word: the question is asked, not answered. Round 15 (Hadi, Dec 19: 'don't reveal the answer by showing multiple numbers'): the row of numbers that appeared under it on 'into numbers' is gone, so the next film keeps its answer"})
-kids.append({"type": "text", "id": "next", "tier": "source", "at": [960, 975], "text": "Next · Chapter 0: How would you turn a word into numbers?",
+kids.append({"type": "text", "id": "next", "tier": "source", "at": [960, 975], "text": "Next: How would you turn a word into numbers?",
              "in": {"at": "@question.meaning:end+1.2", "dur": "slow", "preset": "rise"}, "out": {"at": END - 0.4, "dur": "slow"},
-             "why": "the invitation: the title of the series' next film (Section Zero, Chapter 0), which starts from this question"})
+             "why": "the invitation: the title of the series' next film, which starts from this question. Round 18 (r18 review N6): no chapter number, because the series repo calls that film Chapter 0 while Hadi calls this film Chapter 0 (Dec 14); the title alone is right either way"})
 a4 = {"type": "group", "id": "a4", "chapter": "The series", "time": ["@series:start", END], "children": kids,
       "why": "Act 4 words: the series' stages along the river as they are named, what the viewer will get, and the next film's question."}
 json.dump(a4, open(ROOT + 'units/a4.json', 'w'), indent=1, ensure_ascii=False)
