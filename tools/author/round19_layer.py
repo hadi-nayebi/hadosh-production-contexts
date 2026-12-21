@@ -14,9 +14,9 @@ k_c = round((562/6000)**(1/3), 3); k_p = round((18/6000)**(1/3), 3)
 plates = world.setdefault('plates', [])
 plates[:] = [p for p in plates if p['id'] not in ('cloud', 'cloud_past', 'cloud_cream')]
 # a slow breath on the body's size (+-1.5%, 7 s a cycle): a cloud is never still; keyed every 1.75 s with sine eases, one continuous swell
-breath = []; t = 0.0
+breath = [[0.0, [CW, CH]]]; t = 1.75   # keys at each crest and trough only (sine between them is the sine wave itself; keys at the mid-swell stopped it there: tools/qa/stopstart_json.py)
 while t < 200:
-    k = 1 + 0.015*math.sin(2*math.pi*t/7.0); breath.append([round(t, 2), [round(CW*k, 1), round(CH*k, 1)], "sine"]); t += 1.75
+    k = 1 + 0.015*math.sin(2*math.pi*t/7.0); breath.append([round(t, 2), [round(CW*k, 1), round(CH*k, 1)], "sine"]); t += 3.5
 plates.append({"id": "cloud", "asset": "cloud_amber", "at": r1(R), "size": [CW, CH], "billboard": True, "depthWrite": False, "alphaTest": 0.0, "gain": 1.05, "fog": False, "order": -2,
   "tracks": {"size": breath},
   "opacity": [[0, 0.5], ["@hook.three", 0.5], ["@hook.quadrillion", 1.0, "inout"], ["@growth.Its", 1.0], ["@growth.monthly:end", 0.12, "inout"], ["@growth.grew+1.7", 0.12],
@@ -207,7 +207,7 @@ LT = add(OPEN, [(CB[i] - OPEN[i])*130.0/math.dist(CB, OPEN) for i in range(3)])
 # round 19 preview (the swing from the avenue to the cloud turned at 76 degrees a second): first the look turns right and up to the
 # token under the cloud while the camera only rises a little ('how to live through it'), then the camera dollies straight in along
 # that look as the question begins, arriving at the opening's framing 2.6 s into it (under 0.8 of its depth a second)
-key(P_, "@along:end+0.4", [-30.0, 320.0, 370.0], "sine"); key(G_, "@along:end+0.4", LT, "sine")
+key(G_, "@along:end+0.4", LT, "sine")   # (the position has no key here: it goes on in one dolly to the opening framing, so it never rests: tools/qa/stopstart_json.py)
 key(P_, "@question.how+2.6", OPEN, "glide", "dolly", r1(LT)); key(G_, "@question.how+2.6", LT, "glide")
 END = round(T("@question.meaning:end") + 4.0, 1)
 key(P_, END, add(OPEN, [(LT[i] - OPEN[i])*0.25 for i in range(3)]), "sine", "dolly"); key(G_, END, LT, "sine")

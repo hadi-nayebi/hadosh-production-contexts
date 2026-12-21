@@ -308,9 +308,10 @@ key(pos, CUT, B0, "hold"); key(tgt, CUT, add(GRID, [0, 6.0, 0]), "hold")   # rou
 P = lambda k: [WINS[k][0], WIN_Y + 0.35, GLASS_Z + CAM_D]
 T = lambda k: [WINS[k][0], WIN_Y, GLASS_Z]
 key(pos, "@search.back+0.1", P(0), "sine", "dolly", r1(T(0))); key(tgt, "@search.back+0.1", T(0), "sine")   # 2.3 s from the cut: arrives as the question finishes typing, under 0.8 of depth per second
-key(pos, "@search.answer:end-0.25", add(P(0), [0, 0, -0.25]), "sine"); key(tgt, "@search.answer:end-0.25", T(0), "sine")   # round 19 (v7 has no paced gaps between the jobs): the walks start as each job's last word is said and take 1.3-1.4 s on a glide (even speed, eased ends)
+key(pos, "@search.answer:end-0.25", add(P(0), [0.5, 0, -0.2]), "sine"); key(tgt, "@search.answer:end-0.25", add(T(0), [0.5, 0, 0]), "sine")   # round 19 (v7 has no paced gaps between the jobs): the walks start as each job's last word is said and take 1.3-1.4 s on a glide (even speed, eased ends)
+# round 19 (no move-stop-move; tools/qa/stopstart_json.py): at the first two windows the camera keeps trucking 0.5 m right while the words are written, so the walk along the row slows at each window but never stops (the smoothing passes through these keys at speed)
 key(pos, "@voice.becomes+0.2", P(1), "glide"); key(tgt, "@voice.becomes+0.2", T(1), "glide")
-key(pos, "@voice.text:end-0.1", add(P(1), [0, 0, -0.2]), "sine"); key(tgt, "@voice.text:end-0.1", T(1), "sine")
+key(pos, "@voice.text:end-0.1", add(P(1), [0.5, 0, -0.15]), "sine"); key(tgt, "@voice.text:end-0.1", add(T(1), [0.5, 0, 0]), "sine")
 key(pos, "@voice.summary", P(2), "glide"); key(tgt, "@voice.summary", T(2), "glide")
 key(pos, "@hours:start-0.1", add(P(2), [0, 0, -0.2]), "sine"); key(tgt, "@hours:start-0.1", T(2), "sine")
 # round 16 (Hadi, Dec 20: the motion graphics must play along with the words; script v6 adds 'Millions of hours of speech become text.
