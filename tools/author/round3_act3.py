@@ -311,7 +311,7 @@ kids.append(ppin("attB", "p3", (xB, YS), [
             "'Change boat to horse': the arcs are drawn again from the new blank; 'horse' is widest and 'tied' gains (one ties a horse to a post)",
             draw_dur=0.7),
   *note_nodes((bB - xB + 85)/2, "@dock.dock")],
-  "@named.The", "S22: 'Try it': typed as it is read and 'dock' written as it is said; then 'change boat to horse': only that word changes, the rest of the line makes room, the arcs move with it, and 'post' is written; it lifts away with its page on 'Tested'"))
+  "@named.The-0.4", "S22: 'Try it': typed as it is read and 'dock' written as it is said; then 'change boat to horse': only that word changes, the rest of the line makes room, the arcs move with it, and 'post' is written; it lifts away with its page on 'Tested'"))
 # N30 removed in round 16: the translation-score page went with its line ('Tested on translation, it set new records.' is not in script v6;
 # plan/BEATS-r16.md beat 32: nothing on screen without its words)
 
@@ -555,19 +555,24 @@ def gpin(id, at_px, children, t_out, why, ref):
             "why": why + " (written on the 2017 window's glass)"}
 ct1, ct2 = tw("ChatGP", 104), tw("T", 104)
 x0 = -(ct1 + ct2)/2
-kids.append(gpin("gpt", (x0, -40), [
-  {"type": "text", "tier": "titleL", "at": [0, 0], "text": "ChatGP", "words": [{"text": "ChatGP", "t": round(s('tee', 'ChatGPT'), 3)}], "wrap": 1400, "backing": BACK},
-  {"type": "text", "tier": "titleAmberL", "at": [round(ct1, 1), 0], "text": "T", "words": [{"text": "T", "t": round(s('tee', 't'), 3)}], "wrap": 300}],
-  "@tee:end+0.9", "S25: 'the T in ChatGPT': the amber T is written first, as 'T' is said, and the rest of the name forms around it as 'ChatGPT' is said (round 6 review note 4: 'ChatGP' had appeared on 'The', before its word)", REF2))
+# round 16 review B5: written on the glass while the camera was still inside the room, 'ChatGPT' entered 2,661 px tall and cropped; the name
+# and its expansion are now fixed to the screen at reading size, over the window as the camera backs out through it, each word as it is said
+kids.append({"type": "group", "id": "gpt", "children": [
+  {"type": "text", "tier": "titleL", "at": [round(960 + x0, 1), 330], "text": "ChatGP", "words": [{"text": "ChatGP", "t": round(s('tee', 'ChatGPT'), 3)}], "wrap": 1400, "backing": BACK, "out": {"at": "@tee:end+0.9", "dur": "quick"}},
+  {"type": "text", "tier": "titleAmberL", "at": [round(960 + x0 + ct1, 1), 330], "text": "T", "words": [{"text": "T", "t": round(s('tee', 't'), 3)}], "wrap": 300, "out": {"at": "@tee:end+0.9", "dur": "quick"}}],
+  "time": ["@tee", "@tee:end+1.4"],
+  "why": "S25: 'the T in ChatGPT': the amber T is written first, as 'T' is said, and the rest of the name forms around it as 'ChatGPT' is said"})
 g1 = "Generative Pre-trained"
-kids.append(gpin("gptx", (0, 335), [   # under the window, on the dark wall: the window bottom is py +267 at 10 m, so no mote of the towers behind the glass crosses the words (r8 review B5)
-  {"type": "text", "tier": "source", "at": [0, 0], "text": g1, "style": {"align": "center"}, "backing": BACK, "in": {"at": "@tee.stands", "dur": "std", "preset": "fade"}},
-  {"type": "text", "tier": "amber", "at": [0, 85], "text": "Transformer", "style": {"align": "center"}, "backing": BACK, "in": {"at": "@tee.Transformer", "dur": "std", "preset": "fade"}}],
-  "@tee:end+0.9", "S25: what GPT stands for; 'Transformer' in amber as it is said (round 7 stills: without a backing, both lines sat on the lit page behind the glass and were hard to read; r8 review B5: on the glass they sat over the towers' motes, so they now stand on the wall under the window, where nothing moves behind them)", REF2))
+kids.append({"type": "group", "id": "gptx", "children": [
+  {"type": "text", "tier": "source", "at": [960, 760], "text": g1, "style": {"align": "center"}, "backing": BACK, "in": {"at": "@tee.stands", "dur": "std", "preset": "fade"}, "out": {"at": "@tee:end+0.9", "dur": "quick"}},
+  {"type": "text", "tier": "amber", "at": [960, 845], "text": "Transformer", "style": {"align": "center"}, "backing": BACK, "in": {"at": "@tee.Transformer", "dur": "std", "preset": "fade"}, "out": {"at": "@tee:end+0.9", "dur": "quick"}}],
+  "time": ["@tee", "@tee:end+1.4"],
+  "why": "S25: what GPT stands for; 'Transformer' in amber as it is said, low in the frame, under the window"})
 kids.append({"type": "pin", "id": "towers", "at3d": [STACK_C[0], round(STACK_C[1] - 1.8, 3), STACK_C[2]],   # 0.34 m under the towers' lowest layer, so no mote crosses the words
   "in": {"at": "@named.Transformer+1.0", "dur": "std", "preset": "fade"}, "out": {"at": "@tee.The", "dur": "quick"},
-  "pinned": [{"type": "text", "tier": "inkS", "at": [0, 0], "text": "two stacks of six layers,", "style": {"align": "center"}},
-             {"type": "text", "tier": "inkS", "at": [0, 56], "text": "as in the 2017 paper", "style": {"align": "center"}}],
+  "pinned": [{"type": "text", "tier": "source", "at": [0, 0], "text": "two stacks of six layers,", "style": {"align": "center"}, "backing": {"fill": "rgba(6,8,14,0.62)", "pad": [26, 12], "feather": 20}},
+             {"type": "text", "tier": "source", "at": [0, 56], "text": "as in the 2017 paper", "style": {"align": "center"}, "backing": {"fill": "rgba(6,8,14,0.62)", "pad": [26, 12], "feather": 20}}],
+  "pinned_why": "round 16 review B8: dark ink on the lavender room measured 2.6:1; now the cream caption tier on the dark halo every other caption uses",
   "why": "S24: says what the two towers are: the paper's encoder and decoder are each a stack of N = 6 identical layers (section 3.1), drawn as six layers of motes each; on the desk under the towers, in ink, once they have formed"})
 
 # round 9: page 1's ink is drawn as an overlay, so it does not know when the title page lies on top of it; while the title page is

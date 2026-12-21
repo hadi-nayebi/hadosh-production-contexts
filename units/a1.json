@@ -776,12 +776,12 @@
     -222.8
    ],
    "in": {
-    "at": "@tenth.tenth",
+    "at": "@tenth.tenth+0.5",
     "dur": "std",
     "preset": "fade"
    },
    "out": {
-    "at": "@tenfold.ten",
+    "at": "@tenfold",
     "dur": "quick"
    },
    "pinned": [

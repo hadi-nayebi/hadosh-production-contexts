@@ -57,15 +57,15 @@ cam_pos = [
   ["@growth.times:end+0.3", r1(add(C4, [-4, 0, 6])), "sine"],
   ["@howmuch.usable", r1(C6), "sine"],                            # round 16: tilt down to the windows during "to understand the scale, consider this", landing as "usable public text" begins, so the writing rises in a still frame
   ["@howmuch:end", r1(add(C6, [2, 0, -3])), "sine"],
-  ["@tenth.tenth", r1(C7), "sine"],                               # round 16: up to the two volumes as they form on "That's about a tenth"
-  ["@again.again#2:end", r1(add(C7, [3, 0, -4])), "sine"],
+  ["@tenth.tenth+0.7", r1(C7), "sine"],                              # round 17 (r16 review B4: the 1.2 s move on 'a tenth' was the fastest in the film): up to the two volumes over the whole of "That's about a tenth of Google's monthly volume" (2.7 s)
+  ["@again.again#2:end", r1(add(C7, [10, 5, -8])), "sine"],     # round 17 (B4: 29-34 s read as frozen): a slow drift around the two volumes through 'Let me say that again' and the ten steps, so the parallax keeps the hold alive
 ]
 cam_tgt = [
   [0, r1(T1)], ["@hook:end", r1(T2), "sine"], ["@token.token", r1(T2)],
   ["@token.a#3", r1(T3), "sine"], ["@google.alone+0.12", r1(T3)],
   ["@growth.Its+0.3", r1(T4), "sine"], ["@growth.times:end+0.3", r1(T4)],
   ["@howmuch.usable", r1(T6), "sine"], ["@howmuch:end", r1(T6)],
-  ["@tenth.tenth", r1(T7), "sine"], ["@again.again#2:end", r1(T7)],
+  ["@tenth.tenth+0.7", r1(T7), "sine"], ["@again.again#2:end", r1(T7)],
 ]
 cam_why = ("One camera; each act is one continuous shot, and acts are joined by a soft cut matched on a shared element (into act 2 on 'a small job', on the falling streams; into acts 3 and 4 on the paragraph break, on the river; the closing question back on the one token). Act 1: it starts 42 m from one token (the frame's subject, centred, the city below), pulls back while the token divides "
   "into the month's swarm (the scale is revealed by the pull-back), pushes inside the swarm to see single tokens (N02), "
@@ -214,8 +214,9 @@ amber = {
      "why": "round 15: the month opens back to its full place as 'just Google, by its own count' is said, the swarm the next shots measure"},
     {"id": "tiles_back", "at": "@google.alone", "mode": "flock", "agents": {"phase": "tiles"}, "center": R, "radius": [92, 36, 50], "alpha": 1,
      "why": "the tiles go back into the swarm as the camera pulls back"},
-    {"id": "cube", "at": "@tenth", "mode": "form", "agents": [0, AMB_N], "shape": dict(cube_a, right=[1, 0, 0], up=[0, 1, 0]), "order": {"by": "distance", "from": cube_a['center']}, "stagger": 0.9,
-     "arrive": 0.8, "sway": 0.15, "swayRate": 0.25, "alpha": 1, "release": 5,
+    {"id": "cube", "at": "@howmuch:end", "mode": "form", "agents": [0, AMB_N], "shape": dict(cube_a, right=[1, 0, 0], up=[0, 1, 0]), "order": {"by": "distance", "from": cube_a['center']}, "stagger": 1.2,
+     "arrive": 1.0, "sway": 0.6, "swayRate": 0.2, "alpha": 1, "release": 5,
+     "stagger_why": "round 17 (r16 review B4: the swarm burst across the frame at 17.4 per frame): the month gathers into its cube from the end of 'How much' over about 2.2 s, nearest motes first, so it is mostly formed as 'a tenth' is said and the camera arrives; a slow sway keeps the cube alive through the hold",
      "why": "S7: to compare two amounts the eye needs two shapes of the same kind: the month gathers into a cube (6,000 motes, 3 m apart)"},
     {"id": "cube_back", "at": "@where.And", "mode": "flock", "agents": [0, AMB_N], "center": R, "radius": [92, 36, 50], "alpha": 1,
      "why": "the comparison is over: the month is an amount again (a swarm) for one breath, before it goes to work"},
@@ -340,7 +341,7 @@ for i_, (txt_, sx_, sy_) in enumerate(WRITING):
       "in": {"at": t_in, "dur": 0.3, "preset": "fade"}, "out": {"at": round(t_in + 1.0, 3), "dur": 0.45},
       "pinned": [{"type": "text", "tier": "hand", "at": [0, 0], "text": txt_, "texture": True, "style": {"align": "center"}}],
       "why": "beat 7: one line of people's writing lifts from the windows where it was written toward the place where people's text gathers; beat 8: it is counted on the way (it fades as its grains appear there)"})
-a1["children"].append(label("a1-tenth", "must", [round(ac[0] - side_a/2 - 4, 1), round(_bot + BAND_H/2, 1), round(ac[2] + side_a/2, 1)], "about a tenth", "@tenth.tenth", "@tenfold.ten",
+a1["children"].append(label("a1-tenth", "must", [round(ac[0] - side_a/2 - 4, 1), round(_bot + BAND_H/2, 1), round(ac[2] + side_a/2, 1)], "about a tenth", "@tenth.tenth+0.5", "@tenfold",
     "beat 9: names the band as it wraps the bottom slab of the month's cube: one slab of ten"))
 a1["children"][-1]["pinned"][0]["style"] = {"align": "right"}; a1["children"][-1]["pinned"][0]["at"] = [-120, 40]
 a1["children"].append({"type": "pin", "id": "a1-same", "at3d": {"pop": "cream", "phase": "pass0v", "k": 23, "offset": [0, 0, 2.0]}, "scaleWithDepth": 150.0,

@@ -161,10 +161,10 @@ cream['phases'] = [p for p in cream['phases'] if p['id'] != 'cback'] + [
   {"id": "cfade", "at": "@where.And", "mode": "form", "keep": True, "agents": {"phase": "ccube"}, "shape": next(p for p in cream['phases'] if p['id'] == 'ccube')['shape'],
    "alpha": 0, "fade": 0.2, "arrive": 0.8, "sway": 0.15, "swayRate": 0.25,
    "why": "the comparison is over: people's text holds its cube and fades out (0.2 s time constant, gone in about 0.6 s, before the first drop reaches the street), so the only thing that moves is the month going to work"}]
-amber['near'] = [[0, [6, 16]], ["@search.A-0.4", [6, 16]], ["@search.A", [2.0, 4.0], "sine"], ["@lang:end+0.2", [2.0, 4.0]], ["@power.electron", [6, 16], "sine"]]
-amber['near_why'] = "r14 and r15 stills at 9.5-12.5 s: with the camera inside the 92 m swarm for the token line, motes filled every part of the frame as even noise behind the word tiles): while the token is defined the motes nearer than 40-75 m fade, so the swarm shows as one body in the distance and the tiles stand on clear ground; motes closer than 6-16 m fade (inside a swarm they would be blurred blobs at the lens); at the windows the camera is 8 m from the glass, so the fade moves to 2-4 m there and the streams stay seen"
-amber['gain'] = amber['gain'] + [["@lang:end+0.45", 0.65], ["@power.was", 0.42, "inout"], ["@stream.general+0.3", 0.42], ["@stream.stream:end", 0.55, "inout"], ["@minds.cognitive", 0.55], ["@minds:end+0.85", 0.85, "inout"]]   # round 12 (r11 review B2: the cut into the 2026 street lost the stream as the element the two shots share): the stream brightens again over the held wide frame, after both captions are on (seen from 800 m its core no longer clips), so it is the brightest moving thing in the frame at the cut and the street shot picks it up   # round 11 (r10 review B2: the stream cores still clipped to white over the lit city): 0.55   # round 9 (r8 review B2: as the camera flew back past the falling streams, their cores clipped to white at 58.9 s): the streams ease to 0.42 while the camera is close to them, and rise once it has landed high over the city   # act 1's keys (the cube's easing) stay
-amber['gain_why'] = "0.65 keeps the dense swarm from blooming white; the streams brighten from 'Tokens' to 'one stream' because that line names them"
+amber['near'] = [[0, [6, 16]], ["@howmuch:end-0.5", [6, 16]], ["@howmuch:end", [40, 90], "sine"], ["@tenth:end+0.4", [40, 90]], ["@tenth:end+1.4", [6, 16], "sine"], ["@search.A-0.4", [6, 16]], ["@search.A", [2.0, 4.0], "sine"], ["@lang:end+0.2", [2.0, 4.0]], ["@power.electron", [6, 16], "sine"]]
+amber['near_why'] = "round 17 (r16 review B4: as the camera rose to the cube on 'a tenth', the gathering motes passed the lens and filled the frame): motes nearer than 40-90 m fade from the end of 'How much' until the cube has formed; r14 and r15 stills at 9.5-12.5 s: with the camera inside the 92 m swarm for the token line, motes filled every part of the frame as even noise behind the word tiles): while the token is defined the motes nearer than 40-75 m fade, so the swarm shows as one body in the distance and the tiles stand on clear ground; motes closer than 6-16 m fade (inside a swarm they would be blurred blobs at the lens); at the windows the camera is 8 m from the glass, so the fade moves to 2-4 m there and the streams stay seen"
+amber['gain'] = amber['gain'] + [["@lang:end+0.45", 0.65], ["@power.electron", 0.25, "inout"], ["@stream.token", 0.25], ["@stream.token+0.8", 0.5, "inout"], ["@stream.stream:end", 0.55, "inout"], ["@minds.cognitive", 0.55], ["@minds:end+0.85", 0.85, "inout"]]   # round 12 (r11 review B2: the cut into the 2026 street lost the stream as the element the two shots share): the stream brightens again over the held wide frame, after both captions are on (seen from 800 m its core no longer clips), so it is the brightest moving thing in the frame at the cut and the street shot picks it up   # round 11 (r10 review B2: the stream cores still clipped to white over the lit city): 0.55   # round 9 (r8 review B2: as the camera flew back past the falling streams, their cores clipped to white at 58.9 s): the streams ease to 0.42 while the camera is close to them, and rise once it has landed high over the city   # act 1's keys (the cube's easing) stay
+amber['gain_why'] = "round 16 review B2: while 'the electron stream' is said the token streams dim to 0.25 so the cold current is the one stream that reads, and they come back on 'token'; 0.65 keeps the dense swarm from blooming white; the streams brighten from 'Tokens' to 'one stream' because that line names them"
 
 # ---------------- light: the grid, the windows, the two eras ----------------
 city['lights']['gain'] = [[0, 0.25], ["@power.electron", 0.25], ["@power.energy:end", 0.45, "inout"], ["@power.energy:end", 0.45], ["@stream.stream:end", 0.3, "sine"]]; city['lights']['size'] = 1.9; city['lights']['avenueStep'] = 1.0; city['lights']['avenueStep_why'] = "round 9 (r8 B3): the avenue's two middle rows had a lamp every 7 m, so from the air they merged into two bright rails; one every 14 m, as on the side streets, reads as a row of lamps"; city['lights']['size_why'] = "round 9 (r8 review B3: the avenue's rows of lights read as white rails): each light is a larger, softer mote at about half the brightness, so a row reads as a feathered current of light along the street; the rise on 'Electricity' is still a doubling"   # round 8: peak 0.9 (was 1.5: the lamp rows read as laser lanes, r7 review B3); the rise is still a doubling, so the grid still visibly brightens on 'Electricity'
@@ -207,8 +207,8 @@ sys.path.insert(0, ROOT + "tools/author"); import camsim
 _te0, _te1 = camsim.resolve("@power.electron"), camsim.resolve("@power.energy")
 _eL = sum(dist(_epaths[0]['points'][i], _epaths[0]['points'][i+1]) for i in range(3))
 electron = {"id": "electron", "count": 2400, "color": "#b9c9ea", "hot": "#e6eeff", "size": 1.0, "streak": 0.06, "maxStreak": 8.0,
-  "gain": [[0, 0], ["@power.electron", 0], ["@power.electron+0.3", 0.5, "sine"], ["@stream.intelligence:end", 0.5], ["@humanity.machines", 0, "sine"]],
-  "gain_why": "on with the line that names it; gone as the crane rises over 'So humanity, with its machines', where the two eras become two districts",
+  "gain": [[0, 0], ["@power.electron", 0], ["@power.electron+0.3", 0.5, "sine"], ["@humanity.scale:end", 0.5], ["@think", 0, "sine"]],
+  "gain_why": "on with the line that names it; it stays lit, beside the token stream, through 'So humanity, with its machines, is now processing language at this scale' (round 16 review B2: it died at 69.7 s), and goes as 'Think about it' is said",
   "t0": round(_te0 - 0.2, 2), "near": [[0, [14.0, 30.0]]], "near_why": "r16 stills (63.4 s): the current passed 12 m from the lens as the camera left the street, a blurred white bar at the frame edge; motes nearer than 14-30 m fade", "start": {"kind": "ball", "center": _ES, "radius": 2, "alpha": 0},
   "phases": [{"id": "current", "at": "@power.electron", "mode": "stream", "agents": [0, 2400], "paths": _epaths, "lanes": 5, "radius": 1.2,
               "speed": round(_eL/(_te1 - _te0), 1), "speed_why": "the front reaches the hero street on 'energy' (%.2f s after 'electron'): electricity is the fastest thing in the film" % (_te1 - _te0),
@@ -220,6 +220,49 @@ world['populations'] = [p for p in world['populations'] if p['id'] != 'electron'
 _fg = next(pl for pl in plates if pl['id'] == 'factory_glow')
 _fg['opacity'] = [[0, 0], ["@power.electron", 0], ["@power.electron+0.8", 0.55, "inout"], ["@stream.token+1.0", 0.55], ["@stream:end", 0, "inout"]]
 _fg['opacity_why'] = "round 16: the power station's sky glows as the current leaves it, on 'electron'"
+# ---------------- round 17 (review B1): the two eras get their own picture ----------------
+# 'If the industrial revolution multiplied humanity's physical power': the old district in the west (the past) lights window by window
+# in the cold colour of electricity, outward from the power station's stacks, from 'industrial' to 'physical power'.
+# 'this could be the start of an era that multiplies humanity's cognitive power': the east district (where the token streams went)
+# lights window by window in amber, outward from the streams' centre, from 'era' to 'cognitive power'. Both are drawn as lit windows on
+# the city's own buildings (the Blender city's boxes, the faces the wide camera sees, on the city's 3.0 x 3.4 m window grid), appearing in
+# place in order of distance, so each era visibly spreads; the camera holds still.
+BOXES = json.load(open('/home/claude/q4/r14/boxes.json'))
+def era_windows(sel, origin, every, seed):
+    pts = []
+    for bx in BOXES:
+        x, z, w, d, h = bx
+        if not sel(x, z): continue
+        floors = max(1, int(h/3.4 - 0.5))
+        for face in ('x', 'z'):
+            span = d if face == 'x' else w; cols = max(1, int(span/3.0))
+            for fl in range(floors):
+                for c in range(cols):
+                    k = (int(x*7) * 73856093 ^ int(z*7) * 19349663 ^ (fl*31 + c) * 83492791 ^ seed) % 997
+                    if k % every: continue
+                    off = -span/2 + 3.0*(c + 0.5)
+                    p = [x + w/2 + 0.3, fl*3.4 + 1.8, z + off] if face == 'x' else [x + off, fl*3.4 + 1.8, z + d/2 + 0.3]
+                    pts.append([round(v, 1) for v in p])
+    pts.sort(key=lambda q: math.hypot(q[0] - origin[0], q[2] - origin[1]))
+    return pts
+west_pts = era_windows(lambda x, z: -1250 < x < -450 and -750 < z < -150, (-720.0, -465.0), 3, 7)
+east_pts = era_windows(lambda x, z: math.hypot(x - 1050, (z + 260)/0.8) < 650, (1050.0, -260.0), 9, 11)
+def era_pop(id, pts, color, hot, t_on, t_full, why):
+    return {"id": id, "count": len(pts), "color": color, "hot": hot, "size": 3.0, "minPx": 2.2, "maxPx": 6, "streak": 0, "maxStreak": 0,
+            "gain": [[0, 0], [t_on, 0.9], ["@minds:end+0.85", 0.9], ["@begin", 0, "sine"]], "t0": round(_cs.resolve(t_on) - 0.5, 2),
+            "start": {"kind": "points", "points": pts, "alpha": 0},
+            "phases": [{"id": "light", "at": t_on, "mode": "form", "agents": [0, len(pts)], "order": {"by": "index"}, "match": "rank",
+                        "stagger": round(_cs.resolve(t_full) - _cs.resolve(t_on), 2), "shape": {"kind": "points", "points": pts}, "arrive": 0.3, "alpha": 1, "fade": 0.35,
+                        "why": "each window lights where it stands, nearest the origin first, so the era spreads across its district while the line is said"}],
+            "flock": {"k": 7, "cell": 9, "speed": [10, 15], "turn": 2.2, "separate": 30, "align": 2.6, "cohere": 0.1, "centroid": -0.01, "flat": 1.0, "bound": 0.8, "sep": 11.0, "why": "unused (these lights never flock); speed 10-15 m/s; turn rate at most 2.2 rad/s"},
+            "core": 0.5, "soft": 0.6, "why": why}
+import camsim as _cs
+west_pop = era_pop("era_old", west_pts, "#b9c9ea", "#e6eeff", "@minds.industrial", "@minds.physical:end",
+  "beat 23: the industrial revolution, physical power: %d windows of the old district light in the cold colour of electricity, outward from the power station" % len(west_pts))
+east_pop = era_pop("era_new", east_pts, "#f2a64a", "#ffcf7a", "@minds.era", "@minds.cognitive:end",
+  "beat 24: an era that multiplies cognitive power: %d windows of the east district light in amber (the token colour), outward from where the token streams went" % len(east_pts))
+world['populations'] = [p for p in world['populations'] if p['id'] not in ('era_old', 'era_new')] + [west_pop, east_pop]
+print('era windows: old', len(west_pts), 'new', len(east_pts))
 # ---------------- camera ----------------
 cam = world['camera']
 pos, tgt = cam['pos'], cam['target']

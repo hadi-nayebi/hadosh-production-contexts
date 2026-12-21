@@ -574,7 +574,7 @@
    ],
    "scaleWithDepth": 6.0,
    "out": {
-    "at": "@named.The",
+    "at": "@named.The-0.4",
     "dur": "quick"
    },
    "pinned": [
@@ -1417,25 +1417,15 @@
    "why": "S24: the model's name, as it is said, in amber ink (it is the token machine) (written in ink on the paper's first sheet, under the pages)"
   },
   {
-   "type": "pin",
+   "type": "group",
    "id": "gpt",
-   "at3d": [
-    -301.491,
-    6.27,
-    -20.4
-   ],
-   "scaleWithDepth": 10.0,
-   "out": {
-    "at": "@tee:end+0.9",
-    "dur": "quick"
-   },
-   "pinned": [
+   "children": [
     {
      "type": "text",
      "tier": "titleL",
      "at": [
-      0,
-      0
+      738.8,
+      330
      ],
      "text": "ChatGP",
      "words": [
@@ -1452,14 +1442,18 @@
        16
       ],
       "feather": 29.7
+     },
+     "out": {
+      "at": "@tee:end+0.9",
+      "dur": "quick"
      }
     },
     {
      "type": "text",
      "tier": "titleAmberL",
      "at": [
-      375.1,
-      0
+      1113.9,
+      330
      ],
      "text": "T",
      "words": [
@@ -1468,31 +1462,29 @@
        "t": 124.356
       }
      ],
-     "wrap": 300
+     "wrap": 300,
+     "out": {
+      "at": "@tee:end+0.9",
+      "dur": "quick"
+     }
     }
    ],
-   "why": "S25: 'the T in ChatGPT': the amber T is written first, as 'T' is said, and the rest of the name forms around it as 'ChatGPT' is said (round 6 review note 4: 'ChatGP' had appeared on 'The', before its word) (written on the 2017 window's glass)"
+   "time": [
+    "@tee",
+    "@tee:end+1.4"
+   ],
+   "why": "S25: 'the T in ChatGPT': the amber T is written first, as 'T' is said, and the rest of the name forms around it as 'ChatGPT' is said"
   },
   {
-   "type": "pin",
+   "type": "group",
    "id": "gptx",
-   "at3d": [
-    -300.0,
-    3.742,
-    -20.4
-   ],
-   "scaleWithDepth": 10.0,
-   "out": {
-    "at": "@tee:end+0.9",
-    "dur": "quick"
-   },
-   "pinned": [
+   "children": [
     {
      "type": "text",
      "tier": "source",
      "at": [
-      0,
-      0
+      960,
+      760
      ],
      "text": "Generative Pre-trained",
      "style": {
@@ -1510,14 +1502,18 @@
       "at": "@tee.stands",
       "dur": "std",
       "preset": "fade"
+     },
+     "out": {
+      "at": "@tee:end+0.9",
+      "dur": "quick"
      }
     },
     {
      "type": "text",
      "tier": "amber",
      "at": [
-      0,
-      85
+      960,
+      845
      ],
      "text": "Transformer",
      "style": {
@@ -1535,10 +1531,18 @@
       "at": "@tee.Transformer",
       "dur": "std",
       "preset": "fade"
+     },
+     "out": {
+      "at": "@tee:end+0.9",
+      "dur": "quick"
      }
     }
    ],
-   "why": "S25: what GPT stands for; 'Transformer' in amber as it is said (round 7 stills: without a backing, both lines sat on the lit page behind the glass and were hard to read; r8 review B5: on the glass they sat over the towers' motes, so they now stand on the wall under the window, where nothing moves behind them) (written on the 2017 window's glass)"
+   "time": [
+    "@tee",
+    "@tee:end+1.4"
+   ],
+   "why": "S25: what GPT stands for; 'Transformer' in amber as it is said, low in the frame, under the window"
   },
   {
    "type": "pin",
@@ -1560,7 +1564,7 @@
    "pinned": [
     {
      "type": "text",
-     "tier": "inkS",
+     "tier": "source",
      "at": [
       0,
       0
@@ -1568,11 +1572,19 @@
      "text": "two stacks of six layers,",
      "style": {
       "align": "center"
+     },
+     "backing": {
+      "fill": "rgba(22,18,30,0.66)",
+      "pad": [
+       26,
+       12
+      ],
+      "feather": 27.0
      }
     },
     {
      "type": "text",
-     "tier": "inkS",
+     "tier": "source",
      "at": [
       0,
       56
@@ -1580,9 +1592,18 @@
      "text": "as in the 2017 paper",
      "style": {
       "align": "center"
+     },
+     "backing": {
+      "fill": "rgba(22,18,30,0.66)",
+      "pad": [
+       26,
+       12
+      ],
+      "feather": 27.0
      }
     }
    ],
+   "pinned_why": "round 16 review B8: dark ink on the lavender room measured 2.6:1; now the cream caption tier on the dark halo every other caption uses",
    "why": "S24: says what the two towers are: the paper's encoder and decoder are each a stack of N = 6 identical layers (section 3.1), drawn as six layers of motes each; on the desk under the towers, in ink, once they have formed"
   }
  ],
