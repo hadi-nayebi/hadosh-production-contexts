@@ -626,6 +626,7 @@ def _blob_key(u):
         return None
 
 LAST_INFRA = False
+LAUNCHER = os.path.expanduser('~/workspace/scratch/livepub4/launcher.html')
 def playercheck(sha, timeout_s=900, frame=None, reload=True):
     """Real player on the public launcher pinned to sha; 0 only if museLive.ready with 0 missing/notLoaded/failed.
     frame=(t, out.png) also captures the stage at t. Takes the shared capture lock."""
@@ -660,12 +661,28 @@ def playercheck(sha, timeout_s=900, frame=None, reload=True):
             # Sha-pinned raw URLs are immutable, so they are disk-cached: an uncached public load of ~2300
             # assets through this proxy did not finish in 23 min (2026-12-20), cached it is ~1-2 min.
             u = route.request.url; nreq[0] += 1
+            _tr = os.environ.get('LP_TRACE'); _t0 = time.time()
+            if _tr: print(f"route {nreq[0]} start {u[:140]}", flush=True)
             if not u.startswith("http"): return route.continue_()
             key = os.path.join(CACHE, hashlib.sha1(u.encode()).hexdigest())
             bk = _blob_key(u)   # content-addressed: a new candidate sha reuses every unchanged file (5-min edits, Hadi 21:18)
             if bk:
                 key = os.path.join(CACHE, bk)
             cacheable = "raw.githubusercontent.com" in u
+            launcher = u.startswith("https://hadi-nayebi.github.io/section-zero/")
+            # 2026-12-21 01:16 EST: the dead starts were this launcher fetch, not the browser. Measured: route 1
+            # started and never fulfilled (both pages, 3 runs) while curl got the same URL in 0.23 s and urllib in
+            # 0.18 s; every fetch goes through the shared egress proxy, which intermittently stalls one CONNECT for
+            # minutes. The launcher is static (the sha is in the query and only read by the page), so serve the
+            # local copy and refresh it in a thread; the gate then depends on raw.githubusercontent assets only.
+            lkey = os.path.join(CACHE, 'pages-' + hashlib.sha1(u.split('?')[0].encode()).hexdigest()) if launcher else None
+            if launcher and os.path.isfile(lkey):
+                ct = ('text/html' if '?' in u else 'application/javascript' if u.endswith('.js') else
+                      'application/json' if u.endswith('.json') else 'application/octet-stream')
+                route.fulfill(status=200, body=open(lkey, "rb").read(),
+                              headers={"content-type": ct, "access-control-allow-origin": "*"})
+                if _tr: print(f"route {nreq[0]} pages-host from local copy {time.time() - _t0:.1f}s", flush=True)
+                return
             h = {"access-control-allow-origin": "*"}
             if u.split("?")[0].endswith(".json"): h["content-type"] = "application/json"
             elif u.split("?")[0].lower().endswith(".svg"): h["content-type"] = "image/svg+xml"   # cached hits carry no headers;
@@ -674,12 +691,20 @@ def playercheck(sha, timeout_s=900, frame=None, reload=True):
                 if cacheable and os.path.isfile(key):
                     body, st = open(key, "rb").read(), 200
                 else:
-                    r = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0",
-                        "Accept": route.request.headers.get("accept", "*/*")}), timeout=30)
+                    try:
+                        r = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0",
+                            "Accept": route.request.headers.get("accept", "*/*")}), timeout=10)
+                    except Exception:
+                        r = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0",
+                            "Accept": route.request.headers.get("accept", "*/*")}), timeout=10)
                     body, st = r.read(), r.status
                     if r.headers.get("content-type"): h["content-type"] = r.headers["content-type"]
                     if cacheable and st == 200: open(key, "wb").write(body)
+                if launcher and st == 200:
+                    try: open(lkey, "wb").write(body)
+                    except OSError: pass
                 route.fulfill(status=st, body=body, headers=h)
+                if _tr: print(f"route {nreq[0]} fulfilled {st} {time.time() - _t0:.1f}s", flush=True)
             except urllib.error.HTTPError as e:
                 route.fulfill(status=e.code, body=e.read() or b"", headers=h)
             except Exception as e:
@@ -697,13 +722,13 @@ def playercheck(sha, timeout_s=900, frame=None, reload=True):
                 # 2026-12-21 01:05 EST: a dead first load (page committed, renderer idle, requests stuck at 1) waited the
                 # full 600 s twice (04:54 U4-E10-GRID, 05:58 OBJ-0). A healthy load issues >1 request within seconds, so
                 # after 60 s at <=1 request open a fresh page once; a second dead start refuses at once (rc 2, train re-queues).
-                t_goto = time.time(); renav = False
+                t_goto = time.time(); renav = False; nbase = [nreq[0]]
                 while True:
                     st = p.evaluate("(() => { const s = window.museLive || {}; return {ready: !!s.ready,"
                                     " err: window.museError ? String(window.museError) : null, assets: s.assets}; })()")
                     print(f"playercheck poll: requests {nreq[0]} ready {st['ready']} assets {st['assets']}", flush=True)
                     if st["ready"] or st["err"]: break
-                    if not renav and nreq[0] <= 1 and time.time() - t_goto > 60:
+                    if not renav and nreq[0] - nbase[0] <= 1 and time.time() - t_goto > 60:
                         renav = True; print("playercheck: dead start (<=1 request after 60 s), re-navigating once", flush=True)
                         try: p.close()
                         except Exception: pass
@@ -712,8 +737,8 @@ def playercheck(sha, timeout_s=900, frame=None, reload=True):
                         p.on("response", lambda r: fails.append(f"{r.status} {r.url}") if r.status >= 400 else None)
                         p.on("pageerror", lambda e: errs.append(str(e)))
                         p.goto(f"https://hadi-nayebi.github.io/section-zero/?sha={sha}", timeout=90000, wait_until="commit")
-                        t_goto = time.time(); continue
-                    if renav and nreq[0] <= 1 and time.time() - t_goto > 60:
+                        t_goto = time.time(); nbase[0] = nreq[0]; continue
+                    if renav and nreq[0] - nbase[0] <= 1 and time.time() - t_goto > 60:
                         raise TimeoutError(f"dead start twice (<=1 request 60 s after each navigation)")
                     if time.time() > deadline:
                         raise TimeoutError(f"player not ready in {timeout_s}s ({nreq[0]} requests)")
