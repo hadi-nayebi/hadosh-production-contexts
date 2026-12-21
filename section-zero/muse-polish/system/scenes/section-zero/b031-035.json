@@ -341,7 +341,7 @@
     "on_screen_text_note": "draft: needs Hadi - read from the cut frames"
    },
    "visual": {
-    "notes": "Capture the 2D pattern with a shutter and flash. Its print settles at the upper left. Recover the tray and allow a search before revealing the next pair.",
+    "notes": "Capture the 2D pattern with a shutter and flash. Captured as memory, leaves: the print shrinks toward the upper left and fades out right after the line (Hadi D2 2026-12-20 22:00; Unit 5 recalls it). Recover the tray and allow a search before revealing the next pair.",
     "layers": [
      {
       "layer": "word-map",
@@ -352,7 +352,7 @@
      },
      {
       "layer": "snapshot",
-      "why": "\"Let's keep that picture for later\": shutter flash, a print of the map shrinks to the upper-left corner and stays",
+      "why": "\"Let's keep that picture for later\": shutter sound + flash, a print of the map shrinks toward the upper-left, captured as memory, leaves (fades out right after the line; Hadi D2 22:00)",
       "props": [
        "flash",
        "print"
@@ -367,7 +367,7 @@
     "voice": "clean voice-only file(s), one per line: assets/audio/voice/placeholder-ravi/B033-01_voice.wav (Ravi placeholder until Hadi clone m-muse-013), assets/voice/lines/B033-02_voice.wav, assets/voice/lines/B033b_back-to-the-tray.wav (B032-05 tail overlaps the beat start)",
     "music": "the real score (assets/audio/score/workshop-score.mp3); no stand-in beds",
     "sfx": [],
-    "sfx_note": "no sound effects (Hadi, 2026-12-10)",
+    "sfx_note": "one sound effect: the camera shutter (clip sfx-shutter-b033, asset camera-shutter; Hadi kept it 2026-12-10 21:35, D2 2026-12-20 22:00)",
     "clips": [
      "voice-b032-05",
      "voice-b033-01",
@@ -4241,18 +4241,31 @@
     "type": "group",
     "time": [
      216.449483,
-     227.082817
+     218.98
     ],
-    "why": "B033: \"Let's keep that picture for later\" - shutter flash and a print of the flat word map",
+    "why": "B033: \"Let's keep that picture for later\" - shutter flash and a print of the flat word map, captured as memory, leaves (Hadi D2 22:00)",
     "children": [
      {
       "id": "print",
       "type": "group",
       "time": [
        216.46615,
-       227.049483
+       218.98
       ],
-      "why": "\"Let's keep that picture for later\": a snapshot print of the map shrinks to the upper-left corner and stays through B033; it slides away at the start of B034",
+      "tracks": {
+       "opacity": [
+        [
+         218.48,
+         1.0
+        ],
+        [
+         218.98,
+         0.0,
+         "linear"
+        ]
+       ]
+      },
+      "why": "\"Let's keep that picture for later\": captured as a memory (shutter sound sfx-shutter-b033 + flash), the print shrinks toward the upper-left, then LEAVES: it fades out over 0.5 s right after the line ends (speech end ~218.48), before \"Now, back to the tray\". It never stays on; Unit 5 recalls it (\"Remember this photograph?\"). Hadi D2 2026-12-20 22:00",
       "children": [
        {
         "id": "print-shadow",
