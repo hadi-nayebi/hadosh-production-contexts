@@ -7,7 +7,7 @@
  "watch": {
   "src": "../../../../watch/quadrillion-r18-720p.mp4",
   "poster": "../../../../watch/quadrillion-r18-poster.jpg",
-  "label": "Round 18 (Dec 21), rendered by this branch's compiler from its JSON at commit ac0813418 (script v6, same take)",
+  "label": "Round 18 (Dec 21), rendered by this branch's compiler from its JSON at commit 944a307b0 (script v6, same take)",
   "why": "Dec 18: on Hadi's phone the live compiler froze while preparing the film (it simulates about 26,000 motes and mixes the sound in the browser; 20 to 50 ms of script per frame measured on a desktop CPU). The link now plays the compiler's own render at 1280x720 (H.264, 22 MB, fast start), and ?live=1 opens the live compiler. Each new round replaces this render."
  }
 }
