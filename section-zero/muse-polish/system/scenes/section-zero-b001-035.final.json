@@ -21982,9 +21982,6 @@
  },
  "ab_regions": [
   {
-   "$include": "section-zero/ab/ab-u1-s1.json#/regions"
-  },
-  {
    "$include": "section-zero/ab/ab-u2-1.json#/regions"
   }
  ]
