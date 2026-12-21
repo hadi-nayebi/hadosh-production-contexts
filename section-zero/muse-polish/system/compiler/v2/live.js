@@ -43,6 +43,13 @@ window.MuseLive = {
       '#ws .tip{position:absolute;bottom:42px;transform:translateX(-50%);background:#26222b;padding:2px 6px;border-radius:5px;font:12px ui-monospace,monospace;display:none}' +
       '#wv p{margin:10px 14px 0;max-width:900px;color:#b7ad9c;font-size:13px;text-align:center}#wv a{color:#e9b35f}';
     document.head.append(st);
+    // Dec 21, why seeking failed on Hadi's phone: the launcher's service worker (sw.js) keeps every file under a
+    // commit-pinned raw URL in its cache and answers each request with the whole file (status 200), so a video loaded
+    // from such a URL has no byte ranges and the browser marks it unseekable. The film is read from this branch's
+    // name instead (the worker leaves branch URLs alone), where GitHub answers range requests (206). Each round has its
+    // own file name, so the branch URL never serves an older film under this round's name.
+    const br = new URLSearchParams(location.search).get('branch');
+    const vsrc = br ? at(w.src).replace(/(raw\.githubusercontent\.com\/[^/]+\/[^/]+\/)[0-9a-f]{40}\//, (_, p) => p + br.split('/').map(encodeURIComponent).join('/') + '/') : at(w.src);
     const d = document.createElement('div'); d.id = 'wv';
     // Dec 21: on Hadi's Android phone the browser's own controls would not let him seek. The player now has its own
     // controls below the picture: a seek bar made for a finger (44 px tall, drag or tap anywhere on it), 10 s back and
@@ -50,7 +57,7 @@ window.MuseLive = {
     // so a seek plays from the right frame without loading the whole file first.
     d.innerHTML = '<h1>' + esc(o.spec.title) + '</h1>' +
       '<div id="wb"><video playsinline preload="metadata"' + (w.poster ? ' poster="' + esc(at(w.poster)) + '"' : '') + '>' +
-      '<source src="' + esc(at(w.src)) + '" type="video/mp4"></video>' +
+      '<source src="' + esc(vsrc) + '" type="video/mp4"></video>' +
       '<div id="wc"><button id="wpp" aria-label="Play">▶</button><button id="wbk" aria-label="Back 10 seconds">−10</button>' +
       '<div id="ws" role="slider" aria-label="Seek" tabindex="0"><div class="tr"></div><div class="bf"></div><div class="pl"></div><div class="kn"></div><div class="tip"></div></div>' +
       '<button id="wfw" aria-label="Forward 10 seconds">+10</button><span class="tm" id="wtm">0:00 / 0:00</span>' +
