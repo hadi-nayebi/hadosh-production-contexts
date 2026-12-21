@@ -1947,16 +1947,6 @@
       "src": "section-zero/unit-03.json",
       "ptr": "/assets/bl-ray-carrack-head"
      },
-     "bl-ray-speedboat-shaft": {
-      "$phaseA": 1,
-      "src": "section-zero/unit-03.json",
-      "ptr": "/assets/bl-ray-speedboat-shaft"
-     },
-     "bl-ray-speedboat-head": {
-      "$phaseA": 1,
-      "src": "section-zero/unit-03.json",
-      "ptr": "/assets/bl-ray-speedboat-head"
-     },
      "bl-ray-hovercraft-shaft": {
       "$phaseA": 1,
       "src": "section-zero/unit-03.json",
@@ -1982,20 +1972,10 @@
       "src": "section-zero/unit-03.json",
       "ptr": "/assets/bl-ray-speedboat-amber-halo"
      },
-     "bl-ray-speedboat-amber-core": {
-      "$phaseA": 1,
-      "src": "section-zero/unit-03.json",
-      "ptr": "/assets/bl-ray-speedboat-amber-core"
-     },
      "bl-ray-speedboat-amber-ring": {
       "$phaseA": 1,
       "src": "section-zero/unit-03.json",
       "ptr": "/assets/bl-ray-speedboat-amber-ring"
-     },
-     "bl-ray-speedboat-amber-head": {
-      "$phaseA": 1,
-      "src": "section-zero/unit-03.json",
-      "ptr": "/assets/bl-ray-speedboat-amber-head"
      }
     },
     "audio_runs": {

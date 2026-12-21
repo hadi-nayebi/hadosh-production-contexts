@@ -9,6 +9,7 @@
     "states": {
       "amber": "bl-ray-speedboat-amber-core"
     },
+    "emphasis_parts": ["bl-ray-speedboat-amber-halo", "bl-ray-speedboat-amber-ring"],
     "state_changes": [
       {
         "from": "brown",
