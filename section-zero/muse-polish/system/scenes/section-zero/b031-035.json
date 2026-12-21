@@ -34,7 +34,7 @@
     "on_screen_text_note": "draft: needs Hadi - read from the cut frames"
    },
    "visual": {
-    "notes": "The five known boats return as word tags, then coracle and longship arrive: the P20 seven-tag keyframe (coracle, kayak, canoe, longship, galleon, runabout, yacht) lands clean and holds to the beat end. Trireme, carrack, speedboat, houseboat and hovercraft (P21) arrive at the start of B032.",
+    "notes": "The five known boats return as word tags, then the seven new vessel words (coracle, longship, trireme, carrack, speedboat, houseboat, hovercraft) arrive one at a time at one even interval through B031 into the first half-second of B032, completing the twelve-tag fan (P21) just before 'canoe'. All thin rays stay the same brown; the word being talked about gets the brass highlight (E14, Hadi 20:40).",
     "layers": [
      {
       "layer": "two-numbers",
@@ -1020,48 +1020,23 @@
         "id": "ray-coracle",
         "type": "group",
         "time": [
-         202.099483,
+         202.131,
          1000000000.0
         ],
         "tracks": {
          "opacity": [
           [
-           202.132817,
+           202.131,
            0.0
           ],
           [
-           202.16615,
-           0.117,
-           "linear"
-          ],
-          [
-           202.26615,
-           0.695,
-           "linear"
-          ],
-          [
-           202.299483,
-           0.859,
-           "linear"
-          ],
-          [
-           202.332817,
-           0.992,
-           "linear"
-          ],
-          [
-           202.46615,
-           0.999,
-           "linear"
-          ],
-          [
-           202.499483,
+           202.431,
            1.0,
-           "linear"
+           "smooth"
           ]
          ]
         },
-        "why": "the coracle word's ray: a thin arrow from the centre to its point",
+        "why": "the coracle word's ray: a thin arrow from the centre to its point | E14 Hadi 20:40 'appear in a similar interval rather than make few and then pause and make few more': the seven new vessel words arrive one by one at one even interval D=0.387 s from B031 start+0.49 s to just before the canoe capsule (B032 'canoe'), computed from the beat clock (B031 start T 201.641); ray fades in over 0.30 s, its chip and leader 0.08 s later. Replaces the P20 hold + P21 burst (keyframes are reached, not held).",
         "children": [
          {
           "id": "ray-coracle-shaft",
@@ -1110,53 +1085,23 @@
         "id": "ray-longship",
         "type": "group",
         "time": [
-         202.432817,
+         202.517969,
          1000000000.0
         ],
         "tracks": {
          "opacity": [
           [
-           202.46615,
+           202.517969,
            0.0
           ],
           [
-           202.499483,
-           0.0,
-           "linear"
-          ],
-          [
-           202.532817,
-           0.075,
-           "linear"
-          ],
-          [
-           202.56615,
-           0.234,
-           "linear"
-          ],
-          [
-           202.66615,
-           0.902,
-           "linear"
-          ],
-          [
-           202.699483,
-           0.998,
-           "linear"
-          ],
-          [
-           202.76615,
-           0.998,
-           "linear"
-          ],
-          [
-           202.799483,
+           202.817969,
            1.0,
-           "linear"
+           "smooth"
           ]
          ]
         },
-        "why": "the longship word's ray: a thin arrow from the centre to its point",
+        "why": "the longship word's ray: a thin arrow from the centre to its point | E14 Hadi 20:40 'appear in a similar interval rather than make few and then pause and make few more': the seven new vessel words arrive one by one at one even interval D=0.387 s from B031 start+0.49 s to just before the canoe capsule (B032 'canoe'), computed from the beat clock (B031 start T 201.641); ray fades in over 0.30 s, its chip and leader 0.08 s later. Replaces the P20 hold + P21 burst (keyframes are reached, not held).",
         "children": [
          {
           "id": "ray-longship-shaft",
@@ -1205,48 +1150,23 @@
         "id": "ray-trireme",
         "type": "group",
         "time": [
-         204.36,
+         202.904939,
          1000000000.0
         ],
         "tracks": {
          "opacity": [
           [
-           204.378333,
+           202.904939,
            0.0
           ],
           [
-           204.415,
-           0.0,
-           "linear"
-          ],
-          [
-           204.433333,
-           0.117,
-           "linear"
-          ],
-          [
-           204.488333,
-           0.798,
-           "linear"
-          ],
-          [
-           204.506666,
-           0.994,
-           "linear"
-          ],
-          [
-           204.561666,
-           0.997,
-           "linear"
-          ],
-          [
-           204.58,
+           203.204939,
            1.0,
-           "linear"
+           "smooth"
           ]
          ]
         },
-        "why": "the trireme word's ray: a thin arrow from the centre to its point",
+        "why": "the trireme word's ray: a thin arrow from the centre to its point | E14 Hadi 20:40 'appear in a similar interval rather than make few and then pause and make few more': the seven new vessel words arrive one by one at one even interval D=0.387 s from B031 start+0.49 s to just before the canoe capsule (B032 'canoe'), computed from the beat clock (B031 start T 201.641); ray fades in over 0.30 s, its chip and leader 0.08 s later. Replaces the P20 hold + P21 burst (keyframes are reached, not held).",
         "children": [
          {
           "id": "ray-trireme-shaft",
@@ -1295,53 +1215,23 @@
         "id": "ray-carrack",
         "type": "group",
         "time": [
-         204.44,
+         203.291908,
          1000000000.0
         ],
         "tracks": {
          "opacity": [
           [
-           204.458334,
-           0.003
+           203.291908,
+           0.0
           ],
           [
-           204.495,
-           0.003,
-           "linear"
-          ],
-          [
-           204.513334,
-           0.079,
-           "linear"
-          ],
-          [
-           204.531667,
-           0.235,
-           "linear"
-          ],
-          [
-           204.586667,
-           0.894,
-           "linear"
-          ],
-          [
-           204.605,
-           0.988,
-           "linear"
-          ],
-          [
-           204.641667,
-           0.99,
-           "linear"
-          ],
-          [
-           204.66,
+           203.591908,
            1.0,
-           "linear"
+           "smooth"
           ]
          ]
         },
-        "why": "the carrack word's ray: a thin arrow from the centre to its point",
+        "why": "the carrack word's ray: a thin arrow from the centre to its point | E14 Hadi 20:40 'appear in a similar interval rather than make few and then pause and make few more': the seven new vessel words arrive one by one at one even interval D=0.387 s from B031 start+0.49 s to just before the canoe capsule (B032 'canoe'), computed from the beat clock (B031 start T 201.641); ray fades in over 0.30 s, its chip and leader 0.08 s later. Replaces the P20 hold + P21 burst (keyframes are reached, not held).",
         "children": [
          {
           "id": "ray-carrack-shaft",
@@ -1390,62 +1280,23 @@
         "id": "ray-speedboat",
         "type": "group",
         "time": [
-         204.52,
+         203.678878,
          1000000000.0
         ],
         "tracks": {
          "opacity": [
           [
-           204.538333,
+           203.678878,
            0.0
           ],
           [
-           204.556667,
-           0.0,
-           "linear"
-          ],
-          [
-           204.575,
-           0.028,
-           "linear"
-          ],
-          [
-           204.593333,
-           0.213,
-           "linear"
-          ],
-          [
-           204.63,
-           0.698,
-           "linear"
-          ],
-          [
-           204.648333,
-           0.918,
-           "linear"
-          ],
-          [
-           204.666667,
+           203.978878,
            1.0,
-           "linear"
-          ],
-          [
-           204.703333,
-           1.0,
-           "linear"
-          ],
-          [
-           227.382817,
-           1
-          ],
-          [
-           227.51615,
-           0,
            "smooth"
           ]
          ]
         },
-        "why": "the speedboat word's ray: a thin arrow from the centre to its point",
+        "why": "the speedboat word's ray: a thin arrow from the centre to its point | E14 Hadi 20:40 'appear in a similar interval rather than make few and then pause and make few more': the seven new vessel words arrive one by one at one even interval D=0.387 s from B031 start+0.49 s to just before the canoe capsule (B032 'canoe'), computed from the beat clock (B031 start T 201.641); ray fades in over 0.30 s, its chip and leader 0.08 s later. Replaces the P20 hold + P21 burst (keyframes are reached, not held).",
         "children": [
          {
           "id": "ray-speedboat-shaft",
@@ -1494,62 +1345,23 @@
         "id": "ray-houseboat",
         "type": "group",
         "time": [
-         204.6,
+         204.065847,
          1000000000.0
         ],
         "tracks": {
          "opacity": [
           [
-           204.618333,
+           204.065847,
            0.0
           ],
           [
-           204.655,
-           0.001,
-           "linear"
-          ],
-          [
-           204.673333,
-           0.078,
-           "linear"
-          ],
-          [
-           204.691666,
-           0.22,
-           "linear"
-          ],
-          [
-           204.746666,
-           0.842,
-           "linear"
-          ],
-          [
-           204.765,
-           0.997,
-           "linear"
-          ],
-          [
-           204.801666,
-           0.998,
-           "linear"
-          ],
-          [
-           204.82,
+           204.365847,
            1.0,
-           "linear"
-          ],
-          [
-           226.682817,
-           1
-          ],
-          [
-           226.81615,
-           0,
            "smooth"
           ]
          ]
         },
-        "why": "the houseboat word's ray: a thin arrow from the centre to its point",
+        "why": "the houseboat word's ray: a thin arrow from the centre to its point | E14 Hadi 20:40 'appear in a similar interval rather than make few and then pause and make few more': the seven new vessel words arrive one by one at one even interval D=0.387 s from B031 start+0.49 s to just before the canoe capsule (B032 'canoe'), computed from the beat clock (B031 start T 201.641); ray fades in over 0.30 s, its chip and leader 0.08 s later. Replaces the P20 hold + P21 burst (keyframes are reached, not held).",
         "children": [
          {
           "id": "ray-houseboat-shaft",
@@ -1598,48 +1410,23 @@
         "id": "ray-hovercraft",
         "type": "group",
         "time": [
-         204.68,
+         204.452817,
          1000000000.0
         ],
         "tracks": {
          "opacity": [
           [
-           204.698333,
+           204.452817,
            0.0
           ],
           [
-           204.735,
-           0.0,
-           "linear"
-          ],
-          [
-           204.753333,
-           0.067,
-           "linear"
-          ],
-          [
-           204.808333,
-           0.656,
-           "linear"
-          ],
-          [
-           204.845,
-           0.955,
-           "linear"
-          ],
-          [
-           204.881667,
-           0.976,
-           "linear"
-          ],
-          [
-           204.9,
+           204.752817,
            1.0,
-           "linear"
+           "smooth"
           ]
          ]
         },
-        "why": "the hovercraft word's ray: a thin arrow from the centre to its point",
+        "why": "the hovercraft word's ray: a thin arrow from the centre to its point | E14 Hadi 20:40 'appear in a similar interval rather than make few and then pause and make few more': the seven new vessel words arrive one by one at one even interval D=0.387 s from B031 start+0.49 s to just before the canoe capsule (B032 'canoe'), computed from the beat clock (B031 start T 201.641); ray fades in over 0.30 s, its chip and leader 0.08 s later. Replaces the P20 hold + P21 burst (keyframes are reached, not held).",
         "children": [
          {
           "id": "ray-hovercraft-shaft",
@@ -1927,49 +1714,19 @@
         "id": "leader-longship",
         "type": "path",
         "time": [
-         202.432817,
+         202.517969,
          1000000000.0
         ],
         "tracks": {
          "opacity": [
           [
-           202.46615,
+           202.597969,
            0.0
           ],
           [
-           202.499483,
-           0.0,
-           "linear"
-          ],
-          [
-           202.532817,
-           0.075,
-           "linear"
-          ],
-          [
-           202.56615,
-           0.234,
-           "linear"
-          ],
-          [
-           202.66615,
-           0.902,
-           "linear"
-          ],
-          [
-           202.699483,
-           0.998,
-           "linear"
-          ],
-          [
-           202.76615,
-           0.998,
-           "linear"
-          ],
-          [
-           202.799483,
+           202.897969,
            1.0,
-           "linear"
+           "smooth"
           ]
          ]
         },
@@ -1990,49 +1747,19 @@
         "id": "leader-carrack",
         "type": "path",
         "time": [
-         204.44,
+         203.291908,
          1000000000.0
         ],
         "tracks": {
          "opacity": [
           [
-           204.458334,
-           0.003
+           203.371908,
+           0.0
           ],
           [
-           204.495,
-           0.003,
-           "linear"
-          ],
-          [
-           204.513334,
-           0.079,
-           "linear"
-          ],
-          [
-           204.531667,
-           0.235,
-           "linear"
-          ],
-          [
-           204.586667,
-           0.894,
-           "linear"
-          ],
-          [
-           204.605,
-           0.988,
-           "linear"
-          ],
-          [
-           204.641667,
-           0.99,
-           "linear"
-          ],
-          [
-           204.66,
+           203.671908,
            1.0,
-           "linear"
+           "smooth"
           ]
          ]
         },
@@ -2053,49 +1780,19 @@
         "id": "leader-houseboat",
         "type": "path",
         "time": [
-         204.6,
+         204.065847,
          1000000000.0
         ],
         "tracks": {
          "opacity": [
           [
-           204.618333,
+           204.145847,
            0.0
           ],
           [
-           204.655,
-           0.001,
-           "linear"
-          ],
-          [
-           204.673333,
-           0.078,
-           "linear"
-          ],
-          [
-           204.691666,
-           0.22,
-           "linear"
-          ],
-          [
-           204.746666,
-           0.842,
-           "linear"
-          ],
-          [
-           204.765,
-           0.997,
-           "linear"
-          ],
-          [
-           204.801666,
-           0.998,
-           "linear"
-          ],
-          [
-           204.82,
+           204.445847,
            1.0,
-           "linear"
+           "smooth"
           ]
          ]
         },
@@ -2116,44 +1813,19 @@
         "id": "leader-hovercraft",
         "type": "path",
         "time": [
-         204.68,
+         204.452817,
          1000000000.0
         ],
         "tracks": {
          "opacity": [
           [
-           204.698333,
+           204.532817,
            0.0
           ],
           [
-           204.735,
-           0.0,
-           "linear"
-          ],
-          [
-           204.753333,
-           0.067,
-           "linear"
-          ],
-          [
-           204.808333,
-           0.656,
-           "linear"
-          ],
-          [
-           204.845,
-           0.955,
-           "linear"
-          ],
-          [
-           204.881667,
-           0.976,
-           "linear"
-          ],
-          [
-           204.9,
+           204.832817,
            1.0,
-           "linear"
+           "smooth"
           ]
          ]
         },
@@ -2188,12 +1860,12 @@
          "d": "M 687.95 489.20 L 505.22 396.09",
          "strokes": [
           {
-           "color": "rgb(54,66,40)",
+           "color": "rgb(92,64,30)",
            "width": 9.5,
            "cap": "round"
           },
           {
-           "color": "rgb(135,150,92)",
+           "color": "rgb(226,188,108)",
            "width": 6.0,
            "cap": "round"
           }
@@ -2312,7 +1984,7 @@
           ]
          ]
         },
-        "why": "the canoe's ray lights up first"
+        "why": "the canoe's ray lights up first | E14 Hadi 20:40 'thicknesses are good but the colour choices are not': highlight = warm brass (existing brass/key-trim palette) over a dark brown edge, replacing olive green; no other colours while adding vessels"
        },
        {
         "id": "capsule-kayak",
@@ -2321,12 +1993,12 @@
          "d": "M 687.95 489.20 L 454.14 395.25",
          "strokes": [
           {
-           "color": "rgb(54,66,40)",
+           "color": "rgb(92,64,30)",
            "width": 9.5,
            "cap": "round"
           },
           {
-           "color": "rgb(135,150,92)",
+           "color": "rgb(226,188,108)",
            "width": 6.0,
            "cap": "round"
           }
@@ -2445,7 +2117,7 @@
           ]
          ]
         },
-        "why": "then the kayak's, almost the same direction"
+        "why": "then the kayak's, almost the same direction | E14 Hadi 20:40 'thicknesses are good but the colour choices are not': highlight = warm brass (existing brass/key-trim palette) over a dark brown edge, replacing olive green; no other colours while adding vessels"
        }
       ]
      },
@@ -2493,12 +2165,12 @@
          "d": "M 687.95 489.20 L 505.22 396.09",
          "strokes": [
           {
-           "color": "rgb(54,66,40)",
+           "color": "rgb(92,64,30)",
            "width": 9.5,
            "cap": "round"
           },
           {
-           "color": "rgb(135,150,92)",
+           "color": "rgb(226,188,108)",
            "width": 6.0,
            "cap": "round"
           }
@@ -2576,7 +2248,7 @@
           ]
          ]
         },
-        "why": "the canoe's ray lights up again"
+        "why": "the canoe's ray lights up again | E14 Hadi 20:40 'thicknesses are good but the colour choices are not': highlight = warm brass (existing brass/key-trim palette) over a dark brown edge, replacing olive green; no other colours while adding vessels"
        },
        {
         "id": "capsule-hovercraft",
@@ -2585,12 +2257,12 @@
          "d": "M 687.95 489.20 L 919.81 596.84",
          "strokes": [
           {
-           "color": "rgb(54,66,40)",
+           "color": "rgb(92,64,30)",
            "width": 9.5,
            "cap": "round"
           },
           {
-           "color": "rgb(135,150,92)",
+           "color": "rgb(226,188,108)",
            "width": 6.0,
            "cap": "round"
           }
@@ -2668,7 +2340,7 @@
           ]
          ]
         },
-        "why": "and the hovercraft's, the opposite way"
+        "why": "and the hovercraft's, the opposite way | E14 Hadi 20:40 'thicknesses are good but the colour choices are not': highlight = warm brass (existing brass/key-trim palette) over a dark brown edge, replacing olive green; no other colours while adding vessels"
        }
       ]
      },
@@ -2977,44 +2649,19 @@
          42
         ],
         "time": [
-         202.099483,
+         202.131,
          1000000000.0
         ],
         "tracks": {
          "opacity": [
           [
-           202.132817,
+           202.211,
            0.0
           ],
           [
-           202.16615,
-           0.117,
-           "linear"
-          ],
-          [
-           202.26615,
-           0.695,
-           "linear"
-          ],
-          [
-           202.299483,
-           0.859,
-           "linear"
-          ],
-          [
-           202.332817,
-           0.992,
-           "linear"
-          ],
-          [
-           202.46615,
-           0.999,
-           "linear"
-          ],
-          [
-           202.499483,
+           202.511,
            1.0,
-           "linear"
+           "smooth"
           ]
          ]
         },
@@ -3031,49 +2678,19 @@
          41
         ],
         "time": [
-         202.432817,
+         202.517969,
          1000000000.0
         ],
         "tracks": {
          "opacity": [
           [
-           202.46615,
+           202.597969,
            0.0
           ],
           [
-           202.499483,
-           0.0,
-           "linear"
-          ],
-          [
-           202.532817,
-           0.075,
-           "linear"
-          ],
-          [
-           202.56615,
-           0.234,
-           "linear"
-          ],
-          [
-           202.66615,
-           0.902,
-           "linear"
-          ],
-          [
-           202.699483,
-           0.998,
-           "linear"
-          ],
-          [
-           202.76615,
-           0.998,
-           "linear"
-          ],
-          [
-           202.799483,
+           202.897969,
            1.0,
-           "linear"
+           "smooth"
           ]
          ]
         },
@@ -3090,44 +2707,19 @@
          42
         ],
         "time": [
-         204.36,
+         202.904939,
          1000000000.0
         ],
         "tracks": {
          "opacity": [
           [
-           204.378333,
+           202.984939,
            0.0
           ],
           [
-           204.415,
-           0.0,
-           "linear"
-          ],
-          [
-           204.433333,
-           0.117,
-           "linear"
-          ],
-          [
-           204.488333,
-           0.798,
-           "linear"
-          ],
-          [
-           204.506666,
-           0.994,
-           "linear"
-          ],
-          [
-           204.561666,
-           0.997,
-           "linear"
-          ],
-          [
-           204.58,
+           203.284939,
            1.0,
-           "linear"
+           "smooth"
           ]
          ]
         },
@@ -3144,49 +2736,19 @@
          42
         ],
         "time": [
-         204.44,
+         203.291908,
          1000000000.0
         ],
         "tracks": {
          "opacity": [
           [
-           204.458334,
-           0.003
+           203.371908,
+           0.0
           ],
           [
-           204.495,
-           0.003,
-           "linear"
-          ],
-          [
-           204.513334,
-           0.079,
-           "linear"
-          ],
-          [
-           204.531667,
-           0.235,
-           "linear"
-          ],
-          [
-           204.586667,
-           0.894,
-           "linear"
-          ],
-          [
-           204.605,
-           0.988,
-           "linear"
-          ],
-          [
-           204.641667,
-           0.99,
-           "linear"
-          ],
-          [
-           204.66,
+           203.671908,
            1.0,
-           "linear"
+           "smooth"
           ]
          ]
         },
@@ -3203,49 +2765,19 @@
          39
         ],
         "time": [
-         204.6,
+         204.065847,
          1000000000.0
         ],
         "tracks": {
          "opacity": [
           [
-           204.618333,
+           204.145847,
            0.0
           ],
           [
-           204.655,
-           0.001,
-           "linear"
-          ],
-          [
-           204.673333,
-           0.078,
-           "linear"
-          ],
-          [
-           204.691666,
-           0.22,
-           "linear"
-          ],
-          [
-           204.746666,
-           0.842,
-           "linear"
-          ],
-          [
-           204.765,
-           0.997,
-           "linear"
-          ],
-          [
-           204.801666,
-           0.998,
-           "linear"
-          ],
-          [
-           204.82,
+           204.445847,
            1.0,
-           "linear"
+           "smooth"
           ]
          ],
          "scale": 1
@@ -3267,44 +2799,19 @@
          42
         ],
         "time": [
-         204.68,
+         204.452817,
          1000000000.0
         ],
         "tracks": {
          "opacity": [
           [
-           204.698333,
+           204.532817,
            0.0
           ],
           [
-           204.735,
-           0.0,
-           "linear"
-          ],
-          [
-           204.753333,
-           0.067,
-           "linear"
-          ],
-          [
-           204.808333,
-           0.656,
-           "linear"
-          ],
-          [
-           204.845,
-           0.955,
-           "linear"
-          ],
-          [
-           204.881667,
-           0.976,
-           "linear"
-          ],
-          [
-           204.9,
+           204.832817,
            1.0,
-           "linear"
+           "smooth"
           ]
          ]
         },
@@ -3378,7 +2885,7 @@
         "id": "speedboat-set",
         "type": "group",
         "time": [
-         204.52,
+         203.678878,
          1000000000.0
         ],
         "tracks": {
@@ -3649,43 +3156,13 @@
           "tracks": {
            "opacity": [
             [
-             204.538333,
+             203.758878,
              0.0
             ],
             [
-             204.556667,
-             0.0,
-             "linear"
-            ],
-            [
-             204.575,
-             0.028,
-             "linear"
-            ],
-            [
-             204.593333,
-             0.213,
-             "linear"
-            ],
-            [
-             204.63,
-             0.698,
-             "linear"
-            ],
-            [
-             204.648333,
-             0.918,
-             "linear"
-            ],
-            [
-             204.666667,
+             204.058878,
              1.0,
-             "linear"
-            ],
-            [
-             204.703333,
-             1.0,
-             "linear"
+             "smooth"
             ]
            ]
           },
@@ -3740,43 +3217,13 @@
           "tracks": {
            "opacity": [
             [
-             204.538333,
+             203.758878,
              0.0
             ],
             [
-             204.556667,
-             0.0,
-             "linear"
-            ],
-            [
-             204.575,
-             0.028,
-             "linear"
-            ],
-            [
-             204.593333,
-             0.213,
-             "linear"
-            ],
-            [
-             204.63,
-             0.698,
-             "linear"
-            ],
-            [
-             204.648333,
-             0.918,
-             "linear"
-            ],
-            [
-             204.666667,
+             204.058878,
              1.0,
-             "linear"
-            ],
-            [
-             204.703333,
-             1.0,
-             "linear"
+             "smooth"
             ]
            ],
            "scale": {
