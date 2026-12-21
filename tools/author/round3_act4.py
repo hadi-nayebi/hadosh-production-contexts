@@ -66,12 +66,19 @@ key(pos, CUT4, A4p, "hold"); key(tgt, CUT4, A4t, "hold")
 # for the three lines, and keeps drifting east, slowly, while they are read.
 DTR = 800.0
 def VIEW(xc, D=DTR, el=EL): t = [xc, RIVER_Y, -90.0]; return [xc, RIVER_Y + D*math.sin(el), -90.0 + D*math.cos(el)], t
-TR0p, TR0t = VIEW(XY(2019.3)); TR1p, TR1t = VIEW(XY(2023.2))
+TR0p, TR0t = VIEW(XY(2018.9)); TR1p, TR1t = VIEW(XY(2023.2))   # round 17: centred nearer 2018 so 'predicting the next word' has its time in frame before the truck carries it out (r16 text check: cut at the left edge at 134 s)
 key(pos, "@series.became-0.3", TR0p, "sine", "dolly"); key(tgt, "@series.became-0.3", TR0t, "sine")   # pull-out from 330 m to 800 m over 2 s
-key(pos, "@series.agentic+0.35", TR1p, "sine"); key(tgt, "@series.agentic+0.35", TR1t, "sine")     # 430 m east in 3.5 s (about 0.15 of its depth per second): the slowest truck that still holds 'predicting a word' for 2.5 s and brings 'agents doing whole jobs' wholly into the frame as it is said
+# round 17: the TR1 truck key is gone; the camera goes from TR0 straight to the jobs framing below (one move, 2.95 s)     # 430 m east in 3.5 s (about 0.15 of its depth per second): the slowest truck that still holds 'predicting a word' for 2.5 s and brings 'agents doing whole jobs' wholly into the frame as it is said
 # 800 m: about seven and a half years of river across the frame, so the truck is short and the labels pass at about 250 px a second
-SIDE2p, SIDE2t = VIEW(SIDEt[0] + 130.0, DIST*0.92)   # round 11 (r10 review B4: the three closing phrases sat on a near-still frame, 0.2-0.45 per frame): a 130 m truck east and 8% closer, through to the cut, so the river and the city move under the phrases toward today
-key(pos, "@along.how#2-0.2", SIDEp, "sine", "dolly"); key(tgt, "@along.how#2-0.2", SIDEt, "sine")    # up to the whole line for the three lines
+SIDE2p, SIDE2t = VIEW(300.0, 1120.0)   # round 17: the slow push in, 40 m east and 120 m closer from the whole-line framing to the cut (round 11 drifted 130 m east, which carried 2017 out of the frame while it was being said)
+# round 17 (r16 review B7: from 800 m the job streams read as a sparkler on an empty grid; a first try came in to 300 m in 1.2 s, too
+# fast, and then had to rise back out for 'from twenty seventeen to today'): one move instead. As 'became agentic systems' is said the
+# camera rises and trucks from the 2018 framing to the whole line (1.22 km, centred 300 m east of 2017's mark... the middle of the line
+# and the jobs), arriving 0.5 s after 'agentic' (about 0.55 of its depth a second); from there the line's two ends, the river's head
+# splitting into the jobs and the windows lighting are all in the frame, and it stays the one picture for the rest of the act, drifting
+# slowly east and in (SIDE2) until the cut, so the jobs, 'from twenty seventeen to today' and the two lines after it are seen on one line.
+WHOLEp, WHOLEt = VIEW(260.0, 1240.0)
+key(pos, "@series.agentic+0.5", WHOLEp, "sine", "dolly"); key(tgt, "@series.agentic+0.5", WHOLEt, "sine")
 key(pos, "@along:end+0.7", SIDE2p, "sine"); key(tgt, "@along:end+0.7", SIDE2t, "sine")         # the drift runs until the cut (round 15: the cut moved 0.45 s later, r14 review B5)
 # S28-S29: the bookend. A cut in the pause after 'alongside it' back to the sky over the east district where the film began, 130 m from
 # the one token left there, on the same line of sight as the opening frame; the camera comes in to the opening's 42 m framing over
@@ -125,23 +132,52 @@ world['populations'] = [p for p in world['populations'] if p['id'] != 'last'] + 
 # tokens going to work in windows: the jobs. Four go into the hero shop windows of act 2 (the jobs the film showed), twelve into windows
 # of the east district (a sunflower spread, even, not random). They start on 'agentic' and keep flowing to the end of the river shot.
 _HEAD = [X26, RIVER_Y, 0.0]
-_jends = [[x, 4.4, -20.2] for x in (765.7, 771.9, 778.1, 784.3)]
-for _m in range(12):
-    _rr = 420*math.sqrt((_m + 0.5)/12); _th = _m*2.399963
-    _jends.append([round(900 + _rr*math.cos(_th), 1), 14.0, round(-200 + _rr*math.sin(_th)*0.8, 1)])
-_jpaths = []
-for _k, _e in enumerate(_jends):
-    _mid = [_HEAD[0] + (_e[0] - _HEAD[0])*0.45, max(_HEAD[1], _e[1]) + 18.0, _HEAD[2] + (_e[2] - _HEAD[2])*0.45]
-    _jpaths.append({"points": [r2(_HEAD), r2(_mid), r2(_e)], "share": 2 if _k < 4 else 1,
-                    "why": "a job: " + ("a shop window of act 2" if _k < 4 else "a window in the east district")})
-jobs = {"id": "jobs", "count": 3200, "color": "#f2a64a", "hot": "#ffcf7a", "size": 0.9, "streak": 0.12, "maxStreak": 4,
-  "gain": [[0, 0], ["@series.agentic", 0], ["@series.agentic+0.4", 0.8, "sine"], ["@along:end", 0.8], ["@along:end+0.6", 0, "sine"]],
-  "t0": round(s('series', 'agentic') - 0.5, 2), "near": [[0, [3, 8]]], "start": {"kind": "ball", "center": _HEAD, "radius": 1, "alpha": 0},
+# round 17 (r16 review B7: sixteen streams from the river's head read as a sparkler; a second try with streams turning into window
+# blocks still read as short sparks from 1.2 km): the jobs are drawn the way act 2 drew the cognitive era, as the city's own windows
+# lighting in amber, here outward from the river's head (today) across the north bank, from 'agentic' to the end of 'jobs'. The film's
+# grammar for work is a lit window (act 2: tokens going to work in windows); the river is the series' time line; so the line's end lighting
+# the city around it says that one ability, today, has become work done all over the city.
+_BOXES = json.load(open('/home/claude/q4/r14/boxes.json'))
+def _windows(sel, origin, every, seed):
+    pts = []
+    for bx in _BOXES:
+        x, z, w, d, h = bx
+        if not sel(x, z): continue
+        floors = max(1, int(h/3.4 - 0.5))
+        for face in ('x', 'z'):
+            span = d if face == 'x' else w; cols = max(1, int(span/3.0))
+            for fl in range(floors):
+                for c in range(cols):
+                    k = (int(x*7) * 73856093 ^ int(z*7) * 19349663 ^ (fl*31 + c) * 83492791 ^ seed) % 997
+                    if k % every: continue
+                    off = -span/2 + 3.0*(c + 0.5)
+                    p = [x + w/2 + 0.3, fl*3.4 + 1.8, z + off] if face == 'x' else [x + off, fl*3.4 + 1.8, z + d/2 + 0.3]
+                    pts.append([round(v, 1) for v in p])
+    pts.sort(key=lambda q: math.hypot(q[0] - origin[0], q[2] - origin[1]))
+    return pts
+_jobwin = _windows(lambda x, z: math.hypot(x - X26, z) < 320 and z < -60 and x > 360, (X26, 0.0), 4, 23)   # z < -60: the first row by the river, east of the head, read as the line running on past today
+jobs = {"id": "jobs", "count": len(_jobwin), "color": "#f2a64a", "hot": "#ffcf7a", "size": 3.0, "minPx": 2.4, "maxPx": 6, "streak": 0, "maxStreak": 0,
+  "gain": [[0, 0], ["@series.agentic", 0.95], ["@along:end+0.6", 0.95], ["@along:end+0.75", 0, "sine"]], "t0": round(s('series', 'agentic') - 0.5, 2),
+  "start": {"kind": "points", "points": _jobwin, "alpha": 0},
+  "phases": [{"id": "light", "at": "@series.agentic", "mode": "form", "agents": [0, len(_jobwin)], "order": {"by": "index"}, "match": "rank",
+              "stagger": round(s('series', 'jobs', end=True) - s('series', 'agentic'), 2), "shape": {"kind": "points", "points": _jobwin}, "arrive": 0.3, "alpha": 1, "fade": 0.35,
+              "why": "each window lights where it stands, nearest the river's head first, from 'agentic' to the end of 'jobs', so the work spreads out from today while the line is said"}],
+  "flock": {"k": 7, "cell": 9, "speed": [10, 15], "turn": 2.2, "separate": 30, "align": 2.6, "cohere": 0.1, "centroid": -0.01, "flat": 1.0, "bound": 0.8, "sep": 11.0, "why": "unused (these lights never flock); speed 10-15 m/s; turn rate at most 2.2 rad/s"},
+  "core": 0.5, "soft": 0.6,
+  "why": "beat 35: 'agentic systems doing jobs': %d windows on the north bank within 320 m of the river's head light in amber, outward from today" % len(_jobwin)}
+world['populations'] = [p for p in world['populations'] if p['id'] not in ('jobs', 'joblit')] + [jobs]
+print('job windows', len(_jobwin))
+# round 17, beat 36: 'We will trace how it matured from twenty seventeen to today': a comet of light runs the river once, from 2017's mark
+# to its head, starting on 'trace' and arriving on 'today', so the line is traced as it is said (one pass, then gone; the river keeps flowing)
+_t_tr0, _t_tr1 = s('along', 'trace'), s('along', 'today')
+tracer = {"id": "tracer", "count": 160, "color": "#f2a64a", "hot": "#ffe2a8", "size": 2.4, "streak": 0.5, "maxStreak": 6, "gain": 1.0,
+  "t0": round(_t_tr0 - 0.5, 2), "start": {"kind": "ball", "center": [XY(2017), RIVER_Y, 0.0], "radius": 0.5, "alpha": 0},
   "flock": next(p for p in world['populations'] if p['id'] == 'amber')['flock'],
-  "phases": [{"id": "split", "at": "@series.agentic", "mode": "stream", "agents": [0, 3200], "paths": _jpaths, "lanes": 5, "radius": 1.2, "speed": 60.0, "loop": True, "edge": 0.01, "arrive": 0.12, "alpha": 1,
-              "why": "S26: on 'agentic systems doing jobs' the river's head splits into sixteen streams into windows at 60 m/s, the river's own speed"}],
-  "why": "beat 35: one ability (the river) became many jobs (streams into windows), at today, the east end of the time line"}
-world['populations'] = [p for p in world['populations'] if p['id'] != 'jobs'] + [jobs]
+  "phases": [{"id": "trace", "at": round(_t_tr0, 2), "mode": "stream", "agents": [0, 160], "paths": [{"points": [[XY(2017), RIVER_Y + 0.5, 0.0], [XY(2021.5), RIVER_Y + 0.5, 0.0], [X26, RIVER_Y + 0.5, 0.0]]}],
+              "lanes": 3, "radius": 0.6, "speed": 500.0, "transit": round(_t_tr1 - _t_tr0, 2), "fill": 0.25, "loop": False, "edge": 0.04, "alpha": 1,
+              "why": "one pass from 2017 to today, timed from 'trace' to 'today'; the agents enter over 0.25 s, so it is one short comet, not a stream"}],
+  "why": "beat 36: 'trace how it matured from twenty seventeen to today' (his words): a light traces the time line once, west to east"}
+world['populations'] = [p for p in world['populations'] if p['id'] != 'tracer'] + [tracer]
 json.dump(world, open(ROOT + 'units/world.json', 'w'), indent=1)
 
 # ---------------- act 4 words ----------------
@@ -196,11 +232,22 @@ kids = []
 ROWS = {"st1": ("up", 62), "st5": ("down", 88)}   # round 16: two stages, one above, one below
 for i, (id, txt, word, yr, why) in enumerate(STAGES):
     side, d = ROWS[id]
-    _out = label_out([XY(yr), RIVER_Y, 0.0], _hw(txt), _cs.resolve("@series.%s" % word), _T_OUT)
-    p = pin(id, [XY(yr), RIVER_Y, 0.0], "amber" if id == "st5" else "must", txt, "@series.%s" % word, _out if _out < _T_OUT else STAGES_OUT,
+    # round 17 (r17 stills: as the camera moves east, 'predicting the next word', centred on its dot, crossed the left edge while still
+    # fading, and 'agentic systems doing jobs' came in clipped at the right edge): the first label starts 30 px left of its dot and runs
+    # right, so it stays in the frame twice as long; the second comes in when it is wholly inside title-safe
+    _q = [XY(yr), RIVER_Y, 0.0]
+    if id == "st1":
+        _out = label_out(_q, 30, _cs.resolve("@series.%s" % word), _T_OUT)   # its left edge is 30 px left of the dot
+        _tin = "@series.%s" % word
+    else:   # 'agentic systems doing jobs' ends 30 px right of its dot, so it stands under the line west of today, clear of the jobs to the north-east
+        _out = label_out(_q, 2*_hw(txt) - 30, _cs.resolve("@series.%s" % word), _T_OUT)
+        _tin = label_in(_q, -(2*_hw(txt) - 30), 30, _cs.resolve("@series.%s" % word), _T_OUT) or "@series.%s" % word
+    p = pin(id, [XY(yr), RIVER_Y, 0.0], "amber" if id == "st5" else "must", txt, _tin, _out if _out < _T_OUT else STAGES_OUT,
             "S26: '%s', anchored on the river at the year it became common (%s). The river is the film's time line, 111 m per year; "
             "the words stand one row %s the line, next to their own dot" % (txt, why, "above" if side == "up" else "below"))
     p['pinned'][0]['at'] = [0, -d if side == "up" else d]
+    if id == "st1": p['pinned'][0]['at'] = [-30, -d]; p['pinned'][0]['style'] = {"align": "left"}
+    if id == "st5": p['pinned'][0]['at'] = [30, d]; p['pinned'][0]['style'] = {"align": "right"}
     stem = [-2, -(d - 18), 4, d - 26] if side == "up" else [-2, 8, 4, d - 54]
     p['pinned'].insert(0, {"type": "rect", "box": stem, "radius": 2, "fill": "rgba(233,187,127,0.55)",
                             "why": "a 4 px honey stem from the dot to the word (secondary-stroke minimum), at half strength so it joins without competing with the words"})
@@ -219,9 +266,9 @@ def screen(id, tier, x, y, txt, t_in, t_out, why, align="left"):
 for id, yr, txt in [("y17", 2017, "2017")]:
     _q = [XY(yr), RIVER_Y, 0.0]
     # round 10 (text check: '2017' was still fading at the frame edge at 132.5 s): it comes with the first stage, on 'predicting', so it has its full time before the camera carries it out
-    if yr == 2017: _tin, _tout = "@series.predicting", label_out(_q, 60, _cs.resolve("@series.predicting"), _T_OUT)
+    if yr == 2017: _tin, _tout = "@series.predicting", label_out(_q, 60, _cs.resolve("@series.predicting"), _cs.resolve("@along:end+0.2"))   # round 17: it stays through 'from twenty seventeen to today' (the camera now holds the whole line) until the drift carries it out
     else: _tin, _tout = label_in(_q, 20, 200, _cs.resolve("@series.became"), _T_OUT), STAGES_OUT   # round 10: 'today' comes in as the travelling camera brings the line's end into the frame
-    if isinstance(_tout, float) and _tout >= _T_OUT: _tout = STAGES_OUT
+    if isinstance(_tout, float) and _tout >= _cs.resolve("@along:end+0.2"): _tout = "@along:end+0.2"
     if _tin is None: continue
     kids.append({"type": "pin", "id": id, "at3d": _q, "in": {"at": _tin, "dur": "std", "preset": "fade"}, "out": {"at": _tout, "dur": "std"},
                  "pinned": [{"type": "text", "tier": "source", "at": [0, 70] if yr == 2017 else [20, 70], "text": txt, "style": {"align": "center" if yr == 2017 else "left"}, "backing": "rgba(6,8,14,0.6)"}],
@@ -235,11 +282,11 @@ kids += [
   # use it well in the years of writing and tools; how to live alongside it by today, as the city's rooms brighten. Above, below, above,
   # so neighbours never overlap (measured widths at 70 px: 420, 610, 800 px). Pinned to the river, they ride the camera's slow breath outward.
   # They leave just before the cut to the sky.
-  dict(pin("al2", [XY(2021.5), RIVER_Y, 0.0], "must", "how to use it", "@along.how#2", "@along:end+0.2", "S27 (round 16, his words in v6): the first thing the series gives the viewer, under the river, as it is said"), **{"out": {"at": "@along:end+0.35", "dur": 0.4, "ease": "sine"}, "out_why": "round 15 (r14 review B5): the phrases hold 0.35 s past the last word and fade over 0.4 s into the cut"}),
+  dict(pin("al2", [XY(2020.5), RIVER_Y, 0.0], "must", "how to use it", "@along.how#2", "@along:end+0.2", "S27 (round 16, his words in v6): the first thing the series gives the viewer, under the river, as it is said"), **{"out": {"at": "@along:end+0.35", "dur": 0.4, "ease": "sine"}, "out_why": "round 15 (r14 review B5): the phrases hold 0.35 s past the last word and fade over 0.4 s into the cut"}),
   dict(pin("al3", [XY(2025.0), RIVER_Y, 0.0], "must", "how to live through it", "@along.how#3", "@along:end+0.2", "S27 (round 16, his words in v6): the second, over the river near today, as the city's rooms brighten"), **{"out": {"at": "@along:end+0.35", "dur": 0.4, "ease": "sine"}, "out_why": "round 15 (r14 review B5): the phrases hold 0.35 s past the last word and fade over 0.4 s into the cut"}),
 ]
 for _k in kids:
-    if _k.get("id") in ("al2", "al3"): _k["pinned"][0]["at"] = [0, 150 if _k["id"] == "al2" else -150]   # round 16: two captions, his words, one below, one above (no Z order of three)
+    if _k.get("id") in ("al2", "al3"): _k["pinned"][0]["at"] = [0, -150 if _k["id"] == "al2" else 175]   # round 17 (r16 review B6: the job streams crossed 'how to live through it' above the line): 'how to use it' above the line over 2021, 'how to live through it' below it before today, clear of the jobs, which run north-east of the head
 
 Q = "How could a computer turn a word into numbers, and still keep its meaning?"
 qw = Q.split(); spoken = [w['w'] for w in LT['question']['words']]

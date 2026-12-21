@@ -21,7 +21,7 @@
     "preset": "rise"
    },
    "out": {
-    "at": 133.747,
+    "at": "@along.We+0.3",
     "dur": "std"
    },
    "pinned": [
@@ -92,12 +92,12 @@
      "type": "text",
      "tier": "must",
      "at": [
-      0,
+      -30,
       -62
      ],
      "text": "predicting the next word",
      "style": {
-      "align": "center"
+      "align": "left"
      },
      "backing": {
       "fill": "rgba(22,18,30,0.64)",
@@ -116,7 +116,7 @@
     0.0
    ],
    "in": {
-    "at": "@series.agentic",
+    "at": 134.372,
     "dur": "std",
     "preset": "rise"
    },
@@ -192,12 +192,12 @@
      "type": "text",
      "tier": "amber",
      "at": [
-      0,
+      30,
       88
      ],
      "text": "agentic systems doing jobs",
      "style": {
-      "align": "center"
+      "align": "right"
      },
      "backing": {
       "fill": "rgba(22,18,30,0.64)",
@@ -221,7 +221,7 @@
     "preset": "fade"
    },
    "out": {
-    "at": 133.747,
+    "at": 140.564,
     "dur": "std"
    },
    "pinned": [
@@ -285,7 +285,7 @@
    "type": "pin",
    "id": "al2",
    "at3d": [
-    200.0,
+    88.89,
     9.0,
     0.0
    ],
@@ -305,7 +305,7 @@
      "tier": "must",
      "at": [
       0,
-      150
+      -150
      ],
      "text": "how to use it",
      "style": {
@@ -344,7 +344,7 @@
      "tier": "must",
      "at": [
       0,
-      -150
+      175
      ],
      "text": "how to live through it",
      "style": {

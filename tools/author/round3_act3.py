@@ -445,7 +445,7 @@ for _i in range(1, _N3):
     _t = _a + (_b - _a)*_i/_N3; _e = camsim.EASE['glide'](_i/_N3)
     key(tgt, round(_t, 3), _aim(_Pd(_t, lambda _x: PAPER), PAPER, _sx + (960 - _sx)*_e, _sy + (540 - _sy)*_e), "linear")
 key(tgt, "@begin.Need:end", PAPER, "linear")
-key(pos, "@hope.long", add(IN_T, [0, 0, -0.3]), "sine"); key(tgt, "@hope.long", PAPER, "sine")
+key(pos, "@hope.By+0.4", add(IN_T, [0, 0, -0.3]), "sine"); key(tgt, "@hope.By+0.4", PAPER, "sine")   # round 17 (r16 review B3: re-keyed onto v6's late 'long', this key fell after the next one and the camera jumped at 95.47 s): the settle after the descent, as 'By then' is said
 # reading the pages: one slow eased move per idea. Each page is read from 6.0 m with the writing line a little below the frame's centre,
 # and the camera eases 0.3-0.4 m closer while the idea is said, so the frame is never frozen and the move ends as the idea does.
 # round 8 (r7 review B1: 98-104 s read as a freeze; 0.4 m of push over 6 s is not seen): the camera reads each idea the way an eye reads
@@ -466,7 +466,7 @@ key(pos, "@predict.word:end", PG(5.6, RD, P1_DY), "sine"); key(tgt, "@predict.wo
 # new design' the camera steps back to 9 m and a metre right, so the desk, the window over the street and the lamp (top right of the room
 # render) frame the title page: the paper is seen lying in a room where people worked, then the camera returns to the writing line on 'Before'
 TTW = [PX + 1.0, PAPER[1] + 0.35, PL_Z + 9.0]; TTWt = [PX + 1.0, PAPER[1] - 0.35, PL_Z]
-key(pos, "@team.team+0.4", PG(5.6, RD, P1_DY), "sine"); key(tgt, "@team.team+0.4", PGT(RD, P1_DY), "sine")   # held until the title page has replaced the line page (r12 text check: the line page's words shrank under 63 px as they faded)
+key(pos, "@team.team+0.4", PG(5.3, 2*RD, P1_DY), "sine"); key(tgt, "@team.team+0.4", PGT(2*RD, P1_DY), "sine")   # round 17 (r16 review B3: 98.8-101.9 s was 3 s of identical frames): the reading truck continues slowly right and in while 'offered a way into the patterns of language' is said   # held until the title page has replaced the line page (r12 text check: the line page's words shrank under 63 px as they faded)
 key(pos, "@team.architecture+0.5", TTW, "sine"); key(tgt, "@team.architecture+0.5", TTWt, "sine")              # up to the title as the title page comes back
 key(pos, "@team:end", add(TTW, [-0.2, 0, -0.3]), "sine"); key(tgt, "@team:end", add(TTWt, [-0.2, 0, 0]), "sine")
 key(pos, "@lookback.It+0.6", PG(6.0, -RD, P1_DY), "sine"); key(tgt, "@lookback.It+0.6", PGT(-RD, P1_DY), "sine")

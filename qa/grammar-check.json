@@ -3,8 +3,6 @@
   "phase electron.current has no why",
   "population electron colour #a9bce2 is not in the palette",
   "population era_old colour #a9bce2 is not in the palette",
-  "camera pos key @hope.understand (93.26 s) comes before the key above it (95.44 s)",
-  "camera target key @hope.understand (93.26 s) comes before the key above it (95.44 s)",
   "a1: pin wr0 enters at a clock time (22.761), not on a spoken word",
   "a1: pin wr1 enters at a clock time (23.081), not on a spoken word",
   "a1: pin wr2 enters at a clock time (23.401), not on a spoken word",
@@ -14,7 +12,8 @@
   "a3: text ? has no why",
   "a3: text ? has no why",
   "a3: text ? has no why",
-  "a3: text ? has no why"
+  "a3: text ? has no why",
+  "a4: pin st5 enters at a clock time (134.372), not on a spoken word"
  ],
  "fast_camera": [
   "from 26.56 s: 1.00/s of its depth, turning 16 deg/s (worst at 27.70 s)",
@@ -86,6 +85,6 @@
   "from 65.47 s: 0.96/s of its depth, turning 26 deg/s (worst at 65.50 s)",
   "from 65.54 s: 0.88/s of its depth, turning 24 deg/s (worst at 65.57 s)",
   "from 65.61 s: 0.82/s of its depth, turning 22 deg/s (worst at 65.63 s)",
-  "from 131.74 s: 1.04/s of its depth, turning 27 deg/s (worst at 132.50 s)"
+  "from 131.74 s: 1.02/s of its depth, turning 27 deg/s (worst at 132.50 s)"
  ]
 }
