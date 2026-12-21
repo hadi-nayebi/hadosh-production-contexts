@@ -425,19 +425,19 @@ def spoken(pairs): return [(w, round(t, 3)) for w, t in pairs]
 YI, YO = 1.10, -0.25
 s = wt
 kids = [
-  glass("w1-in", 0, YI, "must", typed("how far away is the Moon?", s('search', 'search')), "shop 1, a search: the question a person typed, in cream (people's text)", t_out="@search.answer:end+0.7"),
+  glass("w1-in", 0, YI, "must", typed("how far away is the Moon?", s('search', 'search') + 0.35), "shop 1, a search: the question a person typed, in cream (people's text)", t_out="@search.answer:end+0.2"),
   glass("w1-out", 0, YO, "amber", spoken([("About", s('search', 'back')), ("384,400", s('search', 'as')), ("km", s('search', 'written')), ("on", s('search', 'answer')), ("average.", s('search', 'answer') + 0.2)]),
-        "shop 1: the answer is written word by word in amber as the stream arrives (tokens out); Moon's mean distance 384,400 km (NASA)", t_out="@search.answer:end+0.7"),
+        "shop 1: the answer is written word by word in amber as the stream arrives (tokens out); Moon's mean distance 384,400 km (NASA)", t_out="@search.answer:end+0.2"),
 ]
 # window 2: a voice, drawn as a cream waveform (what a person said), then the amber text
 env = [0.30, 0.55, 0.85, 0.70, 0.40, 0.20, 0.60, 0.95, 0.80, 0.50, 0.25, 0.15, 0.45, 0.75, 1.00, 0.65, 0.35, 0.20, 0.55, 0.85, 0.60, 0.30, 0.15, 0.10]
 t0, t1 = s('voice', 'voice'), s('voice', 'becomes')
 bars = [{"type": "rect", "box": [-358 + 30*i, -int(52*e), 16, int(104*e)], "radius": 8, "fill": "#f3e7d3", "in": {"at": round(t0 + (t1 - t0)*i/len(env), 3), "dur": 0.15, "preset": "fade"}} for i, e in enumerate(env)]
-kids.append({"type": "pin", "id": "w2-in", "at3d": [WINS[1][0], round(WINS[1][1] + 0.95, 3), GLASS_Z + 0.1], "scaleWithDepth": REF, "out": {"at": "@voice.text:end+0.8", "dur": "quick"}, "pinned": bars,
+kids.append({"type": "pin", "id": "w2-in", "at3d": [WINS[1][0], round(WINS[1][1] + 0.95, 3), GLASS_Z + 0.1], "scaleWithDepth": REF, "out": {"at": "@voice.text:end+0.45", "dur": "quick"}, "pinned": bars,
   "why": "shop 2, a voice: the spoken words as a cream waveform (24 bars, 720 px), drawn left to right while 'a voice' is said, on the line the person's words take in the other windows; its envelope follows the words below (one cluster per word), not noise"})
 kids.append(glass("w2-out", 1, YO, "amber", spoken([("Running", s('voice', 'text')), ("ten", s('voice', 'text') + 0.18), ("minutes", s('voice', 'text') + 0.36), ("late.", s('voice', 'text') + 0.54)]),
-  "shop 2: the same words as text, in amber", t_out="@voice.text:end+0.8"))
-kids.append(glass("w3-in", 2, 1.15, "must", typed("Residential lease", s('voice', 'long'), 0.2), "shop 3, a long document: names the lease on the desk behind the glass", t_out="@hours:start+0.1"))
+  "shop 2: the same words as text, in amber", t_out="@voice.text:end+0.45"))
+kids.append(glass("w3-in", 2, 1.15, "must", typed("Residential lease", s('voice', 'long') + 0.6, 0.2), "shop 3, a long document: names the lease on the desk behind the glass (round 17 text check: typed from 0.6 s after 'long', when the camera has brought the window wholly inside title-safe)", t_out="@hours:start+0.1"))
 for j, (line, word, dt) in enumerate([("12-month lease", 'summary', 0.0), ("Rent due on the 1st", 'summary', 0.3), ("60 days' notice", 'summary', 0.6)]):
     kids.append(glass("w3-out%d" % j, 2, round(0.45 - 0.49*j, 2), "amber", typed(line, s('voice', word) + dt, 0.035),
       "shop 3: the summary, three one-line terms, written as 'a summary' is said; they are clauses 1, 2 and 5 printed on the lease asset (term, rent day, notice)", t_out="@hours:start+0.1"))

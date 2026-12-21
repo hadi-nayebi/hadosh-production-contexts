@@ -1128,7 +1128,12 @@
       "dur": "std",
       "preset": "fade"
      },
-     "why": "the weights are an illustration (plan/facts.md), so the page says so, in two short lines under the sentence"
+     "why": "the weights are an illustration (plan/facts.md), so the page says so, in two short lines under the sentence",
+     "out": {
+      "at": "@named.The-0.75",
+      "dur": "quick",
+      "why": "round 17 text check: gone before the page pulls back and its 48 px lines shrink below the minimum"
+     }
     },
     {
      "type": "text",
@@ -1146,7 +1151,12 @@
       "dur": "std",
       "preset": "fade"
      },
-     "why": "the weights are an illustration (plan/facts.md), so the page says so, in two short lines under the sentence"
+     "why": "the weights are an illustration (plan/facts.md), so the page says so, in two short lines under the sentence",
+     "out": {
+      "at": "@named.The-0.75",
+      "dur": "quick",
+      "why": "round 17 text check: gone before the page pulls back and its 48 px lines shrink below the minimum"
+     }
     }
    ],
    "why": "S22: 'Try it': typed as it is read and 'dock' written as it is said; then 'change boat to horse': only that word changes, the rest of the line makes room, the arcs move with it, and 'post' is written; it lifts away with its page on 'Tested' (written in ink on the paper's page 3)"

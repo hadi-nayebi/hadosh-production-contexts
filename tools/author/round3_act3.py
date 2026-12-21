@@ -310,7 +310,7 @@ kids.append(ppin("attB", "p3", (xB, YS), [
   arcs_node(layC, bC - xB, C_wts, s('horse', 'horse'), s('horse', 'horse') + 0.01,
             "'Change boat to horse': the arcs are drawn again from the new blank; 'horse' is widest and 'tied' gains (one ties a horse to a post)",
             draw_dur=0.7),
-  *note_nodes((bB - xB + 85)/2, "@dock.dock")],
+  *note_nodes((bB - xB + 85)/2, "@dock.dock", {"at": "@named.The-0.75", "dur": "quick", "why": "round 17 text check: gone before the page pulls back and its 48 px lines shrink below the minimum"})],
   "@named.The-0.4", "S22: 'Try it': typed as it is read and 'dock' written as it is said; then 'change boat to horse': only that word changes, the rest of the line makes room, the arcs move with it, and 'post' is written; it lifts away with its page on 'Tested'"))
 # N30 removed in round 16: the translation-score page went with its line ('Tested on translation, it set new records.' is not in script v6;
 # plan/BEATS-r16.md beat 32: nothing on screen without its words)

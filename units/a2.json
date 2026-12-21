@@ -17,7 +17,7 @@
    ],
    "scaleWithDepth": 8.5,
    "out": {
-    "at": "@search.answer:end+0.7",
+    "at": "@search.answer:end+0.2",
     "dur": "quick"
    },
    "pinned": [
@@ -32,27 +32,27 @@
      "words": [
       {
        "text": "how",
-       "t": 46.302
+       "t": 46.652
       },
       {
        "text": "far",
-       "t": 46.412
+       "t": 46.762
       },
       {
        "text": "away",
-       "t": 46.522
+       "t": 46.872
       },
       {
        "text": "is",
-       "t": 46.632
+       "t": 46.982
       },
       {
        "text": "the",
-       "t": 46.742
+       "t": 47.092
       },
       {
        "text": "Moon?",
-       "t": 46.852
+       "t": 47.202
       }
      ],
      "wrap": 700,
@@ -78,7 +78,7 @@
    ],
    "scaleWithDepth": 8.5,
    "out": {
-    "at": "@search.answer:end+0.7",
+    "at": "@search.answer:end+0.2",
     "dur": "quick"
    },
    "pinned": [
@@ -135,7 +135,7 @@
    ],
    "scaleWithDepth": 8.5,
    "out": {
-    "at": "@voice.text:end+0.8",
+    "at": "@voice.text:end+0.45",
     "dur": "quick"
    },
    "pinned": [
@@ -536,7 +536,7 @@
    ],
    "scaleWithDepth": 8.5,
    "out": {
-    "at": "@voice.text:end+0.8",
+    "at": "@voice.text:end+0.45",
     "dur": "quick"
    },
    "pinned": [
@@ -604,11 +604,11 @@
      "words": [
       {
        "text": "Residential",
-       "t": 50.353
+       "t": 50.953
       },
       {
        "text": "lease",
-       "t": 50.553
+       "t": 51.153
       }
      ],
      "wrap": 700,
@@ -622,7 +622,7 @@
      }
     }
    ],
-   "why": "shop 3, a long document: names the lease on the desk behind the glass (written on the glass: it scales with the window as the camera moves)"
+   "why": "shop 3, a long document: names the lease on the desk behind the glass (round 17 text check: typed from 0.6 s after 'long', when the camera has brought the window wholly inside title-safe) (written on the glass: it scales with the window as the camera moves)"
   },
   {
    "type": "pin",
