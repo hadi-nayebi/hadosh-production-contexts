@@ -9,7 +9,7 @@
    "id": "B021",
    "title": "One more number",
    "unit": "U03",
-   "purpose": "One more number \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "One more number \u2014 final: approved U2 v5 P26 -> U3 v5 P2",
    "motifs": [
     "M01",
     "M06"
@@ -20,7 +20,7 @@
     "on_screen_text": [
      "[8, \u22125]"
     ],
-    "on_screen_text_note": "draft: needs Hadi - read from the cut frames"
+    "on_screen_text_note": "final: as on approved U2 v5 P26 -> U3 v5 P2"
    },
    "words": [
     {
@@ -169,7 +169,7 @@
     "layers": [
      {
       "layer": "coordinate-tags",
-      "why": "the galleon's tag [8] opens and gains a second number, [8, -5]: one more number per word - draft: needs Hadi"
+      "why": "the galleon's tag [8] opens and gains a second number, [8, -5]: one more number per word - final: approved U2 v5 P26 -> U3 v5 P2"
      },
      {
       "layer": "teaching-handoff",
@@ -5500,7 +5500,7 @@
         }
        ]
       },
-      "why": "a dashed column at the galleon's size: every point on it has the same size, any history (B022) Fades out at the B031 lead-in (the word map keeps only the grid, axes and names).",
+      "why": "a dashed column at the galleon's size: every point on it has the same size, any history (B022) Fades out at the B031 lead-in (the word map keeps only the grid, axes and names). | DUP-REMOVAL row 7 (Hadi 21:18/21:20): the solid copy 'size-column-solid' drawn over this dashed column is deleted; the B026 'galleon and yacht joined: same size, different histories' emphasis now sits on this column itself as a brightness dip on the same keys (draw start -> 173.88 fade end). The player cannot change dash to solid on a path, so the emphasis is a darkening of the existing line, not a second line.",
       "tracks": {
        "revealUp": [
         [
@@ -5548,6 +5548,27 @@
          0.0,
          "linear"
         ]
+       ],
+       "brightness": [
+        [
+         169.532817,
+         1.0
+        ],
+        [
+         170.032817,
+         0.45,
+         "smooth"
+        ],
+        [
+         173.149483,
+         0.45,
+         "hold"
+        ],
+        [
+         173.882817,
+         1.0,
+         "smooth"
+        ]
        ]
       },
       "time": [
@@ -5575,7 +5596,7 @@
         }
        ]
       },
-      "why": "the column continues below the line; it fades while the galleon rises and returns when the yacht drops onto it (B022, B024) Fades out at the B031 lead-in (the word map keeps only the grid, axes and names).",
+      "why": "the column continues below the line; it fades while the galleon rises and returns when the yacht drops onto it (B022, B024) Fades out at the B031 lead-in (the word map keeps only the grid, axes and names). | DUP-REMOVAL row 7 (Hadi 21:18/21:20): the solid copy 'size-column-solid' drawn over this dashed column is deleted; the B026 'galleon and yacht joined: same size, different histories' emphasis now sits on this column itself as a brightness dip on the same keys (draw start -> 173.88 fade end). The player cannot change dash to solid on a path, so the emphasis is a darkening of the existing line, not a second line.",
       "tracks": {
        "revealDown": [
         [
@@ -5638,6 +5659,27 @@
          202.51615,
          0.0,
          "linear"
+        ]
+       ],
+       "brightness": [
+        [
+         170.682817,
+         1.0
+        ],
+        [
+         171.182817,
+         0.45,
+         "smooth"
+        ],
+        [
+         173.149483,
+         0.45,
+         "hold"
+        ],
+        [
+         173.882817,
+         1.0,
+         "smooth"
         ]
        ]
       },
@@ -6025,13 +6067,13 @@
       "id": "recent-row",
       "type": "path",
       "box": [
-       512.0,
+       392.0,
        542.7,
-       485.0,
+       605.0,
        8.0
       ],
       "path": {
-       "d": "M 485.00 4.00 L 0.00 4.00",
+       "d": "M 605.00 4.00 L 0.00 4.00",
        "strokes": [
         {
          "color": "rgb(98,107,84)",
@@ -6041,7 +6083,7 @@
         }
        ]
       },
-      "why": "a dashed row joins the yacht and the runabout: the same history, different sizes (B025) Fades out at the B031 lead-in (the word map keeps only the grid, axes and names).",
+      "why": "a dashed row joins the yacht and the runabout: the same history, different sizes (B025) Fades out at the B031 lead-in (the word map keeps only the grid, axes and names). | DUP-REMOVAL row 8 (Hadi 21:18/21:20): 'recent-row-solid' (a solid copy over this row, kept as a faint trace to 201.5) and 'recent-row-extension' (a third segment of the same row) are deleted. This one row now reaches the runabout itself: path extended to x=392, revealLeft holds at the old end (x=512) and runs on to the runabout on the solid copy's draw keys 171.42-172.35, with a brightness dip 171.42-174.15 as the B026 'same history, different sizes' emphasis.",
       "tracks": {
        "revealLeft": [
         [
@@ -6050,6 +6092,16 @@
         ],
         [
          164.149483,
+         0.801653,
+         "linear"
+        ],
+        [
+         171.41615,
+         0.801653,
+         "hold"
+        ],
+        [
+         172.349483,
          1,
          "linear"
         ]
@@ -6089,145 +6141,33 @@
          0.0,
          "linear"
         ]
+       ],
+       "brightness": [
+        [
+         171.41615,
+         1.0
+        ],
+        [
+         171.91615,
+         0.45,
+         "smooth"
+        ],
+        [
+         173.21615,
+         0.45,
+         "hold"
+        ],
+        [
+         174.149483,
+         1.0,
+         "smooth"
+        ]
        ]
       },
       "time": [
        163.332817,
        1000000000.0
       ]
-     },
-     {
-      "id": "size-line",
-      "type": "path",
-      "time": [
-       166.56615,
-       170.11615
-      ],
-      "path": {
-       "d": "M 285.00 489.50 L 1090.00 489.50",
-       "strokes": [
-        {
-         "color": "rgb(98,80,46)",
-         "width": 4,
-         "cap": "butt"
-        }
-       ]
-      },
-      "tracks": {
-       "draw": [
-        [
-         166.582816,
-         0
-        ],
-        [
-         166.61615,
-         0.0335,
-         "linear"
-        ],
-        [
-         166.91615,
-         0.1565,
-         "linear"
-        ],
-        [
-         167.549483,
-         0.5888,
-         "linear"
-        ],
-        [
-         167.582816,
-         0.6186,
-         "linear"
-        ],
-        [
-         167.882816,
-         0.8099,
-         "linear"
-        ],
-        [
-         168.082816,
-         0.8124,
-         "linear"
-        ],
-        [
-         168.21615,
-         0.9615,
-         "linear"
-        ],
-        [
-         168.382816,
-         0.9963,
-         "linear"
-        ],
-        [
-         168.582816,
-         1.0,
-         "linear"
-        ]
-       ],
-       "opacity": [
-        [
-         169.082816,
-         0.999
-        ],
-        [
-         169.149483,
-         0.998,
-         "linear"
-        ],
-        [
-         169.282816,
-         0.932,
-         "linear"
-        ],
-        [
-         169.31615,
-         0.891,
-         "linear"
-        ],
-        [
-         169.41615,
-         0.715,
-         "linear"
-        ],
-        [
-         169.649483,
-         0.377,
-         "linear"
-        ],
-        [
-         169.682816,
-         0.348,
-         "linear"
-        ],
-        [
-         169.71615,
-         0.289,
-         "linear"
-        ],
-        [
-         169.81615,
-         0.174,
-         "linear"
-        ],
-        [
-         169.91615,
-         0.126,
-         "linear"
-        ],
-        [
-         170.049483,
-         0.109,
-         "linear"
-        ],
-        [
-         170.082816,
-         0.0,
-         "linear"
-        ]
-       ]
-      },
-      "why": "\"On the line, we could arrange these boats by size\": the old size line is drawn again over the axis (B026)"
      },
      {
       "id": "runabout-size-ring",
@@ -6294,495 +6234,6 @@
        ]
       },
       "why": "a ring marks where the runabout sits on that line: its size alone (B026)"
-     },
-     {
-      "id": "size-column-solid",
-      "type": "group",
-      "time": [
-       169.51615,
-       173.91615
-      ],
-      "tracks": {
-       "opacity": [
-        [
-         173.149483,
-         0.985
-        ],
-        [
-         173.249483,
-         0.972,
-         "linear"
-        ],
-        [
-         173.282817,
-         0.906,
-         "linear"
-        ],
-        [
-         173.382817,
-         0.785,
-         "linear"
-        ],
-        [
-         173.41615,
-         0.681,
-         "linear"
-        ],
-        [
-         173.51615,
-         0.448,
-         "linear"
-        ],
-        [
-         173.549483,
-         0.338,
-         "linear"
-        ],
-        [
-         173.582817,
-         0.249,
-         "linear"
-        ],
-        [
-         173.682817,
-         0.112,
-         "linear"
-        ],
-        [
-         173.849483,
-         0.002,
-         "linear"
-        ],
-        [
-         173.882817,
-         0.0,
-         "linear"
-        ]
-       ]
-      },
-      "why": "the galleon and the yacht are joined by a solid line: the same size, different histories (B026)",
-      "children": [
-       {
-        "id": "size-column-solid-up",
-        "type": "path",
-        "path": {
-         "d": "M 988.51 489.20 L 961.80 333.00",
-         "strokes": [
-          {
-           "color": "rgb(53,99,70)",
-           "width": 3.5,
-           "cap": "butt"
-          }
-         ]
-        },
-        "tracks": {
-         "draw": [
-          [
-           169.532817,
-           0
-          ],
-          [
-           169.61615,
-           0.1165,
-           "linear"
-          ],
-          [
-           169.682817,
-           0.2125,
-           "linear"
-          ],
-          [
-           169.71615,
-           0.2125,
-           "linear"
-          ],
-          [
-           169.749483,
-           0.2638,
-           "linear"
-          ],
-          [
-           169.81615,
-           0.315,
-           "linear"
-          ],
-          [
-           169.882817,
-           0.4174,
-           "linear"
-          ],
-          [
-           169.91615,
-           0.443,
-           "linear"
-          ],
-          [
-           169.949483,
-           0.5198,
-           "linear"
-          ],
-          [
-           169.982817,
-           0.5198,
-           "linear"
-          ],
-          [
-           170.01615,
-           0.5711,
-           "linear"
-          ],
-          [
-           170.082817,
-           0.6351,
-           "linear"
-          ],
-          [
-           170.11615,
-           0.6735,
-           "linear"
-          ],
-          [
-           170.149483,
-           0.7247,
-           "linear"
-          ],
-          [
-           170.182817,
-           0.7503,
-           "linear"
-          ],
-          [
-           170.21615,
-           0.8015,
-           "linear"
-          ],
-          [
-           170.31615,
-           0.8912,
-           "linear"
-          ],
-          [
-           170.349483,
-           0.9296,
-           "linear"
-          ],
-          [
-           170.41615,
-           0.9808,
-           "linear"
-          ],
-          [
-           170.449483,
-           1.0,
-           "linear"
-          ],
-          [
-           171.01615,
-           1.0,
-           "linear"
-          ]
-         ]
-        },
-        "why": "drawn up from the axis to the galleon"
-       },
-       {
-        "id": "size-column-solid-down",
-        "type": "path",
-        "path": {
-         "d": "M 988.51 489.20 L 997.54 542.00",
-         "strokes": [
-          {
-           "color": "rgb(53,99,70)",
-           "width": 3.5,
-           "cap": "butt"
-          }
-         ]
-        },
-        "tracks": {
-         "draw": [
-          [
-           170.682817,
-           0
-          ],
-          [
-           171.01615,
-           1,
-           "linear"
-          ]
-         ]
-        },
-        "why": "then down from the axis to the yacht (mostly behind the yacht's hull)"
-       }
-      ]
-     },
-     {
-      "id": "recent-row-solid",
-      "type": "path",
-      "time": [
-       171.382817,
-       1000000000.0
-      ],
-      "path": {
-       "d": "M 991.00 546.60 L 392.00 546.60",
-       "strokes": [
-        {
-         "color": "rgb(53,99,70)",
-         "width": 3.5,
-         "cap": "butt"
-        }
-       ]
-      },
-      "tracks": {
-       "draw": [
-        [
-         171.41615,
-         0
-        ],
-        [
-         171.449483,
-         0.0083,
-         "linear"
-        ],
-        [
-         171.482817,
-         0.025,
-         "linear"
-        ],
-        [
-         171.51615,
-         0.0518,
-         "linear"
-        ],
-        [
-         171.549483,
-         0.0701,
-         "linear"
-        ],
-        [
-         171.582817,
-         0.1035,
-         "linear"
-        ],
-        [
-         171.61615,
-         0.1252,
-         "linear"
-        ],
-        [
-         171.71615,
-         0.222,
-         "linear"
-        ],
-        [
-         171.749483,
-         0.2638,
-         "linear"
-        ],
-        [
-         172.049483,
-         0.6144,
-         "linear"
-        ],
-        [
-         172.082817,
-         0.6644,
-         "linear"
-        ],
-        [
-         172.11615,
-         0.6928,
-         "linear"
-        ],
-        [
-         172.21615,
-         0.7997,
-         "linear"
-        ],
-        [
-         172.31615,
-         0.8865,
-         "linear"
-        ],
-        [
-         172.349483,
-         1.0,
-         "linear"
-        ],
-        [
-         172.549483,
-         1.0,
-         "linear"
-        ]
-       ],
-       "opacity": [
-        [
-         173.21615,
-         0.999
-        ],
-        [
-         173.249483,
-         1.0,
-         "linear"
-        ],
-        [
-         173.282817,
-         0.928,
-         "linear"
-        ],
-        [
-         173.349483,
-         0.83,
-         "linear"
-        ],
-        [
-         173.382817,
-         0.797,
-         "linear"
-        ],
-        [
-         173.41615,
-         0.716,
-         "linear"
-        ],
-        [
-         173.549483,
-         0.484,
-         "linear"
-        ],
-        [
-         173.61615,
-         0.386,
-         "linear"
-        ],
-        [
-         173.682817,
-         0.313,
-         "linear"
-        ],
-        [
-         173.81615,
-         0.24,
-         "linear"
-        ],
-        [
-         173.91615,
-         0.223,
-         "linear"
-        ],
-        [
-         174.01615,
-         0.183,
-         "linear"
-        ],
-        [
-         174.149483,
-         0.184,
-         "linear"
-        ],
-        [
-         201.51615,
-         0.184
-        ],
-        [
-         201.682817,
-         0.172,
-         "linear"
-        ],
-        [
-         201.91615,
-         0.119,
-         "linear"
-        ],
-        [
-         202.082817,
-         0.061,
-         "linear"
-        ],
-        [
-         202.249483,
-         0.017,
-         "linear"
-        ],
-        [
-         202.382817,
-         0.004,
-         "linear"
-        ],
-        [
-         202.51615,
-         0.0,
-         "linear"
-        ]
-       ]
-      },
-      "why": "the yacht and the runabout are joined along their row: the same history, different sizes (B026). It fades to a faint trace that stays (the cut keeps it at about a fifth). Fades out at the B031 lead-in (the word map keeps only the grid, axes and names)."
-     },
-     {
-      "id": "recent-row-extension",
-      "type": "path",
-      "time": [
-       173.21615,
-       1000000000.0
-      ],
-      "path": {
-       "d": "M 512.00 546.70 L 392.00 546.70",
-       "strokes": [
-        {
-         "color": "rgb(98,107,84)",
-         "width": 2,
-         "dash": "9.5 5",
-         "cap": "butt"
-        }
-       ]
-      },
-      "tracks": {
-       "opacity": [
-        [
-         173.249483,
-         0
-        ],
-        [
-         173.982817,
-         1,
-         "linear"
-        ],
-        [
-         201.51615,
-         1.0
-        ],
-        [
-         201.682817,
-         0.933,
-         "linear"
-        ],
-        [
-         201.91615,
-         0.649,
-         "linear"
-        ],
-        [
-         202.082817,
-         0.334,
-         "linear"
-        ],
-        [
-         202.249483,
-         0.094,
-         "linear"
-        ],
-        [
-         202.382817,
-         0.021,
-         "linear"
-        ],
-        [
-         202.51615,
-         0.0,
-         "linear"
-        ]
-       ]
-      },
-      "why": "the dashed row now reaches the runabout (it slid left in B026) Fades out at the B031 lead-in (the word map keeps only the grid, axes and names)."
      }
     ]
    },

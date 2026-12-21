@@ -750,6 +750,506 @@
     "why": "B031-B035: the ceramic boats give way to a word map - every vessel word as a chip with a ray from the centre. Its grade: every colour and chip here was read off the review cut at frame 6520, which already carries the stage grade in force there; the node grade undoes that once so the stage grade is not applied twice",
     "children": [
      {
+      "id": "capsules-alike",
+      "type": "group",
+      "time": [
+       204.849483,
+       210.91615
+      ],
+      "why": "\"The canoe and kayak pointed almost the same way\": both rays light up as green capsules (B032)",
+      "children": [
+       {
+        "id": "capsule-canoe",
+        "type": "path",
+        "path": {
+         "d": "M 687.95 489.20 L 505.22 396.09",
+         "strokes": [
+          {
+           "color": "rgb(92,64,30)",
+           "width": 9.5,
+           "cap": "round"
+          },
+          {
+           "color": "rgb(226,188,108)",
+           "width": 6.0,
+           "cap": "round"
+          }
+         ]
+        },
+        "time": [
+         204.849483,
+         1000000000.0
+        ],
+        "tracks": {
+         "draw": [
+          [
+           204.882817,
+           0.0
+          ],
+          [
+           204.91615,
+           0.129,
+           "linear"
+          ],
+          [
+           204.949483,
+           0.173,
+           "linear"
+          ],
+          [
+           204.982817,
+           0.281,
+           "linear"
+          ],
+          [
+           205.049483,
+           0.454,
+           "linear"
+          ],
+          [
+           205.082817,
+           0.54,
+           "linear"
+          ],
+          [
+           205.11615,
+           0.627,
+           "linear"
+          ],
+          [
+           205.149483,
+           0.713,
+           "linear"
+          ],
+          [
+           205.182817,
+           0.8,
+           "linear"
+          ],
+          [
+           205.21615,
+           0.865,
+           "linear"
+          ],
+          [
+           205.249483,
+           0.908,
+           "linear"
+          ],
+          [
+           205.282817,
+           0.951,
+           "linear"
+          ],
+          [
+           205.31615,
+           0.995,
+           "linear"
+          ],
+          [
+           205.349483,
+           1.0,
+           "linear"
+          ]
+         ],
+         "opacity": [
+          [
+           209.349483,
+           1.0
+          ],
+          [
+           209.449483,
+           0.931,
+           "linear"
+          ],
+          [
+           209.549483,
+           0.758,
+           "linear"
+          ],
+          [
+           209.61615,
+           0.585,
+           "linear"
+          ],
+          [
+           209.749483,
+           0.28,
+           "linear"
+          ],
+          [
+           209.782817,
+           0.222,
+           "linear"
+          ],
+          [
+           210.01615,
+           0.0,
+           "smooth"
+          ]
+         ]
+        },
+        "why": "the canoe's ray lights up first | E14 Hadi 20:40 'thicknesses are good but the colour choices are not': highlight = warm brass (existing brass/key-trim palette) over a dark brown edge, replacing olive green; no other colours while adding vessels"
+       },
+       {
+        "id": "capsule-kayak",
+        "type": "path",
+        "path": {
+         "d": "M 687.95 489.20 L 454.14 395.25",
+         "strokes": [
+          {
+           "color": "rgb(92,64,30)",
+           "width": 9.5,
+           "cap": "round"
+          },
+          {
+           "color": "rgb(226,188,108)",
+           "width": 6.0,
+           "cap": "round"
+          }
+         ]
+        },
+        "time": [
+         205.51615,
+         1000000000.0
+        ],
+        "tracks": {
+         "draw": [
+          [
+           205.549483,
+           0.0
+          ],
+          [
+           205.582817,
+           0.125,
+           "linear"
+          ],
+          [
+           205.61615,
+           0.214,
+           "linear"
+          ],
+          [
+           205.649483,
+           0.286,
+           "linear"
+          ],
+          [
+           205.682817,
+           0.393,
+           "linear"
+          ],
+          [
+           205.71615,
+           0.5,
+           "linear"
+          ],
+          [
+           205.749483,
+           0.607,
+           "linear"
+          ],
+          [
+           205.782817,
+           0.679,
+           "linear"
+          ],
+          [
+           205.81615,
+           0.768,
+           "linear"
+          ],
+          [
+           205.849483,
+           0.839,
+           "linear"
+          ],
+          [
+           205.882817,
+           0.911,
+           "linear"
+          ],
+          [
+           205.91615,
+           0.946,
+           "linear"
+          ],
+          [
+           205.949483,
+           0.964,
+           "linear"
+          ],
+          [
+           205.982817,
+           1.0,
+           "linear"
+          ]
+         ],
+         "opacity": [
+          [
+           209.349483,
+           1.0
+          ],
+          [
+           209.449483,
+           0.931,
+           "linear"
+          ],
+          [
+           209.549483,
+           0.758,
+           "linear"
+          ],
+          [
+           209.61615,
+           0.585,
+           "linear"
+          ],
+          [
+           209.749483,
+           0.28,
+           "linear"
+          ],
+          [
+           209.782817,
+           0.222,
+           "linear"
+          ],
+          [
+           210.01615,
+           0.0,
+           "smooth"
+          ]
+         ]
+        },
+        "why": "then the kayak's, almost the same direction | E14 Hadi 20:40 'thicknesses are good but the colour choices are not': highlight = warm brass (existing brass/key-trim palette) over a dark brown edge, replacing olive green; no other colours while adding vessels"
+       }
+      ]
+     },
+     {
+      "id": "capsules-opposite",
+      "type": "group",
+      "time": [
+       210.649483,
+       216.41615
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         215.849483,
+         1.0
+        ],
+        [
+         215.982817,
+         0.805,
+         "linear"
+        ],
+        [
+         216.149483,
+         0.36,
+         "linear"
+        ],
+        [
+         216.31615,
+         0.013,
+         "linear"
+        ],
+        [
+         216.382817,
+         0.0,
+         "linear"
+        ]
+       ]
+      },
+      "why": "\"Now look at the canoe and the hovercraft. Their arrows point almost opposite ways.\" (B032)",
+      "children": [
+       {
+        "id": "capsule-canoe-again",
+        "type": "path",
+        "path": {
+         "d": "M 687.95 489.20 L 505.22 396.09",
+         "strokes": [
+          {
+           "color": "rgb(92,64,30)",
+           "width": 9.5,
+           "cap": "round"
+          },
+          {
+           "color": "rgb(226,188,108)",
+           "width": 6.0,
+           "cap": "round"
+          }
+         ]
+        },
+        "time": [
+         210.649483,
+         1000000000.0
+        ],
+        "tracks": {
+         "draw": [
+          [
+           210.682817,
+           0.0
+          ],
+          [
+           210.71615,
+           0.22,
+           "linear"
+          ],
+          [
+           210.749483,
+           0.288,
+           "linear"
+          ],
+          [
+           210.782817,
+           0.39,
+           "linear"
+          ],
+          [
+           210.81615,
+           0.475,
+           "linear"
+          ],
+          [
+           210.849483,
+           0.559,
+           "linear"
+          ],
+          [
+           210.882817,
+           0.661,
+           "linear"
+          ],
+          [
+           210.91615,
+           0.746,
+           "linear"
+          ],
+          [
+           210.949483,
+           0.814,
+           "linear"
+          ],
+          [
+           210.982817,
+           0.881,
+           "linear"
+          ],
+          [
+           211.01615,
+           0.932,
+           "linear"
+          ],
+          [
+           211.049483,
+           0.966,
+           "linear"
+          ],
+          [
+           211.082817,
+           1.0,
+           "linear"
+          ]
+         ]
+        },
+        "why": "the canoe's ray lights up again | E14 Hadi 20:40 'thicknesses are good but the colour choices are not': highlight = warm brass (existing brass/key-trim palette) over a dark brown edge, replacing olive green; no other colours while adding vessels"
+       },
+       {
+        "id": "capsule-hovercraft",
+        "type": "path",
+        "path": {
+         "d": "M 687.95 489.20 L 919.81 596.84",
+         "strokes": [
+          {
+           "color": "rgb(92,64,30)",
+           "width": 9.5,
+           "cap": "round"
+          },
+          {
+           "color": "rgb(226,188,108)",
+           "width": 6.0,
+           "cap": "round"
+          }
+         ]
+        },
+        "time": [
+         211.249483,
+         1000000000.0
+        ],
+        "tracks": {
+         "draw": [
+          [
+           211.282817,
+           0.0
+          ],
+          [
+           211.31615,
+           0.226,
+           "linear"
+          ],
+          [
+           211.349483,
+           0.302,
+           "linear"
+          ],
+          [
+           211.382817,
+           0.415,
+           "linear"
+          ],
+          [
+           211.41615,
+           0.509,
+           "linear"
+          ],
+          [
+           211.449483,
+           0.604,
+           "linear"
+          ],
+          [
+           211.482817,
+           0.698,
+           "linear"
+          ],
+          [
+           211.51615,
+           0.811,
+           "linear"
+          ],
+          [
+           211.549483,
+           0.887,
+           "linear"
+          ],
+          [
+           211.582817,
+           0.887,
+           "linear"
+          ],
+          [
+           211.61615,
+           0.925,
+           "linear"
+          ],
+          [
+           211.649483,
+           0.962,
+           "linear"
+          ],
+          [
+           211.682817,
+           1.0,
+           "linear"
+          ]
+         ]
+        },
+        "why": "and the hovercraft's, the opposite way | E14 Hadi 20:40 'thicknesses are good but the colour choices are not': highlight = warm brass (existing brass/key-trim palette) over a dark brown edge, replacing olive green; no other colours while adding vessels"
+       }
+      ]
+     },
+     {
       "id": "word-rays",
       "type": "group",
       "why": "every vessel word gets a ray from the centre (B031)",
@@ -1383,18 +1883,18 @@
           "type": "image",
           "asset": "bl-ray-houseboat-head",
           "box": [
-           754.7723,
-           543.4059,
+           758.5823,
+           546.6359,
            360,
            220
           ],
-          "why": "arrowhead just short of the point | U3U4-ARROWS-BL (Hadi 2026-12-20 R-ARROWS-BLENDER/R-CONTINUITY): this part is now a Blender render of the same geometry from the single source u3u4_arrows.py (object family u3-size-arrows/u3u4-boat-rays); tracks unchanged (draw -> revealRight, same keys), look = the approved flat brown stroke. | U3-PERFECT-1430: deliberate head size (HEADS table in u3u4_arrows.py; Hadi 14:07 arrowheads deliberate and visible at phone size); tip unchanged, box/tracks shifted -8.63,-8.15 for the new canvas offset."
+          "why": "arrowhead just short of the point | U3U4-ARROWS-BL (Hadi 2026-12-20 R-ARROWS-BLENDER/R-CONTINUITY): this part is now a Blender render of the same geometry from the single source u3u4_arrows.py (object family u3-size-arrows/u3u4-boat-rays); tracks unchanged (draw -> revealRight, same keys), look = the approved flat brown stroke. | U3-PERFECT-1430: deliberate head size (HEADS table in u3u4_arrows.py; Hadi 14:07 arrowheads deliberate and visible at phone size); tip unchanged, box/tracks shifted -8.63,-8.15 for the new canvas offset. | E14-minors (Hadi 20:40 follow-up, review U3-E14 PASS 84 m1-m4): head +3.81,+3.23 along ray"
          },
          {
           "id": "ray-houseboat-pin",
           "type": "path",
           "path": {
-           "d": "M 778.40 569.00 a 3.60 3.60 0 1 0 7.20 0 a 3.60 3.60 0 1 0 -7.20 0",
+           "d": "M 782.21 572.23 a 3.60 3.60 0 1 0 7.20 0 a 3.60 3.60 0 1 0 -7.20 0",
            "strokes": [
             {
              "color": "rgb(46,80,56)",
@@ -1405,7 +1905,7 @@
             "color": "rgb(46,80,56)"
            }
           },
-          "why": "the word's point: a small dark-green dot"
+          "why": "the word's point: a small dark-green dot | E14-minors (Hadi 20:40 follow-up, review U3-E14 PASS 84 m1-m4): pin at 785.81,572.23"
          }
         ]
        },
@@ -1800,7 +2300,7 @@
          ]
         },
         "path": {
-         "d": "M 782.00 573.00 L 782.00 569.00",
+         "d": "M 785.81 579.00 L 785.81 572.23",
          "strokes": [
           {
            "color": "rgb(88,84,66)",
@@ -1810,7 +2310,7 @@
           }
          ]
         },
-        "why": "a faint dashed leader from the houseboat chip to its point"
+        "why": "a faint dashed leader from the houseboat chip to its point | E14-minors (Hadi 20:40 follow-up, review U3-E14 PASS 84 m1-m4): leader chip->pin"
        },
        {
         "id": "leader-hovercraft",
@@ -1844,506 +2344,6 @@
          ]
         },
         "why": "a faint dashed leader from the hovercraft chip to its point"
-       }
-      ]
-     },
-     {
-      "id": "capsules-alike",
-      "type": "group",
-      "time": [
-       204.849483,
-       210.91615
-      ],
-      "why": "\"The canoe and kayak pointed almost the same way\": both rays light up as green capsules (B032)",
-      "children": [
-       {
-        "id": "capsule-canoe",
-        "type": "path",
-        "path": {
-         "d": "M 687.95 489.20 L 505.22 396.09",
-         "strokes": [
-          {
-           "color": "rgb(92,64,30)",
-           "width": 9.5,
-           "cap": "round"
-          },
-          {
-           "color": "rgb(226,188,108)",
-           "width": 6.0,
-           "cap": "round"
-          }
-         ]
-        },
-        "time": [
-         204.849483,
-         1000000000.0
-        ],
-        "tracks": {
-         "draw": [
-          [
-           204.882817,
-           0.0
-          ],
-          [
-           204.91615,
-           0.129,
-           "linear"
-          ],
-          [
-           204.949483,
-           0.173,
-           "linear"
-          ],
-          [
-           204.982817,
-           0.281,
-           "linear"
-          ],
-          [
-           205.049483,
-           0.454,
-           "linear"
-          ],
-          [
-           205.082817,
-           0.54,
-           "linear"
-          ],
-          [
-           205.11615,
-           0.627,
-           "linear"
-          ],
-          [
-           205.149483,
-           0.713,
-           "linear"
-          ],
-          [
-           205.182817,
-           0.8,
-           "linear"
-          ],
-          [
-           205.21615,
-           0.865,
-           "linear"
-          ],
-          [
-           205.249483,
-           0.908,
-           "linear"
-          ],
-          [
-           205.282817,
-           0.951,
-           "linear"
-          ],
-          [
-           205.31615,
-           0.995,
-           "linear"
-          ],
-          [
-           205.349483,
-           1.0,
-           "linear"
-          ]
-         ],
-         "opacity": [
-          [
-           209.349483,
-           1.0
-          ],
-          [
-           209.449483,
-           0.931,
-           "linear"
-          ],
-          [
-           209.549483,
-           0.758,
-           "linear"
-          ],
-          [
-           209.61615,
-           0.585,
-           "linear"
-          ],
-          [
-           209.749483,
-           0.28,
-           "linear"
-          ],
-          [
-           209.782817,
-           0.222,
-           "linear"
-          ],
-          [
-           210.01615,
-           0.0,
-           "smooth"
-          ]
-         ]
-        },
-        "why": "the canoe's ray lights up first | E14 Hadi 20:40 'thicknesses are good but the colour choices are not': highlight = warm brass (existing brass/key-trim palette) over a dark brown edge, replacing olive green; no other colours while adding vessels"
-       },
-       {
-        "id": "capsule-kayak",
-        "type": "path",
-        "path": {
-         "d": "M 687.95 489.20 L 454.14 395.25",
-         "strokes": [
-          {
-           "color": "rgb(92,64,30)",
-           "width": 9.5,
-           "cap": "round"
-          },
-          {
-           "color": "rgb(226,188,108)",
-           "width": 6.0,
-           "cap": "round"
-          }
-         ]
-        },
-        "time": [
-         205.51615,
-         1000000000.0
-        ],
-        "tracks": {
-         "draw": [
-          [
-           205.549483,
-           0.0
-          ],
-          [
-           205.582817,
-           0.125,
-           "linear"
-          ],
-          [
-           205.61615,
-           0.214,
-           "linear"
-          ],
-          [
-           205.649483,
-           0.286,
-           "linear"
-          ],
-          [
-           205.682817,
-           0.393,
-           "linear"
-          ],
-          [
-           205.71615,
-           0.5,
-           "linear"
-          ],
-          [
-           205.749483,
-           0.607,
-           "linear"
-          ],
-          [
-           205.782817,
-           0.679,
-           "linear"
-          ],
-          [
-           205.81615,
-           0.768,
-           "linear"
-          ],
-          [
-           205.849483,
-           0.839,
-           "linear"
-          ],
-          [
-           205.882817,
-           0.911,
-           "linear"
-          ],
-          [
-           205.91615,
-           0.946,
-           "linear"
-          ],
-          [
-           205.949483,
-           0.964,
-           "linear"
-          ],
-          [
-           205.982817,
-           1.0,
-           "linear"
-          ]
-         ],
-         "opacity": [
-          [
-           209.349483,
-           1.0
-          ],
-          [
-           209.449483,
-           0.931,
-           "linear"
-          ],
-          [
-           209.549483,
-           0.758,
-           "linear"
-          ],
-          [
-           209.61615,
-           0.585,
-           "linear"
-          ],
-          [
-           209.749483,
-           0.28,
-           "linear"
-          ],
-          [
-           209.782817,
-           0.222,
-           "linear"
-          ],
-          [
-           210.01615,
-           0.0,
-           "smooth"
-          ]
-         ]
-        },
-        "why": "then the kayak's, almost the same direction | E14 Hadi 20:40 'thicknesses are good but the colour choices are not': highlight = warm brass (existing brass/key-trim palette) over a dark brown edge, replacing olive green; no other colours while adding vessels"
-       }
-      ]
-     },
-     {
-      "id": "capsules-opposite",
-      "type": "group",
-      "time": [
-       210.649483,
-       216.41615
-      ],
-      "tracks": {
-       "opacity": [
-        [
-         215.849483,
-         1.0
-        ],
-        [
-         215.982817,
-         0.805,
-         "linear"
-        ],
-        [
-         216.149483,
-         0.36,
-         "linear"
-        ],
-        [
-         216.31615,
-         0.013,
-         "linear"
-        ],
-        [
-         216.382817,
-         0.0,
-         "linear"
-        ]
-       ]
-      },
-      "why": "\"Now look at the canoe and the hovercraft. Their arrows point almost opposite ways.\" (B032)",
-      "children": [
-       {
-        "id": "capsule-canoe-again",
-        "type": "path",
-        "path": {
-         "d": "M 687.95 489.20 L 505.22 396.09",
-         "strokes": [
-          {
-           "color": "rgb(92,64,30)",
-           "width": 9.5,
-           "cap": "round"
-          },
-          {
-           "color": "rgb(226,188,108)",
-           "width": 6.0,
-           "cap": "round"
-          }
-         ]
-        },
-        "time": [
-         210.649483,
-         1000000000.0
-        ],
-        "tracks": {
-         "draw": [
-          [
-           210.682817,
-           0.0
-          ],
-          [
-           210.71615,
-           0.22,
-           "linear"
-          ],
-          [
-           210.749483,
-           0.288,
-           "linear"
-          ],
-          [
-           210.782817,
-           0.39,
-           "linear"
-          ],
-          [
-           210.81615,
-           0.475,
-           "linear"
-          ],
-          [
-           210.849483,
-           0.559,
-           "linear"
-          ],
-          [
-           210.882817,
-           0.661,
-           "linear"
-          ],
-          [
-           210.91615,
-           0.746,
-           "linear"
-          ],
-          [
-           210.949483,
-           0.814,
-           "linear"
-          ],
-          [
-           210.982817,
-           0.881,
-           "linear"
-          ],
-          [
-           211.01615,
-           0.932,
-           "linear"
-          ],
-          [
-           211.049483,
-           0.966,
-           "linear"
-          ],
-          [
-           211.082817,
-           1.0,
-           "linear"
-          ]
-         ]
-        },
-        "why": "the canoe's ray lights up again | E14 Hadi 20:40 'thicknesses are good but the colour choices are not': highlight = warm brass (existing brass/key-trim palette) over a dark brown edge, replacing olive green; no other colours while adding vessels"
-       },
-       {
-        "id": "capsule-hovercraft",
-        "type": "path",
-        "path": {
-         "d": "M 687.95 489.20 L 919.81 596.84",
-         "strokes": [
-          {
-           "color": "rgb(92,64,30)",
-           "width": 9.5,
-           "cap": "round"
-          },
-          {
-           "color": "rgb(226,188,108)",
-           "width": 6.0,
-           "cap": "round"
-          }
-         ]
-        },
-        "time": [
-         211.249483,
-         1000000000.0
-        ],
-        "tracks": {
-         "draw": [
-          [
-           211.282817,
-           0.0
-          ],
-          [
-           211.31615,
-           0.226,
-           "linear"
-          ],
-          [
-           211.349483,
-           0.302,
-           "linear"
-          ],
-          [
-           211.382817,
-           0.415,
-           "linear"
-          ],
-          [
-           211.41615,
-           0.509,
-           "linear"
-          ],
-          [
-           211.449483,
-           0.604,
-           "linear"
-          ],
-          [
-           211.482817,
-           0.698,
-           "linear"
-          ],
-          [
-           211.51615,
-           0.811,
-           "linear"
-          ],
-          [
-           211.549483,
-           0.887,
-           "linear"
-          ],
-          [
-           211.582817,
-           0.887,
-           "linear"
-          ],
-          [
-           211.61615,
-           0.925,
-           "linear"
-          ],
-          [
-           211.649483,
-           0.962,
-           "linear"
-          ],
-          [
-           211.682817,
-           1.0,
-           "linear"
-          ]
-         ]
-        },
-        "why": "and the hovercraft's, the opposite way | E14 Hadi 20:40 'thicknesses are good but the colour choices are not': highlight = warm brass (existing brass/key-trim palette) over a dark brown edge, replacing olive green; no other colours while adding vessels"
        }
       ]
      },
@@ -2704,8 +2704,8 @@
         "type": "image",
         "asset": "chip-trireme",
         "box": [
-         709,
-         295,
+         723,
+         288,
          123,
          42
         ],
@@ -2726,7 +2726,7 @@
           ]
          ]
         },
-        "why": "the \"trireme\" word chip. Remade asset (final round 2026-12-10)."
+        "why": "the \"trireme\" word chip. Remade asset (final round 2026-12-10). | E14-minors (Hadi 20:40 follow-up, review U3-E14 PASS 84 m1-m4): clear spacing from longship chip and pin"
        },
        {
         "id": "chip-carrack",
@@ -2734,7 +2734,7 @@
         "asset": "chip-carrack",
         "box": [
          794,
-         257,
+         245,
          121,
          42
         ],
@@ -2755,7 +2755,7 @@
           ]
          ]
         },
-        "why": "the \"carrack\" word chip. Remade asset (final round 2026-12-10)."
+        "why": "the \"carrack\" word chip. Remade asset (final round 2026-12-10). | E14-minors (Hadi 20:40 follow-up, review U3-E14 PASS 84 m1-m4): lifted to keep clear of moved trireme chip"
        },
        {
         "id": "chip-houseboat",
@@ -2763,7 +2763,7 @@
         "asset": "chip-houseboat",
         "box": [
          744,
-         573,
+         579,
          166,
          39
         ],
@@ -2785,7 +2785,7 @@
          ],
          "scale": 1
         },
-        "why": "the \"houseboat\" word chip. Remade asset (final round 2026-12-10).",
+        "why": "the \"houseboat\" word chip. Remade asset (final round 2026-12-10). | E14-minors (Hadi 20:40 follow-up, review U3-E14 PASS 84 m1-m4): chip 6 px lower so the houseboat arrowhead no longer touches it",
         "origin": [
          0.5,
          0.5
@@ -2826,7 +2826,7 @@
         "asset": "chip-houseboat-teal",
         "box": [
          744,
-         573,
+         579,
          166,
          39
         ],
@@ -2878,7 +2878,7 @@
          ],
          "scale": 1
         },
-        "why": "B034: the houseboat chip takes a teal glaze. Remade asset (final round 2026-12-10).",
+        "why": "B034: the houseboat chip takes a teal glaze. Remade asset (final round 2026-12-10). | E14-minors (Hadi 20:40 follow-up, review U3-E14 PASS 84 m1-m4): chip 6 px lower so the houseboat arrowhead no longer touches it",
         "origin": [
          0.5,
          0.5
@@ -3214,7 +3214,7 @@
            42
           ],
           "time": [
-           204.52,
+           203.678878,
            1000000000.0
           ],
           "tracks": {
@@ -3240,7 +3240,7 @@
             ]
            }
           },
-          "why": "the \"speedboat\" word chip. Remade asset (final round 2026-12-10).",
+          "why": "the \"speedboat\" word chip. Remade asset (final round 2026-12-10). | E14-minors (Hadi 20:40 follow-up, review U3-E14 PASS 84 m1-m4): chip time = speedboat-set start so leader and chip fade in together",
           "origin": [
            0.5,
            0.5
@@ -3480,81 +3480,81 @@
          "revealRight": [
           [
            226.31615,
-           0.024306
+           0.025291
           ],
           [
            226.349483,
-           0.087828,
+           0.091388,
            "linear"
           ],
           [
            226.382817,
-           0.113237,
+           0.117827,
            "linear"
           ],
           [
            226.41615,
-           0.125941,
+           0.131046,
            "linear"
           ],
           [
            226.449483,
-           0.15135,
+           0.157485,
            "linear"
           ],
           [
            226.482817,
-           0.176759,
+           0.183924,
            "linear"
           ],
           [
            226.51615,
-           0.202168,
+           0.210363,
            "linear"
           ],
           [
            226.549483,
-           0.227577,
+           0.236802,
            "linear"
           ],
           [
            226.582817,
-           0.240281,
+           0.250021,
            "linear"
           ],
           [
            226.61615,
-           0.26569,
+           0.27646,
            "linear"
           ],
           [
            226.649483,
-           0.291099,
+           0.302899,
            "linear"
           ],
           [
            226.682817,
-           0.291099,
+           0.302899,
            "linear"
           ],
           [
            226.71615,
-           0.329212,
+           0.342557,
            "linear"
           ],
           [
            226.749483,
-           0.341917,
+           0.355777,
            "linear"
           ],
           [
            226.782817,
-           0.341917,
+           0.355777,
            "linear"
           ]
          ]
         },
-        "why": "a soft glow while the pair is introduced, fading later | U3U4-ARROWS-BL (Hadi 2026-12-20 R-ARROWS-BLENDER/R-CONTINUITY): this part is now a Blender render of the same geometry from the single source u3u4_arrows.py (object family u3-size-arrows/u3u4-boat-rays); tracks unchanged (draw -> revealRight, same keys), look = the approved flat brown stroke."
+        "why": "a soft glow while the pair is introduced, fading later | U3U4-ARROWS-BL (Hadi 2026-12-20 R-ARROWS-BLENDER/R-CONTINUITY): this part is now a Blender render of the same geometry from the single source u3u4_arrows.py (object family u3-size-arrows/u3u4-boat-rays); tracks unchanged (draw -> revealRight, same keys), look = the approved flat brown stroke. | E14-minors (Hadi 20:40 follow-up, review U3-E14 PASS 84 m1-m4): reveal x1.04054 for +5 px length"
        },
        {
         "id": "ray-houseboat-teal-core",
@@ -3570,88 +3570,88 @@
          "revealRight": [
           [
            226.31615,
-           0.019444
+           0.020232
           ],
           [
            226.349483,
-           0.077967,
+           0.081128,
            "linear"
           ],
           [
            226.382817,
-           0.101376,
+           0.105486,
            "linear"
           ],
           [
            226.41615,
-           0.11308,
+           0.117664,
            "linear"
           ],
           [
            226.449483,
-           0.136489,
+           0.142022,
            "linear"
           ],
           [
            226.482817,
-           0.159898,
+           0.16638,
            "linear"
           ],
           [
            226.51615,
-           0.183307,
+           0.190738,
            "linear"
           ],
           [
            226.549483,
-           0.206716,
+           0.215096,
            "linear"
           ],
           [
            226.582817,
-           0.21842,
+           0.227274,
            "linear"
           ],
           [
            226.61615,
-           0.241829,
+           0.251632,
            "linear"
           ],
           [
            226.649483,
-           0.265238,
+           0.27599,
            "linear"
           ],
           [
            226.682817,
-           0.265238,
+           0.27599,
            "linear"
           ],
           [
            226.71615,
-           0.300351,
+           0.312526,
            "linear"
           ],
           [
            226.749483,
-           0.312056,
+           0.324706,
            "linear"
           ],
           [
            226.782817,
-           0.312056,
+           0.324706,
            "linear"
           ]
          ]
         },
-        "why": "the coloured ray itself | U3U4-ARROWS-BL (Hadi 2026-12-20 R-ARROWS-BLENDER/R-CONTINUITY): this part is now a Blender render of the same geometry from the single source u3u4_arrows.py (object family u3-size-arrows/u3u4-boat-rays); tracks unchanged (draw -> revealRight, same keys), look = the approved flat brown stroke."
+        "why": "the coloured ray itself | U3U4-ARROWS-BL (Hadi 2026-12-20 R-ARROWS-BLENDER/R-CONTINUITY): this part is now a Blender render of the same geometry from the single source u3u4_arrows.py (object family u3-size-arrows/u3u4-boat-rays); tracks unchanged (draw -> revealRight, same keys), look = the approved flat brown stroke. | E14-minors (Hadi 20:40 follow-up, review U3-E14 PASS 84 m1-m4): reveal x1.04054 for +5 px length"
        },
        {
         "id": "ray-houseboat-teal-ring",
         "type": "image",
         "asset": "bl-ray-houseboat-teal-ring",
         "box": [
-         110.7428,
+         115.7428,
          -12.6,
          360,
          220
@@ -3769,7 +3769,7 @@
           ]
          ]
         },
-        "why": "a ring marks the point | U3U4-ARROWS-BL (Hadi 2026-12-20 R-ARROWS-BLENDER/R-CONTINUITY): this part is now a Blender render of the same geometry from the single source u3u4_arrows.py (object family u3-size-arrows/u3u4-boat-rays); tracks unchanged (draw -> revealRight, same keys), look = the approved flat brown stroke."
+        "why": "a ring marks the point | U3U4-ARROWS-BL (Hadi 2026-12-20 R-ARROWS-BLENDER/R-CONTINUITY): this part is now a Blender render of the same geometry from the single source u3u4_arrows.py (object family u3-size-arrows/u3u4-boat-rays); tracks unchanged (draw -> revealRight, same keys), look = the approved flat brown stroke. | E14-minors (Hadi 20:40 follow-up, review U3-E14 PASS 84 m1-m4): +5 px length"
        },
        {
         "id": "ray-houseboat-teal-head",
@@ -3793,12 +3793,12 @@
           ],
           [
            227.61615,
-           92.44,
+           97.44,
            "smooth"
           ]
          ]
         },
-        "why": "its arrowhead runs out along the ray and settles at the tip | U3U4-ARROWS-BL (Hadi 2026-12-20 R-ARROWS-BLENDER/R-CONTINUITY): this part is now a Blender render of the same geometry from the single source u3u4_arrows.py (object family u3-size-arrows/u3u4-boat-rays); tracks unchanged (draw -> revealRight, same keys), look = the approved flat brown stroke. | U3-PERFECT-1430: deliberate head size (HEADS table in u3u4_arrows.py; Hadi 14:07 arrowheads deliberate and visible at phone size); tip unchanged, box/tracks shifted -9.00,-3.90 for the new canvas offset."
+        "why": "its arrowhead runs out along the ray and settles at the tip | U3U4-ARROWS-BL (Hadi 2026-12-20 R-ARROWS-BLENDER/R-CONTINUITY): this part is now a Blender render of the same geometry from the single source u3u4_arrows.py (object family u3-size-arrows/u3u4-boat-rays); tracks unchanged (draw -> revealRight, same keys), look = the approved flat brown stroke. | U3-PERFECT-1430: deliberate head size (HEADS table in u3u4_arrows.py; Hadi 14:07 arrowheads deliberate and visible at phone size); tip unchanged, box/tracks shifted -9.00,-3.90 for the new canvas offset. | E14-minors (Hadi 20:40 follow-up, review U3-E14 PASS 84 m1-m4): +5 px length"
        }
       ]
      },
@@ -4901,7 +4901,7 @@
         "id": "guide-houseboat",
         "type": "path",
         "path": {
-         "d": "M 783 494 L 783 569",
+         "d": "M 787 494 L 787 572",
          "strokes": [
           {
            "color": "rgb(78,98,78)",
@@ -4974,13 +4974,13 @@
           ]
          ]
         },
-        "why": "and to the houseboat's"
+        "why": "and to the houseboat's | E14-minors (Hadi 20:40 follow-up, review U3-E14 PASS 84 m1-m4): follows moved houseboat point"
        },
        {
         "id": "guide-across",
         "type": "path",
         "path": {
-         "d": "M 694 569 L 785 569",
+         "d": "M 694 572 L 789 572",
          "strokes": [
           {
            "color": "rgb(78,98,78)",
@@ -5023,7 +5023,7 @@
           ]
          ]
         },
-        "why": "across to the history axis"
+        "why": "across to the history axis | E14-minors (Hadi 20:40 follow-up, review U3-E14 PASS 84 m1-m4): follows moved houseboat point"
        }
       ]
      }

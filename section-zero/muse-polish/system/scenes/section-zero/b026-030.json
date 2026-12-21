@@ -32,19 +32,18 @@
      },
      {
       "layer": "two-numbers",
-      "why": "'on the line': the size line is drawn again and a ring marks the runabout's size",
+      "why": "'on the line': a ring marks the runabout's size on the existing size axis",
       "props": [
-       "plane-marks/size-line",
        "plane-marks/runabout-size-ring"
       ]
      },
      {
       "layer": "two-numbers",
-      "why": "'on the plane': galleon and yacht joined by a solid column (same size), yacht and runabout by a solid row (same history)",
+      "why": "'on the plane': the galleon-yacht dashed column darkens in place (same size), the yacht row extends to the runabout and darkens (same history)",
       "props": [
-       "plane-marks/size-column-solid",
-       "plane-marks/recent-row-solid",
-       "plane-marks/recent-row-extension"
+       "plane-marks/size-column-up",
+       "plane-marks/size-column-down",
+       "plane-marks/recent-row"
       ]
      }
     ],
@@ -74,7 +73,7 @@
    "id": "B027",
    "title": "Draw from one center",
    "unit": "U03",
-   "purpose": "Draw from one center \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Draw from one center \u2014 final: approved U3 v5 P11-P13",
    "motifs": [
     "M04",
     "M07"
@@ -94,7 +93,7 @@
     "layers": [
      {
       "layer": "two-numbers",
-      "why": "an arrow is drawn from the centre to each boat: galleon, yacht, runabout - draft: needs Hadi",
+      "why": "an arrow is drawn from the centre to each boat: galleon, yacht, runabout - final: approved U3 v5 P11-P13",
       "props": [
        "arrows/arrow-galleon",
        "arrows/arrow-yacht",
