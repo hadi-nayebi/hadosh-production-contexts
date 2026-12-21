@@ -65,7 +65,14 @@
      ],
      "keep_legacy_picture": true,
      "keep_reason": "Legacy picture compared with U3 v5 P20 (seven tags) and P21 (twelve, B032). P5 fix for verdict U3-B031-R4 FAIL: (1) B030 pair-loop (pulses/pair-ellipse, b026-030), dashed size/history drops (comp-canoe/kayak-size/history, bar-pair-size/history) and thick arrows (arrow-*) now fade out with the boat models, src214.139-215.139 (their T_v212.006-213.006; they were authored a clock late and persisted through B031); (2) coracle/longship arrivals shifted -0.45 s so the longship tag is fully legible by mid-beat and the P20 seven-tag keyframe holds clean to the beat end; (3) trireme, carrack, speedboat, houseboat, hovercraft arrivals held to B032 start (T_w204.36-204.90, complete before the 'canoe' word), so B031 ends on clean P20 and B032 opens on the twelve-tag P21 fan. No new assets; existing chip/ray assets reused (image kind, flat tags seen from one camera).",
-     "keep_panels": "U3 v5 P20"
+     "keep_panels": "U3 v5 P20",
+     "shot": {
+      "rig": "inventory",
+      "at_s": 0.0,
+      "duration_s": 2.687,
+      "from": "plane",
+      "to": "plane"
+     }
     },
     "audio": {
      "voice": "clean voice-only file(s), one per line: assets/voice/lines/B031_add-more-vessel-words.wav",
@@ -78,10 +85,6 @@
     },
     "status": "built in system (batch 7, section-zero-b001-035.json; awaiting Hadi review)",
     "timing": {
-     "src": [
-      214.26415,
-      216.95115
-     ],
      "follow": {
       "clip_id": "voice-031",
       "tail_s": 0.851658
@@ -106,7 +109,44 @@
        "previous": null
       },
       "voices_why": "Hadi 2026-12-11 02:32: iterated part plays Ravi until final clone swap",
-      "at": 0.045342
+      "at": 0.045342,
+      "markers": [
+       {
+        "id": "B031.w01",
+        "word": "Let’s",
+        "offset_s": 0.0
+       },
+       {
+        "id": "B031.w02",
+        "word": "add",
+        "offset_s": 0.28
+       },
+       {
+        "id": "B031.w03",
+        "word": "a",
+        "offset_s": 0.5
+       },
+       {
+        "id": "B031.w04",
+        "word": "few",
+        "offset_s": 0.64
+       },
+       {
+        "id": "B031.w05",
+        "word": "more",
+        "offset_s": 0.82
+       },
+       {
+        "id": "B031.w06",
+        "word": "vessel",
+        "offset_s": 1.18
+       },
+       {
+        "id": "B031.w07",
+        "word": "words.",
+        "offset_s": 1.46
+       }
+      ]
      }
     ]
    },
@@ -137,7 +177,14 @@
      ],
      "keep_legacy_picture": true,
      "keep_panels": "U3 v5 P21-P22",
-     "keep_reason": "D97 V2 (FIX-V2). Legacy picture compared with U3 v5 P21 (twelve tags fan, kayak+canoe lines glow green) and P22 (wedge clears, green bar canoe->centre->hovercraft lit through 'Yet both are boats'). The copy that RENDERS is this fragment: in-film-7 capsules-alike / capsules-opposite (the B032 canoe chip pulse was removed by U3-PULSE-AUDIT 21:40). Computed through contentTime + film clock (-2.133333) + held-after-two-numbers clock (-10.49): capsule-canoe draws from beat-local 0.55, capsule-kayak 1.22, capsule-canoe-again 6.35, capsule-hovercraft 6.95 vs words canoe 0.62 / kayak 0.94 / canoe 6.155 / hovercraft 7.015 - all inside the voice (lead 0.57 already included because the fragment word table is beat-local). The lead-less copy (pulse at 0.15/1.353 = take-local t0) was the descriptive compartment unit-03.json B032 layers word-tags-twelve / canoe-hovercraft-bar; fixed there (+lead_s 0.57 -> 0.72 / 1.923, lead_s unchanged). G6 frames checked by eye against P21/P22 by W7. P5 (U3-B031-R4): the five P21 tags (trireme, carrack, speedboat, houseboat, hovercraft) now arrive in the first ~0.6 s of this beat, completing the twelve-tag fan before the 'canoe' word and its capsule draw."
+     "keep_reason": "D97 V2 (FIX-V2). Legacy picture compared with U3 v5 P21 (twelve tags fan, kayak+canoe lines glow green) and P22 (wedge clears, green bar canoe->centre->hovercraft lit through 'Yet both are boats'). The copy that RENDERS is this fragment: in-film-7 capsules-alike / capsules-opposite (the B032 canoe chip pulse was removed by U3-PULSE-AUDIT 21:40). Computed through contentTime + film clock (-2.133333) + held-after-two-numbers clock (-10.49): capsule-canoe draws from beat-local 0.55, capsule-kayak 1.22, capsule-canoe-again 6.35, capsule-hovercraft 6.95 vs words canoe 0.62 / kayak 0.94 / canoe 6.155 / hovercraft 7.015 - all inside the voice (lead 0.57 already included because the fragment word table is beat-local). The lead-less copy (pulse at 0.15/1.353 = take-local t0) was the descriptive compartment unit-03.json B032 layers word-tags-twelve / canoe-hovercraft-bar; fixed there (+lead_s 0.57 -> 0.72 / 1.923, lead_s unchanged). G6 frames checked by eye against P21/P22 by W7. P5 (U3-B031-R4): the five P21 tags (trireme, carrack, speedboat, houseboat, hovercraft) now arrive in the first ~0.6 s of this beat, completing the twelve-tag fan before the 'canoe' word and its capsule draw.",
+     "shot": {
+      "rig": "inventory",
+      "at_s": 2.687,
+      "duration_s": 11.233,
+      "from": "plane",
+      "to": "plane"
+     }
     },
     "audio": {
      "voice": "clean voice-only file(s), one per line: assets/voice/lines/B032-01_voice.wav, assets/voice/lines/B032-02_voice.wav, assets/voice/lines/B032-03_voice.wav, assets/voice/lines/B032-04_voice.wav, assets/voice/lines/B032-05_voice.wav",
@@ -154,10 +201,6 @@
     },
     "status": "built in system (batch 7, section-zero-b001-035.json; awaiting Hadi review)",
     "timing": {
-     "src": [
-      216.95115,
-      228.18415
-     ],
      "pause_after_s": 0.648,
      "follow": {
       "clip_id": "voice-b032-05",
@@ -190,47 +233,74 @@
        {
         "id": "B032.w01",
         "word": "The",
-        "offset_s": 0.0
+        "offset_s": 0.0,
+        "take_offsets_s": {
+         "ravi-b032-01": 0.0
+        }
        },
        {
         "id": "B032.w02",
         "word": "canoe",
-        "offset_s": 0.05
+        "offset_s": 0.05,
+        "take_offsets_s": {
+         "ravi-b032-01": 0.26
+        }
        },
        {
         "id": "B032.w03",
         "word": "and",
-        "offset_s": 0.19
+        "offset_s": 0.19,
+        "take_offsets_s": {
+         "ravi-b032-01": 0.54
+        }
        },
        {
         "id": "B032.w04",
         "word": "kayak",
-        "offset_s": 0.37
+        "offset_s": 0.37,
+        "take_offsets_s": {
+         "ravi-b032-01": 0.66
+        }
        },
        {
         "id": "B032.w05",
         "word": "pointed",
-        "offset_s": 0.71
+        "offset_s": 0.71,
+        "take_offsets_s": {
+         "ravi-b032-01": 1.06
+        }
        },
        {
         "id": "B032.w06",
         "word": "almost",
-        "offset_s": 0.91
+        "offset_s": 0.91,
+        "take_offsets_s": {
+         "ravi-b032-01": 1.64
+        }
        },
        {
         "id": "B032.w07",
         "word": "the",
-        "offset_s": 1.25
+        "offset_s": 1.25,
+        "take_offsets_s": {
+         "ravi-b032-01": 2.0
+        }
        },
        {
         "id": "B032.w08",
         "word": "same",
-        "offset_s": 1.41
+        "offset_s": 1.41,
+        "take_offsets_s": {
+         "ravi-b032-01": 2.12
+        }
        },
        {
         "id": "B032.w09",
         "word": "way.",
-        "offset_s": 1.61
+        "offset_s": 1.61,
+        "take_offsets_s": {
+         "ravi-b032-01": 2.38
+        }
        }
       ]
      },
@@ -260,47 +330,74 @@
        {
         "id": "B032.w10",
         "word": "Their",
-        "offset_s": 0.0
+        "offset_s": 0.0,
+        "take_offsets_s": {
+         "ravi-b032-02": 0.0
+        }
        },
        {
         "id": "B032.w11",
         "word": "direction",
-        "offset_s": 0.05
+        "offset_s": 0.05,
+        "take_offsets_s": {
+         "ravi-b032-02": 0.3
+        }
        },
        {
         "id": "B032.w12",
         "word": "gave",
-        "offset_s": 0.25
+        "offset_s": 0.25,
+        "take_offsets_s": {
+         "ravi-b032-02": 0.92
+        }
        },
        {
         "id": "B032.w13",
         "word": "us",
-        "offset_s": 0.71
+        "offset_s": 0.71,
+        "take_offsets_s": {
+         "ravi-b032-02": 1.14
+        }
        },
        {
         "id": "B032.w14",
         "word": "a",
-        "offset_s": 0.91
+        "offset_s": 0.91,
+        "take_offsets_s": {
+         "ravi-b032-02": 1.26
+        }
        },
        {
         "id": "B032.w15",
         "word": "clue",
-        "offset_s": 0.99
+        "offset_s": 0.99,
+        "take_offsets_s": {
+         "ravi-b032-02": 1.4
+        }
        },
        {
         "id": "B032.w16",
         "word": "to",
-        "offset_s": 1.19
+        "offset_s": 1.19,
+        "take_offsets_s": {
+         "ravi-b032-02": 1.76
+        }
        },
        {
         "id": "B032.w17",
         "word": "their",
-        "offset_s": 1.41
+        "offset_s": 1.41,
+        "take_offsets_s": {
+         "ravi-b032-02": 1.88
+        }
        },
        {
         "id": "B032.w18",
         "word": "meaning.",
-        "offset_s": 1.53
+        "offset_s": 1.53,
+        "take_offsets_s": {
+         "ravi-b032-02": 2.06
+        }
        }
       ]
      },
@@ -330,42 +427,66 @@
        {
         "id": "B032.w19",
         "word": "Now",
-        "offset_s": 0.0
+        "offset_s": 0.0,
+        "take_offsets_s": {
+         "ravi-b032-03": 0.0
+        }
        },
        {
         "id": "B032.w20",
         "word": "look",
-        "offset_s": 0.06
+        "offset_s": 0.06,
+        "take_offsets_s": {
+         "ravi-b032-03": 0.43
+        }
        },
        {
         "id": "B032.w21",
         "word": "at",
-        "offset_s": 0.24
+        "offset_s": 0.24,
+        "take_offsets_s": {
+         "ravi-b032-03": 0.57
+        }
        },
        {
         "id": "B032.w22",
         "word": "the",
-        "offset_s": 0.34
+        "offset_s": 0.34,
+        "take_offsets_s": {
+         "ravi-b032-03": 0.65
+        }
        },
        {
         "id": "B032.w23",
         "word": "canoe",
-        "offset_s": 0.44
+        "offset_s": 0.44,
+        "take_offsets_s": {
+         "ravi-b032-03": 0.75
+        }
        },
        {
         "id": "B032.w24",
         "word": "and",
-        "offset_s": 0.74
+        "offset_s": 0.74,
+        "take_offsets_s": {
+         "ravi-b032-03": 1.35
+        }
        },
        {
         "id": "B032.w25",
         "word": "the",
-        "offset_s": 1.2
+        "offset_s": 1.2,
+        "take_offsets_s": {
+         "ravi-b032-03": 1.53
+        }
        },
        {
         "id": "B032.w26",
         "word": "hovercraft.",
-        "offset_s": 1.3
+        "offset_s": 1.3,
+        "take_offsets_s": {
+         "ravi-b032-03": 1.63
+        }
        }
       ]
      },
@@ -395,32 +516,50 @@
        {
         "id": "B032.w27",
         "word": "Their",
-        "offset_s": 0.0
+        "offset_s": 0.0,
+        "take_offsets_s": {
+         "ravi-b032-04": 0.0
+        }
        },
        {
         "id": "B032.w28",
         "word": "arrows",
-        "offset_s": 0.07
+        "offset_s": 0.07,
+        "take_offsets_s": {
+         "ravi-b032-04": 0.37
+        }
        },
        {
         "id": "B032.w29",
         "word": "point",
-        "offset_s": 0.35
+        "offset_s": 0.35,
+        "take_offsets_s": {
+         "ravi-b032-04": 0.65
+        }
        },
        {
         "id": "B032.w30",
         "word": "almost",
-        "offset_s": 0.69
+        "offset_s": 0.69,
+        "take_offsets_s": {
+         "ravi-b032-04": 1.03
+        }
        },
        {
         "id": "B032.w31",
         "word": "opposite",
-        "offset_s": 1.01
+        "offset_s": 1.01,
+        "take_offsets_s": {
+         "ravi-b032-04": 1.47
+        }
        },
        {
         "id": "B032.w32",
         "word": "ways.",
-        "offset_s": 1.41
+        "offset_s": 1.41,
+        "take_offsets_s": {
+         "ravi-b032-04": 1.83
+        }
        }
       ]
      },
@@ -503,7 +642,14 @@
      ],
      "keep_legacy_picture": true,
      "keep_reason": "Legacy picture compared with U3 v5 P24-P25 (approved PDF panels are frames of our own player, VISUAL_NARRATION appendix): shutter snaps, small photo thumbnail of the fan pins top-left over the book; full twelve-tag fan stays on the tray and holds still through the question. Kept: no TARGET item for this beat in the approved panel text; G6 frames in hidden_files/video_build/evidence/B033/ (G6 start+0.3 / mid / end-0.3) checked by eye against the panel by W7 before landing.",
-     "keep_panels": "U3 v5 P24-P25"
+     "keep_panels": "U3 v5 P24-P25",
+     "shot": {
+      "rig": "inventory",
+      "at_s": 13.92,
+      "duration_s": 9.867,
+      "from": "plane",
+      "to": "plane"
+     }
     },
     "audio": {
      "voice": "clean voice-only file(s), one per line: assets/audio/voice/placeholder-ravi/B033-01_voice.wav (Ravi placeholder until Hadi clone m-muse-013), assets/voice/lines/B033-02_voice.wav, assets/voice/lines/B033b_back-to-the-tray.wav (B032-05 tail overlaps the beat start)",
@@ -520,10 +666,6 @@
     },
     "status": "built in system (batch 7, section-zero-b001-035.json; awaiting Hadi review)",
     "timing": {
-     "src": [
-      228.18415,
-      238.05115
-     ],
      "follow": {
       "clip_id": "voice-033b",
       "tail_s": 1.049158
@@ -541,7 +683,39 @@
        "ravi": "line-b033-01-ravi",
        "previous": null
       },
-      "at": 1.202
+      "at": 1.202,
+      "markers": [
+       {
+        "id": "B033.w01",
+        "word": "Let's",
+        "offset_s": 0.0
+       },
+       {
+        "id": "B033.w02",
+        "word": "keep",
+        "offset_s": 0.31
+       },
+       {
+        "id": "B033.w03",
+        "word": "that",
+        "offset_s": 0.51
+       },
+       {
+        "id": "B033.w04",
+        "word": "picture",
+        "offset_s": 0.69
+       },
+       {
+        "id": "B033.w05",
+        "word": "for",
+        "offset_s": 0.99
+       },
+       {
+        "id": "B033.w06",
+        "word": "later.",
+        "offset_s": 1.35
+       }
+      ]
      },
      {
       "id": "voice-b033-02",
@@ -556,7 +730,49 @@
        "ravi": "ravi-b033-02",
        "previous": null
       },
-      "at": 3.444
+      "at": 3.444,
+      "markers": [
+       {
+        "id": "B033.w07",
+        "word": "Now,",
+        "offset_s": 0.0,
+        "take_offsets_s": {
+         "ravi-b033-02": 0.0
+        }
+       },
+       {
+        "id": "B033.w08",
+        "word": "back",
+        "offset_s": 0.56,
+        "take_offsets_s": {
+         "ravi-b033-02": 0.41
+        }
+       },
+       {
+        "id": "B033.w09",
+        "word": "to",
+        "offset_s": 0.76,
+        "take_offsets_s": {
+         "ravi-b033-02": 0.63
+        }
+       },
+       {
+        "id": "B033.w10",
+        "word": "the",
+        "offset_s": 0.88,
+        "take_offsets_s": {
+         "ravi-b033-02": 0.77
+        }
+       },
+       {
+        "id": "B033.w11",
+        "word": "tray.",
+        "offset_s": 1.0,
+        "take_offsets_s": {
+         "ravi-b033-02": 0.91
+        }
+       }
+      ]
      },
      {
       "id": "sfx-shutter-b033",
@@ -581,7 +797,97 @@
        },
        "previous": null
       },
-      "at": 5.367842
+      "at": 5.367842,
+      "markers": [
+       {
+        "id": "B033.w12",
+        "word": "Can",
+        "offset_s": 0.0,
+        "take_offsets_s": {
+         "ravi-b033b": 0.0
+        }
+       },
+       {
+        "id": "B033.w13",
+        "word": "you",
+        "offset_s": 0.16,
+        "take_offsets_s": {
+         "ravi-b033b": 0.15
+        }
+       },
+       {
+        "id": "B033.w14",
+        "word": "spot",
+        "offset_s": 0.32,
+        "take_offsets_s": {
+         "ravi-b033b": 0.45
+        }
+       },
+       {
+        "id": "B033.w15",
+        "word": "another",
+        "offset_s": 0.64,
+        "take_offsets_s": {
+         "ravi-b033b": 0.81
+        }
+       },
+       {
+        "id": "B033.w16",
+        "word": "pair",
+        "offset_s": 1.0,
+        "take_offsets_s": {
+         "ravi-b033b": 1.13
+        }
+       },
+       {
+        "id": "B033.w17",
+        "word": "whose",
+        "offset_s": 1.3,
+        "take_offsets_s": {
+         "ravi-b033b": 1.45
+        }
+       },
+       {
+        "id": "B033.w18",
+        "word": "arrows",
+        "offset_s": 1.6,
+        "take_offsets_s": {
+         "ravi-b033b": 1.81
+        }
+       },
+       {
+        "id": "B033.w19",
+        "word": "point",
+        "offset_s": 1.94,
+        "take_offsets_s": {
+         "ravi-b033b": 2.09
+        }
+       },
+       {
+        "id": "B033.w20",
+        "word": "in",
+        "offset_s": 2.26,
+        "take_offsets_s": {
+         "ravi-b033b": 2.37
+        }
+       },
+       {
+        "id": "B033.w21",
+        "word": "similar",
+        "offset_s": 2.4,
+        "take_offsets_s": {
+         "ravi-b033b": 2.65
+        }
+       },
+       {
+        "id": "B033.w22",
+        "word": "directions?",
+        "offset_s": 2.78,
+        "take_offsets_s": {
+         "ravi-b033b": 2.93
+        }
+       }
+      ]
      }
     ]
    }

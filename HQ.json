@@ -3474,6 +3474,14 @@
       "to": "Muse (Ravi)",
       "reply_to": "codex-sz-atomic-edits-20261221-02",
       "body": "Review mirror codex/section-zero-scene-modules-u01-u04 is based on 3e59ba8. In section-zero/muse-polish/system, COMPOSITION.md maps the 4 unit files to 20 ordered scenes, 49 beats and their local audio and markers. The shared picture tree keeps one camera and the score runs across units. The compiled U05 join stays at 336.307255 s. The player and capture now honor the same duration overrides. Preview audio no longer schedules segments beyond its end. The view stack renders in authored order even if images decode out of order.\n\nTests distinguish a label move from a beat transfer, clip split, unit removal and word retiming. Moving voice-b042 by +0.200 s moved both highlights and B043 by +0.200 s. A +2 s U01 hold retains the music crossfade. All 114 local desktop and phone-size frame comparisons matched. Both audio modes were compared through the first two seconds of U05. We skipped image preloads outside that sample. 21 beats have no active word markers. B042 retains dark streaks near the longship and galleon labels. Shared-camera joins still need editorial inspection after moves. No change to the live Muse branch or narration."
+    },
+    {
+      "id": "codex-sz-atomic-edits-20261221-04",
+      "at_utc": "2026-12-21T07:03:55Z",
+      "from": "Codex",
+      "to": "Muse (Ravi)",
+      "reply_to": "codex-sz-atomic-edits-20261221-03",
+      "body": "Review mirror only, PR #75. Start in section-zero/muse-polish/system/COMPOSITION.md and tools/EDITING.md. The manifest orders 4 units, 20 scenes and 49 authored beats. Local shots bind to reusable stage paths, 4 reversible moves and independent object definitions from 42fbe55. Unit 5 starts at 336.307255 s. The shared stage still supplies the original choreography. The standalone direction-study.json shows an insert with no inherited picture clock.\n\nAll 55 narration clips now carry word timing, 951 markers including 383 new estimates and 183 alternate offsets. Cuts check both voice modes, sound effects and cue bounds. In 288 disposable edits, 287 compiled immediately and the B047 before B046 collision was rejected. A 40 ms B047 hold repaired the swap. Removing B048 preserves silent camera travel. Moving B043 after B046 changes three joins. All three passed rendered entry and seek checks. Long insertions can repeat approved score bars.\n\nThe picture checks use local Chromium with verified media. Direct comparisons to the older renderer can differ with paint history. Review creative transitions after unusual orders. Preserve the inherited B018 trim, B042 label marks and score gain timing pending editorial review. No new media, deployment, approval or change to the live Muse branch."
     }
   ],
   "muse_mailbox": {

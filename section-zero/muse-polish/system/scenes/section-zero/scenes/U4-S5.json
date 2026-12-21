@@ -31,7 +31,14 @@
      ],
      "nodes": [],
      "keep_legacy_picture": true,
-     "keep_reason": "U4-FIX-0450 (Hadi 2026-12-20 04:04-04:12): B048-REBUILD plate + four image swaps (hard 0.01 s cuts) + unasked settle zoom removed; Hadi 04:12:52 wants one continuous move from the grid table to the computer screen"
+     "keep_reason": "U4-FIX-0450 (Hadi 2026-12-20 04:04-04:12): B048-REBUILD plate + four image swaps (hard 0.01 s cuts) + unasked settle zoom removed; Hadi 04:12:52 wants one continuous move from the grid table to the computer screen",
+     "shot": {
+      "rig": "screen-entry",
+      "at_s": 0.0,
+      "duration_s": 4.039125,
+      "from": "table",
+      "to": "screen"
+     }
     },
     "skeleton": {
      "job": "SKEL-B048",
@@ -42,10 +49,6 @@
      "built": "2026-12-19 W1 VIDEO BUILD: beat container from plans/context/units/unit-04-APPROVED-v7.pdf; see visual.nodes why/src"
     },
     "timing": {
-     "src": [
-      320.957463,
-      324.996588
-     ],
      "follow": {
       "clip_id": "voice-b048",
       "tail_s": 0.409125
@@ -63,7 +66,69 @@
        "ravi": "ravi-b048",
        "previous": null
       },
-      "at": 0.25
+      "at": 0.25,
+      "markers": [
+       {
+        "id": "B048.w01",
+        "word": "Let’s",
+        "offset_s": 0.0
+       },
+       {
+        "id": "B048.w02",
+        "word": "step",
+        "offset_s": 0.38
+       },
+       {
+        "id": "B048.w03",
+        "word": "inside",
+        "offset_s": 0.7
+       },
+       {
+        "id": "B048.w04",
+        "word": "the",
+        "offset_s": 1.18
+       },
+       {
+        "id": "B048.w05",
+        "word": "computer",
+        "offset_s": 1.3
+       },
+       {
+        "id": "B048.w06",
+        "word": "and",
+        "offset_s": 1.86
+       },
+       {
+        "id": "B048.w07",
+        "word": "look",
+        "offset_s": 2.12
+       },
+       {
+        "id": "B048.w08",
+        "word": "at",
+        "offset_s": 2.28
+       },
+       {
+        "id": "B048.w09",
+        "word": "our",
+        "offset_s": 2.34
+       },
+       {
+        "id": "B048.w10",
+        "word": "map",
+        "offset_s": 2.46
+       },
+       {
+        "id": "B048.w11",
+        "word": "another",
+        "offset_s": 2.82
+       },
+       {
+        "id": "B048.w12",
+        "word": "way.",
+        "offset_s": 3.22
+       }
+      ]
      }
     ]
    }

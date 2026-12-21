@@ -25,7 +25,14 @@
       }
      ],
      "keep_legacy_picture": true,
-     "keep_reason": "U1 v9 (plans/context/units/unit-01/unit-01-APPROVED-v9.pdf; its panels are frames from our own player, HASH_PROOF.md) P7: pencil draws a route on the card and the route forks - staging frames 535-637 match."
+     "keep_reason": "U1 v9 (plans/context/units/unit-01/unit-01-APPROVED-v9.pdf; its panels are frames from our own player, HASH_PROOF.md) P7: pencil draws a route on the card and the route forks - staging frames 535-637 match.",
+     "shot": {
+      "rig": "examples",
+      "at_s": 0.0,
+      "duration_s": 4.033,
+      "from": "wide",
+      "to": "wide"
+     }
     },
     "audio": {
      "voice": "clean voice-only file(s), one per line: assets/opening/assets/voice-05.wav",
@@ -38,10 +45,6 @@
     },
     "status": "built in system (batch 1, section-zero-b001-005.json; awaiting Hadi review). Doc verdict: Mixed. Locked workshop beat.",
     "timing": {
-     "src": [
-      16.267,
-      20.3
-     ],
      "follow": {
       "clip_id": "voice-05",
       "tail_s": 0.5334
@@ -67,72 +70,114 @@
        {
         "id": "B005.w01",
         "word": "At",
-        "offset_s": 0.0
+        "offset_s": 0.0,
+        "take_offsets_s": {
+         "ravi-b005": 0.0
+        }
        },
        {
         "id": "B005.w02",
         "word": "a",
-        "offset_s": 0.14
+        "offset_s": 0.14,
+        "take_offsets_s": {
+         "ravi-b005": 0.15
+        }
        },
        {
         "id": "B005.w03",
         "word": "few",
-        "offset_s": 0.26
+        "offset_s": 0.26,
+        "take_offsets_s": {
+         "ravi-b005": 0.25
+        }
        },
        {
         "id": "B005.w04",
         "word": "points,",
-        "offset_s": 0.4
+        "offset_s": 0.4,
+        "take_offsets_s": {
+         "ravi-b005": 0.45
+        }
        },
        {
         "id": "B005.w05",
         "word": "we",
-        "offset_s": 0.84
+        "offset_s": 0.84,
+        "take_offsets_s": {
+         "ravi-b005": 0.95
+        }
        },
        {
         "id": "B005.w06",
         "word": "will",
-        "offset_s": 0.92
+        "offset_s": 0.92,
+        "take_offsets_s": {
+         "ravi-b005": 1.07
+        }
        },
        {
         "id": "B005.w07",
         "word": "stop",
-        "offset_s": 1.04
+        "offset_s": 1.04,
+        "take_offsets_s": {
+         "ravi-b005": 1.27
+        }
        },
        {
         "id": "B005.w08",
         "word": "just",
-        "offset_s": 1.32
+        "offset_s": 1.32,
+        "take_offsets_s": {
+         "ravi-b005": 1.75
+        }
        },
        {
         "id": "B005.w09",
         "word": "where",
-        "offset_s": 1.56
+        "offset_s": 1.56,
+        "take_offsets_s": {
+         "ravi-b005": 2.05
+        }
        },
        {
         "id": "B005.w10",
         "word": "that",
-        "offset_s": 1.8
+        "offset_s": 1.8,
+        "take_offsets_s": {
+         "ravi-b005": 2.23
+        }
        },
        {
         "id": "B005.w11",
         "word": "idea",
-        "offset_s": 1.96
+        "offset_s": 1.96,
+        "take_offsets_s": {
+         "ravi-b005": 2.43
+        }
        },
        {
         "id": "B005.w12",
         "word": "runs",
-        "offset_s": 2.22
+        "offset_s": 2.22,
+        "take_offsets_s": {
+         "ravi-b005": 2.75
+        }
        },
        {
         "id": "B005.w13",
         "word": "into",
-        "offset_s": 2.5
+        "offset_s": 2.5,
+        "take_offsets_s": {
+         "ravi-b005": 2.99
+        }
        },
        {
         "id": "B005.w14",
         "word": "trouble.",
-        "offset_s": 2.72
+        "offset_s": 2.72,
+        "take_offsets_s": {
+         "ravi-b005": 3.21
+        }
        }
       ]
      }
@@ -183,7 +228,14 @@
      ],
      "keep_legacy_picture": true,
      "keep_reason": "Legacy picture compared with U1 v9 P8 (approved PDF panels are frames of our own player, VISUAL_NARRATION appendix): junction ring glows at the fork, the CRT trades LLM for the same fork diagram and a next-step dot appears; card with forked route + pencil stays front right; camera wide and still. Kept: no TARGET item for this beat in the approved panel text; G6 frames in hidden_files/video_build/evidence/B006/ (G6 start+0.3 / mid / end-0.3) checked by eye against the panel by W7 before landing.",
-     "keep_panels": "U1 v9 P8"
+     "keep_panels": "U1 v9 P8",
+     "shot": {
+      "rig": "examples",
+      "at_s": 4.033,
+      "duration_s": 3.265,
+      "from": "wide",
+      "to": "wide"
+     }
     },
     "audio": {
      "voice": "clean voice-only file(s), one per line: assets/voice/lines/B006_find-the-next-move.wav, assets/voice/lines/B007_voice_language-models.wav",
@@ -197,10 +249,6 @@
     },
     "status": "built in system (batch 2, section-zero-b001-010.json; awaiting Hadi review)",
     "timing": {
-     "src": [
-      20.3,
-      23.565
-     ],
      "follow": {
       "clip_id": "voice-006",
       "tail_s": 0.075
@@ -237,52 +285,82 @@
        {
         "id": "B006.w01",
         "word": "Before",
-        "offset_s": 0.0
+        "offset_s": 0.0,
+        "take_offsets_s": {
+         "ravi-b006": 0.0
+        }
        },
        {
         "id": "B006.w02",
         "word": "the",
-        "offset_s": 0.5
+        "offset_s": 0.5,
+        "take_offsets_s": {
+         "ravi-b006": 0.4
+        }
        },
        {
         "id": "B006.w03",
         "word": "answer",
-        "offset_s": 0.68
+        "offset_s": 0.68,
+        "take_offsets_s": {
+         "ravi-b006": 0.54
+        }
        },
        {
         "id": "B006.w04",
         "word": "appears,",
-        "offset_s": 0.94
+        "offset_s": 0.94,
+        "take_offsets_s": {
+         "ravi-b006": 0.78
+        }
        },
        {
         "id": "B006.w05",
         "word": "try",
-        "offset_s": 1.94
+        "offset_s": 1.94,
+        "take_offsets_s": {
+         "ravi-b006": 1.4
+        }
        },
        {
         "id": "B006.w06",
         "word": "to",
-        "offset_s": 2.18
+        "offset_s": 2.18,
+        "take_offsets_s": {
+         "ravi-b006": 1.6
+        }
        },
        {
         "id": "B006.w07",
         "word": "find",
-        "offset_s": 2.32
+        "offset_s": 2.32,
+        "take_offsets_s": {
+         "ravi-b006": 1.68
+        }
        },
        {
         "id": "B006.w08",
         "word": "the",
-        "offset_s": 2.54
+        "offset_s": 2.54,
+        "take_offsets_s": {
+         "ravi-b006": 1.96
+        }
        },
        {
         "id": "B006.w09",
         "word": "next",
-        "offset_s": 2.7
+        "offset_s": 2.7,
+        "take_offsets_s": {
+         "ravi-b006": 2.26
+        }
        },
        {
         "id": "B006.w10",
         "word": "move.",
-        "offset_s": 2.9
+        "offset_s": 2.9,
+        "take_offsets_s": {
+         "ravi-b006": 2.54
+        }
        }
       ]
      }

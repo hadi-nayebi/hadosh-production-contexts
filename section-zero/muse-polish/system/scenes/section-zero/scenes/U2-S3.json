@@ -104,7 +104,14 @@
       }
      ],
      "keep_legacy_picture": true,
-     "keep_reason": "U2 v5 (plans/context/units/unit-02-APPROVED-v5.pdf, panels_v5) P15-P16: rule and line clear to an empty tray, size guide slides in with canoe/yacht/galleon, brass index arrow travels right - legacy matches (frames 2742-2953); token + link exit with the rule as beat nodes (U2-TWICE)."
+     "keep_reason": "U2 v5 (plans/context/units/unit-02-APPROVED-v5.pdf, panels_v5) P15-P16: rule and line clear to an empty tray, size guide slides in with canoe/yacht/galleon, brass index arrow travels right - legacy matches (frames 2742-2953); token + link exit with the rule as beat nodes (U2-TWICE).",
+     "shot": {
+      "rig": "ruler",
+      "at_s": 0.0,
+      "duration_s": 8.366,
+      "from": "overhead",
+      "to": "overhead"
+     }
     },
     "audio": {
      "voice": "clean voice-only file(s), one per line: assets/opening/assets/size-order/voice-16.wav",
@@ -117,10 +124,6 @@
     },
     "status": "built in system (batch 4, section-zero-b001-020.json; awaiting Hadi review)",
     "timing": {
-     "src": [
-      89.4158,
-      97.7818
-     ],
      "follow": {
       "clip_id": "voice-16",
       "tail_s": 0.986333
@@ -145,7 +148,124 @@
        "previous": null
       },
       "voices_why": "Hadi 2026-12-11 02:32: iterated part plays Ravi until final clone swap",
-      "at": 0.289667
+      "at": 0.289667,
+      "markers": [
+       {
+        "id": "B016.w01",
+        "word": "Maybe",
+        "offset_s": 0.0
+       },
+       {
+        "id": "B016.w02",
+        "word": "we",
+        "offset_s": 0.34
+       },
+       {
+        "id": "B016.w03",
+        "word": "could",
+        "offset_s": 0.44
+       },
+       {
+        "id": "B016.w04",
+        "word": "choose",
+        "offset_s": 0.7
+       },
+       {
+        "id": "B016.w05",
+        "word": "the",
+        "offset_s": 0.98
+       },
+       {
+        "id": "B016.w06",
+        "word": "numbers",
+        "offset_s": 1.08
+       },
+       {
+        "id": "B016.w07",
+        "word": "more",
+        "offset_s": 1.44
+       },
+       {
+        "id": "B016.w08",
+        "word": "carefully.",
+        "offset_s": 1.6
+       },
+       {
+        "id": "B016.w09",
+        "word": "Suppose",
+        "offset_s": 2.5
+       },
+       {
+        "id": "B016.w10",
+        "word": "we",
+        "offset_s": 2.82
+       },
+       {
+        "id": "B016.w11",
+        "word": "put",
+        "offset_s": 2.94
+       },
+       {
+        "id": "B016.w12",
+        "word": "these",
+        "offset_s": 3.1
+       },
+       {
+        "id": "B016.w13",
+        "word": "three",
+        "offset_s": 3.34
+       },
+       {
+        "id": "B016.w14",
+        "word": "vessels",
+        "offset_s": 3.62
+       },
+       {
+        "id": "B016.w15",
+        "word": "in",
+        "offset_s": 4.02
+       },
+       {
+        "id": "B016.w16",
+        "word": "order",
+        "offset_s": 4.2
+       },
+       {
+        "id": "B016.w17",
+        "word": "by",
+        "offset_s": 4.42
+       },
+       {
+        "id": "B016.w18",
+        "word": "size.",
+        "offset_s": 4.62
+       },
+       {
+        "id": "B016.w19",
+        "word": "Now",
+        "offset_s": 5.36
+       },
+       {
+        "id": "B016.w20",
+        "word": "farther",
+        "offset_s": 5.72
+       },
+       {
+        "id": "B016.w21",
+        "word": "right",
+        "offset_s": 6.08
+       },
+       {
+        "id": "B016.w22",
+        "word": "means",
+        "offset_s": 6.42
+       },
+       {
+        "id": "B016.w23",
+        "word": "larger.",
+        "offset_s": 6.72
+       }
+      ]
      }
     ]
    },
@@ -176,7 +296,14 @@
       }
      ],
      "keep_legacy_picture": true,
-     "keep_reason": "U2 v5 (plans/context/units/unit-02-APPROVED-v5.pdf, panels_v5) P17-P18: cream 'c. 1600' tag on a brass clip drops above the galleon; carriage marker with left/right arrows under the galleon on the guide PROVISIONAL: matched from the panel text only, legacy frames NOT yet compared (capture OOM 2026-12-19 19:1x-19:41); confirm on G6 frames before landing."
+     "keep_reason": "U2 v5 (plans/context/units/unit-02-APPROVED-v5.pdf, panels_v5) P17-P18: cream 'c. 1600' tag on a brass clip drops above the galleon; carriage marker with left/right arrows under the galleon on the guide PROVISIONAL: matched from the panel text only, legacy frames NOT yet compared (capture OOM 2026-12-19 19:1x-19:41); confirm on G6 frames before landing.",
+     "shot": {
+      "rig": "ruler",
+      "at_s": 8.366,
+      "duration_s": 7.1,
+      "from": "overhead",
+      "to": "overhead"
+     }
     },
     "audio": {
      "voice": "clean voice-only file(s), one per line: assets/opening/assets/era-question/voice-17.wav",
@@ -189,10 +316,6 @@
     },
     "status": "built in system (batch 4, section-zero-b001-020.json; awaiting Hadi review)",
     "timing": {
-     "src": [
-      97.7818,
-      104.8818
-     ],
      "pause_after_s": 0.35,
      "follow": {
       "clip_id": "voice-17",
@@ -376,7 +499,14 @@
       }
      ],
      "keep_legacy_picture": true,
-     "keep_reason": "U2 v5 (plans/context/units/unit-02-APPROVED-v5.pdf, panels_v5) P19-P21: galleon label slides left on its carriage, back right with the marker and teal arrow, ends at the right end, tag stays PROVISIONAL: matched from the panel text only, legacy frames NOT yet compared (capture OOM 2026-12-19 19:1x-19:41); confirm on G6 frames before landing."
+     "keep_reason": "U2 v5 (plans/context/units/unit-02-APPROVED-v5.pdf, panels_v5) P19-P21: galleon label slides left on its carriage, back right with the marker and teal arrow, ends at the right end, tag stays PROVISIONAL: matched from the panel text only, legacy frames NOT yet compared (capture OOM 2026-12-19 19:1x-19:41); confirm on G6 frames before landing.",
+     "shot": {
+      "rig": "ruler",
+      "at_s": 15.466,
+      "duration_s": 7.967,
+      "from": "overhead",
+      "to": "overhead"
+     }
     },
     "audio": {
      "voice": "clean voice-only file(s), one per line: assets/opening/review-source/voice-18-revised.wav",
@@ -389,10 +519,6 @@
     },
     "status": "built in system (batch 4, section-zero-b001-020.json; awaiting Hadi review)",
     "timing": {
-     "src": [
-      104.8818,
-      112.8488
-     ],
      "follow": {
       "clip_id": "voice-18",
       "tail_s": 0.451667
@@ -426,7 +552,129 @@
       },
       "voices_why": "Hadi 2026-12-11 02:32: iterated part plays Ravi until final clone swap",
       "at": 0.245333,
-      "len": 7.345
+      "len": 7.345,
+      "markers": [
+       {
+        "id": "B018.w01",
+        "word": "Move",
+        "offset_s": 0.0
+       },
+       {
+        "id": "B018.w02",
+        "word": "it",
+        "offset_s": 0.27
+       },
+       {
+        "id": "B018.w03",
+        "word": "left",
+        "offset_s": 0.41
+       },
+       {
+        "id": "B018.w04",
+        "word": "and",
+        "offset_s": 0.93
+       },
+       {
+        "id": "B018.w05",
+        "word": "the",
+        "offset_s": 1.09
+       },
+       {
+        "id": "B018.w06",
+        "word": "size",
+        "offset_s": 1.35
+       },
+       {
+        "id": "B018.w07",
+        "word": "number",
+        "offset_s": 1.63
+       },
+       {
+        "id": "B018.w08",
+        "word": "gets",
+        "offset_s": 1.83
+       },
+       {
+        "id": "B018.w09",
+        "word": "smaller.",
+        "offset_s": 2.05
+       },
+       {
+        "id": "B018.w10",
+        "word": "Move",
+        "offset_s": 2.89
+       },
+       {
+        "id": "B018.w11",
+        "word": "it",
+        "offset_s": 3.07
+       },
+       {
+        "id": "B018.w12",
+        "word": "right",
+        "offset_s": 3.17
+       },
+       {
+        "id": "B018.w13",
+        "word": "and",
+        "offset_s": 3.63
+       },
+       {
+        "id": "B018.w14",
+        "word": "it",
+        "offset_s": 3.77
+       },
+       {
+        "id": "B018.w15",
+        "word": "gets",
+        "offset_s": 3.83
+       },
+       {
+        "id": "B018.w16",
+        "word": "larger.",
+        "offset_s": 4.01
+       },
+       {
+        "id": "B018.w17",
+        "word": "Both",
+        "offset_s": 4.83
+       },
+       {
+        "id": "B018.w18",
+        "word": "moves",
+        "offset_s": 5.11
+       },
+       {
+        "id": "B018.w19",
+        "word": "change",
+        "offset_s": 5.47
+       },
+       {
+        "id": "B018.w20",
+        "word": "what",
+        "offset_s": 5.97
+       },
+       {
+        "id": "B018.w21",
+        "word": "we’re",
+        "offset_s": 6.13
+       },
+       {
+        "id": "B018.w22",
+        "word": "saying",
+        "offset_s": 6.29
+       },
+       {
+        "id": "B018.w23",
+        "word": "about",
+        "offset_s": 6.55
+       },
+       {
+        "id": "B018.w24",
+        "word": "size.",
+        "offset_s": 6.83
+       }
+      ]
      }
     ]
    }

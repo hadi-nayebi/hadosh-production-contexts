@@ -10,10 +10,6 @@
      "caption": "You guessed it again. We need a third number, pointing straight up from the tray."
     },
     "timing": {
-     "src": [
-      264.05115,
-      269.78815
-     ],
      "follow": {
       "clip_id": "voice-b036",
       "tail_s": 1.418658
@@ -32,6 +28,13 @@
       "carried_from": "B035.1 (U3 end)",
       "carried_to": "B037 (U4 start)",
       "gap": "D97 V8"
+     },
+     "shot": {
+      "rig": "lower",
+      "at_s": 0.0,
+      "duration_s": 5.737,
+      "from": "plane",
+      "to": "table"
      }
     },
     "clips": [
@@ -45,7 +48,84 @@
        "ravi": "ravi-b036",
        "previous": null
       },
-      "at": 0.098342
+      "at": 0.098342,
+      "markers": [
+       {
+        "id": "B036.w01",
+        "word": "You",
+        "offset_s": 0.0
+       },
+       {
+        "id": "B036.w02",
+        "word": "guessed",
+        "offset_s": 0.32
+       },
+       {
+        "id": "B036.w03",
+        "word": "it",
+        "offset_s": 0.58
+       },
+       {
+        "id": "B036.w04",
+        "word": "again.",
+        "offset_s": 0.66
+       },
+       {
+        "id": "B036.w05",
+        "word": "We",
+        "offset_s": 1.16
+       },
+       {
+        "id": "B036.w06",
+        "word": "need",
+        "offset_s": 1.32
+       },
+       {
+        "id": "B036.w07",
+        "word": "a",
+        "offset_s": 1.64
+       },
+       {
+        "id": "B036.w08",
+        "word": "third",
+        "offset_s": 1.84
+       },
+       {
+        "id": "B036.w09",
+        "word": "number,",
+        "offset_s": 2.18
+       },
+       {
+        "id": "B036.w10",
+        "word": "pointing",
+        "offset_s": 2.64
+       },
+       {
+        "id": "B036.w11",
+        "word": "straight",
+        "offset_s": 3.16
+       },
+       {
+        "id": "B036.w12",
+        "word": "up",
+        "offset_s": 3.58
+       },
+       {
+        "id": "B036.w13",
+        "word": "from",
+        "offset_s": 3.72
+       },
+       {
+        "id": "B036.w14",
+        "word": "the",
+        "offset_s": 3.9
+       },
+       {
+        "id": "B036.w15",
+        "word": "tray.",
+        "offset_s": 4.02
+       }
+      ]
      }
     ]
    }

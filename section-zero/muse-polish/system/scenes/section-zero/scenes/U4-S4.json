@@ -55,7 +55,14 @@
      ],
      "nodes": [],
      "keep_legacy_picture": true,
-     "keep_reason": "W12 ASSET REUSE (Hadi 2026-12-19 15:22 reuse ruling): P16 is drawn by the existing film layers of this beat - b036-world 3D room/tray, b039-map flower + chips, b046-houseboat (assets/unit-04/asset-u04-houseboat-home/houseboat_home18.png), the three teal axis paths + right-angle marks + corner glow, and b046-coords-q (assets/cut-parity/b041-045/coords_ink_q.png) whose '?' crossfade +2.45..+2.85 s lands on 'fourth' (film-take onset 2.60). The W1 flattened P16 stills (w1-u4-b046-k0.jpg, w1-u4-b046-q.jpg) remade those pixels and are retired; asset line AB6 15:10: 'B046: all pieces exist'."
+     "keep_reason": "W12 ASSET REUSE (Hadi 2026-12-19 15:22 reuse ruling): P16 is drawn by the existing film layers of this beat - b036-world 3D room/tray, b039-map flower + chips, b046-houseboat (assets/unit-04/asset-u04-houseboat-home/houseboat_home18.png), the three teal axis paths + right-angle marks + corner glow, and b046-coords-q (assets/cut-parity/b041-045/coords_ink_q.png) whose '?' crossfade +2.45..+2.85 s lands on 'fourth' (film-take onset 2.60). The W1 flattened P16 stills (w1-u4-b046-k0.jpg, w1-u4-b046-q.jpg) remade those pixels and are retired; asset line AB6 15:10: 'B046: all pieces exist'.",
+     "shot": {
+      "rig": "purpose",
+      "at_s": 0.0,
+      "duration_s": 3.487313,
+      "from": "table",
+      "to": "table"
+     }
     },
     "skeleton": {
      "job": "UPDF-APPLY-U04-B046 row 11181",
@@ -66,10 +73,6 @@
      "built": "2026-12-19 W1 VIDEO BUILD: beat container from plans/context/units/unit-04-APPROVED-v7.pdf; see visual.nodes why/src"
     },
     "timing": {
-     "src": [
-      311.896067,
-      315.38338
-     ],
      "follow": {
       "clip_id": "voice-b046",
       "tail_s": 0.137313
@@ -87,7 +90,74 @@
        "ravi": "ravi-b046",
        "previous": null
       },
-      "at": 0.0
+      "at": 0.0,
+      "markers": [
+       {
+        "id": "B046.w01",
+        "word": "To",
+        "offset_s": 0.0
+       },
+       {
+        "id": "B046.w02",
+        "word": "give",
+        "offset_s": 0.1
+       },
+       {
+        "id": "B046.w03",
+        "word": "purpose",
+        "offset_s": 0.34
+       },
+       {
+        "id": "B046.w04",
+        "word": "a",
+        "offset_s": 0.8
+       },
+       {
+        "id": "B046.w05",
+        "word": "direction",
+        "offset_s": 0.96
+       },
+       {
+        "id": "B046.w06",
+        "word": "of",
+        "offset_s": 1.42
+       },
+       {
+        "id": "B046.w07",
+        "word": "its",
+        "offset_s": 1.52
+       },
+       {
+        "id": "B046.w08",
+        "word": "own,",
+        "offset_s": 1.7
+       },
+       {
+        "id": "B046.w09",
+        "word": "we’d",
+        "offset_s": 2.06
+       },
+       {
+        "id": "B046.w10",
+        "word": "need",
+        "offset_s": 2.26
+       },
+       {
+        "id": "B046.w11",
+        "word": "a",
+        "offset_s": 2.56
+       },
+       {
+        "id": "B046.w12",
+        "word": "fourth",
+        "offset_s": 2.76
+       },
+       {
+        "id": "B046.w13",
+        "word": "number.",
+        "offset_s": 3.06
+       }
+      ]
      }
     ]
    },
@@ -206,7 +276,14 @@
      },
      "nodes": [],
      "keep_legacy_picture": true,
-     "keep_reason": "W12 ASSET REUSE (Hadi 2026-12-19 15:22): P17 is drawn by the existing film layers - b036-world room/tray, b039-map, b047-houseboat (houseboat_home18.png), teal axis paths, right-angle marks, three dashed orange trial paths, b047-corner space3d, bracket b045-coords (coords_ink.png, held from B045). The W1 flattened P17 still (w1-u4-b047-k1.jpg) and the u4-b046-k0/-q hand-over copies remade those pixels and are retired. b047-trial-3 tip moved to the unit-04 compartment P17 geometry (688,612), above the subtitle band (REVIEW-11191)."
+     "keep_reason": "W12 ASSET REUSE (Hadi 2026-12-19 15:22): P17 is drawn by the existing film layers - b036-world room/tray, b039-map, b047-houseboat (houseboat_home18.png), teal axis paths, right-angle marks, three dashed orange trial paths, b047-corner space3d, bracket b045-coords (coords_ink.png, held from B045). The W1 flattened P17 still (w1-u4-b047-k1.jpg) and the u4-b046-k0/-q hand-over copies remade those pixels and are retired. b047-trial-3 tip moved to the unit-04 compartment P17 geometry (688,612), above the subtitle band (REVIEW-11191).",
+     "shot": {
+      "rig": "purpose",
+      "at_s": 3.487313,
+      "duration_s": 5.574083,
+      "from": "table",
+      "to": "table"
+     }
     },
     "built": {
      "job": "UPDF-APPLY-U04-B047 row 11191",
@@ -215,10 +292,6 @@
      "next": "VERIFY by a different worker vs P17"
     },
     "timing": {
-     "src": [
-      315.38338,
-      320.957463
-     ],
      "follow": {
       "clip_id": "voice-b047",
       "tail_s": -0.035917
@@ -241,7 +314,94 @@
        "ravi": "ravi-b047",
        "previous": null
       },
-      "at": 0.51
+      "at": 0.51,
+      "markers": [
+       {
+        "id": "B047.w01",
+        "word": "Where",
+        "offset_s": 0.0
+       },
+       {
+        "id": "B047.w02",
+        "word": "could",
+        "offset_s": 0.34
+       },
+       {
+        "id": "B047.w03",
+        "word": "its",
+        "offset_s": 0.54
+       },
+       {
+        "id": "B047.w04",
+        "word": "arrow",
+        "offset_s": 0.76
+       },
+       {
+        "id": "B047.w05",
+        "word": "go?",
+        "offset_s": 1.04
+       },
+       {
+        "id": "B047.w06",
+        "word": "There’s",
+        "offset_s": 1.5
+       },
+       {
+        "id": "B047.w07",
+        "word": "no",
+        "offset_s": 1.9
+       },
+       {
+        "id": "B047.w08",
+        "word": "direction",
+        "offset_s": 2.14
+       },
+       {
+        "id": "B047.w09",
+        "word": "left",
+        "offset_s": 2.62
+       },
+       {
+        "id": "B047.w10",
+        "word": "in",
+        "offset_s": 2.84
+       },
+       {
+        "id": "B047.w11",
+        "word": "this",
+        "offset_s": 2.92
+       },
+       {
+        "id": "B047.w12",
+        "word": "room",
+        "offset_s": 3.1
+       },
+       {
+        "id": "B047.w13",
+        "word": "that’s",
+        "offset_s": 3.32
+       },
+       {
+        "id": "B047.w14",
+        "word": "perpendicular",
+        "offset_s": 3.66
+       },
+       {
+        "id": "B047.w15",
+        "word": "to",
+        "offset_s": 4.38
+       },
+       {
+        "id": "B047.w16",
+        "word": "all",
+        "offset_s": 4.56
+       },
+       {
+        "id": "B047.w17",
+        "word": "three.",
+        "offset_s": 4.76
+       }
+      ]
      }
     ]
    }

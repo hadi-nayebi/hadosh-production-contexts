@@ -63,7 +63,14 @@
       }
      ],
      "keep_legacy_picture": true,
-     "keep_reason": "U1 v9 (plans/context/units/unit-01/unit-01-APPROVED-v9.pdf; its panels are frames from our own player, HASH_PROOF.md) P1-P2: wide workshop, CRT reveals LLM, dictionary opens, WORDS rises from the book and NUMBERS from the computer - staging frames 15/56/94/132/173 show exactly this."
+     "keep_reason": "U1 v9 (plans/context/units/unit-01/unit-01-APPROVED-v9.pdf; its panels are frames from our own player, HASH_PROOF.md) P1-P2: wide workshop, CRT reveals LLM, dictionary opens, WORDS rises from the book and NUMBERS from the computer - staging frames 15/56/94/132/173 show exactly this.",
+     "shot": {
+      "rig": "question",
+      "at_s": 0.0,
+      "duration_s": 5.267,
+      "from": "wide",
+      "to": "wide"
+     }
     },
     "audio": {
      "voice": "clean voice-only file(s), one per line: assets/opening/assets/voice-01.wav",
@@ -76,10 +83,6 @@
     },
     "status": "built in system (batch 1, section-zero-b001-005.json; awaiting Hadi review). Doc verdict: Strong. Locked workshop beat.. Open: Hadi comment #4 drop MEAN — done, close after Hadi agrees",
     "timing": {
-     "src": [
-      0.0,
-      5.267
-     ],
      "pause_after_s": 1.0,
      "follow": {
       "clip_id": "voice-01",
@@ -112,82 +115,130 @@
        {
         "id": "B001.w01",
         "word": "Have",
-        "offset_s": 0.0
+        "offset_s": 0.0,
+        "take_offsets_s": {
+         "ravi-b001": 0.0
+        }
        },
        {
         "id": "B001.w02",
         "word": "you",
-        "offset_s": 0.16
+        "offset_s": 0.16,
+        "take_offsets_s": {
+         "ravi-b001": 0.14
+        }
        },
        {
         "id": "B001.w03",
         "word": "ever",
-        "offset_s": 0.26
+        "offset_s": 0.26,
+        "take_offsets_s": {
+         "ravi-b001": 0.22
+        }
        },
        {
         "id": "B001.w04",
         "word": "wondered",
-        "offset_s": 0.42
+        "offset_s": 0.42,
+        "take_offsets_s": {
+         "ravi-b001": 0.42
+        }
        },
        {
         "id": "B001.w05",
         "word": "how",
-        "offset_s": 0.8
+        "offset_s": 0.8,
+        "take_offsets_s": {
+         "ravi-b001": 0.94
+        }
        },
        {
         "id": "B001.w06",
         "word": "a",
-        "offset_s": 1.1
+        "offset_s": 1.1,
+        "take_offsets_s": {
+         "ravi-b001": 1.14
+        }
        },
        {
         "id": "B001.w07",
         "word": "language",
-        "offset_s": 1.28
+        "offset_s": 1.28,
+        "take_offsets_s": {
+         "ravi-b001": 1.32
+        }
        },
        {
         "id": "B001.w08",
         "word": "model",
-        "offset_s": 1.5
+        "offset_s": 1.5,
+        "take_offsets_s": {
+         "ravi-b001": 1.68
+        }
        },
        {
         "id": "B001.w09",
         "word": "turns",
-        "offset_s": 1.9
+        "offset_s": 1.9,
+        "take_offsets_s": {
+         "ravi-b001": 2.02
+        }
        },
        {
         "id": "B001.w10",
         "word": "words",
-        "offset_s": 2.22
+        "offset_s": 2.22,
+        "take_offsets_s": {
+         "ravi-b001": 2.4
+        }
        },
        {
         "id": "B001.w11",
         "word": "into",
-        "offset_s": 2.56
+        "offset_s": 2.56,
+        "take_offsets_s": {
+         "ravi-b001": 2.74
+        }
        },
        {
         "id": "B001.w12",
         "word": "numbers",
-        "offset_s": 2.86
+        "offset_s": 2.86,
+        "take_offsets_s": {
+         "ravi-b001": 2.96
+        }
        },
        {
         "id": "B001.w13",
         "word": "without",
-        "offset_s": 3.28
+        "offset_s": 3.28,
+        "take_offsets_s": {
+         "ravi-b001": 3.56
+        }
        },
        {
         "id": "B001.w14",
         "word": "losing",
-        "offset_s": 3.82
+        "offset_s": 3.82,
+        "take_offsets_s": {
+         "ravi-b001": 3.98
+        }
        },
        {
         "id": "B001.w15",
         "word": "their",
-        "offset_s": 4.16
+        "offset_s": 4.16,
+        "take_offsets_s": {
+         "ravi-b001": 4.24
+        }
        },
        {
         "id": "B001.w16",
         "word": "meaning?",
-        "offset_s": 4.38
+        "offset_s": 4.38,
+        "take_offsets_s": {
+         "ravi-b001": 4.4
+        }
        }
       ]
      }
@@ -228,7 +279,14 @@
       }
      ],
      "keep_legacy_picture": true,
-     "keep_reason": "U1 v9 (plans/context/units/unit-01/unit-01-APPROVED-v9.pdf; its panels are frames from our own player, HASH_PROOF.md) P3: pages turn, ENGLISH rises from the book beside WORDS, NUMBERS leaves - staging frames 198-308 match."
+     "keep_reason": "U1 v9 (plans/context/units/unit-01/unit-01-APPROVED-v9.pdf; its panels are frames from our own player, HASH_PROOF.md) P3: pages turn, ENGLISH rises from the book beside WORDS, NUMBERS leaves - staging frames 198-308 match.",
+     "shot": {
+      "rig": "question",
+      "at_s": 5.267,
+      "duration_s": 4.1,
+      "from": "wide",
+      "to": "wide"
+     }
     },
     "audio": {
      "voice": "clean voice-only file(s), one per line: assets/opening/assets/voice-02.wav",
@@ -241,10 +299,6 @@
     },
     "status": "built in system (batch 1, section-zero-b001-005.json; awaiting Hadi review). Doc verdict: Strong. Locked workshop beat.",
     "timing": {
-     "src": [
-      5.267,
-      9.367
-     ],
      "pause_after_s": 0.25,
      "follow": {
       "clip_id": "voice-02",
@@ -276,77 +330,122 @@
        {
         "id": "B002.w01",
         "word": "Suppose",
-        "offset_s": 0.0
+        "offset_s": 0.0,
+        "take_offsets_s": {
+         "ravi-b002": 0.0
+        }
        },
        {
         "id": "B002.w02",
         "word": "I",
-        "offset_s": 0.3
+        "offset_s": 0.3,
+        "take_offsets_s": {
+         "ravi-b002": 0.34
+        }
        },
        {
         "id": "B002.w03",
         "word": "gave",
-        "offset_s": 0.54
+        "offset_s": 0.54,
+        "take_offsets_s": {
+         "ravi-b002": 0.42
+        }
        },
        {
         "id": "B002.w04",
         "word": "you",
-        "offset_s": 0.68
+        "offset_s": 0.68,
+        "take_offsets_s": {
+         "ravi-b002": 0.6
+        }
        },
        {
         "id": "B002.w05",
         "word": "every",
-        "offset_s": 0.84
+        "offset_s": 0.84,
+        "take_offsets_s": {
+         "ravi-b002": 1.06
+        }
        },
        {
         "id": "B002.w06",
         "word": "word",
-        "offset_s": 1.14
+        "offset_s": 1.14,
+        "take_offsets_s": {
+         "ravi-b002": 1.3
+        }
        },
        {
         "id": "B002.w07",
         "word": "in",
-        "offset_s": 1.4
+        "offset_s": 1.4,
+        "take_offsets_s": {
+         "ravi-b002": 1.56
+        }
        },
        {
         "id": "B002.w08",
         "word": "English,",
-        "offset_s": 1.58
+        "offset_s": 1.58,
+        "take_offsets_s": {
+         "ravi-b002": 1.7
+        }
        },
        {
         "id": "B002.w09",
         "word": "and",
-        "offset_s": 1.86
+        "offset_s": 1.86,
+        "take_offsets_s": {
+         "ravi-b002": 2.3
+        }
        },
        {
         "id": "B002.w10",
         "word": "asked",
-        "offset_s": 2.44
+        "offset_s": 2.44,
+        "take_offsets_s": {
+         "ravi-b002": 2.68
+        }
        },
        {
         "id": "B002.w11",
         "word": "you",
-        "offset_s": 2.64
+        "offset_s": 2.64,
+        "take_offsets_s": {
+         "ravi-b002": 2.86
+        }
        },
        {
         "id": "B002.w12",
         "word": "to",
-        "offset_s": 2.82
+        "offset_s": 2.82,
+        "take_offsets_s": {
+         "ravi-b002": 2.96
+        }
        },
        {
         "id": "B002.w13",
         "word": "do",
-        "offset_s": 2.92
+        "offset_s": 2.92,
+        "take_offsets_s": {
+         "ravi-b002": 3.04
+        }
        },
        {
         "id": "B002.w14",
         "word": "one",
-        "offset_s": 3.06
+        "offset_s": 3.06,
+        "take_offsets_s": {
+         "ravi-b002": 3.3
+        }
        },
        {
         "id": "B002.w15",
         "word": "thing.",
-        "offset_s": 3.3
+        "offset_s": 3.3,
+        "take_offsets_s": {
+         "ravi-b002": 3.46
+        }
        }
       ]
      }
@@ -391,7 +490,14 @@
       }
      ],
      "keep_legacy_picture": true,
-     "keep_reason": "U1 v9 (plans/context/units/unit-01/unit-01-APPROVED-v9.pdf; its panels are frames from our own player, HASH_PROOF.md) P4-P5: \"1, 2, 3...\" from the computer, curl arrow WORDS->numbers, ENGLISH leaves, second CRT flash - staging frames 330-449 match."
+     "keep_reason": "U1 v9 (plans/context/units/unit-01/unit-01-APPROVED-v9.pdf; its panels are frames from our own player, HASH_PROOF.md) P4-P5: \"1, 2, 3...\" from the computer, curl arrow WORDS->numbers, ENGLISH leaves, second CRT flash - staging frames 330-449 match.",
+     "shot": {
+      "rig": "question",
+      "at_s": 9.367,
+      "duration_s": 4.733,
+      "from": "wide",
+      "to": "wide"
+     }
     },
     "audio": {
      "voice": "clean voice-only file(s), one per line: assets/opening/assets/voice-03.wav",
@@ -404,10 +510,6 @@
     },
     "status": "built in system (batch 1, section-zero-b001-005.json; awaiting Hadi review). Doc verdict: Mixed. Revised in this cut. Open for review.. Open: Hadi comment #1 \"turn into numbers and back\" — recommend keep (narration change would need new take)",
     "timing": {
-     "src": [
-      9.367,
-      14.1
-     ],
      "follow": {
       "clip_id": "voice-03",
       "tail_s": -0.0066
@@ -439,87 +541,138 @@
        {
         "id": "B003.w01",
         "word": "Turn",
-        "offset_s": 0.0
+        "offset_s": 0.0,
+        "take_offsets_s": {
+         "ravi-b003": 0.0
+        }
        },
        {
         "id": "B003.w02",
         "word": "each",
-        "offset_s": 0.2
+        "offset_s": 0.2,
+        "take_offsets_s": {
+         "ravi-b003": 0.47
+        }
        },
        {
         "id": "B003.w03",
         "word": "word",
-        "offset_s": 0.46
+        "offset_s": 0.46,
+        "take_offsets_s": {
+         "ravi-b003": 0.67
+        }
        },
        {
         "id": "B003.w04",
         "word": "into",
-        "offset_s": 0.72
+        "offset_s": 0.72,
+        "take_offsets_s": {
+         "ravi-b003": 0.97
+        }
        },
        {
         "id": "B003.w05",
         "word": "numbers",
-        "offset_s": 0.96
+        "offset_s": 0.96,
+        "take_offsets_s": {
+         "ravi-b003": 1.23
+        }
        },
        {
         "id": "B003.w06",
         "word": "in",
-        "offset_s": 1.28
+        "offset_s": 1.28,
+        "take_offsets_s": {
+         "ravi-b003": 1.77
+        }
        },
        {
         "id": "B003.w07",
         "word": "such",
-        "offset_s": 1.64
+        "offset_s": 1.64,
+        "take_offsets_s": {
+         "ravi-b003": 2.07
+        }
        },
        {
         "id": "B003.w08",
         "word": "a",
-        "offset_s": 1.84
+        "offset_s": 1.84,
+        "take_offsets_s": {
+         "ravi-b003": 2.25
+        }
        },
        {
         "id": "B003.w09",
         "word": "way",
-        "offset_s": 2.02
+        "offset_s": 2.02,
+        "take_offsets_s": {
+         "ravi-b003": 2.31
+        }
        },
        {
         "id": "B003.w10",
         "word": "that",
-        "offset_s": 2.24
+        "offset_s": 2.24,
+        "take_offsets_s": {
+         "ravi-b003": 2.47
+        }
        },
        {
         "id": "B003.w11",
         "word": "a",
-        "offset_s": 2.68
+        "offset_s": 2.68,
+        "take_offsets_s": {
+         "ravi-b003": 2.77
+        }
        },
        {
         "id": "B003.w12",
         "word": "computer",
-        "offset_s": 2.78
+        "offset_s": 2.78,
+        "take_offsets_s": {
+         "ravi-b003": 2.83
+        }
        },
        {
         "id": "B003.w13",
         "word": "could",
-        "offset_s": 3.1
+        "offset_s": 3.1,
+        "take_offsets_s": {
+         "ravi-b003": 3.27
+        }
        },
        {
         "id": "B003.w14",
         "word": "understand",
-        "offset_s": 3.36
+        "offset_s": 3.36,
+        "take_offsets_s": {
+         "ravi-b003": 3.41
+        }
        },
        {
         "id": "B003.w15",
         "word": "what",
-        "offset_s": 3.88
+        "offset_s": 3.88,
+        "take_offsets_s": {
+         "ravi-b003": 3.95
+        }
        },
        {
         "id": "B003.w16",
         "word": "they",
-        "offset_s": 4.24
+        "offset_s": 4.24,
+        "take_offsets_s": {
+         "ravi-b003": 4.09
+        }
        },
        {
         "id": "B003.w17",
         "word": "mean.",
-        "offset_s": 4.38
+        "offset_s": 4.38,
+        "take_offsets_s": {
+         "ravi-b003": 4.27
+        }
        }
       ]
      }
@@ -547,7 +700,14 @@
       }
      ],
      "keep_legacy_picture": true,
-     "keep_reason": "U1 v9 (plans/context/units/unit-01/unit-01-APPROVED-v9.pdf; its panels are frames from our own player, HASH_PROOF.md) P6: wide held, white card and pencil arrive on the bench - staging frames 466-520 match."
+     "keep_reason": "U1 v9 (plans/context/units/unit-01/unit-01-APPROVED-v9.pdf; its panels are frames from our own player, HASH_PROOF.md) P6: wide held, white card and pencil arrive on the bench - staging frames 466-520 match.",
+     "shot": {
+      "rig": "question",
+      "at_s": 14.1,
+      "duration_s": 2.167,
+      "from": "wide",
+      "to": "wide"
+     }
     },
     "audio": {
      "voice": "clean voice-only file(s), one per line: assets/opening/assets/voice-04.wav",
@@ -560,10 +720,6 @@
     },
     "status": "built in system (batch 1, section-zero-b001-005.json; awaiting Hadi review). Doc verdict: Strong. Locked workshop beat.",
     "timing": {
-     "src": [
-      14.1,
-      16.267
-     ],
      "follow": {
       "clip_id": "voice-04",
       "tail_s": 0.7104
@@ -594,22 +750,34 @@
        {
         "id": "B004.w01",
         "word": "Where",
-        "offset_s": 0.0
+        "offset_s": 0.0,
+        "take_offsets_s": {
+         "ravi-b004": 0.0
+        }
        },
        {
         "id": "B004.w02",
         "word": "would",
-        "offset_s": 0.26
+        "offset_s": 0.26,
+        "take_offsets_s": {
+         "ravi-b004": 0.26
+        }
        },
        {
         "id": "B004.w03",
         "word": "you",
-        "offset_s": 0.42
+        "offset_s": 0.42,
+        "take_offsets_s": {
+         "ravi-b004": 0.4
+        }
        },
        {
         "id": "B004.w04",
         "word": "begin?",
-        "offset_s": 0.52
+        "offset_s": 0.52,
+        "take_offsets_s": {
+         "ravi-b004": 0.58
+        }
        }
       ]
      }

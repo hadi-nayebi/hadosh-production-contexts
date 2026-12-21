@@ -27,7 +27,14 @@
       }
      ],
      "keep_legacy_picture": true,
-     "keep_reason": "U2 v5 (plans/context/units/unit-02-APPROVED-v5.pdf, panels_v5) P6: boats and labels lift away, bare line with 2, 4, 8 holds through the question - staging frames 1715-1813 match."
+     "keep_reason": "U2 v5 (plans/context/units/unit-02-APPROVED-v5.pdf, panels_v5) P6: boats and labels lift away, bare line with 2, 4, 8 holds through the question - staging frames 1715-1813 match.",
+     "shot": {
+      "rig": "ratios",
+      "at_s": 0.0,
+      "duration_s": 5.234,
+      "from": "overhead",
+      "to": "overhead"
+     }
     },
     "audio": {
      "voice": "clean voice-only file(s), one per line: assets/opening/assets/numbers-only/voice-12.wav",
@@ -40,10 +47,6 @@
     },
     "status": "built in system (batch 3, section-zero-b001-015.json; awaiting Hadi review)",
     "timing": {
-     "src": [
-      54.278,
-      59.512
-     ],
      "follow": {
       "clip_id": "voice-12",
       "tail_s": 0.623667
@@ -282,7 +285,14 @@
       }
      ],
      "keep_legacy_picture": true,
-     "keep_reason": "U2 v5 (plans/context/units/unit-02-APPROVED-v5.pdf, panels_v5) P8-P9: brass rule folds 0-4 then unfolds 0-8, yacht and galleon drop back over 4/8 - legacy matches (frames 1843-2027); the quoted \"twice\" token the PDF adds is built as beat nodes over it (gap U2-TWICE)."
+     "keep_reason": "U2 v5 (plans/context/units/unit-02-APPROVED-v5.pdf, panels_v5) P8-P9: brass rule folds 0-4 then unfolds 0-8, yacht and galleon drop back over 4/8 - legacy matches (frames 1843-2027); the quoted \"twice\" token the PDF adds is built as beat nodes over it (gap U2-TWICE).",
+     "shot": {
+      "rig": "ratios",
+      "at_s": 5.234,
+      "duration_s": 7.3,
+      "from": "overhead",
+      "to": "overhead"
+     }
     },
     "audio": {
      "voice": "clean voice-only file(s), one per line: assets/opening/assets/twice-four/voice-13.wav",
@@ -295,10 +305,6 @@
     },
     "status": "built in system (batch 3, section-zero-b001-015.json; awaiting Hadi review)",
     "timing": {
-     "src": [
-      59.512,
-      66.812
-     ],
      "follow": {
       "clip_id": "voice-13",
       "tail_s": 0.983667
@@ -449,6 +455,12 @@
       "mention": "B013 \"Look at FOUR\" (B012 \"numbers\" firing removed: one pulse per mention, row 6035)",
       "sync": "peak = at+attack = 60.4855 = onset - 20 ms. Plays Ravi take ravi-b013 (placeholder-ravi/voice-13.wav, clip at 60.2185) in both modes (voices has hadi_held, no hadi key). Onset = /f/ frication of FOUR on the waveform, 0.287 s in clip (>3 kHz share 0.24->0.51 at 0.2875, >=0.71 from 0.290) -> film 60.5055 (row 6124). Hadi take: re-measure on swap."
      }
+    },
+    "hits": {
+     "pulse-8-b012-15": {
+      "word_id": "B013.w06",
+      "offset_s": -0.0735
+     }
     }
    },
    {
@@ -555,7 +567,14 @@
       }
      ],
      "keep_legacy_picture": true,
-     "keep_reason": "U2 v5 (plans/context/units/unit-02-APPROVED-v5.pdf, panels_v5) P10-P11: labels trade (galleon over 2, canoe over 8) while numbers and rule stay - legacy matches (frames 2064-2269); token + its pulse on \"Now a canoe is twice a yacht\" built as beat nodes (U2-TWICE)."
+     "keep_reason": "U2 v5 (plans/context/units/unit-02-APPROVED-v5.pdf, panels_v5) P10-P11: labels trade (galleon over 2, canoe over 8) while numbers and rule stay - legacy matches (frames 2064-2269); token + its pulse on \"Now a canoe is twice a yacht\" built as beat nodes (U2-TWICE).",
+     "shot": {
+      "rig": "ratios",
+      "at_s": 12.534,
+      "duration_s": 8.133,
+      "from": "overhead",
+      "to": "overhead"
+     }
     },
     "audio": {
      "voice": "clean voice-only file(s), one per line: assets/opening/assets/trade-labels/voice-14.wav",
@@ -568,10 +587,6 @@
     },
     "status": "built in system (batch 3, section-zero-b001-015.json; awaiting Hadi review)",
     "timing": {
-     "src": [
-      66.812,
-      74.945
-     ],
      "follow": {
       "clip_id": "voice-14",
       "tail_s": 0.92
@@ -863,7 +878,14 @@
       }
      ],
      "keep_legacy_picture": true,
-     "keep_reason": "U2 v5 (plans/context/units/unit-02-APPROVED-v5.pdf, panels_v5) P12-P14: setting tool lowers \"anything\" over 8, cards then clear leaving rule and numbers - legacy matches (frames 2323-2688); token pulse + 4->8 ink link built as beat nodes (U2-TWICE). Not matched: P13 slight dim of the word cards (legacy station nodes, not changed)."
+     "keep_reason": "U2 v5 (plans/context/units/unit-02-APPROVED-v5.pdf, panels_v5) P12-P14: setting tool lowers \"anything\" over 8, cards then clear leaving rule and numbers - legacy matches (frames 2323-2688); token pulse + 4->8 ink link built as beat nodes (U2-TWICE). Not matched: P13 slight dim of the word cards (legacy station nodes, not changed).",
+     "shot": {
+      "rig": "ratios",
+      "at_s": 20.667,
+      "duration_s": 14.4708,
+      "from": "overhead",
+      "to": "overhead"
+     }
     },
     "audio": {
      "voice": "clean voice-only file(s), one per line: assets/opening/assets/arithmetic-first/voice-15.wav",
@@ -876,10 +898,6 @@
     },
     "status": "built in system (batch 3, section-zero-b001-015.json; awaiting Hadi review)",
     "timing": {
-     "src": [
-      74.945,
-      89.4158
-     ],
      "follow": {
       "clip_id": "voice-15",
       "tail_s": 2.4287
@@ -1089,7 +1107,13 @@
        }
       ]
      }
-    ]
+    ],
+    "hits": {
+     "pulse-8-b012-15": {
+      "word_id": "B015.w13",
+      "offset_s": 0.1001
+     }
+    }
    }
   ],
   "title": "Only the numbers: \"twice\" belongs to the numbers, not the words",
@@ -1097,28 +1121,6 @@
   "visual": {
    "nodes": []
   },
-  "live_note": "scene vignette/carry nodes held off live: U1/U2 scored 95 (Hadi 2026-12-19 21:11), taste changes go through in-video A/B",
-  "signals": {
-   "pulse-8-b012-15": {
-    "type": "pulse",
-    "at": [
-     {
-      "beat": "B013",
-      "word_id": "B013.w06",
-      "offset_s": -0.0735
-     },
-     {
-      "beat": "B015",
-      "word_id": "B015.w13",
-      "offset_s": 0.1001
-     }
-    ],
-    "amount": 0.1,
-    "attack": 0.15,
-    "release": 0.2,
-    "mention": "B013 \"EIGHT is twice four\"; B015 \"over EIGHT\" (B012 \"numbers\" firing removed: one pulse per mention, row 6035)",
-    "sync": "peak = at+attack = 61.4945 / 78.0396 = onset - 20 ms. B013: Ravi take ravi-b013 (clip at 60.2185, both modes): EIGHT vowel onset after the pause 1.296 s in clip (energy -4 -> +18 dB at 1.2975) -> film 61.5145. B015: NEW Ravi take ravi-b015 (clip at 75.0371, hadi null, row 8954): EIGHT onset after glottal gap 3.53-3.59, 3.60 s in clip (10 ms RMS scan, whisper word start 3.500) -> film 78.6371, at=onset-0.17. Hadi takes: re-measure on swap."
-   }
-  }
+  "live_note": "scene vignette/carry nodes held off live: U1/U2 scored 95 (Hadi 2026-12-19 21:11), taste changes go through in-video A/B"
  }
 ]

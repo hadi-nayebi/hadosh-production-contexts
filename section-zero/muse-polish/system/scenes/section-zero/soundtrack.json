@@ -187,7 +187,7 @@
     "cue_seam_weight": 1.0,
     "why": "J0196 (P051-M2 +10.49 s at B027/B030): with the default 0.5 the fill put the 3 extra bars as a bar 7->1 loop at 0:24.7, re-cutting the music under approved Beats 1-5. 1.0 keeps bars 1-62 straight exactly as before and takes the repeat late (bar 62->56, ~3:39), where the new lines added time."
    },
-   "rule": "The score starts on its own grid. The first fill and its level ride stay together. The next cue and its fade follow the receiving beat. Verify each changed join with the player and both voice modes. A score source limit requires a new editorial fill.",
+   "rule": "The score stays on its own grid. Keep the first fill and its original gain ride together. If an edit exhausts the source, repeat bars 25–68 at the same bar 68 to 25 join with a one-beat equal-power crossfade. The receiving cue and its outgoing fade follow the beat. Check the resulting join in both voice modes.",
    "cue": {
     "min_fade_beats": 1.0,
     "in_s": 0.01,
@@ -239,7 +239,25 @@
        1
       ]
      ],
-     "source_limit_s": 262
+     "source_limit_s": 262,
+     "repeat": {
+      "through_bar": 68,
+      "xfade_beats": 1,
+      "levels": [
+       [
+        -0.005,
+        1
+       ],
+       [
+        0,
+        0.3548
+       ],
+       [
+        7.059478,
+        1
+       ]
+      ]
+     }
     }
    },
    {

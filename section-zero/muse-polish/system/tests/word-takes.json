@@ -1,0 +1,167 @@
+{
+  "voice-09": {
+    "first_word": "B009.w01",
+    "transcript": "Let’s try the simplest thing. One number for every word. Say canoe is two, yacht is four, and galleon is eight.",
+    "takes": {
+      "voice-09": {"sha256": "f267b943c36e2c60590aa3e279f1e5a5b79c7a3d9ae72aa77b10105cd1dc152d", "wav_s": [0.57, 0.86, 1.08, 1.22, 1.66, 2.68, 2.8, 3.08, 3.28, 3.5, 3.96, 4.2, 4.56, 4.72, 5.36, 5.64, 5.78, 6.36, 6.5, 6.92, 7.1]},
+      "ravi-b009": {"sha256": "ffa0e229dfb7ecfa5083beb6f979547c444d800dc53144f558407d2b389d3f49", "wav_s": [0.58, 0.8, 1.0, 1.24, 1.58, 2.1, 2.28, 2.62, 3.0, 3.24, 3.7, 4.12, 4.5, 4.62, 5.24, 5.54, 5.68, 6.22, 6.46, 6.9, 7.06]}
+    }
+  },
+  "voice-11": {
+    "first_word": "B011.w01",
+    "transcript": "So one number can serve as a name tag.",
+    "takes": {
+      "ravi-b011": {"sha256": "e91255a6b9c2cf2e4d1fa649a24f4d0c8b0812be2ffc7515bf42c779bc84ae83", "wav_s": [0.13, 0.58, 0.72, 1.04, 1.34, 1.52, 1.62, 1.7, 1.9]}
+    }
+  },
+  "voice-16": {
+    "first_word": "B016.w01",
+    "transcript": "Maybe we could choose the numbers more carefully. Suppose we put these three vessels in order by size. Now farther right means larger.",
+    "takes": {
+      "ravi-b016": {"sha256": "17bc157ddf68ffa59b5397673bc509ef3374b96149f92f380086894dacd5ea5f", "wav_s": [0.04, 0.38, 0.48, 0.74, 1.02, 1.12, 1.48, 1.64, 2.54, 2.86, 2.98, 3.14, 3.38, 3.66, 4.06, 4.24, 4.46, 4.66, 5.4, 5.76, 6.12, 6.46, 6.76]}
+    }
+  },
+  "voice-18": {
+    "first_word": "B018.w01",
+    "transcript": "Move it left and the size number gets smaller. Move it right and it gets larger. Both moves change what we’re saying about size.",
+    "takes": {
+      "ravi-b018": {"sha256": "1927021d87edad89e7044c987e0fa64962426328345f98a432bf703651b7a445", "wav_s": [0.05, 0.32, 0.46, 0.98, 1.14, 1.4, 1.68, 1.88, 2.1, 2.94, 3.12, 3.22, 3.68, 3.82, 3.88, 4.06, 4.88, 5.16, 5.52, 6.02, 6.18, 6.34, 6.6, 6.88]}
+    }
+  },
+  "voice-19": {
+    "first_word": "B019.w01",
+    "transcript": "So one number can identify a word. And if we assign the numbers by one property, their order can express one aspect of meaning.",
+    "takes": {
+      "ravi-b019": {"sha256": "efe38b664c2459b0ed44d6ada40c65e9aa9616152055acba997ce26f606d046f", "wav_s": [0.09, 0.76, 0.94, 1.32, 1.7, 2.24, 2.32, 2.98, 3.38, 3.48, 3.66, 4.02, 4.14, 4.5, 4.8, 4.98, 5.94, 6.26, 6.62, 6.8, 7.56, 7.94, 8.38, 8.52]}
+    }
+  },
+  "voice-023": {
+    "first_word": "B023.w01",
+    "transcript": "Let’s use the space above the line for boats whose designs go back a long way, and the space below for more recent designs.",
+    "takes": {
+      "ravi-b023": {"sha256": "38bcf11801f66fd3eb866b55aa262a6096aed9bee3f488c7a82d3bf6c704ddfe", "wav_s": [0.05, 0.36, 0.52, 0.78, 1.1, 1.44, 1.56, 1.86, 2.12, 2.44, 2.66, 3.04, 3.18, 3.38, 3.52, 3.84, 4.28, 4.58, 4.68, 4.92, 5.44, 5.58, 5.8, 6.12]}
+    }
+  },
+  "voice-026": {
+    "first_word": "B026.w01",
+    "transcript": "On the line, we could arrange these boats by size. On the plane, we can see how they compare both size and history.",
+    "takes": {
+      "ravi-b026": {"sha256": "d081296d0ee2ed5bf34c8729f6178753effe8f360d4ee72118d9d4af30d1a387", "wav_s": [0.05, 0.2, 0.34, 0.84, 0.96, 1.24, 1.5, 1.66, 1.86, 2.02, 2.7, 2.78, 2.88, 3.36, 3.48, 3.62, 3.76, 3.88, 4.0, 4.44, 4.68, 5.18, 5.38]}
+    }
+  },
+  "voice-027": {
+    "first_word": "B027.w01",
+    "transcript": "Now draw an arrow from the center to each word. Unlike a single number, two numbers start to point in a direction. And a direction fits words and their meanings better than a single value.",
+    "takes": {
+      "ravi-b027": {"sha256": "05f99ea3ae3886e208bcde0d7ff3e210cf5dce3a3757a56369c5d27f641d1313", "wav_s": [0.05, 0.54, 0.76, 0.98, 1.26, 1.42, 1.54, 1.98, 2.22, 2.4, 3.04, 3.3, 3.5, 3.76, 4.34, 4.52, 4.88, 5.12, 5.34, 5.62, 5.7, 5.8, 6.7, 6.94, 7.0, 7.44, 7.7, 8.06, 8.16, 8.32, 8.84, 9.16, 9.38, 9.54, 9.82]}
+    }
+  },
+  "voice-028": {
+    "first_word": "B028.w01",
+    "transcript": "Think about a canoe and a kayak. Both are small boats with long histories. Which way would their arrows point?",
+    "takes": {
+      "ravi-b028": {"sha256": "4925137137c875b901ea443d2c7ec2af9f153b91c1d9a3c90834763157574241", "wav_s": [0.04, 0.18, 0.46, 0.66, 1.14, 1.24, 1.32, 2.0, 2.26, 2.54, 2.82, 3.08, 3.22, 3.48, 4.36, 4.56, 4.66, 4.8, 5.02, 5.38]}
+    }
+  },
+  "voice-031": {
+    "first_word": "B031.w01",
+    "transcript": "Let’s add a few more vessel words.",
+    "takes": {
+      "ravi-b031": {"sha256": "e40d19f8406bf76c05bf7169af677ece7539bfbb658f87ee03e914ed754f525b", "wav_s": [0.04, 0.32, 0.54, 0.68, 0.86, 1.22, 1.5]}
+    }
+  },
+  "voice-b033-01": {
+    "first_word": "B033.w01",
+    "transcript": "Let's keep that picture for later.",
+    "takes": {
+      "line-b033-01-ravi": {"sha256": "faf6698967e31eef7725762e3fadc7f51637b1d9149c97e62324c65685454656", "wav_s": [0.07, 0.38, 0.58, 0.76, 1.06, 1.42]}
+    }
+  },
+  "voice-b033-02": {
+    "first_word": "B033.w07",
+    "transcript": "Now, back to the tray.",
+    "takes": {
+      "line-b033-02": {"sha256": "e33a3326cd0977cc92c59265319f1f41de41f2f444e6fc3cf89012c9f0abd5d7", "wav_s": [0.34, 0.9, 1.1, 1.22, 1.34]},
+      "ravi-b033-02": {"sha256": "55fb96c860f110d154fac12785840008c688e62cd94dab35677523f9edb3e922", "wav_s": [0.35, 0.76, 0.98, 1.12, 1.26]}
+    }
+  },
+  "voice-033b": {
+    "first_word": "B033.w12",
+    "transcript": "Can you spot another pair whose arrows point in similar directions?",
+    "takes": {
+      "line-b033b": {"sha256": "a34dd703e614f3e01c5297facaa74d5336dd6a579eb6f4426024189a84793b44", "wav_s": [0.28, 0.44, 0.6, 0.92, 1.28, 1.58, 1.88, 2.22, 2.54, 2.68, 3.06]},
+      "ravi-b033b": {"sha256": "b9285115be43ac28d0346e2ba04a594ae38a3e875962867cd55aee38ca035a31", "wav_s": [0.13, 0.28, 0.58, 0.94, 1.26, 1.58, 1.94, 2.22, 2.5, 2.78, 3.06]}
+    }
+  },
+  "voice-034": {
+    "first_word": "B034.w01",
+    "transcript": "Look at houseboat and speedboat. Their arrows point almost the same way. Which one would you expect to move faster?",
+    "takes": {
+      "line-b034": {"sha256": "ac15c811de4c9f79ac06cbce0395e5978c81dbf19b6fd52c6cabdd6d101f9e40", "wav_s": [0.29, 0.58, 0.72, 1.38, 1.54, 2.24, 2.54, 2.88, 3.2, 3.5, 3.62, 3.88, 4.88, 5.12, 5.24, 5.38, 5.48, 5.8, 5.9, 6.12]},
+      "ravi-b034": {"sha256": "3fe847f6a8791be5c9ca3d78639c794453763ab5f53123d2d46a3b35f42eeed1", "wav_s": [0.31, 0.56, 0.8, 1.34, 1.52, 2.28, 2.56, 2.92, 3.32, 3.7, 3.82, 4.06, 4.82, 5.04, 5.14, 5.28, 5.42, 5.74, 5.92, 6.28]}
+    }
+  },
+  "voice-035-1": {
+    "first_word": "B035.1.w01",
+    "transcript": "So speed needs its own direction, perpendicular to both. Can you find it?",
+    "takes": {
+      "ravi-b035-1": {"sha256": "1835fe243f2c843fb85e951d8aeafc05b1655a42ae72276ed806a65e8b9db3f2", "wav_s": [0.06, 0.6, 1.04, 1.32, 1.64, 1.82, 2.56, 3.28, 3.44, 4.22, 4.4, 4.7, 5.02]}
+    }
+  },
+  "voice-b036": {
+    "first_word": "B036.w01",
+    "transcript": "You guessed it again. We need a third number, pointing straight up from the tray.",
+    "takes": {
+      "ravi-b036": {"sha256": "41f592ed7a631465fc9e82336bfe9e86c6915a1bc39e81a818ebcab59ea9a32c", "wav_s": [0.0, 0.32, 0.58, 0.66, 1.16, 1.32, 1.64, 1.84, 2.18, 2.64, 3.16, 3.58, 3.72, 3.9, 4.02]}
+    }
+  },
+  "voice-b040": {
+    "first_word": "B040.w01",
+    "transcript": "Let’s keep a picture of this pattern, too.",
+    "takes": {
+      "ravi-b040": {"sha256": "9b15da6a57444021e6f0aeb3fe7e1cd696fac6ec7ee810f935bbc4820ed541e5", "wav_s": [0.0, 0.3, 0.56, 0.76, 1.14, 1.26, 1.46, 1.96]}
+    }
+  },
+  "voice-b043": {
+    "first_word": "B043.w01",
+    "transcript": "This cutter patrols the coast. On our map, it comes close to the houseboat in size, history, and speed.",
+    "takes": {
+      "ravi-b043": {"sha256": "012047de60df479642c73def381374f8a02ea43844602aabca69553a53707ffe", "wav_s": [0.01, 0.24, 0.54, 0.94, 1.06, 1.7, 1.8, 1.94, 2.26, 2.34, 2.7, 2.94, 3.04, 3.14, 3.64, 3.82, 4.32, 4.86, 5.08]}
+    }
+  },
+  "voice-b044": {
+    "first_word": "B044.w01",
+    "transcript": "But the houseboat was designed to be a home. Where does that purpose show up?",
+    "takes": {
+      "ravi-b044": {"sha256": "fb93ed81ab0a5d29ffe77a197071543e93528cecdd4d05c5475139923965ea18", "wav_s": [0.0, 0.44, 0.56, 1.02, 1.26, 1.74, 1.84, 1.98, 2.08, 2.84, 3.02, 3.26, 3.54, 3.92, 4.2]}
+    }
+  },
+  "voice-b045": {
+    "first_word": "B045.w01",
+    "transcript": "Move it this way, and its size changes. This way changes its history. Lift it, and its speed changes.",
+    "takes": {
+      "ravi-b045": {"sha256": "28b534d80d36ed160e64514a0756913fbacb30fe5c22c4ef9261828b13b94755", "wav_s": [0.0, 0.24, 0.36, 0.56, 0.92, 1.14, 1.26, 1.52, 2.18, 2.34, 2.56, 2.82, 2.94, 3.66, 3.92, 4.12, 4.34, 4.52, 4.86]}
+    }
+  },
+  "voice-b046": {
+    "first_word": "B046.w01",
+    "transcript": "To give purpose a direction of its own, we’d need a fourth number.",
+    "takes": {
+      "ravi-b046": {"sha256": "3870ffa753d9f00abc77588e4875aef0292c221cb0939f0e27a4e8f2a6d599df", "wav_s": [0.0, 0.1, 0.34, 0.8, 0.96, 1.42, 1.52, 1.7, 2.06, 2.26, 2.56, 2.76, 3.06]}
+    }
+  },
+  "voice-b047": {
+    "first_word": "B047.w01",
+    "transcript": "Where could its arrow go? There’s no direction left in this room that’s perpendicular to all three.",
+    "takes": {
+      "ravi-b047": {"sha256": "aa1a4db0926f9a84d9fe4a75b78b0e3012c028ebe86236bc9f4d7152e7c35754", "wav_s": [0.08, 0.42, 0.62, 0.84, 1.12, 1.58, 1.98, 2.22, 2.7, 2.92, 3.0, 3.18, 3.4, 3.74, 4.46, 4.64, 4.84]}
+    }
+  },
+  "voice-b048": {
+    "first_word": "B048.w01",
+    "transcript": "Let’s step inside the computer and look at our map another way.",
+    "takes": {
+      "ravi-b048": {"sha256": "749206ec69ab2f45e96a3c950a939de387aaad957f6009800b9599c857edc5a0", "wav_s": [0.0, 0.38, 0.7, 1.18, 1.3, 1.86, 2.12, 2.28, 2.34, 2.46, 2.82, 3.22]}
+    }
+  }
+}

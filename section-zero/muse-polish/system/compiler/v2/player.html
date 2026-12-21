@@ -19,7 +19,7 @@ body.capture #play{display:none}
   const q = new URLSearchParams(location.search);
   const stage = document.getElementById('stage');
   if (q.get('capture')) document.body.classList.add('capture');
-  const film = await MuseScene.load(q.get('scene'), stage);
+  const film = await MuseScene.load(q.get('scene'), stage, { voice: q.get('voice') });
   window.museFilm = film;
   await film.renderTime(0);
   window.museReady = { fps: film.fps, frames: film.frames, size: film.spec.size };

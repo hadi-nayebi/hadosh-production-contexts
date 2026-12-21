@@ -1,52 +1,92 @@
-# Section Zero editing guide for Units 1–4
+# Editing Section Zero, Units 1–4
 
-The reference is Muse’s 3e59ba8 cut. The entry point stays at [section-zero-b001-035.final.json](scenes/section-zero-b001-035.final.json) for compatibility with the existing player. Its historical filename does not limit the film to beat 35.
+The playable entry is [section-zero-b001-035.final.json](scenes/section-zero-b001-035.final.json). Its historical filename does not cap the film at beat 35. It mounts **four units, 20 scenes and 49 authored beats**. Unit 5 begins at 336.307255 s in the reference edit. The [continuation](scenes/section-zero/continuation.json) retains the existing format for Units 5–14.
 
-## Where to edit
+## Make a first edit
 
-| Change | Owner |
+Preview changes on a working copy. From the system directory, put the following array in a new file called `plan.json`.
+
+```json
+[
+  {"op":"hold","kind":"scene","id":"U2-S4","seconds":0.5}
+]
+```
+
+```sh
+film=scenes/section-zero-b001-035.final.json
+node tools/edit.mjs "$film" plan.json > preview.json
+cat preview.json
+```
+
+Check the files, joins, affected dependencies and timing deltas. B020 holds its outgoing picture, B021 starts 0.5 s later, and Unit 5 begins at 336.807255 s. The score keeps playing across the hold. Downstream timestamps update automatically. The [editor instructions](tools/EDITING.md) show how to replace a beat, scene or unit by ID, apply a reviewed revision, recover a failed write and move B043 across scenes. Direct JSON edits also work. Playback needs no preprocessing.
+
+## Choose the owner
+
+| Decision | Where to change it |
 | --- | --- |
-| Order a unit or hold before the next one | The manifest’s `composition.units` list and each mount’s `hold_after_s` |
-| Order, move or add a scene | The `scenes` list in [unit-01](scenes/section-zero/unit-01.json), [unit-02](scenes/section-zero/unit-02.json), [unit-03](scenes/section-zero/unit-03.json) or [unit-04](scenes/section-zero/unit-04.json) |
-| Change a beat, its narration, local art, effects or pause | The containing [scene file](scenes/section-zero/scenes). A scene file holds a one-element array so a list include can splice it into place. |
-| Move a spoken highlight | A marker in the voice clip, referenced by its stable word ID. A pulse with one beat lives on that beat. A pulse spanning two beats lives on their scene. |
-| Change a shared camera, prop or backdrop | [Continuous stage](scenes/section-zero/continuous-stage.json), its [picture and asset declarations](scenes/section-zero/stage), and unit-owned node groups mounted at named slots |
-| Change the music bed, voice choice or master mix | [Soundtrack](scenes/section-zero/soundtrack.json) |
-| Inspect the remaining film | [Continuation](scenes/section-zero/continuation.json) retains the existing Units 5–14 representation. |
-| Inspect source provenance and intent | [Production notes](scenes/section-zero/production-notes.json) |
+| Order of units or a pause before the next unit | The manifest's `composition.units` list. Put a boundary pause on the outgoing mount as `hold_after_s`. |
+| Order of scenes, unit wash or vignette | The `scenes` list and `unit.visual` in [U01](scenes/section-zero/unit-01.json), [U02](scenes/section-zero/unit-02.json), [U03](scenes/section-zero/unit-03.json) or [U04](scenes/section-zero/unit-04.json). |
+| Cast, blocking, camera choice and joins | The [scene file](scenes/section-zero/scenes) orders its beats. Use `visual.nodes` for scene layers, `$joins` for an effect repeated at internal boundaries, and `hold_after_s` to hold the scene. |
+| Narration, wording, effect, cue, shot or pause inside a scene | Move the complete beat. A clip owns its voice choices, trims and word offsets. A beat owns its `signals`, `hits`, `visual.shot`, local nodes and `timing.pause_after_s`. |
+| A prop changes in one shot | Use `visual.adjust` on that beat or change a local node. Declare a new asset ID if other uses must keep the old artwork. |
+| A recurring object's identity or appearance | [Object registry](scenes/objects/_index.json), one JSON file per registered object. Use `object_id` and, where needed, `object_state`. Other drawings can still point directly to a shared asset. |
+| A path across several scenes | [Stage plan](scenes/section-zero/stage/plan.json), [camera curves](scenes/section-zero/camera) and [continuous stage](scenes/section-zero/continuous-stage.json). Stage resources retain draw order and remain available if an owning voice or unit is removed. |
+| Music, voice modes, ducking, master gain | [Soundtrack](scenes/section-zero/soundtrack.json). New audio, picture and geometry files belong in `scenes/assets/`. |
+| Add another unit from scratch | [Direction study](scenes/direction-study.json) mounts a separate [unit](scenes/direction-study/unit.json) with its own two scenes, six beats, speech, camera, highlights and sound. The [insertion test](tests/direction-study.mjs) uses it without changing the main cut. |
 
-All include paths are relative to the entry file. The unit list controls playback order. Scene IDs follow the original storyboard and may differ from the number of the hosting unit. Keep those IDs stable. For example, U1-S4 opens runtime Unit 2. Moving a whole beat means moving its full record between arrays. Changing an object's box moves only that object.
+All includes are relative to the entry file, including nested includes. Scene files hold a one-element array so the loader can splice them into the ordered list. IDs are durable. Storyboard numbering and runtime grouping can differ. For example U1-S4 opens runtime U02 and U3-S6 lives in U04. Use the lists to determine membership. The historical notes in [production notes](scenes/section-zero/production-notes.json) and older provenance fields do not schedule the film.
 
-## Timing and continuity
+## Change timing without repairing downstream timecodes
 
-The loader expands the ordered tree, validates ownership and derives parent IDs and ranges. It sums durations once, then rounds the resulting boundaries to microseconds. Each beat ends where the next begins. The manifest duration is a cache. Playback derives it again on every load.
+The compiler expands includes, connects camera poses, resolves the selected narration and folds ordered durations into half-open intervals. A boundary belongs to the incoming beat. The scene, unit and film durations are derived. The top-level duration is an advisory cache.
 
-- `timing.src` selects a window on the original picture clock. It lets one camera and its objects continue across multiple beats. The source clock holds on its last frame when a beat is longer. A beat with no source needs its own visible content or an intentional blank. For a still, use equal source endpoints and positive `dur_s`.
-- A voiced beat can use `timing.follow` with a clip ID and a signed `tail_s`. The default take’s speech end after trimming sets the duration before any pause. A negative tail lets a clip continue across the join. Switching the playback voice preserves the common timeline. Recheck every available take when replacing speech.
-- `at` places speech onset for narration and file start for effects, both in beat seconds. Word offsets are relative to the clip’s speech onset. A scene key such as `["@B042", {"word_id":"B042.w04","offset_s":0.1}]` follows that word. A clip ID can replace the word ID. Twenty-one of these 49 beats have no active word table. Measure those cues before binding new effects.
-- A beat’s `pause_after_s`, a scene’s `hold_after_s` and a unit mount’s `hold_after_s` extend the outgoing picture. They sum if all are supplied. Audio tails and continuous music can remain audible. An internal spoken pause belongs in the recording or between its local clips.
-- `@scene_end` and `@unit_end` follow the last child. `["@scene_last","beat_end",-0.5]` begins half a second before the scene ends. `$joins` repeats a key pattern at each internal beat boundary. A voice cue, a scene edge and the camera’s source time serve different purposes.
-- The score starts on its own grid. The first fill and its level changes stay together. A short edit can bypass the fill if the receiving cue would interrupt it. The fade into Unit 5 follows that cue. Extending the cut beyond available music requires a new fill. The inherited first gain reduction occurs 4.978 s after the grid join. The reference mix is preserved.
-- The stage can use an optional slot for a removed unit. An optional modifier declares `requires_beat` or `requires_scene` when its target can outlive its trigger. Removing a trigger then leaves the underlying art intact. Update any required shared references at both joins. A dependency such as the B036 to B037 lighting transition may need explicit restaging when reordered.
+- A voiced beat can use `timing.follow` with a local clip ID and signed `tail_s`. Moving the default take or changing its trimmed speech end changes the beat length once. A negative tail permits the line to carry over the picture edit. Switching voice modes keeps the common picture clock. The sequential speech policy rejects overlapping spoken intervals independently in each mode.
+- `clip.at` places narration onset or an effect's file start in beat seconds. A pause inside a line belongs in that recording or between local clips. A pause between beats, scenes or units belongs on the outgoing container. Independently authored holds add. Silence in music or a still image is a separate decision.
+- [Word timing](WORD_TIMING.md) covers 951 tokens. A scene key such as `["@B042",{"word_id":"B042.w04","offset_s":0.1}]` follows the word on the common edit. A pulse can also follow a different reading in the selected voice. Use `clock: "stage"` on an additive signal inside a local overlay when targeting a source-backed pulse. The original B020 overlay holds its sticker steady above a pulsing stage object. Changing that overlay's clock changes the look.
+- For a local timing test, change `voice-b042.at` from 0.06 to 0.26 in [U4-S3](scenes/section-zero/scenes/U4-S3.json). Both highlights and B043 move by 0.2 seconds. A late cue outside its source window is rejected. In [U2-S2](scenes/section-zero/scenes/U2-S2.json), B013 and B015 each own one hit on the shared “eight” pulse. Either beat can move or disappear independently.
+- Both shutter clips live on beats. The approved effects list accepts a new local name for an existing file only when both its path and digest match. Approve a genuinely new effect in the manifest. Do not strip the voice information from a narration clip.
+- The first score fill stays on its own bar grid. A shortened edit can skip it. A longer edit can repeat the declared bars 25–68 with a beat-long equal-power crossfade. The outgoing fade, next cue and gain keys follow the receiving beat. The inherited gain dip 4.978 s after the first join is preserved.
 
-## Try a small change
+## Keep the camera and props together
 
-1. In [U4-S3](scenes/section-zero/scenes/U4-S3.json), change the `at` of `voice-b042` from 0.06 to 0.26. Both highlights and B043 move 0.2 seconds later. Other beats retain their local choreography.
-2. To test a hold, add `"hold_after_s": 2` to the first unit mount. Unit 2 starts at 41.828 seconds. The score keeps playing. Revert the example after checking.
-3. For a split, divide the source window, text and any affected clip and marker spans. Give the second beat and its clips fresh IDs. Trim each selected voice explicitly. B047’s WAV starts 0.430 s into the beat, so a 1.490 s file split falls at beat time 1.920 s. The [edit test](tests/editing.mjs) demonstrates the two source slices and an optional 1.77 s pause.
-4. To add a unit, mount a new JSON file with an unused unit ID, ordered scenes and the assets it owns. An unshared image replacement gets a new asset ID and changes only the intended consumer. Preserve the old ID for other uses. Keep new content in JSON and media.
+A shot selects a named performance, an offset and length **within that performance**, and two poses. Each of the 20 named rigs defines its own source origin and span. The four traveling rigs own reusable paths. The three-dimensional view includes eye, target, lens and projection center. A motion curve has local keys and one binding in the stage plan. Timing edits never rewrite those keys.
 
-## Verify before review
+For the original art, the player lowers a shot into a source window on the shared animated stage. That stage still contains original prop animations and time maps. It is editable source, and it has dependencies. Each beat can reuse a range of the same performance. New shots can use entirely local nodes like the direction study. A source-backed hold freezes the end of its performance. Cutting off a mandatory camera path is rejected.
 
-Run these commands from this directory with Node and Python 3. They use disposable data. The optional fourth command compares the unchanged migration against the system directory from the reference checkout.
+To move the shared galleon only in B014, merge this example into that beat's `visual` object.
+
+```json
+{
+  "adjust": {
+    "rank-print-galleon": {"x": [[0,0],[1,50]], "opacity": 0.8}
+  }
+}
+```
+
+The horizontal offset reaches 50 pixels after one second. The opacity multiplies the original. The adjustment resets on exit and on a backward seek. The same mechanism supports vertical offset, angle, scale and replacement of a single-image node's asset. A new image still needs an asset declaration. A missing or ambiguous target rejects the edit. An internal 3D primitive belongs in its space definition.
+
+When nonadjacent windows meet, a short dissolve uses one interpolated camera in the configured spaces. The named coordinate labels leave before the other set arrives. When poses differ, the compiler finds the shortest route by number of declared moves. It inserts silent travel and reports the extra duration. A path can run backward only when declared reversible. An unreachable pose stops the edit. A unit wash can follow a named motion, including an automatically inserted one. Deleting U4-S5 removes B048's voice while preserving the 4.039125-second screen entry into B049. Moving B043 after B046 changes three joins but adds no film time.
+
+For a split, supply two complete records. Partition the shot, text, local effects, marker IDs and every selected audio source. The [B047 example](tests/edit-cli.mjs) splits 1.49 seconds into the WAV, 1.92 seconds into the shot. If the new cut is inside a traveling move, first declare the intermediate pose and the two paths. A new viewpoint or prop arrangement still needs an editorial decision.
+
+## Reproduce the checks
+
+Use Node 18+ and Python 3.10+ in this directory. The browser checks need Playwright, aiohttp, Chromium and the media. Set `CHROMIUM` to the browser executable if necessary. Use a clean checkout for the fixed-cut regression tests.
 
 ```sh
 node tests/editing.mjs
+node tests/edit-cli.mjs
+node tests/stress-edits.mjs
+node tests/voice-pulses.mjs
 node tests/preview.cjs
-python3 capture/test_composition.py
-node tests/editing.mjs /path/to/reference/system
+node tests/direction-study.mjs
+python3 -B -m unittest discover -s capture -p 'test_*.py'
+python3 tests/score-seek.py
+python3 tests/joins.py
+python3 tests/seek.py
+python3 tests/seek.py --phone
 ```
 
-For playback, use the branch link in the review PR. The default preview extends past Unit 4. Unit 5 begins at 5:36.307255. Inspect the camera and props just before and after both changed joins. Seek back and play through them again in both voice modes. Listen for speech overlap and score gaps. A valid timeline cannot decide whether a new camera move or spoken performance works artistically.
+For a reference comparison, run `node tests/editing.mjs /path/to/reference/system` against Muse's 3e59ba8 cut or its 42fbe55 object reorganization. The comparison preserves timings, original editorial markers, assets, signals, score, rendered layer definitions and camera curves. New word tables and the removal of two unreachable animation keys are tested explicitly. The CLI writes only when given an apply command. Its tests use temporary copies.
 
-The test fixtures use this reference cut’s IDs and timings. Update expected values only after reviewing an intentional change. Keep the video-specific examples in tests and JSON. The HTML loads the generic JavaScript compiler. No media regeneration, preprocessing or MP4 editing is required for playback.
+The browser tests accept `--assets` for an offline media subset and verify the files used at sampled instants. Use `--out` on the picture tests to retain screenshots. Inspect both sides of every changed join, hear both voice modes, and seek back to the same instant. A clean schedule cannot judge whether a new story order makes sense.

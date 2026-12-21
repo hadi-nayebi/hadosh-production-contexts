@@ -547,15 +547,13 @@
           "$slot": [
            "U02",
            "in-teaching-surface-1"
-          ],
-          "optional": true
+          ]
          },
          {
           "$slot": [
            "U02",
            "in-teaching-surface-2"
-          ],
-          "optional": true
+          ]
          }
         ]
        }
@@ -7255,8 +7253,7 @@
     "$slot": [
      "U03",
      "in-film-7"
-    ],
-    "optional": true
+    ]
    }
   ]
  }

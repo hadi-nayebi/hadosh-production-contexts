@@ -22,13 +22,16 @@
      ],
      "keep_legacy_picture": true,
      "keep_reason": "Legacy picture compared with U4 v7 P7 (approved PDF panels are frames of our own player, VISUAL_NARRATION appendix): boats and grid clear; from one point above the tray a flower of rays grows, each ending in a cream name plate (12 up at the panel moment, cutter arrives in B040); camera still. Kept: no TARGET item for this beat in the approved panel text; G6 frames in hidden_files/video_build/evidence/B039/ (G6 start+0.3 / mid / end-0.3) checked by eye against the panel by W7 before landing.",
-     "keep_panels": "U4 v7 P7"
+     "keep_panels": "U4 v7 P7",
+     "shot": {
+      "rig": "map",
+      "at_s": 0.0,
+      "duration_s": 5.02,
+      "from": "table",
+      "to": "table"
+     }
     },
     "timing": {
-     "src": [
-      282.020484,
-      287.040484
-     ],
      "pause_after_s": 0.9,
      "follow": {
       "clip_id": "voice-b039",
@@ -190,7 +193,14 @@
       }
      ],
      "keep_legacy_picture": true,
-     "keep_reason": "U4 v7 P8 + W23 keep-reject fix: print-b040 shrink retimed/resized to panel card bbox [945,325,260,148] (scale .203@(953,333), ends 281.65), cutter tag point moved to projected P8 centre (520,490). Legacy tray/13-ray map otherwise matches P8. Awaiting G6 frame confirm."
+     "keep_reason": "U4 v7 P8 + W23 keep-reject fix: print-b040 shrink retimed/resized to panel card bbox [945,325,260,148] (scale .203@(953,333), ends 281.65), cutter tag point moved to projected P8 centre (520,490). Legacy tray/13-ray map otherwise matches P8. Awaiting G6 frame confirm.",
+     "shot": {
+      "rig": "map",
+      "at_s": 5.02,
+      "duration_s": 2.936,
+      "from": "table",
+      "to": "table"
+     }
     },
     "built": {
      "job": "EXEC-B040-REPLACE-SKEL",
@@ -199,10 +209,6 @@
      "next": "PLN-B040-043-v2 r2-D6 two cards bottom-left; r2-A1 remake snapshot from current frame"
     },
     "timing": {
-     "src": [
-      287.040484,
-      289.976484
-     ],
      "follow": {
       "clip_id": "voice-b040",
       "tail_s": 0.588667
@@ -243,7 +249,49 @@
        "ravi": "ravi-b040",
        "previous": null
       },
-      "at": 0.32
+      "at": 0.32,
+      "markers": [
+       {
+        "id": "B040.w01",
+        "word": "Let’s",
+        "offset_s": 0.0
+       },
+       {
+        "id": "B040.w02",
+        "word": "keep",
+        "offset_s": 0.3
+       },
+       {
+        "id": "B040.w03",
+        "word": "a",
+        "offset_s": 0.56
+       },
+       {
+        "id": "B040.w04",
+        "word": "picture",
+        "offset_s": 0.76
+       },
+       {
+        "id": "B040.w05",
+        "word": "of",
+        "offset_s": 1.14
+       },
+       {
+        "id": "B040.w06",
+        "word": "this",
+        "offset_s": 1.26
+       },
+       {
+        "id": "B040.w07",
+        "word": "pattern,",
+        "offset_s": 1.46
+       },
+       {
+        "id": "B040.w08",
+        "word": "too.",
+        "offset_s": 1.96
+       }
+      ]
      }
     ]
    },
@@ -300,7 +348,14 @@
       }
      ],
      "keep_legacy_picture": true,
-     "keep_reason": "U4 v7 (plans/context/units/unit-04-APPROVED-v7.pdf, panels_v7) P9: settled 13-ray flower held still, fixed camera, keepsake card lower right PROVISIONAL: matched from the panel text only, legacy frames NOT yet compared (capture OOM 2026-12-19 19:1x-19:41); confirm on G6 frames before landing."
+     "keep_reason": "U4 v7 (plans/context/units/unit-04-APPROVED-v7.pdf, panels_v7) P9: settled 13-ray flower held still, fixed camera, keepsake card lower right PROVISIONAL: matched from the panel text only, legacy frames NOT yet compared (capture OOM 2026-12-19 19:1x-19:41); confirm on G6 frames before landing.",
+     "shot": {
+      "rig": "map",
+      "at_s": 7.956,
+      "duration_s": 2.756687,
+      "from": "table",
+      "to": "table"
+     }
     },
     "built": {
      "job": "EXEC-B041",
@@ -310,10 +365,6 @@
     },
     "_why": "deliberate 1.64s search silence after the question — viewer finds the closest pair before B042 names it (cut 270.23→271.87, PACING deliberate hold) | EXEC-B041 J5 partial: target B042 onset = speech end 283.348+1.64 = 284.988, SKEL-FIX-B042-PACE (row 5853) pinned B042 onset 283.998 (gap 0.650) per its measured band; shifting B042+ cascades every downstream fragment/music anchor, so the shift is owed to the SKEL-FIX chain re-run, not silently absorbed here",
     "timing": {
-     "src": [
-      289.976484,
-      292.733171
-     ],
      "follow": {
       "clip_id": "voice-b041",
       "tail_s": 0.576687

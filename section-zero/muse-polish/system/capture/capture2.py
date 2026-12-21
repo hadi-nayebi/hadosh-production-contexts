@@ -11,7 +11,7 @@ usage: python capture2.py SCENE_JSON OUT.mp4 [--frames A B] [--chrome PATH] [--p
 Asset srcs may be relative to the scene or absolute local paths (measurement tools write such scenes).
 """
 import argparse, base64, json, mimetypes, os, pathlib, subprocess, tempfile
-from urllib.parse import urlparse, unquote
+from urllib.parse import urlparse, unquote, urlencode
 import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import scene_include   # root + fragment scenes (generic includes)
 
@@ -26,7 +26,7 @@ ap.add_argument('--jpeg', type=int, help='review mode: JPEG screenshots at this 
 ap.add_argument('--audio-only', help='write only the scene sound (rendered by audio.js) to this WAV and exit')
 ap.add_argument('--audio-range', nargs=2, type=float, help='with --audio-only: scene seconds A B (default whole scene)')
 ap.add_argument('--only', help='comma list of frames: write PNGs to --png-dir only, no MP4')
-ap.add_argument('--voice', help="voice mode for the sound (scene voice_modes key, e.g. 'mixed'); default = the scene's default mode")
+ap.add_argument('--voice', help="voice mode for sound and word pulses (scene voice_modes key, e.g. 'mixed'); default = the scene's default mode")
 a = ap.parse_args()
 
 root = pathlib.Path(__file__).resolve().parent.parent  # .../system
@@ -94,7 +94,8 @@ with sync_playwright() as p:
     errors = []
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.route(ORIGIN + '/**', serve)
-    page.goto(f'{ORIGIN}/compiler/v2/player.html?capture=1&scene={scene_url}', timeout=180000)
+    query = urlencode({'capture': 1, 'scene': scene_url, 'voice': a.voice or ''})
+    page.goto(f'{ORIGIN}/compiler/v2/player.html?{query}', timeout=180000)
     page.wait_for_function('window.museReady || window.museError', timeout=900000)
     if page.evaluate('window.museError || null'): raise SystemExit('scene error: ' + page.evaluate('window.museError'))
     info = page.evaluate('window.museReady')

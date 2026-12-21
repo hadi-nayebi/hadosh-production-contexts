@@ -34,7 +34,14 @@
      ],
      "keep_legacy_picture": true,
      "keep_reason": "Legacy picture compared with U3 v5 P7-P8 (approved PDF panels are frames of our own player, VISUAL_NARRATION appendix): white yacht arrives directly below the galleon on the dashed vertical guide, then a complete hold through \"Where would it go?\". Kept: no TARGET item for this beat in the approved panel text; G6 frames in hidden_files/video_build/evidence/B024/ (G6 start+0.3 / mid / end-0.3) checked by eye against the panel by W7 before landing.",
-     "keep_panels": "U3 v5 P7-P8"
+     "keep_panels": "U3 v5 P7-P8",
+     "shot": {
+      "rig": "axes",
+      "at_s": 0.0,
+      "duration_s": 5.9,
+      "from": "plane",
+      "to": "plane"
+     }
     },
     "audio": {
      "voice": "clean voice-only file(s), one per line: assets/voice/lines/B024_what-about-a-yacht.wav",
@@ -47,10 +54,6 @@
     },
     "status": "built in system (batch 5, section-zero-b001-025.json; awaiting Hadi review)",
     "timing": {
-     "src": [
-      154.56115,
-      160.46115
-     ],
      "pause_after_s": 1.0,
      "follow": {
       "clip_id": "voice-024",
@@ -228,7 +231,14 @@
      ],
      "keep_legacy_picture": true,
      "keep_reason": "Legacy picture compared with U3 v5 P9a-P9 (approved PDF panels are frames of our own player, VISUAL_NARRATION appendix): runabout glides from the centre to lower-left, yacht drops about one grid row, dashed horizontal guide joins runabout to yacht; triangle galleon/yacht/runabout. Kept: no TARGET item for this beat in the approved panel text; G6 frames in hidden_files/video_build/evidence/B025/ (G6 start+0.3 / mid / end-0.3) checked by eye against the panel by W7 before landing.",
-     "keep_panels": "U3 v5 P9a-P9"
+     "keep_panels": "U3 v5 P9a-P9",
+     "shot": {
+      "rig": "axes",
+      "at_s": 5.9,
+      "duration_s": 7.467,
+      "from": "plane",
+      "to": "plane"
+     }
     },
     "audio": {
      "voice": "clean voice-only file(s), one per line: assets/voice/lines/B025_where-would-you-put-a-runabout.wav",
@@ -241,10 +251,6 @@
     },
     "status": "built in system (batch 5, section-zero-b001-025.json; awaiting Hadi review)",
     "timing": {
-     "src": [
-      160.46115,
-      167.92815
-     ],
      "follow": {
       "clip_id": "voice-025",
       "tail_s": -0.048
@@ -459,7 +465,14 @@
       }
      ],
      "keep_legacy_picture": true,
-     "keep_reason": "U3 v5 (plans/context/units/unit-03-APPROVED-v5.pdf, panels_v5) P10a-P10: size line highlights (boats by size on the line), then dashed guides turn solid comparing size and history on the plane PROVISIONAL: matched from the panel text only, legacy frames NOT yet compared (capture OOM 2026-12-19 19:1x-19:41); confirm on G6 frames before landing."
+     "keep_reason": "U3 v5 (plans/context/units/unit-03-APPROVED-v5.pdf, panels_v5) P10a-P10: size line highlights (boats by size on the line), then dashed guides turn solid comparing size and history on the plane PROVISIONAL: matched from the panel text only, legacy frames NOT yet compared (capture OOM 2026-12-19 19:1x-19:41); confirm on G6 frames before landing.",
+     "shot": {
+      "rig": "axes",
+      "at_s": 13.367,
+      "duration_s": 7.1,
+      "from": "plane",
+      "to": "plane"
+     }
     },
     "audio": {
      "voice": "clean voice-only file(s), one per line: assets/voice/lines/B025_where-would-you-put-a-runabout.wav, assets/voice/lines/B026_size-and-history.wav",
@@ -473,10 +486,6 @@
     },
     "status": "built in system (batch 6, section-zero-b001-030.json; awaiting Hadi review)",
     "timing": {
-     "src": [
-      167.92815,
-      175.02815
-     ],
      "follow": {
       "clip_id": "voice-026",
       "tail_s": 1.245
@@ -504,7 +513,124 @@
        "previous": null
       },
       "voices_why": "Hadi 2026-12-11 02:32: iterated part plays Ravi until final clone swap",
-      "at": 0.195
+      "at": 0.195,
+      "markers": [
+       {
+        "id": "B026.w01",
+        "word": "On",
+        "offset_s": 0.0
+       },
+       {
+        "id": "B026.w02",
+        "word": "the",
+        "offset_s": 0.15
+       },
+       {
+        "id": "B026.w03",
+        "word": "line,",
+        "offset_s": 0.29
+       },
+       {
+        "id": "B026.w04",
+        "word": "we",
+        "offset_s": 0.79
+       },
+       {
+        "id": "B026.w05",
+        "word": "could",
+        "offset_s": 0.91
+       },
+       {
+        "id": "B026.w06",
+        "word": "arrange",
+        "offset_s": 1.19
+       },
+       {
+        "id": "B026.w07",
+        "word": "these",
+        "offset_s": 1.45
+       },
+       {
+        "id": "B026.w08",
+        "word": "boats",
+        "offset_s": 1.61
+       },
+       {
+        "id": "B026.w09",
+        "word": "by",
+        "offset_s": 1.81
+       },
+       {
+        "id": "B026.w10",
+        "word": "size.",
+        "offset_s": 1.97
+       },
+       {
+        "id": "B026.w11",
+        "word": "On",
+        "offset_s": 2.65
+       },
+       {
+        "id": "B026.w12",
+        "word": "the",
+        "offset_s": 2.73
+       },
+       {
+        "id": "B026.w13",
+        "word": "plane,",
+        "offset_s": 2.83
+       },
+       {
+        "id": "B026.w14",
+        "word": "we",
+        "offset_s": 3.31
+       },
+       {
+        "id": "B026.w15",
+        "word": "can",
+        "offset_s": 3.43
+       },
+       {
+        "id": "B026.w16",
+        "word": "see",
+        "offset_s": 3.57
+       },
+       {
+        "id": "B026.w17",
+        "word": "how",
+        "offset_s": 3.71
+       },
+       {
+        "id": "B026.w18",
+        "word": "they",
+        "offset_s": 3.83
+       },
+       {
+        "id": "B026.w19",
+        "word": "compare",
+        "offset_s": 3.95
+       },
+       {
+        "id": "B026.w20",
+        "word": "both",
+        "offset_s": 4.39
+       },
+       {
+        "id": "B026.w21",
+        "word": "size",
+        "offset_s": 4.63
+       },
+       {
+        "id": "B026.w22",
+        "word": "and",
+        "offset_s": 5.13
+       },
+       {
+        "id": "B026.w23",
+        "word": "history.",
+        "offset_s": 5.33
+       }
+      ]
      }
     ]
    }

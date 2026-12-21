@@ -26,6 +26,35 @@ def _hold(beat, seconds):
         timing['pause_after_s'] = _seconds(timing.get('pause_after_s', 0) + seconds)
 
 
+def _take_onsets(spec, beat, clip, word):
+    """Compile asset-specific starts for pulses. Keep the shared word table intact."""
+    if 'take_offsets_s' not in word:
+        return
+    offsets = word.pop('take_offsets_s')
+    if not isinstance(offsets, dict):
+        raise ValueError(f"{word['id']}: expected offsets by asset")
+    voices = clip.get('voices') or {}
+    variants = {k: {'asset': v} if isinstance(v, str) else v for k, v in voices.items() if v}
+    for asset, dt in offsets.items():
+        if not any(v['asset'] == asset for v in variants.values()) or _seconds(dt) < 0:
+            raise ValueError(f"{word['id']}: invalid offset for {asset}")
+    for mode, config in spec.get('voice_modes', {}).get('modes', {}).items():
+        take = next((variants[k] for k in config.get('order', config) if k in variants), None)
+        if not take or take['asset'] not in offsets:
+            continue
+        asset = take['asset']
+        a = spec.get('assets', {}).get(asset)
+        if not a or not a.get('speech_s'):
+            raise ValueError(f"{word['id']}: missing speech bounds for {asset}")
+        trim = take.get('sourceStart', clip.get('sourceStart', 0))
+        pos = a['speech_s'][0] + offsets[asset]
+        stop = min(a['speech_s'][1], trim + take.get('len', a['dur_s'] - trim))
+        if not trim <= pos < stop:
+            raise ValueError(f"{word['id']}: outside {asset} speech window")
+        table = spec.setdefault('_voice_onsets', {}).setdefault(mode, {}).setdefault(beat['id'], {})
+        table[word['id']] = _seconds(clip['at'] + offsets[asset])
+
+
 def _follow(spec, beat, clips):
     timing = beat.get('timing')
     bid = beat['id']
@@ -104,7 +133,7 @@ def _check_pulses(owner, signals, clocks, local=False):
             _number(ref.get('offset_s', 0))
 
 
-def _anchors(value, clocks, beats):
+def _anchors(value, clocks, beats, trimmed_words):
     """Expand scene boundaries and beat joins before resolving local cue times."""
     first, last = '@' + beats[0]['id'], '@' + beats[-1]['id']
     aliases = {'@scene_first': first, '@scene_last': last,
@@ -120,6 +149,8 @@ def _anchors(value, clocks, beats):
                 if not isinstance(ref, str):
                     raise ValueError(f'{v[0]} cannot be used with a word or clip anchor')
                 keys = [k for k in ('word_id', 'clip_id') if k in cue]
+                if 'word_id' in cue and (ref[1:], cue['word_id']) in trimmed_words:
+                    raise ValueError(f"{ref}: {cue['word_id']} outside narration trim")
                 at = clocks.get((ref[1:], keys[0], cue[keys[0]])) if len(keys) == 1 else None
                 if at is None:
                     raise ValueError(f'{ref}: unknown scene anchor {cue}')
@@ -182,30 +213,284 @@ def _mount(node, slots, units, mounted):
     node['children'] = children
 
 
-def _active_modifiers(node, seen):
-    """A shared picture may outlive the beat or scene authoring its pulse."""
+def _finite(value):
+    return type(value) in (float, int) and isfinite(value)
+
+
+def _check_stage(spec, node, seen):
+    """Remove unavailable optional modifiers, then validate the mounted stage."""
     if isinstance(node, list):
         for item in node:
-            _active_modifiers(item, seen)
+            _check_stage(spec, item, seen)
     elif isinstance(node, dict):
         if isinstance(node.get('add'), list):
             keep = []
             for item in node['add']:
                 if isinstance(item, dict):
-                    if (('requires_beat' in item and item['requires_beat'] not in seen['beats'])
-                            or ('requires_scene' in item and item['requires_scene'] not in seen['scenes'])):
+                    if ((item.get('requires_beat') and item['requires_beat'] not in seen['beats'])
+                            or (item.get('requires_scene') and item['requires_scene'] not in seen['scenes'])):
                         continue
                     item.pop('requires_beat', None)
                     item.pop('requires_scene', None)
                 keep.append(item)
             node['add'] = keep
+        for name, track in (node.get('tracks') or {}).items():
+            if (isinstance(track, list) and all(isinstance(x, list) and x and _finite(x[0]) for x in track)
+                    and any(b[0] < a[0] for a, b in zip(track, track[1:]))):
+                raise ValueError(f"{node.get('id')}: descending {name} times")
+        for kind in ('signal', 'asset'):
+            name = node.get(kind)
+            if isinstance(name, str) and name not in spec.get(kind + 's', {}):
+                raise ValueError(f'dangling stage {kind} {name}')
         for item in node.values():
-            _active_modifiers(item, seen)
+            _check_stage(spec, item, seen)
+
+
+def _valid_adjustment(prop, value):
+    if prop not in ('x', 'y', 'scale', 'angle', 'opacity'):
+        return False
+
+    def valid(v):
+        return (_finite(v) and (prop != 'opacity' or 0 <= v <= 1)
+                and (prop != 'scale' or v > 0))
+
+    if valid(value):
+        return True
+    if not isinstance(value, list) or not value:
+        return False
+    previous = -1
+    for key in value:
+        if (not isinstance(key, list) or len(key) < 2 or not _finite(key[0])
+                or key[0] < 0 or key[0] <= previous or not valid(key[1])):
+            return False
+        previous = key[0]
+    return True
+
+
+def _check_adjustments(spec, beats):
+    """Only unique, mounted targets can accept a beat's local overrides."""
+    modified = [beat for beat in beats if beat.get('visual', {}).get('adjust')]
+    if not modified:
+        return
+    targets = {}
+
+    def index(node):
+        if not isinstance(node, dict):
+            return
+        name = node.get('id')
+        if name:
+            targets[name] = None if name in targets else node
+        for child in node.get('children', []):
+            index(child)
+
+    index(spec.get('root'))
+    for beat in modified:
+        bid = beat['id']
+        for name, props in beat['visual']['adjust'].items():
+            node = targets.get(name)
+            if not node:
+                raise ValueError(f'{bid}: unknown or ambiguous stage target {name}')
+            for prop, value in props.items():
+                if prop == 'asset':
+                    if (node.get('type') != 'image' or node.get('frames') is not None
+                            or not isinstance(value, str) or value not in spec.get('assets', {})):
+                        raise ValueError(f'{bid}: invalid replacement for {name}')
+                elif not _valid_adjustment(prop, value):
+                    raise ValueError(f'{bid}: invalid local {prop} on {name}')
+
+
+def _check_markers(spec, beat, clip, trimmed):
+    """Keep source transcript onsets, but exclude trimmed words from active pulses and scene keys."""
+    if (not clip.get('markers') or not clip.get('voices')
+            or spec.get('sequence', {}).get('speech_policy') != 'sequential'):
+        return
+    vm = spec.get('voice_modes') or {}
+    order = vm.get('modes', {}).get(vm.get('default'), {}).get('order', [])
+    take = next((clip['voices'][k] for k in order if clip['voices'].get(k)), {})
+    if isinstance(take, str):
+        take = {'asset': take}
+    asset = spec.get('assets', {}).get(take.get('asset'), {})
+    if not asset.get('speech_s'):
+        raise ValueError(f"{clip['id']}: missing default recording for markers")
+    trim = _number(take.get('sourceStart', clip.get('sourceStart', 0)))
+    duration = _number(asset.get('dur_s'))
+    end = trim + _number(take.get('len', duration - trim))
+    previous = -1
+    for word in clip['markers']:
+        at = _seconds(_number(asset['speech_s'][0]) + _seconds(word.get('offset_s')))
+        # Allow half a millisecond for inherited rounded transcript onsets.
+        if at < -0.0005 or at >= duration or at < previous:
+            raise ValueError(f"{clip['id']}/{word['id']}: invalid marker position in recording")
+        if at < trim - 0.0005 or at >= end:
+            trimmed.add((beat['id'], word['id']))
+        previous = at
+
+
+def prepare_shots(spec, required_motion):
+    """Mount shared camera curves and connect adjacent authored poses in edit order."""
+    plan = spec.pop('stage_plan', None)
+    if plan is None:
+        return []
+    if not isinstance(plan, dict) or not isinstance(plan.get('rigs'), dict):
+        raise ValueError('missing stage rigs')
+    units, rigs = spec['composition']['units'], plan['rigs']
+
+    def rounded(t):
+        scaled = _number(t) * 1e10
+        base = floor(scaled)
+        return (base + (scaled - base >= 0.5)) / 1e10
+
+    def pos(t, name):
+        if _number(t) < 0:
+            raise ValueError(f'{name}: expected nonnegative seconds')
+        return t
+
+    graph, poses = {}, set()
+    for name, rig in rigs.items():
+        pos(rig.get('origin_s'), name)
+        if not pos(rig.get('duration_s'), name) or not rig.get('from') or not rig.get('to'):
+            raise ValueError(f'{name}: incomplete rig')
+        poses.update((rig['from'], rig['to']))
+        if 'route' in rig:
+            motion = rig['route']
+            if (not pos(motion.get('duration_s'), name)
+                    or pos(motion.get('at_s'), name) + motion['duration_s'] > rig['duration_s'] + 1e-8):
+                raise ValueError(f'{name}: invalid camera route interval')
+            for reverse in ([False, True] if motion.get('reversible') else [False]):
+                a, b = (rig['to'], rig['from']) if reverse else (rig['from'], rig['to'])
+                graph.setdefault(a, []).append({'rig': name, 'from': a, 'to': b,
+                                                'reverse': reverse, 'at_s': motion.get('at_s'),
+                                                'duration_s': motion.get('duration_s')})
+
+    for curve in plan.get('curves', []):
+        path, keys = curve.get('path'), []
+        if (not isinstance(path, list) or not path or any(not isinstance(k, str)
+                or k in ('__proto__', 'constructor', 'prototype') for k in path)):
+            raise ValueError('invalid camera binding')
+        for segment in curve['segments']:
+            for t, *rest in segment['keys']:
+                at = rounded(pos(segment.get('origin_s'), path) + pos(t, path))
+                if keys and keys[-1][0] > at:
+                    raise ValueError(f'descending camera keys {path}')
+                keys.append([at, *rest])
+        if not keys:
+            raise ValueError('invalid camera binding')
+        target = spec
+        for name in path[:-1]:
+            if not isinstance(target, dict) or name not in target:
+                raise ValueError(f'missing camera binding {path}')
+            target = target[name]
+        if not isinstance(target, dict) or path[-1] in target:
+            raise ValueError(f'two owners for camera curve {path}')
+        target[path[-1]] = keys
+
+    def route(a, b):
+        # Shortest path by number of motions. Plan order breaks ties.
+        if a is None or a == b:
+            return []
+        queue, seen = [(a, [])], {a}
+        for here, path in queue:
+            for edge in graph.get(here, []):
+                to = edge['to']
+                if to == b:
+                    return [*path, edge]
+                if to not in seen:
+                    seen.add(to)
+                    queue.append((to, [*path, edge]))
+        raise ValueError(f'no camera route from {a} to {b}')
+
+    pose = last = before = None
+    pulses, events = plan.get('pulses', {}), {}
+    for mount in units:
+        source, anchors = mount['source'], {}
+
+        def place(beat, shot, silent):
+            nonlocal pose, last, before
+            bid, name, timing = beat['id'], shot.get('rig'), beat.get('timing')
+            rig = rigs.get(name)
+            reverse = shot.get('reverse', False)
+            endpoints = (shot.get('from'), shot.get('to'))
+            if (not rig or not isinstance(timing, dict) or timing.keys() & {'src', 'reverse', 'blend_s'}
+                    or not poses.issuperset(endpoints) or not pos(shot.get('duration_s'), bid)
+                    or pos(shot.get('at_s'), bid) + shot['duration_s'] > rig['duration_s'] + 1e-8
+                    or (reverse and not silent)
+                    or endpoints != ((rig['to'], rig['from']) if reverse else (rig['from'], rig['to']))):
+                raise ValueError(f'{bid}: invalid shot or endpoints for {name}')
+            travel = rig.get('route')
+            if (not silent and shot['from'] != shot['to'] and travel
+                    and (shot['at_s'] > travel['at_s'] + 1e-8
+                         or shot['at_s'] + shot['duration_s'] < travel['at_s'] + travel['duration_s'] - 1e-8)):
+                raise ValueError(f'{bid}: motion cut short. Cover the full camera route.')
+            start = rounded(rig['origin_s'] + shot['at_s'])
+            end = rounded(start + shot['duration_s'])
+            timing['src'] = [start, end]
+            if reverse:
+                timing['reverse'] = True
+            if last is not None and abs(last - (end if reverse else start)) > 1e-7 and plan.get('blend_s'):
+                timing['blend_s'] = pos(plan['blend_s'], bid)
+            if not reverse:
+                anchors.setdefault(name, bid)
+            if silent:
+                beat['bridge'] = {k: shot[k] for k in ('rig', 'from', 'to')}
+            else:
+                if shot['from'] != shot['to']:
+                    required_motion[bid] = shot['duration_s']
+                del beat['visual']['shot']
+            pose, last, before = shot['to'], (start if reverse else end), bid
+            return beat
+
+        def bridges(next_id, want):
+            return [place({'id': f'~bridge-{before}-{next_id}-{i}', 'timing': {}}, edge, True)
+                    for i, edge in enumerate(route(pose, want))]
+
+        for scene in source['scenes']:
+            if not scene.get('beats'):
+                raise ValueError(f'{scene["id"]}: empty scene')
+            beats = []
+            for beat in scene['beats']:
+                for name, hit in beat.pop('hits', {}).items():
+                    if name not in pulses:
+                        raise ValueError(f'{beat["id"]}: unknown pulse {name}')
+                    events.setdefault(name, []).append({**hit, 'beat': beat['id']})
+                shot = beat.get('visual', {}).get('shot')
+                if shot is not None:
+                    beats.extend(bridges(beat['id'], shot.get('from')))
+                    place(beat, shot, False)
+                beats.append(beat)
+            scene['beats'] = beats
+        if mount is units[-1] and plan.get('exit'):
+            tail = bridges('exit', plan['exit'])
+            if tail:
+                # The authored unit pause stays on its beat before automatic exit motion.
+                _hold(source['scenes'][-1]['beats'][-1], mount.pop('hold_after_s', 0))
+                source['scenes'].append({'id': '~exit-' + source['unit']['id'], 'beats': tail})
+
+        def anchor(value):
+            if isinstance(value, list):
+                if value and isinstance(value[0], str) and value[0].startswith('@motion/'):
+                    name = value[0][8:]
+                    if name not in rigs:
+                        raise ValueError(f'unknown motion {name}')
+                    return ['@' + anchors[name], *value[1:]] if name in anchors else 0
+                return [anchor(x) for x in value]
+            if isinstance(value, dict):
+                return {k: anchor(x) for k, x in value.items()}
+            return value
+
+        if 'visual' in source['unit']:
+            source['unit']['visual'] = anchor(source['unit']['visual'])
+
+    for name, pulse in pulses.items():
+        signals = spec.setdefault('signals', {})
+        if name in signals or name == '__proto__':
+            raise ValueError(f'duplicate pulse {name}')
+        signals[name] = {**pulse, 'at': events.get(name, [])}
+    return plan.get('resources', [])
 
 
 def compose(spec):
     """Lower once, removing the composition so prepared scenes can be loaded again."""
-    composition = spec.pop('composition')
+    composition = spec['composition']
     if (not isinstance(composition, dict) or isinstance(composition.get('version'), bool)
             or composition.get('version') != 1 or not isinstance(composition.get('units'), list)):
         raise ValueError('unsupported composition')
@@ -229,14 +514,31 @@ def compose(spec):
             raise ValueError(f'{key}: duplicate or invalid key {sorted(overlap)}')
         target.update(entries)
 
-    sources = [entry['source'] for entry in composition['units']]
-    for source in sources:
+    trimmed_words = set()
+    required_motion = {}
+    resources = prepare_shots(spec, required_motion)
+    del spec['composition']
+
+    def collect(source, owner):
         for key in ('assets', 'cues', 'signals', 'tracks', 'spaces'):
             merge(key, source.get(key))
-        unit = source['unit']
-        append('units', unit)
         for name, nodes in source.get('nodes', {}).items():
-            slots[unit['id'], name] = nodes
+            if (owner, name) in slots:
+                raise ValueError(f'duplicate slot {owner}/{name}')
+            slots[owner, name] = nodes
+
+    stage_ids = set()
+    for resource in resources:
+        owner = resource.get('id')
+        if not owner or owner in stage_ids:
+            raise ValueError(f'duplicate or unnamed stage {owner}')
+        stage_ids.add(owner)
+        collect(resource, owner)
+
+    sources = [entry['source'] for entry in composition['units']]
+    for source in sources:
+        append('units', source['unit'])
+        collect(source, source['unit']['id'])
 
     for entry, source in zip(composition['units'], sources):
         unit, scenes = source['unit'], source['scenes']
@@ -264,11 +566,13 @@ def compose(spec):
                                 raise ValueError(f"{clip['id']}: trimmed voice needs a length per take")
                     if 'at' in clip:
                         clocks[beat['id'], 'clip_id', clip['id']] = _number(clip['at'])
+                    _check_markers(spec, beat, clip, trimmed_words)
                     for word in clip.pop('markers', []):
                         key = (beat['id'], 'word_id', word['id'])
                         if not word['id'] or key in clocks:
                             raise ValueError(f'missing or duplicate word {key}')
                         word['onset_s'] = _seconds(_number(clip.get('at')) + _number(word.pop('offset_s', None)))
+                        _take_onsets(spec, beat, clip, word)
                         clocks[key] = word['onset_s']
                         words.append(word)
                 if words:
@@ -277,10 +581,14 @@ def compose(spec):
                 _check_pulses(beat['id'], owned, clocks, local=True)
                 merge('signals', owned)
                 _follow(spec, beat, clips)
+                # A hold freezes a completed move. It cannot repair a truncated one.
+                duration = beat['timing'].get('dur_s')
+                if duration is not None and duration + 1e-8 < required_motion.get(beat['id'], 0):
+                    raise ValueError(f"{beat['id']}: motion cut short")
             _check_pulses(scene['id'], signals, clocks)
             merge('signals', signals)
             if 'visual' in scene:
-                scene['visual'] = _anchors(scene['visual'], clocks, beats)
+                scene['visual'] = _anchors(scene['visual'], clocks, beats, trimmed_words)
             _hold(beats[-1], scene.pop('hold_after_s', 0))
             scene['beats'] = [beats[0]['id'], beats[-1]['id']]
         _hold(arrays['beats'][-1], entry.get('hold_after_s', 0))
@@ -290,7 +598,16 @@ def compose(spec):
     for key, rows in arrays.items():
         spec[key] = rows + spec.get(key, [])
     _mount(spec.get('root'), slots, seen['units'], set())
-    _active_modifiers(spec.get('root'), seen)
+    _check_stage(spec, spec.get('root'), seen)
+    _check_adjustments(spec, arrays['beats'])
+    if trimmed_words:
+        for name, signal in spec.get('signals', {}).items():
+            if signal.get('type') != 'pulse':
+                continue
+            at = signal.get('at')
+            for ref in (at if isinstance(at, list) else [at]):
+                if isinstance(ref, dict) and (ref.get('beat'), ref.get('word_id')) in trimmed_words:
+                    raise ValueError(f"pulse {name}: {ref['word_id']} outside narration trim")
     if slots:
         raise ValueError(f'unused slots: {sorted(slots)}')
     return spec

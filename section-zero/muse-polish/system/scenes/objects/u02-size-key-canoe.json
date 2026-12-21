@@ -1,0 +1,20 @@
+{
+  "u02-size-key-canoe": {
+    "id": "u02-size-key-canoe",
+    "level": "unit",
+    "unit": "U02",
+    "asset": "recap-key-green-light",
+    "accepted": "Hadi E3 2026-12-20 19:29 light step of the size ramp (canoe)",
+    "superseded": ["recap-key-green"],
+    "baked_into": [
+      {
+        "node": "two-size-rail",
+        "assets_prefix": "cer-b21-size-rail",
+        "position": "left key",
+        "baked_from_sha256": "797d1f303c2cae60c8a7770456a2a807517fac952076c600fb4a8c878b44ccdf",
+        "how": "E13 2026-12-20 20:46: B021 tilt frames recoloured with the exact E3 palette map"
+      }
+    ],
+    "kind": "2D"
+  }
+}

@@ -58,7 +58,14 @@
      ],
      "keep_legacy_picture": true,
      "keep_reason": "Legacy picture compared with U1 v9 P9-P11 (approved PDF panels are frames of our own player, VISUAL_NARRATION appendix): WORDS pulse on \"words\", \"1, 2, 3...\" brightens on \"numbers\", fork fades from the CRT, bulb on the CRT lights, LANGUAGE MODELS sign settles on the back bench, Google wipes onto the screen after it is spoken; camera wide and still. Kept: no TARGET item for this beat in the approved panel text; G6 frames in hidden_files/video_build/evidence/B007/ (G6 start+0.3 / mid / end-0.3) checked by eye against the panel by W7 before landing.",
-     "keep_panels": "U1 v9 P9-P11"
+     "keep_panels": "U1 v9 P9-P11",
+     "shot": {
+      "rig": "supplies",
+      "at_s": 0.0,
+      "duration_s": 9.913,
+      "from": "wide",
+      "to": "wide"
+     }
     },
     "audio": {
      "voice": "clean voice-only file(s), one per line: assets/voice/lines/B007_voice_language-models.wav",
@@ -71,10 +78,6 @@
     },
     "status": "built in system (batch 2, section-zero-b001-010.json; awaiting Hadi review)",
     "timing": {
-     "src": [
-      23.565,
-      33.478
-     ],
      "follow": {
       "clip_id": "voice-07",
       "tail_s": 1.893
@@ -306,7 +309,14 @@
      ],
      "keep_legacy_picture": true,
      "keep_reason": "Legacy picture compared with U1 v9 P12-P13 (approved PDF panels are frames of our own player, VISUAL_NARRATION appendix): table front clears (words, card, pencil gone, dictionary closes), sign leaves the bench, screen goes dark, pale ceramic tray with teal rim drops onto the table centre; camera wide and still. Kept: no TARGET item for this beat in the approved panel text; G6 frames in hidden_files/video_build/evidence/B008/ (G6 start+0.3 / mid / end-0.3) checked by eye against the panel by W7 before landing.",
-     "keep_panels": "U1 v9 P12-P13"
+     "keep_panels": "U1 v9 P12-P13",
+     "shot": {
+      "rig": "supplies",
+      "at_s": 9.913,
+      "duration_s": 5.1,
+      "from": "wide",
+      "to": "wide"
+     }
     },
     "audio": {
      "voice": "clean voice-only file(s), one per line: assets/opening/assets/voice-08.wav, assets/opening/assets/one-number/voice-09.wav",
@@ -320,10 +330,6 @@
     },
     "status": "built in system (batch 2, section-zero-b001-010.json; awaiting Hadi review)",
     "timing": {
-     "src": [
-      33.478,
-      38.578
-     ],
      "follow": {
       "clip_id": "voice-08",
       "tail_s": 0.6297
@@ -352,92 +358,146 @@
        {
         "id": "B008.w01",
         "word": "And",
-        "offset_s": 0.0
+        "offset_s": 0.0,
+        "take_offsets_s": {
+         "ravi-b008": 0.0
+        }
        },
        {
         "id": "B008.w02",
         "word": "the",
-        "offset_s": 0.32
+        "offset_s": 0.32,
+        "take_offsets_s": {
+         "ravi-b008": 0.41
+        }
        },
        {
         "id": "B008.w03",
         "word": "picture",
-        "offset_s": 0.68
+        "offset_s": 0.68,
+        "take_offsets_s": {
+         "ravi-b008": 0.55
+        }
        },
        {
         "id": "B008.w04",
         "word": "you",
-        "offset_s": 0.94
+        "offset_s": 0.94,
+        "take_offsets_s": {
+         "ravi-b008": 0.85
+        }
        },
        {
         "id": "B008.w05",
         "word": "develop",
-        "offset_s": 1.1
+        "offset_s": 1.1,
+        "take_offsets_s": {
+         "ravi-b008": 0.99
+        }
        },
        {
         "id": "B008.w06",
         "word": "here",
-        "offset_s": 1.38
+        "offset_s": 1.38,
+        "take_offsets_s": {
+         "ravi-b008": 1.37
+        }
        },
        {
         "id": "B008.w07",
         "word": "will",
-        "offset_s": 1.74
+        "offset_s": 1.74,
+        "take_offsets_s": {
+         "ravi-b008": 2.03
+        }
        },
        {
         "id": "B008.w08",
         "word": "be",
-        "offset_s": 2.08
+        "offset_s": 2.08,
+        "take_offsets_s": {
+         "ravi-b008": 2.19
+        }
        },
        {
         "id": "B008.w09",
         "word": "one",
-        "offset_s": 2.22
+        "offset_s": 2.22,
+        "take_offsets_s": {
+         "ravi-b008": 2.29
+        }
        },
        {
         "id": "B008.w10",
         "word": "of",
-        "offset_s": 2.42
+        "offset_s": 2.42,
+        "take_offsets_s": {
+         "ravi-b008": 2.39
+        }
        },
        {
         "id": "B008.w11",
         "word": "our",
-        "offset_s": 2.54
+        "offset_s": 2.54,
+        "take_offsets_s": {
+         "ravi-b008": 2.49
+        }
        },
        {
         "id": "B008.w12",
         "word": "tools",
-        "offset_s": 2.66
+        "offset_s": 2.66,
+        "take_offsets_s": {
+         "ravi-b008": 2.63
+        }
        },
        {
         "id": "B008.w13",
         "word": "throughout",
-        "offset_s": 2.96
+        "offset_s": 2.96,
+        "take_offsets_s": {
+         "ravi-b008": 2.99
+        }
        },
        {
         "id": "B008.w14",
         "word": "the",
-        "offset_s": 3.3
+        "offset_s": 3.3,
+        "take_offsets_s": {
+         "ravi-b008": 3.29
+        }
        },
        {
         "id": "B008.w15",
         "word": "rest",
-        "offset_s": 3.48
+        "offset_s": 3.48,
+        "take_offsets_s": {
+         "ravi-b008": 3.45
+        }
        },
        {
         "id": "B008.w16",
         "word": "of",
-        "offset_s": 3.64
+        "offset_s": 3.64,
+        "take_offsets_s": {
+         "ravi-b008": 3.69
+        }
        },
        {
         "id": "B008.w17",
         "word": "the",
-        "offset_s": 3.82
+        "offset_s": 3.82,
+        "take_offsets_s": {
+         "ravi-b008": 3.79
+        }
        },
        {
         "id": "B008.w18",
         "word": "series.",
-        "offset_s": 3.92
+        "offset_s": 3.92,
+        "take_offsets_s": {
+         "ravi-b008": 3.89
+        }
        }
       ]
      }

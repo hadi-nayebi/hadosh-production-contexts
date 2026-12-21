@@ -434,6 +434,8 @@
       this.drive = c.drive ? scene.track(c.drive) : null;
     }
     camera(G, box) {  // camera state at global time G for a drawing box [w, h]
+      if (this.scene.joinTime != null && this.scene.spec.sequence?.bridge_spaces?.includes(this.name))
+        G = this.scene.joinTime;
       const t = mapClock(this.clock, G), q = this.drive ? sample(this.drive, G, 0) : t, T = this.ctr, s = k => sample(T[k], q, undefined);
       const [w, h] = box;
       if (this.type === 'affine') return { affine: true, M: this.cam.matrix, o: this.cam.origin || [0, 0], k: this.cam.scale === undefined ? 1 : this.cam.scale };
@@ -1097,14 +1099,50 @@
     };
   }
 
+  // The base edit stays immutable. Recompute only the word-triggered pulses on voice switches.
+  function pulseStart(b, ref, signal, onset) {
+    const base = b.timing?.src?.[0] ?? b.start;
+    return Math.round((base + onset + (ref.offset_s ?? 0) - (signal.attack ?? 0.08)) * 1e6) / 1e6;
+  }
+  function voiceSignals(spec, mode) {
+    const vm = spec.voice_modes, base = spec.signals || {};
+    const byBeat = spec._voice_onsets?.[vm?.modes?.[mode] ? mode : vm?.default];
+    if (!byBeat) return base;
+    const out = {...base}, index = new Map(spec.beats.map(b => [b.id, b]));
+    for (const [name, signal] of Object.entries(base)) {
+      if (signal.type !== 'pulse' || !signal._at_anchor) continue;
+      const refs = [].concat(signal._at_anchor);
+      if (!refs.some(r => byBeat[r.beat]?.[r.word_id] !== undefined)) continue;
+      const times = [].concat(signal.at).map((t, i) => {
+        const ref = refs[i], onset = byBeat[ref.beat]?.[ref.word_id];
+        return onset === undefined ? t : pulseStart(index.get(ref.beat), ref, signal, onset);
+      });
+      out[name] = {...signal, at:Array.isArray(signal.at) ? times : times[0]};
+    }
+    return out;
+  }
+
+  // Chromium can reuse raster tiles across a camera cut, a fade to opaque
+  // or a stroke reveal. Reset just the affected box before the next paint.
+  // An SVG stroke shares its parent's raster. No media is rebuilt or loaded.
+  function invalidatePaint(el) {
+    const display = el.style.display;
+    el.style.display = 'none';
+    void el.offsetWidth;
+    el.style.display = display;
+  }
+
   class Scene {
-    constructor(spec, base, stage) {
+    constructor(spec, base, stage, voice) {
       this.spec = spec; this.base = base; this.stage = stage;
       this.cues = spec.cues || {}; this.shared = spec.tracks || {};
       this.images = new Map(); this.draws = []; this.warps = {}; this.post = []; this.byId = new Map();
       this.signals = {};
       this.spaces = {}; this.tips = new Map(); this.json3d = new Map(); this.geom = {}; this.anchorFns = new Map(); this.now = 0;
-      for (const [k, sp] of Object.entries(spec.signals || {})) {
+      this.setVoice(voice);
+    }
+    setVoice(mode) {
+      for (const [k, sp] of Object.entries(voiceSignals(this.spec, mode))) {
         if (!SIGNALS[sp.type]) throw Error('unknown signal type ' + sp.type);
         const ats = (Array.isArray(sp.at) && !(sp.at.length === 2 && typeof sp.at[0] === 'string' && typeof sp.at[1] === 'number'))
           ? sp.at.map(a => this.time(a)) : [this.time(sp.at)];
@@ -1145,6 +1183,7 @@
     signal(name, out, G) {
       const sp = this.signals[name];
       if (!sp) throw Error('unknown signal ' + name);
+      if (this.silent && sp._at_anchor) return 0;
       return SIGNALS[sp.type](sp, G, out);
     }
     time(v, seen = new Set()) {
@@ -1429,10 +1468,16 @@
         Object.assign(el.style, { webkitMaskImage: mu, maskImage: mu, webkitMaskSize: '100% 100%', maskSize: '100% 100%' });
       }
       for (const c of n.children || []) kids.push(await this.build(c, el));
+      const gradedViews = n.grade && (n.children || []).some(c => c.type === 'views');
+      let drawnAt;
       return async (T, G) => {
         if (G === undefined) G = T;
         // ab_regions: a node tagged _ab draws only while its region plays that side (default A)
         const on = T >= span[0] && T < span[1] && (!n._ab || ((this.abSel || {})[n._ab.r] || 'A') === n._ab.s);
+        if (gradedViews) {
+          if (on && drawnAt != null && Math.abs(T - drawnAt) > 2 / (this.spec.fps || 30)) invalidatePaint(el);
+          drawnAt = on ? T : null;
+        }
         el.style.display = on ? '' : 'none';
         if (!on) return;
         const t = mapClock(clock, T);
@@ -1440,7 +1485,7 @@
           const q = tr[k];
           if (q && q.base !== undefined && !Array.isArray(q)) {
             let r = sample(q.base, t, f);
-            for (const a of q.add) r += a.gain * this.signal(a.signal, a.out || 'height', G);
+            for (const a of q.add) r += a.gain * this.signal(a.signal, a.out || 'height', a.clock === 'stage' ? this.now : G);
             return r;
           }
           return sample(q, t, f);
@@ -1481,7 +1526,15 @@
             'deg) scale(' + (v('scale', 1) * (anc ? anc.k : 1)).toFixed(5) + ') scale(' + v('stretchX', 1).toFixed(6) + ',' + v('stretchY', 1).toFixed(6) +
             ') rotateY(' + v('turn', 0).toFixed(3) + 'deg)' + (tr.pitch !== undefined ? ' rotateX(' + v('pitch', 0).toFixed(3) + 'deg)' : '');
         }
-        if (tr.opacity !== undefined) el.style.opacity = v('opacity', 1).toFixed(4);
+        if (tr.opacity !== undefined) {
+          const alpha = v('opacity', 1).toFixed(4);
+          if (+alpha === 1 && +el.style.opacity > 0 && +el.style.opacity < 1) invalidatePaint(n.type === 'path' ? parent : el);
+          el.style.opacity = alpha;
+        }
+        if (n.type === 'path' && tr.draw !== undefined) {
+          const d = sample(tr.draw, t, 1);
+          if (d > 0 && d < 1) invalidatePaint(parent);
+        }
         if (tr.sweep !== undefined || n.edgeFade) {
           const masks = [];
           if (tr.sweep !== undefined) {
@@ -1541,6 +1594,54 @@
   // voice mode on the one speech onset `at` (derived from lead_s in audio-layer beats); music edits
   // anchor to beats; beat/unit visual.nodes are compartment-local, ["@B037", 1.2] anchors resolved.
   // Python twin: system/capture/scene_sequence.py -- both must give identical numbers.
+  // Compare audible intervals, not file boundaries. Voice selection follows
+  // MuseAudio.applyVoiceMode, including fallback. The audit itself is read-only.
+  function auditSpeech(spec) {
+    const errors = [], modes = spec.voice_modes?.modes || {};
+    const narration = (spec.audio || []).filter(c => c.voices != null);
+    if (narration.length && !Object.keys(modes).length) return ['sequential speech requires voice modes'];
+    for (const [mode, cfg] of Object.entries(modes)) {
+      const order = cfg.order || Object.keys(cfg), spans = [];
+      for (const c of narration) {
+        const id = c.beat + '/' + c.id, tag = mode + ' ' + id;
+        const v = c.voices[order.find(k => c.voices[k])];
+        if (!v) { errors.push(tag + ': no playable voice take'); continue; }
+        const asset = spec.assets?.[v.asset], src = asset?.speech_s, dur = asset?.dur_s;
+        if (!Number.isFinite(dur) || !Array.isArray(src) || src.length !== 2 ||
+            !src.every(Number.isFinite) || src[0] < 0 || src[1] <= src[0] || src[1] > dur + 1e-6) {
+          errors.push(tag + ': invalid speech_s or dur_s for ' + v.asset); continue;
+        }
+        const trim = 'sourceStart' in v ? v.sourceStart : ('sourceStart' in c ? c.sourceStart : 0);
+        const len = 'len' in v ? v.len : dur - trim;
+        if (('len' in c && !('len' in v)) || !Number.isFinite(trim) || !Number.isFinite(len) ||
+            trim < 0 || len <= 0 || trim + len > dur + 0.0001) {
+          errors.push(tag + ': invalid trim. Check sourceStart and len for this take.'); continue;
+        }
+        const [t0, t1] = v.time || [];
+        const start = Math.round(Math.max(t0, t0 + src[0] - trim) * 1e6);
+        const end = Math.round(Math.min(t1, t0 + src[1] - trim) * 1e6);
+        if (!Number.isFinite(start) || !Number.isFinite(end) || end <= start) {
+          errors.push(tag + ': no speech remains inside this trim'); continue;
+        }
+        // File padding can cross a film edge. Actual selected speech cannot.
+        if (start < 0 || end > Math.round(spec.duration * 1e6))
+          errors.push(tag + ': speech outside film. Adjust placement, trim or the film boundary.');
+        spans.push({id, start, end});
+      }
+      spans.sort((a,b) => a.start - b.start);
+      let active;
+      for (const cur of spans) {
+        if (active && cur.start < active.end) {
+          const overlap = (Math.min(active.end, cur.end) - cur.start) / 1e6;
+          errors.push(mode + ': ' + active.id + ' and ' + cur.id + ' overlap by ' +
+            overlap.toFixed(6) + ' s. Adjust clip placement or trims and recheck every voice mode.');
+        }
+        if (!active || cur.end > active.end) active = cur;
+      }
+    }
+    return errors;
+  }
+
   function resolveSequence(spec) {
     if (!spec || !spec.sequence) return spec;
     const assets = spec.assets || {}, beats = spec.beats || [], clips = spec.audio || [];
@@ -1576,7 +1677,10 @@
         throw Error('beat ' + b.id + ': invalid duration or pause');
       d += tm.pause_after_s || 0;
       b.start = R6(t); b.end = R6(t + d); index[b.id] = b;
-      seq.push({ id: b.id, S: b.start, dur: R6(d), src: tm.src || null });
+      const entry = { id: b.id, S: b.start, dur: R6(d), src: tm.src || null };
+      if (tm.reverse) entry.reverse = true;
+      if (tm.blend_s) entry.blend_s = tm.blend_s;
+      seq.push(entry);
       t += d;
     }
     // word-anchored pulses: {beat, word_id, offset_s} -> scene time (peak = onset + offset_s)
@@ -1590,8 +1694,21 @@
         const w = (b.words || []).find(x => x.id === a.word_id);
         if (!w || typeof w.onset_s !== 'number')
           throw Error('pulse ' + name + ': word_id ' + a.word_id + ' not in beat ' + b.id + ' word table');
-        const base = b.timing && b.timing.src ? b.timing.src[0] : b.start;
-        return R6(base + w.onset_s + (a.offset_s || 0) - (sg.attack === undefined ? 0.08 : sg.attack));
+        const src = b.timing.src, offset = a.offset_s === undefined ? 0 : a.offset_s;
+        const span = b.end - b.start, limit = R6(src ? Math.min(span, src[1] - src[0]) : span);
+        // A held picture never reaches a later source cue. Check each selected take.
+        const starts = [w.onset_s];
+        for (const table of Object.values(spec._voice_onsets || {})) {
+          const dt = table[b.id]?.[a.word_id];
+          if (dt !== undefined) starts.push(dt);
+        }
+        if (!Number.isFinite(offset) || !starts.every(dt => {
+          const peak = R6(dt + offset);
+          return Number.isFinite(peak) && peak >= 0 && peak < limit;
+        }))
+          throw Error('pulse ' + name + ': ' + b.id + '/' + a.word_id +
+            ' peak outside shot. Recheck the word offset or extend the picture.');
+        return pulseStart(b, a, sg, w.onset_s);
       });
       sg._at_anchor = sg.at;
       sg.at = resolved.length === 1 && !Array.isArray(sg.at) ? resolved[0] : resolved;
@@ -1656,7 +1773,38 @@
       const skip = e.at + horizon >= next.cue.out_from;
       const from = skip ? mus.edits[i-1] : e;
       const srcEnd = mus.grid.downbeat_s + (from.bars[0]-1) * mus.grid.bar_s + next.at - from.at;
-      if (srcEnd > e.fill.source_limit_s) throw Error('score source exhausted before cue at ' + next.at + ' s');
+      if (R6(srcEnd) > e.fill.source_limit_s) {
+        const loop = e.fill.repeat;
+        if (skip || !loop) throw Error('score source exhausted before cue at ' + next.at + ' s');
+        // Continue the current fill to a permitted downbeat, then return to
+        // its first bar. Keep the receiving cue and its fade on the film clock.
+        const grid = mus.grid, first = e.bars[0], last = loop.through_bar;
+        const cross = loop.xfade_beats * grid.beat_s / 2;
+        const span = (last - first + 1) * grid.bar_s;
+        const source = grid.downbeat_s + (first - 1) * grid.bar_s;
+        const ride = loop.levels === undefined ? [] : loop.levels;
+        if (!Number.isInteger(first) || !Number.isInteger(last) || first < 1 || last < first ||
+            !Number.isFinite(loop.xfade_beats) || !Number.isFinite(cross) || !(cross > 0) ||
+            !Number.isFinite(span) || span <= Math.max(2*cross, horizon+cross) ||
+            source < cross || source + span + cross > e.fill.source_limit_s ||
+            !Array.isArray(ride) || ride.some((key,k) => !Array.isArray(key) || key.length !== 2 ||
+              !key.every(Number.isFinite) || key[1] < 0 || key[0] < -cross || key[0] >= span-cross ||
+              (k && key[0] <= ride[k-1][0])))
+          throw Error('unsafe score repeat at ' + e.at);
+        const limit = Math.max(cross, ...ride.map(k => k[0]));
+        // Compare remaining source time on the film's microsecond clock.
+        let current = e, k = 0;
+        while (R6(srcEnd - k * span) > e.fill.source_limit_s) {
+          k++;
+          const at = R6(e.at + k * span);
+          if (at + limit >= next.cue.out_from) throw Error('score repeat overlaps cue fade');
+          current.bars = [first,last];
+          current = {at, bars:[first,first+Math.ceil((next.at-at)/grid.bar_s)-1], xfade_beats:loop.xfade_beats};
+          mus.edits.splice(i + k, 0, current);
+          mus.gainKeys ||= [];
+          for (const [dt,g] of ride) mus.gainKeys.push([R6(at + dt),g]);
+        }
+      }
       if (skip) mus.edits.splice(i, 1);
       else {
         mus.gainKeys = [...(mus.gainKeys || []), ...levels.map(([dt,g]) => [R6(e.at + dt),g])].sort((a,b) => a[0]-b[0]);
@@ -1667,6 +1815,23 @@
     const pu = (spec.integration || {}).playUntil;
     if (Array.isArray(pu) && index[pu[0]]) spec.integration._playUntil_s = anchorS(pu);
     else if (typeof pu === 'string' && index[pu]) spec.integration._playUntil_s = index[pu].end;
+    const approved = spec.sequence.sfx_approved;
+    if (approved !== undefined) {
+      if (!Array.isArray(approved) || !approved.every(a => typeof a === 'string' && a))
+        throw Error('sfx_approved must list asset IDs');
+      // An inserted unit may use a local ID for the exact same sound file.
+      const allowed = id => {
+        const a = assets[id];
+        return approved.includes(id) || (a?.src && a.sha256 && approved.some(k =>
+          assets[k]?.src === a.src && assets[k].sha256 === a.sha256));
+      };
+      for (const c of clips) if (c.voices == null && !allowed(c.asset))
+        throw Error(c.id + ': unlisted sound effect ' + c.asset + '. Check voices or sfx_approved.');
+    }
+    if (spec.sequence.speech_policy === 'sequential') {
+      const errors = auditSpeech(spec);
+      if (errors.length) throw Error(errors.join('\n'));
+    }
     // A/B variants: fork/rejoin seconds + option lengths derived, never stored. Beat scope:
     // fork = fork_beat.start, rejoin = rejoin_beat.start (inline beats run fork..rejoin).
     // scope "unit": fork_beat/rejoin_beat are the unit's first/LAST beats (filled from the unit
@@ -1854,10 +2019,11 @@
   function contentTime(seq, F) {
     for (let i = 0; i < seq.length; i++) {
       const e = seq[i];
-      if (F < e.S + e.dur || i === seq.length - 1) {
+      if (i === seq.length - 1 || F < seq[i+1].S) {
         if (F < e.S && i > 0) continue;
         if (!e.src) return null;
-        return e.src[0] + Math.min(Math.max(F - e.S, 0), e.src[1] - e.src[0]);
+        const delta = Math.min(Math.max(F - e.S, 0), e.src[1] - e.src[0]);
+        return e.reverse ? e.src[1] - delta : e.src[0] + delta;
       }
     }
     return null;
@@ -1989,6 +2155,134 @@
 
   // composition/1. Lower the ordered authoring tree once, before objects, variants
   // and the existing sequence pass. Capture twin: capture/compose_units.py.
+  // A rig is a reusable stage performance with local time. Camera curves are
+  // mounted once. Narrative order is independent of source order.
+  function prepareShots(spec, hold) {
+    const plan = spec.stage_plan;
+    if (!plan) return;
+    const units = spec.composition.units, rigs = plan.rigs;
+    const round = n => Math.round(n * 1e10) / 1e10;
+    const pos = (n, id) => {
+      if (!Number.isFinite(n) || n < 0) throw Error(id + ': expected nonnegative seconds');
+      return n;
+    };
+    const graph = new Map(), poses = new Set();
+    for (const [id, rig] of Object.entries(rigs)) {
+      pos(rig.origin_s, id);
+      if (!pos(rig.duration_s, id) || !rig.from || !rig.to) throw Error(id + ': incomplete rig');
+      for (const pose of [rig.from,rig.to]) poses.add(pose);
+      if (rig.route && (!pos(rig.route.duration_s, id) ||
+          pos(rig.route.at_s, id) + rig.route.duration_s > rig.duration_s + 1e-8))
+        throw Error(id + ': invalid camera route interval');
+      if (rig.route) for (const reverse of (rig.route.reversible ? [false,true] : [false])) {
+        const {from,to} = reverse ? {from:rig.to,to:rig.from} : rig;
+        if (!graph.has(from)) graph.set(from,[]);
+        graph.get(from).push({rig:id, from, to, reverse, at_s:rig.route.at_s, duration_s:rig.route.duration_s});
+      }
+    }
+    for (const {path, segments} of plan.curves || []) {
+      const keys = [];
+      for (const seg of segments) for (const [t,...rest] of seg.keys) {
+        const at = round(pos(seg.origin_s, path) + pos(t, path));
+        if (keys.length && keys.at(-1)[0] > at) throw Error('descending camera keys ' + path);
+        keys.push([at,...rest]);
+      }
+      if (!keys.length || !Array.isArray(path) || !path.length ||
+          path.some(p => typeof p !== 'string' || ['__proto__','constructor','prototype'].includes(p)))
+        throw Error('invalid camera binding');
+      let target = spec;
+      for (const k of path.slice(0,-1)) {
+        if (!Object.hasOwn(target,k)) throw Error('missing camera binding ' + path);
+        target = target[k];
+      }
+      const name = path.at(-1);
+      if (Object.hasOwn(target,name)) throw Error('two owners for camera curve ' + path);
+      target[name] = keys;
+    }
+    // Breadth first. Rig order breaks ties, and a missing route is never a cut.
+    const route = (a,b) => {
+      if (a === null || a === b) return [];
+      const queue = [[a,[]]], seen = new Set([a]);
+      for (const [here, path] of queue) for (const edge of graph.get(here) || []) {
+        if (edge.to === b) return path.concat(edge);
+        if (!seen.has(edge.to)) { seen.add(edge.to); queue.push([edge.to,path.concat(edge)]); }
+      }
+      throw Error('no camera route from ' + a + ' to ' + b);
+    };
+    let pose = null, last = null, before = null;
+    const events = Object.create(null);
+    for (const mount of units) {
+      const s = mount.source, anchors = new Map();
+      function place(b, shot, silent) {
+        const r = rigs[shot.rig], t = b.timing;
+        if (!r || !t || 'src' in t || 'reverse' in t || 'blend_s' in t || !poses.has(shot.from) || !poses.has(shot.to) ||
+            !pos(shot.duration_s,b.id) || pos(shot.at_s,b.id) + shot.duration_s > r.duration_s + 1e-8 ||
+            (silent && shot.reverse ? (r.to !== shot.from || r.from !== shot.to) :
+              (r.from !== shot.from || r.to !== shot.to || shot.reverse)))
+          throw Error(b.id + ': invalid shot or endpoints for ' + shot.rig);
+        if (!silent && shot.from !== shot.to && r.route &&
+            (shot.at_s > r.route.at_s + 1e-8 ||
+             shot.at_s + shot.duration_s < r.route.at_s + r.route.duration_s - 1e-8))
+          throw Error(b.id + ': motion cut short. Cover the full camera route.');
+        const start = round(r.origin_s + shot.at_s), end = round(start + shot.duration_s);
+        t.src = [start,end];
+        if (shot.reverse) t.reverse = true;
+        if (last !== null && Math.abs(last - (t.reverse ? end : start)) > 1e-7 && plan.blend_s)
+          t.blend_s = pos(plan.blend_s,b.id);
+        if (!t.reverse && !anchors.has(shot.rig)) anchors.set(shot.rig,b.id);
+        if (shot.from !== shot.to) b._motionLength = shot.duration_s;
+        if (silent) b.bridge = {rig:shot.rig, from:shot.from, to:shot.to};
+        else delete b.visual.shot;
+        pose = shot.to;
+        last = t.reverse ? start : end;
+        before = b.id;
+        return b;
+      }
+      function bridges(next, want) {
+        return route(pose,want).map((edge,i) => place({
+          id:'~bridge-' + before + '-' + next + '-' + i, timing:{}
+        },edge,true));
+      }
+      for (const sc of s.scenes) {
+        if (!sc.beats?.length) throw Error(sc.id + ': empty scene');
+        sc.beats = sc.beats.flatMap(b => {
+          for (const [name, hit] of Object.entries(b.hits || {})) {
+            if (!Object.hasOwn(plan.pulses || {},name)) throw Error(b.id + ': unknown pulse ' + name);
+            (events[name] ||= []).push({...hit,beat:b.id});
+          }
+          delete b.hits;
+          const shot = b.visual?.shot;
+          if (!shot) return [b];
+          return [...bridges(b.id,shot.from),place(b,shot,false)];
+        });
+      }
+      if (mount === units.at(-1) && plan.exit) {
+        const tail = bridges('exit',plan.exit);
+        if (tail.length) {
+          hold(s.scenes.at(-1).beats.at(-1),mount.hold_after_s);
+          delete mount.hold_after_s;
+          s.scenes.push({id:'~exit-' + s.unit.id,beats:tail});
+        }
+      }
+      // Unit washes follow the actual motion, even when the narrator is cut.
+      function anchor(v) {
+        if (Array.isArray(v) && typeof v[0] === 'string' && v[0].startsWith('@motion/')) {
+          const name = v[0].slice(8);
+          if (!Object.hasOwn(rigs,name)) throw Error('unknown motion ' + name);
+          return anchors.has(name) ? ['@' + anchors.get(name),...v.slice(1)] : 0;
+        }
+        if (v && typeof v === 'object') for (const k of Object.keys(v)) v[k] = anchor(v[k]);
+        return v;
+      }
+      if (s.unit.visual) anchor(s.unit.visual);
+    }
+    for (const [name, pulse] of Object.entries(plan.pulses || {})) {
+      if (name === '__proto__' || Object.hasOwn(spec.signals ||= {},name)) throw Error('duplicate pulse ' + name);
+      spec.signals[name] = {...pulse,at:events[name] || []};
+    }
+    delete spec.stage_plan;
+  }
+
   function composeUnits(spec) {
     if (!spec.composition) return spec;
     const {version, units} = spec.composition;
@@ -2015,6 +2309,31 @@
       if (seconds(t) < 0) throw Error(b.id + ': negative hold');
       if (t) b.timing.pause_after_s = seconds((b.timing.pause_after_s ?? 0) + t);
     };
+    function takeOnsets(b, c, w) {
+      if (!('take_offsets_s' in w)) return;
+      const offsets = w.take_offsets_s, voices = c.voices || {};
+      delete w.take_offsets_s;
+      if (!offsets || typeof offsets !== 'object' || Array.isArray(offsets))
+        throw Error(w.id + ': expected offsets by asset');
+      const asset = v => typeof v === 'string' ? v : v?.asset;
+      for (const [id, dt] of Object.entries(offsets)) {
+        if (!Object.values(voices).some(v => asset(v) === id) || seconds(dt) < 0)
+          throw Error(w.id + ': invalid offset for ' + id);
+      }
+      for (const [mode, cfg] of Object.entries(spec.voice_modes?.modes || {})) {
+        const take = voices[(cfg.order || Object.keys(cfg)).find(k => voices[k])];
+        const id = asset(take);
+        if (!id || !Object.hasOwn(offsets, id)) continue;
+        const a = spec.assets?.[id], trim = take.sourceStart ?? c.sourceStart ?? 0;
+        if (!a?.speech_s) throw Error(w.id + ': missing speech bounds for ' + id);
+        const pos = a.speech_s[0] + offsets[id];
+        if (pos < trim || pos >= Math.min(a.speech_s[1], trim + (take.len ?? (a.dur_s - trim))))
+          throw Error(w.id + ': outside ' + id + ' speech window');
+        const table = spec._voice_onsets ||= Object.create(null);
+        const selected = table[mode] ||= Object.create(null);
+        (selected[b.id] ||= Object.create(null))[w.id] = seconds(c.at + offsets[id]);
+      }
+    }
     // The default voice owns the common edit. Changing playback mode alone
     // must not move the camera or the joins. tail_s is signed for audio overlaps.
     function followSpeech(b, clips) {
@@ -2062,6 +2381,8 @@
         if (v.length === 2 && typeof ref === 'string' && ref.startsWith('@') &&
             cue && typeof cue === 'object' && !Array.isArray(cue)) {
           const kinds = ['word_id', 'clip_id'].filter(k => k in cue);
+          if (kinds[0] === 'word_id' && trimmedWords.has(key(ref.slice(1),cue.word_id)))
+            throw Error(ref + ': ' + cue.word_id + ' outside narration trim');
           const t = clocks.get(key(ref.slice(1), kinds[0], cue[kinds[0]]));
           if (kinds.length !== 1 || t == null) throw Error(ref + ': unknown scene anchor ' + JSON.stringify(cue));
           const offset = cue.offset_s ?? 0;
@@ -2107,11 +2428,46 @@
       for (const k of Object.keys(v)) v[k] = boundaries(v[k], first, last, beats);
       return v;
     }
+    // A transcript can preserve an original onset outside the trimmed take.
+    // Such a marker cannot drive a pulse or scene key for a word the viewer won't hear.
+    const trimmedWords = new Set();
+    function checkMarkers(beat, clip) {
+      if (!clip.markers?.length || !clip.voices || spec.sequence?.speech_policy !== 'sequential') return;
+      const vm = spec.voice_modes, order = vm?.modes?.[vm.default]?.order || [];
+      let take = clip.voices[order.find(k => clip.voices[k])];
+      if (typeof take === 'string') take = {asset:take};
+      const asset = spec.assets?.[take?.asset];
+      if (!asset?.speech_s) throw Error(clip.id + ': missing default recording for markers');
+      const trim = take.sourceStart ?? clip.sourceStart ?? 0;
+      const end = trim + (take.len ?? asset.dur_s - trim);
+      let prev = -Infinity;
+      for (const w of clip.markers) {
+        const at = seconds(asset.speech_s[0] + seconds(w.offset_s));
+        // Allow half a millisecond for inherited rounded transcript onsets.
+        if (at < -0.0005 || at >= asset.dur_s || at < prev)
+          throw Error(clip.id + '/' + w.id + ': invalid marker position in recording');
+        if (at < trim - 0.0005 || at >= end) trimmedWords.add(key(beat.id,w.id));
+        prev = at;
+      }
+    }
+    const resources = spec.stage_plan?.resources || [];
+    prepareShots(spec,hold);
+    const rigIds = new Set();
+    for (const r of resources) {
+      if (!r.id || rigIds.has(r.id)) throw Error('duplicate or unnamed stage ' + r.id);
+      rigIds.add(r.id);
+      for (const k of ['assets','signals','tracks','cues','spaces']) merge(k, r[k]);
+      for (const [name,nodes] of Object.entries(r.nodes || {})) slots.set(key(r.id,name),nodes);
+    }
     // Collect declarations before consumers, including shared media in later units.
     for (const {source: s} of units) {
       add('units', s.unit);
       for (const k of ['assets','signals','tracks','cues','spaces']) merge(k, s[k]);
-      for (const [name, nodes] of Object.entries(s.nodes || {})) slots.set(key(s.unit.id, name), nodes);
+      for (const [name, nodes] of Object.entries(s.nodes || {})) {
+        const id = key(s.unit.id,name);
+        if (slots.has(id)) throw Error('duplicate slot ' + id);
+        slots.set(id,nodes);
+      }
     }
     for (const {source: s, hold_after_s} of units) {
       if (!s.scenes?.length) throw Error(s.unit.id + ': empty unit');
@@ -2133,11 +2489,13 @@
             if (c.at !== undefined) seconds(c.at);
             c.beat = b.id;
             clocks.set(key(b.id, 'clip_id', c.id), c.at);
+            checkMarkers(b,c);
             for (const w of c.markers || []) {
               const k = key(b.id, 'word_id', w.id);
               if (!w.id || clocks.has(k)) throw Error(b.id + ': missing or duplicate word ' + w.id);
               seconds(w.offset_s);
               w.onset_s = seconds(c.at + w.offset_s);
+              takeOnsets(b, c, w);
               clocks.set(k, w.onset_s);
               delete w.offset_s;
               words.push(w);
@@ -2146,6 +2504,9 @@
           }
           if (words.length) b.words = words;
           followSpeech(b, clips);
+          if (b._motionLength && b.timing.dur_s < b._motionLength - 1e-8)
+            throw Error(b.id + ': motion cut short. Keep the travel or choose another route.');
+          delete b._motionLength;
           delete b.clips;
           checkSignals(b.id, b.signals, clocks, true);
           merge('signals', b.signals);
@@ -2202,6 +2563,36 @@
       for (const v of Object.values(node)) checkStage(v);
     }
     checkStage(spec.root);
+    const modified = prefix.beats.filter(b => b.visual?.adjust);
+    if (modified.length) {
+      const byId = new Map();
+      function index(node) {
+        if (node?.id) byId.set(node.id,byId.has(node.id) ? null : node);
+        for (const c of node?.children || []) index(c);
+      }
+      index(spec.root);
+      for (const beat of modified) for (const [id, props] of Object.entries(beat.visual.adjust)) {
+        const node = byId.get(id);
+        if (!node) throw Error(beat.id + ': unknown or ambiguous stage target ' + id);
+        for (const [k,value] of Object.entries(props)) {
+          if (k === 'asset') {
+            if (node.type !== 'image' || node.frames || !Object.hasOwn(spec.assets,value))
+              throw Error(beat.id + ': invalid replacement for ' + id);
+            continue;
+          }
+          const valid = v => Number.isFinite(v) && (k !== 'opacity' || (v >= 0 && v <= 1)) && (k !== 'scale' || v > 0);
+          if (!['x','y','scale','angle','opacity'].includes(k) || !(valid(value) ||
+              (Array.isArray(value) && value.length && value.every((a,i) => Array.isArray(a) &&
+                Number.isFinite(a[0]) && a[0] >= 0 && (!i || a[0] > value[i-1][0]) && valid(a[1])))))
+            throw Error(beat.id + ': invalid local ' + k + ' on ' + id);
+        }
+      }
+    }
+    if (trimmedWords.size) for (const [name,signal] of Object.entries(spec.signals || {})) {
+      if (signal?.type !== 'pulse') continue;
+      for (const ref of [].concat(signal.at)) if (ref && trimmedWords.has(key(ref.beat,ref.word_id)))
+        throw Error('pulse ' + name + ': ' + ref.word_id + ' outside narration trim');
+    }
     if (slots.size) throw Error('unused slots: ' + [...slots.keys()].join(', '));
     for (const k of Object.keys(prefix)) spec[k] = prefix[k].concat(spec[k] || []);
     delete spec.composition;
@@ -2350,7 +2741,7 @@
       fl.append(cm); svg.append(fl); stage.append(svg);
       host.style.filter = 'url(#muse-grade)';
     }
-    const scene = new Scene(spec, new URL(sceneUrl, location.href), stage);
+    const scene = new Scene(spec, new URL(sceneUrl, location.href), stage, opt.voice);
     scene.abSel = {};
     if (gradeKeys) gradeKeys = gradeKeys.map(([t, m, e]) => [scene.time(t), m, e]);
     const grade = t => {
@@ -2361,6 +2752,7 @@
     const draw = await scene.build(spec.root, host);
     const rootEl = host.lastChild;
     const seqBeats = spec.sequence && spec.sequence._beats;
+    const bridges = new Set((spec.beats || []).filter(b => b.bridge).map(b => b.id));
     const layerDraws = [];
     for (const L of spec._layers || []) {
       const d = await scene.build({ id: 'layer-' + (L.beat || L.scene || L.unit), children: L.nodes }, host);
@@ -2374,6 +2766,112 @@
       optDraws.push({ g: g.id, o: o.id, build: () => scene.build({ id: 'variant-' + g.id + '-' + o.id, type: 'group', time: [0, o.length], children: o._nodes || o.nodes || [] }, host) });
     const fps = spec.fps || 30;
     let P = variantPlan(spec, opt.alt), view = variantView(spec, P);
+    // A beat can art-direct one instance of a shared prop. Restore its inline
+    // values even on a backward seek or a jump out of an inactive subtree.
+    const directions = new Map();
+    for (const b of spec.beats || []) if (b.visual?.adjust) directions.set(b.id,b.visual.adjust);
+    function resetProps(owner) {
+      for (const undo of owner.propReset || []) undo();
+      owner.propReset = [];
+    }
+    async function adjust(owner, entry, t) {
+      const changes = entry && directions.get(entry.id);
+      if (!changes) return;
+      for (const [id, props] of Object.entries(changes)) {
+        const el = owner.byId.get(id);
+        if (!el) throw Error(entry.id + ': no element ' + id);
+        const style = el.style;
+        const prev = {translate:style.translate, scale:style.scale, rotate:style.rotate, opacity:style.opacity};
+        owner.propReset.push(() => Object.assign(style,prev));
+        const value = (k,d) => typeof props[k] === 'number' ? props[k] : sample(props[k],t-entry.S,d);
+        if ('x' in props || 'y' in props) style.translate = value('x',0) + 'px ' + value('y',0) + 'px';
+        if ('scale' in props) style.scale = String(value('scale',1));
+        if ('angle' in props) style.rotate = value('angle',0) + 'deg';
+        if ('opacity' in props) style.opacity = String(value('opacity',1) * Number(prev.opacity || 1));
+        if (props.asset) {
+          const img = el.querySelector(':scope > img'), replacement = await owner.image(props.asset);
+          const old = img.src;
+          if (old !== replacement.src) {
+            img.src = replacement.src;
+            await img.decode();
+            owner.propReset.push(() => { img.src = old; });
+          }
+        }
+      }
+    }
+    // Dissolve only across discontinuities introduced by the edit. Evaluate
+    // the outgoing scene at its own last instant even on a cold seek. No frame
+    // capture, prior playback state, or extra length on the voice/music clock.
+    // Both sets of props must project through ONE interpolated view. Fading
+    // two independently aimed cameras produces double labels during a move.
+    function joinTime(entry,source,t) {
+      if (!entry?.blend_s || source === null) return null;
+      const u = (t-entry.S) / Math.min(entry.dur,entry.blend_s);
+      if (u >= 1) return null;
+      const prior = contentTime(seqBeats,entry.S-1e-6);
+      return prior === null ? null : prior + (source-prior)*u*u*(3-2*u);
+    }
+    // Titles on independent planes leave before the new labels arrive.
+    function titleFade(owner, value) {
+      for (const id of spec.sequence.join_titles || []) {
+        const el = owner.byId.get(id);
+        if (!el) continue;
+        const old = el.style.opacity;
+        owner.propReset.push(() => { el.style.opacity = old; });
+        el.style.opacity = String(Number(old || 1)*value);
+      }
+    }
+    let outgoing;
+    async function prepareDissolve() {
+      if (seqBeats?.some(e => e.blend_s)) {
+        const el = document.createElement('div');
+        Object.assign(el.style,{display:'none',position:'absolute',inset:'0',pointerEvents:'none',background:spec.background || '#000'});
+        host.append(el);
+        const other = new Scene(spec,scene.base,stage);
+        other.signals = scene.signals;
+        other.images = scene.images;
+        other.gradeCount = scene.gradeCount || 0;
+        other.markCount = scene.markCount || 0;
+        other.abSel = scene.abSel;
+        const root = await other.build(spec.root,el), picture = el.lastChild, layers = [];
+        for (const l of spec._layers || []) {
+          const draw = await other.build({children:l.nodes},el);
+          layers.push({draw,el:el.lastChild,S:l.S,dur:l.dur});
+        }
+        outgoing = {el,other,root,picture,layers};
+      }
+    }
+    await prepareDissolve();
+    async function dissolve(entry,t) {
+      const span = entry && Math.min(entry.blend_s || 0,entry.dur);
+      if (!span || t >= entry.S + span) {
+        if (outgoing) outgoing.el.style.display = 'none';
+        return;
+      }
+      const {el,other,root,picture,layers} = outgoing;
+      const at = entry.S - 1e-6, previous = seqBeats.findLast(e => e.S <= at);
+      const source = contentTime(seqBeats,at);
+      other.now = source ?? at;
+      other.joinTime = scene.joinTime;
+      other.silent = previous && bridges.has(previous.id);
+      other.post = []; other.geom = {};
+      resetProps(other);
+      el.style.display = '';
+      picture.style.display = source === null ? 'none' : '';
+      if (source !== null) await root(source);
+      for (const l of layers) {
+        const on = at >= l.S && at < Math.round((l.S+l.dur)*1e6)/1e6;
+        l.el.style.display = on ? '' : 'none';
+        if (on) await l.draw(at-l.S);
+      }
+      await adjust(other,previous,at);
+      for (const f of other.post) f();
+      const u = Math.max(0,(t-entry.S)/span);
+      const ease = x => x*x*(3-2*x);
+      titleFade(other,1-ease(clamp01(u*3)));
+      titleFade(scene,ease(clamp01(u*3-2)));
+      el.style.opacity = String(1-ease(u));
+    }
     const film = {
       get spec() { return view; }, base: spec, fps, get frames() { return Math.round(view.duration * fps); },
       // A/B: groups on the viewer timeline (fork/rejoin in viewer seconds) and the current pick
@@ -2383,23 +2881,33 @@
       // A/B regions (applyAB; AB_REGIONS.md): base-time regions + viewer-time start/end; set(id,'A'|'B') applies on the next renderTime
       ab: (() => { const R = abRegions(spec); return { base: R, get regions() { return R.map(r => Object.assign({}, r, { start: P.toViewer(r.start), end: P.toViewer(r.end) })); },
         get: id => scene.abSel[id] || 'A', set: (id, side) => { scene.abSel[id] = side === 'B' ? 'B' : 'A'; } }; })(),
+      setVoice(mode) { scene.setVoice(mode); },
       setChoices(c) { P = variantPlan(spec, c); view = variantView(spec, P); return view; },
       toBase: v => P.toBase(v), toViewer: t => P.toViewer(t),
       async renderTime(v) {
         const t = P.act.length ? P.toBase(v) : v;
+        // A discontinuous jump must not reuse stale compositor tiles.
+        const current = seqBeats?.findLast(e => e.S <= t);
+        if (gradeCM && outgoing && current?.blend_s && t < current.S + current.blend_s)
+          invalidatePaint(host);
         scene.post = []; scene.geom = {};
         if (seqBeats) {
+          resetProps(scene);
           const C = contentTime(seqBeats, t);
+          scene.silent = current && bridges.has(current.id);
+          scene.joinTime = joinTime(current,C,t);
           scene.now = C === null ? t : C;
           grade(C === null ? t : C);
           rootEl.style.display = C === null ? 'none' : '';
           if (C !== null) await draw(C);
           for (const L of layerDraws) {
             const underOwn = P.act.some(s => s.own && L.S < s.b1 - 1e-6 && L.S + L.dur > s.b0 + 1e-6);
-            const on = !underOwn && t >= L.S && t < L.S + L.dur;
+            const on = !underOwn && t >= L.S && t < Math.round((L.S+L.dur)*1e6)/1e6;
             L.el.style.display = on ? '' : 'none';
             if (on) await L.draw(t - L.S);
           }
+          await adjust(scene,current,t);
+          await dissolve(current,t);
         } else { scene.now = t; grade(t); await draw(t); }
         for (const d of optDraws) { const s = P.act.find(x => x.g.id === d.g && x.o.id === d.o && v >= x.v0 && v < x.v1);
           if (s && !d.draw) d.draw = await d.build();
@@ -2411,5 +2919,5 @@
     };
     return film;
   }
-  window.MuseScene = { _space3d: { Space3D, curveSamples, bundleRoads }, load, sample, mapClock, resolveIncludes, variantPlan, variantView, parseAlt, formatAlt, resolveSequence, contentTime, applyAB, abRegions };
+  window.MuseScene = { voiceSignals, auditSpeech, _space3d: { Space3D, curveSamples, bundleRoads }, load, sample, mapClock, resolveIncludes, variantPlan, variantView, parseAlt, formatAlt, resolveSequence, contentTime, applyAB, abRegions };
 })();

@@ -1,0 +1,342 @@
+{
+ "exit": "screen",
+ "blend_s": 0.24,
+ "resources": [
+  {
+   "$include": "section-zero/stage/opening-resources.json"
+  },
+  {
+   "$include": "section-zero/stage/measure-resources.json"
+  },
+  {
+   "$include": "section-zero/stage/map-resources.json"
+  },
+  {
+   "$include": "section-zero/stage/space-resources.json"
+  }
+ ],
+ "rigs": {
+  "question": {
+   "origin_s": 0.0,
+   "duration_s": 16.267,
+   "from": "wide",
+   "to": "wide"
+  },
+  "examples": {
+   "origin_s": 16.267,
+   "duration_s": 7.298,
+   "from": "wide",
+   "to": "wide"
+  },
+  "supplies": {
+   "origin_s": 23.565,
+   "duration_s": 15.013,
+   "from": "wide",
+   "to": "wide"
+  },
+  "push": {
+   "origin_s": 38.578,
+   "duration_s": 7.534,
+   "from": "wide",
+   "to": "overhead",
+   "route": {
+    "at_s": 0.022,
+    "duration_s": 2.65,
+    "reversible": true
+   }
+  },
+  "values": {
+   "origin_s": 46.112,
+   "duration_s": 8.166,
+   "from": "overhead",
+   "to": "overhead"
+  },
+  "ratios": {
+   "origin_s": 54.278,
+   "duration_s": 35.1378,
+   "from": "overhead",
+   "to": "overhead"
+  },
+  "ruler": {
+   "origin_s": 89.4158,
+   "duration_s": 23.433,
+   "from": "overhead",
+   "to": "overhead"
+  },
+  "folio": {
+   "origin_s": 112.8488,
+   "duration_s": 18.54535,
+   "from": "overhead",
+   "to": "overhead"
+  },
+  "tilt": {
+   "origin_s": 131.39415,
+   "duration_s": 7.934,
+   "from": "overhead",
+   "to": "plane",
+   "route": {
+    "at_s": 0.0,
+    "duration_s": 7.934,
+    "reversible": true
+   }
+  },
+  "coordinates": {
+   "origin_s": 139.32815,
+   "duration_s": 15.233,
+   "from": "plane",
+   "to": "plane"
+  },
+  "axes": {
+   "origin_s": 154.56115,
+   "duration_s": 20.467,
+   "from": "plane",
+   "to": "plane"
+  },
+  "fleet": {
+   "origin_s": 175.02815,
+   "duration_s": 39.236,
+   "from": "plane",
+   "to": "plane"
+  },
+  "inventory": {
+   "origin_s": 214.26415,
+   "duration_s": 23.787,
+   "from": "plane",
+   "to": "plane"
+  },
+  "speed": {
+   "origin_s": 238.05115,
+   "duration_s": 26.0,
+   "from": "plane",
+   "to": "plane"
+  },
+  "lower": {
+   "origin_s": 264.05115,
+   "duration_s": 5.737,
+   "from": "plane",
+   "to": "table",
+   "route": {
+    "at_s": 0.0,
+    "duration_s": 5.04885,
+    "reversible": true
+   }
+  },
+  "lift": {
+   "origin_s": 269.78815,
+   "duration_s": 12.232334,
+   "from": "table",
+   "to": "table"
+  },
+  "map": {
+   "origin_s": 282.020484,
+   "duration_s": 10.712687,
+   "from": "table",
+   "to": "table"
+  },
+  "contrast": {
+   "origin_s": 292.733171,
+   "duration_s": 19.162896,
+   "from": "table",
+   "to": "table"
+  },
+  "purpose": {
+   "origin_s": 311.896067,
+   "duration_s": 9.061396,
+   "from": "table",
+   "to": "table"
+  },
+  "screen-entry": {
+   "origin_s": 320.957463,
+   "duration_s": 4.039125,
+   "from": "table",
+   "to": "screen",
+   "route": {
+    "at_s": 0.0,
+    "duration_s": 4.039125,
+    "reversible": true
+   }
+  }
+ },
+ "curves": [
+  {
+   "path": [
+    "cameras",
+    "push",
+    "tracks",
+    "x"
+   ],
+   "segments": [
+    {
+     "$include": "section-zero/camera/push-x.json"
+    }
+   ]
+  },
+  {
+   "path": [
+    "cameras",
+    "push",
+    "tracks",
+    "y"
+   ],
+   "segments": [
+    {
+     "$include": "section-zero/camera/push-y.json"
+    }
+   ]
+  },
+  {
+   "path": [
+    "cameras",
+    "push",
+    "tracks",
+    "scale"
+   ],
+   "segments": [
+    {
+     "$include": "section-zero/camera/push-scale.json"
+    }
+   ]
+  },
+  {
+   "path": [
+    "tracks",
+    "camera-push-pose"
+   ],
+   "segments": [
+    {
+     "$include": "section-zero/camera/push-camera-push-pose.json"
+    }
+   ]
+  },
+  {
+   "path": [
+    "tracks",
+    "tilt-pose"
+   ],
+   "segments": [
+    {
+     "$include": "section-zero/camera/tilt-tilt-pose.json"
+    }
+   ]
+  },
+  {
+   "path": [
+    "tracks",
+    "tilt-room-x"
+   ],
+   "segments": [
+    {
+     "$include": "section-zero/camera/tilt-tilt-room-x.json"
+    }
+   ]
+  },
+  {
+   "path": [
+    "tracks",
+    "tilt-room-y"
+   ],
+   "segments": [
+    {
+     "$include": "section-zero/camera/tilt-tilt-room-y.json"
+    }
+   ]
+  },
+  {
+   "path": [
+    "spaces",
+    "b036",
+    "camera",
+    "tracks",
+    "eye",
+    "keys"
+   ],
+   "segments": [
+    {
+     "$include": "section-zero/camera/lower-eye.json"
+    },
+    {
+     "$include": "section-zero/camera/screen-entry-eye.json"
+    }
+   ]
+  },
+  {
+   "path": [
+    "spaces",
+    "b036",
+    "camera",
+    "tracks",
+    "target",
+    "keys"
+   ],
+   "segments": [
+    {
+     "$include": "section-zero/camera/lower-target.json"
+    },
+    {
+     "$include": "section-zero/camera/screen-entry-target.json"
+    }
+   ]
+  },
+  {
+   "path": [
+    "spaces",
+    "b036",
+    "camera",
+    "tracks",
+    "f",
+    "keys"
+   ],
+   "segments": [
+    {
+     "$include": "section-zero/camera/lower-f.json"
+    },
+    {
+     "$include": "section-zero/camera/screen-entry-f.json"
+    }
+   ]
+  },
+  {
+   "path": [
+    "spaces",
+    "b036",
+    "camera",
+    "tracks",
+    "center",
+    "keys"
+   ],
+   "segments": [
+    {
+     "$include": "section-zero/camera/lower-center.json"
+    },
+    {
+     "$include": "section-zero/camera/screen-entry-center.json"
+    }
+   ]
+  },
+  {
+   "path": [
+    "spaces",
+    "b036",
+    "camera",
+    "lens",
+    "fovY_deg",
+    "keys"
+   ],
+   "segments": [
+    {
+     "$include": "section-zero/camera/lower-fovY_deg.json"
+    }
+   ]
+  }
+ ],
+ "pulses": {
+  "pulse-8-b012-15": {
+   "type": "pulse",
+   "amount": 0.1,
+   "attack": 0.15,
+   "release": 0.2,
+   "mention": "B013 \"EIGHT is twice four\"; B015 \"over EIGHT\" (B012 \"numbers\" firing removed: one pulse per mention, row 6035)",
+   "sync": "peak = at+attack = 61.4945 / 78.0396 = onset - 20 ms. B013: Ravi take ravi-b013 (clip at 60.2185, both modes): EIGHT vowel onset after the pause 1.296 s in clip (energy -4 -> +18 dB at 1.2975) -> film 61.5145. B015: NEW Ravi take ravi-b015 (clip at 75.0371, hadi null, row 8954): EIGHT onset after glottal gap 3.53-3.59, 3.60 s in clip (10 ms RMS scan, whisper word start 3.500) -> film 78.6371, at=onset-0.17. Hadi takes: re-measure on swap."
+  }
+ }
+}

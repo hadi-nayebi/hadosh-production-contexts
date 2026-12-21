@@ -10,10 +10,6 @@
      "caption": "Let this grid mark a reference speed. The speedboat points above it. The slower houseboat points below."
     },
     "timing": {
-     "src": [
-      269.78815,
-      275.87115
-     ],
      "follow": {
       "clip_id": "voice-b037",
       "tail_s": 0.252575
@@ -31,6 +27,13 @@
       },
       "carried_from": "B036",
       "gap": "D97 V8"
+     },
+     "shot": {
+      "rig": "lift",
+      "at_s": 0.0,
+      "duration_s": 6.083,
+      "from": "table",
+      "to": "table"
      }
     },
     "clips": [
@@ -142,10 +145,6 @@
      "caption": "Watch the speedboat rise. Its mark on the tray stays put. Speed changes without touching size or history."
     },
     "timing": {
-     "src": [
-      275.87115,
-      282.020484
-     ],
      "follow": {
       "clip_id": "voice-b038",
       "tail_s": 0.209159
@@ -155,7 +154,14 @@
     "visual": {
      "keep_legacy_picture": true,
      "keep_reason": "Legacy picture compared with U4 v7 P5-P6 (approved PDF panels are frames of our own player, VISUAL_NARRATION appendix): low view held; speedboat climbs to the top of the frame with a dashed orange drop line to an orange foot ring on the tray floor; ring stays put, houseboat waits at the axis; ring fades late. Kept: no TARGET item for this beat in the approved panel text; G6 frames in hidden_files/video_build/evidence/B038/ (G6 start+0.3 / mid / end-0.3) checked by eye against the panel by W7 before landing.",
-     "keep_panels": "U4 v7 P5-P6"
+     "keep_panels": "U4 v7 P5-P6",
+     "shot": {
+      "rig": "lift",
+      "at_s": 6.083,
+      "duration_s": 6.149334,
+      "from": "table",
+      "to": "table"
+     }
     },
     "clips": [
      {

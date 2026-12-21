@@ -90,7 +90,14 @@
        "what": "8 fades in under galleon (approved late)"
       }
      ],
-     "landings_note": "at = beat-local seconds = word t0 from unit-01.json B009 audio.words (lead_s 0.0). Rendering stays with the legacy teaching layer; these entries are the beat container's record of what the approved PDFs require at each word, checked by capture."
+     "landings_note": "at = beat-local seconds = word t0 from unit-01.json B009 audio.words (lead_s 0.0). Rendering stays with the legacy teaching layer; these entries are the beat container's record of what the approved PDFs require at each word, checked by capture.",
+     "shot": {
+      "rig": "push",
+      "at_s": 0.0,
+      "duration_s": 7.534,
+      "from": "wide",
+      "to": "overhead"
+     }
     },
     "audio": {
      "voice": "clean voice-only file(s), one per line: assets/opening/assets/one-number/voice-09.wav",
@@ -103,10 +110,6 @@
     },
     "status": "built in system (batch 2, section-zero-b001-010.json; awaiting Hadi review). Camera push: Hadi-locked even-speed look, JSON track camera-push-pose",
     "timing": {
-     "src": [
-      38.578,
-      46.112
-     ],
      "follow": {
       "clip_id": "voice-09",
       "tail_s": 0.6703
@@ -133,7 +136,177 @@
       },
       "at": 0.2037,
       "sourceStart": 0.3663,
-      "fadeIn": 0.01
+      "fadeIn": 0.01,
+      "markers": [
+       {
+        "id": "B009.w01",
+        "word": "Let’s",
+        "offset_s": 0.0,
+        "take_offsets_s": {
+         "ravi-b009": 0.0
+        }
+       },
+       {
+        "id": "B009.w02",
+        "word": "try",
+        "offset_s": 0.29,
+        "take_offsets_s": {
+         "ravi-b009": 0.22
+        }
+       },
+       {
+        "id": "B009.w03",
+        "word": "the",
+        "offset_s": 0.51,
+        "take_offsets_s": {
+         "ravi-b009": 0.42
+        }
+       },
+       {
+        "id": "B009.w04",
+        "word": "simplest",
+        "offset_s": 0.65,
+        "take_offsets_s": {
+         "ravi-b009": 0.66
+        }
+       },
+       {
+        "id": "B009.w05",
+        "word": "thing.",
+        "offset_s": 1.09,
+        "take_offsets_s": {
+         "ravi-b009": 1.0
+        }
+       },
+       {
+        "id": "B009.w06",
+        "word": "One",
+        "offset_s": 2.11,
+        "take_offsets_s": {
+         "ravi-b009": 1.52
+        }
+       },
+       {
+        "id": "B009.w07",
+        "word": "number",
+        "offset_s": 2.23,
+        "take_offsets_s": {
+         "ravi-b009": 1.7
+        }
+       },
+       {
+        "id": "B009.w08",
+        "word": "for",
+        "offset_s": 2.51,
+        "take_offsets_s": {
+         "ravi-b009": 2.04
+        }
+       },
+       {
+        "id": "B009.w09",
+        "word": "every",
+        "offset_s": 2.71,
+        "take_offsets_s": {
+         "ravi-b009": 2.42
+        }
+       },
+       {
+        "id": "B009.w10",
+        "word": "word.",
+        "offset_s": 2.93,
+        "take_offsets_s": {
+         "ravi-b009": 2.66
+        }
+       },
+       {
+        "id": "B009.w11",
+        "word": "Say",
+        "offset_s": 3.39,
+        "take_offsets_s": {
+         "ravi-b009": 3.12
+        }
+       },
+       {
+        "id": "B009.w12",
+        "word": "canoe",
+        "offset_s": 3.63,
+        "take_offsets_s": {
+         "ravi-b009": 3.54
+        }
+       },
+       {
+        "id": "B009.w13",
+        "word": "is",
+        "offset_s": 3.99,
+        "take_offsets_s": {
+         "ravi-b009": 3.92
+        }
+       },
+       {
+        "id": "B009.w14",
+        "word": "two,",
+        "offset_s": 4.15,
+        "take_offsets_s": {
+         "ravi-b009": 4.04
+        }
+       },
+       {
+        "id": "B009.w15",
+        "word": "yacht",
+        "offset_s": 4.79,
+        "take_offsets_s": {
+         "ravi-b009": 4.66
+        }
+       },
+       {
+        "id": "B009.w16",
+        "word": "is",
+        "offset_s": 5.07,
+        "take_offsets_s": {
+         "ravi-b009": 4.96
+        }
+       },
+       {
+        "id": "B009.w17",
+        "word": "four,",
+        "offset_s": 5.21,
+        "take_offsets_s": {
+         "ravi-b009": 5.1
+        }
+       },
+       {
+        "id": "B009.w18",
+        "word": "and",
+        "offset_s": 5.79,
+        "take_offsets_s": {
+         "ravi-b009": 5.64
+        }
+       },
+       {
+        "id": "B009.w19",
+        "word": "galleon",
+        "offset_s": 5.93,
+        "take_offsets_s": {
+         "ravi-b009": 5.88
+        }
+       },
+       {
+        "id": "B009.w20",
+        "word": "is",
+        "offset_s": 6.35,
+        "take_offsets_s": {
+         "ravi-b009": 6.32
+        }
+       },
+       {
+        "id": "B009.w21",
+        "word": "eight.",
+        "offset_s": 6.53,
+        "take_offsets_s": {
+         "ravi-b009": 6.48
+        }
+       }
+      ]
      }
     ]
    }

@@ -227,7 +227,18 @@
       const rate = (music.duck && music.duck.rate_hz) || RATE, E = musicEnvelope(music, clips);
       const bus = c.createGain(), i0 = Math.floor(T * rate), i1 = Math.ceil(dur * rate);
       const v = new Float32Array(Math.max(2, i1 - i0 + 1)); for (let i = 0; i < v.length; i++) v[i] = E((i0 + i) / rate);
-      bus.gain.value = v[0]; bus.gain.setValueCurveAtTime(v, at(i0 / rate), (v.length - 1) / rate);   // samples on t_i = i/rate
+      const start = at(i0 / rate);
+      if (start < 0) {
+        // Offline seeks can start between envelope samples. Interpolate the
+        // first partial interval, then keep all later points on their grid.
+        const boundary = Math.max(0, at((i0 + 1) / rate));
+        bus.gain.setValueAtTime(v[0] + (v[1] - v[0]) * Math.min(1, -start * rate), 0);
+        bus.gain.linearRampToValueAtTime(v[1], boundary);
+        if (v.length > 2) bus.gain.setValueCurveAtTime(v.subarray(1), boundary, (v.length - 2) / rate);
+      } else {
+        bus.gain.value = v[0];
+        bus.gain.setValueCurveAtTime(v, start, (v.length - 1) / rate);
+      }
       bus.connect(out); nodes.push(bus);
       for (const s of musicSegments(music, dur)) {
         if (s.t1 <= T) continue;

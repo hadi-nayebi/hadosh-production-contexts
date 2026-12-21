@@ -29,7 +29,14 @@
       }
      ],
      "keep_legacy_picture": true,
-     "keep_reason": "U2 v5 (plans/context/units/unit-02-APPROVED-v5.pdf, panels_v5) P22-P23: yacht tag turns dark green with the 4 counter tied beside it, then the order register with three teal keys and brass keeper on the galleon's key PROVISIONAL: matched from the panel text only, legacy frames NOT yet compared (capture OOM 2026-12-19 19:1x-19:41); confirm on G6 frames before landing."
+     "keep_reason": "U2 v5 (plans/context/units/unit-02-APPROVED-v5.pdf, panels_v5) P22-P23: yacht tag turns dark green with the 4 counter tied beside it, then the order register with three teal keys and brass keeper on the galleon's key PROVISIONAL: matched from the panel text only, legacy frames NOT yet compared (capture OOM 2026-12-19 19:1x-19:41); confirm on G6 frames before landing.",
+     "shot": {
+      "rig": "folio",
+      "at_s": 0.0,
+      "duration_s": 10.04435,
+      "from": "overhead",
+      "to": "overhead"
+     }
     },
     "audio": {
      "voice": "clean voice-only file(s), one per line: assets/opening/assets/word-and-order/voice-19.wav",
@@ -42,10 +49,6 @@
     },
     "status": "built in system (batch 4, section-zero-b001-020.json; awaiting Hadi review)",
     "timing": {
-     "src": [
-      112.8488,
-      122.89315
-     ],
      "follow": {
       "clip_id": "voice-19",
       "tail_s": 0.99545
@@ -67,7 +70,129 @@
       },
       "voices_why": "Hadi 2026-12-11 02:32: iterated part plays Ravi until final clone swap; row 10092 wording change, no Hadi take of new wording yet",
       "fadeOut": 0.02,
-      "at": 0.2089
+      "at": 0.2089,
+      "markers": [
+       {
+        "id": "B019.w01",
+        "word": "So",
+        "offset_s": 0.0
+       },
+       {
+        "id": "B019.w02",
+        "word": "one",
+        "offset_s": 0.67
+       },
+       {
+        "id": "B019.w03",
+        "word": "number",
+        "offset_s": 0.85
+       },
+       {
+        "id": "B019.w04",
+        "word": "can",
+        "offset_s": 1.23
+       },
+       {
+        "id": "B019.w05",
+        "word": "identify",
+        "offset_s": 1.61
+       },
+       {
+        "id": "B019.w06",
+        "word": "a",
+        "offset_s": 2.15
+       },
+       {
+        "id": "B019.w07",
+        "word": "word.",
+        "offset_s": 2.23
+       },
+       {
+        "id": "B019.w08",
+        "word": "And",
+        "offset_s": 2.89
+       },
+       {
+        "id": "B019.w09",
+        "word": "if",
+        "offset_s": 3.29
+       },
+       {
+        "id": "B019.w10",
+        "word": "we",
+        "offset_s": 3.39
+       },
+       {
+        "id": "B019.w11",
+        "word": "assign",
+        "offset_s": 3.57
+       },
+       {
+        "id": "B019.w12",
+        "word": "the",
+        "offset_s": 3.93
+       },
+       {
+        "id": "B019.w13",
+        "word": "numbers",
+        "offset_s": 4.05
+       },
+       {
+        "id": "B019.w14",
+        "word": "by",
+        "offset_s": 4.41
+       },
+       {
+        "id": "B019.w15",
+        "word": "one",
+        "offset_s": 4.71
+       },
+       {
+        "id": "B019.w16",
+        "word": "property,",
+        "offset_s": 4.89
+       },
+       {
+        "id": "B019.w17",
+        "word": "their",
+        "offset_s": 5.85
+       },
+       {
+        "id": "B019.w18",
+        "word": "order",
+        "offset_s": 6.17
+       },
+       {
+        "id": "B019.w19",
+        "word": "can",
+        "offset_s": 6.53
+       },
+       {
+        "id": "B019.w20",
+        "word": "express",
+        "offset_s": 6.71
+       },
+       {
+        "id": "B019.w21",
+        "word": "one",
+        "offset_s": 7.47
+       },
+       {
+        "id": "B019.w22",
+        "word": "aspect",
+        "offset_s": 7.85
+       },
+       {
+        "id": "B019.w23",
+        "word": "of",
+        "offset_s": 8.29
+       },
+       {
+        "id": "B019.w24",
+        "word": "meaning.",
+        "offset_s": 8.43
+       }
+      ]
      }
     ]
    },
@@ -709,7 +834,14 @@
        "what": "red ribbon stretch-drops from c.1600 tag hinge 5.623-6.063 at legacy geometry [864.3,150.5,23x41], held through P25 moment 6.888 to beat end"
       }
      ],
-     "landings_note": "at = beat-local word onset from this fragment's words table."
+     "landings_note": "at = beat-local word onset from this fragment's words table.",
+     "shot": {
+      "rig": "folio",
+      "at_s": 10.04435,
+      "duration_s": 8.501,
+      "from": "overhead",
+      "to": "overhead"
+     }
     },
     "audio": {
      "voice": "clean voice-only file(s), one per line: assets/opening/assets/closing-question/voice-20.wav",
@@ -722,10 +854,6 @@
     },
     "status": "built in system (batch 4, section-zero-b001-020.json; awaiting Hadi review)",
     "timing": {
-     "src": [
-      122.89315,
-      131.39415
-     ],
      "follow": {
       "clip_id": "voice-20",
       "tail_s": 1.638

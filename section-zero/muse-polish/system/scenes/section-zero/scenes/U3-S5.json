@@ -41,7 +41,14 @@
      ],
      "keep_legacy_picture": true,
      "keep_reason": "Legacy picture compared with U3 v5 P26-P27 (approved PDF panels are frames of our own player, VISUAL_NARRATION appendix): thumbnail gone; speedboat tag tints orange, houseboat tag mint, their two short arrows draw red-orange and teal almost side by side; held through \"Which one would you expect to move faster?\". Kept: no TARGET item for this beat in the approved panel text; G6 frames in hidden_files/video_build/evidence/B034/ (G6 start+0.3 / mid / end-0.3) checked by eye against the panel by W7 before landing.",
-     "keep_panels": "U3 v5 P26-P27"
+     "keep_panels": "U3 v5 P26-P27",
+     "shot": {
+      "rig": "speed",
+      "at_s": 0.0,
+      "duration_s": 7.3,
+      "from": "plane",
+      "to": "plane"
+     }
     },
     "audio": {
      "voice": "clean voice-only file(s), one per line: assets/voice/lines/B034_houseboat-and-speedboat.wav",
@@ -54,10 +61,6 @@
     },
     "status": "built in system (batch 7, section-zero-b001-035.json; awaiting Hadi review)",
     "timing": {
-     "src": [
-      238.05115,
-      245.35115
-     ],
      "pause_after_s": 1.0,
      "follow": {
       "clip_id": "voice-034",
@@ -79,7 +82,169 @@
        "ravi": "ravi-b034",
        "previous": null
       },
-      "at": 0.428342
+      "at": 0.428342,
+      "markers": [
+       {
+        "id": "B034.w01",
+        "word": "Look",
+        "offset_s": 0.0,
+        "take_offsets_s": {
+         "ravi-b034": 0.0
+        }
+       },
+       {
+        "id": "B034.w02",
+        "word": "at",
+        "offset_s": 0.29,
+        "take_offsets_s": {
+         "ravi-b034": 0.25
+        }
+       },
+       {
+        "id": "B034.w03",
+        "word": "houseboat",
+        "offset_s": 0.43,
+        "take_offsets_s": {
+         "ravi-b034": 0.49
+        }
+       },
+       {
+        "id": "B034.w04",
+        "word": "and",
+        "offset_s": 1.09,
+        "take_offsets_s": {
+         "ravi-b034": 1.03
+        }
+       },
+       {
+        "id": "B034.w05",
+        "word": "speedboat.",
+        "offset_s": 1.25,
+        "take_offsets_s": {
+         "ravi-b034": 1.21
+        }
+       },
+       {
+        "id": "B034.w06",
+        "word": "Their",
+        "offset_s": 1.95,
+        "take_offsets_s": {
+         "ravi-b034": 1.97
+        }
+       },
+       {
+        "id": "B034.w07",
+        "word": "arrows",
+        "offset_s": 2.25,
+        "take_offsets_s": {
+         "ravi-b034": 2.25
+        }
+       },
+       {
+        "id": "B034.w08",
+        "word": "point",
+        "offset_s": 2.59,
+        "take_offsets_s": {
+         "ravi-b034": 2.61
+        }
+       },
+       {
+        "id": "B034.w09",
+        "word": "almost",
+        "offset_s": 2.91,
+        "take_offsets_s": {
+         "ravi-b034": 3.01
+        }
+       },
+       {
+        "id": "B034.w10",
+        "word": "the",
+        "offset_s": 3.21,
+        "take_offsets_s": {
+         "ravi-b034": 3.39
+        }
+       },
+       {
+        "id": "B034.w11",
+        "word": "same",
+        "offset_s": 3.33,
+        "take_offsets_s": {
+         "ravi-b034": 3.51
+        }
+       },
+       {
+        "id": "B034.w12",
+        "word": "way.",
+        "offset_s": 3.59,
+        "take_offsets_s": {
+         "ravi-b034": 3.75
+        }
+       },
+       {
+        "id": "B034.w13",
+        "word": "Which",
+        "offset_s": 4.59,
+        "take_offsets_s": {
+         "ravi-b034": 4.51
+        }
+       },
+       {
+        "id": "B034.w14",
+        "word": "one",
+        "offset_s": 4.83,
+        "take_offsets_s": {
+         "ravi-b034": 4.73
+        }
+       },
+       {
+        "id": "B034.w15",
+        "word": "would",
+        "offset_s": 4.95,
+        "take_offsets_s": {
+         "ravi-b034": 4.83
+        }
+       },
+       {
+        "id": "B034.w16",
+        "word": "you",
+        "offset_s": 5.09,
+        "take_offsets_s": {
+         "ravi-b034": 4.97
+        }
+       },
+       {
+        "id": "B034.w17",
+        "word": "expect",
+        "offset_s": 5.19,
+        "take_offsets_s": {
+         "ravi-b034": 5.11
+        }
+       },
+       {
+        "id": "B034.w18",
+        "word": "to",
+        "offset_s": 5.51,
+        "take_offsets_s": {
+         "ravi-b034": 5.43
+        }
+       },
+       {
+        "id": "B034.w19",
+        "word": "move",
+        "offset_s": 5.61,
+        "take_offsets_s": {
+         "ravi-b034": 5.61
+        }
+       },
+       {
+        "id": "B034.w20",
+        "word": "faster?",
+        "offset_s": 5.83,
+        "take_offsets_s": {
+         "ravi-b034": 5.97
+        }
+       }
+      ]
      }
     ]
    },
@@ -112,7 +277,14 @@
      ],
      "keep_legacy_picture": true,
      "keep_reason": "Legacy picture compared with U3 v5 P27 (home fan) and P29 (tag slid up under the centre dot, arrow swung away). P5 fix for verdict U3-B035-R4 FAIL (tag never slid in the gate frames; the old up-and-back was a 0.37 s excursion on 'history changes' that returned before the beat end): speedboat-set y and ray-speedboat-amber angle/stretch/head/ring retimed to the locked line - slide on 'Slide' (w19, local 8.163) landing P29 on 'tray.' (w24, 9.763), hold through 'Its size or history changes.' to local 12.75, return home by local 13.08. The old right-and-back size excursion in the silence is removed. Existing chip/ray assets reused (image kind, flat tags).",
-     "keep_panels": "U3 v5 P27-P29"
+     "keep_panels": "U3 v5 P27-P29",
+     "shot": {
+      "rig": "speed",
+      "at_s": 7.3,
+      "duration_s": 13.1,
+      "from": "plane",
+      "to": "plane"
+     }
     },
     "audio": {
      "voice": "Ravi TTS take of the locked wording (assets/audio/voice/placeholder-ravi/B035_ravi.wav); Hadi's clone take line-b035 (assets/voice/lines/B035_slide-the-speedboat.wav) says the OLD wording and is kept as 'previous' until a clone of the locked line exists",
@@ -125,10 +297,6 @@
     },
     "status": "built in system (batch 7, section-zero-b001-035.json; awaiting Hadi review)",
     "timing": {
-     "src": [
-      245.35115,
-      258.45115
-     ],
      "follow": {
       "clip_id": "voice-035",
       "tail_s": 1.076658
@@ -332,7 +500,14 @@
      "layers": [],
      "keep_legacy_picture": true,
      "keep_reason": "Legacy picture compared with U3 v5 P30 (held fan, speedboat tag home). P5 re-check after the B035 slide fix (U3-B035-R4): the return home completes in B035's tail (local 13.08) because this beat's legacy clock is frozen at T_w245.828, so every B035.1 frame shows the P30 home fan; a return timed inside B035.1 would never play without a root-clock change (coordinator's call, not this fragment).",
-     "keep_panels": "U3 v5 P30"
+     "keep_panels": "U3 v5 P30",
+     "shot": {
+      "rig": "speed",
+      "at_s": 20.4,
+      "duration_s": 5.6,
+      "from": "plane",
+      "to": "plane"
+     }
     },
     "audio": {
      "voice": "Ravi TTS take assets/audio/voice/placeholder-ravi/B035.1_ravi.wav (no clone yet; clone only after final approval)",
@@ -345,10 +520,6 @@
     },
     "status": "row 9221: narration + Ravi take + 5.6 s slot in staging; picture = hold (motion proposal pending)",
     "timing": {
-     "src": [
-      258.45115,
-      264.05115
-     ],
      "follow": {
       "clip_id": "voice-035-1",
       "tail_s": 0.28
@@ -366,7 +537,74 @@
        "ravi": "ravi-b035-1",
        "previous": null
       },
-      "at": 0.26
+      "at": 0.26,
+      "markers": [
+       {
+        "id": "B035.1.w01",
+        "word": "So",
+        "offset_s": 0.0
+       },
+       {
+        "id": "B035.1.w02",
+        "word": "speed",
+        "offset_s": 0.54
+       },
+       {
+        "id": "B035.1.w03",
+        "word": "needs",
+        "offset_s": 0.98
+       },
+       {
+        "id": "B035.1.w04",
+        "word": "its",
+        "offset_s": 1.26
+       },
+       {
+        "id": "B035.1.w05",
+        "word": "own",
+        "offset_s": 1.58
+       },
+       {
+        "id": "B035.1.w06",
+        "word": "direction,",
+        "offset_s": 1.76
+       },
+       {
+        "id": "B035.1.w07",
+        "word": "perpendicular",
+        "offset_s": 2.5
+       },
+       {
+        "id": "B035.1.w08",
+        "word": "to",
+        "offset_s": 3.22
+       },
+       {
+        "id": "B035.1.w09",
+        "word": "both.",
+        "offset_s": 3.38
+       },
+       {
+        "id": "B035.1.w10",
+        "word": "Can",
+        "offset_s": 4.16
+       },
+       {
+        "id": "B035.1.w11",
+        "word": "you",
+        "offset_s": 4.34
+       },
+       {
+        "id": "B035.1.w12",
+        "word": "find",
+        "offset_s": 4.64
+       },
+       {
+        "id": "B035.1.w13",
+        "word": "it?",
+        "offset_s": 4.96
+       }
+      ]
      }
     ]
    }

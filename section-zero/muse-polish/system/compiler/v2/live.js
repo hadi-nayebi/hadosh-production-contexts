@@ -348,6 +348,7 @@
     const stream = q0.get('audio') === 'all' || o.stream === false ? false : (o.stream || spec.audio_stream || true);
     const audio = MuseAudio.create(specPlay, o.sceneUrl || location.href, { voice: q0.get('voice') || o.voice, stream, startAt });
     prog(.9, 1, 0, 'sound');
+    film.setVoice(audio.voice);
     await audio.load((d, n) => prog(.9, 1, d / Math.max(1, n), `sound ${d} / ${n}`));
     window.museLive = { loadSeconds: (performance.now() - t0load) / 1000, assets: nAssets, failedFetches: failed, retriedFetches: retried, recovered: again.length - failed, missing, notLoaded };
     let beats = (spec.beats || []).filter(b => 'start' in b && 'end' in b && b.start < dur);
@@ -734,6 +735,8 @@
       if (vmBusy || !vmKeys.includes(k) || k === audio.voice) return; vmBusy = true;
       const vb = $('ml-voice'); vb.textContent = '\u23F3 ' + vmLabel(k);
       try { await audio.setVoice(k); } catch (e) { msg('Could not load that voice', null, 'voice'); }
+      film.setVoice(audio.voice);
+      if (!playing) await draw(t);
       vmBusy = false; rateA = null; vmPaint();
       const q = new URLSearchParams(location.search); q.set('voice', audio.voice); history.replaceState(null, '', '?' + q.toString());
     };

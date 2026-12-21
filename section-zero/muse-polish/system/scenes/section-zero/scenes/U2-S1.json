@@ -27,7 +27,14 @@
      ],
      "keep_legacy_picture": true,
      "keep_reason": "Legacy picture compared with U2 v5 P4 (approved PDF panels are frames of our own player, VISUAL_NARRATION appendix): camera locked overhead; only the lookup moves: dark-green \"4\" counter arrives under the printed 4 and a thin brass stroke runs up to the yacht label; boats, labels, line and 2/4/8 hold. Kept: no TARGET item for this beat in the approved panel text; G6 frames in hidden_files/video_build/evidence/B010/ (G6 start+0.3 / mid / end-0.3) checked by eye against the panel by W7 before landing.",
-     "keep_panels": "U2 v5 P4"
+     "keep_panels": "U2 v5 P4",
+     "shot": {
+      "rig": "values",
+      "at_s": 0.0,
+      "duration_s": 4.7,
+      "from": "overhead",
+      "to": "overhead"
+     }
     },
     "audio": {
      "voice": "clean voice-only file(s), one per line: assets/opening/review-source/voice-10-revised.wav",
@@ -40,10 +47,6 @@
     },
     "status": "built in system (batch 2, section-zero-b001-010.json; awaiting Hadi review)",
     "timing": {
-     "src": [
-      46.112,
-      50.812
-     ],
      "pause_after_s": 0.08,
      "follow": {
       "clip_id": "voice-10",
@@ -199,7 +202,14 @@
       }
      ],
      "keep_legacy_picture": true,
-     "keep_reason": "U2 v5 (plans/context/units/unit-02-APPROVED-v5.pdf, panels_v5) P5: yacht tag turns dark green, the small 4 counter rises and is tied beside the yacht tag (name tag) - staging frames 1573-1681 match."
+     "keep_reason": "U2 v5 (plans/context/units/unit-02-APPROVED-v5.pdf, panels_v5) P5: yacht tag turns dark green, the small 4 counter rises and is tied beside the yacht tag (name tag) - staging frames 1573-1681 match.",
+     "shot": {
+      "rig": "values",
+      "at_s": 4.7,
+      "duration_s": 3.466,
+      "from": "overhead",
+      "to": "overhead"
+     }
     },
     "audio": {
      "voice": "clean voice-only file(s), one per line: assets/opening/review-source/voice-11-revised.wav",
@@ -212,10 +222,6 @@
     },
     "status": "built in system (batch 3, section-zero-b001-015.json; awaiting Hadi review)",
     "timing": {
-     "src": [
-      50.812,
-      54.278
-     ],
      "follow": {
       "clip_id": "voice-11",
       "tail_s": 1.131333
@@ -242,7 +248,54 @@
        "previous": null
       },
       "voices_why": "Hadi 2026-12-11 02:32: iterated part plays Ravi until final clone swap",
-      "at": 0.294667
+      "at": 0.294667,
+      "markers": [
+       {
+        "id": "B011.w01",
+        "word": "So",
+        "offset_s": 0.0
+       },
+       {
+        "id": "B011.w02",
+        "word": "one",
+        "offset_s": 0.45
+       },
+       {
+        "id": "B011.w03",
+        "word": "number",
+        "offset_s": 0.59
+       },
+       {
+        "id": "B011.w04",
+        "word": "can",
+        "offset_s": 0.91
+       },
+       {
+        "id": "B011.w05",
+        "word": "serve",
+        "offset_s": 1.21
+       },
+       {
+        "id": "B011.w06",
+        "word": "as",
+        "offset_s": 1.39
+       },
+       {
+        "id": "B011.w07",
+        "word": "a",
+        "offset_s": 1.49
+       },
+       {
+        "id": "B011.w08",
+        "word": "name",
+        "offset_s": 1.57
+       },
+       {
+        "id": "B011.w09",
+        "word": "tag.",
+        "offset_s": 1.77
+       }
+      ]
      }
     ]
    }

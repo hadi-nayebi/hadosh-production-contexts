@@ -58,7 +58,14 @@
       }
      ],
      "keep_legacy_picture": true,
-     "keep_reason": "U3 v5 P11-P13: centre dot, three brown arrows draw to galleon/yacht/runabout complete by film 182.49 (P12 moment), dashed projections fade on 'single value' (P13). FIX 2026-12-19: arrow/value-mark nodes used film-time w27-* cues under the film clock so they drew late; retimed to L-w27-* local cues (w27-3.733333, verified on G6 mid-frame 5476)."
+     "keep_reason": "U3 v5 P11-P13: centre dot, three brown arrows draw to galleon/yacht/runabout complete by film 182.49 (P12 moment), dashed projections fade on 'single value' (P13). FIX 2026-12-19: arrow/value-mark nodes used film-time w27-* cues under the film clock so they drew late; retimed to L-w27-* local cues (w27-3.733333, verified on G6 mid-frame 5476).",
+     "shot": {
+      "rig": "fleet",
+      "at_s": 0.0,
+      "duration_s": 12.333,
+      "from": "plane",
+      "to": "plane"
+     }
     },
     "audio": {
      "voice": "clean voice-only file(s), one per line: assets/voice/lines/B026_size-and-history.wav, assets/voice/lines/B027_draw-an-arrow.wav",
@@ -72,10 +79,6 @@
     },
     "status": "built in system (batch 6, section-zero-b001-030.json; awaiting Hadi review)",
     "timing": {
-     "src": [
-      175.02815,
-      187.36115
-     ],
      "follow": {
       "clip_id": "voice-027",
       "tail_s": 1.1093
@@ -96,7 +99,184 @@
        "ravi": "ravi-b027",
        "previous": null
       },
-      "at": 1.0837
+      "at": 1.0837,
+      "markers": [
+       {
+        "id": "B027.w01",
+        "word": "Now",
+        "offset_s": 0.0
+       },
+       {
+        "id": "B027.w02",
+        "word": "draw",
+        "offset_s": 0.49
+       },
+       {
+        "id": "B027.w03",
+        "word": "an",
+        "offset_s": 0.71
+       },
+       {
+        "id": "B027.w04",
+        "word": "arrow",
+        "offset_s": 0.93
+       },
+       {
+        "id": "B027.w05",
+        "word": "from",
+        "offset_s": 1.21
+       },
+       {
+        "id": "B027.w06",
+        "word": "the",
+        "offset_s": 1.37
+       },
+       {
+        "id": "B027.w07",
+        "word": "center",
+        "offset_s": 1.49
+       },
+       {
+        "id": "B027.w08",
+        "word": "to",
+        "offset_s": 1.93
+       },
+       {
+        "id": "B027.w09",
+        "word": "each",
+        "offset_s": 2.17
+       },
+       {
+        "id": "B027.w10",
+        "word": "word.",
+        "offset_s": 2.35
+       },
+       {
+        "id": "B027.w11",
+        "word": "Unlike",
+        "offset_s": 2.99
+       },
+       {
+        "id": "B027.w12",
+        "word": "a",
+        "offset_s": 3.25
+       },
+       {
+        "id": "B027.w13",
+        "word": "single",
+        "offset_s": 3.45
+       },
+       {
+        "id": "B027.w14",
+        "word": "number,",
+        "offset_s": 3.71
+       },
+       {
+        "id": "B027.w15",
+        "word": "two",
+        "offset_s": 4.29
+       },
+       {
+        "id": "B027.w16",
+        "word": "numbers",
+        "offset_s": 4.47
+       },
+       {
+        "id": "B027.w17",
+        "word": "start",
+        "offset_s": 4.83
+       },
+       {
+        "id": "B027.w18",
+        "word": "to",
+        "offset_s": 5.07
+       },
+       {
+        "id": "B027.w19",
+        "word": "point",
+        "offset_s": 5.29
+       },
+       {
+        "id": "B027.w20",
+        "word": "in",
+        "offset_s": 5.57
+       },
+       {
+        "id": "B027.w21",
+        "word": "a",
+        "offset_s": 5.65
+       },
+       {
+        "id": "B027.w22",
+        "word": "direction.",
+        "offset_s": 5.75
+       },
+       {
+        "id": "B027.w23",
+        "word": "And",
+        "offset_s": 6.65
+       },
+       {
+        "id": "B027.w24",
+        "word": "a",
+        "offset_s": 6.89
+       },
+       {
+        "id": "B027.w25",
+        "word": "direction",
+        "offset_s": 6.95
+       },
+       {
+        "id": "B027.w26",
+        "word": "fits",
+        "offset_s": 7.39
+       },
+       {
+        "id": "B027.w27",
+        "word": "words",
+        "offset_s": 7.65
+       },
+       {
+        "id": "B027.w28",
+        "word": "and",
+        "offset_s": 8.01
+       },
+       {
+        "id": "B027.w29",
+        "word": "their",
+        "offset_s": 8.11
+       },
+       {
+        "id": "B027.w30",
+        "word": "meanings",
+        "offset_s": 8.27
+       },
+       {
+        "id": "B027.w31",
+        "word": "better",
+        "offset_s": 8.79
+       },
+       {
+        "id": "B027.w32",
+        "word": "than",
+        "offset_s": 9.11
+       },
+       {
+        "id": "B027.w33",
+        "word": "a",
+        "offset_s": 9.33
+       },
+       {
+        "id": "B027.w34",
+        "word": "single",
+        "offset_s": 9.49
+       },
+       {
+        "id": "B027.w35",
+        "word": "value.",
+        "offset_s": 9.77
+       }
+      ]
      }
     ]
    },
@@ -126,7 +306,14 @@
       }
      ],
      "keep_legacy_picture": true,
-     "keep_reason": "U3 v5 (plans/context/units/unit-03-APPROVED-v5.pdf, panels_v5) P14-P15: teal kayak and red-brown canoe arrive upper-left on dotted tethers and lift a little on the question PROVISIONAL: matched from the panel text only, legacy frames NOT yet compared (capture OOM 2026-12-19 19:1x-19:41); confirm on G6 frames before landing."
+     "keep_reason": "U3 v5 (plans/context/units/unit-03-APPROVED-v5.pdf, panels_v5) P14-P15: teal kayak and red-brown canoe arrive upper-left on dotted tethers and lift a little on the question PROVISIONAL: matched from the panel text only, legacy frames NOT yet compared (capture OOM 2026-12-19 19:1x-19:41); confirm on G6 frames before landing.",
+     "shot": {
+      "rig": "fleet",
+      "at_s": 12.333,
+      "duration_s": 7.067,
+      "from": "plane",
+      "to": "plane"
+     }
     },
     "audio": {
      "voice": "clean voice-only file(s), one per line: assets/voice/lines/B028_canoe-and-kayak.wav",
@@ -139,10 +326,6 @@
     },
     "status": "built in system (batch 6, section-zero-b001-030.json; awaiting Hadi review)",
     "timing": {
-     "src": [
-      187.36115,
-      194.42815
-     ],
      "pause_after_s": 0.65,
      "follow": {
       "clip_id": "voice-028",
@@ -168,7 +351,109 @@
        "previous": null
       },
       "voices_why": "Hadi 2026-12-11 02:32: iterated part plays Ravi until final clone swap",
-      "at": 0.47
+      "at": 0.47,
+      "markers": [
+       {
+        "id": "B028.w01",
+        "word": "Think",
+        "offset_s": 0.0
+       },
+       {
+        "id": "B028.w02",
+        "word": "about",
+        "offset_s": 0.14
+       },
+       {
+        "id": "B028.w03",
+        "word": "a",
+        "offset_s": 0.42
+       },
+       {
+        "id": "B028.w04",
+        "word": "canoe",
+        "offset_s": 0.62
+       },
+       {
+        "id": "B028.w05",
+        "word": "and",
+        "offset_s": 1.1
+       },
+       {
+        "id": "B028.w06",
+        "word": "a",
+        "offset_s": 1.2
+       },
+       {
+        "id": "B028.w07",
+        "word": "kayak.",
+        "offset_s": 1.28
+       },
+       {
+        "id": "B028.w08",
+        "word": "Both",
+        "offset_s": 1.96
+       },
+       {
+        "id": "B028.w09",
+        "word": "are",
+        "offset_s": 2.22
+       },
+       {
+        "id": "B028.w10",
+        "word": "small",
+        "offset_s": 2.5
+       },
+       {
+        "id": "B028.w11",
+        "word": "boats",
+        "offset_s": 2.78
+       },
+       {
+        "id": "B028.w12",
+        "word": "with",
+        "offset_s": 3.04
+       },
+       {
+        "id": "B028.w13",
+        "word": "long",
+        "offset_s": 3.18
+       },
+       {
+        "id": "B028.w14",
+        "word": "histories.",
+        "offset_s": 3.44
+       },
+       {
+        "id": "B028.w15",
+        "word": "Which",
+        "offset_s": 4.32
+       },
+       {
+        "id": "B028.w16",
+        "word": "way",
+        "offset_s": 4.52
+       },
+       {
+        "id": "B028.w17",
+        "word": "would",
+        "offset_s": 4.62
+       },
+       {
+        "id": "B028.w18",
+        "word": "their",
+        "offset_s": 4.76
+       },
+       {
+        "id": "B028.w19",
+        "word": "arrows",
+        "offset_s": 4.98
+       },
+       {
+        "id": "B028.w20",
+        "word": "point?",
+        "offset_s": 5.34
+       }
+      ]
      }
     ]
    },
@@ -204,7 +489,14 @@
       }
      ],
      "keep_legacy_picture": true,
-     "keep_reason": "U3 v5 (plans/context/units/unit-03-APPROVED-v5.pdf, panels_v5) P16-P17: two arrows to kayak and canoe almost the same way, older arrows dim; yacht arrow darkens pointing a different way PROVISIONAL: matched from the panel text only, legacy frames NOT yet compared (capture OOM 2026-12-19 19:1x-19:41); confirm on G6 frames before landing."
+     "keep_reason": "U3 v5 (plans/context/units/unit-03-APPROVED-v5.pdf, panels_v5) P16-P17: two arrows to kayak and canoe almost the same way, older arrows dim; yacht arrow darkens pointing a different way PROVISIONAL: matched from the panel text only, legacy frames NOT yet compared (capture OOM 2026-12-19 19:1x-19:41); confirm on G6 frames before landing.",
+     "shot": {
+      "rig": "fleet",
+      "at_s": 19.4,
+      "duration_s": 9.333,
+      "from": "plane",
+      "to": "plane"
+     }
     },
     "audio": {
      "voice": "clean voice-only file(s), one per line: assets/voice/lines/B029_almost-the-same-way.wav",
@@ -217,10 +509,6 @@
     },
     "status": "built in system (batch 6, section-zero-b001-030.json; awaiting Hadi review)",
     "timing": {
-     "src": [
-      194.42815,
-      203.76115
-     ],
      "follow": {
       "clip_id": "voice-029",
       "tail_s": 0.9025
@@ -451,7 +739,14 @@
       }
      ],
      "keep_legacy_picture": true,
-     "keep_reason": "U3 v5 (plans/context/units/unit-03-APPROVED-v5.pdf, panels_v5) P18-P19: everything dims except dashed drops to the size axis with a double chevron; brown loop circles kayak+canoe with drops to size and a line across to history PROVISIONAL: matched from the panel text only, legacy frames NOT yet compared (capture OOM 2026-12-19 19:1x-19:41); confirm on G6 frames before landing."
+     "keep_reason": "U3 v5 (plans/context/units/unit-03-APPROVED-v5.pdf, panels_v5) P18-P19: everything dims except dashed drops to the size axis with a double chevron; brown loop circles kayak+canoe with drops to size and a line across to history PROVISIONAL: matched from the panel text only, legacy frames NOT yet compared (capture OOM 2026-12-19 19:1x-19:41); confirm on G6 frames before landing.",
+     "shot": {
+      "rig": "fleet",
+      "at_s": 28.733,
+      "duration_s": 10.503,
+      "from": "plane",
+      "to": "plane"
+     }
     },
     "audio": {
      "voice": "clean voice-only file(s), one per line: assets/opening/cost-and-phrase-source/cont-takes/30.wav, assets/voice/lines/B031_add-more-vessel-words.wav",
@@ -465,10 +760,6 @@
     },
     "status": "built in system (batch 6, section-zero-b001-030.json; awaiting Hadi review)",
     "timing": {
-     "src": [
-      203.76115,
-      214.26415
-     ],
      "follow": {
       "clip_id": "take-30",
       "tail_s": 1.4257

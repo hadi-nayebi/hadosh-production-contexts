@@ -36,8 +36,28 @@ const {read,MuseAudio,MuseScene} = reader('.');
 const baseline = await read();
 if (process.argv[2]) {
   const original = await reader(process.argv[2]).read();
-  for (const k of ['beats','duration','audio','assets','signals','tracks','objects','spaces','_layers','cameras','warps'])
+  // Compare all editorial fields, including every pre-existing word marker.
+  // The migration adds only the 21 previously absent word tables in this comparison.
+  const addedWords = new Set(['B009','B011','B016','B018','B019','B023','B026','B027','B028','B031',
+    'B033','B034','B035.1','B036','B040','B043','B044','B045','B046','B047','B048']);
+  const rows = plain(baseline.beats);
+  let additions = 0;
+  for (const b of rows) if (addedWords.has(b.id)) {
+    assert.equal(beat(original,b.id).words,undefined);
+    assert.deepEqual(b.words.map(w=>w.word),b.written.narration.split(/\s+/));
+    additions += b.words.length;
+    delete b.words;
+  }
+  assert.equal(additions,383);
+  assert.deepEqual(rows,plain(original.beats));
+  for (const k of ['duration','audio','assets','signals','tracks','spaces','_layers','cameras','warps'])
     if (k in original) assert.deepEqual(plain(baseline[k]),plain(original[k]),k);
+  // Muse moved four object definitions to objects/_index.json in 42fbe55.
+  // Compare every active asset and state against either layout.
+  const art = f => plain(Object.fromEntries(Object.entries(f.objects).filter(([id])=>!id.startsWith('_'))
+    .map(([id,o])=>[id,[o.asset,o.default_state,o.states,o.baked_into]])));
+  assert.deepEqual(art(baseline),art(original));
+  if (original.objects['u3-runabout'].level==='film') assert.deepEqual(plain(baseline.objects),plain(original.objects));
   assert.deepEqual(plain(baseline.sequence._beats),plain(original.sequence._beats));
   for (const k of ['units','scenes']) {
     const spans = f => plain(f[k].map(({id,start,end,beats})=>[id,start,end,beats]));
@@ -54,6 +74,7 @@ if (process.argv[2]) {
   assert.deepEqual(score(baseline),score(original));
   console.log('Reference timing, picture, audio, assets and score matched.');
 }
+const travel = f => f.beats.filter(b=>b.bridge).reduce((n,b)=>n + b.end-b.start,0);
 const end4 = f => find(f.units,'U05').start;
 near(end4(baseline),336.307255);
 const hold = await read(d => { if(d.composition)d.composition.units[0].hold_after_s=2; });
@@ -62,13 +83,13 @@ near(hold.music.edits[1].at,baseline.music.edits[1].at);
 near(hold.music.edits[2].at,baseline.music.edits[2].at+2);
 for (let i=0;i<4;i++) {
   const removed = await read(d => { if(d.composition)d.composition.units.splice(i,1); });
-  near(end4(removed),end4(baseline)-baseline.units[i].end+baseline.units[i].start);
+  near(end4(removed)-travel(removed),end4(baseline)-baseline.units[i].end+baseline.units[i].start);
   assert.ok(!removed.units.some(u=>u.id===baseline.units[i].id));
 }
 const reordered = await read(d=>{ if(d.composition) {
   const list=d.composition.units; [list[1],list[0]]=[list[0],list[1]];
 }});
-near(end4(reordered),end4(baseline));
+near(end4(reordered)-travel(reordered),end4(baseline));
 assert.equal(reordered.units[0].id,'U02');
 const extra = await read(d=>{ if(d.composition) d.composition.units.splice(1,0,{source:{
   unit:{id:'new'},scenes:[{id:'still',beats:[{id:'hold',timing:{src:[5,5],dur_s:0.5}}]}]
@@ -99,11 +120,27 @@ assert.deepEqual(plain(label.audio),plain(baseline.audio));
 assert.deepEqual(plain(label._layers.filter(x=>x.beat!=='B014')),plain(baseline._layers.filter(x=>x.beat!=='B014')));
 const split = async pause=>read(d=>editBeat(d,'B047',(b,s)=>{
   // Source PCM at 1.49 s corresponds to 1.92 s on the picture clock.
-  const a=b.clips[0], c=structuredClone(a), [start,end]=b.timing.src;
-  b.timing={src:[start,start+1.92],pause_after_s:pause};
+  const a=b.clips[0], c=structuredClone(a), shot=b.visual.shot;
+  b.timing={pause_after_s:pause};
+  b.visual.shot={...shot,duration_s:1.92};
   a.len=1.49; a.voices.ravi={asset:a.asset,len:a.len};
   c.id+='-part2'; c.sourceStart=1.49; c.at=-1.41;
-  s.beats.push({id:'B047b',timing:{src:[start+1.92,end]},clips:[c]});
+  // Both slices keep the same source speech origin. Keep each marker once.
+  const moveAt = a.markers.findIndex(m=>a.at+m.offset_s>=1.92);
+  assert.equal(moveAt,5);
+  c.markers = a.markers.splice(moveAt);
+  const written = {};
+  for (const k of ['narration','caption']) {
+    const words = b.written[k].split(/\s+/);
+    written[k] = words.splice(moveAt).join(' ');
+    b.written[k] = words.join(' ');
+  }
+  const movedIds = new Set(c.markers.map(w=>w.id));
+  const pulses = b.visual.pulses;
+  const visual = {pulses:{...pulses,mentions:pulses.mentions.filter(m=>movedIds.has(m.word_id))}};
+  pulses.mentions = pulses.mentions.filter(m=>!movedIds.has(m.word_id));
+  visual.shot = {...shot,at_s:shot.at_s+1.92,duration_s:shot.duration_s-1.92};
+  s.beats.push({id:'B047b',timing:{},written,visual,clips:[c]});
 }));
 const halves=await split(0);
 for (const mode of ['mixed','ravi']) {
@@ -113,7 +150,21 @@ for (const mode of ['mixed','ravi']) {
   near(a.time[1]-a.time[0],b.sourceStart);
 }
 near(beat(halves,'B048').start,beat(baseline,'B048').start);
-near(beat(await split(1.77),'B048').start,beat(baseline,'B048').start+1.77);
+const paused = await split(1.77);
+near(beat(paused,'B048').start,beat(baseline,'B048').start+1.77);
+for (const [f,delay] of [[halves,0],[paused,1.77]]) {
+  const before = beat(baseline,'B047'), parts = ['B047','B047b'].map(id=>beat(f,id));
+  for (const part of parts) {
+    assert.equal(part.words.map(w=>w.word).join(' '),part.written.narration);
+    for (const m of part.visual.pulses.mentions) assert.ok(part.words.some(w=>w.id===m.word_id));
+  }
+  const after = parts.flatMap(b=>b.words.map(w=>[w.id,b.start+w.onset_s]));
+  assert.equal(after.length,before.words.length);
+  before.words.forEach((w,i)=>{
+    assert.equal(after[i][0],w.id);
+    near(after[i][1],before.start+w.onset_s+(i<5?0:delay));
+  });
+}
 await assert.rejects(read(d=>editBeat(d,'B047',b=>b.clips[0].len=1.49)),/length per take/);
 await assert.rejects(read(d=>editBeat(d,'B042',b=>b.signals['pulse-houseboat-b042'].at.word_id='missing')),/invalid word/);
 console.log('Continuity, membership, joins, word cues, trims and both modes passed.');
@@ -132,12 +183,12 @@ const shiftedScene = await read(d=>{
 assert.equal(find(shiftedScene.scenes,'U3-S1').end,find(shiftedScene.scenes,'U3-S4').start);
 near(end4(shiftedScene),end4(baseline));
 const added = await read(d=>editBeat(d,'B003',(b,s)=>{
-  s.beats.splice(2,0,{id:'B002a',timing:{src:[b.timing.src[0],b.timing.src[0]],dur_s:0.5}});
+  s.beats.splice(2,0,{id:'B002a',visual:{shot:{...b.visual.shot,duration_s:.5}},timing:{}});
 }));
 near(beat(added,'B003').start,beat(baseline,'B003').start+.5);
 near(end4(added),end4(baseline)+.5);
 const swapAsset = await read(d=>{
-  if(d.unit?.id==='U02')d.assets['local-example']=structuredClone(d.assets['u02-twice-token']);
+  if(Array.isArray(d) && d[0]?.assets?.['u02-twice-token']) { const a=d[0].assets; a['local-example']=structuredClone(a['u02-twice-token']); }
   editBeat(d,'B014',b=>find(b.visual.nodes,'u2-twice-token-b014').asset='local-example');
 });
 assert.deepEqual(plain(swapAsset.assets['u02-twice-token']),plain(baseline.assets['u02-twice-token']));

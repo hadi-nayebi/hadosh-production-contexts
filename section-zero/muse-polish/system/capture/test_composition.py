@@ -68,10 +68,66 @@ class CompositionTest(unittest.TestCase):
     def check_timeline(self, js, py):
         for k in ('duration', 'sequence', 'units', 'audio', 'music', 'integration'):
             self.assertEqual(js.get(k), py.get(k), k)
-        # Browser-only metadata is derived from these same scene ranges.
-        for key, extra in [('beats', ('_scene',)), ('scenes', ('start', 'end'))]:
-            rows = [{k: v for k, v in row.items() if k not in extra} for row in js[key]]
-            self.assertEqual(rows, py[key], key)
+        for key in ('beats', 'scenes', '_layers', 'signals'):
+            self.assertEqual(js.get(key), py.get(key), key)
+
+    def test_word_pulse_clocks(self):
+        spec = fixture()
+        scene = spec['composition']['units'][0]['source']['scenes'][0]
+        scene['beats'][1]['words'] = [{'id': 'second', 'onset_s': 0.125}]
+        a = {'beat': 'a', 'word_id': 'word'}
+        b = {'beat': 'b', 'word_id': 'second', 'offset_s': 0.125}
+        spec['signals'] = {'one': {'type': 'pulse', 'at': a},
+                           'two': {'type': 'pulse', 'at': [a, b], 'attack': 0.1},
+                           'plain': {'type': 'pulse', 'at': [0.5, 1.25]}}
+        js, py = player(spec), capture(spec)
+        self.check_timeline(js, py)
+        self.assertEqual(py['signals']['one']['at'], 8.295)
+        self.assertEqual(py['signals']['two']['at'], [8.275, 1.9])
+        self.assertEqual(py['signals']['plain']['at'], [0.5, 1.25])
+
+    def test_scene_layers(self):
+        spec = fixture()
+        scenes = spec['composition']['units'][0]['source']['scenes']
+        scenes.insert(0, {'id': 'lead', 'beats': [{'id': 'opening', 'timing': {'hold_s': 3}}]})
+        scenes[1]['beats'][0]['visual'] = {'nodes': [{'id': 'local', 'type': 'space3d'}], 'layers': []}
+        js, py = player(spec), capture(spec)
+        self.check_timeline(js, py)
+        unit, cut, beat = py['_layers']
+        self.assertEqual((unit['unit'], cut['scene'], beat['beat']), ('unit', 'cut', 'a'))
+        self.assertEqual((cut['S'], cut['dur']), (3, 2.875))
+        self.assertEqual(cut['nodes'][0]['time'], [0.375, 0.75])
+        self.assertEqual(beat['nodes'][0]['_visual']['words'], {'word': 0.375})
+
+    def test_scene_membership(self):
+        if __package__:
+            from .scene_sequence import SequenceError
+        else:
+            from scene_sequence import SequenceError
+        for span, message in ((['b', 'a'], 'comes after'), (['b', 'c'], 'already belongs'),
+                              (['c', 'far'], 'of this film')):
+            spec = {'sequence': {'model': 'beat-compartments/1'},
+                    'beats': [{'id': i, 'timing': {'hold_s': 1}} for i in 'abc'],
+                    'scenes': [{'id': 'first', 'beats': ['a', 'b']}, {'id': 'next', 'beats': span}]}
+            for run in (player, capture):
+                with self.subTest(span=span, run=run.__name__), self.assertRaisesRegex(
+                        (ValueError, SequenceError), message):
+                    run(copy.deepcopy(spec))
+
+    def test_outside_scene_anchor(self):
+        if __package__:
+            from .scene_sequence import SequenceError
+        else:
+            from scene_sequence import SequenceError
+        for anchor in ('@far', ['@far', 0], ['@far', 'beat_end', -0.1]):
+            spec = fixture()
+            scenes = spec['composition']['units'][0]['source']['scenes']
+            scenes.append({'id': 'next', 'beats': [{'id': 'far', 'timing': {'hold_s': 1}}]})
+            scenes[0]['visual']['nodes'][0]['time'][1] = anchor
+            for run in (player, capture):
+                with self.subTest(anchor=anchor, run=run.__name__), self.assertRaisesRegex(
+                        (ValueError, SequenceError), 'beat is outside the scene'):
+                    run(copy.deepcopy(spec))
 
     def test_film(self):
         py = scene_include.load(FILM)

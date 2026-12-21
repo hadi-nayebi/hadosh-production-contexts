@@ -54,7 +54,14 @@
      ],
      "keep_legacy_picture": true,
      "keep_reason": "Legacy picture compared with U3 v5 P4-P5 (approved PDF panels are frames of our own player, VISUAL_NARRATION appendix): low oblique camera locked; canoe, yacht and readout fade, galleon alone at the right end of the teal line beside \"Size\", brown loop around its base; dashed teal vertical guide through the galleon on \"show its history\". Kept: no TARGET item for this beat in the approved panel text; G6 frames in hidden_files/video_build/evidence/B022/ (G6 start+0.3 / mid / end-0.3) checked by eye against the panel by W7 before landing.",
-     "keep_panels": "U3 v5 P4-P5"
+     "keep_panels": "U3 v5 P4-P5",
+     "shot": {
+      "rig": "coordinates",
+      "at_s": 0.0,
+      "duration_s": 7.733,
+      "from": "plane",
+      "to": "plane"
+     }
     },
     "audio": {
      "voice": "clean voice-only file(s), one per line: assets/voice/lines/B022_think-about-the-galleon.wav",
@@ -67,10 +74,6 @@
     },
     "status": "built in system (batch 5, section-zero-b001-025.json; awaiting Hadi review)",
     "timing": {
-     "src": [
-      139.32815,
-      147.06115
-     ],
      "pause_after_s": 0.6,
      "follow": {
       "clip_id": "voice-022",
@@ -299,7 +302,14 @@
      ],
      "keep_legacy_picture": true,
      "keep_reason": "Legacy picture compared with U3 v5 P6 (approved PDF panels are frames of our own player, VISUAL_NARRATION appendix): galleon lifts up its guide to top-right, vertical axis draws through the grid, \"Longer history\" / \"More recent designs\" write on. Kept: no TARGET item for this beat in the approved panel text; G6 frames in hidden_files/video_build/evidence/B023/ (G6 start+0.3 / mid / end-0.3) checked by eye against the panel by W7 before landing.",
-     "keep_panels": "U3 v5 P6"
+     "keep_panels": "U3 v5 P6",
+     "shot": {
+      "rig": "coordinates",
+      "at_s": 7.733,
+      "duration_s": 7.5,
+      "from": "plane",
+      "to": "plane"
+     }
     },
     "audio": {
      "voice": "clean voice-only file(s), one per line: assets/voice/lines/B023_above-and-below-the-line.wav",
@@ -312,10 +322,6 @@
     },
     "status": "built in system (batch 5, section-zero-b001-025.json; awaiting Hadi review)",
     "timing": {
-     "src": [
-      147.06115,
-      154.56115
-     ],
      "follow": {
       "clip_id": "voice-023",
       "tail_s": 0.685
@@ -340,7 +346,129 @@
        "previous": null
       },
       "voices_why": "Hadi 2026-12-11 02:32: iterated part plays Ravi until final clone swap",
-      "at": 0.225
+      "at": 0.225,
+      "markers": [
+       {
+        "id": "B023.w01",
+        "word": "Let’s",
+        "offset_s": 0.0
+       },
+       {
+        "id": "B023.w02",
+        "word": "use",
+        "offset_s": 0.31
+       },
+       {
+        "id": "B023.w03",
+        "word": "the",
+        "offset_s": 0.47
+       },
+       {
+        "id": "B023.w04",
+        "word": "space",
+        "offset_s": 0.73
+       },
+       {
+        "id": "B023.w05",
+        "word": "above",
+        "offset_s": 1.05
+       },
+       {
+        "id": "B023.w06",
+        "word": "the",
+        "offset_s": 1.39
+       },
+       {
+        "id": "B023.w07",
+        "word": "line",
+        "offset_s": 1.51
+       },
+       {
+        "id": "B023.w08",
+        "word": "for",
+        "offset_s": 1.81
+       },
+       {
+        "id": "B023.w09",
+        "word": "boats",
+        "offset_s": 2.07
+       },
+       {
+        "id": "B023.w10",
+        "word": "whose",
+        "offset_s": 2.39
+       },
+       {
+        "id": "B023.w11",
+        "word": "designs",
+        "offset_s": 2.61
+       },
+       {
+        "id": "B023.w12",
+        "word": "go",
+        "offset_s": 2.99
+       },
+       {
+        "id": "B023.w13",
+        "word": "back",
+        "offset_s": 3.13
+       },
+       {
+        "id": "B023.w14",
+        "word": "a",
+        "offset_s": 3.33
+       },
+       {
+        "id": "B023.w15",
+        "word": "long",
+        "offset_s": 3.47
+       },
+       {
+        "id": "B023.w16",
+        "word": "way,",
+        "offset_s": 3.79
+       },
+       {
+        "id": "B023.w17",
+        "word": "and",
+        "offset_s": 4.23
+       },
+       {
+        "id": "B023.w18",
+        "word": "the",
+        "offset_s": 4.53
+       },
+       {
+        "id": "B023.w19",
+        "word": "space",
+        "offset_s": 4.63
+       },
+       {
+        "id": "B023.w20",
+        "word": "below",
+        "offset_s": 4.87
+       },
+       {
+        "id": "B023.w21",
+        "word": "for",
+        "offset_s": 5.39
+       },
+       {
+        "id": "B023.w22",
+        "word": "more",
+        "offset_s": 5.53
+       },
+       {
+        "id": "B023.w23",
+        "word": "recent",
+        "offset_s": 5.75
+       },
+       {
+        "id": "B023.w24",
+        "word": "designs.",
+        "offset_s": 6.07
+       }
+      ]
      }
     ]
    }

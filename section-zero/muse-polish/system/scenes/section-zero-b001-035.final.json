@@ -9,6 +9,9 @@
  "background": "#020409",
  "duration": 1214.28869,
  "sequence": {
+  "join_titles": ["b045-coords","b046-coords-q"],
+  "bridge_spaces": ["b036"],
+  "speech_policy": "sequential",
   "model": "beat-compartments/1",
   "why": "Units and scenes own ordered children. Timing is derived on load. The duration cache is advisory. See COMPOSITION.md in the system directory.",
   "legacy_picture": "beats with timing.src show the root picture tree (its own source timecode) at src[0] + beat-local time, held at src[1]; beats without src show no legacy picture (background only, or their own visual.nodes)",

@@ -386,6 +386,13 @@
       ],
       "reuse": "all (same ids as b016-020 W22/W26 overlays)",
       "new_assets": []
+     },
+     "shot": {
+      "rig": "tilt",
+      "at_s": 0.0,
+      "duration_s": 7.934,
+      "from": "overhead",
+      "to": "plane"
      }
     },
     "audio": {
@@ -399,10 +406,6 @@
     },
     "status": "built in system (batch 5, section-zero-b001-025.json; awaiting Hadi review)",
     "timing": {
-     "src": [
-      131.39415,
-      139.32815
-     ],
      "follow": {
       "clip_id": "voice-021",
       "tail_s": 0.687
