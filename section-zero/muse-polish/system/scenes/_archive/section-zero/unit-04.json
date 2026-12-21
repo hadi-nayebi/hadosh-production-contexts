@@ -1,0 +1,438 @@
+{
+ "_readme": [
+  "unit-04 AUDIO LAYER compartment (Hadi 2026-12-13 14:04 EST): Unit 4 (B040-B048): picture kept, purpose missing, step inside the computer.",
+  "Every beat = its own audio take + values for the pauses around it (layout.beats: lead_s before the voice, tail_s after it, silent_s for a beat with no narration; layout.pause_after_s after the unit). Times in beats/audio_runs/units are GENERATED from those values by tools/audio_layout.py --write (then tools/music_fill.py --write). Change spacing by editing a value, never a time.",
+  "No picture yet: beats carry no layers and no background image (the film background colour shows), so this unit plays as a podcast-style explainer. Visual layers are later atomic jobs from the approved unit PDF, one element at a time.",
+  "Takes: Ravi TTS placeholders of the LOCKED wording (pace 4.8-5.4 syl/s speech-only, never time-stretched, never clone); one-for-one swap when Hadi clone takes exist."
+ ],
+ "units": [
+  {
+   "id": "unit-04",
+   "name": "Unit 4 (B040-B048): picture kept, purpose missing, step inside the computer",
+   "purpose": "locked transcript unit-04, audio layer",
+   "beats": [
+    "B040",
+    "B048"
+   ],
+   "theme_rules": {
+    "look": "no picture yet (audio layer)"
+   },
+   "scope": "audio layer first; visuals from the approved unit PDF",
+   "source": "plans/context/units/unit-04/TRANSCRIPT_LOCKED.md",
+   "src_complete": true
+  }
+ ],
+ "beats": [
+  {
+   "id": "B040",
+   "unit": "unit-04",
+   "arc": "ARC-4",
+   "written": {
+    "narration": "Let’s keep a picture of this pattern, too."
+   },
+   "visual": {
+    "layers": [],
+    "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF."
+   },
+   "layer": {
+    "maturity": "audio",
+    "source": "plans/context/units/unit-04/TRANSCRIPT_LOCKED.md",
+    "next": "VISUAL-B040 from the approved unit-04 PDF"
+   },
+   "timing": {
+    "lead_s": 0.25,
+    "tail_s": 1.222083
+   },
+   "src": "plans/context/units/unit-04/TRANSCRIPT_LOCKED.md#B040"
+  },
+  {
+   "id": "B041",
+   "unit": "unit-04",
+   "arc": "ARC-4",
+   "written": {
+    "narration": "Which two arrows still point almost the same way?"
+   },
+   "visual": {
+    "layers": [],
+    "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF."
+   },
+   "layer": {
+    "maturity": "audio",
+    "source": "plans/context/units/unit-04/TRANSCRIPT_LOCKED.md",
+    "next": "VISUAL-B041 from the approved unit-04 PDF"
+   },
+   "timing": {
+    "lead_s": 0.0,
+    "tail_s": 0.32102
+   },
+   "src": "plans/context/units/unit-04/TRANSCRIPT_LOCKED.md#B041"
+  },
+  {
+   "id": "B042",
+   "unit": "unit-04",
+   "arc": "ARC-4",
+   "written": {
+    "narration": "Look at the houseboat and the cutter."
+   },
+   "visual": {
+    "layers": [],
+    "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF."
+   },
+   "layer": {
+    "maturity": "audio",
+    "source": "plans/context/units/unit-04/TRANSCRIPT_LOCKED.md",
+    "next": "VISUAL-B042 from the approved unit-04 PDF"
+   },
+   "timing": {
+    "lead_s": 0.0,
+    "tail_s": 0.478209
+   },
+   "src": "plans/context/units/unit-04/TRANSCRIPT_LOCKED.md#B042"
+  },
+  {
+   "id": "B043",
+   "unit": "unit-04",
+   "arc": "ARC-4",
+   "written": {
+    "narration": "This cutter patrols the coast. On our map, it comes close to the houseboat in size, history, and speed."
+   },
+   "visual": {
+    "layers": [],
+    "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF."
+   },
+   "layer": {
+    "maturity": "audio",
+    "source": "plans/context/units/unit-04/TRANSCRIPT_LOCKED.md",
+    "next": "VISUAL-B043 from the approved unit-04 PDF"
+   },
+   "timing": {
+    "lead_s": 0.0,
+    "tail_s": 0.367896
+   },
+   "src": "plans/context/units/unit-04/TRANSCRIPT_LOCKED.md#B043"
+  },
+  {
+   "id": "B044",
+   "unit": "unit-04",
+   "arc": "ARC-4",
+   "written": {
+    "narration": "But the houseboat was designed to be a home. Where does that purpose show up?"
+   },
+   "visual": {
+    "layers": [],
+    "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF."
+   },
+   "layer": {
+    "maturity": "audio",
+    "source": "plans/context/units/unit-04/TRANSCRIPT_LOCKED.md",
+    "next": "VISUAL-B044 from the approved unit-04 PDF"
+   },
+   "timing": {
+    "lead_s": 0.0,
+    "tail_s": 0.65
+   },
+   "src": "plans/context/units/unit-04/TRANSCRIPT_LOCKED.md#B044"
+  },
+  {
+   "id": "B045",
+   "unit": "unit-04",
+   "arc": "ARC-4",
+   "written": {
+    "narration": "Move it this way, and its size changes. This way changes its history. Lift it, and its speed changes."
+   },
+   "visual": {
+    "layers": [],
+    "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF."
+   },
+   "layer": {
+    "maturity": "audio",
+    "source": "plans/context/units/unit-04/TRANSCRIPT_LOCKED.md",
+    "next": "VISUAL-B045 from the approved unit-04 PDF"
+   },
+   "timing": {
+    "lead_s": 0.0,
+    "tail_s": 0.65
+   },
+   "src": "plans/context/units/unit-04/TRANSCRIPT_LOCKED.md#B045"
+  },
+  {
+   "id": "B046",
+   "unit": "unit-04",
+   "arc": "ARC-4",
+   "written": {
+    "narration": "To give purpose a direction of its own, we’d need a fourth number."
+   },
+   "visual": {
+    "layers": [],
+    "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF."
+   },
+   "layer": {
+    "maturity": "audio",
+    "source": "plans/context/units/unit-04/TRANSCRIPT_LOCKED.md",
+    "next": "VISUAL-B046 from the approved unit-04 PDF"
+   },
+   "timing": {
+    "lead_s": 0.0,
+    "tail_s": 0.133563
+   },
+   "src": "plans/context/units/unit-04/TRANSCRIPT_LOCKED.md#B046"
+  },
+  {
+   "id": "B047",
+   "unit": "unit-04",
+   "arc": "ARC-4",
+   "written": {
+    "narration": "Where could its arrow go? There’s no direction left in this room that’s perpendicular to all three."
+   },
+   "visual": {
+    "layers": [],
+    "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF."
+   },
+   "layer": {
+    "maturity": "audio",
+    "source": "plans/context/units/unit-04/TRANSCRIPT_LOCKED.md",
+    "next": "VISUAL-B047 from the approved unit-04 PDF"
+   },
+   "timing": {
+    "lead_s": 0.25,
+    "tail_s": 0.123375
+   },
+   "src": "plans/context/units/unit-04/TRANSCRIPT_LOCKED.md#B047"
+  },
+  {
+   "id": "B048",
+   "unit": "unit-04",
+   "arc": "ARC-4",
+   "written": {
+    "narration": "Let’s step inside the computer and look at our map another way."
+   },
+   "visual": {
+    "layers": [],
+    "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF."
+   },
+   "layer": {
+    "maturity": "audio",
+    "source": "plans/context/units/unit-04/TRANSCRIPT_LOCKED.md",
+    "next": "VISUAL-B048 from the approved unit-04 PDF"
+   },
+   "timing": {
+    "lead_s": 0.25,
+    "tail_s": 0.4
+   },
+   "src": "plans/context/units/unit-04/TRANSCRIPT_LOCKED.md#B048"
+  }
+ ],
+ "assets": {
+  "ravi-b040": {
+   "src": "assets/audio/voice/placeholder-ravi/B040_ravi.wav",
+   "sha256": "9b15da6a57444021e6f0aeb3fe7e1cd696fac6ec7ee810f935bbc4820ed541e5",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B040: \"Let’s keep a picture of this pattern, too.\" 2.218917 s. AUDIO-PACE-LATE (row 24682), promoted live by row 46274: retake of the locked wording, tts speed 110, not time-stretched; settled counter pace_counter.py: syl 10 speech 1.973 pace 5.068 IN (band 4.8-5.4); ASR faster-whisper small.en: \"Let's keep a picture of this pattern too.\" (word-exact). One-for-one swap when the final clone take exists.",
+   "dur_s": 2.218917,
+   "speech_s": [
+    0.0,
+    2.21
+   ]
+  },
+  "ravi-b041": {
+   "src": "assets/audio/voice/placeholder-ravi/B041_ravi.wav",
+   "sha256": "7f04aeb7911581b1a9eadbe0cf02542111c4f1b7356b02049cf0af6c9eec8fc4",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B041: \"Which two arrows still point almost the same way?\". AUDIO LAYER retake 2026-12-13: the staging take measured out of band (speech-only 5.735 syl/s); new take tts speed 124, not time-stretched, pace 5.073 syl/s speech-only (-35 dB d=0.05). One-for-one swap when the final clone take exists.",
+   "dur_s": 2.471958,
+   "speech_s": [
+    0.0,
+    2.47
+   ]
+  },
+  "ravi-b042": {
+   "src": "assets/audio/voice/placeholder-ravi/B042_ravi.wav",
+   "sha256": "605e71ae12b0065ee4e84c746869a5ac286c7ee9c324dcd70e9a0f9304f90552",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B042: \"Look at the houseboat and the cutter.\". AUDIO LAYER retake 2026-12-13: the staging take measured out of band (speech-only 5.608 syl/s); new take tts speed 104, not time-stretched, pace 5.021 syl/s speech-only (-35 dB d=0.05). One-for-one swap when the final clone take exists.",
+   "dur_s": 2.186625,
+   "speech_s": [
+    0.0,
+    2.18
+   ]
+  },
+  "ravi-b043": {
+   "src": "assets/audio/voice/placeholder-ravi/B043_ravi.wav",
+   "sha256": "efd939f94f28abbe9cea922338cf693e3ce98e39b76d7e8999d759d470ca15a1",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B043: \"This cutter patrols the coast. On our map, it comes close to the houseboat in size, history, and speed.\". AUDIO LAYER retake 2026-12-13: the staging take measured out of band (speech-only 5.81 syl/s); new take tts speed 99, not time-stretched, pace 5.017 syl/s speech-only (-35 dB d=0.05). One-for-one swap when the final clone take exists.",
+   "dur_s": 6.399229,
+   "speech_s": [
+    0.0,
+    6.39
+   ]
+  },
+  "ravi-b044": {
+   "src": "assets/audio/voice/placeholder-ravi/B044_ravi.wav",
+   "sha256": "fb93ed81ab0a5d29ffe77a197071543e93528cecdd4d05c5475139923965ea18",
+   "note": "Ravi TTS placeholder for B044: \"But the houseboat was designed to be a home. Where does that purpose show up?\" 4.309 s. TX-U04-LOCK (row 9551, 2026-12-13): locked Unit 4 wording, speed 120, not time-stretched, pace 4.962 syl/s. One-for-one swap when the Hadi clone take of this wording exists.",
+   "dur_s": 4.3085,
+   "speech_s": [
+    0.0,
+    4.24
+   ]
+  },
+  "ravi-b045": {
+   "src": "assets/audio/voice/placeholder-ravi/B045_ravi.wav",
+   "sha256": "28b534d80d36ed160e64514a0756913fbacb30fe5c22c4ef9261828b13b94755",
+   "note": "Ravi TTS placeholder (SKEL-FIX-B045-PACE 2026-12-12: new take speed 134, same words as final_script B045, not time-stretched, no clone; pace 5.08 syl/s speech-only -35 dBFS d=0.05 at 24 syl, -20.1 LUFS). One-for-one swap when the Hadi clone take of this wording exists.",
+   "dur_s": 5.324083,
+   "speech_s": [
+    0.0,
+    5.32
+   ]
+  },
+  "ravi-b046": {
+   "src": "assets/audio/voice/placeholder-ravi/B046_ravi.wav",
+   "sha256": "ceda13f7510b85c99fad02bd7d682077b73b19192ac3828170045a26ec849808",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B046: \"To give purpose a direction of its own, we'd need a fourth number.\". AUDIO LAYER retake 2026-12-13: the staging take measured out of band (speech-only 5.663 syl/s); new take tts speed 112, not time-stretched, pace 5.273 syl/s speech-only (-35 dB d=0.05). One-for-one swap when the final clone take exists.",
+   "dur_s": 3.815375,
+   "speech_s": [
+    0.0,
+    3.81
+   ]
+  },
+  "ravi-b047": {
+   "src": "assets/audio/voice/placeholder-ravi/B047_ravi.wav",
+   "sha256": "f83ef7eb6918c1b29f4dfc39dabdf972dd1de4815fc5acfe6ac2f0182a47724b",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B047: \"Where could its arrow go? There's no direction left in this room that's perpendicular to all three.\". AUDIO LAYER retake 2026-12-13: the staging take measured out of band (speech-only 5.771 syl/s); new take tts speed 88, not time-stretched, pace 5.076 syl/s speech-only (-35 dB d=0.05). One-for-one swap when the final clone take exists.",
+   "dur_s": 6.058708,
+   "speech_s": [
+    0.0,
+    6.03
+   ]
+  },
+  "ravi-b048": {
+   "src": "assets/audio/voice/placeholder-ravi/B048_ravi.wav",
+   "sha256": "6c280df52b34148a85f47a564e0d17470841964d6fcd85d90a479731b0d872ce",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B048: \"Let's step inside the computer and look at our map another way.\". AUDIO LAYER retake 2026-12-13: the staging take measured out of band (speech-only 5.438 syl/s); new take tts speed 112, not time-stretched, pace 5.271 syl/s speech-only (-35 dB d=0.05). One-for-one swap when the final clone take exists.",
+   "dur_s": 3.680917,
+   "speech_s": [
+    0.0,
+    3.68
+   ]
+  }
+ },
+ "audio_runs": {
+  "audio-unit-04": [
+   {
+    "id": "sfx-shutter-b040",
+    "asset": "camera-shutter",
+    "gain": 0.47,
+    "why": "B040 second photograph: the one sound effect Hadi kept (2026-12-10 21:35). First click 10 ms before flash peak film 278.8333333333333 (EXEC-B040-REPLACE-SKEL, PLN-B040-043-v2 r2-J2).",
+    "beat": "B040",
+    "at": 0.5243
+   },
+   {
+    "id": "voice-b040",
+    "asset": "ravi-b040",
+    "gain": 0.929,
+    "why": "B040 line, Ravi placeholder AUDIO-PACE-LATE (row 24682) promoted live (row 46274): locked wording, syl 10 speech 1.973 pace 5.068 IN (band 4.8-5.4), ASR word-exact, never clone, never time-stretched. Gain = loudness rule (row 46274).",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b040",
+     "previous": null
+    },
+    "beat": "B040"
+   },
+   {
+    "id": "voice-b041",
+    "asset": "ravi-b041",
+    "gain": 0.863,
+    "why": "B041 line, Ravi placeholder (audio layer retake): locked wording, pace 5.073 syl/s speech-only, never clone, never time-stretched. Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b041",
+     "previous": null
+    },
+    "_why": "deliberate 1.64s search silence after the question — viewer finds the closest pair before B042 names it (cut 270.23→271.87, PACING deliberate hold)",
+    "beat": "B041"
+   },
+   {
+    "id": "voice-b042",
+    "asset": "ravi-b042",
+    "gain": 0.7861,
+    "why": "B042 line, Ravi placeholder (audio layer retake): locked wording, pace 5.021 syl/s speech-only, never clone, never time-stretched. Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b042",
+     "previous": null
+    },
+    "beat": "B042"
+   },
+   {
+    "id": "voice-b043",
+    "asset": "ravi-b043",
+    "gain": 0.861,
+    "why": "B043 line, Ravi placeholder (audio layer retake): locked wording, pace 5.017 syl/s speech-only, never clone, never time-stretched. Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b043",
+     "previous": null
+    },
+    "beat": "B043"
+   },
+   {
+    "id": "voice-b044",
+    "asset": "ravi-b044",
+    "gain": 0.975,
+    "why": "B044 line, Ravi placeholder (audio layer retake): locked wording, pace 5.23 syl/s speech-only, never clone, never time-stretched. Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b044",
+     "previous": null
+    },
+    "beat": "B044"
+   },
+   {
+    "id": "voice-b045",
+    "asset": "ravi-b045",
+    "gain": 0.7161,
+    "why": "B045 line, Ravi placeholder, SKEL-FIX-B045-PACE: new Ravi TTS take (speed 134, same final_script words, not time-stretched), clip centred between fixed B044 speech end 295.555167 and B046 onset 301.399583 so gaps balance 0.260/0.260 s (0.650 each unreachable with the slower in-band take). Gain = -1 dB rule. SKEL-FIX-B045-GAPS (row 5931, 2026-12-12): clip moved +0.389833 s to [296.205167, 301.52925] so gaps B044->B045 and B045->B046 are 0.650/0.650 s (-35 dBFS d=0.05); B046+ shifted +0.779667 s across later fragments. No re-take, no stretch.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b045",
+     "previous": null
+    },
+    "beat": "B045"
+   },
+   {
+    "id": "voice-b046",
+    "asset": "ravi-b046",
+    "gain": 1.0233,
+    "why": "B046 line, Ravi placeholder (audio layer retake): locked wording, pace 5.273 syl/s speech-only, never clone, never time-stretched. Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b046",
+     "previous": null
+    },
+    "beat": "B046"
+   },
+   {
+    "id": "voice-b047",
+    "asset": "ravi-b047",
+    "gain": 1.0387,
+    "why": "B047 line, Ravi placeholder (audio layer retake): locked wording, pace 5.076 syl/s speech-only, never clone, never time-stretched. Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b047",
+     "previous": null
+    },
+    "beat": "B047"
+   },
+   {
+    "id": "voice-b048",
+    "asset": "ravi-b048",
+    "gain": 0.9365,
+    "why": "B048 line, Ravi placeholder (audio layer retake): locked wording, pace 5.271 syl/s speech-only, never clone, never time-stretched. Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b048",
+     "previous": null
+    },
+    "beat": "B048"
+   }
+  ]
+ }
+}
