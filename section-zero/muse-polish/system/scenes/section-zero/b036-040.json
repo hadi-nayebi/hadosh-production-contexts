@@ -2280,78 +2280,6 @@
       "_why": "EXEC-B037-PARITY J2a/A1: cyan lattice (scene.py glow 59,166,231 + core 10,76,103) on the flat-grid footprint, rises z0.13->2.20977 film 257.29-258.29 (cut 245.04-246.04); plain lattice, stays as the reference-speed plane, exits film 272.32-273.82"
      },
      {
-      "id": "axis-arrow-size",
-      "kind": "arrow",
-      "from": "origin",
-      "to": "axisSizeTip",
-      "color": "rgb(28,79,80)",
-      "width": 4,
-      "head": {
-       "length": 14,
-       "width": 12
-      },
-      "tracks": {
-       "opacity": [
-        [
-         256.43585,
-         0
-        ],
-        [
-         258.03585,
-         0.88,
-         "smooth"
-        ]
-       ],
-       "width": {
-        "base": 4,
-        "add": [
-         {
-          "signal": "pulse-directions-b038",
-          "out": "scale",
-          "gain": 6
-         }
-        ]
-       }
-      },
-      "_why": "EXEC-B036-PARITY: the two carried dimensions as arrows from the origin (glaze scene.py:119-121, cut 239.0+) | EXEC-B037-PARITY J2a: re-rooted on the lifted origin, tip rides the lattice | ATOM-SPACE3D-LINES-B036-B040: width 3->4 px at 720p (SPACE3D.md line_weight: leaders >=3, axes >=4; phone 1.29 px)"
-     },
-     {
-      "id": "axis-arrow-history",
-      "kind": "arrow",
-      "from": "origin",
-      "to": "axisHistTip",
-      "color": "rgb(28,79,80)",
-      "width": 4,
-      "head": {
-       "length": 14,
-       "width": 12
-      },
-      "tracks": {
-       "opacity": [
-        [
-         256.43585,
-         0
-        ],
-        [
-         258.03585,
-         0.88,
-         "smooth"
-        ]
-       ],
-       "width": {
-        "base": 4,
-        "add": [
-         {
-          "signal": "pulse-history-b038",
-          "out": "scale",
-          "gain": 6
-         }
-        ]
-       }
-      },
-      "_why": "EXEC-B036-PARITY: the two carried dimensions as arrows from the origin (glaze scene.py:119-121, cut 239.0+) | EXEC-B037-PARITY J2a: re-rooted on the lifted origin, tip rides the lattice | ATOM-SPACE3D-LINES-B036-B040: width 3->4 px at 720p (SPACE3D.md line_weight: leaders >=3, axes >=4; phone 1.29 px)"
-     },
-     {
       "id": "ink-history",
       "kind": "plane",
       "asset": "b036-inkHistory",
@@ -2365,7 +2293,7 @@
       "tracks": {
        "opacity": [
         [
-         256.43585,
+         256.93585,
          0
         ],
         [
@@ -2375,7 +2303,8 @@
         ]
        ]
       },
-      "_why": "EXEC-B036-PARITY I4: History axis word, handwritten ink on the tray (Hadi 02:27 rule, P048), right of the axis tip as in cut 239.0 | EXEC-B037-PARITY J2a: ink rides the lifted lattice (corner points lift film 257.29-258.29)"
+      "_why": "EXEC-B036-PARITY I4: History axis word, handwritten ink on the tray (Hadi 02:27 rule, P048), right of the axis tip as in cut 239.0 | EXEC-B037-PARITY J2a: ink rides the lifted lattice (corner points lift film 257.29-258.29)",
+      "_why_seam": "U4-E9-SEAM (Hadi E9 20:24): stays 0 until the baked B035 plate b036-b035 has dissolved, so its baked Size/History ink and this live ink never show together"
      },
      {
       "id": "ink-size",
@@ -2391,7 +2320,7 @@
       "tracks": {
        "opacity": [
         [
-         256.43585,
+         256.93585,
          0
         ],
         [
@@ -2401,7 +2330,8 @@
         ]
        ]
       },
-      "_why": "EXEC-B036-PARITY I4: Size axis word, handwritten ink on the tray below the axis tip (cut 239.0) | EXEC-B037-PARITY J2a: ink rides the lifted lattice (corner points lift film 257.29-258.29)"
+      "_why": "EXEC-B036-PARITY I4: Size axis word, handwritten ink on the tray below the axis tip (cut 239.0) | EXEC-B037-PARITY J2a: ink rides the lifted lattice (corner points lift film 257.29-258.29)",
+      "_why_seam": "U4-E9-SEAM (Hadi E9 20:24): stays 0 until the baked B035 plate b036-b035 has dissolved, so its baked Size/History ink and this live ink never show together"
      },
      {
       "id": "vec-speedboat-halo",
@@ -2614,52 +2544,6 @@
       "_why": "EXEC-B036-PARITY I5: tip dot r4 (scene.py:162) | EXEC-B039-PARITY J7b: fades film 273.217-273.717 as the B039 ray takes over the same geometry"
      },
      {
-      "id": "teal-speed-arrow",
-      "kind": "arrow",
-      "from": "tealTop",
-      "to": "tipHB",
-      "color": "rgb(36,97,96)",
-      "width": 5,
-      "head": {
-       "length": 14,
-       "width": 12
-      },
-      "tracks": {
-       "draw": [
-        [
-         264.22285,
-         0
-        ],
-        [
-         265.72285,
-         1,
-         "standard"
-        ]
-       ],
-       "opacity": [
-        [
-         264.22285,
-         0
-        ],
-        [
-         264.42285,
-         1,
-         "smooth"
-        ],
-        [
-         273.390184,
-         1
-        ],
-        [
-         274.890184,
-         0,
-         "smooth"
-        ]
-       ]
-      },
-      "_why": "EXEC-B037-PARITY J4b: teal SPEED arrow grows from grid level down to the houseboat film 260.29-261.79 (cut 248.04-249.54); signed height below the reference plane"
-     },
-     {
       "id": "leader-speedboat",
       "kind": "line",
       "from": "tipSB",
@@ -2804,132 +2688,6 @@
        ]
       },
       "_why": "EXEC-B037-PARITY J4a: dot at the lifted origin where the boat arrows meet (scene.py:175) | EXEC-B039-PARITY J7b: fades film 273.217-273.717 as the B039 ray takes over the same geometry"
-     },
-     {
-      "id": "perp-size",
-      "kind": "rightAngle",
-      "at": "origin",
-      "axes": [
-       [
-        1,
-        0,
-        0
-       ],
-       [
-        0,
-        0,
-        1
-       ]
-      ],
-      "size": 0.21,
-      "color": "rgb(19,74,77)",
-      "width": 3,
-      "tracks": {
-       "draw": [
-        [
-         259.31616,
-         0
-        ],
-        [
-         259.81616,
-         1,
-         "standard"
-        ]
-       ],
-       "opacity": [
-        [
-         259.31616,
-         0
-        ],
-        [
-         259.41616,
-         1
-        ],
-        [
-         274.511184,
-         1
-        ],
-        [
-         275.511184,
-         0,
-         "standard"
-        ]
-       ],
-       "width": {
-        "base": 3,
-        "add": [
-         {
-          "signal": "pulse-perpendicular-b038",
-          "out": "scale",
-          "gain": 6
-         }
-        ]
-       }
-      },
-      "_why": "EXEC-B036-PARITY I6: right angle between the tray axis and straight-up, drawn on \"perpendicular\" (live onset 256.273), held; marks sit at the origin as in scene.py corners (not the speedboat foot) | EXEC-B038-PARITY J6: bracket pulses on B038 \"perpendicular\" (drawn B036, held) | EXEC-B038-PARITY: bracket at the lifted origin (scene.py:118,168 center z=lifted grid), not the tray; B036 identical (origin z0.13 until lift) | EXEC-B039-PARITY J7a: exits with the boats film 272.85-273.85 (cut 260.6-261.6) | ATOM-B038-PERP-FADE-START (row 6191, REVIEW-6169): fade-out moved +0.591 s to 270.8427-271.8427, starting 0.30 s after the pulse-perpendicular-b038 peak 270.5427 (= 271.0077 before the -0.465 s retime of row 6150) so the named marks are at full opacity when pulsed; same 1.0 s standard fade; overlaps the map-stem (in by 271.2688) and the first ray draws (from 271.5188, marks <0.2 by then) as a crossfade at the origin, gone 0.91 s before B039 starts (272.752) | ATOM-B036-PERP-DRAW-ANCHOR (12540): draw+opacity start re-anchored to ASR \"straight\" onset 2.900 s in B036_ravi.wav (voice film 264.149492, onset film 267.049492, local 259.31616 = film-7.733333); draw 0.5 s to local 259.81616 then hold, opacity ramp 0.1 s, hold/fade and B038 pulse unchanged"
-     },
-     {
-      "id": "perp-history",
-      "kind": "rightAngle",
-      "at": "origin",
-      "axes": [
-       [
-        0,
-        1,
-        0
-       ],
-       [
-        0,
-        0,
-        1
-       ]
-      ],
-      "size": 0.21,
-      "color": "rgb(19,74,77)",
-      "width": 3,
-      "tracks": {
-       "draw": [
-        [
-         259.31616,
-         0
-        ],
-        [
-         259.81616,
-         1,
-         "standard"
-        ]
-       ],
-       "opacity": [
-        [
-         259.31616,
-         0
-        ],
-        [
-         259.41616,
-         1
-        ],
-        [
-         274.511184,
-         1
-        ],
-        [
-         275.511184,
-         0,
-         "standard"
-        ]
-       ],
-       "width": {
-        "base": 3,
-        "add": [
-         {
-          "signal": "pulse-perpendicular-b038",
-          "out": "scale",
-          "gain": 6
-         }
-        ]
-       }
-      },
-      "_why": "EXEC-B036-PARITY I6: right angle between the tray axis and straight-up, drawn on \"perpendicular\" (live onset 256.273), held; marks sit at the origin as in scene.py corners (not the speedboat foot) | EXEC-B038-PARITY J6: bracket pulses on B038 \"perpendicular\" (drawn B036, held) | EXEC-B038-PARITY: bracket at the lifted origin (scene.py:118,168 center z=lifted grid), not the tray; B036 identical (origin z0.13 until lift) | EXEC-B039-PARITY J7a: exits with the boats film 272.85-273.85 (cut 260.6-261.6) | ATOM-B038-PERP-FADE-START (row 6191, REVIEW-6169): fade-out moved +0.591 s to 270.8427-271.8427, starting 0.30 s after the pulse-perpendicular-b038 peak 270.5427 (= 271.0077 before the -0.465 s retime of row 6150) so the named marks are at full opacity when pulsed; same 1.0 s standard fade; overlaps the map-stem (in by 271.2688) and the first ray draws (from 271.5188, marks <0.2 by then) as a crossfade at the origin, gone 0.91 s before B039 starts (272.752) | ATOM-B036-PERP-DRAW-ANCHOR (12540): draw+opacity start re-anchored to ASR \"straight\" onset 2.900 s in B036_ravi.wav (voice film 264.149492, onset film 267.049492, local 259.31616 = film-7.733333); draw 0.5 s to local 259.81616 then hold, opacity ramp 0.1 s, hold/fade and B038 pulse unchanged"
      },
      {
       "id": "foot-ring-sb",
@@ -4082,17 +3840,17 @@
          "standard"
         ],
         [
-         261.41585,
+         261.26585,
          1
         ],
         [
-         261.61585,
+         261.41585,
          0,
          "standard"
         ]
        ]
       },
-      "_why": "speedboat values chip from the cut (CP-O1); cross-fades 0.2 s between values; no houseboat chip (cut has none) | hangs just below the speedboat as in the cut (off the book corner), rides with it on the lift | G01 (Hadi lock 21:23): readout swap sequenced, no crossfade - chip-c62 1->0 by node 257.71585, chip-c62e 0->1 from 257.86585 (0.15 s gap)"
+      "_why": "speedboat values chip from the cut (CP-O1); cross-fades 0.2 s between values; no houseboat chip (cut has none) | hangs just below the speedboat as in the cut (off the book corner), rides with it on the lift | G01 (Hadi lock 21:23): readout swap sequenced, no crossfade - chip-c62 1->0 by node 257.71585, chip-c62e 0->1 from 257.86585 (0.15 s gap) | U4-B-1 (Hadi lock 21:23): readout swap sequenced, no crossfade - chip-c62e 1->0 by node 261.41585, chip-c620 0->1 from 261.56585 (0.15 s gap)"
      },
      {
       "id": "chip-c620",
@@ -4107,26 +3865,26 @@
       "tracks": {
        "opacity": [
         [
-         261.41585,
+         261.56585,
          0
         ],
         [
-         261.61585,
+         261.76585,
          1,
          "standard"
         ],
         [
-         263.22285,
+         263.07285,
          1
         ],
         [
-         263.42285,
+         263.22285,
          0,
          "standard"
         ]
        ]
       },
-      "_why": "speedboat values chip from the cut (CP-O1); cross-fades 0.2 s between values; no houseboat chip (cut has none) | hangs just below the speedboat as in the cut (off the book corner), rides with it on the lift | EXEC-B037-PARITY J4b: crossfades to [6,2,2] film 259.29-259.49 (cut 247.04-247.54)"
+      "_why": "speedboat values chip from the cut (CP-O1); cross-fades 0.2 s between values; no houseboat chip (cut has none) | hangs just below the speedboat as in the cut (off the book corner), rides with it on the lift | EXEC-B037-PARITY J4b: crossfades to [6,2,2] film 259.29-259.49 (cut 247.04-247.54) | U4-B-1 (Hadi lock 21:23): readout swap sequenced, no crossfade - chip-c62e 1->0 by node 261.41585, chip-c620 0->1 from 261.56585 (0.15 s gap) | U4-B-1 (Hadi lock 21:23): readout swap sequenced, no crossfade - chip-c620 1->0 by node 263.22285, chip-c622 0->1 from 263.37285 (0.15 s gap)"
      },
      {
       "id": "chip-c622",
@@ -4141,11 +3899,11 @@
       "tracks": {
        "opacity": [
         [
-         263.22285,
+         263.37285,
          0
         ],
         [
-         263.42285,
+         263.57285,
          1,
          "standard"
         ],
@@ -4160,7 +3918,7 @@
         ]
        ]
       },
-      "_why": "EXEC-B037-PARITY J4b: [6,2,2] chip state (cut 247.54-248.04), generated from c620 glyphs | G01b (Hadi lock 21:23; ghost [6, 2, 8] = 0/2 and 3 glyphs overlapping in the crossfade): readout swap sequenced, no crossfade - chip-c622 1->0 by node 263.72285, chip-c623 0->1 from 263.87285 (0.15 s gap)"
+      "_why": "EXEC-B037-PARITY J4b: [6,2,2] chip state (cut 247.54-248.04), generated from c620 glyphs | G01b (Hadi lock 21:23; ghost [6, 2, 8] = 0/2 and 3 glyphs overlapping in the crossfade): readout swap sequenced, no crossfade - chip-c622 1->0 by node 263.72285, chip-c623 0->1 from 263.87285 (0.15 s gap) | U4-B-1 (Hadi lock 21:23): readout swap sequenced, no crossfade - chip-c620 1->0 by node 263.22285, chip-c622 0->1 from 263.37285 (0.15 s gap)"
      },
      {
       "id": "chip-c623",
@@ -4287,15 +4045,6 @@
          1
         ],
         [
-         290.453755,
-         0,
-         "smoothstep"
-        ],
-        [
-         293.100151,
-         0
-        ],
-        [
          293.430151,
          1,
          "smoothstep"
@@ -4322,7 +4071,7 @@
         ]
        }
       },
-      "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b: opacity 1 from film 273.217, no double-fade (carried from B038) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22 | ATOM-SPACE3D-LINES2-B036-B040: halo width 12->15 px, tracks.width.base/gain scaled with ray (halo:ray ratio 1.5 kept) | P16: vertical houseboat/cutter pair (+halos/tipdots/leaders/map-stem) opacity 1->0 node-t 290.153755-290.453755 as diagonal pair (p6-b043-arrow-pair, P12) arrives, held 0 through B043 end capture, back 0->1 node-t 293.100151-293.430151 (B044/P13, full by B044 start+0.3); B039-B042 and B044+ unchanged"
+      "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b: opacity 1 from film 273.217, no double-fade (carried from B038) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22 | ATOM-SPACE3D-LINES2-B036-B040: halo width 12->15 px, tracks.width.base/gain scaled with ray (halo:ray ratio 1.5 kept) | P16: vertical houseboat/cutter pair (+halos/tipdots/leaders/map-stem) opacity 1->0 node-t 290.153755-290.453755 as diagonal pair (p6-b043-arrow-pair, P12) arrives, held 0 through B043 end capture, back 0->1 node-t 293.100151-293.430151 (B044/P13, full by B044 start+0.3); B039-B042 and B044+ unchanged | U4-E17 (Hadi 21:18): P16 dip removed, stays at 1 through B043 (stand-in pair deleted)."
      },
      {
       "id": "ray-canoe-halo",
@@ -4911,15 +4660,6 @@
          1
         ],
         [
-         290.453755,
-         0,
-         "smoothstep"
-        ],
-        [
-         293.100151,
-         0
-        ],
-        [
          293.430151,
          1,
          "smoothstep"
@@ -4946,7 +4686,7 @@
         ]
        }
       },
-      "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22 | ATOM-SPACE3D-LINES2-B036-B040: halo width 12->15 px, tracks.width.base/gain scaled with ray (halo:ray ratio 1.5 kept) | P16: vertical houseboat/cutter pair (+halos/tipdots/leaders/map-stem) opacity 1->0 node-t 290.153755-290.453755 as diagonal pair (p6-b043-arrow-pair, P12) arrives, held 0 through B043 end capture, back 0->1 node-t 293.100151-293.430151 (B044/P13, full by B044 start+0.3); B039-B042 and B044+ unchanged"
+      "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22 | ATOM-SPACE3D-LINES2-B036-B040: halo width 12->15 px, tracks.width.base/gain scaled with ray (halo:ray ratio 1.5 kept) | P16: vertical houseboat/cutter pair (+halos/tipdots/leaders/map-stem) opacity 1->0 node-t 290.153755-290.453755 as diagonal pair (p6-b043-arrow-pair, P12) arrives, held 0 through B043 end capture, back 0->1 node-t 293.100151-293.430151 (B044/P13, full by B044 start+0.3); B039-B042 and B044+ unchanged | U4-E17 (Hadi 21:18): P16 dip removed, stays at 1 through B043 (stand-in pair deleted)."
      }
     ],
     "why": "B039: cream halos of the 13-ray map, drawn under all ink (cut 260-266 s look)"
@@ -4989,15 +4729,6 @@
          1
         ],
         [
-         290.453755,
-         0,
-         "smoothstep"
-        ],
-        [
-         293.100151,
-         0
-        ],
-        [
          293.430151,
          1,
          "smoothstep"
@@ -5014,7 +4745,7 @@
         ]
        }
       },
-      "_why": "cut 263-266: green stem from the tray origin up to the map centre, so the map visibly stands on the tray | EXEC-B039-PARITY J6: stem pulses on B039 \"map\" 274.15 | P16: vertical houseboat/cutter pair (+halos/tipdots/leaders/map-stem) opacity 1->0 node-t 290.153755-290.453755 as diagonal pair (p6-b043-arrow-pair, P12) arrives, held 0 through B043 end capture, back 0->1 node-t 293.100151-293.430151 (B044/P13, full by B044 start+0.3); B039-B042 and B044+ unchanged"
+      "_why": "cut 263-266: green stem from the tray origin up to the map centre, so the map visibly stands on the tray | EXEC-B039-PARITY J6: stem pulses on B039 \"map\" 274.15 | P16: vertical houseboat/cutter pair (+halos/tipdots/leaders/map-stem) opacity 1->0 node-t 290.153755-290.453755 as diagonal pair (p6-b043-arrow-pair, P12) arrives, held 0 through B043 end capture, back 0->1 node-t 293.100151-293.430151 (B044/P13, full by B044 start+0.3); B039-B042 and B044+ unchanged | U4-E17 (Hadi 21:18): P16 dip removed, stays at 1 through B043 (stand-in pair deleted)."
      },
      {
       "id": "ray-speedboat",
@@ -5185,15 +4916,6 @@
          1
         ],
         [
-         290.453755,
-         0,
-         "smoothstep"
-        ],
-        [
-         293.100151,
-         0
-        ],
-        [
          293.430151,
          1,
          "smoothstep"
@@ -5231,7 +4953,7 @@
         ]
        ]
       },
-      "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | BA-B039: pair stays teal until B042 names it | EXEC-B039-PARITY J7b: opacity 1 from film 273.217, no double-fade (carried from B038) | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042) | EXEC-B042 J3 (PLN-B042 D3, ARC-4): pair ray eases to green (32,95,77) at 1.5x width on the one focus ease film 284.07->284.75 (node 281.936667->282.616667); entry colour eases, never snaps | ATOM-SPACE3D-LINES2-B036-B040: width 8->10 px at 720p, tracks.width.base/gain 8->10 (SPACE3D.md line_weight rays >=10; phone 3.22 px) | P16: vertical houseboat/cutter pair (+halos/tipdots/leaders/map-stem) opacity 1->0 node-t 290.153755-290.453755 as diagonal pair (p6-b043-arrow-pair, P12) arrives, held 0 through B043 end capture, back 0->1 node-t 293.100151-293.430151 (B044/P13, full by B044 start+0.3); B039-B042 and B044+ unchanged"
+      "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | BA-B039: pair stays teal until B042 names it | EXEC-B039-PARITY J7b: opacity 1 from film 273.217, no double-fade (carried from B038) | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042) | EXEC-B042 J3 (PLN-B042 D3, ARC-4): pair ray eases to green (32,95,77) at 1.5x width on the one focus ease film 284.07->284.75 (node 281.936667->282.616667); entry colour eases, never snaps | ATOM-SPACE3D-LINES2-B036-B040: width 8->10 px at 720p, tracks.width.base/gain 8->10 (SPACE3D.md line_weight rays >=10; phone 3.22 px) | P16: vertical houseboat/cutter pair (+halos/tipdots/leaders/map-stem) opacity 1->0 node-t 290.153755-290.453755 as diagonal pair (p6-b043-arrow-pair, P12) arrives, held 0 through B043 end capture, back 0->1 node-t 293.100151-293.430151 (B044/P13, full by B044 start+0.3); B039-B042 and B044+ unchanged | U4-E17 (Hadi 21:18): P16 dip removed, stays at 1 through B043 (stand-in pair deleted)."
      },
      {
       "id": "tipdot-houseboat",
@@ -5252,22 +4974,13 @@
          1
         ],
         [
-         290.453755,
-         0,
-         "smoothstep"
-        ],
-        [
-         293.100151,
-         0
-        ],
-        [
          293.430151,
          1,
          "smoothstep"
         ]
        ]
       },
-      "_why": " | EXEC-B039-PARITY J7b: opacity 1 from film 273.217, no double-fade (carried from B038) | P16: vertical houseboat/cutter pair (+halos/tipdots/leaders/map-stem) opacity 1->0 node-t 290.153755-290.453755 as diagonal pair (p6-b043-arrow-pair, P12) arrives, held 0 through B043 end capture, back 0->1 node-t 293.100151-293.430151 (B044/P13, full by B044 start+0.3); B039-B042 and B044+ unchanged"
+      "_why": " | EXEC-B039-PARITY J7b: opacity 1 from film 273.217, no double-fade (carried from B038) | P16: vertical houseboat/cutter pair (+halos/tipdots/leaders/map-stem) opacity 1->0 node-t 290.153755-290.453755 as diagonal pair (p6-b043-arrow-pair, P12) arrives, held 0 through B043 end capture, back 0->1 node-t 293.100151-293.430151 (B044/P13, full by B044 start+0.3); B039-B042 and B044+ unchanged | U4-E17 (Hadi 21:18): P16 dip removed, stays at 1 through B043 (stand-in pair deleted)."
      },
      {
       "id": "leader-houseboat",
@@ -5295,22 +5008,13 @@
          1
         ],
         [
-         290.453755,
-         0,
-         "smoothstep"
-        ],
-        [
-         293.100151,
-         0
-        ],
-        [
          293.430151,
          1,
          "smoothstep"
         ]
        ]
       },
-      "_why": "EXEC-B039-PARITY J7a: leader tip -> name plate edge, grows as the plate fades in after the picture is gone | ATOM-SPACE3D-LINES-B036-B040: width 2->3 px at 720p (SPACE3D.md line_weight: leaders >=3, axes >=4; phone 0.97 px) | ATOM-SPACE3D-LINES2-B036-B040: width 3->4 px at 720p (SPACE3D.md line_weight leaders >=4; phone 1.29 px) | P16: vertical houseboat/cutter pair (+halos/tipdots/leaders/map-stem) opacity 1->0 node-t 290.153755-290.453755 as diagonal pair (p6-b043-arrow-pair, P12) arrives, held 0 through B043 end capture, back 0->1 node-t 293.100151-293.430151 (B044/P13, full by B044 start+0.3); B039-B042 and B044+ unchanged"
+      "_why": "EXEC-B039-PARITY J7a: leader tip -> name plate edge, grows as the plate fades in after the picture is gone | ATOM-SPACE3D-LINES-B036-B040: width 2->3 px at 720p (SPACE3D.md line_weight: leaders >=3, axes >=4; phone 0.97 px) | ATOM-SPACE3D-LINES2-B036-B040: width 3->4 px at 720p (SPACE3D.md line_weight leaders >=4; phone 1.29 px) | P16: vertical houseboat/cutter pair (+halos/tipdots/leaders/map-stem) opacity 1->0 node-t 290.153755-290.453755 as diagonal pair (p6-b043-arrow-pair, P12) arrives, held 0 through B043 end capture, back 0->1 node-t 293.100151-293.430151 (B044/P13, full by B044 start+0.3); B039-B042 and B044+ unchanged | U4-E17 (Hadi 21:18): P16 dip removed, stays at 1 through B043 (stand-in pair deleted)."
      },
      {
       "id": "chip-houseboat",
@@ -6914,15 +6618,6 @@
          1
         ],
         [
-         290.453755,
-         0,
-         "smoothstep"
-        ],
-        [
-         293.100151,
-         0
-        ],
-        [
          293.430151,
          1,
          "smoothstep"
@@ -6960,7 +6655,7 @@
         ]
        ]
       },
-      "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | BA-B039: pair stays teal until B042 names it | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042) | EXEC-B042 J3 (PLN-B042 D3, ARC-4): pair ray eases to green (32,95,77) at 1.5x width on the one focus ease film 284.07->284.75 (node 281.936667->282.616667); entry colour eases, never snaps | ATOM-SPACE3D-LINES2-B036-B040: width 8->10 px at 720p, tracks.width.base/gain 8->10 (SPACE3D.md line_weight rays >=10; phone 3.22 px) | P16: vertical houseboat/cutter pair (+halos/tipdots/leaders/map-stem) opacity 1->0 node-t 290.153755-290.453755 as diagonal pair (p6-b043-arrow-pair, P12) arrives, held 0 through B043 end capture, back 0->1 node-t 293.100151-293.430151 (B044/P13, full by B044 start+0.3); B039-B042 and B044+ unchanged"
+      "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | BA-B039: pair stays teal until B042 names it | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042) | EXEC-B042 J3 (PLN-B042 D3, ARC-4): pair ray eases to green (32,95,77) at 1.5x width on the one focus ease film 284.07->284.75 (node 281.936667->282.616667); entry colour eases, never snaps | ATOM-SPACE3D-LINES2-B036-B040: width 8->10 px at 720p, tracks.width.base/gain 8->10 (SPACE3D.md line_weight rays >=10; phone 3.22 px) | P16: vertical houseboat/cutter pair (+halos/tipdots/leaders/map-stem) opacity 1->0 node-t 290.153755-290.453755 as diagonal pair (p6-b043-arrow-pair, P12) arrives, held 0 through B043 end capture, back 0->1 node-t 293.100151-293.430151 (B044/P13, full by B044 start+0.3); B039-B042 and B044+ unchanged | U4-E17 (Hadi 21:18): P16 dip removed, stays at 1 through B043 (stand-in pair deleted)."
      },
      {
       "id": "tipdot-cutter",
@@ -6985,22 +6680,13 @@
          1
         ],
         [
-         290.453755,
-         0,
-         "smoothstep"
-        ],
-        [
-         293.100151,
-         0
-        ],
-        [
          293.430151,
          1,
          "smoothstep"
         ]
        ]
       },
-      "_why": " | P16: vertical houseboat/cutter pair (+halos/tipdots/leaders/map-stem) opacity 1->0 node-t 290.153755-290.453755 as diagonal pair (p6-b043-arrow-pair, P12) arrives, held 0 through B043 end capture, back 0->1 node-t 293.100151-293.430151 (B044/P13, full by B044 start+0.3); B039-B042 and B044+ unchanged"
+      "_why": " | P16: vertical houseboat/cutter pair (+halos/tipdots/leaders/map-stem) opacity 1->0 node-t 290.153755-290.453755 as diagonal pair (p6-b043-arrow-pair, P12) arrives, held 0 through B043 end capture, back 0->1 node-t 293.100151-293.430151 (B044/P13, full by B044 start+0.3); B039-B042 and B044+ unchanged | U4-E17 (Hadi 21:18): P16 dip removed, stays at 1 through B043 (stand-in pair deleted)."
      },
      {
       "id": "leader-cutter",
@@ -7028,22 +6714,13 @@
          1
         ],
         [
-         290.453755,
-         0,
-         "smoothstep"
-        ],
-        [
-         293.100151,
-         0
-        ],
-        [
          293.430151,
          1,
          "smoothstep"
         ]
        ]
       },
-      "_why": "leader tip -> nearest chip edge (never through the name) | ATOM-SPACE3D-LINES-B036-B040: width 2->3 px at 720p (SPACE3D.md line_weight: leaders >=3, axes >=4; phone 0.97 px) | ATOM-SPACE3D-LINES2-B036-B040: width 3->4 px at 720p (SPACE3D.md line_weight leaders >=4; phone 1.29 px) | P16: vertical houseboat/cutter pair (+halos/tipdots/leaders/map-stem) opacity 1->0 node-t 290.153755-290.453755 as diagonal pair (p6-b043-arrow-pair, P12) arrives, held 0 through B043 end capture, back 0->1 node-t 293.100151-293.430151 (B044/P13, full by B044 start+0.3); B039-B042 and B044+ unchanged"
+      "_why": "leader tip -> nearest chip edge (never through the name) | ATOM-SPACE3D-LINES-B036-B040: width 2->3 px at 720p (SPACE3D.md line_weight: leaders >=3, axes >=4; phone 0.97 px) | ATOM-SPACE3D-LINES2-B036-B040: width 3->4 px at 720p (SPACE3D.md line_weight leaders >=4; phone 1.29 px) | P16: vertical houseboat/cutter pair (+halos/tipdots/leaders/map-stem) opacity 1->0 node-t 290.153755-290.453755 as diagonal pair (p6-b043-arrow-pair, P12) arrives, held 0 through B043 end capture, back 0->1 node-t 293.100151-293.430151 (B044/P13, full by B044 start+0.3); B039-B042 and B044+ unchanged | U4-E17 (Hadi 21:18): P16 dip removed, stays at 1 through B043 (stand-in pair deleted)."
      },
      {
       "id": "chip-cutter",

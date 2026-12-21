@@ -373,14 +373,6 @@
      {
       "layer": "b043-wake",
       "why": "LAYER-B043-2 (row 3134) main assets: pale wake streaks behind the cutter while it patrols the coast in P11, fading out as it settles so P12 is a still side-by-side pair (approved Unit 4 PDF panel P11 moves: cutter glides with a pale wake, houseboat beside it)"
-     },
-     {
-      "layer": "b043-leaders",
-      "why": "LAYER-B043-2 (row 3134) main assets: dashed leader lines from the houseboat/cutter tags down to the two toys appear on 'On our map', tying the tray pair to the nearly parallel selected arrow pair (approved Unit 4 PDF panel P12: dashed lines up to their tags)"
-     },
-     {
-      "layer": "b043-tip-glow",
-      "why": "LAYER-B043-2 (row 3134) main assets: both selected arrow tips glow where they almost touch, lighting in turn on 'size'/'history'/'speed' = close on all three measured axes, no coordinate strip in B043 (approved Unit 4 PDF panel P12; plans/context/B043.md:20 no strip in P11/P12, bracket first in B045 P14)"
      }
     ],
     "camera": {
@@ -414,9 +406,9 @@
      },
      {
       "mention": "map",
-      "object": "b039-map/b043-leaders",
+      "object": "b039-map leader-houseboat/leader-cutter",
       "pulse": "none",
-      "why": "LAYER-B043-4 (row 3136) pulses: no separate 'map' pulse - on 'On our map' the dashed leaders appear from the houseboat/cutter tags down to the two toys (P12), tying the tray pair to the held selected-pair flower; that appearance is the cue, a whole-map pulse would compete with it and re-cue the settled selection",
+      "why": "LAYER-B043-4 (row 3136) pulses: no separate 'map' pulse - on 'On our map' the dashed leaders appear from the houseboat/cutter tags down to the two toys (P12), tying the tray pair to the held selected-pair flower; that appearance is the cue, a whole-map pulse would compete with it and re-cue the settled selection | U4-E17 (Hadi 21:18): stand-in deleted; the existing b039-map fan arrows (ray/tipdot/leader houseboat+cutter) carry it.",
       "src": "plans/context/units/unit-04/desc_v7.json panels 11-12 (approved Unit 4 v7, plans/context/units/unit-04/APPROVED.md) + plans/context/B043.md:20 (P12 dashed lines up to their tags, camera held)"
      },
      {
@@ -428,23 +420,23 @@
      },
      {
       "mention": "size",
-      "object": "b043-tip-glow (both selected arrow tips)",
-      "pulse": "b043-tip-glow",
-      "why": "LAYER-B043-4 (row 3136) pulses: 'size' is cued by the first b043-tip-glow lighting of both selected arrow tips where they almost touch (P12: close in size, history and speed), one cue per mention and never two at once, no coordinate strip in B043; no separate pulse signal is added on top of the glow. Word-onset sync/spacing of the size/history/speed trio against the current take is VERIFY-owed (cut onsets were >=0.5 s apart, plans/context/B043.md aud.pulse_sync; AUDIO-BASE-100 ears still owed), staging only",
+      "object": "b039-map tipdot-houseboat/tipdot-cutter",
+      "pulse": "none",
+      "why": "LAYER-B043-4 (row 3136) pulses: 'size' is cued by the first b043-tip-glow lighting of both selected arrow tips where they almost touch (P12: close in size, history and speed), one cue per mention and never two at once, no coordinate strip in B043; no separate pulse signal is added on top of the glow. Word-onset sync/spacing of the size/history/speed trio against the current take is VERIFY-owed (cut onsets were >=0.5 s apart, plans/context/B043.md aud.pulse_sync; AUDIO-BASE-100 ears still owed), staging only | U4-E17 (Hadi 21:18): stand-in deleted; the existing b039-map fan arrows (ray/tipdot/leader houseboat+cutter) carry it.",
       "src": "plans/context/units/unit-04/desc_v7.json panels 11-12 (approved Unit 4 v7, plans/context/units/unit-04/APPROVED.md) + plans/context/B043.md:20,237 aud.pulse_sync (strip superseded by P12 tip glow, bracket first in B045 P14)"
      },
      {
       "mention": "history",
-      "object": "b043-tip-glow (both selected arrow tips)",
-      "pulse": "b043-tip-glow",
-      "why": "LAYER-B043-4 (row 3136) pulses: 'history' is cued by the second b043-tip-glow lighting in turn, same both-tips glow as 'size' so the pair reads close on this axis too; sequential with size/speed, never simultaneous, no separate pulse signal. Sync/spacing VERIFY-owed as on 'size'",
+      "object": "b039-map tipdot-houseboat/tipdot-cutter",
+      "pulse": "none",
+      "why": "LAYER-B043-4 (row 3136) pulses: 'history' is cued by the second b043-tip-glow lighting in turn, same both-tips glow as 'size' so the pair reads close on this axis too; sequential with size/speed, never simultaneous, no separate pulse signal. Sync/spacing VERIFY-owed as on 'size' | U4-E17 (Hadi 21:18): stand-in deleted; the existing b039-map fan arrows (ray/tipdot/leader houseboat+cutter) carry it.",
       "src": "plans/context/units/unit-04/desc_v7.json panels 11-12 (approved Unit 4 v7, plans/context/units/unit-04/APPROVED.md) + plans/context/B043.md:20,237 aud.pulse_sync"
      },
      {
       "mention": "speed",
-      "object": "b043-tip-glow (both selected arrow tips)",
-      "pulse": "b043-tip-glow",
-      "why": "LAYER-B043-4 (row 3136) pulses: 'speed' is cued by the third b043-tip-glow lighting in turn, completing size/history/speed on both arrow tips before B044 asks where purpose shows up; sequential, never simultaneous, no separate pulse signal. Sync/spacing VERIFY-owed as on 'size'",
+      "object": "b039-map tipdot-houseboat/tipdot-cutter",
+      "pulse": "none",
+      "why": "LAYER-B043-4 (row 3136) pulses: 'speed' is cued by the third b043-tip-glow lighting in turn, completing size/history/speed on both arrow tips before B044 asks where purpose shows up; sequential, never simultaneous, no separate pulse signal. Sync/spacing VERIFY-owed as on 'size' | U4-E17 (Hadi 21:18): stand-in deleted; the existing b039-map fan arrows (ray/tipdot/leader houseboat+cutter) carry it.",
       "src": "plans/context/units/unit-04/desc_v7.json panels 11-12 (approved Unit 4 v7, plans/context/units/unit-04/APPROVED.md) + plans/context/B043.md:20,237 aud.pulse_sync"
      }
     ],
@@ -642,82 +634,6 @@
  "nodes": {
   "film": [
    {
-    "id": "p6-b041-carrack-plate",
-    "type": "image",
-    "asset": "b039-chip_carrack",
-    "box": [
-     852,
-     344,
-     186,
-     64
-    ],
-    "time": [
-     282.243151,
-     285.53
-    ],
-    "tracks": {
-     "opacity": [
-      [
-       282.243151,
-       0
-      ],
-      [
-       282.493151,
-       1,
-       "smoothstep"
-      ],
-      [
-       285.0,
-       1
-      ],
-      [
-       285.53,
-       0,
-       "smoothstep"
-      ]
-     ]
-    },
-    "why": "P6 P9: carrack plate redrawn whole (existing b039-chip_carrack) over keepsake card edge. Keepsake card shrink/hold root node print-b040 is in b036-040 (outside assigned fragment): required edit scale 0.203->0.117, x953.1->1045, y333.1->405, opacity hold to node 285.0 then fade to 285.53 (B042 depart); blurred patch tried and removed as visible rectangle."
-   },
-   {
-    "id": "p6-b041-coracle-plate",
-    "type": "image",
-    "asset": "b039-chip_coracle",
-    "box": [
-     276,
-     424,
-     152,
-     54
-    ],
-    "time": [
-     282.243151,
-     285.53
-    ],
-    "tracks": {
-     "opacity": [
-      [
-       282.243151,
-       0
-      ],
-      [
-       282.493151,
-       1,
-       "smoothstep"
-      ],
-      [
-       285.0,
-       1
-      ],
-      [
-       285.53,
-       0,
-       "smoothstep"
-      ]
-     ]
-    },
-    "why": "P6 P9: coracle plate redrawn whole (existing b039-chip_coracle) above cutter plate so coracle reads whole; cutter plate whole below-right."
-   },
-   {
     "id": "b043-houseboat",
     "type": "image",
     "asset": "b043-houseboat",
@@ -862,220 +778,6 @@
      ]
     },
     "why": "UPDF-APPLY-U04-B043 row 11151, P11: pale wake streaks behind the cutter while it patrols, gone once it settles (P12 still pair). | P6: pale wake under/behind cutter visible at +0.3 through glide, gone P12 settle."
-   },
-   {
-    "id": "b043-leaders",
-    "type": "path",
-    "time": [
-     287.753755,
-     293.230151
-    ],
-    "path": {
-     "d": "M 388 492 L 705 552 M 598 500 L 905 548",
-     "strokes": [
-      {
-       "color": "#205f4d",
-       "width": 3,
-       "opacity": 0.85,
-       "dash": "7 6"
-      }
-     ],
-     "fill": null
-    },
-    "tracks": {
-     "opacity": [
-      [
-       287.753755,
-       0
-      ],
-      [
-       289.653755,
-       0
-      ],
-      [
-       290.153755,
-       1,
-       "smoothstep"
-      ],
-      [
-       292.850151,
-       1
-      ],
-      [
-       293.230151,
-       0,
-       "smoothstep"
-      ]
-     ]
-    },
-    "why": "P6 U4-B043-R5 P12: dashed leaders retargeted houseboat plate right edge (388,492)->houseboat toy (705,552) and cutter plate right edge (598,500)->cutter toy (905,548); each source unambiguous (cutter plate relocation to P12 right position is a shared space3d prim in b036-040, outside assigned fragment)."
-   },
-   {
-    "id": "b043-tip-glow",
-    "type": "path",
-    "time": [
-     287.753755,
-     293.230151
-    ],
-    "path": {
-     "d": "M 715 545 a 10 10 0 1 0 20 0 a 10 10 0 1 0 -20 0 M 740 537 a 10 10 0 1 0 20 0 a 10 10 0 1 0 -20 0",
-     "strokes": [],
-     "fill": {
-      "color": "rgba(64,220,130,0.35)"
-     }
-    },
-    "tracks": {
-     "opacity": [
-      [
-       287.753755,
-       0
-      ],
-      [
-       291.353755,
-       0
-      ],
-      [
-       291.653755,
-       1,
-       "smoothstep"
-      ],
-      [
-       292.850151,
-       1
-      ],
-      [
-       293.230151,
-       0,
-       "smoothstep"
-      ]
-     ]
-    },
-    "why": "P12 fix: small soft glow (r10, 0.35) behind the arrowheads at (725,545)/(750,537) where they almost touch; heads stay crisp (glow painted under the pair)."
-   },
-   {
-    "id": "p6-b043-arrow-pair",
-    "type": "path",
-    "time": [
-     287.753755,
-     293.230151
-    ],
-    "path": {
-     "d": "M 491.2 244.1 L 704.0 523.3 L 698.1 527.8 L 725.0 545.0 L 715.6 514.5 L 709.6 519.0 L 496.8 239.9 Z M 515.2 234.1 L 729.1 515.2 L 723.1 519.8 L 750.0 537.0 L 740.6 506.5 L 734.6 511.0 L 520.8 229.9 Z",
-     "strokes": [
-      {
-       "color": "#0f5132",
-       "width": 2,
-       "opacity": 0.95
-      }
-     ],
-     "fill": {
-      "color": "#14532d"
-     }
-    },
-    "tracks": {
-     "opacity": [
-      [
-       287.753755,
-       0
-      ],
-      [
-       290.153755,
-       0
-      ],
-      [
-       290.653755,
-       1,
-       "smoothstep"
-      ],
-      [
-       292.850151,
-       1
-      ],
-      [
-       293.230151,
-       0,
-       "smoothstep"
-      ]
-     ],
-     "x": [
-      [
-       290.153755,
-       -45
-      ],
-      [
-       291.153755,
-       0,
-       "smoothstep"
-      ],
-      [
-       293.230151,
-       0
-      ]
-     ],
-     "y": [
-      [
-       290.153755,
-       -49
-      ],
-      [
-       291.153755,
-       0,
-       "smoothstep"
-      ],
-      [
-       293.230151,
-       0
-      ]
-     ]
-    },
-    "why": "P12 fix 2026-12-19 (U4-S3): two distinct P12-weight arrows (7px shafts, 30px heads) from hub (494,242)/(518,232) to tips (725,545)/(750,537) directly above the houseboat toy (centre 735, roof ~590), tips almost touching; replaces the 14px glow-dot shafts. Descends on 'comes close', held through size/history/speed."
-   },
-   {
-    "id": "p6-b043-tip-drop",
-    "type": "path",
-    "time": [
-     287.753755,
-     293.230151
-    ],
-    "path": {
-     "d": "M 737 556 L 737 588",
-     "strokes": [
-      {
-       "color": "#205f4d",
-       "width": 3,
-       "opacity": 0.85,
-       "dash": "7 6"
-      }
-     ],
-     "fill": null
-    },
-    "tracks": {
-     "opacity": [
-      [
-       287.753755,
-       0
-      ],
-      [
-       291.153755,
-       0
-      ],
-      [
-       291.553755,
-       1,
-       "smoothstep"
-      ],
-      [
-       292.850151,
-       1
-      ],
-      [
-       293.230151,
-       0,
-       "smoothstep"
-      ]
-     ]
-    },
-    "why": "P12 fix: short vertical dashed drop from between the tips (737,556) to the houseboat roof (737,588)."
    },
    {
     "id": "b044-home-glow",
