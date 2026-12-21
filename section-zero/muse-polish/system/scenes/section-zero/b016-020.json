@@ -2708,7 +2708,7 @@
          {
           "id": "recap-green-canoe",
           "type": "image",
-          "asset": "recap-key-green-light",
+          "object_id": "u02-size-key-canoe",
           "box": [
            -30.5,
            2.8,
@@ -2857,7 +2857,7 @@
          {
           "id": "recap-green-yacht",
           "type": "image",
-          "asset": "recap-key-green",
+          "object_id": "u02-size-key-yacht",
           "box": [
            -30.5,
            2.8,
@@ -3005,7 +3005,7 @@
          {
           "id": "recap-green-galleon",
           "type": "image",
-          "asset": "recap-key-green-dark",
+          "object_id": "u02-size-key-galleon",
           "box": [
            -30.5,
            2.8,
