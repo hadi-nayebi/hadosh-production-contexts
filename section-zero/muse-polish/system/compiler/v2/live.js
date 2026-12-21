@@ -106,7 +106,7 @@ window.MuseLive = {
     for (const ev of ['timeupdate', 'progress', 'play', 'pause', 'seeked', 'loadedmetadata', 'durationchange']) v.addEventListener(ev, draw);
     const t = parseFloat(o.t); if (t > 0) v.addEventListener('loadedmetadata', () => { v.currentTime = t; }, {once: true});
     window.__wv = v;                                   // for the phone test
-    if (q.get('dbg') === '1') {                         // a line of media state for testing seeks on a phone
+    if (new URLSearchParams(location.search).get('dbg') === '1') {                      // a line of media state for testing seeks on a phone
       const dl = document.createElement('pre'); dl.style.cssText = 'font:11px monospace;color:#9f9;white-space:pre-wrap;margin:6px'; d.append(dl);
       const rs = r => { const a = []; for (let i = 0; i < r.length; i++) a.push(r.start(i).toFixed(1) + '-' + r.end(i).toFixed(1)); return a.join(','); };
       const log = []; const orig = Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype, 'currentTime');
