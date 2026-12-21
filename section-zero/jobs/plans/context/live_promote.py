@@ -692,11 +692,27 @@ def playercheck(sha, timeout_s=900, frame=None, reload=True):
                 p.on("pageerror", lambda e: errs.append(str(e)))
                 p.goto(f"https://hadi-nayebi.github.io/section-zero/?sha={sha}", timeout=300000, wait_until="commit")
                 deadline = time.time() + timeout_s
+                # 2026-12-21 01:05 EST: a dead first load (page committed, renderer idle, requests stuck at 1) waited the
+                # full 600 s twice (04:54 U4-E10-GRID, 05:58 OBJ-0). A healthy load issues >1 request within seconds, so
+                # after 60 s at <=1 request open a fresh page once; a second dead start refuses at once (rc 2, train re-queues).
+                t_goto = time.time(); renav = False
                 while True:
                     st = p.evaluate("(() => { const s = window.museLive || {}; return {ready: !!s.ready,"
                                     " err: window.museError ? String(window.museError) : null, assets: s.assets}; })()")
                     print(f"playercheck poll: requests {nreq[0]} ready {st['ready']} assets {st['assets']}", flush=True)
                     if st["ready"] or st["err"]: break
+                    if not renav and nreq[0] <= 1 and time.time() - t_goto > 60:
+                        renav = True; print("playercheck: dead start (<=1 request after 60 s), re-navigating once", flush=True)
+                        try: p.close()
+                        except Exception: pass
+                        p = b.new_context(viewport={"width": 1280, "height": 720}).new_page()   # fresh renderer, not the hung one
+                        p.route("**/*", proxy)
+                        p.on("response", lambda r: fails.append(f"{r.status} {r.url}") if r.status >= 400 else None)
+                        p.on("pageerror", lambda e: errs.append(str(e)))
+                        p.goto(f"https://hadi-nayebi.github.io/section-zero/?sha={sha}", timeout=90000, wait_until="commit")
+                        t_goto = time.time(); continue
+                    if renav and nreq[0] <= 1 and time.time() - t_goto > 60:
+                        raise TimeoutError(f"dead start twice (<=1 request 60 s after each navigation)")
                     if time.time() > deadline:
                         raise TimeoutError(f"player not ready in {timeout_s}s ({nreq[0]} requests)")
                     p.wait_for_timeout(2000)

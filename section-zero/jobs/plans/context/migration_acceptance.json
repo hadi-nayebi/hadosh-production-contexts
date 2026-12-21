@@ -6,6 +6,6 @@
  "cases": {
   "split": {"kind": "split", "beat": "B047", "cut_s": 1.49, "pause_s": 1.77, "new_id": "B047.1"},
   "insert": {"kind": "insert", "after": "B043", "new_id": "B043.1", "hold_s": 1.0},
-  "move": {"kind": "move", "beat": "B048", "node": "b048-bracket", "dx": 40, "dy": 0}
+  "move": {"kind": "move", "beat": "B014", "node": "u2-twice-token-b014", "dx": 40, "dy": 0, "_why": "b048-bracket removed by STRETCH1 (3e59ba8293c); re-targeted 2026-12-21 a5, PASS on live 3e59ba8293c"}
  }
 }
