@@ -655,7 +655,7 @@ def playercheck(sha, timeout_s=900, frame=None, reload=True):
     _slot = capture_slots.acquire(f"playercheck {sha[:11]}")   # no frames_dir: frames come only after load, capwatch uses the CPU rule
     lk = _slot.fd
     try:
-        fails = []; errs = []; nreq = [0]
+        fails = []; errs = []; nreq = [0]; INFRA_599 = []
         CACHE = os.path.expanduser("~/workspace/scratch/livepub4/pubcache"); os.makedirs(CACHE, exist_ok=True)
         def proxy(route):  # the sandboxed Chromium has no network of its own; fetch on its behalf.
             # Sha-pinned raw URLs are immutable, so they are disk-cached: an uncached public load of ~2300
@@ -691,13 +691,19 @@ def playercheck(sha, timeout_s=900, frame=None, reload=True):
                 if cacheable and os.path.isfile(key):
                     body, st = open(key, "rb").read(), 200
                 else:
-                    try:
-                        r = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0",
-                            "Accept": route.request.headers.get("accept", "*/*")}), timeout=10)
-                    except Exception:
-                        r = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0",
-                            "Accept": route.request.headers.get("accept", "*/*")}), timeout=10)
-                    body, st = r.read(), r.status
+                    # 3 tries, 20 s per socket op: the egress proxy sometimes truncates a body (IncompleteRead seen
+                    # 06:18 on the launcher) or stalls; a 599 on the 3 MB root scene refused OBJ-0 at 06:31 (11 s).
+                    for _try in range(3):
+                        try:
+                            r = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0",
+                                "Accept": route.request.headers.get("accept", "*/*")}), timeout=20)
+                            body, st = r.read(), r.status
+                            break
+                        except urllib.error.HTTPError:
+                            raise
+                        except Exception:
+                            if _try == 2: raise
+                            time.sleep(1 + _try)
                     if r.headers.get("content-type"): h["content-type"] = r.headers["content-type"]
                     if cacheable and st == 200: open(key, "wb").write(body)
                 if launcher and st == 200:
@@ -708,7 +714,7 @@ def playercheck(sha, timeout_s=900, frame=None, reload=True):
             except urllib.error.HTTPError as e:
                 route.fulfill(status=e.code, body=e.read() or b"", headers=h)
             except Exception as e:
-                route.fulfill(status=599, body=str(e))
+                INFRA_599.append(u); route.fulfill(status=599, body=str(e))
         try:
             with sync_playwright() as pw:
                 b = pw.chromium.launch(executable_path="/opt/hatch/bin/hatch-chromium-sandbox",
@@ -785,6 +791,9 @@ def playercheck(sha, timeout_s=900, frame=None, reload=True):
             f"notLoaded {len(info['notLoaded'])} failed {info['failed']} err {info['err']} asset404 {len(a404)}")
     if bad:
         print("REFUSED playercheck " + line + " :: " + json.dumps({"missing": info["missing"][:20], "notLoaded": info["notLoaded"][:20], "404": a404[:10], "pageErrors": [str(x)[:300] for x in errs[:5]]}))
+        if INFRA_599:   # the proxy fetch failed (599 = our own fetch exception), not the candidate: infra refusal
+            LAST_INFRA = True
+            print("playercheck: infra (fetch 599) " + "; ".join(x[-80:] for x in INFRA_599[:3]))
         return 2
     if reload and len(sha) == 40:
         try: open(_memo, "w").write(json.dumps({"sha": sha, "line": line, "time": time.strftime("%FT%T%z")}))

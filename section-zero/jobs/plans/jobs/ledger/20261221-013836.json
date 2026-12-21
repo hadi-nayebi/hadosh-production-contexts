@@ -1,0 +1,18 @@
+[
+ {
+  "job_id": "PHASEB-LP-0635",
+  "author": "ravi-phaseB",
+  "files": [
+   "context/live_promote.py"
+  ],
+  "deletes": [],
+  "lines_added": 18,
+  "lines_removed": 9,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "?",
+  "what": "live_promote: proxy fetch 3 tries/20 s + 599 marks infra (OBJ-0 06:31 refusal on root scene 599)",
+  "enqueued_at": 1797834910.7575777
+ }
+]
