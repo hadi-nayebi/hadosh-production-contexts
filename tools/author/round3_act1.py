@@ -349,7 +349,7 @@ a1 = {"type": "group", "id": "a1", "chapter": "Scale", "time": [0, "@where:end"]
     dict(label("a1-2026", "amber", add(R, [0, 78, 0]), "more than 300×", "@growth.three", "@growth.times:end+0.6", "S5: the growth the narration states, in the place the swarm's name stood"),
          pinned=[{"type": "text", "tier": "amber", "at": [0, 0], "text": "more than 300×", "backing": {"fill": "rgba(6,8,14,0.62)", "pad": [30, 16], "feather": 22},
                   "why": "the same soft backing as the name it replaces, so the swarm's top edge never shows through the words"}]),
-    label("a1-people", "must", unproject(C6, T6, 380, 150, project(C6, T6, CREAM)[2]), "usable public text written by people", "@howmuch.usable", "@howmuch:end", "S6: names the cream swarm beside it, to its right (round 6 stills: placed above it, the swarm gathers onto the words, because the swarm settles 300 px under the frame top and is about 400 px tall). The right third is the one region no rising mote crosses: the motes climb from the windows lower right toward the swarm's centre, left of x 1000 above y 400; two short centred lines keep the block 270 px tall",
+    label("a1-people", "must", unproject(C6, T6, 330, 150, project(C6, T6, CREAM)[2]), "usable public text written by people", "@howmuch.usable", "@howmuch:end", "S6: names the cream swarm beside it, to its right (round 6 stills: placed above it, the swarm gathers onto the words, because the swarm settles 300 px under the frame top and is about 400 px tall). The right third is the one region no rising mote crosses: the motes climb from the windows lower right toward the swarm's centre, left of x 1000 above y 400; two short centred lines keep the block 270 px tall",
           extra=[{"type": "text", "tier": "source", "at": [0, 228], "text": "≈ 300 trillion tokens", "in": {"at": "@howmuch.three", "dur": "std", "preset": "fade"}, "why": "written as the number is said (round 8, r7 review note 2: on 'estimated' it came about 1 s before the number)"}]),
     label("a1-10x", "amber", [round(ac[0], 1), round(ac[1] - side_a/2 - 6, 1), round(ac[2] + side_a/2, 1)], "more than 10× that, every month", "@tenfold.ten", "@again.again#2:end-0.4", "S9: the multiple the narration says ('more than ten times that'), over the cube that is filling"),
     ]}
@@ -358,7 +358,7 @@ for c_ in a1["children"]:
         c_["pinned"][0]["style"] = {"align": "center"}; c_["pinned"][0]["at"] = [0, 60]
         c_["pinned"][0]["readUntil"] = "@again.The"; c_["pinned"][0]["wrap"] = 760; c_["pinned"][0]["words"] = [{"text": w_, "t": -1e9} for w_ in c_["pinned"][0]["text"].split()]   # round 19 text check (37 s: 1,081 px wide, its right end past title-safe as the camera turned): two lines
     if c_["id"] == "a1-people":   # 'public text' / 'written by people' and '≈ 300 trillion tokens' / '(an estimate)': the engine wraps between words, so the words are listed
-        for tx_, wrap_ in ((c_["pinned"][0], 560), (c_["pinned"][1], 520)):   # round 19 stills (22.6 s): 560 px, so the caption ends left of the column of rising writing (x 700 up)
+        for tx_, wrap_ in ((c_["pinned"][0], 440), (c_["pinned"][1], 470)):   # round 19 full render (23-25 s: "Happy birthday, Grandpa" and "Has anyone fixed this?" ran into "written by" and "tokens": the column of rising writing reaches x 600 at the top): centred at x 330 and 440 px wide (usable public / text written / by people), so the caption ends by x 560, left of the column
           # round 19: '(an estimate)' removed (Hadi Dec 21: no side notes; the narration says 'estimated')
             tx_["wrap"] = wrap_; tx_["words"] = [{"text": w_, "t": -1e9} for w_ in tx_["text"].split()]
 a1["children"][-1]["pinned"][0]["at"] = [0, 72]   # 72 px under its point: the text check found the caption 27 px from the top edge (title-safe starts at 54), and 49 px as the camera tilts down on "So where"
@@ -383,7 +383,7 @@ for i_, (txt_, sx_, sy_) in enumerate(WRITING):
     # other, so every line now rises on one vertical path, straight up from the windows under the cream cloud into it, at an even speed
     # (linear: a steady current), 0.32 s apart, so consecutive lines are about 95 px apart and never touch; each fades as it enters the cloud
     t_end = round(t_in + 2.2, 3)
-    _cx, _cy = project(C6, T6, CREAM)[0], project(C6, T6, CREAM)[1]
+    _cx, _cy = project(C6, T6, CREAM)[0] + 45, project(C6, T6, CREAM)[1]   # round 19 full render (23.5 s): 45 px right of the cream cloud's centre (still under its body, 765-1005 px), so the widest line clears the caption on its left by 40 px
     p0 = r1(unproject(C6, T6, _cx, 960, 500.0)); p1 = r1(unproject(C6, T6, _cx, _cy + 40, 500.0))
     a1["children"].append({"type": "pin", "id": "wr%d" % i_, "at3d": [[0, p0], [t_in, p0], [t_end, p1, "linear"]], "scaleWithDepth": 500.0,
       "in": {"at": t_in, "dur": 0.3, "preset": "fade"}, "out": {"at": round(t_in + 1.7, 3), "dur": 0.5},
