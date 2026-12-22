@@ -593,6 +593,10 @@
    "count": 5000,
    "fps": 30,
    "why": "the soft city rendered in Blender (tools/blender/soft_city.py) from the film camera, 1280x720, one frame per film frame, named by round(t x 30): from the lift-out over the avenue to the last frame: the city and its grid, the cloud's rain on the roofs, the old-town street, the 2017 study, the river of years and the turn back to the cloud"
+  },
+  "smoke_plume": {
+   "src": "assets/world/smoke_plume.png",
+   "why": "round 19: a power station's smoke plume, drawn in code (tools/assets/smoke_plume.py)"
   }
  },
  "units": [

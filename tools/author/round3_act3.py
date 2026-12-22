@@ -135,12 +135,19 @@ def river_paths(born):
                     why = "the first thread: out of the 2017 window, east along the avenue"
             else:
                 side = 1                    # (see above) round 19 preview (r19/prev 116 s: a north window joined a lane on the river's south edge and crossed it): a tributary comes from the face of the avenue on its own lane's side, so it joins the river's edge without crossing it
-                sx = XY(year) + (-30 + 60*(j + 0.5)/n)          # spread evenly across the year's 111 m
+                hi = min(30.0, XEND - 54.0 - XY(year))   # round 19 (curve check: the last 2026 lanes, joining at the head 0.1 m apart, wound across each other): every source joins at least 14 m before the head
+                sx = XY(year) + (-30 + (30 + hi)*(j + 0.5)/n)          # spread evenly across the year's stretch
                 sy = RIVER_Y                                     # round 19 second review (N2 at 1:23.5 and B6 at 2:03: sources 8-18 m up drew each new tributary across the older lanes in the picture, though not on the ground): every source is a window at the river's own height, so all lanes lie in one level sheet and a tributary that meets only the river's edge on the ground meets only its edge on screen too
                 src = [sx, sy, side*20.5]
                 jx = min(sx + 40, XEND)   # round 19 (projection check: the last two 2026 sources joined 2.5 and 7.5 m past the river's head and hooked back west to it): a source this close to today joins at the head itself
                 pts = [src, [min(sx + 12, jx - 10), (sy + RIVER_Y + oy)/2, side*12.0 + oz*0.3], [jx, RIVER_Y + oy, oz]]
                 why = "a %d source: a window on the avenue near %d joins the river, outside the older threads" % (year, year)
+            # round 19 third review (N2 1:23.3-1:24.6, B6 2:03-2:04.3: lanes still crossed on screen): the engine draws each path as a centripetal
+            # Catmull-Rom curve, and a join followed by one 800 m segment overshot the lane by up to 7.6 m (the 2017 thread by 5 m), across the
+            # older lanes. Each lane now eases in over its last 14 m and runs straight for 14, 40 and 100 m after its join, so the curve stays on
+            # its lane (checked by sampling the same curve: within 0.1 m for all 49 lanes, tools-scratch/crcurve.py)
+            jx, jy, jz = pts[-1]
+            pts = pts[:-1] + [[jx - 14, jy, jz + (pts[-2][2] - jz)*0.12], [jx, jy, jz]] + [[jx + d, jy, jz] for d in (14, 40, 100) if jx + d < XEND - 1]
             if pts[-1][0] < XEND - 0.01: pts.append([XEND, RIVER_Y + oy, oz])
             paths.append({"points": [r1(p) for p in pts], "year": year, "why": why})
             i += 1

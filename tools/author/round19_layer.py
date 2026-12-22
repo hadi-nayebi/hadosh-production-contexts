@@ -67,7 +67,7 @@ world['grid'] = {"substation": SUB, "pylons": pylons, "pylonHeight": PY_H, "pylo
   "plant": {"hall": {"x": -690.0, "z": -465.0, "w": 40.0, "d": 240.0, "h": 36.0}, "why": "the power station's turbine hall, beside its four stacks (round 19 second review B8: brick, 36 m, so the station has a body)"},
   "why": "the electric grid (Hadi, Dec 21: one continuous flow, plant to grid posts to buildings to the instruments inside); built in Blender, followed by the current"}
 # the current's paths: the trunk along the wires, then one branch per drop
-trunk = [r1([SUB[0], 14.0, SUB[2]])]
+trunk = [r1([-700.0, 30.0, -440.0]), r1([SUB[0], 30.0, SUB[2]])]   # round 19 third review (B8: the current began in mid-air beside a stack): it leaves the turbine hall itself, at the foot of the stacks, 6 m under its roof, and crosses to the substation at the same height before the line rises to the first tower
 prev = trunk[-1]
 for q in pylons:
     top = [q[0], PY_H - 2.0, q[2]]; trunk += sag(prev, top, 0 if prev is trunk[0] else 3.0, 6)[1:]; prev = top
@@ -88,7 +88,7 @@ electron = {"id": "electron", "count": 5200, "color": "#b9c9ea", "hot": "#e6eeff
   "gain": [[0, 0], ["@lang", 0], ["@lang:end", 0.25, "sine"], ["@power.electron", 0.25], ["@power.electron+0.4", 0.7, "sine"], ["@minds:end", 0.7], ["@begin.What", 0.3, "sine"]],
   "gain_why": "the current is always on (electricity is already in the city): faint from the end of the language line as the camera pulls back past the shop's drops, bright from 'the electron stream', through both eras, dimmer as the film turns back to 2017",
   "t0": round(_te0 - L_shop/SPEED_E - 2.0, 2), "near": [[0, [4.0, 9.0]]], "near_why": "the drops pass a few metres from the lens at the shop; motes nearer than 4-9 m fade",
-  "start": {"kind": "ball", "center": r1([SUB[0], 14.0, SUB[2]]), "radius": 1, "alpha": 0},
+  "start": {"kind": "ball", "center": r1([-700.0, 30.0, -440.0]), "radius": 1, "alpha": 0},
   "phases": [{"id": "current", "at": round(_te0 - L_shop/SPEED_E - 1.5, 2), "mode": "stream", "agents": [0, 5200], "paths": epaths, "lanes": 3, "radius": 0.35,
               "speed": SPEED_E, "slow": {"last": 8.0, "speed": 30.0}, "loop": True, "edge": 0.02, "arrive": 0.15, "alpha": 1,
               "speed_why": "160 m/s: the fastest thing in the film; it takes about %.0f s from the plant to a shop, so it starts flowing that long before it is seen, and the wires are full when it shows" % (L_shop/SPEED_E),
@@ -118,6 +118,18 @@ smoke = {"id": "smoke", "count": SMOKE_N, "color": "#8d8899", "hot": "#8d8899", 
   "flock": electron["flock"], "core": 0.0, "soft": 1.0,
   "why": "the power station's smoke: the stacks are chimneys of a working plant, the source of the electron stream"}
 world['populations'] = [p for p in world['populations'] if p['id'] != 'smoke']   # round 19: tried and taken out (stills 76.5 s: motes in a stream drew each plume as a hard honey rope, not smoke); the stacks read as chimneys once their windows are gone
+
+# round 19 third review (B8: "no smoke", the stacks read as slim towers): each stack breathes a soft plume (a plate drawn in code,
+# tools/assets/smoke_plume.py): narrow and dense at the top, widening and thinning as it rises 115 m and leans east with the wind, in the
+# haze's lilac grey. It is fogged like the city, faces the camera, and swells slowly (about 4% over 7 s) so it is never a still shape.
+plates[:] = [p for p in plates if not p['id'].startswith('smoke')]
+for _k, _zs in enumerate((-360.0, -430.0, -500.0, -570.0)):
+    _c = [-720.0, round(141.0 + 0.46*120.0, 1), _zs]
+    plates.append({"id": "smoke%d" % _k, "asset": "smoke_plume", "at": _c, "size": [80.0, 120.0], "billboard": True, "depthWrite": False, "alphaTest": 0.0,
+                   "gain": 1.0, "fog": True, "order": -1,
+                   "tracks": {"size": [[0, [80.0, 120.0]]] + [[round(20.0 + 3.5*m + 0.9*_k, 2), [80.0*(1.04 if m % 2 else 1.0), 120.0*(1.04 if m % 2 else 1.0)], "sine"] for m in range(1, 36)]},
+                   "why": "smoke from the power station's stack at z %d: the stacks are chimneys of a working plant, the source of the current" % _zs})
+world['plates'] = plates
 json.dump(world, open(ROOT + 'units/world.json', 'w'), indent=1)
 print('grid: pylons', len(pylons), 'poles', len(poles), 'drops', len(drops), 'shop path %.0f m' % L_shop)
 

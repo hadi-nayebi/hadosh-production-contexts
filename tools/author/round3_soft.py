@@ -119,6 +119,7 @@ for vf in ['scratch.video.json', 'video.json']:
     T['hand'] = {"family": "Lora", "weight": 500, "size": 54, "color": "#efd9ae", "align": "center", "shadow": ["rgba(16,12,24,0.65)", 22, 2], "reveal": 0, "rise": 0,
                  "why": "round 16, beat 7: lines of people's writing (a letter, a recipe, the news): the cream of people's text, printed serif at 54 px when nearest, shrinking with distance as they rise; marked texture where used"}
     v['assets']['window_frame_shop'] = {"src": "assets/world/window_frame_shop.png", "why": "act 2's one-pane shop window frame (tools/author/shop_frame.py)"}
+    v['assets']['smoke_plume'] = {"src": "assets/world/smoke_plume.png", "why": "round 19: a power station's smoke plume, drawn in code (tools/assets/smoke_plume.py)"}
     v['assets']['cloud_amber'] = {"src": "assets/world/cloud_amber.png", "why": "round 19: the token cloud's body, a volumetric cumulus rendered in Blender (tools/blender/token_cloud.py amber)"}
     v['assets']['cloud_cream'] = {"src": "assets/world/cloud_cream.png", "why": "round 19: people's text, counted: the same cumulus in cream (tools/blender/token_cloud.py cream)"}
     v['assets']['glow_cold'] = {"src": "assets/world/glow_cold.png", "why": "a soft cold-blue glow, drawn in code (round 7): a horizontal band that is brightest on the district skyline and fades upward (exponential, 16% of its height) and toward both ends; a band, not a disc, so it reads as lit haze and not as an object in the sky"}
