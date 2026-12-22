@@ -2,7 +2,7 @@
 
 This 78-second shot continues the last frame of Inside the computer. In Blender 4.3.2 open Direction-06.blend. Its ten markers run from B057 through B065 including B059.1. The START HERE text block lists word frames. The editable letters on the three drums rotate past fixed brass stops. The same thirteen tips regroup once per stop. The cruise ship is a comparison beside the map. The values illustrate a choice of measurements.
 
-The camera moves from the end-on map to the side and in to the small houseboat displacement. Its gold copy returns to the origin, then grows along that same bearing. The last camera looks down the arithmetic mean of twelve house vectors. Local horizontal and vertical offsets represent floor area and age. Pins 00 and 02 are the nearby cabin and cottage.
+The camera moves from the end-on map to the side and in to the small houseboat displacement. The houseboat tip stays in close view during one continuous turn. Only the moving copy opens the view to the distant origin. It grows in transit, maintaining its bearing while the house shafts resolve around it. The last camera looks down the arithmetic mean of twelve house vectors. Local horizontal and vertical offsets represent floor area and age. Pins 00 and 02 are the nearby cabin and cottage.
 
 | Local frame | What to inspect |
 |---|---|
@@ -13,7 +13,7 @@ The camera moves from the end-on map to the side and in to the small houseboat d
 | 1280 | Four directions of use |
 | 1550 | Small step from the mean |
 | 1685 | Copy in transit |
-| 1800 | Extension from the origin |
+| 1800 | Growth during the return |
 | 1950 | House and houseboat |
 | 2320 | Local map of homes |
 
