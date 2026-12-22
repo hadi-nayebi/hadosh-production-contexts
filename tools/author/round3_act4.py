@@ -271,7 +271,15 @@ _y17b_out = label_out([XY(2017), RIVER_Y, 0.0], 60, _cs.resolve("@along.twenty")
 kids.append({"type": "pin", "id": "y17b", "at3d": [XY(2017), RIVER_Y, 0.0], "in": {"at": "@along.twenty", "dur": "std", "preset": "fade"}, "out": {"at": _y17b_out if isinstance(_y17b_out, float) and _y17b_out < _cs.resolve("@along:end+0.2") else "@along:end+0.2", "dur": "std"},
              "pinned": [{"type": "text", "tier": "source", "at": [0, 70], "text": "2017", "style": {"align": "center"}, "backing": "rgba(6,8,14,0.6)"}],
              "why": "round 18: the camera was at the river's head for the jobs, so 2017 had left the frame; it is dated again as 'twenty seventeen' is said and the whole line is back in the frame"})
-kids.append({"type": "pin", "id": "y26", "at3d": [X26, RIVER_Y, 0.0], "in": {"at": "@along.today", "dur": "std", "preset": "fade"}, "out": {"at": "@along:end+0.2", "dur": "std"},
+def _out_bottom(q, t_in, t_end, fade=0.95):   # round 19 third review (2:12.3: "today" left through the bottom edge at full opacity): gone before its lower edge reaches title-safe
+    t = t_in
+    while t < t_end:
+        _x, y = _proj(_P(t), _T(t), q)
+        if y + 70 + 30 > 1080 - 54 - 4: return round(max(t_in + 1.2, t - fade), 3)
+        t += 1/30
+    return t_end
+_y26_out = "@along:end-2.05"   # measured on the final camera (round19_layer rises to the cloud from here; tools-scratch/proj.py): its lower edge reaches title-safe at 132.13 s, so it starts its 0.9 s exit at 131.17 s, 3.7 s after it was dated
+kids.append({"type": "pin", "id": "y26", "at3d": [X26, RIVER_Y, 0.0], "in": {"at": "@along.today", "dur": "std", "preset": "fade"}, "out": {"at": _y26_out, "dur": "std"},
              "pinned": [{"type": "text", "tier": "source", "at": [0, 70], "text": "today", "style": {"align": "center"}, "backing": "rgba(6,8,14,0.6)", "readUntil": "@along.intuitive"}],
              "why": "beat 36 (round 16): 'from twenty seventeen to today': the river's east end is dated as 'today' is said, under the river's head where it splits into the jobs"})
 kids += [
