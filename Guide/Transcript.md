@@ -1,13 +1,13 @@
 # Direction
 
-**Hadosh Academy · Section Zero · Cut 10**  
-Units 1–5 · 07:20.000 · 30 fps
+**Hadosh Academy · Section Zero · Cut 11**  
+Units 1–6 · 08:34.000 · 30 fps
 
 Times mark the start of each picture cue in the full film. Speech can start before or after the picture changes. The opening includes 26 frames of music before the first spoken strip.
 
-The [cue index](Cues.csv) gives the frame ranges of the picture and narration. [Word timings](Words.csv) are approximate and come from the five Blender scenes. All frames start at 1. First and last frames are inclusive, and time ranges end at the start of the following frame.
+The [cue index](Cues.csv) gives the frame ranges of the picture and narration. [Word timings](Words.csv) are approximate and come from the six Blender scenes. All frames start at 1. First and last frames are inclusive, and time ranges end at the start of the following frame.
 
-Use [locate.py](locate.py) to jump from a phrase to a scene. Run `python3 Guide/locate.py --find "what makes a boat a boat"` from the package folder. The [optional subtitle file](Direction-Cut-10.srt) follows the full film using the same word timings.
+Use [locate.py](locate.py) to jump from a phrase to a scene. Run `python3 Guide/locate.py --find "what makes a boat a boat"` from the package folder. The [optional subtitle file](Direction-Cut-11.srt) follows the full film using the same word timings.
 
 ## 1 · The workshop
 
@@ -217,3 +217,43 @@ This middle arrow is their average. Here in concept space, it stands for what ma
 
 **07:11.567 · B056**  
 Now look back down that arrow, toward the local origin. As the shafts line up, the pattern from our second photograph comes back into view.
+
+## 6 · A step toward house
+
+07:20.000–08:34.000 · [Direction-06.blend](../unit-06/Direction-06.blend)
+
+**07:20.000 · B057**  
+There's the houseboat, right beside the cutter. Close in size, in history, and in speed.
+
+**07:25.400 · B058**  
+Their shared direction can't tell them apart. One was built to be a home. The other, to patrol the coast.
+
+**07:31.300 · B059**  
+The computer can keep track of many more differences. We picked three because we can picture three dimensions at once.
+
+**07:37.900 · B059.1**  
+Let's look at a different three.
+
+**07:41.200 · B060**  
+How much a boat costs. How much it can carry. And how long people stay on board.
+
+**07:47.800 · B061**  
+Together, they give us clues about what a boat's for. You might spend a week on a cruise ship. At the end of the week, you go home.
+
+**07:56.000 · B062**  
+On a houseboat, you might already be home.
+
+**08:00.000 · B062.1**  
+Let's set those measurements aside and draw just that idea. From the tip of boatness, take one small step to the houseboat.
+
+**08:09.500 · B063**  
+Leave that step where it is. Slide a copy all the way back to the common origin.
+
+**08:15.500 · B063.1**  
+Now make it longer.
+
+**08:19.300 · B064**  
+That little step from boatness to the houseboat points in the direction of a house.
+
+**08:24.500 · B065**  
+Follow the house arrow out to its tip. There's a whole cluster of homes here. And once again, we've been following their average.
