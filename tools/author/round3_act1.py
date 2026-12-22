@@ -71,6 +71,10 @@ C4 = add(R, [-150, -70, 250]); T4 = add(R, [-60, 20, 0])    # wide, trucked righ
 C6, T6 = [580, 130, 470], [700, 170, -60]   # round 19 preview (r19/prev 19-24 s: the cream cloud the writing rises into was 1,000 px above the frame): back 500 m and level, so the city's windows (bottom, y 955-1005 px), the small cream cloud (898, 154) and the month's cloud (1361, 174) share the frame: the writing is seen rising from the windows into its cloud
 T7 = add([925, 322, -250], D); C7 = add([858, 337, -116], D)
 C7 = add(T7, mul(sub(C7, T7), 1.25))   # round 19: 25% farther (188 m), so the move in from the 570 m city view stays under 0.8 of its depth a second   # 150 m from the two cubes: the pair spans about half the frame width
+def _orbit7(deg, k):   # round 19: C7 turned deg degrees about T7 (vertical axis, toward +x) and brought to k of its distance
+    a = math.radians(deg); v = sub(C7, T7); x, z = v[0]*math.cos(a) - v[2]*math.sin(a), v[0]*math.sin(a) + v[2]*math.cos(a)
+    if x < v[0]: x, z = v[0]*math.cos(-a) - v[2]*math.sin(-a), v[0]*math.sin(-a) + v[2]*math.cos(-a)
+    return add(T7, [k*x, k*v[1], k*z])
 # Moves (Dec 14 soft rule): every move is an orbit-dolly (distance changes geometrically, so the scene's apparent speed stays even)
 # with sine easing, long enough that nothing in frame moves faster than about 0.8 of its distance per second or turns over 25 deg/s.
 # Each move starts on the word that ends the last idea and lands on the word that needs the new view.
@@ -85,7 +89,7 @@ cam_pos = [
   ["@howmuch.usable", r1(C6), "sine"],                            # round 16: tilt down to the windows during "to understand the scale, consider this", landing as "usable public text" begins, so the writing rises in a still frame
   ["@howmuch:end", r1(add(C6, [2, 0, -3])), "sine"],
   ["@tenth:end+0.6", r1(C7), "sine"],                              # round 17 (r16 review B4: the 1.2 s move on 'a tenth' was the fastest in the film): up to the two volumes over the whole of "That's about a tenth of Google's monthly volume" (2.7 s)
-  ["@again.again#2:end", r1(add(C7, [10, 5, -8])), "sine"],     # round 17 (B4: 29-34 s read as frozen): a slow drift around the two volumes through 'Let me say that again' and the ten steps, so the parallax keeps the hold alive
+  ["@again.again#2:end", r1(_orbit7(12, 0.85)), "sine"],     # round 19 full render (stillness check: 29.9-32.2 s showed no visible change; the old 14 m drift over 11 s was 0.8% of the distance a second): an orbit of 12 degrees about the two volumes and 15% nearer, about 2.3% of the distance a second, so the city below slides under them (parallax) the whole hold; earlier: round 17 (B4: 29-34 s read as frozen)
 ]
 cam_tgt = [   # round 19 preview (r19/prev 4.5 s: the number formed above the frame's top while the look was still under the cloud): the look rises to the cloud's middle as "quadrillion" is said, so the number forms in the frame
   [0, r1(add(R, [-22, -62, 30]))], ["@hook.three", r1(add(R, [-22, -70, 32])), "sine"], ["@hook.quadrillion+0.6", r1(add(R, [-14, 0, 22])), "sine"], ["@hook:end", r1(T2), "sine"], ["@token.token", r1(T2)],
