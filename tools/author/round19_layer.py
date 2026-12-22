@@ -186,7 +186,9 @@ RN_P, RN_T = [850.0, 330.0, 600.0], [650.0, 160.0, -150.0]      # round 19 revie
 # (round 19: the south wide of both eras, WIDE_P/WIDE_T, is replaced by the west view below)
 key(P_, "@power.electron+0.8", ST_P, "glide", "dolly", [784.3, 6.0, -20.5]); key(G_, "@power.electron+0.8", ST_T, "sine")
 _ta, _tb = a2, T("@power.electron+0.8"); key(G_, round(_ta + 0.45*(_tb - _ta), 3), [784.3, 6.0, -20.5], "sine")   # the look stays on the shop until the camera is back, then turns west along the street
-key(P_, "@stream.intelligence:end+1.0", RN_P, "sine")   # round 19: a straight climb (an orbit-dolly about the roof dipped into the block south of the avenue), landing 1 s after the line so it keeps under 1 of its depth a second; key(G_, "@stream.intelligence:end+1.0", RN_T, "sine")   # round 19: lands after the line (the turn up to the cloud took 40 degrees a second when it landed on "intelligence")
+key(P_, "@stream.intelligence:end+1.0", RN_P, "sine")   # round 19: a straight climb (an orbit-dolly about the roof dipped into the block south of the avenue), landing 1 s after the line so it keeps under 1 of its depth a second
+key(G_, "@stream.intelligence:end+1.0", RN_T, "sine")   # round 19: lands after the line (the turn up to the cloud took 40 degrees a second when it landed on "intelligence")
+key(G_, "@humanity.machines", RN_T, "sine")   # round 19 review B3: the look stays on the cloud and its rain through "And so humanity, with its machines" while the camera starts west, so the cloud is seen whole for about 2 s before the flight turns away
 # round 19 review B8 (1:10-1:22: the plant was a white smudge cut by the left edge, no pylon readable, and the wide stood near-still for 8 s with
 # 40% empty haze): on 'And so humanity ... at this scale' the camera flies west over the whole city, turning to look east, and lands on
 # 'physical power' west of the old district, 650 m from the power station: the plant's four stacks stand large on the left (about 265 px),
