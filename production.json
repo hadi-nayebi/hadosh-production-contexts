@@ -1,6 +1,6 @@
 {
-  "edition": "Direction • Units 01–06 • Cut 11",
-  "timeline": "Direction-Cut-11.blend",
+  "edition": "Direction • Units 01–06 • Cut 12",
+  "timeline": "Direction-Cut-12.blend",
   "fps": 30,
   "units": [
     {
@@ -69,14 +69,14 @@
     {
       "number": 6,
       "scene": "unit-06/Direction-06.blend",
-      "frames": 2220,
-      "cues": 12,
-      "title": "A step toward house",
-      "owner_title": "A step toward house",
-      "stem": "Direction-Unit-06-Cut-11",
+      "frames": 2340,
+      "cues": 10,
+      "title": "Three at a time",
+      "owner_title": "Three at a time",
+      "stem": "Direction-Unit-06-Cut-12",
       "renderer": "export",
       "script": "unit-06/export.py",
-      "chapter": "A step from boatness to house"
+      "chapter": "Three at a time · boats by purpose"
     }
   ],
   "mix": [
@@ -94,11 +94,11 @@
     "Audio/Mix-12.flac",
     "Audio/Mix-13.flac"
   ],
-  "pcm_sha256": "4a73f26fd7e8e9a05266e3dc021e9a98ea36dbbb6fb3aae4a964af6293890cf1",
-  "film_sha256": "00102406add197eaf08e76491071f9409b88e9c01dbbf66a8fe2d9b0aa0a6195",
+  "pcm_sha256": "599c48e307c445a60a0618a861619439c5526a835b5026b180970495510226e0",
+  "film_sha256": "289502271a10c32d1b5f78f548b57b93cc9237fc489c1ad6a33ba79dad70c59c",
   "sample_rate": 48000,
-  "cut": "11",
-  "movie": "Direction-Units-01-06-Cut-11.mp4",
+  "cut": "12",
+  "movie": "Direction-Units-01-06-Cut-12.mp4",
   "mix_frames": [
     1290,
     1391,
@@ -111,12 +111,12 @@
     1068,
     1068,
     939,
-    1110,
-    1110
+    1170,
+    1170
   ],
   "extra_chapters": {
     "05  B055": "What makes a boat a boat?"
   },
-  "description": "How can a language model turn words into numbers? We follow thirteen boats from a workshop into concept space. One little step from the tip of boatness takes us to a whole neighborhood of homes.",
+  "description": "How can a language model turn words into numbers? We follow thirteen boats from a workshop into concept space. When we change three measurements, the boats regroup by what they do. The houseboat leads us to a cluster of homes.",
   "prefix_sha256": "21dbe55f141600c7950c322851bfb049bf08ed3faa93798649dcf29e67ffba72"
 }

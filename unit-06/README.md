@@ -1,20 +1,21 @@
 # A step toward house
 
-This 74-second shot continues the end of Inside the computer. Open Direction-06.blend in Blender 4.3.2. The twelve timeline markers run from B057 to B065. The text block START HERE lists the local word frames. All twelve homes, the two boats, the cruise ship, pointers, measurement windows and 35 mm camera are editable.
+This 78-second shot continues the last frame of Inside the computer. In Blender 4.3.2 open Direction-06.blend. Its ten markers run from B057 through B065 including B059.1. The START HERE text block lists word frames. The editable letters on the three drums rotate past fixed brass stops. The same thirteen tips regroup once per stop. The cruise ship is a comparison beside the map. The values illustrate a choice of measurements.
 
-The close tips begin on the same lines as the last picture in Unit 5. The three windows change one at a time. Their illustrative readings suggest what a boat might be used for. The cruise ship is a comparison beside the map. The thirteen boat tips still define the mean. The camera arcs around the mint tip. In the side view, the short ivory step goes from the mean to the houseboat. Its gold copy slides to the common origin, settles, then grows in the same direction. A second camera move reveals twelve homes around their average.
+The camera moves from the end-on map to the side and in to the small houseboat displacement. Its gold copy returns to the origin, then grows along that same bearing. The last camera looks down the arithmetic mean of twelve house vectors. Local horizontal and vertical offsets represent floor area and age. Pins 00 and 02 are the nearby cabin and cottage.
 
 | Local frame | What to inspect |
 |---|---|
-| 1 | Incoming camera and fleet |
-| 266 | Houseboat cabin, cutter and three measurements |
-| 685 | Price and the separation of two tips |
-| 1150 | A home aboard |
-| 1450 | Original step at the tip of boatness |
-| 1600 | Two copies of the same displacement |
-| 1710 | Length change after arrival |
-| 1900 | House and houseboat in the same view |
-| 2190 | Twelve individual house directions |
+| 1 | Incoming fleet |
+| 266 | Houseboat and cutter |
+| 674 | Three rolling drums |
+| 750, 800, 851 | Price, capacity and time aboard lock in turn |
+| 1280 | Four directions of use |
+| 1550 | Small step from the mean |
+| 1685 | Copy in transit |
+| 1800 | Extension from the origin |
+| 1950 | House and houseboat |
+| 2320 | Local map of homes |
 
 From the extracted project root, check the scene or render the comparison with sound.
 

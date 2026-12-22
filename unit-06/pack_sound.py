@@ -53,10 +53,10 @@ def add_sound(sc, folder):
     sc.render.filepath='//exports/Direction-Unit-06-'
     guide=next((t for t in bpy.data.texts if t.name.startswith('START HERE')),None)
     if guide:
-        guide.write('\nSOUND\nIn the Video Sequencer, press Home to see all tracks. Channel 1 carries music. Channel 2 carries twelve separate voice cues. The audio travels inside this file.\n')
+        guide.write('\nSOUND\nIn the Video Sequencer, press Home to see all tracks. Channel 1 carries music. Channel 2 carries ten separate voice cues. The audio travels inside this file.\n')
         guide.cursor_set(0,character=0)
     bpy.ops.file.pack_all()
-    assert len(bpy.data.sounds)==13
+    assert len(bpy.data.sounds)==11
     for snd in bpy.data.sounds:
         assert snd.packed_file and snd.packed_file.size>44
         snd.filepath='//stems/'+Path(snd.filepath).name
@@ -73,13 +73,13 @@ def main():
     add_sound(sc,root)
     bpy.context.preferences.filepaths.save_version=0
     bpy.ops.wm.save_as_mainfile(filepath=str(target),compress=True,relative_remap=False)
-    print('PACKED',target.name,'frames',sc.frame_end,'stereo music plus twelve speech strips')
+    print('PACKED',target.name,'frames',sc.frame_end,'stereo music plus ten speech strips')
     if os.environ.get('MIXCHECK'):
         path=Path(os.environ['MIXCHECK']).resolve()
         path.parent.mkdir(parents=True,exist_ok=True)
         if path.exists():raise FileExistsError(path)
         bpy.ops.wm.open_mainfile(filepath=str(target))
-        assert len(bpy.data.sounds)==13 and all(s.packed_file for s in bpy.data.sounds)
+        assert len(bpy.data.sounds)==11 and all(s.packed_file for s in bpy.data.sounds)
         bpy.ops.sound.mixdown(filepath=str(path),container='WAV',codec='PCM',format='S24',accuracy=800,mixrate=48000,channels='STEREO',split_channels=False)
         # Blender can append the remainder of the last mixer buffer even when its
         # strip is silent. Keep exactly the frame range for the verification WAV.

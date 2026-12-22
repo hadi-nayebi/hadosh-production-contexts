@@ -13,3 +13,7 @@ Video review links use the matching Google Drive uploads. Source links pin a spe
 ## Adding a unit
 
 Edit the working production.json once. Derive scene order, frame offsets, chapter times, render choices and mix boundaries through production.load(). Never copy a list of units into Python. The private Source folder carries a generated copy of that manifest. Run the extension test and deliver.py as described in BUILD.md. A changed unit requires a clean rebuild of the matching packages and successful verification against the actual cumulative MP4. Keep the approved revision available. Verify the exact Git tree and the downloaded package before advancing.
+
+## Narration continuity
+
+Treat each scene’s approved.json as a verbatim lock. Compare cue order, spoken words, guide, subtitles and timing to it before rendering. Keep visual directions and holds separate from speech. Use the picture to clarify a passage first. Require explicit author approval of a specific text change before editing a locked line or its reference. Keep a copy of the earlier version. Check the next unit’s first discovery before setting the outgoing camera and geometry.

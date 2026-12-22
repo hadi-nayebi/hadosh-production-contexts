@@ -29,6 +29,12 @@ def verify(film=None):
         check(key in entries,'Untracked file '+key)
     rows=list(csv.DictReader((P/'Guide/Cues.csv').open(encoding='utf-8-sig')))
     check_rows(spec,rows)
+    for u in spec['units']:
+        lock=(P/u['scene']).parent/'approved.json'
+        if lock.exists() or u['number']==6 and 'unit-06/approved.json' in entries:
+            expected=list(json.loads(lock.read_text()).items())
+            actual=[(r['Cue'],r['Words']) for r in rows if int(r['Unit'])==u['number']]
+            check(actual==expected,'Narration differs from approved text in '+u['scene'])
     from render import FRAMES, UNITS, LENGTHS, AUDIO, scene
     check(UNITS==spec["units"] and FRAMES==spec["frames"] and list(AUDIO)==spec["mix_frames"]
           and list(LENGTHS)==[u["frames"] for u in UNITS]
