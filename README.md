@@ -43,3 +43,5 @@ The stereo track in Audio comes from the finished cut. Each FLAC segment begins 
 ## Credits
 
 Section Zero by Hadi Nayebi, Hadosh Academy. The story and picture adaptation follow [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Font licenses accompany the fonts. The teaching-material license does not grant rights to clone the speaker’s voice or redistribute isolated recordings.
+
+For short previews across a cut, run `python3 test_join.py` to check frame order, timing and stereo duration with unequal clip lengths.
