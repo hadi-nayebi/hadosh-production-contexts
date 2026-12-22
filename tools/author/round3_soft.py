@@ -150,3 +150,47 @@ for vf in ['scratch.video.json', 'video.json']:
     v['style']['soft'] = {"doc": "plan/SOFT.md", "why": "Hadi (Dec 14): the cuts read sharp; the series is soft. Light, colour, motes, type and timing are set in one place: tools/author/round3_soft.py writes them with their reasons."}
     json.dump(v, open(ROOT + vf, 'w'), indent=1, ensure_ascii=False)
 print('soft layer applied')
+
+# ---------------- round 19 review (B4 1:22.57 and B7 2:14.0): no step changes left over from the old cuts ----------------
+# The acts' cuts are gone (one continuous camera), but the looks that hid them still stepped in one frame at the old cut times: at 1:22.55
+# the haze jumped to 19 times its density, the exposure dipped to 0.6 and flashed to 1.29, the vignette and the softening stepped and the
+# act 3 river switched on (the review read it as a hard cut); at 2:13.97 the exposure and vignette stepped again and the lit 'jobs' windows
+# went off in one frame. Each is now either removed (it existed only to hide a cut) or eased over at least 1.2 s.
+import sys as _sys
+_sys.path.insert(0, ROOT + 'tools/author'); import camsim as _cs
+W = json.load(open(ROOT + 'units/world.json'))
+_R = lambda x: _cs.resolve(x) if isinstance(x, str) else x
+_C3, _C4 = _R("@minds:end+0.85"), _R("@along:end+0.75")
+def _near(k, t, w=0.05): return abs(_R(k[0]) - t) < w
+W['fog']['density'] = [k for k in W['fog']['density'] if not _near(k, _C3)]
+W['fog']['density_r19_why'] = "round 19 review B4: the haze no longer thickens at 1:22.55 (it hid a cut that no longer exists); it goes from the wide's thin haze to the street's on the way down"
+g = W['grade']
+g['vignette'] = [k for k in g['vignette'] if not (_C3 - 0.1 < _R(k[0]) < _C3 + 2.0 or _C4 - 0.1 < _R(k[0]) < _C4 + 2.3)]
+g['exposure'] = [k for k in g['exposure'] if not (_C3 - 0.6 < _R(k[0]) < _C3 + 1.3 or _C4 - 0.1 < _R(k[0]) < _C4 + 2.3)]
+g['r19_why'] = "round 19 review B4/B7: the exposure dip-and-flash and the vignette pulse at the old cuts (1:22.55, 2:13.97) are removed: with no cut there is nothing to hide"
+# (the softening's step at 1:22.55 is eased where it is written, tools/author/round14_city.py, round 19 review B4)
+bl = W['bloom']['strength']
+for i, k in enumerate(bl):
+    if len(k) > 2 and k[2] == 'hold':
+        t = _R(k[0]); bl[i] = [round(t, 3), k[1], "inout"]; bl.insert(i, [round(t - 1.2, 3), bl[i - 1][1]]); break
+W['bloom']['r19_why'] = "round 19 review: the bloom rises over 1.2 s at 2:00 instead of in one frame"
+for p in W['populations']:
+    if p['id'] == 'river':
+        p['gain'] = [k for k in p['gain'] if not (len(k) > 2 and k[2] == 'hold')]
+        for k in p['gain']:
+            if k[0] == "@begin.motion:end": k[2] = "inout"
+        p['gain_r19_why'] = "round 19 review B4: the river fades in from 1:22.55 to its street level (0.4) by the end of 'How did it begin?' (it switched on at 0.85 in one frame at the old cut)"
+    if p['id'] == 'jobs':
+        p['gain'] = [k for k in p['gain'] if _R(k[0]) < _C4] + [["@along:end+2.75", 0.55, "inout"]]
+        p['gain_r19_why'] = "round 19 review B7 (2:14.0: the lit windows went off in one frame, timed for a cut that no longer exists): they stay lit as the camera rises to the cloud, easing to 0.55 over 2 s; the city keeps working"
+for p in W['populations']:
+    if p['id'] in ('era_old', 'era_new'):
+        p["gain"] = [k for k in p["gain"] if _R(k[0]) < _C3 - 0.9] + [["@minds:end", 0.9], ["@minds:end+1.8", 0, "inout"]]
+        p['gain_r19_why'] = "round 19 review: the two eras' lit districts went off in one frame at 1:22.5 (timed for the old cut); they fade over 1.8 s as the camera leaves the wide"
+    if p['id'] == 'electron':
+        p['gain'] = [k for k in p['gain'] if _R(k[0]) <= _R("@minds:end")] + [["@minds:end+2.0", 0.3, "inout"], ["@begin.Need:end", 0.0, "inout"]]
+        p['gain_r19_why'] = ("round 19 review B6 (1:59-2:05: the token thread from the 2017 window came down through the white current on the avenue's wire, and "
+                             "the river's far lanes met it at the right edge): the current's part of the story ends with the wide of both eras, so it fades from "
+                             "the wires on the way back to 2017 (gone as the room is reached); the river of act 3 and 4 is then the only stream on the avenue")
+json.dump(W, open(ROOT + 'units/world.json', 'w'), indent=1)
+print('round 19: steps at the old cuts removed')

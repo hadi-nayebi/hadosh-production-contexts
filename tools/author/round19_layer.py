@@ -19,7 +19,7 @@ while t < 200:
     k = 1 + 0.015*math.sin(2*math.pi*t/7.0); breath.append([round(t, 2), [round(CW*k, 1), round(CH*k, 1)], "sine"]); t += 3.5
 plates.append({"id": "cloud", "asset": "cloud_amber", "at": r1(R), "size": [CW, CH], "billboard": True, "depthWrite": False, "alphaTest": 0.0, "gain": 1.05, "fog": False, "order": -2,
   "tracks": {"size": breath},
-  "opacity": [[0, 0.5], ["@hook.three", 0.5], ["@hook.quadrillion", 1.0, "inout"], ["@growth.Its", 1.0], ["@growth.monthly:end", 0.12, "inout"], ["@growth.grew+1.7", 0.12],
+  "opacity": [[0, 0.5], ["@hook.three", 0.5], ["@hook.quadrillion", 1.0, "inout"], ["@growth.Its-0.5", 1.0], ["@growth.monthly:end+0.5", 0.12, "inout"], ["@growth.grew+1.7", 0.12],
               ["@growth.times:end", 1.0, "inout"], ["@tenth", 1.0], ["@tenth.tenth+0.6", 0.18, "inout"], ["@where.And", 0.18], ["@where.And+1.2", 1.0, "inout"]],
   "why": "round 19 (Hadi, Dec 21: the source of tokens is a literal cloud in the sky): the month's tokens are a cloud over the east district; this is its soft body (a volumetric cumulus rendered in Blender, tools/blender/token_cloud.py), 260 m wide, its flat base 55 m under its centre; it always faces the camera (a cloud has no sides) and breathes slowly",
   "opacity_why": "dim before it is named; lights on 'quadrillion' as its motes do; on 'Its monthly processing' it fades to where it stood two years before (May 2024's cloud then grows into it); while the month is a cube it is a faint haze; it fills again as the cube loosens back into it, before it rains"})
@@ -165,7 +165,11 @@ drop(P_, T("@again.The") - 0.01, T("@search.back+0.1") + 0.01); drop(G_, T("@aga
 key(P_, "@again.The", _pA, "sine"); key(G_, "@again.The", _gA, "sine")
 # the look reaches the first window 60% of the way through the descent, while the camera is still far from it, so the view turns while
 # turning is slow (a turn's rate is the look's speed over its distance), and the last part is a straight dolly in
-_ta, _tb = T("@again.The"), T("@search.back+0.3"); key(G_, round(_ta + 0.6*(_tb - _ta), 3), [765.7, 6.0, -20.5], "sine")
+# round 19 review (0:38-0:43: 'every token of it goes to work' showed an empty dive to a grey wall; the rain fell above the frame): the look
+# follows the rain down: it is on the shops' rain under the cloud as 'every token' is said, on its lower stretch over the roof as 'work'
+# is said, and reaches the first window as the first tokens arrive ('a search')
+key(G_, "@where.every", [775.0, 95.0, -40.0], "sine"); key(G_, "@where.work", [769.0, 26.0, -21.0], "sine")
+key(P_, "@where.every", [776.0, 55.0, 45.0], "sine"); key(P_, "@where.work", [768.0, 18.0, 5.0], "sine")   # the camera comes down with the rain (85 m south of it, then 45 m, above the street), so the falling streams stay in the frame over the roofline
 key(P_, "@search.back+0.3", [765.7, 6.35, -12.0], "sine", "dolly", [765.7, 6.0, -20.5]); key(G_, "@search.back+0.3", [765.7, 6.0, -20.5], "sine")
 # (the act's own key at "@search.back+0.1" is a dolly about the first window: from the last act 1 key it carries the camera down in one arc)
 # 2. act 2: from the last shop, back up the rain and out to the thesis wide (replaces the 1:06 swing and its fly-back)
@@ -178,27 +182,37 @@ drop(P_, a2 + 0.01, b2 + 2.0); drop(G_, a2 + 0.01, b2 + 2.0)
 # stream' it has risen so the cloud's base and its rain onto the roofs share the frame with the street's wires; on 'And so humanity' it
 # goes on out to the whole city, the plant on the left and the cloud on the right, and drifts slowly across it while the two eras are named
 ST_P, ST_T = [775.0, 30.0, 15.0], [775.0, 11.0, -22.0]          # round 19 full render (63-65 s: the old place, south of the avenue, was inside a block): over the avenue, 37 m out, looking straight at the shop building: the pole line runs across the frame in front of it, the current flowing in from the left (the plant) and down each drop into a shop; no turn from the window
-RN_P, RN_T = [620.0, 210.0, 460.0], [850.0, 125.0, -80.0]      # risen: the cloud's base at the top, the street and its wires at the bottom
-WIDE_P, WIDE_T = [235.0, 535.0, 1475.0], [250.0, 110.0, -250.0]   # round 19 full render (71-82 s: the cloud sat in the top-right corner, its edge at 1914 px, cut off at 71 s by the drift): 10 m east and 15% farther, so the plant (stacks) and the whole cloud sit inside title-safe through the whole drift
+RN_P, RN_T = [850.0, 330.0, 600.0], [650.0, 160.0, -150.0]      # round 19 review B3 (1:04-1:07: the rain ran through both screen captions at the top left, and fell from a cloud still above the frame): risen and swung east, so the whole cloud (x 1140-1740 px, top 65 px), its rain onto the roofs and the street's wire share the right two thirds of the frame, and the captions' corner holds only city (searched by projection: tools-scratch rn_search)
+# (round 19: the south wide of both eras, WIDE_P/WIDE_T, is replaced by the west view below)
 key(P_, "@power.electron+0.8", ST_P, "glide", "dolly", [784.3, 6.0, -20.5]); key(G_, "@power.electron+0.8", ST_T, "sine")
 _ta, _tb = a2, T("@power.electron+0.8"); key(G_, round(_ta + 0.45*(_tb - _ta), 3), [784.3, 6.0, -20.5], "sine")   # the look stays on the shop until the camera is back, then turns west along the street
-key(P_, "@stream.intelligence:end+0.3", RN_P, "sine"); key(G_, "@stream.intelligence:end+0.3", RN_T, "sine")   # round 19: lands after the line (the turn up to the cloud took 40 degrees a second when it landed on "intelligence")
-key(P_, "@humanity:end", WIDE_P, "sine"); key(G_, "@humanity:end", WIDE_T, "sine")
-def orbit(deg, dr):   # WIDE_P turned deg degrees about the wide's target (vertical axis), dr metres nearer
-    a = math.radians(deg); v = [WIDE_P[0] - WIDE_T[0], WIDE_P[2] - WIDE_T[2]]; L = math.hypot(*v); k = (L - dr)/L
-    return [WIDE_T[0] + k*(v[0]*math.cos(a) - v[1]*math.sin(a)), WIDE_P[1] - dr*0.3, WIDE_T[2] + k*(v[0]*math.sin(a) + v[1]*math.cos(a))]
-# round 19 second preview (r19/prev2 68-77 s: a 60 m push over 1.5 km read as a still frame for 4 s): one slow orbit about the city's
-# middle, 12 degrees toward the west over 'Think about it' and the industrial line, easing back 100 m, so the near blocks slide past the far ones
-# (parallax) the whole time, and the plant and the cloud stay in the frame
-key(P_, "@think:end", orbit(4, -30), "sine"); key(G_, "@think:end", WIDE_T, "sine")
-key(P_, "@minds.physical:end", orbit(8, -65), "sine"); key(G_, "@minds.physical:end", WIDE_T, "sine")
-key(P_, "@minds:end", orbit(12, -100), "sine"); key(G_, "@minds:end", WIDE_T, "sine")
+key(P_, "@stream.intelligence:end+1.0", RN_P, "sine")   # round 19: a straight climb (an orbit-dolly about the roof dipped into the block south of the avenue), landing 1 s after the line so it keeps under 1 of its depth a second; key(G_, "@stream.intelligence:end+1.0", RN_T, "sine")   # round 19: lands after the line (the turn up to the cloud took 40 degrees a second when it landed on "intelligence")
+# round 19 review B8 (1:10-1:22: the plant was a white smudge cut by the left edge, no pylon readable, and the wide stood near-still for 8 s with
+# 40% empty haze): on 'And so humanity ... at this scale' the camera flies west over the whole city, turning to look east, and lands on
+# 'physical power' west of the old district, 650 m from the power station: the plant's four stacks stand large on the left (about 265 px),
+# its line runs east into the city, the 2017 window sits right of centre and the cloud raining on today's city stands far off on the right
+# (fully in frame): the industrial past in front, the cognitive era ahead, the film's left-to-right time line in one frame. It then pushes
+# in slowly through 'cognitive power'. (searched by projection: tools-scratch frame_search; the window's place is where act 3 goes next)
+WEST_P, WEST_T = [-1300.0, 400.0, 300.0], [-200.0, 60.0, -300.0]
+key(P_, "@minds.physical:end", WEST_P, "sine"); key(G_, "@minds.physical:end", WEST_T, "sine")
+key(P_, "@minds:end", add(WEST_P, [(WEST_T[i] - WEST_P[i])*0.15 for i in range(3)]), "sine"); key(G_, "@minds:end", WEST_T, "sine")
 # 3. act 2 to act 3: from the wide, one orbit-dolly about the 2017 paper, west along the avenue (the trail back), down and through the 2017
 #    window into the study, landing as the paper's title is said (was a cut to an aerial at 2019)
 drop(P_, T("@minds:end") + 0.01, T("@begin.Need:end") - 0.01); drop(G_, T("@minds:end") + 0.01, T("@begin.Need:end") + 0.01)
 key(G_, "@begin.Need:end+0.5", [-299.644, 5.718, -29.5], "sine")
+# (round 19: from the west view the act's own landing key, an orbit-dolly about the paper, swings the camera round from west to south as it closes in, so it comes in through the window square on)
 _ta, _tb = T("@minds:end"), T("@begin.Need:end+0.5"); key(G_, round(_ta + 0.6*(_tb - _ta), 3), [-299.644, 5.718, -29.5], "sine")   # the look is on the paper by 60% of the move, while the camera is still far
 # 4. act 3 to act 4: the act's back-out from the desk through the window (named:end -> named:end+4.3) continues up and east over the river
+# round 19 review B5 (1:56.70: backing out, the camera crossed the glass 2.7 m east of the window's middle, so the wall beside the
+# window swept across half the frame in one frame): it now crosses the glass at x -298.3, 1 m inside the opening's east edge,
+# then on out and up as before
+_tw = T("@named:end"); _tb4 = T("@named:end+4.3"); _P4, _G4, _ = camsim.camera(world)
+_tc = None; _tt = _tw
+while _tt < _tb4:
+    if _P4(_tt)[2] >= -17.5: _tc = _tt; break
+    _tt += 1/120
+if _tc is not None:   # a key 3 m outside the glass, on a straight line from the desk view that crosses the glass at x -298.3 (the opening is x -302.7 to -297.3), so the path bends only 45 degrees there and is passed through at speed
+    key(P_, round(_tc, 3), [-299.5, 6.8, -17.5], "sine")
 drop(P_, T("@named:end+4.3") + 0.01, 1e9); drop(G_, T("@named:end+4.3") + 0.01, 1e9)
 key(P_, "@along.intuitive", [-60.0, 300.0, 380.0], "sine", "dolly"); key(G_, "@along.intuitive", [160.0, 9.0, -60.0], "sine")   # round 19: sine, not glide (the glide front-loaded the climb: 1.04 of its depth a second at 114.6 s)
 # 5. the end: up into the cloud's base, where one token falls out of it toward the camera (was a cut back to the sky)
