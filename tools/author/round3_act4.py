@@ -278,9 +278,10 @@ def _out_bottom(q, t_in, t_end, fade=0.95):   # round 19 third review (2:12.3: "
         if y + 70 + 30 > 1080 - 54 - 4: return round(max(t_in + 1.2, t - fade), 3)
         t += 1/30
     return t_end
-_y26_out = "@along:end-2.05"   # measured on the final camera (round19_layer rises to the cloud from here; tools-scratch/proj.py): its lower edge reaches title-safe at 132.13 s, so it starts its 0.9 s exit at 131.17 s, 3.7 s after it was dated
-kids.append({"type": "pin", "id": "y26", "at3d": [X26, RIVER_Y, 0.0], "in": {"at": "@along.today", "dur": "std", "preset": "fade"}, "out": {"at": _y26_out, "dur": "std"},
-             "pinned": [{"type": "text", "tier": "source", "at": [0, 70], "text": "today", "style": {"align": "center"}, "backing": "rgba(6,8,14,0.6)", "readUntil": "@along.intuitive"}],
+_y26_out = "@along:end-1.62"   # measured on the final camera (round19_layer rises to the cloud from here; tools-scratch/proj.py): its lower edge reaches title-safe at 132.13 s, so it starts a 0.5 s exit at 131.6 s
+_y26_in = "@along:end-3.55"   # round 19 fourth review (2:09.0-2:09.6: "today" slid in through the right edge, clipped): the river's head is right of the frame when "today" is said (127.5 s) and comes in with the rise; measured on the final camera, the label is wholly inside title-safe from 129.66 s, so it fades in then, holds while the head crosses the frame, and leaves before the bottom edge
+kids.append({"type": "pin", "id": "y26", "at3d": [X26, RIVER_Y, 0.0], "in": {"at": _y26_in, "dur": "quick", "preset": "fade"}, "out": {"at": _y26_out, "dur": "quick"},
+             "pinned": [{"type": "text", "tier": "source", "at": [0, 70], "text": "today", "style": {"align": "center"}, "backing": "rgba(6,8,14,0.6)"}],
              "why": "beat 36 (round 16): 'from twenty seventeen to today': the river's east end is dated as 'today' is said, under the river's head where it splits into the jobs"})
 kids += [
   # round 9 (r8 review note 5: the three lines sat as a bullet list in the upper left over a frozen aerial for 9 s): 'Along the way'
