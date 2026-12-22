@@ -1,13 +1,13 @@
 # Direction
 
-**Hadosh Academy · Section Zero · Cut 11**  
-Units 1–6 · 08:34.000 · 30 fps
+**Hadosh Academy · Section Zero · Cut 12**  
+Units 1–6 · 08:38.000 · 30 fps
 
 Times mark the start of each picture cue in the full film. Speech can start before or after the picture changes. The opening includes 26 frames of music before the first spoken strip.
 
 The [cue index](Cues.csv) gives the frame ranges of the picture and narration. [Word timings](Words.csv) are approximate and come from the six Blender scenes. All frames start at 1. First and last frames are inclusive, and time ranges end at the start of the following frame.
 
-Use [locate.py](locate.py) to jump from a phrase to a scene. Run `python3 Guide/locate.py --find "what makes a boat a boat"` from the package folder. The [optional subtitle file](Direction-Cut-11.srt) follows the full film using the same word timings.
+Use [locate.py](locate.py) to jump from a phrase to a scene. Run `python3 Guide/locate.py --find "what makes a boat a boat"` from the package folder. The [optional subtitle file](Direction-Cut-12.srt) follows the full film using the same word timings.
 
 ## 1 · The workshop
 
@@ -220,40 +220,34 @@ Now look back down that arrow, toward the local origin. As the shafts line up, t
 
 ## 6 · A step toward house
 
-07:20.000–08:34.000 · [Direction-06.blend](../unit-06/Direction-06.blend)
+07:20.000–08:38.000 · [Direction-06.blend](../unit-06/Direction-06.blend)
 
 **07:20.000 · B057**  
-There's the houseboat, right beside the cutter. Close in size, in history, and in speed.
+Our workshop map had a limit. The houseboat and the cutter came close on size, age, and speed.
 
-**07:25.400 · B058**  
-Their shared direction can't tell them apart. One was built to be a home. The other, to patrol the coast.
+**07:25.900 · B058**  
+One was designed to be a home. The other was built to patrol. Where could we put that difference on our three axes?
 
-**07:31.300 · B059**  
-The computer can keep track of many more differences. We picked three because we can picture three dimensions at once.
+**07:33.400 · B059**  
+We could describe these boats with many more properties. We chose three because we can picture three dimensions at once.
 
-**07:37.900 · B059.1**  
-Let's look at a different three.
+**07:40.000 · B059.1**  
+So let's choose a different three.
 
-**07:41.200 · B060**  
-How much a boat costs. How much it can carry. And how long people stay on board.
+**07:44.000 · B060**  
+Try price, how much a boat can carry, and the time people spend on board. Together, they turn boats with similar uses toward similar directions.
 
-**07:47.800 · B061**  
-Together, they give us clues about what a boat's for. You might spend a week on a cruise ship. At the end of the week, you go home.
+**07:54.500 · B061**  
+Some boats carry goods. Others are built for sport or patrol. A cruise ship and a houseboat both make room for people to stay aboard.
 
-**07:56.000 · B062**  
-On a houseboat, you might already be home.
+**08:04.000 · B062**  
+Look at the houseboat. That little step from the tip of boatness sets it apart. Where does that direction come from?
 
-**08:00.000 · B062.1**  
-Let's set those measurements aside and draw just that idea. From the tip of boatness, take one small step to the houseboat.
+**08:14.000 · B063**  
+Let's take a copy of that little step back to the common origin. As the copy grows, it still points the same way.
 
-**08:09.500 · B063**  
-Leave that step where it is. Slide a copy all the way back to the common origin.
+**08:22.000 · B064**  
+That step points toward the idea of a house. It is part of what makes the houseboat a boat you can live on.
 
-**08:15.500 · B063.1**  
-Now make it longer.
-
-**08:19.300 · B064**  
-That little step from boatness to the houseboat points in the direction of a house.
-
-**08:24.500 · B065**  
-Follow the house arrow out to its tip. There's a whole cluster of homes here. And once again, we've been following their average.
+**08:29.000 · B065**  
+As we draw closer, the house arrow resolves into a cluster. The direction we followed was its average.

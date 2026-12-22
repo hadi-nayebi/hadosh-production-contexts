@@ -10,6 +10,7 @@ from models import GOLD,MINT,BLUE
 spec=load();unit,first,last=list(spans(spec))[5]
 sc=s.sc;sc['unit']=6;sc['preceding frames']=first-1;sc.frame_end=unit['frames'];sc.name='06  •  A step toward house'
 clock=read(ROOT/'clock.json');assert round(clock[-1]['end']*30)==sc.frame_end and len(clock)==unit['cues']
+assert {r["beat"]:" ".join(w["w"] for w in r["words"]) for r in clock}==read(ROOT/"approved.json")
 guide=bpy.data.texts.new('START HERE • Direction 06')
 guide.write('One camera • 30 fps • master frame '+str(first)+'\nEdit the camera, objects and color curves in the Dope Sheet.\n')
 for row in clock:
@@ -20,28 +21,19 @@ guide.cursor_set(0,character=0)
 T=d.Q5;M=d.mean;O1=d.FAR;L=d.LENGTH;HB='houseboat';CT='cutter'
 SIDE=T@Q(Y,-pi/2)
 local=lambda x,y,z:T@V((x,y,z))
-delta=local(0,-4.65,3.15)
-H=O1+delta*3.45
-axis=delta.normalized()
-endq=(SIDE@Z).rotation_difference(axis)@SIDE
 ivory='FFF0CE';cold='9FCBD6'
 # Fixed side view makes translation and positive scaling directly comparable.
 def camerat(t):
- a=1-(1-ramp(t,40.23,45.18))**2;g=ramp(t,65.14,71.69)
- 
- distance=exp(lerp(log(D4),log(52.),a))
- x=640+310*a;y=360-158*a
- xo=lerp(640,950-F*L/52,a)
- u=(640-xo)/F
- theta=math.atan(u)+math.asin(clamp((x-xo)*distance/(L*F*math.sqrt(1+u*u))))
- q=T@Q(Y,-theta)
+ a=ramp(t,44.55,46.55);g=ramp(t,69.04,75.62)
+ z=band(t,46.55,48.47,54.81,57.12)
+ distance=exp(lerp(log(D4*lerp(1.,shrink,ramp(t,24.79,25.72))),log(48.),a)-z*log(48/5.45))
+ x=640+310*a-245*z;y=360+157*a-45*z
+ q=T@Q(Z,roll*a)@Q(Y,-pi/2*a)
  target=M
  if g>0:
-  # Both projections are derived from the same 3D house tip.
   q=SIDE.slerp(endq,g)
-  x=lerp(950+(H-M).dot(SIDE@X)*F/52,640,g)
-  y=lerp(202-(H-M).dot(SIDE@Y)*F/52,360,g)
-  distance=exp(lerp(log(52),log(9.0),g))
+  x,y=lerp(950+(H-M).dot(SIDE@X)*F/48,640,g),lerp(517-(H-M).dot(SIDE@Y)*F/48,360,g)
+  distance=exp(lerp(log(48+(H-M).dot(-(SIDE@Z))),log(4.6),g))
   target=H
  camera(target+(q@Z)*distance+(q@X)*((640-x)*distance/F)+(q@Y)*((y-360)*distance/F),q,1.)
 def point(name,p,c,r,a):
@@ -58,7 +50,7 @@ def ray(name,start,end,c,w,h,a,tip=0,glow=.23):
  normal=v.normalized()
  if name.startswith('House ') and name[-1].isdigit():
   # Turn the arrowheads into the local plane when the camera looks down the shaft.
-  normal=normal.lerp((end-screen(*project(start),depth(end))).normalized(),ramp(t,67.32,71.66)).normalized()
+  normal=normal.lerp((end-screen(*project(start),depth(end))).normalized(),ramp(t,71.22,75.58)).normalized()
  f=clamp(projected/40)
  length=min(v.length*.5,px*(h*2.65+tip)*f)
  cap=end-normal*min(v.length*.1,px*tip*.9)
@@ -70,38 +62,74 @@ def note(key,word,x,y,tx,ty,h,c,a,side=1):
  edge=x-side*(tw(word,h,'roman')*.5+10)
  inkline(key+' • leader',tx,ty,edge,y,1.35,c,a*.77)
  label(key,word,'roman',x,y,h,c,a,.08)
-# Each endpoint has a different reading on three axes. Center once per projection.
-fields={'canoe':(-1.11,.19,-.72),'kayak':(-1.06,.38,-.69),'longship':(-.48,-.96,.22),'coracle':(-1.26,-.19,-.94),'runabout':(-.83,.66,-.66),'speedboat':(-.71,.83,-.74),'galleon':(.64,1.0,.66),'yacht':(.83,-.28,.93),'hovercraft':(.99,.09,-.38),'houseboat':(.20,-.91,1.12),'carrack':(.46,1.18,.76),'trireme':(-.23,1.11,.41),'cutter':(1.07,.53,-.07)}
+# Illustrative local coordinates. A reading changes along just one of three
+# fixed axes at each stop. Adjacent uses share a bearing, with different lengths.
+families=[
+ ('transport','FFBE7E',('galleon','carrack','coracle','longship')),
+ ('sport','F39BC1',('canoe','kayak','speedboat')),
+ ('patrol',BLUE,('cutter','trireme','hovercraft')),
+ ('staying aboard',MINT,('houseboat','yacht','runabout'))]
+field={k:j for j,(_,_,names) in enumerate(families) for k in names}
+# Three linear basis vectors projected into the same local space.
+basis=Matrix(((1,0,.35),(0,1,-.21),(0,0,.89)))
+pts=[ [(-276,-121),(-225,-120),(-174,-105),(-250,-81)],
+      [(-267,137),(-190,157),(-239,164)],
+      [(290,119),(194,111),(236,81)],
+      [(259,-163),(211,-75),(170,-123)] ]
 def center(dic):
  avg=sum(dic.values(),V())/len(dic)
  return {k:p-avg for k,p in dic.items()}
-purpose=center({k:local(x*.99+z*.24,y*.81-z*.17,z*.64) for k,(x,y,z) in fields.items()})
-offsets={k:local(-x*.9,y*1.25-.53*z,z*1.14) for k,(x,y,z) in fields.items()}
-offsets[HB]=delta
-bias=sum(offsets.values(),V())/12
-for k in offsets:
- if k!=HB:offsets[k]-=bias
+def mapped():
+ result={}
+ for j,(_,_,names) in enumerate(families):
+  for i,k in enumerate(names):
+   x,y=pts[j][i];z=([-47,-85,-107,-9],[-64,28,-12],[16,57,4],[91,65,118])[j][i]
+   dep=D4-z*D4/F
+   result[k]=local(x*dep/F,-y*dep/F,z*D4/F)
+ return center(result)
+purpose=mapped()
+shrink=.73
+delta=purpose[HB]*shrink
+# The viewing plane contains the displacement and the boat mean.
+v=T.inverted()@delta
+roll=-math.atan2(v.x,v.y)
+SIDE=T@Q(Z,roll)@Q(Y,-pi/2)
+factor=10./shrink
+H=O1+delta*factor
+axis=delta.normalized()
+endq=(SIDE@Z).rotation_difference(axis)@SIDE
+print('spatial',T.inverted()@delta,H-O1,L,flush=True)
+# The first two changes leave a third reading still available to change.
+basis_inv=basis.inverted()
+locks=(24.79,26.56,28.16)
+def regroup(k,t):
+ v0=basis_inv@(T.inverted()@(d.tips[k]-M))
+ v1=basis_inv@(T.inverted()@purpose[k])
+ for j,stop in enumerate(locks):
+  v0[j]=lerp(v0[j],v1[j],ramp(t,stop,stop+[.93,.86,1.49][j]))
+ return M+(T@(basis@v0))*lerp(1.,shrink,ramp(t,24.79,25.72))
 def fleet(t):
  s.layer='01  /  Fleet • thirteen tips'
- front=1-ramp(t,40.4,45.1); alpha=1-ramp(t,65.35,67.3)
+ front=1-ramp(t,44.7,48.4); alpha=1-ramp(t,69.23,71.16)
  if alpha<=.001:return {}
  positions={}
  for i,k in enumerate(d.names):
-  # Keep every tip. The three changes come to rest in the spoken order.
-  p=d.tips[k];v=T.inverted()@(p-M);v2=T.inverted()@purpose[k]
-  for j,at in enumerate([21.67,23.52,25.31]):
-   v[j]=lerp(v[j],v2[j],ramp(t,at+.009*i,at+1.37+.009*i))
-  p=(M+T@v).lerp(M+offsets[k],ramp(t,41.02,44.64))
+  p=regroup(k,t)
   positions[k]=project(p);pix=depth(p)/F
-  a=1-.79*band(t,.54,1.57,11.26,13.55)-.75*band(t,30.6,32,40.1,42.6)
-  if k==HB:a=1
-  if k==CT:a=1-.8*band(t,30.6,32,40.1,42.6)
-  emphasis=(band(t,.36 if k==HB else 1.36,1 if k==HB else 2.04,11.57,13.8) if k in (HB,CT) else 0)
-  if k==HB:emphasis+=ramp(t,21.6,22.5)
-  if k==CT:emphasis+=band(t,21.73,22.25,30.02,31.13)
-  if k in ('canoe','kayak','carrack','galleon'):emphasis+=pulse(t,28.65
-  if k in ('canoe','kayak') else 29.96,1.14)
-  c=d.HUES[k]
+  g=field[k];group_ink=families[g][1]
+  a=1-.78*band(t,1.4,2.33,12.58,14.35)
+  focus=band(t,1.58 if k==HB else 2.28,2.07 if k==HB else 2.91,12.56,14.58)
+  if k in (HB,CT):a=1.
+  else:focus=0
+  emphasis=focus
+  if k in (HB,CT):
+   emphasis+=band(t,21.16,22.25,44.3,45.63)
+  talk=[35.66,37.66,38.69,41.82][g]
+  emphasis+=pulse(t,talk,1.0 if g!=3 else 1.42)*.76
+  amplify=band(t,34.12,34.88,43.55,44.22)
+  a*=1-amplify*.56*(1-pulse(t,talk,1.54 if g!=3 else 2.38))
+  if k==HB:a=1.;emphasis+=ramp(t,45.58,46.58)
+  c=mix(d.HUES[k],group_ink,band(t,29.02,30.68,44.88,47.66)*.89)
   a*=alpha*(1-(.75 if k!=HB else .24)*(1-front))
   rad=lerp(1.,max(.0094/pix,1.6),front)+emphasis*.78
   hh=lerp(3.4,max(.031/pix,6.3),front)+emphasis*1.6
@@ -113,71 +141,133 @@ def fleet(t):
   sphere('Pin | '+k,p,rr*pix,c,a,.62)
   sphere('Nucleus | '+k,p+s.B*rr*pix*.88,rr*pix*.42,mix(c,'FFFFFF',.6),a,.3,True)
  s.layer='02  /  Gold mean and origin'
- d.light('Distant | hearth',O1,9.71+2.4*pulse(t,54.35,.56),'FFB650','FFF1B6',alpha)
- if t<40.35:
+ d.light('Distant | hearth',O1,9.71+2.4*pulse(t,57.12,.56),'FFB650','FFF1B6',alpha)
+ if t<44.67:
   import meaning
   meaning.average(102.46,d.tips,O1,M)
  else:
   ray('Mean',O1,M,GOLD,5.6,8.1,alpha,0,.69)
-  point('Boatness end',M,GOLD,6.4+2.6*pulse(t,45.87,.71),alpha*(1-front))
+  point('Boatness end',M,GOLD,6.4+2.6*pulse(t,49.59,.71),alpha*(1-front))
  return positions
+# A piece of workshop hardware in the hologram. The type rides on the drum,
+# on tangents to the cylinder. The brass stops and backing stay still.
+drum_words=[
+ ('size','mass','width','length','crew','draft','range','price'),
+ ('age','range','fuel','depth','crew','width','draft','weight','length','volume','capacity'),
+ ('speed','crew','length','mass','range','power','draft','fuel','depth','width','crew','range','power','time aboard')]
 def measures(t):
- if t<2.1 or t>41.9:return
- s.layer='03  /  Three measurements'
- for j,(old,new,others) in enumerate([('size','price',['length','crew','mass']),('history','capacity',['range','draft','width']),('speed','time aboard',['weight','depth','fuel'])]):
-  x=330+310*j;at=[2.89,3.55,4.58][j];stop=[22.45,24.21,26.53][j]
-  a=band(t,at-.6,at-.04,40.65,41.8)*(1-.58*band(t,6.78,7.8,11.5,13.1))*(1-.55*band(t,31,32,40,41.1))
+ if t<2.8 or t>44.91:return
+ s.layer='03  /  Three rotating drums'
+ y=86
+ for j,words in enumerate(drum_words):
+  x=331+309*j;stop=locks[j];at=(3.65,4.27,4.95)[j]
+  a=band(t,at-.62,at-.07,43.92,44.72)
   if a<.001:continue
-  spring=pulse(t,at,.55)+pulse(t,stop,.52)+pulse(t,16.23,.9)*.6
-  card('Window '+str(j),x,78,256,64,11,'12333F',a*.85)
-  for dy in [-30,30]:inkline('Brass index %d %d'%(j,dy),x-114,78+dy,x+114,78+dy,1.6,GOLD,a*(.48+.48*spring))
-  for sign in [-1,1]:
-   face('Stud %d %d'%(j,sign),'ball',x+sign*114,78,3,GOLD,a,.4)
-  travel=3*ramp(t,19.28+j*.12,21.29+j*.21)+ramp(t,stop-.52,stop+.05)
-  for i,w in enumerate([old,*others,new]):
-   diff=i-travel;op=a*(1-ramp(abs(diff),.07,.54))
-   if op>.001:label('Choice %d %d'%(j,i),w,'roman',x,78+diff*34,25 if len(w)<9 else 23,mix(ivory,GOLD,clamp(spring)),op,.09)
+  a*=1-.38*band(t,6.1,7.3,9.9,11.68)-.47*band(t,31.28,33.2,43.4,44.52)
+  bright=pulse(t,at,.59)+pulse(t,stop,.38)+pulse(t,17.67,.81)*.79
+  done=ramp(t,stop-.02,stop+.16)
+  accent=mix('A38052','FFCB76',min(1,bright+done*.53))
+  ident='Drum %d '%(j+1)
+  card(ident+'rim',x,y,292,119,22,accent,a,.13,1.18)
+  card(ident+'housing',x,y,286,113,20,'102E3A',a,0,1.16)
+  card(ident+'well',x,y,254,100,12,'061621',a,0,1.13)
+  # Multiply the angle by the number of passing properties. The last turn brakes.
+  u=clamp((t-(21.91+j*.065))/(stop-21.91-j*.065))
+  travel=(len(words)-1)*(u-.113*sin(2*pi*u))
+  if u>=1:travel+=.037*sin((t-stop)*18)*max(0,1-(t-stop)/.24)
+  z=1.00;pitch=.846;radius=52.5
+  # A curved face made of individual strips, shaded from the fixed top light.
+  for n in range(-7,8):
+   theta=n*.15
+   card(ident+'glaze '+str(n),x,y+radius*sin(theta),246,8.45*cos(theta)+.48,1,mix('142F3D','305362',cos(theta)**3),a,.0,1.017)
+  for sign in (-1,1):
+   for n in (0,1):
+    off=sign*(24+2*n)
+    inkline(ident+str((sign,n)),x-122,y+off,x+122,y+off,1.4,accent,a*(.57 if n else .98),.07,.85)
+   face(ident+'lamp'+str(sign),'ball',x+sign*135,y,4.25,mix('906E40','FFE394',max(done,min(1,bright))),a,.27+.31*done,.79)
+  for i,word in enumerate(words):
+   theta=(i-travel)*pitch
+   if abs(theta)>1.29:continue
+   alpha=a*(1-ramp(abs(theta),.28,.95))*(1-(1-band(t,21.67,22.16,stop-.1,stop+.18))*ramp(abs(theta),.08,.52))
+   if alpha<.001:continue
+   # Each registered inscription is an editable native FONT.
+   height=25 if len(word)<10 else 22
+   shape,asp,scale=fontshape(word,'roman')
+   z=.91+.036*(1-cos(theta))
+   centerpoint=screen(x,y+radius*sin(theta),z)
+   ink=mix(ivory,'FFCF7F',clamp(bright*.86+done*.43))
+   put(ident+'engraved %02d '%i+word,shape,centerpoint,s.A@Q(X,-theta),height*scale*z/F,ink,alpha,.05,True)
 def compare(t,p):
  s.layer='04  /  The pair'
- if t<14:
-  for k,x,tx,c,at,hi,side in [(HB,259,343,MINT,.47,8.61,-1),(CT,1020,975,BLUE,1.49,10.15,1)]:
-   a=band(t,at-.25,at+.42,11.24,13.19)
+ if t<15:
+  for k,x,tx,c,at,hi,side in [(HB,235,350,MINT,1.94,7.68,-1),(CT,1041,983,BLUE,2.55,9.28,1)]:
+   a=band(t,at-.31,at+.33,12.9,14.5)
    px,py=p[k]
-   note('ID '+k,k,tx,563,px+side*11,py+6,32,c,a,side)
-   v=band(t,at+.1,at+1.35,11.12,12.5)
-   m.vessel(k,x,369,251,v*(.61+.39*pulse(t,hi,1.13)),.28-.052*(t-at),pulse(t,hi,1.1))
-   label('Role '+k,'a home' if k==HB else 'patrol','script',x,481,36,GOLD,band(t,hi-.51,hi+.14,11.08,11.92))
- if 13.3<t<18.8:
-  # Three finite guide axes in the local projection, without arrowheads.
-  for j,(dx,dy) in enumerate([(314,38),(205,-139),(0,-211)]):
-   a=band(t,13.46+j*.31,14.58+j*.31,17.44,18.56)
+   note('ID '+k,k,tx,569,px+side*10,py+6,32,c,a,side)
+   v=band(t,at+.02,at+1.15,12.58,14.1)
+   m.vessel(k,x,365,236,v*(.60+.4*pulse(t,hi,1.17)),.23-.041*(t-at),pulse(t,hi,1.08))
+   label('Role '+k,'a home' if k==HB else 'patrol','script',x,477,36,GOLD,band(t,hi-.58,hi+.06,12.17,13.21))
+ if 10.5<t<21.9:
+  for j,(dx,dy) in enumerate([(314,38),(205,-139),(0,-194)]):
+   a=band(t,10.66+j*.31,11.47+j*.31,20.25,21.81)
    for i in range(-10,10):
     x=640+i*dx/10;y=360+i*dy/10
-    inkline('Axis %d %d'%(j,i),x,y,x+dx*.063,y+dy*.063,1.55,'ABCFCE',a*.48)
- if 21.5<t<31.4:
-  a=band(t,21.59,22.4,30.15,31.16)
-  x,y=p[CT]
-  note('Patrol tip',CT,1070,lerp(473,321,ramp(t,23.56,24.88)),x+9,y,27,BLUE,a)
- if 21.4<t<42:
-  x,y=p[HB]
-  note('Live aboard',HB,1000,lerp(635,558,ramp(t,23.6,25.3)),x+11,y,29,MINT,band(t,21.66,22.33,40.2,41.25))
-  a=band(t,30.53,32.28,35.41,36.7)
-  m.vessel('liner',221,364,287,a,0)
-  label('Voyage','cruise ship','roman',221,478,29,BLUE,a)
-  a=band(t,35.1,36.89,40.1,41.13)
-  m.vessel(HB,1040,360,259,a,.21-.055*(t-35),pulse(t,38.9,1.44))
-  label('Homecoming','home','script',1023,478,40,GOLD,band(t,38.14,38.94,40.17,40.9))
+    inkline('Axis %d %d'%(j,i),x,y,x+dx*.063,y+dy*.063,1.57,'ABCFCE',a*(.36+.33*pulse(t,17.46+.34*j,.64)))
+ if not 20.3<t<45.16:return
+ s.layer='04b  /  Grouped by use'
+ # Follow the two named endpoints throughout the entire experiment.
+ x,y=p[HB];u,v=p[CT]
+ a=band(t,20.56,21.6,44.55,45.13)
+ b=band(t,20.56,21.6,44.18,44.78)
+ slide=ramp(t,26.56,28.32)
+ hx=lerp(469,1159,ramp(t,24.8,25.90))-55*ramp(t,27.11,27.45);hy=lerp(653,204,ramp(t,26.15,27.32))
+ cx=1165-217*band(t,25.94,26.28,26.95,27.54);cy=lerp(558,463,ramp(t,27.48,27.97))+68*band(t,25.81,26.12,27.17,27.54)
+ label('Follow houseboat',HB,'roman',hx,hy,27,MINT,a,.15)
+ # The leader touches the edge facing the tip, with a clear gap from the letters.
+ vx=hx-x;vy=hy-y;mag=max(.1,math.hypot(vx,vy));trim=min(1,108/max(.01,abs(vx)),26/max(.01,abs(vy)))
+ inkline('Trace houseboat',x+vx*11/mag,y+vy*11/mag,hx-vx*trim,hy-vy*trim,1.6,MINT,a*.89)
+ label('Follow cutter',CT,'roman',cx,cy,27,BLUE,b,.15)
+ vx=cx-u;vy=cy-v;mag=max(.1,math.hypot(vx,vy));trim=min(1,76/max(.01,abs(vx)),23/max(.01,abs(vy)))
+ inkline('Trace cutter',u+vx*11/mag,v+vy*11/mag,cx-vx*trim,cy-vy*trim,1.6,BLUE,b*.89)
+ # Name the four directions after they are distinguishable without words.
+ for g,(word,clr,vessels) in enumerate(families):
+  xx,yy=[(191,228),(195,494),(1096,535),(1108,275)][g]
+  at=[34.9,37.19,38.03,40.10][g]
+  vis=band(t,at-.42,at+.24,43.8,44.58)
+  if vis<.001:continue
+  show=word if not g==0 else 'transport'
+  label('Use '+str(g),show,'roman',xx,yy,31 if g!=3 else 26,clr,vis,.2)
+  # A small bracket follows the outside of each bundle.
+  angles=[(2.54,2.88),(3.49,3.88),(-.60,-.20),(.268,.56)][g]
+  lo,hi=angles
+  rr=[341,343,377,363][g]
+  for i in range(12):
+   def curve(k):
+    h=lerp(lo,hi,k/12);return (640+rr*cos(h),360-rr*sin(h))
+   inkline('Arc %d %d'%(g,i),*curve(i),*curve(i+1),2.7,clr,vis*.79,.17)
+ m.vessel('carrack',192,335,167,band(t,34.53,35.54,43.81,44.55),.15)
+ m.vessel('kayak',195,566,189,band(t,36.72,37.66,43.81,44.55),.17)
+ m.vessel(CT,1098,605,166,band(t,37.83,38.73,43.81,44.55),.14)
+ # The cruise ship is a named comparison at the edge of the same live-aboard
+ # bundle. It does not replace an original boat or change the mean.
+ a=band(t,39.59,40.38,44.12,44.62)
+ m.vessel('liner',620,204,185,a,0)
+ label('Voyage','cruise ship','roman',620,270,23,MINT,a)
+ if a>.001:
+  inkline('Voyage pointer',709,235,822,234,1.5,MINT,a*.72)
+ m.vessel(HB,1121,345,172,band(t,40.46,41.29,44.46,45.03),.11,pulse(t,43,.94))
 def step(t):
+ t=float(np.interp(t,[0,44.55,47.45,48.35,48.53,50.07,54.22,54.81,57.12,58.66,61.14,62.32,63.33,64.02,69.04,75.62,78],[0,40.23,44.3,45.26,46.36,47.97,51.69,52.34,54.41,56.47,58.93,60.08,61.94,63.16,65.14,71.69,74]))
  if not 43.1<t<67.7:return
  s.layer='05  /  A step from the mean'
  a=band(t,44.3,45.26,65.04,66.64)
  x,y=project(M);u,v=project(M+delta);ox,oy=project(O1)
- label('Boatness','boatness','roman',x,y-79,34,GOLD,a,.17)
- inkline('To mean',x,y-49,x,y-10,1.7,GOLD,a)
+ label('Boatness','boatness','roman',x,y+83,34,GOLD,a,.17)
+ inkline('To mean',x,y+51,x,y+11,1.7,GOLD,a)
  b=band(t,44.53,45.32,64.88,65.74)
- label('Destination','houseboat','roman',1055,403,31,MINT,b)
- inkline('Houseboat tip',u,v+12,u,373,1.6,MINT,b)
- m.vessel(HB,1055,532,212,band(t,44.15,45.13,65.05,66.02),.14*sin(t*.45),pulse(t,61.62,1.0))
+ label('Destination','houseboat','roman',1092,204,31,MINT,b)
+ inkline('Houseboat tip',u+13,v,977,211,1.6,MINT,b)
+ m.vessel(HB,1103,314,212,band(t,44.15,45.13,65.05,66.02),.14*sin(t*.45),pulse(t,61.62,1.0))
  a=band(t,46.32,46.73,65.21,66.42)
  progress=ramp(t,46.36,47.97)
  if a>.001:
@@ -185,18 +275,20 @@ def step(t):
   point('Joint',M,GOLD,7,a)
   for j in range(3):
    # Short perpendicular alignment marks distinguish this from a full ray.
-   pos=M+delta*(.39+.066*j);perp=local(0,3.15,4.65).normalized()*.255
-   line('Registration %d'%j,pos-perp,pos+perp,.041,MINT,a*ramp(progress,.48,.82),.3,flat=True)
+   pos=M+delta*(.39+.066*j);perp=delta.cross(SIDE@Z).normalized()*.044
+   line('Registration %d'%j,pos-perp,pos+perp,.0075,MINT,a*ramp(progress,.48,.82),.3,flat=True)
   if t<65:
-   d.sheen('short step',M,M+delta*.86,.11,'FFFCBC',1.34*ramp(t,60.08,61.94)-.16,.21,.7*band(t,60,60.54,61.6,62.1))
+   d.sheen('short step',M,M+delta*.86,.034,'FFFCBC',1.34*ramp(t,60.08,61.94)-.16,.21,.7*band(t,60,60.54,61.6,62.1))
  if t>50:
-  b=band(t,52.6,53.91,57.11,58.29)
-  label('Common origin','common origin','roman',ox+15,oy-76,26,ivory,b,.14)
-  inkline('Source',ox,oy-48,ox,oy-15,1.65,GOLD,b)
+  b=band(t,54.39,54.76,57.11,58.29)
+  label('Common origin','common origin','roman',ox+70,oy+82,26,ivory,b,.14)
+  inkline('Source',ox,oy+52,ox,oy+15,1.65,GOLD,b)
 def copy_and_homes(t):
+ t=float(np.interp(t,[0,44.55,47.45,48.35,48.53,50.07,54.22,54.81,57.12,58.66,61.14,62.32,63.33,64.02,69.04,75.62,78],[0,40.23,44.3,45.26,46.36,47.97,51.69,52.34,54.41,56.47,58.93,60.08,61.94,63.16,65.14,71.69,74]))
  if t<51.64:return
  s.layer='06  /  Translate then extend'
- progress=ramp(t,52.34,54.41);scale=1+2.45*ramp(t,56.47,58.93)
+ progress=ramp(t,52.34,54.41);scale=1+(factor-1)*ramp(t,56.47,58.93)
+ progress*=exp((progress-1)*log(48/5.45))
  start=M.lerp(O1,progress);end=start+delta*scale
  b=ramp(t,51.69,52.33)
  h=ramp(t,65.15,71.69)
@@ -205,8 +297,8 @@ def copy_and_homes(t):
  ray('House mean',start,end,GOLD,w,9.4,b,0,.62)
  point('Travel pin',start,GOLD,5.5,b*(1-ramp(t,54.3,54.58)))
  for j in range(3):
-  pos=start+delta*(.39+.066*j);perp=local(0,3.15,4.65).normalized()*.255
-  line('Traveller %d'%j,pos-perp,pos+perp,.042,MINT,b*(1-ramp(t,56.39,57.07)),.31,flat=True)
+  pos=start+delta*(.39+.066*j);perp=delta.cross(SIDE@Z).normalized()*.044
+  line('Traveller %d'%j,pos-perp,pos+perp,.0075,MINT,b*(1-ramp(t,56.39,57.07)),.31,flat=True)
  if t<65:
   d.sheen('long direction',O1,H,.151,'FFFAAB',1.37*ramp(t,61.9,63.37)-.15,.19,.79*band(t,61.86,62.28,63.19,63.48))
  a=band(t,62.81,63.4,65.35,66.36)
@@ -218,8 +310,10 @@ def copy_and_homes(t):
  strength=ramp(t,58.35,59.25)
  # The group exists in 3D before the camera moves. The central vector is the
  # arithmetic mean, and is never replaced with the source of a new set of rays.
- placements=[(-381,-142),(-216,-196),(-35,-167),(129,-184),(324,-151),(420,1),(335,153),(182,198),(16,165),(-167,184),(-346,145),(-429,-1)]
- offsets=center({i:endq@V((dx*9/F,-dy*9/F,.34*sin(i*4.3))) for i,(dx,dy) in enumerate(placements)})
+ # Two local readings, floor area to the right and age upward.
+ # Cabin 0 and cottage 2 intentionally occupy adjacent positions.
+ placements=[(-318,-145),(-113,175),(-282,-166),(322,58),(-202,-89),(409,161),(112,-215),(-401,135),(259,196),(68,111),(222,-137),(-147,20)]
+ offsets=center({i:endq@V((dx*4.6/F,-dy*4.6/F,0)) for i,(dx,dy) in enumerate(placements)})
  inks=['81E2C1','93DDE6','F6BAD2','F1DB8C','98BFFF','FFBB85','FFA78A','8CD7FF','FF9FAD','78E1CC','FFCE8E','D4B5F9']
  for i,off in offsets.items():
   tip=H+off;clr=inks[i]
@@ -229,8 +323,13 @@ def copy_and_homes(t):
   a=ramp(t,67.12+.051*i,68.64+.049*i)
   if a>.001:
    # Put each miniature beyond its pin in the local tangent plane.
-   dx,dy=placements[i];size=.00736
-   pos=tip+endq@V(((.48 if dx>0 else -.48) if abs(dx)>340 else dx*.00068,.23 if dy<-80 else -.69 if dy>80 else -.21,.04))
+   dx,dy=placements[i];size=.00395*(.89+dx*.00048)
+   ox,oy=[(-65,0),(0,-78),(3,60),(62,38),(-65,-65),(59,42),(0,51),(-62,6),(12,-105),(-8,-83),(56,54),(-64,-23)][i]
+   pos=tip+endq@V((ox*4.6/F,oy*4.6/F,.02))
+   anchor=pos+endq@Y*size*22
+   diff=anchor-tip
+   if diff.length>.17:
+    line('Home tie %02d'%i,tip+diff.normalized()*.034,anchor-diff.normalized()*.155,.002,clr,a*.63*ramp(t,70.45,71.74),.15,flat=True)
    m.home(i,pos,endq@Q(X,.18)@Q(Y,-.47+.11*sin(i*31)),size,a,clr)
  point('House mean point',H,GOLD,6.1+3.06*pulse(t,72.72,.67),strength)
  # The mean is seen end-on, just as it was in B056.
