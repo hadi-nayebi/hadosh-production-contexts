@@ -401,7 +401,7 @@
     "preset": "fade"
    },
    "out": {
-    "at": "@again.again#2:end-0.4",
+    "at": "@again.passing",
     "dur": "quick"
    },
    "pinned": [
@@ -446,7 +446,8 @@
      ]
     }
    ],
-   "why": "S9: the multiple the narration says ('more than ten times that'), over the cube that is filling (pinned to a point in the world, so it moves with the camera like the thing it names)"
+   "why": "S9: the multiple the narration says ('more than ten times that'), over the cube that is filling (pinned to a point in the world, so it moves with the camera like the thing it names)",
+   "out_r19_why": "round 19 (own check of the re-render, 38.5 s: as the camera began its descent the caption rode up and out of the top edge with the cube): it fades on 'passing', before the cube leaves the frame"
   },
   {
    "type": "pin",
