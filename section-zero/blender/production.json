@@ -1,6 +1,6 @@
 {
-  "edition": "Direction • Units 01–05 • Cut 10",
-  "timeline": "Direction-Cut-10.blend",
+  "edition": "Direction • Units 01–06 • Cut 11",
+  "timeline": "Direction-Cut-11.blend",
   "fps": 30,
   "units": [
     {
@@ -65,6 +65,18 @@
       "renderer": "export",
       "script": "unit-05/export.py",
       "chapter": "Inside the computer"
+    },
+    {
+      "number": 6,
+      "scene": "unit-06/Direction-06.blend",
+      "frames": 2220,
+      "cues": 12,
+      "title": "A step toward house",
+      "owner_title": "A step toward house",
+      "stem": "Direction-Unit-06-Cut-11",
+      "renderer": "export",
+      "script": "unit-06/export.py",
+      "chapter": "A step from boatness to house"
     }
   ],
   "mix": [
@@ -78,13 +90,15 @@
     "Audio/Mix-08.flac",
     "Audio/Mix-09.flac",
     "Audio/Mix-10.flac",
-    "Audio/Mix-11.flac"
+    "Audio/Mix-11.flac",
+    "Audio/Mix-12.flac",
+    "Audio/Mix-13.flac"
   ],
-  "pcm_sha256": "9a027b036f9540f84d55f48e2d7efe87d0ae14addfc36f6b783fee69779ea23c",
-  "film_sha256": "21dbe55f141600c7950c322851bfb049bf08ed3faa93798649dcf29e67ffba72",
+  "pcm_sha256": "4a73f26fd7e8e9a05266e3dc021e9a98ea36dbbb6fb3aae4a964af6293890cf1",
+  "film_sha256": "00102406add197eaf08e76491071f9409b88e9c01dbbf66a8fe2d9b0aa0a6195",
   "sample_rate": 48000,
-  "cut": "10",
-  "movie": "Direction-Units-01-05-Cut-10.mp4",
+  "cut": "11",
+  "movie": "Direction-Units-01-06-Cut-11.mp4",
   "mix_frames": [
     1290,
     1391,
@@ -96,10 +110,13 @@
     954,
     1068,
     1068,
-    939
+    939,
+    1110,
+    1110
   ],
   "extra_chapters": {
     "05  B055": "What makes a boat a boat?"
   },
-  "description": "How can a language model turn words into numbers without losing their meaning?\n\nA canoe is two, a yacht is four, and a galleon is eight. What can those numbers actually tell us? We try size, history and speed, then look inside the computer to see what thirteen boats share."
+  "description": "How can a language model turn words into numbers? We follow thirteen boats from a workshop into concept space. One little step from the tip of boatness takes us to a whole neighborhood of homes.",
+  "prefix_sha256": "21dbe55f141600c7950c322851bfb049bf08ed3faa93798649dcf29e67ffba72"
 }

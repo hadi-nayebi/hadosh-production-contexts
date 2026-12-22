@@ -1,13 +1,13 @@
 # Direction · Inside a language model
 
-**Hadosh Academy · Section Zero · Units 1–5 · Cut 10**  
-7 minutes 20 seconds · 13,200 frames · 30 fps · 1280 × 720
+**Hadosh Academy · Section Zero · Units 1–6 · Cut 11**  
+8 minutes 34 seconds · 15,420 frames · 30 fps · 1280 × 720
 
-How can a model turn a word into numbers and keep something of its meaning? Start with a canoe and a kayak on a workbench. Give each a number, add two more dimensions, then follow thirteen arrows inside the computer to see what the boats have in common.
+How can a model turn a word into numbers and keep something of its meaning? Start with a canoe and a kayak on a workbench. Give each a number, add two more dimensions, then follow thirteen arrows inside the computer to see what the boats have in common. A small step toward a houseboat leads to a cluster of homes.
 
 ## Open the project
 
-Download and extract the entire source snapshot. Open **Direction-Cut-10.blend** in Blender 4.3.2. Keep the folders beside the project. The upper track links five editable 3D scenes. The lower track plays the finished 48 kHz stereo mix. The individual project files below open as picture scenes. The master holds their sound.
+Download and extract the entire source snapshot. Open **Direction-Cut-11.blend** in Blender 4.3.2. Keep the folders beside the project. The upper track links six editable 3D scenes. The lower track plays the finished 48 kHz stereo mix. The individual project files below open as picture scenes. The master holds their sound.
 
 | Unit | Master frames | Open to change a shot |
 |---|---:|---|
@@ -16,12 +16,15 @@ Download and extract the entire source snapshot. Open **Direction-Cut-10.blend**
 | 3 · The plane | 4,073–8,217 | [Picture-03.blend](opening/Picture-03.blend) |
 | 4 · The third number | 8,218–10,125 | [Picture-04.blend](opening/Picture-04.blend) |
 | 5 · Inside the computer | 10,126–13,200 | [Direction-05.blend](unit-05/Direction-05.blend) |
+| 6 · A step toward house | 13,201–15,420 | [Direction-06.blend](unit-06/Direction-06.blend) |
 
-Read the [transcript](Guide/Transcript.md), search the [cue sheet](Guide/Cues.csv) or use the [optional subtitles](Guide/Direction-Cut-10.srt). The time and frame columns in the cue sheet let you move between the full film and one scene.
+Read the [transcript](Guide/Transcript.md), search the [cue sheet](Guide/Cues.csv) or use the [optional subtitles](Guide/Direction-Cut-11.srt). The time and frame columns in the cue sheet let you move between the full film and one scene.
 
 ## Make a first edit
 
 Open Unit 5 in a working copy. Go to local frame 2,460, which is master frame 12,585 at 06:59.467. Select **Name • boatness**. Try changing its color. For a one-frame edit, key the original color at 2,459 and 2,461. Save and reopen the master. Two linked files under unit-05/actions contain the bending curves. Keep both in place. To edit those curves locally, make the linked actions local in your working copy or regenerate the standalone scene with the [Unit 5 builder](unit-05/README.md).
+
+For the houseboat comparison, see the [Unit 6 notes](unit-06/README.md).
 
 ## Render a preview or the film
 
