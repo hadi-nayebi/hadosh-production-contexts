@@ -112,6 +112,34 @@ def mix(clip, out, first, last):
     if (s["sample_rate"],s["channels"],s["time_base"],s["duration_ts"]) != ("48000",2,"1/48000",(last-first+1)*1600):
         raise ValueError(f"Unexpected stereo duration or format: {s}")
 
+def join(clips, counts, picture):
+    """Preserve packets on regular joins and rebuild the clock on short GOPs."""
+    if len(counts)!=len(clips) or not counts or min(counts)<1:
+        raise ValueError("Each segment needs a positive frame count.")
+    if min(counts)>3:
+        listing=picture.parent/"clips.txt"
+        listing.write_text("ffconcat version 1.0\n"+"".join(
+            f"file '{part.name}'\nduration {n/30:.10f}\n" for part,n in zip(clips,counts)))
+        sp.run(["ffmpeg","-nostdin","-v","error","-f","concat","-i",str(listing),
+                "-c:v","copy","-an","-movie_timescale","48000","-movflags","+faststart",str(picture)],check=True)
+        try:
+            check(picture,sum(counts))
+            return
+        except ValueError:
+            # Each source may have a different number of delayed B frames.
+            # The target is temporary and belongs only to this render.
+            picture.unlink()
+    inputs=[]
+    for part in clips:
+        inputs.extend(["-threads","2","-i",str(part)])
+    graph="".join(f"[{i}:v]setsar=1,setpts=PTS-STARTPTS[v{i}];" for i in range(len(clips)))
+    graph+="".join(f"[v{i}]" for i in range(len(clips)))
+    graph+=f"concat=n={len(clips)}:v=1:a=0,settb=1/30,setpts=N[out]"
+    sp.run(["ffmpeg","-nostdin","-v","error",*inputs,"-filter_complex",graph,
+            "-map","[out]","-an","-r","30","-c:v","libx264","-threads","3","-qp","0",
+            "-pix_fmt","yuv420p","-movie_timescale","48000","-movflags","+faststart",str(picture)],check=True)
+    check(picture,sum(counts))
+
 def main():
     p=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("unit",choices=["1","2","3","4","5","all"])
@@ -135,6 +163,7 @@ def main():
         work=Path(path)
         offset=0
         clips=[]
+        counts=[]
         for n,length in enumerate(LENGTHS,1):
             a,b=max(1,first-offset),min(length,last-offset)
             if a<=b:
@@ -142,14 +171,12 @@ def main():
                 part=work/f"unit-{n}.mp4"
                 render(n,a,b,(args.scene or scene(n)).resolve(),part)
                 clips.append(part)
+                counts.append(b-a+1)
             offset+=length
         picture=clips[0]
         if len(clips)>1:
-            listing=work/"clips.txt"
-            listing.write_text("".join(f"file {part.name}\n" for part in clips))
             picture=work/"picture.mp4"
-            sp.run(["ffmpeg","-nostdin","-v","error","-f","concat","-i",str(listing),
-                    "-c:v","copy","-an","-movflags","+faststart",str(picture)],check=True)
+            join(clips,counts,picture)
         final=picture
         if args.sound:
             final=work/"with-sound.mp4"
