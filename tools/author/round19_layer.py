@@ -179,7 +179,7 @@ drop(P_, a2 + 0.01, b2 + 2.0); drop(G_, a2 + 0.01, b2 + 2.0)
 # goes on out to the whole city, the plant on the left and the cloud on the right, and drifts slowly across it while the two eras are named
 ST_P, ST_T = [775.0, 30.0, 15.0], [775.0, 11.0, -22.0]          # round 19 full render (63-65 s: the old place, south of the avenue, was inside a block): over the avenue, 37 m out, looking straight at the shop building: the pole line runs across the frame in front of it, the current flowing in from the left (the plant) and down each drop into a shop; no turn from the window
 RN_P, RN_T = [620.0, 210.0, 460.0], [850.0, 125.0, -80.0]      # risen: the cloud's base at the top, the street and its wires at the bottom
-WIDE_P, WIDE_T = [140.0, 480.0, 1250.0], [150.0, 110.0, -250.0]   # the plant (x 225 px) and the cloud (x 1625-1912 px) in one frame
+WIDE_P, WIDE_T = [235.0, 535.0, 1475.0], [250.0, 110.0, -250.0]   # round 19 full render (71-82 s: the cloud sat in the top-right corner, its edge at 1914 px, cut off at 71 s by the drift): 10 m east and 15% farther, so the plant (stacks) and the whole cloud sit inside title-safe through the whole drift
 key(P_, "@power.electron+0.8", ST_P, "glide", "dolly", [784.3, 6.0, -20.5]); key(G_, "@power.electron+0.8", ST_T, "sine")
 _ta, _tb = a2, T("@power.electron+0.8"); key(G_, round(_ta + 0.45*(_tb - _ta), 3), [784.3, 6.0, -20.5], "sine")   # the look stays on the shop until the camera is back, then turns west along the street
 key(P_, "@stream.intelligence:end+0.3", RN_P, "sine"); key(G_, "@stream.intelligence:end+0.3", RN_T, "sine")   # round 19: lands after the line (the turn up to the cloud took 40 degrees a second when it landed on "intelligence")
