@@ -554,7 +554,7 @@ _screenfix(a2)
 # in the haze over the far city (clear of the lit windows), the cold one left of centre, the amber one right of it, on the same line;
 # 'physical power' leaves as the camera starts east, so each caption is read over its own district
 for _c in a2['children']:
-    if _c.get('id') == 's17-phys': _c['at'] = [640, 250]; _c['out'] = {"at": "@minds.physical:end+0.45", "dur": "quick"}; _c['at_why'] = "round 18: above the old district in its framing (the district spans 280-1640 px across and 374-994 px down)"
-    if _c.get('id') == 's17-cog': _c['at'] = [1280, 250]; _c['at_why'] = "round 18: above the east district in its framing (the lit disc reaches up to 358 px)"
+    if _c.get('id') == 's17-phys': _c['at'] = [360, 480]; _c['at_r19_why'] = "round 19 (the west view): just above the power station's four stacks (x 80-400 px, tops at about 560 px), the thing it names"; _c['out'] = {"at": "@minds.physical:end+0.45", "dur": "quick"}; _c['at_why'] = "round 18: above the old district in its framing (the district spans 280-1640 px across and 374-994 px down)"
+    if _c.get('id') == 's17-cog': _c['at'] = [1060, 330]; _c['at_r19_why'] = "round 19 (the west view): left of and under the cloud (about 1420-1600 px across, its base at 210 px down) and 110 px left of its rain"; _c['at_why'] = "round 18: above the east district in its framing (the lit disc reaches up to 358 px)"
 json.dump(a2, open(ROOT + 'units/a2.json', 'w'), indent=1, ensure_ascii=False)
 print('speed', SPEED, 'L1', round(L1), 'start', T_START)

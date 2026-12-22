@@ -19428,8 +19428,8 @@
    "id": "s17-phys",
    "tier": "cold",
    "at": [
-    640,
-    250
+    360,
+    480
    ],
    "text": "physical power",
    "style": {
@@ -19449,15 +19449,16 @@
     "dur": "quick"
    },
    "at_why": "round 18: above the old district in its framing (the district spans 280-1640 px across and 374-994 px down)",
-   "why": "S17: a caption on the near edge of the old industrial district (where the current ran the factories), as 'the strength of our hands' is said. Round 7: both S17 captions follow one rule, ground level on the same street line (z 120) under their own district, so they read as a left/right pair (past/present) with 70 px between them instead of floating over the sky and nearly touching"
+   "why": "S17: a caption on the near edge of the old industrial district (where the current ran the factories), as 'the strength of our hands' is said. Round 7: both S17 captions follow one rule, ground level on the same street line (z 120) under their own district, so they read as a left/right pair (past/present) with 70 px between them instead of floating over the sky and nearly touching",
+   "at_r19_why": "round 19 (the west view): just above the power station's four stacks (x 80-400 px, tops at about 560 px), the thing it names"
   },
   {
    "type": "text",
    "id": "s17-cog",
    "tier": "amber",
    "at": [
-    1280,
-    250
+    1060,
+    330
    ],
    "text": "cognitive power",
    "style": {
@@ -19477,7 +19478,8 @@
     "dur": "quick"
    },
    "at_why": "round 18: above the east district in its framing (the lit disc reaches up to 358 px)",
-   "why": "S17: the caption on the near edge of the east district the token streams went into, as 'the reach of our minds' is said; same street line as the hands caption (see s17-phys)"
+   "why": "S17: the caption on the near edge of the east district the token streams went into, as 'the reach of our minds' is said; same street line as the hands caption (see s17-phys)",
+   "at_r19_why": "round 19 (the west view): left of and under the cloud (about 1420-1600 px across, its base at 210 px down) and 110 px left of its rain"
   }
  ],
  "why": "Act 2 words: on the glass, what a person gave (cream) and what the tokens gave back (amber), each written as it is spoken; then only the scales and names the narration says."
