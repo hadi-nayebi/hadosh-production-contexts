@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Render a scene or the complete Cut 09 film with optional stereo audio.
+"""Render a scene or the complete film with optional stereo audio.
 
 python3 render.py 5 preview.mp4 --start 2401 --end 2430 --sound
 python3 render.py all film.mp4 --sound
 
 Use local frame numbers for a single scene or master frame numbers for all.
-Both ends are inclusive. This renders the five source files directly, so
+Both ends are inclusive. This renders the listed source files directly, so
 changes to the assembly alone will not affect the output. The stereo track
 uses the original audio slices, independent of any timeline edits.
 """
@@ -17,13 +17,17 @@ import shutil
 import subprocess as sp
 import tempfile
 
+from production import load
+
 HERE = Path(__file__).resolve().parent
-SCENES = ("opening/workshop/Atelier.blend", "opening/Picture-02.blend",
-          "opening/Picture-03.blend", "opening/Picture-04.blend", "unit-05/Direction-05.blend")
-LENGTHS = (1290, 2782, 4145, 1908, 3203)
-FRAMES = sum(LENGTHS)
-AUDIO = (1290, 1391, 1391, 1382, 1382, 1381, 954, 954, 1068, 1068, 1067)
-assert sum(AUDIO) == FRAMES
+SPEC = load()
+UNITS = SPEC["units"]
+FPS = SPEC["fps"]
+SAMPLES = SPEC['sample_rate'] // FPS
+LENGTHS = tuple(u["frames"] for u in UNITS)
+FRAMES = SPEC["frames"]
+SCENES = tuple(u["scene"] for u in UNITS)
+AUDIO = tuple(SPEC["mix_frames"])
 
 def scene(n):
     return HERE / SCENES[n-1]
@@ -38,8 +42,11 @@ def destination(path):
 def blender(file, script, **env):
     if not file.is_file():
         raise FileNotFoundError(file)
+    if script is not None and not script.is_file():
+        raise FileNotFoundError(script)
+    worker = ["--python-expr", NATIVE] if script is None else ["-P", str(script)]
     sp.run(["blender", "--factory-startup", "-b", "-Y", "-t", "4", str(file),
-            "--python-exit-code", "1", "-P", str(script)], check=True,
+            "--python-exit-code", "1", *worker], check=True,
            env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1", "OPENBLAS_NUM_THREADS":"1",
                 **{k:str(v) for k,v in env.items()}})
 
@@ -48,8 +55,8 @@ def check(file, count):
                             "-show_entries", "stream=width,height,nb_frames,avg_frame_rate",
                             "-of", "json", str(file)])
     s = json.loads(raw)["streams"][0]
-    if (s["width"],s["height"],s.get("nb_frames"),s["avg_frame_rate"]) != (1280,720,str(count),"30/1"):
-        raise ValueError(f"Expected {count} frames at 1280x720, 30 fps in {file}, found {s}")
+    if (s["width"],s["height"],s.get("nb_frames"),s["avg_frame_rate"]) != (1280,720,str(count),f"{FPS}/1"):
+        raise ValueError(f"Expected {count} frames at 1280x720, {FPS} fps in {file}, found {s}")
 
 def backdrops(cache, u, a, b):
     """Match the held poses and moving shots used by opening/film.py."""
@@ -66,23 +73,63 @@ def backdrops(cache, u, a, b):
         blender(HERE/"unit-01"/"Atelier.blend", HERE/"backdrop.py", CACHE=cache,
                 UNIT=k, VIEWS=",".join(map(str, sorted(frames))))
 
+# The text below is constant. Only environment variables carry the output
+# path and inclusive frame range into the Blender worker.
+NATIVE = """
+import os
+from pathlib import Path
+import bpy
+s = bpy.context.scene
+a, b = int(os.environ['FIRST']), int(os.environ['LAST'])
+if not s.camera or a < s.frame_start or b > s.frame_end:
+    raise ValueError("The active scene needs a camera and the requested local frames.")
+if s.render.fps / s.render.fps_base != int(os.environ['FILM_FPS']):
+    raise ValueError("The Blender scene frame rate differs from production.json.")
+s.render.use_sequencer = False
+s.render.use_file_extension = True
+s.render.image_settings.file_format = 'PNG'
+s.render.image_settings.color_mode = 'RGB'
+s.render.resolution_x, s.render.resolution_y = 1280, 720
+s.render.resolution_percentage = 100
+if s.render.engine == 'CYCLES' and s.cycles.use_denoising:
+    import _cycles
+    if not getattr(_cycles, "with_openimagedenoise", True) and s.cycles.denoiser != "OPTIX":
+        print("This Blender build lacks OpenImageDenoise. Rendering without denoising.")
+        s.cycles.use_denoising = False
+for frame in range(a, b + 1):
+    s.frame_set(frame)
+    s.render.filepath = str(Path(os.environ['UNIT_FRAMES']) / f"{frame:04d}.png")
+    bpy.ops.render.render(write_still=True)
+"""
+
+def picture(unit, a, b, file, work, clip):
+    """Dispatch the renderer declared for the unit, independent of its position."""
+    route = unit["renderer"]
+    script = HERE / unit["script"] if unit.get("script") else None
+    if route in ("native", "workshop"):
+        blender(file, None if route == "native" else script,
+                UNIT_FRAMES=work, FIRST=a, LAST=b, FILM_FPS=FPS)
+        sp.run(["ffmpeg","-nostdin","-v","error","-framerate",str(FPS),"-start_number",str(a),
+                "-i",str(work/"%04d.png"),"-frames:v",str(b-a+1),"-an","-c:v","libx264",
+                "-threads","4","-crf","14","-preset","veryfast","-pix_fmt","yuv420p",
+                "-movflags","+faststart",str(clip)],check=True)
+    elif route == "export":
+        # A custom Blender worker writes its silent H.264 file to CLIP.
+        # SLOTS holds the two inclusive local frame numbers, separated by a space.
+        blender(file,script,CLIP=clip,SLOTS=f"{a} {b}",FILM_FPS=FPS)
+    elif route == "tabletop":
+        backdrops(work,unit["tabletop"],a,b)
+        blender(file,script,LO=a,HI=b,CACHE=work,OUT=clip)
+    else:
+        raise ValueError(f"Unknown renderer {route!r} in production.json")
+
 def render(u, a, b, file, out):
     if not 1 <= a <= b <= LENGTHS[u-1]:
         raise SystemExit(f"Unit {u} needs local frames between 1 and {LENGTHS[u-1]}.")
     with tempfile.TemporaryDirectory(prefix="direction_",dir=out.parent) as directory:
         work = Path(directory)
         clip = work/"picture.mp4"
-        if u == 1:
-            blender(file, HERE/"opening/workshop/render.py", UNIT_FRAMES=work, FIRST=a, LAST=b)
-            sp.run(["ffmpeg","-nostdin","-v","error","-framerate","30","-start_number",str(a),
-                    "-i",str(work/"%04d.png"),"-frames:v",str(b-a+1),"-an","-c:v","libx264",
-                    "-threads","4","-crf","14","-preset","veryfast","-pix_fmt","yuv420p",
-                    "-movflags","+faststart",str(clip)],check=True)
-        elif u == 5:
-            blender(file,HERE/"unit-05/export.py",CLIP=clip,SLOTS=f"{a} {b}")
-        else:
-            backdrops(work,u,a,b)
-            blender(file,HERE/"opening/film.py",LO=a,HI=b,CACHE=work,OUT=clip)
+        picture(UNITS[u-1],a,b,file,work,clip)
         check(clip,b-a+1)
         shutil.move(str(clip),str(out))
 
@@ -94,12 +141,12 @@ def mix(clip, out, first, last):
         start = max(0,first-offset-1)
         stop = min(last-offset,count)
         if start < stop:
-            name = HERE / "Audio" / f"Mix-{i:02}.flac"
+            name = HERE / SPEC["mix"][i-1]
             if not name.is_file():
                 raise FileNotFoundError(name)
             sources.extend(["-i",str(name)])
             n = len(parts)+1
-            parts.append(f"[{n}:a]atrim=start_sample={start*1600}:end_sample={stop*1600},asetpts=PTS-STARTPTS[a{n}]")
+            parts.append(f"[{n}:a]atrim=start_sample={start*SAMPLES}:end_sample={stop*SAMPLES},asetpts=PTS-STARTPTS[a{n}]")
         offset += count
     chain = "".join(f"[a{n+1}]" for n in range(len(parts)))
     parts.append(f"{chain}concat=n={len(parts)}:v=0:a=1[mix]")
@@ -109,7 +156,7 @@ def mix(clip, out, first, last):
             "-movflags","+faststart",str(out)],check=True)
     s=json.loads(sp.check_output(["ffprobe","-v","error","-select_streams","a:0",
         "-show_entries","stream=sample_rate,channels,duration_ts,time_base","-of","json",str(out)]))["streams"][0]
-    if (s["sample_rate"],s["channels"],s["time_base"],s["duration_ts"]) != ("48000",2,"1/48000",(last-first+1)*1600):
+    if (s["sample_rate"],s["channels"],s["time_base"],s["duration_ts"]) != ("48000",2,"1/48000",(last-first+1)*SAMPLES):
         raise ValueError(f"Unexpected stereo duration or format: {s}")
 
 def join(clips, counts, picture):
@@ -119,7 +166,7 @@ def join(clips, counts, picture):
     if min(counts)>3:
         listing=picture.parent/"clips.txt"
         listing.write_text("ffconcat version 1.0\n"+"".join(
-            f"file '{part.name}'\nduration {n/30:.10f}\n" for part,n in zip(clips,counts)))
+            f"file '{part.name}'\nduration {n/FPS:.10f}\n" for part,n in zip(clips,counts)))
         sp.run(["ffmpeg","-nostdin","-v","error","-f","concat","-i",str(listing),
                 "-c:v","copy","-an","-movie_timescale","48000","-movflags","+faststart",str(picture)],check=True)
         try:
@@ -134,15 +181,15 @@ def join(clips, counts, picture):
         inputs.extend(["-threads","2","-i",str(part)])
     graph="".join(f"[{i}:v]setsar=1,setpts=PTS-STARTPTS[v{i}];" for i in range(len(clips)))
     graph+="".join(f"[v{i}]" for i in range(len(clips)))
-    graph+=f"concat=n={len(clips)}:v=1:a=0,settb=1/30,setpts=N[out]"
+    graph+=f"concat=n={len(clips)}:v=1:a=0,settb=1/{FPS},setpts=N[out]"
     sp.run(["ffmpeg","-nostdin","-v","error",*inputs,"-filter_complex",graph,
-            "-map","[out]","-an","-r","30","-c:v","libx264","-threads","3","-qp","0",
+            "-map","[out]","-an","-r",str(FPS),"-c:v","libx264","-threads","3","-qp","0",
             "-pix_fmt","yuv420p","-movie_timescale","48000","-movflags","+faststart",str(picture)],check=True)
     check(picture,sum(counts))
 
 def main():
     p=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("unit",choices=["1","2","3","4","5","all"])
+    p.add_argument("unit",choices=[str(unit["number"]) for unit in UNITS]+["all"])
     p.add_argument("output",help="A new .mp4 file")
     p.add_argument("--sound",action="store_true",help="Include the corresponding section of the stereo mix")
     p.add_argument("--start",type=int,default=1,help="First frame, starting at 1")

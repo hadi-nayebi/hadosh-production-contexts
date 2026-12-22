@@ -53,7 +53,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     opts = parser.add_mutually_exclusive_group(required=True)
     opts.add_argument('--at', help='Elapsed time in the full film')
-    opts.add_argument('--frame', type=int, help='Master frame from 1 to 13328')
+    opts.add_argument('--frame', type=int, help='One-based master frame')
     opts.add_argument('--cue', help='Cue label, e.g. B053.1')
     opts.add_argument('--find', help='Word or phrase in the narration')
     args = parser.parse_args()
@@ -85,7 +85,7 @@ def main():
             if int(r['Master first']) <= f <= int(r['Master last']):
                 describe(r, f)
                 return
-        parser.error('Choose a frame from 1 through 13328, or a time before 07:24.267')
+        parser.error(f"Choose a frame from 1 through {rows[-1]['Master last']}, or a time before {rows[-1]['End']}")
 
 if __name__ == '__main__':
     main()

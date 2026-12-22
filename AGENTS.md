@@ -9,3 +9,7 @@ Apply this to every new unit and every revision, starting from the delivered sou
 5. Transfer the files, read them back, compare digests, and repeat the checks in a different directory. Record the exact cut, film hash, source commit, archive path, access level and test outcomes. A render, upload attempt, private folder or editable branch alone cannot establish viewer delivery. Keep the status incomplete if the viewer package is stale, access is unverified or dependencies are missing. Fix the current package before advancing to the next unit.
 
 Video review links use the matching Google Drive uploads. Source links pin a specific revision. Keep technical delivery, editorial approval and publication distinct.
+
+## Adding a unit
+
+Edit the working production.json once. Derive scene order, frame offsets, chapter times, render choices and mix boundaries through production.load(). Never copy a list of units into Python. The private Source folder carries a generated copy of that manifest. Run the extension test and deliver.py as described in BUILD.md. A changed unit requires a clean rebuild of the matching packages and successful verification against the actual cumulative MP4. Keep the approved revision available. Verify the exact Git tree and the downloaded package before advancing.
