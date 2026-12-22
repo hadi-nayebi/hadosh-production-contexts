@@ -1,5 +1,6 @@
 """Inspect the reopened scene, including every photograph frame and both ends of the orbit."""
-import bpy,json,sys,hashlib
+import bpy,json,sys,hashlib,math
+import numpy as np
 from pathlib import Path
 from mathutils import Vector
 from bpy_extras.object_utils import world_to_camera_view
@@ -22,6 +23,14 @@ assert len(tips)==13
 shafts=[o for o in sc.objects if o.name.startswith('Shaft |')]
 assert len(shafts)==13
 anchor=None
+gallery=[o for o in sc.objects if o.name.startswith('Wire boat | ')]
+assert len(gallery)==52
+assert not any(o.name.startswith('Axis head') for o in sc.objects)
+assert all(any(o.name.startswith('Axis '+k+' +') for o in sc.objects) for k in ('size','history','speed'))
+positions={}
+exposed={}
+joined_error=[]
+
 pose=None
 for f in range(1,sc.frame_end+1):
  sc.frame_set(f)
@@ -39,6 +48,18 @@ for f in range(1,sc.frame_end+1):
    margins.append([lx,1280-rx,ty,720-by])
    assert min(margins[-1])>=48 and min(lx,1280-rx)>=107,(f,lx,rx,ty,by)
   r[p.name].append(f)
+ if 6.94<t<52.49:
+  shaft=sc.objects['Shaft | canoe']
+  dot=sc.objects['Distant | hearth']
+  delta=math.dist(pos(dot.matrix_world.translation),pos(shaft.matrix_world.translation))
+  joined_error.append(delta)
+  assert delta<.05,(t,delta)
+ if 65.5<t<81.5:
+  for ob in gallery:
+   if ob.color[3]<.005:continue
+   if ob.name not in positions:positions[ob.name]=ob.matrix_world.copy()
+   assert ob.matrix_world==positions[ob.name],(ob.name,t)
+   exposed.setdefault(ob.name,[]).append(f)
  if t>=33:
   if pose is None:
    pose=[p.matrix_world.translation.copy() for p in tips]
@@ -71,7 +92,14 @@ for f in [1057,3103,3136,3203]:
  sc.frame_set(f)
  images[str(f)]=hashlib.sha256(renderer.render()).hexdigest()
 renderer.close()
+assert len(exposed)==52
+for frames in exposed.values():
+ assert frames==list(range(frames[0],frames[-1]+1))
+assert min(x[-1] for x in exposed.values())-max(x[0] for x in exposed.values())>=240
+# End-on, the opaque gold shaft projects into the common center.
+# The front view must be pixel-identical before and after the orbit.
 assert len(set(images.values()))==1
-data=dict(all_frames=sc.frame_end,plates=summary,minimum_rail_margins_px=[round(min(x),3) for x in zip(*margins)],world_fixed_pins=len(tips),matched_rgb=images,steady_shots=list(cameras),front_return_frames=len(turn))
+
+data=dict(all_frames=sc.frame_end,plates=summary,minimum_rail_margins_px=[round(min(x),3) for x in zip(*margins)],world_fixed_pins=len(tips),front_rgb=images,changed_pixels_at_center=0,max_shaft_contact_error_px=max(joined_error),stationary_gallery_parts=len(positions),steady_shots=list(cameras),front_return_frames=len(turn))
 print(json.dumps(data,indent=2))
 if '--' in sys.argv:Path(sys.argv[-1]).write_text(json.dumps(data,indent=2)+'\n')

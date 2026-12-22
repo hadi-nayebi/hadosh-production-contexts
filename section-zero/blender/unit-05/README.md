@@ -11,13 +11,15 @@ Run these checks on both the authored scene and the encoded picture. Scrub every
 | Spoken cue | Required visible state |
 |---|---|
 | Remember this photograph | One centered amber point grows into the first inset print. Show both perforated rails. The arrows visibly leave it during the pause. |
+| Then we gave speed its own axis | Use thin dashed lines with no arrowheads for coordinates. Keep the three labels clear of moving tips. |
 | Here, each boat sits at the tip | The descent is complete. The second print sits under the same thirteen endpoints. Each print appears once. Keep every later reference in live geometry. |
 | Look closer, keep the tips | Only the original thirteen arrows and their shared origin are present. No guide shaft, survey graphics or frame. Hold the tips on “keep”. |
 | Much, much farther away | Let the eye discover the distance over the two emphases. The full side composition settles on “away”. A late marker on an already compressed bundle fails this test. |
 | As straight lines from the distant origin | Keep the distant joint visible at the onset of “origin”. Use the following pause to arrive at the tips before “Or”. |
-| Curving in toward a local origin | Hold the camera still. The incoming paths converge into a single shaft and separate only at the advancing joint. Keep the thirteen tips fixed. Restore straight paths in place. |
-| Average and boatness | After one withdrawal to the side view, hold the lens, pose and visible origin through the word study. |
-| Now look back | Traverse the same path in reverse. The screen distance between the common origin and the local center diminishes to zero. Recover the original front view without a second bend, image or marker swap. |
+| Or bend them at the local origin | Hold the lens still. The shared shaft reaches the original workshop zero. Seven arrows turn back and six continue forward, with all thirteen tips fixed. Light follows the shaft for the shared coordinate, then the local branches for the differences. |
+| From here, they point almost the same way | Restore the straight paths. Let the boats take shape in fixed positions, six above and seven below the arrows. Keep them legible together for eight seconds. |
+| Average and boatness | Hold the side view as the mean grows in gold. Highlight the ending shared by kindness and darkness, then the noun in boatness. |
+| Now look back | Traverse the same path in reverse. Keep the mean fully opaque. The screen distance from the common origin to the arithmetic mean of the tips falls to zero. Recover the original front view without a second bend, image or marker swap. |
 
 ## Edit a moment
 
@@ -29,7 +31,7 @@ Open the supplied Unit 5 project in Blender 4.3.2. Time is local at 30 frames pe
 | 343–802 | B050–B051 | Axis, Lift, Memory 02, vessel shafts |
 | 803–1365 | B052 and pullback | Distant, camera, 13 shafts |
 | 1366–1977 | B053 and curved alternative | Common run, Arc, Local |
-| 1978–2218 | B054 | Pair of live tips |
+| 1978–2218 | B054 | Wire boat, shared shafts |
 | 2219–2660 | B055, shared direction | Mean, Wire boat, Keystone |
 | 2661–2950 | B055, word study | Root, Ending, Name |
 | 2951–3203 | B056 | Camera, Mean, Distant |
@@ -45,6 +47,7 @@ OUT=build blender --factory-startup -b -t 2 --python-exit-code 1 -P build.py
 python3 check_map.py build
 blender --factory-startup -b -t 2 -Y build/Direction-05.blend --python-exit-code 1 -P test_edit.py
 blender --factory-startup -b -t 2 -Y build/Direction-05.blend --python-exit-code 1 -P test_reveal.py -- build/scene-checks.json
+blender --factory-startup -b -t 2 -Y build/Direction-05.blend --python-exit-code 1 -P test_depth.py -- build/depth.json
 python3 film.py build/Direction-05.blend
 ```
 
@@ -61,6 +64,6 @@ python3 seek_test.py build/exports
 
 ## Verification and credits
 
-The geometry checks cover both photographic registrations, text clearance, full-pose holds, word timing, the direction of travel and the final alignment. The scene check reopens all 3,203 frames and compares native RGB renders before and after the orbit. The join and direct-seek tests cover the encoded review movies. The approved local clock is used directly, so the visual and audio cues share the same seconds. The older guide supplies beat order only. The edit test changes a single frame of the word boatness in memory, compares its two neighbors, restores the original action and verifies the on-disk project is unchanged.
+The shared coordinate has length 33 in workshop units. Measure deviation as transverse offset divided by distance along the mean. Check both the projected drawing and the underlying orthogonal example against 5%. Test the full tip-to-tip angular spread separately. The geometry checks cover both photographic registrations, text clearance, full-pose holds, word timing, the direction of travel and the final alignment. The scene check reopens all 3,203 frames and compares native RGB renders before and after the orbit. The join and direct-seek tests cover the encoded review movies. The approved local clock is used directly, so the visual and audio cues share the same seconds. The older guide supplies beat order only. The edit test changes a single frame of the word boatness in memory, compares its two neighbors, restores the original action and verifies the on-disk project is unchanged.
 
 Section Zero by Hadi Nayebi / Hadosh Academy. Adapted from the [Direction workshop](../opening/README.md) and its original teaching material under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The source kit includes the font licenses. Workshop Serif Bold is a renamed adaptation of Fraunces Bold with overlapping contours combined for Blender. The optional outline.py regeneration uses fontTools and skia-pathops. Audio remains in the separate production kit.

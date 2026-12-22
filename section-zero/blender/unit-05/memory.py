@@ -27,10 +27,13 @@ def shot(t):
  # Hold a single plane for both vertical movements and the matching speed print.
  settle=ramp(t,9.53,11.55)
  oblique=band(t,20.47,22.97,27.25,32.8)
- q=Q3.slerp(Q4,settle)
- q=Q(Z,rad(22.4*oblique))@q@Q(X,rad(-16*oblique))
  d=keys(t,(8.9,D3/K),(9.53,D3/K),(11.55,D4/K),(20.47,D4/K),(22.97,6.76),(27.25,6.76),(32.8,D4))
- camera((q@Z)*d,q,1)
+ from direction import mean as center,Q5
+ # Complete the initial move looking precisely down the arithmetic mean.
+ u=ramp(t,27.25,32.8)
+ q=Q3.slerp(Q4,settle) if t<=27.25 else Q4.slerp(Q5,u)
+ q=Q(Z,rad(22.4*oblique))@q@Q(X,rad(-16*oblique))
+ camera(center*u+(q@Z)*d,q,1)
 def boxes(key,rects):
  v=[];fs=[]
  for x0,y0,x1,y1 in rects:
@@ -90,6 +93,7 @@ def grille(t):
  if a>.001:
   for j in range(-6,7):
    for axis,k in [(X,'X'),(Y,'Y')]:
+    if j==0 and t>20:continue
     p=(X+Y-axis)*(.238*j)
     line('Datum '+k+str(j),p-axis*1.55,p+axis*1.55,.0041 if j else .0054,'62B6B6',(.235 if j else .34)*a*(1-.47*abs(j)/6),.04,flat=True)
  for i,(k,u,c,dist,tx,ty) in enumerate([('size',X,'97EBE1',2.02,1116,400),('history',Y,'B1D3FF',2.0,801,140),('speed',Z,'FFD592',1.41,640,53)]):
@@ -102,15 +106,30 @@ def grille(t):
    g=max(g,ramp(t,12.08,12.99))
    h+=pulse(t,12.77,.64)
   if v<.001: continue
-  p=u*dist*g
-  line('Axis rear '+k,-p*.86,O,.005,c,.42*v,.05)
-  line('Axis '+k,O,p,.0067+.0025*h,c,v*.73,.1)
-  if g>.06:line('Axis head '+k,p-u*.086,p,.026,c,v,.38,'tip')
-  lx,ly=project(p)
-  if i==0:tx,ty=lx+77,ly-12
-  if i==2 and t<18:ty=94
-  if i==1:inkline('History attachment' ,tx-12,ty+22,lx+6,ly-6,1.45,c,v*ramp(g,.85,1)*.80,.12)
-  label('Axis word '+k,k,'script',tx,ty,31.5+2*h,c,v*ramp(g,.65,.96),.11)
+  # Axes are rulers, with a quiet negative side. Reveal the dashes
+  # in order without stretching them or putting vessel heads on them.
+  # Omit the central grid lines when an axis occupies the same space.
+  for sign,weight in ((1.,.95),(-1.,.57)):
+   count=(18,10,13)[i]
+   extent=dist*(1. if sign>0 else .86)
+   step=extent/count
+   for j in range(count):
+    lo=(j+.28)*step;hi=min((j+.90)*step,g*extent)
+    if hi<=lo:break
+    start=u*(sign*lo);finish=u*(sign*hi)
+    line('Axis '+k+(' + ' if sign>0 else ' − ')+str(j),start,finish,
+         (.895+.125*h)*depth(start)/F,c,v*weight,.07,flat=True)
+  lx,ly=project(u*dist)
+  if i==0:tx,ty=lx+67,ly-5
+  if i==2:ty=94 if t<18 else 53
+  if i==1:
+   # Label the near end of the axis, clear of the adjacent orange vectors.
+   ax,ay=project(-u*dist*.86)
+   tx,ty=ax-62,ay+40
+  opacity=v*ramp(g,.65,.96)
+  hh=31.5+2*h
+  label('Axis word '+k,k,'script',tx,ty,hh,c,opacity,.11)
+  if opacity>.06:s.rects.append((s.f,'axis '+k,tx,ty,tw(k,hh,'script'),hh,opacity))
 
 def plate_tag(k,p,dx,dy,a):
  if a<=.001:return
@@ -131,7 +150,8 @@ def vectors(t):
  # Settle into exactly the same perspective as the continuously held front view.
  # At every point the rear end projects through the visible amber contact.
  settle=ramp(t,27.25,32.8)
- rear=root-s.B*(14*settle)
+ from direction import LENGTH, mean as center
+ rear=root+center*settle-s.B*(LENGTH*settle)
  allpins={}
  for i,k in enumerate(names):
   fast=k in ('speedboat','houseboat')
@@ -172,8 +192,7 @@ def vectors(t):
    h=band(t,14.49 if k=='speedboat' else 16.54,14.89 if k=='speedboat' else 16.95,17.56,18.0)
    line('Projection | '+k,O,flat[k],.0044,c,h*.70,.08,flat=True)
    sphere('Foot | '+k,flat[k],.015,c,h*.88,.24)
-   for j in range(7):
-    line('Lift | '+k+str(j),flat[k].lerp(p,j/7),flat[k].lerp(p,(j+.42)/7),.0048,c,h*.83,.08,flat=True)
+   line('Lift | '+k,flat[k],p,.004,c,h*.58,.08,flat=True)
  s.layer='04  /  Names • porcelain and leader lines'
  for k in ['speedboat','houseboat']:
   a=band(t,13.31 if k=='speedboat' else 15.95,13.86 if k=='speedboat' else 16.52,17.43,17.78)
@@ -181,7 +200,7 @@ def vectors(t):
   else:plate_tag(k,allpins[k],-203,84,a)
  s.layer='05  /  Local and distant origins'
  a=ramp(t,6.12,6.74)
- x,y=project(root)
+ x,y=project(rear)
  r=lerp(.049*F/depth(root),9.71,settle)
  sphere('Distant | hearth',screen(x,y,.81),r*.81/F,'FFB650',a,.91)
  sphere('Distant | hearth | heart',screen(x,y,.80),r*.52*.81/F,'FFF1B6',a,.85,True)

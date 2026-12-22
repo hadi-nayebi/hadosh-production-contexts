@@ -54,22 +54,34 @@ for a,b in [(11.6,20.45),(33,35.4),(39,40.07),(44.9,51.94),(53.6,62.33),(65.44,9
  q['pose_drift_'+str(a)+'_to_'+str(b)]=fixed(a,b)
 def projected(t):return float(at(t)[4]-at(t)[6])
 cues=[39,40.1,41.4,42.11,42.87,43.56,43.85,44.15,44.52,44.88,52.47,53.6,55.4,59.56,98.67,100.99,102.98,103.40]
-q['cues']=[dict(time=t,frame=frame(t),horizontal_origin_to_mean_px=round(projected(t),2),tip_spread_y_px=round(float(np.ptp(pins(t)[:,1])),2),projected_common_depth_px=round(float(camera[frame(t)-1,9]-at(t)[6]),3)) for t in cues]
+q['cues']=[dict(time=t,frame=frame(t),horizontal_origin_to_mean_px=round(projected(t),2),tip_spread_y_px=round(float(np.ptp(pins(t)[:,1])),2),projected_mean_span_px=round(float(np.linalg.norm(at(t)[4:6]-at(t)[6:8])),3)) for t in cues]
 assert projected(41.4)>projected(40.1)+35
 assert projected(42.11)<330 and projected(42.87)<500
-assert 620<projected(43.56)<projected(43.85)<820
-assert projected(44.15)<920<projected(44.52)<projected(44.88)
+assert 690<projected(43.56)<projected(43.85)<860
+assert projected(44.15)<990<projected(44.52)<projected(44.88)
 assert projected(44.88)>1000 and at(52.47)[6]>60
 assert max(np.abs(pins(53.6)-pins(62.3)).ravel())<.003
-assert np.ptp(pins(53.6)[:,1])>460 and np.ptp(pins(44.9)[:,1])>160
+assert np.ptp(pins(53.6)[:,1])>460 and 77<np.ptp(pins(44.9)[:,1])<93
 assert np.ptp(pins(42.87)[:,1])>235
-assert 70<at(54.31)[2]<at(54.75)[2]<at(55.4)[2]<570
+assert abs(at(55.4)[2]-camera[frame(55.4)-1,9])<.003
+assert abs(at(55.4)[3]-camera[frame(55.4)-1,10])<.003
+assert (pins(55.4)[:,0]<at(55.4)[2]).sum()==7
+assert 70<at(54.31)[2]<at(54.75)[2]<at(55.4)[2]<760
 assert np.max(abs(pins(33.1)-pins(106.7)))<.002
 assert np.max(abs(camera[frame(35.2)-1,2:9]-camera[-1,2:9]))<.00001
 for a,b,sign in [(35.4,44.88,1),(98.67,103.4,-1)]:
- depth=np.array([camera[f-1,9]-path[f][6] for f in range(frame(a),frame(b)+1)])
- assert np.min(sign*np.diff(depth))>-.005 and min(depth)>-.002 and max(depth)>1009
+ depth=np.array([path[f][4]-path[f][6] for f in range(frame(a),frame(b)+1)])
+ assert np.min(sign*np.diff(depth))>-.005 and min(depth)>-.002 and max(depth)>1069
 q['tag_count']=len(bounds)
+# Test both sides of the optical path against the same mean ray.
+for t in (33,35.4,103.40,106.70):
+ assert np.linalg.norm(at(t)[4:6]-at(t)[6:8])<.01
+for t in (44.90,48.80,53.60,62.33,67.01,80.78,98.50):
+ r=pins(t)-at(t)[6:8]
+ m=at(t)[4:6]-at(t)[6:8]
+ transverse=abs(r[:,1]*m[0]-r[:,0]*m[1])
+ assert (r@m).min()>0 and np.max(transverse/(r@m))<.05
+
 q['max_step_on_return_px']=float(np.max(np.linalg.norm(np.diff([pins(i/30) for i in range(2960,3110)],axis=0),axis=2)))
 assert q['max_step_on_return_px']<11
 (p/'measurements.json').write_text(json.dumps(q,indent=2)+'\n')
