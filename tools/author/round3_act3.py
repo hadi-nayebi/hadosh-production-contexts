@@ -214,9 +214,11 @@ kids = []
 kids.append(ppin("grail", "p1", (0, -300), [words_node("ink", typed("The cat sat on the mat.", s('hope', 'understand'), 0.09)),
   {"type": "text", "tier": "inkS", "at": [-10, 80], "text": "in French:", "style": {"align": "right"}, "readUntil": "@named.Transformer", "readUntil_why": "round 19 text check: the small label is read with the hope; when the camera steps back to show the model forming it is 47 px and the narration has moved on", "in": {"at": "@hope.translate", "dur": "std", "preset": "fade"},
    "why": "the goal not yet reached, in the film's own sign for a missing word: the underlined blank (r7 review B6: 'in French: …' read as an unfilled placeholder)"},
-  {"type": "rect", "box": [10, 90, 150, 6], "radius": 3, "fill": INK_A, "in": {"at": "@hope.translate+0.2", "dur": "std", "preset": "fade"},
-   "why": "the blank where the French will go, the same amber underline as the blanks on pages 2 and 3"}],
-  "@named:end+0.6", "S19: an English sentence (understand) and the empty place where its French should be (translate): the goal, not yet reached; the same sentence is translated in S23"))
+  {"type": "rect", "box": [10, 90, 150, 6], "radius": 3, "fill": INK_A, "in": {"at": "@hope.translate+0.2", "dur": "std", "preset": "fade"}, "out": {"at": "@team.attention+0.3", "dur": "std", "preset": "fade"},
+   "why": "the blank where the French will go, the same amber underline as the blanks on pages 2 and 3; it gives way to the French when the architecture built around attention is named"},
+  dict(words_node("inkS", typed("Le chat s'est assis sur le tapis.", s('team', 'attention') + 0.4, 0.12), color=INK_A), at=[0, 150], style={"align": "center"}, readUntil="@named.Transformer",
+       why="round 19 (own watch of the full render, 90-106 s: the blank after 'in French:' stood empty for 16 s and was never filled, an unpaid set-up): the French is written in, word by word, as 'a new architecture around attention' is said. The Transformer paper's own first result was English-to-French translation, so the old goal is met by the architecture the next lines explain; amber, the film's colour for a filled blank")],
+  "@named:end+0.6", "S19: an English sentence (understand) and the empty place where its French should be (translate): the goal; it is met in French on 'attention', when the team's architecture is named"))
 
 # S22 and S29: attention, drawn on the page: one arc from the blank back to every earlier word, then an even stream of beads along
 # every arc from the word to the blank, on one phase grid. An arc's width and its number of beads are that word's weight. The weights

@@ -93,10 +93,61 @@
       "dur": "std",
       "preset": "fade"
      },
-     "why": "the blank where the French will go, the same amber underline as the blanks on pages 2 and 3"
+     "out": {
+      "at": "@team.attention+0.3",
+      "dur": "std",
+      "preset": "fade"
+     },
+     "why": "the blank where the French will go, the same amber underline as the blanks on pages 2 and 3; it gives way to the French when the architecture built around attention is named"
+    },
+    {
+     "type": "text",
+     "tier": "inkS",
+     "at": [
+      0,
+      150
+     ],
+     "text": "Le chat s'est assis sur le tapis.",
+     "words": [
+      {
+       "text": "Le",
+       "t": 102.498
+      },
+      {
+       "text": "chat",
+       "t": 102.618
+      },
+      {
+       "text": "s'est",
+       "t": 102.738
+      },
+      {
+       "text": "assis",
+       "t": 102.858
+      },
+      {
+       "text": "sur",
+       "t": 102.978
+      },
+      {
+       "text": "le",
+       "t": 103.098
+      },
+      {
+       "text": "tapis.",
+       "t": 103.218
+      }
+     ],
+     "wrap": 1400,
+     "color": "#6a2c00",
+     "style": {
+      "align": "center"
+     },
+     "readUntil": "@named.Transformer",
+     "why": "round 19 (own watch of the full render, 90-106 s: the blank after 'in French:' stood empty for 16 s and was never filled, an unpaid set-up): the French is written in, word by word, as 'a new architecture around attention' is said. The Transformer paper's own first result was English-to-French translation, so the old goal is met by the architecture the next lines explain; amber, the film's colour for a filled blank"
     }
    ],
-   "why": "S19: an English sentence (understand) and the empty place where its French should be (translate): the goal, not yet reached; the same sentence is translated in S23 (written in ink on the paper's page 1)"
+   "why": "S19: an English sentence (understand) and the empty place where its French should be (translate): the goal; it is met in French on 'attention', when the team's architecture is named (written in ink on the paper's page 1)"
   },
   {
    "type": "pin",
