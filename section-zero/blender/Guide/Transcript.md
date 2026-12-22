@@ -1,13 +1,13 @@
 # Direction
 
-**Hadosh Academy · Section Zero · Cut 12**  
+**Hadosh Academy · Section Zero · Cut 13**  
 Units 1–6 · 08:38.000 · 30 fps
 
 Times mark the start of each picture cue in the full film. Speech can start before or after the picture changes. The opening includes 26 frames of music before the first spoken strip.
 
 The [cue index](Cues.csv) gives the frame ranges of the picture and narration. [Word timings](Words.csv) are approximate and come from the six Blender scenes. All frames start at 1. First and last frames are inclusive, and time ranges end at the start of the following frame.
 
-Use [locate.py](locate.py) to jump from a phrase to a scene. Run `python3 Guide/locate.py --find "what makes a boat a boat"` from the package folder. The [optional subtitle file](Direction-Cut-12.srt) follows the full film using the same word timings.
+Use [locate.py](locate.py) to jump from a phrase to a scene. Run `python3 Guide/locate.py --find "what makes a boat a boat"` from the package folder. The [optional subtitle file](Direction-Cut-13.srt) follows the full film using the same word timings.
 
 ## 1 · The workshop
 

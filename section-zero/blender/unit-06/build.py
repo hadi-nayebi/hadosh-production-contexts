@@ -22,18 +22,47 @@ T=d.Q5;M=d.mean;O1=d.FAR;L=d.LENGTH;HB='houseboat';CT='cutter'
 SIDE=T@Q(Y,-pi/2)
 local=lambda x,y,z:T@V((x,y,z))
 ivory='FFF0CE';cold='9FCBD6'
-# Fixed side view makes translation and positive scaling directly comparable.
+# The local move stays on the two endpoints. The wider composition is
+# driven by the gold copy, with its translation and scale solved together.
+NEAR=4.16
+WIDE=43.6
+MX,MY=705,489
+WX,WY=1035,551
+def smooth(t,start,end):
+ u=clamp((t-start)/(end-start))
+ return u*u*u*(10+u*(6*u-15))
+def travel(t):
+ return smooth(t,54.82,60.94)
+def dolly(u):
+ return NEAR*(WIDE/NEAR)**u
 def camerat(t):
- a=ramp(t,44.55,46.55);g=ramp(t,69.04,75.62)
- z=band(t,46.55,48.47,54.81,57.12)
- distance=exp(lerp(log(D4*lerp(1.,shrink,ramp(t,24.79,25.72))),log(48.),a)-z*log(48/5.45))
- x=640+310*a-245*z;y=360+157*a-45*z
- q=T@Q(Z,roll*a)@Q(Y,-pi/2*a)
- target=M
+ a=smooth(t,44.4,48.62);g=ramp(t,69.04,75.62)
+ distance=D4*lerp(1.,shrink,ramp(t,24.79,25.72))
+ q=T;x=640;y=360;target=M
+ if a>0:
+  # Sweep the camera around the real houseboat step. Use the projected
+  # bearing as a guide, so the tip keeps moving upward during the turn.
+  B0=T@Z
+  z=B0.dot(axis)
+  tangent=(B0-axis*z).normalized()
+  arc=tangent.angle(SIDE@Z)
+  if axis.dot(tangent.cross(SIDE@Z))<0:arc=-arc
+  b=Q(axis,arc*a)@tangent
+  b=b*sqrt(1-(z*(1-a))**2)+axis*(z*(1-a))
+  k=(axis-b*axis.dot(b)).normalized()
+  angle=lerp(math.atan2(delta.dot(T@Y),delta.dot(T@X)),math.atan2(delta.dot(SIDE@Y),delta.dot(SIDE@X)),a)
+  xx=k*cos(angle)+k.cross(b)*sin(angle)
+  q=Matrix((xx,b.cross(xx),b)).transposed().to_quaternion()
+  x=lerp(640,MX,a);y=lerp(360,MY,a)
+  distance=lerp(distance,NEAR,a)
+ if a>=1:
+  q=SIDE
+  u=travel(t);distance=dolly(u)
+  x=lerp(MX,WX,u);y=lerp(MY,WY,u)
  if g>0:
   q=SIDE.slerp(endq,g)
-  x,y=lerp(950+(H-M).dot(SIDE@X)*F/48,640,g),lerp(517-(H-M).dot(SIDE@Y)*F/48,360,g)
-  distance=exp(lerp(log(48+(H-M).dot(-(SIDE@Z))),log(4.6),g))
+  x,y=lerp(WX+(H-M).dot(SIDE@X)*F/WIDE,640,g),lerp(WY-(H-M).dot(SIDE@Y)*F/WIDE,360,g)
+  distance=exp(lerp(log(WIDE),log(4.6),g))
   target=H
  camera(target+(q@Z)*distance+(q@X)*((640-x)*distance/F)+(q@Y)*((y-360)*distance/F),q,1.)
 def point(name,p,c,r,a):
@@ -130,7 +159,9 @@ def fleet(t):
   a*=1-amplify*.56*(1-pulse(t,talk,1.54 if g!=3 else 2.38))
   if k==HB:a=1.;emphasis+=ramp(t,45.58,46.58)
   c=mix(d.HUES[k],group_ink,band(t,29.02,30.68,44.88,47.66)*.89)
-  a*=alpha*(1-(.75 if k!=HB else .24)*(1-front))
+  reveal=band(t,55.22,58.35,62.12,64.44)
+  c=mix(c,group_ink,reveal*.92)
+  a*=alpha*(1-((.83-.45*reveal) if k!=HB else .14)*(1-front))
   rad=lerp(1.,max(.0094/pix,1.6),front)+emphasis*.78
   hh=lerp(3.4,max(.031/pix,6.3),front)+emphasis*1.6
   rr=lerp(2.9,max(.026/pix,5.34),front)+emphasis*2.45
@@ -141,8 +172,8 @@ def fleet(t):
   sphere('Pin | '+k,p,rr*pix,c,a,.62)
   sphere('Nucleus | '+k,p+s.B*rr*pix*.88,rr*pix*.42,mix(c,'FFFFFF',.6),a,.3,True)
  s.layer='02  /  Gold mean and origin'
- d.light('Distant | hearth',O1,9.71+2.4*pulse(t,57.12,.56),'FFB650','FFF1B6',alpha)
- if t<44.67:
+ d.light('Distant | hearth',O1,9.71+2.4*pulse(t,60.94,.7),'FFB650','FFF1B6',alpha*(1-band(t,44.4,45.19,54.22,54.87)))
+ if t<44.61:
   import meaning
   meaning.average(102.46,d.tips,O1,M)
  else:
@@ -217,7 +248,7 @@ def compare(t,p):
  s.layer='04b  /  Grouped by use'
  # Follow the two named endpoints throughout the entire experiment.
  x,y=p[HB];u,v=p[CT]
- a=band(t,20.56,21.6,44.55,45.13)
+ a=band(t,20.56,21.6,44.80,45.12)
  b=band(t,20.56,21.6,44.18,44.78)
  slide=ramp(t,26.56,28.32)
  hx=lerp(469,1159,ramp(t,24.8,25.90))-55*ramp(t,27.11,27.45);hy=lerp(653,204,ramp(t,26.15,27.32))
@@ -257,17 +288,24 @@ def compare(t,p):
   inkline('Voyage pointer',709,235,822,234,1.5,MINT,a*.72)
  m.vessel(HB,1121,345,172,band(t,40.46,41.29,44.46,45.03),.11,pulse(t,43,.94))
 def step(t):
+ time=t
  t=float(np.interp(t,[0,44.55,47.45,48.35,48.53,50.07,54.22,54.81,57.12,58.66,61.14,62.32,63.33,64.02,69.04,75.62,78],[0,40.23,44.3,45.26,46.36,47.97,51.69,52.34,54.41,56.47,58.93,60.08,61.94,63.16,65.14,71.69,74]))
- if not 43.1<t<67.7:return
+ if not 44.8<time<72.0:return
  s.layer='05  /  A step from the mean'
  a=band(t,44.3,45.26,65.04,66.64)
  x,y=project(M);u,v=project(M+delta);ox,oy=project(O1)
- label('Boatness','boatness','roman',x,y+83,34,GOLD,a,.17)
- inkline('To mean',x,y+51,x,y+11,1.7,GOLD,a)
- b=band(t,44.53,45.32,64.88,65.74)
- label('Destination','houseboat','roman',1092,204,31,MINT,b)
- inkline('Houseboat tip',u+13,v,977,211,1.6,MINT,b)
- m.vessel(HB,1103,314,212,band(t,44.15,45.13,65.05,66.02),.14*sin(t*.45),pulse(t,61.62,1.0))
+ tx=min(x+192,1135)
+ label('Boatness','boatness','roman',tx,y+86,34,GOLD,a,.17)
+ inkline('To mean',x+15,y+4,tx-8,y+55,1.7,GOLD,a)
+ b=band(time,44.8,45.12,68.3,69.7)
+ label('Destination','houseboat','roman',1104,204,lerp(27,31,smooth(time,45.12,48.48)),MINT,b)
+ h=travel(time)
+ # Keep the leader outside the wire hull as the boat tip moves below it.
+ knee=smooth(h,.42,.81)
+ ex=lerp(979,966,knee);ey=lerp(204,409,knee)
+ inkline('Houseboat tip',u+9-17*knee,v+3-13*knee,ex,ey,1.6,MINT,b)
+ inkline('Outside hull',ex,ey,979,204,1.6,MINT,b*knee)
+ m.vessel(HB,1124,320,208,band(t,44.15,45.13,65.05,66.02),.14*sin(t*.45),pulse(t,61.62,1.0))
  a=band(t,46.32,46.73,65.21,66.42)
  progress=ramp(t,46.36,47.97)
  if a>.001:
@@ -280,25 +318,29 @@ def step(t):
   if t<65:
    d.sheen('short step',M,M+delta*.86,.034,'FFFCBC',1.34*ramp(t,60.08,61.94)-.16,.21,.7*band(t,60,60.54,61.6,62.1))
  if t>50:
-  b=band(t,54.39,54.76,57.11,58.29)
+  b=band(time,60.04,60.77,62.14,62.93)
   label('Common origin','common origin','roman',ox+70,oy+82,26,ivory,b,.14)
   inkline('Source',ox,oy+52,ox,oy+15,1.65,GOLD,b)
 def copy_and_homes(t):
+ time=t
  t=float(np.interp(t,[0,44.55,47.45,48.35,48.53,50.07,54.22,54.81,57.12,58.66,61.14,62.32,63.33,64.02,69.04,75.62,78],[0,40.23,44.3,45.26,46.36,47.97,51.69,52.34,54.41,56.47,58.93,60.08,61.94,63.16,65.14,71.69,74]))
  if t<51.64:return
- s.layer='06  /  Translate then extend'
- progress=ramp(t,52.34,54.41);scale=1+(factor-1)*ramp(t,56.47,58.93)
- progress*=exp((progress-1)*log(48/5.45))
+ s.layer='06  /  Return and grow'
+ # A constant world length would shrink as the view widens. Compensate
+ # for depth, then grow the visible length too. Both finish at the origin.
+ reach=travel(time)
+ ratio=dolly(reach)/WIDE
+ progress=reach*ratio
+ scale=ratio*lerp(WIDE/NEAR,factor,reach)
  start=M.lerp(O1,progress);end=start+delta*scale
- b=ramp(t,51.69,52.33)
+ b=smooth(time,54.24,54.84)
  h=ramp(t,65.15,71.69)
- reach=ramp(t,56.47,58.93)
  w=4.6+1.46*reach
  ray('House mean',start,end,GOLD,w,9.4,b,0,.62)
- point('Travel pin',start,GOLD,5.5,b*(1-ramp(t,54.3,54.58)))
+ point('Travel pin',start,GOLD,5.5,b*(1-ramp(reach,.92,1.)))
  for j in range(3):
-  pos=start+delta*(.39+.066*j);perp=delta.cross(SIDE@Z).normalized()*.044
-  line('Traveller %d'%j,pos-perp,pos+perp,.0075,MINT,b*(1-ramp(t,56.39,57.07)),.31,flat=True)
+  pos=start+delta*scale*(.39+.066*j);perp=delta.cross(SIDE@Z).normalized()*.044*scale
+  line('Traveller %d'%j,pos-perp,pos+perp,.0075*scale,MINT,b*(1-ramp(reach,.45,.88)),.31,flat=True)
  if t<65:
   d.sheen('long direction',O1,H,.151,'FFFAAB',1.37*ramp(t,61.9,63.37)-.15,.19,.79*band(t,61.86,62.28,63.19,63.48))
  a=band(t,62.81,63.4,65.35,66.36)
@@ -306,8 +348,8 @@ def copy_and_homes(t):
  label('House','house','roman',x+168,y,40,GOLD,a,.23)
  inkline('Long label',x+40,y,x+85,y,1.65,GOLD,a)
  s.layer='07  /  Homes'
- if t<58.24:return
- strength=ramp(t,58.35,59.25)
+ if time<57.7:return
+ strength=smooth(time,57.72,60.88)
  # The group exists in 3D before the camera moves. The central vector is the
  # arithmetic mean, and is never replaced with the source of a new set of rays.
  # Two local readings, floor area to the right and age upward.
@@ -316,9 +358,9 @@ def copy_and_homes(t):
  offsets=center({i:endq@V((dx*4.6/F,-dy*4.6/F,0)) for i,(dx,dy) in enumerate(placements)})
  inks=['81E2C1','93DDE6','F6BAD2','F1DB8C','98BFFF','FFBB85','FFA78A','8CD7FF','FF9FAD','78E1CC','FFCE8E','D4B5F9']
  for i,off in offsets.items():
-  tip=H+off;clr=inks[i]
+  tip=end+off*(scale/factor);clr=inks[i]
   radius=1.28+3.94*h
-  ray('House %02d'%i,O1,tip,clr,1.35+1.18*h,2.44+h*3.42,strength*(.24+.50*h),radius,.15)
+  ray('House %02d'%i,start,tip,clr,1.35+1.18*h,2.44+h*3.42,strength*(.24+.50*h),radius,.15)
   point('Home pin %02d'%i,tip,clr,radius,strength*(.46+.54*h))
   a=ramp(t,67.12+.051*i,68.64+.049*i)
   if a>.001:
@@ -331,7 +373,7 @@ def copy_and_homes(t):
    if diff.length>.17:
     line('Home tie %02d'%i,tip+diff.normalized()*.034,anchor-diff.normalized()*.155,.002,clr,a*.63*ramp(t,70.45,71.74),.15,flat=True)
    m.home(i,pos,endq@Q(X,.18)@Q(Y,-.47+.11*sin(i*31)),size,a,clr)
- point('House mean point',H,GOLD,6.1+3.06*pulse(t,72.72,.67),strength)
+ point('House mean point',end,GOLD,6.1+3.06*pulse(t,72.72,.67),strength)
  # The mean is seen end-on, just as it was in B056.
  if t>70.92:
   point('Average glint',H,GOLD,10.8,ramp(t,71.31,72.52))

@@ -1,6 +1,6 @@
 {
-  "edition": "Direction • Units 01–06 • Cut 12",
-  "timeline": "Direction-Cut-12.blend",
+  "edition": "Direction • Units 01–06 • Cut 13",
+  "timeline": "Direction-Cut-13.blend",
   "fps": 30,
   "units": [
     {
@@ -73,7 +73,7 @@
       "cues": 10,
       "title": "Three at a time",
       "owner_title": "Three at a time",
-      "stem": "Direction-Unit-06-Cut-12",
+      "stem": "Direction-Unit-06-Cut-13",
       "renderer": "export",
       "script": "unit-06/export.py",
       "chapter": "Three at a time · boats by purpose"
@@ -95,10 +95,10 @@
     "Audio/Mix-13.flac"
   ],
   "pcm_sha256": "599c48e307c445a60a0618a861619439c5526a835b5026b180970495510226e0",
-  "film_sha256": "289502271a10c32d1b5f78f548b57b93cc9237fc489c1ad6a33ba79dad70c59c",
+  "film_sha256": "a5c93c787bee3fcb9c6197506cac200756abf164e47575f44777efbc90306894",
   "sample_rate": 48000,
-  "cut": "12",
-  "movie": "Direction-Units-01-06-Cut-12.mp4",
+  "cut": "13",
+  "movie": "Direction-Units-01-06-Cut-13.mp4",
   "mix_frames": [
     1290,
     1391,
