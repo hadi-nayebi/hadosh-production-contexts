@@ -49,7 +49,7 @@ for f in range(1,sc.frame_end+1):
    assert min(margins[-1])>=48 and min(lx,1280-rx)>=107,(f,lx,rx,ty,by)
   r[p.name].append(f)
   if p.name.startswith('Memory 02') and p.color[3]>=.98499:full.append(f)
- if 6.94<t<52.49:
+ if 6.94<t<51.65:
   shaft=sc.objects['Shaft | canoe']
   dot=sc.objects['Distant | hearth']
   delta=math.dist(pos(dot.matrix_world.translation),pos(shaft.matrix_world.translation))
@@ -69,13 +69,16 @@ for f in range(1,sc.frame_end+1):
    pose=[p.matrix_world.translation.copy() for p in tips]
    anchor=shafts[0].matrix_world.translation.copy()
   assert max((p.matrix_world.translation-q).length for p,q in zip(tips,pose))<1e-6
-  if t<=54.46 or t>=64.05:
+  if t<=51.67 or t>=65.90:
    assert all(p.color[3]>.999 and (p.matrix_world.translation-anchor).length<1e-6 for p in shafts),f
-  # Full convergence lasts until the reversed 1.30-second gather begins.
-  # The individual tangent paths during the split are checked by test_fillet.
-  if 54.47+1.30<=t<=64.04-1.30*2.54/2.83:
+  if 51.67<t<65.90:
+   assert 'Local | joint' not in sc.objects
+   marker=sc.objects['Distant | hearth']
+   assert marker.color[3]>.999
    run=sc.objects['Common run']
    endpoint=run.matrix_world@Vector((0,0,1))
+   assert math.dist(pos(endpoint),pos(marker.matrix_world.translation))<.04,f
+   assert 75<pos(endpoint)[0]<750
    assert run.color[3]>.99
    for k in tips:
     seg=sc.objects['Arc | '+k.name[6:]+' 0']
@@ -84,7 +87,7 @@ for f in range(1,sc.frame_end+1):
     delta=endpoint-seg.matrix_world.translation
     assert delta.dot(u)>0 and delta.cross(u).length<.00001,f
    assert all(a.color[3]<.0001 for a in shafts)
-  if 54.34<=t<=64.24 or 66.31<=t<=98.66:
+  if 54.46<=t<=61.50 or 65.90<=t<=98.66:
    key='close' if t<65 else 'side'
    pose_c=tuple(x for row in cam.matrix_world for x in row)
    if key not in cameras:cameras[key]=pose_c

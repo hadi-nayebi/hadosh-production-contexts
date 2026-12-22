@@ -15,15 +15,15 @@ Run these checks on both the authored scene and the encoded picture. Scrub every
 | Here, each boat sits at the tip | The descent is complete. The second print sits under the same thirteen endpoints from 17.93 to 23.50 seconds. It has 124 frames at full contrast. Each print appears once. Keep every later reference in live geometry. |
 | Look closer, keep the tips | Only the original thirteen arrows and their shared origin are present. No guide shaft, survey graphics or frame. Hold the tips on “keep”. |
 | Much, much farther away | Let the eye discover the distance over the two emphases. The full side composition settles on “away”. A late marker on an already compressed bundle fails this test. |
-| As straight lines from the distant origin | Keep the distant joint visible through most of “origin”. Move from 52.44 to 54.33 seconds to arrive at the tips before “Or”. |
+| As straight lines from the distant origin | Keep the amber junction visible as the camera approaches from 51.67 to 54.46 seconds. |
 | Or bend them at the local origin | Hold the lens still. The shared shaft reaches the original workshop zero. Seven arrows turn back and six continue forward, with all thirteen tips fixed. Light follows the shaft for the shared coordinate, then the local branches for the differences. |
-| From here, they point almost the same way | Restore the straight paths. Thirteen wire models move right in two rows from 66.32 to 80.24 seconds. Slow the rows as the mean grows and keep hulls out of its path. |
+| From here, they point almost the same way | Restore the straight paths. Thirteen wire models move right in two rows during the approach to the word “boatness”. Slow the rows as the mean grows and keep hulls out of its path. |
 | Average and boatness | Hold the side view as the mean grows in gold. Reveal the name on “boatness”. Highlight its ending. Add that ending to kind and dark on the spoken examples, then underline boat. |
 | Now look back | Traverse the same path in reverse. Keep the mean fully opaque. The screen distance from the common origin to the arithmetic mean of the tips falls to zero. Recover the original front view without a second bend, image or marker swap. |
 
 ## The bend
 
-The close view holds while the joint gathers and the seven backward directions turn from 54.47 to 57.30 seconds. The pose stays legible through “the other three”. It opens back into straight rays from 61.50 to 64.04. The camera moves out from 64.24 to 66.29.
+The camera reaches the close view at 54.46 seconds. The junction reaches the local origin at 56.27. The camera pulls back as the rays straighten, starting at 61.50 and reaching the wide view at 65.90. See [the motion keys](motion-plan.json) for the exact trajectory.
 
 At each virtual corner J take the same trim distance d on the incoming and outgoing rays. For unit directions u and v with turn angle θ, the tangent points are J − du and J + dv. One circle of radius d cot(θ/2) connects them. The visible line uses 32 equal-angle chords for that arc followed by the straight segment to the fixed tip. The local branch is tangent to the original ray. Its extension passes through the workshop zero. This is a construction for visualizing components of a vector. The vector itself is straight.
 
@@ -48,7 +48,7 @@ The project uses the same separation of Blender geometry and the review renderer
 
 ## Rebuild or render
 
-The portable production kit supplies the assets and the two timing files. Keep the separate audio sources in the kit. This source directory by itself is insufficient to reproduce the movie. Use Linux, Blender 4.3.2, Python 3.11 or later, NumPy, FFmpeg and ffprobe 7.1, g++ and the zlib development headers. Run from the source directory. Output paths must be writable. The following creates a new silent project and renders it.
+This directory contains the pictures, fonts, motion plan, clock and guide. The prebuilt scene references two libraries in actions/. The build below creates a standalone scene with local actions. The optional sound steps need separate recordings. Use Linux, Blender 4.3.2, Python 3.11 or later, NumPy, FFmpeg and ffprobe 7.1, g++ and the zlib development headers. Run from the source directory. Output paths must be writable. The following creates a new silent project and renders it.
 
 ```sh
 OUT=build blender --factory-startup -b -t 2 --python-exit-code 1 -P build.py
@@ -63,7 +63,7 @@ python3 film.py build/Direction-05.blend
 
 For a hand edit, skip the rebuild and point film.py at the edited copy in its own directory. A complete render creates eight numbered blocks next to the scene. To replace only the origin demonstration, run `python3 film.py build/Direction-05.blend 3` in a directory with a matching set of blocks. Missing blocks render automatically. Rebuild the entire set when editing a shared camera or material. The renderer defaults to four workers. Set WORKERS=1 for a smaller machine.
 
-Recreate the stereo 24-bit mix and the packed scene from the matching stems in the kit. Use fresh output names. The optional assembly requires the original opening movie and verifies its checksum, every decoded frame and its audio before moving either export to the output folder.
+For sound work only, place the selected private WAV files in stems/ according to u5-strips.json and add u5-score.wav. Recreate the stereo 24-bit mix and the packed scene with the commands below. Use fresh output names. The optional assembly requires the original opening movie and verifies its checksum, every decoded frame and its audio before moving either export to the output folder.
 
 ```sh
 python3 stems/rebuild_mix.py build/Unit5.wav

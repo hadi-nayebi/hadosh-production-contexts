@@ -210,5 +210,6 @@ def save(out):
   if area.type=='VIEW_3D':
    area.spaces.active.region_3d.view_perspective='CAMERA';area.spaces.active.overlay.show_overlays=False;area.spaces.active.shading.color_type='OBJECT'
  bpy.context.preferences.filepaths.save_version=0
- bpy.ops.wm.save_as_mainfile(filepath=str(out),compress=True)
+ import clean_scene
+ clean_scene.clean(out)
 

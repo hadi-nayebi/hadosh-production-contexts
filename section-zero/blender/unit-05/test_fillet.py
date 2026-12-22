@@ -32,7 +32,7 @@ stem = [obj['Shaft | '+k] for k in names]
 head = [obj['Head | '+k] for k in names]
 pins = [obj['Pin | '+k] for k in names]
 common = obj['Common run']
-joint = obj['Local | joint']
+joint = obj['Local | joint' if legacy else 'Distant | hearth']
 for o in [*head,*stem,common,*[ob for a in arc for ob in a]]:
     z = np.array([v.co.z for v in o.data.vertices])
     assert o.type=='MESH' and abs(z.min())<1e-5 and abs(z.max()-1)<1e-5, o.name
@@ -86,8 +86,8 @@ assert abs(norms(origin-far)/u5-33)<.001
 assert np.all((dot(base-origin,forward)<0)==(np.arange(13)<7))
 valid_arcs=0
 full_frames=0
-quiet_from,quiet_to=(55.30,61.23) if legacy else (57.30,61.50)
-for f in range(1+round(52*fps),2+round(64.5*fps)):
+quiet_from,quiet_to=(55.30,61.23) if legacy else (56.27,61.50)
+for f in range(1+round(51*fps),2+round(66.3*fps)):
     sc.frame_set(f)
     t=(f-1)/fps
     C=point(sc.camera)
@@ -242,10 +242,9 @@ def interval(key,start,end,require_alpha=False):
                 middle_80_s=float(b-a),lo_s=float(a),hi_s=float(b),
                 peak_px_frame=float(abs(x[i+1]-x[i])),peak_px_s=float(fps*abs(x[i+1]-x[i])),
                 peak_ends_s=float(t[i+1]))
-timing=dict(entry=phase(53,quiet_from),exit=phase(quiet_to,64.5),
-            amber=interval('joint_x',53,quiet_from,True),
-            grouping=interval('tail_span_y_px',53,quiet_from),
-            separation=interval('tail_span_y_px',quiet_to,64.5))
+timing=dict(entry=phase(51.5,quiet_from),exit=phase(quiet_to,66.2),
+            amber=interval('joint_x',51.5,quiet_from,True),
+            withdrawal=interval('joint_x',quiet_to,66.2,True))
 assert full_frames>90 and valid_arcs>13*full_frames
 # Review budgets set ahead of the new render. The older cut's camera
 # projection packed its sign changes into 0.30 and 0.20 s, and the moving
@@ -253,7 +252,7 @@ assert full_frames>90 and valid_arcs>13*full_frames
 # time for the point, and less than half the earlier peak angular steps.
 limits={'entry_peak_deg_frame':8.,'exit_peak_deg_frame':8.,
         'entry_sign_span_min_s':1.,'exit_sign_span_min_s':1.,
-        'joint_middle_80_min_s':1.1,'separation_min_s':.7}
+        'joint_middle_80_min_s':1.1,'withdrawal_min_s':1.1}
 for side in ('entry','exit'):
     counts=np.array([v for s,v in timing[side]['reversal_frames']])
     direction=1 if side=='entry' else -1
@@ -263,8 +262,15 @@ for side in ('entry','exit'):
         fail[side+'_fast_head_turn']=timing[side]['peak_step_deg']
     if timing[side]['first_to_last_reversal_s']<limits[side+'_sign_span_min_s']:
         fail[side+'_compressed_reversals']=timing[side]['first_to_last_reversal_s']
-if timing['separation']['middle_80_s']<limits['separation_min_s']:
-    fail['compressed_separation']=timing['separation']['middle_80_s']
+if timing['withdrawal']['middle_80_s']<limits['withdrawal_min_s']:
+    fail['compressed_withdrawal']=timing['withdrawal']['middle_80_s']
+if not legacy:
+    update('absent_amber',1-col('joint_alpha'),.005)
+    update('separated_tails_px',np.nanmax(col('tail_span_y_px')),1.5)
+    for a,b,sign in [(51.5,quiet_from,1.),(quiet_to,66.2,-1.)]:
+        x=col('joint_x')[(times>=a)&(times<=b)]
+        assert np.isfinite(x).all() and min(sign*np.diff(x))>-.04 and max(abs(np.diff(x)))<10
+        assert np.ptp(x)>630 and min(x)>75 and max(x)<750
 if timing['amber']['middle_80_s']<limits['joint_middle_80_min_s']:
     fail['compressed_amber_motion']=timing['amber']['middle_80_s']
 report={'mode':'24-chord negative control' if legacy else '32-chord fillet',

@@ -1,0 +1,64 @@
+﻿Start,Unit,Cue,Marker,Master first,Master last,Local first,Local last,Picture,Words
+00:00.000,1,B001,01  B001,1,215,1,215,opening/workshop/Atelier.blend,Have you ever wondered how a language model turns words into numbers without losing their meaning?
+00:07.167,1,B002,01  B002,216,344,216,344,opening/workshop/Atelier.blend,"Suppose I gave you every word in English, and asked you to do one thing."
+00:11.467,1,B003,01  B003,345,500,345,500,opening/workshop/Atelier.blend,Turn each word into numbers in such a way that a computer could understand what they mean.
+00:16.667,1,B004,01  B004,501,563,501,563,opening/workshop/Atelier.blend,Where would you begin?
+00:18.767,1,B005,01  B005,564,672,564,672,opening/workshop/Atelier.blend,"At a few points, we will stop just where that idea runs into trouble."
+00:22.400,1,B006,01  B006,673,782,673,782,opening/workshop/Atelier.blend,"Before the answer appears, try to find the next move."
+00:26.067,1,B007,01  B007,783,1070,783,1070,opening/workshop/Atelier.blend,"Starting with what you already know about words and numbers, you can discover some of the reasoning behind the language model that researchers at Google built."
+00:35.667,1,B008,01  B008,1071,1220,1071,1220,opening/workshop/Atelier.blend,And the picture you develop here will be one of our tools throughout the rest of the series.
+00:40.667,1,B009,01  B009,1221,1290,1221,1290,opening/workshop/Atelier.blend,Let’s try the simplest thing.
+00:43.000,2,B009,02  B009,1291,1457,1,167,opening/Picture-02.blend,"One number for every word. Say canoe is two, yacht is four, and galleon is eight."
+00:48.567,2,B010,02  B010,1458,1600,168,310,opening/Picture-02.blend,"Give the computer a four and this list, and it can look up the word yacht."
+00:53.333,2,B011,02  B011,1601,1704,311,414,opening/Picture-02.blend,So one number can serve as a name tag.
+00:56.800,2,B012,02  B012,1705,1861,415,571,opening/Picture-02.blend,But suppose you only had the numbers. What could they tell you about the meanings of the words?
+01:02.033,2,B013,02  B013,1862,2080,572,790,opening/Picture-02.blend,Look at four and eight. Eight is twice four. Was there anything in the word galleon that meant twice a yacht?
+01:09.333,2,B014,02  B014,2081,2324,791,1034,opening/Picture-02.blend,Watch what happens if we trade two labels. Now a canoe is twice a yacht. Did we just discover something about canoes?
+01:17.467,2,B015,02  B015,2325,2758,1035,1468,opening/Picture-02.blend,"We could give anything twice yacht's number by putting its name over eight. That ""twice"" belongs to the numbers, not to the words. The arithmetic relationship was there before we put a single word on the line."
+01:31.933,2,B016,02  B016,2759,3009,1469,1719,opening/Picture-02.blend,Maybe we could choose the numbers more carefully. Suppose we put these three vessels in order by size. Now farther right means larger.
+01:40.300,2,B017,02  B017,3010,3233,1720,1943,opening/Picture-02.blend,But a galleon also brings to mind an earlier era. Where on this size line could you move it to show that?
+01:47.767,2,B018,02  B018,3234,3472,1944,2182,opening/Picture-02.blend,Move it left and the size number gets smaller. Move it right and it gets larger. Both moves change what we're saying about size.
+01:55.733,2,B019,02  B019,3473,3773,2183,2483,opening/Picture-02.blend,"So one number can identify a word. And if we assign the numbers by one property, their order can express one aspect of meaning."
+02:05.767,2,B020,02  B020,3774,4028,2484,2738,opening/Picture-02.blend,We want to build a map of meaning for all words. What could we add to represent the galleon's size and era independently?
+02:14.267,2,B021,02  B021,4029,4072,2739,2782,opening/Picture-02.blend,You guessed it right.
+02:15.733,3,B021,03  B021,4073,4266,1,194,opening/Picture-03.blend,"You can add one more number to every word. With two numbers, we can now place every word at a point on a plane."
+02:22.200,3,B022,03  B022,4267,4516,195,444,opening/Picture-03.blend,"Think about the galleon. On our line, we had a place for it among the larger boats. Where could we move it to show its history?"
+02:30.533,3,B023,03  B023,4517,4741,445,669,opening/Picture-03.blend,"Let's use the space above the line for boats whose designs go back a long way, and the space below for more recent designs."
+02:38.033,3,B024,03  B024,4742,4948,670,876,opening/Picture-03.blend,"What about a yacht? Picture one with a modern design, about as big as the galleon. Where would it go?"
+02:44.933,3,B025,03  B025,4949,5172,877,1100,opening/Picture-03.blend,"And where would you put a runabout? It's a small motorboat, so it belongs on the modern side with the yacht, over toward the smaller boats."
+02:52.400,3,B026,03  B026,5173,5385,1101,1313,opening/Picture-03.blend,"On the line, we could arrange these boats by size. On the plane, we can see how they compare both size and history."
+02:59.500,3,B027,03  B027,5386,5755,1314,1683,opening/Picture-03.blend,"Now draw an arrow from the center to each word. Unlike a single number, two numbers start to point in a direction. And a direction fits words and their meanings better than a single value."
+03:11.833,3,B028,03  B028,5756,5987,1684,1915,opening/Picture-03.blend,Think about a canoe and a kayak. Both are small boats with long histories. Which way would their arrows point?
+03:19.567,3,B029,03  B029,5988,6267,1916,2195,opening/Picture-03.blend,"They point almost the same way. Now look at the yacht. It's larger, and its design is more recent. Its arrow points a different way."
+03:28.900,3,B030,03  B030,6268,6582,2196,2510,opening/Picture-03.blend,"With one number, we could only say bigger or smaller. With a direction, we can see that the canoe and kayak are alike in more than one way: in size and in history."
+03:39.400,3,B031,03  B031,6583,6662,2511,2590,opening/Picture-03.blend,Let's add a few more vessel words.
+03:42.067,3,B032,03  B032,6663,7019,2591,2947,opening/Picture-03.blend,The canoe and kayak pointed almost the same way. Their direction gave us a clue to their meaning. Now look at the canoe and the hovercraft. Their arrows point almost opposite ways. Yet both are boats.
+03:53.967,3,B033,03  B033,7020,7327,2948,3255,opening/Picture-03.blend,"Let's keep that picture for later. Now, back to the tray. Can you spot another pair whose arrows point in similar directions?"
+04:04.233,3,B034,03  B034,7328,7576,3256,3504,opening/Picture-03.blend,Look at houseboat and speedboat. Their arrows point almost the same way. Which one would you expect to move faster?
+04:12.533,3,B035,03  B035,7577,7969,3505,3897,opening/Picture-03.blend,"They're similar in size and history, but the speedboat is faster. Where could that show on this map? Slide the speedboat across the tray. Its size or history changes."
+04:25.633,3,B035.1,03  B035.1,7970,8185,3898,4113,opening/Picture-03.blend,"So speed needs its own direction, perpendicular to both. Can you find it?"
+04:32.833,3,B036,03  B036,8186,8217,4114,4145,opening/Picture-03.blend,You guessed it again.
+04:33.900,4,B036,04  B036,8218,8357,1,140,opening/Picture-04.blend,"We need a third number, pointing straight up from the tray."
+04:38.567,4,B037,04  B037,8358,8539,141,322,opening/Picture-04.blend,Let this grid mark a reference speed. The speedboat points above it. The slower houseboat points below.
+04:44.633,4,B038,04  B038,8540,8724,323,507,opening/Picture-04.blend,Watch the speedboat rise. Its mark on the tray stays put. Speed changes without touching size or history.
+04:50.800,4,B039,04  B039,8725,8902,508,685,opening/Picture-04.blend,What would our map look like if we gave every vessel a number for speed?
+04:56.733,4,B040,04  B040,8903,8995,686,778,opening/Picture-04.blend,"Let's keep a picture of this pattern, too."
+04:59.833,4,B041,04  B041,8996,9118,779,901,opening/Picture-04.blend,Which two arrows still point almost the same way?
+05:03.933,4,B042,04  B042,9119,9201,902,984,opening/Picture-04.blend,Look at the houseboat and the cutter.
+05:06.700,4,B043,04  B043,9202,9365,985,1148,opening/Picture-04.blend,"This cutter patrols the coast. On our map, it comes close to the houseboat in size, history, and speed."
+05:12.167,4,B044,04  B044,9366,9553,1149,1336,opening/Picture-04.blend,But the houseboat was designed to be a home. Where does that purpose show up?
+05:18.433,4,B045,04  B045,9554,9732,1337,1515,opening/Picture-04.blend,"Move it this way, and its size changes. This way changes its history. Lift it, and its speed changes."
+05:24.400,4,B046,04  B046,9733,9837,1516,1620,opening/Picture-04.blend,"To give purpose a direction of its own, we'd need a fourth number."
+05:27.900,4,B047,04  B047,9838,10004,1621,1787,opening/Picture-04.blend,Where could its arrow go? There's no direction left in this room that's perpendicular to all three.
+05:33.467,4,B048,04  B048,10005,10125,1788,1908,opening/Picture-04.blend,Let's step inside the computer and look at our map another way.
+05:37.500,5,B049,05  B049,10126,10392,1,267,unit-05/Direction-05.blend,"Remember this photograph? We gave each boat word two numbers, one for size and one for history. Together they gave each word a direction."
+05:46.400,5,B049.1,05  B049.1,10393,10467,268,342,unit-05/Direction-05.blend,[Silent lift]
+05:48.900,5,B050,05  B050,10468,10666,343,541,unit-05/Direction-05.blend,Then we gave speed its own axis. That third number lifted some arrows above the plane and sent others below it.
+05:55.533,5,B051,05  B051,10667,10927,542,802,unit-05/Direction-05.blend,"Here, each boat sits at the tip of its arrow. Size, history, and speed show how one differs from the next. But what makes them all boats?"
+06:04.233,5,B052,05  B052,10928,11178,803,1053,unit-05/Direction-05.blend,"What they share needs one more direction, perpendicular to all three. In the workshop there was no room for it. In here, there is."
+06:12.600,5,B052.1,05  B052.1,11179,11490,1054,1365,unit-05/Direction-05.blend,"Look closer. Keep the tips where they are, and follow the arrows back. They don't start here. Their origin is much, much farther away."
+06:23.000,5,B053,05  B053,11491,11582,1366,1457,unit-05/Direction-05.blend,"From the side, most of each arrow runs together."
+06:26.067,5,B053.1,05  B053.1,11583,12102,1458,1977,unit-05/Direction-05.blend,"There are two ways to draw these arrows. As straight lines from the distant origin. Or bend them at the local origin. Their fourth coordinate is identical. Here we magnify the differences in the other three. We'll stay with the straight lines, and bring the local view back when we need it."
+06:43.400,5,B054,05  B054,12103,12343,1978,2218,unit-05/Direction-05.blend,"On the tray, those tips looked far apart, as if each boat pointed its own way. From here, they point almost the same way."
+06:51.433,5,B055,05  B055,12344,13075,2219,2950,unit-05/Direction-05.blend,"This middle arrow is their average. Here in concept space, it stands for what these boats share. Let's make up a word for it. Boatness. We usually add ""ness"" to adjectives. Kind becomes kindness. Dark becomes darkness. But boat is a noun. And yet, without looking it up in a dictionary, you probably knew exactly what I meant. What makes a boat a boat. So what did ""ness"" add? Hold on to that question. We'll come back to it."
+07:15.833,5,B056,05  B056,13076,13328,2951,3203,unit-05/Direction-05.blend,"Now look back down that arrow, toward the local origin. As the shafts line up, the pattern from our second photograph comes back into view."

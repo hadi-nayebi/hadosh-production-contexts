@@ -144,7 +144,7 @@ def audit():
     counts = {name: 0 for name in ('wide', 'close', 'original directions', 'mean', 'end-on')}
     keys = {frame(t): t for t in (33, 35.4, 39, 40.1, 42.11, 42.87, 43.56, 43.85, 44.15, 44.52,
                                   44.88, 48, 52.27, 54.33, 54.53, 55.75, 56.4, 57.3, 59.56, 61.3,
-                                  62.33, 64.05, 66.31, 75.6, 80.78, 98.67, 99.73, 100.99, 102.98, 103.4, 106.73)}
+                                  62.33, 64.05, 65.92, 75.6, 80.78, 98.67, 99.73, 100.99, 102.98, 103.4, 106.73)}
     cues, progression, maxerr = [], [], {}
 
     def track(name, val, limit):
@@ -157,14 +157,21 @@ def audit():
         t = (f - 1) / FPS
         p = np.array([point(o) for o in points])
         track('pin_error_m', np.linalg.norm(p - pins, axis=1).max(), 3e-6)
-        wide = 44.90 <= t <= 51.93 or 66.31 <= t <= 98.66
-        close = 54.34 <= t <= 54.46 or 64.05 <= t <= 64.24
-        bent = 57.30 <= t <= 61.49
+        wide = 44.90 <= t <= 51.64 or 65.92 <= t <= 98.66
+        close = 54.47 <= t <= 61.50
+        bent = 56.27 <= t <= 61.50
         if wide or close or bent or f in keys or t >= 98.67:
             coords = np.array([screen(pt) for pt in p])
             far_px, zero_px, mean_px = screen(far), screen(center), screen(p.mean(axis=0))
-        if wide or close:
-            kind = 'wide' if wide else 'close'
+        if close:
+            # The shafts now share one stem throughout the approach. Compare
+            # the endpoint cone to its distant reference in the close view.
+            counts['close'] += 1
+            check(visible(shared), 'Missing common segment in close view')
+            track('common_root_error_m',np.linalg.norm(point(shared)-far),3e-6)
+            bundle(groups['close screen'], coords - far_px, mean_px - far_px)
+        if wide:
+            kind = 'wide'
             counts[kind] += 1
             roots = np.array([point(o) for o in stems])
             check(all(visible(o) for o in stems), 'Straight shafts hidden')

@@ -104,7 +104,10 @@ def wires(t):
         for role,(ink,width,delay) in INK.items():
             # Introduce the leading boats, then keep each moving model whole
             # through the side fades. All four layers share one transform.
-            ready=ramp(t,START+delay,START+delay+.71)
+            # Let the leading pair establish the two rows. The next pairs
+            # follow in order, without a simultaneous full-frame flare.
+            first=START+delay+{'yacht':.35, 'canoe':.35, 'carrack':.70, 'houseboat':.70}.get(name,0.)
+            ready=ramp(t,first,first+.71)
             alpha=ready*leave*visible*(.85-.39*quieter+.14*emphasis)
             if alpha<.001:
                 continue

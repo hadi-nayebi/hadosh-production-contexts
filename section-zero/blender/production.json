@@ -1,0 +1,54 @@
+{
+  "edition": "Direction • Units 01–05 • Cut 09",
+  "timeline": "Direction-Cut-09.blend",
+  "frames": 13328,
+  "fps": 30,
+  "cues": 63,
+  "units": [
+    {
+      "number": 1,
+      "scene": "opening/workshop/Atelier.blend",
+      "frames": 1290,
+      "cues": 9
+    },
+    {
+      "number": 2,
+      "scene": "opening/Picture-02.blend",
+      "frames": 2782,
+      "cues": 13
+    },
+    {
+      "number": 3,
+      "scene": "opening/Picture-03.blend",
+      "frames": 4145,
+      "cues": 17
+    },
+    {
+      "number": 4,
+      "scene": "opening/Picture-04.blend",
+      "frames": 1908,
+      "cues": 13
+    },
+    {
+      "number": 5,
+      "scene": "unit-05/Direction-05.blend",
+      "frames": 3203,
+      "cues": 11
+    }
+  ],
+  "mix": [
+    "Audio/Mix-01.flac",
+    "Audio/Mix-02.flac",
+    "Audio/Mix-03.flac",
+    "Audio/Mix-04.flac",
+    "Audio/Mix-05.flac",
+    "Audio/Mix-06.flac",
+    "Audio/Mix-07.flac",
+    "Audio/Mix-08.flac",
+    "Audio/Mix-09.flac",
+    "Audio/Mix-10.flac",
+    "Audio/Mix-11.flac"
+  ],
+  "pcm_sha256": "47e693ef3f5157b9cf6227d770b398d618d608524efd280b0a0ff762ba9a9eeb",
+  "film_sha256": "04440276e5ff2cea4f7a28f8acfbc681646c9a47a29ac4d440b2066c0a8aefa6"
+}

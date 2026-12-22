@@ -3,7 +3,8 @@ import stage as s
 from stage import F,line,depth,label,card,inkline,tw,fontshape,mix,clamp,band,ramp,pulse
 
 MIDDLE,AVERAGE=74.383333,75.373333
-COINAGE=80.783333
+CUES=s.read(s.R/'motion-plan.json')['B055']['speech_cues']
+COINAGE=CUES['name']
 TITLE=(640,237)
 CREAM='FFF0C8'
 GOLD='FFCA73'
@@ -12,7 +13,7 @@ MINT='83E7D6'
 def _example(t,at,ending,x,root):
     # Equal baselines and point sizes on both sides of the title. A single
     # uninterrupted word with a contrasting ending, never a hyphen or divider.
-    a=band(t,at-.24,at+.46,90.77,91.83)
+    a=band(t,at-.24,at+.46,88.56,89.88)
     if a<.001:
         return
     y=TITLE[1]+21
@@ -29,21 +30,21 @@ def study(t):
         return
     s.layer='10  /  Word study'
     x,y=TITLE
-    held=.34*pulse(t,90.32,1.10)+band(t,95.21,95.99,96.76,98.41)
+    held=.34*pulse(t,90.51,1.10)+band(t,96.12,96.94,97.49,98.42)
     # The whole word is one editable ink object with a fixed camera-space pose.
     card('Keystone | amber edge',x,y,366,103,16,mix('ECB563','FFFFC6',held),alpha,.56,.954)
     card('Keystone | porcelain',x,y,358,95,12,mix(CREAM,'FFC660',held),alpha,.07,.93)
     label('Name • boatness','boatness','roman',x,y-3,51,'142835',clamp(1.20*alpha),0,.89)
     # Present the stem, then attach its ending at the spoken example.
     # No caption is needed because the word itself carries the comparison.
-    a=band(t,85.44,86.26,89.34,89.96)
+    a=band(t,82.06,82.78,86.90,87.57)+band(t,94.55,95.21,97.47,98.30)
     if a:
-        inkline('Ending | ness',644,y+32,644+144*ramp(t,85.44,86.62),y+32,4.6,'08776C',a,0,.88)
-    _example(t,84.08,87.21,241,'kind')
-    _example(t,84.57,87.87,1039,'dark')
-    root=band(t,89.13,89.57,91.18,92.20)
+        inkline('Ending | ness',644,y+32,644+144*(ramp(t,82.08,82.86)*(1-ramp(t,90.,91.))+ramp(t,94.58,95.38)),y+32,4.6,'08776C',a,0,.88)
+    _example(t,CUES['kind']-.09,CUES['kindness']+.10,241,'kind')
+    _example(t,CUES['dark']-.11,CUES['darkness']+.10,1039,'dark')
+    root=band(t,87.00,87.62,89.19,90.26)
     if root:
-        inkline('Root | boat',493,y+32,493+146*ramp(t,89.13,89.91),y+32,4.6,'C07125',root,0,.88)
+        inkline('Root | boat',493,y+32,493+146*ramp(t,87.00,87.88),y+32,4.6,'C07125',root,0,.88)
 
 def average(t,points,FAR,mean):
     """Advance along the real FAR-to-mean vector at an eased screen-space speed."""
