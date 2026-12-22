@@ -1,5 +1,6 @@
 """Check an extracted Direction source snapshot. No network access or writes to the source."""
 import argparse, csv, hashlib, json, pathlib, subprocess as sp
+from production import load, check_rows
 P = pathlib.Path(__file__).resolve().parent
 def check(ok, msg):
     if not ok:
@@ -15,10 +16,23 @@ def verify(film=None):
         check(path.is_relative_to(P) and path.is_file(), 'Missing or invalid file '+key)
         check(key not in entries and sha(path)==h, 'Changed or duplicate file '+key)
         entries[key]=h
-    spec=json.loads((P/'production.json').read_text())
+    spec=load()
+    for key in ['production.py','test_join.py','test_extension.py','deliver.py','verify.py',
+                'Guide/'+pathlib.Path(spec['timeline']).stem+'.srt','Guide/locate.py']:
+        check(key in entries,'Missing delivery file '+key)
+    for u in spec['units']:
+        if u['script']:
+            check(u['script'] in entries,'Missing worker '+u['script'])
+    check({f.relative_to(P).as_posix() for f in (P/'Audio').glob('*.flac')}==set(spec['mix']),
+          'Audio inventory differs from the declared track')
     for key in ['production.json',spec['timeline'],'Guide/Cues.csv','Guide/Words.csv','Guide/Transcript.md','render.py','assemble_picture.py']:
         check(key in entries,'Untracked file '+key)
     rows=list(csv.DictReader((P/'Guide/Cues.csv').open(encoding='utf-8-sig')))
+    check_rows(spec,rows)
+    from render import FRAMES, UNITS, LENGTHS, AUDIO, scene
+    check(UNITS==spec["units"] and FRAMES==spec["frames"] and list(AUDIO)==spec["mix_frames"]
+          and list(LENGTHS)==[u["frames"] for u in UNITS]
+          and all(scene(u["number"])==P/u["scene"] for u in UNITS), "Renderer and production manifest disagree")
     cursor=1
     for i,u in enumerate(spec['units'],1):
         check(u['number']==i and u['scene'] in entries, f'Invalid scene for unit {i}')
@@ -33,9 +47,10 @@ def verify(film=None):
     check(cursor-1==spec['frames'] and len(rows)==spec['cues'],'Film length or cue count mismatch')
     mix=hashlib.sha256()
     samples=0
-    for file in spec['mix']:
+    for file,length in zip(spec['mix'],spec['mix_frames'],strict=True):
         check(file in entries,'Untracked sound '+file)
         pcm=sp.check_output(['ffmpeg','-nostdin','-v','error','-i',str(P/file),'-f','s24le','-'])
+        check(len(pcm)==length*1600*6, 'Incorrect FLAC duration '+file)
         mix.update(pcm)
         samples+=len(pcm)//6
     check(mix.hexdigest()==spec['pcm_sha256'] and samples==spec['frames']*1600,'Wrong stereo mix')
@@ -44,6 +59,9 @@ def verify(film=None):
         probe=json.loads(sp.check_output(['ffprobe','-v','error','-show_streams','-of','json',str(film)]))
         video=next(s for s in probe['streams'] if s['codec_type']=='video')
         check(int(video['nb_frames'])==spec['frames'] and video['avg_frame_rate']=='30/1','Film clock mismatch')
+        sound=next(s for s in probe['streams'] if s['codec_type']=='audio')
+        check(int(sound['sample_rate'])==48000 and sound['channels']==2 and
+              int(sound['duration_ts'])==samples and sound['time_base']=='1/48000','Film audio clock differs')
         track=sp.check_output(['ffmpeg','-nostdin','-v','error','-i',str(film),'-vn','-af',f'atrim=end_sample={samples}','-f','s24le','-'])
         check(hashlib.sha256(track).hexdigest()==mix.hexdigest(),'Film audio differs from source mix')
     sp.run(['blender','--factory-startup','-b','-Y',str(P/spec['timeline']),'--python-exit-code','1','-P',str(P/'assemble_picture.py'),'--','check'],check=True,cwd=P)

@@ -45,3 +45,9 @@ The stereo track in Audio comes from the finished cut. Each FLAC segment begins 
 Section Zero by Hadi Nayebi, Hadosh Academy. The story and picture adaptation follow [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Font licenses accompany the fonts. The teaching-material license does not grant rights to clone the speaker’s voice or redistribute isolated recordings.
 
 For short previews across a cut, run `python3 test_join.py` to check frame order, timing and stereo duration with unequal clip lengths.
+
+## Continue the project
+
+[production.json](production.json) defines the picture order, scene paths, local lengths, cue counts, render methods, chapter names and audio segments. The renderer and both Blender timelines calculate frame ranges from it. An ordinary scene uses the `native` renderer with an empty `script` field. The `export` method takes a custom Blender worker. The historical workshop and tabletop methods preserve the original lighting.
+
+Run `python3 test_extension.py` to try a temporary extra slot in isolation. The test leaves this edition intact. To verify the finished movie against this source, run `python3 verify.py --film /path/to/film.mp4`. See [the build guide](BUILD.md) for the delivery checks.
