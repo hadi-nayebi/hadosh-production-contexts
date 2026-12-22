@@ -26,12 +26,14 @@ def shot(t):
   return
  # Hold a single plane for both vertical movements and the matching speed print.
  settle=ramp(t,9.53,11.55)
- oblique=band(t,20.47,22.97,27.25,32.8)
- d=keys(t,(8.9,D3/K),(9.53,D3/K),(11.55,D4/K),(20.47,D4/K),(22.97,6.76),(27.25,6.76),(32.8,D4))
+ # Stay square while the second negative is on screen. The one turn
+ # after the comparison separates the depth axis from the vertical.
+ oblique=band(t,23.62,26.37,27.92,32.8)
+ d=keys(t,(8.9,D3/K),(9.53,D3/K),(11.55,D4/K),(23.62,D4/K),(26.37,6.76),(27.92,6.76),(32.8,D4))
  from direction import mean as center,Q5
  # Complete the initial move looking precisely down the arithmetic mean.
- u=ramp(t,27.25,32.8)
- q=Q3.slerp(Q4,settle) if t<=27.25 else Q4.slerp(Q5,u)
+ u=ramp(t,27.92,32.8)
+ q=Q3.slerp(Q4,settle) if t<=27.92 else Q4.slerp(Q5,u)
  q=Q(Z,rad(22.4*oblique))@q@Q(X,rad(-16*oblique))
  camera(center*u+(q@Z)*d,q,1)
 def boxes(key,rects):
@@ -65,6 +67,18 @@ def strip(name,idx,x,y,a,ratio,z,trim=1.):
  photo(name,idx,x,y,K*ratio,a,z)
  for j,(kind,col,h) in enumerate((('acetate','42362E',1),('cuts','A88B62',1),('edge','DAB780',1),('copper','C6A275',.78),('rebate','99754C',.78))):
   face(name+' / '+kind,'Rail '+kind,x,y,ratio,col,h*trim*a,.02,z*(.99-.005*j))
+# Original print coordinates of the lower edge of each existing label.
+# The pairs compare size at equal history, history at equal size, and
+# speed at nearly equal size and history. The yacht carries both comparisons.
+PRINT_LABELS={
+ 'runabout':(266,489,155),'yacht':(1040,358,121),'galleon':(1008,291,141),
+ 'speedboat':(809,146,143),'cutter':(827,520,127)}
+def contrast_cues(t):
+ size=band(t,20.44,20.79,21.15,21.58)
+ history=band(t,21.03,21.36,21.87,22.23)
+ speed=band(t,21.73,22.07,22.64,23.15)
+ return {'runabout':size,'yacht':min(1.,size+history),'galleon':history,
+         'speedboat':speed,'cutter':speed}
 def frames(t):
  s.layer='01  /  Memory · two film negatives'
  if t<10.6:
@@ -79,31 +93,45 @@ def frames(t):
    r0=(.0105/S)*F/((E1-E0).length/S)
    r=r0+17*(1-exp(-1.85*t))
    sphere('Amber • CRT phosphor',O,r*depth(O)/F,'FFD09F',lr,1.28,True)
-  for j,(at,targets) in enumerate([(4.55,[(1025,357,96,52)]),(5.48,[(640,151,120,49),(641,600,161,50)])]):
-   h=band(t,at-.19,at+.02,at+.45,at+.69)
+  for j,(window,targets) in enumerate([
+    ((4.12,4.42,5.12,5.45),[(1025,357,96,52)]),
+    ((5.12,5.41,6.13,6.54),[(640,151,120,49),(641,600,161,50)])]):
+   h=band(t,*window)
    if h<.001:continue
    for i,(xx,yy,w,b) in enumerate(targets):
     x0=x+K*(xx-640);y0=y+K*(yy-360)
     inkline('Print accent '+str(j)+str(i),x0-w*K*.43,y0+b*K*.49,x0+w*K*.43,y0+b*K*.49,4.5,'D46E1E',h,.05)
- if 17.72<t<20.48:
-  strip('Memory 02 • speed',40,640,360,.985*band(t,17.74,18.24,20.01,20.47),1.,16)
+ if 17.90<t<23.50:
+  strip('Memory 02 • speed',40,640,360,.985*band(t,17.90,18.50,22.60,23.50),1.,16)
+  # Keep the actual print intact. The registered live pins take the emphasis,
+  # with a matching underline below the named vessel in the same photograph.
+  for k,h in contrast_cues(t).items():
+   if h<.001:continue
+   xx,yy,w=PRINT_LABELS[k]
+   x=640+K*(xx-640);y=360+K*(yy-360)+3.4
+   inkline('Print example '+k,x-K*w*.41,y,x+K*w*.41,y,4.2,HUES[k],h,.19)
 def grille(t):
  s.layer='02  /  Reference planes and coordinates'
- a=band(t,10.05,11.55,17.45,17.9)+band(t,20.53,21.42,23.79,25.1)
+ # The diagram's origin slides to the projected mean when the viewer
+ # returns to the front. Let every ruler travel with that same point.
+ origin=mean*ramp(t,27.92,32.8)
+ a=band(t,10.05,11.55,17.65,18.03)+band(t,23.13,24.42,27.25,29.12)
  if a>.001:
   for j in range(-6,7):
    for axis,k in [(X,'X'),(Y,'Y')]:
     if j==0 and t>20:continue
-    p=(X+Y-axis)*(.238*j)
+    p=origin+(X+Y-axis)*(.238*j)
     line('Datum '+k+str(j),p-axis*1.55,p+axis*1.55,.0041 if j else .0054,'62B6B6',(.235 if j else .34)*a*(1-.47*abs(j)/6),.04,flat=True)
  for i,(k,u,c,dist,tx,ty) in enumerate([('size',X,'97EBE1',2.02,1116,400),('history',Y,'B1D3FF',2.0,801,140),('speed',Z,'FFD592',1.41,640,53)]):
-  at=(20.78,21.26,21.99)[i]
-  h=pulse(t,at+.145,.51)
-  v=band(t,at-.24,at+.04,23.92,24.91)
-  g=ramp(t,at-.20,at+.07)
+  # Reconstruct the three rulers when the paper releases. Keep a
+  # fine trace of each until the voice has finished "all three".
+  at=(23.34,23.68,23.51)[i]
+  h=.65*pulse(t,at+.62,.67)
+  v=band(t,at,at+.78,30.88,32.33)*(1-.47*ramp(t,27.32,28.61))
+  g=ramp(t,at,at+.81)
   if i==2:
-   v=max(v,band(t,12.04,12.33,17.38,17.79))
-   g=max(g,ramp(t,12.08,12.99))
+   v=max(v,band(t,12.04,12.33,17.62,17.98))
+   if t<18:g=ramp(t,12.08,12.99)
    h+=pulse(t,12.77,.64)
   if v<.001: continue
   # Axes are rulers, with a quiet negative side. Reveal the dashes
@@ -116,17 +144,17 @@ def grille(t):
    for j in range(count):
     lo=(j+.28)*step;hi=min((j+.90)*step,g*extent)
     if hi<=lo:break
-    start=u*(sign*lo);finish=u*(sign*hi)
+    start=origin+u*(sign*lo);finish=origin+u*(sign*hi)
     line('Axis '+k+(' + ' if sign>0 else ' − ')+str(j),start,finish,
          (.895+.125*h)*depth(start)/F,c,v*weight,.07,flat=True)
-  lx,ly=project(u*dist)
+  lx,ly=project(origin+u*dist)
   if i==0:tx,ty=lx+67,ly-5
   if i==2:ty=94 if t<18 else 53
   if i==1:
    # Label the near end of the axis, clear of the adjacent orange vectors.
-   ax,ay=project(-u*dist*.86)
+   ax,ay=project(origin-u*dist*.86)
    tx,ty=ax-62,ay+40
-  opacity=v*ramp(g,.65,.96)
+  opacity=v*ramp(g,.65,.96)*(1-ramp(t,27.51,28.62))
   hh=31.5+2*h
   label('Axis word '+k,k,'script',tx,ty,hh,c,opacity,.11)
   if opacity>.06:s.rects.append((s.f,'axis '+k,tx,ty,tw(k,hh,'script'),hh,opacity))
@@ -149,30 +177,32 @@ def vectors(t):
  root=Z*(.16*lift)
  # Settle into exactly the same perspective as the continuously held front view.
  # At every point the rear end projects through the visible amber contact.
- settle=ramp(t,27.25,32.8)
+ settle=ramp(t,27.92,32.8)
  from direction import LENGTH, mean as center
  rear=root+center*settle-s.B*(LENGTH*settle)
  allpins={}
+ examples=contrast_cues(t)
  for i,k in enumerate(names):
   fast=k in ('speedboat','houseboat')
   if tips[k].z>0:
    g=ramp(t,14.52+(0 if fast else .08+i*.018),15.66+(0 if fast else .08+i*.019))
   else:
-   g=ramp(t,16.55+(0 if fast else .045+i*.004),17.22+(0 if fast else .11+i*.02))
+   g=ramp(t,16.12+(0 if fast else .08+i*.007),16.97+(0 if fast else .12+i*.025))
   base=first[k].lerp(flat[k],d)
-  p=base.lerp(pinfit(k).lerp(tips[k],ramp(t,20.47,22.97)),g)+root
+  p=base.lerp(pinfit(k).lerp(tips[k],ramp(t,23.62,26.37)),g)+root
   allpins[k]=p
   a=ramp(t,6.15+.042*i,6.91+.042*i)
-  if k=='cutter':a=ramp(t,16.58,17.27)
+  if k=='cutter':a=ramp(t,16.24,17.05)
   if a<.001:continue
   # Screen-aligned heads remain legible as a lifting shaft foreshortens.
   offset=p-screen(*(project(root) if t<25 else (640,360)),depth(p))
   ray=offset.normalized()
   emph=0
-  if fast:emph=band(t,13.42,14.31,20.03,20.64)
+  if fast:emph=band(t,13.42,14.31,19.96,20.50)
   if k=='speedboat':emph+=.6*pulse(t,15.51,.67)
-  if k=='houseboat':emph+=.6*pulse(t,17.26,.65)
+  if k=='houseboat':emph+=.6*pulse(t,17.04,.69)
   emph+=pulse(t,19.71,.52) * (.78 if fast else .09)
+  emph+=1.55*examples.get(k,0.)
   fam=band(t,24.93,25.76,26.07,27.45)
   contrast=(.47+.53*ramp(t,8.99,10.52))
   if not fast:contrast*=1-.40*band(t,13.83,14.55,18.82,20.61)
@@ -188,14 +218,14 @@ def vectors(t):
   line('Head | '+k,neck,cap,head,c,a,.46,'tip')
   sphere('Pin | '+k,p,psize,c,a,.62)
   sphere('Nucleus | '+k,p+s.B*psize*.88,psize*.42,mix(c,'FFFFFF',.6),a,.30,True)
-  if 14.5<t<18.0 and fast:
-   h=band(t,14.49 if k=='speedboat' else 16.54,14.89 if k=='speedboat' else 16.95,17.56,18.0)
+  if 14.5<t<18.05 and fast:
+   h=band(t,14.49 if k=='speedboat' else 16.10,14.89 if k=='speedboat' else 16.52,17.64,18.05)
    line('Projection | '+k,O,flat[k],.0044,c,h*.70,.08,flat=True)
    sphere('Foot | '+k,flat[k],.015,c,h*.88,.24)
    line('Lift | '+k,flat[k],p,.004,c,h*.58,.08,flat=True)
  s.layer='04  /  Names • porcelain and leader lines'
  for k in ['speedboat','houseboat']:
-  a=band(t,13.31 if k=='speedboat' else 15.95,13.86 if k=='speedboat' else 16.52,17.43,17.78)
+  a=band(t,13.31 if k=='speedboat' else 15.51,13.86 if k=='speedboat' else 16.08,17.65,17.97)
   if k=='speedboat':plate_tag(k,allpins[k],169,-177+87*ramp(t,14.52,15.66),a)
   else:plate_tag(k,allpins[k],-203,84,a)
  s.layer='05  /  Local and distant origins'

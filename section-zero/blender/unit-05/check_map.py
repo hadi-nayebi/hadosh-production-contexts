@@ -41,7 +41,7 @@ def exposure(m,t):
  anchor=np.array([640,360])
  errors=[np.linalg.norm(anchor+.775*(np.array(r['Map pin | '+n]['coord'])-np.array(r['Vector | yacht']['coord']))-v) for n,v in zip(names,pins(t)) if 'Map pin | '+n in r]
  return max(errors)
-for m,lo,hi in [(3,7.45,8.90),(4,17.8,20.46)]:
+for m,lo,hi in [(3,7.45,8.90),(4,17.8,23.50)]:
  error=max(exposure(m,(f-1)/30) for f in range(frame(lo),frame(hi)+1))
  q[f'photo_{m}_pin_error_px']=float(error)
  assert error<.003,(m,error)
@@ -50,23 +50,23 @@ def fixed(a,b):
  drift=np.max(np.abs(v-v[0]))
  assert drift<.00001,(a,b,drift)
  return float(drift)
-for a,b in [(11.6,20.45),(33,35.4),(39,40.07),(44.9,51.94),(53.6,62.33),(65.44,98.66),(103.4,106.73)]:
+for a,b in [(11.6,23.5),(33,35.4),(39,40.07),(44.9,51.94),(54.34,64.24),(66.31,98.66),(103.4,106.73)]:
  q['pose_drift_'+str(a)+'_to_'+str(b)]=fixed(a,b)
 def projected(t):return float(at(t)[4]-at(t)[6])
-cues=[39,40.1,41.4,42.11,42.87,43.56,43.85,44.15,44.52,44.88,52.47,53.6,55.4,59.56,98.67,100.99,102.98,103.40]
+cues=[39,40.1,41.4,42.11,42.87,43.56,43.85,44.15,44.52,44.88,52.27,54.34,55.6,57.3,59.56,98.67,100.99,102.98,103.40]
 q['cues']=[dict(time=t,frame=frame(t),horizontal_origin_to_mean_px=round(projected(t),2),tip_spread_y_px=round(float(np.ptp(pins(t)[:,1])),2),projected_mean_span_px=round(float(np.linalg.norm(at(t)[4:6]-at(t)[6:8])),3)) for t in cues]
 assert projected(41.4)>projected(40.1)+35
 assert projected(42.11)<330 and projected(42.87)<500
 assert 690<projected(43.56)<projected(43.85)<860
 assert projected(44.15)<990<projected(44.52)<projected(44.88)
-assert projected(44.88)>1000 and at(52.47)[6]>60
-assert max(np.abs(pins(53.6)-pins(62.3)).ravel())<.003
-assert np.ptp(pins(53.6)[:,1])>460 and 77<np.ptp(pins(44.9)[:,1])<93
+assert projected(44.88)>1000 and at(52.27)[6]>60 and at(52.55)[6]>50
+assert max(np.abs(pins(54.34)-pins(62.3)).ravel())<.003
+assert np.ptp(pins(54.34)[:,1])>460 and 77<np.ptp(pins(44.9)[:,1])<93
 assert np.ptp(pins(42.87)[:,1])>235
-assert abs(at(55.4)[2]-camera[frame(55.4)-1,9])<.003
-assert abs(at(55.4)[3]-camera[frame(55.4)-1,10])<.003
-assert (pins(55.4)[:,0]<at(55.4)[2]).sum()==7
-assert 70<at(54.31)[2]<at(54.75)[2]<at(55.4)[2]<760
+assert abs(at(57.3)[2]-camera[frame(57.3)-1,9])<.003
+assert abs(at(57.3)[3]-camera[frame(57.3)-1,10])<.003
+assert (pins(57.3)[:,0]<at(57.3)[2]).sum()==7
+assert 70<at(55.67)[2]<at(56.40)[2]<at(57.3)[2]<760
 assert np.max(abs(pins(33.1)-pins(106.7)))<.002
 assert np.max(abs(camera[frame(35.2)-1,2:9]-camera[-1,2:9]))<.00001
 for a,b,sign in [(35.4,44.88,1),(98.67,103.4,-1)]:
@@ -76,7 +76,7 @@ q['tag_count']=len(bounds)
 # Test both sides of the optical path against the same mean ray.
 for t in (33,35.4,103.40,106.70):
  assert np.linalg.norm(at(t)[4:6]-at(t)[6:8])<.01
-for t in (44.90,48.80,53.60,62.33,67.01,80.78,98.50):
+for t in (44.90,48.80,54.40,64.15,67.01,80.78,98.50):
  r=pins(t)-at(t)[6:8]
  m=at(t)[4:6]-at(t)[6:8]
  transverse=abs(r[:,1]*m[0]-r[:,0]*m[1])

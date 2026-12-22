@@ -12,7 +12,7 @@ MINT='83E7D6'
 def _example(t,at,ending,x,root):
     # Equal baselines and point sizes on both sides of the title. A single
     # uninterrupted word with a contrasting ending, never a hyphen or divider.
-    a=band(t,at-.08,at+.18,90.09,91.38)
+    a=band(t,at-.24,at+.46,90.77,91.83)
     if a<.001:
         return
     y=TITLE[1]+21
@@ -20,30 +20,30 @@ def _example(t,at,ending,x,root):
     end_h=em/fontshape('ness','roman')[2]
     w0,w1=tw(root,41,'roman'),tw('ness',end_h,'roman')
     label('Root | '+root,root,'roman',x-w1*.5-1.5,y-20.5,41,CREAM,a)
-    ink=a*ramp(t,ending-.19,ending+.09)
+    ink=a*ramp(t,ending-.36,ending+.24)
     label('Suffix | '+root,'ness','roman',x+w0*.5+1.5,y-end_h*.5,end_h,MINT,ink,.12)
 
 def study(t):
-    alpha=band(t,COINAGE-.19,COINAGE-.017,98.32,98.84)
+    alpha=band(t,COINAGE-.49,COINAGE-.017,98.32,98.84)
     if alpha<.001:
         return
     s.layer='10  /  Word study'
     x,y=TITLE
-    held=band(t,95.21,95.99,96.76,98.41)
+    held=.34*pulse(t,90.32,1.10)+band(t,95.21,95.99,96.76,98.41)
     # The whole word is one editable ink object with a fixed camera-space pose.
     card('Keystone | amber edge',x,y,366,103,16,mix('ECB563','FFFFC6',held),alpha,.56,.954)
     card('Keystone | porcelain',x,y,358,95,12,mix(CREAM,'FFC660',held),alpha,.07,.93)
-    label('Name • boatness','boatness','roman',x,y-3,51,'142835',clamp(2*alpha),0,.89)
+    label('Name • boatness','boatness','roman',x,y-3,51,'142835',clamp(1.20*alpha),0,.89)
     # Present the stem, then attach its ending at the spoken example.
     # No caption is needed because the word itself carries the comparison.
-    a=band(t,83.53,84.51,89.15,89.51)
+    a=band(t,85.44,86.26,89.34,89.96)
     if a:
-        inkline('Ending | ness',644,y+32,644+144*ramp(t,83.53,85.02),y+32,4.6,'08776C',a,0,.88)
-    _example(t,85.92,86.94,241,'kind')
-    _example(t,87.78,88.50,1039,'dark')
-    root=band(t,89.28,89.56,91.52,92.30)
+        inkline('Ending | ness',644,y+32,644+144*ramp(t,85.44,86.62),y+32,4.6,'08776C',a,0,.88)
+    _example(t,84.08,87.21,241,'kind')
+    _example(t,84.57,87.87,1039,'dark')
+    root=band(t,89.13,89.57,91.18,92.20)
     if root:
-        inkline('Root | boat',493,y+32,493+146*ramp(t,89.29,89.82),y+32,4.6,'C07125',root,0,.88)
+        inkline('Root | boat',493,y+32,493+146*ramp(t,89.13,89.91),y+32,4.6,'C07125',root,0,.88)
 
 def average(t,points,FAR,mean):
     """Advance along the real FAR-to-mean vector at an eased screen-space speed."""
