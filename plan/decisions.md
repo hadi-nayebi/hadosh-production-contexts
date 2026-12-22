@@ -69,3 +69,17 @@ Each preview was the whole film at 10 fps with no painted city, read as a 1 fram
 - The painted city for 0:59-1:03 was drawn at half-frame-off times (a start time that was not a whole frame number), so it would have shuddered against the foreground: repainted at exact frame times. Rule: a painted range starts on a whole frame (n/30 s).
 - 1:31-1:47: the blank after "in French:" stood empty for 16 s and was never filled (a set-up with no pay-off). The French is now written in, word by word, on "a new architecture around attention". Why: the Transformer paper's own first result was English-to-French translation, so the old goal is met by the architecture the next lines explain.
 - 1:07-1:22, the wide of both eras: the cloud sat in the top-right corner (its edge at 1,914 px) and the drift pushed it off the frame at 1:11. The wide now stands 15% farther and 100 m east, so the plant's stacks (about x 200 px) and the whole cloud (about 1,400-1,700 px) stay inside title-safe for the whole drift (checked by projection every second).
+
+### Round 19: what the independent review found, and what was decided (Dec 22, 09:00-12:00 UTC)
+An independent reviewer (fresh agent, reviews/r19-gate.md) scored the first full round 19 at 42 and found nine objective faults. Each fix:
+- 0:36 the band jumped from the cube's top to its middle (it was moved back under the cube while still 40% lit): exits now fade in 0.15 s and the unseen move waits until they are gone; the band reappears on "words".
+- 0:36-0:37 the band's edges crossed the line of writing it carried: that line is cut; the band itself (people's text) is what passes through.
+- 0:23-0:24.5 rising writing ran into the month's cloud: each line is gone at three quarters of its climb.
+- 0:38-0:43 "every token of it goes to work" showed no tokens: the camera now comes down beside the rain, the streams falling into the city in frame.
+- 1:04-1:07 the rain ran through the two captions and fell from a cloud above the frame: the rise is swung east so the cloud and its rain take the right two thirds, the captions' corner holds only city.
+- 1:10-1:22 the plant was a smudge cut by the frame's edge and the wide stood near-still for 8 s: on "And so humanity ... at this scale" the camera flies west over the city and lands west of the power station: its four stacks large on the left, its line running east, the 2017 window right of centre, the cloud raining on today's city on the right (past left, future right, the film's time line in one frame). "physical power" sits over the stacks, "cognitive power" beside the cloud.
+- 1:22.57 read as a hard cut: the haze, exposure, vignette, softening, the river and the two eras' lit districts all stepped in one frame at an old cut time. Each is removed (it only hid a cut) or eased over 1.2-1.8 s.
+- 1:56.70 backing out, the camera crossed the glass at the window's edge: it now crosses 1 m inside the opening.
+- 1:59-2:05 the token thread crossed the white current on the avenue's wire: the current's part of the story ends with the eras' wide, so it fades from the wires on the way back to 2017; the river is then the only stream on the avenue.
+- 2:14.0 the lit windows went off in one frame: they stay lit, easing to 0.55 as the camera rises to the cloud.
+- Also: the number's flare at 0:06.6 and the cloud's half-second dim at 0:13.1 now ease.
