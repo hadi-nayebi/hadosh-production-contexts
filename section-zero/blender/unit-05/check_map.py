@@ -30,9 +30,13 @@ for i,(key,vals) in enumerate([('frame_margin',bounds),('label_margin',pairs),('
   d.setdefault(k+' / '+','.join(more),[]).append(fr)
  print({a:(min(b),max(b)) for a,b in d.items()})
 camera=np.loadtxt(p/'camera.csv',delimiter=',')
-assert camera.shape==(3203,13) and np.isfinite(camera).all()
+last=json.loads((src/'clock.json').read_text())[-1]
+turn=last['start']+.33666666666666667
+end=turn+4.71
+final=round(last['end']*30)
+assert camera.shape==(final,13) and np.isfinite(camera).all()
 assert not any(q[n]['conflicts'] for n in ('frame_margin','label_margin','tip_margin'))
-assert np.allclose(camera[:,0],np.arange(1,3204))
+assert np.allclose(camera[:,0],np.arange(1,final+1))
 def frame(t):return int(round(t*30))+1
 def at(t):return path[frame(t)]
 def pins(t):return at(t)[8:].reshape(-1,2)
@@ -50,10 +54,10 @@ def fixed(a,b):
  drift=np.max(np.abs(v-v[0]))
  assert drift<.00001,(a,b,drift)
  return float(drift)
-for a,b in [(11.6,23.5),(33,35.4),(39,40.07),(44.9,51.63),(54.47,61.50),(66.31,98.66),(103.4,106.73)]:
+for a,b in [(11.6,23.5),(33,35.4),(39,40.07),(44.9,51.63),(54.47,61.50),(66.31,turn-.01),(end+.02,(final-1)/30)]:
  q['pose_drift_'+str(a)+'_to_'+str(b)]=fixed(a,b)
 def projected(t):return float(at(t)[4]-at(t)[6])
-cues=[39,40.1,41.4,42.11,42.87,43.56,43.85,44.15,44.52,44.88,52.27,54.47,55.6,57.3,59.56,98.67,100.99,102.98,103.40]
+cues=[39,40.1,41.4,42.11,42.87,43.56,43.85,44.15,44.52,44.88,52.27,54.47,55.6,57.3,59.56,turn,turn+2.32,turn+4.31,end+.02]
 q['cues']=[dict(time=t,frame=frame(t),horizontal_origin_to_mean_px=round(projected(t),2),tip_spread_y_px=round(float(np.ptp(pins(t)[:,1])),2),projected_mean_span_px=round(float(np.linalg.norm(at(t)[4:6]-at(t)[6:8])),3)) for t in cues]
 assert projected(41.4)>projected(40.1)+35
 assert projected(42.11)<330 and projected(42.87)<500
@@ -67,22 +71,22 @@ assert abs(at(57.3)[2]-camera[frame(57.3)-1,9])<.003
 assert abs(at(57.3)[3]-camera[frame(57.3)-1,10])<.003
 assert (pins(57.3)[:,0]<at(57.3)[2]).sum()==7
 assert 70<at(53.2)[2]<at(55.67)[2]<at(56.30)[2]<760
-assert np.max(abs(pins(33.1)-pins(106.7)))<.002
+assert np.max(abs(pins(33.1)-pins((final-2)/30)))<.002
 assert np.max(abs(camera[frame(35.2)-1,2:9]-camera[-1,2:9]))<.00001
-for a,b,sign in [(35.4,44.88,1),(98.67,103.4,-1)]:
+for a,b,sign in [(35.4,44.88,1),(turn,end+.02,-1)]:
  depth=np.array([path[f][4]-path[f][6] for f in range(frame(a),frame(b)+1)])
  assert np.min(sign*np.diff(depth))>-.005 and min(depth)>-.002 and max(depth)>1069
 q['tag_count']=len(bounds)
 # Test both sides of the optical path against the same mean ray.
-for t in (33,35.4,103.40,106.70):
+for t in (33,35.4,end+.02,(final-2)/30):
  assert np.linalg.norm(at(t)[4:6]-at(t)[6:8])<.01
-for t in (44.90,48.80,54.40,64.15,67.01,80.78,98.50):
+for t in (44.90,48.80,54.40,64.15,67.01,80.78,turn-.17):
  r=pins(t)-at(t)[6:8]
  m=at(t)[4:6]-at(t)[6:8]
  transverse=abs(r[:,1]*m[0]-r[:,0]*m[1])
  assert (r@m).min()>0 and np.max(transverse/(r@m))<.05
 
-q['max_step_on_return_px']=float(np.max(np.linalg.norm(np.diff([pins(i/30) for i in range(2960,3110)],axis=0),axis=2)))
+q['max_step_on_return_px']=float(np.max(np.linalg.norm(np.diff([pins(i/30) for i in range(frame(turn)-1,frame(end)+8)],axis=0),axis=2)))
 assert q['max_step_on_return_px']<11
 (p/'measurements.json').write_text(json.dumps(q,indent=2)+'\n')
 print(json.dumps(q['cues'],indent=1))

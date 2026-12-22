@@ -22,7 +22,13 @@ def sweep(t,a,b,shoulder=.21):
  x=clamp((t-a)/(b-a)); z=min(x,1-x); k=shoulder
  y=(z-k*.5 if z>=k else z**3/k**2*(1-.5*z/k))/(1.-k)
  return y if x<.5 else 1.-y
-MOVE=read(R/'motion-plan.json')['B053.1']
+PLAN=read(R/'motion-plan.json')
+MOVE=PLAN['B053.1']
+RETURN_FRAME=PLAN['B056']['first_frame']
+# The return follows the same timing relative to the first B056 frame.
+T0=(RETURN_FRAME-1)/30
+TURN_START=T0+0.33666666666666667
+TURN_END=TURN_START+4.71
 BEGIN,CLOSE,LOCAL=MOVE['in']
 RETURN,WIDE=MOVE['out']
 def cubic(t,knots):
@@ -72,7 +78,7 @@ def progress(t):
  approach=ramp(t,35.41,38.95)
  lead=ramp(t,40.10,41.50)*(1-ramp(t,41.50,42.88))
  travel=ramp(t,40.10,44.88)**2.13+.047*lead
- if t>=98.67:return 1-ramp(t,98.67,103.38)
+ if t>=TURN_START:return 1-ramp(t,TURN_START,TURN_END)
  return (84*approach+926*travel)/1010
 def shot(t):
  if t<33:
@@ -145,7 +151,7 @@ def vectors(t):
  profile=ramp(phase,0,.40)
  wide=ramp(phase,.22,1.0)*(1-near)
  recollect=band(t,66.90,67.65,69.95,70.45)
- fade=band(t,74.24,75.82,98.67,103.32)
+ fade=band(t,74.24,75.82,TURN_START,TURN_END-.06)
  # One action per phrase. The light belongs to the shaft being described.
  tipbeat=band(t,59.01,60.08,61.03,61.70)
  shared=band(t,57.12,57.68,58.56,59.27)

@@ -136,18 +136,27 @@
     "withdrawal_units": "Each zoom key gives time, fraction of maximum magnification and velocity per second. Corner keys give time, horizontal pixels and horizontal pixels per second."
   },
   "B055": {
-    "intent": "Give the shared direction a made-up name. Show the adjectives before their endings. Leave what the ending adds for Unit 10.",
+    "intent": "Light the mean on what makes a boat a boat, then name it boatness. Attach ness to kind and dark, mark boat as the noun, and leave the whole invented word in view through the acknowledgment.",
     "speech_cues": {
-      "name": 80.93,
-      "suffix": 82.53,
-      "adjectives": 83.08,
-      "kind": 84.01,
-      "kindness": 84.76,
-      "dark": 85.63,
-      "darkness": 86.46,
-      "noun": 88.07,
-      "question": 94.61,
-      "add": 95.4
+      "middle": 74.42,
+      "average": 75.27,
+      "stands": 77.48,
+      "what": 77.98,
+      "final_boat": 79.11,
+      "name": 81.52,
+      "suffix": 83.31,
+      "adjectives": 83.81,
+      "kind": 85.09,
+      "kindness": 85.97,
+      "dark": 86.89,
+      "darkness": 87.6,
+      "boat": 88.71,
+      "noun": 89.19,
+      "understood": 91.84
     }
+  },
+  "B056": {
+    "first_frame": 2823,
+    "intent": "Follow the shared arrow back to the front view, maintaining the original 253 frame return and voice synchronization."
   }
 }

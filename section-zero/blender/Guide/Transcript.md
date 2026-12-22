@@ -1,13 +1,13 @@
 # Direction
 
-**Hadosh Academy · Section Zero · Cut 09**  
-Units 1–5 · 07:24.267 · 30 fps
+**Hadosh Academy · Section Zero · Cut 10**  
+Units 1–5 · 07:20.000 · 30 fps
 
 Times mark the start of each picture cue in the full film. Speech can start before or after the picture changes. The opening includes 26 frames of music before the first spoken strip.
 
 The [cue index](Cues.csv) gives the frame ranges of the picture and narration. [Word timings](Words.csv) are approximate and come from the five Blender scenes. All frames start at 1. First and last frames are inclusive, and time ranges end at the start of the following frame.
 
-Use [locate.py](locate.py) to jump from a phrase to a scene. Run `python3 Guide/locate.py --find "what did ness add"` from the package folder. The [optional subtitle file](Direction-Cut-09.srt) follows the full film using the same word timings.
+Use [locate.py](locate.py) to jump from a phrase to a scene. Run `python3 Guide/locate.py --find "what makes a boat a boat"` from the package folder. The [optional subtitle file](Direction-Cut-10.srt) follows the full film using the same word timings.
 
 ## 1 · The workshop
 
@@ -183,7 +183,7 @@ Let's step inside the computer and look at our map another way.
 
 ## 5 · Inside the computer
 
-05:37.500–07:24.267 · [Direction-05.blend](../unit-05/Direction-05.blend)
+05:37.500–07:20.000 · [Direction-05.blend](../unit-05/Direction-05.blend)
 
 **05:37.500 · B049**  
 Remember this photograph? We gave each boat word two numbers, one for size and one for history. Together they gave each word a direction.
@@ -213,7 +213,7 @@ There are two ways to draw these arrows. As straight lines from the distant orig
 On the tray, those tips looked far apart, as if each boat pointed its own way. From here, they point almost the same way.
 
 **06:51.433 · B055**  
-This middle arrow is their average. Here in concept space, it stands for what these boats share. Let's make up a word for it. Boatness. We usually add "ness" to adjectives. Kind becomes kindness. Dark becomes darkness. But boat is a noun. And yet, without looking it up in a dictionary, you probably knew exactly what I meant. What makes a boat a boat. So what did "ness" add? Hold on to that question. We'll come back to it.
+This middle arrow is their average. Here in concept space, it stands for what makes a boat a boat. Let's make up a word for it. Boatness. We usually add "ness" to adjectives. Kind becomes kindness. Dark becomes darkness. But boat is a noun. We just made up a word, and somehow you understood it. We'll come back to that.
 
-**07:15.833 · B056**  
+**07:11.567 · B056**  
 Now look back down that arrow, toward the local origin. As the shafts line up, the pattern from our second photograph comes back into view.

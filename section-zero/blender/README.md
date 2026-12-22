@@ -1,13 +1,13 @@
 # Direction · Inside a language model
 
-**Hadosh Academy · Section Zero · Units 1–5 · Cut 09**  
-7 minutes 24 seconds · 13,328 frames · 30 fps · 1280 × 720
+**Hadosh Academy · Section Zero · Units 1–5 · Cut 10**  
+7 minutes 20 seconds · 13,200 frames · 30 fps · 1280 × 720
 
 How can a model turn a word into numbers and keep something of its meaning? Start with a canoe and a kayak on a workbench. Give each a number, add two more dimensions, then follow thirteen arrows inside the computer to see what the boats have in common.
 
 ## Open the project
 
-Download and extract the entire source snapshot. Open **Direction-Cut-09.blend** in Blender 4.3.2. Keep the folders beside the project. The upper track links five editable 3D scenes. The lower track plays the finished 48 kHz stereo mix. The individual project files below open as picture scenes. The master holds their sound.
+Download and extract the entire source snapshot. Open **Direction-Cut-10.blend** in Blender 4.3.2. Keep the folders beside the project. The upper track links five editable 3D scenes. The lower track plays the finished 48 kHz stereo mix. The individual project files below open as picture scenes. The master holds their sound.
 
 | Unit | Master frames | Open to change a shot |
 |---|---:|---|
@@ -15,9 +15,9 @@ Download and extract the entire source snapshot. Open **Direction-Cut-09.blend**
 | 2 · One number | 1,291–4,072 | [Picture-02.blend](opening/Picture-02.blend) |
 | 3 · The plane | 4,073–8,217 | [Picture-03.blend](opening/Picture-03.blend) |
 | 4 · The third number | 8,218–10,125 | [Picture-04.blend](opening/Picture-04.blend) |
-| 5 · Inside the computer | 10,126–13,328 | [Direction-05.blend](unit-05/Direction-05.blend) |
+| 5 · Inside the computer | 10,126–13,200 | [Direction-05.blend](unit-05/Direction-05.blend) |
 
-Read the [transcript](Guide/Transcript.md), search the [cue sheet](Guide/Cues.csv) or use the [optional subtitles](Guide/Direction-Cut-09.srt). The time and frame columns in the cue sheet let you move between the full film and one scene.
+Read the [transcript](Guide/Transcript.md), search the [cue sheet](Guide/Cues.csv) or use the [optional subtitles](Guide/Direction-Cut-10.srt). The time and frame columns in the cue sheet let you move between the full film and one scene.
 
 ## Make a first edit
 
@@ -29,7 +29,7 @@ The included tools use Linux, Python 3.11 or later, NumPy, Blender 4.3.2, FFmpeg
 
 ```sh
 python3 verify.py
-python3 Guide/locate.py --find "what did ness add"
+python3 Guide/locate.py --find "what makes a boat a boat"
 python3 render.py 5 preview.mp4 --start 2401 --end 2430 --sound
 python3 render.py all film.mp4 --sound
 ```

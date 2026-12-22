@@ -11,7 +11,7 @@ from pathlib import Path
 out = Path(sys.argv[sys.argv.index('--')+1]).resolve()
 assert not bpy.data.sounds and not bpy.data.libraries and not bpy.data.movieclips
 scene = bpy.context.scene
-assert scene.get('unit') == 5 and scene.frame_end == 3203
+assert scene.get('unit') == 5 and scene.frame_start == 1 and scene.frame_end > 0 and scene.render.fps == 30
 objects = {ob.name:ob for ob in scene.objects if ob.name.startswith('Arc | ')}
 names = sorted({n.split(' | ')[1].split()[0] for n in objects})
 assert len(objects)==429 and len(names)==13
@@ -39,6 +39,10 @@ assert len(bpy.data.libraries)==2
 assert all(ob.animation_data.action.library for ob in objects.values())
 assert len(scene.objects)==len(bpy.data.actions)
 bpy.context.preferences.filepaths.save_version=0
+# Preserve packed fonts for editing even when they are unused in this cut.
+for font in bpy.data.fonts:
+    if font.packed_file and not font.users:
+        font.use_fake_user=True
 scene.frame_set(1)
 bpy.ops.wm.save_as_mainfile(filepath=str(target),compress=True,relative_remap=False)
 print('SCENE',target.name,target.stat().st_size,flush=True)

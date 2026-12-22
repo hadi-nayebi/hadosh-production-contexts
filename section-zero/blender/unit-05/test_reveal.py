@@ -7,6 +7,7 @@ from bpy_extras.object_utils import world_to_camera_view
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 import light
 sc=bpy.context.scene
+turn_start=(sc.timeline_markers['B056'].frame-1)/30+.33666666666666667
 cam=sc.camera
 photos=[p for p in sc.objects if p.get('plate')]
 assert len(photos)==2
@@ -87,12 +88,12 @@ for f in range(1,sc.frame_end+1):
     delta=endpoint-seg.matrix_world.translation
     assert delta.dot(u)>0 and delta.cross(u).length<.00001,f
    assert all(a.color[3]<.0001 for a in shafts)
-  if 54.46<=t<=61.50 or 65.90<=t<=98.66:
+  if 54.46<=t<=61.50 or 65.90<=t<=turn_start-.01:
    key='close' if t<65 else 'side'
    pose_c=tuple(x for row in cam.matrix_world for x in row)
    if key not in cameras:cameras[key]=pose_c
    assert cameras[key]==pose_c,(f,key)
-  if t>=98.67:turn.append(pos(anchor)[0])
+  if t>=turn_start:turn.append(pos(anchor)[0])
 assert all(j>=i-.003 for i,j in zip(turn,turn[1:])) and abs(turn[-1]-640)<.002
 summary={}
 for p,a in r.items():
@@ -100,7 +101,7 @@ for p,a in r.items():
  summary[p]=[a[0],a[-1],len(a)]
 renderer=light.Renderer(sc)
 images={}
-for f in [1057,3103,3136,3203]:
+for f in [1057,sc.frame_end-100,sc.frame_end-67,sc.frame_end]:
  sc.frame_set(f)
  images[str(f)]=hashlib.sha256(renderer.render()).hexdigest()
 renderer.close()
@@ -114,6 +115,34 @@ assert full[0]<=557 and full[-1]>=676
 # The front view must be pixel-identical before and after the orbit.
 assert len(set(images.values()))==1
 
-data=dict(all_frames=sc.frame_end,plates=summary,minimum_rail_margins_px=[round(min(x),3) for x in zip(*margins)],world_fixed_pins=len(tips),front_rgb=images,changed_pixels_at_center=0,max_shaft_contact_error_px=max(joined_error),full_second_print_frames=len(full),moving_boat_parts=len(positions),steady_shots=list(cameras),front_return_frames=len(turn))
+# The glow identifies the middle arrow before the invented name is shown.
+# Check exactly what was saved at the spoken cues, independently of the builder.
+spoken=json.loads(Path(__file__).with_name('clock.json').read_text())[-2]
+def at_word(word,occurrence=0,delay=0):
+ when=[w['t0'] for w in spoken['words'] if w['w'].lower().strip('.,“”"!?')==word][occurrence]
+ sc.frame_set(1+round(30*(when+delay)))
+def alpha(name):
+ return sc.objects[name].color[3]
+at_word('makes')
+assert alpha('Mean • shaft')>.99 and alpha('Name • boatness')<.01
+assert max(o.color[3] for o in sc.objects if o.name.startswith('Light on mean '))>.45
+at_word('boatness')
+assert alpha('Name • boatness')>.99
+at_word('ness',delay=.3)
+assert alpha('Ending | ness')>.98
+for root in ['kind','dark']:
+ at_word(root,delay=.08)
+ assert alpha('Root | '+root)>.40 and alpha('Suffix | '+root)<.05
+ at_word(root+'ness',delay=.41)
+ assert alpha('Root | '+root)>.97 and alpha('Suffix | '+root)>.97
+at_word('noun',delay=.08)
+assert alpha('Root | boat')>.98 and alpha('Ending | ness')<.02
+at_word('understood')
+assert alpha('Name • boatness')>.99
+assert all(alpha(k)<.01 for k in ('Root | boat','Ending | ness','Root | kind','Root | dark'))
+sc.frame_set(sc.timeline_markers['B056'].frame+11)
+assert alpha('Name • boatness')<.01
+
+data=dict(verified_word_cues=10,all_frames=sc.frame_end,plates=summary,minimum_rail_margins_px=[round(min(x),3) for x in zip(*margins)],world_fixed_pins=len(tips),front_rgb=images,changed_pixels_at_center=0,max_shaft_contact_error_px=max(joined_error),full_second_print_frames=len(full),moving_boat_parts=len(positions),steady_shots=list(cameras),front_return_frames=len(turn))
 print(json.dumps(data,indent=2))
 if '--' in sys.argv:Path(sys.argv[-1]).write_text(json.dumps(data,indent=2)+'\n')

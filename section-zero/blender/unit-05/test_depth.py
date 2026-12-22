@@ -23,6 +23,10 @@ DEPTH = 33.0
 NAMES = 'canoe kayak longship coracle runabout speedboat galleon yacht hovercraft houseboat cutter carrack trireme'.split()
 SC = bpy.context.scene
 FPS = SC.render.fps / SC.render.fps_base
+MEAN_COMPLETE=json.loads((DATA/'motion-plan.json').read_text())['B055']['speech_cues']['average']+.21
+BEAT = (SC.timeline_markers['B056'].frame-1) / FPS
+TURN = BEAT + .33666666666666667
+END = TURN + 4.71
 SIZE = np.array([SC.render.resolution_x, SC.render.resolution_y]) * SC.render.resolution_percentage / 100
 ERRORS = {}
 REPORT = {}
@@ -125,7 +129,7 @@ def audit():
         check(ob.type == 'MESH' and np.allclose([extent.min(), extent.max()], [0., 1.]),
               'Expected a unit-length shaft or head mesh')
     check(len([o for o in objects if o.name.startswith('Pin | ')]) == len(NAMES), 'Unexpected number of pins')
-    check((SC.frame_start, SC.frame_end, FPS) == (1, 3203, 30), 'Duration or frame rate changed')
+    check((SC.frame_start, SC.frame_end, FPS) == (1, SC.timeline_markers['B056'].frame+252, 30), 'Duration or frame rate changed')
     check(tuple(SIZE) == (1280, 720), 'Preview size changed')
     REPORT['duration_seconds'] = (SC.frame_end - SC.frame_start + 1) / FPS
     REPORT['frames'] = SC.frame_end - SC.frame_start + 1
@@ -144,7 +148,7 @@ def audit():
     counts = {name: 0 for name in ('wide', 'close', 'original directions', 'mean', 'end-on')}
     keys = {frame(t): t for t in (33, 35.4, 39, 40.1, 42.11, 42.87, 43.56, 43.85, 44.15, 44.52,
                                   44.88, 48, 52.27, 54.33, 54.53, 55.75, 56.4, 57.3, 59.56, 61.3,
-                                  62.33, 64.05, 65.92, 75.6, 80.78, 98.67, 99.73, 100.99, 102.98, 103.4, 106.73)}
+                                  62.33, 64.05, 65.92, MEAN_COMPLETE, 80.78, TURN, TURN+1.06, TURN+2.32, TURN+4.31, END+.02, (SC.frame_end-1)/FPS)}
     cues, progression, maxerr = [], [], {}
 
     def track(name, val, limit):
@@ -157,10 +161,10 @@ def audit():
         t = (f - 1) / FPS
         p = np.array([point(o) for o in points])
         track('pin_error_m', np.linalg.norm(p - pins, axis=1).max(), 3e-6)
-        wide = 44.90 <= t <= 51.64 or 65.92 <= t <= 98.66
+        wide = 44.90 <= t <= 51.64 or 65.92 <= t <= TURN-.01
         close = 54.47 <= t <= 61.50
         bent = 56.27 <= t <= 61.50
-        if wide or close or bent or f in keys or t >= 98.67:
+        if wide or close or bent or f in keys or t >= TURN:
             coords = np.array([screen(pt) for pt in p])
             far_px, zero_px, mean_px = screen(far), screen(center), screen(p.mean(axis=0))
         if close:
@@ -209,7 +213,7 @@ def audit():
                                             quadrants=dict(zip(('upper_left', 'upper_right', 'lower_left', 'lower_right'), quadrants)),
                                             center_px=screen(end(shared)).tolist(),
                                             tip_positions_px=dict(zip(NAMES, coords.tolist())))
-        if t >= 75.6:
+        if t >= MEAN_COMPLETE:
             counts['mean'] += 1
             check(visible(middle) and visible(arrow), 'Mean hidden, faded or collapsed')
             track('mean_start_error_m', np.linalg.norm(point(middle) - far), 3e-6)
@@ -223,10 +227,10 @@ def audit():
             track('mean_base_off_axis_m', np.linalg.norm(a - (a @ u) * u), 3e-6)
             check(0 < a @ u <= b @ u + 3e-6 <= np.linalg.norm(mean - far) + 6e-6,
                   'Mean shaft and arrowhead are disconnected')
-            if t >= 98.67:
+            if t >= TURN:
                 gap = float(np.linalg.norm(screen(point(middle)) - screen(end(arrow))))
                 progression.append(gap)
-                if t >= 103.4:
+                if t >= END+.02:
                     counts['end-on'] += 1
                     track('end_on_mean_separation_px', gap, .1)
         if f in keys:
@@ -237,7 +241,7 @@ def audit():
                         tip_spread_px=np.ptp(coords, axis=0).tolist())
             if shared.color[3] > .01:
                 data['junction_px'] = screen(end(shared)).tolist()
-            if t >= 75.6:
+            if t >= MEAN_COMPLETE:
                 data['mean_mesh_span_px'] = float(np.linalg.norm(screen(point(middle)) - screen(end(arrow))))
                 data['mean_mesh_opacity'] = [float(o.color[3]) for o in (middle, arrow)]
             cues.append(data)

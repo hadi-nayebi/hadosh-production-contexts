@@ -1,10 +1,10 @@
-"""Locate a picture cue, a phrase, or a local frame in Direction, Cut 09.
+"""Locate a picture cue, a phrase, or a local frame in Direction, Cut 10.
 
 Run from the package folder with Python 3. Examples:
   python3 Guide/locate.py --at 06:51.433
   python3 Guide/locate.py --frame 10126
   python3 Guide/locate.py --cue B021
-  python3 Guide/locate.py --find "what did ness add"
+  python3 Guide/locate.py --find "what makes a boat a boat"
 """
 import argparse
 import csv

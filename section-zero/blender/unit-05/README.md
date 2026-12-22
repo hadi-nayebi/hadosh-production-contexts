@@ -1,6 +1,6 @@
 # Direction • Inside the computer
 
-This Blender unit runs from B049 through B056. The amber point continues the incoming 35 mm camera move. Twelve pins lift from the first photograph. Speed separates the directions, and the cutter completes the thirteen-point set from the second photograph. The camera follows the shafts back to the distant origin. A temporary local projection shows the alternative curved drawing. The highlighted arrow ends at the arithmetic mean of the thirteen fixed 3D tips.
+This Blender unit in Cut 10 runs from B049 through B056. The amber point continues the incoming 35 mm camera move. Twelve pins lift from the first photograph. Speed separates the directions, and the cutter completes the thirteen-point set from the second photograph. The camera follows the shafts back to the distant origin. A temporary local projection shows the alternative curved drawing. The highlighted arrow ends at the arithmetic mean of the thirteen fixed 3D tips.
 
 The long axis is a visual projection of an additional coordinate. A drawing seen from its side makes the common component visible. A camera looking along that component recovers the pattern of the second photograph using only the live arrows. The diagram does not claim four orthogonal directions fit in a three-dimensional room.
 
@@ -18,7 +18,7 @@ Run these checks on both the authored scene and the encoded picture. Scrub every
 | As straight lines from the distant origin | Keep the amber junction visible as the camera approaches from 51.67 to 54.46 seconds. |
 | Or bend them at the local origin | Hold the lens still. The shared shaft reaches the original workshop zero. Seven arrows turn back and six continue forward, with all thirteen tips fixed. Light follows the shaft for the shared coordinate, then the local branches for the differences. |
 | From here, they point almost the same way | Restore the straight paths. Thirteen wire models move right in two rows during the approach to the word “boatness”. Slow the rows as the mean grows and keep hulls out of its path. |
-| Average and boatness | Hold the side view as the mean grows in gold. Reveal the name on “boatness”. Highlight its ending. Add that ending to kind and dark on the spoken examples, then underline boat. |
+| Average and boatness | Trace the mean in gold on “what makes a boat a boat”. Reveal the name on “boatness”. Add the ending to kind and dark on the spoken examples, then underline boat. On “understood”, warm the entire word once. Let it recede before the camera turns. |
 | Now look back | Traverse the same path in reverse. Keep the mean fully opaque. The screen distance from the common origin to the arithmetic mean of the tips falls to zero. Recover the original front view without a second bend, image or marker swap. |
 
 ## The bend
@@ -40,9 +40,9 @@ Open the supplied Unit 5 project in Blender 4.3.2. Time is local at 30 frames pe
 | 803–1365 | B052 and pullback | Distant, camera, 13 shafts |
 | 1366–1977 | B053 and curved alternative | Common run, Arc, Local |
 | 1978–2218 | B054 | Wire boat, shared shafts |
-| 2219–2660 | B055, shared direction | Mean, Wire boat, Keystone |
-| 2661–2950 | B055, word study | Root, Ending, Name |
-| 2951–3203 | B056 | Camera, Mean, Distant |
+| 2219–2431 | B055, shared direction | Mean, Wire boat |
+| 2432–2822 | B055, word study | Keystone, Root, Ending, Name |
+| 2823–3075 | B056 | Camera, Mean, Distant |
 
 The project uses the same separation of Blender geometry and the review renderer as the opening. Native Cycles changes the lighting, bloom, alpha and edge treatment. Use the included CPU renderer for matching replacements. See [light/README.md](light/README.md). Each scene object remains individually editable. A new render reads the saved Blender camera, mesh geometry, typography, color and opacity.
 
@@ -74,6 +74,6 @@ python3 seek_test.py build/exports
 
 ## Verification and credits
 
-The shared coordinate has length 33 in workshop units. Measure deviation as transverse offset divided by distance along the mean. Check both the projected drawing and the underlying orthogonal example against 5%. Test the full tip-to-tip angular spread separately. The geometry checks cover both photographic registrations, text clearance, full-pose holds, word timing, the direction of travel and the final alignment. The scene check reopens all 3,203 frames and compares native RGB renders before and after the orbit. The join and direct-seek tests cover the encoded review movies. The local clock is used directly, so the visual and audio cues share the same seconds. The fallback guide carries the same timing as the local clock. The edit test changes a single frame of the word boatness in memory, compares its two neighbors, restores the original action and verifies the on-disk project is unchanged.
+The shared coordinate has length 33 in workshop units. Measure deviation as transverse offset divided by distance along the mean. Check both the projected drawing and the underlying orthogonal example against 5%. Test the full tip-to-tip angular spread separately. The geometry checks cover both photographic registrations, text clearance, full-pose holds, word timing, the direction of travel and the final alignment. The scene check reopens all 3,075 frames and compares native RGB renders before and after the orbit. The join and direct-seek tests cover the encoded review movies. The local clock is used directly, so the visual and audio cues share the same seconds. The fallback guide carries the same timing as the local clock. The edit test changes a single frame of the word boatness in memory, compares its two neighbors, restores the original action and verifies the on-disk project is unchanged.
 
 Section Zero by Hadi Nayebi / Hadosh Academy. Adapted from the [Direction workshop](../opening/README.md) and its original teaching material under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The source kit includes the font licenses. Workshop Serif Bold is a renamed adaptation of Fraunces Bold with overlapping contours combined for Blender. The optional outline.py regeneration uses fontTools and skia-pathops. Audio remains in the separate production kit.

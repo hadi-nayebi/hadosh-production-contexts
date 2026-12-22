@@ -9,7 +9,9 @@ import bpy, numpy as np
 start=time.monotonic()
 guide=s.read(R/'guide.json')
 clock=s.read(R/'clock.json') if (R/'clock.json').is_file() else guide
-sc=s.sc;sc['unit']=5;sc['preceding frames']=10125;sc.frame_end=3203
+sc=s.sc;sc['unit']=5;sc['preceding frames']=10125;sc.frame_end=round(clock[-1]['end']*sc.render.fps)
+assert len(guide)==len(clock) and clock[-1]['beat']=='B056'
+assert round(clock[-1]['start']*30)+1==d.RETURN_FRAME
 text=bpy.data.texts.new('START HERE • Direction 05')
 text.write('Inside the computer   /   local frame 1 = master frame 10126, 05:37.500 at 30 fps.\nMotion is keyed on individual actors. See the cue markers below.\n\n')
 for i,(x,y) in enumerate(zip(clock,guide)):
@@ -21,10 +23,10 @@ def moment(fr):
  return tc
 scenesheet=[]
 mode=os.getenv('TEST','')
-frames=list(range(1,3204)) if not mode else sorted(set(round(float(t)*30)+1 for t in mode.split(',')))
+frames=list(range(1,sc.frame_end+1)) if not mode else sorted(set(round(float(t)*30)+1 for t in mode.split(',')))
 for j,fr in enumerate(frames):
  s.f=fr;t=moment(fr)
- if fr<1 or fr>3203:raise ValueError("Frame outside the unit")
+ if fr<1 or fr>sc.frame_end:raise ValueError("Frame outside the unit")
  d.shot(t);d.frames(t);d.grille(t);d.vectors(t)
  scenesheet.append([fr,round(t,5),*s.C,*s.A,*s.project(s.O),d.progress(t),d.closeup(t)])
  if j%450==0:print('sampled',fr,round(time.monotonic()-start,2),flush=True)

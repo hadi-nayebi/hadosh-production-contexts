@@ -37,7 +37,8 @@ assert fonts and all(a.packed_file for a in fonts+sounds)
 
 word=s.objects['Name • boatness']
 assert word.type=='FONT' and word.data.body=='boatness' and word.parent is None
-center=s.timeline_markers['B055'].frame+8*s.render.fps+1
+name_onset=json.loads((root/'motion-plan.json').read_text())['B055']['speech_cues']['name']
+center=max(s.timeline_markers['B055'].frame+8*s.render.fps+1,round(name_onset*s.render.fps)+2)
 frames=range(center-1,center+2)
 assert center+1<s.timeline_markers['B056'].frame
 s.frame_set(center)
