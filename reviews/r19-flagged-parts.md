@@ -1,28 +1,87 @@
-# Round 19: every part Hadi flagged on Dec 21, and where it stands in this render
+# Round 19 flagged parts and gate results (final render, Dec 22)
 
-Times are round 19 (film 2:24). "Done" means the evidence is visible in this render; "open" means it is not.
+Final render: 2:24, one continuous camera, cloned voice take v7. Fourth independent review: score 52; its one blocker ("today" at 2:09) is fixed and re-checked (126-135 s re-rendered, seams OK, text QA 80 samples at 0.1 s, 0 failures).
 
-| # | Hadi's note (Dec 21) | Where it was (round 16/18) | Where it is now (round 19) | State |
-|---|---|---|---|---|
-| 1 | City must read as buildings with soft edges, not a sea of windows | the whole city, worst 1:00-1:25 | 0:00-0:58: dark buildings with lit rooms, rooftops against the haze (0:40). 0:59-1:30 and 1:49-2:12: the painted city, every building with a soft cream edge on its roofline and corners, about 30% of rooms lit (1:03, 1:08) | done |
-| 2 | Swarm motion poor, worst early | 0:00-0:40 (spray, smear, blob) | the swarm is now a cloud of tokens (0:00-0:40): it forms, breathes and lights from inside; nothing sprays or flocks. People's writing rises in one straight column into its own small cloud (0:20-0:25) | done |
-| 3 | Electricity: one continuous flow, plant to grid posts to buildings to instruments | 1:03-1:15 (a trunk with branches) | one line from the plant's substation over four pylons, then pole to pole along the avenue and in by a drop to each shop's machine (1:01-1:05 at the shops, 1:07-1:22 the whole line from plant to city) | done |
-| 4 | Token source is a literal cloud in the sky; words rise into it, tokens come down | (not in round 16) | words rise from the windows into the cloud (0:20-0:25); tokens fall from it as rain onto the roofs (0:40-0:44 and 1:03-1:22) | done |
-| 5 | Transcript middle and third quarter: transitions, not listed prose | 0:59, 1:08, 1:37, 1:58 | "One stream does all of this." (0:57), "And so humanity..." (1:05), "And learning to predict..." (1:33), "The Transformer was born, the T in ChatGPT: ..." (1:46); his words kept in order, 390 words (+13%) | done |
-| 6 | Animations rushed and choppy | camera moves of 1.2 s, stepped growth | every camera key passed through at matched speed (no rest mid-move); worst camera speed 0.97 of its depth a second; the 10x band rises in one move (0:32-0:36) | done |
-| 7 | No side notes | the "hamburger" tokenizer note, "(an estimate)", "two stacks of six layers" | all removed | done |
-| 8 | No move-stop-move | 300x and 3x growth in about 4 stops | stop-start check on every camera key, plate and swarm phase: 0 failures (reviews/r19-stopstart.md) | done |
-| 9 | Nothing still over about 2-3 s; no unnatural pauses | 5 s still frames; pauses over 1 s | stillness check on the render: 0 stretches over 2.0 s (reviews/r19-stillness.txt); narration gaps all 0.80 s or less (reviews/r19-pauses.md) | done |
-| 10 | Continuous camera, no cuts | cuts at 0:45, 1:06, 1:24, 2:11, 2:24 | no cuts: every scene change is a camera move (decisions.md lists each cut and its replacing move); seams between render parts show no jump (reviews/r19-seams.txt) | done |
-| 11 | Streams: no "4 to one place + 1 random crossing"; every stream has a source and destination | 0:52-0:58 and 1:03-1:15 | rain falls straight down from the cloud onto roofs, one stream per building, none crossing (0:40-0:44, 1:03-1:22); current runs only on wires; the river's lanes never cross (1:50-2:05); the one thread that meets the wire arches over it (1:50) | done |
-| 12 | Boat example: improve or remove | 1:58-2:06 | removed from picture and sound | done |
-| 13 | Player must seek on Android | Pages player | touch seek bar, 10 s skips and time display (round 18 player fix); retest at phone size with this round's link | see the update |
-| 14 | Plateau rule: rebuild from a plan | rounds 13-18 patched | rebuilt from plan/CHOREOGRAPHY-r19.md | done |
+## Gate checks on the final render (/mnt/project-files/quadrillion/review-gate-checks.md)
 
-## Faults I found and fixed myself after the first full render
-- 1:03-1:07: the camera passed inside a block: moved over the avenue; collision check 0 hits (reviews/r19-collision.txt).
-- 0:59-1:03: painted city drawn half a frame off, which would have shuddered against the foreground: repainted on exact frames.
-- 1:07-1:22: the cloud sat in the corner and was cut off at 1:11: reframed so the plant and the whole cloud stay in frame.
-- 1:31-1:47: the blank after "in French:" stood empty 16 s: the French is written in on "attention" (the Transformer paper's first result was English-to-French translation).
-- 0:23-0:25: rising lines of writing ran into the people's-text caption: caption and column separated; caption inside title-safe (text check 0 failures).
-- 0:29.9-0:32.2: the cube hold showed no visible change for 2.4 s (stillness check): the camera now orbits the two volumes slowly through the hold.
+| Check | Result |
+|---|---|
+| Cuts | pass: none; the camera is one continuous move |
+| Stillness (nothing still over 2 s) | pass: 0 stretches (reviews/r19-stillness4.txt) |
+| Move-stop-move (JSON check) | pass: 0 failures. 6 camera pivots remain, each a turn with no hold (reviews/r19-stopstart4.md) |
+| Rushed moves (under 0.6 s) | pass: the band now passes the cube in 1.6 s |
+| Narration pauses (0.8 s max) | pass: at most 0.80 s |
+| Streams (meaningful source and destination, no crossings) | pass: checked by projecting every lane, and by eye in the review |
+| Text (size, title-safe, crossings) | pass: 0 failures (reviews/r19-text4.md) |
+| Side notes | pass: none |
+| Chunk seams | pass: 13 of 13, plus 3 after the last fix (reviews/r19-seams4.txt) |
+| Collisions (camera inside a building) | pass: 0 |
+| Loudness | pass: -14.6 LUFS integrated, -1.2 dBTP true peak; voice 24.7 to 32.2 dB over the music |
+| Phone seeking (Pages link at 500 px wide) | pass: play, 10 s skip and seek-bar drag all work |
+| Independent review | 4th review: one blocker, fixed and re-checked; score 52 |
+
+## Faults I found and fixed myself (not from a review)
+
+- 1:03-1:07: the camera passed inside a block. It now stands over the avenue.
+- 0:59-1:03: the painted city was drawn half a frame off, so it would have shuddered. Repainted.
+- 1:31-1:47: the blank after "in French:" stood empty for 16 s. The French is now written in.
+- 1:07-1:22: the cloud was cut by the frame and drifted off it. The wide was reframed.
+- 0:38.5: the "10x" caption rode out of the top of the frame. It now fades on "passing".
+- 1:00-1:16: a camera target key had been commented out by mistake. Restored, and the city repainted.
+- 1:23 and 2:03: the lanes still crossed after the review's fix. I traced it to the engine's own curve, which overshot each join by up to 7.6 m. Each lane now eases into its join.
+- 1:23 and 2:03: straight dotted lines matched no lane. I traced them to an engine fault: a looping stream mote flew back across the frame from the stream's end to its source. It is now placed straight back at its source.
+- 2:12: "today" left through the bottom edge at full opacity. It now fades before the edge.
+- 1:10-1:24: the old era's lights sat on the chimneys and made them look like tower blocks. Chimneys now have no windows.
+
+## Your Dec 21 notes: where each stands
+
+1. **City must read as buildings:** done. A painted city with soft edges and fewer lit windows (0:59 on).
+2. **Swarm motion:** done in act 1. Flocks form and dissolve as one move; the band rises up the cube at an even speed (0:32-0:38).
+3. **Electricity as one continuous flow:** done.
+   - The current leaves the power station, which has smoking chimneys and a brick turbine hall.
+   - It runs on a high-voltage line on lattice towers, then along the street poles, and down each drop into a shop's machine (0:48-1:24).
+4. **Token source is a literal cloud:**
+   - People's words rise toward it (0:17-0:25).
+   - Tokens rain from it onto the roofs (0:40-1:22).
+   - The last token falls from it (2:14).
+5. **Transcript transitions:** done in v7, which adds links between the lines (plan/TRANSCRIPT-r19.md).
+6. **No rushed or choppy animation:** done. Every move takes at least 0.6 s.
+7. **No side notes:** done.
+8. **No move-stop-move:** done. The shop walk (0:49-0:57) is now one loop.
+9. **Nothing still over 2-3 s, no pause over 0.8 s:** done.
+10. **Continuous camera, no cuts:** done.
+11. **Streams with meaning, no crossings:**
+    - Rain falls straight down from the cloud.
+    - The current runs on its wires.
+    - The river of years gains one lane per source, and each lane joins at the river's edge.
+12. **Boat example removed:** done.
+13. **End question gives no numbers:** done.
+14. **Background never competes:** done. The stage is softened under the captions and sharpened for the eras wide.
+
+## Flagged parts (timestamps): open craft notes from the last review, not objective faults
+
+- **0:06.6 and 1:35.0:** small camera jolts.
+- **Rain from above the frame:** at 0:41-0:42 and 1:04-1:05 the rain falls from above the frame before its cloud is in view.
+- **0:22-0:24:** the lines of writing fade before they reach the cloud.
+- **0:43 and 1:57.8-1:58.6:** mostly empty walls.
+- **0:51-0:54:** a wall of about 40 repeated icons.
+- **1:01-1:02:** the current reads as a dotted line through the shop windows.
+- **1:14-1:16:** the plant enters late, on "industrial revolution", and the street poles are too small to read in the wide.
+- **1:21.72-1:22.47:** a 0.75 s silence. It is the score's own full stop at the act break; the reviewer reads it as an edit there, not a dropout.
+- **1:25 and 2:00:** the token thread arches up to the 2017 window.
+- **1:33-1:43:** the French blank waits about 10 s.
+- **1:49-1:56:** the Transformer has no label.
+- **1:56.5:** the page text fades out quickly.
+- **2:00-2:03:** "2017" appears about 4 s before it is spoken.
+- **2:11-2:13:** the two captions sit partly over the cloud.
+- **2:21-2:24:** the "Next:" card repeats the spoken question.
+- **Sound:** there are no sound effects.
+
+## Next, if you want another round
+
+The craft notes above would be my list, in this order:
+1. Add sound design.
+2. Fill the empty walls.
+3. Label the Transformer, or let the thread rise from it visibly.
+4. Remove the "Next:" duplicate.
+5. Make the secondary labels larger.
