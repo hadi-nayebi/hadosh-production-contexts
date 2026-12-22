@@ -206,14 +206,19 @@ band_phases += [
    "why": "unseen, the band returns under the cube (a spring of 0.2 s: anything shorter is unstable at 30 fps)"},
   {"id": "pass0v", "at": round(cue_t('again', 'words'), 3), "mode": "form", "agents": [0, CRM_N], "shape": _bandshape(0), "arrive": 0.2, "sway": 0.05, "swayRate": 0.25, "alpha": 1, "fade": 0.2,
    "why": "beat 12, 'The same words': the same band appears at the bottom, carrying the same line of writing"},
-  {"id": "pass1", "at": round(cue_t('again', 'passing'), 3), "mode": "form", "agents": [0, CRM_N], "shape": _top, "arrive": 0.45, "sway": 0.05, "swayRate": 0.25, "alpha": 0, "fade": 0.15,
-   "why": "beat 12, 'passing through': up through the cube and out of its top, fading as it leaves"},
-  {"id": "pass2", "at": round(cue_t('again', 'again', 1), 3), "mode": "form", "agents": [0, CRM_N], "shape": _bandshape(0), "arrive": 0.15, "sway": 0.05, "swayRate": 0.25, "alpha": 0, "fade": 0.05,
-   "why": "unseen, back under the cube"},
-  {"id": "pass2v", "at": round(cue_t('again', 'again', 1) + 0.15, 3), "mode": "form", "agents": [0, CRM_N], "shape": _bandshape(0), "arrive": 0.2, "sway": 0.05, "swayRate": 0.25, "alpha": 1, "fade": 0.1,
-   "why": "beat 12, 'again': the same band enters at the bottom again"},
-  {"id": "pass3", "at": round(cue_t('again', 'again', 2), 3), "mode": "form", "agents": [0, CRM_N], "shape": _top, "arrive": 0.45, "sway": 0.05, "swayRate": 0.25, "alpha": 0, "fade": 0.35,
-   "why": "beat 12, 'and again': and passes through once more"},
+  ]
+# round 19 second review N1 (0:37.70 and 0:38.53: the band crossed the whole cube in 2 frames, twice, and the second pass came as the cube
+# left the frame): one pass, at the same even speed as the rise on 'more than ten times', from the bottom just after 'words' to the top by
+# 38.45 s (the look now stays on the cube until 'again and again' ends, round19_layer.py), then out of the top, fading, so it is seen to pass through
+_P0 = round(cue_t('again', 'words') + 0.12, 3); _P1 = 38.45; _NP = 20
+for j in range(1, _NP + 1):
+    _y = _bot + (side_a - BAND_H)*j/_NP
+    band_phases.append({"id": "pass%d" % j, "at": round(_P0 + (_P1 - _P0)*(j - 1)/_NP, 3), "mode": "form", "agents": [0, CRM_N],
+      "shape": {"kind": "points", "points": band(_y, BAND_H), "right": [1, 0, 0], "up": [0, 1, 0]}, "arrive": round(1.8*(_P1 - _P0)/_NP, 3), "sway": 0.05, "swayRate": 0.25, "alpha": 1,
+      "why": "beat 12, 'passing through': the same band passes up through the cube at an even speed (%d of %d)" % (j, _NP)})
+band_phases += [
+  {"id": "pass_out", "at": _P1, "mode": "form", "agents": [0, CRM_N], "shape": _top, "arrive": 0.5, "sway": 0.05, "swayRate": 0.25, "alpha": 0, "fade": 0.45,
+   "why": "beat 12, 'again and again': it leaves through the top at the same speed and fades as it goes, before the cube's top leaves the frame"},
   {"id": "band_home", "at": round(cue_t('again', 'again', 2, end=True) + 0.35, 3), "mode": "form", "agents": [0, CRM_N], "shape": dict(cube_c, right=[1, 0, 0], up=[0, 1, 0]),
    "arrive": 1.0, "sway": 0.15, "swayRate": 0.25, "alpha": 1, "fade": 0.4, "why": "the measure is done: people's text goes back to its own cube beside the month"}]
 

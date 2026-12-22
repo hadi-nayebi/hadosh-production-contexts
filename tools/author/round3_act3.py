@@ -125,10 +125,10 @@ def river_paths(born):
     for yk, n in enumerate(PER_YEAR):
         year = 2017 + yk
         for j in range(n):
-            oz, oy = 1.4*math.sqrt(i), 0.25*math.sin(i*GOLD)   # round 19 third preview (121 s: a tributary still crossed older lanes, because the ring's |z| does not grow with i): each new lane lies south of every older one (z grows with i), so a tributary from the south face meets only the river's edge   # round 19 second preview (r19/prev2 112-116 s): tributaries from the north face crossed the street's power line (north curb, z -16); every lane now lies on the river's south half and every tributary comes from the south face, so none crosses the wire
+            oz, oy = 1.4*math.sqrt(i), 0.0   # round 19 second review (B6 at 2:03-2:05, N2 at 1:23.5): a 0.25 m height wiggle between lanes 0.44 m apart drew neighbouring lanes across each other in the picture; every lane now lies at the river's one height, so lanes that never cross on the ground never cross on screen   # round 19 third preview (121 s: a tributary still crossed older lanes, because the ring's |z| does not grow with i): each new lane lies south of every older one (z grows with i), so a tributary from the south face meets only the river's edge   # round 19 second preview (r19/prev2 112-116 s): tributaries from the north face crossed the street's power line (north curb, z -16); every lane now lies on the river's south half and every tributary comes from the south face, so none crosses the wire
             if year == 2017:
                 if born:
-                    pts = [[STACK_C[0], 5.7, STACK_C[2]], [STACK_C[0] - 0.6, 8.0, STACK_C[2] + 2.0], [X17 + 2.0, 7.4, GLASS_Z + 0.5], [X17 + 10, 13.0, -16.0], [X17 + 22, 9.0, -6.0], [X17 + 45, RIVER_Y + oy, oz]]   # round 19: it arches 4.5 m over the street's power line (the wire at 8.5 m on the north curb) on its way to the river, so it passes over the current, not through it
+                    pts = [[STACK_C[0], round(STACK_C[1] + 0.45, 2), STACK_C[2]], [STACK_C[0] - 0.6, 8.0, STACK_C[2] + 2.0], [X17 + 2.0, 7.4, GLASS_Z + 0.5], [X17 + 10, 13.0, -16.0], [X17 + 22, 9.0, -6.0], [X17 + 45, RIVER_Y + oy, oz]]   # round 19: it arches 4.5 m over the street's power line (the wire at 8.5 m on the north curb) on its way to the river, so it passes over the current, not through it
                     why = "the first thread: born at the Transformer on the desk, it rises under the ceiling, leaves through the top of the 2017 window and turns east into the avenue"
                 else:
                     pts = [[X17 + 2.0, 7.4, GLASS_Z + 0.5], [X17 + 10, 13.0, -16.0], [X17 + 22, 9.0, -6.0], [X17 + 45, RIVER_Y + oy, oz]]
@@ -136,11 +136,12 @@ def river_paths(born):
             else:
                 side = 1                    # (see above) round 19 preview (r19/prev 116 s: a north window joined a lane on the river's south edge and crossed it): a tributary comes from the face of the avenue on its own lane's side, so it joins the river's edge without crossing it
                 sx = XY(year) + (-30 + 60*(j + 0.5)/n)          # spread evenly across the year's 111 m
-                sy = 8.0 + 10.0*((j*0.618) % 1.0)               # window heights by the golden ratio: even, not random
+                sy = RIVER_Y                                     # round 19 second review (N2 at 1:23.5 and B6 at 2:03: sources 8-18 m up drew each new tributary across the older lanes in the picture, though not on the ground): every source is a window at the river's own height, so all lanes lie in one level sheet and a tributary that meets only the river's edge on the ground meets only its edge on screen too
                 src = [sx, sy, side*20.5]
-                pts = [src, [sx + 12, (sy + RIVER_Y + oy)/2, side*12.0 + oz*0.3], [sx + 40, RIVER_Y + oy, oz]]
+                jx = min(sx + 40, XEND)   # round 19 (projection check: the last two 2026 sources joined 2.5 and 7.5 m past the river's head and hooked back west to it): a source this close to today joins at the head itself
+                pts = [src, [min(sx + 12, jx - 10), (sy + RIVER_Y + oy)/2, side*12.0 + oz*0.3], [jx, RIVER_Y + oy, oz]]
                 why = "a %d source: a window on the avenue near %d joins the river, outside the older threads" % (year, year)
-            pts.append([XEND, RIVER_Y + oy, oz])
+            if pts[-1][0] < XEND - 0.01: pts.append([XEND, RIVER_Y + oy, oz])
             paths.append({"points": [r1(p) for p in pts], "year": year, "why": why})
             i += 1
     for p in paths: p["share"] = round(plen(p["points"]), 1)
@@ -259,13 +260,14 @@ def note_nodes(x_center, t_in, t_out=None):
 # come down for the team and gone up again, the same words wait for a next word and look back at each other
 A_words = ["Once", "upon", "a", "time"]; A_wts = [3, 2, 1, 5]
 layA, wlA, x0A, bA = att_sentence(A_words)
+XA_SH = -60   # round 19 second review N3 (1:49-1:56: the wash behind "there" ran 10 px past the page's right edge, which leans in under the camera): the sentence sits 60 px left of the page's centre line, so the wash ends about 50 px inside the edge
 once, once_w = layout(["Once", "upon", "a"])
-kids.append(ppin("once", "p1", (x0A, YS1), [
+kids.append(ppin("once", "p1", (x0A + XA_SH, YS1), [
   {"type": "text", "tier": "inkL", "at": [0, 0], "text": "Once upon a", "words": [{"text": w, "t": round(s('predict', 'Learning') + 0.16*i, 3)} for i, w in enumerate(["Once", "upon", "a"])], "wrap": 1400},
   wash(round(once_w + tw(' '), 1), tw('time'), round(s('predict', 'word'), 3)),
   {"type": "text", "tier": "inkL", "color": INK_A, "at": [round(once_w + tw(' '), 1), 0], "text": "time", "words": [{"text": "time", "t": round(s('predict', 'word'), 3)}], "wrap": 400}],
   "@lookback.It+0.3", "S20: 'learn to predict the next word': a sentence a person began (dark ink) and the next word the model writes (amber ink), on 'next word', under the hope on the same page; the title page comes down over it for the team, and as it lifts again the line becomes the look-back sentence in place"))
-kids.append(ppin("attA", "p1", (x0A, YS1), [
+kids.append(ppin("attA", "p1", (x0A + XA_SH, YS1), [
   {"type": "text", "tier": "inkL", "at": [0, 0], "text": "Once upon a time", "wrap": 1400, "in": {"at": "@team.attention", "dur": "std", "preset": "fade"}},
   {"type": "rect", "box": [round(bA - x0A - 85, 1), 14, 170, 8], "radius": 4, "fill": INK_A, "in": {"at": "@team.attention+0.3", "dur": "std", "preset": "fade"}},
   wash(round(bA - x0A - tw('there')/2, 1), tw('there'), round(s('lookback', 'attention'), 3)),
@@ -286,8 +288,11 @@ ATT_N = 144
 # fuzzy block, twelve dotted bricks that read as texture): each layer is now one clean row of 12 tokens, evenly spaced, no jitter, 144 in all,
 # drawn larger (size 0.6), so the eye counts two towers of six layers, which is what the caption says
 def towers(n):
-    pts = []; per = n//12; wd, th, gap = 1.2, 0.28, 0.24
-    for tower, cx in enumerate([STACK_C[0] - 0.8, STACK_C[0] + 0.8]):
+    # round 19 second review N3 (1:49-1:56: twelve rows 0.52 m apart spanned 600 px of the frame, ran from the page's edge into the room and
+    # read as loose dotted lines with no meaning): the two towers are drawn as one small object on the desk, 0.6 m wide and 0.8 m tall,
+    # six layers 0.16 m apart, so each layer reads as a bar and the pair as a thing standing beside the paper, the thread rising out of it
+    pts = []; per = n//12; wd, th, gap = 0.6, 0.08, 0.08
+    for tower, cx in enumerate([STACK_C[0] - 0.45, STACK_C[0] + 0.45]):
         for layer in range(6):
             cy = STACK_C[1] - 2.5*(th + gap) + layer*(th + gap)
             for ix in range(per):

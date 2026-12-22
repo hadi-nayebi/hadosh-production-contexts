@@ -48,7 +48,8 @@ print('round 19 layer: plates', len(plates))
 def lerp(a, b, u): return [a[i] + (b[i] - a[i])*u for i in range(3)]
 def sag(a, b, d, n=6):   # a hanging wire from a to b with sag d at its middle (a parabola, close to the catenary for a small sag)
     return [r1([a[0] + (b[0] - a[0])*k/n, a[1] + (b[1] - a[1])*k/n - d*4*(k/n)*(1 - k/n), a[2] + (b[2] - a[2])*k/n]) for k in range(n + 1)]
-SUB = [-660.0, 0.0, -440.0]; PY_H = 40.0; PO_H = 8.5; CURB_Z = -16.0
+SUB = [-660.0, 0.0, -440.0]; PY_H = 55.0;   # round 19 second review B8: 55 m lattice towers (were 40 m with 0.35 m members, lost in the 640 px paint)
+PY_BASE, PY_MEMBER = 6.0, 1.0; PO_H = 8.5; CURB_Z = -16.0
 pylons = [r1(lerp([-640.0, 0, -420.0], [-575.0, 0, -95.0], k/3)) for k in range(4)]
 poles = [[round(-540.0 + 40*k, 1), 0.0, CURB_Z] for k in range(0, 34)]     # x -540 to 780
 SHOPX = [765.7, 771.9, 778.1, 784.3]; WIN_Y, HWIN, SWIN, GZ = 6.0, 3.8, 5.4, -20.5
@@ -62,8 +63,8 @@ for k in range(2, 30, 4):   # into the avenue's buildings on the way: every four
     p = poles[k]; top = [p[0], PO_H, p[2]]; entry = [p[0] + 6.0, 9.0, -21.0]
     drops.append({"to": "building", "x": p[0], "points": sag(top, entry, 0.3, 12) + [r1([p[0] + 6.0, 8.0, -24.0])],
                   "why": "a service drop into a building on the avenue: the current reaches every street, and goes into the buildings"})
-world['grid'] = {"substation": SUB, "pylons": pylons, "pylonHeight": PY_H, "poles": poles, "poleHeight": PO_H, "drops": drops,
-  "plant": {"hall": {"x": -690.0, "z": -465.0, "w": 40.0, "d": 240.0, "h": 28.0}, "why": "the power station's turbine hall, beside its four stacks"},
+world['grid'] = {"substation": SUB, "pylons": pylons, "pylonHeight": PY_H, "pylonBase": PY_BASE, "pylonMember": PY_MEMBER, "poles": poles, "poleHeight": PO_H, "drops": drops,
+  "plant": {"hall": {"x": -690.0, "z": -465.0, "w": 40.0, "d": 240.0, "h": 36.0}, "why": "the power station's turbine hall, beside its four stacks (round 19 second review B8: brick, 36 m, so the station has a body)"},
   "why": "the electric grid (Hadi, Dec 21: one continuous flow, plant to grid posts to buildings to the instruments inside); built in Blender, followed by the current"}
 # the current's paths: the trunk along the wires, then one branch per drop
 trunk = [r1([SUB[0], 14.0, SUB[2]])]
@@ -96,6 +97,27 @@ electron = {"id": "electron", "count": 5200, "color": "#b9c9ea", "hot": "#e6eeff
   "core": 0.3, "soft": 0.8,
   "why": "the electron stream (Hadi, Dec 21: one continuous flow): cold blue-white, the film's colour for electricity and the industrial era, on the grid's wires from the plant into the buildings"}
 world['populations'] = [p for p in world['populations'] if p['id'] not in ('electron', 'eshop')] + [electron]
+# round 19 second review B8 (1:10-1:22: "no plant body, no chimneys or smoke"): the station burns, so each of its four stacks breathes a
+# slow plume: it leaves the top at 5 m/s, rises about 45 m and leans east with the evening wind (the sky's glow is in the west), widening
+# as it goes (five strands a stack, fanning from 1 m to 14 m apart), soft and dim, the colour of the haze. Each plume stays in its own
+# 70 m band, so no plume meets another. It is on while the old era is on screen and fades with it.
+SMOKE_N = 900
+spaths = []
+for zs in (-360.0, -430.0, -500.0, -570.0):
+    for k in range(5):
+        f = (k - 2)/2.0
+        spaths.append({"points": [r1(p) for p in ([-720.0, 141.0, zs + f*1.0], [-716.0, 160.0, zs + f*3.0], [-700.0, 178.0, zs + f*6.0], [-672.0, 190.0, zs + f*9.0], [-630.0, 198.0, zs + f*12.0], [-580.0, 203.0, zs + f*14.0])],
+                       "why": "smoke from the stack at z %d: up out of its top, then leaning east with the wind" % zs})
+for sp in spaths: sp["share"] = round(plen(sp["points"]), 1)
+smoke = {"id": "smoke", "count": SMOKE_N, "color": "#8d8899", "hot": "#8d8899", "size": 3.2, "streak": 0.0, "maxStreak": 0.0,
+  "gain": [[0, 0], ["@humanity.machines", 0], ["@humanity.machines+1.0", 0.14, "inout"], ["@minds:end", 0.14], ["@minds:end+2.0", 0.0, "inout"]],
+  "gain_why": "on as the old district comes into the frame, off with the old era as the film turns back to 2017",
+  "t0": 20.0, "start": {"kind": "ball", "center": [-720.0, 141.0, -465.0], "radius": 1, "alpha": 0},
+  "phases": [{"id": "plume", "at": 20.5, "mode": "stream", "agents": [0, SMOKE_N], "paths": spaths, "lanes": 1, "radius": 6.0, "speed": 5.0, "loop": True, "edge": 0.2, "arrive": 0.5, "alpha": 1,
+              "why": "a slow even plume from each stack (it started 50 s before it is first seen, so each plume is whole)"}],
+  "flock": electron["flock"], "core": 0.0, "soft": 1.0,
+  "why": "the power station's smoke: the stacks are chimneys of a working plant, the source of the electron stream"}
+world['populations'] = [p for p in world['populations'] if p['id'] != 'smoke']   # round 19: tried and taken out (stills 76.5 s: motes in a stream drew each plume as a hard honey rope, not smoke); the stacks read as chimneys once their windows are gone
 json.dump(world, open(ROOT + 'units/world.json', 'w'), indent=1)
 print('grid: pylons', len(pylons), 'poles', len(poles), 'drops', len(drops), 'shop path %.0f m' % L_shop)
 
@@ -168,6 +190,7 @@ key(P_, "@again.The", _pA, "sine"); key(G_, "@again.The", _gA, "sine")
 # round 19 review (0:38-0:43: 'every token of it goes to work' showed an empty dive to a grey wall; the rain fell above the frame): the look
 # follows the rain down: it is on the shops' rain under the cloud as 'every token' is said, on its lower stretch over the roof as 'work'
 # is said, and reaches the first window as the first tokens arrive ('a search')
+key(G_, "@again.again#2", [872.0, 333.0, -90.0], "sine")   # round 19 second review N1 (0:38.0: the cube was cut by the frame's top while 'passing through again and again' was said): the look stays on the cube while the camera starts down, so the band's pass through it stays in the frame; the look follows the rain down after the line
 key(G_, "@where.every", [775.0, 95.0, -40.0], "sine"); key(G_, "@where.work", [769.0, 26.0, -21.0], "sine")
 key(P_, "@where.every", [776.0, 55.0, 45.0], "sine"); key(P_, "@where.work", [768.0, 18.0, 5.0], "sine")   # the camera comes down with the rain (85 m south of it, then 45 m, above the street), so the falling streams stay in the frame over the roofline
 key(P_, "@search.back+0.3", [765.7, 6.35, -12.0], "sine", "dolly", [765.7, 6.0, -20.5]); key(G_, "@search.back+0.3", [765.7, 6.0, -20.5], "sine")

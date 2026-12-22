@@ -188,7 +188,7 @@ for p in W['populations']:
         p["gain"] = [k for k in p["gain"] if _R(k[0]) < _C3 - 0.9] + [["@minds:end", 0.9], ["@minds:end+1.8", 0, "inout"]]
         p['gain_r19_why'] = "round 19 review: the two eras' lit districts went off in one frame at 1:22.5 (timed for the old cut); they fade over 1.8 s as the camera leaves the wide"
     if p['id'] == 'electron':
-        p['gain'] = [k for k in p['gain'] if _R(k[0]) <= _R("@minds:end")] + [["@minds:end+2.0", 0.3, "inout"], ["@begin.Need:end", 0.0, "inout"]]
+        p['gain'] = [k for k in p['gain'] if _R(k[0]) <= _R("@minds:end")] + [["@minds:end+2.3", 0.0, "inout"]]   # round 19 second review N2 (1:23.5-1:25: at 0.3 the current still read at full brightness during the turn back to 2017, beside the river): it fades out with the eras, by 84.0 s, so one stream (the river of years) leads back to 2017
         p['gain_r19_why'] = ("round 19 review B6 (1:59-2:05: the token thread from the 2017 window came down through the white current on the avenue's wire, and "
                              "the river's far lanes met it at the right edge): the current's part of the story ends with the wide of both eras, so it fades from "
                              "the wires on the way back to 2017 (gone as the room is reached); the river of act 3 and 4 is then the only stream on the avenue")

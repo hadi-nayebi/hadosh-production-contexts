@@ -332,17 +332,25 @@ if G:
         o = bpy.data.objects.new('w', cu); o.data.materials.append(steel); S.collection.objects.link(o); return o
     def sagp(a, b, d, n=8): return [[a[0] + (b[0]-a[0])*k/n, a[1] + (b[1]-a[1])*k/n - d*4*(k/n)*(1-k/n), a[2] + (b[2]-a[2])*k/n] for k in range(n + 1)]
     HL = G['plant']['hall']
-    bpy.ops.mesh.primitive_cube_add(size=1, location=b3([HL['x'], HL['h']/2, HL['z']])); hall = bpy.context.object; hall.scale = (HL['w'], HL['d'], HL['h']); hall.data.materials.append(steel)
-    PH = G['pylonHeight']; tops = []
+    # round 19 second review B8 (1:10-1:22: the plant read as four lit tower blocks, with no plant body and no pylons): the turbine hall is
+    # brick, lighter than the city's darks so it reads as a long low body at the foot of the stacks; the pylons are drawn at the size of the
+    # big lattice towers of a 400 kV line (55 m, a 12 m base, two cross-arms), with members thick enough to survive the 640 px paint
+    brick = bpy.data.materials.new('brick'); brick.use_nodes = True
+    brick.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (0.36, 0.20, 0.15, 1); brick.node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value = 0.8
+    bpy.ops.mesh.primitive_cube_add(size=1, location=b3([HL['x'], HL['h']/2, HL['z']])); hall = bpy.context.object; hall.scale = (HL['w'], HL['d'], HL['h']); hall.data.materials.append(brick)
+    PH = G['pylonHeight']; tops = []; BW = G.get('pylonBase', 4.0); LR = G.get('pylonMember', 0.35)
+    galv = bpy.data.materials.new('galv'); galv.use_nodes = True   # galvanised steel, pale against the dark roofs, so the towers read as towers
+    galv.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (0.55, 0.55, 0.60, 1); galv.node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value = 0.5
     for q in G['pylons']:
         x, z = q[0], q[2]
         for sx, sz in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
-            rod([x + sx*4.0, 0, z + sz*4.0], [x + sx*1.0, PH, z + sz*1.0], 0.35, steel)
-        for hh in (10, 20, 30):   # braces
-            w = 4.0 - 3.0*hh/PH
+            rod([x + sx*BW, 0, z + sz*BW], [x + sx*1.2, PH, z + sz*1.2], LR, galv)
+        for hh in [PH*f for f in (0.2, 0.4, 0.6, 0.8)]:   # braces
+            w = BW - (BW - 1.2)*hh/PH
             for (ax, az), (bx, bz) in (((-w, -w), (w, -w)), ((w, -w), (w, w)), ((w, w), (-w, w)), ((-w, w), (-w, -w))):
-                rod([x + ax, hh, z + az], [x + bx, hh, z + bz], 0.2, steel)
-        rod([x - 8.0, PH - 4, z], [x + 8.0, PH - 4, z], 0.3, steel)   # the cross-arm (across the line's direction is close to x here)
+                rod([x + ax, hh, z + az], [x + bx, hh, z + bz], LR*0.6, galv)
+        for arm_h, arm_w in ((PH - 4, 9.0), (PH - 14, 7.0)):   # the cross-arms (across the line's direction is close to x here)
+            rod([x - arm_w, arm_h, z], [x + arm_w, arm_h, z], LR*0.8, galv)
         tops.append([x, PH - 2.0, z])
     sub = G['substation']; prev = [sub[0], 14.0, sub[2]]
     for t in tops:

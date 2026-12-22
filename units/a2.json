@@ -19366,8 +19366,8 @@
    "id": "s15-e",
    "tier": "cold",
    "at": [
-    150,
-    150
+    110,
+    154
    ],
    "text": "the electron stream · energy",
    "backing": {
@@ -19379,7 +19379,8 @@
     "feather": 35.1
    },
    "style": {
-    "align": "left"
+    "align": "left",
+    "size": 64
    },
    "in": {
     "at": "@power.electron",
@@ -19390,15 +19391,16 @@
     "at": "@stream.intelligence:end+0.15",
     "dur": "quick"
    },
-   "why": "S15: names what the brightening street lights are, while the line about electricity is said; upper left, clear of the city's centre. Round 7: shortened to the comparison itself (the narration says the uses), so it ends at x 870, left of the streams that fall into the street (x 1300); it waits until the camera has pulled back far enough that those streams are right of it (while the camera is close they fill the frame). Round 11 (r10 review B5: 'current' measured 3.0-3.3:1 over the pink sky): a feathered dark backing, as on the glass, for at least 4.5:1"
+   "why": "S15: names what the brightening street lights are, while the line about electricity is said; upper left, clear of the city's centre. Round 7: shortened to the comparison itself (the narration says the uses), so it ends at x 870, left of the streams that fall into the street (x 1300); it waits until the camera has pulled back far enough that those streams are right of it (while the camera is close they fill the frame). Round 11 (r10 review B5: 'current' measured 3.0-3.3:1 over the pink sky): a feathered dark backing, as on the glass, for at least 4.5:1",
+   "size_why": "round 19 second review B3: 64 px from x 110 keeps the longer line 75 px clear of the rain onto the shops' roof"
   },
   {
    "type": "text",
    "id": "s15-t",
    "tier": "amber",
    "at": [
-    150,
-    240
+    110,
+    236
    ],
    "text": "the token stream · intelligence",
    "backing": {
@@ -19410,7 +19412,8 @@
     "feather": 35.1
    },
    "style": {
-    "align": "left"
+    "align": "left",
+    "size": 64
    },
    "in": {
     "at": "@stream.token",
@@ -19421,7 +19424,8 @@
     "at": "@stream.intelligence:end+0.15",
     "dur": "quick"
    },
-   "why": "S15: the other half of the comparison, under it, in the token colour, as 'Tokens are becoming something like that' is said; round 11: the same backing as the line above"
+   "why": "S15: the other half of the comparison, under it, in the token colour, as 'Tokens are becoming something like that' is said; round 11: the same backing as the line above",
+   "size_why": "round 19 second review B3: 64 px from x 110 keeps the longer line 75 px clear of the rain onto the shops' roof"
   },
   {
    "type": "text",
