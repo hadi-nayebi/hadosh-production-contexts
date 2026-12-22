@@ -210,7 +210,7 @@ band_phases += [
 # round 19 second review N1 (0:37.70 and 0:38.53: the band crossed the whole cube in 2 frames, twice, and the second pass came as the cube
 # left the frame): one pass, at the same even speed as the rise on 'more than ten times', from the bottom just after 'words' to the top by
 # 38.45 s (the look now stays on the cube until 'again and again' ends, round19_layer.py), then out of the top, fading, so it is seen to pass through
-_P0 = round(cue_t('again', 'words') + 0.12, 3); _P1 = 38.45; _NP = 20
+_P0 = round(cue_t('again', 'words') + 0.07, 3); _P1 = 38.45; _NP = 20   # the first step 0.07 s after the band appears, closer than the spring's arrival, so the rise starts as one move (stop-start check)
 for j in range(1, _NP + 1):
     _y = _bot + (side_a - BAND_H)*j/_NP
     band_phases.append({"id": "pass%d" % j, "at": round(_P0 + (_P1 - _P0)*(j - 1)/_NP, 3), "mode": "form", "agents": [0, CRM_N],

@@ -314,26 +314,25 @@ key(pos, "@search.answer:end-0.25", add(P(0), [0.5, 0, -0.2]), "sine"); key(tgt,
 key(pos, "@voice.becomes+0.2", P(1), "glide"); key(tgt, "@voice.becomes+0.2", T(1), "glide")
 key(pos, "@voice.text:end-0.1", add(P(1), [0.5, 0, -0.15]), "sine"); key(tgt, "@voice.text:end-0.1", add(T(1), [0.5, 0, 0]), "sine")
 key(pos, "@voice.summary", P(2), "glide"); key(tgt, "@voice.summary", T(2), "glide")
-key(pos, "@hours:start-0.1", add(P(2), [0, 0, -0.2]), "sine"); key(tgt, "@hours:start-0.1", T(2), "sine")
-# round 16 (Hadi, Dec 20: the motion graphics must play along with the words; script v6 adds 'Millions of hours of speech become text.
-# Billions of searches are answered in written words.'): one job, multiplied. The camera steps back from shop 3 over the whole of
-# 'Millions of hours of speech become text' (2.0 s, 8.3 to 30 m: 0.64 of depth per second, under the act's 0.8) until the shop's
-# building fills the frame, 4 floors of windows over the four shops, and every window in it does the job the line names (FACADE_JOBS,
-# below); it holds through 'Billions of searches are answered in written words' with a 0.6 m push, then goes in to shop 4 as
-# 'Words written' is said (2.0 s, 0.62 of depth per second), where one of those jobs is shown up close again.
+# round 19 second review (0:49.1-0:50.0 and 0:52.4-0:53.8: the camera stopped at shop 3, pulled out, held dead at the facade for 1.3 s and
+# pushed back in, a 157-degree reversal: move-stop-move): shop 3 to shop 4 is now one loop in front of the facade. It leaves shop 3 straight
+# back as 'Millions of hours' begins, reaches the whole facade as 'Billions' is said while still sliding right (about 2 m/s, never still),
+# and comes back in to shop 4 from the left as 'Words written' lands. Depth changes geometrically (even depth rate), the slide along the
+# row follows a half cosine, so the far point of the loop is a slow sideways pass, not a stop.
 WIDE_F = [HERO_X, 14.0, GLASS_Z + 30.0]; WIDE_FT = [HERO_X, 14.0, GLASS_Z]   # 40 deg vertical: 21.8 x 38.8 m of facade, y 3.1-24.9 (shop sills to the top floor)
 import camsim as _cs16
-def geo_move(ra, rb, pA, gA, pB, gB):
-    # distance to the glass changes geometrically (even depth rate, glide-eased ends); x, y and the look-at point follow the same fraction
+def loop_move(ra, rb, pA, gA, pB, gB, dfar, yfar):
     ta, tb = _cs16.resolve(ra), _cs16.resolve(rb); n = int(round((tb - ta)*15)); dA, dB = pA[2] - GLASS_Z, pB[2] - GLASS_Z
     for k in range(1, n + 1):
-        e = _cs16.EASE['glide'](k/n); d = dA*(dB/dA)**e; f = (d - dA)/(dB - dA)
-        pp = [pA[0] + (pB[0] - pA[0])*f, pA[1] + (pB[1] - pA[1])*f, GLASS_Z + d]; gg = [gA[i] + (gB[i] - gA[i])*f for i in range(3)]
-        lbl = round(ta + (tb - ta)*k/n, 3)   # film time from the word refs (the authoring re-runs when the take changes)
+        u = _cs16.EASE['sine'](k/n)
+        ld = math.log(dA) + (math.log(dB) - math.log(dA))*u + (math.log(dfar) - (math.log(dA) + math.log(dB))/2)*math.sin(math.pi*u)
+        d = math.exp(ld); f = max(0.0, min(1.0, (d - min(dA, dB))/(dfar - min(dA, dB))))
+        x = pA[0] + (pB[0] - pA[0])*(1 - math.cos(math.pi*u))/2
+        pp = [x, pA[1] + (pB[1] - pA[1])*u + (yfar - pA[1])*f, GLASS_Z + d]
+        gg = [x, gA[1] + (gB[1] - gA[1])*u + (WIDE_FT[1] - gA[1])*f, GLASS_Z]
+        lbl = round(ta + (tb - ta)*k/n, 3)
         key(pos, lbl, pp if k < n else pB, "linear"); key(tgt, lbl, gg if k < n else gB, "linear")
-geo_move("@hours:start-0.1", "@hours:end+0.4", add(P(2), [0, 0, -0.2]), T(2), WIDE_F, WIDE_FT)
-key(pos, "@billions:end-1.5", add(WIDE_F, [0, 0, -0.6]), "sine"); key(tgt, "@billions:end-1.5", WIDE_FT, "sine")
-geo_move("@billions:end-1.5", "@lang.written+0.6", add(WIDE_F, [0, 0, -0.6]), WIDE_FT, P(3), T(3))
+loop_move("@voice.summary+0.14", "@lang.written+0.6", P(2), T(2), P(3), T(3), 30.0, WIDE_F[1])
 # round 7 (review B3: the old pull-back ended looking east, so the factory that 'one current could run' was never in frame).
 # Electricity is shown as the avenue: its street lights are the grid, and they run west, out of the lit street, to the old factory
 # district on the horizon. The camera leaves the last shop by flying back along the avenue: it steps out to the avenue's middle
