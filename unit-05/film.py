@@ -3,7 +3,13 @@ from pathlib import Path
 import os,sys,subprocess as sp,concurrent.futures as cf,time
 R=Path(__file__).resolve().parent
 scene=Path(sys.argv[1]).resolve();target=scene.parent
-slots=[(1,342),(343,802),(803,1365),(1366,1977),(1978,2218),(2219,2660),(2661,2950),(2951,3203)]
+import json
+clock={row['beat']:row for row in json.loads((R/'clock.json').read_text())}
+split=round(next(word['t0'] for word in clock['B055']['words'] if word['w'].lower().strip('.,')=='boatness')*30)-15
+last=round(clock['B056']['start']*30)
+end=round(clock['B056']['end']*30)
+assert 2219<split<last<end
+slots=[(1,342),(343,802),(803,1365),(1366,1977),(1978,2218),(2219,split),(split+1,last),(last+1,end)]
 def section(i):
  a,b=slots[i]
  out=target/f'block-{i}.mp4'

@@ -1,6 +1,6 @@
 {
-  "edition": "Direction • Units 01–05 • Cut 09",
-  "timeline": "Direction-Cut-09.blend",
+  "edition": "Direction • Units 01–05 • Cut 10",
+  "timeline": "Direction-Cut-10.blend",
   "fps": 30,
   "units": [
     {
@@ -57,11 +57,11 @@
     {
       "number": 5,
       "scene": "unit-05/Direction-05.blend",
-      "frames": 3203,
+      "frames": 3075,
       "cues": 11,
       "title": "Inside the computer",
       "owner_title": "Inside the computer",
-      "stem": "Direction-Unit-05-Cut-09",
+      "stem": "Direction-Unit-05-Cut-10",
       "renderer": "export",
       "script": "unit-05/export.py",
       "chapter": "Inside the computer"
@@ -80,11 +80,11 @@
     "Audio/Mix-10.flac",
     "Audio/Mix-11.flac"
   ],
-  "pcm_sha256": "47e693ef3f5157b9cf6227d770b398d618d608524efd280b0a0ff762ba9a9eeb",
-  "film_sha256": "04440276e5ff2cea4f7a28f8acfbc681646c9a47a29ac4d440b2066c0a8aefa6",
+  "pcm_sha256": "9a027b036f9540f84d55f48e2d7efe87d0ae14addfc36f6b783fee69779ea23c",
+  "film_sha256": "21dbe55f141600c7950c322851bfb049bf08ed3faa93798649dcf29e67ffba72",
   "sample_rate": 48000,
-  "cut": "09",
-  "movie": "Direction-Units-01-05-Cut-09.mp4",
+  "cut": "10",
+  "movie": "Direction-Units-01-05-Cut-10.mp4",
   "mix_frames": [
     1290,
     1391,
@@ -96,7 +96,7 @@
     954,
     1068,
     1068,
-    1067
+    939
   ],
   "extra_chapters": {
     "05  B055": "What makes a boat a boat?"
