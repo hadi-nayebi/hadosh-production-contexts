@@ -267,7 +267,8 @@
             let vis = (first ? 1 : clamp(um/edge))*clamp((1 - um)/edge); if (!ph.loop && (u > 1 || u < 0)) vis = 0;
             // capacity: when the stream is narrower than its widest, the outer lanes are empty (same density, fewer motes)
             if (rr*sample(ph.radius, t, 2)*rAlong > r + 1e-6) vis = 0;
-            A[i] = Math.min(A[i], (ph.alpha ?? 1)*vis + 0); if (vis === 0 && ph.snap !== false && ((!ph.loop && u > 1) || (cyc >= 1 && um < edge) || (!first && um < edge))) { P[i*3] = tx; P[i*3+1] = ty; P[i*3+2] = tz; V[i*3] = tvx; V[i*3+1] = tvy; V[i*3+2] = tvz; continue; } }
+            // round 19: a looping mote that has wrapped is placed at its source (it used to fly back from the mouth on its spring, half lit, drawing a straight dotted line across the frame)
+            A[i] = Math.min(A[i], (ph.alpha ?? 1)*vis + 0); if (ph.snap !== false && ((vis === 0 && ((!ph.loop && u > 1) || (!first && um < edge))) || (ph.loop && cyc >= 1 && um < edge))) { P[i*3] = tx; P[i*3+1] = ty; P[i*3+2] = tz; V[i*3] = tvx; V[i*3+1] = tvy; V[i*3+2] = tvz; continue; } }
           if (Number.isNaN(tx)) { A[i] = 0; continue; }
           // critically damped spring toward the moving target (velocity feed-forward), settling in about 'arrive' seconds
           const w = 5.8/(ph.arrive || 0.6); const k = w*w, c = 2*w;
