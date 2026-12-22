@@ -29,30 +29,48 @@ for i,(key,vals) in enumerate([('frame_margin',bounds),('label_margin',pairs),('
  for dist,fr,k,*more in bad:
   d.setdefault(k+' / '+','.join(more),[]).append(fr)
  print({a:(min(b),max(b)) for a,b in d.items()})
-for m,f in [(3,240),(4,529),(4,3143),(4,3203)]:
+camera=np.loadtxt(p/'camera.csv',delimiter=',')
+assert camera.shape==(3203,13) and np.isfinite(camera).all()
+assert not any(q[n]['conflicts'] for n in ('frame_margin','label_margin','tip_margin'))
+assert np.allclose(camera[:,0],np.arange(1,3204))
+def frame(t):return int(round(t*30))+1
+def at(t):return path[frame(t)]
+def pins(t):return at(t)[8:].reshape(-1,2)
+def exposure(m,t):
  r=json.load(open(src/f'plate{m}.json'))
- errors=[np.linalg.norm(np.array(r['Map pin | '+n]['coord'])-v) for n,v in zip(names,path[f][8:].reshape(-1,2)) if 'Map pin | '+n in r]
- q['registration_'+str(f)]=max(errors)
- print(f,'maximum tip deviation',max(errors))
-q['tag_samples']=len(bounds)
-q['pair_tests']=len(pairs)
-q['arrow_tip_tests']=len(tips)
-# Protect the visible joins and examples when revising the camera or a label.
-for label in ('frame_margin','label_margin','tip_margin'):
- assert q[label]['conflicts']==0,label
-assert max(v for k,v in q.items() if k.startswith('registration_'))<=.002
-assert min(path)<=240 and max(path)==3203
-def pins(f):return path[f][8:].reshape(-1,2)
-q['axis_padding_px']=float(min(abs(pins(f)[i][0]-640.) for f in range(718,765) for i in (2,5,9,10)))
-q['max_width_from_side_px']=float(max(np.ptp(pins(i)[:,0]) for i in range(1350,1396)))
-q['local_return_range_px']=[float(z([path[i][2] for i in range(1855,1924)])) for z in (min,max)]
-q['reunited_px']=float(np.linalg.norm(path[1923][2:4]-path[1923][6:8]))
-q['mean_tip_spread_y']=float(np.ptp(pins(2340)[:,1]))
-q['mean_hold_motion']=float(max(np.linalg.norm(path[i][4:6]-path[2340][4:6]) for i in range(2282,2457)))
-assert q['axis_padding_px']>9
-assert q['max_width_from_side_px']<1280*.03
-assert 25<q['local_return_range_px'][0]<q['local_return_range_px'][1]<1255 and q['reunited_px']<.002
-assert q['mean_tip_spread_y']>100 and q['mean_hold_motion']<.01
-# Do not double the shifted labels over the printed ones during a dissolve.
-assert not any((17.04<path[i][1]<18.44 or 103.87<path[i][1]<105.58) for i in rows)
+ anchor=np.array([640,360])
+ errors=[np.linalg.norm(anchor+.775*(np.array(r['Map pin | '+n]['coord'])-np.array(r['Vector | yacht']['coord']))-v) for n,v in zip(names,pins(t)) if 'Map pin | '+n in r]
+ return max(errors)
+for m,lo,hi in [(3,7.45,8.90),(4,17.8,20.46)]:
+ error=max(exposure(m,(f-1)/30) for f in range(frame(lo),frame(hi)+1))
+ q[f'photo_{m}_pin_error_px']=float(error)
+ assert error<.003,(m,error)
+def fixed(a,b):
+ v=camera[frame(a)-1:frame(b),2:9]
+ drift=np.max(np.abs(v-v[0]))
+ assert drift<.00001,(a,b,drift)
+ return float(drift)
+for a,b in [(11.6,20.45),(33,35.4),(39,40.07),(44.9,51.94),(53.6,62.33),(65.44,98.66),(103.4,106.73)]:
+ q['pose_drift_'+str(a)+'_to_'+str(b)]=fixed(a,b)
+def projected(t):return float(at(t)[4]-at(t)[6])
+cues=[39,40.1,41.4,42.11,42.87,43.56,43.85,44.15,44.52,44.88,52.47,53.6,55.4,59.56,98.67,100.99,102.98,103.40]
+q['cues']=[dict(time=t,frame=frame(t),horizontal_origin_to_mean_px=round(projected(t),2),tip_spread_y_px=round(float(np.ptp(pins(t)[:,1])),2),projected_common_depth_px=round(float(camera[frame(t)-1,9]-at(t)[6]),3)) for t in cues]
+assert projected(41.4)>projected(40.1)+35
+assert projected(42.11)<330 and projected(42.87)<500
+assert 620<projected(43.56)<projected(43.85)<820
+assert projected(44.15)<920<projected(44.52)<projected(44.88)
+assert projected(44.88)>1000 and at(52.47)[6]>60
+assert max(np.abs(pins(53.6)-pins(62.3)).ravel())<.003
+assert np.ptp(pins(53.6)[:,1])>460 and np.ptp(pins(44.9)[:,1])>160
+assert np.ptp(pins(42.87)[:,1])>235
+assert 70<at(54.31)[2]<at(54.75)[2]<at(55.4)[2]<570
+assert np.max(abs(pins(33.1)-pins(106.7)))<.002
+assert np.max(abs(camera[frame(35.2)-1,2:9]-camera[-1,2:9]))<.00001
+for a,b,sign in [(35.4,44.88,1),(98.67,103.4,-1)]:
+ depth=np.array([camera[f-1,9]-path[f][6] for f in range(frame(a),frame(b)+1)])
+ assert np.min(sign*np.diff(depth))>-.005 and min(depth)>-.002 and max(depth)>1009
+q['tag_count']=len(bounds)
+q['max_step_on_return_px']=float(np.max(np.linalg.norm(np.diff([pins(i/30) for i in range(2960,3110)],axis=0),axis=2)))
+assert q['max_step_on_return_px']<11
 (p/'measurements.json').write_text(json.dumps(q,indent=2)+'\n')
+print(json.dumps(q['cues'],indent=1))

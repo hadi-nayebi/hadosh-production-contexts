@@ -12,25 +12,25 @@ clock=s.read(R/'clock.json') if (R/'clock.json').is_file() else guide
 sc=s.sc;sc['unit']=5;sc['preceding frames']=10125;sc.frame_end=3203
 text=bpy.data.texts.new('START HERE • Direction 05')
 text.write('Inside the computer   /   local frame 1 = master frame 10126, 05:37.500 at 30 fps.\nMotion is keyed on individual actors. See the cue markers below.\n\n')
-tw=[]
 for i,(x,y) in enumerate(zip(clock,guide)):
  assert x['beat']==y['beat']
  first=round(x['start']*30)+1;sc.timeline_markers.new(x['beat'],frame=first)
  text.write(x['beat']+'   '+str(first)+'\n'+'   '.join(str(round(w['t0']*30)+1)+' '+w['w'] for w in x.get('words',[]))+'\n\n')
- tw.append((x['start'],y['start']))
-tw.append((clock[-1]['end'],guide[-1]['end']))
 def moment(fr):
  tc=(fr-1)/30
- return float(np.interp(tc,*zip(*tw)))
+ return tc
+scenesheet=[]
 mode=os.getenv('TEST','')
 frames=list(range(1,3204)) if not mode else sorted(set(round(float(t)*30)+1 for t in mode.split(',')))
 for j,fr in enumerate(frames):
  s.f=fr;t=moment(fr)
+ if fr<1 or fr>3203:raise ValueError("Frame outside the unit")
  d.shot(t);d.frames(t);d.grille(t);d.vectors(t)
+ scenesheet.append([fr,round(t,5),*s.C,*s.A,*s.project(s.O),d.progress(t),d.closeup(t)])
  if j%450==0:print('sampled',fr,round(time.monotonic()-start,2),flush=True)
 print('scene',len(s.tracks),'tracks at',round(time.monotonic()-start,2),flush=True)
 out=Path(os.environ.get('OUT',R)).resolve();out.mkdir(exist_ok=True,parents=True)
-for kind,rows in [('tags',s.rects),('paths',s.diag)]:
+for kind,rows in [('tags',s.rects),('paths',s.diag),('camera',scenesheet)]:
  with (out/(kind+'.csv')).open('w') as fh:csv.writer(fh).writerows(rows)
 if mode:
  # Isolated samples. No objects are allowed to interpolate across omitted test frames.

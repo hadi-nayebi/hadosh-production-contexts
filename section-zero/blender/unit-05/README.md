@@ -2,7 +2,22 @@
 
 This Blender unit runs from B049 through B056. The amber point continues the incoming 35 mm camera move. Twelve pins lift from the first photograph. Speed separates the directions, and the cutter completes the thirteen-point set from the second photograph. The camera follows the shafts back to the distant origin. A temporary local projection shows the alternative curved drawing. The highlighted arrow ends at the arithmetic mean of the thirteen fixed 3D tips.
 
-The long axis is a visual projection of an additional coordinate. A drawing seen from its side makes the common component visible. A camera looking along that component returns to the second photograph. The diagram does not claim four orthogonal directions fit in a three-dimensional room.
+The long axis is a visual projection of an additional coordinate. A drawing seen from its side makes the common component visible. A camera looking along that component recovers the pattern of the second photograph using only the live arrows. The diagram does not claim four orthogonal directions fit in a three-dimensional room.
+
+## Check the narration against the movement
+
+Run these checks on both the authored scene and the encoded picture. Scrub every exposure from first to last visible frame. Watch the spoken comparisons with sound at normal speed and at a phone width. Technical checks alone cannot establish whether someone understands the lesson.
+
+| Spoken cue | Required visible state |
+|---|---|
+| Remember this photograph | One centered amber point grows into the first inset print. Show both perforated rails. The arrows visibly leave it during the pause. |
+| Here, each boat sits at the tip | The descent is complete. The second print sits under the same thirteen endpoints. Each print appears once. Keep every later reference in live geometry. |
+| Look closer, keep the tips | Only the original thirteen arrows and their shared origin are present. No guide shaft, survey graphics or frame. Hold the tips on “keep”. |
+| Much, much farther away | Let the eye discover the distance over the two emphases. The full side composition settles on “away”. A late marker on an already compressed bundle fails this test. |
+| As straight lines from the distant origin | Keep the distant joint visible at the onset of “origin”. Use the following pause to arrive at the tips before “Or”. |
+| Curving in toward a local origin | Hold the camera still. The incoming paths converge into a single shaft and separate only at the advancing joint. Keep the thirteen tips fixed. Restore straight paths in place. |
+| Average and boatness | After one withdrawal to the side view, hold the lens, pose and visible origin through the word study. |
+| Now look back | Traverse the same path in reverse. The screen distance between the common origin and the local center diminishes to zero. Recover the original front view without a second bend, image or marker swap. |
 
 ## Edit a moment
 
@@ -10,14 +25,14 @@ Open the supplied Unit 5 project in Blender 4.3.2. Time is local at 30 frames pe
 
 | Local frames | Cue | Objects to inspect |
 |---|---|---|
-| 1–342 | B049 and silent lift | Camera, Memory 01, Tag, Pin |
-| 343–802 | B050–B051 | Axis, Lift, individual vessel shafts |
-| 803–1365 | B052 and pullback | Photograph boundary, Distant, survey planes |
+| 1–342 | B049 and silent lift | Camera, Memory 01, Pin |
+| 343–802 | B050–B051 | Axis, Lift, Memory 02, vessel shafts |
+| 803–1365 | B052 and pullback | Distant, camera, 13 shafts |
 | 1366–1977 | B053 and curved alternative | Common run, Arc, Local |
-| 1978–2218 | B054 | Memory 01 on the tray |
-| 2219–2660 | B055, shared direction | Mean, Blueprint, Keystone |
-| 2661–2950 | B055, word study | Root, Ending, Name, Pointer |
-| 2951–3203 | B056 | Local, Memory 02, Tag |
+| 1978–2218 | B054 | Pair of live tips |
+| 2219–2660 | B055, shared direction | Mean, Wire boat, Keystone |
+| 2661–2950 | B055, word study | Root, Ending, Name |
+| 2951–3203 | B056 | Camera, Mean, Distant |
 
 The project uses the same separation of Blender geometry and the review renderer as the opening. Native Cycles changes the lighting, bloom, alpha and edge treatment. Use the included CPU renderer for matching replacements. See [light/README.md](light/README.md). Each scene object remains individually editable. A new render reads the saved Blender camera, mesh geometry, typography, color and opacity.
 
@@ -29,6 +44,7 @@ The portable production kit supplies the assets and the two timing files. Keep t
 OUT=build blender --factory-startup -b -t 2 --python-exit-code 1 -P build.py
 python3 check_map.py build
 blender --factory-startup -b -t 2 -Y build/Direction-05.blend --python-exit-code 1 -P test_edit.py
+blender --factory-startup -b -t 2 -Y build/Direction-05.blend --python-exit-code 1 -P test_reveal.py -- build/scene-checks.json
 python3 film.py build/Direction-05.blend
 ```
 
@@ -45,6 +61,6 @@ python3 seek_test.py build/exports
 
 ## Verification and credits
 
-The geometry checks cover both photographic registrations, text clearance, the return of the local marker and the visibility of the average. The edit test changes a single frame of the word boatness in memory, compares its two neighbors, restores the original action and verifies the on-disk project is unchanged.
+The geometry checks cover both photographic registrations, text clearance, full-pose holds, word timing, the direction of travel and the final alignment. The scene check reopens all 3,203 frames and compares native RGB renders before and after the orbit. The join and direct-seek tests cover the encoded review movies. The approved local clock is used directly, so the visual and audio cues share the same seconds. The older guide supplies beat order only. The edit test changes a single frame of the word boatness in memory, compares its two neighbors, restores the original action and verifies the on-disk project is unchanged.
 
 Section Zero by Hadi Nayebi / Hadosh Academy. Adapted from the [Direction workshop](../opening/README.md) and its original teaching material under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The source kit includes the font licenses. Workshop Serif Bold is a renamed adaptation of Fraunces Bold with overlapping contours combined for Blender. The optional outline.py regeneration uses fontTools and skia-pathops. Audio remains in the separate production kit.

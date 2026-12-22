@@ -162,7 +162,7 @@ def trim(keys):
  # Linear interpolation with exact holds. Erase only runs of identical samples.
  keep=np.ones(len(keys),dtype=bool)
  if len(keys)>2:
-  same=np.abs(np.diff(keys[:,1:],axis=0)).max(axis=1)<1.e-9
+  same=np.abs(np.diff(keys[:,1:],axis=0)).max(axis=1)==0
   keep[1:-1]=~(same[1:]&same[:-1])
  return keys[keep]
 def bake(n):
@@ -196,7 +196,12 @@ def bake(n):
    if np.ptp(group[:,1+i])<1e-10:continue
    fc=act.fcurves.new(prop,index=i,action_group=prop)
    pts=fc.keyframe_points;pts.add(len(group));pts.foreach_set('co',np.ascontiguousarray(group[:,[0,1+i]]).ravel())
-   pts.foreach_set('interpolation',np.full(len(group),1,dtype=np.int32));fc.update()
+   # Equal values bound intentional holds. Constant interpolation prevents
+   # floating-point evaluation from introducing drift in a static drawing.
+   holding=group[:-1,i+1]==group[1:,i+1]
+   modes=np.ones(len(group),dtype=np.int32)
+   modes[:-1][holding]=0
+   pts.foreach_set('interpolation',modes);fc.update()
  tracks[n]=None
 def save(out):
  for n in tracks:bake(n)

@@ -1,0 +1,77 @@
+"""Inspect the reopened scene, including every photograph frame and both ends of the orbit."""
+import bpy,json,sys,hashlib
+from pathlib import Path
+from mathutils import Vector
+from bpy_extras.object_utils import world_to_camera_view
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+import light
+sc=bpy.context.scene
+cam=sc.camera
+photos=[p for p in sc.objects if p.get('plate')]
+assert len(photos)==2
+assert len(sc.objects)==len(set(o.name for o in sc.objects))
+assert not any(o.name.startswith(('Guide •','Latitude ','Room |','Measure ','Photograph boundary','Pointer |','Local | orbit','Distant | dial','Reading |')) for o in sc.objects)
+def pos(p):
+ v=world_to_camera_view(sc,cam,p)
+ return (1280*v.x,720*(1-v.y))
+r={p.name:[] for p in photos}
+turn=[];margins=[]
+cameras={}
+tips=[o for o in sc.objects if o.name.startswith('Pin |')]
+assert len(tips)==13
+shafts=[o for o in sc.objects if o.name.startswith('Shaft |')]
+assert len(shafts)==13
+anchor=None
+pose=None
+for f in range(1,sc.frame_end+1):
+ sc.frame_set(f)
+ t=(f-1)/30
+ for p in photos:
+  if p.color[3]<.0001:continue
+  rail=sc.objects[p.name+' / acetate']
+  assert rail.color[3]>.8 or t<1 or t>9
+  if rail.color[3]>.0001:
+   pts=[pos(rail.matrix_world@Vector(x)) for x in rail.bound_box]
+   lx=min(x for x,y in pts)
+   rx=max(x for x,y in pts)
+   ty=min(y for x,y in pts)
+   by=max(y for x,y in pts)
+   margins.append([lx,1280-rx,ty,720-by])
+   assert min(margins[-1])>=48 and min(lx,1280-rx)>=107,(f,lx,rx,ty,by)
+  r[p.name].append(f)
+ if t>=33:
+  if pose is None:
+   pose=[p.matrix_world.translation.copy() for p in tips]
+   anchor=shafts[0].matrix_world.translation.copy()
+  assert max((p.matrix_world.translation-q).length for p,q in zip(tips,pose))<1e-6
+  if t<=53.69 or t>=62.25:
+   assert all(p.color[3]>.999 and (p.matrix_world.translation-anchor).length<1e-6 for p in shafts),f
+  if 54.4<=t<=61.34:
+   run=sc.objects['Common run']
+   endpoint=run.matrix_world@Vector((0,0,1))
+   assert run.color[3]>.99
+   for k in tips:
+    seg=sc.objects['Arc | '+k.name[6:]+' 0']
+    assert (seg.matrix_world.translation-endpoint).length<.00008,f
+   assert all(a.color[3]<.0001 for a in shafts)
+  if 53.60<=t<=62.33 or 65.44<=t<=98.66:
+   key='close' if t<63 else 'side'
+   pose_c=tuple(x for row in cam.matrix_world for x in row)
+   if key not in cameras:cameras[key]=pose_c
+   assert cameras[key]==pose_c,(f,key)
+  if t>=98.67:turn.append(pos(anchor)[0])
+assert all(j>=i-.003 for i,j in zip(turn,turn[1:])) and abs(turn[-1]-640)<.002
+summary={}
+for p,a in r.items():
+ assert a and a==list(range(a[0],a[-1]+1)) and a[-1]<617
+ summary[p]=[a[0],a[-1],len(a)]
+renderer=light.Renderer(sc)
+images={}
+for f in [1057,3103,3136,3203]:
+ sc.frame_set(f)
+ images[str(f)]=hashlib.sha256(renderer.render()).hexdigest()
+renderer.close()
+assert len(set(images.values()))==1
+data=dict(all_frames=sc.frame_end,plates=summary,minimum_rail_margins_px=[round(min(x),3) for x in zip(*margins)],world_fixed_pins=len(tips),matched_rgb=images,steady_shots=list(cameras),front_return_frames=len(turn))
+print(json.dumps(data,indent=2))
+if '--' in sys.argv:Path(sys.argv[-1]).write_text(json.dumps(data,indent=2)+'\n')
