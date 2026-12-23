@@ -15,6 +15,12 @@ def workshop():
    if getattr(o,'node_tree',None) and o.node_tree.animation_data:o.node_tree.animation_data_clear()
  for a in list(bpy.data.actions):
   if not a.users:bpy.data.actions.remove(a)
+ # Cut 14 (Hadi, Dec 22, 2026): the LANGUAGE MODELS sign lands on the back bench in Unit 1
+ # and never leaves. Keep its Unit 1 resting pose in every later workshop view.
+ sign=bpy.data.objects['B007 | On the back bench']
+ sign.location=(0,4.22,.552);sign.rotation_euler=(0,0,0);sign.scale=(1,1,1)
+ word=bpy.data.objects['B007 | LANGUAGE MODELS']
+ word.location=(-.0076,.0295,.1324);word.scale=(.7675,1.0411,.7675)
  s.timeline_markers.clear()
  for t in list(bpy.data.texts):
   if t.name.startswith('START HERE'):bpy.data.texts.remove(t)
