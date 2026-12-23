@@ -1,30 +1,30 @@
 # Direction · Inside a language model
 
-**Hadosh Academy · Section Zero · Units 1–6 · Cut 14**  
-8 minutes 40.2 seconds · 15,606 frames · 30 fps · 1280 × 720
+**Hadosh Academy · Section Zero · Units 1–6 · Cut 15**  
+8 minutes 39.1 seconds · 15,572 frames · 30 fps · 1280 × 720
 
 How can a model turn a word into numbers and keep something of its meaning? Start with a canoe and a kayak on a workbench. Give each a number, add two more dimensions, then follow thirteen arrows inside the computer to see what the boats have in common. A small step toward a houseboat leads to a cluster of homes.
 
-**Cut 14 (Dec 22, 2026):** Unit 1 is Hadi's locked Ravi FINAL (45.2 s). The LANGUAGE MODELS sign now stays on the back bench for the rest of the film. Read [AGENTS.md](AGENTS.md) before changing anything.
+**Cut 15 (Dec 23, 2026):** Units 1 and 2 are locked by Hadi. Unit 2 is the Ravi FINAL (2,748 frames, 91.6 s); Units 3–6 start 34 frames earlier than in Cut 14 and are otherwise unchanged. **Cut 14 (Dec 22, 2026):** Unit 1 is Hadi's locked Ravi FINAL (45.2 s). The LANGUAGE MODELS sign now stays on the back bench for the rest of the film. Read [AGENTS.md](AGENTS.md) before changing anything.
 
 ## Open the project
 
-Download and extract the entire source snapshot. Open **Direction-Cut-14.blend** in Blender 4.3.2. Keep the folders beside the project. The upper track links six editable 3D scenes. The lower track plays the finished 48 kHz stereo mix. The individual project files below open as picture scenes. The master holds their sound.
+Download and extract the entire source snapshot. Open **Direction-Cut-15.blend** in Blender 4.3.2. Keep the folders beside the project. The upper track links six editable 3D scenes. The lower track plays the finished 48 kHz stereo mix. The individual project files below open as picture scenes. The master holds their sound.
 
 | Unit | Master frames | Open to change a shot |
 |---|---:|---|
 | 1 · Workshop | 1–1,356 | [Atelier.blend](opening/workshop/Atelier.blend) |
-| 2 · One number | 1,357–4,138 | [Picture-02.blend](opening/Picture-02.blend) |
-| 3 · The plane | 4,139–8,283 | [Picture-03.blend](opening/Picture-03.blend) |
-| 4 · The third number | 8,284–10,191 | [Picture-04.blend](opening/Picture-04.blend) |
-| 5 · Inside the computer | 10,192–13,266 | [Direction-05.blend](unit-05/Direction-05.blend) |
-| 6 · A step toward house | 13,267–15,606 | [Direction-06.blend](unit-06/Direction-06.blend) |
+| 2 · One number | 1,357–4,104 | [Picture-02-FINAL.blend](opening/Picture-02-FINAL.blend) |
+| 3 · The plane | 4,105–8,249 | [Picture-03.blend](opening/Picture-03.blend) |
+| 4 · The third number | 8,250–10,157 | [Picture-04.blend](opening/Picture-04.blend) |
+| 5 · Inside the computer | 10,158–13,232 | [Direction-05.blend](unit-05/Direction-05.blend) |
+| 6 · A step toward house | 13,233–15,572 | [Direction-06.blend](unit-06/Direction-06.blend) |
 
-Read the [transcript](Guide/Transcript.md), search the [cue sheet](Guide/Cues.csv) or use the [optional subtitles](Guide/Direction-Cut-14.srt). The time and frame columns in the cue sheet let you move between the full film and one scene.
+Read the [transcript](Guide/Transcript.md), search the [cue sheet](Guide/Cues.csv) or use the [optional subtitles](Guide/Direction-Cut-15.srt). The time and frame columns in the cue sheet let you move between the full film and one scene.
 
 ## Make a first edit
 
-Open Unit 5 in a working copy. Go to local frame 2,460, which is master frame 12,651 at 07:01.667. Select **Name • boatness**. Try changing its color. For a one-frame edit, key the original color at 2,459 and 2,461. Save and reopen the master. Two linked files under unit-05/actions contain the bending curves. Keep both in place. To edit those curves locally, make the linked actions local in your working copy or regenerate the standalone scene with the [Unit 5 builder](unit-05/README.md).
+Open Unit 5 in a working copy. Go to local frame 2,460, which is master frame 12,617 at 07:00.533. Select **Name • boatness**. Try changing its color. For a one-frame edit, key the original color at 2,459 and 2,461. Save and reopen the master. Two linked files under unit-05/actions contain the bending curves. Keep both in place. To edit those curves locally, make the linked actions local in your working copy or regenerate the standalone scene with the [Unit 5 builder](unit-05/README.md).
 
 For the houseboat comparison, see the [Unit 6 notes](unit-06/README.md).
 

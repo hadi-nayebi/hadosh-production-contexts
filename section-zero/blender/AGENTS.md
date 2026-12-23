@@ -18,9 +18,20 @@ Edit the working production.json once. Derive scene order, frame offsets, chapte
 
 Treat each scene’s approved.json as a verbatim lock. Compare cue order, spoken words, guide, subtitles and timing to it before rendering. Keep visual directions and holds separate from speech. Use the picture to clarify a passage first. Require explicit author approval of a specific text change before editing a locked line or its reference. Keep a copy of the earlier version. Check the next unit’s first discovery before setting the outgoing camera and geometry.
 
+## Cut 15 handoff (Ravi for Hadi, Dec 23, 2026) — read first
+
+**Continue from Cut 15 (latest).** Cut 15 lives on branch `ravi/direction-cut-15`, stacked on `ravi/direction-cut-14` (PR #79), which is stacked on `codex/direction-blender-unit-05` (PR #78). All source files, including the master blend `Direction-Cut-15.blend`, scenes and FLAC audio, are in this branch; `python3 verify.py` passes. The finished movies are in the Google Drive folder "Direction • Cut 15 • Units 01–06 • Production" inside "Workshop Outline — After 3.2 Quadrillion Tokens".
+
+What changed from Cut 14:
+- **Units 1 and 2 are locked by Hadi.** Unit 2 (Ravi FINAL, `opening/Picture-02-FINAL.blend`, 2,748 frames, 91.6 s) was locked on Dec 23, 2026 at 02:16 EST after two fixes: the canoe card no longer blinks off and on before the "anything" plaque arrives, and the brass reader (golden bracket) on the size rule no longer overshoots past the galleon. Unit 2 cards fly from the dictionary on ballistic arcs, grow from a dot and keep their bounces; exits are chosen per asset; pauses were set to researched values by moving whole voice takes (music untouched, one continuous run), net −34 frames.
+- **Units 3–6 start 34 frames earlier** (Unit 3 now begins at master frame 4,105). Their pictures and sound are unchanged; only master timing moved. The film is 15,572 frames (08:39.067).
+- Guide files (Cues.csv, Words.csv, Direction-Cues-01-06.csv, Direction-Cut-15.srt, Transcript.md times) follow the new clock; Unit 2 word times moved with their voice takes. Narration is word for word unchanged. Unit 2 sound is `Audio/Mix-02.flac` + `Audio/Mix-03.flac` (1,374 frames each).
+
+Next: Units 3–6 get the same upgrade process (inventory → critique → Hadi's direction → timed version → QA → per-unit continuous music → stitch → publish), one unit at a time, each locked only by Hadi.
+
 ## Cut 14 handoff (Ravi for Hadi, Dec 22, 2026) — read first
 
-**Continue from Cut 14, not Cut 13.** Cut 14 lives on branch `ravi/direction-cut-14` (stacked on `codex/direction-blender-unit-05`, PR #78). All source files, including the master blend, scenes and FLAC audio, are in this branch; `python3 verify.py` passes. The finished movies (full film and per-unit MP4s) are in the Google Drive folder "Direction • Cut 14 • Units 01–06 • Production" inside "Workshop Outline — After 3.2 Quadrillion Tokens". `prefix_sha256` in production.json is now the SHA-256 of the decoded rgb24 picture of Unit 1 (frames 1–1356); `unit-06/assemble.py` is a historical Cut 13 tool.
+**(Superseded by Cut 15 above.)** Cut 14 lives on branch `ravi/direction-cut-14` (stacked on `codex/direction-blender-unit-05`, PR #78). All source files, including the master blend, scenes and FLAC audio, are in this branch; `python3 verify.py` passes. The finished movies (full film and per-unit MP4s) are in the Google Drive folder "Direction • Cut 14 • Units 01–06 • Production" inside "Workshop Outline — After 3.2 Quadrillion Tokens". `prefix_sha256` in production.json is now the SHA-256 of the decoded rgb24 picture of Unit 1 (frames 1–1356); `unit-06/assemble.py` is a historical Cut 13 tool.
 
 What changed from Cut 13:
 - **Unit 1 is locked by Hadi (Ravi FINAL, 1,356 frames, 45.20 s).** Words rise out of the open dictionary and numbers out of the CRT, on true ballistic arcs (16 frames, apex above start and landing), growing from a 3% dot to full size at the apex, then the original three bounces. Four pauses were set to researched lengths (the pause after "Where would you begin?" is 1.57 s). WORDS dim/return, the window-light pulse and the faint ring glow were removed. Units 2–6 start 66 frames later than in Cut 13; their pictures and sound are otherwise unchanged except the sign below.
