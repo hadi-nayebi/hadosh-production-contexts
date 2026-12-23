@@ -1,6 +1,6 @@
 {
-  "edition": "Direction • Units 01–06 • Cut 15",
-  "timeline": "Direction-Cut-15.blend",
+  "edition": "Direction • Units 01–06 • Cut 16",
+  "timeline": "Direction-Cut-16.blend",
   "fps": 30,
   "units": [
     {
@@ -94,11 +94,11 @@
     "Audio/Mix-12.flac",
     "Audio/Mix-13.flac"
   ],
-  "pcm_sha256": "45dd3d8f7b834b9528434cdd1aec7b2d1d7d610c0f43dad9d6ed205fb51ba916",
-  "film_sha256": "5a56d8047a1d5e436006acc7464d2fba390ea6d7ad470b700f008aebad07448f",
+  "pcm_sha256": "6d6a42227218ac66a17347b8f54ec251fb8e4ec951c9262693148c245c8bd67b",
+  "film_sha256": "cdb9d923cdc6eb9f8a1bf7dee9a175ba611bfdade5a794252063629a6cbc4a93",
   "sample_rate": 48000,
-  "cut": "15",
-  "movie": "Direction-Units-01-06-Cut-15.mp4",
+  "cut": "16",
+  "movie": "Direction-Units-01-06-Cut-16.mp4",
   "mix_frames": [
     1356,
     1374,
@@ -118,5 +118,5 @@
     "05  B055": "What makes a boat a boat?"
   },
   "description": "How can a language model turn words into numbers? We follow thirteen boats from a workshop into concept space. When we change three measurements, the boats regroup by what they do. The houseboat leads us to a cluster of homes.",
-  "prefix_sha256": "72761d3d33f4d052fb1c6dcdbe9c833d90fbbb9934d6864a3e7b74b57cbe7a3a"
+  "prefix_sha256": "e75daf047ee69309ed21a546b36cf216233e464fedd52890e60c7196fb994353"
 }

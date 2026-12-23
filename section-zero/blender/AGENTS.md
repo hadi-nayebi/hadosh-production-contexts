@@ -18,9 +18,23 @@ Edit the working production.json once. Derive scene order, frame offsets, chapte
 
 Treat each scene’s approved.json as a verbatim lock. Compare cue order, spoken words, guide, subtitles and timing to it before rendering. Keep visual directions and holds separate from speech. Use the picture to clarify a passage first. Require explicit author approval of a specific text change before editing a locked line or its reference. Keep a copy of the earlier version. Check the next unit’s first discovery before setting the outgoing camera and geometry.
 
-## Cut 15 handoff (Ravi for Hadi, Dec 23, 2026) — read first
+## Cut 16 handoff (Ravi for Hadi, Dec 23, 2026) — read first
 
-**Continue from Cut 15 (latest).** Cut 15 lives on branch `ravi/direction-cut-15`, stacked on `ravi/direction-cut-14` (PR #79), which is stacked on `codex/direction-blender-unit-05` (PR #78). All source files, including the master blend `Direction-Cut-15.blend`, scenes and FLAC audio, are in this branch; `python3 verify.py` passes. The finished movies are in the Google Drive folder "Direction • Cut 15 • Units 01–06 • Production" inside "Workshop Outline — After 3.2 Quadrillion Tokens".
+**Continue from Cut 16 (latest).** Cut 16 lives on branch `ravi/direction-cut-16`, stacked on `ravi/direction-cut-15` (PR #80) → `ravi/direction-cut-14` (PR #79) → `codex/direction-blender-unit-05` (PR #78). Master blend `Direction-Cut-16.blend`; `python3 verify.py --film Direction-Units-01-06-Cut-16.mp4` passes. Movies are in the Google Drive folder "Direction • Cut 16 • Units 01–06 • Production" inside "Workshop Outline — After 3.2 Quadrillion Tokens". Units 1 and 2 stay locked by Hadi. Picture timing, scenes, cues and narration are identical to Cut 15.
+
+What changed from Cut 15 (Hadi, Dec 23, 2026, 02:55 and 02:57):
+- **Music no longer drops at the Unit 1→2 join.** Unit 1's score has its fade-out baked into the source file (silent from about 41 s), and Unit 1 runs 45.2 s. Unit 2's score now starts at film 42.0 s (96 frames before Unit 2) with a 1.0 s equal-power crossfade against Unit 1's tail, and then plays to its natural end at 134.733 s, where Unit 3's score begins (62 frames before the Unit 3 picture). Units 3–6 scores each play whole, 62 frames earlier than before. Every unit's music is still ONE untouched run of its own score; only volume changes, and nothing is synced to music.
+- **Music-free time is unavoidable:** the six scores total 518.0 s and the film is 519.07 s. It now sits at the very end (music stops at 517.0 s, about 2 s under the last sentence).
+- **Known, not fixed yet:** a dip of the same kind at the Unit 5→6 join (Unit 5 score fades out, Unit 6 score starts near-silent, about 3 s below −55 dB while narration continues; already in Cut 13). Fix it in the Units 5–6 upgrade.
+- **Unit 2 brightness fix:** Cut 15's Unit 2 assembly went YUV→RGB→YUV and darkened all of Unit 2 by about 1.15 levels (the Unit 2→3 step). Cut 16 assembles Unit 2 in yuv420p; the 2→3 step is 0.01 levels. Units 1 and 3–6 are stream-copied from their per-unit movies, so no frames are re-encoded at the joins.
+- `Audio/Mix-*.flac` are cut again from the new film track; `production.json` hashes updated. Private production scene for Unit 2 with packed sound: `Direction-02-FINAL.blend` in the Drive Scenes folder (Unit 2 score strip starts at local frame −95).
+- Every unit join must now pass a music-level check (per 0.5 s; a drop below about −55 dB for more than 1 s while voice continues is a fail).
+
+Next: Unit 3 · Ravi v1 (in progress), then Units 4–6, one at a time, each locked only by Hadi.
+
+## Cut 15 handoff (Ravi for Hadi, Dec 23, 2026)
+
+**(Superseded by Cut 16 above.)** Cut 15 lives on branch `ravi/direction-cut-15`, stacked on `ravi/direction-cut-14` (PR #79), which is stacked on `codex/direction-blender-unit-05` (PR #78). All source files, including the master blend `Direction-Cut-15.blend`, scenes and FLAC audio, are in this branch; `python3 verify.py` passes. The finished movies are in the Google Drive folder "Direction • Cut 15 • Units 01–06 • Production" inside "Workshop Outline — After 3.2 Quadrillion Tokens".
 
 What changed from Cut 14:
 - **Units 1 and 2 are locked by Hadi.** Unit 2 (Ravi FINAL, `opening/Picture-02-FINAL.blend`, 2,748 frames, 91.6 s) was locked on Dec 23, 2026 at 02:16 EST after two fixes: the canoe card no longer blinks off and on before the "anything" plaque arrives, and the brass reader (golden bracket) on the size rule no longer overshoots past the galleon. Unit 2 cards fly from the dictionary on ballistic arcs, grow from a dot and keep their bounces; exits are chosen per asset; pauses were set to researched values by moving whole voice takes (music untouched, one continuous run), net −34 frames.
