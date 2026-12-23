@@ -1,16 +1,16 @@
 {
-  "edition": "Direction • Units 01–06 • Cut 13",
-  "timeline": "Direction-Cut-13.blend",
+  "edition": "Direction • Units 01–06 • Cut 14",
+  "timeline": "Direction-Cut-14.blend",
   "fps": 30,
   "units": [
     {
       "number": 1,
       "scene": "opening/workshop/Atelier.blend",
-      "frames": 1290,
+      "frames": 1356,
       "cues": 9,
       "title": "Workshop",
       "owner_title": "The workshop",
-      "stem": "Direction-01-R3",
+      "stem": "Direction-01-FINAL",
       "renderer": "workshop",
       "script": "opening/workshop/render.py",
       "chapter": "The workshop"
@@ -94,13 +94,13 @@
     "Audio/Mix-12.flac",
     "Audio/Mix-13.flac"
   ],
-  "pcm_sha256": "599c48e307c445a60a0618a861619439c5526a835b5026b180970495510226e0",
-  "film_sha256": "a5c93c787bee3fcb9c6197506cac200756abf164e47575f44777efbc90306894",
+  "pcm_sha256": "99779f22500f0e7e25094fb5450164b5d87a836767cc56b3d408ac3012fa9ca6",
+  "film_sha256": "4f9ea46d17d3b56ab9c81018f361afb5b0582d753cd55df19582fb97b137da71",
   "sample_rate": 48000,
-  "cut": "13",
-  "movie": "Direction-Units-01-06-Cut-13.mp4",
+  "cut": "14",
+  "movie": "Direction-Units-01-06-Cut-14.mp4",
   "mix_frames": [
-    1290,
+    1356,
     1391,
     1391,
     1382,
@@ -118,5 +118,5 @@
     "05  B055": "What makes a boat a boat?"
   },
   "description": "How can a language model turn words into numbers? We follow thirteen boats from a workshop into concept space. When we change three measurements, the boats regroup by what they do. The houseboat leads us to a cluster of homes.",
-  "prefix_sha256": "21dbe55f141600c7950c322851bfb049bf08ed3faa93798649dcf29e67ffba72"
+  "prefix_sha256": "a4a163a3ab6d29ad42b2ee5df72801133fdbf45b44765954e9ae03abe0e0a998"
 }

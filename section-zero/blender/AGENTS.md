@@ -17,3 +17,16 @@ Edit the working production.json once. Derive scene order, frame offsets, chapte
 ## Narration continuity
 
 Treat each scene’s approved.json as a verbatim lock. Compare cue order, spoken words, guide, subtitles and timing to it before rendering. Keep visual directions and holds separate from speech. Use the picture to clarify a passage first. Require explicit author approval of a specific text change before editing a locked line or its reference. Keep a copy of the earlier version. Check the next unit’s first discovery before setting the outgoing camera and geometry.
+
+## Cut 14 handoff (Ravi for Hadi, Dec 22, 2026) — read first
+
+**Continue from Cut 14, not Cut 13.** Cut 14 lives on branch `ravi/direction-cut-14` (stacked on `codex/direction-blender-unit-05`, PR #78). All source files, including the master blend, scenes and FLAC audio, are in this branch; `python3 verify.py` passes. The finished movies (full film and per-unit MP4s) are in the Google Drive folder "Direction • Cut 14 • Units 01–06 • Production" inside "Workshop Outline — After 3.2 Quadrillion Tokens". `prefix_sha256` in production.json is now the SHA-256 of the decoded rgb24 picture of Unit 1 (frames 1–1356); `unit-06/assemble.py` is a historical Cut 13 tool.
+
+What changed from Cut 13:
+- **Unit 1 is locked by Hadi (Ravi FINAL, 1,356 frames, 45.20 s).** Words rise out of the open dictionary and numbers out of the CRT, on true ballistic arcs (16 frames, apex above start and landing), growing from a 3% dot to full size at the apex, then the original three bounces. Four pauses were set to researched lengths (the pause after "Where would you begin?" is 1.57 s). WORDS dim/return, the window-light pulse and the faint ring glow were removed. Units 2–6 start 66 frames later than in Cut 13; their pictures and sound are otherwise unchanged except the sign below.
+- **The LANGUAGE MODELS sign never leaves.** It lands on the back bench in Unit 1 (frames 985–1016) and stays. `opening/stage.py` keeps it at rest in every later workshop backdrop. In Units 2–3 it is out of view; Unit 2 local frames 1–10 (the bottom edge of the sign at the start of the push) and Unit 4 local frames 50–1887 were re-rendered with it.
+- **Music rule (Hadi).** Inside each unit the background music is ONE continuous, unedited run of its source: never cut, loop, repeat beats, stretch or crossfade inside a unit. Only volume may change. Between units a seamless join is fine; ideally the next unit continues where the previous one was cut. Nothing is synced to music. The whole-film music will be replaced after all 14 units. Lengthen pauses by moving voice takes, never by adding music.
+
+Rules for every unit from now on (Hadi): narration word for word; motion grammar as above (sensible origin, ballistic arcs, grow from a dot, keep the bouncing); pauses by researched type (sentence ≈0.7–0.95 s, idea/section shift ≈1.1–1.5 s, ≈1.6 s after a rhetorical question, not 3 s); the sign stays whenever the back bench is in view; phone legibility; small quality-raising changes only, Hadi's verdict locks a unit.
+
+Next: Unit 2 upgrade (inventory → critique → Ravi v1) is in progress for Hadi's review; it is not part of this cut.
