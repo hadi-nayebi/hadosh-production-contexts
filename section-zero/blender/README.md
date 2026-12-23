@@ -1,15 +1,15 @@
 # Direction · Inside a language model
 
-**Hadosh Academy · Section Zero · Units 1–6 · Cut 15**  
+**Hadosh Academy · Section Zero · Units 1–6 · Cut 16**  
 8 minutes 39.1 seconds · 15,572 frames · 30 fps · 1280 × 720
 
 How can a model turn a word into numbers and keep something of its meaning? Start with a canoe and a kayak on a workbench. Give each a number, add two more dimensions, then follow thirteen arrows inside the computer to see what the boats have in common. A small step toward a houseboat leads to a cluster of homes.
 
-**Cut 15 (Dec 23, 2026):** Units 1 and 2 are locked by Hadi. Unit 2 is the Ravi FINAL (2,748 frames, 91.6 s); Units 3–6 start 34 frames earlier than in Cut 14 and are otherwise unchanged. **Cut 14 (Dec 22, 2026):** Unit 1 is Hadi's locked Ravi FINAL (45.2 s). The LANGUAGE MODELS sign now stays on the back bench for the rest of the film. Read [AGENTS.md](AGENTS.md) before changing anything.
+**Cut 16 (Dec 23, 2026):** Sound and encode only; picture timing is unchanged. The background music no longer drops at the Unit 1→2 join: Unit 2's score now enters at 42.0 s under Unit 1's own fade-out (1 s equal-power crossfade), and each unit's music is still one untouched run of its own score. Unit 2's picture is back at its rendered brightness (Cut 15 had darkened it by about 1.15 levels). **Cut 15 (Dec 23, 2026):** Units 1 and 2 are locked by Hadi. Unit 2 is the Ravi FINAL (2,748 frames, 91.6 s); Units 3–6 start 34 frames earlier than in Cut 14 and are otherwise unchanged. **Cut 14 (Dec 22, 2026):** Unit 1 is Hadi's locked Ravi FINAL (45.2 s). The LANGUAGE MODELS sign now stays on the back bench for the rest of the film. Read [AGENTS.md](AGENTS.md) before changing anything.
 
 ## Open the project
 
-Download and extract the entire source snapshot. Open **Direction-Cut-15.blend** in Blender 4.3.2. Keep the folders beside the project. The upper track links six editable 3D scenes. The lower track plays the finished 48 kHz stereo mix. The individual project files below open as picture scenes. The master holds their sound.
+Download and extract the entire source snapshot. Open **Direction-Cut-16.blend** in Blender 4.3.2. Keep the folders beside the project. The upper track links six editable 3D scenes. The lower track plays the finished 48 kHz stereo mix. The individual project files below open as picture scenes. The master holds their sound.
 
 | Unit | Master frames | Open to change a shot |
 |---|---:|---|
@@ -20,7 +20,7 @@ Download and extract the entire source snapshot. Open **Direction-Cut-15.blend**
 | 5 · Inside the computer | 10,158–13,232 | [Direction-05.blend](unit-05/Direction-05.blend) |
 | 6 · A step toward house | 13,233–15,572 | [Direction-06.blend](unit-06/Direction-06.blend) |
 
-Read the [transcript](Guide/Transcript.md), search the [cue sheet](Guide/Cues.csv) or use the [optional subtitles](Guide/Direction-Cut-15.srt). The time and frame columns in the cue sheet let you move between the full film and one scene.
+Read the [transcript](Guide/Transcript.md), search the [cue sheet](Guide/Cues.csv) or use the [optional subtitles](Guide/Direction-Cut-16.srt). The time and frame columns in the cue sheet let you move between the full film and one scene.
 
 ## Make a first edit
 
