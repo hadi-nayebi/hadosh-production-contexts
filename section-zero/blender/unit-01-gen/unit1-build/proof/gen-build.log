@@ -1,0 +1,23 @@
+BUILD SELFTEST checks PASS 12/12
+BUILD L0 render ok 1 1356
+BUILD L1 sets ok: static Workshop environment movers ['B007 | On the back bench', 'B008 | Tray • drop'] rigged True
+BUILD L2 assets ok 5 groups; procedural 1
+BUILD L3 desk words ok 4 instancers; glint keyed on DW | 1, 2, 3
+BUILD L4 static values proven in their libraries (not editable in the shot): 16
+BUILD L4 anim ok 65 channels
+BUILD L4b hide ok: keyed 42 carriers; driven in asset 0 ; dropped (replaced) 12
+BUILD L5 look ok 17 params (keys on view-layer props read by Attribute nodes)
+BUILD L6 camera rig ok
+BUILD L6b rigs ok ['U1-PENCIL-PATH']
+BUILD L7 sound ok 10 strips
+BUILD VERIFY camera rig max pos err 1.16e-06
+BUILD VERIFY composition bad 0 missing 0 [] []
+BUILD VERIFY pencil draw 0.0976 px other 0.000043 px reveal 0.00e+00
+BUILD VERIFY dash islands (got, expected) {'B005 | Alternative 1 • dashed stroke@663': (0, 0), 'B005 | Alternative 1 • dashed stroke@668': (3, 3), 'B005 | Alternative 1 • dashed stroke@674': (6, 6), 'B005 | Alternative 1 • dashed stroke@678': (6, 6), 'B005 | Alternative 1 • dashed stroke@1000': (6, 6), 'B005 | Alternative 2 • dashed stroke@667': (0, 0), 'B005 | Alternative 2 • dashed stroke@672': (3, 3), 'B005 | Alternative 2 • dashed stroke@674': (4, 4), 'B005 | Alternative 2 • dashed stroke@678': (6, 6), 'B005 | Alternative 2 • dashed stroke@1000': (6, 6)}
+BUILD VERIFY hide_render bad 0 [] listing {1: 44, 211: 43, 232: 41, 510: 42, 985: 9, 1113: 41, 1356: 43}
+Info: Saved "Atelier-Ravi-GEN.blend"
+BUILD SAVED /home/hatch/workspace/projects/section-zero-blender/unit1-final/Atelier-Ravi-GEN.blend
+BUILD OK
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+
+Blender quit

@@ -1,0 +1,386 @@
+{
+ "job": "U1-GEN-EVALDUMP selftest",
+ "result": "PASS",
+ "n": 28,
+ "passed": 28,
+ "cases": [
+  {
+   "case": "REFERENCE fix1 vs fix1: 0 differences",
+   "ok": true,
+   "detail": {
+    "mapped": {},
+    "unmapped": 0,
+    "camera": {
+     "tol_px": 0.05,
+     "worst_px": 0.0,
+     "worst_frame": null,
+     "frames_over_0.001px": 0
+    }
+   }
+  },
+  {
+   "case": "KNOWN-BAD fix1 posing as GEN (sign still shrinks at 1123, old dashes) FAILs",
+   "ok": true,
+   "detail": [
+    {
+     "kind": "required fix missing",
+     "fix": "U1-ARC-SIGN",
+     "ok": false,
+     "check": "GEN sign lettering rendered and held at its f1122 pose on f1123-1356"
+    },
+    {
+     "kind": "required fix missing",
+     "fix": "U1-CARD-DASH",
+     "ok": false,
+     "check": "12 old dash objects not rendered in GEN (12 are); both ink strokes render (0/2)"
+    }
+   ]
+  },
+  {
+   "case": "intended changes only",
+   "ok": true,
+   "detail": {
+    "mapped": {
+     "U1-CARD-DASH": 26,
+     "U1-ARC-SIGN": 8,
+     "U1-PENCIL-PATH": 5,
+     "U1-CAM-RIG": 1
+    },
+    "fails": [],
+    "camera": {
+     "tol_px": 0.05,
+     "worst_px": 0.00341796875,
+     "worst_frame": 1356,
+     "frames_over_0.001px": 1356
+    },
+    "absence_object_frames": 71725
+   }
+  },
+  {
+   "case": "every intended fix is exercised",
+   "ok": true,
+   "detail": [
+    "U1-ARC-SIGN",
+    "U1-CAM-RIG",
+    "U1-CARD-DASH",
+    "U1-PENCIL-PATH"
+   ]
+  },
+  {
+   "case": "NEG set object moved 1e-3 u",
+   "ok": true,
+   "detail": [
+    {
+     "kind": "matrix",
+     "key": "B008 | Tray \u2022 fluted stoneware",
+     "frames": [
+      1,
+      1356
+     ],
+     "detail": "max 0.001 u",
+     "why": "UNMAPPED"
+    }
+   ]
+  },
+  {
+   "case": "NEG visible object hidden f400-420",
+   "ok": true,
+   "detail": [
+    {
+     "kind": "presence",
+     "key": "B008 | Tray \u2022 fluted stoneware",
+     "frames": [
+      400,
+      420
+     ],
+     "detail": "gen=False fix1=True",
+     "why": "UNMAPPED"
+    }
+   ]
+  },
+  {
+   "case": "NEG sign moved outside its window (f1106, while shown)",
+   "ok": true,
+   "detail": [
+    {
+     "kind": "matrix",
+     "key": "B007 | LANGUAGE MODELS",
+     "frames": [
+      1106,
+      1106
+     ],
+     "detail": "max 4.89 u",
+     "why": "UNMAPPED"
+    }
+   ]
+  },
+  {
+   "case": "NEG pencil off beyond 0.15 px while drawing",
+   "ok": true,
+   "detail": [
+    {
+     "kind": "matrix",
+     "key": "Barrel",
+     "frames": [
+      531,
+      623
+     ],
+     "detail": "max 0.0502 u",
+     "why": "UNMAPPED"
+    }
+   ]
+  },
+  {
+   "case": "NEG pencil part not rigid with the pencil (Barrel alone, 2e-4 u)",
+   "ok": true,
+   "detail": [
+    {
+     "kind": "matrix",
+     "key": "Barrel",
+     "frames": [
+      531,
+      623
+     ],
+     "detail": "max 0.0004 u",
+     "why": "UNMAPPED"
+    }
+   ]
+  },
+  {
+   "case": "NEG pencil residual outside the drawing span (f700, tol 0.001 px)",
+   "ok": true,
+   "detail": [
+    {
+     "kind": "matrix",
+     "key": "Barrel",
+     "frames": [
+      700,
+      700
+     ],
+     "detail": "max 0.0002 u",
+     "why": "UNMAPPED"
+    }
+   ]
+  },
+  {
+   "case": "NEG camera off by > 0.05 px",
+   "ok": true,
+   "detail": [
+    {
+     "kind": "camera",
+     "why": "worst 1.7261 px f1356 > 0.05"
+    }
+   ]
+  },
+  {
+   "case": "NEG look value differs",
+   "ok": true,
+   "detail": [
+    {
+     "kind": "channel look|look|CRT | Bezel chamfer|Map Range|3|0",
+     "key": "look|look|CRT | Bezel chamfer|Map Range|3|0",
+     "frames": [
+      701,
+      710
+     ],
+     "detail": "max 8.48",
+     "why": "UNMAPPED"
+    }
+   ]
+  },
+  {
+   "case": "NEG colour differs",
+   "ok": true,
+   "detail": [
+    {
+     "kind": "colour",
+     "key": "B008 | Tray \u2022 fluted stoneware",
+     "frames": [
+      11,
+      12
+     ],
+     "detail": "max 0.5",
+     "why": "UNMAPPED"
+    }
+   ]
+  },
+  {
+   "case": "NEG rendered FIX1 object missing in GEN",
+   "ok": true,
+   "detail": [
+    {
+     "kind": "presence",
+     "key": "B008 | Tray \u2022 fluted stoneware",
+     "frames": [
+      1,
+      1356
+     ],
+     "detail": "gen=False fix1=True",
+     "why": "UNMAPPED"
+    }
+   ]
+  },
+  {
+   "case": "NEG extra rendered object in GEN",
+   "ok": true,
+   "detail": [
+    {
+     "kind": "presence",
+     "key": "Stray | duplicate",
+     "frames": [
+      1,
+      1356
+     ],
+     "detail": "gen=True fix1=False",
+     "why": "UNMAPPED"
+    }
+   ]
+  },
+  {
+   "case": "NEG sign shrinks at f1123 (old behaviour) in GEN",
+   "ok": true,
+   "detail": [
+    {
+     "kind": "required fix missing",
+     "fix": "U1-ARC-SIGN",
+     "ok": false,
+     "check": "GEN sign lettering rendered and held at its f1122 pose on f1123-1356"
+    }
+   ]
+  },
+  {
+   "case": "NEG old dash object still rendered in GEN",
+   "ok": true,
+   "detail": [
+    {
+     "kind": "required fix missing",
+     "fix": "U1-CARD-DASH",
+     "ok": false,
+     "check": "12 old dash objects not rendered in GEN (1 are); both ink strokes render (2/2)"
+    }
+   ]
+  },
+  {
+   "case": "NEG not_evaluated non-empty",
+   "ok": true,
+   "detail": [
+    {
+     "kind": "provenance",
+     "dump": "gen",
+     "why": "not evaluated: X"
+    }
+   ]
+  },
+  {
+   "case": "NEG eval_mode missing",
+   "ok": true,
+   "detail": [
+    {
+     "kind": "provenance",
+     "dump": "gen",
+     "why": "eval_mode/not_evaluated missing"
+    }
+   ]
+  },
+  {
+   "case": "NEG late key",
+   "ok": true,
+   "detail": [
+    {
+     "kind": "late key",
+     "dump": "gen",
+     "key": "Y",
+     "frame": 5
+    }
+   ]
+  },
+  {
+   "case": "NEG stroke mesh component late at the wrong frame",
+   "ok": true,
+   "detail": [
+    {
+     "kind": "late key",
+     "dump": "gen",
+     "key": "B005 | Alternative 1 \u2022 dashed stroke#2",
+     "frame": 665
+    }
+   ]
+  },
+  {
+   "case": "NEG two same-name cameras and no world dump to tell scene.camera",
+   "ok": true,
+   "detail": [
+    {
+     "kind": "camera",
+     "dump": "gen",
+     "why": "render camera unresolved: 2 cameras named 'Camera | Wide \u2192 Tray' and no world dump to tell scene.camera"
+    }
+   ]
+  },
+  {
+   "case": "NEG the static set camera is scene.camera (camera did not move)",
+   "ok": true,
+   "detail": [
+    {
+     "kind": "camera",
+     "why": "worst 279.1260 px f1356 > 0.05"
+    }
+   ]
+  },
+  {
+   "case": "GOOD GEN links the set camera under the same name; shot camera = scene.camera",
+   "ok": true,
+   "detail": {
+    "U1-CARD-DASH": 26,
+    "U1-ARC-SIGN": 8,
+    "U1-PENCIL-PATH": 5,
+    "NON-RENDERING": 1,
+    "U1-CAM-RIG": 1
+   }
+  },
+  {
+   "case": "GOOD stroke mesh component first seen at the stroke first drawn frame",
+   "ok": true,
+   "detail": {
+    "U1-CARD-DASH": 28,
+    "U1-ARC-SIGN": 8,
+    "U1-PENCIL-PATH": 5,
+    "U1-CAM-RIG": 1
+   }
+  },
+  {
+   "case": "GOOD pencil residual 2e-4 u while drawing (rigid)",
+   "ok": true,
+   "detail": {
+    "U1-CARD-DASH": 26,
+    "U1-ARC-SIGN": 8,
+    "U1-PENCIL-PATH": 5,
+    "U1-CAM-RIG": 1
+   }
+  },
+  {
+   "case": "NEG unreadable channel",
+   "ok": true,
+   "detail": [
+    {
+     "kind": "unreadable channel",
+     "dump": "gen",
+     "channel": "look|x",
+     "why": "KeyError"
+    }
+   ]
+  },
+  {
+   "case": "NEG source changed during session",
+   "ok": true,
+   "detail": [
+    {
+     "kind": "source changed",
+     "dump": "gen"
+    }
+   ]
+  }
+ ],
+ "set_obj": "B008 | Tray \u2022 fluted stoneware",
+ "vis_obj": "B008 | Tray \u2022 fluted stoneware"
+}

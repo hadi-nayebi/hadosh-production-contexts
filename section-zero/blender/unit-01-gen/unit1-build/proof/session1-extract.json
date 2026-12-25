@@ -1,0 +1,198 @@
+{
+ "source": "/home/hatch/workspace/projects/section-zero-blender/unit1-final/Atelier-Ravi-FIX1.blend",
+ "frame_current": 1,
+ "layout_exact": 748,
+ "layout_vs_exact_static_worst": [
+  [
+   0.006646079980611799,
+   "B001 | Numbers | brass lip"
+  ],
+  [
+   0.005482263565063483,
+   "B001 | Numbers | profile"
+  ],
+  [
+   0.0035871,
+   "B001 | Numbers | enamel"
+  ],
+  [
+   0.0031635046005249468,
+   "B001 | Numbers | sides"
+  ],
+  [
+   1.3095367431548155e-06,
+   "CRT | grille 03"
+  ],
+  [
+   1.3095367431548155e-06,
+   "CRT | grille 02"
+  ],
+  [
+   1.1095367431490644e-06,
+   "CRT | grille 06"
+  ],
+  [
+   1.1052452086879327e-06,
+   "Key | Del"
+  ],
+  [
+   1.1046325685271086e-06,
+   "Sable.005"
+  ],
+  [
+   1.0942779540279446e-06,
+   "Keypad | 9"
+  ]
+ ],
+ "reparented": [
+  [
+   "B001 | LLM",
+   "CRT | glass",
+   0.0,
+   0.0
+  ],
+  [
+   "B006 | Two possibilities",
+   "CRT | glass",
+   0.0,
+   0.0
+  ],
+  [
+   "B007 | Amber spill",
+   "Workshop | CRT terminal and keyboard",
+   0.0,
+   0.0
+  ],
+  [
+   "B007 | Google",
+   "CRT | glass",
+   0.0,
+   0.0
+  ],
+  [
+   "B007 | Lamp",
+   "Workshop | CRT terminal and keyboard",
+   0.0,
+   0.0
+  ]
+ ],
+ "removed_objects": 706,
+ "stripped_animdata": 37,
+ "pencil_rig": "kit/rigs.stroke_follower_rig (library side)",
+ "exposed_data_channels": [
+  [
+   "Echo | fork.001",
+   "bevel_factor_end",
+   0,
+   "data|bevel_factor_end|0"
+  ],
+  [
+   "Echo | fork",
+   "bevel_factor_end",
+   0,
+   "data|bevel_factor_end|0"
+  ],
+  [
+   "Echo | opening",
+   "bevel_factor_end",
+   0,
+   "data|bevel_factor_end|0"
+  ],
+  [
+   "From words to numbers",
+   "bevel_factor_end",
+   0,
+   "data|bevel_factor_end|0"
+  ],
+  [
+   "From words to numbers",
+   "bevel_factor_start",
+   0,
+   "data|bevel_factor_start|0"
+  ],
+  [
+   "Ray.001",
+   "bevel_factor_start",
+   0,
+   "data|bevel_factor_start|0"
+  ],
+  [
+   "Ray.002",
+   "bevel_factor_start",
+   0,
+   "data|bevel_factor_start|0"
+  ],
+  [
+   "Ray.003",
+   "bevel_factor_start",
+   0,
+   "data|bevel_factor_start|0"
+  ],
+  [
+   "Ray.004",
+   "bevel_factor_start",
+   0,
+   "data|bevel_factor_start|0"
+  ],
+  [
+   "Ray.005",
+   "bevel_factor_start",
+   0,
+   "data|bevel_factor_start|0"
+  ],
+  [
+   "Ray",
+   "bevel_factor_start",
+   0,
+   "data|bevel_factor_start|0"
+  ]
+ ],
+ "exposed_prop_params": [
+  [
+   "look|B001 | LLM | phosphor|Math|1|0",
+   -0.009999999776482582
+  ],
+  [
+   "look|B001 | LLM | phosphor|Math.001|1|0",
+   1.0
+  ],
+  [
+   "look|B007 | Google | phosphor|Math|1|0",
+   1.0099999904632568
+  ],
+  [
+   "look|B007 | Google | phosphor|Math.001|1|0",
+   1.0
+  ],
+  [
+   "look|Bulb | opaline amber|Glow|1|0",
+   0.6399999856948853
+  ],
+  [
+   "look|Ember|Glow|1|0",
+   2.0999999046325684
+  ]
+ ],
+ "set_params_for_set_worker": [
+  "look|CRT | Phosphor|Glow|1|0",
+  "look|CRT | Bezel chamfer|Map Range|3|0",
+  "look|CRT | Bezel chamfer|Map Range.001|3|0",
+  "look|CRT | Case seams|Map Range|3|0",
+  "look|CRT | Case seams|Map Range.001|3|0",
+  "look|CRT | Deep teal|Map Range|3|0",
+  "look|CRT | Deep teal|Map Range.001|3|0",
+  "look|CRT | Ivory ABS|Map Range|3|0",
+  "look|CRT | Ivory ABS|Map Range.001|3|0",
+  "look|CRT | Putty|Map Range|3|0",
+  "look|CRT | Putty|Map Range.001|3|0"
+ ],
+ "collections": {
+  "U1 | The task": 3,
+  "U1 | Where to begin": 12,
+  "U1 | B001_llm": 1,
+  "U1 | B006_echo": 6,
+  "U1 | B007_lamp_google": 20
+ },
+ "out": "/home/hatch/workspace/projects/section-zero-blender/unit1-build/assets/u1_props.blend",
+ "sha256": "4ce23bf9417f06159ff9623aae0399d438e01b7b152c0cb8df5a16b3a7c448b8"
+}

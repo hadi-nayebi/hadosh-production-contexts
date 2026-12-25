@@ -1,0 +1,230 @@
+{
+ "job": "U1-GEN-DASH",
+ "strokes": {
+  "B005 | Alternative 1 \u2022 dashed stroke": {
+   "L": 0.9816948130200073,
+   "drawon": [
+    663,
+    674
+   ],
+   "expected": {
+    "661": 0,
+    "662": 0,
+    "663": 0,
+    "664": 1,
+    "665": 2,
+    "666": 2,
+    "667": 3,
+    "668": 3,
+    "669": 4,
+    "670": 4,
+    "671": 5,
+    "672": 5,
+    "673": 6,
+    "674": 6,
+    "675": 6,
+    "676": 6,
+    "678": 6,
+    "1000": 6
+   },
+   "fix1_dashes_drawn": {
+    "663": 0.0,
+    "664": 0.5,
+    "665": 1.0,
+    "666": 1.5,
+    "667": 2.0,
+    "668": 2.5,
+    "669": 3.0,
+    "670": 3.5,
+    "671": 4.0,
+    "672": 4.5,
+    "673": 5.0,
+    "674": 6.0
+   }
+  },
+  "B005 | Alternative 2 \u2022 dashed stroke": {
+   "L": 1.0058484868813198,
+   "drawon": [
+    667,
+    678
+   ],
+   "expected": {
+    "665": 0,
+    "666": 0,
+    "667": 0,
+    "668": 1,
+    "669": 2,
+    "670": 2,
+    "671": 3,
+    "672": 3,
+    "673": 4,
+    "674": 4,
+    "675": 5,
+    "676": 5,
+    "677": 6,
+    "678": 6,
+    "679": 6,
+    "680": 6,
+    "1000": 6
+   },
+   "fix1_dashes_drawn": {
+    "667": 0.0,
+    "668": 0.5,
+    "669": 1.0,
+    "670": 1.5,
+    "671": 2.0,
+    "672": 2.5,
+    "673": 3.0,
+    "674": 4.0,
+    "675": 4.5,
+    "676": 5.0,
+    "677": 5.5,
+    "678": 6.0
+   }
+  }
+ },
+ "checks": [
+  {
+   "check": "B005 | Alternative 1 \u2022 dashed stroke length = proof L",
+   "ok": true,
+   "detail": [
+    0.9816948130200073,
+    0.9816948074659213
+   ]
+  },
+  {
+   "check": "B005 | Alternative 1 \u2022 dashed stroke 0 islands up to its first key f663 (FIX1 0)",
+   "ok": true,
+   "detail": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "check": "B005 | Alternative 1 \u2022 dashed stroke 6 islands from its last key f674 and f1000 (FIX1 6 = 6 replaced objects)",
+   "ok": true,
+   "detail": [
+    6,
+    6,
+    6,
+    6
+   ]
+  },
+  {
+   "check": "B005 | Alternative 1 \u2022 dashed stroke monotone draw-on",
+   "ok": true,
+   "detail": [
+    0,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    5,
+    5,
+    6,
+    6
+   ]
+  },
+  {
+   "check": "GEN measured B005 | Alternative 1 \u2022 dashed stroke@674 = expectation",
+   "ok": true,
+   "detail": [
+    6,
+    6
+   ]
+  },
+  {
+   "check": "GEN measured B005 | Alternative 1 \u2022 dashed stroke@678 = expectation",
+   "ok": true,
+   "detail": [
+    6,
+    6
+   ]
+  },
+  {
+   "check": "B005 | Alternative 2 \u2022 dashed stroke length = proof L",
+   "ok": true,
+   "detail": [
+    1.0058484868813198,
+    1.0058486774976874
+   ]
+  },
+  {
+   "check": "B005 | Alternative 2 \u2022 dashed stroke 0 islands up to its first key f667 (FIX1 0)",
+   "ok": true,
+   "detail": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "check": "B005 | Alternative 2 \u2022 dashed stroke 6 islands from its last key f678 and f1000 (FIX1 6 = 6 replaced objects)",
+   "ok": true,
+   "detail": [
+    6,
+    6,
+    6,
+    6
+   ]
+  },
+  {
+   "check": "B005 | Alternative 2 \u2022 dashed stroke monotone draw-on",
+   "ok": true,
+   "detail": [
+    0,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    5,
+    5,
+    6,
+    6
+   ]
+  },
+  {
+   "check": "GEN measured B005 | Alternative 2 \u2022 dashed stroke@674 = expectation",
+   "ok": true,
+   "detail": [
+    4,
+    4
+   ]
+  },
+  {
+   "check": "GEN measured B005 | Alternative 2 \u2022 dashed stroke@678 = expectation",
+   "ok": true,
+   "detail": [
+    6,
+    6
+   ]
+  },
+  {
+   "check": "Alt 2 at f674 is mid-draw: FIX1 had 4 dashes drawn, expectation 4 (old shared \"6 at f674\" rule wrong)",
+   "ok": true,
+   "detail": [
+    4.0,
+    4
+   ]
+  },
+  {
+   "check": "Alt 1 f663: pen sits exactly on the first dash start (|lim - phase| < EPS); node deletes the zero-length sliver, mirror now uses the same EPS so both give 0 (old mirror gave 1 here: sliver counted, FIX1 shows nothing)",
+   "ok": true,
+   "detail": "lim - phase = 2.62e-10"
+  },
+  {
+   "check": "NEG: a stroke retimed to end at f674 would change the f674 expectation (4 -> 6)",
+   "ok": true,
+   "detail": 6
+  }
+ ],
+ "result": "PASS",
+ "fails": []
+}

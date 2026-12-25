@@ -1,0 +1,217 @@
+{
+ "frames": "1-1356",
+ "channels": 46,
+ "props": {
+  "leaf_1": [
+   211.0,
+   232.0
+  ],
+  "leaf_2": [
+   219.0,
+   241.0
+  ],
+  "leaf_3": [
+   228.0,
+   249.0
+  ],
+  "close": [
+   1136.0,
+   1168.0
+  ]
+ },
+ "control_keys_per_prop": 2,
+ "authored_keys_replaced": 149,
+ "channel_max_abs_diff": 4.916910448793388e-07,
+ "tol": 4e-06,
+ "channel_ok": true,
+ "cross_check_frames": [
+  1,
+  300,
+  700,
+  1016,
+  1100,
+  1356,
+  211,
+  216,
+  220,
+  225,
+  230,
+  236,
+  241,
+  245,
+  249,
+  1136,
+  1142,
+  1150,
+  1155,
+  1160,
+  1168
+ ],
+ "cross_max": 6.364985514484278e-07,
+ "cross_ok": true,
+ "worst": [
+  [
+   "B002 | turning leaf 2 scale[0] (leaf_2)",
+   [
+    4.916910448793388e-07,
+    240
+   ]
+  ],
+  [
+   "B002 | turning leaf 2 scale[1] (leaf_2)",
+   [
+    4.916910448793388e-07,
+    240
+   ]
+  ],
+  [
+   "B002 | turning leaf 2 scale[2] (leaf_2)",
+   [
+    4.916910448793388e-07,
+    240
+   ]
+  ],
+  [
+   "B002 | turning leaf 2 key_blocks[\"Curl 05\"].value[0] (leaf_2)",
+   [
+    3.278256439642746e-07,
+    232
+   ]
+  ],
+  [
+   "B002 | turning leaf 2 key_blocks[\"Curl 06\"].value[0] (leaf_2)",
+   [
+    3.278256439642746e-07,
+    232
+   ]
+  ],
+  [
+   "B002 | turning leaf 2 key_blocks[\"Curl 07\"].value[0] (leaf_2)",
+   [
+    3.278256439642746e-07,
+    236
+   ]
+  ],
+  [
+   "B002 | turning leaf 2 key_blocks[\"Curl 08\"].value[0] (leaf_2)",
+   [
+    3.278256439642746e-07,
+    236
+   ]
+  ],
+  [
+   "B002 | turning leaf 2 key_blocks[\"Curl 02\"].value[0] (leaf_2)",
+   [
+    1.639127682473429e-07,
+    226
+   ]
+  ]
+ ],
+ "cross": {
+  "B008 | closing hinge f1": 2.1457672305658093e-09,
+  "B008 | closing hinge f300": 2.1457672305658093e-09,
+  "B008 | closing hinge f700": 2.1457672305658093e-09,
+  "B008 | closing hinge f1016": 2.1457672305658093e-09,
+  "B008 | closing hinge f1100": 2.1457672305658093e-09,
+  "B008 | closing hinge f1356": 8.742278000372475e-08,
+  "B008 | closing hinge f211": 2.1457672305658093e-09,
+  "B008 | closing hinge f216": 2.1457672305658093e-09,
+  "B008 | closing hinge f220": 2.1457672305658093e-09,
+  "B008 | closing hinge f225": 2.1457672305658093e-09,
+  "B008 | closing hinge f230": 2.1457672305658093e-09,
+  "B008 | closing hinge f236": 2.1457672305658093e-09,
+  "B008 | closing hinge f241": 2.1457672305658093e-09,
+  "B008 | closing hinge f245": 2.1457672305658093e-09,
+  "B008 | closing hinge f249": 2.1457672305658093e-09,
+  "B008 | closing hinge f1136": 2.1457672305658093e-09,
+  "B008 | closing hinge f1142": 6.364985514484278e-07,
+  "B008 | closing hinge f1150": 4.799739983171736e-07,
+  "B008 | closing hinge f1155": 3.4922470815157425e-07,
+  "B008 | closing hinge f1160": 4.990142452379609e-07,
+  "B008 | closing hinge f1168": 8.742278000372475e-08,
+  "Binding | spine f1": 5.040273349798952e-07,
+  "Binding | spine f300": 5.040273349798952e-07,
+  "Binding | spine f700": 5.040273349798952e-07,
+  "Binding | spine f1016": 5.040273349798952e-07,
+  "Binding | spine f1100": 5.040273349798952e-07,
+  "Binding | spine f1356": 5.040273349798952e-07,
+  "Binding | spine f211": 5.040273349798952e-07,
+  "Binding | spine f216": 5.040273349798952e-07,
+  "Binding | spine f220": 5.040273349798952e-07,
+  "Binding | spine f225": 5.040273349798952e-07,
+  "Binding | spine f230": 5.040273349798952e-07,
+  "Binding | spine f236": 5.040273349798952e-07,
+  "Binding | spine f241": 5.040273349798952e-07,
+  "Binding | spine f245": 5.040273349798952e-07,
+  "Binding | spine f249": 5.040273349798952e-07,
+  "Binding | spine f1136": 5.040273349798952e-07,
+  "Binding | spine f1142": 5.040273349798952e-07,
+  "Binding | spine f1150": 5.040273349798952e-07,
+  "Binding | spine f1155": 5.040273349798952e-07,
+  "Binding | spine f1160": 5.040273349798952e-07,
+  "Binding | spine f1168": 5.040273349798952e-07,
+  "B002 | turning leaf 1 f1": 2.5910251966707076e-07,
+  "B002 | turning leaf 1 f300": 2.5910251966707076e-07,
+  "B002 | turning leaf 1 f700": 2.5910251966707076e-07,
+  "B002 | turning leaf 1 f1016": 2.5910251966707076e-07,
+  "B002 | turning leaf 1 f1100": 2.5910251966707076e-07,
+  "B002 | turning leaf 1 f1356": 2.5910251966707076e-07,
+  "B002 | turning leaf 1 f211": 2.5910251966707076e-07,
+  "B002 | turning leaf 1 f216": 0.0,
+  "B002 | turning leaf 1 f220": 0.0,
+  "B002 | turning leaf 1 f225": 0.0,
+  "B002 | turning leaf 1 f230": 0.0,
+  "B002 | turning leaf 1 f236": 2.5910251966707076e-07,
+  "B002 | turning leaf 1 f241": 2.5910251966707076e-07,
+  "B002 | turning leaf 1 f245": 2.5910251966707076e-07,
+  "B002 | turning leaf 1 f249": 2.5910251966707076e-07,
+  "B002 | turning leaf 1 f1136": 2.5910251966707076e-07,
+  "B002 | turning leaf 1 f1142": 2.5910251966707076e-07,
+  "B002 | turning leaf 1 f1150": 2.5910251966707076e-07,
+  "B002 | turning leaf 1 f1155": 2.5910251966707076e-07,
+  "B002 | turning leaf 1 f1160": 2.5910251966707076e-07,
+  "B002 | turning leaf 1 f1168": 2.5910251966707076e-07,
+  "B002 | turning leaf 2 f1": 2.5910251966707076e-07,
+  "B002 | turning leaf 2 f300": 2.5910251966707076e-07,
+  "B002 | turning leaf 2 f700": 2.5910251966707076e-07,
+  "B002 | turning leaf 2 f1016": 2.5910251966707076e-07,
+  "B002 | turning leaf 2 f1100": 2.5910251966707076e-07,
+  "B002 | turning leaf 2 f1356": 2.5910251966707076e-07,
+  "B002 | turning leaf 2 f211": 2.5910251966707076e-07,
+  "B002 | turning leaf 2 f216": 2.5910251966707076e-07,
+  "B002 | turning leaf 2 f220": 4.031000912438354e-07,
+  "B002 | turning leaf 2 f225": 0.0,
+  "B002 | turning leaf 2 f230": 0.0,
+  "B002 | turning leaf 2 f236": 0.0,
+  "B002 | turning leaf 2 f241": 2.5910251966707076e-07,
+  "B002 | turning leaf 2 f245": 2.5910251966707076e-07,
+  "B002 | turning leaf 2 f249": 2.5910251966707076e-07,
+  "B002 | turning leaf 2 f1136": 2.5910251966707076e-07,
+  "B002 | turning leaf 2 f1142": 2.5910251966707076e-07,
+  "B002 | turning leaf 2 f1150": 2.5910251966707076e-07,
+  "B002 | turning leaf 2 f1155": 2.5910251966707076e-07,
+  "B002 | turning leaf 2 f1160": 2.5910251966707076e-07,
+  "B002 | turning leaf 2 f1168": 2.5910251966707076e-07,
+  "B002 | turning leaf 3 f1": 2.5910251966707076e-07,
+  "B002 | turning leaf 3 f300": 2.5910251966707076e-07,
+  "B002 | turning leaf 3 f700": 2.5910251966707076e-07,
+  "B002 | turning leaf 3 f1016": 2.5910251966707076e-07,
+  "B002 | turning leaf 3 f1100": 2.5910251966707076e-07,
+  "B002 | turning leaf 3 f1356": 2.5910251966707076e-07,
+  "B002 | turning leaf 3 f211": 2.5910251966707076e-07,
+  "B002 | turning leaf 3 f216": 2.5910251966707076e-07,
+  "B002 | turning leaf 3 f220": 2.5910251966707076e-07,
+  "B002 | turning leaf 3 f225": 2.5910251966707076e-07,
+  "B002 | turning leaf 3 f230": 0.0,
+  "B002 | turning leaf 3 f236": 0.0,
+  "B002 | turning leaf 3 f241": 0.0,
+  "B002 | turning leaf 3 f245": 0.0,
+  "B002 | turning leaf 3 f249": 2.5910251966707076e-07,
+  "B002 | turning leaf 3 f1136": 2.5910251966707076e-07,
+  "B002 | turning leaf 3 f1142": 2.5910251966707076e-07,
+  "B002 | turning leaf 3 f1150": 2.5910251966707076e-07,
+  "B002 | turning leaf 3 f1155": 2.5910251966707076e-07,
+  "B002 | turning leaf 3 f1160": 2.5910251966707076e-07,
+  "B002 | turning leaf 3 f1168": 2.5910251966707076e-07
+ }
+}

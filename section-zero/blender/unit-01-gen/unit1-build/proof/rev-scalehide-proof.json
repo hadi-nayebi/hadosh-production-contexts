@@ -1,0 +1,28 @@
+{
+ "roots": [
+  "B001 | Numbers",
+  "B001 | Words",
+  "B002 | English",
+  "B002 | turning leaf 1",
+  "B002 | turning leaf 2",
+  "B002 | turning leaf 3",
+  "B003 | First numbers",
+  "B004 | Pencil \u2022 tip drives the stroke",
+  "B004 | Prompt card",
+  "B005 | Junction",
+  "B006 | Two possibilities",
+  "B006 | next step",
+  "B007 | Lamp",
+  "B007 | On the back bench",
+  "Direction | head",
+  "Echo | junction"
+ ],
+ "hierarchies": 12,
+ "objects_with_hide_keys": 65,
+ "hide_keys": 187,
+ "dump_checks": 1365,
+ "fails": [],
+ "n_fails": 0,
+ "worst_hidden_projected_px_upper_bound": 0.0567,
+ "result": "PASS"
+}

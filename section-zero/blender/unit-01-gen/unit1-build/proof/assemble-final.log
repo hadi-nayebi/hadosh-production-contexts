@@ -1,0 +1,16 @@
+FRAMES OK 1-1356 complete
+AUDIO kit mix == shipped Unit 1 mix (sample-exact, 2169600 samples)
++ ffmpeg -nostdin -v error -y -framerate 30 -start_number 1 -i /home/hatch/workspace/projects/section-zero-blender/unit1-final/render-gen/f_%04d.png -i /home/hatch/workspace/projects/section-zero-blender/unit1-final/out/wo
+UNIT1 OK /home/hatch/workspace/projects/section-zero-blender/unit1-final/out/Unit-01-GEN.mp4 frames 1356 video 45.200 s audio 45.200 s BT.709
++ ffmpeg -nostdin -v error -y -i /home/hatch/workspace/projects/section-zero-blender/unit1-final/out/Unit-01-GEN.mp4 -map 0:v -c copy /home/hatch/workspace/projects/section-zero-blender/unit1-final/out/work/u1-video.mp4
+UNIT2 source colour class: bt601
+UNIT2 colour kept (bias < 0.5 level) at sampled frames
+JOIN IDENTITY OK: Unit 1 1356 + Unit 2 2748 frames bit-identical to parts decoded alone
+AUDIO Cut 16 film mix == Unit 1 mix for 0-42.0 s (max 0)
+FADE (music stem only) self-check OK: fade 2.067 s from sample 6467184, voice residual 3e-08, music last sample 0; broken cases {'voice faded (old whole-mix shortcut)': 'caught: voice stem not sample-identical', 'fade starts 0.5 s early': 'caught: music changed before the fade start', 'music final sample not zero': 'caught: music does not reach zero at the final sample', 'voice ducked in faded tail': 'caught: voice altered in the faded tail'}
++ ffmpeg -nostdin -v error -y -i /home/hatch/workspace/projects/section-zero-blender/unit1-final/out/work/u12-video.mp4 -i /home/hatch/workspace/projects/section-zero-blender/unit1-final/out/work/u12-mix.wav -map 0:v -map 
+JOIN STEP U1 f1356 -> U2 f1: {'mean_abs': 12.721, 'signed_rgb': [1.655, 1.003, 1.022], 'luma_signed': 1.143, 'px_over_16': 213689} | scale: U1 last two frames {'mean_abs': 12.74, 'signed_rgb': [1.015, 0.758, 0.748], 'luma_signed': 0.812, 'px_over_16': 216322}, U2 first two {'mean_abs': 11.958, 'signed_rgb': [1.252, 1.074, 1.373], 'luma_signed': 1.134, 'px_over_16': 208234}
+JOINED OK /home/hatch/workspace/projects/section-zero-blender/unit1-final/out/Units-01-02-GEN.mp4 frames 4104 (U1 1356 + U2 2748) video 136.800 s audio 136.800 s BT.709
+LOUDNESS U1 -14.5 LUFS (TP -2.1) | joined U1 -14.5, U2 -14.6 -> step -0.10 LU (shipped -0.10) PASS | S at join {'u1_last_3s': -17.5, 'u2_first_3s': -15.3} | flags none
+ASSEMBLE OK FINAL
+ASM_RC=0
