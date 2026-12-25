@@ -1,0 +1,193 @@
+{
+ "source": "unit1-fix2/proof/dump-fix1.json + set-map.json (Unit 1 FIX1, evaluated dump 00:14 Dec 25)",
+ "static_set": {
+  "library": "kit/workshop_set.blend",
+  "collection": "Workshop set",
+  "how": "link, never append; no override"
+ },
+ "rigid_movers": {
+  "bench_sign": {
+   "root": "B007 | On the back bench",
+   "members": [
+    "B007 | On the back bench",
+    "Models | base",
+    "Models | base.001",
+    "Models | panel",
+    "B007 | LANGUAGE MODELS",
+    "Models | body",
+    "Models | brass pin",
+    "Models | brass pin.001",
+    "Models | fine keyline",
+    "Models | inset"
+   ],
+   "how": "asset collection 'Back bench sign' linked; instanced by a local empty the builder keys sparsely (drop-in, then held at scale 1 to the end: Hadi sign rule)"
+  },
+  "tray": {
+   "root": "B008 | Tray \u2022 drop",
+   "members": [
+    "B008 | Tray \u2022 drop",
+    "B008 | Tray \u2022 fluted stoneware"
+   ],
+   "how": "asset collection 'Ceramic tray' linked; instanced by a local empty keyed sparsely (U1-TRAY-SPARSE curve)"
+  }
+ },
+ "rigged_assets": {
+  "dictionary": {
+   "root": "Dictionary | lift or move this root",
+   "members": [
+    "Dictionary | lift or move this root",
+    "B002 | turning leaf 1",
+    "B002 | turning leaf 2",
+    "B002 | turning leaf 3",
+    "B008 | closing hinge",
+    "Dictionary | recto",
+    "Cover | Dictionary",
+    "Cover | English",
+    "Cover | fleuron",
+    "Cover | fleuron.001",
+    "Cover | fleuron.002",
+    "Cover | fleuron.003",
+    "Cover | gilt edge",
+    "Cover | gilt edge.001",
+    "Cover | gilt edge.002",
+    "Cover | gilt edge.003",
+    "Cover | gilt upright",
+    "Cover | gilt upright.001",
+    "Cover | gilt upright.002",
+    "Cover | gilt upright.003",
+    "Cover | ornament",
+    "Cover | ornament.001",
+    "Dictionary | Right board",
+    "Dictionary | Right endpaper",
+    "Dictionary | Right signatures",
+    "Dictionary | Right typeset leaf",
+    "Binding | silk bookmark",
+    "Binding | spine",
+    "Spine | raised band",
+    "Spine | raised band.001",
+    "Spine | raised band.002",
+    "Spine | raised band.003",
+    "Spine | raised band.004",
+    "Spine | raised band.005",
+    "Spine | rounded leather",
+    "Dictionary | Left board",
+    "Dictionary | Left endpaper",
+    "Dictionary | Left signatures",
+    "Dictionary | Left typeset leaf"
+   ],
+   "animated_parts": [
+    "B002 | turning leaf 1",
+    "B002 | turning leaf 2",
+    "B002 | turning leaf 3",
+    "B008 | closing hinge",
+    "Dictionary | Right signatures",
+    "Dictionary | Right typeset leaf",
+    "Binding | spine",
+    "Dictionary | Left signatures",
+    "Dictionary | Left typeset leaf"
+   ],
+   "how": "own asset file kit/assets/dictionary.blend with one control empty 'DICT | controls' carrying library-overridable props (open, leaf_1..3, signatures) that drive hinge/spine/leaf/shape-key values inside the asset; shot: link + override_hierarchy_create at the asset root, key only the control props (sparse)"
+  }
+ },
+ "unit_local": {
+  "B006_echo": {
+   "members": [
+    "B006 | Two possibilities",
+    "B006 | next step",
+    "Echo | fork",
+    "Echo | fork.001",
+    "Echo | junction",
+    "Echo | opening"
+   ],
+   "how": "Unit 1 beat graphic: built by the builder from spec (kit curves), parented to the linked CRT glass; NOT in the set file (set currently carries it at scale 1e-4: remove from set once decided)"
+  },
+  "B007_lamp_google": {
+   "members": [
+    "B007 | Amber spill",
+    "B007 | Google",
+    "B007 | Lamp",
+    "Glint",
+    "Lamp | fitting",
+    "Lamp | fitting.001",
+    "Lamp | fitting.002",
+    "Lamp | fitting.003",
+    "Lamp | fitting.004",
+    "Lamp | opal glass",
+    "Lamp | spiral",
+    "Lamp | spiral.001",
+    "Lamp | spiral.002",
+    "Lamp | spiral.003",
+    "Ray",
+    "Ray.001",
+    "Ray.002",
+    "Ray.003",
+    "Ray.004",
+    "Ray.005"
+   ],
+   "how": "Unit 1 beat props, builder-built/local, parented to linked set parents"
+  }
+ },
+ "material_params": {
+  "B001 | LLM | phosphor": {
+   "varying_inputs": [
+    "Math.001/1:Value",
+    "Math/1:Value"
+   ],
+   "how": "Attribute node (type View Layer) reading a named view-layer property; set file default = rest value so other units are unchanged; Unit 1 keys the property sparsely"
+  },
+  "CRT | Bezel chamfer": {
+   "varying_inputs": [
+    "Map Range.001/3:To Min"
+   ],
+   "how": "Attribute node (type View Layer) reading a named view-layer property; set file default = rest value so other units are unchanged; Unit 1 keys the property sparsely"
+  },
+  "CRT | Case seams": {
+   "varying_inputs": [
+    "Map Range.001/3:To Min"
+   ],
+   "how": "Attribute node (type View Layer) reading a named view-layer property; set file default = rest value so other units are unchanged; Unit 1 keys the property sparsely"
+  },
+  "CRT | Deep teal": {
+   "varying_inputs": [
+    "Map Range.001/3:To Min"
+   ],
+   "how": "Attribute node (type View Layer) reading a named view-layer property; set file default = rest value so other units are unchanged; Unit 1 keys the property sparsely"
+  },
+  "CRT | Ivory ABS": {
+   "varying_inputs": [
+    "Map Range.001/3:To Min"
+   ],
+   "how": "Attribute node (type View Layer) reading a named view-layer property; set file default = rest value so other units are unchanged; Unit 1 keys the property sparsely"
+  },
+  "CRT | Phosphor": {
+   "varying_inputs": [
+    "Glow/1:Strength"
+   ],
+   "how": "Attribute node (type View Layer) reading a named view-layer property; set file default = rest value so other units are unchanged; Unit 1 keys the property sparsely"
+  },
+  "CRT | Putty": {
+   "varying_inputs": [
+    "Map Range.001/3:To Min"
+   ],
+   "how": "Attribute node (type View Layer) reading a named view-layer property; set file default = rest value so other units are unchanged; Unit 1 keys the property sparsely"
+  }
+ },
+ "dead_channels": [
+  "Daybreak \u00b7 edge",
+  "Daybreak \u00b7 foliage",
+  "Daybreak \u00b7 haze",
+  "Daybreak \u00b7 leaves",
+  "Daybreak \u00b7 sky"
+ ],
+ "flags": [
+  "SET != UNIT 1 sign: text object local matrix differs (set y-scale 0.962 vs Unit 1 1.044, offset ~0.008 u, ~0.4 deg tilt) and 'Sign | brushed lettering' Body/Bounce colour differs; set came from Unit 3 v2d f2700. Decide which is the workshop truth before any set edit (Unit 1 locked = origin of the sign; check Unit 2 locked plate pixels).",
+  "SET != UNIT 1 'Echo | ember' Glow colour differs (Unit 1 (1,.309,.051) vs set (1,.407,.100)).",
+  "Set file carries Unit-1/3 beat graphics (B006 / Echo) hidden by 1e-4 scale: a shortcut; they belong to the unit, not the environment.",
+  "Daybreak materials have keys but no value change: dead channels (U1-CLEAN-CHANNELS)."
+ ],
+ "counts": {
+  "moving_or_local": 77,
+  "static_link": 625,
+  "unit_camera": 1
+ }
+}

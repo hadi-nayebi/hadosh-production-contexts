@@ -1,0 +1,75 @@
+{
+ "job": "U1-GEN-EVALDUMP gate proof",
+ "mode": "reference",
+ "frame_dump": "/tmp/u1-gate-dry/fd.json",
+ "world_dump": "/tmp/u1-gate-dry/wd.json",
+ "result": "PASS",
+ "rows": [
+  {
+   "case": "REFERENCE gate must PASS",
+   "rc": 0,
+   "result": "PASS",
+   "failed": [],
+   "ok": true,
+   "lines": [
+    "PASS G0 sampling: 1356 frames f1-1356, 0 unsampled",
+    "WAIVED G10 no subject window in the spec; arrows on with no grid at f1-1356 (Unit 1 is the workshop opening: no origin grid and no arrow fan exist in the scene (0 grid objects, scouted Dec 24); the first grid is Unit 3's plane. G10 grid life has no subject.)",
+    "WAIVED G11 nothing to check (covers 0, points 0) (Unit 1 has no cards/labels over arrow tips or pins (no Rim | k cards, no map pins; scouted Dec 24); G11 clearance has no subject.)",
+    "GATE RESULT PASS "
+   ]
+  },
+  {
+   "case": "KB1 object rides with the camera must FAIL W1",
+   "mutated": "Dry | a",
+   "rc": 1,
+   "result": "FAIL",
+   "failed": [
+    "W1",
+    "W2"
+   ],
+   "ok": true,
+   "lines": [
+    "PASS G0 sampling: 1356 frames f1-1356, 0 unsampled",
+    "WAIVED G10 no subject window in the spec; arrows on with no grid at f1-1356 (Unit 1 is the workshop opening: no origin grid and no arrow fan exist in the scene (0 grid objects, scouted Dec 24); the first grid is Unit 3's plane. G10 grid life has no subject.)",
+    "WAIVED G11 nothing to check (covers 0, points 0) (Unit 1 has no cards/labels over arrow tips or pins (no Rim | k cards, no map pins; scouted Dec 24); G11 clearance has no subject.)",
+    "FAIL W1 Dry | a rides with the camera on 56 of 56 moving steps (f1301-1356): placed in front of the camera, not in the world",
+    "FAIL W2 Dry | a turns with the camera on 35 of 35 turning steps (not text)",
+    "GATE RESULT FAIL failed: W1, W2"
+   ]
+  },
+  {
+   "case": "KB2 frame dump read from stored keys must FAIL G0",
+   "mutated": null,
+   "rc": 1,
+   "result": "FAIL",
+   "failed": [
+    "G0"
+   ],
+   "ok": true,
+   "lines": [
+    "FAIL G0 frame dump eval_mode='fcurve', not 'depsgraph': stored keys miss constraints/drivers/modifiers, so this dump cannot pass a gate (re-dump evaluated, or --scout for a look)",
+    "PASS G0 sampling: 1356 frames f1-1356, 0 unsampled",
+    "WAIVED G10 no subject window in the spec; arrows on with no grid at f1-1356 (Unit 1 is the workshop opening: no origin grid and no arrow fan exist in the scene (0 grid objects, scouted Dec 24); the first grid is Unit 3's plane. G10 grid life has no subject.)",
+    "WAIVED G11 nothing to check (covers 0, points 0) (Unit 1 has no cards/labels over arrow tips or pins (no Rim | k cards, no map pins; scouted Dec 24); G11 clearance has no subject.)",
+    "GATE RESULT FAIL failed: G0"
+   ]
+  },
+  {
+   "case": "KB3 world dump has a not-evaluated object must FAIL G0",
+   "mutated": null,
+   "rc": 1,
+   "result": "FAIL",
+   "failed": [
+    "G0"
+   ],
+   "ok": true,
+   "lines": [
+    "PASS G0 sampling: 1356 frames f1-1356, 0 unsampled",
+    "WAIVED G10 no subject window in the spec; arrows on with no grid at f1-1356 (Unit 1 is the workshop opening: no origin grid and no arrow fan exist in the scene (0 grid objects, scouted Dec 24); the first grid is Unit 3's plane. G10 grid life has no subject.)",
+    "WAIVED G11 nothing to check (covers 0, points 0) (Unit 1 has no cards/labels over arrow tips or pins (no Rim | k cards, no map pins; scouted Dec 24); G11 clearance has no subject.)",
+    "FAIL G0 world dump: Direction | head was not in the depsgraph (read from the original, unevaluated); fix its visibility or waive per name",
+    "GATE RESULT FAIL failed: G0"
+   ]
+  }
+ ]
+}

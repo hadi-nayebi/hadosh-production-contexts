@@ -1,0 +1,251 @@
+{
+ "verdict": "PASS",
+ "passed": 12,
+ "total": 12,
+ "failed": [],
+ "seconds": 2.18,
+ "results": [
+  {
+   "kind": "reference must PASS",
+   "check": "composition (proof frames vs FIX1 evaluated dump)",
+   "ok": true,
+   "evidence": {
+    "compared": 4388,
+    "worst": 1.2880964923023264e-06,
+    "bad": 0,
+    "first_bad": [],
+    "missing": []
+   }
+  },
+  {
+   "kind": "reference must PASS",
+   "check": "camera rig vs FIX1 keyed camera",
+   "ok": true,
+   "evidence": {
+    "worst_px": 0.0008269793862041297,
+    "frame": 1356,
+    "tol": 0.05
+   }
+  },
+  {
+   "kind": "reference must PASS",
+   "check": "pencil reference vs FIX1 evaluated dump",
+   "ok": true,
+   "evidence": {
+    "frames": [
+     700,
+     1016,
+     1100
+    ],
+    "worst": 7.040299525584715e-07,
+    "tol": 2e-05
+   }
+  },
+  {
+   "kind": "reference must PASS",
+   "check": "dash islands vs approved stroke / FIX1 ends",
+   "ok": true,
+   "evidence": {
+    "compared": 10,
+    "bad": []
+   }
+  },
+  {
+   "kind": "reference must PASS",
+   "check": "hide_render listing incl. rig helpers; runs vs FIX1",
+   "ok": true,
+   "evidence": {
+    "keyed": 42,
+    "helpers": [
+     "Camera rig | aim rail",
+     "Camera rig | camera rail"
+    ],
+    "bad": [],
+    "n_bad": 0
+   }
+  },
+  {
+   "kind": "known-bad must FAIL",
+   "check": "KNOWN-BAD 00:58 pencil parts expected from hybrid layout+anim",
+   "ok": true,
+   "evidence": {
+    "compared": 4388,
+    "worst": 2.669879,
+    "bad": 30,
+    "first_bad": [
+     [
+      1,
+      "Barrel",
+      2.669794
+     ],
+     [
+      1,
+      "Birch",
+      2.669879
+     ],
+     [
+      1,
+      "Brass ferrule",
+      2.669728
+     ],
+     [
+      1,
+      "Eraser",
+      2.669718
+     ],
+     [
+      1,
+      "Lead",
+      2.669879
+     ],
+     [
+      300,
+      "Barrel",
+      2.669794
+     ]
+    ],
+    "missing": []
+   }
+  },
+  {
+   "kind": "known-bad must FAIL",
+   "check": "KNOWN-BAD proof frame inside the pencil drawing span",
+   "ok": true,
+   "evidence": {
+    "proof_frames_inside_rig_span": [
+     560
+    ],
+    "span": [
+     531,
+     623
+    ]
+   }
+  },
+  {
+   "kind": "known-bad must FAIL",
+   "check": "KNOWN-BAD pencil reference from hybrid layout",
+   "ok": true,
+   "evidence": {
+    "frames": [
+     700,
+     1016,
+     1100
+    ],
+    "worst": 2.080761026226044,
+    "tol": 2e-05
+   }
+  },
+  {
+   "kind": "known-bad must FAIL",
+   "check": "KNOWN-BAD 01:01 dash \"6 at f674/f678\" for both strokes",
+   "ok": true,
+   "evidence": {
+    "compared": 10,
+    "bad": [
+     [
+      " Alternative 2 \u2022 dashed stroke",
+      674,
+      6,
+      4
+     ]
+    ]
+   }
+  },
+  {
+   "kind": "known-bad must FAIL",
+   "check": "KNOWN-BAD dash mirror without the 1e-6 cutoff",
+   "ok": true,
+   "evidence": {
+    "expectation_raised": "('mirror disagrees with FIX1', 'B005 | Alternative 1 \u2022 dashed stroke', 663, 1, 0.0)"
+   }
+  },
+  {
+   "kind": "known-bad must FAIL",
+   "check": "KNOWN-BAD 01:05 hide listing without the camera rails",
+   "ok": true,
+   "evidence": {
+    "keyed": 42,
+    "helpers": [
+     "Camera rig | aim rail",
+     "Camera rig | camera rail"
+    ],
+    "bad": [
+     [
+      "listing",
+      1,
+      [
+       "Camera rig | aim rail",
+       "Camera rig | camera rail"
+      ],
+      []
+     ],
+     [
+      "listing",
+      211,
+      [
+       "Camera rig | aim rail",
+       "Camera rig | camera rail"
+      ],
+      []
+     ],
+     [
+      "listing",
+      232,
+      [
+       "Camera rig | aim rail",
+       "Camera rig | camera rail"
+      ],
+      []
+     ],
+     [
+      "listing",
+      510,
+      [
+       "Camera rig | aim rail",
+       "Camera rig | camera rail"
+      ],
+      []
+     ],
+     [
+      "listing",
+      985,
+      [
+       "Camera rig | aim rail",
+       "Camera rig | camera rail"
+      ],
+      []
+     ],
+     [
+      "listing",
+      1113,
+      [
+       "Camera rig | aim rail",
+       "Camera rig | camera rail"
+      ],
+      []
+     ],
+     [
+      "listing",
+      1356,
+      [
+       "Camera rig | aim rail",
+       "Camera rig | camera rail"
+      ],
+      []
+     ]
+    ],
+    "n_bad": 7
+   }
+  },
+  {
+   "kind": "known-bad must FAIL",
+   "check": "KNOWN-BAD camera rig end moved 0.02 u",
+   "ok": true,
+   "evidence": {
+    "worst_px": 1.5083102003267186,
+    "frame": 1356,
+    "tol": 0.05
+   }
+  }
+ ]
+}

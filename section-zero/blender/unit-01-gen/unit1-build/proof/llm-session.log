@@ -1,0 +1,20 @@
+6652184974fdee97953b94b733746c4ea73eb930198c0791ff9cac70bb30d130  kit/workshop_set.blend
+6652184974fdee97953b94b733746c4ea73eb930198c0791ff9cac70bb30d130  kit/assets/backup/workshop_set.pre-llm-20261225.blend
+Info: Saved "workshop_set.blend"
+SET REMOVE LLM OK objects 676
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/home/hatch/workspace/projects/section-zero-blender/kit/workshop_set.blend"
+
+Blender quit
+SET DUMP OK unit1-build/proof/dump-set-after-llm.json 676 objects 1 frames
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/home/hatch/workspace/projects/section-zero-blender/kit/workshop_set.blend"
+
+Blender quit
+{
+ "n_fails": 0,
+ "fails": []
+}
+SET REMOVE LLM COMPARE PASS
+SETS SPEC LLM OK: unit_local B001_llm, material_params 6
+U1 LLM SESSION DONE

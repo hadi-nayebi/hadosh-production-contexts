@@ -1,0 +1,53 @@
+{
+ "job": "U1-SET-LOOKMASK",
+ "time": "2026-12-25 00:3x EST",
+ "images": [
+  "kit/workshop-set-link.png",
+  "kit/workshop-set-source.png"
+ ],
+ "limits": {
+  "mean_max": 1.5,
+  "p99_max": 12,
+  "big_pct_max": 0.5,
+  "big_level": 24
+ },
+ "unmasked": {
+  "mean": 0.381494140625,
+  "p99": 2.0,
+  "big_pct": 0.6866319444444445,
+  "ok": false
+ },
+ "over_limit_pixels": 6328,
+ "over_limit_in_sign_text_box": 6327,
+ "over_limit_outside": [
+  [
+   256,
+   312,
+   35
+  ]
+ ],
+ "sign_text_pixel_extent": [
+  484,
+  182,
+  795,
+  222
+ ],
+ "sign_origin_projected_px": [
+  639.4,
+  200.2
+ ],
+ "pixel_box_used": [
+  476,
+  174,
+  804,
+  231
+ ],
+ "box_area_pct": 2.0286458333333335,
+ "masked": {
+  "mean": 0.008056227461612752,
+  "p99": 0.0,
+  "big_pct": 0.0001107537456916793,
+  "ok": true
+ },
+ "note": "Pure-python check on the 00:28 check_set renders. In-Blender check_set now derives the box from the linked sign bound box (+8 px); first real run must show its box contains sign_text_pixel_extent."
+}

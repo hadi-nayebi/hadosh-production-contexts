@@ -1,0 +1,286 @@
+{
+ "job": "U1-DICT-LIB",
+ "src": "unit1-final/Atelier-Ravi-FIX1.blend",
+ "out": "kit/assets/dictionary.blend",
+ "frames": [
+  1,
+  210,
+  211,
+  212,
+  216,
+  218,
+  219,
+  220,
+  225,
+  227,
+  228,
+  229,
+  230,
+  231,
+  232,
+  233,
+  236,
+  240,
+  241,
+  242,
+  245,
+  248,
+  249,
+  250,
+  300,
+  700,
+  1016,
+  1100,
+  1135,
+  1136,
+  1137,
+  1142,
+  1150,
+  1155,
+  1160,
+  1167,
+  1168,
+  1169,
+  1356
+ ],
+ "truth_vs_dump_worst_mw": 4.99534607012464e-07,
+ "verify_worst": {
+  "mw": 4.172325134277344e-07,
+  "sk": 3.5762786865234375e-07,
+  "co": 2.384185791015625e-07,
+  "dump_mw": 4.99534607012464e-07
+ },
+ "geo_hash_flips_vs_dump": [
+  [
+   "B002 | turning leaf 2",
+   230
+  ],
+  [
+   "B002 | turning leaf 2",
+   236
+  ]
+ ],
+ "rest_vs_fix1_1356": 0.0,
+ "rest_vs_set": 4.99534607012464e-07,
+ "drivers": 42,
+ "moving_channels": 42,
+ "dead_channels": [
+  [
+   "B008 | closing hinge",
+   "rotation_euler",
+   0,
+   0.0
+  ],
+  [
+   "B008 | closing hinge",
+   "rotation_euler",
+   2,
+   0.0
+  ],
+  [
+   "Binding | spine",
+   "scale",
+   0,
+   1.0
+  ],
+  [
+   "Binding | spine",
+   "scale",
+   1,
+   1.0
+  ]
+ ],
+ "hide_drivers": [],
+ "hide_keyed_in_shot": [
+  "B002 | turning leaf 1",
+  "B002 | turning leaf 2",
+  "B002 | turning leaf 3"
+ ],
+ "hide_driver_probe": [
+  {
+   "frame": 1,
+   "B002 | turning leaf 1": {
+    "p": 0.0,
+    "curve": 0.0,
+    "driver_valid": true,
+    "eval": false,
+    "orig": false,
+    "eval_after_view_layer_update": false
+   },
+   "B002 | turning leaf 2": {
+    "p": 0.0,
+    "curve": 0.0,
+    "driver_valid": true,
+    "eval": false,
+    "orig": false,
+    "eval_after_view_layer_update": false
+   },
+   "B002 | turning leaf 3": {
+    "p": 0.0,
+    "curve": 0.0,
+    "driver_valid": true,
+    "eval": false,
+    "orig": false,
+    "eval_after_view_layer_update": false
+   }
+  },
+  {
+   "frame": 210,
+   "B002 | turning leaf 1": {
+    "p": 0.0,
+    "curve": 0.0,
+    "driver_valid": true,
+    "eval": false,
+    "orig": false,
+    "eval_after_view_layer_update": false
+   },
+   "B002 | turning leaf 2": {
+    "p": 0.0,
+    "curve": 0.0,
+    "driver_valid": true,
+    "eval": false,
+    "orig": false,
+    "eval_after_view_layer_update": false
+   },
+   "B002 | turning leaf 3": {
+    "p": 0.0,
+    "curve": 0.0,
+    "driver_valid": true,
+    "eval": false,
+    "orig": false,
+    "eval_after_view_layer_update": false
+   }
+  },
+  {
+   "frame": 215,
+   "B002 | turning leaf 1": {
+    "p": 0.190476,
+    "curve": 0.0,
+    "driver_valid": true,
+    "eval": false,
+    "orig": false,
+    "eval_after_view_layer_update": false
+   },
+   "B002 | turning leaf 2": {
+    "p": 0.0,
+    "curve": 0.0,
+    "driver_valid": true,
+    "eval": false,
+    "orig": false,
+    "eval_after_view_layer_update": false
+   },
+   "B002 | turning leaf 3": {
+    "p": 0.0,
+    "curve": 0.0,
+    "driver_valid": true,
+    "eval": false,
+    "orig": false,
+    "eval_after_view_layer_update": false
+   }
+  },
+  {
+   "frame": 240,
+   "B002 | turning leaf 1": {
+    "p": 1.0,
+    "curve": 1.0,
+    "driver_valid": true,
+    "eval": true,
+    "orig": true,
+    "eval_after_view_layer_update": true
+   },
+   "B002 | turning leaf 2": {
+    "p": 0.954545,
+    "curve": 0.0,
+    "driver_valid": true,
+    "eval": false,
+    "orig": false,
+    "eval_after_view_layer_update": false
+   },
+   "B002 | turning leaf 3": {
+    "p": 0.571429,
+    "curve": 0.0,
+    "driver_valid": true,
+    "eval": false,
+    "orig": false,
+    "eval_after_view_layer_update": false
+   }
+  },
+  {
+   "frame": 300,
+   "B002 | turning leaf 1": {
+    "p": 1.0,
+    "curve": 1.0,
+    "driver_valid": true,
+    "eval": true,
+    "orig": true,
+    "eval_after_view_layer_update": true
+   },
+   "B002 | turning leaf 2": {
+    "p": 1.0,
+    "curve": 1.0,
+    "driver_valid": true,
+    "eval": true,
+    "orig": true,
+    "eval_after_view_layer_update": true
+   },
+   "B002 | turning leaf 3": {
+    "p": 1.0,
+    "curve": 1.0,
+    "driver_valid": true,
+    "eval": true,
+    "orig": true,
+    "eval_after_view_layer_update": true
+   }
+  },
+  {
+   "frame": 1356,
+   "B002 | turning leaf 1": {
+    "p": 1.0,
+    "curve": 1.0,
+    "driver_valid": true,
+    "eval": true,
+    "orig": true,
+    "eval_after_view_layer_update": true
+   },
+   "B002 | turning leaf 2": {
+    "p": 1.0,
+    "curve": 1.0,
+    "driver_valid": true,
+    "eval": true,
+    "orig": true,
+    "eval_after_view_layer_update": true
+   },
+   "B002 | turning leaf 3": {
+    "p": 1.0,
+    "curve": 1.0,
+    "driver_valid": true,
+    "eval": true,
+    "orig": true,
+    "eval_after_view_layer_update": true
+   }
+  }
+ ],
+ "fonts": {
+  "Bfont Regular": "<builtin>"
+ },
+ "objects": 40,
+ "materials": [
+  "Binding | foil",
+  "Binding | oxblood",
+  "Binding | ribbon",
+  "Binding | wine shadows",
+  "Dictionary | endpaper",
+  "Dictionary | gutter",
+  "Dictionary | ivory paper",
+  "Dictionary | page edge 0",
+  "Dictionary | page edge 1",
+  "Dictionary | page edge 2",
+  "Dictionary | page edge 3",
+  "Dictionary | printed entry",
+  "Dictionary | printed line",
+  "Dictionary | rubric",
+  "Dictionary | warm paper"
+ ],
+ "fails": [],
+ "result": "PASS"
+}
