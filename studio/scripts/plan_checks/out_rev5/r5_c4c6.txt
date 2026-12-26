@@ -1,0 +1,48 @@
+== word size at the windows: line height 0.489 m = 86.9 px; em 67.9 px (>= 63) ==
+  'Quay Diner'           368 px wide (opening 2.8 m = 498 px)
+  '400 m'                202 px wide (opening 2.8 m = 498 px)
+  'Running late.'        427 px wide (opening 2.8 m = 498 px)
+  '12-month lease'       487 px wide (opening 2.8 m = 498 px)
+  "60 days' notice"      478 px wide (opening 2.8 m = 498 px)
+  'I arrive'             235 px wide (opening 2.8 m = 498 px)
+  'on Tuesday.'          383 px wide (opening 2.8 m = 498 px)
+  'Llego el martes.'     478 px (handwriting face, recognition)
+
+== C4: down beside the first rain to her window ==
+ease-out from 41.95; arrives 43.40; peak rate vs nearest 1.400/s at 39.22 (cap 1.40); peak speed 634 m/s
+   900 m at 36.44  (x 2822)
+   600 m at 37.79  (x 2285)
+   450 m at 39.02  (x 2036)
+   300 m at 39.43  (x 1893)
+   150 m at 39.99  (x 1770)
+    70 m at 40.72  (x 1704)
+    40 m at 41.52  (x 1679)
+    30 m at 42.05  (x 1671)
+    25 m at 42.35  (x 1667)
+  leg 1 ends (450 m) at 39.02 (the plan keys the pitch peak at 39.1)
+  zoom 24 -> 45 mm over (36.0, 41.6): worst (zoom rate - camera rate) -0.000 (<= 0 passes)
+  K5 (0:41.3): x 1683, z 45 m, pitch 5.7, focal 45.0 mm
+
+== C5: along the top floor, two rooms in frame ==
+  speed 0.67-1.67 m/s (text cap 300 px/s = 1.69 m/s)
+  room 1 (hero) "Quay Diner / 400 m"                  44.2- 45.7: drift <= 266 px/s, worst edge  821 px (864) pass
+  room 2 "Running late."                              47.0- 48.2: drift <= 296 px/s, worst edge  760 px (864) pass
+  room 3 "12-month lease / 60 days' notice"           48.5- 50.0: drift <= 287 px/s, worst edge  454 px (864) pass
+  room 4 "Llego el martes." (recognition text)        50.0- 50.8: drift <= 231 px/s, worst edge  826 px (864) pass
+  room 4 "I arrive / on Tuesday." (C6 lifting from 52.5)  52.2- 53.5: drift <= 133 px/s, worst edge  384 px (864) pass
+  all reads pass: True; frame at 0:45.25 (K6): hero centre -522 px, room 2 +278 px
+
+== C6: the rise from her floor ==
+  taper from 54.94; 255 m at 61.0; peak rate vs nearest 0.630/s at 54.06 (cap 0.7)
+   t=53.45 z   22.9 m, rising   1.4 m/s, rate 0.107/s
+   t=53.66 z   23.3 m, rising   2.9 m/s, rate 0.218/s
+   t=54.50 z   30.2 m, rising  13.2 m/s, rate 0.630/s
+   t=55.71 z   62.7 m, rising  38.2 m/s, rate 0.310/s
+   t=56.37 z   92.4 m, rising  52.2 m/s, rate 0.377/s
+   t=57.50 z  160.8 m, rising  64.1 m/s, rate 0.398/s
+   t=58.70 z  226.6 m, rising  39.7 m/s, rate 0.168/s
+   t=59.44 z  247.5 m, rising  17.0 m/s, rate 0.044/s
+   t=60.00 z  253.5 m, rising   5.4 m/s, rate 0.012/s
+   t=60.80 z  255.0 m, rising   0.1 m/s, rate 0.000/s
+  carries C5 north to rest at y 13.16 m by 54.0; retreat east 215.8 m over (55.4, 59.8)
+  yaw 0 -> 18.0 deg south over (58.7, 63.0): peak 7.85 deg/s (cap 8)

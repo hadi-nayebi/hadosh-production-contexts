@@ -1,0 +1,46 @@
+line  time             min p3   mean p3  longest run under 3 %
+  1  0:01.73-0:02.47     8.4 %    18.8 %    0.0 s   Did you know?
+  2  0:02.97-0:06.10    40.5 %    41.7 %    0.0 s   Three point two quadrillion tokens are proce
+  3  0:06.68-0:08.67    41.7 %    43.0 %    0.0 s   A token is a word, or a piece of one.
+  4  0:09.19-0:12.46    43.1 %    61.0 %    0.0 s   And that number is Google alone, by Google's
+  5  0:13.08-0:16.78     1.1 %    35.7 %    0.7 s   Its monthly processing grew by more than thr
+  6  0:17.38-0:19.25     1.1 %     6.1 %    0.3 s   To understand the scale, consider this:
+  7  0:19.85-0:24.28     2.4 %     6.3 %    0.3 s   the usable public text written by people is 
+  8  0:24.86-0:26.92     1.1 %    10.9 %    1.3 s   That's about a tenth of Google's monthly vol
+  9  0:27.44-0:28.44     3.6 %     8.6 %    0.0 s   Let me say that again.
+ 10  0:29.24-0:35.65     3.1 %     8.9 %    0.0 s   Every month, Google alone processes more tha
+ 11  0:36.21-0:38.60    60.0 %    60.0 %    0.0 s   The same words, passing through again and ag
+ 12  0:39.48-0:40.46    60.0 %    60.7 %    0.0 s   And here is what it does:
+ 13  0:41.07-0:42.49    61.2 %    62.2 %    0.0 s   every token of it goes to work.
+ 14  0:43.11-0:44.98    38.1 %    39.1 %    0.0 s   A search comes back as a written answer.
+ 15  0:45.58-0:46.73    38.1 %    38.1 %    0.0 s   A voice becomes text;
+ 16  0:47.15-0:48.80    38.1 %    38.1 %    0.0 s   a long document, a summary.
+ 17  0:49.36-0:51.84    38.1 %    38.1 %    0.0 s   Words written in one language are read in an
+ 18  0:52.34-0:53.32    13.9 %    25.6 %    0.0 s   And it all adds up:
+ 19  0:53.66-0:55.71    13.9 %    57.1 %    0.0 s   millions of hours of speech become text.
+ 20  0:56.37-0:58.72    58.1 %    58.6 %    0.0 s   Billions of searches are answered in written
+ 21  0:59.44-1:00.82    11.3 %    46.5 %    0.0 s   One stream does all of this.
+ 22  1:01.38-1:07.01    36.0 %    39.9 %    0.0 s   If the electron stream was a general form of
+ 23  1:07.61-1:12.56    60.0 %    61.5 %    0.0 s   And so humanity, with its machines, is now p
+ 24  1:13.03-1:13.64    61.6 %    61.6 %    0.0 s   Think about it.
+ 25  1:14.39-1:23.61    45.0 %    56.3 %    0.0 s   If the industrial revolution multiplied huma
+ 26  1:24.47-1:25.68    64.0 %    66.7 %    0.0 s   What set this in motion?
+ 27  1:26.28-1:28.77    64.0 %    64.0 %    0.0 s   The trail leads back to a paper from twenty 
+ 28  1:29.39-1:30.69    10.9 %    52.8 %    0.0 s   Attention Is All You Need.
+ 29  1:31.24-1:37.51    10.9 %    46.0 %    0.0 s   By then, building AI models that could under
+ 30  1:38.07-1:41.92    18.0 %    19.6 %    0.0 s   And learning to predict the next word offere
+ 31  1:42.50-1:45.52    19.6 %    19.6 %    0.0 s   So a team at Google built a new architecture
+ 32  1:46.10-1:50.82    18.0 %    19.6 %    0.0 s   It could learn which earlier words mattered,
+ 33  1:51.34-1:56.27    18.0 %    39.9 %    0.0 s   The Transformer was born: a model of languag
+ 34  1:56.84-1:59.56    61.4 %    63.0 %    0.0 s   Today, it is the tee in Chat G P T.
+ 35  2:00.41-2:03.92    61.4 %    64.0 %    0.0 s   In this series, we will learn how one abilit
+ 36  2:04.56-2:08.05    46.2 %    64.5 %    0.0 s   how predicting the next word became agentic 
+ 37  2:08.64-2:14.00    11.0 %    57.9 %    0.0 s   We will trace how it matured from twenty sev
+ 38  2:14.40-2:16.26    11.0 %    13.0 %    0.0 s   how to use it, and how to live through it.
+ 39  2:16.75-2:18.32    12.0 %    21.0 %    0.0 s   And we'll begin with a simple question:
+ 40  2:18.72-2:22.39    12.0 %    26.4 %    0.0 s   how could a computer turn a word into number
+
+all stretches under 3 % longer than 0.5 s, whole film: 0:13.6 (0.7 s), 0:16.8 (0.6 s), 0:24.3 (1.6 s)
+longest: 1.6 s (the gate fails any over 2.0 s)
+
+calibration, revision 4 line 8 (drift 9 px/s, a 6 px tidemark): 1.6 % (measured under 2 %)

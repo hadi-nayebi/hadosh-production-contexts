@@ -1,0 +1,44 @@
+== C12 inside and through the reveal ==
+ backs 2.5 m to the inner face over 111.5-113.5 (peak about 2.3 m/s; the north wall 3.7 m away in frame: 0.62/s, cap 1.4); the reveal 113.5-114.5 at <= 0.3 m/s
+
+== C12-C13 outside, from 114.5: ease from 118.37; peak rate vs nearest 1.383/s at 119.43 (tracking cap 1.4 while the window is centred, to about 125); peak speed 1230 m/s
+ zoom 65 -> 28 (114.5-117.5) minus the pull-back rate (max) -0.118 (<= 0 passes); 28 -> 24 over 121.0-124.0 rides it too
+ pitch rate peak 6.96 deg/s (cap 10)
+ t        dist     x        z     pitch  f    window px  seed px   plant px (x, stack top y)
+  116.84      2.8   -697.2     8.7   -4.0  29.8      111      802    out of frame
+  117.50      5.8   -694.2     8.7   -4.0  28.0      102      751    out of frame
+  118.00     10.1   -689.9     8.7   -4.0  28.0       93      742    out of frame
+  119.00     30.4   -669.6    12.6   -4.0  28.0      -91      546    out of frame
+  119.56     56.4   -643.6    30.8   -4.7  28.0     -450      163    out of frame
+  120.41    144.2   -555.8    75.9   -9.6  28.0     -413      181    out of frame
+  121.00    271.6   -428.4   135.3  -12.5  28.0     -332      259    out of frame
+  122.00    721.3     21.3   345.0  -13.0  27.1     -307      264    out of frame
+  123.00   1579.2    879.2   745.1  -11.1  24.8     -327      136    out of frame
+  123.92   2583.0   1883.0   999.7   -5.3  24.0     -358      -77      -645,  -518
+  124.56   3177.7   2477.7  1000.0   -1.6  24.0     -360     -124      -485,  -441
+  125.00   3453.6   2753.6  1000.0   -0.3  24.0     -360     -141      -434,  -420
+  125.50   3625.9   2925.9  1000.0    0.0  24.0     -350     -141      -406,  -400
+  125.99   3699.1   2999.1  1000.0    0.0  24.0     -343     -138      -395,  -389
+ the power station is in frame from 123.40833333334042; least screen distance between its stack tops and the seed 468 px at 125.99166666667581 (the seed is a film from 600 m on)
+ the seed reaches the deck height (600 m) at 122.83, camera 1409 m out
+
+== the swell seen side-on from line 5's vantage ==
+ camera at 125.5: x 2926, z 1000 m (1076 m off the cliff line), pitch 0, 24 mm; the wall top at full height 20.4 deg, base 20.4 deg (title-safe 20.8): the swell 125.3-127.6 is wholly in frame while the top stays under 1,000 m + 0.38 x the distance (checked after C14)
+
+== C14: down to her block, then the push to her window ==
+ C14 127.0-134.39: peak rate vs nearest 1.281/s (cap 1.31); ease-out from 133.29
+    900 m at 128.04 (x 2822)
+    600 m at 129.39 (x 2285)
+    450 m at 130.45 (x 2036)
+    300 m at 130.77 (x 1895)
+    150 m at 131.33 (x 1772)
+     60 m at 132.25 (x 1697)
+     30 m at 133.39 (x 1672)
+ zoom 24 -> 35 mm over 128.5-133.5 minus the camera rate (max) -0.473 (<= 0 passes)
+ the swell (125.3, 127.6): the wall top and base inside action-safe (93 %: 21.42 deg) throughout: worst -0.06 deg (<= 0 passes)
+ push 15 -> 13.2 m (134.4-136.26) -> 8 m (138.6): peak 0.360/s (axial cap 0.7); never stops before 138.6
+ line 39 "Meet me by the river / at six.": line height 114 px at 8 m (em 89); em >= 63 from 137.11; read 137.11-139.66 (2.55 s for 7 words: 2.10 needed); first line 884 px wide at 8 m
+ line 38 at 134.4: 15.0 m, frame 15.43 m wide (title-safe 13.89; the three windows span 11.8 m); seated figure 112 px, standing 212 px; push 32 px/s at the frame edge
+ line 38 at 135.3: 14.3 m, frame 14.74 m wide (title-safe 13.27; the three windows span 11.8 m); seated figure 117 px, standing 221 px; push 71 px/s at the frame edge
+ line 38 at 136.26: 13.2 m, frame 13.58 m wide (title-safe 12.22; the three windows span 11.8 m); seated figure 127 px, standing 240 px; push 87 px/s at the frame edge
+ line 40 "river": line height 114 px at 22 m and 8 m; the camera keeps it at that size as it rises (em 89)

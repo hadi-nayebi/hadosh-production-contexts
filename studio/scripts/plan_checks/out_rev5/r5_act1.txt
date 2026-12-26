@@ -1,0 +1,48 @@
+== the hero line against the deck underside (no visible end) ==
+ camera at   22 m: the afterglow band (under the far west edge) reaches 1.24 deg up
+ camera at   40 m: the afterglow band (under the far west edge) reaches 1.20 deg up
+ camera at  200 m: the afterglow band (under the far west edge) reaches 0.86 deg up
+ camera at  432 m: the afterglow band (under the far west edge) reaches 0.36 deg up
+ line centre 7.8 deg up; glyph bottom 6.8 deg up (x-height to baseline): always above the band, so the line is backed by the shaded underside (luminance <= 0.13)
+
+== C2-C3: the wall seen side-on from mid-deck height (no yaw) ==
+ t= 13.1:   1100 m out; top 19.98 deg, base 19.98 deg (title-safe 20.79); wall  931 px; pull-back 2.24 m/s = 0.0020/s; the face moves  0.9 px/s at the top edge
+ t= 20.0:   1115 m out; top 19.73 deg, base 19.73 deg (title-safe 20.79); wall  918 px; pull-back 2.24 m/s = 0.0020/s; the face moves  0.9 px/s at the top edge
+ t= 28.0:   1133 m out; top 19.44 deg, base 19.44 deg (title-safe 20.79); wall  903 px; pull-back 2.24 m/s = 0.0020/s; the face moves  0.9 px/s at the top edge
+ t= 35.4:   1150 m out; top 19.18 deg, base 19.18 deg (title-safe 20.79); wall  890 px; pull-back 2.24 m/s = 0.0019/s; the face moves  0.9 px/s at the top edge
+ peak rate 0.0020/s (cap 0.7); speed never zero inside C3: min 2.24 m/s (C2 eases into it at 13.1; C4 begins its descent before the east speed reaches zero)
+
+== the strip: font size and the row ==
+ at 1100 m, 24 mm: em 67.5 px (>= 63), row 87 px, wall 931 px
+ at 1150 m, 24 mm: em 64.6 px (>= 63), row 83 px, wall 890 px
+  a novel (Moby-Dick, 1851)                    6.5 em =   379 m =   441 px at the wide
+  an encyclopedia line                        14.0 em =   810 m =   943 px at the wide
+  a news headline                             19.9 em =  1155 m =  1344 px at the wide
+  a forum post                                12.1 em =   704 m =   819 px at the wide
+  a recipe                                     9.5 em =   551 m =   641 px at the wide
+  code                                        11.4 em =   661 m =   769 px at the wide
+  Arabic: "knowledge is light" (a proverb)     4.0 em =   230 m =   268 px at the wide
+  Chinese: the Analects 1.1                    5.0 em =   290 m =   337 px at the wide
+  Devanagari: "truth alone triumphs"           5.8 em =   337 m =   392 px at the wide
+  Cyrillic: War and Peace                      5.3 em =   306 m =   356 px at the wide
+  Greek: "know thyself"                        6.3 em =   365 m =   424 px at the wide
+ one repeat of the strip (11 snippets, 1.5 em gaps): 116 em = 6.75 km along the face (7849 px at the wide; the frame shows 1.65 km)
+
+== the copy front ==
+ t=28.11:  0.00 rows, 1.60 rows/s =  134 px/s
+ t=28.40:  0.47 rows, 1.63 rows/s =  136 px/s
+ t=28.90:  1.32 rows, 1.78 rows/s =  149 px/s
+ t=29.24:  1.95 rows, 1.93 rows/s =  161 px/s
+ t=30.00:  3.53 rows, 2.23 rows/s =  186 px/s
+ t=32.04:  8.17 rows, 1.99 rows/s =  166 px/s
+ t=33.50: 10.26 rows, 0.80 rows/s =   66 px/s
+ t=34.00: 10.55 rows, 0.38 rows/s =   32 px/s
+ t=34.50: 10.66 rows, 0.09 rows/s =    7 px/s
+ t=34.90: 10.67 rows, -0.00 rows/s =   -0 px/s
+ monotonic: True; never overshoots: True; first row complete at 28.72; row 10 at 33.23
+
+== the tidemark glint (line 8) ==
+ the glint crosses the 1725 m of face in frame over 24.95-26.20 s (1380 m/s, 1536 px/s): a visible event on "a tenth" (25.45), and its trail fades by 27.3
+
+== the shrink and swell (line 5) ==
+ shrink 12.65-13.55 (0.90 s, after line 4 ends at 12.46); the 2024 film alone 13.55-14.21 (0.66 s, its glint travelling along it); swell 14.21-16.71 on "grew" (2.5 s). Film core 2.8 px, glow to 12 px

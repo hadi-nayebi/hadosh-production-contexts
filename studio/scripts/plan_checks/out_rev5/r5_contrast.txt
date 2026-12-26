@@ -1,0 +1,16 @@
+hero line and "river" (cream):
+  on the shaded underside #8A5A14 (luminance 0.128): 4.77:1 (>= 4.5 passes)
+  the underside with the mist pass capped at luminance 0.13 toward the horizon: 4.71:1
+  on peach afterglow #F2B48C (revision 4 risk; now only a band under 1.3 deg, 5.5 deg below the glyphs): 1.45:1 (never behind text)
+  on lavender sky #A79BC8: 2.08:1 (never behind text)
+  on the opening block's shaded facade (luminance <= 0.12 in the style frames): 4.99:1
+room answers (cream) in the window openings: the room behind the text zone is held at luminance <= 0.12
+  4.99:1
+the strip: ink #3A2E26 on paper-light (cream at 60 %) over the honey-lit face: background 0.663: 8.92:1
+  the tidemark, deep honey-brown #8A5A14 on that paper-light: 4.01:1 (graphic, 3:1 passes); the glint warm-white #FFF4E0 is the brightest pixel in frame while it runs
+capsule glyph                                 on honey core            6.38:1
+marker                                        on board #F2F0EA        11.53:1
+"cup"                                         on board #F2F0EA         5.19:1
+attention arcs #B9772A                        on board                 3.21:1
+paper title (Times Bold, near black #1A1A1A)  on lamp-lit paper #F4EEE2 15.06:1
+the words an attention arc lands on brighten from ink to deep honey #8A5A14 on the board: 5.19:1 (still >= 4.5)

@@ -1,0 +1,28 @@
+C10 79.20-91.00; peak rate vs nearest 1.400/s (cap 1.4)
+the deck intact to 83.61 ("power" ends 83.61): rewind starts +0.00 s after it
+  camera at  5000 m at  81.67 (x +4.29 km; inside the break: False)
+  camera at  2000 m at  83.25 (x +1.29 km; inside the break: False)
+  camera at  1400 m at  83.98 (x +0.69 km; inside the break: True)
+  camera at  1000 m at  84.26 (x +0.29 km; inside the break: True)
+  camera at   600 m at  84.68 (x -0.11 km; inside the break: True)
+  camera at   300 m at  85.21 (x -0.41 km; inside the break: False)
+  camera at   120 m at  85.92 (x -0.59 km; inside the break: False)
+  least height over the deck top outside the break 242 m at 83.91 (the camera never enters the deck)
+  title em 64.7 px at 0.48 m; em >= 63 px from 90.65 ("Need" 90.53-90.69); width 1011 px
+  window outer face 89.80, inner face 90.09; the south window fills the frame from 88.73
+  pitch -25 -> -45 over (79.7, 83.7): peak 9.38 deg/s
+  zoom 24 -> 135 mm riding the descent from 82.2 (0.97 of its rate): reaches 135 mm at 84.83; peak 1.254/s; worst (zoom - camera rate) -0.007 (<= 0 passes)
+  the window within 5 px of centre from 83.32
+  what the camera sees during the rewind and lines 26-27 (looking 45 deg down, west):
+   t= 83.61: z  1796.9 m, x +1.088 km, f  37.7 mm, frame at the window  2416.7 m wide; deck top 1400.0 m
+   t= 83.90: z  1528.6 m, x +0.820 km, f  44.1 mm, frame at the window  1755.4 m wide; deck top 1280.3 m
+   t= 84.20: z  1070.1 m, x +0.361 km, f  62.5 mm, frame at the window   865.9 m wide; deck top  869.5 m
+   t= 84.47: z   772.1 m, x +0.063 km, f  86.3 mm, frame at the window   450.8 m wide; deck top  619.9 m
+   t= 84.80: z   507.7 m, x -0.201 km, f 129.8 mm, frame at the window   196.1 m wide; deck top  602.4 m
+   t= 85.00: z   393.1 m, x -0.316 km, f 135.0 mm, frame at the window   145.3 m wide; deck top  602.4 m
+   t= 85.40: z   233.2 m, x -0.475 km, f 135.0 mm, frame at the window    85.0 m wide; deck top  602.4 m
+   t= 85.68: z   161.1 m, x -0.548 km, f 135.0 mm, frame at the window    57.8 m wide; deck top  602.4 m
+   t= 86.28: z    75.3 m, x -0.633 km, f 135.0 mm, frame at the window    25.5 m wide; deck top  602.4 m
+   t= 87.00: z    34.1 m, x -0.675 km, f 135.0 mm, frame at the window     9.9 m wide; deck top  602.4 m
+   t= 88.00: z    15.5 m, x -0.693 km, f 135.0 mm, frame at the window     2.9 m wide; deck top  602.4 m
+   t= 88.77: z    11.1 m, x -0.698 km, f 135.0 mm, frame at the window     1.3 m wide; deck top  602.4 m

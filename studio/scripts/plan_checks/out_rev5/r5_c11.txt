@@ -1,0 +1,24 @@
+tilt 92.15-97.00: -45 -> -4.0 deg; peak 10.00 deg/s; image speed at centre <= 700 px/s (cap 700)
+  t= 92.15: pitch  -45.0, f 135.0 mm, eye 1.09 m above the floor, centre on the desk/page                            English in title-safe: False; its em 102.3 px
+  t= 92.60: pitch  -43.9, f 132.1 mm, eye 1.12 m above the floor, centre on the desk/page                            English in title-safe: False; its em 100.2 px
+  t= 93.00: pitch  -41.5, f 120.6 mm, eye 1.24 m above the floor, centre on the desk/page                            English in title-safe: False; its em  91.4 px
+  t= 93.40: pitch  -38.8, f 102.8 mm, eye 1.42 m above the floor, centre on the desk/page                            English in title-safe: False; its em  77.9 px
+  t= 93.80: pitch  -35.6, f  85.3 mm, eye 1.60 m above the floor, centre on the desk/page                            English in title-safe: False; its em  64.7 px
+  t= 94.06: pitch  -33.2, f  76.4 mm, eye 1.69 m above the floor, centre on the reading table and its dictionaries   English in title-safe: False; its em  58.0 px
+  t= 94.40: pitch  -29.8, f  68.8 mm, eye 1.74 m above the floor, centre on the reading table and its dictionaries   English in title-safe: False; its em  53.1 px
+  t= 94.88: pitch  -25.0, f  65.1 mm, eye 1.75 m above the floor, centre on the reading table and its dictionaries   English in title-safe: False; its em  54.1 px
+  t= 95.20: pitch  -21.8, f  65.0 mm, eye 1.75 m above the floor, centre on the reading table and its dictionaries   English in title-safe: False; its em  58.3 px
+  t= 95.40: pitch  -19.8, f  65.0 mm, eye 1.75 m above the floor, centre on the reading table and its dictionaries   English in title-safe: False; its em  61.4 px
+  t= 95.78: pitch  -16.0, f  65.0 mm, eye 1.75 m above the floor, centre on the floor before the board               English in title-safe: False; its em  66.6 px
+  t= 96.20: pitch  -11.8, f  65.0 mm, eye 1.75 m above the floor, centre on the floor before the board               English in title-safe: False; its em  69.2 px
+the translations at full recognition size (in title-safe, em >= 63 px) from 96.40, through "had long been a holy grail" (96.19-97.51); they are recognition text (revision 5), so no reading time is owed
+the board enters the frame top at 95.40
+marker em 11 cm at 6.05 m and 65 mm: 63.0 px
+marker em 11 cm at 5.5 m and 65 mm: 69.3 px
+
+the drift north (metres from the south wall), 5.5 m from the board, 65 mm:
+ peak 0.417 m/s = 263 px/s at 102.73; never negative: True; stops at 111.5 where C12 starts backing out
+  the translations (recognition)                   96.4-97.5: camera 1.00->1.05 m; worst edge past title-safe -23.1 cm (<= 0 passes); drift <= 86 px/s
+  "She poured coffee into her ___" and "cup"       98.1-100.6: camera 1.12->1.55 m; worst edge past title-safe -27.1 cm (<= 0 passes); drift <= 189 px/s
+  the diagram (line 31)                            102.5-105.5: camera 2.25->3.32 m; worst edge past title-safe -27.2 cm (<= 0 passes); drift <= 263 px/s
+  the callout sentence, arcs and "cup" (line 32)   106.1-110.8: camera 3.45->3.96 m; worst edge past title-safe -6.1 cm (<= 0 passes); drift <= 126 px/s
