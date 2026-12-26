@@ -1,0 +1,203 @@
+--- origin-grid/fast-bake/origin_grid.before-K1.py	2026-12-24 20:31:24.536401678 +0000
++++ kit/origin_grid.py	2026-12-24 20:32:14.762127968 +0000
+@@ -610,7 +610,7 @@
+     return mathutils.Matrix((d, y, z)).transposed().to_quaternion()
+ 
+ def bake_objects(scene, specs, prefix='Origin grid', rects=None, shaft_floor=None, report=None, heads=None,
+-                 fast=False, progress_every=50):
++                 fast=False, progress_every=50, rect_cache=False):
+     """Build (once) and key the grid objects for every spec in `specs` inside the open scene.
+ 
+     rects:       callable(f, cf) -> [(x0,y0,x1,y1)] label rects, default scene_label_rects
+@@ -624,6 +624,15 @@
+                  rows kept as compact numpy arrays, progress printed every `progress_every` frames.
+                  Same keyed values on every frame frame_start..frame_end (line colour within the existing
+                  .25/255 simplify tolerance). See ORIGIN_GRID.md "Fast bake".
++    rect_cache:  opt-in, fast path only (K1, Dec 24, 2026; default False = J39 fast path unchanged):
++                 (a) default label/head/shaft scans walk a candidate list built ONCE from the scene by
++                 name/type (grid objects excluded) instead of all scene objects every frame; hidden,
++                 zero-alpha and zero-scale candidates are still skipped per frame exactly as before;
++                 (b) label rects, head rects and shaft floor are computed once per frame number and reused
++                 by every spec and by the cap='event' floor sampling (custom callables are memoised by
++                 frame, so they must depend only on the frame); (c) a label/head mask skips any rect whose
++                 screen box is at least PAD+SOFT px from the piece's box (its mask term is exactly 1).
++                 Same keyed values as rect_cache=False. Prints a timing line for rect/floor work.
+     """
+     import bpy, mathutils
+     import numpy as np
+@@ -655,10 +664,12 @@
+     objs[('zhead',)] = _mk(scene, coll, '%s | Z head' % prefix, cone_mesh_data(), .07, mat)
+     tracks = {key: [] for key in objs}
+     reports = report if report is not None else []
++    user_rects, user_heads = rects is not None, heads is not None
+     rects = rects or (lambda f, cf: scene_label_rects(scene, cf, skip_prefix=prefix))
+     heads = heads or (lambda f, cf: scene_head_rects(scene, cf, skip_prefix=prefix))
+     if fast:
+-        _bake_fast(scene, specs, objs, prefix, rects, heads, shaft_floor, reports, progress_every)
++        _bake_fast(scene, specs, objs, prefix, rects, heads, shaft_floor, reports, progress_every,
++                   rect_cache=rect_cache, user_rects=user_rects, user_heads=user_heads)
+         return reports
+     for sp in specs:
+         rep = dict(name=sp.name, appear=sp.appear, peak=sp.peak, leave=sp.leave, edge_on_min=90., masked=0, floor_min=1e9,
+@@ -788,7 +799,7 @@
+     if _Z_KEYS is None: _Z_KEYS = [(sign, j) for sign, j, lo, hi, w in z_dashes(1.)]
+     return _Z_KEYS
+ 
+-def _fast_frame(sp, f, st, origin, ax, ay, az, cf, floor, rr, hh, rep):
++def _fast_frame(sp, f, st, origin, ax, ay, az, cf, floor, rr, hh, rep, label_mask=label_mask, head_mask=head_mask):
+     """One computed frame -> dict of numpy arrays (same maths as the per-frame loop in bake_objects)."""
+     import numpy as np
+     nl = len(LINES)
+@@ -857,9 +868,31 @@
+             zh[0] = (*tip, *q, hl, hl * .4, hl * .4, *zz['rgb'], a); zh_on[0] = True
+     return dict(lp=lp, seg=seg, ring=ring, ring_on=ring_on, z=z, z_on=z_on, zh=zh, zh_on=zh_on, masked=masked)
+ 
+-def _bake_fast(scene, specs, objs, prefix, rects, heads, shaft_floor, reports, progress_every=50):
++def _bake_fast(scene, specs, objs, prefix, rects, heads, shaft_floor, reports, progress_every=50,
++               rect_cache=False, user_rects=True, user_heads=True):
+     import mathutils, time
+     import numpy as np
++    timer = _RectTimer()
++    if rect_cache:
++        idx = _SceneIndex(scene, prefix)
++        rects = timer.memo('label', rects if user_rects else idx.label_rects)
++        heads = timer.memo('head', heads if user_heads else idx.head_rects)
++        if callable(shaft_floor):
++            shaft_floor = timer.memo('floor', lambda f, cf, fn=shaft_floor: fn(f))
++            _sf = shaft_floor; shaft_floor = lambda f: _sf(f, None)
++        elif shaft_floor is None:
++            _sf = timer.memo('floor', lambda f, cf: idx.shaft_floor())
++            shaft_floor = lambda f: _sf(f, None)
++        lm, hm = label_mask_culled, head_mask_culled
++        print('[origin_grid rects] cache on: %d label, %d head, %d shaft candidates of %d scene objects (index %.2f s)'
++              % (len(idx.labels), len(idx.heads), len(idx.shafts), idx.n_scene, idx.build_s), flush=True)
++    else:
++        rects = timer.wrap('label', rects); heads = timer.wrap('head', heads)
++        if callable(shaft_floor):
++            _sf = timer.wrap('floor', lambda f, cf, fn=shaft_floor: fn(f)); shaft_floor = lambda f: _sf(f, None)
++        elif shaft_floor is None:
++            _sf = timer.wrap('floor', lambda f, cf: scene_shaft_floor(scene, skip_prefix=prefix)); shaft_floor = lambda f: _sf(f, None)
++        lm, hm = label_mask, head_mask
+     fs, fe = scene.frame_start, scene.frame_end
+     states = []                       # [f_first, f_last, arrays]; f_last grows while frames are held
+     t_all = time.time()
+@@ -899,7 +932,7 @@
+             if cur is not None and sig == prev_sig and cur[1] == f - 1:
+                 cur[1] = f; rep['frames_held'] += 1; rep['masked'] += prev_masked
+             else:
+-                arrs = _fast_frame(sp, f, st, origin, ax, ay, az, cf, floor, rr, hh, rep)
++                t_fr = time.time(); arrs = _fast_frame(sp, f, st, origin, ax, ay, az, cf, floor, rr, hh, rep, lm, hm); timer.frame_s += time.time() - t_fr
+                 prev_masked = arrs.pop('masked'); rep['masked'] += prev_masked
+                 cur = [f, f, arrs]; states.append(cur); rep['frames_computed'] += 1; computed += 1
+             prev_sig = sig; done += 1
+@@ -915,6 +948,110 @@
+     el = time.time() - t_all
+     print('[origin_grid fast] %s done: %d frames, %d computed, %.0f s (%.2f s/computed frame)'
+           % (prefix, done, computed, el, el / max(computed, 1)), flush=True)
++    print('[origin_grid rects] %s cache=%s: %s; projection+mask work in computed frames %.1f s (%.3f s/computed frame)'
++          % (prefix, 'on' if rect_cache else 'off', timer.summary(), timer.frame_s, timer.frame_s / max(computed, 1)), flush=True)
++    if reports: reports[-1]['rect_timing'] = timer.as_dict(computed)
++
++# ---------------------------------------------------------------- rect cache (opt-in, K1 Dec 24, 2026)
++class _RectTimer:
++    """Seconds and call counts for label/head/floor work; memo() caches by frame number."""
++    def __init__(self):
++        self.t = {}; self.n = {}; self.hit = {}; self.frame_s = 0.
++    def wrap(self, key, fn):
++        import time
++        def g(f, cf):
++            t = time.time(); r = fn(f, cf); self.t[key] = self.t.get(key, 0.) + time.time() - t
++            self.n[key] = self.n.get(key, 0) + 1; return r
++        return g
++    def memo(self, key, fn):
++        cache = {}; inner = self.wrap(key, fn)
++        def g(f, cf):
++            if f in cache: self.hit[key] = self.hit.get(key, 0) + 1; return cache[f]
++            r = cache[f] = inner(f, cf); return r
++        return g
++    def summary(self):
++        return ', '.join('%s %.1f s / %d calls%s' % (k, self.t[k], self.n[k], (' (+%d cache hits)' % self.hit[k]) if self.hit.get(k) else '')
++                         for k in sorted(self.t)) or 'no rect work'
++    def as_dict(self, computed):
++        return dict(seconds={k: round(v, 2) for k, v in self.t.items()}, calls=dict(self.n), cache_hits=dict(self.hit),
++                    frame_work_s=round(self.frame_s, 2), computed=computed)
++
++class _SceneIndex:
++    """Candidate objects for the default label/head/shaft scans, filtered ONCE by name and type
++    (in scene.objects order, grid objects excluded). Per-frame checks (hide_render, alpha, scale)
++    stay in the scan, so results equal scene_label_rects / scene_head_rects / scene_shaft_floor."""
++    def __init__(self, scene, prefix, label_patterns=None, head_patterns=None, shaft_patterns=None):
++        import time
++        t = time.time()
++        lp, hp, sp_ = label_patterns or LABEL_PATTERNS, head_patterns or HEAD_PATTERNS, shaft_patterns or SHAFT_PATTERNS
++        self.labels, self.heads, self.shafts = [], [], []
++        n = 0
++        for o in scene.objects:
++            n += 1
++            nm = o.name
++            if nm.startswith(prefix): continue
++            ty = o.type
++            if ty in {'MESH', 'FONT', 'CURVE'} and any(p in nm for p in lp): self.labels.append(o)
++            if ty == 'MESH' and any(p in nm for p in hp): self.heads.append(o)
++            if ty == 'MESH' and any(p in nm for p in sp_): self.shafts.append(o)
++        self.n_scene = n; self.build_s = time.time() - t
++    def label_rects(self, f, cf):
++        import mathutils
++        rects = []
++        for o in self.labels:
++            if o.hide_render or o.color[3] < .06 or o.matrix_world.to_scale().length < 1e-9: continue
++            pts = [_project(o.matrix_world @ mathutils.Vector(c), cf) for c in o.bound_box]
++            pts = [p for p in pts if p]
++            if not pts: continue
++            xs, ys = [p[0] for p in pts], [p[1] for p in pts]
++            if max(xs) < 0 or min(xs) > cf[5] or max(ys) < 0 or min(ys) > cf[6]: continue
++            rects.append((min(xs), min(ys), max(xs), max(ys)))
++        return rects
++    def head_rects(self, f, cf):
++        import mathutils
++        out = []
++        for o in self.heads:
++            if o.hide_render or o.color[3] < .05 or o.matrix_world.to_scale().length < 1e-9: continue
++            pts = [_project(o.matrix_world @ mathutils.Vector(c), cf) for c in o.bound_box]
++            pts = [p for p in pts if p]
++            if not pts: continue
++            xs, ys, zs = [p[0] for p in pts], [p[1] for p in pts], [p[2] for p in pts]
++            out.append((min(xs), min(ys), max(xs), max(ys), max(zs)))
++        return out
++    def shaft_floor(self, default=.25):
++        vals = []
++        for o in self.shafts:
++            if o.hide_render or o.color[3] < .05 or o.matrix_world.to_scale().length < 1e-9: continue
++            vals.append(lum(o.color[:3]) * o.color[3])
++        return min(vals) if vals else default
++
++def indexed_rect_fns(scene, label_patterns=None, head_patterns=None, shaft_patterns=None, skip_prefix='Origin grid'):
++    """(rects, heads, floor) callables with custom patterns, scanning a candidate list built once.
++    Pass rects/heads to bake_objects(..., rect_cache=True) to get both the index and the per-frame memo."""
++    idx = _SceneIndex(scene, skip_prefix, label_patterns, head_patterns, shaft_patterns)
++    return idx.label_rects, idx.head_rects, (lambda f: idx.shaft_floor())
++
++def _box_gap(a, b, rect, pad):
++    """Pixel gap between the screen box of segment a-b and rect padded by pad (as the masks pad it);
++    never more than _seg_rect_dist to the same padded rect, because every sample lies inside the box."""
++    x0, y0, x1, y1 = rect[0] - pad, rect[1] - pad, rect[2] + pad, rect[3] + pad
++    dx = max(x0 - max(a[0], b[0]), 0., min(a[0], b[0]) - x1)
++    dy = max(y0 - max(a[1], b[1]), 0., min(a[1], b[1]) - y1)
++    return sqrt(dx * dx + dy * dy)
++
++def label_mask_culled(a, b, rects):
++    """label_mask, skipping rects whose padded box gap is >= MASK_SOFT (ramp gives exactly 1 there)."""
++    if not rects or a is None or b is None: return 1.
++    near = [r for r in rects if _box_gap(a, b, r, MASK_PAD) < MASK_SOFT]
++    if not near: return 1.
++    return label_mask(a, b, near)
++
++def head_mask_culled(a, b, heads):
++    """head_mask, skipping heads whose padded box gap is >= HEAD_SOFT (ramp gives exactly 1 there)."""
++    if not heads or a is None or b is None: return 1.
++    near = [h for h in heads if _box_gap(a, b, h, HEAD_PAD) < HEAD_SOFT]
++    if not near: return 1.
++    return head_mask(a, b, near)
+ 
+ def _bake_states(objs, states, frame_end, frame_start):
+     """Key every object from the held-run states: a run [f0..f1] becomes keys at f0 and f1 joined by a

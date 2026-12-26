@@ -1,0 +1,39 @@
+B ORIGIN FROZEN (J57) f1744 [3.7952184677124023, 2.2360785007476807, 1.0403263568878174] minus_O 0.018023 minus_FAR 1.004977
+GRID STABILITY OK (J57) {"frames_checked": 1261, "worst_orth_dev_deg": 4.5890333524312155e-06, "worst_common_vs_local_deg": 0.013988227454926254, "worst_local_centre_to_O": 0.0, "common_origin": [3.9355292320251465, 2.8961894512176514, 1.785004734992981], "local_origin": [3.7927021980285645, 2.22424054145813, 1.0269718170166016]}
+[origin_grid fast] Origin grid f1793  50/276 frames (50 computed, 0 held)  77 s  1.53 s/computed frame
+[origin_grid fast] Origin grid f1843  100/276 frames (77 computed, 23 held)  135 s  1.75 s/computed frame
+[origin_grid fast] Origin grid f1893  150/276 frames (78 computed, 72 held)  141 s  1.80 s/computed frame
+[origin_grid fast] Origin grid f1943  200/276 frames (128 computed, 72 held)  240 s  1.88 s/computed frame
+[origin_grid fast] Origin grid f1993  250/276 frames (168 computed, 82 held)  300 s  1.79 s/computed frame
+[origin_grid fast] Origin grid f2019  276/276 frames (194 computed, 82 held)  335 s  1.73 s/computed frame
+[origin_grid fast] Origin grid done: 276 frames, 194 computed, 370 s (1.91 s/computed frame)
+[origin_grid fast] Common grid f1299  50/985 frames (50 computed, 0 held)  69 s  1.38 s/computed frame
+[origin_grid fast] Common grid f1349  100/985 frames (100 computed, 0 held)  88 s  0.88 s/computed frame
+[origin_grid fast] Common grid f1399  150/985 frames (150 computed, 0 held)  107 s  0.71 s/computed frame
+[origin_grid fast] Common grid f1449  200/985 frames (200 computed, 0 held)  126 s  0.63 s/computed frame
+[origin_grid fast] Common grid f1499  250/985 frames (230 computed, 20 held)  164 s  0.71 s/computed frame
+[origin_grid fast] Common grid f1549  300/985 frames (259 computed, 41 held)  213 s  0.82 s/computed frame
+[origin_grid fast] Common grid f1599  350/985 frames (261 computed, 89 held)  238 s  0.91 s/computed frame
+[origin_grid fast] Common grid f1649  400/985 frames (300 computed, 100 held)  307 s  1.02 s/computed frame
+[origin_grid fast] Common grid f1699  450/985 frames (350 computed, 100 held)  391 s  1.12 s/computed frame
+[origin_grid fast] Common grid f1749  500/985 frames (389 computed, 111 held)  451 s  1.16 s/computed frame
+[origin_grid fast] Common grid f1799  550/985 frames (439 computed, 111 held)  532 s  1.21 s/computed frame
+[origin_grid fast] Common grid f1849  600/985 frames (475 computed, 125 held)  588 s  1.24 s/computed frame
+[origin_grid fast] Common grid f2018  650/985 frames (525 computed, 125 held)  784 s  1.49 s/computed frame
+[origin_grid fast] Common grid f2068  700/985 frames (575 computed, 125 held)  915 s  1.59 s/computed frame
+[origin_grid fast] Common grid f2118  750/985 frames (581 computed, 169 held)  957 s  1.65 s/computed frame
+[origin_grid fast] Common grid f2168  800/985 frames (581 computed, 219 held)  986 s  1.70 s/computed frame
+[origin_grid fast] Common grid f2218  850/985 frames (581 computed, 269 held)  1016 s  1.75 s/computed frame
+[origin_grid fast] Common grid f2268  900/985 frames (605 computed, 295 held)  1106 s  1.83 s/computed frame
+[origin_grid fast] Common grid f2318  950/985 frames (628 computed, 322 held)  1168 s  1.86 s/computed frame
+[origin_grid fast] Common grid f2353  985/985 frames (663 computed, 322 held)  1230 s  1.86 s/computed frame
+[origin_grid fast] Common grid done: 985 frames, 663 computed, 1331 s (2.01 s/computed frame)
+Info: Saved "Direction-05-AB-twoway-proof.blend"
+G3 BUILD OK {"L": 0.04043815456941037, "dashes": {"count": 182, "per_line": 14, "duty": 0.55, "fade_in": [1640, 1700], "fade_out": [1819, 1869]}, "glow": {"count": 13, "frames": [1541, 1584], "words": [{"w": "straight", "f0": 1541, "f1": 1548}, {"w": "origin", "f0": 1575, "f1": 1584}]}, "secs": 1793.5}
+REPORT {'name': 'U5 B local bend', 'appear': 1744, 'peak': 1773, 'leave': 2019, 'edge_on_min': 75.59891558706195, 'masked': 92212, 'floor_min': 0.2221057097107172, 'cap': 'event', 'role': 'local', 'fast': True, 'event_floor': 0.2221057097107172, 'event_floor_frames': (1780, 1977), 'frames_floor_below_event': 0, 'bake_frames': (1744, 2019), 'frames_computed': 194, 'frames_held': 82, 'key_write_s': 34.59}
+REPORT {'name': 'U5 C1 common', 'appear': 1250, 'peak': None, 'leave': 1869, 'edge_on_min': 8.245801380315545, 'masked': 0, 'floor_min': 0.2221057097107172, 'cap': 'event', 'role': 'common', 'fast': True, 'event_floor': 0.25, 'event_floor_frames': (1286, 1827), 'frames_floor_below_event': 28, 'bake_frames': (1250, 1869), 'frames_computed': 495, 'frames_held': 125}
+REPORT {'name': 'U5 C2 common', 'appear': 1989, 'peak': None, 'leave': 2353, 'edge_on_min': 17.608768786905124, 'masked': 0, 'floor_min': 0.19278315804600715, 'cap': 'event', 'role': 'common', 'fast': True, 'event_floor': 0.19278315804600715, 'event_floor_frames': (2025, 2311), 'frames_floor_below_event': 0, 'bake_frames': (1989, 2353), 'frames_computed': 168, 'frames_held': 197, 'key_write_s': 100.99}
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/home/hatch/workspace/projects/section-zero-blender/unit5-ravi-v2/project/Direction-05-AB-base149.blend"
+
+Blender quit

@@ -1,0 +1,6 @@
+[04:35:35] u6bake
+EVENT U6 D2 peak 547 fade worst step 1.264 worst end 0.0 pass True heads changed px 0 label max diff 1.0 peak contrast 69.65 boundary max 0.72 frac>3 0.0
+BAKE U6 DONE {"counts_before": {"objects": 501, "grid_objects": 0, "fcurves": 5528, "grid_fcurves": 0, "drivers": 0, "handlers": 0}, "counts_after": {"objects": 11267, "grid_objects": 10766, "fcurves": 48996, "grid_fcurves": 43468, "drivers": 0, "handlers": 0}, "size_bytes": 17086508, "frames_after": [1, 2346]} key-time changes 0 axis fades stretched 49
+[04:41:46] u6gate
+rc=3
+04:42:04

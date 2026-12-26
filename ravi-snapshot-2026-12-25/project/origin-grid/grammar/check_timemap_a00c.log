@@ -1,0 +1,53 @@
+PASS prefix clocks = ['Camera'] (camera only)
+PASS default map monotone f1-3236
+PASS default w(1)=1, w(3236)=3095.000 (old end 3095)
+PASS camera map monotone f1-3236
+PASS camera w(1)=1, w(3236)=3095.000 (old end 3095)
+PASS anchors anchors monotone
+PASS Camera anchors monotone
+PASS new_end 3236; voice end nf(3095) = 3236
+PASS voice and picture both end at 3236
+PASS f1-1593 identity (default) max dev 6.82e-13
+PASS f1-1593 identity (camera) max dev 6.82e-13
+PASS f2115-3059 = old-131 exact (after the 2 f hold ease), max dev 4.55e-13
+PASS f3095-3236 = old-141 exact, max dev 4.55e-13
+PASS f1742-1785 exact slope 1, max dev 2.27e-13
+PASS f1817-1861 exact slope 1, max dev 2.27e-13
+PASS f1893-1965 exact slope 1, max dev 2.27e-13
+PASS f1979-2102 exact slope 1, max dev 2.27e-13
+INFO smooth curve vs straight anchor-to-anchor lines (outside the G1 slot): max 0.96 f at f3087
+PASS "Or" (new 1742 = nf(1647)) shows base 1647 on the default clock
+PASS words: default clock within 0.5 f of the voice, worst 0.000 f at (115, 'is', 1305, 1305)
+PASS words outside camera window: camera clock within 0.5 f, worst 0.000 f at (115, 'is', 1305, 1305)
+PASS camera == default outside (1593, 1831): max gap 0.00e+00 f
+INFO camera-only ease inside (1593, 1831): camera leads default by up to 49.6 old f (slide during the line, by design)
+INFO camera reaches old 1684 (slide end) at new 1723; "Or" at 1742
+OLD curve (pre-A00c) for the record: default worst word error 296.4 f at (96, 'Look', 1065, 1065); camera 214.0 f at (96, 'Look', 1065, 1065)
+OLD curve: f1-1593 max sag default 296.4 f, camera 214.0 f; camera-vs-default gap max 82.4 f
+
+CONSTANTS (new frame on the fixed map for the same base content)
+  joint leaves FAR (t=51.67 s): old f1551.1 -> new f1551.1
+  B_ARRIVE: joint reaches O (t=56.27 s): old f1689.1 -> new f1784.1  (was 1789)
+  rest at O ends (t=61.5 s): old f1846.0 -> new f1958.0  (was 1948)
+  joint back at FAR (t=65.9 s): old f1978.0 -> new f2100.0
+  A01 hearth/memory split (t=33 s): old f991.0 -> new f991.0  (was 990)
+  camera-measured frames (u5-camera-existing.json was dumped from base149 = OLD camera curve):
+    f1399: base149 camera showed base f1263.2 -> now at new f1263.2; default content base f1211.0 -> now at new f1211.0
+    f1457: base149 camera showed base f1353.8 -> now at new f1353.8; default content base f1314.0 -> now at new f1314.0
+    f1458: base149 camera showed base f1355.4 -> now at new f1355.4; default content base f1315.9 -> now at new f1315.9
+    f1612: base149 camera showed base f1647.8 -> now at new f1616.0; default content base f1636.4 -> now at new f1628.6
+    f1644: base149 camera showed base f1654.5 -> now at new f1646.2; default content base f1637.0 -> now at new f1663.3
+    f1650: base149 camera showed base f1655.4 -> now at new f1650.4; default content base f1637.0 -> now at new f1665.4
+    f1725: base149 camera showed base f1685.1 -> now at new f1725.9; default content base f1637.7 -> now at new f1713.5
+    f1744: base149 camera showed base f1693.8 -> now at new f1760.5; default content base f1648.9 -> now at new f1743.9
+    f1789: base149 camera showed base f1708.5 -> now at new f1806.6; default content base f1689.3 -> now at new f1784.3
+    f1989: base149 camera showed base f1858.2 -> now at new f1980.2; default content base f1858.2 -> now at new f1980.2
+    f2019: base149 camera showed base f1887.5 -> now at new f2009.5; default content base f1887.5 -> now at new f2009.5
+    f2177: base149 camera showed base f1990.8 -> now at new f2121.8; default content base f1990.8 -> now at new f2121.8
+    f2353: base149 camera showed base f2093.6 -> now at new f2224.6; default content base f2093.6 -> now at new f2224.6
+    f2630: base149 camera showed base f2407.4 -> now at new f2538.4; default content base f2407.4 -> now at new f2538.4
+    f2972: base149 camera showed base f2840.5 -> now at new f2971.5; default content base f2840.5 -> now at new f2971.5
+    f3075: base149 camera showed base f2940.2 -> now at new f3075.6; default content base f2940.2 -> now at new f3075.6
+    f3123: base149 camera showed base f2982.9 -> now at new f3123.9; default content base f2982.9 -> now at new f3123.9
+
+OVERALL: PASS

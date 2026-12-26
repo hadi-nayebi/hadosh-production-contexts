@@ -1,0 +1,17 @@
+[03:39:43] render: 77..1802 start
+[03:45:05] render: done /home/hatch/workspace/projects/section-zero-blender/unit4-ravi-v2/render-v4/grid-77-1802.mp4
+frames 1 76 v3 s1
+frames 77 1802 v4 grid
+frames 1803 1841 v3 s4
+frames 1842 1962 v3 s5
+SPLICE OK 1962 /home/hatch/workspace/projects/section-zero-blender/unit4-ravi-v2/render-v4/Unit-04-Ravi-v4.mp4
+video frames 1962 (v3 1962 )
+audio stream-copied identical: True 2702e8b4891e08ab
+frame 1: mean |v4-v3| 0.00  max 0 (outside: expect encode noise only)
+frame 76: mean |v4-v3| 0.69  max 42 (outside: expect encode noise only)
+frame 77: mean |v4-v3| 0.75  max 44 (grid range)
+frame 1802: mean |v4-v3| 0.17  max 32 (grid range)
+frame 1803: mean |v4-v3| 0.14  max 27 (outside: expect encode noise only)
+frame 1962: mean |v4-v3| 0.00  max 0 (outside: expect encode noise only)
+VERIFY OK
+rc=0

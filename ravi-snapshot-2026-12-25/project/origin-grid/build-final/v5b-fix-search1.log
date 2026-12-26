@@ -1,0 +1,41 @@
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/home/hatch/workspace/projects/section-zero-blender/unit5-ravi-v2/project/Direction-05-Ravi-v5.blend"
+Traceback (most recent call last):
+  File "/home/hatch/workspace/projects/section-zero-blender/origin-grid/build-final/v5b_fix.py", line 144, in <module>
+    arr = kit_arr(rows) if rows else None
+          ^^^^^^^^^^^^^
+  File "/home/hatch/workspace/projects/section-zero-blender/origin-grid/build-final/v5b_fix.py", line 117, in kit_arr
+    assert arr[0, 0] == A0 and arr[-1, 0] == X0 and len(arr) == X0 - A0 + 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+Error: script failed, file: '/home/hatch/workspace/projects/section-zero-blender/origin-grid/build-final/v5b_fix.py', exiting.
+EXTENT {"k": 1.0, "worst_line_outside": 92.004, "ring_pieces_outside": 285, "worst_ring_outside": 101.519, "min_margin_bright_px": -467.8}
+EXTENT {"k": 0.975, "worst_line_outside": 90.596, "ring_pieces_outside": 253, "worst_ring_outside": 101.519, "min_margin_bright_px": -444.6}
+EXTENT {"k": 0.95, "worst_line_outside": 89.142, "ring_pieces_outside": 224, "worst_ring_outside": 101.519, "min_margin_bright_px": -421.7}
+EXTENT {"k": 0.925, "worst_line_outside": 87.653, "ring_pieces_outside": 191, "worst_ring_outside": 101.519, "min_margin_bright_px": -398.9}
+EXTENT {"k": 0.9, "worst_line_outside": 86.137, "ring_pieces_outside": 161, "worst_ring_outside": 101.519, "min_margin_bright_px": -376.2}
+EXTENT {"k": 0.875, "worst_line_outside": 83.822, "ring_pieces_outside": 136, "worst_ring_outside": 101.519, "min_margin_bright_px": -353.8}
+EXTENT {"k": 0.85, "worst_line_outside": 81.469, "ring_pieces_outside": 106, "worst_ring_outside": 101.519, "min_margin_bright_px": -331.5}
+EXTENT {"k": 0.825, "worst_line_outside": 79.086, "ring_pieces_outside": 80, "worst_ring_outside": 101.519, "min_margin_bright_px": -309.4}
+EXTENT {"k": 0.8, "worst_line_outside": 75.873, "ring_pieces_outside": 53, "worst_ring_outside": 101.519, "min_margin_bright_px": -287.4}
+EXTENT {"k": 0.775, "worst_line_outside": 72.627, "ring_pieces_outside": 39, "worst_ring_outside": 91.179, "min_margin_bright_px": -265.6}
+EXTENT {"k": 0.75, "worst_line_outside": 69.356, "ring_pieces_outside": 22, "worst_ring_outside": 68.988, "min_margin_bright_px": -244.0}
+EXTENT {"k": 0.725, "worst_line_outside": 65.24, "ring_pieces_outside": 13, "worst_ring_outside": 59.879, "min_margin_bright_px": -222.5}
+EXTENT {"k": 0.7, "worst_line_outside": 61.101, "ring_pieces_outside": 0, "worst_ring_outside": 0.0, "min_margin_bright_px": -201.2}
+EXTENT {"k": 0.675, "worst_line_outside": 56.115, "ring_pieces_outside": 0, "worst_ring_outside": 0.0, "min_margin_bright_px": -180.0}
+EXTENT {"k": 0.65, "worst_line_outside": 50.281, "ring_pieces_outside": 0, "worst_ring_outside": 0.0, "min_margin_bright_px": -159.0}
+EXTENT {"k": 0.625, "worst_line_outside": 44.442, "ring_pieces_outside": 0, "worst_ring_outside": 0.0, "min_margin_bright_px": -138.1}
+EXTENT {"k": 0.6, "worst_line_outside": 37.78, "ring_pieces_outside": 0, "worst_ring_outside": 0.0, "min_margin_bright_px": -117.4}
+EXTENT {"k": 0.575, "worst_line_outside": 31.149, "ring_pieces_outside": 0, "worst_ring_outside": 0.0, "min_margin_bright_px": -96.8}
+EXTENT {"k": 0.55, "worst_line_outside": 24.575, "ring_pieces_outside": 0, "worst_ring_outside": 0.0, "min_margin_bright_px": -76.4}
+EXTENT {"k": 0.525, "worst_line_outside": 17.296, "ring_pieces_outside": 0, "worst_ring_outside": 0.0, "min_margin_bright_px": -56.1}
+EXTENT {"k": 0.5, "worst_line_outside": 11.005, "ring_pieces_outside": 0, "worst_ring_outside": 0.0, "min_margin_bright_px": -36.0}
+EXTENT {"k": 0.475, "worst_line_outside": 5.052, "ring_pieces_outside": 0, "worst_ring_outside": 0.0, "min_margin_bright_px": -16.0}
+EXTENT {"k": 0.45, "worst_line_outside": 1.16, "ring_pieces_outside": 0, "worst_ring_outside": 0.0, "min_margin_bright_px": 3.9}
+EXTENT {"k": 0.425, "worst_line_outside": 0.0, "ring_pieces_outside": 0, "worst_ring_outside": 0.0, "min_margin_bright_px": 23.6}
+EXTENT {"k": 0.4, "worst_line_outside": 0.0, "ring_pieces_outside": 0, "worst_ring_outside": 0.0, "min_margin_bright_px": 43.2}
+CHOSEN k 0.425 B L 0.017186215691999407 (v5 L 0.04043815456941037 )
+REPORT [{'name': 'U5 B', 'appear': 1648, 'peak': 1680, 'leave': 1726, 'edge_on_min': 71.48572787248492, 'masked': 23642, 'floor_min': 0.4151919680655002}]
+
+Blender quit

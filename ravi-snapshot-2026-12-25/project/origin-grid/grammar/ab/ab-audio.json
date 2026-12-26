@@ -1,0 +1,41 @@
+{
+ "A": {
+  "speech_frames": 92.4,
+  "gap_each_side_s": 0.943,
+  "line_lufs": -13.2,
+  "line_true_peak": -2.4,
+  "line_start_new_frame": 1623.3,
+  "line_end_new_frame": 1715.7,
+  "mix": "/home/hatch/workspace/projects/section-zero-blender/origin-grid/grammar/ab/ab-A-mix.wav",
+  "clip_frames": [
+   1440,
+   2150
+  ]
+ },
+ "B": {
+  "speech_frames": 92.7,
+  "gap_each_side_s": 0.938,
+  "line_lufs": -13.2,
+  "line_true_peak": -2.4,
+  "line_start_new_frame": 1623.2,
+  "line_end_new_frame": 1715.8,
+  "mix": "/home/hatch/workspace/projects/section-zero-blender/origin-grid/grammar/ab/ab-B-mix.wav",
+  "clip_frames": [
+   1440,
+   2150
+  ]
+ },
+ "C": {
+  "speech_frames": 95.4,
+  "gap_each_side_s": 0.893,
+  "line_lufs": -13.7,
+  "line_true_peak": -2.4,
+  "line_start_new_frame": 1621.8,
+  "line_end_new_frame": 1717.2,
+  "mix": "/home/hatch/workspace/projects/section-zero-blender/origin-grid/grammar/ab/ab-C-mix.wav",
+  "clip_frames": [
+   1440,
+   2150
+  ]
+ }
+}

@@ -1,0 +1,6 @@
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/home/hatch/workspace/projects/section-zero-blender/unit5-ravi-v2/project/Direction-05-Ravi-v5.blend"
+BOUNDARY U5 A1 345 y+1 gate 0.218 abs worst 22.00/255 at (133, 134) vals [0.0, 0.0, 0.0, 0.0, 22.0, 22.0, 19.0, 2.0, 2.0, 3.0, 3.0, 2.0, 0.0, 0.0]
+BOUNDARY U5 A2 744 y-3 gate 0.1943 abs worst 15.00/255 at (142, 143) vals [0.0, 1.0, 2.0, 8.0, 16.0, 13.0, 28.0, 28.0, 21.0, 21.0, 12.0, 11.0, 10.0, 12.0]
+BOUNDARY U5 B 1706 x-2 gate 0.1731 abs worst 7.00/255 at (136, 137) vals [0.0, 0.0, 4.0, 8.0, 12.0, 15.0, 18.0, 20.0, 17.0, 19.0, 12.0, 8.0, 4.0, 0.0]
+BOUNDARY FAIL worst 22.0

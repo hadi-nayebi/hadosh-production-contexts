@@ -1,0 +1,11 @@
+[02:57:07] selftest
+{'a_pass': True, 'c_pass': True, 'd_pass': True, 'e_worst_fraction_of_dimmest_shaft': 0.95, 'e_pass': True, 'f_pass': True, 'b_pass': True, 'h_pass': True, 'all_pass': True}
+[03:09:46] u5bake
+B040 SWAPPED B040-exposure.png 0f397f56500699db [1280, 720]
+UNDERLINES {"runabout": {"peak": 615, "factor": 1.3966, "before": [301.4, 460.9, 398.1, 465.9], "after": [282.4, 460.9, 417.1, 465.9], "card": [282.2, 417.3]}, "yacht": {"peak": 615, "factor": 1.3531, "before": [913.6, 359.5, 986.4, 364.2], "after": [900.9, 359.5, 999.1, 364.2], "card": [900.7, 999.3]}, "galleon": {"peak": 630, "factor": 1.3873, "before": [884.2, 307.6, 967.1, 312.2], "after": [86
+EVENT U5 A1 peak 486 fade worst step 4.224 worst end 8.12 pass False heads changed px 21 label max diff 1.0 peak contrast 127.3 boundary max 1.0 frac>3 0.0
+EVENT U5 A2 peak 717 fade worst step 1.581 worst end 3.66 pass False heads changed px 0 label max diff 0.0 peak contrast 24.88 boundary max 0.07 frac>3 0.0
+EVENT U5 B peak 1680 fade worst step 0.175 worst end 0.0 pass True heads changed px 5 label max diff 0.0 peak contrast 27.81 boundary max 0.0 frac>3 0.0
+EVENT U5 C peak 2927 fade worst step 1.644 worst end 2.64 pass True heads changed px 0 label max diff 0.0 peak contrast 41.96 boundary max 123.66 frac>3 0.003
+BAKE U5 DONE {"counts_before": {"objects": 741, "grid_objects": 0, "fcurves": 9619, "grid_fcurves": 0, "drivers": 0, "handlers": 0}, "counts_after": {"objects": 11507, "grid_objects": 10766, "fcurves": 53388, "grid_fcurves": 43769, "drivers": 0, "handlers": 0}, "size_bytes": 41880402} key-time changes 0
+[03:36:08] u5gate

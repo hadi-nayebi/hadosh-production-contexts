@@ -1,0 +1,170 @@
+{
+ "request": "U05-AB-ABC",
+ "take": "take-1.wav",
+ "sr": 24000,
+ "asr_words": 83,
+ "locked_words": 82,
+ "matched": 81,
+ "dropped_silent": [],
+ "cuts": [
+  {
+   "after": "PRE-A",
+   "status": "OK",
+   "t": 2.04,
+   "gap": 0.82,
+   "floor_db": -73.69999694824219
+  },
+  {
+   "after": "NEW-A",
+   "status": "OK",
+   "t": 5.57,
+   "gap": 0.38,
+   "floor_db": -66.30000305175781
+  },
+  {
+   "after": "OR-A",
+   "status": "OK",
+   "t": 7.59,
+   "gap": 1.08,
+   "floor_db": -73.69999694824219
+  },
+  {
+   "after": "PRE-B",
+   "status": "OK",
+   "t": 10.07,
+   "gap": 0.24,
+   "floor_db": -59.099998474121094
+  },
+  {
+   "after": "NEW-B",
+   "status": "OK",
+   "t": 13.17,
+   "gap": 0.58,
+   "floor_db": -73.69999694824219
+  },
+  {
+   "after": "OR-B",
+   "status": "FLAG",
+   "t": 15.09,
+   "gap": 0.0,
+   "floor_db": -31.100000381469727
+  },
+  {
+   "after": "PRE-C",
+   "status": "OK",
+   "t": 17.29,
+   "gap": 0.86,
+   "floor_db": -73.69999694824219
+  },
+  {
+   "after": "NEW-C",
+   "status": "OK",
+   "t": 21.18,
+   "gap": 0.66,
+   "floor_db": -74.0
+  }
+ ],
+ "beats": [
+  {
+   "beat": "PRE-A",
+   "file": "split-1/PRE-A.wav",
+   "start": 0.0,
+   "end": 2.04,
+   "dur": 2.04,
+   "asr": "as straight lines from the distant origin",
+   "status": "PASS",
+   "diff": []
+  },
+  {
+   "beat": "NEW-A",
+   "file": "split-1/NEW-A.wav",
+   "start": 2.04,
+   "end": 5.57,
+   "dur": 3.53,
+   "asr": "that way every arrow carries the long part they all have in common",
+   "status": "PASS",
+   "diff": []
+  },
+  {
+   "beat": "OR-A",
+   "file": "split-1/OR-A.wav",
+   "start": 5.57,
+   "end": 7.59,
+   "dur": 2.02,
+   "asr": "or bend them at the local origin",
+   "status": "PASS",
+   "diff": []
+  },
+  {
+   "beat": "PRE-B",
+   "file": "split-1/PRE-B.wav",
+   "start": 7.59,
+   "end": 10.07,
+   "dur": 2.48,
+   "asr": "as straight lines from the distant origin",
+   "status": "PASS",
+   "diff": []
+  },
+  {
+   "beat": "NEW-B",
+   "file": "split-1/NEW-B.wav",
+   "start": 10.07,
+   "end": 13.17,
+   "dur": 3.1,
+   "asr": "seen from there what they share is so large it hides how they differ",
+   "status": "PASS",
+   "diff": []
+  },
+  {
+   "beat": "OR-B",
+   "file": "split-1/OR-B.wav",
+   "start": 13.17,
+   "end": 15.09,
+   "dur": 1.92,
+   "asr": "or bend them at the local origin",
+   "status": "PASS",
+   "diff": []
+  },
+  {
+   "beat": "PRE-C",
+   "file": "split-1/PRE-C.wav",
+   "start": 15.09,
+   "end": 17.29,
+   "dur": 2.2,
+   "asr": "as straight lines from the distant origin",
+   "status": "PASS",
+   "diff": []
+  },
+  {
+   "beat": "NEW-C",
+   "pass1": [
+    "- what",
+    "+ with"
+   ],
+   "file": "split-1/NEW-C.wav",
+   "start": 17.29,
+   "end": 21.18,
+   "dur": 3.89,
+   "asr": "that shows how much they share but it buries with sets them apart",
+   "status": "FAIL",
+   "diff": [
+    "- what",
+    "+ with"
+   ]
+  },
+  {
+   "beat": "OR-C",
+   "pass1": [
+    "+ regent"
+   ],
+   "file": "split-1/OR-C.wav",
+   "start": 21.18,
+   "end": 23.36,
+   "dur": 2.18,
+   "asr": "or bend them at the local origin",
+   "status": "PASS",
+   "diff": []
+  }
+ ],
+ "ok": false
+}

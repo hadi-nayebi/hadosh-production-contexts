@@ -1,0 +1,142 @@
+{
+ "file": "/home/hatch/workspace/projects/section-zero-blender/unit5-ravi-v2/project/Direction-05-Ravi-v5.blend",
+ "t0": "05:10:28",
+ "search_note": "k from first run search (v5b-fix-search1.log): 0.45 -> 1.16/255 at edge FAIL, 0.425 PASS",
+ "search": [
+  {
+   "k": 0.425,
+   "worst_line_outside": 0.0,
+   "ring_pieces_outside": 0,
+   "worst_ring_outside": 0.0,
+   "min_margin_bright_px": 23.6
+  }
+ ],
+ "k": 0.425,
+ "bake_report": [
+  {
+   "name": "U5 B",
+   "appear": 1648,
+   "peak": 1680,
+   "leave": 1726,
+   "edge_on_min": 71.48572787248492,
+   "masked": 23642,
+   "floor_min": 0.4151919680655002
+  }
+ ],
+ "splice": {
+  "objects": 10766,
+  "channels_written": 43815,
+  "channels_created": 46,
+  "channels_cleared": 0
+ },
+ "outside_window": {
+  "channels": 43769,
+  "max_abs_diff": 4.76837158203125e-07,
+  "missing": 0,
+  "new_channels": 46,
+  "new_channel_ptp": 0.0,
+  "frames_checked": 1009
+ },
+ "inside_window_max_abs_diff": 0.00098037036977024,
+ "underlines": {
+  "runabout": {
+   "peak": 615,
+   "before": [
+    282.42,
+    460.86,
+    417.08,
+    465.9
+   ],
+   "after": [
+    282.42,
+    464.85,
+    417.09,
+    469.9
+   ],
+   "dy": 3.99,
+   "dx": 0.01
+  },
+  "yacht": {
+   "peak": 615,
+   "before": [
+    900.91,
+    359.48,
+    999.1,
+    364.23
+   ],
+   "after": [
+    900.91,
+    363.48,
+    999.1,
+    368.24
+   ],
+   "dy": 3.99,
+   "dx": -0.0
+  },
+  "galleon": {
+   "peak": 630,
+   "before": [
+    868.31,
+    307.63,
+    982.89,
+    312.23
+   ],
+   "after": [
+    868.31,
+    311.62,
+    982.89,
+    316.23
+   ],
+   "dy": 3.99,
+   "dx": -0.0
+  },
+  "cutter": {
+   "peak": 651,
+   "before": [
+    732.6,
+    484.85,
+    838.0,
+    489.97
+   ],
+   "after": [
+    732.61,
+    488.84,
+    837.99,
+    493.97
+   ],
+   "dy": 3.99,
+   "dx": 0.01
+  },
+  "speedboat": {
+   "peak": 651,
+   "before": [
+    699.52,
+    195.42,
+    843.18,
+    199.7
+   ],
+   "after": [
+    699.52,
+    199.41,
+    843.19,
+    203.7
+   ],
+   "dy": 3.99,
+   "dx": -0.0
+  }
+ },
+ "existing_curves": 9619,
+ "existing_curves_key_times_changed": [],
+ "counts": {
+  "objects": 11507,
+  "grid_objects": 10766,
+  "fcurves": 53434,
+  "grid_fcurves": 43815,
+  "drivers": 0,
+  "handlers": 0
+ },
+ "ok": true,
+ "saved": "/home/hatch/workspace/projects/section-zero-blender/unit5-ravi-v2/project/Direction-05-Ravi-v5b.blend",
+ "size_bytes": 43269835,
+ "seconds": 189.7
+}

@@ -1,0 +1,17 @@
+cut {'after': 'PRE-A', 'status': 'OK', 't': np.float64(2.14), 'gap': np.float64(0.64), 'floor_db': np.float32(-67.1)}
+cut {'after': 'NEW-A', 'status': 'OK', 't': np.float64(5.42), 'gap': np.float64(0.4), 'floor_db': np.float32(-69.7)}
+cut {'after': 'OR-A', 'status': 'OK', 't': np.float64(7.16), 'gap': np.float64(1.06), 'floor_db': np.float32(-73.7)}
+cut {'after': 'PRE-B', 'status': 'OK', 't': np.float64(9.53), 'gap': np.float64(0.42), 'floor_db': np.float32(-71.2)}
+cut {'after': 'NEW-B', 'status': 'OK', 't': np.float64(12.93), 'gap': np.float64(0.38), 'floor_db': np.float32(-63.3)}
+cut {'after': 'OR-B', 'status': 'OK', 't': np.float64(14.86), 'gap': np.float64(0.5), 'floor_db': np.float32(-69.2)}
+cut {'after': 'PRE-C', 'status': 'OK', 't': np.float64(16.71), 'gap': np.float64(0.82), 'floor_db': np.float32(-73.7)}
+cut {'after': 'NEW-C', 'status': 'OK', 't': np.float64(20.18), 'gap': np.float64(0.72), 'floor_db': np.float32(-72.1)}
+PRE-A PASS 2.14 []
+NEW-A PASS 3.28 []
+OR-A PASS 1.74 []
+PRE-B PASS 2.37 []
+NEW-B PASS 3.4 []
+OR-B PASS 1.93 []
+PRE-C PASS 1.85 []
+NEW-C FAIL 3.47 ['+ varies', '+ with', '- buries', '- what', '- sets', '- them', '+ the', '+ system']
+OR-C PASS 2.06 []

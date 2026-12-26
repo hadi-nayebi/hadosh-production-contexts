@@ -1,0 +1,44 @@
+{
+ "A": {
+  "take": 3,
+  "file": "A.wav",
+  "dur_s": 3.28,
+  "frames30": 98,
+  "speech_s": 3.12,
+  "speech_frames30": 94,
+  "gain_db": -0.5,
+  "lufs": -16.0,
+  "true_peak_dbtp": -3.4,
+  "passage_lufs_in_take": -16.5,
+  "line_minus_passage_db": 1.0,
+  "level_rule": "all three at the same -16.0 LUFS for a fair A/B (highest level where every line keeps true peak <= -2.1 dBTP, the voice track's ceiling); about 2.4 dB under the neighbour sentences (-13.6 LUFS) and 1.3 dB under the unit voice track (-14.7)"
+ },
+ "B": {
+  "take": 3,
+  "file": "B.wav",
+  "dur_s": 3.33,
+  "frames30": 100,
+  "speech_s": 3.15,
+  "speech_frames30": 94,
+  "gain_db": 0.5,
+  "lufs": -16.0,
+  "true_peak_dbtp": -2.7,
+  "passage_lufs_in_take": -16.8,
+  "line_minus_passage_db": 0.3,
+  "level_rule": "all three at the same -16.0 LUFS for a fair A/B (highest level where every line keeps true peak <= -2.1 dBTP, the voice track's ceiling); about 2.4 dB under the neighbour sentences (-13.6 LUFS) and 1.3 dB under the unit voice track (-14.7)"
+ },
+ "C": {
+  "take": 1,
+  "file": "C.wav",
+  "dur_s": 3.45,
+  "frames30": 104,
+  "speech_s": 3.22,
+  "speech_frames30": 97,
+  "gain_db": 1.4,
+  "lufs": -16.0,
+  "true_peak_dbtp": -2.1,
+  "passage_lufs_in_take": -18.1,
+  "line_minus_passage_db": 0.7,
+  "level_rule": "all three at the same -16.0 LUFS for a fair A/B (highest level where every line keeps true peak <= -2.1 dBTP, the voice track's ceiling); about 2.4 dB under the neighbour sentences (-13.6 LUFS) and 1.3 dB under the unit voice track (-14.7)"
+ }
+}

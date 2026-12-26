@@ -1,0 +1,16 @@
+B040 SWAPPED B040-exposure.png 0f397f56500699db [1280, 720]
+UNDERLINES {"runabout": {"peak": 615, "factor": 1.3966, "before": [301.4, 460.9, 398.1, 465.9], "after": [282.4, 460.9, 417.1, 465.9], "card": [282.2, 417.3]}, "yacht": {"peak": 615, "factor": 1.3531, "before": [913.6, 359.5, 986.4, 364.2], "after": [900.9, 359.5, 999.1, 364.2], "card": [900.7, 999.3]}, "galleon": {"peak": 630, "factor": 1.3873, "before": [884.2, 307.6, 967.1, 312.2], "after": [868.3, 307.6, 982.9, 312.2], "card": [868.1, 983.1]}, "cutter": {"peak": 651, "factor": 1.3781, "before": [747.0, 484.9, 823.6, 490.0], "after": [732.6, 484.9, 838.0, 490.0], "card": [732.5, 838.1]}, "speedboat": {"peak": 651, "factor": 1.0864, "before": [705.2, 195.4, 837.5, 199.7], "after": [699.5, 195.4, 843.2, 199.7], "card": [699.5, 843.2]}}
+EVENT U5 A1 peak 486 fade worst step 4.224 worst end 8.12 pass False heads changed px 21 label max diff 1.0 peak contrast 127.3 boundary max 1.0 frac>3 0.0
+EVENT U5 A2 peak 717 fade worst step 1.581 worst end 3.66 pass False heads changed px 0 label max diff 0.0 peak contrast 24.88 boundary max 0.07 frac>3 0.0
+EVENT U5 B peak 1680 fade worst step 0.175 worst end 0.0 pass True heads changed px 5 label max diff 0.0 peak contrast 27.81 boundary max 0.0 frac>3 0.0
+EVENT U5 C peak 2927 fade worst step 1.644 worst end 2.64 pass True heads changed px 0 label max diff 0.0 peak contrast 41.96 boundary max 123.66 frac>3 0.003
+Info: Saved "Direction-05-Ravi-v5.blend"
+BAKE U5 DONE {"counts_before": {"objects": 741, "grid_objects": 0, "fcurves": 9619, "grid_fcurves": 0, "drivers": 0, "handlers": 0}, "counts_after": {"objects": 11507, "grid_objects": 10766, "fcurves": 53388, "grid_fcurves": 43769, "drivers": 0, "handlers": 0}, "size_bytes": 41880402} key-time changes 0
+REPORT {'name': 'U5 A1', 'appear': 303, 'peak': 486, 'leave': 537, 'edge_on_min': 7.999976868319392, 'masked': 188315, 'floor_min': 0.02408767649158313}
+REPORT {'name': 'U5 A2', 'appear': 694, 'peak': 717, 'leave': 880, 'edge_on_min': 7.999976868319392, 'masked': 113504, 'floor_min': 0.2860932437440677}
+REPORT {'name': 'U5 B', 'appear': 1648, 'peak': 1680, 'leave': 1726, 'edge_on_min': 71.48572787248492, 'masked': 8368, 'floor_min': 0.4151919680655002}
+REPORT {'name': 'U5 C', 'appear': 2895, 'peak': 2927, 'leave': 2990, 'edge_on_min': 8.247573246322123, 'masked': 0, 'floor_min': 0.2792514594584703}
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/home/hatch/workspace/projects/section-zero-blender/unit5-ravi-v2/project/Direction-05-Ravi-v4.blend"
+
+Blender quit

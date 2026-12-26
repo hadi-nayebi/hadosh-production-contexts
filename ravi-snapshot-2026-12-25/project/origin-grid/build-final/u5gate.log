@@ -1,0 +1,9 @@
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/home/hatch/workspace/projects/section-zero-blender/unit5-ravi-v2/project/Direction-05-Ravi-v5.blend"
+MASKCHECK objects sampled 7600 missing 0 []
+MASKCHECK U5 A1 {"step": 1.0, "frame": 496, "line": "x-7", "segs": [139, 140], "ms": [0.0, 1.0], "peak_alpha": 0.0003} inner_ms_min 0.0 full 105021 half 230978
+MASKCHECK U5 A2 {"step": 1.0, "frame": 726, "line": "y+9", "segs": [151, 152], "ms": [0.0, 1.0], "peak_alpha": 0.0003} inner_ms_min 0.0 full 51000 half 197754
+MASKCHECK U5 B {"step": 0.3745, "frame": 1679, "line": "x-7", "segs": [48, 49], "ms": [0.6255, 1.0], "peak_alpha": 0.0076} inner_ms_min 0.0 full 5334 half 24278
+MASKCHECK U5 C {"step": 0.1, "frame": 2988, "line": "y-10", "segs": [177, 178], "ms": [1.0, 0.9], "peak_alpha": 0.0132} inner_ms_min 0.9 full 0 half 0
+MASKCHECK wrote origin-grid/build-final/masks-u5-real.json
+MASKGATE FAIL {"U5 A1": {"step": 0.218, "frame": 345, "line": "y+1", "segs": [136, 137], "ms": [0.818, 0.6], "peak_alpha": 0.0536}, "U5 A2": {"step": 0.1943, "frame": 744, "line": "y-3", "segs": [143, 144], "ms": [0.8057, 1.0], "peak_alpha": 0.0506}, "U5 B": {"step": 0.1731, "frame": 1706, "line": "x-2", "segs": [133, 134], "ms": [0.8269, 1.0], "peak_alpha": 0.0606}}

@@ -1,0 +1,83 @@
+{
+ "frames": [
+  540,
+  603
+ ],
+ "objects": 10766,
+ "bake_s_cache_off": 183.7,
+ "bake_s_cache_on": 56.9,
+ "speedup": 3.229,
+ "maxdiff_all": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "visible_object_frames": 579093,
+ "rect_timing_off": {
+  "seconds": {
+   "floor": 0.21,
+   "label": 0.94,
+   "head": 0.83
+  },
+  "calls": {
+   "floor": 96,
+   "label": 64,
+   "head": 64
+  },
+  "cache_hits": {},
+  "frame_work_s": 158.22,
+  "computed": 54
+ },
+ "rect_timing_on": {
+  "seconds": {
+   "floor": 0.31,
+   "label": 0.01,
+   "head": 0.05
+  },
+  "calls": {
+   "floor": 96,
+   "label": 64,
+   "head": 64
+  },
+  "cache_hits": {},
+  "frame_work_s": 25.19,
+  "computed": 54
+ },
+ "computed_off": [
+  [
+   "U6 14 map",
+   54,
+   10
+  ],
+  [
+   "U6 17 house",
+   0,
+   0
+  ]
+ ],
+ "computed_on": [
+  [
+   "U6 14 map",
+   54,
+   10
+  ],
+  [
+   "U6 17 house",
+   0,
+   0
+  ]
+ ],
+ "total_s": 487.4,
+ "pass": true
+}
