@@ -1,0 +1,162 @@
+{
+  "B053.1": {
+    "units": "Unit 5 seconds, projected horizontal position in 1280-pixel picture, velocity in px/s",
+    "intent": "Travel once toward the tips and return once. One visible junction follows the bundle. The far endpoint of the common coordinate stays fixed.",
+    "in": [
+      51.6666666667,
+      54.46,
+      56.27
+    ],
+    "out": [
+      61.5,
+      65.9
+    ],
+    "junction": [
+      [
+        51.6666666667,
+        95,
+        0
+      ],
+      [
+        52.5,
+        167,
+        134
+      ],
+      [
+        53.48,
+        333,
+        179
+      ],
+      [
+        54.12,
+        457,
+        198
+      ],
+      [
+        54.56,
+        540,
+        151
+      ],
+      [
+        54.98,
+        588,
+        88
+      ],
+      [
+        55.4,
+        623,
+        91
+      ],
+      [
+        55.97,
+        704,
+        142
+      ],
+      [
+        56.27,
+        730,
+        0
+      ]
+    ],
+    "compare": "Observe both directions in the export. Fail for an absent point, a second zoom, a fan that spans the left of the frame, a lost tip, or an independent return.",
+    "withdrawal_zoom": [
+      [
+        61.5,
+        1.0,
+        0
+      ],
+      [
+        62.5,
+        0.973,
+        -0.061
+      ],
+      [
+        63.3,
+        0.84,
+        -0.29
+      ],
+      [
+        64.2,
+        0.53,
+        -0.37
+      ],
+      [
+        65.2,
+        0.17,
+        -0.35
+      ],
+      [
+        65.9,
+        0,
+        0
+      ]
+    ],
+    "withdrawal_junction": [
+      [
+        61.5,
+        730,
+        0
+      ],
+      [
+        62.21,
+        634,
+        -117
+      ],
+      [
+        62.56,
+        606,
+        -61
+      ],
+      [
+        62.94,
+        585,
+        -44
+      ],
+      [
+        63.27,
+        562,
+        -128
+      ],
+      [
+        64,
+        422,
+        -215
+      ],
+      [
+        65.33,
+        153,
+        -182
+      ],
+      [
+        65.9,
+        95,
+        0
+      ]
+    ],
+    "withdrawal_units": "Each zoom key gives time, fraction of maximum magnification and velocity per second. Corner keys give time, horizontal pixels and horizontal pixels per second."
+  },
+  "B055": {
+    "intent": "Light the mean on what makes a boat a boat, then name it boatness. Attach ness to kind and dark, mark boat as the noun, and leave the whole invented word in view through the acknowledgment.",
+    "speech_cues": {
+      "middle": 74.42,
+      "average": 75.27,
+      "stands": 77.48,
+      "what": 77.98,
+      "final_boat": 79.11,
+      "name": 81.52,
+      "suffix": 83.31,
+      "adjectives": 83.81,
+      "kind": 85.09,
+      "kindness": 85.97,
+      "dark": 86.89,
+      "darkness": 87.6,
+      "boat": 88.71,
+      "noun": 89.19,
+      "understood": 91.84
+    }
+  },
+  "B056": {
+    "first_frame": 2823,
+    "intent": "Follow the shared arrow back to the front view, maintaining the original 253 frame return and voice synchronization."
+  }
+}

@@ -1,0 +1,646 @@
+{
+"texts": [
+[
+"B001 | LLM",
+"LLM",
+"DM Mono Regular",
+1.0,
+0.0
+],
+[
+"B001 | Numbers | brass lip",
+"NUMBERS",
+"Oswald Bold",
+1.0,
+0.0
+],
+[
+"B001 | Numbers | enamel",
+"NUMBERS",
+"Oswald Bold",
+1.0,
+0.0
+],
+[
+"B001 | Numbers | sides",
+"NUMBERS",
+"Oswald Bold",
+1.0,
+0.0
+],
+[
+"B001 | Words | enamel",
+"WORDS",
+"Fraunces Bold",
+1.0,
+0.0
+],
+[
+"B001 | Words | sides",
+"WORDS",
+"Fraunces Bold",
+1.0,
+0.0
+],
+[
+"B002 | English | brass lip",
+"ENGLISH",
+"Lora Bold",
+1.0,
+0.0
+],
+[
+"B002 | English | enamel",
+"ENGLISH",
+"Lora Bold",
+1.0,
+0.0
+],
+[
+"B002 | English | sides",
+"ENGLISH",
+"Lora Bold",
+1.0,
+0.0
+],
+[
+"B003 | First numbers | enamel",
+"1, 2, 3\u2026",
+"Fraunces Bold",
+1.0,
+0.0
+],
+[
+"B003 | First numbers | sides",
+"1, 2, 3\u2026",
+"Fraunces Bold",
+1.0,
+0.0
+],
+[
+"B007 | Google",
+"Google",
+"DM Mono Regular",
+1.0,
+0.0
+],
+[
+"B007 | LANGUAGE MODELS",
+"LANGUAGE MODELS",
+"Oswald Bold",
+1.0,
+0.0
+],
+[
+"Cover | Dictionary",
+"DICTIONARY",
+"Bfont Regular",
+0.173,
+0.0
+],
+[
+"Cover | English",
+"E N G L I S H",
+"Bfont Regular",
+0.095,
+0.0
+],
+[
+"Ink | ,",
+",",
+"DM Mono Regular",
+1.0,
+0.0
+],
+[
+"Ink | ,.001",
+",",
+"DM Mono Regular",
+1.0,
+0.0
+],
+[
+"Ink | 01",
+"01",
+"DM Mono Regular",
+1.0,
+0.0
+],
+[
+"Ink | 2",
+"2",
+"DM Mono Regular",
+1.0,
+0.0
+],
+[
+"Ink | 4",
+"4",
+"DM Mono Regular",
+1.0,
+0.0
+],
+[
+"Ink | 6",
+"6",
+"DM Mono Regular",
+1.0,
+0.0
+],
+[
+"Ink | 7",
+"7",
+"DM Mono Regular",
+1.0,
+0.0
+],
+[
+"Ink | 8",
+"8",
+"DM Mono Regular",
+1.0,
+0.0
+],
+[
+"Ink | [",
+"[",
+"DM Mono Regular",
+1.0,
+0.0
+],
+[
+"Ink | [.001",
+"[",
+"DM Mono Regular",
+1.0,
+0.0
+],
+[
+"Ink | [8]",
+"[8]",
+"DM Mono Regular",
+1.0,
+0.0
+],
+[
+"Ink | ]",
+"]",
+"DM Mono Regular",
+1.0,
+0.0
+],
+[
+"Ink | ].001",
+"]",
+"DM Mono Regular",
+1.0,
+0.0
+],
+[
+"Ink | c. 1600",
+"c. 1600",
+"Lora Bold",
+1.0,
+0.0
+],
+[
+"Ink | c. 1600.001",
+"c. 1600",
+"Lora Bold",
+1.0,
+0.0
+],
+[
+"Ink | canoe",
+"canoe",
+"Lora Bold",
+1.0,
+0.0
+],
+[
+"Ink | CANOE",
+"canoe",
+"Lora Bold",
+1.0,
+0.0
+],
+[
+"Ink | CANOE.001",
+"canoe",
+"Lora Bold",
+1.0,
+0.0
+],
+[
+"Ink | CARRACK",
+"carrack",
+"Lora Bold",
+1.0,
+0.0
+],
+[
+"Ink | CORACLE",
+"coracle",
+"Lora Bold",
+1.0,
+0.0
+],
+[
+"Ink | EARLIER",
+"EARLIER",
+"Oswald Bold",
+1.0,
+0.0
+],
+[
+"Ink | galleon",
+"galleon",
+"Lora Bold",
+1.0,
+0.0
+],
+[
+"Ink | GALLEON",
+"galleon",
+"Lora Bold",
+1.0,
+0.0
+],
+[
+"Ink | GALLEON.001",
+"galleon",
+"Lora Bold",
+1.0,
+0.0
+],
+[
+"Ink | HOUSEBOAT",
+"houseboat",
+"Lora Bold",
+1.0,
+0.0
+],
+[
+"Ink | HOVERCRAFT",
+"hovercraft",
+"Lora Bold",
+1.0,
+0.0
+],
+[
+"Ink | KAYAK",
+"kayak",
+"Lora Bold",
+1.0,
+0.0
+],
+[
+"Ink | KAYAK.001",
+"kayak",
+"Lora Bold",
+1.0,
+0.0
+],
+[
+"Ink | LONGSHIP",
+"longship",
+"Lora Bold",
+1.0,
+0.0
+],
+[
+"Ink | RECENT",
+"RECENT",
+"Oswald Bold",
+1.0,
+0.0
+],
+[
+"Ink | RUNABOUT",
+"runabout",
+"Lora Bold",
+1.0,
+0.0
+],
+[
+"Ink | RUNABOUT.001",
+"runabout",
+"Lora Bold",
+1.0,
+0.0
+],
+[
+"Ink | SIZE",
+"SIZE",
+"Oswald Bold",
+1.0,
+0.0
+],
+[
+"Ink | smaller",
+"SMALLER",
+"Oswald Bold",
+1.0,
+-0.2
+],
+[
+"Ink | SPEEDBOAT",
+"speedboat",
+"Lora Bold",
+1.0,
+0.0
+],
+[
+"Ink | TRIREME",
+"trireme",
+"Lora Bold",
+1.0,
+0.0
+],
+[
+"Ink | yacht",
+"yacht",
+"Lora Bold",
+1.0,
+0.0
+],
+[
+"Ink | YACHT",
+"yacht",
+"Lora Bold",
+1.0,
+0.0
+],
+[
+"Ink | YACHT.001",
+"yacht",
+"Lora Bold",
+1.0,
+0.0
+],
+[
+"Ink | \u22125",
+"\u22125",
+"DM Mono Regular",
+1.0,
+0.0
+],
+[
+"Print | 0",
+"0",
+"Bfont Regular",
+0.047,
+0.0
+],
+[
+"Print | 1",
+"1",
+"Bfont Regular",
+0.047,
+0.0
+],
+[
+"Print | 2",
+"2",
+"Bfont Regular",
+0.047,
+0.0
+],
+[
+"Print | 3",
+"3",
+"Bfont Regular",
+0.047,
+0.0
+],
+[
+"Print | 4",
+"4",
+"Bfont Regular",
+0.047,
+0.0
+],
+[
+"Print | 5",
+"5",
+"Bfont Regular",
+0.047,
+0.0
+],
+[
+"Print | 6",
+"6",
+"Bfont Regular",
+0.047,
+0.0
+],
+[
+"Print | 7",
+"7",
+"Bfont Regular",
+0.047,
+0.0
+],
+[
+"Print | 8",
+"8",
+"Bfont Regular",
+0.047,
+0.0
+],
+[
+"Print | 9",
+"9",
+"Bfont Regular",
+0.047,
+0.0
+],
+[
+"Print | A",
+"A",
+"Bfont Regular",
+0.047,
+0.0
+],
+[
+"Print | B",
+"B",
+"Bfont Regular",
+0.047,
+0.0
+],
+[
+"Print | C",
+"C",
+"Bfont Regular",
+0.047,
+0.0
+],
+[
+"Print | D",
+"D",
+"Bfont Regular",
+0.047,
+0.0
+],
+[
+"Print | E",
+"E",
+"Bfont Regular",
+0.047,
+0.0
+],
+[
+"Print | F",
+"F",
+"Bfont Regular",
+0.047,
+0.0
+],
+[
+"Print | G",
+"G",
+"Bfont Regular",
+0.047,
+0.0
+],
+[
+"Print | H",
+"H",
+"Bfont Regular",
+0.047,
+0.0
+],
+[
+"Print | I",
+"I",
+"Bfont Regular",
+0.047,
+0.0
+],
+[
+"Print | J",
+"J",
+"Bfont Regular",
+0.047,
+0.0
+],
+[
+"Print | K",
+"K",
+"Bfont Regular",
+0.047,
+0.0
+],
+[
+"Print | L",
+"L",
+"Bfont Regular",
+0.047,
+0.0
+],
+[
+"Print | M",
+"M",
+"Bfont Regular",
+0.047,
+0.0
+],
+[
+"Print | N",
+"N",
+"Bfont Regular",
+0.047,
+0.0
+],
+[
+"Print | O",
+"O",
+"Bfont Regular",
+0.047,
+0.0
+],
+[
+"Print | P",
+"P",
+"Bfont Regular",
+0.047,
+0.0
+],
+[
+"Print | Q",
+"Q",
+"Bfont Regular",
+0.047,
+0.0
+],
+[
+"Print | R",
+"R",
+"Bfont Regular",
+0.047,
+0.0
+],
+[
+"Print | S",
+"S",
+"Bfont Regular",
+0.047,
+0.0
+],
+[
+"Print | T",
+"T",
+"Bfont Regular",
+0.047,
+0.0
+],
+[
+"Print | U",
+"U",
+"Bfont Regular",
+0.047,
+0.0
+],
+[
+"Print | V",
+"V",
+"Bfont Regular",
+0.047,
+0.0
+],
+[
+"Print | W",
+"W",
+"Bfont Regular",
+0.047,
+0.0
+],
+[
+"Print | X",
+"X",
+"Bfont Regular",
+0.047,
+0.0
+],
+[
+"Print | Y",
+"Y",
+"Bfont Regular",
+0.047,
+0.0
+],
+[
+"Print | Z",
+"Z",
+"Bfont Regular",
+0.047,
+0.0
+]
+],
+"caps_boat": [],
+"scene": [
+1,
+4084
+]
+}

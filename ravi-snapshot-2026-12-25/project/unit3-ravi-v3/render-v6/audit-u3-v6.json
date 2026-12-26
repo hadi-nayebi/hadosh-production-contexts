@@ -1,0 +1,77 @@
+{
+ "frames": [
+  1680,
+  4084
+ ],
+ "checks": [
+  {
+   "code": "W4",
+   "ok": false,
+   "msg": "01 | enamel is parented to the camera"
+  },
+  {
+   "code": "W4",
+   "ok": false,
+   "msg": "B033 is parented to the camera"
+  },
+  {
+   "code": "W4",
+   "ok": false,
+   "msg": "Flash is parented to the camera"
+  },
+  {
+   "code": "W4",
+   "ok": false,
+   "msg": "Ink | 01 is parented to the camera"
+  },
+  {
+   "code": "W4",
+   "ok": false,
+   "msg": "Shutter blade is parented to the camera"
+  },
+  {
+   "code": "W4",
+   "ok": false,
+   "msg": "Shutter blade.001 is parented to the camera"
+  },
+  {
+   "code": "W4",
+   "ok": false,
+   "msg": "Tag | 01 is parented to the camera"
+  },
+  {
+   "code": "W4",
+   "ok": false,
+   "msg": "Viewfinder corner is parented to the camera"
+  },
+  {
+   "code": "W4",
+   "ok": false,
+   "msg": "Viewfinder corner.001 is parented to the camera"
+  },
+  {
+   "code": "W4",
+   "ok": false,
+   "msg": "Viewfinder corner.002 is parented to the camera"
+  },
+  {
+   "code": "W4",
+   "ok": false,
+   "msg": "Viewfinder corner.003 is parented to the camera"
+  }
+ ],
+ "events": [],
+ "world": [],
+ "flags": [],
+ "result": "FAIL",
+ "failed": [
+  "W4"
+ ],
+ "options": {
+  "preset": null,
+  "refs": {},
+  "free": [],
+  "eval": "fcurve",
+  "source": "/home/hatch/workspace/projects/section-zero-blender/unit3-ravi-v3/work/project/opening/Picture-03-Ravi-v6.blend"
+ }
+}

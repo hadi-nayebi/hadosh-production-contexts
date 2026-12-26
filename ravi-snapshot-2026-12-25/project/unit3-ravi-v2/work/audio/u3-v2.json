@@ -1,0 +1,127 @@
+{
+ "frames": 4084,
+ "score": "/home/hatch/workspace/projects/section-zero-blender/clean-music/units/u3-clean-bed.wav",
+ "offset": 0,
+ "used": 6534400,
+ "end_fade": 0,
+ "gain": 1.0,
+ "next_unit_offset": 6534400,
+ "covers_unit": true,
+ "takes": [
+  {
+   "take": "/home/hatch/workspace/projects/section-zero-blender/unit1-final/work/snd/03/B021.wav",
+   "old": 1,
+   "new": 1
+  },
+  {
+   "take": "/home/hatch/workspace/projects/section-zero-blender/unit1-final/work/snd/03/B022.wav",
+   "old": 194,
+   "new": 194
+  },
+  {
+   "take": "/home/hatch/workspace/projects/section-zero-blender/unit1-final/work/snd/03/B023.wav",
+   "old": 443,
+   "new": 434
+  },
+  {
+   "take": "/home/hatch/workspace/projects/section-zero-blender/unit1-final/work/snd/03/B024.wav",
+   "old": 672,
+   "new": 663
+  },
+  {
+   "take": "/home/hatch/workspace/projects/section-zero-blender/unit1-final/work/snd/03/B025.wav",
+   "old": 886,
+   "new": 865
+  },
+  {
+   "take": "/home/hatch/workspace/projects/section-zero-blender/unit1-final/work/snd/03/B026.wav",
+   "old": 1105,
+   "new": 1095
+  },
+  {
+   "take": "/home/hatch/workspace/projects/section-zero-blender/unit1-final/work/snd/03/B027.wav",
+   "old": 1344,
+   "new": 1334
+  },
+  {
+   "take": "/home/hatch/workspace/projects/section-zero-blender/unit1-final/work/snd/03/B028.wav",
+   "old": 1688,
+   "new": 1668
+  },
+  {
+   "take": "/home/hatch/workspace/projects/section-zero-blender/unit1-final/work/snd/03/B029.wav",
+   "old": 1918,
+   "new": 1898
+  },
+  {
+   "take": "/home/hatch/workspace/projects/section-zero-blender/unit1-final/work/snd/03/B030.wav",
+   "old": 2207,
+   "new": 2187
+  },
+  {
+   "take": "/home/hatch/workspace/projects/section-zero-blender/unit1-final/work/snd/03/B031.wav",
+   "old": 2503,
+   "new": 2483
+  },
+  {
+   "take": "/home/hatch/workspace/projects/section-zero-blender/unit1-final/work/snd/03/B032.wav",
+   "old": 2598,
+   "new": 2578
+  },
+  {
+   "take": "/home/hatch/workspace/projects/section-zero-blender/unit1-final/work/snd/03/B033.wav",
+   "old": 2981,
+   "new": 2961
+  },
+  {
+   "take": "/home/hatch/workspace/projects/section-zero-blender/unit1-final/work/snd/03/B034.wav",
+   "old": 3260,
+   "new": 3232
+  },
+  {
+   "take": "/home/hatch/workspace/projects/section-zero-blender/unit1-final/work/snd/03/B035.wav",
+   "old": 3520,
+   "new": 3476
+  },
+  {
+   "take": "/home/hatch/workspace/projects/section-zero-blender/unit1-final/work/snd/03/B035.1.wav",
+   "old": 3905,
+   "new": 3861
+  },
+  {
+   "take": "/home/hatch/workspace/projects/section-zero-blender/unit1-final/work/snd/03/B036.wav",
+   "old": 4115,
+   "new": 4054
+  }
+ ],
+ "peak": 0.809194803237915,
+ "effects": [
+  {
+   "wav": "/home/hatch/workspace/projects/section-zero-blender/unit3-ravi-v2/work/audio/shutter-x0346.wav",
+   "sample_offset": 4745643,
+   "samples": 41867,
+   "frame": 2967.026875
+  }
+ ],
+ "shutter": {
+  "flash_start_orig": 2984,
+  "flash_start_out": 2964,
+  "sample": 4745643,
+  "frame": 2967.026875
+ },
+ "bed_copy": {
+  "ok": true,
+  "max_err": 0.0,
+  "max_err_lsb24": 0.0,
+  "samples": 6534400
+ },
+ "loudness": {
+  "lufs": -14.5,
+  "true_peak": -1.8,
+  "ok": true
+ },
+ "clicks": [
+  98.9828,
+  98.9829
+ ]
+}
