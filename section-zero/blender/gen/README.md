@@ -15,3 +15,9 @@ Use [opening.json](opening.json) to match the two scenes, their libraries, frame
 Use Blender 4.3.2. Restore the scene and library paths recorded in the manifest in a working copy. Unit 1 uses audio strips. Unit 2 uses an external mix. The manifest lists the approved local start frames for Unit 2 after the pauses were adjusted. Applying those offsets twice will shift the narration.
 
 Keep a copy of the approved files untouched. Check the nested workshop link, font paths and audio paths when relocating the project. Compare picture, narration and the join with the approved movies before replacing any source. The scene digests identify the original files. They do not certify that a fresh render matches the approvals.
+
+## Timed two-unit draft
+
+The [render and review package](draft/) uses the unchanged GEN scene files with relocated library links in three separate working copies. The editor master joins the two camera strips with the approved stereo mix. Individual Unit 1 recordings remain external. The timed draft uses 1,368 fresh Cycles pictures and 4,104 playback frames. [The benchmark](draft/benchmark.json) separates render time from assembly and review. [The review moments](draft/moments.csv) apply only to the marked copy.
+
+The working archive `Direction-01-02-Blender.zip` is stored separately with the films. Its SHA-256 is `7dc9b4679737b77c50ff1c3974e72fb97ea8475ed2dcdb32ea50a1c923ad3be7`. Verify the extracted media against [assets.sha256](draft/assets.sha256) before using it for a new run.

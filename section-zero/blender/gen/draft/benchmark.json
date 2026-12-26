@@ -1,0 +1,35 @@
+{
+  "title": "Direction | Units 1 and 2",
+  "blender": "4.3.2",
+  "renderer": "Cycles CPU",
+  "cpu": "Intel Xeon Platinum 8573C",
+  "render_threads": 8,
+  "resolution": [512, 288],
+  "samples": 1,
+  "picture_rate": 10,
+  "playback_rate": 30,
+  "playback_frames": 4104,
+  "duration_seconds": 136.8,
+  "unit_2_first_frame": 1357,
+  "timing_scope": "One run with approved picture sources already local. Existing scene files opened directly. The GEN builder was not rerun. Includes working-copy setup. Audio recovery and review overlapped rendering. Upload, source packaging and subsequent checks are separate.",
+  "unit_render_seconds": [
+    {"unit": 1, "pictures": 452, "seconds": 161.69},
+    {"unit": 2, "pictures": 916, "seconds": 337.11}
+  ],
+  "setup_before_blender_seconds": 38.48,
+  "blender_process_seconds_including_scene_load_and_exit": 509.03,
+  "encode_and_check_seconds": {"clean": 21.15, "first_review": 21.08, "revised_review": 13.18},
+  "elapsed_from_start_seconds": {
+    "clean": 568.87,
+    "initial_review": 590.19,
+    "revised_review": 638.85,
+    "revised_review_automated_checks": 645.76,
+    "review_drive_upload_verified": 662.90
+  },
+  "sha256": {
+    "approved_joined_preview": "94bb0701b721986d9801efae456645b7f4933f1d5a3695f5b4d3dd2e38dc69da",
+    "aac_packet_payload": "179430f547ca741bca1a76e74f9c3e2e778dffb898b8d3a1414bb2a87ad7eb3f",
+    "Direction-01-02-Clean.mp4": "d8174ad3624816e6a543a3df6a90aade8680a20382d4d0cbd58721aa6fbdb636",
+    "Direction-01-02-Magenta.mp4": "be7a0d2010dcaa98350393168b418d9da70a18e25e9287f1288e03f72dba3030"
+  }
+}
