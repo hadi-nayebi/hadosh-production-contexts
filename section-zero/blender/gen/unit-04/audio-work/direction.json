@@ -1,0 +1,14 @@
+{
+  "film": "Direction",
+  "fps": 30,
+  "audio_hz": 48000,
+  "dimensions": [1280, 720],
+  "units": [
+    {"number": 1, "title": "The workshop", "frames": 1356, "scene": "unit1-final/Atelier-Ravi-GEN.blend"},
+    {"number": 2, "title": "One number", "frames": 2748, "scene": "unit2-build/Picture-02-GEN.blend"},
+    {"number": 3, "title": "Plane and direction", "frames": 4084, "scene": "unit3-build/Picture-03-GEN.blend"},
+    {"number": 4, "title": "A third dimension", "frames": 1962, "scene": "unit4-build/Picture-04-GEN.blend"},
+    {"number": 5, "title": "What boats share", "frames": 3236, "scene": "unit5-build/Picture-05-GEN.blend"},
+    {"number": 6, "title": "A different three", "frames": 2346, "scene": "unit6-build/Picture-06-GEN.blend"}
+  ]
+}
