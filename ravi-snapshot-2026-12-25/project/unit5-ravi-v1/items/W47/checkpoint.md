@@ -1,0 +1,4 @@
+- 05:19:43 start, brief read
+- ~05:20:30 inspected curves: Root|kind alpha 0@2544->1@2565, Suffix|kind 0@2572->1@2591; scale pops 0->final at entrance start
+- ~05:22:55 apply.py written and run on Direction-05-W47.blend (saved); before/after dumps taken
+- 05:23:23 verify PASS (landing +11 -> 0 on both, other-object signature identical, exits untouched); deliverables written

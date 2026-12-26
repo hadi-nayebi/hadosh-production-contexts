@@ -1,0 +1,4 @@
+- 10:19:47 started, read brief
+- 10:20:53 inspected: Root|dark alpha fade 2597->1.0@2619, scale on 2598; Suffix|dark 2621->1.0@2640; words Dark 2608, darkness. 2629 (clock t*30+1)
+- 10:23:04 apply+verify run done (125 s Blender run incl. two full signatures + save + revert)
+- 10:23:43 deliverables written, done

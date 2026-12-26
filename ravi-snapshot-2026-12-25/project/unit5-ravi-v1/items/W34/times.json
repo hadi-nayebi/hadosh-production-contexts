@@ -1,0 +1,9 @@
+{
+ "start": "2026-12-23T05:19:39-05:00",
+ "edit_s": null,
+ "analysis_s": 318,
+ "verify_s": 60,
+ "total_s": 378,
+ "estimate_s": 480,
+ "notes": "No apply.py/blend edit: pause is applied at assembly (picture hold + voice silence). ~4 min of total was one ffmpeg decode of the Cut 16 film under CPU contention (Unit 4 render running)."
+}

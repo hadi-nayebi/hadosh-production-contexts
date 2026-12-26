@@ -1,0 +1,40 @@
+{
+ "sample_exact": {
+  "compare": "bed == recording[59.372 s + n] x envelope (n >= 1 s, after the join crossfade)",
+  "max_err_lsb24": 0.998,
+  "pass_": true
+ },
+ "mix_is_bed_plus_voice": 3e-08,
+ "voice_takes_identical_to_cut16": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "music_every_0.5s": {
+  "min_dB": -55.6,
+  "blocks_below_55": 2,
+  "longest_low_under_voice_s": 0.5,
+  "pass_": true
+ },
+ "join_4_5_bed_dB_m4_p4": [
+  -50.4,
+  -52.4,
+  -45.2,
+  -43.8,
+  -43.3,
+  -47.5,
+  -49.0,
+  -50.0,
+  -49.7,
+  -41.2,
+  -39.8,
+  -41.0,
+  -46.7,
+  -50.9,
+  -53.3,
+  -55.6
+ ],
+ "join_5_6": "seamless by plan (recording contiguous at sample 7785864); Unit 6 bed built in its upgrade; plan check min -49.6 dB (clean-music/logs/qa_joins.json)",
+ "loudness": "Summary: Integrated loudness: I: -14.7 LUFS Threshold: -25.9 LUFS Loudness range: LRA: 3.2 LU Threshold: -35.9 LUFS LRA low: -17.5 LUFS LRA high: -14.4 LUFS True peak: Peak: -1.9 dBFS [out#0/null @ 0x5952c3f50200] video:0KiB audio:19281KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown size=N/A time=00:01:42.83 bitrate=N/A speed= 63x elapsed=0:00:01.63",
+ "max_sample_step": 0.2069
+}

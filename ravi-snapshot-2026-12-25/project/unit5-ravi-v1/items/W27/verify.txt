@@ -1,0 +1,15 @@
+W27 / U5-27 verify (run on a fresh copy of Direction-05.blend; copy deleted after)
+Word: "is." clock t0 34.3333 s -> 1030.0 x30; scene frame_start=1 -> word starts F1031 (matches inventory). P=1031.
+Mechanism: u5lib.add_glow (Unit 2/3 envelope 0@1025, full@1031, hold to 1037, 0@1045), AMBER added to each object's own baked colour. peak=0.6.
+Landing: colour reaches full at F1031 = word frame (+0). Plateau 1031-1037, back to baked values at F1045.
+Changed frames: 1026..1044 on color[0..2] only, both objects. Alpha, scale, location, rotation unchanged (no blink possible).
+Overshoot: colour is intentionally above the old value inside the pulse (accent); nothing else exceeds its old max. Envelope is monotonic up / flat / monotonic down, no ringing.
+hearth   RGB 1.000/0.468/0.080 -> peak 1.553/0.780/0.155
+heart    RGB 1.000/0.880/0.468 -> peak 1.553/1.192/0.543
+all_curves_signature(skip=both objects): before de40d4ed...a4ac == after de40d4ed...a4ac -> identical.
+Picture proof (scripts/render_frames.py, PNGs F1024=P-7 and F1031=P; origin projects to screen centre 640,360):
+  peak 0.6:  luma core 12x12 px 220.4 -> 237.0 (+16.6), 40x40 px 94.5 -> 102.7 (+8.2), 100x100 +1.7; max pixel +37.5; changed px 2734 (bbox 592-691 x 315-403)
+  peak 0.35: core +11.2, 40x40 +5.2 (judged too subtle: the origin is ~20 px wide, small on a phone)
+  Clipping: no pixel has all three channels at 255 before or after (no white blowout); R-channel-255 pixels 1395 -> 1556 (core was already R-saturated; hue warms, halo grows).
+W06 comparison: no glow_params.json yet at 05:25; W06 checkpoint says peak 0.3 on the arrowheads (+28.5 luma, base colour ~0.47 linear). The origin starts far brighter (core luma 220, R already 1.0), so the same peak would give only ~+10 here; 0.6 gives +16.6 core / +8.2 halo, the largest step before the core saturates further. Same mechanism and envelope; peak differs by design because the base brightness differs. Coordinator may align if Hadi prefers equal peaks.
+Full before/after values: verify_raw.txt

@@ -1,0 +1,48 @@
+queued 2026-12-25T04:41:01+00:00
+04:48:07 avail 1995 MB inside lock
+unit5-ravi-v2/fix-v8/run_apply_v2.sh: line 7: /usr/bin/time: No such file or directory
+EXIT 127
+flock_exit 0 2026-12-25T04:48:07+00:00
+requeued 2026-12-25T04:48:21+00:00 after /usr/bin/time fix
+04:52:43 avail 1625 MB inside lock
+MEMGATE FAIL avail 1625 < 1800
+flock_exit 3 2026-12-25T04:52:43+00:00
+requeued2 2026-12-25T04:52:53+00:00 after MEMGATE 1625<1800
+04:54:47 avail 2541 MB inside lock
+RSS append 1140 MB 3.4 s
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Traceback (most recent call last):
+  File "/home/hatch/workspace/projects/section-zero-blender/unit5-ravi-v2/fix-v8/apply_u5_v2.py", line 201, in <module>
+    assert d < 2e-3, ('settled tail not on a hub', k, f, list(t), d)
+           ^^^^^^^^
+AssertionError: ('settled tail not on a hub', 'canoe', 1101, [3.792621374130249, 3.2372729778289795, 0.8847867250442505], 0.9732178920229693)
+
+Error: script failed, file: 'unit5-ravi-v2/fix-v8/apply_u5_v2.py', exiting.
+
+Blender quit
+EXIT 1
+flock_exit 0 2026-12-25T04:54:55+00:00
+requeued3 2026-12-25T04:55:47+00:00 FAR_OLD corrected to measured v8 tail point
+05:00:24 avail 1816 MB inside lock
+RSS append 1135 MB 5.0 s
+RSS read-old 1732 MB 12.0 s
+RSS shafts 1733 MB 79.0 s
+RSS arcs 1733 MB 92.6 s
+RSS camera 1733 MB 93.2 s
+VERIFY {"tail_on_hub_max": 1.43e-05, "tail_vs_old_line_max": 0.0001012, "neck_end_max": 4e-07, "tip_max": 2.02e-05, "shaft_dir_vs_head_deg": 0.0374259} {"up_tilt_deg": 2e-06, "aim_err_deg": 0.029049, "pos_vs_old_outside_holds": 0.0}
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Traceback (most recent call last):
+  File "/home/hatch/workspace/projects/section-zero-blender/unit5-ravi-v2/fix-v8/apply_u5_v2.py", line 450, in <module>
+    assert chk['tail_on_hub_max'] <= 1e-5, chk
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'tail_on_hub_max': 1.43e-05, 'tail_vs_old_line_max': 0.0001012, 'neck_end_max': 4e-07, 'tip_max': 2.02e-05, 'shaft_dir_vs_head_deg': 0.0374259}
+
+Error: script failed, file: 'unit5-ravi-v2/fix-v8/apply_u5_v2.py', exiting.
+
+Blender quit
+EXIT 1
+flock_exit 0 2026-12-25T05:02:15+00:00
+requeued4 2026-12-25T05:02:30+00:00 u-fit tol 5e-6
+05:07:28 avail 1438 MB inside lock
+MEMGATE FAIL avail 1438 < 1800
+flock_exit 3 2026-12-25T05:07:28+00:00

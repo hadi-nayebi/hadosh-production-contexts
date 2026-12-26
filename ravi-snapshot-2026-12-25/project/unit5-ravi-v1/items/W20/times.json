@@ -1,0 +1,1 @@
+{"start": "2026-12-23T05:19:42-05:00", "start_epoch": 1798021182, "edit_s": 186, "verify_s": 48, "total_s": 234, "estimate_s": 480, "notes": "Blender runs ~12-80 s each at -t 1 under CPU contention (all_curves_signature over whole scene is the slow part). apply.py idempotent: second run skips (already lands F639)."}

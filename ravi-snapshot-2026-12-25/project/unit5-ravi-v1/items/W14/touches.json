@@ -1,0 +1,3 @@
+{"objects": ["Tag | houseboat • porcelain", "Tag | houseboat • lettering", "Tag | houseboat • leader"],
+ "changed_frames": [458, 485], "render_frames": [458, 486],
+ "note": "keys rewritten 458-485 (+ pin key at 457 = original hidden state, + guard key 486 = original value); evaluation identical outside 458-485 (drop 485-510, exit 531-540). Render 458-486 to be safe."}

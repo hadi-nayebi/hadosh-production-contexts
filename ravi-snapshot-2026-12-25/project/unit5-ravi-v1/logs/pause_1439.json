@@ -1,0 +1,17 @@
+{
+  "item": "U5-34",
+  "gap": {"take_a": "B053 ...most of each arrow runs together.", "speech_off_s": 48.19, "take_b": "B053.1 There are two ways to draw these arrows.", "speech_on_s": 48.767, "old_gap_s": 0.577, "new_gap_s": 0.710, "target": "sentence 0.70-0.95 s"},
+  "hold_frame": 1439,
+  "hold_frame_note": "Unit 5 local frame (Cut 16 numbering, F1 = film 0-based index 10157). Duplicate F1439 4 times, inserted right after F1439. Last truly still frame of the scene: no frame inside the voice silence is still (the U5-33 accent ramp runs through the whole gap).",
+  "add": 4,
+  "voice_insert_sample_local": 2313600,
+  "voice_insert_note": "48 kHz Unit-5-local sample = 48.200 s = start of local F1447 (1446*1600); inside the silence 48.19-48.767 s (peak |x| < 0.004 from 48.19 s). Insert 6400 samples of digital silence (4 frames). Film-voice sample = 16251200 + 2313600 = 18564800.",
+  "music": "untouched (continuous); unit becomes 4 frames longer",
+  "picture_voice_offset_window": "F1440-F1446 (0.233 s, last tail of 'together.') picture runs 4 f behind voice; measured worst error max 8/255 luma, mean 0.058; from F1447 on sync is exactly as before (+4 both)",
+  "proof": {
+    "blend_curves": "all fcurves of all objects identical F1425..F1439 (max change 0); first change F1439->F1440 is Shaft|canoe colour 5.0e-5",
+    "yuv_cut16": "F1438 vs F1439 max |diff| 1 (codec noise, 161 px); F1430 vs F1439 max 1; held copies of F1439 are byte-identical by construction (md5 of F1439 yuv 48b34f42a88923b71303da1bc775847d)",
+    "in_gap_frames_not_still": "F1447..F1463 per-frame yuv max diff 6..65 (accent U5-33 brightening/scale pulse); holding any of them would freeze a visible ramp",
+    "lag_error_yuv_max": {"F1440":1,"F1441":1,"F1442":2,"F1443":4,"F1444":5,"F1445":6,"F1446":8}
+  }
+}

@@ -1,0 +1,27 @@
+{
+ "item": "U5-24",
+ "hold_frame": 821,
+ "add": 6,
+ "meaning": "after local frame 821 insert 6 copies of frame 821; old F822+ becomes F828+ (all later picture +6)",
+ "voice_insert_sample_local": 1313600,
+ "voice_insert_time_local_s": 27.36667,
+ "voice_insert_sample_film": 17564800,
+ "voice_insert_len_samples": 9600,
+ "voice_insert_content": "digital silence (zeros), 48 kHz",
+ "music": "untouched (continuous run, only voice and picture move)",
+ "gap_before_s": 1.41,
+ "gap_after_s": 1.61,
+ "proof": {
+  "source": "Cut 16 MP4 decoded yuv420p 1280x720; local F = film index - 10156 (F770 = idx 10926 = 364.200 s, pts verified CFR start 0)",
+  "bit_identical_consecutive_frames": "none exist anywhere in F770-859 (H.264 re-encode noise), so stillness = codec-noise-level diff",
+  "F821_vs_F822": {
+   "mean_abs": 0.0002,
+   "max_abs": 1,
+   "px_gt4": 0
+  },
+  "still_run": "F807-F829: every consecutive pair max diff <=3, px>4 = 0 (F803->804..806->807 have 10 px at 9; F802->803 real change)",
+  "motion_resumes": "F830 (px>4 grows: 15, 56, 296, ... axis-word fade) -- later than the brief's F820 estimate",
+  "voice": "B051 speech tail below -60 dBFS by 26.28 s; floor -72..-84 dBFS from 26.41 s to 27.379 s; B052 onset rises from 27.380 s (-72) to -60 at 27.388 s; speech 27.59 s",
+  "insert_point_margin": "27.3667 s is 13 ms before B052's first rise, inside the -75 dB floor: B052 and everything after moves +9600 samples intact"
+ }
+}

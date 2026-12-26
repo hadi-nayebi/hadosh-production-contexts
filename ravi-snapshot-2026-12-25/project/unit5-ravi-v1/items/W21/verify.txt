@@ -1,0 +1,29 @@
+W21 / U5-21 verify (code-only). Frames 640..705 shown; F661 = "speed" (clock.json t0 21.9933 s, frame_start 1).
+signature of all other objects: before 10ad5fa610249c0c after 10ad5fa610249c0c -> IDENTICAL
+Print example cutter scale[0]: changed frames (651, 653); max before 0.0001 after 0.0001; first-max frame before F654 after F651
+  scale[0] before 648..700: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 0.0, 0.0, 0.0, 0.0, 0.0]
+  scale[0] after  648..700: [0.0, 0.0, 0.0, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 0.0, 0.0, 0.0, 0.0, 0.0]
+Print example cutter scale[1]: changed frames (651, 653); max before 0.0001 after 0.0001; first-max frame before F654 after F651
+Print example cutter scale[2]: changed frames (651, 653); max before 0.0022 after 0.0022; first-max frame before F654 after F651
+Print example cutter color[0]: changed frames (651, 653); max before 0.2831 after 0.2831; first-max frame before F654 after F651
+Print example cutter color[1]: changed frames (651, 653); max before 0.6795 after 0.6795; first-max frame before F654 after F651
+Print example cutter color[2]: changed frames (651, 653); max before 0.8963 after 0.8963; first-max frame before F654 after F651
+Print example cutter color[3]: changed frames (651, 663); max before 1.0000 after 1.0000; first-max frame before F664 after F661
+  alpha before 650..666: [0.0, 0.0, 0.0, 0.0, 0.032382, 0.1097089, 0.2209595, 0.3548258, 0.5, 0.6451742, 0.7790405, 0.890291, 0.967618, 0.9997135, 1.0, 1.0, 1.0]
+  alpha after  650..666: [0.0, 0.032382, 0.1097089, 0.2209595, 0.3548258, 0.5, 0.6451742, 0.7790405, 0.890291, 0.967618, 0.9997135, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+  alpha exit 678..698 unchanged: True
+  scale keys after: [[650.0, 0.0, 'LINEAR'], [651.0, 5.8e-05, 'LINEAR'], [652.0, 5.8e-05, 'LINEAR']] ... [[664.0, 5.8e-05, 'LINEAR'], [695.0, 5.8e-05, 'LINEAR'], [696.0, 0.0, 'LINEAR']]
+Print example speedboat scale[0]: changed frames (651, 653); max before 0.0001 after 0.0001; first-max frame before F654 after F651
+  scale[0] before 648..700: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 0.0, 0.0, 0.0, 0.0, 0.0]
+  scale[0] after  648..700: [0.0, 0.0, 0.0, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 5.75e-05, 0.0, 0.0, 0.0, 0.0, 0.0]
+Print example speedboat scale[1]: changed frames (651, 653); max before 0.0001 after 0.0001; first-max frame before F654 after F651
+Print example speedboat scale[2]: changed frames (651, 653); max before 0.0025 after 0.0025; first-max frame before F654 after F651
+Print example speedboat color[0]: changed frames (651, 653); max before 1.0000 after 1.0000; first-max frame before F654 after F651
+Print example speedboat color[1]: changed frames (651, 653); max before 0.4969 after 0.4969; first-max frame before F654 after F651
+Print example speedboat color[2]: changed frames (651, 653); max before 0.2346 after 0.2346; first-max frame before F654 after F651
+Print example speedboat color[3]: changed frames (651, 663); max before 1.0000 after 1.0000; first-max frame before F664 after F661
+  alpha before 650..666: [0.0, 0.0, 0.0, 0.0, 0.032382, 0.1097089, 0.2209595, 0.3548258, 0.5, 0.6451742, 0.7790405, 0.890291, 0.967618, 0.9997135, 1.0, 1.0, 1.0]
+  alpha after  650..666: [0.0, 0.032382, 0.1097089, 0.2209595, 0.3548258, 0.5, 0.6451742, 0.7790405, 0.890291, 0.967618, 0.9997135, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+  alpha exit 678..698 unchanged: True
+  scale keys after: [[650.0, 0.0, 'LINEAR'], [651.0, 5.8e-05, 'LINEAR'], [652.0, 5.8e-05, 'LINEAR']] ... [[664.0, 5.8e-05, 'LINEAR'], [695.0, 5.8e-05, 'LINEAR'], [696.0, 0.0, 'LINEAR']]
+RESULT: PASS

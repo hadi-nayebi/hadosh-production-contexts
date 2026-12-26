@@ -1,0 +1,213 @@
+{
+ "voice_match_first27s_maxdiff": 0.0,
+ "cut16": {
+  "median": 24.075008764873758,
+  "p5": 10.767401803466997,
+  "min": -1.7796962753627241,
+  "min_at_s": 88.0,
+  "n_below_10dB": 8,
+  "music_min_voiced": -74.12652273329468,
+  "music_low_runs": [
+   0.5,
+   7.5,
+   14.5,
+   99.5,
+   100.0,
+   100.5,
+   101.0,
+   101.5,
+   102.0
+  ]
+ },
+ "v1": {
+  "median": 23.70028885434436,
+  "p5": 7.775133689152222,
+  "min": 1.8391097427122602,
+  "min_at_s": 26.0,
+  "n_below_10dB": 11,
+  "music_min_voiced": -55.57526091569884,
+  "music_low_runs": [
+   3.5,
+   10.5
+  ]
+ },
+ "closest_v1_blocks": [
+  {
+   "v1_t": 26.0,
+   "v1_voice_minus_music": 1.8,
+   "voice_db": -39.9,
+   "music_db": -41.8,
+   "cut16_t": 26.0,
+   "cut16_voice_minus_music": 4.2,
+   "cut16_music_db": -44.1
+  },
+  {
+   "v1_t": 76.0,
+   "v1_voice_minus_music": 2.1,
+   "voice_db": -38.7,
+   "music_db": -40.9,
+   "cut16_t": 75.5,
+   "cut16_voice_minus_music": 6.7,
+   "cut16_music_db": -38.6
+  },
+  {
+   "v1_t": 56.5,
+   "v1_voice_minus_music": 2.7,
+   "voice_db": -41.8,
+   "music_db": -44.5,
+   "cut16_t": 56.0,
+   "cut16_voice_minus_music": 14.7,
+   "cut16_music_db": -46.5
+  },
+  {
+   "v1_t": 42.5,
+   "v1_voice_minus_music": 3.4,
+   "voice_db": -38.9,
+   "music_db": -42.3,
+   "cut16_t": 42.5,
+   "cut16_voice_minus_music": 27.9,
+   "cut16_music_db": -47.8
+  },
+  {
+   "v1_t": 97.5,
+   "v1_voice_minus_music": 4.3,
+   "voice_db": -41.2,
+   "music_db": -45.5,
+   "cut16_t": 97.0,
+   "cut16_voice_minus_music": 5.7,
+   "cut16_music_db": -38.7
+  },
+  {
+   "v1_t": 31.0,
+   "v1_voice_minus_music": 5.2,
+   "voice_db": -41.2,
+   "music_db": -46.3,
+   "cut16_t": 31.0,
+   "cut16_voice_minus_music": -10.6,
+   "cut16_music_db": -46.7
+  },
+  {
+   "v1_t": 36.0,
+   "v1_voice_minus_music": 5.7,
+   "voice_db": -30.5,
+   "music_db": -36.3,
+   "cut16_t": 36.0,
+   "cut16_voice_minus_music": -34.6,
+   "cut16_music_db": -36.9
+  },
+  {
+   "v1_t": 59.0,
+   "v1_voice_minus_music": 7.2,
+   "voice_db": -34.6,
+   "music_db": -41.8,
+   "cut16_t": 58.5,
+   "cut16_voice_minus_music": -28.8,
+   "cut16_music_db": -40.6
+  },
+  {
+   "v1_t": 84.5,
+   "v1_voice_minus_music": 7.7,
+   "voice_db": -31.6,
+   "music_db": -39.3,
+   "cut16_t": 84.0,
+   "cut16_voice_minus_music": 17.2,
+   "cut16_music_db": -44.0
+  },
+  {
+   "v1_t": 50.5,
+   "v1_voice_minus_music": 7.8,
+   "voice_db": -35.0,
+   "music_db": -42.8,
+   "cut16_t": 50.0,
+   "cut16_voice_minus_music": 23.4,
+   "cut16_music_db": -45.0
+  }
+ ],
+ "music_raised_3dB_blocks_s": [
+  0.0,
+  0.5,
+  4.0,
+  5.0,
+  7.5,
+  11.0,
+  11.5,
+  12.0,
+  14.0,
+  14.5,
+  15.0,
+  17.5,
+  18.0,
+  25.5,
+  28.0,
+  28.5,
+  29.0,
+  32.0,
+  32.5,
+  39.5,
+  42.0,
+  42.5,
+  43.0,
+  43.5,
+  54.5,
+  57.0,
+  57.5,
+  58.0,
+  58.5,
+  60.0,
+  60.5,
+  70.5,
+  72.0,
+  72.5,
+  73.5,
+  82.5,
+  84.5,
+  85.0,
+  85.5,
+  86.0,
+  86.5,
+  88.5,
+  99.5,
+  100.0,
+  100.5,
+  101.0,
+  101.5,
+  102.0
+ ],
+ "exact": {
+  "voice_mapped_maxdiff_vs_v1voice": 0.28778383135795593,
+  "v1": {
+   "median": 23.70028885434436,
+   "p5": 7.775133689152222,
+   "min": 1.8391097427122602
+  },
+  "cut16_same_voice": {
+   "median": 23.83733988841514,
+   "p5": 8.393213792460358,
+   "min": -3.141705958738193
+  },
+  "blocks_v1_ratio_below_10dB_and_3dB_worse_than_cut16 (t,voice_db,v1_ratio,cut16_ratio)": [
+   [
+    42.5,
+    -38.9,
+    3.4,
+    8.5
+   ],
+   [
+    84.5,
+    -31.6,
+    7.7,
+    13.0
+   ]
+  ],
+  "voice_above_-30dB_with_ratio_below_12dB": [
+   [
+    82.5,
+    10.6
+   ],
+   [
+    86.5,
+    11.9
+   ]
+  ]
+ }
+}

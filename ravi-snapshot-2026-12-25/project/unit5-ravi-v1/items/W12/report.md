@@ -1,0 +1,5 @@
+W12 / U5-12 SPEEDBOAT tag: DONE, all 11 code checks PASS (verify.txt), strip.png proof, 7.9 min of 16 min estimate.
+Before: dark empty rectangle at F401 fading up to full over 401–417, scale fixed. After: hidden until F409, 3 % dot at full opacity, kit ease-out grow (plate + lettering as one unit about the plate centre) to exactly 100 % at F417, then Unit 1's three hops screen-up (22.9 / 10.3 / 4.6 px, contacts 426/432/436); leader always runs from its arrow to the plate's attach point (gap ≤0.01 px), stretching with each hop.
+Landing F417 (not "third" F420): it is the old full frame, 2 f after "That", and the bounces settle at F436 just before the lift starts (437); landing on F420 would push the last hop into the lift.
+Untouched: everything from F437 on (lift 437–471, exit 531–540), all other objects (signature identical). Changed frames 401–437 (touches.json).
+Reusable: tag_grow.grow_tag_in_place(plate, lettering, leader, P, first_visible) with params.json defaults (apex_i 8, DOT 0.03, U1_HOPS, 22.9 px) for W14/HOUSEBOAT.

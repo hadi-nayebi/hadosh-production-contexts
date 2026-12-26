@@ -1,0 +1,18 @@
+PROBE live 65 alpha150 {'max': 0.0, 'nonzero': 0} photo alpha {1: 0.0, 8: 0.0, 9: 0.0, 20: 0.8725, 30: 1.0, 60: 1.0, 100: 1.0, 150: 1.0, 200: 0.9424, 250: 0.84, 280: 0.6837, 295: 0.0689, 303: 0.0, 310: 0.0, 330: 0.0, 342: 0.0, 360: 0.0}
+PROBE visible150 7 ['Memory 01 • the tray', 'Memory 01 • the tray / acetate', 'Memory 01 • the tray / cuts', 'Memory 01 • the tray / edge', 'Memory 01 • the tray / copper', 'Memory 01 • the tray / rebate', 'Print accent 00']
+wrote before 150
+wrote before 220
+wrote before 260
+FIXLOG {"sig_before_curves": 9619, "swap": {"image": "B033-exposure.png", "size": [1280, 720], "packed": true}, "photo01": {"peak_alpha": 1.0, "alpha": {"9": 0.0, "30": 1.0, "150": 1.0, "220": 0.8427, "260": 0.84, "280": 0.6837, "290": 0.2213, "300": 0.0072, "303": 0.0, "310": 0.0}, "live_objects": 65, "live_alpha_max_185_272": 1.0, "crossfade_objects": 65, "keys_added": 15029, "k_samples": {"9": 1.0, "150": 0.0, "220": 0.157, "260": 0.16, "280": 0.316, "290": 0.779, "300": 0.993, "303": 1.0}}, "underlines_honey": {"runabout": {"keys_changed": 81, "before": {"0": [0.0, 0.314], "1": [0.0, 0.521], "2": [0.0, 1.0]}, "after": [0.439657, 0.152926, 0.009721]}, "yacht": {"keys_changed": 72, "before": {"0": [0.0, 0.2623], "1": [0.0, 0.6795], "2": [0.0, 1.0]}, "after": [0.439657, 0.152926, 0.009721]}, "galleon": {"keys_changed": 78, "before": {"0": [0.0, 1.0], "1": [0.0, 0.3864], "2": [0.0, 0.2542]}, "after": [0.439657, 0.152926, 0.009721]}, "cutter": {"keys_changed": 96, "before": {"0": [0.0, 0.2831], "1": [0.0, 0.6795], "2": [0.0, 0.8963]}, "after": [0.439657, 0.152926, 0.009721]}, "speedboat": {"keys_changed": 96, "before": {"0": [0.0, 1.0], "1": [0.0, 0.4969], "2": [0.0, 0.2346]}, "after": [0.439657, 0.152926, 0.009721]}}, "seconds": 25.3}
+Info: Saved "Direction-05-Ravi-v2-labels4.blend"
+SAVED labels4
+wrote after 150
+wrote after 220
+wrote after 260
+wrote after 290
+wrote after 640
+SESSION DONE 49.8
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/home/hatch/workspace/projects/section-zero-blender/unit5-ravi-v2/project/Direction-05-Ravi-v2-labels3.blend"
+
+Blender quit

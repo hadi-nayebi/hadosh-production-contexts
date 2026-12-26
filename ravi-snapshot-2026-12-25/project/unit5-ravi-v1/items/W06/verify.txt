@@ -1,0 +1,35 @@
+W06 verify — U5-06 arrowhead glow, peak 0.3, P=222 ("direction." t0 7.37 s -> F222, inventory F222)
+signature of all other objects: orig c12cb7a60276e75f / after c12cb7a60276e75f -> IDENTICAL
+fresh-copy reproducibility (two independent fresh copies): IDENTICAL
+second run on applied blend: refused (guard "already applied"), no double glow
+channels changed: ['color[0]', 'color[1]', 'color[2]'] frames 217 - 235
+Head | canoe       red F216..236 before [0.103, 0.103, 0.103, 0.103, 0.103, 0.103, 0.103, 0.103, 0.103]
+                   red             after  [0.103, 0.103, 0.241, 0.38, 0.38, 0.311, 0.207, 0.103, 0.103] | first full-peak frame F222 (word F222, +0), full to F228, alpha unchanged=True, transform unchanged=True, max after 0.380
+Head | carrack     red F216..236 before [0.47, 0.47, 0.47, 0.47, 0.47, 0.47, 0.47, 0.47, 0.47]
+                   red             after  [0.47, 0.47, 0.608, 0.747, 0.747, 0.677, 0.574, 0.47, 0.47] | first full-peak frame F222 (word F222, +0), full to F228, alpha unchanged=True, transform unchanged=True, max after 0.747
+Head | coracle     red F216..236 before [0.413, 0.413, 0.413, 0.413, 0.413, 0.413, 0.413, 0.413, 0.413]
+                   red             after  [0.413, 0.413, 0.552, 0.69, 0.69, 0.621, 0.517, 0.413, 0.413] | first full-peak frame F222 (word F222, +0), full to F228, alpha unchanged=True, transform unchanged=True, max after 0.690
+Head | cutter      red F216..236 before [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+                   red             after  [0.0, 0.0, 0.138, 0.277, 0.277, 0.207, 0.104, 0.0, 0.0] | first full-peak frame F222 (word F222, +0), full to F228, alpha unchanged=True, transform unchanged=True, max after 0.277
+Head | galleon     red F216..236 before [0.47, 0.47, 0.47, 0.47, 0.47, 0.47, 0.47, 0.47, 0.47]
+                   red             after  [0.47, 0.47, 0.608, 0.747, 0.747, 0.677, 0.574, 0.47, 0.47] | first full-peak frame F222 (word F222, +0), full to F228, alpha unchanged=True, transform unchanged=True, max after 0.747
+Head | houseboat   red F216..236 before [0.088, 0.088, 0.088, 0.088, 0.088, 0.088, 0.088, 0.088, 0.088]
+                   red             after  [0.088, 0.088, 0.227, 0.365, 0.365, 0.296, 0.192, 0.088, 0.088] | first full-peak frame F222 (word F222, +0), full to F228, alpha unchanged=True, transform unchanged=True, max after 0.365
+Head | hovercraft  red F216..236 before [0.47, 0.47, 0.47, 0.47, 0.47, 0.47, 0.47, 0.47, 0.47]
+                   red             after  [0.47, 0.47, 0.608, 0.747, 0.747, 0.677, 0.574, 0.47, 0.47] | first full-peak frame F222 (word F222, +0), full to F228, alpha unchanged=True, transform unchanged=True, max after 0.747
+Head | kayak       red F216..236 before [0.137, 0.137, 0.137, 0.137, 0.137, 0.137, 0.137, 0.137, 0.137]
+                   red             after  [0.137, 0.137, 0.275, 0.414, 0.414, 0.345, 0.241, 0.137, 0.137] | first full-peak frame F222 (word F222, +0), full to F228, alpha unchanged=True, transform unchanged=True, max after 0.414
+Head | longship    red F216..236 before [0.433, 0.433, 0.433, 0.433, 0.433, 0.433, 0.433, 0.433, 0.433]
+                   red             after  [0.433, 0.433, 0.571, 0.71, 0.71, 0.641, 0.537, 0.433, 0.433] | first full-peak frame F222 (word F222, +0), full to F228, alpha unchanged=True, transform unchanged=True, max after 0.710
+Head | runabout    red F216..236 before [0.148, 0.148, 0.148, 0.148, 0.148, 0.148, 0.148, 0.148, 0.148]
+                   red             after  [0.148, 0.148, 0.286, 0.424, 0.424, 0.355, 0.251, 0.148, 0.148] | first full-peak frame F222 (word F222, +0), full to F228, alpha unchanged=True, transform unchanged=True, max after 0.424
+Head | speedboat   red F216..236 before [0.47, 0.47, 0.47, 0.47, 0.47, 0.47, 0.47, 0.47, 0.47]
+                   red             after  [0.47, 0.47, 0.608, 0.747, 0.747, 0.677, 0.574, 0.47, 0.47] | first full-peak frame F222 (word F222, +0), full to F228, alpha unchanged=True, transform unchanged=True, max after 0.747
+Head | trireme     red F216..236 before [0.309, 0.309, 0.309, 0.309, 0.309, 0.309, 0.309, 0.309, 0.309]
+                   red             after  [0.309, 0.309, 0.448, 0.586, 0.586, 0.517, 0.413, 0.309, 0.309] | first full-peak frame F222 (word F222, +0), full to F228, alpha unchanged=True, transform unchanged=True, max after 0.586
+Head | yacht       red F216..236 before [0.123, 0.123, 0.123, 0.123, 0.123, 0.123, 0.123, 0.123, 0.123]
+                   red             after  [0.123, 0.123, 0.262, 0.4, 0.4, 0.331, 0.227, 0.123, 0.123] | first full-peak frame F222 (word F222, +0), full to F228, alpha unchanged=True, transform unchanged=True, max after 0.400
+frames listed: 215,216,219,222,228,230,233,236,237
+no blink: alpha and scale curves untouched (byte-identical), glow only adds >=0 to RGB
+overshoot: not applicable as a motion check — the accent is meant to raise RGB above the held value (max +0.277 linear red, +0.156 green, +0.038 blue at peak 0.3); it is not checked against each head's later max (e.g. canoe's own colour never gets this warm). Transform/alpha untouched, so no positional/scale overshoot or blink.
+render proof (one PNG pair, light/ renderer): F215 pixel-identical to before; F222 mean head luma +28.5 (min +25.3), 1/1757 px saturated; heads 138->167 vs paper 191

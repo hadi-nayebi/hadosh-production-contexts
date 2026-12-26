@@ -1,0 +1,116 @@
+{
+ "frames": 1962,
+ "pauses_original_numbering": [
+  [
+   318,
+   10
+  ],
+  [
+   655,
+   -27
+  ],
+  [
+   760,
+   8
+  ],
+  [
+   769,
+   6
+  ],
+  [
+   1160,
+   9
+  ],
+  [
+   1272,
+   -9
+  ],
+  [
+   1272,
+   -8
+  ],
+  [
+   1514,
+   17
+  ],
+  [
+   1685,
+   28
+  ],
+  [
+   1785,
+   20
+  ]
+ ],
+ "new_pauses": "item23 +6 after v1 frame 760 (orig 769); item22 +28 in B047 silence (orig 1685)",
+ "takes": [
+  {
+   "id": "B036",
+   "v1_frame": 1,
+   "v2_frame": 1
+  },
+  {
+   "id": "B037",
+   "v1_frame": 143,
+   "v2_frame": 143
+  },
+  {
+   "id": "B038",
+   "v1_frame": 338,
+   "v2_frame": 338
+  },
+  {
+   "id": "B039",
+   "v1_frame": 535,
+   "v2_frame": 535
+  },
+  {
+   "id": "B040",
+   "v1_frame": 692,
+   "v2_frame": 692
+  },
+  {
+   "id": "B041",
+   "v1_frame": 769,
+   "v2_frame": 775
+  },
+  {
+   "id": "B042",
+   "v1_frame": 893,
+   "v2_frame": 899
+  },
+  {
+   "id": "B043",
+   "v1_frame": 974,
+   "v2_frame": 980
+  },
+  {
+   "id": "B044",
+   "v1_frame": 1167,
+   "v2_frame": 1173
+  },
+  {
+   "id": "B045",
+   "v1_frame": 1318,
+   "v2_frame": 1324
+  },
+  {
+   "id": "B046",
+   "v1_frame": 1515,
+   "v2_frame": 1521
+  },
+  {
+   "id": "B047",
+   "v1_frame": 1633,
+   "v2_frame": 1639
+  },
+  {
+   "id": "B048",
+   "v1_frame": 1813,
+   "v2_frame": 1847
+  }
+ ],
+ "split": "B047 at take frame 45 (silence 36-54), +28 f silence",
+ "peak_voice": 0.775765061378479,
+ "peak_voice_effects": 0.775765061378479
+}

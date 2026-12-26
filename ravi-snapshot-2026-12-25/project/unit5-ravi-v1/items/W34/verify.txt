@@ -1,0 +1,11 @@
+W34 / U5-34 verify (code + Cut 16 decode, no renders)
+Voice (film-voice.wav, Unit 5 start sample 16251200, 10 ms peaks): speech to 48.18 s (0.009), silence 48.19-48.76 s (peaks 0.0003-0.0034), B053.1 onset 48.77-48.79 s. Gap 0.577 s -> +4 f = 0.710 s (in 0.70-0.95).
+Picture, Cut 16 yuv420p, frame-to-frame max|diff| local F1430..F1470:
+  F1430-F1441: max 1 (codec noise, 96-1224 px)  -> still
+  F1442-F1446: 2,2,1,4,4 ; F1447-F1463 (the voice silence): 3,6,10,7,11,6,22,28,11,33,32,9,9,53,36,56,65 -> NOT still
+  => no pixel-still frame exists inside the voice silence (accent U5-33 ramp, all 13 arrows colour+scale, keys F1440..F1521).
+Blend (Direction-05.blend, read only): every fcurve of every object identical F1425..F1439 (max 0). First motion F1439->F1440 (Shaft|canoe colour +5.0e-5). Shaft|canoe colour R: 0.1734 const to F1439, 0.1806 @F1446, 0.2141 @F1460, peak 0.3088 @F1482.
+Chosen: hold F1439 (truly still) x4; voice +6400 silent samples at local 2313600 (48.200 s).
+Cost: F1440-F1446 shown 4 f late vs voice tail of "together." Error if shown late: max 1,1,2,4,5,6,8 /255; px>2: 0,0,0,9,31,220,6499 -> invisible. Accent onset moves from 6 f to 10 f after "together." - accent marks "two ways to draw" (after the gap), whose sync is unchanged (+4 on both).
+No visible freeze: held frame is identical to the 14 frames before it.
+Rejected: (a) hold a gap frame e.g. F1447 (velocity 3-6/255 per f, ramp stalls 4 f mid-accent); (b) retime accent in blend (re-render ~80 frames for no visible gain).

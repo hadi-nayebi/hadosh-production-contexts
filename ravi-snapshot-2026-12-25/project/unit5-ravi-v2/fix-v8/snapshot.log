@@ -1,0 +1,6 @@
+fields ok ['parent', 'adt', 'loc', 'rot', 'quat', 'parentinv', 'rotmode', 'data']
+SNAPSHOT {'Common grid': 10766, 'Dash': 182, 'Landed axis': 60, 'Origin grid': 10766} actions 21708 bytes 2329425
+
+real	1m29.143s
+user	0m30.488s
+sys	0m1.576s

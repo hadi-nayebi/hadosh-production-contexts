@@ -1,0 +1,231 @@
+{
+ "takes": [
+  {
+   "id": "B049",
+   "start": 1,
+   "end": 267,
+   "speech_on": 0.71,
+   "speech_off": 7.96,
+   "dur": 8.9,
+   "gap_after": 3.7,
+   "last_word": "direction."
+  },
+  {
+   "id": "B050",
+   "start": 343,
+   "end": 541,
+   "speech_on": 11.66,
+   "speech_off": 17.78,
+   "dur": 6.633,
+   "gap_after": 0.483,
+   "last_word": "it."
+  },
+  {
+   "id": "B051",
+   "start": 542,
+   "end": 802,
+   "speech_on": 18.263,
+   "speech_off": 26.173,
+   "dur": 8.7,
+   "gap_after": 1.41,
+   "last_word": "boats?"
+  },
+  {
+   "id": "B052",
+   "start": 803,
+   "end": 1053,
+   "speech_on": 27.583,
+   "speech_off": 34.623,
+   "dur": 8.367,
+   "gap_after": 0.787,
+   "last_word": "is."
+  },
+  {
+   "id": "B052.1",
+   "start": 1054,
+   "end": 1365,
+   "speech_on": 35.41,
+   "speech_off": 44.88,
+   "dur": 10.4,
+   "gap_after": 0.87,
+   "last_word": "away."
+  },
+  {
+   "id": "B053",
+   "start": 1366,
+   "end": 1457,
+   "speech_on": 45.75,
+   "speech_off": 48.19,
+   "dur": 3.067,
+   "gap_after": 0.577,
+   "last_word": "together."
+  },
+  {
+   "id": "B053.1",
+   "start": 1458,
+   "end": 1977,
+   "speech_on": 48.767,
+   "speech_off": 65.167,
+   "dur": 17.333,
+   "gap_after": 1.103,
+   "last_word": "it."
+  },
+  {
+   "id": "B054",
+   "start": 1978,
+   "end": 2218,
+   "speech_on": 66.27,
+   "speech_off": 73.47,
+   "dur": 8.033,
+   "gap_after": 0.723,
+   "last_word": "way."
+  },
+  {
+   "id": "B055",
+   "start": 2219,
+   "end": 2822,
+   "speech_on": 74.193,
+   "speech_off": 93.673,
+   "dur": 20.133,
+   "gap_after": 0.764,
+   "last_word": "that."
+  },
+  {
+   "id": "B056",
+   "start": 2823,
+   "end": 3075,
+   "speech_on": 94.437,
+   "speech_off": 101.867,
+   "dur": 8.433,
+   "tail": 0.633
+  }
+ ],
+ "internal": [
+  {
+   "take": "B050",
+   "start": 13.33,
+   "end": 13.85,
+   "dur": 0.52,
+   "local": "0:13.33",
+   "after": "axis.",
+   "before": "That"
+  },
+  {
+   "take": "B051",
+   "start": 24.16,
+   "end": 24.94,
+   "dur": 0.78,
+   "local": "0:24.16",
+   "after": "next.",
+   "before": "But"
+  },
+  {
+   "take": "B052",
+   "start": 30.84,
+   "end": 31.31,
+   "dur": 0.47,
+   "local": "0:30.84",
+   "after": "three.",
+   "before": "In"
+  },
+  {
+   "take": "B052.1",
+   "start": 35.98,
+   "end": 39.03,
+   "dur": 3.05,
+   "local": "0:35.98",
+   "after": "closer.",
+   "before": "Keep"
+  },
+  {
+   "take": "B052.1",
+   "start": 42.39,
+   "end": 42.88,
+   "dur": 0.49,
+   "local": "0:42.39",
+   "after": "here.",
+   "before": "Their"
+  },
+  {
+   "take": "B053.1",
+   "start": 50.42,
+   "end": 50.93,
+   "dur": 0.51,
+   "local": "0:50.42",
+   "after": "arrows.",
+   "before": "As"
+  },
+  {
+   "take": "B053.1",
+   "start": 52.77,
+   "end": 54.55,
+   "dur": 1.78,
+   "local": "0:52.77",
+   "after": "origin.",
+   "before": "Or"
+  },
+  {
+   "take": "B053.1",
+   "start": 56.24,
+   "end": 56.8,
+   "dur": 0.56,
+   "local": "0:56.24",
+   "after": "origin.",
+   "before": "Their"
+  },
+  {
+   "take": "B053.1",
+   "start": 58.49,
+   "end": 59.06,
+   "dur": 0.57,
+   "local": "0:58.49",
+   "after": "identical.",
+   "before": "Here"
+  },
+  {
+   "take": "B053.1",
+   "start": 61.44,
+   "end": 61.97,
+   "dur": 0.53,
+   "local": "1:01.44",
+   "after": "three.",
+   "before": "We'll"
+  },
+  {
+   "take": "B054",
+   "start": 70.53,
+   "end": 71.17,
+   "dur": 0.64,
+   "local": "1:10.53",
+   "after": "way.",
+   "before": "From"
+  },
+  {
+   "take": "B055",
+   "start": 81.0,
+   "end": 81.54,
+   "dur": 0.54,
+   "local": "1:21.00",
+   "after": "it.",
+   "before": "Boatness."
+  },
+  {
+   "take": "B055",
+   "start": 84.51,
+   "end": 85.14,
+   "dur": 0.63,
+   "local": "1:24.51",
+   "after": "adjectives.",
+   "before": "Kind"
+  },
+  {
+   "take": "B056",
+   "start": 97.24,
+   "end": 97.74,
+   "dur": 0.5,
+   "local": "1:37.24",
+   "after": "origin.",
+   "before": "As"
+  }
+ ]
+}

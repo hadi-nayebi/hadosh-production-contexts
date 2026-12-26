@@ -1,0 +1,21 @@
+Section Zero · Unit 5 · Visual Inventory (Cut 16) tables=3 rows=110
+Section Zero · Unit 5 · Visual Inventory (Cut 16)
+Unit 5 "Inside the computer" (beats B049–B056), as published in Cut 16: 3,075 frames at 30 fps (1:42.5), film 5:38.57–7:21.07. Scene work/cut16/unit-05/Direction-05.blend (byte-identical to Cut 13/15). Read-only research; nothing changed or published. Frame numbers are Unit 5 local frames (F1 = film frame 10158).
+Summary
+56 inventory rows covering 722 animated objects (9,224 animated F-curves) in 42 families, plus pauses, music and sign. Keep 36 / Keep but adjust 20 / Remove 0.
+Of the 20 adjusts: 15 apply overnight (match Hadi's accepted patterns) and 5 Hadi's call.
+Completeness 96 %: 42/42 animated families have a row; 1872/1873 changed frames (frame-diff of the Cut 16 film) fall inside a row; every still over 2 s is listed. Not done: the approved storyboard PDF (unit-05-APPROVED-v7) was not read page by page, and the exit neighbourhood check against Unit 6 is by the Unit 5 rules only.
+Scans (same curve_scans.py as Unit 3, byte-identical; it caught the Unit 2 v1 canoe blink F1101–1105 and 6 exit drifts): 0 blinks, 0 effective blinks. 2,041 overshoot flags and 1,346 exit-drift flags, all explained: 1,743 are the 429 arc objects at their invisible 1-frame start/swap (frame diff = 0 changed pixels at F1550–1552, smooth fall to 0 at F1979); the rest are camera orbit paths and head curls inside camera moves (≤ 0.004 units, not landings) and the light-sweep segments, whose travel is the intended motion. No visible pop, blink or drift.
+Music: 4→5 join PASS. 5→6 join FAIL (pre-existing): 2.5 s under −55 dB beneath speech, lowest −76.7 dB at film 7:19.07. Cause measured: both unit score files have fades baked in. A clean source exists: both scores are cut from workshop-score.f32.wav (Unit 5 at source 53.22 s, Unit 6 at 68.22 s, correlation 1.00). Objectively correct fix (C below) removes the dip *and* the 2.07 s music-free film ending - no trade-off left.
+No sound effect is baked into Unit 5's score (no high-band spike > 20 dB over median), consistent with the consistency audit (effects only in the Unit 3 and 4 scores).
+Sign: the speed-arrows photo (F538–706) lacks the LANGUAGE MODELS sign that Unit 4 shows in the same shot. Hadi's call; options below.
+Inventory
+
+Pauses vs the researched table
+
+Pauses inside takes cannot be moved without cutting words (rule: voice takes are moved only): "Look closer." 3.05 s (intentional), 1.78 s after "distant origin." (covers the bend), others 0.47–0.78 s. "Remember this photograph?" has no internal pause after the question; the photo growing in fills it.
+Net if all overnight pause changes are applied: +10 frames to Unit 5 (and to the film).
+Music: levels every 0.5 s across both joins
+Bed = film-bed.wav (music only), voice = film-voice.wav, Cut 16 film time. Unit 5 local time in brackets. Rows under −55 dB are bold.
+
+4→5 (film 5:38.57): PASS - one 0.5 s block at −59.5 dB (film 336.57) while the voice is speaking, then the join itself (338.57–339.07) falls between takes 

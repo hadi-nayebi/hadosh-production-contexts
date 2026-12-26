@@ -1,0 +1,340 @@
+{
+ "pauses": [
+  [
+   318,
+   10
+  ],
+  [
+   655,
+   -27
+  ],
+  [
+   760,
+   8
+  ],
+  [
+   769,
+   6
+  ],
+  [
+   1160,
+   9
+  ],
+  [
+   1272,
+   -9
+  ],
+  [
+   1272,
+   -8
+  ],
+  [
+   1514,
+   17
+  ],
+  [
+   1685,
+   28
+  ],
+  [
+   1785,
+   20
+  ]
+ ],
+ "n_orig": 1908,
+ "scene_frames": 1962,
+ "OLD": {
+  "canoe": [
+   -0.902405757704145,
+   0.604225519087842
+  ],
+  "kayak": [
+   -0.8271300475775939,
+   0.7463911345279856
+  ],
+  "speedboat": [
+   0.3627080686899817,
+   -0.7291698643106432
+  ],
+  "houseboat": [
+   0.26704964709858686,
+   -0.7752433494283827
+  ],
+  "hovercraft": [
+   1.1427529990964043,
+   -0.7651552731942871
+  ],
+  "cutter": [
+   0.3784478653371135,
+   -0.7273891517407991
+  ]
+ },
+ "NEW": {
+  "canoe": [
+   -0.8657389737091333,
+   0.520188455659155
+  ],
+  "kayak": [
+   -0.7849174210715406,
+   0.6356135949603358
+  ],
+  "speedboat": [
+   0.3878476961970697,
+   -0.6996957657115166
+  ],
+  "houseboat": [
+   0.2866943596362403,
+   -0.7468643411977615
+  ],
+  "hovercraft": [
+   1.2257492400040206,
+   -0.7365044471213774
+  ],
+  "cutter": [
+   0.39369304455294996,
+   -0.696423568434203
+  ]
+ },
+ "proved": 12748,
+ "carried": 24,
+ "channels": [
+  [
+   "Vector | canoe",
+   "rotation_euler",
+   300
+  ],
+  [
+   "Length | canoe",
+   "scale",
+   306
+  ],
+  [
+   "Head | canoe",
+   "scale",
+   297
+  ],
+  [
+   "Head | canoe",
+   "location",
+   300
+  ],
+  [
+   "Map pin | canoe",
+   "location",
+   300
+  ],
+  [
+   "Vector | canoe",
+   "location",
+   297
+  ],
+  [
+   "Vector | kayak",
+   "rotation_euler",
+   303
+  ],
+  [
+   "Length | kayak",
+   "scale",
+   309
+  ],
+  [
+   "Head | kayak",
+   "scale",
+   300
+  ],
+  [
+   "Head | kayak",
+   "location",
+   303
+  ],
+  [
+   "Map pin | kayak",
+   "location",
+   303
+  ],
+  [
+   "Vector | kayak",
+   "location",
+   300
+  ],
+  [
+   "Vector | speedboat",
+   "rotation_euler",
+   375
+  ],
+  [
+   "Length | speedboat",
+   "scale",
+   381
+  ],
+  [
+   "Head | speedboat",
+   "scale",
+   372
+  ],
+  [
+   "Head | speedboat",
+   "location",
+   375
+  ],
+  [
+   "Map pin | speedboat",
+   "location",
+   375
+  ],
+  [
+   "Vector | speedboat",
+   "location",
+   372
+  ],
+  [
+   "Word | speedboat",
+   "location",
+   381
+  ],
+  [
+   "Vector | houseboat",
+   "rotation_euler",
+   375
+  ],
+  [
+   "Length | houseboat",
+   "scale",
+   381
+  ],
+  [
+   "Head | houseboat",
+   "scale",
+   372
+  ],
+  [
+   "Head | houseboat",
+   "location",
+   375
+  ],
+  [
+   "Map pin | houseboat",
+   "location",
+   375
+  ],
+  [
+   "Vector | houseboat",
+   "location",
+   372
+  ],
+  [
+   "Word | houseboat",
+   "location",
+   465
+  ],
+  [
+   "Vector | hovercraft",
+   "rotation_euler",
+   300
+  ],
+  [
+   "Length | hovercraft",
+   "scale",
+   306
+  ],
+  [
+   "Head | hovercraft",
+   "scale",
+   297
+  ],
+  [
+   "Head | hovercraft",
+   "location",
+   300
+  ],
+  [
+   "Map pin | hovercraft",
+   "location",
+   300
+  ],
+  [
+   "Vector | hovercraft",
+   "location",
+   297
+  ],
+  [
+   "Vector | cutter",
+   "rotation_euler",
+   297
+  ],
+  [
+   "Length | cutter",
+   "scale",
+   303
+  ],
+  [
+   "Head | cutter",
+   "scale",
+   297
+  ],
+  [
+   "Head | cutter",
+   "location",
+   297
+  ],
+  [
+   "Map pin | cutter",
+   "location",
+   297
+  ],
+  [
+   "Vector | cutter",
+   "location",
+   297
+  ]
+ ],
+ "statics": [
+  "B039 | Vertical projection canoe",
+  "B039 | Fine leader canoe",
+  "B039 | Vertical projection kayak",
+  "B039 | Fine leader kayak",
+  "B039 | Fine leader speedboat",
+  "B039 | Fine leader houseboat",
+  "B039 | Vertical projection hovercraft",
+  "B039 | Fine leader hovercraft",
+  "B039 | Vertical projection cutter",
+  "B039 | Fine leader cutter"
+ ],
+ "flags": [
+  "speedboat word: f1-13 hold (0.933, -0.9262, 0.059) differs from the build slide origin (0.692, -0.888, 0.059) by 0.241 u (pre-existing in v4c; unchanged by C1b, delta is 0 there)"
+ ],
+ "word_pre_hold": {
+  "speedboat": {
+   "hold": [
+    0.9330494403839111,
+    -0.9261611104011536,
+    0.05900000035762787
+   ],
+   "build_origin": [
+    0.6919999570943898,
+    -0.8880000342645096,
+    0.05900000855165112
+   ],
+   "max_axis_diff": 0.24104948328952136
+  },
+  "houseboat": {
+   "hold": [
+    -0.25600001215934753,
+    -0.8050000071525574,
+    0.05900000035762787
+   ],
+   "build_origin": [
+    -0.25600002697429314,
+    -0.8050000214975661,
+    0.05900000650936813
+   ],
+   "max_axis_diff": 1.4814945603625063e-08
+  }
+ },
+ "window_scene_frames": [
+  1,
+  1962
+ ],
+ "asserts": "PASS"
+}

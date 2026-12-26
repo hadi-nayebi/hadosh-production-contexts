@@ -1,0 +1,1310 @@
+{
+ "mode": "apply",
+ "K": 1.14,
+ "sig_before": [
+  "3a78ab14eed0faf8713c3f44b52ec6a88e20669a34a91c15c706464aafd4fca4",
+  1659,
+  47668
+ ],
+ "packed_before": {
+  "B040 | Full exposure v2": "4a99ff9bbd933a51"
+ },
+ "boats": {
+  "canoe": {
+   "inks": [
+    [
+     "Clear plate | Ink | CANOE.001",
+     "CENTER",
+     "CENTER",
+     [
+      0.0,
+      0.003000000026077032,
+      0.02199999988079071
+     ],
+     [
+      0.16703902184963226,
+      0.16703902184963226,
+      0.16703902184963226
+     ],
+     [
+      "hide_render",
+      "hide_viewport",
+      "visible_shadow"
+     ],
+     []
+    ],
+    [
+     "Ink | CANOE.001",
+     "CENTER",
+     "CENTER",
+     [
+      0.0,
+      0.003000000026077032,
+      0.02199999988079071
+     ],
+     [
+      0.16703902184963226,
+      0.16703902184963226,
+      0.16703902184963226
+     ],
+     [
+      "hide_render",
+      "visible_shadow"
+     ],
+     []
+    ]
+   ],
+   "glaze": [
+    [
+     "Glaze | canoe",
+     "Glaze | canoe",
+     "Word | canoe",
+     [
+      0.0,
+      0.0,
+      0.014000000432133675
+     ],
+     [
+      "hide_render",
+      "visible_shadow"
+     ]
+    ],
+    [
+     "Clear plate | Glaze | canoe",
+     "Glaze | canoe",
+     "Word | canoe",
+     [
+      0.0,
+      0.0,
+      0.014000000432133675
+     ],
+     [
+      "hide_render",
+      "hide_viewport",
+      "visible_shadow"
+     ]
+    ]
+   ],
+   "rim": [
+    [
+     "Rim | canoe",
+     "Rim | canoe",
+     "Word | canoe",
+     [
+      0.0,
+      0.0,
+      0.004000000189989805
+     ],
+     [
+      "hide_render",
+      "visible_shadow"
+     ]
+    ],
+    [
+     "Clear plate | Rim | canoe",
+     "Rim | canoe",
+     "Word | canoe",
+     [
+      0.0,
+      0.0,
+      0.004000000189989805
+     ],
+     [
+      "hide_render",
+      "hide_viewport",
+      "visible_shadow"
+     ]
+    ]
+   ]
+  },
+  "carrack": {
+   "inks": [
+    [
+     "Clear plate | Ink | CARRACK",
+     "CENTER",
+     "CENTER",
+     [
+      0.0,
+      0.003000000026077032,
+      0.02199999988079071
+     ],
+     [
+      0.16703930497169495,
+      0.16703930497169495,
+      0.16703930497169495
+     ],
+     [
+      "hide_render",
+      "hide_viewport",
+      "visible_shadow"
+     ],
+     []
+    ],
+    [
+     "Ink | CARRACK",
+     "CENTER",
+     "CENTER",
+     [
+      0.0,
+      0.003000000026077032,
+      0.02199999988079071
+     ],
+     [
+      0.16703930497169495,
+      0.16703930497169495,
+      0.16703930497169495
+     ],
+     [
+      "hide_render",
+      "visible_shadow"
+     ],
+     []
+    ]
+   ],
+   "glaze": [
+    [
+     "Glaze | carrack",
+     "Glaze | carrack",
+     "Word | carrack",
+     [
+      0.0,
+      0.0,
+      0.014000000432133675
+     ],
+     [
+      "hide_render",
+      "visible_shadow"
+     ]
+    ],
+    [
+     "Clear plate | Glaze | carrack",
+     "Glaze | carrack",
+     "Word | carrack",
+     [
+      0.0,
+      0.0,
+      0.014000000432133675
+     ],
+     [
+      "hide_render",
+      "hide_viewport",
+      "visible_shadow"
+     ]
+    ]
+   ],
+   "rim": [
+    [
+     "Rim | carrack",
+     "Rim | carrack",
+     "Word | carrack",
+     [
+      0.0,
+      0.0,
+      0.004000000189989805
+     ],
+     [
+      "hide_render",
+      "visible_shadow"
+     ]
+    ],
+    [
+     "Clear plate | Rim | carrack",
+     "Rim | carrack",
+     "Word | carrack",
+     [
+      0.0,
+      0.0,
+      0.004000000189989805
+     ],
+     [
+      "hide_render",
+      "hide_viewport",
+      "visible_shadow"
+     ]
+    ]
+   ]
+  },
+  "coracle": {
+   "inks": [
+    [
+     "Clear plate | Ink | CORACLE",
+     "CENTER",
+     "CENTER",
+     [
+      0.0,
+      0.003000000026077032,
+      0.02199999988079071
+     ],
+     [
+      0.16703930497169495,
+      0.16703930497169495,
+      0.16703930497169495
+     ],
+     [
+      "hide_render",
+      "hide_viewport",
+      "visible_shadow"
+     ],
+     []
+    ],
+    [
+     "Ink | CORACLE",
+     "CENTER",
+     "CENTER",
+     [
+      0.0,
+      0.003000000026077032,
+      0.02199999988079071
+     ],
+     [
+      0.16703930497169495,
+      0.16703930497169495,
+      0.16703930497169495
+     ],
+     [
+      "hide_render",
+      "visible_shadow"
+     ],
+     []
+    ]
+   ],
+   "glaze": [
+    [
+     "Glaze | coracle",
+     "Glaze | coracle",
+     "Word | coracle",
+     [
+      0.0,
+      0.0,
+      0.014000000432133675
+     ],
+     [
+      "hide_render",
+      "visible_shadow"
+     ]
+    ],
+    [
+     "Clear plate | Glaze | coracle",
+     "Glaze | coracle",
+     "Word | coracle",
+     [
+      0.0,
+      0.0,
+      0.014000000432133675
+     ],
+     [
+      "hide_render",
+      "hide_viewport",
+      "visible_shadow"
+     ]
+    ]
+   ],
+   "rim": [
+    [
+     "Rim | coracle",
+     "Rim | coracle",
+     "Word | coracle",
+     [
+      0.0,
+      0.0,
+      0.004000000189989805
+     ],
+     [
+      "hide_render",
+      "visible_shadow"
+     ]
+    ],
+    [
+     "Clear plate | Rim | coracle",
+     "Rim | coracle",
+     "Word | coracle",
+     [
+      0.0,
+      0.0,
+      0.004000000189989805
+     ],
+     [
+      "hide_render",
+      "hide_viewport",
+      "visible_shadow"
+     ]
+    ]
+   ]
+  },
+  "cutter": {
+   "inks": [
+    [
+     "Clear plate | Ink | CUTTER",
+     "CENTER",
+     "CENTER",
+     [
+      0.0,
+      0.003000000026077032,
+      0.02199999988079071
+     ],
+     [
+      0.16703949868679047,
+      0.16703949868679047,
+      0.16703949868679047
+     ],
+     [
+      "hide_render",
+      "hide_viewport",
+      "visible_shadow"
+     ],
+     []
+    ],
+    [
+     "Ink | CUTTER",
+     "CENTER",
+     "CENTER",
+     [
+      0.0,
+      0.003000000026077032,
+      0.02199999988079071
+     ],
+     [
+      0.16703949868679047,
+      0.16703949868679047,
+      0.16703949868679047
+     ],
+     [
+      "hide_render",
+      "visible_shadow"
+     ],
+     []
+    ]
+   ],
+   "glaze": [
+    [
+     "Glaze | cutter",
+     "Glaze | cutter",
+     "Word | cutter",
+     [
+      0.0,
+      0.0,
+      0.014000000432133675
+     ],
+     [
+      "hide_render",
+      "visible_shadow"
+     ]
+    ],
+    [
+     "Clear plate | Glaze | cutter",
+     "Glaze | cutter",
+     "Word | cutter",
+     [
+      0.0,
+      0.0,
+      0.014000000432133675
+     ],
+     [
+      "hide_render",
+      "hide_viewport",
+      "visible_shadow"
+     ]
+    ]
+   ],
+   "rim": [
+    [
+     "Rim | cutter",
+     "Rim | cutter",
+     "Word | cutter",
+     [
+      0.0,
+      0.0,
+      0.004000000189989805
+     ],
+     [
+      "hide_render",
+      "visible_shadow"
+     ]
+    ],
+    [
+     "Clear plate | Rim | cutter",
+     "Rim | cutter",
+     "Word | cutter",
+     [
+      0.0,
+      0.0,
+      0.004000000189989805
+     ],
+     [
+      "hide_render",
+      "hide_viewport",
+      "visible_shadow"
+     ]
+    ]
+   ]
+  },
+  "galleon": {
+   "inks": [
+    [
+     "Clear plate | Ink | GALLEON.001",
+     "CENTER",
+     "CENTER",
+     [
+      0.0,
+      0.003000000026077032,
+      0.02199999988079071
+     ],
+     [
+      0.1670393943786621,
+      0.1670393943786621,
+      0.1670393943786621
+     ],
+     [
+      "hide_render",
+      "hide_viewport",
+      "visible_shadow"
+     ],
+     []
+    ],
+    [
+     "Ink | GALLEON.001",
+     "CENTER",
+     "CENTER",
+     [
+      0.0,
+      0.003000000026077032,
+      0.02199999988079071
+     ],
+     [
+      0.1670393943786621,
+      0.1670393943786621,
+      0.1670393943786621
+     ],
+     [
+      "hide_render",
+      "visible_shadow"
+     ],
+     []
+    ]
+   ],
+   "glaze": [
+    [
+     "Glaze | galleon",
+     "Glaze | galleon",
+     "Word | galleon",
+     [
+      0.0,
+      0.0,
+      0.014000000432133675
+     ],
+     [
+      "hide_render",
+      "visible_shadow"
+     ]
+    ],
+    [
+     "Clear plate | Glaze | galleon",
+     "Glaze | galleon",
+     "Word | galleon",
+     [
+      0.0,
+      0.0,
+      0.014000000432133675
+     ],
+     [
+      "hide_render",
+      "hide_viewport",
+      "visible_shadow"
+     ]
+    ]
+   ],
+   "rim": [
+    [
+     "Rim | galleon",
+     "Rim | galleon",
+     "Word | galleon",
+     [
+      0.0,
+      0.0,
+      0.004000000189989805
+     ],
+     [
+      "hide_render",
+      "visible_shadow"
+     ]
+    ],
+    [
+     "Clear plate | Rim | galleon",
+     "Rim | galleon",
+     "Word | galleon",
+     [
+      0.0,
+      0.0,
+      0.004000000189989805
+     ],
+     [
+      "hide_render",
+      "hide_viewport",
+      "visible_shadow"
+     ]
+    ]
+   ]
+  },
+  "houseboat": {
+   "inks": [
+    [
+     "Ink | HOUSEBOAT",
+     "CENTER",
+     "CENTER",
+     [
+      0.0,
+      0.003000000026077032,
+      0.02199999988079071
+     ],
+     [
+      0.16703949868679047,
+      0.16703949868679047,
+      0.16703949868679047
+     ],
+     [
+      "visible_shadow"
+     ],
+     []
+    ]
+   ],
+   "glaze": [
+    [
+     "Glaze | houseboat",
+     "Glaze | houseboat",
+     "Word | houseboat",
+     [
+      0.0,
+      0.0,
+      0.014000000432133675
+     ],
+     [
+      "visible_shadow"
+     ]
+    ]
+   ],
+   "rim": [
+    [
+     "Rim | houseboat",
+     "Rim | houseboat",
+     "Word | houseboat",
+     [
+      0.0,
+      0.0,
+      0.004000000189989805
+     ],
+     [
+      "visible_shadow"
+     ]
+    ]
+   ]
+  },
+  "hovercraft": {
+   "inks": [
+    [
+     "Clear plate | Ink | HOVERCRAFT",
+     "CENTER",
+     "CENTER",
+     [
+      0.0,
+      0.003000000026077032,
+      0.02199999988079071
+     ],
+     [
+      0.1670396775007248,
+      0.1670396775007248,
+      0.1670396775007248
+     ],
+     [
+      "hide_render",
+      "hide_viewport",
+      "visible_shadow"
+     ],
+     []
+    ],
+    [
+     "Ink | HOVERCRAFT",
+     "CENTER",
+     "CENTER",
+     [
+      0.0,
+      0.003000000026077032,
+      0.02199999988079071
+     ],
+     [
+      0.1670396775007248,
+      0.1670396775007248,
+      0.1670396775007248
+     ],
+     [
+      "hide_render",
+      "visible_shadow"
+     ],
+     []
+    ]
+   ],
+   "glaze": [
+    [
+     "Glaze | hovercraft",
+     "Glaze | hovercraft",
+     "Word | hovercraft",
+     [
+      0.0,
+      0.0,
+      0.014000000432133675
+     ],
+     [
+      "hide_render",
+      "visible_shadow"
+     ]
+    ],
+    [
+     "Clear plate | Glaze | hovercraft",
+     "Glaze | hovercraft",
+     "Word | hovercraft",
+     [
+      0.0,
+      0.0,
+      0.014000000432133675
+     ],
+     [
+      "hide_render",
+      "hide_viewport",
+      "visible_shadow"
+     ]
+    ]
+   ],
+   "rim": [
+    [
+     "Rim | hovercraft",
+     "Rim | hovercraft",
+     "Word | hovercraft",
+     [
+      0.0,
+      0.0,
+      0.004000000189989805
+     ],
+     [
+      "hide_render",
+      "visible_shadow"
+     ]
+    ],
+    [
+     "Clear plate | Rim | hovercraft",
+     "Rim | hovercraft",
+     "Word | hovercraft",
+     [
+      0.0,
+      0.0,
+      0.004000000189989805
+     ],
+     [
+      "hide_render",
+      "hide_viewport",
+      "visible_shadow"
+     ]
+    ]
+   ]
+  },
+  "kayak": {
+   "inks": [
+    [
+     "Clear plate | Ink | KAYAK.001",
+     "CENTER",
+     "CENTER",
+     [
+      0.0,
+      0.003000000026077032,
+      0.02199999988079071
+     ],
+     [
+      0.16703930497169495,
+      0.16703930497169495,
+      0.16703930497169495
+     ],
+     [
+      "hide_render",
+      "hide_viewport",
+      "visible_shadow"
+     ],
+     []
+    ],
+    [
+     "Ink | KAYAK.001",
+     "CENTER",
+     "CENTER",
+     [
+      0.0,
+      0.003000000026077032,
+      0.02199999988079071
+     ],
+     [
+      0.16703930497169495,
+      0.16703930497169495,
+      0.16703930497169495
+     ],
+     [
+      "hide_render",
+      "visible_shadow"
+     ],
+     []
+    ]
+   ],
+   "glaze": [
+    [
+     "Glaze | kayak",
+     "Glaze | kayak",
+     "Word | kayak",
+     [
+      0.0,
+      0.0,
+      0.014000000432133675
+     ],
+     [
+      "hide_render",
+      "visible_shadow"
+     ]
+    ],
+    [
+     "Clear plate | Glaze | kayak",
+     "Glaze | kayak",
+     "Word | kayak",
+     [
+      0.0,
+      0.0,
+      0.014000000432133675
+     ],
+     [
+      "hide_render",
+      "hide_viewport",
+      "visible_shadow"
+     ]
+    ]
+   ],
+   "rim": [
+    [
+     "Rim | kayak",
+     "Rim | kayak",
+     "Word | kayak",
+     [
+      0.0,
+      0.0,
+      0.004000000189989805
+     ],
+     [
+      "hide_render",
+      "visible_shadow"
+     ]
+    ],
+    [
+     "Clear plate | Rim | kayak",
+     "Rim | kayak",
+     "Word | kayak",
+     [
+      0.0,
+      0.0,
+      0.004000000189989805
+     ],
+     [
+      "hide_render",
+      "hide_viewport",
+      "visible_shadow"
+     ]
+    ]
+   ]
+  },
+  "longship": {
+   "inks": [
+    [
+     "Clear plate | Ink | LONGSHIP",
+     "CENTER",
+     "CENTER",
+     [
+      0.0,
+      0.003000000026077032,
+      0.02199999988079071
+     ],
+     [
+      0.16703902184963226,
+      0.16703902184963226,
+      0.16703902184963226
+     ],
+     [
+      "hide_render",
+      "hide_viewport",
+      "visible_shadow"
+     ],
+     []
+    ],
+    [
+     "Ink | LONGSHIP",
+     "CENTER",
+     "CENTER",
+     [
+      0.0,
+      0.003000000026077032,
+      0.02199999988079071
+     ],
+     [
+      0.16703902184963226,
+      0.16703902184963226,
+      0.16703902184963226
+     ],
+     [
+      "hide_render",
+      "visible_shadow"
+     ],
+     []
+    ]
+   ],
+   "glaze": [
+    [
+     "Glaze | longship",
+     "Glaze | longship",
+     "Word | longship",
+     [
+      0.0,
+      0.0,
+      0.014000000432133675
+     ],
+     [
+      "hide_render",
+      "visible_shadow"
+     ]
+    ],
+    [
+     "Clear plate | Glaze | longship",
+     "Glaze | longship",
+     "Word | longship",
+     [
+      0.0,
+      0.0,
+      0.014000000432133675
+     ],
+     [
+      "hide_render",
+      "hide_viewport",
+      "visible_shadow"
+     ]
+    ]
+   ],
+   "rim": [
+    [
+     "Rim | longship",
+     "Rim | longship",
+     "Word | longship",
+     [
+      0.0,
+      0.0,
+      0.004000000189989805
+     ],
+     [
+      "hide_render",
+      "visible_shadow"
+     ]
+    ],
+    [
+     "Clear plate | Rim | longship",
+     "Rim | longship",
+     "Word | longship",
+     [
+      0.0,
+      0.0,
+      0.004000000189989805
+     ],
+     [
+      "hide_render",
+      "hide_viewport",
+      "visible_shadow"
+     ]
+    ]
+   ]
+  },
+  "runabout": {
+   "inks": [
+    [
+     "Clear plate | Ink | RUNABOUT.001",
+     "CENTER",
+     "CENTER",
+     [
+      0.0,
+      0.003000000026077032,
+      0.02199999988079071
+     ],
+     [
+      0.1670396775007248,
+      0.1670396775007248,
+      0.1670396775007248
+     ],
+     [
+      "hide_render",
+      "hide_viewport",
+      "visible_shadow"
+     ],
+     []
+    ],
+    [
+     "Ink | RUNABOUT.001",
+     "CENTER",
+     "CENTER",
+     [
+      0.0,
+      0.003000000026077032,
+      0.02199999988079071
+     ],
+     [
+      0.1670396775007248,
+      0.1670396775007248,
+      0.1670396775007248
+     ],
+     [
+      "hide_render",
+      "visible_shadow"
+     ],
+     []
+    ]
+   ],
+   "glaze": [
+    [
+     "Glaze | runabout",
+     "Glaze | runabout",
+     "Word | runabout",
+     [
+      0.0,
+      0.0,
+      0.014000000432133675
+     ],
+     [
+      "hide_render",
+      "visible_shadow"
+     ]
+    ],
+    [
+     "Clear plate | Glaze | runabout",
+     "Glaze | runabout",
+     "Word | runabout",
+     [
+      0.0,
+      0.0,
+      0.014000000432133675
+     ],
+     [
+      "hide_render",
+      "hide_viewport",
+      "visible_shadow"
+     ]
+    ]
+   ],
+   "rim": [
+    [
+     "Rim | runabout",
+     "Rim | runabout",
+     "Word | runabout",
+     [
+      0.0,
+      0.0,
+      0.004000000189989805
+     ],
+     [
+      "hide_render",
+      "visible_shadow"
+     ]
+    ],
+    [
+     "Clear plate | Rim | runabout",
+     "Rim | runabout",
+     "Word | runabout",
+     [
+      0.0,
+      0.0,
+      0.004000000189989805
+     ],
+     [
+      "hide_render",
+      "hide_viewport",
+      "visible_shadow"
+     ]
+    ]
+   ]
+  },
+  "speedboat": {
+   "inks": [
+    [
+     "Ink | SPEEDBOAT",
+     "CENTER",
+     "CENTER",
+     [
+      0.0,
+      0.003000000026077032,
+      0.02199999988079071
+     ],
+     [
+      0.16703934967517853,
+      0.16703934967517853,
+      0.16703934967517853
+     ],
+     [
+      "visible_shadow"
+     ],
+     []
+    ]
+   ],
+   "glaze": [
+    [
+     "Glaze | speedboat",
+     "Glaze | speedboat",
+     "Word | speedboat",
+     [
+      0.0,
+      0.0,
+      0.014000000432133675
+     ],
+     [
+      "visible_shadow"
+     ]
+    ]
+   ],
+   "rim": [
+    [
+     "Rim | speedboat",
+     "Rim | speedboat",
+     "Word | speedboat",
+     [
+      0.0,
+      0.0,
+      0.004000000189989805
+     ],
+     [
+      "visible_shadow"
+     ]
+    ]
+   ]
+  },
+  "trireme": {
+   "inks": [
+    [
+     "Clear plate | Ink | TRIREME",
+     "CENTER",
+     "CENTER",
+     [
+      0.0,
+      0.003000000026077032,
+      0.02199999988079071
+     ],
+     [
+      0.16703930497169495,
+      0.16703930497169495,
+      0.16703930497169495
+     ],
+     [
+      "hide_render",
+      "hide_viewport",
+      "visible_shadow"
+     ],
+     []
+    ],
+    [
+     "Ink | TRIREME",
+     "CENTER",
+     "CENTER",
+     [
+      0.0,
+      0.003000000026077032,
+      0.02199999988079071
+     ],
+     [
+      0.16703930497169495,
+      0.16703930497169495,
+      0.16703930497169495
+     ],
+     [
+      "hide_render",
+      "visible_shadow"
+     ],
+     []
+    ]
+   ],
+   "glaze": [
+    [
+     "Glaze | trireme",
+     "Glaze | trireme",
+     "Word | trireme",
+     [
+      0.0,
+      0.0,
+      0.014000000432133675
+     ],
+     [
+      "hide_render",
+      "visible_shadow"
+     ]
+    ],
+    [
+     "Clear plate | Glaze | trireme",
+     "Glaze | trireme",
+     "Word | trireme",
+     [
+      0.0,
+      0.0,
+      0.014000000432133675
+     ],
+     [
+      "hide_render",
+      "hide_viewport",
+      "visible_shadow"
+     ]
+    ]
+   ],
+   "rim": [
+    [
+     "Rim | trireme",
+     "Rim | trireme",
+     "Word | trireme",
+     [
+      0.0,
+      0.0,
+      0.004000000189989805
+     ],
+     [
+      "hide_render",
+      "visible_shadow"
+     ]
+    ],
+    [
+     "Clear plate | Rim | trireme",
+     "Rim | trireme",
+     "Word | trireme",
+     [
+      0.0,
+      0.0,
+      0.004000000189989805
+     ],
+     [
+      "hide_render",
+      "hide_viewport",
+      "visible_shadow"
+     ]
+    ]
+   ]
+  },
+  "yacht": {
+   "inks": [
+    [
+     "Clear plate | Ink | YACHT.001",
+     "CENTER",
+     "CENTER",
+     [
+      0.0,
+      0.003000000026077032,
+      0.02199999988079071
+     ],
+     [
+      0.16703949868679047,
+      0.16703949868679047,
+      0.16703949868679047
+     ],
+     [
+      "hide_render",
+      "hide_viewport",
+      "visible_shadow"
+     ],
+     []
+    ],
+    [
+     "Ink | YACHT.001",
+     "CENTER",
+     "CENTER",
+     [
+      0.0,
+      0.003000000026077032,
+      0.02199999988079071
+     ],
+     [
+      0.16703949868679047,
+      0.16703949868679047,
+      0.16703949868679047
+     ],
+     [
+      "hide_render",
+      "visible_shadow"
+     ],
+     []
+    ]
+   ],
+   "glaze": [
+    [
+     "Glaze | yacht",
+     "Glaze | yacht",
+     "Word | yacht",
+     [
+      0.0,
+      0.0,
+      0.014000000432133675
+     ],
+     [
+      "hide_render",
+      "visible_shadow"
+     ]
+    ],
+    [
+     "Clear plate | Glaze | yacht",
+     "Glaze | yacht",
+     "Word | yacht",
+     [
+      0.0,
+      0.0,
+      0.014000000432133675
+     ],
+     [
+      "hide_render",
+      "hide_viewport",
+      "visible_shadow"
+     ]
+    ]
+   ],
+   "rim": [
+    [
+     "Rim | yacht",
+     "Rim | yacht",
+     "Word | yacht",
+     [
+      0.0,
+      0.0,
+      0.004000000189989805
+     ],
+     [
+      "hide_render",
+      "visible_shadow"
+     ]
+    ],
+    [
+     "Clear plate | Rim | yacht",
+     "Rim | yacht",
+     "Word | yacht",
+     [
+      0.0,
+      0.0,
+      0.004000000189989805
+     ],
+     [
+      "hide_render",
+      "hide_viewport",
+      "visible_shadow"
+     ]
+    ]
+   ]
+  }
+ },
+ "sig_after": [
+  "3a78ab14eed0faf8713c3f44b52ec6a88e20669a34a91c15c706464aafd4fca4",
+  1659,
+  47668
+ ],
+ "packed_after": {
+  "B040 | Full exposure v2": "4a99ff9bbd933a51"
+ },
+ "frames": [
+  1,
+  1962
+ ],
+ "objects": 1376
+}

@@ -1,0 +1,3 @@
+- 10:19:49 start, read brief
+- 10:20:44 inspected: lettering a=100% F2443, card (porcelain+amber edge) a=0.9999 F2446, 1.0 F2447 -> card ALREADY lands on word; only lettering is 4f early
+- 10:24:20 applied+verified, deliverables written, total 278s

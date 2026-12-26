@@ -1,0 +1,2 @@
+{"start": "2026-12-23T10:32:02Z", "edit_s": 210, "verify_s": 120, "total_s": 330, "estimate_s": 600,
+ "notes": "inspection + code ~3.5 min, 3 verify runs (~25 s each in Blender) incl. one fix for pre-F457 extrapolation; strip render 15 frames 11.5 s at -t 1. Well under 2x."}
