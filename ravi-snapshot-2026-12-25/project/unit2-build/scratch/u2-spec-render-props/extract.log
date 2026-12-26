@@ -1,0 +1,34 @@
+{
+ "objects": 1591,
+ "kept": 1223,
+ "groups": {
+  "deleted:clear-plate": 297,
+  "deleted:unit1-leftover": 71,
+  "rigged_assets:dictionary": 39,
+  "static_set": 634,
+  "u2_props:02.01   /   The assignments": 54,
+  "u2_props:02.02   /   Twice belongs to the numbers": 31,
+  "u2_props:02.03   /   Size and era": 164,
+  "u2_props:06  \u2022  B007   /   The idea": 1,
+  "u2_props:07  \u2022  B001\u201303   /   The task": 2,
+  "u2_props:Printed surfaces": 297,
+  "unit_camera": 1
+ },
+ "anim_channels": 332,
+ "static": 301,
+ "look": 64,
+ "decimated_channels": 91,
+ "hide_objects": 539,
+ "always_visible": 675,
+ "always_hidden": 9,
+ "delta_objects": 0,
+ "fixes": [
+  "PACING-P1",
+  "U2-DEAD-CHANNEL",
+  "U2-DEAD-COLOUR",
+  "U2-DISSOLVE",
+  "U2-FLIGHT-APEX",
+  "U2-SPARSE-BAKED"
+ ]
+}
+audit {'out_of_range': 0, 'duplicate_frames': 0, 'blink_after_shrink': 0, 'dead_flat': 301, 'hide_channels': 297, 'clear_channels_deleted': 891, 'leftover_channels_deleted': 0, 'compositor_channels': 1, 'reentrance_after_exit': 0}

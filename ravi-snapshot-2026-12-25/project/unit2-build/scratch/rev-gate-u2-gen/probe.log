@@ -1,0 +1,35 @@
+PASS G0 provenance/integrity -- frames [1, 2748], 1315 keys, 368 channels, sha c39583173a97
+PASS presence/hide_render -- 3344316 object-frames checked, 0 bad
+PASS composition (proof frames) -- 1216 objects x proof frames [1, 688, 1375, 2061, 2748], worst err 4.66e-07 at (1, 'Keypad | +')
+PASS camera -- every frame pos err 2.36e-06 (<0.0001) rot err 7.33e-07 rad (<0.001), intrinsics = spec
+PASS look -- 48 params x 2748 frames, worst err 2.51e-08 at ('look|ID | yacht glaze|Body|0|0', 269)
+PASS fades -- 1 group(s), control+members every frame, worst sz_fade err 2.03e-07 (tol 0.0001)
+PASS compare (every frame vs FIX1) -- PASS, 2195391 object-frames, 42 required ok, camera worst 0.0079 px
+LIVE PASS
+HOLE missing not_evaluated/late_keys/unreadable PASSED
+HOLE missing shapes (no size integrity) PASSED
+HOLE shapes entry col.f32 deleted PASSED
+HOLE type value MESH->EMPTY (Oiled floorboard) PASSED
+HOLE presence flipped all frames, uncovered rendered key 'Camera rig | camera rail' (of 90 uncovered) PASSED
+PASS G0 provenance/integrity -- frames [1, 2748], 1315 keys, 368 channels, sha c39583173a97
+PASS presence/hide_render -- 3344316 object-frames checked, 0 bad
+PASS composition (proof frames) -- 1216 objects x proof frames [1, 688, 1375, 2061, 2748], worst err 4.66e-07 at (1, 'Keypad | +')
+PASS camera -- every frame pos err 2.36e-06 (<0.0001) rot err 7.33e-07 rad (<0.001), intrinsics = spec
+PASS look -- 48 params x 2748 frames, worst err 2.51e-08 at ('look|ID | yacht glaze|Body|0|0', 269)
+PASS fades -- 1 group(s), control+members every frame, worst sz_fade err 2.03e-07 (tol 0.0001)
+PASS compare (every frame vs FIX1) -- PASS, 2195391 object-frames, 42 required ok, camera worst 0.0079 px
+HOLE colour magenta f1000 'B009 | Number row', full gate (compare proof unchanged) PASSED
+PASS G0 provenance/integrity -- frames [1, 2748], 1315 keys, 368 channels, sha c39583173a97
+PASS presence/hide_render -- 3344316 object-frames checked, 0 bad
+PASS composition (proof frames) -- 1216 objects x proof frames [1, 688, 1375, 2061, 2748], worst err 4.66e-07 at (1, 'Keypad | +')
+PASS camera -- every frame pos err 2.36e-06 (<0.0001) rot err 7.33e-07 rad (<0.001), intrinsics = spec
+PASS look -- 48 params x 2748 frames, worst err 2.51e-08 at ('look|ID | yacht glaze|Body|0|0', 269)
+PASS fades -- 1 group(s), control+members every frame, worst sz_fade err 2.03e-07 (tol 0.0001)
+PASS compare (every frame vs FIX1) -- PASS, 2195391 object-frames, 42 required ok, camera worst 0.0079 px
+HOLE matrix +0.5 x f1000 '02.01   /   The assignments • origin' (proof frames [1, 688, 1375, 2061, 2748]), full gate PASSED
+HOLE compare proof required 42->1, worst_px=99, object_frames=0 PASSED
+HOLE measured_alpha deleted from fades spec PASSED
+HOLE measured_alpha frames wrong [1,16] PASSED
+OK   control presence flip covered object -> '[8] | enamel' presence differs on 1 frames, first f1 (got 1 want 0)
+OK   control sz_fade flat 0 mid-fade -> 'Porcelain pin.043' sz_fade err 0.55 at f1460 (got 0 want 0.549926)
+HOLES 10 of 12 probes

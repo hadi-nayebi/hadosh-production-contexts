@@ -1,0 +1,22 @@
+shapes mw dims float integral                              PASS
+shapes mw dims bool-ish [2748,1315,True]                   FAIL(named): shapes['mw.f32'] [2748, 1315, True] != expected [2748, 1315, 12]
+shapes mw = 123 (non-container)                            CRASH TypeError: 'int' object is not iterable
+shapes mw = dict                                           FAIL(named): shapes['mw.f32'] {'a': 1} != expected [2748, 1315, 12]
+type value = [MESH] unhashable                             CRASH TypeError: unhashable type: 'list'
+type value = GREASEPENCIL (Blender 4.3 vocab?)             FAIL(named): type values outside Blender vocabulary: [('Oiled floorboard', 'GREASEPENCIL')]
+FIX1 eval_mode=fcurve+not_evaluated+no shapes+res 640      PASS
+FIX1 types extra fake key FOO                              PASS
+camera_key_exact = base camera (not scene.camera)          FAIL(named): camera position off 5.08e+00 at f1
+declared presence reason empty string                      PASS
+measured_alpha alpha strings                               FAIL(named): measured_alpha alpha "['0.5', '0.5', '0.5', '0.5', '0.5', '0.5', '0.5', '0.5', '0.5', '0.5', '0.5', '0.5', '0.
+contract live rep (control)                                PASS
+contract required = 42 copies of row0                      PASS
+contract points_judged = 1                                 PASS
+contract points_judged = True                              PASS
+contract mapped deleted                                    PASS
+contract mapped counts all zero                            PASS
+contract camera worst_frame deleted                        PASS
+contract n_fails = False                                   PASS
+contract required row ok = 1 (int)                         FAIL(named): compare required rows not all ok/named: [{'fix': 'U2-DELETE-CLEAR', 'ok': 1, 'check': 'no Clear plate keys or 
+contract stats keys_ref drifted                            FAIL(named): compare stats keys_ref 1 != pinned/derived 1705
+PROBES DONE 21

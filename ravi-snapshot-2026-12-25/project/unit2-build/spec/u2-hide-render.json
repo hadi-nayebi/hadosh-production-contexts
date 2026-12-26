@@ -1,0 +1,6011 @@
+{
+ "job": "U2-SPEC",
+ "method": "Absent = keyed Constant hide_render (asset_place.add_presence), never scale ~0. Visible runs = FIX1 hide_render chain present AND evaluated world scale (max mw column norm) > 1e-3, so shrink exits hide the frame scale reaches 0 and grow entrances stay hidden until the grow. P1 objects: run STARTS shifted -24 f with the retimed build, run ends stay at FIX1 frames (visible to f1511, hidden from f1512; REV-U2-SPEC item 1).",
+ "builder_call": "kit.asset_place.add_presence(obj, runs)  # CONSTANT hide_render keys",
+ "objects": {
+  "[8] | enamel": {
+   "runs": [
+    [
+     2710,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Assignment | canoe": {
+   "runs": [
+    [
+     1,
+     443
+    ]
+   ],
+   "group": "u2_props:02.01   /   The assignments"
+  },
+  "Assignment | galleon": {
+   "runs": [
+    [
+     1,
+     443
+    ]
+   ],
+   "group": "u2_props:02.01   /   The assignments"
+  },
+  "Assignment | yacht": {
+   "runs": [
+    [
+     1,
+     443
+    ]
+   ],
+   "group": "u2_props:02.01   /   The assignments"
+  },
+  "B009 | Number row": {
+   "runs": [
+    [
+     1,
+     1511
+    ]
+   ],
+   "group": "u2_props:02.01   /   The assignments"
+  },
+  "B009 | Traced baseline": {
+   "runs": [
+    [
+     1,
+     1511
+    ]
+   ],
+   "group": "u2_props:02.01   /   The assignments"
+  },
+  "B010 | Carry the four": {
+   "runs": [
+    [
+     180,
+     443
+    ]
+   ],
+   "group": "u2_props:02.01   /   The assignments"
+  },
+  "B010 | Match the lookup": {
+   "runs": [
+    [
+     229,
+     286
+    ]
+   ],
+   "group": "u2_props:02.01   /   The assignments"
+  },
+  "B010 | Matched number": {
+   "runs": [
+    [
+     229,
+     286
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "B011 | Fit the eye": {
+   "runs": [
+    [
+     348,
+     443
+    ]
+   ],
+   "group": "u2_props:02.01   /   The assignments"
+  },
+  "B013 | Card canoe": {
+   "runs": [
+    [
+     806,
+     1101
+    ]
+   ],
+   "group": "u2_props:02.02   /   Twice belongs to the numbers"
+  },
+  "B013 | Card galleon": {
+   "runs": [
+    [
+     721,
+     1295
+    ]
+   ],
+   "group": "u2_props:02.02   /   Twice belongs to the numbers"
+  },
+  "B013 | Card yacht": {
+   "runs": [
+    [
+     751,
+     1295
+    ]
+   ],
+   "group": "u2_props:02.02   /   Twice belongs to the numbers"
+  },
+  "B013 | First span": {
+   "runs": [
+    [
+     611,
+     1432
+    ]
+   ],
+   "group": "u2_props:02.02   /   Twice belongs to the numbers"
+  },
+  "B013 | Folding rule": {
+   "runs": [
+    [
+     1,
+     1432
+    ]
+   ],
+   "group": "u2_props:02.02   /   Twice belongs to the numbers"
+  },
+  "B013 | Hinge": {
+   "runs": [
+    [
+     629,
+     1432
+    ]
+   ],
+   "group": "u2_props:02.02   /   Twice belongs to the numbers"
+  },
+  "B013 | Keeper": {
+   "runs": [
+    [
+     657,
+     1432
+    ]
+   ],
+   "group": "u2_props:02.02   /   Twice belongs to the numbers"
+  },
+  "B013 | Marked face": {
+   "runs": [
+    [
+     611,
+     1432
+    ]
+   ],
+   "group": "u2_props:02.02   /   Twice belongs to the numbers"
+  },
+  "B013 | Marked face.001": {
+   "runs": [
+    [
+     642,
+     1432
+    ]
+   ],
+   "group": "u2_props:02.02   /   Twice belongs to the numbers"
+  },
+  "B013 | Marked face.002": {
+   "runs": [
+    [
+     642,
+     1432
+    ]
+   ],
+   "group": "u2_props:02.02   /   Twice belongs to the numbers"
+  },
+  "B013 | Second span": {
+   "runs": [
+    [
+     642,
+     1432
+    ]
+   ],
+   "group": "u2_props:02.02   /   Twice belongs to the numbers"
+  },
+  "B013 | Twice": {
+   "runs": [
+    [
+     656,
+     1432
+    ]
+   ],
+   "group": "u2_props:02.02   /   Twice belongs to the numbers"
+  },
+  "B015 | 4 to 8": {
+   "runs": [
+    [
+     1211,
+     1432
+    ]
+   ],
+   "group": "u2_props:02.02   /   Twice belongs to the numbers"
+  },
+  "B015 | anything plaque": {
+   "runs": [
+    [
+     1110,
+     1295
+    ]
+   ],
+   "group": "u2_props:02.02   /   Twice belongs to the numbers"
+  },
+  "B015 | Composing tip": {
+   "runs": [
+    [
+     1110,
+     1195
+    ]
+   ],
+   "group": "u2_props:02.02   /   Twice belongs to the numbers"
+  },
+  "B015 | Specular": {
+   "runs": [
+    [
+     1309,
+     1347
+    ]
+   ],
+   "group": "u2_props:02.02   /   Twice belongs to the numbers"
+  },
+  "B015 | Specular.001": {
+   "runs": [
+    [
+     1355,
+     1393
+    ]
+   ],
+   "group": "u2_props:02.02   /   Twice belongs to the numbers"
+  },
+  "B016 | arrowhead": {
+   "runs": [
+    [
+     1614,
+     1710
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "B016 | arrowhead.001": {
+   "runs": [
+    [
+     1614,
+     1710
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "B016 | arrowhead.002": {
+   "runs": [
+    [
+     1614,
+     1710
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "B016 | Growing head": {
+   "runs": [
+    [
+     1614,
+     1710
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "B016 | Qualitative size": {
+   "runs": [
+    [
+     1576,
+     2455
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "B016 | Right means larger": {
+   "runs": [
+    [
+     1614,
+     1710
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "B016 | Rising length": {
+   "runs": [
+    [
+     1614,
+     1710
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "B016 | shaft": {
+   "runs": [
+    [
+     1614,
+     1710
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "B016 | shaft.001": {
+   "runs": [
+    [
+     1614,
+     1710
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "B016 | Stop 1": {
+   "runs": [
+    [
+     1530,
+     2270
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "B016 | Stop 2": {
+   "runs": [
+    [
+     1550,
+     2270
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "B016 | Stop 3": {
+   "runs": [
+    [
+     1569,
+     2270
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "B017 | Direction left": {
+   "runs": [
+    [
+     1827,
+     2144
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "B017 | Direction right": {
+   "runs": [
+    [
+     1827,
+     2144
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "B017 | Era ticket": {
+   "runs": [
+    [
+     1751,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "B017 | Follow the groove": {
+   "runs": [
+    [
+     1798,
+     1827
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "B017 | Glint": {
+   "runs": [
+    [
+     1798,
+     1827
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "B017 | Glint.001": {
+   "runs": [
+    [
+     1798,
+     1827
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "B017 | Glint.002": {
+   "runs": [
+    [
+     1798,
+     1827
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "B018 | Carriage jaw": {
+   "runs": [
+    [
+     1903,
+     2132
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "B018 | Witness 1": {
+   "runs": [
+    [
+     1962,
+     2136
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "B018 | Witness 2": {
+   "runs": [
+    [
+     2043,
+     2139
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "B019 | Brass reader": {
+   "runs": [
+    [
+     2317,
+     2420
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "B019 | Four": {
+   "runs": [
+    [
+     2169,
+     2261
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "B019 | Order key 1": {
+   "runs": [
+    [
+     2263,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "B019 | Order key 2": {
+   "runs": [
+    [
+     2267,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "B019 | Order key 3": {
+   "runs": [
+    [
+     2271,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "B019 | Read 1": {
+   "runs": [
+    [
+     2338,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "B019 | Read 2": {
+   "runs": [
+    [
+     2363,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "B019 | Read 3": {
+   "runs": [
+    [
+     2388,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "B019 | Recall the tag": {
+   "runs": [
+    [
+     1,
+     2261
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "B020 | Era bookmark": {
+   "runs": [
+    [
+     2611,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "B020 | Keep size": {
+   "runs": [
+    [
+     2585,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "B020 | Other words": {
+   "runs": [
+    [
+     2475,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "B021 | first coordinate": {
+   "runs": [
+    [
+     2710,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Bookmark | stitch": {
+   "runs": [
+    [
+     2611,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Bookmark | stitch.001": {
+   "runs": [
+    [
+     2611,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Bookmark | tail": {
+   "runs": [
+    [
+     2611,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Brass case": {
+   "runs": [
+    [
+     656,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Brass edge": {
+   "runs": [
+    [
+     611,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Brass edge.001": {
+   "runs": [
+    [
+     611,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Brass edge.002": {
+   "runs": [
+    [
+     642,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Brass edge.003": {
+   "runs": [
+    [
+     642,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Brass edge.004": {
+   "runs": [
+    [
+     642,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Brass edge.005": {
+   "runs": [
+    [
+     642,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Brass face": {
+   "runs": [
+    [
+     611,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Brass face.001": {
+   "runs": [
+    [
+     642,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Brass face.002": {
+   "runs": [
+    [
+     642,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Brass tie": {
+   "runs": [
+    [
+     657,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Canoe | Cut board": {
+   "runs": [
+    [
+     41,
+     443
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Canoe | Cut board.001": {
+   "runs": [
+    [
+     806,
+     1101
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Canoe | Cut board.002": {
+   "runs": [
+    [
+     1517,
+     2748
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Canoe | Painted cedar and thwarts": {
+   "runs": [
+    [
+     41,
+     443
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Canoe | Painted cedar and thwarts.001": {
+   "runs": [
+    [
+     806,
+     1101
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Canoe | Painted cedar and thwarts.002": {
+   "runs": [
+    [
+     1517,
+     2748
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Carriage | jaw": {
+   "runs": [
+    [
+     1903,
+     2132
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Carriage | light": {
+   "runs": [
+    [
+     1903,
+     2132
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Carriage | shoulder": {
+   "runs": [
+    [
+     1903,
+     2132
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Carriage | stem": {
+   "runs": [
+    [
+     1903,
+     2132
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Carriage | stem inset": {
+   "runs": [
+    [
+     1903,
+     2132
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Carriage | wing": {
+   "runs": [
+    [
+     1827,
+     2144
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Carriage | wing.001": {
+   "runs": [
+    [
+     1827,
+     2144
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Carriage | wing.002": {
+   "runs": [
+    [
+     1827,
+     2144
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Carriage | wing.003": {
+   "runs": [
+    [
+     1827,
+     2144
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Carriage | wing.004": {
+   "runs": [
+    [
+     1827,
+     2144
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Carriage | wing.005": {
+   "runs": [
+    [
+     1827,
+     2144
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Cast body": {
+   "runs": [
+    [
+     611,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Cast body.001": {
+   "runs": [
+    [
+     642,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Claw": {
+   "runs": [
+    [
+     1110,
+     1195
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Claw.001": {
+   "runs": [
+    [
+     1110,
+     1195
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Clay | anything": {
+   "runs": [
+    [
+     1110,
+     1295
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Clay | canoe": {
+   "runs": [
+    [
+     41,
+     443
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Clay | canoe.001": {
+   "runs": [
+    [
+     806,
+     1101
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Clay | canoe.002": {
+   "runs": [
+    [
+     1517,
+     2748
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Clay | galleon": {
+   "runs": [
+    [
+     110,
+     443
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Clay | galleon.001": {
+   "runs": [
+    [
+     721,
+     1295
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Clay | galleon.002": {
+   "runs": [
+    [
+     1561,
+     2748
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Clay | yacht": {
+   "runs": [
+    [
+     76,
+     443
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Clay | yacht.001": {
+   "runs": [
+    [
+     751,
+     1295
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Clay | yacht.002": {
+   "runs": [
+    [
+     1539,
+     2748
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Clip | brass": {
+   "runs": [
+    [
+     1751,
+     2748
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Clip | brass.001": {
+   "runs": [
+    [
+     1751,
+     2748
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Compass | rolled pin": {
+   "runs": [
+    [
+     1751,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Enamel": {
+   "runs": [
+    [
+     656,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Engraved brass": {
+   "runs": [
+    [
+     611,
+     1432
+    ]
+   ],
+   "group": "u2_props:02.02   /   Twice belongs to the numbers"
+  },
+  "Engraved brass.001": {
+   "runs": [
+    [
+     642,
+     1432
+    ]
+   ],
+   "group": "u2_props:02.02   /   Twice belongs to the numbers"
+  },
+  "Era | compass": {
+   "runs": [
+    [
+     1751,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Era | concertina": {
+   "runs": [
+    [
+     1751,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Era | deckled edge": {
+   "runs": [
+    [
+     1751,
+     2748
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Era | deckled edge.001": {
+   "runs": [
+    [
+     1751,
+     2748
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Era | deckled edge.002": {
+   "runs": [
+    [
+     1751,
+     2748
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Era | deckled edge.003": {
+   "runs": [
+    [
+     1751,
+     2748
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Face | anything": {
+   "runs": [
+    [
+     1110,
+     1295
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Face | canoe": {
+   "runs": [
+    [
+     41,
+     443
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Face | canoe.001": {
+   "runs": [
+    [
+     806,
+     1101
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Face | canoe.002": {
+   "runs": [
+    [
+     1517,
+     2748
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Face | galleon": {
+   "runs": [
+    [
+     110,
+     443
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Face | galleon.001": {
+   "runs": [
+    [
+     721,
+     1295
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Face | galleon.002": {
+   "runs": [
+    [
+     1561,
+     2748
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Face | yacht": {
+   "runs": [
+    [
+     76,
+     443
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Face | yacht.001": {
+   "runs": [
+    [
+     751,
+     1295
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Face | yacht.002": {
+   "runs": [
+    [
+     1539,
+     2748
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Fluted grip": {
+   "runs": [
+    [
+     1110,
+     1195
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Focus ring": {
+   "runs": [
+    [
+     1751,
+     2748
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Focus ring.001": {
+   "runs": [
+    [
+     2475,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Focus ring.002": {
+   "runs": [
+    [
+     2475,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Folio | key": {
+   "runs": [
+    [
+     2475,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Folio | oak": {
+   "runs": [
+    [
+     2475,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Galleon | Cut board": {
+   "runs": [
+    [
+     110,
+     443
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Galleon | Cut board.001": {
+   "runs": [
+    [
+     721,
+     1295
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Galleon | Cut board.002": {
+   "runs": [
+    [
+     1561,
+     2748
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Galleon | Ocean enamel and brass gunports": {
+   "runs": [
+    [
+     110,
+     443
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Galleon | Ocean enamel and brass gunports.001": {
+   "runs": [
+    [
+     721,
+     1295
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Galleon | Ocean enamel and brass gunports.002": {
+   "runs": [
+    [
+     1561,
+     2748
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Galleon | Rigging and square sails": {
+   "runs": [
+    [
+     110,
+     443
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Galleon | Rigging and square sails.001": {
+   "runs": [
+    [
+     721,
+     1295
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Galleon | Rigging and square sails.002": {
+   "runs": [
+    [
+     1561,
+     2748
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Glaze | highlight": {
+   "runs": [
+    [
+     269,
+     300
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Glaze | highlight.001": {
+   "runs": [
+    [
+     913,
+     944
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Glaze | highlight.002": {
+   "runs": [
+    [
+     2185,
+     2216
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Grip | face": {
+   "runs": [
+    [
+     1110,
+     1195
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Grip | reeding": {
+   "runs": [
+    [
+     1110,
+     1195
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Grip | reeding.001": {
+   "runs": [
+    [
+     1110,
+     1195
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Grip | reeding.002": {
+   "runs": [
+    [
+     1110,
+     1195
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "ID | canoe plaque": {
+   "runs": [
+    [
+     41,
+     443
+    ]
+   ],
+   "group": "u2_props:02.01   /   The assignments"
+  },
+  "ID | galleon plaque": {
+   "runs": [
+    [
+     110,
+     443
+    ]
+   ],
+   "group": "u2_props:02.01   /   The assignments"
+  },
+  "ID | print canoe": {
+   "runs": [
+    [
+     41,
+     443
+    ]
+   ],
+   "group": "u2_props:02.01   /   The assignments"
+  },
+  "ID | print galleon": {
+   "runs": [
+    [
+     110,
+     443
+    ]
+   ],
+   "group": "u2_props:02.01   /   The assignments"
+  },
+  "ID | print yacht": {
+   "runs": [
+    [
+     76,
+     443
+    ]
+   ],
+   "group": "u2_props:02.01   /   The assignments"
+  },
+  "ID | yacht plaque": {
+   "runs": [
+    [
+     76,
+     443
+    ]
+   ],
+   "group": "u2_props:02.01   /   The assignments"
+  },
+  "Index | lap": {
+   "runs": [
+    [
+     1530,
+     2270
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Index | lap.001": {
+   "runs": [
+    [
+     1550,
+     2270
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Index | lap.002": {
+   "runs": [
+    [
+     1569,
+     2270
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Index | rim": {
+   "runs": [
+    [
+     1530,
+     2270
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Index | rim.001": {
+   "runs": [
+    [
+     1550,
+     2270
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Index | rim.002": {
+   "runs": [
+    [
+     1569,
+     2270
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Index | sheen": {
+   "runs": [
+    [
+     1530,
+     2270
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Index | sheen.001": {
+   "runs": [
+    [
+     1550,
+     2270
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Index | sheen.002": {
+   "runs": [
+    [
+     1569,
+     2270
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Ink | [8]": {
+   "runs": [
+    [
+     2710,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Ink | anything": {
+   "runs": [
+    [
+     1110,
+     1295
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Ink | c. 1600": {
+   "runs": [
+    [
+     1751,
+     2748
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Ink | canoe": {
+   "runs": [
+    [
+     41,
+     443
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Ink | canoe.001": {
+   "runs": [
+    [
+     806,
+     1101
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Ink | canoe.002": {
+   "runs": [
+    [
+     1517,
+     2748
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Ink | connection": {
+   "runs": [
+    [
+     1211,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Ink | galleon": {
+   "runs": [
+    [
+     110,
+     443
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Ink | galleon.001": {
+   "runs": [
+    [
+     721,
+     1295
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Ink | galleon.002": {
+   "runs": [
+    [
+     1561,
+     2748
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Ink | larger": {
+   "runs": [
+    [
+     1576,
+     2455
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Ink | SIZE": {
+   "runs": [
+    [
+     1576,
+     2455
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Ink | smaller": {
+   "runs": [
+    [
+     1576,
+     2455
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Ink | twice": {
+   "runs": [
+    [
+     656,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Ink | yacht": {
+   "runs": [
+    [
+     76,
+     443
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Ink | yacht.001": {
+   "runs": [
+    [
+     751,
+     1295
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Ink | yacht.002": {
+   "runs": [
+    [
+     1539,
+     2748
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Iron shaft": {
+   "runs": [
+    [
+     1110,
+     1195
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Ivory glaze | anything": {
+   "runs": [
+    [
+     1110,
+     1295
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Ivory glaze | canoe": {
+   "runs": [
+    [
+     41,
+     443
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Ivory glaze | canoe.001": {
+   "runs": [
+    [
+     806,
+     1101
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Ivory glaze | canoe.002": {
+   "runs": [
+    [
+     1517,
+     2748
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Ivory glaze | galleon": {
+   "runs": [
+    [
+     110,
+     443
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Ivory glaze | galleon.001": {
+   "runs": [
+    [
+     721,
+     1295
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Ivory glaze | galleon.002": {
+   "runs": [
+    [
+     1561,
+     2748
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Ivory glaze | yacht": {
+   "runs": [
+    [
+     76,
+     443
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Ivory glaze | yacht.001": {
+   "runs": [
+    [
+     751,
+     1295
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Ivory glaze | yacht.002": {
+   "runs": [
+    [
+     1539,
+     2748
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Keeper | hasp": {
+   "runs": [
+    [
+     2585,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Keeper | hasp.001": {
+   "runs": [
+    [
+     2585,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Keeper | yoke": {
+   "runs": [
+    [
+     2585,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Keeper | yoke.001": {
+   "runs": [
+    [
+     2585,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Key | stem": {
+   "runs": [
+    [
+     2475,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Key | stem.001": {
+   "runs": [
+    [
+     2475,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Key | tooth": {
+   "runs": [
+    [
+     2475,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Key | tooth.001": {
+   "runs": [
+    [
+     2475,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Key | tooth.002": {
+   "runs": [
+    [
+     2475,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Key | tooth.003": {
+   "runs": [
+    [
+     2475,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Key | tooth.004": {
+   "runs": [
+    [
+     2475,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Key | tooth.005": {
+   "runs": [
+    [
+     2475,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Leaf | central vein": {
+   "runs": [
+    [
+     2475,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Leaf | tip": {
+   "runs": [
+    [
+     2475,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Letterpress | die": {
+   "runs": [
+    [
+     2475,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Letterpress | die.001": {
+   "runs": [
+    [
+     2475,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Letterpress | paper": {
+   "runs": [
+    [
+     2475,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Letterpress | paper.001": {
+   "runs": [
+    [
+     2475,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Letterpress | paper.002": {
+   "runs": [
+    [
+     2475,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Letterpress | paper.003": {
+   "runs": [
+    [
+     2475,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Letterpress | paper.004": {
+   "runs": [
+    [
+     2475,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Letterpress | paper.005": {
+   "runs": [
+    [
+     2475,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Letterpress | paper.006": {
+   "runs": [
+    [
+     2475,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Letterpress | paper.007": {
+   "runs": [
+    [
+     2475,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Line | Datum": {
+   "runs": [
+    [
+     17,
+     1511
+    ]
+   ],
+   "group": "u2_props:02.01   /   The assignments"
+  },
+  "Line | Datum.001": {
+   "runs": [
+    [
+     38,
+     1511
+    ]
+   ],
+   "group": "u2_props:02.01   /   The assignments"
+  },
+  "Line | Inlaid ink": {
+   "runs": [
+    [
+     1,
+     1511
+    ]
+   ],
+   "group": "u2_props:02.01   /   The assignments"
+  },
+  "Mark": {
+   "runs": [
+    [
+     611,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Mark.001": {
+   "runs": [
+    [
+     611,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Mark.002": {
+   "runs": [
+    [
+     611,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Mark.003": {
+   "runs": [
+    [
+     611,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Mark.004": {
+   "runs": [
+    [
+     611,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Mark.005": {
+   "runs": [
+    [
+     611,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Mark.006": {
+   "runs": [
+    [
+     611,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Mark.007": {
+   "runs": [
+    [
+     611,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Mark.008": {
+   "runs": [
+    [
+     611,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Mark.009": {
+   "runs": [
+    [
+     611,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Mark.010": {
+   "runs": [
+    [
+     611,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Mark.011": {
+   "runs": [
+    [
+     611,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Mark.012": {
+   "runs": [
+    [
+     611,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Mark.013": {
+   "runs": [
+    [
+     611,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Mark.014": {
+   "runs": [
+    [
+     611,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Mark.015": {
+   "runs": [
+    [
+     611,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Mark.016": {
+   "runs": [
+    [
+     611,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Mark.017": {
+   "runs": [
+    [
+     611,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Mark.018": {
+   "runs": [
+    [
+     611,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Mark.019": {
+   "runs": [
+    [
+     611,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Mark.020": {
+   "runs": [
+    [
+     611,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Mark.021": {
+   "runs": [
+    [
+     611,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Mark.022": {
+   "runs": [
+    [
+     611,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Mark.023": {
+   "runs": [
+    [
+     611,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Mark.024": {
+   "runs": [
+    [
+     642,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Mark.025": {
+   "runs": [
+    [
+     642,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Mark.026": {
+   "runs": [
+    [
+     642,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Mark.027": {
+   "runs": [
+    [
+     642,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Mark.028": {
+   "runs": [
+    [
+     642,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Mark.029": {
+   "runs": [
+    [
+     642,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Mark.030": {
+   "runs": [
+    [
+     642,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Mark.031": {
+   "runs": [
+    [
+     642,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Mark.032": {
+   "runs": [
+    [
+     642,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Mark.033": {
+   "runs": [
+    [
+     642,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Mark.034": {
+   "runs": [
+    [
+     642,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Mark.035": {
+   "runs": [
+    [
+     642,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Mark.036": {
+   "runs": [
+    [
+     642,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Mark.037": {
+   "runs": [
+    [
+     642,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Mark.038": {
+   "runs": [
+    [
+     642,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Mark.039": {
+   "runs": [
+    [
+     642,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Mark.040": {
+   "runs": [
+    [
+     642,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Mark.041": {
+   "runs": [
+    [
+     642,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Mark.042": {
+   "runs": [
+    [
+     642,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Mark.043": {
+   "runs": [
+    [
+     642,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Mark.044": {
+   "runs": [
+    [
+     642,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Mark.045": {
+   "runs": [
+    [
+     642,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Mark.046": {
+   "runs": [
+    [
+     642,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Mark.047": {
+   "runs": [
+    [
+     642,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Mark.048": {
+   "runs": [
+    [
+     642,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Mark.049": {
+   "runs": [
+    [
+     642,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Mark.050": {
+   "runs": [
+    [
+     642,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Mark.051": {
+   "runs": [
+    [
+     642,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Mark.052": {
+   "runs": [
+    [
+     642,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Mark.053": {
+   "runs": [
+    [
+     642,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Mark.054": {
+   "runs": [
+    [
+     642,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Mark.055": {
+   "runs": [
+    [
+     642,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Mark.056": {
+   "runs": [
+    [
+     642,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Mark.057": {
+   "runs": [
+    [
+     642,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Mark.058": {
+   "runs": [
+    [
+     642,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Mark.059": {
+   "runs": [
+    [
+     642,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Mark.060": {
+   "runs": [
+    [
+     642,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Mark.061": {
+   "runs": [
+    [
+     642,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Mark.062": {
+   "runs": [
+    [
+     642,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Mark.063": {
+   "runs": [
+    [
+     642,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Mark.064": {
+   "runs": [
+    [
+     642,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Mark.065": {
+   "runs": [
+    [
+     642,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Mark.066": {
+   "runs": [
+    [
+     642,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Mark.067": {
+   "runs": [
+    [
+     642,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Mark.068": {
+   "runs": [
+    [
+     642,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Mark.069": {
+   "runs": [
+    [
+     642,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Mark.070": {
+   "runs": [
+    [
+     642,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Mark.071": {
+   "runs": [
+    [
+     642,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Name tag | brass eye": {
+   "runs": [
+    [
+     358,
+     443
+    ]
+   ],
+   "group": "u2_props:02.01   /   The assignments"
+  },
+  "Name tag | brass eye.001": {
+   "runs": [
+    [
+     2190,
+     2261
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Name tag | linen loop": {
+   "runs": [
+    [
+     362,
+     443
+    ]
+   ],
+   "group": "u2_props:02.01   /   The assignments"
+  },
+  "Name tag | linen loop.001": {
+   "runs": [
+    [
+     2194,
+     2261
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Number | warm focus 2": {
+   "runs": [
+    [
+     466,
+     484
+    ]
+   ],
+   "group": "u2_props:02.01   /   The assignments"
+  },
+  "Number | warm focus 4": {
+   "runs": [
+    [
+     483,
+     501
+    ]
+   ],
+   "group": "u2_props:02.01   /   The assignments"
+  },
+  "Number | warm focus 4.001": {
+   "runs": [
+    [
+     604,
+     622
+    ]
+   ],
+   "group": "u2_props:02.01   /   The assignments"
+  },
+  "Number | warm focus 4.002": {
+   "runs": [
+    [
+     670,
+     688
+    ]
+   ],
+   "group": "u2_props:02.01   /   The assignments"
+  },
+  "Number | warm focus 8": {
+   "runs": [
+    [
+     500,
+     518
+    ]
+   ],
+   "group": "u2_props:02.01   /   The assignments"
+  },
+  "Number | warm focus 8.001": {
+   "runs": [
+    [
+     620,
+     638
+    ]
+   ],
+   "group": "u2_props:02.01   /   The assignments"
+  },
+  "Number | warm focus 8.002": {
+   "runs": [
+    [
+     652,
+     670
+    ]
+   ],
+   "group": "u2_props:02.01   /   The assignments"
+  },
+  "Numeral | 2": {
+   "runs": [
+    [
+     65,
+     1511
+    ]
+   ],
+   "group": "u2_props:02.01   /   The assignments"
+  },
+  "Numeral | 4": {
+   "runs": [
+    [
+     97,
+     1511
+    ]
+   ],
+   "group": "u2_props:02.01   /   The assignments"
+  },
+  "Numeral | 8": {
+   "runs": [
+    [
+     136,
+     1511
+    ]
+   ],
+   "group": "u2_props:02.01   /   The assignments"
+  },
+  "Oak | lobe": {
+   "runs": [
+    [
+     2475,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Oak | lobe.001": {
+   "runs": [
+    [
+     2475,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Oak | lobe.002": {
+   "runs": [
+    [
+     2475,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Oak | lobe.003": {
+   "runs": [
+    [
+     2475,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Oak | lobe.004": {
+   "runs": [
+    [
+     2475,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Oak | lobe.005": {
+   "runs": [
+    [
+     2475,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Oak | lobe.006": {
+   "runs": [
+    [
+     2475,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Oak | lobe.007": {
+   "runs": [
+    [
+     2475,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Oak | lobe.008": {
+   "runs": [
+    [
+     2475,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Oak | lobe.009": {
+   "runs": [
+    [
+     2475,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Order | leader": {
+   "runs": [
+    [
+     1576,
+     2455
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Order | leader.001": {
+   "runs": [
+    [
+     1576,
+     2455
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Ordinal | canoe plaque": {
+   "runs": [
+    [
+     1517,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Ordinal | galleon plaque": {
+   "runs": [
+    [
+     1561,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Ordinal | yacht plaque": {
+   "runs": [
+    [
+     1539,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Polished rim": {
+   "runs": [
+    [
+     656,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Polished streak": {
+   "runs": [
+    [
+     1309,
+     1347
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Polished streak.001": {
+   "runs": [
+    [
+     1309,
+     1347
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Polished streak.002": {
+   "runs": [
+    [
+     1309,
+     1347
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Polished streak.003": {
+   "runs": [
+    [
+     1355,
+     1393
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Polished streak.004": {
+   "runs": [
+    [
+     1355,
+     1393
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Polished streak.005": {
+   "runs": [
+    [
+     1355,
+     1393
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Polished tie": {
+   "runs": [
+    [
+     657,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Porcelain pin": {
+   "runs": [
+    [
+     48,
+     1511
+    ]
+   ],
+   "group": "u2_props:02.01   /   The assignments"
+  },
+  "Porcelain pin.001": {
+   "runs": [
+    [
+     48,
+     1511
+    ]
+   ],
+   "group": "u2_props:02.01   /   The assignments"
+  },
+  "Porcelain pin.002": {
+   "runs": [
+    [
+     52,
+     1511
+    ]
+   ],
+   "group": "u2_props:02.01   /   The assignments"
+  },
+  "Porcelain pin.003": {
+   "runs": [
+    [
+     52,
+     1511
+    ]
+   ],
+   "group": "u2_props:02.01   /   The assignments"
+  },
+  "Porcelain pin.004": {
+   "runs": [
+    [
+     59,
+     1511
+    ]
+   ],
+   "group": "u2_props:02.01   /   The assignments"
+  },
+  "Porcelain pin.005": {
+   "runs": [
+    [
+     59,
+     1511
+    ]
+   ],
+   "group": "u2_props:02.01   /   The assignments"
+  },
+  "Porcelain pin.006": {
+   "runs": [
+    [
+     180,
+     443
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Porcelain pin.007": {
+   "runs": [
+    [
+     180,
+     443
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Porcelain pin.008": {
+   "runs": [
+    [
+     180,
+     443
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Porcelain pin.009": {
+   "runs": [
+    [
+     180,
+     443
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Porcelain pin.010": {
+   "runs": [
+    [
+     348,
+     443
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Porcelain pin.011": {
+   "runs": [
+    [
+     348,
+     443
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Porcelain pin.012": {
+   "runs": [
+    [
+     358,
+     443
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Porcelain pin.013": {
+   "runs": [
+    [
+     358,
+     443
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Porcelain pin.014": {
+   "runs": [
+    [
+     358,
+     443
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Porcelain pin.015": {
+   "runs": [
+    [
+     611,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Porcelain pin.016": {
+   "runs": [
+    [
+     611,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Porcelain pin.017": {
+   "runs": [
+    [
+     611,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Porcelain pin.018": {
+   "runs": [
+    [
+     611,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Porcelain pin.019": {
+   "runs": [
+    [
+     611,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Porcelain pin.020": {
+   "runs": [
+    [
+     642,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Porcelain pin.021": {
+   "runs": [
+    [
+     642,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Porcelain pin.022": {
+   "runs": [
+    [
+     642,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Porcelain pin.023": {
+   "runs": [
+    [
+     642,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Porcelain pin.024": {
+   "runs": [
+    [
+     642,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Porcelain pin.025": {
+   "runs": [
+    [
+     642,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Porcelain pin.026": {
+   "runs": [
+    [
+     642,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Porcelain pin.027": {
+   "runs": [
+    [
+     642,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Porcelain pin.028": {
+   "runs": [
+    [
+     642,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Porcelain pin.029": {
+   "runs": [
+    [
+     642,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Porcelain pin.030": {
+   "runs": [
+    [
+     629,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Porcelain pin.031": {
+   "runs": [
+    [
+     629,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Porcelain pin.032": {
+   "runs": [
+    [
+     629,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Porcelain pin.033": {
+   "runs": [
+    [
+     629,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Porcelain pin.034": {
+   "runs": [
+    [
+     656,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Porcelain pin.035": {
+   "runs": [
+    [
+     656,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Porcelain pin.036": {
+   "runs": [
+    [
+     1110,
+     1195
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Porcelain pin.037": {
+   "runs": [
+    [
+     1110,
+     1195
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Porcelain pin.038": {
+   "runs": [
+    [
+     1110,
+     1195
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Porcelain pin.039": {
+   "runs": [
+    [
+     1211,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Porcelain pin.040": {
+   "runs": [
+    [
+     1211,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Porcelain pin.041": {
+   "runs": [
+    [
+     1211,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Porcelain pin.042": {
+   "runs": [
+    [
+     1211,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Porcelain pin.043": {
+   "runs": [
+    [
+     1454,
+     2748
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Porcelain pin.044": {
+   "runs": [
+    [
+     1454,
+     2748
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Porcelain pin.045": {
+   "runs": [
+    [
+     1454,
+     2748
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Porcelain pin.046": {
+   "runs": [
+    [
+     1454,
+     2748
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Porcelain pin.047": {
+   "runs": [
+    [
+     1454,
+     2748
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Porcelain pin.048": {
+   "runs": [
+    [
+     1454,
+     2748
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Porcelain pin.049": {
+   "runs": [
+    [
+     1530,
+     2270
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Porcelain pin.050": {
+   "runs": [
+    [
+     1530,
+     2270
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Porcelain pin.051": {
+   "runs": [
+    [
+     1550,
+     2270
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Porcelain pin.052": {
+   "runs": [
+    [
+     1550,
+     2270
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Porcelain pin.053": {
+   "runs": [
+    [
+     1569,
+     2270
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Porcelain pin.054": {
+   "runs": [
+    [
+     1569,
+     2270
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Porcelain pin.055": {
+   "runs": [
+    [
+     1614,
+     1710
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Porcelain pin.056": {
+   "runs": [
+    [
+     1614,
+     1710
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Porcelain pin.057": {
+   "runs": [
+    [
+     2317,
+     2420
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Porcelain pin.058": {
+   "runs": [
+    [
+     2317,
+     2420
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Porcelain pin.059": {
+   "runs": [
+    [
+     2317,
+     2420
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Porcelain pin.060": {
+   "runs": [
+    [
+     2317,
+     2420
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Porcelain pin.061": {
+   "runs": [
+    [
+     1751,
+     2748
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Porcelain pin.062": {
+   "runs": [
+    [
+     1751,
+     2748
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Porcelain pin.063": {
+   "runs": [
+    [
+     1751,
+     2748
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Porcelain pin.064": {
+   "runs": [
+    [
+     2169,
+     2261
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Porcelain pin.065": {
+   "runs": [
+    [
+     2169,
+     2261
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Porcelain pin.066": {
+   "runs": [
+    [
+     2169,
+     2261
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Porcelain pin.067": {
+   "runs": [
+    [
+     2169,
+     2261
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Porcelain pin.068": {
+   "runs": [
+    [
+     2169,
+     2261
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Porcelain pin.069": {
+   "runs": [
+    [
+     2169,
+     2261
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Porcelain pin.070": {
+   "runs": [
+    [
+     2190,
+     2261
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Porcelain pin.071": {
+   "runs": [
+    [
+     2190,
+     2261
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Porcelain pin.072": {
+   "runs": [
+    [
+     2190,
+     2261
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Porcelain pin.073": {
+   "runs": [
+    [
+     2585,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Porcelain pin.074": {
+   "runs": [
+    [
+     2585,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Porcelain pin.075": {
+   "runs": [
+    [
+     1576,
+     2455
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Porcelain pin.076": {
+   "runs": [
+    [
+     1576,
+     2455
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Printed number | 2": {
+   "runs": [
+    [
+     65,
+     1511
+    ]
+   ],
+   "group": "u2_props:02.01   /   The assignments"
+  },
+  "Printed number | 4": {
+   "runs": [
+    [
+     97,
+     1511
+    ]
+   ],
+   "group": "u2_props:02.01   /   The assignments"
+  },
+  "Printed number | 8": {
+   "runs": [
+    [
+     136,
+     1511
+    ]
+   ],
+   "group": "u2_props:02.01   /   The assignments"
+  },
+  "Quarter": {
+   "runs": [
+    [
+     611,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Quarter.001": {
+   "runs": [
+    [
+     611,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Quarter.002": {
+   "runs": [
+    [
+     611,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Quarter.003": {
+   "runs": [
+    [
+     642,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Quarter.004": {
+   "runs": [
+    [
+     642,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Quarter.005": {
+   "runs": [
+    [
+     642,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Quarter.006": {
+   "runs": [
+    [
+     642,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Quarter.007": {
+   "runs": [
+    [
+     642,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Quarter.008": {
+   "runs": [
+    [
+     642,
+     1432
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Rank | canoe": {
+   "runs": [
+    [
+     1517,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Rank | galleon": {
+   "runs": [
+    [
+     1561,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Rank | print canoe": {
+   "runs": [
+    [
+     1517,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Rank | print galleon": {
+   "runs": [
+    [
+     1561,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Rank | print yacht": {
+   "runs": [
+    [
+     1539,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Rank | yacht": {
+   "runs": [
+    [
+     1539,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Reader | lip": {
+   "runs": [
+    [
+     2317,
+     2420
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Reader | lip.001": {
+   "runs": [
+    [
+     2317,
+     2420
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Reader | lip.002": {
+   "runs": [
+    [
+     2317,
+     2420
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Reader | lip.003": {
+   "runs": [
+    [
+     2317,
+     2420
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Reader | needle": {
+   "runs": [
+    [
+     2317,
+     2420
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Reader | needle.001": {
+   "runs": [
+    [
+     2317,
+     2420
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Reader | rail": {
+   "runs": [
+    [
+     2317,
+     2420
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Reader | rail.001": {
+   "runs": [
+    [
+     2317,
+     2420
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Reader | side": {
+   "runs": [
+    [
+     2317,
+     2420
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Reader | side.001": {
+   "runs": [
+    [
+     2317,
+     2420
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Recognition | glint": {
+   "runs": [
+    [
+     269,
+     300
+    ]
+   ],
+   "group": "u2_props:02.01   /   The assignments"
+  },
+  "Recognition | glint.001": {
+   "runs": [
+    [
+     913,
+     944
+    ]
+   ],
+   "group": "u2_props:02.02   /   Twice belongs to the numbers"
+  },
+  "Recognition | glint.002": {
+   "runs": [
+    [
+     2185,
+     2216
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Register | active": {
+   "runs": [
+    [
+     2338,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Register | active.001": {
+   "runs": [
+    [
+     2363,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Register | active.002": {
+   "runs": [
+    [
+     2388,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Register | brass rim": {
+   "runs": [
+    [
+     2263,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Register | brass rim.001": {
+   "runs": [
+    [
+     2267,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Register | brass rim.002": {
+   "runs": [
+    [
+     2271,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Register | bronze bed": {
+   "runs": [
+    [
+     2263,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Register | bronze bed.001": {
+   "runs": [
+    [
+     2267,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Register | bronze bed.002": {
+   "runs": [
+    [
+     2271,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Register | ivory stop": {
+   "runs": [
+    [
+     2263,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Register | ivory stop.001": {
+   "runs": [
+    [
+     2267,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Register | ivory stop.002": {
+   "runs": [
+    [
+     2271,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Register | size": {
+   "runs": [
+    [
+     2338,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Register | size.001": {
+   "runs": [
+    [
+     2338,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Register | size.002": {
+   "runs": [
+    [
+     2338,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Register | size.003": {
+   "runs": [
+    [
+     2363,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Register | size.004": {
+   "runs": [
+    [
+     2363,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Register | size.005": {
+   "runs": [
+    [
+     2363,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Register | size.006": {
+   "runs": [
+    [
+     2388,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Register | size.007": {
+   "runs": [
+    [
+     2388,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Register | size.008": {
+   "runs": [
+    [
+     2388,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Registration | 2": {
+   "runs": [
+    [
+     24,
+     1511
+    ]
+   ],
+   "group": "u2_props:02.01   /   The assignments"
+  },
+  "Registration | 4": {
+   "runs": [
+    [
+     28,
+     1511
+    ]
+   ],
+   "group": "u2_props:02.01   /   The assignments"
+  },
+  "Registration | 8": {
+   "runs": [
+    [
+     35,
+     1511
+    ]
+   ],
+   "group": "u2_props:02.01   /   The assignments"
+  },
+  "Rose | point": {
+   "runs": [
+    [
+     1751,
+     2748
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Rose | point.001": {
+   "runs": [
+    [
+     1751,
+     2748
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Rose | point.002": {
+   "runs": [
+    [
+     1751,
+     2748
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Rose | point.003": {
+   "runs": [
+    [
+     1751,
+     2748
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Rose | point.004": {
+   "runs": [
+    [
+     1751,
+     2748
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Rose | point.005": {
+   "runs": [
+    [
+     1751,
+     2748
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Rose | point.006": {
+   "runs": [
+    [
+     1751,
+     2748
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Rose | point.007": {
+   "runs": [
+    [
+     1751,
+     2748
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Screw | slot": {
+   "runs": [
+    [
+     1454,
+     2748
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Screw | slot.001": {
+   "runs": [
+    [
+     1454,
+     2748
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Setting tool | brass": {
+   "runs": [
+    [
+     1110,
+     1195
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Setting tool | rim": {
+   "runs": [
+    [
+     1110,
+     1195
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Sticker | canoe": {
+   "runs": [
+    [
+     41,
+     443
+    ]
+   ],
+   "group": "u2_props:02.01   /   The assignments"
+  },
+  "Sticker | canoe.001": {
+   "runs": [
+    [
+     806,
+     1101
+    ]
+   ],
+   "group": "u2_props:02.02   /   Twice belongs to the numbers"
+  },
+  "Sticker | canoe.002": {
+   "runs": [
+    [
+     1517,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Sticker | galleon": {
+   "runs": [
+    [
+     110,
+     443
+    ]
+   ],
+   "group": "u2_props:02.01   /   The assignments"
+  },
+  "Sticker | galleon.001": {
+   "runs": [
+    [
+     721,
+     1295
+    ]
+   ],
+   "group": "u2_props:02.02   /   Twice belongs to the numbers"
+  },
+  "Sticker | galleon.002": {
+   "runs": [
+    [
+     1561,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Sticker | yacht": {
+   "runs": [
+    [
+     76,
+     443
+    ]
+   ],
+   "group": "u2_props:02.01   /   The assignments"
+  },
+  "Sticker | yacht.001": {
+   "runs": [
+    [
+     751,
+     1295
+    ]
+   ],
+   "group": "u2_props:02.02   /   Twice belongs to the numbers"
+  },
+  "Sticker | yacht.002": {
+   "runs": [
+    [
+     1539,
+     2748
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Tag | 4": {
+   "runs": [
+    [
+     180,
+     443
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Tag | 4.001": {
+   "runs": [
+    [
+     2169,
+     2261
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Thread | shadow": {
+   "runs": [
+    [
+     362,
+     443
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Thread | shadow.001": {
+   "runs": [
+    [
+     362,
+     443
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Thread | shadow.002": {
+   "runs": [
+    [
+     2194,
+     2261
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Thread | shadow.003": {
+   "runs": [
+    [
+     2194,
+     2261
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Thread | twist": {
+   "runs": [
+    [
+     362,
+     443
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Thread | twist.001": {
+   "runs": [
+    [
+     362,
+     443
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Thread | twist.002": {
+   "runs": [
+    [
+     2194,
+     2261
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Thread | twist.003": {
+   "runs": [
+    [
+     2194,
+     2261
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Trade | canoe plaque": {
+   "runs": [
+    [
+     806,
+     1101
+    ]
+   ],
+   "group": "u2_props:02.02   /   Twice belongs to the numbers"
+  },
+  "Trade | galleon plaque": {
+   "runs": [
+    [
+     721,
+     1295
+    ]
+   ],
+   "group": "u2_props:02.02   /   Twice belongs to the numbers"
+  },
+  "Trade | print canoe": {
+   "runs": [
+    [
+     806,
+     1101
+    ]
+   ],
+   "group": "u2_props:02.02   /   Twice belongs to the numbers"
+  },
+  "Trade | print galleon": {
+   "runs": [
+    [
+     721,
+     1295
+    ]
+   ],
+   "group": "u2_props:02.02   /   Twice belongs to the numbers"
+  },
+  "Trade | print yacht": {
+   "runs": [
+    [
+     751,
+     1295
+    ]
+   ],
+   "group": "u2_props:02.02   /   Twice belongs to the numbers"
+  },
+  "Trade | yacht plaque": {
+   "runs": [
+    [
+     751,
+     1295
+    ]
+   ],
+   "group": "u2_props:02.02   /   Twice belongs to the numbers"
+  },
+  "Veneer | flame": {
+   "runs": [
+    [
+     1454,
+     2748
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Veneer | flame.001": {
+   "runs": [
+    [
+     1454,
+     2748
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Veneer | flame.002": {
+   "runs": [
+    [
+     1454,
+     2748
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Veneer | flame.003": {
+   "runs": [
+    [
+     1454,
+     2748
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Veneer | flame.004": {
+   "runs": [
+    [
+     1454,
+     2748
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Veneer | flame.005": {
+   "runs": [
+    [
+     1454,
+     2748
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Veneer | flame.006": {
+   "runs": [
+    [
+     1454,
+     2748
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Veneer | flame.007": {
+   "runs": [
+    [
+     1454,
+     2748
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Veneer | flame.008": {
+   "runs": [
+    [
+     1454,
+     2748
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Veneer | flame.009": {
+   "runs": [
+    [
+     1454,
+     2748
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Veneer | flame.010": {
+   "runs": [
+    [
+     1454,
+     2748
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Veneer | flame.011": {
+   "runs": [
+    [
+     1454,
+     2748
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Walnut | honey face": {
+   "runs": [
+    [
+     1454,
+     2748
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Walnut | inset rail": {
+   "runs": [
+    [
+     1454,
+     2748
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Walnut | inset rail.001": {
+   "runs": [
+    [
+     1454,
+     2748
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Walnut | inset rail.002": {
+   "runs": [
+    [
+     1454,
+     2748
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Walnut | inset rail.003": {
+   "runs": [
+    [
+     1454,
+     2748
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Walnut | return": {
+   "runs": [
+    [
+     1454,
+     2748
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Walnut | roll": {
+   "runs": [
+    [
+     1454,
+     2748
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Walnut | stringing": {
+   "runs": [
+    [
+     1454,
+     2748
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Walnut | stringing.001": {
+   "runs": [
+    [
+     1454,
+     2748
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Warm reflection": {
+   "runs": [
+    [
+     466,
+     484
+    ]
+   ],
+   "group": "u2_props:02.01   /   The assignments"
+  },
+  "Warm reflection.001": {
+   "runs": [
+    [
+     483,
+     501
+    ]
+   ],
+   "group": "u2_props:02.01   /   The assignments"
+  },
+  "Warm reflection.002": {
+   "runs": [
+    [
+     604,
+     622
+    ]
+   ],
+   "group": "u2_props:02.01   /   The assignments"
+  },
+  "Warm reflection.003": {
+   "runs": [
+    [
+     670,
+     688
+    ]
+   ],
+   "group": "u2_props:02.01   /   The assignments"
+  },
+  "Warm reflection.004": {
+   "runs": [
+    [
+     500,
+     518
+    ]
+   ],
+   "group": "u2_props:02.01   /   The assignments"
+  },
+  "Warm reflection.005": {
+   "runs": [
+    [
+     620,
+     638
+    ]
+   ],
+   "group": "u2_props:02.01   /   The assignments"
+  },
+  "Warm reflection.006": {
+   "runs": [
+    [
+     652,
+     670
+    ]
+   ],
+   "group": "u2_props:02.01   /   The assignments"
+  },
+  "Witness | impression": {
+   "runs": [
+    [
+     1962,
+     2136
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Witness | impression.001": {
+   "runs": [
+    [
+     1962,
+     2136
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Witness | impression.002": {
+   "runs": [
+    [
+     1962,
+     2136
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Witness | impression.003": {
+   "runs": [
+    [
+     2043,
+     2139
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Witness | impression.004": {
+   "runs": [
+    [
+     2043,
+     2139
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Witness | impression.005": {
+   "runs": [
+    [
+     2043,
+     2139
+    ]
+   ],
+   "group": "u2_props:02.03   /   Size and era"
+  },
+  "Yacht | Cut board": {
+   "runs": [
+    [
+     76,
+     443
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Yacht | Cut board.001": {
+   "runs": [
+    [
+     751,
+     1295
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Yacht | Cut board.002": {
+   "runs": [
+    [
+     1539,
+     2748
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Yacht | Porcelain decks and glazing": {
+   "runs": [
+    [
+     76,
+     443
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Yacht | Porcelain decks and glazing.001": {
+   "runs": [
+    [
+     751,
+     1295
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  },
+  "Yacht | Porcelain decks and glazing.002": {
+   "runs": [
+    [
+     1539,
+     2748
+    ]
+   ],
+   "group": "u2_props:Printed surfaces"
+  }
+ },
+ "always_visible": [
+  "02.01   /   The assignments \u2022 origin",
+  "02.02   /   Twice belongs to the numbers \u2022 origin",
+  "02.03   /   Size and era \u2022 origin",
+  "Atelier \u2022 room",
+  "B001 | LLM",
+  "B003 | Curl",
+  "B007 | Amber spill",
+  "B007 | Google",
+  "B008 | closing hinge",
+  "B008 | Tray \u2022 drop",
+  "B008 | Tray \u2022 fluted stoneware",
+  "B009 | Transparent carrier",
+  "B013 | Interchangeable cards",
+  "B016 | Walnut cover",
+  "B019 | Order register",
+  "Back bench | edge",
+  "Back bench | maple",
+  "Back bench | shadow",
+  "Bench drawer",
+  "Bench drawer.001",
+  "Bench drawer.002",
+  "Bench leg",
+  "Bench leg.001",
+  "Bench leg.002",
+  "Bench leg.003",
+  "Bench stretcher",
+  "Binding | silk bookmark",
+  "Binding | spine",
+  "Bookcase nosing",
+  "Bookcase nosing.001",
+  "Bookcase nosing.002",
+  "Bookcase side",
+  "Bookcase side.001",
+  "Bookcase side.002",
+  "Brush 0",
+  "Brush 1",
+  "Brush 2",
+  "Brush 3",
+  "Brush 4",
+  "Brush 5",
+  "Brush 6",
+  "Brush 7",
+  "Brush 8",
+  "Brush pot",
+  "Brush \u2022 bristles",
+  "Brush \u2022 bristles.001",
+  "Brush \u2022 bristles.002",
+  "Brush \u2022 bristles.003",
+  "Brush \u2022 bristles.004",
+  "Brush \u2022 bristles.005",
+  "Brush \u2022 bristles.006",
+  "Brush \u2022 bristles.007",
+  "Brush \u2022 bristles.008",
+  "Brush \u2022 ferrule",
+  "Brush \u2022 ferrule.001",
+  "Brush \u2022 ferrule.002",
+  "Brush \u2022 ferrule.003",
+  "Brush \u2022 ferrule.004",
+  "Brush \u2022 ferrule.005",
+  "Brush \u2022 ferrule.006",
+  "Brush \u2022 ferrule.007",
+  "Brush \u2022 ferrule.008",
+  "Brush \u2022 handle",
+  "Brush \u2022 handle.001",
+  "Brush \u2022 handle.002",
+  "Brush \u2022 handle.003",
+  "Brush \u2022 handle.004",
+  "Brush \u2022 handle.005",
+  "Brush \u2022 handle.006",
+  "Brush \u2022 handle.007",
+  "Brush \u2022 handle.008",
+  "Camera | Wide \u2192 Tray",
+  "Cherry | apron",
+  "Cherry | brass inlay",
+  "Cherry | hardwood bench surface",
+  "Cover | Dictionary",
+  "Cover | English",
+  "Cover | fleuron",
+  "Cover | fleuron.001",
+  "Cover | fleuron.002",
+  "Cover | fleuron.003",
+  "Cover | gilt edge",
+  "Cover | gilt edge.001",
+  "Cover | gilt edge.002",
+  "Cover | gilt edge.003",
+  "Cover | gilt upright",
+  "Cover | gilt upright.001",
+  "Cover | gilt upright.002",
+  "Cover | gilt upright.003",
+  "Cover | ornament",
+  "Cover | ornament.001",
+  "CRT | air intake",
+  "CRT | air intake.001",
+  "CRT | air intake.002",
+  "CRT | air intake.003",
+  "CRT | air intake.004",
+  "CRT | air intake.005",
+  "CRT | air intake.006",
+  "CRT | air intake.007",
+  "CRT | air intake.008",
+  "CRT | air intake.009",
+  "CRT | bevel lip",
+  "CRT | cream housing",
+  "CRT | dial 1 trim 0",
+  "CRT | dial 1 trim 1",
+  "CRT | dial 1 trim 2",
+  "CRT | dial 1 trim 3",
+  "CRT | dial 2 trim 0",
+  "CRT | dial 2 trim 1",
+  "CRT | dial 2 trim 2",
+  "CRT | dial 2 trim 3",
+  "CRT | dial index",
+  "CRT | dial index.001",
+  "CRT | face gasket",
+  "CRT | glass",
+  "CRT | grille 01",
+  "CRT | grille 02",
+  "CRT | grille 03",
+  "CRT | grille 04",
+  "CRT | grille 05",
+  "CRT | grille 06",
+  "CRT | non-slip foot",
+  "CRT | non-slip foot.001",
+  "CRT | non-slip foot.002",
+  "CRT | non-slip foot.003",
+  "CRT | pilot bezel",
+  "CRT | pilot light",
+  "CRT | pitched enclosure",
+  "CRT | plinth",
+  "CRT | plinth trim",
+  "CRT | power recess",
+  "CRT | power switch",
+  "CRT | screen surround",
+  "CRT | shadow recess",
+  "CRT | shell gasket",
+  "CRT | strip",
+  "CRT | swivel mount",
+  "CRT | tapered rear hood",
+  "CRT | turntable",
+  "Cupboard interior",
+  "Dictionary | Left board",
+  "Dictionary | Left endpaper",
+  "Dictionary | Left signatures",
+  "Dictionary | Left typeset leaf",
+  "Dictionary | lift or move this root",
+  "Dictionary | recto",
+  "Dictionary | Right board",
+  "Dictionary | Right endpaper",
+  "Dictionary | Right signatures",
+  "Dictionary | Right typeset leaf",
+  "Drawer face",
+  "Drawer face.001",
+  "Drawer face.002",
+  "Drawer knob",
+  "Drawer knob.001",
+  "Drawer knob.002",
+  "Drawer knob.003",
+  "Drawer knob.004",
+  "Drawer knob.005",
+  "Drawer knob.006",
+  "Drawer knob.007",
+  "Drawer knob.008",
+  "Drawer knob.009",
+  "Drawer knob.010",
+  "Drawer knob.011",
+  "Drawer knob.012",
+  "Drawer knob.013",
+  "Drawer knob.014",
+  "Ferrule",
+  "Ferrule.001",
+  "Ferrule.002",
+  "Ferrule.003",
+  "Ferrule.004",
+  "Ferrule.005",
+  "Ferrule.006",
+  "Ferrule.007",
+  "Ferrule.008",
+  "Field guide",
+  "Field guide.001",
+  "Field guide.002",
+  "Field guide.003",
+  "Field guide.004",
+  "Fitted planks",
+  "Fitted planks.001",
+  "Fitted planks.002",
+  "Fitted planks.003",
+  "Fitted planks.004",
+  "Foot ring",
+  "Foot ring.001",
+  "Foot ring.002",
+  "From words to numbers",
+  "Garden light",
+  "Garden \u00b7 sunlit canopy",
+  "Garden \u00b7 sunlit canopy.001",
+  "Garden \u00b7 sunlit canopy.002",
+  "Garden \u00b7 sunlit canopy.003",
+  "Garden \u00b7 sunlit canopy.004",
+  "Garden \u00b7 sunlit canopy.005",
+  "Garden \u00b7 sunlit canopy.006",
+  "Garden \u00b7 sunlit canopy.007",
+  "Garden \u00b7 sunlit canopy.008",
+  "Garden \u00b7 sunlit canopy.009",
+  "Garden \u00b7 sunlit canopy.010",
+  "Garden \u00b7 sunlit canopy.011",
+  "Garden \u00b7 sunlit canopy.012",
+  "Garden \u00b7 sunlit canopy.013",
+  "Garden \u00b7 sunlit canopy.014",
+  "Garden \u00b7 sunlit canopy.015",
+  "Garden \u00b7 sunlit canopy.016",
+  "Garden \u00b7 sunlit canopy.017",
+  "Garden \u00b7 sunlit canopy.018",
+  "Garden \u00b7 sunlit canopy.019",
+  "Garden \u00b7 sunlit canopy.020",
+  "Garden \u00b7 sunlit canopy.021",
+  "Garden \u00b7 sunlit canopy.022",
+  "Garden \u00b7 sunlit canopy.023",
+  "Garden \u00b7 sunlit canopy.024",
+  "Garden \u00b7 sunlit canopy.025",
+  "Garden \u00b7 sunlit canopy.026",
+  "Garden \u00b7 sunlit canopy.027",
+  "Garden \u00b7 sunlit canopy.028",
+  "Garden \u00b7 sunlit canopy.029",
+  "Garden \u00b7 sunlit canopy.030",
+  "Garden \u00b7 sunlit canopy.031",
+  "Garden \u00b7 sunlit canopy.032",
+  "Garden \u00b7 sunlit canopy.033",
+  "Garden \u00b7 sunlit canopy.034",
+  "Garden \u00b7 sunlit canopy.035",
+  "Garden \u00b7 sunlit canopy.036",
+  "Garden \u00b7 sunlit canopy.037",
+  "Garden \u00b7 sunlit canopy.038",
+  "Garden \u00b7 sunlit canopy.039",
+  "Garden \u00b7 sunlit canopy.040",
+  "Garden \u00b7 sunlit canopy.041",
+  "Garden \u00b7 sunlit canopy.042",
+  "Garden \u00b7 sunlit canopy.043",
+  "Garden \u00b7 sunlit canopy.044",
+  "Garden \u00b7 sunlit canopy.045",
+  "Garden \u00b7 sunlit canopy.046",
+  "Garden \u00b7 sunlit canopy.047",
+  "Garden \u00b7 sunlit canopy.048",
+  "Garden \u00b7 sunlit canopy.049",
+  "Garden \u00b7 sunlit canopy.050",
+  "Garden \u00b7 sunlit canopy.051",
+  "Garden \u00b7 sunlit canopy.052",
+  "Garden \u00b7 sunlit canopy.053",
+  "Garden \u00b7 sunlit canopy.054",
+  "Garden \u00b7 sunlit canopy.055",
+  "Garden \u00b7 sunlit canopy.056",
+  "Garden \u00b7 sunlit canopy.057",
+  "Garden \u00b7 sunlit canopy.058",
+  "Garden \u00b7 sunlit canopy.059",
+  "Garden \u00b7 sunlit canopy.060",
+  "Garden \u00b7 sunlit canopy.061",
+  "Garden \u00b7 sunlit canopy.062",
+  "Garden \u00b7 sunlit canopy.063",
+  "Garden \u00b7 sunlit canopy.064",
+  "Garden \u00b7 sunlit canopy.065",
+  "Garden \u00b7 sunlit canopy.066",
+  "Garden \u00b7 sunlit canopy.067",
+  "Garden \u00b7 sunlit canopy.068",
+  "Garden \u00b7 sunlit canopy.069",
+  "Garden \u00b7 sunlit canopy.070",
+  "Garden \u00b7 sunlit canopy.071",
+  "Garden \u00b7 sunlit canopy.072",
+  "Garden \u00b7 sunlit canopy.073",
+  "Garden \u00b7 sunlit canopy.074",
+  "Garden \u00b7 sunlit canopy.075",
+  "Garden \u00b7 sunlit canopy.076",
+  "Garden \u00b7 sunlit canopy.077",
+  "Garden \u00b7 sunlit canopy.078",
+  "Garden \u00b7 sunlit canopy.079",
+  "Garden \u00b7 sunlit canopy.080",
+  "Glazed belly",
+  "Glazed foot",
+  "Glazed lip",
+  "Glazed lip.001",
+  "Glazed lip.002",
+  "Handle",
+  "Handle.001",
+  "Handle.002",
+  "Handle.003",
+  "Handle.004",
+  "Handle.005",
+  "Handle.006",
+  "Handle.007",
+  "Handle.008",
+  "Hanging ivy",
+  "Hanging ivy.001",
+  "Hanging ivy.002",
+  "Hanging ivy.003",
+  "Hanging ivy.004",
+  "Hanging ivy.005",
+  "Hanging ivy.006",
+  "Hanging ivy.007",
+  "Hanging ivy.008",
+  "Hanging ivy.009",
+  "Hanging ivy.010",
+  "Hanging ivy.011",
+  "Hanging ivy.012",
+  "Hanging ivy.013",
+  "Hanging ivy.014",
+  "Hanging ivy.015",
+  "Hanging ivy.016",
+  "Hanging ivy.017",
+  "Hanging ivy.018",
+  "Hanging ivy.019",
+  "Hanging ivy.020",
+  "Hanging ivy.021",
+  "Hanging ivy.022",
+  "Hanging ivy.023",
+  "Ink dish",
+  "Ink dish | inside",
+  "Interior",
+  "Ivy runners",
+  "Ivy runners.001",
+  "Ivy runners.002",
+  "Key | '",
+  "Key | ,",
+  "Key | -",
+  "Key | .",
+  "Key | /",
+  "Key | 0",
+  "Key | 1",
+  "Key | 2",
+  "Key | 3",
+  "Key | 4",
+  "Key | 5",
+  "Key | 6",
+  "Key | 7",
+  "Key | 8",
+  "Key | 9",
+  "Key | ;",
+  "Key | =",
+  "Key | [",
+  "Key | ]",
+  "Key | A",
+  "Key | Alt",
+  "Key | Alt.001",
+  "Key | B",
+  "Key | Back",
+  "Key | C",
+  "Key | Ctrl",
+  "Key | Ctrl.001",
+  "Key | D",
+  "Key | Del",
+  "Key | E",
+  "Key | Enter",
+  "Key | ESC",
+  "Key | F",
+  "Key | Fn",
+  "Key | G",
+  "Key | H",
+  "Key | I",
+  "Key | J",
+  "Key | K",
+  "Key | L",
+  "Key | Lock",
+  "Key | M",
+  "Key | N",
+  "Key | O",
+  "Key | P",
+  "Key | Q",
+  "Key | R",
+  "Key | S",
+  "Key | Shift",
+  "Key | Shift.001",
+  "Key | Space",
+  "Key | T",
+  "Key | Tab",
+  "Key | U",
+  "Key | V",
+  "Key | W",
+  "Key | X",
+  "Key | Y",
+  "Key | Z",
+  "Keyboard | assembly",
+  "Keyboard | cord",
+  "Keyboard | num lock",
+  "Keyboard | outer casing",
+  "Keyboard | status",
+  "Keyboard | switch well",
+  "Keypad | +",
+  "Keypad | .",
+  "Keypad | 0",
+  "Keypad | 1",
+  "Keypad | 2",
+  "Keypad | 3",
+  "Keypad | 4",
+  "Keypad | 5",
+  "Keypad | 6",
+  "Keypad | 7",
+  "Keypad | 8",
+  "Keypad | 9",
+  "Language | glow on bezel",
+  "Leaf",
+  "Leaf.001",
+  "Leaf.002",
+  "Leaf.003",
+  "Leaf.004",
+  "Leaf.005",
+  "Leaf.006",
+  "Leaf.007",
+  "Leaf.008",
+  "Leaf.009",
+  "Leaf.010",
+  "Leaf.011",
+  "Leaf.012",
+  "Leaf.013",
+  "Leaf.014",
+  "Leaf.015",
+  "Leaf.016",
+  "Leaf.017",
+  "Leaf.018",
+  "Leaf.019",
+  "Leaf.020",
+  "Leaf.021",
+  "Leaf.022",
+  "Leaf.023",
+  "Leaf.024",
+  "Leaf.025",
+  "Leaf.026",
+  "Leaf.027",
+  "Leaf.028",
+  "Leaf.029",
+  "Leaf.030",
+  "Leaf.031",
+  "Leaf.032",
+  "Leaf.033",
+  "Leaf.034",
+  "Leaf.035",
+  "Leaf.036",
+  "Leaf.037",
+  "Macro key | F01",
+  "Macro key | F02",
+  "Macro key | F03",
+  "Macro key | F04",
+  "Macro key | F05",
+  "Macro key | F06",
+  "Macro key | F07",
+  "Macro key | F08",
+  "Macro key | F09",
+  "Macro key | F10",
+  "Materials cabinet",
+  "Mortise | endcap",
+  "Mortise | endcap.001",
+  "Mortise | endcap.002",
+  "Mortise | endcap.003",
+  "Mortise | plug",
+  "Mortise | plug.001",
+  "Mortise | plug.002",
+  "Mortise | plug.003",
+  "Oiled floorboard",
+  "Oiled floorboard.001",
+  "Oiled floorboard.002",
+  "Oiled floorboard.003",
+  "Oiled floorboard.004",
+  "Oiled floorboard.005",
+  "Oiled floorboard.006",
+  "Oiled floorboard.007",
+  "Oiled floorboard.008",
+  "Oiled floorboard.009",
+  "Oiled floorboard.010",
+  "Oiled floorboard.011",
+  "Oiled floorboard.012",
+  "Oiled floorboard.013",
+  "Oiled floorboard.014",
+  "Oiled floorboard.015",
+  "Oiled floorboard.016",
+  "Oiled floorboard.017",
+  "Oiled floorboard.018",
+  "Oiled floorboard.019",
+  "Painted wall",
+  "Panel bead",
+  "Panel bead.001",
+  "Panel rail",
+  "Panel rail.001",
+  "Porcelain lid",
+  "Porcelain lid.001",
+  "Porcelain lid.002",
+  "Porcelain lid.003",
+  "Porcelain lid.004",
+  "Porcelain lid.005",
+  "Porcelain lid.006",
+  "Porcelain lid.007",
+  "Porcelain lid.008",
+  "Porcelain lid.009",
+  "Print | 0",
+  "Print | 1",
+  "Print | 2",
+  "Print | 3",
+  "Print | 4",
+  "Print | 5",
+  "Print | 6",
+  "Print | 7",
+  "Print | 8",
+  "Print | 9",
+  "Print | A",
+  "Print | B",
+  "Print | C",
+  "Print | D",
+  "Print | E",
+  "Print | F",
+  "Print | G",
+  "Print | H",
+  "Print | I",
+  "Print | J",
+  "Print | K",
+  "Print | L",
+  "Print | M",
+  "Print | N",
+  "Print | O",
+  "Print | P",
+  "Print | Q",
+  "Print | R",
+  "Print | S",
+  "Print | T",
+  "Print | U",
+  "Print | V",
+  "Print | W",
+  "Print | X",
+  "Print | Y",
+  "Print | Z",
+  "Raised band",
+  "Raised band.001",
+  "Raised band.002",
+  "Raised band.003",
+  "Raised band.004",
+  "Raised band.005",
+  "Raised band.006",
+  "Raised band.007",
+  "Raised band.008",
+  "Raised band.009",
+  "Raised band.010",
+  "Raised band.011",
+  "Raised band.012",
+  "Raised band.013",
+  "Raised band.014",
+  "Recess",
+  "Recessed grip",
+  "Recessed grip.001",
+  "Recessed grip.002",
+  "Rim",
+  "Rim | slip",
+  "Sable",
+  "Sable.001",
+  "Sable.002",
+  "Sable.003",
+  "Sable.004",
+  "Sable.005",
+  "Sable.006",
+  "Sable.007",
+  "Sable.008",
+  "Sash",
+  "Sash glint",
+  "Sash glint.001",
+  "Sash glint.002",
+  "Sash glint.003",
+  "Sash glint.004",
+  "Sash glint.005",
+  "Sash glint.006",
+  "Sash.001",
+  "Sash.002",
+  "Sash.003",
+  "Sash.004",
+  "Sash.005",
+  "Sash.006",
+  "Seat detail",
+  "Seat detail.001",
+  "Seat insert",
+  "Seat insert.001",
+  "Shelf lip",
+  "Shelf lip.001",
+  "Shelf lip.002",
+  "Shelf lip.003",
+  "Side wall",
+  "Side wall.001",
+  "Sill bead",
+  "Sketchbook",
+  "Sketchbook.001",
+  "Sketchbook.002",
+  "Sketchbook.003",
+  "Skirting",
+  "Slipware band",
+  "Slipware band.001",
+  "Slipware band.002",
+  "Slipware band.003",
+  "Slipware band.004",
+  "Slipware band.005",
+  "Spine | raised band",
+  "Spine | raised band.001",
+  "Spine | raised band.002",
+  "Spine | raised band.003",
+  "Spine | raised band.004",
+  "Spine | raised band.005",
+  "Spine | rounded leather",
+  "Stool rim",
+  "Stool rim.001",
+  "Stool rim.002",
+  "Stool seat",
+  "Stool seat.001",
+  "Stool seat.002",
+  "Storage drawer",
+  "Storage drawer.001",
+  "Storage drawer.002",
+  "Storage drawer.003",
+  "Storage drawer.004",
+  "Storage drawer.005",
+  "Storage drawer.006",
+  "Storage drawer.007",
+  "Storage drawer.008",
+  "Storage drawer.009",
+  "Storage drawer.010",
+  "Storage drawer.011",
+  "Storage drawer.012",
+  "Storage drawer.013",
+  "Storage drawer.014",
+  "Turned legs",
+  "Turned legs.001",
+  "Turned legs.002",
+  "Turned legs.003",
+  "Turned legs.004",
+  "Turned legs.005",
+  "Turned legs.006",
+  "Turned legs.007",
+  "Turned legs.008",
+  "Turned legs.009",
+  "Turned legs.010",
+  "Turned legs.011",
+  "Vertical stile",
+  "Vertical stile.001",
+  "Vertical stile.002",
+  "Vertical stile.003",
+  "Wall batten",
+  "Wall batten.001",
+  "Wall batten.002",
+  "Wall batten.003",
+  "Wall trim",
+  "Wall trim.001",
+  "Wall trim.002",
+  "Wall trim.003",
+  "Walnut shelf",
+  "Walnut shelf.001",
+  "Walnut shelf.002",
+  "Walnut shelf.003",
+  "Wheel-thrown pottery",
+  "Wheel-thrown pottery.001",
+  "Wheel-thrown pottery.002",
+  "Wheel-thrown pottery.003",
+  "Wheel-thrown pottery.004",
+  "Wheel-thrown pottery.005",
+  "Wheel-thrown pottery.006",
+  "Wheel-thrown pottery.007",
+  "Wheel-thrown pottery.008",
+  "Wheel-thrown pottery.009",
+  "Wheel-thrown pottery.010",
+  "Wheel-thrown pottery.011",
+  "Wheel-thrown pottery.012",
+  "Wheel-thrown pottery.013",
+  "Wheel-thrown pottery.014",
+  "Wheel-thrown pottery.015",
+  "Wheel-thrown pottery.016",
+  "Wheel-thrown pottery.017",
+  "Wheel-thrown pottery.018",
+  "Wheel-thrown pottery.019",
+  "Wheel-thrown pottery.020",
+  "Wheel-thrown pottery.021",
+  "Window apron",
+  "Window bevel",
+  "Window bevel.001",
+  "Window casing",
+  "Window casing.001",
+  "Window stool",
+  "Window wash",
+  "Workshop | CRT terminal and keyboard"
+ ],
+ "always_hidden": [
+  "B002 | turning leaf 1",
+  "B002 | turning leaf 2",
+  "B002 | turning leaf 3"
+ ],
+ "intended_diff_frames": {
+  "[8] | enamel": 2709,
+  "Assignment | canoe": 2305,
+  "Assignment | galleon": 2305,
+  "Assignment | yacht": 2305,
+  "B002 | turning leaf 1": 2748,
+  "B002 | turning leaf 2": 2748,
+  "B002 | turning leaf 3": 2748,
+  "B009 | Number row": 1237,
+  "B010 | Carry the four": 2484,
+  "B010 | Match the lookup": 2690,
+  "B010 | Matched number": 396,
+  "B011 | Fit the eye": 2652,
+  "B013 | Card canoe": 2452,
+  "B013 | Card galleon": 2173,
+  "B013 | Card yacht": 2203,
+  "B013 | First span": 1926,
+  "B013 | Folding rule": 1316,
+  "B013 | Hinge": 1944,
+  "B013 | Keeper": 1972,
+  "B013 | Marked face": 1926,
+  "B013 | Marked face.001": 1957,
+  "B013 | Marked face.002": 1957,
+  "B013 | Second span": 1957,
+  "B013 | Twice": 1971,
+  "B015 | 4 to 8": 2526,
+  "B015 | anything plaque": 2562,
+  "B015 | Composing tip": 2662,
+  "B015 | Specular": 2709,
+  "B015 | Specular.001": 2709,
+  "B016 | arrowhead": 1614,
+  "B016 | arrowhead.001": 1614,
+  "B016 | arrowhead.002": 1614,
+  "B016 | Growing head": 2651,
+  "B016 | Qualitative size": 1868,
+  "B016 | Right means larger": 2651,
+  "B016 | Rising length": 2651,
+  "B016 | shaft": 1614,
+  "B016 | shaft.001": 1614,
+  "B016 | Stop 1": 2007,
+  "B016 | Stop 2": 2027,
+  "B016 | Stop 3": 2046,
+  "B017 | Direction left": 2430,
+  "B017 | Direction right": 2430,
+  "B017 | Era ticket": 1750,
+  "B017 | Follow the groove": 2718,
+  "B017 | Glint": 2718,
+  "B017 | Glint.001": 2718,
+  "B017 | Glint.002": 2718,
+  "B018 | Carriage jaw": 2518,
+  "B018 | Witness 1": 2573,
+  "B018 | Witness 2": 2651,
+  "B019 | Brass reader": 2644,
+  "B019 | Four": 2655,
+  "B019 | Order key 1": 2262,
+  "B019 | Order key 2": 2266,
+  "B019 | Order key 3": 2270,
+  "B019 | Read 1": 2337,
+  "B019 | Read 2": 2362,
+  "B019 | Read 3": 2387,
+  "B019 | Recall the tag": 487,
+  "B020 | Era bookmark": 2610,
+  "B020 | Keep size": 2584,
+  "B020 | Other words": 2474,
+  "B021 | first coordinate": 2709,
+  "Bookmark | stitch": 2610,
+  "Bookmark | stitch.001": 2610,
+  "Bookmark | tail": 2610,
+  "Brass case": 666,
+  "Brass edge": 621,
+  "Brass edge.001": 621,
+  "Brass edge.002": 652,
+  "Brass edge.003": 652,
+  "Brass edge.004": 652,
+  "Brass edge.005": 652,
+  "Brass face": 621,
+  "Brass face.001": 652,
+  "Brass face.002": 652,
+  "Brass tie": 667,
+  "Canoe | Cut board": 11,
+  "Canoe | Cut board.001": 6,
+  "Canoe | Painted cedar and thwarts": 11,
+  "Canoe | Painted cedar and thwarts.001": 6,
+  "Carriage | jaw": 2518,
+  "Carriage | light": 2518,
+  "Carriage | shoulder": 2518,
+  "Carriage | stem": 2518,
+  "Carriage | stem inset": 2518,
+  "Carriage | wing": 2430,
+  "Carriage | wing.001": 2430,
+  "Carriage | wing.002": 2430,
+  "Carriage | wing.003": 2430,
+  "Carriage | wing.004": 2430,
+  "Carriage | wing.005": 2430,
+  "Cast body": 621,
+  "Cast body.001": 652,
+  "Claw": 1218,
+  "Claw.001": 1218,
+  "Clay | anything": 1118,
+  "Clay | canoe": 11,
+  "Clay | canoe.001": 6,
+  "Clay | galleon": 11,
+  "Clay | galleon.001": 9,
+  "Clay | yacht": 11,
+  "Clay | yacht.001": 9,
+  "Compass | rolled pin": 1750,
+  "Enamel": 666,
+  "Engraved brass": 1926,
+  "Engraved brass.001": 1957,
+  "Era | compass": 1750,
+  "Era | concertina": 1750,
+  "Face | anything": 1118,
+  "Face | canoe": 11,
+  "Face | canoe.001": 6,
+  "Face | galleon": 11,
+  "Face | galleon.001": 9,
+  "Face | yacht": 11,
+  "Face | yacht.001": 9,
+  "Fluted grip": 1218,
+  "Focus ring.001": 2474,
+  "Focus ring.002": 2474,
+  "Folio | key": 2474,
+  "Folio | oak": 2474,
+  "Galleon | Cut board": 11,
+  "Galleon | Cut board.001": 9,
+  "Galleon | Ocean enamel and brass gunports": 11,
+  "Galleon | Ocean enamel and brass gunports.001": 9,
+  "Galleon | Rigging and square sails": 11,
+  "Galleon | Rigging and square sails.001": 9,
+  "Glaze | highlight": 422,
+  "Glaze | highlight.001": 1075,
+  "Glaze | highlight.002": 2716,
+  "Grip | face": 1218,
+  "Grip | reeding": 1218,
+  "Grip | reeding.001": 1218,
+  "Grip | reeding.002": 1218,
+  "ID | canoe plaque": 2345,
+  "ID | galleon plaque": 2414,
+  "ID | print canoe": 2345,
+  "ID | print galleon": 2414,
+  "ID | print yacht": 2380,
+  "ID | yacht plaque": 2380,
+  "Index | lap": 2007,
+  "Index | lap.001": 2027,
+  "Index | lap.002": 2046,
+  "Index | rim": 2007,
+  "Index | rim.001": 2027,
+  "Index | rim.002": 2046,
+  "Index | sheen": 2007,
+  "Index | sheen.001": 2027,
+  "Index | sheen.002": 2046,
+  "Ink | [8]": 2709,
+  "Ink | anything": 1118,
+  "Ink | canoe": 11,
+  "Ink | canoe.001": 6,
+  "Ink | connection": 1221,
+  "Ink | galleon": 11,
+  "Ink | galleon.001": 9,
+  "Ink | larger": 1576,
+  "Ink | SIZE": 1576,
+  "Ink | smaller": 1576,
+  "Ink | twice": 666,
+  "Ink | yacht": 11,
+  "Ink | yacht.001": 9,
+  "Iron shaft": 1218,
+  "Ivory glaze | anything": 1118,
+  "Ivory glaze | canoe": 11,
+  "Ivory glaze | canoe.001": 6,
+  "Ivory glaze | galleon": 11,
+  "Ivory glaze | galleon.001": 9,
+  "Ivory glaze | yacht": 11,
+  "Ivory glaze | yacht.001": 9,
+  "Keeper | hasp": 2584,
+  "Keeper | hasp.001": 2584,
+  "Keeper | yoke": 2584,
+  "Keeper | yoke.001": 2584,
+  "Key | stem": 2474,
+  "Key | stem.001": 2474,
+  "Key | tooth": 2474,
+  "Key | tooth.001": 2474,
+  "Key | tooth.002": 2474,
+  "Key | tooth.003": 2474,
+  "Key | tooth.004": 2474,
+  "Key | tooth.005": 2474,
+  "Leaf | central vein": 2474,
+  "Leaf | tip": 2474,
+  "Letterpress | die": 2474,
+  "Letterpress | die.001": 2474,
+  "Letterpress | paper": 2474,
+  "Letterpress | paper.001": 2474,
+  "Letterpress | paper.002": 2474,
+  "Letterpress | paper.003": 2474,
+  "Letterpress | paper.004": 2474,
+  "Letterpress | paper.005": 2474,
+  "Letterpress | paper.006": 2474,
+  "Letterpress | paper.007": 2474,
+  "Line | Inlaid ink": 1237,
+  "Mark": 621,
+  "Mark.001": 621,
+  "Mark.002": 621,
+  "Mark.003": 621,
+  "Mark.004": 621,
+  "Mark.005": 621,
+  "Mark.006": 621,
+  "Mark.007": 621,
+  "Mark.008": 621,
+  "Mark.009": 621,
+  "Mark.010": 621,
+  "Mark.011": 621,
+  "Mark.012": 621,
+  "Mark.013": 621,
+  "Mark.014": 621,
+  "Mark.015": 621,
+  "Mark.016": 621,
+  "Mark.017": 621,
+  "Mark.018": 621,
+  "Mark.019": 621,
+  "Mark.020": 621,
+  "Mark.021": 621,
+  "Mark.022": 621,
+  "Mark.023": 621,
+  "Mark.024": 652,
+  "Mark.025": 652,
+  "Mark.026": 652,
+  "Mark.027": 652,
+  "Mark.028": 652,
+  "Mark.029": 652,
+  "Mark.030": 652,
+  "Mark.031": 652,
+  "Mark.032": 652,
+  "Mark.033": 652,
+  "Mark.034": 652,
+  "Mark.035": 652,
+  "Mark.036": 652,
+  "Mark.037": 652,
+  "Mark.038": 652,
+  "Mark.039": 652,
+  "Mark.040": 652,
+  "Mark.041": 652,
+  "Mark.042": 652,
+  "Mark.043": 652,
+  "Mark.044": 652,
+  "Mark.045": 652,
+  "Mark.046": 652,
+  "Mark.047": 652,
+  "Mark.048": 652,
+  "Mark.049": 652,
+  "Mark.050": 652,
+  "Mark.051": 652,
+  "Mark.052": 652,
+  "Mark.053": 652,
+  "Mark.054": 652,
+  "Mark.055": 652,
+  "Mark.056": 652,
+  "Mark.057": 652,
+  "Mark.058": 652,
+  "Mark.059": 652,
+  "Mark.060": 652,
+  "Mark.061": 652,
+  "Mark.062": 652,
+  "Mark.063": 652,
+  "Mark.064": 652,
+  "Mark.065": 652,
+  "Mark.066": 652,
+  "Mark.067": 652,
+  "Mark.068": 652,
+  "Mark.069": 652,
+  "Mark.070": 652,
+  "Mark.071": 652,
+  "Name tag | brass eye": 2662,
+  "Name tag | brass eye.001": 2676,
+  "Name tag | linen loop": 2666,
+  "Name tag | linen loop.001": 2680,
+  "Number | warm focus 2": 2729,
+  "Number | warm focus 4": 2729,
+  "Number | warm focus 4.001": 2729,
+  "Number | warm focus 4.002": 2729,
+  "Number | warm focus 8": 2729,
+  "Number | warm focus 8.001": 2729,
+  "Number | warm focus 8.002": 2729,
+  "Numeral | 2": 1301,
+  "Numeral | 4": 1333,
+  "Numeral | 8": 1372,
+  "Oak | lobe": 2474,
+  "Oak | lobe.001": 2474,
+  "Oak | lobe.002": 2474,
+  "Oak | lobe.003": 2474,
+  "Oak | lobe.004": 2474,
+  "Oak | lobe.005": 2474,
+  "Oak | lobe.006": 2474,
+  "Oak | lobe.007": 2474,
+  "Oak | lobe.008": 2474,
+  "Oak | lobe.009": 2474,
+  "Order | leader": 1576,
+  "Order | leader.001": 1576,
+  "Ordinal | canoe plaque": 1516,
+  "Ordinal | galleon plaque": 1560,
+  "Ordinal | yacht plaque": 1538,
+  "Polished rim": 666,
+  "Polished streak": 1404,
+  "Polished streak.001": 1404,
+  "Polished streak.002": 1404,
+  "Polished streak.003": 1404,
+  "Polished streak.004": 1404,
+  "Polished streak.005": 1404,
+  "Polished tie": 667,
+  "Porcelain pin": 1284,
+  "Porcelain pin.001": 1284,
+  "Porcelain pin.002": 1288,
+  "Porcelain pin.003": 1288,
+  "Porcelain pin.004": 1295,
+  "Porcelain pin.005": 1295,
+  "Porcelain pin.006": 190,
+  "Porcelain pin.007": 190,
+  "Porcelain pin.008": 190,
+  "Porcelain pin.009": 190,
+  "Porcelain pin.010": 358,
+  "Porcelain pin.011": 358,
+  "Porcelain pin.012": 368,
+  "Porcelain pin.013": 368,
+  "Porcelain pin.014": 368,
+  "Porcelain pin.015": 621,
+  "Porcelain pin.016": 621,
+  "Porcelain pin.017": 621,
+  "Porcelain pin.018": 621,
+  "Porcelain pin.019": 621,
+  "Porcelain pin.020": 652,
+  "Porcelain pin.021": 652,
+  "Porcelain pin.022": 652,
+  "Porcelain pin.023": 652,
+  "Porcelain pin.024": 652,
+  "Porcelain pin.025": 652,
+  "Porcelain pin.026": 652,
+  "Porcelain pin.027": 652,
+  "Porcelain pin.028": 652,
+  "Porcelain pin.029": 652,
+  "Porcelain pin.030": 639,
+  "Porcelain pin.031": 639,
+  "Porcelain pin.032": 639,
+  "Porcelain pin.033": 639,
+  "Porcelain pin.034": 666,
+  "Porcelain pin.035": 666,
+  "Porcelain pin.036": 1218,
+  "Porcelain pin.037": 1218,
+  "Porcelain pin.038": 1218,
+  "Porcelain pin.039": 1221,
+  "Porcelain pin.040": 1221,
+  "Porcelain pin.041": 1221,
+  "Porcelain pin.042": 1221,
+  "Porcelain pin.049": 2007,
+  "Porcelain pin.050": 2007,
+  "Porcelain pin.051": 2027,
+  "Porcelain pin.052": 2027,
+  "Porcelain pin.053": 2046,
+  "Porcelain pin.054": 2046,
+  "Porcelain pin.055": 1614,
+  "Porcelain pin.056": 1614,
+  "Porcelain pin.057": 2644,
+  "Porcelain pin.058": 2644,
+  "Porcelain pin.059": 2644,
+  "Porcelain pin.060": 2644,
+  "Porcelain pin.064": 2168,
+  "Porcelain pin.065": 2168,
+  "Porcelain pin.066": 2168,
+  "Porcelain pin.067": 2168,
+  "Porcelain pin.068": 2168,
+  "Porcelain pin.069": 2168,
+  "Porcelain pin.070": 2189,
+  "Porcelain pin.071": 2189,
+  "Porcelain pin.072": 2189,
+  "Porcelain pin.073": 2584,
+  "Porcelain pin.074": 2584,
+  "Porcelain pin.075": 1576,
+  "Porcelain pin.076": 1576,
+  "Printed number | 2": 1301,
+  "Printed number | 4": 1333,
+  "Printed number | 8": 1372,
+  "Quarter": 621,
+  "Quarter.001": 621,
+  "Quarter.002": 621,
+  "Quarter.003": 652,
+  "Quarter.004": 652,
+  "Quarter.005": 652,
+  "Quarter.006": 652,
+  "Quarter.007": 652,
+  "Quarter.008": 652,
+  "Rank | canoe": 1516,
+  "Rank | galleon": 1560,
+  "Rank | print canoe": 1516,
+  "Rank | print galleon": 1560,
+  "Rank | print yacht": 1538,
+  "Rank | yacht": 1538,
+  "Reader | lip": 2644,
+  "Reader | lip.001": 2644,
+  "Reader | lip.002": 2644,
+  "Reader | lip.003": 2644,
+  "Reader | needle": 2644,
+  "Reader | needle.001": 2644,
+  "Reader | rail": 2644,
+  "Reader | rail.001": 2644,
+  "Reader | side": 2644,
+  "Reader | side.001": 2644,
+  "Recognition | glint": 2716,
+  "Recognition | glint.001": 2716,
+  "Recognition | glint.002": 2716,
+  "Register | active": 2337,
+  "Register | active.001": 2362,
+  "Register | active.002": 2387,
+  "Register | brass rim": 2262,
+  "Register | brass rim.001": 2266,
+  "Register | brass rim.002": 2270,
+  "Register | bronze bed": 2262,
+  "Register | bronze bed.001": 2266,
+  "Register | bronze bed.002": 2270,
+  "Register | ivory stop": 2262,
+  "Register | ivory stop.001": 2266,
+  "Register | ivory stop.002": 2270,
+  "Register | size": 2337,
+  "Register | size.001": 2337,
+  "Register | size.002": 2337,
+  "Register | size.003": 2362,
+  "Register | size.004": 2362,
+  "Register | size.005": 2362,
+  "Register | size.006": 2387,
+  "Register | size.007": 2387,
+  "Register | size.008": 2387,
+  "Setting tool | brass": 1218,
+  "Setting tool | rim": 1218,
+  "Sticker | canoe": 2345,
+  "Sticker | canoe.001": 2452,
+  "Sticker | canoe.002": 1516,
+  "Sticker | galleon": 2414,
+  "Sticker | galleon.001": 2173,
+  "Sticker | galleon.002": 1560,
+  "Sticker | yacht": 2380,
+  "Sticker | yacht.001": 2203,
+  "Sticker | yacht.002": 1538,
+  "Tag | 4": 190,
+  "Tag | 4.001": 2168,
+  "Thread | shadow": 372,
+  "Thread | shadow.001": 372,
+  "Thread | shadow.002": 2193,
+  "Thread | shadow.003": 2193,
+  "Thread | twist": 372,
+  "Thread | twist.001": 372,
+  "Thread | twist.002": 2193,
+  "Thread | twist.003": 2193,
+  "Trade | canoe plaque": 2452,
+  "Trade | galleon plaque": 2173,
+  "Trade | print canoe": 2452,
+  "Trade | print galleon": 2173,
+  "Trade | print yacht": 2203,
+  "Trade | yacht plaque": 2203,
+  "Warm reflection": 2729,
+  "Warm reflection.001": 2729,
+  "Warm reflection.002": 2729,
+  "Warm reflection.003": 2729,
+  "Warm reflection.004": 2729,
+  "Warm reflection.005": 2729,
+  "Warm reflection.006": 2729,
+  "Witness | impression": 2573,
+  "Witness | impression.001": 2573,
+  "Witness | impression.002": 2573,
+  "Witness | impression.003": 2651,
+  "Witness | impression.004": 2651,
+  "Witness | impression.005": 2651,
+  "Yacht | Cut board": 11,
+  "Yacht | Cut board.001": 9,
+  "Yacht | Porcelain decks and glazing": 11,
+  "Yacht | Porcelain decks and glazing.001": 9
+ }
+}

@@ -1,0 +1,5197 @@
+{
+ "job": "U2-PACING-DENSITY",
+ "thresholds": {
+  "still": 0.02,
+  "clear": 0.08,
+  "emphasis_window_f": 15,
+  "land_window_f": 31
+ },
+ "unit1": {
+  "unit": 1,
+  "frames": 1356,
+  "seconds": 45.2,
+  "n_events": 88,
+  "n_onsets": 38,
+  "onsets_per_10s": 8.41,
+  "moving_share": 0.478,
+  "clear_share": 0.363,
+  "longest_still_s": 3.47,
+  "longest_still_speaking_s": 3.47,
+  "max_concurrent": 4,
+  "frames_ge3_concurrent": 65,
+  "longest_ge3_s": 0.53,
+  "emphasis_on_time": 15,
+  "emphasis_generic": 2,
+  "emphasis_none": 1,
+  "emphasis_total": 18,
+  "beats": [
+   {
+    "beat": "B001",
+    "first": 1,
+    "last": 216,
+    "seconds": 7.2,
+    "text": "Have you ever wondered how a language model turns words into numbers without losing their meaning?",
+    "events": [
+     {
+      "label": "CRT | Bezel chamfer",
+      "kind": "emphasis",
+      "a": 57,
+      "b": 77
+     },
+     {
+      "label": "CRT | Case seams",
+      "kind": "emphasis",
+      "a": 57,
+      "b": 77
+     },
+     {
+      "label": "CRT | Deep teal",
+      "kind": "emphasis",
+      "a": 57,
+      "b": 77
+     },
+     {
+      "label": "CRT | Ivory ABS",
+      "kind": "emphasis",
+      "a": 57,
+      "b": 77
+     },
+     {
+      "label": "CRT | Phosphor",
+      "kind": "emphasis",
+      "a": 57,
+      "b": 75
+     },
+     {
+      "label": "CRT | Putty",
+      "kind": "emphasis",
+      "a": 57,
+      "b": 77
+     },
+     {
+      "label": "B001 | LLM | phosphor",
+      "kind": "emphasis",
+      "a": 61,
+      "b": 76
+     },
+     {
+      "label": "B001 | Words",
+      "kind": "enter/exit+move",
+      "a": 78,
+      "b": 114
+     },
+     {
+      "label": "B001 | Numbers",
+      "kind": "enter/exit+move",
+      "a": 97,
+      "b": 133
+     },
+     {
+      "label": "B001 | Numbers",
+      "kind": "enter/exit",
+      "a": 195,
+      "b": 210
+     },
+     {
+      "label": "B002 | turning leaf 1",
+      "kind": "emphasis",
+      "a": 212,
+      "b": 231
+     }
+    ],
+    "n_events": 11,
+    "onsets": 5,
+    "onsets_per_10s": 6.94,
+    "moving_share": 0.409,
+    "longest_still_s": 2.07,
+    "max_concurrent": 3,
+    "frames_ge3_concurrent": 15
+   },
+   {
+    "beat": "B002",
+    "first": 217,
+    "last": 345,
+    "seconds": 4.3,
+    "text": "Suppose I gave you every word in English, and asked you to do one thing.",
+    "events": [
+     {
+      "label": "B002 | turning leaf 2",
+      "kind": "enter/exit+emphasis",
+      "a": 219,
+      "b": 241
+     },
+     {
+      "label": "B002 | turning leaf 3",
+      "kind": "emphasis",
+      "a": 229,
+      "b": 248
+     },
+     {
+      "label": "B002 | English",
+      "kind": "enter/exit+move",
+      "a": 247,
+      "b": 283
+     },
+     {
+      "label": "B002 | English",
+      "kind": "enter/exit",
+      "a": 345,
+      "b": 358
+     }
+    ],
+    "n_events": 4,
+    "onsets": 4,
+    "onsets_per_10s": 9.3,
+    "moving_share": 0.508,
+    "longest_still_s": 2.07,
+    "max_concurrent": 3,
+    "frames_ge3_concurrent": 3
+   },
+   {
+    "beat": "B003",
+    "first": 346,
+    "last": 514,
+    "seconds": 5.63,
+    "text": "Turn each word into numbers in such a way that a computer could understand what they mean.",
+    "events": [
+     {
+      "label": "From words to numbers",
+      "kind": "emphasis",
+      "a": 355,
+      "b": 375
+     },
+     {
+      "label": "B003 | First numbers",
+      "kind": "enter/exit+move",
+      "a": 358,
+      "b": 394
+     },
+     {
+      "label": "Direction | head",
+      "kind": "enter/exit",
+      "a": 371,
+      "b": 375
+     },
+     {
+      "label": "CRT | Bezel chamfer",
+      "kind": "emphasis",
+      "a": 420,
+      "b": 439
+     },
+     {
+      "label": "CRT | Case seams",
+      "kind": "emphasis",
+      "a": 420,
+      "b": 439
+     },
+     {
+      "label": "CRT | Deep teal",
+      "kind": "emphasis",
+      "a": 420,
+      "b": 439
+     },
+     {
+      "label": "CRT | Ivory ABS",
+      "kind": "emphasis",
+      "a": 420,
+      "b": 439
+     },
+     {
+      "label": "CRT | Phosphor",
+      "kind": "emphasis",
+      "a": 420,
+      "b": 439
+     },
+     {
+      "label": "CRT | Putty",
+      "kind": "emphasis",
+      "a": 420,
+      "b": 439
+     },
+     {
+      "label": "From words to numbers",
+      "kind": "emphasis",
+      "a": 440,
+      "b": 449
+     },
+     {
+      "label": "Direction | head",
+      "kind": "enter/exit",
+      "a": 447,
+      "b": 451
+     },
+     {
+      "label": "B004 | Prompt card",
+      "kind": "move+enter/exit",
+      "a": 510,
+      "b": 524
+     }
+    ],
+    "n_events": 12,
+    "onsets": 6,
+    "onsets_per_10s": 10.65,
+    "moving_share": 0.435,
+    "longest_still_s": 1.7,
+    "max_concurrent": 3,
+    "frames_ge3_concurrent": 6
+   },
+   {
+    "beat": "B004",
+    "first": 515,
+    "last": 591,
+    "seconds": 2.57,
+    "text": "Where would you begin?",
+    "events": [
+     {
+      "label": "B004 | Pencil \u2022 tip drives the stroke",
+      "kind": "enter+move",
+      "a": 521,
+      "b": 646
+     },
+     {
+      "label": "B004 | A single idea",
+      "kind": "emphasis",
+      "a": 531,
+      "b": 623
+     }
+    ],
+    "n_events": 2,
+    "onsets": 2,
+    "onsets_per_10s": 7.79,
+    "moving_share": 1.0,
+    "longest_still_s": 0.0,
+    "max_concurrent": 2,
+    "frames_ge3_concurrent": 0
+   },
+   {
+    "beat": "B005",
+    "first": 592,
+    "last": 701,
+    "seconds": 3.67,
+    "text": "At a few points, we will stop just where that idea runs into trouble.",
+    "events": [
+     {
+      "label": "B005 | Junction",
+      "kind": "enter",
+      "a": 637,
+      "b": 646
+     },
+     {
+      "label": "B005 | Alternative 1.1",
+      "kind": "emphasis",
+      "a": 663,
+      "b": 665
+     },
+     {
+      "label": "B005 | Junction",
+      "kind": "enter",
+      "a": 663,
+      "b": 682
+     },
+     {
+      "label": "Junction | amber",
+      "kind": "emphasis",
+      "a": 663,
+      "b": 742
+     },
+     {
+      "label": "B005 | Alternative 1.2",
+      "kind": "emphasis",
+      "a": 665,
+      "b": 667
+     },
+     {
+      "label": "B005 | Alternative 1.3",
+      "kind": "emphasis",
+      "a": 667,
+      "b": 669
+     },
+     {
+      "label": "B005 | Alternative 2.1",
+      "kind": "emphasis",
+      "a": 667,
+      "b": 669
+     },
+     {
+      "label": "B005 | Alternative 1.4",
+      "kind": "emphasis",
+      "a": 669,
+      "b": 671
+     },
+     {
+      "label": "B005 | Alternative 2.2",
+      "kind": "emphasis",
+      "a": 669,
+      "b": 671
+     },
+     {
+      "label": "B005 | Alternative 1.5",
+      "kind": "emphasis",
+      "a": 671,
+      "b": 673
+     },
+     {
+      "label": "B005 | Alternative 2.3",
+      "kind": "emphasis",
+      "a": 671,
+      "b": 673
+     },
+     {
+      "label": "B005 | Alternative 2.5",
+      "kind": "emphasis",
+      "a": 674,
+      "b": 676
+     },
+     {
+      "label": "B005 | Alternative 2.6",
+      "kind": "emphasis",
+      "a": 676,
+      "b": 678
+     }
+    ],
+    "n_events": 13,
+    "onsets": 2,
+    "onsets_per_10s": 5.45,
+    "moving_share": 0.569,
+    "longest_still_s": 0.9,
+    "max_concurrent": 4,
+    "frames_ge3_concurrent": 16
+   },
+   {
+    "beat": "B006",
+    "first": 702,
+    "last": 839,
+    "seconds": 4.6,
+    "text": "Before the answer appears, try to find the next move.",
+    "events": [
+     {
+      "label": "B001 | LLM | phosphor",
+      "kind": "emphasis",
+      "a": 736,
+      "b": 745
+     },
+     {
+      "label": "Glaze | seafoam",
+      "kind": "emphasis",
+      "a": 736,
+      "b": 750
+     },
+     {
+      "label": "Echo | opening",
+      "kind": "emphasis",
+      "a": 744,
+      "b": 756
+     },
+     {
+      "label": "Echo | junction",
+      "kind": "enter",
+      "a": 754,
+      "b": 759
+     },
+     {
+      "label": "Echo | fork",
+      "kind": "emphasis",
+      "a": 756,
+      "b": 768
+     },
+     {
+      "label": "B006 | next step",
+      "kind": "enter",
+      "a": 783,
+      "b": 790
+     }
+    ],
+    "n_events": 6,
+    "onsets": 4,
+    "onsets_per_10s": 8.7,
+    "moving_share": 0.088,
+    "longest_still_s": 1.5,
+    "max_concurrent": 3,
+    "frames_ge3_concurrent": 10
+   },
+   {
+    "beat": "B007",
+    "first": 840,
+    "last": 1125,
+    "seconds": 9.53,
+    "text": "Starting with what you already know about words and numbers, you can discover some of the reasoning behind the language model that researchers at Google built.",
+    "events": [
+     {
+      "label": "Glaze | seafoam",
+      "kind": "emphasis",
+      "a": 882,
+      "b": 899
+     },
+     {
+      "label": "B001 | Words",
+      "kind": "enter/exit",
+      "a": 898,
+      "b": 911
+     },
+     {
+      "label": "B007 | Numeral glint",
+      "kind": "emphasis",
+      "a": 919,
+      "b": 939
+     },
+     {
+      "label": "B007 | Lamp",
+      "kind": "enter/exit",
+      "a": 945,
+      "b": 958
+     },
+     {
+      "label": "Bulb | opaline amber",
+      "kind": "emphasis",
+      "a": 946,
+      "b": 958
+     },
+     {
+      "label": "CRT | Bezel chamfer",
+      "kind": "emphasis",
+      "a": 948,
+      "b": 962
+     },
+     {
+      "label": "CRT | Case seams",
+      "kind": "emphasis",
+      "a": 948,
+      "b": 962
+     },
+     {
+      "label": "CRT | Deep teal",
+      "kind": "emphasis",
+      "a": 948,
+      "b": 962
+     },
+     {
+      "label": "CRT | Ivory ABS",
+      "kind": "emphasis",
+      "a": 948,
+      "b": 962
+     },
+     {
+      "label": "CRT | Putty",
+      "kind": "emphasis",
+      "a": 948,
+      "b": 962
+     },
+     {
+      "label": "Daybreak \u00b7 edge",
+      "kind": "emphasis",
+      "a": 976,
+      "b": 1015
+     },
+     {
+      "label": "Daybreak \u00b7 foliage",
+      "kind": "emphasis",
+      "a": 976,
+      "b": 1015
+     },
+     {
+      "label": "Daybreak \u00b7 haze",
+      "kind": "emphasis",
+      "a": 976,
+      "b": 1015
+     },
+     {
+      "label": "Daybreak \u00b7 leaves",
+      "kind": "emphasis",
+      "a": 976,
+      "b": 1015
+     },
+     {
+      "label": "Daybreak \u00b7 sky",
+      "kind": "emphasis",
+      "a": 976,
+      "b": 1015
+     },
+     {
+      "label": "B007 | On the back bench",
+      "kind": "move+enter",
+      "a": 985,
+      "b": 1016
+     },
+     {
+      "label": "Bulb | opaline amber",
+      "kind": "emphasis",
+      "a": 1038,
+      "b": 1052
+     },
+     {
+      "label": "CRT | Bezel chamfer",
+      "kind": "emphasis",
+      "a": 1038,
+      "b": 1051
+     },
+     {
+      "label": "CRT | Case seams",
+      "kind": "emphasis",
+      "a": 1038,
+      "b": 1051
+     },
+     {
+      "label": "CRT | Deep teal",
+      "kind": "emphasis",
+      "a": 1038,
+      "b": 1051
+     },
+     {
+      "label": "CRT | Ivory ABS",
+      "kind": "emphasis",
+      "a": 1038,
+      "b": 1051
+     },
+     {
+      "label": "CRT | Putty",
+      "kind": "emphasis",
+      "a": 1038,
+      "b": 1051
+     },
+     {
+      "label": "Ember",
+      "kind": "emphasis",
+      "a": 1038,
+      "b": 1052
+     },
+     {
+      "label": "Ray",
+      "kind": "emphasis",
+      "a": 1039,
+      "b": 1051
+     },
+     {
+      "label": "B006 | Two possibilities",
+      "kind": "enter/exit",
+      "a": 1040,
+      "b": 1051
+     },
+     {
+      "label": "B007 | Google | phosphor",
+      "kind": "emphasis",
+      "a": 1052,
+      "b": 1065
+     },
+     {
+      "label": "B007 | Lamp",
+      "kind": "enter/exit",
+      "a": 1087,
+      "b": 1104
+     },
+     {
+      "label": "B004 | Prompt card",
+      "kind": "enter/exit",
+      "a": 1099,
+      "b": 1113
+     },
+     {
+      "label": "B001 | Words",
+      "kind": "enter/exit",
+      "a": 1111,
+      "b": 1125
+     },
+     {
+      "label": "B003 | First numbers",
+      "kind": "enter/exit",
+      "a": 1111,
+      "b": 1125
+     },
+     {
+      "label": "B007 | Google | phosphor",
+      "kind": "emphasis",
+      "a": 1123,
+      "b": 1134
+     },
+     {
+      "label": "CRT | Phosphor",
+      "kind": "emphasis",
+      "a": 1123,
+      "b": 1136
+     }
+    ],
+    "n_events": 32,
+    "onsets": 12,
+    "onsets_per_10s": 12.59,
+    "moving_share": 0.421,
+    "longest_still_s": 1.93,
+    "max_concurrent": 3,
+    "frames_ge3_concurrent": 15
+   },
+   {
+    "beat": "B008",
+    "first": 1126,
+    "last": 1293,
+    "seconds": 5.6,
+    "text": "And the picture you develop here will be one of our tools throughout the rest of the series.",
+    "events": [
+     {
+      "label": "Binding | spine",
+      "kind": "emphasis",
+      "a": 1136,
+      "b": 1168
+     },
+     {
+      "label": "B008 | closing hinge",
+      "kind": "move",
+      "a": 1137,
+      "b": 1168
+     },
+     {
+      "label": "Dictionary | Left signatures",
+      "kind": "emphasis",
+      "a": 1150,
+      "b": 1168
+     },
+     {
+      "label": "Dictionary | Left typeset leaf",
+      "kind": "emphasis",
+      "a": 1150,
+      "b": 1168
+     },
+     {
+      "label": "Dictionary | Right signatures",
+      "kind": "emphasis",
+      "a": 1150,
+      "b": 1168
+     },
+     {
+      "label": "Dictionary | Right typeset leaf",
+      "kind": "emphasis",
+      "a": 1150,
+      "b": 1168
+     },
+     {
+      "label": "B008 | Tray \u2022 drop",
+      "kind": "move",
+      "a": 1186,
+      "b": 1244
+     }
+    ],
+    "n_events": 7,
+    "onsets": 3,
+    "onsets_per_10s": 5.36,
+    "moving_share": 0.545,
+    "longest_still_s": 1.4,
+    "max_concurrent": 2,
+    "frames_ge3_concurrent": 0
+   },
+   {
+    "beat": "B009",
+    "first": 1294,
+    "last": 1356,
+    "seconds": 2.1,
+    "text": "Let\u2019s try the simplest thing.",
+    "events": [
+     {
+      "label": "Camera | Wide \u2192 Tray",
+      "kind": "camera",
+      "a": 1300,
+      "b": 1356
+     }
+    ],
+    "n_events": 1,
+    "onsets": 0,
+    "onsets_per_10s": 0.0,
+    "moving_share": 0.903,
+    "longest_still_s": 0.2,
+    "max_concurrent": 0,
+    "frames_ge3_concurrent": 0
+   }
+  ],
+  "stills": [
+   {
+    "first": 2,
+    "last": 57,
+    "seconds": 1.87,
+    "t0": 0.03,
+    "words": "Have you ever wondered how",
+    "n_words": 5
+   },
+   {
+    "first": 134,
+    "last": 195,
+    "seconds": 2.07,
+    "t0": 4.43,
+    "words": "losing their meaning?",
+    "n_words": 3
+   },
+   {
+    "first": 284,
+    "last": 345,
+    "seconds": 2.07,
+    "t0": 9.43,
+    "words": "asked you to do one thing.",
+    "n_words": 6
+   },
+   {
+    "first": 450,
+    "last": 500,
+    "seconds": 1.7,
+    "t0": 14.97,
+    "words": "what they mean.",
+    "n_words": 3
+   },
+   {
+    "first": 675,
+    "last": 739,
+    "seconds": 2.17,
+    "t0": 22.47,
+    "words": "Before the answer appears,",
+    "n_words": 4
+   },
+   {
+    "first": 795,
+    "last": 898,
+    "seconds": 3.47,
+    "t0": 26.47,
+    "words": "Starting with what you already know about",
+    "n_words": 7
+   },
+   {
+    "first": 1252,
+    "last": 1300,
+    "seconds": 1.63,
+    "t0": 41.7,
+    "words": "Let\u2019s",
+    "n_words": 1
+   }
+  ],
+  "busy": [
+   {
+    "first": 61,
+    "last": 75,
+    "seconds": 0.5,
+    "max_concurrent": 3,
+    "labels": [
+     "B001 | LLM | phosphor",
+     "CRT | Bezel chamfer",
+     "CRT | Case seams",
+     "CRT | Deep teal",
+     "CRT | Ivory ABS",
+     "CRT | Phosphor",
+     "CRT | Putty"
+    ],
+    "words": "a language model"
+   },
+   {
+    "first": 229,
+    "last": 231,
+    "seconds": 0.1,
+    "max_concurrent": 3,
+    "labels": [
+     "B002 | turning leaf 1",
+     "B002 | turning leaf 2",
+     "B002 | turning leaf 3"
+    ],
+    "words": ""
+   },
+   {
+    "first": 358,
+    "last": 358,
+    "seconds": 0.03,
+    "max_concurrent": 3,
+    "labels": [
+     "B002 | English",
+     "B003 | First numbers",
+     "From words to numbers"
+    ],
+    "words": ""
+   },
+   {
+    "first": 371,
+    "last": 375,
+    "seconds": 0.17,
+    "max_concurrent": 3,
+    "labels": [
+     "B003 | First numbers",
+     "Direction | head",
+     "From words to numbers"
+    ],
+    "words": "numbers"
+   },
+   {
+    "first": 663,
+    "last": 678,
+    "seconds": 0.53,
+    "max_concurrent": 4,
+    "labels": [
+     "B005 | Alternative 1.1",
+     "B005 | Alternative 1.2",
+     "B005 | Alternative 1.3",
+     "B005 | Alternative 1.4",
+     "B005 | Alternative 1.5",
+     "B005 | Alternative 2.1",
+     "B005 | Alternative 2.2",
+     "B005 | Alternative 2.3",
+     "B005 | Alternative 2.5",
+     "B005 | Alternative 2.6",
+     "B005 | Junction",
+     "Junction | amber"
+    ],
+    "words": "into trouble."
+   },
+   {
+    "first": 736,
+    "last": 742,
+    "seconds": 0.23,
+    "max_concurrent": 3,
+    "labels": [
+     "B001 | LLM | phosphor",
+     "Glaze | seafoam",
+     "Junction | amber"
+    ],
+    "words": ""
+   },
+   {
+    "first": 744,
+    "last": 745,
+    "seconds": 0.07,
+    "max_concurrent": 3,
+    "labels": [
+     "B001 | LLM | phosphor",
+     "Echo | opening",
+     "Glaze | seafoam"
+    ],
+    "words": ""
+   },
+   {
+    "first": 756,
+    "last": 756,
+    "seconds": 0.03,
+    "max_concurrent": 3,
+    "labels": [
+     "Echo | fork",
+     "Echo | junction",
+     "Echo | opening"
+    ],
+    "words": ""
+   },
+   {
+    "first": 1040,
+    "last": 1051,
+    "seconds": 0.4,
+    "max_concurrent": 3,
+    "labels": [
+     "B006 | Two possibilities",
+     "Bulb | opaline amber",
+     "CRT | Bezel chamfer",
+     "CRT | Case seams",
+     "CRT | Deep teal",
+     "CRT | Ivory ABS",
+     "CRT | Putty",
+     "Ember",
+     "Ray"
+    ],
+    "words": ""
+   },
+   {
+    "first": 1123,
+    "last": 1125,
+    "seconds": 0.1,
+    "max_concurrent": 3,
+    "labels": [
+     "B001 | Words",
+     "B003 | First numbers",
+     "B007 | Google | phosphor",
+     "CRT | Phosphor"
+    ],
+    "words": ""
+   }
+  ],
+  "emphasis": [
+   {
+    "beat": "B001",
+    "word": "language",
+    "key": "language",
+    "frame": 66,
+    "t": 2.17,
+    "status": "on_time",
+    "matched": "B001 | LLM | phosphor",
+    "onset_offset_f": -5,
+    "nearby": [
+     "B001 | LLM | phosphor",
+     "B001 | Words",
+     "CRT | Bezel chamfer",
+     "CRT | Case seams",
+     "CRT | Deep teal",
+     "CRT | Ivory ABS",
+     "CRT | Phosphor",
+     "CRT | Putty"
+    ],
+    "s_since_same_thing_emphasised": null,
+    "pixel_change_in_window": 1.217
+   },
+   {
+    "beat": "B001",
+    "word": "model",
+    "key": "model",
+    "frame": 73,
+    "t": 2.4,
+    "status": "on_time",
+    "matched": "B001 | LLM | phosphor",
+    "onset_offset_f": -12,
+    "nearby": [
+     "B001 | LLM | phosphor",
+     "B001 | Words",
+     "CRT | Bezel chamfer",
+     "CRT | Case seams",
+     "CRT | Deep teal",
+     "CRT | Ivory ABS",
+     "CRT | Phosphor",
+     "CRT | Putty"
+    ],
+    "s_since_same_thing_emphasised": null,
+    "pixel_change_in_window": 1.217
+   },
+   {
+    "beat": "B001",
+    "word": "words",
+    "key": "word",
+    "frame": 95,
+    "t": 3.13,
+    "status": "on_time",
+    "matched": "B001 | Words",
+    "onset_offset_f": -17,
+    "nearby": [
+     "B001 | Numbers",
+     "B001 | Words"
+    ],
+    "s_since_same_thing_emphasised": null,
+    "pixel_change_in_window": 1.978
+   },
+   {
+    "beat": "B001",
+    "word": "numbers",
+    "key": "numbers",
+    "frame": 114,
+    "t": 3.77,
+    "status": "on_time",
+    "matched": "B001 | Numbers",
+    "onset_offset_f": -17,
+    "nearby": [
+     "B001 | Numbers"
+    ],
+    "s_since_same_thing_emphasised": null,
+    "pixel_change_in_window": 2.447
+   },
+   {
+    "beat": "B002",
+    "word": "word",
+    "key": "word",
+    "frame": 251,
+    "t": 8.33,
+    "status": "on_time",
+    "matched": "B002 | English",
+    "onset_offset_f": -4,
+    "nearby": [
+     "B002 | English",
+     "B002 | turning leaf 3"
+    ],
+    "s_since_same_thing_emphasised": 5.2,
+    "pixel_change_in_window": 2.463
+   },
+   {
+    "beat": "B002",
+    "word": "English,",
+    "key": "English",
+    "frame": 264,
+    "t": 8.77,
+    "status": "on_time",
+    "matched": "B002 | English",
+    "onset_offset_f": -17,
+    "nearby": [
+     "B002 | English"
+    ],
+    "s_since_same_thing_emphasised": null,
+    "pixel_change_in_window": 2.463
+   },
+   {
+    "beat": "B003",
+    "word": "word",
+    "key": "word",
+    "frame": 360,
+    "t": 11.97,
+    "status": "on_time",
+    "matched": "From words to numbers",
+    "onset_offset_f": -5,
+    "nearby": [
+     "B002 | English",
+     "B003 | First numbers",
+     "Direction | head",
+     "From words to numbers"
+    ],
+    "s_since_same_thing_emphasised": 3.63,
+    "pixel_change_in_window": 1.752
+   },
+   {
+    "beat": "B003",
+    "word": "numbers",
+    "key": "numbers",
+    "frame": 375,
+    "t": 12.47,
+    "status": "on_time",
+    "matched": "B003 | First numbers",
+    "onset_offset_f": -17,
+    "nearby": [
+     "B002 | English",
+     "B003 | First numbers",
+     "Direction | head",
+     "From words to numbers"
+    ],
+    "s_since_same_thing_emphasised": 8.7,
+    "pixel_change_in_window": 1.752
+   },
+   {
+    "beat": "B003",
+    "word": "computer",
+    "key": "computer",
+    "frame": 430,
+    "t": 14.3,
+    "status": "on_time",
+    "matched": "CRT | Bezel chamfer",
+    "onset_offset_f": -10,
+    "nearby": [
+     "CRT | Bezel chamfer",
+     "CRT | Case seams",
+     "CRT | Deep teal",
+     "CRT | Ivory ABS",
+     "CRT | Phosphor",
+     "CRT | Putty",
+     "From words to numbers"
+    ],
+    "s_since_same_thing_emphasised": null,
+    "pixel_change_in_window": 1.225
+   },
+   {
+    "beat": "B005",
+    "word": "idea",
+    "key": "idea",
+    "frame": 650,
+    "t": 21.63,
+    "status": "generic_motion",
+    "matched": null,
+    "onset_offset_f": null,
+    "nearby": [
+     "B005 | Alternative 1.1",
+     "B005 | Alternative 1.2",
+     "B005 | Junction",
+     "Junction | amber"
+    ],
+    "s_since_same_thing_emphasised": null,
+    "pixel_change_in_window": 1.196
+   },
+   {
+    "beat": "B006",
+    "word": "move.",
+    "key": "move",
+    "frame": 789,
+    "t": 26.27,
+    "status": "on_time",
+    "matched": "B006 | next step",
+    "onset_offset_f": -6,
+    "nearby": [
+     "B006 | next step"
+    ],
+    "s_since_same_thing_emphasised": null,
+    "pixel_change_in_window": 1.214
+   },
+   {
+    "beat": "B007",
+    "word": "words",
+    "key": "word",
+    "frame": 903,
+    "t": 30.07,
+    "status": "on_time",
+    "matched": "B001 | Words",
+    "onset_offset_f": -5,
+    "nearby": [
+     "B001 | Words",
+     "Glaze | seafoam"
+    ],
+    "s_since_same_thing_emphasised": 18.1,
+    "pixel_change_in_window": 0.266
+   },
+   {
+    "beat": "B007",
+    "word": "numbers,",
+    "key": "numbers",
+    "frame": 920,
+    "t": 30.63,
+    "status": "generic_motion",
+    "matched": null,
+    "onset_offset_f": null,
+    "nearby": [
+     "B001 | Words",
+     "B007 | Numeral glint"
+    ],
+    "s_since_same_thing_emphasised": 18.17,
+    "pixel_change_in_window": 0.18
+   },
+   {
+    "beat": "B007",
+    "word": "language",
+    "key": "language",
+    "frame": 1006,
+    "t": 33.5,
+    "status": "on_time",
+    "matched": "B007 | On the back bench",
+    "onset_offset_f": -21,
+    "nearby": [
+     "B007 | On the back bench",
+     "Daybreak \u00b7 edge",
+     "Daybreak \u00b7 foliage",
+     "Daybreak \u00b7 haze",
+     "Daybreak \u00b7 leaves",
+     "Daybreak \u00b7 sky"
+    ],
+    "s_since_same_thing_emphasised": 31.33,
+    "pixel_change_in_window": 1.755
+   },
+   {
+    "beat": "B007",
+    "word": "model",
+    "key": "model",
+    "frame": 1018,
+    "t": 33.9,
+    "status": "none",
+    "matched": null,
+    "onset_offset_f": null,
+    "nearby": [],
+    "s_since_same_thing_emphasised": 31.5,
+    "pixel_change_in_window": 1.755
+   },
+   {
+    "beat": "B007",
+    "word": "Google",
+    "key": "Google",
+    "frame": 1060,
+    "t": 35.3,
+    "status": "on_time",
+    "matched": "B007 | Google | phosphor",
+    "onset_offset_f": -8,
+    "nearby": [
+     "B006 | Two possibilities",
+     "B007 | Google | phosphor",
+     "Bulb | opaline amber",
+     "CRT | Bezel chamfer",
+     "CRT | Case seams",
+     "CRT | Deep teal",
+     "CRT | Ivory ABS",
+     "CRT | Putty"
+    ],
+    "s_since_same_thing_emphasised": null,
+    "pixel_change_in_window": 0.131
+   },
+   {
+    "beat": "B008",
+    "word": "picture",
+    "key": "picture",
+    "frame": 1146,
+    "t": 38.17,
+    "status": "on_time",
+    "matched": "B008 | closing hinge",
+    "onset_offset_f": -9,
+    "nearby": [
+     "B007 | Google | phosphor",
+     "B008 | closing hinge",
+     "Binding | spine",
+     "CRT | Phosphor",
+     "Dictionary | Left signatures",
+     "Dictionary | Left typeset leaf",
+     "Dictionary | Right signatures",
+     "Dictionary | Right typeset leaf"
+    ],
+    "s_since_same_thing_emphasised": null,
+    "pixel_change_in_window": 0.788
+   },
+   {
+    "beat": "B008",
+    "word": "tools",
+    "key": "tools",
+    "frame": 1206,
+    "t": 40.17,
+    "status": "on_time",
+    "matched": "B008 | Tray \u2022 drop",
+    "onset_offset_f": -20,
+    "nearby": [
+     "B008 | Tray \u2022 drop"
+    ],
+    "s_since_same_thing_emphasised": null,
+    "pixel_change_in_window": 5.639
+   }
+  ],
+  "onset_frames": [
+   57,
+   78,
+   97,
+   195,
+   212,
+   219,
+   229,
+   247,
+   345,
+   355,
+   371,
+   420,
+   440,
+   447,
+   510,
+   521,
+   531,
+   637,
+   663,
+   736,
+   744,
+   754,
+   783,
+   882,
+   898,
+   919,
+   945,
+   976,
+   985,
+   1038,
+   1052,
+   1087,
+   1099,
+   1111,
+   1123,
+   1136,
+   1150,
+   1186
+  ],
+  "events": [
+   {
+    "label": "CRT | Bezel chamfer",
+    "kind": "emphasis",
+    "a": 57,
+    "b": 77,
+    "src": "unit1-inventory/anim.json"
+   },
+   {
+    "label": "CRT | Case seams",
+    "kind": "emphasis",
+    "a": 57,
+    "b": 77,
+    "src": "unit1-inventory/anim.json"
+   },
+   {
+    "label": "CRT | Deep teal",
+    "kind": "emphasis",
+    "a": 57,
+    "b": 77,
+    "src": "unit1-inventory/anim.json"
+   },
+   {
+    "label": "CRT | Ivory ABS",
+    "kind": "emphasis",
+    "a": 57,
+    "b": 77,
+    "src": "unit1-inventory/anim.json"
+   },
+   {
+    "label": "CRT | Phosphor",
+    "kind": "emphasis",
+    "a": 57,
+    "b": 75,
+    "src": "unit1-inventory/anim.json"
+   },
+   {
+    "label": "CRT | Putty",
+    "kind": "emphasis",
+    "a": 57,
+    "b": 77,
+    "src": "unit1-inventory/anim.json"
+   },
+   {
+    "label": "B001 | LLM | phosphor",
+    "kind": "emphasis",
+    "a": 61,
+    "b": 76,
+    "src": "unit1-inventory/anim.json"
+   },
+   {
+    "label": "B001 | Words",
+    "kind": "enter/exit+move",
+    "a": 78,
+    "b": 114,
+    "src": "unit1-build/spec/anim.json"
+   },
+   {
+    "label": "B001 | Numbers",
+    "kind": "enter/exit+move",
+    "a": 97,
+    "b": 133,
+    "src": "unit1-build/spec/anim.json"
+   },
+   {
+    "label": "B001 | Numbers",
+    "kind": "enter/exit",
+    "a": 195,
+    "b": 210,
+    "src": "unit1-build/spec/anim.json"
+   },
+   {
+    "label": "B002 | turning leaf 1",
+    "kind": "emphasis",
+    "a": 212,
+    "b": 231,
+    "src": "unit1-build/spec/anim.json"
+   },
+   {
+    "label": "B002 | turning leaf 2",
+    "kind": "enter/exit+emphasis",
+    "a": 219,
+    "b": 241,
+    "src": "unit1-build/spec/anim.json"
+   },
+   {
+    "label": "B002 | turning leaf 3",
+    "kind": "emphasis",
+    "a": 229,
+    "b": 248,
+    "src": "unit1-build/spec/anim.json"
+   },
+   {
+    "label": "B002 | English",
+    "kind": "enter/exit+move",
+    "a": 247,
+    "b": 283,
+    "src": "unit1-build/spec/anim.json"
+   },
+   {
+    "label": "B002 | English",
+    "kind": "enter/exit",
+    "a": 345,
+    "b": 358,
+    "src": "unit1-build/spec/anim.json"
+   },
+   {
+    "label": "From words to numbers",
+    "kind": "emphasis",
+    "a": 355,
+    "b": 375,
+    "src": "unit1-build/spec/anim.json"
+   },
+   {
+    "label": "B003 | First numbers",
+    "kind": "enter/exit+move",
+    "a": 358,
+    "b": 394,
+    "src": "unit1-build/spec/anim.json"
+   },
+   {
+    "label": "Direction | head",
+    "kind": "enter/exit",
+    "a": 371,
+    "b": 375,
+    "src": "unit1-build/spec/anim.json"
+   },
+   {
+    "label": "CRT | Bezel chamfer",
+    "kind": "emphasis",
+    "a": 420,
+    "b": 439,
+    "src": "unit1-inventory/anim.json"
+   },
+   {
+    "label": "CRT | Case seams",
+    "kind": "emphasis",
+    "a": 420,
+    "b": 439,
+    "src": "unit1-inventory/anim.json"
+   },
+   {
+    "label": "CRT | Deep teal",
+    "kind": "emphasis",
+    "a": 420,
+    "b": 439,
+    "src": "unit1-inventory/anim.json"
+   },
+   {
+    "label": "CRT | Ivory ABS",
+    "kind": "emphasis",
+    "a": 420,
+    "b": 439,
+    "src": "unit1-inventory/anim.json"
+   },
+   {
+    "label": "CRT | Phosphor",
+    "kind": "emphasis",
+    "a": 420,
+    "b": 439,
+    "src": "unit1-inventory/anim.json"
+   },
+   {
+    "label": "CRT | Putty",
+    "kind": "emphasis",
+    "a": 420,
+    "b": 439,
+    "src": "unit1-inventory/anim.json"
+   },
+   {
+    "label": "From words to numbers",
+    "kind": "emphasis",
+    "a": 440,
+    "b": 449,
+    "src": "unit1-build/spec/anim.json"
+   },
+   {
+    "label": "Direction | head",
+    "kind": "enter/exit",
+    "a": 447,
+    "b": 451,
+    "src": "unit1-build/spec/anim.json"
+   },
+   {
+    "label": "B004 | Prompt card",
+    "kind": "move+enter/exit",
+    "a": 510,
+    "b": 524,
+    "src": "unit1-build/spec/anim.json"
+   },
+   {
+    "label": "B004 | Pencil \u2022 tip drives the stroke",
+    "kind": "enter+move",
+    "a": 521,
+    "b": 646,
+    "src": "unit1-build/spec/anim.json"
+   },
+   {
+    "label": "B004 | A single idea",
+    "kind": "emphasis",
+    "a": 531,
+    "b": 623,
+    "src": "unit1-build/spec/anim.json"
+   },
+   {
+    "label": "B005 | Junction",
+    "kind": "enter",
+    "a": 637,
+    "b": 646,
+    "src": "unit1-build/spec/anim.json"
+   },
+   {
+    "label": "B005 | Alternative 1.1",
+    "kind": "emphasis",
+    "a": 663,
+    "b": 665,
+    "src": "unit1-build/spec/anim.json"
+   },
+   {
+    "label": "B005 | Junction",
+    "kind": "enter",
+    "a": 663,
+    "b": 682,
+    "src": "unit1-build/spec/anim.json"
+   },
+   {
+    "label": "Junction | amber",
+    "kind": "emphasis",
+    "a": 663,
+    "b": 742,
+    "src": "unit1-inventory/anim.json"
+   },
+   {
+    "label": "B005 | Alternative 1.2",
+    "kind": "emphasis",
+    "a": 665,
+    "b": 667,
+    "src": "unit1-build/spec/anim.json"
+   },
+   {
+    "label": "B005 | Alternative 1.3",
+    "kind": "emphasis",
+    "a": 667,
+    "b": 669,
+    "src": "unit1-build/spec/anim.json"
+   },
+   {
+    "label": "B005 | Alternative 2.1",
+    "kind": "emphasis",
+    "a": 667,
+    "b": 669,
+    "src": "unit1-build/spec/anim.json"
+   },
+   {
+    "label": "B005 | Alternative 1.4",
+    "kind": "emphasis",
+    "a": 669,
+    "b": 671,
+    "src": "unit1-build/spec/anim.json"
+   },
+   {
+    "label": "B005 | Alternative 2.2",
+    "kind": "emphasis",
+    "a": 669,
+    "b": 671,
+    "src": "unit1-build/spec/anim.json"
+   },
+   {
+    "label": "B005 | Alternative 1.5",
+    "kind": "emphasis",
+    "a": 671,
+    "b": 673,
+    "src": "unit1-build/spec/anim.json"
+   },
+   {
+    "label": "B005 | Alternative 2.3",
+    "kind": "emphasis",
+    "a": 671,
+    "b": 673,
+    "src": "unit1-build/spec/anim.json"
+   },
+   {
+    "label": "B005 | Alternative 2.5",
+    "kind": "emphasis",
+    "a": 674,
+    "b": 676,
+    "src": "unit1-build/spec/anim.json"
+   },
+   {
+    "label": "B005 | Alternative 2.6",
+    "kind": "emphasis",
+    "a": 676,
+    "b": 678,
+    "src": "unit1-build/spec/anim.json"
+   },
+   {
+    "label": "B001 | LLM | phosphor",
+    "kind": "emphasis",
+    "a": 736,
+    "b": 745,
+    "src": "unit1-inventory/anim.json"
+   },
+   {
+    "label": "Glaze | seafoam",
+    "kind": "emphasis",
+    "a": 736,
+    "b": 750,
+    "src": "unit1-inventory/anim.json"
+   },
+   {
+    "label": "Echo | opening",
+    "kind": "emphasis",
+    "a": 744,
+    "b": 756,
+    "src": "unit1-build/spec/anim.json"
+   },
+   {
+    "label": "Echo | junction",
+    "kind": "enter",
+    "a": 754,
+    "b": 759,
+    "src": "unit1-build/spec/anim.json"
+   },
+   {
+    "label": "Echo | fork",
+    "kind": "emphasis",
+    "a": 756,
+    "b": 768,
+    "src": "unit1-build/spec/anim.json"
+   },
+   {
+    "label": "B006 | next step",
+    "kind": "enter",
+    "a": 783,
+    "b": 790,
+    "src": "unit1-build/spec/anim.json"
+   },
+   {
+    "label": "Glaze | seafoam",
+    "kind": "emphasis",
+    "a": 882,
+    "b": 899,
+    "src": "unit1-inventory/anim.json"
+   },
+   {
+    "label": "B001 | Words",
+    "kind": "enter/exit",
+    "a": 898,
+    "b": 911,
+    "src": "unit1-build/spec/anim.json"
+   },
+   {
+    "label": "B007 | Numeral glint",
+    "kind": "emphasis",
+    "a": 919,
+    "b": 939,
+    "src": "unit1-inventory/anim.json"
+   },
+   {
+    "label": "B007 | Lamp",
+    "kind": "enter/exit",
+    "a": 945,
+    "b": 958,
+    "src": "unit1-build/spec/anim.json"
+   },
+   {
+    "label": "Bulb | opaline amber",
+    "kind": "emphasis",
+    "a": 946,
+    "b": 958,
+    "src": "unit1-inventory/anim.json"
+   },
+   {
+    "label": "CRT | Bezel chamfer",
+    "kind": "emphasis",
+    "a": 948,
+    "b": 962,
+    "src": "unit1-inventory/anim.json"
+   },
+   {
+    "label": "CRT | Case seams",
+    "kind": "emphasis",
+    "a": 948,
+    "b": 962,
+    "src": "unit1-inventory/anim.json"
+   },
+   {
+    "label": "CRT | Deep teal",
+    "kind": "emphasis",
+    "a": 948,
+    "b": 962,
+    "src": "unit1-inventory/anim.json"
+   },
+   {
+    "label": "CRT | Ivory ABS",
+    "kind": "emphasis",
+    "a": 948,
+    "b": 962,
+    "src": "unit1-inventory/anim.json"
+   },
+   {
+    "label": "CRT | Putty",
+    "kind": "emphasis",
+    "a": 948,
+    "b": 962,
+    "src": "unit1-inventory/anim.json"
+   },
+   {
+    "label": "Daybreak \u00b7 edge",
+    "kind": "emphasis",
+    "a": 976,
+    "b": 1015,
+    "src": "unit1-inventory/anim.json"
+   },
+   {
+    "label": "Daybreak \u00b7 foliage",
+    "kind": "emphasis",
+    "a": 976,
+    "b": 1015,
+    "src": "unit1-inventory/anim.json"
+   },
+   {
+    "label": "Daybreak \u00b7 haze",
+    "kind": "emphasis",
+    "a": 976,
+    "b": 1015,
+    "src": "unit1-inventory/anim.json"
+   },
+   {
+    "label": "Daybreak \u00b7 leaves",
+    "kind": "emphasis",
+    "a": 976,
+    "b": 1015,
+    "src": "unit1-inventory/anim.json"
+   },
+   {
+    "label": "Daybreak \u00b7 sky",
+    "kind": "emphasis",
+    "a": 976,
+    "b": 1015,
+    "src": "unit1-inventory/anim.json"
+   },
+   {
+    "label": "B007 | On the back bench",
+    "kind": "move+enter",
+    "a": 985,
+    "b": 1016,
+    "src": "unit1-build/spec/anim.json"
+   },
+   {
+    "label": "Bulb | opaline amber",
+    "kind": "emphasis",
+    "a": 1038,
+    "b": 1052,
+    "src": "unit1-inventory/anim.json"
+   },
+   {
+    "label": "CRT | Bezel chamfer",
+    "kind": "emphasis",
+    "a": 1038,
+    "b": 1051,
+    "src": "unit1-inventory/anim.json"
+   },
+   {
+    "label": "CRT | Case seams",
+    "kind": "emphasis",
+    "a": 1038,
+    "b": 1051,
+    "src": "unit1-inventory/anim.json"
+   },
+   {
+    "label": "CRT | Deep teal",
+    "kind": "emphasis",
+    "a": 1038,
+    "b": 1051,
+    "src": "unit1-inventory/anim.json"
+   },
+   {
+    "label": "CRT | Ivory ABS",
+    "kind": "emphasis",
+    "a": 1038,
+    "b": 1051,
+    "src": "unit1-inventory/anim.json"
+   },
+   {
+    "label": "CRT | Putty",
+    "kind": "emphasis",
+    "a": 1038,
+    "b": 1051,
+    "src": "unit1-inventory/anim.json"
+   },
+   {
+    "label": "Ember",
+    "kind": "emphasis",
+    "a": 1038,
+    "b": 1052,
+    "src": "unit1-inventory/anim.json"
+   },
+   {
+    "label": "Ray",
+    "kind": "emphasis",
+    "a": 1039,
+    "b": 1051,
+    "src": "unit1-build/spec/anim.json"
+   },
+   {
+    "label": "B006 | Two possibilities",
+    "kind": "enter/exit",
+    "a": 1040,
+    "b": 1051,
+    "src": "unit1-build/spec/anim.json"
+   },
+   {
+    "label": "B007 | Google | phosphor",
+    "kind": "emphasis",
+    "a": 1052,
+    "b": 1065,
+    "src": "unit1-inventory/anim.json"
+   },
+   {
+    "label": "B007 | Lamp",
+    "kind": "enter/exit",
+    "a": 1087,
+    "b": 1104,
+    "src": "unit1-build/spec/anim.json"
+   },
+   {
+    "label": "B004 | Prompt card",
+    "kind": "enter/exit",
+    "a": 1099,
+    "b": 1113,
+    "src": "unit1-build/spec/anim.json"
+   },
+   {
+    "label": "B001 | Words",
+    "kind": "enter/exit",
+    "a": 1111,
+    "b": 1125,
+    "src": "unit1-build/spec/anim.json"
+   },
+   {
+    "label": "B003 | First numbers",
+    "kind": "enter/exit",
+    "a": 1111,
+    "b": 1125,
+    "src": "unit1-build/spec/anim.json"
+   },
+   {
+    "label": "B007 | Google | phosphor",
+    "kind": "emphasis",
+    "a": 1123,
+    "b": 1134,
+    "src": "unit1-inventory/anim.json"
+   },
+   {
+    "label": "CRT | Phosphor",
+    "kind": "emphasis",
+    "a": 1123,
+    "b": 1136,
+    "src": "unit1-inventory/anim.json"
+   },
+   {
+    "label": "Binding | spine",
+    "kind": "emphasis",
+    "a": 1136,
+    "b": 1168,
+    "src": "unit1-build/spec/anim.json"
+   },
+   {
+    "label": "B008 | closing hinge",
+    "kind": "move",
+    "a": 1137,
+    "b": 1168,
+    "src": "unit1-build/spec/anim.json"
+   },
+   {
+    "label": "Dictionary | Left signatures",
+    "kind": "emphasis",
+    "a": 1150,
+    "b": 1168,
+    "src": "unit1-build/spec/anim.json"
+   },
+   {
+    "label": "Dictionary | Left typeset leaf",
+    "kind": "emphasis",
+    "a": 1150,
+    "b": 1168,
+    "src": "unit1-build/spec/anim.json"
+   },
+   {
+    "label": "Dictionary | Right signatures",
+    "kind": "emphasis",
+    "a": 1150,
+    "b": 1168,
+    "src": "unit1-build/spec/anim.json"
+   },
+   {
+    "label": "Dictionary | Right typeset leaf",
+    "kind": "emphasis",
+    "a": 1150,
+    "b": 1168,
+    "src": "unit1-build/spec/anim.json"
+   },
+   {
+    "label": "B008 | Tray \u2022 drop",
+    "kind": "move",
+    "a": 1186,
+    "b": 1244,
+    "src": "unit1-build/spec/anim.json"
+   },
+   {
+    "label": "Camera | Wide \u2192 Tray",
+    "kind": "camera",
+    "a": 1300,
+    "b": 1356,
+    "src": "unit1-inventory/anim.json"
+   }
+  ]
+ },
+ "unit2": {
+  "unit": 2,
+  "frames": 2748,
+  "seconds": 91.6,
+  "n_events": 131,
+  "n_onsets": 84,
+  "onsets_per_10s": 9.17,
+  "moving_share": 0.463,
+  "clear_share": 0.348,
+  "longest_still_s": 3.1,
+  "longest_still_speaking_s": 3.1,
+  "max_concurrent": 4,
+  "frames_ge3_concurrent": 144,
+  "longest_ge3_s": 0.9,
+  "emphasis_on_time": 31,
+  "emphasis_generic": 14,
+  "emphasis_none": 1,
+  "emphasis_total": 46,
+  "beats": [
+   {
+    "beat": "B009",
+    "first": 1,
+    "last": 172,
+    "seconds": 5.73,
+    "text": "One number for every word. Say canoe is two, yacht is four, and galleon is eight.",
+    "events": [
+     {
+      "label": "Camera | Wide \u2192 Tray",
+      "kind": "camera",
+      "a": 1,
+      "b": 59
+     },
+     {
+      "label": "B009 | Traced baseline",
+      "kind": "enter",
+      "a": 39,
+      "b": 62
+     },
+     {
+      "label": "Line | Datum",
+      "kind": "enter",
+      "a": 40,
+      "b": 46
+     },
+     {
+      "label": "ID card canoe (flight + bounces)",
+      "kind": "enter+move",
+      "a": 41,
+      "b": 76
+     },
+     {
+      "label": "Registration | 2",
+      "kind": "enter",
+      "a": 47,
+      "b": 54
+     },
+     {
+      "label": "Registration | 4",
+      "kind": "enter",
+      "a": 51,
+      "b": 58
+     },
+     {
+      "label": "Registration | 8",
+      "kind": "enter",
+      "a": 58,
+      "b": 65
+     },
+     {
+      "label": "Line | Datum",
+      "kind": "enter",
+      "a": 61,
+      "b": 67
+     },
+     {
+      "label": "Printed number | 2",
+      "kind": "enter",
+      "a": 64,
+      "b": 74
+     },
+     {
+      "label": "ID card yacht (flight + bounces)",
+      "kind": "enter+move",
+      "a": 76,
+      "b": 111
+     },
+     {
+      "label": "Printed number | 4",
+      "kind": "enter",
+      "a": 96,
+      "b": 106
+     },
+     {
+      "label": "ID card galleon (flight + bounces)",
+      "kind": "enter+move",
+      "a": 110,
+      "b": 145
+     },
+     {
+      "label": "Printed number | 8",
+      "kind": "enter",
+      "a": 135,
+      "b": 145
+     }
+    ],
+    "n_events": 13,
+    "onsets": 7,
+    "onsets_per_10s": 12.21,
+    "moving_share": 0.83,
+    "longest_still_s": 0.9,
+    "max_concurrent": 4,
+    "frames_ge3_concurrent": 27
+   },
+   {
+    "beat": "B010",
+    "first": 173,
+    "last": 319,
+    "seconds": 4.9,
+    "text": "Give the computer a four and this list, and it can look up the word yacht.",
+    "events": [
+     {
+      "label": "B010 | Carry the four",
+      "kind": "move+enter",
+      "a": 175,
+      "b": 196
+     },
+     {
+      "label": "Counter 4 hop + tap-bounce (C5)",
+      "kind": "enter+move",
+      "a": 180,
+      "b": 217
+     },
+     {
+      "label": "B010 | Match the lookup",
+      "kind": "enter/exit",
+      "a": 228,
+      "b": 239
+     },
+     {
+      "label": "Recognition | glint",
+      "kind": "enter/exit",
+      "a": 268,
+      "b": 279
+     },
+     {
+      "label": "B010 | Match the lookup",
+      "kind": "enter/exit",
+      "a": 274,
+      "b": 287
+     },
+     {
+      "label": "Recognition | glint",
+      "kind": "enter/exit",
+      "a": 292,
+      "b": 301
+     }
+    ],
+    "n_events": 6,
+    "onsets": 5,
+    "onsets_per_10s": 10.2,
+    "moving_share": 0.158,
+    "longest_still_s": 1.8,
+    "max_concurrent": 2,
+    "frames_ge3_concurrent": 0
+   },
+   {
+    "beat": "B011",
+    "first": 320,
+    "last": 416,
+    "seconds": 3.23,
+    "text": "So one number can serve as a name tag.",
+    "events": [
+     {
+      "label": "Counter 4 to yacht label (C6)",
+      "kind": "move",
+      "a": 341,
+      "b": 357
+     },
+     {
+      "label": "B011 | Fit the eye",
+      "kind": "enter",
+      "a": 347,
+      "b": 358
+     },
+     {
+      "label": "Name tag | brass eye",
+      "kind": "enter",
+      "a": 357,
+      "b": 365
+     },
+     {
+      "label": "Name tag | linen loop",
+      "kind": "enter",
+      "a": 361,
+      "b": 373
+     }
+    ],
+    "n_events": 4,
+    "onsets": 3,
+    "onsets_per_10s": 9.28,
+    "moving_share": 0.25,
+    "longest_still_s": 1.53,
+    "max_concurrent": 3,
+    "frames_ge3_concurrent": 1
+   },
+   {
+    "beat": "B012",
+    "first": 417,
+    "last": 605,
+    "seconds": 6.3,
+    "text": "But suppose you only had the numbers. What could they tell you about the meanings of the words?",
+    "events": [
+     {
+      "label": "X1 ID cards/counter/name tag shrink",
+      "kind": "exit",
+      "a": 430,
+      "b": 444
+     },
+     {
+      "label": "Number | warm focus 2",
+      "kind": "enter/exit",
+      "a": 465,
+      "b": 485
+     },
+     {
+      "label": "Number | warm focus 4",
+      "kind": "enter/exit",
+      "a": 482,
+      "b": 502
+     },
+     {
+      "label": "Number | warm focus 8",
+      "kind": "enter/exit",
+      "a": 499,
+      "b": 519
+     },
+     {
+      "label": "Number | warm focus 4",
+      "kind": "enter/exit",
+      "a": 603,
+      "b": 623
+     }
+    ],
+    "n_events": 5,
+    "onsets": 5,
+    "onsets_per_10s": 7.94,
+    "moving_share": 0.154,
+    "longest_still_s": 3.03,
+    "max_concurrent": 2,
+    "frames_ge3_concurrent": 0
+   },
+   {
+    "beat": "B013",
+    "first": 606,
+    "last": 828,
+    "seconds": 7.43,
+    "text": "Look at four and eight. Eight is twice four. Was there anything in the word galleon that meant twice a yacht?",
+    "events": [
+     {
+      "label": "B013 | First span",
+      "kind": "enter+move",
+      "a": 610,
+      "b": 633
+     },
+     {
+      "label": "Number | warm focus 8",
+      "kind": "enter/exit",
+      "a": 619,
+      "b": 639
+     },
+     {
+      "label": "B013 | Hinge",
+      "kind": "enter",
+      "a": 628,
+      "b": 635
+     },
+     {
+      "label": "B013 | Second span",
+      "kind": "enter",
+      "a": 641,
+      "b": 670
+     },
+     {
+      "label": "Number | warm focus 8",
+      "kind": "enter/exit",
+      "a": 651,
+      "b": 671
+     },
+     {
+      "label": "B013 | Twice",
+      "kind": "enter",
+      "a": 655,
+      "b": 677
+     },
+     {
+      "label": "B013 | Keeper",
+      "kind": "enter",
+      "a": 656,
+      "b": 665
+     },
+     {
+      "label": "Number | warm focus 4",
+      "kind": "enter/exit",
+      "a": 669,
+      "b": 689
+     },
+     {
+      "label": "Trade card galleon (flight + bounces)",
+      "kind": "enter+move",
+      "a": 721,
+      "b": 756
+     },
+     {
+      "label": "B013 | Twice",
+      "kind": "enter",
+      "a": 750,
+      "b": 769
+     },
+     {
+      "label": "Trade card yacht (flight + bounces)",
+      "kind": "enter+move",
+      "a": 751,
+      "b": 786
+     },
+     {
+      "label": "Trade card canoe (flight + bounces)",
+      "kind": "enter+move",
+      "a": 806,
+      "b": 841
+     },
+     {
+      "label": "B013 | Card canoe",
+      "kind": "exit+move",
+      "a": 817,
+      "b": 900
+     }
+    ],
+    "n_events": 13,
+    "onsets": 10,
+    "onsets_per_10s": 13.45,
+    "moving_share": 0.658,
+    "longest_still_s": 0.67,
+    "max_concurrent": 4,
+    "frames_ge3_concurrent": 34
+   },
+   {
+    "beat": "B014",
+    "first": 829,
+    "last": 1083,
+    "seconds": 8.5,
+    "text": "Watch what happens if we trade two labels. Now a canoe is twice a yacht. Did we just discover something about canoes?",
+    "events": [
+     {
+      "label": "B013 | Card galleon",
+      "kind": "move+emphasis",
+      "a": 849,
+      "b": 908
+     },
+     {
+      "label": "Trade | galleon plaque",
+      "kind": "emphasis+move",
+      "a": 849,
+      "b": 908
+     },
+     {
+      "label": "Recognition | glint",
+      "kind": "enter/exit",
+      "a": 912,
+      "b": 923
+     },
+     {
+      "label": "B013 | Twice",
+      "kind": "enter",
+      "a": 923,
+      "b": 942
+     },
+     {
+      "label": "Recognition | glint",
+      "kind": "enter/exit",
+      "a": 936,
+      "b": 945
+     }
+    ],
+    "n_events": 5,
+    "onsets": 4,
+    "onsets_per_10s": 4.71,
+    "moving_share": 0.398,
+    "longest_still_s": 1.4,
+    "max_concurrent": 2,
+    "frames_ge3_concurrent": 0
+   },
+   {
+    "beat": "B015",
+    "first": 1084,
+    "last": 1452,
+    "seconds": 12.3,
+    "text": "We could give anything twice yacht's number by putting its name over eight. That \"twice\" belongs to the numbers, not to the words. The arithmetic relationship was there before we put a single word on the line.",
+    "events": [
+     {
+      "label": "X2 trade card canoe shrink",
+      "kind": "exit",
+      "a": 1088,
+      "b": 1102
+     },
+     {
+      "label": "B013 | Twice",
+      "kind": "enter",
+      "a": 1100,
+      "b": 1119
+     },
+     {
+      "label": "B015 | Composing tip",
+      "kind": "move+enter/exit",
+      "a": 1109,
+      "b": 1156
+     },
+     {
+      "label": "B015 | anything plaque",
+      "kind": "move+enter",
+      "a": 1109,
+      "b": 1156
+     },
+     {
+      "label": "B015 | Composing tip",
+      "kind": "move+enter/exit",
+      "a": 1172,
+      "b": 1196
+     },
+     {
+      "label": "B013 | Twice",
+      "kind": "enter",
+      "a": 1204,
+      "b": 1223
+     },
+     {
+      "label": "B015 | 4 to 8",
+      "kind": "enter",
+      "a": 1210,
+      "b": 1237
+     },
+     {
+      "label": "X3 trade cards + anything plaque shrink",
+      "kind": "exit",
+      "a": 1282,
+      "b": 1296
+     },
+     {
+      "label": "B015 | Specular",
+      "kind": "move+enter/exit",
+      "a": 1308,
+      "b": 1394
+     },
+     {
+      "label": "X4 folding rule + 4 to 8 shrink",
+      "kind": "exit",
+      "a": 1419,
+      "b": 1433
+     }
+    ],
+    "n_events": 10,
+    "onsets": 9,
+    "onsets_per_10s": 7.32,
+    "moving_share": 0.552,
+    "longest_still_s": 0.73,
+    "max_concurrent": 2,
+    "frames_ge3_concurrent": 0
+   },
+   {
+    "beat": "B016",
+    "first": 1453,
+    "last": 1700,
+    "seconds": 8.27,
+    "text": "Maybe we could choose the numbers more carefully. Suppose we put these three vessels in order by size. Now farther right means larger.",
+    "events": [
+     {
+      "label": "B016 | Walnut cover",
+      "kind": "move",
+      "a": 1453,
+      "b": 1510
+     },
+     {
+      "label": "Porcelain pin",
+      "kind": "fade",
+      "a": 1453,
+      "b": 1468
+     },
+     {
+      "label": "Screw | slot",
+      "kind": "fade",
+      "a": 1453,
+      "b": 1468
+     },
+     {
+      "label": "Veneer | flame",
+      "kind": "fade",
+      "a": 1453,
+      "b": 1468
+     },
+     {
+      "label": "Walnut | honey face",
+      "kind": "fade",
+      "a": 1453,
+      "b": 1468
+     },
+     {
+      "label": "Walnut | inset rail",
+      "kind": "fade",
+      "a": 1453,
+      "b": 1468
+     },
+     {
+      "label": "Walnut | return",
+      "kind": "fade",
+      "a": 1453,
+      "b": 1468
+     },
+     {
+      "label": "Walnut | roll",
+      "kind": "fade",
+      "a": 1453,
+      "b": 1468
+     },
+     {
+      "label": "Walnut | stringing",
+      "kind": "fade",
+      "a": 1453,
+      "b": 1468
+     },
+     {
+      "label": "Size card canoe (flight + bounces)",
+      "kind": "enter+move",
+      "a": 1517,
+      "b": 1552
+     },
+     {
+      "label": "B016 | Stop 1",
+      "kind": "enter/exit",
+      "a": 1529,
+      "b": 1542
+     },
+     {
+      "label": "Size card yacht (flight + bounces)",
+      "kind": "enter+move",
+      "a": 1539,
+      "b": 1574
+     },
+     {
+      "label": "B016 | Stop 2",
+      "kind": "enter/exit",
+      "a": 1549,
+      "b": 1562
+     },
+     {
+      "label": "Size card galleon (flight + bounces)",
+      "kind": "enter+move",
+      "a": 1561,
+      "b": 1596
+     },
+     {
+      "label": "B016 | Stop 3",
+      "kind": "enter/exit",
+      "a": 1568,
+      "b": 1581
+     },
+     {
+      "label": "B016 | Qualitative size",
+      "kind": "enter",
+      "a": 1575,
+      "b": 1594
+     },
+     {
+      "label": "B016 | Right means larger",
+      "kind": "enter",
+      "a": 1613,
+      "b": 1621
+     },
+     {
+      "label": "B016 | Growing head",
+      "kind": "move+emphasis",
+      "a": 1621,
+      "b": 1661
+     },
+     {
+      "label": "B016 | Rising length",
+      "kind": "enter+emphasis",
+      "a": 1621,
+      "b": 1661
+     },
+     {
+      "label": "X5 arrow right means larger shrink",
+      "kind": "exit",
+      "a": 1681,
+      "b": 1695
+     }
+    ],
+    "n_events": 20,
+    "onsets": 11,
+    "onsets_per_10s": 13.31,
+    "moving_share": 0.769,
+    "longest_still_s": 0.77,
+    "max_concurrent": 3,
+    "frames_ge3_concurrent": 24
+   },
+   {
+    "beat": "B017",
+    "first": 1701,
+    "last": 1916,
+    "seconds": 7.2,
+    "text": "But a galleon also brings to mind an earlier era. Where on this size line could you move it to show that?",
+    "events": [
+     {
+      "label": "Focus ring",
+      "kind": "fade",
+      "a": 1727,
+      "b": 1752
+     },
+     {
+      "label": "Porcelain pin",
+      "kind": "fade",
+      "a": 1727,
+      "b": 1752
+     },
+     {
+      "label": "Rose | point",
+      "kind": "fade",
+      "a": 1727,
+      "b": 1752
+     },
+     {
+      "label": "Era ticket c. 1600 (flight + bounces)",
+      "kind": "enter+move",
+      "a": 1751,
+      "b": 1786
+     },
+     {
+      "label": "B017 | Follow the groove",
+      "kind": "move+enter/exit",
+      "a": 1797,
+      "b": 1828
+     },
+     {
+      "label": "B017 | Direction left",
+      "kind": "enter/exit",
+      "a": 1826,
+      "b": 1841
+     },
+     {
+      "label": "B017 | Direction right",
+      "kind": "enter/exit",
+      "a": 1826,
+      "b": 1841
+     },
+     {
+      "label": "B018 | Carriage jaw",
+      "kind": "enter/exit",
+      "a": 1902,
+      "b": 1915
+     },
+     {
+      "label": "B017 | Direction left",
+      "kind": "enter/exit",
+      "a": 1915,
+      "b": 1930
+     }
+    ],
+    "n_events": 9,
+    "onsets": 6,
+    "onsets_per_10s": 8.33,
+    "moving_share": 0.293,
+    "longest_still_s": 2.07,
+    "max_concurrent": 2,
+    "frames_ge3_concurrent": 0
+   },
+   {
+    "beat": "B018",
+    "first": 1917,
+    "last": 2171,
+    "seconds": 8.5,
+    "text": "Move it left and the size number gets smaller. Move it right and it gets larger. Both moves change what we're saying about size.",
+    "events": [
+     {
+      "label": "B016 | Stop 3",
+      "kind": "move",
+      "a": 1917,
+      "b": 1964
+     },
+     {
+      "label": "B017 | Era ticket",
+      "kind": "move",
+      "a": 1917,
+      "b": 1964
+     },
+     {
+      "label": "Rank | galleon",
+      "kind": "move",
+      "a": 1917,
+      "b": 1964
+     },
+     {
+      "label": "Size | smaller",
+      "kind": "emphasis",
+      "a": 1923,
+      "b": 1933
+     },
+     {
+      "label": "B017 | Direction left",
+      "kind": "enter/exit",
+      "a": 1951,
+      "b": 1965
+     },
+     {
+      "label": "B018 | Witness 1",
+      "kind": "enter/exit",
+      "a": 1961,
+      "b": 1972
+     },
+     {
+      "label": "Size | smaller",
+      "kind": "emphasis",
+      "a": 1989,
+      "b": 2000
+     },
+     {
+      "label": "B017 | Direction right",
+      "kind": "enter/exit",
+      "a": 2000,
+      "b": 2015
+     },
+     {
+      "label": "B016 | Stop 3",
+      "kind": "move",
+      "a": 2002,
+      "b": 2044
+     },
+     {
+      "label": "B017 | Era ticket",
+      "kind": "move",
+      "a": 2002,
+      "b": 2044
+     },
+     {
+      "label": "Rank | galleon",
+      "kind": "move",
+      "a": 2002,
+      "b": 2044
+     },
+     {
+      "label": "Size | larger",
+      "kind": "emphasis",
+      "a": 2006,
+      "b": 2016
+     },
+     {
+      "label": "B017 | Direction right",
+      "kind": "enter/exit",
+      "a": 2031,
+      "b": 2045
+     },
+     {
+      "label": "B018 | Witness 2",
+      "kind": "enter/exit",
+      "a": 2042,
+      "b": 2053
+     },
+     {
+      "label": "Size | larger",
+      "kind": "emphasis",
+      "a": 2056,
+      "b": 2067
+     },
+     {
+      "label": "B016 | Stop 3",
+      "kind": "move",
+      "a": 2076,
+      "b": 2118
+     },
+     {
+      "label": "B017 | Era ticket",
+      "kind": "move",
+      "a": 2076,
+      "b": 2118
+     },
+     {
+      "label": "Rank | galleon",
+      "kind": "move",
+      "a": 2076,
+      "b": 2118
+     },
+     {
+      "label": "B018 | Carriage jaw",
+      "kind": "enter/exit",
+      "a": 2120,
+      "b": 2133
+     },
+     {
+      "label": "B018 | Witness 1",
+      "kind": "enter/exit",
+      "a": 2123,
+      "b": 2137
+     },
+     {
+      "label": "B018 | Witness 2",
+      "kind": "enter/exit",
+      "a": 2126,
+      "b": 2140
+     },
+     {
+      "label": "B017 | Direction left",
+      "kind": "enter/exit",
+      "a": 2131,
+      "b": 2145
+     },
+     {
+      "label": "B017 | Direction right",
+      "kind": "enter/exit",
+      "a": 2131,
+      "b": 2145
+     },
+     {
+      "label": "B019 | Four",
+      "kind": "enter+move",
+      "a": 2168,
+      "b": 2193
+     }
+    ],
+    "n_events": 24,
+    "onsets": 11,
+    "onsets_per_10s": 12.94,
+    "moving_share": 0.535,
+    "longest_still_s": 1.43,
+    "max_concurrent": 4,
+    "frames_ge3_concurrent": 37
+   },
+   {
+    "beat": "B019",
+    "first": 2172,
+    "last": 2469,
+    "seconds": 9.93,
+    "text": "So one number can identify a word. And if we assign the numbers by one property, their order can express one aspect of meaning.",
+    "events": [
+     {
+      "label": "Recognition | glint",
+      "kind": "enter/exit",
+      "a": 2184,
+      "b": 2195
+     },
+     {
+      "label": "Name tag | brass eye",
+      "kind": "enter",
+      "a": 2189,
+      "b": 2197
+     },
+     {
+      "label": "Name tag | linen loop",
+      "kind": "enter",
+      "a": 2193,
+      "b": 2205
+     },
+     {
+      "label": "Recognition | glint",
+      "kind": "enter/exit",
+      "a": 2208,
+      "b": 2217
+     },
+     {
+      "label": "X6 recall tag shrink",
+      "kind": "exit",
+      "a": 2248,
+      "b": 2262
+     },
+     {
+      "label": "B016 | Stop 1",
+      "kind": "enter/exit",
+      "a": 2258,
+      "b": 2271
+     },
+     {
+      "label": "B016 | Stop 2",
+      "kind": "enter/exit",
+      "a": 2258,
+      "b": 2271
+     },
+     {
+      "label": "B016 | Stop 3",
+      "kind": "enter/exit",
+      "a": 2258,
+      "b": 2271
+     },
+     {
+      "label": "B019 | Order key 1",
+      "kind": "enter",
+      "a": 2262,
+      "b": 2278
+     },
+     {
+      "label": "B019 | Order key 2",
+      "kind": "enter",
+      "a": 2266,
+      "b": 2282
+     },
+     {
+      "label": "B019 | Order key 3",
+      "kind": "enter",
+      "a": 2270,
+      "b": 2286
+     },
+     {
+      "label": "B019 | Brass reader",
+      "kind": "enter/exit+move",
+      "a": 2316,
+      "b": 2421
+     },
+     {
+      "label": "B019 | Read 1",
+      "kind": "enter",
+      "a": 2337,
+      "b": 2347
+     },
+     {
+      "label": "B019 | Read 2",
+      "kind": "enter",
+      "a": 2362,
+      "b": 2372
+     },
+     {
+      "label": "B019 | Read 3",
+      "kind": "enter",
+      "a": 2387,
+      "b": 2397
+     },
+     {
+      "label": "X7 qualitative size guide shrink",
+      "kind": "exit",
+      "a": 2442,
+      "b": 2456
+     }
+    ],
+    "n_events": 16,
+    "onsets": 9,
+    "onsets_per_10s": 9.06,
+    "moving_share": 0.492,
+    "longest_still_s": 1.47,
+    "max_concurrent": 4,
+    "frames_ge3_concurrent": 21
+   },
+   {
+    "beat": "B020",
+    "first": 2470,
+    "last": 2716,
+    "seconds": 8.23,
+    "text": "We want to build a map of meaning for all words. What could we add to represent the galleon's size and era independently?",
+    "events": [
+     {
+      "label": "B020 | Other words",
+      "kind": "enter",
+      "a": 2474,
+      "b": 2485
+     },
+     {
+      "label": "Folio | key",
+      "kind": "move",
+      "a": 2475,
+      "b": 2512
+     },
+     {
+      "label": "Folio | oak",
+      "kind": "move",
+      "a": 2475,
+      "b": 2512
+     },
+     {
+      "label": "B020 | Keep size",
+      "kind": "move+enter",
+      "a": 2584,
+      "b": 2606
+     },
+     {
+      "label": "B020 | Era bookmark",
+      "kind": "enter",
+      "a": 2610,
+      "b": 2634
+     },
+     {
+      "label": "B021 | first coordinate",
+      "kind": "enter",
+      "a": 2709,
+      "b": 2726
+     }
+    ],
+    "n_events": 6,
+    "onsets": 4,
+    "onsets_per_10s": 4.86,
+    "moving_share": 0.224,
+    "longest_still_s": 3.1,
+    "max_concurrent": 2,
+    "frames_ge3_concurrent": 0
+   },
+   {
+    "beat": "B021",
+    "first": 2717,
+    "last": 2748,
+    "seconds": 1.07,
+    "text": "You guessed it right.",
+    "events": [],
+    "n_events": 0,
+    "onsets": 0,
+    "onsets_per_10s": 0.0,
+    "moving_share": 0.29,
+    "longest_still_s": 0.73,
+    "max_concurrent": 1,
+    "frames_ge3_concurrent": 0
+   }
+  ],
+  "stills": [
+   {
+    "first": 146,
+    "last": 175,
+    "seconds": 1.0,
+    "t0": 4.83,
+    "words": "Give",
+    "n_words": 1
+   },
+   {
+    "first": 197,
+    "last": 250,
+    "seconds": 1.8,
+    "t0": 6.53,
+    "words": "four and this list,",
+    "n_words": 4
+   },
+   {
+    "first": 302,
+    "last": 341,
+    "seconds": 1.33,
+    "t0": 10.03,
+    "words": "So one number",
+    "n_words": 3
+   },
+   {
+    "first": 371,
+    "last": 416,
+    "seconds": 1.53,
+    "t0": 12.33,
+    "words": "tag.",
+    "n_words": 1
+   },
+   {
+    "first": 515,
+    "last": 606,
+    "seconds": 3.07,
+    "t0": 17.13,
+    "words": "meanings of the words? Look",
+    "n_words": 5
+   },
+   {
+    "first": 959,
+    "last": 1000,
+    "seconds": 1.4,
+    "t0": 31.93,
+    "words": "Did we just discover something",
+    "n_words": 5
+   },
+   {
+    "first": 1002,
+    "last": 1037,
+    "seconds": 1.2,
+    "t0": 33.37,
+    "words": "about canoes?",
+    "n_words": 2
+   },
+   {
+    "first": 1039,
+    "last": 1079,
+    "seconds": 1.37,
+    "t0": 34.6,
+    "words": "",
+    "n_words": 0
+   },
+   {
+    "first": 1702,
+    "last": 1750,
+    "seconds": 1.63,
+    "t0": 56.7,
+    "words": "a galleon also brings to mind",
+    "n_words": 6
+   },
+   {
+    "first": 1826,
+    "last": 1887,
+    "seconds": 2.07,
+    "t0": 60.83,
+    "words": "you move it to show that?",
+    "n_words": 6
+   },
+   {
+    "first": 1965,
+    "last": 2000,
+    "seconds": 1.2,
+    "t0": 65.47,
+    "words": "number gets smaller.",
+    "n_words": 3
+   },
+   {
+    "first": 2045,
+    "last": 2076,
+    "seconds": 1.07,
+    "t0": 68.13,
+    "words": "Both moves",
+    "n_words": 2
+   },
+   {
+    "first": 2129,
+    "last": 2172,
+    "seconds": 1.47,
+    "t0": 70.93,
+    "words": "So",
+    "n_words": 1
+   },
+   {
+    "first": 2202,
+    "last": 2245,
+    "seconds": 1.47,
+    "t0": 73.37,
+    "words": "identify a word.",
+    "n_words": 3
+   },
+   {
+    "first": 2286,
+    "last": 2321,
+    "seconds": 1.2,
+    "t0": 76.17,
+    "words": "by one property,",
+    "n_words": 3
+   },
+   {
+    "first": 2513,
+    "last": 2589,
+    "seconds": 2.57,
+    "t0": 83.73,
+    "words": "all words. What could we add to represent",
+    "n_words": 8
+   },
+   {
+    "first": 2621,
+    "last": 2713,
+    "seconds": 3.1,
+    "t0": 87.33,
+    "words": "era independently?",
+    "n_words": 2
+   }
+  ],
+  "busy": [
+   {
+    "first": 41,
+    "last": 67,
+    "seconds": 0.9,
+    "max_concurrent": 4,
+    "labels": [
+     "B009 | Traced baseline",
+     "ID card canoe (flight + bounces)",
+     "Line | Datum",
+     "Printed number | 2",
+     "Registration | 2",
+     "Registration | 4",
+     "Registration | 8"
+    ],
+    "words": "Say canoe"
+   },
+   {
+    "first": 357,
+    "last": 357,
+    "seconds": 0.03,
+    "max_concurrent": 3,
+    "labels": [
+     "B011 | Fit the eye",
+     "Counter 4 to yacht label (C6)",
+     "Name tag | brass eye"
+    ],
+    "words": ""
+   },
+   {
+    "first": 619,
+    "last": 623,
+    "seconds": 0.17,
+    "max_concurrent": 3,
+    "labels": [
+     "B013 | First span",
+     "Number | warm focus 4",
+     "Number | warm focus 8"
+    ],
+    "words": "and"
+   },
+   {
+    "first": 628,
+    "last": 633,
+    "seconds": 0.2,
+    "max_concurrent": 3,
+    "labels": [
+     "B013 | First span",
+     "B013 | Hinge",
+     "Number | warm focus 8"
+    ],
+    "words": ""
+   },
+   {
+    "first": 655,
+    "last": 671,
+    "seconds": 0.57,
+    "max_concurrent": 4,
+    "labels": [
+     "B013 | Keeper",
+     "B013 | Second span",
+     "B013 | Twice",
+     "Number | warm focus 4",
+     "Number | warm focus 8"
+    ],
+    "words": "Eight is twice"
+   },
+   {
+    "first": 751,
+    "last": 756,
+    "seconds": 0.2,
+    "max_concurrent": 3,
+    "labels": [
+     "B013 | Twice",
+     "Trade card galleon (flight + bounces)",
+     "Trade card yacht (flight + bounces)"
+    ],
+    "words": ""
+   },
+   {
+    "first": 1539,
+    "last": 1542,
+    "seconds": 0.13,
+    "max_concurrent": 3,
+    "labels": [
+     "B016 | Stop 1",
+     "Size card canoe (flight + bounces)",
+     "Size card yacht (flight + bounces)"
+    ],
+    "words": "put"
+   },
+   {
+    "first": 1549,
+    "last": 1552,
+    "seconds": 0.13,
+    "max_concurrent": 3,
+    "labels": [
+     "B016 | Stop 2",
+     "Size card canoe (flight + bounces)",
+     "Size card yacht (flight + bounces)"
+    ],
+    "words": ""
+   },
+   {
+    "first": 1561,
+    "last": 1562,
+    "seconds": 0.07,
+    "max_concurrent": 3,
+    "labels": [
+     "B016 | Stop 2",
+     "Size card galleon (flight + bounces)",
+     "Size card yacht (flight + bounces)"
+    ],
+    "words": "vessels"
+   },
+   {
+    "first": 1568,
+    "last": 1581,
+    "seconds": 0.47,
+    "max_concurrent": 3,
+    "labels": [
+     "B016 | Qualitative size",
+     "B016 | Stop 3",
+     "Size card galleon (flight + bounces)",
+     "Size card yacht (flight + bounces)"
+    ],
+    "words": "in order"
+   },
+   {
+    "first": 1923,
+    "last": 1930,
+    "seconds": 0.27,
+    "max_concurrent": 3,
+    "labels": [
+     "B016 | Stop 3",
+     "B017 | Direction left",
+     "B017 | Era ticket",
+     "Rank | galleon",
+     "Size | smaller"
+    ],
+    "words": "it left"
+   },
+   {
+    "first": 1961,
+    "last": 1964,
+    "seconds": 0.13,
+    "max_concurrent": 3,
+    "labels": [
+     "B016 | Stop 3",
+     "B017 | Direction left",
+     "B017 | Era ticket",
+     "B018 | Witness 1",
+     "Rank | galleon"
+    ],
+    "words": ""
+   },
+   {
+    "first": 2006,
+    "last": 2015,
+    "seconds": 0.33,
+    "max_concurrent": 3,
+    "labels": [
+     "B016 | Stop 3",
+     "B017 | Direction right",
+     "B017 | Era ticket",
+     "Rank | galleon",
+     "Size | larger"
+    ],
+    "words": "it right"
+   },
+   {
+    "first": 2042,
+    "last": 2044,
+    "seconds": 0.1,
+    "max_concurrent": 3,
+    "labels": [
+     "B016 | Stop 3",
+     "B017 | Direction right",
+     "B017 | Era ticket",
+     "B018 | Witness 2",
+     "Rank | galleon"
+    ],
+    "words": ""
+   },
+   {
+    "first": 2126,
+    "last": 2137,
+    "seconds": 0.4,
+    "max_concurrent": 4,
+    "labels": [
+     "B017 | Direction left",
+     "B017 | Direction right",
+     "B018 | Carriage jaw",
+     "B018 | Witness 1",
+     "B018 | Witness 2"
+    ],
+    "words": ""
+   },
+   {
+    "first": 2189,
+    "last": 2195,
+    "seconds": 0.23,
+    "max_concurrent": 4,
+    "labels": [
+     "B019 | Four",
+     "Name tag | brass eye",
+     "Name tag | linen loop",
+     "Recognition | glint"
+    ],
+    "words": ""
+   },
+   {
+    "first": 2262,
+    "last": 2262,
+    "seconds": 0.03,
+    "max_concurrent": 3,
+    "labels": [
+     "B016 | Stop 1",
+     "B016 | Stop 2",
+     "B016 | Stop 3",
+     "B019 | Order key 1",
+     "X6 recall tag shrink"
+    ],
+    "words": ""
+   },
+   {
+    "first": 2266,
+    "last": 2278,
+    "seconds": 0.43,
+    "max_concurrent": 4,
+    "labels": [
+     "B016 | Stop 1",
+     "B016 | Stop 2",
+     "B016 | Stop 3",
+     "B019 | Order key 1",
+     "B019 | Order key 2",
+     "B019 | Order key 3"
+    ],
+    "words": "assign the numbers"
+   }
+  ],
+  "emphasis": [
+   {
+    "beat": "B009",
+    "word": "canoe",
+    "key": "canoe",
+    "frame": 57,
+    "t": 1.87,
+    "status": "on_time",
+    "matched": "ID card canoe (flight + bounces)",
+    "onset_offset_f": -16,
+    "nearby": [
+     "B009 | Traced baseline",
+     "ID card canoe (flight + bounces)",
+     "Line | Datum",
+     "Printed number | 2",
+     "Registration | 2",
+     "Registration | 4",
+     "Registration | 8"
+    ],
+    "s_since_same_thing_emphasised": null,
+    "pixel_change_in_window": 5.054
+   },
+   {
+    "beat": "B009",
+    "word": "two,",
+    "key": "two",
+    "frame": 72,
+    "t": 2.37,
+    "status": "on_time",
+    "matched": "Printed number | 2",
+    "onset_offset_f": -8,
+    "nearby": [
+     "ID card canoe (flight + bounces)",
+     "ID card yacht (flight + bounces)",
+     "Line | Datum",
+     "Printed number | 2",
+     "Registration | 2",
+     "Registration | 4",
+     "Registration | 8"
+    ],
+    "s_since_same_thing_emphasised": null,
+    "pixel_change_in_window": 1.887
+   },
+   {
+    "beat": "B009",
+    "word": "yacht",
+    "key": "yacht",
+    "frame": 92,
+    "t": 3.03,
+    "status": "on_time",
+    "matched": "ID card yacht (flight + bounces)",
+    "onset_offset_f": -16,
+    "nearby": [
+     "ID card yacht (flight + bounces)",
+     "Line | Datum",
+     "Printed number | 2",
+     "Printed number | 4"
+    ],
+    "s_since_same_thing_emphasised": null,
+    "pixel_change_in_window": 1.887
+   },
+   {
+    "beat": "B009",
+    "word": "four,",
+    "key": "four",
+    "frame": 104,
+    "t": 3.43,
+    "status": "on_time",
+    "matched": "Printed number | 4",
+    "onset_offset_f": -8,
+    "nearby": [
+     "ID card galleon (flight + bounces)",
+     "ID card yacht (flight + bounces)",
+     "Printed number | 4"
+    ],
+    "s_since_same_thing_emphasised": null,
+    "pixel_change_in_window": 2.665
+   },
+   {
+    "beat": "B009",
+    "word": "galleon",
+    "key": "galleon",
+    "frame": 126,
+    "t": 4.17,
+    "status": "on_time",
+    "matched": "ID card galleon (flight + bounces)",
+    "onset_offset_f": -16,
+    "nearby": [
+     "ID card galleon (flight + bounces)",
+     "Printed number | 4",
+     "Printed number | 8"
+    ],
+    "s_since_same_thing_emphasised": null,
+    "pixel_change_in_window": 2.789
+   },
+   {
+    "beat": "B009",
+    "word": "eight.",
+    "key": "eight",
+    "frame": 144,
+    "t": 4.77,
+    "status": "on_time",
+    "matched": "Printed number | 8",
+    "onset_offset_f": -9,
+    "nearby": [
+     "Printed number | 8"
+    ],
+    "s_since_same_thing_emphasised": null,
+    "pixel_change_in_window": 1.14
+   },
+   {
+    "beat": "B010",
+    "word": "four",
+    "key": "four",
+    "frame": 197,
+    "t": 6.53,
+    "status": "on_time",
+    "matched": "Counter 4 hop + tap-bounce (C5)",
+    "onset_offset_f": -17,
+    "nearby": [
+     "B010 | Carry the four",
+     "Counter 4 hop + tap-bounce (C5)"
+    ],
+    "s_since_same_thing_emphasised": 3.1,
+    "pixel_change_in_window": 0.863
+   },
+   {
+    "beat": "B010",
+    "word": "list,",
+    "key": "list",
+    "frame": 229,
+    "t": 7.6,
+    "status": "on_time",
+    "matched": "B010 | Match the lookup",
+    "onset_offset_f": -1,
+    "nearby": [
+     "B010 | Match the lookup"
+    ],
+    "s_since_same_thing_emphasised": null,
+    "pixel_change_in_window": 0.018
+   },
+   {
+    "beat": "B010",
+    "word": "yacht.",
+    "key": "yacht",
+    "frame": 281,
+    "t": 9.33,
+    "status": "generic_motion",
+    "matched": null,
+    "onset_offset_f": null,
+    "nearby": [
+     "B010 | Match the lookup",
+     "Recognition | glint"
+    ],
+    "s_since_same_thing_emphasised": 6.3,
+    "pixel_change_in_window": 0.958
+   },
+   {
+    "beat": "B011",
+    "word": "tag.",
+    "key": "tag",
+    "frame": 373,
+    "t": 12.4,
+    "status": "on_time",
+    "matched": "Name tag | linen loop",
+    "onset_offset_f": -12,
+    "nearby": [
+     "B011 | Fit the eye",
+     "Name tag | brass eye",
+     "Name tag | linen loop"
+    ],
+    "s_since_same_thing_emphasised": null,
+    "pixel_change_in_window": 0.199
+   },
+   {
+    "beat": "B013",
+    "word": "four",
+    "key": "four",
+    "frame": 612,
+    "t": 20.37,
+    "status": "on_time",
+    "matched": "Number | warm focus 4",
+    "onset_offset_f": -9,
+    "nearby": [
+     "B013 | First span",
+     "Number | warm focus 4",
+     "Number | warm focus 8"
+    ],
+    "s_since_same_thing_emphasised": 13.83,
+    "pixel_change_in_window": 0.171
+   },
+   {
+    "beat": "B013",
+    "word": "eight.",
+    "key": "eight",
+    "frame": 627,
+    "t": 20.87,
+    "status": "on_time",
+    "matched": "Number | warm focus 8",
+    "onset_offset_f": -8,
+    "nearby": [
+     "B013 | First span",
+     "B013 | Hinge",
+     "B013 | Second span",
+     "Number | warm focus 4",
+     "Number | warm focus 8"
+    ],
+    "s_since_same_thing_emphasised": 16.1,
+    "pixel_change_in_window": 0.171
+   },
+   {
+    "beat": "B013",
+    "word": "Eight",
+    "key": "eight",
+    "frame": 655,
+    "t": 21.8,
+    "status": "on_time",
+    "matched": "Number | warm focus 8",
+    "onset_offset_f": -4,
+    "nearby": [
+     "B013 | Hinge",
+     "B013 | Keeper",
+     "B013 | Second span",
+     "B013 | Twice",
+     "Number | warm focus 4",
+     "Number | warm focus 8"
+    ],
+    "s_since_same_thing_emphasised": 0.93,
+    "pixel_change_in_window": 0.674
+   },
+   {
+    "beat": "B013",
+    "word": "twice",
+    "key": "twice",
+    "frame": 666,
+    "t": 22.17,
+    "status": "on_time",
+    "matched": "B013 | Twice",
+    "onset_offset_f": -11,
+    "nearby": [
+     "B013 | Keeper",
+     "B013 | Second span",
+     "B013 | Twice",
+     "Number | warm focus 4",
+     "Number | warm focus 8"
+    ],
+    "s_since_same_thing_emphasised": null,
+    "pixel_change_in_window": 0.674
+   },
+   {
+    "beat": "B013",
+    "word": "four.",
+    "key": "four",
+    "frame": 676,
+    "t": 22.5,
+    "status": "on_time",
+    "matched": "Number | warm focus 4",
+    "onset_offset_f": -7,
+    "nearby": [
+     "B013 | Keeper",
+     "B013 | Twice",
+     "Number | warm focus 4",
+     "Number | warm focus 8"
+    ],
+    "s_since_same_thing_emphasised": 2.13,
+    "pixel_change_in_window": 0.674
+   },
+   {
+    "beat": "B013",
+    "word": "galleon",
+    "key": "galleon",
+    "frame": 737,
+    "t": 24.53,
+    "status": "on_time",
+    "matched": "Trade card galleon (flight + bounces)",
+    "onset_offset_f": -16,
+    "nearby": [
+     "B013 | Twice",
+     "Trade card galleon (flight + bounces)",
+     "Trade card yacht (flight + bounces)"
+    ],
+    "s_since_same_thing_emphasised": 20.37,
+    "pixel_change_in_window": 2.455
+   },
+   {
+    "beat": "B013",
+    "word": "twice",
+    "key": "twice",
+    "frame": 759,
+    "t": 25.27,
+    "status": "on_time",
+    "matched": "B013 | Twice",
+    "onset_offset_f": -9,
+    "nearby": [
+     "B013 | Twice",
+     "Trade card yacht (flight + bounces)"
+    ],
+    "s_since_same_thing_emphasised": 3.1,
+    "pixel_change_in_window": 2.625
+   },
+   {
+    "beat": "B013",
+    "word": "yacht?",
+    "key": "yacht",
+    "frame": 767,
+    "t": 25.53,
+    "status": "on_time",
+    "matched": "Trade card yacht (flight + bounces)",
+    "onset_offset_f": -16,
+    "nearby": [
+     "B013 | Twice",
+     "Trade card yacht (flight + bounces)"
+    ],
+    "s_since_same_thing_emphasised": 22.5,
+    "pixel_change_in_window": 2.625
+   },
+   {
+    "beat": "B014",
+    "word": "labels.",
+    "key": "labels",
+    "frame": 876,
+    "t": 29.17,
+    "status": "on_time",
+    "matched": "B013 | Card galleon",
+    "onset_offset_f": -27,
+    "nearby": [
+     "B013 | Card galleon",
+     "Trade | galleon plaque"
+    ],
+    "s_since_same_thing_emphasised": null,
+    "pixel_change_in_window": 1.174
+   },
+   {
+    "beat": "B014",
+    "word": "canoe",
+    "key": "canoe",
+    "frame": 913,
+    "t": 30.4,
+    "status": "generic_motion",
+    "matched": null,
+    "onset_offset_f": null,
+    "nearby": [
+     "B013 | Twice",
+     "Recognition | glint"
+    ],
+    "s_since_same_thing_emphasised": 28.53,
+    "pixel_change_in_window": 1.027
+   },
+   {
+    "beat": "B014",
+    "word": "twice",
+    "key": "twice",
+    "frame": 932,
+    "t": 31.03,
+    "status": "on_time",
+    "matched": "B013 | Twice",
+    "onset_offset_f": -9,
+    "nearby": [
+     "B013 | Twice",
+     "Recognition | glint"
+    ],
+    "s_since_same_thing_emphasised": 5.77,
+    "pixel_change_in_window": 0.064
+   },
+   {
+    "beat": "B014",
+    "word": "yacht.",
+    "key": "yacht",
+    "frame": 950,
+    "t": 31.63,
+    "status": "generic_motion",
+    "matched": null,
+    "onset_offset_f": null,
+    "nearby": [
+     "B013 | Twice",
+     "Recognition | glint"
+    ],
+    "s_since_same_thing_emphasised": 6.1,
+    "pixel_change_in_window": 0.181
+   },
+   {
+    "beat": "B014",
+    "word": "canoes?",
+    "key": "canoe",
+    "frame": 1018,
+    "t": 33.9,
+    "status": "none",
+    "matched": null,
+    "onset_offset_f": null,
+    "nearby": [],
+    "s_since_same_thing_emphasised": 32.03,
+    "pixel_change_in_window": 0.0
+   },
+   {
+    "beat": "B015",
+    "word": "twice",
+    "key": "twice",
+    "frame": 1109,
+    "t": 36.93,
+    "status": "on_time",
+    "matched": "B013 | Twice",
+    "onset_offset_f": -9,
+    "nearby": [
+     "B013 | Twice",
+     "B015 | Composing tip",
+     "B015 | anything plaque",
+     "X2 trade card canoe shrink"
+    ],
+    "s_since_same_thing_emphasised": 5.9,
+    "pixel_change_in_window": 0.372
+   },
+   {
+    "beat": "B015",
+    "word": "yacht's",
+    "key": "yacht",
+    "frame": 1119,
+    "t": 37.27,
+    "status": "generic_motion",
+    "matched": null,
+    "onset_offset_f": null,
+    "nearby": [
+     "B013 | Twice",
+     "B015 | Composing tip",
+     "B015 | anything plaque",
+     "X2 trade card canoe shrink"
+    ],
+    "s_since_same_thing_emphasised": 11.73,
+    "pixel_change_in_window": 0.667
+   },
+   {
+    "beat": "B015",
+    "word": "eight.",
+    "key": "eight",
+    "frame": 1171,
+    "t": 39.0,
+    "status": "generic_motion",
+    "matched": null,
+    "onset_offset_f": null,
+    "nearby": [
+     "B015 | Composing tip"
+    ],
+    "s_since_same_thing_emphasised": 17.2,
+    "pixel_change_in_window": 0.398
+   },
+   {
+    "beat": "B015",
+    "word": "\"twice\"",
+    "key": "twice",
+    "frame": 1213,
+    "t": 40.4,
+    "status": "on_time",
+    "matched": "B015 | 4 to 8",
+    "onset_offset_f": -3,
+    "nearby": [
+     "B013 | Twice",
+     "B015 | 4 to 8"
+    ],
+    "s_since_same_thing_emphasised": 3.47,
+    "pixel_change_in_window": 0.069
+   },
+   {
+    "beat": "B016",
+    "word": "order",
+    "key": "order",
+    "frame": 1579,
+    "t": 52.6,
+    "status": "on_time",
+    "matched": "B016 | Qualitative size",
+    "onset_offset_f": -4,
+    "nearby": [
+     "B016 | Qualitative size",
+     "B016 | Stop 2",
+     "B016 | Stop 3",
+     "Size card galleon (flight + bounces)"
+    ],
+    "s_since_same_thing_emphasised": null,
+    "pixel_change_in_window": 2.996
+   },
+   {
+    "beat": "B016",
+    "word": "size.",
+    "key": "size",
+    "frame": 1592,
+    "t": 53.03,
+    "status": "on_time",
+    "matched": "B016 | Qualitative size",
+    "onset_offset_f": -17,
+    "nearby": [
+     "B016 | Qualitative size",
+     "B016 | Stop 3",
+     "Size card galleon (flight + bounces)"
+    ],
+    "s_since_same_thing_emphasised": null,
+    "pixel_change_in_window": 1.397
+   },
+   {
+    "beat": "B016",
+    "word": "right",
+    "key": "right",
+    "frame": 1635,
+    "t": 54.47,
+    "status": "on_time",
+    "matched": "B016 | Right means larger",
+    "onset_offset_f": -22,
+    "nearby": [
+     "B016 | Growing head",
+     "B016 | Right means larger",
+     "B016 | Rising length"
+    ],
+    "s_since_same_thing_emphasised": null,
+    "pixel_change_in_window": 0.204
+   },
+   {
+    "beat": "B016",
+    "word": "larger.",
+    "key": "larger",
+    "frame": 1655,
+    "t": 55.13,
+    "status": "on_time",
+    "matched": "B016 | Growing head",
+    "onset_offset_f": -34,
+    "nearby": [],
+    "s_since_same_thing_emphasised": null,
+    "pixel_change_in_window": 0.204
+   },
+   {
+    "beat": "B017",
+    "word": "galleon",
+    "key": "galleon",
+    "frame": 1713,
+    "t": 57.07,
+    "status": "generic_motion",
+    "matched": null,
+    "onset_offset_f": null,
+    "nearby": [
+     "Focus ring",
+     "Porcelain pin",
+     "Rose | point"
+    ],
+    "s_since_same_thing_emphasised": 32.53,
+    "pixel_change_in_window": 0.153
+   },
+   {
+    "beat": "B017",
+    "word": "era.",
+    "key": "era",
+    "frame": 1767,
+    "t": 58.87,
+    "status": "on_time",
+    "matched": "Era ticket c. 1600 (flight + bounces)",
+    "onset_offset_f": -16,
+    "nearby": [
+     "Era ticket c. 1600 (flight + bounces)"
+    ],
+    "s_since_same_thing_emphasised": null,
+    "pixel_change_in_window": 1.089
+   },
+   {
+    "beat": "B017",
+    "word": "size",
+    "key": "size",
+    "frame": 1807,
+    "t": 60.2,
+    "status": "generic_motion",
+    "matched": null,
+    "onset_offset_f": null,
+    "nearby": [
+     "B017 | Follow the groove"
+    ],
+    "s_since_same_thing_emphasised": 7.17,
+    "pixel_change_in_window": 0.173
+   },
+   {
+    "beat": "B018",
+    "word": "left",
+    "key": "left",
+    "frame": 1930,
+    "t": 64.3,
+    "status": "on_time",
+    "matched": "B017 | Era ticket",
+    "onset_offset_f": -13,
+    "nearby": [
+     "B016 | Stop 3",
+     "B017 | Direction left",
+     "B017 | Era ticket",
+     "B018 | Carriage jaw",
+     "Rank | galleon",
+     "Size | smaller"
+    ],
+    "s_since_same_thing_emphasised": null,
+    "pixel_change_in_window": 0.665
+   },
+   {
+    "beat": "B018",
+    "word": "size",
+    "key": "size",
+    "frame": 1958,
+    "t": 65.23,
+    "status": "generic_motion",
+    "matched": null,
+    "onset_offset_f": null,
+    "nearby": [
+     "B017 | Direction left",
+     "B018 | Witness 1"
+    ],
+    "s_since_same_thing_emphasised": 12.2,
+    "pixel_change_in_window": 0.635
+   },
+   {
+    "beat": "B018",
+    "word": "smaller.",
+    "key": "smaller",
+    "frame": 1979,
+    "t": 65.93,
+    "status": "on_time",
+    "matched": "Size | smaller",
+    "onset_offset_f": 10,
+    "nearby": [
+     "B017 | Direction left",
+     "B018 | Witness 1",
+     "Size | smaller"
+    ],
+    "s_since_same_thing_emphasised": null,
+    "pixel_change_in_window": 0.01
+   },
+   {
+    "beat": "B018",
+    "word": "right",
+    "key": "right",
+    "frame": 2012,
+    "t": 67.03,
+    "status": "on_time",
+    "matched": "B017 | Era ticket",
+    "onset_offset_f": -10,
+    "nearby": [
+     "B016 | Stop 3",
+     "B017 | Direction right",
+     "B017 | Era ticket",
+     "Rank | galleon",
+     "Size | larger",
+     "Size | smaller"
+    ],
+    "s_since_same_thing_emphasised": 12.57,
+    "pixel_change_in_window": 0.919
+   },
+   {
+    "beat": "B018",
+    "word": "larger.",
+    "key": "larger",
+    "frame": 2038,
+    "t": 67.9,
+    "status": "generic_motion",
+    "matched": null,
+    "onset_offset_f": null,
+    "nearby": [
+     "B017 | Direction right",
+     "B018 | Witness 2"
+    ],
+    "s_since_same_thing_emphasised": 12.77,
+    "pixel_change_in_window": 0.919
+   },
+   {
+    "beat": "B018",
+    "word": "size.",
+    "key": "size",
+    "frame": 2122,
+    "t": 70.7,
+    "status": "generic_motion",
+    "matched": null,
+    "onset_offset_f": null,
+    "nearby": [
+     "B017 | Direction left",
+     "B017 | Direction right",
+     "B018 | Carriage jaw",
+     "B018 | Witness 1",
+     "B018 | Witness 2"
+    ],
+    "s_since_same_thing_emphasised": 17.67,
+    "pixel_change_in_window": 0.231
+   },
+   {
+    "beat": "B019",
+    "word": "order",
+    "key": "order",
+    "frame": 2350,
+    "t": 78.3,
+    "status": "generic_motion",
+    "matched": null,
+    "onset_offset_f": null,
+    "nearby": [
+     "B019 | Read 1",
+     "B019 | Read 2"
+    ],
+    "s_since_same_thing_emphasised": 25.7,
+    "pixel_change_in_window": 0.195
+   },
+   {
+    "beat": "B020",
+    "word": "map",
+    "key": "map",
+    "frame": 2490,
+    "t": 82.97,
+    "status": "generic_motion",
+    "matched": null,
+    "onset_offset_f": null,
+    "nearby": [
+     "B020 | Other words",
+     "Folio | key",
+     "Folio | oak"
+    ],
+    "s_since_same_thing_emphasised": null,
+    "pixel_change_in_window": 0.549
+   },
+   {
+    "beat": "B020",
+    "word": "galleon's",
+    "key": "galleon",
+    "frame": 2598,
+    "t": 86.57,
+    "status": "generic_motion",
+    "matched": null,
+    "onset_offset_f": null,
+    "nearby": [
+     "B020 | Era bookmark",
+     "B020 | Keep size"
+    ],
+    "s_since_same_thing_emphasised": 62.03,
+    "pixel_change_in_window": 0.13
+   },
+   {
+    "beat": "B020",
+    "word": "size",
+    "key": "size",
+    "frame": 2608,
+    "t": 86.9,
+    "status": "on_time",
+    "matched": "B020 | Keep size",
+    "onset_offset_f": -24,
+    "nearby": [
+     "B020 | Era bookmark",
+     "B020 | Keep size"
+    ],
+    "s_since_same_thing_emphasised": 33.87,
+    "pixel_change_in_window": 0.13
+   },
+   {
+    "beat": "B020",
+    "word": "era",
+    "key": "era",
+    "frame": 2629,
+    "t": 87.6,
+    "status": "on_time",
+    "matched": "B020 | Era bookmark",
+    "onset_offset_f": -19,
+    "nearby": [
+     "B020 | Era bookmark"
+    ],
+    "s_since_same_thing_emphasised": 28.73,
+    "pixel_change_in_window": 0.021
+   },
+   {
+    "beat": "B021",
+    "word": "right.",
+    "key": "right",
+    "frame": 2729,
+    "t": 90.93,
+    "status": "generic_motion",
+    "matched": null,
+    "onset_offset_f": null,
+    "nearby": [
+     "B021 | first coordinate"
+    ],
+    "s_since_same_thing_emphasised": 23.9,
+    "pixel_change_in_window": 0.174
+   }
+  ],
+  "onset_frames": [
+   39,
+   47,
+   58,
+   76,
+   96,
+   110,
+   135,
+   175,
+   228,
+   268,
+   274,
+   292,
+   341,
+   347,
+   357,
+   430,
+   465,
+   482,
+   499,
+   603,
+   610,
+   619,
+   628,
+   641,
+   651,
+   669,
+   721,
+   750,
+   806,
+   817,
+   849,
+   912,
+   923,
+   936,
+   1088,
+   1100,
+   1109,
+   1172,
+   1204,
+   1210,
+   1282,
+   1308,
+   1419,
+   1453,
+   1517,
+   1529,
+   1539,
+   1549,
+   1561,
+   1568,
+   1575,
+   1613,
+   1621,
+   1681,
+   1727,
+   1751,
+   1797,
+   1826,
+   1902,
+   1915,
+   1923,
+   1951,
+   1961,
+   1989,
+   2000,
+   2031,
+   2042,
+   2056,
+   2076,
+   2120,
+   2168,
+   2184,
+   2208,
+   2248,
+   2258,
+   2316,
+   2337,
+   2362,
+   2387,
+   2442,
+   2474,
+   2584,
+   2610,
+   2709
+  ],
+  "events": [
+   {
+    "label": "Camera | Wide \u2192 Tray",
+    "kind": "camera",
+    "a": 1,
+    "b": 59,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "B009 | Traced baseline",
+    "kind": "enter",
+    "a": 39,
+    "b": 62,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "Line | Datum",
+    "kind": "enter",
+    "a": 40,
+    "b": 46,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "ID card canoe (flight + bounces)",
+    "kind": "enter+move",
+    "a": 41,
+    "b": 76,
+    "src": "changes-log C1-C4, C9"
+   },
+   {
+    "label": "Registration | 2",
+    "kind": "enter",
+    "a": 47,
+    "b": 54,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "Registration | 4",
+    "kind": "enter",
+    "a": 51,
+    "b": 58,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "Registration | 8",
+    "kind": "enter",
+    "a": 58,
+    "b": 65,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "Line | Datum",
+    "kind": "enter",
+    "a": 61,
+    "b": 67,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "Printed number | 2",
+    "kind": "enter",
+    "a": 64,
+    "b": 74,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "ID card yacht (flight + bounces)",
+    "kind": "enter+move",
+    "a": 76,
+    "b": 111,
+    "src": "changes-log C1-C4, C9"
+   },
+   {
+    "label": "Printed number | 4",
+    "kind": "enter",
+    "a": 96,
+    "b": 106,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "ID card galleon (flight + bounces)",
+    "kind": "enter+move",
+    "a": 110,
+    "b": 145,
+    "src": "changes-log C1-C4, C9"
+   },
+   {
+    "label": "Printed number | 8",
+    "kind": "enter",
+    "a": 135,
+    "b": 145,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "B010 | Carry the four",
+    "kind": "move+enter",
+    "a": 175,
+    "b": 196,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "Counter 4 hop + tap-bounce (C5)",
+    "kind": "enter+move",
+    "a": 180,
+    "b": 217,
+    "src": "changes-log C5"
+   },
+   {
+    "label": "B010 | Match the lookup",
+    "kind": "enter/exit",
+    "a": 228,
+    "b": 239,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "Recognition | glint",
+    "kind": "enter/exit",
+    "a": 268,
+    "b": 279,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "B010 | Match the lookup",
+    "kind": "enter/exit",
+    "a": 274,
+    "b": 287,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "Recognition | glint",
+    "kind": "enter/exit",
+    "a": 292,
+    "b": 301,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "Counter 4 to yacht label (C6)",
+    "kind": "move",
+    "a": 341,
+    "b": 357,
+    "src": "changes-log C6"
+   },
+   {
+    "label": "B011 | Fit the eye",
+    "kind": "enter",
+    "a": 347,
+    "b": 358,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "Name tag | brass eye",
+    "kind": "enter",
+    "a": 357,
+    "b": 365,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "Name tag | linen loop",
+    "kind": "enter",
+    "a": 361,
+    "b": 373,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "X1 ID cards/counter/name tag shrink",
+    "kind": "exit",
+    "a": 430,
+    "b": 444,
+    "src": "changes-log C11"
+   },
+   {
+    "label": "Number | warm focus 2",
+    "kind": "enter/exit",
+    "a": 465,
+    "b": 485,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "Number | warm focus 4",
+    "kind": "enter/exit",
+    "a": 482,
+    "b": 502,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "Number | warm focus 8",
+    "kind": "enter/exit",
+    "a": 499,
+    "b": 519,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "Number | warm focus 4",
+    "kind": "enter/exit",
+    "a": 603,
+    "b": 623,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "B013 | First span",
+    "kind": "enter+move",
+    "a": 610,
+    "b": 633,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "Number | warm focus 8",
+    "kind": "enter/exit",
+    "a": 619,
+    "b": 639,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "B013 | Hinge",
+    "kind": "enter",
+    "a": 628,
+    "b": 635,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "B013 | Second span",
+    "kind": "enter",
+    "a": 641,
+    "b": 670,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "Number | warm focus 8",
+    "kind": "enter/exit",
+    "a": 651,
+    "b": 671,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "B013 | Twice",
+    "kind": "enter",
+    "a": 655,
+    "b": 677,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "B013 | Keeper",
+    "kind": "enter",
+    "a": 656,
+    "b": 665,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "Number | warm focus 4",
+    "kind": "enter/exit",
+    "a": 669,
+    "b": 689,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "Trade card galleon (flight + bounces)",
+    "kind": "enter+move",
+    "a": 721,
+    "b": 756,
+    "src": "changes-log C1-C4, C9"
+   },
+   {
+    "label": "B013 | Twice",
+    "kind": "enter",
+    "a": 750,
+    "b": 769,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "Trade card yacht (flight + bounces)",
+    "kind": "enter+move",
+    "a": 751,
+    "b": 786,
+    "src": "changes-log C1-C4, C9"
+   },
+   {
+    "label": "Trade card canoe (flight + bounces)",
+    "kind": "enter+move",
+    "a": 806,
+    "b": 841,
+    "src": "changes-log C1-C4, C9"
+   },
+   {
+    "label": "B013 | Card canoe",
+    "kind": "exit+move",
+    "a": 817,
+    "b": 900,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "B013 | Card galleon",
+    "kind": "move+emphasis",
+    "a": 849,
+    "b": 908,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "Trade | galleon plaque",
+    "kind": "emphasis+move",
+    "a": 849,
+    "b": 908,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "Recognition | glint",
+    "kind": "enter/exit",
+    "a": 912,
+    "b": 923,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "B013 | Twice",
+    "kind": "enter",
+    "a": 923,
+    "b": 942,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "Recognition | glint",
+    "kind": "enter/exit",
+    "a": 936,
+    "b": 945,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "X2 trade card canoe shrink",
+    "kind": "exit",
+    "a": 1088,
+    "b": 1102,
+    "src": "changes-log C11"
+   },
+   {
+    "label": "B013 | Twice",
+    "kind": "enter",
+    "a": 1100,
+    "b": 1119,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "B015 | Composing tip",
+    "kind": "move+enter/exit",
+    "a": 1109,
+    "b": 1156,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "B015 | anything plaque",
+    "kind": "move+enter",
+    "a": 1109,
+    "b": 1156,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "B015 | Composing tip",
+    "kind": "move+enter/exit",
+    "a": 1172,
+    "b": 1196,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "B013 | Twice",
+    "kind": "enter",
+    "a": 1204,
+    "b": 1223,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "B015 | 4 to 8",
+    "kind": "enter",
+    "a": 1210,
+    "b": 1237,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "X3 trade cards + anything plaque shrink",
+    "kind": "exit",
+    "a": 1282,
+    "b": 1296,
+    "src": "changes-log C11"
+   },
+   {
+    "label": "B015 | Specular",
+    "kind": "move+enter/exit",
+    "a": 1308,
+    "b": 1394,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "X4 folding rule + 4 to 8 shrink",
+    "kind": "exit",
+    "a": 1419,
+    "b": 1433,
+    "src": "changes-log C11"
+   },
+   {
+    "label": "B016 | Walnut cover",
+    "kind": "move",
+    "a": 1453,
+    "b": 1510,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "Porcelain pin",
+    "kind": "fade",
+    "a": 1453,
+    "b": 1468,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "Screw | slot",
+    "kind": "fade",
+    "a": 1453,
+    "b": 1468,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "Veneer | flame",
+    "kind": "fade",
+    "a": 1453,
+    "b": 1468,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "Walnut | honey face",
+    "kind": "fade",
+    "a": 1453,
+    "b": 1468,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "Walnut | inset rail",
+    "kind": "fade",
+    "a": 1453,
+    "b": 1468,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "Walnut | return",
+    "kind": "fade",
+    "a": 1453,
+    "b": 1468,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "Walnut | roll",
+    "kind": "fade",
+    "a": 1453,
+    "b": 1468,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "Walnut | stringing",
+    "kind": "fade",
+    "a": 1453,
+    "b": 1468,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "Size card canoe (flight + bounces)",
+    "kind": "enter+move",
+    "a": 1517,
+    "b": 1552,
+    "src": "changes-log C1-C4, C9"
+   },
+   {
+    "label": "B016 | Stop 1",
+    "kind": "enter/exit",
+    "a": 1529,
+    "b": 1542,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "Size card yacht (flight + bounces)",
+    "kind": "enter+move",
+    "a": 1539,
+    "b": 1574,
+    "src": "changes-log C1-C4, C9"
+   },
+   {
+    "label": "B016 | Stop 2",
+    "kind": "enter/exit",
+    "a": 1549,
+    "b": 1562,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "Size card galleon (flight + bounces)",
+    "kind": "enter+move",
+    "a": 1561,
+    "b": 1596,
+    "src": "changes-log C1-C4, C9"
+   },
+   {
+    "label": "B016 | Stop 3",
+    "kind": "enter/exit",
+    "a": 1568,
+    "b": 1581,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "B016 | Qualitative size",
+    "kind": "enter",
+    "a": 1575,
+    "b": 1594,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "B016 | Right means larger",
+    "kind": "enter",
+    "a": 1613,
+    "b": 1621,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "B016 | Growing head",
+    "kind": "move+emphasis",
+    "a": 1621,
+    "b": 1661,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "B016 | Rising length",
+    "kind": "enter+emphasis",
+    "a": 1621,
+    "b": 1661,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "X5 arrow right means larger shrink",
+    "kind": "exit",
+    "a": 1681,
+    "b": 1695,
+    "src": "changes-log C11"
+   },
+   {
+    "label": "Focus ring",
+    "kind": "fade",
+    "a": 1727,
+    "b": 1752,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "Porcelain pin",
+    "kind": "fade",
+    "a": 1727,
+    "b": 1752,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "Rose | point",
+    "kind": "fade",
+    "a": 1727,
+    "b": 1752,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "Era ticket c. 1600 (flight + bounces)",
+    "kind": "enter+move",
+    "a": 1751,
+    "b": 1786,
+    "src": "changes-log C1-C4, C9"
+   },
+   {
+    "label": "B017 | Follow the groove",
+    "kind": "move+enter/exit",
+    "a": 1797,
+    "b": 1828,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "B017 | Direction left",
+    "kind": "enter/exit",
+    "a": 1826,
+    "b": 1841,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "B017 | Direction right",
+    "kind": "enter/exit",
+    "a": 1826,
+    "b": 1841,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "B018 | Carriage jaw",
+    "kind": "enter/exit",
+    "a": 1902,
+    "b": 1915,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "B017 | Direction left",
+    "kind": "enter/exit",
+    "a": 1915,
+    "b": 1930,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "B016 | Stop 3",
+    "kind": "move",
+    "a": 1917,
+    "b": 1964,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "B017 | Era ticket",
+    "kind": "move",
+    "a": 1917,
+    "b": 1964,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "Rank | galleon",
+    "kind": "move",
+    "a": 1917,
+    "b": 1964,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "Size | smaller",
+    "kind": "emphasis",
+    "a": 1923,
+    "b": 1933,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "B017 | Direction left",
+    "kind": "enter/exit",
+    "a": 1951,
+    "b": 1965,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "B018 | Witness 1",
+    "kind": "enter/exit",
+    "a": 1961,
+    "b": 1972,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "Size | smaller",
+    "kind": "emphasis",
+    "a": 1989,
+    "b": 2000,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "B017 | Direction right",
+    "kind": "enter/exit",
+    "a": 2000,
+    "b": 2015,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "B016 | Stop 3",
+    "kind": "move",
+    "a": 2002,
+    "b": 2044,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "B017 | Era ticket",
+    "kind": "move",
+    "a": 2002,
+    "b": 2044,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "Rank | galleon",
+    "kind": "move",
+    "a": 2002,
+    "b": 2044,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "Size | larger",
+    "kind": "emphasis",
+    "a": 2006,
+    "b": 2016,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "B017 | Direction right",
+    "kind": "enter/exit",
+    "a": 2031,
+    "b": 2045,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "B018 | Witness 2",
+    "kind": "enter/exit",
+    "a": 2042,
+    "b": 2053,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "Size | larger",
+    "kind": "emphasis",
+    "a": 2056,
+    "b": 2067,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "B016 | Stop 3",
+    "kind": "move",
+    "a": 2076,
+    "b": 2118,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "B017 | Era ticket",
+    "kind": "move",
+    "a": 2076,
+    "b": 2118,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "Rank | galleon",
+    "kind": "move",
+    "a": 2076,
+    "b": 2118,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "B018 | Carriage jaw",
+    "kind": "enter/exit",
+    "a": 2120,
+    "b": 2133,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "B018 | Witness 1",
+    "kind": "enter/exit",
+    "a": 2123,
+    "b": 2137,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "B018 | Witness 2",
+    "kind": "enter/exit",
+    "a": 2126,
+    "b": 2140,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "B017 | Direction left",
+    "kind": "enter/exit",
+    "a": 2131,
+    "b": 2145,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "B017 | Direction right",
+    "kind": "enter/exit",
+    "a": 2131,
+    "b": 2145,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "B019 | Four",
+    "kind": "enter+move",
+    "a": 2168,
+    "b": 2193,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "Recognition | glint",
+    "kind": "enter/exit",
+    "a": 2184,
+    "b": 2195,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "Name tag | brass eye",
+    "kind": "enter",
+    "a": 2189,
+    "b": 2197,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "Name tag | linen loop",
+    "kind": "enter",
+    "a": 2193,
+    "b": 2205,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "Recognition | glint",
+    "kind": "enter/exit",
+    "a": 2208,
+    "b": 2217,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "X6 recall tag shrink",
+    "kind": "exit",
+    "a": 2248,
+    "b": 2262,
+    "src": "changes-log C11"
+   },
+   {
+    "label": "B016 | Stop 1",
+    "kind": "enter/exit",
+    "a": 2258,
+    "b": 2271,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "B016 | Stop 2",
+    "kind": "enter/exit",
+    "a": 2258,
+    "b": 2271,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "B016 | Stop 3",
+    "kind": "enter/exit",
+    "a": 2258,
+    "b": 2271,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "B019 | Order key 1",
+    "kind": "enter",
+    "a": 2262,
+    "b": 2278,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "B019 | Order key 2",
+    "kind": "enter",
+    "a": 2266,
+    "b": 2282,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "B019 | Order key 3",
+    "kind": "enter",
+    "a": 2270,
+    "b": 2286,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "B019 | Brass reader",
+    "kind": "enter/exit+move",
+    "a": 2316,
+    "b": 2421,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "B019 | Read 1",
+    "kind": "enter",
+    "a": 2337,
+    "b": 2347,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "B019 | Read 2",
+    "kind": "enter",
+    "a": 2362,
+    "b": 2372,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "B019 | Read 3",
+    "kind": "enter",
+    "a": 2387,
+    "b": 2397,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "X7 qualitative size guide shrink",
+    "kind": "exit",
+    "a": 2442,
+    "b": 2456,
+    "src": "changes-log C11"
+   },
+   {
+    "label": "B020 | Other words",
+    "kind": "enter",
+    "a": 2474,
+    "b": 2485,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "Folio | key",
+    "kind": "move",
+    "a": 2475,
+    "b": 2512,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "Folio | oak",
+    "kind": "move",
+    "a": 2475,
+    "b": 2512,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "B020 | Keep size",
+    "kind": "move+enter",
+    "a": 2584,
+    "b": 2606,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "B020 | Era bookmark",
+    "kind": "enter",
+    "a": 2610,
+    "b": 2634,
+    "src": "unit2-ravi-v1/work/anim.json"
+   },
+   {
+    "label": "B021 | first coordinate",
+    "kind": "enter",
+    "a": 2709,
+    "b": 2726,
+    "src": "unit2-ravi-v1/work/anim.json"
+   }
+  ]
+ },
+ "unit1_range": {
+  "onsets_per_10s_beats": [
+   5.36,
+   12.59
+  ],
+  "longest_still_speaking_s": 3.47,
+  "max_concurrent": 4,
+  "longest_ge3_s": 0.53,
+  "share_frames_ge3": 0.048,
+  "emphasis_on_time": [
+   15,
+   18
+  ],
+  "note": "B009 tail (2.1 s, one beat continuing into Unit 2) excluded from beat range"
+ },
+ "flags": [
+  {
+   "id": "P1",
+   "type": "too_busy",
+   "unit": 2,
+   "beat": "B009",
+   "frames": [
+    41,
+    67
+   ],
+   "t": "0:01.37\u20130:02.23",
+   "words": "Say canoe is",
+   "measure": "0.90 s with 3\u20134 simultaneous motions (Unit 1 longest 0.53 s): canoe ID card flight 41\u201376 over the number-row build (Traced baseline 39\u201362, Line | Datum 40\u201346 and 61\u201367, Registration ticks 47\u201365, Printed number 2 64\u201374)",
+   "verdict": "fix",
+   "fix": "Spec: retime the number-row build (Traced baseline, Line | Datum \u00d72, Registration | 2/4/8) to start on the word \"number\" (f15) with the same durations (shift \u221224 f, ending by f43), so it lands with \"One number for every word\" (temporal contiguity) and is done before the canoe card launches at f41. Keep Printed number 2 at 64\u201374 and every card flight unchanged; narration and music untouched.",
+   "done_when": "pacing.py on the U2 GEN dump: longest >=3-concurrent run in B009 <= 0.53 s, and the row bbox projected through the camera is inside the frame on every frame it moves (camera push 1\u201359). If the row is outside the frame before ~f39, the alternative is to compress the row build into f39\u201350 (same order, shorter) \u2014 the same <= 0.53 s gate applies."
+  },
+  {
+   "id": "P2",
+   "type": "dense_beat",
+   "unit": 2,
+   "beat": "B013",
+   "frames": [
+    606,
+    828
+   ],
+   "t": "0:20.17\u20130:27.60",
+   "words": "Look at four and eight. Eight is twice four. Was there anything in the word galleon that meant twice a yacht?",
+   "measure": "13.45 onsets/10 s (Unit 1 beat max 12.59); longest >=3 run 0.57 s (Unit 1 0.53)",
+   "verdict": "keep",
+   "reason": "Every extra onset is one glow pulse exactly on a spoken number (four f612, eight f627, Eight f655, four f676) plus the spans/hinge/twice/keeper that build the \"twice\" relation as it is said; the trade cards land on \"galleon\" and \"yacht?\". This is signaling + temporal contiguity, not decoration; the 0.04 s excess over Unit 1 is within one frame-step of measurement."
+  },
+  {
+   "id": "P3",
+   "type": "dense_beat",
+   "unit": 2,
+   "beat": "B016",
+   "frames": [
+    1453,
+    1700
+   ],
+   "t": "0:48.40\u20130:56.67",
+   "words": "Suppose we put these three vessels in order by size. Now farther right means larger.",
+   "measure": "13.31 onsets/10 s; longest >=3 run 0.47 s (inside Unit 1)",
+   "verdict": "keep",
+   "reason": "Three size cards fly in on \"these three vessels in order\" one by one (1:1 with the words), then the size guide and the growing arrow on \"right means larger\". Overlap stays inside Unit 1's range."
+  },
+  {
+   "id": "P4",
+   "type": "dense_beat",
+   "unit": 2,
+   "beat": "B018",
+   "frames": [
+    1917,
+    2171
+   ],
+   "t": "1:03.87\u20131:12.37",
+   "words": "Move it left and the size number gets smaller. Move it right and it gets larger. Both moves change what we're saying about size.",
+   "measure": "12.94 onsets/10 s (+0.35 over Unit 1 max); longest >=3 run under 0.4 s",
+   "verdict": "keep",
+   "reason": "Every motion is the move being narrated (galleon slides left/right, direction arrows, witness marks, size labels pulse on \"smaller\"/\"larger\"). Removing any breaks temporal contiguity."
+  },
+  {
+   "id": "P5",
+   "type": "sparse_beat",
+   "unit": 2,
+   "beat": "B014",
+   "frames": [
+    829,
+    1083
+   ],
+   "t": "0:27.60\u20130:36.10",
+   "words": "Watch what happens if we trade two labels. Now a canoe is twice a yacht. Did we just discover something about canoes?",
+   "measure": "4.71 onsets/10 s (Unit 1 beat min 5.36); longest still 1.40 s",
+   "verdict": "keep",
+   "reason": "The label trade is one continuous 2 s swap (f849\u2013908) counted as one onset; \"twice\" tag and glints acknowledge \"canoe is twice a yacht\"; the rest is the researched 1.6 s rhetorical-question pause, which stays quiet by standard. Longest still is inside Unit 1."
+  },
+  {
+   "id": "P6",
+   "type": "sparse_beat",
+   "unit": 2,
+   "beat": "B020",
+   "frames": [
+    2470,
+    2716
+   ],
+   "t": "1:22.30\u20131:30.53",
+   "words": "We want to build a map of meaning for all words. What could we add to represent the galleon's size and era independently?",
+   "measure": "4.86 onsets/10 s; stills 2.57 s while speaking (\"all words. What could we add to represent\") and 3.10 s (\"era independently?\" + question pause)",
+   "verdict": "keep",
+   "reason": "Both stills are inside Unit 1's 3.47 s speaking still (B007); \"map\" gets the folio/other-words move and \"size and era\" the era bookmark + keep-size marks on the words; the closing still is the rhetorical-question pause before \"You guessed it right.\" Adding motion here would fill the question pause the standard keeps quiet."
+  },
+  {
+   "id": "P7",
+   "type": "stale_question_pause",
+   "unit": 2,
+   "beat": "B012",
+   "frames": [
+    515,
+    606
+   ],
+   "t": "0:17.13\u20130:20.20",
+   "words": "meanings of the words? Look",
+   "measure": "3.03 s still (question pause 1.62 s inside it)",
+   "verdict": "keep",
+   "reason": "Inside Unit 1's range and it is the question pause plus the first word of the answer; the next beat starts moving on \"four\" (f612)."
+  },
+  {
+   "id": "P8",
+   "type": "emphasis_check",
+   "unit": 2,
+   "beat": "B017",
+   "frames": [
+    1702,
+    1750
+   ],
+   "t": "0:56.70\u20130:58.33",
+   "words": "But a galleon also brings to mind an earlier era.",
+   "measure": "\"galleon\" (f1713) first named in 32 s; 1.63 s low-change stretch; nearest motion: Focus ring fade-in f1727 (+0.47 s); era ticket lands on \"era\" f1767",
+   "verdict": "keep",
+   "reason": "Acknowledged inside the window (focus ring +14 f) and the era ticket lands on the galleon on \"era\"; 1.63 s is inside Unit 1's still range. Builder condition: the INV-U2-DUMP must show \"Focus ring\" belongs to the galleon/era group; if it was part of the Cut 13 early ticket fade that v1 replaced, add one reused warm-focus pulse on the galleon card at f1713 (2 sparse keys, spec only)."
+  }
+ ],
+ "emphasis_judged": {
+  "unit2": "14 \"generic_motion\" words are all acknowledged by the thing being said (lookup glint on yacht, twice tag, composing tip writing over eight, era/size demonstrations, brass reader for order, folio for map, era bookmark/keep-size for size and era, first coordinate for \"right\"); 1 \"none\" is \"canoes?\" inside the rhetorical-question pause (quiet by standard). Effective: 45/46 acknowledged, 1 deliberately quiet. Unit 1: 17/18 acknowledged, \"model\" (B007) unacknowledged and approved."
+ }
+}

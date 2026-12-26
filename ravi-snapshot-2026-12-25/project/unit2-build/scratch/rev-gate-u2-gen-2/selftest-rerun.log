@@ -1,0 +1,66 @@
+OK   KB provenance eval_mode=fcurve -> eval_mode 'fcurve' != depsgraph (stored keys prove nothing)
+OK   KB provenance not_evaluated nonempty -> not_evaluated must be present-and-empty list, got "['X']"
+OK   KB provenance blend sha mismatch -> dump SHA-256 c39583173a97/c39583173a97 != GEN blend on disk 000000000000
+OK   KB presence one frame flipped ([8] | enamel f1) -> '[8] | enamel' presence differs on 1 frames, first f1 (got 1 want 0)
+OK   KB composition matrix shifted (02.01   /   The assignments • origin f1) -> f1 '02.01   /   The assignments • origin' matrix err 0.01 > COMP_TOL 2e-05
+OK   KB camera matrix shifted (f1) -> camera position off 1.00e-02 at f1
+OK   KB camera lens channel wrong -> camera|lens range 35..36 != spec 35
+OK   KB look value wrong (look|ID | yacht glaze|Body|0|0 f1) -> 'look|ID | yacht glaze|Body|0|0' err 0.1 at f1 > tol 1e-05
+OK   KB fades sz_fade flat 0 mid-fade (Porcelain pin.043 f1460, the invalid-driver defect) -> 'Porcelain pin.043' sz_fade err 0.55 at f1460 (got 0 want 0.549926)
+OK   KB look empty evidence -> look spec has no params (empty evidence)
+OK   KB provenance field not_evaluated deleted -> provenance field 'not_evaluated' missing (missing fails, never skipped)
+OK   KB provenance field late_keys deleted -> provenance field 'late_keys' missing (missing fails, never skipped)
+OK   KB provenance field unreadable deleted -> provenance field 'unreadable' missing (missing fails, never skipped)
+OK   KB provenance field shapes deleted -> provenance field 'shapes' missing (missing fails, never skipped)
+OK   KB provenance field eval_mode deleted -> provenance field 'eval_mode' missing (missing fails, never skipped)
+OK   KB provenance field frames deleted -> provenance field 'frames' missing (missing fails, never skipped)
+OK   KB provenance field res deleted -> provenance field 'res' missing (missing fails, never skipped)
+OK   KB provenance field types deleted -> provenance field 'types' missing (missing fails, never skipped)
+OK   KB provenance field sha256_before deleted -> provenance field 'sha256_before' missing (missing fails, never skipped)
+OK   KB provenance field camera_key_exact deleted -> provenance field 'camera_key_exact' missing (missing fails, never skipped)
+OK   KB provenance not_evaluated = ['X'] -> not_evaluated must be present-and-empty list, got "['X']"
+OK   KB provenance late_keys = {'a': 1} -> late_keys must be present-and-empty dict, got "{'a': 1}"
+OK   KB provenance unreadable = {'a': 1} -> unreadable must be present-and-empty dict, got "{'a': 1}"
+OK   KB provenance not_evaluated = {} -> not_evaluated must be present-and-empty list, got '{}'
+OK   KB provenance late_keys = [] -> late_keys must be present-and-empty dict, got '[]'
+OK   KB provenance res = [1280.5, 720] -> res [1280.5, 720] != integral render spec [1280, 720]
+OK   KB provenance res = [True, 720] -> res [True, 720] != integral render spec [1280, 720]
+OK   KB shapes entry mw.f32 deleted -> shapes ['ch.f32', 'col.f32', 'pres.u8'] != exact set ['ch.f32', 'col.f32', 'mw.f32', 'pres.u8']
+OK   KB shapes entry col.f32 deleted -> shapes ['ch.f32', 'mw.f32', 'pres.u8'] != exact set ['ch.f32', 'col.f32', 'mw.f32', 'pres.u8']
+OK   KB shapes entry pres.u8 deleted -> shapes ['ch.f32', 'col.f32', 'mw.f32'] != exact set ['ch.f32', 'col.f32', 'mw.f32', 'pres.u8']
+OK   KB shapes entry ch.f32 deleted -> shapes ['col.f32', 'mw.f32', 'pres.u8'] != exact set ['ch.f32', 'col.f32', 'mw.f32', 'pres.u8']
+OK   KB shapes extra entry -> shapes ['ch.f32', 'col.f32', 'extra.f32', 'mw.f32', 'pres.u8'] != exact set ['ch.f32', 'col.f32', 'mw.f32', 'pres.u8']
+OK   KB shapes mw.f32 wrong dims -> shapes['mw.f32'] [2748, 1315, 11] != expected [2748, 1315, 12]
+OK   KB type MESH->EMPTY (Oiled floorboard, disagrees FIX1) -> type disagrees with FIX1 (GEN vs FIX1): [('Oiled floorboard', 'EMPTY', 'MESH')]
+OK   KB type outside vocabulary (Oiled floorboard=FOO) -> type values outside Blender vocabulary: [('Oiled floorboard', 'FOO')]
+OK   KB GEN-only declared type wrong (Camera rig | aim) -> GEN-only keys/types [('Camera rig | aim', 'MESH'), ('Camera rig | aim rail', 'CURVE'), ('Camera rig | camera rail', 'CURVE'), ('Camera rig | controller', 'EMPTY'), ('Camera | Wide → Tray#2', 'CAMERA'), ('DICT | controls', 'EMPTY'), ('Set rest | Back bench sign', 'EMPTY'), ('Set rest | Ceramic tray', 'EMPTY')] != declared [('Camera rig | aim', 'EMPTY'), ('Camera rig | aim rail', 'CURVE'), ('Camera rig | camera rail', 'CURVE'), ('Camera rig | controller', 'EMPTY'), ('Camera | Wide → Tray#2', 'CAMERA'), ('DICT | controls', 'EMPTY'), ('Set rest | Back bench sign', 'EMPTY'), ('Set rest | Ceramic tray', 'EMPTY')]
+OK   KB presence instance flipped (Camera | Wide → Tray#2 f1, uncovered before) -> instance 'Camera | Wide → Tray#2' presence != base 'Camera | Wide → Tray' on 1 frames, first f1
+OK   KB presence declared sign flipped (f101) -> instance 'B007 | LANGUAGE MODELS#2' presence != base 'B007 | LANGUAGE MODELS' on 1 frames, first f101
+OK   KB presence stale declaration -> presence uncovered-undeclared [] / declared-but-covered-or-absent ['No such key']
+OK   KB measured_alpha deleted -> measured_alpha missing for declared fade group f1453-1468 (declared evidence required by name)
+OK   KB measured_alpha wrong frames -> measured_alpha frames [1, 16] != fade group [1453, 1468]
+OK   KB measured_alpha alpha truncated -> measured_alpha alpha '[0.0]' != 16 finite values in [0,1]
+OK   KB measured_alpha alpha NaN -> measured_alpha alpha '[nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan]' != 16 finite values in [0,1]
+OK   KB measured_alpha alpha out of range -> measured_alpha alpha '[2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0]' != 16 finite values in [0,1]
+OK   KB compare verdict FAIL -> compare verdict 'FAIL' n_fails 1 unmapped 0
+OK   KB compare required truncated to 1 -> compare required count 1 != pinned 42 (truncated proof?)
+OK   KB compare required row not ok -> compare required rows not all ok/named: [{'fix': 'U2-DELETE-CLEAR', 'ok': False, 'check': 'no Clear plate keys or duplicate instances of deleted bases in GEN (0 present)'}]
+OK   KB compare worst_px=99 -> compare camera worst_px 99 not finite within tol 0.05
+OK   KB compare worst_px NaN -> compare camera worst_px nan not finite within tol 0.05
+OK   KB compare tol_px drifted -> compare camera tol_px 0.5 != pinned 0.05
+OK   KB compare points_judged=0 -> compare camera points_judged 0 not positive (vacuous camera check)
+OK   KB compare object_frames=0 -> compare stats object_frames 0 != pinned/derived 2195391
+OK   KB compare compared drifted -> compare stats compared 1 != pinned/derived 1161
+OK   KB compare keys_gen drifted -> compare stats keys_gen 1 != pinned/derived 1315
+OK   KB compare frames truncated -> compare frames [1, 100] != [1, 2748]
+OK   KB colour cell mutated post-compare (rerun FAILs) -> compare verdict FAIL n_fails 1
+OK   KB matrix cell mutated post-compare (rerun FAILs) -> compare verdict FAIL n_fails 1
+SELFTEST PASS 57/57 known-bads caught
+PASS G0 provenance/integrity -- frames [1, 2748], 1315 keys, 368 channels, sha c39583173a97
+PASS presence/hide_render -- 3613620 object-frames checked, 0 bad; coverage 1217 hide-spec + 81 instances == base + 17 declared = 1315/1315 keys
+PASS composition (proof frames) -- 1216 objects x proof frames [1, 688, 1375, 2061, 2748], worst err 4.66e-07 at (1, 'Keypad | +')
+PASS camera -- every frame pos err 2.36e-06 (<0.0001) rot err 7.33e-07 rad (<0.001), intrinsics = spec
+PASS look -- 48 params x 2748 frames, worst err 2.51e-08 at ('look|ID | yacht glaze|Body|0|0', 269)
+PASS fades -- 1 group(s), control+members every frame, worst sz_fade err 2.03e-07 (tol 0.0001)
+PASS compare (rerun on hashed dump, every frame vs FIX1) -- rerun on hashed dump: PASS, 2195391 object-frames, 42 required ok, camera worst 0.0079 px (tol 0.05), proof unit2-build/proof/gen-vs-fix1.json
+GATE RESULT PASS (selftest + live, 39.3 s)

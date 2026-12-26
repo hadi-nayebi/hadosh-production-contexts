@@ -1,0 +1,9 @@
+basis missing member verdict FAIL sign req [False]
+basis scalar verdict FAIL sign req [False]
+basis short verdict FAIL sign req [False]
+basis nan axis verdict FAIL sign req [False]
+basis string axis verdict FAIL sign req [False]
+basis zero axis verdict FAIL sign req [False]
+basis empty dict verdict FAIL sign req [False]
+basis wrong anisotropic verdict FAIL sign req [False]
+PROBE PASS hand-built malformed basis shapes fail by name, no crash

@@ -1,0 +1,95 @@
+{
+ "job": "U1-AUDIO-KIT",
+ "kit_log": {
+  "frames": 1356,
+  "score": "/home/hatch/workspace/projects/section-zero-blender/work/u1src/u1audio/score.wav",
+  "offset": 0,
+  "used": 2064000,
+  "end_fade": 0,
+  "end_fade_shape": "inclusive",
+  "gain": 1.0,
+  "next_unit_offset": 2064000,
+  "covers_unit": false,
+  "takes": [
+   {
+    "take": "/home/hatch/workspace/projects/section-zero-blender/work/u1src/u1audio/takes/B001.wav",
+    "old": 27,
+    "new": 27
+   },
+   {
+    "take": "/home/hatch/workspace/projects/section-zero-blender/work/u1src/u1audio/takes/B002.wav",
+    "old": 216,
+    "new": 216
+   },
+   {
+    "take": "/home/hatch/workspace/projects/section-zero-blender/work/u1src/u1audio/takes/B003.wav",
+    "old": 345,
+    "new": 345
+   },
+   {
+    "take": "/home/hatch/workspace/projects/section-zero-blender/work/u1src/u1audio/takes/B004.wav",
+    "old": 514,
+    "new": 514
+   },
+   {
+    "take": "/home/hatch/workspace/projects/section-zero-blender/work/u1src/u1audio/takes/B005.wav",
+    "old": 590,
+    "new": 590
+   },
+   {
+    "take": "/home/hatch/workspace/projects/section-zero-blender/work/u1src/u1audio/takes/B006.wav",
+    "old": 699,
+    "new": 699
+   },
+   {
+    "take": "/home/hatch/workspace/projects/section-zero-blender/work/u1src/u1audio/takes/B007.wav",
+    "old": 836,
+    "new": 836
+   },
+   {
+    "take": "/home/hatch/workspace/projects/section-zero-blender/work/u1src/u1audio/takes/B008.wav",
+    "old": 1124,
+    "new": 1124
+   },
+   {
+    "take": "/home/hatch/workspace/projects/section-zero-blender/work/u1src/u1audio/takes/B009.wav",
+    "old": 1287,
+    "new": 1287
+   }
+  ],
+  "peak": 0.7894139289855957
+ },
+ "compare": {
+  "mix": {
+   "samples": [
+    2169600,
+    2
+   ],
+   "shipped": [
+    2169600,
+    2
+   ],
+   "identical": true,
+   "max_abs_diff_int32": 0
+  },
+  "music bed": {
+   "samples": [
+    2169600,
+    2
+   ],
+   "shipped": [
+    2169600,
+    2
+   ],
+   "identical": true,
+   "max_abs_diff_int32": 0
+  }
+ },
+ "verify_music_run": {
+  "ok": true,
+  "max_err": 0.0,
+  "max_err_lsb24": 0.0,
+  "samples": 2064000
+ },
+ "verdict": "PASS"
+}

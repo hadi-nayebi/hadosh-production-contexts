@@ -1,0 +1,88 @@
+PASS synthetic GEN (label factor + Clear deleted + rigid flight subtree) maps clean
+PASS known-bad shifted kept object FAILS unmapped
+PASS known-bad label wrong factor FAILS
+PASS known-bad Clear copy in GEN FAILS
+PASS known-bad empty intended sets FAIL (label diff unmapped)
+PASS flight enumeration members x boundary frames (misses [])
+PASS flight_subtree == ancestor-walk enumeration (76 members)
+PASS malformed flight declarations fail by name (misses [])
+PASS frame range shapes fail by name, boundary/live spans accepted (misses [] [])
+PASS U2-SET-LINK declaration shapes: absent/malformed fail by name, live/single accepted (misses [] [])
+PASS PACING-P1 declaration shapes fail by name; live partition is root + 5 shifted (misses [])
+PASS PACING-P1 required enumeration root vs shifted x first-present (misses [])
+ shape 02.01   /   The assignments • origin#9 bad=[] notes=[]
+ shape 02.01   /   The assignments • origin#3 bad=['presence'] notes=[]
+ shape 02.01   /   The assignments • origin#4 bad=['presence'] notes=[]
+ shape 02.01   /   The assignments • origin#5 bad=[] notes=['NON-RENDERING']
+ shape 02.01   /   The assignments • origin#6 bad=[] notes=['NON-RENDERING']
+ shape 02.01   /   The assignments • origin#7 bad=[] notes=[]
+ shape 02.01   /   The assignments • origin#8 bad=['channel missing'] notes=[]
+ shape Ink | SIZE#2                           bad=[] notes=['U2-LABEL-SIZES']
+ shape Ink | SIZE#3                           bad=['label matrix'] notes=['U2-LABEL-SIZES']
+ shape Declared | sign#2                      bad=[] notes=[]
+ shape Undeclared | sign#2                    bad=['deleted object rendered in GEN'] notes=[]
+ shape Gone | base#2                          bad=[] notes=['U2-DELETE-CLEAR']
+ shape Gone | base#3                          bad=['deleted object rendered in GEN'] notes=[]
+ shape Gone | base#4                          bad=[] notes=['NON-RENDERING']
+ shape Clear plate | 02.01   /   The assignments • origin#2 bad=['deleted object rendered in GEN'] notes=[]
+ shape Clear plate | gen only                 bad=['deleted object rendered in GEN'] notes=[]
+ shape Hash # tag                             bad=[] notes=[]
+ shape Hash # tag#2                           bad=[] notes=[]
+ shape 02.01   /   The assignments • origin empty#2 bad=[] notes=[]
+ shape Camera | Wide → Tray#2                 bad=[] notes=['NON-RENDERING']
+PASS duplicate-instance enumeration: 20 shapes mapped/failed by name
+PASS known-bad shifted duplicate instance #9 FAILS unmapped
+PASS type-pair x side enumeration (misses [])
+PASS colour non-finite enumeration (misses [])
+PASS non-ASCII instance suffix enumeration (misses [])
+PASS duplicate instance under base pacing mapping maps PACING-P1
+PASS duplicate instance under base flight mapping maps U2-FLIGHT-APEX
+ set shape declared correct           bad=[] notes=['U2-SET-LINK'] req=True
+ set shape declared wrong scale       bad=[] notes=['U2-SET-LINK'] req=False
+ set shape declared shrunk            bad=[] notes=[] req=False
+ set shape declared shifted           bad=[] notes=['U2-SET-LINK'] req=False
+ set shape declared rotated           bad=[] notes=['U2-SET-LINK'] req=False
+ set shape declared recoloured        bad=['colour'] notes=['U2-SET-LINK'] req=False
+ set shape declared moves one frame   bad=[] notes=['U2-SET-LINK'] req=False
+ set shape declared absent gen        bad=[] notes=['NON-RENDERING'] req=False
+ set shape declared gen-only          bad=[] notes=['U2-SET-LINK'] req=True
+ set shape declared fix rendered      bad=[] notes=[] req=False
+ set shape declared gen hidden        bad=[] notes=[] req=False
+ set shape declared gen partial       bad=[] notes=['U2-SET-LINK'] req=False
+ set shape declared pose undeclared   bad=[] notes=['U2-SET-LINK'] req=False
+ set shape declared empty gen-only    bad=[] notes=['NON-RENDERING'] req=True
+ set shape declared empty shifted     bad=[] notes=['NON-RENDERING'] req=False
+ set shape declared type mismatch     bad=['type mismatch'] notes=['U2-SET-LINK'] req=False
+ set shape undeclared mesh gen        bad=['deleted object rendered in GEN'] notes=[] req=None
+ set shape undeclared font gen        bad=['deleted object rendered in GEN'] notes=[] req=None
+ set shape undeclared light gen       bad=['deleted object rendered in GEN'] notes=[] req=None
+ set shape undeclared curve dark gen  bad=[] notes=['NON-RENDERING'] req=None
+ set shape undeclared empty gen       bad=[] notes=['NON-RENDERING'] req=None
+ set shape undeclared empty both      bad=[] notes=['NON-RENDERING'] req=None
+ set shape undeclared empty fix-only  bad=[] notes=['U2-DELETE-LEFTOVER'] req=None
+ set gate anisotropic declared correct (live sign basis) bad=[] req=True
+ set gate squash x member                            bad=[] req=False
+ set gate squash y member                            bad=[] req=False
+ set gate squash z member                            bad=[] req=False
+ set gate squash x gen-only member                   bad=[] req=False
+ set gate squash y instance only                     bad=[] req=False
+ set gate reflection gen-only member                 bad=[] req=False
+ set gate reflection y gen-only member               bad=[] req=False
+ set gate reflection gen-only instance               bad=[] req=False
+ set gate correct gen-only instance                  bad=[] req=True
+ set gate gen-only recoloured instance               bad=[] req=False
+ set gate fix1-only rendered instance                bad=['presence'] req=False
+ set gate fix1-only dark instance (shrunk sign)      bad=[] req=True
+ set gate shear gen-only member (norms preserved)    bad=[] req=False
+ set gate rotated gen-only instance (direction vs member FIX1) bad=[] req=False
+PASS set-instance enumeration: non-layout x type x declared shapes (misses [])
+PASS camera filter enumeration depth x frame shapes (misses [])
+PASS camera integration enumeration (misses [])
+PASS camera intrinsics enumeration intrinsic x side x shape + res + duplicate channel + fractional res (misses [])
+PASS channel/key identity + provenance known-bads (misses [])
+PASS U2-DISSOLVE per-member judging known-bads (misses [])
+PASS PACING-P1 time-shifted judging known-bads (misses [])
+PASS live GEN non-layout keys partition declared/EMPTY/dark (bad [])
+PASS real FIX1 vs itself maps clean (fails=0)
+PASS real FIX1 as GEN FAILS required fixes (direction, fails=206)
+SELFTEST PASS 29/29

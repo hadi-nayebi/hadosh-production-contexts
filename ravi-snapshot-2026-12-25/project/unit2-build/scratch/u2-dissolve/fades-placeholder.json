@@ -1,0 +1,194 @@
+{
+ "layer": "fades-placeholder",
+ "status": "PLACEHOLDER - events not authored here",
+ "what": "The reference picture on these frames is mix(ViewLayer, Under the prints, Fac). GEN has one view layer; every real fade in these intervals is rebuilt with kit/fades.py key_fade (sz_fade on a group control, 2 sparse keys per event, presence via add_presence) once U2-INV-FADES-18 lists which objects actually change pixels per interval. U2-DISSOLVE authors the events; U2-COMPARE targets the measured Fac curve (spec/compare-intended-fac.json).",
+ "kit": "kit/fades.py key_fade / apply_spec",
+ "pending_jobs": [
+  "U2-INV-FADES-18",
+  "U2-DISSOLVE"
+ ],
+ "intervals": [
+  {
+   "first": 50,
+   "last": 59,
+   "frames": 10,
+   "status": "ordinary_frame_vs_live_dump",
+   "fades18": "stale_leftover_changes_cycles_pixels",
+   "kind": "enter"
+  },
+  {
+   "first": 84,
+   "last": 93,
+   "frames": 10,
+   "status": "ordinary_frame_vs_live_dump",
+   "fades18": "stale_leftover_changes_cycles_pixels",
+   "kind": "enter"
+  },
+  {
+   "first": 117,
+   "last": 126,
+   "frames": 10,
+   "status": "ordinary_frame_vs_live_dump",
+   "fades18": "stale_leftover_changes_cycles_pixels",
+   "kind": "enter"
+  },
+  {
+   "first": 419,
+   "last": 455,
+   "frames": 37,
+   "status": "ordinary_frame_vs_live_dump",
+   "fades18": "stale_leftover_changes_cycles_pixels",
+   "kind": "exit"
+  },
+  {
+   "first": 716,
+   "last": 727,
+   "frames": 12,
+   "status": "ordinary_frame_vs_live_dump",
+   "fades18": "stale_leftover_changes_cycles_pixels",
+   "kind": "enter"
+  },
+  {
+   "first": 751,
+   "last": 762,
+   "frames": 12,
+   "status": "ordinary_frame_vs_live_dump",
+   "fades18": "stale_leftover_changes_cycles_pixels",
+   "kind": "enter"
+  },
+  {
+   "first": 817,
+   "last": 828,
+   "frames": 12,
+   "status": "ordinary_frame_vs_live_dump",
+   "fades18": "stale_leftover_changes_cycles_pixels",
+   "kind": "enter"
+  },
+  {
+   "first": 1082,
+   "last": 1108,
+   "frames": 27,
+   "status": "ordinary_frame_vs_live_dump",
+   "fades18": "stale_leftover_changes_cycles_pixels",
+   "kind": "exit"
+  },
+  {
+   "first": 1273,
+   "last": 1305,
+   "frames": 33,
+   "status": "ordinary_frame_vs_live_dump",
+   "fades18": "stale_leftover_changes_cycles_pixels",
+   "kind": "exit"
+  },
+  {
+   "first": 1409,
+   "last": 1444,
+   "frames": 36,
+   "status": "ordinary_frame_vs_live_dump",
+   "fades18": "stale_leftover_changes_cycles_pixels",
+   "kind": "exit"
+  },
+  {
+   "first": 1453,
+   "last": 1468,
+   "frames": 16,
+   "status": "intended_difference_fade",
+   "fades18": "real_fade",
+   "kind": "enter"
+  },
+  {
+   "first": 1516,
+   "last": 1527,
+   "frames": 12,
+   "status": "ordinary_frame_vs_live_dump",
+   "fades18": "stale_leftover_changes_cycles_pixels",
+   "kind": "enter"
+  },
+  {
+   "first": 1538,
+   "last": 1549,
+   "frames": 12,
+   "status": "ordinary_frame_vs_live_dump",
+   "fades18": "stale_leftover_changes_cycles_pixels",
+   "kind": "enter"
+  },
+  {
+   "first": 1560,
+   "last": 1571,
+   "frames": 12,
+   "status": "ordinary_frame_vs_live_dump",
+   "fades18": "stale_leftover_changes_cycles_pixels",
+   "kind": "enter"
+  },
+  {
+   "first": 1679,
+   "last": 1696,
+   "frames": 18,
+   "status": "ordinary_frame_vs_live_dump",
+   "fades18": "no_visible_change",
+   "kind": "exit"
+  },
+  {
+   "first": 1727,
+   "last": 1752,
+   "frames": 26,
+   "status": "ordinary_frame_vs_live_dump",
+   "fades18": "stale_leftover_changes_cycles_pixels",
+   "kind": "enter"
+  },
+  {
+   "first": 2250,
+   "last": 2262,
+   "frames": 13,
+   "status": "ordinary_frame_vs_live_dump",
+   "fades18": "stale_leftover_changes_cycles_pixels",
+   "kind": "exit"
+  },
+  {
+   "first": 2440,
+   "last": 2457,
+   "frames": 18,
+   "status": "ordinary_frame_vs_live_dump",
+   "fades18": "stale_leftover_changes_cycles_pixels",
+   "kind": "exit"
+  }
+ ],
+ "n_intervals": 18,
+ "n_frames": 326,
+ "known_group": {
+  "name": "walnut cover roll",
+  "members": [
+   "Porcelain pin.043",
+   "Porcelain pin.044",
+   "Porcelain pin.045",
+   "Porcelain pin.046",
+   "Porcelain pin.047",
+   "Porcelain pin.048",
+   "Screw | slot",
+   "Screw | slot.001",
+   "Veneer | flame",
+   "Veneer | flame.001",
+   "Veneer | flame.002",
+   "Veneer | flame.003",
+   "Veneer | flame.004",
+   "Veneer | flame.005",
+   "Veneer | flame.006",
+   "Veneer | flame.007",
+   "Veneer | flame.008",
+   "Veneer | flame.009",
+   "Veneer | flame.010",
+   "Veneer | flame.011",
+   "Walnut | honey face",
+   "Walnut | inset rail",
+   "Walnut | inset rail.001",
+   "Walnut | inset rail.002",
+   "Walnut | inset rail.003",
+   "Walnut | return",
+   "Walnut | roll",
+   "Walnut | stringing",
+   "Walnut | stringing.001"
+  ],
+  "reference": "object colour alpha keys kept in anim.json with replaced_by=U2-FADES-PLACEHOLDER (alpha 0->1, f1453-1468); builder must not key colour alpha, kit/fades.py owns it"
+ },
+ "builder_rule": "refuse to build a final GEN while status is PLACEHOLDER and U2-INV-FADES-18 has not replaced intervals with authored events"
+}

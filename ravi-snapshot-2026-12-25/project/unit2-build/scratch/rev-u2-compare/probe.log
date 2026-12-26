@@ -1,0 +1,12 @@
+SHIFT +0.5 f1000 Oiled floorboard FAIL n_fails 1 required_bad [] fails [('matrix', 'Oiled floorboard', [1000, 1000], 'UNMAPPED', 'max 0.5 u')]
+COLOUR magenta f1000 Oiled floorboard FAIL n_fails 1 required_bad [] fails [('colour', 'Oiled floorboard', [1000, 1000], 'UNMAPPED', 'max 1')]
+REQUIRED dissolve control flat FAIL n_fails 1 required_bad [('U2-DISSOLVE', 'control sz_fade opacity == measured_alpha f1453-1468 (max err 1)')] fails [('required fix missing', None, None, None, None)]
+REQUIRED label rescale undone f1000 PASS n_fails 0 required_bad [] fails []
+member colour f1460 before [1.0, 1.0, 1.0, 1.0]
+member sz_fade f1460 0.5499259233474731 ->1.0
+FADE MEMBER alpha0+sz_fade1 f1460 PASS n_fails 0 required_bad [] fails []
+Line | Datum pres f100 1
+Registration | 2 pres f100 1
+Porcelain pin pres f100 1
+PACING object shift +0.5 f100 Line | Datum PASS n_fails 0 required_bad [] fails []
+restored

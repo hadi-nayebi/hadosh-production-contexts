@@ -1,0 +1,45 @@
+  (fix1-only retyped: B006 | next step )
+  (both retyped: Oiled floorboard )
+live provenance                                                          PASS []
+live contract                                                            PASS []
+required 42 copies row0                                                  FAIL-named ["compare required (fix,check) identity != pinned set (missing [('FA-J22', 'gold arrow subtree rendered f1697 (7 objects), absent f1712 (0)'), ('PACING-P1', 'B0
+required ok=1 int                                                        FAIL-named ["compare required rows not all exact {fix,ok,check}/ok/named: [{'fix': 'U2-DELETE-CLEAR', 'ok': 1, 'check': 'no Clear plate keys or duplicate instances of dele
+required row extra key                                                   FAIL-named ["compare required rows not all exact {fix,ok,check}/ok/named: [{'fix': 'U2-DELETE-CLEAR', 'ok': True, 'check': 'no Clear plate keys or duplicate instances of d
+points_judged=1                                                          FAIL-named ['compare camera points_judged 1 != pinned exact int 1060434 (vacuous/drifted camera check)']
+points_judged=True                                                       FAIL-named ['compare camera points_judged True != pinned exact int 1060434 (vacuous/drifted camera check)']
+points_judged float exact                                                FAIL-named ['compare camera points_judged 1060434.0 != pinned exact int 1060434 (vacuous/drifted camera check)']
+mapped deleted                                                           FAIL-named ["compare mapped categories [] != pinned ['NON-RENDERING', 'PACING-P1', 'U2-CAM-RIG', 'U2-DELETE-CLEAR', 'U2-DELETE-LEFTOVER', 'U2-DISSOLVE', 'U2-FLIGHT-APEX', 
+mapped count True (CAM-RIG=1)                                            FAIL-named ["compare mapped['U2-CAM-RIG'] count True != pinned 1"]
+n_fails=False                                                            FAIL-named ['compare n_fails False != exact int 0 (bool/float refused)']
+n_fails=0.0                                                              FAIL-named ['compare n_fails 0.0 != exact int 0 (bool/float refused)']
+mapped rows fabricated identity (counts/lengths exact)                   PASS []
+worst_px=0.0 fabricated                                                  PASS []
+worst_px=tol exactly                                                     PASS []
+stats compared bool-ish float                                            FAIL-named ['compare stats compared 1161.0 != pinned/derived exact int 1161']
+required check renamed one char                                          FAIL-named ["compare required (fix,check) identity != pinned set (missing [('U2-DELETE-CLEAR', 'no Clear plate keys or duplicate instances of deleted bases in GEN (0 prese
+fix1 eval_mode fcurve                                                    FAIL-named ["fix1 eval_mode 'fcurve' != depsgraph (stored keys prove nothing)"]
+fix1 not_evaluated +1 fake                                               FAIL-named ["fix1 not_evaluated (298) != exactly the 297 declared Clear plate keys in the dump (extra ['Fake | x'], missing [])"]
+fix1 not_evaluated -1                                                    FAIL-named ["fix1 not_evaluated (296) != exactly the 297 declared Clear plate keys in the dump (extra [], missing ['Clear plate | Yacht | Porcelain decks and glazing.002']
+fix1 shapes deleted                                                      FAIL-named ["fix1 provenance fields != exact dump meta set (missing ['shapes'], extra [])"]
+fix1 res 640x360                                                         FAIL-named ['fix1 res [640, 360] != integral render spec [1280, 720]']
+shapes entry int (gen)                                                   FAIL-named ["gen shapes['mw.f32'] 5 != expected integral dims [2748, 1315, 12]"]
+type value list (gen)                                                    FAIL-named ["gen type values outside Blender vocabulary: [('Camera | Wide → Tray', ['MESH'])]"]
+gen channels=5 int                                                       CRASH TypeError: object of type 'int' has no len() 
+gen channels=True                                                        CRASH TypeError: object of type 'bool' has no len() 
+gen keys=5 int                                                           FAIL-named ["gen keys '5' != non-empty list of unique strings"]
+fix1 keys=5 int                                                          FAIL-named ["fix1 keys '5' != non-empty list of unique strings"]
+gen types list                                                           FAIL-named ["gen types 'list' is not a dict covering keys exactly"]
+gen shapes list                                                          FAIL-named ["gen shapes ['mw.f32'] != exact set ['ch.f32', 'col.f32', 'mw.f32', 'pres.u8']"]
+gen not_evaluated dict                                                   FAIL-named ["gen not_evaluated must be present-and-empty list, got '{}'"]
+fix1 late_keys list                                                      FAIL-named ["fix1 late_keys must be present-and-empty dict, got '[]'"]
+both metas job/label/source/method/look_mode/libraries/seconds/camera_key nonsense PASS []
+fix1-only MESH->EMPTY                                                    PASS []
+shared MESH->EMPTY both sides                                            PASS []
+gen res float integral                                                   PASS []
+gen shapes dims float integral                                           PASS []
+gen frames float                                                         FAIL-named ['gen frames [1.0, 2748] n_frames 2748 != render spec 1-2748 (2748 frames)']
+gen sha uppercase                                                        FAIL-named ["gen sha256_before/after 'C39583173A972663'/'C39583173A972663' != one 64-hex digest (dump read a changing file?)"]
+check_compare required=int                                               CRASH TypeError: object of type 'int' has no len() 
+check_compare stats=list                                                 CRASH AttributeError: 'list' object has no attribute 'get' 
+check_compare camera=list                                                CRASH AttributeError: 'list' object has no attribute 'get' 
+check_compare result=list                                                FAIL-named ["compare result 'list' is not a dict"]

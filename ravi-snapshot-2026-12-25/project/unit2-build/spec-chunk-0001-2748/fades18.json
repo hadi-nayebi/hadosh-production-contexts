@@ -1,0 +1,2518 @@
+{
+ "schema": "u2-fades18/1",
+ "job": "U2-INV-FADES-18",
+ "reference": "/home/hatch/workspace/projects/section-zero-blender/unit2-ravi-v1/work/project/opening/Picture-02-FIX1.blend",
+ "reference_sha256": "c4b010e9f017fc9079c18d8abdc0609f1ec9ce26eaf5ba61e5057a8ea78500ce",
+ "method": "U2-INV-FADES-18: what each of FIX1's 18 compositor Mix-Fac intervals does to the picture. Plain Python, no Blender.",
+ "sources": {
+  "fac": "blend F-curve via unit2-build/blendread.py (measured)",
+  "copies": "dump-FIX1.json hide_render keys",
+  "live": "fix1.pres.u8 + fix1.mw.f32",
+  "words": "pacing/work/u2-words.json (whisper, +-5 f)"
+ },
+ "composite": "Composite = live + Fac*(under - live); pixels differ only where actor visibility differs between layers",
+ "n_intervals": 18,
+ "n_frames": 326,
+ "summary": {
+  "real_fade": [
+   [
+    1453,
+    1468
+   ]
+  ],
+  "stale_leftover_changes_cycles_pixels": [
+   [
+    50,
+    59
+   ],
+   [
+    84,
+    93
+   ],
+   [
+    117,
+    126
+   ],
+   [
+    419,
+    455
+   ],
+   [
+    716,
+    727
+   ],
+   [
+    751,
+    762
+   ],
+   [
+    817,
+    828
+   ],
+   [
+    1082,
+    1108
+   ],
+   [
+    1273,
+    1305
+   ],
+   [
+    1409,
+    1444
+   ],
+   [
+    1516,
+    1527
+   ],
+   [
+    1538,
+    1549
+   ],
+   [
+    1560,
+    1571
+   ],
+   [
+    1727,
+    1752
+   ],
+   [
+    2250,
+    2262
+   ],
+   [
+    2440,
+    2457
+   ]
+  ],
+  "no_visible_change": [
+   [
+    1679,
+    1696
+   ]
+  ]
+ },
+ "intervals": [
+  {
+   "first": 50,
+   "last": 59,
+   "frames": 10,
+   "kind": "enter",
+   "fac_measured": [
+    [
+     50,
+     0.0
+    ],
+    [
+     51,
+     0.965706
+    ],
+    [
+     52,
+     0.8738
+    ],
+    [
+     53,
+     0.740741
+    ],
+    [
+     54,
+     0.58299
+    ],
+    [
+     55,
+     0.41701
+    ],
+    [
+     56,
+     0.259259
+    ],
+    [
+     57,
+     0.1262
+    ],
+    [
+     58,
+     0.034294
+    ],
+    [
+     59,
+     0.0
+    ]
+   ],
+   "fac_vs_dissolve_smoothstep_max_abs": 0.0,
+   "copy_members": 6,
+   "member_parents": {
+    "ID | canoe plaque": 4,
+    "Sticker | canoe": 2
+   },
+   "originals_with_alpha_fade": 0,
+   "pixel_change_in_fix1_cycles": true,
+   "frames_with_layer_difference": [
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58
+   ],
+   "max_fac_on_difference_frames": 0.9657,
+   "differing_objects": 6,
+   "differing_objects_outside_members": [],
+   "live_layer_motion": {
+    "n_members": 6,
+    "scale_first": [
+     0.225,
+     1.0
+    ],
+    "scale_last": [
+     0.225,
+     1.0
+    ],
+    "scale_min": 0.225
+   },
+   "words": [
+    [
+     48,
+     "say"
+    ],
+    [
+     53,
+     "canoe"
+    ],
+    [
+     59,
+     "is"
+    ]
+   ],
+   "status": "stale_leftover_changes_cycles_pixels",
+   "gen": "no fade in GEN: v1 replaced this fade with the grow/shrink already in the live layer (apply_u2v1 shrink_exit / flights); GEN frames compare against the live-layer dump as ordinary frames; the two-layer Cycles picture of FIX1 is not a target"
+  },
+  {
+   "first": 84,
+   "last": 93,
+   "frames": 10,
+   "kind": "enter",
+   "fac_measured": [
+    [
+     84,
+     0.0
+    ],
+    [
+     85,
+     0.965706
+    ],
+    [
+     86,
+     0.8738
+    ],
+    [
+     87,
+     0.740741
+    ],
+    [
+     88,
+     0.58299
+    ],
+    [
+     89,
+     0.41701
+    ],
+    [
+     90,
+     0.259259
+    ],
+    [
+     91,
+     0.1262
+    ],
+    [
+     92,
+     0.034294
+    ],
+    [
+     93,
+     0.0
+    ]
+   ],
+   "fac_vs_dissolve_smoothstep_max_abs": 0.0,
+   "copy_members": 6,
+   "member_parents": {
+    "ID | yacht plaque": 4,
+    "Sticker | yacht": 2
+   },
+   "originals_with_alpha_fade": 0,
+   "pixel_change_in_fix1_cycles": true,
+   "frames_with_layer_difference": [
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92
+   ],
+   "max_fac_on_difference_frames": 0.9657,
+   "differing_objects": 6,
+   "differing_objects_outside_members": [],
+   "live_layer_motion": {
+    "n_members": 6,
+    "scale_first": [
+     0.225,
+     1.0
+    ],
+    "scale_last": [
+     0.225,
+     1.0
+    ],
+    "scale_min": 0.225
+   },
+   "words": [
+    [
+     96,
+     "yacht"
+    ],
+    [
+     96,
+     "is"
+    ]
+   ],
+   "status": "stale_leftover_changes_cycles_pixels",
+   "gen": "no fade in GEN: v1 replaced this fade with the grow/shrink already in the live layer (apply_u2v1 shrink_exit / flights); GEN frames compare against the live-layer dump as ordinary frames; the two-layer Cycles picture of FIX1 is not a target"
+  },
+  {
+   "first": 117,
+   "last": 126,
+   "frames": 10,
+   "kind": "enter",
+   "fac_measured": [
+    [
+     117,
+     0.0
+    ],
+    [
+     118,
+     0.965706
+    ],
+    [
+     119,
+     0.8738
+    ],
+    [
+     120,
+     0.740741
+    ],
+    [
+     121,
+     0.58299
+    ],
+    [
+     122,
+     0.41701
+    ],
+    [
+     123,
+     0.259259
+    ],
+    [
+     124,
+     0.1262
+    ],
+    [
+     125,
+     0.034294
+    ],
+    [
+     126,
+     0.0
+    ]
+   ],
+   "fac_vs_dissolve_smoothstep_max_abs": 0.0,
+   "copy_members": 7,
+   "member_parents": {
+    "ID | galleon plaque": 4,
+    "Sticker | galleon": 3
+   },
+   "originals_with_alpha_fade": 0,
+   "pixel_change_in_fix1_cycles": true,
+   "frames_with_layer_difference": [
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125
+   ],
+   "max_fac_on_difference_frames": 0.9657,
+   "differing_objects": 7,
+   "differing_objects_outside_members": [],
+   "live_layer_motion": {
+    "n_members": 7,
+    "scale_first": [
+     0.225,
+     1.0
+    ],
+    "scale_last": [
+     0.225,
+     1.0
+    ],
+    "scale_min": 0.225
+   },
+   "words": [
+    [
+     122,
+     "and"
+    ],
+    [
+     123,
+     "galleon"
+    ]
+   ],
+   "status": "stale_leftover_changes_cycles_pixels",
+   "gen": "no fade in GEN: v1 replaced this fade with the grow/shrink already in the live layer (apply_u2v1 shrink_exit / flights); GEN frames compare against the live-layer dump as ordinary frames; the two-layer Cycles picture of FIX1 is not a target"
+  },
+  {
+   "first": 419,
+   "last": 455,
+   "frames": 37,
+   "kind": "exit",
+   "fac_measured": [
+    [
+     419,
+     0.0
+    ],
+    [
+     420,
+     0.002272
+    ],
+    [
+     421,
+     0.008916
+    ],
+    [
+     422,
+     0.019676
+    ],
+    [
+     423,
+     0.034294
+    ],
+    [
+     424,
+     0.052512
+    ],
+    [
+     425,
+     0.074074
+    ],
+    [
+     426,
+     0.098723
+    ],
+    [
+     427,
+     0.1262
+    ],
+    [
+     428,
+     0.15625
+    ],
+    [
+     429,
+     0.188615
+    ],
+    [
+     430,
+     0.223037
+    ],
+    [
+     431,
+     0.259259
+    ],
+    [
+     432,
+     0.297025
+    ],
+    [
+     433,
+     0.336077
+    ],
+    [
+     434,
+     0.376157
+    ],
+    [
+     435,
+     0.41701
+    ],
+    [
+     436,
+     0.458376
+    ],
+    [
+     437,
+     0.5
+    ],
+    [
+     438,
+     0.541624
+    ],
+    [
+     439,
+     0.58299
+    ],
+    [
+     440,
+     0.623843
+    ],
+    [
+     441,
+     0.663923
+    ],
+    [
+     442,
+     0.702975
+    ],
+    [
+     443,
+     0.740741
+    ],
+    [
+     444,
+     0.776963
+    ],
+    [
+     445,
+     0.811385
+    ],
+    [
+     446,
+     0.84375
+    ],
+    [
+     447,
+     0.8738
+    ],
+    [
+     448,
+     0.901277
+    ],
+    [
+     449,
+     0.925926
+    ],
+    [
+     450,
+     0.947488
+    ],
+    [
+     451,
+     0.965706
+    ],
+    [
+     452,
+     0.980324
+    ],
+    [
+     453,
+     0.991084
+    ],
+    [
+     454,
+     0.997728
+    ],
+    [
+     455,
+     0.0
+    ]
+   ],
+   "fac_vs_dissolve_smoothstep_max_abs": 0.0,
+   "copy_members": 35,
+   "member_parents": {
+    "B010 | Carry the four": 5,
+    "ID | canoe plaque": 4,
+    "ID | galleon plaque": 4,
+    "ID | yacht plaque": 4,
+    "Name tag | linen loop": 4,
+    "Sticker | galleon": 3,
+    "Name tag | brass eye": 3,
+    "Sticker | canoe": 2,
+    "B011 | Fit the eye": 2,
+    "Sticker | yacht": 2,
+    "B010 | Match the lookup": 1,
+    "Recognition | glint": 1
+   },
+   "originals_with_alpha_fade": 0,
+   "pixel_change_in_fix1_cycles": true,
+   "frames_with_layer_difference": [
+    420,
+    421,
+    422,
+    423,
+    424,
+    425,
+    426,
+    427,
+    428,
+    429,
+    430,
+    431,
+    432,
+    433,
+    434,
+    435,
+    436,
+    437,
+    438,
+    439,
+    440,
+    441,
+    442,
+    443
+   ],
+   "max_fac_on_difference_frames": 0.7407,
+   "differing_objects": 33,
+   "differing_objects_outside_members": [],
+   "live_layer_motion": {
+    "n_members": 35,
+    "scale_first": [
+     0.0,
+     0.225,
+     0.259,
+     1.0
+    ],
+    "scale_last": [
+     0.0
+    ],
+    "scale_min": 0.0
+   },
+   "words": [
+    [
+     418,
+     "suppose"
+    ],
+    [
+     423,
+     "you"
+    ],
+    [
+     434,
+     "only"
+    ],
+    [
+     440,
+     "had"
+    ],
+    [
+     448,
+     "the"
+    ],
+    [
+     453,
+     "numbers."
+    ]
+   ],
+   "status": "stale_leftover_changes_cycles_pixels",
+   "gen": "no fade in GEN: v1 replaced this fade with the grow/shrink already in the live layer (apply_u2v1 shrink_exit / flights); GEN frames compare against the live-layer dump as ordinary frames; the two-layer Cycles picture of FIX1 is not a target"
+  },
+  {
+   "first": 716,
+   "last": 727,
+   "frames": 12,
+   "kind": "enter",
+   "fac_measured": [
+    [
+     716,
+     0.0
+    ],
+    [
+     717,
+     0.976709
+    ],
+    [
+     718,
+     0.912847
+    ],
+    [
+     719,
+     0.81743
+    ],
+    [
+     720,
+     0.699474
+    ],
+    [
+     721,
+     0.567994
+    ],
+    [
+     722,
+     0.432006
+    ],
+    [
+     723,
+     0.300526
+    ],
+    [
+     724,
+     0.18257
+    ],
+    [
+     725,
+     0.087153
+    ],
+    [
+     726,
+     0.023291
+    ],
+    [
+     727,
+     0.0
+    ]
+   ],
+   "fac_vs_dissolve_smoothstep_max_abs": 0.0,
+   "copy_members": 7,
+   "member_parents": {
+    "Trade | galleon plaque": 4,
+    "Sticker | galleon.001": 3
+   },
+   "originals_with_alpha_fade": 0,
+   "pixel_change_in_fix1_cycles": true,
+   "frames_with_layer_difference": [
+    721,
+    722,
+    723,
+    724,
+    725,
+    726
+   ],
+   "max_fac_on_difference_frames": 0.568,
+   "differing_objects": 7,
+   "differing_objects_outside_members": [],
+   "live_layer_motion": {
+    "n_members": 7,
+    "scale_first": [
+     0.0
+    ],
+    "scale_last": [
+     0.225,
+     1.0
+    ],
+    "scale_min": 0.0
+   },
+   "words": [
+    [
+     716,
+     "in"
+    ],
+    [
+     723,
+     "the"
+    ],
+    [
+     726,
+     "word"
+    ],
+    [
+     731,
+     "galleon"
+    ]
+   ],
+   "status": "stale_leftover_changes_cycles_pixels",
+   "gen": "no fade in GEN: v1 replaced this fade with the grow/shrink already in the live layer (apply_u2v1 shrink_exit / flights); GEN frames compare against the live-layer dump as ordinary frames; the two-layer Cycles picture of FIX1 is not a target"
+  },
+  {
+   "first": 751,
+   "last": 762,
+   "frames": 12,
+   "kind": "enter",
+   "fac_measured": [
+    [
+     751,
+     0.0
+    ],
+    [
+     752,
+     0.976709
+    ],
+    [
+     753,
+     0.912847
+    ],
+    [
+     754,
+     0.81743
+    ],
+    [
+     755,
+     0.699474
+    ],
+    [
+     756,
+     0.567994
+    ],
+    [
+     757,
+     0.432006
+    ],
+    [
+     758,
+     0.300526
+    ],
+    [
+     759,
+     0.18257
+    ],
+    [
+     760,
+     0.087153
+    ],
+    [
+     761,
+     0.023291
+    ],
+    [
+     762,
+     0.0
+    ]
+   ],
+   "fac_vs_dissolve_smoothstep_max_abs": 0.0,
+   "copy_members": 6,
+   "member_parents": {
+    "Trade | yacht plaque": 4,
+    "Sticker | yacht.001": 2
+   },
+   "originals_with_alpha_fade": 0,
+   "pixel_change_in_fix1_cycles": true,
+   "frames_with_layer_difference": [
+    752,
+    753,
+    754,
+    755,
+    756,
+    757,
+    758,
+    759,
+    760,
+    761
+   ],
+   "max_fac_on_difference_frames": 0.9767,
+   "differing_objects": 6,
+   "differing_objects_outside_members": [],
+   "live_layer_motion": {
+    "n_members": 6,
+    "scale_first": [
+     0.007,
+     0.03
+    ],
+    "scale_last": [
+     0.225,
+     1.0
+    ],
+    "scale_min": 0.007
+   },
+   "words": [
+    [
+     746,
+     "that"
+    ],
+    [
+     750,
+     "meant"
+    ],
+    [
+     755,
+     "twice"
+    ],
+    [
+     762,
+     "a"
+    ]
+   ],
+   "status": "stale_leftover_changes_cycles_pixels",
+   "gen": "no fade in GEN: v1 replaced this fade with the grow/shrink already in the live layer (apply_u2v1 shrink_exit / flights); GEN frames compare against the live-layer dump as ordinary frames; the two-layer Cycles picture of FIX1 is not a target"
+  },
+  {
+   "first": 817,
+   "last": 828,
+   "frames": 12,
+   "kind": "enter",
+   "fac_measured": [
+    [
+     817,
+     0.0
+    ],
+    [
+     818,
+     0.976709
+    ],
+    [
+     819,
+     0.912847
+    ],
+    [
+     820,
+     0.81743
+    ],
+    [
+     821,
+     0.699474
+    ],
+    [
+     822,
+     0.567994
+    ],
+    [
+     823,
+     0.432006
+    ],
+    [
+     824,
+     0.300526
+    ],
+    [
+     825,
+     0.18257
+    ],
+    [
+     826,
+     0.087153
+    ],
+    [
+     827,
+     0.023291
+    ],
+    [
+     828,
+     0.0
+    ]
+   ],
+   "fac_vs_dissolve_smoothstep_max_abs": 0.0,
+   "copy_members": 6,
+   "member_parents": {
+    "Trade | canoe plaque": 4,
+    "Sticker | canoe.001": 2
+   },
+   "originals_with_alpha_fade": 0,
+   "pixel_change_in_fix1_cycles": true,
+   "frames_with_layer_difference": [
+    818,
+    819,
+    820,
+    821,
+    822,
+    823,
+    824,
+    825,
+    826,
+    827
+   ],
+   "max_fac_on_difference_frames": 0.9767,
+   "differing_objects": 6,
+   "differing_objects_outside_members": [],
+   "live_layer_motion": {
+    "n_members": 6,
+    "scale_first": [
+     0.225,
+     1.0
+    ],
+    "scale_last": [
+     0.225,
+     1.0
+    ],
+    "scale_min": 0.225
+   },
+   "words": [
+    [
+     818,
+     "Watch"
+    ],
+    [
+     831,
+     "what"
+    ]
+   ],
+   "status": "stale_leftover_changes_cycles_pixels",
+   "gen": "no fade in GEN: v1 replaced this fade with the grow/shrink already in the live layer (apply_u2v1 shrink_exit / flights); GEN frames compare against the live-layer dump as ordinary frames; the two-layer Cycles picture of FIX1 is not a target"
+  },
+  {
+   "first": 1082,
+   "last": 1108,
+   "frames": 27,
+   "kind": "exit",
+   "fac_measured": [
+    [
+     1082,
+     0.0
+    ],
+    [
+     1083,
+     0.004324
+    ],
+    [
+     1084,
+     0.016841
+    ],
+    [
+     1085,
+     0.036868
+    ],
+    [
+     1086,
+     0.063723
+    ],
+    [
+     1087,
+     0.096723
+    ],
+    [
+     1088,
+     0.135184
+    ],
+    [
+     1089,
+     0.178425
+    ],
+    [
+     1090,
+     0.225762
+    ],
+    [
+     1091,
+     0.276513
+    ],
+    [
+     1092,
+     0.329995
+    ],
+    [
+     1093,
+     0.385526
+    ],
+    [
+     1094,
+     0.442421
+    ],
+    [
+     1095,
+     0.5
+    ],
+    [
+     1096,
+     0.557579
+    ],
+    [
+     1097,
+     0.614474
+    ],
+    [
+     1098,
+     0.670005
+    ],
+    [
+     1099,
+     0.723487
+    ],
+    [
+     1100,
+     0.774238
+    ],
+    [
+     1101,
+     0.821575
+    ],
+    [
+     1102,
+     0.864816
+    ],
+    [
+     1103,
+     0.903277
+    ],
+    [
+     1104,
+     0.936277
+    ],
+    [
+     1105,
+     0.963132
+    ],
+    [
+     1106,
+     0.983159
+    ],
+    [
+     1107,
+     0.995676
+    ],
+    [
+     1108,
+     0.0
+    ]
+   ],
+   "fac_vs_dissolve_smoothstep_max_abs": 0.0,
+   "copy_members": 7,
+   "member_parents": {
+    "Trade | canoe plaque": 4,
+    "Sticker | canoe.001": 2,
+    "Recognition | glint.001": 1
+   },
+   "originals_with_alpha_fade": 0,
+   "pixel_change_in_fix1_cycles": true,
+   "frames_with_layer_difference": [
+    1083,
+    1084,
+    1085,
+    1086,
+    1087,
+    1088,
+    1089,
+    1090,
+    1091,
+    1092,
+    1093,
+    1094,
+    1095,
+    1096,
+    1097,
+    1098,
+    1099,
+    1100,
+    1101
+   ],
+   "max_fac_on_difference_frames": 0.8216,
+   "differing_objects": 6,
+   "differing_objects_outside_members": [],
+   "live_layer_motion": {
+    "n_members": 7,
+    "scale_first": [
+     0.0,
+     0.225,
+     1.0
+    ],
+    "scale_last": [
+     0.0
+    ],
+    "scale_min": 0.0
+   },
+   "words": [
+    [
+     1086,
+     "could"
+    ],
+    [
+     1089,
+     "give"
+    ],
+    [
+     1095,
+     "anything"
+    ],
+    [
+     1105,
+     "twice"
+    ]
+   ],
+   "status": "stale_leftover_changes_cycles_pixels",
+   "gen": "no fade in GEN: v1 replaced this fade with the grow/shrink already in the live layer (apply_u2v1 shrink_exit / flights); GEN frames compare against the live-layer dump as ordinary frames; the two-layer Cycles picture of FIX1 is not a target"
+  },
+  {
+   "first": 1273,
+   "last": 1305,
+   "frames": 33,
+   "kind": "exit",
+   "fac_measured": [
+    [
+     1273,
+     0.0
+    ],
+    [
+     1274,
+     0.002869
+    ],
+    [
+     1275,
+     0.01123
+    ],
+    [
+     1276,
+     0.024719
+    ],
+    [
+     1277,
+     0.042969
+    ],
+    [
+     1278,
+     0.065613
+    ],
+    [
+     1279,
+     0.092285
+    ],
+    [
+     1280,
+     0.12262
+    ],
+    [
+     1281,
+     0.15625
+    ],
+    [
+     1282,
+     0.19281
+    ],
+    [
+     1283,
+     0.231934
+    ],
+    [
+     1284,
+     0.273254
+    ],
+    [
+     1285,
+     0.316406
+    ],
+    [
+     1286,
+     0.361023
+    ],
+    [
+     1287,
+     0.406738
+    ],
+    [
+     1288,
+     0.453186
+    ],
+    [
+     1289,
+     0.5
+    ],
+    [
+     1290,
+     0.546814
+    ],
+    [
+     1291,
+     0.593262
+    ],
+    [
+     1292,
+     0.638977
+    ],
+    [
+     1293,
+     0.683594
+    ],
+    [
+     1294,
+     0.726746
+    ],
+    [
+     1295,
+     0.768066
+    ],
+    [
+     1296,
+     0.80719
+    ],
+    [
+     1297,
+     0.84375
+    ],
+    [
+     1298,
+     0.87738
+    ],
+    [
+     1299,
+     0.907715
+    ],
+    [
+     1300,
+     0.934387
+    ],
+    [
+     1301,
+     0.957031
+    ],
+    [
+     1302,
+     0.975281
+    ],
+    [
+     1303,
+     0.98877
+    ],
+    [
+     1304,
+     0.997131
+    ],
+    [
+     1305,
+     0.0
+    ]
+   ],
+   "fac_vs_dissolve_smoothstep_max_abs": 0.0,
+   "copy_members": 30,
+   "member_parents": {
+    "B015 | Composing tip": 13,
+    "B015 | anything plaque": 4,
+    "Trade | galleon plaque": 4,
+    "Trade | yacht plaque": 4,
+    "Sticker | galleon.001": 3,
+    "Sticker | yacht.001": 2
+   },
+   "originals_with_alpha_fade": 0,
+   "pixel_change_in_fix1_cycles": true,
+   "frames_with_layer_difference": [
+    1274,
+    1275,
+    1276,
+    1277,
+    1278,
+    1279,
+    1280,
+    1281,
+    1282,
+    1283,
+    1284,
+    1285,
+    1286,
+    1287,
+    1288,
+    1289,
+    1290,
+    1291,
+    1292,
+    1293,
+    1294,
+    1295
+   ],
+   "max_fac_on_difference_frames": 0.7681,
+   "differing_objects": 17,
+   "differing_objects_outside_members": [],
+   "live_layer_motion": {
+    "n_members": 30,
+    "scale_first": [
+     0.0,
+     0.225,
+     1.0
+    ],
+    "scale_last": [
+     0.0
+    ],
+    "scale_min": 0.0
+   },
+   "words": [
+    [
+     1267,
+     "words."
+    ],
+    [
+     1306,
+     "The"
+    ],
+    [
+     1308,
+     "arithmetic"
+    ]
+   ],
+   "status": "stale_leftover_changes_cycles_pixels",
+   "gen": "no fade in GEN: v1 replaced this fade with the grow/shrink already in the live layer (apply_u2v1 shrink_exit / flights); GEN frames compare against the live-layer dump as ordinary frames; the two-layer Cycles picture of FIX1 is not a target"
+  },
+  {
+   "first": 1409,
+   "last": 1444,
+   "frames": 36,
+   "kind": "exit",
+   "fac_measured": [
+    [
+     1409,
+     0.0
+    ],
+    [
+     1410,
+     0.002402
+    ],
+    [
+     1411,
+     0.009423
+    ],
+    [
+     1412,
+     0.020781
+    ],
+    [
+     1413,
+     0.036198
+    ],
+    [
+     1414,
+     0.055394
+    ],
+    [
+     1415,
+     0.078087
+    ],
+    [
+     1416,
+     0.104
+    ],
+    [
+     1417,
+     0.132851
+    ],
+    [
+     1418,
+     0.164362
+    ],
+    [
+     1419,
+     0.198251
+    ],
+    [
+     1420,
+     0.234239
+    ],
+    [
+     1421,
+     0.272047
+    ],
+    [
+     1422,
+     0.311394
+    ],
+    [
+     1423,
+     0.352
+    ],
+    [
+     1424,
+     0.393586
+    ],
+    [
+     1425,
+     0.435872
+    ],
+    [
+     1426,
+     0.478577
+    ],
+    [
+     1427,
+     0.521423
+    ],
+    [
+     1428,
+     0.564128
+    ],
+    [
+     1429,
+     0.606414
+    ],
+    [
+     1430,
+     0.648
+    ],
+    [
+     1431,
+     0.688606
+    ],
+    [
+     1432,
+     0.727953
+    ],
+    [
+     1433,
+     0.765761
+    ],
+    [
+     1434,
+     0.801749
+    ],
+    [
+     1435,
+     0.835638
+    ],
+    [
+     1436,
+     0.867149
+    ],
+    [
+     1437,
+     0.896
+    ],
+    [
+     1438,
+     0.921913
+    ],
+    [
+     1439,
+     0.944606
+    ],
+    [
+     1440,
+     0.963802
+    ],
+    [
+     1441,
+     0.979219
+    ],
+    [
+     1442,
+     0.990577
+    ],
+    [
+     1443,
+     0.997598
+    ],
+    [
+     1444,
+     0.0
+    ]
+   ],
+   "fac_vs_dissolve_smoothstep_max_abs": 0.0,
+   "copy_members": 130,
+   "member_parents": {
+    "B013 | Marked face": 33,
+    "B013 | Marked face.001": 33,
+    "B013 | Marked face.002": 33,
+    "B013 | Twice": 6,
+    "Engraved brass.001": 5,
+    "B015 | 4 to 8": 5,
+    "B013 | Hinge": 4,
+    "Engraved brass": 3,
+    "B015 | Specular": 3,
+    "B015 | Specular.001": 3,
+    "B013 | Keeper": 2
+   },
+   "originals_with_alpha_fade": 0,
+   "pixel_change_in_fix1_cycles": true,
+   "frames_with_layer_difference": [
+    1410,
+    1411,
+    1412,
+    1413,
+    1414,
+    1415,
+    1416,
+    1417,
+    1418,
+    1419,
+    1420,
+    1421,
+    1422,
+    1423,
+    1424,
+    1425,
+    1426,
+    1427,
+    1428,
+    1429,
+    1430,
+    1431,
+    1432
+   ],
+   "max_fac_on_difference_frames": 0.728,
+   "differing_objects": 124,
+   "differing_objects_outside_members": [],
+   "live_layer_motion": {
+    "n_members": 130,
+    "scale_first": [
+     0.0,
+     0.245,
+     1.0
+    ],
+    "scale_last": [
+     0.0
+    ],
+    "scale_min": 0.0
+   },
+   "words": [
+    [
+     1443,
+     "Maybe"
+    ]
+   ],
+   "status": "stale_leftover_changes_cycles_pixels",
+   "gen": "no fade in GEN: v1 replaced this fade with the grow/shrink already in the live layer (apply_u2v1 shrink_exit / flights); GEN frames compare against the live-layer dump as ordinary frames; the two-layer Cycles picture of FIX1 is not a target"
+  },
+  {
+   "first": 1453,
+   "last": 1468,
+   "frames": 16,
+   "kind": "enter",
+   "fac_measured": [
+    [
+     1453,
+     0.0
+    ],
+    [
+     1454,
+     0.987259
+    ],
+    [
+     1455,
+     0.951407
+    ],
+    [
+     1456,
+     0.896
+    ],
+    [
+     1457,
+     0.824593
+    ],
+    [
+     1458,
+     0.740741
+    ],
+    [
+     1459,
+     0.648
+    ],
+    [
+     1460,
+     0.549926
+    ],
+    [
+     1461,
+     0.450074
+    ],
+    [
+     1462,
+     0.352
+    ],
+    [
+     1463,
+     0.259259
+    ],
+    [
+     1464,
+     0.175407
+    ],
+    [
+     1465,
+     0.104
+    ],
+    [
+     1466,
+     0.048593
+    ],
+    [
+     1467,
+     0.012741
+    ],
+    [
+     1468,
+     0.0
+    ]
+   ],
+   "fac_vs_dissolve_smoothstep_max_abs": 0.0,
+   "copy_members": 29,
+   "member_parents": {
+    "B016 | Walnut cover": 29
+   },
+   "originals_with_alpha_fade": 29,
+   "pixel_change_in_fix1_cycles": true,
+   "frames_with_layer_difference": [
+    1454,
+    1455,
+    1456,
+    1457,
+    1458,
+    1459,
+    1460,
+    1461,
+    1462,
+    1463,
+    1464,
+    1465,
+    1466,
+    1467
+   ],
+   "max_fac_on_difference_frames": 0.9873,
+   "differing_objects": 29,
+   "differing_objects_outside_members": [],
+   "live_layer_motion": {
+    "n_members": 29,
+    "scale_first": [
+     1.0
+    ],
+    "scale_last": [
+     1.0
+    ],
+    "scale_min": 1.0
+   },
+   "words": [
+    [
+     1456,
+     "we"
+    ],
+    [
+     1463,
+     "could"
+    ],
+    [
+     1466,
+     "choose"
+    ],
+    [
+     1471,
+     "the"
+    ]
+   ],
+   "status": "real_fade",
+   "gen": "kit/fades.key_fade (one control, 2 sparse keys); C2 target = measured original colour[3] alpha (what the shipped fast render drew), not the compositor smoothstep"
+  },
+  {
+   "first": 1516,
+   "last": 1527,
+   "frames": 12,
+   "kind": "enter",
+   "fac_measured": [
+    [
+     1516,
+     0.0
+    ],
+    [
+     1517,
+     0.976709
+    ],
+    [
+     1518,
+     0.912847
+    ],
+    [
+     1519,
+     0.81743
+    ],
+    [
+     1520,
+     0.699474
+    ],
+    [
+     1521,
+     0.567994
+    ],
+    [
+     1522,
+     0.432006
+    ],
+    [
+     1523,
+     0.300526
+    ],
+    [
+     1524,
+     0.18257
+    ],
+    [
+     1525,
+     0.087153
+    ],
+    [
+     1526,
+     0.023291
+    ],
+    [
+     1527,
+     0.0
+    ]
+   ],
+   "fac_vs_dissolve_smoothstep_max_abs": 0.0,
+   "copy_members": 6,
+   "member_parents": {
+    "Ordinal | canoe plaque": 4,
+    "Sticker | canoe.002": 2
+   },
+   "originals_with_alpha_fade": 0,
+   "pixel_change_in_fix1_cycles": true,
+   "frames_with_layer_difference": [
+    1517,
+    1518,
+    1519,
+    1520,
+    1521,
+    1522,
+    1523,
+    1524,
+    1525,
+    1526
+   ],
+   "max_fac_on_difference_frames": 0.9767,
+   "differing_objects": 6,
+   "differing_objects_outside_members": [],
+   "live_layer_motion": {
+    "n_members": 6,
+    "scale_first": [
+     0.0
+    ],
+    "scale_last": [
+     0.225,
+     1.0
+    ],
+    "scale_min": 0.0
+   },
+   "words": [
+    [
+     1521,
+     "Suppose"
+    ],
+    [
+     1522,
+     "we"
+    ],
+    [
+     1532,
+     "put"
+    ]
+   ],
+   "status": "stale_leftover_changes_cycles_pixels",
+   "gen": "no fade in GEN: v1 replaced this fade with the grow/shrink already in the live layer (apply_u2v1 shrink_exit / flights); GEN frames compare against the live-layer dump as ordinary frames; the two-layer Cycles picture of FIX1 is not a target"
+  },
+  {
+   "first": 1538,
+   "last": 1549,
+   "frames": 12,
+   "kind": "enter",
+   "fac_measured": [
+    [
+     1538,
+     0.0
+    ],
+    [
+     1539,
+     0.976709
+    ],
+    [
+     1540,
+     0.912847
+    ],
+    [
+     1541,
+     0.81743
+    ],
+    [
+     1542,
+     0.699474
+    ],
+    [
+     1543,
+     0.567994
+    ],
+    [
+     1544,
+     0.432006
+    ],
+    [
+     1545,
+     0.300526
+    ],
+    [
+     1546,
+     0.18257
+    ],
+    [
+     1547,
+     0.087153
+    ],
+    [
+     1548,
+     0.023291
+    ],
+    [
+     1549,
+     0.0
+    ]
+   ],
+   "fac_vs_dissolve_smoothstep_max_abs": 0.0,
+   "copy_members": 6,
+   "member_parents": {
+    "Ordinal | yacht plaque": 4,
+    "Sticker | yacht.002": 2
+   },
+   "originals_with_alpha_fade": 0,
+   "pixel_change_in_fix1_cycles": true,
+   "frames_with_layer_difference": [
+    1539,
+    1540,
+    1541,
+    1542,
+    1543,
+    1544,
+    1545,
+    1546,
+    1547,
+    1548
+   ],
+   "max_fac_on_difference_frames": 0.9767,
+   "differing_objects": 6,
+   "differing_objects_outside_members": [],
+   "live_layer_motion": {
+    "n_members": 6,
+    "scale_first": [
+     0.0
+    ],
+    "scale_last": [
+     0.225,
+     1.0
+    ],
+    "scale_min": 0.0
+   },
+   "words": [
+    [
+     1532,
+     "put"
+    ],
+    [
+     1537,
+     "these"
+    ],
+    [
+     1543,
+     "three"
+    ],
+    [
+     1550,
+     "vessels"
+    ]
+   ],
+   "status": "stale_leftover_changes_cycles_pixels",
+   "gen": "no fade in GEN: v1 replaced this fade with the grow/shrink already in the live layer (apply_u2v1 shrink_exit / flights); GEN frames compare against the live-layer dump as ordinary frames; the two-layer Cycles picture of FIX1 is not a target"
+  },
+  {
+   "first": 1560,
+   "last": 1571,
+   "frames": 12,
+   "kind": "enter",
+   "fac_measured": [
+    [
+     1560,
+     0.0
+    ],
+    [
+     1561,
+     0.976709
+    ],
+    [
+     1562,
+     0.912847
+    ],
+    [
+     1563,
+     0.81743
+    ],
+    [
+     1564,
+     0.699474
+    ],
+    [
+     1565,
+     0.567994
+    ],
+    [
+     1566,
+     0.432006
+    ],
+    [
+     1567,
+     0.300526
+    ],
+    [
+     1568,
+     0.18257
+    ],
+    [
+     1569,
+     0.087153
+    ],
+    [
+     1570,
+     0.023291
+    ],
+    [
+     1571,
+     0.0
+    ]
+   ],
+   "fac_vs_dissolve_smoothstep_max_abs": 0.0,
+   "copy_members": 7,
+   "member_parents": {
+    "Ordinal | galleon plaque": 4,
+    "Sticker | galleon.002": 3
+   },
+   "originals_with_alpha_fade": 0,
+   "pixel_change_in_fix1_cycles": true,
+   "frames_with_layer_difference": [
+    1561,
+    1562,
+    1563,
+    1564,
+    1565,
+    1566,
+    1567,
+    1568,
+    1569,
+    1570
+   ],
+   "max_fac_on_difference_frames": 0.9767,
+   "differing_objects": 7,
+   "differing_objects_outside_members": [],
+   "live_layer_motion": {
+    "n_members": 7,
+    "scale_first": [
+     0.0
+    ],
+    "scale_last": [
+     0.225,
+     1.0
+    ],
+    "scale_min": 0.0
+   },
+   "words": [
+    [
+     1560,
+     "in"
+    ],
+    [
+     1567,
+     "order"
+    ],
+    [
+     1573,
+     "by"
+    ]
+   ],
+   "status": "stale_leftover_changes_cycles_pixels",
+   "gen": "no fade in GEN: v1 replaced this fade with the grow/shrink already in the live layer (apply_u2v1 shrink_exit / flights); GEN frames compare against the live-layer dump as ordinary frames; the two-layer Cycles picture of FIX1 is not a target"
+  },
+  {
+   "first": 1679,
+   "last": 1696,
+   "frames": 18,
+   "kind": "exit",
+   "fac_measured": [
+    [
+     1679,
+     0.0
+    ],
+    [
+     1680,
+     0.009974
+    ],
+    [
+     1681,
+     0.038266
+    ],
+    [
+     1682,
+     0.082434
+    ],
+    [
+     1683,
+     0.140037
+    ],
+    [
+     1684,
+     0.20863
+    ],
+    [
+     1685,
+     0.285772
+    ],
+    [
+     1686,
+     0.369021
+    ],
+    [
+     1687,
+     0.455933
+    ],
+    [
+     1688,
+     0.544067
+    ],
+    [
+     1689,
+     0.630979
+    ],
+    [
+     1690,
+     0.714228
+    ],
+    [
+     1691,
+     0.79137
+    ],
+    [
+     1692,
+     0.859963
+    ],
+    [
+     1693,
+     0.917566
+    ],
+    [
+     1694,
+     0.961734
+    ],
+    [
+     1695,
+     0.990026
+    ],
+    [
+     1696,
+     0.0
+    ]
+   ],
+   "fac_vs_dissolve_smoothstep_max_abs": 0.0,
+   "copy_members": 7,
+   "member_parents": {
+    "B016 | Growing head": 3,
+    "B016 | Rising length": 2,
+    "B016 | Right means larger": 2
+   },
+   "originals_with_alpha_fade": 0,
+   "pixel_change_in_fix1_cycles": false,
+   "frames_with_layer_difference": [],
+   "max_fac_on_difference_frames": 0,
+   "differing_objects": 0,
+   "differing_objects_outside_members": [],
+   "live_layer_motion": {
+    "n_members": 7,
+    "scale_first": [
+     1.0,
+     1.12
+    ],
+    "scale_last": [
+     1.0,
+     1.12
+    ],
+    "scale_min": 1.0
+   },
+   "words": [
+    [
+     1697,
+     "But"
+    ]
+   ],
+   "status": "no_visible_change",
+   "gen": "compare as ordinary frames (layers identical on every Fac>0 frame)"
+  },
+  {
+   "first": 1727,
+   "last": 1752,
+   "frames": 26,
+   "kind": "enter",
+   "fac_measured": [
+    [
+     1727,
+     0.0
+    ],
+    [
+     1728,
+     0.995328
+    ],
+    [
+     1729,
+     0.981824
+    ],
+    [
+     1730,
+     0.960256
+    ],
+    [
+     1731,
+     0.931392
+    ],
+    [
+     1732,
+     0.896
+    ],
+    [
+     1733,
+     0.854848
+    ],
+    [
+     1734,
+     0.808704
+    ],
+    [
+     1735,
+     0.758336
+    ],
+    [
+     1736,
+     0.704512
+    ],
+    [
+     1737,
+     0.648
+    ],
+    [
+     1738,
+     0.589568
+    ],
+    [
+     1739,
+     0.529984
+    ],
+    [
+     1740,
+     0.470016
+    ],
+    [
+     1741,
+     0.410432
+    ],
+    [
+     1742,
+     0.352
+    ],
+    [
+     1743,
+     0.295488
+    ],
+    [
+     1744,
+     0.241664
+    ],
+    [
+     1745,
+     0.191296
+    ],
+    [
+     1746,
+     0.145152
+    ],
+    [
+     1747,
+     0.104
+    ],
+    [
+     1748,
+     0.068608
+    ],
+    [
+     1749,
+     0.039744
+    ],
+    [
+     1750,
+     0.018176
+    ],
+    [
+     1751,
+     0.004672
+    ],
+    [
+     1752,
+     0.0
+    ]
+   ],
+   "fac_vs_dissolve_smoothstep_max_abs": 0.0,
+   "copy_members": 19,
+   "member_parents": {
+    "Era | compass": 10,
+    "Era | concertina": 5,
+    "Compass | rolled pin": 4
+   },
+   "originals_with_alpha_fade": 0,
+   "pixel_change_in_fix1_cycles": true,
+   "frames_with_layer_difference": [
+    1751
+   ],
+   "max_fac_on_difference_frames": 0.0047,
+   "differing_objects": 19,
+   "differing_objects_outside_members": [],
+   "live_layer_motion": {
+    "n_members": 19,
+    "scale_first": [
+     0.0
+    ],
+    "scale_last": [
+     0.048,
+     0.198
+    ],
+    "scale_min": 0.0
+   },
+   "words": [
+    [
+     1724,
+     "brings"
+    ],
+    [
+     1733,
+     "to"
+    ],
+    [
+     1740,
+     "mind"
+    ],
+    [
+     1747,
+     "an"
+    ],
+    [
+     1754,
+     "earlier"
+    ]
+   ],
+   "status": "stale_leftover_changes_cycles_pixels",
+   "gen": "no fade in GEN: v1 replaced this fade with the grow/shrink already in the live layer (apply_u2v1 shrink_exit / flights); GEN frames compare against the live-layer dump as ordinary frames; the two-layer Cycles picture of FIX1 is not a target"
+  },
+  {
+   "first": 2250,
+   "last": 2262,
+   "frames": 13,
+   "kind": "exit",
+   "fac_measured": [
+    [
+     2250,
+     0.0
+    ],
+    [
+     2251,
+     0.019676
+    ],
+    [
+     2252,
+     0.074074
+    ],
+    [
+     2253,
+     0.15625
+    ],
+    [
+     2254,
+     0.259259
+    ],
+    [
+     2255,
+     0.376157
+    ],
+    [
+     2256,
+     0.5
+    ],
+    [
+     2257,
+     0.623843
+    ],
+    [
+     2258,
+     0.740741
+    ],
+    [
+     2259,
+     0.84375
+    ],
+    [
+     2260,
+     0.925926
+    ],
+    [
+     2261,
+     0.980324
+    ],
+    [
+     2262,
+     0.0
+    ]
+   ],
+   "fac_vs_dissolve_smoothstep_max_abs": 0.0,
+   "copy_members": 14,
+   "member_parents": {
+    "B019 | Four": 7,
+    "Name tag | linen loop.001": 4,
+    "Name tag | brass eye.001": 3
+   },
+   "originals_with_alpha_fade": 0,
+   "pixel_change_in_fix1_cycles": true,
+   "frames_with_layer_difference": [
+    2251,
+    2252,
+    2253,
+    2254,
+    2255,
+    2256,
+    2257,
+    2258,
+    2259,
+    2260,
+    2261
+   ],
+   "max_fac_on_difference_frames": 0.9803,
+   "differing_objects": 14,
+   "differing_objects_outside_members": [],
+   "live_layer_motion": {
+    "n_members": 14,
+    "scale_first": [
+     0.245,
+     0.945
+    ],
+    "scale_last": [
+     0.0
+    ],
+    "scale_min": 0.0
+   },
+   "words": [
+    [
+     2255,
+     "And"
+    ],
+    [
+     2259,
+     "if"
+    ],
+    [
+     2262,
+     "we"
+    ],
+    [
+     2265,
+     "assign"
+    ]
+   ],
+   "status": "stale_leftover_changes_cycles_pixels",
+   "gen": "no fade in GEN: v1 replaced this fade with the grow/shrink already in the live layer (apply_u2v1 shrink_exit / flights); GEN frames compare against the live-layer dump as ordinary frames; the two-layer Cycles picture of FIX1 is not a target"
+  },
+  {
+   "first": 2440,
+   "last": 2457,
+   "frames": 18,
+   "kind": "exit",
+   "fac_measured": [
+    [
+     2440,
+     0.0
+    ],
+    [
+     2441,
+     0.009974
+    ],
+    [
+     2442,
+     0.038266
+    ],
+    [
+     2443,
+     0.082434
+    ],
+    [
+     2444,
+     0.140037
+    ],
+    [
+     2445,
+     0.20863
+    ],
+    [
+     2446,
+     0.285772
+    ],
+    [
+     2447,
+     0.369021
+    ],
+    [
+     2448,
+     0.455933
+    ],
+    [
+     2449,
+     0.544067
+    ],
+    [
+     2450,
+     0.630979
+    ],
+    [
+     2451,
+     0.714228
+    ],
+    [
+     2452,
+     0.79137
+    ],
+    [
+     2453,
+     0.859963
+    ],
+    [
+     2454,
+     0.917566
+    ],
+    [
+     2455,
+     0.961734
+    ],
+    [
+     2456,
+     0.990026
+    ],
+    [
+     2457,
+     0.0
+    ]
+   ],
+   "fac_vs_dissolve_smoothstep_max_abs": 0.0,
+   "copy_members": 7,
+   "member_parents": {
+    "B016 | Qualitative size": 7
+   },
+   "originals_with_alpha_fade": 0,
+   "pixel_change_in_fix1_cycles": true,
+   "frames_with_layer_difference": [
+    2441,
+    2442,
+    2443,
+    2444,
+    2445,
+    2446,
+    2447,
+    2448,
+    2449,
+    2450,
+    2451,
+    2452,
+    2453,
+    2454,
+    2455
+   ],
+   "max_fac_on_difference_frames": 0.9617,
+   "differing_objects": 7,
+   "differing_objects_outside_members": [],
+   "live_layer_motion": {
+    "n_members": 7,
+    "scale_first": [
+     0.227,
+     0.228,
+     1.0
+    ],
+    "scale_last": [
+     0.0
+    ],
+    "scale_min": 0.0
+   },
+   "words": [
+    [
+     2457,
+     "We"
+    ]
+   ],
+   "status": "stale_leftover_changes_cycles_pixels",
+   "gen": "no fade in GEN: v1 replaced this fade with the grow/shrink already in the live layer (apply_u2v1 shrink_exit / flights); GEN frames compare against the live-layer dump as ordinary frames; the two-layer Cycles picture of FIX1 is not a target"
+  }
+ ]
+}

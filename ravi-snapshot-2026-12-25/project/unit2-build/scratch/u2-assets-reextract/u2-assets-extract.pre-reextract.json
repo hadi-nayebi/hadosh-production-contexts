@@ -1,0 +1,142 @@
+{
+ "job": "U2-ASSETS",
+ "source": "/home/hatch/workspace/projects/section-zero-blender/unit2-ravi-v1/work/project/opening/Picture-02-FIX1.blend",
+ "source_sha256": "c4b010e9f017fc9079c18d8abdc0609f1ec9ce26eaf5ba61e5057a8ea78500ce",
+ "output": "/home/hatch/workspace/projects/section-zero-blender/unit2-build/assets/u2_props.blend",
+ "output_sha256": "afaa0b683791e2d6480af709f669ac06d78b70bbe9937ad87178456a65c9baec",
+ "objects": 549,
+ "collections": {
+  "u2_props:02.01   /   The assignments": "U2 | 02.01   /   The assignments",
+  "u2_props:02.02   /   Twice belongs to the numbers": "U2 | 02.02   /   Twice belongs to the numbers",
+  "u2_props:02.03   /   Size and era": "U2 | 02.03   /   Size and era",
+  "u2_props:06  \u2022  B007   /   The idea": "U2 | 06  \u2022  B007   /   The idea",
+  "u2_props:07  \u2022  B001\u201303   /   The task": "U2 | 07  \u2022  B001\u201303   /   The task",
+  "u2_props:Printed surfaces": "U2 | Printed surfaces"
+ },
+ "labels": [
+  {
+   "object": "Ink | SIZE",
+   "body": "SIZE",
+   "frame": 1597,
+   "cap_px_before": 24.88,
+   "cap_px_after": 16.02,
+   "target_px": 16.0,
+   "scale_factor": 0.6432
+  },
+  {
+   "object": "Ink | canoe",
+   "body": "canoe",
+   "frame": 50,
+   "cap_px_before": 25.08,
+   "cap_px_after": 20.04,
+   "target_px": 20.0,
+   "scale_factor": 0.7973
+  },
+  {
+   "object": "Ink | canoe.001",
+   "body": "canoe",
+   "frame": 813,
+   "cap_px_before": 26.16,
+   "cap_px_after": 20.04,
+   "target_px": 20.0,
+   "scale_factor": 0.7644
+  },
+  {
+   "object": "Ink | canoe.002",
+   "body": "canoe",
+   "frame": 1527,
+   "cap_px_before": 25.85,
+   "cap_px_after": 20.04,
+   "target_px": 20.0,
+   "scale_factor": 0.7737
+  },
+  {
+   "object": "Ink | galleon",
+   "body": "galleon",
+   "frame": 120,
+   "cap_px_before": 25.64,
+   "cap_px_after": 20.01,
+   "target_px": 20.0,
+   "scale_factor": 0.7801
+  },
+  {
+   "object": "Ink | galleon.001",
+   "body": "galleon",
+   "frame": 729,
+   "cap_px_before": 25.14,
+   "cap_px_after": 20.02,
+   "target_px": 20.0,
+   "scale_factor": 0.7955
+  },
+  {
+   "object": "Ink | galleon.002",
+   "body": "galleon",
+   "frame": 1569,
+   "cap_px_before": 25.1,
+   "cap_px_after": 20.01,
+   "target_px": 20.0,
+   "scale_factor": 0.7969
+  },
+  {
+   "object": "Ink | larger",
+   "body": "LARGER",
+   "frame": 1597,
+   "cap_px_before": 25.01,
+   "cap_px_after": 16.02,
+   "target_px": 16.0,
+   "scale_factor": 0.6398
+  },
+  {
+   "object": "Ink | smaller",
+   "body": "SMALLER",
+   "frame": 1597,
+   "cap_px_before": 25.01,
+   "cap_px_after": 16.02,
+   "target_px": 16.0,
+   "scale_factor": 0.6398
+  },
+  {
+   "object": "Ink | yacht",
+   "body": "yacht",
+   "frame": 85,
+   "cap_px_before": 25.94,
+   "cap_px_after": 20.02,
+   "target_px": 20.0,
+   "scale_factor": 0.7709
+  },
+  {
+   "object": "Ink | yacht.001",
+   "body": "yacht",
+   "frame": 757,
+   "cap_px_before": 26.2,
+   "cap_px_after": 20.02,
+   "target_px": 20.0,
+   "scale_factor": 0.7634
+  },
+  {
+   "object": "Ink | yacht.002",
+   "body": "yacht",
+   "frame": 1548,
+   "cap_px_before": 25.86,
+   "cap_px_after": 20.02,
+   "target_px": 20.0,
+   "scale_factor": 0.7734
+  }
+ ],
+ "fade_materials": {
+  "Inlay | #7F381C": "added",
+  "Inlay | #EAA749": "added",
+  "Inlay | #FFE497": "added",
+  "Inlay | #965223": "added",
+  "Inlay | #BC712F": "added",
+  "Inlay | #EBA95C": "added",
+  "Inlay | #C67D39": "added",
+  "Inlay | #D9934F": "added",
+  "Inlay | #0D3133": "added",
+  "Inlay | #00585A": "added",
+  "Inlay | #753D26": "added",
+  "Inlay | #B96D38": "added",
+  "Inlay | #924A21": "added",
+  "Inlay | #F8CB77": "added"
+ }
+}

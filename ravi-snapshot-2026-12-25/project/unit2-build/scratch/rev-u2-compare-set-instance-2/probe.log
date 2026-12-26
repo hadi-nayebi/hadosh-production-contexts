@@ -1,0 +1,43 @@
+correct anisotropic, FIX1 shrunk                           req_ok=True (want True) bad=[] (want []) OK
+squash axis 0 member                                       req_ok=False (want False) bad=[] (want []) OK
+    req FAIL: Set | probe restored in GEN at declared basis norms [0.7675, 1.0411, 0.7675] origin [0.0, 4.1, -5.0], constant, FIX1 absent; basis norms [0.38374999165534973, 1
+reflection axis 0 gen-only member                          req_ok=False (want False) bad=[] (want []) OK
+    req FAIL: Set | probe restored in GEN at declared basis norms [0.7675, 1.0411, 0.7675] origin [0.0, 4.1, -5.0], constant, FIX1 absent; basis determinant -0.61326645003469
+squash axis 1 member                                       req_ok=False (want False) bad=[] (want []) OK
+    req FAIL: Set | probe restored in GEN at declared basis norms [0.7675, 1.0411, 0.7675] origin [0.0, 4.1, -5.0], constant, FIX1 absent; basis norms [0.7674999833106995, 0.
+reflection axis 1 gen-only member                          req_ok=False (want False) bad=[] (want []) OK
+    req FAIL: Set | probe restored in GEN at declared basis norms [0.7675, 1.0411, 0.7675] origin [0.0, 4.1, -5.0], constant, FIX1 absent; basis determinant -0.61326645003469
+squash axis 2 member                                       req_ok=False (want False) bad=[] (want []) OK
+    req FAIL: Set | probe restored in GEN at declared basis norms [0.7675, 1.0411, 0.7675] origin [0.0, 4.1, -5.0], constant, FIX1 absent; basis norms [0.7674999833106995, 1.
+reflection axis 2 gen-only member                          req_ok=False (want False) bad=[] (want []) OK
+    req FAIL: Set | probe restored in GEN at declared basis norms [0.7675, 1.0411, 0.7675] origin [0.0, 4.1, -5.0], constant, FIX1 absent; basis determinant -0.61326645003469
+shear gen-only member (norms preserved)                    req_ok=False (want False) bad=[] (want []) OK
+    req FAIL: Set | probe restored in GEN at declared basis norms [0.7675, 1.0411, 0.7675] origin [0.0, 4.1, -5.0], constant, FIX1 absent; basis not orthonormal (shear, max 0
+FIX1-only rendered #2                                      req_ok=False (want False) bad=['presence'] (want ['presence']) OK
+    req FAIL: Set | probe#2 FIX1-only declared set key: rendered 2748 frames in FIX1, missing in GEN; FIX1-only rendered instance fails
+FIX1-only dark #2                                          req_ok=True (want True) bad=[] (want []) OK
+GEN-only recoloured #2                                     req_ok=False (want False) bad=[] (want []) OK
+    req FAIL: Set | probe#2 restored in GEN at declared basis norms [0.7675, 1.0411, 0.7675] origin [0.0, 4.1, -5.0], constant, FIX1 absent; colour differs from FIX1 'Set | p
+GEN-only correct #2                                        req_ok=True (want True) bad=[] (want []) OK
+extra GEN-only #3 duplicate, correct pose/colour           req_ok=True (want False) bad=[] (want []) <<< MISS
+rotated 90deg GEN-only member (norms/det/orth ok)          req_ok=True (want False) bad=[] (want []) <<< MISS
+permuted x/z columns member, both dumps                    req_ok=False (want False) bad=[] (want []) OK
+    req FAIL: Set | probe restored in GEN at declared basis norms [0.7675, 1.0411, 0.7675] origin [0.0, 4.1, -5.0], constant, FIX1 absent; basis determinant -0.61326645003469
+rotated 90deg member, both dumps (direction vs FIX1)       req_ok=False (want False) bad=[] (want []) OK
+    req FAIL: Set | probe restored in GEN at declared basis norms [0.7675, 1.0411, 0.7675] origin [0.0, 4.1, -5.0], constant, FIX1 absent; basis direction differs from FIX1 '
+GEN-only member recoloured (no FIX1 reference)             req_ok=True (want False) bad=[] (want []) <<< MISS
+NaN matrix one frame member                                req_ok=False (want False) bad=[] (want ['matrix']) <<< MISS
+    req FAIL: Set | probe restored in GEN at declared basis norms [0.7675, 1.0411, 0.7675] origin [0.0, 4.1, -5.0], constant, FIX1 absent; rendered 2747/2748 frames; basis no
+NaN colour GEN-only #2                                     req_ok=False (want False) bad=[] (want []) OK
+    req FAIL: Set | probe#2 restored in GEN at declared basis norms [0.7675, 1.0411, 0.7675] origin [0.0, 4.1, -5.0], constant, FIX1 absent; colour differs from FIX1 'Set | p
+#2 origin shifted only                                     req_ok=False (want False) bad=[] (want []) OK
+    req FAIL: Set | probe#2 restored in GEN at declared basis norms [0.7675, 1.0411, 0.7675] origin [0.0, 4.1, -5.0], constant, FIX1 absent; origin [0.009999999776482582, 4.0
+member squash one frame only (f100)                        req_ok=False (want False) bad=[] (want []) OK
+    req FAIL: Set | probe restored in GEN at declared basis norms [0.7675, 1.0411, 0.7675] origin [0.0, 4.1, -5.0], constant, FIX1 absent; matrix not constant (max dev 0.467 
+#2 rendered in FIX1 too (both full size)                   req_ok=False (want False) bad=[] (want []) OK
+    req FAIL: Set | probe#2 restored in GEN at declared basis norms [0.7675, 1.0411, 0.7675] origin [0.0, 4.1, -5.0], constant, FIX1 absent; FIX1 rendered it 2748 frames
+member missing GEN, #2 correct GEN-only                    req_ok=False (want False) bad=[] (want ['presence']) <<< MISS
+    req FAIL: Set | probe declared set member missing from GEN dump
+hand-built origin malformed (string)                       CRASH UFuncTypeError: ufunc 'subtract' did not contain a loop with signature matching types (dtype('float64'), dtype('<U4')) -> None <<< MISS
+hand-built basis tuple norms                               req_ok=True (want True) bad=[] (want []) OK
+PROBES 19/25 as wanted

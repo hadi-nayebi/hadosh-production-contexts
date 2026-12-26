@@ -1,0 +1,32 @@
+OK   live                                             verdict=PASS n_fails=0 sz/decl=0 
+OK   ctl+mem 0.999 f1452 (last before-hold frame)     verdict=FAIL n_fails=1 sz/decl=1 control sz_fade != enter hold 1.0 before span f1453-1468 (max err 0.001)
+OK   ctl+mem 0.001 f1469 (first after-hold frame)     verdict=FAIL n_fails=1 sz/decl=1 control sz_fade != enter hold 0.0 after span f1453-1468 (max err 0.001)
+OK   ctl+mem 0.5 f1 (first frame)                     verdict=FAIL n_fails=1 sz/decl=1 control sz_fade != enter hold 1.0 before span f1453-1468 (max err 0.5)
+OK   ctl+mem 0.5 f2748 (last frame)                   verdict=FAIL n_fails=1 sz/decl=1 control sz_fade != enter hold 0.0 after span f1453-1468 (max err 0.5)
+OK   ctl+mem 0 f1-1452 (visible early)                verdict=FAIL n_fails=1 sz/decl=1 control sz_fade != enter hold 1.0 before span f1453-1468 (max err 1)
+OK   ctl+mem 1 f1469-end (never appears)              verdict=FAIL n_fails=1 sz/decl=1 control sz_fade != enter hold 0.0 after span f1453-1468 (max err 1)
+OK   ctl+mem 1.00002 f1000 (within tol 1e-5? 2e-5)    verdict=FAIL n_fails=1 sz/decl=1 control sz_fade != enter hold 1.0 before span f1453-1468 (max err 2e-05)
+OK   ctl+mem inf f2000                                verdict=FAIL n_fails=31 sz/decl=31 control sz_fade non-finite
+OK   ctl+mem 0.5 f1460 (in span)                      verdict=FAIL n_fails=30 sz/decl=29 member opacity != measured_alpha (max err 0.0499)
+OK   sets fade_kind=exit on live                      verdict=FAIL n_fails=2 sz/decl=2 control sz_fade != exit hold 0.0 before span f1453-1468 (max err 1)
+OK   sets fade_kind missing                           verdict=FAIL n_fails=1 sz/decl=1 fade kind None not one of ('enter', 'exit'); control holds unjudged
+OK   baseline copy                                    ACCEPTED kind='enter' frames=(1453, 1468)
+OK   file missing                                     FileNotFoundError: [Errno 2] No such file or directory: '/home/hatch/workspace/projects/section-zero-blender/unit2-build/scratch/
+OK   not json                                         JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+OK   kind missing                                     ValueError: U2-DISSOLVE fade kind undeclared in fades.json
+OK   kind ENTER                                       ValueError: U2-DISSOLVE fade kind 'ENTER' not one of ('enter', 'exit')
+OK   kind None                                        ValueError: U2-DISSOLVE fade kind None not one of ('enter', 'exit')
+OK   kind list                                        ValueError: U2-DISSOLVE fade kind ['enter'] not one of ('enter', 'exit')
+OK   first float 1453.0                               ValueError: U2-DISSOLVE fade span first=1453.0 last=1468 not ints with 1 <= first < last <= 2748
+OK   first True                                       ValueError: U2-DISSOLVE fade span first=True last=1468 not ints with 1 <= first < last <= 2748
+OK   last<first                                       ValueError: U2-DISSOLVE fade span first=1453 last=1400 not ints with 1 <= first < last <= 2748
+OK   last past end 9999                               ValueError: U2-DISSOLVE fade span first=1453 last=9999 not ints with 1 <= first < last <= 2748
+OK   first missing                                    ValueError: U2-DISSOLVE fade span first=None last=1468 not ints with 1 <= first < last <= 2748
+OK   control missing                                  ValueError: U2-DISSOLVE fade control None is not a name
+OK   members empty                                    ValueError: U2-DISSOLVE fade members [] is not a non-empty list of distinct names
+OK   members dup                                      ValueError: U2-DISSOLVE fade members ['Porcelain pin.043', 'Porcelain pin.044', 'Porcelain pin.045', 'Porcelain pin.046', 
+OK   groups empty                                     ValueError: U2-DISSOLVE fades.json groups [] is not a list of exactly one group dict
+OK   groups two                                       ValueError: U2-DISSOLVE fades.json groups [{'id': 'F-1453-walnut_cover', 'control': 'B016 | Walnut cover', 'members': ['Po
+OK   groups missing                                   ValueError: U2-DISSOLVE fades.json groups None is not a list of exactly one group dict
+OK   top-level list                                   ValueError: U2-DISSOLVE fades.json [{'schema': 'sz-fades/1', 'property': 'sz_fade', 'layer': 'fades', 'status': 'authored 
+ALL OK 31 / 31

@@ -1,0 +1,19 @@
+base passes: True
+bool_fraction_as_int mutants 4 survived [] crashed [] not_applicable False
+boundary_and_span mutants 0 survived [] crashed [] not_applicable True
+declared_evidence_skipped mutants 3 survived [] crashed [] not_applicable False
+duplicate_keep_last mutants 0 survived [] crashed [] not_applicable True
+enum_and_spelling mutants 155 survived [] crashed [] not_applicable False
+extent_vs_origin mutants 0 survived [] crashed [] not_applicable True
+identity_swap_count_preserving mutants 26 survived [] crashed [] not_applicable False
+malformed_mixed_entries mutants 30 survived [] crashed [] not_applicable False
+matrix_improper mutants 0 survived [] crashed [] not_applicable True
+missing_vs_empty mutants 87 survived [] crashed [] not_applicable False
+nonfinite_value mutants 6 survived [] crashed [] not_applicable False
+one_side_only mutants 0 survived [] crashed [] not_applicable True
+proof_not_content_bound mutants 37 survived [] crashed [] not_applicable False
+set_equality_both_ways mutants 52 survived ['<root> extra entry invented', 'header extra entry invented'] crashed [] not_applicable False
+timestamp_value mutants 0 survived [] crashed [] not_applicable True
+tolerance_perturbation mutants 4 survived [] crashed [] not_applicable False
+wrong_container mutants 52 survived [] crashed [] not_applicable False
+CATALOGUE assert_all_fail PASS

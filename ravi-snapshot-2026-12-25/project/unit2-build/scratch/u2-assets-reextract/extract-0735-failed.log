@@ -1,0 +1,16 @@
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/home/hatch/workspace/projects/section-zero-blender/unit2-ravi-v1/work/project/opening/Picture-02-FIX1.blend"
+Traceback (most recent call last):
+  File "/home/hatch/workspace/projects/section-zero-blender/unit2-build/extract_u2_props.py", line 201, in <module>
+    main()
+  File "/home/hatch/workspace/projects/section-zero-blender/unit2-build/extract_u2_props.py", line 182, in main
+    got = kit_build.ensure_look_input(mat, node, inp, group)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/projects/section-zero-blender/kit/build_unit.py", line 449, in ensure_look_input
+    nt.links.new(_look_attr(nt, group[idx]['prop'], float(dv[idx])), comb.inputs[idx])
+                                                                     ~~~~~~~~~~~^^^^^
+IndexError: bpy_prop_collection[index]: index 3 out of range, size 3
+
+Error: script failed, file: 'unit2-build/extract_u2_props.py', exiting.
+
+Blender quit
