@@ -1,0 +1,3 @@
+- read BRIEF + W3 apply + CHANGES-LOG retime; identified Shaft|houseboat+Arrowhead.012, Shaft|cutter+Arrowhead.015; both visible/still F1035-1172; Bounce constant, last key F941, no keys in window
+- wrote apply.py; applied twice (idempotent run) on Picture-04-C6.blend copy; before/after dumps taken
+- verify PASS: idempotent x2; dump diff only 4 slots+2 mats+2 actions; envelope monotonic peak1067-1069 off1075; outside-window diff 0 frames; deliverables written

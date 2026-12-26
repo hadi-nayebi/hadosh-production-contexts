@@ -1,0 +1,22 @@
+curves 1619 changed 15
+ CHANGED object|B040 | Photograph|scale|0
+ CHANGED object|B040 | Photograph|scale|1
+ CHANGED object|B040 | Photograph|scale|2
+ CHANGED object|B040|scale|0
+ CHANGED object|B040|scale|1
+ CHANGED object|B040|scale|2
+ CHANGED object|Flash|scale|0
+ CHANGED object|Flash|scale|1
+ CHANGED object|Flash|scale|2
+ CHANGED object|Shutter blade.001|location|0
+ CHANGED object|Shutter blade.001|location|1
+ CHANGED object|Shutter blade.001|location|2
+ CHANGED object|Shutter blade|location|0
+ CHANGED object|Shutter blade|location|1
+ CHANGED object|Shutter blade|location|2
+key-level: all shifted keys exact +7 (frames+handles) except the 2 auto handles spanning the shortened photo hold (746.333->751, 763.667->766, both value 1.0); values/interp identical; exit 781/795 unmoved, 795 fully identical
+sampled +7-copy / exit-identical max err 0.0
+landmarks OK: blades open 714 / closed 718=keep; flash plateau 713-724, off 725; viewfinder full 713-718, off 719; photo full 736-781, exit 781-795
+packed photo sha unchanged 6814e3725aba6e54fa75a8401e6b5509e180b2d953dd030b84871403c74ada57 size [1280, 720] ; non-photo diff 700 vs 714 = 0, keys in (700,714] = 0
+touched-channel differing frames 692 .. 735 count 44
+VERIFY PASS
