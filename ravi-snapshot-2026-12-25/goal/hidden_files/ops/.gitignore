@@ -1,0 +1,11 @@
+voice/
+*.tmp*
+__pycache__/
+pdf-cache/
+sync/staged-*/
+sync/staged-*.json
+.dashboard.lock
+# REV-ROLES defect 10: caches and hook scratch never enter history
+render-frames-cache.json
+*-cache.json
+roles/state/

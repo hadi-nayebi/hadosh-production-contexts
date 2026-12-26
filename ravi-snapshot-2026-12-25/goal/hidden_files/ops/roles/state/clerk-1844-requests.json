@@ -1,0 +1,18 @@
+{
+ "requests": [
+  {
+   "id": "H157",
+   "from": "hadi",
+   "time": "2026-12-25T18:32:04-05:00",
+   "defect": false,
+   "text": "Yes, apply all five changes (only film checks block Blender/renders; CI on frozen snapshot; remove bad states structurally; two rejected rounds = redesign, never third patch; builder briefs list coverage + reviewer known-bad probes)",
+   "jobs": [
+    "SYS-GATE-FILM-ONLY",
+    "SYS-CI-SNAPSHOT",
+    "KIT-RETIRE-NONIMPORTABLE",
+    "OPS-METHOD-FIVE-CHANGES",
+    "U3-DUMP"
+   ]
+  }
+ ]
+}

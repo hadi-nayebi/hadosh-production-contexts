@@ -1,0 +1,142 @@
+{
+ "rows": [
+  {
+   "t": "2026-12-25T21:56:41",
+   "r": "assistant",
+   "en": "message.assistant",
+   "b": "WRANGLER: routine check \u00b7 21:55 EST \u00b7 Blender slot: free \u00b7 render target U2 queued_for_final 1374/2748 \u00b7 nothing found"
+  },
+  {
+   "t": "2026-12-25T21:56:41",
+   "r": "assistant",
+   "en": "delta.presentation",
+   "b": "Voice note"
+  },
+  {
+   "t": "2026-12-25T22:01:17",
+   "r": "assistant",
+   "en": "message.assistant",
+   "b": "WRANGLER: routine check \u00b7 22:00 EST \u00b7 Blender slot: free \u00b7 render target U2 queued_for_final 1374/2748 \u00b7 nothing found"
+  },
+  {
+   "t": "2026-12-25T22:01:18",
+   "r": "assistant",
+   "en": "delta.presentation",
+   "b": "Voice note"
+  },
+  {
+   "t": "2026-12-25T22:01:19",
+   "r": "user",
+   "en": "message.user",
+   "b": "Give me a TLDR slash briefing of the last few hours up to now"
+  },
+  {
+   "t": "2026-12-25T22:02:37",
+   "r": "assistant",
+   "en": "message.assistant",
+   "b": "TLDR: there's still nothing from Unit 3 for you to watch. Blender has been idle about 2 hours. Timing: midnight is still at risk. I'll give you a real time once the arrow fix lands."
+  },
+  {
+   "t": "2026-12-25T22:02:37",
+   "r": "assistant",
+   "en": "delta.presentation",
+   "b": "Voice note"
+  },
+  {
+   "t": "2026-12-25T22:02:37",
+   "r": "assistant",
+   "en": "message.assistant",
+   "b": "[[hatch_widget:widget-4aa7b58b-24a9-480c-9fc0-a42e3938954b]]"
+  },
+  {
+   "t": "2026-12-25T22:04:17",
+   "r": "assistant",
+   "en": "message.assistant",
+   "b": "CLERK: scanned to 9:56 PM \u00b7 new asks 2 \u00b7 new promises 1 \u00b7 closed promises 0 \u00b7 debt rows 0 \u00b7 run 3 min. Still open: first chunk tonight, 11:59 PM estimate at risk; next dashboard around 10:07, due 10:22 at latest."
+  },
+  {
+   "t": "2026-12-25T22:04:17",
+   "r": "assistant",
+   "en": "delta.presentation",
+   "b": "Voice note"
+  },
+  {
+   "t": "2026-12-25T22:06:18",
+   "r": "assistant",
+   "en": "message.assistant",
+   "b": "WRANGLER: routine check \u00b7 22:05 EST \u00b7 Blender slot: free \u00b7 nothing found"
+  },
+  {
+   "t": "2026-12-25T22:06:18",
+   "r": "assistant",
+   "en": "delta.presentation",
+   "b": "Voice note"
+  },
+  {
+   "t": "2026-12-25T22:08:25",
+   "r": "assistant",
+   "en": "message.assistant",
+   "b": "Real progress: the arrow fix and the redo of the settings merge are both done. Practice build passes all 13 layers. Once review passes and test is moved, first chunk goes into Blender, and I'll give you a real time."
+  },
+  {
+   "t": "2026-12-25T22:08:25",
+   "r": "assistant",
+   "en": "delta.presentation",
+   "b": "Voice note"
+  },
+  {
+   "t": "2026-12-25T22:09:20",
+   "r": "assistant",
+   "en": "message.assistant",
+   "b": "AUDITOR: routine check \u00b7 1 open findings (none new or newly recurring) \u00b7 20 of 21 rules clean. DAILIES (recurring, repeat 13): last watchable thing 299 min ago"
+  },
+  {
+   "t": "2026-12-25T22:09:20",
+   "r": "assistant",
+   "en": "delta.presentation",
+   "b": "Voice note"
+  },
+  {
+   "t": "2026-12-25T22:10:09",
+   "r": "assistant",
+   "en": "message.assistant",
+   "b": "Two more pieces finished. Chunk build redesign: reviewed and judged right. Skills audit, second round: done, not yet checked."
+  },
+  {
+   "t": "2026-12-25T22:10:10",
+   "r": "assistant",
+   "en": "delta.presentation",
+   "b": "Voice note"
+  },
+  {
+   "t": "2026-12-25T22:11:17",
+   "r": "assistant",
+   "en": "message.assistant",
+   "b": "WRANGLER: routine check \u00b7 22:10 EST \u00b7 Blender slot: free \u00b7 nothing found"
+  },
+  {
+   "t": "2026-12-25T22:11:17",
+   "r": "assistant",
+   "en": "delta.presentation",
+   "b": "Voice note"
+  },
+  {
+   "t": "2026-12-25T22:14:15",
+   "r": "user",
+   "en": "message.user",
+   "b": "Fix the pictures between units"
+  },
+  {
+   "t": "2026-12-25T22:14:56",
+   "r": "assistant",
+   "en": "message.assistant",
+   "b": "Got it. The daily and performance pictures will be fixed between units, right after Unit 3 is locked. They'll draw from the real job list instead of the old plan."
+  },
+  {
+   "t": "2026-12-25T22:14:56",
+   "r": "assistant",
+   "en": "delta.presentation",
+   "b": "Voice note"
+  }
+ ]
+}

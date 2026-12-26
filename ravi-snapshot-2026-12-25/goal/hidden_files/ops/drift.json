@@ -1,0 +1,56 @@
+{
+ "t": 1798254517.698462,
+ "rules": 21,
+ "rules_clean": 20,
+ "per_rule": {
+  "r_voice": 0,
+  "r_focus": 0,
+  "r_wip": 0,
+  "r_hygiene": 0,
+  "r_verdict": 0,
+  "r_unsure": 0,
+  "r_render_deps": 0,
+  "r_overrun": 0,
+  "r_constraint": 0,
+  "r_admit": 0,
+  "r_dailies": 1,
+  "r_estimate": 0,
+  "r_promises": 0,
+  "r_ledger": 0,
+  "r_vocab": 0,
+  "r_contra": 0,
+  "r_mix": 0,
+  "r_redo_chain": 0,
+  "r_focus_advance": 0,
+  "r_final_policy": 0,
+  "r_stale_hold": 0
+ },
+ "findings": [
+  {
+   "rule": "DAILIES",
+   "severity": "recurring",
+   "evidence": "last watchable thing 299 min ago; no live preview/daily job in the register",
+   "order": "DO NOW: Ravi write the cause and the corrective action that stops DAILIES recurring for \"last watchable thing 299 min ago; no live preview/daily job in the reg\" into jobs.json (a job with cause and fix fields), then Ravi send Hadi a preview of the latest changed stretch and log it in dailies.json. Done when the newest dailies entry is under 60 min old. Done when the finding is absent on the next run.",
+   "subject": "",
+   "key": "DAILIES:",
+   "repeat": 13,
+   "instance_order": "DO NOW: Ravi send Hadi a preview of the latest changed stretch and log it in dailies.json. Done when the newest dailies entry is under 60 min old."
+  },
+  {
+   "rule": "MIX",
+   "severity": "note",
+   "evidence": "1 system jobs running (minimum 2); review column full (3/3 awaiting review)",
+   "order": "No action required: reviews launch before any new build while the review column is full.",
+   "subject": "system"
+  }
+ ],
+ "closed": [
+  {
+   "key": "LEDGER:stale",
+   "first_seen": 1798252117.707871,
+   "closed_at": 1798254517.698462,
+   "runs": 2
+  }
+ ],
+ "recurring": 1
+}

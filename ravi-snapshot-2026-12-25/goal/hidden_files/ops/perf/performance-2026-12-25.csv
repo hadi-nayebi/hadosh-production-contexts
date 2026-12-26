@@ -1,0 +1,22 @@
+id,title,type,worker,status,est_min,actual_min,over_min,ratio,wait_min,started,finished,approx,started_before_day
+GG5,U5 v7 full (13 beats) bake+render+review,build,,superseded,75,1845.5,1770.5,24.61,1.1,14:45,(running),False,True
+FA5,U6 lane FA-J24/25/26,build,047742d7,held,15,1416.8,1401.8,94.45,,21:53,(running),False,True
+RS1U1,Render session 1: Unit 1,build,ravi-slot,done,195,163.0,-32.0,0.84,,01:43,04:26,False,False
+U5-APPLY2,"U5 apply session (retry, lean grids)",build,ec072f61,blocked,25,54.9,29.9,2.2,,23:12,00:07,False,True
+U34-SESSIONS,U3 then U4 apply sessions + gates,build,d9a7dc9b,blocked,25,28.7,3.7,1.15,0.5,23:39,00:07,False,True
+CYCLES-LEAN,Lean Cycles + native bench U2-U6,build+research,97acef25,done,40,20.6,-19.4,0.51,4.5,23:40,00:01,False,True
+INV-U1,Unit 1 item+animation inventory (pre-render audit),research,2b187a63,done,30,9.0,-21.0,0.3,,23:51,00:01,False,True
+RD-KIT-GRID,"Redo grid look: centre-out, Z style, width floor, layering",build,0c954a04,blocked,30,13.6,-16.4,0.45,,23:53,00:06,False,True
+REV-INV-U1,Review Unit 1 inventory method,review,f8d46544,done,30,7.0,-23.1,0.23,,00:01,00:08,False,False
+RD-SET-U1,Unit 1 linked workshop set,build,921b044e,done,10,13.2,3.2,1.32,,00:14,00:27,False,False
+U1-DASH-METHOD,Decide Unit 1 card dashes method,review,c39cfce5,done,5,7.6,2.6,1.52,,00:11,00:19,False,False
+U1-CAM,"U1 camera rig, tray, pencil",build,8334500d,done,20,17.4,-2.6,0.87,,00:09,00:26,False,False
+U1-SMALL,U1 sign/filter/tags/audio/crop,build,73c1f753,done,20,8.1,-11.9,0.4,,00:09,00:17,False,False
+U1-ARC,Kit arc keys + U1 word arcs,build,08f3878b,done,20,11.7,-8.3,0.59,,00:09,00:20,False,False
+U1-SCENE,Unit 1 scene from code (spec + builder),build,c437a2fe,done,20,17.3,-2.7,0.86,,00:17,00:34,False,False
+
+# per type
+# research,n=1,total_actual=9.0,median_actual=9.0,total_est=30,over=-21.0,median_wait=None
+# review,n=2,total_actual=14.6,median_actual=7.3,total_est=35,over=-20.4,median_wait=None
+# build,n=12,total_actual=3610.8,median_actual=19.0,total_est=495,over=3115.8,median_wait=1.1
+# render,samples=68,with_render=24,mean_render_cpu_pct_of_budget=25.3,mean_total_cpu_pct_of_budget=78.7,over_mem_samples=0

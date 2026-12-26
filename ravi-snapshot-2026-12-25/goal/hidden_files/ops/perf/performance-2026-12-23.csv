@@ -1,0 +1,167 @@
+id,title,type,worker,status,est_min,actual_min,over_min,ratio,wait_min,started,finished,approx,started_before_day
+A5,"Sign renders, pass 2",build,coordinator,done,30,25.2,-4.8,0.84,8.8,00:01,00:26,True,False
+A6,Cut 14 final QA,review,coordinator,done,10,52.7,42.7,5.27,4.3,00:30,01:23,True,False
+B1,GitHub branch + PR,publish,coordinator,done,10,0.0,-10.0,0.0,0.0,01:23,01:23,True,False
+B2,Drive Cut 14 folder,publish,coordinator,done,30,26.1,-3.9,0.87,0.0,01:23,01:49,True,False
+C1,Save lessons,ops,coordinator,done,20,83.6,63.6,4.18,,22:53,00:17,True,True
+D5,Unit 2 v1 pass 2,build,coordinator,done,20,10.4,-9.6,0.52,23.9,00:16,00:26,True,False
+D6,Unit 2 Doc in root,publish,doc helper,done,10,42.7,32.7,4.27,0.0,23:31,00:14,True,True
+E1,Tidy Drive folders,ops,drive tidy,blocked,20,11.0,-9.0,0.55,,00:17,00:28,True,False
+F1,Build dashboard,ops,dashboard,done,20,7.8,-12.2,0.39,,00:17,00:25,False,False
+G1,Unit 1 vs 2 check,review,consistency audit,done,20,8.1,-11.9,0.4,,00:18,00:26,False,False
+D7,Unit 2 merged pass 4,build,unit2 fix,done,30,54.3,24.3,1.81,6.4,00:32,01:27,True,False
+D8,Unit 2 fix QA,review,unit2 fix,done,10,7.7,-2.3,0.77,0.1,01:27,01:35,True,False
+D9,Shared production kit,build,production kit,done,15,3.5,-11.6,0.23,23.6,00:50,00:53,False,False
+F2,Work-debt panel,ops,work-debt panel,done,10,1.4,-8.6,0.14,24.9,00:50,00:51,False,False
+F3,Dashboard colours + daily data,ops,dashboard colours,done,30,9.4,-20.6,0.31,19.4,01:10,01:20,False,False
+F4,Dashboard label fix,ops,dashboard label fix,done,10,2.9,-7.1,0.29,41.7,02:02,02:04,False,False
+H1,Unit 2 two fixes,build,unit2 lock,done,10,5.6,-4.4,0.56,42.0,02:16,02:22,False,False
+H2,Unit 2 final QA,review,unit2 lock 2,done,10,1.5,-8.5,0.15,2.9,02:25,02:26,False,False
+H3,Units 1-2 combined video,build,unit2 lock 2,done,10,1.4,-8.6,0.14,1.8,02:28,02:30,False,False
+H4,Publish Cut 15 GitHub + Drive,publish,cut15 publish,done,35,17.4,-17.6,0.5,1.1,02:31,02:48,False,False
+H5,Unit 2 lessons before Unit 3,ops,lessons,done,15,9.0,-6.0,0.6,,02:31,02:40,False,False
+I1,Cut 16: music + U2 file + join,build+publish,cut16 publish,done,35,40.3,5.3,1.15,8.1,02:56,03:37,False,False
+I4,Unit 3 list of moves,research,unit3 research,done,30,20.9,-9.1,0.7,16.5,02:56,03:17,False,False
+I5,Unit 3 critique + Doc,review,unit3 research,done,20,20.9,0.9,1.04,,02:56,03:17,False,False
+I6,Unit 3 Ravi v1 build,build+review,unit3 build,done,65,56.6,-8.4,0.87,0.4,03:18,04:14,False,False
+I7,Units 4-6 sign audit,research,sign audit,done,10,5.1,-4.9,0.51,2.1,04:16,04:21,False,False
+J1,Label size one frame,build,unit3 v2,done,10,12.1,2.1,1.21,,04:30,04:43,False,False
+J2,W2 shimmer perpendicular,build,W2 shimmer,done,10,7.6,-2.4,0.76,,04:36,04:44,False,False
+J3,W3 glow direction,build,W3 glow,done,10,5.7,-4.3,0.57,,04:36,04:42,False,False
+J4,W4 arrowheads both,build,W4 arrowheads,done,10,6.4,-3.6,0.64,,04:36,04:42,False,False
+J5,W5 photo flash keep,build,W5 photo,done,10,5.8,-4.2,0.58,,04:36,04:42,False,False
+J6,Consistency Units 1-3,review,consistency 1-3,done,20,11.8,-8.2,0.59,,04:31,04:43,False,False
+J7,"Merge fixes, render, QA",build+review,unit3 v2,done,30,20.3,-9.7,0.68,,04:43,05:04,False,False
+K1,Unit 4 inventory + critique,research,unit4 inventory,done,30,14.3,-15.7,0.48,,04:49,05:03,False,False
+K2,"Clean music, shutter separate",build,clean music,done,30,26.4,-3.6,0.88,,04:50,05:16,False,False
+K3,Unit 5 inventory + critique,research,unit5 inventory,done,30,17.8,-12.2,0.59,,04:55,05:12,False,False
+K4,Unit 4 Ravi v1 build + QA,build+review,unit4 build,done,65,92.0,27.0,1.42,0.2,05:03,06:35,False,False
+K5,Unit 5 Ravi v1 build + QA,build+review,unit5 build,done,65,50.8,-14.2,0.78,0.4,05:13,06:04,False,False
+K6,Unit 3 lessons into skills,ops,,done,15,-9.9,-24.9,-0.66,11.4,05:15,05:05,True,False
+K7,Morning consolidation prep,build,cut17 prep,done,30,47.0,17.0,1.57,,05:38,06:25,False,False
+K8,Unit 3 v2 sound + final,build,music audio,done,20,20.4,0.4,1.02,0.9,05:17,05:38,False,False
+K9,Music re-cut Units 3-6,build,music audio,done,30,20.4,-9.6,0.68,0.9,05:17,05:38,False,False
+K10,Fair label-test frame v2,build,label test,done,10,4.7,-5.3,0.47,,05:04,05:09,False,False
+K11,Independent review Unit 3 v2,review,unit3 review,done,20,22.2,2.2,1.11,0.5,05:38,06:00,False,False
+K12,Unit 3 v2 contrast fix,build+review,unit3 contrast,done,25,26.1,1.1,1.05,0.3,06:01,06:27,False,False
+K13,Independent review Unit 5 v1,review,unit5 review,done,20,16.7,-3.3,0.84,0.3,06:04,06:21,False,False
+K14,Unit 5 leader-line fix,build+review,unit5 fix,done,20,18.5,-1.5,0.92,0.2,06:21,06:39,False,False
+K15,Re-time unit scenes to movies,build,scene retime,done,25,31.2,6.2,1.25,0.2,06:25,06:57,False,False
+K16,Unit 3 shimmer redo (visible),build+review,unit3 shimmer,done,15,19.6,4.6,1.31,0.3,06:27,06:47,False,False
+K17,Independent review Unit 4 v1,review,unit4 review,done,20,16.8,-3.2,0.84,0.3,06:35,06:52,False,False
+K18,Unit 4 review fixes,build+review,unit4 fix,done,30,29.6,-0.4,0.99,0.3,06:52,07:22,False,False
+K19,Unit 6 inventory + critique,research,unit6 inventory,done,25,13.3,-11.7,0.53,,06:53,07:06,False,False
+K20,Cut 17 overlay end-to-end test,review,overlay test,done,15,14.0,-1.0,0.93,0.2,06:57,07:11,False,False
+K21,Pre-Unit-7 kit tools,build,kit tools,done,30,18.5,-11.5,0.62,,07:06,07:25,False,False
+K22,Unit 6 Ravi v1 build,build+review,unit6 build,done,60,41.3,-18.7,0.69,5.1,07:11,07:52,False,False
+K23,Unit 4 scene re-time,build,unit4 retime,done,20,4.8,-15.2,0.24,0.1,07:22,07:27,False,False
+K24,Unit 7 prep research,research,unit7 prep,done,15,2.5,-12.5,0.17,0.1,07:25,07:28,False,False
+K25,Units 3-5 join review,review,join review,done,20,10.2,-9.8,0.51,5.5,07:28,07:38,False,False
+K26,Cut 17 morning runbook,ops,cut17 runbook,done,20,3.8,-16.2,0.19,0.1,07:27,07:31,False,False
+K27,Label film-wide costing,research,label costing,done,15,1.4,-13.6,0.09,,07:31,07:32,False,False
+K28,Daily-review prep,ops,daily prep,done,15,1.7,-13.3,0.11,,07:33,07:34,False,False
+K29,Units 8-14 inputs audit,research,u8-14 audit,done,20,2.9,-17.1,0.14,,07:34,07:37,False,False
+K30,Docs consistency check,review,docs check,done,15,1.4,-13.6,0.09,,07:38,07:39,False,False
+K31,Narration pipeline research,research,narration pipe,done,15,2.1,-12.9,0.14,,07:37,07:39,False,False
+K32,Doc cheap fixes,build,doc fixes,done,10,0.7,-9.3,0.07,,07:39,07:40,False,False
+K33,Unit 7 narration request,research,u7 narr req,done,15,1.1,-13.9,0.07,,07:40,07:41,False,False
+K34,Morning state consolidation,ops,morning state,done,15,0.4,-14.6,0.03,,07:41,07:42,False,False
+K35,Music restart plan U7-14,research,music plan,done,20,5.4,-14.6,0.27,,07:41,07:47,False,False
+K36,Unit 6 review brief,review,u6 review brief,done,10,1.1,-8.9,0.11,,07:47,07:48,False,False
+K37,Independent review Unit 6 v1,review,unit6 review,done,25,18.2,-6.8,0.73,0.2,07:53,08:11,False,False
+K38,Cut 17 real-input rehearsal,build,cut17 rehearsal,done,30,26.3,-3.7,0.88,,07:55,08:22,False,False
+K39,Kit audio envelope U7-14,build,kit audio,done,10,3.8,-6.2,0.38,,08:02,08:06,False,False
+K40,Unit 6 assembly fix (house),build,u6 assembly fix,done,10,9.3,-0.7,0.93,0.3,08:11,08:20,False,False
+K41,Unit 6 questions fix,build,u6 questions fix,done,10,5.7,-4.3,0.57,0.3,08:11,08:17,False,False
+K42,Unit 6 leader fade fix,build,u6 leader fix,done,15,17.2,2.2,1.15,0.2,08:21,08:38,False,False
+K43,Fold Cut 17 rehearsal fixes,build,cut17 fold,done,20,15.6,-4.4,0.78,0.1,08:22,08:37,False,False
+K44,Morning decision sheet,research,decision sheet,done,20,1.8,-18.2,0.09,,08:21,08:23,False,False
+K45,Unit 6 house re-review,review,u6 house re-review,done,10,4.8,-5.2,0.48,0.1,08:38,08:43,False,False
+K46,Unit 6 skipped-checks review,review,u6 review supplement,done,15,7.9,-7.1,0.53,26.7,08:38,08:45,False,False
+L1,Arrow standard in kit,build,Arrow standard in kit,done,60,25.9,-34.1,0.43,,14:28,14:54,False,False
+L2,Arrow inventory Units 1-6,research,Arrow inventory Units 1-6,done,40,16.9,-23.1,0.42,,14:28,14:45,False,False
+L3,Missing animation audit U3-4,research,Missing animation audit U3-4,done,20,11.2,-8.8,0.56,,14:28,14:39,False,False
+L4,Missing animation audit U5-6,research,Missing animation audit U5-6,done,20,9.3,-10.7,0.47,,14:28,14:37,False,False
+L5,Nothing-left-behind sweep,review,Nothing-left-behind sweep,done,35,4.0,-31.1,0.11,,14:28,14:32,False,False
+L6,Label standard in kit,build,label kit,done,40,10.0,-30.0,0.25,,14:36,14:46,False,False
+L7,Find existing narration,research,narration find,done,90,33.6,-56.4,0.37,,14:42,15:16,False,False
+L8,Arrow proof review,review,arrow review,done,,1.5,,,0.3,14:54,14:56,False,False
+L9,Label choice frame,build,label choice,done,,4.9,,,5.7,14:51,14:56,False,False
+L10,Away-arrow fix,build,away-arrow fix,done,30,8.6,-21.4,0.29,0.3,14:56,15:05,False,False
+L11,Arrow generators permanent,build,arrow generators,done,,6.3,,,0.3,14:54,15:01,False,False
+L12,Away-arrow re-review,review,b1 re-review,done,,0.6,,,0.8,15:06,15:06,False,False
+L13,Lock package Units 1-6,research,lock package,done,,8.4,,,4.7,15:01,15:09,False,False
+L14,Tray arrow overlap fix,build,tray overlap,done,,7.9,,,0.8,15:06,15:14,False,False
+L15,Package review + proof a,review,proof a review,done,,8.1,,,,15:10,15:18,False,False
+L16,Narration generation plan,research,narration plan,done,,2.4,,,2.2,15:18,15:20,False,False
+L17,Lock package rebuild,build,package rebuild,done,,3.0,,,1.4,15:19,15:22,False,False
+L18,Unit 6 render timing,build,u6 timing,done,,1.2,,,,15:18,15:19,False,False
+L19,Dashboard idle wording fix,build,dashboard wording,done,,3.5,,,,16:02,16:06,False,False
+M1,Unit 3 v3 rollout build,build,rollout unit 3,done,56,66.3,10.3,1.18,82.6,16:32,17:38,False,False
+M2,Unit 4 v2 rollout build,build,rollout unit 4,done,60,44.2,-15.8,0.74,82.6,16:32,17:16,False,False
+M3,Unit 5 v2 rollout build,build,rollout unit 5,done,50,22.8,-27.2,0.46,82.6,16:32,16:55,False,False
+M4,Unit 6 v2 rollout build,build,rollout unit 6,done,50,25.2,-24.8,0.5,82.6,16:32,16:57,False,False
+M5,Fal key verify + history check,research,fal key check,done,30,2.1,-27.9,0.07,,16:40,16:42,False,False
+M6,Fal MCP installer + resources,research,fal mcp check,done,,0.9,,,,16:42,16:42,False,False
+M7,Fal history search for earlier takes,research,fal history,done,,5.5,,,5.0,16:47,16:53,False,False
+M8,Rollout review briefs U3-6,review,review briefs,done,30,3.2,-26.8,0.11,,16:50,16:53,False,False
+M9,Dashboard order wrap fix,ops,dashboard wrap,done,15,2.0,-13.0,0.13,,16:50,16:52,False,False
+M10,Pre-render review U5+U6,review,pre-render review,done,30,16.3,-13.7,0.54,0.3,16:57,17:14,False,False
+M11,Dashboard debt panel fix,ops,dashboard panel,done,,1.9,,,,17:05,17:07,False,False
+M12,Unit 5 axis + SPEED fix,build,u5 fix,done,20,11.7,-8.3,0.58,0.5,17:14,17:26,False,False
+M13,Unit 6 drum words fix,build,u6 drum fix,done,20,9.6,-10.4,0.48,0.5,17:14,17:24,False,False
+M14,Unit 4 pre-render review,review,u4 review,done,,5.2,,,5.2,17:19,17:24,False,False
+M15,Music rebuild U4 U5 U6,build,music rebuild,done,30,4.8,-25.2,0.16,3.0,17:17,17:22,False,False
+M16,Photo re-exposure U4 U5 U3,build,photo re-exposure,done,40,12.6,-27.4,0.31,3.0,17:17,17:29,False,False
+M17,Unit 4 SPEED violet fix,build,u4 speed fix,done,15,7.2,-7.8,0.48,10.5,17:24,17:31,False,False
+M18,Unit 4 pill colours exact,build,u4 pill colours,done,,5.5,,,,17:32,17:37,False,False
+M19,Unit 5 photo-02 window fixes,build,u5 photo window,done,,8.4,,,,17:31,17:39,False,False
+M20,Fal narration cost re-plan,research,fal cost plan,done,,1.0,,,,17:32,17:33,False,False
+M21,Unit 6 v2 render + deliver,build,u6 render,done,15,9.6,-5.4,0.64,13.4,17:37,17:47,False,False
+M22,B033 print + Unit 3 v3b splice,build,b033 splice,done,,22.8,,,,17:38,18:01,False,False
+M23,Review Unit 3 v3,review,u3 review,done,30,28.3,-1.7,0.94,1.1,17:39,18:08,False,False
+M24,Narration batch + align plan,research,narration batch,done,,30.6,,,,17:44,18:14,False,False
+M25,Unit 4 v2 render,build,u4 render,blocked,60,27.0,-33.0,0.45,9.9,17:47,18:14,False,False
+M26,Unit 5 v2 final prep + render,build,6349e2fd,done,40,22.6,-17.4,0.57,0.3,18:01,18:24,False,False
+M27,Review Unit 6 v2,review,u6 review,done,30,16.2,-13.8,0.54,0.2,17:47,18:03,False,False
+M28,Unit 3 v4 labels 20px + pulse,build,59885349,done,25,19.9,-5.1,0.8,,18:08,18:28,False,False
+M29,Unit 4 v3 names 20px + join copy,build,d17823f4,done,30,15.0,-15.0,0.5,,18:14,18:29,False,False
+M30,Review 3-4 join measure,review,b767e42d,done,,4.9,,,,18:08,18:13,False,False
+M31,Pre-render review 3 builds,review,02c39730,done,,22.9,,,,18:19,18:42,False,False
+M32,Review Unit 5 v2,review,8b3554a4,done,30,13.6,-16.4,0.45,0.2,18:24,18:38,False,False
+M33,Unit 3 v4 render,build,59885349,done,40,13.3,-26.6,0.33,0.2,18:28,18:42,False,False
+M34,Unit 4 join copy + render,build,60361e05,done,65,36.8,-28.2,0.57,7.6,18:36,19:13,False,False
+M35,Review Unit 3 v4,review,b00def30,done,20,10.1,-9.9,0.5,0.2,18:42,18:52,False,False
+M36,Unit 5 v3 boat names 20px,build,a6cc8dd1,done,35,10.0,-25.0,0.29,0.3,18:38,18:48,False,False
+M37,Unit 5 v3 range render + splice,build,7b96cd7c,done,15,12.1,-2.9,0.8,0.3,19:13,19:25,False,False
+M38,Unit 3 v5 pulse shift + splice,build,7b96cd7c,done,5,12.1,7.1,2.41,,19:13,19:25,False,False
+M39,Review Unit 4 v3,review,5afa67fa,done,30,11.3,-18.7,0.38,0.3,19:13,19:25,False,False
+M40,Unit 6 arrowhead flicker cause + fix,build,faf42dcd,done,40,14.1,-25.9,0.35,,19:15,19:29,False,False
+M41,Origin grid research + kit spec,research,cc93e803,done,30,8.3,-21.7,0.28,,19:20,19:29,False,False
+M42,Watch-all Units 1-6 assembly prep,build,b9e00ef7,done,20,1.7,-18.3,0.08,,19:25,19:27,False,False
+M43,Review Unit 5 v3 + Unit 3 v5,review,355d0195,done,25,11.1,-13.9,0.44,0.3,19:26,19:37,False,False
+M44,Unit 5 arrowhead flicker fix + kit arrows fix,build,e41abd63+cf6e158a,done,30,12.5,-17.5,0.42,0.6,19:29,19:42,False,False
+M45,Origin grid kit build,build,cb607cc2,done,50,13.3,-36.7,0.27,,19:29,19:43,True,False
+M46,Unit 7 plan grid rewrite,research,a676a9c4,done,15,1.2,-13.8,0.08,7.6,19:36,19:37,False,False
+M47,Unit 6 v3b kit factors,build,2a72a2f7,done,15,1.7,-13.3,0.11,0.4,19:42,19:44,False,False
+M48,Review origin grid kit,review,518b10b5,done,10,1.9,-8.1,0.19,0.2,19:43,19:45,False,False
+M49,Cut 17 rehearsal refresh,build,d9b677de,done,25,2.7,-22.3,0.11,,19:42,19:45,False,False
+M50,Review Unit 5 v4 scene fixes,review,3934ca32,done,15,3.4,-11.6,0.23,0.4,19:42,19:46,False,False
+M52,Cut 17 risk checks,review,5029af53,done,20,3.4,-16.6,0.17,,19:45,19:49,False,False
+M53,Grid bake prep + fade proofs,build,765a0168,running,105,108.1,3.1,1.03,,19:44,(running),False,False
+M54,Unit 4 grid soft-edge prep,build,775286de,done,30,31.2,1.2,1.04,,19:51,20:22,False,False
+M55,Review grid fade standard,review,7dee55a5,done,,5.6,,,,20:04,20:09,False,False
+M56,Grid proof sheet review,review,77206324,done,,6.6,,,,20:22,20:29,False,False
+M57,Cut 17 renderer patch prep,ops,2eb36cfa,done,,2.5,,,13.2,20:35,20:38,False,False
+M58,"Review kit fade, second pass",review,fc822063,done,,4.2,,,28.8,20:38,20:42,False,False
+M59,Review U5/U6 proof sheet,review,f89705d9,done,,50.0,,,6.9,20:35,21:25,False,False
+M60,Final delivery checklist,ops,7f1b510c,done,,3.1,,,,20:43,20:46,False,False
+M61,Kit final selftest + mask flag,review,b522a465,done,,30.5,,,6.5,20:49,21:19,False,False
+
+# per type
+# research,n=25,total_actual=220.0,median_actual=5.4,total_est=490,over=-270.0,median_wait=4.7
+# review,n=39,total_actual=478.9,median_actual=8.1,total_est=565,over=-86.1,median_wait=0.3
+# build,n=75,total_actual=1461.2,median_actual=12.6,total_est=1991,over=-529.8,median_wait=0.7
+# publish,n=4,total_actual=86.2,median_actual=21.8,total_est=85,over=1.2,median_wait=0.0
+# ops,n=15,total_actual=130.6,median_actual=2.9,total_est=205,over=-74.4,median_wait=16.3
+# render,samples=91,with_render=48,mean_render_cpu_pct_of_budget=32.1,mean_total_cpu_pct_of_budget=67.8,over_mem_samples=7

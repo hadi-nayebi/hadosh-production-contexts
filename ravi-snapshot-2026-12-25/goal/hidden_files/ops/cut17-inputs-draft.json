@@ -1,0 +1,79 @@
+{
+ "_note": "CUT 17 FINAL-INPUTS DRAFT (refreshed Dec 24, 2026 14:49 EST, job J48). NOT inputs-final.json. Copy to cut17-prep/inputs-final.json ONLY after Hadi locks Units 3, 4, 5 AND 6. Unit 4 = v4c, review PASS (J11, Dec 24), hashes verified from landed files, awaiting Hadi lock. Units 5 (v7) and 6 (v5) are EXPECTED finals: placeholder true, every hash TBD-AT-RENDER, fill from landed files, never guess. Unit 5 v7 expected 3330 frames (pacing-v2 + new line slot; was 3095) \u2014 confirm at render; its mix/bed paths below are pre-v7 and must be confirmed when J03/J05 land. Unit 6 stays 2346 frames (music ending margin); v5 scene exists in v5-prep but #17 re-bake pending, so scene hash stays TBD. Before --final: remove every 'placeholder' and 'TBD-AT-RENDER', then run: cd cut17-prep && python3 rollout/dryrun_inputs.py inputs-final.json (must PASS, no pending). Paths relative to ~/workspace/projects/section-zero-blender/.",
+ "suffix": "",
+ "u6_music": "own",
+ "units": [
+  {
+   "frames": 1356,
+   "number": 1,
+   "pause_map": "identity",
+   "video": "cut14-build/out/Direction-01-FINAL.mp4"
+  },
+  {
+   "frames": 2748,
+   "number": 2,
+   "pause_map": "identity",
+   "video": "cut16-build/out/Unit-02-FINAL-video.mp4"
+  },
+  {
+   "bed": "unit3-ravi-v2/work/audio/u3-v2-music-bed.wav",
+   "effects": [
+    {
+     "sample_offset": 4745643,
+     "wav": "unit3-ravi-v2/work/audio/shutter-x0346.wav"
+    }
+   ],
+   "frames": 4084,
+   "mix": "unit3-ravi-v2/work/audio/u3-v2.wav",
+   "number": 3,
+   "pause_map": "plan",
+   "scene": "opening/Picture-03-Ravi-v5.blend",
+   "scene_src": "unit3-ravi-v3/work/project/opening/Picture-03-Ravi-v5.blend",
+   "stem": "Direction-03-Ravi-v5",
+   "video": "unit3-ravi-v3/deliver/Unit-03-Ravi-v5.mp4"
+  },
+  {
+   "bed": "clean-music/units/u4-clean-bed.wav",
+   "effects": "unit4-ravi-v2/work/audio/u4-v2-effects.wav",
+   "frames": 1962,
+   "mix": "unit4-ravi-v2/work/audio/u4-v2-mix.wav",
+   "number": 4,
+   "pause_map": "plan",
+   "scene": "opening/Picture-04-Ravi-v4c.blend",
+   "scene_sha256": "cc8817d7fb57481bbb531b1f82d4f991361db7e9da147f5f30f2b2ff79b41a5c",
+   "scene_src": "unit4-ravi-v2/work/project/opening/Picture-04-Ravi-v4c.blend",
+   "stem": "Direction-04-Ravi-v4c",
+   "video": "unit4-ravi-v2/deliver/Unit-04-Ravi-v4c.mp4",
+   "video_sha256": "8ebdd7e4b8d0e45680fbfc3316afb19337bf90c3ca325e7488ac1b643523c3b7",
+   "review": "PASS J11 2026-12-24; awaiting Hadi lock"
+  },
+  {
+   "bed": "clean-music/units/u5-clean-bed.wav",
+   "frames": 3330,
+   "mix": "unit5-ravi-v2/work/audio/u5-v2-mix.wav",
+   "number": 5,
+   "pause_map": "plan",
+   "placeholder": true,
+   "scene": "unit-05/Direction-05-Ravi-v7.blend",
+   "scene_sha256": "TBD-AT-RENDER",
+   "scene_src": "unit5-ravi-v2/project/Direction-05-Ravi-v7.blend",
+   "stem": "Direction-05-Ravi-v7",
+   "video": "unit5-ravi-v2/deliver/Unit-05-Ravi-v7.mp4",
+   "video_sha256": "TBD-AT-RENDER"
+  },
+  {
+   "bed": "clean-music/units/u6-clean-bed.wav",
+   "frames": 2346,
+   "mix": "unit6-ravi-v2/work/audio/u6-v2-mix.wav",
+   "number": 6,
+   "pause_map": "plan",
+   "placeholder": true,
+   "scene": "unit-06/Direction-06-Ravi-v5.blend",
+   "scene_sha256": "TBD-AT-RENDER",
+   "scene_src": "unit6-ravi-v2/v5-prep/Direction-06-Ravi-v5.blend",
+   "stem": "Direction-06-Ravi-v5",
+   "video": "unit6-ravi-v2/deliver/Unit-06-Ravi-v5.mp4",
+   "video_sha256": "TBD-AT-RENDER"
+  }
+ ]
+}

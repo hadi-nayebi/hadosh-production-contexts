@@ -1,0 +1,92 @@
+{
+ "t": "2026-12-25T21:40:00-05:00",
+ "window": {
+  "window_start": 1798245546.166463,
+  "window_end": 1798252747.1336198,
+  "hours": 2.0,
+  "video_done": 19,
+  "video_per_h": 9.5,
+  "lead_med_min": 8.7,
+  "fix_turn_med_min": 27.5,
+  "fix_n": 4,
+  "unit_focus_to_render_min": {
+   "U1": 99.0,
+   "U2": 683.5
+  },
+  "u1_baseline_min": 97.0,
+  "defects_pre_hadi": 16,
+  "defects_by_hadi": 0,
+  "defects_untagged": 0,
+  "rework": 0,
+  "awaiting_review": 2,
+  "takt_min": {
+   "U1->U2": 702.5
+  },
+  "system_job_min": 171.9,
+  "system_done": 11,
+  "bottleneck": "video lead time (median 8.7 min)",
+  "first_round_n": 8,
+  "first_round_right": 4,
+  "first_round_shortcut": 4,
+  "first_round_right_rate": 0.5,
+  "first_round_shortcut_ids": [
+   "KIT-BUILD-ARROWS-GRID",
+   "KIT-CHUNK-SCOPED-BUILD",
+   "U3-HUB-HEIGHT",
+   "U3-SPEC-FILL"
+  ],
+  "first_round_approx_timestamp": [],
+  "first_round_unwindowed": [],
+  "first_round_unwindowed_targets": [],
+  "t": 1798252747.1336198,
+  "verdict_reasons": [
+   "video jobs/hour not >10% up and lead time not >10% down",
+   "video jobs/hour fell 14.51->9.5 (-35%)"
+  ],
+  "verdict_unmeasured": [],
+  "vs_prev": "flat_or_worse",
+  "verdict": "video_flat_2",
+  "order": "DO NOW: Ravi split the measured video bottleneck (video lead time (median 8.7 min)) into code-only video jobs for the focus or next unit and register them in jobs.json; the system lane keeps its own jobs. Done when the next window's video_per_h or lead time is >10% better."
+ },
+ "verdict": "video_flat_2",
+ "problems": [
+  {
+   "problem": "No watchable Unit 3 output and Blender idle the whole window: focus since 16:31 (308 min vs Unit 1 focus-to-render 97), last watchable 16:22, DAILIES repeat 11, DAILY-U3-C1 depends on 5 scheduled jobs (AUDIT-U3-METHOD-2, RD-AUDIO, U3-CHUNKS-JSON, U3-GEN-BUILD, U3-JOINED-AUDIO) so the chunk draft chain is all-or-nothing in the register",
+   "evidence": "dailies.json last item 2026-12-25T16:22; drift.json DAILIES repeat 11, 259 min at 21:28; jobs.json 21:39 DAILY-U3-C1/U3-GEN-BUILD deps, KIT-WIRE-ARROW-LAYER+U3-SPEC-MERGE+KIT-CHUNK-SCOPED-BUILD-2 running, pgrep blender none",
+   "cost_min": 120,
+   "job": "DAILY-U3-C1 + U3-GEN-BUILD + KIT-CHUNK-SCOPED-BUILD-2 (live)"
+  },
+  {
+   "problem": "First-round right-way 4/8 (0.5) with all 4 shortcuts on the Unit 3 critical path; fix turnaround 27.5 min vs 14.5, lead median 8.7 vs 3.0, video_per_h 14.51->9.5 (-35%)",
+   "evidence": "throughput window 19:39-21:39 first_round_shortcut_ids KIT-BUILD-ARROWS-GRID,KIT-CHUNK-SCOPED-BUILD,U3-HUB-HEIGHT,U3-SPEC-FILL; system 171.9 job-min/11 done vs 19 video done",
+   "cost_min": 90,
+   "job": "SKILL-CHECKS-IN-SKILLS-2 + SKILLS-RIGHT-WAY-AUDIT (live)"
+  },
+  {
+   "problem": "Code-done jobs with no registered review plus non-atomic overruns: U3-SCREEN-FLOORS 92 min vs est 12 code-done 21:03 with no review naming it, SYS-CPULOCK-MIGRATE-CALLERS code-done 21:09 likewise, U3-SPEC-FILL 84 vs 30 shortcut, U3-CAM-RIG 55.4 vs 15, OPS-CI-FILM-RUN 46.7 vs 10 held; drift WIP 7 awaiting review at 21:28",
+   "evidence": "jobs.json finishes/starts 19:39-21:39 scan; drift.json 21:28 WIP awaiting_review repeat 1; throughput awaiting_review 2",
+   "cost_min": 80,
+   "job": "SYS-CODEDONE-REVIEW-ENTRY"
+  }
+ ],
+ "registered": [
+  "SYS-CODEDONE-REVIEW-ENTRY"
+ ],
+ "lessons": [
+  {
+   "line": "Chunk draft depends only on chunk inputs; all-or-nothing depends_on kept Blender idle 2 h, DAILIES repeat 11",
+   "skill": "~/workspace/custom-skills/worker_ops/SKILL.md"
+  },
+  {
+   "line": "Register review entry in same batch as code-done; jobsdb refuses code-done without review coverage",
+   "skill": "~/workspace/custom-skills/worker_ops/SKILL.md"
+  }
+ ],
+ "proposed_soul_lines": [],
+ "orders": [
+  "DO NOW: Ravi split the measured video bottleneck (video lead time (median 8.7 min)) into code-only video jobs for the focus or next unit and register them in jobs.json; the system lane keeps its own jobs. Done when the next window's video_per_h or lead time is >10% better.",
+  "DO NOW: Ravi rewrite DAILY-U3-C1 depends_on to Unit 3 chunk C1 inputs only, naming the chunk input each kept dep supplies, and launch the ready chunk-input jobs as video slots free. Done when DAILY-U3-C1 deps contain no whole-unit audit or joined-audio job and Blender is drafting C1 frames.",
+  "DO NOW: Ravi launch reviews for U3-SCREEN-FLOORS and SYS-CPULOCK-MIGRATE-CALLERS and launch SYS-CODEDONE-REVIEW-ENTRY in the system lane. Done when both reviews are running, 2 system jobs are running, and awaiting review is at or under 3."
+ ],
+ "run_min": 7
+}

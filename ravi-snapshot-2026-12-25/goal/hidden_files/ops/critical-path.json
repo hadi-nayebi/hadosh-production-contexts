@@ -1,0 +1,209 @@
+{
+ "_doc": "Critical path to the next delivery Hadi is waiting for. Read by critpath.py (dashboard Decomposition panel). Times are NOT typed here: each block names evidence files; start = file birth, finish = file mtime (or the finish file existing). needs = real inputs (a declared file the block reads); after = ordering only (shared slot). slot: render = frame-writing render/encode that produces a deliverable; blender = other Blender work in the slot; none = no slot. Ravi updates this file when he defines the next delivery or adds/splits blocks. Root: ~/workspace/projects/section-zero-blender/ unless a path starts with ~ or /.",
+ "delivery": "Grid grammar redesign: proof clip, Units 5 v7, 6 v5, 4 v4c + joined 1-6 (Hadi 12:09/12:14 Dec 24)",
+ "requested_at_ev": {
+  "t": 1798130772,
+  "note": "Hadi 11:52 EST Dec 24: 'Give me a briefing on your progress and the final videos they should be all ready by now.'"
+ },
+ "plan_blocks": [
+  "GG1",
+  "GG2",
+  "GG3",
+  "GG4",
+  "GG5",
+  "GG6",
+  "GG7",
+  "GG8"
+ ],
+ "max_block_min": 30,
+ "blocks": [
+  {
+   "id": "GG1",
+   "title": "Design pass: space map + storyboard",
+   "slot": "none",
+   "est": 25,
+   "needs": [],
+   "start_ev": "origin-grid/grammar/frames",
+   "finish_ev": "origin-grid/grammar/GRAMMAR-PLAN.md"
+  },
+  {
+   "id": "GG2",
+   "title": "Kit: constant cap per event, multi-pulse, dashed variant, selftest",
+   "slot": "blender",
+   "est": 30,
+   "needs": [
+    "origin-grid/grammar/GRAMMAR-PLAN.md"
+   ],
+   "after": [
+    "GG1"
+   ],
+   "start_ev": "origin-grid/grammar/gg2-start.txt",
+   "finish_ev": "kit/origin_grid.py"
+  },
+  {
+   "id": "GG3",
+   "title": "U5 look-back proof clip 2820-3095",
+   "slot": "render",
+   "est": 60,
+   "needs": [
+    "kit/origin_grid.py"
+   ],
+   "after": [
+    "GG2"
+   ],
+   "start_ev": "origin-grid/grammar/gg3-start.txt",
+   "finish_ev": "origin-grid/grammar/proof-lookback.mp4"
+  },
+  {
+   "id": "GG4",
+   "title": "Review proof clip",
+   "slot": "none",
+   "est": 15,
+   "needs": [
+    "origin-grid/grammar/proof-lookback.mp4"
+   ],
+   "after": [
+    "GG3"
+   ],
+   "start_ev": "origin-grid/grammar/gg4-start.txt",
+   "finish_ev": "origin-grid/grammar/PROOF-REVIEW.md"
+  },
+  {
+   "id": "GG5",
+   "title": "U5 v7 full bake+render+review",
+   "slot": "render",
+   "est": 75,
+   "needs": [],
+   "after": [
+    "GG4"
+   ],
+   "start_ev": "origin-grid/grammar/gg5-start.txt",
+   "finish_ev": "unit5-ravi-v2/deliver/Unit-05-Ravi-v7.mp4"
+  },
+  {
+   "id": "GG6",
+   "title": "U6 v5 + review",
+   "slot": "render",
+   "est": 60,
+   "needs": [],
+   "after": [
+    "GG5"
+   ],
+   "start_ev": "origin-grid/grammar/gg6-start.txt",
+   "finish_ev": "unit6-ravi-v2/deliver/Unit-06-Ravi-v5.mp4"
+  },
+  {
+   "id": "GG7",
+   "title": "U4 v4c screen-space edge fade + review",
+   "slot": "render",
+   "est": 40,
+   "needs": [],
+   "after": [
+    "GG6"
+   ],
+   "start_ev": "origin-grid/grammar/gg7-start.txt",
+   "finish_ev": "unit4-ravi-v2/deliver/Unit-04-Ravi-v4c.mp4"
+  },
+  {
+   "id": "GG8",
+   "title": "Joined Units 1-6 + review + deliver",
+   "slot": "render",
+   "est": 20,
+   "needs": [],
+   "after": [
+    "GG7"
+   ],
+   "start_ev": "origin-grid/grammar/gg8-start.txt",
+   "finish_ev": "watch-all/out/Section-Zero-Units-01-06.mp4"
+  }
+ ],
+ "slot_log": [
+  {
+   "what": "U5 B retime (copy)",
+   "kind": "bake",
+   "start_ev": "origin-grid/timing/work/retime-B.log",
+   "end_ev": "origin-grid/timing/work/retime-B.json"
+  },
+  {
+   "what": "U5 C retime (copy)",
+   "kind": "bake",
+   "start_ev": "origin-grid/timing/work/retime-C.log",
+   "end_ev": "origin-grid/timing/work/retime-C.json"
+  },
+  {
+   "what": "U6 D2 retime (copy)",
+   "kind": "bake",
+   "start_ev": "origin-grid/timing/work/retime-u6.log",
+   "end_ev": "origin-grid/timing/work/retime-u6.json"
+  },
+  {
+   "what": "proof renders",
+   "kind": "render",
+   "start_ev": "origin-grid/timing/work/pic-U5-B-timing.mp4",
+   "end_ev": "origin-grid/timing/proofs/U6-D2-timing.mp4"
+  }
+ ],
+ "units": {
+  "U3": "unit3-ravi-v3/deliver/Unit-03-Ravi-v*.mp4",
+  "U4": "unit4-ravi-v2/deliver/Unit-04-Ravi-v*.mp4",
+  "U5": "unit5-ravi-v2/deliver/Unit-05-Ravi-v*.mp4",
+  "U6": "unit6-ravi-v2/deliver/Unit-06-Ravi-v*.mp4"
+ },
+ "deliveries": [
+  {
+   "what": "Unit 3 v5 (for Hadi to watch)",
+   "t": 1798083840,
+   "evidence": "main chat reply after Hadi's 22:42 EST message (~22:44)"
+  },
+  {
+   "what": "Unit 4 v4 inside joined Units 1-4, plus joined Units 1-3",
+   "t": 1798084920,
+   "evidence": "main chat reply ~23:02 EST with both joined films and the Unit 4 edge flag"
+  },
+  {
+   "what": "Units 5 v5b and 6 v4b with joined Units 1-5 and 1-6",
+   "t": 1798091520,
+   "evidence": "main chat delivery 00:52 EST; joined 1-6 15591f verify PASS"
+  }
+ ],
+ "previous_delivery": {
+  "delivery": "Units 4-6 (U5 v5b, U6 v4b) + joined 1-6",
+  "blocks": [
+   "U4a",
+   "U4r",
+   "U4v",
+   "U5b",
+   "U5g",
+   "U5r",
+   "U5v",
+   "U6b",
+   "U6r",
+   "U6v",
+   "J16",
+   "U5f",
+   "U5br",
+   "U6f",
+   "U6br",
+   "U5bv",
+   "U6bv"
+  ],
+  "deliveries": [
+   {
+    "what": "Unit 3 v5 (for Hadi to watch)",
+    "t": 1798083840,
+    "evidence": "main chat reply after Hadi's 22:42 EST message (~22:44)"
+   },
+   {
+    "what": "Unit 4 v4 inside joined Units 1-4, plus joined Units 1-3",
+    "t": 1798084920,
+    "evidence": "main chat reply ~23:02 EST with both joined films and the Unit 4 edge flag"
+   },
+   {
+    "what": "Units 5 v5b and 6 v4b with joined Units 1-5 and 1-6",
+    "t": 1798091520,
+    "evidence": "main chat delivery 00:52 EST; joined 1-6 15591f verify PASS"
+   }
+  ]
+ },
+ "requested_at": 1798132140
+}

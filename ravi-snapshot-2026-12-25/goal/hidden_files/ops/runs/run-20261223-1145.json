@@ -1,0 +1,3290 @@
+{
+ "t": 1798044346,
+ "local": "2026-12-23 11:45 EST",
+ "snapshot": "dash-20261223-1145.png",
+ "plan": {
+  "project": "Section Zero overnight: Units 3-5",
+  "updated_at": 1798032624,
+  "updated_by": "ops dashboard 08:29",
+  "phases": {
+   "A": "Unit 1 final + Cut 14",
+   "B": "Publish",
+   "C": "Lessons",
+   "D": "Unit 2 v1",
+   "E": "Drive tidy",
+   "G": "Checks",
+   "H": "Unit 2 lock + Cut 15",
+   "I": "Cut 16 fixes + Unit 3 start",
+   "J": "Unit 3 v2 fixes",
+   "K": "Overnight Units 3-5"
+  },
+  "blocks": [
+   {
+    "id": "A1",
+    "title": "Unit 1 music check",
+    "phase": "A",
+    "depends_on": [],
+    "status": "done",
+    "worker": "coordinator",
+    "started_at": 1797995464,
+    "finished_at": 1797996448,
+    "est_minutes": 15,
+    "note": "One continuous run inside Unit 1.",
+    "type": "review",
+    "started_src": "mtime unit1-final/scripts/music_probe.py (first audit script)",
+    "started_approx": true,
+    "finished_src": "mtime unit1-final/README.md",
+    "finished_approx": false
+   },
+   {
+    "id": "A2",
+    "title": "Unit 1 sign stays",
+    "phase": "A",
+    "depends_on": [
+     "A1"
+    ],
+    "status": "done",
+    "worker": "coordinator",
+    "started_at": 1797998479,
+    "finished_at": 1797999693,
+    "est_minutes": 25,
+    "render_frames": 137,
+    "note": "137 frames re-rendered.",
+    "type": "build",
+    "units": [
+     "U1"
+    ],
+    "started_src": "mtime cut14-build/logs/u1_render_start",
+    "started_approx": false,
+    "finished_src": "mtime cut14-build/logs/u1_render.log (last write)",
+    "finished_approx": false
+   },
+   {
+    "id": "A3",
+    "title": "Sign in Unit 4",
+    "phase": "A",
+    "depends_on": [],
+    "status": "done",
+    "worker": "coordinator",
+    "started_at": 1797998497,
+    "finished_at": 1798000953,
+    "est_minutes": 30,
+    "note": "Unit 4 workshop frames.",
+    "type": "build",
+    "units": [
+     "U4"
+    ],
+    "started_src": "mtime cut14-build/logs/u4_render_start",
+    "started_approx": false,
+    "finished_src": "mtime cut14-build/logs/u4_actor.log (last write)",
+    "finished_approx": false
+   },
+   {
+    "id": "A4",
+    "title": "Assemble Cut 14",
+    "phase": "A",
+    "depends_on": [
+     "A2",
+     "A3"
+    ],
+    "status": "done",
+    "worker": "coordinator",
+    "started_at": 1798000953,
+    "finished_at": 1798001553,
+    "est_minutes": 6,
+    "note": "Full film built, 337 s.",
+    "type": "build",
+    "started_src": "mtime cut14-build/logs/status (renders finished)",
+    "started_approx": true,
+    "finished_src": "mtime cut14-build/logs/assemble.log",
+    "finished_approx": false
+   },
+   {
+    "id": "A5",
+    "title": "Sign renders, pass 2",
+    "phase": "A",
+    "depends_on": [
+     "A4"
+    ],
+    "status": "done",
+    "worker": "coordinator",
+    "started_at": 1798002080,
+    "finished_at": 1798003593,
+    "est_minutes": 30,
+    "note": "Pass 2 done: U2+U4 sign renders, status2 U2DONE/U4DONE 00:26.",
+    "type": "build",
+    "units": [
+     "U2",
+     "U4"
+    ],
+    "started_src": "mtime cut14-build/scripts/run_renders2.sh",
+    "started_approx": true,
+    "finished_src": "mtime cut14-build/logs/status2",
+    "finished_approx": false
+   },
+   {
+    "id": "A6",
+    "title": "Cut 14 final QA",
+    "phase": "A",
+    "depends_on": [
+     "A5"
+    ],
+    "status": "done",
+    "worker": "coordinator",
+    "started_at": 1798003852,
+    "finished_at": 1798007014,
+    "est_minutes": 10,
+    "note": "QA PASS 01:23: verify/join/SHA/frames/loudness/sign/seam/transcript all pass. Actual 53 min vs 10 est, almost all waiting, not QA work; next QA est 15 min work, no wait gate. Deadline was 01:45.",
+    "type": "review",
+    "started_src": "mtime cut14-build/logs/assemble2.log (Cut 14 assembled, QA starts)",
+    "started_approx": true,
+    "finished_src": "mtime cut14-build/logs/A6_qa.txt (all PASS, PR #79 noted)",
+    "finished_approx": false
+   },
+   {
+    "id": "B1",
+    "title": "GitHub branch + PR",
+    "phase": "B",
+    "depends_on": [
+     "A6"
+    ],
+    "status": "done",
+    "worker": "coordinator",
+    "started_at": 1798007014,
+    "finished_at": 1798007014,
+    "est_minutes": 10,
+    "note": "GitHub PR #79 published (stacked on #78), noted in A6 QA log 01:23.",
+    "type": "publish",
+    "started_src": "PR #79 published noted in A6_qa.txt 01:23",
+    "finished_src": "A6_qa.txt: PR #79 head af84c70, base #78",
+    "started_approx": true,
+    "finished_approx": true
+   },
+   {
+    "id": "B2",
+    "title": "Drive Cut 14 folder",
+    "phase": "B",
+    "depends_on": [
+     "A6"
+    ],
+    "status": "done",
+    "worker": "coordinator",
+    "started_at": 1798007014,
+    "finished_at": 1798008582,
+    "est_minutes": 30,
+    "note": "Done: Drive Cut 14 folder 1fcBzaYLXp-6VBtepvuVS5N7juzOQc8ib (Movies/Scenes/Guide) + PR #79, delivered 01:50. The 22 quiet minutes were a missing report, not stuck work: publish steps finished earlier (movies ~00:35), coordinator waited on Unit 2 child instead of reporting. No wait loop/process to stop; no re-upload, nothing duplicated.",
+    "type": "publish",
+    "started_src": "after A6 PASS/PR #79 01:23 (approx)",
+    "started_approx": true,
+    "finished_src": "coordinator completed 01:49:42 EST; Drive read-back in report, movies updated ~00:35 EST, delivered to Hadi 01:50",
+    "finished_approx": true
+   },
+   {
+    "id": "C1",
+    "title": "Save lessons",
+    "phase": "C",
+    "depends_on": [],
+    "status": "done",
+    "worker": "coordinator",
+    "started_at": 1797998029,
+    "finished_at": 1798003046,
+    "est_minutes": 20,
+    "note": "Skill, AGENTS, SOUL, memory.",
+    "type": "ops",
+    "started_src": "coordinator spawn (agent.subagent_spawns)",
+    "started_approx": true,
+    "finished_src": "ops dashboard builder estimate (00:24 EST) from logs",
+    "finished_approx": true
+   },
+   {
+    "id": "D1",
+    "title": "Unit 2 list of moves",
+    "phase": "D",
+    "depends_on": [],
+    "status": "done",
+    "worker": "coordinator",
+    "started_at": 1797998248,
+    "finished_at": 1798000115,
+    "est_minutes": 30,
+    "note": "inventory.json",
+    "type": "research",
+    "started_src": "mtime unit2-ravi-v1/scripts/diff_scan.py",
+    "started_approx": true,
+    "finished_src": "mtime unit2-ravi-v1/logs/inventory.json",
+    "finished_approx": false
+   },
+   {
+    "id": "D2",
+    "title": "Unit 2 critique + Doc",
+    "phase": "D",
+    "depends_on": [
+     "D1"
+    ],
+    "status": "done",
+    "worker": "coordinator",
+    "started_at": 1798000115,
+    "finished_at": 1798000308,
+    "est_minutes": 10,
+    "note": "Doc made; re-created in root.",
+    "type": "review",
+    "started_src": "after inventory.json",
+    "started_approx": true,
+    "finished_src": "mtime unit2-ravi-v1/logs/doc_upload1.json",
+    "finished_approx": false
+   },
+   {
+    "id": "D3",
+    "title": "Unit 2 v1 render",
+    "phase": "D",
+    "depends_on": [
+     "D2"
+    ],
+    "status": "done",
+    "worker": "coordinator",
+    "started_at": 1797999969,
+    "finished_at": 1798001370,
+    "est_minutes": 20,
+    "render_frames": 2748,
+    "note": "Pass 1 done.",
+    "type": "build",
+    "units": [
+     "U2"
+    ],
+    "started_src": "mtime unit2-ravi-v1/scripts/render_segments.sh",
+    "started_approx": true,
+    "finished_src": "mtime Unit-02-Ravi-v1.mp4 (first)",
+    "finished_approx": false
+   },
+   {
+    "id": "D4",
+    "title": "Unit 2 v1 QA",
+    "phase": "D",
+    "depends_on": [
+     "D3"
+    ],
+    "status": "done",
+    "worker": "coordinator",
+    "started_at": 1798001370,
+    "finished_at": 1798001528,
+    "est_minutes": 5,
+    "note": "qa_v1.json",
+    "type": "review",
+    "started_src": "after first Unit-02-Ravi-v1.mp4",
+    "started_approx": true,
+    "finished_src": "mtime unit2-ravi-v1/changes-log.csv",
+    "finished_approx": true
+   },
+   {
+    "id": "D5",
+    "title": "Unit 2 v1 pass 2",
+    "phase": "D",
+    "depends_on": [
+     "D4"
+    ],
+    "status": "done",
+    "worker": "coordinator",
+    "started_at": 1798002964,
+    "finished_at": 1798003591,
+    "est_minutes": 20,
+    "note": "Pass 2 segments done (render_times.csv.pass2 DONE 00:26).",
+    "type": "build",
+    "units": [
+     "U2"
+    ],
+    "started_src": "mtime render_segments_pass2.sh",
+    "started_approx": true,
+    "finished_src": "mtime logs/render_times.csv.pass2",
+    "finished_approx": false
+   },
+   {
+    "id": "D6",
+    "title": "Unit 2 Doc in root",
+    "phase": "D",
+    "depends_on": [
+     "D2"
+    ],
+    "status": "done",
+    "worker": "doc helper",
+    "started_at": 1798000308,
+    "finished_at": 1798002869,
+    "est_minutes": 10,
+    "note": "Doc in root; worker reassigned to Unit 2 bounce fix (D7).",
+    "type": "publish",
+    "started_src": "after first Doc upload (outside root)",
+    "started_approx": true,
+    "finished_src": "mtime logs/doc_upload_infolder.json",
+    "finished_approx": false
+   },
+   {
+    "id": "E1",
+    "title": "Tidy Drive folders",
+    "phase": "E",
+    "depends_on": [],
+    "status": "blocked",
+    "worker": "drive tidy",
+    "started_at": 1798003045,
+    "finished_at": 1798003703,
+    "est_minutes": 20,
+    "note": "16 Drive moves done, 453 waiting: moves need Hadi to set Allow; held.",
+    "type": "ops",
+    "started_src": "ops dashboard builder estimate (00:24 EST) from logs",
+    "started_approx": true,
+    "finished_src": "ops dashboard builder estimate (00:24 EST) from logs",
+    "finished_approx": true
+   },
+   {
+    "id": "F1",
+    "title": "Build dashboard",
+    "phase": "E",
+    "depends_on": [],
+    "status": "done",
+    "worker": "dashboard",
+    "started_at": 1798003046,
+    "finished_at": 1798003512,
+    "est_minutes": 20,
+    "note": "Dashboard built and tested.",
+    "type": "ops",
+    "started_src": "dashboard builder spawn",
+    "started_approx": false,
+    "finished_src": "dashboard builder completed",
+    "finished_approx": false
+   },
+   {
+    "id": "G1",
+    "title": "Unit 1 vs 2 check",
+    "phase": "D",
+    "type": "review",
+    "depends_on": [],
+    "status": "done",
+    "worker": "consistency audit",
+    "started_at": 1798003105,
+    "finished_at": 1798003588,
+    "est_minutes": 20,
+    "note": "Audit done: Unit 2 cards land with no bounce; fix in D7.",
+    "units": [
+     "U1",
+     "U2"
+    ],
+    "question": true,
+    "started_src": "consistency audit spawn",
+    "started_approx": false,
+    "finished_src": "consistency audit completed",
+    "finished_approx": false
+   },
+   {
+    "id": "D7",
+    "title": "Unit 2 merged pass 4",
+    "phase": "D",
+    "type": "build",
+    "depends_on": [
+     "G1"
+    ],
+    "status": "done",
+    "worker": "unit2 fix",
+    "started_at": 1798003973,
+    "finished_at": 1798007233,
+    "est_minutes": 30,
+    "units": [
+     "U2"
+    ],
+    "note": "Pass 4 r1-r8 rendered 01:24:27-01:25:32 (~65 s, one pass) after gate loops killed 01:24; assembled 01:27, 2748 frames. Actual 54 min vs 30 est, mostly gate wait.",
+    "started_src": "mtime logs/apply_u2v1_pass1.json (merged pass begins)",
+    "started_approx": true,
+    "finished_src": "mtime Unit-02-Ravi-v1.mp4 + logs/assemble.json (2748 frames)",
+    "finished_approx": false
+   },
+   {
+    "id": "D8",
+    "title": "Unit 2 fix QA",
+    "phase": "D",
+    "type": "review",
+    "depends_on": [
+     "D7"
+    ],
+    "status": "done",
+    "worker": "unit2 fix",
+    "started_at": 1798007242,
+    "finished_at": 1798007702,
+    "est_minutes": 10,
+    "units": [
+     "U2"
+    ],
+    "note": "QA done 01:34: 9 pass, 3 flags (text size, safe area, look-match penumbra), no fails. Delivered to Hadi 01:50 for his review; not published.",
+    "started_src": "mtime scripts/qa_v1.py",
+    "started_approx": true,
+    "finished_src": "unit2 fix worker completed 01:35:02; Doc upload 01:34:03",
+    "finished_approx": false
+   },
+   {
+    "id": "D9",
+    "title": "Shared production kit",
+    "phase": "D",
+    "type": "build",
+    "depends_on": [
+     "G1"
+    ],
+    "status": "done",
+    "worker": "production kit",
+    "started_at": 1798005005,
+    "finished_at": 1798005212,
+    "est_minutes": 15,
+    "note": "kit/ built, self-test passed 00:53, delivered to Hadi. Still before Unit 7: linked workshop set with sign, label builders.",
+    "started_src": "production kit spawn",
+    "started_approx": false,
+    "finished_src": "production kit completed",
+    "finished_approx": false
+   },
+   {
+    "id": "F2",
+    "title": "Work-debt panel",
+    "phase": "E",
+    "type": "ops",
+    "depends_on": [
+     "F1"
+    ],
+    "status": "done",
+    "worker": "work-debt panel",
+    "started_at": 1798005005,
+    "finished_at": 1798005091,
+    "est_minutes": 10,
+    "note": "Dashboard panel + DEBT diagnosis rule, done 00:51.",
+    "started_src": "work-debt panel spawn",
+    "started_approx": false,
+    "finished_src": "work-debt panel completed",
+    "finished_approx": false
+   },
+   {
+    "id": "F3",
+    "title": "Dashboard colours + daily data",
+    "phase": "E",
+    "type": "ops",
+    "depends_on": [
+     "F2"
+    ],
+    "status": "done",
+    "worker": "dashboard colours",
+    "started_at": 1798006257,
+    "finished_at": 1798006820,
+    "est_minutes": 30,
+    "note": "Done 01:20: type colours, runs/*.json, daily + performance views, past dashboards redrawn, git history. Delivered to Hadi 01:24.",
+    "finished_src": "dashboard colours worker completed 01:20:20",
+    "finished_approx": false
+   },
+   {
+    "id": "F4",
+    "title": "Dashboard label fix",
+    "phase": "E",
+    "type": "ops",
+    "depends_on": [
+     "F3"
+    ],
+    "status": "done",
+    "worker": "dashboard label fix",
+    "started_at": 1798009323,
+    "finished_at": 1798009497,
+    "est_minutes": 10,
+    "note": "Done 02:04: work-debt label overlap and right-edge status clipping fixed, tested 02:03, committed 3d5aed3. PDF then made newest-first (Hadi 02:06, delivered 02:09, 15 pages).",
+    "started_src": "ops worker spawn",
+    "started_approx": false,
+    "finished_src": "ops worker completed 02:04:57 EST",
+    "finished_approx": false
+   },
+   {
+    "id": "H1",
+    "title": "Unit 2 two fixes",
+    "phase": "H",
+    "type": "build",
+    "depends_on": [
+     "D8"
+    ],
+    "status": "done",
+    "worker": "unit2 lock",
+    "started_at": 1798010219,
+    "finished_at": 1798010554,
+    "est_minutes": 10,
+    "units": [
+     "U2"
+    ],
+    "note": "Canoe blink + bracket overshoot fixed; Unit-02-FINAL.mp4 assembled 02:22:34. First coordinator then errored 02:22:52 (temporary model 503) after the build; replacement started 02:25:29, no redo.",
+    "started_src": "coordinator spawn",
+    "started_approx": false,
+    "finished_src": "Unit-02-FINAL.mp4 mtime",
+    "finished_approx": false
+   },
+   {
+    "id": "H2",
+    "title": "Unit 2 final QA",
+    "phase": "H",
+    "type": "review",
+    "depends_on": [
+     "H1"
+    ],
+    "status": "done",
+    "worker": "unit2 lock 2",
+    "started_at": 1798010729,
+    "finished_at": 1798010818,
+    "est_minutes": 10,
+    "units": [
+     "U2"
+    ],
+    "note": "qa_final.json 02:26:58: 2748 frames, changed only in fix ranges, no black/flicker; canoe blink entries gone vs v1. Evidence strips 02:28:34.",
+    "started_src": "replacement coordinator spawn",
+    "started_approx": false,
+    "finished_src": "qa_final.json mtime",
+    "finished_approx": false
+   },
+   {
+    "id": "H3",
+    "title": "Units 1-2 combined video",
+    "phase": "H",
+    "type": "build",
+    "depends_on": [
+     "H2"
+    ],
+    "status": "done",
+    "worker": "unit2 lock 2",
+    "started_at": 1798010928,
+    "finished_at": 1798011014,
+    "est_minutes": 10,
+    "units": [
+     "U1",
+     "U2"
+    ],
+    "note": "ffmpeg concat encode 02:28:48-02:30:14, 2 threads, 136.8s. Delivered to Hadi 02:33.",
+    "started_src": "ffmpeg process start / output dir mtime",
+    "started_approx": false,
+    "finished_src": "Units-01-02-FINAL.mp4 mtime; ffprobe duration 136.8s",
+    "finished_approx": false
+   },
+   {
+    "id": "H4",
+    "title": "Publish Cut 15 GitHub + Drive",
+    "phase": "H",
+    "type": "publish",
+    "depends_on": [
+     "H2",
+     "H3"
+    ],
+    "status": "done",
+    "worker": "cut15 publish",
+    "started_at": 1798011078,
+    "finished_at": 1798012120,
+    "est_minutes": 35,
+    "units": [
+     "U2"
+    ],
+    "note": "Done 02:48 (17 min vs 35 est): Cut 15 QA pass, GitHub draft PR #80, Drive Cut 15 folder, combined video on Drive. Delivered to Hadi 02:51.",
+    "started_src": "publish worker spawn 02:31:18",
+    "started_approx": false,
+    "finished_src": "cut15 publish worker completed 02:48:40 EST; delivered to Hadi 02:51, PR #80, Drive 1SZuHmZ8FJj06B2YDGPVwC0Go6d0Ah5XA",
+    "finished_approx": false
+   },
+   {
+    "id": "H5",
+    "title": "Unit 2 lessons before Unit 3",
+    "phase": "H",
+    "type": "ops",
+    "depends_on": [
+     "H4"
+    ],
+    "status": "done",
+    "worker": "lessons",
+    "started_at": 1798011078,
+    "finished_at": 1798011618,
+    "est_minutes": 15,
+    "units": [
+     "U2"
+    ],
+    "note": "Lessons done 02:40 in Doc + 3 skills; coordinator summary delivered to Hadi 02:51. New SOUL line added by main agent.",
+    "started_src": "lessons worker spawn 02:31:18",
+    "started_approx": false,
+    "finished_src": "lessons worker completed 02:40:18",
+    "finished_approx": false
+   },
+   {
+    "id": "I1",
+    "title": "Cut 16: music + U2 file + join",
+    "phase": "I",
+    "type": [
+     "build",
+     "publish"
+    ],
+    "depends_on": [
+     "H4"
+    ],
+    "status": "done",
+    "worker": "cut16 publish",
+    "started_at": 1798012607,
+    "finished_at": 1798015027,
+    "est_minutes": 35,
+    "units": [
+     "U1",
+     "U2"
+    ],
+    "note": "One merged job, one worker (0a8aa818), one Cut 16 publish: (1) music drop U1->U2 fixed volume-only, check every join (Hadi 02:55); (2) Unit 2 scene self-contained, test in empty folder; (3) smooth U2->U3 tone step (Hadi 02:57). Started 02:56:47; envelopes 02:58:03, gainfit 02:59:12. Ops first split this into I1/I2/I3, which falsely fired 'merge renders' \u2014 merged back into one block 03:01 because it is already one pass. Est 35 set by ops. Progress 03:15: Cut 16 film assembled 03:12:30, audio QA log 03:14:17, picture QA (framemd5, 2 threads) running; ~18 min into 35 est. Blocks 1-3 done 03:25 (music drop fixed, U2->3 step gone, Units 1-2 v2 delivered 03:27); publish coordinator 79a7b3be resumed 03:25:39 for self-contained U2 scene + Cut 16 publish. Est 35m from 02:56, publish phase continuing past estimate but under 2x. Ops 03:30: units corrected to U1,U2 (U3 was join-check only, no U3 render) after false merge diagnosis vs I6. Done 03:37: Cut 16 published, draft PR #81 + Drive folder 1i95Wrab1tmaFsOjLFsf3p3Pi-RuJ1GtJ, read back; self-contained U2 blend tested alone; delivered to Hadi 03:37. Actual ~40 min vs 35 est.",
+    "started_src": "worker spawn 02:56:47 EST",
+    "started_approx": false,
+    "finished_src": "publish worker 79a7b3be completed 03:37:07 EST; delivered to Hadi 03:37",
+    "finished_approx": false
+   },
+   {
+    "id": "I4",
+    "title": "Unit 3 list of moves",
+    "phase": "I",
+    "type": "research",
+    "depends_on": [
+     "H5"
+    ],
+    "status": "done",
+    "worker": "unit3 research",
+    "started_at": 1798012607,
+    "finished_at": 1798013859,
+    "est_minutes": 30,
+    "units": [
+     "U3"
+    ],
+    "note": "Hadi 02:55 start Unit 3 same way. Research coordinator e551d177 started 02:56:47; inventory only, no build. anim/scene/change_map by 02:58:57, curve scans running 02:59 (1 thread). Est set by ops. Progress 03:15: exits_u3.json 03:11:46, stills 03:14:03, inventory_u3.json 03:14:33; ~18 min into 30 est, critique (I5) next. Done: 66 motions, inventory written.",
+    "started_src": "worker spawn 02:56:47 EST",
+    "started_approx": false,
+    "finished_src": "worker e551d177 completed 03:17:39 EST"
+   },
+   {
+    "id": "I5",
+    "title": "Unit 3 critique + Doc",
+    "phase": "I",
+    "type": "review",
+    "depends_on": [
+     "I4"
+    ],
+    "status": "done",
+    "worker": "unit3 research",
+    "started_at": 1798012607,
+    "finished_at": 1798013859,
+    "est_minutes": 20,
+    "units": [
+     "U3"
+    ],
+    "note": "Reasons/critique after I4 inventory, same research coordinator; then Hadi's direction before any build. Done 03:17: keep 45 / adjust 21, Doc created, delivered to Hadi 03:18.",
+    "started_src": null,
+    "finished_src": "worker e551d177 completed 03:17:39 EST"
+   },
+   {
+    "id": "I6",
+    "title": "Unit 3 Ravi v1 build",
+    "phase": "I",
+    "type": [
+     "build",
+     "review"
+    ],
+    "depends_on": [
+     "I5"
+    ],
+    "status": "done",
+    "worker": "unit3 build",
+    "started_at": 1798013883,
+    "started_src": "worker d5a415d8 spawned 03:18:03 EST",
+    "finished_at": 1798017278,
+    "est_minutes": 65,
+    "units": [
+     "U3"
+    ],
+    "note": "Steps 3-8, for Hadi review, not published. Apply OK 26/26 at 03:38; 9 changed segments rendered by 03:44. Seam check found published Unit 3 frames predate permanent LANGUAGE MODELS sign, so splicing would pop: worker decided full Unit 3 re-render with current set, chunks f1-f5, one Blender render -t 2 (f3 running 03:44). Worker re-estimated build+render 35->65 min; plan est 45->65. ~27 min in, under 2x. 03:59 ops: chunks f1,f3,f4,f5 done; f2 (84-169) at frame ~161, writing ~5s/frame, one Blender -t 2; ~42 min into 65 est, no wait loops, memory pressure low; no action needed. Ops 04:14: DONE. Full re-render finished (f2 done 04:00:44), assembled 04:03:15 (4084 frames, -61 vs Cut 16), stitch check 04:08, QA 13/13 PASS 04:11:50, Doc section appended/read back 04:13:38, deliver mp4 04:13:54. Worker completed 04:14:38, ~56 min vs 65 est, under 2x, no wait loops. Not published; 6 taste items held for Hadi. Flag: Units 4-6 may also predate permanent sign, unchecked.",
+    "finished_src": "worker d5a415d8 completed 04:14:38 EST; deliver/Unit-03-Ravi-v1.mp4 04:13:54",
+    "finished_approx": false
+   },
+   {
+    "id": "I7",
+    "title": "Units 4-6 sign audit",
+    "phase": "I",
+    "type": "research",
+    "depends_on": [
+     "I6"
+    ],
+    "status": "done",
+    "worker": "sign audit",
+    "started_at": 1798017405,
+    "finished_at": 1798017709,
+    "started_src": "worker c68c9862 spawned 04:16:45 EST",
+    "finished_src": "worker c68c9862 completed 04:21:49 EST",
+    "est_minutes": 10,
+    "units": [],
+    "question": false,
+    "note": "Ops 04:29: DONE ~5 min vs 10 est. Read-only audit Units 4-6 for permanent LANGUAGE MODELS sign: no sign-driven full re-render needed. Unit 4 sign already published (Cut 14), splicing only; Unit 5 workshop only inside 2 photos (open call: sign inside speed-arrows photo = one texture); Unit 6 no workshop. Evidence ~/workspace/projects/section-zero-blender/sign-audit/. Delivered to Hadi 04:22. No wait loops/renders."
+   },
+   {
+    "id": "J1",
+    "title": "Label size one frame",
+    "phase": "J",
+    "depends_on": [],
+    "status": "done",
+    "worker": "unit3 v2",
+    "started_at": 1798018257,
+    "finished_at": 1798018985,
+    "est_minutes": 10,
+    "type": "build",
+    "units": [
+     "U3"
+    ],
+    "render_frames": 1,
+    "note": "16 vs 24 px mixed in one frame (label-16-vs-24-one-frame.png 04:43); 3-group version with boat-name style started 04:45 under J7.",
+    "started_src": "coordinator spawn",
+    "finished_src": "mtime label-test/mixed/label-16-vs-24-one-frame.png"
+   },
+   {
+    "id": "J2",
+    "title": "W2 shimmer perpendicular",
+    "phase": "J",
+    "depends_on": [],
+    "status": "done",
+    "worker": "W2 shimmer",
+    "started_at": 1798018584,
+    "finished_at": 1798019041,
+    "est_minutes": 10,
+    "type": "build",
+    "units": [
+     "U3"
+    ],
+    "note": "apply.py code-verified, no render per Hadi 04:39; extra Emission node invisible in fast renderer, rebuilt via Bounce.",
+    "started_src": "worker spawn",
+    "finished_src": "worker report"
+   },
+   {
+    "id": "J3",
+    "title": "W3 glow direction",
+    "phase": "J",
+    "depends_on": [],
+    "status": "done",
+    "worker": "W3 glow",
+    "started_at": 1798018584,
+    "finished_at": 1798018926,
+    "est_minutes": 10,
+    "type": "build",
+    "units": [
+     "U3"
+    ],
+    "note": "apply.py code-verified; found extra nodes invisible in fast renderer (only Glow/Body/Bounce read).",
+    "started_src": "worker spawn",
+    "finished_src": "worker report"
+   },
+   {
+    "id": "J4",
+    "title": "W4 arrowheads both",
+    "phase": "J",
+    "depends_on": [],
+    "status": "done",
+    "worker": "W4 arrowheads",
+    "started_at": 1798018584,
+    "finished_at": 1798018968,
+    "est_minutes": 10,
+    "type": "build",
+    "units": [
+     "U3"
+    ],
+    "note": "Canoe+hovercraft arrowheads glow amber together on both (f2913), code-verified.",
+    "started_src": "worker spawn",
+    "finished_src": "worker report"
+   },
+   {
+    "id": "J5",
+    "title": "W5 photo flash keep",
+    "phase": "J",
+    "depends_on": [],
+    "status": "done",
+    "worker": "W5 photo",
+    "started_at": 1798018584,
+    "finished_at": 1798018935,
+    "est_minutes": 10,
+    "type": "build",
+    "units": [
+     "U3"
+    ],
+    "note": "Flash onto keep code-verified; shutter sound is baked into music, ~2s early since Cut 16; mute+replace is W5b under J7.",
+    "started_src": "worker spawn",
+    "finished_src": "worker report"
+   },
+   {
+    "id": "J6",
+    "title": "Consistency Units 1-3",
+    "phase": "J",
+    "depends_on": [],
+    "status": "done",
+    "worker": "consistency 1-3",
+    "started_at": 1798018314,
+    "finished_at": 1798019023,
+    "est_minutes": 20,
+    "type": "review",
+    "note": "Same production way; one defect shutter sync U3+U4, one style call boat-name labels. Report consistency/units-1-2-3.md; delivery to Hadi in progress 04:44.",
+    "started_src": "worker spawn",
+    "finished_src": "worker report"
+   },
+   {
+    "id": "J7",
+    "title": "Merge fixes, render, QA",
+    "phase": "J",
+    "depends_on": [
+     "J1",
+     "J2",
+     "J3",
+     "J4",
+     "J5",
+     "J6"
+    ],
+    "status": "done",
+    "worker": "unit3 v2",
+    "started_at": 1798019037,
+    "est_minutes": 30,
+    "type": [
+     "build",
+     "review"
+    ],
+    "units": [
+     "U3"
+    ],
+    "note": "Picture DONE 05:04: Unit-03-Ravi-v2-PICTURE-ONLY.mp4, QA picture pass, 4084 frames. Sound owed under K8/J7b+J9, waits clean-music FOUND.md; no volume-dip patch.",
+    "started_src": "mtime scripts/merge/W5_apply.py",
+    "finished_at": 1798020257,
+    "finished_src": "worker report / job-queue.md"
+   },
+   {
+    "id": "K1",
+    "title": "Unit 4 inventory + critique",
+    "phase": "K",
+    "depends_on": [],
+    "status": "done",
+    "worker": "unit4 inventory",
+    "est_minutes": 30,
+    "type": "research",
+    "units": [],
+    "note": "Queue J1 DONE 05:04 (15m vs 25 est): 53 rows keep25/adjust28, score92, Doc in Drive root read back. C5 shutter waits clean music.",
+    "started_at": 1798019345,
+    "started_src": "agent spawn time",
+    "finished_at": 1798020203,
+    "finished_src": "worker report / job-queue.md"
+   },
+   {
+    "id": "K2",
+    "title": "Clean music, shutter separate",
+    "phase": "K",
+    "depends_on": [],
+    "status": "done",
+    "worker": "clean music",
+    "est_minutes": 30,
+    "type": "build",
+    "units": [],
+    "note": "Clean music FOUND 05:16: one 262s recording workshop-score, clean shutter separate; Unit 3 hidden in-unit splice found. Feeds J9/J7b launched 05:18.",
+    "started_at": 1798019431,
+    "started_src": "agent spawn time",
+    "finished_at": 1798021013,
+    "finished_src": "clean-music/FOUND.md mtime 05:16:53 EST"
+   },
+   {
+    "id": "K3",
+    "title": "Unit 5 inventory + critique",
+    "phase": "K",
+    "depends_on": [],
+    "status": "done",
+    "worker": "unit5 inventory",
+    "est_minutes": 30,
+    "type": "research",
+    "units": [],
+    "note": "Queue J3 DONE 05:12 (~17m vs 25): 56 rows keep36/adjust20, 96%, Doc in Drive root. Clean source workshop-score offsets u5 53.22s u6 68.22s.",
+    "started_at": 1798019707,
+    "started_src": "agent spawn time",
+    "finished_at": 1798020777,
+    "finished_src": "worker report / job-queue.md"
+   },
+   {
+    "id": "K4",
+    "title": "Unit 4 Ravi v1 build + QA",
+    "phase": "K",
+    "depends_on": [
+     "K1"
+    ],
+    "status": "done",
+    "worker": "unit4 build",
+    "est_minutes": 65,
+    "type": [
+     "build",
+     "review"
+    ],
+    "units": [
+     "U4"
+    ],
+    "note": "Queue J2 RUNNING since 05:05 (est 65m, ~86m at 06:29, under 2x=130m). Video assembled; strips.py writing before/after strips 06:27-06:29 (ffmpeg active), coordinator quiet ~2m. Healthy, no wait loop. | DONE 06:35 Unit4 v1 1928f QA pass, 4 Hadi calls; R4 review launched",
+    "started_at": 1798020216,
+    "started_src": "agent spawn / job-queue.md",
+    "finished_at": 1798025736
+   },
+   {
+    "id": "K5",
+    "title": "Unit 5 Ravi v1 build + QA",
+    "phase": "K",
+    "depends_on": [
+     "K3"
+    ],
+    "status": "done",
+    "worker": "unit5 build",
+    "est_minutes": 65,
+    "type": [
+     "build",
+     "review"
+    ],
+    "units": [
+     "U5"
+    ],
+    "note": "Queue J4 DONE 06:04 (~51m vs 40-65 est): Unit-05-Ravi-v1.mp4 3085f, 13/15 applied, U5-06 rejected contrast, U5-51 already present, clean audio FINAL, QA all pass, Q1-Q6 for Hadi. Independent review K13 running. Not published.",
+    "started_at": 1798020800,
+    "started_src": "agent spawn / job-queue.md",
+    "finished_at": 1798023850,
+    "finished_src": "agent c1c9d662 completed 06:04:10 EST"
+   },
+   {
+    "id": "K6",
+    "title": "Unit 3 lessons into skills",
+    "phase": "K",
+    "depends_on": [
+     "J7"
+    ],
+    "status": "done",
+    "worker": "",
+    "est_minutes": 15,
+    "type": "ops",
+    "units": [],
+    "note": "Queue J5 DONE ~05:06-05:12: 6 lessons in 5 skills, 2 SOUL proposals; SOUL lines applied 05:07 per queue.",
+    "finished_at": 1798020345,
+    "finished_src": "worker report / job-queue.md",
+    "started_at": 1798020942,
+    "started_src": "dashboard run time (status first seen)",
+    "started_approx": true
+   },
+   {
+    "id": "K7",
+    "title": "Morning consolidation prep",
+    "phase": "K",
+    "depends_on": [
+     "K5"
+    ],
+    "status": "done",
+    "worker": "cut17 prep",
+    "est_minutes": 30,
+    "type": "build",
+    "units": [],
+    "note": "Queue J6/J6b DONE 06:25 (~34m vs 20 est, under 2x): run_cut17.sh one-command package scripted, concat +21ms bug fixed/gated. BLOCKER: U3/U5 scenes not re-timed to movies -> K15 running. Final fill waits U4/U5 finals + Hadi locks; nothing published.",
+    "started_at": 1798022325,
+    "started_src": "agent ac19ea0b / job-queue.md J6 skeleton 05:40",
+    "finished_at": 1798025146,
+    "finished_src": "agent d14cc1fe completed 06:25:46 EST / job-queue J6b"
+   },
+   {
+    "id": "K8",
+    "title": "Unit 3 v2 sound + final",
+    "phase": "K",
+    "type": "build",
+    "depends_on": [
+     "J7",
+     "K2"
+    ],
+    "status": "done",
+    "worker": "music audio",
+    "est_minutes": 20,
+    "units": [
+     "U3"
+    ],
+    "note": "Queue J7b DONE 05:38: Unit-03-Ravi-v2.mp4 4084f, clean music one run, shutter separate on keep, audio QA pass. Not published; independent review K11 running.",
+    "started_at": 1798021070,
+    "started_src": "agent 5abea725 created 05:17:50 EST, queue RUNNING 05:18",
+    "finished_at": 1798022294,
+    "finished_src": "agent 5abea725 completed 05:38 EST / job-queue.md"
+   },
+   {
+    "id": "K9",
+    "title": "Music re-cut Units 3-6",
+    "phase": "K",
+    "type": "build",
+    "depends_on": [
+     "K2"
+    ],
+    "status": "done",
+    "worker": "music audio",
+    "est_minutes": 30,
+    "units": [],
+    "note": "Queue J9 DONE 05:38: clean-music PLAN P2, beds u3/u4/u5 + u4 shutter track, 5-6 dip and silent ending gone; Unit 6 flags left for its upgrade.",
+    "started_at": 1798021070,
+    "started_src": "agent 5abea725 created 05:17:50 EST, queue RUNNING 05:18",
+    "finished_at": 1798022294,
+    "finished_src": "agent 5abea725 completed 05:38 EST / job-queue.md"
+   },
+   {
+    "id": "K10",
+    "title": "Fair label-test frame v2",
+    "phase": "K",
+    "type": "build",
+    "depends_on": [],
+    "status": "done",
+    "worker": "label test",
+    "started_at": 1798020284,
+    "finished_at": 1798020565,
+    "est_minutes": 10,
+    "units": [
+     "U3"
+    ],
+    "note": "Queue J8 DONE 05:09 fair frame 2700, captions under picture; deliver with Unit3 v2 package. Label size still Hadi call."
+   },
+   {
+    "id": "K11",
+    "title": "Independent review Unit 3 v2",
+    "phase": "K",
+    "depends_on": [
+     "K8"
+    ],
+    "status": "done",
+    "worker": "unit3 review",
+    "est_minutes": 20,
+    "type": [
+     "review"
+    ],
+    "units": [],
+    "note": "Queue R3 DONE 06:00 FAIL: 3 of 4 accents wash out on cream (contrast); timing/sound/music/joins/scans/spelling pass. Fix K12 running; deliver Unit 3 package after fix + checks.",
+    "started_at": 1798022325,
+    "started_src": "agent c3ffb2b6 / job-queue.md",
+    "finished_at": 1798023656,
+    "finished_src": "agent c3ffb2b6 completed 06:00:56 EST"
+   },
+   {
+    "id": "K12",
+    "title": "Unit 3 v2 contrast fix",
+    "phase": "K",
+    "depends_on": [
+     "K11"
+    ],
+    "status": "done",
+    "worker": "unit3 contrast",
+    "est_minutes": 25,
+    "type": [
+     "build",
+     "review"
+    ],
+    "units": [
+     "U3"
+    ],
+    "started_at": 1798023672,
+    "started_src": "agent 01a22713 / job-queue J7c",
+    "note": "Queue J7c DONE 06:27 (~23m vs 30 est): glow 3.55:1, arrowheads 3.6:1 (#B16D19, Hadi confirms), shimmer 3.87:1 but faint/invisible by eye -> redo K16 running. Unit-03-Ravi-v2.mp4 replaced, old kept pre-contrast.",
+    "finished_at": 1798025241,
+    "finished_src": "agent 01a22713 completed 06:27:21 EST / job-queue J7c"
+   },
+   {
+    "id": "K13",
+    "title": "Independent review Unit 5 v1",
+    "phase": "K",
+    "depends_on": [
+     "K5"
+    ],
+    "status": "done",
+    "worker": "unit5 review",
+    "est_minutes": 20,
+    "type": [
+     "review"
+    ],
+    "units": [
+     "U5"
+    ],
+    "started_at": 1798023870,
+    "started_src": "agent 46007b72 / job-queue R5",
+    "note": "Queue R5 DONE 06:21 FAIL (~17m vs 20 est): SPEEDBOAT/HOUSEBOAT leader lines pop on full-length F409/F458 while tag is a dot; +3 question-text fixes. All else pass. Fix K14 running.",
+    "finished_at": 1798024873,
+    "finished_src": "agent 46007b72 completed 06:21:13 EST / job-queue R5"
+   },
+   {
+    "id": "K14",
+    "title": "Unit 5 leader-line fix",
+    "phase": "K",
+    "depends_on": [
+     "K13"
+    ],
+    "status": "done",
+    "worker": "unit5 fix",
+    "est_minutes": 20,
+    "type": [
+     "build",
+     "review"
+    ],
+    "units": [
+     "U5"
+    ],
+    "started_at": 1798024885,
+    "started_src": "agent b9620edf / job-queue J4b 06:22",
+    "note": "Queue J4b RUNNING 06:22: fade/draw leader lines over tag grow frames (~20 frames splice) + 3 HADI-QUESTIONS text fixes; then deliver Unit 5 package. | DONE 06:40 leader lines fade with tags, questions fixed; flag U4 last frame darker -> R4",
+    "finished_at": 1798025993
+   },
+   {
+    "id": "K15",
+    "title": "Re-time unit scenes to movies",
+    "phase": "K",
+    "depends_on": [
+     "K7"
+    ],
+    "status": "done",
+    "worker": "scene retime",
+    "est_minutes": 25,
+    "type": "build",
+    "units": [],
+    "started_at": 1798025158,
+    "started_src": "agent 8590fed3 / job-queue J6c 06:26",
+    "note": "Queue J6c RUNNING 06:26: apply pause maps to U3/U5 scene copies (U3 4145->4084f, U5 3075->3085f), check U4 when it lands; Cut 17 packaging blocker. No full render. | DONE ~06:57: U3 v2d + U5 v1 scenes re-timed frame-for-frame (0 mismatches), template points at RETIMED files; renderer overlay for hard-coded frame numbers wired, test K20 running; U4 rerun after its fix.",
+    "finished_at": 1798027028
+   },
+   {
+    "id": "K16",
+    "title": "Unit 3 shimmer redo (visible)",
+    "phase": "K",
+    "depends_on": [
+     "K12"
+    ],
+    "status": "done",
+    "worker": "unit3 shimmer",
+    "est_minutes": 15,
+    "type": [
+     "build",
+     "review"
+    ],
+    "units": [
+     "U3"
+    ],
+    "started_at": 1798025261,
+    "started_src": "agent 161a68b3 / job-queue J7d 06:29",
+    "note": "Queue J7d RUNNING 06:29: shimmer passed 3.87:1 but invisible by eye; redo so it reads as light on the arrow. Deliver Unit 3 package after. | DONE 06:47: shimmer bead visible at phone size, >3:1; Unit 3 v2 package delivered to Hadi ~06:50.",
+    "finished_at": 1798026439
+   },
+   {
+    "id": "K17",
+    "title": "Independent review Unit 4 v1",
+    "phase": "K",
+    "depends_on": [
+     "K4"
+    ],
+    "status": "done",
+    "worker": "unit4 review",
+    "est_minutes": 20,
+    "type": "review",
+    "units": [
+     "U4"
+    ],
+    "started_at": 1798025753,
+    "started_src": "agent 161a68b3 / job-queue J7d 06:29",
+    "note": "R4 running 06:36 incl 4->5 join step (U4 last frame 27.6 vs Cut16 31.4) | DONE 06:52 FAIL: 3 fails (tail backdrop 8f behind -> 4->5 join step; flash peak 7f before keep; HISTORY 5f early) + flags. Fix K18 running.",
+    "finished_at": 1798026759
+   },
+   {
+    "id": "K18",
+    "title": "Unit 4 review fixes",
+    "phase": "K",
+    "depends_on": [
+     "K17"
+    ],
+    "status": "done",
+    "worker": "unit4 fix",
+    "est_minutes": 30,
+    "type": [
+     "build",
+     "review"
+    ],
+    "units": [
+     "U4"
+    ],
+    "started_at": 1798026779,
+    "started_src": "agent cfcf9a1c / job-queue J2b 06:53",
+    "note": "DONE 07:22: all 3 review fails fixed (tail/4-5 join, flash peak on keep, HISTORY on word) + docs; 1928f QA pass; Unit 4 package DELIVERED to Hadi 07:23, 4 calls await him. Not published.",
+    "finished_at": 1798028555,
+    "finished_src": "worker report / agent completed_at"
+   },
+   {
+    "id": "K19",
+    "title": "Unit 6 inventory + critique",
+    "phase": "K",
+    "depends_on": [],
+    "status": "done",
+    "worker": "unit6 inventory",
+    "est_minutes": 25,
+    "type": "research",
+    "units": [],
+    "started_at": 1798026794,
+    "started_src": "agent a2c60a6a",
+    "note": "Unit 6 inventory DONE 07:06: 44 rows keep 27/adjust 17 (13 apply, 4 Hadi call), 95%; 7 chimes+4 ticks baked in score, duck 1.6dB low; Doc read back. Build J10 running.",
+    "finished_at": 1798027595,
+    "finished_src": "worker report/agent completion"
+   },
+   {
+    "id": "K20",
+    "title": "Cut 17 overlay end-to-end test",
+    "phase": "K",
+    "depends_on": [
+     "K15"
+    ],
+    "status": "done",
+    "worker": "overlay test",
+    "est_minutes": 15,
+    "type": "review",
+    "units": [],
+    "started_at": 1798027041,
+    "started_src": "agent 825e7ff6 / job-queue R6c 06:58",
+    "note": "Overlay test DONE 07:11 PASS all 4 checks: re-timed U3/U5 render correctly, overlay makes U3 correct; ~2-level avg diff = codec noise floor. Unit 4 not tested (fix running).",
+    "finished_at": 1798027881,
+    "finished_src": "worker report/agent completion"
+   },
+   {
+    "id": "K21",
+    "title": "Pre-Unit-7 kit tools",
+    "phase": "K",
+    "depends_on": [],
+    "status": "done",
+    "worker": "kit tools",
+    "est_minutes": 30,
+    "type": "build",
+    "units": [],
+    "started_at": 1798027614,
+    "started_src": "agent 44a2f3b4 / job-queue 07:07",
+    "note": "DONE 07:25 (~18 min vs 40 est in report): kit/labels.py + selftest ALL OK, kit/workshop_set.blend linked set with sign, check_set ALL OK (mean diff 0.00). Pre-Unit-7 tools ready; nothing published.",
+    "finished_at": 1798028723,
+    "finished_src": "worker report / agent completed_at"
+   },
+   {
+    "id": "K22",
+    "title": "Unit 6 Ravi v1 build",
+    "phase": "K",
+    "depends_on": [
+     "K19"
+    ],
+    "status": "done",
+    "worker": "unit6 build",
+    "est_minutes": 60,
+    "type": [
+     "build",
+     "review"
+    ],
+    "units": [
+     "U6"
+    ],
+    "started_at": 1798027903,
+    "started_src": "agent 6a0310da / job-queue J10 07:12",
+    "note": "DONE 07:52: Unit 6 Ravi v1, 2346f, 13 fixes, QA PASS, music B + A compare, 4 Hadi calls. unit6-ravi-v1/deliver/. Not published.",
+    "finished_at": 1798030379,
+    "finished_src": "worker report / agent completed"
+   },
+   {
+    "id": "K23",
+    "title": "Unit 4 scene re-time",
+    "phase": "K",
+    "depends_on": [
+     "K18"
+    ],
+    "status": "done",
+    "worker": "unit4 retime",
+    "est_minutes": 20,
+    "type": "build",
+    "units": [
+     "U4"
+    ],
+    "started_at": 1798028561,
+    "finished_at": 1798028851,
+    "started_src": "agent c42483ca created",
+    "finished_src": "agent completed_at / queue 07:27",
+    "note": "DONE 07:27 (~8 min vs 20 est): Picture-04-Ravi-v1-RETIMED.blend 1-1928 = movie, 1619 curves 0 mismatches, proof frames best offset 0. All U3-U5 scenes now match movies; Cut 17 unblocked."
+   },
+   {
+    "id": "K24",
+    "title": "Unit 7 prep research",
+    "phase": "K",
+    "depends_on": [
+     "K21"
+    ],
+    "status": "done",
+    "worker": "unit7 prep",
+    "est_minutes": 15,
+    "type": "research",
+    "units": [
+     "U7"
+    ],
+    "started_at": 1798028731,
+    "finished_at": 1798028880,
+    "started_src": "agent face6ebc created",
+    "finished_src": "agent completed_at / queue 07:28",
+    "note": "DONE 07:28 plan only, no build: unit7-prep/PLAN.md. U7 house local map -> concept space, 13 beats; narration takes for locked lines DO NOT exist = critical path; music restart at 6->7; 7 questions for Hadi."
+   },
+   {
+    "id": "K25",
+    "title": "Units 3-5 join review",
+    "phase": "K",
+    "depends_on": [
+     "K18"
+    ],
+    "status": "done",
+    "worker": "join review",
+    "est_minutes": 20,
+    "type": "review",
+    "units": [
+     "U3",
+     "U4",
+     "U5"
+    ],
+    "started_at": 1798028885,
+    "started_src": "agent e623b54d created / queue 07:29",
+    "note": "DONE 07:38 PASS all 5 checks (joins, exits, loudness 0.30 LU spread, U1-5=13201f/7:20.03); 2 flags = Hadi label + music-dip calls. consistency/units-3-4-5-joincheck.md",
+    "finished_at": 1798029500,
+    "finished_src": "worker report / agent completed"
+   },
+   {
+    "id": "K26",
+    "title": "Cut 17 morning runbook",
+    "phase": "K",
+    "depends_on": [
+     "K23"
+    ],
+    "status": "done",
+    "worker": "cut17 runbook",
+    "est_minutes": 20,
+    "type": "ops",
+    "units": [],
+    "started_at": 1798028858,
+    "started_src": "agent 3820265e created / queue 07:28",
+    "note": "DONE 07:31: cut17-prep/MORNING-RUNBOOK.md (~59 min budget, decision table, exact fill-ins, publish read-backs) + drafts. Nothing run/published.",
+    "finished_at": 1798029084,
+    "finished_src": "worker report / agent completed"
+   },
+   {
+    "id": "K27",
+    "title": "Label film-wide costing",
+    "phase": "K",
+    "depends_on": [],
+    "status": "done",
+    "worker": "label costing",
+    "est_minutes": 15,
+    "type": "research",
+    "units": [],
+    "started_at": 1798029090,
+    "started_src": "agent created / job-queue",
+    "note": "DONE 07:32: A=0, B/C ~1.5h render, recommend C Lora readable in own cut after locks. consistency/label-decision-costing.md",
+    "finished_at": 1798029173,
+    "finished_src": "worker report / agent completed"
+   },
+   {
+    "id": "K28",
+    "title": "Daily-review prep",
+    "phase": "K",
+    "depends_on": [],
+    "status": "done",
+    "worker": "daily prep",
+    "est_minutes": 15,
+    "type": "ops",
+    "units": [],
+    "started_at": 1798029180,
+    "started_src": "agent created / job-queue",
+    "note": "DONE 07:34: daily+performance views regenerated/eye-checked, agenda+sync proposal draft. Rerun views 21:30.",
+    "finished_at": 1798029280,
+    "finished_src": "worker report / agent completed"
+   },
+   {
+    "id": "K29",
+    "title": "Units 8-14 inputs audit",
+    "phase": "K",
+    "depends_on": [],
+    "status": "done",
+    "worker": "u8-14 audit",
+    "est_minutes": 20,
+    "type": "research",
+    "units": [],
+    "started_at": 1798029286,
+    "started_src": "agent created / job-queue",
+    "note": "DONE 07:37 (~3m vs 20): lines locked, Hadi-clone takes missing U7-14 (118 beats), storyboards draft, ~4 music restarts. unit7-prep/UNITS-8-14-AUDIT.md",
+    "finished_at": 1798029458,
+    "finished_src": "worker report / agent completed"
+   },
+   {
+    "id": "K30",
+    "title": "Docs consistency check",
+    "phase": "K",
+    "depends_on": [],
+    "status": "done",
+    "worker": "docs check",
+    "est_minutes": 15,
+    "type": "review",
+    "units": [],
+    "started_at": 1798029504,
+    "started_src": "agent created / job-queue",
+    "note": "DONE 07:39: no Doc fails, flags only (superseded text U3/U4/U5). consistency/docs-check.md",
+    "finished_at": 1798029589,
+    "finished_src": "worker report / agent completed"
+   },
+   {
+    "id": "K31",
+    "title": "Narration pipeline research",
+    "phase": "K",
+    "depends_on": [],
+    "status": "done",
+    "worker": "narration pipe",
+    "est_minutes": 15,
+    "type": "research",
+    "units": [],
+    "started_at": 1798029465,
+    "started_src": "agent created / job-queue",
+    "note": "DONE 07:39: Units1-6 fal Chatterbox via Codex; Ravi has no fal access/reference = Hadi Q1. unit7-prep/NARRATION-PIPELINE.md",
+    "finished_at": 1798029590,
+    "finished_src": "worker report / agent completed"
+   },
+   {
+    "id": "K32",
+    "title": "Doc cheap fixes",
+    "phase": "K",
+    "depends_on": [],
+    "status": "done",
+    "worker": "doc fixes",
+    "est_minutes": 10,
+    "type": "build",
+    "units": [],
+    "started_at": 1798029595,
+    "started_src": "agent created / job-queue",
+    "note": "DONE 07:40: U3 still-your-calls, U4 superseded line, U5 join resolution appended+read back.",
+    "finished_at": 1798029637,
+    "finished_src": "worker report / agent completed"
+   },
+   {
+    "id": "K33",
+    "title": "Unit 7 narration request",
+    "phase": "K",
+    "depends_on": [],
+    "status": "done",
+    "worker": "u7 narr req",
+    "est_minutes": 15,
+    "type": "research",
+    "units": [],
+    "started_at": 1798029642,
+    "started_src": "agent created / job-queue",
+    "note": "DONE 07:41: NARRATION-REQUEST-U7.md, 12 beats ready, B078 hold; waits Hadi Q1 who runs clone.",
+    "finished_at": 1798029707,
+    "finished_src": "worker report / agent completed"
+   },
+   {
+    "id": "K34",
+    "title": "Morning state consolidation",
+    "phase": "K",
+    "depends_on": [],
+    "status": "done",
+    "worker": "morning state",
+    "est_minutes": 15,
+    "type": "ops",
+    "units": [],
+    "started_at": 1798029715,
+    "started_src": "agent created / job-queue",
+    "note": "DONE 07:42: overnight morning state appended to memory/topics/section-zero.md. Nothing published.",
+    "finished_at": 1798029738,
+    "finished_src": "worker report / agent completed"
+   },
+   {
+    "id": "K35",
+    "title": "Music restart plan U7-14",
+    "phase": "K",
+    "depends_on": [],
+    "status": "done",
+    "worker": "music plan",
+    "est_minutes": 20,
+    "type": "research",
+    "units": [],
+    "started_at": 1798029715,
+    "started_src": "agent created / job-queue",
+    "note": "DONE 07:47: clean-music/TAIL-PLAN.md, 4 restarts min, grouping A recommended, provisional on takes.",
+    "finished_at": 1798030039,
+    "finished_src": "worker report / agent completed"
+   },
+   {
+    "id": "K36",
+    "title": "Unit 6 review brief",
+    "phase": "K",
+    "depends_on": [
+     "K22"
+    ],
+    "status": "done",
+    "worker": "u6 review brief",
+    "est_minutes": 10,
+    "type": "review",
+    "units": [
+     "U6"
+    ],
+    "started_at": 1798030049,
+    "started_src": "agent created",
+    "finished_at": 1798030116,
+    "finished_src": "worker report / agent completed",
+    "note": "DONE 07:48: unit6-ravi-v1/review/BRIEF.md ready before build landed."
+   },
+   {
+    "id": "K37",
+    "title": "Independent review Unit 6 v1",
+    "phase": "K",
+    "depends_on": [
+     "K22",
+     "K36"
+    ],
+    "status": "done",
+    "worker": "unit6 review",
+    "est_minutes": 25,
+    "type": "review",
+    "units": [
+     "U6"
+    ],
+    "started_at": 1798030392,
+    "started_src": "agent created",
+    "note": "DONE 08:12: 2 FAIL / 6 flag. FAIL1 house grow segment left out of final assembly (re-assemble only, no render); FAIL2 Q4b chime times wrong (score-file offset). Fix workers running; do not deliver Unit 6 yet.",
+    "finished_at": 1798031482,
+    "finished_src": "worker report / agent completed"
+   },
+   {
+    "id": "K38",
+    "title": "Cut 17 real-input rehearsal",
+    "phase": "K",
+    "depends_on": [],
+    "status": "done",
+    "worker": "cut17 rehearsal",
+    "est_minutes": 30,
+    "type": "build",
+    "units": [],
+    "started_at": 1798030548,
+    "started_src": "agent created",
+    "note": "DONE 08:22: planned Cut 17 (U3-5 new, U6 Cut16) PASS all steps original scripts 15,541f; U6 v1 variant PASS 15,547f only with 3 script fixes in copies (+final gate). REHEARSAL.md. Caveat: variant used pre-housefix copy, rerun on final U6.",
+    "finished_at": 1798032125,
+    "finished_src": "worker report / agent completed"
+   },
+   {
+    "id": "K39",
+    "title": "Kit audio envelope U7-14",
+    "phase": "K",
+    "depends_on": [],
+    "status": "done",
+    "worker": "kit audio",
+    "est_minutes": 10,
+    "type": "build",
+    "units": [],
+    "started_at": 1798030971,
+    "started_src": "agent created",
+    "finished_at": 1798031201,
+    "finished_src": "worker report / agent completed",
+    "note": "DONE 08:10: kit/audio.py author_envelope() for Units 7-14, selftests ALL OK, Unit 5 rebuild proof; no unit files changed."
+   },
+   {
+    "id": "K40",
+    "title": "Unit 6 assembly fix (house)",
+    "phase": "K",
+    "depends_on": [
+     "K37"
+    ],
+    "status": "done",
+    "worker": "u6 assembly fix",
+    "est_minutes": 10,
+    "type": "build",
+    "units": [
+     "U6"
+    ],
+    "started_at": 1798031500,
+    "started_src": "agent created",
+    "note": "DONE 08:21: house grow re-assembled, 11/11 segments, gate added, audio identical; new flag house leader fade +70 levels/frame -> K42.",
+    "finished_at": 1798032058,
+    "finished_src": "worker report / agent completed"
+   },
+   {
+    "id": "K41",
+    "title": "Unit 6 questions fix",
+    "phase": "K",
+    "depends_on": [
+     "K37"
+    ],
+    "status": "done",
+    "worker": "u6 questions fix",
+    "est_minutes": 10,
+    "type": "build",
+    "units": [
+     "U6"
+    ],
+    "started_at": 1798031500,
+    "started_src": "agent created",
+    "note": "DONE 08:17: Q4b chimes re-measured in delivered A file (~2.6s early vs drum locks), timestamp drift fixed.",
+    "finished_at": 1798031839,
+    "finished_src": "worker report / agent completed"
+   },
+   {
+    "id": "K42",
+    "title": "Unit 6 leader fade fix",
+    "phase": "K",
+    "depends_on": [
+     "K40"
+    ],
+    "status": "done",
+    "worker": "u6 leader fix",
+    "est_minutes": 15,
+    "type": "build",
+    "units": [
+     "U6"
+    ],
+    "started_at": 1798032072,
+    "started_src": "agent created",
+    "note": "DONE 08:38: house leader opacity now k^2 over grow frames, worst step 43.4->25.6 (limit 52); seg 1910-1943 re-rendered 9s, re-assembled, audio identical. Nothing published.",
+    "finished_at": 1798033104,
+    "finished_src": "worker report/agent completed"
+   },
+   {
+    "id": "K43",
+    "title": "Fold Cut 17 rehearsal fixes",
+    "phase": "K",
+    "depends_on": [
+     "K38"
+    ],
+    "status": "done",
+    "worker": "cut17 fold",
+    "est_minutes": 20,
+    "type": "build",
+    "units": [],
+    "started_at": 1798032134,
+    "started_src": "agent created",
+    "note": "DONE 08:37: rehearsal fixes 1-4 folded into real Cut 17 scripts; both variants pass regression, (b) on pre-housefix copy proves scripts not final content. Nothing published.",
+    "finished_at": 1798033070,
+    "finished_src": "worker report/agent completed"
+   },
+   {
+    "id": "K44",
+    "title": "Morning decision sheet",
+    "phase": "K",
+    "depends_on": [],
+    "status": "done",
+    "worker": "decision sheet",
+    "est_minutes": 20,
+    "type": "research",
+    "units": [],
+    "started_at": 1798032083,
+    "started_src": "agent created",
+    "finished_at": 1798032190,
+    "finished_src": "worker report",
+    "note": "DONE 08:23: 6-page large-print PDF + MD, page1 fast path + 4 locks; U6 rows final after review."
+   },
+   {
+    "id": "K45",
+    "title": "Unit 6 house re-review",
+    "phase": "K",
+    "depends_on": [
+     "K42"
+    ],
+    "status": "done",
+    "worker": "u6 house re-review",
+    "est_minutes": 10,
+    "type": "review",
+    "units": [
+     "U6"
+    ],
+    "started_at": 1798033110,
+    "started_src": "agent created",
+    "finished_at": 1798033401,
+    "finished_src": "worker report/agent completed",
+    "note": "DONE 08:43: PASS, no fails. Grow full on \"house.\" 0f, 3 bounces, leader worst step +32 <=52, seams clean, audio/picture identity proven, Q-file spot checks pass. Unit 6 ready to deliver."
+   },
+   {
+    "id": "K46",
+    "title": "Unit 6 skipped-checks review",
+    "phase": "K",
+    "depends_on": [
+     "K37"
+    ],
+    "status": "done",
+    "worker": "u6 review supplement",
+    "est_minutes": 15,
+    "type": "review",
+    "units": [
+     "U6"
+    ],
+    "started_at": 1798033083,
+    "started_src": "agent created",
+    "note": "DONE 08:46 EST (~8 min vs 15 est): 3 PASS, 1 FLAG (4 pre-existing Cut 16 labels 15-34px inside title-safe, none cut, not v1). Unit 6 v1 delivered to Hadi 08:45 with Morning-Decisions PDF. No fails.",
+    "finished_at": 1798033557,
+    "finished_src": "agent completed"
+   }
+  ],
+  "types": {
+   "research": "find facts",
+   "review": "check work",
+   "build": "make or render",
+   "publish": "GitHub / Drive",
+   "ops": "run the shop"
+  }
+ },
+ "workers": {
+  "workers": [
+   {
+    "id": "0287a62f",
+    "name": "u6 assembly fix",
+    "status": "done",
+    "task": "Unit 6 house re-assembly DONE 08:21, 11/11 segments",
+    "blocks": [
+     "K40"
+    ],
+    "started_at": 1798031500,
+    "type": "build",
+    "last_activity_age_s": 0,
+    "finished_at": 1798032058
+   },
+   {
+    "id": "dbd12a10",
+    "name": "u6 questions fix",
+    "status": "done",
+    "task": "Unit 6 questions/chimes fix DONE 08:17",
+    "blocks": [
+     "K41"
+    ],
+    "started_at": 1798031500,
+    "type": "build",
+    "last_activity_age_s": 0,
+    "finished_at": 1798031839
+   },
+   {
+    "id": "0440a5c4",
+    "name": "kit audio",
+    "status": "done",
+    "task": "Kit audio envelope U7-14 DONE 08:10, selftests OK",
+    "blocks": [
+     "K39"
+    ],
+    "started_at": 1798030971,
+    "finished_at": 1798031201,
+    "type": "build",
+    "last_activity_age_s": 0
+   },
+   {
+    "id": "ee3fc76c",
+    "name": "music plan",
+    "status": "done",
+    "task": "Music restart plan DONE 07:47, TAIL-PLAN.md",
+    "blocks": [
+     "K35"
+    ],
+    "started_at": 1798029715,
+    "type": "research",
+    "last_activity_age_s": 0,
+    "finished_at": 1798030039
+   },
+   {
+    "id": "6a0310da",
+    "name": "unit6 build",
+    "status": "done",
+    "task": "Unit 6 Ravi v1 build DONE 07:52, QA PASS",
+    "blocks": [
+     "K22"
+    ],
+    "started_at": 1798027903,
+    "type": [
+     "build",
+     "review"
+    ],
+    "last_activity_age_s": 0,
+    "finished_at": 1798030379
+   },
+   {
+    "id": "fe642e35",
+    "name": "morning state",
+    "status": "done",
+    "task": "Morning state consolidation DONE 07:42",
+    "blocks": [
+     "K34"
+    ],
+    "started_at": 1798029715,
+    "finished_at": 1798029738,
+    "type": "ops",
+    "last_activity_age_s": 0
+   },
+   {
+    "id": "d45dbdf2",
+    "name": "u7 narr req",
+    "status": "done",
+    "task": "Unit 7 narration request table DONE 07:41",
+    "blocks": [
+     "K33"
+    ],
+    "started_at": 1798029642,
+    "finished_at": 1798029707,
+    "type": "research",
+    "last_activity_age_s": 0
+   },
+   {
+    "id": "160c5329",
+    "name": "doc fixes",
+    "status": "done",
+    "task": "Doc cheap fixes DONE 07:40",
+    "blocks": [
+     "K32"
+    ],
+    "started_at": 1798029595,
+    "finished_at": 1798029637,
+    "type": "build",
+    "last_activity_age_s": 0
+   },
+   {
+    "id": "14ede4f5",
+    "name": "narration pipe",
+    "status": "done",
+    "task": "Narration pipeline research DONE 07:39",
+    "blocks": [
+     "K31"
+    ],
+    "started_at": 1798029465,
+    "finished_at": 1798029590,
+    "type": "research",
+    "last_activity_age_s": 0
+   },
+   {
+    "id": "4e8d7751",
+    "name": "docs check",
+    "status": "done",
+    "task": "Docs consistency check DONE 07:39, flags only",
+    "blocks": [
+     "K30"
+    ],
+    "started_at": 1798029504,
+    "finished_at": 1798029589,
+    "type": "review",
+    "last_activity_age_s": 0
+   },
+   {
+    "id": "8f693542",
+    "name": "u8-14 audit",
+    "status": "done",
+    "task": "Units 8-14 inputs audit DONE 07:37",
+    "blocks": [
+     "K29"
+    ],
+    "started_at": 1798029286,
+    "finished_at": 1798029458,
+    "type": "research",
+    "last_activity_age_s": 0
+   },
+   {
+    "id": "e04a2a1d",
+    "name": "daily prep",
+    "status": "done",
+    "task": "Daily-review prep DONE 07:34",
+    "blocks": [
+     "K28"
+    ],
+    "started_at": 1798029180,
+    "finished_at": 1798029280,
+    "type": "ops",
+    "last_activity_age_s": 0
+   },
+   {
+    "id": "339d89f0",
+    "name": "label costing",
+    "status": "done",
+    "task": "Label film-wide costing DONE 07:32, recommend C",
+    "blocks": [
+     "K27"
+    ],
+    "started_at": 1798029090,
+    "finished_at": 1798029173,
+    "type": "research",
+    "last_activity_age_s": 0
+   },
+   {
+    "id": "3820265e",
+    "name": "cut17 runbook",
+    "status": "done",
+    "task": "Cut 17 morning runbook DONE 07:31",
+    "blocks": [
+     "K26"
+    ],
+    "started_at": 1798028858,
+    "type": "ops",
+    "last_activity_age_s": 0,
+    "finished_at": 1798029084
+   },
+   {
+    "id": "e623b54d",
+    "name": "join review",
+    "status": "done",
+    "task": "Units 3-5 join check DONE 07:38 PASS, 2 Hadi flags",
+    "blocks": [
+     "K25"
+    ],
+    "started_at": 1798028885,
+    "type": "review",
+    "last_activity_age_s": 0,
+    "finished_at": 1798029500
+   },
+   {
+    "id": "face6ebc",
+    "name": "unit7 prep",
+    "status": "done",
+    "task": "Unit 7 prep plan DONE 07:28, narration audio owed",
+    "blocks": [
+     "K24"
+    ],
+    "started_at": 1798028731,
+    "finished_at": 1798028880,
+    "type": "research",
+    "last_activity_age_s": 0
+   },
+   {
+    "id": "c42483ca",
+    "name": "unit4 retime",
+    "status": "done",
+    "task": "Unit 4 scene re-time DONE 07:27, 0 mismatches",
+    "blocks": [
+     "K23"
+    ],
+    "started_at": 1798028561,
+    "finished_at": 1798028851,
+    "type": "build",
+    "last_activity_age_s": 0
+   },
+   {
+    "id": "5abea725",
+    "name": "music audio",
+    "status": "done",
+    "task": "Music re-cut Units 3-6 + Unit 3 v2 sound done 05:38 (J9+J7b)",
+    "blocks": [
+     "K9",
+     "K8"
+    ],
+    "started_at": 1798021070,
+    "type": [
+     "build",
+     "review"
+    ],
+    "last_activity_age_s": 0,
+    "finished_at": 1798022294
+   },
+   {
+    "id": "c1c9d662",
+    "name": "unit5 build",
+    "status": "done",
+    "task": "Unit 5 Ravi v1 DONE 06:04, QA pass, Q1-Q6",
+    "blocks": [
+     "K5"
+    ],
+    "started_at": 1798020800,
+    "type": [
+     "build",
+     "review"
+    ],
+    "last_activity_age_s": 0,
+    "finished_at": 1798023850
+   },
+   {
+    "id": "33e64a29",
+    "name": "unit4 build",
+    "status": "done",
+    "task": "Unit 4 v1 DONE 06:35, 1928f QA pass, 4 Hadi calls",
+    "blocks": [
+     "K4"
+    ],
+    "started_at": 1798020216,
+    "type": [
+     "build",
+     "review"
+    ],
+    "last_activity_age_s": 0,
+    "finished_at": 1798025736
+   },
+   {
+    "id": "d7700226",
+    "name": "U4 C8 pauses",
+    "status": "done",
+    "task": "Unit 4 C8 pauses done, merged 05:15",
+    "blocks": [
+     "K4"
+    ],
+    "started_at": 1798020298,
+    "type": "build",
+    "last_activity_age_s": 0,
+    "finished_at": 1798020877
+   },
+   {
+    "id": "1ceb0315",
+    "name": "clean music",
+    "status": "done",
+    "task": "Clean music FOUND 05:16, shutter separate",
+    "blocks": [
+     "K2"
+    ],
+    "started_at": 1798019431,
+    "type": "build",
+    "last_activity_age_s": 0,
+    "finished_at": 1798021013
+   },
+   {
+    "id": "79e5e9a3",
+    "name": "unit5 inventory",
+    "status": "done",
+    "task": "Unit 5 inventory done 05:12, Doc read back",
+    "blocks": [
+     "K3"
+    ],
+    "started_at": 1798019707,
+    "type": "research",
+    "last_activity_age_s": 0,
+    "finished_at": 1798020777
+   },
+   {
+    "id": "5a77ace9",
+    "name": "U4 C1",
+    "status": "done",
+    "task": "Tray names kit shrink/grow, code-verified",
+    "blocks": [
+     "K4"
+    ],
+    "started_at": 1798020298,
+    "type": "build",
+    "last_activity_age_s": 0,
+    "finished_at": 1798020798
+   },
+   {
+    "id": "e76b00c3",
+    "name": "U4 C3 exits",
+    "status": "done",
+    "task": "Exits harmonised kit 14-frame, code-verified",
+    "blocks": [
+     "K4"
+    ],
+    "started_at": 1798020298,
+    "type": "build",
+    "last_activity_age_s": 0,
+    "finished_at": 1798020633
+   },
+   {
+    "id": "656dc5ca",
+    "name": "U4 C7 highlights",
+    "status": "done",
+    "task": "Highlights land on words, code-verified",
+    "blocks": [
+     "K4"
+    ],
+    "started_at": 1798020298,
+    "type": "build",
+    "last_activity_age_s": 0,
+    "finished_at": 1798020609
+   },
+   {
+    "id": "36f46d55",
+    "name": "U4 C4 photo",
+    "status": "done",
+    "task": "Flash onto keep +7 frames, code-verified",
+    "blocks": [
+     "K4"
+    ],
+    "started_at": 1798020298,
+    "type": "build",
+    "last_activity_age_s": 0,
+    "finished_at": 1798020580
+   },
+   {
+    "id": "8995d30f",
+    "name": "label test v2",
+    "status": "done",
+    "task": "Fair label frame done 05:09",
+    "blocks": [
+     "K10"
+    ],
+    "started_at": 1798020284,
+    "type": "build",
+    "last_activity_age_s": 0,
+    "finished_at": 1798020565
+   },
+   {
+    "id": "29633a84",
+    "name": "U4 C2 digits",
+    "status": "done",
+    "task": "Digits grow in place land 100%, code-verified",
+    "blocks": [
+     "K4"
+    ],
+    "started_at": 1798020298,
+    "type": "build",
+    "last_activity_age_s": 0,
+    "finished_at": 1798020542
+   },
+   {
+    "id": "e21f66de",
+    "name": "U4 C6 glow",
+    "status": "done",
+    "task": "Arrows glow on close, code-verified",
+    "blocks": [
+     "K4"
+    ],
+    "started_at": 1798020298,
+    "type": "build",
+    "last_activity_age_s": 0,
+    "finished_at": 1798020450
+   },
+   {
+    "id": "c760e7dd",
+    "name": "lessons J5",
+    "status": "done",
+    "task": "6 lessons in 5 skills, SOUL proposals",
+    "blocks": [
+     "K6"
+    ],
+    "started_at": 1798020284,
+    "type": "ops",
+    "last_activity_age_s": 0,
+    "finished_at": 1798020345
+   },
+   {
+    "id": "dd8527cb",
+    "name": "unit4 inventory",
+    "status": "done",
+    "task": "Unit 4 inventory done 05:04, Doc read back",
+    "blocks": [
+     "K1"
+    ],
+    "started_at": 1798019345,
+    "type": "research",
+    "last_activity_age_s": 0,
+    "finished_at": 1798020203
+   },
+   {
+    "id": "cdc26b24",
+    "name": "unit3 v2",
+    "status": "done",
+    "task": "Unit 3 v2 picture done 05:04 QA pass; sound waits clean music",
+    "blocks": [
+     "J7"
+    ],
+    "last_activity_age_s": 0,
+    "started_at": 1798018257,
+    "type": "build",
+    "finished_at": 1798020257
+   },
+   {
+    "id": "9b4a82da",
+    "name": "W2b shimmer",
+    "status": "done",
+    "task": "Cream glint shimmer fix, code checks pass",
+    "blocks": [
+     "J7"
+    ],
+    "started_at": 1798019184,
+    "type": "build",
+    "last_activity_age_s": 0,
+    "finished_at": 1798019442
+   },
+   {
+    "id": "8dcbec5a",
+    "name": "W5b audio",
+    "status": "done",
+    "task": "Shutter separate sound build (superseded by clean-music rule 04:50)",
+    "blocks": [
+     "J7"
+    ],
+    "started_at": 1798019072,
+    "type": "build",
+    "last_activity_age_s": 0,
+    "finished_at": 1798019312
+   },
+   {
+    "id": "56be6320",
+    "name": "W4b arrowheads",
+    "status": "done",
+    "task": "Matching honey arrowheads fix, code checks pass",
+    "blocks": [
+     "J7"
+    ],
+    "started_at": 1798019072,
+    "type": "build",
+    "last_activity_age_s": 0,
+    "finished_at": 1798019290
+   },
+   {
+    "id": "7f7a9596",
+    "name": "W2 shimmer",
+    "status": "done",
+    "task": "Speedboat-arrow shimmer apply.py, code checks pass",
+    "blocks": [
+     "J2"
+    ],
+    "last_activity_age_s": 0,
+    "started_at": 1798018584,
+    "finished_at": 1798019041,
+    "type": "build"
+   },
+   {
+    "id": "8e418f94",
+    "name": "W3 glow",
+    "status": "done",
+    "task": "Galleon arrow glow apply.py, code checks pass",
+    "blocks": [
+     "J3"
+    ],
+    "last_activity_age_s": 0,
+    "started_at": 1798018584,
+    "finished_at": 1798018926,
+    "type": "build"
+   },
+   {
+    "id": "3b52fcae",
+    "name": "W4 arrowheads",
+    "status": "done",
+    "task": "Arrowheads glow on both, code checks pass",
+    "blocks": [
+     "J4"
+    ],
+    "last_activity_age_s": 0,
+    "started_at": 1798018584,
+    "finished_at": 1798018968,
+    "type": "build"
+   },
+   {
+    "id": "2e666350",
+    "name": "W5 photo",
+    "status": "done",
+    "task": "Photo flash onto keep; shutter in music found",
+    "blocks": [
+     "J5"
+    ],
+    "last_activity_age_s": 0,
+    "started_at": 1798018584,
+    "finished_at": 1798018935,
+    "type": "build"
+   },
+   {
+    "id": "6bc17f9b",
+    "name": "consistency 1-3",
+    "status": "done",
+    "task": "Units 1-3 consistent; shutter defect + boat-name call",
+    "blocks": [
+     "J6"
+    ],
+    "last_activity_age_s": 0,
+    "started_at": 1798018314,
+    "finished_at": 1798019023,
+    "type": "review"
+   },
+   {
+    "id": "c68c9862",
+    "name": "sign audit",
+    "status": "done",
+    "task": "Units 4-6 sign audit done: no full re-render needed; U5 photo call for Hadi",
+    "blocks": [
+     "I7"
+    ],
+    "last_activity_age_s": 0,
+    "started_at": 1798017405,
+    "finished_at": 1798017709,
+    "type": "research"
+   },
+   {
+    "id": "79a7b3be",
+    "name": "cut16 publish",
+    "status": "done",
+    "task": "Cut 16 published GitHub PR #81 + Drive, read back, delivered 03:37",
+    "blocks": [
+     "I1"
+    ],
+    "last_activity_age_s": 0,
+    "started_at": 1798014339,
+    "type": [
+     "publish",
+     "build"
+    ],
+    "finished_at": 1798015027
+   },
+   {
+    "id": "d5a415d8",
+    "name": "unit3 build",
+    "status": "done",
+    "task": "Unit 3 Ravi v1 done: QA 13/13 pass, Doc updated, not published; taste items for Hadi",
+    "blocks": [
+     "I6"
+    ],
+    "last_activity_age_s": 0,
+    "started_at": 1798013883,
+    "type": [
+     "build",
+     "review"
+    ],
+    "finished_at": 1798017278
+   },
+   {
+    "id": "0a8aa818",
+    "name": "cut16 fix",
+    "status": "done",
+    "task": "Music drop + U2->3 step fixed, Units 1-2 v2 delivered; stopped before publish",
+    "blocks": [
+     "I1"
+    ],
+    "last_activity_age_s": 0,
+    "started_at": 1798012607,
+    "finished_at": 1798014318,
+    "type": [
+     "build",
+     "publish"
+    ]
+   },
+   {
+    "id": "e551d177",
+    "name": "unit3 research",
+    "status": "done",
+    "task": "Unit 3 inventory + critique done, Doc delivered",
+    "blocks": [
+     "I4",
+     "I5"
+    ],
+    "last_activity_age_s": 0,
+    "started_at": 1798012607,
+    "finished_at": 1798013859,
+    "type": [
+     "research",
+     "review"
+    ]
+   },
+   {
+    "id": "3eb70959",
+    "name": "cut15 publish",
+    "status": "done",
+    "task": "Cut 15 published GitHub + Drive",
+    "blocks": [
+     "H4"
+    ],
+    "last_activity_age_s": 0,
+    "started_at": 1798011078,
+    "finished_at": 1798012120,
+    "type": [
+     "build",
+     "publish"
+    ]
+   },
+   {
+    "id": "3c68bb63",
+    "name": "unit2 lock 2",
+    "status": "done",
+    "task": "Coordinator: Cut 15 + lessons, delivered 02:51",
+    "blocks": [
+     "H2",
+     "H3",
+     "H4",
+     "H5"
+    ],
+    "last_activity_age_s": 0,
+    "started_at": 1798010729,
+    "finished_at": 1798012179,
+    "type": [
+     "review",
+     "build",
+     "publish",
+     "ops"
+    ]
+   },
+   {
+    "id": "eb26941a",
+    "name": "lessons",
+    "status": "done",
+    "task": "Unit 2 lessons in Doc + 3 skills",
+    "blocks": [
+     "H5"
+    ],
+    "last_activity_age_s": 0,
+    "started_at": 1798011078,
+    "finished_at": 1798011618,
+    "type": [
+     "review",
+     "ops"
+    ]
+   },
+   {
+    "id": "a52340e0",
+    "name": "unit2 lock",
+    "status": "done",
+    "task": "Built both Unit 2 fixes, then errored 02:22 (model 503); replaced, no redo",
+    "blocks": [
+     "H1"
+    ],
+    "last_activity_age_s": 0,
+    "started_at": 1798010219,
+    "finished_at": 1798010572,
+    "type": [
+     "build"
+    ]
+   },
+   {
+    "id": "99a34cc9",
+    "name": "dashboard label fix",
+    "status": "done",
+    "task": "Fixed work-debt label overlap + status clipping",
+    "blocks": [
+     "F4"
+    ],
+    "last_activity_age_s": 0,
+    "started_at": 1798009323,
+    "finished_at": 1798009497,
+    "type": [
+     "ops"
+    ]
+   },
+   {
+    "id": "a191db84",
+    "name": "coordinator",
+    "status": "done",
+    "task": "Cut 14 published GitHub + Drive; report delivered 01:50",
+    "blocks": [
+     "B2"
+    ],
+    "last_activity_age_s": 0,
+    "started_at": 1797998029,
+    "finished_at": 1798008582,
+    "type": [
+     "publish"
+    ]
+   },
+   {
+    "id": "0f0be4e0",
+    "name": "unit2 fix",
+    "status": "done",
+    "task": "Unit 2 v1 QA done 01:35 (9 pass, 3 flags)",
+    "blocks": [
+     "D8"
+    ],
+    "last_activity_age_s": 0,
+    "started_at": 1797998181,
+    "finished_at": 1798007702,
+    "type": [
+     "build",
+     "review"
+    ]
+   },
+   {
+    "id": "7eb853c7",
+    "name": "dashboard colours",
+    "status": "done",
+    "task": "Dashboard colours, daily data, git history",
+    "blocks": [
+     "F3"
+    ],
+    "last_activity_age_s": 0,
+    "started_at": 1798006257,
+    "finished_at": 1798006820,
+    "type": [
+     "ops"
+    ]
+   },
+   {
+    "id": "73b0a8b3",
+    "name": "production kit",
+    "status": "done",
+    "task": "Shared production kit, self-test passed",
+    "blocks": [
+     "D9"
+    ],
+    "last_activity_age_s": 0,
+    "started_at": 1798005005,
+    "finished_at": 1798005212,
+    "type": [
+     "build"
+    ]
+   },
+   {
+    "id": "3e3f9207",
+    "name": "work-debt panel",
+    "status": "done",
+    "task": "Dashboard work-debt panel",
+    "blocks": [
+     "F2"
+    ],
+    "last_activity_age_s": 0,
+    "started_at": 1798005005,
+    "finished_at": 1798005091,
+    "type": [
+     "ops"
+    ]
+   },
+   {
+    "id": "46ba7d7f",
+    "name": "consistency audit",
+    "status": "done",
+    "task": "Unit 1 vs 2 check",
+    "blocks": [
+     "G1"
+    ],
+    "last_activity_age_s": 0,
+    "started_at": 1798003105,
+    "finished_at": 1798003588,
+    "type": [
+     "research",
+     "review"
+    ]
+   },
+   {
+    "id": "f664f1e4",
+    "name": "dashboard",
+    "status": "done",
+    "task": "Build dashboard",
+    "blocks": [
+     "F1"
+    ],
+    "last_activity_age_s": 0,
+    "started_at": 1798003046,
+    "finished_at": 1798003512,
+    "type": [
+     "ops"
+    ]
+   },
+   {
+    "id": "d005a8de",
+    "name": "drive tidy",
+    "status": "done",
+    "task": "Organise Drive (moves held)",
+    "blocks": [
+     "E1"
+    ],
+    "last_activity_age_s": 0,
+    "started_at": 1798003045,
+    "finished_at": 1798003703,
+    "type": [
+     "ops"
+    ]
+   },
+   {
+    "id": "c3ffb2b6",
+    "name": "unit3 review",
+    "status": "done",
+    "task": "Unit 3 v2 review DONE 06:00 FAIL contrast (3 accents wash out)",
+    "blocks": [
+     "K11"
+    ],
+    "started_at": 1798022325,
+    "type": [
+     "review"
+    ],
+    "last_activity_age_s": 0,
+    "finished_at": 1798023656
+   },
+   {
+    "id": "ac19ea0b",
+    "name": "cut17 prep",
+    "status": "done",
+    "task": "Cut 17 skeleton done 05:57: plan, checklist, stitch script dry-run tested (22m vs 25 est)",
+    "blocks": [
+     "K7"
+    ],
+    "started_at": 1798022325,
+    "type": [
+     "build"
+    ],
+    "last_activity_age_s": 0,
+    "finished_at": 1798023460
+   },
+   {
+    "id": "d14cc1fe",
+    "name": "cut17 finish",
+    "status": "done",
+    "task": "Cut 17 finish DONE 06:25: run_cut17.sh; scene re-time blocker -> J6c",
+    "blocks": [
+     "K7"
+    ],
+    "started_at": 1798023470,
+    "type": [
+     "build"
+    ],
+    "last_activity_age_s": 0,
+    "finished_at": 1798025146
+   },
+   {
+    "id": "46007b72",
+    "name": "unit5 review",
+    "status": "done",
+    "task": "Unit 5 review R5 DONE 06:21 FAIL leader lines pop on",
+    "blocks": [
+     "K13"
+    ],
+    "started_at": 1798023870,
+    "type": [
+     "review"
+    ],
+    "last_activity_age_s": 0,
+    "finished_at": 1798024873
+   },
+   {
+    "id": "01a22713",
+    "name": "unit3 contrast",
+    "status": "done",
+    "task": "Unit 3 contrast DONE 06:27; shimmer faint -> J7d redo",
+    "blocks": [
+     "K12"
+    ],
+    "started_at": 1798023672,
+    "type": [
+     "build",
+     "review"
+    ],
+    "last_activity_age_s": 0,
+    "finished_at": 1798025241
+   },
+   {
+    "id": "d63275e7",
+    "name": "U3 C1 glow",
+    "status": "done",
+    "task": "Galleon arrow 3.49:1 vs cream, one try",
+    "blocks": [
+     "K12"
+    ],
+    "started_at": 1798023860,
+    "type": "build",
+    "last_activity_age_s": 0,
+    "finished_at": 1798024006
+   },
+   {
+    "id": "03a003b1",
+    "name": "U3 C2 heads",
+    "status": "done",
+    "task": "Arrowheads deep honey 3.51:1 vs cream",
+    "blocks": [
+     "K12"
+    ],
+    "started_at": 1798023860,
+    "type": "build",
+    "last_activity_age_s": 0,
+    "finished_at": 1798024149
+   },
+   {
+    "id": "97df9fca",
+    "name": "U3 C3 shimmer",
+    "status": "done",
+    "task": "Shimmer band 3.59:1 vs cream, two tries",
+    "blocks": [
+     "K12"
+    ],
+    "started_at": 1798023860,
+    "type": "build",
+    "last_activity_age_s": 0,
+    "finished_at": 1798024178
+   },
+   {
+    "id": "b9620edf",
+    "name": "unit5 fix",
+    "status": "done",
+    "task": "Unit 5 leader fix DONE 06:40; U4 join flag to R4",
+    "blocks": [
+     "K14"
+    ],
+    "started_at": 1798024885,
+    "type": [
+     "build",
+     "review"
+    ],
+    "last_activity_age_s": 0,
+    "finished_at": 1798025993
+   },
+   {
+    "id": "8590fed3",
+    "name": "scene retime",
+    "status": "done",
+    "task": "Scene re-time DONE ~06:57 U3+U5 RETIMED, overlay wired",
+    "blocks": [
+     "K15"
+    ],
+    "started_at": 1798025158,
+    "type": "build",
+    "last_activity_age_s": 0,
+    "finished_at": 1798027028
+   },
+   {
+    "id": "161a68b3",
+    "name": "unit3 shimmer",
+    "status": "done",
+    "task": "Unit 3 shimmer DONE 06:47 visible; package delivered ~06:50",
+    "blocks": [
+     "K16"
+    ],
+    "started_at": 1798025261,
+    "type": [
+     "build",
+     "review"
+    ],
+    "last_activity_age_s": 0,
+    "finished_at": 1798026439
+   },
+   {
+    "id": "944f930a",
+    "name": "unit4 review",
+    "status": "done",
+    "task": "Unit 4 review DONE 06:52 FAIL 3 fails -> fix J2b",
+    "blocks": [
+     "K17"
+    ],
+    "started_at": 1798025753,
+    "type": [
+     "review"
+    ],
+    "last_activity_age_s": 0,
+    "finished_at": 1798026759
+   },
+   {
+    "id": "cfcf9a1c",
+    "name": "unit4 fix",
+    "status": "done",
+    "task": "Unit 4 review fixes DONE 07:22, package delivered",
+    "blocks": [
+     "K18"
+    ],
+    "started_at": 1798026779,
+    "type": [
+     "build",
+     "review"
+    ],
+    "last_activity_age_s": 0,
+    "finished_at": 1798028555
+   },
+   {
+    "id": "2344b6dc",
+    "name": "U4 R1 tail",
+    "status": "done",
+    "task": "U4 R1 tail splice DONE, tested + verified",
+    "blocks": [
+     "K18"
+    ],
+    "started_at": 1798026849,
+    "type": "build",
+    "last_activity_age_s": 0,
+    "finished_at": 1798027506
+   },
+   {
+    "id": "a2c60a6a",
+    "name": "unit6 inventory",
+    "status": "done",
+    "task": "Unit 6 inventory DONE 07:06, 44 rows, chimes in score",
+    "blocks": [
+     "K19"
+    ],
+    "started_at": 1798026794,
+    "type": "research",
+    "last_activity_age_s": 0,
+    "finished_at": 1798027595
+   },
+   {
+    "id": "825e7ff6",
+    "name": "overlay test",
+    "status": "done",
+    "task": "Overlay test DONE 07:11 PASS all 4 checks",
+    "blocks": [
+     "K20"
+    ],
+    "started_at": 1798027041,
+    "type": "review",
+    "last_activity_age_s": 0,
+    "finished_at": 1798027881
+   },
+   {
+    "id": "cc314a99",
+    "name": "U4 R4 docs",
+    "status": "done",
+    "task": "Taste items rewritten + C1 shrink done ~07:00",
+    "blocks": [
+     "K18"
+    ],
+    "started_at": 1798026849,
+    "type": "build",
+    "last_activity_age_s": 0,
+    "finished_at": 1798027025
+   },
+   {
+    "id": "adbb6c86",
+    "name": "U4 R2 flash",
+    "status": "done",
+    "task": "Flash +7f more (total +14) code-verified",
+    "blocks": [
+     "K18"
+    ],
+    "started_at": 1798026849,
+    "type": "build",
+    "last_activity_age_s": 0,
+    "finished_at": 1798027006
+   },
+   {
+    "id": "94532bff",
+    "name": "U4 R3 history",
+    "status": "done",
+    "task": "HISTORY peak on word, code-verified",
+    "blocks": [
+     "K18"
+    ],
+    "started_at": 1798026849,
+    "type": "build",
+    "last_activity_age_s": 0,
+    "finished_at": 1798026967
+   },
+   {
+    "id": "44a2f3b4",
+    "name": "kit tools",
+    "status": "done",
+    "task": "Pre-Unit-7 kit tools DONE 07:25, both proven",
+    "blocks": [
+     "K21"
+    ],
+    "started_at": 1798027614,
+    "type": "build",
+    "last_activity_age_s": 0,
+    "finished_at": 1798028723
+   },
+   {
+    "id": "88dc5a29",
+    "name": "u6 review brief",
+    "status": "done",
+    "task": "Unit 6 review brief DONE 07:48",
+    "blocks": [
+     "K36"
+    ],
+    "started_at": 1798030049,
+    "finished_at": 1798030116,
+    "type": "review",
+    "last_activity_age_s": 0
+   },
+   {
+    "id": "35508a1a",
+    "name": "unit6 review",
+    "status": "done",
+    "task": "Independent review Unit 6 DONE 08:12, 2 FAIL / 6 flag",
+    "blocks": [
+     "K37"
+    ],
+    "started_at": 1798030392,
+    "type": "review",
+    "last_activity_age_s": 0,
+    "finished_at": 1798031482
+   },
+   {
+    "id": "88fcd325",
+    "name": "cut17 rehearsal",
+    "status": "done",
+    "task": "Cut 17 rehearsal DONE 08:22, planned PASS, U6 variant needs script fixes",
+    "blocks": [
+     "K38"
+    ],
+    "started_at": 1798030548,
+    "type": "build",
+    "last_activity_age_s": 0,
+    "finished_at": 1798032125
+   },
+   {
+    "id": "69af4736",
+    "name": "u6 leader fix",
+    "status": "done",
+    "task": "Unit 6 house leader fade DONE 08:38, step 25.6",
+    "blocks": [
+     "K42"
+    ],
+    "started_at": 1798032072,
+    "type": "build",
+    "last_activity_age_s": 0,
+    "finished_at": 1798033104
+   },
+   {
+    "id": "cd77293a",
+    "name": "cut17 fold",
+    "status": "done",
+    "task": "Cut 17 script fold DONE 08:37, both variants pass",
+    "blocks": [
+     "K43"
+    ],
+    "started_at": 1798032134,
+    "type": "build",
+    "last_activity_age_s": 0,
+    "finished_at": 1798033070
+   },
+   {
+    "id": "d098fb21",
+    "name": "decision sheet",
+    "status": "done",
+    "task": "Morning decision sheet DONE 08:23, 6pp PDF",
+    "blocks": [
+     "K44"
+    ],
+    "started_at": 1798032083,
+    "finished_at": 1798032190,
+    "type": "research",
+    "last_activity_age_s": 0
+   },
+   {
+    "id": "4b169b80",
+    "name": "u6 house re-review",
+    "status": "done",
+    "task": "Unit 6 house re-review DONE 08:43 PASS, ready to deliver",
+    "blocks": [
+     "K45"
+    ],
+    "started_at": 1798033110,
+    "finished_at": 1798033401,
+    "type": "review",
+    "last_activity_age_s": 0
+   },
+   {
+    "id": "4f8fc094",
+    "name": "u6 review supplement",
+    "status": "done",
+    "task": "Unit 6 supplement DONE 08:46, 3 pass 1 old flag",
+    "blocks": [
+     "K46"
+    ],
+    "started_at": 1798033083,
+    "type": "review",
+    "last_activity_age_s": 0,
+    "finished_at": 1798033557
+   }
+  ]
+ },
+ "ledger": {
+  "meta": {
+   "last_scanned": "2026-12-23 11:44 EST",
+   "last_report": "2026-12-23 11:44 EST"
+  },
+  "rows": [
+   {
+    "n": 1,
+    "asked": "Dec 22 22:52",
+    "ask": "Unit 1 truly final (music + permanent sign)",
+    "status": "done",
+    "evidence": "QA PASS, PR #79, Drive folder delivered 01:50"
+   },
+   {
+    "n": 2,
+    "asked": "Dec 22 22:52",
+    "ask": "Publish Cut 14 to GitHub + Drive for ChatGPT",
+    "status": "done",
+    "evidence": "PR #79 + Drive 1fcBzaYLXp-6VBtepvuVS5N7juzOQc8ib delivered 01:50"
+   },
+   {
+    "n": 3,
+    "asked": "Dec 22 22:52",
+    "ask": "Capture lessons in soul/identity/instructions/skills",
+    "status": "done",
+    "evidence": "AGENTS/SOUL/IDENTITY/skills updated; Dec 22 SOUL lines told to Hadi 00:49"
+   },
+   {
+    "n": 4,
+    "asked": "Dec 22 22:52",
+    "ask": "Unit 2 inventory, critique, Ravi v1",
+    "status": "done",
+    "evidence": "v1 delivered to Hadi 01:50 for review (QA 9 pass, 3 flags); not published"
+   },
+   {
+    "n": 5,
+    "asked": "Dec 23 00:04",
+    "ask": "No approval waits for GitHub/Drive",
+    "status": "done",
+    "evidence": "GitHub token; Drive moves stopped (setting has no Allow)"
+   },
+   {
+    "n": 6,
+    "asked": "Dec 23 00:12/00:16",
+    "ask": "Drive: one root, organized",
+    "status": "done",
+    "evidence": "16 moves, rest left loose by Hadi's 00:35 call"
+   },
+   {
+    "n": 7,
+    "asked": "Dec 23 00:15",
+    "ask": "15-min dashboard, time series, resources, diagnosis",
+    "status": "done",
+    "evidence": "cron section-zero-ops-dashboard"
+   },
+   {
+    "n": 8,
+    "asked": "Dec 23 00:18",
+    "ask": "Worker types in soul/identity",
+    "status": "done",
+    "evidence": "SOUL \"My kinds of workers\""
+   },
+   {
+    "n": 9,
+    "asked": "Dec 23 00:18",
+    "ask": "Unit 1 vs Unit 2 consistency answer",
+    "status": "done",
+    "evidence": "consistency/unit1-vs-unit2.md, delivered 00:28"
+   },
+   {
+    "n": 10,
+    "asked": "Dec 23 00:18",
+    "ask": "Units inherit shared principles (production kit)",
+    "status": "done",
+    "evidence": "kit/ built + self-test passed 00:53; skills point to it. Still to build before Unit 7: linked workshop set with sign, label builders"
+   },
+   {
+    "n": 11,
+    "asked": "Dec 23 00:26",
+    "ask": "Root cause of Drive approval cards",
+    "status": "done",
+    "evidence": "delivered 00:28/00:35"
+   },
+   {
+    "n": 12,
+    "asked": "Dec 23 00:35",
+    "ask": "Questions with full context, in soul/identity",
+    "status": "done",
+    "evidence": "SOUL \"Asking Hadi a question\""
+   },
+   {
+    "n": 13,
+    "asked": "Dec 23 00:35",
+    "ask": "Every dashboard improves soul/identity",
+    "status": "done",
+    "evidence": "cron step 6, lessons.md"
+   },
+   {
+    "n": 14,
+    "asked": "Dec 23 00:46",
+    "ask": "Exits per asset, objective; standards in rules/soul/identity",
+    "status": "done",
+    "evidence": "section_zero_standards skill, SOUL, AGENTS"
+   },
+   {
+    "n": 15,
+    "asked": "Dec 23 00:46",
+    "ask": "Skill document for every worker type, accumulating lessons",
+    "status": "done",
+    "evidence": "custom-skills/worker_*"
+   },
+   {
+    "n": 16,
+    "asked": "Dec 23 00:46",
+    "ask": "Apply per-asset exits to Unit 2",
+    "status": "done",
+    "evidence": "exits QA PASS; delivered with Unit 2 v1 01:50"
+   },
+   {
+    "n": 17,
+    "asked": "Dec 23 00:46",
+    "ask": "Workshop shadows consistent (tray look-match)",
+    "status": "done",
+    "evidence": "Hadi reviewed Unit 2 v1 and approved lock 02:16 naming only two fixes; look accepted"
+   },
+   {
+    "n": 18,
+    "asked": "Dec 23 00:49",
+    "ask": "Gap discovery / work debt lens in every dashboard report",
+    "status": "done",
+    "evidence": "ledger + cron step + dashboard panel done 00:51"
+   },
+   {
+    "n": 19,
+    "asked": "Dec 23 01:05",
+    "ask": "Every dashboard report: latest image + link to one PDF of all dashboards, growing each interval",
+    "status": "done",
+    "evidence": "build_pdf.py + cron step 6/9; PDF 9 pages 01:06"
+   },
+   {
+    "n": 20,
+    "asked": "Dec 23 01:10",
+    "ask": "Dashboards colour-coded by job type (not all green), worker-lane style",
+    "status": "done",
+    "evidence": "F3 done 01:20, delivered to Hadi 01:24"
+   },
+   {
+    "n": 21,
+    "asked": "Dec 23 01:10",
+    "ask": "Store dashboard data/metadata for a combined daily dashboard later",
+    "status": "done",
+    "evidence": "runs/*.json + daily.py done 01:20, delivered 01:24"
+   },
+   {
+    "n": 22,
+    "asked": "Dec 23 01:12",
+    "ask": "Keep metadata to rebuild whole-day plan, recolour past dashboards, and analyse job durations by type (daily performance review)",
+    "status": "done",
+    "evidence": "backfill + rebuild_past + performance done 01:20, delivered 01:24"
+   },
+   {
+    "n": 23,
+    "asked": "Dec 23 01:13",
+    "ask": "Keep dashboard data history through Git commits",
+    "status": "done",
+    "evidence": "local git repo in ops/, first commit 01:13; every run commits (cron step 9)"
+   },
+   {
+    "n": 24,
+    "asked": "Dec 23 01:19",
+    "ask": "Daily review session together + one daily sync of local work (ops, soul/identity, skills) to private Muse repos on new Ravi branches; agree sync protocol in first review",
+    "status": "scheduled",
+    "evidence": "cron section-zero-daily-review, first ~21:30 Dec 23"
+   },
+   {
+    "n": 25,
+    "asked": "Dec 23 01:21",
+    "ask": "No job waits >2x its time; definitive action (stop, free space, re-estimate, restart); explain why jobs stalled and memory looked full",
+    "status": "done",
+    "evidence": "gate deadlock fixed, loops killed, both workers interrupted with hard deadlines, memory metric fixed, 2x rule in SOUL/AGENTS/dashboard job"
+   },
+   {
+    "n": 26,
+    "asked": "Dec 23 01:32",
+    "ask": "Briefing: what Ravi has done since starting, what is running, what is left",
+    "status": "done",
+    "evidence": "delivered in main chat 01:33-01:34 with voice note"
+   },
+   {
+    "n": 27,
+    "asked": "Dec 23 02:06",
+    "ask": "Dashboard PDF in reverse order, most recent first",
+    "status": "done",
+    "evidence": "build_pdf newest-first, page 1 marked LATEST, delivered 02:09 (15 pages)"
+   },
+   {
+    "n": 28,
+    "asked": "Dec 23 02:16",
+    "ask": "Fix canoe blink + golden bracket overshoot, lock Unit 2",
+    "status": "done",
+    "evidence": "Fixes built 02:22, QA pass 02:26, delivered to Hadi with combined video 02:33"
+   },
+   {
+    "n": 29,
+    "asked": "Dec 23 02:16",
+    "ask": "Final operations: consolidate/push Unit 2 (Cut 15 GitHub + Drive)",
+    "status": "done",
+    "evidence": "Cut 15 published 02:48, PR #80 + Drive folder, delivered to Hadi 02:51 (H4)"
+   },
+   {
+    "n": 30,
+    "asked": "Dec 23 02:16",
+    "ask": "Learn lessons from Unit 2 before Unit 3",
+    "status": "done",
+    "evidence": "Lessons in Doc + 3 skills 02:40, summary delivered to Hadi 02:51 (H5)"
+   },
+   {
+    "n": 31,
+    "asked": "Dec 23 02:16",
+    "ask": "Units 1 and 2 combined in one video",
+    "status": "done",
+    "evidence": "Delivered to Hadi 02:33, 136.8s (H3)"
+   },
+   {
+    "n": 32,
+    "asked": "Dec 23 02:55",
+    "ask": "Fix music drop at Unit 1 to 2 join (continuous music)",
+    "status": "done",
+    "evidence": "Cut 16 published PR #81 + Drive, delivered to Hadi 03:37 (I1)"
+   },
+   {
+    "n": 33,
+    "asked": "Dec 23 02:55",
+    "ask": "Start Unit 3 the same way (inventory, reasons, critique)",
+    "status": "waiting-on-Hadi",
+    "evidence": "U3 v2, U4 v1, U5 v1, U6 v1 all delivered; supplement PASS 08:46; awaiting Hadi locks/calls"
+   },
+   {
+    "n": 34,
+    "asked": "Dec 23 02:57",
+    "ask": "Make Unit 2 file self-contained and smooth the Unit 2 to 3 join",
+    "status": "done",
+    "evidence": "Self-contained U2 blend in Cut 16 Drive folder, tested alone; delivered 03:37 (I1)"
+   },
+   {
+    "n": 35,
+    "asked": "Dec 23 04:30",
+    "ask": "Unit 3 verdict: items 1-5 apply, [6,2] digits grow in place (not every number from CRT), label 16 vs 24 side by side",
+    "status": "done",
+    "evidence": "Unit 3 v2 package delivered to Hadi ~06:50 (shimmer visible, contrast fixed); label/boat calls his"
+   },
+   {
+    "n": 36,
+    "asked": "Dec 23 04:31",
+    "ask": "Units 1, 2, 3 produced consistently, video-agnostic elements carry over",
+    "status": "done",
+    "evidence": "Audit done 04:43; answer delivered to Hadi 04:44-04:45, fixes folded into Unit 3 v2"
+   },
+   {
+    "n": 37,
+    "asked": "Dec 23 04:34",
+    "ask": "Each Unit 3 fix by its own worker, timed individually",
+    "status": "done",
+    "evidence": "Per-fix timed workers done; delivered with Unit 3 v2 package ~06:50"
+   },
+   {
+    "n": 38,
+    "asked": "Dec 23 04:39",
+    "ask": "Batch updates: confirm in code, one render per handful, not per update",
+    "status": "done",
+    "evidence": "Sent to coordinator 04:40, workers delivered apply.py code-only; refined by row 40"
+   },
+   {
+    "n": 39,
+    "asked": "Dec 23 04:41",
+    "ask": "Label size: one frame only, half labels 16 half 24",
+    "status": "done",
+    "evidence": "One mixed frame 04:43 (J1); 3-group version adding boat-name style started 04:45 under J7"
+   },
+   {
+    "n": 40,
+    "asked": "Dec 23 04:42",
+    "ask": "No universal render rule: decide case by case (none / one frame / short stretch / shared render, redo only wrong)",
+    "status": "done",
+    "evidence": "Main agent replaced blanket rules in unit-upgrade skill and told coordinator 04:43; also in SOUL recurring-mistake note"
+   },
+   {
+    "n": 41,
+    "asked": "Dec 23 04:43",
+    "ask": "Are standards and case-by-case judgments being learned into soul/identity, or forgotten?",
+    "status": "done",
+    "evidence": "Answered in main chat 04:45 with voice note: standards written into soul/identity/skills"
+   },
+   {
+    "n": 42,
+    "asked": "Dec 23 04:47",
+    "ask": "Overnight: schedule ahead, Units 4-5 same workflow, morning Units 3-5 final for review, ~1h consolidate",
+    "status": "waiting-on-Hadi",
+    "evidence": "Overnight work delivered incl. U6 + decision sheet 08:45; Cut 17 scripts ready; consolidation ~1h after Hadi locks"
+   },
+   {
+    "n": 43,
+    "asked": "Dec 23 04:50",
+    "ask": "Shutter fix objectively right: clean music without embedded SFX, shutter separate, no volume-dip patch",
+    "status": "waiting-on-Hadi",
+    "evidence": "Clean music + separate shutter U3-U6 delivered; chimes in/out is Hadi call on decision sheet"
+   },
+   {
+    "n": 44,
+    "asked": "Dec 23 04:51",
+    "ask": "Dashboard job only dashboards + wakes Ravi; Ravi reviews queue, defines/launches/assigns workers",
+    "status": "done",
+    "evidence": "Rules in AGENTS.md + job-queue.md; confirmed to Hadi 04:52 with voice note"
+   },
+   {
+    "n": 45,
+    "asked": "Dec 23 04:54",
+    "ask": "If clean music not found, reuse same music clean from other units; dashboard prompts pickup; minimum 3 workers while parallel jobs exist",
+    "status": "scheduled",
+    "evidence": "Clean source used; dashboard cron prompts pickup every 15 min; 0 workers 08:59, nothing parallel ready until locks"
+   },
+   {
+    "n": 46,
+    "asked": "Dec 23 04:56",
+    "ask": "What will I get in the morning?",
+    "status": "done",
+    "evidence": "Morning deliverables listed to Hadi 04:58 with voice note"
+   }
+  ]
+ },
+ "diagnosis": [
+  {
+   "sev": 1,
+   "problem": "CPU idle and nothing is ready.",
+   "change": "Check what blocks the plan."
+  }
+ ],
+ "history_sample": {
+  "t": 1798044340,
+  "cpu_live_pct": 88.1,
+  "cpu_window_pct": 5.1,
+  "cpu_pressure": 0.26,
+  "mem_pressure": 0.0,
+  "mem_used_gb": 0.53,
+  "mem_pct": 8.9,
+  "renders": 0,
+  "render_projects": [],
+  "procs": [],
+  "workers": [],
+  "blocks": {
+   "done": 86,
+   "running": 0,
+   "waiting": 0,
+   "blocked": 1
+  },
+  "blocks_total": 87
+ }
+}

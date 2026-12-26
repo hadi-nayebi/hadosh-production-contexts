@@ -1,0 +1,826 @@
+{
+ "t": 1798007485,
+ "local": "2026-12-23 01:31 EST",
+ "snapshot": "dash-20261223-0131.png",
+ "plan": {
+  "project": "Section Zero \u00b7 Cut 14 + Unit 2",
+  "updated_at": 1798007473,
+  "updated_by": "ops review 01:29 EST Dec 23",
+  "phases": {
+   "A": "Unit 1 final + Cut 14",
+   "B": "Publish",
+   "C": "Lessons",
+   "D": "Unit 2 v1",
+   "E": "Drive tidy",
+   "G": "Checks"
+  },
+  "blocks": [
+   {
+    "id": "A1",
+    "title": "Unit 1 music check",
+    "phase": "A",
+    "depends_on": [],
+    "status": "done",
+    "worker": "coordinator",
+    "started_at": 1797995464,
+    "finished_at": 1797996448,
+    "est_minutes": 15,
+    "note": "One continuous run inside Unit 1.",
+    "type": "review",
+    "started_src": "mtime unit1-final/scripts/music_probe.py (first audit script)",
+    "started_approx": true,
+    "finished_src": "mtime unit1-final/README.md",
+    "finished_approx": false
+   },
+   {
+    "id": "A2",
+    "title": "Unit 1 sign stays",
+    "phase": "A",
+    "depends_on": [
+     "A1"
+    ],
+    "status": "done",
+    "worker": "coordinator",
+    "started_at": 1797998479,
+    "finished_at": 1797999693,
+    "est_minutes": 25,
+    "render_frames": 137,
+    "note": "137 frames re-rendered.",
+    "type": "build",
+    "units": [
+     "U1"
+    ],
+    "started_src": "mtime cut14-build/logs/u1_render_start",
+    "started_approx": false,
+    "finished_src": "mtime cut14-build/logs/u1_render.log (last write)",
+    "finished_approx": false
+   },
+   {
+    "id": "A3",
+    "title": "Sign in Unit 4",
+    "phase": "A",
+    "depends_on": [],
+    "status": "done",
+    "worker": "coordinator",
+    "started_at": 1797998497,
+    "finished_at": 1798000953,
+    "est_minutes": 30,
+    "note": "Unit 4 workshop frames.",
+    "type": "build",
+    "units": [
+     "U4"
+    ],
+    "started_src": "mtime cut14-build/logs/u4_render_start",
+    "started_approx": false,
+    "finished_src": "mtime cut14-build/logs/u4_actor.log (last write)",
+    "finished_approx": false
+   },
+   {
+    "id": "A4",
+    "title": "Assemble Cut 14",
+    "phase": "A",
+    "depends_on": [
+     "A2",
+     "A3"
+    ],
+    "status": "done",
+    "worker": "coordinator",
+    "started_at": 1798000953,
+    "finished_at": 1798001553,
+    "est_minutes": 6,
+    "note": "Full film built, 337 s.",
+    "type": "build",
+    "started_src": "mtime cut14-build/logs/status (renders finished)",
+    "started_approx": true,
+    "finished_src": "mtime cut14-build/logs/assemble.log",
+    "finished_approx": false
+   },
+   {
+    "id": "A5",
+    "title": "Sign renders, pass 2",
+    "phase": "A",
+    "depends_on": [
+     "A4"
+    ],
+    "status": "done",
+    "worker": "coordinator",
+    "started_at": 1798002080,
+    "finished_at": 1798003593,
+    "est_minutes": 30,
+    "note": "Pass 2 done: U2+U4 sign renders, status2 U2DONE/U4DONE 00:26.",
+    "type": "build",
+    "units": [
+     "U2",
+     "U4"
+    ],
+    "started_src": "mtime cut14-build/scripts/run_renders2.sh",
+    "started_approx": true,
+    "finished_src": "mtime cut14-build/logs/status2",
+    "finished_approx": false
+   },
+   {
+    "id": "A6",
+    "title": "Cut 14 final QA",
+    "phase": "A",
+    "depends_on": [
+     "A5"
+    ],
+    "status": "done",
+    "worker": "coordinator",
+    "started_at": 1798003852,
+    "finished_at": 1798007014,
+    "est_minutes": 10,
+    "note": "QA PASS 01:23: verify/join/SHA/frames/loudness/sign/seam/transcript all pass. Actual 53 min vs 10 est, almost all waiting, not QA work; next QA est 15 min work, no wait gate. Deadline was 01:45.",
+    "type": "review",
+    "started_src": "mtime cut14-build/logs/assemble2.log (Cut 14 assembled, QA starts)",
+    "started_approx": true,
+    "finished_src": "mtime cut14-build/logs/A6_qa.txt (all PASS, PR #79 noted)",
+    "finished_approx": false
+   },
+   {
+    "id": "B1",
+    "title": "GitHub branch + PR",
+    "phase": "B",
+    "depends_on": [
+     "A6"
+    ],
+    "status": "done",
+    "worker": "coordinator",
+    "started_at": 1798007014,
+    "finished_at": 1798007014,
+    "est_minutes": 10,
+    "note": "GitHub PR #79 published (stacked on #78), noted in A6 QA log 01:23.",
+    "type": "publish",
+    "started_src": "PR #79 published noted in A6_qa.txt 01:23",
+    "finished_src": "A6_qa.txt: PR #79 head af84c70, base #78",
+    "started_approx": true,
+    "finished_approx": true
+   },
+   {
+    "id": "B2",
+    "title": "Drive Cut 14 folder",
+    "phase": "B",
+    "depends_on": [
+     "A6"
+    ],
+    "status": "running",
+    "worker": "coordinator",
+    "started_at": 1798007014,
+    "finished_at": null,
+    "est_minutes": 15,
+    "note": "Drive Cut 14 folder/upload next; coordinator running, quiet ~6 min at 01:29, main-agent deadline 01:45. Est 15 min.",
+    "type": "publish",
+    "started_src": "after A6 PASS/PR #79 01:23 (approx)",
+    "started_approx": true
+   },
+   {
+    "id": "C1",
+    "title": "Save lessons",
+    "phase": "C",
+    "depends_on": [],
+    "status": "done",
+    "worker": "coordinator",
+    "started_at": 1797998029,
+    "finished_at": 1798003046,
+    "est_minutes": 20,
+    "note": "Skill, AGENTS, SOUL, memory.",
+    "type": "ops",
+    "started_src": "coordinator spawn (agent.subagent_spawns)",
+    "started_approx": true,
+    "finished_src": "ops dashboard builder estimate (00:24 EST) from logs",
+    "finished_approx": true
+   },
+   {
+    "id": "D1",
+    "title": "Unit 2 list of moves",
+    "phase": "D",
+    "depends_on": [],
+    "status": "done",
+    "worker": "coordinator",
+    "started_at": 1797998248,
+    "finished_at": 1798000115,
+    "est_minutes": 30,
+    "note": "inventory.json",
+    "type": "research",
+    "started_src": "mtime unit2-ravi-v1/scripts/diff_scan.py",
+    "started_approx": true,
+    "finished_src": "mtime unit2-ravi-v1/logs/inventory.json",
+    "finished_approx": false
+   },
+   {
+    "id": "D2",
+    "title": "Unit 2 critique + Doc",
+    "phase": "D",
+    "depends_on": [
+     "D1"
+    ],
+    "status": "done",
+    "worker": "coordinator",
+    "started_at": 1798000115,
+    "finished_at": 1798000308,
+    "est_minutes": 10,
+    "note": "Doc made; re-created in root.",
+    "type": "review",
+    "started_src": "after inventory.json",
+    "started_approx": true,
+    "finished_src": "mtime unit2-ravi-v1/logs/doc_upload1.json",
+    "finished_approx": false
+   },
+   {
+    "id": "D3",
+    "title": "Unit 2 v1 render",
+    "phase": "D",
+    "depends_on": [
+     "D2"
+    ],
+    "status": "done",
+    "worker": "coordinator",
+    "started_at": 1797999969,
+    "finished_at": 1798001370,
+    "est_minutes": 20,
+    "render_frames": 2748,
+    "note": "Pass 1 done.",
+    "type": "build",
+    "units": [
+     "U2"
+    ],
+    "started_src": "mtime unit2-ravi-v1/scripts/render_segments.sh",
+    "started_approx": true,
+    "finished_src": "mtime Unit-02-Ravi-v1.mp4 (first)",
+    "finished_approx": false
+   },
+   {
+    "id": "D4",
+    "title": "Unit 2 v1 QA",
+    "phase": "D",
+    "depends_on": [
+     "D3"
+    ],
+    "status": "done",
+    "worker": "coordinator",
+    "started_at": 1798001370,
+    "finished_at": 1798001528,
+    "est_minutes": 5,
+    "note": "qa_v1.json",
+    "type": "review",
+    "started_src": "after first Unit-02-Ravi-v1.mp4",
+    "started_approx": true,
+    "finished_src": "mtime unit2-ravi-v1/changes-log.csv",
+    "finished_approx": true
+   },
+   {
+    "id": "D5",
+    "title": "Unit 2 v1 pass 2",
+    "phase": "D",
+    "depends_on": [
+     "D4"
+    ],
+    "status": "done",
+    "worker": "coordinator",
+    "started_at": 1798002964,
+    "finished_at": 1798003591,
+    "est_minutes": 20,
+    "note": "Pass 2 segments done (render_times.csv.pass2 DONE 00:26).",
+    "type": "build",
+    "units": [
+     "U2"
+    ],
+    "started_src": "mtime render_segments_pass2.sh",
+    "started_approx": true,
+    "finished_src": "mtime logs/render_times.csv.pass2",
+    "finished_approx": false
+   },
+   {
+    "id": "D6",
+    "title": "Unit 2 Doc in root",
+    "phase": "D",
+    "depends_on": [
+     "D2"
+    ],
+    "status": "done",
+    "worker": "doc helper",
+    "started_at": 1798000308,
+    "finished_at": 1798002869,
+    "est_minutes": 10,
+    "note": "Doc in root; worker reassigned to Unit 2 bounce fix (D7).",
+    "type": "publish",
+    "started_src": "after first Doc upload (outside root)",
+    "started_approx": true,
+    "finished_src": "mtime logs/doc_upload_infolder.json",
+    "finished_approx": false
+   },
+   {
+    "id": "E1",
+    "title": "Tidy Drive folders",
+    "phase": "E",
+    "depends_on": [],
+    "status": "blocked",
+    "worker": "drive tidy",
+    "started_at": 1798003045,
+    "finished_at": 1798003703,
+    "est_minutes": 20,
+    "note": "16 Drive moves done, 453 waiting: moves need Hadi to set Allow; held.",
+    "type": "ops",
+    "started_src": "ops dashboard builder estimate (00:24 EST) from logs",
+    "started_approx": true,
+    "finished_src": "ops dashboard builder estimate (00:24 EST) from logs",
+    "finished_approx": true
+   },
+   {
+    "id": "F1",
+    "title": "Build dashboard",
+    "phase": "E",
+    "depends_on": [],
+    "status": "done",
+    "worker": "dashboard",
+    "started_at": 1798003046,
+    "finished_at": 1798003512,
+    "est_minutes": 20,
+    "note": "Dashboard built and tested.",
+    "type": "ops",
+    "started_src": "dashboard builder spawn",
+    "started_approx": false,
+    "finished_src": "dashboard builder completed",
+    "finished_approx": false
+   },
+   {
+    "id": "G1",
+    "title": "Unit 1 vs 2 check",
+    "phase": "D",
+    "type": "review",
+    "depends_on": [],
+    "status": "done",
+    "worker": "consistency audit",
+    "started_at": 1798003105,
+    "finished_at": 1798003588,
+    "est_minutes": 20,
+    "note": "Audit done: Unit 2 cards land with no bounce; fix in D7.",
+    "units": [
+     "U1",
+     "U2"
+    ],
+    "question": true,
+    "started_src": "consistency audit spawn",
+    "started_approx": false,
+    "finished_src": "consistency audit completed",
+    "finished_approx": false
+   },
+   {
+    "id": "D7",
+    "title": "Unit 2 merged pass 4",
+    "phase": "D",
+    "type": "build",
+    "depends_on": [
+     "G1"
+    ],
+    "status": "done",
+    "worker": "unit2 fix",
+    "started_at": 1798003973,
+    "finished_at": 1798007233,
+    "est_minutes": 30,
+    "units": [
+     "U2"
+    ],
+    "note": "Pass 4 r1-r8 rendered 01:24:27-01:25:32 (~65 s, one pass) after gate loops killed 01:24; assembled 01:27, 2748 frames. Actual 54 min vs 30 est, mostly gate wait.",
+    "started_src": "mtime logs/apply_u2v1_pass1.json (merged pass begins)",
+    "started_approx": true,
+    "finished_src": "mtime Unit-02-Ravi-v1.mp4 + logs/assemble.json (2748 frames)",
+    "finished_approx": false
+   },
+   {
+    "id": "D8",
+    "title": "Unit 2 fix QA",
+    "phase": "D",
+    "type": "review",
+    "depends_on": [
+     "D7"
+    ],
+    "status": "running",
+    "worker": "unit2 fix",
+    "started_at": 1798007242,
+    "finished_at": null,
+    "est_minutes": 10,
+    "units": [
+     "U2"
+    ],
+    "note": "QA running: qa_v1.json + comparison sheet 01:28, arc traces + grow filmstrip 01:29, qa_labels_video running. Est 10 min; main-agent stop 02:15. Review before any publish.",
+    "started_src": "mtime scripts/qa_v1.py",
+    "started_approx": true
+   },
+   {
+    "id": "D9",
+    "title": "Shared production kit",
+    "phase": "D",
+    "type": "build",
+    "depends_on": [
+     "G1"
+    ],
+    "status": "done",
+    "worker": "production kit",
+    "started_at": 1798005005,
+    "finished_at": 1798005212,
+    "est_minutes": 15,
+    "note": "kit/ built, self-test passed 00:53, delivered to Hadi. Still before Unit 7: linked workshop set with sign, label builders.",
+    "started_src": "production kit spawn",
+    "started_approx": false,
+    "finished_src": "production kit completed",
+    "finished_approx": false
+   },
+   {
+    "id": "F2",
+    "title": "Work-debt panel",
+    "phase": "E",
+    "type": "ops",
+    "depends_on": [
+     "F1"
+    ],
+    "status": "done",
+    "worker": "work-debt panel",
+    "started_at": 1798005005,
+    "finished_at": 1798005091,
+    "est_minutes": 10,
+    "note": "Dashboard panel + DEBT diagnosis rule, done 00:51.",
+    "started_src": "work-debt panel spawn",
+    "started_approx": false,
+    "finished_src": "work-debt panel completed",
+    "finished_approx": false
+   },
+   {
+    "id": "F3",
+    "title": "Dashboard colours + daily data",
+    "phase": "E",
+    "type": "ops",
+    "depends_on": [
+     "F2"
+    ],
+    "status": "done",
+    "worker": "dashboard colours",
+    "started_at": 1798006257,
+    "finished_at": 1798006820,
+    "est_minutes": 30,
+    "note": "Done 01:20: type colours, runs/*.json, daily + performance views, past dashboards redrawn, git history. Delivered to Hadi 01:24.",
+    "finished_src": "dashboard colours worker completed 01:20:20",
+    "finished_approx": false
+   }
+  ],
+  "types": {
+   "research": "find facts",
+   "review": "check work",
+   "build": "make or render",
+   "publish": "GitHub / Drive",
+   "ops": "run the shop"
+  }
+ },
+ "workers": {
+  "updated_at": 1798007473,
+  "workers": [
+   {
+    "id": "a191db84",
+    "name": "coordinator",
+    "status": "running",
+    "task": "Drive Cut 14 folder (QA pass, PR #79 done)",
+    "blocks": [
+     "B2"
+    ],
+    "last_activity_age_s": 351,
+    "started_at": 1797998029,
+    "type": [
+     "publish"
+    ]
+   },
+   {
+    "id": "0f0be4e0",
+    "name": "unit2 fix",
+    "status": "running",
+    "task": "Unit 2 v1 QA after pass 4 assembly",
+    "blocks": [
+     "D8"
+    ],
+    "last_activity_age_s": 69,
+    "started_at": 1797998181,
+    "type": [
+     "build",
+     "review"
+    ]
+   },
+   {
+    "id": "7eb853c7",
+    "name": "dashboard colours",
+    "status": "done",
+    "task": "Dashboard colours, daily data, git history",
+    "blocks": [
+     "F3"
+    ],
+    "last_activity_age_s": 0,
+    "started_at": 1798006257,
+    "type": [
+     "ops"
+    ],
+    "finished_at": 1798006820
+   },
+   {
+    "id": "73b0a8b3",
+    "name": "production kit",
+    "status": "done",
+    "task": "Shared production kit, self-test passed",
+    "blocks": [
+     "D9"
+    ],
+    "last_activity_age_s": 0,
+    "started_at": 1798005005,
+    "finished_at": 1798005212,
+    "type": [
+     "build"
+    ]
+   },
+   {
+    "id": "3e3f9207",
+    "name": "work-debt panel",
+    "status": "done",
+    "task": "Dashboard work-debt panel",
+    "blocks": [
+     "F2"
+    ],
+    "last_activity_age_s": 0,
+    "started_at": 1798005005,
+    "finished_at": 1798005091,
+    "type": [
+     "ops"
+    ]
+   },
+   {
+    "id": "46ba7d7f",
+    "name": "consistency audit",
+    "status": "done",
+    "task": "Unit 1 vs 2 check",
+    "blocks": [
+     "G1"
+    ],
+    "last_activity_age_s": 0,
+    "started_at": 1798003105,
+    "finished_at": 1798003588,
+    "type": [
+     "research",
+     "review"
+    ]
+   },
+   {
+    "id": "f664f1e4",
+    "name": "dashboard",
+    "status": "done",
+    "task": "Build dashboard",
+    "blocks": [
+     "F1"
+    ],
+    "last_activity_age_s": 0,
+    "started_at": 1798003046,
+    "finished_at": 1798003512,
+    "type": [
+     "ops"
+    ]
+   },
+   {
+    "id": "d005a8de",
+    "name": "drive tidy",
+    "status": "done",
+    "task": "Organise Drive (moves held)",
+    "blocks": [
+     "E1"
+    ],
+    "last_activity_age_s": 0,
+    "started_at": 1798003045,
+    "finished_at": 1798003703,
+    "type": [
+     "ops"
+    ]
+   }
+  ]
+ },
+ "ledger": {
+  "meta": {
+   "last_scanned": "2026-12-23 01:29 EST",
+   "last_report": "2026-12-23 01:29 EST"
+  },
+  "rows": [
+   {
+    "n": 1,
+    "asked": "Dec 22 22:52",
+    "ask": "Unit 1 truly final (music + permanent sign)",
+    "status": "running",
+    "evidence": "A6 QA PASS 01:23, PR #79 published; Drive folder B2 running, deadline 01:45"
+   },
+   {
+    "n": 2,
+    "asked": "Dec 22 22:52",
+    "ask": "Publish Cut 14 to GitHub + Drive for ChatGPT",
+    "status": "running",
+    "evidence": "GitHub PR #79 done 01:23; Drive Cut 14 B2 running (coordinator)"
+   },
+   {
+    "n": 3,
+    "asked": "Dec 22 22:52",
+    "ask": "Capture lessons in soul/identity/instructions/skills",
+    "status": "done",
+    "evidence": "AGENTS/SOUL/IDENTITY/skills updated; Dec 22 SOUL lines told to Hadi 00:49"
+   },
+   {
+    "n": 4,
+    "asked": "Dec 22 22:52",
+    "ask": "Unit 2 inventory, critique, Ravi v1",
+    "status": "running",
+    "evidence": "pass 4 rendered 01:25, assembled 01:27; QA D8 running, stop 02:15"
+   },
+   {
+    "n": 5,
+    "asked": "Dec 23 00:04",
+    "ask": "No approval waits for GitHub/Drive",
+    "status": "done",
+    "evidence": "GitHub token; Drive moves stopped (setting has no Allow)"
+   },
+   {
+    "n": 6,
+    "asked": "Dec 23 00:12/00:16",
+    "ask": "Drive: one root, organized",
+    "status": "done",
+    "evidence": "16 moves, rest left loose by Hadi's 00:35 call"
+   },
+   {
+    "n": 7,
+    "asked": "Dec 23 00:15",
+    "ask": "15-min dashboard, time series, resources, diagnosis",
+    "status": "done",
+    "evidence": "cron section-zero-ops-dashboard"
+   },
+   {
+    "n": 8,
+    "asked": "Dec 23 00:18",
+    "ask": "Worker types in soul/identity",
+    "status": "done",
+    "evidence": "SOUL \"My kinds of workers\""
+   },
+   {
+    "n": 9,
+    "asked": "Dec 23 00:18",
+    "ask": "Unit 1 vs Unit 2 consistency answer",
+    "status": "done",
+    "evidence": "consistency/unit1-vs-unit2.md, delivered 00:28"
+   },
+   {
+    "n": 10,
+    "asked": "Dec 23 00:18",
+    "ask": "Units inherit shared principles (production kit)",
+    "status": "done",
+    "evidence": "kit/ built + self-test passed 00:53; skills point to it. Still to build before Unit 7: linked workshop set with sign, label builders"
+   },
+   {
+    "n": 11,
+    "asked": "Dec 23 00:26",
+    "ask": "Root cause of Drive approval cards",
+    "status": "done",
+    "evidence": "delivered 00:28/00:35"
+   },
+   {
+    "n": 12,
+    "asked": "Dec 23 00:35",
+    "ask": "Questions with full context, in soul/identity",
+    "status": "done",
+    "evidence": "SOUL \"Asking Hadi a question\""
+   },
+   {
+    "n": 13,
+    "asked": "Dec 23 00:35",
+    "ask": "Every dashboard improves soul/identity",
+    "status": "done",
+    "evidence": "cron step 6, lessons.md"
+   },
+   {
+    "n": 14,
+    "asked": "Dec 23 00:46",
+    "ask": "Exits per asset, objective; standards in rules/soul/identity",
+    "status": "done",
+    "evidence": "section_zero_standards skill, SOUL, AGENTS"
+   },
+   {
+    "n": 15,
+    "asked": "Dec 23 00:46",
+    "ask": "Skill document for every worker type, accumulating lessons",
+    "status": "done",
+    "evidence": "custom-skills/worker_*"
+   },
+   {
+    "n": 16,
+    "asked": "Dec 23 00:46",
+    "ask": "Apply per-asset exits to Unit 2",
+    "status": "running",
+    "evidence": "exits in pass 4, assembled 01:27; QA D8 verifying"
+   },
+   {
+    "n": 17,
+    "asked": "Dec 23 00:46",
+    "ask": "Workshop shadows consistent (tray look-match)",
+    "status": "running",
+    "evidence": "look-match in pass 4 assembly 01:27; QA D8 verifying"
+   },
+   {
+    "n": 18,
+    "asked": "Dec 23 00:49",
+    "ask": "Gap discovery / work debt lens in every dashboard report",
+    "status": "done",
+    "evidence": "ledger + cron step + dashboard panel done 00:51"
+   },
+   {
+    "n": 19,
+    "asked": "Dec 23 01:05",
+    "ask": "Every dashboard report: latest image + link to one PDF of all dashboards, growing each interval",
+    "status": "done",
+    "evidence": "build_pdf.py + cron step 6/9; PDF 9 pages 01:06"
+   },
+   {
+    "n": 20,
+    "asked": "Dec 23 01:10",
+    "ask": "Dashboards colour-coded by job type (not all green), worker-lane style",
+    "status": "done",
+    "evidence": "F3 done 01:20, delivered to Hadi 01:24"
+   },
+   {
+    "n": 21,
+    "asked": "Dec 23 01:10",
+    "ask": "Store dashboard data/metadata for a combined daily dashboard later",
+    "status": "done",
+    "evidence": "runs/*.json + daily.py done 01:20, delivered 01:24"
+   },
+   {
+    "n": 22,
+    "asked": "Dec 23 01:12",
+    "ask": "Keep metadata to rebuild whole-day plan, recolour past dashboards, and analyse job durations by type (daily performance review)",
+    "status": "done",
+    "evidence": "backfill + rebuild_past + performance done 01:20, delivered 01:24"
+   },
+   {
+    "n": 23,
+    "asked": "Dec 23 01:13",
+    "ask": "Keep dashboard data history through Git commits",
+    "status": "done",
+    "evidence": "local git repo in ops/, first commit 01:13; every run commits (cron step 9)"
+   },
+   {
+    "n": 24,
+    "asked": "Dec 23 01:19",
+    "ask": "Daily review session together + one daily sync of local work (ops, soul/identity, skills) to private Muse repos on new Ravi branches; agree sync protocol in first review",
+    "status": "scheduled",
+    "evidence": "cron section-zero-daily-review, first ~21:30 Dec 23"
+   },
+   {
+    "n": 25,
+    "asked": "Dec 23 01:21",
+    "ask": "No job waits >2x its time; definitive action (stop, free space, re-estimate, restart); explain why jobs stalled and memory looked full",
+    "status": "done",
+    "evidence": "gate deadlock fixed, loops killed, both workers interrupted with hard deadlines, memory metric fixed, 2x rule in SOUL/AGENTS/dashboard job"
+   }
+  ]
+ },
+ "diagnosis": [
+  {
+   "sev": 0,
+   "problem": "No waste found.",
+   "change": "Keep going."
+  }
+ ],
+ "history_sample": {
+  "t": 1798007479,
+  "cpu_live_pct": 86.5,
+  "cpu_window_pct": 61.3,
+  "cpu_pressure": 7.54,
+  "mem_pressure": 0.0,
+  "mem_used_gb": 0.51,
+  "mem_pct": 8.6,
+  "renders": 0,
+  "render_projects": [],
+  "procs": [],
+  "workers": [
+   {
+    "name": "coordinator",
+    "task": "Drive Cut 14 folder (QA pass, PR #79 done)",
+    "blocks": [
+     "B2"
+    ],
+    "quiet_s": 351
+   },
+   {
+    "name": "unit2 fix",
+    "task": "Unit 2 v1 QA after pass 4 assembly",
+    "blocks": [
+     "D8"
+    ],
+    "quiet_s": 69
+   }
+  ],
+  "blocks": {
+   "done": 20,
+   "running": 2,
+   "waiting": 0,
+   "blocked": 1
+  },
+  "blocks_total": 23
+ }
+}

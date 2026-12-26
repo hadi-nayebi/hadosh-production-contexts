@@ -1,0 +1,110 @@
+{
+ "t": 1798254577,
+ "faulty": false,
+ "method": {
+  "line": "Method: 133 right way \u00b7 32 shortcut/wrong \u00b7 25 unsure \u00b7 14 not reviewed (of 204 finished builds) \u00b7 redo 30 open, 66 done",
+  "right": 133,
+  "shortcut": 32,
+  "unsure": 25,
+  "not_reviewed": 14,
+  "redo_open": 30,
+  "redo_done": 66,
+  "shortcut_jobs": [
+   "J07",
+   "J10",
+   "J46",
+   "J47",
+   "J57",
+   "J57b",
+   "J57c",
+   "J65",
+   "A01",
+   "A02",
+   "A03",
+   "A04",
+   "A05",
+   "A06",
+   "A07",
+   "B6",
+   "B9",
+   "B10",
+   "B13",
+   "U6-finish",
+   "U5-grid",
+   "U6-final",
+   "U6-point",
+   "U5-own",
+   "U6-close",
+   "U5-W1",
+   "U6-land",
+   "U6-land2",
+   "U5-land",
+   "FA-J6",
+   "FA-J12",
+   "FA-J15"
+  ],
+  "no_redo": []
+ },
+ "diagnosis": [
+  {
+   "sev": 3,
+   "problem": "Constraint idle: the Blender slot is not running anything while work is open.",
+   "change": "DO NOW: Ravi admit the next proven Blender session or render on the focus unit. Done when a blender process is running."
+  },
+  {
+   "sev": 3,
+   "problem": "Work debt: request H161 (Show every watcher check | DONE: standi\u2026) has no job running, scheduled or done.",
+   "change": "DO NOW: Ravi define atomic jobs for H161 in jobs.json and schedule them; reviews launch before any new build while the review column is full. Done when the request shows a scheduled job."
+  },
+  {
+   "sev": 3,
+   "problem": "Work debt: request H162 (Every job/watcher check reports every t\u2026) has no job running, scheduled or done.",
+   "change": "DO NOW: Ravi define atomic jobs for H162 in jobs.json and schedule them; reviews launch before any new build while the review column is full. Done when the request shows a scheduled job."
+  },
+  {
+   "sev": 3,
+   "problem": "Work debt: request H168 (21:04 Dec 25: how were Units 1 and 2 bu\u2026) has no job running, scheduled or done.",
+   "change": "DO NOW: Ravi define atomic jobs for H168 in jobs.json and schedule them; reviews launch before any new build while the review column is full. Done when the request shows a scheduled job."
+  },
+  {
+   "sev": 3,
+   "problem": "Work debt: request H170 (As supervisor, what words describe the\u2026) has no job running, scheduled or done.",
+   "change": "DO NOW: Ravi define atomic jobs for H170 in jobs.json and schedule them; reviews launch before any new build while the review column is full. Done when the request shows a scheduled job."
+  },
+  {
+   "sev": 3,
+   "problem": "Work debt: request H171 (What will fundamentally block garbage p\u2026) has no job running, scheduled or done.",
+   "change": "DO NOW: Ravi define atomic jobs for H171 in jobs.json and schedule them; reviews launch before any new build while the review column is full. Done when the request shows a scheduled job."
+  },
+  {
+   "sev": 3,
+   "problem": "Work debt: request H172 (Explain more first (before deciding on\u2026) has no job running, scheduled or done.",
+   "change": "DO NOW: Ravi define atomic jobs for H172 in jobs.json and schedule them; reviews launch before any new build while the review column is full. Done when the request shows a scheduled job."
+  },
+  {
+   "sev": 2,
+   "problem": "Awaiting review 4, over the cap of 3.",
+   "change": "DO NOW: Ravi launch reviews for the code-done jobs (KIT-WIRE-ARROW-LAYER, KIT-CHUNK-SCOPED-BUILD-2, U3-SPEC-MERGE-2, SKILLS-RIGHT-WAY-AUDIT-2) before any new build. Done when awaiting review is at or under 3."
+  },
+  {
+   "sev": 2,
+   "problem": "Dailies stale: Hadi has had nothing new to watch for over 60 min while work runs; preview job DAILY-U3-C1 has an unmachine-readable trigger (prose-only hold '').",
+   "change": "DO NOW: Ravi write DAILY-U3-C1's structured trigger (job and condition) through jobsdb. Done when DAILY-U3-C1 carries a trigger the dashboard can check and DAILIES names its state and ETA."
+  },
+  {
+   "sev": 2,
+   "problem": "Job U3-SCREEN-FLOORS-2 running 15 min, estimate 15.",
+   "change": "DO NOW: Ravi get a checkpoint from U3-SCREEN-FLOORS-2: done, remains, and why. Done when the checkpoint is written in jobs.json."
+  },
+  {
+   "sev": 2,
+   "problem": "Drift DAILIES: last watchable thing 299 min ago; no live preview/daily job in the register",
+   "change": "DO NOW: Ravi write the cause and the corrective action that stops DAILIES recurring for \"last watchable thing 299 min ago; no live preview/daily job in the reg\" into jobs.json (a job with cause and fix fields), then Ravi send Hadi a preview of the latest changed stretch and log it in dailies.json. Done when the newest dailies entry is under 60 min old. Done when the finding is absent on the next run."
+  },
+  {
+   "sev": 2,
+   "problem": "Drift MIX: 1 system jobs running (minimum 2); review column full (3/3 awaiting review)",
+   "change": "No action required: reviews launch before any new build while the review column is full."
+  }
+ ]
+}

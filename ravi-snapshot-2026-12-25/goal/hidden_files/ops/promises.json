@@ -1,0 +1,202 @@
+{
+ "_doc": "Ravi's own promises and estimates to Hadi, read from his main-chat replies (H130 comprehensive gaps). Every dashboard run adds new ones from chat-scan.json (phrases: I'll / I will / you'll get / send you / around H:MM / by H:MM / ready ~ / estimate) and rechecks every open one. kind promise: open + past due = DEBT order. kind estimate (tracks render): drift when the measured finish moves >15 min from told_finish without a correction; a correction in chat updates told_finish. status: open | done | closed (superseded by a newer told time).",
+ "items": [
+  {
+   "id": "P-0158-PREVIEW",
+   "kind": "promise",
+   "t": "2026-12-25T01:58",
+   "what": "preview of the rendered Unit 1 opening stretch",
+   "due": "2026-12-25T02:45",
+   "job": "U1-DAILY-PREVIEW",
+   "status": "done",
+   "evidence": "Ravi 01:58 reply: preview around 2:30; due includes 15 min slack; delivered: dailies.json \"Unit 1 GEN preview frames 1-156 (opening 5.2 s)\" ~02:05",
+   "watchable": true
+  },
+  {
+   "id": "E-0155-U1RENDER",
+   "kind": "estimate",
+   "tracks": "render",
+   "t": "2026-12-25T01:55",
+   "what": "Unit 1 render finish",
+   "told_finish": "2026-12-25T04:30:00-05:00",
+   "status": "done",
+   "evidence": "dashboard 01:55: finish ~4:55, watchable with Unit 2 ~5:05 (earlier 01:48 ~4:25 and 01:50 ~5:00 superseded); corrected 03:03 EST message to Hadi: finish 4:25-4:55, watchable by ~5:20; corrected 03:12 EST after VM restart killed render at f626 (restarted 03:10): finish 4:40-5:00, watchable by ~5:20; 03:14 dashboard: finishing around 4:48; corrected 03:37 dashboard: 889/1356 frames, finishing around 4:37; corrected 03:47: render 991/1356, finish around 4:30, told Hadi with voice note; 04:03 briefing reaffirmed finish ~4:30, watchable ~5:00 (estimates); 04:16 dashboard: finish ~4:28 (estimate); render complete 1356/1356 by 04:29 dashboard, told finish 4:30 met | Unit 1 render finished 04:26, delivered 04:50 Dec 25",
+   "prev_told_finish": "2026-12-25T04:37:00-05:00",
+   "corrected_at": "2026-12-25T03:47-05:00",
+   "history": [
+    {
+     "t": "2026-12-25T03:47:00-05:00",
+     "told_finish": "04:30",
+     "evidence": "render 991/1356 at 03:46, 7.33 s/frame whole run; told Hadi 03:47 with voice note"
+    }
+   ],
+   "done_at": "2026-12-25T04:29:00-05:00"
+  },
+  {
+   "id": "P-0155-WATCH",
+   "kind": "promise",
+   "t": "2026-12-25T01:55",
+   "what": "Unit 1 GEN + joined Units 1-2 ready to watch",
+   "due": "2026-12-25T05:15",
+   "job": "U1-ASSEMBLE-FINISH",
+   "status": "done",
+   "evidence": "dashboard 01:55: watchable ~5:05; due includes 15 min slack; moves with E-0155-U1RENDER corrections; corrected 02:12 to watchable ~5:20 (due +15 slack); reaffirmed 03:12 EST: watchable by about 5:20 (due 05:35 = told +15 slack; watch_at set to told 5:20); corrected 03:47 EST: render finish ~4:30, assembly ~10 min, Unit 1 + joined Units 1-2 ready to watch around 5:00 AM or a little after (due 05:15 = told +15 slack; watch_at 5:00); 04:03 briefing reaffirmed finish ~4:30, watchable ~5:00 (estimates); 04:16 dashboard reaffirmed watch ~5:00; 04:31 clerk: render complete, U1-ASSEMBLE-FINAL running, due 05:15 stands; 04:31 told Hadi assembly started 04:30, both films ready to watch around 4:45-5:00 (estimate); 04:44 clerk: U1-ASSEMBLE-FINAL still running, due 05:15 stands; delivered 04:50:50 EST main chat: Unit 1 GEN + joined Units 1-2 GEN with voice note (dailies.json 04:49 entry), before due 05:15",
+   "corrected_at": "2026-12-25T03:47-05:00",
+   "watchable": true,
+   "watch_at": "2026-12-25T05:00:00-05:00",
+   "done_at": "2026-12-25T04:50:50-05:00"
+  },
+  {
+   "id": "P-0201-CADENCE",
+   "kind": "promise",
+   "t": "2026-12-25T02:01",
+   "what": "dashboard interval set from measured run time",
+   "due": "2026-12-25T02:40",
+   "job": "DASH-V2",
+   "status": "done",
+   "evidence": "Ravi 02:01 gaps reply | done: DASH-V2 set interval 20 min from 71 measured runs (cron updated ~02:09, run record 02:26 shows interval@20m); told Hadi 02:12",
+   "done_at": "2026-12-25T02:46-05:00",
+   "watchable": false
+  },
+  {
+   "id": "P-0120-PAYOFF",
+   "kind": "promise",
+   "t": "2026-12-25T01:20",
+   "what": "Unit 2 payoff test: Unit 2 rebuild clearly faster than Unit 1 (baseline 00:06 -> 01:43, ~97 min)",
+   "due": null,
+   "job": "U2-PAYOFF",
+   "status": "done",
+   "evidence": "Ravi 01:20 machinery answer; due = when Unit 2 reaches render start; closed 13:29 clerk: Unit 2 render started 13:26, payoff FAILED (~8 h focus->render vs ~97 min Unit 1), admitted to Hadi 13:28 with voice note; cutback: proven film render never waits on check-code reviews",
+   "watchable": false,
+   "done_at": "2026-12-25T13:28:52-05:00"
+  },
+  {
+   "id": "P-0214-PREVIEW3",
+   "kind": "promise",
+   "t": "2026-12-25T02:14",
+   "what": "next Unit 1 preview around 3 AM",
+   "due": "2026-12-25T03:15",
+   "job": null,
+   "status": "done",
+   "evidence": "Ravi 02:14 reply: next preview comes around 3; due includes 15 min slack; delivered 03:03 EST (frames 157-531, with sound)",
+   "watchable": true,
+   "watch_at": "2026-12-25T03:00:00-05:00"
+  },
+  {
+   "id": "P-0303-PREVIEW4",
+   "kind": "promise",
+   "t": "2026-12-25T03:03",
+   "what": "next Unit 1 preview around 4 AM",
+   "due": "2026-12-25T04:15",
+   "job": null,
+   "status": "done",
+   "evidence": "files/unit1-proof/unit1-gen-preview-f532-1100.mp4 delivered 04:04 EST",
+   "watchable": true,
+   "watch_at": "2026-12-25T04:00:00-05:00",
+   "done_at": "2026-12-25T04:01:00-05:00"
+  },
+  {
+   "id": "P-1328-U2-PREVIEW",
+   "kind": "estimate",
+   "tracks": "render-pass-a",
+   "told_finish": "2026-12-25T16:25:00-05:00",
+   "t": "2026-12-25T13:28:52-05:00",
+   "what": "Unit 2 preview (every other frame) plus joined Units 1-2 around 4:25 PM (estimate, corrected 16:01 from 4:10 PM)",
+   "due": "2026-12-25T16:40:00-05:00",
+   "job": "RENDER-U2",
+   "status": "done",
+   "evidence": "preview + joined sent in main chat 16:22",
+   "watchable": true,
+   "watch_at": "2026-12-25T16:25:00-05:00",
+   "corrected_at": "2026-12-25T16:02:00-05:00",
+   "done_at": "2026-12-25T16:22:00-05:00"
+  },
+  {
+   "id": "P-1328-U2-FULL",
+   "kind": "estimate",
+   "tracks": "render",
+   "told_finish": "2026-12-25T19:45:00-05:00",
+   "t": "2026-12-25T13:28:52-05:00",
+   "what": "Unit 2 full-quality version around 6:00 PM (estimate, corrected 14:15 from 6:15 PM)",
+   "due": "2026-12-25T18:15:00-05:00",
+   "job": "RENDER-U2",
+   "status": "superseded",
+   "evidence": "Ravi 13:28 briefing to Hadi; due = told ~20:30 + 15 min slack; corrected 13:42 EST to Hadi with voice note: full quality around 6:30 PM (was 8:30 PM), due = told 18:30 + 15 min slack; corrected 13:51 EST dashboard to Hadi with voice note: full version around 6:15 PM (was 6:30 PM), due = told 18:15 + 15 min slack | corrected 14:15 to ~6:00 PM (454 frames, 5.9 s/frame); clerk recheck: preview ~4:15 PM reaffirmed 14:15, both estimates open, RENDER-U2 running; reaffirmed 14:49 and 14:53 EST to Hadi with voice notes (preview ~4:15 PM, full ~6:00 PM, estimates)",
+   "watchable": true,
+   "watch_at": "2026-12-25T18:00:00-05:00",
+   "corrected_at": "2026-12-25T15:19:00-05:00",
+   "closed_reason": "Hadi 15:29 Dec 25: final renders only after lock, queued until all video done; Pass B stopped after preview.",
+   "note": "closed: final render stopped/queued under render policy (Hadi 15:29)"
+  },
+  {
+   "id": "P-1827-U3-TONIGHT",
+   "kind": "promise",
+   "t": "2026-12-25T18:27:49-05:00",
+   "what": "Watchable Unit 3 draft section reaches Hadi tonight, with no further 'something is blocking' message before it (conditional on his yes to the five process changes; yes given 18:32)",
+   "due": "2026-12-26T00:14:00-05:00",
+   "job": "DAILY-U3-C1",
+   "status": "open",
+   "evidence": "Ravi 18:27:49 reply with voice note; Hadi yes 18:32 (AGENTS.md five structural changes, U3-DUMP admitted 18:33); 'tonight' read as by 23:59 EST, due = 23:59 + 15 min slack; DAILY-U3-C1 scheduled | reaffirmed 19:00:49 and 19:03:17 EST: first Unit 3 draft section tonight; still open, not past due | 19:54:33 EST estimate (not a promise): first Unit 3 draft section 22:30-00:00, midnight at risk after three missing links found tonight; still open, not past due | 20:29:18 and 20:35:20 EST: Ravi told Hadi midnight for the first Unit 3 section is now unlikely (props extraction + review ahead of scene build), new estimate to follow once scene settings and props extraction are moving; still open, not past due (due 2026-12-26T00:14-05:00) | 21:46:26 EST Hadi: 'Send the first chunk tonight, even late' (H177); Ravi 21:49:19 wrote it into DAILY-U3-C1, first 28 s out when film checks pass, joined Units 1-3 follows; 21:53:53 estimate ~23:59 still at risk; still open, not past due (due 2026-12-26T00:14-05:00) | reaffirmed 22:02:37 and 22:04:17 EST: midnight/23:59 estimate still at risk, real time once arrow fix lands (22:08:25: once review passes and self-test moved); DAILY-U3-C1 scheduled; still open, due 00:14",
+   "watchable": true,
+   "watch_at": "2026-12-25T23:59:00-05:00"
+  },
+  {
+   "id": "P-1908-CLERK",
+   "kind": "promise",
+   "t": "2026-12-25T19:08:09-05:00",
+   "what": "first new CLERK report",
+   "due": "2026-12-25T19:29:00-05:00",
+   "job": null,
+   "status": "done",
+   "watchable": false,
+   "evidence": "Ravi 19:08:09: first new clerk report due about 7:14; due = told +15 min slack | closed by clerk 19:32: first new CLERK report delivered in main chat 19:17:40 EST with voice note, before due 19:29",
+   "closed_at": "2026-12-25T19:17:40-05:00"
+  },
+  {
+   "id": "P-1908-DASHBOARD",
+   "kind": "promise",
+   "t": "2026-12-25T19:08:09-05:00",
+   "what": "next DASHBOARD report",
+   "due": "2026-12-25T19:42:00-05:00",
+   "job": null,
+   "status": "done",
+   "watchable": false,
+   "evidence": "Ravi 19:08:09: next dashboard about 7:27; due = told +15 min slack; delivered 19:40:57 EST DASHBOARD report + picture/PDF + voice note in main chat"
+  },
+  {
+   "id": "P-1941-DASHBOARD",
+   "kind": "promise",
+   "t": "2026-12-25T19:41:52-05:00",
+   "what": "next DASHBOARD report",
+   "due": "2026-12-25T19:57:00-05:00",
+   "job": null,
+   "status": "done",
+   "watchable": false,
+   "evidence": "Ravi 19:41:52: next dashboard due around 7:42 PM; due = told +15 min slack | delivered 19:55:48 EST DASHBOARD report + picture/PDF + voice note in main chat, before due 19:57",
+   "closed_at": "2026-12-25T19:55:48-05:00"
+  },
+  {
+   "id": "P-1946-DASHBOARD",
+   "kind": "promise",
+   "t": "2026-12-25T19:46:39-05:00",
+   "what": "next DASHBOARD report",
+   "due": "2026-12-25T20:12:00-05:00",
+   "job": null,
+   "status": "done",
+   "watchable": false,
+   "evidence": "Ravi 19:46:39: next dashboard due around 7:57 PM; due = told +15 min slack | delivered 19:55:48 EST DASHBOARD report + picture/PDF + voice note, before told time",
+   "closed_at": "2026-12-25T19:55:48-05:00"
+  },
+  {
+   "id": "P-2149-DASHBOARD",
+   "kind": "promise",
+   "t": "2026-12-25T21:49:19-05:00",
+   "what": "next DASHBOARD report (dashboard job next run about 22:07 after lock-line update)",
+   "due": "2026-12-25T22:22:00-05:00",
+   "job": null,
+   "status": "open",
+   "watchable": false,
+   "evidence": "Ravi 21:49:19 EST with voice note: dashboard lock line updated and read back, next run about 10:07 PM; due = told +15 min slack | reaffirmed 22:04:17 EST: next dashboard around 22:07, due 22:22 at latest; not delivered in chat by 22:14:56 scan, still open, not past due"
+  }
+ ]
+}

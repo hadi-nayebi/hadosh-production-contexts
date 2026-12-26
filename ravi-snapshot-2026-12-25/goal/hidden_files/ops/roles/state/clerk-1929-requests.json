@@ -1,0 +1,20 @@
+{
+ "requests": [
+  {
+   "id": "H161",
+   "from": "hadi",
+   "time": "2026-12-25T19:27:41-05:00",
+   "text": "Show every watcher check",
+   "defect": false,
+   "evidence": "Ledger row 175; Ravi editing AGENTS.md visible 19:30 (every watcher poll reports), no chat reply and no job in jobs.json as of 19:32 clerk scan; DEBT until Ravi registers atomic jobs and replies."
+  },
+  {
+   "id": "H162",
+   "from": "hadi",
+   "time": "2026-12-25T19:30:31-05:00",
+   "text": "Every job/watcher check reports every time, at least prefix + when + clear nothing-found indication; always-nothing-found is itself a problem to fix; burn into soul and identity that Ravi needs this context to judge and change behaviour, silence is blindness, never hide routine results",
+   "defect": false,
+   "evidence": "Ledger row 176; SOUL.md 'Silence is blindness', IDENTITY.md 'Sees by context' and AGENTS.md visible-reports rule edited by Ravi ~19:30-19:32, no chat reply and no job in jobs.json as of clerk scan; DEBT until Ravi registers atomic jobs and replies."
+  }
+ ]
+}

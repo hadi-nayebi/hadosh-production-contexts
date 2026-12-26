@@ -1,0 +1,69 @@
+{
+ "_doc": "Ravi's own promises and estimates to Hadi, read from his main-chat replies (H130 comprehensive gaps). Every dashboard run adds new ones from chat-scan.json (phrases: I'll / I will / you'll get / send you / around H:MM / by H:MM / ready ~ / estimate) and rechecks every open one. kind promise: open + past due = DEBT order. kind estimate (tracks render): drift when the measured finish moves >15 min from told_finish without a correction; a correction in chat updates told_finish. status: open | done | closed (superseded by a newer told time).",
+ "items": [
+  {
+   "id": "P-0158-PREVIEW",
+   "kind": "promise",
+   "t": "2026-12-25T01:58",
+   "what": "preview of the rendered Unit 1 opening stretch",
+   "due": "2026-12-25T02:45",
+   "job": "U1-DAILY-PREVIEW",
+   "status": "done",
+   "evidence": "Ravi 01:58 reply: preview around 2:30; due includes 15 min slack; delivered: dailies.json \"Unit 1 GEN preview frames 1-156 (opening 5.2 s)\" ~02:05"
+  },
+  {
+   "id": "E-0155-U1RENDER",
+   "kind": "estimate",
+   "tracks": "render",
+   "t": "2026-12-25T01:55",
+   "what": "Unit 1 render finish",
+   "told_finish": "2026-12-25T05:07",
+   "status": "open",
+   "evidence": "dashboard 01:55: finish ~4:55, watchable with Unit 2 ~5:05 (earlier 01:48 ~4:25 and 01:50 ~5:00 superseded)",
+   "prev_told_finish": "2026-12-25T04:55",
+   "corrected_at": "2026-12-25T02:12-05:00"
+  },
+  {
+   "id": "P-0155-WATCH",
+   "kind": "promise",
+   "t": "2026-12-25T01:55",
+   "what": "Unit 1 GEN + joined Units 1-2 ready to watch",
+   "due": "2026-12-25T05:35",
+   "job": "U1-ASSEMBLE-FINISH",
+   "status": "open",
+   "evidence": "dashboard 01:55: watchable ~5:05; due includes 15 min slack; moves with E-0155-U1RENDER corrections; corrected 02:12 to watchable ~5:20 (due +15 slack)",
+   "corrected_at": "2026-12-25T02:12-05:00"
+  },
+  {
+   "id": "P-0201-CADENCE",
+   "kind": "promise",
+   "t": "2026-12-25T02:01",
+   "what": "dashboard interval set from measured run time",
+   "due": "2026-12-25T02:40",
+   "job": "DASH-V2",
+   "status": "done",
+   "evidence": "Ravi 02:01 gaps reply | done: DASH-V2 set interval 20 min from 71 measured runs (cron updated ~02:09, run record 02:26 shows interval@20m); told Hadi 02:12",
+   "done_at": "2026-12-25T02:46-05:00"
+  },
+  {
+   "id": "P-0120-PAYOFF",
+   "kind": "promise",
+   "t": "2026-12-25T01:20",
+   "what": "Unit 2 payoff test: Unit 2 rebuild clearly faster than Unit 1 (baseline 00:06 -> 01:43, ~97 min)",
+   "due": null,
+   "job": "U2-PAYOFF",
+   "status": "open",
+   "evidence": "Ravi 01:20 machinery answer; due = when Unit 2 reaches render start"
+  },
+  {
+   "id": "P-0214-PREVIEW3",
+   "kind": "promise",
+   "t": "2026-12-25T02:14",
+   "what": "next Unit 1 preview around 3 AM",
+   "due": "2026-12-25T03:15",
+   "job": null,
+   "status": "open",
+   "evidence": "Ravi 02:14 reply: next preview comes around 3; due includes 15 min slack"
+  }
+ ]
+}

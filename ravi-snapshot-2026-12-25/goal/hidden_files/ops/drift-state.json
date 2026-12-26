@@ -1,0 +1,624 @@
+{
+ "_doc": "Baseline for 'newly written' drift rules. unsure_baseline = unsure verdicts that predate the drift check (Dec 25 02:15); each already has a held review job at its unit's turn (AUDIT-FIXES-1). Any other unsure verdict is new drift.",
+ "unsure_baseline": [
+  "A05",
+  "B13",
+  "FA-J10",
+  "FA-J15",
+  "FA-J32",
+  "J10"
+ ],
+ "findings": {
+  "DAILIES:": {
+   "first_seen": 1798241386.013388,
+   "last_seen": 1798254517.698462,
+   "runs": 13,
+   "rule": "DAILIES"
+  }
+ },
+ "estimate_off": {},
+ "closed_log": [
+  {
+   "key": "HYGIENE:RQ-FLAMENCO-TRIAL",
+   "first_seen": 1798190986.0053813,
+   "closed_at": 1798193386.0406864,
+   "runs": 2
+  },
+  {
+   "key": "MIX:video",
+   "first_seen": 1798190986.0053813,
+   "closed_at": 1798193386.0406864,
+   "runs": 2
+  },
+  {
+   "key": "WIP:awaiting_review",
+   "first_seen": 1798194586.0289743,
+   "closed_at": 1798195786.0195215,
+   "runs": 1
+  },
+  {
+   "key": "CONSTRAINT:",
+   "first_seen": 1798190986.0053813,
+   "closed_at": 1798195786.0195215,
+   "runs": 4
+  },
+  {
+   "key": "LEDGER:stale",
+   "first_seen": 1798195786.0195215,
+   "closed_at": 1798198186.0207772,
+   "runs": 2
+  },
+  {
+   "key": "WIP:awaiting_review",
+   "first_seen": 1798198186.0207772,
+   "closed_at": 1798199386.0273175,
+   "runs": 1
+  },
+  {
+   "key": "MIN3:",
+   "first_seen": 1798198186.0207772,
+   "closed_at": 1798199386.0273175,
+   "runs": 1
+  },
+  {
+   "key": "MIX:video",
+   "first_seen": 1798198186.0207772,
+   "closed_at": 1798199386.0273175,
+   "runs": 1
+  },
+  {
+   "key": "VERDICT:U2-VERIFY-COMP-LINKS reviewed U2-GEN-BUILD but U2-GEN-BUILD has no method_verdict",
+   "first_seen": 1798200585.997706,
+   "closed_at": 1798201786.0018752,
+   "runs": 1
+  },
+  {
+   "key": "MIX:video",
+   "first_seen": 1798201786.0018752,
+   "closed_at": 1798202985.9876466,
+   "runs": 1
+  },
+  {
+   "key": "MIX:system",
+   "first_seen": 1798199386.0273175,
+   "closed_at": 1798202985.9876466,
+   "runs": 3
+  },
+  {
+   "key": "HYGIENE:U2-ASSETS",
+   "first_seen": 1798202985.9876466,
+   "closed_at": 1798204186.0047247,
+   "runs": 1
+  },
+  {
+   "key": "HYGIENE:REV-SYS-FAKE-BPY-FIDELITY",
+   "first_seen": 1798202985.9876466,
+   "closed_at": 1798204186.0047247,
+   "runs": 1
+  },
+  {
+   "key": "DAILIES:",
+   "first_seen": 1798195786.0195215,
+   "closed_at": 1798205386.0145996,
+   "runs": 8
+  },
+  {
+   "key": "MIX:video",
+   "first_seen": 1798205386.0145996,
+   "closed_at": 1798206586.0247602,
+   "runs": 1
+  },
+  {
+   "key": "DAILIES:",
+   "first_seen": 1798206586.0247602,
+   "closed_at": 1798211386.0614133,
+   "runs": 4
+  },
+  {
+   "key": "MIX:video",
+   "first_seen": 1798211386.0614133,
+   "closed_at": 1798212585.9993649,
+   "runs": 1
+  },
+  {
+   "key": "MIX:system",
+   "first_seen": 1798204186.0047247,
+   "closed_at": 1798213786.0131142,
+   "runs": 8
+  },
+  {
+   "key": "FOCUS:SYS-REVIEW-TIMESTAMP-WINDOW-2 running with no unit recorded (focus unproven)",
+   "first_seen": 1798213786.0131142,
+   "closed_at": 1798214986.089022,
+   "runs": 1
+  },
+  {
+   "key": "FOCUS:REV-SYS-GEN-LAYER-PREFLIGHT running with no unit recorded (focus unproven)",
+   "first_seen": 1798213786.0131142,
+   "closed_at": 1798214986.089022,
+   "runs": 1
+  },
+  {
+   "key": "MIN3:",
+   "first_seen": 1798213786.0131142,
+   "closed_at": 1798214986.089022,
+   "runs": 1
+  },
+  {
+   "key": "MIX:video",
+   "first_seen": 1798213786.0131142,
+   "closed_at": 1798214986.089022,
+   "runs": 1
+  },
+  {
+   "key": "HYGIENE:U2-COMPARE-SET-INSTANCE",
+   "first_seen": 1798214986.089022,
+   "closed_at": 1798216186.0043178,
+   "runs": 1
+  },
+  {
+   "key": "HYGIENE:U2-COMPARE-PACING-ROOT",
+   "first_seen": 1798214986.089022,
+   "closed_at": 1798216186.0043178,
+   "runs": 1
+  },
+  {
+   "key": "HYGIENE:U2-COMPARE-CAMERA-FILTER",
+   "first_seen": 1798214986.089022,
+   "closed_at": 1798216186.0043178,
+   "runs": 1
+  },
+  {
+   "key": "CONSTRAINT:",
+   "first_seen": 1798214986.089022,
+   "closed_at": 1798216186.0043178,
+   "runs": 1
+  },
+  {
+   "key": "WIP:awaiting_review",
+   "first_seen": 1798216186.0043178,
+   "closed_at": 1798217386.0290685,
+   "runs": 1
+  },
+  {
+   "key": "MIN3:",
+   "first_seen": 1798217386.0290685,
+   "closed_at": 1798219786.0080347,
+   "runs": 2
+  },
+  {
+   "key": "MIX:video",
+   "first_seen": 1798217386.0290685,
+   "closed_at": 1798219786.0080347,
+   "runs": 2
+  },
+  {
+   "key": "REDOCHAIN:SYS-DRYRUN-CENSUS",
+   "first_seen": 1798218586.0118003,
+   "closed_at": 1798219786.0080347,
+   "runs": 1
+  },
+  {
+   "key": "RENDERDEPS:RENDER-U2 depends_on lacks gate",
+   "first_seen": 1798222186.086147,
+   "closed_at": 1798223386.207812,
+   "runs": 1
+  },
+  {
+   "key": "OVERRUN:U2-COMPARE-2",
+   "first_seen": 1798222186.086147,
+   "closed_at": 1798223386.207812,
+   "runs": 1
+  },
+  {
+   "key": "MIX:system",
+   "first_seen": 1798218586.0118003,
+   "closed_at": 1798224586.1926415,
+   "runs": 5
+  },
+  {
+   "key": "OVERRUN:REV-U2-COMPARE-3",
+   "first_seen": 1798224586.1926415,
+   "closed_at": 1798225786.3037102,
+   "runs": 1
+  },
+  {
+   "key": "DAILIES:",
+   "first_seen": 1798212585.9993649,
+   "closed_at": 1798225786.3037102,
+   "runs": 11
+  },
+  {
+   "key": "ESTIMATE:E-0155-U1RENDER",
+   "first_seen": 1798225786.3037102,
+   "closed_at": 1798226986.3906848,
+   "runs": 1
+  },
+  {
+   "key": "MIX:system",
+   "first_seen": 1798225786.3037102,
+   "closed_at": 1798226986.3906848,
+   "runs": 1
+  },
+  {
+   "key": "MIX:video",
+   "first_seen": 1798229386.4689908,
+   "closed_at": 1798230586.5784173,
+   "runs": 1
+  },
+  {
+   "key": "FOCUS:CHUNK-MAP running outside focus ['U2', 'U3']",
+   "first_seen": 1798231786.3904145,
+   "closed_at": 1798232987.023625,
+   "runs": 1
+  },
+  {
+   "key": "HYGIENE:SYS-THROUGHPUT-VERDICT-HONEST",
+   "first_seen": 1798231786.3904145,
+   "closed_at": 1798232987.023625,
+   "runs": 1
+  },
+  {
+   "key": "HYGIENE:REV-SYS-CPULOCK-BRIEF-SKILLS",
+   "first_seen": 1798231786.3904145,
+   "closed_at": 1798232987.023625,
+   "runs": 1
+  },
+  {
+   "key": "HYGIENE:SYS-MIX-STALE",
+   "first_seen": 1798231786.3904145,
+   "closed_at": 1798232987.023625,
+   "runs": 1
+  },
+  {
+   "key": "MIX:system",
+   "first_seen": 1798229386.4689908,
+   "closed_at": 1798232987.023625,
+   "runs": 3
+  },
+  {
+   "key": "HYGIENE:U3-SPEC-SKELETON-4",
+   "first_seen": 1798232987.023625,
+   "closed_at": 1798234186.096938,
+   "runs": 1
+  },
+  {
+   "key": "OVERRUN:CHUNK-MAP-2",
+   "first_seen": 1798234186.096938,
+   "closed_at": 1798235386.0455215,
+   "runs": 1
+  },
+  {
+   "key": "DAILIES:",
+   "first_seen": 1798234186.096938,
+   "closed_at": 1798235386.0455215,
+   "runs": 1
+  },
+  {
+   "key": "LEDGER:stale",
+   "first_seen": 1798234186.096938,
+   "closed_at": 1798235386.0455215,
+   "runs": 1
+  },
+  {
+   "key": "RENDERDEPS:DRAFT-BENCH-RES",
+   "first_seen": 1798235386.0455215,
+   "closed_at": 1798236586.031176,
+   "runs": 1
+  },
+  {
+   "key": "VOICE:reply at # has no voice note: \"Draft size test is done and a second reviewer checked it. -\"",
+   "first_seen": 1798237786.0068536,
+   "closed_at": 1798238986.1120825,
+   "runs": 1
+  },
+  {
+   "key": "VOICE:reply at # has no voice note: \"Dashboard from about # PM, with corrections where work mo\"",
+   "first_seen": 1798237786.0068536,
+   "closed_at": 1798238986.1120825,
+   "runs": 1
+  },
+  {
+   "key": "HYGIENE:SYS-DAILIES-SHAPE",
+   "first_seen": 1798236586.031176,
+   "closed_at": 1798238986.1120825,
+   "runs": 2
+  },
+  {
+   "key": "DAILIES:",
+   "first_seen": 1798237786.0068536,
+   "closed_at": 1798238986.1120825,
+   "runs": 1
+  },
+  {
+   "key": "LEDGER:stale",
+   "first_seen": 1798236586.031176,
+   "closed_at": 1798238986.1120825,
+   "runs": 2
+  },
+  {
+   "key": "MIX:video",
+   "first_seen": 1798235386.0455215,
+   "closed_at": 1798238986.1120825,
+   "runs": 3
+  },
+  {
+   "key": "STALEHOLD:C4",
+   "first_seen": 1798238986.1120825,
+   "closed_at": 1798240186.0303733,
+   "runs": 1
+  },
+  {
+   "key": "STALEHOLD:FA-J28",
+   "first_seen": 1798238986.1120825,
+   "closed_at": 1798240186.0303733,
+   "runs": 1
+  },
+  {
+   "key": "STALEHOLD:RD-J20",
+   "first_seen": 1798238986.1120825,
+   "closed_at": 1798240186.0303733,
+   "runs": 1
+  },
+  {
+   "key": "STALEHOLD:RD-J16",
+   "first_seen": 1798238986.1120825,
+   "closed_at": 1798240186.0303733,
+   "runs": 1
+  },
+  {
+   "key": "STALEHOLD:RD-J28",
+   "first_seen": 1798238986.1120825,
+   "closed_at": 1798240186.0303733,
+   "runs": 1
+  },
+  {
+   "key": "STALEHOLD:RD-J30",
+   "first_seen": 1798238986.1120825,
+   "closed_at": 1798240186.0303733,
+   "runs": 1
+  },
+  {
+   "key": "STALEHOLD:RD-U3-NATIVE",
+   "first_seen": 1798238986.1120825,
+   "closed_at": 1798240186.0303733,
+   "runs": 1
+  },
+  {
+   "key": "STALEHOLD:RD-U4-NATIVE",
+   "first_seen": 1798238986.1120825,
+   "closed_at": 1798240186.0303733,
+   "runs": 1
+  },
+  {
+   "key": "STALEHOLD:RD-SET-U3",
+   "first_seen": 1798238986.1120825,
+   "closed_at": 1798240186.0303733,
+   "runs": 1
+  },
+  {
+   "key": "STALEHOLD:RD-SET-U4",
+   "first_seen": 1798238986.1120825,
+   "closed_at": 1798240186.0303733,
+   "runs": 1
+  },
+  {
+   "key": "STALEHOLD:RD-C2C3",
+   "first_seen": 1798238986.1120825,
+   "closed_at": 1798240186.0303733,
+   "runs": 1
+  },
+  {
+   "key": "STALEHOLD:U34-SESSIONS",
+   "first_seen": 1798238986.1120825,
+   "closed_at": 1798240186.0303733,
+   "runs": 1
+  },
+  {
+   "key": "STALEHOLD:U4-G9-SUSP",
+   "first_seen": 1798238986.1120825,
+   "closed_at": 1798240186.0303733,
+   "runs": 1
+  },
+  {
+   "key": "STALEHOLD:U4-G10-DISS",
+   "first_seen": 1798238986.1120825,
+   "closed_at": 1798240186.0303733,
+   "runs": 1
+  },
+  {
+   "key": "STALEHOLD:U4-G11-PUSH",
+   "first_seen": 1798238986.1120825,
+   "closed_at": 1798240186.0303733,
+   "runs": 1
+  },
+  {
+   "key": "STALEHOLD:U4-G11-CARD-EARLY",
+   "first_seen": 1798238986.1120825,
+   "closed_at": 1798240186.0303733,
+   "runs": 1
+  },
+  {
+   "key": "STALEHOLD:U4-G11-PATROL",
+   "first_seen": 1798238986.1120825,
+   "closed_at": 1798240186.0303733,
+   "runs": 1
+  },
+  {
+   "key": "STALEHOLD:U4-G11-OWNCARD",
+   "first_seen": 1798238986.1120825,
+   "closed_at": 1798240186.0303733,
+   "runs": 1
+  },
+  {
+   "key": "STALEHOLD:U4-G11-MODEL",
+   "first_seen": 1798238986.1120825,
+   "closed_at": 1798240186.0303733,
+   "runs": 1
+  },
+  {
+   "key": "WIP:awaiting_review",
+   "first_seen": 1798240186.0303733,
+   "closed_at": 1798241386.013388,
+   "runs": 1
+  },
+  {
+   "key": "HYGIENE:U3-DUMP-EXTRAS-2",
+   "first_seen": 1798238986.1120825,
+   "closed_at": 1798241386.013388,
+   "runs": 2
+  },
+  {
+   "key": "HYGIENE:SYS-CLAIM-GATE-ENUM-SOURCE-2",
+   "first_seen": 1798238986.1120825,
+   "closed_at": 1798243503.6888337,
+   "runs": 4
+  },
+  {
+   "key": "HYGIENE:SYS-DASH-DEBT-UNION-2: no worker",
+   "first_seen": 1798242586.4833994,
+   "closed_at": 1798243503.6888337,
+   "runs": 1
+  },
+  {
+   "key": "HYGIENE:SYS-GATE-FILM-ONLY-2: no worker",
+   "first_seen": 1798242586.4833994,
+   "closed_at": 1798243503.6888337,
+   "runs": 1
+  },
+  {
+   "key": "MIX:video",
+   "first_seen": 1798242586.4833994,
+   "closed_at": 1798243503.6888337,
+   "runs": 1
+  },
+  {
+   "key": "FOCUS:SYS-CI-SNAPSHOT-2 running with no unit recorded (focus unproven)",
+   "first_seen": 1798243503.6888337,
+   "closed_at": 1798244701.761671,
+   "runs": 1
+  },
+  {
+   "key": "WIP:awaiting_review",
+   "first_seen": 1798243503.6888337,
+   "closed_at": 1798244701.761671,
+   "runs": 1
+  },
+  {
+   "key": "STALEHOLD:SYS-CLAIM-GATE-ENUM-SOURCE-2",
+   "first_seen": 1798243503.6888337,
+   "closed_at": 1798244701.761671,
+   "runs": 1
+  },
+  {
+   "key": "MIX:video",
+   "first_seen": 1798244701.761671,
+   "closed_at": 1798244918.0920765,
+   "runs": 1
+  },
+  {
+   "key": "HYGIENE:U3-CHUNKS-JSON",
+   "first_seen": 1798244918.0920765,
+   "closed_at": 1798246117.8240685,
+   "runs": 1
+  },
+  {
+   "key": "HYGIENE:U3-JOINED-AUDIO",
+   "first_seen": 1798244918.0920765,
+   "closed_at": 1798246117.8240685,
+   "runs": 1
+  },
+  {
+   "key": "HYGIENE:SYS-CI-FILM-INPUTS",
+   "first_seen": 1798244918.0920765,
+   "closed_at": 1798246117.8240685,
+   "runs": 1
+  },
+  {
+   "key": "HYGIENE:OPS-CI-FILM-RUN",
+   "first_seen": 1798244918.0920765,
+   "closed_at": 1798246117.8240685,
+   "runs": 1
+  },
+  {
+   "key": "LEDGER:stale",
+   "first_seen": 1798244918.0920765,
+   "closed_at": 1798246117.8240685,
+   "runs": 1
+  },
+  {
+   "key": "HYGIENE:KIT-DRAWN-OPACITY",
+   "first_seen": 1798247318.0673795,
+   "closed_at": 1798248518.096469,
+   "runs": 1
+  },
+  {
+   "key": "OVERRUN:U3-SCREEN-FLOORS",
+   "first_seen": 1798247318.0673795,
+   "closed_at": 1798248518.096469,
+   "runs": 1
+  },
+  {
+   "key": "OVERRUN:U3-CAM-RIG",
+   "first_seen": 1798247318.0673795,
+   "closed_at": 1798248518.096469,
+   "runs": 1
+  },
+  {
+   "key": "OVERRUN:OPS-CI-FILM-RUN",
+   "first_seen": 1798247318.0673795,
+   "closed_at": 1798248518.096469,
+   "runs": 1
+  },
+  {
+   "key": "OVERRUN:SYS-REGISTER-CLAIMPROOF-AT-ENTRY",
+   "first_seen": 1798247318.0673795,
+   "closed_at": 1798248518.096469,
+   "runs": 1
+  },
+  {
+   "key": "STALEHOLD:OPS-CI-FILM-RUN",
+   "first_seen": 1798248518.096469,
+   "closed_at": 1798249717.7366765,
+   "runs": 1
+  },
+  {
+   "key": "FOCUS:REV-SYS-CI-LOCK-BUNDLE running with no unit recorded (focus unproven)",
+   "first_seen": 1798249717.7366765,
+   "closed_at": 1798250917.7747533,
+   "runs": 1
+  },
+  {
+   "key": "WIP:awaiting_review",
+   "first_seen": 1798248518.096469,
+   "closed_at": 1798250917.7747533,
+   "runs": 2
+  },
+  {
+   "key": "OVERRUN:U3-SPEC-FILL",
+   "first_seen": 1798249717.7366765,
+   "closed_at": 1798250917.7747533,
+   "runs": 1
+  },
+  {
+   "key": "MIX:system",
+   "first_seen": 1798249717.7366765,
+   "closed_at": 1798250917.7747533,
+   "runs": 1
+  },
+  {
+   "key": "WIP:awaiting_review",
+   "first_seen": 1798252117.707871,
+   "closed_at": 1798253318.1030676,
+   "runs": 1
+  },
+  {
+   "key": "LEDGER:stale",
+   "first_seen": 1798252117.707871,
+   "closed_at": 1798254517.698462,
+   "runs": 2
+  }
+ ],
+ "last_run_t": 1798254517.698462,
+ "admit_idle": {}
+}

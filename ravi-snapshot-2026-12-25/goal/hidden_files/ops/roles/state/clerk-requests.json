@@ -1,0 +1,22 @@
+{
+ "requests": [
+  {
+   "id": "H165",
+   "from": "hadi",
+   "time": "2026-12-25T19:51:42-05:00",
+   "defect": false,
+   "status": "done",
+   "text": "What have you learned in the last few hours; estimate when Unit 3 will be ready and what stage it is at; is Unit 3 done at code level or waiting in Blender; have you started Unit 4 at code level or does it start after Unit 3 rendering begins?",
+   "evidence": "Answered 19:54:33 EST with voice note: Unit 3 not code-done, nothing waiting in Blender (idle ~30 min), first draft estimate 22:30-00:00 (not a promise, midnight at risk), Unit 4 not started (wrongly held for Unit 3 lock) with U4-DUMP-PREP + U4-DUMP now scheduled; builder gap KIT-BUILD-ARROWS-GRID running. Ledger row 179."
+  },
+  {
+   "id": "H166",
+   "from": "hadi",
+   "time": "2026-12-25T19:51:43-05:00",
+   "defect": false,
+   "status": "done",
+   "text": "Are you creating a cat-and-mouse situation where one job waits for another and that one waits for another; is this the right way to do stuff?",
+   "evidence": "Answered 19:54:33 EST with voice note: partly yes; a chain is normal, finding links one at a time (19:30, 19:35, 19:52) is not; backward walk from delivery through real code registered as SYS-U3-PATH-WALK (scheduled), Ravi to report findings. Ledger row 180."
+  }
+ ]
+}

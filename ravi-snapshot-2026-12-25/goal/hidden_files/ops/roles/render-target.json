@@ -1,0 +1,14 @@
+{
+ "unit": "U2",
+ "folder": "unit2-build/render-gen",
+ "pattern": "f_*.png",
+ "total": 2748,
+ "size": [
+  1280,
+  720
+ ],
+ "job": "RENDER-U2",
+ "blend": "unit2-build/Picture-02-GEN.blend",
+ "restart_cmd": "cd ~/workspace/projects/section-zero-blender && setsid nohup unit2-build/render/run_two_pass.sh >> unit2-build/render/render.log 2>&1 &",
+ "note": "Unit 2 two-pass render from 13:26 EST Dec 25. Restart is safe: use_overwrite False + placeholder; delete 0-byte/undecodable placeholder PNGs before restarting so holes cannot be skipped."
+}
