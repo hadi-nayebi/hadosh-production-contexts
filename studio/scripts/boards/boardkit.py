@@ -12,6 +12,7 @@ F = dict(
     lora=Font('/home/claude/q4/wt/assets/fonts/Lora-SemiBold.ttf', line_spacing=1.28),
     hand=Font(FONTDIR+'NothingYouCouldDo-Regular.ttf'),
     paper=Font(FONTDIR+'CrimsonPro-Bold.ttf'),
+    times=Font('/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf'),
     paper_txt=Font(FONTDIR+'CrimsonPro-Regular.ttf'),
     ui=Font(FONTDIR+'WorkSans-Regular.ttf'),
     uib=Font(FONTDIR+'WorkSans-Bold.ttf'),
@@ -40,9 +41,16 @@ def arrow(cv, pts, col=RED, w=7, head=26):
 def overlay(cv, b, cam):
     """paper margin, frame line, title-safe ticks, header and camera-move arrows (margin only)"""
     X0, X1, Y0, Y1 = -MX-60, FW+MX+60, -MY-60, FH+MY+60
-    for poly in ([(X0, Y0), (X1, Y0), (X1, 0), (X0, 0)], [(X0, FH), (X1, FH), (X1, Y1), (X0, Y1)],
-                 [(X0, 0), (0, 0), (0, FH), (X0, FH)], [(FW, 0), (X1, 0), (X1, FH), (FW, FH)]):
-        cv.spoly(poly, fill=PAPER, layer=9, depth=-1)
+    # the paper margin as wide strokes, not fills: GP's fill triangulation of the margin quads
+    # dropped or misplaced triangles (light wedges over the frame's lower edge)
+    for y in np.arange(Y0, 0+1, 30):
+        cv.sline([(X0, min(y, -16)), (X1, min(y, -16))], PAPER, w=34, layer=9, depth=-1)
+    for y in np.arange(FH+16, Y1+30, 30):
+        cv.sline([(X0, y), (X1, y)], PAPER, w=34, layer=9, depth=-1)
+    for x in np.arange(X0, 0+1, 30):
+        cv.sline([(min(x, -16), -20), (min(x, -16), FH+20)], PAPER, w=34, layer=9, depth=-1)
+    for x in np.arange(FW+16, X1+30, 30):
+        cv.sline([(x, -20), (x, FH+20)], PAPER, w=34, layer=9, depth=-1)
     cv.sline([(0, 0), (FW, 0), (FW, FH), (0, FH)], INK_M, w=3, layer=10, depth=-1, closed=True)
     # title-safe (90 %) and action-safe (93 %) ticks just outside the frame
     for x in (96, 1824):
@@ -65,8 +73,8 @@ def overlay(cv, b, cam):
     # footer
     if b.get('foot'):
         cv.stext(b['foot'], F['ui'], 0, FH+70, 28, INK_M, layer=10)
-    cv.stext('QUADRILLION  storyboard  (shot plan rev 3.1)  margin notes are for the production team, not the film',
-             F['ui'], FW, FH+140, 22, GREY, align='right', layer=10)
+    cv.stext('QUADRILLION  storyboard  (shot plan rev 4)  margin notes are for the production team, not the film',
+             F["ui"], FW, FH+128, 22, GREY, align="right", layer=10)
     # camera moves
     for m in b.get('moves', []):
         if m == 'up':
@@ -89,7 +97,7 @@ def overlay(cv, b, cam):
             pts = [(960+s*260*math.sin(a), -150+30*math.cos(a)) for a in np.linspace(-1.0, 1.0, 12)]
             arrow(cv, pts, w=6, head=22)
         elif m == 'back':   # camera travelling backward (east) while facing west
-            arrow(cv, [(960, FH+150), (960, FH+60)], w=6, head=22)
+            arrow(cv, [(FW+96, FH+150), (FW+96, FH+40)], w=6, head=22)
     if b.get('move_text'):
         cv.stext(b['move_text'], F['uib'], 0, FH+120, 30, RED, layer=10)
 

@@ -49,7 +49,7 @@ import campath   # noqa: E402
 
 pw, ph = landscape(A4)
 c = canvas.Canvas(os.path.join(OUT, 'boards.pdf'), pagesize=(pw, ph))
-c.setTitle('Quadrillion storyboards (shot plan rev 3.1)')
+c.setTitle('Quadrillion storyboards (shot plan rev 4)')
 M = 22
 cw, chh = (pw-3*M)/2, (ph-3*M-16)/2
 iw = cw
@@ -59,7 +59,7 @@ sections = [('Key frames (shot plan §6, K1-K13)', [r for r in log if r['id'].st
 for title, items in sections:
     for p0 in range(0, len(items), 4):
         c.setFont('WSB', 10)
-        c.drawString(M, ph-M+4, f'QUADRILLION storyboards  |  {title}  |  shot plan rev 3.1, provisional v8 times')
+        c.drawString(M, ph-M+4, f'QUADRILLION storyboards  |  {title}  |  shot plan rev 4, times on the recorded v8 take')
         for k, r in enumerate(items[p0:p0+4]):
             col, row = k % 2, k // 2
             x = M+col*(cw+M)

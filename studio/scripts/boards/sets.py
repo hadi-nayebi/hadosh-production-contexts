@@ -5,6 +5,7 @@ import numpy as np
 from world import P, hsh, haze, XW, DORMER_X, OFFICE, draw_bead
 from gpdraw import mix_hex
 
+ARC = '#B9772A'        # the attention arcs on the board (rev 4, R4-18: 3.21:1 on #F2F0EA)
 EAST = np.array([1.0, 0, 0]); NORTH = np.array([0, 1.0, 0]); UP = np.array([0, 0, 1.0])
 
 
@@ -176,11 +177,11 @@ def street_below(cv, cam, x0=XW, x1=XW+30, y0=-60, y1=80):
 
 # ------------------------------------------------------------------ dormer row
 def dormer_row(cv, cam, room1_y, rooms, layer=5):
-    """four dormer rooms facing east at x = 1720, openings 2.6 m wide at 18 m (17.0-19.2) on a
-    4 m pitch. The row is 4 storeys: eaves at 16.4 m, roof slope rising west to a 22.5 m ridge,
-    room floors at 16.4 m. rooms: dict k -> spec (who, pose, device, warm)."""
+    """four dormer rooms facing east at x = 1720, openings 2.4 m wide centred at 18 m (16.9-19.1)
+    on a 3.5 m pitch (rev 4, R4-16). The row is 4 storeys: eaves at 16.4 m, roof slope rising
+    west to a 22.5 m ridge, room floors at 16.4 m. rooms: dict k -> spec (who, pose, device, warm)."""
     x = DORMER_X
-    ys0, ys1 = room1_y-6.0, room1_y+18.0
+    ys0, ys1 = room1_y-6.0, room1_y+16.5
     eave, ridge, floor = 16.4, 22.5, 16.4
     D = lambda *a: float(np.linalg.norm(np.array(a, float)-cam.pos))
     # facade below the roof (farther than everything in the dormers)
@@ -189,9 +190,9 @@ def dormer_row(cv, cam, room1_y, rooms, layer=5):
     cv.poly([(x+0.6, ys0, eave), (x+0.6, ys1, eave), (x-5.0, ys1, ridge), (x-5.0, ys0, ridge)], fill='#6E6670',
             line=P['outline'], w=2.5, depth=D(x, room1_y+6, 19)+20, layer=layer)
     for k in range(4):
-        yc = room1_y+4*k
-        y0, y1 = yc-1.3, yc+1.3
-        z0, z1 = 17.0, 19.2
+        yc = room1_y+3.5*k
+        y0, y1 = yc-1.2, yc+1.2
+        z0, z1 = 16.9, 19.1
         spec = rooms.get(k, {})
         d0 = D(x, yc, 18)
         # skylight on the roof slope behind the dormer
@@ -215,11 +216,12 @@ def dormer_row(cv, cam, room1_y, rooms, layer=5):
             cv.poly([(x-1.25, yc-0.75, deskz+0.12), (x-1.25, yc+0.05, deskz+0.12), (x-1.27, yc+0.05, deskz+0.62), (x-1.27, yc-0.75, deskz+0.62)],
                     fill=P['screen'], line=P['outline'], w=2.5, depth=d0+1.25, layer=layer)
         elif dev == 'big_monitor':
+            # the long page on a big monitor (texture); a dim screen, so cream text can read in front of it
             cv.poly([(x-1.25, yc-0.95, deskz+0.1), (x-1.25, yc+0.15, deskz+0.1), (x-1.27, yc+0.15, deskz+0.8), (x-1.27, yc-0.95, deskz+0.8)],
-                    fill='#D8D4CA', line=P['outline'], w=2.5, depth=d0+1.25, layer=layer)
+                    fill='#5E646C', line=P['outline'], w=2.5, depth=d0+1.25, layer=layer)
             for i in range(10):
                 zz = deskz+0.74-i*0.06
-                cv.line([(x-1.245, yc-0.88, zz), (x-1.245, yc+0.08-0.25*hsh(i, 9), zz)], '#A49E94', w=1.5, depth=d0+1.24, layer=layer)
+                cv.line([(x-1.245, yc-0.88, zz), (x-1.245, yc+0.08-0.25*hsh(i, 9), zz)], '#7E848A', w=1.5, depth=d0+1.24, layer=layer)
         elif dev == 'tablet':
             cv.poly([(x-1.25, yc+0.25, deskz+0.03), (x-1.25, yc+0.65, deskz+0.03), (x-1.27, yc+0.62, deskz+0.3), (x-1.27, yc+0.28, deskz+0.3)],
                     fill=P['screen'], line=P['outline'], w=2, depth=d0+1.25, layer=layer)
@@ -259,10 +261,14 @@ def office_exterior(cv, cam, windows_warm=0.0, h=11.5, layer=5):
     d = float(np.linalg.norm(np.array([x, 81, 6])-cam.pos))
     facade(cv, cam, x, y0, y1, h, P['brick'], floors_h=3.5, skip=[(79.0, 85.0, 7.6, 9.6)], depth=d+3, seed=21, lit_frac=0.3)
     cv.line([(x+0.2, y0, h), (x+0.2, y1, h)], P['outline'], w=3, depth=d+2.9, layer=layer)
+    if d < 40:
+        # brick courses, close up (every 0.3 m, a quiet darker line)
+        for zc in np.arange(0.3, h, 0.3):
+            cv.line([(x+0.02, y0, zc), (x+0.02, y1, zc)], mix_hex(P['brick'], '#000000', 0.12), w=1.5, depth=d+2.95, layer=layer)
     for yc in (80.0, 83.0):
         y_a, y_b = yc-0.5, yc+0.5
         dw = float(np.linalg.norm(np.array([x, yc, 8.55])-cam.pos))
-        glow = mix_hex(P['win_lit'], P['honey'], windows_warm) if yc == 80.0 else P['win_lit']
+        glow = mix_hex(P['win_lit'], P['honey'], windows_warm)
         rect_x(cv, x-0.3, y_a, y_b, 7.9, 9.2, glow, depth=dw+0.3, layer=layer)
         # reveal
         cv.poly([(x, y_a, 7.9), (x-0.3, y_a, 7.9), (x-0.3, y_a, 9.2), (x, y_a, 9.2)], fill=P['brick_dark'], depth=dw+0.2, layer=layer)
@@ -282,6 +288,8 @@ def office_interior(cv, cam, board=None, paper=True, lamp=True, shelf=True, laye
     D = lambda *a: float(np.linalg.norm(np.array(a if len(a) == 3 else a[0], float)-c))
     # floor, ceiling, walls (painter: far first by explicit depths)
     cv.poly([(xw, ys, fl), (xi, ys, fl), (xi, yn, fl), (xw, yn, fl)], fill='#6B5B4E', depth=100, layer=layer)
+    for yy in np.arange(ys+0.18, yn, 0.18):          # floorboards, running east-west
+        cv.line([(xw, yy, fl+0.002), (xi, yy, fl+0.002)], '#5E5045', w=1.5, depth=99.95, layer=layer)
     cv.poly([(xw, ys, ceil), (xi, ys, ceil), (xi, yn, ceil), (xw, yn, ceil)], fill='#9A9084', depth=100, layer=layer)
     cv.poly([(xw, yn, fl), (xi, yn, fl), (xi, yn, ceil), (xw, yn, ceil)], fill=mix_hex(wallc, '#000000', 0.06), depth=99, layer=layer)
     cv.poly([(xw, ys, fl), (xi, ys, fl), (xi, ys, ceil), (xw, ys, ceil)], fill=mix_hex(wallc, '#000000', 0.03), depth=99, layer=layer)
@@ -319,40 +327,39 @@ def office_interior(cv, cam, board=None, paper=True, lamp=True, shelf=True, laye
 
 
 def page(cv, cam, title=True):
-    """the A4 title page on the desk at x -700.9, y 80 (title line centred there), lying flat"""
+    """the title page on the desk (rev 4, R4-6): NIPS 2017 style, US Letter (215.9 x 279.4 mm),
+    the title in 17.28 pt Times Bold (here Liberation Serif Bold, metric-compatible with Times),
+    line spacing 7.0 mm, 67.4 mm wide; the authors and abstract are soft texture (f/11)"""
     from boardkit import F
     cx, cy, z = -700.9, 80.0, O['desk']+0.0015
-    # A4 portrait: 210 x 297 mm; the title near the top: page centre 0.10 m west of the title line
-    w, h = 0.210, 0.297
-    # page reads from the window side: its top edge toward the west (the camera looks west and down)
-    pc = np.array([cx-0.095, cy, z])
+    w, h = 0.2159, 0.2794
+    # the title sits about 30 mm below the page's top edge; the page's top edge faces west
     u = np.array([0, 1.0, 0])            # page x (left to right as read) = north
     v = np.array([-1.0, 0, 0])           # page up = west
+    pc = np.array([cx, cy, z])+(-v)*(h/2-0.032)
     corners = [pc-u*w/2-v*h/2, pc+u*w/2-v*h/2, pc+u*w/2+v*h/2, pc-u*w/2+v*h/2]
     d = float(np.linalg.norm(np.array([cx, cy, z])-cam.pos))
     cv.poly(corners, fill='#F1ECE0', line='#B9B2A4', w=2, depth=d+0.05, layer=5)
-    # warm lamp pool and honey warmth on the edge nearest the east window
-    pool = [pc+u*0.2*math.cos(a)+v*0.18*math.sin(a)+np.array([0, 0.03, 0.0005]) for a in np.linspace(0, 2*math.pi, 24)]
+    pool = [np.array([cx, cy, z])+u*0.2*math.cos(a)+v*0.15*math.sin(a)+np.array([0, 0.03, 0.0005]) for a in np.linspace(0, 2*math.pi, 24)]
     cv.poly(pool, fill='#F6E8C8', alpha=0.45, depth=d+0.04, layer=5)
     edge = [pc-v*h/2+u*w/2*math.cos(a)+v*0.03*math.sin(a)+np.array([0, 0, 0.0006]) for a in np.linspace(0, math.pi, 16)]
     cv.poly(edge, fill=P['honey'], alpha=0.35, depth=d+0.035, layer=5)
     if title:
-        cv.text('Attention Is All You Need', F['paper'], np.array([cx, cy, z+0.0003]), u, v, 0.0105*0.110/F['paper'].width('Attention Is All You Need', 0.0105), '#1E1A18',
-                depth=d+0.01, layer=5, measure='paper title')
-        # authors and abstract: texture lines 10-20 mm off the title
-        for k in range(4):
-            off = -0.016-k*0.006
+        f = F['times']
+        T = 'Attention Is All You Need'
+        lh = 0.0674/f.width(T, 1.0)          # width 67.4 mm
+        cv.text(T, f, np.array([cx, cy, z+0.0003]), u, v, lh, '#1E1A18', depth=d+0.01, layer=5, measure='paper title')
+        cv.notes.append(f'paper title: font line height {lh*1000:.2f} mm (spacing 7.0 mm in the NIPS style); width 67.4 mm')
+        # authors (soft: 10-20 mm off the focus plane, f/11): grey texture blocks, blurred
+        for k in range(3):
+            off = -0.014-k*0.0055
             for j in range(4):
-                p0 = np.array([cx, cy, z+0.0003])+v*off+u*(-0.085+j*0.045)
-                cv.line([p0, p0+u*0.03], '#8F8A84', w=2, depth=d+0.02, layer=5)
-        cv.text('Abstract', F['paper'], np.array([cx, cy, z+0.0003])+v*(-0.048), u, v, 0.004, '#6E6A66', depth=d+0.02, layer=5)
-        for k in range(14):
-            off = -0.056-k*0.0055
-            p0 = np.array([cx, cy, z+0.0003])+v*off+u*(-0.07)
-            cv.line([p0, p0+u*(0.14-0.02*hsh(k, 5))], '#9C978F', w=2, depth=d+0.02, layer=5)
-        for k in range(2):
-            p0 = np.array([cx, cy, z+0.0003])+v*(0.02+k*0.006)+u*(-0.05)
-            cv.line([p0, p0+u*0.1], '#A8A39B', w=2, depth=d+0.02, layer=5)
+                p0 = np.array([cx, cy, z+0.0003])+v*off+u*(-0.08+j*0.043)
+                cv.line([p0, p0+u*0.028], '#A9A49C', w=7, depth=d+0.02, layer=5, alpha=0.7)
+        for k in range(12):
+            off = -0.05-k*0.0055
+            p0 = np.array([cx, cy, z+0.0003])+v*off+u*(-0.068)
+            cv.line([p0, p0+u*(0.136-0.02*hsh(k, 5))], '#B3AEA6', w=7, depth=d+0.02, layer=5, alpha=0.6)
 
 
 # ------------------------------------------------------------------ board drawings (§5.1 #15)
@@ -389,9 +396,9 @@ def board_drawings(stage):
             for si, a0 in enumerate((2.15, 2.60)):
                 for k in range(6):
                     z0 = 0.66+k*0.155
-                    col = P['honey'] if (stage.get('glint') is not None and k <= stage['glint'] and si == 1) or stage.get('alive') else ink
+                    col = ARC if (stage.get('glint') is not None and k <= stage['glint'] and si == 1) or stage.get('alive') else ink
                     cv.poly([(x, ys+a0, fl+z0), (x, ys+a0+0.30, fl+z0), (x, ys+a0+0.30, fl+z0+0.13), (x, ys+a0, fl+z0+0.13)],
-                            line=ink, w=4, fill=('#F7DDB0' if stage.get('alive') else None), depth=D(a0, z0))
+                            line=ink, w=4, fill=('#F3CF8E' if stage.get('alive') else None), depth=D(a0, z0))
                     # attention arc fan inside each layer
                     for j in range(3):
                         cx_ = a0+0.08+j*0.07
@@ -415,25 +422,30 @@ def board_drawings(stage):
             cv.line([(x, ys+b0, fl+1.20), (x, ys+b0+0.2, fl+1.20)], ink, w=4, depth=D(4.5, 1.2))
             if stage.get('arcs'):
                 words = ['She', 'poured', 'coffee', 'into', 'her']
-                wts = {'She': 4, 'poured': 12, 'coffee': 14, 'into': 4, 'her': 8}
+                wts = {'She': 6, 'poured': 15, 'coffee': 17, 'into': 6, 'her': 10}   # px; the thinnest 6 px (rev 4, R4-18)
                 a = 3.15
                 tgt = b0+0.10
                 for wd in words:
                     wl = F['hand'].width(wd, L)
                     c0 = a+wl/2
                     arc = [(x, ys+c0+(tgt-c0)*s, fl+1.36+0.24*math.sin(math.pi*s)*(0.5+0.5*abs(tgt-c0)/1.4)) for s in np.linspace(0, 1, 16)]
-                    cv.line(arc, P['honey'], w=wts[wd], depth=D(c0, 1.4)-0.002)
+                    cv.line(arc, ARC, w=wts[wd], depth=D(c0, 1.4)-0.002)
                     a += wl+F['hand'].width(' ', L)
             if stage.get('cup2'):
                 T('cup', b0+0.01, 1.215, col=P['honey_deep'])
+            if stage.get('alive'):
+                # 'born': the whole drawing fills with honey light from the bottom layer up
+                cv.poly([(x, ys+ca+0.9*math.cos(t), fl+cu+0.35*math.sin(t)) for t in np.linspace(0, 2*math.pi, 48)],
+                        fill='#F3CF8E', alpha=0.55, depth=D(ca, cu)+0.0005)
     return B
 
 
-def window_2017_close(cv, cam, warm=0.5):
-    """the south east window from just outside: the office seen through the open casement"""
-    x, yc = O['xo'], 80.0
+def window_2017_close(cv, cam, warm=0.5, yc=80.0, stage=None):
+    """an east window from just outside (the south one at y 80, the north one at y 83): the
+    office seen through the open casement"""
+    x = O['xo']
     y_a, y_b, z_a, z_b = yc-0.5, yc+0.5, 7.9, 9.2
-    office_interior(cv, cam, board=board_drawings(dict(trans=True, next=True, diagram=True, callout=True)), paper=True)
+    office_interior(cv, cam, board=board_drawings(stage or dict(trans=True, next=True, diagram=True, callout=True)), paper=True)
     d0 = float(np.linalg.norm(np.array([x, yc, 8.55])-cam.pos))
     tint = [(x-0.31, y_a, z_a), (x-0.31, y_b, z_a), (x-0.31, y_b, z_b), (x-0.31, y_a, z_b)]
     cv.poly(tint, fill=P['honey'], alpha=0.12+0.15*warm, depth=d0+0.25, layer=5)

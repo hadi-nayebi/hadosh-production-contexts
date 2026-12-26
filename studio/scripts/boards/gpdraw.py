@@ -20,7 +20,9 @@ from fontTools.pens.basePen import BasePen
 W, H = 2304, 1440          # render canvas
 FW, FH = 1920, 1080        # film frame
 MX, MY = (W-FW)//2, (H-FH)//2
-SENSOR_W = 36.0*W/FW       # 43.2 mm: keeps the plan's 36 mm frame inside the margin
+SENSOR_W = 36.0*W/FW
+TRI_MODE = False
+TILT = 0.0
 
 
 def hex2lin(h, a=1.0):
@@ -226,8 +228,10 @@ class Canvas:
         """clip to the near plane and to the canvas frustum (+300 px), so no fill vertex lies
         far off screen (GP fills render wrongly when a triangle has vertices far off canvas)"""
         n = self.cam.near
-        a = (W/2-0.5)/self.cam.fpx
-        b = (H/2-0.5)/self.cam.fpx
+        # fills stay 30 px inside the canvas edge (in the margin): GP mis-draws fills whose
+        # vertices touch the frustum edge (wedges, translucent triangles)
+        a = (W/2-30)/self.cam.fpx
+        b = (H/2-30)/self.cam.fpx
         planes = [lambda p: p[2]-n, lambda p: a*p[2]-p[0], lambda p: a*p[2]+p[0],
                   lambda p: b*p[2]-p[1], lambda p: b*p[2]+p[1]]
         poly = list(C)
@@ -246,6 +250,70 @@ class Canvas:
                     out.append(p0+(p1-p0)*t)
             poly = out
         return np.array(poly) if len(poly) >= 3 else None
+
+    @staticmethod
+    def _clean(P):
+        """drop repeated and collinear points of a clipped polygon (GP's fill triangulation
+        breaks on them: a missing wedge)"""
+        P = [np.asarray(p, float) for p in P]
+        out = []
+        for p in P:
+            if not out or np.linalg.norm(p-out[-1]) > 1e-7*max(1.0, abs(p[2])):
+                out.append(p)
+        if len(out) > 1 and np.linalg.norm(out[0]-out[-1]) <= 1e-7*max(1.0, abs(out[0][2])):
+            out.pop()
+        changed = True
+        while changed and len(out) > 3:
+            changed = False
+            for i in range(len(out)):
+                a, b, c = out[i-1], out[i], out[(i+1) % len(out)]
+                cr = np.linalg.norm(np.cross(b-a, c-b))
+                if cr <= 1e-9*max(np.linalg.norm(b-a)*np.linalg.norm(c-b), 1e-30):
+                    out.pop(i)
+                    changed = True
+                    break
+        return np.array(out) if len(out) >= 3 else None
+
+    def _tiles(self, Cc, tile=480.0):
+        """split a large clipped fill into screen tiles (GP's fill triangulation of a big polygon
+        that spans most of the canvas can drop a triangle: a diagonal gap in the fill)"""
+        x = Cc[:, 0]/Cc[:, 2]*self.cam.fpx
+        y = Cc[:, 1]/Cc[:, 2]*self.cam.fpx
+        if not TRI_MODE:      # no tiling: the wedges were fills touching the canvas edge (see _clip_poly)
+            q = self._clean(Cc)
+            return [q] if q is not None else []
+        if TRI_MODE:
+            q = self._clean(Cc)
+            if q is None:
+                return []
+            return [np.array([q[0], q[i], q[i+1]]) for i in range(1, len(q)-1)]
+        out = []
+        f = self.cam.fpx
+        for x0 in np.arange(np.floor(x.min()/tile)*tile, x.max(), tile):
+            for y0 in np.arange(np.floor(y.min()/tile)*tile, y.max(), tile):
+                a0, a1, b0, b1 = x0/f, (x0+tile)/f, y0/f, (y0+tile)/f
+                planes = [lambda p, a0=a0: p[0]-a0*p[2], lambda p, a1=a1: a1*p[2]-p[0],
+                          lambda p, b0=b0: p[1]-b0*p[2], lambda p, b1=b1: b1*p[2]-p[1]]
+                poly = list(Cc)
+                for fn in planes:
+                    if len(poly) < 3:
+                        break
+                    o = []
+                    m = len(poly)
+                    for i in range(m):
+                        p0, p1 = poly[i], poly[(i+1) % m]
+                        f0, f1 = fn(p0), fn(p1)
+                        if f0 >= 0:
+                            o.append(p0)
+                        if (f0 >= 0) != (f1 >= 0):
+                            t = f0/(f0-f1)
+                            o.append(p0+(p1-p0)*t)
+                    poly = o
+                if len(poly) >= 3:
+                    q = self._clean(poly)
+                    if q is not None:
+                        out.append(q)
+        return out
 
     def _clip_line(self, C):
         n = self.cam.near
@@ -286,8 +354,10 @@ class Canvas:
             Cc = self._clip_poly(C)
             if Cc is not None and self._visible(Cc):
                 if fid is None:
-                    fid = self.fid; self.fid += 1
-                self._push('fill', Cc, fill, 0, alpha, layer, depth, fid)
+                    for piece in self._tiles(Cc):
+                        self._push('fill', piece, fill, 0, alpha, layer, depth, self.fid); self.fid += 1
+                else:
+                    self._push('fill', Cc, fill, 0, alpha, layer, depth, fid)
         if line:
             closed = np.vstack([C, C[:1]])
             for run in self._clip_line(closed):
@@ -320,7 +390,9 @@ class Canvas:
     # ---- screen-space primitives (frame px; placed on the ray at a chosen depth)
     def spoly(self, XY, fill=None, line=None, w=2.0, alpha=1.0, layer=0, depth=None, sd=None, fid=None):
         sd = sd if sd is not None else self.sd()
-        P = [self.cam.from_px(x, y, sd) for (x, y) in XY]
+        # the screen plane is tilted slightly about the camera's right axis: a fill plane whose
+        # normal ties two world axes (pitch exactly 45 deg) breaks GP's fill triangulation
+        P = [self.cam.from_px(x, y, sd*(1+TILT*(y-540)/1080)) for (x, y) in XY]
         if depth is None:
             depth = 1e12 if layer == 0 else 0.0
         self.poly(P, fill=fill, line=line, w=w, alpha=alpha, layer=layer, depth=depth, fid=fid)
@@ -436,6 +508,9 @@ class Canvas:
         A('material_index', 'INT', 'CURVE').data.foreach_set('value', mi)
         A('fill_id', 'INT', 'CURVE').data.foreach_set('value', fid)
         A('fill_opacity', 'FLOAT', 'CURVE').data.foreach_set('value', fop)
+        # explicit zero vertex and fill colours, so GP mixes nothing into a stroke's material colour
+        A('fill_color', 'FLOAT_COLOR', 'CURVE').data.foreach_set('color', np.zeros(len(items)*4))
+        A('vertex_color', 'FLOAT_COLOR', 'POINT').data.foreach_set('color', np.zeros(npts*4))
         if soft.any():
             A('softness', 'FLOAT', 'CURVE').data.foreach_set('value', soft)
         return ob
@@ -448,7 +523,8 @@ def setup_scene(name, cam, clip_end=None):
     sc.render.resolution_percentage = 100
     sc.view_settings.view_transform = 'Standard'
     sc.display.render_aa = '8'
-    sc.render.image_settings.file_format = 'PNG'
+    sc.render.image_settings.file_format = 'JPEG'
+    sc.render.image_settings.quality = 90
     w = bpy.data.worlds.new(name+'_w'); sc.world = w; w.color = hex2lin('#F4F1EA')[:3]
     cd = bpy.data.cameras.new(name+'_cam')
     cd.lens = cam.focal; cd.sensor_fit = 'HORIZONTAL'; cd.sensor_width = SENSOR_W
