@@ -44,6 +44,8 @@ if not early:
     import late_fix, leader_entry
     late_fix.constrain_head(sc)
     leader_entry.apply(sc)
+    import shutter
+    shutter.seat(sc)
     sc['galleon_leader_entry']=219
     sc['B033 shutter frame']=2964
 sc.frame_set(1)

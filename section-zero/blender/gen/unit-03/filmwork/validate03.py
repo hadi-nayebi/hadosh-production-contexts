@@ -102,7 +102,8 @@ for f in sorted(frames):
     for name in optics:
         if visible(name) and name in ['B033','Flash']:
             delta=s.camera.matrix_world.inverted() @ objects[name].matrix_world
-            check((delta.translation-objects[name].location).length<1e-4,'optics '+name, list(delta.translation))
+            check((delta.translation-objects[name].location-objects[name].delta_location).length<1e-4,"optics "+name, list(delta.translation))
+            if name=="Flash":check(abs(delta.translation.z+2.3)<.001 and abs(delta.to_scale().x-objects[name].scale.x*.5)<.001,"Shutter clearance")
     if 126<=f<=146:
         for g in fades:
             weight=objects[g['control']].get('sz_fade')
