@@ -1,5 +1,14 @@
 """C10: the straight 45-degree descent due west to the 2017 title, checked against
-the nearest surface in view (R4, A6, A11). Run: python3 c10.py [plan|fix]"""
+the nearest surface in view (R4, A6, A11).
+Run: python3 c10.py final     (revision 4, the plan's C10 on the v8 take)
+     python3 c10.py final31   (revision 3.1, for the record)
+     python3 c10.py trials    (revision 4 with one thing changed at a time)
+
+Revision 4 fixes the board notes' problem 13: the pitch is keyed by time, not by
+the segment fraction, so 'final' now runs the pitch the plan states (revision 3.1
+eased it -25 -> -45 over 1:22.5-1:26.5 but this script still eased it over the
+whole segment). The title is the NIPS 2017 style's: 17.28 pt Times Bold, line
+spacing 1.15 em = 7.0 mm, 11.06 em = 67.4 mm wide (board notes, problem 5)."""
 import sys
 import numpy as np
 from common import *
@@ -96,12 +105,17 @@ def hit(o, d, t, deck):
     best = [b for b in best if b > 1e-6]
     return min(best) if best else None
 
-CFG = {'focal': lambda t, u: 24*np.exp(np.log(85/24)*S(u)), 'dend': DEND}
-def pitch_at(u): return -25-20*S(u)            # u = segment fraction
+CFG = {'focal': lambda t, u: 24*np.exp(np.log(85/24)*S(u)), 'dend': DEND, 'pitch': None}
+TITLE_LH_MM, TITLE_W_MM = 7.0, 67.4     # line spacing and width of the title line (NIPS 2017 style)
+def pitch_at(u, t=None):
+    """-25 -> -45 deg: by time when CFG['pitch'] = (t0, t1), else over the segment fraction (revision 3)"""
+    if CFG['pitch'] is not None and t is not None:
+        return -25-20*S((t-CFG['pitch'][0])/(CFG['pitch'][1]-CFG['pitch'][0]))
+    return -25-20*S(u)
 def focal_at(u, t=None): return CFG['focal'](t, u)
 
 def nearest(D, t, u, deck, nv=21, nh=15):
-    o = cam_at(D); th, f = pitch_at(u), focal_at(u, t); best = 1e18
+    o = cam_at(D); th, f = pitch_at(u, t), focal_at(u, t); best = 1e18
     for d in frame_rays(th, 0, f, nv, nh):
         s = hit(o, d, t, deck)
         if s is not None: best = min(best, s)
@@ -232,9 +246,12 @@ if __name__ == '__main__' and mode == 'explore6':
             print(f'thin {tth}, zoom {zw}: arrives {rows[-1,0]:.2f}; title 70 px at {t70:.2f}')
 
 # ---------------- revision 3 as corrected (the plan's C10) ----------------
-FINAL = dict(t0=82.0, thin=84.4, clear=85.0, zoom=(85.0, 88.0), fend=135.0, dend=0.48)
+FINAL31 = dict(t0=82.0, thin=84.4, clear=85.0, zoom=(85.0, 88.0), fend=135.0, dend=0.48, pitch=(82.5, 86.5), lh=7.0, w=110.0)
+FINAL = dict(t0=79.9, thin=82.3, clear=82.9, zoom=(82.7, 85.7), fend=135.0, dend=0.48, pitch=(80.4, 84.4), lh=TITLE_LH_MM, w=TITLE_W_MM)
+NEED = 90.530                   # onset of "Need" on the film clock (v8 take, offset 1.6 s)
 def final_rows():
     F = FINAL
+    CFG['pitch'] = F['pitch']
     CFG['focal'] = lambda t, u: 24*np.exp(np.log(F['fend']/24)*S((t-F['zoom'][0])/(F['zoom'][1]-F['zoom'][0])))
     CFG['dend'] = F['dend']
     deck = Deck(F['thin'], 0.8, t_clear=F['clear'])
@@ -245,7 +262,8 @@ def final_rows():
         T = rows[-1, 0]-F['t0']
     return rows, deck, T
 
-if __name__ == '__main__' and mode == 'final':
+if __name__ == '__main__' and mode in ('final', 'final31'):
+    if mode == 'final31': FINAL.clear(); FINAL.update(FINAL31)
     rows, deck, T = final_rows()
     F = FINAL; t0 = F['t0']; tE = rows[-1, 0]
     print(f'C10 {t0:.2f}-{tE:.2f} ({T:.2f} s); e-folds ln({D0:.0f}/{F["dend"]}) = {np.log(D0/F["dend"]):.2f}')
@@ -272,31 +290,45 @@ if __name__ == '__main__' and mode == 'final':
               f'(break {BX}); film radius then {deck.radius(inbreak_cross[-1][0]):.0f} m')
     print(f' window outer face {when(1.27):.2f}, inner face {when(0.85):.2f}; clear gap at 45 deg '
           f'{(HEAD-SILL-REVEAL)*np.cos(np.radians(45)):.2f} m')
-    k = 7*np.sin(np.radians(45))*1080*F['fend']/20.25/1000
+    k = F['lh']*np.sin(np.radians(45))*1080*F['fend']/20.25/1000
     t70 = rows[np.argmax(k/rows[:, 1] >= 70), 0]
-    print(f' title {k/F["dend"]:.1f} px at {F["dend"]} m and {F["fend"]:.0f} mm; 70 px from {t70:.2f}; '
-          f'width {110*1080*F["fend"]/(20.25*F["dend"]*1000):.0f} px; frame on the page '
+    print(f' title {k/F["dend"]:.1f} px at {F["dend"]} m and {F["fend"]:.0f} mm; 70 px from {t70:.2f} ("Need" at {NEED:.2f}: '
+          f'{"before" if t70 <= NEED else "after"} by {abs(NEED-t70):.2f} s); '
+          f'width {F["w"]*1080*F["fend"]/(20.25*F["dend"]*1000):.0f} px; frame on the page '
           f'{F["dend"]*1000*36/F["fend"]:.0f} x {F["dend"]*1000*20.25/F["fend"]:.0f} mm')
+    # the title's edge speed on screen at 70 px (it grows as the camera closes in)
+    i70 = np.argmax(k/rows[:, 1] >= 70); rr = rows[i70, 2]
+    halfw = F['w']*1080*F['fend']/(20.25*rows[i70, 1]*1000)/2
+    print(f' at 70 px the camera closes at {rr:.2f}/s, so the title\'s ends move {rr*halfw:.0f} px/s (under 300 passes)')
     print(f' old town at the start: {ypx(20, 24):.0f} px below centre')
-    print(f' pitch -25 -> -45 over {T:.2f} s: peak {QPEAK*20/T:.2f} deg/s')
+    print(f' pitch -25 -> -45 over {F["pitch"]}: peak {QPEAK*20/(F["pitch"][1]-F["pitch"][0]):.2f} deg/s')
+    worstT = max((45+pitch_at(0, tt)-tsv(focal_at(0, tt)), tt) for tt in np.arange(t0, tE, 0.02))
+    cen = next(tt for tt in np.arange(t0, tE, 0.02) if ypx(45+pitch_at(0, tt), focal_at(0, tt)) < 5)
+    print(f' the window: worst past title-safe {worstT[0]:.2f} deg at {worstT[1]:.2f} (<= 0 passes); within 5 px of centre from {cen:.2f}')
+    Dw = 1.0*F['fend']/36+1.27       # the 1.0 m window fills the frame at its own distance
+    print(f' the south window fills the frame from {rows[np.argmax(rows[:, 1] <= Dw), 0]:.2f} s')
+    for tt in (84.47, 85.68, 86.28, 87.0, 88.0, 88.77):
+        i = np.argmin(abs(rows[:, 0]-tt)); D = rows[i, 1]; f = focal_at(0, tt)
+        print(f'   t={tt:6.2f}: z {cam_at(D)[2]:8.1f} m, frame at the title {D*36/f:8.2f} m wide (f {f:5.1f} mm)')
     # zoom against the camera's own rate
     zr = lambda t: np.log(F['fend']/24)*dS((t-F['zoom'][0])/(F['zoom'][1]-F['zoom'][0]))/(F['zoom'][1]-F['zoom'][0])
     worst = max(zr(t)-max(np.interp(t, rows[:, 0], rows[:, 2]), np.log(1.15)) for t in np.arange(F['zoom'][0], F['zoom'][1], 0.005))
     print(f' zoom 24 -> {F["fend"]:.0f} mm over {F["zoom"]}: peak {QPEAK*np.log(F["fend"]/24)/(F["zoom"][1]-F["zoom"][0]):.3f}/s; '
           f'worst (zoom - camera rate) {worst:.3f} (<= 0 passes)')
     print(' rate against the title over time:')
-    for tt in np.arange(82.0, tE+0.01, 0.5):
+    for tt in np.arange(t0, tE+0.01, 0.5):
         i = np.argmin(abs(rows[:, 0]-tt)); t, D, r, rn = rows[i]
         print(f'   t={t:6.2f} z={cam_at(D)[2]:9.1f} D={D:10.2f} f={CFG["focal"](t,0):5.1f} rate {r:4.2f} vs nearest {rn:4.2f}')
 
 if __name__ == '__main__' and mode == 'trials':
     # the final set-up with one thing changed at a time (A11 "Trials")
     base_rows, _, _ = final_rows(); t_base = base_rows[-1, 0]
-    for label, change in (('thinning from 84.8 (as first written)', dict(thin=84.8, clear=85.4)),
+    for label, change in (('thinning 0.4 s later', dict(thin=FINAL['thin']+0.4, clear=FINAL['clear']+0.4)),
+                          ('zoom 0.2 s later', dict(zoom=(FINAL['zoom'][0]+0.2, FINAL['zoom'][1]+0.2))),
                           ('85 mm end at 0.30 m', dict(fend=85.0, dend=0.30))):
         keep = dict(FINAL); FINAL.update(change)
         rows, _, _ = final_rows(); F = FINAL
-        k = 7*np.sin(np.radians(45))*1080*F['fend']/20.25/1000
+        k = F['lh']*np.sin(np.radians(45))*1080*F['fend']/20.25/1000
         t70 = rows[np.argmax(k/rows[:, 1] >= 70), 0]
         print(f'{label}: arrives {rows[-1,0]:.2f} ({rows[-1,0]-t_base:+.2f} s against the plan); title 70 px at {t70:.2f}')
         FINAL.clear(); FINAL.update(keep)

@@ -1,0 +1,52 @@
+== R1: C1 frame by frame ==
+300 m at 5.555 s; ln-rate 3-5 s avg 0.805/s
+word velocity min 0.00 m/s (monotone rise: True); max 266 m/s
+0:03.0-0:09.5: line centre within 334 px of centre; outer edge of glyph/bead 379 px at 7.03 s (title-safe 486, frame 540); smallest glyph 71.0 px at 9.50 s
+ t=0.00 h=  22.0 cam=( 1659.3,  22.0) pitch= 0.00 f=35.00 line y=    0px glyph=101.2px bead=116.4px dist=   8.3 m
+ t=1.00 h=  22.0 cam=( 1659.0,  22.0) pitch= 0.00 f=35.00 line y=    0px glyph=104.5px bead=120.2px dist=   8.0 m
+ t=2.00 h=  24.2 cam=( 1659.8,  24.0) pitch= 0.00 f=35.00 line y=   43px glyph=105.4px bead=121.2px dist=   8.8 m
+ t=3.00 h=  40.0 cam=( 1665.5,  39.0) pitch= 0.24 f=35.00 line y=  120px glyph=104.9px bead=120.7px dist=  14.5 m
+ t=4.00 h=  90.9 cam=( 1684.1,  86.8) pitch= 4.50 f=35.00 line y=   82px glyph=103.6px bead=119.1px dist=  33.3 m
+ t=5.00 h= 200.0 cam=( 1723.7, 190.0) pitch=13.48 f=35.01 line y= -185px glyph=104.1px bead=119.7px dist=  73.1 m
+ t=5.56 h= 301.0 cam=( 1761.4, 279.3) pitch=18.63 f=35.97 line y= -252px glyph=104.7px bead=120.5px dist= 111.6 m
+ t=6.00 h= 410.2 cam=( 1805.8, 353.9) pitch=21.83 f=37.94 line y=  -65px glyph= 97.0px bead=111.5px dist= 164.6 m
+ t=6.20 h= 462.8 cam=( 1828.8, 382.1) pitch=22.93 f=39.01 line y=   54px glyph= 91.9px bead=105.7px dist= 195.2 m
+ t=6.60 h= 551.1 cam=( 1871.9, 418.2) pitch=24.38 f=40.91 line y=  254px glyph= 82.8px bead= 95.3px dist= 256.0 m
+ t=7.00 h= 594.9 cam=( 1899.5, 430.8) pitch=24.94 f=41.88 line y=  333px glyph= 77.8px bead= 89.5px dist= 294.6 m
+ t=7.30 h= 600.0 cam=( 1909.0, 432.0) pitch=25.00 f=42.00 line y=  273px glyph= 77.8px bead= 89.5px dist= 301.8 m
+ t=7.60 h= 600.0 cam=( 1916.3, 432.7) pitch=25.00 f=42.00 line y=  241px glyph= 76.8px bead= 88.3px dist= 308.2 m
+ t=8.00 h= 600.0 cam=( 1926.7, 437.4) pitch=24.90 f=42.00 line y=  177px glyph= 76.1px bead= 87.5px dist= 315.6 m
+ t=8.30 h= 600.0 cam=( 1934.5, 442.8) pitch=24.53 f=42.00 line y=  132px glyph= 76.0px bead= 87.4px dist= 320.2 m
+ t=8.40 h= 600.0 cam=( 1937.0, 444.5) pitch=24.32 f=42.00 line y=  121px glyph= 75.9px bead= 87.3px dist= 321.7 m
+ t=8.60 h= 600.0 cam=( 1941.7, 447.4) pitch=23.76 f=42.00 line y=  111px glyph= 75.8px bead= 87.1px dist= 324.7 m
+ t=9.00 h= 600.0 cam=( 1950.0, 450.0) pitch=22.03 f=42.00 line y=  138px glyph= 75.1px bead= 86.4px dist= 330.8 m
+ t=9.50 h= 600.0 cam=( 1973.3, 454.4) pitch=18.79 f=41.17 line y=  172px glyph= 71.0px bead= 81.6px dist= 349.8 m
+pitch peaks: 0->25 9.77 deg/s; 25->0 8.84 deg/s
+C1 zoom 35->42 peak 14.97 %/s
+glyph during the zoom: start 103.6, max 105.5 (+1.83 %), end 76.4
+C1 peak speed / nearest surface in view (word excluded): 1.264/s at 2.53 s (tracking cap 1.4); min speed 0.14 m/s
+
+== C2 ==
+0.7/s held from 9.8 to 12.46 s
+ t=9.0: x= 1950.0 z= 450.0
+ t=9.5: x= 1973.3 z= 454.4
+ t=11.0: x= 2240.3 z= 542.9
+ t=12.0: x= 2572.6 z= 725.8
+ t=13.1: x= 2950.0 z=1000.0
+C2 zoom 42->24 peak 0.583/s; worst (zoom - allowed) = -0.1171 (<= 0 passes)
+
+== R2: Google's end and the far decks ==
+line 4 composition (end, gap and far decks all in frame): 11.73-12.87 s (1.17 s)
+far decks last in frame 12.87 s; Google's end first in frame 11.73 s
+hold 0:13.0-0:16.8: far decks nearest point >= 37.51 deg (half-width 36.87); Google's end <= 28.34 deg
+yaw peaks: out 7.86 deg/s, back 3.81 deg/s
+0:12.9-0:16.8: wall top/base elevation max 20.98 deg (frame 22.87, title-safe 20.79)
+ outside title-safe only right of 572 px (deck end side), max elevation 20.98 deg = 491 px vs 486
+ middle 80% of width = within 768 px of centre
+ t=12.0: y=   0.2 yaw=0.00 end 31.90 deg =  797 px; far 34.98 deg =   896 px (frame edge 960)
+ t=13.1: y=   6.4 yaw=5.77 end 27.73 deg =  673 px; far 38.03 deg =  1001 px (frame edge 960)
+ t=15.5: y=  25.6 yaw=6.50 end 27.60 deg =  669 px; far 38.56 deg =  1021 px (frame edge 960)
+ t=17.0: y=  37.6 yaw=6.49 end 27.04 deg =  653 px; far 38.42 deg =  1015 px (frame edge 960)
+ t=20.5: y=  65.6 yaw=0.00 end 19.26 deg =  447 px; far 31.65 deg =   789 px (frame edge 960)
+ t=35.6: y= 186.4 yaw=0.00 end 13.48 deg =  307 px; far 30.36 deg =   750 px (frame edge 960)
+line 7 drift on screen at 600 m, 24 mm: 17.1 px/s

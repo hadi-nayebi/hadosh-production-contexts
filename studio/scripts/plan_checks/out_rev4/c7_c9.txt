@@ -1,0 +1,43 @@
+climb taper from 72.89 s; top 45700 m
+C7: peak speed / nearest surface in view 0.643/s at 63.90 s
+C8: peak speed / nearest surface in view 0.687/s at 71.13 s
+C9: peak speed / nearest surface in view 0.614/s at 74.10 s
+slowest speed 0.98 m/s at 60.53 s (never zero)
+ t= 60.5 x=    1880 y=  232 z=     255 v=(      0,      1) nearest      441 rate 0.00 pitch  -11.5 f 28.0
+ t= 62.1 x=    1775 y=  172 z=     233 v=(   -169,    -31) nearest      468 rate 0.41 pitch   -8.1 f 30.7
+ t= 64.1 x=    1225 y=   35 z=     181 v=(   -323,     -6) nearest      587 rate 0.55 pitch   -3.0 f 37.8
+ t= 64.6 x=    1069 y=   32 z=     180 v=(   -298,      0) nearest      585 rate 0.51 pitch   -3.0 f 38.0
+ t= 66.1 x=     749 y=   32 z=     281 v=(   -110,    141) nearest      835 rate 0.21 pitch   -3.9 f 35.8
+ t= 67.3 x=     700 y=   32 z=     512 v=(      0,    256) nearest      907 rate 0.28 pitch   -7.1 f 30.4
+ t= 67.6 x=     700 y=   32 z=     591 v=(      0,    251) nearest      900 rate 0.28 pitch   -8.3 f 29.0
+ t= 68.1 x=     700 y=   32 z=     709 v=(      0,    248) nearest      900 rate 0.28 pitch  -10.4 f 27.0
+ t= 69.1 x=     700 y=   32 z=    1006 v=(      0,    352) nearest      899 rate 0.39 pitch  -15.2 f 24.5
+ t= 70.0 x=     700 y=   32 z=    1377 v=(      0,    482) nearest      887 rate 0.54 pitch  -19.3 f 24.0
+ t= 71.1 x=     700 y=   32 z=    2025 v=(      0,    698) nearest     1029 rate 0.68 pitch  -23.1 f 24.0
+ t= 73.1 x=     700 y=   32 z=    5318 v=(      0,   3485) nearest     5282 rate 0.66 pitch  -25.0 f 24.0
+ t= 74.1 x=     903 y=   32 z=   11610 v=(   1164,   9547) nearest    15654 rate 0.61 pitch  -25.0 f 24.0
+ t= 75.1 x=    4875 y=   32 z=   23606 v=(   7148,  13707) nearest    31828 rate 0.49 pitch  -25.0 f 24.0
+ t= 76.1 x=   14902 y=   32 z=   36668 v=(  12355,  11089) nearest    49439 rate 0.34 pitch  -25.0 f 24.0
+ t= 77.1 x=   28013 y=   32 z=   44178 v=(  12956,   3833) nearest    59566 rate 0.23 pitch  -25.0 f 24.0
+ t= 78.7 x=   42983 y=   32 z=   45695 v=(   4443,    -72) nearest    61577 rate 0.07 pitch  -25.0 f 24.0
+ t= 79.6 x=   44523 y=   32 z=   45264 v=(   -439,   -836) nearest    61030 rate 0.02 pitch  -25.0 f 24.0
+ t= 79.9 x=   44300 y=   32 z=   45000 v=(   -900,   -900) nearest    60674 rate 0.02 pitch  -25.0 f 24.0
+ height 600 m at 67.64 s
+ height 1400 m at 70.05 s
+ height 2000 m at 71.07 s
+ height 5300 m at 73.10 s
+ height 10800 m at 74.02 s
+glide peak 325 m/s at 63.90; at 64.1: x 1225, z 181
+east drift peak 13.4 km/s at 76.71; reverses at 79.47
+pitch C6 0->-11.5 (53.9-58.5) 4.69; C7 -11.5->-3 (60.5-64.1) 4.43; C8 -3->-25 (64.6-73.1) 4.85 deg/s
+zoom C7 28->38 peak 14.99 %/s; C8 38->24 peak 0.157/s
+C7 zoom minus allowed (max) -0.0898 (<= 0 passes)
+C8 zoom minus allowed (max) -0.0502 (<= 0 passes)
+K7 at 230 m: break west edge 10.09 deg up vs frame top 8.38; deck west edge 4.34 deg
+K7 at 250 m: break west edge 9.55 deg up vs frame top 8.38; deck west edge 4.10 deg
+K8: camera x 1225 z 181; station 2825 m; stacks 129 px at 37.8 mm; hall 100-130 m = 71-93 px; nearest roofs in frame 506 m
+  hills at x -3000: crest must be below 181 m for the stack tops to stand on the afterglow
+  hills at x -8000: crest must be below 184 m for the stack tops to stand on the afterglow
+K9 coast (x 1.85 km): 46.69 deg down = 509 px below centre
+K9 river mouth: 46.65 deg down = 508 px below centre
+K9 limb dip 6.81 deg = 421 px above centre; frame bottom reaches ground 40.9 km ahead (x 3.6 km); camera x 44.5 km, z 45.3 km; horizon 759 km

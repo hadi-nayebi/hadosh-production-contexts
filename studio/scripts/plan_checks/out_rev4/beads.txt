@@ -1,0 +1,21 @@
+height  600 m: law  14.11 m, rain bead  2.75 m
+height  300 m: law   7.06 m, rain bead  2.75 m
+height  117 m: law   2.75 m, rain bead  2.75 m
+height   45 m: law   1.06 m, rain bead  1.06 m
+height   25 m: law   0.59 m, rain bead  0.59 m
+height   18 m: law   0.42 m, rain bead  0.42 m
+fall 575 m in 1.2 s: cruise 528.5 m/s (17.62 m per frame); last 20 m take 0.074 s
+6 beads/s per shaft: 88.1 m apart at cruise = 5.0 x the per-frame move; 1.67 m apart landing = 2.83 diameters on a 25 m roof
+smear over 1/240 s: 2.20 m = 0.80 x the capped bead (cap 1.8 x: 4.95 m)
+line 3 capsules (glyph-carrying, word size at the base): 14.1 m
+on screen (bead px; size fade opacity) at the key frames:
+  K5 shaft 400 m away, beads near the base                     17.2 px; opacity 0.84
+  K5 shaft 400 m away, landing on a 25 m roof                   3.7 px; opacity 1.00
+  K5 shaft 2.1 km away, base                                    3.3 px; opacity 1.00
+  K7 nearest shaft ~300 m, mid-fall                            13.7 px; opacity 1.00
+  K7 shaft 2 km, base                                           2.1 px; opacity 1.00
+  K8 shaft 600 m, base                                          9.2 px; opacity 1.00
+  K12 shaft 200 m, at the camera height 450 m                  20.5 px; opacity 0.43
+  K13 shaft 150 m, at the camera height 119 m                  34.2 px; opacity 0.00
+  K6 skylight bead at 13.5 m (glyph-carrying answer beads)     83.6 px; opacity 1.00
+thread width 0.35 x the bead diameter, at least 2 px: a 2.75 m bead 2 km away at 28 mm is 2.1 px, its thread 2.0 px

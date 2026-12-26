@@ -1,0 +1,46 @@
+C10 79.90-90.75 (10.85 s); e-folds ln(63640/0.48) = 11.79
+peak rate against the nearest surface in view 1.400/s (cap 1.4)
+ camera at  5000 m at  82.37 (x +4.29 km; in the break: False)
+ camera at  2000 m at  83.36 (x +1.29 km; in the break: False)
+ camera at  1400 m at  83.68 (x +0.69 km; in the break: True)
+ camera at  1000 m at  83.98 (x +0.29 km; in the break: True)
+ camera at   600 m at  84.40 (x -0.11 km; in the break: True)
+ the camera crosses the cliff line (x 1.85 km) at 83.13 s, 2556 m up; deck top then 602.4 m (thinning 82.3-83.1); film cleared within 1400 m of the track
+ at 1,400 m (83.68 s) the film is cleared within 4650 m of the track
+ window outer face 89.56, inner face 89.84; clear gap at 45 deg 0.71 m
+ title 74.2 px at 0.48 m and 135 mm; 70 px from 90.33 ("Need" at 90.53: before by 0.20 s); width 1011 px; frame on the page 128 x 72 mm
+ at 70 px the camera closes at 0.49/s, so the title's ends move 232 px/s (under 300 passes)
+ old town at the start: 466 px below centre
+ pitch -25 -> -45 over (80.4, 84.4): peak 9.38 deg/s
+ the window: worst past title-safe -0.79 deg at 80.40 (<= 0 passes); within 5 px of centre from 84.06
+ the south window fills the frame from 88.48 s
+   t= 84.47: z    552.3 m, frame at the title   366.21 m wide (f  75.7 mm)
+   t= 85.68: z    117.1 m, frame at the title    41.23 m wide (f 135.0 mm)
+   t= 86.28: z     56.3 m, frame at the title    18.31 m wide (f 135.0 mm)
+   t= 87.00: z     27.1 m, frame at the title     7.29 m wide (f 135.0 mm)
+   t= 88.00: z     13.6 m, frame at the title     2.22 m wide (f 135.0 mm)
+   t= 88.77: z     10.2 m, frame at the title     0.94 m wide (f 135.0 mm)
+ zoom 24 -> 135 mm over (82.7, 85.7): peak 1.080/s; worst (zoom - camera rate) -0.116 (<= 0 passes)
+ rate against the title over time:
+   t= 79.90 z=  45007.8 D=  63639.61 f= 24.0 rate 0.00 vs nearest 0.00
+   t= 80.40 z=  41962.2 D=  59332.62 f= 24.0 rate 0.49 vs nearest 0.51
+   t= 80.90 z=  25820.7 D=  36505.01 f= 24.0 rate 1.30 vs nearest 1.40
+   t= 81.40 z=  13782.8 D=  19480.93 f= 24.0 rate 1.20 vs nearest 1.40
+   t= 81.90 z=   7794.0 D=  11011.44 f= 24.0 rate 1.06 vs nearest 1.40
+   t= 82.40 z=   4824.1 D=   6811.33 f= 24.0 rate 0.85 vs nearest 1.40
+   t= 82.90 z=   3173.8 D=   4477.48 f= 24.1 rate 0.88 vs nearest 1.40
+   t= 83.40 z=   1905.5 D=   2683.77 f= 27.9 rate 1.12 vs nearest 1.40
+   t= 83.90 z=   1081.4 D=   1518.36 f= 41.5 rate 1.17 vs nearest 1.40
+   t= 84.40 z=    598.9 D=    836.05 f= 70.5 rate 1.23 vs nearest 1.40
+   t= 84.90 z=    323.4 D=    446.40 f=109.4 rate 1.32 vs nearest 1.40
+   t= 85.40 z=    169.0 D=    228.09 f=133.0 rate 1.37 vs nearest 1.40
+   t= 85.90 z=     89.1 D=    115.01 f=135.0 rate 1.36 vs nearest 1.40
+   t= 86.40 z=     49.4 D=     58.85 f=135.0 rate 1.32 vs nearest 1.40
+   t= 86.90 z=     29.6 D=     30.96 f=135.0 rate 1.25 vs nearest 1.40
+   t= 87.40 z=     19.6 D=     16.72 f=135.0 rate 1.21 vs nearest 1.40
+   t= 87.90 z=     14.3 D=      9.31 f=135.0 rate 1.13 vs nearest 1.40
+   t= 88.40 z=     11.6 D=      5.45 f=135.0 rate 1.01 vs nearest 1.40
+   t= 88.90 z=      9.8 D=      2.97 f=135.0 rate 1.31 vs nearest 1.40
+   t= 89.40 z=      8.8 D=      1.55 f=135.0 rate 1.31 vs nearest 1.40
+   t= 89.90 z=      8.3 D=      0.78 f=135.0 rate 1.31 vs nearest 1.40
+   t= 90.40 z=      8.1 D=      0.49 f=135.0 rate 0.33 vs nearest 0.35

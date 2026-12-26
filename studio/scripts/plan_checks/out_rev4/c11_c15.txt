@@ -1,0 +1,47 @@
+== C11 inside the 2017 office ==
+ rise 0.34 -> 1.00 m above the desk over (91.7, 94.7): 0.48 -> 1.06 m from the page, peak 0.493/s; zoom 135 -> 65 mm peak 0.457/s (0.93 of the rise)
+ pitch -45 -> -4 over 91.7-96.4: cruise 9.76 deg/s; glide 7.7 -> 5.5 m over 94.2-96.8: peak 1.59 m/s
+ the English is inside title-safe and at 70 px or more from 95.7 s (pitch -8.4, 6.29 m, 70 px)
+ drift: peak 0.402 m/s at 103.45; never negative: True
+  English (must-read)                      95.7-97.5: camera 1.00->1.03 m; worst edge past title-safe -63.8 cm (<= 0 passes); drift <= 21 px/s
+  German/French (recognition)              95.7-96.8: camera 1.00->1.01 m; worst edge past title-safe -52.7 cm (<= 0 passes); drift <= 19 px/s
+  next-word sentence and "cup"             98.1-100.6: camera 1.06->1.55 m; worst edge past title-safe -27.1 cm (<= 0 passes); drift <= 189 px/s
+  diagram (line 31)                        102.5-105.5: camera 2.17->3.19 m; worst edge past title-safe -32.9 cm (<= 0 passes); drift <= 253 px/s
+  callout sentence, arcs, "cup" (line 32)  106.1-110.8: camera 3.32->3.86 m; worst edge past title-safe -3.1 cm (<= 0 passes); drift <= 126 px/s
+   t=98.1: camera 1.06 m from the south wall, 0.060 m/s = 38 px/s; frame -0.46-2.58 m
+   t=100.6: camera 1.55 m from the south wall, 0.300 m/s = 189 px/s; frame 0.03-3.07 m
+   t=103.6: camera 2.60 m from the south wall, 0.400 m/s = 252 px/s; frame 1.08-4.12 m
+   t=106.1: camera 3.32 m from the south wall, 0.200 m/s = 126 px/s; frame 1.80-4.84 m
+   t=109.7: camera 3.72 m from the south wall, 0.120 m/s = 76 px/s; frame 2.20-5.24 m
+   t=110.4: camera 3.81 m from the south wall, 0.125 m/s = 79 px/s; frame 2.28-5.33 m
+   t=112.7: camera 4.00 m from the south wall, 0.000 m/s = 0 px/s; frame 2.48-5.52 m
+
+== C12-C13: the pull-back from the north east window ==
+ inside: 2.5 m to the inner face from 112.7; through the 0.3 m reveal 114.5-115.5 at <= 0.3 m/s (0.45 m head clearance: 0.3/0.45 = 0.67/s, cap 0.7)
+ inside, backing 2.5 m over 112.7-114.5 (average 1.39 m/s, peak about 2.4 m/s) with the north wall 3.7 m away in frame: 0.65/s (cap 0.7)
+ outside from 115.5: ease from 119.37; peak rate against the nearest surface in view 1.351/s at 120.43 s (tracking cap 1.4: the window is the centred subject); peak speed 674 m/s; pitch rate peak 6.75 deg/s
+ zoom 65 -> 28 (115.5-118.5): peak 0.526/s; zoom minus the pull-back rate (max) -0.118 (<= 0 passes)
+ the window: worst past title-safe -2.02 deg; the seed (from line 35, 2:00.41, until it reaches 600 m): worst past title-safe -0.68 deg (<= 0 passes)
+ the seed cloud is first wholly in frame (its top 3 deg inside the frame top) at 120.22 s
+ the seed reaches the deck height (600 m) when the camera is 1408 m out, at 124.36 s
+   t=114.07: inside the office / in the reveal
+   t=116.27:     0.5 m from the window (x  -699.5, z   8.7), pitch   -4.0, 59.3 mm, window   221 px, seed (z     9)  1596 px from centre;      1 m/s
+   t=116.84:     0.9 m from the window (x  -699.1, z   8.7), pitch   -4.0, 46.3 mm, window   173 px, seed (z     9)  1247 px from centre;      1 m/s
+   t=118.00:     3.4 m from the window (x  -696.6, z   8.7), pitch   -4.0, 28.8 mm, window   107 px, seed (z    10)   776 px from centre;      4 m/s
+   t=119.56:    18.6 m from the window (x  -681.4, z   9.4), pitch   -4.0, 28.0 mm, window    44 px, seed (z    16)   690 px from centre;     21 m/s
+   t=120.41:    47.3 m from the window (x  -652.7, z  23.4), pitch   -6.3, 28.0 mm, window  -290 px, seed (z    29)   331 px from centre;     66 m/s
+   t=121.00:    89.3 m from the window (x  -610.7, z  50.3), pitch  -10.1, 28.0 mm, window  -396 px, seed (z    46)   196 px from centre;    104 m/s
+   t=122.00:   246.1 m from the window (x  -453.9, z 123.4), pitch  -13.0, 28.0 mm, window  -317 px, seed (z   112)   273 px from centre;    260 m/s
+   t=123.00:   592.4 m from the window (x  -107.6, z 284.9), pitch  -12.9, 28.0 mm, window  -319 px, seed (z   257)   271 px from centre;    515 m/s
+   t=123.92:  1114.5 m from the window (x   414.5, z 449.9), pitch  -12.1, 28.0 mm, window  -250 px, seed (z   477)   358 px from centre;    652 m/s
+   t=124.56:  1543.2 m from the window (x   843.2, z 450.0), pitch  -10.9, 28.0 mm, window  -132 px, seed (z   600)   441 px from centre;    662 m/s
+   t=125.50:  2080.9 m from the window (x  1380.9, z 450.0), pitch   -9.0, 28.0 mm, window   -76 px, seed (z   600)   349 px from centre;    441 m/s
+   t=126.10:  2283.2 m from the window (x  1583.2, z 450.0), pitch   -8.3, 28.0 mm, window   -69 px, seed (z   600)   319 px from centre;    236 m/s
+   t=127.00:  2399.4 m from the window (x  1699.4, z 450.0), pitch   -8.0, 28.0 mm, window   -63 px, seed (z   600)   306 px from centre;     72 m/s
+
+== C14-C15 ==
+ C14 descent 450 -> 22 m with the face 17 m away: 5.76 s before eases; planned 7.8 s ((126.5, 134.3))
+ C14 pitch -8 -> 0 (126.5, 133.2): 2.24 deg/s; zoom 28 -> 35 (127.2, 130.2): 14.97 %/s; push 17 -> 8 m (136.5, 138.7): peak 0.64/s
+ line 39 text: 70 px from 12 m, reached at 137.56; 105 px at 8 m; read 137.56-139.66 (2.10 s for 7 words)
+ C15 22 -> 300 m with the word from 139.66: 2.61 e-folds in 3.0 s = 0.87/s average; 300 m at 142.66 (line 40 ends 142.39); fade 144.4-145.4
+ line 38 at 17 m and 35 mm: frame 17.49 m wide, 109.8 px/m; seated figures (seat to head about 0.9 m) 99 px, standing 1.7 m 187 px

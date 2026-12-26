@@ -112,7 +112,7 @@ def camy(t):
     if t < TD0: return 0.0
     if t <= TD1: return float(np.interp(t, _tt, _yy))
     return _yy[-1]+DRIFT*(t-TD1)
-Y_DEG, Y0, Y1, YB0, YB1 = 6.5, 11.95, 13.5, 17.0, 20.5
+Y_DEG, Y0, Y1, YB0, YB1 = 6.5, 11.95, 13.5, 16.8, 20.0   # revision 4: the turn back runs with C3's push-in
 def yaw(t):
     if t < YB0: return ease(t, Y0, Y1, 0, Y_DEG) if t >= Y0 else 0.0
     return ease(t, YB0, YB1, Y_DEG, 0)
@@ -210,14 +210,14 @@ if __name__ == '__main__':
     print(f'line 4 composition (end, gap and far decks all in frame): {min(comp):.2f}-{max(comp):.2f} s ({len(comp)/FPS:.2f} s)')
     print(f'far decks last in frame {max(far_in):.2f} s; Google\'s end first in frame {min(end_in):.2f} s')
     fmin, gmax = 99, -99
-    for k in range(int(12.97*FPS)+1, int(17.0*FPS)+1):
+    for k in range(int(12.97*FPS)+1, int(16.8*FPS)+1):
         t = k/FPS; fmin = min(fmin, az(FAR, t)[0]); gmax = max(gmax, az(END, t)[0])
-    print(f'hold 0:13.0-0:17.0: far decks nearest point >= {fmin:.2f} deg (half-width {halfh(24):.2f}); '
+    print(f'hold 0:13.0-0:16.8: far decks nearest point >= {fmin:.2f} deg (half-width {halfh(24):.2f}); '
           f'Google\'s end <= {gmax:.2f} deg')
     print(f'yaw peaks: out {QPEAK*Y_DEG/(Y1-Y0):.2f} deg/s, back {QPEAK*Y_DEG/(YB1-YB0):.2f} deg/s')
     # the wall: base and top across the frame during the hold, 13.1-17.0
     worst_top = 0; outside = []
-    for k in range(int(13.1*FPS), int(17.0*FPS)+1):
+    for k in range(int(12.9*FPS), int(16.8*FPS)+1):     # revision 4: the shrink starts at 0:12.95
         t = k/FPS
         for y in np.linspace(-3000, 450, 300):
             a, fwd = az((FACE, y), t)
@@ -225,7 +225,7 @@ if __name__ == '__main__':
             e = np.degrees(np.arctan(400/fwd))
             worst_top = max(worst_top, e)
             if e > tsv(24): outside.append((t, a, xpx(a, 24), e))
-    print(f'wall top/base elevation max {worst_top:.2f} deg (frame {halfv(24):.2f}, title-safe {tsv(24):.2f})')
+    print(f'0:12.9-0:16.8: wall top/base elevation max {worst_top:.2f} deg (frame {halfv(24):.2f}, title-safe {tsv(24):.2f})')
     if outside:
         xs = [o[2] for o in outside]
         print(f' outside title-safe only right of {min(xs):.0f} px (deck end side), max elevation '
