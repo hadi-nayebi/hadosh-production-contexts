@@ -1,0 +1,266 @@
+{
+  "frames": 3236,
+  "assets": "sources/fleet05.blend",
+  "sha256": "71ec7973f15f6bb3110f40d963e7e7e4baad2f2db1f845c705e495b12c76f835",
+  "origin": [
+    3.7927,
+    2.2242,
+    1.027
+  ],
+  "direction": [
+    -1,
+    -1,
+    1
+  ],
+  "distance": 1.023,
+  "fleet": [
+    "canoe",
+    "kayak",
+    "longship",
+    "coracle",
+    "runabout",
+    "speedboat",
+    "galleon",
+    "yacht",
+    "hovercraft",
+    "houseboat",
+    "cutter",
+    "carrack",
+    "trireme"
+  ],
+  "photos": {
+    "B033": "B033-exposure-v2.png",
+    "B040": "B040-exposure-v5.png"
+  },
+  "grids": {
+    "events": [
+      {
+        "name": "first map",
+        "hub": "local",
+        "window": [
+          186,
+          879
+        ],
+        "scale": 1.0,
+        "z_axis": false,
+        "reason": "Size and history, then the speed axis"
+      },
+      {
+        "name": "shared direction",
+        "hub": "distant",
+        "window": [
+          880,
+          1743
+        ],
+        "scale": 0.3,
+        "z_axis": true,
+        "reason": "Follow the arrows back to their origin"
+      },
+      {
+        "name": "bend",
+        "hub": "local",
+        "window": [
+          1744,
+          2224
+        ],
+        "scale": 0.425,
+        "z_axis": true,
+        "reason": "The bend at the local origin"
+      },
+      {
+        "name": "common part",
+        "hub": "distant",
+        "window": [
+          2225,
+          2971
+        ],
+        "scale": 0.3,
+        "z_axis": true,
+        "reason": "The long part shared by all boats"
+      },
+      {
+        "name": "landed map",
+        "hub": "local",
+        "window": [
+          2972,
+          3236
+        ],
+        "scale": 1.0,
+        "z_axis": false,
+        "reason": "Return to the local map"
+      }
+    ],
+    "open": 54,
+    "exit": 24,
+    "level": 1.0,
+    "early": {
+      "window": [
+        186,
+        879
+      ],
+      "pattern": [
+        20,
+        16,
+        8
+      ],
+      "pixels": 1.8,
+      "spans": [
+        1.65,
+        1.0,
+        1.15
+      ]
+    },
+    "straight": {
+      "keys": [
+        1680,
+        1742,
+        1790,
+        1850
+      ],
+      "pattern": [
+        50,
+        41,
+        0
+      ],
+      "radius": 0.00024,
+      "alpha": 0.55
+    },
+    "landed": {
+      "keys": [
+        3075,
+        3136
+      ],
+      "pattern": [
+        20,
+        16,
+        8
+      ],
+      "span": 1.5,
+      "pixels": 1.8,
+      "alpha": 0.9
+    },
+    "composite": true
+  },
+  "straighten": [
+    1992,
+    2087
+  ],
+  "bend": [
+    1742,
+    1788
+  ],
+  "shimmer": [
+    1410,
+    1550
+  ],
+  "mean": [
+    2368,
+    2426
+  ],
+  "return_move": [
+    2972,
+    3236
+  ],
+  "guide_tags": {
+    "speedboat": [
+      [
+        201,
+        [
+          0.045,
+          -0.042,
+          0.006
+        ]
+      ],
+      [
+        282,
+        [
+          0.052,
+          -0.041,
+          0.008
+        ]
+      ],
+      [
+        362,
+        [
+          0.061,
+          -0.024,
+          0.015
+        ]
+      ],
+      [
+        427,
+        [
+          0.061,
+          -0.023,
+          0.016
+        ]
+      ],
+      [
+        486,
+        [
+          0.055,
+          -0.013,
+          0.046
+        ]
+      ],
+      [
+        544,
+        [
+          0.054,
+          -0.013,
+          0.049
+        ]
+      ]
+    ],
+    "houseboat": [
+      [
+        201,
+        [
+          -0.024,
+          -0.041,
+          0.002
+        ]
+      ],
+      [
+        282,
+        [
+          -0.029,
+          -0.041,
+          0.002
+        ]
+      ],
+      [
+        362,
+        [
+          -0.045,
+          -0.027,
+          -0.012
+        ]
+      ],
+      [
+        427,
+        [
+          -0.045,
+          -0.026,
+          -0.013
+        ]
+      ],
+      [
+        501,
+        [
+          -0.044,
+          -0.02,
+          -0.033
+        ]
+      ],
+      [
+        544,
+        [
+          -0.043,
+          -0.018,
+          -0.038
+        ]
+      ]
+    ]
+  }
+}
