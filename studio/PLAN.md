@@ -17,7 +17,7 @@ Rules we take:
 Test frame 1920x1080: Workbench 1.1 s, Cycles (CPU, 16 samples, denoised) 9.1 s, Eevee 67.7 s (software OpenGL). So:
 - boards, animatic and layout/previz render in Workbench (seconds per pass);
 - final frames render in Cycles CPU with low samples and denoising, not Eevee;
-- a real test shot is measured in stage 5 and the render schedule is set from it (budget: 4,326 frames at 30 fps).
+- a real test shot is measured in stage 5 and the render schedule is set from it (budget: about 4,440 frames at 30 fps for 2:28, provisional until the v8 take is timed).
 
 ## Stages
 | # | Stage | Made by | Output | Locked when |
