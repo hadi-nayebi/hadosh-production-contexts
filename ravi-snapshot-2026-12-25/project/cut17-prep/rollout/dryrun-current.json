@@ -1,0 +1,246 @@
+{
+ "inputs": "inputs-rollout-dryrun.json",
+ "units": [
+  {
+   "number": 1,
+   "frames": 1356,
+   "files": {
+    "video": {
+     "path": "cut14-build/out/Direction-01-FINAL.mp4",
+     "bytes": 12118066,
+     "sha256": "bc38f8276c471d306b851ed431fee390a871ecd8278346ad566b70eaa0c2dce7",
+     "width": 1280,
+     "height": 720,
+     "fps": "30/1",
+     "packets": 1356,
+     "audio": [
+      {
+       "rate": "48000",
+       "ch": 2
+      }
+     ]
+    }
+   }
+  },
+  {
+   "number": 2,
+   "frames": 2748,
+   "files": {
+    "video": {
+     "path": "cut16-build/out/Unit-02-FINAL-video.mp4",
+     "bytes": 15435747,
+     "sha256": "881269db49f378a1526205cb1f4d730491f736cf53a9862fcafe296271a2f07f",
+     "width": 1280,
+     "height": 720,
+     "fps": "30/1",
+     "packets": 2748,
+     "audio": []
+    }
+   }
+  },
+  {
+   "number": 3,
+   "frames": 4084,
+   "files": {
+    "video": {
+     "path": "unit3-ravi-v3/deliver/Unit-03-Ravi-v5.mp4",
+     "bytes": 24470435,
+     "sha256": "ffb2ba578f082a3f7a96c836d9c013cbc0154e9edbb67990f684b96585f3cd81",
+     "width": 1280,
+     "height": 720,
+     "fps": "30/1",
+     "packets": 4084,
+     "audio": [
+      {
+       "rate": "48000",
+       "ch": 2
+      }
+     ]
+    },
+    "mix": {
+     "path": "unit3-ravi-v2/work/audio/u3-v2.wav",
+     "bytes": 39206444,
+     "sha256": "0afb0d8dc6b02cbfb77c00f7d345384c54d47c7298df3bf2c34a4ec98e3c58a1",
+     "rate": 48000,
+     "channels": 2,
+     "bits": 24,
+     "samples": 6534400
+    },
+    "bed": {
+     "path": "unit3-ravi-v2/work/audio/u3-v2-music-bed.wav",
+     "bytes": 39206444,
+     "sha256": "0a4313cdd7ff2b2c5df186ebe24c2fa6088fb648585f940a9a562cdbce8e091f",
+     "rate": 48000,
+     "channels": 2,
+     "bits": 24,
+     "samples": 6534400
+    },
+    "scene_src": {
+     "path": "unit3-ravi-v3/work/project/opening/Picture-03-Ravi-v5.blend",
+     "bytes": 2644188,
+     "sha256": "a6360cc214aa9b9406e29db4130517bd5d4474539e300802c83dbb35546bfd47"
+    },
+    "effects": {
+     "path": "unit3-ravi-v2/work/audio/shutter-x0346.wav",
+     "bytes": 669960,
+     "sha256": "567143126c74a081b001b3828adb8349efd42b0845afe9f10d7839237d475168",
+     "rate": 48000,
+     "channels": 2,
+     "bits": 64,
+     "samples": 41867,
+     "ends_at_sample": 4787510
+    }
+   },
+   "plan_frames": 4084
+  },
+  {
+   "number": 4,
+   "frames": 1962,
+   "files": {
+    "video": {
+     "path": "unit4-ravi-v2/deliver/Unit-04-Ravi-v3.mp4",
+     "bytes": 14976019,
+     "sha256": "8774e1c8aa503224867426fafb296f0b5efa96d102d69a76d1cf86370e8267ea",
+     "width": 1280,
+     "height": 720,
+     "fps": "30/1",
+     "packets": 1962,
+     "audio": [
+      {
+       "rate": "48000",
+       "ch": 2
+      }
+     ]
+    },
+    "mix": {
+     "path": "unit4-ravi-v2/work/audio/u4-v2-mix.wav",
+     "bytes": 25113688,
+     "sha256": "437a89ff916976ec354731d651dee7525dbfcbd8a12fbf9f0ebf38e8941dd417",
+     "rate": 48000,
+     "channels": 2,
+     "bits": 32,
+     "samples": 3139200
+    },
+    "bed": {
+     "path": "clean-music/units/u4-clean-bed.wav",
+     "bytes": 18835244,
+     "sha256": "d3eb9492d1d1f2a75e758d1f7424474eadc4b53e6edb798e29e85ad4e4504bcf",
+     "rate": 48000,
+     "channels": 2,
+     "bits": 24,
+     "samples": 3139200
+    },
+    "scene_src": {
+     "path": "unit4-ravi-v2/work/project/opening/Picture-04-Ravi-v3.blend",
+     "bytes": 1774791,
+     "sha256": "e6ecc3aafe98557c0d0aa69472a14cc98b487729cd687cd3354fb0f38dc24901"
+    },
+    "effects": {
+     "path": "unit4-ravi-v2/work/audio/u4-v2-effects.wav",
+     "bytes": 18835244,
+     "sha256": "75d4215321e9025d12e9aea1a960aee37d3a541d906c49d9124ff580e8e8d07c",
+     "rate": 48000,
+     "channels": 2,
+     "bits": 24,
+     "samples": 3139200
+    }
+   },
+   "plan_frames": 1962
+  },
+  {
+   "number": 5,
+   "frames": 3095,
+   "files": {
+    "video": {
+     "path": "unit5-ravi-v2/deliver/Unit-05-Ravi-v3.mp4",
+     "bytes": 17955203,
+     "sha256": "7ab820c7040e05b5f16e0eb751384a48b2ada78ca1e502a5838c402f816fccd1",
+     "width": 1280,
+     "height": 720,
+     "fps": "30/1",
+     "packets": 3095,
+     "audio": [
+      {
+       "rate": "48000",
+       "ch": 2
+      }
+     ]
+    },
+    "mix": {
+     "path": "unit5-ravi-v2/work/audio/u5-v2-mix.wav",
+     "bytes": 39616088,
+     "sha256": "ae21e1274560b8d31e5286fb72386f87876185b43eefcd718df6608c43c314a9",
+     "rate": 48000,
+     "channels": 2,
+     "bits": 32,
+     "samples": 4952000
+    },
+    "bed": {
+     "path": "clean-music/units/u5-clean-bed.wav",
+     "bytes": 29712044,
+     "sha256": "771f99d0fc7a3f4de2cda82e258fbd2c9fea12fd66415bbb16fe6521fda827ad",
+     "rate": 48000,
+     "channels": 2,
+     "bits": 24,
+     "samples": 4952000
+    },
+    "scene_src": {
+     "path": "unit5-ravi-v2/project/Direction-05-Ravi-v3.blend",
+     "bytes": 27077004,
+     "sha256": "52e83fc5d6bed40705019a416ce802b4c1f9b761ab8482b9b9cb388454a3f970"
+    }
+   },
+   "plan_frames": 3095
+  },
+  {
+   "number": 6,
+   "frames": 2346,
+   "files": {
+    "video": {
+     "path": "unit6-ravi-v2/deliver/Unit-06-Ravi-v2.mp4",
+     "bytes": 12389241,
+     "sha256": "227834cda7fadf751d9799fd55afc50d7a5f75dd9bd6bb268710c02141d75af6",
+     "width": 1280,
+     "height": 720,
+     "fps": "30/1",
+     "packets": 2346,
+     "audio": [
+      {
+       "rate": "48000",
+       "ch": 2
+      }
+     ]
+    },
+    "mix": {
+     "path": "unit6-ravi-v2/work/audio/u6-v2-mix.wav",
+     "bytes": 30028888,
+     "sha256": "9cd47832a22b1987da0682a7cedb95f61422c4615e173b10197127751327b5d0",
+     "rate": 48000,
+     "channels": 2,
+     "bits": 32,
+     "samples": 3753600
+    },
+    "bed": {
+     "path": "clean-music/units/u6-clean-bed.wav",
+     "bytes": 22521644,
+     "sha256": "d085a0979dd16b813c72b92357cae23b6be375497b925f2fe76e9d38ef775b71",
+     "rate": 48000,
+     "channels": 2,
+     "bits": 24,
+     "samples": 3753600
+    },
+    "scene_src": {
+     "path": "unit6-ravi-v2/work/project/unit-06/Direction-06-Ravi-v2.blend",
+     "bytes": 8812996,
+     "sha256": "002c603ccfb60e188097b5e8ea11f4b6d79db6a7ecddfcf0be45898df81ec3f6"
+    }
+   },
+   "plan_frames": 2346
+  }
+ ],
+ "fails": [],
+ "pending": [],
+ "film_frames": 15591,
+ "film_seconds": 519.7,
+ "result": "PASS"
+}

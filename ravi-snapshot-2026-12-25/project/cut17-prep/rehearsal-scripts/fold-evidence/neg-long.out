@@ -1,0 +1,4 @@
+=== Cut 17 run 2026-12-23 13:37:12 UTC  inputs=/home/hatch/workspace/projects/section-zero-blender/cut17-prep/inputs-rehearsal-u6v1-frozen.json  u6=B --final --qa
+Unit 6 is a real unit: its own mix/bed used, --u6 ignored
+u6_music = own 
+assemble gate: FAIL music-free end 1.0 s (> 0.5 s fade allowance) | frames 15547 | music-free end 1.0 s

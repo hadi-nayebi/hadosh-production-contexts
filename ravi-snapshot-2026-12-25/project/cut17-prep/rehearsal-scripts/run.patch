@@ -1,0 +1,16 @@
+28c28,32
+< if u6 == 'B':
+---
+> u6u = next(u for u in cfg['units'] if u['number'] == 6)
+> if not u6u.get('cut16_region'):
+>     cfg['u6_music'] = 'own'; cfg.pop('u6_clean_p_sample', None)   # real Unit 6 v1: its own mix/bed, built with the music option
+>     print('Unit 6 is a real unit: its own mix/bed used, --u6 ignored')
+> elif u6 == 'B':
+42c46
+<   t=$(date +%s); "$PY" assemble_cut17.py "$EFF" "$OUT" $QA > "$OUT/assemble.log"
+---
+>   t=$(date +%s); "$PY" assemble_cut17_u6own.py "$EFF" "$OUT" $QA > "$OUT/assemble.log"
+68c72
+<   t=$(date +%s); "$PY" cut17_steps.py "$EFF" "$OUT" "$s" $FINAL
+---
+>   t=$(date +%s); "$PY" cut17_steps_u6own.py "$EFF" "$OUT" "$s" $FINAL

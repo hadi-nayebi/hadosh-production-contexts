@@ -1,0 +1,27 @@
+{
+ "unit": "u2",
+ "script": "unit2-build/compare_gen_fix1.py",
+ "script_sha256": "53d64e5fb9040627124b1c284a54c8fe7b4151ba0c811082a146142465563fb3",
+ "dump_dir": "unit2-build/dump",
+ "gen_label": "gen",
+ "ref_label": "fix1",
+ "ref_source_sha256": "c4b010e9f017fc9079c18d8abdc0609f1ec9ce26eaf5ba61e5057a8ea78500ce",
+ "ref_files_sha256": {
+  "fix1.ch.f32": "5c54102f4ce3a6d53465b0ffef8e1c627fd7885c11af88945fd9899107dd2753",
+  "fix1.col.f32": "5b537559fcdd757c5a2ff7d72651998be1e3ed431499d62a2ee0315de9d5426b",
+  "fix1.json": "0ec6f737b5608e24d26ddf2302ebcf1f835ab159e17b00efc1d8b05de48bf631",
+  "fix1.mw.f32": "81a8b10e31203ed2f6f7e90cb592ed33a46350feed90ffb5fc4bcf29824d9307",
+  "fix1.pres.u8": "43c3ae6a7933c297ba1cd66bedf784b137bdeea89fb5a9cdf094b1db79eb9002"
+ },
+ "args": [
+  "{dump_dir}",
+  "--gen",
+  "{gen}",
+  "--ref",
+  "{ref}",
+  "--out",
+  "{out}"
+ ],
+ "proof_job": "U2-COMPARE",
+ "note": "Unit 2 GEN every-frame compare pin (KIT-BUILD-NO-CI-GATE-3, Dec 25 2026). Reference = FIX1 dump (blend c4b010e9.., the footage Unit 2 GEN reuses). GEN dump unit2-build/dump/gen.* must be of the chunk blend (Picture-02-GEN.blend c3958317..). Re-pin only by a reviewed job."
+}

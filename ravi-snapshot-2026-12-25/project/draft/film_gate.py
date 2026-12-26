@@ -1,0 +1,628 @@
+#!/usr/bin/env python3
+"""Film gate, moved from BEFORE Blender to DELIVERY (KIT-BUILD-NO-CI-GATE, Hadi's yes 21:19 Dec 25).
+
+Hadi: "Blender never waits on code tests." Before this change the draft launchers ran kit/ci.py --require
+before any Blender call, so any kit edit kept Blender idle until a ~35 min CI rerun, while CI found 0 film
+defects in Unit 3 (U1-VS-U3-TIMELINE). Now:
+
+  draft  UNIT CHUNK        called by draft/render_chunk.sh after the slot lock, before prep, and first in the
+  still  UNIT CHUNK        command draft/chunk_stills.py prints. ALWAYS admits (exit 0). It only LOGS the
+                           code-test state (ci-last.json verdict and time, read in milliseconds; nothing
+                           re-hashed or re-run) as information.
+
+  record UNIT CHUNK draft-frames | record UNIT CHUNK every-frame-compare
+                           the two REQUIRED film checks take NO command (KIT-BUILD-NO-CI-GATE-3): film_gate builds
+                           draft-frames from the chunk manifest and runs every-frame-compare from the per-unit pin
+                           draft/<unit>/compare.json after judging the dumps itself (GEN dump of THIS chunk's blend,
+                           pinned reference, both covering the chunk's frames); PASS needs rc 0 AND the compare's own
+                           fresh proof saying PASS. A command given for a required check is refused.
+  record UNIT CHUNK NAME -- CMD...
+                           any EXTRA film check (unit-gate, screen-floors, ...) keeps a caller command; its FAIL
+                           refuses delivery. Every record is written beside the draft in
+                           draft/<unit>/<chunk>/film-checks.json, bound to the chunk's current manifest (blend SHA-256
+                           and the manifest file's own SHA-256). Exit = the check's exit code (0 PASS).
+
+  deliver REPORT.json DEST the ONE refusal: copies an assembled draft (assemble_draft.py output, found through its
+                           <out>.report.json) to DEST only if every chunk in it has every REQUIRED film check
+                           recorded PASS against its CURRENT manifest and no recorded film check FAILED. Otherwise
+                           exit 4, refused by name, nothing copied. Every report is bound to its MP4 by out_sha256
+                           (deliver judges the exact bytes it copies). A joined film stores absolute part paths with
+                           their SHA-256 and recurses into each part's report; a part with no draft report is admitted
+                           only when its SHA-256 is a recorded locked deliverable (draft/locked-parts.json).
+                           REQUIRED checks count only when they are film_gate's own run on the chunk as it stands at
+                           delivery (required_problem: rebuilt argv, pin + script SHA-256, blend binding, proof).
+
+Every decision is appended to draft/film-gate-log.jsonl. No bypass flag or environment override.
+Exit codes: 0 admit/pass, 4 refused/usage (render_chunk.sh exits 4 = "film gate refused"), else the check's rc.
+Root = this file's own project (parent of draft/), never a live path from the environment.
+"""
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+import sys
+import time
+
+PROJECT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DRAFT = os.path.join(PROJECT, 'draft')
+CI_LAST = os.path.join(PROJECT, 'kit', 'ci-last.json')
+LOG = os.path.join(DRAFT, 'film-gate-log.jsonl')
+CHECKS_FILE = 'film-checks.json'
+MANIFEST = 'manifest.json'
+REFUSED = 4
+ENTRIES = ('draft', 'still')
+# Film checks every delivered chunk must carry, recorded PASS on its current manifest. Any OTHER recorded film
+# check that FAILED also refuses. render_chunk.sh records draft-frames; the GEN/daily job records the compare.
+REQUIRED = ('draft-frames', 'every-frame-compare')
+NAME_OK = set('abcdefghijklmnopqrstuvwxyz0123456789-')
+# Earlier parts Hadi already locked, admitted inside a joined draft WITHOUT a draft report only when their bytes match
+# (KIT-BUILD-NO-CI-GATE-2): {"parts": [{"name":..., "sha256":..., "locked":..., "path":...}]}. Never admitted by path.
+LOCKED_PARTS = os.path.join(DRAFT, 'locked-parts.json')
+PYTHONS = ('python3', 'python')
+# ---- REQUIRED checks take NO caller-supplied command (KIT-BUILD-NO-CI-GATE-3, redesign after two rejected rounds).
+# Root cause of rounds 1-2: delivery trusted a command line as evidence (`-- true`, then `--help`, `--root elsewhere`,
+# `--selftest`, `--ref fix1 --gen fix1`, `compare_extras2.py` all recorded PASS without judging the chunk). Now
+# film_gate itself builds each required check from data it owns:
+#   draft-frames         `draft_core.py check` built from the chunk manifest (unit, chunk, step, percent, samples,
+#                        blend) + the unit's chunk table length; delivery rebuilds it and requires the exact argv.
+#   every-frame-compare  the per-unit pin draft/<unit>/compare.json (script + its SHA-256, dump folder, GEN/reference
+#                        labels, reference header + file SHA-256s, args template). film_gate checks the dumps ITSELF
+#                        (GEN header source SHA-256 == chunk manifest blend_sha256, reference == pin, both cover the
+#                        chunk's frames, no dump file changes during the run), runs the pinned script with its own
+#                        fresh --out path, and counts PASS only when rc 0 AND that proof says PASS for the chunk range.
+PIN = 'compare.json'
+PIN_KEYS = {'unit', 'script', 'script_sha256', 'dump_dir', 'gen_label', 'ref_label', 'ref_source_sha256',
+            'ref_files_sha256', 'args', 'proof_job', 'note'}
+PIN_OPTIONAL = {'note'}
+PIN_FLAGS = ('--gen', '--ref', '--out')                 # the only literal options a pinned args template may hold
+PIN_PLACEHOLDERS = ('{dump_dir}', '{gen}', '{ref}', '{out}')
+LABEL_OK = NAME_OK | set('_')
+COMPARE_PREFIX, COMPARE_SUFFIX = 'compare_gen_', '.py'  # a unit's GEN compare: unit<N>-build/compare_gen_*.py
+PROOF = 'compare-proof.json'
+MANIFEST_KEYS = {'unit', 'chunk', 'start', 'end', 'percent', 'step', 'samples', 'blend', 'blend_sha256', 'inputs'}
+
+
+def safe_name(x):
+    """Unit/chunk names are path parts: lowercase letters, digits, dashes only, never empty or starting with '-'."""
+    return isinstance(x, str) and x != '' and not (set(x) - NAME_OK) and not x.startswith('-')
+
+
+def _is_sha(x):
+    return isinstance(x, str) and len(x) == 64 and not (set(x) - set('0123456789abcdef'))
+
+
+def _project_file(arg):
+    """Real path of a script argument inside this project, or None (outside, missing, symlink, not a file)."""
+    if not isinstance(arg, str) or not arg:
+        return None
+    p = arg if os.path.isabs(arg) else os.path.join(PROJECT, arg)
+    if os.path.islink(p) or not os.path.isfile(p):
+        return None
+    r = os.path.realpath(p)
+    return r if r.startswith(PROJECT + os.sep) else None
+
+
+def _int(v):
+    return type(v) is int
+
+
+def chunk_manifest(unit, chunk):
+    """(manifest, None) for draft/<unit>/<chunk>/manifest.json in draft_core's full shape naming this unit/chunk,
+    else (None, reason)."""
+    mp = os.path.join(chunk_folder(unit, chunk), MANIFEST)
+    if not os.path.isfile(mp):
+        return None, 'no %s in %s (chunk never drawn by render_chunk.sh)' % (MANIFEST, chunk_folder(unit, chunk))
+    try:
+        m = json.load(open(mp))
+    except (OSError, ValueError) as e:
+        return None, 'manifest unreadable (%s)' % e.__class__.__name__
+    if not isinstance(m, dict) or set(m) != MANIFEST_KEYS:
+        return None, 'manifest keys %r are not the draft_core manifest' % (sorted(m) if isinstance(m, dict) else m,)
+    if m['unit'] != unit or m['chunk'] != chunk:
+        return None, 'manifest names %r %r, not %s %s' % (m['unit'], m['chunk'], unit, chunk)
+    if not all(_int(m[k]) for k in ('start', 'end', 'percent', 'step', 'samples')) or not 1 <= m['start'] <= m['end']:
+        return None, 'manifest start/end/percent/step/samples are not integers with start <= end'
+    if not (_is_sha(m['blend_sha256']) and isinstance(m['blend'], str) and os.path.isabs(m['blend'])):
+        return None, 'manifest blend/blend_sha256 malformed (absolute path + 64-hex)'
+    return m, None
+
+
+def unit_frames(unit):
+    """(frames, None) from draft/<unit>/chunks.json (the table draft_core validates), else (None, reason)."""
+    p = os.path.join(DRAFT, unit, 'chunks.json')
+    try:
+        n = json.load(open(p))['frames']
+    except (OSError, ValueError, KeyError, TypeError) as e:
+        return None, 'chunk table %s unreadable (%s)' % (p, e.__class__.__name__)
+    return (n, None) if _int(n) and n >= 2 else (None, 'chunk table %s frames %r not an int >= 2' % (p, n))
+
+
+def draft_frames_argv(unit, chunk):
+    """(argv without the interpreter, None) for draft-frames, built ONLY from the chunk manifest + table."""
+    m, why = chunk_manifest(unit, chunk)
+    if m is None:
+        return None, why
+    n, why = unit_frames(unit)
+    if n is None:
+        return None, why
+    return [os.path.join(DRAFT, 'draft_core.py'), 'check', unit, chunk, '--frames', str(n), '--step', str(m['step']),
+            '--percent', str(m['percent']), '--samples', str(m['samples']), '--blend', m['blend']], None
+
+
+def read_pin(unit):
+    """(pin, pin_sha256, None) for draft/<unit>/compare.json, validated; else (None, None, reason)."""
+    p = os.path.join(DRAFT, unit, PIN)
+    if not os.path.isfile(p) or os.path.islink(p):
+        return None, None, 'no compare pin %s (whoever writes the unit GEN compare writes its pin)' % p
+    try:
+        pin = json.load(open(p))
+    except (OSError, ValueError) as e:
+        return None, None, 'compare pin %s unreadable (%s)' % (p, e.__class__.__name__)
+    if not isinstance(pin, dict) or not (PIN_KEYS - PIN_OPTIONAL) <= set(pin) <= PIN_KEYS:
+        return None, None, 'compare pin %s keys %r != %r' % (p, sorted(pin) if isinstance(pin, dict) else pin,
+                                                            sorted(PIN_KEYS))
+    if pin['unit'] != unit:
+        return None, None, 'compare pin %s names unit %r' % (p, pin['unit'])
+    m = unit[1:] if unit.startswith('u') else ''
+    s = pin['script']
+    want_dir = os.path.join(PROJECT, 'unit%s-build' % m)
+    real = _project_file(s) if isinstance(s, str) and not os.path.isabs(s) else None
+    if not (m.isdigit() and real and os.path.dirname(real) == want_dir and os.path.basename(real).startswith(
+            COMPARE_PREFIX) and real.endswith(COMPARE_SUFFIX)):
+        return None, None, 'compare pin script %r is not a regular unit%s-build/%s*%s file (the GEN compare)' % (
+            s, m or '<N>', COMPARE_PREFIX, COMPARE_SUFFIX)
+    if not (_is_sha(pin['script_sha256']) and _is_sha(pin['ref_source_sha256'])):
+        return None, None, 'compare pin script_sha256/ref_source_sha256 not 64-hex'
+    for k in ('gen_label', 'ref_label'):
+        if not (isinstance(pin[k], str) and pin[k] and not set(pin[k]) - LABEL_OK):
+            return None, None, 'compare pin %s %r unsafe' % (k, pin[k])
+    if pin['gen_label'] == pin['ref_label']:
+        return None, None, 'compare pin gen_label == ref_label %r: that judges the reference against itself' % pin['ref_label']
+    dd = pin['dump_dir']
+    if not (isinstance(dd, str) and not os.path.isabs(dd) and os.path.realpath(os.path.join(PROJECT, dd)).startswith(
+            PROJECT + os.sep) and os.path.isdir(os.path.join(PROJECT, dd))):
+        return None, None, 'compare pin dump_dir %r is not a folder inside the project' % (dd,)
+    rf = pin['ref_files_sha256']
+    if not (isinstance(rf, dict) and rf and all(isinstance(k, str) and k.startswith(pin['ref_label'] + '.') and _is_sha(v)
+                                              for k, v in rf.items()) and (pin['ref_label'] + '.json') in rf):
+        return None, None, 'compare pin ref_files_sha256 must map every %s.* reference dump file to its SHA-256' % pin['ref_label']
+    a = pin['args']
+    if not (isinstance(a, list) and a and all(isinstance(x, str) for x in a)):
+        return None, None, 'compare pin args is not a list of text'
+    for x in a:
+        if x.startswith('-') and x not in PIN_FLAGS:
+            return None, None, 'compare pin args option %r not allowed (only %s): no --selftest/--help' % (x, ', '.join(PIN_FLAGS))
+        if '{' in x and x not in PIN_PLACEHOLDERS:
+            return None, None, 'compare pin args placeholder %r unknown (only %s)' % (x, ', '.join(PIN_PLACEHOLDERS))
+    if a.count('{out}') != 1 or '--out' not in a or a.index('{out}') != a.index('--out') + 1:
+        return None, None, 'compare pin args must pass exactly one --out {out} (film_gate chooses the proof path)'
+    if not (isinstance(pin['proof_job'], str) and pin['proof_job']):
+        return None, None, 'compare pin proof_job missing'
+    return pin, sha256(p), None
+
+
+def dump_files(dd, label):
+    """{basename: sha256} of every <label>.* file in the dump folder."""
+    return {f: sha256(os.path.join(dd, f)) for f in sorted(os.listdir(dd)) if f.startswith(label + '.')
+            and os.path.isfile(os.path.join(dd, f))}
+
+
+def _header(dd, label):
+    try:
+        h = json.load(open(os.path.join(dd, label + '.json')))
+        return (h, None) if isinstance(h, dict) else (None, 'dump header %s.json is not an object' % label)
+    except (OSError, ValueError) as e:
+        return None, 'dump header %s.json unreadable (%s)' % (label, e.__class__.__name__)
+
+
+def _covers(fr, start, end):
+    return (isinstance(fr, list) and len(fr) == 2 and all(_int(x) for x in fr) and fr[0] <= start and end <= fr[1])
+
+
+def compare_inputs(unit, chunk, pin, m):
+    """(facts, None): the dumps film_gate judged before running the pinned compare; else (None, reason)."""
+    dd = os.path.join(PROJECT, pin['dump_dir'])
+    g, why = _header(dd, pin['gen_label'])
+    if g is None:
+        return None, why
+    r, why = _header(dd, pin['ref_label'])
+    if r is None:
+        return None, why
+    if m['blend_sha256'] == pin['ref_source_sha256']:
+        return None, 'chunk %s %s was drawn from the pinned reference blend itself: the compare would judge the reference against itself' % (unit, chunk)
+    gs = (g.get('sha256_before'), g.get('sha256_after'))
+    if not (_is_sha(gs[0]) and gs[0] == gs[1]):
+        return None, 'GEN dump header sha256_before/after %r missing or differ' % (gs,)
+    if gs[0] == pin['ref_source_sha256']:
+        return None, 'GEN dump is of the reference blend itself (%s): the compare would judge the reference against itself' % gs[0][:12]
+    if gs[0] != m['blend_sha256']:
+        return None, 'GEN dump is of blend %s, but chunk %s %s was drawn from %s (proof from another blend)' % (
+            gs[0][:12], unit, chunk, m['blend_sha256'][:12])
+    rs = (r.get('sha256_before'), r.get('sha256_after'))
+    if rs[0] != pin['ref_source_sha256'] or rs[1] != pin['ref_source_sha256']:
+        return None, 'reference dump is of blend %s, not the pinned reference %s' % (str(rs[0])[:12], pin['ref_source_sha256'][:12])
+    for side, h in (('GEN', g), ('reference', r)):
+        if not _covers(h.get('frames'), m['start'], m['end']):
+            return None, '%s dump frames %r do not cover chunk frames %d-%d' % (side, h.get('frames'), m['start'], m['end'])
+    rf = dump_files(dd, pin['ref_label'])
+    if rf != pin['ref_files_sha256']:
+        return None, 'reference dump files differ from the pin (%s)' % ', '.join(sorted(
+            set(rf) ^ set(pin['ref_files_sha256']) | {k for k in rf if rf[k] != pin['ref_files_sha256'].get(k)}))
+    return {'gen_source_sha256': gs[0], 'gen_files_sha256': dump_files(dd, pin['gen_label']),
+            'ref_files_sha256': rf}, None
+
+
+def compare_argv(pin, out):
+    sub = {'{dump_dir}': os.path.join(PROJECT, pin['dump_dir']), '{gen}': pin['gen_label'], '{ref}': pin['ref_label'],
+           '{out}': out}
+    return [os.path.join(PROJECT, pin['script'])] + [sub.get(x, x) for x in pin['args']]
+
+
+def proof_problem(proof_path, pin, m):
+    """None when the compare's own proof says PASS for this chunk's frames, else the reason."""
+    try:
+        pr = json.load(open(proof_path))
+    except (OSError, ValueError) as e:
+        return 'compare wrote no readable proof at %s (%s)' % (proof_path, e.__class__.__name__)
+    if not isinstance(pr, dict) or pr.get('job') != pin['proof_job']:
+        return 'proof job %r != pinned %r' % (pr.get('job') if isinstance(pr, dict) else None, pin['proof_job'])
+    if pr.get('verdict') != 'PASS' or pr.get('n_fails') not in (0, None) or pr.get('fails'):
+        return 'proof verdict %r (n_fails %r)' % (pr.get('verdict'), pr.get('n_fails'))
+    if not _covers(pr.get('frames'), m['start'], m['end']):
+        return 'proof frames %r do not cover chunk frames %d-%d' % (pr.get('frames'), m['start'], m['end'])
+    return None
+
+
+def required_problem(name, c, unit, chunk):
+    """At delivery: None when a recorded REQUIRED check is film_gate's own run on THIS chunk as it stands now."""
+    m, why = chunk_manifest(unit, chunk)
+    if m is None:
+        return why
+    if name == 'draft-frames':
+        want, why = draft_frames_argv(unit, chunk)
+        if want is None:
+            return why
+        got = c.get('cmd')
+        if not (isinstance(got, list) and got[1:] == want):
+            return 'recorded command is not the one film_gate builds from the manifest (got %r)' % (
+                ' '.join(got[1:4]) if isinstance(got, list) else got,)
+        return None
+    pin, pin_sha, why = read_pin(unit)
+    if pin is None:
+        return why
+    if c.get('pin_sha256') != pin_sha:
+        return 'recorded under another compare pin (pin changed since): rerun'
+    if sha256(os.path.join(PROJECT, pin['script'])) != pin['script_sha256']:
+        return 'compare script %s edited after it was pinned' % pin['script']
+    if c.get('script_sha256') != pin['script_sha256']:
+        return 'recorded run used script %s.., pin says %s..' % (str(c.get('script_sha256'))[:12], pin['script_sha256'][:12])
+    if c.get('gen_source_sha256') != m['blend_sha256']:
+        return 'compare judged blend %s.., chunk drawn from %s..' % (str(c.get('gen_source_sha256'))[:12], m['blend_sha256'][:12])
+    pp = os.path.join(chunk_folder(unit, chunk), PROOF)
+    got = c.get('cmd')
+    if not (isinstance(got, list) and got[1:] == compare_argv(pin, pp)):
+        return 'recorded command is not the pinned compare film_gate runs (got %r)' % (
+            ' '.join(map(str, got[1:3])) if isinstance(got, list) else got,)
+    if not os.path.isfile(pp) or sha256(pp) != c.get('proof_sha256'):
+        return 'compare proof %s missing or changed since it was recorded' % pp
+    return proof_problem(pp, pin, m)
+
+
+def locked_parts(path=None):
+    """{sha256: name} of locked deliverables, or (None, reason) when the file is unreadable."""
+    try:
+        d = json.load(open(path or LOCKED_PARTS))
+        out = {}
+        for p in d['parts']:
+            if not _is_sha(p.get('sha256')):
+                return None, 'locked-parts.json entry %r has no valid sha256' % p.get('name')
+            out[p['sha256']] = p.get('name') or p['sha256'][:12]
+        return out, None
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as e:
+        return None, 'locked-parts.json unreadable (%s)' % e.__class__.__name__
+
+
+def sha256(path):
+    h = hashlib.sha256()
+    with open(path, 'rb') as f:
+        for b in iter(lambda: f.read(1 << 20), b''):
+            h.update(b)
+    return h.hexdigest()
+
+
+def ci_info(path=CI_LAST):
+    """Information only, never a verdict: what the last recorded code-test run said, and when."""
+    try:
+        rep = json.load(open(path))
+    except (OSError, ValueError) as e:
+        return 'code tests: no readable ci-last.json (%s) - information only' % e.__class__.__name__
+    k = rep.get('kit') if isinstance(rep, dict) and isinstance(rep.get('kit'), dict) else rep
+    if not isinstance(k, dict):
+        return 'code tests: ci-last.json has an unknown shape - information only'
+    t = k.get('finished') or k.get('time') or k.get('started') or '?'
+    return 'code tests: last recorded run %s at %s - information only, does not block' % (k.get('verdict') or '?', t)
+
+
+def log(rec):
+    rec = dict({'time': time.strftime('%Y-%m-%dT%H:%M:%S%z')}, **rec)
+    try:
+        with open(LOG, 'a') as f:
+            f.write(json.dumps(rec) + '\n')
+    except OSError as e:   # an unwritable log never admits a refused delivery, and never refuses a pass
+        print('film gate: log not written (%s)' % e, file=sys.stderr)
+
+
+def chunk_folder(unit, chunk):
+    return os.path.join(DRAFT, str(unit), str(chunk))
+
+
+def manifest_binding(folder):
+    """((blend_sha256, manifest_sha256), None) for the chunk's current manifest, or (None, reason)."""
+    mp = os.path.join(folder, MANIFEST)
+    if not os.path.isfile(mp):
+        return None, 'no %s in %s (chunk never drawn by render_chunk.sh)' % (MANIFEST, folder)
+    try:
+        b = json.load(open(mp))['blend_sha256']
+    except (OSError, ValueError, KeyError, TypeError) as e:
+        return None, 'manifest unreadable in %s (%s)' % (folder, e.__class__.__name__)
+    if not (isinstance(b, str) and len(b) == 64):
+        return None, 'manifest blend_sha256 malformed in %s' % folder
+    return (b, sha256(mp)), None
+
+
+def read_checks(folder):
+    p = os.path.join(folder, CHECKS_FILE)
+    if not os.path.isfile(p):
+        return {}, None
+    try:
+        d = json.load(open(p))
+    except (OSError, ValueError) as e:
+        return None, '%s unreadable (%s)' % (p, e.__class__.__name__)
+    if not isinstance(d, dict) or not isinstance(d.get('checks'), dict):
+        return None, '%s malformed (no checks map)' % p
+    return d['checks'], None
+
+
+def _refuse(unit, chunk, name, why):
+    print('FILM CHECK RECORD REFUSED (%s %s %s): %s' % (unit, chunk, name, why), file=sys.stderr)
+    log({'entry': 'record', 'unit': unit, 'chunk': chunk, 'check': name, 'verdict': 'REFUSED', 'reason': why})
+    return REFUSED
+
+
+def record(unit, chunk, name, cmd):
+    """Required checks (draft-frames, every-frame-compare) take NO command: film_gate builds them. Extra film checks
+    (unit-gate, screen-floors, ...) keep `-- CMD...` and count only as a recorded FAIL that refuses delivery."""
+    if not name or set(name) - NAME_OK:
+        print('film gate record: check name %r must be lowercase letters, digits, dashes' % name, file=sys.stderr)
+        return REFUSED
+    if not (safe_name(unit) and safe_name(chunk)):
+        print('film gate record: unit/chunk %r %r must be lowercase letters, digits, dashes' % (unit, chunk), file=sys.stderr)
+        return REFUSED
+    if name in REQUIRED and cmd:
+        return _refuse(unit, chunk, name, 'required check %s takes no command: film_gate builds it (draft-frames from '
+                       'the chunk manifest, every-frame-compare from draft/%s/%s); got %r' % (name, unit, PIN, ' '.join(cmd[:4])))
+    if name not in REQUIRED and not cmd:
+        print('film gate record: no command after -- for extra check %s' % name, file=sys.stderr)
+        return REFUSED
+    folder = chunk_folder(unit, chunk)
+    bind, why = manifest_binding(folder)
+    if bind is None:
+        return _refuse(unit, chunk, name, why)
+    extra, pin, m, facts = {}, None, None, None
+    if name == 'draft-frames':
+        argv, why = draft_frames_argv(unit, chunk)
+        if argv is None:
+            return _refuse(unit, chunk, name, why)
+        cmd = [sys.executable] + argv
+    elif name == 'every-frame-compare':
+        m, why = chunk_manifest(unit, chunk)
+        pin, pin_sha, why2 = (None, None, why) if m is None else read_pin(unit)
+        if pin is None:
+            return _refuse(unit, chunk, name, why2)
+        script = os.path.join(PROJECT, pin['script'])
+        if sha256(script) != pin['script_sha256']:
+            return _refuse(unit, chunk, name, 'compare script %s edited after it was pinned (sha256 %s.. != pin %s..)' % (
+                pin['script'], sha256(script)[:12], pin['script_sha256'][:12]))
+        facts, why = compare_inputs(unit, chunk, pin, m)
+        if facts is None:
+            return _refuse(unit, chunk, name, why)
+        proof = os.path.join(folder, PROOF)
+        if os.path.lexists(proof):
+            os.unlink(proof)     # the proof judged is the one this run writes, never an older or foreign file
+        cmd = [sys.executable] + compare_argv(pin, proof)
+        extra = {'pin_sha256': pin_sha, 'script_sha256': pin['script_sha256'],
+                 'gen_source_sha256': facts['gen_source_sha256'], 'gen_files_sha256': facts['gen_files_sha256'],
+                 'ref_files_sha256': facts['ref_files_sha256']}
+    t0 = time.time()
+    try:
+        r = subprocess.run(cmd, cwd=PROJECT, capture_output=True, text=True)
+        rc, out = r.returncode, (r.stdout or '') + (r.stderr or '')
+    except OSError as e:
+        rc, out = 127, 'could not start: %s' % e
+    sys.stdout.write(out)
+    reason = None
+    if name == 'every-frame-compare':
+        dd = os.path.join(PROJECT, pin['dump_dir'])
+        if sha256(os.path.join(PROJECT, pin['script'])) != pin['script_sha256']:
+            reason = 'compare script changed during the run'
+        elif dump_files(dd, pin['gen_label']) != facts['gen_files_sha256'] or dump_files(dd, pin['ref_label']) != facts['ref_files_sha256']:
+            reason = 'a dump file changed during the compare run'
+        else:
+            reason = proof_problem(os.path.join(folder, PROOF), pin, m) if rc == 0 else None
+        pp = os.path.join(folder, PROOF)
+        extra['proof_sha256'] = sha256(pp) if os.path.isfile(pp) else None
+        if reason and rc == 0:
+            rc = 1
+    verdict = 'PASS' if rc == 0 else 'FAIL'
+    checks, _ = read_checks(folder)
+    checks = checks if checks is not None else {}   # a corrupt record is replaced, never merged into
+    tail = [l for l in out.splitlines() if l.strip()][-5:] + (['film gate: ' + reason] if reason else [])
+    checks[name] = dict({'verdict': verdict, 'rc': rc, 'cmd': cmd, 'time': time.strftime('%Y-%m-%dT%H:%M:%S%z'),
+                         'seconds': round(time.time() - t0, 1), 'blend_sha256': bind[0], 'manifest_sha256': bind[1],
+                         'built_by': 'film_gate' if name in REQUIRED else 'caller', 'tail': tail}, **extra)
+    tmp = os.path.join(folder, CHECKS_FILE + '.tmp')
+    with open(tmp, 'w') as f:
+        json.dump({'unit': unit, 'chunk': chunk, 'checks': checks}, f, indent=1)
+    os.replace(tmp, os.path.join(folder, CHECKS_FILE))
+    log(dict({'entry': 'record', 'unit': unit, 'chunk': chunk, 'check': name, 'verdict': verdict, 'rc': rc},
+             **({'reason': reason} if reason else {})))
+    print('FILM CHECK %s %s %s: %s (rc %d)%s' % (unit, chunk, name, verdict, rc, (' - ' + reason) if reason else ''))
+    return rc
+
+
+def chunk_problems(unit, chunk, blend_sha=None):
+    """Every reason this chunk may not reach Hadi (empty = deliverable)."""
+    if not (safe_name(unit) and safe_name(chunk)):
+        return ['unit/chunk %r %r: names must be lowercase letters, digits, dashes (no / or ..)' % (unit, chunk)]
+    if not _is_sha(blend_sha):
+        return ['%s %s: draft report carries no blend binding (blend_sha256)' % (unit, chunk)]
+    folder = chunk_folder(unit, chunk)
+    bind, why = manifest_binding(folder)
+    if bind is None:
+        return ['%s %s: %s' % (unit, chunk, why)]
+    bad = []
+    if blend_sha != bind[0]:
+        bad.append('%s %s: assembled from blend %s but its frames were drawn from %s' % (
+            unit, chunk, str(blend_sha)[:12], bind[0][:12]))
+    checks, cwhy = read_checks(folder)
+    if checks is None:
+        return bad + ['%s %s: %s' % (unit, chunk, cwhy)]
+    for n in REQUIRED:
+        if n not in checks:
+            bad.append('%s %s: required film check %s not recorded' % (unit, chunk, n))
+    for n, c in sorted(checks.items()):
+        if not isinstance(c, dict):
+            bad.append('%s %s: film check %s record malformed' % (unit, chunk, n))
+        elif c.get('verdict') != 'PASS':
+            bad.append('%s %s: film check %s %s (rc %s)' % (unit, chunk, n, c.get('verdict'), c.get('rc')))
+        elif c.get('blend_sha256') != bind[0] or c.get('manifest_sha256') != bind[1]:
+            bad.append('%s %s: film check %s PASS belongs to an older draft of this chunk - rerun it' % (unit, chunk, n))
+        elif n in REQUIRED and required_problem(n, c, unit, chunk):
+            bad.append('%s %s: required film check %s is not film_gate own run on this chunk (%s)' % (
+                unit, chunk, n, required_problem(n, c, unit, chunk)))
+    return bad
+
+
+def report_problems(report_path, seen=None):
+    """(problems, judged chunks, unjudged locked parts) for one assemble_draft report. Every report is bound to the
+    exact MP4 beside it (out_sha256), so a re-assembly that failed after writing cannot leave a new picture under an
+    old passing report."""
+    seen = set() if seen is None else seen
+    rp = os.path.abspath(report_path)
+    if rp in seen:
+        return ['report cycle at %s' % rp], [], []
+    seen.add(rp)
+    try:
+        rep = json.load(open(rp))
+    except (OSError, ValueError) as e:
+        return ['draft report unreadable: %s (%s)' % (rp, e.__class__.__name__)], [], []
+    if not isinstance(rep, dict):
+        return ['draft report %s is not an object' % rp], [], []
+    mp4 = rp[:-len('.report.json')] if rp.endswith('.report.json') else None
+    if mp4 is None or not os.path.isfile(mp4):
+        return ['assembled draft missing beside its report: %s' % (mp4 or rp)], [], []
+    if not _is_sha(rep.get('out_sha256')):
+        return ['draft report %s carries no out_sha256 (made before KIT-BUILD-NO-CI-GATE-2): re-assemble' % rp], [], []
+    if sha256(mp4) != rep['out_sha256']:
+        return ['%s is not the picture its report judged (SHA-256 differs from out_sha256): re-assemble' % mp4], [], []
+    kind = rep.get('kind')
+    if kind == 'chunk':
+        u, c = rep.get('unit'), rep.get('chunk')
+        return chunk_problems(u, c, rep.get('blend_sha256')), ['%s %s' % (u, c)], []
+    if kind == 'unit':
+        u, ids = rep.get('unit'), rep.get('chunks') or []
+        shas = rep.get('chunk_blend_sha256')
+        if not ids:
+            return ['unit report %s names no chunks' % rp], [], []
+        if not isinstance(shas, dict):
+            return ['unit report %s carries no per-chunk blend binding (chunk_blend_sha256)' % rp], [], []
+        bad = []
+        for c in ids:
+            bad += chunk_problems(u, c, shas.get(c))
+        return bad, ['%s %s' % (u, c) for c in ids], []
+    if kind == 'joined':
+        parts, psha = rep.get('parts') or [], rep.get('part_sha256')
+        if not isinstance(psha, list) or len(psha) != len(parts):
+            return ['joined report %s carries no part_sha256 for its parts' % rp], [], []
+        locked, lwhy = locked_parts()
+        bad, judged, unjudged = [], [], []
+        for p, ps in zip(parts, psha):
+            if not (isinstance(p, str) and os.path.isabs(p)):
+                bad.append('joined part %r is not an absolute path' % (p,))
+                continue
+            if not os.path.isfile(p):
+                bad.append('joined part missing: %s' % p)
+                continue
+            got = sha256(p)
+            if got != ps:
+                bad.append('joined part %s changed after the joined film was assembled' % p)
+                continue
+            pr = p + '.report.json'
+            if os.path.isfile(pr):
+                b, j, u = report_problems(pr, seen)
+                bad += b; judged += j; unjudged += u
+            elif locked is None:
+                bad.append('joined part %s has no draft report and %s' % (p, lwhy))
+            elif got in locked:
+                unjudged.append('%s (locked: %s)' % (p, locked[got]))
+            else:
+                bad.append('joined part %s has no draft report and is not a recorded locked deliverable' % p)
+        if not judged and not bad:
+            bad.append('joined report %s has no part with a draft report - nothing to judge' % rp)
+        return bad, judged, unjudged
+    return ['draft report %s has unknown kind %r' % (rp, kind)], [], []
+
+
+def deliver(report_path, dest):
+    rp = os.path.abspath(report_path)
+    if not rp.endswith('.report.json'):
+        print('film gate deliver: give the assembled draft report (<out>.report.json)', file=sys.stderr)
+        return REFUSED
+    src = rp[:-len('.report.json')]
+    bad, judged, unjudged = report_problems(rp)
+    rec = {'entry': 'deliver', 'report': rp, 'dest': dest, 'judged': judged, 'unjudged_parts': unjudged}
+    if bad:
+        log(dict(rec, verdict='REFUSED', reason=bad))
+        print('DELIVERY REFUSED BY FILM GATE: %s' % '; '.join(bad), file=sys.stderr)
+        return REFUSED
+    want = json.load(open(rp))['out_sha256']
+    dest = os.path.abspath(dest)
+    os.makedirs(os.path.dirname(dest), exist_ok=True)
+    tmp = dest + '.film-gate-tmp'
+    shutil.copyfile(src, tmp)
+    got = sha256(tmp)
+    if got != want:        # the file changed between judging and copying: deliver nothing
+        os.unlink(tmp)
+        log(dict(rec, verdict='REFUSED', reason=['source changed while copying']))
+        print('DELIVERY REFUSED BY FILM GATE: %s changed while copying' % src, file=sys.stderr)
+        return REFUSED
+    os.replace(tmp, dest)
+    log(dict(rec, verdict='ADMIT', sha256=got))
+    print('FILM GATE OK (deliver): %d chunk(s) carry PASS film checks (%s); copied to %s (sha256 %s)%s' % (
+        len(judged), ', '.join(REQUIRED), dest, got[:12],
+        ('; locked parts matched by SHA-256, not re-judged: %s' % ', '.join(unjudged)) if unjudged else ''))
+    return 0
+
+
+def main(argv):
+    if len(argv) == 3 and argv[0] in ENTRIES:
+        entry, unit, chunk = argv
+        info = ci_info()
+        log({'entry': entry, 'unit': unit, 'chunk': chunk, 'verdict': 'ADMIT', 'reason': info})
+        print('FILM GATE OK (%s %s %s): Blender does not wait on code tests; %s' % (entry, unit, chunk, info))
+        return 0
+    if len(argv) == 4 and argv[0] == 'record':
+        return record(argv[1], argv[2], argv[3], [])
+    if len(argv) >= 5 and argv[0] == 'record' and argv[4] == '--':
+        return record(argv[1], argv[2], argv[3], argv[5:])
+    if len(argv) == 3 and argv[0] == 'deliver':
+        return deliver(argv[1], argv[2])
+    print('usage: film_gate.py {draft|still} UNIT CHUNK | record UNIT CHUNK {draft-frames|every-frame-compare} | '
+          'record UNIT CHUNK EXTRA-NAME -- CMD... | deliver REPORT.json DEST',
+          file=sys.stderr)
+    return REFUSED
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

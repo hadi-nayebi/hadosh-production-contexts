@@ -1,0 +1,5 @@
+=== Cut 17 run 2026-12-23 13:37:05 UTC  inputs=/home/hatch/workspace/projects/section-zero-blender/cut17-prep/inputs-rehearsal-u6v1-frozen.json  u6=B --final --qa
+Unit 6 is a real unit: its own mix/bed used, --u6 ignored
+u6_music = own 
+assemble gate: pass | frames 15547 | music-free end 0.5 s
+FAIL: README.md has no Cut 17 handoff yet (write it by hand, then rerun sums)

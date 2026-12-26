@@ -1,0 +1,9 @@
+H1 stale frames quarantined before re-draw: [7, 9, 11] -> Blender with use_overwrite=False skips all 3 existing frames; check problems = {7: 'missing', 9: 'missing', 11: 'missing'}
+H1 closed
+H2 closed: REFUSED unit u9: --blend (the blend that drew the frames) is required, got None
+H2b closed x2 (joined-film audio) : REFUSED unit u9 audio: audio w.wav is 38400 samples (0.800 s), expected 19200 (12 frames = 0.400 s) +-0
+H2b closed +1 s : REFUSED unit u9 audio: audio w.wav is 67200 samples (1.400 s), expected 19200 (12 frames = 0.400 s) +-0
+H2b closed short : REFUSED unit u9 audio: audio w.wav is 14400 samples (0.300 s), expected 19200 (12 frames = 0.400 s) +-0
+u2 wav 2748: []
+u2 wav 2747: True
+joined 4104: []

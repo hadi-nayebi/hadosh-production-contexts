@@ -1,0 +1,77 @@
+INFO frame_dump u4: grids ['B037 | Suspended XY', 'Grid • size and history'], arrows 13, covers 17, points 26, frames 1962 (step 1)
+INFO eval mode frameset
+INFO frame_dump f1 (1/1962)
+INFO frame_dump f101 (101/1962)
+INFO frame_dump f201 (201/1962)
+INFO frame_dump f301 (301/1962)
+INFO frame_dump f401 (401/1962)
+INFO frame_dump f501 (501/1962)
+INFO frame_dump f601 (601/1962)
+INFO frame_dump f701 (701/1962)
+INFO frame_dump f801 (801/1962)
+INFO frame_dump f901 (901/1962)
+INFO frame_dump f1001 (1001/1962)
+INFO frame_dump f1101 (1101/1962)
+INFO frame_dump f1201 (1201/1962)
+INFO frame_dump f1301 (1301/1962)
+INFO frame_dump f1401 (1401/1962)
+INFO frame_dump f1501 (1501/1962)
+INFO frame_dump f1601 (1601/1962)
+INFO frame_dump f1701 (1701/1962)
+INFO frame_dump f1801 (1801/1962)
+INFO frame_dump f1901 (1901/1962)
+PASS G0 sampling: 1962 frames f1-1962, 0 unsampled
+PASS G8 B037 | Suspended XY (on f1-1861): worst axis error 0.00 deg
+PASS G8 Grid • size and history (on f1-93): worst axis error 0.00 deg
+FAIL G9 B037 | Suspended XY vs its assigned shaft tails on 1861 shared frames: worst 0.0040 u (cutter at f66), 0.7 px; off-hub frames f3-137, f139, f141, f143, f145, f147, f149, f151, f153, f155, f163, f165, f167, f169, f171, f173, f175, f177, f179, f181, f183, f185, f187, f189
+FAIL G9 Grid • size and history vs its assigned shaft tails on 93 shared frames: worst 0.0040 u (cutter at f66), 0.7 px; off-hub frames f3-93
+FAIL G10 window f504-1851 grid B037 | Suspended XY (lifted fan is the subject until about f1852; its grid is the suspended XY (the tray grid leaves f93, before this window) (FRAME-AUDIT #9)): below floor 0.90 / scale_min 0.9 on 3 of 1348 frames (sampled f1-1962): f1849-1851
+FLAG G10 arrows on with no grid outside every window at f1860-1962 (confirm they are not the subject there)
+FAIL G11 cover B043 | Patrol course has partial rects (parts behind the camera) at f1928-1962: the rect may be truncated
+FAIL G11 cover Model | houseboat has partial rects (parts behind the camera) at f1928-1962: the rect may be truncated
+FAIL G11 cover Model | speedboat has partial rects (parts behind the camera) at f1927-1962: the rect may be truncated
+FAIL G11 cover Rim | canoe has partial rects (parts behind the camera) at f1916-1962: the rect may be truncated
+FAIL G11 cover Rim | carrack has partial rects (parts behind the camera) at f1920-1962: the rect may be truncated
+FAIL G11 cover Rim | coracle has partial rects (parts behind the camera) at f1916-1962: the rect may be truncated
+FAIL G11 cover Rim | cutter has partial rects (parts behind the camera) at f1919-1962: the rect may be truncated
+FAIL G11 cover Rim | galleon has partial rects (parts behind the camera) at f1920-1962: the rect may be truncated
+FAIL G11 cover Rim | houseboat has partial rects (parts behind the camera) at f1918-1962: the rect may be truncated
+FAIL G11 cover Rim | hovercraft has partial rects (parts behind the camera) at f1920-1962: the rect may be truncated
+FAIL G11 cover Rim | kayak has partial rects (parts behind the camera) at f1916-1962: the rect may be truncated
+FAIL G11 cover Rim | longship has partial rects (parts behind the camera) at f1917-1962: the rect may be truncated
+FAIL G11 cover Rim | runabout has partial rects (parts behind the camera) at f1915-1962: the rect may be truncated
+FAIL G11 cover Rim | slip has partial rects (parts behind the camera) at f1941-1962: the rect may be truncated
+FAIL G11 cover Rim | speedboat has partial rects (parts behind the camera) at f1919-1962: the rect may be truncated
+FAIL G11 cover Rim | trireme has partial rects (parts behind the camera) at f1919-1962: the rect may be truncated
+FAIL G11 cover Rim | yacht has partial rects (parts behind the camera) at f1921-1962: the rect may be truncated
+FAIL G11 point Head | canoe has partial rects (parts behind the camera) at f1934-1962: the rect may be truncated
+FAIL G11 point Head | carrack has partial rects (parts behind the camera) at f1938-1962: the rect may be truncated
+FAIL G11 point Head | coracle has partial rects (parts behind the camera) at f1932-1962: the rect may be truncated
+FAIL G11 point Head | cutter has partial rects (parts behind the camera) at f1927-1962: the rect may be truncated
+FAIL G11 point Head | galleon has partial rects (parts behind the camera) at f1939-1962: the rect may be truncated
+FAIL G11 point Head | houseboat has partial rects (parts behind the camera) at f1927-1962: the rect may be truncated
+FAIL G11 point Head | hovercraft has partial rects (parts behind the camera) at f1928-1962: the rect may be truncated
+FAIL G11 point Head | kayak has partial rects (parts behind the camera) at f1935-1962: the rect may be truncated
+FAIL G11 point Head | longship has partial rects (parts behind the camera) at f1936-1962: the rect may be truncated
+FAIL G11 point Head | runabout has partial rects (parts behind the camera) at f1925-1962: the rect may be truncated
+FAIL G11 point Head | speedboat has partial rects (parts behind the camera) at f1925-1962: the rect may be truncated
+FAIL G11 point Head | trireme has partial rects (parts behind the camera) at f1939-1962: the rect may be truncated
+FAIL G11 point Head | yacht has partial rects (parts behind the camera) at f1929-1962: the rect may be truncated
+FAIL G11 point Map pin | canoe has partial rects (parts behind the camera) at f1935-1962: the rect may be truncated
+FAIL G11 point Map pin | carrack has partial rects (parts behind the camera) at f1939-1962: the rect may be truncated
+FAIL G11 point Map pin | coracle has partial rects (parts behind the camera) at f1932-1962: the rect may be truncated
+FAIL G11 point Map pin | cutter has partial rects (parts behind the camera) at f1928-1962: the rect may be truncated
+FAIL G11 point Map pin | galleon has partial rects (parts behind the camera) at f1940-1962: the rect may be truncated
+FAIL G11 point Map pin | houseboat has partial rects (parts behind the camera) at f1927-1962: the rect may be truncated
+FAIL G11 point Map pin | hovercraft has partial rects (parts behind the camera) at f1928-1962: the rect may be truncated
+FAIL G11 point Map pin | kayak has partial rects (parts behind the camera) at f1936-1962: the rect may be truncated
+FAIL G11 point Map pin | longship has partial rects (parts behind the camera) at f1937-1962: the rect may be truncated
+FAIL G11 point Map pin | runabout has partial rects (parts behind the camera) at f1926-1962: the rect may be truncated
+FAIL G11 point Map pin | speedboat has partial rects (parts behind the camera) at f1926-1962: the rect may be truncated
+FAIL G11 point Map pin | trireme has partial rects (parts behind the camera) at f1941-1962: the rect may be truncated
+FAIL G11 point Map pin | yacht has partial rects (parts behind the camera) at f1929-1962: the rect may be truncated
+FLAG G11 Rim | hovercraft vs Head | trireme: clearance under 8 px only while the cover moves (f1896)
+FLAG G11 Rim | carrack vs Head | carrack: clearance under 8 px only while the cover moves (f1877-1883)
+FLAG G11 Model | speedboat vs Map pin | galleon: clearance under 8 px only while the cover moves (f221)
+FAIL G11 cards/models/labels vs tips/pins/balls, 17 covers x 26 points: 26 failing pairs: Rim | yacht vs Head | yacht -45.9 px at f1901 (overlap moving f1886-1902); Rim | cutter vs Map pin | houseboat -37.4 px at f1890 (overlap moving f1883-1891); Rim | hovercraft vs Head | hovercraft -35.7 px at f1898 (overlap moving f1865-1901; clearance settled f618-1856); Rim | speedboat vs Map pin | hovercraft -33.0 px at f37 (overlap settled f18-20, f26-36; overlap moving f16-17, f21-25, f37-53; clearance settled f12); Rim | cutter vs Head | houseboat -31.7 px at f1890 (overlap moving f1884-1891); Rim | speedboat vs Map pin | yacht -30.3 px at f50 (overlap settled f34-36; overlap moving f37-58; clearance settled f29-33); Rim | cutter vs Head | cutter -30.0 px at f1884 (overlap moving f1878-1892); B043 | Patrol course vs Map pin | trireme -26.8 px at f1021 (overlap settled f992-993, f998-999, f1003-1021; overlap moving f988-991, f994-997, f1000-1002, f1022-1026; clearance settled f52-56, f158-162) ...
+OVERALL G0+G8-G11 FAIL failed: G10, G11, G9
