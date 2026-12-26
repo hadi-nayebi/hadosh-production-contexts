@@ -1,0 +1,58 @@
+== line 34-35: the column off the 2017 roof and the seed held in the upper third, straight above the building ==
+   t      cam d m  cam z m  pitch  f mm   roof y px   seed height m   seed x px   column on screen px
+  1:56.84-1:58.4: the camera is 2.8-15 m out; the light climbs the room and the facade and leaves the frame top above the window
+  118.40     15.6       9   -4.0  28.0       376           18          0        481
+  118.60     19.5       9   -4.0  28.0       331           18          0        399
+  118.80     24.2       9   -4.0  28.0       289           18          0        329
+  119.00     30.2       9   -4.0  28.0       243           18          0        270
+  119.20     37.7      10   -4.0  28.0       178           18          0        220
+  119.40     47.0      13   -4.3  28.0        76           21          0        254
+  119.60     58.5      20   -4.8  28.0       -72           29          0        402
+  119.80     73.1      32   -5.7  28.0      -233           41          0        563
+  120.00     91.3      44   -6.9  28.0      -310           53          0        640
+  120.20    114.0      55   -8.2  28.0      -310           64          0        640
+  120.40    142.4      68   -9.5  28.0      -301           75          0        631
+  120.60    176.7      91  -10.7  28.0      -341           96          0        671
+  120.80    219.3     111  -11.8  28.0      -320          113          0        650
+  121.00    272.0     135  -12.5  28.0      -307          135          0        637
+  121.20    330.6     163  -12.9  28.0      -300          160          0        630
+  121.40    401.7     196  -13.0  27.9      -300          192          0        630
+  121.60    488.2     236  -13.0  27.8      -301          232          0        631
+  121.80    593.3     285  -13.0  27.5      -300          282          0        630
+  122.00    721.0     345  -13.0  27.1      -298          343          0        628
+  122.20    843.4     402  -13.0  26.7      -295          403          0        625
+  122.40    986.5     469  -12.8  26.2      -294          477          0        624
+  122.60   1154.0     547  -12.5  25.7      -298          568          0        628
+  122.80   1349.9     638  -11.9  25.2      -307          600          0        552
+  123.00   1579.0     745  -11.1  24.8      -323          600          0        459
+  the seed reaches 600 m at 122.80 (revision 5 2:02.83): from there it spreads east as the film
+  the column: honey light 1/3 of the roof wide (1.7 m) rising from the roof to the seed's base, at 0.8 of the board's glow, unbroken in every frame from 1:57.5; the seed a billowed cumulus (3-5 heads, width 1.6 x height), its base at least 150 px above the horizon line
+
+== line 35-36: the film as a sheet at 600 m, the station hidden ==
+  122.83: film front x    -700 m; camera   653 m up at x    682; station out of frame
+  122.90: film front x    -345 m; camera   689 m up at x    760; station under the film, hidden from above
+  123.00: film front x      92 m; camera   745 m up at x    879; station under the film, hidden from above
+  123.30: film front x    1006 m; camera   873 m up at x   1154; station under the film, hidden from above
+  123.60: film front x    1492 m; camera  1000 m up at x   1477; station under the film, hidden from above
+  124.00: film front x    1765 m; camera  1000 m up at x   1928; station under the film, hidden from above
+  124.50: film front x    1844 m; camera  1000 m up at x   2225; station under the film, hidden from above
+  125.20: film front x    1850 m; camera  1000 m up at x   2700; station under the film, hidden from above
+  the film: opaque (0.85 or more) honey sheet with a warm-white lit leading edge 6-10 px, rain threads hanging from it to the roofs it has reached (proof it is aloft), never translucent over the ground; the front is one ease-out curve, fastest as it leaves the old town
+  the swell (2:05.3-2:07.6) grows from that film by line 5's own curve and drawing model (r6_act1.py, part 1): largest per-frame step of a deck edge 24 px; no jump
+
+== the station outside line 22, Act 4 (C13, C14 with the yaw to -15 deg over 2:07.0-2:10.6, back by 2:14.4) ==
+  in frame 128.9-129.6 s (after the swell), at -730 px, 2795 m away: hall and stacks about 3490 px^2 = 0.17 % of the frame; plume off, windows dark (far level of detail)
+
+== line 38 (2:14.40-2:16.26): two windows, the family's and hers, 42 mm ==
+  134.81 "use it": the son's phone writes back       : 10.9 m out, seated figures  185 px, standing  350 px; family window centre  +463 px, hers  -463 px, outer edges  751 /  -751 px
+  135.77 "live through it": his mother passes a dish :  9.7 m out, seated figures  208 px, standing  393 px; family window centre  +521 px, hers  -521 px, outer edges  845 /  -845 px
+  136.26 line end                                    :  9.5 m out, seated figures  212 px, standing  401 px; family window centre  +554 px, hers  -507 px, outer edges  884 /  -837 px
+
+== line 39: the message read 2:17.50-2:19.66 (7 words need 2.1 s) while the push and the truck finish ==
+  drift at the message's ends <= 284 px/s (cap 300); its em 99 px at 2:17.50 (>= 63), 107 px at 8 m
+
+== line 40: "river" lifts on "turn" (2:19.66) and rises on C1's own curve (no whip) ==
+  139.66: the word   22.0 m up, rising    0.0 m/s;  140.20: the word   22.4 m up, rising    2.0 m/s;  140.66: the word   24.2 m up, rising    6.5 m/s;  141.20: the word   30.0 m up, rising   15.8 m/s;  141.66: the word   40.0 m up, rising   28.6 m/s;  142.40: the word   72.7 m up, rising   62.5 m/s;  143.00: the word  120.8 m up, rising   98.3 m/s;  143.66: the word  200.0 m up, rising  146.0 m/s;  144.22: the word  301.0 m up, rising  219.0 m/s;  144.40: the word  339.5 m up, rising  204.8 m/s;  145.40: the word  430.0 m up, rising    0.0 m/s;
+  the facade behind it scrolls at most 1469 px/s in the first 1.5 s (C1 at the opening: 1469 px/s): the same curve, so the same rate; the animatic rose two frame heights in 0.25 s (about 8,600 px/s)
+  300 m at 144.22; then one ease to rest at 430 m at 2:25.4 (fade from 2:24.4), 170 m under the base, never rising back or overshooting; K13 moves to 2:23.0, the word 121 m up
+  contrast: "river" sits right of the opening, over the shaded facade (cream 4.99:1), and rises up the facade above it (no lit window above: the roof parapet), then against the shaded underside (4.71:1); no rain bead within one em of its letters; the lamp stays left of its path

@@ -1,0 +1,56 @@
+climb taper from 73.54 s; top 25300 m
+C7: peak speed / nearest surface in view 0.504/s at 63.63 s
+C8: peak speed / nearest surface in view 0.686/s at 71.17 s
+C9: peak speed / nearest surface in view 0.643/s at 74.10 s
+slowest speed 0.97 m/s at 60.53 s (never zero)
+ t= 60.5 x=    1880 y=   13 z=     255 v=(      0,      1) nearest      561 rate 0.00 pitch  -11.5 f 45.0
+ t= 61.6 x=    1837 y=   11 z=     245 v=(   -101,    -22) nearest      578 rate 0.18 pitch   -9.9 f 45.6
+ t= 62.1 x=    1775 y=    7 z=     233 v=(   -169,    -31) nearest      596 rate 0.29 pitch   -8.1 f 46.4
+ t= 63.0 x=    1569 y=   -6 z=     203 v=(   -281,    -31) nearest      635 rate 0.45 pitch   -4.4 f 48.4
+ t= 64.1 x=    1225 y=  -27 z=     181 v=(   -323,     -6) nearest      725 rate 0.45 pitch   -3.0 f 49.9
+ t= 64.6 x=    1069 y=  -37 z=     180 v=(   -298,      0) nearest      721 rate 0.41 pitch   -3.0 f 50.0
+ t= 66.1 x=     749 y=  -57 z=     281 v=(   -110,    141) nearest      834 rate 0.21 pitch   -6.6 f 47.5
+ t= 67.3 x=     700 y=  -60 z=     512 v=(      0,    256) nearest     1005 rate 0.25 pitch  -15.6 f 40.3
+ t= 67.6 x=     700 y=  -60 z=     591 v=(      0,    251) nearest     1070 rate 0.23 pitch  -18.0 f 38.2
+ t= 68.1 x=     700 y=  -60 z=     709 v=(      0,    248) nearest      658 rate 0.38 pitch  -21.4 f 34.6
+ t= 69.1 x=     700 y=  -60 z=    1006 v=(      0,    352) nearest      693 rate 0.51 pitch  -24.8 f 28.8
+ t= 70.0 x=     700 y=  -60 z=    1377 v=(      0,    482) nearest      727 rate 0.66 pitch  -25.0 f 25.5
+ t= 71.1 x=     700 y=  -60 z=    1921 v=(      0,    563) nearest      847 rate 0.67 pitch  -25.0 f 24.1
+ t= 73.1 x=     700 y=  -60 z=    4697 v=(      0,   2934) nearest     4446 rate 0.66 pitch  -25.0 f 24.0
+ t= 74.1 x=     703 y=  -60 z=    9376 v=(     90,   6911) nearest    10754 rate 0.64 pitch  -25.0 f 24.0
+ t= 75.1 x=    3446 y=  -60 z=   17894 v=(   6310,   8697) nearest    22240 rate 0.48 pitch  -25.0 f 24.0
+ t= 76.1 x=   12570 y=  -60 z=   24131 v=(  10688,   3249) nearest    30649 rate 0.36 pitch  -25.0 f 24.0
+ t= 77.1 x=   21822 y=  -60 z=   25298 v=(   6482,     29) nearest    32343 rate 0.20 pitch  -25.0 f 24.0
+ t= 77.6 x=   24065 y=  -60 z=   25304 v=(   2473,      4) nearest    33118 rate 0.07 pitch  -25.0 f 24.0
+ t= 78.0 x=   24491 y=  -60 z=   25225 v=(   -137,   -507) nearest    33041 rate 0.02 pitch  -25.0 f 24.0
+ t= 78.3 x=   24300 y=  -60 z=   25000 v=(   -900,   -900) nearest    32729 rate 0.04 pitch  -25.0 f 24.0
+ height 600 m at 67.64 s
+ height 1400 m at 70.05 s
+ height 2000 m at 71.23 s
+ height 5300 m at 73.29 s
+ height 10800 m at 74.30 s
+glide peak (x) 325 m/s at 63.90; at 64.1: x 1225, z 181
+east drift peak 10.7 km/s at 76.12; reverses at 77.97
+pitch C7 -11.5->-3 (60.5-64.1) 4.43; C8 -3->-25 (64.6-69.6) 8.25 deg/s; yaw 0->19 (60.0-64.5) 7.92 and 19->0 (66.6-71.2) 7.74 deg/s
+zoom C7 45->50 peak 4.94 %/s; C8 50->24 peak 0.197/s
+C7 zoom minus allowed (max) -0.1153 (<= 0 passes)
+C8 zoom minus allowed (max) -0.0121 (<= 0 passes)
+the power station on screen (x px from centre, negative = left; stack base and top y px):
+  t=56.37: x   -418 px, stacks  -301 to  -240 px (  60 px tall),  8395 m ahead, yaw  0.0, 45.0 mm (title-safe x 864, y 486)
+  t=58.70: x  -1002 px, stacks   156 to   352 px ( 196 px tall),  2714 m ahead, yaw  0.0, 45.0 mm (title-safe x 864, y 486)
+  t=60.00: x  -1119 px, stacks   226 to   451 px ( 225 px tall),  2388 m ahead, yaw  0.0, 45.0 mm (title-safe x 864, y 486)
+  t=60.82: x  -1079 px, stacks   226 to   450 px ( 224 px tall),  2398 m ahead, yaw  0.9, 45.0 mm (title-safe x 864, y 486)
+  t=61.38: x   -973 px, stacks   201 to   424 px ( 223 px tall),  2423 m ahead, yaw  3.3, 45.3 mm (title-safe x 864, y 486)
+  t=61.64: x   -908 px, stacks   176 to   400 px ( 223 px tall),  2430 m ahead, yaw  4.9, 45.6 mm (title-safe x 864, y 486)
+  t=62.50: x   -682 px, stacks    48 to   282 px ( 235 px tall),  2382 m ahead, yaw 11.5, 47.3 mm (title-safe x 864, y 486)
+  t=63.50: x   -554 px, stacks   -79 to   189 px ( 268 px tall),  2164 m ahead, yaw 17.5, 49.4 mm (title-safe x 864, y 486)
+  t=64.10: x   -612 px, stacks  -104 to   192 px ( 296 px tall),  1986 m ahead, yaw 18.9, 49.9 mm (title-safe x 864, y 486)
+  t=64.67: x   -734 px, stacks  -125 to   199 px ( 324 px tall),  1816 m ahead, yaw 19.0, 50.0 mm (title-safe x 864, y 486)
+  t=65.27: x   -863 px, stacks  -148 to   204 px ( 351 px tall),  1665 m ahead, yaw 19.0, 49.7 mm (title-safe x 864, y 486)
+  t=66.00: x   -950 px, stacks  -174 to   190 px ( 363 px tall),  1551 m ahead, yaw 19.0, 47.9 mm (title-safe x 864, y 486)
+  t=66.40: x   -945 px, stacks  -164 to   190 px ( 354 px tall),  1527 m ahead, yaw 19.0, 46.1 mm (title-safe x 864, y 486)
+  t=67.00: x   -877 px, stacks  -138 to   184 px ( 322 px tall),  1535 m ahead, yaw 18.9, 42.4 mm (title-safe x 864, y 486)
+  t=67.60: x   -814 px, stacks  -144 to   133 px ( 277 px tall),  1570 m ahead, yaw 17.6, 38.2 mm (title-safe x 864, y 486)
+K8 (1:04.1): camera x 1225 y -27 z 181; deck base 896 px above centre at 1.5 km ahead
+K9 (1:17.6): camera x 24.1 km, z 25.3 km; limb dip 5.10 deg = 463 px above centre; coast 562 px below centre; horizon 568 km
+the break walls in frame while rising through them (1:07.6-1:10.05): pitch -18.0 to -25.0 deg; rays steeper than 24 deg pass under the west wall into the old town under the base

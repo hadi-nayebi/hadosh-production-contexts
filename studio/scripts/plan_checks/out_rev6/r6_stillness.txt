@@ -1,0 +1,75 @@
+== part 1: calibration against animatic v2 (the plan as drawn), the reviewer's grid metric ==
+  stretch                                  estimate: mean cells  near-still  mostly-unch.   measured: mean cells  near-still  mostly-unch.
+  lines 2-3 underside, 0:05.9-0:09.7           4.4           0 %        89 %               4.4           3 %        97 %
+  lines 6-8 wall, 0:16.6-0:26.2                4.0          83 %       100 %               4.0          79 %        95 %
+  line 10 copies, 0:29.24-0:35.65             16.0           0 %         0 %              13.7           2 %         2 %
+  lines 14-17 rooms, 0:43.11-0:51.84           8.0           0 %         0 %               7.9           0 %        20 %
+  lines 30-32 board, 1:38.07-1:50.82          12.0           0 %         0 %              11.7           0 %         0 %
+  -> the estimate calls 0:16.6-0:26.2 near-still and mostly unchanged, as measured (the reviewer's 9.6 s frozen wall);
+     revision 5's whole-frame estimate called the same stretch moving (1.1-2.4 %, no run over 2 s).
+
+== part 2: revision 6, every line (scenes revision 6 does not restage use the conservative v2-like classes "fddf") ==
+ line  time             min cells  mean cells  longest near-still  longest mostly-unchanged
+   1  0:01.73-0:02.47      16       16.0         0.0 s               0.0 s        (v2 measured: 16.0 cells, runs 0.0 / 0.0 s)
+   2  0:02.97-0:06.10      16       16.0         0.0 s               0.0 s        (v2 measured: 11.6 cells, runs 0.0 / 0.6 s)
+   3  0:06.68-0:08.67      16       16.0         0.0 s               0.0 s        (v2 measured:  4.2 cells, runs 0.0 / 2.6 s)
+   4  0:09.19-0:12.46      16       16.0         0.0 s               0.0 s        (v2 measured: 10.2 cells, runs 0.1 / 0.7 s)
+   5  0:13.08-0:16.78       4       15.2         0.1 s               0.1 s        (v2 measured:  8.1 cells, runs 0.6 / 1.4 s)
+   6  0:17.38-0:19.25      16       16.0         0.0 s               0.0 s        (v2 measured:  3.4 cells, runs 2.3 / 2.4 s)
+   7  0:19.85-0:24.28      16       16.0         0.0 s               0.0 s        (v2 measured:  4.0 cells, runs 3.4 / 5.1 s)
+   8  0:24.86-0:26.92      16       16.0         0.0 s               0.0 s        (v2 measured:  7.7 cells, runs 1.0 / 1.2 s)
+   9  0:27.44-0:28.44      16       16.0         0.0 s               0.0 s        (v2 measured:  6.1 cells, runs 0.1 / 0.8 s)
+  10  0:29.24-0:35.65       8       14.8         0.0 s               0.0 s        (v2 measured: 13.5 cells, runs 0.1 / 0.1 s)
+  11  0:36.21-0:38.60       8        8.0         0.0 s               0.0 s        (v2 measured: 15.5 cells, runs 0.0 / 0.0 s)
+  12  0:39.48-0:40.46       8       10.2         0.0 s               0.0 s        (v2 measured: 13.2 cells, runs 0.0 / 0.1 s)
+  13  0:41.07-0:42.49      12       12.0         0.0 s               0.0 s        (v2 measured: 15.6 cells, runs 0.0 / 0.0 s)
+  14  0:43.11-0:44.98      12       15.2         0.0 s               0.0 s        (v2 measured:  8.6 cells, runs 0.0 / 0.0 s)
+  15  0:45.58-0:46.73      16       16.0         0.0 s               0.0 s        (v2 measured:  7.9 cells, runs 0.0 / 0.3 s)
+  16  0:47.15-0:48.80      16       16.0         0.0 s               0.0 s        (v2 measured:  7.9 cells, runs 0.0 / 0.2 s)
+  17  0:49.36-0:51.84      16       16.0         0.0 s               0.0 s        (v2 measured:  7.6 cells, runs 0.0 / 0.6 s)
+  18  0:52.34-0:53.32      16       16.0         0.0 s               0.0 s        (v2 measured: 12.9 cells, runs 0.0 / 0.1 s)
+  19  0:53.66-0:55.71      16       16.0         0.0 s               0.0 s        (v2 measured: 15.8 cells, runs 0.0 / 0.0 s)
+  20  0:56.37-0:58.72      16       16.0         0.0 s               0.0 s        (v2 measured: 16.0 cells, runs 0.0 / 0.0 s)
+  21  0:59.44-1:00.82       8       15.2         0.0 s               0.0 s        (v2 measured: 16.0 cells, runs 0.0 / 0.0 s)
+  22  1:01.38-1:07.01       8       11.1         0.0 s               0.0 s        (v2 measured: 15.8 cells, runs 0.0 / 0.0 s)
+  23  1:07.61-1:12.56       8       15.7         0.0 s               0.0 s        (v2 measured: 13.1 cells, runs 0.0 / 0.1 s)
+  24  1:13.03-1:13.64      16       16.0         0.0 s               0.0 s        (v2 measured:  8.0 cells, runs 0.0 / 0.6 s)
+  25  1:14.39-1:23.61       8       15.5         0.0 s               0.0 s        (v2 measured: 13.8 cells, runs 0.0 / 0.3 s)
+  26  1:24.47-1:25.68      16       16.0         0.0 s               0.0 s        (v2 measured: 14.9 cells, runs 0.0 / 0.0 s)
+  27  1:26.28-1:28.77      16       16.0         0.0 s               0.0 s        (v2 measured: 15.5 cells, runs 0.0 / 0.0 s)
+  28  1:29.39-1:30.69       8       14.3         0.0 s               0.0 s        (v2 measured: 13.9 cells, runs 0.1 / 0.2 s)
+  29  1:31.24-1:37.51       8       13.6         0.0 s               0.0 s        (v2 measured: 12.1 cells, runs 0.2 / 0.3 s)
+  30  1:38.07-1:41.92       8        8.0         0.0 s               0.0 s        (v2 measured: 12.7 cells, runs 0.0 / 0.0 s)
+  31  1:42.50-1:45.52       8        8.0         0.0 s               0.0 s        (v2 measured: 11.2 cells, runs 0.0 / 0.0 s)
+  32  1:46.10-1:50.82       8        8.0         0.0 s               0.0 s        (v2 measured: 11.4 cells, runs 0.0 / 0.0 s)
+  33  1:51.34-1:56.27       8       15.4         0.0 s               0.0 s        (v2 measured: 14.2 cells, runs 0.0 / 0.0 s)
+  34  1:56.84-1:59.56      10       14.4         0.0 s               0.0 s        (v2 measured: 14.9 cells, runs 0.0 / 0.0 s)
+  35  2:00.41-2:03.92      10       15.7         0.0 s               0.0 s        (v2 measured: 16.0 cells, runs 0.0 / 0.0 s)
+  36  2:04.56-2:08.05      16       16.0         0.0 s               0.0 s        (v2 measured: 10.5 cells, runs 0.0 / 0.4 s)
+  37  2:08.64-2:14.00      16       16.0         0.0 s               0.0 s        (v2 measured: 15.2 cells, runs 0.0 / 0.0 s)
+  38  2:14.40-2:16.26       8       15.0         0.0 s               0.0 s        (v2 measured: 13.3 cells, runs 0.0 / 0.0 s)
+  39  2:16.75-2:18.32       8        8.0         0.0 s               0.0 s        (v2 measured: 12.2 cells, runs 0.0 / 0.0 s)
+  40  2:18.72-2:22.39       8       13.7         0.0 s               0.0 s        (v2 measured: 15.3 cells, runs 0.0 / 0.0 s)
+
+ stretches of either kind over 0.5 s, whole film: none
+ longest: 0.0 s (the gate fails any over 2.0 s)
+ lines 6-8 (0:16.9-0:27.6) in detail: cells active per 0.5 s step
+   0:16.90: 16 of 16 cells, mean change  4.0 %
+   0:17.60: 16 of 16 cells, mean change 36.7 %
+   0:18.30: 16 of 16 cells, mean change 43.8 %
+   0:19.00: 16 of 16 cells, mean change 43.8 %
+   0:19.70: 16 of 16 cells, mean change 43.8 %
+   0:20.40: 16 of 16 cells, mean change 43.8 %
+   0:21.10: 16 of 16 cells, mean change 43.8 %
+   0:21.80: 16 of 16 cells, mean change 43.8 %
+   0:22.50: 16 of 16 cells, mean change 43.8 %
+   0:23.20: 16 of 16 cells, mean change 34.9 %
+   0:23.90: 16 of 16 cells, mean change 17.4 %
+   0:24.60: 16 of 16 cells, mean change 12.6 %
+   0:25.30: 16 of 16 cells, mean change 40.3 %
+   0:26.00: 16 of 16 cells, mean change 53.4 %
+   0:26.70: 16 of 16 cells, mean change 46.5 %
+   0:27.40: 16 of 16 cells, mean change 43.0 %
+
+ sensitivity: lines 6-8 if the face were drawn as v2 drew it (a flat gradient, class f) instead of with its cumulus columns:
+   cells active 8-16 of 16 (mean 12.1); mostly-unchanged steps 0 of 108: so the plan requires the columns (face luminance varying 6 % or more at 40-120 px): with them every cell moves

@@ -1,0 +1,77 @@
+== 1. the deck thickness as one curve (line 5; Act 4 uses the same curve and model) ==
+ sink (12.5, 13.7), film held 13.7-14.21, swell (14.21, 16.71) (both quintic, C2 at both ends)
+ largest per-frame step of any deck edge: 48.2 px at 13.10 (top edge of the face); every edge moves continuously: no one-frame jump (the animatic jumped 45 % of the frame in 0.1 s)
+  12.50: thickness  800.0 m: the face  -465 ->   465 px, its billowed top against the sky
+  12.90: thickness  632.6 m: the face  -465 ->   271 px, its billowed top against the sky
+  13.10: thickness  401.2 m: the face  -465 ->     1 px, its billowed top against the sky
+  13.30: thickness  169.8 m: the face  -465 ->  -268 px (197.5 px), the top surface seen from above  -268 ->   -11 px ( 257 px of sheet, 23.8 % of the frame height)
+  13.70: thickness    2.4 m: the face  -465 ->  -462 px ( 2.8 px), the top surface seen from above  -462 ->   -18 px ( 444 px of sheet, 41.1 % of the frame height)
+  14.00: thickness    2.4 m: the face  -465 ->  -462 px ( 2.8 px), the top surface seen from above  -462 ->   -18 px ( 444 px of sheet, 41.1 % of the frame height)
+  14.21: thickness    2.4 m: the face  -464 ->  -462 px ( 2.8 px), the top surface seen from above  -462 ->   -18 px ( 443 px of sheet, 41.1 % of the frame height)
+  14.80: thickness   73.6 m: the face  -464 ->  -378 px (85.4 px), the top surface seen from above  -378 ->   -15 px ( 364 px of sheet, 33.7 % of the frame height)
+  15.30: thickness  306.5 m: the face  -463 ->  -108 px (355.1 px), the top surface seen from above  -108 ->    -4 px ( 104 px of sheet,  9.6 % of the frame height)
+  15.60: thickness  484.3 m: the face  -463 ->    98 px, its billowed top against the sky
+  16.00: thickness  686.3 m: the face  -463 ->   331 px, its billowed top against the sky
+  16.71: thickness  800.0 m: the face  -462 ->   462 px, its billowed top against the sky
+ the 2024 film: a sheet 444 px deep across the whole width (its front edge 2.8 px), the brightest field in frame with its glint; it never reads as "gone"
+ the top passes eye level (top = 1,000 m) at about 13.10 (sink) and 15.47 (swell): drawn as cumulus heads with relief, with 180-degree motion blur, never a flat blotched field
+
+== 2. C3 (revision 6): truck north, down and tilt, up with the band of light, drift back ==
+ peaks against the nearest surface in view: lateral 0.207/s at 20.75 (cap 0.5); height 0.054/s at 18.45 (cap 0.7); axial 0.0020/s (cap 0.7)
+ slowest camera speed 2.24 m/s at 13.10 (never zero: the steady pull-back carries it)
+ truck: 950 m north over 16.9-24.6 (peak 231 m/s), back over 24.6-35.4 (peak 165 m/s); the lateral turn at 24.6 falls inside the rise (24.3-27.6), so the vertical move carries the speed through it
+ pitch 0 -> -15.0 over (16.9, 20.0) (9.07 deg/s) and back over (24.3, 27.6) (8.52 deg/s), cap 10; height 1,000 -> 900 -> 1,000 m on the same keys
+ image speed of the face at its distance (px/s), the truck: 18.0: 64, 20.8: 265, 22.5: 166, 24.6: 0, 27.0: 89, 30.0: 186, 33.0: 88
+ the frame at the low point (0:21.0): what fills each part (rows from the top)
+  camera 900 m up, 1118 m off the face, pitch -15, 24 mm
+     81 -> +540 px: the honey face above the strip (43 % of the frame height), sliding left as the camera trucks
+     -1 ->   81 px: the strip, building (centre of frame)
+  -540 ->    -1 px: under the base line, the coast, the quay and the city under the deck, from 1157 m to 3353 m out (x +1.81 to -0.39 km): lit windows, streets, the sheets rising (50 % of the frame height)
+
+== 3. the sheets (line 6-7): word law, a sheet is 6 line heights tall = height / 7.5 ==
+  at  60 m up, 1300 m away:   8.0 m tall =    7 px;  at  60 m up, 2000 m away:   8.0 m tall =    5 px;  at  60 m up, 2800 m away:   8.0 m tall =    4 px;
+  at 150 m up, 1300 m away:  20.0 m tall =   17 px;  at 150 m up, 2000 m away:  20.0 m tall =   12 px;  at 150 m up, 2800 m away:  20.0 m tall =    9 px;
+  at 300 m up, 1300 m away:  40.0 m tall =   36 px;  at 300 m up, 2000 m away:  40.0 m tall =   25 px;  at 300 m up, 2800 m away:  40.0 m tall =   18 px;
+  at 450 m up, 1300 m away:  60.0 m tall =   56 px;  at 450 m up, 2000 m away:  60.0 m tall =   37 px;  at 450 m up, 2800 m away:  60.0 m tall =   27 px;
+  at 590 m up, 1300 m away:  78.7 m tall =   75 px;  at 590 m up, 2000 m away:  78.7 m tall =   50 px;  at 590 m up, 2800 m away:  78.7 m tall =   36 px;
+  -> sheets read as pages (20 px and more) from about 150 m up and arrive at the foot 50-60 px tall, the height of the row they join
+
+== 4. the strip: the row, measured from the fonts (em 58 m) ==
+  y    -742 ..    -664 m   1.35 em  S  Arabic ("light")
+  y    -623 ..    -244 m   6.54 em  L  a novel's first line
+  y    -203 ..     -87 m   2.00 em  S  Chinese ("news")
+  y     -47 ..     246 m   5.05 em  L  a recipe
+  y     287 ..     383 m   1.66 em  S  Cyrillic ("world")
+  y     424 ..     667 m   4.20 em  L  code
+  y     708 ..     849 m   2.44 em  S  Greek ("word")
+  y     890 ..    1247 m   6.17 em  L  a headline
+  y    1288 ..    1617 m   5.67 em  L  a forum post
+  y    1657 ..    1778 m   2.08 em  S  Devanagari ("truth")
+  y    1818 ..    2313 m   8.53 em  L  an encyclopedia line
+  one repeat 3096 m (53.4 em); it repeats along the whole coast
+  em on screen: 67.5 px at 1:13.1 down to 64.6 px at 0:35.4 (>= 63)
+  17.40 (camera y    2 m): 3 Latin-script kinds + 3 other scripts wholly in title-safe: Arabic ("light"), a novel's first line, Chinese ("news"), a recipe, Cyrillic ("world"), code
+  19.00 (camera y  122 m): 3 Latin-script kinds + 3 other scripts wholly in title-safe: a novel's first line, Chinese ("news"), a recipe, Cyrillic ("world"), code, Greek ("word")
+  19.85 (camera y  274 m): 2 Latin-script kinds + 3 other scripts wholly in title-safe: Chinese ("news"), a recipe, Cyrillic ("world"), code, Greek ("word")
+  20.50 (camera y  417 m): 2 Latin-script kinds + 3 other scripts wholly in title-safe: Chinese ("news"), a recipe, Cyrillic ("world"), code, Greek ("word")
+  22.00 (camera y  744 m): 2 Latin-script kinds + 2 other scripts wholly in title-safe: Cyrillic ("world"), code, Greek ("word"), a headline
+  23.50 (camera y  928 m): 3 Latin-script kinds + 2 other scripts wholly in title-safe: Cyrillic ("world"), code, Greek ("word"), a headline, a forum post
+  24.28 (camera y  949 m): 3 Latin-script kinds + 2 other scripts wholly in title-safe: Cyrillic ("world"), code, Greek ("word"), a headline, a forum post
+  25.45 (camera y  946 m): 3 Latin-script kinds + 2 other scripts wholly in title-safe: Cyrillic ("world"), code, Greek ("word"), a headline, a forum post
+  27.60 (camera y  822 m): 2 Latin-script kinds + 2 other scripts wholly in title-safe: Cyrillic ("world"), code, Greek ("word"), a headline
+  30.00 (camera y  475 m): 2 Latin-script kinds + 3 other scripts wholly in title-safe: Chinese ("news"), a recipe, Cyrillic ("world"), code, Greek ("word")
+  33.00 (camera y   73 m): 3 Latin-script kinds + 2 other scripts wholly in title-safe: a novel's first line, Chinese ("news"), a recipe, Cyrillic ("world"), code
+  35.40 (camera y    0 m): 3 Latin-script kinds + 3 other scripts wholly in title-safe: Arabic ("light"), a novel's first line, Chinese ("news"), a recipe, Cyrillic ("world"), code
+  seen by the end of line 7 (0:24.28): 9 of 11 kinds: Arabic ("light"), Chinese ("news"), Cyrillic ("world"), Greek ("word"), a forum post, a headline, a novel's first line, a recipe, code
+  not yet seen by then: Devanagari ("truth"), an encyclopedia line
+  descenders: baseline 0.30 of the row (22.5 m) above its foot; the deepest descender 0.25 em = 14.5 m: never clipped
+
+== 5. the glint on "tenth" (0:25.45), the band of light, the full wall ==
+  24.95: the strip's top edge at    58 px (moving  -102 px/s as the camera rises); the glint at  -960 px across, 1,536 px/s, a warm-white core 14 px with a 40 px glow
+  25.20: the strip's top edge at    26 px (moving  -160 px/s as the camera rises); the glint at  -576 px across, 1,536 px/s, a warm-white core 14 px with a 40 px glow
+  25.45: the strip's top edge at   -20 px (moving  -208 px/s as the camera rises); the glint at  -192 px across, 1,536 px/s, a warm-white core 14 px with a 40 px glow
+  25.70: the strip's top edge at   -77 px (moving  -241 px/s as the camera rises); the glint at   192 px across, 1,536 px/s, a warm-white core 14 px with a 40 px glow
+  26.20: the strip's top edge at  -202 px (moving  -245 px/s as the camera rises); the glint at   960 px across, 1,536 px/s, a warm-white core 14 px with a 40 px glow
+  27.60: wall top 19.45 deg, base 19.45 deg against title-safe 20.79: whole wall in title-safe
+  30.00: wall top 19.37 deg, base 19.37 deg against title-safe 20.79: whole wall in title-safe
+  35.40: wall top 19.18 deg, base 19.18 deg against title-safe 20.79: whole wall in title-safe

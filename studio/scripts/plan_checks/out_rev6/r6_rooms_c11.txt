@@ -1,0 +1,44 @@
+== rooms: every item inside title-safe while shown, drift under 300 px/s, one must-read at a time ==
+  room 1 "Quay Diner / 400 m"                    44.20-45.70: drift <= 266 px/s, worst edge  821 px (864) pass
+  room 2 "Running late."                         46.40-47.60: drift <= 292 px/s, worst edge  587 px (864) pass
+  room 4 "Llego el martes." (recognition)        49.40-50.00: drift <= 244 px/s, worst edge  821 px (864) pass
+  room 3 "12-month lease / 60 days' notice"      49.25-50.75: drift <= 284 px/s, worst edge  678 px (864) pass
+  room 4 beads gathering in the opening          51.15-51.45: drift <= 143 px/s, worst edge  523 px (864) pass
+  room 4 "I arrive / on Tuesday."                51.75-52.95: drift <= 133 px/s, worst edge  430 px (864) pass
+  all inside and slow enough: True; must-read items overlapping: none
+  rule check (an answer only after its input left the frame, beads 1.2 s): room 2 rings out 44.9 -> land 46.1; room 3 pages out 47.75 -> land 48.95; room 4 card line out 50.25 -> land 51.45
+  on the words: "voice" 45.68 = beads on the thread above room 2 (her rings left 44.9); "text" 46.41 = "Running late." whole; "a long document" 47.15 = the pages lift; "summary" 48.46 = beads falling, the summary whole 49.25 (0.45 s after the word); "are read" 50.93-51.26 = beads on his thread; "in" 51.38 = beads in his opening; "another" 51.50-51.84 = the English forming, whole at 51.75
+  room 2's sound-rings at the window (word law at 22 m: 0.30 m across as they leave her phone) = 53 px (>= 20)
+
+== the 2017 office, line 29 (1:31.24-1:37.51): what fills the frame as the camera rises and tilts ==
+   t      eye(m)  pitch  f mm   share of the frame on: books/desk   table   board   bare floor/wall
+   92.15   0.38   -45.0 150.0        100 %          0 %     0 %       0 %
+   92.40   0.38   -44.7 149.3        100 %          0 %     0 %       0 %
+   92.65   0.41   -43.7 145.2        100 %          0 %     0 %       0 %
+   92.90   0.48   -42.4 136.5         51 %         49 %     0 %       0 %
+   93.15   0.57   -41.0 124.0          0 %        100 %     0 %       0 %
+   93.40   0.69   -39.4 109.9          0 %        100 %     0 %       0 %
+   93.65   0.80   -37.5  96.1          0 %        100 %     0 %       0 %
+   93.90   0.90   -35.4  84.3          0 %        100 %     0 %       0 %
+   94.15   0.96   -33.1  75.4          0 %        100 %     0 %       0 %
+   94.40   0.99   -30.6  69.4          0 %        100 %     0 %       0 %
+   94.65   1.00   -28.1  66.2          0 %        100 %     0 %       0 %
+   94.90   1.00   -25.6  65.1          0 %        100 %     0 %       0 %
+   95.15   1.00   -23.1  65.0          0 %        100 %     0 %       0 %
+   95.40   1.00   -20.6  65.0          0 %         95 %     5 %       0 %
+   95.65   1.00   -18.1  65.0          0 %         76 %    22 %       2 %
+   95.90   1.00   -15.6  65.0          0 %         56 %    39 %       5 %
+   96.15   1.00   -13.1  65.0          0 %         41 %    56 %       2 %
+   96.40   1.00   -10.6  65.0          0 %         27 %    68 %       5 %
+   96.65   1.00    -8.1  65.0          0 %         12 %    83 %       5 %
+   96.90   1.00    -5.6  65.0          0 %          0 %    95 %       5 %
+  most bare floor or wall in any frame: 5 % at 95.90 (revision 5: the whole frame bare 1:33.3-1:33.9)
+  the tilt (revision 5's governor, r5_c11.py, with the lens starting at 150 mm): -45 -> -4.0 deg over 92.15-97.08, image speed at the frame centre <= 700 px/s (cap 700); the frame holds the desk's dictionaries round the paper to about 1:32.8, so the paper leaves inside a frame of books, not over bare desk
+
+== line 31 (1:42.50-1:45.52): the architecture drawn around attention ==
+  1:42.50-1:43.40: attention motif drawn first, centred where the diagram goes: a fan of arcs from five dots into one (honey #B9772A, 8 px)
+  1:43.40-1:43.95: a freshly erased patch of board round it (eraser smear), so the new drawing is the darkest marker on the board
+  1:43.95-1:44.73: "a new architecture": the first stack of six boxes drawn outward around the motif, bottom to top, each with its own small fan
+  1:44.20-1:44.80: the second stack drawn beside it, the dashed link from the first into the second
+  1:44.79-1:45.52: "around attention": every fan glints honey together, the centre one brightest; the stacks stay black
+  every stroke is drawn in writing order at about 1.2 m/s on the board (35 px/s at 65 mm and 5.5 m: one stroke per 0.1-0.3 s), never wiped in; the drift north is 0.30-0.42 m/s (190-263 px/s) and nothing here must be read
