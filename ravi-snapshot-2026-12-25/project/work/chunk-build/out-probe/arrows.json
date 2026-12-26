@@ -1,0 +1,77 @@
+{
+ "_status": "filled U3-SPEC-FILL Dec 25 2026 from accepted v6 dump (check_dump PASS, 4084 frames); owned TODO rows name their job",
+ "layer": "arrows",
+ "patterns": [
+  "P1",
+  "P2",
+  "P5c"
+ ],
+ "kit": "kit/arrow_seat.py + kit/world_sizing.py (merged from kit-staging)",
+ "rules": {
+  "head_dims": "arrows.head_dims(shaft_d, length): length 8.5 x shaft, base 0.80 x length, <=35% arrow length; computed by the builder, never literals",
+  "seat": "lowest cone point >= surface top: lift rod+head so axis z = tray_z + base_r",
+  "sizing": "world only; builder refuses 'camera'",
+  "upgrade_gate": "kit/arrows.needs_upgrade gates any conversion; no blanket upgrade"
+ },
+ "history_axis": [
+  {
+   "id": "B023 EARLIER",
+   "shaft_d": 0.018,
+   "length": 0.852,
+   "surface_z": 0.083,
+   "clearance": 0.0,
+   "head": "standard",
+   "sizing": "world",
+   "overlap": null
+  },
+  {
+   "id": "B023 RECENT",
+   "shaft_d": 0.018,
+   "length": 0.852,
+   "surface_z": 0.083,
+   "clearance": 0.0,
+   "head": "standard",
+   "sizing": "world",
+   "overlap": null
+  }
+ ],
+ "history_axis_placement": {
+  "B023 EARLIER": {
+   "start": [
+    0.1,
+    -0.497
+   ],
+   "end": [
+    0.1,
+    0.355
+   ]
+  },
+  "B023 RECENT": {
+   "start": [
+    0.1,
+    -0.663
+   ],
+   "end": [
+    0.1,
+    -1.515
+   ]
+  }
+ },
+ "map_arrows": {
+  "defaults": {
+   "seat": {
+    "surface": "tray",
+    "surface_z": 0.083,
+    "hub_z": 0.1442
+   },
+   "sizing": "world"
+  },
+  "items": []
+ },
+ "overlap_episodes": [],
+ "known_bad": {
+  "B023 head": "v6 0.268 x 0.24 sunk ~0.10 u",
+  "boat heads": "v6 dip 0.024 u",
+  "scale channels": "v6 per-frame camera scale keys"
+ }
+}

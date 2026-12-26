@@ -1,0 +1,20 @@
+cpulock: critical waited 31.7s
+DRYRUN chunk 1-842: 18 rows skipped (not drawn in range), scoped spec /home/hatch/workspace/projects/section-zero-blender/unit3-build/spec-chunk-0001-0842
+DRYRUN /home/hatch/workspace/projects/section-zero-blender/unit3-build/spec-chunk-0001-0842: FAIL
+  L0_render      ok
+  L1_sets        ok
+  L2_assets      ok
+  L3_desk_words  ok
+  L2c_arrows     ok
+  L4_anim        ok
+  L4b_hide       ok
+  L5_look        ok
+  L5b_fades      ok
+  L6_camera      ok
+  L6b_rigs       ok
+  L6c_grid       ERROR: AttributeError: 'FakeObject' object has no attribute 'matrix_parent_inverse'  [arrow_layer.py:895 build_grid <- grid_asset.py:675 place <- grid_asset.py:651 _parent]
+  L7_sound       ok
+  spec paths dereferenced: 937
+  census assets     unit3-build/assets/u3_props.blend objects=778 materials=282 collections=11
+  census dictionary kit/assets/dictionary.blend objects=40 materials=15 collections=1
+  census sets       kit/workshop_set.blend objects=639 materials=70 collections=11

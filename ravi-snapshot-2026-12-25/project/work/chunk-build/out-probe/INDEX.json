@@ -1,0 +1,74 @@
+{
+ "_status": "filled U3-SPEC-FILL Dec 25 2026 from accepted v6 dump (check_dump PASS, 4084 frames); owned TODO rows name their job",
+ "order": [
+  "render",
+  "sets",
+  "assets",
+  "dictionary_rig",
+  "layout",
+  "anim",
+  "look",
+  "camera",
+  "sound",
+  "u3-hide-render",
+  "fades",
+  "arrows",
+  "leaders",
+  "boats_map",
+  "intended-differences"
+ ],
+ "new_layers_vs_u2": {
+  "arrows": "P1/P2/P5c seat + world sizing",
+  "leaders": "P3/P4 Stretch To leaders, shadow off",
+  "boats_map": "P5a story XY, no camera input",
+  "builder_support": "kit/arrow_seat.py, kit/leader_rig.py, kit/world_sizing.py merged into kit/ (kit-staging retired); build_unit layer wiring is GEN work"
+ },
+ "reference": {
+  "blend": "unit3-ravi-v3/work/project/opening/Picture-03-Ravi-v6.blend",
+  "sha256": "a61a5be80de42cdcf7fe87afacce37402bce094fe0b8551ccb2f9c2fd44a3c7a",
+  "movie": "unit3-ravi-v3/deliver/Unit-03-Ravi-v6.mp4"
+ },
+ "inputs": {
+  "unit3-build/dump/dump-v6.json": "07dfc496b348c4a5",
+  "unit3-build/dump/keys-v6.json": "56436cb3d8d22fbf",
+  "unit3-build/dump/extras-v6.json": "4988d0bff0b5a9f7",
+  "unit3-build/dump/geom-v6.json": "5c6e51f1fcfc5664",
+  "unit3-build/dump/sdna-v6.json": "f63dcd2ec060bc5f",
+  "unit3-build/dump/v6.json": "f537422b912469cc",
+  "unit3-build/dump/v6.mw.f32": "4d9ad7e386f235dc",
+  "unit3-build/dump/v6.col.f32": "08a5b11d991462fb",
+  "unit3-build/dump/v6.pres.u8": "3fff0c5fcd303f03",
+  "unit3-build/dump/v6.ch.f32": "4709eafaed3b2a1c",
+  "unit3-build/spec/sets.json": "367582213a6bf2e4",
+  "unit1-final/work/snd/03/strips.json": "c2e8e26df6befd4e",
+  "unit3-ravi-v2/work/audio/u3-v2.json": "4eb99dc5dd120cf6"
+ },
+ "counts": {
+  "objects": 1626,
+  "kept": 1549,
+  "groups": {
+   "deleted:leftover": 77,
+   "rigged_assets:dictionary": 39,
+   "static_set": 626,
+   "u3_props:03.01   /   Inherited size register": 246,
+   "u3_props:03.02   /   Size and history": 62,
+   "u3_props:03.03   /   Place the boats": 193,
+   "u3_props:03.04   /   Direction and comparison": 351,
+   "u3_props:05  •  Terminal & keyboard": 2,
+   "u3_props:06  •  B007   /   The idea": 1,
+   "u3_props:07  •  B001–03   /   The task": 2,
+   "u3_props:B021 | hull": 15,
+   "u3_props:B021 | paper": 7,
+   "u3_props:Scene Collection": 4,
+   "unit_camera": 1
+  },
+  "anim_channels": 610,
+  "static": 411,
+  "look": 847,
+  "decimated_channels": 96,
+  "hide_objects": 802,
+  "always_visible": 675,
+  "always_hidden": 72,
+  "delta_objects": 16
+ }
+}

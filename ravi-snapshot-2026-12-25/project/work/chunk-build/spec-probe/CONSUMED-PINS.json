@@ -1,0 +1,158 @@
+{
+ "anim.json:rigs": {
+  "value": [],
+  "source": "unit2-build/spec same path, same value"
+ },
+ "arrows.json:history_axis[0].clearance": {
+  "value": 0.0,
+  "source": "u3: new Unit 3 layer (FIX-PATTERNS rule value consumed by staged builder)"
+ },
+ "arrows.json:history_axis[0].head": {
+  "value": "standard",
+  "source": "u3: new Unit 3 layer (FIX-PATTERNS rule value consumed by staged builder)"
+ },
+ "arrows.json:history_axis[0].id": {
+  "value": "B023 EARLIER",
+  "source": "u3: new Unit 3 layer (FIX-PATTERNS rule value consumed by staged builder)"
+ },
+ "arrows.json:history_axis[0].sizing": {
+  "value": "world",
+  "source": "u3: new Unit 3 layer (FIX-PATTERNS rule value consumed by staged builder)"
+ },
+ "arrows.json:history_axis[1].clearance": {
+  "value": 0.0,
+  "source": "u3: new Unit 3 layer (FIX-PATTERNS rule value consumed by staged builder)"
+ },
+ "arrows.json:history_axis[1].head": {
+  "value": "standard",
+  "source": "u3: new Unit 3 layer (FIX-PATTERNS rule value consumed by staged builder)"
+ },
+ "arrows.json:history_axis[1].id": {
+  "value": "B023 RECENT",
+  "source": "u3: new Unit 3 layer (FIX-PATTERNS rule value consumed by staged builder)"
+ },
+ "arrows.json:history_axis[1].sizing": {
+  "value": "world",
+  "source": "u3: new Unit 3 layer (FIX-PATTERNS rule value consumed by staged builder)"
+ },
+ "assets.json:library": {
+  "value": "unit3-build/assets/u3_props.blend",
+  "source": "u3: Unit 3's own extracted props library (U3-ASSETS); Unit 2 props are never re-extracted"
+ },
+ "assets.json:procedural": {
+  "value": [],
+  "source": "unit2-build/spec same path, same value"
+ },
+ "dictionary_rig.json:asset": {
+  "value": "kit/assets/dictionary.blend",
+  "source": "unit2-build/spec same path, same value"
+ },
+ "dictionary_rig.json:control_object": {
+  "value": "DICT | controls",
+  "source": "unit2-build/spec same path, same value"
+ },
+ "fades.json:property": {
+  "value": "sz_fade",
+  "source": "unit2-build/spec same path, same value"
+ },
+ "fades.json:schema": {
+  "value": "sz-fades/1",
+  "source": "unit2-build/spec same path, same value"
+ },
+ "leaders.json:items[0].enter.mode": {
+  "value": "fade",
+  "source": "u3: new Unit 3 layer (FIX-PATTERNS rule value consumed by staged builder)"
+ },
+ "leaders.json:items[0].id": {
+  "value": "B035 | Copper line",
+  "source": "u3: new Unit 3 layer (FIX-PATTERNS rule value consumed by staged builder)"
+ },
+ "leaders.json:items[0].radius": {
+  "value": 0.005,
+  "source": "u3: kit/labels.py LEADER_RADIUS 0.005 (staged leader_rig default)"
+ },
+ "leaders.json:items[0].shadow": {
+  "value": false,
+  "source": "u3: new Unit 3 layer (FIX-PATTERNS rule value consumed by staged builder)"
+ },
+ "leaders.json:items[0].to.obj": {
+  "value": "Word | speedboat",
+  "source": "u3: new Unit 3 layer (FIX-PATTERNS rule value consumed by staged builder)"
+ },
+ "leaders.json:items[1].enter.mode": {
+  "value": "fade",
+  "source": "u3: new Unit 3 layer (FIX-PATTERNS rule value consumed by staged builder)"
+ },
+ "leaders.json:items[1].id": {
+  "value": "Leader thread | houseboat",
+  "source": "u3: new Unit 3 layer (FIX-PATTERNS rule value consumed by staged builder)"
+ },
+ "leaders.json:items[1].radius": {
+  "value": 0.005,
+  "source": "u3: kit/labels.py LEADER_RADIUS 0.005 (staged leader_rig default)"
+ },
+ "leaders.json:items[1].shadow": {
+  "value": false,
+  "source": "u3: new Unit 3 layer (FIX-PATTERNS rule value consumed by staged builder)"
+ },
+ "leaders.json:items[2].enter.mode": {
+  "value": "fade",
+  "source": "u3: new Unit 3 layer (FIX-PATTERNS rule value consumed by staged builder)"
+ },
+ "leaders.json:items[2].id": {
+  "value": "Leader thread | carrack",
+  "source": "u3: new Unit 3 layer (FIX-PATTERNS rule value consumed by staged builder)"
+ },
+ "leaders.json:items[2].radius": {
+  "value": 0.005,
+  "source": "u3: kit/labels.py LEADER_RADIUS 0.005 (staged leader_rig default)"
+ },
+ "leaders.json:items[2].shadow": {
+  "value": false,
+  "source": "u3: new Unit 3 layer (FIX-PATTERNS rule value consumed by staged builder)"
+ },
+ "render.json:exposure": {
+  "value": 0.0,
+  "source": "unit2-build/spec same path, same value"
+ },
+ "render.json:film_transparent": {
+  "value": false,
+  "source": "unit2-build/spec same path, same value"
+ },
+ "render.json:frame_start": {
+  "value": 1,
+  "source": "unit2-build/spec same path, same value"
+ },
+ "render.json:gamma": {
+  "value": 1.0,
+  "source": "unit2-build/spec same path, same value"
+ },
+ "render.json:look": {
+  "value": "None",
+  "source": "unit2-build/spec same path, same value"
+ },
+ "render.json:scene_props.unit": {
+  "value": 3,
+  "source": "u3: this unit's number"
+ },
+ "sets.json:library.collection": {
+  "value": "Workshop set",
+  "source": "unit2-build/spec same path, same value"
+ },
+ "sets.json:library.path": {
+  "value": "kit/workshop_set.blend",
+  "source": "unit2-build/spec same path, same value"
+ },
+ "sound.json:mix.score": {
+  "value": "/home/hatch/workspace/projects/section-zero-blender/clean-music/units/u3-clean-bed.wav",
+  "source": "u3: clean-music/PLAN.md Files: u3-clean-bed.wav = Unit 3 clean music bed, one continuous run, exactly unit length (6,534,400 samples = 4,084 frames = clean-music/logs/plan.json units.3.frames), no shutter inside (built by clean-music/build_units.py 3)"
+ },
+ "sound.json:mix.score_offset": {
+  "value": 0,
+  "source": "u3: clean-music/PLAN.md Files: u3-clean-bed.wav is Unit 3's own continuous run; the clean bed starts at the unit's first sample (its in-point and the 2->3 restart are baked in by build_units.py, plan P2), so the builder reads it from sample 0"
+ },
+ "sound.json:strips": {
+  "value": [],
+  "source": "unit2-build/spec same path, same value"
+ }
+}
