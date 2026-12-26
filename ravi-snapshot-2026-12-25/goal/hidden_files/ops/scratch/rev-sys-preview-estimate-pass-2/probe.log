@@ -1,0 +1,105 @@
+PASS meas absent lf=7000 is None
+PASS drift absent no finding+streak not advanced
+PASS wrangler absent no drift wake+streak 0
+PASS meas absent lf=9000 is None
+PASS drift absent no finding+streak not advanced
+PASS wrangler absent no drift wake+streak 0
+PASS meas None lf=7000 is None
+PASS drift None no finding+streak not advanced
+PASS wrangler None no drift wake+streak 0
+PASS meas None lf=9000 is None
+PASS drift None no finding+streak not advanced
+PASS wrangler None no drift wake+streak 0
+PASS meas inf lf=7000 is None
+PASS drift inf no finding+streak not advanced
+PASS wrangler inf no drift wake+streak 0
+PASS meas inf lf=9000 is None
+PASS drift inf no finding+streak not advanced
+PASS wrangler inf no drift wake+streak 0
+PASS meas -inf lf=7000 is None
+PASS drift -inf no finding+streak not advanced
+PASS wrangler -inf no drift wake+streak 0
+PASS meas -inf lf=9000 is None
+PASS drift -inf no finding+streak not advanced
+PASS wrangler -inf no drift wake+streak 0
+PASS meas nan lf=7000 is None
+PASS drift nan no finding+streak not advanced
+PASS wrangler nan no drift wake+streak 0
+PASS meas nan lf=9000 is None
+PASS drift nan no finding+streak not advanced
+PASS wrangler nan no drift wake+streak 0
+PASS meas True lf=7000 is None
+PASS drift True no finding+streak not advanced
+PASS wrangler True no drift wake+streak 0
+PASS meas True lf=9000 is None
+PASS drift True no finding+streak not advanced
+PASS wrangler True no drift wake+streak 0
+PASS meas False lf=7000 is None
+PASS drift False no finding+streak not advanced
+PASS wrangler False no drift wake+streak 0
+PASS meas False lf=9000 is None
+PASS drift False no finding+streak not advanced
+PASS wrangler False no drift wake+streak 0
+PASS meas str lf=7000 is None
+PASS drift str no finding+streak not advanced
+PASS wrangler str no drift wake+streak 0
+PASS meas str lf=9000 is None
+PASS drift str no finding+streak not advanced
+PASS wrangler str no drift wake+streak 0
+PASS meas huge lf=7000 is None
+PASS drift huge no finding+streak not advanced
+PASS wrangler huge no drift wake+streak 0
+PASS meas huge lf=9000 is None
+PASS drift huge no finding+streak not advanced
+PASS wrangler huge no drift wake+streak 0
+PASS meas -huge lf=7000 is None
+PASS drift -huge no finding+streak not advanced
+PASS wrangler -huge no drift wake+streak 0
+PASS meas -huge lf=9000 is None
+PASS drift -huge no finding+streak not advanced
+PASS wrangler -huge no drift wake+streak 0
+PASS meas neg lf=7000 is None
+PASS drift neg no finding+streak not advanced
+PASS wrangler neg no drift wake+streak 0
+PASS meas neg lf=9000 is None
+PASS drift neg no finding+streak not advanced
+PASS wrangler neg no drift wake+streak 0
+PASS meas zero lf=7000 is None
+PASS drift zero no finding+streak not advanced
+PASS wrangler zero no drift wake+streak 0
+PASS meas zero lf=9000 is None
+PASS drift zero no finding+streak not advanced
+PASS wrangler zero no drift wake+streak 0
+PASS meas list lf=7000 is None
+PASS drift list no finding+streak not advanced
+PASS wrangler list no drift wake+streak 0
+PASS meas list lf=9000 is None
+PASS drift list no finding+streak not advanced
+PASS wrangler list no drift wake+streak 0
+PASS meas dict lf=7000 is None
+PASS drift dict no finding+streak not advanced
+PASS wrangler dict no drift wake+streak 0
+PASS meas dict lf=9000 is None
+PASS drift dict no finding+streak not advanced
+PASS wrangler dict no drift wake+streak 0
+PASS meas 2100+ lf=7000 is None
+PASS drift 2100+ no finding+streak not advanced
+PASS wrangler 2100+ no drift wake+streak 0
+PASS meas 2100+ lf=9000 is None
+PASS drift 2100+ no finding+streak not advanced
+PASS wrangler 2100+ no drift wake+streak 0
+PASS valid float judged at odd_last_t lf=7000
+PASS valid float judged at odd_last_t lf=9000
+PASS valid int judged at odd_last_t lf=7000
+PASS valid int judged at odd_last_t lf=9000
+PASS valid +36 min late: drift streak advances
+PASS valid +36 min late: wrangler fires after 2 polls
+PASS odd_done=1375 unproven (None,False)
+PASS odd_done=1374.5 unproven (None,False)
+PASS odd_done=True unproven (None,False)
+PASS odd_done=-1 unproven (None,False)
+PASS odd_done=1000000000 unproven (None,False)
+PASS full judged on finish_effective
+LIVE P-1328-U2-PREVIEW render-pass-a pass-A (odd frames) ETA 16:04 odd 872 1798228770.1907952
+LIVE P-1328-U2-FULL render recent-rate finish (level shift) 19:02 odd 872 1798228770.1907952
+fails 0 of 102

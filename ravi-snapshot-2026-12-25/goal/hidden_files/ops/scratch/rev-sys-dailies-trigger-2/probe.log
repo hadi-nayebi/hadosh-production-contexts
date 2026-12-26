@@ -1,0 +1,60 @@
+PASS reference met 
+PASS reference unmet+eta 
+PASS dup/out-of-range identity (2, 0)
+PASS bool/fraction frames 
+PASS render job None unmet 
+PASS render job 'OTHER' unmet 
+PASS render job True unmet 
+PASS render job 42 unmet 
+PASS total=inf no crash, not falsely met unless valid unmet
+PASS total=-inf no crash, not falsely met unless valid unmet
+PASS total=nan no crash, not falsely met unless valid unmet
+PASS total=True no crash, not falsely met unless valid unmet
+PASS total='1374' no crash, not falsely met unless valid unmet
+PASS total=1374.5 no crash, not falsely met unless valid unmet
+PASS total=-1 no crash, not falsely met unless valid unmet
+PASS odd_done=inf no crash, not falsely met unless valid unmet
+PASS odd_done=-inf no crash, not falsely met unless valid unmet
+PASS odd_done=nan no crash, not falsely met unless valid unmet
+PASS odd_done=True no crash, not falsely met unless valid unmet
+PASS odd_done='1374' no crash, not falsely met unless valid unmet
+PASS odd_done=1374.5 no crash, not falsely met unless valid unmet
+PASS odd_done=-1 no crash, not falsely met unless valid unmet
+PASS even_done=inf no crash, not falsely met unless valid unmet
+PASS even_done=-inf no crash, not falsely met unless valid unmet
+PASS even_done=nan no crash, not falsely met unless valid unmet
+PASS even_done=True no crash, not falsely met unless valid unmet
+PASS even_done='1374' no crash, not falsely met unless valid unmet
+PASS even_done=1374.5 no crash, not falsely met unless valid unmet
+PASS even_done=-1 no crash, not falsely met unless valid unmet
+PASS done=inf no crash, not falsely met unless valid unmet
+PASS done=-inf no crash, not falsely met unless valid unmet
+PASS done=nan no crash, not falsely met unless valid unmet
+PASS done=True no crash, not falsely met unless valid unmet
+PASS done='1374' no crash, not falsely met unless valid unmet
+PASS done=1374.5 no crash, not falsely met unless valid unmet
+PASS done=-1 no crash, not falsely met unless valid unmet
+PASS s_per_frame=inf no crash, not falsely met unless valid met
+PASS s_per_frame=-inf no crash, not falsely met unless valid met
+PASS s_per_frame=nan no crash, not falsely met unless valid met
+PASS s_per_frame=True no crash, not falsely met unless valid met
+PASS s_per_frame='1374' no crash, not falsely met unless valid met
+PASS s_per_frame=1374.5 no crash, not falsely met unless valid met
+PASS s_per_frame=-1 no crash, not falsely met unless valid met
+PASS last_frame_t=inf no crash, not falsely met unless valid met
+PASS last_frame_t=-inf no crash, not falsely met unless valid met
+PASS last_frame_t=nan no crash, not falsely met unless valid met
+PASS last_frame_t=True no crash, not falsely met unless valid met
+PASS last_frame_t='1374' no crash, not falsely met unless valid met
+PASS last_frame_t=1374.5 no crash, not falsely met unless valid met
+PASS last_frame_t=-1 no crash, not falsely met unless valid met
+FAIL parity huge frame no crash OverflowError('int too large to convert to float')
+FAIL parity huge total no crash OverflowError('int too large to convert to float')
+INFO trigger huge odd unmet
+INFO trigger huge total unmet
+PASS mention cannot shadow 
+PASS no marker -> None/generic 
+INFO wrong-total evidence: met
+INFO two markers held-vs-running picks: FAKE
+INFO live preview_job: OPS-DAILIES-0910
+FAILS ['parity huge frame no crash', 'parity huge total no crash']

@@ -1,0 +1,11 @@
+PASS incomplete ETA
+PASS full vs finish
+PASS complete uses odd_last_t
+PASS complete odd_last_t=None not judged on pass-B last_frame_t
+PASS complete odd_last_t=inf not judged on pass-B last_frame_t
+PASS complete odd_last_t=nan not judged on pass-B last_frame_t
+PASS complete odd_last_t=True not judged on pass-B last_frame_t
+PASS complete odd_last_t='x' not judged on pass-B last_frame_t
+PASS complete odd_last_t=100000000000 not judged on pass-B last_frame_t
+streak after bad odd_last_t: [('PV@pass-a@1798233600.0', 0)]
+fails 0 of 9

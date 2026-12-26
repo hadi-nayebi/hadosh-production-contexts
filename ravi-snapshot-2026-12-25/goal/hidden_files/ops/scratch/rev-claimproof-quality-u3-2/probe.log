@@ -1,0 +1,17 @@
+reviews finishing in window (ISO or epoch): 59; cpq_enum sees 45; dropped 14
+ DROPPED REV-GATE-U2-GEN 12:28 shortcut
+ DROPPED REV-GATE-U2-GEN-2 12:37 shortcut
+ DROPPED REV-GATE-U2-GEN-3 13:02 shortcut
+ DROPPED REV-SYS-FIRST-ROUND-MEASURE 13:44 right way
+ DROPPED REV-INV-U3-GEN 13:45 right way
+ DROPPED REV-SYS-DAILIES-TRIGGER 13:54 shortcut
+ DROPPED REV-SYS-RENDER-ADMISSION-DEPS-2 13:56 right way
+ DROPPED REV-SYS-DAILIES-TRIGGER-2 14:00 shortcut
+ DROPPED REV-SYS-DAILIES-TRIGGER-3 14:04 right way
+ DROPPED REV-SYS-ESTIMATE-DONE-PROMISE 14:25 shortcut
+ DROPPED REV-SYS-WRANGLER-ESTIMATE-BIND 14:38 shortcut
+ DROPPED REV-SYS-WRANGLER-ESTIMATE-BIND-2 14:51 right way
+ DROPPED REV-U2-PREVIEW-DRYRUN 15:00 right way
+ DROPPED REV-SYS-PREVIEW-ESTIMATE-PASS-2 15:00 right way
+dropped shortcut reviews: 7 -> census 32 shortcut should be 39
+HOLE: in_window() returns False for epoch finished_at (fromisoformat fails) -- a live value spelling (class e) the census never enumerated

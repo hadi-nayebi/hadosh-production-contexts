@@ -1,0 +1,4 @@
+H1 stale frames quarantined before re-draw: [] -> Blender with use_overwrite=False skips all 3 existing frames; check problems = {}
+H1 HOLE: re-draw after a fix keeps every pre-fix frame and passes check
+DRAFT OK {"kind": "unit", "unit": "u9", "chunks": ["c01", "c02"], "frames": 12, "video_s": 0.4, "audio_s": 0.384, "out": "/tmp/revdraft-ds71fe93/u9.mp4", "seconds": 2.9}
+H2 HOLE: unit draft accepted a wav twice the unit length (audio not bound to the unit mix): 0.384 0.4

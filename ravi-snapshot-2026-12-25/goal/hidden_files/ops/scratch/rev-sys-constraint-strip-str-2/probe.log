@@ -1,0 +1,44 @@
+PASS live minus next_watchable | Unit 2 preview (every other frame) plus joined Units 1-2 around 4:15 PM (estimate, corrected 13:42 from 5 PM) | 
+PASS kind='estimate' open watchable | W | 
+PASS kind='promise' open watchable | W | 
+PASS kind='Estimate' open watchable | W | 
+PASS kind=None open watchable | W | 
+PASS kind=7 open watchable | W | 
+PASS kind='other' open watchable | W | 
+PASS status='done' | None | 
+PASS status='closed' | None | 
+PASS status=' Open ' | W | 
+PASS status='OPEN' | W | 
+PASS status='late' | None | watchable item 'X' status 'late' is not open, skipped
+PASS status=None | None | watchable item 'X' status None is not open, skipped
+PASS status=5 | None | watchable item 'X' status 5 is not open, skipped
+PASS status='Done' | None | 
+PASS watchable=False | None | 
+PASS watchable=None | None | 
+PASS watchable='yes' | None | promises item 'X' watchable 'yes' is not true, skipped
+PASS watchable=1 | None | promises item 'X' watchable 1 is not true, skipped
+PASS watchable=0 | None | 
+PASS watch_at wins over due | W | 
+PASS due fallback | W | 
+PASS told_finish fallback | W | 
+PASS bad watch_at falls to due, named | W | watchable item 'X' watch_at 'garbage' is not a usable time
+PASS watch_at=inf only | None | watchable item 'X' watch_at inf is not a usable time; watchable item 'X' has no usable what/time
+PASS watch_at=100000000000 only | None | watchable item 'X' watch_at int(1329 bits) is not a usable time; watchable item 'X' has no usable wh
+PASS watch_at=True only | None | watchable item 'X' watch_at True is not a usable time; watchable item 'X' has no usable what/time
+PASS watch_at=[1] only | None | watchable item 'X' watch_at list is not a usable time; watchable item 'X' has no usable what/time
+PASS watch_at={} only | None | watchable item 'X' watch_at dict is not a usable time; watchable item 'X' has no usable what/time
+PASS watch_at=-5 only | None | watchable item 'X' watch_at -5 is not a usable time; watchable item 'X' has no usable what/time
+PASS watch_at=0 only | None | watchable item 'X' watch_at 0 is not a usable time; watchable item 'X' has no usable what/time
+PASS watch_at=xxxxxxxxxxxx only | None | watchable item 'X' watch_at 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx is not a usable time; watchable
+PASS no time at all | None | watchable item 'X' has no usable what/time
+PASS what empty | None | watchable item 'X' has no usable what/time
+PASS what int | None | watchable item 'X' has no usable what/time
+PASS earliest across kinds | EARLY | 
+PASS items None | None | promises.json items is missing or not a list
+PASS promises {} | None | promises.json items is missing or not a list
+PASS promises list | None | promises.json items is missing or not a list
+PASS entry str | None | promises item is a str, not an object, skipped
+PASS safe_label 10**5000 | int(16610 bits)
+PASS huge id 10**400 | None | watchable item int(1329 bits) status 'late' is not open, skipped
+PASS string next_watchable wins | NW | 
+43/43 PASS

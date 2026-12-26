@@ -1,0 +1,84 @@
+PASS type 'build' accepted 
+PASS type 'ops' accepted 
+PASS type 'research' accepted 
+PASS type 'publish' accepted 
+PASS type 'review' accepted 
+PASS type 'research+build' accepted 
+PASS role 'render' accepted 
+PASS role 'film_gate' accepted 
+PASS absent type+role accepted 
+PASS type 'Build' refused by name job PROBE-1: type 'Build' not in ('build', 'ops', 'research', 'publish', 'review', 'research+build')
+PASS type 'BUILD' refused by name job PROBE-1: type 'BUILD' not in ('build', 'ops', 'research', 'publish', 'review', 'research+build')
+PASS type 'build ' refused by name job PROBE-1: type 'build ' not in ('build', 'ops', 'research', 'publish', 'review', 'research+build')
+PASS type ' build' refused by name job PROBE-1: type ' build' not in ('build', 'ops', 'research', 'publish', 'review', 'research+build')
+PASS type 'builds' refused by name job PROBE-1: type 'builds' not in ('build', 'ops', 'research', 'publish', 'review', 'research+build')
+PASS type 'buil' refused by name job PROBE-1: type 'buil' not in ('build', 'ops', 'research', 'publish', 'review', 'research+build')
+PASS type 'build+ops' refused by name job PROBE-1: type 'build+ops' not in ('build', 'ops', 'research', 'publish', 'review', 'research+build')
+PASS type 'ops+build' refused by name job PROBE-1: type 'ops+build' not in ('build', 'ops', 'research', 'publish', 'review', 'research+build')
+PASS type 'research + build' refused by name job PROBE-1: type 'research + build' not in ('build', 'ops', 'research', 'publish', 'review', 'research+build'
+PASS type 'research-build' refused by name job PROBE-1: type 'research-build' not in ('build', 'ops', 'research', 'publish', 'review', 'research+build')
+PASS type 'review+build' refused by name job PROBE-1: type 'review+build' not in ('build', 'ops', 'research', 'publish', 'review', 'research+build')
+PASS type 'publishing' refused by name job PROBE-1: type 'publishing' not in ('build', 'ops', 'research', 'publish', 'review', 'research+build')
+PASS type 'reserach' refused by name job PROBE-1: type 'reserach' not in ('build', 'ops', 'research', 'publish', 'review', 'research+build')
+PASS type '' refused by name job PROBE-1: type '' not in ('build', 'ops', 'research', 'publish', 'review', 'research+build')
+PASS type ' ' refused by name job PROBE-1: type ' ' not in ('build', 'ops', 'research', 'publish', 'review', 'research+build')
+PASS type 'build\n' refused by name job PROBE-1: type 'build\n' not in ('build', 'ops', 'research', 'publish', 'review', 'research+build')
+PASS type 'build\t' refused by name job PROBE-1: type 'build\t' not in ('build', 'ops', 'research', 'publish', 'review', 'research+build')
+PASS type 'bui\u200bld' refused by name job PROBE-1: type 'bui\u200bld' not in ('build', 'ops', 'research', 'publish', 'review', 'research+build')
+PASS type 'ｂuild' refused by name job PROBE-1: type 'ｂuild' not in ('build', 'ops', 'research', 'publish', 'review', 'research+build')
+PASS type 'draft' refused by name job PROBE-1: type 'draft' not in ('build', 'ops', 'research', 'publish', 'review', 'research+build')
+PASS type 'test' refused by name job PROBE-1: type 'test' not in ('build', 'ops', 'research', 'publish', 'review', 'research+build')
+PASS type 'banana' refused by name job PROBE-1: type 'banana' not in ('build', 'ops', 'research', 'publish', 'review', 'research+build')
+PASS type None refused by name job PROBE-1: type None not in ('build', 'ops', 'research', 'publish', 'review', 'research+build')
+PASS type 7 refused by name job PROBE-1: type 7 not in ('build', 'ops', 'research', 'publish', 'review', 'research+build')
+PASS type True refused by name job PROBE-1: type True not in ('build', 'ops', 'research', 'publish', 'review', 'research+build')
+PASS type 1.0 refused by name job PROBE-1: type 1.0 not in ('build', 'ops', 'research', 'publish', 'review', 'research+build')
+PASS type ['build'] refused by name job PROBE-1: type ['build'] not in ('build', 'ops', 'research', 'publish', 'review', 'research+build')
+PASS type {'t': 'build'} refused by name job PROBE-1: type {'t': 'build'} not in ('build', 'ops', 'research', 'publish', 'review', 'research+build')
+PASS type b'build' refused by name job PROBE-1: type b'build' not in ('build', 'ops', 'research', 'publish', 'review', 'research+build')
+PASS type 'build/ops' refused by name job PROBE-1: type 'build/ops' not in ('build', 'ops', 'research', 'publish', 'review', 'research+build')
+PASS type 'ops,build' refused by name job PROBE-1: type 'ops,build' not in ('build', 'ops', 'research', 'publish', 'review', 'research+build')
+PASS role 'Render' refused by name job PROBE-1: admission_role 'Render' not in ('render', 'film_gate')
+PASS role 'RENDER' refused by name job PROBE-1: admission_role 'RENDER' not in ('render', 'film_gate')
+PASS role 'renders' refused by name job PROBE-1: admission_role 'renders' not in ('render', 'film_gate')
+PASS role 'film gate' refused by name job PROBE-1: admission_role 'film gate' not in ('render', 'film_gate')
+PASS role 'film__gate' refused by name job PROBE-1: admission_role 'film__gate' not in ('render', 'film_gate')
+PASS role 'film_gate ' refused by name job PROBE-1: admission_role 'film_gate ' not in ('render', 'film_gate')
+PASS role ' film_gate' refused by name job PROBE-1: admission_role ' film_gate' not in ('render', 'film_gate')
+PASS role 'film-gate' refused by name job PROBE-1: admission_role 'film-gate' not in ('render', 'film_gate')
+PASS role 'film_gate_maybe' refused by name job PROBE-1: admission_role 'film_gate_maybe' not in ('render', 'film_gate')
+PASS role 'gate' refused by name job PROBE-1: admission_role 'gate' not in ('render', 'film_gate')
+PASS role 'film' refused by name job PROBE-1: admission_role 'film' not in ('render', 'film_gate')
+PASS role '' refused by name job PROBE-1: admission_role '' not in ('render', 'film_gate')
+PASS role 'render+film_gate' refused by name job PROBE-1: admission_role 'render+film_gate' not in ('render', 'film_gate')
+PASS role 'film_gate\n' refused by name job PROBE-1: admission_role 'film_gate\n' not in ('render', 'film_gate')
+PASS role 'film\u200b_gate' refused by name job PROBE-1: admission_role 'film\u200b_gate' not in ('render', 'film_gate')
+PASS role None refused by name job PROBE-1: admission_role None not in ('render', 'film_gate')
+PASS role 0 refused by name job PROBE-1: admission_role 0 not in ('render', 'film_gate')
+PASS role False refused by name job PROBE-1: admission_role False not in ('render', 'film_gate')
+PASS role ['render'] refused by name job PROBE-1: admission_role ['render'] not in ('render', 'film_gate')
+PASS role b'render' refused by name job PROBE-1: admission_role b'render' not in ('render', 'film_gate')
+PASS role 'pre-render' refused by name job PROBE-1: admission_role 'pre-render' not in ('render', 'film_gate')
+PASS role 'rendering' refused by name job PROBE-1: admission_role 'rendering' not in ('render', 'film_gate')
+live jobs 843 types {'build': 415, 'research': 60, 'review': 278, 'ops': 81, 'publish': 8, 'research+build': 1} roles {'<absent>': 839, 'render': 3, 'film_gate': 1}
+PASS live register validates 
+PASS live types within vocabulary 
+PASS live roles within vocabulary 
+classifier: _admission_role
+PASS classifier found 
+PASS id XU3-RENDER -> neither got 'neither'
+PASS id GATE-U3-GENX -> neither got 'neither'
+PASS id U3-RENDERX -> neither got 'neither'
+PASS id GATEU3-GEN -> neither got 'neither'
+PASS id XGATE-U3-GEN -> neither got 'neither'
+PASS id RENDER-U3X -> neither got 'neither'
+PASS id GATE-U3-GEN-2X -> neither got 'neither'
+PASS id UU3-RENDER -> neither got 'neither'
+PASS id RENDER-U3 -> render got 'render'
+PASS id GATE-U3-GEN -> film_gate got 'film_gate'
+PASS marker 'film-gate' -> neither got 'neither'
+PASS marker 'film_gate_maybe' -> neither got 'neither'
+PASS marker 'film' -> neither got 'neither'
+PASS marker 'FILM GATE' -> neither got 'neither'
+PASS gate id typed 'draft' -> neither got 'neither'
+FAILS: none

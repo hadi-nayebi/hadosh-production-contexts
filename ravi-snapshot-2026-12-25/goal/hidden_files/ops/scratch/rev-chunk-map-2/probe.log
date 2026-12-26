@@ -1,0 +1,7 @@
+OVERRIDES keys [('5', 'B051'), ('5', 'B052.1'), ('6', 'B062')]
+ONSET_OVERRIDES keys [('5', 'B052.1')]
+override keys carry source identity (frames/sha/file): False
+apply sites: ['            if k and (u, group[0]) in OVERRIDES:', '                               voice_onset_of_first_beat=(None if k == 0 else ONSET_OVERRIDES.get((u, group[0]), cf[group[0]][0])),']
+guard on source near apply: False
+hard parity raise present: True
+HOLE

@@ -1,0 +1,1656 @@
+[
+{
+"set": "pre",
+"idx": 0,
+"line": 7,
+"sec": "Review worker",
+"sha": "2f432768fed9",
+"present_in_live": true,
+"text": "Job: check work against Hadi's rules and the request. Change nothing. Each check returns pass / fail / flag with evidence."
+},
+{
+"set": "pre",
+"idx": 1,
+"line": 9,
+"sec": "Review worker",
+"sha": "ee9f407e8f91",
+"present_in_live": true,
+"text": "- Read `../section_zero_standards/SKILL.md` first; it is the yardstick."
+},
+{
+"set": "pre",
+"idx": 2,
+"line": 10,
+"sec": "Review worker",
+"sha": "2e5682ab6192",
+"present_in_live": true,
+"text": "- Objective QA: spelling vs transcript, \u00b11 frame sync, phone legibility and contrast, safe areas, clipping, flicker/stutter/black frames, loudness and clicks, unit handoff."
+},
+{
+"set": "pre",
+"idx": 3,
+"line": 11,
+"sec": "Review worker",
+"sha": "3cc2d6ad0e39",
+"present_in_live": true,
+"text": "- Consistency checks: - Video-agnostic settings identical to the film standard. - Same environment looks the same (shadows, light, materials, permanent sign). - Each exit is objectively right for its asset, and the same asset type doesn't exit differently in nearby scenes or across a unit boundary."
+},
+{
+"set": "pre",
+"idx": 4,
+"line": 15,
+"sec": "Review worker",
+"sha": "1c02b553005d",
+"present_in_live": true,
+"text": "- Run the kit checklist (`~/workspace/projects/section-zero-blender/kit/qa`, incl. exit-neighbourhood and look-match)."
+},
+{
+"set": "pre",
+"idx": 5,
+"line": 16,
+"sec": "Review worker",
+"sha": "4f7aaf0f8871",
+"present_in_live": true,
+"text": "- Flag, don't fix. Style calls go to Hadi with full context (unit, timestamp, words, what each option looks like, recommendation)."
+},
+{
+"set": "pre",
+"idx": 6,
+"line": 17,
+"sec": "Review worker",
+"sha": "5f7567df8c68",
+"present_in_live": true,
+"text": "- **Every finding goes into the builder's skill the same hour** (Hadi, Dec 25, 2026 21:13: checks are known to the worker before the work, not discovered at review). A shortcut verdict is not finished until you have written its rule as a line the builder reads first: the job-type section of the task skill (Section Zero: `../section_zero_unit_upgrade/SKILL.md` \"Checks by job type\": check, what it means on screen, the builder's own command, the known-bad) or, if it is general, `../worker_build/SKILL.md` \"Rules reviewers keep finding\". Fold into an existing line where one fits; don't append a log. A lesson written only here does not reach builders."
+},
+{
+"set": "pre",
+"idx": 7,
+"line": 18,
+"sec": "Review worker",
+"sha": "9e128c26cd0b",
+"present_in_live": true,
+"text": "- Before judging, run the builder-facing checks for that job type yourself (including `kit/dryrun_build.py <spec> --range <earliest chunk>` for anything the builder reads); a check the builder could not have known about is a skill gap to fix, as well as a verdict."
+},
+{
+"set": "pre",
+"idx": 8,
+"line": 21,
+"sec": "Lessons",
+"sha": "48ca6c3fd6e8",
+"present_in_live": true,
+"text": "- Dec 23, 2026: exits judged per asset, not by a unit-wide rule; flag crowded mixing of exit types."
+},
+{
+"set": "pre",
+"idx": 9,
+"line": 22,
+"sec": "Lessons",
+"sha": "5b23b189b5cc",
+"present_in_live": true,
+"text": "- Dec 23, 2026: flag shadow/render look differences within one environment (e.g. workshop Unit 1 vs Unit 2)."
+},
+{
+"set": "pre",
+"idx": 10,
+"line": 23,
+"sec": "Lessons",
+"sha": "4d211374abdf",
+"present_in_live": true,
+"text": "- Dec 23, 2026: blink scan from F-curves: flag any scale/alpha/visibility curve that reaches 0 then rises again within 15 frames, across ALL actions incl. materials and compositor. Unit 2 v1: caught the canoe card (0 at 1102, back to 1 by 1108)."
+},
+{
+"set": "pre",
+"idx": 11,
+"line": 24,
+"sec": "Lessons",
+"sha": "54e943ad73eb",
+"present_in_live": true,
+"text": "- Dec 23, 2026: overshoot scan: flag any location key beyond the object's resting/target key at an exit or landing, and any Bezier passing its end key; add a frame-diff blink check. Unit 2 v1: reader x=1.518 past galleon 1.3 @2410."
+},
+{
+"set": "pre",
+"idx": 12,
+"line": 25,
+"sec": "Lessons",
+"sha": "bc5617578f7e",
+"present_in_live": true,
+"text": "- Dec 23, 2026: validate every scan by confirming it catches a known bug first (on Unit 2 v1 it found exactly the canoe; on FINAL, 0 across 1,886 curves)."
+},
+{
+"set": "pre",
+"idx": 13,
+"line": 27,
+"sec": "Lessons",
+"sha": "db672b42a060",
+"present_in_live": true,
+"text": "- Dec 23, 2026: also run the exit-drift scan (an object sliding while it shrinks), using unit3-inventory/scripts/curve_scans.py. It caught the Unit 2 brass-reader bug that the plain overshoot scan missed. Prove each scan on Unit 2 v1 (canoe 1101\u20131105, reader 2411\u20132421) before trusting it."
+},
+{
+"set": "pre",
+"idx": 14,
+"line": 29,
+"sec": "Lessons",
+"sha": "7a5c321f52f9",
+"present_in_live": true,
+"text": "- Dec 23, 2026 (Cut 16, Hadi heard the music drop at the Unit 1\u21922 join): measure the music level per 0.5 s across every unit join, on the separated music bed. A drop below about \u221255 dB for more than 1 s while the voice continues is a FAIL, not a note. Before touching gain, check whether the fade is baked into the score file itself (Unit 1's was: silent from ~41 s of a 45.2 s unit); if so, fix by starting the next unit's score earlier under it (equal-power crossfade at the join), keeping each unit's bed one untouched run. Sum all score lengths vs film length: any shortfall is unavoidable music-free time and must be placed deliberately (Cut 16: at the film end)."
+},
+{
+"set": "pre",
+"idx": 15,
+"line": 30,
+"sec": "Lessons",
+"sha": "5ff4889ae4f6",
+"present_in_live": true,
+"text": "- Dec 23, 2026: never round-trip YUV\u2192RGB\u2192YUV when assembling or splicing (rgb24 decode + re-encode). It darkened all of Unit 2 by ~1.15 levels and made a visible step at the Unit 2\u21923 join. Assemble in yuv420p (raw yuv pipe) and stream-copy an untouched unit only when `kit.encode.classify()` returns bt709; untagged/old deliveries are BT.601 and go through `kit.encode.normalize` once (superseded Dec 25, 2026 by U1-ENC-TAGS); check mean luma of the assembled unit against its source renders (should be within ~0.1 level)."
+},
+{
+"set": "pre",
+"idx": 16,
+"line": 31,
+"sec": "Lessons",
+"sha": "f2a4fe8b314b",
+"present_in_live": true,
+"text": "- Dec 23, 2026: use kit/qa.py `join_music(bed, voice, sr, join_s)` for that check (longest contiguous low stretch, \u00b14 s window, 0.5 s steps; a score's own brief quiet beat is not a drop). Proven: it fails the Cut 15 Unit 1\u21922 join and the known Unit 5\u21926 dip, and passes Cut 16 joins 1\u21922 (1.0 s at \u221258 dB), 2\u21923, 3\u21924, 4\u21925."
+},
+{
+"set": "pre",
+"idx": 17,
+"line": 33,
+"sec": "Lessons",
+"sha": "ee15d7d399f8",
+"present_in_live": true,
+"text": "- Lesson (Dec 23, 2026): before calling a sound inside a music file a \"music transient\", check it against the picture's effects (Unit 3's shutter is baked into its score). After any change to where a unit's music starts, re-check every effect built into that music."
+},
+{
+"set": "pre",
+"idx": 18,
+"line": 35,
+"sec": "Lessons",
+"sha": "fb289ecccb0a",
+"present_in_live": true,
+"text": "- Lesson (Dec 23, 2026, Unit 3 v2): QA scripts must read moment frames from the scene or changes log, not hardcoded numbers. Reason: verify_print.py hardcoded the old capture frame 2972, so once the flash moved +14 frames it checked the wrong moment; the check was redone from pixels. When a timing change moves a moment, update or bypass every script that names that frame and say so in the QA report."
+},
+{
+"set": "pre",
+"idx": 19,
+"line": 37,
+"sec": "Lessons",
+"sha": "e5799570f21e",
+"present_in_live": true,
+"text": "- Review measures visibility (contrast on the actual background) as well as timing; a build QA pass on landings does not prove an accent can be seen (dashboard Dec 23, 2026 06:15; Unit 3 v2 accents washed out on cream)."
+},
+{
+"set": "pre",
+"idx": 20,
+"line": 39,
+"sec": "Lessons",
+"sha": "794f375eb0a3",
+"present_in_live": true,
+"text": "- Curve scans miss one-way pop-ons (a property switching on once); a pixel check of first-appearance frames catches them (Unit 5 v1 leader lines, Dec 23, 2026)."
+},
+{
+"set": "pre",
+"idx": 21,
+"line": 41,
+"sec": "Lessons",
+"sha": "dba8287777a1",
+"present_in_live": true,
+"text": "- Contrast numbers are necessary, not sufficient: look at the strip at phone size; an accent that passes 3:1 can still be invisible (Unit 3 v2 shimmer, Dec 23, 2026: 3.59:1 yet looked identical to rest, because its band covered ~19 of 24 rings and changed the arrow only slightly)."
+},
+{
+"set": "pre",
+"idx": 22,
+"line": 43,
+"sec": "Lessons",
+"sha": "5b39891586ac",
+"present_in_live": true,
+"text": "- Check both joins: compare first/last frame brightness and origin-dot size against the neighbouring unit and previous cut; a unit can pass alone and still step at the join (dashboard Dec 23, 2026 06:45; Unit 4 v1 ending)."
+},
+{
+"set": "pre",
+"idx": 23,
+"line": 44,
+"sec": "Lessons",
+"sha": "089fd3b4f332",
+"present_in_live": true,
+"text": "- Measure the VISIBLE peak frame from pixels, not the key that should cause it (Unit 4 flash key on 'keep', light peaked 7 f earlier)."
+},
+{
+"set": "pre",
+"idx": 24,
+"line": 46,
+"sec": "Lessons",
+"sha": "7de045931fa6",
+"present_in_live": true,
+"text": "- Splice/match checks: compare against frames 10 either side and look for a shift in AVERAGE brightness; ~2 levels mean per-pixel difference is the re-encode noise floor on grainy paper/wood, not a fault (Dec 23, 2026 overlay test)."
+},
+{
+"set": "pre",
+"idx": 25,
+"line": 48,
+"sec": "Lessons",
+"sha": "74025f1db7de",
+"present_in_live": true,
+"text": "- QA checks that every rendered segment is in the final assembly list, and judges each changed range by its own strip: a range that still matches the old cut means the fix is missing, not passing (Dec 23, 2026: Unit 6 \"house\" grow dropped from assembly; QA read max diff 3 as clean)."
+},
+{
+"set": "pre",
+"idx": 26,
+"line": 50,
+"sec": "Lessons",
+"sha": "7eef3f5ad259",
+"present_in_live": true,
+"text": "- An edited range that comes out unchanged from the old cut is a FAIL, not noise (Dec 23, 2026, Unit 6 \"house\")."
+},
+{
+"set": "pre",
+"idx": 27,
+"line": 52,
+"sec": "Lessons",
+"sha": "6d757122e0e6",
+"present_in_live": true,
+"text": "- Do not deliver a unit while a launched review of it is still running; wait for it, or label the delivery provisional (Dec 23, 2026: Unit 6 sent 08:45, supplement review finished 08:46)."
+},
+{
+"set": "pre",
+"idx": 28,
+"line": 53,
+"sec": "Lessons",
+"sha": "12c5e885caf9",
+"present_in_live": true,
+"text": "- Extract every review frame in one decode pass per film; never decode a whole film once per frame beside a running encode. (dashboard Dec 23, 2026 17:47)"
+},
+{
+"set": "pre",
+"idx": 29,
+"line": 54,
+"sec": "Lessons",
+"sha": "ba1ac084e8e2",
+"present_in_live": true,
+"text": "- When you measure from a zoomed crop, state its zoom factor and divide; an unstated zoom turned a 24 px ticket into \"38 px\" and sent a fix the wrong way (Unit 3 v3 review, Dec 23, 2026)."
+},
+{
+"set": "pre",
+"idx": 30,
+"line": 55,
+"sec": "Lessons",
+"sha": "9369458b0e81",
+"present_in_live": true,
+"text": "- When a measurement method fails in one unit, re-measure every unit built with that method before lock; the same error sits in each one until measured out. (ink-height label error, Units 3/4/5, Dec 23, 2026)"
+},
+{
+"set": "pre",
+"idx": 31,
+"line": 56,
+"sec": "Lessons",
+"sha": "4c54878a4bd0",
+"present_in_live": true,
+"text": "- Check arrowhead size over time, not only in stills: plot each overlapping head per frame through every range it is on screen; size must never jump frame to frame (Unit 6 houseboat/cutter flicker passed two reviews, found by Hadi, Dec 23, 2026)."
+},
+{
+"set": "pre",
+"idx": 32,
+"line": 57,
+"sec": "Lessons",
+"sha": "3f4f52efb0ea",
+"present_in_live": true,
+"text": "- Proof sheets for Hadi show the real result in place (before/after), never today's frame with a drawn marker standing in for something not built yet; he can't judge a placement from a dashed circle (Dec 23, 2026 grid sheet). Check fades along lines to their ends, not just the overall look."
+},
+{
+"set": "pre",
+"idx": 33,
+"line": 58,
+"sec": "Lessons",
+"sha": "9e6285070be9",
+"present_in_live": true,
+"text": "- Isolate the element before measuring it, and prove the check passes a known-good case and fails a known-bad case; a check on the whole scene measures the scene (Dec 23, 2026 grid line-end check)."
+},
+{
+"set": "pre",
+"idx": 34,
+"line": 59,
+"sec": "Lessons",
+"sha": "6c26e379381c",
+"present_in_live": true,
+"text": "- Check every proof at the size Hadi judges it; an element that does not read at that size gets scaled or cropped larger before sending (Dec 23, 2026 Unit 5 look-back grid)."
+},
+{
+"set": "pre",
+"idx": 35,
+"line": 61,
+"sec": "Lessons",
+"sha": "97a9209ad0be",
+"present_in_live": true,
+"text": "- Dec 24, 2026 (Hadi caught it in the J01b proof, review had passed it): a grid review measures every frame in motion, not only the end frame. Check projected line angles per frame (no tilt or swing beyond camera parallax), axis alignment between grids that share the screen, and frame-to-frame position and angle steps at landing (no jump). A last-frame match is not a stability check."
+},
+{
+"set": "pre",
+"idx": 36,
+"line": 62,
+"sec": "Lessons",
+"sha": "7d91a2e8ef52",
+"present_in_live": true,
+"text": "- Dec 24, 2026 (Hadi 15:17, \"are you using the direct code lines from Blender or frame by frame?\"): motion is checked first from data, not pictures. Read the baked keyframes (F-curves) and camera matrices from the saved .blend, project every frame through the real camera, and assert placement, rotation, alignment and continuity numerically. That is exact and needs no render. Rendered frames are only for what data can't show: brightness, masks, overlaps, fades, phone legibility. The J01b grid faults were in the code; a last-frame pixel check missed them."
+},
+{
+"set": "pre",
+"idx": 37,
+"line": 63,
+"sec": "Lessons",
+"sha": "7ad9c9441dcf",
+"present_in_live": true,
+"text": "- (Dec 24, 2026 16:00) A review that passes clips on \"same picture across variants\" can still miss that the picture is out of sync with the voice. Before passing any clip built on a retimed scene, check that the picture sits on the narration at named word onsets (the J21 A/B/C clips ran ~5 s behind the voice at their start because of a timemap sag that J22 didn't test)."
+},
+{
+"set": "pre",
+"idx": 38,
+"line": 64,
+"sec": "Lessons",
+"sha": "13a346cb994e",
+"present_in_live": true,
+"text": "- A flaw in one unit triggers a same-asset check in neighbouring units in the same review cycle, before those units close. (Dec 24, 2026 18:59 dashboard)"
+},
+{
+"set": "pre",
+"idx": 39,
+"line": 65,
+"sec": "Lessons",
+"sha": "5c73b11e86c1",
+"present_in_live": true,
+"text": "- Before any unit is called final, assert the shared-frame invariant with numbers on every frame (grid origin = arrow origin, grid Z parallel world Z, XY parallel world XY), in every unit, not by eye on chosen frames. (Dec 24, 2026: finals passed review, then Hadi found 30 problems from grids/arrows not sharing one world frame.)"
+},
+{
+"set": "pre",
+"idx": 40,
+"line": 66,
+"sec": "Lessons",
+"sha": "eb6def6a1148",
+"present_in_live": true,
+"text": "- Method review (Hadi, Dec 24, 2026 23:23): every review checks not only that a fix works but that it was done the way a professional would do it (established Blender/production practice, with a cited source). A shortcut, improvised or wasteful method (e.g. per-frame keys on thousands of objects, rebuilding repeated assets, hard-coded positions) is a FAIL and the fix is redone the right way, even if its output looks correct."
+},
+{
+"set": "pre",
+"idx": 46,
+"line": 72,
+"sec": "Lessons",
+"sha": "51dcef33f5be",
+"present_in_live": true,
+"text": "- Lesson (REV-INV-U1, Dec 25, 2026): in a method review, check standing rules against the timeline, not just methods: the Unit 1 sign shrinking away (f1123-1136) passed every earlier review. Verify kit checks test the property the renderer actually uses (render_preset checked render.filter_size, which Cycles ignores)."
+},
+{
+"set": "pre",
+"idx": 49,
+"line": 75,
+"sec": "Lessons",
+"sha": "07737a363bf7",
+"present_in_live": true,
+"text": "- U1-DASH-METHOD (Dec 25, 2026): before deferring a verdict to \"the film method\", measure what the camera does to the asset in this unit; Unit 1's card dashes were decidable on their own (still camera, printed ink) and were a shortcut."
+},
+{
+"set": "pre",
+"idx": 50,
+"line": 76,
+"sec": "Lessons",
+"sha": "4391648ca63e",
+"present_in_live": true,
+"text": "- REV-U1-DASH (Dec 25, 2026): a build-session assert must test the property claimed (count mesh islands for \"6 dashes\", not vertex count > 0); and when a rebuild changes geometry construction (bevel curve -> GN Curve to Mesh), match the old profile ring count and caps and list a pixel check. Printed dashes on a still surface = card-space GN Ink Dash (kit/ink_dash.py); screen-constant dashes only for 3D lines the camera moves along (FA-J32)."
+},
+{
+"set": "pre",
+"idx": 51,
+"line": 77,
+"sec": "Lessons",
+"sha": "95304b8db5fa",
+"present_in_live": true,
+"text": "- (Dec 25, 2026, U1-SET-LOOKMASK) A look-match that fails because of an intended, documented change is fixed by excluding that object's screen box computed from its evaluated bound box through the check camera (+pad, area cap), then requiring everything else to pass the normal limits; never hand-pick pixels or loosen thresholds. Compares across a save must accept 0-user orphans Blender purges, decided from the BEFORE dump's users count, with a negative control."
+},
+{
+"set": "pre",
+"idx": 52,
+"line": 78,
+"sec": "Lessons",
+"sha": "d5e7770f720d",
+"present_in_live": true,
+"text": "- Dec 25, 2026 (REV-U1-SCALEHIDE / U1-LLM-TEXT): flag any object \"present but hidden\" (scale ~0, shader wiped, alpha 0) in a shared library or a shot; absence is render visibility in the shot, and shot props never live hidden in a set."
+},
+{
+"set": "pre",
+"idx": 53,
+"line": 79,
+"sec": "Lessons",
+"sha": "daeebe7e3618",
+"present_in_live": true,
+"text": "- (INV-U1-RECHECK prep, Dec 25, 2026 01:07) Re-listing a GENERATED unit: map every old inventory row to its new construction from the spec the builder consumes (linked set / instancer empty / rigged asset + control / override with local action / data-control property / Attribute(View Layer) prop / Constant hide_render / rig / procedural), then check each mapping against a read-only dump of the generated .blend made with the SAME dumper as the old list. A synthetic dump built from the spec only proves the checks bite (each known-bad mutation must fail); the real proof is the GEN dump. Also prove the mapping flags a row whose construction is deleted from the spec (NO COUNTERPART), and list objects the old list never had as NEW rows for the method review."
+},
+{
+"set": "pre",
+"idx": 54,
+"line": 80,
+"sec": "Lessons",
+"sha": "908972163bf4",
+"present_in_live": true,
+"text": "- (REV-U1-GENFIX, Dec 25, 2026) When a fix changes the EXPECTED side of an assert (not the build), check the new expected against the raw reference dump (e.g. FIX1 Blender dump), not against the spec's own composition, and confirm tolerance and object list did not shrink; otherwise a 'fixed test' can hide a real error."
+},
+{
+"set": "pre",
+"idx": 55,
+"line": 81,
+"sec": "Lessons",
+"sha": "dbba7bd4909b",
+"present_in_live": true,
+"text": "- (REV-U1-GENFIX2, Dec 25, 2026) For a counted assert (dash pieces, islands), recompute the reference count from the RAW reference keys (e.g. keys-FIX1.json bevel_factor_end per old object) at every checked frame, including mid frames; a proof file's derived numbers are not the reference. Empty evaluated geometry gives to_mesh() None (Blender API: no geometry returns None) and counts as 0, never skipped."
+},
+{
+"set": "pre",
+"idx": 56,
+"line": 82,
+"sec": "Lessons",
+"sha": "4da38ef055af",
+"present_in_live": true,
+"text": "- Dec 25, 2026 (U1-RECHECK-SCALEHIDE): \"absence by scale\" is judged per frame, never from curve endpoints. Rule: wherever an object's evaluated WORLD scale is < 1e-3 it must be render-hidden by its carrier; a grow-from-dot/shrink-away is motion and passes. A check must pass a legit case (card grow+shrink) as well as fail the known-bad one; the old endpoint check failed correct GEN construction on Ravi's critical path."
+},
+{
+"set": "pre",
+"idx": 57,
+"line": 83,
+"sec": "Lessons",
+"sha": "493325da44e0",
+"present_in_live": true,
+"text": "- (REV-DOC-CAUSE, Dec 25 2026) Reviewing a comment/register-only cause correction: diff against the pre-change backup and prove AST-identical ex-docstring (stronger than py_compile), match the new text word-for-word against the probe log lines, and grep the whole kit/unit folder + jobs.json for the old blame phrases \u2014 remaining mentions must be explicitly withdrawn/historical, not current cause."
+},
+{
+"set": "pre",
+"idx": 58,
+"line": 85,
+"sec": "Lessons",
+"sha": "76adeadb8937",
+"present_in_live": true,
+"text": "- (U1-RECHECK-A031, Dec 25, 2026) A data channel driven 1:1 from an object property is checked as one unit: property keys equal the spec (count, span, first/last, min/max), exactly one driver on the data path whose single variable reads that same object, and no keys left on the data path (unread under the driver). Normalise owner labels like \"X (curve data)\" before matching rig skip lists, or the row silently falls into the wrong branch. Dump limit: driver variable data_path is not dumped, only target ID."
+},
+{
+"set": "pre",
+"idx": 59,
+"line": 86,
+"sec": "Lessons",
+"sha": "ef367c9d0a0a",
+"present_in_live": true,
+"text": "- (REV-U1-CHECKS, Dec 25, 2026) When reviewing a re-list or recheck PASS, compare the dump's timestamp with the built file's: a PASS on a dump of an earlier build does not cover a later rebuild, even a \"behaviour-preserving\" one. Say which build the PASS belongs to, and re-dump at the next admitted session. Also check that a self-test's positive control is not the expectation re-computed by near-identical code; it needs at least one independent anchor (the raw reference dump, or a build-time assert against a single declaration)."
+},
+{
+"set": "pre",
+"idx": 60,
+"line": 87,
+"sec": "Lessons",
+"sha": "ad67c15127f4",
+"present_in_live": true,
+"text": "- (REV-U1-COMPARE, Dec 25, 2026) A changed-frame count is only a render scope against the footage you will actually reuse. GEN-vs-FIX1 gave 835 frames, but FIX1 was never rendered and the shipped FINAL lacks FIX1's letter fix (desk words f79-1124), so the scope vs FINAL is ~f79-1356. Before quoting render time, compare the reuse source (colour-normalised) to the reference; a state diff between two unrendered files is not a pixel diff against shipped frames."
+},
+{
+"set": "pre",
+"idx": 61,
+"line": 88,
+"sec": "Lessons",
+"sha": "e92331a10416",
+"present_in_live": true,
+"text": "- (REV-U1-PROOF-LETTERS, Dec 25, 2026) Font/asset existence checks on linked data must resolve paths with `bpy.path.abspath(path, library=id.library)`; without the library argument a `//../fonts/...` path resolves against the open shot file and false-flags fonts that exist beside their library (Blender API file-paths gotcha). Confirm by resolving library-relative and by pixel match before calling a font missing."
+},
+{
+"set": "pre",
+"idx": 63,
+"line": 90,
+"sec": "Lessons",
+"sha": "ec8e075b7577",
+"present_in_live": true,
+"text": "- (REV-U1-LLM-SMOKE, Dec 25, 2026) Review a 'moved out of the set / exposed as control' change by its render state, not its description: compare the moved object's material/look channels, body hash and presence GEN vs FIX1 on every frame in the eval dump, and check the spec's prose 'how' matches where the object really lives (sets.json said builder-built FONT; it is extracted into u1_props.blend and linked)."
+},
+{
+"set": "pre",
+"idx": 66,
+"line": 93,
+"sec": "Lessons",
+"sha": "decea353ec72",
+"present_in_live": true,
+"text": "- (REV-KIT-ENCODE2, Dec 25, 2026) A concat stream-copy guard on stream fields is necessary but not sufficient: two x264 encodes with equal codec/profile/level/size/fps/timebase can still carry different SPS/PPS (extradata 49 vs 48 B from VUI SAR), and the MP4 keeps only the first. Prove each join by decoding the joined film and matching per-part framemd5 to each part decoded alone; that is the decisive, seconds-long check."
+},
+{
+"set": "pre",
+"idx": 67,
+"line": 94,
+"sec": "Lessons",
+"sha": "9a64923b0c8e",
+"present_in_live": true,
+"text": "- (REV-U1-ASSEMBLE-FINISH, Dec 25, 2026) A \"music-only\" volume change must be applied to the music stem, never the full mix: check the voice/SFX stem for content inside the window (here Unit 2's last voice event sat inside the Unit 3-music tail fade and lost 10 dB). The self-check asserts the voice stem is sample-identical, not just \"nothing changed before the fade start\"."
+},
+{
+"set": "pre",
+"idx": 68,
+"line": 95,
+"sec": "Lessons",
+"sha": "a352fbd9db30",
+"present_in_live": true,
+"text": "- (REV-ASM-LOUD-FADE-PRESENCE, Dec 25, 2026) Time partial assemblies beside the render before quoting a final assembly estimate (partial 200+150 frames took 7 min at nice 15, vs an unmeasured 3-6 min final estimate). A partial run exercises a gate only if its spans meet the gate minimum (R128 integrated needs >= 3 s per span); say NOT GATED is not a pass."
+},
+{
+"set": "pre",
+"idx": 69,
+"line": 96,
+"sec": "Lessons",
+"sha": "48788bfccdff",
+"present_in_live": true,
+"text": "- (REV-ROLES, Dec 25, 2026) Review ops code against live data as well as fixtures: run each parser/key function on every live shape in jobs.json (9 fractional-second timestamps parsed to None; finding keys split when a count changed). And check the constraint while reviewing: measure the render's recent rate and CPU pressure, not only the code's tests."
+},
+{
+"set": "pre",
+"idx": 70,
+"line": 97,
+"sec": "Lessons",
+"sha": "3373ae09b4e1",
+"present_in_live": true,
+"text": "- (REV-U2-FADES, Dec 25, 2026) A curve check's reference is the MEASURED curve of what Hadi watched, read from the evaluated dump, never a formula from notes. Find the route that actually drew the shipped frames first: Unit 2 FINAL came from the fast renderer reading per-object color[3] (2-key AUTO_CLAMPED Bezier), not the compositor smoothstep the notes named; the two differ by ~0.02 opacity, more than the 0.01 tolerance."
+},
+{
+"set": "pre",
+"idx": 71,
+"line": 98,
+"sec": "Lessons",
+"sha": "eeb329a6d57f",
+"present_in_live": true,
+"text": "- (REV-ROLES-FIX, Dec 25, 2026) When a redo fixes a numbered defect list, also read the rendered output once (a scratch image or the strip crop): the defect list can miss what the viewer sees. Here the \"next to watch\" headline fell back to an internal promise (\"dashboard interval\u2026\"), which none of the 11 listed defects covered."
+},
+{
+"set": "pre",
+"idx": 72,
+"line": 100,
+"sec": "Lessons",
+"sha": "144fbdac02d0",
+"present_in_live": true,
+"text": "- Dec 25, 2026 03:06 (JOBSDB-VERDICT-PER-JOB): when a review covers several jobs and their verdicts differ, write `review_verdicts: {job_id: verdict}` on the review job (a single summary may only read \"mixed: \u2026\"). jobsdb now refuses a single method_verdict on a mixed review and copies each verdict once (records `verdict_copy`); it never overwrites another review's verdict or a later hand correction."
+},
+{
+"set": "pre",
+"idx": 73,
+"line": 101,
+"sec": "Lessons",
+"sha": "c1dc564c6dbb",
+"present_in_live": true,
+"text": "- (REV-U2-STRIP, Dec 25, 2026) Node-graph fakes must use Blender's real socket names/order (MixRGB/AlphaOver: Fac, Image, Image) and the reference file's actual wiring (read the script that built it); a 2-input untyped fake let a \"kept input = first linked input\" bypass pass while a linked Fac would be wired into Composite. For verdict plumbing, test the normal redo flow (R1 shortcut -> redo -> R2 right way): the later review must land or the mismatch must be reported, never silent."
+},
+{
+"set": "pre",
+"idx": 74,
+"line": 102,
+"sec": "Lessons",
+"sha": "6eda9b7edaea",
+"present_in_live": true,
+"text": "- (REV-RENDER-RECOVER, Dec 25, 2026) Review a watchdog/recovery rule for both error directions, not only the incident that prompted it: expectation inferred from output on disk (frames done > 0) misses death before the first output and false-fires on a stale target; professional render managers (Flamenco, Deadline) gate requeue on explicit job state + lost heartbeat. Probe: unrelated cmdline naming the file (masking), dead-before-first-frame, stale target, still-dead an hour later (repeat wake), stopped-but-present process (stall rule must cover it)."
+},
+{
+"set": "pre",
+"idx": 75,
+"line": 103,
+"sec": "Lessons",
+"sha": "d71de2264e1f",
+"present_in_live": true,
+"text": "- (REV-WIP-STAGES-LIVE, Dec 25, 2026) For any limit/cap, probe the boundary value itself (N-1, N, N+1) and compare with what Hadi was told in chat, not only with the builder's test: the test pinned \"3 awaiting review -> builds allowed\" while Hadi had been told reviews come first at 3. Enumerate every caller of the gating function (grep) \u2014 an ungated second caller is a scope defect, not a nicety."
+},
+{
+"set": "pre",
+"idx": 76,
+"line": 104,
+"sec": "Lessons",
+"sha": "decb04bfd310",
+"present_in_live": true,
+"text": "- (REV-U2-DUMP-ACCEPT, Dec 25, 2026) Before accepting \"not evaluated = not picture\", list every enabled view layer and the compositor graph: an object excluded from the live layer can render in another layer that Composite mixes in (Unit 2: 297 Clear copies render in \"Under the prints\", Mix Fac keyed f50\u20132457). A render-state dump covers every layer reaching Composite, or the acceptance names the uncovered layer and frames as its boundary."
+},
+{
+"set": "pre",
+"idx": 77,
+"line": 105,
+"sec": "Lessons",
+"sha": "9b97d5a2e27a",
+"present_in_live": true,
+"text": "- (REV-U2-DUMP-ACCEPT-2, Dec 25, 2026) A proof that an animated property is 0 outside named frames must cover EVERY animation source the dump records for it: F-curve change intervals plus drivers and NLA on that datablock (both override/sit above the action) and the curve's held ends (v_first/v_last/vmin). Probe each by mutating the live dump; 4 such shapes passed a 28/28 self-test. Also check whether a dumped list is a de-duplicated set (node `types`) before treating it as topology, and name wiring the dump lacks (Mix Image 1 = the Fac-0 picture) in an `unproven` list."
+},
+{
+"set": "pre",
+"idx": 78,
+"line": 106,
+"sec": "Lessons",
+"sha": "2819e25bbbf8",
+"present_in_live": true,
+"text": "- (REV-U-PREVIEW-MODE, Dec 25, 2026) For any resumable render/assembly helper, probe a truncated-but-large output file: size checks pass it, ffmpeg exits 0 and silently holds the neighbour frame. Done = structurally valid (PNG CRC + IEND + dims)."
+},
+{
+"set": "pre",
+"idx": 79,
+"line": 107,
+"sec": "Lessons",
+"sha": "4c31a3ae2c64",
+"present_in_live": true,
+"text": "- Dec 25, 2026 (REV-U2-DUMP-ACCEPT-3): when a check proves \"value X is only what source S says\", probe every OTHER owner that can drive X, not just S's own anim data \u2014 e.g. a scene-level driver/F-curve/NLA can drive `node_tree.nodes[...]` or key `view_layers[...].use`/`use_nodes`; a state read at one frame (layer enabled) is not proven for all frames if any recorded animation can key it. Also probe NaN/inf/bool on every numeric bound: `abs(nan) > tol` and `nan < 0` are False, so naive comparisons fail open \u2014 use `math.isfinite` and `not (v >= 0)`."
+},
+{
+"set": "pre",
+"idx": 80,
+"line": 108,
+"sec": "Lessons",
+"sha": "aa114acf1365",
+"present_in_live": true,
+"text": "- (REV-INV-U2, Dec 25, 2026) Inventory-vs-dump completeness is bidirectional traceability by IDENTITY, never by shared time: row time-union covered 96.3% of Unit 2 frames, so a time-only reverse check passed fake intervals, any-path \u00b13 f overlap left 42/99 rows \"present\" after a +30 f shift, timing rows were set present unconditionally and empty-proof items passed via all([]). Probe every presence check with shifted frames, a fake interval on an unlisted object, and empty evidence; expand group drivers to descendants/channels before claiming 0 uncovered."
+},
+{
+"set": "pre",
+"idx": 81,
+"line": 109,
+"sec": "Lessons",
+"sha": "c7fa5d0c5c43",
+"present_in_live": true,
+"text": "- (REV-U2-INV-FADES-18, Dec 25, 2026) When a job's deliverable includes edits to a file other workers also touch, check the LIVE file still holds those edits at review time (compare with the builder's backup/timestamps); a lost update by a parallel writer makes \"rows corrected\" false even when the job's own method was right."
+},
+{
+"set": "pre",
+"idx": 82,
+"line": 110,
+"sec": "Lessons",
+"sha": "07b52540210f",
+"present_in_live": true,
+"text": "- When a check validates one field of a header because wrong settings can produce it, check every field of that header the same wrong settings can change (dims checked, bit depth/colour type not: REV-U-PREVIEW-MODE-2, Dec 25, 2026). Probe a workflow end to end (resume, pass, ready), not only each function."
+},
+{
+"set": "pre",
+"idx": 83,
+"line": 111,
+"sec": "Lessons",
+"sha": "dca41acb17dc",
+"present_in_live": true,
+"text": "- Dec 25, 2026 (REV-U2-DUMP-ACCEPT-4): a \"finite source list\" must enumerate NOT-dumped sources too, from the RNA of the nodes/settings involved (input socket links, node mute, render.use_compositing/use_single_layer, RLayers.scene), not only the dump schema; and a verify item that reads a socket default_value must also assert the socket is not linked and the link set is exact."
+},
+{
+"set": "pre",
+"idx": 84,
+"line": 112,
+"sec": "Lessons",
+"sha": "ae8a145599eb",
+"present_in_live": true,
+"text": "- (REV-U2-SPEC, Dec 25, 2026) A retime of an entrance/build must not shift the whole presence run: shifting the P1 number-row build -24 f also hid its exit 24 f early (children stayed visible), and the round-trip shifted its reference the same way so PASS encoded the bug. Probe retimes at both ends of the run, and check the builder actually consumes/refuses spec layers in code (a builder_rule in JSON that no code reads refuses nothing; build_unit read only u1-hide-render.json, not u2's layer)."
+},
+{
+"set": "pre",
+"idx": 85,
+"line": 113,
+"sec": "Lessons",
+"sha": "c6a6c5ab0a3f",
+"present_in_live": true,
+"text": "- (REV-INV-U2-2, Dec 25, 2026) A backward trace scope needs identity + channel + a time bound, not identity + overlap alone: general rows covered any channel (fake hide_viewport inside a row passed; 152 real intervals mapped only that way \u2014 boundary hide_render toggles and under-claimed scale), and the U2-99 exit scope had no upper bound (fake hide_render at f2700 mapped). Right way verified before prescribing: explicit channel set per row (claimed + named overrides), hide_render only as a boundary toggle (start within 2 f of row start/end), construction scopes bounded (row_end+25); still 962/962, all fakes rejected. Probe construction scopes with a far-after fake, not only real hits."
+},
+{
+"set": "pre",
+"idx": 86,
+"line": 114,
+"sec": "Lessons",
+"sha": "4c9e2e6967be",
+"present_in_live": true,
+"text": "- (REV-U2-SPEC-2, Dec 25, 2026) Completeness by identity must assert set equality both ways at every level it claims: validate_spec caught deleting an assets member but deleting a whole assets group PASSed, because the check iterated groups present in the spec. Probe deletion of each container (group/layer/field the builder consumes \u2014 assets.library, procedural, render.preset), not only leaf entries."
+},
+{
+"set": "pre",
+"idx": 87,
+"line": 115,
+"sec": "Lessons",
+"sha": "1c8b1ab7f6fb",
+"present_in_live": true,
+"text": "- (REV-U2-SELFTEST-GEN, Dec 25, 2026) Feature enumeration from the spec under test must distinguish \"not declared\" from \"declared but missing/wrong-shape\": dash proof declared-but-missing failed closed, but pencil asserts.ref and procedural dash spec declared-but-missing silently dropped their cases (U1 PASS 20/20). Probe every feature detector with its declaration pointing at a missing file; declaration present + target absent = FAIL, never fewer cases."
+},
+{
+"set": "pre",
+"idx": 88,
+"line": 116,
+"sec": "Lessons",
+"sha": "438dbaf90749",
+"present_in_live": true,
+"text": "- (REV-U2-BUILDER-VERIFY-GEN, Dec 25, 2026) A feature detector must match what the builder CONSUMES, not the naming of the one live instance: build_unit L2 builds every assets.procedural entry as ink-dash strokes, but dash_entry only recognised kit/spec strings containing ink_dash/dash, so a renamed spec or kit typo was built and never verified (verify_dash returned None). And a proof-shape check that only asserts keys exist passes vacuously on an empty evidence table (pencil ref frames={} -> draw/other/reveal all 0.0, PASS). Probe detectors with renamed/typo'd declarations and proofs with empty evidence; detection = consumption, evidence must be non-empty."
+},
+{
+"set": "pre",
+"idx": 89,
+"line": 117,
+"sec": "Lessons",
+"sha": "b70631b5ea38",
+"present_in_live": true,
+"text": "- (REV-U2-FLIGHT-APEX, Dec 25, 2026) A flight-apex check measures the ELEMENT, not its origin: check I proved rise >=80 px and origin in frame, but the full-size card at apex (head 121-197 px above origin, bound_box measured in v1 log) clips the frame top on 6 of 7 flights (top y -6 to -64 px). Dropping v1's fits() because it held full-size corners while growing was half right: corners must be scaled by the grow factor per frame, and at apex (scale 1.0) the fit is real. If rise>=80 + element-in-frame cannot both hold from the launch origin, the origin moves per asset (inventory fix wording), never the fit dropped. Probe every apex claim with element extent (head px) at apex scale."
+},
+{
+"set": "pre",
+"idx": 90,
+"line": 118,
+"sec": "Lessons",
+"sha": "f4f854084dfe",
+"present_in_live": true,
+"text": "- (REV-U2-VERIFY-CAM-ROT, Dec 25, 2026) A rotation-angle check must also prove both matrices ARE rotations: the atan2 skew/trace angle of a reflected matrix (det -1, mirrored camera from a negative-scale parent) is exactly 0.0, so assert_camera_matrix passed a mirrored camera at the same position despite its \"degenerate -> inf, fails closed\" docstring. Probe every matrix-compare assert with a reflection (each axis), not only rotations/non-finite; gate on det>0 / orthonormality of the normalised rotation part. Declared exclusions (scale, in that docstring) are a boundary; undeclared improper rotations are a silent pass."
+},
+{
+"set": "pre",
+"idx": 91,
+"line": 119,
+"sec": "Lessons",
+"sha": "966eebc00763",
+"present_in_live": true,
+"text": "- (REV-U2-FLIGHT-APEX-2, Dec 25, 2026) A multi-object card flying as one element must stay RIGID: sibling companions follow centre + rest_offset x grow factor (v1 fly() law), never their own independent arc with the same gravity \u2014 offset lerping in time while grow reaches 1.0 at apex slid the U2-12 galleon plaque 25 px against its print, and check I (owner-only) passed it. Probe every companion's offset vs rest x grow per flight frame; a flight check measures every mover, not only the named owner."
+},
+{
+"set": "pre",
+"idx": 92,
+"line": 120,
+"sec": "Lessons",
+"sha": "55f1dc630a33",
+"present_in_live": true,
+"text": "- (REV-SYS-BUILDER-SELFPROBE, Dec 25, 2026) A \"first event per item\" metric must not sort event tuples whole: sorted((t, target, verdict_class)) breaks same-timestamp ties alphabetically, and \"right\" < \"shortcut\", so a shortcut-first build re-reviewed in the same minute (minute-resolution finished_at is common in jobs.json) counted as first-round right way -- the success metric inflated itself. Right way: stable sort by time only, tie-break by register/sequence order, with a same-timestamp shortcut-then-right known-bad in the test. Also name verdicts that cannot be windowed (review with review_verdicts but no finish timestamp: live REV-INV-U2, REV-RQ-FLAMENCO-TRIAL-2) in the output instead of silently dropping them."
+},
+{
+"set": "pre",
+"idx": 93,
+"line": 121,
+"sec": "Lessons",
+"sha": "c415077ada89",
+"present_in_live": true,
+"text": "- (REV-SYS-FAKE-BPY-FIDELITY, Dec 25, 2026) An enumeration check must probe the ALIAS shapes the live code already uses, not only the canonical spelling: check_fake_bpy flagged dynamic `tree.nodes.new(kind)` but silently missed `N.new(kind)` / `n.new(kind)` (grid_asset/ink_dash/labels alias the nodes collection), `self.n.new(kind)` and the `g.node(kind)` wrapper (light_to_cycles), so a node type created through an alias with a variable argument would get no table row and set equality would still pass. Same for fake models: the compositor _Node fake's generic outputs dict ({'Image','Value'} for every type, wrong for Composite) and its else-branch empty inputs (R_LAYERS/VALUE) were never enumerated, so that direction would pass uncompared once the table lands. Right way: enumerate creation through every alias/wrapper shape present in kit (or flag any non-literal node-creation call by receiver shape), and enumerate every direction a fake models, including generic/else-branch socket dicts; probe each with a variable-argument / wrong-output known-bad."
+},
+{
+"set": "pre",
+"idx": 94,
+"line": 122,
+"sec": "Lessons",
+"sha": "36e6e58e6c62",
+"present_in_live": true,
+"text": "- (REV-SYS-VIDEO-CLAIM-GATE, Dec 25, 2026) A gate that classifies register entries by a field must enumerate that field's LIVE spellings from jobs.json, not the assumed vocabulary: the video claim gate enumerated type in (build/ops/review/research/publish/None/[build,review]) and passed its whole enumeration, but the live register carries type \"research+build\" (CYCLES-U56), and a video job with that spelling and no claim_proof was launch-ordered and passed validate running/code-done. Right way: one type parser that splits composite spellings (and fails closed on unrecognised type for a gated kind), with the test's type dimension drawn from live jobs.json spellings plus composites."
+},
+{
+"set": "pre",
+"idx": 95,
+"line": 123,
+"sec": "Lessons",
+"sha": "16a16cca10ea",
+"present_in_live": true,
+"text": "- (REV-U2-BUILDER-HIDE-CARRIER, Dec 25, 2026) A name-resolution gate's optional guards are declared-but-missing holes: builder_resolution enumerated 15 classes and caught the live B006 shape, but removing sets.library.collection, dictionary control_object, camera.object, dash parent/material or a rigid-mover collection silently dropped that class (builder then KeyErrors in Blender), a non-dict look param was dropped, and look owner None crashed sorted(). Probe every `if declared.get(name):` guard in a gate by deleting the name: declared feature + missing name = named problem, never fewer counted names; malformed entries are named problems, never dropped or a crash."
+},
+{
+"set": "pre",
+"idx": 96,
+"line": 124,
+"sec": "Lessons",
+"sha": "2d21aed8d907",
+"present_in_live": true,
+"text": "- (REV-U2-BUILDER-CAMERA-KEYS, Dec 25, 2026) A key-writer validation gate must validate VALUES, not only presence/shape: validate_keys checked co/hl/hr finite and ipo/h1/h2 present, but ipo/h1/easing = 'FOO' and back=NaN / period=inf passed plain Python (dry-run fake stores them), so Blender would raise on enum assignment mid-session \u2014 the same fake-passes/Blender-dies class the job claimed to close. And \"no writer uses keyframe insert any more\" was false: ink_dash.make_stroke still keyframe_inserts reveal keys while validate_key_xs allows gaps < 0.01 (BEZT_BINARYSEARCH_THRESH), so a close reveal pair collapses silently. Right way: validate enum fields against Blender's vocabulary and optional numeric fields finite; every builder key writer either allocates+assigns exact keys or refuses gaps <= INSERT_THRESH by name; probe each guard with an invalid-value known-bad, and grep keyframe_insert before claiming insert is gone."
+},
+{
+"set": "pre",
+"idx": 97,
+"line": 125,
+"sec": "Lessons",
+"sha": "6ef96baa4cb1",
+"present_in_live": true,
+"text": "- (REV-U2-BUILDER-STATIC-PLACE, Dec 25, 2026) A placement/font gate must bound its exceptions and treat empty evidence per library, not in aggregate: placement_problems' FONT uniform-ratio exception accepted census scale zero, negative and x100 vs layout (real label-rescale ratios are 0.64-1.0), and font_problems skipped a None census and an empty fonts list for one library while other libraries supplied fonts, despite its 'missing census/fonts are problems, never a pass' docstring. Right way: a uniform FONT ratio must be finite, positive and within the extraction rescale's declared bounds (or the exact declared factor), and every declared library's census/fonts list must be present and non-empty (a library with no VFont at all is named, or explicitly declared fontless); probe each exception at zero/negative/huge and each per-library evidence list emptied one at a time."
+},
+{
+"set": "pre",
+"idx": 98,
+"line": 126,
+"sec": "Lessons",
+"sha": "a9f05279e3df",
+"present_in_live": true,
+"text": "- (REV-U2-BUILDER-LABEL-PLACE, Dec 25, 2026) A pre-admission gate tolerance must be tied to the verify tolerance it protects, not inherited from a neighbouring field: placement_problems checked census size vs layout x declared label_rescale at 1e-3 (the loc/rot rounding tolerance) while composition verify fails at COMP_TOL 2e-5 and live scale diffs measure 0 (U2) / <=6.9e-7 (U1), so a factor wrong by up to ~0.004 passed plain Python and GEN would discover it -- the admission-discovery class again. Right way: scale agreement within COMP_TOL (or tighter, from measured live diffs), enumeration perturbs the factor near the boundary (5e-4 relative), not only x1.1; and an extractor that writes a declaration must only write it where the gate accepts it (assets/sets, unkeyed scale), or prune it once anim is known, else a rerun re-adds a declaration the gate refuses forever."
+},
+{
+"set": "pre",
+"idx": 99,
+"line": 127,
+"sec": "Lessons",
+"sha": "0e6156fcdc1f",
+"present_in_live": true,
+"text": "- (REV-SYS-REVIEW-TIMESTAMP-WINDOW, Dec 25, 2026) A timestamp-presence gate must validate the timestamp VALUE in every shape it accepts, with the same field precedence as its consumer: jobsdb._finish_time refused bool/garbage but accepted finished_at -1/inf/nan/0 as a parseable epoch, and throughput.verdict_time then returned (-1/inf/nan, exact) -- the verdict falls out of every window unnamed, the silent drop the gate exists to stop; garbage finished_at + valid finished passed the guard (field fall-through) while throughput t_finish reads the first truthy field only and downgraded to approx; a target verdict with reviewed_by naming a non-review job with a finished_at passed and windowed exact at an unrelated finish. Right way: finite positive epoch only (math.isfinite, > 0), first-truthy-field precedence identical to throughput.t_finish, reviewer must be a review job; enumerate -1/0/inf/nan/bool/garbage-first-field/fake-reviewer known-bads. Removing finished_at or deleting the review job is named downstream (approx/unwindowed), a flag, not silent."
+},
+{
+"set": "pre",
+"idx": 100,
+"line": 128,
+"sec": "Lessons",
+"sha": "2072106011f1",
+"present_in_live": true,
+"text": "- (REV-INV-U2-RECHECK, Dec 25, 2026) A re-list PASS must map rows by identity + channel + time, never by aggregate counts, prose substrings or intended-difference presence: INV-U2-RECHECK claimed 131/131 while a census identity swap, deleting a row object's channels, shifting its keys +500 f, nonsense look owners and a group-count-preserving swap all still mapped every row; G-CENSUS was count-only (591=591 with 5 rig objects in and 5 static-linked objects out), libraries were count+relative only, exit/material/timing rows passed on named-object existence / 48 look params / unconditional, and the Clear known-bad was a tautology that never ran the check on a mutated census. Right way: per row, named objects exist with the expected group, the relevant channel path exists with keys overlapping the row frames (material rows name their look owner, exit rows prove scale/hide, items name member objects); census identity set equality both ways with declared rig/static-linked exceptions; libraries by filepath; hide partition by identity; G-SCALEHIDE candidates include static-scale sources (or prove non-candidates cannot be tiny); every known-bad runs the real check on mutated input. Spec+census+log is a provisional re-list until the evaluated GEN dump re-confirms it."
+},
+{
+"set": "pre",
+"idx": 101,
+"line": 129,
+"sec": "Lessons",
+"sha": "3b0b2bf782bc",
+"present_in_live": true,
+"text": "- (REV-SYS-GEN-LAYER-PREFLIGHT, Dec 25, 2026) A layer-enumeration gate must enumerate layer-name SPELLINGS, not only the live convention: preflight_build's LAYER_RE `^L\\d+b?_[a-z_]+$` let a defined+called L4c_extra / L8_new2 / L8_New escape FAILURE_MODES and dryrun with zero problems -- the new layer the gate exists to catch. Right way: any top-level function called from main() that is not a named helper/verify is a layer (or a name pattern covering every suffix spelling, with the helper exclusion list explicit), and a computed run_layer() name in dryrun fails closed. And a static probe that checks a field's presence must check its Blender type: sound strip channel/start as strings passed the full preflight (dryrun fake stores them) while Blender's new_sound requires ints -- admission would discover it, the class the job claimed to close. Empty-dict spec files (`if not r: return []`) must name their missing keys in the static probe, not rely on dryrun/selftest to trip later."
+},
+{
+"set": "pre",
+"idx": 102,
+"line": 130,
+"sec": "Lessons",
+"sha": "e20d4b4cd7b3",
+"present_in_live": true,
+"text": "- (REV-INV-U2-RECHECK-2, Dec 25, 2026) Identity+channel+time still needs PRESENCE, expected group, and a bounded ancestor rule: round 2 mapped 131/131 while every generic row's named objects had hide runs=[] (never visible, 76/76 mapped, globals clean), a named object / item descendant group-swapped consistently in layout+assets+hide passed (expected group checked only for item roots), U2-68 mapped via its parent's entrance scale key after both named objects' channels were deleted (ancestor fallback unrestricted -- printed surfaces riding a card is a declared relation, any ancestor is not), an exit kept only scale[0] (y/z deleted, flatten not shrink), and a hide-run ending mid-hold passed the timing row. Right way: generic/material/item rows prove the named object is visible in the row window (hide runs / always-visible, ancestors' carriers too); expected group per named object and item descendant, not only roots; ancestor channel evidence only through a declared riding relation (printed-surface parent), else the object's own channel; exit shrink pair on all three scale indices (or a declared axis); timing holds check hide-run boundaries (and look/fade keys) strictly inside, not only anim channels. Values/flight-key counts are the compare job's scope, flag them, do not re-prove them here."
+},
+{
+"set": "pre",
+"idx": 103,
+"line": 131,
+"sec": "Lessons",
+"sha": "820c3c1cdb0d",
+"present_in_live": true,
+"text": "- (REV-SYS-DRYRUN-CENSUS, Dec 25, 2026) A census-seeded fake must model WHICH library/collection an ID came through, not only that the name exists somewhere: dryrun override_hierarchy_create copied declared members matching a linked original in ANY library, so 'Assignment | canoe' removed from the assets census but added to the sets census passed the whole dry run (ok=True) while Blender's override of 'U2 | props' cannot contain it (local_obj x0 at L4 -- the admission-discovery class the job claimed to close). Right way: override copies (and children_recursive fallbacks) only from originals whose library filepath is the collection's own library, as _linked members already do; seed bpy.data.objects only for IDs linking actually brings in (declared collection members + ancestors/dependencies), not every census object of every file; a material owner with no declared source library fails by name instead of seeding from every census holding it. And a resolution-site enumeration must probe the alias/iteration shapes, not only canonical spellings: for-loop and list() iteration over bpy.data.objects, data=bpy.data alias, getattr(bpy.data,...), aliased local_obj, bpy.context.view_layer.objects.get all escaped resolution_call_sites silently (5 of 10 probe shapes seen, the rest no UNCLASSIFIED), and the file list omitted render_preset.py (bpy.data.images) which the builder imports. Enumerate every module the builder imports and every receiver/iteration spelling, or fail closed on any bpy.data/context attribute the classification does not name."
+},
+{
+"set": "pre",
+"idx": 104,
+"line": 132,
+"sec": "Lessons",
+"sha": "016637d05e93",
+"present_in_live": true,
+"text": "- (REV-U2-COMPARE-DUP-INSTANCE, Dec 25, 2026) A compare that classifies keys by a per-dump field must compare that field between dumps, not merge it: compare_gen_fix1 merged types GEN-over-FIX1, so a rendered duplicate instance shifted in GEN but typed EMPTY (or CAMERA) there vs MESH in FIX1 was skipped as non-rendering and PASSed -- a missing rendered object through the gate. Right way: a key present in both dumps must carry the same type in both (missing type fails by name); enumerate type pairs per side, since a synthetic harness with one shared types dict cannot express the shape. Same review: colour diff must map non-finite to inf like matrix/channel diffs (NaN colour PASSed), a declared-but-empty intended-difference list (objects=[]/None, non-dict entry) fails by name while a not-yet-declared key stays accepted with downstream fails, and an instance suffix is ASCII digits only (str.isdigit accepts Arabic/superscript digits the dumper never emits)."
+},
+{
+"set": "pre",
+"idx": 105,
+"line": 133,
+"sec": "Lessons",
+"sha": "72d83fe1d60b",
+"present_in_live": true,
+"text": "- (REV-SYS-GEN-LAYER-PREFLIGHT-2, Dec 25, 2026) A typed-field probe must validate enum VALUES against Blender vocabulary, not only string type: render look='FOO', camera rig track/up='FOO' and world color length 4 passed the FULL preflight (dryrun fake stores them, selftest PASS) while Blender RNA assignment raises at L0/L6, and a constraint typo silently falls through to TRACK_TO. Right way: declared vocabularies for look / track_axis / up_axis / constraint (or the dryrun fake models enum assignment and fails closed), world.color exactly 3, and enumeration known-bads per enum field with an invalid VALUE proven against the full preflight, not only wrong-type mutations. Flags: look node input index is unbounded (inputs[99] passes full preflight; arity needs library node data or fake-socket fidelity), and duplicate static-before-keyed fails only via an unnamed selftest KeyError, not a named duplicate."
+},
+{
+"set": "pre",
+"idx": 106,
+"line": 134,
+"sec": "Lessons",
+"sha": "2f8a499351a9",
+"present_in_live": true,
+"text": "- (REV-U2-FADE-DRIVER-INVALID, Dec 25, 2026) A reference-property gate must validate the property shape, not only existence: _require_prop passed an override whose reference was None (creating the shot-added prop that resync drops -- the exact defect), a linked-original control (key_fade/drive_members never assert ctl.library is None; only members were asserted), and a reference sz_fade of string/array/NaN type (ref.get() is not None), while ensure_fade_property returned present for a wrong-type prop, so the extraction proof would certify it. And an evaluated-value gate must reject non-finite values by name: eval_problems passed NaN at every frame (abs(nan-want) > tol is False). Right way: override requires a reference carrying a finite numeric scalar sz_fade (bool/str/array/nan/inf refused by name), linked-original control refused by name in both entry points, ensure_* repairs or refuses a wrong-type present prop (never certifies it), evaluated gate uses math.isfinite + bool exclusion. Also verify must match the path the builder consumed: verify_fades checked members for every group, but instancer-path members are not driven and carry no own sz_fade, so a legit instancer fade false-fails (or empty member_names false-fails); resolve path as apply_spec does and require member evidence only for driver groups. Probe every optional guard (if ref is not None) by deleting the guarded thing."
+},
+{
+"set": "pre",
+"idx": 107,
+"line": 135,
+"sec": "Lessons",
+"sha": "76cd57720a7f",
+"present_in_live": true,
+"text": "- (REV-U2-COMPARE-FLIGHT-SUBTREE, Dec 25, 2026) A span declaration gate must bound the span, not only type it: intended_sets refused non-integer/empty flight spans but accepted launch=-5/0 and land=99999 -- the matrix branch clamps the span, so a negative launch silently widens the rigid-following exemption to frame 1 and a huge land maps rigid diffs after landing (then the required landed check crashes IndexError, unnamed). Right way: launch/land validated inside the unit frame range (1 <= launch < land <= last frame, from the dump/spec, named on refusal), flight roots' subtrees disjoint (a companion descendant of the owner is an overlapping subtree and an extra free root, refused by name unless nested flights are a declared shape with their own required checks), known-bads enumerated for negative/zero/huge spans and nested roots. The flight root itself is free inside [launch,land) by intended-difference design (required moved+landed; arc proven by the flight job) -- flag it, do not re-prove the arc in compare."
+},
+{
+"set": "pre",
+"idx": 108,
+"line": 136,
+"sec": "Lessons",
+"sha": "7d240fbd2f6b",
+"present_in_live": true,
+"text": "- (REV-INV-U2-RECHECK-3, Dec 25, 2026) Third shortcut on this base, chain stops for re-scope. Round 3 closed the five round-2 holes, but the enumeration of visible-change sources and item presence was still partial: a camera dolly/aim key inside a timing hold (U2-28 f520-602, \"one still\") mapped 131/131 with globals clean because timing_problems enumerates anim channels + hide boundaries + look keys but not camera-rig keys (dolly/aim/rails in camera.json), fade events or dictionary-rig controls; item presence covered only ITEM_ROOTS items, so dictionary member 'B008 | closing hinge' moved always_visible -> always_hidden (partition exact) mapped full-clean (I03 set/dictionary items have no presence check; the 3 legit always-hidden turning leaves need a declared exception list, not silence); and chan_key_in ignores owner_kind, so a fake MATERIAL-kind channel owned by 'Line | Datum' evidenced U2-03 full-clean (live channels are all OBJECT; evidence must require owner_kind OBJECT, malformed shapes fail by name -- a dangling parent pointer also crashes chain() with KeyError instead of a named problem). Re-scope direction: enumerate EVERY source that can change the picture in a hold (anim, hide, look, camera rig, fades, dictionary controls) from the spec files the builder consumes; presence for every item incl. set/dictionary with declared hidden exceptions; channel evidence typed by owner_kind. Flags, no redo: printed-surface ancestor evidence at any depth is legitimate transitive riding (U2-70 clip rides pin rides ticket); count-preserving PRINTED<->animated pair swap passes because the PRINTED allowance has no independent anchor (declared printed set or library collection membership would anchor it); exit root visible only on its last frame / reappearing after exit maps the exit row (caught elsewhere by generic presence / G-SCALEHIDE); named object visible exactly 1 frame in window maps (presence-in-window letter)."
+},
+{
+"set": "pre",
+"idx": 109,
+"line": 137,
+"sec": "Lessons",
+"sha": "4807cd59997f",
+"present_in_live": true,
+"text": "- (REV-SYS-DRYRUN-CENSUS-2, Dec 25, 2026) A resolution-site enumeration rooted only at bpy/data/context misses receiver-typed ID collections live code already uses: `sc.objects` iteration in build_unit verify (f376/619/632), `scene.objects`/`scene.view_layers[...]` in fades.strip_old_dissolve, `target.objects` contains/link in asset_place.instance_rigid, and `dst.collections[0]`/`src.collections` in link_collection all produced no site and no UNCLASSIFIED (101 sites, 0 unclassified), and FakeScene has no `objects` at all -- so a new lookup through scene/collection/library-load receivers bypasses census seeding silently, the class the enumeration exists to close. Module-qualified helper alias (`lo = bu.local_obj; lo(...)`, getattr/partial forms) likewise escaped. Right way: enumerate ID-collection attributes (.objects/.materials/.collections/.view_layers/.all_objects/.children_recursive) on ANY receiver -- classified by what seeds that receiver (scene = seeded+created, collection = declared membership x census, library-load src/dst = census listing) or UNCLASSIFIED -- plus helper aliases through module attribute/getattr/partial; known-bads per receiver shape in the selftest, proven against live builder modules (every such attribute line carries a site)."
+},
+{
+"set": "pre",
+"idx": 110,
+"line": 138,
+"sec": "Lessons",
+"sha": "371e066db70b",
+"present_in_live": true,
+"text": "- (REV-SYS-GEN-LAYER-PREFLIGHT-3, Dec 25, 2026) Third shortcut on this base, chain stops for re-scope. Round 3 closed its enumerated fields (look/track/up/constraint vocabularies, world.color arity, duplicate order) but the enum enumeration was drawn from fields the static probes already read, not from what the builder consumes: layout rot_mode='FOO' on a desk-word root passes the FULL preflight (ok=True, problems []) while build_unit.place_like assigns it to Object.rotation_mode RNA at L3 and Blender raises -- admission discovers it, the class the job exists to close. Sibling: pencil-rig modifier/function_type in kit/rigs.py. Re-scope direction: enumerate enum assignments mechanically from builder consumption (AST over build_unit + imported kit modules: spec-derived values assigned to RNA attributes or dispatch), classify each with a declared vocabulary or fail closed unclassified, known-bads per field against full preflight. Also duplicate-channel identity must include the owner_kind-resolved ID: same (owner,path,index) under OBJECT vs MATERIAL/DATA/SHAPE_KEY is two distinct channels (different animation_data), but the seen-map triple names it duplicate with a false 'second write_keys clears the first curve' -- identity omits a dimension the builder reads. Flag unchanged: look node input index unbounded."
+},
+{
+"set": "pre",
+"idx": 111,
+"line": 139,
+"sec": "Lessons",
+"sha": "60eec8a4e2ba",
+"present_in_live": true,
+"text": "- (REV-INV-U2-RECHECK-4, Dec 25, 2026) Enumerating a timed source as EVENTS only is not enumerating it: round 4 derived sources mechanically and added non-constant segment spans for anim/look/dictionary/fades, but camera dolly/aim and procedural reveal contributed only key events, so a dolly segment f500-700 (value 0->1, no interior key) bracketing the U2-28 hold f520-602 mapped 131/131 with source_problems [] -- the camera moves through a declared still. Same shape: procedural reveal_keys f500/f700 bracketing a hold mapped; and assets.desk_words glint keys (builder L3 keys them when declared, Unit 2 omits) were neither enumerated nor guarded non-empty like anim rigs / sets rigid_movers, so a declared glint key inside a hold mapped. Right way: every timed source contributes BOTH interior events and non-constant segments/spans (camera dolly segments by value/handle constancy, aim change is covered by the dolly span that drives it; procedural reveal segments; desk-words glint keys+segments when declared, or refuse a declared desk_words by name like rigs/rigid_movers until enumerated); known-bads per source x {interior key, bracketing segment} enumerated in the self-test, not one bracketing case for anim alone. Presence swaps and typed-evidence controls in round 4 genuinely fail (hinge<->turning-leaf swap, runs swap, SHAPEKEY owner_kind)."
+},
+{
+"set": "pre",
+"idx": 112,
+"line": 140,
+"sec": "Lessons",
+"sha": "b234c4ee9d9f",
+"present_in_live": true,
+"text": "- (REV-SYS-DRYRUN-CENSUS-3, Dec 25, 2026) Third shortcut on this base, chain stops for re-scope; register nothing until Ravi re-scopes. Round 3 closed receiver-typed ID collections and module-helper aliases for the spellings it enumerated (162 live sites, 0 unclassified; 448-shape matrix), but provenance is still by SPELLING, not by seeding: a bare name in param_kinds classifies anywhere (`sc = mystery(); sc.objects.get(...)` = scene, `coll = mystery()` in a function = collection, `src = {}` = library listing), an unknown reassignment never invalidates a known kind (`coll = link_collection(...); coll = mystery(); coll.all_objects` stays collection), and any receiver's `.collection`/`.scene`/`.parent` attribute confers kind (`spec.collection.objects`, `node.parent.children_recursive` classified). Alias spellings of the access mechanism itself escape with no site: `g = getattr; g(scene, 'objects')` / `g(bu, 'local_obj')`, `bu.__getattribute__('local_obj')` (literal ID-collection __getattribute__ is handled, helper/computed is not: `scene.__getattribute__(kind)` no site), `operator.attrgetter('objects')(scene)`. Re-scope direction: provenance must be a dataflow fact that unknown assignment/rebinding invalidates (scope-aware, parameter kind only for that parameter, attribute kind only on a proven ID receiver), and the access-mechanism aliases (getattr alias, __getattribute__ literal/computed, attrgetter) classify or fail closed like partial aliases do; known-bads per spelling in the selftest, proven against live modules. Flags, no redo: computed getattr on an unknown receiver iterated/get-called (`getattr(thing, kind).get(...)`) has no site (stated value-read boundary; collection-like use is the re-scope's call); dst.objects.append is UNCLASSIFIED although append is Blender's libraries.load linking verb (fail-closed, no live use); membership/material-use spec-declared and dynamic importlib not followed, as stated."
+},
+{
+"set": "pre",
+"idx": 113,
+"line": 141,
+"sec": "Lessons",
+"sha": "0ae198183296",
+"present_in_live": true,
+"text": "- (REV-SYS-GEN-LAYER-PREFLIGHT-4, Dec 25, 2026) Fourth shortcut on this base, chain stops for Ravi re-scope. Round 4 fixed every live consumed field (rot_mode, pencil modifier/function_type, look/track/up/constraint, extend, fades kind all fail the FULL preflight by name; duplicate identity owner_kind-resolved incl. DATA exposed-property collision), but the mechanical enumeration still only sees canonical spellings: dispatch via dict.get / `in {dict}` / local const tuple / table variable / startswith / walrus / chained compare, attribute assignment via for/with/comprehension targets, `object.__setattr__`/`o.__setattr__`/`vars(o)[...]`/setattr alias, and relative/dotted/package imports (`from . import x`, `from kit import x`, `import pkg.mod`) all produce zero problems -- a new builder module or dispatch spelling escapes unclassified, the class the re-scope claimed to close. Site pinning is (module, attr, field-name) only: rotation_mode from any other spec dict's rot_mode field passes, validator covers layout only. Right way: enumerate dispatch and assignment by shape class (every target form, dict-access dispatch, local/table constants, computed-attr aliases) or fail closed on the unclassified shape; follow or refuse every import spelling; pin enum sites by source spec/function, not field name alone; known-bads per shape against enum_consumption and per field against full preflight. Flag: keyed anim path 'rotation_mode' passes full preflight while the static path is refused as enum assignment -- keyed enum-path coverage undecided without Blender."
+},
+{
+"set": "pre",
+"idx": 114,
+"line": 142,
+"sec": "Lessons",
+"sha": "48add6300a91",
+"present_in_live": true,
+"text": "- (REV-U2-COMPARE-SET-INSTANCE, Dec 25, 2026) A declared-pose required check must pin the FULL basis, not max scale + origin + normalised direction: the sign's live basis is anisotropic (column norms 0.7675/1.0411/0.7675, gen_scale declares the max), so diag(0.5,1.041,1.041) and diag(1.041,0.2,0.2) squashes of a declared member passed required, as did a gen-only reflected member (basis direction judged only against FIX1). Instance coverage must run both directions: a FIX1-only rendered '#2' instance of a declared member mapped U2-SET-LINK with no required row (required loops GEN keys only), and a GEN-only recoloured '#2' at the declared pose passed (colour judged only when the key is in FIX1). Right way: declare per-axis basis norms (or the full basis) in intended-differences and judge every column norm + direction (det>0) for member and instances, gen-only included; required enumerates member keys in BOTH dumps (FIX1-only rendered instance fails by name); instance colour judged against the member's FIX1 colour even when that instance key is GEN-only. Known-bads: anisotropic squash per axis, reflection gen-only, FIX1-only rendered instance, GEN-only recoloured instance."
+},
+{
+"set": "pre",
+"idx": 115,
+"line": 143,
+"sec": "Lessons",
+"sha": "33181646713c",
+"present_in_live": true,
+"text": "- (REV-U2-COMPARE-CAMERA-FILTER, Dec 25, 2026) A camera-projection compare must judge BOTH cameras' intrinsics, not only the reference's: compare_gen_fix1 projected GEN points with FIX1 sensor_width and FIX1 res and fell back to FIX1 lens when GEN's lens channel was absent, so GEN sensor 18 vs FIX1 36, GEN sensor/lens channel missing, and GEN res 640x360 vs 1280x720 all PASSed with worst 0.0 px -- while the build evidence claimed missing sensor/res fail by name (true only on the FIX1 side). camera| channels are skipped in the channel loop, so sensor/shift/clip diffs are checked nowhere. Right way: GEN lens+sensor channels required by name, GEN projection uses GEN lens/sensor/res (or intrinsics diffed directly like lens), res agreement GEN vs FIX1 (bool refused), shift_x/shift_y/clip compared or declared out of scope with evidence; known-bads per intrinsic per side. Flags: sparse judged set (centre-only point, GEN roll 0.01 rad / reflected camera passes) is inherent to the rig-proof point method -- live judged 1,060,434 points; a judged-coverage floor belongs to a compare provenance job if Ravi wants it."
+},
+{
+"set": "pre",
+"idx": 116,
+"line": 144,
+"sec": "Lessons",
+"sha": "88c84fb20f86",
+"present_in_live": true,
+"text": "- (REV-SYS-REDO-CHAIN-REVIEW-TYPE, Dec 25, 2026) A review-of-another exemption must be tied to the verdict-copy mechanism it claims, not to a name in a field: is_review_of_other exempted type review with reviews=[\"NOPE\"] (no such job; adding it in the launch edit let round 4 of a capped self-redo chain launch), reviews=[\"OTHER\",42,None] (malformed entries dropped, despite \"malformed fails closed\"), reviews=[\" OTHER \"] and type [\"review\"]/\"Review\" (jobsdb._copy_review_verdicts copies only exact type \"review\" and unstripped list targets, so no verdict is copied yet the job is exempt). Right way: one reading of type+reviews everywhere (predicate and jobsdb copy agree on every spelling), reviews entries all well-formed strings or no exemption, and every named target exists in the register (thread the job list into the predicate at registration/launch/drift) with a different base; known-bads: nonexistent target, mixed malformed entries, whitespace target, non-exact type spellings, relabel-in-launch-edit. Flag: REV-<base> prefix alone still exempts a mis-named self-check chain (REV-CHECK rounds never cap) -- naming convention, live REV- bases often name no job, so existence cannot be required there without Ravi re-scoping the convention."
+},
+{
+"set": "pre",
+"idx": 117,
+"line": 145,
+"sec": "Lessons",
+"sha": "86cb36e05c46",
+"present_in_live": true,
+"text": "- (REV-U2-COMPARE-CAMERA-FILTER-2, Dec 25, 2026) Judging a named channel set must also judge channel IDENTITY uniqueness and header shape validity, not only the values the name-map happens to pick: compare_gen_fix1 built gch/rch as dicts over the channels list, so a duplicate camera|lens entry with the wrong value first and the correct value last PASSed on both sides (dict keeps last; the first copy is checked nowhere, falsifying \"nothing is checked nowhere\"), and _valid_res accepted any positive finite numbers, so res [1280.5, 720.5] on both sides PASSed -- pixel dimensions are integral (bool was already refused for the same reason). Right way: duplicate channel names in either dump fail by name (at least for camera| channels; the name-map must not silently drop a copy), res entries integral-valued positive numbers (1280.0 from the dumper passes, 1280.5 fails by name); known-bads: duplicate intrinsic wrong-first and wrong-last per side, fractional res per side and both sides. Flag, no redo: identical tiny/huge res on both sides (1x1, 128000x72000) passes agreement -- absolute res is the render-preset/provenance gate's scope, not GEN-vs-FIX1 compare."
+},
+{
+"set": "pre",
+"idx": 118,
+"line": 146,
+"sec": "Lessons",
+"sha": "be3a2441f066",
+"present_in_live": true,
+"text": "- (REV-GATE-U2-GEN, Dec 25, 2026) A gate that delegates its every-frame check to a proof file must bind that proof to the evidence by content, not by mtime: gate_u2_gen accepted the compare proof on verdict/frames/required-ok + proof newer than gen.json, and the proof carries no dump/blend hash, so a magenta colour cell and a +0.5 matrix shift at a non-proof frame both PASSed the full gate (colour and non-proof-frame matrices are judged nowhere in the gate itself), and a proof truncated to 1 required row with worst_px=99 and object_frames=0 also PASSed. Same gate: missing not_evaluated/late_keys/unreadable/shapes PASSed (m.get(k) truthiness) although GATE-EVAL-HOLES requires present-and-empty, a deleted shapes entry and a MESH->EMPTY type value PASSed, presence covered only 1217 of 1315 keys with the 98 uncovered (90 rendered-type) undeclared, and measured_alpha deleted/wrong-frames was silently skipped. Right way: compare proof carries gen dump + blend SHA-256 (or the gate reruns compare, ~9 s) and the gate verifies them, required count/stats/camera tol pinned to the compare contract, provenance fields present-and-empty with shapes exact set and type vocabulary, presence coverage declared both ways (uncovered keys named with reason or checked), declared fade evidence required by name; known-bads per field deleted, per proof field truncated, colour/matrix cell mutated post-compare."
+},
+{
+"set": "pre",
+"idx": 119,
+"line": 147,
+"sec": "Lessons",
+"sha": "86f13f2ce79e",
+"present_in_live": true,
+"text": "- (REV-SYS-KNOWN-BAD-CATALOGUE, Dec 25, 2026) A mutation catalogue must not silently cap its sites, ignore crashes, or lack equivalent-mutant triage: _CAP=16 meant fields past the first ~3 keys were never probed and never reported (hole at f19 passed assert_all_fail); an always-crashing check passed assert_all_fail (crashed mutants recorded, not raised); optional/free-text/limit+-1 mutants survive a correct check, so \"every surviving mutant is a hole\" forces exact-equality checks or teaches builders to ignore the catalogue -- surviving mutants need a named allow-with-reason path like not_applicable. Its enumeration read only exact \"shortcut\" in review_verdicts (live register: \"shortcut (superseded)\" x8, mixed method_verdict) and its own _verdict_time silently dropped garbage/-1/inf timestamps -- the timestamp_value shape it catalogues. And a generator proven only against a naive check invented to embody the hole is a tautology: prove it against the actual pre-fix reviewed check, or say the naive is a model, not the claim_proof known-bad."
+},
+{
+"set": "pre",
+"idx": 120,
+"line": 148,
+"sec": "Lessons",
+"sha": "8204b22d07af",
+"present_in_live": true,
+"text": "- (REV-GATE-U2-GEN-2, Dec 25, 2026) A pinned result contract pins IDENTITY, not only count: gate_u2_gen compare_contract_problems accepted 42 copies of required row 0, points_judged=1/True and mapped deleted/zeroed, while its docstring claimed a truncated/drifted result fails by name. Pin the required (fix,check) identity set and mapped counts, refuse bool counts. And a gate that hashes a REFERENCE dump must validate its provenance too (eval_mode/not_evaluated/shapes/res/types), not only the GEN side: FIX1 eval_mode=fcurve + not_evaluated nonempty + shapes deleted PASSed provenance. Malformed container shapes (shapes entry = int, type value = list) must fail by name, never crash unnamed."
+},
+{
+"set": "pre",
+"idx": 121,
+"line": 149,
+"sec": "Lessons",
+"sha": "c049ba035cec",
+"present_in_live": true,
+"text": "- (REV-U2-COMPARE, Dec 25, 2026) An intended-difference mapping must judge the transformed equality, never exempt the span: compare_gen_fix1 mapped every PACING-P1 subtree matrix/colour diff up to f1512 (only first-present required), so Line | Datum shifted +0.5 u or recoloured magenta at f100 PASSed, although the declared retime is exact (GEN f = FIX1 f+24 matrix/colour where both present, measured 0.0; presence run ends stay). Same shape: U2-DISSOLVE required only the control sz_fade, member sz_fade channels were noted GEN-only and member colour diffs in f1453-1468 mapped, so Walnut | roll sz_fade=1 at f1460 PASSed (live members equal control exactly). Right way: pacing subtree judged against the time-shifted FIX1 pose/colour/presence with declared boundary exceptions (pins/root), every fade member sz_fade judged against control/measured_alpha; identity fail-closed too -- unknown one-sided channel (probe|extra NaN mapped NON-RENDERING), duplicate object key wrong-first (name-map keeps last), and missing late_keys/unreadable/sha256 provenance fields all PASSed. Known-bads per mapped class: wrong pose/colour inside the span, member fade wrong, unknown channel, duplicate key, provenance field deleted."
+},
+{
+"set": "pre",
+"idx": 122,
+"line": 150,
+"sec": "Lessons",
+"sha": "32046dcf8a09",
+"present_in_live": true,
+"text": "- (REV-SYS-KNOWN-BAD-CATALOGUE-2, Dec 25, 2026) A triage/allow keyed by a human label must prove the label is UNIQUE per mutant: known_bad_shapes labels join path parts with '.', so {'a.b':'opt','a':{'b':'req'}} generates two distinct 'a.b set None' mutants and one allow_surviving for the optional one silently covers the required-field hole too. Right way: unambiguous path encoding (repr/JSON of the path tuple) or refuse duplicate labels by name in probe/assert; probe dotted/spaced keys. Same review: malformed allow containers (allow_surviving=123) crash unnamed TypeError -- the catalogue's own malformed-entries shape at its wired entry point; and mutations() returns mutants aliasing base entries (duplicate_keep_last shares dicts), so mutating a returned mutant corrupts the base despite the 'never mutate the base' claim (probe() deep-copies, mutations() must too)."
+},
+{
+"set": "pre",
+"idx": 123,
+"line": 151,
+"sec": "Lessons",
+"sha": "4f39cc1c9686",
+"present_in_live": true,
+"text": "- (REV-GATE-U2-GEN-3, Dec 25, 2026) Third shortcut on the gate base, chain stops for Ravi re-scope. Round 3 pinned contract identity and FIX1 provenance, but malformed-container enumeration still missed fields the gate itself dereferences: gen channels=5/True crashes check_provenance unnamed (len(m.get('channels')) after _side_provenance already named it), and a malformed compare result (required=int, stats/camera=list) crashes check_compare's detail formatting after compare_contract_problems computed the named problems. Right way: every field a check dereferences is type-guarded before use (detail strings included), enumeration = malformed container per meta field AND per contract field, proven through the full check entry point, not only the problems function. Flags: mapped rows pin counts/lengths only (fabricated row identity PASSes; required identity is pinned), descriptive meta fields (job/label/source/method/look_mode/libraries/seconds/camera_key) unvalidated (camera_key nonsense still PASSes full compare check), shared/fix1-only type retype PASSes provenance alone."
+},
+{
+"set": "pre",
+"idx": 124,
+"line": 152,
+"sec": "Lessons",
+"sha": "350dc81e698a",
+"present_in_live": true,
+"text": "- (REV-U2-COMPARE-2, Dec 25, 2026) Judging a mapped channel against its control is not judging it: compare_gen_fix1 round 2 judged every fade member sz_fade == control every frame and opacity == measured_alpha in f1453-1468, but the control itself was anchored only in span, so control+all 29 members sz_fade=0.5 at f2000 (half-transparent walnut cover for the rest of the unit) and at f1000 PASSed fails 0. Right way: anchor the control's holds too -- sz_fade == 1 before the enter span, measured_alpha in span, == 0 after it (kind from spec/fades.json, refused by name if undeclared) -- so member==control inherits a judged value every frame. Probe the holds, not only the span, for every span-judged channel. Flag: look|ng/world auto-shape channels with a ghost owner pass when both dumps carry identical values (values judged, owner existence not)."
+},
+{
+"set": "pre",
+"idx": 125,
+"line": 153,
+"sec": "Lessons",
+"sha": "67563f4fae2f",
+"present_in_live": true,
+"text": "- (REV-SYS-RENDER-ADMISSION-DEPS, Dec 25, 2026) A register classifier by id substring must enumerate LIVE id spellings both ways: r_render_deps judged only ids starting RENDER (live render jobs RU3-render/U6-render escape entirely) and accepted any dep id containing GATE/EVALDUMP/PROOF as the film-proven gate (live check-code SYS-VIDEO-CLAIM-GATE-2 / SYS-REWORK-GATE-2 pass as gate; U2-INVESTIGATE too, GATE substring). Right way: render/gate identity from an explicit register marker or anchored id grammar proven against every live id (render ids and gate-ish ids listed from jobs.json), composite review types (build+review) count as review; enumeration dep kinds drawn from live spellings, not canonical fixtures."
+},
+{
+"set": "pre",
+"idx": 126,
+"line": 154,
+"sec": "Lessons",
+"sha": "89a496f132dc",
+"present_in_live": true,
+"text": "- (REV-SYS-DAILIES-TRIGGER, Dec 25, 2026) A pass-complete trigger must prove frame IDENTITY, not a parity count: renderstat counted any odd-numbered done file, so duplicate names (f_1 + f_0001) or stale out-of-range frames (f_9999) in the folder read pass A complete with real odd frames missing; and a render dict with job=None proved parity for any trigger target. Right way: odd_done/even_done count distinct frame numbers inside 1..total, parity evidence requires render job == trigger job (missing job = unproven), and every numeric the predicate consumes (total, odd/even/done, rate) is finite-checked (math.isfinite) -- inf odd_done read met, total/rate inf/nan crashed preview_state unnamed, despite the catalogue claiming numeric shapes not-applicable because the trigger field is two strings. Preview-job identification by substring over id+task is also a class claim: a held job merely mentioning preview in its task, carrying any trigger, shadowed the real preview job; identify by explicit marker/kind or enumerate live candidates."
+},
+{
+"set": "pre",
+"idx": 127,
+"line": 155,
+"sec": "Lessons",
+"sha": "9da68d730486",
+"present_in_live": true,
+"text": "- (REV-SYS-DAILIES-TRIGGER-2, Dec 25, 2026) A finite-check must survive huge ints, not only inf/nan/bool: renderstat.parity_counts called math.isfinite(n) directly, so a frame number or total of 10**400 raised OverflowError unnamed (reachable live via a long-digit filename in the render folder feeding progress()). Right way: convert through a guarded helper (try float() except OverflowError -> invalid, as focus._finite_num does) or bound ints before isfinite; enumerate huge-int (10**400) beside inf/-inf/nan/bool for every numeric a check consumes, including filename-derived numbers."
+},
+{
+"set": "pre",
+"idx": 128,
+"line": 156,
+"sec": "Lessons",
+"sha": "ab94338f913e",
+"present_in_live": true,
+"text": "- (REV-SYS-ESTIMATE-DONE-PROMISE, Dec 25, 2026) A numeric-refusal claim (\"bool/inf/nan/huge refused, never crash\") must enumerate huge ints past float range (10**400), not only 10**30: drift r_estimate guarded meas with _finite_epoch but told went through parse_t, whose float(v) raises OverflowError unnamed on a huge-int told_finish (JSON-reachable in promises.json). Right way: guard the conversion at the parse boundary (ints never float-converted unguarded, cf. renderstat._int_value) so every numeric field the rule consumes refuses by name; enumerate huge both signs beside inf/nan/bool for told and meas alike."
+},
+{
+"set": "pre",
+"idx": 129,
+"line": 157,
+"sec": "Lessons",
+"sha": "5776279fd0c7",
+"present_in_live": true,
+"text": "- (REV-SYS-WRANGLER-ESTIMATE-BIND, Dec 25, 2026) Porting a fix shape to a twin must port its state guards too, not only its predicate: the wrangler shared drift's _estimate_judged but not r_estimate's streak cap (0..10^6, malformed resets), so a streak of 10^9 in state woke on poll 1 (hysteresis bypass) and 10**5000 crashed formatting the wake unnamed, despite evidence claiming malformed streaks reset (enumeration probed str/bool/float only). Same port: promises {} / items None read silent in the wrangler while drift names them, so a corrupt promises.json (main _load default {}) is never judged and never wakes. Right way: diff the twin against the reference branch by branch (container shapes, streak bounds, label fallbacks) and enumerate numeric state shapes (negative/huge/digit-limit) beside wrong-type ones."
+},
+{
+"set": "pre",
+"idx": 130,
+"line": 158,
+"sec": "Lessons",
+"sha": "48ab8bf3adc4",
+"present_in_live": true,
+"text": "- (REV-SYS-CONSTRAINT-STRIP-STR, Dec 25, 2026) A fallback filter's enumeration must include every field it filters on, in live spellings: headline() promises fallback filtered kind==\"promise\" while both live open watchable promises are kind \"estimate\" (clerk writes render estimates that way), so with next_watchable absent the strip silently read \"none scheduled\", no problem named -- inside the job's stated promises-fallback boundary, fixture kind never varied. Probe each filter field (kind/status/watchable) against live promises.json values, and run the fallback on the live file with the primary source removed. Flags: problem-text formatting of a 10**5000 int crashes (digit limit) but is unreachable through JSON parse/write; truncate reprs by type/size next touch."
+},
+{
+"set": "pre",
+"idx": 131,
+"line": 159,
+"sec": "Lessons",
+"sha": "e6e88ce76a90",
+"present_in_live": true,
+"text": "- (REV-SYS-PREVIEW-ESTIMATE-PASS, Dec 25, 2026) A \"never X\" claim is probed at its fallbacks: _pass_a_meas said a complete pass A is \"never\" judged on last_frame_t, yet fell back to it when odd_last_t was missing/invalid, so during pass B the preview estimate read later every poll and the streak advanced. Right way: a missing/invalid producer field in a completed state is unproven (no ETA, no streak) or named, never silently replaced by the very field the docstring forbids. Enumerate state (incomplete/complete) x every consumed field's invalid shapes, not only the fields of the incomplete path."
+},
+{
+"set": "pre",
+"idx": 133,
+"line": 161,
+"sec": "Lessons",
+"sha": "9672a79b9b2e",
+"present_in_live": true,
+"text": "- (REV-U3-KIT-STAGING, Dec 25, 2026) A staged check must not silently decide a KEPT standard or an open Hadi call: arrow_seat judged every head == head_dims \u00b12%, so the kept world-space overlap shrink (Unit 3 canoe/kayak \u00d70.904, houseboat/speedboat \u00d70.612) failed as \"not built once\", and plan_arrow ignored an unknown overlap_factor key. Right way: kept per-asset factors are declared spec inputs the check reads; unknown spec keys are refused by name. Also judge rigged geometry's WORLD size, not only its endpoints: a Stretch To line parented under a scaled object inherits that scale on X/Z, so a check of end-to-target distance alone passes a wrong-thickness line; require world-radius evidence over life (or a rig that does not inherit scale, e.g. Child Of with scale off)."
+},
+{
+"set": "pre",
+"idx": 134,
+"line": 162,
+"sec": "Lessons",
+"sha": "16e503c68bf4",
+"present_in_live": true,
+"text": "- (REV-U3-KIT-STAGING-2, Dec 25, 2026) A world-size/no-animation check must allow the kit's own KEPT entrance and exit grammar by declared span, and an attachment check must judge BOTH ends: check_world_sizing refused kit draw_on (head 0.03->1, shaft scale.x 0.003->1; v6 heads carry 1e-5->1 grow keys) as \"per-frame camera sizing\", so every Unit 3 arrow with the grow-from-dot entrance would fail the gate (check wrong, film right); and the leader rig judged only the word end per frame while the pin end (Tether.A parent) had no evidence, so a line starting 0.3 u off the boat passed. Right way: declared entrance/exit/overlap spans from the spec, constant world dims over the settled life; both empties' parents in static evidence and start-vs-pin plus end-vs-word distance every life frame."
+},
+{
+"set": "pre",
+"idx": 135,
+"line": 163,
+"sec": "Lessons",
+"sha": "138ceab589ef",
+"present_in_live": true,
+"text": "- (REV-U3-SPEC-SKELETON, Dec 25, 2026) A spec/skeleton check's \"survivors are free text\" triage must be proven against the CONSUMER's read sites, not judged by field name: check_skeleton pinned 20 literals and called 347 survivors unconsumed, yet kit/build_unit.py L0-L2 reads render frame_start/look/exposure/gamma/film_transparent, sets.library.path and assets.library (probe 0/16). Also check every library path in a spec exists: the skeleton's kit/assets/workshop_set.blend is missing (live file kit/workshop_set.blend; the wrong path came from section_zero_unit_upgrade rule 5)."
+},
+{
+"set": "pre",
+"idx": 136,
+"line": 164,
+"sec": "Lessons",
+"sha": "7a97a3e07438",
+"present_in_live": true,
+"text": "- (REV-U3-KIT-STAGING-3, Dec 25, 2026) A declared exemption window (entrance/exit/overlap span) must be judged by its own grammar, not just \"allowed\": probe what the window lets through (camera-tracking breathing, a one-frame pop, a value off the declared factor, a window stretched over the whole life). Three reviews passed overlap spans that licensed any size <= settled; the kit grammar (stable_overlap_factors) is one held factor = the declared factor, smoothstep ramps >= 20 f, no step > 6%."
+},
+{
+"set": "pre",
+"idx": 137,
+"line": 165,
+"sec": "Lessons",
+"sha": "0ca1f92ead29",
+"present_in_live": true,
+"text": "- (REV-SYS-CONTENTION-ATTRIB, Dec 25, 2026) A process classifier is probed against the live ps shapes agents actually run (python3 - heredocs, python3 -c, bash -c wrappers under hatch-execd), not only script-file invocations: heredoc/-c offenders classified non-worker made the wrangler order \"do not stop; CPU share/frame complexity\" with the offender as top consumer. Sampling attribution also bounds its claim to sampled polls; a process starting and exiting between polls is invisible and must never read as absolute \"no worker process\"."
+},
+{
+"set": "pre",
+"idx": 138,
+"line": 166,
+"sec": "Lessons",
+"sha": "c7de45653fcb",
+"present_in_live": true,
+"text": "- (REV-U3-SPEC-SKELETON-2, Dec 25, 2026) A frozen pin is only as right as its source: check every pinned value against the authoritative source it claims, never \"file exists\". The Unit 3 skeleton pinned sound.mix.score to the old Cut 16 u3-score.wav (shutter baked in, against clean-music/PLAN.md \"do not take ... the old score files\") and labelled it \"clean score\". With a separate shutter strip declared, the shutter would play twice, and the pin made the check refuse the correct clean bed (clean-music/units/u3-clean-bed.wav). Probe each pinned path by swapping in the approved source: the check must accept it and refuse the superseded file."
+},
+{
+"set": "pre",
+"idx": 139,
+"line": 167,
+"sec": "Lessons",
+"sha": "20fe29a8a0ef",
+"present_in_live": true,
+"text": "- (REV-SYS-CONTENTION-ATTRIB-2, Dec 25, 2026) A \"never stop this\" system/daemon classification must be by argv0/comm identity only, never a substring anywhere in the cmdline: _is_system_process matched \"hatch-execd\" / \"/usr/lib/systemd/\" as text, so a 200 CPU-s python/bash worker merely mentioning those strings classified system and the wrangler ordered no_worker/do-not-stop \u2014 the exact misleading order the round existed to close, and a repeat of the WRANGLER-CMDLINE-ARGV0 lesson (identity is argv0, pgrep -x not -f). Probe classification with cmd-text mentions of every protected name. And a mixed-material decision must surface the top consumer: material unclassified 200 CPU-s beside a 6 CPU-s (or lock-held) material worker still ordered only the worker stopped; enumerate mixed worker+unclassified shapes, not each class alone."
+},
+{
+"set": "pre",
+"idx": 141,
+"line": 169,
+"sec": "Lessons",
+"sha": "b43008e40334",
+"present_in_live": true,
+"text": "- (REV-DRAFT-PRESET, Dec 25, 2026) A resumable no-overwrite render path must also say how a FIX re-draws: use_overwrite=False plus a quarantine of only damaged/placeholder frames keeps every valid frame drawn from the old blend, so a chunk \"re-drawn after a fix\" shows the unfixed picture and passes every frame check. Probe: valid same-size frames from an older blend in the folder, then re-run; frames must be bound to the blend (SHA manifest) and superseded when it changes. Same for audio: a free --wav whose length is only checked against the trimmed output accepts any longer file; bind it by exact length (and hash) to the unit mix."
+},
+{
+"set": "pre",
+"idx": 142,
+"line": 170,
+"sec": "Lessons",
+"sha": "264aee7fdfb7",
+"present_in_live": true,
+"text": "- (REV-U3-SPEC-SKELETON-3, Dec 25, 2026) A spec-key -> function-parameter map is itself an enumeration: derive it from the consumer's signature (inspect.signature), never hand-write a subset. consumers.AUDIO_MAP mapped 7 of build_unit_audio's 11 params, so mix.pauses and mix.gain_env passed as \"extra keys\" although consuming them would retime already-retimed takes or duck an already-ducked bed. Probe every unmapped real parameter of the named consumer."
+},
+{
+"set": "pre",
+"idx": 143,
+"line": 171,
+"sec": "Lessons",
+"sha": "77fcfd0136a8",
+"present_in_live": true,
+"text": "- Dec 25, 2026 (REV-SYS-DRAFT-POLICY): feed a new rule the live register/promises as they stand right after the event it polices (here: RENDER-U2 done, full estimate already marked superseded) before reading its tests; the builder's own report told Ravi to \"close\" an estimate that was already closed under another spelling. A status filter must reuse the one predicate sibling rules use (drift _estimate_candidate), never its own closed list; and a policy keyed on a job field (render_kind) must treat that field as identity, or jobs named in the policy's own new shape (per-chunk ids) pass silently."
+},
+{
+"set": "pre",
+"idx": 144,
+"line": 172,
+"sec": "Lessons",
+"sha": "056be925be65",
+"present_in_live": true,
+"text": "- (REV-U3-KIT-STAGING-4, Dec 25, 2026) When two checks consume the same declared field, probe them TOGETHER on one record, not each alone: the one overlap {factor} meant \"rest head = standard x f\" in arrow_seat (kit separate_tray_heads, static) and \"hold = SETTLED x f\" in world_sizing (episode grammar), so a head built to both passed both at x0.375 (f applied twice; mesh dims and object scale multiply). Right way: one declared meaning per field (e.g. timing static|episode) and every relative factor bound to the absolute reference it scales (standard head from shaft_d), never to whatever the evidence's own settled value is."
+},
+{
+"set": "pre",
+"idx": 145,
+"line": 173,
+"sec": "Lessons",
+"sha": "4c11571710e8",
+"present_in_live": true,
+"text": "- (REV-SYS-CONTENTION-ATTRIB-3, Dec 25, 2026) Process identity is right when it follows pgrep -x discipline: exact comm (kernel TASK_COMM_LEN, 15 chars, so allow argv0 basename that starts with a truncated comm) AND argv0 anchored at the start of the cmdline must agree; never an unanchored cmdline substring (pgrep -f), because live `bash -c` wrappers carry whole script text. Probe each side spoofed alone (exec -a, prctl rename), the truncated-comm daemon (systemd-journal/systemd-journald), and a worker cmd merely mentioning the daemon. Also probe multiplicity (two material consumers of one class): if only the top one gets an order, judge whether the others are still visible with CPU and lock state before calling it a hole."
+},
+{
+"set": "pre",
+"idx": 146,
+"line": 174,
+"sec": "Lessons",
+"sha": "5e96c3b3a810",
+"present_in_live": true,
+"text": "- (REV-DRAFT-PRESET-2, Dec 25, 2026) A provenance/cache binding must key on EVERY input that decides the output, not the one file the builder thought of: the draft manifest hashed only the shot .blend, but the shot links library blends (read them from the decompressed .blend: zstd -dc | strings | grep .blend) and runs -P preset scripts, so a library fix left the shot SHA identical and every stale frame was kept with check green. Probe by editing each input class alone (shot, library, image/font, applied script) and expect a re-draw; source: Bazel action key = hash of all inputs + tools."
+},
+{
+"set": "pre",
+"idx": 147,
+"line": 175,
+"sec": "Lessons",
+"sha": "43bee851b213",
+"present_in_live": true,
+"text": "- (REV-U3-SPEC-SKELETON-4, Dec 25, 2026) A closed spec-to-signature map (every parameter mapped/empty/absent/output, unknown keys refused, like pydantic extra='forbid') settles which keys are present, not what a mapped key MEANS: check each mapped key's fill-marker source against the parameter's type and semantics in the consumer. mix.end_fade's marker said \"strip fade\" while build_unit_audio takes a shape 'inclusive'|'exclusive'; harmless only because the bed equals the unit length (fade 0). Flag marker/parameter meaning mismatches at review, and probe removal of required positional parameters, not only extra keys."
+},
+{
+"set": "pre",
+"idx": 148,
+"line": 177,
+"sec": "Lessons",
+"sha": "be1bcdfe699f",
+"present_in_live": true,
+"text": "- (REV-SYS-DRAFT-POLICY-2, Dec 25, 2026) Widening an identity test in one module is not widening identity: render_policy.is_render accepted render_kind but drift_check._is_render_job (ADMIT, RENDERDEPS) did not, so a render_kind-only chunk draft was a render to FINALPOLICY and invisible to admission. Grep every caller of every identity test and probe one job through all of them; one predicate, others delegate."
+},
+{
+"set": "pre",
+"idx": 149,
+"line": 178,
+"sec": "Lessons",
+"sha": "012de3a9bd01",
+"present_in_live": true,
+"text": "- (REV-CHUNK-MAP-2, Dec 25, 2026) Hand-measured frame numbers (overrides, onsets, cuts) are facts about ONE piece of footage: key them to that source (file + frame count + SHA) and refuse/flag them on any other source. build_chunks keyed OVERRIDES by unit+beat only, so the promised GEN re-snap would silently keep v5b/v7 frames, and the one flagged trough cut could never be re-snapped. Probe by changing the source under each override."
+},
+{
+"set": "pre",
+"idx": 150,
+"line": 179,
+"sec": "Lessons",
+"sha": "ea870608240f",
+"present_in_live": true,
+"text": "- (REV-AUDIT-U3-METHOD, Dec 25, 2026) A method audit judges the file being rebuilt, not an older inventory of it: AUDIT-U3-METHOD classed construction by keywords from the Cut-15 inventory Driver strings, so v3-v5 additions (caption pills, colour roles, a per-material pulse inside a \"right way\" hold) were never judged and a pulse on a visible tag was called \"hidden by scale\". Check every CHANGES item since the inventory maps to a row, and that each construction class cites channel evidence, never a keyword default. A timing fault the standard decides (named thing within ~0.5 s) is a fix, not a Hadi question."
+},
+{
+"set": "pre",
+"idx": 151,
+"line": 180,
+"sec": "Lessons",
+"sha": "adcf7a709a42",
+"present_in_live": true,
+"text": "- (REV-DRAFT-PRESET-3, Dec 25, 2026) A fake-bpy model of path resolution must copy Blender's real rule, cited from source: after load, readfile.cc fix_relpaths_library re-makes EVERY relative Library.filepath (direct and indirect) relative to the MAIN blend, so an indirect library is never resolved against its parent library's folder (only datablocks owned by a library resolve //x against that library's absolute file). draft_core and its selftest both used parent-relative, so 341/341 passed while a valid scene was refused and a stale copy could be hashed. Probe with the library in a different folder from its parent and a decoy file at the wrong location."
+},
+{
+"set": "pre",
+"idx": 153,
+"line": 182,
+"sec": "Lessons",
+"sha": "042483adfff4",
+"present_in_live": true,
+"text": "- (REV-SYS-CLAIMPROOF-QUALITY-U3-2, Dec 25, 2026) A census over the register must parse every live spelling of the field it filters on before set-equality means anything: cpq_enum's window filter used fromisoformat only, so 14 reviews with epoch finished_at (7 shortcut) vanished and its 'dropped review' known-bad (which mutated the listed set, not the time parse) still passed. Probe the filter with every live value spelling, then compare counts to an independent filter."
+},
+{
+"set": "pre",
+"idx": 154,
+"line": 183,
+"sec": "Lessons",
+"sha": "d2a96ec17f12",
+"present_in_live": true,
+"text": "- (REV-DRAFT-PRESET-4, Dec 25, 2026) An in-tool fidelity check against a library function is only as independent as the assumption they share: draft_preset compares our path rule with bpy.path.abspath, but both read Library.filepath as shot-relative, so the check guards implementation drift, not the rule; the rule itself must stand on cited source (Blender commit 0385b33f0b, readfile sets indirect lib paths relative to the current .blend). Probe with a decoy at the wrong-rule location."
+},
+{
+"set": "pre",
+"idx": 155,
+"line": 184,
+"sec": "Lessons",
+"sha": "7deff0572bab",
+"present_in_live": true,
+"text": "- (REV-SYS-CI-GREEN-U3, Dec 25, 2026) A differential 'independent oracle' is independent only where it re-derives the rule: test_drift's live-id oracle split ids itself but reused drift_check's _type_tokens/_is_review_job/_marker for the film-gate type half, and no case paired a gate-grammar id with a review type, so 6/6 mutants of those helpers (review exclusion off, case-sensitive marker, render_kind ignored, grammar widened to an unexercised suffix) left the whole suite green. Mutate every helper the oracle borrows and add planned ids as decided rows before calling the oracle a proof."
+},
+{
+"set": "pre",
+"idx": 156,
+"line": 185,
+"sec": "Lessons",
+"sha": "d3214fcaff24",
+"present_in_live": true,
+"text": "- (REV-U3-KIT-STAGING-6, Dec 25, 2026) A single-source binding of the DECLARED inputs is not agreement of the MEASURED values: arrow_pair bound shaft_d/length/overlap across spec, seat and world, yet with overlap null world_sizing never tied the settled head to the standard, so seat head standard + world head x0.375 (or x2) passed. Probe every pair of records on each measured quantity they both describe, for every branch (overlap null/static/episode), not only the fields the derivation reads."
+},
+{
+"set": "pre",
+"idx": 157,
+"line": 186,
+"sec": "Lessons",
+"sha": "dfaa30aa9a67",
+"present_in_live": true,
+"text": "- Reviewers write method_verdict as exactly \"right way\" or \"shortcut\"; the reasons go in review_note. A prose verdict broke the live verdict check and turned kit CI red (Dec 25, 2026 17:03)."
+},
+{
+"set": "pre",
+"idx": 158,
+"line": 187,
+"sec": "Lessons",
+"sha": "572acd5d0fb5",
+"present_in_live": true,
+"text": "- (REV-SYS-CLAIMPROOF-QUALITY-U3-3, Dec 25, 2026) When a redo adds a scoping rule to a proposed check, recompute every catch the check claims under the new rule by script, never keep the old hand flags: the G2 \"same record source\" rule was added but the 6 G2/G2b catches stayed hand-set, and all six read function parameters (no loader literal in-module) while G2b pairs different records by definition, so the rule paired none of them (38/74, not 44)."
+},
+{
+"set": "pre",
+"idx": 159,
+"line": 188,
+"sec": "Lessons",
+"sha": "229f25dd18e5",
+"present_in_live": true,
+"text": "- (REV-SYS-DEBT-DUPLICATE, Dec 25, 2026) A \"closed, never a false order\" classification is probed at EVERY consumer of the same fact, not the one the builder edited: request_rows closed H143 duplicate_of H145, but drift_check.r_ledger links asks-ledger rows by H-id through its own byreq map, so an open row citing the duplicate still read DEBT and ordered a job; resolve through one shared helper and enumerate per consumer."
+},
+{
+"set": "pre",
+"idx": 160,
+"line": 189,
+"sec": "Lessons",
+"sha": "398e509e4e68",
+"present_in_live": true,
+"text": "- (REV-SYS-CI-GREEN-U3-2, Dec 25, 2026) A differential oracle with fixed enumeration ids/types only catches mutants that its cells reach: probe with mutants that WIDEN the rule (any-known instead of all-known types, a grammar slot opened to \\w+, unstripped prefix) and require near-miss inputs generated per grammar slot and mixed known+unknown type words; fail-open survivors are holes, fail-closed ones are recorded."
+},
+{
+"set": "pre",
+"idx": 161,
+"line": 190,
+"sec": "Lessons",
+"sha": "a09bdb96f07c",
+"present_in_live": true,
+"text": "- (REV-U3-KIT-STAGING-7, Dec 25, 2026) A single-entry-point AST scan must flag every REFERENCE to the forbidden names, not only calls whose func is that name: direct_calls7 caught S.check_arrow(r) and from-imports but missed f = S.check_arrow; f(r), getattr(S,'check_arrow')(r), getattr with a concatenated name, and dict dispatch -- a planted gate module using an alias scanned clean. Right way: any Attribute/Name reference to a forbidden check outside the allowed modules, plus getattr with a constant (incl. concatenated) string naming one; known-bads per alias shape."
+},
+{
+"set": "pre",
+"idx": 162,
+"line": 191,
+"sec": "Lessons",
+"sha": "24a85de83c17",
+"present_in_live": true,
+"text": "- (REV-SYS-DEBT-DUPLICATE-2, Dec 25, 2026) When two consumers must agree, probe agreement on behaviour (debt yes/no, problem named yes/no), not on exact message text \u2014 two of my first \"holes\" were my own expected strings. And check how each consumer links jobs to requests before blaming the shared rule: dashboard reads only job[\"request\"], drift_check also job[\"requests\"], a separate disagreement."
+},
+{
+"set": "pre",
+"idx": 163,
+"line": 192,
+"sec": "Lessons",
+"sha": "088023a6dd3e",
+"present_in_live": true,
+"text": "- (REV-U3-CHUNK-STILLS, Dec 25, 2026) A picker/argmax tool must refuse empty evidence by name: chunk_stills reproduced all four Unit 2 picks exactly, but a chunk where everything fades (best settled count 0) silently chose the middle frame, and a dump with no camera key reported \"camera still\" everywhere. Probe argmax tools with the all-zero case and missing-sensor case, not only tie/boundary shapes."
+},
+{
+"set": "pre",
+"idx": 164,
+"line": 193,
+"sec": "Lessons",
+"sha": "d5ba1829efd5",
+"present_in_live": true,
+"text": "- (REV-U3-KIT-STAGING-8, Dec 25, 2026) A scanner's prefilter is part of the scanner: direct_calls7 caught getattr(S,'check_%s'%'arrow') as source text, but scan_entry7's split-name prefilter never triggered a parse on that spelling, so a planted gate module scanned clean; const_str also claimed f-string constants but did not fold FormattedValue parts. Known-bads for every claimed fold/alias shape must be planted as modules through the full scan path (prefilter included), not only fed to the inner function."
+},
+{
+"set": "pre",
+"idx": 165,
+"line": 194,
+"sec": "Lessons",
+"sha": "b13d5fe94494",
+"present_in_live": true,
+"text": "- (REV-SYS-CI-GREEN-U3-3, Dec 25, 2026) When a test proves a classifier by enumerating spellings of a FREE-TEXT field (type, admission_role, id in jobs.json, which jobsdb does not validate), each round's fixed list leaves the next unlisted word open: three rounds on test_drift each found new permissive mutants (marker 'film-gate'/'film_gate_maybe' counted as film gate, a grown known-type set, glued id prefix XU3-RENDER). Probe by mutating the classifier's acceptance (substring/normalised/startswith markers, grown known sets, char-level id edits), and name the structural fix: close the vocabulary at write time (jobsdb.validate) so the enumeration becomes complete over holdable values."
+},
+{
+"set": "pre",
+"idx": 166,
+"line": 195,
+"sec": "Lessons",
+"sha": "5157e4793e62",
+"present_in_live": true,
+"text": "- (REV-U3-CHUNK-STILLS-2, Dec 25, 2026) A stillness/unchanged check on a matrix must fail closed on non-finite values: abs(NaN-NaN)>eps is False, so a NaN/inf camera matrix read \"camera still\" on every frame. Probe every diff-based settled/still claim with NaN and inf in the compared channel, not only missing/wrong-type evidence."
+},
+{
+"set": "pre",
+"idx": 167,
+"line": 196,
+"sec": "Lessons",
+"sha": "b75559084097",
+"present_in_live": true,
+"text": "- (REV-SYS-REWORK-GATE-VOCAB-FIX, Dec 25, 2026) When a vocabulary or rule is closed in ONE consumer (jobsdb.validate), recheck every test that claims two consumers agree: test_rework_gate still printed \"gated_ready == validate predicate\" while focus.gated_ready launch-ordered 798/4872 non-vocabulary cells validate refuses. Count disagreement cells by script and require them asserted and named, not claimed away; mutant-killing alone does not catch a false agreement message."
+},
+{
+"set": "pre",
+"idx": 168,
+"line": 197,
+"sec": "Lessons",
+"sha": "517810a867fe",
+"present_in_live": true,
+"text": "- (Ravi, Dec 25, 2026 18:11) A right-way verdict sets the reviewed build to done in the same jobsdb edit; leaving it code-done fills the review column falsely (auditor WIP 18:10)."
+},
+{
+"set": "pre",
+"idx": 169,
+"line": 198,
+"sec": "Lessons",
+"sha": "28288d7cfaf0",
+"present_in_live": true,
+"text": "- (REV-KIT-MERGE-STAGING-3, Dec 25, 2026) A \"nothing may import X\" scanner built as a deny-list of AST spellings never closes: round 3 caught 34 new shapes yet missed sys.path = [X] + sys.path, a for-loop over paths, default args, joinpath, site.addsitedir/runpy/SourceFileLoader. Probe with everyday idioms, not only the last reviewer's list, and name the structural fix: make the forbidden thing unreachable (archive stored non-importable with a hash manifest) or fail closed on any live string naming it, with documentation mentions allow-listed by file and line."
+},
+{
+"set": "pre",
+"idx": 170,
+"line": 200,
+"sec": "Lessons",
+"sha": "f5c310e4f806",
+"present_in_live": true,
+"text": "- (REV-U3-LABEL-INFRAME-2, Dec 25, 2026) Before calling a facing check too strict, measure what the refused construction looks like ON SCREEN: Blender Track To (world up) and Damped Track text cards fail a declared 'point' rule, but their text baseline tilts 6-48 deg near frame corners at 30-60 deg camera elevation (Damped 5-12 deg even at centre), so refusing them is right film, not check-wrong. And judge an exemption threshold (e.g. 'gate only once >= 50% of full size') against the live keys: count holds inside the exempt band (v6: 0 label holds at 5-50% for >= 15 f) before deciding it is a hole or a flag."
+},
+{
+"set": "pre",
+"idx": 171,
+"line": 202,
+"sec": "Second rejection (Hadi's yes, Dec 25, 2026 18:32)",
+"sha": "61f0c2a0ca4b",
+"present_in_live": true,
+"text": "On a second shortcut verdict for one base, state the structural cause (why patching named holes will not converge) so Ravi can redesign; do not just list more holes."
+},
+{
+"set": "pre",
+"idx": 172,
+"line": 203,
+"sec": "Second rejection (Hadi's yes, Dec 25, 2026 18:32)",
+"sha": "5b07614d965c",
+"present_in_live": true,
+"text": "- (REV-U3-LABEL-INFRAME, Dec 25, 2026) A facing/billboard check must judge the DECLARED billboard kind, never assume one: professional kinds are screen-aligned (normal = -view direction, up = camera up; the usual choice for text), viewpoint-oriented (normal -> camera position) and axial (turns about a fixed axis, e.g. upright signs) (Real-Time Rendering 10.6). A point-at-camera 5 deg rule failed a screen-aligned card 24.8 deg at 64 px from the edge, an axial upright card 30 deg at 30 deg camera elevation, and even a perfect point-at card on its roll limit near top/bottom (14.4 deg, because camera up is not the right up off-centre). Probe each kind as a PERFECT card at centre, edges and corners: all must pass. Frame-edge margins for text: SMPTE ST 2046-1 / EBU R95 graphics-safe 5% per edge (64/36 px at 1280x720), per axis, not one borrowed px number."
+},
+{
+"set": "pre",
+"idx": 174,
+"line": 205,
+"sec": "Second rejection (Hadi's yes, Dec 25, 2026 18:32)",
+"sha": "9f6edf006b00",
+"present_in_live": true,
+"text": "- (REV-SYS-CI-SNAPSHOT-2, Dec 25, 2026) Review a CI sandbox against the Bazel ladder (processwrapper-sandbox = symlink forest isolates reads; linux-sandbox = host read-only): probe reads through BOTH ~/ and __file__ during a live mid-run edit with a no-snapshot control, writes through every Python write path (open w/a, os.open, pathlib, replace, shutil.copy, remove, a python child) and through linked binaries, plus rmtree of the snapshot leaving live files intact. Audit-hook guards do not see os.mkdir/os.symlink/os.link, python -I, or Blender (ignores PYTHONPATH): flag, don't fail, when stated. Verify \"restored by hand\" files by SHA against an independent pre-incident copy, not the post-restore snapshot."
+},
+{
+"set": "pre",
+"idx": 175,
+"line": 206,
+"sec": "Second rejection (Hadi's yes, Dec 25, 2026 18:32)",
+"sha": "c10245fbea1c",
+"present_in_live": true,
+"text": "- (REV-U3-HUB-HEIGHT, Dec 25, 2026) A \"one common height\" rule is reviewed over PLANE MEMBERSHIP for the plane's whole life, not over which objects happen to touch the hub point: the hub rule took only arrows whose tails sat at the hub, so the grid's own history axis (same origin empty, on the grid's Y line, grid on continuously so it cannot move) was left 0.034 u off the lifted grid. List every object that shares the grid's frame while the grid is on, before accepting the height."
+},
+{
+"set": "pre",
+"idx": 177,
+"line": 208,
+"sec": "Second rejection (Hadi's yes, Dec 25, 2026 18:32)",
+"sha": "71f34e512b6e",
+"present_in_live": true,
+"text": "- (REV-SYS-CI-RENDER-DETECT, Dec 25, 2026) Process identity by /proc/<pid>/exe basename must handle the kernel's spelling variants: a live process whose binary was unlinked mid-run reads \".../blender (deleted)\" (proc_pid_exe(5)), and an exact basename test silently misses a running render. Strip the exact \" (deleted)\" suffix; probe with a real unlink-while-running process, plus zombie (exe link gone, cmdline empty), exited pid, exec -a spoof (exe readable: not counted), and wrappers (flock/nice/grep naming the binary: not counted until exec; a held slot lock counts). An env override with an invalid value refuses by name, never falls through to detection."
+},
+{
+"set": "pre",
+"idx": 178,
+"line": 209,
+"sec": "Second rejection (Hadi's yes, Dec 25, 2026 18:32)",
+"sha": "e8a2ff894d85",
+"present_in_live": true,
+"text": "- (REV-KIT-BUILD-ARROWS-GRID, Dec 25, 2026) A builder layer must refuse-or-build every declared spec list: leaders.more_items held a filled record the layer silently dropped (only TODO strings refused). And a built mesh is not built until it has a material/colour route and kit-standard shading (16-seg flat cone, mat=None passed 79/79 geometry tests)."
+},
+{
+"set": "pre",
+"idx": 179,
+"line": 210,
+"sec": "Second rejection (Hadi's yes, Dec 25, 2026 18:32)",
+"sha": "b5e9e94a86c4",
+"present_in_live": true,
+"text": "- (REV-U3-CAM-RIG, Dec 25, 2026) When a check samples a few frames per hold (start/mid/end), recheck every frame yourself before accepting \"drift 0\"; and a perturbation along a straight rail's own direction is an equivalent (arc-length placement unchanged) \u2014 perturb across the path before calling a check blind. A builder's numeric workaround (e.g. offsetting keys to dodge a NaN) is fine only if the mirror fails closed on the NaN; the mirror bug still gets its own job."
+},
+{
+"set": "pre",
+"idx": 180,
+"line": 211,
+"sec": "Second rejection (Hadi's yes, Dec 25, 2026 18:32)",
+"sha": "c042e9b97e35",
+"present_in_live": true,
+"text": "- (REV-SYS-CI-LOCK-BUNDLE, Dec 25, 2026) A test of live-process detection must be hermetic: assert only on pids it spawned (or a fake /proc), never \"no X running on this machine\". test_ci_render_detect asserted no blender-named process system-wide, so the film-tier check failed whenever a real Blender ran, exactly when CI goes serial. Probe every film-tier check that reads /proc or live locks by planting the thing it looks for elsewhere (copy of /bin/sleep named blender) and rerunning. And a priority lock helps only callers that use it: verify the live callers (ps/lslocks), not just the mechanism; a raw flock waiter queued earlier beat a critical waiter 6/6."
+},
+{
+"set": "pre",
+"idx": 181,
+"line": 212,
+"sec": "Second rejection (Hadi's yes, Dec 25, 2026 18:32)",
+"sha": "8a3db9c8b224",
+"present_in_live": true,
+"text": "- (REV-U3-HUB-HEIGHT-2, Dec 25, 2026) A seat/clearance equality check cannot catch a floated axis: clearance makes any height self-consistent (KB16). Hub-equality (axis z == hub z over every plane member) is the check that bites; wire it in the gate for history rods too, since G9's shaft regex matches boat arrows only. Also enumerate flat grid children (division/axis bars, origin pin) when listing plane members: they share the plane but carry no head, so they don't set the hub -- say so from measured bbox half-heights, don't omit them silently."
+},
+{
+"set": "pre",
+"idx": 182,
+"line": 213,
+"sec": "Second rejection (Hadi's yes, Dec 25, 2026 18:32)",
+"sha": "a99a2b5a0890",
+"present_in_live": true,
+"text": "- (REV-SYS-REGISTER-CLAIMPROOF-AT-ENTRY, Dec 25, 2026) Reviewing a write-edge entry gate: probe every unfinished status (incl. legacy spellings normalize() maps into them, 'applied'/'held: reason'), weakening in place, delete+re-add same id, rename, add_json merge, and grandfathering ending on status change; assert the file is byte-unchanged on every refusal and the live register holds the invariant. Two residual shapes to name, not silently pass: reclassifying kind/type in the same edit as stripping the proof escapes (classification truth is unjudged, like proof truth -- the resulting state is legal only if the new class is honest), and a malformed entry missing its id crashes the gate with KeyError before validate's named refusal (fail-closed, but unnamed)."
+},
+{
+"set": "pre",
+"idx": 183,
+"line": 214,
+"sec": "Second rejection (Hadi's yes, Dec 25, 2026 18:32)",
+"sha": "af49702d7507",
+"present_in_live": true,
+"text": "- (REV-U3-ASSETS, Dec 25, 2026) Reviewing a prop-library extraction: enumerate consumers from spec+builder code (layout/anim/look/fades/leaders/hide owners) and account every non-library name (linked set / dictionary / excluded-built / camera), not only spec members vs library. A census library check by basename passes a wrong-path same-name library \u2014 probe it; check the stored filepath. \"Visible 0 frames\" for omitted desk words means evaluated world scale ~1e-4 on every frame, not pres=0 (pres was 1 on all 4,084). A link smoke that prints duplicate/object counts without asserting them is evidence only beside an exact census identity check."
+},
+{
+"set": "pre",
+"idx": 184,
+"line": 215,
+"sec": "Second rejection (Hadi's yes, Dec 25, 2026 18:32)",
+"sha": "c855a7db051f",
+"present_in_live": true,
+"text": "- (REV-U3-SPEC-FILL, Dec 25, 2026) A derived spec value is traced to the dump field it claims, handles included: the fade handle was fit to invented +-1/3-frame Bezier handles instead of the Crossfade keys' real handles (ratio 1/3, smoothstep), giving handle 0.02 and up to 0.091 opacity error; and a leader anchor chosen by nearest position tied between era instances of one object (Pin galleon vs Pin galleon.002, same world point, one at scale 1e-5) while the word end named a later era's Word, so locals were ~4.5e4/8.5e4 and validate_leader_spec (schema only) passed. Right way: fit curves from the dumped keys with their handles; anchor ends to objects visible at the leader's settled life with sane world scale, assert local norm sane, and reconstruct both endpoints against the evaluated line geometry over the leader's life. Probe every derivation that synthesises its input (handles, settled frame, nearest object) against the raw dump record."
+},
+{
+"set": "pre",
+"idx": 185,
+"line": 216,
+"sec": "Second rejection (Hadi's yes, Dec 25, 2026 18:32)",
+"sha": "2f6d98ab8c81",
+"present_in_live": true,
+"text": "- (REV-SYS-CI-RENDER-DETECT-REDESIGN, Dec 25, 2026) A hermetic redesign is proven under an EXTERNAL plant too (foreign blender-named process + inherited invalid env), not only the suite's own planted pass; the plant-visibility assert may read global state only for presence of its own pid, never absence. Lock-holder fixtures signal readiness (print HELD after flock returns, parent waits on it), never a fixed sleep: under render load the sleep race let CI take the lock first. Probe the test-only filter API edges (empty list must not fall back to whole /proc; duplicates/bad types fail closed)."
+},
+{
+"set": "pre",
+"idx": 186,
+"line": 217,
+"sec": "Second rejection (Hadi's yes, Dec 25, 2026 18:32)",
+"sha": "942369b4286d",
+"present_in_live": true,
+"text": "- (REV-U3-BOATS-MAP, Dec 25, 2026) A transcribed story table is judged against the source it claims, parsed independently (AST over maproom.py XY/true_xy, never importing Blender code), plus the evaluated dump at settled frames; exact angle/length agreement and a tight dump cross-check make the spec the new source of truth. Probe the consumer separately: plan_arrows accepts any angle (+360, swapped pair) and silently ignores extra row keys, so story-angle and exact-schema refusal live in the fill's validate, not the consumer \u2014 name which side owns each refusal, and check animated deviations (speedboat slide f3705-3848, up to 23.4 deg) are motion returning to the story angle, not a wrong settled value."
+},
+{
+"set": "pre",
+"idx": 187,
+"line": 218,
+"sec": "Second rejection (Hadi's yes, Dec 25, 2026 18:32)",
+"sha": "ce4bbb73d7b6",
+"present_in_live": true,
+"text": "- (REV-KIT-BUILD-ARROWS-GRID-2, Dec 25, 2026) Reviewing a material route: resolve every declared name against the actual library census, not the source scene \u2014 28 of 41 arrow material names existed in v6 but not in u3_props.blend (excluded-object-only users), and leader materials were not fade-prepared in-library while animate_leader skips linked materials, so the fade would pop. A refuse-by-name preflight makes missing materials fail-closed, but the carrying job must be registered and chained to GEN. Probe verify functions with NaN matrices (verify_grid passed NaN scale/origin) and audit claims with extra keys in every nested spec row, not only top level."
+},
+{
+"set": "pre",
+"idx": 188,
+"line": 219,
+"sec": "Second rejection (Hadi's yes, Dec 25, 2026 18:32)",
+"sha": "56c11b8411d4",
+"present_in_live": true,
+"text": "- (REV-KIT-CHUNK-SCOPED-BUILD, Dec 25, 2026) Reviewing any scope/filter that removes objects: build the closed set of objects it stops creating, then grep every kept spec file for those names. Rows bound by name to a removed object (97 anim channels on Vector/Length/Head | <boat> in Unit 3 C1) refuse later, after merge, so the dry run that fails earlier for another reason will not show it. Also probe the reverse: plant an object drawn in range inside a skippable class (must be kept) and an owner missing from the dump (must refuse)."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 11,
+"sec": "Right way (professional method)",
+"sha": "788f0951a1c3",
+"text": "- Method: professional code and dailies review. Look at every line and every frame in scope, not a sample; ask whether the tests would actually fail if the work were broken, and prove it with known-bad inputs; judge design and over-engineering as well as correctness (Google eng-practices, \"What to look for in a code review\": https://google.github.io/eng-practices/review/reviewer/looking-for.html ). For the picture, review against the reference and the previous version at the size the director judges, with notes anchored to frame and version (VFX review process: https://skilldb.dev/skills/vfx-production-skills/vfx-review-process ). The reviewer researches the professional method independently and cites it; the verdict is exactly \"right way\" or \"shortcut\"."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 12,
+"sec": "Right way (professional method)",
+"sha": "838cb8e71446",
+"text": "- Forbidden shortcuts: passing on the builder's description instead of the built output; a check that never failed on a known-bad copy; sampling a few frames where motion over time is the claim; an \"unsure\" or deferred verdict; a numbered-hole list after the second shortcut round instead of the structural cause; a finding left only in the review note instead of the builder's skill."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 13,
+"sec": "Right way (professional method)",
+"sha": "cad050b5f4b3",
+"text": "- Film-wide method rules (fix flow, research both sides, one production method, pre-render audit, no \"unsure\", scene from code, no first drafts) live in `../section_zero_standards/SKILL.md` \"Right way method\"; register writes (jobsdb only) in `../worker_ops/SKILL.md`."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 73,
+"sec": "Lessons",
+"sha": "74ad451e3113",
+"text": "- Write jobs.json only through hidden_files/ops/jobsdb.py (JOBS-LOCK, Dec 24, 2026; home: worker_ops)."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 75,
+"sec": "Lessons",
+"sha": "a3e2507d9b16",
+"text": "- No \"unsure\" verdict (Hadi, Dec 25, 2026 00:11) and the related method rules (fix flow 23:26, research on both sides 23:31, one production method 23:33, pre-render audit 23:47, scene from code 00:14, no first drafts 16:48): one home, section_zero_standards \"Right way method\". Reviewer side: research until it decides; if one case needs a measurement, run it inside the review."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 89,
+"sec": "Lessons",
+"sha": "2f09afe9eae0",
+"text": "- (REV-U1-PROOF-LETTERS, Dec 25, 2026) Font/asset existence checks on linked data must resolve paths with `bpy.path.abspath(path, library=id.library)`; without the library argument a `//../fonts/...` path resolves against the open shot file and false-flags fonts that exist beside their library (Blender API file-paths gotcha). Confirm by resolving library-relative and by pixel match before calling a font missing. (Found twice: REV-U1-PROOF-LETTERS and AUDIT-FIXES-1 render_letters false font flag.)"
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 92,
+"sec": "Lessons",
+"sha": "d6f8282f49f7",
+"text": "- (Dec 25, 2026 02:00) Every review brief and register entry lists the jobs it covers in a `reviews` field; jobsdb then copies the verdict onto each reviewed job (this replaces writing method_verdict by hand on each reviewed job, the 01:53 lesson above). A review without `reviews` leaves the reviewed jobs reading unreviewed."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 160,
+"sec": "Lessons",
+"sha": "c4492323441a",
+"text": "- cpu.lock rule (SYS-CPULOCK-BRIEF-SKILLS / -PRIORITY, Dec 25, 2026): one home, `../worker_build/SKILL.md` \"Heavy steps\". Reviewers' own heavy probes (mutant catalogues, long suites, ffmpeg) follow it."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 168,
+"sec": "Lessons",
+"sha": "f12bea4dbbd4",
+"text": "- (REV-CHUNK-MAP, Dec 25, 2026) A chunk/segment boundary table is reviewed against its consumer's frame grammar, not only the picture; probe by feeding the deliverable to the real validator (draft_core.validate_chunks). Then: drafts were odd frames held twice, and 10/18 even starts made every unit table refused; shift direction matters (transition-first and 1f-before-onset cuts must move -1). Now (draft step, Hadi 16:31): global step-3 grid (draft_core.DEFAULT_STEP = 3), and render_frames adds a chunk's off-grid first frame, so read the grammar from the current draft_core, never from this example."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 200,
+"sec": "Lessons",
+"sha": "fe4af0f14fe8",
+"text": "- Dec 25, 2026 (SKILLS-RIGHT-WAY-AUDIT): seven method rules copied here became one pointer to the standards skill; the duplicate font-path lesson was merged; REV-CHUNK-MAP's odd-frame example now names the step-3 grid; the draft-gate probe lesson now names delivery as the one refusal."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 204,
+"sec": "Second rejection (Hadi's yes, Dec 25, 2026 18:32)",
+"sha": "2b31181dc63c",
+"text": "- (REV-SYS-DRAFT-FILM-GATE, Dec 25, 2026) A pre-render gate is probed through the real launcher in a temp tree with a fake ci.py and a fake Blender, per failure shape (film FAIL, crash, signal, hang with shrunk timeout, exit 0 silent/garbled, exit 1 with an OK line, missing), checking exit code AND that neither prep nor Blender ran; report-only FAIL must render. Then ask where the gate lives: in launchers only, a hand-typed Blender command skips it; the structural place is the step every render must load (here draft_preset.py checking a fresh ADMIT record). (Since Hadi's yes 21:19 the draft gate always admits and the ONE film refusal is at delivery, `draft/film_gate.py deliver`; probe that refusal the same way.)"
+}
+]

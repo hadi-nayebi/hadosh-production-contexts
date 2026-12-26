@@ -1,0 +1,1383 @@
+[
+{
+"set": "pre",
+"idx": 0,
+"line": 7,
+"sec": "Ops worker",
+"sha": "e915f263488a",
+"present_in_live": true,
+"text": "Job: watch tasks, workers and resources; diagnose waste; propose lessons."
+},
+{
+"set": "pre",
+"idx": 1,
+"line": 9,
+"sec": "Ops worker",
+"sha": "6e5a787cf1bd",
+"present_in_live": true,
+"text": "- Follow `~/workspace/goals/section-zero-blender-film/hidden_files/ops/README.md`."
+},
+{
+"set": "pre",
+"idx": 2,
+"line": 10,
+"sec": "Ops worker",
+"sha": "1d320be050e8",
+"present_in_live": true,
+"text": "- Diagnose: parallel renders of the same frames (merge), more than one render on 1.5 cores, memory over budget, idle CPU with a ready block, quiet or overdue workers, publish without review."
+},
+{
+"set": "pre",
+"idx": 3,
+"line": 11,
+"sec": "Ops worker",
+"sha": "16b056b66716",
+"present_in_live": true,
+"text": "- Every run, look back for repeated patterns and append real new lessons to `hidden_files/ops/lessons.md`; propose exact wording for Ravi's SOUL/IDENTITY or the relevant worker skill's Lessons section."
+},
+{
+"set": "pre",
+"idx": 5,
+"line": 15,
+"sec": "Lessons",
+"sha": "8e5fda10b542",
+"present_in_live": true,
+"text": "- A re-plan updates plan, critical-path and asks ledger in one commit; OK beside a queued path block and idle CPU is a dashboard fault. (Dec 24, 2026)"
+},
+{
+"set": "pre",
+"idx": 6,
+"line": 16,
+"sec": "Lessons",
+"sha": "85e947068e58",
+"present_in_live": true,
+"text": "- An ask for finished work is not approval of bundled recommendations; name each one before it enters a rollout, and a mid-rollout correction stops dependent blocks at once. (Dec 24, 2026)"
+},
+{
+"set": "pre",
+"idx": 7,
+"line": 17,
+"sec": "Lessons",
+"sha": "c4726b194268",
+"present_in_live": true,
+"text": "- Dec 23, 2026: first dashboard caught two Unit 2 renders running in parallel and memory at 125%; one render at a time."
+},
+{
+"set": "pre",
+"idx": 8,
+"line": 19,
+"sec": "Lessons",
+"sha": "96d08377ddaf",
+"present_in_live": true,
+"text": "- Test renders of the dashboard go to a scratch output that writes no snapshot or run record; only scheduled runs add a page to the PDF. (Dec 23, 2026)"
+},
+{
+"set": "pre",
+"idx": 9,
+"line": 21,
+"sec": "Lessons",
+"sha": "d59b1e94e189",
+"present_in_live": true,
+"text": "- Independent final operations run as parallel children, and a quiet parent is only a bottleneck when no child is active or all children are done. (Dec 23, 2026)"
+},
+{
+"set": "pre",
+"idx": 10,
+"line": 23,
+"sec": "Lessons",
+"sha": "877b9a1389dd",
+"present_in_live": true,
+"text": "- One block per merged job \u2014 folded-in scope goes in that block's note, not in sibling blocks; the merge diagnosis should ignore blocks with the same worker. (Dec 23, 2026)"
+},
+{
+"set": "pre",
+"idx": 11,
+"line": 25,
+"sec": "Lessons",
+"sha": "82e5c3beb12c",
+"present_in_live": true,
+"text": "- Judge parallel work by output cadence and process count, not CPU percent alone; act only when a worker stops producing files or processes multiply. (Dec 23, 2026)"
+},
+{
+"set": "pre",
+"idx": 12,
+"line": 27,
+"sec": "Lessons",
+"sha": "6af7dc381e8d",
+"present_in_live": true,
+"text": "- A block's units list names only units it renders; join checks and read-only looks at a neighbouring unit go in the note, not in units. (Dec 23, 2026)"
+},
+{
+"set": "pre",
+"idx": 13,
+"line": 29,
+"sec": "Lessons",
+"sha": "48caefda6d3d",
+"present_in_live": true,
+"text": "- Judge render load by pipelines and threads, not process count: an ffmpeg decode feeding an encode is one render, and 1-thread research beside it is intended parallelism, not waste (dashboard Dec 23, 2026 05:00)."
+},
+{
+"set": "pre",
+"idx": 14,
+"line": 31,
+"sec": "Lessons",
+"sha": "f88a7086a58c",
+"present_in_live": true,
+"text": "- Rule (Hadi, Dec 23, 2026 04:51-04:54): the dashboard job only builds and reports the dashboard; it never launches workers or picks up queued jobs. Its report ends with a wake-up line for Ravi (workers running, ready jobs), and is always sent while the job queue has open jobs, because that delivery is what wakes Ravi to launch work and keep at least three parallel workers running. Reason: the manager's job (reviewing, defining, launching) belongs to Ravi, not a scheduled job."
+},
+{
+"set": "pre",
+"idx": 15,
+"line": 33,
+"sec": "Lessons",
+"sha": "e703f3108f54",
+"present_in_live": true,
+"text": "- Type a build-plus-QA coordinator as build and review, so the dashboard does not demand a separate reviewer for review already planned inside the job (dashboard Dec 23, 2026 05:15)."
+},
+{
+"set": "pre",
+"idx": 16,
+"line": 35,
+"sec": "Lessons",
+"sha": "cbc36c83f5c8",
+"present_in_live": true,
+"text": "- A quiet coordinator whose render is writing fresh frames is waiting healthily; check output mtimes before flagging quiet time as a stall (dashboard Dec 23, 2026 06:00)."
+},
+{
+"set": "pre",
+"idx": 17,
+"line": 37,
+"sec": "Lessons",
+"sha": "b853d16360a2",
+"present_in_live": true,
+"text": "- Estimate text-only research and ops at half the old default, from the last similar job's actual time; a padded estimate hides a stall until the 2x rule fires too late (dashboard Dec 23, 2026 07:45)."
+},
+{
+"set": "pre",
+"idx": 18,
+"line": 39,
+"sec": "Lessons",
+"sha": "59b349083d5a",
+"present_in_live": true,
+"text": "- Take block times from runtime timestamps and file mtimes, not a worker self-reported clock span; workers clock claims drift (Dec 23, 2026: re-review claimed 08:38\u201308:50, runtime 08:38\u201308:43)."
+},
+{
+"set": "pre",
+"idx": 19,
+"line": 41,
+"sec": "Lessons",
+"sha": "c8c33cf28b93",
+"present_in_live": true,
+"text": "- Idle is correct when the next step is Hadi verdict; say waiting-on-Hadi, do not flag idle CPU as a problem (Dec 23, 2026)."
+},
+{
+"set": "pre",
+"idx": 20,
+"line": 43,
+"sec": "Lessons",
+"sha": "9cf1cd1dde94",
+"present_in_live": true,
+"text": "- Copy each block estimate from the worker brief, never guess it: a guessed estimate flags healthy work as overdue and can trigger a false 2x stop. (Dec 23, 2026 dashboard.)"
+},
+{
+"set": "pre",
+"idx": 21,
+"line": 45,
+"sec": "Lessons",
+"sha": "4720c92b9cc3",
+"present_in_live": true,
+"text": "- Directive language (Hadi, Dec 23, 2026 14:52): in every dashboard/ops report, required work is an order, never optional: \"DO NOW: <who> <exact action>. Done when <result>.\" No should/could/might/consider/suggest. Orders are binding on Ravi, not to be overridden. Not required = leave out or \"No action required.\" Blocked on Hadi = \"WAITING ON HADI: <decision>\"."
+},
+{
+"set": "pre",
+"idx": 22,
+"line": 46,
+"sec": "Lessons",
+"sha": "7338351d7514",
+"present_in_live": true,
+"text": "- Before launching a measurement worker, check running reviews and existing logs for that number; never run a second worker to settle a figure already being settled."
+},
+{
+"set": "pre",
+"idx": 23,
+"line": 47,
+"sec": "Lessons",
+"sha": "e40a61872f4d",
+"present_in_live": true,
+"text": "- A lesson about dashboard output goes into dashboard code the same cycle, proven on the next dashboard; a skill line alone changes nothing Hadi sees."
+},
+{
+"set": "pre",
+"idx": 24,
+"line": 48,
+"sec": "Lessons",
+"sha": "c9cfe082b35a",
+"present_in_live": true,
+"text": "- Copy every dashboard order into the brief of the next worker it touches; an order left in chat does not reach a worker launched after it. (dashboard Dec 23, 2026 18:01)"
+},
+{
+"set": "pre",
+"idx": 25,
+"line": 49,
+"sec": "Lessons",
+"sha": "6f9fa39ab9ae",
+"present_in_live": true,
+"text": "- Added scope carries a new estimate and deadline in the same message; a stale estimate turns healthy work into a false overrun (Dec 23, 2026 grid bake)."
+},
+{
+"set": "pre",
+"idx": 26,
+"line": 50,
+"sec": "Lessons",
+"sha": "72bbdecc2b46",
+"present_in_live": true,
+"text": "- A worker in a wait loop counts as waiting, not working; start the review on the landed part, never poll for the rest (Dec 23, 2026 grid proofs)."
+},
+{
+"set": "pre",
+"idx": 27,
+"line": 51,
+"sec": "Lessons",
+"sha": "b3a4e7cb9e4f",
+"present_in_live": true,
+"text": "- At the second re-estimate of one block, split it: deliver the landed part at once; the remainder gets its own estimate and deadline (Dec 23, 2026 grid bake)."
+},
+{
+"set": "pre",
+"idx": 28,
+"line": 52,
+"sec": "Lessons",
+"sha": "3fdaa2377b28",
+"present_in_live": true,
+"text": "- Clear every render gate before sending the decision sheet; a yes starts builds in the same minute, never a gate check (Dec 23, 2026 grid proofs)."
+},
+{
+"set": "pre",
+"idx": 29,
+"line": 53,
+"sec": "Lessons",
+"sha": "1d8ca0353a99",
+"present_in_live": true,
+"text": "- One named owner per output file; parallel workers on one topic write differently named inputs, never the same target (Dec 23, 2026 daily review)."
+},
+{
+"set": "pre",
+"idx": 31,
+"line": 55,
+"sec": "Lessons",
+"sha": "2431edc21150",
+"present_in_live": true,
+"text": "- Restore minimum three with jobs sized past one interval, plus a refill behind each; two two-minute jobs meet the count and lose it in the same interval (Dec 23, 2026 dashboard)."
+},
+{
+"set": "pre",
+"idx": 32,
+"line": 56,
+"sec": "Lessons",
+"sha": "75aa00c113e2",
+"present_in_live": true,
+"text": "- Start the longest gate-free block (e.g. a ready range render) first; diagnose a failing gate as code-only work beside it, never holding the render slot (Dec 23, 2026: Unit 4 render idle 67 min behind Unit 5 gate)."
+},
+{
+"set": "pre",
+"idx": 33,
+"line": 57,
+"sec": "Lessons",
+"sha": "f70c7b409c27",
+"present_in_live": true,
+"text": "- Never ask Hadi to freeze, lock or approve something before he has seen it; his verdict follows watching (Dec 23, 2026, 22:45)."
+},
+{
+"set": "pre",
+"idx": 34,
+"line": 58,
+"sec": "Lessons",
+"sha": "d40d53eb8234",
+"present_in_live": true,
+"text": "- Decompose coordinator work into one dashboard block per unit and stage with its own estimate and done-when; one bundled block hides the backlog until the deadline. (dashboard Dec 23, 2026 22:59)"
+},
+{
+"set": "pre",
+"idx": 35,
+"line": 59,
+"sec": "Lessons",
+"sha": "7620e312db58",
+"present_in_live": true,
+"text": "- A running block with no estimate is a Now fault: copy the estimate from the brief that run; dashboard code checks it every run. (dashboard Dec 24, 2026 00:29)"
+},
+{
+"set": "pre",
+"idx": 36,
+"line": 60,
+"sec": "Lessons",
+"sha": "eceed533a3b9",
+"present_in_live": true,
+"text": "- Commit the dashboard before rendering the voice note, and bound the voice render; a slow voice never delays the picture or the history. (dashboard Dec 24, 2026 00:44)"
+},
+{
+"set": "pre",
+"idx": 37,
+"line": 61,
+"sec": "Lessons",
+"sha": "44b6cfb65d44",
+"present_in_live": true,
+"text": "- A delivery flips its asks out of running in the same run; running means a worker is on it now. (dashboard Dec 24, 2026 00:59)"
+},
+{
+"set": "pre",
+"idx": 38,
+"line": 62,
+"sec": "Lessons",
+"sha": "b94f31cf1bab",
+"present_in_live": true,
+"text": "- start_ev is a file born at block start, never the finish file; same-file evidence makes a running block read as idle. (dashboard Dec 24, 2026 02:14)"
+},
+{
+"set": "pre",
+"idx": 39,
+"line": 63,
+"sec": "Lessons",
+"sha": "f9f0976b41db",
+"present_in_live": true,
+"text": "- Closed or superseded work is marked done the run it closes, evidence in the note; blocked means a live owner and a live next step, never history. (dashboard Dec 24, 2026 02:59)"
+},
+{
+"set": "pre",
+"idx": 40,
+"line": 65,
+"sec": "Lessons",
+"sha": "b8f3afd102de",
+"present_in_live": true,
+"text": "- Dec 24, 2026: Verify dashboard code on /tmp scratch renders only; live runs write snapshots, and six test snapshots evict six real dashboards from the last-10 PDF."
+},
+{
+"set": "pre",
+"idx": 41,
+"line": 67,
+"sec": "Lessons",
+"sha": "8df5dec15588",
+"present_in_live": true,
+"text": "- Dec 24, 2026: a dashboard that fails its own checks still gets saved and shown, marked faulty; it never silently shows the previous run instead."
+},
+{
+"set": "pre",
+"idx": 43,
+"line": 72,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "1433c4b9c53c",
+"present_in_live": true,
+"text": "- Atomic jobs (Hadi 12:42): every request, his or detected, maps to atomic jobs in jobs.json (one type, one output, own estimate, own worker), each running, scheduled or done. Every dashboard states requests since last report (Hadi/detected) and job counts running/scheduled/done/waiting; zero debt = every request has a live job, never just a \"debt none\" line."
+},
+{
+"set": "pre",
+"idx": 44,
+"line": 73,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "679f72db5ecb",
+"present_in_live": true,
+"text": "- Skills on every job (Hadi 13:03): every job lists its skills field per job; the worker reads them first; if none fits, create one before launch; lessons go into the skill the same hour."
+},
+{
+"set": "pre",
+"idx": 45,
+"line": 74,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "9674bfbeffcc",
+"present_in_live": true,
+"text": "- Skills panel (Hadi 13:04): every dashboard shows workers with vs without skills, each skill's last update and age, and stale skills, with DO NOW orders for each gap."
+},
+{
+"set": "pre",
+"idx": 46,
+"line": 76,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "afbf924d0702",
+"present_in_live": true,
+"text": "- Dec 24, 2026 (Hadi 13:22): never change the dashboard structure without Hadi's yes. The Task flow diagram (parallel/series with dependency arrows) and Workers lanes are never shed to fit new panels; new information shrinks to fit around them. Show him any proposed layout change first."
+},
+{
+"set": "pre",
+"idx": 47,
+"line": 77,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "de6b4c4a357d",
+"present_in_live": true,
+"text": "- Dec 24, 2026 (Hadi 13:23, his words): \"You can only change when I'm asking you to add something or there is a problem you cannot just remove the parts of the dashboard that are working and I'm getting used to it and then you swap to a different form.\" Change the dashboard only to add what he asks for or to fix a real problem; never remove, reshape or swap a working part."
+},
+{
+"set": "pre",
+"idx": 48,
+"line": 79,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "a00626ca5e2a",
+"present_in_live": true,
+"text": "- Dec 24, 2026 (Hadi 13:46, his words): \"If a job goes longer than it's supposed to you have to completely understand what is the reason not just increase its time. It has to be decided specifically to fix the problem. Not try it again and see if it works or not.\" Measure the cause (queue vs work time, items done/total and rate, loop, gate, bug), fix that cause, then re-estimate from the measured rate. Long runs print progress so the rate can be measured."
+},
+{
+"set": "pre",
+"idx": 49,
+"line": 81,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "96568c6db603",
+"present_in_live": true,
+"text": "- Dec 24, 2026: a dashboard order is done only with observable proof (file, commit, process state, worker report). A message sent to a worker leaves it open."
+},
+{
+"set": "pre",
+"idx": 50,
+"line": 83,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "1c041e440d07",
+"present_in_live": true,
+"text": "- Dec 24, 2026: test a dashboard check against the live register formats, not only copied inputs; the 2x check faulted live on ISO text start times."
+},
+{
+"set": "pre",
+"idx": 51,
+"line": 85,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "b496bf1cb2e3",
+"present_in_live": true,
+"text": "- Dec 24, 2026: reconcile workers.json against jobs.json and live agents before every dashboard draw; a finished worker left as running inflates the count."
+},
+{
+"set": "pre",
+"idx": 52,
+"line": 87,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "77b2513ec288",
+"present_in_live": true,
+"text": "- Dec 24, 2026: record slot_acquired on both the job and its plan block at acquisition; the slot-clock fix reads both."
+},
+{
+"set": "pre",
+"idx": 53,
+"line": 88,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "ca5355fd1d8b",
+"present_in_live": true,
+"text": "- A hold closes or reassigns the worker and adds the new dependency in the same register edit; a held job never reads ready."
+},
+{
+"set": "pre",
+"idx": 54,
+"line": 89,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "b0e89dfb2637",
+"present_in_live": true,
+"text": "- Dec 24, 2026 (Hadi 15:24): before giving any estimate, check every job is atomic: one aspect, edit \u22645 min, re-bake/render only the frames it changes and splice (fastedit.py, Unit 1 way). A job over 5 min is either split or marked LONG with a measured reason. A hand-made whole-unit rebuild is never the default. (Superseded in part Dec 25, 2026 01:55, Hadi's yes: under scene-from-code the automatic ~1 min full regenerate after a <5 min spec edit is the normal atomic fix; the render is still only the changed frames against footage actually reused.) My 7 PM plan failed this: it had a 75 min Unit 5 \"build\" and a 17+25 min Unit 6 bake+render."
+},
+{
+"set": "pre",
+"idx": 55,
+"line": 90,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "2532904ab16a",
+"present_in_live": true,
+"text": "- Launching a worker marks every job in its brief running with that worker id in the same register edit (dashboard order, Dec 24, 2026)."
+},
+{
+"set": "pre",
+"idx": 56,
+"line": 91,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "c591cd19aadc",
+"present_in_live": true,
+"text": "- A job with a pending slot-queue step is queued, never ready to launch; restore minimum three with code-only work outside the slot. (Dec 24, 2026 16:01 dashboard)"
+},
+{
+"set": "pre",
+"idx": 57,
+"line": 92,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "1149fb703ff3",
+"present_in_live": true,
+"text": "- A second job on one worker gets its own started_at when its edit begins; until then it reads scheduled on that worker. (Dec 24, 2026 16:15 dashboard)"
+},
+{
+"set": "pre",
+"idx": 58,
+"line": 93,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "bab8579570a7",
+"present_in_live": true,
+"text": "- A flock waiter with no queue step is invisible queueing; record queue start in jobs.json for every chain step waiting on the slot. (Dec 24, 2026 16:31 dashboard)"
+},
+{
+"set": "pre",
+"idx": 59,
+"line": 94,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "983c4404e29f",
+"present_in_live": true,
+"text": "- Launching a replacement job marks every job it covers superseded in the same register edit; a covered job never reads ready. (Dec 24, 2026 16:46 dashboard)"
+},
+{
+"set": "pre",
+"idx": 60,
+"line": 95,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "22a52caae05e",
+"present_in_live": true,
+"text": "- Superseded blocks are excluded from open work in dashboard code; a false blocker from closed work is a dashboard fault. (Dec 24, 2026 19:30 dashboard)"
+},
+{
+"set": "pre",
+"idx": 61,
+"line": 96,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "8895a6d58b2a",
+"present_in_live": true,
+"text": "- Link a request both ways at registration: the request id goes in every carrying job's request field, or the dashboard reads NO JOB debt. (Dec 24, 2026)"
+},
+{
+"set": "pre",
+"idx": 62,
+"line": 97,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "45f36a765a88",
+"present_in_live": true,
+"text": "- When a lane's last job finishes, assign its next atomic job or close the lane in the same hour; a running worker with no running job is a fault. (Dec 24, 2026)"
+},
+{
+"set": "pre",
+"idx": 63,
+"line": 98,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "4e5036bb3a92",
+"present_in_live": true,
+"text": "- A diagnosis order closes on recorded evidence (cause and fix written, done review downstream); the dashboard never re-orders finished work. (Dec 24, 2026)"
+},
+{
+"set": "pre",
+"idx": 64,
+"line": 99,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "33247043b749",
+"present_in_live": true,
+"text": "- An overrun cause names why the work needed the scarce resource at all; a queue is evidence, never the root cause. (Dec 24, 2026)"
+},
+{
+"set": "pre",
+"idx": 68,
+"line": 103,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "a28daba16623",
+"present_in_live": true,
+"text": "- Blender slot owner (dashboard Dec 24, 2026 23:35): Ravi admits every Blender session in the written order; no worker self-queues on the lock. Diagnosis: sessions queueing out of order = order fault, order is readmission by Ravi, not a longer wait."
+},
+{
+"set": "pre",
+"idx": 70,
+"line": 105,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "85f94f606242",
+"present_in_live": true,
+"text": "- Write jobs.json only through hidden_files/ops/jobsdb.py (locked atomic writes); never open-and-dump it directly. (JOBS-LOCK, Dec 24, 2026 23:49: two workers saved it at once and corrupted it.)"
+},
+{
+"set": "pre",
+"idx": 72,
+"line": 107,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "d296d976e702",
+"present_in_live": true,
+"text": "- Ready means dependencies done AND inside current focus; minimum-three refill comes from the focus unit first (dashboard lesson, Dec 25, 2026 00:31)."
+},
+{
+"set": "pre",
+"idx": 73,
+"line": 108,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "f4484bc9e22a",
+"present_in_live": true,
+"text": "- Focus is data (DASH-READY-FOCUS, Dec 25, 2026): dashboard orders read the current unit from jobs.json `focus` (focus.py), never hard-coded; a job's unit comes from its unit field, id segment, or task text, unit-neutral kit/ops work refills after focus-unit work, held/out-of-focus work is never ordered. A panel title needs ~0.95 in of reserve above its axes and the Workers panel a minimum height for one full lane, or lane labels spill into Resources at 1 worker."
+},
+{
+"set": "pre",
+"idx": 74,
+"line": 110,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "3090c8db67b6",
+"present_in_live": true,
+"text": "- (Dec 25 01:03, dashboard) A render job's depends_on names the recheck and gate jobs; a pipeline rule in prose is not a dependency."
+},
+{
+"set": "pre",
+"idx": 75,
+"line": 111,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "07e0d0dd17c4",
+"present_in_live": true,
+"text": "- (Dec 25, 2026 01:34, Hadi asked which profession does this) Run as a VFX production manager + pipeline supervisor using Theory of Constraints and Kanban: every wake-up names the constraint and keeps it busy; WIP limit = minimum 3 workers but no more open focus jobs than can finish before the next Blender admission; dailies (quick preview of changed stretches) go to Hadi as soon as a stretch changes; a check runs in seconds like CI or it is not a check."
+},
+{
+"set": "pre",
+"idx": 76,
+"line": 112,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "04b106239cac",
+"present_in_live": true,
+"text": "- (Dec 25, 2026 01:35, DASH-READY-FOCUS2) No unit named is not unit-neutral: GRID-BENCH and FA-J35 were ordered during Unit-1-only focus because focus.rank treated unknown as neutral refill. Neutral must be positive (explicit empty units, ops type, KIT/GATE/DASH id); unproven unit = never ready."
+},
+{
+"set": "pre",
+"idx": 77,
+"line": 113,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "0d606d203178",
+"present_in_live": true,
+"text": "- Dec 25, 2026 (AUDIT-FIXES-1): jobs.json status is a fixed vocabulary enforced by `jobsdb.py check`: scheduled / held / running / code-done / done / superseded / waiting_blender_admission. Out-of-focus unit jobs are `held` with a `hold` reason, never `scheduled`; Ravi-run Blender sessions use worker `ravi-slot` + `log`; skill paths are full `~/workspace/custom-skills/...` paths that exist."
+},
+{
+"set": "pre",
+"idx": 78,
+"line": 114,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "00884875f50f",
+"present_in_live": true,
+"text": "- (Dec 25, 2026 01:55, DASH-CONSTRAINT, H129) Constraint first: the dashboard opens with the constraint (BUSY/IDLE, slot busy %, render frames/rate/ESTIMATE finish), WIP vs cap, and the last thing Hadi could watch (dailies.json). Idle constraint = order 1; dailies over 60 min while working = order; Ravi's own slot job (worker ravi-slot) is live while blender runs and frames grow. Cron bodies change only through cron_update; the crons/*.md file is a read-only copy."
+},
+{
+"set": "pre",
+"idx": 79,
+"line": 115,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "e978616d4edc",
+"present_in_live": true,
+"text": "- (Hadi's yes, Dec 25, 2026 01:55) Workers/WIP: minimum three applies when \u22653 independent current-unit jobs exist; WIP cap 6 open focus jobs; constraint-feeding jobs first; never launch out-of-focus work to reach three."
+},
+{
+"set": "pre",
+"idx": 80,
+"line": 116,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "15f8b62f9887",
+"present_in_live": true,
+"text": "- (Dec 25, 2026, OPS-RULES-0155) Register writes: est_min is the only estimate field (jobsdb migrates estimate_min, check rejects it); a review job lists the jobs it reviews in `reviews` and jobsdb copies its method_verdict onto them in the same write. Refill orders come from focus.launch_plan (min 3 only with >=3 independent in-focus jobs, WIP_CAP 6, render-feeding jobs first)."
+},
+{
+"set": "pre",
+"idx": 81,
+"line": 117,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "ddfa3bd518ab",
+"present_in_live": true,
+"text": "- Dec 25, 2026 (DASH-V2, Hadi 01:56): standards drift is code, not a one-off audit: hidden_files/ops/drift_check.py runs every dashboard, each rule proven on a known-good and known-bad case (test_drift.py), each finding a DO NOW order. A voice note in the message store is a main-chat `delta.presentation` starting \"Voice note\" within seconds of the reply, not an attachment row. Bodies-LIKE queries over hours time out; filter events by created_at/surface first. Set the dashboard interval from measured scheduled\u2192delivered time (\u224855% of interval), not from habit."
+},
+{
+"set": "pre",
+"idx": 82,
+"line": 119,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "aabd9f3b423d",
+"present_in_live": true,
+"text": "- Dec 25, 2026 (REV-DASH-V2): a rate that drives a promise to Hadi is the whole-run mean with a range, shared by every panel; order a correction only after two runs in a row outside the slack (my 02:12 \"5:07\" came from a noisy 40-frame window). WIP is started-but-unfinished work (running + code-done + waiting for Blender); backlog and ready jobs are counted separately and never parked as held to quiet a count \u2014 held means parked until that unit's turn (I misused it at 02:10 and reverted)."
+},
+{
+"set": "pre",
+"idx": 83,
+"line": 120,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "8efc70f6da19",
+"present_in_live": true,
+"text": "- (REV-ROLES, Dec 25, 2026) The whole-run mean is the promise rate, but it lags a level shift: also test the recent 120-frame rate against the p10\u2013p90 range on 2 polls, and watch CPU contention (/proc/pressure/cpu). Live case: workers' parallel self-tests slowed the render from ~8.5 to ~13 s/frame (finish ~1 h late) and no rule fired. Nothing CPU-heavy runs in parallel beside a render on this 1.5-core share; nice 15 is not enough. One status has one meaning everywhere: code-done is WIP (not finished) under Hadi's Definition of Done, so throughput counts done only. Drift finding keys use stable subjects (ids), never evidence text containing counts. Parse register times with datetime.fromisoformat; normalise on write."
+},
+{
+"set": "pre",
+"idx": 84,
+"line": 122,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "86d16fda8d0d",
+"present_in_live": true,
+"text": "- Dec 25, 2026 02:37: render-rate monitoring must catch a lasting slowdown (compare the last-60-frame rate with the whole-run mean; >25% slower for 2 checks = contention finding naming the competing processes). Whole-run mean alone hid a 50% slowdown for ~20 min."
+},
+{
+"set": "pre",
+"idx": 85,
+"line": 123,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "fc077026b2a8",
+"present_in_live": true,
+"text": "- (ROLES-FIX, Dec 25, 2026) Prove a redo's known-bad case against the actual reviewed code: copy the files from the reviewed git revision into a scratch dir and run the same input through them in a subprocess (roles/test_roles_fix.py `old()`), so \"old code fails, new passes\" is measured, not asserted. Embed values with json.loads(...) not raw json.dumps (true/null break Python). jobsdb now normalises every timestamp field to ISO seconds + New York offset on write; a new code rule that changes what an approved number means (e.g. per-stage WIP) ships behind a flag that stays off until Hadi's yes."
+},
+{
+"set": "pre",
+"idx": 86,
+"line": 124,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "47a95ee830c5",
+"present_in_live": true,
+"text": "- Dec 25, 2026 (HEADLINE-WATCHABLE): a headline fallback must filter by meaning, not just by time: 'next to watch' reads only promises flagged watchable: true (with watch_at = time told to Hadi); internal process promises never reach Hadi's headline."
+},
+{
+"set": "pre",
+"idx": 87,
+"line": 125,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "a458c223b6d0",
+"present_in_live": true,
+"text": "- Dec 25, 2026 (JOBSDB-REREVIEW): the latest review of a revision is the verdict of record (Gerrit resets votes on a new patchset): jobsdb applies reviews in finished-time order (register order for timeless reviews \u2014 most live reviews record no finish), a re-review supersedes only a verdict still exactly as an earlier review copied it (verdict_copy), hand edits and legacy verdicts are never overwritten, and any covered job disagreeing with its latest covering review refuses the write until that review records per-job review_verdicts. A \"mixed: 1 right way, 3 shortcut\" summary buckets as mixed, tested before the shortcut/right words."
+},
+{
+"set": "pre",
+"idx": 88,
+"line": 126,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "5f1dc607e732",
+"present_in_live": true,
+"text": "- (RENDER-RECOVER-DEAD, Dec 25, 2026 03:08) Background renders die when the VM is replaced (deployment): the Unit 1 render was killed at frame 626 and no wrangler rule fired. The render wrangler now has a DEAD condition (started, unfinished, no process naming the target .blend) that wakes on the first poll. Resume must delete 0-byte/undecodable placeholder PNGs FIRST \u2014 Blender's no-overwrite+placeholder resume skips them, leaving holes in the film \u2014 then rerun the exact restart_cmd in roles/render-target.json. A boot-time (btime) change between polls names the replacement."
+},
+{
+"set": "pre",
+"idx": 89,
+"line": 127,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "f0699e781ec1",
+"present_in_live": true,
+"text": "- (Dec 25, 2026, REV-CI-CHECKS-COMPLETE): a CI completeness assert must prove its claimed scope, not a convenient slice of it. Discovery recurses the declared test roots (pruning backup/scratch), covers every naming convention in use (test_*.py, *_test.py, selftest*.py, check_*.py), and fails on a nested or suffix-named fake; a top-level prefix scan is the hand-list failure moved one level up (roles/ already proved subdirectories happen). Freshness hashes the inputs a check actually executes \u2014 transitive local imports / declared inputs, not argv[1] only: editing compare_gen_fix1.py, set_expose_compare.py, motion_audit.py or drift_check.py after a green run must trip --require, or the PASS vouches for code that changed. Docstring claims match the measured scope exactly."
+},
+{
+"set": "pre",
+"idx": 90,
+"line": 128,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "6982a00430bc",
+"present_in_live": true,
+"text": "- (WRANGLER-DEAD-EXPECT, Dec 25, 2026) A watchdog's expectation comes from explicit job state, not output on disk: the wrangler DEAD condition gates on a running render job in jobs.json (render-target.json names it), so death before the first frame wakes and a stale target orders nothing. Process-presence checks match the binary/wrapper, never a filename substring (sha256sum masked DEAD). A hard-failure wake repeats (~30 min, Alertmanager-style) until the condition clears. A count in an order uses the order's own criteria (placeholder = <=1 kB or fails decode; wrong-size decodable is not one)."
+},
+{
+"set": "pre",
+"idx": 91,
+"line": 129,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "b6184061fd9b",
+"present_in_live": true,
+"text": "- (WRANGLER-CMDLINE-ARGV0, Dec 25, 2026) Process identity is argv0/sequence, never a token anywhere in the cmdline: `grep blender <blend>` masked the render DEAD check for a poll. Parse the wrapper sequence (setsid/nohup, bash -c, timeout <dur>, flock [opts] <lockfile>) and require the binary in command position with the target as its argument \u2014 pgrep -x, not -f. An order's numbers read exactly as its criteria compute (\u22641000 bytes, not \"< 1 kB\")."
+},
+{
+"set": "pre",
+"idx": 92,
+"line": 130,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "189a85968171",
+"present_in_live": true,
+"text": "- (DASH-PROBLEM-STALE, Dec 25, 2026 03:29) One picture, one snapshot: every panel showing the same data reads the same loaded object, never the same file twice at different times (the auditor wrote between the diagnosis read and the strip read, so the Problem panel showed WIP 9/idle beside a strip showing WIP 7/busy). A freshness window must be shorter than the producer's interval (25 min window on a 20 min auditor served a full-interval-old result as fresh; half the interval bounds staleness), and a reader never writes the producer's file back \u2014 the write-back refreshed mtime, making stale content look fresh and risking clobbering the producer's newer write. Single writer per file, single load per picture."
+},
+{
+"set": "pre",
+"idx": 93,
+"line": 131,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "8400b025e617",
+"present_in_live": true,
+"text": "- Dec 25, 2026 (process review, first throughput window): system jobs are not exempt from the proven-check rule - 6 of 8 system verdicts in 01:41-03:41 were shortcut and 17 redo jobs registered; a system build names its proven check (reference pass, known-bad fail) and live-data shape test in the register entry before launch."
+},
+{
+"set": "pre",
+"idx": 94,
+"line": 132,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "6e61f6ce70d4",
+"present_in_live": true,
+"text": "- (REV-DASH-PROBLEM-STALE, Dec 25, 2026) Freshness is aged from the content's own generated-at timestamp, never the file's mtime: drift.json is git-tracked, so a checkout/copy/touch refreshes mtime on hour-old content and a 10-min bound measured on mtime served it as fresh. A cached-result loader also validates shape (dict, findings list, required keys) \u2014 valid JSON of the wrong shape is unreadable output and recomputes, same as corrupt syntax; test both, not only unparseable text."
+},
+{
+"set": "pre",
+"idx": 95,
+"line": 133,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "a3fd406dc2ca",
+"present_in_live": true,
+"text": "- (WIP-STAGES-LIVE, Dec 25, 2026 03:51, Hadi's yes to per-stage caps) When a flag flips live, every test that assumed its old default sets the flag explicitly and tests BOTH states (test_roles_fix \"STAGES not approved\" silently depended on False). A stage cap is enforced where launches are decided (focus.launch_plan: >3 awaiting review \u2192 reviews only), shown where Hadi reads it (strip line \"In progress a/6 \u00b7 Review b/3 \u00b7 Blender-waiting c\"), and worded identically in the role prompt \u2014 one rule, three places, one source (focus.py)."
+},
+{
+"set": "pre",
+"idx": 96,
+"line": 134,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "66c0bd591eb6",
+"present_in_live": true,
+"text": "- (REV-CI-FRESHNESS-EDGES, Dec 25, 2026) A literal-input extractor covers every literal spelling of the claimed form, not only the positional one: `import_module(name='helper')` is as literal as `import_module('helper')`, and `--opt=helper.py` names a .py argv input as surely as a bare `helper.py` entry \u2014 the latter was worse, recorded under a bogus `--opt=helper.py` key as MISSING, stable forever, so editing the real file never tripped --require. When a docstring claims a scope (\"literal names\", \"every .py named in argv\"), probe the alternate spellings of that scope (keyword args, `--opt=value`, relative-name anchors) before calling it closed; a hole inside the claimed scope is a shortcut even with no live instance, unlike an edge outside the stated scope, which is a flag."
+},
+{
+"set": "pre",
+"idx": 97,
+"line": 135,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "0434388ebf2e",
+"present_in_live": true,
+"text": "- (REV-WIP-STAGES-LIVE, Dec 25, 2026) A Kanban column limit of N blocks upstream pulls when the column is FULL (count >= N), not when it is over (> N): a build launched at review 3/3 finishes into a full column, so the limit is breached by design. Warn/order at > N, stop new builds at >= N, reviews always allowed \u2014 and match the words Hadi was told (\"when 3 are waiting, I review before any new build\"). Gate every code path that issues a launch order (jobs_diag AND the plan-block path in diagnose()), not only the main one."
+},
+{
+"set": "pre",
+"idx": 98,
+"line": 136,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "c162654a8284",
+"present_in_live": true,
+"text": "- (REV-CI-FRESHNESS-EDGES-2, Dec 25, 2026) An `--opt=value` argv entry splits at the FIRST `=` (argparse semantics; the rest is the value, `=` included) and only when option-like (leading `-`): `rsplit` hashed `b.py` for `--opt=a=b.py` and `1/helper.py` for `--opt=dir=1/helper.py` \u2014 a wrong existing file hashed looks handled and never trips on the real edit. A bare entry is a path as written, existing or MISSING under its own key. For `__import__`, the relative spelling is the literal `level` (5th positional or `level=`), not leading dots: ignoring it hashed `pkg/deep/sub.py` for a level-2 import that executes `pkg/sub.py`. Literal fromlist names are submodule inputs, empty name + level>0 is the anchor package, and `from importlib import import_module as X` aliases must be tracked (any receiver's `.import_module` was hashed; the true alias was not). When a redo closes literal spellings, close the whole class in one pass and write the boundary into the docstring (computed names/anchors/levels, `**kwargs`, getattr, assignment aliases out of scope) so the next review does not find the next spelling."
+},
+{
+"set": "pre",
+"idx": 99,
+"line": 137,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "aab891d25552",
+"present_in_live": true,
+"text": "- (REV-WIP-STAGES-LIVE-2, Dec 25, 2026) Enumerate launch-order paths by the order text, not only by callers of the gating function: grep `DO NOW: Ravi launch|DO NOW: Ravi start` across ops code. The >=3 review gate covered launch_plan/jobs_diag/plan-block diagnose, but drift_check MIN3/MIX and critpath start orders still ordered builds at exactly 3 awaiting review (measured), contradicting the gate in the same run. Every path that issues a launch order passes its ready list through focus.gated_ready; a minimum/mix shortfall with no ready review at a full review column is a note, never a build order. A docstring claiming \"every path\" is a scope claim a review will probe."
+},
+{
+"set": "pre",
+"idx": 100,
+"line": 138,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "58998757f186",
+"present_in_live": true,
+"text": "- (REV-WIP-STAGES-LIVE-3, Dec 25, 2026) Enumerating launch-order paths by the verbs launch/start still misses orders phrased without them: dashboard diagnose \"DO NOW: Ravi give it a research worker. Done when that worker is running.\" launched new non-review work at exactly 3 awaiting review, ungated, after the LIVE-3 enumeration. Enumerate by the done-when too (\"worker is running\", \"workers run\") and by every order whose completion starts a worker; a research job finishes into the same review column as a build, so the >=3 gate covers it. The finite gated-path list in gated_ready's docstring must name this path (or exclude it by design with a reason) \u2014 a path neither listed nor excluded is a scope defect."
+},
+{
+"set": "pre",
+"idx": 101,
+"line": 139,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "b86461834912",
+"present_in_live": true,
+"text": "- (REV-WIP-STAGES-LIVE-4, Dec 25, 2026) Enumerating launch paths must include orders whose done-when is a state (\"Done when a path block runs\", critpath rule 6 side-work) and every rule in a multi-rule module, not only the rules named in the previous redo (critpath 1/2/3 gated, rule 6 still ordered a build path block to run at exactly 3 awaiting review, contradicting rule 1's \"no start order\" in the same output). Gate rule 6 through the same _may_start/review_gate_binds check (order only when a startable/review path block exists; else a note), and name it in gated_ready's finite list. Probe each module's full order list at the boundary, not only the paths the builder claims."
+},
+{
+"set": "pre",
+"idx": 102,
+"line": 140,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "f9bd37825200",
+"present_in_live": true,
+"text": "- (REV-WIP-STAGES-LIVE-5, Dec 25, 2026) Classifying an order template is judging its emission guard and done-when, not its verb: throughput.py's cut_system order (\"cut system jobs to the one... Done when 1 system job runs\") was classed launch-nothing in the mechanical table, but judge() emits it from past windows with no count of currently running system jobs, so at exactly 3 awaiting review with 0 system jobs running its done-when is satisfiable only by launching a system build into the full review column (the drift_check twin is guarded to >1 running and is genuinely launch-nothing). A cut/stop order's done-when reads \"at most N runs\", never \"N runs\", unless emission is guarded to more than N currently running; the word-for-word copy in roles/process-reviewer.md changes in the same edit. Probe every launch-nothing/no-launch template at the boundary with the running count at zero, not only in the state its verb presupposes."
+},
+{
+"set": "pre",
+"idx": 103,
+"line": 141,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "5e93d4485f82",
+"present_in_live": true,
+"text": "- (SYS-REWORK-GATE, Dec 25, 2026) System jobs carry the proven-check rule at the entry gate, not only at review: a system register job (explicit kind system, or request-bearing and inferred system) is never launch-ordered (focus.gated_ready) and never reads running/code-done (jobsdb.validate) until claim_proof names scope (class/single), a finite boundary stating what is out of scope, a reference that must pass, a known-bad that must fail, a live-data shape test, and for a class claim the mechanical enumeration/property test proving the whole class. Scheduled registration stays open so the entry can be completed before launch; drift r_hygiene orders completion for a ready job. Out of scope: video jobs, plan blocks with no request/kind, and the truth of the named proof (review judges that). Root cause of the redo loops (CI edges 3, WIP gate 6): the claim was written before its class was enumerated, so each review found the next case; enumerating the class in the entry, before launch, is the fix."
+},
+{
+"set": "pre",
+"idx": 104,
+"line": 142,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "dee36a57537d",
+"present_in_live": true,
+"text": "- (REV-SYS-REWORK-GATE, Dec 25, 2026) A gate predicate must be evaluated with the same context at every enforcement point: focus.gated_ready called claim_proof_problems(j) without the register, so a review job whose system-ness is inferred from its `reviews` target (job_kind(j, reg)) was launch-ordered while r_hygiene flagged it and jobsdb.validate refused it running \u2014 three enforcement points, two answers. Thread the register through gated_ready/launch_plan and every caller, and enumerate the reviews-target dimension (system/video/mixed/none) asserting launch filtering equals the validate predicate for every kind/type/request/id/unit/reviews combination; an enumeration that omits a dimension the classifier reads is the claim outrunning its proof again."
+},
+{
+"set": "pre",
+"idx": 105,
+"line": 143,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "4d717971100d",
+"present_in_live": true,
+"text": "- (CI flock self-deadlock, Dec 25, 2026 04:37\u201304:52) Never wrap a self-serializing tool in its own flock: Ravi ran `flock cpu.lock python3 kit/ci.py --serial`, and ci.py wraps each check in `flock cpu.lock`, so the first check waited forever on the lock its own parent held \u2014 twice (04:37 chain, 04:49 rerun), slot idle ~25 min behind the CI gate, a review queued 12.5 min behind it. Run ci.py with no outer flock (it serializes itself); killing the flock parent does not release the lock because children inherit the locked fd \u2014 kill the whole process group and verify with `flock -n`. A silent log plus a held lock is a deadlock, not a slow run: check who holds the lock before re-estimating."
+},
+{
+"set": "pre",
+"idx": 106,
+"line": 144,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "f6a559906839",
+"present_in_live": true,
+"text": "- (OPS-CI-FAIL-0454, Dec 25, 2026) A new entry gate changes test semantics everywhere, not only in its own test: SYS-REWORK-GATE made roles/test_roles.py's ready-system fixture correctly gated (no claim_proof -> note, not launch order), and test_rework_gate.py's live known-bad depended on SYS-REWORK-GATE still being running/code-done (superseded later, historical, not refused). When a gate lands, grep fixtures for the gated shape in the same change and pin lifecycle state in live-register known-bads; a known-bad that depends on when it runs is not a known-bad."
+},
+{
+"set": "pre",
+"idx": 107,
+"line": 145,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "eea651082056",
+"present_in_live": true,
+"text": "- (REV-RQ-FLAMENCO-TRIAL, Dec 25, 2026) A trial whose install depends on one vendor domain preflights that domain before the slot is reserved: *.blender.org is proxy-blocked from this VM (403, re-probed live), discovered only at trial time. Preflight: `curl -sI` the exact artifact URL in the job's claim_proof reference step; unmeasured overhead/memory reads reject, never adopt. A session-queue spec is judged against slot rules before it is buildable: per-session timeout (a fixed 1500 s kills an hours-long render), the CI-freshness admission gate inside the runner, explicit started-state + heartbeat before any requeue (never blind rerun of the lowest seq), and enqueue as Ravi's admission act with argv from the register, not arbitrary JSON from any worker."
+},
+{
+"set": "pre",
+"idx": 108,
+"line": 146,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "cfb8efc6af28",
+"present_in_live": true,
+"text": "- (REV-RQ-FLAMENCO-TRIAL-2, Dec 25, 2026) A queue/runner spec is checked against the live register schema and every loop path: the spec named a register `session` field that already means something else live (a string naming the parent session), and its loop slept only when the queue was empty \u2014 a CI-blocked or refused head would spin re-running the gate on 1.5 cores. Name new fields after grepping live shapes, state bounded poll/backoff on every non-start path (blocked, refused, empty), and record pid + process start-time in started markers (pid alone is reused; heartbeat age must be consulted on restart). Same-UID admission is procedural: a spec must not claim dropped-in JSON \"can start nothing\" when identity is unenforced."
+},
+{
+"set": "pre",
+"idx": 111,
+"line": 149,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "1bd4bf7e9dcf",
+"present_in_live": true,
+"text": "- (REV-SYS-REDO-CHAIN-CAP, Dec 25, 2026) A chain/cap guard refuses by the same grouping it counts with: chains() grouped X-1 into chain X but registration refusal only covered round >=2, so X-1 (live shape AUDIT-FIXES-1) entered a capped chain; and review exclusion by type in drift vs type-or-REV-prefix in jobsdb gave two answers at two enforcement points. Enumerate alternate id spellings (-1, bare base, leading-zero, >99) and the classification dimension at every enforcement point; a cap on launching also guards the scheduled->running transition, not only registration (validate() stays history-safe)."
+},
+{
+"set": "pre",
+"idx": 112,
+"line": 150,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "2aa3163dd387",
+"present_in_live": true,
+"text": "- (SYS-FOCUS-ADVANCE, Dec 25, 2026) A unit lock advances focus.unit and rewrites blender_slot_order in the same register edit; stale focus/slot state (focus U1 + 'RENDER-S1 (running)' 23 min after Unit 1 locked) made CONSTRAINT recur without its cause. Drift STALEFOCUS fires one finding for focus naming a locked unit or a slot entry naming a non-running job as running."
+},
+{
+"set": "pre",
+"idx": 113,
+"line": 151,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "c369974cbcfd",
+"present_in_live": true,
+"text": "- (REV-SYS-FOCUS-ADVANCE, Dec 25, 2026) A finite marker-spelling list is a class claim: enumerate the aux/adverb forms of the same state claim (`(still/currently/now/is running)`, `JOB is running`), every opener's matching closer (`{running}` \u2014 regex opened `\\{` but `}` was not a closing char), and closing punctuation (`.`/`!`), not only the historical live spelling plus `(running now)`. A \"bools never parse\" guard must strip bools at any nesting (focus `[True]` parsed as U1; bool is int), and a dict fallback (`unit` else `name`) must treat a present None as missing. Malformed-shape claims cover every field the rule reads (`jobs` string/dict/[None] raised), not only the fields named in the first enumeration."
+},
+{
+"set": "pre",
+"idx": 114,
+"line": 152,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "f509595162ad",
+"present_in_live": true,
+"text": "- (REV-SYS-REDO-CHAIN-CAP-2, Dec 25, 2026) A launch-transition guard enumerates every status in jobsdb STATUSES (7), not only scheduled/held: waiting_blender_admission -> running is the admission launch (live: RD-KIT-GRID), and scheduled -> waiting -> running evaded the redo-chain cap in two allowed steps; done/superseded -> running is a relaunch. Guard any prev not in (running, code-done) -> running/code-done; already-launched history stays untouched and validate() stays history-safe."
+},
+{
+"set": "pre",
+"idx": 115,
+"line": 153,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "cf14da61efe6",
+"present_in_live": true,
+"text": "- (Dec 25, 2026 07:39 process review) claim_proof presence is not proof quality: first-round right-way 15/20 with all 5 shortcuts on video spec/check jobs, 4 already carrying claim_proof, because the entry gate covered system jobs only. Video build jobs making class/completeness claims pass the same claim_proof gate at launch (SYS-VIDEO-CLAIM-GATE). And 46 video jobs done with nothing watchable for 170 min (DAILIES recurring 6): job throughput is inventory until Hadi can watch; a code-done stretch yields an interim daily inside 60 min, dailies age reported beside video_per_h."
+},
+{
+"set": "pre",
+"idx": 116,
+"line": 155,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "9968f30a6ea1",
+"present_in_live": true,
+"text": "- (Dec 25, 2026 08:07) Relaunching a finisher marks its job running again in the same register edit; a code-done job with a live finisher miscounts focus workers and orders its review early."
+},
+{
+"set": "pre",
+"idx": 117,
+"line": 156,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "609ac84ceb12",
+"present_in_live": true,
+"text": "- (Dec 25, 2026 09:39 process review) GEN admission never discovers: a plain-Python preflight enumerates every build_unit layer's Blender-only failure modes (float32 key storage, editable owner, node arity, declared-but-missing) over the live spec in one pass before admission (U2 GEN failed 08:02 L4, 09:34 L6, slot idle, video_per_h 23.05->5.51)."
+},
+{
+"set": "pre",
+"idx": 118,
+"line": 157,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "e4bd12c2a6fe",
+"present_in_live": true,
+"text": "- (Dec 25, 2026 09:39 process review) A verdict write without finished_at is refused: 3 reviews with review_verdicts and no timestamp fell out of the throughput window, reporting first-round 3/3 while 2 shortcuts landed in-window."
+},
+{
+"set": "pre",
+"idx": 119,
+"line": 158,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "76348ca86a37",
+"present_in_live": true,
+"text": "- A re-admitted job resets started_at at each admission, so the 2x clock measures the session, never the gaps between sessions (dashboard 2026-12-25 10:08)."
+},
+{
+"set": "pre",
+"idx": 120,
+"line": 159,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "9dea415284c1",
+"present_in_live": true,
+"text": "- Dashboard picture write is atomic (Dec 25, 2026 11:09): write latest.png to a temp file in the same folder and rename on completion, so a killed run (VM restart) leaves the previous picture standing instead of no picture at all."
+},
+{
+"set": "pre",
+"idx": 121,
+"line": 160,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "0214f65fe1e1",
+"present_in_live": true,
+"text": "- Count code-done plus builds finishing inside one review cycle against the review cap before launching a build; reviews running do not clear the column until verdicts land (dashboard Dec 25, 2026 11:28)."
+},
+{
+"set": "pre",
+"idx": 122,
+"line": 161,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "8dfea1f9edfc",
+"present_in_live": true,
+"text": "- (Dec 25, 2026 11:39 process review) The redo-chain cap counts a chain's own shortcut history regardless of job type: INV-U2-RECHECK (type review, redoing itself) ran 4 shortcut rounds into round 5 on the RENDER-U2 path because is_review excluded all review-typed jobs. Only a review OF another job (REV-<base> / reviews naming a different base) is exempt. And an improving throughput verdict reads first_round_right_rate (2/7 this window), fix turnaround (9.2 min) and dailies age (400 min) beside video_per_h (13.0); first-round under 0.5 is never healthy progress."
+},
+{
+"set": "pre",
+"idx": 123,
+"line": 162,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "7e7677133c52",
+"present_in_live": true,
+"text": "- (SYS-REDO-CHAIN-REVIEW-TYPE, Dec 25, 2026) Exemption from the redo-chain cap is structural, not a type label: REV-<base> id, or exact type \"review\" whose `reviews` names only other bases. A `reviews` field naming its own base, a composite type (\"build+review\"), or a non-review type naming another base never exempts (evasion spellings); enumerate type x id x reviews x count x note asserting registration == launch == drift."
+},
+{
+"set": "pre",
+"idx": 124,
+"line": 163,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "e6dd0fff8b40",
+"present_in_live": true,
+"text": "- (SYS-REDO-CHAIN-REVIEW-TYPE-2, Dec 25, 2026) A review-of-another exemption must prove the verdict copy it claims: exact type \"review\" only ([\"review\"]/\"Review\"/\"review+review\" copy nothing), every `reviews` entry well-formed exactly as written ([\"OTHER\",42] drops an entry, [\" OTHER \"] copies onto no job), and every named target exists in the register on a different base (job list threaded into the predicate at registration/launch/drift; reviews=[\"NOPE\"] in a launch edit exempted a capped chain). A REV- job carrying `reviews` is held to the same rule; only REV- with no `reviews` field exempts on the prefix convention."
+},
+{
+"set": "pre",
+"idx": 125,
+"line": 164,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "6ba6498c3d2f",
+"present_in_live": true,
+"text": "- (Dec 25, 2026 13:39 process review) At render admission, rewrite the render job's depends_on to the film-proven gate only (live compare + gate PASS) and move check-code reviews to parallel in the same register edit: RENDER-U2 ran from 13:27 with REV-U2-COMPARE-3 still a dep (started 13:36) and GATE-U2-PRERENDER done with that dep unmet, so the register contradicted the admission rule and every ready/drift read downstream was wrong. U2 focus-to-render 683.5 min vs U1 97."
+},
+{
+"set": "pre",
+"idx": 126,
+"line": 165,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "986a6dcadff3",
+"present_in_live": true,
+"text": "- (Dec 25, 2026 13:39 process review) A trigger-held job carries a structured {job, condition} trigger checked every dashboard, never prose only: OPS-DAILIES-0910 held on a prose trigger while DAILIES recurred 10 runs/520 min with a generic order naming no job. The DAILIES finding names the live preview job, trigger state and ETA."
+},
+{
+"set": "pre",
+"idx": 127,
+"line": 166,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "02ab91277072",
+"present_in_live": true,
+"text": "- (SYS-LANES-NO-CUT, Hadi Dec 25, 2026 14:51) Two lanes, never traded: no ops rule may order the system lane cut, held or reduced because video is slow, and no rule may excuse a short video lane with \"no real video job available\". Slow video = order decomposition of code-only video jobs (review gate respected). roles/test_lanes.py proves it over every verdict x system count x video ready x review column and fails on the old code."
+},
+{
+"set": "pre",
+"idx": 128,
+"line": 167,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "b33e43cdff0a",
+"present_in_live": true,
+"text": "- (H139/H140, Dec 25, 2026) Registering the answer job is part of answering, not bookkeeping after it: an answer given in chat with no job registered reads as work debt on the next dashboard."
+},
+{
+"set": "pre",
+"idx": 129,
+"line": 168,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "c2487aa6b37b",
+"present_in_live": true,
+"text": "- (SYS-ADMIT-RULE, Dec 25, 2026) Proven film never waits on check-code reviews: drift ADMIT fires when the focus unit's gate PASS + compare PASS are bound to the current blend sha256, its render job is open but not running, and the Blender slot has been idle >10 min (clock from proof time / drift-state admit_idle). Order: admit the render, check-code redos alongside. Silent on running render, live Blender, missing/stale proof or hash mismatch. Evidence: proven Unit 2 waited ~1.5 h (12:00-13:26) on GATE-U2-GEN check reviews."
+},
+{
+"set": "pre",
+"idx": 130,
+"line": 169,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "790589038cc2",
+"present_in_live": true,
+"text": "- (Dec 25, 2026 15:39 process review) A metric-honesty lesson in prose changes nothing: throughput verdict read improving while video_per_h fell 9.48->5.51 (-42%) and first-round right-way stayed under 0.5 for the third window (2/7, 1/5, 1/3), system 146.4 job-min/24 done vs 11 video done. Improving never fires when video_per_h falls >20% window-over-window or first-round <0.5 (n>=3), enforced in throughput.judge() with that window as known-bad (SYS-THROUGHPUT-VERDICT-HONEST). MIX recurred 15:29 with 0 system running and no ready system job behind the running pair: keep 2 system jobs ready behind the 2 running, aimed at the top revealed problems."
+},
+{
+"set": "pre",
+"idx": 131,
+"line": 171,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "5794769ce80a",
+"present_in_live": true,
+"text": "- (Dec 25, 2026 16:30) Dailies are logged in dailies.json `items` as {t (epoch), when, what, path}; a delivery logged anywhere else reads as \"nothing watchable\". Estimates for jobs whose heavy steps take cpu.lock include the measured queue (~10-15 min while 3+ suites run), or every such job reads as an overrun."
+},
+{
+"set": "pre",
+"idx": 132,
+"line": 172,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "52842b623d99",
+"present_in_live": true,
+"text": "- A drift finding whose subject job changed status since the auditor ran is rechecked against the live register before it is ordered; freshness of the file is not freshness of the finding (dashboard Dec 25, 2026 16:49)."
+},
+{
+"set": "pre",
+"idx": 133,
+"line": 173,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "7abd56cf42a9",
+"present_in_live": true,
+"text": "- (process review Dec 25, 2026 17:42) U3-DUMP stayed held 71 min after its only dep RENDER-U2 finished (16:15) and focus advanced to U3 (16:31), blocking three scheduled U3 jobs while MIX read 1 video running/none ready and the Blender slot sat idle. Rule: a held job whose deps are all done and whose unit is in focus is released or re-held with a live reason in the same edit; drift STALEHOLD orders it (SYS-STALE-HOLD-RELEASE)."
+},
+{
+"set": "pre",
+"idx": 134,
+"line": 174,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "337b7eddfafd",
+"present_in_live": true,
+"text": "- (process review Dec 25, 2026 17:42) REV-DRAFT-PRESET-4 was marked done with finished_at 22:01, 4h19m in the future, reading as a 302-min overrun and corrupting every windowed metric. Rule: jobsdb refuses started_at/finished_at over 5 min in the future at write time and names pre-existing future stamps in check (SYS-FUTURE-TIMESTAMP-GATE)."
+},
+{
+"set": "pre",
+"idx": 135,
+"line": 175,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "cd0e7bc41ff3",
+"present_in_live": true,
+"text": "- (dashboard Dec 25, 2026 17:50) Headline debt count is the union of ledger DEBT rows and requests with no live job; panels in one picture never disagree on debt."
+},
+{
+"set": "pre",
+"idx": 137,
+"line": 177,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "6883c4d680f9",
+"present_in_live": true,
+"text": "- (Dec 25, 2026 18:00) Score movement is reported against the four measures: U3 scene read + first draft to Hadi with green frozen-edit CI; U3 focus-to-first-draft under Unit 1's 97 min; no third round without rescope; first-round right-way at least 50% for three 2-hour windows."
+},
+{
+"set": "pre",
+"idx": 138,
+"line": 178,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "36e2708ed012",
+"present_in_live": true,
+"text": "- (Ravi, Dec 25, 2026 18:11) Before spawning a review, check the build is code-done in the register; before spawning a class build, write claim_proof.dimensions and set it running in the same edit. A review launched on an unfinished build (REV-U3-DUMP-EXTRAS-2, 17:56) was wasted."
+},
+{
+"set": "pre",
+"idx": 139,
+"line": 181,
+"sec": "Five structural changes (Hadi's yes, Dec 25, 2026 18:32)",
+"sha": "9df81722c290",
+"present_in_live": true,
+"text": "1. Only film checks (what the viewer sees: gate, compare, frame/label/arrow/audio checks on real dumps) may block Blender, renders or drafts. Code-tidiness checks, scanners and ops suites report and file a job; they never block."
+},
+{
+"set": "pre",
+"idx": 140,
+"line": 182,
+"sec": "Five structural changes (Hadi's yes, Dec 25, 2026 18:32)",
+"sha": "9078fe0bff18",
+"present_in_live": true,
+"text": "2. CI runs on a frozen snapshot of the tree; check timeouts start after cpu.lock. Workers' edits can't change a running CI."
+},
+{
+"set": "pre",
+"idx": 141,
+"line": 183,
+"sec": "Five structural changes (Hadi's yes, Dec 25, 2026 18:32)",
+"sha": "b8241b939349",
+"present_in_live": true,
+"text": "3. Remove bad states structurally (make the wrong thing impossible, e.g. retired code non-importable) instead of detecting its spellings."
+},
+{
+"set": "pre",
+"idx": 142,
+"line": 184,
+"sec": "Five structural changes (Hadi's yes, Dec 25, 2026 18:32)",
+"sha": "dd0af34f5769",
+"present_in_live": true,
+"text": "4. Two rejected rounds on one base: Ravi redesigns the job to remove the cause before anything else is registered. Never a third patch round."
+},
+{
+"set": "pre",
+"idx": 143,
+"line": 185,
+"sec": "Five structural changes (Hadi's yes, Dec 25, 2026 18:32)",
+"sha": "9f02ea10f519",
+"present_in_live": true,
+"text": "5. Every builder brief lists the coverage required, derived from the consuming code (fields, spellings, kinds, tracks), plus the reviewer's known-bad probes up front. Measures: Blender busy most of the time; first-try pass >= 80%; Unit 3 focus to first draft faster than Unit 1. A written lesson is not a fix."
+},
+{
+"set": "pre",
+"idx": 144,
+"line": 189,
+"sec": "Responding to role reports the professional way (Hadi, Dec 25, 2026 19:31)",
+"sha": "1b223dd7d80b",
+"present_in_live": true,
+"text": "Model: SRE/on-call alert handling (Google SRE book, \"Monitoring Distributed Systems\" and incident/postmortem chapters): every alert is triaged, verified, owned, closed with evidence, and a noisy or wrong alert is a defect in the monitor that gets fixed. Every \"RAVI \u2192 <PREFIX>:\" reply has five parts, one line each per finding:"
+},
+{
+"set": "pre",
+"idx": 145,
+"line": 191,
+"sec": "Responding to role reports the professional way (Hadi, Dec 25, 2026 19:31)",
+"sha": "89cfdb2de129",
+"present_in_live": true,
+"text": "1. VERIFIED: true / false alarm / cannot tell yet, with the evidence I checked myself (not the report's word)."
+},
+{
+"set": "pre",
+"idx": 146,
+"line": 192,
+"sec": "Responding to role reports the professional way (Hadi, Dec 25, 2026 19:31)",
+"sha": "b54e9f48eacb",
+"present_in_live": true,
+"text": "2. CAUSE: why it happened; for a recurring finding the root cause, not the instance."
+},
+{
+"set": "pre",
+"idx": 147,
+"line": 193,
+"sec": "Responding to role reports the professional way (Hadi, Dec 25, 2026 19:31)",
+"sha": "06eaf78ef55f",
+"present_in_live": true,
+"text": "3. ACTION: owner + exact change. \"Done\" only when the result is visible (file, register state, frame); a launched worker is \"in progress, done when \u2026\"."
+},
+{
+"set": "pre",
+"idx": 148,
+"line": 194,
+"sec": "Responding to role reports the professional way (Hadi, Dec 25, 2026 19:31)",
+"sha": "15a9f8e450ad",
+"present_in_live": true,
+"text": "4. MONITOR HEALTH: if the finding was false, stale or mis-aimed, a job to fix the watcher (false alarms breed alarm fatigue)."
+},
+{
+"set": "pre",
+"idx": 149,
+"line": 195,
+"sec": "Responding to role reports the professional way (Hadi, Dec 25, 2026 19:31)",
+"sha": "2b733b00b662",
+"present_in_live": true,
+"text": "5. TREND: how many times this finding/false alarm has appeared; always-empty or always-same reports get investigated. Never fill in data just to make a finding go quiet (that is silencing the signal); fix what produces the bad state."
+},
+{
+"set": "pre",
+"idx": 150,
+"line": 197,
+"sec": "Responding to role reports the professional way (Hadi, Dec 25, 2026 19:31)",
+"sha": "9ec6cf56efab",
+"present_in_live": true,
+"text": "- (process review Dec 25, 2026 19:39) Register timestamps split spellings and impossible orders while the future-stamp gate sat scheduled 2 h: 4/6 running jobs started-only, two finished-before-started (-0.9/-0.4 min), SYS-CI-SNAPSHOT-2 finished_at next-day 00:27. Rule: jobsdb normalises started/finished to started_at/finished_at on write and refuses disagreeing pairs and finished<started by name (SYS-TIMESTAMP-ORDER-GATE)."
+},
+{
+"set": "pre",
+"idx": 153,
+"line": 202,
+"sec": "Measuring from the register (REV-SYS-U1-VS-U3-TIMELINE, Dec 25, 2026)",
+"sha": "fa234daf159e",
+"present_in_live": true,
+"text": "A measurement report Hadi will hear numbers from states, in the report: the exact window per unit (focus\u2192render-start is not focus\u2192first-watchable; job counts must say which), the snapshot time the data was actually read, and the classification rule with the job list or a script that reproduces it. Hand-classifying \"process vs film\" without the rule made the Unit 3 headline (59% of jobs, 48% of worker-minutes) unreproducible: counting only kind=system gives 45%/42%, system+reviews-of-system+ops 48%/43%, and a broader gate/check count 67%/65% \u2014 the conclusion held under every rule, the exact headline did not. Before code-done, the measurer runs the narrowest defensible classification beside their own and reports the range when they differ. Worker-minutes from finish\u2212start include queue/wait time; say so. A busy-share asserted from session memory (Blender \u224850 min) is labelled an estimate with its sessions listed, never presented as register-measured. Count bad stamps in the window you measured (8 finish\u2264start/future in Unit 3's window, not \"three records\"), and check dailies.json for earlier watchable items before naming a first-watchable time (Unit 1 proof sheet 01:35 precedes the 02:06 preview)."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 11,
+"sec": "Right way (professional method)",
+"sha": "bf30ecde2d1a",
+"text": "- Method: SRE operations plus Theory of Constraints/Kanban flow management. Monitor symptoms the user would feel (watchable film reaching Hadi, the Blender slot busy), make every alert actionable and verified before it is acted on, treat a noisy or stale alert as a fault of the monitor, write blameless root-cause notes with preventive actions, and cap toil (Google SRE: postmortem culture, https://sre.google/sre-book/postmortem-culture/ ; toil and monitoring summary, https://synchronium.github.io/software-architecture-wiki/sources/site-reliability-engineering.html ; actionable alerting, https://yingjie.dev/en/reading/google-sre and https://orofold.com/en/notes/monitoring-and-alerts-small-product/ ). Flow: name the one constraint, exploit and subordinate to it, cap work in progress per stage, and do not let an old rule become the constraint (https://en.wikipedia.org/wiki/Theory_of_Constraints ; https://sqrbok.github.io/content/organization/03-process/06-theory-of-constraints.html )."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 12,
+"sec": "Right way (professional method)",
+"sha": "72bf756fdd55",
+"text": "- Forbidden shortcuts: counting workers or jobs as output; an order closed by a message instead of visible proof; filling a field to make a finding go quiet; a bigger estimate instead of a measured cause; silent \"nothing found\" runs; a dashboard check proven only on copied inputs; a new gate in front of the film inside a unit; changing a dashboard part or delivery Hadi uses without his yes."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 13,
+"sec": "Right way (professional method)",
+"sha": "72c012792954",
+"text": "- Film-wide method rules (fix flow, research both sides, pre-render audit, no \"unsure\") live in `../section_zero_standards/SKILL.md` \"Right way method\"; the RENDER POLICY lives there too. This skill is the one home for register (jobs.json) and dashboard rules."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 20,
+"sec": "Lessons",
+"sha": "e3069da23e58",
+"text": "- Render policy (Hadi, Dec 25, 2026 15:29 and 16:31, H145/H147): text home is the RENDER POLICY line in `../section_zero_standards/SKILL.md`. Register side (ops home): every render job, per-chunk drafts included, declares render_kind draft|final, and that key alone marks a render job (drift_check._is_render_job is the one identity read by ADMIT, RENDERDEPS, CONSTRAINT, the wrangler and FINALPOLICY; a misspelled render_kind is named, never skipped; SYS-DRAFT-POLICY-2/-3). Chunk job ids follow draft/CHUNKS.json, e.g. DRAFT-U3-C1. A queued final is status held + final_queue true + hold reason; a final for an unlocked unit is a drift finding (ops/render_policy.py, FINALPOLICY). Unit 2's 13:26 final kept pass A only; pass B frames are kept for its final."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 60,
+"sec": "Lessons",
+"sha": "43abb023ed83",
+"text": "- Minimum three workers needs a ready queue behind them; a count met at launch fails when the short jobs finish (Dec 23, 2026 dashboard). (Minimum three applies only when at least three independent focus jobs exist: Hadi's yes, Dec 25, 2026 01:55, below.)"
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 75,
+"sec": "Lessons",
+"sha": "a495e98d2578",
+"text": "- cpu.lock rule (SYS-CPULOCK-BRIEF-SKILLS, Dec 25, 2026): one home is `../worker_build/SKILL.md` \"Heavy steps\" (heavy non-Blender steps through render-slot/cpulock; reads, jobsdb calls and short probes never take it; Blender takes blender.lock only). Ops judges contention against that rule."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 76,
+"sec": "Lessons",
+"sha": "1b55938d0b14",
+"text": "- Dec 25, 2026 (SKILLS-RIGHT-WAY-AUDIT): the render policy and four method rules copied here became pointers (render text and method rules -> standards, cpu.lock -> worker_build); the register half of the render policy stays here as its one home; \"unsure\" removed from the method-quality count (00:11 rule); the minimum-three and third-round lessons now name the newer rules that tightened them."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 107,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "626ec0549923",
+"text": "- Method quality (Hadi, Dec 24, 2026 23:24; \"unsure\" removed by Hadi Dec 25, 2026 00:11): every dashboard shows counts of jobs done the right (professional, cited) way vs shortcut/wrong (redo open) vs not yet reviewed, from `method_verdict` in jobs.json; an \"unsure\" verdict counts as unreviewed. Unreviewed is never counted as right."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 109,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "b0466c8ac3c6",
+"text": "- Fix flow (23:26), research on both sides (23:31), pre-render method audit (23:47) and no \"unsure\" verdict (00:11): full text in section_zero_standards \"Right way method\". Ops side: each is a register state the dashboard reads (method_source on builds, method_verdict on reviews, the audit job before a unit's final render)."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 151,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "a0d3e8e140ea",
+"text": "- (Dec 25, 2026 05:39 process review) The third shortcut verdict on one job-id base stops the redo chain: re-scope the claim enumeration and get Ravi's decision before round 4 (WIP-STAGES-LIVE reached 6, U2-DUMP-ACCEPT 5, rework 31 in one window). Entry gates alone do not stop chains; the chain length itself is the signal. (Tightened by Hadi's yes 18:32, change 4 below: redesign after TWO rejected rounds; never a third patch round.)"
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 179,
+"sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+"sha": "095b65d947d4",
+"text": "- (Dec 25, 2026 18:00, H153 + REV-PRO-SCORECARD-2) A third review round on one base means Ravi rescopes the job in the register before registering it; no round 4 without that recorded decision. Stop polishing a check once it is proven. (Tightened by change 4 below, 18:32: the redesign comes after two rejected rounds.)"
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 201,
+"sec": "Responding to role reports the professional way (Hadi, Dec 25, 2026 19:31)",
+"sha": "ede62df5fda0",
+"text": "- (SYS-CPULOCK-MIGRATE-CALLERS, Dec 25 2026 21:0x; lock rule home: worker_build \"Heavy steps\") Ops-only note: cron/hook bodies still naming raw `flock ...cpu.lock` (clerk, dashboard, process-reviewer crons; ops/roles/process-reviewer.md) need Hadi's exact yes to edit; listed, not edited."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 205,
+"sec": "Measuring from the register (REV-SYS-U1-VS-U3-TIMELINE, Dec 25, 2026)",
+"sha": "e174763e8521",
+"text": "- (process review Dec 25, 2026 21:40) A chunk draft job depends only on that chunk's own inputs; whole-unit audit/joined-audio deps on DAILY-U3-C1 kept Blender idle a full 2 h window with DAILIES recurring an 11th time. Chunking in prose with an all-or-nothing depends_on chain is not chunking."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 206,
+"sec": "Measuring from the register (REV-SYS-U1-VS-U3-TIMELINE, Dec 25, 2026)",
+"sha": "32b92d0196ba",
+"text": "- (process review Dec 25, 2026 21:40) Register the review entry in the same batch that marks a job code-done (U3-SCREEN-FLOORS, SYS-CPULOCK-MIGRATE-CALLERS sat code-done with no review naming them); jobsdb refuses code-done without review coverage (SYS-CODEDONE-REVIEW-ENTRY), never as a Blender/draft gate."
+}
+]

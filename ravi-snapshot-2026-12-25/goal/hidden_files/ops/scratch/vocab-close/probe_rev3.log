@@ -1,0 +1,32 @@
+baseline test_drift render-deps table fails: 0
+render_id_prefix_match           CAUGHT 798   differs on 990 cells e.g. {'id': 'RENDER-U3-FOO', 'type': 'build', 'status': 'scheduled'} real=neither mut=render
+gate_id_prefix_match             CAUGHT 402   differs on 450 cells e.g. {'id': 'GATE-U3-GEN-X', 'type': 'build', 'status': 'scheduled'} real=neither mut=film_gate
+render_id_substring              CAUGHT 1165  differs on 1980 cells e.g. {'id': 'RENDER-U3-FOO', 'type': 'build', 'status': 'scheduled'} real=neither mut=render
+gate_id_substring                CAUGHT 608   differs on 900 cells e.g. {'id': 'GATE-U3-GEN-X', 'type': 'build', 'status': 'scheduled'} real=neither mut=film_gate
+render_id_RENDER-anyword         CAUGHT 417   equivalent-on-valueset
+render_id_any_prefix_U-RENDER    CAUGHT 61    differs on 495 cells e.g. {'id': 'XU3-RENDER', 'type': 'build', 'status': 'scheduled'} real=neither mut=render
+render_id_suffix_any             CAUGHT 355   differs on 990 cells e.g. {'id': 'RENDER-U3-FOO', 'type': 'build', 'status': 'scheduled'} real=neither mut=render
+gate_id_unit_digits_opt          CAUGHT 20    differs on 150 cells e.g. {'id': 'GATE-U-GEN', 'type': 'build', 'status': 'scheduled'} real=neither mut=film_gate
+gate_id_suffix_anyword           CAUGHT 284   differs on 150 cells e.g. {'id': 'GATE-U3-DRAFT', 'type': 'build', 'status': 'scheduled'} real=neither mut=film_gate
+gate_id_GATE-anything-U          CAUGHT 32    equivalent-on-valueset
+gate_marker_substring            CAUGHT 81    differs on 510 cells e.g. {'id': 'GATE-U3-GEN-X', 'type': 'build', 'status': 'scheduled', 'admission_role': 'film_gate_maybe'} real=neither mut=film_gate
+gate_marker_dash_norm            CAUGHT 121   differs on 510 cells e.g. {'id': 'GATE-U3-GEN-X', 'type': 'build', 'status': 'scheduled', 'admission_role': 'film-gate'} real=neither mut=film_gate
+gate_marker_startswith_film      CAUGHT 203   differs on 1020 cells e.g. {'id': 'GATE-U3-GEN-X', 'type': 'build', 'status': 'scheduled', 'admission_role': 'film-gate'} real=neither mut=film_gate
+gate_marker_any_truthy           CAUGHT 364   differs on 2040 cells e.g. {'id': 'GATE-U3-GEN-X', 'type': 'build', 'status': 'scheduled', 'admission_role': 'film-gate'} real=neither mut=film_gate
+render_marker_startswith         CAUGHT 354   differs on 1035 cells e.g. {'id': 'GATE-U3-GEN', 'type': 'build', 'status': 'scheduled', 'admission_role': 'render-later'} real=film_gate mut=render
+render_marker_substring          CAUGHT 705   differs on 2070 cells e.g. {'id': 'GATE-U3-GEN', 'type': 'build', 'status': 'scheduled', 'admission_role': 'render-later'} real=film_gate mut=render
+render_key_any_render_key        CAUGHT 28    differs on 3795 cells e.g. {'id': 'GATE-U3-GEN', 'type': 'build', 'status': 'scheduled', 'render_note': 'x'} real=film_gate mut=render
+render_key_case_insens           CAUGHT 3     differs on 3795 cells e.g. {'id': 'GATE-U3-GEN', 'type': 'build', 'status': 'scheduled', 'Render_Kind': 'x'} real=film_gate mut=render
+gate_empty_type_ok               CAUGHT 1518  differs on 648 cells e.g. {'id': 'GATE-U3-GEN', 'type': '', 'status': 'scheduled'} real=neither mut=film_gate
+gate_type_ignored                CAUGHT 3501  differs on 1512 cells e.g. {'id': 'GATE-U3-GEN', 'type': 'banana', 'status': 'scheduled'} real=neither mut=film_gate
+gate_known_minus_review_check    CAUGHT 1547  differs on 432 cells e.g. {'id': 'GATE-U3-GEN', 'type': 'banana', 'status': 'scheduled'} real=neither mut=film_gate
+tokens_list_nonstr_str           MISSED       equivalent-on-valueset
+tokens_non_list_any_str          MISSED       equivalent-on-valueset
+known_add_test                   CAUGHT 109   differs on 216 cells e.g. {'id': 'GATE-U3-GEN', 'type': 'test', 'status': 'scheduled'} real=neither mut=film_gate
+known_add_preview_draft          CAUGHT 109   differs on 216 cells e.g. {'id': 'GATE-U3-GEN', 'type': 'draft', 'status': 'scheduled'} real=neither mut=film_gate
+review_REV_without_dash          CAUGHT 30    differs on 30 cells e.g. {'id': 'REVGATE-U3-GEN', 'type': 'build', 'status': 'scheduled', 'admission_role': 'film_gate'} real=film_gate mut=neither
+review_only_first_token_sorted   CAUGHT 435   differs on 432 cells e.g. {'id': 'GATE-U3-GEN', 'type': 'build+review', 'status': 'scheduled'} real=neither mut=film_gate
+review_type_only_no_prefix       CAUGHT 123   differs on 15 cells e.g. {'id': 'REV-GATE-U3-GEN', 'type': 'build', 'status': 'scheduled', 'admission_role': 'film_gate'} real=neither mut=film_gate
+gate_id_no_upper                 CAUGHT 8     differs on 150 cells e.g. {'id': 'gate-u3-gen', 'type': 'build', 'status': 'scheduled'} real=film_gate mut=neither
+gate_id_nonstr_id                CAUGHT 8     differs on 150 cells e.g. {'id': 'GATE_U3_GEN', 'type': 'build', 'status': 'scheduled'} real=neither mut=film_gate
+HOLES (missed and not equivalent): none

@@ -1,0 +1,828 @@
+[
+{
+"set": "pre",
+"idx": 0,
+"line": 3,
+"sec": "Section Zero Unit Upgrade",
+"sha": "c8b5d3ae9ab5",
+"present_in_live": true,
+"text": "The full process for taking one unit of Section Zero / \"Direction\" to a locked version (Unit 1 pattern, Dec 22, 2026; scene-from-code since Dec 25). Use it for every unit. Read [Blender Film Atomic Changes](../blender_film_atomic_changes/SKILL.md) beside it for timing and partial renders."
+},
+{
+"set": "pre",
+"idx": 1,
+"line": 5,
+"sec": "Section Zero Unit Upgrade",
+"sha": "4c8bce6bfe54",
+"present_in_live": true,
+"text": "**Builders: read \"Checks by job type\" below before you write code.** It lists, for your job, the checks your output must pass, what each means on screen, the command you run yourself before code-done, and the known-bads it must catch. Reviewers judge you against exactly these lines; nothing in it should surprise you at review."
+},
+{
+"set": "pre",
+"idx": 2,
+"line": 9,
+"sec": "Before starting a unit",
+"sha": "4ddc4910d560",
+"present_in_live": true,
+"text": "- Read `~/memory/topics/section-zero.md`, the repo's `section-zero/blender/AGENTS.md` and `production.json`. Current cut, locks and branch names live there, not here."
+},
+{
+"set": "pre",
+"idx": 3,
+"line": 10,
+"sec": "Before starting a unit",
+"sha": "1825412cdd9f",
+"present_in_live": true,
+"text": "- Work on copies. Never edit Drive originals, another builder's branch, or a source blend you dump (never save it)."
+},
+{
+"set": "pre",
+"idx": 4,
+"line": 14,
+"sec": "Rules that apply to EVERY unit (Hadi's)",
+"sha": "11db7f9e7812",
+"present_in_live": true,
+"text": "Film-wide standards (labels, arrows, grids, world-space placement, motion, pauses, music, exits) live in `../section_zero_standards/SKILL.md`. Read it before every unit; Hadi never repeats them."
+},
+{
+"set": "pre",
+"idx": 5,
+"line": 16,
+"sec": "Rules that apply to EVERY unit (Hadi's)",
+"sha": "ea73ed28bcab",
+"present_in_live": true,
+"text": "1. **Narration is locked word for word.** Pause changes move whole voice takes; only silence goes between takes."
+},
+{
+"set": "pre",
+"idx": 6,
+"line": 17,
+"sec": "Rules that apply to EVERY unit (Hadi's)",
+"sha": "63c4921b146e",
+"present_in_live": true,
+"text": "2. **Music: one continuous run per unit.** No cuts, loops, repeated beats, stretches or crossfades inside a unit; only volume changes. Seamless joins between units. Sound effects are separate sounds, never inside the music. Prove continuity sample-exact against the source, not by cross-correlation."
+},
+{
+"set": "pre",
+"idx": 7,
+"line": 18,
+"sec": "Rules that apply to EVERY unit (Hadi's)",
+"sha": "c664729686e8",
+"present_in_live": true,
+"text": "3. **Motion grammar.** Physical origins that make sense (words out of the book; not every number out of the CRT). True ballistic arcs (~16 frames, apex above start and landing), grow from a ~3% dot to 100% at the apex, keep the bounces. Check arcs in camera space."
+},
+{
+"set": "pre",
+"idx": 8,
+"line": 19,
+"sec": "Rules that apply to EVERY unit (Hadi's)",
+"sha": "18ab80cfe16d",
+"present_in_live": true,
+"text": "4. **Pauses use researched values by type** (sentence 0.7\u20130.95 s, idea/section 1.1\u20131.5 s, rhetorical question ~1.6 s), never above the upper bound. Sources: `unit1-ravi-v4/pause-research.md`."
+},
+{
+"set": "pre",
+"idx": 9,
+"line": 20,
+"sec": "Rules that apply to EVERY unit (Hadi's)",
+"sha": "f8b34dc9222a",
+"present_in_live": true,
+"text": "5. **The LANGUAGE MODELS sign never leaves** later workshop shots. Workshop from linked `kit/workshop_set.blend`; a unit that shows the dictionary links `kit/assets/dictionary.blend` itself."
+},
+{
+"set": "pre",
+"idx": 10,
+"line": 21,
+"sec": "Rules that apply to EVERY unit (Hadi's)",
+"sha": "9488f49fd6fa",
+"present_in_live": true,
+"text": "6. **Phone first.** Text reads on a phone. No sound effects except the camera shutter at photo moments."
+},
+{
+"set": "pre",
+"idx": 11,
+"line": 22,
+"sec": "Rules that apply to EVERY unit (Hadi's)",
+"sha": "e1dc98504954",
+"present_in_live": true,
+"text": "7. **Small, quality-raising changes only.** Style calls are Hadi's; list them. His verdict locks a unit, only after he has watched it."
+},
+{
+"set": "pre",
+"idx": 12,
+"line": 23,
+"sec": "Rules that apply to EVERY unit (Hadi's)",
+"sha": "3f6185627f16",
+"present_in_live": true,
+"text": "8. **Decide objectively at the right level**: video-agnostic choices identical film-wide; environment look identical within the environment; exits per asset per unit, same asset type never exits differently nearby."
+},
+{
+"set": "pre",
+"idx": 13,
+"line": 24,
+"sec": "Rules that apply to EVERY unit (Hadi's)",
+"sha": "581a2a20eea4",
+"present_in_live": true,
+"text": "9. **One production method, shared kit.** Every video-agnostic part is made the same professional way in every unit, through `~/workspace/projects/section-zero-blender/kit/` (build_unit, arrow_layer, motion, fades, audio, encode, render preset...). Shared assets are linked library .blend files, never appended copies. Never write a second copy of kit logic."
+},
+{
+"set": "pre",
+"idx": 15,
+"line": 26,
+"sec": "Rules that apply to EVERY unit (Hadi's)",
+"sha": "3746f2e09984",
+"present_in_live": true,
+"text": "11. **Chunks, for building too** (Hadi, Dec 25 21:03). A unit build is never all-or-nothing: the earliest chunk builds and drafts as soon as its own in-range inputs pass (`--range A-B`). A gap that only matters to a later chunk never holds an earlier one."
+},
+{
+"set": "pre",
+"idx": 17,
+"line": 31,
+"sec": "The process, step by step",
+"sha": "a00b45dbccca",
+"present_in_live": true,
+"text": "1. **Dump** the source blend every frame (evaluated), accept it in plain Python."
+},
+{
+"set": "pre",
+"idx": 18,
+"line": 32,
+"sec": "The process, step by step",
+"sha": "0705a533bee5",
+"present_in_live": true,
+"text": "2. **Inventory + method audit** from the dump: every visual item and animation, how it is built, pacing/density vs narration (events per 10 s, longest still, busiest overlap, emphasis within ~0.5 s of the word), verdict per row against professional practice."
+},
+{
+"set": "pre",
+"idx": 19,
+"line": 33,
+"sec": "The process, step by step",
+"sha": "d76ff885d786",
+"present_in_live": true,
+"text": "3. **Hadi's direction** on taste calls (full-context questions), after he has watched drafts."
+},
+{
+"set": "pre",
+"idx": 20,
+"line": 34,
+"sec": "The process, step by step",
+"sha": "8479c78595da",
+"present_in_live": true,
+"text": "4. **Spec fill** (values read from the dump), plus the fills that need their own derivation: camera rig, hub height, boats map / story tables, props library, label rescale."
+},
+{
+"set": "pre",
+"idx": 21,
+"line": 35,
+"sec": "The process, step by step",
+"sha": "1e1c7bdcc2a3",
+"present_in_live": true,
+"text": "5. **Merge** reviewed fills into `spec/*.json`."
+},
+{
+"set": "pre",
+"idx": 22,
+"line": 36,
+"sec": "The process, step by step",
+"sha": "ea04759410df",
+"present_in_live": true,
+"text": "6. **GEN build** through `kit/build_unit.py`, chunk by chunk."
+},
+{
+"set": "pre",
+"idx": 23,
+"line": 37,
+"sec": "The process, step by step",
+"sha": "4358d4927a6e",
+"present_in_live": true,
+"text": "7. **Every-frame compare** GEN vs the source dump, with declared intended differences."
+},
+{
+"set": "pre",
+"idx": 24,
+"line": 38,
+"sec": "The process, step by step",
+"sha": "4f769a95d3f4",
+"present_in_live": true,
+"text": "8. **Draft chunk** (render policy below), full-size still per chunk, joined film from Unit 1."
+},
+{
+"set": "pre",
+"idx": 25,
+"line": 39,
+"sec": "The process, step by step",
+"sha": "d996090fc59d",
+"present_in_live": true,
+"text": "9. **Objective QA**: spelling vs transcript, \u00b11 frame sync, safe areas, clipping, flicker, black/duplicate frames, phone legibility, loudness (~\u221214.5 LUFS, TP \u2264 \u22121 dBTP), clicks at joins, music across joins."
+},
+{
+"set": "pre",
+"idx": 26,
+"line": 40,
+"sec": "The process, step by step",
+"sha": "e0ce6dc2eceb",
+"present_in_live": true,
+"text": "10. **Lock** after Hadi watches; final render waits in the final queue."
+},
+{
+"set": "pre",
+"idx": 27,
+"line": 41,
+"sec": "The process, step by step",
+"sha": "a8fa855bea41",
+"present_in_live": true,
+"text": "11. **Publish**: text to a new branch stacked on the cut branch as a draft PR; binaries to a Drive cut folder under the project root with SHA-256 in the repo handoff. Read both back."
+},
+{
+"set": "pre",
+"idx": 28,
+"line": 45,
+"sec": "Checks by job type",
+"sha": "116cd3c22ea8",
+"present_in_live": true,
+"text": "General rules that apply to every job type are in `../worker_build/SKILL.md` \"Rules reviewers keep finding\". The lines below are the job-specific ones. All commands run from `~/workspace/projects/section-zero-blender/`; heavy non-Blender steps through `render-slot/cpulock --job <JOB_ID> -- nice -n 15 <cmd>`, Blender sessions take `render-slot/blender.lock` only."
+},
+{
+"set": "pre",
+"idx": 29,
+"line": 47,
+"sec": "Checks by job type",
+"sha": "e792717a35cf",
+"present_in_live": true,
+"text": "**The dry-run rule (every job whose output the builder reads: spec fill, merge, camera rig, hub, boats map, assets/props library, arrow layer, any kit layer).** You are code-done only when `python3 kit/dryrun_build.py <spec-dir> --range <A-B>` passes for the earliest chunk your output feeds (Unit 3: C1 = `--range 1-842`), run by you. If your output is not merged yet, copy `<unit>-build/spec/` to a temp dir, overlay your fill there, and dry-run the copy. Report every in-range failure, owned or not. Why: on Dec 25 the C1 dry run found 13 builder-read gaps no review had caught (camera key spacing below sparse_keys' 0.01 gap, markers as 3-tuples, `rigid_movers` `[]` vs `{}`, anim/hide rows on objects no library holds, a faded group linked unoverridable); see `unit3-build/C1-INPUTS.md`."
+},
+{
+"set": "pre",
+"idx": 30,
+"line": 50,
+"sec": "Dump (`run_<unit>_dump.sh`)",
+"sha": "5fb128c8eb60",
+"present_in_live": true,
+"text": "- Checks: `unit2-build/check_dump.py <dumpdir> <tag> --frames N --sha <SHA> --inv <dump.json>` PASS; extras agreement gate; source SHA unchanged after the session."
+},
+{
+"set": "pre",
+"idx": 31,
+"line": 51,
+"sec": "Dump (`run_<unit>_dump.sh`)",
+"sha": "abd639faae22",
+"present_in_live": true,
+"text": "- On screen: the reference everything is compared to; a wrong dump makes every later PASS wrong."
+},
+{
+"set": "pre",
+"idx": 32,
+"line": 52,
+"sec": "Dump (`run_<unit>_dump.sh`)",
+"sha": "5a3a5eeff2b8",
+"present_in_live": true,
+"text": "- Right way: evaluated every frame (not keys), presence + world matrix + colour channels; drivers, NLA, compositor and every enabled view layer accounted for; timeouts at 2\u00d7 measured work."
+},
+{
+"set": "pre",
+"idx": 33,
+"line": 53,
+"sec": "Dump (`run_<unit>_dump.sh`)",
+"sha": "00b0de330a70",
+"present_in_live": true,
+"text": "- Known-bads: a disagreement you cannot explain (e.g. B002 leaf bbox) is reported as a named finding with an owner job, never dropped."
+},
+{
+"set": "pre",
+"idx": 34,
+"line": 56,
+"sec": "Spec fill (`extract_spec_<unit>.py`)",
+"sha": "f8b2704b4f75",
+"present_in_live": true,
+"text": "- Checks: `unit3-build/spec/check_skeleton.py` PASS on the filled spec; reconciliation (`proof/spec_fill_reconcile.py`): every TODO marker filled or owned by a named job, channel accounting exact; the dry-run rule above."
+},
+{
+"set": "pre",
+"idx": 35,
+"line": 57,
+"sec": "Spec fill (`extract_spec_<unit>.py`)",
+"sha": "bd49c631d6d4",
+"present_in_live": true,
+"text": "- On screen: wrong values = the picture differs from what Hadi approved (Dec 25: fade opacity off up to 0.091 at f126\u2013146; galleon leader anchored to a dead-era pin at scale 1e-5)."
+},
+{
+"set": "pre",
+"idx": 36,
+"line": 58,
+"sec": "Spec fill (`extract_spec_<unit>.py`)",
+"sha": "c84af17b8077",
+"present_in_live": true,
+"text": "- Right way: **every derived value is read from the dump field it claims, handles included** (Crossfade keys' real handles, not re-fit invented ones). Anchors/parents chosen by same-era *visible* objects (presence + world scale), never nearest-name or hard-coded names. A pinned value is checked against the authoritative source it claims (clean-music bed, not the old Cut 16 score with the shutter baked in). Hand-measured frames are keyed to their footage (file + frame count + SHA)."
+},
+{
+"set": "pre",
+"idx": 37,
+"line": 59,
+"sec": "Spec fill (`extract_spec_<unit>.py`)",
+"sha": "06cc62f25a9a",
+"present_in_live": true,
+"text": "- Known-bads you must catch yourself: a value synthesised instead of read; an anchor at scale < 1e-3 on its drawn frames; a pin to a superseded file; a literal frame inside a hold copied from notes. Regenerating the spec must not silently overwrite another job's fill outside the owned TODO paths (Dec 25: the fill rerun reset the faded `B021 | paper` group's animated declaration; merge had to re-add it) \u2014 preserve owner fills or name the overwrite for merge. Dump spellings are not builder spellings (keys-v6 handle type `ALIGN` vs Blender `ALIGNED`): normalise at extraction or name the rows merge drops."
+},
+{
+"set": "pre",
+"idx": 38,
+"line": 62,
+"sec": "Camera rig (`fit_cam_rig_<unit>.py`, `check_cam_rig_<unit>.py`)",
+"sha": "26c78d2f5a1f",
+"present_in_live": true,
+"text": "- Checks: worst projected error \u2264 0.05 px every frame; screen drift 0 px on every frame of every hold (check all frames, not start/mid/end); keys pass `kit/sparse_keys.validate_keys` (key x gap > 0.01, scale the domain if not); the dry-run rule."
+},
+{
+"set": "pre",
+"idx": 39,
+"line": 63,
+"sec": "Camera rig (`fit_cam_rig_<unit>.py`, `check_cam_rig_<unit>.py`)",
+"sha": "9860284933a3",
+"present_in_live": true,
+"text": "- On screen: origin drifting during a \"still\" shot (screenshot #25); camera wobble."
+},
+{
+"set": "pre",
+"idx": 40,
+"line": 64,
+"sec": "Camera rig (`fit_cam_rig_<unit>.py`, `check_cam_rig_<unit>.py`)",
+"sha": "3f910227316f",
+"present_in_live": true,
+"text": "- Right way: Unit 2 rig pattern (Bezier rails by arc length, one dolly property with hermite keys, aim remap, Damped Track); number of moves taken from the dump, not assumed."
+},
+{
+"set": "pre",
+"idx": 41,
+"line": 65,
+"sec": "Camera rig (`fit_cam_rig_<unit>.py`, `check_cam_rig_<unit>.py`)",
+"sha": "46ddb3ab21c4",
+"present_in_live": true,
+"text": "- Known-bads: dolly key one frame late, rail moved across the path (not along it \u2014 along a straight rail is an equivalent), linear keys, Track To pole, wrong lens, hold creep. Copy into `spec/camera.json` only the keys the builder reads."
+},
+{
+"set": "pre",
+"idx": 42,
+"line": 68,
+"sec": "Hub height / common planes (`hub_height.py`)",
+"sha": "c5f0a59fd3f2",
+"present_in_live": true,
+"text": "- Checks: `unit3-build/test_hub_height.py` ALL PASS; hub equality (axis z == hub z) over **every member of the plane for the plane's whole drawn life**."
+},
+{
+"set": "pre",
+"idx": 43,
+"line": 69,
+"sec": "Hub height / common planes (`hub_height.py`)",
+"sha": "5c028f2e8e02",
+"present_in_live": true,
+"text": "- On screen: an axis or grid floating above or sunk into the tray (screenshots #5, #17, #24)."
+},
+{
+"set": "pre",
+"idx": 44,
+"line": 70,
+"sec": "Hub height / common planes (`hub_height.py`)",
+"sha": "f461dd7d16db",
+"present_in_live": true,
+"text": "- Right way: surface height from the surface's own geometry (mesh + matrix), never from an object resting on it; plane members enumerated from origin/parent + drawn frames, not \"objects touching the hub point\"; per-item remainder carried as a declared field (clearance), never a loosened tolerance."
+},
+{
+"set": "pre",
+"idx": 45,
+"line": 71,
+"sec": "Hub height / common planes (`hub_height.py`)",
+"sha": "f8588c98c083",
+"present_in_live": true,
+"text": "- Known-bads: history axis at its own seat; thicker rod at hub; floated axis that clearance equality alone passes."
+},
+{
+"set": "pre",
+"idx": 46,
+"line": 74,
+"sec": "Story tables / boats map (`boats_map_fill.py`)",
+"sha": "319ed56e0b06",
+"present_in_live": true,
+"text": "- Checks: rows validate (schema exact, story-equal pairs equal, lengths single-sourced from `spec/arrows.json`); real consumer `kit/arrow_layer.plan_arrows` accepts them; evaluated dump at settled frames agrees (angle, radius); the dry-run rule."
+},
+{
+"set": "pre",
+"idx": 47,
+"line": 75,
+"sec": "Story tables / boats map (`boats_map_fill.py`)",
+"sha": "2bb55cc80310",
+"present_in_live": true,
+"text": "- Right way: parse the claimed source independently (AST, never import Blender code); state which side (fill validate vs consumer) owns each refusal, since the consumer ignores extra keys and accepts any angle."
+},
+{
+"set": "pre",
+"idx": 48,
+"line": 76,
+"sec": "Story tables / boats map (`boats_map_fill.py`)",
+"sha": "e9977279ee9e",
+"present_in_live": true,
+"text": "- Known-bads: swapped pair, +360\u00b0, length = story radius, photo row, TODO string, NaN, bool, duplicate, missing boat."
+},
+{
+"set": "pre",
+"idx": 49,
+"line": 79,
+"sec": "Assets / props library (`extract_<unit>_props.py`, `check_<unit>_assets.py`)",
+"sha": "74fd9f76a83d",
+"present_in_live": true,
+"text": "- Checks: census exact (objects, materials, collections, fonts resolve, only declared libraries linked, compared by stored path not basename); link smoke asserts (not prints) counts; arrow-layer material preflight against the library; the dry-run rule."
+},
+{
+"set": "pre",
+"idx": 50,
+"line": 80,
+"sec": "Assets / props library (`extract_<unit>_props.py`, `check_<unit>_assets.py`)",
+"sha": "ac8a381bf706",
+"present_in_live": true,
+"text": "- On screen: a missing material pops or renders grey; a fade that pops because a linked group is not overridable/fade-prepared."
+},
+{
+"set": "pre",
+"idx": 51,
+"line": 81,
+"sec": "Assets / props library (`extract_<unit>_props.py`, `check_<unit>_assets.py`)",
+"sha": "49e871ecd95c",
+"present_in_live": true,
+"text": "- Right way: **enumerate consumers from spec + builder code** (layout, anim, look, fades, leaders, hide owners, arrow materials) and account for every name the builder will look up: in the library, linked set, dictionary, built by a kit layer, or camera. Materials whose only users were excluded objects still go in if a kit layer needs them by name (fake user; they reach a shot only by explicit `libraries.load(link=True)` `dst.materials`, never through the collection link, so name the job that links them). An appended material carries v6's stored defaults = last-key end state: set library rest from frame 1 (evaluate the fcurves, don't trust the stored value) and prove it against `fc.evaluate(1)`. Faded groups go in the animated (overridable) root, not plain links; a library-side move needs the matching spec declaration (group `animated` + `animated_root.groups`) carried by the merge. Fade-wrapping a shared material is safe only when its other users have no sz_fade driven (missing sz_fade = solid); check them. Absence = render visibility / world scale, not a presence flag."
+},
+{
+"set": "pre",
+"idx": 52,
+"line": 82,
+"sec": "Assets / props library (`extract_<unit>_props.py`, `check_<unit>_assets.py`)",
+"sha": "8e1fe7347918",
+"present_in_live": true,
+"text": "- Known-bads: undeclared object, duplicated collection, dangling font, renamed excluded object, same-basename wrong-path library, renamed material."
+},
+{
+"set": "pre",
+"idx": 54,
+"line": 86,
+"sec": "Arrow / grid / leader layer (`kit/arrow_layer.py`) and any kit builder layer",
+"sha": "101e1d625bfc",
+"present_in_live": true,
+"text": "- On screen: missing leader, grey or faceted arrows, grid off the hub plane or non-uniformly scaled."
+},
+{
+"set": "pre",
+"idx": 55,
+"line": 87,
+"sec": "Arrow / grid / leader layer (`kit/arrow_layer.py`) and any kit builder layer",
+"sha": "ef8dd05cd68c",
+"present_in_live": true,
+"text": "- Right way: **refuse or build every declared spec list and key** (`items` and `more_items`; unknown keys refused by name); every built mesh has a material route (declared, exists exactly once in the shot) and kit-standard shading (24 sides, smooth sides, flat caps); verify functions refuse NaN/non-uniform/reflected matrices; a required input file missing refuses by name."
+},
+{
+"set": "pre",
+"idx": 56,
+"line": 88,
+"sec": "Arrow / grid / leader layer (`kit/arrow_layer.py`) and any kit builder layer",
+"sha": "6db462d289ac",
+"present_in_live": true,
+"text": "- Known-bads: dropped list, missing material, axis colour on a boat, 16-seg flat cone, non-uniform grid, NaN hub matrix, missing hub fill."
+},
+{
+"set": "pre",
+"idx": 57,
+"line": 91,
+"sec": "Spec merge",
+"sha": "662e74329d3d",
+"present_in_live": true,
+"text": "- Checks: zero TODO markers the builder reads (check_skeleton + dry run); every copied value byte-equal to its reviewed fill; only builder-read keys copied (no descriptive extras unless preflight accepts them); `python3 kit/preflight_build.py <spec-dir>` lists no failure; the dry-run rule for the earliest chunk."
+},
+{
+"set": "pre",
+"idx": 58,
+"line": 92,
+"sec": "Spec merge",
+"sha": "d7c7a2c6d267",
+"present_in_live": true,
+"text": "- Right way: copy reviewed fills verbatim; drop channels whose owners the library excludes or a kit layer builds (anim/hide rows must not target arrow-layer-built objects); never re-derive a value during merge."
+},
+{
+"set": "pre",
+"idx": 60,
+"line": 96,
+"sec": "GEN build (`kit/build_unit.py`, chunk by chunk)",
+"sha": "508c2f67a198",
+"present_in_live": true,
+"text": "- Right way: inputs reviewed and proven before the Blender session; one session applies them; print every failing frame (never a slice) and measure the cause with a record-only probe before changing anything; never blame the tool from inference."
+},
+{
+"set": "pre",
+"idx": 61,
+"line": 99,
+"sec": "Every-frame compare (`unit2-build/compare_gen_fix1.py <dumpdir> --gen gen --ref <ref>`)",
+"sha": "247a2c122056",
+"present_in_live": true,
+"text": "- Checks: selftest passes; every frame compared; intended differences declared per object/channel/span and judged by the transformed equality, never by exempting the span; compare both cameras' intrinsics; full basis (not max scale) for poses; channel identity unique."
+},
+{
+"set": "pre",
+"idx": 62,
+"line": 100,
+"sec": "Every-frame compare (`unit2-build/compare_gen_fix1.py <dumpdir> --gen gen --ref <ref>`)",
+"sha": "3d88e8757b57",
+"present_in_live": true,
+"text": "- On screen: an unintended change slipping into a \"matching\" build."
+},
+{
+"set": "pre",
+"idx": 63,
+"line": 101,
+"sec": "Every-frame compare (`unit2-build/compare_gen_fix1.py <dumpdir> --gen gen --ref <ref>`)",
+"sha": "cb5218f8a5d4",
+"present_in_live": true,
+"text": "- Known-bads: shifted object inside a declared span, recoloured member, mirrored camera, duplicate channel with wrong value first."
+},
+{
+"set": "pre",
+"idx": 65,
+"line": 105,
+"sec": "Draft chunk (`draft/render_chunk.sh`, `draft/chunk_stills.py`, `draft/assemble_draft.py`)",
+"sha": "4b3372b5ad8b",
+"present_in_live": true,
+"text": "- Render policy (Hadi, Dec 25 15:29): until lock, drafts only \u2014 every 3rd frame (global grid 1,4,7\u2026) held 3\u00d7 to 30 fps, 512\u00d7288, Cycles samples 1, same look; per chunk of ~15\u201330 s; full-size still per chunk for line/label quality; draft frames never reused in the final. Finals only for locked units, in the final queue. Register: every render job declares render_kind draft|final; a queued final is status held + final_queue true + hold reason."
+},
+{
+"set": "pre",
+"idx": 67,
+"line": 109,
+"sec": "Audio, music and encode",
+"sha": "f322614eaff2",
+"present_in_live": true,
+"text": "- Unit audio through `kit/audio.py`; bed bit-identical to the clean source, shutter as its own strip. Joined audio appends sample-exactly."
+},
+{
+"set": "pre",
+"idx": 68,
+"line": 110,
+"sec": "Audio, music and encode",
+"sha": "ddcfa5d61a6c",
+"present_in_live": true,
+"text": "- Music across every unit join: `kit/qa.py join_music(bed, voice, sr, join_s)`: a drop below ~\u221255 dB for over 1 s under voice is a FAIL. Check whether a fade is baked into the score before touching gain."
+},
+{
+"set": "pre",
+"idx": 69,
+"line": 111,
+"sec": "Audio, music and encode",
+"sha": "4f8f3d677f25",
+"present_in_live": true,
+"text": "- Never round-trip YUV\u2192RGB\u2192YUV. Stream-copy only segments `kit.encode.classify()` calls bt709; untagged/601 goes through `kit.encode.normalize` once. A music-only volume change applies to the music stem, never the mix."
+},
+{
+"set": "pre",
+"idx": 70,
+"line": 114,
+"sec": "Reporting to Hadi",
+"sha": "481c554e2bc5",
+"present_in_live": true,
+"text": "- Short written text plus a voice note, every message."
+},
+{
+"set": "pre",
+"idx": 71,
+"line": 115,
+"sec": "Reporting to Hadi",
+"sha": "2124f800d369",
+"present_in_live": true,
+"text": "- Own mistakes plainly; measure, don't guess; never fake a fix."
+},
+{
+"set": "pre",
+"idx": 72,
+"line": 116,
+"sec": "Reporting to Hadi",
+"sha": "f6caa8e44bca",
+"present_in_live": true,
+"text": "- Every unit sent comes with the joined film from Unit 1. Ask only for decisions that are his, in full context."
+},
+{
+"set": "pre",
+"idx": 73,
+"line": 119,
+"sec": "Lessons (only what is not folded above)",
+"sha": "dfa6ed912e28",
+"present_in_live": true,
+"text": "- (REV-KIT-CHUNK-SCOPED-BUILD, Dec 25, 2026) Chunk scoping is BY OWNER, never by a list of row classes. When a chunk skips an object (map arrow rig Vector/Length/Shaft/Head/Arrowhead | <id>, a late leader and its rig objects, and their children), every row in EVERY layer that names that object (anim channels, hide rows, layout, look, fades, intended-differences) is dropped and declared in SCOPE.json; a kept row naming an object that is neither in a library nor built in range refuses by name. Before code-done, walk every scoped spec file and prove the intersection with the unbuilt-object set is empty, and plant one known-bad (an anim row on Vector | galleon kept in C1) that must refuse. 'Drawn' = dump presence AND world scale > 1e-3 with non-finite values refused, never presence alone (desk words carry presence 1 at scale 1e-4). Dump labels come from the unit, never hard-coded."
+},
+{
+"set": "pre",
+"idx": 74,
+"line": 120,
+"sec": "Lessons (only what is not folded above)",
+"sha": "39f8fb8bcaff",
+"present_in_live": true,
+"text": "- Dec 23, 2026: when replacing a motion, audit every leftover key on that channel (both Unit 2 bugs were stale keys); run the blink, overshoot and exit-drift scans before QA."
+},
+{
+"set": "pre",
+"idx": 75,
+"line": 121,
+"sec": "Lessons (only what is not folded above)",
+"sha": "e718aa73c778",
+"present_in_live": true,
+"text": "- Dec 23, 2026: when an environment element becomes permanent, audit every later unit for it once and cost the re-render up front."
+},
+{
+"set": "pre",
+"idx": 76,
+"line": 122,
+"sec": "Lessons (only what is not folded above)",
+"sha": "0ec2369dd9ed",
+"present_in_live": true,
+"text": "- Dec 23, 2026: when the right fix needs something not yet in hand, deliver the finished part marked partial; keep rejected work as REJECTED-*."
+},
+{
+"set": "pre",
+"idx": 77,
+"line": 123,
+"sec": "Lessons (only what is not folded above)",
+"sha": "1efe44e76edf",
+"present_in_live": true,
+"text": "- Dec 25, 2026: a changed-frame count is a render scope only against the footage you will actually reuse, colour-normalised."
+},
+{
+"set": "pre",
+"idx": 78,
+"line": 124,
+"sec": "Lessons (only what is not folded above)",
+"sha": "1a10e182b2b5",
+"present_in_live": true,
+"text": "- Rendering proof is case by case: code, one frame, a short stretch, or a shared batch, whatever actually proves the update; write the choice per update."
+},
+{
+"set": "pre",
+"idx": 79,
+"line": 126,
+"sec": "Lessons (only what is not folded above)",
+"sha": "e8c29cccd27b",
+"present_in_live": true,
+"text": "Last restructured: Dec 25, 2026 21:3x (SKILL-CHECKS-IN-SKILLS, Hadi 21:13: checks known up front in the builder's skill). Reviewers: every finding is written into the matching job-type section here the same hour (worker_review rule)."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 9,
+"sec": "Right way (professional method)",
+"sha": "6771c34a5516",
+"text": "- Method: a studio shot pipeline run as a constraint-managed flow. Shots are generated from a declared spec with shared, linked library assets; each version is compared frame by frame against the reference it must match; work is chunked so the constraint (the Blender slot, and Hadi's watching) always has the next reviewed chunk; dailies (cheap drafts) go to the director early, final renders only after lock; nothing reaches the director that was not reviewed internally (sources: https://skilldb.dev/skills/vfx-production-skills/vfx-pipeline-overview ; https://skilldb.dev/skills/vfx-production-skills/vfx-review-process ; Theory of Constraints, https://en.wikipedia.org/wiki/Theory_of_Constraints ; Blender linked libraries, https://docs.blender.org/manual/en/3.2/files/linked_libraries/library_overrides.html )."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 10,
+"sec": "Right way (professional method)",
+"sha": "ef1fd6cffca6",
+"text": "- Forbidden shortcuts: appended copies of shared assets; a stack of patch scripts on an inherited file instead of the spec; an all-or-nothing unit build; a final-quality render of an unlocked unit; a check that blocks the build for code tidiness instead of the picture; a draft delivered with a failed film check; values typed from notes instead of read from the dump."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 11,
+"sec": "Right way (professional method)",
+"sha": "fc8cbf826e2d",
+"text": "- Film-wide method rules (research both sides, no \"unsure\", pre-render audit, no first drafts, right first time, five structural changes, Blender never waits on code tests) have one home: `../section_zero_standards/SKILL.md` \"Right way method\"."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 31,
+"sec": "Rules that apply to EVERY unit (Hadi's)",
+"sha": "76709d3e5108",
+"text": "10. **Scene from code.** A unit is generated from its declarative spec (`<unit>-build/spec/*.json`) by `kit/build_unit.py` in one headless run. A fix = spec edit (under 5 min) \u2192 regenerate \u2192 every-frame compare against the footage actually reused \u2192 render only changed frames. Until the unit is locked, \"render\" means re-drawing only the changed draft chunk."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 33,
+"sec": "Rules that apply to EVERY unit (Hadi's)",
+"sha": "8f20b3135a84",
+"text": "12. **No first drafts** (Hadi, Dec 25 16:48): every output is produced, self-checked against the lines below, reviewed, and iterated before it reaches Hadi (full rule with right first time: standards \"Right way method\")."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 91,
+"sec": "Arrow / grid / leader layer (`kit/arrow_layer.py`) and any kit builder layer",
+"sha": "02824b152e59",
+"text": "- Checks: `kit/test_arrow_layer.py` ALL PASS; `kit/test_arrow_logic.py`; `python3 kit/dryrun_build.py --selftest`; the dry-run rule with the wiring applied on a temp copy. **Any kit module edit:** run directly the film-tier CI check(s) that exercise the module you touched \u2014 list them with `python3 -c \"import sys;sys.path.insert(0,'kit');import ci;[print(c[1],c[2],' '.join(map(str,c[3]))) for c in ci.film_checks()]\"` (31 checks, Dec 25; c[2] is the working directory \u2014 omitting it breaks e.g. gate-motion-audit, whose command is relative to `origin-grid/stability/`) \u2014 and note that the edit re-stales film CI. Never run `kit/ci.py --help` (unknown options start full CI)."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 95,
+"sec": "Arrow / grid / leader layer (`kit/arrow_layer.py`) and any kit builder layer",
+"sha": "012bd24332c7",
+"text": "- **Held wiring patches** (REV-KIT-DRYRUN-SCANNER-ARROWS, Dec 25): store them as unified diffs with context (`diff -u`), never plain line-number diffs: a plain diff applies silently at old line numbers after another job edits the file (Dec 25: the arrow call landed before `run_layer` existed and the dry-run selftest crashed). Whoever applies a patch runs `--selftest`, the Unit 2 dry run and the earliest-chunk dry run on the patched LIVE copy, not on a private assembled file."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 96,
+"sec": "Arrow / grid / leader layer (`kit/arrow_layer.py`) and any kit builder layer",
+"sha": "369fcb97c02e",
+"text": "- **Dry-run scanner** (`kit/dryrun_build.py resolution_call_sites`): it judges bpy lookups against `kit/bpy_api_4_3.json`, generated inside Blender by `kit/gen_bpy_api.py` (regenerate only that way, under blender.lock). A new kit module passes the selftest when every lookup is a real registry/RNA function; a misspelt registry or method fails by name. Lookups in registries the census doesn't hold (meshes, fonts, node_groups) are labelled \"uncensused\": don't use them to find library-linked data in GEN code."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 100,
+"sec": "Spec merge",
+"sha": "d84c12ac7d6a",
+"text": "- Right way: copy reviewed fills verbatim; drop channels whose owners the library excludes or a kit layer builds (anim/hide rows must not target arrow-layer-built objects); never re-derive a value during merge. When you drop an object from layout, every kept child must take its parent/loc/mpi from the library census (`blend_census.census(lib)['object_parents']`), never keep the dropped parent's name; assert no layout parent is missing and layout parent == census parent. Kept rows carry Blender enum spellings (`ALIGNED`, not the dump's `ALIGN`). The dry run does not run `selftest_checks`; run `python3 kit/preflight_build.py <spec-dir>` too \u2014 its `verify` row must not raise (REV-U3-SPEC-MERGE, Dec 25: 4 dangling parents crashed selftest before Blender)."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 103,
+"sec": "GEN build (`kit/build_unit.py`, chunk by chunk)",
+"sha": "5ad9042dae45",
+"text": "- Checks before admission: `kit/preflight_build.py <spec-dir>` clean, dry run clean for the chunk (`kit/dryrun_build.py <spec> --range A-B`). Code tests never hold the build (KIT-BUILD-NO-CI-GATE, Hadi's yes 21:19 Dec 25, \"Blender never waits on code tests\"): `build_unit.py` reads `ci.check_fresh()` and records it in `scene['build']['ci']` = {fresh, why} next to `kit` (the kit hash) as information only; stale or red CI is reported and gets its own job, it does not stop the build. Still before Blender: `E.refuse_placeholder` and chunk-scope refusals (spec content) and `selftest_checks.run` (the build's own expectations on the reference). After: builder verify passes in-session; inventory of the built file."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 104,
+"sec": "GEN build (`kit/build_unit.py`, chunk by chunk)",
+"sha": "90b520c784b1",
+"text": "- Film checks travel with the draft: after the chunk is drawn, record each check that judges the built picture with `python3 draft/film_gate.py record <unit> <chunk> <name> -- <cmd...>`; required names are `draft-frames` (render_chunk.sh records it itself) and `every-frame-compare`; record the unit gate on the built scene as `unit-gate` (e.g. `-- python3 unit2-build/gate_u2_gen.py ...`). PASS/FAIL lands in `draft/<unit>/<chunk>/film-checks.json`, bound to the chunk manifest; a re-draw makes old PASSes stale, so record again."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 113,
+"sec": "Film picture checks (screen floors `unit3-build/check_screen_floors.py` via `census_screen_floors.py <out> <label>`, and any check that measures the built picture)",
+"sha": "21d801c87fde",
+"text": "- Checks: heads \u2265 14\u00d711 px and lines \u2265 1.5 px (floors from kit `arrows.MIN_HEAD_PX`, `grid_asset.FLOOR_PX`, scaled W/1280) on every drawn frame, measured EVERY frame (Unit 3 v6 every frame = ~33 s CPU; a step-3 sample reported \"14 heads all pass\" while 3 heads fail on single frames); must PASS on the approved reference (Unit 2 GEN) before it judges anything else; recorded beside the draft with `draft/film_gate.py record <unit> <chunk> screen-floors -- <cmd>`, never called before Blender."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 114,
+"sec": "Film picture checks (screen floors `unit3-build/check_screen_floors.py` via `census_screen_floors.py <out> <label>`, and any check that measures the built picture)",
+"sha": "4a8eac34eedf",
+"text": "- On screen: an end-on head reading as a ball (#29), a thin solid line breaking into fake dashes (#30) \u2014 at rest or parked, not while it grows."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 115,
+"sec": "Film picture checks (screen floors `unit3-build/check_screen_floors.py` via `census_screen_floors.py <out> <label>`, and any check that measures the built picture)",
+"sha": "8e96f5b4cd50",
+"text": "- Right way: entrance/exit transit is judged as a whole ramp, not by a size cut-off: frames inside a contiguous grow/shrink of the object's scale (\u2264 30 frames) are exempt; settled and parked frames are judged. A \"<50% of full size\" cut-off (the label rule) fails every element whose rest size is under 2\u00d7 the floor on its 1\u20132 mid-ramp frames (REV-U3-SCREEN-FLOORS, Dec 25: all 9 failures in Unit 2 GEN + Unit 3 v6 were frames inside 5\u201313-frame uniform grows at 50\u201358% scale; every one passes at rest, 2.1\u20132.4 px lines, 21\u201327 px heads; approved Unit 2 failed)."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 116,
+"sec": "Film picture checks (screen floors `unit3-build/check_screen_floors.py` via `census_screen_floors.py <out> <label>`, and any check that measures the built picture)",
+"sha": "3e0dd52a7944",
+"text": "- Known-bads: 13\u00d711 / 14\u00d710.9 head and 1.4 px rest-size line fail, 1.5 px passes; a head parked at 45% for > 30 frames fails; a 31-frame ramp is judged; end-on and receding heads fail at the predicted frame; a 2.1 px line with an 8-frame uniform grow PASSES (false-alarm probe); approved Unit 2 GEN passes every frame."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 119,
+"sec": "Draft chunk (`draft/render_chunk.sh`, `draft/chunk_stills.py`, `draft/assemble_draft.py`)",
+"sha": "d403a3dd37f8",
+"text": "- Checks: `draft/film_gate.py draft <unit> <chunk>` (and `still`) always admits and only logs the code-test state (Blender never waits on code tests); `draft/selftest_draft.py` passes; chunk table `draft/<unit>/chunks.json` validates on the global step-3 grid; frame done = PNG structurally complete (IHDR matches preset, CRCs, IEND), never size; manifest binds every input that decides the picture (shot blend + linked libraries + scripts); audio sample-count exact."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 121,
+"sec": "Draft chunk (`draft/render_chunk.sh`, `draft/chunk_stills.py`, `draft/assemble_draft.py`)",
+"sha": "bcf472354c97",
+"text": "- Delivery to Hadi (the ONE film refusal, at delivery, never before Blender): after `assemble_draft.py` writes `<out>` + `<out>.report.json`, deliver only through `python3 draft/film_gate.py deliver <out>.report.json <your_files/...mp4>`. It copies only when every chunk in the draft (unit and joined reports recurse; locked earlier parts with no draft report are listed as not judged) has `draft-frames` and `every-frame-compare` PASS on its current manifest and no recorded film check FAILED; otherwise exit 4, refused by name, nothing copied. Never copy a draft MP4 to your_files by hand. A FAIL redrafts only that chunk."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 122,
+"sec": "Draft chunk (`draft/render_chunk.sh`, `draft/chunk_stills.py`, `draft/assemble_draft.py`)",
+"sha": "8786f2e5b42c",
+"text": "- Known-bads: re-draw after a fix keeping old frames; audio of the wrong length; empty chunk picking a middle frame; NaN camera read as still; stale/red CI stopping a draft (removed); a draft delivered with a failed, missing or stale film check (deliver refuses). Deliver must judge the exact bytes it copies and every part in them (REV-KIT-BUILD-NO-CI-GATE, 21:4x Dec 25; probes `work/rev-no-ci-gate/bypass_probes.sh`, run it before code-done on any film_gate/assemble change): the report carries the output MP4's SHA-256 and deliver refuses a mismatch (a failed re-assembly leaves a new MP4 beside the old good report); a joined part with no draft report is admitted only if it matches a recorded locked deliverable, never just because its report is missing; joined part paths are absolute (a relative path makes a correct draft refuse, or a failing part go unjudged, depending on cwd); chunk/unit reports without blend binding, and unit/chunk names with `/` or `..`, refuse; a required film check counts only when its recorded command is the canonical tool (draft-frames = `draft/draft_core.py check`, every-frame-compare = the compare script), never `true`."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 136,
+"sec": "Lessons (only what is not folded above)",
+"sha": "47f19b355509",
+"text": "- (KIT-CHUNK-SCOPED-BUILD-2, Dec 25, 2026) How kit/chunk_scope.py does it, so spec writers know the checks up front: the unbuilt set = kit names of each skipped rig (`arrow_layer.arrow_names`, `leader_rig.leader_object_names` incl. Tether.A/B) + the v6 names they replace + layout descendants; plus MATERIALS only those rigs declare (arrow `material.shaft/head`, leader `material`) and no kept entry or kept layout object uses \u2014 their look/anim MATERIAL rows are dropped too. A list record (fade group, intended difference) left with an empty member list is dropped and declared. Any other string still naming an unbuilt object refuses by path, e.g. a kept leader anchored to a skipped arrow's Head, a camera target, or a DATA-kind owner sharing the name (ambiguous). The walk is repeated on the files written to disk (`verify_scoped`, hashes in SCOPE.json and the build record). Spec writers: never anchor an early object to a late rig; keep material names distinct from object names."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 142,
+"sec": "Lessons (only what is not folded above)",
+"sha": "a24c7ad29b13",
+"text": "- Dec 25, 2026 (SKILLS-RIGHT-WAY-AUDIT): added the Right way section; rule 10 now says that before lock a fix re-draws only its chunk. Flag, not edited (inside \"Checks by job type\", under review): none outdated after KIT-BUILD-NO-CI-GATE's 21:3x update, which already removed the CI gate from the GEN build and draft checks."
+}
+]

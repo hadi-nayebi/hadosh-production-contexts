@@ -1,0 +1,6 @@
+PASS control: kit-grammar episode passes  -> []
+HOLE A: same declared factor applied twice (static rest x0.612 + episode x0.612 = x0.375) refused by the pair  -> ['both pass: min head 0.375 of standard']
+HOLE B: 80-frame camera-paced entrance refused (kit draw_on 6 f / standards ~16 f)  -> []
+HOLE C: 60-frame half-size camera-paced exit refused  -> []
+HOLE D: thinner keeps x while the head length axis is z (no axis evidence)  -> []
+1/5

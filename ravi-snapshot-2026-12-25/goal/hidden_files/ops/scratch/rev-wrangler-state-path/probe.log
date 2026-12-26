@@ -1,0 +1,34 @@
+PASS state env 
+PASS state fallback 
+PASS state empty env -> fallback 
+PASS no ops in path 
+PASS stopped (job done, no proc) stopped
+PASS running with proc 
+PASS dead wins over queued 
+PASS finished 
+PASS unknown job no proc -> not_running 
+PASS running job in reg but no proc and not dead flag -> not stopped 
+PASS blank on stopped 
+PASS blank on queued_for_final 
+PASS blank on dead 
+PASS blank on finished 
+PASS blank on not_running 
+PASS running keeps rate/finish 
+PASS base not mutated 
+slot [{'pid': 12, 'what': 'Picture-03-Ravi-v6.blend'}, {'pid': 16, 'what': 'eval_u3.py'}]
+PASS grep not holder 
+PASS python mention not holder 
+PASS tail not holder 
+PASS real dump holder 
+PASS flock+nice wrapped blender holder 
+INFO bash -c single string counted: False ; wrapper script run_u3_dump.sh (pid13) counted: False
+PASS only dry runs -> fault render wrangler silent: no live poll in the hook log; state file missing (/nonex
+PASS fresh live, no state -> ok w/ note 
+PASS stale 700s -> fault 
+PASS future 1h -> fault render wrangler silent: last live poll -60.0 min ago (limit 10); state file missing (/none
+INFO newest-line future-dated hides older fresh poll -> verdict fault render wrangler silent: last live poll -60.0 min ago (limit 10); state file missing (/nonexistent/st
+PASS bool ts ignored -> fault 
+PASS no log -> fault 
+PASS garbage lines skipped 
+PASS NaN ts -> fault (not crash) render wrangler silent: last live poll nan min ago (limit 10
+TOTAL 30 / 30

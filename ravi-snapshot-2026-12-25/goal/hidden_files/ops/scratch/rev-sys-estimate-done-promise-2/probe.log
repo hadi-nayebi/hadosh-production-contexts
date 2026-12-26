@@ -1,0 +1,66 @@
+PASS reference fires [{'rule': 'ESTIMATE', 'severity': 'drift', 'evidence': 'told Hadi preview ~15:55; whole-run finish ~16:55, 2 runs in a r
+PASS done silent []
+PASS closed silent []
+PASS other-job silent []
+PASS told bool #0 named [{'rule': 'ESTIMATE', 'severity': 'drift', 'evidence': 'open render estimate P-X told_finish True is
+PASS told bool #1 named [{'rule': 'ESTIMATE', 'severity': 'drift', 'evidence': 'open render estimate P-X told_finish False i
+PASS told float #2 named [{'rule': 'ESTIMATE', 'severity': 'drift', 'evidence': 'open render estimate P-X told_finish inf is 
+PASS told float #3 named [{'rule': 'ESTIMATE', 'severity': 'drift', 'evidence': 'open render estimate P-X told_finish -inf is
+PASS told float #4 named [{'rule': 'ESTIMATE', 'severity': 'drift', 'evidence': 'open render estimate P-X told_finish nan is 
+PASS told str #5 named [{'rule': 'ESTIMATE', 'severity': 'drift', 'evidence': "open render estimate P-X told_finish 'garbag
+PASS told NoneType #6 named [{'rule': 'ESTIMATE', 'severity': 'drift', 'evidence': 'open render estimate P-X told_finish None is
+PASS told int #7 named [{'rule': 'ESTIMATE', 'severity': 'drift', 'evidence': 'open render estimate P-X told_finish -5 is n
+PASS told int #1 named [{'rule': 'ESTIMATE', 'severity': 'drift', 'evidence': 'open render estimate P-X told_finish 0 is no
+PASS told int #9 named [{'rule': 'ESTIMATE', 'severity': 'drift', 'evidence': 'open render estimate P-X told_finish <int, 1
+PASS told int #10 named [{'rule': 'ESTIMATE', 'severity': 'drift', 'evidence': 'open render estimate P-X told_finish <int, 1
+PASS told int #11 named [{'rule': 'ESTIMATE', 'severity': 'drift', 'evidence': 'open render estimate P-X told_finish <int, 1
+PASS told int #12 named [{'rule': 'ESTIMATE', 'severity': 'drift', 'evidence': 'open render estimate P-X told_finish <int, 1
+PASS told int #13 named [{'rule': 'ESTIMATE', 'severity': 'drift', 'evidence': 'open render estimate P-X told_finish <int, 1
+PASS told list #14 named [{'rule': 'ESTIMATE', 'severity': 'drift', 'evidence': 'open render estimate P-X told_finish <list l
+PASS told dict #15 named [{'rule': 'ESTIMATE', 'severity': 'drift', 'evidence': 'open render estimate P-X told_finish <dict l
+PASS told str #16 named [{'rule': 'ESTIMATE', 'severity': 'drift', 'evidence': "open render estimate P-X told_finish '999999
+PASS told str #17 named [{'rule': 'ESTIMATE', 'severity': 'drift', 'evidence': "open render estimate P-X told_finish '999999
+PASS told str #18 named [{'rule': 'ESTIMATE', 'severity': 'drift', 'evidence': "open render estimate P-X told_finish '~16:15
+PASS told str #19 named [{'rule': 'ESTIMATE', 'severity': 'drift', 'evidence': "open render estimate P-X told_finish '' is n
+PASS told str #20 named [{'rule': 'ESTIMATE', 'severity': 'drift', 'evidence': "open render estimate P-X told_finish '\\ud80
+PASS told judged 1798232100 []
+PASS told judged 1798232100.0 []
+PASS told judged '2026-12-25T16:15:00-05:00' []
+PASS meas finish=bool no false fire []
+PASS meas finish=float no false fire []
+PASS meas finish=float no false fire []
+PASS meas finish=int no false fire []
+PASS meas finish=int no false fire []
+PASS meas finish=str no false fire []
+PASS meas finish=int no false fire []
+PASS meas finish=int no false fire []
+PASS meas finish=list no false fire []
+PASS meas finish=dict no false fire []
+PASS meas finish_effective=bool no false fire []
+PASS meas finish_effective=float no false fire []
+PASS meas finish_effective=float no false fire []
+PASS meas finish_effective=int no false fire []
+PASS meas finish_effective=int no false fire []
+PASS meas finish_effective=str no false fire []
+PASS meas finish_effective=int no false fire []
+PASS meas finish_effective=int no false fire []
+PASS meas finish_effective=list no false fire []
+PASS meas finish_effective=dict no false fire []
+PASS finish_effective None fallback fires 
+PASS streak int resets []
+PASS streak int resets []
+PASS streak int resets []
+PASS streak bool resets []
+PASS streak str resets []
+PASS streak float resets []
+PASS streak NoneType resets []
+PASS streak list resets []
+PASS huge id named [{'rule': 'ESTIMATE', 'severity': 'drift', 'evidence': 'open render estimate <int, 16610 bits> told_finish <in
+PASS huge what named [{'rule': 'ESTIMATE', 'severity': 'drift', 'evidence': "open render estimate <int, 16610 bits> told_finish 'x'
+PASS list id huge member named [{'rule': 'ESTIMATE', 'severity': 'drift', 'evidence': "open render estimate <list len=1> told_finish 'x' is n
+PASS no id/what named [{'rule': 'ESTIMATE', 'severity': 'drift', 'evidence': "open render estimate unnamed estimate told_finish 'x' 
+PASS huge job named [{'rule': 'ESTIMATE', 'severity': 'drift', 'evidence': 'open render estimate P-X names no job; it cannot be bo
+PASS huge lo/hi range dropped, fires 
+PASS live no E-0155 finding []
+PASS live P-1328 judged (streak keys) {'estimate_off': {'P-1328-U2-PREVIEW@2026-12-25T16:15:00-05:00': 1, 'P-1328-U2-FULL@2026-12-25T18:00:00-05:00': 1}}
+FAILURES: none

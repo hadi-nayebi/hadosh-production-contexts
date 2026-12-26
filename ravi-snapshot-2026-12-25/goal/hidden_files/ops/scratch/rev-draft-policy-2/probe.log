@@ -1,0 +1,29 @@
+OK   live FINALPOLICY with FINAL-U2 queued, U2 locked got [] want []
+OK   FINAL-U2 is_final_queued got True want True
+OK   FINAL-U2 held_by_policy (off idle-slot) got True want True
+OK   estimate_frozen RENDER-U2 got True want True
+OK   queued final for unlocked U2 got ['MARKER'] want ['MARKER']
+OK   final U2 running, queue not released got ['QUEUE'] want ['QUEUE']
+OK   queue released, slot idle got ['RELEASE'] want ['RELEASE']
+OK   estimate status 'open' on FINAL-U2 got ['ESTOPEN'] want ['ESTOPEN']
+OK     ESTOPEN agrees with ESTIMATE open test ('open') got True want True
+OK   estimate status 'OPEN ' on FINAL-U2 got ['ESTOPEN'] want ['ESTOPEN']
+OK     ESTOPEN agrees with ESTIMATE open test ('OPEN ') got True want True
+OK   estimate status 'superseded' on FINAL-U2 got [] want []
+OK     ESTOPEN agrees with ESTIMATE open test ('superseded') got False want False
+OK   estimate status 'done' on FINAL-U2 got [] want []
+OK     ESTOPEN agrees with ESTIMATE open test ('done') got False want False
+OK   estimate status 'closed' on FINAL-U2 got [] want []
+OK     ESTOPEN agrees with ESTIMATE open test ('closed') got False want False
+OK   estimate status 'cancelled' on FINAL-U2 got [] want []
+OK     ESTOPEN agrees with ESTIMATE open test ('cancelled') got False want False
+OK   estimate status None on FINAL-U2 got [] want []
+OK     ESTOPEN agrees with ESTIMATE open test (None) got False want False
+OK   estimate status 1 on FINAL-U2 got [] want []
+OK     ESTOPEN agrees with ESTIMATE open test (1) got False want False
+OK   draft chunk U3 running got [] want []
+INFO drift _is_render_job(DRAFT-U3-C2, render_kind only): False  render_policy.is_render: True
+OK   render_kind None on running U3 job got ['KIND'] want ['KIND']
+OK   render_kind '' on running U3 job got ['KIND'] want ['KIND']
+OK   render_kind ' final ' on running U3 job got ['UNLOCKED'] want ['UNLOCKED']
+27/27 as expected

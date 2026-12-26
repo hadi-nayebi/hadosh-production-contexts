@@ -1,0 +1,14 @@
+HOLE P1 records disagree on shaft_d+timing (seat static SD, world episode SD*0.612): x0.375 true min passes both  -> []
+HOLE P1b both episode, seat std head, world settled x0.612 via shaft_d x0.612  -> []
+HOLE P2 world length clamps standard to x0.612; seat static x0.612 (no length)  -> []
+ok   P3 x0.904 double, timing static  -> ['Head | houseboat: overlap.timing static (head built once at standard x factor) but 1 overlap span(s) declared -- the factor would apply twice; declare timing episode with a standard head or drop the span']
+ok   P3 x0.904 double, timing episode  -> ['houseboat: head length 0.1076 vs expected 0.119 (x0.904) -- head not built once from standard x declared overlap (static) / standard (episode)', 'houseboat: head base 0.08606 vs expected 0.0952 (standard x declared sta
+ok   P4 settled 0.98 std (inside 2%), episode x0.612 -> min 0.600 of std (not double)  -> ['houseboat: head length 0.1166 vs expected 0.119 (x0.98) -- head not built once from standard x declared overlap (static) / standard (episode)', 'houseboat: head base 0.0933 vs expected 0.0952 (standard x declared stati
+ok   P5 two episodes x0.612 each (honest) passes  -> []
+ok   P5b second episode at x0.375 refused  -> ['Head | houseboat: f121 overlap size x0.9955/0.9955/0.9955 vs kit grammar x0.9972 (held declared factor 0.612, ramp 20 f)']
+ok   P6 two spans whose shrinks multiply (x0.375 at overlap)  -> ['Head | houseboat: scale_keys key change f80 outside every declared span (undeclared size animation)', 'Head | houseboat: overlap span f80-f119 not bound to its scale_keys key range (changes 100-119)', 'Head | houseboat
+ok   P7 static, no span, settled x0.612 passes  -> []
+ok   P8 thinner episode honest passes  -> []
+ok   P9 timing missing named  -> ["Head | houseboat: declared overlap cannot be tied to the standard head -- Head | houseboat: overlap.timing must be one of ('static', 'episode') (static = head built once at standard x factor; episode = standard head sh
+ok   P10 world undeclared settled x0.612 + seat static x0.612 (consistent physical head, no double)  -> []
+holes 3 of 13

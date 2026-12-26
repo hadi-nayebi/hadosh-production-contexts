@@ -1,0 +1,19 @@
+PASS P1 dup->debt target: dup closed, target debt + order — H1 debt=False H2 debt=True orders=['Work debt: request H2 (ask H2) has no jo']
+PASS P2 dup->target with superseded-only jobs: target debt visible
+PASS P3 chain H1->H2->H3(debt): only H3 debt
+PASS P4 malformed duplicate_of list: named problem + order
+PASS P4 malformed duplicate_of lower: named problem + order
+PASS P4 malformed duplicate_of int: named problem + order
+PASS P4 malformed duplicate_of pad: named problem + order
+PASS P4 malformed duplicate_of None: named problem + order
+PASS P4 malformed duplicate_of empty: named problem + order
+PASS P5 (flag) dup with own running job reads all_done — H1 all_done=True (its running job hidden from the open-requests list; still visible in job lanes)
+HOLE P6 drift LEDGER agrees with dashboard on a duplicate id — dashboard debt=False, drift LEDGER debt=True ([{'rule': 'LEDGER', 'severity': 'debt', 'evidence': '1 open asks with no job: rows 1', 'order': 'DO NOW: Ravi register a job (or a held job with its unit turn) for each row and write its id in the ledger. Done when every open row names a live or held job.', 'subject': 'debt'}])
+PASS P7 live: H143 closed, no duplicate_problem — duplicates live: [('H143', 'H145')]
+PASS P8 (flag) live H143 identity — register time 2026-12-25T15:07:26-05:00 text 'Hadi 15:28-15:29 Dec 25: switch to fast intermediate draft r…' vs ledger rows citing H143: ['| 156 | Dec 25 15:07 | Yes, rewrite both: process-review and dashboard scheduled jobs remove cut-system wording (two lanes never traded) | done | H143 (defect: ']
+{
+ "n": 13,
+ "holes": [
+  "P6 drift LEDGER agrees with dashboard on a duplicate id"
+ ]
+}

@@ -1,0 +1,67 @@
+PASS type dimension: live spellings drawn from jobs.json ['build', 'ops', 'publish', 'research', 'research+build', 'review']
+PASS type dimension: 29 spellings = live + composites + unrecognised, set equality both ways on the live half
+FAIL vocabulary: jobsdb.TYPES == decided set ['build', 'ops', 'publish', 'research', 'research+build', 'review']
+PASS vocabulary: every live type spelling is in the closed vocabulary
+PASS reference: complete class claim_proof passes
+PASS known-bad: claim_proof without scope flagged
+PASS known-bad: claim_proof without boundary flagged
+PASS known-bad: claim_proof without reference flagged
+PASS known-bad: claim_proof without known_bad flagged
+PASS known-bad: claim_proof without live_shape flagged
+PASS known-bad: claim_proof without enumeration flagged
+PASS known-bad: boundary with no out-of-scope flagged
+PASS known-bad: class claim with hand-picked cases, no enumeration, flagged
+PASS single-scope claim needs no enumeration test
+PASS known-bad: no claim_proof at all flagged
+PASS enumeration: 348 kind/type/request/id combinations classified as specified
+PASS known-bad: DASH-V2 (shortcut, 01:41-03:41 window) flagged by the gate
+PASS known-bad: SYS-DASH-SPLIT (shortcut, 01:41-03:41 window) flagged by the gate
+PASS known-bad: DASH-FIX-RATE-WIP (shortcut, 01:41-03:41 window) flagged by the gate
+PASS known-bad: DASH-FIX-ESTIMATE-RECUR (shortcut, 01:41-03:41 window) flagged by the gate
+PASS known-bad: REV-ROLES (shortcut, 01:41-03:41 window) flagged by the gate
+PASS known-bad: REV-ROLES-FIX (shortcut, 01:41-03:41 window) flagged by the gate
+PASS gated_ready n_rev=0: video class build without dimensions manifest never launch-ordered
+PASS gated_ready n_rev=0: unproven system job never launch-ordered
+PASS gated_ready n_rev=0: video build with no claim declaration never launch-ordered
+PASS gated_ready n_rev=0: video single-instance build with boundary launches
+PASS gated_ready n_rev=0: video class build with complete proof launches
+PASS gated_ready n_rev=0: video review job not claim-gated
+PASS gated_ready n_rev=0: plan block out of scope
+PASS gated_ready n_rev=2: video class build without dimensions manifest never launch-ordered
+PASS gated_ready n_rev=2: unproven system job never launch-ordered
+PASS gated_ready n_rev=2: video build with no claim declaration never launch-ordered
+PASS gated_ready n_rev=2: video single-instance build with boundary launches
+PASS gated_ready n_rev=2: video class build with complete proof launches
+PASS gated_ready n_rev=2: video review job not claim-gated
+PASS gated_ready n_rev=2: plan block out of scope
+PASS gated_ready n_rev=3: video class build without dimensions manifest never launch-ordered
+PASS gated_ready n_rev=3: unproven system job never launch-ordered
+PASS gated_ready n_rev=3: video build with no claim declaration never launch-ordered
+PASS gated_ready n_rev=3: video single-instance build with boundary launches
+PASS gated_ready n_rev=3: video class build with complete proof launches
+PASS gated_ready n_rev=3: video review job not claim-gated
+PASS gated_ready n_rev=3: plan block out of scope
+PASS gated_ready n_rev=None: video class build without dimensions manifest never launch-ordered
+PASS gated_ready n_rev=None: unproven system job never launch-ordered
+PASS gated_ready n_rev=None: video build with no claim declaration never launch-ordered
+PASS gated_ready n_rev=None: video single-instance build with boundary launches
+PASS gated_ready n_rev=None: video class build with complete proof launches
+PASS gated_ready n_rev=None: video review job not claim-gated
+PASS gated_ready n_rev=None: plan block out of scope
+PASS gated_ready: proven system job launches when review column has room
+PASS jobsdb validate: system job scheduled without claim_proof registrable
+PASS jobsdb validate: system job running without claim_proof refused
+PASS jobsdb validate: system job code-done without claim_proof refused
+PASS jobsdb validate: running system job with complete claim_proof passes
+Traceback (most recent call last):
+  File "/home/hatch/workspace/goals/section-zero-blender-film/hidden_files/ops/scratch/rev-rework-vocab-fix/harness.py", line 11, in <module>
+    runpy.run_path(sys.argv[0], run_name="__main__")
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/hatch/workspace/goals/section-zero-blender-film/hidden_files/ops/test_rework_gate.py", line 205, in <module>
+    chk(jobsdb.validate(copy.deepcopy(live)) is not None,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/goals/section-zero-blender-film/hidden_files/ops/jobsdb.py", line 489, in validate
+    raise ValueError(f"job {j['id']}: type {j['type']!r} not in {TYPES}")
+ValueError: job CYCLES-U56: type 'research+build' not in ('build', 'ops', 'research', 'publish', 'review')

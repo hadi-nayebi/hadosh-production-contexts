@@ -1,0 +1,37 @@
+[
+ {
+  "probe": "H1 indirect lib resolved like Blender",
+  "pass": true,
+  "detail": "resolved ['/tmp/tmpgaasma8x/proj/unit3-build/assets/u3_props.blend', '/tmp/tmpgaasma8x/proj/kit/assets/grid.blend']"
+ },
+ {
+  "probe": "H1b collect_inputs accepts valid scene",
+  "pass": true,
+  "detail": "ok"
+ },
+ {
+  "probe": "H2 real grid.blend bound (edit would supersede)",
+  "pass": true,
+  "detail": "bound ['/tmp/tmpgaasma8x/proj/kit/assets/grid.blend', '/tmp/tmpgaasma8x/proj/unit3-build/assets/u3_props.blend']"
+ },
+ {
+  "probe": "H3 image in indirect lib resolved like Blender",
+  "pass": true,
+  "detail": "resolved ['/tmp/tmpgaasma8x/proj/kit/assets/tex.png']"
+ },
+ {
+  "probe": "G1 U3 chunks step3: start rendered, holds<=3, in-chunk only, total frames",
+  "pass": true,
+  "detail": "ok"
+ },
+ {
+  "probe": "G2 audio windows tile unit exactly at step 3",
+  "pass": true,
+  "detail": "ok"
+ },
+ {
+  "probe": "G3 one-frame off-grid chunk",
+  "pass": true,
+  "detail": "['-f', '5']"
+ }
+]

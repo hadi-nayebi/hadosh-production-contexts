@@ -1,0 +1,145 @@
+PASS type dimension: live spellings drawn from jobs.json ['build', 'ops', 'publish', 'research', 'research+build', 'review']
+PASS type dimension: 29 spellings = live + composites + unrecognised, set equality both ways on the live half
+PASS vocabulary: jobsdb.TYPES == decided set ['build', 'ops', 'publish', 'research', 'research+build', 'review']
+PASS vocabulary: every live type spelling is in the closed vocabulary
+PASS reference: complete class claim_proof passes
+PASS known-bad: claim_proof without scope flagged
+PASS known-bad: claim_proof without boundary flagged
+PASS known-bad: claim_proof without reference flagged
+PASS known-bad: claim_proof without known_bad flagged
+PASS known-bad: claim_proof without live_shape flagged
+PASS known-bad: claim_proof without enumeration flagged
+PASS known-bad: boundary with no out-of-scope flagged
+PASS known-bad: class claim with hand-picked cases, no enumeration, flagged
+PASS single-scope claim needs no enumeration test
+PASS known-bad: no claim_proof at all flagged
+PASS enumeration: 348 kind/type/request/id combinations classified as specified
+PASS known-bad: DASH-V2 (shortcut, 01:41-03:41 window) flagged by the gate
+PASS known-bad: SYS-DASH-SPLIT (shortcut, 01:41-03:41 window) flagged by the gate
+PASS known-bad: DASH-FIX-RATE-WIP (shortcut, 01:41-03:41 window) flagged by the gate
+PASS known-bad: DASH-FIX-ESTIMATE-RECUR (shortcut, 01:41-03:41 window) flagged by the gate
+PASS known-bad: REV-ROLES (shortcut, 01:41-03:41 window) flagged by the gate
+PASS known-bad: REV-ROLES-FIX (shortcut, 01:41-03:41 window) flagged by the gate
+PASS gated_ready n_rev=0: video class build without dimensions manifest never launch-ordered
+PASS gated_ready n_rev=0: unproven system job never launch-ordered
+PASS gated_ready n_rev=0: video build with no claim declaration never launch-ordered
+PASS gated_ready n_rev=0: video single-instance build with boundary launches
+PASS gated_ready n_rev=0: video class build with complete proof launches
+PASS gated_ready n_rev=0: video review job not claim-gated
+PASS gated_ready n_rev=0: plan block out of scope
+PASS gated_ready n_rev=2: video class build without dimensions manifest never launch-ordered
+PASS gated_ready n_rev=2: unproven system job never launch-ordered
+PASS gated_ready n_rev=2: video build with no claim declaration never launch-ordered
+PASS gated_ready n_rev=2: video single-instance build with boundary launches
+PASS gated_ready n_rev=2: video class build with complete proof launches
+PASS gated_ready n_rev=2: video review job not claim-gated
+PASS gated_ready n_rev=2: plan block out of scope
+PASS gated_ready n_rev=3: video class build without dimensions manifest never launch-ordered
+PASS gated_ready n_rev=3: unproven system job never launch-ordered
+PASS gated_ready n_rev=3: video build with no claim declaration never launch-ordered
+PASS gated_ready n_rev=3: video single-instance build with boundary launches
+PASS gated_ready n_rev=3: video class build with complete proof launches
+PASS gated_ready n_rev=3: video review job not claim-gated
+PASS gated_ready n_rev=3: plan block out of scope
+PASS gated_ready n_rev=None: video class build without dimensions manifest never launch-ordered
+PASS gated_ready n_rev=None: unproven system job never launch-ordered
+PASS gated_ready n_rev=None: video build with no claim declaration never launch-ordered
+PASS gated_ready n_rev=None: video single-instance build with boundary launches
+PASS gated_ready n_rev=None: video class build with complete proof launches
+PASS gated_ready n_rev=None: video review job not claim-gated
+PASS gated_ready n_rev=None: plan block out of scope
+PASS gated_ready: proven system job launches when review column has room
+PASS jobsdb validate: system job scheduled without claim_proof registrable
+PASS jobsdb validate: system job running without claim_proof refused
+PASS jobsdb validate: system job code-done without claim_proof refused
+PASS jobsdb validate: running system job with complete claim_proof passes
+PASS live shape: live register validates under the gate
+PASS live shape known-bad: live register with SYS-REWORK-GATE claim_proof removed refused
+PASS r_hygiene: ready system job without claim_proof flagged with binding order
+PASS r_hygiene: ready system job with claim_proof clean
+PASS r_hygiene: out-of-focus scheduled system job not flagged
+PASS r_hygiene: dependencies-open system job not flagged yet
+PASS one-predicate enumeration: 15660 kind/type/request/id/unit/reviews/proof combinations, gated_ready == validate predicate
+PASS known-bad REV-WIP-X: review-of-system without claim_proof filtered, as validate refuses
+PASS known-bad REV-WIP-X: no register context fails closed, never launch-ordered
+PASS reference: review-of-system with complete claim_proof launches
+PASS reference: review-of-video without claim_proof is video, not claim-gated
+PASS known-bad nested: review-of-review-of-system filtered identically
+PASS known-bad REV-WIP-X: jobsdb validate refuses it running (same answer as gated_ready)
+PASS live shape: 0 gated_ready-vs-validate mismatches on live jobs []
+PASS known-bad: U2-BUILDER-VERIFY-GEN entry shape has incomplete claim_proof
+PASS known-bad: U2-BUILDER-VERIFY-GEN shape never launch-ordered
+PASS known-bad: U2-BUILDER-VERIFY-GEN shape refused at running
+PASS known-bad: U2-BUILDER-VERIFY-GEN shape refused at code-done
+PASS reference: U2-BUILDER-VERIFY-GEN historical superseded entry untouched
+PASS known-bad: U2-FLIGHT-APEX entry shape has incomplete claim_proof
+PASS known-bad: U2-FLIGHT-APEX shape never launch-ordered
+PASS known-bad: U2-FLIGHT-APEX shape refused at running
+PASS known-bad: U2-FLIGHT-APEX shape refused at code-done
+PASS reference: U2-FLIGHT-APEX historical superseded entry untouched
+PASS known-bad: U2-SELFTEST-GEN entry shape has incomplete claim_proof
+PASS known-bad: U2-SELFTEST-GEN shape never launch-ordered
+PASS known-bad: U2-SELFTEST-GEN shape refused at running
+PASS known-bad: U2-SELFTEST-GEN shape refused at code-done
+PASS reference: U2-SELFTEST-GEN historical superseded entry untouched
+PASS known-bad: U2-SPEC entry shape has incomplete claim_proof
+PASS known-bad: U2-SPEC shape never launch-ordered
+PASS known-bad: U2-SPEC shape refused at running
+PASS known-bad: U2-SPEC shape refused at code-done
+PASS reference: U2-SPEC historical superseded entry untouched
+PASS known-bad: U2-VERIFY-CAM-ROT entry shape has incomplete claim_proof
+PASS known-bad: U2-VERIFY-CAM-ROT shape never launch-ordered
+PASS known-bad: U2-VERIFY-CAM-ROT shape refused at running
+PASS known-bad: U2-VERIFY-CAM-ROT shape refused at code-done
+PASS reference: U2-VERIFY-CAM-ROT historical superseded entry untouched
+PASS reference: U2-BUILDER-L5-ALPHA complete class entry passes and launches
+PASS known-bad: video type='research+build' no claim_proof refused at launch/running/code-done, registrable scheduled
+PASS reference: video type='research+build' single-boundary launches and runs
+FAIL known-bad: video type='Research + Build' outside vocabulary refused by name at scheduled/running/code-done, never launch-ordered
+FAIL known-bad: video type='Research + Build' single-boundary still refused by name running (no claim_proof completes a non-vocabulary type)
+FAIL known-bad: video type=['research+build'] outside vocabulary refused by name at scheduled/running/code-done, never launch-ordered
+FAIL known-bad: video type=['research+build'] single-boundary still refused by name running (no claim_proof completes a non-vocabulary type)
+FAIL known-bad: video type=['research', 'build'] outside vocabulary refused by name at scheduled/running/code-done, never launch-ordered
+FAIL known-bad: video type=['research', 'build'] single-boundary still refused by name running (no claim_proof completes a non-vocabulary type)
+FAIL known-bad: video type='banana' refused by name at scheduled and running even with complete claim_proof
+FAIL known-bad: system type='banana' refused by name at scheduled and running even with complete claim_proof
+FAIL known-bad: video type='build+banana' refused by name at scheduled and running even with complete claim_proof
+FAIL known-bad: system type='build+banana' refused by name at scheduled and running even with complete claim_proof
+FAIL known-bad: video type=['build', 'banana'] refused by name at scheduled and running even with complete claim_proof
+FAIL known-bad: system type=['build', 'banana'] refused by name at scheduled and running even with complete claim_proof
+FAIL known-bad: video type=7 refused by name at scheduled and running even with complete claim_proof
+FAIL known-bad: system type=7 refused by name at scheduled and running even with complete claim_proof
+FAIL decided: type=None refused by name at scheduled
+FAIL decided: type='' refused by name at scheduled
+FAIL decided: type='Build' refused by name at scheduled
+FAIL decided: type='BUILD' refused by name at scheduled
+FAIL decided: type=' build' refused by name at scheduled
+FAIL decided: type='build ' refused by name at scheduled
+FAIL decided: type='build+review' refused by name at scheduled
+FAIL decided: type='review+build' refused by name at scheduled
+FAIL decided: type='ops+build' refused by name at scheduled
+FAIL decided: type='test' refused by name at scheduled
+FAIL decided: type='draft' refused by name at scheduled
+FAIL decided: type=['build'] refused by name at scheduled
+FAIL decided: type=True refused by name at scheduled
+PASS decided: vocabulary type='build' registrable scheduled
+PASS decided: vocabulary type='ops' registrable scheduled
+PASS decided: vocabulary type='publish' registrable scheduled
+PASS decided: vocabulary type='research' registrable scheduled
+PASS decided: vocabulary type='research+build' registrable scheduled
+PASS decided: vocabulary type='review' registrable scheduled
+PASS decided: absent type registrable scheduled (history/fixtures)
+PASS reference: plan block (no kind/request) out of scope, spelling included
+PASS live shape: CYCLES-U56 composite entry refused running, historical done entry untouched
+FAIL video-gate enumeration: kind=system type=None status=scheduled claim=class-complete problems=False want=False launch=True raised=False want_raise=True unrec_named=True vocab_named=False
+FAIL video-gate enumeration: kind=system type=None status=scheduled claim=class-no-dims problems=False want=False launch=True raised=False want_raise=True unrec_named=True vocab_named=False
+FAIL video-gate enumeration: kind=system type=None status=scheduled claim=class-weak problems=True want=True launch=False raised=False want_raise=True unrec_named=True vocab_named=False
+FAIL video-gate enumeration: kind=system type=None status=scheduled claim=single-boundary problems=True want=True launch=False raised=False want_raise=True unrec_named=True vocab_named=False
+FAIL video-gate enumeration: kind=system type=None status=scheduled claim=single-bare problems=True want=True launch=False raised=False want_raise=True unrec_named=True vocab_named=False
+FAIL video-gate enumeration: 4872 kind/type/status/claim-scope combinations, gated_ready == validate predicate
+PASS r_hygiene: ready video build without declaration flagged with order
+PASS r_hygiene: ready video single-instance build with boundary clean
+live video-build gate counts: {('video', 'build', 'code-done', 'clean'): 1, ('video', 'build', 'done', 'clean'): 28, ('video', 'build', 'done', 'problems'): 27, ('video', 'build', 'held', 'clean'): 1, ('video', 'build', 'held', 'problems'): 62, ('video', 'build', 'scheduled', 'clean'): 3, ('video', 'build', 'scheduled', 'problems'): 3, ('video', 'build', 'superseded', 'clean'): 28, ('video', 'build', 'superseded', 'problems'): 17}
+PASS live shape: no running/code-done live entry refused by the gate
+FAILURES
+EXIT 1

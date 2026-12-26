@@ -1,0 +1,41 @@
+1 finished_at types (all jobs): {'NoneType': 457, 'str': 323, 'float': 37}
+1 review finished_at refusals: 0 []
+2 reviews dropped silently by in_window (no finished_at, no own verdict): 21
+    ('REV-checks', 'done', [])
+    ('REV-J1', 'done', [])
+    ('REV-U1-CAMPEN', 'done', [])
+    ('REV-UNREVIEWED-U1B', 'done', [])
+    ('REV-U1-LATEST', 'done', [])
+    ('REV-U1-GENFIX2', 'done', [])
+    ('REV-U1-CHECKS', 'done', [])
+    ('REV-UNSURE-J10', 'superseded', [])
+    ('REV-UNSURE-A05', 'superseded', [])
+    ('REV-UNSURE-B13', 'superseded', [])
+    ('REV-UNSURE-FA-J10', 'superseded', [])
+    ('REV-UNSURE-FA-J15', 'superseded', [])
+    ('REV-UNSURE-FA-J32', 'superseded', [])
+    ('REV-U1-LLM-SMOKE', 'done', [])
+    ('REV-KIT-ENCODE2', 'done', [])
+    ('REV-U2-FINAL', 'scheduled', [])
+    ('REV-U2-FADES-2', 'done', [('U2-FADES-KIT', 'right way', 'REV-U2-FADES-2', '2026-12-25T02:22:46-05:00'), ('U2-FADES-EXPORT', 'right way', 'REV-U2-FADES-2', '2026-12-25T02:45:00-05:00'), ('U2-FADES-C2-MEASURED', 'right way', 'REV-U2-STRIP-2', None), ('CI-COMPARE-741', 'right way', 'REV-U2-FADES-2', None)])
+    ('REV-RQ-FLAMENCO-TRIAL-3', 'scheduled', [])
+    ('REV-SYS-CPULOCK-BRIEF-SKILLS', 'scheduled', [])
+    ('REV-SYS-DEBT-DUPLICATE', 'running', [])
+    ('REV-SYS-CLAIMPROOF-QUALITY-U3-3', 'running', [])
+2b in-window reviews with no own verdict: []
+3 absent-time verdict reviews whose verdict word differs from 11:59 snapshot: []
+4 open() path literals in arrow_seat.py : []
+4 open() path literals in world_sizing.py : []
+4 open() path literals in render_policy.py : []
+4 open() path literals in drift_check.py : []
+4 open() path literals in redo_chain.py : []
+4 open() path literals in draft_core.py : []
+4 holes counted caught via G2/G2b: 8
+    REV-SYS-REDO-CHAIN-REVIEW-TYPE H2 type/reviews read differently by redo_chain predicate and | G2 field read in two modules
+    REV-CHUNK-MAP H1 10/18 boundaries start even; draft_core.validate_chunks r | G2 producer and consumer validator both read chunk starts
+    REV-U3-KIT-STAGING-4 H1 one overlap factor consumed with two meanings (x0.375) | G2 overlap read by arrow_seat and world_sizing -> joint case
+    REV-SYS-DRAFT-POLICY-2 H1 two render-identity predicates disagree | G2 render_kind read in render_policy and drift_check
+    REV-SYS-DRAFT-POLICY-2 H2 15 fps text left in docstring/order/skill lines | G2 edited-line prefix grep
+    REV-SYS-DRAFT-POLICY-3 H1 RENDER POLICY line updated in 2 of 4 skills | G2 edited-line prefix grep ('RENDER POLICY:') finds 4 files
+    REV-U3-KIT-STAGING-5 H1 shaft_d/length/overlap carried per record, not bound acro | G2b cross-record case (amended G2): seat and world records each valid 
+    REV-SYS-WRANGLER-ESTIMATE-BIND H2 promises {}/items None silent vs drift named | G2 joint malformed-partition case through wrangler and drift

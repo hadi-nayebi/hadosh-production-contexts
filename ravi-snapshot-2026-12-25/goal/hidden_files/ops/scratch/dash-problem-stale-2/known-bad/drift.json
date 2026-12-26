@@ -1,0 +1,40 @@
+{
+ "t": 1798188586.0881164,
+ "rules": 16,
+ "rules_clean": 16,
+ "per_rule": {
+  "r_voice": 0,
+  "r_focus": 0,
+  "r_wip": 0,
+  "r_hygiene": 0,
+  "r_verdict": 0,
+  "r_unsure": 0,
+  "r_render_deps": 0,
+  "r_overrun": 0,
+  "r_constraint": 0,
+  "r_dailies": 0,
+  "r_estimate": 0,
+  "r_promises": 0,
+  "r_ledger": 0,
+  "r_vocab": 0,
+  "r_contra": 0,
+  "r_mix": 0
+ },
+ "findings": [
+  {
+   "rule": "MIX",
+   "severity": "note",
+   "evidence": "1 video jobs running; no real video job available (video chain blocked on the Blender slot: RD-KIT-GRID, INV-U2-DUMP, U2-GEN-BUILD, U2-BENCH)",
+   "order": "No action required: do not invent video busywork."
+  }
+ ],
+ "closed": [
+  {
+   "key": "MIX:system",
+   "first_seen": 1798187386.2521737,
+   "closed_at": 1798188586.0881164,
+   "runs": 1
+  }
+ ],
+ "recurring": 0
+}

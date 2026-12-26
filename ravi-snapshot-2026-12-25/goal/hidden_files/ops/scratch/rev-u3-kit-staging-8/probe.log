@@ -1,0 +1,56 @@
+=== predecessor probe.py as-is ===
+A1 honest none                                             PASS []
+A2 world dims axis-permuted [hl,hb,hb]                     PASS []
+A3 tolerance stack seat x1.019 vs world x0.981 (diff 3.9%) PASS []
+A4 elliptical base +1.9%/-1.9%                             PASS []
+A5 malformed size_spans + world x0.5                       REFUSED: Head | x: size_spans/overlap_episodes malformed (list required)
+A6 one settled frame length x0.5                           REFUSED: Head | x: world dims change f12 vs f10 (camera-derived size)
+A7 delta_scale animated, no span, dims constant            REFUSED: Head | x: animated scale channel with no declared entrance/exit/overlap span (per-frame camera sizing)
+A8 rotation swaps bbox axes mid-life                       REFUSED: Head | x: world dims change f13 vs f10 (camera-derived size)
+A9 settled_dims malformed-span record: (1.0, 1.0, 1.0)
+A10 settled_dims bool frame key: (1.0, 1.0, 1.0)
+B  attr call (builder known-bad)                  scanner [(2, 'check_arrow')]
+B  from-import as alias                           scanner [(1, 'import check_arrow')]
+B  assignment alias f=S.check_arrow               scanner [(2, 'check_arrow')]
+B  getattr literal                                scanner [(2, 'getattr check_arrow')]
+B  getattr concatenated (prefilter too)           scanner [(2, 'getattr check_arrow')]
+B  dict dispatch                                  scanner [(2, 'check_arrow')]
+B  re-export via arrow_pair._S                    scanner [(2, 'check_arrow')]
+B  from arrow_pair import _S                      scanner [(2, 'check_arrow')]
+B  importlib attr call                            scanner [(3, 'check_arrow')]
+B  star import bare call                          scanner [(1, 'import * from arrow_seat'), (2, 'check_arrow')]
+B  planted alias/getattr gate modules scan -> ['kit/gate_getattr.py:3 getattr check_arrow', 'kit/gate_alias.py:2 check_arrow']
+=== own probe ===
+BAD  assignment alias                   direct=[(2, 'check_arrow')]
+BAD  getattr literal                    direct=[(2, 'getattr check_arrow')]
+BAD  getattr concat                     direct=[(2, 'getattr check_arrow')]
+BAD  getattr %-format                   direct=[(2, 'getattr check_arrow')]
+BAD  getattr f-string const part        direct=MISSES
+BAD  dict dispatch                      direct=[(2, 'check_arrow')]
+BAD  from-import as                     direct=[(1, 'import check_arrow')]
+BAD  star defining                      direct=[(1, 'import * from arrow_seat'), (2, 'check_arrow')]
+BAD  star world                         direct=[(1, 'import * from world_sizing'), (2, 'check_world_sizing')]
+BAD  relative from-import               direct=[(1, 'import check_arrows'), (2, 'check_arrows')]
+BAD  vars subscript                     direct=[(2, 'subscript check_arrow')]
+BAD  __dict__ subscript concat          direct=[(2, 'subscript check_arrow')]
+BAD  partial alias                      direct=[(2, 'check_arrow')]
+BAD  __import__ attr                    direct=[(1, 'check_arrow')]
+BAD  FLAG __dict__.get literal          direct=MISSES
+BAD  FLAG object.__getattribute__       direct=MISSES
+GOOD entry point                        direct=clean
+GOOD comment                            direct=clean
+GOOD docstring                          direct=clean
+GOOD getattr other                      direct=clean
+GOOD string literal alone               direct=clean
+GOOD dict key alone                     direct=clean
+PLANTED scan -> ['kit/gate_star.py:1 import * from arrow_seat', 'kit/gate_star.py:2 check_arrows', 'kit/gate_fromas.py:1 import check_world_sizing', 'kit/gate_dict.py:2 check_world_sizing', 'kit/gate_getattr_cat.py:2 getattr check_arrow', 'kit/gate_assign.py:2 check_arrow']
+PLANTED gate_assign.py           FLAGGED
+PLANTED gate_getattr_cat.py      FLAGGED
+PLANTED gate_getattr_pct.py      clean
+PLANTED gate_getattr_fstr.py     clean
+PLANTED gate_dict.py             FLAGGED
+PLANTED gate_fromas.py           FLAGGED
+PLANTED gate_star.py             FLAGGED
+PLANTED clean_entry.py           clean
+PLANTED clean_other.py           clean
+LIVE scan -> clean

@@ -1,0 +1,174 @@
+[
+{
+"set": "pre",
+"idx": 0,
+"line": 7,
+"sec": "Research worker",
+"sha": "adfcf6d9fca1",
+"present_in_live": true,
+"text": "Job: gather the context needed to answer or decide. Change nothing."
+},
+{
+"set": "pre",
+"idx": 1,
+"line": 9,
+"sec": "Research worker",
+"sha": "5fbccec3b2f0",
+"present_in_live": true,
+"text": "- First read `../section_zero_standards/SKILL.md` and `~/memory/topics/section-zero.md`."
+},
+{
+"set": "pre",
+"idx": 2,
+"line": 10,
+"sec": "Research worker",
+"sha": "72f1365bbfdd",
+"present_in_live": true,
+"text": "- Read real sources (scene data, F-curves, logs, repo, Drive). Measure, don't guess."
+},
+{
+"set": "pre",
+"idx": 3,
+"line": 11,
+"sec": "Research worker",
+"sha": "5125b063766e",
+"present_in_live": true,
+"text": "- Return facts with evidence (file, frame, timestamp, words spoken) and what is still uncertain."
+},
+{
+"set": "pre",
+"idx": 4,
+"line": 12,
+"sec": "Research worker",
+"sha": "410643bc4e89",
+"present_in_live": true,
+"text": "- When the answer feeds a question to Hadi, collect the full context he needs: unit, timestamp, words spoken, what is on screen now, what each option would look like."
+},
+{
+"set": "pre",
+"idx": 5,
+"line": 13,
+"sec": "Research worker",
+"sha": "aa765b89d492",
+"present_in_live": true,
+"text": "- For consistency questions, check the decision ladder: video-agnostic (same everywhere), environment (same within the set), per-asset (objectively correct, no crowded mixing)."
+},
+{
+"set": "pre",
+"idx": 6,
+"line": 16,
+"sec": "Lessons (add dated lines as Hadi's standards emerge)",
+"sha": "f85d76938679",
+"present_in_live": true,
+"text": "- Dec 23, 2026: a question to Hadi must carry full context; no internal shorthand."
+},
+{
+"set": "pre",
+"idx": 7,
+"line": 18,
+"sec": "Lessons (add dated lines as Hadi's standards emerge)",
+"sha": "ef765bb33b68",
+"present_in_live": true,
+"text": "- Lesson (Dec 23, 2026, Unit 3 item 4): before writing a proposed change or taste item, check the current state in the scene and say what the viewer would actually see change. Reason: v1 proposed making two arrowheads 'one matching colour' when they were already the same teal, so the change as written would show nothing; it had to be re-meant (Unit 2 colour ramp to one kit colour)."
+},
+{
+"set": "pre",
+"idx": 8,
+"line": 20,
+"sec": "Lessons (add dated lines as Hadi's standards emerge)",
+"sha": "17acf5d6990b",
+"present_in_live": true,
+"text": "- Prep proves inputs exist before estimating a build: narration takes for the locked lines, clean music, scene and set; a missing input is the critical path, not a footnote (dashboard Dec 23, 2026 07:30; Unit 7 narration owed)."
+},
+{
+"set": "pre",
+"idx": 9,
+"line": 21,
+"sec": "Lessons (add dated lines as Hadi's standards emerge)",
+"sha": "3c1c9000da3e",
+"present_in_live": true,
+"text": "- Draft Hadi's package in parallel with the work, one marked placeholder per pending proof, and fill each placeholder the moment its proof passes."
+},
+{
+"set": "pre",
+"idx": 10,
+"line": 22,
+"sec": "Lessons (add dated lines as Hadi's standards emerge)",
+"sha": "9c2affa78bbc",
+"present_in_live": true,
+"text": "- Show Hadi the real element in place, before and after; a marker on a frame without the element reads as part of the picture (Dec 23, 2026 grid sheet)."
+},
+{
+"set": "pre",
+"idx": 11,
+"line": 24,
+"sec": "Lessons (add dated lines as Hadi's standards emerge)",
+"sha": "1209fd1a0ef2",
+"present_in_live": true,
+"text": "- Dec 24, 2026: any fal/narration job reads section_zero_narration_fal/SKILL.md first (combine lines into one request; separate only for different settings)."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 11,
+"sec": "Right way (professional method)",
+"sha": "46160995215b",
+"text": "- Method: evidence-first investigation. Every fact is re-derived from its primary source (scene data, F-curves, logs, repo, register), not copied from a report, the way a reproducible build is verified by rebuilding it from source and comparing checksums (https://reproducible-builds.org/events/berlin2016/reproduciblebuildsdefinitionII/ ); read every line of the thing under study rather than sampling (Google code review practice: https://google.github.io/eng-practices/review/reviewer/looking-for.html ); look for the root cause, not the first plausible one (Google SRE postmortem culture: https://sre.google/sre-book/postmortem-culture/ ). Method questions are answered from cited professional sources (Blender manual, studio pipeline practice), never invented."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 12,
+"sec": "Right way (professional method)",
+"sha": "27cd1da5bee0",
+"text": "- Forbidden shortcuts: repeating another worker's number without measuring it; judging a file by keyword instead of content (the Dec 25 16:42 Unit 3 audit counts); an uncited method; hiding what is still uncertain; a proposal that would change nothing on screen."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 13,
+"sec": "Right way (professional method)",
+"sha": "29b64749fb5c",
+"text": "- The film-wide method rules (fix flow, research both sides, pre-render audit, no \"unsure\", no first drafts, right first time) live in `../section_zero_standards/SKILL.md` \"Right way method\"; read them there."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 31,
+"sec": "Lessons (add dated lines as Hadi's standards emerge)",
+"sha": "93d704859844",
+"text": "- Pre-render method audit (Hadi, Dec 24, 2026 23:47): the research worker writes the complete item list of the unit (every asset and animation and how it is built); the full rule is in section_zero_standards \"Right way method\"."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 32,
+"sec": "Lessons (add dated lines as Hadi's standards emerge)",
+"sha": "74ad451e3113",
+"text": "- Write jobs.json only through hidden_files/ops/jobsdb.py (JOBS-LOCK, Dec 24, 2026; home: worker_ops)."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 33,
+"sec": "Lessons (add dated lines as Hadi's standards emerge)",
+"sha": "207ede1f9488",
+"text": "- Heavy non-Blender steps (ffmpeg, PNG sweeps, long test suites) while the render runs go through `render-slot/cpulock --job <JOB_ID> -- nice -n 15 <cmd>`; reads and short probes take no lock; Blender takes blender.lock only. Home with the measurements: worker_build \"Heavy steps\" (SYS-CPULOCK-BRIEF-SKILLS / -PRIORITY / -MIGRATE-CALLERS, Dec 25, 2026)."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 34,
+"sec": "Lessons (add dated lines as Hadi's standards emerge)",
+"sha": "99a4eb4b4a30",
+"text": "- Dec 25, 2026 (SKILLS-RIGHT-WAY-AUDIT): six method rules copied here from other skills became pointers to their homes (standards, worker_build, worker_ops), so a change lands in one place."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 37,
+"sec": "Builder-brief checklist",
+"sha": "8faba888172a",
+"text": "- When research feeds a builder brief, the brief carries the 8-point builder-brief checklist (adopted Dec 25, 2026 18:41); its one home is `../worker_build/SKILL.md`."
+}
+]

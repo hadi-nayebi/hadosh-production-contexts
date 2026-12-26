@@ -1,0 +1,132 @@
+[
+ [
+  "P1 indirect chain mixed abs/rel resolves to real files",
+  true,
+  "[('font', '/tmp/rdp4-olrtjnut/proj/kit/fonts/DM.ttf'), ('image', '/tmp/rdp4-olrtjnut/abs/tex/wood.png'), ('image', '/tmp/rdp4-olrtjnut/proj/kit/assets/tex/grain.png'), ('library', '/tmp/rdp4-olrtjnut/abs/workshop_set.blend'), ('library', '/tmp/rdp4-olrtjnut/proj/kit/assets/grid.blend'), ('library', '/tmp/rdp4-olrtjnut/proj/unit3-build/assets/u3_props.blend')]"
+ ],
+ [
+  "P1b decoy at parent-relative location never bound",
+  true,
+  ""
+ ],
+ [
+  "P2 image owned by indirect lib resolves against that lib file",
+  true,
+  ""
+ ],
+ [
+  "P2b image owned by abs depth-2 lib",
+  true,
+  ""
+ ],
+ [
+  "P2c font owned by direct lib (climbing ..)",
+  true,
+  ""
+ ],
+ [
+  "P3 in-Blender fidelity check agrees with bpy.path.abspath on the chain",
+  true,
+  ""
+ ],
+ [
+  "P3b fidelity check catches a parent-relative rule",
+  true,
+  ""
+ ],
+ [
+  "P4 samples None accepted=True",
+  true,
+  "True"
+ ],
+ [
+  "P4 samples 1 accepted=True",
+  true,
+  "True"
+ ],
+ [
+  "P4 samples 3 accepted=True",
+  true,
+  "True"
+ ],
+ [
+  "P4 samples 0 accepted=False",
+  true,
+  "False"
+ ],
+ [
+  "P4 samples 4 accepted=False",
+  true,
+  "False"
+ ],
+ [
+  "P4 samples True accepted=False",
+  true,
+  "False"
+ ],
+ [
+  "P4 samples 2.0 accepted=False",
+  true,
+  "False"
+ ],
+ [
+  "P4 samples '1' accepted=False",
+  true,
+  "False"
+ ],
+ [
+  "P4 samples -1 accepted=False",
+  true,
+  "False"
+ ],
+ [
+  "P5 preset_diff passes percent 30 samples 1",
+  true,
+  "[]"
+ ],
+ [
+  "P5b preset_diff refuses samples row 1 when draft says 3",
+  true,
+  ""
+ ],
+ [
+  "P5c unknown frame-step row refused (step never a scene change)",
+  true,
+  ""
+ ],
+ [
+  "P6 bound chunk clean at same params",
+  true,
+  "[]"
+ ],
+ [
+  "P6b samples change named",
+  true,
+  "['manifest samples 1 != 3']"
+ ],
+ [
+  "P7 edit of indirect real library forces re-draw",
+  true,
+  "['input library /tmp/rdp4-olrtjnut/proj/kit/assets/grid.blend changed (sha256 bdc88cd7dbdb.. != recorded 2d711642b726..)']"
+ ],
+ [
+  "P7b edit of image owned by indirect lib named",
+  true,
+  ""
+ ],
+ [
+  "P8 manifest without samples = unknown provenance",
+  true,
+  "manifest keys ['blend', 'blend_sha256', 'chunk', 'end', 'inputs', 'percent', 'start', 'step', 'unit'] != ['blend', 'blend_sha256', 'chunk', 'end', 'inputs', 'percent', 'samples', 'start', 'step', 'unit']"
+ ],
+ [
+  "P8b prep re-draws all frames of a no-samples manifest",
+  true,
+  "[1, 4, 7, 10]"
+ ],
+ [
+  "P9 Blender stage at samples differing from prep refused",
+  true,
+  "draft bind REFUSED: manifest samples 1 != 2 (blend changed after prep?)"
+ ]
+]

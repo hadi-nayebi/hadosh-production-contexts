@@ -1,0 +1,586 @@
+[
+{
+"set": "pre",
+"idx": 0,
+"line": 3,
+"sec": "Blender Film Atomic Changes",
+"sha": "e42c314fd279",
+"present_in_live": true,
+"text": "For Section Zero, the full per-unit process is in [Section Zero Unit Upgrade](../section_zero_unit_upgrade/SKILL.md) and the standing film-wide standards for labels, arrows, grids, missing animation and narration are in [Section Zero Standards](../section_zero_standards/SKILL.md). Read both first. This skill carries only the atomic-change layer. Every worker brief also names the worker-type skill for that job. If no skill covers the task, write one before launching the worker, and add each new lesson to it the same day."
+},
+{
+"set": "pre",
+"idx": 1,
+"line": 7,
+"sec": "Ground yourself in the current cut",
+"sha": "193ee7bdc071",
+"present_in_live": true,
+"text": "- Read the project topic file in memory and the repository rules and production manifest before touching a scene. Current cut numbers, locks, and branch names live there and go stale in a skill."
+},
+{
+"set": "pre",
+"idx": 2,
+"line": 9,
+"sec": "Ground yourself in the current cut",
+"sha": "3007a8f1e544",
+"present_in_live": true,
+"text": "- Treat another builder's report, including a pasted summary from another AI tool, as a claim to check rather than a fact. Verify the frame count, frame rate, resolution, file hash, and scene frame ranges yourself before repeating any of them."
+},
+{
+"set": "pre",
+"idx": 3,
+"line": 11,
+"sec": "Ground yourself in the current cut",
+"sha": "7f25bb18abd9",
+"present_in_live": true,
+"text": "- State exactly which baseline you compared against when you report that earlier units or audio are unchanged. Name any step in the chain you inferred instead of measured."
+},
+{
+"set": "pre",
+"idx": 4,
+"line": 13,
+"sec": "Ground yourself in the current cut",
+"sha": "e3717c653202",
+"present_in_live": true,
+"text": "- A request to fix a unit already covers unlocking and updating it, locked or not. Never ask permission the request already gives, and never mention a blocking question without asking it in full. Change locked narration wording only where the user allows it, and show exact new wording before generating voice for it. Present style observations as the user's call, never as settled changes."
+},
+{
+"set": "pre",
+"idx": 5,
+"line": 15,
+"sec": "Ground yourself in the current cut",
+"sha": "0ae9649a4a13",
+"present_in_live": true,
+"text": "- Work on a fresh working copy of the extracted project. Leave the only copy, the Drive originals, and another builder's branch alone until the user approves publishing."
+},
+{
+"set": "pre",
+"idx": 6,
+"line": 17,
+"sec": "Ground yourself in the current cut",
+"sha": "825930d592e8",
+"present_in_live": true,
+"text": "- Put new work on a new branch stacked on the current cut branch and open it as a pull request into that branch, so each unit stays reviewable on its own. Confirm the base branch from the open pull requests first."
+},
+{
+"set": "pre",
+"idx": 7,
+"line": 19,
+"sec": "Ground yourself in the current cut",
+"sha": "ea1b57fb92c8",
+"present_in_live": true,
+"text": "- Route around a timed out approval instead of re-requesting the same broad listing. Pull requests and project docs usually name the branches you need."
+},
+{
+"set": "pre",
+"idx": 8,
+"line": 21,
+"sec": "Ground yourself in the current cut",
+"sha": "a54bf968d237",
+"present_in_live": true,
+"text": "- Keep the critical path first. Finish and get one unit watched and locked before widening scope to more units. A new standard goes to the next unbuilt unit unless the user calls it a defect in a finished one. Retrofitting each new standard across several finished units multiplies re-renders and re-reviews, and a worker count or a clean dashboard is not output. Keep the render that produces the next watchable unit running ahead of process work. While that unit renders, code work on the next unit may proceed. Process work counts only when it traces to a problem the film or a review actually revealed and measured video throughput improves. Never invent busywork to hit a worker count."
+},
+{
+"set": "pre",
+"idx": 9,
+"line": 23,
+"sec": "Ground yourself in the current cut",
+"sha": "6129f64f243c",
+"present_in_live": true,
+"text": "- Decide at the right level, never by blanket rule and never arbitrarily. Video-agnostic choices stay identical film-wide. An environment look stays identical wherever that environment appears. Asset choices such as exits, origins, grids and their timing are decided per asset in that unit, with the same kind of thing never behaving differently in nearby scenes. When the user corrects one case, record the principle and its reason, not a universal rule."
+},
+{
+"set": "pre",
+"idx": 10,
+"line": 25,
+"sec": "Ground yourself in the current cut",
+"sha": "2c6732d7ed16",
+"present_in_live": true,
+"text": "- Turn every request, the user's or one you detect, into atomic jobs in the project register before work starts. Each job has one type, one output, its own estimate, its own worker and the skills it must read, and is running, scheduled with named dependencies, or done. Zero work debt means every request has a live job, not a line saying debt is none. Write the register only through its locked helper, never by opening and dumping the file, and record queue minutes apart from work minutes."
+},
+{
+"set": "pre",
+"idx": 11,
+"line": 29,
+"sec": "Make one atomic change",
+"sha": "43014edddd11",
+"present_in_live": true,
+"text": "- Start a timer when the user's change note arrives and estimate each stage before starting. Time each approved fix on its own, with its own worker when workers are used, even when several fixes share one render. Report edit, render, splice and check times separately against the standing target of under five minutes for one atomic change."
+},
+{
+"set": "pre",
+"idx": 12,
+"line": 31,
+"sec": "Make one atomic change",
+"sha": "8dd2342d043a",
+"present_in_live": true,
+"text": "- Change only what the note asks for, and search for the same defect in nearby frames and units the note did not name. Map the note to the tightest local frame range it can affect, using the cue sheet to convert film time to unit-local frames."
+},
+{
+"set": "pre",
+"idx": 16,
+"line": 39,
+"sec": "Make one atomic change",
+"sha": "f0ac0d40ac72",
+"present_in_live": true,
+"text": "- Read the project's own scripts before running them and confirm they work offline with no pushes and no credentials. Run them only on the working copy."
+},
+{
+"set": "pre",
+"idx": 17,
+"line": 41,
+"sec": "Make one atomic change",
+"sha": "f808434c8531",
+"present_in_live": true,
+"text": "- Check that the installed Blender version matches the version the project was built with before opening scenes. A version mismatch can change the render even when the edit is right."
+},
+{
+"set": "pre",
+"idx": 18,
+"line": 43,
+"sec": "Make one atomic change",
+"sha": "f2de5bb10247",
+"present_in_live": true,
+"text": "- Diagnose motion from the real F-curves and the per-frame screen path before changing it. A path that looks straight or slow on screen can have a different cause in the curves, and the camera angle can flatten a true arc, so measure in camera space before and after."
+},
+{
+"set": "pre",
+"idx": 19,
+"line": 45,
+"sec": "Make one atomic change",
+"sha": "a1b734825888",
+"present_in_live": true,
+"text": "- Check the physical details the eye catches first. Elements launch from a sensible origin, fly a true ballistic arc, grow from a dot to full size at the apex, and keep their bounces."
+},
+{
+"set": "pre",
+"idx": 20,
+"line": 47,
+"sec": "Make one atomic change",
+"sha": "a137b357371d",
+"present_in_live": true,
+"text": "- Import the shared production kit for arc, grow, bounce, exit, pause, audio and encode logic when the project has one. Writing a second copy of the same motion code is how two units end up with visibly different arcs."
+},
+{
+"set": "pre",
+"idx": 21,
+"line": 49,
+"sec": "Make one atomic change",
+"sha": "b5eab842cde6",
+"present_in_live": true,
+"text": "- Place every object at its real location in world space, sized and oriented from scene geometry and meaning. Only the camera moves. Never place, size or rotate anything to look right from one camera position or pin it in front of the lens. Text cards may face the camera in rotation only, with position and size world-fixed. Every origin shares one up direction and one ground plane, parallel everywhere and unchanged by camera moves. A grid sits exactly on its arrow hub, and grids on screen together align exactly, proven with numbers per frame from the same data the arrows use."
+},
+{
+"set": "pre",
+"idx": 22,
+"line": 51,
+"sec": "Make one atomic change",
+"sha": "feb340c3dcf6",
+"present_in_live": true,
+"text": "- Build a repeated asset once as a master object or linked library asset and instance it at each place it appears, changing only what must change such as location, size and alpha timing. Never rebuild grids, arrows or labels from scratch per occasion, and never create one object per dash or line segment. Dashed lines keep constant dash and gap length on screen, with more dashes as the camera nears and no long breaks. Solid lines stay readable at their settled minimum screen width."
+},
+{
+"set": "pre",
+"idx": 23,
+"line": 53,
+"sec": "Make one atomic change",
+"sha": "bb675e7660b3",
+"present_in_live": true,
+"text": "- Show absence with render visibility, never by holding an object at near-zero scale. Keep scale keys only for a visible grow or shrink motion, and check visibility on each renderable object or collection instance, since it is not inherited through parents."
+},
+{
+"set": "pre",
+"idx": 24,
+"line": 55,
+"sec": "Make one atomic change",
+"sha": "c88ae37310fb",
+"present_in_live": true,
+"text": "- When you replace a motion, audit what the old motion left behind. Delete every later key on that channel and check its location keys, then evaluate the curve frame by frame past the new end. Stale keys are how an element blinks back for a frame or overshoots its resting place after the new motion ends."
+},
+{
+"set": "pre",
+"idx": 25,
+"line": 57,
+"sec": "Make one atomic change",
+"sha": "1c8afebb9994",
+"present_in_live": true,
+"text": "- Make every per-frame decision time-stable. Which overlapping arrowhead shrinks or which label wins is decided once for the whole overlap with a tie rule and eased in and out, never re-decided frame by frame on near-equal sizes. Rounding noise flipping the winner each frame is visible flicker."
+},
+{
+"set": "pre",
+"idx": 26,
+"line": 59,
+"sec": "Make one atomic change",
+"sha": "06a61a9103b0",
+"present_in_live": true,
+"text": "- Treat a pause or timing change as an audio change, not a picture splice. Move whole voice takes and put only silence between them. Keep the background music as one continuous unedited run inside the unit and change only its volume. Never repeat music beats to fill a longer pause. Pause lengths come from researched values for that pause type and never exceed the researched upper bound. Never pick an arbitrary number. When a visual needs more time than an in-range pause gives, let it run under the narration or add a short line that explains meaning, never one that narrates the picture. Show wording choices as video versions of just that passage for the user to choose after watching."
+},
+{
+"set": "pre",
+"idx": 27,
+"line": 61,
+"sec": "Make one atomic change",
+"sha": "e8cb72856f48",
+"present_in_live": true,
+"text": "- Fix the structure, not the symptom. A sound effect baked into the music is fixed with a clean music source and the effect as its own separate sound, never by dipping the music over it. When the proper fix needs something not yet in hand, deliver the finished part openly marked as partial and say what it waits on, rather than a complete version built on a rejected patch."
+},
+{
+"set": "pre",
+"idx": 28,
+"line": 65,
+"sec": "Render only what the proof needs",
+"sha": "05c721017a9a",
+"present_in_live": true,
+"text": "- Choose the proof case by case. There is no universal render rule. Some changes are proven in code alone from curves, keys and scans. Some need one frame. Some need a few frames or a short stretch. A handful of related updates can share one batch render, after which every update is checked again and only what is missing or wrong is redone. Never render more than the proof needs and never skip a render the proof needs. Write the choice and its reason per update in the changes log."
+},
+{
+"set": "pre",
+"idx": 29,
+"line": 67,
+"sec": "Render only what the proof needs",
+"sha": "e14d73cdc749",
+"present_in_live": true,
+"text": "- For a choice the user must judge, such as a label size, show the options in one frame, half the elements in one option and half in the other, each built the way it would really ship at its fair best. An option shown at a disadvantage the real version would not have is a false comparison."
+},
+{
+"set": "pre",
+"idx": 30,
+"line": 69,
+"sec": "Render only what the proof needs",
+"sha": "df4a1f19eb8a",
+"present_in_live": true,
+"text": "- When frames do change, re-render only the affected frames and splice them into both the unit video and the full film. Reuse the tested fast-change tool and its readme in the project workspace when they exist, and read its help output before the first run in a session."
+},
+{
+"set": "pre",
+"idx": 31,
+"line": 71,
+"sec": "Render only what the proof needs",
+"sha": "6833730e5e13",
+"present_in_live": true,
+"text": "- Replace frames only inside the keyframe window around the change, so packets outside the window are stream copied untouched."
+},
+{
+"set": "pre",
+"idx": 32,
+"line": 73,
+"sec": "Render only what the proof needs",
+"sha": "60f28c127838",
+"present_in_live": true,
+"text": "- Measure the per-frame render cost for the unit and shot type before promising the five-minute target. Camera moves and full Cycles frames can cost seconds each while static or CPU-drawn frames cost a fraction of a second, so estimate how many changed frames fit."
+},
+{
+"set": "pre",
+"idx": 34,
+"line": 77,
+"sec": "Render only what the proof needs",
+"sha": "861ce80309e2",
+"present_in_live": true,
+"text": "- Keep the same renderer the project uses. Switching renderers to gain speed changes the look and can be unreliable headless without a graphics card."
+},
+{
+"set": "pre",
+"idx": 35,
+"line": 79,
+"sec": "Render only what the proof needs",
+"sha": "5430b2f23589",
+"present_in_live": true,
+"text": "- Run one render at a time on a small machine."
+},
+{
+"set": "pre",
+"idx": 36,
+"line": 81,
+"sec": "Render only what the proof needs",
+"sha": "7d6175618ed4",
+"present_in_live": true,
+"text": "- Judge memory by your own processes and memory pressure, not by total minus available. Most of a shared machine can be held outside your processes, and a gate built on that reading may never open. Check that every wait gate can actually be reached and give it a maximum wait."
+},
+{
+"set": "pre",
+"idx": 37,
+"line": 83,
+"sec": "Render only what the proof needs",
+"sha": "d801b7a0a934",
+"present_in_live": true,
+"text": "- Never let a job wait past twice its estimate. At that point stop it, keep what it made, and measure the exact cause first, such as queue time against work time, items done against total and their rate, a loop, a gate or a bug. Fix that cause, then re-estimate from the measured rate and restart. A bigger estimate or a retry alone is never the fix. A dashboard flag or a message to a worker is not action on its own. An order is done only when its result can be seen."
+},
+{
+"set": "pre",
+"idx": 39,
+"line": 89,
+"sec": "Verify everything else stayed put",
+"sha": "934ba97d5d8e",
+"present_in_live": true,
+"text": "- Check that the frame count, frame rate, and dimensions still match, that packets outside the replaced window are identical, and that decoded frames outside the window match the original. For a picture-only change the audio packets stay identical. For a timing change, prove the music is still one continuous run with a sample-exact comparison against its source, and report the downstream frame shift for later units."
+},
+{
+"set": "pre",
+"idx": 40,
+"line": 91,
+"sec": "Verify everything else stayed put",
+"sha": "3017a344198c",
+"present_in_live": true,
+"text": "- Confirm the edited frames actually show the requested change, with stills or a short clip around the change rather than trust in the edit."
+},
+{
+"set": "pre",
+"idx": 41,
+"line": 93,
+"sec": "Verify everything else stayed put",
+"sha": "340561cf44fc",
+"present_in_live": true,
+"text": "- Check motion over time, not only in stills. Run the blink and overshoot scans before objective QA and plot size and visibility per frame through every range the element is on screen. A one-frame blink, a size jump between frames or a slide past the resting place passes a still and fails on screen."
+},
+{
+"set": "pre",
+"idx": 43,
+"line": 97,
+"sec": "Verify everything else stayed put",
+"sha": "875d8235a1aa",
+"present_in_live": true,
+"text": "- Pace every visual event to the narration it serves. A grid keeps constant contrast while it is on, appears only when the view is in that origin space, and stays while the narration is about that space. An event that opens and fades inside one word reads as a flash even when its frames are correct. Measure the event against the spoken phrase it belongs to, and check that fades dissolve to nothing with no sharp line end or boundary."
+},
+{
+"set": "pre",
+"idx": 44,
+"line": 99,
+"sec": "Verify everything else stayed put",
+"sha": "90100c0cf7b2",
+"present_in_live": true,
+"text": "- Show proof as the real element in place, before and after, at the size the user judges it. A marker or dashed circle drawn on a frame without the element reads as part of the picture and cannot be judged. Check what is on screen now before proposing a change, and say what the viewer would actually see change."
+},
+{
+"set": "pre",
+"idx": 45,
+"line": 101,
+"sec": "Verify everything else stayed put",
+"sha": "f0fe583b8c3b",
+"present_in_live": true,
+"text": "- Expect a re-render to look identical without being byte identical when encoder versions differ. Report that as normal instead of chasing byte equality."
+},
+{
+"set": "pre",
+"idx": 46,
+"line": 103,
+"sec": "Verify everything else stayed put",
+"sha": "1bfe747cea85",
+"present_in_live": true,
+"text": "- Expect a private production copy of a scene file to hash differently from a public viewer copy. Check which copy you hold before treating a hash mismatch as damage."
+},
+{
+"set": "pre",
+"idx": 47,
+"line": 107,
+"sec": "Present and publish the result",
+"sha": "4cfaa7c13452",
+"present_in_live": true,
+"text": "- Lead with whether the change is done, the total time with its stage breakdown, and what you verified stayed unchanged. Put the full evidence in a linked report instead of a dense wall of text in chat."
+},
+{
+"set": "pre",
+"idx": 48,
+"line": 109,
+"sec": "Present and publish the result",
+"sha": "5a7cc522ea99",
+"present_in_live": true,
+"text": "- Attach a phone-sized clip of the changed stretch and labelled stills when the user needs to judge motion or readability. Every time a unit is sent, also send the joined film from Unit 1 up to that unit, so the user can watch it all at once in context."
+},
+{
+"set": "pre",
+"idx": 49,
+"line": 111,
+"sec": "Present and publish the result",
+"sha": "ccde25684e3f",
+"present_in_live": true,
+"text": "- Follow the standing reply format in the soul and identity files for every message about the work, including short progress notes and handoffs."
+},
+{
+"set": "pre",
+"idx": 50,
+"line": 113,
+"sec": "Present and publish the result",
+"sha": "d3d519fad98f",
+"present_in_live": true,
+"text": "- Ask only for the decision that is the user's, such as a verdict on a cut or whether a style note is worth changing. Never ask the user to freeze, lock or approve a unit before they have watched it. The verdict follows watching, so deliver first and ask after. Do not judge per-grid choices until the user has watched the whole joined film."
+},
+{
+"set": "pre",
+"idx": 51,
+"line": 115,
+"sec": "Present and publish the result",
+"sha": "dfe3b79f9f1e",
+"present_in_live": true,
+"text": "- Give every question its full context in the question itself. Name the unit, the exact moment with its timestamp and the words being spoken, what happens on screen now, what each option would look like, and which option you recommend and why. Never ask in shorthand the user would have to decode."
+},
+{
+"set": "pre",
+"idx": 52,
+"line": 117,
+"sec": "Present and publish the result",
+"sha": "f29a4bceae33",
+"present_in_live": true,
+"text": "- Create Drive files in the right folder under the one project root from the start. Never plan a batch of Drive moves or sharing changes to tidy up afterwards, because each one can raise its own approval card and that setting may offer no allow option. Stop a batch at the first unexpected approval instead of letting cards accumulate."
+},
+{
+"set": "pre",
+"idx": 53,
+"line": 119,
+"sec": "Present and publish the result",
+"sha": "ae21a8038f29",
+"present_in_live": true,
+"text": "- Push only text through the GitHub connector. Put blends, audio and video in the Drive cut folder and list their hashes in the repo handoff, then read both sides back to confirm they arrived."
+},
+{
+"set": "pre",
+"idx": 54,
+"line": 123,
+"sec": "Available connectors",
+"sha": "8ee2a09db201",
+"present_in_live": true,
+"text": "- [GitHub](/opt/hatch/connectors/github/CONNECTOR.md) for the project repository, branches, and pull requests that hold each cut."
+},
+{
+"set": "pre",
+"idx": 55,
+"line": 125,
+"sec": "Available connectors",
+"sha": "f613044aa315",
+"present_in_live": true,
+"text": "- [Google Drive](/opt/hatch/connectors/google_drive/CONNECTOR.md) for the production folders, unit videos, and review copies."
+},
+{
+"set": "pre",
+"idx": 56,
+"line": 127,
+"sec": "Available connectors",
+"sha": "b88720b0b8dd",
+"present_in_live": true,
+"text": "- Use `muse.connector_search` to find other connectors and `muse.skill_search` to find related skills."
+},
+{
+"set": "pre",
+"idx": 57,
+"line": 129,
+"sec": "Available connectors",
+"sha": "39e8c6d5fed9",
+"present_in_live": true,
+"text": "- If nothing here fits, look on the web for a maintained API or MCP server and set it up with [Custom Connectors and MCPs](/opt/muse/skills/custom-connector-setup/SKILL.md), or build a custom connector."
+},
+{
+"set": "pre",
+"idx": 58,
+"line": 133,
+"sec": "Alternatives for better results",
+"sha": "838b307eaac0",
+"present_in_live": true,
+"text": "- Run an identity test first, re-rendering a short range unchanged, to prove the edit, splice, and verify pipeline before the first real feedback change."
+},
+{
+"set": "pre",
+"idx": 59,
+"line": 135,
+"sec": "Alternatives for better results",
+"sha": "a9e0503a4c28",
+"present_in_live": true,
+"text": "- Build a contact sheet of stills every half second with film time labels to judge camera choreography without scrubbing the whole film."
+},
+{
+"set": "pre",
+"idx": 60,
+"line": 137,
+"sec": "Alternatives for better results",
+"sha": "57eb5b92a7f9",
+"present_in_live": true,
+"text": "- Compare the new cut against the previous cut frame by frame to find exactly where the picture starts differing, instead of trusting a summary of what changed."
+},
+{
+"set": "pre",
+"idx": 61,
+"line": 139,
+"sec": "Alternatives for better results",
+"sha": "53df0835d3dc",
+"present_in_live": true,
+"text": "- Send dailies, a quick preview of a changed stretch, as soon as the stretch changes, instead of hiding work until a final render."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 7,
+"sec": "Right way (professional method)",
+"sha": "32e82be7ba22",
+"text": "- Method: a VFX shot-change workflow. A note is anchored to a frame and a version, the change is the smallest one that answers it, the new version is reviewed against the previous one before anyone else sees it, and published versions are never overwritten (sources: VFX review process, https://skilldb.dev/skills/vfx-production-skills/vfx-review-process ; VFX pipeline overview, https://skilldb.dev/skills/vfx-production-skills/vfx-pipeline-overview ; notes anchored to frame and version, https://frooty.ai/blog/vfx-pipeline-workflow-guide ). Shared assets are linked library data, not per-shot copies (Blender manual, Library Overrides: https://docs.blender.org/manual/en/3.2/files/linked_libraries/library_overrides.html )."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 8,
+"sec": "Right way (professional method)",
+"sha": "3a6a0d4b45d3",
+"text": "- Forbidden shortcuts: placing anything to look right from one camera; editing a whole unit for a one-frame note; rendering more than the proof needs or skipping a render the proof needs; trusting an edit without looking at the changed frames; a check that has never failed on a known-bad copy; showing Hadi a first pass that was not reviewed."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 9,
+"sec": "Right way (professional method)",
+"sha": "de59056251a6",
+"text": "- The film-wide method rules (research both sides, one production method, pre-render audit, no \"unsure\", scene from code, fix flow) have one home: [Section Zero Standards](../section_zero_standards/SKILL.md), \"Right way method\". This skill points there instead of copying them."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 39,
+"sec": "Make one atomic change",
+"sha": "c3c90f432ee1",
+"text": "- For a unit rebuilt from a declarative spec, the atomic change is a spec edit under five minutes, then automatic full regeneration with no render, then an every-frame compare against the footage actually reused, then rendering only the changed frames. Patching an inherited scene file with a small script is legacy work for units not yet rebuilt. Restore any temporary state on both sides of the changed range when the change is meant to be local. Until the unit is locked, \"rendering\" means re-drawing only the changed draft chunk (render policy in the standards skill)."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 41,
+"sec": "Make one atomic change",
+"sha": "f2686d2567a3",
+"text": "- Fixes never wait on Blender or on a render slot. Write and verify each fix at code level first, in parallel where fixes are independent, then apply verified fixes in one Blender session per unit (or per chunk, since chunks apply to building too, Hadi Dec 25, 2026 21:03), then draft. Blender never waits on code tests (Hadi's yes, Dec 25, 2026 21:19): film checks judge the built picture and travel with the draft, and a failed film check refuses delivery, not the build. One named owner admits Blender sessions in the written order. A written order with no owner does not enforce itself."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 43,
+"sec": "Make one atomic change",
+"sha": "3c35f999987e",
+"text": "- Research the professional method before building, and have the reviewer research it independently; cite it in the job note; the verdict is right way or shortcut, never unsure. Full rule: section_zero_standards \"Right way method\"."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 81,
+"sec": "Render only what the proof needs",
+"sha": "3d436fe6a89c",
+"text": "- Until a unit is locked every render is a fast draft per chunk (render policy in the standards skill: every 3rd frame, 40% size, samples 1); full quality renders only for locked units, in the final queue. A new kind of intermediate step is labelled untested until it has run once."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 91,
+"sec": "Render only what the proof needs",
+"sha": "d9105bfb0954",
+"text": "- Before a unit renders its final, the pre-render method audit (home: section_zero_standards \"Right way method\") must be right way. It belongs to a unit becoming stable, not to every atomic fix."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 101,
+"sec": "Verify everything else stayed put",
+"sha": "8ad284437b7b",
+"text": "- Prove every check before it can stop work. A check is code. In plain Python, with no Blender session, it must pass on the approved reference and fail on a known bad version, and the builder refuses to start without that proof. Read evaluated scene state for proof, never stored keys alone, because keys miss constraints, drivers and modifiers. When a fix changes the expected side of an assert, check the new expected against the raw reference, and require an intended difference to actually be present in the right direction, or a file that still has the old bug passes with zero rows. Only checks of what the viewer would see may stop film work, and they stop delivery, never the Blender build (Hadi, Dec 25, 2026 18:32 and 21:19)."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 149,
+"sec": "Lessons",
+"sha": "fe90cd8c1ecb",
+"text": "- Dec 25, 2026 (SKILLS-RIGHT-WAY-AUDIT): this skill had no Right way section and still offered a lower-resolution preview as \"one option\" after drafts became the standing step (render policy 15:29, draft step 16:31). Method rules now point to the standards skill instead of being copied here, so they cannot drift."
+}
+]

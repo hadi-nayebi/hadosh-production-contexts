@@ -1,0 +1,27 @@
+refused {'type': b'build'} -> job P1: type b'build' not in ('build', 'ops', 'research', 'publish', 'review', 'research+build')
+refused {'type': 'build\x00'} -> job P1: type 'build\x00' not in ('build', 'ops', 'research', 'publish', 'review', 'research+build')
+refused {'type': 'build\n'} -> job P1: type 'build\n' not in ('build', 'ops', 'research', 'publish', 'review', 'research+build')
+refused {'admission_role': b'render'} -> job P1: admission_role b'render' not in ('render', 'film_gate')
+refused {'admission_role': 'render\x00'} -> job P1: admission_role 'render\x00' not in ('render', 'film_gate')
+refused {'type': 'research+build+ops'} -> job P1: type 'research+build+ops' not in ('build', 'ops', 'research', 'publish', 'review', 'research+build')
+refused {'type': 'ops+research'} -> job P1: type 'ops+research' not in ('build', 'ops', 'research', 'publish', 'review', 'research+build')
+accepted {'type': 'research+build'}
+accepted {}
+accepted {'admission_role': 'film_gate', 'type': 'ops'}
+catalogue survivors/holes:
+ known-bad catalogue:
+missing_vs_empty: mutants PASS wrongly: jobs set []; jobs.0.type deleted; jobs.0.admission_role deleted
+declared_evidence_skipped: not applicable to this input -- name it in the job evidence with the reason, or pass allow_not_applicable
+bool_fraction_as_int: not applicable to this input -- name it in the job evidence with the reason, or pass allow_not_applicable
+nonfinite_value: not applicable to this input -- name it in the job evidence with the reason, or pass allow_not_applicable
+one_side_only: not applicable to this input -- name it in the job evidence with the reason, or pass allow_not_applicable
+proof_not_content_bound: mutants PASS wrongly: jobs.0.id data mutated, proof untouched
+enum_and_spelling: mutants PASS wrongly: jobs.0.id string -> 'FOO'; jobs.0.id string -> ' P1 '; jobs.0.id string -> 'P1+x'; jobs.0.id non-ASCII digit suffix; jobs.0.type key renamed (typo); jobs.0.admission_role key renamed (typo)
+set_equality_both_ways: mutants PASS wrongly: <root> extra entry invented; jobs entry 0 dropped; jobs.0 extra entry invented; jobs.0.type container/entry deleted; jobs.0.admission_role container/entry deleted
+identity_swap_count_preserving: not applicable to this input -- name it in the job evidence with the reason, or pass allow_not_applicable
+boundary_and_span: not applicable to this input -- name it in the job evidence with the reason, or pass allow_not_applicable
+timestamp_value: not applicable to this input -- name it in the job evidence with the reason, or pass allow_not_applicable
+matrix_improper: not applicable to this input -- name it in the job evidence with the reason, or pass allow_not_applicable
+tolerance_perturbation: not applicable to this input -- name it in the job evidence with the reason, or pass allow_not_applicable
+wrong_container: not applicable to this input -- name it in the job evidence with the reason, or pass allow_not_applicable
+extent_vs_origin: not applicable to this input -- name it in the job evidence with the reason, or pass allow_not_applicable

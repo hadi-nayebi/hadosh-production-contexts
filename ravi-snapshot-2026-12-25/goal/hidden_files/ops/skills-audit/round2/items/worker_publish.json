@@ -1,0 +1,177 @@
+[
+{
+"set": "pre",
+"idx": 0,
+"line": 7,
+"sec": "Publish worker",
+"sha": "c01e5b4cadc1",
+"present_in_live": true,
+"text": "Last reviewed 2026-12-25 (SKILL-PUBLISH-REVIEW, against AGENTS.md/MEMORY.md standards of Dec 23\u201325, 2026)."
+},
+{
+"set": "pre",
+"idx": 1,
+"line": 9,
+"sec": "Publish worker",
+"sha": "445979853bf7",
+"present_in_live": true,
+"text": "Job: publish only finished, reviewed work, then confirm it arrived."
+},
+{
+"set": "pre",
+"idx": 3,
+"line": 13,
+"sec": "Gate before publishing",
+"sha": "50152f665cf1",
+"present_in_live": true,
+"text": "- Every unit delivery to Hadi also includes the joined film from Unit 1 up to that unit."
+},
+{
+"set": "pre",
+"idx": 4,
+"line": 14,
+"sec": "Gate before publishing",
+"sha": "a99762986adc",
+"present_in_live": true,
+"text": "- Method review must say right way (never unsure) before publish; a shortcut verdict means redo first."
+},
+{
+"set": "pre",
+"idx": 6,
+"line": 18,
+"sec": "GitHub",
+"sha": "4c7385312cd6",
+"present_in_live": true,
+"text": "- Use the token helper `~/workspace/custom-connectors/custom.github-pat/bin/gh_api.py` (Hadi's fine-grained token; pushes/PRs need no per-call approval). Never record the token value anywhere."
+},
+{
+"set": "pre",
+"idx": 7,
+"line": 19,
+"sec": "GitHub",
+"sha": "5e3e61d7d00b",
+"present_in_live": true,
+"text": "- Never force-push or edit another builder's branch. Never touch the previous Ravi's `ravi/*` branches in the private Muse repos; Ravi's process backups go on new `ravi2/*` branches in the daily sync only."
+},
+{
+"set": "pre",
+"idx": 8,
+"line": 20,
+"sec": "GitHub",
+"sha": "59922fc0f42e",
+"present_in_live": true,
+"text": "- Connector `push-files` takes UTF-8 text only: push code/CSV/JSON/MD to GitHub; blends/FLAC/MP4 go in the Drive cut folder, with their SHA-256 listed in the repo handoff."
+},
+{
+"set": "pre",
+"idx": 9,
+"line": 21,
+"sec": "GitHub",
+"sha": "2e5985c6b2f0",
+"present_in_live": true,
+"text": "- Hadosh production repos are for the project itself; Ravi's process/dashboard documentation goes in the private Muse repos (muse-backup, muse-harness, muse-goals), synced once daily (~21:30 review), data only."
+},
+{
+"set": "pre",
+"idx": 10,
+"line": 24,
+"sec": "Google Drive",
+"sha": "b17ce1e5bc2d",
+"present_in_live": true,
+"text": "- One root for all work: \"Workshop Outline \u2014 After 3.2 Quadrillion Tokens\" (ID `1qoR2vO1fNHDNJN5RlnioHlBPbixDAeOv`), one production folder per cut inside it. Create every new folder, file and Doc under it, in the right folder from the start; never scatter new top-level locations or hide things in nested folders that don't belong there."
+},
+{
+"set": "pre",
+"idx": 11,
+"line": 25,
+"sec": "Google Drive",
+"sha": "70fd6a94f6c3",
+"present_in_live": true,
+"text": "- Never move files and never change sharing: those settings offer only Ask or Deny (no Allow), so each move sends Hadi an approval card. Create/update/delete are Allow. The 453 old pre-Blender items stay loose in the root unless Hadi drags them himself."
+},
+{
+"set": "pre",
+"idx": 12,
+"line": 26,
+"sec": "Google Drive",
+"sha": "c98e37fd480b",
+"present_in_live": true,
+"text": "- Never delete. Stop any batch at the first unexpected approval instead of letting cards accumulate."
+},
+{
+"set": "pre",
+"idx": 13,
+"line": 29,
+"sec": "Confirm",
+"sha": "be2d2806d669",
+"present_in_live": true,
+"text": "- Read back the PR and list the Drive folder; report links and SHA-256 hashes. A message saying \"published\" is not proof \u2014 the read-back is."
+},
+{
+"set": "pre",
+"idx": 14,
+"line": 32,
+"sec": "Lessons",
+"sha": "fc932d227524",
+"present_in_live": true,
+"text": "- Dec 23, 2026: 16 Drive moves sent Hadi 17 approval cards. Never plan moves."
+},
+{
+"set": "pre",
+"idx": 15,
+"line": 33,
+"sec": "Lessons",
+"sha": "1b90ddaca66f",
+"present_in_live": true,
+"text": "- Ignore staging folders before the first push fills them; an ignore rule after the commit leaves the copies in history for good (Dec 23, 2026 sync)."
+},
+{
+"set": "pre",
+"idx": 16,
+"line": 34,
+"sec": "Lessons",
+"sha": "25b5b75c414d",
+"present_in_live": true,
+"text": "- Dec 25, 2026 (SKILL-PUBLISH-REVIEW): this skill was 27 h stale and missing the lock gate, text-only push-files + SHA handoff, stacked draft-PR rule, and daily-sync repo split; a publish skill is reviewed whenever a publishing standard changes, not only when it is used."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 13,
+"sec": "Right way (professional method)",
+"sha": "21515b9e1f6f",
+"text": "- Method: release engineering and studio asset publishing. Only a reviewed, approved version is published; a published version is immutable (a fix is a new version, never an overwrite); every binary travels with a checksum so the receiver can verify integrity; publishing is done only when a read-back from the destination matches (sources: \"never overwrite a published file\", https://owllaxe.github.io/OpenUSD-First-Steps/ ; studios version every publish and never modify it, https://www.sidefx.com/forum/topic/74506/lofi/ ; verification by checksum, https://reproducible-builds.org/events/berlin2016/reproduciblebuildsdefinitionII/ and https://studiomarzaduri.com/en/open-source/reproducible-builds-signed-releases/ ; versions with status and an approval chain, https://setstuff.com/en/help/post-production-pipeline )."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 14,
+"sec": "Right way (professional method)",
+"sha": "eea2135c07bf",
+"text": "- Forbidden shortcuts: publishing an unwatched or unlocked unit; force-pushing or rewriting a published branch; uploading a binary without its SHA-256; \"published\" without a read-back; tidying Drive afterwards with moves (each one an approval card for Hadi)."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 17,
+"sec": "Gate before publishing",
+"sha": "7029a5ac4057",
+"text": "- A unit publishes only after Hadi has watched it and locked it (he locks only after watching; never ask him to freeze/lock an unseen unit)."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 20,
+"sec": "Gate before publishing",
+"sha": "7b362069774c",
+"text": "- Locked work (Cut 13 and every locked unit) is untouched: new work goes on a new branch stacked on the latest cut or unit branch, opened as a draft PR into it, so Hadi reviews unit by unit. Which cut and branch are latest is current state: read it from `~/memory/topics/section-zero.md` and the open PRs, not from this skill."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 40,
+"sec": "Lessons",
+"sha": "7fc87704c418",
+"text": "- Dec 25, 2026 (SKILLS-RIGHT-WAY-AUDIT): removed two stale state lines (PUB-U1-GEN \"held until his verdict\", although Unit 1 was locked 05:16 and published 05:22 as draft PR #82; \"latest cut is Cut 16 / Cut 17 after ...\"). Current cut and branch facts belong in memory, which is kept current; a skill holds the method."
+}
+]

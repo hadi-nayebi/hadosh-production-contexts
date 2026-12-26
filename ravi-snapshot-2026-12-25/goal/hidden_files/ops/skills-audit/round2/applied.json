@@ -1,0 +1,927 @@
+[
+ {
+  "skill": "blender_film_atomic_changes",
+  "sha": "a54bf968d237",
+  "action": "rewritten to the judge's fix (round 2)",
+  "homes": [
+   [
+    "blender_film_atomic_changes",
+    "- Keep the critical path first. Finish and get one unit watched and locked befor"
+   ]
+  ]
+ },
+ {
+  "skill": "blender_film_atomic_changes",
+  "sha": "43014edddd11",
+  "action": "rewritten to the judge's fix (round 2)",
+  "homes": [
+   [
+    "blender_film_atomic_changes",
+    "- Start a timer when the user's change note arrives and estimate each stage befo"
+   ]
+  ]
+ },
+ {
+  "skill": "blender_film_atomic_changes",
+  "sha": "df4a1f19eb8a",
+  "action": "rewritten by hand (one of the five named lines) to the draft/chunk policy",
+  "homes": [
+   [
+    "blender_film_atomic_changes",
+    "before lock, re-draw only the changed draft chunk (every 3rd frame, 512x288, samples 1)"
+   ]
+  ]
+ },
+ {
+  "skill": "blender_film_atomic_changes",
+  "sha": "6833730e5e13",
+  "action": "rewritten to the judge's fix (round 2)",
+  "homes": [
+   [
+    "blender_film_atomic_changes",
+    "- When assembling drafts or a locked unit's final, join at chunk boundaries (or "
+   ]
+  ]
+ },
+ {
+  "skill": "blender_film_atomic_changes",
+  "sha": "60f28c127838",
+  "action": "rewritten to the judge's fix (round 2)",
+  "homes": [
+   [
+    "blender_film_atomic_changes",
+    "- Estimate render time from measured per-frame cost, reported separately from th"
+   ]
+  ]
+ },
+ {
+  "skill": "blender_film_atomic_changes",
+  "sha": "934ba97d5d8e",
+  "action": "rewritten to the judge's fix (round 2)",
+  "homes": [
+   [
+    "blender_film_atomic_changes",
+    "- Check that the frame count, frame rate and dimensions still match, and that ev"
+   ]
+  ]
+ },
+ {
+  "skill": "blender_film_atomic_changes",
+  "sha": "838b307eaac0",
+  "action": "rewritten to the judge's fix (round 2)",
+  "homes": [
+   [
+    "blender_film_atomic_changes",
+    "- Before the first real fix in a unit, run an identity pass: regenerate from the"
+   ]
+  ]
+ },
+ {
+  "skill": "blender_film_atomic_changes",
+  "sha": "53df0835d3dc",
+  "action": "rewritten to the judge's fix (round 2)",
+  "homes": [
+   [
+    "blender_film_atomic_changes",
+    "- Send dailies, the changed chunk's draft, as soon as it is drafted, self/peer r"
+   ]
+  ]
+ },
+ {
+  "skill": "blender_film_atomic_changes",
+  "sha": "3c35f999987e",
+  "action": "removed (duplicate); home: section_zero_standards: Research on both sides (Hadi, Dec 24, 2026 23:31) \u2014 remove (line 9 pointer already covers it)",
+  "homes": [
+   [
+    "section_zero_standards",
+    "Research on both sides"
+   ]
+  ]
+ },
+ {
+  "skill": "blender_film_atomic_changes",
+  "sha": "8ad284437b7b",
+  "action": "rewritten to the judge's fix (round 2)",
+  "homes": [
+   [
+    "blender_film_atomic_changes",
+    "- Prove every check before it can stop work. A check is code. In plain Python, w"
+   ]
+  ]
+ },
+ {
+  "skill": "section_zero_narration_fal",
+  "sha": "7228e31a854d",
+  "action": "rewritten to the judge's fix (round 2)",
+  "homes": [
+   [
+    "section_zero_narration_fal",
+    "Read this before any fal generation, planning, or cost estimate. Background and "
+   ]
+  ]
+ },
+ {
+  "skill": "section_zero_narration_fal",
+  "sha": "4553c12da432",
+  "action": "rewritten to the judge's fix (round 2)",
+  "homes": [
+   [
+    "section_zero_narration_fal",
+    "7. **Documented best-practice inputs only**: reference `narration-find/fal-urls/"
+   ]
+  ]
+ },
+ {
+  "skill": "worker_build",
+  "sha": "c91d5e5d79b3",
+  "action": "rewritten to the judge's fix (round 2)",
+  "homes": [
+   [
+    "worker_build",
+    "- Fixes that touch the same chunk land together and ride one draft re-draw of th"
+   ]
+  ]
+ },
+ {
+  "skill": "worker_build",
+  "sha": "25a627b66ed6",
+  "action": "rewritten to the judge's fix (round 2)",
+  "homes": [
+   [
+    "worker_build",
+    "- (U1-DICT-LIB, Dec 25 00:51, corrected by the probe) Visibility is keyed with C"
+   ]
+  ]
+ },
+ {
+  "skill": "worker_build",
+  "sha": "1dd7e954b1f9",
+  "action": "rewritten to the judge's fix (round 2)",
+  "homes": [
+   [
+    "worker_build",
+    "- Grow tests use the kit's real start state: hide_render keyed until the grow be"
+   ]
+  ]
+ },
+ {
+  "skill": "worker_build",
+  "sha": "68e0a2c6fa3f",
+  "action": "rewritten to the judge's fix (round 2)",
+  "homes": [
+   [
+    "worker_build",
+    "- Blender runs one session at a time through render-slot/blender.lock, admitted "
+   ]
+  ]
+ },
+ {
+  "skill": "worker_build",
+  "sha": "c59123172ce5",
+  "action": "rewritten to the judge's fix (round 2)",
+  "homes": [
+   [
+    "worker_build",
+    "- Before a chunk is delivered (draft/film_gate.py deliver), every axis word is m"
+   ]
+  ]
+ },
+ {
+  "skill": "worker_build",
+  "sha": "8c9d34d1572c",
+  "action": "rewritten to the judge's fix (round 2)",
+  "homes": [
+   [
+    "worker_build",
+    "- A gate decision for one unit is re-checked against the next unit before its bu"
+   ]
+  ]
+ },
+ {
+  "skill": "worker_build",
+  "sha": "5b3c197bf879",
+  "action": "rewritten to the judge's fix (round 2)",
+  "homes": [
+   [
+    "worker_build",
+    "- Per-frame grid bakes are retired (Hadi, Dec 24, 2026 22:59; REV-INV-U1): grids"
+   ]
+  ]
+ },
+ {
+  "skill": "worker_build",
+  "sha": "63e4f7382b2d",
+  "action": "rewritten by hand (one of the five named lines) to the draft/chunk policy",
+  "homes": [
+   [
+    "worker_build",
+    "updated to the RENDER POLICY (Hadi 15:29/16:31) and Blender-never-waits-on-code-tests (Hadi 21:19)"
+   ]
+  ]
+ },
+ {
+  "skill": "worker_build",
+  "sha": "2f36eab79535",
+  "action": "rewritten to the judge's fix (round 2)",
+  "homes": [
+   [
+    "worker_build",
+    "- Grid/world motion is proven from data before any frame review: an evaluated-de"
+   ]
+  ]
+ },
+ {
+  "skill": "worker_build",
+  "sha": "5d5c5afa40b1",
+  "action": "rewritten to the judge's fix (round 2)",
+  "homes": [
+   [
+    "worker_build",
+    "- Dec 24, 2026 (U6-finish): asserts on scenes in the U5/U6 shared coords (|x| ~3"
+   ]
+  ]
+ },
+ {
+  "skill": "worker_build",
+  "sha": "a3355164da18",
+  "action": "rewritten to the judge's fix (round 2)",
+  "homes": [
+   [
+    "worker_build",
+    "- A render estimate is frames x measured seconds/frame from a timed stretch (dra"
+   ]
+  ]
+ },
+ {
+  "skill": "worker_build",
+  "sha": "01062320ea58",
+  "action": "rewritten to the judge's fix (round 2)",
+  "homes": [
+   [
+    "worker_build",
+    "- A film-check flaw inside the chunk being drafted stops that chunk's render, ev"
+   ]
+  ]
+ },
+ {
+  "skill": "worker_build",
+  "sha": "a10d2c8d047a",
+  "action": "rewritten to the judge's fix (round 2)",
+  "homes": [
+   [
+    "worker_build",
+    "- Lesson (REV-INV-U1, Dec 25, 2026): never bake arcs, eases or camera moves as a"
+   ]
+  ]
+ },
+ {
+  "skill": "worker_build",
+  "sha": "75d9b6148abd",
+  "action": "rewritten to the judge's fix (round 2)",
+  "homes": [
+   [
+    "worker_build",
+    "- REV-U1-SCALEHIDE (Dec 25, 2026): hiding by keying scale to ~0 is a shortcut; u"
+   ]
+  ]
+ },
+ {
+  "skill": "worker_build",
+  "sha": "10caaa060c85",
+  "action": "rewritten to the judge's fix (round 2)",
+  "homes": [
+   [
+    "worker_build",
+    "- (Dec 25 00:45, U1-HIDE-RENDER; updated by U1-DICT-LIB 00:51 and KIT-PRESENCE-U"
+   ]
+  ]
+ },
+ {
+  "skill": "worker_build",
+  "sha": "1443089b310b",
+  "action": "rewritten to the judge's fix (round 2)",
+  "homes": [
+   [
+    "worker_build",
+    "- (SYS-GEN-LAYER-PREFLIGHT, Dec 25 2026) Before any GEN Blender admission run `p"
+   ]
+  ]
+ },
+ {
+  "skill": "worker_build",
+  "sha": "e4c960ced975",
+  "action": "rewritten to the judge's fix (round 2)",
+  "homes": [
+   [
+    "worker_build",
+    "- Dec 25, 2026 (SKILLS-RIGHT-WAY-AUDIT): folded copies into single homes (render"
+   ]
+  ]
+ },
+ {
+  "skill": "worker_ops",
+  "sha": "f88a7086a58c",
+  "action": "rewritten to the judge's fix (round 2)",
+  "homes": [
+   [
+    "worker_ops",
+    "- Rule (Hadi, Dec 23, 2026 04:51-04:54): the dashboard job only builds and repor"
+   ]
+  ]
+ },
+ {
+  "skill": "worker_ops",
+  "sha": "e703f3108f54",
+  "action": "rewritten to the judge's fix (round 2)",
+  "homes": [
+   [
+    "worker_ops",
+    "- Each job has exactly one type (Hadi 12:42 atomic jobs): a build's QA is its ow"
+   ]
+  ]
+ },
+ {
+  "skill": "worker_ops",
+  "sha": "c8c33cf28b93",
+  "action": "rewritten to the judge's fix (round 2)",
+  "homes": [
+   [
+    "worker_ops",
+    "- Waiting on Hadi's verdict is shown as WAITING ON HADI for that item only; it n"
+   ]
+  ]
+ },
+ {
+  "skill": "worker_ops",
+  "sha": "2431edc21150",
+  "action": "merged into its home line, then removed",
+  "homes": [
+   [
+    "worker_ops",
+    "Size those jobs past one interval, with a refill behind each"
+   ]
+  ]
+ },
+ {
+  "skill": "worker_ops",
+  "sha": "b8f3afd102de",
+  "action": "merged into its home line, then removed",
+  "homes": [
+   [
+    "worker_ops",
+    "Live runs write snapshots: six test snapshots once evicted s"
+   ]
+  ]
+ },
+ {
+  "skill": "worker_ops",
+  "sha": "b0e89dfb2637",
+  "action": "rewritten by hand (one of the five named lines) to the draft/chunk policy",
+  "homes": [
+   [
+    "worker_ops",
+    "the render touches only what changed at the unit's stage (RENDER POLICY, Hadi 15:29/16:31)"
+   ]
+  ]
+ },
+ {
+  "skill": "worker_ops",
+  "sha": "3090c8db67b6",
+  "action": "rewritten to the judge's fix (round 2)",
+  "homes": [
+   [
+    "worker_ops",
+    "- (Dec 25 01:03, dashboard; narrowed by change 1, 18:32, and the 13:39 admission"
+   ]
+  ]
+ },
+ {
+  "skill": "worker_ops",
+  "sha": "07e0d0dd17c4",
+  "action": "rewritten to the judge's fix (round 2)",
+  "homes": [
+   [
+    "worker_ops",
+    "- (Dec 25, 2026 01:34, Hadi asked which profession does this) Run as a VFX produ"
+   ]
+  ]
+ },
+ {
+  "skill": "worker_ops",
+  "sha": "8efc70f6da19",
+  "action": "rewritten to the judge's fix (round 2)",
+  "homes": [
+   [
+    "worker_ops",
+    "- (REV-ROLES, Dec 25, 2026) The whole-run mean is the promise rate, but it lags "
+   ]
+  ]
+ },
+ {
+  "skill": "worker_ops",
+  "sha": "66c0bd591eb6",
+  "action": "rewritten to the judge's fix (round 2)",
+  "homes": [
+   [
+    "worker_ops",
+    "- (REV-CI-FRESHNESS-EDGES, Dec 25, 2026; replaced by changes 2\u20133, 18:32) CI fres"
+   ]
+  ]
+ },
+ {
+  "skill": "worker_ops",
+  "sha": "c162654a8284",
+  "action": "rewritten to the judge's fix (round 2)",
+  "homes": [
+   [
+    "worker_ops",
+    "- (REV-CI-FRESHNESS-EDGES-2, Dec 25, 2026; replaced by changes 2\u20134, 18:32) Do no"
+   ]
+  ]
+ },
+ {
+  "skill": "worker_ops",
+  "sha": "58998757f186",
+  "action": "rewritten to the judge's fix (round 2)",
+  "homes": [
+   [
+    "worker_ops",
+    "- (REV-WIP-STAGES-LIVE-3/-4/-5, Dec 25, 2026; replaced by changes 3\u20134, 18:32) Ev"
+   ]
+  ]
+ },
+ {
+  "skill": "worker_ops",
+  "sha": "b86461834912",
+  "action": "removed (duplicate); home: worker_ops: merge into the single-emitter replacement proposed for live 'REV-WIP-STAGES-LIVE-3' line \u2014 'Every order that can start a worker goes through one emi",
+  "homes": [
+   [
+    "worker_ops",
+    "built by one emitter"
+   ]
+  ]
+ },
+ {
+  "skill": "worker_ops",
+  "sha": "f9bd37825200",
+  "action": "rewritten to the judge's fix (round 2)",
+  "homes": [
+   [
+    "worker_ops",
+    "- (REV-WIP-STAGES-LIVE-5, Dec 25, 2026; folded into the single-emitter rule) A c"
+   ]
+  ]
+ },
+ {
+  "skill": "worker_ops",
+  "sha": "eea651082056",
+  "action": "rewritten to the judge's fix (round 2)",
+  "homes": [
+   [
+    "worker_ops",
+    "- (REV-RQ-FLAMENCO-TRIAL, Dec 25, 2026) A trial whose install depends on one ven"
+   ]
+  ]
+ },
+ {
+  "skill": "worker_ops",
+  "sha": "c369974cbcfd",
+  "action": "rewritten to the judge's fix (round 2)",
+  "homes": [
+   [
+    "worker_ops",
+    "- (REV-SYS-FOCUS-ADVANCE, Dec 25, 2026; replaced by change 3, 18:32) blender_slo"
+   ]
+  ]
+ },
+ {
+  "skill": "worker_ops",
+  "sha": "cf14da61efe6",
+  "action": "rewritten to the judge's fix (round 2)",
+  "homes": [
+   [
+    "worker_ops",
+    "- (Dec 25, 2026 07:39 process review; revised for changes 1 and 21:19) claim_pro"
+   ]
+  ]
+ },
+ {
+  "skill": "worker_ops",
+  "sha": "6883c4d680f9",
+  "action": "rewritten to the judge's fix (round 2)",
+  "homes": [
+   [
+    "worker_ops",
+    "- (Dec 25, 2026 18:00; measures updated by change 5 18:32 and 21:19) Score movem"
+   ]
+  ]
+ },
+ {
+  "skill": "worker_ops",
+  "sha": "a0d3e8e140ea",
+  "action": "rewritten to the judge's fix (round 2)",
+  "homes": [
+   [
+    "worker_ops",
+    "- (Dec 25, 2026 05:39 process review; rule now change 4, 18:32) The chain length"
+   ]
+  ]
+ },
+ {
+  "skill": "worker_ops",
+  "sha": "095b65d947d4",
+  "action": "rewritten to the judge's fix (round 2)",
+  "homes": [
+   [
+    "worker_ops",
+    "- (Dec 25, 2026 18:00, H153 + REV-PRO-SCORECARD-2; superseded by change 4, 18:32"
+   ]
+  ]
+ },
+ {
+  "skill": "worker_research",
+  "sha": "f85d76938679",
+  "action": "removed (duplicate); home: worker_research: 'When the answer feeds a question to Hadi, collect the full context he needs' \u2014 remove",
+  "homes": [
+   [
+    "worker_research",
+    "collect the full context he needs"
+   ]
+  ]
+ },
+ {
+  "skill": "worker_review",
+  "sha": "48ca6c3fd6e8",
+  "action": "removed (duplicate); home: worker_review: Consistency checks \"Each exit is objectively right for its asset...\" and section_zero_standards: Exits \"Don't mix shrink and fade for the same ki",
+  "homes": [
+   [
+    "worker_review",
+    "Each exit is objectively right for its asset"
+   ]
+  ]
+ },
+ {
+  "skill": "worker_review",
+  "sha": "5b23b189b5cc",
+  "action": "removed (duplicate); home: worker_review: Consistency checks \"Same environment looks the same (shadows, light, materials, permanent sign)\" \u2014 remove",
+  "homes": [
+   [
+    "worker_review",
+    "Same environment looks the same"
+   ]
+  ]
+ },
+ {
+  "skill": "worker_review",
+  "sha": "5ff4889ae4f6",
+  "action": "rewritten by hand (one of the five named lines) to the draft/chunk policy",
+  "homes": [
+   [
+    "worker_review",
+    "this classify/normalize form is the current Dec 25, 2026 U1-ENC-TAGS rule"
+   ]
+  ]
+ },
+ {
+  "skill": "worker_review",
+  "sha": "ee15d7d399f8",
+  "action": "rewritten to the judge's fix (round 2)",
+  "homes": [
+   [
+    "worker_review",
+    "- Lesson (Dec 23, 2026): before calling a sound inside a music file a \"music tra"
+   ]
+  ]
+ },
+ {
+  "skill": "worker_review",
+  "sha": "7eef3f5ad259",
+  "action": "removed (duplicate); home: worker_review: \"QA checks that every rendered segment is in the final assembly list... a range that still matches the old cut means the fix is missing, not pass",
+  "homes": [
+   [
+    "worker_review",
+    "a range that still matches the old cut"
+   ]
+  ]
+ },
+ {
+  "skill": "worker_review",
+  "sha": "6d757122e0e6",
+  "action": "rewritten by hand (one of the five named lines) to the draft/chunk policy",
+  "homes": [
+   [
+    "worker_review",
+    "A \"provisional\" delivery is a first draft to Hadi and is not allowed"
+   ]
+  ]
+ },
+ {
+  "skill": "worker_review",
+  "sha": "c415077ada89",
+  "action": "rewritten to the judge's fix (round 2)",
+  "homes": [
+   [
+    "worker_review",
+    "- (REV-SYS-FAKE-BPY-FIDELITY, Dec 25, 2026) Right way: make the hole impossible "
+   ]
+  ]
+ },
+ {
+  "skill": "worker_review",
+  "sha": "36e6e58e6c62",
+  "action": "rewritten to the judge's fix (round 2)",
+  "homes": [
+   [
+    "worker_review",
+    "- (REV-SYS-VIDEO-CLAIM-GATE, Dec 25, 2026) Right way: close the type vocabulary "
+   ]
+  ]
+ },
+ {
+  "skill": "worker_review",
+  "sha": "3b0b2bf782bc",
+  "action": "rewritten to the judge's fix (round 2)",
+  "homes": [
+   [
+    "worker_review",
+    "- (REV-SYS-GEN-LAYER-PREFLIGHT, Dec 25, 2026) Right way: any top-level function "
+   ]
+  ]
+ },
+ {
+  "skill": "worker_review",
+  "sha": "820c3c1cdb0d",
+  "action": "rewritten to the judge's fix (round 2)",
+  "homes": [
+   [
+    "worker_review",
+    "- (REV-SYS-DRYRUN-CENSUS, Dec 25, 2026) A census-seeded fake must model WHICH li"
+   ]
+  ]
+ },
+ {
+  "skill": "worker_review",
+  "sha": "4807cd59997f",
+  "action": "rewritten to the judge's fix (round 2)",
+  "homes": [
+   [
+    "worker_review",
+    "- (REV-SYS-DRYRUN-CENSUS-2, Dec 25, 2026) Receiver-typed ID collections (sc.obje"
+   ]
+  ]
+ },
+ {
+  "skill": "worker_review",
+  "sha": "371e066db70b",
+  "action": "rewritten to the judge's fix (round 2)",
+  "homes": [
+   [
+    "worker_review",
+    "- (REV-SYS-GEN-LAYER-PREFLIGHT-3, Dec 25, 2026) layout rot_mode='FOO' passed the"
+   ]
+  ]
+ },
+ {
+  "skill": "worker_review",
+  "sha": "b234c4ee9d9f",
+  "action": "rewritten to the judge's fix (round 2)",
+  "homes": [
+   [
+    "worker_review",
+    "- (REV-SYS-DRYRUN-CENSUS-3, Dec 25, 2026) Provenance by spelling never closed (b"
+   ]
+  ]
+ },
+ {
+  "skill": "worker_review",
+  "sha": "0ae198183296",
+  "action": "rewritten to the judge's fix (round 2)",
+  "homes": [
+   [
+    "worker_review",
+    "- (REV-SYS-GEN-LAYER-PREFLIGHT-4, Dec 25, 2026) Spelling enumeration of dispatch"
+   ]
+  ]
+ },
+ {
+  "skill": "worker_review",
+  "sha": "89a496f132dc",
+  "action": "rewritten to the judge's fix (round 2)",
+  "homes": [
+   [
+    "worker_review",
+    "- (REV-SYS-DAILIES-TRIGGER, Dec 25, 2026) A pass/chunk-complete trigger must pro"
+   ]
+  ]
+ },
+ {
+  "skill": "worker_review",
+  "sha": "a09bdb96f07c",
+  "action": "rewritten to the judge's fix (round 2)",
+  "homes": [
+   [
+    "worker_review",
+    "- (REV-U3-KIT-STAGING-7, Dec 25, 2026) An AST scan for forbidden check names mis"
+   ]
+  ]
+ },
+ {
+  "skill": "worker_review",
+  "sha": "d5ba1829efd5",
+  "action": "rewritten to the judge's fix (round 2)",
+  "homes": [
+   [
+    "worker_review",
+    "- (REV-U3-KIT-STAGING-8, Dec 25, 2026) A scanner's prefilter is part of the scan"
+   ]
+  ]
+ },
+ {
+  "skill": "worker_review",
+  "sha": "fe4af0f14fe8",
+  "action": "rewritten to the judge's fix (round 2)",
+  "homes": [
+   [
+    "worker_review",
+    "- Dec 25, 2026 (SKILLS-RIGHT-WAY-AUDIT rounds 1-2): seven method rules copied he"
+   ]
+  ]
+ },
+ {
+  "skill": "worker_review",
+  "sha": "2b31181dc63c",
+  "action": "rewritten to the judge's fix (round 2)",
+  "homes": [
+   [
+    "worker_review",
+    "- (REV-SYS-DRAFT-FILM-GATE, Dec 25, 2026; updated for Hadi's yes 21:19) Build an"
+   ]
+  ]
+ },
+ {
+  "skill": "section_zero_standards",
+  "sha": "7ea34a20621a",
+  "action": "removed (duplicate); home: section_zero_standards: 'How to decide anything (the ladder)' + 'Exits (Hadi, Dec 23, 2026)' - remove",
+  "homes": []
+ },
+ {
+  "skill": "section_zero_standards",
+  "sha": "56726fb8174e",
+  "action": "rewritten to the judge's fix (round 2)",
+  "homes": [
+   [
+    "section_zero_standards",
+    "- Built in the kit (Dec 23, 2026, proof arrows-and-gaps/labels/label-standard-pr"
+   ]
+  ]
+ },
+ {
+  "skill": "section_zero_standards",
+  "sha": "316a088fcc91",
+  "action": "first two sentences and the 19:39 sentences replaced by the per-grid wording (Hadi 11:55/21:54); Grid edges, timing, concept, grammar, visual grammar and Pause ceiling kept unchanged",
+  "homes": [
+   [
+    "section_zero_standards",
+    "Whether a grid appears, how long it stays and how many pulses it has are decided per grid"
+   ],
+   [
+    "section_zero_standards",
+    "Grid edges (Hadi, Dec 23, 2026 19:50)"
+   ]
+  ]
+ },
+ {
+  "skill": "section_zero_standards",
+  "sha": "4cb171d238c7",
+  "action": "rewritten to the judge's fix (round 2)",
+  "homes": [
+   [
+    "section_zero_standards",
+    "- Dashed lines (Hadi, Dec 24, 2026 23:02): on 3D computer-space lines, dash and "
+   ]
+  ]
+ },
+ {
+  "skill": "section_zero_standards",
+  "sha": "f3000cb26bbe",
+  "action": "rewritten to the judge's fix (round 2)",
+  "homes": [
+   [
+    "section_zero_standards",
+    "- Fix flow (Hadi, Dec 24, 2026 23:26): 1) build worker fixes it at code level, a"
+   ]
+  ]
+ },
+ {
+  "skill": "section_zero_standards",
+  "sha": "71e7c5d3cba2",
+  "action": "removed (duplicate); home: section_zero_standards: 'Rendering / shadows' (One production method, Cycles) + section_zero_unit_upgrade: 'Audio, music and encode' (kit.encode.classify / norm",
+  "homes": []
+ },
+ {
+  "skill": "section_zero_standards",
+  "sha": "c428c60c32cf",
+  "action": "finished one-time Unit 2 pass A/B order replaced by the final-queue sentence; rest of the RENDER POLICY unchanged",
+  "homes": [
+   [
+    "section_zero_standards",
+    "Unit 2's already rendered final frames wait in the final queue."
+   ],
+   [
+    "section_zero_standards",
+    "RENDER POLICY: until a unit is locked"
+   ]
+  ]
+ },
+ {
+  "skill": "section_zero_standards",
+  "sha": "02142806004e",
+  "action": "rewritten to the judge's fix (round 2)",
+  "homes": [
+   [
+    "section_zero_standards",
+    "- DRAFT STEP (Hadi, Dec 25, 2026 16:31, H147): drafts render every 3rd frame (10"
+   ]
+  ]
+ },
+ {
+  "skill": "section_zero_standards",
+  "sha": "b0956405337f",
+  "action": "rewritten to the judge's fix (round 2)",
+  "homes": [
+   [
+    "section_zero_standards",
+    "No update before a certain fix (Hadi, Dec 24, 2026 20:28): group the problems, m"
+   ]
+  ]
+ },
+ {
+  "skill": "section_zero_standards",
+  "sha": "7e813cbd8ff0",
+  "action": "rewritten to the judge's fix (round 2)",
+  "homes": [
+   [
+    "section_zero_standards",
+    "- Pre-render method audit (Hadi, Dec 24, 2026 23:47): a research worker writes a"
+   ]
+  ]
+ },
+ {
+  "skill": "section_zero_standards",
+  "sha": "3529c2e1a34b",
+  "action": "rewritten to the judge's fix (round 2)",
+  "homes": [
+   [
+    "section_zero_standards",
+    "- One unit at a time (Hadi, Dec 25, 2026 00:06): close the focus unit completely"
+   ]
+  ]
+ },
+ {
+  "skill": "section_zero_unit_upgrade",
+  "sha": "3f6185627f16",
+  "action": "removed (duplicate); home: section_zero_standards: 'How to decide anything (the ladder)' - remove (the L14 pointer covers it)",
+  "homes": []
+ },
+ {
+  "skill": "section_zero_unit_upgrade",
+  "sha": "f8b2704b4f75",
+  "action": "handed to SKILL-CHECKS-IN-SKILLS-2 (owner of Checks by job type); proposed fix: - Checks: `unit3-build/spec/check_skeleton.py` PASS on the filled spec; reconciliation (`unit3-build/proof/spec_fill_reconcile.py`): every TODO marker filled or owned by a named job, channel accountin",
+  "homes": [],
+  "handed_to": "SKILL-CHECKS-IN-SKILLS-2",
+  "proposed_fix": "- Checks: `unit3-build/spec/check_skeleton.py` PASS on the filled spec; reconciliation (`unit3-build/proof/spec_fill_reconcile.py`): every TODO marker filled or owned by a named job, channel accounting exact; the dry-run rule above."
+ },
+ {
+  "skill": "section_zero_unit_upgrade",
+  "sha": "4b3372b5ad8b",
+  "action": "handed to SKILL-CHECKS-IN-SKILLS-2 (owner of Checks by job type); proposed fix: section_zero_standards: 'RENDER POLICY' (Lessons) - keep pointer: \"- Render policy: section_zero_standards 'RENDER POLICY' (drafts per chunk until lock, full-size still per chunk for line/label qualit",
+  "homes": [],
+  "handed_to": "SKILL-CHECKS-IN-SKILLS-2",
+  "proposed_fix": "section_zero_standards: 'RENDER POLICY' (Lessons) - keep pointer: \"- Render policy: section_zero_standards 'RENDER POLICY' (drafts per chunk until lock, full-size still per chunk for line/label quality; finals only for locked units in the final queue; every render job declares render_kind).\""
+ },
+ {
+  "skill": "section_zero_unit_upgrade",
+  "sha": "1a10e182b2b5",
+  "action": "removed (duplicate); home: blender_film_atomic_changes: 'Render only what the proof needs' - keep pointer",
+  "homes": []
+ },
+ {
+  "skill": "section_zero_unit_upgrade",
+  "sha": "02824b152e59",
+  "action": "handed to SKILL-CHECKS-IN-SKILLS-2 (owner of Checks by job type); proposed fix: replace \"(31 checks, Dec 25; c[2] is the working directory\" with \"(read the count from the command, never from this line; c[2] is the working directory\"; keep the rest of the line unchanged.",
+  "homes": [],
+  "handed_to": "SKILL-CHECKS-IN-SKILLS-2",
+  "proposed_fix": "replace \"(31 checks, Dec 25; c[2] is the working directory\" with \"(read the count from the command, never from this line; c[2] is the working directory\"; keep the rest of the line unchanged."
+ },
+ {
+  "skill": "section_zero_unit_upgrade",
+  "sha": "a24c7ad29b13",
+  "action": "rewritten to the judge's fix (round 2)",
+  "homes": [
+   [
+    "section_zero_unit_upgrade",
+    "- Dec 25, 2026 (SKILLS-RIGHT-WAY-AUDIT): added the Right way section; rule 10 no"
+   ]
+  ]
+ }
+]

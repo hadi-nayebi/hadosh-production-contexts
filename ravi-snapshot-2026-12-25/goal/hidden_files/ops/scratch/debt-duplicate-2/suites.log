@@ -1,0 +1,13 @@
+== test_debt_duplicate.py rc=0 2s :: twin catalogue mutants: 121 survivors allowed by name: 6 crashes: 0 ALL PASS test_debt_duplicate 
+== test_drift.py rc=0 2s :: 20 rules, 40 cases ALL PASS 
+== test_focus.py rc=0 2s :: PASS no review order for held-unit build FA-J12 ALL PASS 
+== test_rules_0155.py rc=0 1s :: PASS jobs_diag: 2 launches (to reach 3), render-feeding U1-D first, no out-of-focus ALL PASS 
+== test_dailies_trigger.py rc=0 2s :: PASS OPS-DAILIES-0910 status scheduled -> preview job OPS-DAILIES-0910 350/350 ALL PASS 
+== test_dash_problem_stale.py rc=0 2s ::  30/30 PASS 
+== test_render_policy.py rc=0 0s :: enumeration cells: 11432 ALL PASS 12481 checks 
+== roles/test_roles.py rc=0 2s ::  197/197 PASS 
+== roles/test_roles_fix.py rc=1 10s ::  110/111 PASS 
+== roles/test_roles_fix.py rc=0 :: 111/111 PASS
+== roles/test_roles.py rc=0 :: 197/197 PASS
+== test_drift.py rc=0 :: ALL PASS
+== test_debt_duplicate.py rc=0 :: ALL PASS test_debt_duplicate

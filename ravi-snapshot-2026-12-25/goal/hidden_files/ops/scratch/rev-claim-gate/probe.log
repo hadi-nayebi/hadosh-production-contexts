@@ -1,0 +1,29 @@
+A trivial manifest (md, no labels, no characteristics): []
+B drift_check whole-file derived items: 273
+B narrowed to _load derived items: 0 []
+E reader.py derived: ['field:finished_at', 'field:status', 'live:status=code-done', 'live:status=done', 'live:status=held', 'live:status=running', 'live:status=scheduled', 'live:status=superseded', 'live:status=waiting_blender_admission']
+C NA-all: []
+D one-char case id 'e' everywhere: ["dimensions: field:finished_at: case 'e' claimed for both valid and missing (one case, one partition)", "dimensions: field:finished_at: case 'e' claimed for both valid and malformed (one case, one partition)", "dimensions: field:status: case 'e' claimed for both valid and missing (one case, one partition)", "dimensions: field:status: case 'e' claimed for both valid and malformed (one case, one partition)"]
+F/G writer derived: ['census:media', 'dependency_census', 'field:libraries', 'lifecycle:changed:param:spec', 'lifecycle:fresh', 'lifecycle:unchanged']
+F empty dep-census + G any-file census: ['dimensions: G3 census:media: census output missing, empty or older than the job start', "dimensions: field:libraries: case 'e' claimed for both valid and missing (one case, one partition)", "dimensions: field:libraries: case 'e' claimed for both valid and malformed (one case, one partition)"]
+H live_values final_queue (bool): None | render_kind: {'final': 'final', 'draft': 'draft'}
+I type ops kind system -> []
+I type ops kind video -> []
+I type research kind system -> []
+I type build+review kind system -> ['claim_proof.dimensions manifest required for a class build claim launched from 2026-12-25T17:45:00-05:00 (G1-G5 derived by claim_dims; see CLAIMPROOF-QUALITY-U3.md round 3)']
+I type ['build'] kind system -> ['claim_proof.dimensions manifest required for a class build claim launched from 2026-12-25T17:45:00-05:00 (G1-G5 derived by claim_dims; see CLAIMPROOF-QUALITY-U3.md round 3)']
+I type  Build  kind system -> ['claim_proof.dimensions manifest required for a class build claim launched from 2026-12-25T17:45:00-05:00 (G1-G5 derived by claim_dims; see CLAIMPROOF-QUALITY-U3.md round 3)']
+I type build kind video -> ['claim_proof.dimensions manifest required for a class build claim launched from 2026-12-25T17:45:00-05:00 (G1-G5 derived by claim_dims; see CLAIMPROOF-QUALITY-U3.md round 3)']
+J started_at 2026-12-25T17:44:59-05:00 grandfathered True
+J started_at 2026-12-25T17:45:00-05:00 grandfathered False
+J started_at 2026-12-25T17:45:01-05:00 grandfathered False
+J started_at 1798236300 grandfathered True
+J started_at 2026-12-25T17:00:00 grandfathered False
+J started_at garbage grandfathered False
+J started_at None grandfathered False
+J started_at True grandfathered False
+K G2 derive 5.89s items 9 problems ["G2 points for 'RENDER POLICY:' differ from grep: missing ['workspace/custom-skills/section_zero_standards/SKILL.md', 'workspace/custom-skills/section_zero_unit_upgrade/SKILL.md', 'workspace/custom-skills/worker_build/SKILL.md', 'workspace/custom-skills/worker_ops/SKILL.md', 'workspace/goals/section-zero-blender-film/hidden_files/ops/claim_dims.py', 'workspace/goals/section-zero-blender-film/hidden_files/ops/scratch/rev-claim-gate/labelled.md', 'workspace/goals/section-zero-blender-film/hidden_files/ops/scratch/rev-claim-gate/probe.py', 'workspace/goals/section-zero-blender-film/hidden_files/ops/test_claim_dims.py', 'workspace/goals/section-zero-blender-film/hidden_files/ops/test_skill_render_policy.py'] extra []"]
+K G2 derive again (cached text) 0.03s
+K G2 derive again (cached text) 0.08s
+D2 1-char ids e/x/z per partition: []
+F2 empty dep-census, G2 census fresh vs earlier start: []

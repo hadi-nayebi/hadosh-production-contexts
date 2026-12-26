@@ -1,0 +1,99 @@
+PASS label-unique fixture0 32 mutants dup=[]
+PASS label-unique fixture1 141 mutants dup=[]
+PASS label-unique fixture2 88 mutants dup=[]
+PASS label-unique fixture3 143 mutants dup=[]
+PASS label-unique fixture4 90 mutants dup=[]
+PASS label-unique fixture5 80 mutants dup=[]
+PASS label-unique fixture6 106 mutants dup=[]
+PASS label-unique fixture7 92 mutants dup=[]
+PASS label-unique fixture8 304 mutants dup=[]
+PASS label-unique fixture9 78 mutants dup=[]
+missing labels ["'a.b' deleted", "'a.b' set None", "'a.b' set []", "'a.b' set {}", "'a.b' set ''", 'a deleted', 'a set None', 'a set []', 'a set {}', "a set ''", 'a.b set None', 'a.b set []', 'a.b set {}', "a.b set ''"]
+PASS dotted allow does not cover nested known-bad catalogue:
+missing_vs_empty: mutants PASS wrongly: 'a.b' deleted; 'a.b' set []; 'a.b' set {}; 'a.b' set ''; a deleted; a set None; a set []; a set {}; a set ''; a.b set None; a.b set []; a.b set {}; a.b set ''
+PASS allow_not_applicable=123 named ValueError 
+PASS allow_not_applicable=0 named ValueError 
+PASS allow_not_applicable=False named ValueError 
+PASS allow_not_applicable=1.5 named ValueError 
+PASS allow_not_applicable=b'x' named ValueError 
+PASS allow_not_applicable={'a': 1} named ValueError 
+PASS allow_not_applicable=[123] named ValueError 
+PASS allow_not_applicable=[None] named ValueError 
+PASS allow_not_applicable=[['x']] named ValueError 
+PASS allow_not_applicable=[b'x'] named ValueError 
+PASS allow_not_applicable=[{'x': 1}] named ValueError 
+PASS allow_not_applicable=<object object at 0x726673d004 named ValueError 
+PASS allow_unprobed=123 named ValueError 
+PASS allow_unprobed=0 named ValueError 
+PASS allow_unprobed=False named ValueError 
+PASS allow_unprobed=1.5 named ValueError 
+PASS allow_unprobed=b'x' named ValueError 
+PASS allow_unprobed={'a': 1} named ValueError 
+PASS allow_unprobed=[123] named ValueError 
+PASS allow_unprobed=[None] named ValueError 
+PASS allow_unprobed=[['x']] named ValueError 
+PASS allow_unprobed=[b'x'] named ValueError 
+PASS allow_unprobed=[{'x': 1}] named ValueError 
+PASS allow_unprobed=<object object at 0x726673d004 named ValueError 
+PASS allow_surviving=123 named 
+PASS allow_surviving=0 named 
+PASS allow_surviving=False named 
+PASS allow_surviving=1.5 named 
+PASS allow_surviving=b'x' named 
+PASS allow_surviving='x' named 
+PASS allow_surviving=[123] named 
+PASS allow_surviving=[None] named 
+PASS allow_surviving=[['missing_vs_empty']] named 
+PASS allow_surviving=[('missing_vs_empty', 'x')] named 
+PASS allow_surviving=[('missing_vs_empty', 'x', 'r', 'extra') named 
+PASS allow_surviving=[(['missing_vs_empty'], 'x', 'r')] named 
+PASS allow_surviving=[('missing_vs_empty', ['x'], 'r')] named 
+PASS allow_surviving=[('missing_vs_empty', 'x', 123)] named 
+PASS allow_surviving=[('missing_vs_empty', 'x', '  ')] named 
+PASS allow_surviving=[('nope', 'x', 'r')] named 
+PASS allow_surviving=[{'shape': 'missing_vs_empty', 'label':  named 
+PASS allow_surviving=[{'shape': 'missing_vs_empty', 'label':  named 
+PASS allow_surviving={123: 'r'} named 
+PASS allow_surviving={('missing_vs_empty',): 'r'} named 
+PASS allow_surviving={('missing_vs_empty', 'x', 'y'): 'r'} named 
+PASS allow_surviving={'nolabel': 'r'} named 
+PASS allow_surviving={'nope|x': 'r'} named 
+PASS allow_surviving={'|x': 'r'} named 
+PASS dup na refused named known-bad catalogue: allow_not_applicable names shape matrix_improper twice
+PASS unknown na refused named known-bad catalogue: allow_not_applicable names unknown shape 'nope'
+PASS unknown unprobed refused named known-bad catalogue: allow_unprobed names unknown shape 'nope'
+PASS dup surviving spellings refused named known-bad catalogue: allow_surviving missing_vs_empty|x deleted named twice
+PASS mutant container-id independence fixture0 32 mutants
+PASS deep-corrupt all mutants leaves base fixture0 
+PASS base-after independence fixture0 
+PASS mutant container-id independence fixture1 141 mutants
+PASS deep-corrupt all mutants leaves base fixture1 
+PASS base-after independence fixture1 
+PASS mutant container-id independence fixture2 88 mutants
+PASS deep-corrupt all mutants leaves base fixture2 
+PASS base-after independence fixture2 
+PASS mutant container-id independence fixture3 143 mutants
+PASS deep-corrupt all mutants leaves base fixture3 
+PASS base-after independence fixture3 
+PASS mutant container-id independence fixture4 90 mutants
+PASS deep-corrupt all mutants leaves base fixture4 
+PASS base-after independence fixture4 
+PASS mutant container-id independence fixture5 80 mutants
+PASS deep-corrupt all mutants leaves base fixture5 
+PASS base-after independence fixture5 
+PASS mutant container-id independence fixture6 106 mutants
+PASS deep-corrupt all mutants leaves base fixture6 
+PASS base-after independence fixture6 
+PASS mutant container-id independence fixture7 92 mutants
+PASS deep-corrupt all mutants leaves base fixture7 
+PASS base-after independence fixture7 
+PASS mutant container-id independence fixture8 304 mutants
+PASS deep-corrupt all mutants leaves base fixture8 
+PASS base-after independence fixture8 
+PASS mutant container-id independence fixture9 78 mutants
+PASS deep-corrupt all mutants leaves base fixture9 
+PASS base-after independence fixture9 
+PASS mutating check leaves base intact 
+PASS labels stable across runs 
+matrix labels ['m squash axis 0', 'm reflection axis 1', 'm squash axis 1', 'm reflection axis 2', 'm squash axis 2', 'm shear 01', 'm shear 02', 'm shear 10', 'm shear 12', 'm shear 20', 'm shear 21']
+TOTAL FAILS 0 []

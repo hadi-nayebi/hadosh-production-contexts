@@ -1,0 +1,3 @@
+mutants killed 52, equivalent survivors 74 (last_frame_t/finish/even_done/done/s_per_frame not consumed by complete branch; odd_last_t later-still-late; job padding; extra field), crashed 0, not-applicable ['declared_evidence_skipped', 'duplicate_keep_last', 'one_side_only', 'identity_swap_count_preserving', 'boundary_and_span', 'malformed_mixed_entries', 'timestamp_value', 'matrix_improper', 'wrong_container', 'extent_vs_origin']
+PROBE PASS
+assert_all_fail PASS

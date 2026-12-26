@@ -1,0 +1,21 @@
+A1 honest none                                             PASS []
+A2 world dims axis-permuted [hl,hb,hb]                     PASS []
+A3 tolerance stack seat x1.019 vs world x0.981 (diff 3.9%) PASS []
+A4 elliptical base +1.9%/-1.9%                             PASS []
+A5 malformed size_spans + world x0.5                       REFUSED: Head | x: size_spans/overlap_episodes malformed (list required)
+A6 one settled frame length x0.5                           REFUSED: Head | x: world dims change f12 vs f10 (camera-derived size)
+A7 delta_scale animated, no span, dims constant            REFUSED: Head | x: animated scale channel with no declared entrance/exit/overlap span (per-frame camera sizing)
+A8 rotation swaps bbox axes mid-life                       REFUSED: Head | x: world dims change f13 vs f10 (camera-derived size)
+A9 settled_dims malformed-span record: (1.0, 1.0, 1.0)
+A10 settled_dims bool frame key: (1.0, 1.0, 1.0)
+B  attr call (builder known-bad)                  scanner [(2, 'check_arrow')]
+B  from-import as alias                           scanner [(1, 'import check_arrow')]
+B  assignment alias f=S.check_arrow               scanner MISSES
+B  getattr literal                                scanner MISSES
+B  getattr concatenated (prefilter too)           scanner MISSES
+B  dict dispatch                                  scanner MISSES
+B  re-export via arrow_pair._S                    scanner [(2, 'check_arrow')]
+B  from arrow_pair import _S                      scanner [(2, 'check_arrow')]
+B  importlib attr call                            scanner [(3, 'check_arrow')]
+B  star import bare call                          scanner [(2, 'check_arrow')]
+B  planted alias/getattr gate modules scan -> MISSES BOTH

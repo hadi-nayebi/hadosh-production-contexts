@@ -1,0 +1,114 @@
+cpulock: critical waited 181.3s
+PASS D1 level shift: steady render -> no shift, effective finish = whole-run
+PASS D1 level shift: 8.5 -> 13 s/frame for 120 frames -> slow, finish projected at recent pace  [lag 50 min]
+PASS D1 known-bad: old renderstat has no level-shift and its finish lags the recent pace by >50 min  [{'ls': None, 'fin': 1798193272.300716}]
+PASS D1 wrangler: slow needs 2 polls (first silent, second active)
+PASS D1 ESTIMATE: told = whole-run finish, but level shift -> correction ordered from the recent pace
+PASS D12 contention: last 60 frames +53% -> silent on check 1, finding on check 2 naming interval CPU attribution  [Render U1 contention: last 60 frames 13.0 s/frame vs whole-run 9.1 (+42%), 2 checks in a r]
+PASS D12 contention: steady rate -> no finding and the streak resets
+PASS D12 contention known-bad guarded: one slow check alone never fires
+PASS D12 known-bad: the old wrangler reports nothing on the same 53% slowdown  [[]]
+PASS ATTRIB parse: comm with spaces/parentheses does not shift CPU/start fields
+PASS ATTRIB locks: only exact-device/inode FLOCK holder counts (wrong inode/POSIX/blocked excluded)  [([90], {'key': '101:1100', 'pid': 101, 'cmd': 'ffmpeg -i in.mp4 out.mp4', 'comm': 'ffmpeg', 'cpu_s': 60.0, 'lock_held': True, 'worker': True, 'system': False}, {'key': '102:1200', 'pid': 102, 'cmd': 'python3 /home/hatch/workspace/goals/section-zero-blender-film/hidden_files/ops/roles/test_roles.py', 'comm': 'python3', 'cpu_s': 90.0, 'lock_held': False, 'worker': True, 'system': False})]
+PASS ATTRIB locks overlay shape: underlying-device holder verified by fd, same-inode other file excluded  [[101]]
+PASS ATTRIB interval: render excluded; unlocked test 90 CPU-s ranks above lock-held ffmpeg 60 CPU-s  [[{'key': '102:1200', 'pid': 102, 'cmd': 'python3 /home/hatch/workspace/goals/section-zero-blender-film/hidden_files/ops/roles/test_roles.py', 'comm': 'python3', 'cpu_s': 90.0, 'lock_held': False, 'worker': True, 'system': False}, {'key': '101:1100', 'pid': 101, 'cmd': 'ffmpeg -i in.mp4 out.mp4', 'comm': 'ffmpeg', 'cpu_s': 60.0, 'lock_held': True, 'worker': True, 'system': False}, {'key': '104:1400', 'pid': 104, 'cmd': 'python3 /home/hatch/workspace/old_test.py', 'comm': 'python3', 'cpu_s': 50.0, 'lock_held': False, 'worker': True, 'system': False}]]
+PASS ATTRIB exited offender retained from prior interval; PID reuse and long-lived baseline handled  [{104: 50.0, 105: 40.0}]
+PASS ATTRIB daemon is named as non-render but never classified as a worker offender
+PASS ATTRIB order names the real unlocked offender with CPU-seconds and lock status  [Render U2 contention: last 60 frames 9.4 s/frame vs whole-run 6.3 (+49%), 2 checks in a row; CPU pressure 46%; CPU attribution over the last 10.0 min (covered 10.0 min), top non-render: python3 /home/hatch/workspace/goal]
+PASS ATTRIB lock-held offender order says it already held cpu.lock
+PASS ATTRIB no material worker reads plainly as CPU share/frame complexity  [Render U2 contention: last 60 frames 9.4 s/frame vs whole-run 6.3 (+49%), 2 checks in a row; CPU pressure 46%; CPU attribution over the last 5.0 min (covered 5.0 min), top non-render: /opt/hatch/bin/hatch daemon (pid 103]
+PASS ATTRIB unavailable baseline never fabricates an offender from a snapshot
+PASS ATTRIB malformed state/consumers are skipped, never crash or fabricate CPU
+PASS ATTRIB overlapping interval records cannot double-count wall time or CPU  [{'available': True, 'window_s': 400.0, 'covered_s': 400.0, 'consumers': [{'key': '9:1', 'pid': 9, 'cmd': 'python3 /workspace/z.py', 'comm': '', 'cpu_s': 26.667, 'lock_held': False, 'worker': True, 'system': False}], 'material_worker': {'key': '9:1', 'pid': 9, 'cmd': 'python3 /workspace/z.py', 'comm': '', 'cpu_s': 26.667, 'lock_held': False, 'worker': True, 'system': False}, 'material_unclassified': None, 'threshold_cpu_s': 8.0, 'total_nonrender_cpu_s': 0.0, 'total_worker_cpu_s': 0.0}]
+PASS ATTRIB boot change refuses cross-boot CPU deltas
+PASS ATTRIB known-bad catalogue: attribution decision mutants all fail  [{'missing_vs_empty': 30, 'declared_evidence_skipped': 0, 'duplicate_keep_last': 0, 'bool_fraction_as_int': 0, 'nonfinite_value': 3, 'one_side_only': 0, 'proof_not_content_bound': 2, 'enum_and_spelling': 10, 'set_equality_both_ways': 8, 'identity_swap_count_preserving': 0, 'boundary_and_span': 0, 'malformed_mixed_entries': 0, 'timestamp_value': 0, 'matrix_improper': 0, 'tolerance_perturbation': 2, 'wrong_container': 0, 'extent_vs_origin': 0}]
+PASS ATTRIB-2 enumeration invocation x ancestry x lock: python any form + wrapper children worker, hatch/systemd never  [[]]
+PASS ATTRIB-2 reviewer probe: heredoc 200 CPU-s and -c 150 CPU-s are material workers, decision offender  [[{'key': '801:801', 'pid': 801, 'cmd': 'python3 -', 'comm': 'python3', 'cpu_s': 200.0, 'lock_held': False, 'worker': True, 'system': False}, {'key': '802:802', 'pid': 802, 'cmd': 'python3 -c heavy()', 'comm': 'python3', 'cpu_s': 150.0, 'lock_held': False, 'worker': True, 'system': False}, {'key': '803:803', 'pid': 803, 'cmd': 'node heavy.js', 'comm': 'node', 'cpu_s': 120.0, 'lock_held': False, 'worker': False, 'system': False}]]
+PASS ATTRIB-2 hatch-execd ancestry alone: node child is not a worker, named unclassified material  [{'key': '803:803', 'pid': 803, 'cmd': 'node heavy.js', 'comm': 'node', 'cpu_s': 120.0, 'lock_held': False, 'worker': False, 'system': False}]
+PASS ATTRIB-2 material unclassified: decision unclassified, order names it, no do-not-stop/no-worker  [Render U2 contention: last 60 frames 9.4 s/frame vs whole-run 6.3 (+49%), 2 checks in a row; CPU pressure 46%; CPU attribution over the last 5.0 min (covered 5.0 min), top non-render: node heavy.js (pid 803) 120.0 CPU-s, cpu.lock not held a]
+PASS ATTRIB-2 below-threshold unclassified stays bounded no-worker wording
+PASS ATTRIB-3 enumeration invocation x cmd-text-mention: system identity argv0/comm only, mention never system  [[]]
+PASS ATTRIB-3 mixed material: outranking unclassified takes decision, both classes always ordered  [[]]
+PASS ATTRIB-3 forged system=True on python record re-derived: unclassified, never do-not-stop  [[{'key': '801:801', 'pid': 801, 'cmd': 'python3 -', 'comm': '', 'cpu_s': 200.0, 'lock_held': False, 'worker': False, 'system': False}]]
+PASS D2 done frame: mode L rejected like assemble_u1.check_frames; RGB accepted  [['f_0001.png']]
+PASS D2 known-bad: old frame_done accepted the grey frame  [True]
+PASS D2 same rule as assemble_u1 (RGB/RGBA, >1000 B)
+PASS D2 one target: render-target.json drives unit/folder/total
+PASS D2 one target: constraint_panel and drift_check use renderstat.TARGET
+PASS D2 known-bad: old constraint_panel kept its own RENDER dict
+PASS D3 parse_t: every live register timestamp parses (1259 values, 1 shapes)  [[]]
+PASS D3 parse_t: fractional/Z/offset/EST/naive give the same instant (within 2 s)  [[1798182902, 1798182902, 1798182901, 1798182900, 1798182900, 1798182901, 1798182900, 1798182901, 1798182901, 1798182900, 1798182900, 1798182901, 1798182900]]
+PASS D3 known-bad: old parse_t returns None for fractional seconds  [[None, None, 1798182901.0, 1798182900.0, 1798182900.0, 1798182901.0, 1798182900.]
+PASS D3 jobsdb: every shape normalised to ISO seconds + New York offset  [['2026-12-25T02:15:01-05:00', '2026-12-25T02:15:01-05:00', '2026-12-25T02:15:01-05:00']]
+PASS D3 jobsdb normalises on write  [2026-12-25T02:12:14-05:00]
+PASS D4 key: WIP 16 then 15 -> same key
+PASS D4 key: subjectless evidence with changed counts/row numbers -> same key  [LEDGER:# open asks whose jobs are all finished: rows #]
+PASS D4 key: different job ids stay different subjects
+PASS D4 track: persistent WIP overrun with a changing count reaches repeat 2 (recurring)
+PASS D4 known-bad: old key changed with the count  [False]
+PASS D5 throughput: code-done is not finished (1 done) and shows as awaiting review (1)  [1 1]
+PASS D6 focus->render: U2 measured from focus.starts (03:00 -> 05:00 = 120 min), not from prep at 01:47  [{'U1': 97.0, 'U2': 120.0}]
+PASS D6 takt: U1 render start -> U2 render start = 197 min  [{'U1->U2': 197.0}]
+PASS D6 no recorded focus start -> no U2 number (never guessed from prep)
+PASS D7 defects: only the tagged request counts; the untagged keyword match is 'unknown'
+PASS D5/D6/D7 known-bad: old compute counted code-done, measured U2 from prep, counted 'wrong'  [[2, 193.0, 2]]
+PASS D8 coordinator stays 20/40/80 (no 30 min working interval)
+PASS D8 known-bad: the reviewed body set 30 min
+PASS D9 code-only work with idle Blender -> no slot_idle, no CONSTRAINT
+PASS D9 a waiting Blender job -> slot_idle and CONSTRAINT fire
+PASS D9 a ready render job -> slot_idle
+PASS D9 known-bad: old wrangler ordered a Blender admission for code-only work  [['slot_idle']]
+PASS D10 .gitignore: caches and hook scratch ignored  [['render-frames-cache.json', 'roles/state/chat-rows.json', 'foo-cache.json']]
+PASS D10 step 9 adds an explicit file list, never git add -A
+PASS D10 known-bad: the reviewed body used git add -A
+PASS D11 MIX: system short, nothing ready, no traced problem -> note 'No action required'
+PASS D11 MIX: with a traced problem -> order names that problem
+PASS D11 known-bad: old MIX ordered a system job with nothing traced  [['DO NOW']]
+PASS D11 HOOKS.md documents the auditor's state location
+PASS STAGES: in progress 3, awaiting review 4, waiting for Blender 1 (aged 180 min)  [{'in_progress': ['r0', 'r1', 'r2'], 'awaiting_review': ['c0', 'c1', 'c2', 'c3'], 'waiting_blender': ['q1'], 'oldest_wait]
+PASS STAGES not approved: the single cap 6 rule is what fires (8 > 6)
+PASS STAGES if approved: review queue 4 > 3 -> 'reviews first' order; in progress 3 is fine
+PASS LIVE: the shipped flag is True (Hadi's yes 03:51)
+PASS LIVE gate: 4 awaiting review > 3 -> only the review launches, no build  [['REV-X']]
+PASS LIVE gate: 3 awaiting review (column full) -> only the review launches  [['REV-X']]
+PASS LIVE gate: 2 awaiting review (room in column) -> builds allowed  [['B1', 'REV-X', 'B2']]
+PASS LIVE warning: exactly 3 awaiting review -> no over-cap order (gate only)
+PASS LIVE known-bad: 92637c9 launches builds at exactly 3 awaiting review  [['B1', 'REV-X', 'B2']]
+PASS LIVE plan-block gate: at 3 awaiting review no launch order for the build block, review block ordered  [['DO NOW: Ravi launch REV-BLK (review block). Done when its worker is running.']]
+PASS LIVE plan-block known-bad: 92637c9 diagnose orders the build block launched at 3 awaiting review  [['DO NOW: Ravi launch BLD1 (build block). Done when its worker is running.', 'DO NOW: Ravi launch REV-BLK (review block). Done when its worker is running.']]
+PASS LIVE cap: in progress 6 -> nothing launches
+PASS LIVE cap: in progress 5 -> one launch
+PASS LIVE gate: unknown review count -> no gate
+PASS OFF: flag off -> review count ignored, builds launch
+PASS LIVE known-bad: old launch_plan launches builds with 4 awaiting review  [['B1', 'REV-X', 'B2']]
+PASS LIVE strip: WIP line shows the three stages vs caps  [['WIP: In progress 3/6 · Review 4/3 · Blender-waiting 1 · Ready 2']]
+PASS LIVE strip diag: review 4 > 3 -> reviews-first order, no single-cap order  [['Awaiting review 4, over the cap of 3.']]
+PASS OFF strip: stages None -> single-cap WIP line  [['WIP: 8 started in-focus jobs (cap 6) · Ready 2']]
+PASS LIVE strip known-bad: old constraint_panel has no stage line  [False]
+PASS LIVE-3 MIN3: exactly 3 awaiting review, builds ready -> note, no launch order  [[{'rule': 'MIN3', 'severity': 'note', 'evidence': '0 focus workers running; review column full (3/3 awaiting review), ready jobs are builds', 'order': 'No action required: reviews launch before any ne]
+PASS LIVE-3 MIN3: 2 awaiting review -> build launch order stands  [[{'rule': 'MIN3', 'severity': 'drift', 'evidence': '0 focus workers running, ready in-focus: B-READY0, B-READY1, B-READY2', 'order': 'DO NOW: Ravi launch the ready in-focus jobs (B-READY0, B-READY1, B]
+PASS LIVE-3 MIX: exactly 3 awaiting review -> no video/system build launch order  [[{'rule': 'MIX', 'severity': 'note', 'evidence': '0 video jobs running (minimum 3); review column full (3/3 awaiting review), ready video jobs are builds', 'order': 'No action required: reviews launch before any new build while the review column is f]
+PASS LIVE-3 MIX: 2 awaiting review -> video build launch order stands  [[{'rule': 'MIX', 'severity': 'drift', 'evidence': '0 video jobs running (minimum 3); ready video: B-READY0, B-READY1, B-READY2', 'order': 'DO NOW: Ravi launch the ready video jobs (B-READY0, B-READY1,]
+PASS LIVE-3 MIX: ready review at 3 ordered, builds beside it not named  [[{'rule': 'MIX', 'severity': 'drift', 'evidence': '0 video jobs running (minimum 3); ready video: REV-READY', 'order': 'DO NOW: Ravi launch the ready video jobs (REV-READY), render-feeding first. Done when 3 video jobs run or no ready video job remai]
+PASS LIVE-3 known-bad: 299c9d1 MIN3/MIX order builds at exactly 3 awaiting review  [['DO NOW: Ravi launch the ready in-focus jobs (B-READY0, B-READY1, B-READY2), constraint-feeding first. Done when 3 in-focus workers run or no ready in-focus job remains.', 'DO NOW: Ravi launch the ready video jobs (B-READY0, B-READY1, B-READY2), ren]
+PASS LIVE-3 critpath gate: build block held at 3, review block may start, build free at 2
+PASS LIVE-3 critpath known-bad: 299c9d1 critpath has no review gate  [False]
+PASS LIVE-4 question gate: exactly 3 awaiting review -> register/schedule research, no research-worker launch  [['DO NOW: Ravi register and schedule a research job for it; reviews launch before any new build while the review column is full. Done when that research job is scheduled.']]
+PASS LIVE-4 question gate: 2 awaiting review -> research-worker order stands  [['DO NOW: Ravi launch Q1 (question block). Done when its worker is running.', 'DO NOW: Ravi give it a research worker. Done when that worker is running.']]
+PASS LIVE-4 blocker gate: exactly 3 awaiting review -> record owner, done-when not a new worker  [['DO NOW: Ravi record its owner; reviews launch before any new build while the review column is full. Done when the owner is named or a review worker is running.']]
+PASS LIVE-4 blocker gate: 2 awaiting review -> clear-the-blocker order stands  [['DO NOW: Ravi clear the blocker or record its owner. Done when a worker is running or the owner is named.']]
+PASS LIVE-4 known-bad: 6b2d94f orders a research worker at exactly 3 awaiting review  [['DO NOW: Ravi give it a research worker. Done when that worker is running.']]
+FAIL LIVE-5 order table: every DO NOW template in live ops modules is classified, none stale  [unclassified=['DO NOW: Ravi release {} through jobsdb, or re-hold it naming the live blocker as a depends_on job, a structured trigger, or final_queue. Done when {} is not held with its blockers cleared, or drift shows no STALEHOLD for {}.', 'render wrangler silent: {}; {} ({}). DO NOW: Ravi check the render-wrangler hook and rerun it. Done when its output is fresh.'] stale=[] n=115]
+PASS LIVE-5 order table: a new unclassified DO NOW template is caught
+PASS LIVE-5 critpath rule 6: exactly 3 awaiting review, build path block -> note, no side-work order  [[]]
+PASS LIVE-5 critpath rule 6: 2 awaiting review -> side-work order stands  [['DO NOW: Ravi start B1 (path block) in the next worker. Done when its start file exists.', 'DO NOW: Ravi give the slot to the critical path before any side job. Done when a path block runs.']]
+PASS LIVE-5 critpath rule 6: exactly 3 awaiting review, review path block -> order stands  [['DO NOW: Ravi start REV-B1 (path block) in the next worker. Done when its start file exists.', 'DO NOW: Ravi give the slot to the critical path before any side job. Done when a path block runs.']]
+PASS LIVE-5 known-bad: 1ea34ba rule 6 orders a path block to run at exactly 3 awaiting review  [['DO NOW: Ravi give the slot to the critical path before any side job. Done when a path block runs.']]
+PASS LIVE-6 whole class: every launch-nothing/no-launch exact-running-state done-when is probed-listed, none stale  [unlisted=[] stale=[]]
+PASS LIVE-6 throughput (SYS-LANES-NO-CUT): flat 2 windows at 3 awaiting review orders video registration only, never a system cut or a launch  [DO NOW: Ravi split the measured video bottleneck (slot) into code-only video jobs for the focus or next unit and register them in jobs.json; the system lane keeps its own jobs. Done when the next wind]
+PASS LIVE-6 known-bad: 15b3715 throughput order demands exactly 1 system job running  [DO NOW: Ravi cut system jobs to the one aimed at the measured bottleneck (slot); stop or hold the others with reason "THROUGHPUT flat 2 windows". Done when 1 system job runs and the next window's vide]
+PASS LIVE-6 drift two lanes: 0..3 system running under legacy cut_system -> no cut order, no build launch at 3 awaiting review  [[['No action required: reviews launch before any new build while the review column is full.', 'No action required: reviews launch before any new build while the review column is full.'], ['No action required: reviews launch before any new build while the review column is full.', 'No action required:]
+PASS LIVE-6 one-render guard: 0/1 renders at 3 awaiting review -> no order; 2 -> order
+PASS LIVE-6 merge guard: 0/1 running same-unit build blocks at 3 awaiting review -> no order; 2 -> order
+
+110/111 PASS

@@ -1,0 +1,11 @@
+P1 library edit, shot unchanged: frames moved : []
+P1 check problems after redraw : ({}, [])
+P1 HOLE : True
+P2 manifest keys : ['blend', 'blend_sha256', 'chunk', 'end', 'percent', 'start', 'unit']
+P2 HOLE (no render_preset / draft_preset / library hash in manifest) : True
+P3 check after mid-render edit : ["manifest blend_sha256 '5074cd88439d47219d31b4b24709c51ea81cbce2810ea6cdbbdc70c7cf9b4a9a' != '575102c59badf1b92b6eb7255af1b45aa8e15c315d6cefa752ca27bdb62efaa7'"]
+P3 next prep supersedes all : [1, 3, 5, 7, 9, 11]
+P4 range change moved (in-range report) : [1, 3, 5, 7]
+P4 left in folder : []
+P5 forged manifest accepted (flag: needs deliberate copy) : True
+P6 other film wav, equal length accepted (flag) : True

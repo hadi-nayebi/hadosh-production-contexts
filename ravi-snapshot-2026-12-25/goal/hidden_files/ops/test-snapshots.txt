@@ -1,0 +1,11 @@
+# Test / verification dashboard snapshots: kept on disk and in git history,
+# but never real 15-minute runs, so build_pdf.py excludes them from the
+# last-10 PDF and the per-day archives. One snapshot stem per line.
+# Verify dashboard code only with scratch renders to /tmp (never a live run).
+dash-20261224-1249
+dash-20261224-1250
+dash-20261224-1251
+dash-20261224-1252
+dash-20261224-1253
+dash-20261224-1254
+dash-20261224-1307

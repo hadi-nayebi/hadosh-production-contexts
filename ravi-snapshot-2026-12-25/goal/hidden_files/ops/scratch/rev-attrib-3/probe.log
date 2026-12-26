@@ -1,0 +1,21 @@
+sys journald trunc: True
+sys hatch-execd path: True
+sys exec -a systemd python (comm python3): False
+sys prctl rename python (comm systemd, argv0 python3): False
+sys quoted argv0 path: True
+sys comm hatch argv0 hatchling-burn: True
+sys empty cmd comm systemd: True
+sys empty cmd comm python3: False
+sys legacy argv0 systemd mention in arg: False
+sys bash -c systemd-run text: False
+sys comm 'systemd' argv0 'systemd-heavyburner' : True
+OK   tie unc=worker 100 dec= offender | stop or serialise python3 - (pid 204) under render-slot/cpu.lock; it consumed the attributed CPU without holding cpu.lock; also identify unclassified material consumer node s.js (pid 203) before stopping it; if it is worker/heavy work, stop or serialise it und
+HOLE two unclassified 200+150 + worker 6 dec= unclassified | identify unclassified material consumer node a.js (pid 203) before stopping it; if it is worker/heavy work, stop or serialise it under render-slot/cpu.lock; never assume CPU share/frame complexity while it is unclassified; also stop or serialise python3 - (pid
+HOLE two workers 100+90 unlocked dec= offender | stop or serialise python3 - (pid 204) under render-slot/cpu.lock; it consumed the attributed CPU without holding cpu.lock. Done when the 60-frame rate is within 25% of the mean.
+OK   lock-held worker 60 + unc 200 dec= unclassified | identify unclassified material consumer node s.js (pid 203) before stopping it; if it is worker/heavy work, stop or serialise it under render-slot/cpu.lock; never assume CPU share/frame complexity while it is unclassified; also stop or serialise flock render-s
+OK   unc 200 under hatch-execd mentioning nothing + systemd 300 dec= unclassified | identify unclassified material consumer node s.js (pid 203) before stopping it; if it is worker/heavy work, stop or serialise it under render-slot/cpu.lock; never assume CPU share/frame complexity while it is unclassified. Done when the 60-frame rate is within
+OK   journald 300 alone dec= no_worker | do not stop a named system/other process; watch whether the last-60 rate recovers and correct Hadi's finish if the drift persists. Done when the 60-frame rate is within 25% of the mean.
+OK   python spoof argv0 systemd (exec -a) 200 dec= unclassified | identify unclassified material consumer systemd heavy.py (pid 207) before stopping it; if it is worker/heavy work, stop or serialise it under render-slot/cpu.lock; never assume CPU share/frame complexity while it is unclassified. Done when the 60-frame rate is
+OK   bash -c mentioning /usr/lib/systemd/ 200 dec= unclassified | identify unclassified material consumer bash -c cat /usr/lib/systemd/x; while :; do :; done (pid 208) before stopping it; if it is worker/heavy work, stop or serialise it under render-slot/cpu.lock; never assume CPU share/frame complexity while it is unclassif
+OK   worker 200 + unc 6 dec= offender | stop or serialise python3 - (pid 204) under render-slot/cpu.lock; it consumed the attributed CPU without holding cpu.lock; also identify unclassified material consumer node s.js (pid 203) before stopping it; if it is worker/heavy work, stop or serialise it und
+HOLES: ['two unclassified 200+150 + worker 6', 'two workers 100+90 unlocked']

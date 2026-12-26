@@ -1,0 +1,8 @@
+base: exit=0 failing checks=0
+M1: exit=1 failing checks=125 e.g.  - agree validxscheduledxcited drift: drift LEDGER debt=False want True
+M2: exit=1 failing checks=64 e.g.  - cycle flagged both: {'H1': {'id': 'H1', 'source': '', 'text': 'a', 'hadi': False, 'jobs': [], 'cnt': {'runn
+M3: exit=1 failing checks=90 e.g.  - agree missingxnonexcited broken marker named in both: dashboard problem='duplicate_of names missing request
+M4: exit=1 failing checks=64 e.g.  - agree missingxscheduledxcited drift: drift LEDGER debt=True want False
+M5: exit=1 failing checks=16 e.g.  - agree validxscheduledxcited drift: drift LEDGER debt=False want True
+M6: exit=0 failing checks=0
+{'base (must pass)': 'OK', 'M1 old r_ledger (no resolution)': 'OK', 'M2 one-hop resolution': 'OK', 'M3 drift silent on broken marker': 'OK', 'M4 broken marker links named target': 'OK', 'M5 drift links own + target (dup jobs not under target)': 'OK', 'M6 malformed padded id accepted': 'HOLE'}

@@ -1,0 +1,720 @@
+[
+{
+"set": "pre",
+"idx": 0,
+"line": 7,
+"sec": "Section Zero Standards (Hadi's decision rules)",
+"sha": "8f33ae30e966",
+"present_in_live": true,
+"text": "Hadi's words, Dec 23, 2026: decisions are not arbitrary and not one blanket rule. The criterion for most decisions is the **common-sense, objectively correct choice** for that asset, in that moment, in that unit, while staying consistent with what is nearby and with the same environment."
+},
+{
+"set": "pre",
+"idx": 1,
+"line": 11,
+"sec": "How to decide anything (the ladder)",
+"sha": "a4180db472fb",
+"present_in_live": true,
+"text": "1. **Video-agnostic decisions are always consistent across the film.** Render settings, resolution/fps, encode, loudness target, font families per label kind, minimum text size and contrast, music rule, pause table, motion physics (true arcs, grow-from-dot, bounce physics). One value everywhere."
+},
+{
+"set": "pre",
+"idx": 2,
+"line": 12,
+"sec": "How to decide anything (the ladder)",
+"sha": "6c5ce966a00a",
+"present_in_live": true,
+"text": "2. **Environment decisions are consistent within the same environment.** Same set (e.g. the workshop) = same look: lighting, shadow rendering method and softness, materials, the permanent LANGUAGE MODELS sign. If one part of the film renders workshop shadows differently from another part, that is a defect. Decide once, objectively, for the environment; change it only with a reason, and then change it for every shot in that environment."
+},
+{
+"set": "pre",
+"idx": 3,
+"line": 13,
+"sec": "How to decide anything (the ladder)",
+"sha": "3333755d28a0",
+"present_in_live": true,
+"text": "3. **Asset decisions are made per asset, per unit, objectively.** Exits are the main example (below). Ask: what is this asset, what job does it do, how did it arrive, what is around it, what would look correct and natural?"
+},
+{
+"set": "pre",
+"idx": 4,
+"line": 14,
+"sec": "How to decide anything (the ladder)",
+"sha": "cd218d87f540",
+"present_in_live": true,
+"text": "4. **Neighbourhood check (common sense).** Even when each choice is right on its own, don't create too many different treatments close together. The same kind of asset (e.g. words) must not exit in different ways in nearby scenes."
+},
+{
+"set": "pre",
+"idx": 5,
+"line": 15,
+"sec": "How to decide anything (the ladder)",
+"sha": "62a0831870e5",
+"present_in_live": true,
+"text": "5. **Write the decision and its reason down** (asset, unit, timestamp, choice, why) so the next unit inherits it instead of re-inventing it."
+},
+{
+"set": "pre",
+"idx": 6,
+"line": 19,
+"sec": "Exits (Hadi, Dec 23, 2026)",
+"sha": "4dd322e586a3",
+"present_in_live": true,
+"text": "- **No fixed exit rule for a whole unit or the whole film.** Each asset gets the exit that is objectively correct for it. Categories so far: shrink away (into its base/origin), fade/dissolve, and possibly others (e.g. fly back to origin, slide off) when they are objectively better."
+},
+{
+"set": "pre",
+"idx": 7,
+"line": 20,
+"sec": "Exits (Hadi, Dec 23, 2026)",
+"sha": "350ebeecb17f",
+"present_in_live": true,
+"text": "- Guidance for \"objectively correct\": an exit usually mirrors the entrance (grew from a dot \u2192 shrinking back reads naturally); a single solid prop leaving reads well as a shrink; a whole group or layer clearing at once may read better as a fade; text that must stay legible until it leaves shouldn't blur out early."
+},
+{
+"set": "pre",
+"idx": 8,
+"line": 21,
+"sec": "Exits (Hadi, Dec 23, 2026)",
+"sha": "c9f0b0bed54d",
+"present_in_live": true,
+"text": "- **Consistency across neighbours:** the same asset type (words, numbers, cards) exits the same way in nearby scenes and across a unit boundary. Don't mix shrink and fade for the same kind of thing within a few seconds."
+},
+{
+"set": "pre",
+"idx": 9,
+"line": 22,
+"sec": "Exits (Hadi, Dec 23, 2026)",
+"sha": "ca44bcc06984",
+"present_in_live": true,
+"text": "- Locked Unit 1 exits are reference precedent: words, numbers, card, bulb, fork diagram all shrink away."
+},
+{
+"set": "pre",
+"idx": 11,
+"line": 30,
+"sec": "Examples of the range (for workers)",
+"sha": "b826f476d7e3",
+"present_in_live": true,
+"text": "- OK: Unit 2 word cards shrink away as single props, and the whole tray layer fades once when the scene changes \u2014 different assets, different jobs, not crowded together."
+},
+{
+"set": "pre",
+"idx": 12,
+"line": 31,
+"sec": "Examples of the range (for workers)",
+"sha": "718a98a3dc9c",
+"present_in_live": true,
+"text": "- Not OK: \"WORDS\" shrinks at 0:35 and a word card fades 3 s later in the next scene."
+},
+{
+"set": "pre",
+"idx": 13,
+"line": 32,
+"sec": "Examples of the range (for workers)",
+"sha": "51c60cce4803",
+"present_in_live": true,
+"text": "- Not OK: soft shadows on the workshop desk in Unit 1, hard flat shadows on the same desk in Unit 2."
+},
+{
+"set": "pre",
+"idx": 14,
+"line": 33,
+"sec": "Examples of the range (for workers)",
+"sha": "1b668381a10b",
+"present_in_live": true,
+"text": "- OK: different label styles for title words vs data tags, because they do different jobs \u2014 but every data tag looks the same."
+},
+{
+"set": "pre",
+"idx": 15,
+"line": 36,
+"sec": "Lessons log",
+"sha": "0f2d4b9cf870",
+"present_in_live": true,
+"text": "Add new standards from Hadi here, dated, in his meaning. Worker skills read this file."
+},
+{
+"set": "pre",
+"idx": 16,
+"line": 37,
+"sec": "Lessons log",
+"sha": "7ea34a20621a",
+"present_in_live": true,
+"text": "- Dec 23, 2026: exits are per asset, objectively correct, no crowded mixing; environment look (shadows) consistent within an environment; video-agnostic choices consistent everywhere."
+},
+{
+"set": "pre",
+"idx": 17,
+"line": 39,
+"sec": "Lessons log",
+"sha": "d39fe7726450",
+"present_in_live": true,
+"text": "- Origins (Hadi, Dec 23, 2026 04:30): not every number comes from the CRT. Numbers that belong to the scene (e.g. the Unit 3 [6, 2] readout) grow in place; only numbers the computer produces pop out of the CRT. Decide the origin per asset."
+},
+{
+"set": "pre",
+"idx": 18,
+"line": 41,
+"sec": "Lessons log",
+"sha": "4246a408dabf",
+"present_in_live": true,
+"text": "- Sound structure (Hadi, Dec 23, 2026 04:50): sound effects are never embedded in background music. Music is a clean track; each effect is its own sound, placed on its picture moment. If a score has an effect baked in, find or rebuild the clean score; never patch around it with a volume dip or other shortcut."
+},
+{
+"set": "pre",
+"idx": 19,
+"line": 44,
+"sec": "Labels (Hadi, Dec 23, 2026 14:35, reviewing the Unit 3 three-style frame)",
+"sha": "0d17ab5d57dc",
+"present_in_live": true,
+"text": "Principle: colour, font and capitals exist only to tell different kinds of things apart and to cut confusion. Two different kinds of thing never share a colour."
+},
+{
+"set": "pre",
+"idx": 22,
+"line": 47,
+"sec": "Labels (Hadi, Dec 23, 2026 14:35, reviewing the Unit 3 three-style frame)",
+"sha": "13f1a92fbc18",
+"present_in_live": true,
+"text": "- Boats being discussed (focus) get their own colour, different from the background boats AND from the axis colour. (In the test frame KAYAK/CANOE used the same teal as the SIZE axis: wrong.)"
+},
+{
+"set": "pre",
+"idx": 23,
+"line": 48,
+"sec": "Labels (Hadi, Dec 23, 2026 14:35, reviewing the Unit 3 three-style frame)",
+"sha": "f28c0afe3ec4",
+"present_in_live": true,
+"text": "- Background boats: one quiet shared colour."
+},
+{
+"set": "pre",
+"idx": 24,
+"line": 49,
+"sec": "Labels (Hadi, Dec 23, 2026 14:35, reviewing the Unit 3 three-style frame)",
+"sha": "31cecaf37519",
+"present_in_live": true,
+"text": "- Check every scene: no two roles share a colour, dark text passes contrast on its card, focus colour passes 3:1 on the tray at phone size. Reason: Hadi wants axis labels not to distract from boat names, and the eye to know at a glance what is an axis, what is the boat under discussion, and what is context."
+},
+{
+"set": "pre",
+"idx": 25,
+"line": 51,
+"sec": "Labels (Hadi, Dec 23, 2026 14:35, reviewing the Unit 3 three-style frame)",
+"sha": "56726fb8174e",
+"present_in_live": true,
+"text": "- Built in the kit (Dec 23, 2026, proof arrows-and-gaps/labels/label-standard-proof.png): style.LABEL_ROLES. Axis = Oswald CAPS ~24 px, SIZE teal #00595B / time navy #132B39 (reserved for axes); axis end words (SMALLER) are also CAPS in the axis colour. Boats = Lora lowercase ~16 px, ink #231A12 on cream card #F5E7C9; focus border+arrow deep honey #B16D19 (the film's emphasis accent), context border+arrow quiet grey #857D70. Contrast ink/card 14:1, honey 3.3:1 and grey 3.2:1 on tray; roles separate under simulated colour blindness (dE >= 17)."
+},
+{
+"set": "pre",
+"idx": 26,
+"line": 52,
+"sec": "Labels (Hadi, Dec 23, 2026 14:35, reviewing the Unit 3 three-style frame)",
+"sha": "1810c24e9c3a",
+"present_in_live": true,
+"text": "- Focus follows the narration's existing colour keys: convert a unit with labels.remap_keyed_label_colours() (rest-state keys -> context, any highlight state -> focus, key times unchanged), don't hand-pick per frame."
+},
+{
+"set": "pre",
+"idx": 27,
+"line": 53,
+"sec": "Labels (Hadi, Dec 23, 2026 14:35, reviewing the Unit 3 three-style frame)",
+"sha": "c8654d72000f",
+"present_in_live": true,
+"text": "- Readouts and date tags are neither axis nor boat: keep the 24 px phone minimum, ink/paper pills, no role colours."
+},
+{
+"set": "pre",
+"idx": 28,
+"line": 54,
+"sec": "Labels (Hadi, Dec 23, 2026 14:35, reviewing the Unit 3 three-style frame)",
+"sha": "b2e319f6fdb1",
+"present_in_live": true,
+"text": "- Sizes B (Hadi, Dec 23, 2026 16:30, \"all yes\"): axis names 16 px CAPITALS, boat names 20 px lowercase (18 px floor when crowded), readouts/date tags >= 24 px. Kit defaults carry this (labels.boat_tag 20, axis_title/axis_end_word 16, readout 24)."
+},
+{
+"set": "pre",
+"idx": 29,
+"line": 55,
+"sec": "Labels (Hadi, Dec 23, 2026 14:35, reviewing the Unit 3 three-style frame)",
+"sha": "b019eeeb4629",
+"present_in_live": true,
+"text": "- SPEED axis colour (Dec 23, 2026, film-wide reserved): deep violet #5B2A86 (kit style.SPEED, LABEL_ROLES axis colours['speed']). SIZE stays teal #00595B, time stays navy #132B39; SPEED is its own colour so two axes in one shot never share one. 7.9:1 on the tray, PAPER text on it 8.8:1, separates from teal/navy/honey/grey under simulated colour blindness (min dE 23.9). Never use it for a boat, border or boat arrow."
+},
+{
+"set": "pre",
+"idx": 30,
+"line": 56,
+"sec": "Labels (Hadi, Dec 23, 2026 14:35, reviewing the Unit 3 three-style frame)",
+"sha": "bed9055c36f2",
+"present_in_live": true,
+"text": "- Kit sizing constants (Dec 23, 2026): cap_px means measured glyph cap height. CAP_RATIO holds the true glyph ratios (Oswald cap 0.484 em, Lora cap 0.479 em, Lora ascender 0.70 em, DM Mono digit 0.566 em) and GLYPH_FRACTION is 1.0; the old pair double-counted and oversized glyphs. Builders land on the asked pixels when px_per_unit is the real one for the shot (measure it with labels.px_per_unit_at; REFERENCE_PX_PER_UNIT 186 is only the Unit 3 tray). kit/selftest_labels.py pixel-measures the standard boat tag and axis title."
+},
+{
+"set": "pre",
+"idx": 31,
+"line": 59,
+"sec": "Arrows (Hadi, Dec 23, 2026 14:26) \u2014 every unit with arrows, film-wide",
+"sha": "b1bf119c42dd",
+"present_in_live": true,
+"text": "Principle: every arrow must read as a direction at phone size, and in 3D it must look 3D."
+},
+{
+"set": "pre",
+"idx": 32,
+"line": 60,
+"sec": "Arrows (Hadi, Dec 23, 2026 14:26) \u2014 every unit with arrows, film-wide",
+"sha": "67f844ce3f99",
+"present_in_live": true,
+"text": "- Arrowheads about twice their old size (old heads were 13\u201320 px on 2\u20134 px shafts). An arrow already clearly readable (e.g. Unit 2 \"Right means larger\", ~55 px) is left alone."
+},
+{
+"set": "pre",
+"idx": 33,
+"line": 61,
+"sec": "Arrows (Hadi, Dec 23, 2026 14:26) \u2014 every unit with arrows, film-wide",
+"sha": "880c26323089",
+"present_in_live": true,
+"text": "- Flat line arrows are fine in flat 2D scenes. In 3D and computer-space scenes arrows are truly 3D: round shaft + cone head, real-world thickness so perspective makes arrows pointing toward camera thicker and away thinner. Thoughtful, not exaggerated: keep a minimum on-screen size so far arrows stay readable, and enough shading that a cone reads as a cone, not a triangle."
+},
+{
+"set": "pre",
+"idx": 34,
+"line": 62,
+"sec": "Arrows (Hadi, Dec 23, 2026 14:26) \u2014 every unit with arrows, film-wide",
+"sha": "cc849b4f7a5c",
+"present_in_live": true,
+"text": "- Decide 2D vs 3D by what the camera sees (depth = cones), per scene."
+},
+{
+"set": "pre",
+"idx": 35,
+"line": 63,
+"sec": "Arrows (Hadi, Dec 23, 2026 14:26) \u2014 every unit with arrows, film-wide",
+"sha": "ae7ba0abfbe0",
+"present_in_live": true,
+"text": "- Arrows baked into photos/prints get new stills when the live arrows change (re-expose from the updated scene; also refreshes labels and the sign)."
+},
+{
+"set": "pre",
+"idx": 36,
+"line": 64,
+"sec": "Arrows (Hadi, Dec 23, 2026 14:26) \u2014 every unit with arrows, film-wide",
+"sha": "25494112ec5a",
+"present_in_live": true,
+"text": "- Build with kit/arrows.py; never hand-build a one-off arrow. Inventory: arrows-and-gaps/ARROW-INVENTORY.md."
+},
+{
+"set": "pre",
+"idx": 37,
+"line": 65,
+"sec": "Arrows (Hadi, Dec 23, 2026 14:26) \u2014 every unit with arrows, film-wide",
+"sha": "b2341f7246fc",
+"present_in_live": true,
+"text": "- Review checks: head size and direction readability at viewing AND phone size, not only that the head lands on its word."
+},
+{
+"set": "pre",
+"idx": 39,
+"line": 78,
+"sec": "Missing animation (Hadi, Dec 23, 2026 14:26)",
+"sha": "ce21c38f3aaf",
+"present_in_live": true,
+"text": "Principle: when narration names, defines or compares something (an axis, a label, a purpose, a pair of boats), the picture should acknowledge it; a long still while a named thing is discussed is a gap. Add only what is necessary, reuse motion already in the film (glow pulse, underline sweep, three-bounce lift, shimmer), keep words fixed. Question pauses and deliberate \"stillness is the point\" moments stay quiet. Every audit row: unit, timestamp, words, what's on screen now, proposed motion, cost, necessary / nice / leave-quiet with reason."
+},
+{
+"set": "pre",
+"idx": 40,
+"line": 81,
+"sec": "Narration and voice clone (Hadi, Dec 23, 2026 14:37\u201314:45)",
+"sha": "935f00eb8268",
+"present_in_live": true,
+"text": "Principle: never pay to make audio that already exists; Hadi's voice must stay identical across the film."
+},
+{
+"set": "pre",
+"idx": 47,
+"line": 90,
+"sec": "Local origin grid (Hadi, Dec 23, 2026 19:20)",
+"sha": "316a088fcc91",
+"present_in_live": true,
+"text": "Whenever a local origin is shown, show a grid at that origin: its own XY grid plus a Z axis, fading out from the origin, with the same pulsing animation used in the workshop scene. It is reused visual vocabulary: the same look and pulse every time a local origin appears. Spec and kit tool: projects/section-zero-blender/origin-grid/ (research in progress). Hadi's answers (Dec 23, 2026 19:39): the grid is an event, not permanent: it opens, pulses once and fades whenever a local origin is first shown, named or returned to (and wherever a grid already sits at that origin). The shared/global \"common origin\" gets no grid, glow only. The house local map's first grid is at Unit 7's start, on \"we have a local map again\", not at the end of Unit 6. Grid edges (Hadi, Dec 23, 2026 19:50): \"it has to disappear and fade out not sharply end.\" Every grid line dissolves smoothly to nothing (brightness and width, long smooth falloff); no visible line end or boundary anywhere, including the Unit 4 source grid and Unit 5's old datum grid. Grid timing (Hadi, Dec 24, 2026 01:31, after watching Units 1\u20136): \"The grid lines appear and they disappear too fast. They are not at pace of the narration.\" Grid events must be paced to the narration they serve, not flashed on one word. Investigation and proposed rule: projects/section-zero-blender/origin-grid/timing/. Grid is a concept, not a rule (Hadi, Dec 24, 2026 11:55): \"There's no absolute grid geometry or timing everything is case by case.\" SHARED by every grid: the look (fading XY grid + Z axis at the local origin, same line style and pulse look, lines dissolve to nothing inside the frame). DECIDED PER GRID: how long it stays, how many pulses and on which words, when it opens and leaves, size, orientation. Grids must look normal and natural, never slanted. Never write a film-wide number for the per-grid parts. Hadi judges grids only after watching the whole joined film. Grid grammar (Hadi, Dec 24, 2026 12:09, after watching): a grid belongs to an origin and shows only when the view is in that origin's space; never a local grid while the distant/shared origin is what we're looking at. Where the camera moves between spaces (e.g. returning to the boat map's local origin): the wide cluster may carry a large grid at the distant origin; as the camera slides toward the boat tips, with straight lines still showing, the curved lines and the local origin's grid come in; on landing, the distant grid dissolves. Purpose: shared dimension = arrows similar; own local dimension = arrows different; transcript unchanged. While on, a grid keeps constant contrast (no dimming partway); it stays while narration still talks about that space and goes when it would distract. Grid as visual grammar (Hadi, Dec 24, 2026 12:14): the grid is a structure with variations (origin, scale, angle, solid/dashed, transition role) chosen per scene, not one visual word. Unit 5 bent space: global view = whole straight lines, focus on the common origin; moving toward the arrow tips as they bunch up, straight lines turn dashed; arriving at the local view (shown at an angle), the dashed lines from the common origin into the local origin disappear behind the curved lines, which now read straight. Hadi allows retiming, new pauses, even transcript edits in that part to show it clearly (any transcript change goes to him as exact wording before voice generation). Hadi 12:15: the two-way representation is a key moment and was visually rushed; give it screen time with pauses so each view settles, show rather than over-explain, keep it a first introduction (later bent-space visits add detail). Pause ceiling (Hadi, Dec 24, 2026 12:40): \"Five second is usually too long for any pause never go above and accepted research value... Don't choose any arbitrary number. Your numbers should be based on research.\" Every pause stays inside the researched range for its type (sentence 0.7\u20130.95 s, idea/section 1.1\u20131.5 s, rhetorical question ~1.6 s) and cites it. When the picture needs longer, the visual runs under the narration, not in silence."
+},
+{
+"set": "pre",
+"idx": 48,
+"line": 99,
+"sec": "Local origin grid (Hadi, Dec 23, 2026 19:20)",
+"sha": "00ac68589408",
+"present_in_live": true,
+"text": "Narration vs picture (Hadi, Dec 24, 2026 12:52): \"Don't put too much visual description whatever is happening in the visual you don't have to repeat it.\" Added prose explains what the picture means; it does not narrate what is on screen. Choices of new wording are A/B tested: build each version of just that passage as video and let Hadi choose after watching."
+},
+{
+"set": "pre",
+"idx": 49,
+"line": 102,
+"sec": "Grid stability (Hadi, Dec 24, 2026 15:02, watching the Unit 5 look-back proof)",
+"sha": "8e0acbd9b3b3",
+"present_in_live": true,
+"text": "Grids are stable systems fixed in their origin's world space. The camera moves through them; they never tilt, slant or swing with the camera. A distant grid behaves like a distant object: it turns very little and slowly on screen. When a local grid and a distant grid are on screen together, their axes align exactly. Prove this with numbers (world axes, projected line angles per frame), not by eye. Landing never jumps: the grid keeps its position and alignment from frame to frame. Reason: a grid is the reference frame; if it moves, nothing on it can be read. Addition (Hadi, Dec 24, 2026 15:04, applies to every grid in the film): every grid is a real 3D object built in the scene at its origin point, never screen-anchored or camera-derived. A local grid is centred exactly on its local origin, never beside or outside it. Only the camera moves. Grids that must line up (e.g. at the 5\u21926 join) share one world transform, never a screen-position match."
+},
+{
+"set": "pre",
+"idx": 50,
+"line": 106,
+"sec": "Objects live in the world, the camera moves (Hadi, Dec 24, 2026 15:18)",
+"sha": "468c32e9e348",
+"present_in_live": true,
+"text": "\"Do not make anything to look good from one camera angle position... put every object in the right location and then move the camera around them, rather than put them in front of the camera.\" Applies to EVERY object, not only grids: location, size and orientation come from scene geometry and meaning, never from a camera pose, screen pixels or a fit that only works from one view. Text cards may turn to face the camera (orientation only); their position and size stay world-fixed. Proof: the object holds its world transform on every frame and reads right from more than one camera position. Scope (Hadi, Dec 24, 2026 15:21): grids, vectors/arrows and every other picture element have proper world locations. Words and writing may always face the camera for readability (rotation only). The only limited exception is a deliberate camera-relative moment while describing something and moving from one place to another; even then, everything in each place is placed correctly in that place, not from the camera angle."
+},
+{
+"set": "pre",
+"idx": 51,
+"line": 110,
+"sec": "One coordinate system (Hadi, Dec 24, 2026 20:24, after watching joined Units 1\u20136)",
+"sha": "548f57364eaf",
+"present_in_live": true,
+"text": "Grid lines not matching arrow centre lines is mechanically impossible in one coordinate system, so it is a structural defect. The film has ONE up (Z) direction and ONE XY plane. Every grid at every origin, local or common, has its XY plane parallel to that plane and its Z axis parallel to that Z; none orients differently in different places, and none changes during camera moves. 2D-arrow scenes show the XY grid only; 3D scenes share the same Z from any origin. A grid's origin coordinates equal the arrows' origin coordinates exactly \u2014 no off-centre grids (this happened many times). Prove with numbers per frame, from the same frame data the arrows use."
+},
+{
+"set": "pre",
+"idx": 53,
+"line": 116,
+"sec": "Speed and blockers (Hadi, Dec 24, 2026 21:52)",
+"sha": "d93916c01ff9",
+"present_in_live": true,
+"text": "- No time estimates as a plan. Every check and every atomic fix runs as fast as possible, now."
+},
+{
+"set": "pre",
+"idx": 55,
+"line": 118,
+"sec": "Speed and blockers (Hadi, Dec 24, 2026 21:52)",
+"sha": "0c223e3d4015",
+"present_in_live": true,
+"text": "- Anything blocking progress is eliminated. Decisions the objective standard settles, Ravi makes and states; never hold work for them."
+},
+{
+"set": "pre",
+"idx": 56,
+"line": 119,
+"sec": "Speed and blockers (Hadi, Dec 24, 2026 21:52)",
+"sha": "33ef94410f78",
+"present_in_live": true,
+"text": "- Ask Hadi only a real blocking question, and always write the full question with its options in the same message. Never \"let's talk about one decision\" without the question itself."
+},
+{
+"set": "pre",
+"idx": 57,
+"line": 120,
+"sec": "Speed and blockers (Hadi, Dec 24, 2026 21:52)",
+"sha": "2739449498d6",
+"present_in_live": true,
+"text": "- Target: finish in hours, not days."
+},
+{
+"set": "pre",
+"idx": 58,
+"line": 121,
+"sec": "Speed and blockers (Hadi, Dec 24, 2026 21:52)",
+"sha": "33f10e52af20",
+"present_in_live": true,
+"text": "- Origins and grids are story tools, decided case by case (Hadi, Dec 24, 2026 21:54-21:56): add an origin when the story needs one, add a grid when the story needs to show that space, for as long as it needs. No blanket rule in either direction (not 'every origin gets a grid', not 'no grid at the common origin'). Never force arrows onto one origin to fit a grid, and never offer that as a choice. What is fixed is geometry: a grid that is shown sits exactly on its arrows' hub and shares the one Z and XY plane."
+},
+{
+"set": "pre",
+"idx": 60,
+"line": 123,
+"sec": "Speed and blockers (Hadi, Dec 24, 2026 21:52)",
+"sha": "4cb171d238c7",
+"present_in_live": true,
+"text": "- Dashed lines (Hadi, Dec 24, 2026 23:02): dash and gap length stay constant on screen; as the camera nears, the line gets more dashes, never long breaks. Build as one lean object, not a fixed count of baked dashes. Separately, a solid line never renders thinner than ~1.5 px (thin solid lines break into fake dashes, screenshot at 8:30)."
+},
+{
+"set": "pre",
+"idx": 61,
+"line": 124,
+"sec": "Speed and blockers (Hadi, Dec 24, 2026 21:52)",
+"sha": "ac0044336c08",
+"present_in_live": true,
+"text": "- One grid asset (Hadi, Dec 24, 2026 23:06): the grid (XY lines + axes) is one good master object reused everywhere; each occurrence is an instance that changes only what must change (location at its hub, size, alpha timing). Never rebuild grid lines from scratch per occasion. Same idea applies to any repeated asset. Code: kit/grid_asset.py."
+},
+{
+"set": "pre",
+"idx": 62,
+"line": 125,
+"sec": "Speed and blockers (Hadi, Dec 24, 2026 21:52)",
+"sha": "8a5445184d48",
+"present_in_live": true,
+"text": "- Research before every fix (Hadi, Dec 24, 2026 23:22): before any fix or build, research the established, proper production method (Blender manual, expert practice, sources) and benchmark it if cost matters; cite it in the job note. Never jump into action with an invented method. Repeated assets (grids) live as one stored asset in a library .blend, linked into each scene and placed per hub, never rebuilt. Dashes adapt to camera distance with no per-dash objects, by a researched method."
+},
+{
+"set": "pre",
+"idx": 63,
+"line": 126,
+"sec": "Speed and blockers (Hadi, Dec 24, 2026 21:52)",
+"sha": "f3000cb26bbe",
+"present_in_live": true,
+"text": "- Fix flow (Hadi, Dec 24, 2026 23:26): 1) build worker fixes it at code level, in the Blender code and the Blender file; 2) a review worker confirms it is the professional, right way (cited source), not only that it works; 3) if not, the reviewer researches the right way, adds it to the relevant skill, and the build worker is called back to redo the fix that way; 4) review again. A fix is done only after a review says right way."
+},
+{
+"set": "pre",
+"idx": 64,
+"line": 127,
+"sec": "Speed and blockers (Hadi, Dec 24, 2026 21:52)",
+"sha": "495dd373e452",
+"present_in_live": true,
+"text": "- Research on both sides (Hadi, Dec 24, 2026 23:31): the build worker researches the professional method BEFORE building (cites it in method_source), then builds. The review worker researches independently whether that is the right way; if not, it finds the right way, writes it into the relevant skill, and the job is repeated by the builder. Neither side trusts the other's method without its own research."
+},
+{
+"set": "pre",
+"idx": 65,
+"line": 128,
+"sec": "Speed and blockers (Hadi, Dec 24, 2026 21:52)",
+"sha": "dcf17e7e6a86",
+"present_in_live": true,
+"text": "- One production method (Hadi, Dec 24, 2026 23:33): every video-agnostic part (renderer and settings, materials, arrows, labels, fonts, grids, lines, camera rig, placement/parenting, motion grammar, audio method, file/kit linking, encode) is produced the same professional way in every unit. A unit made a different way is a defect to redo, not a style. Audit: origin-grid/stability/PIPE-UNIFY.md."
+},
+{
+"set": "pre",
+"idx": 67,
+"line": 130,
+"sec": "Speed and blockers (Hadi, Dec 24, 2026 21:52)",
+"sha": "44dfc014fabd",
+"present_in_live": true,
+"text": "- Grid look is shared and must not change silently (REV-KIT-GRID, Dec 24, 2026 23:55): a storage/method rebuild of the grid keeps the established look Hadi watched (Unit 4 B037): lines build outward from the centre (shader reveal mask, not scaling the instance), Z axis per environment (computer = dashed ruler via FA-J32 GN, workshop = brass spindle + cone), lines constant on screen (1.5 px line / 2.6 px principal, never under 1.5 px; GN screen-width modifier on the occurrence object), grid drawn below arrows/heads/cards (view layers + Alpha Over). Any look change needs a cited reason and goes to Hadi in a watched version. Detail: origin-grid/stability/REV-KIT-GRID.md."
+},
+{
+"set": "pre",
+"idx": 70,
+"line": 133,
+"sec": "Speed and blockers (Hadi, Dec 24, 2026 21:52)",
+"sha": "378eca88f601",
+"present_in_live": true,
+"text": "- No \"unsure\" verdict (Hadi, Dec 25, 2026 00:11): a method review ends in right way or shortcut, never unsure. Research until it decides; never defer a verdict to another job. If one case truly needs a measurement, run it inside the review and decide. Dashboard counts unsure as unreviewed."
+},
+{
+"set": "pre",
+"idx": 71,
+"line": 134,
+"sec": "Speed and blockers (Hadi, Dec 24, 2026 21:52)",
+"sha": "65bc641b5a67",
+"present_in_live": true,
+"text": "- Scene from code (Ravi, answering Hadi Dec 25, 2026 00:14 \"you are not a human\"): each unit is generated from a declarative spec by one shared builder (kit/build_unit.py) in one headless run; fixes are spec edits, then rebuild and re-verify every frame. Never a growing stack of patch scripts on an inherited file. Agent strengths used on purpose: parallel workers on code, exhaustive per-frame numeric checks, deterministic rebuilds; agent weakness covered: a reviewer actually looks at rendered contact sheets for look."
+},
+{
+"set": "pre",
+"idx": 72,
+"line": 135,
+"sec": "Speed and blockers (Hadi, Dec 24, 2026 21:52)",
+"sha": "78b333230471",
+"present_in_live": true,
+"text": "- Dashed lines, two kinds (U1-DASH-METHOD, Dec 25, 2026): dashes PRINTED or drawn on a surface (paper card, page) are ink: one stroke curve per path + kit/ink_dash.py \"SZ Ink Dash\" GN modifier (dash/gap/phase as lengths in the object's own space, Duplicate Elements + Trim Curve Length) + one Reveal value with 2 keys for the draw-on. Dashes on 3D computer-space lines use FA-J32 screen-constant dashes. Never one object per dash."
+},
+{
+"set": "pre",
+"idx": 74,
+"line": 137,
+"sec": "Speed and blockers (Hadi, Dec 24, 2026 21:52)",
+"sha": "97ab8058c484",
+"present_in_live": true,
+"text": "- REV-U1-SCALEHIDE (Dec 25, 2026): \"absent\" is render visibility, not scale. Key Object.hide_render (Constant) on each renderable object (visibility is not inherited through parents) or on the collection-instance empty; keep scale keys only for the visible grow-from-3%%-dot / shrink motion. Never hold an object at scale 1e-4 to hide it. Spec: unit1-build/spec/u1-hide-render.json."
+},
+{
+"set": "pre",
+"idx": 75,
+"line": 138,
+"sec": "Speed and blockers (Hadi, Dec 24, 2026 21:52)",
+"sha": "71e7c5d3cba2",
+"present_in_live": true,
+"text": "- Dec 25, 2026 (AUDIT-FIXES-1): the fast-compositor and `light` renderer allowances are superseded by One production method (Cycles, Unit 1 preset). Only tagged BT.709 segments may be stream-copied; untagged = BT.601, normalize once (kit/encode.py)."
+},
+{
+"set": "pre",
+"idx": 76,
+"line": 141,
+"sec": "Lessons",
+"sha": "c428c60c32cf",
+"present_in_live": true,
+"text": "- (Hadi, Dec 25, 2026 15:28-15:29, H145, \"Yes, that's it. Go ahead\") RENDER POLICY: until a unit is locked every render is a fast DRAFT (every 3rd frame on a global grid 1,4,7,... = 10 fps, each held 3x to 30 fps, 40% resolution 512x288, Cycles samples 1 (measured benchmark Dec 25 17:09, DRAFT-BENCH-RES reviewed right way; Hadi 16:46 smaller/grainy fine, phone-watchable, not blocky; 30% fallback), draft frames never reused in the final; Hadi 16:31 Dec 25, H147; same Cycles look/kit preset, per chunk of several beats ~15-30 s, so a fix re-draws only its chunk); Hadi locks units and chunks from drafts. FINAL-quality renders only for LOCKED units, held in the FINAL QUEUE until all video work is done (all 14 locked, or Hadi releases it; a faster machine only with his yes). Rendering is never the bottleneck at intermediate stages; checks, reviews and proofs stay. Register: every render job declares render_kind draft|final; a queued final is status held + final_queue true + hold reason; a final for an unlocked unit is a drift finding (ops/render_policy.py, drift FINALPOLICY). Unit 2's 13:26 final finishes pass A (preview) only; pass B stopped, frames kept. This SUPERSEDES the Dec 25 05:16 two-pass final-render standard for unlocked units. Per-chunk render jobs (SYS-DRAFT-POLICY-2): every render job, including per-chunk drafts, carries render_kind draft|final in the register; that key is the render marker (render_policy/FINALPOLICY count any job carrying it), so chunk ids follow draft/CHUNKS.json, e.g. DRAFT-U3-C1 (unit + chunk id), and a misspelled render_kind is named, never skipped. Since SYS-DRAFT-POLICY-3 render_kind alone is enough: drift_check._is_render_job is the one identity read by ADMIT, RENDERDEPS, CONSTRAINT, the wrangler and FINALPOLICY (admission_role render optional)."
+},
+{
+"set": "pre",
+"idx": 77,
+"line": 143,
+"sec": "Lessons",
+"sha": "02142806004e",
+"present_in_live": true,
+"text": "- DRAFT STEP (Hadi, Dec 25, 2026 16:31, H147): drafts render every 3rd frame (10 fps) on a global grid (frames 1,4,7,...), held 3x to 30 fps; below ~10 fps a 16-frame label flight has too few samples to judge its arc. Locked units: final fills the remaining frames in the final queue."
+},
+{
+"set": "pre",
+"idx": 78,
+"line": 144,
+"sec": "Lessons",
+"sha": "22aa25acd433",
+"present_in_live": true,
+"text": "- (Dec 25, 2026 17:48, REV-U3-SCREENSHOT-TRACE) The arrow seat rule is a floor (cone lowest point at or above the tray). Meet it with ONE common hub height for every arrow sharing a hub, with the grid lifted to that same height; never leave tails at different heights and never loosen the one-hub check to pass an offset (that recreates Hadi's Dec 24 screenshots 17/24)."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 11,
+"sec": "Right way (professional method)",
+"sha": "2f3cb7876987",
+"text": "- Method: a VFX/animation studio pipeline. The pipeline and its shared assets are defined before production and reused (assets published once as versioned library files, linked into shots, never overwritten); work reaches the client only after internal review; dailies compare reference, previous and current versions; notes are anchored to a frame and version (sources: https://skilldb.dev/skills/vfx-production-skills/vfx-pipeline-overview ; https://skilldb.dev/skills/vfx-production-skills/vfx-review-process ; https://frooty.ai/blog/vfx-pipeline-workflow-guide ; Blender linked libraries: https://docs.blender.org/manual/en/3.2/files/linked_libraries/library_overrides.html ). Throughput is managed by the constraint (Theory of Constraints five focusing steps: identify, exploit, subordinate, elevate, repeat, and do not let inertia become the constraint: https://en.wikipedia.org/wiki/Theory_of_Constraints )."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 12,
+"sec": "Right way (professional method)",
+"sha": "0da2f8266bdf",
+"text": "- Forbidden shortcuts: a blanket rule where the decision is per asset; an arbitrary number where a researched one exists; anything placed or sized from one camera; an invented method with no cited source; a \"works\" verdict without a \"right way\" verdict; showing Hadi a first pass; a new gate in front of the film inside a unit; patching a symptom when the structure is wrong."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 13,
+"sec": "Right way (professional method)",
+"sha": "8c7c31d11495",
+"text": "- This skill is the ONE home of the film-wide method rules (\"Right way method\" below) and of the RENDER POLICY. Worker skills point here instead of copying them."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 32,
+"sec": "Rendering / shadows",
+"sha": "a75c4d7e3113",
+"text": "- Within the same environment, the look (lighting, shadow method and softness) matches across units, and film-wide there is one renderer: Cycles with the Unit 1 preset kit/render_preset.py (One production method, Hadi Dec 24 23:33). Units 2\u20134's fast compositor and Units 5\u20136's `light` renderer are divergent routes rebuilt at each unit's turn, not look-matched alternatives."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 51,
+"sec": "Labels (Hadi, Dec 23, 2026 14:35, reviewing the Unit 3 three-style frame)",
+"sha": "18cee61ae18a",
+"text": "- Axis names (and anything about an axis: axis titles, ends like EARLIER/RECENT/SIZE): CAPITALS, in the axis colour, size from Sizes B below. Axis colour is reserved for axes."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 52,
+"sec": "Labels (Hadi, Dec 23, 2026 14:35, reviewing the Unit 3 three-style frame)",
+"sha": "42bf61288d1b",
+"text": "- Boat names (and other item names): lowercase, never capitals, size from Sizes B below. The text is dark ink (near-black or a very dark shade), clearly darker than the card and the arrow, so it pops off the card. Card border and arrow may share the boat's colour; the word itself stays dark."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 72,
+"sec": "Arrows (Hadi, Dec 23, 2026 14:26) \u2014 every unit with arrows, film-wide",
+"sha": "c386b398b544",
+"text": "- How kit/arrows.py applies it (build worker, Dec 23, 2026; proofs in arrows-and-gaps/proof/). Each rule has its reason: - The TIP never moves; a bigger head grows backwards from it over the shaft. Reason: the tip is the data point (what the arrow points at, where labels and leaders attach). - Hadi's 2x is measured against the shaft. The film's small heads were 4-6x the shaft diameter long (Units 3/4 map arrows 0.077 on a 0.018 shaft; Units 5/6 rays 4.8-5.7x). New arrows use about 8.5x long with a base 0.8x the head length, i.e. the doubled map arrow. A head already at that proportion is left alone (Unit 2 B016 is 9.4x). Reason: \"double\" fixes heads that are too small; doubling a head that already reads would make it all head. - Ceilings, so that \"thoughtful\" never becomes a balloon: a head never takes more than half its arrow on screen, and its base stays under about 30 px wide at 1280x720. Reason: in Unit 5, heads pointing at the camera were already stretched by the generator, and doubling them blindly made blobs that covered the fork. - Floors, so far arrows still read: head base at least about 11 px and shaft at least about 1.6 px. - In 3D, thickness is world-constant. One arrow family shares one world size, about the median depth of the arrows on screen together, with clamps of 0.6-1.8x. Head, shaft and every bend-arc chord of one arrow get the same factor. Reason: a real object thickens as it comes toward the lens. The old px-constant rule (pix = depth/F) made far and near arrows identical and inverted the cue on arrows pointing at the camera. A shared distant origin (Unit 5's FAR point) can't be the reference, because it would max out every arrow. - Smooth round geometry: cones and shafts use the kit side count (kit/arrows.SEGMENTS_3D, 24; kit/arrow_layer.py asserts the same) with smooth sides and flat caps under Cycles, so facets never show. Reason: a doubled 16-sided flat-shaded cone showed its facets. (The earlier 32 sides and flat=False were for the superseded tray and `light` renderers.) - Flat triangle heads in 3D scenes (Unit 4 B045 x3, B047, Unit 1 curl) become cones in place (head_to_cone / upgrade_curve_arrow). Flat heads in true 2D (Unit 2 B016) stay flat. - Converters keep the object, its parent, keys, drivers and material slots, so a unit is upgraded without rebuilding its animation. Colour/alpha keys are never touched, so contrast and the narration's colour keys are unchanged. - Overlapping heads shrink stably over time (Unit 6 flicker, Hadi 19:14 Dec 23, 2026). Heads within 1.25\u00d7 of each other shrink together by one factor, and a clearly smaller head gives way alone. Each head holds one constant factor for its whole overlap episode and eases in and out over at least 20 frames, with no frame step above 6%. The check runs on true triangles: at least 3.3 px apart, base at least 11 px, tip fixed. Reason: deciding \"the smaller gives way\" frame by frame made equal heads swap sizes every frame. Kit: separate_baked_heads, overlap_need, stable_overlap_factors. QA: size_jumps flags any frame-to-frame size step above 8% that the unshrunk arrow doesn't have (selftest_overlap_stable.py)."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 88,
+"sec": "Narration and voice clone (Hadi, Dec 23, 2026 14:37\u201314:45)",
+"sha": "9039c8021537",
+"text": "- The clone is Hadi's voice on fal (fal-ai/chatterbox/text-to-speech) with ONE approved reference sample for the whole film. How to search, reuse, generate, align, score and pay lives in one home: [section_zero_narration_fal](../section_zero_narration_fal/SKILL.md). Read it before any narration work."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 115,
+"sec": "No update before a certain fix (Hadi, Dec 24, 2026 20:28, after 30 screenshots of Units 1\u20136 problems)",
+"sha": "b0956405337f",
+"text": "No more updates that don't produce the final version. Order: group the problems, measure each group's root cause, search for similar missed cases, propose an objectively correct fix with its code proof, then schedule atomic jobs. Edits are proven by code/data first; rendering is the final step, in useful batches, only when the proof guarantees the result \u2014 never an intermediate check. (Since Hadi's render policy of Dec 25, 2026 15:29, intermediate pictures are cheap per-chunk drafts; final-quality rendering stays the last step.)"
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 119,
+"sec": "Speed and blockers (Hadi, Dec 24, 2026 21:52)",
+"sha": "835506258e5e",
+"text": "- Renders follow the RENDER POLICY below: drafts per chunk as soon as that chunk's inputs are reviewed, finals only for locked units in the final queue. No other render delay. (The Dec 24 \"one render session per hour\" rule is superseded by it.)"
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 124,
+"sec": "Speed and blockers (Hadi, Dec 24, 2026 21:52)",
+"sha": "89e4e269d308",
+"text": "- Fixes never wait on Blender (Hadi, Dec 24, 2026 22:53): each fix is written and verified as code against dumped scene data; one Blender session per unit, or per chunk (chunks apply to building too, Hadi Dec 25, 2026 21:03), applies all verified fixes, then the chunk drafts. Rendering and Blender are the final step, never a queue a fix sits in."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 134,
+"sec": "Right way method (one home; worker skills point here)",
+"sha": "7e813cbd8ff0",
+"text": "- Pre-render method audit (Hadi, Dec 24, 2026 23:47): when a unit is stable at code level and BEFORE it renders, a research worker writes a complete item list of the unit: every asset from the background image to every visual item, with every animation and motion, and how each is built (object type, material, linked/appended, keys vs constraint/driver/parent, kit module). An independent review worker researches the professional Blender method for each row and returns verdict right way or shortcut (never unsure, see below) with cited source, plus every known gap. Shortcuts are fixed (shared assets go to library .blend files and are linked when that is the professional way), the list is re-checked, and only then the unit renders. Unit by unit, Unit 1 first."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 137,
+"sec": "Right way method (one home; worker skills point here)",
+"sha": "3529c2e1a34b",
+"text": "- One unit at a time (Hadi, Dec 25, 2026 00:06): close Unit 1 completely and professionally first, and only Unit 1 jobs run; its builds become the pattern for every later unit. A part Unit 1 does not have (grids, 3D arrows, dashes) is settled in the first unit that has it, then reused. Since Unit 1 locked (Dec 25, 2026 05:16), read \"Unit 1\" as the one unit in focus; only its jobs run in the video lane."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 138,
+"sec": "Right way method (one home; worker skills point here)",
+"sha": "2528fa38142b",
+"text": "- Pipeline (Hadi, Dec 25, 2026 00:10; updated for the render policy 15:29 and chunks 21:03): a unit's FINAL renders only after it is code-complete, professionally rebuilt, rechecked, drafted and locked by Hadi; drafts render per chunk as soon as that chunk's own inputs are reviewed. While one unit renders or waits, workers rebuild the next unit the same way. A render keeps Blender priority; another unit's Blender session runs alongside only when measured memory allows, otherwise between render chunks."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 139,
+"sec": "Right way method (one home; worker skills point here)",
+"sha": "e91441868a2a",
+"text": "- No first drafts (Hadi, Dec 25, 2026 16:48, H150): \"don't give me anything that is produced the first time.\" Every output is produced, reviewed (by its worker and/or a separate reviewer) and iterated before it reaches Hadi; a rushed first pass is redone, never delivered."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 140,
+"sec": "Right way method (one home; worker skills point here)",
+"sha": "40a035d24caa",
+"text": "- Right first time (Hadi, Dec 25, 2026 18:02): longer is fine if not wastefully long; doing it once with no redo of expensive parts (Blender sessions, renders, Hadi's watching) is the win. Builders get the reviewer's known-bad probes and the right-way method up front and self-probe before code-done; expensive steps start only on reviewed, proven inputs."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 141,
+"sec": "Right way method (one home; worker skills point here)",
+"sha": "6ed25a977578",
+"text": "- Five structural changes (Hadi's yes, Dec 25, 2026 18:32): only film checks (what the viewer would see) may block film work; CI runs on a frozen snapshot; remove bad states structurally instead of detecting spellings; after two rejected rounds on one base, redesign the job, never a third patch round; every builder brief lists the coverage derived from the consuming code plus the reviewer's known-bad probes. Full text with its measures: worker_ops \"Five structural changes\"."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 142,
+"sec": "Right way method (one home; worker skills point here)",
+"sha": "b0ad51c52375",
+"text": "- Blender never waits on code tests, and the pipeline freezes inside a unit (Hadi's yes, Dec 25, 2026 21:19): building and drafting do not refuse on stale CI; film checks run on the built picture, travel with the draft, and refuse delivery of a failed chunk. While a unit is in focus no new check, gate or register rule goes in front of the film; on-screen fixes and skill updates are never frozen; every check and review finding goes into the builder-facing task skill the same hour (Hadi 21:13). New gates land between units."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 143,
+"sec": "Right way method (one home; worker skills point here)",
+"sha": "58c44d161644",
+"text": "- Chunks apply to building, not only rendering (Hadi, Dec 25, 2026 21:03): a unit build is never all-or-nothing; the earliest chunk builds and drafts as soon as its own inputs are reviewed."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 148,
+"sec": "Other standards (Dec 24\u201325)",
+"sha": "788c3b64ffb0",
+"text": "- Dashed lines, two kinds (U1-DASH-METHOD, Dec 25, 2026): dashes PRINTED or drawn on a surface (paper card, page) are ink: one stroke curve per path + kit/ink_dash.py \"SZ Ink Dash\" GN modifier (dash/gap/phase as lengths in the object's own space, Duplicate Elements + Trim Curve Length) + one Reveal value with 2 keys for the draw-on. Dashes on 3D computer-space lines use FA-J32 screen-constant dashes. Never one object per dash. (Confirmed right way by REV-U1-DASH, Dec 25, 2026.)"
+}
+]

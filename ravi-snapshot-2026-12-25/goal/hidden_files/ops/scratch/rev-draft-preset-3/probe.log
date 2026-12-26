@@ -1,0 +1,8 @@
+HOLE H1 indirect lib resolved like Blender - resolved ['/tmp/tmpa3bhlt_c/proj/unit3-build/assets/u3_props.blend', '/tmp/tmpa3bhlt_c/proj/unit3-build/kit/assets/grid.blend']
+HOLE H1b collect_inputs accepts valid scene - REFUSED valid scene: draft inputs REFUSED: library 'grid.blend' file missing: /tmp/tmpa3bhlt_c/proj/unit3-build/kit/assets/grid.blend
+HOLE H2 real grid.blend bound (edit would supersede) - bound ['/tmp/tmpa3bhlt_c/proj/unit3-build/assets/u3_props.blend', '/tmp/tmpa3bhlt_c/proj/unit3-build/kit/assets/grid.blend']
+HOLE H3 image in indirect lib resolved like Blender - resolved ['/tmp/tmpa3bhlt_c/proj/unit3-build/kit/assets/tex.png']
+PASS G1 U3 chunks step3: start rendered, holds<=3, in-chunk only, total frames - ok
+PASS G2 audio windows tile unit exactly at step 3 - ok
+PASS G3 one-frame off-grid chunk - ['-f', '5']
+holes 4 of 7

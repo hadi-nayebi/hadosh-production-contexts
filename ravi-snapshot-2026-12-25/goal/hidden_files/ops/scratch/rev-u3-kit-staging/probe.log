@@ -1,0 +1,7 @@
+FAIL H1 kept overlap shrink x0.904 seated head accepted or declarable (got ['speedboat head: head length 0.1383 vs standard 0.153 (x0.904) -- head not built once from standard', 'speedboat head: head base 0.1106 vs standard 0.1224'])
+FAIL H1 plan_arrow has an overlap factor input
+FAIL H1 kept overlap shrink x0.612 seated head accepted or declarable (got ['speedboat head: head length 0.09364 vs standard 0.153 (x0.612) -- head not built once from standard', 'speedboat head: head base 0.07491 vs standard 0.1224'])
+FAIL H1 plan_arrow has an overlap factor input
+FAIL H2 leader under scaled parent (world radius 0.0015 vs 0.005, mesh radius 0.05) fails
+FAIL H2 track with radius drift fails
+0/6 PASS

@@ -1,0 +1,1569 @@
+[
+{
+"set": "pre",
+"idx": 0,
+"line": 7,
+"sec": "Build worker",
+"sha": "718a12fc2355",
+"present_in_live": true,
+"text": "Job: make the change asked for, and only that."
+},
+{
+"set": "pre",
+"idx": 1,
+"line": 9,
+"sec": "Build worker",
+"sha": "5cd777351493",
+"present_in_live": true,
+"text": "- Read `../section_zero_standards/SKILL.md`, `../section_zero_unit_upgrade/SKILL.md` and `../blender_film_atomic_changes/SKILL.md`."
+},
+{
+"set": "pre",
+"idx": 2,
+"line": 10,
+"sec": "Build worker",
+"sha": "0a1968cd0daf",
+"present_in_live": true,
+"text": "- Import the shared kit `~/workspace/projects/section-zero-blender/kit/` (arc, grow-from-dot, bounce, exits with a written reason, pauses, audio, render preset, encode). Never write a second version."
+},
+{
+"set": "pre",
+"idx": 3,
+"line": 11,
+"sec": "Build worker",
+"sha": "bd82e9c5a4c9",
+"present_in_live": true,
+"text": "- Choose each exit per asset: what's objectively correct for that asset, consistent with how the same asset type leaves nearby. Write the choice and reason in the changes log."
+},
+{
+"set": "pre",
+"idx": 4,
+"line": 12,
+"sec": "Build worker",
+"sha": "842fd4276e77",
+"present_in_live": true,
+"text": "- Keep the environment look identical within the same set (shadows, light, sign)."
+},
+{
+"set": "pre",
+"idx": 5,
+"line": 13,
+"sec": "Build worker",
+"sha": "c91d5e5d79b3",
+"present_in_live": true,
+"text": "- Batch changes that touch the same frames into one render. One render at a time, at most 2 threads, none while memory is over budget. Never kill a render in a way that loses work."
+},
+{
+"set": "pre",
+"idx": 6,
+"line": 14,
+"sec": "Build worker",
+"sha": "c6afec063b5f",
+"present_in_live": true,
+"text": "- Time edit / render / verify separately."
+},
+{
+"set": "pre",
+"idx": 7,
+"line": 18,
+"sec": "Rules reviewers keep finding (read before writing code; Dec 25, 2026, from every shortcut verdict since noon)",
+"sha": "0969fc545e44",
+"present_in_live": true,
+"text": "Your task skill (for Section Zero: `../section_zero_unit_upgrade/SKILL.md` \"Checks by job type\") lists the checks and commands for your job. These are the general rules behind almost every rejection:"
+},
+{
+"set": "pre",
+"idx": 8,
+"line": 20,
+"sec": "Rules reviewers keep finding (read before writing code; Dec 25, 2026, from every shortcut verdict since noon)",
+"sha": "361a570c7822",
+"present_in_live": true,
+"text": "1. **Read derived values from the source; never synthesise them.** Every number, handle, anchor, pin, frame, count and superlative is re-derived by script from the field it claims (dump, reviewed fill, authoritative file), and the source is named. A pinned file is checked against the source it claims to be, not \"exists\". Hand-measured frames are keyed to their footage (file + frames + SHA)."
+},
+{
+"set": "pre",
+"idx": 9,
+"line": 21,
+"sec": "Rules reviewers keep finding (read before writing code; Dec 25, 2026, from every shortcut verdict since noon)",
+"sha": "271877770f87",
+"present_in_live": true,
+"text": "2. **Coverage comes from the consumer.** Enumerate what the consuming code actually reads (its signature, read sites, every caller and twin consumer of the same field), then build, check or refuse every one. Two consumers of one field are probed together on one record."
+},
+{
+"set": "pre",
+"idx": 10,
+"line": 22,
+"sec": "Rules reviewers keep finding (read before writing code; Dec 25, 2026, from every shortcut verdict since noon)",
+"sha": "27fa3a7243c2",
+"present_in_live": true,
+"text": "3. **Refuse or build every declared thing.** No silent drops: every spec list/key is built, cross-checked or refused by name; declared-but-missing and empty evidence refuse by name (`all([])` passes vacuously)."
+},
+{
+"set": "pre",
+"idx": 11,
+"line": 23,
+"sec": "Rules reviewers keep finding (read before writing code; Dec 25, 2026, from every shortcut verdict since noon)",
+"sha": "24f7cdc42850",
+"present_in_live": true,
+"text": "4. **Values, not shapes.** Refuse NaN, inf, huge ints (10**400), bools, wrong enums, reflected/sheared matrices, duplicate identities, out-of-bound spans. Pin a full basis, not a max scale."
+},
+{
+"set": "pre",
+"idx": 12,
+"line": 24,
+"sec": "Rules reviewers keep finding (read before writing code; Dec 25, 2026, from every shortcut verdict since noon)",
+"sha": "5ce0b4187cb5",
+"present_in_live": true,
+"text": "5. **Remove bad states instead of listing their spellings.** A deny-list of spellings of a free-text field never closes (three rounds proved it, twice). Make the field a validated vocabulary, the code non-importable, or the shape impossible. If you must classify live data, enumerate its LIVE spellings from the register/scene both ways."
+},
+{
+"set": "pre",
+"idx": 13,
+"line": 25,
+"sec": "Rules reviewers keep finding (read before writing code; Dec 25, 2026, from every shortcut verdict since noon)",
+"sha": "502ab0c8e7fe",
+"present_in_live": true,
+"text": "6. **Exemption windows have their own grammar.** An entrance/exit/overlap span allows exactly the kit's declared motion (grow-from-dot, held factor, ramp), nothing else; never decide a KEPT standard or an open Hadi call by a blanket check."
+},
+{
+"set": "pre",
+"idx": 14,
+"line": 26,
+"sec": "Rules reviewers keep finding (read before writing code; Dec 25, 2026, from every shortcut verdict since noon)",
+"sha": "f220b6dae151",
+"present_in_live": true,
+"text": "7. **Bind outputs to every input that decides them** (shot + linked libraries + scripts + audio); a re-run after a fix must not keep stale output."
+},
+{
+"set": "pre",
+"idx": 15,
+"line": 27,
+"sec": "Rules reviewers keep finding (read before writing code; Dec 25, 2026, from every shortcut verdict since noon)",
+"sha": "e8bb8602fbfd",
+"present_in_live": true,
+"text": "8. **Use the pipeline's single source of truth** (e.g. `sz_fade` opacity, declared billboard kind, one detector shared by every consumer, one spec entry as the only source of a value several checks consume); never keep a private model or a per-record copy of the same fact. Classify things by what they do (content), not by their file or container name."
+},
+{
+"set": "pre",
+"idx": 16,
+"line": 28,
+"sec": "Rules reviewers keep finding (read before writing code; Dec 25, 2026, from every shortcut verdict since noon)",
+"sha": "1ba0c8c6c76c",
+"present_in_live": true,
+"text": "9. **Hermetic, race-free tests.** Assert only on processes/files the test created (or a fake `/proc`); readiness by signal, never sleep; identity by exe/comm, never cmdline substring. Mutants and live-edit probes run on temp copies only."
+},
+{
+"set": "pre",
+"idx": 17,
+"line": 29,
+"sec": "Rules reviewers keep finding (read before writing code; Dec 25, 2026, from every shortcut verdict since noon)",
+"sha": "6957430c921f",
+"present_in_live": true,
+"text": "10. **Geometry by membership and whole life.** A common plane/height is judged over every member of the plane for every drawn frame, not the objects that touch one point; heights come from the surface's own geometry."
+},
+{
+"set": "pre",
+"idx": 18,
+"line": 30,
+"sec": "Rules reviewers keep finding (read before writing code; Dec 25, 2026, from every shortcut verdict since noon)",
+"sha": "4f76febc0944",
+"present_in_live": true,
+"text": "11. **Run the builder's own dry run before code-done** when the builder reads your output: `python3 kit/dryrun_build.py <spec-dir> --range <earliest chunk>` (on a temp copy with your fill overlaid if unmerged). Dec 25: it found 13 gaps no review caught."
+},
+{
+"set": "pre",
+"idx": 19,
+"line": 31,
+"sec": "Rules reviewers keep finding (read before writing code; Dec 25, 2026, from every shortcut verdict since noon)",
+"sha": "83e491f1a0e8",
+"present_in_live": true,
+"text": "12. **State what you did not cover.** A named limit is a flag; a silent one is a shortcut."
+},
+{
+"set": "pre",
+"idx": 20,
+"line": 35,
+"sec": "Before code-done: self-probe (SYS-BUILDER-SELFPROBE, Dec 25 2026)",
+"sha": "f8c3362d186a",
+"present_in_live": true,
+"text": "Baseline that forced this: 06:00-06:41 EST Dec 25, first-round video builds judged right way 8/12 (67%) -- every shortcut was caught by a reviewer probe class already in worker_review Lessons. Run the probes that match your claim on your OWN work before marking code-done, and record each probe + result in the job evidence. A probe that passes on its known-bad means the check is not done. Success metric: first-round right-way rate (ops/throughput.py `first_round_right_rate`) on the next 10 Unit 2/3 builds vs the 8/12 baseline."
+},
+{
+"set": "pre",
+"idx": 21,
+"line": 37,
+"sec": "Before code-done: self-probe (SYS-BUILDER-SELFPROBE, Dec 25 2026)",
+"sha": "01624a59ef4d",
+"present_in_live": true,
+"text": "- Declared-but-missing: point every declaration your code reads (ref/spec/proof path, layer, group) at a missing or wrong-shape file -- it must FAIL by name, never drop cases or pass with fewer checks."
+},
+{
+"set": "pre",
+"idx": 22,
+"line": 38,
+"sec": "Before code-done: self-probe (SYS-BUILDER-SELFPROBE, Dec 25 2026)",
+"sha": "1b3d8b8b594d",
+"present_in_live": true,
+"text": "- Detector vs consumption: rename/typo the declaration (kit string, spec filename, missing field) -- detection must match what the builder actually consumes, so a built thing is never unverified."
+},
+{
+"set": "pre",
+"idx": 23,
+"line": 39,
+"sec": "Before code-done: self-probe (SYS-BUILDER-SELFPROBE, Dec 25 2026)",
+"sha": "b02fb69d8c56",
+"present_in_live": true,
+"text": "- Set equality both ways: delete each container you claim complete (whole group/layer/field the builder consumes, not only leaf entries) and invent an extra one -- both must FAIL."
+},
+{
+"set": "pre",
+"idx": 24,
+"line": 40,
+"sec": "Before code-done: self-probe (SYS-BUILDER-SELFPROBE, Dec 25 2026)",
+"sha": "124ad590eb42",
+"present_in_live": true,
+"text": "- Element vs origin: measure the element's full extent at full size (head px above origin at apex scale 1.0, corners x grow factor per frame), never the origin point alone."
+},
+{
+"set": "pre",
+"idx": 25,
+"line": 41,
+"sec": "Before code-done: self-probe (SYS-BUILDER-SELFPROBE, Dec 25 2026)",
+"sha": "75937ef5bd43",
+"present_in_live": true,
+"text": "- Companion rigidity: every companion mover's offset = rest_offset x grow(t) each frame (<1 px); a companion on its own arc with the same gravity slides (25 px measured)."
+},
+{
+"set": "pre",
+"idx": 26,
+"line": 42,
+"sec": "Before code-done: self-probe (SYS-BUILDER-SELFPROBE, Dec 25 2026)",
+"sha": "61fb846d4f34",
+"present_in_live": true,
+"text": "- Reflection/improper matrix: probe every matrix-compare assert with a reflection per axis (det -1) and shear, not only rotations/non-finite; gate on orthonormal + det>0."
+},
+{
+"set": "pre",
+"idx": 27,
+"line": 43,
+"sec": "Before code-done: self-probe (SYS-BUILDER-SELFPROBE, Dec 25 2026)",
+"sha": "3e963235a7c0",
+"present_in_live": true,
+"text": "- Identity + channel + time bound: a trace/scope claim needs all three -- probe a wrong-channel interval inside the row and a far-after fake (f2700 shape); both must stay uncovered."
+},
+{
+"set": "pre",
+"idx": 28,
+"line": 44,
+"sec": "Before code-done: self-probe (SYS-BUILDER-SELFPROBE, Dec 25 2026)",
+"sha": "3c3a358e0f6f",
+"present_in_live": true,
+"text": "- Empty evidence: empty the proof table (`frames={}`, `proof=[]`, zero entries) -- it must FAIL; `all([])` and key-existence asserts pass vacuously."
+},
+{
+"set": "pre",
+"idx": 29,
+"line": 45,
+"sec": "Before code-done: self-probe (SYS-BUILDER-SELFPROBE, Dec 25 2026)",
+"sha": "25705e4d965f",
+"present_in_live": true,
+"text": "- Known-bad catalogue (SYS-KNOWN-BAD-CATALOGUE-2, Dec 25 2026): any check you build or change runs `ops/known_bad_shapes.assert_all_fail(your_check, base_input)` before code-done -- every site is probed (no cap; max_per_shape reports unprobed sites by name), a crashed mutant is a failure, a surviving mutant is a hole to fix unless it is equivalent (optional/free-text/inside-bound) and allowed by named (shape, label) + reason via allow_surviving (stale allows refuse), and every not-applicable shape is named in the job evidence with its reason; reviewers probe beyond the catalogue."
+},
+{
+"set": "pre",
+"idx": 31,
+"line": 49,
+"sec": "Lessons",
+"sha": "6eb1c606f4e8",
+"present_in_live": true,
+"text": "- (SYS-BUILDER-DRYRUN, Dec 25 2026) Before any GEN Blender admission, run `python3 kit/dryrun_build.py <unit>-build/spec`: it executes build_unit's real layer functions in plain Python against a recording fake bpy, so a spec key the builder dereferences but the spec lacks (scene_props 07:00) fails in seconds by layer+key, not inside the admitted session. A hand-enumerated validate_spec field list drifts from builder consumption; executing the builder cannot. First live Unit 2 run caught L5_look's scalar-only assert vs 48 RGBA look params (idx 1-3) -- the next GEN failure, found without Blender."
+},
+{
+"set": "pre",
+"idx": 32,
+"line": 50,
+"sec": "Lessons",
+"sha": "cff5b2109333",
+"present_in_live": true,
+"text": "- (SYS-DRYRUN-CENSUS, Dec 25 2026) The dry run seeds its fake scene from kit/blend_census.py's census of the real linked libraries, never from the spec's own name declarations: a spec-seeded fake answers yes to every lookup, so GEN died in Blender on a duplicate editable owner (08:02), a static material owner x0 (08:33) and a hide carrier x0 (08:48) that plain Python had passed. Membership is declared by the spec (census counts IDs, not collection contents); existence/count come from the census; override hierarchies copy declared members + layout ancestors, so duplicated ancestors resolve to two editable objects in plain Python too."
+},
+{
+"set": "pre",
+"idx": 33,
+"line": 51,
+"sec": "Lessons",
+"sha": "736216e1e08b",
+"present_in_live": true,
+"text": "- (CI-CLOSURE-PY311, Dec 25 2026) Every file in kit/ci.py's freshness closure must parse under BOTH Pythons: CI records hashes under 3.12, the Blender gate recomputes under 3.11. A PEP 701 f-string in ops/dashboard.py made the gate's closure silently smaller (dashstyle/skills_panel vanished) and the GEN build refused as \"changed\". _script_inputs now raises ClosureError naming the file instead of returning no imports; ast feature_version does NOT gate PEP 701, so verify parse with Blender's bundled python3.11 binary."
+},
+{
+"set": "pre",
+"idx": 34,
+"line": 52,
+"sec": "Lessons",
+"sha": "026e3613e207",
+"present_in_live": true,
+"text": "- (U2-FLIGHT-APEX-3, Dec 25 2026) A companion flying rigid with its card (owner arc + rest_offset x grow) is piecewise quadratic (arc quadratic, grow quadratic ease-out then 1.0), so sparse Bezier keys at launch/apex/land with handles at segment thirds reproduce the law exactly (measured 1.1e-05 px) -- never give the companion its own arc with the same gravity (offset lerps in time, slid 25 px). Landing key co/ipo/right handle + bounce keys stay byte-identical; only the flight-side left handle follows the new law."
+},
+{
+"set": "pre",
+"idx": 35,
+"line": 53,
+"sec": "Lessons",
+"sha": "3869e5e07494",
+"present_in_live": true,
+"text": "- (U2-VERIFY-CAM-ROT-2, Dec 25 2026) A rotation-angle assert must first prove both matrices ARE rotations (column-normalised orthonormal, det>0): a reflected matrix (det -1, negative-scale parent) has relative skew/trace angle exactly 0.0 and passed assert_camera_matrix at the same position. Probe matrix asserts with a reflection per axis, not only rotations/non-finite."
+},
+{
+"set": "pre",
+"idx": 36,
+"line": 54,
+"sec": "Lessons",
+"sha": "15b658b465b3",
+"present_in_live": true,
+"text": "- (U2-VERIFY-CAM-ROT, Dec 25 2026) A verify assert on a matrix must cover every component the rig can get wrong: camera position alone cannot see an aim/remap/constraint rotation mismatch. Assert rotation as the relative-rotation angle via atan2(|skew|/2,(trace-1)/2) (accurate at small angles, unlike acos(trace)), tolerance from the measured mirror-vs-reference max, non-finite fails closed."
+},
+{
+"set": "pre",
+"idx": 37,
+"line": 55,
+"sec": "Lessons",
+"sha": "6e7d4134d6d5",
+"present_in_live": true,
+"text": "- (U1-GEN-DASH, Dec 25 01:10) An assert's expected value must be derived per item from the reference, never one shared number copied from a review note. \"6 dashes at f674/f678\" mixed two strokes' end frames: Alt 2 draws f667-678, so FIX1 itself had 4 dashes at f674 and the build was right. Also: a pure-Python mirror of a node group must copy the node's thresholds exactly (ink_dash.EPS shared by pattern() and Delete Geometry), or it disagrees at boundary frames (Alt 1 f663: pen exactly on dash start, node deletes the sliver, old mirror counted 1)."
+},
+{
+"set": "pre",
+"idx": 38,
+"line": 60,
+"sec": "Lessons",
+"sha": "25a627b66ed6",
+"present_in_live": true,
+"text": "- (U1-DICT-LIB, Dec 25 00:51, corrected by the probe) Visibility is keyed with CONSTANT hide_render keys (manual, Object Properties > Visibility), on an editable override in the shot when the object is inside a linked asset (kit/asset_place.key_presence), not driven. The 00:40 failure was NOT a Blender driver bug: the record-only probe showed the driver valid and evaluated correctly; the driver's own curve returned 0 (visible) at control 0 where the spec wanted hidden. Lesson: never blame the tool from inference; when a session check fails, print EVERY failing frame (never a [:6] slice) and add a record-only probe that measures the cause before choosing the fix."
+},
+{
+"set": "pre",
+"idx": 39,
+"line": 66,
+"sec": "Lessons",
+"sha": "784224f58272",
+"present_in_live": true,
+"text": "- (U1-KEY-PRESENCE-DEDUP, Dec 25 2026) Before deleting a flagged duplicate, grep every caller: key_presence was unused by the builder but check_dictionary.py called it, so deleting it would have moved the duplicate into the proof. Right dedup direction: generalise the kit helper to every carrier kind (local instancer/ stroke + made-editable override, linked original refused) and make build_unit.L4b_hide call it; L4b keeps only carrier resolution + runs-to-transition-keys. A dedup must not change the built scene: preserve the surviving path's exact stored behaviour (action name, FREE handles at co, CONSTANT extrapolation, base hide_render untouched) and prove it with a fake-bpy test + roundtrip, no Blender needed."
+},
+{
+"set": "pre",
+"idx": 40,
+"line": 73,
+"sec": "Lessons",
+"sha": "ac8ff92ba47e",
+"present_in_live": true,
+"text": "- Test a filename variable non-empty before grep (empty means grep waits on stdin forever) and put a timeout on exploratory shell commands. (Dec 24, 2026)"
+},
+{
+"set": "pre",
+"idx": 43,
+"line": 77,
+"sec": "Lessons",
+"sha": "9f5e024d7827",
+"present_in_live": true,
+"text": "- Every coordinator block writes its output and a checkpoint log to disk before moving on, so a replacement worker resumes from files, never from a crashed worker's memory. (Dec 23, 2026)"
+},
+{
+"set": "pre",
+"idx": 45,
+"line": 80,
+"sec": "Lessons",
+"sha": "44e4befa99ce",
+"present_in_live": true,
+"text": "- Dec 23, 2026: never round-trip YUV\u2192RGB\u2192YUV when assembling or splicing (rgb24 decode + re-encode). It darkened all of Unit 2 by ~1.15 levels and made a visible step at the Unit 2\u21923 join. Assemble in yuv420p (raw yuv pipe); stream-copy only untouched units already tagged BT.709 (untagged = BT.601: re-encode once via kit/encode.py with accurate rounding); check mean luma of the assembled unit against its source renders (should be within ~0.1 level)."
+},
+{
+"set": "pre",
+"idx": 46,
+"line": 82,
+"sec": "Lessons",
+"sha": "dc344e60fff3",
+"present_in_live": true,
+"text": "- Estimate a render from its moving-camera / changing frames at the measured per-frame cost, and treat held frames as near-zero; split chunks so the expensive moving ranges are visible in the estimate. (Dec 23, 2026: held chunks of 1,144 and 2,760 frames took 64 s and 96 s; a 72-frame camera move took 358 s.)"
+},
+{
+"set": "pre",
+"idx": 47,
+"line": 84,
+"sec": "Lessons",
+"sha": "1dd7e954b1f9",
+"present_in_live": true,
+"text": "- Grow tests must use the scene's real hidden scale (1e-5), not 0. Read whole-film WAVs in slices, not all at once. (Dec 23, 2026, Unit 3 v1)"
+},
+{
+"set": "pre",
+"idx": 49,
+"line": 88,
+"sec": "Lessons",
+"sha": "2bfc2d509dcf",
+"present_in_live": true,
+"text": "- Lesson (Dec 23, 2026, Unit 3 v2): before building an accent or any change, read the latest consistency audit and fix list and copy the mechanism earlier units already use for the same job (glint, glow, colour change). Reason: Hadi wants one production flow across units; W2 (orange 20-frame glint) and W4 (amber glow) were built before reading audit F1/F3 and were replaced by W2b/W4b, wasting about 11 min of edit/verify. A coordinator that receives a new fix list mid-build re-briefs every running worker at once."
+},
+{
+"set": "pre",
+"idx": 50,
+"line": 90,
+"sec": "Lessons",
+"sha": "632482d72c2e",
+"present_in_live": true,
+"text": "- Lesson (Dec 23, 2026, Unit 3 label test): a side-by-side for Hadi's choice must show every option at its fair best, built the way it would really ship (e.g. Lora names on plaques resized to fit). Reason: the first three-style frame left the Lora plaques at their old width, so the speedboat name overran its plaque and the option looked worse than it would be. If an option can't be made fair in the time, say so on the frame."
+},
+{
+"set": "pre",
+"idx": 51,
+"line": 92,
+"sec": "Lessons",
+"sha": "509aeb73071b",
+"present_in_live": true,
+"text": "- An accent (glow/shimmer) is chosen by contrast on its actual background and frame-checked before merge; a glow that helps on a dark set can wash out on cream paper (dashboard Dec 23, 2026 05:30). Second occurrence (Unit 3 v2, 06:00): glow, arrowheads and shimmer all lightened toward cream (1.28 / 2.0 / 0.99:1) and only the independent review caught it; on a light background the luminance ceiling for \u22653:1 is ~0.23, so measure the accent pixel against its real background on one rendered frame before the batch render."
+},
+{
+"set": "pre",
+"idx": 52,
+"line": 94,
+"sec": "Lessons",
+"sha": "dd8fbb232948",
+"present_in_live": true,
+"text": "- When a render batch times out, kill the whole process tree; before resuming a segment, check no orphaned process is still writing that output (dashboard Dec 23, 2026 05:45: two renders wrote the same segment file)."
+},
+{
+"set": "pre",
+"idx": 53,
+"line": 96,
+"sec": "Lessons",
+"sha": "68e0a2c6fa3f",
+"present_in_live": true,
+"text": "- Run at most about 4 Blender checks in parallel on this VM (each ~600 MB; 6+ caused a memory kill, Unit 5 build Dec 23, 2026). Seam-test before planning a splice: re-rendered unchanged frames can differ from published decoded frames, so a whole-unit render may be the cheaper honest path."
+},
+{
+"set": "pre",
+"idx": 54,
+"line": 98,
+"sec": "Lessons",
+"sha": "78d7fe6c4ffc",
+"present_in_live": true,
+"text": "- Pause edits go into the scene file as well as the movie; a unit is done only when scene length equals movie length, checked before delivery (dashboard Dec 23, 2026 06:30; Cut 17 packaging blocker)."
+},
+{
+"set": "pre",
+"idx": 55,
+"line": 100,
+"sec": "Lessons",
+"sha": "bd162603e5ce",
+"present_in_live": true,
+"text": "- When pauses are applied only at assembly, re-time the scene in the same job (kit/retime_scene.py), and search the renderer code for hard-coded frame numbers: a re-timed scene alone will not move them (Dec 23, 2026; Units 3/4 renderers, Unit 4 tail backdrop 8 f off)."
+},
+{
+"set": "pre",
+"idx": 56,
+"line": 102,
+"sec": "Lessons",
+"sha": "ceac2747510c",
+"present_in_live": true,
+"text": "- Clean up only files you created; never delete another worker's files, backups included (Dec 23, 2026: a Unit 6 worker deleted sibling .blend1 backups)."
+},
+{
+"set": "pre",
+"idx": 57,
+"line": 103,
+"sec": "Lessons",
+"sha": "696399943c25",
+"present_in_live": true,
+"text": "- kit label_grow: if a label's original curve starts late, the 3% dot can show from frame 1; key it hidden until the grow starts and pixel-check frame 1 (Dec 23, 2026, Unit 6 \"house\" label)."
+},
+{
+"set": "pre",
+"idx": 58,
+"line": 105,
+"sec": "Lessons",
+"sha": "d334ff4919f9",
+"present_in_live": true,
+"text": "- QA checks the delivered movie, not only its parts: the assembly list must match the segment list, and timestamps for Hadi are measured in the delivered file (Dec 23, 2026: Unit 6 \"house\" segment dropped from assembly; chime times measured in the score file)."
+},
+{
+"set": "pre",
+"idx": 59,
+"line": 107,
+"sec": "Lessons",
+"sha": "0467238ce69f",
+"present_in_live": true,
+"text": "- Assembly gate: fail if any listed segment is unused, unmapped, or newer than the movie; never assemble while a segment is still rendering (Dec 23, 2026, Unit 6)."
+},
+{
+"set": "pre",
+"idx": 60,
+"line": 109,
+"sec": "Lessons",
+"sha": "eb3df4961fb7",
+"present_in_live": true,
+"text": "- Freeze rehearsal and review inputs with a copy and hash at the start; never read a delivered file another worker is still rewriting (Dec 23, 2026, Cut 17 rehearsal vs Unit 6 re-assembly)."
+},
+{
+"set": "pre",
+"idx": 61,
+"line": 110,
+"sec": "Lessons",
+"sha": "c36f67e0d7b3",
+"present_in_live": true,
+"text": "- Parallel build briefs name file ownership at launch: the files each worker owns, and the shared kit files only one named worker edits."
+},
+{
+"set": "pre",
+"idx": 64,
+"line": 113,
+"sec": "Lessons",
+"sha": "c59123172ce5",
+"present_in_live": true,
+"text": "- Ready to render means every axis word measured in pixels at its read frame meets the approved size; kit constants and drum perspective under-size silently. (dashboard Dec 23, 2026 17:15)"
+},
+{
+"set": "pre",
+"idx": 65,
+"line": 114,
+"sec": "Lessons",
+"sha": "0e598fd1e1e9",
+"present_in_live": true,
+"text": "- Settle film-wide colour standards before parallel builds start, contrast-checked on every surface type; a late standard means rework in every unit and an exception where it cannot read. (dashboard Dec 23, 2026 17:33)"
+},
+{
+"set": "pre",
+"idx": 66,
+"line": 115,
+"sec": "Lessons",
+"sha": "163e57b460da",
+"present_in_live": true,
+"text": "- Measure label size as the ascender on pixels (baseline to the top of l/h/b/k), never ink height that includes descenders; a 24 px ink box is only ~17.5 px ascender (Unit 4, Dec 23, 2026)."
+},
+{
+"set": "pre",
+"idx": 67,
+"line": 116,
+"sec": "Lessons",
+"sha": "fdddba0b650b",
+"present_in_live": true,
+"text": "- When a unit opens on the same shot as the previous unit ends, copy the previous unit final frame state (cards, readouts, pills, head shrink) from its scene; never keep the old layout after the previous unit changed (3\u21924 join, Dec 23, 2026)."
+},
+{
+"set": "pre",
+"idx": 68,
+"line": 117,
+"sec": "Lessons",
+"sha": "180def91f734",
+"present_in_live": true,
+"text": "- At a gate, stop and leave a rehearsed restart script naming its exact inputs; never sleep in a wait loop for another worker's output. (dashboard Dec 23, 2026 18:31)"
+},
+{
+"set": "pre",
+"idx": 69,
+"line": 118,
+"sec": "Lessons",
+"sha": "654cbd4d067e",
+"present_in_live": true,
+"text": "- Anything decided per frame (which head shrinks, which label wins) must be time-stable: decide once per interval with a tie rule, never \"the smaller one\" on equal sizes, or rounding noise flips it every frame (Unit 6 arrowhead flicker, Dec 23, 2026)."
+},
+{
+"set": "pre",
+"idx": 70,
+"line": 119,
+"sec": "Lessons",
+"sha": "6beb64ed66ab",
+"present_in_live": true,
+"text": "- When retiming per-frame keys, never linearly resample across an on/off switch (visibility/alpha/part swap); hold the pre-switch value on the fractional frame, or a whole object set half-blends for one frame (Unit 5 f1962 star collapse, Dec 23, 2026)."
+},
+{
+"set": "pre",
+"idx": 71,
+"line": 120,
+"sec": "Lessons",
+"sha": "3493101da1ec",
+"present_in_live": true,
+"text": "- List the inputs a pending fix can change before starting a dependent render; the settling proof runs first in the slot. (dashboard Dec 23, 2026 23:14)"
+},
+{
+"set": "pre",
+"idx": 72,
+"line": 121,
+"sec": "Lessons",
+"sha": "e4cf9b716f14",
+"present_in_live": true,
+"text": "- A restarted render is a new attempt: record its restart time and cause, and never overwrite the first start evidence. (dashboard Dec 23, 2026 23:29)"
+},
+{
+"set": "pre",
+"idx": 73,
+"line": 122,
+"sec": "Lessons",
+"sha": "8c9d34d1572c",
+"present_in_live": true,
+"text": "- A gate decision for one unit becomes the standing rule for the next unit in the chain, numbers included, before its bake starts. (dashboard Dec 23, 2026 23:44)"
+},
+{
+"set": "pre",
+"idx": 74,
+"line": 123,
+"sec": "Lessons",
+"sha": "7efaf239c6a8",
+"present_in_live": true,
+"text": "- Measure every grid event at its peak frame before the full render; a shrink for one event means measuring all of them. (dashboard Dec 23, 2026 23:59)"
+},
+{
+"set": "pre",
+"idx": 75,
+"line": 124,
+"sec": "Lessons",
+"sha": "a4fea3706289",
+"present_in_live": true,
+"text": "- Transform curves from a snapshot of the original, never while evaluating the curve being written; check the new shape against the old before rendering. (dashboard Dec 24, 2026 00:14)"
+},
+{
+"set": "pre",
+"idx": 76,
+"line": 126,
+"sec": "Lessons",
+"sha": "1209fd1a0ef2",
+"present_in_live": true,
+"text": "- Dec 24, 2026: any fal/narration job reads section_zero_narration_fal/SKILL.md first (combine lines into one request; separate only for different settings)."
+},
+{
+"set": "pre",
+"idx": 78,
+"line": 130,
+"sec": "Lessons",
+"sha": "c10b5238d2ea",
+"present_in_live": true,
+"text": "- Dec 24, 2026: Slot wait is a named step with its own minutes; the work estimate starts when the slot is taken, so queue time never reads as an overrun."
+},
+{
+"set": "pre",
+"idx": 79,
+"line": 132,
+"sec": "Lessons",
+"sha": "a00626ca5e2a",
+"present_in_live": true,
+"text": "- Dec 24, 2026 (Hadi 13:46, his words): \"If a job goes longer than it's supposed to you have to completely understand what is the reason not just increase its time. It has to be decided specifically to fix the problem. Not try it again and see if it works or not.\" Measure the cause (queue vs work time, items done/total and rate, loop, gate, bug), fix that cause, then re-estimate from the measured rate. Long runs print progress so the rate can be measured."
+},
+{
+"set": "pre",
+"idx": 80,
+"line": 134,
+"sec": "Lessons",
+"sha": "cdb0d16a6c89",
+"present_in_live": true,
+"text": "- Dec 24, 2026 (J07 overrun): before setting an estimate or timeout, time ~10 real bake frames including mask work, and wrap the kit frame loop so it prints progress. J07 did neither; first attempt killed with nothing saved."
+},
+{
+"set": "pre",
+"idx": 81,
+"line": 136,
+"sec": "Lessons",
+"sha": "5b3c197bf879",
+"present_in_live": true,
+"text": "- Dec 24, 2026 (J33/J39, Unit 6 v5 bake overran): a per-frame bake over held frames and off-screen frames is waste. Call `og.bake_objects(..., fast=True)`: it clamps to the scene range, reuses held frames, prints progress, and keeps exact f1/last-frame values. Estimate first with `og.state_change_frames` and size the timeout with `og.bake_timeout(frames_left, s_per_frame)`; `appear` before f1 or `leave` past the end costs nothing on the fast path (it is clamped), so declare the event's true timing."
+},
+{
+"set": "pre",
+"idx": 82,
+"line": 138,
+"sec": "Lessons",
+"sha": "12b210dc500e",
+"present_in_live": true,
+"text": "- Dec 24, 2026: copy started_at from the runtime spawn time, never round ahead; a future start time hides elapsed time from the overrun check."
+},
+{
+"set": "pre",
+"idx": 83,
+"line": 139,
+"sec": "Lessons",
+"sha": "eec3226de1dc",
+"present_in_live": true,
+"text": "- Dec 24, 2026 (Hadi 15:18): never place, size or orient an object from the camera or the screen (no fork(camera), no screen-pixel fits, no frames pinned before the lens). Build it at its world location and move the camera. Facing the camera is allowed for text cards only, rotation only."
+},
+{
+"set": "pre",
+"idx": 84,
+"line": 140,
+"sec": "Lessons",
+"sha": "63e4f7382b2d",
+"present_in_live": true,
+"text": "- Dec 24, 2026 (Hadi 15:31): render only when the code and the baked data already prove the result has no flaws (J60 motion audit PASS on the saved .blend). Plan renders: every edit that touches a window lands first, then ONE render covers them all. Render only frames that change; frames already good are reused by stream copy and spliced. Rendering is never a bottleneck."
+},
+{
+"set": "pre",
+"idx": 85,
+"line": 141,
+"sec": "Lessons",
+"sha": "2f36eab79535",
+"present_in_live": true,
+"text": "- Dec 24, 2026 (J60): grid/world motion is proven from data with origin-grid/stability/motion_audit.py (baked keys + camera, every frame, no render) before any frame review. Its Blender reader still needs one real-scene run compared against check_camera.py before you trust it."
+},
+{
+"set": "pre",
+"idx": 86,
+"line": 142,
+"sec": "Lessons",
+"sha": "f4da5be80e1f",
+"present_in_live": true,
+"text": "- Dec 24, 2026 (A06): when moving a lens-pinned card+text stack into the world, do not scale the old in-front-of-lens depth gaps (e.g. .92 vs .86) to world depth; they become huge (2/3 of a card width) and the words slide off the card as the camera turns. Keep layered parts on the card face with a tiny offset along the card normal (~1% of its half height). Test camera-independence with a mock moving camera before taking the slot."
+},
+{
+"set": "pre",
+"idx": 87,
+"line": 143,
+"sec": "Lessons",
+"sha": "889db0b1cf55",
+"present_in_live": true,
+"text": "- Dec 24, 2026 (B9/B10): converting a lens-pinned label/line end that also has authored motion (grow arc, bounce, slide): hold its world offset from the anchor on every frame where the camera moves, and carry the old track's motion relative to its anchor only on frames where the camera is still (it cannot be camera compensation then). Scale = old scale x ref depth ratio keeps the grow curve. Never anchor to an object that itself still rides the camera: defer it and say which job must land first."
+},
+{
+"set": "pre",
+"idx": 88,
+"line": 144,
+"sec": "Lessons",
+"sha": "63f0a10ba0f7",
+"present_in_live": true,
+"text": "- Dec 24, 2026 (A05): when a head gets a world-fixed length, re-meet the straight shaft's end to the new head base on collinear frames; keeping the old shaft length leaves a gap or pokes through. Measure a head's length/radius ratio only on frames where it points across the view, or camera view-fit lengthening is baked into the world size."
+},
+{
+"set": "pre",
+"idx": 89,
+"line": 145,
+"sec": "Lessons",
+"sha": "065a1ba69b93",
+"present_in_live": true,
+"text": "- Dec 24, 2026 (A00c): a smooth time map through sparse anchors must be checked at EVERY frame against straight anchor-to-anchor lines and against the voice's word onsets, not only at the anchors. Fritsch\u2013Carlson's harmonic tangent beside a short steep segment sagged Unit 5's \"unchanged\" f1\u20131593 by 296 frames (10 s). Use grammar/timewarp.py (longer-run tangents, hold eases, camera-only prefix clocks), and keep warps inside voice pauses."
+},
+{
+"set": "pre",
+"idx": 90,
+"line": 146,
+"sec": "Lessons",
+"sha": "5bf522da0b35",
+"present_in_live": true,
+"text": "- (Dec 24, 2026 16:04) Mock tests passed but all four first real runs failed on their first assert within seconds (a part not at the assumed lens depth, a keyed yaw read as static, an import that ran another script's main(), a missing __file__ under exec). Before a script waits in the slot queue, run a read-only probe of the REAL scene (seconds, bounded flock) that prints every object, key and depth the script assumes. Never assume a constant you saw in a mock."
+},
+{
+"set": "pre",
+"idx": 91,
+"line": 147,
+"sec": "Lessons",
+"sha": "6ce379d7851e",
+"present_in_live": true,
+"text": "- A00r (Dec 24, 2026): a wrapper that exec()s another script must pass `__file__` in its globals (A00 lost a slot turn to NameError). Check stillness on dumped camera matrices by element diff, not acos(trace): 6-decimal rounding reads ~0.06\u00b0 on a perfectly still camera."
+},
+{
+"set": "pre",
+"idx": 92,
+"line": 148,
+"sec": "Lessons",
+"sha": "f63d2d74e289",
+"present_in_live": true,
+"text": "- Dec 24, 2026 (C1f): scene scripts run on RETIMED scenes. Never hard-code build frame numbers (slide spans, grow keys, first-visible frames): read spans from the object's own keys, or map through scene['retime'] / order_from_pauses. And never take a build formula's origin from the scene's f1 value: joins may hold the previous unit's end state there; back-solve it from a key inside the formula's range. C1 failed on a 44-frame retime offset; C1b failed on a Unit 3 join hold on f1-13."
+},
+{
+"set": "pre",
+"idx": 93,
+"line": 149,
+"sec": "Lessons",
+"sha": "441b73649edd",
+"present_in_live": true,
+"text": "- Dec 24, 2026 (B8f): never hardcode a build script's lens depth (screen(x,y,1.4)) in a scene fix: the Unit 6 v5 scene sits in the U5/U6 shared coords where that is 0.0434. Measure it from the scene. Old lens-pinned keys also lag the camera on the first/last frames of a camera move (up to 3% depth): treat those as camera-compensation error and hold the last pinned pose, and assert they occur only in camera-moving runs at a span edge. Quaternion sign-continuity loops must only flip rewritten frames, or \"untouched frame\" asserts fail on q vs -q."
+},
+{
+"set": "pre",
+"idx": 94,
+"line": 150,
+"sec": "Lessons",
+"sha": "5d5c5afa40b1",
+"present_in_live": true,
+"text": "- Dec 24, 2026 (U6-finish): asserts on scenes in the U5/U6 shared coords (|x| ~3.8) must use the float32 key floor (8*spacing(|coord|) ~1.9e-6 u), never a bare 1e-7; and still parts held in the world are held at the REFERENCE-frame pose (not a median) so reference-frame pixel checks stay exact. kit baked_groups also matches 'Arrow base | <head>' caps (children of heads); skip them, they follow the head through the parent. A grid-bake label pattern ('housing') can read the drums: check what the bake masks read before reordering an edit after the bake."
+},
+{
+"set": "pre",
+"idx": 96,
+"line": 152,
+"sec": "Lessons",
+"sha": "eff259853e58",
+"present_in_live": true,
+"text": "- A probe queued after an assert failure re-queues behind every chain that arrived meanwhile; run the probe before the bake joins the slot queue. (Dec 24, 2026 17:14 dashboard)"
+},
+{
+"set": "pre",
+"idx": 97,
+"line": 153,
+"sec": "Lessons",
+"sha": "72c44b4845c1",
+"present_in_live": true,
+"text": "- Dec 24, 2026 (U6-final): a world-fixed size needs its reference frame from meaning (the moment the object is the subject), never a span midpoint: B7 sized the House mean point at f2044 (camera 1.35 u away) and the camera lands 0.14 u from it, so it ends 9.5x its old size (~116 px ball over the house grid origin). When one world size can't serve two viewing distances, report the numbers and stop before rendering; proof the LAST frame and every landing frame, not only mid-shots."
+},
+{
+"set": "pre",
+"idx": 98,
+"line": 154,
+"sec": "Lessons",
+"sha": "a3355164da18",
+"present_in_live": true,
+"text": "- A render estimate is frames \u00d7 measured seconds/frame from a timed stretch, written in jobs.json before the render joins the slot; no measured rate, no slot. Backdrop stills (~6.6 s/pose) and film frames (~0.10 s) are different rates \u2014 measure the phase you are estimating. (Dec 24, 2026 17:29 dashboard)"
+},
+{
+"set": "pre",
+"idx": 99,
+"line": 155,
+"sec": "Lessons",
+"sha": "929501d13fde",
+"present_in_live": true,
+"text": "- Dec 24, 2026 (J03): an untested --run path is unproven code (J49 mix script: astype('f32') crash, and speech edges 1 f late cutting 2 f into \"Or\", join step 0.35). Measure speech edges from the waveform (tail decay end, next onset rise), keep the span so frame shifts stay exact, crossfade joins, and check the join sample step before calling a mix done."
+},
+{
+"set": "pre",
+"idx": 100,
+"line": 156,
+"sec": "Lessons",
+"sha": "99ad1d2f020d",
+"present_in_live": true,
+"text": "- Dec 24, 2026 (U6-point): pick proof frames from the camera-distance dump, one per distance regime (Unit 6: close 0.13 u f1363-1700, far 1.35 u f1830-2100, landing 0.14 u f2281+), never a fixed list. U6-final's six frames skipped the close passage, where every mid-span world reference (B7 points, B8 houseboat ref f1770, B13 step arrow, text labels) breaks at once."
+},
+{
+"set": "pre",
+"idx": 101,
+"line": 157,
+"sec": "Lessons",
+"sha": "0767e127b7c4",
+"present_in_live": true,
+"text": "- When a brief says \"render only if clean\" and the proof shows a flaw outside your scope, stop and report; do not render. A render with a known flaw cannot be delivered and costs slot time. Every world size from a reference frame must be checked at the frame where the camera is closest to that object, not only at the subject frame. (Dec 24, 2026, Unit 6 landing ball)"
+},
+{
+"set": "pre",
+"idx": 102,
+"line": 158,
+"sec": "Lessons",
+"sha": "01062320ea58",
+"present_in_live": true,
+"text": "- A proof flaw anywhere in the range stops the render, even a pre-existing one; report it, never render past it. (Dec 24, 2026 18:14 dashboard)"
+},
+{
+"set": "pre",
+"idx": 108,
+"line": 166,
+"sec": "Lessons",
+"sha": "894f07ca00ca",
+"present_in_live": true,
+"text": "- Dec 24, 2026 (Hadi 22:59): never bake animation per frame onto many objects. Unit 5's grid builder keyed ~21k segment objects every frame: a 1.4 GB file that loads 4.5 GB, so every fix needed the whole machine. Build grids/axes as one mesh per grid parented to its Hub with sparse keys; a scene stays small enough that any fix loads in seconds."
+},
+{
+"set": "pre",
+"idx": 109,
+"line": 167,
+"sec": "Lessons",
+"sha": "1ffcaddccf40",
+"present_in_live": true,
+"text": "- Lesson (Hadi, Dec 24, 2026 23:20): the grid construction method (thousands of segment objects keyed per frame) was copied from an old builder and multiplied, never researched. Before building any repeated asset, research the established construction method with sources and benchmark memory/render cost; cite it in the build note."
+},
+{
+"set": "pre",
+"idx": 110,
+"line": 168,
+"sec": "Lessons",
+"sha": "e4f6a3624730",
+"present_in_live": true,
+"text": "- Every build brief needs a cited researched method (worker_research first if none exists). A build job with no `method_source` in jobs.json is not ready."
+},
+{
+"set": "pre",
+"idx": 112,
+"line": 170,
+"sec": "Lessons",
+"sha": "d49bd43e8e58",
+"present_in_live": true,
+"text": "- GATE-EVAL (Dec 24, 2026): anything that reads scene state for proof reads the EVALUATED depsgraph (`scene.frame_set(f)`; `obj.evaluated_get(context.evaluated_depsgraph_get())`; Blender API Depsgraph page), never stored F-curve keys: keys miss constraints, drivers, NLA, delta transforms and modifiers, which are exactly what right-way fixes use."
+},
+{
+"set": "pre",
+"idx": 115,
+"line": 173,
+"sec": "Lessons",
+"sha": "03b72446b243",
+"present_in_live": true,
+"text": "- Blender slot owner (dashboard Dec 24, 2026 23:35): Ravi is the only slot owner. No worker queues itself on render-slot/blender.lock. A worker needing Blender tells Ravi; Ravi admits sessions one at a time in the written order (jobs.json blender_slot_order). A written order without an owner does not enforce itself: flock arrival order decides instead."
+},
+{
+"set": "pre",
+"idx": 117,
+"line": 175,
+"sec": "Lessons",
+"sha": "a10d2c8d047a",
+"present_in_live": true,
+"text": "- Lesson (REV-INV-U1, Dec 25, 2026): never bake arcs, eases or camera moves as a key per frame. A ballistic arc (parabola) and a quadratic grow are each exactly one cubic Bezier segment: write sparse keys with computed handles (kit/motion.py once KIT-ARC-KEYS lands); convert existing bakes with Graph Editor Decimate (Allowed Change) and prove per-frame deviation. Things that follow a curve (pencil tip on its stroke) use Follow Path + one driving property, not copied points. Cycles pixel filter is scene.cycles.filter_width (render.filter_size is EEVEE/Workbench only)."
+},
+{
+"set": "pre",
+"idx": 120,
+"line": 178,
+"sec": "Lessons",
+"sha": "f8d528134888",
+"present_in_live": true,
+"text": "- Dec 25, 2026 (U1-DICT-CONTROL): an asset with staggered internal motion gets one control prop per beat, keyed with 2 LINEAR keys; each part channel is a driver whose driver F-curve is the authored curve remapped to 0..1 (x' = (x-s)/(e-s)). The affine map makes it exact (measured 4.9e-7 over 1356 frames) and the shot keys 4 values instead of 149. Prove at channel level every frame, then cross-check the reader against an evaluated dump taken while the parts MOVE: rest frames prove nothing about the motion."
+},
+{
+"set": "pre",
+"idx": 121,
+"line": 179,
+"sec": "Lessons",
+"sha": "75d9b6148abd",
+"present_in_live": true,
+"text": "- REV-U1-SCALEHIDE (Dec 25, 2026): hiding by keying scale to ~0 is a shortcut; use keyed hide_render (Constant) for absent frames, driven from the rig control when one exists. U1-LLM-TEXT: a beat word left in a shared set and hidden by its shader state is a shot prop; it leaves the set like 1e-4-scale props."
+},
+{
+"set": "pre",
+"idx": 122,
+"line": 180,
+"sec": "Lessons",
+"sha": "259cf7bc4e04",
+"present_in_live": true,
+"text": "- Asset extraction from a reference file (U1-DICT-LIB, Dec 25, 2026): capture the reference's own evaluated state in the same session BEFORE stripping anything (matrices, shape-key values, vertices at in-motion frames), then rewire and compare to that truth AND to the saved dumps, aborting before save. Also check whether a library already linked by the shot (e.g. the workshop set) still carries the same objects: an extracted asset plus the old copy in the set renders the object twice."
+},
+{
+"set": "pre",
+"idx": 123,
+"line": 181,
+"sec": "Lessons",
+"sha": "ca9d0437c10f",
+"present_in_live": true,
+"text": "- (Dec 25 00:45, U1-SESSION1-FIX) A collection loaded with `bpy.data.libraries.load(link=True)` but not linked into the scene is in no view layer: the depsgraph never evaluates its objects and `matrix_world` reads identity. Before comparing or re-parenting onto linked objects, link the collection into the scene (asset_place.link_static_set), call `view_layer.update()`, and compare `evaluated_get(depsgraph).matrix_world`. Diagnose an assert by testing candidate causes against the logged number (here d = 3.530812 = parent world X exactly \u21d2 identity)."
+},
+{
+"set": "pre",
+"idx": 124,
+"line": 182,
+"sec": "Lessons",
+"sha": "10caaa060c85",
+"present_in_live": true,
+"text": "- (Dec 25 00:45, U1-HIDE-RENDER) Absence is `hide_render` (CONSTANT keys), never 1e-4 scale and never hide_viewport. Linked instances: one channel on the instancer empty; linked-asset parts (dictionary leaves) are keyed on editable overrides in the shot (superseded 00:51, U1-DICT-LIB). Keep the carrier mapping as a pure function (spec_eval.hide_plan) so it is proven in plain Python before the Blender session."
+},
+{
+"set": "pre",
+"idx": 125,
+"line": 183,
+"sec": "Lessons",
+"sha": "43566f1dadde",
+"present_in_live": true,
+"text": "- Dec 25, 2026 (U1-SET-EXPOSE): splitting a shared set for scene-from-code: move rigid movers into their own collections (instance_offset = root rest) and leave a rest-pose collection instance in the old place so every other unit's link renders the same; give the generating unit a separate environment collection so nothing is drawn twice; expose animated material inputs as Math ADD(Attribute View Layer, rest) so the default stays rest. Prove with a dump compare (only intended diffs, negative controls) plus a depsgraph instance-multiset and before/after render. Never switch a spec to a collection the library does not yet contain: patch the spec in the same session, after the edit passes. Names with ' | ' break naive '|' splitting of prop keys: use rsplit('|', 3). Library font paths must be relative inside the kit (//../fonts), checked by SHA-256 and by text geometry hash against the source."
+},
+{
+"set": "pre",
+"idx": 126,
+"line": 184,
+"sec": "Lessons",
+"sha": "c40fbadc054e",
+"present_in_live": true,
+"text": "- (Dec 25, 2026, GATE-EVAL-HOLES) A gate/check must verify the provenance of its input data, not only the data: refusing `--eval fcurve` at the CLI meant nothing while a stored-key dump fed back via `--from-frame-dump` passed, and a listed-but-unfailed `not_evaluated` was a silent hole. Fail closed on every input path (frame/world/join dumps): `eval_mode='depsgraph'` and empty `not_evaluated`, per-name written waiver only, missing fields fail. Test the exact probe that found the hole."
+},
+{
+"set": "pre",
+"idx": 127,
+"line": 185,
+"sec": "Lessons",
+"sha": "0becb3464495",
+"present_in_live": true,
+"text": "- (Dec 25, 2026, EVAL-STATE-ATTRS/RSE-SCENE-PROPS) A frame-reuse signature must hash everything the renderer reads, not only transforms: evaluated mesh attributes (colour/alpha/UV via foreach_get by data_type), connectivity, material identity, instance identity (persistent_id/parent/data), and scene/view-layer/world custom properties (Attribute View Layer lookup spans all three). Prove each hole known-bad first in plain Python with bpy-surface fakes; unreadable state makes the frame unique, never reusable."
+},
+{
+"set": "pre",
+"idx": 128,
+"line": 186,
+"sec": "Lessons",
+"sha": "3af87d5d4544",
+"present_in_live": true,
+"text": "- (Dec 25, 2026, U1-SPLICE-709) Colour tags are part of a segment's identity at assembly: old deliveries are untagged BT.601, new renders tagged BT.709 (kit/encode.py). Never stream-copy an untagged segment into a BT.709-tagged joined film (players decode it as 709 and colours shift at the join, measured 13 levels on saturated green); decode it as BT.601 (scale in_color_matrix=bt601:in_range=tv:out_color_matrix=bt709:out_range=tv + setparams) and re-encode once, or refuse the copy. Guard: kit.encode classify/normalize/join/assert_copy_safe; proof kit/selftest_encode_splice.py. ffprobe omits unknown colour fields entirely, and x264 tags a 601 matrix bt470bg unless setparams forces unknown \u2014 classify on missing fields, not only 'unknown'."
+},
+{
+"set": "pre",
+"idx": 129,
+"line": 187,
+"sec": "Lessons",
+"sha": "7d02a4922aa5",
+"present_in_live": true,
+"text": "- Library overrides don't override object data by themselves (U1-SMOKE-CURVE, Dec 25, 2026): override_hierarchy_create overrides Collections/Objects; a mesh/curve is overridden only if it sits between two overridden IDs (e.g. its driver reads an object in the asset). Keys/drivers the shot puts on leaf obdata live only in memory and vanish on save. Put the rig/driver in the library (object custom property drives the data) and key the object property in the shot; assert `ob.data.override_library` and the driver target in the build. Also: before blaming a rig, check the smoke test keyed the parents' FULL transform \u2014 the 00:48 S3 \"pencil didn't move\" was the card left at its 1e-4 rest scale."
+},
+{
+"set": "pre",
+"idx": 130,
+"line": 188,
+"sec": "Lessons",
+"sha": "9cda09fb7cea",
+"present_in_live": true,
+"text": "- (U1-GEN-BUILD, Dec 25 2026) A composition assert's expected side must model what the builder actually builds. Rig-flagged objects were excluded from build_unit.verify but their descendants were not, and layout+anim for a rig subtree is a hybrid (root re-parented for Follow Path, anim channels kept as the reference the rig replaces): the five pencil meshes read 2.6698 off at every proof frame while the built pencil matched the reference to 2e-7. Fix: spec_eval.composition_expected expects rig-subtree objects from the reference composition (fix1_* layout restored), proof frames outside the rig's intended-difference span, rig's own asserts covering that span. Diagnose an assert by reproducing its exact number from candidate causes before touching placement."
+},
+{
+"set": "pre",
+"idx": 131,
+"line": 189,
+"sec": "Lessons",
+"sha": "3c994dcc5aef",
+"present_in_live": true,
+"text": "- (GATE-WAIVER-REASON, Dec 25 2026) An exception mechanism is only as strict as its weakest input: validate waiver content (non-empty written reason) once at each entry point and fail the blank ones loudly, rather than checking key presence at each use site."
+},
+{
+"set": "pre",
+"idx": 132,
+"line": 190,
+"sec": "Lessons",
+"sha": "a85e457bc432",
+"present_in_live": true,
+"text": "- (CHECK-SELFTEST-REF, Dec 25 2026 01:25; Hadi 01:13 asked what is still done wrong) A check is code and gets proven before it gates anything: every expectation build_unit asserts lives in kit/check_expect.py (pure), verify_* calls the same functions in Blender, and kit/selftest_checks.py runs each against the REFERENCE (FIX1 evaluated dump, approved dash proof, spec) = must PASS, and against known-bad versions (incl. the 3 wrong expectations of Dec 25 00:58/01:01/01:05) = must FAIL. build_unit.main() refuses to start unless it passes (~4 s, plain Python). Build objects a rig makes are DECLARED in one pure function (check_expect.camera_rig_objects) that both the rig and the expectation read, so the listing cannot forget them. Writing 'prove the check' as a lesson changed nothing three times; build it into the tool."
+},
+{
+"set": "pre",
+"idx": 133,
+"line": 191,
+"sec": "Lessons",
+"sha": "a2af4882b59c",
+"present_in_live": true,
+"text": "- (U1-GEN-EVALDUMP, Dec 25 2026; Hadi 01:13 via Ravi) A check gets no Blender session until, in plain Python, it PASSES the approved reference compared with itself and FAILS a known-bad version (unit1-build/selftest_compare_gen.py, gate_ref_dryrun.py), and the session repeats both on the real reference dumps BEFORE judging the new file, stopping if either fails (run_u1_gen_proof.sh steps 2 and 4). An \"intended difference\" mapping must also REQUIRE the fix to be there in the right direction, or a file that still has the old bug passes with zero rows (sign-shrink hole found by the known-bad). Compare by render state across files (scene objects + depsgraph instances keyed by source name), not by object list: linked instances and overrides change the object list, not the picture. Load dumps into RAM, never column-slice a memmap per key (a 35-s test took >5 min that way)."
+},
+{
+"set": "pre",
+"idx": 134,
+"line": 192,
+"sec": "Lessons",
+"sha": "c21c610e9ff4",
+"present_in_live": true,
+"text": "- (U1-COMPARE-FAILS, Dec 25 2026) All 9 fails of the first every-frame GEN-vs-FIX1 compare were the COMPARE, not the film: (1) the render camera was picked by bare name, but GEN also links the set's static camera under that name (279 px \"error\"); resolve scene.camera by evidence (exact key recorded by the dump, else the camera matching the gate world dump every frame) and treat other cameras as non-rendering; (2) a CURVE whose Geometry Nodes output a mesh appears in depsgraph.object_instances as a separate instance only once the output is non-empty, so its \"late key\" must equal the pure mirror's first drawn frame (Alt 1 f664, Alt 2 f668); (3) a mapped intended change must use the reviewed method's own measure and tolerance (pencil: tip+eraser, 0.15 px drawing / 0.001 px else, rigid with the tilt child) - not a new number on 1-unit axis tips (0.12 px on a 0.1 px tolerance). Same root as tonight's build stops: an expected value invented in the check instead of taken from the reviewed reference."
+},
+{
+"set": "pre",
+"idx": 135,
+"line": 201,
+"sec": "Lessons",
+"sha": "67862322e7f1",
+"present_in_live": true,
+"text": "- (U1-RENDER-PREP, Dec 25 2026) Colour conversion needs accurate rounding: swscale's default fast path in kit/encode CONVERT_VF darkened converted (BT.601->709) Unit 2 by ~1.1 levels, the same step Hadi saw at the Cut 15 2->3 join. Use scale flags accurate_rnd+full_chroma_int+full_chroma_inp, and measure a conversion's signed mean bias with an accurate decode (flags=accurate_rnd+bitexact) on both sides; a plain rgb24 decode adds its own ~1-level bias and hides or fakes the error."
+},
+{
+"set": "pre",
+"idx": 136,
+"line": 202,
+"sec": "Lessons",
+"sha": "e5c7e59bb6bf",
+"present_in_live": true,
+"text": "- (U1-RENDER-PREP, Dec 25 2026) Concat stream-copy needs identical streams, not just colour tags: kit/encode.assert_copy_safe now also compares codec, profile, size, fps, timebase, pix_fmt, SAR and audio presence/params (ffmpeg concat demuxer requirement); join() re-encodes mismatched parts once to the preset, copy_only refuses. Its first real run caught a SAR difference (1:1 vs unset), which display identically, so unset SAR is now treated as 1:1."
+},
+{
+"set": "pre",
+"idx": 137,
+"line": 203,
+"sec": "Lessons",
+"sha": "31076e937074",
+"present_in_live": true,
+"text": "- (U1-ASSEMBLE-FINISH, Dec 25 2026 02:14) After a concat-copy join, prove it with per-part framemd5 identity (joined frames == each part decoded alone), and a preview that ends inside the next unit's music gets a volume-only tail fade whose self-check proves no sample before the fade start changed and no sample was added or removed."
+},
+{
+"set": "pre",
+"idx": 138,
+"line": 204,
+"sec": "Lessons",
+"sha": "d3bb5e7efd50",
+"present_in_live": true,
+"text": "- (INV-U2-DUMP/U2-AUDIO, Dec 25 2026 02:10) /tmp is a 512 MB tmpfs shared by every worker; it filled to 100% (gate-proof-tmp 163 MB, u1-cmp-selftest 126 MB, u1asm tests ~130 MB) and broke writes. Put large scratch (WAVs, dumps, frames) under the job's own workspace scratch dir, never /tmp, and delete your own scratch when done."
+},
+{
+"set": "pre",
+"idx": 139,
+"line": 205,
+"sec": "Lessons",
+"sha": "f9d7d72223e8",
+"present_in_live": true,
+"text": "- (KIT-PRESENCE-UNIFY, Dec 25 2026) Kit helpers that key one event at a time (entrance, exit, leader fade) key presence ONLY through asset_place.add_presence, which merges into the existing hide_render curve and rewrites it via key_presence (CONSTANT keys + extrapolation). key_presence alone clears the curve, so calling it per event would wipe the earlier event. Pass a visible key at the start of your event so CONSTANT back-extrapolation never hides earlier frames. Shrink/return exits key hidden from the frame scale reaches 0. kit/selftest_presence.py lints exits.py/labels.py for any keyframe_insert/assignment of hide_render/hide_viewport."
+},
+{
+"set": "pre",
+"idx": 140,
+"line": 206,
+"sec": "Lessons",
+"sha": "d85563705a9e",
+"present_in_live": true,
+"text": "- (ASM-LOUDNESS-GATE / U1-FADE-STEM, Dec 25 2026) Loudness: kit.audio.loudness_span (EBU R128 via ffmpeg ebur128; ffmpeg 9 prints the per-frame S log only with -v verbose) + loudness_step_gate (join step >1 LU FAIL unless the shipped cut already has it -> FLAG). An end-of-file music fade goes on the MUSIC STEM only (film-bed), voice stem added back untouched; never fade the whole mix (it ducked Unit 2's last line ~10 dB). Prove each self-check assert fails on its broken case."
+},
+{
+"set": "pre",
+"idx": 141,
+"line": 207,
+"sec": "Lessons",
+"sha": "1b4e9a7b5c95",
+"present_in_live": true,
+"text": "- (U2-FADES-KIT, Dec 25 2026) Fades are one view layer: key `sz_fade` on the group CONTROL with kit/fades.key_fade (2 keys/event, flat FREE handles at 1/3 span = exact smoothstep; never rely on AUTO_CLAMPED handle length), presence via add_presence, members instanced or driven 1:1, library materials get ensure_fade_material in the asset session. Fake-bpy F-curve evaluators must treat CONSTANT as `a <= f < b` (the next key's value applies AT its frame) \u2014 my first fake got this wrong and raised two false failures."
+},
+{
+"set": "pre",
+"idx": 142,
+"line": 208,
+"sec": "Lessons",
+"sha": "37bfe8614ab3",
+"present_in_live": true,
+"text": "- (U2-LEADER-FADE / U2-FADES-EXPORT, Dec 25 2026) The old leader \"fade\" keyed object colour alpha, which the labels material never reads: in Cycles it did nothing (leader popped on); it only worked in the retired fast renderer. Every fade now goes through kit/fades.key_fade. Export fades from the EVALUATED dump (col alpha, presence, world scale), not from custom props (dump_build stores them as truncated strings); classify each alpha run active / masked_hidden / masked_scale0 so leftover keys under v1 shrinks are reported, not rebuilt. A dump missing a field must make the check FAIL, never pass silently."
+},
+{
+"set": "pre",
+"idx": 146,
+"line": 218,
+"sec": "Lessons",
+"sha": "cef90812855c",
+"present_in_live": true,
+"text": "- (CI-COMPARE-741 / U2-FADES-C2-MEASURED, Dec 25 2026 02:5x) (1) A \"741 vs 740\" reshape error was two selftest runs sharing one scratch dir, not a data change: selftests that write fixed file names into a dir must take an exclusive non-blocking flock on it and stop with a clear message; check input mtimes before blaming a recent code change. (2) A curve check's reference is the MEASURED shipped curve (find which renderer drew the shipped frames first): the exporter keeps per-frame measured values + levels; key shapes are fitted from them (fades.fit_handle -> spec curve bezier_flat, handle, handle_source); a missing measured curve or partial amplitude FAILS; positive controls use an independent evaluator (check_fades.indep_flat_bezier), not the code under test."
+},
+{
+"set": "pre",
+"idx": 147,
+"line": 220,
+"sec": "Lessons",
+"sha": "07e49bc8c8f6",
+"present_in_live": true,
+"text": "- Dec 25, 2026 (U2-STRIP-BYPASS): when code removes a node from a compositor/shader chain, bypass it (reconnect its kept input to every socket it fed), and test by walking the graph from the output to the source \u2014 a test that only checks which node names survive passes on a broken graph. Also: `jobsdb.py add-json` treats a top-level `requests` key as the register shape; for a single job use `request`."
+},
+{
+"set": "pre",
+"idx": 148,
+"line": 221,
+"sec": "Lessons",
+"sha": "9461366df4bc",
+"present_in_live": true,
+"text": "- (U2-STRIP-SOCKETS, Dec 25 2026) A fake node must use Blender's real socket names, order and types: MixRGB/AlphaOver input 0 is Fac (VALUE), the picture is inputs 1/2 (RGBA). The bypass fake put the kept layer in input 0, so strip_old_dissolve \"kept input = first linked input\" passed its test while wiring a linked Fac Value node into Composite on a real graph. Graph-walk proofs follow image sockets only, and removing a node whose surviving output has no surviving image source raises before removal, never drops the link silently."
+},
+{
+"set": "pre",
+"idx": 154,
+"line": 227,
+"sec": "Lessons",
+"sha": "d7c98f05380f",
+"present_in_live": true,
+"text": "- (REV-RD-SET-U2, Dec 25, 2026) A spec check for an asset that must appear exactly once proves BOTH directions: at-least-once (environment without sign/tray movers fails) and at-most-once ('Workshop set' whole PLUS bench_sign/tray rigid_movers passes check_set_link.py today and build_unit.py instances every rigid_movers entry, so GEN would draw sign/tray twice). Enumerate collection x movers combinations in the selftest; the decision's \"no movers\" is part of the claim the check must enforce, not prose beside it."
+},
+{
+"set": "pre",
+"idx": 155,
+"line": 228,
+"sec": "Lessons",
+"sha": "5df658a61e36",
+"present_in_live": true,
+"text": "- (REV-RD-SET-U2-2, Dec 25, 2026) An exactly-once check's oracle must model the builder's actual semantics, not a union of identity hints: check_set_link.py counted a mover as sign/tray if key OR collection OR quoted how matched, but build_unit.py L1_sets instances exactly one collection per mover (collection field, else FIRST quoted name in how; the key is unused). Union counting false-PASSed a 'Workshop set' whole-set mover (sign/tray drawn twice, counted zero) and mismatched entries (bench_sign key + 'Ceramic tray' collection; how quoting both) that leave sign or tray missing. Right way: per mover resolve cname exactly as the builder does, map cname to draws ('Workshop set' -> sign+tray, 'Workshop environment' -> neither, asset collections -> themselves), fail closed on an unknown cname, and enumerate collection x mover-entry shapes (whole-set mover, key/collection/how mismatches, collection-over-how precedence) against that model. Model-based testing: the model is the oracle and must predict the system's actual behaviour (software-testing.tech/articles/model-based-testing)."
+},
+{
+"set": "pre",
+"idx": 156,
+"line": 229,
+"sec": "Lessons",
+"sha": "f5ad7d847960",
+"present_in_live": true,
+"text": "- (REV-RD-SET-U2-3, Dec 25, 2026) Modelling the builder means modelling every field it dereferences, not only the resolution field: check_set_link.py resolved cname exactly as L1_sets and required members[0] to exist, but never checked its shape, so 'Workshop environment' + both movers with members as a bare string (root = first character), members=[123]/[None]/[['root']] (root not a str) all PASSed while L1_sets crashes on 'Instance | ' + root / place_like(layout[root]) / the rest-name lookup. Right way: members must be a non-empty list of non-empty strings (the spec format, unit1-build/spec/sets.json) or the entry fails closed; enumerate members shapes (string, dict, None, [int/None/list/dict/bool/empty]) x collection in the selftest against the build model. A docstring claiming \"mirrors L1_sets literally, including its failure modes\" is only true when every dereference (v.get, v['how'].split, v['members'][0], 'Instance | ' + root, layout[root]) has a modelled failure."
+},
+{
+"set": "pre",
+"idx": 157,
+"line": 230,
+"sec": "Lessons",
+"sha": "ec19c9fe3e6a",
+"present_in_live": true,
+"text": "- (REV-U2-DUMP-ACCEPT, Dec 25, 2026) A waiver's justification is a claim to prove from the file, not from the collection name: check per-view-layer exclusion and the compositor before writing \"never evaluated / never picture\". Excluded from one layer is not excluded from the render."
+},
+{
+"set": "pre",
+"idx": 158,
+"line": 231,
+"sec": "Lessons",
+"sha": "9bf88ca497cb",
+"present_in_live": true,
+"text": "- (U2-DUMP-ACCEPT-3, Dec 25, 2026) A waiver proving an animated value is 0 outside named frames fails closed on every source the dump records for it (drivers, NLA, other channels on the datablock, modifiers, held ends v_first/v_last, vmin) and lists in the code AND the output JSON what the dump cannot show (de-duplicated node sets, socket wiring, values between change intervals), each tied to a registered verify item in the next admitted session."
+},
+{
+"set": "pre",
+"idx": 159,
+"line": 232,
+"sec": "Lessons",
+"sha": "8e03ad0748fe",
+"present_in_live": true,
+"text": "- (U2-DUMP-ACCEPT-4, Dec 25, 2026) A waiver/acceptance claiming \"X only changes via S\" must ship a FINITE source enumeration, field by field from the dump schema (owners, anim/drivers/NLA, handlers, sequencer, toggles read at one frame), each CHECKED or UNPROVEN, in the docstring - otherwise each review finds the next source (4 passes on check_dump). Numeric bounds via math.isfinite, never bare comparisons."
+},
+{
+"set": "pre",
+"idx": 160,
+"line": 233,
+"sec": "Lessons",
+"sha": "d443ee337253",
+"present_in_live": true,
+"text": "- (REV-U2-INV-FADES-18, Dec 25, 2026) Shared hand-edited files (inventory .md/.json) have no jobsdb-style lock: two parallel workers each read, edit and write, and the later write silently drops the earlier one's rows (INV-U2 overwrote FADES-18's I26/U2-58 at 05:29). Take `flock <file>.lock`, re-read the file immediately before writing, edit only your rows, and diff after writing to prove only your rows changed; a backup taken before your write does not protect the other writer."
+},
+{
+"set": "pre",
+"idx": 161,
+"line": 234,
+"sec": "Lessons",
+"sha": "9e545f641249",
+"present_in_live": true,
+"text": "- (U2-SPEC-2, Dec 25 2026) A retime shifts only the keys/runs it names: P1 moved the number-row build f39-67 -> f15-43, so presence run starts shift and run ends stay (visible to f1511); shifting the whole run hid the exit 24 f early while children stayed visible, and a round-trip that shifts its reference the same way encodes the bug. Builder layer contracts are code, not prose: build_unit discovers the unit's own *-hide-render.json, refuses placeholder fades, and applies fades.json via kit/fades.apply_spec + ensure_fade_material (linked materials must arrive prepared from the asset session), each with must-fail tests in kit/selftest_checks.py."
+},
+{
+"set": "pre",
+"idx": 162,
+"line": 235,
+"sec": "Lessons",
+"sha": "c024c53ebf23",
+"present_in_live": true,
+"text": "- (U2-BUILDER-VERIFY-GEN, Dec 25 2026) Builder verify derives from the spec under build (kit/check_expect pencil_rig/dash_entry/proof_frames/hide_frames/camera_expected): a feature the spec does not declare gets no assert, a feature declared but missing its proof fails closed -- never skip on a missing file, and never key frames/paths to Unit 1 constants. Proof enumerates verify entry points x both specs (kit/selftest_builder_verify.py, in kit CI CHECKS)."
+},
+{
+"set": "pre",
+"idx": 163,
+"line": 236,
+"sec": "Lessons",
+"sha": "7eaaa9e17b10",
+"present_in_live": true,
+"text": "- (U2-BUILDER-VERIFY-GEN-2, Dec 25 2026) A verify detector must match builder consumption, not the live instance's naming: build_unit L2 builds EVERY assets.procedural entry as ink-dash strokes, so check_expect.dash_entry returns any single procedural entry (kit typo / renamed spec / job-only fails closed in verify_dash and selftest_checks, which share the oracle). Proof evidence must be non-empty and shaped before scene lookups: check_expect.pencil_ref_problems (frames non-empty, each tip/eraser/reveal, drawing_frames a pair) gates verify_pencil; frames={} previously passed vacuously at 0.0."
+},
+{
+"set": "pre",
+"idx": 164,
+"line": 237,
+"sec": "Lessons",
+"sha": "c3bb82a342a7",
+"present_in_live": true,
+"text": "- (U2-BUILDER-DESKWORDS-GUARD, Dec 25 2026) A spec feature a unit may omit gets a pure plan function in kit/check_expect.py (desk_words_plan: declared words+glint builds, decision 'omit' builds nothing, any other decision or malformed declaration fails closed) that the builder layer calls first -- never a KeyError on the omitted feature's fields inside the Blender session. Enumerate every field the layer dereferences as known-bads in kit/selftest_builder_verify.py."
+},
+{
+"set": "pre",
+"idx": 165,
+"line": 238,
+"sec": "Lessons",
+"sha": "5b6190461bce",
+"present_in_live": true,
+"text": "- (Dec 25, 2026 07:39 process review) A fake-bpy model is only as true as its source: fake Combine Color had 4 inputs, Blender 4.3 has 3, and the assets session died while plain-Python checks passed (GEN-BUILD admissions also failed 06:47/07:00/07:12). Node socket tables for fakes come from a dumped real-Blender table, CI asserts set equality both ways (SYS-FAKE-BPY-FIDELITY)."
+},
+{
+"set": "pre",
+"idx": 166,
+"line": 239,
+"sec": "Lessons",
+"sha": "65b8c47f0c4b",
+"present_in_live": true,
+"text": "- A build that adds or changes a check enumerates the check's input paths and known-bad cases in its claim_proof before launch; the reviewer probes those exact holes first (dashboard 2026-12-25 10:27)."
+},
+{
+"set": "pre",
+"idx": 167,
+"line": 240,
+"sec": "Lessons",
+"sha": "1443089b310b",
+"present_in_live": true,
+"text": "- (SYS-GEN-LAYER-PREFLIGHT, Dec 25 2026) Before any GEN Blender admission run `python3 kit/preflight_build.py <unit>-build/spec`: one plain-Python pass enumerates every build_unit layer from source (defined == main() calls == dryrun layers == FAILURE_MODES rows) and lists ALL layer failures at once (static probes + dryrun execution + selftest expectations), so admission never discovers one layer at a time (U2: L0 07:00, L4 08:02, L6 09:34, slot idle between). A new build_unit layer needs its FAILURE_MODES row + probe in the same edit or preflight fails by name. Wired into kit CI as builder-preflight."
+},
+{
+"set": "pre",
+"idx": 168,
+"line": 241,
+"sec": "Lessons",
+"sha": "782066deb11c",
+"present_in_live": true,
+"text": "- (U2-FADE-DRIVER-INVALID, Dec 25 2026) A custom property the shot keys/drives on a library override must exist on the library REFERENCE (added in the asset session, kit/fades.ensure_fade_property, rig_control precedent): a property added to the override in the shot is dropped by resync on save/reload, and every driver on it reloads invalid (GEN: 29 invalid sz_fade drivers, evaluated flat 0, pop-in instead of fade). In-session evaluation cannot see this -- the gate is reference-property assert before save PLUS evaluated-value verify at the event frames (fades.eval_problems), and the reload/dump compare after."
+},
+{
+"set": "pre",
+"idx": 169,
+"line": 242,
+"sec": "Lessons",
+"sha": "291b0e08394b",
+"present_in_live": true,
+"text": "- (SYS-DRYRUN-CENSUS-2, Dec 25 2026) A census-seeded fake models WHICH library/collection an ID came through, not only that the name exists somewhere: override copies and children_recursive fallbacks only from originals in the collection's own library file, bpy.data.objects seeds only declared collection members + layout ancestors per role, and a material owner with no declared source library seeds nothing and fails by name. A resolution-site enumeration probes alias/iteration/getattr/wrapper spellings and every module the builder imports, failing closed on any bpy.data/context attribute it does not name -- canonical spellings alone let a cross-library member and five alias shapes pass."
+},
+{
+"set": "pre",
+"idx": 170,
+"line": 243,
+"sec": "Lessons",
+"sha": "3ed6025f9599",
+"present_in_live": true,
+"text": "- (SYS-DRYRUN-CENSUS-3, Dec 25, 2026) A resolution enumeration rooted at bpy/data/context misses receiver-typed ID collections (scene.objects, target.objects.link, dst.collections[0]): enumerate .objects/.materials/.collections/.view_layers/.all_objects/.children_recursive/.children on ANY receiver, classified by what seeds that receiver (provenance-tracked scene/collection/object/src/dst) or UNCLASSIFIED, with per-receiver method validity; helper aliases through module attribute/getattr/partial classify the same way, computed-getattr callables fail closed. FakeScene models scene.objects (scene collection tree only) and scene.view_layers."
+},
+{
+"set": "pre",
+"idx": 174,
+"line": 249,
+"sec": "Coverage up front (Hadi's yes, Dec 25, 2026 18:32)",
+"sha": "24b961404b4d",
+"present_in_live": true,
+"text": "Before writing code, list the coverage your brief requires (derived from the code that consumes your output) and the reviewer's known-bad probes; self-probe all of them before code-done. Prefer making a bad state impossible over detecting its spellings. Code-tidiness checks you write are report-only; only film checks may block Blender."
+},
+{
+"set": "pre",
+"idx": 175,
+"line": 252,
+"sec": "Builder-brief checklist (adopted Dec 25, 2026 18:41; covers the measured first-round failure classes)",
+"sha": "3935b6e78c8c",
+"present_in_live": true,
+"text": "1. Enumerate the class from the consumer/source, not from memory; state boundary."
+},
+{
+"set": "pre",
+"idx": 176,
+"line": 253,
+"sec": "Builder-brief checklist (adopted Dec 25, 2026 18:41; covers the measured first-round failure classes)",
+"sha": "61538f3d7b70",
+"present_in_live": true,
+"text": "2. Mutate your own check with 10 unseen spellings/shapes; survivors named or fixed."
+},
+{
+"set": "pre",
+"idx": 177,
+"line": 254,
+"sec": "Builder-brief checklist (adopted Dec 25, 2026 18:41; covers the measured first-round failure classes)",
+"sha": "2db1095e7cfd",
+"present_in_live": true,
+"text": "3. Grep all consumers/twin points; one disagreeing input, same answer everywhere."
+},
+{
+"set": "pre",
+"idx": 178,
+"line": 255,
+"sec": "Builder-brief checklist (adopted Dec 25, 2026 18:41; covers the measured first-round failure classes)",
+"sha": "f47bfa9a67c7",
+"present_in_live": true,
+"text": "4. Empty/zero/NaN/missing/huge inputs refuse by name, never plausible output."
+},
+{
+"set": "pre",
+"idx": 179,
+"line": 256,
+"sec": "Builder-brief checklist (adopted Dec 25, 2026 18:41; covers the measured first-round failure classes)",
+"sha": "208397150a19",
+"present_in_live": true,
+"text": "5. Every number and superlative re-derived by script from its source."
+},
+{
+"set": "pre",
+"idx": 180,
+"line": 257,
+"sec": "Builder-brief checklist (adopted Dec 25, 2026 18:41; covers the measured first-round failure classes)",
+"sha": "ba3f6757430a",
+"present_in_live": true,
+"text": "6. Docstring/summary sentences each point at code or data; delete the rest."
+},
+{
+"set": "pre",
+"idx": 181,
+"line": 258,
+"sec": "Builder-brief checklist (adopted Dec 25, 2026 18:41; covers the measured first-round failure classes)",
+"sha": "168919826347",
+"present_in_live": true,
+"text": "7. Live-data census: run on the real register/scene shape, count what you touched."
+},
+{
+"set": "pre",
+"idx": 182,
+"line": 259,
+"sec": "Builder-brief checklist (adopted Dec 25, 2026 18:41; covers the measured first-round failure classes)",
+"sha": "d69d31111b63",
+"present_in_live": true,
+"text": "8. State what you did NOT cover; a named limit is a flag, a silent one is a shortcut."
+},
+{
+"set": "pre",
+"idx": 183,
+"line": 261,
+"sec": "Builder-brief checklist (adopted Dec 25, 2026 18:41; covers the measured first-round failure classes)",
+"sha": "6f054bfd0eb1",
+"present_in_live": true,
+"text": "- Lesson (Dec 25, 2026 19:38): never run mutants or live-edit probes against live files (twice tonight: snapshot probe left 2 live kit files broken ~2 min; wrangler mutants rewrote live roles/render_wrangler.py ~18 s while hooks poll it). Mutate a temp copy and import it from there."
+},
+{
+"set": "pre",
+"idx": 184,
+"line": 262,
+"sec": "Builder-brief checklist (adopted Dec 25, 2026 18:41; covers the measured first-round failure classes)",
+"sha": "8c0c6c8e2541",
+"present_in_live": true,
+"text": "- (U3-HUB-HEIGHT, Dec 25 2026) A surface height is read from the surface's own geometry (mesh cap + object matrix), never from an object resting on it: the Unit 3 \"tray top 0.086\" was the v6 grid's z; the floor is 0.083. A shared value consumed by an equality check (hub height vs arrow_seat seat) is computed with the consumer's own function (expected_head), and the per-item remainder carried as a declared field (clearance), so one hub needs no loosened tolerance."
+},
+{
+"set": "pre",
+"idx": 185,
+"line": 263,
+"sec": "Builder-brief checklist (adopted Dec 25, 2026 18:41; covers the measured first-round failure classes)",
+"sha": "8689d4827d4c",
+"present_in_live": true,
+"text": "- (SYS-CI-RENDER-DETECT / SYS-CPULOCK-PRIORITY, Dec 25 2026 20:24) \"Is X running\" is never a cmdline substring: the project folder is named section-zero-blender and the lock path contains \"render\", so CI's substring detector fired on every worker shell, went serial with no Blender, and 26/28 film checks never ran. Judge by /proc/<pid>/exe basename (exact) or a held flock. Same shape: a LOCK_NB poller loses every handoff to blocking flock waiters (kernel wakes them first) \u2014 queue in the kernel (blocking flock, alarm for the bound), and take a shared lock once per run, not per item."
+},
+{
+"set": "pre",
+"idx": 187,
+"line": 265,
+"sec": "Builder-brief checklist (adopted Dec 25, 2026 18:41; covers the measured first-round failure classes)",
+"sha": "e3b62a9610c2",
+"present_in_live": true,
+"text": "- (U3-HUB-HEIGHT-2, Dec 25 2026) A common height/plane is judged by every object that shares the plane, not only those touching the hub point: round 1 counted only boat tails at the hub and left the EARLIER/RECENT history axis (same origin, on the grid Y line) 0.034 off the grid plane. Enumerate plane members from origin/parent + drawn frames; the seat gate alone cannot catch a floated member (clearance makes it self-consistent), so wire hub-equality over all members."
+},
+{
+"set": "pre",
+"idx": 188,
+"line": 266,
+"sec": "Builder-brief checklist (adopted Dec 25, 2026 18:41; covers the measured first-round failure classes)",
+"sha": "247cfa973e3c",
+"present_in_live": true,
+"text": "- (SYS-CI-RENDER-DETECT-REDESIGN, Dec 25, 2026) A test that a check runs under live conditions must be hermetic AND race-free: assert only on pids it spawned (or a fake /proc), pin env it reads (pop SZ_CI_SERIAL), point default paths (BLENDER_LOCK) at temp files, and wait for readiness by signal (child prints HELD after flock; os.waitid WNOWAIT for a zombie), never a fixed sleep. Prove it by running the whole suite twice in-process, the second time under a planted adverse state (foreign blender-named process, held default lock, nice-15 CPU burner): fixed-sleep lock holders failed 2 of 5 loaded runs before the HELD handshake."
+},
+{
+"set": "pre",
+"idx": 189,
+"line": 267,
+"sec": "Builder-brief checklist (adopted Dec 25, 2026 18:41; covers the measured first-round failure classes)",
+"sha": "805a30f2495d",
+"present_in_live": true,
+"text": "- (SYS-CPULOCK-MIGRATE-CALLERS, Dec 25 2026 21:0x) Blender sessions take render-slot/blender.lock ONLY, never cpu.lock: serial CI holds cpu.lock once per run with an 1800 s wait budget (kit/ci.py LOCK_WAIT_MAX), so a Blender session (dump/GEN/draft, minutes to ~25 min) holding cpu.lock makes CI wait the whole session then fail every check rc125 \u2014 a non-film fact shutting the film gate. draft/render_chunk.sh already takes blender.lock only; briefs must not wrap Blender in cpulock either. Heavy non-Blender steps: render-slot/cpulock --job <JOB_ID> -- nice -n 15 <cmd>. A priority mechanism nobody calls is not a fix: census the callers (scripts, skill run-lines, cron bodies) in the same job that ships it."
+},
+{
+"set": "pre",
+"idx": 190,
+"line": 268,
+"sec": "Builder-brief checklist (adopted Dec 25, 2026 18:41; covers the measured first-round failure classes)",
+"sha": "1f9894662fcb",
+"present_in_live": true,
+"text": "- (KIT-DRYRUN-SCANNER-ARROWS, Dec 25 2026) kit/dryrun_build.py classifies every bpy lookup against kit/bpy_api_4_3.json, a slice of Blender's real RNA written by kit/gen_bpy_api.py (regenerate inside Blender if the Blender version changes; never hand-edit). Code that passes the scanner first time: hand bpy only to kit functions whose parameter is literally named `bpy`; read obdata material slots as `<mesh>.materials` / `ob.data.materials` (append/pop/clear only); never put a bpy.data registry in a container unless it is only iterated after unpack; getattr(obj, name) needs every caller to pass a non-collection Object property literal. Lookups on registries outside the census (meshes, fonts, node_groups...) are classified \"uncensused lookup\": the dry run sees only builder-made/loaded datablocks there, not library-linked ones."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 11,
+"sec": "Right way (professional method)",
+"sha": "01ac76c2e4fd",
+"text": "- Method: pipeline TD / build engineering. Research and cite the professional method before building (Blender manual, studio practice); build from the declared spec with the shared kit and linked library assets, never one-off copies; bind every output to all inputs that decide it, so a re-run after a fix cannot keep stale output (reproducible builds: same inputs give the same verified output, https://reproducible-builds.org/events/berlin2016/reproduciblebuildsdefinitionII/ ); never overwrite a published version (https://owllaxe.github.io/OpenUSD-First-Steps/ ); prove a check fails when the thing is broken before trusting it (\"Will the tests actually fail when the code is broken?\", https://google.github.io/eng-practices/review/reviewer/looking-for.html ); shared assets linked with library overrides (https://docs.blender.org/manual/en/3.2/files/linked_libraries/library_overrides.html )."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 12,
+"sec": "Right way (professional method)",
+"sha": "d7e176e0f833",
+"text": "- Forbidden shortcuts: an invented or copied-from-old-code method; a value typed from notes instead of read from its source; placement from the camera or screen; per-frame baked keys where sparse keys or a rig are exact; scale-to-zero for absence; a deny-list of spellings instead of removing the bad state; a check proven only on mocks; touching live files with probes or mutants; heavy CPU work beside the render outside cpulock; code-done without self-probing the reviewer's known-bads; a first pass handed on unreviewed."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 13,
+"sec": "Right way (professional method)",
+"sha": "bbe528d8f4d3",
+"text": "- Film-wide method rules (research both sides, fix flow, one production method, no \"unsure\", scene from code, no first drafts, right first time, five structural changes, Blender never waits on code tests) have one home: `../section_zero_standards/SKILL.md` \"Right way method\". The RENDER POLICY home is the same skill."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 28,
+"sec": "Rules reviewers keep finding (read before writing code; Dec 25, 2026, from every shortcut verdict since noon)",
+"sha": "5b7d9ecb8e11",
+"text": "3. **Refuse or build every declared thing.** No silent drops: every spec list/key is built, cross-checked or refused by name; declared-but-missing and empty evidence refuse by name (`all([])` passes vacuously). The same holds for audits and classifications: a default class stamped on every item you didn't touch is a vacuous pass, not a verdict; record a judgment per item, and grep the untouched set for every pattern you fixed elsewhere (REV-SKILLS-RIGHT-WAY-AUDIT, Dec 25: \"render only changed frames\" marked outdated in 2 lines, left \"right way\" by default in 3 others)."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 30,
+"sec": "Rules reviewers keep finding (read before writing code; Dec 25, 2026, from every shortcut verdict since noon)",
+"sha": "74ca97549f85",
+"text": "5. **Remove bad states instead of listing their spellings.** A deny-list of spellings of a free-text field never closes (three rounds proved it, twice). Make the field a validated vocabulary, the code non-importable, or the shape impossible. If you must classify live data, enumerate its LIVE spellings from the register/scene both ways. Register finish times come in two shapes, ISO string and epoch float: a census that reads only one silently drops the other (Dec 25 SKILL-CHECKS map: 59 ISO-finish shortcut builds mapped, all 8 epoch-finish ones missed, \"0 unmapped\" false). Recount any census by an independent route and reconcile the counts before claiming completeness."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 54,
+"sec": "Lessons",
+"sha": "b22501759692",
+"text": "- Render policy (Hadi, Dec 25, 2026 15:29 and 16:31, H145/H147; one home: the RENDER POLICY line in `../section_zero_standards/SKILL.md`). Builder short form: until lock, drafts per chunk (every 3rd frame, 40% size, samples 1, same Cycles look); finals only for locked units, held in the final queue; every render job declares render_kind draft|final."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 89,
+"sec": "Lessons",
+"sha": "cfb038d55e31",
+"text": "- Lesson (Dec 23, 2026): parallel item workers share one brief with the renderer's material contract (which nodes and inputs the Cycles kit materials read); the first worker to find a method invisible or invalid broadcasts it to siblings at once. (Then: W2, W3, W4 each built an extra Emission node that Unit 3's since-retired fast tabletop renderer could not see.)"
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 114,
+"sec": "Lessons",
+"sha": "ed8318796d60",
+"text": "- One Blender run at a time covers checks and proof frames, not only full renders; ask Ravi for the slot (slot owner rule below) and do code work while waiting. (dashboard Dec 23, 2026 16:45)"
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 115,
+"sec": "Lessons",
+"sha": "f515664c4487",
+"text": "- Every Blender entry point takes the one absolute render-slot lock (render-slot/blender.lock), full renders included; a relative lock path or an unlocked render script breaks the slot. (dashboard Dec 23, 2026 17:00)"
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 152,
+"sec": "Lessons",
+"sha": "8fdb395e0042",
+"text": "- A unit's final render waits for open audit verdicts on that scene, unless the pending fix proves pixel-preservation before the render starts (Dec 24, 2026 17:01 dashboard). Drafts do not wait on code or audit verdicts; their film checks travel with them (Hadi's yes, Dec 25, 2026 21:19)."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 160,
+"sec": "Lessons",
+"sha": "dad53ab2a1fd",
+"text": "- Dec 24, 2026 (J1-checks): when reading an arrow's tail/long axis from a mesh, pick the axis by WORLD extent (local extent x the matrix column length), never local extent: U5/U6 shafts are 2x2x1 locally scaled 1e-4x1e-4x1, so the local pick took X and put \"tails\" mid-shaft (0.53 u instead of the audited 1.023 u). Cross-check one number against the audit before trusting a new check."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 161,
+"sec": "Lessons",
+"sha": "47466bdc0948",
+"text": "- Fixes are code (Hadi, Dec 24, 2026 22:53; home: section_zero_standards \"Fixes never wait on Blender\"): write each fix as a one-aspect script and verify it in plain Python against scene data already dumped (one fresh dump per scene, taken once); one Blender session per unit or chunk applies every verified script in order, saves and dumps data for the film checks; never one Blender run per fix. Record verified_code (proof) and applied (session) per fix in the register. Measured cause: every fix opened the full scene (Unit 5 held 5.4 GB of the 8 GB machine), so fix jobs queued on the lock."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 167,
+"sec": "Lessons",
+"sha": "74ad451e3113",
+"text": "- Write jobs.json only through hidden_files/ops/jobsdb.py (JOBS-LOCK, Dec 24, 2026; home: worker_ops)."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 205,
+"sec": "Lessons",
+"sha": "7a34cf4186a2",
+"text": "- (SYS-CI-RUNNER, Dec 25 2026; updated by KIT-BUILD-NO-CI-GATE, Hadi's yes 21:19) `python3 kit/ci.py` runs every plain-Python self-test; build and draft launchers record its state (fresh/stale/red) and never refuse on it: Blender never waits on code tests, and stale or red CI gets its own job. Any new plain-Python self-test is added to CHECKS in kit/ci.py the same hour; bpy-only self-tests run inside the admitted Blender session. An edit to any kit/*.py during a CI run fails it: finish kit edits, then run CI once. Discovery and freshness rules (CI-CHECKS-COMPLETE 1\u20132, CI-FRESHNESS-EDGES 1\u20133: recursive roots, transitive import closure, stated boundary) live in the kit/ci.py module docstring; widen that paragraph with proof before claiming a new spelling."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 229,
+"sec": "Lessons",
+"sha": "cd414f4ac452",
+"text": "- No first drafts (Hadi 16:48, H150) and right first time (Hadi 18:02): before code-done run the reviewer's likely probes yourself (spellings, shapes, known-bads, live census), state what you did NOT cover, and never start an expensive step (Blender, render) on unreviewed inputs. Full text: standards \"Right way method\"."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 230,
+"sec": "Lessons",
+"sha": "e4c960ced975",
+"text": "- Dec 25, 2026 (SKILLS-RIGHT-WAY-AUDIT): folded copies into single homes (render policy and method rules -> standards; cpu.lock -> Heavy steps; jobs.json writes -> worker_ops); rewrote lines outdated by the draft policy, the slot-owner rule and Hadi's 21:19 yes (SYS-CI-RUNNER no longer refuses Blender; the 22:53 NEW METHOD block's one-time orders removed); condensed the ci.py implementation lessons into one pointer at its docstring. Per-line table: hidden_files/ops/SKILLS-RIGHT-WAY-AUDIT.md."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 248,
+"sec": "Builder-brief checklist (adopted Dec 25, 2026 18:41; covers the measured first-round failure classes)",
+"sha": "1d14f47b773b",
+"text": "- Heavy steps (one home for the cpu.lock rule; SYS-CPULOCK-BRIEF-SKILLS / -PRIORITY, Dec 25, 2026): while the render runs, ffmpeg, PNG sweeps, long test suites and mutant catalogues go through `~/workspace/projects/section-zero-blender/render-slot/cpulock --job <JOB_ID> -- nice -n 15 <cmd>` (critical-path jobs go ahead of waiting normal callers; a normal caller never starts while a critical waiter exists). Raw `flock render-slot/cpu.lock` still works but cannot yield (it starved CI Dec 25 19:36). jobsdb.py calls, reads and short probes (under ~5 s) never take cpu.lock (jobsdb has its own lock); never wrap kit/ci.py; Blender takes blender.lock only (next line). A script's docstring run-line spells the full wrapper command (`render-slot/cpulock --job <ID> -- nice -n 15 python3 <path>`), never just \"run under cpu.lock\" (REV-SYS-CPULOCK-MIGRATE-CALLERS: 4 live docstrings still said that, which reads as raw flock). Measured reasons: nice alone does not protect the render on this 1.5-core share (parallel self-tests pushed it 8.5 -> 13 s/frame, CPU pressure ~80%, Dec 25 02:37); unlocked heavy steps slowed the Unit 2 render ~5.3 -> ~9.4 s/frame and a register write queued ~80 s behind ffmpeg (hidden_files/ops/CPULOCK-SCOPE.md)."
+}
+]

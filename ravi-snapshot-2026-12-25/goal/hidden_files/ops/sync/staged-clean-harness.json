@@ -1,0 +1,146 @@
+{
+"custom-connectors/custom.fal/CONNECTOR.md": [
+"/home/hatch/workspace/goals/section-zero-blender-film/hidden_files/ops/sync/staged-clean-harness/0000_CONNECTOR.md",
+"6b62dea1463d0b86d765e773dc169cb9fdcc2a81"
+],
+"custom-connectors/custom.fal/RESOURCES.md": [
+"/home/hatch/workspace/goals/section-zero-blender-film/hidden_files/ops/sync/staged-clean-harness/0001_RESOURCES.md",
+"7975e146dfcb4a4c015b0428645d687dc2fefe75"
+],
+"custom-connectors/custom.fal/bin/fal_api.py": [
+"/home/hatch/workspace/goals/section-zero-blender-film/hidden_files/ops/sync/staged-clean-harness/0002_fal_api.py",
+"28b2761f99da0d4e595c556ff6bcd522ccdb62d6"
+],
+"custom-connectors/custom.fal/connector.yaml": [
+"/home/hatch/workspace/goals/section-zero-blender-film/hidden_files/ops/sync/staged-clean-harness/0003_connector.yaml",
+"9a6151ba04c104e7dfce67aff25d38741cee040e"
+],
+"custom-connectors/custom.github-pat/CONNECTOR.md": [
+"/home/hatch/workspace/goals/section-zero-blender-film/hidden_files/ops/sync/staged-clean-harness/0004_CONNECTOR.md",
+"fbeb36ee4cb215b77fea5e38db7e9defe3bdfa22"
+],
+"custom-connectors/custom.github-pat/bin/gh_api.py": [
+"/home/hatch/workspace/goals/section-zero-blender-film/hidden_files/ops/sync/staged-clean-harness/0005_gh_api.py",
+"1003d6a7d22b6406a32eb54ad5269b12c47c4749"
+],
+"custom-connectors/custom.github-pat/connector.yaml": [
+"/home/hatch/workspace/goals/section-zero-blender-film/hidden_files/ops/sync/staged-clean-harness/0006_connector.yaml",
+"0185877acb80d06fd6405195e4727e7e8d067a74"
+],
+"custom-connectors/custom.github_blender_film_link/CONNECTOR.md": [
+"/home/hatch/workspace/goals/section-zero-blender-film/hidden_files/ops/sync/staged-clean-harness/0007_CONNECTOR.md",
+"890d461d497aa89094172cda13f91c7ae7a2ce78"
+],
+"custom-connectors/custom.github_blender_film_link/connector.yaml": [
+"/home/hatch/workspace/goals/section-zero-blender-film/hidden_files/ops/sync/staged-clean-harness/0008_connector.yaml",
+"a286ffef29d34c463938ef52195b87a0a5b0ed1d"
+],
+"custom-connectors/custom.google_drive_blender_film_link/CONNECTOR.md": [
+"/home/hatch/workspace/goals/section-zero-blender-film/hidden_files/ops/sync/staged-clean-harness/0009_CONNECTOR.md",
+"12770befd354699eb86337e7f0aec89ded8a123d"
+],
+"custom-connectors/custom.google_drive_blender_film_link/connector.yaml": [
+"/home/hatch/workspace/goals/section-zero-blender-film/hidden_files/ops/sync/staged-clean-harness/0010_connector.yaml",
+"c4c0dd9617ac8fc33d66c9d2115a22a908a4aca4"
+],
+"kit/ORIGIN_GRID.md": [
+"/home/hatch/workspace/goals/section-zero-blender-film/hidden_files/ops/sync/staged-clean-harness/0011_ORIGIN_GRID.md",
+"8b98255a592e32b3bbcf614b13be39d34c628222"
+],
+"kit/README.md": [
+"/home/hatch/workspace/goals/section-zero-blender-film/hidden_files/ops/sync/staged-clean-harness/0012_README.md",
+"6de10114e840cf0113886a3aba64ae0368402681"
+],
+"kit/WORKSHOP_SET.md": [
+"/home/hatch/workspace/goals/section-zero-blender-film/hidden_files/ops/sync/staged-clean-harness/0013_WORKSHOP_SET.md",
+"4f46049c7b0de4d797ee75657aef119ebbd2735b"
+],
+"kit/arrows.py": [
+"/home/hatch/workspace/goals/section-zero-blender-film/hidden_files/ops/sync/staged-clean-harness/0014_arrows.py",
+"e5936c11dea4ea049d9c9c9d90f106993a7d9c04"
+],
+"kit/audio.py": [
+"/home/hatch/workspace/goals/section-zero-blender-film/hidden_files/ops/sync/staged-clean-harness/0015_audio.py",
+"a6c3fe1bfeb7dd515cb5163ee461ee634146faca"
+],
+"kit/build_workshop_set.py": [
+"/home/hatch/workspace/goals/section-zero-blender-film/hidden_files/ops/sync/staged-clean-harness/0016_build_workshop_set.py",
+"20de8dacc4aa71e0c222f6a1f0e74788f70da720"
+],
+"kit/check_set.py": [
+"/home/hatch/workspace/goals/section-zero-blender-film/hidden_files/ops/sync/staged-clean-harness/0017_check_set.py",
+"37f0fd2f29ec8647fcf77cc156f5b93d390167c0"
+],
+"kit/encode.py": [
+"/home/hatch/workspace/goals/section-zero-blender-film/hidden_files/ops/sync/staged-clean-harness/0018_encode.py",
+"e46607025083187ced852ff2720f3283f3edbcd7"
+],
+"kit/exits.py": [
+"/home/hatch/workspace/goals/section-zero-blender-film/hidden_files/ops/sync/staged-clean-harness/0019_exits.py",
+"2832690f608bb4c4e4e0d16144f84ba39b151584"
+],
+"kit/labels.py": [
+"/home/hatch/workspace/goals/section-zero-blender-film/hidden_files/ops/sync/staged-clean-harness/0020_labels.py",
+"cd167b75836d7333a0239e81da5cd86bd8b5085d"
+],
+"kit/motion.py": [
+"/home/hatch/workspace/goals/section-zero-blender-film/hidden_files/ops/sync/staged-clean-harness/0021_motion.py",
+"fd65c92d1b7aeebc0079527559b44bee0f2d9548"
+],
+"kit/origin_grid.py": [
+"/home/hatch/workspace/goals/section-zero-blender-film/hidden_files/ops/sync/staged-clean-harness/0022_origin_grid.py",
+"26e2d9108b2427ba72beb4e013f13db57c2c2410"
+],
+"kit/origins.py": [
+"/home/hatch/workspace/goals/section-zero-blender-film/hidden_files/ops/sync/staged-clean-harness/0023_origins.py",
+"d33934321217c9cd20b3275ddafd6e314eea4e67"
+],
+"kit/qa.py": [
+"/home/hatch/workspace/goals/section-zero-blender-film/hidden_files/ops/sync/staged-clean-harness/0024_qa.py",
+"d9a90ed305f5a2685892844abf1a6fd476f23974"
+],
+"kit/render_preset.py": [
+"/home/hatch/workspace/goals/section-zero-blender-film/hidden_files/ops/sync/staged-clean-harness/0025_render_preset.py",
+"cd6fae6bdf9929478df3a795613653fe001ba9f4"
+],
+"kit/retime_scene.py": [
+"/home/hatch/workspace/goals/section-zero-blender-film/hidden_files/ops/sync/staged-clean-harness/0026_retime_scene.py",
+"63e106bf609ae1698ef6311cc17a519e2229f890"
+],
+"kit/selftest.py": [
+"/home/hatch/workspace/goals/section-zero-blender-film/hidden_files/ops/sync/staged-clean-harness/0027_selftest.py",
+"0b32fdb20cc557ad4926dd999b411093626c23fa"
+],
+"kit/selftest_arrows.py": [
+"/home/hatch/workspace/goals/section-zero-blender-film/hidden_files/ops/sync/staged-clean-harness/0028_selftest_arrows.py",
+"dc1a72e65c65ffd9ce3f9b6e06a22438e28fda8e"
+],
+"kit/selftest_labels.py": [
+"/home/hatch/workspace/goals/section-zero-blender-film/hidden_files/ops/sync/staged-clean-harness/0029_selftest_labels.py",
+"afdef4fe9a9f7255e47b856baa19ac8d877fba07"
+],
+"kit/selftest_origin_grid.py": [
+"/home/hatch/workspace/goals/section-zero-blender-film/hidden_files/ops/sync/staged-clean-harness/0030_selftest_origin_grid.py",
+"a06ca39d158ca6f867b59baa02aaaa2cc66ba6e1"
+],
+"kit/selftest_overlap_stable.py": [
+"/home/hatch/workspace/goals/section-zero-blender-film/hidden_files/ops/sync/staged-clean-harness/0031_selftest_overlap_stable.py",
+"c3c303994fb273e15d8c47fbe880b4712de2a5b3"
+],
+"kit/style.py": [
+"/home/hatch/workspace/goals/section-zero-blender-film/hidden_files/ops/sync/staged-clean-harness/0032_style.py",
+"4187db57f1d17b30d59cf5caa2478a7cc5228012"
+],
+"kit/test_unit1_regression.json": [
+"/home/hatch/workspace/goals/section-zero-blender-film/hidden_files/ops/sync/staged-clean-harness/0033_test_unit1_regression.json",
+"054141f168211ad2f2ad4bf46aa6d24988a9411c"
+],
+"kit/test_unit1_regression.py": [
+"/home/hatch/workspace/goals/section-zero-blender-film/hidden_files/ops/sync/staged-clean-harness/0034_test_unit1_regression.py",
+"db72f17d42e1cc18de9250de837d785ed57f9eea"
+],
+"kit/timing.py": [
+"/home/hatch/workspace/goals/section-zero-blender-film/hidden_files/ops/sync/staged-clean-harness/0035_timing.py",
+"045c2b4256fcecca46ffbcf27c2876184bb40107"
+]
+}

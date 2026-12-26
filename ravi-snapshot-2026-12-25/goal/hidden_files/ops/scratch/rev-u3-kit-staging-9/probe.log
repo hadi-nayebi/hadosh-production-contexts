@@ -1,0 +1,9 @@
+PLANTED bad 29, missed none
+PLANTED good 8, false positives none
+FLAG flag_dict_get            clean (recorded limit)
+FLAG flag_obj_getattr         clean (recorded limit)
+FLAG flag_fstr_nested_spec    clean (recorded limit)
+DIRECT rev8-pct -> [(2, 'getattr check_arrow')]
+DIRECT rev8-fstr -> [(2, 'getattr check_arrow')]
+LIVE scan -> clean
+VERDICT-PROBE PASS

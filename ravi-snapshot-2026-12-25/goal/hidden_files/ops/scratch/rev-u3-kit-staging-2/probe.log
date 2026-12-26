@@ -1,0 +1,9 @@
+PASS open choice: shrink x0.612 declared passes
+PASS open choice: shrink-built head under thinner declaration fails
+PASS open choice: thinner x0.612 declared passes
+PASS open choice: thinner-built head under shrink declaration fails
+PASS undeclared x0.612 fails
+FAIL N1 kit draw_on entrance (dot->full, then constant world size) accepted or declarable: ['Head | canoe: animated scale channel with no world-overlap episode (per-frame camera sizing)', 'Head | canoe: world dims change f11 vs f10 (camera-derived size)']
+FAIL N2 static: Tether.A not parented to its pin fails
+FAIL N2 track: line start 0.3 u off the boat pin every frame fails
+5/8 PASS

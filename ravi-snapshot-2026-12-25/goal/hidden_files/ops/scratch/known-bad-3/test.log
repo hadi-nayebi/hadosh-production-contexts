@@ -1,0 +1,340 @@
+PASS shape ids unique
+PASS one generator per shape
+PASS every shape names examples
+PASS naive table covers every shape
+PASS strict passes fixture
+PASS missing_vs_empty: mutants generated n=249
+PASS missing_vs_empty: strict kills every mutant
+PASS declared_evidence_skipped: mutants generated n=13
+PASS declared_evidence_skipped: strict kills every mutant
+PASS duplicate_keep_last: mutants generated n=12
+PASS duplicate_keep_last: strict kills every mutant
+PASS bool_fraction_as_int: mutants generated n=62
+PASS bool_fraction_as_int: strict kills every mutant
+PASS nonfinite_value: mutants generated n=114
+PASS nonfinite_value: strict kills every mutant
+PASS one_side_only: mutants generated n=24
+PASS one_side_only: strict kills every mutant
+PASS proof_not_content_bound: mutants generated n=53
+PASS proof_not_content_bound: strict kills every mutant
+PASS enum_and_spelling: mutants generated n=108
+PASS enum_and_spelling: strict kills every mutant
+PASS set_equality_both_ways: mutants generated n=109
+PASS set_equality_both_ways: strict kills every mutant
+PASS identity_swap_count_preserving: mutants generated n=10
+PASS identity_swap_count_preserving: strict kills every mutant
+PASS boundary_and_span: mutants generated n=7
+PASS boundary_and_span: strict kills every mutant
+PASS malformed_mixed_entries: mutants generated n=34
+PASS malformed_mixed_entries: strict kills every mutant
+PASS timestamp_value: mutants generated n=12
+PASS timestamp_value: strict kills every mutant
+PASS matrix_improper: mutants generated n=12
+PASS matrix_improper: strict kills every mutant
+PASS tolerance_perturbation: mutants generated n=58
+PASS tolerance_perturbation: strict kills every mutant
+PASS wrong_container: mutants generated n=96
+PASS wrong_container: strict kills every mutant
+PASS extent_vs_origin: mutants generated n=8
+PASS extent_vs_origin: strict kills every mutant
+PASS base never mutated
+PASS assert_all_fail(strict) passes
+PASS missing_vs_empty: naive passes base
+PASS missing_vs_empty: labelled mutant survives naive hole lens deleted
+PASS declared_evidence_skipped: naive passes base
+PASS declared_evidence_skipped: labelled mutant survives naive hole evidence deleted
+PASS duplicate_keep_last: naive passes base
+PASS duplicate_keep_last: labelled mutant survives naive hole channels duplicate wrong-first
+PASS bool_fraction_as_int: naive passes base
+PASS bool_fraction_as_int: labelled mutant survives naive hole res.0 int -> True
+PASS nonfinite_value: naive passes base
+PASS nonfinite_value: labelled mutant survives naive hole lens -> nan
+PASS one_side_only: naive passes base
+PASS one_side_only: labelled mutant survives naive hole gen side deleted
+PASS proof_not_content_bound: naive passes base
+PASS proof_not_content_bound: labelled mutant survives naive hole data mutated
+PASS enum_and_spelling: naive passes base
+PASS enum_and_spelling: labelled mutant survives naive hole look string
+PASS set_equality_both_ways: naive passes base
+PASS set_equality_both_ways: labelled mutant survives naive hole extra entry invented
+PASS identity_swap_count_preserving: naive passes base
+PASS identity_swap_count_preserving: labelled mutant survives naive hole members entries 0/1 swapped
+PASS boundary_and_span: naive passes base
+PASS boundary_and_span: labelled mutant survives naive hole span start -1
+PASS malformed_mixed_entries: naive passes base
+PASS malformed_mixed_entries: labelled mutant survives naive hole reviews malformed entries appended
+PASS timestamp_value: naive passes base
+PASS timestamp_value: labelled mutant survives naive hole finished_at timestamp
+PASS matrix_improper: naive passes base
+PASS matrix_improper: labelled mutant survives naive hole shear
+PASS tolerance_perturbation: naive passes base
+PASS tolerance_perturbation: labelled mutant survives naive hole tolerance_value value x(1+0.0005)
+PASS wrong_container: naive passes base
+PASS wrong_container: labelled mutant survives naive hole groups entry 0 moved
+PASS extent_vs_origin: naive passes base
+PASS extent_vs_origin: labelled mutant survives naive hole extent.head_px
+PASS assert_all_fail(always-pass) raises
+PASS not-applicable shapes reported, not skipped
+PASS missing_vs_empty uncapped (>16 sites) 249
+PASS missing_vs_empty probed == sites, none unprobed
+PASS late field sites generated ['finished_at deleted', 'finished_at set None', 'finished_at set []', 'finished_at set {}', "finished_at set ''"]
+PASS labels unique within each shape (allow-by-label is exact)
+PASS hole-at-f19 check passes base
+PASS hole beyond old cap raises, naming f19 known-bad catalogue:
+missing_vs_empty: mutants PASS wrongly: f19 deleted; f19 set None; f19 set []; f19 set {}; f19 set ''
+PASS explicit cap reports unprobed sites by name ["f00 set ''", 'f01 deleted', 'f01 set None']
+PASS capped assert raises on unprobed sites known-bad catalogue:
+missing_vs_empty: mutants PASS wrongly: f00 deleted; f00 set None; f00 set []; f00 set {}
+missing_vs_empty: 96 of 100 sites UNPROBED (max_p
+PASS round-1 model passes hole-at-f19 (known-bad reproduced)
+PASS always-crashing check raises (base crash named) known-bad catalogue: check CRASHES on the base input (RuntimeError: boom) -- a crashing check kills no mutant by name
+PASS always-failing check raises (base must pass) known-bad catalogue: check FAILS the base input -- every mutant failing proves nothing until the reference passes
+PASS crash on a mutant raises by name, never a pass known-bad catalogue:
+missing_vs_empty: check CRASHED on mutants (a crash is a failure, never a pass): lens deleted [KeyError: 'lens']; lens set None [KeyError: 
+PASS round-1 model passes always-crashing (known-bad)
+PASS equivalent mutants survive a correct check [('missing_vs_empty', 'optional deleted'), ('missing_vs_empty', 'optional set None'), ('missing_vs_empty', 'optional set []'), ('missing_vs_empty', 'optional set {}'), ('missing_vs_empty', "optional set ''"), ('missing_vs_empty', 'note deleted'), ('missing_vs_empty', 'note set None'), ('missing_vs_empty', 'note set []'), ('missing_vs_empty', 'note set {}'), ('missing_vs_empty', "note set ''"), ('enum_and_spelling', "note string -> 'FOO'"), ('enum_and_spelling', "note string -> 'HI'"), ('enum_and_spelling', "note string -> ' hi '"), ('enum_and_spelling', "note string -> 'hi+x'"), ('enum_and_spelling', 'optional key renamed (typo)'), ('enum_and_spelling', 'note key renamed (typo)'), ('boundary_and_span', 'limit limit -1')]
+PASS allow_surviving by label+reason passes
+PASS allow_surviving without reason refused known-bad catalogue: allow_surviving missing_vs_empty|optional deleted has no reason -- an equivalent mutant is allowed by name + reason, never bare
+PASS stale allow_surviving (no such site) refused known-bad catalogue:
+missing_vs_empty: stale allow_surviving 'nope deleted' -- no generator site with that label for this input (reason given: stale)
+PASS stale allow_surviving (mutant killed) refused known-bad catalogue:
+missing_vs_empty: stale allow_surviving 'required deleted' -- the mutant was killed (or crashed); remove the allow
+PASS stale allow_not_applicable refused known-bad catalogue:
+missing_vs_empty: stale allow_not_applicable -- the shape generated 249 mutants for this input
+PASS unknown shape refused by name known-bad catalogue: unknown shape 'nope' (known: missing_vs_empty, declared_evidence_skipped, duplicate_keep_last, bool_fraction_as_int, nonfinite_value, one_s
+PASS root list: set_equality_both_ways generates mutants
+PASS root list: malformed_mixed_entries generates mutants
+PASS root list: duplicate_keep_last generates mutants
+PASS root list: identity_swap_count_preserving generates mutants
+PASS root list: one_side_only generates mutants
+PASS expected/actual both sides generated ['expected side deleted', 'expected.lens side value wrong', 'actual side deleted', 'actual.lens side value wrong']
+PASS one-side (expected-only) check caught on actual known-bad catalogue:
+one_side_only: mutants PASS wrongly: actual side deleted; actual.lens side value wrong
+one_side_only: check CRASHED on mutants (a crash is 
+PASS verdict_class spellings
+PASS _verdict_time refuses 'garbage' by name known-bad catalogue: job REV-X finished_at='garbage' does not parse as a timestamp
+PASS _verdict_time refuses -1 by name known-bad catalogue: job REV-X finished_at=-1 is not a finite positive epoch
+PASS _verdict_time refuses 0 by name known-bad catalogue: job REV-X finished_at=0 is not a finite positive epoch
+PASS _verdict_time refuses inf by name known-bad catalogue: job REV-X finished_at=inf is not a finite positive epoch
+PASS _verdict_time refuses nan by name known-bad catalogue: job REV-X finished_at=nan is not a finite positive epoch
+PASS _verdict_time refuses True by name known-bad catalogue: job REV-X finished_at=True is not a timestamp
+PASS _verdict_time refuses [1] by name known-bad catalogue: job REV-X finished_at=[1] is not a timestamp
+PASS _verdict_time garbage first field, no fall-through known-bad catalogue: job REV-X finished_at='garbage' does not parse as a timestamp
+PASS _verdict_time absent fields = None (unwindowed, named)
+PASS coverage counts every spelling in window ['A', 'B', 'C', 'E']
+PASS coverage names mixed-without-per-target + unknown spelling ["REV-F: mixed summary 'mixed: 1 shortcut' without per-target verdicts for F", "REV-H: unknown verdict spelling 'banana' for H"]
+PASS coverage names orphan copy + unwindowed {'targets': ['A', 'B', 'C', 'E'], 'unwindowed': ['I'], 'orphans': ['G'], 'problems': ["REV-F: mixed summary 'mixed: 1 shortcut' without per-target verdicts for F", "REV-H: unknown verdict spelling 'banana' for H"]}
+PASS coverage names malformed reviews + summary disagreement ['REV-J: malformed reviews entries [42]', 'REV-J: malformed reviews entries [42]', "REV-K: summary 'right way' disagrees with per-target verdicts for K (that is a mixed review)"]
+PASS max_per_shape=0 refused known-bad catalogue: max_per_shape must be a positive int or None, got 0
+PASS max_per_shape=-1 refused known-bad catalogue: max_per_shape must be a positive int or None, got -1
+PASS max_per_shape=True refused known-bad catalogue: max_per_shape must be a positive int or None, got True
+PASS max_per_shape='4' refused known-bad catalogue: max_per_shape must be a positive int or None, got '4'
+PASS max_per_shape=2.5 refused known-bad catalogue: max_per_shape must be a positive int or None, got 2.5
+PASS dotted vs nested labels distinct ["'a.b' deleted", "'a.b' set None", "'a.b' set []", "'a.b' set {}", "'a.b' set ''", 'a deleted', 'a set None', 'a set []', 'a set {}', "a set ''", 'a.b set None', 'a.b set []', 'a.b set {}', "a.b set ''"]
+PASS one allow cannot cover the second same-spelling mutant known-bad catalogue:
+missing_vs_empty: mutants PASS wrongly: 'a.b' deleted; 'a.b' set []; 'a.b' set {}; 'a.b' set ''; a deleted; a set None; a set []; a set {};
+PASS labels unique: fixture 0 missing_vs_empty []
+PASS labels unique: fixture 0 declared_evidence_skipped []
+PASS labels unique: fixture 0 duplicate_keep_last []
+PASS labels unique: fixture 0 bool_fraction_as_int []
+PASS labels unique: fixture 0 nonfinite_value []
+PASS labels unique: fixture 0 one_side_only []
+PASS labels unique: fixture 0 proof_not_content_bound []
+PASS labels unique: fixture 0 enum_and_spelling []
+PASS labels unique: fixture 0 set_equality_both_ways []
+PASS labels unique: fixture 0 identity_swap_count_preserving []
+PASS labels unique: fixture 0 boundary_and_span []
+PASS labels unique: fixture 0 malformed_mixed_entries []
+PASS labels unique: fixture 0 timestamp_value []
+PASS labels unique: fixture 0 matrix_improper []
+PASS labels unique: fixture 0 tolerance_perturbation []
+PASS labels unique: fixture 0 wrong_container []
+PASS labels unique: fixture 0 extent_vs_origin []
+PASS labels unique: fixture 1 missing_vs_empty []
+PASS labels unique: fixture 1 declared_evidence_skipped []
+PASS labels unique: fixture 1 duplicate_keep_last []
+PASS labels unique: fixture 1 bool_fraction_as_int []
+PASS labels unique: fixture 1 nonfinite_value []
+PASS labels unique: fixture 1 one_side_only []
+PASS labels unique: fixture 1 proof_not_content_bound []
+PASS labels unique: fixture 1 enum_and_spelling []
+PASS labels unique: fixture 1 set_equality_both_ways []
+PASS labels unique: fixture 1 identity_swap_count_preserving []
+PASS labels unique: fixture 1 boundary_and_span []
+PASS labels unique: fixture 1 malformed_mixed_entries []
+PASS labels unique: fixture 1 timestamp_value []
+PASS labels unique: fixture 1 matrix_improper []
+PASS labels unique: fixture 1 tolerance_perturbation []
+PASS labels unique: fixture 1 wrong_container []
+PASS labels unique: fixture 1 extent_vs_origin []
+PASS labels unique: fixture 2 missing_vs_empty []
+PASS labels unique: fixture 2 declared_evidence_skipped []
+PASS labels unique: fixture 2 duplicate_keep_last []
+PASS labels unique: fixture 2 bool_fraction_as_int []
+PASS labels unique: fixture 2 nonfinite_value []
+PASS labels unique: fixture 2 one_side_only []
+PASS labels unique: fixture 2 proof_not_content_bound []
+PASS labels unique: fixture 2 enum_and_spelling []
+PASS labels unique: fixture 2 set_equality_both_ways []
+PASS labels unique: fixture 2 identity_swap_count_preserving []
+PASS labels unique: fixture 2 boundary_and_span []
+PASS labels unique: fixture 2 malformed_mixed_entries []
+PASS labels unique: fixture 2 timestamp_value []
+PASS labels unique: fixture 2 matrix_improper []
+PASS labels unique: fixture 2 tolerance_perturbation []
+PASS labels unique: fixture 2 wrong_container []
+PASS labels unique: fixture 2 extent_vs_origin []
+PASS labels unique: fixture 3 missing_vs_empty []
+PASS labels unique: fixture 3 declared_evidence_skipped []
+PASS labels unique: fixture 3 duplicate_keep_last []
+PASS labels unique: fixture 3 bool_fraction_as_int []
+PASS labels unique: fixture 3 nonfinite_value []
+PASS labels unique: fixture 3 one_side_only []
+PASS labels unique: fixture 3 proof_not_content_bound []
+PASS labels unique: fixture 3 enum_and_spelling []
+PASS labels unique: fixture 3 set_equality_both_ways []
+PASS labels unique: fixture 3 identity_swap_count_preserving []
+PASS labels unique: fixture 3 boundary_and_span []
+PASS labels unique: fixture 3 malformed_mixed_entries []
+PASS labels unique: fixture 3 timestamp_value []
+PASS labels unique: fixture 3 matrix_improper []
+PASS labels unique: fixture 3 tolerance_perturbation []
+PASS labels unique: fixture 3 wrong_container []
+PASS labels unique: fixture 3 extent_vs_origin []
+PASS labels unique: fixture 4 missing_vs_empty []
+PASS labels unique: fixture 4 declared_evidence_skipped []
+PASS labels unique: fixture 4 duplicate_keep_last []
+PASS labels unique: fixture 4 bool_fraction_as_int []
+PASS labels unique: fixture 4 nonfinite_value []
+PASS labels unique: fixture 4 one_side_only []
+PASS labels unique: fixture 4 proof_not_content_bound []
+PASS labels unique: fixture 4 enum_and_spelling []
+PASS labels unique: fixture 4 set_equality_both_ways []
+PASS labels unique: fixture 4 identity_swap_count_preserving []
+PASS labels unique: fixture 4 boundary_and_span []
+PASS labels unique: fixture 4 malformed_mixed_entries []
+PASS labels unique: fixture 4 timestamp_value []
+PASS labels unique: fixture 4 matrix_improper []
+PASS labels unique: fixture 4 tolerance_perturbation []
+PASS labels unique: fixture 4 wrong_container []
+PASS labels unique: fixture 4 extent_vs_origin []
+PASS labels unique: fixture 5 missing_vs_empty []
+PASS labels unique: fixture 5 declared_evidence_skipped []
+PASS labels unique: fixture 5 duplicate_keep_last []
+PASS labels unique: fixture 5 bool_fraction_as_int []
+PASS labels unique: fixture 5 nonfinite_value []
+PASS labels unique: fixture 5 one_side_only []
+PASS labels unique: fixture 5 proof_not_content_bound []
+PASS labels unique: fixture 5 enum_and_spelling []
+PASS labels unique: fixture 5 set_equality_both_ways []
+PASS labels unique: fixture 5 identity_swap_count_preserving []
+PASS labels unique: fixture 5 boundary_and_span []
+PASS labels unique: fixture 5 malformed_mixed_entries []
+PASS labels unique: fixture 5 timestamp_value []
+PASS labels unique: fixture 5 matrix_improper []
+PASS labels unique: fixture 5 tolerance_perturbation []
+PASS labels unique: fixture 5 wrong_container []
+PASS labels unique: fixture 5 extent_vs_origin []
+PASS labels unique: fixture 6 missing_vs_empty []
+PASS labels unique: fixture 6 declared_evidence_skipped []
+PASS labels unique: fixture 6 duplicate_keep_last []
+PASS labels unique: fixture 6 bool_fraction_as_int []
+PASS labels unique: fixture 6 nonfinite_value []
+PASS labels unique: fixture 6 one_side_only []
+PASS labels unique: fixture 6 proof_not_content_bound []
+PASS labels unique: fixture 6 enum_and_spelling []
+PASS labels unique: fixture 6 set_equality_both_ways []
+PASS labels unique: fixture 6 identity_swap_count_preserving []
+PASS labels unique: fixture 6 boundary_and_span []
+PASS labels unique: fixture 6 malformed_mixed_entries []
+PASS labels unique: fixture 6 timestamp_value []
+PASS labels unique: fixture 6 matrix_improper []
+PASS labels unique: fixture 6 tolerance_perturbation []
+PASS labels unique: fixture 6 wrong_container []
+PASS labels unique: fixture 6 extent_vs_origin []
+PASS allow_surviving=123 refused by name known-bad catalogue: allow_surviving must be a dict or a list of (shape, label, reason) entries, got 123
+PASS allow_surviving=0 refused by name known-bad catalogue: allow_surviving must be a dict or a list of (shape, label, reason) entries, got 0
+PASS allow_surviving=False refused by name known-bad catalogue: allow_surviving must be a dict or a list of (shape, label, reason) entries, got False
+PASS allow_surviving='' refused by name known-bad catalogue: allow_surviving must be a dict or a list of (shape, label, reason) entries, got ''
+PASS allow_surviving=b'x' refused by name known-bad catalogue: allow_surviving must be a dict or a list of (shape, label, reason) entries, got b'x'
+PASS allow_surviving='missing_vs_empty|a deleted' refused by name known-bad catalogue: allow_surviving must be a dict or a list of (shape, label, reason) entries, got 'missing_vs_empty|a deleted'
+PASS allow_surviving=[123] refused by name known-bad catalogue: allow_surviving entry 123 is not (shape, label, reason)
+PASS allow_surviving=[(['s'], 'l', 'r')] refused by name known-bad catalogue: allow_surviving names unknown shape ['s']
+PASS allow_surviving=[('missing_vs_empty', 123, 'r')] refused by name known-bad catalogue: allow_surviving for missing_vs_empty has no label
+PASS allow_surviving=[('missing_vs_empty', 'l', 123)] refused by name known-bad catalogue: allow_surviving missing_vs_empty|l has no reason -- an equivalent mutant is allowed by name + reason, never bare
+PASS allow_surviving=[('missing_vs_empty', 'l')] refused by name known-bad catalogue: allow_surviving entry ('missing_vs_empty', 'l') is not (shape, label, reason)
+PASS allow_surviving=[{'shape': 'missing_vs_empty', 'label': 'l'}] refused by name known-bad catalogue: allow_surviving entry {'shape': 'missing_vs_empty', 'label': 'l'} must carry exactly shape/label/reason
+PASS allow_surviving=[{'shape': 'missing_vs_empty', 'label': 'l', 'reason': 'r', 'extra': 1}] refused by name known-bad catalogue: allow_surviving entry {'shape': 'missing_vs_empty', 'label': 'l', 'reason': 'r', 'extra': 1} must carry exactly shape/l
+PASS allow_surviving={'missing_vs_empty': 'r'} refused by name known-bad catalogue: allow_surviving key 'missing_vs_empty' is not (shape, label) or 'shape|label'
+PASS allow_surviving={(123, 'l'): 'r'} refused by name known-bad catalogue: allow_surviving names unknown shape 123
+PASS allow_surviving={('missing_vs_empty', 'l', 'x'): 'r'} refused by name known-bad catalogue: allow_surviving key ('missing_vs_empty', 'l', 'x') is not (shape, label) or 'shape|label'
+PASS allow_unprobed=123 refused by name known-bad catalogue: allow_unprobed must be a shape id or a list of shape ids, got 123
+PASS allow_unprobed=0 refused by name known-bad catalogue: allow_unprobed must be a shape id or a list of shape ids, got 0
+PASS allow_unprobed=False refused by name known-bad catalogue: allow_unprobed must be a shape id or a list of shape ids, got False
+PASS allow_unprobed=b'x' refused by name known-bad catalogue: allow_unprobed must be a shape id or a list of shape ids, got b'x'
+PASS allow_unprobed={'missing_vs_empty': 1} refused by name known-bad catalogue: allow_unprobed must be a shape id or a list of shape ids, got {'missing_vs_empty': 1}
+PASS allow_unprobed=[123] refused by name known-bad catalogue: allow_unprobed entry 123 is not a shape id
+PASS allow_unprobed=[None] refused by name known-bad catalogue: allow_unprobed entry None is not a shape id
+PASS allow_unprobed=[['missing_vs_empty']] refused by name known-bad catalogue: allow_unprobed entry ['missing_vs_empty'] is not a shape id
+PASS allow_unprobed=['missing_vs_empty', 'missing_vs_empty'] refused by name known-bad catalogue: allow_unprobed names shape missing_vs_empty twice
+PASS allow_not_applicable=123 refused by name known-bad catalogue: allow_not_applicable must be a shape id or a list of shape ids, got 123
+PASS allow_not_applicable=0 refused by name known-bad catalogue: allow_not_applicable must be a shape id or a list of shape ids, got 0
+PASS allow_not_applicable=False refused by name known-bad catalogue: allow_not_applicable must be a shape id or a list of shape ids, got False
+PASS allow_not_applicable=b'x' refused by name known-bad catalogue: allow_not_applicable must be a shape id or a list of shape ids, got b'x'
+PASS allow_not_applicable={'missing_vs_empty': 1} refused by name known-bad catalogue: allow_not_applicable must be a shape id or a list of shape ids, got {'missing_vs_empty': 1}
+PASS allow_not_applicable=[123] refused by name known-bad catalogue: allow_not_applicable entry 123 is not a shape id
+PASS allow_not_applicable=[None] refused by name known-bad catalogue: allow_not_applicable entry None is not a shape id
+PASS allow_not_applicable=[['missing_vs_empty']] refused by name known-bad catalogue: allow_not_applicable entry ['missing_vs_empty'] is not a shape id
+PASS allow_not_applicable=['missing_vs_empty', 'missing_vs_empty'] refused by name known-bad catalogue: allow_not_applicable names shape missing_vs_empty twice
+PASS shapes=123 refused by name known-bad catalogue: shapes must be a shape id or a list of shape ids, got 123
+PASS shapes=0 refused by name known-bad catalogue: shapes must be a shape id or a list of shape ids, got 0
+PASS shapes={'missing_vs_empty': 1} refused by name known-bad catalogue: shapes must be a shape id or a list of shape ids, got {'missing_vs_empty': 1}
+PASS shapes=[123] refused by name known-bad catalogue: unknown shape 123 (known: missing_vs_empty, declared_evidence_skipped, duplicate_keep_last, bool_fraction_as_int, nonfi
+PASS shapes=[['x']] refused by name known-bad catalogue: unknown shape ['x'] (known: missing_vs_empty, declared_evidence_skipped, duplicate_keep_last, bool_fraction_as_int, non
+PASS shapes=['missing_vs_empty', 'missing_vs_empty'] refused by name known-bad catalogue: shape missing_vs_empty named twice
+PASS shapes=[] refused by name known-bad catalogue: no shapes named -- an empty probe proves nothing
+PASS allow spellings accepted (empty containers)
+PASS mutants independent of siblings: missing_vs_empty
+PASS mutants independent of base: missing_vs_empty
+PASS mutants independent of siblings: declared_evidence_skipped
+PASS mutants independent of base: declared_evidence_skipped
+PASS mutants independent of siblings: duplicate_keep_last
+PASS mutants independent of base: duplicate_keep_last
+PASS mutants independent of siblings: bool_fraction_as_int
+PASS mutants independent of base: bool_fraction_as_int
+PASS mutants independent of siblings: nonfinite_value
+PASS mutants independent of base: nonfinite_value
+PASS mutants independent of siblings: one_side_only
+PASS mutants independent of base: one_side_only
+PASS mutants independent of siblings: proof_not_content_bound
+PASS mutants independent of base: proof_not_content_bound
+PASS mutants independent of siblings: enum_and_spelling
+PASS mutants independent of base: enum_and_spelling
+PASS mutants independent of siblings: set_equality_both_ways
+PASS mutants independent of base: set_equality_both_ways
+PASS mutants independent of siblings: identity_swap_count_preserving
+PASS mutants independent of base: identity_swap_count_preserving
+PASS mutants independent of siblings: boundary_and_span
+PASS mutants independent of base: boundary_and_span
+PASS mutants independent of siblings: malformed_mixed_entries
+PASS mutants independent of base: malformed_mixed_entries
+PASS mutants independent of siblings: timestamp_value
+PASS mutants independent of base: timestamp_value
+PASS mutants independent of siblings: matrix_improper
+PASS mutants independent of base: matrix_improper
+PASS mutants independent of siblings: tolerance_perturbation
+PASS mutants independent of base: tolerance_perturbation
+PASS mutants independent of siblings: wrong_container
+PASS mutants independent of base: wrong_container
+PASS mutants independent of siblings: extent_vs_origin
+PASS mutants independent of base: extent_vs_origin
+PASS duplicate mutant cannot corrupt base entry {'channels': [{'name': 'a', 'value': 1}]}
+PASS live verdict enumeration has no problems (every spelling classified, every timestamp valid)
+PASS shortcut targets in window found 44
+PASS every in-window shortcut verdict mapped or listed unmapped
+PASS no stale map keys
+PASS map values are catalogue shapes
+PASS unmapped carry reasons
+PASS unwindowed shortcut verdicts named
+PASS orphan verdict copies named (count reported, not dropped) 49 orphans
+ALL PASS

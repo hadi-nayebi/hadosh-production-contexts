@@ -1,0 +1,71 @@
+{
+ "scratch": "scratch/strip-counter/dashboard.png",
+ "faults": [],
+ "method": {
+  "line": "Method: 89 right way \u00b7 38 shortcut/wrong \u00b7 0 unsure \u00b7 3 not reviewed (of 130 finished builds) \u00b7 redo 44 open, 19 done",
+  "right": 89,
+  "shortcut": 38,
+  "unsure": 0,
+  "not_reviewed": 3,
+  "redo_open": 44,
+  "redo_done": 19,
+  "shortcut_jobs": [
+   "J07",
+   "J10",
+   "J46",
+   "J47",
+   "J57",
+   "J57b",
+   "J57c",
+   "J65",
+   "A01",
+   "A02",
+   "A03",
+   "A04",
+   "A05",
+   "A06",
+   "A07",
+   "B6",
+   "B9",
+   "B10",
+   "C2",
+   "C3",
+   "B13",
+   "B11r",
+   "U6-finish",
+   "U5-grid",
+   "U6-final",
+   "U6-point",
+   "U5-own",
+   "U6-close",
+   "U5-W1",
+   "U6-land",
+   "U6-land2",
+   "U5-land",
+   "FA-J6",
+   "FA-J12",
+   "FA-J15",
+   "FA-J16",
+   "FA-J20",
+   "FA-J30"
+  ],
+  "no_redo": []
+ },
+ "diagnosis": [
+  {
+   "sev": 2,
+   "problem": "WIP 17 open in-focus jobs, over the cap of 6.",
+   "change": "DO NOW: Ravi stop launching new jobs and finish open ones. Done when open in-focus jobs are 6 or fewer."
+  },
+  {
+   "sev": 2,
+   "problem": "Drift WIP: 16 started in-focus jobs (running+code-done+waiting for Blender) > cap 6",
+   "change": "DO NOW: Ravi launch nothing new and finish started in-focus jobs. Done when started in-focus jobs are at or under the cap."
+  },
+  {
+   "sev": 2,
+   "problem": "Drift LEDGER: 1 open asks whose jobs are all finished: rows 140",
+   "change": "DO NOW: Ravi recheck those ledger rows: mark done with delivery evidence, or register the missing job. Done when no open row has only finished jobs."
+  }
+ ]
+}

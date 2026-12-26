@@ -1,0 +1,17 @@
+baseline settled: CHOSEN frame=11 n=1 cam_still=True counts_max=1 cam_all_still=True
+all-moving labels: REFUSED U9-C1 frames 1-20: best settled count is 0 (every label/line fading or moving); refusing to choose a still on empty evidence
+all-fading labels: REFUSED U9-C1 frames 1-20: best settled count is 0 (every label/line fading or moving); refusing to choose a still on empty evidence
+no camera keys: REFUSED dump has no camera key in its objects (camera_key_exact=None, camera_key=None): camera unknown, refusing to claim camera still
+exact missing, key valid: REFUSED dump has no camera key in its objects (camera_key_exact='Nope', camera_key='Cam'): camera unknown, refusing to claim camera still
+exact FONT, key valid: REFUSED dump camera key 'A' is a 'FONT' object, not CAMERA: camera unknown, refusing to claim camera still
+exact empty, key valid: CHOSEN frame=11 n=1 cam_still=True counts_max=1 cam_all_still=True
+camera_key is list: REFUSED dump has no camera key in its objects (camera_key_exact=None, camera_key=['Cam']): camera unknown, refusing to claim camera still
+types lacks Cam: REFUSED dump camera key 'Cam' is a None object, not CAMERA: camera unknown, refusing to claim camera still
+camera matrix NaN: CHOSEN frame=11 n=1 cam_still=True counts_max=1 cam_all_still=True
+camera matrix inf x: CHOSEN frame=11 n=1 cam_still=True counts_max=1 cam_all_still=True
+camera matrix all zero: CHOSEN frame=11 n=1 cam_still=True counts_max=1 cam_all_still=True
+camera moving (control): CHOSEN frame=11 n=1 cam_still=False counts_max=1 cam_all_still=False
+U2-C1 (402, 114, True)
+U2-C2 (1015, 106, True)
+U2-C3 (1852, 108, True)
+U2-C4 (2227, 118, True)

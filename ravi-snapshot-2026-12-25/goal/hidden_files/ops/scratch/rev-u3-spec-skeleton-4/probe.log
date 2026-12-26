@@ -1,0 +1,29 @@
+check signature: ('spec', 'u2_files', 'manifest')
+OK   control (live) | no problems
+OK   takes removed (required positional) | consumer read site sound.json:mix.takes missing: neither pinned nor TODO_DUMP (builder dereferences it)
+OK   frames removed | consumer read site sound.json:mix.frames missing: neither pinned nor TODO_DUMP (builder dereferences it)
+OK   score removed | consumer read site sound.json:mix.score missing: neither pinned nor TODO_DUMP (builder dereferences it)
+OK   shutter twice | path literal sound.json:mix.shutter[1][0] = /home/hatch/workspace/projects/section-zero-blender/clean-music/units/shutter-x0346.wav has no r
+OK   shutter empty | consumed literal sound.json:mix.shutter = '[]' is not pinned (CONSUMED-PINS.json)
+OK   score_offset 1600 | consumed literal sound.json:mix.score_offset = '1600', pinned 0 (u3: clean-music/PLAN.md Files: u3-clean-bed.wav is Unit 3's own continuous 
+OK   score_offset removed (default 0 equals pin) | pin sound.json:mix.score_offset no longer a consumed literal (stale pin or field turned into something else)
+OK   end_fade TODO replaced by guess 10 | consumed literal sound.json:mix.end_fade = '10' is not pinned (CONSUMED-PINS.json)
+OK   gain TODO replaced by 0.5 | consumed literal sound.json:mix.gain = '0.5' is not pinned (CONSUMED-PINS.json)
+OK   gain_env None present | sound.json:mix.gain_env present but build_unit_audio's gain_env is declared absent: u3-clean-bed.wav already has its ducking curve built in 
+OK   Pauses (case) present | sound.json:mix.Pauses is not a kit/audio.build_unit_audio input (mapped ['end_fade', 'frames', 'gain', 'score', 'score_offset', 'shutter', '
+OK   pauses as string "[]" | sound.json:mix.pauses = '[]' must be [] (declared empty: takes come from the v6 dump, already retimed (v6 is the post-retime render, clean-m
+OK   effects key (param name) alongside shutter | sound.json:mix.effects[0][0] path x.wav does not exist
+OK   mix not dict | consumer expects a container at sound.json:mix, spec has '[]'
+OK   takes pre-retime strips.json path literal | consumed literal sound.json:mix.takes = '/home/hatch/workspace/projects/section-z' is not pinned (CONSUMED-PINS.json)
+OK   signature gains kwargs | ["kit/audio.build_unit_audio parameter 'kwargs' has no disposition in consumers.AUDIO_DISPOSITION (map it, or declare it empty/absent/output with a reason)"]
+OK   signature gains duck | ["kit/audio.build_unit_audio parameter 'duck' has no disposition in consumers.AUDIO_DISPOSITION (map it, or declare it empty/absent/output with a reason)"]
+signature ['score_wav', 'takes', 'frames', 'out_wav', 'pauses', 'score_offset', 'gain', 'gain_env', 'env_unit', 'effects', 'end_fade']
+16 / 16
+FULL-CHECK live []
+OK   full: shutter twice ["TODO_DUMP markers differ from manifest: missing [], extra [('sound.json.mix.shutter[1][1]', 'effects sample offset for the B033 photo flash in the v6 dump: (flash start f", 'path literal sound.json:mix.shutter[1][0] = /home/hatch/workspace/projects/section-zero-blender/clean-music/units/shutter-x0346.wav has no recorded source (pin or PATH_SO', 'sound.json.mix.shutter must be exactly one [wav, sample_offset] effect']
+OK   full: effects key with real shutter path added ["TODO_DUMP markers differ from manifest: missing [], extra [('sound.json.mix.effects[0][1]', 'effects sample offset for the B033 photo flash in the v6 dump: (flash start f", 'path literal sound.json:mix.effects[0][0] = /home/hatch/workspace/projects/section-zero-blender/clean-music/units/shutter-x0346.wav has no recorded source (pin or PATH_SO', "sound.json:mix.effects is not a kit/audio.build_unit_audio input (mapped ['end_fade', 'frames', 'gain', 'score', 'score_offset', 'shutter', 'takes'], doc ['kit', 'proof']"]
+OK   full: shutter renamed to effects ["TODO_DUMP markers differ from manifest: missing [('sound.json.mix.shutter[0][1]', 'effects sample offset for the B033 photo flash in the v6 dump: (flash start frame - 1) ", 'path literal sound.json:mix.effects[0][0] = /home/hatch/workspace/projects/section-zero-blender/clean-music/units/shutter-x0346.wav has no recorded source (pin or PATH_SO', 'PATH_SOURCES sound.json:mix.shutter[0][0] names no path literal in the spec (stale or field changed)']
+OK   full: takes removed ['TODO_DUMP markers differ from manifest: missing [(\'sound.json.mix.takes\', "unit1-final/work/snd/03/strips.json is PRE-retime (score to 4146); take starts from the v6 dump', 'sound.json.mix.takes missing', 'consumer read site sound.json:mix.takes missing: neither pinned nor TODO_DUMP (builder dereferences it)']
+OK   full: pauses missing ['sound.json:mix.pauses missing: declare it [] (takes come from the v6 dump, already retimed (v6 is the post-retime render, clean-music/lo)']
+OK   full: pauses plan map ["sound.json:mix.pauses = '[[575, 13]]' must be [] (declared empty: takes come from the v6 dump, already retimed (v6 is the post-retime render, clean-music/lo)"]
+OK   full: gain_env [] ["sound.json:mix.gain_env present but build_unit_audio's gain_env is declared absent: u3-clean-bed.wav already has its ducking curve built in (clean-music/PLAN.md, build_un"]

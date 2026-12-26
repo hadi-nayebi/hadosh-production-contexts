@@ -1,0 +1,658 @@
+#!/usr/bin/env python3
+"""Locked, atomic access to the job register jobs.json (JOBS-LOCK, Dec 24 2026).
+
+Why: two workers saved jobs.json at the same moment (23:49) and corrupted it.
+Method: POSIX advisory lock (fcntl.flock) on a sidecar lock file serialises
+read-modify-write; the write goes to a temp file in the same directory, is
+fsync'd, then os.replace()s the original (atomic rename on POSIX), so readers
+never see a half-written file. Standard pattern: Python docs fcntl.flock,
+os.replace ("the renaming will be an atomic operation (POSIX requirement)").
+
+Python:
+    import jobsdb
+    jobsdb.update(lambda d: ...mutate d in place or return new d...)
+    d = jobsdb.read()            # shared lock, consistent snapshot
+CLI:
+    python3 jobsdb.py set JOB key=value [key=value ...]   (value parsed as JSON if it parses, else string)
+    python3 jobsdb.py add-json FILE   (FILE: one job dict, a list of jobs, or {"jobs":[...],"requests":[...]};
+                                      an existing id is updated (merged), a new id appended)
+    python3 jobsdb.py check
+"""
+import fcntl, json, os, sys, tempfile, time
+
+OPS = os.path.dirname(os.path.abspath(__file__))
+PATH = os.environ.get("JOBSDB_PATH", os.path.join(OPS, "jobs.json"))
+LOCK_WAIT = float(os.environ.get("JOBSDB_LOCK_WAIT", "30"))
+
+
+class LockTimeout(RuntimeError):
+    pass
+
+
+def _lock(path, exclusive):
+    fd = os.open(path + ".lock", os.O_RDWR | os.O_CREAT, 0o660)
+    mode = (fcntl.LOCK_EX if exclusive else fcntl.LOCK_SH) | fcntl.LOCK_NB
+    deadline = time.monotonic() + LOCK_WAIT
+    while True:  # bounded: gives up at LOCK_WAIT seconds
+        try:
+            fcntl.flock(fd, mode)
+            return fd
+        except BlockingIOError:
+            if time.monotonic() >= deadline:
+                os.close(fd)
+                raise LockTimeout(f"jobsdb: lock on {path}.lock not acquired in {LOCK_WAIT:.0f} s")
+            time.sleep(0.05)
+
+
+def _unlock(fd):
+    fcntl.flock(fd, fcntl.LOCK_UN)
+    os.close(fd)
+
+
+# Fixed status vocabulary (AUDIT-FIXES-1, Dec 25 2026, audit item B3/#9).
+# scheduled = waits only on dependencies, inside focus; held = out of focus or
+# waiting its unit's turn (reason in `hold`); running = live worker or
+# worker "ravi-slot" + log; code-done = built, awaiting right-way review;
+# done = finished and (for build jobs) reviewed right way; superseded = replaced.
+STATUSES = ("scheduled", "held", "running", "code-done", "done", "superseded",
+            "waiting_blender_admission")
+# Fixed type / admission_role vocabulary (SYS-VOCAB-CLOSE, Dec 25 2026,
+# rescope of REV-SYS-CI-GREEN-U3-3): three rounds of test_drift spelling
+# lists kept missing the next free-text word ('draft' typed on a gate id,
+# admission_role 'film-gate' / 'film_gate_maybe' counted as film proof by
+# a loosened classifier). Closing the vocabulary here, at the write edge,
+# makes the test enumeration complete over every value the register can
+# hold. Exact spellings only: no case/space/separator variants, no lists.
+# A job with no `type` key at all stays valid (history/fixtures; a
+# typeless gate-shaped id classifies as neither in drift_check, so it is
+# not a proof hole) -- but a present type must be one of these, and a
+# present admission_role (None included) must be render or film_gate.
+TYPES = ("build", "ops", "research", "publish", "review", "research+build")
+ADMISSION_ROLES = ("render", "film_gate")
+SKILL_ROOT = "~/workspace/custom-skills/"
+
+
+TIME_FIELDS = ("started_at", "finished_at", "started", "finished", "queued_at", "closed_at",
+               "created_at", "created", "registered_at", "slot_acquired")
+
+
+def norm_time(v):
+    """One timestamp form on write (REV-ROLES defect 3): ISO 8601 with seconds and
+    the America/New_York offset, e.g. 2026-12-25T01:45:00-05:00. Accepts every
+    shape the register held (fractional seconds, Z, +00:00, ' EST', space
+    separator, naive = EST). Unparseable values are returned unchanged."""
+    import datetime as _dt, re as _re
+    from zoneinfo import ZoneInfo
+    tz = ZoneInfo("America/New_York")
+    if not isinstance(v, str) or not v.strip():
+        return v
+    s = v.strip()
+    if s.endswith((" EST", " EDT")):
+        s = s[:-4]
+    try:
+        x = _dt.datetime.fromisoformat(s.replace("Z", "+00:00"))
+    except ValueError:
+        return v
+    if x.tzinfo is None:
+        x = x.replace(tzinfo=tz)
+    return x.astimezone(tz).replace(microsecond=0).isoformat()
+
+
+def normalize(d):
+    """Map legacy status spellings and relative skill paths on every write.
+    'held: <reason>' -> held + hold=<reason>; 'applied' -> code-done (or done
+    when a right-way verdict is recorded); 'custom-skills/x' -> full path."""
+    for j in d.get("jobs", []):
+        st = j.get("status")
+        if isinstance(st, str) and st.startswith("held:"):
+            j.setdefault("prev_status", st)
+            j["status"] = "held"
+            j.setdefault("hold", st.split(":", 1)[1].strip())
+        elif st == "applied":
+            j.setdefault("prev_status", st)
+            v = str(j.get("method_verdict") or "").lower()
+            j["status"] = "done" if v.startswith("right") else "code-done"
+        sk = j.get("skills")
+        if isinstance(sk, str):
+            sk = [x.strip() for x in sk.split(",") if x.strip()]
+        if isinstance(sk, list):
+            out = []
+            for x in sk:
+                x = str(x)
+                if x.startswith("custom-skills/"):
+                    x = "~/workspace/" + x
+                elif x.startswith("/home/hatch/"):
+                    x = "~/" + x[len("/home/hatch/"):]
+                elif x.startswith("workspace/custom-skills/"):
+                    x = "~/" + x
+                elif not x.startswith(("~", "/")) and "/" not in x:
+                    x = SKILL_ROOT + x + "/SKILL.md"
+                elif not x.startswith(("~", "/")) and os.path.isfile(os.path.expanduser("~/workspace/" + x)):
+                    x = "~/workspace/" + x
+                out.append(x)
+            j["skills"] = out
+        dep = j.get("depends_on")
+        if isinstance(dep, str):
+            j["depends_on"] = [x.strip() for x in dep.split(",") if x.strip()]
+        # One estimate field (OPS-RULES-0155, Dec 25 2026): est_min. Legacy
+        # estimate_min is migrated on every write, then rejected by validate().
+        if "estimate_min" in j:
+            legacy = j.pop("estimate_min")
+            if j.get("est_min") in (None, ""):
+                j["est_min"] = legacy
+        for k in TIME_FIELDS:
+            if k in j:
+                j[k] = norm_time(j[k])
+    _copy_review_verdicts(d)
+    return d
+
+
+def _reviewed_ids(j):
+    r = j.get("reviews")
+    if isinstance(r, str):
+        r = [x.strip() for x in r.split(",") if x.strip()]
+    return [x for x in (r or []) if isinstance(x, str)]
+
+
+def _bucket(v):
+    v = str(v or "").strip().lower()
+    if not v:
+        return ""
+    if v.startswith("mixed"):       # before shortcut/right: "mixed: 1 right way, 3 shortcut"
+        return "mixed"
+    if v.startswith("right"):
+        return "right"
+    if "shortcut" in v or "wrong" in v:
+        return "shortcut"
+    return v
+
+
+_REVIEW_TIME_FIELDS = ("finished", "finished_at", "closed_at", "started_at", "started",
+                       "created_at", "created", "registered_at")
+
+
+def _parse_time(v):
+    import datetime as _dt
+    if not isinstance(v, str) or not v.strip():
+        return None
+    s = v.strip()
+    if s.endswith((" EST", " EDT")):
+        s = s[:-4]
+    try:
+        x = _dt.datetime.fromisoformat(s.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if x.tzinfo is None:
+        from zoneinfo import ZoneInfo
+        x = x.replace(tzinfo=ZoneInfo("America/New_York"))
+    return x
+
+
+def _review_order(d):
+    """{review_id: rank}, earliest first. Order is by review finished time
+    (started/created when no finish was recorded — 48 of 86 live reviews have
+    none). A review with no time at all inherits the latest time of the reviews
+    registered before it, so register order breaks the tie and a timeless
+    re-review still supersedes an earlier copied verdict."""
+    import datetime as _dt
+    inherited = _dt.datetime.min.replace(tzinfo=_dt.timezone.utc)
+    keyed = []
+    for i, j in enumerate(d.get("jobs", [])):
+        if j.get("type") != "review":
+            continue
+        t = next((x for x in (_parse_time(j.get(k)) for k in _REVIEW_TIME_FIELDS) if x), None)
+        if t is None:
+            t = inherited
+        else:
+            inherited = max(inherited, t)
+        keyed.append((t, i, j["id"]))
+    return {rid: rank for rank, (_, _, rid) in enumerate(sorted(keyed))}
+
+
+def _given_verdict(review, rid):
+    """The verdict a review gives job rid: its per-job entry, else its single
+    method_verdict. A "mixed ..." summary gives nothing. None = no verdict."""
+    rv = review.get("review_verdicts") if isinstance(review.get("review_verdicts"), dict) else {}
+    if rv.get(rid):
+        return rv[rid]
+    single = review.get("method_verdict")
+    if single and _bucket(single) != "mixed":
+        return single
+    return None
+
+
+def _latest_giving(d, order=None):
+    """{job_id: (review, verdict)}: the latest review, in verdict order, that
+    gives the job a verdict. The latest review of a revision is the verdict of
+    record (Gerrit resets votes on a new patchset; REV-U2-STRIP section 2)."""
+    order = _review_order(d) if order is None else order
+    latest = {}
+    for j in d.get("jobs", []):
+        if j.get("type") != "review":
+            continue
+        for rid in _reviewed_ids(j):
+            v = _given_verdict(j, rid)
+            if v and (rid not in latest or order[j["id"]] > order[latest[rid][0]["id"]]):
+                latest[rid] = (j, v)
+    return latest
+
+
+def review_verdict_problems(d):
+    """Refused when (a) a review's review_verdicts hold more than one bucket and
+    it also sets a single method_verdict that is not "mixed ..." (JOBSDB-VERDICT-
+    PER-JOB, Dec 25 2026), or (b) ANY covered job reads a different bucket from
+    what its latest covering review gives it (JOBSDB-REREVIEW, REV-U2-STRIP
+    section 2: the old check only looked at jobs whose reviewed_by was that
+    review, so a re-review that could not land its verdict disagreed silently —
+    live case REV-ROLES-FIX vs three superseded shortcut jobs). Resolve (b) by
+    per-job review_verdicts on the latest review, or by aligning the verdict."""
+    bad = []
+    byid = {j.get("id"): j for j in d.get("jobs", [])}
+    for j in d.get("jobs", []):
+        if j.get("type") != "review":
+            continue
+        single = j.get("method_verdict")
+        rv = j.get("review_verdicts") or {}
+        if not isinstance(rv, dict):
+            bad.append(f"{j['id']}: review_verdicts must be a {{job_id: verdict}} object")
+            continue
+        if single and _bucket(single) != "mixed" \
+                and len({_bucket(v) for v in rv.values() if v}) > 1:
+            bad.append(f"{j['id']}: single method_verdict {single!r} on a review with mixed review_verdicts")
+    for rid, (rev, v) in _latest_giving(d).items():
+        t = byid.get(rid)
+        if t is None or not t.get("method_verdict"):
+            continue
+        if _bucket(t["method_verdict"]) != _bucket(v):
+            bad.append(f"{rid}: reads {t['method_verdict']!r} (reviewed_by {t.get('reviewed_by')!r}) "
+                       f"but latest covering review {rev['id']} gives {v!r}; give per-job "
+                       f"review_verdicts on {rev['id']} or align the verdict")
+    return bad
+
+
+def _copy_review_verdicts(d):
+    """A review job that names `reviews` writes a verdict onto each reviewed job
+    (dashboard lesson Dec 25 01:53: a verdict left on the review job alone reads
+    unreviewed). Per-job verdicts come from the review's `review_verdicts`
+    {job_id: verdict}; a single method_verdict is the fallback for jobs not listed
+    there ("mixed ..." singles are never copied).
+    The target records verdict_copy {by, value} (JOBSDB-VERDICT-PER-JOB, Dec 25
+    2026). Reviews are applied in verdict order (_review_order: finished time,
+    register order for timeless reviews). A review may overwrite only a verdict
+    that is still exactly what an earlier-or-same review copied (cur ==
+    verdict_copy.value): so a re-review supersedes the earlier review's verdict
+    and a review may revise its own (JOBSDB-REREVIEW, REV-U2-STRIP section 2).
+    It never overwrites a hand edit (cur differs from the copy record), a legacy
+    verdict with no copy record, or a later review's copy; a disagreement left
+    standing is flagged by review_verdict_problems, never silent."""
+    byid = {j.get("id"): j for j in d.get("jobs", [])}
+    order = _review_order(d)
+    reviews = sorted((j for j in d.get("jobs", []) if j.get("type") == "review"),
+                     key=lambda j: order[j["id"]])
+    for j in reviews:
+        for rid in _reviewed_ids(j):
+            t = byid.get(rid)
+            if t is None or t is j:
+                continue
+            v = _given_verdict(j, rid)
+            if not v:
+                continue
+            cur = t.get("method_verdict")
+            rec = t.get("verdict_copy") if isinstance(t.get("verdict_copy"), dict) else None
+            if not cur:
+                ok = True
+            elif rec and cur == rec.get("value") and rec.get("by") in order \
+                    and order[rec["by"]] <= order[j["id"]]:
+                ok = cur != v or t.get("reviewed_by") != j["id"]   # supersede / revise own
+            else:
+                ok = False             # hand edit, legacy copy, or later review: never overwrite
+            if ok:
+                t["method_verdict"] = v
+                t["reviewed_by"] = j["id"]
+                t["verdict_copy"] = {"by": j["id"], "value": v}
+
+
+_FINISH_TIME_FIELDS = ("finished_at", "finished", "closed_at")
+# Sane verdict-timestamp bounds, shared with throughput.verdict_time (keep
+# the two in sync; test_verdict_per_job cross-checks guard vs consumer over
+# the shape matrix): a review finish is a real past instant -- not before
+# 2000-01-01 UTC, not more than a day of clock skew in the future. Outside
+# that, -1/0/inf/nan/1/1e308/year-9999 all window nowhere and the verdict
+# falls out of every throughput window unnamed (REV-SYS-REVIEW-TIMESTAMP-
+# WINDOW, Dec 25 2026).
+_VERDICT_TIME_MIN = 946684800.0          # 2000-01-01T00:00:00Z
+_VERDICT_TIME_SKEW_S = 86400.0
+
+
+def _valid_verdict_epoch(t):
+    import math as _math
+    return t is not None and _math.isfinite(t) \
+        and _VERDICT_TIME_MIN <= t <= time.time() + _VERDICT_TIME_SKEW_S
+
+
+def _finish_time(j):
+    """Valid finish timestamp, with throughput.t_finish's exact precedence:
+    the FIRST truthy of finished_at/finished/closed_at is the value read
+    (a garbage/bool/-1/inf first field is not skipped for a valid second
+    one -- guard and consumer must read the same field). Shapes are the
+    ones drift_check.parse_t accepts: ISO forms and epoch numbers/strings.
+    None when absent, bool, unparseable, non-finite or outside the sane
+    bounds above."""
+    import datetime as _dt, re as _re
+    v = next((j.get(k) for k in _FINISH_TIME_FIELDS if j.get(k)), None)
+    if v is None or isinstance(v, bool):
+        return None
+    if isinstance(v, (int, float)):
+        t = float(v)
+    elif isinstance(v, str) and _re.fullmatch(r"\d{9,11}(\.\d+)?", v.strip()):
+        t = float(v.strip())
+    else:
+        parsed = _parse_time(v)
+        if parsed is None and isinstance(v, str):
+            s = v.strip()
+            if s.endswith((" EST", " EDT")):
+                s = s[:-4]
+            for fmt in ("%Y-%m-%d %H:%M %Z", "%Y-%m-%dT%H:%M:%S.%f%z"):
+                try:
+                    parsed = _dt.datetime.strptime(s, fmt)
+                    break
+                except ValueError:
+                    pass
+            if parsed is not None and parsed.tzinfo is None:
+                from zoneinfo import ZoneInfo
+                parsed = parsed.replace(tzinfo=ZoneInfo("America/New_York"))
+        t = parsed.timestamp() if parsed is not None else None
+    return t if _valid_verdict_epoch(t) else None
+
+
+def _finish_field(j):
+    """(field, value) of the first truthy finish field, for naming it."""
+    for k in _FINISH_TIME_FIELDS:
+        if j.get(k):
+            return k, j.get(k)
+    return None, None
+
+
+def _verdict_nonempty(v):
+    if isinstance(v, dict):
+        return any(str(x or "").strip() for x in v.values())
+    return bool(str(v or "").strip())
+
+
+def verdict_timestamp_problems(before_jobs, after_jobs):
+    """Refused: a NEW or CHANGED review verdict with no finished_at
+    (SYS-REVIEW-TIMESTAMP-WINDOW, Dec 25 2026). Throughput windows a verdict
+    by its review's finish time; REV-U2-BUILDER-HIDE-CARRIER,
+    REV-U2-BUILDER-HIDE-CARRIER-2 and REV-U2-BUILDER-CAMERA-KEYS wrote
+    review_verdicts with no timestamp at all and fell out of the 07:41-09:39
+    window, reporting first-round 3/3 right while two shortcuts landed in it.
+    Validate at the write edge (schema validation at ingestion; a record
+    missing its event timestamp is rejected, never dropped downstream).
+    Transition-based, like the redo-chain cap: a verdict already in the
+    register and unchanged is history and never refused here; only a verdict
+    this write adds or changes (review_verdicts on any job type, since
+    throughput consumes it regardless of type; method_verdict on a review;
+    a hand-written method_verdict on a reviewed job) must carry a parseable
+    finished_at/finished/closed_at -- on the review itself, or, for a
+    target's method_verdict, on the reviewed_by review. A target verdict
+    normalize() copies from a verdict the review already gave before this
+    write is derived history, not a new write. Clearing a verdict is a
+    change too: it needs the timestamp recorded, never a timeless erasure.
+    The timestamp VALUE is validated in every accepted shape with the
+    consumer's first-truthy-field precedence (_finish_time), and the
+    reviewed_by job must actually be a review: -1/inf/nan/0/bool/garbage-
+    first-field and a non-review reviewer all windowed exact at a time no
+    window contains, or at an unrelated job's finish (REV-SYS-REVIEW-
+    TIMESTAMP-WINDOW, Dec 25 2026)."""
+    bad = []
+    before = {j.get("id"): j for j in before_jobs if isinstance(j, dict)}
+    after = {j.get("id"): j for j in after_jobs if isinstance(j, dict)}
+    for j in after_jobs:
+        if not isinstance(j, dict) or not j.get("id"):
+            continue
+        prev = before.get(j["id"], {})
+        rv_changed = prev.get("review_verdicts") != j.get("review_verdicts") and (
+            _verdict_nonempty(prev.get("review_verdicts"))
+            or _verdict_nonempty(j.get("review_verdicts")))
+        if rv_changed and _finish_time(j) is None:
+            k, v = _finish_field(j)
+            bad.append(f"{j['id']}: review_verdicts written without a valid "
+                       f"finished_at (first set of finished_at/finished/closed_at "
+                       f"must be a finite sane timestamp; got {k}={v!r}); "
+                       f"throughput cannot window it")
+        mv_changed = prev.get("method_verdict") != j.get("method_verdict") and (
+            _verdict_nonempty(prev.get("method_verdict"))
+            or _verdict_nonempty(j.get("method_verdict")))
+        became_review = prev.get("type") != "review" and j.get("type") == "review" \
+            and _verdict_nonempty(j.get("method_verdict"))
+        if not (mv_changed or became_review):
+            continue
+        if j.get("type") == "review":
+            if _finish_time(j) is None:
+                k, v = _finish_field(j)
+                bad.append(f"{j['id']}: method_verdict written without a valid "
+                           f"finished_at (first set of finished_at/finished/closed_at "
+                           f"must be a finite sane timestamp; got {k}={v!r}); "
+                           f"throughput cannot window it")
+            continue
+        # target job: the verdict windows by its reviewer's finish time;
+        # the reviewer must be a review job, never any job with a finish
+        rb = j.get("reviewed_by")
+        reviewer = after.get(rb) if isinstance(rb, str) else None
+        if reviewer is not None and reviewer.get("type") == "review" \
+                and _finish_time(reviewer) is not None:
+            continue
+        prev_reviewer = before.get(rb) if isinstance(rb, str) else None
+        if prev_reviewer is not None and prev_reviewer.get("type") == "review" \
+                and j.get("method_verdict") \
+                and _given_verdict(prev_reviewer, j["id"]) == j["method_verdict"]:
+            continue    # copy of a verdict already given before this write
+        if reviewer is not None and reviewer.get("type") != "review":
+            why = f"reviewed_by {rb!r} is type {reviewer.get('type')!r}, not a review"
+        elif reviewer is not None:
+            k, v = _finish_field(reviewer)
+            why = f"reviewed_by {rb!r} has no valid finished_at (got {k}={v!r})"
+        else:
+            why = f"reviewed_by {rb!r} names no review job"
+        bad.append(f"{j['id']}: method_verdict written without a valid finished_at "
+                   f"on its review ({why}); throughput cannot window it")
+    return bad
+
+
+def skill_problems(d):
+    bad = []
+    for j in d["jobs"]:
+        for x in j.get("skills") or []:
+            if not os.path.isfile(os.path.expanduser(x)):
+                bad.append(f"{j['id']}: {x}")
+    return bad
+
+
+def validate(d):
+    if not isinstance(d, dict):
+        raise ValueError("register must be a JSON object")
+    for k in ("requests", "jobs"):
+        if not isinstance(d.get(k), list):
+            raise ValueError(f"register missing list '{k}'")
+    seen = set()
+    for i, j in enumerate(d["jobs"]):
+        if not isinstance(j, dict) or not j.get("id"):
+            raise ValueError(f"job #{i} has no id")
+        if j["id"] in seen:
+            raise ValueError(f"duplicate job id {j['id']}")
+        seen.add(j["id"])
+        if j.get("status") not in STATUSES:
+            raise ValueError(f"job {j['id']}: status {j.get('status')!r} not in {STATUSES}")
+        if "estimate_min" in j:
+            raise ValueError(f"job {j['id']}: use est_min, not estimate_min")
+        if "type" in j and j["type"] not in TYPES:
+            raise ValueError(f"job {j['id']}: type {j['type']} not in {TYPES}")
+        if "admission_role" in j and j["admission_role"] not in ADMISSION_ROLES:
+            raise ValueError(f"job {j['id']}: admission_role "
+                             f"{j['admission_role']!r} not in {ADMISSION_ROLES}")
+        if j.get("status") == "held" and not (j.get("hold") or j.get("held_reason")):
+            raise ValueError(f"job {j['id']}: held without a hold reason")
+    # Claim-proof gate (SYS-REWORK-GATE + SYS-VIDEO-CLAIM-GATE, Dec 25
+    # 2026): a system register job or video build job may be scheduled
+    # with an incomplete entry, but it never reads running or code-done
+    # (awaiting review) until claim_proof names its scope and finite
+    # boundary and, for a class claim, reference, known-bad, live-data
+    # shape test and the mechanical enumeration test.
+    # focus.claim_proof_problems is the one predicate; launch orders
+    # filter through focus.gated_ready. Done/superseded history untouched.
+    import focus as _focus
+    # Machine triggers (SYS-DAILIES-TRIGGER): a trigger field is exactly
+    # {job, condition} with a vocabulary condition naming a register job;
+    # anything else refuses at the write edge instead of reading unmet
+    # forever on the dashboard. focus.trigger_problems is the one predicate.
+    for j in d["jobs"]:
+        if j.get("trigger") is not None:
+            bad = _focus.trigger_problems(j["trigger"], seen, j["id"])
+            if bad:
+                raise ValueError(f"job {j['id']}: {'; '.join(bad)}")
+    for j in d["jobs"]:
+        if j.get("status") in ("running", "code-done"):
+            bad = _focus.claim_proof_problems(j, d)
+            if bad:
+                raise ValueError(f"job {j['id']}: {j['status']} job without "
+                                 f"complete claim_proof: {'; '.join(bad)}")
+    rvp = review_verdict_problems(d)
+    if rvp:
+        raise ValueError("review verdicts: " + "; ".join(rvp))
+    for i, r in enumerate(d["requests"]):
+        if not isinstance(r, dict) or not r.get("id"):
+            raise ValueError(f"request #{i} has no id")
+    json.dumps(d)  # serialisable
+    return d
+
+
+def read(path=PATH):
+    fd = _lock(path, exclusive=False)
+    try:
+        with open(path) as f:
+            return json.load(f)
+    finally:
+        _unlock(fd)
+
+
+def update(fn, path=PATH):
+    """Lock, read, apply fn(d) (mutate in place or return a new dict), validate, atomic write."""
+    fd = _lock(path, exclusive=True)
+    try:
+        with open(path) as f:
+            d = json.load(f)
+        import copy as _copy
+        before_jobs = _copy.deepcopy([j for j in d.get("jobs", []) if isinstance(j, dict)])
+        out = fn(d)
+        d = out if out is not None else d
+        normalize(d)
+        # Redo-chain cap (SYS-REDO-CHAIN-CAP/-2/-3, Dec 25 2026):
+        # registering a NEW job into a chain with >= 3 shortcut verdicts
+        # (any round spelling, -1 and bare base included), or launching
+        # a pre-registered redo into running/code-done from any other
+        # status (scheduled, held, waiting_blender_admission, done,
+        # superseded) into a capped chain, is refused until a
+        # rescope_decision note exists on the chain. Existing running
+        # jobs/chains are history and
+        # never refused here; validate() stays history-safe.
+        # redo_chain is the one predicate, shared with
+        # drift_check.r_redo_chain.
+        import redo_chain as _redo_chain
+        problems = (_redo_chain.new_redo_problems(before_jobs, d.get("jobs", []))
+                    + _redo_chain.launch_problems(before_jobs, d.get("jobs", [])))
+        if problems:
+            raise ValueError("redo chain cap: " + "; ".join(problems))
+        vtp = verdict_timestamp_problems(before_jobs, d.get("jobs", []))
+        if vtp:
+            raise ValueError("review verdict timestamp: " + "; ".join(vtp))
+        validate(d)
+        dirn = os.path.dirname(path) or "."
+        tmp = tempfile.NamedTemporaryFile("w", dir=dirn, prefix=".jobs.", suffix=".tmp", delete=False)
+        try:
+            json.dump(d, tmp, indent=1, ensure_ascii=False)
+            tmp.write("\n")
+            tmp.flush()
+            os.fsync(tmp.fileno())
+            tmp.close()
+            try:
+                os.chmod(tmp.name, os.stat(path).st_mode & 0o777)
+            except OSError:
+                pass
+            os.replace(tmp.name, path)
+        except BaseException:
+            tmp.close()
+            if os.path.exists(tmp.name):
+                os.unlink(tmp.name)
+            raise
+        return d
+    finally:
+        _unlock(fd)
+
+
+def _val(s):
+    try:
+        return json.loads(s)
+    except ValueError:
+        return s
+
+
+def set_fields(job_id, fields, path=PATH):
+    def fn(d):
+        for j in d["jobs"]:
+            if j["id"] == job_id:
+                j.update(fields)
+                return
+        raise KeyError(f"no job {job_id}")
+    return update(fn, path)
+
+
+def add_json(obj, path=PATH):
+    if isinstance(obj, dict) and ("jobs" in obj or "requests" in obj):
+        jobs, reqs = obj.get("jobs", []), obj.get("requests", [])
+    elif isinstance(obj, list):
+        jobs, reqs = obj, []
+    else:
+        jobs, reqs = [obj], []
+
+    def merge(lst, items):
+        idx = {x["id"]: x for x in lst}
+        for it in items:
+            if it["id"] in idx:
+                idx[it["id"]].update(it)
+            else:
+                lst.append(it)
+                idx[it["id"]] = it
+
+    def fn(d):
+        merge(d["jobs"], jobs)
+        merge(d["requests"], reqs)
+    return update(fn, path)
+
+
+def main(argv):
+    if len(argv) >= 3 and argv[1] == "set":
+        fields = {}
+        for kv in argv[3:]:
+            k, _, v = kv.partition("=")
+            fields[k] = _val(v)
+        set_fields(argv[2], fields)
+        print(f"jobsdb: {argv[2]} updated: {', '.join(fields)}")
+    elif len(argv) == 3 and argv[1] == "add-json":
+        with open(argv[2]) as f:
+            add_json(json.load(f))
+        print("jobsdb: merged", argv[2])
+    elif len(argv) == 2 and argv[1] == "check":
+        d = validate(read())
+        bad = skill_problems(d)
+        if bad:
+            print("jobsdb: FAIL skill paths missing:\n  " + "\n  ".join(bad[:40]))
+            return 1
+        print(f"jobsdb: OK {len(d['jobs'])} jobs, {len(d['requests'])} requests")
+    else:
+        print(__doc__)
+        return 2
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

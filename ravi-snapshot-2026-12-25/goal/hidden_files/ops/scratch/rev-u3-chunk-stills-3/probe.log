@@ -1,0 +1,15 @@
+finite still (control): CHOSEN frame=131 n=1 cam_still=True cam_still_rows=60/60
+NaN all elements all frames: REFUSED dump camera 'Cam' has a non-finite world matrix (NaN/inf) at 60 frame(s), first f101: camera unknown, refusing to claim camera still
+inf one frame: REFUSED dump camera 'Cam' has a non-finite world matrix (NaN/inf) at 1 frame(s), first f130: camera unknown, refusing to claim camera still
+-inf one element last frame: REFUSED dump camera 'Cam' has a non-finite world matrix (NaN/inf) at 1 frame(s), first f160: camera unknown, refusing to claim camera still
+NaN single element first frame: REFUSED dump camera 'Cam' has a non-finite world matrix (NaN/inf) at 1 frame(s), first f101: camera unknown, refusing to claim camera still
+NaN outside chosen chunk: REFUSED dump camera 'Cam' has a non-finite world matrix (NaN/inf) at 1 frame(s), first f160: camera unknown, refusing to claim camera still
+exact=Cam2 NaN, key Cam finite: REFUSED dump camera 'Cam2' has a non-finite world matrix (NaN/inf) at 60 frame(s), first f101: camera unknown, refusing to claim camera still
+exact=Cam finite, key Cam2 NaN: CHOSEN frame=131 n=1 cam_still=True cam_still_rows=60/60
+finite moving camera: CHOSEN frame=131 n=1 cam_still=False cam_still_rows=0/60
+huge finite constant (degenerate, out of scope): CHOSEN frame=131 n=1 cam_still=True cam_still_rows=60/60
+subnormal finite (degenerate, out of scope): CHOSEN frame=131 n=1 cam_still=True cam_still_rows=60/60
+REAL U2-C1 (402, 114, True)
+REAL U2-C2 (1015, 106, True)
+REAL U2-C3 (1852, 108, True)
+REAL U2-C4 (2227, 118, True)

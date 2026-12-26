@@ -1,0 +1,156 @@
+cpulock: critical waited 3.7s
+PASS enumeration: lengths 0-6 x 7 spellings cap iff >=3 shortcut []
+PASS 2 shortcut + 1 mixed summary does not cap
+PASS shortcut + shortcut (superseded) + wrong caps at 3
+PASS boundary: 2 shortcuts, no finding
+PASS boundary: 3 shortcuts, exactly one REDOCHAIN finding, subject=base, binding order
+PASS finding key stable: REDOCHAIN:X
+PASS note shape: valid string on round 1 capped=False
+PASS note shape: valid dict decision capped=False
+PASS note shape: valid dict text capped=False
+PASS note shape: dict short decision, valid text capped=False
+PASS note shape: dict valid decision, short text capped=False
+PASS note shape: dict both short capped=True
+PASS note shape: short string capped=True
+PASS note shape: empty dict capped=True
+PASS note shape: non-string capped=True
+PASS chain closed right-way at round 6 (WIP-STAGES-LIVE shape): no finding
+PASS 3 shortcuts + unreviewed round 4 already registered: still fires
+PASS REV-X/-2/-3 copied shortcut verdicts do not count toward X chain
+PASS 3 shortcuts on X + REV-X copies: exactly one finding, subject X (no double count)
+PASS known-bad INV-U2-RECHECK shape (type review, no reviews): capped, drift fires
+PASS split_id X -> ('X', 1)
+PASS split_id X-2 -> ('X', 2)
+PASS split_id X-99 -> ('X', 99)
+PASS split_id OPS-RULES-0155 -> ('OPS-RULES-0155', 1)
+PASS split_id U1-ARC-123 -> ('U1-ARC-123', 1)
+PASS split_id X-0 -> ('X-0', 1)
+PASS register -3 after 2 shortcuts: allowed
+PASS register -4 after 3 shortcuts, no note: refused, file unchanged
+PASS register -4 with rescope_decision on the new job: allowed
+PASS register -4 with note written on round 3 in same edit: allowed
+PASS register -4 with a token note: refused
+PASS 3rd verdict + redo in one edit: refused (no slip-past)
+PASS updating an existing capped-chain job: allowed (history)
+PASS registering the review of a capped chain: allowed
+PASS registering a new round after right-way closure of a 5-shortcut chain: refused without note
+PASS registering an unrelated redo: allowed
+PASS defect 1: register X into 3-shortcut suffix-only chain: refused, file unchanged
+PASS defect 1 boundary: register X into 2-shortcut suffix-only chain: allowed
+PASS defect 1: register X into 3-shortcut chain with note: allowed
+PASS defect 1: register X-1 into 3-shortcut suffix-only chain: refused, file unchanged
+PASS defect 1 boundary: register X-1 into 2-shortcut suffix-only chain: allowed
+PASS defect 1: register X-1 into 3-shortcut chain with note: allowed
+PASS defect 1: register X-5 into 3-shortcut suffix-only chain: refused, file unchanged
+PASS defect 1 boundary: register X-5 into 2-shortcut suffix-only chain: allowed
+PASS defect 1: register X-5 into 3-shortcut chain with note: allowed
+PASS defect 1: register X-6 into 3-shortcut suffix-only chain: refused, file unchanged
+PASS defect 1 boundary: register X-6 into 2-shortcut suffix-only chain: allowed
+PASS defect 1: register X-6 into 3-shortcut chain with note: allowed
+PASS name suffix X-04 is its own chain (stated boundary): allowed
+PASS name suffix X-100 is its own chain (stated boundary): allowed
+PASS review-of-another drift: build, no prefix, no reviews caps=True
+PASS review-of-another guard: register X-4 (build, no prefix, no reviews) allowed=False
+PASS review-of-another drift: type review only, no reviews (INV shape) caps=True
+PASS review-of-another guard: register Q-4 (type review only, no reviews (INV shape)) allowed=False
+PASS review-of-another drift: prefix only (mis-typed build) caps=False
+PASS review-of-another guard: register REV-X-4 (prefix only (mis-typed build)) allowed=True
+PASS review-of-another drift: both prefix and type caps=False
+PASS review-of-another guard: register REV-Y-4 (both prefix and type) allowed=True
+PASS review-of-another drift: review naming other base caps=False
+PASS review-of-another guard: register Q-4 (review naming other base) allowed=True
+PASS review-of-another drift: review naming own base caps=True
+PASS review-of-another guard: register Q-4 (review naming own base) allowed=False
+PASS review-of-another drift: review naming own sibling round caps=True
+PASS review-of-another guard: register Q-4 (review naming own sibling round) allowed=False
+PASS review-of-another drift: review naming other + own caps=True
+PASS review-of-another guard: register Q-4 (review naming other + own) allowed=False
+PASS review-of-another drift: build naming other base (evasion spelling) caps=True
+PASS review-of-another guard: register Q-4 (build naming other base (evasion spelling)) allowed=False
+PASS review-of-another drift: composite build+review naming other caps=True
+PASS review-of-another guard: register Q-4 (composite build+review naming other) allowed=False
+PASS review-of-another drift: composite review+build naming other caps=True
+PASS review-of-another guard: register Q-4 (composite review+build naming other) allowed=False
+PASS review-of-another drift: REV- naming its target base caps=False
+PASS review-of-another guard: register REV-X-4 (REV- naming its target base) allowed=True
+PASS review-of-another drift: REV- naming its own REV base caps=True
+PASS review-of-another guard: register REV-X-4 (REV- naming its own REV base) allowed=False
+PASS review-of-another drift: REV- naming other + own REV base caps=True
+PASS review-of-another guard: register REV-X-4 (REV- naming other + own REV base) allowed=False
+PASS registering mis-typed REV-X-4 review of a capped chain: allowed
+PASS registering a review of another job (Q-4 reviews X): allowed
+PASS known-bad: registering INV-U2-RECHECK-4 after 3 review-typed shortcuts: refused
+PASS INV shape with rescope_decision: registration allowed (note lifts)
+FAIL claim enumeration: 324 cells type x id x reviews x count 2/3/4 x note, registration == launch == drift [('build+review', 'REV-', 'absent', 2, False, True, True, False, False), ('build+review', 'REV-', 'absent', 2, True, True, True, False, False), ('build+review', 'REV-', 'absent', 3, False, True, True, False, False), ('build+review', 'REV-', 'absent', 3, True, True, True, False, False), ('build+review', 'REV-', 'absent', 4, False, True, True, False, False), ('build+review', 'REV-', 'absent', 4, True, True, True, False, False)]
+PASS spelling: reviews comma string other exempt=True
+PASS spelling: reviews comma string padded (copy strips) exempt=True
+PASS spelling: reviews comma string other+own exempt=False
+PASS spelling: reviews comma string nonexistent exempt=False
+PASS spelling: reviews empty list exempt=False
+PASS spelling: reviews empty string exempt=False
+PASS spelling: reviews int exempt=False
+PASS spelling: reviews bool exempt=False
+PASS spelling: reviews dict exempt=False
+PASS spelling: reviews non-string entries only exempt=False
+PASS spelling: reviews mixed malformed [OTHER,42,None] exempt=False
+PASS spelling: reviews whitespace target exempt=False
+PASS spelling: reviews nonexistent target NOPE exempt=False
+PASS spelling: reviews existent + nonexistent exempt=False
+PASS spelling: reviews duplicate existent exempt=True
+PASS spelling: reviews tuple existent exempt=True
+PASS spelling: reviews other round of other base exempt=True
+PASS spelling: type list [review] naming other exempt=False
+PASS spelling: type Review capitalised naming other exempt=False
+PASS spelling: type review+review naming other exempt=False
+PASS spelling: type padded review naming other exempt=False
+PASS spelling: type int naming other exempt=False
+PASS spelling: lowercase rev- prefix exempt=False
+PASS spelling: REV- alone, no reviews field exempt=True
+PASS spelling: REV- reviews existent other exempt=True
+PASS spelling: REV- reviews nonexistent NOPE exempt=False
+PASS spelling: REV- reviews mixed malformed exempt=False
+PASS spelling: REV- reviews whitespace target exempt=False
+PASS spelling: REV- reviews empty list exempt=False
+PASS spelling: no register threaded in, existence unprovable, no exemption
+PASS copy agreement: exemption implies verdict copy on every type x reviews shape []
+PASS known-bad launch: reviews=[NOPE] in launch edit refused, file unchanged
+PASS known-bad launch: reviews=[OTHER,42] in launch edit refused, file unchanged
+PASS known-bad launch: reviews=[ OTHER ] in launch edit refused, file unchanged
+PASS known-bad launch: type [review] + reviews=[OTHER] in launch edit refused, file unchanged
+PASS known-bad launch: type Review + reviews=[OTHER] in launch edit refused, file unchanged
+PASS known-bad launch: type review+review + reviews=[OTHER] in launch edit refused, file unchanged
+PASS positive launch: Q-4 exact review of existent OTHER allowed
+PASS known-bad registration: Q-4 reviews=[NOPE] refused, file unchanged
+PASS known-bad registration: relabelling rounds 1-3 reviews=[NOPE] + Q-4 refused
+PASS known-bad drift: Q chain with Q-4 reviews=[NOPE] still caps, subject Q
+PASS jobsdb STATUSES has 7 statuses ('scheduled', 'held', 'running', 'code-done', 'done', 'superseded', 'waiting_blender_admission')
+PASS defect 3 enumeration: all 7 prev statuses x running/code-done x counts 2/3 x note []
+PASS defect 3: scheduled -> waiting_blender_admission in capped chain: allowed (not a launch)
+PASS defect 3: waiting_blender_admission -> running in capped chain: refused, file unchanged
+PASS defect 3 boundary: scheduled -> done in capped chain: allowed (not a launch)
+PASS defect 3: 3rd verdict + launch in one edit: refused (no slip-past)
+PASS defect 3: note + launch in one edit: allowed
+PASS defect 3: validate() accepts capped chain with redo already running (history)
+PASS defect 3: already-running redo -> code-done in capped chain: allowed
+PASS live register (981 jobs): drift REDOCHAIN subjects == capped bases []
+PASS live chain RD-SET-U2: 3 shortcuts, capped or closed right-way or re-scoped by Ravi (history)
+PASS live chain INV-U2-RECHECK: 4 shortcuts, capped or closed right-way or re-scoped by Ravi (history)
+PASS live chain GATE-U2-GEN: 3 shortcuts, capped or closed right-way or re-scoped by Ravi (history)
+PASS live chain WIP-STAGES-LIVE: 5 shortcuts, capped or closed right-way or re-scoped by Ravi (history)
+PASS live chain U2-DUMP-ACCEPT: 3 shortcuts, capped or closed right-way or re-scoped by Ravi (history)
+PASS live chain SYS-DRYRUN-CENSUS: 3 shortcuts, capped or closed right-way or re-scoped by Ravi (history)
+PASS live chain SYS-GEN-LAYER-PREFLIGHT: 4 shortcuts, capped or closed right-way or re-scoped by Ravi (history)
+PASS live chain U3-KIT-STAGING: 8 shortcuts, capped or closed right-way or re-scoped by Ravi (history)
+PASS live chain U3-SPEC-SKELETON: 3 shortcuts, capped or closed right-way or re-scoped by Ravi (history)
+PASS live chain DRAFT-PRESET: 3 shortcuts, capped or closed right-way or re-scoped by Ravi (history)
+PASS live chain SYS-DRAFT-POLICY: 3 shortcuts, capped or closed right-way or re-scoped by Ravi (history)
+PASS live chain SYS-CLAIMPROOF-QUALITY-U3: 3 shortcuts, capped or closed right-way or re-scoped by Ravi (history)
+PASS live chain SYS-CI-GREEN-U3: 3 shortcuts, capped or closed right-way or re-scoped by Ravi (history)
+PASS live INV-U2-RECHECK: 4 shortcuts counted, rescope_decision noted, closed right-way, not capped
+PASS live: no REV-<base> review chain is grouped/counted
+PASS live: all 284 REV- jobs exempt under -2 predicate
+PASS live: every reviews target exists and is well-formed []
+PASS live register still validates
+PASS live: registering WIP-STAGES-LIVE-7 (5 shortcuts, closed) refused without note
+PASS live: registering U-PREVIEW-MODE-4 allowed iff chain under cap (measured 2 shortcuts, note=False)
+FAIL

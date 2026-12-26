@@ -1,0 +1,21 @@
+baseline fails: 0 []
+is_review_never                  MISSED (0 fails) 
+is_review_prefix_only            MISSED (0 fails) 
+known_types_+banana              CAUGHT (1 fails) RAISED IndexError('list index out of range')
+known_types_+review_types_any    MISSED (0 fails) 
+type_tokens_first_word           MISSED (0 fails) 
+type_tokens_substring            MISSED (0 fails) 
+gate_id_+DRAFT                   MISSED (0 fails) 
+gate_id_any_suffix               CAUGHT (4 fails) r_render_deps: mutant 'GATE-U1-2-3' classifier film_gate != oracle neither
+marker_case_sensitive            MISSED (0 fails) 
+render_kind_ignored              MISSED (0 fails) 
+planned GATE-U3-GEN {'type': 'ops'} film_gate
+planned GATE-U3-PRERENDER {'type': 'ops'} film_gate
+planned U3-GEN-EVALDUMP {'type': 'build'} film_gate
+planned RENDER-U3 {} render
+planned DRAFT-U3-C1 {'render_kind': 'draft'} render
+planned DRAFT-U3-C1 {} neither
+planned GATE-U3-DRAFT {'type': 'ops'} neither
+planned GATE-U3-GEN {'type': 'review'} neither
+planned GATE-U3-GEN {'type': 'ops', 'admission_role': ' FILM_GATE '} film_gate
+FINAL-U2/DRAFT-BENCH-RES: [('FINAL-U2', 'render'), ('DRAFT-BENCH-RES', 'render')]

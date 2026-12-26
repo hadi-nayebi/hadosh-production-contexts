@@ -1,0 +1,18 @@
+frames [1, 2748] eval depsgraph camkey Camera | Wide → Tray#2 Camera | Wide → Tray
+FONT/CURVE cols 162 of 1315
+U2-C1 1 598 my pick 402 count 114 camstill True expect (402, 114) MATCH
+U2-C2 599 1448 my pick 1015 count 106 camstill True expect (1015, 106) MATCH
+U2-C3 1449 2164 my pick 1852 count 108 camstill True expect (1852, 108) MATCH
+U2-C4 2165 2748 my pick 2227 count 118 camstill True expect (2227, 118) MATCH
+all-fading best=0 (11, 0, True)
+camera never still (3, 3, False)
+tie two runs (2, 2, True)
+tie still-cam second run (6, 2, True)
+single frame chunk (1, 5, True)
+sz_fade=0.5 present -> [0 0 0 0 0 0 0]
+no sz_fade chan, alpha=1 -> [1 1 1 1 1 1 1] (material fade invisible to tool)
+no camera key -> cam_still [ True  True  True  True  True  True  True]
+NaN matrix mid -> [0 0 0 0 0 0 0]
+scale exactly 75% frames -> counts [1 1 0 0 0 0 1 1 1]
+still draft/u3/c01/still_0402.png
+cmd mkdir -p /home/hatch/workspace/projects/section-zero-blender/draft/u3/c01 && flock -n /home/hatch/workspace/projects/section-zero-blender/render-slot/blender.lock /home/hatch/workspace/tools/blender-4.3.2/blender -b unit3-build/Picture-03-GEN.blend -t 2 --python-exit-code 2 --python-expr 'import bpy, sys; sys.path.insert(0, '"'"'/home/hatch/workspace/projects/section-zero-blender/kit'"'"'); import render_preset; rows = render_preset.apply(bpy.context.scene); bad = [r for r in rows if not r[1]]; assert not bad, bad' -o '/home/hatch/workspace/projects/section-zero-blender/draft/u3/c01/still_####' -F PNG -f 402

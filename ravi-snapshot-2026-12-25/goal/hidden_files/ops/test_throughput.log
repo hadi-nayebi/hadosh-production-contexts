@@ -1,0 +1,178 @@
+catalogue not-applicable shapes (no site in a flat window-pair dict): declared_evidence_skipped, duplicate_keep_last, one_side_only, identity_swap_count_preserving, boundary_and_span, malformed_mixed_entries, timestamp_value, matrix_improper, wrong_container, extent_vs_origin
+catalogue: assert_all_fail PASS (78 killed, 175 survivors allowed by name)
+  allowed survivor missing_vs_empty | cur.lead_med_min deleted
+  allowed survivor missing_vs_empty | cur.lead_med_min set None
+  allowed survivor missing_vs_empty | cur.lead_med_min set []
+  allowed survivor missing_vs_empty | cur.lead_med_min set {}
+  allowed survivor missing_vs_empty | cur.lead_med_min set ''
+  allowed survivor missing_vs_empty | cur.bottleneck deleted
+  allowed survivor missing_vs_empty | cur.bottleneck set None
+  allowed survivor missing_vs_empty | cur.bottleneck set []
+  allowed survivor missing_vs_empty | cur.bottleneck set {}
+  allowed survivor missing_vs_empty | cur.bottleneck set ''
+  allowed survivor missing_vs_empty | cur.system_job_min deleted
+  allowed survivor missing_vs_empty | cur.system_job_min set None
+  allowed survivor missing_vs_empty | cur.system_job_min set []
+  allowed survivor missing_vs_empty | cur.system_job_min set {}
+  allowed survivor missing_vs_empty | cur.system_job_min set ''
+  allowed survivor missing_vs_empty | cur.first_round_n deleted
+  allowed survivor missing_vs_empty | cur.first_round_n set None
+  allowed survivor missing_vs_empty | cur.first_round_right deleted
+  allowed survivor missing_vs_empty | cur.first_round_right set None
+  allowed survivor missing_vs_empty | cur.first_round_right_rate deleted
+  allowed survivor missing_vs_empty | cur.first_round_right_rate set None
+  allowed survivor missing_vs_empty | cur.vs_prev deleted
+  allowed survivor missing_vs_empty | cur.vs_prev set []
+  allowed survivor missing_vs_empty | cur.vs_prev set {}
+  allowed survivor missing_vs_empty | cur.vs_prev set ''
+  allowed survivor missing_vs_empty | prev.video_done deleted
+  allowed survivor missing_vs_empty | prev.video_done set None
+  allowed survivor missing_vs_empty | prev.video_done set []
+  allowed survivor missing_vs_empty | prev.video_done set {}
+  allowed survivor missing_vs_empty | prev.video_done set ''
+  allowed survivor missing_vs_empty | prev.lead_med_min deleted
+  allowed survivor missing_vs_empty | prev.lead_med_min set None
+  allowed survivor missing_vs_empty | prev.lead_med_min set []
+  allowed survivor missing_vs_empty | prev.lead_med_min set {}
+  allowed survivor missing_vs_empty | prev.lead_med_min set ''
+  allowed survivor missing_vs_empty | prev.bottleneck deleted
+  allowed survivor missing_vs_empty | prev.bottleneck set None
+  allowed survivor missing_vs_empty | prev.bottleneck set []
+  allowed survivor missing_vs_empty | prev.bottleneck set {}
+  allowed survivor missing_vs_empty | prev.bottleneck set ''
+  allowed survivor missing_vs_empty | prev.system_job_min deleted
+  allowed survivor missing_vs_empty | prev.system_job_min set None
+  allowed survivor missing_vs_empty | prev.system_job_min set []
+  allowed survivor missing_vs_empty | prev.system_job_min set {}
+  allowed survivor missing_vs_empty | prev.system_job_min set ''
+  allowed survivor missing_vs_empty | prev.first_round_n deleted
+  allowed survivor missing_vs_empty | prev.first_round_n set None
+  allowed survivor missing_vs_empty | prev.first_round_n set []
+  allowed survivor missing_vs_empty | prev.first_round_n set {}
+  allowed survivor missing_vs_empty | prev.first_round_n set ''
+  allowed survivor missing_vs_empty | prev.first_round_right deleted
+  allowed survivor missing_vs_empty | prev.first_round_right set None
+  allowed survivor missing_vs_empty | prev.first_round_right set []
+  allowed survivor missing_vs_empty | prev.first_round_right set {}
+  allowed survivor missing_vs_empty | prev.first_round_right set ''
+  allowed survivor missing_vs_empty | prev.first_round_right_rate deleted
+  allowed survivor missing_vs_empty | prev.first_round_right_rate set None
+  allowed survivor missing_vs_empty | prev.first_round_right_rate set []
+  allowed survivor missing_vs_empty | prev.first_round_right_rate set {}
+  allowed survivor missing_vs_empty | prev.first_round_right_rate set ''
+  allowed survivor missing_vs_empty | prev.vs_prev deleted
+  allowed survivor missing_vs_empty | prev.vs_prev set None
+  allowed survivor missing_vs_empty | prev.vs_prev set []
+  allowed survivor missing_vs_empty | prev.vs_prev set {}
+  allowed survivor missing_vs_empty | prev.vs_prev set ''
+  allowed survivor bool_fraction_as_int | prev.video_done int -> True
+  allowed survivor bool_fraction_as_int | prev.video_done int -> +0.5
+  allowed survivor bool_fraction_as_int | prev.first_round_n int -> True
+  allowed survivor bool_fraction_as_int | prev.first_round_n int -> +0.5
+  allowed survivor bool_fraction_as_int | prev.first_round_right int -> True
+  allowed survivor bool_fraction_as_int | prev.first_round_right int -> +0.5
+  allowed survivor nonfinite_value | cur.lead_med_min -> nan
+  allowed survivor nonfinite_value | cur.lead_med_min -> inf
+  allowed survivor nonfinite_value | cur.lead_med_min -> -inf
+  allowed survivor nonfinite_value | cur.system_job_min -> nan
+  allowed survivor nonfinite_value | cur.system_job_min -> inf
+  allowed survivor nonfinite_value | cur.system_job_min -> -inf
+  allowed survivor nonfinite_value | prev.video_done -> nan
+  allowed survivor nonfinite_value | prev.video_done -> inf
+  allowed survivor nonfinite_value | prev.video_done -> -inf
+  allowed survivor nonfinite_value | prev.lead_med_min -> nan
+  allowed survivor nonfinite_value | prev.lead_med_min -> inf
+  allowed survivor nonfinite_value | prev.lead_med_min -> -inf
+  allowed survivor nonfinite_value | prev.system_job_min -> nan
+  allowed survivor nonfinite_value | prev.system_job_min -> inf
+  allowed survivor nonfinite_value | prev.system_job_min -> -inf
+  allowed survivor nonfinite_value | prev.first_round_n -> nan
+  allowed survivor nonfinite_value | prev.first_round_n -> inf
+  allowed survivor nonfinite_value | prev.first_round_n -> -inf
+  allowed survivor nonfinite_value | prev.first_round_right -> nan
+  allowed survivor nonfinite_value | prev.first_round_right -> inf
+  allowed survivor nonfinite_value | prev.first_round_right -> -inf
+  allowed survivor nonfinite_value | prev.first_round_right_rate -> nan
+  allowed survivor nonfinite_value | prev.first_round_right_rate -> inf
+  allowed survivor nonfinite_value | prev.first_round_right_rate -> -inf
+  allowed survivor proof_not_content_bound | cur.video_per_h data mutated, proof untouched
+  allowed survivor proof_not_content_bound | cur.lead_med_min data mutated, proof untouched
+  allowed survivor proof_not_content_bound | cur.bottleneck data mutated, proof untouched
+  allowed survivor proof_not_content_bound | cur.system_job_min data mutated, proof untouched
+  allowed survivor proof_not_content_bound | prev.video_per_h data mutated, proof untouched
+  allowed survivor proof_not_content_bound | prev.video_done data mutated, proof untouched
+  allowed survivor proof_not_content_bound | prev.lead_med_min data mutated, proof untouched
+  allowed survivor proof_not_content_bound | prev.bottleneck data mutated, proof untouched
+  allowed survivor proof_not_content_bound | prev.system_job_min data mutated, proof untouched
+  allowed survivor proof_not_content_bound | prev.first_round_n data mutated, proof untouched
+  allowed survivor proof_not_content_bound | prev.first_round_right data mutated, proof untouched
+  allowed survivor proof_not_content_bound | prev.first_round_right_rate data mutated, proof untouched
+  allowed survivor proof_not_content_bound | prev.vs_prev data mutated, proof untouched
+  allowed survivor enum_and_spelling | cur.bottleneck string -> 'FOO'
+  allowed survivor enum_and_spelling | cur.bottleneck string -> 'VIDEO LEAD TIME'
+  allowed survivor enum_and_spelling | cur.bottleneck string -> ' video lead time '
+  allowed survivor enum_and_spelling | cur.bottleneck string -> 'video lead time+x'
+  allowed survivor enum_and_spelling | prev.bottleneck string -> 'FOO'
+  allowed survivor enum_and_spelling | prev.bottleneck string -> 'VIDEO LEAD TIME'
+  allowed survivor enum_and_spelling | prev.bottleneck string -> ' video lead time '
+  allowed survivor enum_and_spelling | prev.bottleneck string -> 'video lead time+x'
+  allowed survivor enum_and_spelling | prev.vs_prev string -> 'FOO'
+  allowed survivor enum_and_spelling | prev.vs_prev string -> 'IMPROVING'
+  allowed survivor enum_and_spelling | prev.vs_prev string -> ' improving '
+  allowed survivor enum_and_spelling | prev.vs_prev string -> 'improving+x'
+  allowed survivor enum_and_spelling | cur.lead_med_min key renamed (typo)
+  allowed survivor enum_and_spelling | cur.bottleneck key renamed (typo)
+  allowed survivor enum_and_spelling | cur.system_job_min key renamed (typo)
+  allowed survivor enum_and_spelling | cur.first_round_n key renamed (typo)
+  allowed survivor enum_and_spelling | cur.first_round_right key renamed (typo)
+  allowed survivor enum_and_spelling | cur.first_round_right_rate key renamed (typo)
+  allowed survivor enum_and_spelling | cur.vs_prev key renamed (typo)
+  allowed survivor enum_and_spelling | prev.video_done key renamed (typo)
+  allowed survivor enum_and_spelling | prev.lead_med_min key renamed (typo)
+  allowed survivor enum_and_spelling | prev.bottleneck key renamed (typo)
+  allowed survivor enum_and_spelling | prev.system_job_min key renamed (typo)
+  allowed survivor enum_and_spelling | prev.first_round_n key renamed (typo)
+  allowed survivor enum_and_spelling | prev.first_round_right key renamed (typo)
+  allowed survivor enum_and_spelling | prev.first_round_right_rate key renamed (typo)
+  allowed survivor enum_and_spelling | prev.vs_prev key renamed (typo)
+  allowed survivor set_equality_both_ways | <root> extra entry invented
+  allowed survivor set_equality_both_ways | cur extra entry invented
+  allowed survivor set_equality_both_ways | cur.lead_med_min container/entry deleted
+  allowed survivor set_equality_both_ways | cur.bottleneck container/entry deleted
+  allowed survivor set_equality_both_ways | cur.system_job_min container/entry deleted
+  allowed survivor set_equality_both_ways | cur.first_round_n container/entry deleted
+  allowed survivor set_equality_both_ways | cur.first_round_right container/entry deleted
+  allowed survivor set_equality_both_ways | cur.first_round_right_rate container/entry deleted
+  allowed survivor set_equality_both_ways | cur.vs_prev container/entry deleted
+  allowed survivor set_equality_both_ways | prev extra entry invented
+  allowed survivor set_equality_both_ways | prev.video_done container/entry deleted
+  allowed survivor set_equality_both_ways | prev.lead_med_min container/entry deleted
+  allowed survivor set_equality_both_ways | prev.bottleneck container/entry deleted
+  allowed survivor set_equality_both_ways | prev.system_job_min container/entry deleted
+  allowed survivor set_equality_both_ways | prev.first_round_n container/entry deleted
+  allowed survivor set_equality_both_ways | prev.first_round_right container/entry deleted
+  allowed survivor set_equality_both_ways | prev.first_round_right_rate container/entry deleted
+  allowed survivor set_equality_both_ways | prev.vs_prev container/entry deleted
+  allowed survivor tolerance_perturbation | cur.video_per_h value x(1+0.0005)
+  allowed survivor tolerance_perturbation | cur.video_per_h value x(1+0.004)
+  allowed survivor tolerance_perturbation | cur.lead_med_min value x(1+0.0005)
+  allowed survivor tolerance_perturbation | cur.lead_med_min value x(1+0.004)
+  allowed survivor tolerance_perturbation | cur.system_job_min value x(1+0.0005)
+  allowed survivor tolerance_perturbation | cur.system_job_min value x(1+0.004)
+  allowed survivor tolerance_perturbation | cur.first_round_right_rate value x(1+0.0005)
+  allowed survivor tolerance_perturbation | cur.first_round_right_rate value x(1+0.004)
+  allowed survivor tolerance_perturbation | prev.video_per_h value x(1+0.0005)
+  allowed survivor tolerance_perturbation | prev.video_per_h value x(1+0.004)
+  allowed survivor tolerance_perturbation | prev.video_done value x(1+0.0005)
+  allowed survivor tolerance_perturbation | prev.video_done value x(1+0.004)
+  allowed survivor tolerance_perturbation | prev.lead_med_min value x(1+0.0005)
+  allowed survivor tolerance_perturbation | prev.lead_med_min value x(1+0.004)
+  allowed survivor tolerance_perturbation | prev.system_job_min value x(1+0.0005)
+  allowed survivor tolerance_perturbation | prev.system_job_min value x(1+0.004)
+  allowed survivor tolerance_perturbation | prev.first_round_n value x(1+0.0005)
+  allowed survivor tolerance_perturbation | prev.first_round_n value x(1+0.004)
+  allowed survivor tolerance_perturbation | prev.first_round_right value x(1+0.0005)
+  allowed survivor tolerance_perturbation | prev.first_round_right value x(1+0.004)
+  allowed survivor tolerance_perturbation | prev.first_round_right_rate value x(1+0.0005)
+  allowed survivor tolerance_perturbation | prev.first_round_right_rate value x(1+0.004)
+ALL PASS (1013 checks)

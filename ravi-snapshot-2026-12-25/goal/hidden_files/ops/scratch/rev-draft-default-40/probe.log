@@ -1,0 +1,38 @@
+PASS core overrides {'percent': 40, 'samples': 1}
+PASS core step 
+PASS no-arg resolvers 
+PASS draft_size default (512, 288)
+PASS want_manifest default 
+PASS render_chunk default line 3 40 1
+PASS shell reads draft_core 
+PASS shell no numeric default fallback 
+PASS no second copy render_chunk.sh []
+PASS no second copy draft_preset.py []
+PASS no second copy assemble_draft.py []
+PASS preset example 40/1 
+PASS preset derives via D._pct/_samples 
+PASS method mentions '**40%** = 512x288' 
+PASS method mentions 'step 3, `DRAFT_OVERRIDES` percent 40 / samples 1' 
+PASS method mentions '0.74 s/frame' 
+PASS method mentions 'default 40/1' 
+PASS method no stale half default 
+PASS explicit resolvers 
+PASS preset_diff default 40/1 clean []
+PASS preset_diff explicit 50/3 clean 
+PASS preset_diff 50/3 at default refused naming both ['percent 50 != draft 40', 'samples 3 != draft 1']
+PASS kit samples top 3
+PASS samples 4 refused draft samples 4 not an int in 1..3 (kit preset)
+PASS samples 100 refused draft samples 100 not an int in 1..3 (kit preset)
+PASS samples 0 refused draft samples 0 not an int in 1..3 (kit preset)
+PASS samples -1 refused draft samples -1 not an int in 1..3 (kit preset)
+PASS samples True refused draft samples True not an int in 1..3 (kit preset)
+PASS samples 1.0 refused draft samples 1.0 not an int in 1..3 (kit preset)
+PASS samples '1' refused draft samples '1' not an int in 1..3 (kit preset)
+PASS old manifest trusted explicit 50/3 []
+PASS old manifest problems at default name percent+samples ['manifest percent 50 != 40', 'manifest samples 3 != 1']
+PASS prep report new default {'moved': [1], 'blend_sha256': 'e4256c1ae589bca4ac44b535843684e0d56ed5f2acb430457b760e0ce456f200', 'step': 3, 'percent': 40, 'samples': 1}
+PASS old frame superseded (re-draw) 
+PASS WHY names percent and samples manifest percent 50 != 40; manifest samples 3 != 1
+PASS new manifest 3/40/1 {'unit': 'u3', 'chunk': 'c01', 'start': 1, 'end': 30, 'percent': 40, 'step': 3, 'samples': 1, 'blend': '/tmp/tmpbleh13f8/shot.blend', 'blend_sha256': 'e4256c1ae589bca4ac44b535843684e0d56ed5f2acb430457b760e0ce456f200', 'inputs': None}
+PASS explicit 50/3 prep keeps manifest 
+RESULT ALL PASS

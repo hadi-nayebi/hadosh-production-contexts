@@ -1,0 +1,21 @@
+{
+ "about": "Skills panel inputs (Hadi, Dec 24, 2026 13:04: monitor workers with and without skills, how outdated each skill is, and when it was last updated). Owner: ops. Add a row here (or a `carry` list on a jobs.json request) whenever Hadi sets a standard that a skill must carry.",
+ "rule": [
+  "NO SKILL: a running worker whose job lists no skills, a listed skill file that does not exist, or a live worker with no job in jobs.json.",
+  "STALE (Now): a Hadi standard below names this skill in `carry`, and the skill text does not contain the standard's `marker` (regex, case-insensitive). With no marker, STALE when the skill was last updated before the standard's time.",
+  "AGING (Soon): the skill is used by an open job and has not been updated for 24 h. Hadi set 15 dated standards on Dec 23-24, about one every 2-3 working hours, so a full day untouched while in use most likely missed one. Clear it by reviewing the skill against the newest standards and adding a dated 'Last reviewed' line.",
+  "Last update = file modification time (custom-skills is not a git repo; git time is used if it becomes one)."
+ ],
+ "aging_hours": 24,
+ "standards": [
+  {"id": "H-1155", "time": "2026-12-24 11:55", "text": "Grid is a concept: shared look, per-grid timing", "carry": ["section_zero_standards"], "marker": "grid as a concept|11:55"},
+  {"id": "H-1209", "time": "2026-12-24 12:09", "text": "Grid grammar: grid shows only in its origin's space", "carry": ["section_zero_standards"], "marker": "12:09"},
+  {"id": "H-1214", "time": "2026-12-24 12:14", "text": "Visual grammar: straight lines turn dashed", "carry": ["section_zero_standards"], "marker": "dashed"},
+  {"id": "H-1240", "time": "2026-12-24 12:40", "text": "Pause never above its researched upper bound", "carry": ["section_zero_standards"], "marker": "12:40|pause ceiling"},
+  {"id": "H-1242", "time": "2026-12-24 12:42", "text": "Atomic jobs; every dashboard lists requests -> jobs", "carry": ["worker_ops"], "marker": "atomic"},
+  {"id": "H-1252", "time": "2026-12-24 12:52", "text": "Added prose explains meaning; A/B test as video", "carry": ["section_zero_standards", "section_zero_narration_fal"], "marker": "12:52|explain(s)? (what the picture )?mean"},
+  {"id": "H-1300", "time": "2026-12-24 13:00", "text": "fal: combine lines into one request", "carry": ["section_zero_narration_fal", "worker_build", "worker_research"], "marker": "combine lines"},
+  {"id": "H-1303", "time": "2026-12-24 13:03", "text": "Every job names its skills; no fitting skill = create one first", "carry": ["worker_ops"], "marker": "13:03|skills? (field|list).*job|create (one|a skill) before launch"},
+  {"id": "H-1304", "time": "2026-12-24 13:04", "text": "Dashboard monitors skills: with/without, age, last update", "carry": ["worker_ops"], "marker": "13:04|skills panel"}
+ ]
+}

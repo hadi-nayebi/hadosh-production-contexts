@@ -1,0 +1,184 @@
+[
+{
+"set": "pre",
+"idx": 0,
+"line": 8,
+"sec": "Section Zero narration on fal: Hadi's standards",
+"sha": "7228e31a854d",
+"present_in_live": true,
+"text": "Read this before any fal generation, planning, or cost estimate. Background and measurements: `~/workspace/projects/section-zero-blender/narration-find/BATCH-PIPELINE.md`. Tools: `~/workspace/custom-connectors/custom.fal/CONNECTOR.md` (credential stored securely; never print, record or ask for it)."
+},
+{
+"set": "pre",
+"idx": 2,
+"line": 12,
+"sec": "Rules (Hadi, Dec 23, 2026 17:43, reaffirmed Dec 24 13:00)",
+"sha": "e4c7e9e81f9f",
+"present_in_live": true,
+"text": "2. **Combine lines into ONE request.** Put every line that shares one settings profile into one request, in play order, one space between lines, locked words exactly. Cap: <=480 characters and <=~30 s estimated speech (a slow seed must stay under 40 s)."
+},
+{
+"set": "pre",
+"idx": 3,
+"line": 13,
+"sec": "Rules (Hadi, Dec 23, 2026 17:43, reaffirmed Dec 24 13:00)",
+"sha": "1ded2c4e3aa2",
+"present_in_live": true,
+"text": "3. **Separate requests only when whole-request settings must differ** (exaggeration, cfg, temperature), or for a held/solo line. Different wording alone is NOT a reason to split."
+},
+{
+"set": "pre",
+"idx": 4,
+"line": 14,
+"sec": "Rules (Hadi, Dec 23, 2026 17:43, reaffirmed Dec 24 13:00)",
+"sha": "ff9f87fe6e9e",
+"present_in_live": true,
+"text": "4. **Takes = seeds.** Each request runs as 3 takes (3 calls). Billing: $0.025 per call up to 1,000 characters, so plan by call count. Example: three A/B candidate lines, each inside its neighbouring sentences, go in one ~440-char request: 3 calls = $0.075, not 9 calls."
+},
+{
+"set": "pre",
+"idx": 5,
+"line": 15,
+"sec": "Rules (Hadi, Dec 23, 2026 17:43, reaffirmed Dec 24 13:00)",
+"sha": "b9c1c336ac49",
+"present_in_live": true,
+"text": "5. **Forced alignment, then split** per beat/line with natural breath edges; check words with ASR (alignment fits the text even when a word is wrong)."
+},
+{
+"set": "pre",
+"idx": 6,
+"line": 16,
+"sec": "Rules (Hadi, Dec 23, 2026 17:43, reaffirmed Dec 24 13:00)",
+"sha": "4f21fae14853",
+"present_in_live": true,
+"text": "6. **Score** takes with `narration-find/batch/scorecard.py` (calibrated on approved Units 1-6) plus a listening check of joins; pick per line, loudness-match to the unit's voice track."
+},
+{
+"set": "pre",
+"idx": 7,
+"line": 17,
+"sec": "Rules (Hadi, Dec 23, 2026 17:43, reaffirmed Dec 24 13:00)",
+"sha": "4553c12da432",
+"present_in_live": true,
+"text": "7. **Documented best-practice inputs only**: reference `narration-find/fal-urls/approved-unit-one-voice.mp3`, settings from BATCH-PIPELINE.md."
+},
+{
+"set": "pre",
+"idx": 8,
+"line": 18,
+"sec": "Rules (Hadi, Dec 23, 2026 17:43, reaffirmed Dec 24 13:00)",
+"sha": "c1a223730f77",
+"present_in_live": true,
+"text": "8. **Spend only with authority.** Units 7-14 wait for Units 1-6 locks and Hadi's go. A/B wording tests he asks for are authorized at the planned call count; stop if the cost differs from plan. Log spend and balance after."
+},
+{
+"set": "pre",
+"idx": 9,
+"line": 19,
+"sec": "Rules (Hadi, Dec 23, 2026 17:43, reaffirmed Dec 24 13:00)",
+"sha": "54d1a58234c0",
+"present_in_live": true,
+"text": "9. New spoken lines explain meaning, never narrate the visual; wording choices are A/B tested as video (Hadi, Dec 24 12:52)."
+},
+{
+"set": "pre",
+"idx": 10,
+"line": 22,
+"sec": "Lessons",
+"sha": "43d714b6153f",
+"present_in_live": true,
+"text": "- Dec 24, 2026: an A/B worker planned 9 calls (one request per candidate) instead of one combined request (3 calls). Hadi caught it. Rule 3 above exists because of it."
+},
+{
+"set": "pre",
+"idx": 11,
+"line": 23,
+"sec": "Lessons",
+"sha": "f1119e677134",
+"present_in_live": true,
+"text": "- Dec 24, 2026 (J20): a fal queue POST can time out with the outcome unknown. Before any retry, check the submit log, fal request history and the balance. Retry only once all three show nothing landed."
+},
+{
+"set": "pre",
+"idx": 12,
+"line": 24,
+"sec": "Lessons",
+"sha": "6e7e4230ecee",
+"present_in_live": true,
+"text": "- Dec 24, 2026 (J20): run split.py with `narration-find/venv/bin/python` (it has faster_whisper); audioenv lacks it. `fetch` with a custom plan file does not write request.json, so write it from the plan (request id plus beats in play order)."
+},
+{
+"set": "pre",
+"idx": 13,
+"line": 25,
+"sec": "Lessons",
+"sha": "d04be1e1e790",
+"present_in_live": true,
+"text": "- Dec 24, 2026 (J20): A/B lines in one combined request need per-line judging. The whole-take scorecard fails on the fast repeated neighbour sentences. Also re-transcribe each cut line with beam 5: \"buries what sets\" came out as \"buries with\" in every seed, so a hard phrase needs rewording, not more seeds."
+},
+{
+"set": "pre",
+"idx": 14,
+"line": 26,
+"sec": "Lessons",
+"sha": "71f83a681bd7",
+"present_in_live": true,
+"text": "- Dec 24, 2026 (J20): fal takes are peakier than the delivered narration. Loudness-match A/B candidates to one common LUFS under the track's true-peak ceiling, and flag any level gap to the neighbours for the mix builder."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 12,
+"sec": "Right way (professional method)",
+"sha": "753967328724",
+"text": "- Method: voice-over/ADR production. Work from a cue list of locked lines; record several takes per cue and rate them; cut takes by forced alignment to the locked text (Montreal Forced Aligner-style, then ASR to catch wrong words); keep one approved reference voice so the voice never drifts; loudness is measured over the programme with an ITU-R BS.1770 meter and normalised to the delivery target, never judged by peaks (sources: ADR take/alignment workflow, https://github.com/kmgrassi/popcornready/blob/HEAD/docs/research/voiceover-adr-data-models.md ; MFA tutorial, https://eleanorchodroff.com/mfa_tutorial.html ; EBU R 128, https://tech.ebu.ch/docs/r/r128.pdf )."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 13,
+"sec": "Right way (professional method)",
+"sha": "1915fb510c7b",
+"text": "- Forbidden shortcuts: paying for audio that already exists; one request per line when lines share settings; a single take; trusting alignment without an ASR word check; shipping a placeholder (non-Hadi) voice; changing locked words; retrying an unknown-outcome request before checking that nothing landed; matching takes by peak level."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 14,
+"sec": "Right way (professional method)",
+"sha": "1b3353fa607f",
+"text": "- This skill is the ONE home for narration generation; section_zero_standards keeps only the principle (reuse first, one reference voice, word for word) and points here."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 17,
+"sec": "Rules (Hadi, Dec 23, 2026 17:43, reaffirmed Dec 24 13:00)",
+"sha": "ec068204fe87",
+"text": "1. **Reuse before spending.** Order before generating anything: (1) reuse takes already made: repos (all branches), Drive, fal-hosted links left in manifests/logs, and the fal account's own history (search results: `projects/section-zero-blender/narration-find/FOUND.md`); (2) verify each found take is Hadi-clone (not a placeholder) and its words match the LOCKED transcript; (3) generate only what is missing or whose text changed (moved from section_zero_standards, Hadi Dec 23, 2026 14:37\u201314:45)."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 26,
+"sec": "Rules (Hadi, Dec 23, 2026 17:43, reaffirmed Dec 24 13:00)",
+"sha": "93593d1c5e51",
+"text": "10. **Locked text only, remakeable.** fal only ever gets final locked text. Keep the reference sample and per-take settings/seeds so any line can be remade if Hadi edits a transcript (Hadi, Dec 23, 2026)."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 27,
+"sec": "Rules (Hadi, Dec 23, 2026 17:43, reaffirmed Dec 24 13:00)",
+"sha": "d725671821ac",
+"text": "11. **Placeholder (Ravi-voice) takes never ship as Hadi.** Narration stays word for word; pause edits move whole takes (Hadi, Dec 23, 2026)."
+},
+{
+"set": "live-new",
+"idx": null,
+"line": 35,
+"sec": "Lessons",
+"sha": "0334eb87834b",
+"text": "- Dec 25, 2026 (SKILLS-RIGHT-WAY-AUDIT): this skill had no Right way section; the reuse order, locked-text/seed rule and placeholder rule lived only in section_zero_standards and are now here (one home). All rules above were classified right way."
+}
+]
