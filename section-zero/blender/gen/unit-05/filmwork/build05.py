@@ -49,11 +49,19 @@ for o in list(sc.objects):
     v=c.evaluate(571);keys(o,'scale',i,[(536,.025*v),(561,v),(678,v),(710,.98*v)])
  if o.name.startswith('Amber •'):visible(o,[(1,35)])
  if o.name.startswith(('Tag | ','Lift | ','Foot | ','Projection | ')):visible(o,[(395,548)])
- if o.name.startswith(('Axis pill','Axis word')):visible(o,[(186,879)])
+ if o.name.startswith(('Axis pill','Axis word')):
+  visible(o,[(186,879)])
+  c=curve(o,'color',3)
+  if c:
+   v=c.evaluate(787)
+   for pt in list(c.keyframe_points)[::-1]:
+    if pt.co.x>787:c.keyframe_points.remove(pt,fast=True)
+   for f,y in [(787,v),(815,0)]:c.keyframe_points.insert(f,y)
+   c.update()
 # Common tail moves along the physical fourth direction. Local and distant rest positions are constrained.
 tail=empty('Tail | fleet');tail.parent=local
 co=tail.constraints.new('COPY_LOCATION');co.target=far;co.name='Distant'
-keys(tail,'constraints["Distant"].influence',0,[(1,0),(880,0),(1000,1),(3220,1),(3236,0)])
+keys(tail,'constraints["Distant"].influence',0,[(1,0),(879,0),(880,1),(3220,1),(3236,0)])
 rise,land=spec['bend'];out,straight=spec['straighten'];g0,g1=spec['shimmer']
 flash=[(186,0),(216,1),(538,1),(557,0),(678,0),(710,1)]
 lights=flash+[(1701,1),(rise,0),(out,0),(straight,1)]
@@ -101,6 +109,9 @@ for name,size,col in [('Distant | hearth',1,(1,.46,.05,1)),('Distant | hearth | 
  o=solid(ob(name),col);o.parent=tail
  vec(o,'scale',[(f,(r*size,)*3) for f,r in [(186,.0012),(880,.0012),(1050,.003),(1350,.009),(1620,.009),(1740,.002),(2030,.002),(2190,.009),(2972,.009),(3190,.003)]])
  alpha(o,flash+[(2960,1),(3040,0)]);visible(o,[(187,556),(679,3039)])
+import focus05
+focus05.afterglow()
+focus05.bridge(tips)
 print('RIG READY',flush=True)
 grids=G.install(sc,local,far,tips,spec['grids'])
 # Keep hidden artwork out of the render even when it has keys outside the visible shot.

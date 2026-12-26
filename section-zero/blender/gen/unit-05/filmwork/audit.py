@@ -17,6 +17,12 @@ assert not [o.name for o in sc.objects if o.is_missing]
 fg=sc.view_layers[0]
 for child in fg.layer_collection.children:child.exclude=False
 for item in sc.objects:
+ if 'world_size' in item:
+  # Hidden grids still need an evaluated world matrix for the out-of-shot check.
+  a=item.animation_data.action
+  for fc in list(a.fcurves):
+   if fc.data_path=='hide_viewport':a.fcurves.remove(fc)
+  item.hide_viewport=False
  for mod in item.modifiers:
   if mod.type=='NODES':mod.show_viewport=False
 fg.update()
@@ -46,12 +52,13 @@ for f in range(1,last+1):
  if N==5:
   t=o['Tail | fleet'].matrix_world.translation
   check('travel off common direction',(t-L).cross(D4).length,f,.00001)
-  if f<=880 or 1000<=f<=3220 or f==last:check('settled tail',(t-(L if f<=880 or f==last else F)).length,f,.00001)
+  if f<=879 or 880<=f<=3220 or f==last:check('settled tail',(t-(L if f<=879 or f==last else F)).length,f,.00001)
   if S['bend'][1]<=f<=S['straighten'][0]:
    for k in names:
     arc=o['Bend | '+k];b=arc.data.splines[0].bezier_points;hd=o['Head | '+k]
     check('curve start',(arc.matrix_world@b[0].co-o['Common run'].matrix_world@V((0,0,1))).length,f,.00002)
     check('curve neck',(arc.matrix_world@b[-1].co-hd.matrix_world@V((0,0,-1))).length,f,.00031)
+  if f==880:check('handoff alignment',(m.col[2].xyz.normalized()-D4).length,f,.0001)
   if f==last:
    check('alignment',(m.col[2].xyz.normalized()-D4).length,f,.0001)
   if 1345<=f<=1650 or 2225<=f<=2971:
